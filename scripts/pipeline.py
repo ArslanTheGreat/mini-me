@@ -202,6 +202,7 @@ class Pipeline:
         self.deferred_actions: list[str] = []
         self.publish_outcome: str | None = None
         self.publish_version: int | None = None
+        self._halt_posted = False
 
     # ------------------------------------------------------------------ journal
     def note(self, stage: str, summary: str, **payload: Any) -> None:
@@ -508,6 +509,18 @@ class Pipeline:
         )
         result = runner.execute()
         self.run_id = result["run_id"]
+        if not self.topic:
+            # What the run is about, for the thread name: the plan's first task.
+            self.topic = short_topic(
+                next(
+                    (
+                        str(task.get("title"))
+                        for task in result.get("tasks") or []
+                        if task.get("title")
+                    ),
+                    "",
+                )
+            )
         self.note(
             "plan",
             f"iteration {iteration}: {len(runner.tasks)} tasks, run {result['run_id']} -> {result['status']}",
@@ -794,9 +807,17 @@ class Pipeline:
         self.note("publish_failed", reason[:400])
         if self.deferred_actions:
             self.progress(f"deferred publish failed: {reason[:120]}")
+            self._halt_posted = True  # this message already carries the reason
             self.post_discord(
                 "halt", f"Deferred `publish` failed after verification: {reason[:200]}"
             )
+
+    def post_halt(self) -> None:
+        """Post the stopping reason once; a more specific halt may have said it already."""
+        if self.status != "stopped" or self._halt_posted:
+            return
+        self._halt_posted = True
+        self.post_discord("halt", self.reason or "pipeline stopped")
 
     def publish_place(self, project: Path) -> None:
         if not self.publish:
@@ -874,16 +895,6 @@ class Pipeline:
                     f"run {result['run_id']} halted; see {Path(result['digest']).name}"
                 )
                 break
-            self.topic = self.topic or short_topic(
-                next(
-                    (
-                        str(task.get("title"))
-                        for task in result.get("tasks") or []
-                        if task.get("title")
-                    ),
-                    "",
-                )
-            )
             self.record_deferred(result)
             self.progress(
                 f"queued **{len(result.get('tasks') or [])}** task(s) — iteration {iteration}"
@@ -931,8 +942,7 @@ class Pipeline:
             self.publish_place(project)
         if self.status == "running":
             self.status = "complete"
-        if self.status == "stopped":
-            self.post_discord("halt", self.reason or "pipeline stopped")
+        self.post_halt()
         self.progress(
             f"finished: **{self.status}**" + (f" — {self.reason}" if self.reason else "")
         )

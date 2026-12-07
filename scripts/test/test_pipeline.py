@@ -277,6 +277,28 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("UTC", name)
         self.assertEqual(run.thread_name(), name)
 
+    def test_build_queue_takes_the_thread_topic_from_the_first_task(self) -> None:
+        initiative = self.base / "init.md"
+        initiative.write_text("---\ndepartment: roblox\n---\nShip a prototype\n", encoding="utf-8")
+        run = self.pipeline(discord=FakeDiscord())
+        run.title = "Hidden Gems"
+
+        with mock.patch.object(pipeline.overnight, "Runner") as runner:
+            runner.return_value.tasks = []
+            runner.return_value.execute.return_value = {
+                "status": "complete",
+                "run_id": "run-1",
+                "digest": "digest.md",
+                "tasks": [
+                    {"id": "t01", "title": "Write the map details for the mine", "status": "done"},
+                    {"id": "t02", "title": "Propose the release digest", "status": "deferred"},
+                ],
+            }
+            run.build_queue(initiative, 1)
+
+        self.assertEqual(run.topic, "the map details for the mine")
+        self.assertTrue(run.thread_name().startswith("Hidden Gems — the map details for the mine"))
+
     def test_short_topic_names_what_the_task_is_about(self) -> None:
         self.assertEqual(
             pipeline.short_topic("Write the onboarding notes for the mining loop"),
@@ -515,6 +537,13 @@ class PipelineTests(unittest.TestCase):
         text = Path(run.report(project)["report"]).read_text(encoding="utf-8")
         self.assertIn(
             "Publishing after verification failed: HTTP 403: no scope", text
+        )
+
+        # run()'s generic halt must not repeat the same reason in a second line.
+        run.post_halt()
+        self.assertEqual(
+            [text for kind, text in fake.alerts if kind == "halt"],
+            ["Deferred `publish` failed after verification: HTTP 403: no scope"],
         )
 
     def test_publish_without_a_place_stops_before_any_upload(self) -> None:
