@@ -86,6 +86,10 @@ Secrets live in `.env`, which is gitignored and never read into the journal or l
    go out whenever the bot is configured.
 6. **The dashboard reads two state trees** — `state/runs` and `state/pipeline/runs` — because
    overnight runs and pipeline runs write to different places.
+7. **Studio MCP is local to the Windows machine.** It speaks stdio to a client on that host,
+   so a Linux or cloud run can publish but never playtest. See
+   [`docs/roblox-setup.md`](roblox-setup.md) §2.6 for the two-machine loop: the Windows run
+   drives Studio and posts captures into the run thread, which a remote reviewer can read.
 7. **The ledger is append-only by trigger.** If you need to correct a record, add an event;
    do not try to UPDATE the table.
 8. **Tools live in `.tools/`** (42 MB, gitignored): rojo 7.7.1, luau/luau-analyze 0.749,
