@@ -61,7 +61,9 @@ Secrets live in `.env`, which is gitignored and never read into the journal or l
 ## Gotchas
 
 1. **Neither playtest backend runs on Linux.** Studio and the PowerShell recorder are Windows
-   only; on Linux the pipeline reports `playtest_unavailable` rather than guessing.
+   only, and Studio's MCP server speaks stdio on that machine, so a Linux run can publish but
+   never playtest. On Linux the pipeline reports `playtest_unavailable` rather than guessing;
+   [`docs/roblox-setup.md`](roblox-setup.md) §2.6 describes the two-machine loop.
 2. **The MCP client must be multimodal**, and Roblox Studio's MCP server must already be
    configured for it. The command template feeds the prompt in on stdin —
    `sh -c "cat {prompt_file} | claude -p"` — because `{prompt_file}` is a *path*: putting it
@@ -86,10 +88,6 @@ Secrets live in `.env`, which is gitignored and never read into the journal or l
    go out whenever the bot is configured.
 6. **The dashboard reads two state trees** — `state/runs` and `state/pipeline/runs` — because
    overnight runs and pipeline runs write to different places.
-7. **Studio MCP is local to the Windows machine.** It speaks stdio to a client on that host,
-   so a Linux or cloud run can publish but never playtest. See
-   [`docs/roblox-setup.md`](roblox-setup.md) §2.6 for the two-machine loop: the Windows run
-   drives Studio and posts captures into the run thread, which a remote reviewer can read.
 7. **The ledger is append-only by trigger.** If you need to correct a record, add an event;
    do not try to UPDATE the table.
 8. **Tools live in `.tools/`** (42 MB, gitignored): rojo 7.7.1, luau/luau-analyze 0.749,

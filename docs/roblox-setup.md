@@ -14,7 +14,7 @@ Steps that are easy to get wrong carry the error you will see when they are wron
 | --- | --- | --- |
 | Publish a verified place | `ROBLOX_API_KEY`, `ROBLOX_UNIVERSE_ID`, `ROBLOX_PLACE_ID` | any host, including a Linux VM |
 | Playtest a place (verdict) | Windows + Studio + an MCP-capable, multimodal client | your Windows machine |
-| Build screenshot after verification | the same MCP client, with the place open in Studio | your Windows machine |
+| Build screenshot after verification | the same MCP client, with the place open in Studio; only taken when the run has no playtest | your Windows machine |
 | Build a `.rbxlx` at all | `rojo`, plus `luau`/`selene` for the checks | either (see [toolchain](#3-build-toolchain)) |
 
 ## 1. Publishing
@@ -198,57 +198,43 @@ Without `LEAD_VISION_CMD` (or a working MCP client) frames stay unreviewed and t
 reports `playtest_unavailable` rather than guessing. `scripts/playtest/README.md` has the full
 contract, the harness checks and the troubleshooting list.
 
-### 2.6 Which agent drives Studio — and what a remote agent can see
+### 2.6 Which agent drives Studio — and what this chat can see
 
-The Studio MCP server is a **local stdio process**: it lives on the Windows machine next to
-Studio, and only a process on that machine can talk to it. That has one consequence worth
-stating plainly: a cloud agent — the pipeline on a Linux VM, a hosted chat, CI — cannot connect
-to it, however the credentials are configured. There is nothing to attach from the cloud side,
-and a tunnel would not help: the remote agent has no MCP client at all.
+The Studio MCP server is a local stdio process, so the client must run **on the machine where
+Studio runs**. This chat cannot be that client: it is a Linux sandbox with no MCP client and
+no access to your PC. What it can do is build, verify and publish (section 1), and read the
+captures a Windows run posts to Discord. Two loops work:
 
-Two loops do work:
-
-**A. A local agent drives Studio.** Enable the MCP server, quick-connect your client (Claude
-Code, Claude Desktop, Codex CLI, Cursor, VS Code, Gemini CLI, Antigravity), and let it use the
-Studio tools directly: `execute_luau` to change the place, `start_stop_play` and
+**A. A local agent drives Studio.** Quick-connect a client (§2.2) and let it use the Studio
+tools directly: `execute_luau` to change the place, `start_stop_play` and
 `character_navigation` to play it, `screen_capture` to see the viewport, `get_console_output`
-to read the errors. This is the loop where an agent edits something and immediately sees the
-result. The changes are real, so work on a copy of the place and save versions.
+to read errors. This is the "change it, see it, change it again" loop, entirely on your
+machine. The edits are real: work on a copy and save versions. Connect only clients you
+trust; recent Studio versions can also call Open Cloud with permissions you grant per game.
 
-**B. The pipeline uses Studio as its playtest backend.** On the same Windows machine, with
-Studio open on the built place and `LEAD_MCP_PLAYTEST_CMD` set, a run with `--playtest` writes
-a prompt the client follows: it checks the instance tree, plays, walks the route, saves
-`screen_capture` stills under `projects/<slug>/captures/`, reads the console and prints the
-JSON verdict. The pipeline then posts the verdict and up to four of those captures (stills
-before clips) into the run's Discord thread. That is the visual record for a `--playtest`
-run; the separate build screenshot is only taken when no playtest was requested.
+**B. The pipeline uses Studio as its playtest backend.** On Windows: clone this repo, copy
+`.env`, install and quick-connect the client (§2.3), open the built `.rbxlx` in Studio, and
+run the pipeline with `--playtest`. The prompt asks the client to confirm the open place,
+play it, save `screen_capture` stills under `projects/<slug>/captures/`, read the console and
+print the JSON verdict. The pipeline posts the verdict and up to four captures (stills before
+clips) into the run's Discord thread; the build screenshot is only taken when the run has no
+playtest.
 
-That second half is how a remote reviewer sees the game without Studio: the run thread holds
-the images as attachments, and anything with the bot token can list the active threads, fetch
-the messages, download the files and look at them. A reviewer on another machine is reading
-Studio's actual viewport through that hop, not a description of the code.
+Changes made here reach that machine with `git pull`, then a rebuild and `File → Open`. What
+the run saw reaches me through the run thread: give me its name and I list the active threads,
+fetch the messages and read the attachment images with the bot token. (Checked on a past run's
+build attachment; real playtests post the same way.)
 
-What the Linux/cloud side can do with the credentials from section 1 is narrower: build and
-verify a place with Rojo, and publish the verified `.rbxlx` through Open Cloud. It cannot run
-Studio, so it cannot play the game or see the viewport; a publish from there rests on the
-compiler and spec checks alone. That is why [section 4](#4-end-to-end-checklist) asks for a
-local playtest before the first public publish.
+If you want Windows Studio reachable *from* this sandbox, the only route is making
+`LEAD_MCP_PLAYTEST_CMD` reach the client remotely — SSH to the Windows box and run the client
+there — with the place and output paths valid on that machine. That works because the template
+is an arbitrary command, not because this chat speaks MCP; it needs OpenSSH, keys and a route,
+and is not a supported path.
 
-Practical sequence for loop B:
-
-1. On Windows, open the built `.rbxlx` in Studio (File → Open). The playtest prompt asks the
-   client to open that place or confirm the open one matches; it will not silently switch
-   places for you.
-2. Studio → Assistant → **Manage MCP Servers** → **Enable Studio as MCP server**, and connect
-   your client (green indicator).
-3. Set `LEAD_MCP_PLAYTEST_CMD` in the environment that runs the pipeline — and in `.env` if
-   you run through `env.load()` — with `{prompt_file}` fed on stdin.
-4. Run the pipeline on Windows with `--playtest` (add `--publish` only after a pass).
-5. Watch the run's thread: verdict, captures, build preview, report.
-
-A note on trust: the MCP server exposes your open place, and recent Studio versions can also
-call Open Cloud on your behalf with permissions you grant per game. Connect only clients you
-trust, and grant only what the task needs. That is separate from the API key in section 1.
+What this side can do with the credentials in section 1 is narrower: build and verify with
+Rojo, and publish the verified `.rbxlx` through Open Cloud. It cannot play the game or see the
+viewport, so a publish from here rests on the compiler and spec checks; the checklist keeps
+the first publish on a private experience for that reason.
 
 ## 3. Build toolchain
 
