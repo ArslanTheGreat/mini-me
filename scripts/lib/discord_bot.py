@@ -408,8 +408,10 @@ class Discord:
 
         The thread name is derived from the digest the same way a pipeline run names its
         thread — initiative, first task, HH:MM:SS UTC — so a relayed digest does not appear as
-        a bare run id. `name` overrides the derived name.
+        a bare run id. `name` overrides the derived name and needs `thread=True`.
         """
+        if name and not thread:
+            raise DiscordError("a thread name needs thread=True; pass --thread as well")
         path = Path(digest_path)
         try:
             text = path.read_text(encoding="utf-8")
@@ -423,7 +425,9 @@ class Discord:
             thread_label = name or digest_thread_name(text)
             created = self.create_thread(channel, thread_label)
             thread_id = (
-                f"dry-thread-{thread_label}" if self.dry_run else str(created.get("id"))
+                "dry-thread-" + re.sub(r"[^A-Za-z0-9]+", "-", thread_label).strip("-")
+                if self.dry_run
+                else str(created.get("id"))
             )
             target = thread_id
         ids = [self.send(target, part).get("id") for part in chunk(text)]

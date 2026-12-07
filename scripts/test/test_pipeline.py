@@ -316,6 +316,10 @@ class PipelineTests(unittest.TestCase):
 
         self.assertEqual(run.topic, "the map details for the mine")
         self.assertTrue(run.thread_name().startswith("Hidden Gems — the map details for the mine"))
+        project = self.base / "game-topic"
+        project.mkdir()
+        report = Path(run.report(project)["report"]).read_text(encoding="utf-8")
+        self.assertIn("- Thread topic: the map details for the mine", report)
 
     def test_short_topic_names_what_the_task_is_about(self) -> None:
         self.assertEqual(

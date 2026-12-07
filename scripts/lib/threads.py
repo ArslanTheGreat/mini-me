@@ -44,6 +44,7 @@ LEADING_VERBS = {
 GENERIC_STEMS = {"initiative", "proposal", "input", "brief", "idea"}
 
 TASK_ROW = re.compile(r"^\|\s*t\d+\s+(?P<title>[^|]+?)\s*\|", re.MULTILINE)
+TOPIC = re.compile(r"^-\s*(?:Thread\s+)?[Tt]opic:\s*(?P<topic>[^\n]+)$", re.MULTILINE)
 INITIATIVE = re.compile(r"^-\s*Initiative:\s*(?P<path>[^\n]+)$", re.MULTILINE)
 HEADING = re.compile(r"^#\s+(?P<text>[^\n]+)$", re.MULTILINE)
 RUN_STAMP = re.compile(r"^\d{8}T\d{6}Z[-_ ]*")
@@ -66,10 +67,17 @@ def short_topic(title: str, limit: int = 48) -> str:
 
 
 def thread_name(title: str, topic: str | None = None, *, stamp: str | None = None) -> str:
-    """``<title> — <topic> · HH:MM:SS UTC``, capped at Discord's 100-character limit."""
+    """``<title> — <topic> · HH:MM:SS UTC``, capped at Discord's 100-character limit.
+
+    The stamp is reserved first and only the label is truncated: it is the label that can
+    afford to lose a few words, and the stamp is what keeps two runs in the same minute apart.
+    """
     label = f"{title} — {topic}" if topic else title
-    clock = stamp or time.strftime("%H:%M:%S", time.gmtime())
-    return f"{label} · {clock} UTC"[:100]
+    suffix = f" · {stamp or time.strftime('%H:%M:%S', time.gmtime())} UTC"
+    limit = 100 - len(suffix)
+    if len(label) > limit:
+        label = label[: max(0, limit - 1)].rstrip(" ,;:—-") + "…"
+    return f"{label}{suffix}"
 
 
 def _titleise(slug: str) -> str:
@@ -95,11 +103,14 @@ def digest_title(text: str) -> str:
 
 
 def digest_topic(text: str) -> str | None:
-    """The first task in the digest's queue table, in thread-name form."""
-    match = TASK_ROW.search(text)
+    """What the digest says it is about: its `Thread topic:` line, else its first task row."""
+    match = TOPIC.search(text)
+    if not match:
+        match = TASK_ROW.search(text)
     if not match:
         return None
-    topic = short_topic(match.group("title"))
+    raw = match.groupdict().get("topic") or match.groupdict().get("title") or ""
+    topic = short_topic(raw.strip().strip("`"))
     return None if topic == "run" else topic
 
 

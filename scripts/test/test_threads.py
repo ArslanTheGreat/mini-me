@@ -77,11 +77,33 @@ class ThreadNameTests(unittest.TestCase):
             "Hidden Gems · 05:50:19 UTC",
         )
 
-    def test_name_is_capped_at_discords_limit(self) -> None:
+    def test_a_long_title_keeps_the_stamp_that_keeps_runs_apart(self) -> None:
         name = threads.thread_name("X" * 120, stamp="05:50:18")
+        later = threads.thread_name("X" * 120, stamp="05:50:19")
 
         self.assertEqual(len(name), 100)
-        self.assertTrue(name.startswith("X" * 100))
+        self.assertTrue(name.endswith("X… · 05:50:18 UTC"), name)
+        self.assertNotEqual(name, later)
+
+    def test_a_long_title_and_topic_still_fit_with_the_stamp(self) -> None:
+        name = threads.thread_name("Hidden Gems " * 4, "onboarding notes " * 4, stamp="05:50:18")
+
+        self.assertEqual(len(name), 100)
+        self.assertTrue(name.endswith(" · 05:50:18 UTC"), name)
+
+    def test_a_pipeline_report_topic_line_beats_the_task_table(self) -> None:
+        text = (
+            "# Pipeline report — hidden-gems\n\n"
+            "- Department: `roblox`\n"
+            "- Thread topic: the onboarding notes for the mining loop\n\n"
+            "| Stage | Outcome |\n| --- | --- |\n"
+        )
+
+        name = threads.digest_thread_name(text, stamp="05:50:18")
+
+        self.assertEqual(
+            name, "Hidden Gems — the onboarding notes for the mining loop · 05:50:18 UTC"
+        )
 
     def test_short_topic_strips_the_leading_verb(self) -> None:
         self.assertEqual(threads.short_topic("Write the map details"), "the map details")

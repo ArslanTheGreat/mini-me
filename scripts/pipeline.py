@@ -924,6 +924,7 @@ class Pipeline:
             f"- Department: `{self.department}`",
             f"- Mode: {'dry run' if self.dry_run else 'live'} · Shield `{self.mode or 'config default'}`",
             f"- Status: **{self.status}**" + (f" — {self.reason}" if self.reason else ""),
+            *([f"- Thread topic: {self.topic}"] if self.topic else []),
             f"- Project: `{project}`",
             f"- Place file: `{place.name if place else 'none'}`",
             "",

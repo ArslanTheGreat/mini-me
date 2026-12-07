@@ -77,7 +77,9 @@ Secrets live in `.env`, which is gitignored and never read into the journal or l
    two runs started in the same minute distinct, and a re-post for the same run creates a
    second thread rather than editing the first. The `discord.py post-digest --thread` relay
    derives the same kind of name from the digest (its `Initiative:` path and first task row,
-   else its heading), stamped when it posts; `--name` overrides it.
+   else its heading), stamped when it posts; `--name` overrides it and requires `--thread`.
+   Pipeline reports carry a `- Thread topic:` line so a relayed report gets the same topic
+   the live run had.
 5. **`--notify` is separate from the Discord bot.** The pipeline only relays each run's
    overnight digest when you pass `--notify`; the overnight runner relays by default and
    `--no-notify` turns it off. The pipeline's own report, verdict, publish and halt posts

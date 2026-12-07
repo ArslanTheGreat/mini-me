@@ -98,7 +98,10 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.command == "post-digest" and args.name and not args.thread:
+        parser.error("--name requires --thread")
     try:
         client = discord_bot.Discord(state_path=args.state, dry_run=args.dry_run)
         result = args.func(args, client)
