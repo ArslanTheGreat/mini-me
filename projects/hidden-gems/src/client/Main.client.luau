@@ -3,8 +3,11 @@
 -- Builds the HUD in code so the place needs no imported UI assets.
 
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
-local Debris = game:GetService("Debris")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
+local Mining = require(Shared:WaitForChild("Mining"))
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -48,7 +51,7 @@ end
 local panel = Instance.new("Frame")
 panel.Name = "Stats"
 panel.Position = UDim2.fromOffset(24, 24)
-panel.Size = UDim2.fromOffset(300, 168)
+panel.Size = UDim2.fromOffset(300, 198)
 panel.BackgroundColor3 = PANEL
 panel.BackgroundTransparency = 0.08
 panel.BorderSizePixel = 0
@@ -66,7 +69,7 @@ stroke.Parent = panel
 
 local accent = Instance.new("Frame")
 accent.Position = UDim2.fromOffset(0, 14)
-accent.Size = UDim2.fromOffset(4, 140)
+accent.Size = UDim2.fromOffset(4, 170)
 accent.BackgroundColor3 = CYAN
 accent.BorderSizePixel = 0
 accent.Parent = panel
@@ -84,7 +87,25 @@ make_label(panel, "POWER", UDim2.fromOffset(160, 72), UDim2.fromOffset(110, 16),
 
 local pickaxeLabel = make_label(panel, "PICKAXE Lv 1", UDim2.fromOffset(22, 106), UDim2.fromOffset(150, 18), WHITE, 13, Enum.Font.GothamMedium)
 local collectionLabel = make_label(panel, "COLLECTION 0/4", UDim2.fromOffset(178, 106), UDim2.fromOffset(106, 18), MUTED, 12, Enum.Font.GothamMedium)
-local equippedLabel = make_label(panel, "Equipped: none", UDim2.fromOffset(22, 130), UDim2.fromOffset(260, 18), GOLD, 13, Enum.Font.Gotham)
+local equippedLabel = make_label(panel, "Equipped: none", UDim2.fromOffset(22, 128), UDim2.fromOffset(260, 18), GOLD, 13, Enum.Font.Gotham)
+make_label(panel, "GEMS FOUND", UDim2.fromOffset(22, 148), UDim2.fromOffset(120, 14), MUTED, 10, Enum.Font.Gotham)
+
+local collectionLabels: { TextLabel } = {}
+for index, rarity in Mining.rarities() do
+	local gem = Mining.gem(rarity)
+	collectionLabels[index] = make_label(
+		panel,
+		"???",
+		UDim2.fromOffset(22 + (index - 1) * 68, 166),
+		UDim2.fromOffset(64, 16),
+		MUTED,
+		12,
+		Enum.Font.GothamMedium
+	)
+	collectionLabels[index].Text = "???"
+	collectionLabels[index].TextColor3 = MUTED
+	collectionLabels[index].Name = gem.id
+end
 
 local hint = Instance.new("Frame")
 hint.Name = "Hint"
@@ -111,28 +132,38 @@ local hintLabel = make_label(
 )
 hintLabel.TextXAlignment = Enum.TextXAlignment.Center
 
+local activeToast: Frame? = nil
 local toastSerial = 0
 
-local function show_toast(message: string)
+local function show_toast(message: string, accentColor: Color3?)
 	toastSerial += 1
 	local serial = toastSerial
+	if activeToast and activeToast.Parent then
+		activeToast:Destroy()
+	end
+
+	local card = accentColor ~= nil
+	local color = accentColor or GOLD
+	local height = if card then 96 else 52
 
 	local toast = Instance.new("Frame")
 	toast.AnchorPoint = Vector2.new(0.5, 0)
 	toast.Position = UDim2.new(0.5, 0, 0, 74)
-	toast.Size = UDim2.fromOffset(520, 52)
+	toast.Size = UDim2.fromOffset(560, height)
 	toast.BackgroundColor3 = PANEL
 	toast.BackgroundTransparency = 0.06
 	toast.BorderSizePixel = 0
 	toast.Parent = gui
+	activeToast = toast
 
 	local toastCorner = Instance.new("UICorner")
 	toastCorner.CornerRadius = UDim.new(0, 12)
 	toastCorner.Parent = toast
 
 	local toastStroke = Instance.new("UIStroke")
-	toastStroke.Color = GOLD
-	toastStroke.Transparency = 0.3
+	toastStroke.Color = color
+	toastStroke.Transparency = 0.25
+	toastStroke.Thickness = if card then 2 else 1
 	toastStroke.Parent = toast
 
 	local label = Instance.new("TextLabel")
@@ -141,8 +172,8 @@ local function show_toast(message: string)
 	label.Size = UDim2.new(1, -32, 1, 0)
 	label.Font = Enum.Font.GothamBold
 	label.Text = message
-	label.TextColor3 = GOLD
-	label.TextSize = 16
+	label.TextColor3 = color
+	label.TextSize = if card then 14 else 16
 	label.TextWrapped = true
 	label.TextXAlignment = Enum.TextXAlignment.Center
 	label.Parent = toast
@@ -153,9 +184,8 @@ local function show_toast(message: string)
 		{ Position = UDim2.new(0.5, 0, 0, 96) }
 	):Play()
 
-	task.delay(2.6, function()
+	task.delay(if card then 3.9 else 2.6, function()
 		if serial ~= toastSerial then
-			Debris:AddItem(toast, 0.01)
 			return
 		end
 		local fade = TweenService:Create(
@@ -167,6 +197,9 @@ local function show_toast(message: string)
 		label.TextTransparency = 1
 		toastStroke.Transparency = 1
 		fade.Completed:Connect(function()
+			if activeToast == toast then
+				activeToast = nil
+			end
 			toast:Destroy()
 		end)
 	end)
@@ -189,20 +222,55 @@ local function string_attribute(name: string, fallback: string): string
 end
 
 local function refresh()
+	local equipped = string_attribute("Equipped", "None")
 	gemsValue.Text = tostring(number_attribute("Gems", 0))
 	powerValue.Text = string.format("%.2fx", number_attribute("Power", 1))
 	pickaxeLabel.Text = "PICKAXE Lv " .. tostring(number_attribute("Pickaxe", 1))
 	collectionLabel.Text = string.format("COLLECTION %d/4", number_attribute("Collection", 0))
-	equippedLabel.Text = "Equipped: " .. string_attribute("Equipped", "none")
+	equippedLabel.Text = "Equipped: " .. equipped
+
+	local found: { [string]: boolean } = {}
+	for id in string.gmatch(string_attribute("CollectionIds", ""), "[^,]+") do
+		found[id] = true
+	end
+	for index, rarity in Mining.rarities() do
+		local gem = Mining.gem(rarity)
+		local label = collectionLabels[index]
+		if found[gem.id] then
+			label.Text = gem.name
+			label.TextColor3 = if equipped == gem.name
+				then GOLD
+				else Color3.fromRGB(gem.color[1], gem.color[2], gem.color[3])
+		else
+			label.Text = "???"
+			label.TextColor3 = MUTED
+		end
+	end
 end
 
-for _, name in { "Gems", "Power", "Pickaxe", "Collection", "Equipped" } do
+for _, name in { "Gems", "Power", "Pickaxe", "Collection", "CollectionIds", "Equipped" } do
 	player:GetAttributeChangedSignal(name):Connect(refresh)
 end
 
 player:GetAttributeChangedSignal("LastFindSeq"):Connect(function()
 	local message = player:GetAttribute("LastFind")
-	if typeof(message) == "string" then
+	if typeof(message) ~= "string" then
+		return
+	end
+	local gemId = string_attribute("LastFindId", "")
+	local first = player:GetAttribute("LastFindFirst") == true
+	local gem = if gemId ~= "" then Mining.by_id(gemId) else nil
+	if first and gem then
+		local color = Color3.fromRGB(gem.color[1], gem.color[2], gem.color[3])
+		local text = string.format(
+			"NEW GEM — %s\n%s · %.2fx · %s",
+			gem.name,
+			gem.rarity,
+			gem.power,
+			gem.blurb
+		)
+		show_toast(text, color)
+	else
 		show_toast(message)
 	end
 end)

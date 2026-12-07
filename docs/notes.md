@@ -97,8 +97,8 @@ Secrets live in `.env`, which is gitignored and never read into the journal or l
    overwrite a place while a Studio or Team Create session holds it; the lock can linger about
    20 minutes after the place closes. Close the place in Studio and retry. `actions.py` appends
    that hint to the 409 error; the pipeline still stops rather than retrying automatically. The
-   Hidden Gems publish on 2026-12-07 failed four times this way and succeeded after the lock
-   cleared (version 7).
+   Hidden Gems publish on 2026-12-07 failed three times this way and succeeded on the fourth
+   request after the lock cleared (version 7; a later safety pass published version 10).
 
 ## Costs
 

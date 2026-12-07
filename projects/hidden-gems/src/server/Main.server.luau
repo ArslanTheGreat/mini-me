@@ -9,13 +9,13 @@ local Lighting = game:GetService("Lighting")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local Mining = require(Shared:WaitForChild("Mining"))
+local SaveRules = require(Shared:WaitForChild("SaveRules"))
 
 local STORE_NAME = "HiddenGems_v1"
 local SAVE_INTERVAL = 90
 local DEPOSIT_HITS = 3
 local RESPAWN_MIN = 5
 local RESPAWN_MAX = 9
-local SHOP_COST_FLOOR = 40
 
 local store = DataStoreService:GetDataStore(STORE_NAME)
 local rng = Random.new()
@@ -28,6 +28,7 @@ type State = {
 	finds: number,
 	lastMine: number,
 	dirty: boolean,
+	loadSucceeded: boolean,
 }
 
 type Deposit = {
@@ -43,6 +44,7 @@ type Deposit = {
 }
 
 local states: { [Player]: State } = {}
+local loading: { [Player]: boolean } = {}
 local shopPrompt: ProximityPrompt? = nil
 
 -- ------------------------------------------------------------------- state
@@ -59,6 +61,8 @@ local function default_state(): State
 		finds = 0,
 		lastMine = 0,
 		dirty = false,
+		-- Never save a state whose real save could not be read: that would overwrite it.
+		loadSucceeded = false,
 	}
 end
 
@@ -98,13 +102,25 @@ end
 
 local function load_state(player: Player): State
 	local state = default_state()
-	local ok, result = pcall(function()
-		return store:GetAsync(key_for(player))
-	end)
+	local ok, result = false, nil
+	for attempt = 1, 2 do
+		ok, result = pcall(function()
+			return store:GetAsync(key_for(player))
+		end)
+		if ok then
+			break
+		end
+		warn(string.format("[server] save load failed for %s (attempt %d/2): %s", player.Name, attempt, tostring(result)))
+		if attempt < 2 then
+			task.wait(1)
+		end
+	end
 	if not ok then
-		warn(string.format("[server] save load failed for %s: %s", player.Name, tostring(result)))
+		-- Keep the session playable, but refuse every save so the unreadable save is not replaced.
+		warn(string.format("[server] not saving %s this session: the existing save could not be read", player.Name))
 		return state
 	end
+	state.loadSucceeded = true
 	if type(result) ~= "table" then
 		return state
 	end
@@ -131,7 +147,7 @@ local function load_state(player: Player): State
 end
 
 local function save_state(player: Player, state: State)
-	if not state.dirty then
+	if SaveRules.decide(state.dirty, state.loadSucceeded) ~= "save" then
 		return
 	end
 	local ok, err = pcall(function()
@@ -160,6 +176,15 @@ local function publish(player: Player, state: State)
 	player:SetAttribute("Collection", collection_size(state))
 	player:SetAttribute("Equipped", if gem then gem.name else "None")
 
+	local found: { string } = {}
+	for _, rarity in Mining.rarities() do
+		local candidate = Mining.gem(rarity)
+		if state.discovered[candidate.id] then
+			table.insert(found, candidate.id)
+		end
+	end
+	player:SetAttribute("CollectionIds", table.concat(found, ","))
+
 	local stats = player:FindFirstChild("leaderstats")
 	if stats then
 		local gems = stats:FindFirstChild("Gems")
@@ -173,13 +198,14 @@ local function publish(player: Player, state: State)
 	end
 
 	if shopPrompt then
-		local cost = math.max(SHOP_COST_FLOOR, Mining.pickaxe_cost(state.pickaxe))
-		shopPrompt.ObjectText = string.format("Pickaxe Lv %d — %d gems", state.pickaxe, cost)
+		shopPrompt.ObjectText = string.format("Pickaxe Lv %d — %d gems", state.pickaxe, Mining.pickaxe_cost(state.pickaxe))
 	end
 end
 
-local function announce(player: Player, state: State, message: string)
+local function announce(player: Player, state: State, message: string, gemId: string?, first: boolean?)
 	state.finds += 1
+	player:SetAttribute("LastFindId", gemId or "")
+	player:SetAttribute("LastFindFirst", first == true)
 	player:SetAttribute("LastFind", message)
 	player:SetAttribute("LastFindSeq", state.finds)
 end
@@ -259,7 +285,7 @@ local function mine_deposit(player: Player, deposit: Deposit)
 	if first then
 		message = string.format("First discovery: %s! +%d gems", gem.name, award)
 	end
-	announce(player, state, message)
+	announce(player, state, message, gem.id, first)
 
 	flash(deposit)
 	deposit.hits -= 1
@@ -414,7 +440,7 @@ local function build_shop(parent: Instance, position: Vector3)
 		if not root or not root:IsA("BasePart") or (root.Position - pad.Position).Magnitude > 16 then
 			return
 		end
-		local cost = math.max(SHOP_COST_FLOOR, Mining.pickaxe_cost(state.pickaxe))
+		local cost = Mining.pickaxe_cost(state.pickaxe)
 		if state.gems < cost then
 			announce(player, state, string.format("Need %d more gems for the next pickaxe", cost - state.gems))
 			return
@@ -545,12 +571,13 @@ end
 
 -- --------------------------------------------------------------------- join
 local function setup_player(player: Player)
-	local existing = states[player]
-	if existing then
+	if states[player] or loading[player] then
 		return
 	end
+	loading[player] = true
 	local state = load_state(player)
 	states[player] = state
+	loading[player] = nil
 
 	local stats = Instance.new("Folder")
 	stats.Name = "leaderstats"
@@ -597,6 +624,7 @@ for _, player in Players:GetPlayers() do
 end
 
 Players.PlayerRemoving:Connect(function(player)
+	loading[player] = nil
 	local state = states[player]
 	if state then
 		save_state(player, state)

@@ -4,32 +4,38 @@ An original mining-and-collection prototype for Roblox, built from
 `initiatives/hidden-gems.md`. One small map, six crystal veins, four living gem miners and a
 pickaxe upgrade pad. No imported assets, no remotes: the server owns every reward.
 
-Published to the operator's private test experience as version 7 on 2026-12-07. It has not
-been playtested yet.
+Published to the operator's private test experience as version 10 on 2026-12-07 (version 7 was
+the first slice; version 10 is the save-safety and discovery pass). It has not been playtested
+yet.
 
 ## The loop
 
 1. Spawn by the crystal field. Hold **E** at a glowing vein.
 2. Every hit pays gems scaled by your power. A vein takes three hits, then regrows as a
    random rarity after 5–9 seconds.
-3. The first time you find a gem, it joins your collection and auto-equips if it is stronger.
+3. The first time you find a gem, a discovery card names it and the HUD's **GEMS FOUND** row
+   lights it up. It auto-equips if it is stronger.
 4. Stand on the pickaxe pad and hold **E** to buy the next level (40, 160, 360, … gems).
    Power is `pickaxe level × equipped gem power`, so every discovery speeds the loop up.
 5. Find all four: **Mica** (Common, 1.25×), **Sable** (Rare, 1.6×), **Cinder** (Epic, 2.1×),
    **Halcyon** (Legendary, 3.0×).
 
 Gems, pickaxe level, discoveries and the equipped gem persist in a DataStore
-(`HiddenGems_v1`). The server saves on leave and every 90 seconds; load/save failures are
-logged and never block play.
+(`HiddenGems_v1`). The server saves on leave and every 90 seconds. If the save cannot be read
+(two attempts), the session is still playable but **writes are disabled** for it, so a
+transient DataStore failure cannot replace real progress with a fresh state; `SaveRules.luau`
+and its spec pin that decision.
 
 ## Files
 
 | Path | What it owns |
 | --- | --- |
 | `src/shared/Mining.luau` | Pure rarity table, roster, pickaxe ladder, power and reward math. |
+| `src/shared/SaveRules.luau` | Pure save policy: never overwrite an unreadable save. |
 | `src/server/Main.server.luau` | World, veins, prompts, shop, player state, DataStore. |
 | `src/client/Main.client.luau` | HUD, hint and discovery toasts built in code. |
-| `tests/Mining.spec.luau` | Headless checks for every pure function. |
+| `tests/Mining.spec.luau` | Headless checks for the mining/roster functions. |
+| `tests/SaveRules.spec.luau` | Headless checks for the no-overwrite save policy. |
 | `default.project.json` | Rojo map: shared, server and client scripts. |
 
 There are no RemoteEvents or RemoteFunctions. ProximityPrompts are server-side and pass only
@@ -42,7 +48,7 @@ From the repository root (the toolchain lives in `.tools/`):
 ```bash
 .tools/rojo build projects/hidden-gems/default.project.json -o "projects/hidden-gems/build/Hidden Gems.rbxlx"
 .tools/luau-analyze --mode=strict projects/hidden-gems/src/shared projects/hidden-gems/tests
-(cd projects/hidden-gems && ../../.tools/luau tests/Mining.spec.luau)
+(cd projects/hidden-gems && ../../.tools/luau tests/Mining.spec.luau && ../../.tools/luau tests/SaveRules.spec.luau)
 ```
 
 Or run the repository's own verifier, which does all three:
