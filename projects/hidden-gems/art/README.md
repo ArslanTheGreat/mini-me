@@ -9,17 +9,15 @@ gameplay" label; it is not a screen recording.
 Frames, corners and gradients. The place itself is a blocky Roblox map, not this painterly
 concept environment. Nothing here is a screenshot or a capture of Roblox.
 
-| File | Subject |
-| --- | --- |
-| `mica-portrait.jpg` | Mica, Common |
-| `sable-portrait.jpg` | Sable, Rare |
-| `cinder-portrait.jpg` | Cinder, Epic |
-| `halcyon-portrait.jpg` | Halcyon, Legendary |
-| `mica-mining-key-art.jpg` | Mica mining a mint seam, key art |
-| `hidden-gems-concept-teaser.gif` | Animated concept teaser (480×270, 2.5 MB) |
-| `concept-teaser-poster.jpg` | Lightweight first-frame poster used by the README |
-| `make_teaser.py` | Reproduces the GIF from the stills with Pillow |
-| `ART_PROMPTS.md` | Prompts, tool provenance and the teaser recipe |
+The gallery and the canonical file list are in the [project README](../README.md#concept-art-not-in-game-screenshots).
+`make_teaser.py` reproduces the GIF from the stills and `ART_PROMPTS.md` records the prompts and
+tool provenance.
 
 These files are for the project's README, Discord updates and review. Keep the concept-art label
 when reposting them so nobody mistakes them for gameplay evidence.
+
+## Use
+
+The characters and these illustrations were created for this project; they contain no
+third-party franchise characters. No separate open-source license is granted for the art files:
+ask the repository owner before reusing them outside this repository or its promotion.

@@ -108,4 +108,6 @@ for i, (path, name, sub, hero) in enumerate(SCENES, 1):
 
 out = ART / "hidden-gems-concept-teaser.gif"
 frames[0].save(out, save_all=True, append_images=frames[1:], duration=110, loop=0, optimize=True)
-print(out, out.stat().st_size, "bytes", len(frames), "frames")
+# GIF optimization can merge identical frames; report what the saved file actually contains.
+with Image.open(out) as saved:
+    print(out, out.stat().st_size, "bytes", saved.n_frames, "displayed frames")

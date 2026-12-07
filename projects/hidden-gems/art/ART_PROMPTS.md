@@ -20,8 +20,8 @@ text, no logos, no watermark, no existing franchise characters"):
 
 The Mica key art was edited from an earlier draft to replace an orange hard hat and blonde hair
 with Mica's teal bob and brass headlamp. Cinder was edited to replace black armor and bare
-shoulders with a fully covering forge jacket and iron shoulder guard so the art matches the
-character description.
+shoulders with a high-collared dark forge jacket and an iron shoulder guard, matching the
+character description; the jacket has an open collar, not a sealed neckline.
 
 ## Teaser recipe
 

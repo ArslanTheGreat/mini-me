@@ -50,6 +50,13 @@ class ConceptArtTests(unittest.TestCase):
         for link in links:
             self.assertTrue((README.parent / link).is_file(), link)
 
+    def test_teaser_builder_compiles(self) -> None:
+        script = ART / "make_teaser.py"
+        source = script.read_text(encoding="utf-8")
+        compile(source, str(script), "exec")
+        self.assertIn("optimize=True", source)
+        self.assertIn("CONCEPT ART · NOT GAMEPLAY", source)
+
     def test_art_readme_keeps_the_non_gameplay_label(self) -> None:
         text = (ART / "README.md").read_text(encoding="utf-8")
         self.assertIn("Nothing here is a screenshot", text)
