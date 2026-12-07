@@ -273,9 +273,27 @@ class PipelineTests(unittest.TestCase):
 
         name = run.thread_name()
 
-        self.assertTrue(name.startswith("Demo · "), name)
-        self.assertIn("UTC", name)
+        self.assertRegex(name, r"^Demo · \d{2}:\d{2}:\d{2} UTC$")
         self.assertEqual(run.thread_name(), name)
+
+    def test_two_runs_in_the_same_minute_differ_by_seconds(self) -> None:
+        first = self.pipeline(discord=FakeDiscord())
+        second = self.pipeline(discord=FakeDiscord())
+        for run in (first, second):
+            run.title = "Hidden Gems"
+            run.topic = "map details"
+
+        with mock.patch.object(
+            pipeline.time, "strftime", side_effect=["05:50:18", "05:50:19"]
+        ):
+            self.assertEqual(
+                first.thread_name(), "Hidden Gems — map details · 05:50:18 UTC"
+            )
+            self.assertEqual(
+                second.thread_name(), "Hidden Gems — map details · 05:50:19 UTC"
+            )
+
+        self.assertNotEqual(first.thread_name(), second.thread_name())
 
     def test_build_queue_takes_the_thread_topic_from_the_first_task(self) -> None:
         initiative = self.base / "init.md"

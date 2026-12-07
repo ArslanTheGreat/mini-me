@@ -241,11 +241,12 @@ class Pipeline:
     def thread_name(self) -> str:
         """A thread name that says what the run is about, not just how it is numbered.
 
-        "Hidden Gems — map details · 05:45 UTC" is readable in a channel list of ten threads;
-        "20261207T054547Z-hidden-gems" is not. The time keeps two runs apart.
+        "Hidden Gems — map details · 05:50:18 UTC" is readable in a channel list of ten
+        threads; "20261207T054547Z-hidden-gems" is not. The time keeps two runs apart, down to
+        the second so two runs started in the same minute still differ.
         """
         if self._thread_name is None:
-            stamp = time.strftime("%H:%M", time.gmtime())
+            stamp = time.strftime("%H:%M:%S", time.gmtime())
             title = self.title or (self.slug or "pipeline").replace("-", " ").title()
             label = f"{title} — {self.topic}" if self.topic else title
             self._thread_name = f"{label} · {stamp} UTC"[:100]
