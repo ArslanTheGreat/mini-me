@@ -1,0 +1,58 @@
+{
+  "version": "3.0.0",
+  "mode": "autopilot",
+  "gated_actions": [
+    "publish",
+    "post",
+    "upload",
+    "deploy",
+    "ad_spend",
+    "purchase",
+    "marketplace_transaction",
+    "credit_redemption",
+    "campaign_launch",
+    "budget_change",
+    "account_purchase",
+    "live_key_use"
+  ],
+  "prohibited_actions": [
+    "live_order_routing",
+    "automated_account_creation",
+    "aged_account_purchase",
+    "bot_farm_operation",
+    "metadata_spoofing",
+    "copyright_asset_reproduction",
+    "trademark_asset_reproduction",
+    "artist_style_replication",
+    "scrape_unauthorized_stream"
+  ],
+  "simulation_only_departments": ["trading"],
+  "simulation_actions": ["simulate", "backtest", "paper_trade", "model_evaluate", "model_use"],
+  "departments": {
+    "roblox": {
+      "monthly_api_usd_cap": 25.0,
+      "monthly_ad_credit_cap": 200,
+      "daily_ad_credit_cap": 20
+    },
+    "ai-videos": {
+      "monthly_api_usd_cap": 20.0,
+      "monthly_ad_credit_cap": 0,
+      "daily_ad_credit_cap": 0
+    },
+    "clipping": {
+      "monthly_api_usd_cap": 10.0,
+      "monthly_ad_credit_cap": 0,
+      "daily_ad_credit_cap": 0
+    },
+    "tiktok-shop": {
+      "monthly_api_usd_cap": 25.0,
+      "monthly_ad_credit_cap": 0,
+      "daily_ad_credit_cap": 0
+    },
+    "trading": {
+      "monthly_api_usd_cap": 5.0,
+      "monthly_ad_credit_cap": 0,
+      "daily_ad_credit_cap": 0
+    }
+  }
+}

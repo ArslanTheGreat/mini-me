@@ -1,0 +1,33 @@
+# Secrets — never committed, never logged
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Journal is local runtime state; `lead.py init` recreates it
+journal/*.db
+journal/*.db-wal
+journal/*.db-shm
+journal/log.md
+journal/halted/
+
+# Overnight run state and artifacts (digests/ is tracked)
+state/
+
+# Generated media and drafts
+renders/
+*.mp4
+*.wav
+*.png.tmp
+
+# Downloaded Roblox toolchain (scripts/setup_tools.sh) and generated builds
+.tools/
+build/
+*.rbxlx
+*.rbxl
+captures/
+research/cache/

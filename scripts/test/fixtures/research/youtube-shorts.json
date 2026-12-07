@@ -1,0 +1,216 @@
+{
+  "_note": "Hand-built from the documented YouTube Data API v3 schema (searchListResponse + videoListResponse). No API key was available in this environment to capture a live response; ids, channels and counts are synthetic. Delete this note if you replace it with a real capture.",
+  "search": {
+    "kind": "youtube#searchListResponse",
+    "etag": "synthetic-etag",
+    "regionCode": "US",
+    "pageInfo": { "totalResults": 6, "resultsPerPage": 6 },
+    "items": [
+      {
+        "kind": "youtube#searchResult",
+        "etag": "synthetic-etag-2",
+        "id": { "kind": "youtube#video", "videoId": "sh0rt002" },
+        "snippet": {
+          "publishedAt": "2026-11-22T18:15:00Z",
+          "channelId": "UCsynthetic002",
+          "title": "How I make 10 AI videos a day with one prompt",
+          "description": "workflow",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/sh0rt002/default.jpg",
+              "width": 120,
+              "height": 90
+            }
+          },
+          "channelTitle": "prompt desk",
+          "liveBroadcastContent": "none",
+          "publishTime": "2026-11-22T18:15:00Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "synthetic-etag-3",
+        "id": { "kind": "youtube#video", "videoId": "sh0rt003" },
+        "snippet": {
+          "publishedAt": "2026-11-24T11:40:00Z",
+          "channelId": "UCsynthetic003",
+          "title": "Top 5 AI video tools that actually work",
+          "description": "tools",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/sh0rt003/default.jpg",
+              "width": 120,
+              "height": 90
+            }
+          },
+          "channelTitle": "toolbench",
+          "liveBroadcastContent": "none",
+          "publishTime": "2026-11-24T11:40:00Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "synthetic-etag-1",
+        "id": { "kind": "youtube#video", "videoId": "sh0rt001" },
+        "snippet": {
+          "publishedAt": "2026-11-20T09:00:00Z",
+          "channelId": "UCsynthetic001",
+          "title": "POV: your AI video goes viral overnight",
+          "description": "story",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/sh0rt001/default.jpg",
+              "width": 120,
+              "height": 90
+            }
+          },
+          "channelTitle": "slop lab",
+          "liveBroadcastContent": "none",
+          "publishTime": "2026-11-20T09:00:00Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "synthetic-etag-4",
+        "id": { "kind": "youtube#video", "videoId": "sh0rt004" },
+        "snippet": {
+          "publishedAt": "2026-11-25T07:05:00Z",
+          "channelId": "UCsynthetic004",
+          "title": "3 things nobody tells you about AI video",
+          "description": "list",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/sh0rt004/default.jpg",
+              "width": 120,
+              "height": 90
+            }
+          },
+          "channelTitle": "slop lab",
+          "liveBroadcastContent": "none",
+          "publishTime": "2026-11-25T07:05:00Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "synthetic-etag-5",
+        "id": { "kind": "youtube#video", "videoId": "sh0rt005" },
+        "snippet": {
+          "publishedAt": "2026-11-26T20:30:00Z",
+          "channelId": "UCsynthetic005",
+          "title": "Why did your AI video flop? (and how to fix it)",
+          "description": "postmortem",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/sh0rt005/default.jpg",
+              "width": 120,
+              "height": 90
+            }
+          },
+          "channelTitle": "after action",
+          "liveBroadcastContent": "none",
+          "publishTime": "2026-11-26T20:30:00Z"
+        }
+      },
+      {
+        "kind": "youtube#searchResult",
+        "etag": "synthetic-etag-6",
+        "id": { "kind": "youtube#video", "videoId": "sh0rt006" },
+        "snippet": {
+          "publishedAt": "2026-11-27T13:45:00Z",
+          "channelId": "UCsynthetic006",
+          "title": "AI video editing in 60 seconds",
+          "description": "speedrun",
+          "thumbnails": {
+            "default": {
+              "url": "https://i.ytimg.com/vi/sh0rt006/default.jpg",
+              "width": 120,
+              "height": 90
+            }
+          },
+          "channelTitle": "cut quick",
+          "liveBroadcastContent": "none",
+          "publishTime": "2026-11-27T13:45:00Z"
+        }
+      }
+    ]
+  },
+  "videos": {
+    "kind": "youtube#videoListResponse",
+    "etag": "synthetic-etag",
+    "pageInfo": { "totalResults": 6, "resultsPerPage": 6 },
+    "items": [
+      {
+        "kind": "youtube#video",
+        "etag": "synthetic-video-1",
+        "id": "sh0rt001",
+        "contentDetails": { "duration": "PT32S", "dimension": "2d", "definition": "hd", "caption": "false" },
+        "statistics": {
+          "viewCount": "1200000",
+          "likeCount": "90000",
+          "favoriteCount": "0",
+          "commentCount": "1200"
+        }
+      },
+      {
+        "kind": "youtube#video",
+        "etag": "synthetic-video-2",
+        "id": "sh0rt002",
+        "contentDetails": { "duration": "PT1M2S", "dimension": "2d", "definition": "hd", "caption": "false" },
+        "statistics": {
+          "viewCount": "800000",
+          "likeCount": "40000",
+          "favoriteCount": "0",
+          "commentCount": "640"
+        }
+      },
+      {
+        "kind": "youtube#video",
+        "etag": "synthetic-video-3",
+        "id": "sh0rt003",
+        "contentDetails": { "duration": "PT58S", "dimension": "2d", "definition": "hd", "caption": "false" },
+        "statistics": {
+          "viewCount": "500000",
+          "likeCount": "22000",
+          "favoriteCount": "0",
+          "commentCount": "410"
+        }
+      },
+      {
+        "kind": "youtube#video",
+        "etag": "synthetic-video-4",
+        "id": "sh0rt004",
+        "contentDetails": { "duration": "PT45S", "dimension": "2d", "definition": "hd", "caption": "false" },
+        "statistics": {
+          "viewCount": "300000",
+          "likeCount": "12000",
+          "favoriteCount": "0",
+          "commentCount": "260"
+        }
+      },
+      {
+        "kind": "youtube#video",
+        "etag": "synthetic-video-5",
+        "id": "sh0rt005",
+        "contentDetails": { "duration": "PT75S", "dimension": "2d", "definition": "hd", "caption": "false" },
+        "statistics": {
+          "viewCount": "200000",
+          "likeCount": "9000",
+          "favoriteCount": "0",
+          "commentCount": "180"
+        }
+      },
+      {
+        "kind": "youtube#video",
+        "etag": "synthetic-video-6",
+        "id": "sh0rt006",
+        "contentDetails": { "duration": "PT60S", "dimension": "2d", "definition": "hd", "caption": "false" },
+        "statistics": {
+          "viewCount": "100000",
+          "likeCount": "4000",
+          "favoriteCount": "0",
+          "commentCount": "95"
+        }
+      }
+    ]
+  }
+}

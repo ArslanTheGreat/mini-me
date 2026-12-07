@@ -1,0 +1,5 @@
+std = "roblox"
+
+[lints]
+# The template and generated game code use PascalCase modules and typed tables.
+mixed_table = "allow"

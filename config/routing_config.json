@@ -1,0 +1,58 @@
+{
+  "version": "3.0.0",
+  "orchestrator": {
+    "provider": "anthropic",
+    "model": "claude-opus-class",
+    "assignments": ["interview", "architecture", "playbook_authoring", "sign_off_synthesis"],
+    "pricing": {
+      "input_usd_per_1k_tokens": 0.0,
+      "output_usd_per_1k_tokens": 0.0
+    }
+  },
+  "tiers": [
+    {
+      "id": "tier1",
+      "name": "free-worker",
+      "provider": "deepseek",
+      "model": "deepseek-v4.1-flash",
+      "monthly_cost_usd": 0,
+      "assignments": ["boilerplate", "formatting", "linting", "unit_tests", "log_condensation", "diffs"],
+      "pricing": {
+        "input_usd_per_1k_tokens": 0.0,
+        "output_usd_per_1k_tokens": 0.0
+      }
+    },
+    {
+      "id": "tier2",
+      "name": "logic-worker",
+      "provider": "moonshot",
+      "model": "kimi-k3.1-pro",
+      "monthly_cost_usd": 10,
+      "assignments": ["luau_systems", "python_tools", "remotion_compositions", "bpy_scripts", "spec_validation"],
+      "pricing": {
+        "input_usd_per_1k_tokens": 0.0,
+        "output_usd_per_1k_tokens": 0.0
+      }
+    },
+    {
+      "id": "local",
+      "name": "local-quantized",
+      "provider": "local",
+      "model": "gguf-int4",
+      "monthly_cost_usd": 0,
+      "assignments": ["video_generation", "frame_extraction", "audio_stems"],
+      "pricing": {
+        "input_usd_per_1k_tokens": 0.0,
+        "output_usd_per_1k_tokens": 0.0
+      }
+    }
+  ],
+  "reviewer": {
+    "model": "kimi-k3.1-pro",
+    "cross_review_by": "deepseek-v4.1-flash",
+    "rubric_source": "playbooks/<dept>.md#done-means",
+    "on_fail": "requeue_worker",
+    "max_attempts": 2,
+    "escalate_to": "lead"
+  }
+}

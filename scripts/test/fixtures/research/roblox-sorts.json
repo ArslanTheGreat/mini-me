@@ -1,0 +1,121 @@
+{
+  "header": {
+    "sorts": null,
+    "layoutData": {}
+  },
+  "sorts": [
+    {
+      "sortId": "filters_v5",
+      "contentType": "Filters",
+      "games": []
+    },
+    {
+      "sortId": "top-trending",
+      "contentType": "Games",
+      "sortDisplayName": "Top Trending",
+      "games": [
+        {
+          "name": "Snipe For Animals",
+          "rootPlaceId": 134649509355224,
+          "universeId": 10776692342,
+          "playerCount": 137659,
+          "totalUpVotes": 78929,
+          "totalDownVotes": 3035,
+          "genreL1": "Simulation",
+          "isSponsored": false
+        },
+        {
+          "name": "Half Punch",
+          "rootPlaceId": 73547227876007,
+          "universeId": 10773149360,
+          "playerCount": 60530,
+          "totalUpVotes": 168410,
+          "totalDownVotes": 13879,
+          "genreL1": "Action",
+          "isSponsored": false
+        },
+        {
+          "name": "[\ud83d\ude87] Find The Anomaly",
+          "rootPlaceId": 104950695908342,
+          "universeId": 10774254581,
+          "playerCount": 21429,
+          "totalUpVotes": 26159,
+          "totalDownVotes": 3411,
+          "genreL1": "Survival",
+          "isSponsored": false
+        },
+        {
+          "name": "Draw Me! \ud83c\udfa8",
+          "rootPlaceId": 80898524797320,
+          "universeId": 7628118889,
+          "playerCount": 33369,
+          "totalUpVotes": 143108,
+          "totalDownVotes": 21845,
+          "genreL1": "Party & Casual",
+          "isSponsored": false
+        },
+        {
+          "name": "Silent Killer Simulator",
+          "rootPlaceId": 120256203702735,
+          "universeId": 10774753641,
+          "playerCount": 24406,
+          "totalUpVotes": 22414,
+          "totalDownVotes": 4641,
+          "genreL1": "Shooter",
+          "isSponsored": false
+        },
+        {
+          "name": "[CHAPTER 2] Jupiter Incident: 2011",
+          "rootPlaceId": 71816964379167,
+          "universeId": 10778750266,
+          "playerCount": 15363,
+          "totalUpVotes": 10680,
+          "totalDownVotes": 1867,
+          "genreL1": "Survival",
+          "isSponsored": false
+        },
+        {
+          "name": "[REVAMP!] Southwest Florida",
+          "rootPlaceId": 5104202731,
+          "universeId": 1769712451,
+          "playerCount": 10538,
+          "totalUpVotes": 748578,
+          "totalDownVotes": 82733,
+          "genreL1": "Simulation",
+          "isSponsored": false
+        },
+        {
+          "name": "untitled monkey game",
+          "rootPlaceId": 78203199643918,
+          "universeId": 10777305926,
+          "playerCount": 52237,
+          "totalUpVotes": 40339,
+          "totalDownVotes": 8571,
+          "genreL1": "Survival",
+          "isSponsored": false
+        },
+        {
+          "name": "Grow Wings!",
+          "rootPlaceId": 135213262003668,
+          "universeId": 10775233577,
+          "playerCount": 25404,
+          "totalUpVotes": 56007,
+          "totalDownVotes": 2119,
+          "genreL1": "Simulation",
+          "isSponsored": false
+        },
+        {
+          "name": "DON'T TRUST YOUR FRIENDS [SKINWALKER]",
+          "rootPlaceId": 123104944483519,
+          "universeId": 10773898062,
+          "playerCount": 18614,
+          "totalUpVotes": 3114,
+          "totalDownVotes": 612,
+          "genreL1": "Survival",
+          "isSponsored": false
+        }
+      ]
+    }
+  ],
+  "nextSortsPageToken": null
+}

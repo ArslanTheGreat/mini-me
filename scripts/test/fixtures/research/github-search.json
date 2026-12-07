@@ -1,0 +1,30 @@
+{
+  "total_count": 38,
+  "incomplete_results": false,
+  "items": [
+    {
+      "full_name": "Nimblz/MineStuff",
+      "stargazers_count": 5,
+      "html_url": "https://github.com/Nimblz/MineStuff",
+      "description": "Open source Roblox mining game",
+      "updated_at": "2026-10-19T06:35:57Z",
+      "topics": []
+    },
+    {
+      "full_name": "Blizz606/MiningGame",
+      "stargazers_count": 2,
+      "html_url": "https://github.com/Blizz606/MiningGame",
+      "description": "The Roblox mining Game ",
+      "updated_at": "2026-09-13T10:45:43Z",
+      "topics": []
+    },
+    {
+      "full_name": "ToniGit-max/Roblox-Mars-Mining",
+      "stargazers_count": 1,
+      "html_url": "https://github.com/ToniGit-max/Roblox-Mars-Mining",
+      "description": "Motherload-style 3D mining game in Roblox",
+      "updated_at": "2026-09-01T13:26:08Z",
+      "topics": []
+    }
+  ]
+}

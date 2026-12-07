@@ -1,0 +1,667 @@
+#!/usr/bin/env python3
+"""Document in, built and verified Roblox place out — the whole chain, unattended.
+
+    intake -> research -> plan (orchestrator) -> workers -> reviewer
+    -> materialize -> rojo build + strict Luau check + specs
+    -> playtest + capture review (Windows harness)
+    -> fix cycle -> publish (Shield autopilot)
+
+Each stage journals to the same ledger as the rest of the system. Model calls inside the
+plan stage are charged to the department's API cap by ``overnight.Runner``; a cap halt stops
+the pipeline instead of overspending.
+
+Examples
+--------
+    python3 scripts/pipeline.py run proposal.pdf --department roblox --dry-run
+    python3 scripts/pipeline.py run initiatives/hidden-gems.md --playtest --publish
+    python3 scripts/pipeline.py run initiatives/hidden-gems.md --skip-research --iterations 1
+
+Exit codes: 0 complete, 3 stopped (needs a human, a tool, or a visual review), 2 config error.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shlex
+import subprocess
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import overnight  # noqa: E402
+from lib import actions, journal, roblox  # noqa: E402
+
+EXIT_OK = 0
+EXIT_CONFIG = 2
+EXIT_STOPPED = 3
+
+INITIATIVE_DIR = ROOT / "initiatives"
+RESEARCH_DIR = ROOT / "research"
+DIGEST_DIR = ROOT / "digests"
+WORK_DIR = ROOT / "state" / "pipeline"
+PROJECTS_DIR = ROOT / "projects"
+PLAYTEST_PS1 = ROOT / "scripts" / "playtest" / "run_playtest.ps1"
+REVIEW_CLI = ROOT / "scripts" / "playtest" / "review_captures.py"
+MCP_CLI = ROOT / "scripts" / "playtest" / "mcp_playtest.py"
+EVIDENCE_LIMIT = 12_000
+
+
+class PipelineError(Exception):
+    """A stage cannot continue; the message is the operator-facing reason."""
+
+
+def slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def _suite(*args: str, timeout: int = 3600, cwd: Path | None = None) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        [sys.executable, *args], cwd=str(cwd or ROOT), capture_output=True, text=True, timeout=timeout
+    )
+
+
+def looks_like_initiative(path: Path) -> bool:
+    if path.suffix.lower() not in (".md", ".txt"):
+        return False
+    try:
+        return path.read_text(encoding="utf-8", errors="replace").lstrip().startswith("---")
+    except OSError:
+        return False
+
+
+class Pipeline:
+    def __init__(
+        self,
+        *,
+        department: str = "roblox",
+        slug: str | None = None,
+        dry_run: bool = False,
+        project: Path | None = None,
+        work_dir: Path | None = None,
+        digests: Path | None = None,
+        trends_limit: int = 30,
+        max_tasks: int = 8,
+        iterations: int = 2,
+        publish: bool = False,
+        playtest: bool = False,
+        skip_research: bool = False,
+        playtest_mode: str = "auto",
+        playtest_cmd: str | None = None,
+        playtest_minutes: int = 3,
+        mode: str | None = None,
+        notify: bool = False,
+        db_path: str | Path | None = None,
+        md_path: str | Path | None = None,
+        halt_dir: str | Path | None = None,
+        rules_path: str | Path | None = None,
+        author: str = "pipeline",
+    ) -> None:
+        self.department = department
+        self.slug = slug
+        self.dry_run = dry_run
+        self.project = Path(project).expanduser() if project else None
+        self.work_dir = Path(work_dir).expanduser() if work_dir else WORK_DIR
+        self.digests = Path(digests).expanduser() if digests else DIGEST_DIR
+        self.trends_limit = trends_limit
+        self.max_tasks = max_tasks
+        self.iterations = max(1, iterations)
+        self.publish = publish
+        self.playtest = playtest
+        self.skip_research = skip_research
+        self.playtest_mode = playtest_mode
+        self.playtest_cmd = playtest_cmd
+        self.playtest_minutes = playtest_minutes
+        self.mode = mode
+        self.notify = notify
+        self.db_path = db_path
+        self.md_path = md_path
+        self.halt_dir = halt_dir
+        self.rules_path = rules_path
+        self.author = author
+
+        self.stages: list[dict[str, Any]] = []
+        self.status = "running"
+        self.reason = ""
+
+    # ------------------------------------------------------------------ journal
+    def note(self, stage: str, summary: str, **payload: Any) -> None:
+        self.stages.append({"stage": stage, "summary": summary})
+        journal.log_event(
+            f"pipeline_{stage}",
+            summary,
+            actor=self.author,
+            department=self.department,
+            payload=payload or None,
+            db_path=self.db_path,
+            md_path=self.md_path,
+        )
+
+    # ------------------------------------------------------------------- intake
+    def intake(self, source: Path) -> Path:
+        if looks_like_initiative(source):
+            self.note("intake", f"using existing initiative {source.name}", path=str(source))
+            return source
+        slug = self.slug or slugify(source.stem)
+        target = INITIATIVE_DIR / f"{slug}.md"
+        if target.exists():
+            self.note("intake", f"reusing {target.relative_to(ROOT)}", path=str(target))
+            return target
+        result = _suite(
+            "scripts/intake.py", "doc", str(source), "--department", self.department,
+            "--slug", slug, "--out", str(target),
+        )
+        if result.returncode != 0 or not target.exists():
+            raise PipelineError(f"intake failed: {(result.stderr or result.stdout).strip()[:400]}")
+        self.note("intake", f"{source.name} -> {target.relative_to(ROOT)}", path=str(target))
+        return target
+
+    # ----------------------------------------------------------------- research
+    def research(self, initiative: Path) -> Path:
+        if self.skip_research:
+            self.note("research_skipped", "--skip-research: planning from the brief alone")
+            return initiative
+        slug = self.slug or slugify(initiative.stem)
+        out = RESEARCH_DIR / f"{slug}.md"
+        if out.exists():
+            self.note("research", f"reusing {out.relative_to(ROOT)}", path=str(out))
+        else:
+            result = _suite(
+                "scripts/research.py", "brief", "--initiative", str(initiative),
+                "--out", str(out), "--limit", str(self.trends_limit),
+                "--department", self.department,
+            )
+            if result.returncode != 0 or not out.exists():
+                # Research is evidence, not a dependency: a network outage must not block
+                # a build that is otherwise funded and ready. The digest still says so.
+                self.note(
+                    "research_failed",
+                    f"research unavailable: {(result.stderr or result.stdout).strip()[:300]}",
+                )
+                return initiative
+            self.note("research", f"evidence brief at {out.relative_to(ROOT)}", path=str(out))
+        return self.planning_initiative(initiative, out)
+
+    def planning_initiative(self, initiative: Path, evidence: Path) -> Path:
+        """The initiative the orchestrator reads: original brief plus collected evidence."""
+        slug = self.slug or slugify(initiative.stem)
+        text = initiative.read_text(encoding="utf-8")
+        brief = evidence.read_text(encoding="utf-8")
+        clipped = brief[:EVIDENCE_LIMIT]
+        note = "\n\n> Truncated here; the full brief is at `{}`.\n".format(
+            evidence.relative_to(ROOT) if evidence.is_relative_to(ROOT) else evidence
+        ) if len(brief) > EVIDENCE_LIMIT else "\n"
+        body = (
+            text.rstrip()
+            + "\n\n## Research evidence (collected automatically)\n\n"
+            + "Use these findings when planning. Cite the URL for any claim you repeat; do not\n"
+            + "invent numbers that are not in this evidence.\n\n"
+            + clipped + note
+        )
+        path = self.work_dir / slug / f"{slug}.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(body, encoding="utf-8")
+        self.note("research", f"planning brief prepared ({len(body)} chars)", path=str(path))
+        return path
+
+    # --------------------------------------------------------------- plan+build
+    def build_queue(self, initiative: Path, iteration: int) -> dict[str, Any]:
+        runner = overnight.Runner(
+            overnight.load_initiative(initiative),
+            dry_run=self.dry_run,
+            max_tasks=self.max_tasks,
+            author=self.author,
+            notify=self.notify,
+            mode=self.mode,
+            db_path=self.db_path,
+            md_path=self.md_path,
+            halt_dir=self.halt_dir,
+            rules_path=self.rules_path,
+            state_dir=self.work_dir / "runs",
+            artifact_dir=self.work_dir / "artifacts",
+            digest_dir=self.digests,
+        )
+        result = runner.execute()
+        self.note(
+            "plan",
+            f"iteration {iteration}: {len(runner.tasks)} tasks, run {result['run_id']} -> {result['status']}",
+            run_id=result["run_id"],
+            digest=result["digest"],
+            tasks=[{"id": t.id, "tier": t.tier, "status": t.status} for t in runner.tasks],
+            usage=runner.usage,
+        )
+        return result
+
+    # --------------------------------------------------------------- materialize
+    def project_dir(self, title: str | None) -> Path:
+        if self.project:
+            return self.project.resolve()
+        slug = self.slug or slugify(title or "roblox-game")
+        return (PROJECTS_DIR / slug).resolve()
+
+    def materialize(self, result: dict[str, Any], project: Path, title: str | None) -> list[Path]:
+        if not (project / "default.project.json").is_file():
+            roblox.scaffold(project, title or "Roblox Prototype")
+            self.note("scaffold", f"Rojo project at {project}", path=str(project))
+        written: list[Path] = []
+        prose = 0
+        for task in result["tasks"]:
+            artifact = task.get("artifact")
+            if task.get("status") != "done" or not artifact or not Path(artifact).is_file():
+                continue
+            text = Path(artifact).read_text(encoding="utf-8")
+            if "-- file:" not in text:
+                # Specs, notes and dry-run placeholders are prose on purpose; not an error.
+                prose += 1
+                continue
+            try:
+                written.extend(roblox.materialize(text, project))
+            except roblox.ArtifactError as exc:
+                self.note("materialize_failed", f"{task['id']}: {exc}", task=task["id"])
+        summary = f"{len(written)} Luau file(s) written into {project.name}"
+        if prose:
+            summary += f" ({prose} artifact(s) had no code blocks)"
+        self.note(
+            "materialize",
+            summary,
+            files=[str(path.relative_to(project)) for path in written],
+        )
+        return written
+
+    # -------------------------------------------------------------------- verify
+    def verify(self, project: Path) -> roblox.Verification | None:
+        try:
+            verification = roblox.verify(project)
+        except roblox.ToolMissing as exc:
+            self.status = "stopped"
+            self.reason = str(exc)
+            self.note("verify_unavailable", str(exc))
+            return None
+        except roblox.ArtifactError as exc:
+            self.status = "stopped"
+            self.reason = str(exc)
+            self.note("verify_failed", str(exc))
+            return None
+        for item in verification.results:
+            self.note(
+                "verify" if item.ok else "verify_failed",
+                f"{item.tool}: {'ok' if item.ok else 'failed'}",
+                detail=item.detail(limit=400),
+            )
+        return verification
+
+    # ------------------------------------------------------------------ playtest
+    def place_file(self, project: Path) -> Path | None:
+        builds = sorted((project / "build").glob("*.rbxl*"), key=lambda p: p.stat().st_mtime)
+        return builds[-1] if builds else None
+
+    def resolve_playtest_backend(self) -> str | None:
+        """Which playtest path this host can actually run.
+
+        `mcp` delegates to Roblox Studio's built-in MCP server through the operator's
+        MCP-capable model client: it plays the place and sees the viewport itself, so no
+        separate vision model is needed when that client is multimodal. `harness` is the
+        recorder + frame-review fallback.
+        """
+        if self.playtest_mode in ("mcp", "harness"):
+            return self.playtest_mode
+        if os.environ.get("LEAD_MCP_PLAYTEST_CMD", "").strip():
+            return "mcp"
+        if os.name == "nt" or self.playtest_cmd:
+            return "harness"
+        return None
+
+    def run_playtest(self, project: Path) -> dict[str, Any] | None:
+        if not self.playtest:
+            self.note("playtest_skipped", "playtest not requested (--playtest)")
+            return None
+        place = self.place_file(project)
+        if place is None:
+            self.note("playtest_skipped", "no built place to play")
+            return None
+        backend = self.resolve_playtest_backend()
+        if backend is None:
+            # No Studio here and no MCP client: say so instead of inventing a pass.
+            self.note(
+                "playtest_unavailable",
+                "no playtest backend: set LEAD_MCP_PLAYTEST_CMD (Studio MCP client) "
+                "or run on a Windows machine with Studio + ffmpeg",
+            )
+            return None
+        out = project / "captures"
+        out.mkdir(parents=True, exist_ok=True)
+        if backend == "mcp":
+            return self._playtest_mcp(place, out)
+        return self._playtest_harness(place, out)
+
+    def _playtest_mcp(self, place: Path, out: Path) -> dict[str, Any]:
+        playbook = ROOT / "playbooks" / f"{self.department}.md"
+        argv = [
+            sys.executable, str(MCP_CLI), str(place), "--out", str(out),
+            "--minutes", str(self.playtest_minutes), "--keep-prompt",
+        ]
+        if playbook.is_file():
+            argv += ["--playbook", str(playbook)]
+        return self._playtest_run(argv, out, "Studio MCP")
+
+    def _playtest_harness(self, place: Path, out: Path) -> dict[str, Any]:
+        if os.name == "nt" and not self.playtest_cmd:
+            argv = [
+                "powershell", "-ExecutionPolicy", "Bypass", "-File", str(PLAYTEST_PS1),
+                "-PlacePath", str(place), "-OutDir", str(out),
+                "-Minutes", str(self.playtest_minutes),
+            ]
+        else:
+            argv = [
+                part.replace("{place}", str(place)).replace("{out}", str(out))
+                for part in shlex.split(self.playtest_cmd or "")
+            ]
+        recorded = self._run_playtest_command(argv, "recorder")
+        if recorded is None:
+            return {"verdict": "error", "failing": ["the recorder could not start"]}
+        manifest = out / "manifest.json"
+        if not manifest.exists():
+            return {"verdict": "error", "failing": ["no manifest.json produced"]}
+        review = _suite(
+            str(REVIEW_CLI), str(manifest), "--out", str(out / "review-request.md"),
+            "--emit", str(out / "review.json"),
+        )
+        return self._verdict(out, review.returncode, review.stdout, review.stderr, "frame review")
+
+    def _run_playtest_command(self, argv: list[str], label: str):
+        try:
+            proc = subprocess.run(argv, capture_output=True, text=True, timeout=3600)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            self.note("playtest_failed", f"{label}: {type(exc).__name__}: {exc}"[:300])
+            return None
+        self.note(
+            "playtest",
+            f"{label} exit {proc.returncode}",
+            stdout=(proc.stdout or "")[-600:],
+            stderr=(proc.stderr or "")[-600:],
+        )
+        return proc
+
+    def _playtest_run(self, argv: list[str], out: Path, label: str) -> dict[str, Any]:
+        proc = self._run_playtest_command(argv, label)
+        if proc is None:
+            return {"verdict": "error", "failing": [f"{label} could not start"]}
+        return self._verdict(out, proc.returncode, proc.stdout, proc.stderr, label)
+
+    def _verdict(
+        self, out: Path, code: int, stdout: str, stderr: str, label: str
+    ) -> dict[str, Any]:
+        """Exit code decides; review.json only fills in the detail."""
+        verdict: dict[str, Any] = {"verdict": "unreviewed", "failing": [], "notes": ""}
+        path = out / "review.json"
+        if path.exists():
+            try:
+                loaded = json.loads(path.read_text(encoding="utf-8"))
+                if isinstance(loaded, dict):
+                    verdict.update(loaded)
+            except json.JSONDecodeError:
+                pass
+        verdict["verdict"] = {0: "pass", 1: "fail", 3: "needs_review"}.get(code, "error")
+        if verdict["verdict"] == "fail" and not verdict.get("failing"):
+            verdict["failing"] = ["the playtest review rejected the build without naming a line"]
+        if verdict["verdict"] == "error":
+            verdict["failing"] = [(stderr or stdout or f"{label} failed").strip()[:300]]
+        self.note(
+            "playtest_review",
+            f"{label}: {verdict['verdict']}"
+            + (f" ({len(verdict.get('failing') or [])} failing)" if verdict.get("failing") else ""),
+            verdict=verdict,
+        )
+        return verdict
+
+    # ---------------------------------------------------------------- fix cycle
+    def fix_brief(self, base: Path, iteration: int, defects: list[str]) -> Path:
+        text = base.read_text(encoding="utf-8")
+        path = self.work_dir / (self.slug or slugify(base.stem)) / f"fix-{iteration}.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        body = (
+            text.rstrip()
+            + f"\n\n## Fix cycle {iteration}\n\n"
+            + "The previous build failed these checks. Fix exactly these, keep everything else:\n\n"
+            + "\n".join(f"- {line}" for line in defects)
+            + "\n\nProduce complete replacement files, not diffs. Every code block must start "
+            + "with `-- file: src/....luau`.\n"
+        )
+        path.write_text(body, encoding="utf-8")
+        self.note("fix_brief", f"iteration {iteration}: {len(defects)} defect(s)", path=str(path))
+        return path
+
+    # ------------------------------------------------------------------- publish
+    def publish_place(self, project: Path) -> None:
+        if not self.publish:
+            return
+        try:
+            result = actions.execute(
+                "publish",
+                project,
+                department=self.department,
+                note="pipeline publish",
+                dry_run=self.dry_run,
+                db_path=self.db_path,
+                md_path=self.md_path,
+                author=self.author,
+            )
+        except actions.ActionError as exc:
+            self.status = "stopped"
+            self.reason = str(exc)
+            self.note("publish_failed", str(exc)[:400])
+            return
+        self.note(
+            "publish",
+            "simulated" if result.simulated else f"published (version {result.version_number})",
+            result=result.as_dict(),
+        )
+
+    # ----------------------------------------------------------------------- run
+    def run(self, source: Path) -> dict[str, Any]:
+        title = None
+        initiative = self.intake(source)
+        if not self.slug:
+            parsed = overnight.load_initiative(initiative)
+            title = Path(parsed.path).stem.replace("-", " ").title()
+            self.slug = slugify(Path(parsed.path).stem)
+
+        evidence = self.research(initiative)
+        plan_source = evidence
+        project = self.project_dir(title)
+
+        iteration = 1
+        while iteration <= self.iterations and self.status == "running":
+            result = self.build_queue(plan_source, iteration)
+            self.materialize(result, project, title)
+            verification = self.verify(project)
+            if verification is None:
+                break
+            defects = [f"{item.tool}: {item.detail(200)}" for item in verification.failures()]
+            if defects:
+                plan_source = self.fix_brief(evidence, iteration, defects)
+                iteration += 1
+                continue
+
+            verdict = self.run_playtest(project)
+            if verdict is None:
+                break  # nothing played it; gameplay stays unverified and the report says so
+            if verdict["verdict"] == "pass":
+                break
+            if verdict["verdict"] != "fail":
+                self.status = "stopped"
+                self.reason = f"playtest {verdict['verdict']}: {verdict.get('notes', '')}"
+                break
+            plan_source = self.fix_brief(evidence, iteration, verdict.get("failing") or [])
+            iteration += 1
+
+        if self.status == "running" and iteration > self.iterations:
+            self.status = "stopped"
+            self.reason = f"no clean build after {self.iterations} iteration(s)"
+        if self.status == "running":
+            self.publish_place(project)
+        if self.status == "running":
+            self.status = "complete"
+        return self.report(project)
+
+    # -------------------------------------------------------------------- report
+    def report(self, project: Path) -> dict[str, Any]:
+        self.digests.mkdir(parents=True, exist_ok=True)
+        stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+        path = self.digests / f"pipeline-{stamp}-{self.slug or 'run'}.md"
+        place = self.place_file(project)
+        played = any(stage["stage"] == "playtest_review" for stage in self.stages)
+        lines = [
+            f"# Pipeline report — {self.slug or 'run'}",
+            "",
+            f"- Department: `{self.department}`",
+            f"- Mode: {'dry run' if self.dry_run else 'live'} · Shield `{self.mode or 'config default'}`",
+            f"- Status: **{self.status}**" + (f" — {self.reason}" if self.reason else ""),
+            f"- Project: `{project}`",
+            f"- Place file: `{place.name if place else 'none'}`",
+            "",
+            "## Stages",
+            "",
+            "| Stage | Outcome |",
+            "| --- | --- |",
+        ]
+        lines += [f"| {s['stage']} | {s['summary'].replace('|', '/')} |" for s in self.stages]
+        lines += [
+            "",
+            "## What is proven",
+            "",
+            "- The Rojo project builds, and pure Luau type-checks and passes its specs."
+            if place else "- Nothing was built.",
+        ]
+        if self.dry_run:
+            lines.append(
+                "- Dry run: the place is the Roblox template; no model wrote game code."
+            )
+        if played:
+            lines.append(
+                "- A playtest ran and the review returned a verdict; captures and the prompt are "
+                "in the project's `captures/` directory."
+            )
+        else:
+            lines += [
+                "",
+                "## What is NOT proven",
+                "",
+                "- **The game was never played.** No Studio, no capture, no visual verdict on this"
+                " host. Run `scripts/playtest/run_playtest.ps1` on the Windows machine, then feed"
+                " its manifest to `scripts/playtest/review_captures.py`.",
+                "- Fun, retention and feel cannot be checked by a compiler.",
+            ]
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        journal.log_event(
+            "pipeline_report",
+            f"{self.slug}: {self.status} -> {path.name}",
+            actor=self.author,
+            department=self.department,
+            payload={"status": self.status, "reason": self.reason, "project": str(project)},
+            db_path=self.db_path,
+            md_path=self.md_path,
+        )
+        return {
+            "status": self.status,
+            "reason": self.reason,
+            "project": str(project),
+            "place": str(place) if place else None,
+            "report": str(path),
+            "stages": self.stages,
+        }
+
+
+# --------------------------------------------------------------------------- CLI
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="pipeline", description="Document -> researched -> built -> tested Roblox place"
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    run = sub.add_parser("run", help="run every stage for one document or initiative")
+    run.add_argument("source", help="proposal (.pdf/.docx/.txt/.md) or an initiative file")
+    run.add_argument("--db", help="override ledger database path")
+    run.add_argument("--md", help="override Markdown mirror path")
+    run.add_argument("--halt-dir", help="override halt-marker directory")
+    run.add_argument("--rules", help="override shield rules path")
+    run.add_argument("--department", default="roblox")
+    run.add_argument("--slug")
+    run.add_argument("--project", help="project directory (default projects/<slug>)")
+    run.add_argument("--work-dir", default=str(WORK_DIR))
+    run.add_argument("--digests", default=str(DIGEST_DIR))
+    run.add_argument("--dry-run", action="store_true", help="no model calls, no network writes")
+    run.add_argument("--skip-research", action="store_true")
+    run.add_argument("--trends-limit", type=int, default=30)
+    run.add_argument("--max-tasks", type=int, default=8)
+    run.add_argument("--iterations", type=int, default=2)
+    run.add_argument("--playtest", action="store_true", help="play and review the build")
+    run.add_argument(
+        "--playtest-backend",
+        dest="playtest_mode",
+        choices=("auto", "mcp", "harness"),
+        default="auto",
+        help="mcp = Studio MCP client via LEAD_MCP_PLAYTEST_CMD, harness = record + frame review",
+    )
+    run.add_argument("--playtest-cmd", help="recorder command template with {place} and {out}")
+    run.add_argument("--playtest-minutes", type=int, default=3)
+    run.add_argument("--publish", action="store_true", help="publish the place after a clean build")
+    run.add_argument("--mode", choices=("autopilot", "strict"))
+    run.add_argument("--notify", action="store_true", help="relay the run digest to Discord")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    source = Path(args.source).expanduser()
+    if not source.is_file():
+        print(f"error: no such file: {source}", file=sys.stderr)
+        return EXIT_CONFIG
+
+    pipeline = Pipeline(
+        department=args.department,
+        slug=args.slug,
+        dry_run=args.dry_run,
+        project=Path(args.project) if args.project else None,
+        work_dir=Path(args.work_dir),
+        digests=Path(args.digests),
+        trends_limit=args.trends_limit,
+        max_tasks=args.max_tasks,
+        iterations=args.iterations,
+        publish=args.publish,
+        playtest=args.playtest,
+        skip_research=args.skip_research,
+        playtest_mode=args.playtest_mode,
+        playtest_cmd=args.playtest_cmd,
+        playtest_minutes=args.playtest_minutes,
+        mode=args.mode,
+        notify=args.notify,
+        db_path=args.db,
+        md_path=args.md,
+        halt_dir=args.halt_dir,
+        rules_path=args.rules,
+    )
+
+    try:
+        summary = pipeline.run(source)
+    except (PipelineError, overnight.PlanError, roblox.ToolMissing, roblox.ArtifactError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return EXIT_STOPPED
+    except overnight.backends.BackendError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return EXIT_CONFIG
+
+    print(json.dumps(
+        {key: summary[key] for key in ("status", "reason", "project", "place", "report")}, indent=2
+    ))
+    return EXIT_OK if summary["status"] == "complete" else EXIT_STOPPED
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

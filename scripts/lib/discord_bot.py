@@ -1,0 +1,379 @@
+"""Discord notifications for the Lead OS (Discord API v10, stdlib only).
+
+The operator gets a category with one channel per Shield department, and inside each channel
+a public thread per run, so every run is its own conversation:
+
+    Lead HQ
+      #roblox        -> thread 20261207T003135Z-hidden-gems
+      #ai-videos     -> thread 20261207T010000Z-shorts-batch
+      #clipping ...
+
+Setup
+-----
+1. Create an application at https://discord.com/developers/applications, add a **Bot**.
+2. Invite it with the `bot` scope and the **Send Messages**, **Create Public Threads** and
+   **Manage Channels** permissions (Manage Channels is needed only for `setup`, which creates
+   the category and the department channels).
+3. Put the bot token in `.env` as `DISCORD_BOT_TOKEN` and the server id as
+   `DISCORD_GUILD_ID` (right-click the server -> Copy Server ID, with Developer Mode on).
+4. `python3 scripts/discord.py setup` writes `state/discord/channels.json`.
+
+Never commit the token, never log it. Errors here carry the status and Discord's message,
+never the Authorization header.
+
+Every request goes through an injectable ``transport(method, path, payload) ->
+(status, body_bytes)``, so tests and ``--dry-run`` never touch the network.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Any, Callable
+
+ROOT = Path(__file__).resolve().parents[2]
+API = "https://discord.com/api/v10"
+RULES_PATH = ROOT / "config" / "shield_rules.json"
+STATE_PATH = ROOT / "state" / "discord" / "channels.json"
+DEFAULT_CATEGORY = "Lead HQ"
+TOKEN_ENV = "DISCORD_BOT_TOKEN"
+GUILD_ENV = "DISCORD_GUILD_ID"
+
+CHANNEL_TEXT = 0
+CHANNEL_CATEGORY = 4
+THREAD_PUBLIC = 11
+MESSAGE_LIMIT = 1900
+
+ALERT_PREFIXES = {
+    "halt": "🛑",
+    "spend": "💸",
+    "action": "🚀",
+    "playtest": "🎮",
+    "info": "ℹ️",
+}
+
+Transport = Callable[[str, str, dict | None], tuple[int, bytes]]
+
+
+class DiscordError(Exception):
+    """Discord is unconfigured, refused the request, or could not be reached."""
+
+
+def configured() -> bool:
+    """Both credentials present? Missing either means 'stay silent', not 'fail the run'."""
+    return bool(
+        os.environ.get(TOKEN_ENV, "").strip() and os.environ.get(GUILD_ENV, "").strip()
+    )
+
+
+def utc_now() -> str:
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def load_departments(rules_path: str | Path | None = None) -> list[str]:
+    """Departments come from Shield, so the channels cannot drift from the policy."""
+    path = Path(rules_path or RULES_PATH)
+    try:
+        rules = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise DiscordError(f"cannot read shield rules: {exc}") from exc
+    departments = rules.get("departments")
+    if not isinstance(departments, dict) or not departments:
+        raise DiscordError("shield rules define no departments")
+    return sorted(departments)
+
+
+def chunk(text: str, limit: int = MESSAGE_LIMIT) -> list[str]:
+    """Split Markdown for Discord without breaking fenced code blocks.
+
+    A boundary inside a fence closes it and reopens it with the same language in the next
+    message, so a code block never renders as literal backticks. A single over-long line is
+    hard-sliced rather than dropped.
+    """
+    if not text.strip():
+        return []
+    chunks: list[str] = []
+    current: list[str] = []
+    fence: str | None = None
+
+    def flush() -> None:
+        nonlocal current
+        if current:
+            chunks.append("\n".join(current))
+            current = []
+
+    for raw in text.splitlines():
+        pieces = [raw[index : index + limit] for index in range(0, max(len(raw), 1), limit)]
+        for line in pieces:
+            projected = len("\n".join([*current, line])) + (3 if fence else 0)
+            if current and projected > limit:
+                if fence:
+                    current.append("```")
+                flush()
+                if fence:
+                    current.append(fence)
+            current.append(line)
+            stripped = line.strip()
+            if stripped.startswith("```"):
+                fence = ("```" + stripped[3:].strip()) if fence is None else None
+    flush()
+    return chunks
+
+
+class Discord:
+    """Minimal Discord REST client scoped to what the Lead OS needs."""
+
+    def __init__(
+        self,
+        token: str | None = None,
+        guild_id: str | None = None,
+        *,
+        category: str = DEFAULT_CATEGORY,
+        state_path: str | Path | None = None,
+        transport: Transport | None = None,
+        dry_run: bool = False,
+        sleep: Callable[[float], None] = time.sleep,
+        max_retries: int = 3,
+        timeout: int = 15,
+        rules_path: str | Path | None = None,
+    ) -> None:
+        self.token = (token if token is not None else os.environ.get(TOKEN_ENV, "")).strip()
+        self.guild_id = (
+            guild_id if guild_id is not None else os.environ.get(GUILD_ENV, "")
+        ).strip()
+        if dry_run and not self.guild_id:
+            self.guild_id = "<guild>"  # readable plan output, never sent anywhere
+        self.category = os.environ.get("DISCORD_CATEGORY", "").strip() or category
+        self.state_path = Path(state_path) if state_path else STATE_PATH
+        self.dry_run = dry_run
+        self.rules_path = rules_path
+        self.planned: list[dict[str, Any]] = []
+        self._sleep = sleep
+        self.max_retries = max(1, max_retries)
+        self._transport = transport or _http_transport(self.token, timeout=timeout)
+        if not self.dry_run:
+            if not self.token:
+                raise DiscordError(
+                    f"{TOKEN_ENV} is not set: add the bot token to .env, or use --dry-run"
+                )
+            if not self.guild_id:
+                raise DiscordError(
+                    f"{GUILD_ENV} is not set: add the server id to .env, or use --dry-run"
+                )
+
+    # ------------------------------------------------------------------ requests
+    @staticmethod
+    def _decode(body: Any) -> Any:
+        if isinstance(body, (bytes, bytearray)):
+            body = body.decode("utf-8", "replace")
+        if not body:
+            return None
+        try:
+            return json.loads(body)
+        except json.JSONDecodeError:
+            return None
+
+    def request(self, method: str, path: str, payload: dict | None = None) -> Any:
+        if self.dry_run:
+            self.planned.append({"method": method, "path": path, "payload": payload})
+            return {"dry_run": True, "id": None}
+        attempts = 0
+        while True:
+            attempts += 1
+            status, body = self._transport(method, path, payload)
+            data = self._decode(body)
+            if status == 429 and attempts < self.max_retries:
+                delay = 1.0
+                if isinstance(data, dict):
+                    try:
+                        delay = float(data.get("retry_after", 1.0))
+                    except (TypeError, ValueError):
+                        delay = 1.0
+                self._sleep(min(max(delay, 0.0), 5.0))
+                continue
+            if 200 <= status < 300:
+                return data if data is not None else {}
+            message = data.get("message") if isinstance(data, dict) else None
+            raise DiscordError(
+                f"discord {method} {path} -> HTTP {status}: {message or 'no message'}"
+            )
+
+    def guild_channels(self) -> list[dict[str, Any]]:
+        data = self.request("GET", f"/guilds/{self.guild_id}/channels")
+        if self.dry_run:
+            return []
+        return data if isinstance(data, list) else []
+
+    # -------------------------------------------------------------------- setup
+    def setup(self, departments: list[str] | None = None) -> dict[str, Any]:
+        """Create the category and one text channel per department. Idempotent."""
+        names = departments or load_departments(self.rules_path)
+        existing = self.guild_channels()
+        category = next(
+            (
+                row
+                for row in existing
+                if row.get("type") == CHANNEL_CATEGORY and row.get("name") == self.category
+            ),
+            None,
+        )
+        if category is None:
+            category = self.request(
+                "POST",
+                f"/guilds/{self.guild_id}/channels",
+                {"name": self.category, "type": CHANNEL_CATEGORY},
+            )
+            category_id = "dry-category" if self.dry_run else str(category["id"])
+        else:
+            category_id = str(category["id"])
+
+        mapping: dict[str, Any] = {
+            "guild": self.guild_id,
+            "category": category_id,
+            "channels": {},
+            "updated_at": utc_now(),
+        }
+        for department in names:
+            found = next(
+                (
+                    row
+                    for row in existing
+                    if row.get("type") == CHANNEL_TEXT
+                    and row.get("name") == department
+                    and str(row.get("parent_id")) == category_id
+                ),
+                None,
+            )
+            if found is not None:
+                mapping["channels"][department] = str(found["id"])
+                continue
+            created = self.request(
+                "POST",
+                f"/guilds/{self.guild_id}/channels",
+                {
+                    "name": department,
+                    "type": CHANNEL_TEXT,
+                    "parent_id": category_id,
+                    "topic": f"Lead Agent — {department}",
+                },
+            )
+            mapping["channels"][department] = (
+                f"dry-{department}" if self.dry_run else str(created["id"])
+            )
+
+        if not self.dry_run:
+            self.state_path.parent.mkdir(parents=True, exist_ok=True)
+            self.state_path.write_text(
+                json.dumps(mapping, indent=2) + "\n", encoding="utf-8"
+            )
+        return mapping
+
+    # ------------------------------------------------------------------ mapping
+    def load_mapping(self) -> dict[str, Any]:
+        try:
+            data = json.loads(self.state_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return {}
+        return data if isinstance(data, dict) else {}
+
+    def channel_for(self, department: str, mapping: dict | None = None) -> str:
+        if department not in load_departments(self.rules_path):
+            raise DiscordError(f"unknown department '{department}'")
+        data = mapping if mapping is not None else self.load_mapping()
+        channel = (data.get("channels") or {}).get(department)
+        if channel:
+            return str(channel)
+        if self.dry_run:
+            return f"dry-{department}"
+        raise DiscordError(
+            f"no Discord channel for '{department}': run `python3 scripts/discord.py setup`"
+        )
+
+    # ------------------------------------------------------------------ posting
+    def send(self, channel_id: str, content: str) -> dict[str, Any]:
+        return self.request(
+            "POST",
+            f"/channels/{channel_id}/messages",
+            {"content": content, "allowed_mentions": {"parse": []}},
+        )
+
+    def create_thread(self, channel_id: str, name: str) -> dict[str, Any]:
+        clean = re.sub(r"\s+", "-", name.strip())[:100] or "run"
+        return self.request(
+            "POST",
+            f"/channels/{channel_id}/threads",
+            {
+                "name": clean,
+                "type": THREAD_PUBLIC,
+                "auto_archive_duration": 1440,
+            },
+        )
+
+    def post_text(self, department: str, text: str) -> dict[str, Any]:
+        channel = self.channel_for(department)
+        ids = [self.send(channel, part).get("id") for part in chunk(text)]
+        return {"channel_id": channel, "thread_id": None, "message_ids": ids}
+
+    def post_digest(
+        self,
+        digest_path: str | Path,
+        *,
+        department: str,
+        run_id: str | None = None,
+        thread: bool = True,
+    ) -> dict[str, Any]:
+        """Post a digest into a per-run thread inside the department channel."""
+        path = Path(digest_path)
+        try:
+            text = path.read_text(encoding="utf-8")
+        except OSError as exc:
+            raise DiscordError(f"cannot read digest {path}: {exc}") from exc
+        channel = self.channel_for(department)
+        thread_id: str | None = None
+        target = channel
+        if thread and run_id:
+            created = self.create_thread(channel, run_id)
+            thread_id = f"dry-thread-{run_id}" if self.dry_run else str(created.get("id"))
+            target = thread_id
+        ids = [self.send(target, part).get("id") for part in chunk(text)]
+        return {"channel_id": channel, "thread_id": thread_id, "message_ids": ids}
+
+    def alert(
+        self, department: str, text: str, *, kind: str = "info"
+    ) -> dict[str, Any]:
+        prefix = ALERT_PREFIXES.get(kind, ALERT_PREFIXES["info"])
+        channel = self.channel_for(department)
+        message = self.send(channel, f"{prefix} **{department}** — {text.strip()[:MESSAGE_LIMIT]}")
+        return {"channel_id": channel, "thread_id": None, "message_ids": [message.get("id")]}
+
+
+def _http_transport(token: str, *, timeout: int = 15) -> Transport:
+    """Default transport. The token lives only in this closure's header."""
+
+    def transport(method: str, path: str, payload: dict | None) -> tuple[int, bytes]:
+        url = f"{API}{path}"
+        data = json.dumps(payload).encode("utf-8") if payload is not None else None
+        request = urllib.request.Request(
+            url,
+            data=data,
+            method=method,
+            headers={
+                "Authorization": f"Bot {token}",
+                "Content-Type": "application/json",
+                "User-Agent": "LeadHQ/1.0",
+            },
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return response.status, response.read()
+        except urllib.error.HTTPError as exc:
+            return exc.code, exc.read()
+        except (urllib.error.URLError, OSError) as exc:
+            raise DiscordError(f"discord {method} {path} unreachable: {exc}") from exc
+
+    return transport
