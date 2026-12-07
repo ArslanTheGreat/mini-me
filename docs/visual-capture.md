@@ -99,12 +99,19 @@ The runner needs only outbound GitHub/HTTPS. There is no inbound endpoint to con
 
 ## What is proven, and what still needs your PC
 
-The v34 headless inspector proves the **server** side: six veins, the six-vein world,
-Mica's Humanoid and root, 19 positional sound instances across four cue types plus the client-local discovery cue (20 instances, five cue types total), and `miner_walk_delta` 6.2–8.5 across runs — she really moves — with three vein
-strikes in the log. That is open-cloud server evidence, not a player screenshot.
+The v38 headless inspector proves the **server** side: six veins, the six-vein world,
+Mica's Humanoid and root, 19 positional sound instances across four cue types plus the
+client-local discovery cue (20 instances, five cue types total), and `miner_walk_delta` 2.69–5.08
+across runs — she really moves — with three vein strikes in the log. It also found all
+**nine cave props** built from textured MeshParts, anchored, non-collidable, prompt-free,
+grounded at nine distinct positions, covering all five uploaded KayKit asset IDs and keeping
+5.79 studs of minimum centre clearance from the veins. That is open-cloud server evidence, not a player screenshot:
+MeshParts loading in the DataModel does not show how the stone and ore clusters are framed
+alongside the veins, or whether their scale reads well from the player camera.
 
-The portrait cards and the first-discovery reveal are built from original Roblox UI primitives
-in `Main.client.luau`; they need a Play-mode client run to be seen. The MCP client above is
+The portrait cards and first-discovery reveal are built from original Roblox UI primitives; the
+new cave props use uploaded CC0 models. All of them need a Play-mode client run to be seen. The
+MCP client above is
 that run. It has only been unit-tested against a fake stdio MCP server on Linux, because this
 host has no Studio. The first real Windows run may need one timing adjustment
 (`--startup-wait` or the vein waypoint) before the gem count changes.

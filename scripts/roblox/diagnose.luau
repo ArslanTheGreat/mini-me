@@ -179,10 +179,12 @@ if bootOk and boot then
 	local worldDescendants = if world then count(world) else 0
 	local veins = world and world:FindFirstChild("CrystalVein")
 	local veinCount = 0
+	local veinPositions: { Vector3 } = {}
 	if world then
 		for _, item in world:GetDescendants() do
 			if item:IsA("Model") and item.Name == "CrystalVein" then
 				veinCount += 1
+				table.insert(veinPositions, item:GetPivot().Position)
 			end
 		end
 	end
@@ -191,6 +193,92 @@ if bootOk and boot then
 	local minerHumanoid = miner and miner:FindFirstChildOfClass("Humanoid")
 	local minerRoot = miner and miner:FindFirstChild("HumanoidRootPart")
 	local spawnsAfter = count_spawns()
+	local propAssetsOk, propAssets = pcall(function()
+		return require(shared:FindFirstChild("PropAssets"))
+	end)
+	local caveProps = world and world:FindFirstChild("CaveProps")
+	local propModels = 0
+	local propMeshes = 0
+	local propTextured = 0
+	local propAnchored = 0
+	local propCollidable = 0
+	local propPrompts = 0
+	local propTagged = 0
+	local propSizeOk = 0
+	local propGrounded = 0
+	local propPositions: { [string]: boolean } = {}
+	local propVeinClearanceMin = math.huge
+	local propIds: { [number]: boolean } = {}
+	local propSizeSample = "none"
+	if caveProps then
+		for _, item in caveProps:GetDescendants() do
+			if item:IsA("ProximityPrompt") then
+				propPrompts += 1
+			end
+		end
+		for _, item in caveProps:GetChildren() do
+			if item:IsA("Model") then
+				propModels += 1
+				local mesh = item:FindFirstChildWhichIsA("MeshPart", true)
+				if mesh then
+					propMeshes += 1
+					if mesh.TextureID ~= "" then
+						propTextured += 1
+					end
+				end
+				local anchored = true
+				for _, descendant in item:GetDescendants() do
+					if descendant:IsA("BasePart") then
+						if not descendant.Anchored then
+							anchored = false
+						end
+						if descendant.CanCollide then
+							propCollidable += 1
+						end
+					end
+				end
+				if anchored then
+					propAnchored += 1
+				end
+				local assetId = item:GetAttribute("KayKitAssetId")
+				if typeof(assetId) == "number" then
+					propTagged += 1
+					propIds[assetId] = true
+				end
+				local size = item:GetExtentsSize()
+				local longest = math.max(size.X, size.Y, size.Z)
+				if longest >= 1.4 and longest <= 5.2 then
+					propSizeOk += 1
+				end
+				if propModels == 1 then
+					propSizeSample = string.format("%.2f x %.2f x %.2f", size.X, size.Y, size.Z)
+				end
+
+				local bounds = item:GetBoundingBox()
+				local bottom = bounds.Y - size.Y / 2
+				if math.abs(bottom) <= 0.01 then
+					propGrounded += 1
+				end
+				local pivot = item:GetPivot().Position
+				propPositions[string.format("%.1f:%.1f", pivot.X, pivot.Z)] = true
+				for _, veinPosition in veinPositions do
+					propVeinClearanceMin = math.min(propVeinClearanceMin, (pivot - veinPosition).Magnitude)
+				end
+			end
+		end
+	end
+	local uniquePropIds = 0
+	for _ in propIds do
+		uniquePropIds += 1
+	end
+	local uniquePropPositions = 0
+	for _ in propPositions do
+		uniquePropPositions += 1
+	end
+	if propVeinClearanceMin == math.huge then
+		propVeinClearanceMin = 0
+	end
+
 	local soundAssetsOk, soundAssets = pcall(function()
 		return require(shared:FindFirstChild("SoundAssets"))
 	end)
@@ -215,6 +303,20 @@ if bootOk and boot then
 	add("miner_humanoid", if minerHumanoid then "present" else "MISSING")
 	add("miner_root", if minerRoot then "present" else "MISSING")
 	add("sound_count_after_boot", #soundList)
+	add("cave_props_folder", if caveProps then "present" else "MISSING")
+	add("cave_prop_models", propModels)
+	add("cave_prop_meshes", propMeshes)
+	add("cave_prop_textured", propTextured)
+	add("cave_prop_anchored", propAnchored)
+	add("cave_prop_collidable", propCollidable)
+	add("cave_prop_prompts", propPrompts)
+	add("cave_prop_tagged", propTagged)
+	add("cave_prop_unique_asset_ids", uniquePropIds)
+	add("cave_prop_size_ok", propSizeOk)
+	add("cave_prop_size_sample", propSizeSample)
+	add("cave_prop_grounded", propGrounded)
+	add("cave_prop_unique_positions", uniquePropPositions)
+	add("cave_prop_vein_clearance_min", string.format("%.2f", propVeinClearanceMin))
 	check("HiddenGemsWorld after boot", world ~= nil)
 	check("world has geometry after boot", worldDescendants >= 10)
 	check("six veins after boot", veinCount == 6)
@@ -224,6 +326,19 @@ if bootOk and boot then
 	check("Mica miner has a HumanoidRootPart", minerRoot ~= nil)
 	check("at least one SpawnLocation after boot", spawnsAfter >= 1)
 	check("sound asset table loads", soundAssetsOk and soundAssets ~= nil)
+	check("prop asset table loads", propAssetsOk and propAssets ~= nil)
+	check("CaveProps folder after boot", caveProps ~= nil)
+	check("exactly 9 cave props after boot", propModels == 9)
+	check("every cave prop has a textured MeshPart", propMeshes == 9 and propTextured == 9)
+	check("every cave prop is anchored", propAnchored == 9)
+	check("cave props never collide", propCollidable == 0)
+	check("cave props have no prompts", propPrompts == 0)
+	check("every cave prop carries its CC0 asset id", propTagged == 9)
+	check("all five uploaded models are represented", uniquePropIds == 5)
+	check("cave prop scale is playable", propSizeOk == 9)
+	check("every cave prop sits on the floor", propGrounded == 9)
+	check("cave props use nine distinct positions", uniquePropPositions == 9)
+	check("cave props keep clear of vein centres", propVeinClearanceMin >= 5)
 
 	local expectedCues = {
 		{ name = "swing", cue = "PickaxeSwing", count = 6 },

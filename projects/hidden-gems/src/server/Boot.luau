@@ -10,6 +10,7 @@ local Players = game:GetService("Players")
 Players.CharacterAutoLoads = true
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local DataStoreService = game:GetService("DataStoreService")
+local InsertService = game:GetService("InsertService")
 local Lighting = game:GetService("Lighting")
 local TweenService = game:GetService("TweenService")
 
@@ -17,6 +18,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local Mining = require(Shared:WaitForChild("Mining"))
 local Persistence = require(Shared:WaitForChild("Persistence"))
 local PickaxeFactory = require(script.Parent:WaitForChild("Pickaxe"))
+local PropAssets = require(Shared:WaitForChild("PropAssets"))
 local Sfx = require(Shared:WaitForChild("Sfx"))
 local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
 
@@ -58,6 +60,12 @@ type State = {
 	lastMine: number,
 	dirty: boolean,
 	loadSucceeded: boolean,
+}
+
+type CavePropPlacement = {
+	key: string,
+	position: Vector3,
+	yaw: number,
 }
 
 type Deposit = {
@@ -524,6 +532,91 @@ local function make_part(size: Vector3, position: Vector3, color: Color3, materi
 	return part
 end
 
+-- Decorative CC0 props. They are intentionally non-collidable and have no prompts: the
+-- mineable veins remain the only interactable objects in the cave.
+local CAVE_PROP_LAYOUT: { CavePropPlacement } = {
+	{ key = "StoneLarge", position = Vector3.new(-13, 0, -35), yaw = 0.3 },
+	{ key = "StoneLarge", position = Vector3.new(13, 0, -36), yaw = -0.6 },
+	{ key = "StoneLarge", position = Vector3.new(-26, 0, -17), yaw = 1.1 },
+	{ key = "StoneLarge", position = Vector3.new(27, 0, -14), yaw = -0.2 },
+	{ key = "StoneSmall", position = Vector3.new(9, 0, -32), yaw = 0.8 },
+	{ key = "StoneSmall", position = Vector3.new(-20, 0, -30), yaw = -1.3 },
+	{ key = "IronNugget", position = Vector3.new(-8, 0, -34), yaw = 0.4 },
+	{ key = "CopperNugget", position = Vector3.new(8, 0, -28), yaw = -0.7 },
+	{ key = "GoldNugget", position = Vector3.new(11, 0, -22), yaw = 1.2 },
+}
+
+local function build_cave_props(parent: Instance): Folder
+	local folder = Instance.new("Folder")
+	folder.Name = "CaveProps"
+	folder.Parent = parent
+
+	-- Load each unique model once, then clone it for every placement. LoadAsset is a
+	-- server-only API and the assets belong to the experience owner.
+	local templates: { [string]: Model } = {}
+	for _, spec in PropAssets.specs do
+		local ok, loaded = pcall(function()
+			return InsertService:LoadAsset(spec.assetId)
+		end)
+		if ok and loaded and loaded:IsA("Model") and loaded:FindFirstChildWhichIsA("BasePart", true) then
+			templates[spec.key] = loaded
+		else
+			warn(string.format("[server] cave prop %s (%d) did not load: %s", spec.displayName, spec.assetId, tostring(loaded)))
+		end
+	end
+
+	for index, placement in CAVE_PROP_LAYOUT do
+		local spec = PropAssets.by_id(placement.key)
+		local template = spec and templates[spec.key]
+		if spec and template then
+			local model = template:Clone()
+			model.Name = string.format("CaveProp_%s_%02d", spec.key, index)
+			model:SetAttribute("KayKitAssetId", spec.assetId)
+			model:SetAttribute("Licence", "CC0-1.0")
+
+			for _, item in model:GetDescendants() do
+				if item:IsA("BasePart") then
+					item.Anchored = true
+					item.CanCollide = false
+					item.CanQuery = false
+					item.CanTouch = false
+				elseif item:IsA("ProximityPrompt") then
+					item:Destroy()
+				end
+			end
+
+			local primary = model.PrimaryPart or model:FindFirstChildWhichIsA("BasePart", true)
+			if primary then
+				model.PrimaryPart = primary
+			end
+
+			local extent = model:GetExtentsSize()
+			local longest = math.max(extent.X, extent.Y, extent.Z)
+			if longest > 0 then
+				local scaled = pcall(function()
+					model:ScaleTo(spec.targetSize / longest)
+				end)
+				if not scaled then
+					warn("[server] cave prop " .. model.Name .. " could not scale")
+				end
+			end
+
+			model:PivotTo(CFrame.new(placement.position) * CFrame.Angles(0, placement.yaw, 0))
+			local bounds, boundsSize = model:GetBoundingBox()
+			local bottom = bounds.Y - boundsSize.Y / 2
+			model:PivotTo(bounds + Vector3.new(0, placement.position.Y - bottom, 0))
+			model.Parent = folder
+		elseif not spec then
+			warn(string.format("[server] cave prop layout key %q is not registered", placement.key))
+		end
+	end
+
+	for _, template in templates do
+		template:Destroy()
+	end
+	return folder
+end
+
 local function make_deposit(position: Vector3, parent: Instance): Deposit
 	local model = Instance.new("Model")
 	model.Name = "CrystalVein"
@@ -838,6 +931,8 @@ local function build_world()
 		)
 		rock.CFrame = rock.CFrame * CFrame.Angles(0, angle, 0.12)
 	end
+
+	build_cave_props(world)
 
 	local signPart = make_part(Vector3.new(1, 1, 1), Vector3.new(0, 10, 10), Color3.new(1, 1, 1), Enum.Material.SmoothPlastic, world)
 	signPart.Transparency = 1

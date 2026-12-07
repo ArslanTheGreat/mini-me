@@ -41,13 +41,15 @@ Experience). Keep it private while you test; a publish replaces the live place f
    and click **Create API Key**.
 2. Name it something you will recognise later, e.g. `PLACE_PUBLISHING_KEY`.
 3. Under **Access Permissions**, add the **`universe-places`** API system with the **write**
-   operation (`universe-places:write`) and restrict it to that one experience.
+   operation (`universe-places:write`) and restrict it to that one experience. If this key will
+   also upload models or audio, add the **Assets** API system with **write** (`asset:write`)
+   and give it access to the same creator account.
 4. Create it under your **user account, not a group**. Group-owned keys cannot be granted this
    permission.
 5. Copy the key once — the dashboard will not show it again.
 
-The key only needs that one scope. The pipeline sends it as `x-api-key`; there is no OAuth flow
-and no client secret.
+The publishing pipeline sends it as `x-api-key`; there is no OAuth flow and no client secret.
+The Hidden Gems model pass used a key with both `universe-places:write` and `asset:write`.
 
 ### 1.3 Find the two IDs
 

@@ -69,7 +69,7 @@ Requires Python 3.10+ and nothing else for the core loop; the Roblox toolchain i
 cp .env.example .env          # fill in only what you have; everything is optional
 python3 scripts/lead.py init  # create the ledger
 python3 scripts/pipeline.py run initiatives/hidden-gems.md --dry-run
-python3 -m unittest discover -s scripts/test     # 353 tests, stdlib only
+python3 -m unittest discover -s scripts/test     # 363 tests, stdlib only
 bash scripts/setup_tools.sh   # rojo, luau and selene into .tools/ (gitignored)
 ```
 
@@ -101,21 +101,27 @@ model pricing and the over-cap halt; the unattended queue with resume; document 
 the live research brief; the per-feature research collector; the Rojo/Luau/Selene toolchain and
 a real `.rbxlx`; the full pipeline dry run; the dashboard's per-run spend view; the Discord
 bot against the live guild (threads, progress edits and alerts); and real Roblox Open Cloud
-publishes — this repo published Hidden Gems place versions 7 and 10–34 on 2026-12-07. Versions
-10–12 were the save-safety, discovery, persistence and HUD passes; 13–34 add the safety floor,
-spawn, edit-view map, explicit character auto-load, an equipped pickaxe, original vector
+publishes — this repo published Hidden Gems place versions 7, 10–34 and 36–38 on 2026-12-07.
+Versions 10–12 were the save-safety, discovery, persistence and HUD passes; 13–34 add the safety
+floor, spawn, edit-view map, explicit character auto-load, an equipped pickaxe, original vector
 portrait cards and a first-discovery reveal, a walking/mining NPC (Mica), and the headless
-inspector. Version 18 was written between this repo's v17 and v19; it was not produced here.
-The private test place is <https://www.roblox.com/games/10782124458>.
+inspector. Version 35 appeared between v34 and v36; this repo's next published pass was v36.
+Version 36 was the first mesh pass; its inspector caught a `CFrame` bounds bug before a prop
+appeared, and v37 fixed it; v38 adds the layout-key warning and revalidates. The private test place is
+<https://www.roblox.com/games/10782124458>.
 
-The v34 published place was booted successfully by the Open Cloud Luau inspector: the static
+The v38 published place was booted successfully by the Open Cloud Luau inspector: the static
 edit-view map, floor, spawn, six-vein world, vein, pickaxe pad, shared modules and the pickaxe
 Tool factory (Handle, Head, weld and grip) all asserted `ok`; Mica exists with a Humanoid and
-root and moved 6.2–8.5 studs across inspector runs while striking a vein; 19 positional
-sound instances across four cue types were present on the veins and pad with exact 6/6/6/1
-counts and all 19 loaded. The separate client-local discovery cue also loaded (20 instances and
-five cue types total), and there were no Luau errors. That is a server-side boot check, not a visual playtest; it does not prove
-a live player character receives or swings the Tool, nor that the HUD paints on a client.
+root and moved 2.69–5.08 studs across inspector runs while striking a vein. All **nine cave props**
+were present as anchored, non-collidable, textured MeshParts, tagged with **all five uploaded
+KayKit asset IDs**, sitting on the floor at nine distinct positions with 5.79 studs of minimum
+centre clearance from the veins; 19 positional sound instances across four cue types were present on the veins and
+pad with exact 6/6/6/1 counts and all 19 loaded. The separate client-local discovery cue also
+loaded (20 instances and five cue types total), and there were no Luau errors. That is a
+server-side boot check, not a visual playtest; it does not prove a live player character
+receives or swings the Tool, that the HUD paints on a client, or how the new props are framed
+in a real viewport.
 
 Not yet exercised: the real Windows Studio MCP run (the client is unit-tested against a fake
 stdio server), the vision review, YouTube sources (needs `YOUTUBE_API_KEY`), and any live model
@@ -132,6 +138,6 @@ possible on this Linux host. The new direct client and exact PC command are in
 - [`docs/plan.md`](docs/plan.md) — the plan so far: phases, gates, milestones.
 - [`docs/notes.md`](docs/notes.md) — operator notes: decisions, gotchas, first-night checklist.
 - [`docs/roblox-setup.md`](docs/roblox-setup.md) — publishing credentials, Studio MCP playtests, toolchain.
-- [`docs/free-assets.md`](docs/free-assets.md) — free-asset research, the Roblox-provided sounds wired into the mining loop, and what still needs an `asset:write` key.
+- [`docs/free-assets.md`](docs/free-assets.md) — free-asset research, the integrated CC0 KayKit props, and the Roblox-provided sounds wired into the mining loop.
 
 No credentials are in this repository.

@@ -2,36 +2,42 @@
 
 An original mining-and-collection prototype for Roblox, built from
 `initiatives/hidden-gems.md`. One small map, six crystal veins, four gem character portrait
-cards, Mica the miner NPC in the world, and a pickaxe upgrade pad. No imported meshes or UI
-assets, no remotes: the server owns every reward.
+cards, Mica the miner NPC in the world, a pickaxe upgrade pad, and nine CC0 low-poly mesh cave
+props. No imported UI assets, no remotes: the server owns every reward.
 
-Published to the operator's private test experience as version 34 on 2026-12-07 (version 7 was
+Published to the operator's private test experience as version 38 on 2026-12-07 (version 7 was
 the first slice; versions 10–12 added save safety, discovery, persistence and HUD polish;
-versions 13–34 add a static floor, spawn and edit-view map so the place is never an empty void,
+versions 13–34 and 36–38 add a static floor, spawn and edit-view map so the place is never an empty void,
 build the map before DataStore setup, explicitly auto-load the player character, give the
 player a real equipped pickaxe, add original vector portrait cards and a first-discovery
 reveal, add Mica, a visible NPC who walks the seams and mines them, add Roblox-provided
-client-shipped sound cues, and run the exact boot through a headless inspector). Version 18
+client-shipped sound cues, and load five uploaded KayKit models as nine cave props). Version 18
 appeared between this repo's v17 and v19 and was not produced by this repo; close Studio
-without saving if it is open. The v34 published place
+without saving if it is open. Version 35 appeared between v34 and v36; this repo's next
+published pass was v36. Version 36 was the first mesh pass; its inspector caught a `CFrame`
+bounds bug before any prop appeared; v37 fixed it, and v38 adds the layout-key warning. The v38 published place
 booted successfully in the Open Cloud Luau inspector: static map, floor, spawn, six veins,
-pickaxe pad, shared modules, pickaxe Tool factory, Mica's Humanoid/root, 19 positional sound instances across four cue types with exact
-6/6/6/1 counts and all 19 loaded, plus the separate client-local discovery cue (20 instances and
-five cue types total), and 6.2–8.5 studs of travel across inspector runs with three vein strikes
-all asserted ok with no Luau errors. The inspector cannot create a
-Player or equip it, so a live player's swing/reveal is still a separate visual check. The
-place is private; open it with the operator's account at
+pickaxe pad, shared modules, pickaxe Tool factory, Mica's Humanoid/root, **nine anchored,
+non-collidable, textured MeshPart props covering all five uploaded asset IDs**, 19 positional
+sound instances across four cue types with exact 6/6/6/1 counts and all 19 loaded, plus the
+separate client-local discovery cue (20 instances and five cue types total), and 2.69–5.08 studs
+of travel across inspector runs with three vein strikes all asserted ok with no Luau errors. All
+nine props were also grounded at nine distinct positions with at least 5.79 studs of centre
+clearance from every vein. The inspector
+cannot create a Player or equip it, so a live player's swing/reveal is still a separate visual
+check. The place is private; open it with the operator's account at
 <https://www.roblox.com/games/10782124458>.
 
 In the **Studio edit view** there is no player character until you press **Play**; that is
-Roblox's editor behaviour, not a missing avatar. v34 puts the title, six vein models, the
+Roblox's editor behaviour, not a missing avatar. v38 puts the title, six vein models, the
 pickaxe pad, mine mouth, rails, paths, rim rocks and a static preview of **Mica · Miner** into
 the place file itself, so the edit view shows a real character before any script runs.
-Mica is an NPC preview there; on Play the server replaces her preview with the animated walker.
-The interactive prompts, particles, HUD, portrait cards, first-discovery reveal and the
-player's equipped pickaxe are added on Play/join. The player's own avatar still only appears
-on Play/join; the delayed `LoadCharacter` fallback in the server is a safety net, not a way to
-make an edit-view avatar.
+The nine CC0 mesh props are runtime-only and appear on Play. Mica is an NPC preview there; on
+Play the server replaces her preview with the animated walker. The interactive prompts,
+particles, HUD, portrait cards, first-discovery reveal, cave props and the player's equipped
+pickaxe are added on Play/join. The player's own avatar still only appears on Play/join; the
+delayed `LoadCharacter` fallback in the server is a safety net, not a way to make an edit-view
+avatar.
 
 ## Concept art (not in-game screenshots)
 
@@ -77,8 +83,9 @@ Art files: the five full stills, four 256 px thumbnails, the teaser GIF, its pos
 The mining loop is wired to Roblox-provided, client-shipped sounds for the pickaxe swing,
 impact, vein break, first-discovery chime and pad purchase. They need no Creator Store asset ID
 or upload quota. That is a code and server check, not a listening test; the mix still needs a
-Windows Play session. The research, license checks and the CC0 Kenney candidates that still need an
-`asset:write` key are in [`docs/free-assets.md`](../../docs/free-assets.md).
+Windows Play session. The licence/provenance research and the integrated CC0 KayKit prop pass
+are in [`docs/free-assets.md`](../../docs/free-assets.md); the source models and licence are in
+[`assets/kaykit/resource-bits/`](assets/kaykit/resource-bits/).
 
 Gems, pickaxe level, discoveries and the equipped gem persist in a DataStore
 (`HiddenGems_v1`). The server saves on leave and every 90 seconds. If the save cannot be read
@@ -93,6 +100,7 @@ and its fake-store integration spec pin that behavior end to end.
 | `src/shared/Mining.luau` | Pure rarity table, roster, pickaxe ladder, power and reward math. |
 | `src/shared/SaveRules.luau` | Pure save policy: never overwrite an unreadable save. |
 | `src/shared/Persistence.luau` | Load/save with an injected store; retries, sanitizes and refuses unsafe writes. |
+| `src/shared/PropAssets.luau` | The five uploaded KayKit model IDs and their target sizes. |
 | `src/shared/SoundAssets.luau` | The one cue table: Roblox-provided paths plus volume, speed and rolloff tuning. |
 | `src/shared/Sfx.luau` | Pure factory: cue lookup and Sound property assignment from an injected constructor. |
 | `src/server/Main.server.luau` | Live-server entry point; requires the boot module. |
@@ -101,8 +109,10 @@ and its fake-store integration spec pin that behavior end to end.
 | `tests/Mining.spec.luau` | Headless checks for the mining/roster functions. |
 | `tests/SaveRules.spec.luau` | Headless checks for the no-overwrite save policy. |
 | `tests/Persistence.spec.luau` | Fake-store integration: failed reads never write; recovery and clamping work. |
+| `tests/PropAssets.spec.luau` | Headless checks for the five model IDs, unique keys and playable target sizes. |
 | `tests/SoundAssets.spec.luau` | Headless checks for the five cue records and contract. |
 | `tests/Sfx.spec.luau` | Fake-Sound checks for positional and client-local property assignment. |
+| `assets/kaykit/resource-bits/` | CC0 source GLBs, glTF/bin originals, shared texture and licence. |
 | `default.project.json` | Rojo map: shared, server and client scripts, plus the static `FallbackFloor`/`FallbackSpawn` in Workspace. |
 
 There are no RemoteEvents or RemoteFunctions. ProximityPrompts are server-side and pass only
@@ -115,7 +125,7 @@ From the repository root (the toolchain lives in `.tools/`):
 ```bash
 .tools/rojo build projects/hidden-gems/default.project.json -o "projects/hidden-gems/build/Hidden Gems.rbxlx"
 .tools/luau-analyze --mode=strict projects/hidden-gems/src/shared projects/hidden-gems/tests
-(cd projects/hidden-gems && ../../.tools/luau tests/Mining.spec.luau && ../../.tools/luau tests/SaveRules.spec.luau && ../../.tools/luau tests/Persistence.spec.luau)
+(cd projects/hidden-gems && ../../.tools/luau tests/Mining.spec.luau && ../../.tools/luau tests/SaveRules.spec.luau && ../../.tools/luau tests/Persistence.spec.luau && ../../.tools/luau tests/SoundAssets.spec.luau && ../../.tools/luau tests/Sfx.spec.luau && ../../.tools/luau tests/PropAssets.spec.luau)
 ```
 
 Or run the repository's own verifier, which does all three:
@@ -155,4 +165,5 @@ The server and client call Roblox globals, so the strict headless checker only c
 `src/shared` and `tests`. This slice has **not been playedtested**: no Studio, no capture and no
 visual verdict on the machine that built it. Feel, fun and DataStore behaviour in a live server
 still need a Studio session or a published test. The static floor and spawn guarantee somewhere
-to stand, not that the full map or HUD started.
+to stand, not that the full map or HUD started. The nine mesh props are proven to load and have
+textured MeshParts on the server; no one has seen their framing in a viewport yet.
