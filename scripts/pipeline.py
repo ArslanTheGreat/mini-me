@@ -552,11 +552,15 @@ class Pipeline:
             detail = (proc.stderr or proc.stdout or "").strip()[-300:]
             self.note("build_shot_skipped", detail or f"exit {proc.returncode}")
             return None
-        shot = out / "build.png"
-        if not shot.is_file() or shot.stat().st_size <= 0:
+        # The script prints the file it accepted; trust that rather than a fixed name, and
+        # require it to be a fresh, non-empty file so a stale capture cannot be posted.
+        printed = [line.strip() for line in (proc.stdout or "").splitlines() if line.strip()]
+        shot = Path(printed[-1]) if printed else None
+        if shot is None or not shot.is_file() or shot.stat().st_size <= 0:
             self.note("build_shot_skipped", "the client reported success but wrote no image")
             return None
-        self.note("build_shot", f"screenshot at {shot.relative_to(project)}", path=str(shot))
+        where = shot.relative_to(project) if shot.is_relative_to(project) else shot
+        self.note("build_shot", f"screenshot at {where}", path=str(shot))
         return shot
 
     def resolve_playtest_backend(self) -> str | None:

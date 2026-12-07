@@ -343,6 +343,26 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(shot.name, "build.png")
         self.assertIn("build_shot", [stage["stage"] for stage in run.stages])
 
+    def test_capture_build_does_not_reuse_an_older_screenshot(self) -> None:
+        project = self.base / "game-stale"
+        (project / "build").mkdir(parents=True)
+        (project / "build" / "Demo.rbxlx").write_text("<roblox/>", encoding="utf-8")
+        captures = project / "captures"
+        captures.mkdir()
+        stale = captures / "build.png"
+        stale.write_bytes(b"\x89PNG\r\n\x1a\n-old")
+        os.utime(stale, (0, 0))
+        quiet = self.base / "quiet.py"
+        quiet.write_text("print('looked at it')\n", encoding="utf-8")
+        run = self.pipeline(discord=FakeDiscord())
+
+        with mock.patch.dict(
+            os.environ, {"LEAD_MCP_PLAYTEST_CMD": f"{sys.executable} {quiet}"}
+        ):
+            self.assertIsNone(run.capture_build(project))
+
+        self.assertIn("build_shot_skipped", [stage["stage"] for stage in run.stages])
+
     def test_capture_build_is_skipped_without_an_mcp_client(self) -> None:
         project = self.base / "game-noshot"
         (project / "build").mkdir(parents=True)

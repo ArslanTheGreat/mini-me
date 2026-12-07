@@ -7,6 +7,7 @@ import io
 import os
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -59,6 +60,34 @@ class BuildShotTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("build.png", out)
         self.assertTrue((self.out / "build.png").is_file())
+
+    def test_an_older_screenshot_is_not_returned(self) -> None:
+        self.out.mkdir(parents=True, exist_ok=True)
+        stale = self.out / "build.png"
+        stale.write_bytes(b"\x89PNG\r\n\x1a\n-old")
+        os.utime(stale, (time.time() - 3600, time.time() - 3600))
+        quiet = self.base / "quiet.py"
+        quiet.write_text("print('looked at it')\n", encoding="utf-8")
+
+        code, _, err = self.run_shot("--cmd", f"{sys.executable} {quiet}")
+
+        self.assertEqual(code, 5)
+        self.assertIn("no_capture", err)
+        self.assertFalse(stale.exists())  # cleared before the attempt, never reported
+
+    def test_a_fresh_capture_under_another_name_is_used(self) -> None:
+        writer = self.base / "other.py"
+        writer.write_text(
+            "import pathlib, sys\n"
+            "out = pathlib.Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)\n"
+            "(out / 'viewport-shot.png').write_bytes(b'\\x89PNG\\r\\n\\x1a\\n-demo')\n",
+            encoding="utf-8",
+        )
+
+        code, out, _ = self.run_shot("--cmd", f"{sys.executable} {writer} {{out}}")
+
+        self.assertEqual(code, 0)
+        self.assertIn("viewport-shot.png", out)
 
     def test_a_client_that_writes_no_image_fails(self) -> None:
         quiet = self.base / "quiet.py"

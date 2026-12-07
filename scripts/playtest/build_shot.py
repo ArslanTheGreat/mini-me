@@ -74,11 +74,19 @@ def build_prompt(place: Path, out_dir: Path, name: str) -> str:
     )
 
 
-def newest_image(out_dir: Path, since: float) -> Path | None:
-    """The capture this run wrote: prefer the requested name, else the newest new image."""
-    named = out_dir / DEFAULT_NAME
-    if named.is_file() and named.stat().st_size > 0:
-        return named
+def newest_image(out_dir: Path, since: float, name: str = DEFAULT_NAME) -> Path | None:
+    """The capture this run wrote: prefer the requested name, else the newest new image.
+
+    `since` is not optional on purpose: an image left by an earlier run must never be
+    mistaken for this run's screenshot.
+    """
+    for candidate in (out_dir / name, out_dir / DEFAULT_NAME):
+        if (
+            candidate.is_file()
+            and candidate.stat().st_size > 0
+            and candidate.stat().st_mtime >= since
+        ):
+            return candidate
     fresh = [
         path
         for path in out_dir.iterdir()
@@ -136,6 +144,9 @@ def main(argv: list[str] | None = None) -> int:
         prompt_file = Path(handle.name)
         cleanup = True
 
+    # Clear the target first: a client that writes nothing must not leave last run's shot in
+    # place to be read back as this run's evidence.
+    (out_dir / args.name).unlink(missing_ok=True)
     started = time.time() - 1
     try:
         argv_out = expand_command(template, prompt_file=prompt_file, place=place, out_dir=out_dir)
@@ -154,7 +165,7 @@ def main(argv: list[str] | None = None) -> int:
     if code != 0:
         print(f"build_shot: client exited {code}: {(stderr or stdout).strip()[:300]}", file=sys.stderr)
         return EXIT_BACKEND
-    capture = newest_image(out_dir, started)
+    capture = newest_image(out_dir, started, args.name)
     if capture is None:
         print(
             f"build_shot: no_capture: the client wrote no image under {out_dir}",
