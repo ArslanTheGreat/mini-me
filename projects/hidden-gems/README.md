@@ -30,6 +30,23 @@ player's equipped pickaxe are added on Play/join. The player's own avatar still 
 on Play/join; the delayed `LoadCharacter` fallback in the server is a safety net, not a way to
 make an edit-view avatar.
 
+## Concept art (not in-game screenshots)
+
+These are original key-art illustrations made for this project. They are **concept art, not
+captures** of the Roblox place: the in-game HUD portraits are separate procedural vector cards.
+The actual player/Mica gameplay still requires the Windows Studio capture described in
+[`docs/visual-capture.md`](../../docs/visual-capture.md).
+
+![Mica swings a pickaxe at a mint crystal vein in the cavern](art/mica-mining-key-art.jpg)
+
+| Mica · Common | Sable · Rare | Cinder · Epic | Halcyon · Legendary |
+| --- | --- | --- | --- |
+| ![Mica concept portrait](art/mica-portrait.jpg) | ![Sable concept portrait](art/sable-portrait.jpg) | ![Cinder concept portrait](art/cinder-portrait.jpg) | ![Halcyon concept portrait](art/halcyon-portrait.jpg) |
+
+[![Animated concept teaser](art/hidden-gems-concept-teaser.gif)](art/hidden-gems-concept-teaser.gif)
+
+*Concept teaser · not gameplay.* See [`art/README.md`](art/README.md) for provenance and usage.
+
 ## The loop
 
 1. Spawn by the crystal field. The pickaxe auto-equips; **click** to swing it at the nearest
