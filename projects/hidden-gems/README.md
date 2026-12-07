@@ -15,9 +15,10 @@ client-shipped sound cues, and run the exact boot through a headless inspector).
 appeared between this repo's v17 and v19 and was not produced by this repo; close Studio
 without saving if it is open. The v34 published place
 booted successfully in the Open Cloud Luau inspector: static map, floor, spawn, six veins,
-pickaxe pad, shared modules, pickaxe Tool factory, Mica's Humanoid/root, 19 sound instances
-(five cue types) with exact 6/6/6/1 counts and all 19 loaded, and 6.2–8.5 studs of travel across
-inspector runs with three vein strikes all asserted ok with no Luau errors. The inspector cannot create a
+pickaxe pad, shared modules, pickaxe Tool factory, Mica's Humanoid/root, 19 positional sound instances across four cue types with exact
+6/6/6/1 counts and all 19 loaded, plus the separate client-local discovery cue (20 instances and
+five cue types total), and 6.2–8.5 studs of travel across inspector runs with three vein strikes
+all asserted ok with no Luau errors. The inspector cannot create a
 Player or equip it, so a live player's swing/reveal is still a separate visual check. The
 place is private; open it with the operator's account at
 <https://www.roblox.com/games/10782124458>.

@@ -46,9 +46,11 @@ covers it too.
 | First discovery | `rbxasset://sounds/electronicpingshort.wav` | Client-local reveal |
 | Pickaxe upgrade | `rbxasset://sounds/clickfast.wav` | Server, on the pad |
 
-The six veins each get three positional sounds and the pad gets one: **19 sound instances
-across five cue types**. The server sounds fade with distance; the discovery sound is parented
-to a client-local `SoundService` folder so each player hears their own reveal. Mica's strikes
+The six veins each get three positional sounds and the pad gets one: **19 positional sound
+instances across four cue types**. The discovery chime is a fifth, client-local cue, so the
+full count is **20 Sound instances across five cue types**. The server sounds fade with
+distance; the discovery sound is parented to a client-local `SoundService` folder so each player
+hears their own reveal. Mica's strikes
 reuse the vein swing cue at the vein position. The client preloads the discovery cue so the
 first reveal is less likely to arrive silent.
 

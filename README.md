@@ -111,10 +111,10 @@ The private test place is <https://www.roblox.com/games/10782124458>.
 The v34 published place was booted successfully by the Open Cloud Luau inspector: the static
 edit-view map, floor, spawn, six-vein world, vein, pickaxe pad, shared modules and the pickaxe
 Tool factory (Handle, Head, weld and grip) all asserted `ok`; Mica exists with a Humanoid and
-root and moved 6.2–8.5 studs across inspector runs while striking a vein; 19 sound
-instances (five cue types)
-were present on the veins and pad with exact 6/6/6/1 counts and all 19 loaded, and there were no
-Luau errors. That is a server-side boot check, not a visual playtest; it does not prove
+root and moved 6.2–8.5 studs across inspector runs while striking a vein; 19 positional
+sound instances across four cue types were present on the veins and pad with exact 6/6/6/1
+counts and all 19 loaded. The separate client-local discovery cue also loaded (20 instances and
+five cue types total), and there were no Luau errors. That is a server-side boot check, not a visual playtest; it does not prove
 a live player character receives or swings the Tool, nor that the HUD paints on a client.
 
 Not yet exercised: the real Windows Studio MCP run (the client is unit-tested against a fake

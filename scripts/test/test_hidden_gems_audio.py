@@ -73,10 +73,12 @@ class FreeSoundTests(unittest.TestCase):
         self.assertIn("audio.Parent = SoundService", text)
 
     def test_the_research_is_honest_about_licences_and_low_poly_sources(self) -> None:
-        text = DOCS.read_text(encoding="utf-8")
+        # Prose wraps; assert against the words, not the line breaks.
+        text = " ".join(DOCS.read_text(encoding="utf-8").split())
         for phrase in ("Kenney", "CC0", "asset:write", "Roblox-provided", "Quaternius", "Poly Pizza"):
             self.assertIn(phrase, text)
-        self.assertIn("19 sound instances", text)
+        self.assertIn("19 positional sound instances across four cue types", text)
+        self.assertIn("20 Sound instances across five cue types", text)
         self.assertNotIn("license-free", text.lower())
         self.assertNotIn("the game is not silent", text.lower())
 
