@@ -70,8 +70,13 @@ Secrets live in `.env`, which is gitignored and never read into the journal or l
 3. **Discord setup runs once.** `python3 scripts/discord.py setup` writes
    `state/discord/channels.json`; it is idempotent and reuses channels by name under the
    category. The mapping is local state, not committed.
-4. **Thread names are run ids**, so two runs never collide, and a re-post for the same run
-   creates a second thread rather than editing the first.
+4. **Thread names say what the run is about.** A pipeline thread is named
+   `<initiative> — <first task, leading verb stripped> · HH:MM:SS UTC`, e.g.
+   `Hidden Gems — the onboarding notes for the mining loop · 05:50:18 UTC`, falling back to
+   `<initiative> · HH:MM:SS UTC` when the plan halts before a task is known. The seconds keep
+   two runs started in the same minute distinct, and a re-post for the same run creates a
+   second thread rather than editing the first. The `discord.py post-digest --thread <name>`
+   relay still names its thread after whatever you pass it, which is usually the run id.
 5. **`--notify` is separate from the Discord bot.** The pipeline only relays each run's
    overnight digest when you pass `--notify`; the overnight runner relays by default and
    `--no-notify` turns it off. The pipeline's own report, verdict, publish and halt posts

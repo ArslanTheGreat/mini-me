@@ -91,7 +91,7 @@ lead-agent-system/
 ├── research/               # cited evidence briefs (+ gitignored response cache)
 ├── projects/               # generated Rojo projects and their build output
 ├── playbooks/              # one SOP per department, five mandatory sections
-├── docs/                   # plan.md (phases, gates) and notes.md (operator notes)
+├── docs/                   # plan.md, notes.md (operator notes), roblox-setup.md
 ├── toolbox/                # reusable assets; toolbox/roblox is the project template
 ├── scripts/
 │   ├── pipeline.py         # document -> research -> build -> playtest -> publish

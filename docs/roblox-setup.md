@@ -1,0 +1,243 @@
+# Roblox setup: publishing, playtests and screenshots
+
+What this covers: the three credentials that let a run publish a place, the Windows Studio setup
+that lets it playtest and take a build screenshot, and the local toolchain that builds a place in
+the first place.
+
+This page is written from the code in this repo (`scripts/lib/actions.py`,
+`scripts/pipeline.py`, `scripts/playtest/`) and Roblox's current documentation. It has **not**
+been run against a real Open Cloud key or a real Studio session from this repo — see
+[What is proven](../README.md#what-is-and-is-not-proven) for what has actually been exercised.
+Steps that are easy to get wrong carry the error you will see when they are wrong.
+
+| You want | You need | Runs on |
+| --- | --- | --- |
+| Publish a verified place | `ROBLOX_API_KEY`, `ROBLOX_UNIVERSE_ID`, `ROBLOX_PLACE_ID` | any host, including a Linux VM |
+| Playtest a place (verdict) | Windows + Studio + an MCP-capable, multimodal client | your Windows machine |
+| Build screenshot after verification | the same MCP client, with the place open in Studio | your Windows machine |
+| Build a `.rbxlx` at all | `rojo`, plus `luau`/`selene` for the checks | either (see [toolchain](#3-build-toolchain)) |
+
+## 1. Publishing
+
+Publishing is the only Roblox stage that works without Studio. It calls the Open Cloud
+`POST /universes/v1/{universeId}/places/{placeId}/versions?versionType=Published` endpoint with
+the place file bytes (`scripts/lib/actions.py`).
+
+### 1.1 Create the experience and place
+
+The API can only publish **into an existing place** — it cannot create an experience. In the
+[Creator Dashboard](https://create.roblox.com/dashboard/creations), create an experience (New →
+Experience). Keep it private while you test; a publish replaces the live place for real players.
+
+### 1.2 Create an API key
+
+1. Open [Credentials → API Keys](https://create.roblox.com/dashboard/credentials?activeTab=ApiKeysTab)
+   and click **Create API Key**.
+2. Name it something you will recognise later, e.g. `PLACE_PUBLISHING_KEY`.
+3. Under **Access Permissions**, add the **`universe-places`** API system with the **write**
+   operation (`universe-places:write`) and restrict it to that one experience.
+4. Create it under your **user account, not a group**. Group-owned keys cannot be granted this
+   permission.
+5. Copy the key once — the dashboard will not show it again.
+
+The key only needs that one scope. The pipeline sends it as `x-api-key`; there is no OAuth flow
+and no client secret.
+
+### 1.3 Find the two IDs
+
+- **Universe ID** — the experience's identifier. It is on the experience's page in the Creator
+  Dashboard (and in the URL, `…/experiences/<UNIVERSE_ID>/…`).
+- **Place ID** — open the experience, go to the **Places** tab, click the place; the redirect
+  URL contains `…/places/<PLACE_ID>/configure`.
+
+### 1.4 Put them in `.env`
+
+`lead-agent-system/.env` already has empty lines for all three. It is gitignored — never commit
+it or paste the values into chat or a prompt.
+
+```
+ROBLOX_API_KEY=…
+ROBLOX_UNIVERSE_ID=…
+ROBLOX_PLACE_ID=…
+```
+
+### 1.5 Prove the key before a run touches the experience
+
+Run this yourself, with your own file, before any pipeline publish. It is the same request the
+pipeline makes:
+
+```bash
+curl -i -X POST \
+  -H "x-api-key: $ROBLOX_API_KEY" \
+  -H "Content-Type: application/xml" \
+  --data-binary @"build/hidden-gems.rbxlx" \
+  "https://apis.roblox.com/universes/v1/$ROBLOX_UNIVERSE_ID/places/$ROBLOX_PLACE_ID/versions?versionType=Published"
+```
+
+| Response | Meaning |
+| --- | --- |
+| `200` + `{"versionNumber": N}` | credentials and scope are correct; that version is now published |
+| `401` | the key is invalid or expired |
+| `403` | the key lacks `universe-places:write`, or it is restricted to a different experience |
+| `404` | wrong universe ID or place ID |
+| `409` | the place is not part of that universe |
+
+`Content-Type` matters: `application/xml` for `.rbxlx`, `application/octet-stream` for `.rbxl`
+(the pipeline picks it from the file suffix).
+
+### 1.6 Publish from a run
+
+A plan that includes a `publish` task has it deferred until after verification (the pipeline
+publishes only once the build checks pass). The upload happens only when you pass `--publish`:
+
+```bash
+python3 scripts/pipeline.py run initiatives/hidden-gems.md --publish …
+python3 scripts/overnight.py run initiatives/hidden-gems.md --publish
+```
+
+The file that is uploaded is the exact place that just passed verification, not whatever is
+newest in the folder. Outcomes, in the report, the progress message and the run's thread:
+
+- `published as version N` — the upload succeeded.
+- `deferred publish skipped: no --publish` — verification passed, nothing went live.
+- `Deferred publish failed after verification: …` — the upload was attempted and refused; the
+  run stops. This is the message you see when the three variables above are missing, so if it
+  appears on a machine where you thought you had set them, check the environment the process
+  actually inherited.
+
+Rollback is done in the Creator Dashboard's version history; a bad publish does not need a code
+change, but it does reach real players.
+
+## 2. Playtests and build screenshots (Windows)
+
+Both use Roblox Studio's built-in **MCP server**, so one client covers gameplay review and the
+post-verification build screenshot (`screen_capture` in edit mode). Neither works on Linux:
+Studio has no Linux build and the recorder uses ffmpeg's `gdigrab`.
+
+### 2.1 Prerequisites
+
+- Windows 10/11 with an **interactive desktop** session — locked screens and disconnected RDP
+  sessions record black frames.
+- Roblox Studio installed and signed in, with the place open.
+- An MCP client whose model can see images (Claude Code, Claude Desktop, Cursor, VS Code, Codex
+  CLI, Gemini CLI, Antigravity all offer quick connect). A client that cannot see images will
+  describe the code instead of the gameplay, which is not a playtest.
+- The place already built (see [toolchain](#3-build-toolchain)).
+
+### 2.2 Enable Studio as an MCP server
+
+1. Open **Assistant** in Studio.
+2. Click **… → Manage MCP Servers** (**Settings → MCP Servers** in some versions).
+3. Turn on **Enable Studio as MCP server**.
+4. Use **Quick Connect** for your client (or the JSON/CLI configuration it shows), then restart
+   the client. A green indicator shows how many clients are connected.
+
+The tools that make the loop work: `get_studio_state`, `search_game_tree`, `inspect_instance`,
+`execute_luau`, `start_stop_play`, `character_navigation`, `user_keyboard_input`,
+`user_mouse_input`, `screen_capture`, `get_console_output`, `save_place`. `save_place` is the
+Ctrl+S equivalent and never publishes.
+
+### 2.3 Point the pipeline at your client
+
+The template substitutes `{prompt_file}` (a path), `{place}` and `{out}` as plain strings; it is
+not a shell. The prompt must reach the client on stdin:
+
+```powershell
+# PowerShell (Windows)
+$env:LEAD_MCP_PLAYTEST_CMD = 'pwsh -NoProfile -Command "claude -p (Get-Content -Raw {prompt_file})"'
+```
+
+```bash
+# bash, e.g. WSL or a Linux client on the same machine
+export LEAD_MCP_PLAYTEST_CMD='sh -c "cat {prompt_file} | claude -p"'
+```
+
+Adjust the client invocation to whichever one you actually use, and run it by hand once with
+`--keep-prompt` before trusting it in a run.
+
+### 2.4 Sanity-check the client on a built place
+
+```powershell
+python scripts\playtest\mcp_playtest.py "projects\hidden-gems\build\Hidden Gems.rbxlx" `
+    --out projects\hidden-gems\captures-mcp --keep-prompt
+```
+
+Exit codes: `0` pass with evidence, `1` fail, `2` bad input (place or rubric), `3` needs review
+(no client, or a pass without a capture / a fail without a failing line), `5` client failure,
+timeout or unusable output. `review.json` and `review-request.md` land in `--out`. A client that
+answers without a capture or a failing line is reported as `3`, never as a pass.
+
+### 2.5 The recorded fallback
+
+If you want a permanent recording (or your client cannot see images), use the PowerShell
+recorder. It needs:
+
+```powershell
+winget install Gyan.FFmpeg
+# optional, for an automated PASS/FAIL instead of a manual session:
+# https://github.com/rojo-rbx/run-in-roblox/releases
+```
+
+```powershell
+cd scripts\playtest
+.\run_playtest.ps1 -PlacePath ..\..\build\hidden-gems.rbxlx -Minutes 4 -WhatIf   # plan only
+.\run_playtest.ps1 -PlacePath ..\..\build\hidden-gems.rbxlx -Minutes 4
+```
+
+It records the desktop, extracts a frame every five seconds and writes `manifest.json` into
+`state/playtests/<stamp>/`. The verdict comes from the `LEAD_SMOKE_RESULT: PASS|FAIL` line in
+the Studio log, not from `run-in-roblox`'s exit code. Frames are then reviewed by
+`review_captures.py`, which prints a request and exits `3` unless a backend is configured:
+
+```powershell
+$env:LEAD_VISION_CMD = 'my-vision-cli --prompt {prompt_file} --images {images}'
+python review_captures.py state\playtests\<stamp>\manifest.json
+```
+
+Without `LEAD_VISION_CMD` (or a working MCP client) frames stay unreviewed and the pipeline
+reports `playtest_unavailable` rather than guessing. `scripts/playtest/README.md` has the full
+contract, the harness checks and the troubleshooting list.
+
+## 3. Build toolchain
+
+The checks in `scripts/lib/roblox.py` shell out to three binaries:
+
+| Tool | Used for |
+| --- | --- |
+| `rojo` | building the `.rbxlx` from the project tree |
+| `luau` / `luau-analyze` | running pure modules headlessly and type-checking them |
+| `selene` | style lint (on this host it fails to load its Roblox std; `luau-analyze` does the strict check) |
+
+**Linux x86_64** (this repo's scripts pin that platform):
+
+```bash
+bash scripts/setup_tools.sh            # rojo, luau, selene into .tools/ (~42 MB)
+bash scripts/setup_tools.sh rojo       # or one tool
+```
+
+`.tools/` is gitignored and rebuilt by that script — re-run it after a fresh checkout.
+
+**Windows:** the script pins Linux binaries only, so install Rojo yourself
+(`cargo install rojo`, or a release from https://github.com/rojo-rbx/rojo/releases) and put it on
+`PATH`. `luau`/`luau-analyze` have Windows releases too if you want the checks there.
+
+## 4. End-to-end checklist
+
+1. `bash scripts/setup_tools.sh` — rojo builds a place: `rojo build -o build/check.rbxlx`.
+2. `.env` has the three publish variables; the `curl` in [1.5](#15-prove-the-key-before-a-run-touches-the-experience)
+   returns `200` with a version number.
+3. On Windows: Studio signed in, MCP server enabled, client connected (green indicator), and
+   `mcp_playtest.py` exits `0` or `1` (a verdict) rather than `3`/`5`.
+4. Set `LEAD_MCP_PLAYTEST_CMD` in the same environment the pipeline runs in.
+5. A dry run first: `--plan-only` for the queue, then a run **without** `--publish` to see the
+   `deferred publish skipped` line.
+6. Then `--publish` against a **private** experience, and check the dashboard's version history
+   for the version number the thread reported.
+
+## 5. What stays manual
+
+- Creating the experience/place, and the API key (there is no API for either here).
+- Anything that needs a human judgement call when `playtest` exits `3`.
+- Ad spend: the roblox cap exists in code (200 credits/month, 20/day) but nothing spends it yet.
+- Publishing from Linux CI: possible with the three variables, but the playtest gate cannot run
+  there, so a run on such a host publishes on verification alone.

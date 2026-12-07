@@ -111,5 +111,6 @@ the vision review, YouTube Shorts (needs `YOUTUBE_API_KEY`), and any live model 
 - [`playbooks/`](playbooks) — one SOP per department, with a `Done Means` rubric.
 - [`docs/plan.md`](docs/plan.md) — the plan so far: phases, gates, milestones.
 - [`docs/notes.md`](docs/notes.md) — operator notes: decisions, gotchas, first-night checklist.
+- [`docs/roblox-setup.md`](docs/roblox-setup.md) — publishing credentials, Studio MCP playtests, toolchain.
 
 No credentials are in this repository.
