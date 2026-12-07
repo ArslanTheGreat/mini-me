@@ -4,9 +4,9 @@ An original mining-and-collection prototype for Roblox, built from
 `initiatives/hidden-gems.md`. One small map, six crystal veins, four living gem miners and a
 pickaxe upgrade pad. No imported assets, no remotes: the server owns every reward.
 
-Published to the operator's private test experience as version 10 on 2026-12-07 (version 7 was
-the first slice; version 10 is the save-safety and discovery pass). It has not been playtested
-yet.
+Published to the operator's private test experience as version 11 on 2026-12-07 (version 7 was
+the first slice; versions 10 and 11 added the save-safety, discovery and persistence work). It
+has not been playtested yet.
 
 ## The loop
 
@@ -23,8 +23,8 @@ yet.
 Gems, pickaxe level, discoveries and the equipped gem persist in a DataStore
 (`HiddenGems_v1`). The server saves on leave and every 90 seconds. If the save cannot be read
 (two attempts), the session is still playable but **writes are disabled** for it, so a
-transient DataStore failure cannot replace real progress with a fresh state; `SaveRules.luau`
-and its spec pin that decision.
+transient DataStore failure cannot replace real progress with a fresh state; `Persistence.luau`
+and its fake-store integration spec pin that behavior end to end.
 
 ## Files
 
@@ -32,10 +32,12 @@ and its spec pin that decision.
 | --- | --- |
 | `src/shared/Mining.luau` | Pure rarity table, roster, pickaxe ladder, power and reward math. |
 | `src/shared/SaveRules.luau` | Pure save policy: never overwrite an unreadable save. |
+| `src/shared/Persistence.luau` | Load/save with an injected store; retries, sanitizes and refuses unsafe writes. |
 | `src/server/Main.server.luau` | World, veins, prompts, shop, player state, DataStore. |
 | `src/client/Main.client.luau` | HUD, hint and discovery toasts built in code. |
 | `tests/Mining.spec.luau` | Headless checks for the mining/roster functions. |
 | `tests/SaveRules.spec.luau` | Headless checks for the no-overwrite save policy. |
+| `tests/Persistence.spec.luau` | Fake-store integration: failed reads never write; recovery and clamping work. |
 | `default.project.json` | Rojo map: shared, server and client scripts. |
 
 There are no RemoteEvents or RemoteFunctions. ProximityPrompts are server-side and pass only
@@ -48,7 +50,7 @@ From the repository root (the toolchain lives in `.tools/`):
 ```bash
 .tools/rojo build projects/hidden-gems/default.project.json -o "projects/hidden-gems/build/Hidden Gems.rbxlx"
 .tools/luau-analyze --mode=strict projects/hidden-gems/src/shared projects/hidden-gems/tests
-(cd projects/hidden-gems && ../../.tools/luau tests/Mining.spec.luau && ../../.tools/luau tests/SaveRules.spec.luau)
+(cd projects/hidden-gems && ../../.tools/luau tests/Mining.spec.luau && ../../.tools/luau tests/SaveRules.spec.luau && ../../.tools/luau tests/Persistence.spec.luau)
 ```
 
 Or run the repository's own verifier, which does all three:

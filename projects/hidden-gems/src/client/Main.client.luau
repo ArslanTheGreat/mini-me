@@ -252,15 +252,17 @@ for _, name in { "Gems", "Power", "Pickaxe", "Collection", "CollectionIds", "Equ
 	player:GetAttributeChangedSignal(name):Connect(refresh)
 end
 
-player:GetAttributeChangedSignal("LastFindSeq"):Connect(function()
-	local message = player:GetAttribute("LastFind")
-	if typeof(message) ~= "string" then
+player:GetAttributeChangedSignal("LastFindEvent"):Connect(function()
+	local event = player:GetAttribute("LastFindEvent")
+	if typeof(event) ~= "string" then
 		return
 	end
-	local gemId = string_attribute("LastFindId", "")
-	local first = player:GetAttribute("LastFindFirst") == true
+	local _, gemId, firstFlag, message = string.match(event, "^(%d+)|([^|]*)|([01])|(.*)$")
+	if not message then
+		return
+	end
 	local gem = if gemId ~= "" then Mining.by_id(gemId) else nil
-	if first and gem then
+	if firstFlag == "1" and gem then
 		local color = Color3.fromRGB(gem.color[1], gem.color[2], gem.color[3])
 		local text = string.format(
 			"NEW GEM — %s\n%s · %.2fx · %s",

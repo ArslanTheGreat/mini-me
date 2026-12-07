@@ -1,0 +1,107 @@
+--!strict
+-- Headless integration spec for the load/save path with a fake store.
+-- This is the rule that protects real player progress, not just the three-branch decision.
+
+local Persistence = require("../src/shared/Persistence")
+
+local failures = 0
+
+local function check(name: string, condition: boolean, detail: string?)
+	if condition then
+		print("ok   " .. name)
+	else
+		failures += 1
+		print("FAIL " .. name .. (if detail then " — " .. detail else ""))
+	end
+end
+
+local function failing_store()
+	local sets = 0
+	local store = {
+		get = function(_key: string): any
+			error("DataStore read throttled")
+		end,
+		set = function(_key: string, _value: any)
+			sets += 1
+		end,
+	}
+	return store, function(): number
+		return sets
+	end
+end
+
+-- 1. A read that fails twice must disable writes, even after progress is made.
+local store, sets = failing_store()
+local values = Persistence.load("player_1", store, nil)
+check("failed read is not marked loaded", not values.loadSucceeded)
+values.gems = 99
+values.dirty = true
+check("failed read skips the save", Persistence.save("player_1", values, store) == "skipped")
+check("failed read wrote nothing", sets() == 0, tostring(sets()))
+
+-- 2. One transient failure recovers on the second read and becomes saveable.
+local attempts = 0
+local waits = 0
+local flaky = {
+	get = function(_key: string): any
+		attempts += 1
+		if attempts == 1 then
+			error("once")
+		end
+		return {
+			gems = 7.9,
+			pickaxe = 3,
+			discovered = { mica = true, sable = true, bogus = true },
+			equipped = "sable",
+		}
+	end,
+	set = function(_key: string, _value: any) end,
+}
+local recovered = Persistence.load("player_2", flaky, function(seconds: number)
+	waits += 1
+	check("retry waits one second", seconds == 1, tostring(seconds))
+end)
+check("second read succeeds", recovered.loadSucceeded)
+check("gems are floored", recovered.gems == 7, tostring(recovered.gems))
+check("pickaxe is loaded", recovered.pickaxe == 3, tostring(recovered.pickaxe))
+check("known discoveries load", recovered.discovered.mica and recovered.discovered.sable)
+check("unknown discovery ids are dropped", not recovered.discovered.bogus)
+check("equipped gem loads", recovered.equipped == "sable")
+check("one retry wait", waits == 1, tostring(waits))
+recovered.dirty = true
+check("recovered state saves", Persistence.save("player_2", recovered, flaky) == "saved")
+check("save clears dirty", not recovered.dirty)
+
+-- 3. Clean state is skipped; a write failure is reported, not hidden.
+local clean = Persistence.defaults()
+clean.loadSucceeded = true
+check("clean state skips", Persistence.save("player_3", clean, flaky) == "skipped")
+
+local write_fail = {
+	get = function(_key: string): any
+		return {}
+	end,
+	set = function(_key: string, _value: any): ()
+		error("write failed")
+	end,
+}
+local dirty = Persistence.load("player_4", write_fail, nil)
+dirty.dirty = true
+check("failed write is reported", Persistence.save("player_4", dirty, write_fail) == "failed")
+check("failed write keeps dirty", dirty.dirty)
+
+-- 4. Bad values are clamped, not trusted.
+local bad = Persistence.load("player_5", {
+	get = function(_key: string): any
+		return { gems = -10, pickaxe = 0, discovered = {}, equipped = "not-a-gem" }
+	end,
+	set = function(_key: string, _value: any) end,
+}, nil)
+check("negative gems clamp to zero", bad.gems == 0, tostring(bad.gems))
+check("pickaxe clamps to one", bad.pickaxe == 1, tostring(bad.pickaxe))
+check("unknown equipped clears", bad.equipped == nil)
+
+print(string.format("%d checks failed", failures))
+if failures > 0 then
+	error(string.format("persistence spec: %d failed", failures))
+end

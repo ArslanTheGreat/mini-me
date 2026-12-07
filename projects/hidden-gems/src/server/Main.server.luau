@@ -9,7 +9,7 @@ local Lighting = game:GetService("Lighting")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local Mining = require(Shared:WaitForChild("Mining"))
-local SaveRules = require(Shared:WaitForChild("SaveRules"))
+local Persistence = require(Shared:WaitForChild("Persistence"))
 
 local STORE_NAME = "HiddenGems_v1"
 local SAVE_INTERVAL = 90
@@ -19,6 +19,15 @@ local RESPAWN_MAX = 9
 
 local store = DataStoreService:GetDataStore(STORE_NAME)
 local rng = Random.new()
+
+local storeAdapter = {
+	get = function(key: string)
+		return store:GetAsync(key)
+	end,
+	set = function(key: string, value: any)
+		store:SetAsync(key, value)
+	end,
+}
 
 type State = {
 	gems: number,
@@ -52,28 +61,6 @@ local function key_for(player: Player): string
 	return "player_" .. tostring(player.UserId)
 end
 
-local function default_state(): State
-	return {
-		gems = 0,
-		pickaxe = 1,
-		discovered = {},
-		equipped = nil,
-		finds = 0,
-		lastMine = 0,
-		dirty = false,
-		-- Never save a state whose real save could not be read: that would overwrite it.
-		loadSucceeded = false,
-	}
-end
-
-local function collection_size(state: State): number
-	local count = 0
-	for _ in state.discovered do
-		count += 1
-	end
-	return count
-end
-
 local function equipped_gem(state: State)
 	if state.equipped then
 		return Mining.by_id(state.equipped)
@@ -101,67 +88,26 @@ local function equip_best(state: State)
 end
 
 local function load_state(player: Player): State
-	local state = default_state()
-	local ok, result = false, nil
-	for attempt = 1, 2 do
-		ok, result = pcall(function()
-			return store:GetAsync(key_for(player))
-		end)
-		if ok then
-			break
-		end
-		warn(string.format("[server] save load failed for %s (attempt %d/2): %s", player.Name, attempt, tostring(result)))
-		if attempt < 2 then
-			task.wait(1)
-		end
-	end
-	if not ok then
-		-- Keep the session playable, but refuse every save so the unreadable save is not replaced.
+	local values = Persistence.load(key_for(player), storeAdapter, task.wait)
+	if not values.loadSucceeded then
 		warn(string.format("[server] not saving %s this session: the existing save could not be read", player.Name))
-		return state
 	end
-	state.loadSucceeded = true
-	if type(result) ~= "table" then
-		return state
-	end
-
-	local data = result :: { [string]: any }
-	if type(data.gems) == "number" and data.gems > 0 then
-		state.gems = math.floor(data.gems)
-	end
-	if type(data.pickaxe) == "number" then
-		state.pickaxe = math.clamp(math.floor(data.pickaxe), 1, 50)
-	end
-	if type(data.discovered) == "table" then
-		for id, found in pairs(data.discovered) do
-			if type(id) == "string" and found == true and Mining.by_id(id) then
-				state.discovered[id] = true
-			end
-		end
-	end
-	if type(data.equipped) == "string" and state.discovered[data.equipped] and Mining.by_id(data.equipped) then
-		state.equipped = data.equipped
-	end
-	equip_best(state)
-	return state
+	return {
+		gems = values.gems,
+		pickaxe = values.pickaxe,
+		discovered = values.discovered,
+		equipped = values.equipped,
+		finds = 0,
+		lastMine = 0,
+		dirty = values.dirty,
+		loadSucceeded = values.loadSucceeded,
+	}
 end
 
 local function save_state(player: Player, state: State)
-	if SaveRules.decide(state.dirty, state.loadSucceeded) ~= "save" then
-		return
-	end
-	local ok, err = pcall(function()
-		store:SetAsync(key_for(player), {
-			gems = state.gems,
-			pickaxe = state.pickaxe,
-			discovered = state.discovered,
-			equipped = state.equipped,
-		})
-	end)
-	if ok then
-		state.dirty = false
-	else
-		warn(string.format("[server] save failed for %s: %s", player.Name, tostring(err)))
+	local outcome = Persistence.save(key_for(player), state, storeAdapter)
+	if outcome == "failed" then
+		warn(string.format("[server] save failed for %s", player.Name))
 	end
 end
 
@@ -170,12 +116,6 @@ local function publish(player: Player, state: State)
 	local gem = equipped_gem(state)
 	local power = power_of(state)
 
-	player:SetAttribute("Gems", state.gems)
-	player:SetAttribute("Pickaxe", state.pickaxe)
-	player:SetAttribute("Power", power)
-	player:SetAttribute("Collection", collection_size(state))
-	player:SetAttribute("Equipped", if gem then gem.name else "None")
-
 	local found: { string } = {}
 	for _, rarity in Mining.rarities() do
 		local candidate = Mining.gem(rarity)
@@ -183,6 +123,12 @@ local function publish(player: Player, state: State)
 			table.insert(found, candidate.id)
 		end
 	end
+
+	player:SetAttribute("Gems", state.gems)
+	player:SetAttribute("Pickaxe", state.pickaxe)
+	player:SetAttribute("Power", power)
+	player:SetAttribute("Collection", #found)
+	player:SetAttribute("Equipped", if gem then gem.name else "None")
 	player:SetAttribute("CollectionIds", table.concat(found, ","))
 
 	local stats = player:FindFirstChild("leaderstats")
@@ -204,10 +150,15 @@ end
 
 local function announce(player: Player, state: State, message: string, gemId: string?, first: boolean?)
 	state.finds += 1
-	player:SetAttribute("LastFindId", gemId or "")
-	player:SetAttribute("LastFindFirst", first == true)
-	player:SetAttribute("LastFind", message)
-	player:SetAttribute("LastFindSeq", state.finds)
+	-- One packed attribute, so the card never reads a gem id from before this event.
+	local event = string.format(
+		"%d|%s|%s|%s",
+		state.finds,
+		gemId or "",
+		if first == true then "1" else "0",
+		message
+	)
+	player:SetAttribute("LastFindEvent", event)
 end
 
 -- ------------------------------------------------------------------- deposits
@@ -576,6 +527,10 @@ local function setup_player(player: Player)
 	end
 	loading[player] = true
 	local state = load_state(player)
+	if player.Parent == nil then
+		loading[player] = nil
+		return
+	end
 	states[player] = state
 	loading[player] = nil
 

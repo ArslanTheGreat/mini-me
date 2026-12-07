@@ -24,3 +24,27 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Run the stdlib test suite
         run: python3 -m unittest discover -s scripts/test -v
+
+  game:
+    name: roblox project
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install the pinned Roblox toolchain
+        run: bash scripts/setup_tools.sh rojo luau
+      - name: Build and check Hidden Gems
+        run: |
+          python3 - <<'PY'
+          import sys
+          sys.path.insert(0, "scripts")
+          from lib import roblox
+          result = roblox.verify("projects/hidden-gems")
+          for item in result.results:
+              print(item.tool, "ok" if item.ok else "FAILED")
+              if not item.ok:
+                  print(item.detail(2000))
+          raise SystemExit(0 if result.ok else 1)
+          PY
