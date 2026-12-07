@@ -156,6 +156,9 @@ class Pipeline:
         self.stages: list[dict[str, Any]] = []
         self.status = "running"
         self.reason = ""
+        self.deferred_actions: list[str] = []
+        self.publish_outcome: str | None = None
+        self.publish_version: int | None = None
 
     # ------------------------------------------------------------------ journal
     def note(self, stage: str, summary: str, **payload: Any) -> None:
@@ -466,6 +469,24 @@ class Pipeline:
         )
         return result
 
+    def record_deferred(self, result: dict[str, Any]) -> None:
+        """Note gated actions the queue left for after verification, and say so up front.
+
+        A plan that asks to publish is deferred rather than halted, but the run should not
+        look like it published: the stage is named now and its real outcome reported later.
+        """
+        deferred = [
+            str(task.get("gated_action"))
+            for task in result.get("tasks") or []
+            if task.get("status") == "deferred" and task.get("gated_action")
+        ]
+        if not deferred:
+            return
+        self.deferred_actions = deferred
+        names = ", ".join(f"`{name}`" for name in deferred)
+        self.note("deferred_action", f"{names} deferred until after verification")
+        self.progress(f"planned {names} deferred until after verification")
+
     # --------------------------------------------------------------- materialize
     def project_dir(self, title: str | None) -> Path:
         if self.project:
@@ -718,6 +739,19 @@ class Pipeline:
     # ------------------------------------------------------------------- publish
     def publish_place(self, project: Path) -> None:
         if not self.publish:
+            if self.deferred_actions:
+                # The plan asked to publish and verification passed; only the flag is missing.
+                self.publish_outcome = "skipped"
+                self.note(
+                    "publish_skipped",
+                    "deferred publish not executed: --publish was not passed",
+                )
+                self.progress("deferred publish skipped: no `--publish`")
+                self.post_discord(
+                    "info",
+                    "Deferred `publish` not executed: the build is verified, but `--publish` "
+                    "was not passed, so nothing went live.",
+                )
             return
         # Publish exactly the place that just passed verification, rather than whatever
         # `find_place_file` would pick out of the project directory.
@@ -725,6 +759,7 @@ class Pipeline:
         if place is None:
             self.status = "stopped"
             self.reason = "no built place to publish"
+            self.publish_outcome = "failed"
             self.note("publish_failed", "no .rbxlx/.rbxl under the project's build directory")
             return
         try:
@@ -741,8 +776,12 @@ class Pipeline:
         except actions.ActionError as exc:
             self.status = "stopped"
             self.reason = str(exc)
+            self.publish_outcome = "failed"
             self.note("publish_failed", str(exc)[:400])
             return
+        self.publish_outcome = "published"
+        self.publish_version = result.version_number
+        self.progress(f"published as version **{result.version_number}**")
         self.note(
             "publish",
             "simulated" if result.simulated else f"published (version {result.version_number})",
@@ -778,6 +817,7 @@ class Pipeline:
                     f"run {result['run_id']} halted; see {Path(result['digest']).name}"
                 )
                 break
+            self.record_deferred(result)
             self.progress(
                 f"queued **{len(result.get('tasks') or [])}** task(s) — iteration {iteration}"
             )
@@ -855,6 +895,24 @@ class Pipeline:
             "| --- | --- |",
         ]
         lines += [f"| {s['stage']} | {s['summary'].replace('|', '/')} |" for s in self.stages]
+        if self.deferred_actions:
+            names = ", ".join(f"`{name}`" for name in self.deferred_actions)
+            lines += ["", "## Publishing", ""]
+            lines.append(
+                f"- The plan deferred {names} until after verification, because the pipeline "
+                "publishes only once the build checks pass."
+            )
+            if self.publish_outcome == "published":
+                lines.append(
+                    f"- Published after verification as version **{self.publish_version}**."
+                )
+            elif self.publish_outcome == "failed":
+                lines.append(f"- Publishing after verification failed: {self.reason}")
+            else:
+                lines.append(
+                    "- It did not publish: `--publish` was not passed, so the verified build "
+                    "is built and checked but not live."
+                )
         lines += [
             "",
             "## What is proven",

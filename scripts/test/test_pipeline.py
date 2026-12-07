@@ -413,6 +413,67 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(fake.alerts[-1][0], "action")
         self.assertIn("version **7**", fake.alerts[-1][1])
 
+    def test_record_deferred_names_the_gated_action(self) -> None:
+        fake = FakeDiscord()
+        run = self.pipeline(discord=fake)
+
+        run.record_deferred(
+            {
+                "tasks": [
+                    {"id": "t01", "status": "done", "gated_action": None},
+                    {"id": "t03", "status": "deferred", "gated_action": "publish"},
+                ]
+            }
+        )
+
+        self.assertEqual(run.deferred_actions, ["publish"])
+        self.assertIn("deferred until after verification", fake.sent[-1][1])
+        self.assertIn("deferred_action", [stage["stage"] for stage in run.stages])
+
+    def test_a_deferred_publish_still_uploads_the_verified_place(self) -> None:
+        fake = FakeDiscord()
+        project = self.base / "game-deferred"
+        (project / "build").mkdir(parents=True)
+        place = project / "build" / "Deferred.rbxlx"
+        place.write_text("<roblox/>", encoding="utf-8")
+        run = self.pipeline(discord=fake)
+        run.publish = True
+        run.deferred_actions = ["publish"]
+        result = pipeline.actions.ActionResult(
+            action="publish", ok=True, detail="ok", version_number=9
+        )
+
+        with mock.patch.object(pipeline.actions, "execute", return_value=result) as execute:
+            run.publish_place(project)
+
+        self.assertEqual(execute.call_args[0][1], place)
+        self.assertEqual(run.publish_outcome, "published")
+        self.assertEqual(run.publish_version, 9)
+        self.assertIn("published as version **9**", fake.sent[-1][1])
+        text = Path(run.report(project)["report"]).read_text(encoding="utf-8")
+        self.assertIn("## Publishing", text)
+        self.assertIn("deferred `publish`", text)
+        self.assertIn("Published after verification as version **9**", text)
+
+    def test_a_deferred_publish_without_the_flag_says_so(self) -> None:
+        fake = FakeDiscord()
+        project = self.base / "game-unpublished"
+        (project / "build").mkdir(parents=True)
+        (project / "build" / "Built.rbxlx").write_text("<roblox/>", encoding="utf-8")
+        run = self.pipeline(discord=fake)
+        run.deferred_actions = ["publish"]
+
+        with mock.patch.object(pipeline.actions, "execute") as execute:
+            run.publish_place(project)
+
+        execute.assert_not_called()
+        self.assertEqual(run.publish_outcome, "skipped")
+        self.assertIn("--publish", fake.alerts[-1][1])
+        self.assertIn("deferred publish skipped", fake.sent[-1][1])
+        text = Path(run.report(project)["report"]).read_text(encoding="utf-8")
+        self.assertIn("It did not publish", text)
+        self.assertIn("--publish", text)
+
     def test_publish_without_a_place_stops_before_any_upload(self) -> None:
         run = self.pipeline(discord=FakeDiscord())
         run.publish = True
