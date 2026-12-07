@@ -471,6 +471,54 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(fake.alerts[-1][0], "action")
         self.assertIn("version **7**", fake.alerts[-1][1])
 
+    def test_publish_can_boot_the_live_place_and_record_the_evidence(self) -> None:
+        fake = FakeDiscord()
+        run = self.pipeline(discord=fake)
+        run.publish = True
+        run.inspect_published = True
+        project = self.base / "game-inspect"
+        (project / "build").mkdir(parents=True)
+        (project / "build" / "Game.rbxlx").write_text("<roblox/>", encoding="utf-8")
+        action = pipeline.actions.ActionResult(
+            action="publish", ok=True, detail="ok", version_number=14
+        )
+        boot = pipeline.luau_cloud.LuauResult(
+            state="COMPLETE", task={}, logs=["world_after_boot=present (31 descendants)"]
+        )
+
+        with mock.patch.object(pipeline.actions, "execute", return_value=action):
+            with mock.patch.object(pipeline.luau_cloud, "run", return_value=boot) as inspect:
+                run.publish_place(project)
+
+        inspect.assert_called_once()
+        self.assertEqual(run.publish_outcome, "published")
+        self.assertIn("inspection", [stage["stage"] for stage in run.stages])
+        self.assertIn("Post-publish boot check passed", fake.alerts[-1][1])
+
+    def test_missing_luau_scope_does_not_undo_a_publish(self) -> None:
+        fake = FakeDiscord()
+        run = self.pipeline(discord=fake)
+        run.publish = True
+        run.inspect_published = True
+        project = self.base / "game-inspect-unavailable"
+        (project / "build").mkdir(parents=True)
+        (project / "build" / "Game.rbxlx").write_text("<roblox/>", encoding="utf-8")
+        action = pipeline.actions.ActionResult(
+            action="publish", ok=True, detail="ok", version_number=14
+        )
+
+        with mock.patch.object(pipeline.actions, "execute", return_value=action):
+            with mock.patch.object(
+                pipeline.luau_cloud,
+                "run",
+                side_effect=pipeline.luau_cloud.LuauUnavailable("add the Luau scopes"),
+            ):
+                run.publish_place(project)
+
+        self.assertEqual(run.publish_outcome, "published")
+        self.assertIn("inspection_skipped", [stage["stage"] for stage in run.stages])
+        self.assertIn("inspection unavailable", fake.alerts[-1][1])
+
     def test_record_deferred_names_the_gated_action(self) -> None:
         fake = FakeDiscord()
         run = self.pipeline(discord=fake)

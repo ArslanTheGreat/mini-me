@@ -7,7 +7,7 @@ the first place.
 This page is written from the code in this repo (`scripts/lib/actions.py`,
 `scripts/pipeline.py`, `scripts/playtest/`) and Roblox's current documentation. The publishing
 path was exercised with a real Open Cloud key on 2026-12-07 (Hidden Gems, place versions 7 and
-10–12); the
+10–15); the
 Studio playtest path still has **not** been run from this repo. See
 [What is proven](../README.md#what-is-and-is-not-proven) for what has actually been exercised.
 Steps that are easy to get wrong carry the error you will see when they are wrong.
@@ -21,9 +21,12 @@ Steps that are easy to get wrong carry the error you will see when they are wron
 
 ## 1. Publishing
 
-Publishing is the only Roblox stage that works without Studio. It calls the Open Cloud
+Publishing is the only stage that changes the live place without Studio. It calls the Open Cloud
 `POST /universes/v1/{universeId}/places/{placeId}/versions?versionType=Published` endpoint with
 the place file bytes (`scripts/lib/actions.py`).
+
+Open Cloud can also inspect a published place server-side, but that is a separate permission
+(§1.7); it cannot produce screenshots or clips.
 
 ### 1.1 Create the experience and place
 
@@ -109,6 +112,38 @@ newest in the folder. Outcomes, in the report, the progress message and the run'
 
 Rollback is done in the Creator Dashboard's version history; a bad publish does not need a code
 change, but it does reach real players.
+
+### 1.7 Inspect the published place without Studio
+
+Open Cloud's **Luau Execution API** loads the current place in a headless task. The task can
+read the real DataModel and `require` modules, so `scripts/roblox_inspect.py` requires
+`ServerScriptService.Server.Boot` and reports the world, spawn, veins, shop and any startup
+error.
+
+Add both scopes to the **same key** (the value does not change):
+
+1. [Credentials → API Keys](https://create.roblox.com/dashboard/credentials?activeTab=ApiKeysTab)
+   → the key → **Access Permissions**.
+2. Add the **Luau Execution API** with **write** and **read** operations:
+   `universe.place.luau-execution-session:write` and
+   `universe.place.luau-execution-session:read`.
+3. Restrict it to the experience and save. `POST /api-keys/v1/introspect` will then list those
+   scopes; publishing alone shows only `universe-places`.
+
+```bash
+python3 scripts/roblox_inspect.py          # current published version
+python3 scripts/roblox_inspect.py --json
+python3 scripts/pipeline.py run initiatives/hidden-gems.md --publish --inspect
+```
+
+With `--inspect`, the pipeline boots the place right after a live publish. A missing Luau scope
+is recorded as `inspection_skipped` and does not undo the publish; a returned task is recorded
+as `inspection` with its output in the digest.
+
+A task runs for at most five minutes, does **not** run the place's scripts automatically, and
+has no physics. That is why the game's startup lives in `src/server/Boot.luau`: the task can
+require it. A failed inspection is a failed check, not a playtest. Real screenshots and clips
+still require Studio on Windows (§2).
 
 ## 2. Playtests and build screenshots (Windows)
 

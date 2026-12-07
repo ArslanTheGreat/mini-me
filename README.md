@@ -30,6 +30,7 @@ document ─► initiative ─► evidence brief ─► plan queue ─► build 
 | Verify | `scripts/lib/roblox.py` | `luau-analyze --!strict`, `luau` specs, `selene` lint |
 | Playtest | `scripts/playtest/` | Studio MCP client (or Windows capture harness) → verdict + captures + `review.json` |
 | Publish | `scripts/lib/actions.py` | Roblox Open Cloud publish, gated by Shield |
+| Inspect | `scripts/roblox_inspect.py` | Luau Execution task inside the published place: static world, boot error, veins and spawn (needs the Luau scopes) |
 | Report | `scripts/pipeline.py` | `digests/pipeline-<stamp>-<slug>.md`, posted into the run's thread in its department channel |
 | Progress | `scripts/pipeline.py` | One edited progress message per run, a build screenshot after verification, and the playtest's screenshots/clip, all in that thread |
 
@@ -41,8 +42,8 @@ One command chains those: `python3 scripts/pipeline.py run proposal.pdf --depart
 collection and idle-progression Roblox concept). The pipeline has taken it end to end in
 dry-run mode: intake → evidence brief of 30 currently trending Roblox games with URLs →
 plan queue → Rojo build producing `projects/hidden-gems/build/Hidden Gems.rbxlx` → report at
-`digests/pipeline-20261207T010421Z-hidden-gems.md`. Publishing and playtesting on that run
-are the two stages that need the operator's machine and credentials.
+`digests/pipeline-20261207T010421Z-hidden-gems.md`. Publishing needs the operator's Open Cloud
+key; playtesting and real screenshots need their Windows Studio machine.
 
 ## Departments
 

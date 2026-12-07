@@ -49,7 +49,7 @@ Everything is optional; a missing key downgrades a stage to `skipped` with a rea
 | `LEAD_ORCHESTRATOR_CMD`, `LEAD_TIER1_CMD`, `LEAD_TIER2_CMD` | Live model runs (`{model}`, `{prompt_file}` placeholders) |
 | `DISCORD_BOT_TOKEN`, `DISCORD_GUILD_ID`, `DISCORD_CATEGORY` | Channel setup, per-run threads, pipeline posts |
 | `LEAD_DISCORD_WEBHOOK` | The older single-webhook digest relay |
-| `ROBLOX_API_KEY`, `ROBLOX_UNIVERSE_ID`, `ROBLOX_PLACE_ID` | Open Cloud publish (scope `universe-places:write`) |
+| `ROBLOX_API_KEY`, `ROBLOX_UNIVERSE_ID`, `ROBLOX_PLACE_ID` | Open Cloud publish (scope `universe-places:write`); add the two Luau Execution scopes to boot/inspect the published place with `scripts/roblox_inspect.py` |
 | `YOUTUBE_API_KEY` | Shorts trend research |
 | `GITHUB_TOKEN` | Higher GitHub rate limit (research works unauthenticated) |
 | `LEAD_MCP_PLAYTEST_CMD` | The MCP playtest backend |

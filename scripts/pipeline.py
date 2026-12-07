@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import overnight  # noqa: E402
-from lib import actions, discord_bot, env, journal, roblox  # noqa: E402
+from lib import actions, discord_bot, env, journal, luau_cloud, roblox  # noqa: E402
 from lib.threads import (  # noqa: E402
     short_topic,
     thread_name as run_thread_name,
@@ -115,6 +115,7 @@ class Pipeline:
         max_tasks: int = 8,
         iterations: int = 2,
         publish: bool = False,
+        inspect_published: bool = False,
         playtest: bool = False,
         skip_research: bool = False,
         playtest_mode: str = "auto",
@@ -139,6 +140,7 @@ class Pipeline:
         self.max_tasks = max_tasks
         self.iterations = max(1, iterations)
         self.publish = publish
+        self.inspect_published = inspect_published
         self.playtest = playtest
         self.skip_research = skip_research
         self.playtest_mode = playtest_mode
@@ -834,6 +836,49 @@ class Pipeline:
             if result.simulated
             else f"published `{self.slug or 'build'}` as version **{result.version_number}**",
         )
+        if self.inspect_published and not result.simulated:
+            self.inspect_place()
+
+    def inspect_place(self) -> None:
+        """Boot the just-published place through Luau Execution, or say why that was skipped.
+
+        Inspection is deliberately after the publish: a missing Luau scope is a missing
+        permission, not a reason to withhold a verified build. The stage is recorded, so a
+        report never implies a live boot was checked when the API refused it.
+        """
+        script_path = ROOT / "scripts" / "roblox" / "diagnose.luau"
+        try:
+            script = script_path.read_text(encoding="utf-8")
+        except OSError as exc:
+            reason = f"cannot read {script_path.name}: {exc}"
+            self.note("inspection_skipped", reason)
+            self.progress(f"post-publish inspection skipped: {reason[:120]}")
+            return
+        try:
+            result = luau_cloud.run(script, timeout=180)
+        except luau_cloud.LuauError as exc:
+            reason = str(exc)
+            self.note("inspection_skipped", f"post-publish inspection unavailable: {reason}"[:400])
+            self.progress(f"post-publish inspection skipped: {reason[:140]}")
+            self.post_discord("info", f"Post-publish inspection unavailable: {reason[:220]}")
+            return
+
+        report = luau_cloud.describe(result)
+        self.note(
+            "inspection",
+            f"post-publish boot check: {result.state}",
+            output=report[:4000],
+        )
+        if result.ok:
+            self.progress("post-publish boot check passed")
+            self.post_discord("action", "Post-publish boot check passed: the place loaded.")
+        else:
+            self.progress("post-publish boot check **FAILED**; see the report")
+            self.post_discord(
+                "info",
+                f"**Post-publish boot check {result.state}:** "
+                f"{(result.error or 'no error text')[:220]}",
+            )
 
     # ----------------------------------------------------------------------- run
     def run(self, source: Path) -> dict[str, Any]:
@@ -1040,6 +1085,12 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--playtest-cmd", help="recorder command template with {place} and {out}")
     run.add_argument("--playtest-minutes", type=int, default=3)
     run.add_argument("--publish", action="store_true", help="publish the place after a clean build")
+    run.add_argument(
+        "--inspect",
+        dest="inspect_published",
+        action="store_true",
+        help="after a live publish, boot the place through Open Cloud Luau Execution",
+    )
     run.add_argument("--mode", choices=("autopilot", "strict"))
     run.add_argument("--notify", action="store_true", help="relay the run digest to Discord")
     return parser
@@ -1063,6 +1114,7 @@ def main(argv: list[str] | None = None) -> int:
         max_tasks=args.max_tasks,
         iterations=args.iterations,
         publish=args.publish,
+        inspect_published=args.inspect_published,
         playtest=args.playtest,
         skip_research=args.skip_research,
         playtest_mode=args.playtest_mode,

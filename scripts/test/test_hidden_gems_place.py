@@ -1,0 +1,115 @@
+"""Regression guard for the empty-place bug: the built place must contain a standable world.
+
+The first published slice had no `Workspace` in its Rojo project. Everything, including the
+floor and spawn, was created by a server script at runtime, so a startup failure produced a
+completely empty place. A passing `rojo build` did not catch that. These checks inspect the
+built XML itself, not just the manifest, so the same omission cannot ship silently again.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from lib import roblox  # noqa: E402
+
+PROJECT = ROOT / "projects" / "hidden-gems"
+
+
+def _properties(item: ET.Element) -> dict[str, ET.Element]:
+    return {child.get("name", ""): child for child in item.findall("Properties/*")}
+
+
+def _value(item: ET.Element, name: str) -> str | None:
+    node = _properties(item).get(name)
+    return node.text if node is not None else None
+
+
+def _name(item: ET.Element) -> str | None:
+    return _value(item, "Name")
+
+
+def _by_name(root: ET.Element, class_name: str, name: str) -> ET.Element | None:
+    for item in root.findall(".//Item"):
+        if item.get("class") == class_name and _name(item) == name:
+            return item
+    return None
+
+
+class HiddenGemsPlaceTests(unittest.TestCase):
+    def test_the_rojo_manifest_declares_the_safety_floor_and_spawn(self) -> None:
+        manifest = json.loads((PROJECT / "default.project.json").read_text(encoding="utf-8"))
+        workspace = manifest["tree"]["Workspace"]
+        self.assertEqual(workspace["$className"], "Workspace")
+
+        floor = workspace["FallbackFloor"]
+        self.assertEqual(floor["$className"], "Part")
+        self.assertEqual(floor["$properties"]["Size"], [260, 2, 260])
+        self.assertEqual(floor["$properties"]["CFrame"][1], -1)
+
+        spawn = workspace["FallbackSpawn"]
+        self.assertEqual(spawn["$className"], "SpawnLocation")
+        self.assertEqual(spawn["$properties"]["CFrame"][1], 0.5)
+        self.assertTrue(spawn["$properties"]["Neutral"])
+        self.assertEqual(spawn["$properties"]["Duration"], 0)
+        self.assertTrue(spawn["$properties"]["Enabled"])
+
+    def test_the_live_entry_point_requires_the_inspectable_boot_module(self) -> None:
+        main = (PROJECT / "src/server/Main.server.luau").read_text(encoding="utf-8")
+        boot = (PROJECT / "src/server/Boot.luau").read_text(encoding="utf-8")
+        self.assertIn('WaitForChild("Boot")', main)
+        self.assertIn("return {}", boot)
+        self.assertIn("FallbackFloor", boot)
+        self.assertIn("FallbackSpawn", boot)
+        # Safety geometry must not be reparented into the folder a rebuild destroys.
+        self.assertNotIn("fallbackFloor.Parent", boot)
+        self.assertNotIn("fallbackSpawn.Parent", boot)
+
+    @unittest.skipUnless(roblox.available("rojo"), "rojo not installed; run scripts/setup_tools.sh")
+    def test_the_built_place_contains_the_static_world_and_boot_module(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "Hidden Gems.rbxlx"
+            result = roblox.rojo_build(PROJECT, output)
+            self.assertTrue(result.ok, result.detail())
+            self.assertTrue(output.is_file())
+
+            root = ET.parse(output).getroot()
+            workspaces = [
+                item for item in root.findall(".//Item") if item.get("class") == "Workspace"
+            ]
+            self.assertEqual(len(workspaces), 1, "Workspace service must be in the place file")
+
+            floor = _by_name(root, "Part", "FallbackFloor")
+            spawn = _by_name(root, "SpawnLocation", "FallbackSpawn")
+            self.assertIsNotNone(floor, "FallbackFloor missing from the built place")
+            self.assertIsNotNone(spawn, "FallbackSpawn missing from the built place")
+            assert floor is not None and spawn is not None
+            self.assertEqual(_value(floor, "Anchored"), "true")
+            self.assertEqual(_value(spawn, "Anchored"), "true")
+            self.assertEqual(_value(spawn, "Neutral"), "true")
+            self.assertEqual(_value(spawn, "Enabled"), "true")
+
+            floor_cframe = _properties(floor).get("CFrame")
+            spawn_cframe = _properties(spawn).get("CFrame")
+            self.assertIsNotNone(floor_cframe)
+            self.assertIsNotNone(spawn_cframe)
+            assert floor_cframe is not None and spawn_cframe is not None
+            self.assertEqual(floor_cframe.findtext("Y"), "-1")
+            self.assertEqual(spawn_cframe.findtext("Y"), "0.5")
+
+            self.assertIsNotNone(_by_name(root, "ModuleScript", "Boot"))
+            main = _by_name(root, "Script", "Main")
+            self.assertIsNotNone(main)
+            assert main is not None
+            self.assertIn('WaitForChild("Boot")', _value(main, "Source") or "")
+
+
+if __name__ == "__main__":
+    unittest.main()
