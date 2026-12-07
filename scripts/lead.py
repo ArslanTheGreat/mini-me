@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from lib import journal, shield as shield_lib  # noqa: E402
+from lib import env, journal, shield as shield_lib  # noqa: E402
 
 EXIT_OK = 0
 EXIT_BLOCKED = 3
@@ -284,4 +284,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    env.load()
     raise SystemExit(main())

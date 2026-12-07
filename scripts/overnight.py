@@ -42,7 +42,14 @@ from typing import Any, Callable
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from lib import actions, backends, discord_bot, journal, shield as shield_lib  # noqa: E402
+from lib import (  # noqa: E402
+    actions,
+    backends,
+    discord_bot,
+    env,
+    journal,
+    shield as shield_lib,
+)
 
 EXIT_OK = 0
 EXIT_CONFIG = 2
@@ -884,4 +891,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    env.load()
     raise SystemExit(main())

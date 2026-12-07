@@ -28,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from lib import discord_bot  # noqa: E402
+from lib import discord_bot, env  # noqa: E402
 
 EXIT_OK = 0
 EXIT_ERROR = 1
@@ -109,4 +109,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    env.load()
     raise SystemExit(main())

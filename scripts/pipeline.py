@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import overnight  # noqa: E402
-from lib import actions, discord_bot, journal, roblox  # noqa: E402
+from lib import actions, discord_bot, env, journal, roblox  # noqa: E402
 
 EXIT_OK = 0
 EXIT_CONFIG = 2
@@ -761,4 +761,5 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    env.load()
     raise SystemExit(main())
