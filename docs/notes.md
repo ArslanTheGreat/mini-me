@@ -61,9 +61,10 @@ Secrets live in `.env`, which is gitignored and never read into the journal or l
 ## Gotchas
 
 1. **Neither playtest backend runs on Linux.** Studio and the PowerShell recorder are Windows
-   only, and Studio's MCP server speaks stdio on that machine, so a Linux run can publish but
-   never playtest. On Linux the pipeline reports `playtest_unavailable` rather than guessing;
-   [`docs/roblox-setup.md`](roblox-setup.md) §2.6 describes the two-machine loop.
+   only, and Studio's MCP server speaks stdio on that machine, so a Linux run cannot playtest
+   locally. The pipeline reports `playtest_unavailable` rather than guessing; reaching a
+   remote client needs a wrapper that brings the captures back — see
+   [`docs/roblox-setup.md`](roblox-setup.md) §2.6.
 2. **The MCP client must be multimodal**, and Roblox Studio's MCP server must already be
    configured for it. The command template feeds the prompt in on stdin —
    `sh -c "cat {prompt_file} | claude -p"` — because `{prompt_file}` is a *path*: putting it

@@ -200,41 +200,42 @@ contract, the harness checks and the troubleshooting list.
 
 ### 2.6 Which agent drives Studio — and what this chat can see
 
-The Studio MCP server is a local stdio process, so the client must run **on the machine where
-Studio runs**. This chat cannot be that client: it is a Linux sandbox with no MCP client and
-no access to your PC. What it can do is build, verify and publish (section 1), and read the
-captures a Windows run posts to Discord. Two loops work:
+The Studio MCP server is a local stdio process, so its client must run on the machine where
+Studio runs. This chat is a Linux sandbox with no MCP client and no access to your PC, so it
+cannot be that client; it can build, verify and publish (section 1) and read captures a Windows
+run posts to Discord. Two loops work:
 
-**A. A local agent drives Studio.** Quick-connect a client (§2.2) and let it use the Studio
-tools directly: `execute_luau` to change the place, `start_stop_play` and
-`character_navigation` to play it, `screen_capture` to see the viewport, `get_console_output`
-to read errors. This is the "change it, see it, change it again" loop, entirely on your
-machine. The edits are real: work on a copy and save versions. Connect only clients you
-trust; recent Studio versions can also call Open Cloud with permissions you grant per game.
+**A. A local agent drives Studio.** Quick-connect a client (§2.1–2.2) and let it use the Studio
+tools: `execute_luau` to change the place, `start_stop_play` and `character_navigation` to play
+it, `screen_capture` to see the viewport, `get_console_output` to read errors. This is the
+"change it, see it, change it again" loop, on your machine. The edits are real: work on a copy
+and save versions. Connect only clients you trust; recent Studio versions can also call Open
+Cloud with permissions you grant per game.
 
-**B. The pipeline uses Studio as its playtest backend.** On Windows: clone this repo, copy
-`.env`, install and quick-connect the client (§2.3), open the built `.rbxlx` in Studio, and
-run the pipeline with `--playtest`. The prompt asks the client to confirm the open place,
-play it, save `screen_capture` stills under `projects/<slug>/captures/`, read the console and
-print the JSON verdict. The pipeline posts the verdict and up to four captures (stills before
-clips) into the run's Discord thread; the build screenshot is only taken when the run has no
-playtest.
+**B. The pipeline uses Studio as its playtest backend.** On Windows, clone the repo (it needs
+Python 3.10+), copy `.env`, install and quick-connect the client (§2.1–2.3), open the built
+`.rbxlx` in Studio, and run the pipeline with `--playtest`. The prompt asks the client to
+confirm the open place, play it, save `screen_capture` stills under
+`projects/<slug>/captures/`, read the console and print the JSON verdict. The pipeline posts
+the verdict and up to four captures (stills before clips) into the run's Discord thread; the
+build screenshot is only taken when the run has no playtest.
 
 Changes made here reach that machine with `git pull`, then a rebuild and `File → Open`. What
 the run saw reaches me through the run thread: give me its name and I list the active threads,
-fetch the messages and read the attachment images with the bot token. (Checked on a past run's
+fetch the messages and read the attachment images with the bot token. (Checked on a past
 build attachment; real playtests post the same way.)
 
-If you want Windows Studio reachable *from* this sandbox, the only route is making
-`LEAD_MCP_PLAYTEST_CMD` reach the client remotely — SSH to the Windows box and run the client
-there — with the place and output paths valid on that machine. That works because the template
-is an arbitrary command, not because this chat speaks MCP; it needs OpenSSH, keys and a route,
-and is not a supported path.
+A command from this sandbox can reach a remote client only through
+`LEAD_MCP_PLAYTEST_CMD`, and that command has to close the whole round trip. `mcp_playtest.py`
+runs locally: it checks the place file, and it requires every capture in the returned verdict
+to exist under its local `{out}`; the prompt file it writes is local too. A wrapper therefore
+has to read the prompt on the remote side, make the place readable there, and copy the
+captures and verdict back into the local output directory — otherwise a real pass is rejected
+as a pass without a capture. SSH to the Windows box can work with that wrapper; it is not a
+supported path.
 
-What this side can do with the credentials in section 1 is narrower: build and verify with
-Rojo, and publish the verified `.rbxlx` through Open Cloud. It cannot play the game or see the
-viewport, so a publish from here rests on the compiler and spec checks; the checklist keeps
-the first publish on a private experience for that reason.
+A publish from here rests on the compiler and spec checks because nothing on this side can
+play the game; the checklist keeps the first publish on a private experience for that reason.
 
 ## 3. Build toolchain
 
