@@ -213,8 +213,9 @@ and save versions. Connect only clients you trust; recent Studio versions can al
 Cloud with permissions you grant per game.
 
 **B. The pipeline uses Studio as its playtest backend.** On Windows, clone the repo (it needs
-Python 3.10+), copy `.env`, install and quick-connect the client (§2.1–2.3), open the built
-`.rbxlx` in Studio, and run the pipeline with `--playtest`. The prompt asks the client to
+Python 3.10+) and run it from the repo root — paths are `ROOT`-relative — copy `.env`, install
+and quick-connect the client (§2.1–2.3), open the built `.rbxlx` in Studio, and run the
+pipeline with `--playtest`. The prompt asks the client to
 confirm the open place, play it, save `screen_capture` stills under
 `projects/<slug>/captures/`, read the console and print the JSON verdict. The pipeline posts
 the verdict and up to four captures (stills before clips) into the run's Discord thread; the
@@ -222,17 +223,19 @@ build screenshot is only taken when the run has no playtest.
 
 Changes made here reach that machine with `git pull`, then a rebuild and `File → Open`. What
 the run saw reaches me through the run thread: give me its name and I list the active threads,
-fetch the messages and read the attachment images with the bot token. (Checked on a past
-build attachment; real playtests post the same way.)
+fetch the messages and read the attachment images with the bot token. Playtest captures travel
+through the same `post_media` path as the build preview; no real Studio capture has been
+posted in this repo yet.
 
-A command from this sandbox can reach a remote client only through
-`LEAD_MCP_PLAYTEST_CMD`, and that command has to close the whole round trip. `mcp_playtest.py`
-runs locally: it checks the place file, and it requires every capture in the returned verdict
-to exist under its local `{out}`; the prompt file it writes is local too. A wrapper therefore
-has to read the prompt on the remote side, make the place readable there, and copy the
-captures and verdict back into the local output directory — otherwise a real pass is rejected
-as a pass without a capture. SSH to the Windows box can work with that wrapper; it is not a
-supported path.
+**Reaching a remote client.** The *pipeline* can only reach a client that is not local through
+`LEAD_MCP_PLAYTEST_CMD`, and that command has to move the prompt out and the captures back.
+`mcp_playtest.py` runs locally: it checks the place file, writes the prompt locally, and for a
+`pass` requires at least one non-empty capture under its local `{out}` (a `fail` needs no
+capture). The verdict arrives on stdout and the script writes `review.json` itself, so no
+verdict file crosses. A wrapper therefore reads the prompt remotely, makes the place readable
+there, and copies the captures back into the local output directory — otherwise a real pass is
+rejected as a pass without a capture. SSH to the Windows box can work that way; this sandbox
+has no MCP client, and it is not a supported path.
 
 A publish from here rests on the compiler and spec checks because nothing on this side can
 play the game; the checklist keeps the first publish on a private experience for that reason.
