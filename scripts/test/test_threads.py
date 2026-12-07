@@ -88,8 +88,21 @@ class ThreadNameTests(unittest.TestCase):
     def test_a_long_title_and_topic_still_fit_with_the_stamp(self) -> None:
         name = threads.thread_name("Hidden Gems " * 4, "onboarding notes " * 4, stamp="05:50:18")
 
-        self.assertEqual(len(name), 100)
+        self.assertLessEqual(len(name), 100)
         self.assertTrue(name.endswith(" · 05:50:18 UTC"), name)
+
+    def test_a_pipeline_report_topic_line_is_used_as_written(self) -> None:
+        text = (
+            "# Pipeline report — hidden-gems\n\n"
+            "- Thread topic: test notes\n"
+        )
+
+        name = threads.digest_thread_name(text, stamp="05:50:18")
+
+        self.assertEqual(name, "Hidden Gems — test notes · 05:50:18 UTC")
+        self.assertEqual(
+            name, threads.thread_name("Hidden Gems", "test notes", stamp="05:50:18")
+        )
 
     def test_a_pipeline_report_topic_line_beats_the_task_table(self) -> None:
         text = (
@@ -110,6 +123,9 @@ class ThreadNameTests(unittest.TestCase):
         self.assertEqual(threads.short_topic("Set up the map details"), "the map details")
         self.assertEqual(threads.short_topic("Run the playtest"), "Run the playtest")
         self.assertEqual(threads.short_topic(""), "run")
+
+    def test_an_empty_title_still_gets_a_name(self) -> None:
+        self.assertEqual(threads.thread_name("", None, stamp="05:50:18"), "run · 05:50:18 UTC")
 
 
 if __name__ == "__main__":

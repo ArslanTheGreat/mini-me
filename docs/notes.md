@@ -79,7 +79,8 @@ Secrets live in `.env`, which is gitignored and never read into the journal or l
    derives the same kind of name from the digest (its `Initiative:` path and first task row,
    else its heading), stamped when it posts; `--name` overrides it and requires `--thread`.
    Pipeline reports carry a `- Thread topic:` line so a relayed report gets the same topic
-   the live run had.
+   the live run had; reports written before that line existed fall back to the initiative name
+   and the time.
 5. **`--notify` is separate from the Discord bot.** The pipeline only relays each run's
    overnight digest when you pass `--notify`; the overnight runner relays by default and
    `--no-notify` turns it off. The pipeline's own report, verdict, publish and halt posts

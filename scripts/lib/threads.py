@@ -72,6 +72,7 @@ def thread_name(title: str, topic: str | None = None, *, stamp: str | None = Non
     The stamp is reserved first and only the label is truncated: it is the label that can
     afford to lose a few words, and the stamp is what keeps two runs in the same minute apart.
     """
+    title = str(title or "").strip() or "run"
     label = f"{title} — {topic}" if topic else title
     suffix = f" · {stamp or time.strftime('%H:%M:%S', time.gmtime())} UTC"
     limit = 100 - len(suffix)
@@ -103,14 +104,19 @@ def digest_title(text: str) -> str:
 
 
 def digest_topic(text: str) -> str | None:
-    """What the digest says it is about: its `Thread topic:` line, else its first task row."""
-    match = TOPIC.search(text)
-    if not match:
-        match = TASK_ROW.search(text)
+    """What the digest says it is about: its `Thread topic:` line, else its first task row.
+
+    A topic line is the run's own topic, written the same way its thread was named, so it is
+    used as written. Only a raw task title needs shortening first.
+    """
+    explicit = TOPIC.search(text)
+    if explicit:
+        topic = re.sub(r"\s+", " ", explicit.group("topic").strip().strip("`"))
+        return topic or None
+    match = TASK_ROW.search(text)
     if not match:
         return None
-    raw = match.groupdict().get("topic") or match.groupdict().get("title") or ""
-    topic = short_topic(raw.strip().strip("`"))
+    topic = short_topic(match.group("title"))
     return None if topic == "run" else topic
 
 
