@@ -106,7 +106,7 @@ lead-agent-system/
 │   ├── lead-hq.sh          # tmux session wrapper
 │   ├── setup_tools.sh      # download rojo/luau/selene into .tools/
 │   ├── playtest/           # Windows capture harness + capture review
-│   ├── lib/                # journal, shield, backends, actions, research, roblox, discord_bot
+│   ├── lib/                # journal, shield, backends, actions, research, roblox, discord_bot, env
 │   └── test/               # stdlib unittest coverage
 ├── state/                  # generated run state, artifacts, pipeline work (gitignored)
 ├── digests/                # morning and pipeline reports

@@ -87,8 +87,8 @@ reports — it just has no model to write or fix code.
   tiers are flat-rate or local — set real prices for metered models.
 - **No fabricated proof.** A missing tool, key or playtest backend is recorded as skipped,
   never as passed. The pipeline's report has separate "proven" and "not proven" sections.
-- **Secrets stay in `.env`** (gitignored), are read from the environment only, and never
-  appear in logs, errors or the journal.
+- **Secrets stay in `.env`** (gitignored); each CLI loads it at startup without overriding
+  values already exported, and they never appear in logs, errors or the journal.
 - **Original work only.** No copyrighted franchises, trademark assets or artist-specific
   styles; synthetic media disclosures stay on.
 
