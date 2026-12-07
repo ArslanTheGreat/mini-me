@@ -16,7 +16,10 @@ concept environment. Nothing here is a screenshot or a capture of Roblox.
 | `cinder-portrait.jpg` | Cinder, Epic |
 | `halcyon-portrait.jpg` | Halcyon, Legendary |
 | `mica-mining-key-art.jpg` | Mica mining a mint seam, key art |
-| `hidden-gems-concept-teaser.gif` | Animated concept teaser (640×360) |
+| `hidden-gems-concept-teaser.gif` | Animated concept teaser (480×270, 2.5 MB) |
+| `concept-teaser-poster.jpg` | Lightweight first-frame poster used by the README |
+| `make_teaser.py` | Reproduces the GIF from the stills with Pillow |
+| `ART_PROMPTS.md` | Prompts, tool provenance and the teaser recipe |
 
 These files are for the project's README, Discord updates and review. Keep the concept-art label
 when reposting them so nobody mistakes them for gameplay evidence.

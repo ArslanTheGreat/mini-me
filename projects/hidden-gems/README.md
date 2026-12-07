@@ -43,9 +43,11 @@ The actual player/Mica gameplay still requires the Windows Studio capture descri
 | --- | --- | --- | --- |
 | ![Mica concept portrait](art/mica-portrait.jpg) | ![Sable concept portrait](art/sable-portrait.jpg) | ![Cinder concept portrait](art/cinder-portrait.jpg) | ![Halcyon concept portrait](art/halcyon-portrait.jpg) |
 
-[![Animated concept teaser](art/hidden-gems-concept-teaser.gif)](art/hidden-gems-concept-teaser.gif)
+[![Watch the concept teaser](art/concept-teaser-poster.jpg)](art/hidden-gems-concept-teaser.gif)
 
-*Concept teaser · not gameplay.* See [`art/README.md`](art/README.md) for provenance and usage.
+*[Watch the 5-second concept teaser](art/hidden-gems-concept-teaser.gif) (GIF, 2.5 MB) · concept art, not gameplay.* See
+[`art/README.md`](art/README.md) and [`art/ART_PROMPTS.md`](art/ART_PROMPTS.md) for provenance,
+prompts and the reproduction recipe.
 
 ## The loop
 
