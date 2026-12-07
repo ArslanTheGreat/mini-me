@@ -225,6 +225,46 @@ class PostingTests(unittest.TestCase):
             paths, ["/channels/thread-9/messages", "/channels/thread-9/messages"]
         )
 
+    def test_media_is_uploaded_as_multipart_into_the_thread(self) -> None:
+        frame = self.base / "01-spawn.png"
+        frame.write_bytes(b"\x89PNG\r\n\x1a\n-frame")
+        transport = FakeTransport()
+
+        result = client(transport, self.state).post_media(
+            "roblox", [frame], caption="spawn", thread_id="thread-9"
+        )
+
+        method, path, payload = transport.calls[0]
+        self.assertEqual((method, path), ("POST", "/channels/thread-9/messages"))
+        self.assertIsInstance(payload, discord_bot.Upload)
+        body = payload.body.decode("utf-8", "replace")
+        self.assertIn('name="content"', body)
+        self.assertIn("spawn", body)
+        self.assertIn('filename="01-spawn.png"', body)
+        self.assertIn("image/png", body)
+        self.assertEqual(result["posted"], ["01-spawn.png"])
+        self.assertEqual(result["skipped"], [])
+
+    def test_oversized_and_missing_media_are_skipped_not_fatal(self) -> None:
+        frame = self.base / "big.png"
+        frame.write_bytes(b"x" * 20)
+        transport = FakeTransport()
+
+        with mock.patch.object(discord_bot, "UPLOAD_LIMIT", 10):
+            result = client(transport, self.state).post_media(
+                "roblox",
+                [frame, self.base / "gone.png"],
+                caption="captures",
+                thread_id="thread-9",
+            )
+
+        # Nothing is attachable, so the caption still goes out as plain text.
+        self.assertEqual(len(transport.calls), 1)
+        self.assertIsInstance(transport.calls[0][2], dict)
+        self.assertEqual(result["posted"], [])
+        self.assertEqual(len(result["skipped"]), 2)
+        self.assertIn("big.png", result["skipped"][0])
+
     def test_alert_kinds_carry_a_prefix(self) -> None:
         transport = FakeTransport()
         client(transport, self.state).alert("roblox", "cap hit", kind="spend")

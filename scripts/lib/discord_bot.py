@@ -34,6 +34,8 @@ import re
 import time
 import urllib.error
 import urllib.request
+import uuid
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
 
@@ -58,7 +60,32 @@ ALERT_PREFIXES = {
     "info": "ℹ️",
 }
 
-Transport = Callable[[str, str, dict | None], tuple[int, bytes]]
+Transport = Callable[[str, str, Any], tuple[int, bytes]]
+
+# Discord's default attachment ceiling is 10 MiB; stay under it rather than fail an upload.
+UPLOAD_LIMIT = 8 * 1024 * 1024
+MIME_TYPES = {
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".gif": "image/gif",
+    ".webp": "image/webp",
+    ".mp4": "video/mp4",
+    ".webm": "video/webm",
+    ".mov": "video/quicktime",
+}
+
+
+@dataclass(frozen=True)
+class Upload:
+    """A message body plus attachments, sent as multipart/form-data.
+
+    Passed through the same injectable transport as JSON payloads, so tests and `--dry-run`
+    never touch the network.
+    """
+
+    body: bytes
+    content_type: str
 
 
 class DiscordError(Exception):
@@ -127,6 +154,31 @@ def chunk(text: str, limit: int = MESSAGE_LIMIT) -> list[str]:
                 fence = ("```" + stripped[3:].strip()) if fence is None else None
     flush()
     return chunks
+
+
+def _multipart(fields: dict[str, str], files: list[Path]) -> Upload:
+    """Encode a message with attachments the way Discord expects."""
+    boundary = f"----LeadHQ{uuid.uuid4().hex}"
+    parts: list[bytes] = []
+    for name, value in fields.items():
+        parts.append(
+            (
+                f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n'
+                f"{value}\r\n"
+            ).encode("utf-8")
+        )
+    for index, path in enumerate(files):
+        mime = MIME_TYPES.get(path.suffix.lower(), "application/octet-stream")
+        parts.append(
+            (
+                f'--{boundary}\r\nContent-Disposition: form-data; name="files[{index}]"; '
+                f'filename="{path.name}"\r\nContent-Type: {mime}\r\n\r\n'
+            ).encode("utf-8")
+            + path.read_bytes()
+            + b"\r\n"
+        )
+    parts.append(f"--{boundary}--\r\n".encode("utf-8"))
+    return Upload(b"".join(parts), f"multipart/form-data; boundary={boundary}")
 
 
 class Discord:
@@ -365,23 +417,70 @@ class Discord:
         )
         return {"channel_id": channel, "thread_id": thread_id, "message_ids": [message.get("id")]}
 
+    def post_media(
+        self,
+        department: str,
+        paths: list[str | Path],
+        *,
+        caption: str = "",
+        thread_id: str | None = None,
+    ) -> dict[str, Any]:
+        """Attach screenshots or short clips to one message in the run thread.
+
+        Files that are missing, empty or over the upload limit are skipped and reported back
+        instead of failing the whole post; with nothing left to send the caption still goes
+        out as text, so a capture problem never hides an update.
+        """
+        channel = self.channel_for(department)
+        target = thread_id or channel
+        posted: list[Path] = []
+        skipped: list[str] = []
+        for raw in paths:
+            path = Path(raw)
+            try:
+                size = path.stat().st_size
+            except OSError:
+                skipped.append(f"{path.name} (missing)")
+                continue
+            if size <= 0:
+                skipped.append(f"{path.name} (empty)")
+                continue
+            if size > UPLOAD_LIMIT:
+                skipped.append(f"{path.name} (over {UPLOAD_LIMIT // (1024 * 1024)} MiB)")
+                continue
+            posted.append(path)
+
+        if not posted:
+            if not caption.strip():
+                return {"channel_id": channel, "thread_id": thread_id, "message_ids": [],
+                        "posted": [], "skipped": skipped}
+            result = self.post_text(department, caption, thread_id=thread_id)
+            return {**result, "posted": [], "skipped": skipped}
+
+        upload = _multipart({"content": caption[:MESSAGE_LIMIT]}, posted)
+        message = self.request("POST", f"/channels/{target}/messages", upload)
+        return {
+            "channel_id": channel,
+            "thread_id": thread_id,
+            "message_ids": [message.get("id")],
+            "posted": [path.name for path in posted],
+            "skipped": skipped,
+        }
+
 
 def _http_transport(token: str, *, timeout: int = 15) -> Transport:
     """Default transport. The token lives only in this closure's header."""
 
-    def transport(method: str, path: str, payload: dict | None) -> tuple[int, bytes]:
+    def transport(method: str, path: str, payload: Any) -> tuple[int, bytes]:
         url = f"{API}{path}"
-        data = json.dumps(payload).encode("utf-8") if payload is not None else None
-        request = urllib.request.Request(
-            url,
-            data=data,
-            method=method,
-            headers={
-                "Authorization": f"Bot {token}",
-                "Content-Type": "application/json",
-                "User-Agent": "LeadHQ/1.0",
-            },
-        )
+        headers = {"Authorization": f"Bot {token}", "User-Agent": "LeadHQ/1.0"}
+        if isinstance(payload, Upload):
+            data = payload.body
+            headers["Content-Type"] = payload.content_type
+        else:
+            data = json.dumps(payload).encode("utf-8") if payload is not None else None
+            headers["Content-Type"] = "application/json"
+        request = urllib.request.Request(url, data=data, method=method, headers=headers)
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 return response.status, response.read()

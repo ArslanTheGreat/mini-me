@@ -27,6 +27,7 @@ class FakeDiscord:
         self.texts: list[str] = []
         self.threads: list[str] = []
         self.messages: list[tuple[str | None, str]] = []
+        self.media: list[tuple[list[Path], str, str | None]] = []
 
     def open_thread(self, department: str, name: str) -> str:
         self.threads.append(name)
@@ -45,6 +46,24 @@ class FakeDiscord:
         self.texts.append(text)
         self.messages.append((thread_id, text))
         return {"channel_id": "chan", "thread_id": thread_id, "message_ids": ["m2"]}
+
+    def post_media(
+        self,
+        department: str,
+        paths: list,
+        *,
+        caption: str = "",
+        thread_id: str | None = None,
+    ) -> dict:
+        self.media.append(([Path(path) for path in paths], caption, thread_id))
+        self.messages.append((thread_id, caption))
+        return {
+            "channel_id": "chan",
+            "thread_id": thread_id,
+            "message_ids": ["m3"],
+            "posted": [Path(path).name for path in paths],
+            "skipped": [],
+        }
 
 
 class BrokenDiscord(FakeDiscord):
@@ -235,6 +254,46 @@ class PipelineTests(unittest.TestCase):
         run.post_discord("halt", "cap hit")
 
         self.assertEqual(fake.threads, [])
+
+    def test_a_verdict_posts_its_captures_into_the_run_thread(self) -> None:
+        fake = FakeDiscord()
+        run = self.pipeline(discord=fake)
+        run.run_id = "20261207T010000Z-demo"
+        out = self.base / "captures"
+        out.mkdir()
+        (out / "01-spawn.png").write_bytes(b"png-bytes")
+        (out / "02-reveal.png").write_bytes(b"png-bytes")
+        (out / "clip.mp4").write_bytes(b"mp4-bytes")
+        (out / "manifest.json").write_text("{}", encoding="utf-8")
+
+        run._verdict(out, 0, "", "", "frame review")
+
+        paths, caption, thread = fake.media[0]
+        self.assertEqual([path.name for path in paths], ["01-spawn.png", "02-reveal.png", "clip.mp4"])
+        self.assertIn("pass", caption)
+        self.assertEqual(thread, "thread-1")
+
+    def test_a_run_without_captures_posts_no_media(self) -> None:
+        fake = FakeDiscord()
+        run = self.pipeline(discord=fake)
+        out = self.base / "captures-empty"
+        out.mkdir()
+
+        run._verdict(out, 0, "", "", "frame review")
+
+        self.assertEqual(fake.media, [])
+
+    def test_media_candidates_put_stills_first_and_cap_the_count(self) -> None:
+        out = self.base / "many"
+        out.mkdir()
+        for index in range(6):
+            (out / f"{index:02d}.png").write_bytes(b"png")
+        (out / "clip.mp4").write_bytes(b"mp4")
+        (out / "manifest.json").write_text("{}", encoding="utf-8")
+
+        picked = pipeline.media_candidates(out)
+
+        self.assertEqual([path.name for path in picked], ["00.png", "01.png", "02.png", "03.png"])
 
     def test_a_successful_publish_is_posted(self) -> None:
         fake = FakeDiscord()

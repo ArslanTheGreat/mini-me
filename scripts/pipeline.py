@@ -51,6 +51,8 @@ PLAYTEST_PS1 = ROOT / "scripts" / "playtest" / "run_playtest.ps1"
 REVIEW_CLI = ROOT / "scripts" / "playtest" / "review_captures.py"
 MCP_CLI = ROOT / "scripts" / "playtest" / "mcp_playtest.py"
 EVIDENCE_LIMIT = 12_000
+MEDIA_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".mp4", ".webm", ".mov"}
+MAX_MEDIA = 4
 
 
 class PipelineError(Exception):
@@ -59,6 +61,22 @@ class PipelineError(Exception):
 
 def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def media_candidates(directory: Path) -> list[Path]:
+    """Stills first, then clips, from a playtest's capture directory."""
+    if not directory.is_dir():
+        return []
+    files = [
+        path
+        for path in directory.iterdir()
+        if path.is_file() and path.suffix.lower() in MEDIA_SUFFIXES
+    ]
+    clips = {".mp4", ".webm", ".mov"}
+    return (
+        sorted(path for path in files if path.suffix.lower() not in clips)
+        + sorted(path for path in files if path.suffix.lower() in clips)
+    )[:MAX_MEDIA]
 
 
 def _suite(*args: str, timeout: int = 3600, cwd: Path | None = None) -> subprocess.CompletedProcess:
@@ -228,6 +246,55 @@ class Pipeline:
                 "kind": kind,
                 "thread": thread,
                 "messages": len(result.get("message_ids") or []),
+            },
+            db_path=self.db_path,
+            md_path=self.md_path,
+        )
+
+    def post_media(self, caption: str, paths: list[Path]) -> None:
+        """Attach screenshots or a clip of the build to the run thread.
+
+        Media is whatever the playtest backend actually wrote; when there is none, nothing is
+        posted and the verdict text stands on its own.
+        """
+        if self.dry_run:
+            journal.log_event(
+                "discord_skipped",
+                "media not posted in a dry run",
+                actor=self.author,
+                department=self.department,
+                payload={"files": [path.name for path in paths]},
+                db_path=self.db_path,
+                md_path=self.md_path,
+            )
+            return
+        client = self._discord()
+        if client is None:
+            return
+        try:
+            thread = self._run_thread(client)
+            result = client.post_media(
+                self.department, paths, caption=caption, thread_id=thread
+            )
+        except discord_bot.DiscordError as exc:
+            journal.log_event(
+                "discord_notify_failed",
+                f"media: {exc}"[:300],
+                actor=self.author,
+                department=self.department,
+                db_path=self.db_path,
+                md_path=self.md_path,
+            )
+            return
+        journal.log_event(
+            "discord_notified",
+            "media posted to the run thread",
+            actor=self.author,
+            department=self.department,
+            payload={
+                "thread": thread,
+                "posted": result.get("posted") or [],
+                "skipped": result.get("skipped") or [],
             },
             db_path=self.db_path,
             md_path=self.md_path,
@@ -522,6 +589,13 @@ class Pipeline:
             f"{label}: **{verdict['verdict']}** for {self.run_id or self.slug or 'pipeline'}"
             + (f" — {detail}" if detail else ""),
         )
+        media = media_candidates(out)
+        if media:
+            self.post_media(
+                f"Captures for `{self.run_id or self.slug or 'pipeline'}` — "
+                f"{verdict['verdict']}",
+                media,
+            )
         return verdict
 
     # ---------------------------------------------------------------- fix cycle
@@ -596,15 +670,34 @@ class Pipeline:
                     f"run {result['run_id']} halted; see {Path(result['digest']).name}"
                 )
                 break
-            self.materialize(result, project, title)
+            self.post_discord(
+                "info",
+                f"Milestone: queued **{len(result.get('tasks') or [])}** task(s) for "
+                f"`{self.slug}` — iteration {iteration}, run `{result['run_id']}`.",
+            )
+            written = self.materialize(result, project, title)
+            self.post_discord(
+                "info",
+                f"Milestone: **{len(written)}** Luau file(s) written into `{project.name}`; "
+                "building and checking now.",
+            )
             verification = self.verify(project)
             if verification is None:
                 break
             defects = [f"{item.tool}: {item.detail(200)}" for item in verification.failures()]
             if defects:
+                self.post_discord(
+                    "info",
+                    f"Checks failed: {len(defects)} defect(s) in iteration {iteration}; "
+                    "starting the fix cycle.",
+                )
                 plan_source = self.fix_brief(evidence, iteration, defects)
                 iteration += 1
                 continue
+            self.post_discord(
+                "info",
+                f"Milestone: build, strict Luau and specs passed (iteration {iteration}).",
+            )
 
             verdict = self.run_playtest(project)
             if verdict is None:

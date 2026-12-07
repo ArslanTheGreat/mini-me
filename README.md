@@ -31,6 +31,7 @@ document ─► initiative ─► evidence brief ─► plan queue ─► build 
 | Playtest | `scripts/playtest/` | Studio MCP client (or Windows capture harness) → verdict + captures + `review.json` |
 | Publish | `scripts/lib/actions.py` | Roblox Open Cloud publish, gated by Shield |
 | Report | `scripts/pipeline.py` | `digests/pipeline-<stamp>-<slug>.md`, posted into the run's thread in its department channel |
+| Progress | `scripts/pipeline.py` | Milestone line per stage plus the playtest's screenshots (and clip, if one was recorded) attached in that thread |
 
 One command chains those: `python3 scripts/pipeline.py run proposal.pdf --department roblox`.
 

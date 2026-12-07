@@ -27,7 +27,9 @@ way. Read this before the first real night.
   notification surface cannot drift from the policy: `roblox`, `ai-videos`, `clipping`,
   `tiktok-shop`, `trading`. Every pipeline run opens one thread in its channel and posts its
   playtest verdict, publish result, halt and final report into that thread, so the channel
-  itself stays quiet and a run reads as one conversation.
+  itself stays quiet and a run reads as one conversation. Milestone lines mark the plan, the
+  materialized files and the build check, and the playtest's screenshots or clip are uploaded
+  as attachments in that thread, so "how far along is it" is answerable from Discord.
 - **Dry runs are silent.** A `--dry-run` pipeline journals `discord_skipped` instead of
   posting, and never touches a credential.
 - **A halted queue stops the pipeline.** Earlier, a queue that halted on a cap or an
