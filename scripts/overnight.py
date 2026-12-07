@@ -222,6 +222,7 @@ class Runner:
         orchestrator: backends.Backend | None = None,
         workers: dict[str, backends.Backend] | None = None,
         reviewer: backends.Backend | None = None,
+        plan_only: bool = False,
         prior: dict | None = None,
     ) -> None:
         self.initiative = initiative
@@ -253,8 +254,10 @@ class Runner:
         }
         self.status = "pending"
 
+        self.plan_only = plan_only
         self._orchestrator = orchestrator or self._default("orchestrator")
-        self._reviewer = reviewer or self._default("reviewer")
+        # --plan-only never reviews, so it must not demand a tier2 backend at startup.
+        self._reviewer = reviewer or (None if plan_only else self._default("reviewer"))
         self._workers = workers or {}
 
     # ------------------------------------------------------------------ backends
@@ -380,6 +383,8 @@ class Runner:
     # ------------------------------------------------------------------- reviews
     def review(self, task: Task, playbook: str, artifact: str) -> dict[str, Any]:
         prompt = review_prompt(task, playbook, artifact)
+        if self._reviewer is None:
+            self._reviewer = self._default("reviewer")
         raw = self._reviewer.complete(prompt, model=self.model_for("reviewer"))
         self.charge("reviewer", prompt, raw, f"review {task.id}")
         try:
@@ -540,6 +545,12 @@ class Runner:
                 self.tasks = self.plan(playbook)
             except SpendHalt as exc:
                 return self._stop(f"planning stopped by the spend cap: {exc}")
+
+        if self.plan_only:
+            # One live planning call, then stop: no worker, no action, no digest.
+            self.status = "planned"
+            self._save()
+            return {**self.as_dict(), "digest": None}
 
         for task in self.tasks:
             if task.status != "pending":
@@ -836,6 +847,11 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--max-tasks", type=int, default=6)
     run.add_argument("--author", default="overnight")
     run.add_argument("--no-notify", action="store_true", help="skip the Discord digest relay")
+    run.add_argument(
+        "--plan-only",
+        action="store_true",
+        help="print the validated task queue and stop before any worker runs",
+    )
 
     resume = sub.add_parser("resume", help="continue a saved run")
     resume.add_argument("run_id")
@@ -874,6 +890,7 @@ def main(argv: list[str] | None = None) -> int:
                 dry_run=args.dry_run,
                 max_tasks=args.max_tasks,
                 author=args.author,
+                plan_only=args.plan_only,
                 notify=not args.no_notify,
                 db_path=args.db,
                 md_path=args.md,
@@ -886,6 +903,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_CONFIG
 
+    if result["status"] == "planned":
+        print(
+            json.dumps(
+                {k: result[k] for k in ("run_id", "status", "tasks", "usage")}, indent=2
+            )
+        )
+        return EXIT_OK
     print(json.dumps({k: result[k] for k in ("run_id", "status", "digest")}, indent=2))
     return EXIT_OK if result["status"] == "complete" else EXIT_NEEDS_OPERATOR
 

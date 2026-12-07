@@ -4,11 +4,13 @@ Routine work is dispatched to the free/cheap tiers; only decomposition and synth
 the orchestrator. Provider CLIs differ, so no flags are guessed here: each tier's command
 is an operator-supplied template in the environment.
 
-    LEAD_ORCHESTRATOR_CMD='claude -p {prompt_file}'          # adjust to your CLI
-    LEAD_TIER1_CMD='opencode run -m {model} {prompt_file}'
-    LEAD_TIER2_CMD='opencode run -m {model} {prompt_file}'
+    # `{prompt_file}` is a path, so the command has to read it: `claude -p` reads stdin.
+    LEAD_ORCHESTRATOR_CMD=sh -c "cat {prompt_file} | claude -p --tools '' --model opus"
+    LEAD_TIER1_CMD=sh -c "cat {prompt_file} | claude -p --tools '' --model sonnet"
+    LEAD_TIER2_CMD=sh -c "cat {prompt_file} | claude -p --tools '' --model sonnet"
 
-`{model}` and `{prompt_file}` are substituted; everything else is passed through.
+`{model}` and `{prompt_file}` are substituted; everything else is passed through. Putting
+`{prompt_file}` straight on a CLI's argument line passes the *path*, not the prompt text.
 
 Each route may carry a token price table (`pricing.input_usd_per_1k_tokens` /
 `output_usd_per_1k_tokens`). The overnight runner multiplies the estimated token count of

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import os
 import sys
@@ -159,6 +161,71 @@ class OvernightTests(unittest.TestCase):
         self.assertIn("overnight_digest", kinds)
         # Routes without prices are flagged in the ledger rather than silently free.
         self.assertIn("spend_pricing_missing", kinds)
+
+    def test_plan_only_returns_the_queue_and_stops(self) -> None:
+        runner = self.runner(
+            plan_only=True,
+            orchestrator=Scripted(PLAN_TWO),
+            workers={"tier1": Scripted("# notes")},
+            reviewer=Scripted(PASS),
+        )
+
+        result = runner.execute()
+
+        self.assertEqual(result["status"], "planned")
+        self.assertIsNone(result["digest"])
+        self.assertEqual([t.title for t in runner.tasks], ["Write the loop notes", "Draft the retention table"])
+        self.assertTrue(all(t.status == "pending" for t in runner.tasks))
+        self.assertFalse((self.base / "artifacts").exists())
+        self.assertFalse((self.base / "digests").exists())
+        kinds = {row["kind"] for row in journal.tail(20, self.db)}
+        self.assertIn("overnight_plan", kinds)
+        self.assertNotIn("overnight_digest", kinds)
+
+    def test_plan_only_needs_no_worker_or_reviewer_backend(self) -> None:
+        script = self.base / "orch.py"
+        script.write_text(f"print({PLAN_ONE!r})\n", encoding="utf-8")
+        env = {k: v for k, v in os.environ.items() if not k.startswith("LEAD_")}
+        env["LEAD_ORCHESTRATOR_CMD"] = f"{sys.executable} {script}"
+
+        with mock.patch.dict(os.environ, env, clear=True):
+            runner = self.runner(plan_only=True)
+            result = runner.execute()
+
+        self.assertEqual(result["status"], "planned")
+        self.assertEqual(len(runner.tasks), 1)
+        self.assertEqual(runner.usage["orchestrator"]["calls"], 1)
+
+    def test_plan_only_cli_prints_the_queue(self) -> None:
+        initiative = self.base / "init.md"
+        initiative.write_text("---\ndepartment: roblox\n---\nShip a prototype\n", encoding="utf-8")
+        out, err = io.StringIO(), io.StringIO()
+
+        with mock.patch.object(overnight, "STATE_DIR", self.base / "runs"), mock.patch.dict(
+            os.environ, {k: v for k, v in os.environ.items() if not k.startswith("LEAD_")}, clear=True
+        ), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = overnight.main(
+                [
+                    "--db",
+                    str(self.db),
+                    "--md",
+                    str(self.md),
+                    "--halt-dir",
+                    str(self.base / "halted"),
+                    "run",
+                    str(initiative),
+                    "--plan-only",
+                    "--dry-run",
+                    "--no-notify",
+                ]
+            )
+
+        self.assertEqual(code, 0, err.getvalue())
+        data = json.loads(out.getvalue())
+        self.assertEqual(data["status"], "planned")
+        self.assertEqual(len(data["tasks"]), 3)
+        self.assertTrue(all(task["status"] == "pending" for task in data["tasks"]))
+        self.assertEqual(data["tasks"][0]["id"], "t01")
 
     def test_strict_mode_awaits_sign_off_for_a_gated_action(self) -> None:
         runner = self.runner(
