@@ -7,6 +7,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+.ruff_cache/
 
 # Journal is local runtime state; `lead.py init` recreates it
 journal/*.db

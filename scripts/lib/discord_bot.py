@@ -4,8 +4,8 @@ The operator gets a category with one channel per Shield department, and inside 
 a public thread per run, so every run is its own conversation:
 
     Lead HQ
-      #roblox        -> thread 20261207T003135Z-hidden-gems
-      #ai-videos     -> thread 20261207T010000Z-shorts-batch
+      #roblox        -> thread Hidden Gems — map details · 05:50:18 UTC
+      #ai-videos     -> thread Shorts Batch — hook variants · 06:12:40 UTC
       #clipping ...
 
 Setup
@@ -38,6 +38,8 @@ import uuid
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
+
+from .threads import digest_thread_name
 
 ROOT = Path(__file__).resolve().parents[2]
 API = "https://discord.com/api/v10"
@@ -399,9 +401,15 @@ class Discord:
         digest_path: str | Path,
         *,
         department: str,
-        run_id: str | None = None,
+        thread: bool = False,
+        name: str | None = None,
     ) -> dict[str, Any]:
-        """Post a digest into a per-run thread inside the department channel."""
+        """Post a digest into the department channel, optionally in a thread named for it.
+
+        The thread name is derived from the digest the same way a pipeline run names its
+        thread — initiative, first task, HH:MM:SS UTC — so a relayed digest does not appear as
+        a bare run id. `name` overrides the derived name.
+        """
         path = Path(digest_path)
         try:
             text = path.read_text(encoding="utf-8")
@@ -409,13 +417,22 @@ class Discord:
             raise DiscordError(f"cannot read digest {path}: {exc}") from exc
         channel = self.channel_for(department)
         thread_id: str | None = None
+        thread_label: str | None = None
         target = channel
-        if run_id:
-            created = self.create_thread(channel, run_id)
-            thread_id = f"dry-thread-{run_id}" if self.dry_run else str(created.get("id"))
+        if thread:
+            thread_label = name or digest_thread_name(text)
+            created = self.create_thread(channel, thread_label)
+            thread_id = (
+                f"dry-thread-{thread_label}" if self.dry_run else str(created.get("id"))
+            )
             target = thread_id
         ids = [self.send(target, part).get("id") for part in chunk(text)]
-        return {"channel_id": channel, "thread_id": thread_id, "message_ids": ids}
+        return {
+            "channel_id": channel,
+            "thread_id": thread_id,
+            "thread_name": thread_label,
+            "message_ids": ids,
+        }
 
     def alert(
         self, department: str, text: str, *, kind: str = "info", thread_id: str | None = None

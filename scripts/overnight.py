@@ -840,7 +840,7 @@ class Runner:
             result = client.post_digest(
                 digest_path,
                 department=self.initiative.department,
-                run_id=self.run_id,
+                thread=True,
             )
         except discord_bot.DiscordError as exc:
             journal.log_event(

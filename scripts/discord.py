@@ -3,7 +3,7 @@
 
     python3 scripts/discord.py setup
     python3 scripts/discord.py post --department roblox --text "prototype builds"
-    python3 scripts/discord.py post-digest digests/<run>.md --department roblox --thread <run-id>
+    python3 scripts/discord.py post-digest digests/<run>.md --department roblox --thread
     python3 scripts/discord.py alert --department roblox --kind spend --text "cap hit"
 
 `setup` creates the "Lead HQ" category and one text channel per Shield department, then
@@ -51,7 +51,9 @@ def cmd_post(args: argparse.Namespace, client: discord_bot.Discord) -> dict:
 
 
 def cmd_post_digest(args: argparse.Namespace, client: discord_bot.Discord) -> dict:
-    return client.post_digest(args.path, department=args.department, run_id=args.thread)
+    return client.post_digest(
+        args.path, department=args.department, thread=args.thread, name=args.name
+    )
 
 
 def cmd_alert(args: argparse.Namespace, client: discord_bot.Discord) -> dict:
@@ -77,7 +79,12 @@ def build_parser() -> argparse.ArgumentParser:
     digest = sub.add_parser("post-digest", help="post a digest into a per-run thread")
     digest.add_argument("path")
     digest.add_argument("--department", required=True)
-    digest.add_argument("--thread", help="thread name, usually the run id")
+    digest.add_argument(
+        "--thread",
+        action="store_true",
+        help="post into a new thread named for the digest's initiative and first task",
+    )
+    digest.add_argument("--name", help="override the derived thread name")
     digest.set_defaults(func=cmd_post_digest)
 
     alert = sub.add_parser("alert", help="short high-signal notification")

@@ -37,6 +37,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import overnight  # noqa: E402
 from lib import actions, discord_bot, env, journal, roblox  # noqa: E402
+from lib.threads import short_topic, thread_name as run_thread_name  # noqa: E402
 
 EXIT_OK = 0
 EXIT_CONFIG = 2
@@ -59,47 +60,6 @@ PROGRESS_LINES = 12
 
 class PipelineError(Exception):
     """A stage cannot continue; the message is the operator-facing reason."""
-
-
-LEADING_VERBS = {
-    "write",
-    "draft",
-    "propose",
-    "create",
-    "build",
-    "add",
-    "implement",
-    "design",
-    "define",
-    "generate",
-    "test",
-    "document",
-    "research",
-    "plan",
-    "make",
-    "wire",
-    "extract",
-    "review",
-    "sketch",
-    "distil",
-    "distill",
-}
-
-
-def short_topic(title: str, limit: int = 48) -> str:
-    """A thread-sized phrase for what a task is about: "Write the map notes" -> "map notes"."""
-    words = str(title or "").strip().split()
-    if words and words[0].lower().strip(":,.") in ("set",) and len(words) > 1:
-        if words[1].lower() == "up":
-            words = words[2:]
-        else:
-            words = words[1:]
-    if len(words) > 1 and words[0].lower().strip(":,.") in LEADING_VERBS:
-        words = words[1:]
-    text = re.sub(r"\s+", " ", " ".join(words)).strip(" :,.")
-    if len(text) > limit:
-        text = text[: limit - 1].rstrip(" ,;:") + "…"
-    return text or "run"
 
 
 def slugify(text: str) -> str:
@@ -246,10 +206,10 @@ class Pipeline:
         the second so two runs started in the same minute still differ.
         """
         if self._thread_name is None:
-            stamp = time.strftime("%H:%M:%S", time.gmtime())
             title = self.title or (self.slug or "pipeline").replace("-", " ").title()
-            label = f"{title} — {self.topic}" if self.topic else title
-            self._thread_name = f"{label} · {stamp} UTC"[:100]
+            self._thread_name = run_thread_name(
+                title, self.topic, stamp=time.strftime("%H:%M:%S", time.gmtime())
+            )
         return self._thread_name
 
     def _run_thread(self, client: Any) -> str:

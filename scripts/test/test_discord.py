@@ -168,20 +168,31 @@ class PostingTests(unittest.TestCase):
                             for method, path, _ in transport.calls))
         self.assertEqual(len(result["message_ids"]), len(sent))
 
-    def test_digest_goes_into_a_thread_named_for_the_run(self) -> None:
+    def test_digest_thread_is_named_for_the_work_not_the_run_id(self) -> None:
         digest = self.base / "run.md"
-        digest.write_text("# Overnight digest\n\n- status: complete\n", encoding="utf-8")
+        digest.write_text(
+            "# Overnight digest — 20261207T010000Z-demo\n\n"
+            "- Department: `roblox`\n"
+            "- Initiative: `initiatives/hidden-gems.md`\n\n"
+            "| Task | Tier | Status |\n| --- | --- | --- |\n"
+            "| t01 Write the map details | tier1 | done |\n",
+            encoding="utf-8",
+        )
         transport = FakeTransport()
 
         result = client(transport, self.state).post_digest(
-            digest, department="roblox", run_id="20261207T010000Z-demo"
+            digest, department="roblox", thread=True
         )
 
         thread_calls = [call for call in transport.calls if call[1].endswith("/threads")]
         self.assertEqual(len(thread_calls), 1)
-        self.assertEqual(thread_calls[0][2]["name"], "20261207T010000Z-demo")
+        self.assertRegex(
+            thread_calls[0][2]["name"],
+            r"^Hidden Gems — the map details · \d{2}:\d{2}:\d{2} UTC$",
+        )
         self.assertEqual(thread_calls[0][2]["type"], 11)
         self.assertEqual(result["thread_id"], "thread-1")
+        self.assertEqual(result["thread_name"], thread_calls[0][2]["name"])
         self.assertTrue(
             all(
                 path.endswith("/channels/thread-1/messages")
@@ -190,7 +201,19 @@ class PostingTests(unittest.TestCase):
             )
         )
 
-    def test_digest_without_a_run_id_posts_into_the_channel(self) -> None:
+    def test_an_explicit_thread_name_overrides_the_derived_one(self) -> None:
+        digest = self.base / "run.md"
+        digest.write_text("# Pipeline report — hidden-gems\n", encoding="utf-8")
+        transport = FakeTransport()
+
+        client(transport, self.state).post_digest(
+            digest, department="roblox", thread=True, name="Release review"
+        )
+
+        thread_calls = [call for call in transport.calls if call[1].endswith("/threads")]
+        self.assertEqual(thread_calls[0][2]["name"], "Release review")
+
+    def test_digest_without_the_thread_flag_posts_into_the_channel(self) -> None:
         digest = self.base / "run.md"
         digest.write_text("# digest\n", encoding="utf-8")
         transport = FakeTransport()
@@ -198,6 +221,7 @@ class PostingTests(unittest.TestCase):
         result = client(transport, self.state).post_digest(digest, department="roblox")
 
         self.assertIsNone(result["thread_id"])
+        self.assertIsNone(result["thread_name"])
         self.assertFalse([call for call in transport.calls if call[1].endswith("/threads")])
 
     def test_open_thread_creates_one_named_thread_in_the_channel(self) -> None:
@@ -393,9 +417,14 @@ class RelayTests(unittest.TestCase):
             def __init__(self) -> None:
                 self.calls: list[tuple] = []
 
-            def post_digest(self, path, *, department, run_id=None):
-                self.calls.append((str(path), department, run_id))
-                return {"channel_id": "c", "thread_id": f"t-{run_id}", "message_ids": ["m1"]}
+            def post_digest(self, path, *, department, thread=False, name=None):
+                self.calls.append((str(path), department, thread, name))
+                return {
+                    "channel_id": "c",
+                    "thread_id": "t-1",
+                    "thread_name": "Hidden Gems — map details · 05:50:18 UTC",
+                    "message_ids": ["m1"],
+                }
 
         fake = FakeClient()
         runner = self.runner(discord=fake)
@@ -403,7 +432,7 @@ class RelayTests(unittest.TestCase):
             os.environ.pop("LEAD_DISCORD_WEBHOOK", None)
             runner._relay(self.digest)
 
-        self.assertEqual(fake.calls[0][1:], ("roblox", runner.run_id))
+        self.assertEqual(fake.calls[0][1:], ("roblox", True, None))
         self.assertIn("digest_relayed", self.kinds())
         conn = journal.connect(self.db)
         try:
@@ -414,7 +443,7 @@ class RelayTests(unittest.TestCase):
             conn.close()
         payload = json.loads(row["payload"])
         self.assertEqual(payload["channel"], "discord")
-        self.assertEqual(payload["thread_id"], f"t-{runner.run_id}")
+        self.assertEqual(payload["thread_id"], "t-1")
         self.assertEqual(payload["messages"], 1)
 
     def test_a_discord_failure_is_journaled_and_never_raised(self) -> None:
@@ -460,6 +489,45 @@ class CliTests(unittest.TestCase):
         self.assertIn("Lead HQ", out)
         self.assertIn("plan: POST", out)
         self.assertFalse(self.state.exists(), "dry run wrote local state")
+
+    def test_post_digest_thread_name_is_derived_from_the_digest(self) -> None:
+        self.state.write_text(
+            json.dumps(
+                {
+                    "guild": GUILD,
+                    "category": "cat",
+                    "channels": {"roblox": "chan-roblox"},
+                }
+            ),
+            encoding="utf-8",
+        )
+        digest = Path(self.tmp.name) / "digest.md"
+        digest.write_text(
+            "# Overnight digest — 20261207T010000Z-hidden-gems\n\n"
+            "- Initiative: `initiatives/hidden-gems.md`\n\n"
+            "| Task | Tier |\n| --- | --- |\n"
+            "| t01 Set up the map details | tier1 |\n",
+            encoding="utf-8",
+        )
+
+        with mock.patch.dict(os.environ, {}, clear=False):
+            for name in (discord_bot.TOKEN_ENV, discord_bot.GUILD_ENV):
+                os.environ.pop(name, None)
+            code, out, err = self.run_cli(
+                [
+                    "--state",
+                    str(self.state),
+                    "--dry-run",
+                    "post-digest",
+                    str(digest),
+                    "--department",
+                    "roblox",
+                    "--thread",
+                ]
+            )
+
+        self.assertEqual(code, 0, err)
+        self.assertRegex(out, r"\(Hidden Gems — the map details · \d{2}:\d{2}:\d{2} UTC\)")
 
     def test_missing_token_exits_three(self) -> None:
         with mock.patch.dict(os.environ, {}, clear=False):

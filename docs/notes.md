@@ -75,8 +75,9 @@ Secrets live in `.env`, which is gitignored and never read into the journal or l
    `Hidden Gems — the onboarding notes for the mining loop · 05:50:18 UTC`, falling back to
    `<initiative> · HH:MM:SS UTC` when the plan halts before a task is known. The seconds keep
    two runs started in the same minute distinct, and a re-post for the same run creates a
-   second thread rather than editing the first. The `discord.py post-digest --thread <name>`
-   relay still names its thread after whatever you pass it, which is usually the run id.
+   second thread rather than editing the first. The `discord.py post-digest --thread` relay
+   derives the same kind of name from the digest (its `Initiative:` path and first task row,
+   else its heading), stamped when it posts; `--name` overrides it.
 5. **`--notify` is separate from the Discord bot.** The pipeline only relays each run's
    overnight digest when you pass `--notify`; the overnight runner relays by default and
    `--no-notify` turns it off. The pipeline's own report, verdict, publish and halt posts
