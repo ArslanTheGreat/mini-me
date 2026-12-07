@@ -5,8 +5,9 @@ that lets it playtest and take a build screenshot, and the local toolchain that 
 the first place.
 
 This page is written from the code in this repo (`scripts/lib/actions.py`,
-`scripts/pipeline.py`, `scripts/playtest/`) and Roblox's current documentation. It has **not**
-been run against a real Open Cloud key or a real Studio session from this repo — see
+`scripts/pipeline.py`, `scripts/playtest/`) and Roblox's current documentation. The publishing
+path was exercised with a real Open Cloud key on 2026-12-07 (Hidden Gems, place version 7); the
+Studio playtest path still has **not** been run from this repo. See
 [What is proven](../README.md#what-is-and-is-not-proven) for what has actually been exercised.
 Steps that are easy to get wrong carry the error you will see when they are wrong.
 

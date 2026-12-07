@@ -963,6 +963,10 @@ class Pipeline:
             "- The Rojo project builds, and pure Luau type-checks and passes its specs."
             if place else "- Nothing was built.",
         ]
+        if self.publish_outcome == "published":
+            lines.append(
+                f"- Published to the live place as version **{self.publish_version}**."
+            )
         if self.dry_run:
             lines.append(
                 "- Dry run: the place is the Roblox template; no model wrote game code."

@@ -98,11 +98,13 @@ reports — it just has no model to write or fix code.
 Verified by running it here: the chained journal; Shield modes, caps and halts; per-call
 model pricing and the over-cap halt; the unattended queue with resume; document intake;
 the live research brief; the Rojo/Luau/Selene toolchain and a real `.rbxlx`; the full
-pipeline dry run; the dashboard's per-run spend view; the Discord bot against a fake
-transport.
+pipeline dry run; the dashboard's per-run spend view; the Discord bot against the live guild
+(threads, progress edits and alerts); and a real Roblox Open Cloud publish — Hidden Gems went
+live as place version 7 on 2026-12-07 after a Studio save lock cleared.
 
-Not yet exercised: a real Discord server, either playtest backend, a real Roblox publish,
-the vision review, YouTube Shorts (needs `YOUTUBE_API_KEY`), and any live model run.
+Not yet exercised: either playtest backend, the vision review, YouTube Shorts (needs
+`YOUTUBE_API_KEY`), and any live model run. Hidden Gems is compiled, not played: no Studio,
+capture or visual verdict was possible on this host.
 
 ## Where things live
 

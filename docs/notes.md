@@ -93,6 +93,12 @@ Secrets live in `.env`, which is gitignored and never read into the journal or l
    do not try to UPDATE the table.
 8. **Tools live in `.tools/`** (42 MB, gitignored): rojo 7.7.1, luau/luau-analyze 0.749,
    selene 0.33.0. `scripts/setup_tools.sh` re-downloads them.
+9. **A publish `409 Server is busy` means Studio has the place open.** Open Cloud refuses to
+   overwrite a place while a Studio or Team Create session holds it; the lock can linger about
+   20 minutes after the place closes. Close the place in Studio and retry. `actions.py` appends
+   that hint to the 409 error; the pipeline still stops rather than retrying automatically. The
+   Hidden Gems publish on 2026-12-07 failed four times this way and succeeded after the lock
+   cleared (version 7).
 
 ## Costs
 

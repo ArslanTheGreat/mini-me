@@ -1,40 +1,66 @@
-# Roblox prototype template
+# Hidden Gems — first playable slice
 
-The Rojo project skeleton every generated game starts from. `scripts/roblox_build.py scaffold`
-copies this directory and renames the project, so edit here to change the baseline.
+An original mining-and-collection prototype for Roblox, built from
+`initiatives/hidden-gems.md`. One small map, six crystal veins, four living gem miners and a
+pickaxe upgrade pad. No imported assets, no remotes: the server owns every reward.
 
-```
-default.project.json   Rojo v7 tree: src/shared -> ReplicatedStorage.Shared,
-                       src/server -> ServerScriptService.Server,
-                       src/client -> StarterPlayerScripts.Client
-src/shared/            pure typed Luau usable by server, client and headless tests
-src/server/            Scripts (.server.luau), server-authoritative
-src/client/            LocalScripts (.client.luau), presentation only
-tests/                 headless specs run by the standalone luau binary (not synced)
-selene.toml            lint config, std = "roblox"
-.luaurc                languageMode = "strict"
-```
+Published to the operator's private test experience as version 7 on 2026-12-07. It has not
+been playtested yet.
 
-## Commands
+## The loop
+
+1. Spawn by the crystal field. Hold **E** at a glowing vein.
+2. Every hit pays gems scaled by your power. A vein takes three hits, then regrows as a
+   random rarity after 5–9 seconds.
+3. The first time you find a gem, it joins your collection and auto-equips if it is stronger.
+4. Stand on the pickaxe pad and hold **E** to buy the next level (40, 160, 360, … gems).
+   Power is `pickaxe level × equipped gem power`, so every discovery speeds the loop up.
+5. Find all four: **Mica** (Common, 1.25×), **Sable** (Rare, 1.6×), **Cinder** (Epic, 2.1×),
+   **Halcyon** (Legendary, 3.0×).
+
+Gems, pickaxe level, discoveries and the equipped gem persist in a DataStore
+(`HiddenGems_v1`). The server saves on leave and every 90 seconds; load/save failures are
+logged and never block play.
+
+## Files
+
+| Path | What it owns |
+| --- | --- |
+| `src/shared/Mining.luau` | Pure rarity table, roster, pickaxe ladder, power and reward math. |
+| `src/server/Main.server.luau` | World, veins, prompts, shop, player state, DataStore. |
+| `src/client/Main.client.luau` | HUD, hint and discovery toasts built in code. |
+| `tests/Mining.spec.luau` | Headless checks for every pure function. |
+| `default.project.json` | Rojo map: shared, server and client scripts. |
+
+There are no RemoteEvents or RemoteFunctions. ProximityPrompts are server-side and pass only
+the player; the server checks distance, deposit state and a per-player cooldown before paying.
+
+## Check it
+
+From the repository root (the toolchain lives in `.tools/`):
 
 ```bash
-bash scripts/setup_tools.sh                       # rojo, luau, luau-analyze, selene -> .tools/
-python3 scripts/roblox_build.py build --project toolbox/roblox --test --lint
-./.tools/rojo build default.project.json -o build/game.rbxlx   # from inside the project
-./.tools/luau-analyze --mode=strict src/shared tests
-./.tools/luau tests/Mining.spec.luau
-./.tools/selene check src tests                    # needs a loadable Roblox std
+.tools/rojo build projects/hidden-gems/default.project.json -o "projects/hidden-gems/build/Hidden Gems.rbxlx"
+.tools/luau-analyze --mode=strict projects/hidden-gems/src/shared projects/hidden-gems/tests
+(cd projects/hidden-gems && ../../.tools/luau tests/Mining.spec.luau)
 ```
 
-`--lint` is `luau-analyze --mode=strict` over `src/shared` and `tests`: those may not touch
-Roblox globals. `src/server` and `src/client` call `game`/`Instance`, so they can only be
-checked inside Studio (or with a working `selene` Roblox standard library, `--selene`).
+Or run the repository's own verifier, which does all three:
 
-## Rules for generated code
+```bash
+python3 - <<'PY'
+import sys; sys.path.insert(0, "scripts")
+from lib import roblox
+v = roblox.verify("projects/hidden-gems")
+for r in v.results:
+    print(r.tool, "ok" if r.ok else "FAILED")
+print("all green" if v.ok else "failures above")
+PY
+```
 
-- `--!strict` at the top of every `.luau` file; no `any` escape hatches except at the
-  `require(Shared:WaitForChild(...))` boundary.
-- Pure logic belongs in `src/shared/` with no `script` or `game` reference, so it can be
-  tested headlessly. Roblox-only code stays in `src/server/` or `src/client/`.
-- Every RemoteEvent/RemoteFunction gets a server-side validator before it is wired.
-- `tests/**/*.spec.luau` is excluded from the built place via `globIgnorePaths`.
+## What is not checked
+
+The server and client call Roblox globals, so the strict headless checker only covers
+`src/shared` and `tests`. This slice has **not been playedtested**: no Studio, no capture and no
+visual verdict on the machine that built it. Feel, fun and DataStore behaviour in a live server
+still need a Studio session or a published test.

@@ -512,6 +512,7 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("## Publishing", text)
         self.assertIn("deferred `publish`", text)
         self.assertIn("Published after verification as version **9**", text)
+        self.assertIn("Published to the live place as version **9**", text)
 
     def test_a_deferred_publish_without_the_flag_says_so(self) -> None:
         fake = FakeDiscord()

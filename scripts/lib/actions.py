@@ -171,8 +171,14 @@ def _publish(
             detail = exc.read().decode("utf-8", "replace")[:400]
         except (OSError, AttributeError):
             pass
+        hint = ""
+        if exc.code == 409 and "server is busy" in detail.lower():
+            hint = (
+                " — close the place in Studio (or end Team Create) and retry; the lock "
+                "can linger about 20 minutes"
+            )
         raise ActionFailed(
-            f"Open Cloud returned HTTP {exc.code}: {detail or exc.reason}"
+            f"Open Cloud returned HTTP {exc.code}: {detail or exc.reason}{hint}"
         ) from exc
     except (urllib.error.URLError, OSError) as exc:
         raise ActionFailed(f"Open Cloud request failed: {exc}") from exc

@@ -101,6 +101,33 @@ class ActionsTests(unittest.TestCase):
         self.assertEqual(opener.calls, [])
         self.assertIn("action_unavailable", self.kinds())
 
+    def test_a_busy_place_409_says_to_close_studio(self) -> None:
+        place = self.place()
+
+        def opener(request, timeout=None):
+            body = (
+                b'{"code":"Conflict","message":"Save failed. Server is busy and '
+                b'unable to process your upload request. Please try again in a couple minutes."}'
+            )
+            raise urllib.error.HTTPError(request.full_url, 409, "Conflict", {}, io.BytesIO(body))
+
+        with mock.patch.dict(os.environ, CREDS, clear=False):
+            with self.assertRaises(actions.ActionFailed) as ctx:
+                actions.execute(
+                    "publish",
+                    place,
+                    department="roblox",
+                    db_path=self.db,
+                    md_path=self.md,
+                    opener=opener,
+                )
+
+        message = str(ctx.exception)
+        self.assertIn("HTTP 409", message)
+        self.assertIn("Server is busy", message)
+        self.assertIn("close the place in Studio", message)
+        self.assertIn("20 minutes", message)
+
     def test_unknown_action_is_unsupported(self) -> None:
         with self.assertRaises(actions.ActionUnsupported):
             actions.execute("ad_spend", self.artifact, department="roblox", db_path=self.db)
