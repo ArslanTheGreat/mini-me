@@ -17,7 +17,7 @@ Studio. This page records the search, the licence checks and the honest integrat
 | [Poly Haven](https://polyhaven.com/) | CC0 | Realistic PBR textures, HDRI and some models | Not used; PBR realism fights the flat low-poly map |
 | [Freesound](https://freesound.org/help/faq/) | Per sound: CC0, CC BY or CC BY-NC | Specific impacts and UI | Not needed yet; only CC0 or credited CC BY would be acceptable |
 | Roblox Creator Store | Per-asset Roblox licence | Large audio/model catalogue | Not used blind; every asset needs its own licence check |
-| Roblox client sounds | Roblox-provided, under Roblox's terms | Pickaxe, glass, UI | **Used in v32**; no separate upload or attribution step |
+| Roblox client sounds | Roblox-provided, under Roblox's terms | Pickaxe, glass, UI | **Used in v33**; no separate upload or attribution step |
 
 The Kenney packs explicitly say **CC0 1.0**, personal/commercial use, credit optional
 ("Kenney or www.kenney.nl would be nice but is not mandatory"). The downloaded RPG Audio,
@@ -35,6 +35,8 @@ no separate Creator Store asset ID, upload quota, moderation wait or attribution
 One shared table, [`SoundAssets.luau`](../projects/hidden-gems/src/shared/SoundAssets.luau),
 owns the path and mix tuning for all five cue types. [`Sfx.luau`](../projects/hidden-gems/src/shared/Sfx.luau)
 builds the `Sound` instances; the server and client do not repeat paths or volume values.
+`Sfx` is pure Luau (the caller injects the Sound constructor), so the shared type-check gate
+covers it too.
 
 | Cue | Roblox-provided path | Where it plays |
 | --- | --- | --- |
@@ -50,7 +52,7 @@ to a client-local `SoundService` folder so each player hears their own reveal. M
 reuse the vein swing cue at the vein position. The client preloads the discovery cue so the
 first reveal is less likely to arrive silent.
 
-The v32 inspector asserts the exact per-cue counts (6/6/6/1), preloads all 19 instances,
+The v33 inspector asserts the exact per-cue counts (6/6/6/1), preloads all 19 instances,
 requires `IsLoaded` with a non-zero `TimeLength`, and loads the discovery path separately.
 
 ## Why the Kenney / Quaternius / KayKit files are not in the place yet
@@ -94,7 +96,7 @@ The Roblox-provided paths are the fallback if upload access never arrives.
 
 ## Verification status
 
-The place builds and publishes with the sound module and the Sfx factory. The v32 inspector
+The place builds and publishes with the sound module and the Sfx factory. The v33 inspector
 proves the server side: 19 positional instances with exact cue counts, all loaded with non-zero
 lengths, plus the discovery path loaded. The source tests pin the paths, the single table and
 the wiring.

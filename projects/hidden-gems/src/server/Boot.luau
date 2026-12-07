@@ -18,6 +18,12 @@ local Mining = require(Shared:WaitForChild("Mining"))
 local Persistence = require(Shared:WaitForChild("Persistence"))
 local PickaxeFactory = require(script.Parent:WaitForChild("Pickaxe"))
 local Sfx = require(Shared:WaitForChild("Sfx"))
+local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
+
+local function new_sound(): Sound
+	return Instance.new("Sound")
+end
+local TAPERED = Enum.RollOffMode.InverseTapered
 
 local STORE_NAME = "HiddenGems_v1"
 local SAVE_INTERVAL = 90
@@ -587,9 +593,9 @@ local function make_deposit(position: Vector3, parent: Instance): Deposit
 	prompt.RequiresLineOfSight = false
 	prompt.Parent = core
 
-	local swing = Sfx.make(core, "PickaxeSwing")
-	local impact = Sfx.make(core, "PickaxeImpact")
-	local breakSound = Sfx.make(core, "VeinBreak")
+	local swing = Sfx.make(SoundAssets, core, "PickaxeSwing", new_sound, TAPERED)
+	local impact = Sfx.make(SoundAssets, core, "PickaxeImpact", new_sound, TAPERED)
+	local breakSound = Sfx.make(SoundAssets, core, "VeinBreak", new_sound, TAPERED)
 
 	local deposit: Deposit = {
 		core = core,
@@ -648,7 +654,7 @@ local function build_shop(parent: Instance, position: Vector3)
 	prompt.RequiresLineOfSight = false
 	prompt.Parent = pad
 	shopPrompt = prompt
-	local purchase = Sfx.make(pad, "PadPurchase")
+	local purchase = Sfx.make(SoundAssets, pad, "PadPurchase", new_sound, TAPERED)
 
 	prompt.Triggered:Connect(function(player)
 		local state = states[player]
