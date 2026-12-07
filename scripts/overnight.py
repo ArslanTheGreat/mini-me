@@ -66,6 +66,13 @@ TASK_TIERS = ("tier1", "tier2")
 PLACE_ACTIONS = ("publish", "upload")
 
 
+def _usable_place(path: Path | None) -> Path | None:
+    """A place file that can actually be uploaded: a real, non-empty file."""
+    if path is None:
+        return None
+    return path if path.is_file() and path.stat().st_size > 0 else None
+
+
 class PlanError(Exception):
     """The initiative or the orchestrator's plan cannot be executed."""
 
@@ -229,6 +236,7 @@ class Runner:
         plan_only: bool = False,
         project: str | Path | None = None,
         place: str | Path | None = None,
+        defer_gated: bool = False,
         prior: dict | None = None,
     ) -> None:
         self.initiative = initiative
@@ -263,6 +271,9 @@ class Runner:
         self.plan_only = plan_only
         self.project = Path(project) if project else None
         self.place = Path(place) if place else None
+        # A caller that owns the build (pipeline.py) publishes after verification itself, so
+        # its queue must not fire a publish while the place is still the old one.
+        self.defer_gated = defer_gated
         self._orchestrator = orchestrator or self._default("orchestrator")
         # --plan-only never reviews, so it must not demand a tier2 backend at startup.
         self._reviewer = reviewer or (None if plan_only else self._default("reviewer"))
@@ -485,9 +496,25 @@ class Runner:
                 f"{task.review}\nblocked by Shield: {decision.code}: {decision.reason}"
             ).strip()
             return
+        if self.defer_gated and action in PLACE_ACTIONS:
+            task.status = "deferred"
+            task.review = (
+                f"{task.review}\ndeferred: the caller publishes after verification"
+            ).strip()
+            journal.log_event(
+                "action_deferred",
+                f"{task.id} {action} deferred until after verification",
+                actor=self.author,
+                department=self.initiative.department,
+                payload={"run_id": self.run_id, "task": task.id, "action": action},
+                db_path=self.db_path,
+                md_path=self.md_path,
+            )
+            return
+
         target = str(task.artifact or "")
         if action in PLACE_ACTIONS:
-            resolved = self.verified_place(task)
+            resolved = self.verified_place()
             if resolved is not None:
                 target = str(resolved)
             elif not self.dry_run:
@@ -526,27 +553,22 @@ class Runner:
         task.action = result.as_dict()
         task.status = "done"
 
-    def verified_place(self, task: Task) -> Path | None:
-        """The built place a gated publish should upload, if there is a trustworthy one.
+    def verified_place(self) -> Path | None:
+        """The built place a gated publish uploads, or None when nothing usable is configured.
 
-        overnight writes Markdown and never builds, so the place has to come from the
-        project's build output (what `pipeline.py` verified) or an explicit `--place`. It must
-        also be at least as new as the artifact that asked for the publish; anything older is
-        an earlier run's build and is refused rather than uploaded.
+        overnight writes Markdown and never builds, so an mtime cutoff cannot work here: any
+        place it publishes was built by something else (pipeline.py, Studio, a build task).
+        `--place` names the exact file and is the precise option; `--project` takes the newest
+        `.rbxlx`/`.rbxl` under that project's `build/` output. Either way the file must exist
+        and be non-empty.
         """
         if self.place is not None:
-            explicit = self.place.expanduser()
-            return explicit if explicit.is_file() else None
+            return _usable_place(self.place.expanduser())
         if self.project is None:
             return None
-        since = None
-        if task.artifact:
-            artifact = Path(task.artifact)
-            if artifact.is_file():
-                since = artifact.stat().st_mtime
         root = self.project.expanduser()
         build = root / "build"
-        return actions.find_place_file(build if build.is_dir() else root, since=since)
+        return _usable_place(actions.find_place_file(build if build.is_dir() else root))
 
     # -------------------------------------------------------------------- execute
     def execute(self) -> dict[str, Any]:
@@ -906,7 +928,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="print the validated task queue and stop before any worker runs",
     )
     run.add_argument(
-        "--project", help="project whose build/ output a gated publish uploads"
+        "--project", help="project whose newest build/ place a gated publish uploads"
     )
     run.add_argument("--place", help="explicit .rbxlx/.rbxl for a gated publish")
 
@@ -915,7 +937,7 @@ def build_parser() -> argparse.ArgumentParser:
     resume.add_argument("--dry-run", action="store_true")
     resume.add_argument("--no-notify", action="store_true")
     resume.add_argument(
-        "--project", help="project whose build/ output a gated publish uploads"
+        "--project", help="project whose newest build/ place a gated publish uploads"
     )
     resume.add_argument("--place", help="explicit .rbxlx/.rbxl for a gated publish")
     return parser

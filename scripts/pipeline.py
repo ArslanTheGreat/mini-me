@@ -447,6 +447,9 @@ class Pipeline:
             md_path=self.md_path,
             halt_dir=self.halt_dir,
             rules_path=self.rules_path,
+            # The pipeline publishes only after verify(), so a planned publish task must not
+            # fire (or halt the queue) while the build is still the previous iteration's.
+            defer_gated=True,
             state_dir=self.work_dir / "runs",
             artifact_dir=self.work_dir / "artifacts",
             digest_dir=self.digests,

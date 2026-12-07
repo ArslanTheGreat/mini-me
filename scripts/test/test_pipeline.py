@@ -194,6 +194,24 @@ class PipelineTests(unittest.TestCase):
         run.slug = "demo"
         return run
 
+    def test_build_queue_defers_publishing_until_after_verification(self) -> None:
+        initiative = self.base / "init.md"
+        initiative.write_text("---\ndepartment: roblox\n---\nShip a prototype\n", encoding="utf-8")
+        run = self.pipeline(discord=FakeDiscord())
+
+        with mock.patch.object(pipeline.overnight, "Runner") as runner:
+            runner.return_value.tasks = []
+            runner.return_value.execute.return_value = {
+                "status": "complete",
+                "run_id": "run-1",
+                "digest": "digest.md",
+                "tasks": [],
+            }
+            result = run.build_queue(initiative, 1)
+
+        self.assertEqual(result["status"], "complete")
+        self.assertTrue(runner.call_args.kwargs["defer_gated"])
+
     def test_a_halted_run_posts_a_halt_and_the_report(self) -> None:
         fake = FakeDiscord()
         run = self.pipeline(discord=fake)

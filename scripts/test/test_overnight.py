@@ -51,19 +51,6 @@ class Broken:
         raise backends.BackendError("provider down")
 
 
-class Building(Scripted):
-    """Worker that also drops a built place, the way the build stage does after it drafts."""
-
-    def __init__(self, reply: str, place: Path) -> None:
-        super().__init__(reply)
-        self.place = place
-
-    def complete(self, prompt: str, *, model: str) -> str:
-        self.place.parent.mkdir(parents=True, exist_ok=True)
-        self.place.write_bytes(b"<roblox/>")
-        return super().complete(prompt, model=model)
-
-
 class StubAction:
     """Action executor that records calls instead of touching Roblox."""
 
@@ -244,10 +231,12 @@ class OvernightTests(unittest.TestCase):
     def test_a_gated_publish_uploads_the_projects_built_place(self) -> None:
         project = self.base / "game"
         place = project / "build" / "Game.rbxlx"
+        place.parent.mkdir(parents=True)
+        place.write_bytes(b"<roblox/>")
         stub = StubAction()
         runner = self.runner(
             orchestrator=Scripted(PUBLISH_PLAN),
-            workers={"tier1": Building("# release digest", place)},
+            workers={"tier1": Scripted("# release digest")},
             reviewer=Scripted(PASS),
             action_executor=stub,
             project=project,
@@ -257,16 +246,37 @@ class OvernightTests(unittest.TestCase):
 
         self.assertEqual(result["status"], "complete")
         self.assertEqual(runner.tasks[0].status, "done")
-        # Not the Markdown artifact: the place the build stage produced.
+        # Not the Markdown artifact: the project's build output.
         self.assertEqual(stub.calls, [("publish", str(place))])
 
-    def test_a_gated_publish_refuses_a_place_older_than_the_artifact(self) -> None:
-        project = self.base / "game-old"
-        place = project / "build" / "Game.rbxlx"
+    def test_a_gated_publish_takes_the_newest_build_output(self) -> None:
+        project = self.base / "game-two-builds"
+        older = project / "build" / "Older.rbxlx"
+        older.parent.mkdir(parents=True)
+        older.write_bytes(b"<roblox/>")
+        stamp = time.time() - 3600
+        os.utime(older, (stamp, stamp))
+        newer = project / "build" / "Newer.rbxlx"
+        newer.write_bytes(b"<roblox version=\"2\"/>")
+        stub = StubAction()
+        runner = self.runner(
+            orchestrator=Scripted(PUBLISH_PLAN),
+            workers={"tier1": Scripted("# release digest")},
+            reviewer=Scripted(PASS),
+            action_executor=stub,
+            project=project,
+        )
+
+        result = runner.execute()
+
+        self.assertEqual(result["status"], "complete")
+        self.assertEqual(stub.calls, [("publish", str(newer))])
+
+    def test_an_empty_place_is_refused(self) -> None:
+        project = self.base / "game-empty"
+        place = project / "build" / "Empty.rbxlx"
         place.parent.mkdir(parents=True)
-        place.write_bytes(b"<roblox/>")
-        old = time.time() - 3600
-        os.utime(place, (old, old))
+        place.write_bytes(b"")
         stub = StubAction()
         runner = self.runner(
             orchestrator=Scripted(PUBLISH_PLAN),
@@ -301,6 +311,24 @@ class OvernightTests(unittest.TestCase):
 
         self.assertEqual(result["status"], "complete")
         self.assertEqual(stub.calls, [("publish", str(place))])
+
+    def test_a_deferred_gated_action_is_left_to_the_caller(self) -> None:
+        stub = StubAction()
+        runner = self.runner(
+            orchestrator=Scripted(PUBLISH_PLAN),
+            workers={"tier1": Scripted("# release digest")},
+            reviewer=Scripted(PASS),
+            action_executor=stub,
+            defer_gated=True,
+        )
+
+        result = runner.execute()
+
+        self.assertEqual(result["status"], "complete")
+        self.assertEqual(stub.calls, [])
+        self.assertEqual(runner.tasks[0].status, "deferred")
+        self.assertIn("publishes after verification", runner.tasks[0].review)
+        self.assertIn("action_deferred", {row["kind"] for row in journal.tail(20, self.db)})
 
     def test_strict_mode_awaits_sign_off_for_a_gated_action(self) -> None:
         runner = self.runner(
