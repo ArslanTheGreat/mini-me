@@ -4,18 +4,32 @@ An original mining-and-collection prototype for Roblox, built from
 `initiatives/hidden-gems.md`. One small map, six crystal veins, four living gem miners and a
 pickaxe upgrade pad. No imported assets, no remotes: the server owns every reward.
 
-Published to the operator's private test experience as version 17 on 2026-12-07 (version 7 was
+Published to the operator's private test experience as version 22 on 2026-12-07 (version 7 was
 the first slice; versions 10–12 added save safety, discovery, persistence and HUD polish;
-versions 13–17 add a static floor and spawn so the place is never an empty void, build the map
-before DataStore setup, and run the exact boot through a headless inspector; the veins, shop
-and HUD still depend on the server booting). It has not been playtested yet, and the original
-startup failure has not been confirmed. The version counter advanced from 13 to 17 across this
-repo's publishes; version 14 was not produced by this repo. The place is private; open it with
-the operator's account at <https://www.roblox.com/games/10782124458>.
+versions 13–21 add a static floor, spawn and edit-view map so the place is never an empty void,
+build the map before DataStore setup, explicitly auto-load the player character, give the
+player a real equipped pickaxe, and run the exact boot through a headless inspector). Version
+18 appeared between this repo's v17 and v19 and was not produced by this repo; close Studio
+without saving if it is open. The v22 published place booted successfully in the Open Cloud
+Luau inspector: static map, floor, spawn, six veins, pickaxe pad, shared modules and the
+pickaxe Tool factory all asserted ok with no Luau errors. The inspector creates the real Tool
+and checks its Handle, Head, weld and grip, but it cannot create a Player or equip it. That is
+server-side evidence; the original startup failure had no captured message and has not been
+reproduced. The place is private; open it with the operator's
+account at <https://www.roblox.com/games/10782124458>.
+
+In the **Studio edit view** there is no player character until you press **Play**; that is
+Roblox's editor behaviour, not a missing avatar. v22 puts the title, six vein models, the
+pickaxe pad, mine mouth, rails, paths and rim rocks into the place file itself, so the edit
+view shows the map before any script runs. The interactive prompts, particles, HUD and the
+equipped pickaxe are added by the server on Play/join. The four gem characters are currently
+names, colours, rarities and HUD cards; original character portraits/models are not in this
+slice yet.
 
 ## The loop
 
-1. Spawn by the crystal field. Hold **E** at a glowing vein.
+1. Spawn by the crystal field. The pickaxe auto-equips; **click** to swing it at the nearest
+   glowing vein. Holding **E** at the prompt is the fallback interaction.
 2. Every hit pays gems scaled by your power. A vein takes three hits, then regrows as a
    random rarity after 5–9 seconds.
 3. The first time you find a gem, a discovery card names it and the HUD's **GEMS FOUND** row
@@ -39,7 +53,7 @@ and its fake-store integration spec pin that behavior end to end.
 | `src/shared/SaveRules.luau` | Pure save policy: never overwrite an unreadable save. |
 | `src/shared/Persistence.luau` | Load/save with an injected store; retries, sanitizes and refuses unsafe writes. |
 | `src/server/Main.server.luau` | Live-server entry point; requires the boot module. |
-| `src/server/Boot.luau` | World, veins, prompts, shop, player state, DataStore. A module so the cloud inspector can require the exact same startup path. |
+| `src/server/Boot.luau` | World, veins, prompts, pickaxe Tool, shop, player state, DataStore. A module so the cloud inspector can require the exact same startup path. |
 | `src/client/Main.client.luau` | HUD, hint and discovery toasts built in code. |
 | `tests/Mining.spec.luau` | Headless checks for the mining/roster functions. |
 | `tests/SaveRules.spec.luau` | Headless checks for the no-overwrite save policy. |

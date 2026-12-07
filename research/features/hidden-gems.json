@@ -1,0 +1,172 @@
+{
+  "title": "Hidden Gems \u2014 per-feature research",
+  "features": [
+    {
+      "name": "Map and spawn",
+      "design": "A readable ring of six deposits around a safe spawn, reached by a short walk, with a strong silhouette and a floor that is always present.",
+      "checks": [
+        "The player lands on a floor, not inside it.",
+        "The first vein is visible and reachable in under ten seconds.",
+        "A failed server script leaves a visible map rather than an empty void."
+      ],
+      "github": [
+        "roblox mining game map",
+        "roblox low poly world"
+      ],
+      "youtube": [
+        "roblox mining game map design"
+      ],
+      "roblox": [
+        "mining simulator"
+      ]
+    },
+    {
+      "name": "Player character and camera",
+      "design": "Default Roblox character and camera are enough for the prototype; spawn must auto-load a character and the camera must frame the path and first vein.",
+      "checks": [
+        "A character appears after joining and can walk and jump.",
+        "The camera does not start inside the floor or a rock.",
+        "Spawning repeatedly does not leave the character stuck."
+      ],
+      "github": [
+        "roblox character controller"
+      ],
+      "youtube": [
+        "roblox character spawn tutorial"
+      ],
+      "roblox": [
+        "mining simulator"
+      ]
+    },
+    {
+      "name": "Pickaxe tool",
+      "design": "One server-owned pickaxe that is visibly equipped, has a readable level and power, and is the only way to damage a vein.",
+      "checks": [
+        "The pickaxe appears in the character's hand after joining.",
+        "Mining without the pickaxe cannot award gems.",
+        "The level and power shown in the HUD match server state."
+      ],
+      "github": [
+        "roblox pickaxe system",
+        "roblox mining tool"
+      ],
+      "youtube": [
+        "roblox pickaxe tool tutorial"
+      ],
+      "roblox": [
+        "mining simulator"
+      ]
+    },
+    {
+      "name": "Mining interaction",
+      "design": "Hold a short proximity prompt at a vein, see immediate hit feedback, and deplete the vein after a few hits before it respawns.",
+      "checks": [
+        "A player can mine by holding the prompt without keyboard-only controls.",
+        "Each hit has visible feedback and the vein depletes after the configured count.",
+        "A depleted vein respawns and cannot be mined during the respawn delay."
+      ],
+      "github": [
+        "roblox mining system",
+        "roblox ore mining"
+      ],
+      "youtube": [
+        "roblox mining system tutorial"
+      ],
+      "roblox": [
+        "mining simulator"
+      ]
+    },
+    {
+      "name": "Gem discovery and inventory",
+      "design": "Every mined vein awards gems and can reveal one of four original gem characters; the first discovery is guaranteed and the collection is visible.",
+      "checks": [
+        "The first mine reveals a gem character and adds it to the collection.",
+        "A duplicate discovery is handled without losing the collection.",
+        "The collection shows the four original gems and their rarity."
+      ],
+      "github": [
+        "roblox inventory system",
+        "roblox collection system"
+      ],
+      "youtube": [
+        "roblox gem collection game"
+      ],
+      "roblox": [
+        "gem simulator"
+      ]
+    },
+    {
+      "name": "HUD and feedback",
+      "design": "A compact HUD shows gems, pickaxe level, power and collection count; a discovery card and toast make every find legible.",
+      "checks": [
+        "The HUD appears after joining and updates after mining.",
+        "The discovery card has a readable name and rarity.",
+        "The HUD does not cover the prompt or the character."
+      ],
+      "github": [
+        "roblox hud system"
+      ],
+      "youtube": [
+        "roblox simulator hud tutorial"
+      ],
+      "roblox": [
+        "mining simulator"
+      ]
+    },
+    {
+      "name": "Upgrade shop",
+      "design": "A pickaxe pad near spawn spends collected gems on the next pickaxe level and immediately raises mining power.",
+      "checks": [
+        "The shop refuses an upgrade the player cannot afford.",
+        "A successful upgrade deducts gems and raises power.",
+        "The pad is reachable from spawn and has a readable prompt."
+      ],
+      "github": [
+        "roblox upgrade system"
+      ],
+      "youtube": [
+        "roblox pickaxe upgrade tutorial"
+      ],
+      "roblox": [
+        "mining simulator"
+      ]
+    },
+    {
+      "name": "Saving and rejoin",
+      "design": "Server-authoritative progress is saved, a failed read disables writes instead of overwriting, and a rejoin restores gems, pickaxe and collection.",
+      "checks": [
+        "Mining, upgrading and discovery survive a rejoin.",
+        "An unreadable save does not get overwritten.",
+        "A DataStore outage still leaves a playable map and session."
+      ],
+      "github": [
+        "roblox datastore example"
+      ],
+      "youtube": [
+        "roblox datastore saving tutorial"
+      ],
+      "roblox": [
+        "mining simulator"
+      ]
+    },
+    {
+      "name": "Gem girl roster and portraits",
+      "design": "Four original gem characters, one per rarity, each with a name, colour, role, original card portrait and a first-discovery reveal. Do not borrow an existing franchise's characters or likenesses.",
+      "checks": [
+        "Each of the four gems has an original portrait or card, not a placeholder.",
+        "The first discovery card shows the character's name, rarity and role.",
+        "No external character likeness or copied asset is used."
+      ],
+      "github": [
+        "roblox card collection ui",
+        "roblox character portrait system"
+      ],
+      "youtube": [
+        "roblox character card ui"
+      ],
+      "roblox": [
+        "gem simulator"
+      ]
+    }
+  ]
+}

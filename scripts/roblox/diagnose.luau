@@ -55,7 +55,11 @@ local function count_spawns(): number
 end
 
 local workspace = game:GetService("Workspace")
+local players = game:GetService("Players")
+local staticMap = workspace:FindFirstChild("StaticMap")
 add("place_version", game.PlaceVersion)
+check("static edit-view map", staticMap ~= nil and #staticMap:GetChildren() >= 6)
+check("Players.CharacterAutoLoads", players.CharacterAutoLoads)
 add("job_id", if game.JobId ~= "" then game.JobId else "none (execution task)")
 add("workspace_children", #workspace:GetChildren())
 add("workspace_descendants", count(workspace))
@@ -119,6 +123,7 @@ end
 local server = game:GetService("ServerScriptService"):FindFirstChild("Server")
 local main = server and server:FindFirstChild("Main")
 local boot = server and server:FindFirstChild("Boot")
+local pickaxeModule = server and server:FindFirstChild("Pickaxe")
 local mainOk = main ~= nil and main:IsA("Script") and main.Enabled
 local bootOk = boot ~= nil and boot:IsA("ModuleScript")
 add("server_folder", if server then "present" else "MISSING")
@@ -132,6 +137,26 @@ local clientFolder = client and client:FindFirstChild("Client")
 local clientMain = clientFolder and clientFolder:FindFirstChild("Main")
 add("client_script", if clientMain then "present" else "MISSING")
 check("client HUD script", clientMain ~= nil)
+
+local pickaxeFactoryOk = attempt("pickaxe_factory", function()
+	assert(pickaxeModule and pickaxeModule:IsA("ModuleScript"), "Pickaxe module missing")
+	local Pickaxe = require(pickaxeModule)
+	local tool = Pickaxe.new()
+	local handle = tool:FindFirstChild("Handle")
+	local head = tool:FindFirstChild("Head")
+	local weld = tool:FindFirstChildOfClass("WeldConstraint")
+	local result = string.format(
+		"Tool=%s handle=%s head=%s weld=%s grip=%s",
+		tostring(tool:IsA("Tool")),
+		tostring(handle ~= nil and handle:IsA("BasePart")),
+		tostring(head ~= nil and head:IsA("BasePart")),
+		tostring(weld ~= nil),
+		tostring(tool.Grip ~= nil)
+	)
+	tool:Destroy()
+	return result
+end)
+check("pickaxe Tool factory", pickaxeFactoryOk)
 
 attempt("http_service", function()
 	return "HttpEnabled=" .. tostring(game:GetService("HttpService").HttpEnabled)
@@ -153,16 +178,26 @@ if bootOk and boot then
 	local world = workspace:FindFirstChild("HiddenGemsWorld")
 	local worldDescendants = if world then count(world) else 0
 	local veins = world and world:FindFirstChild("CrystalVein")
+	local veinCount = 0
+	if world then
+		for _, item in world:GetDescendants() do
+			if item:IsA("Model") and item.Name == "CrystalVein" then
+				veinCount += 1
+			end
+		end
+	end
 	local shop = world and world:FindFirstChild("PickaxePad")
 	local spawnsAfter = count_spawns()
 
 	add("world_after_boot", if world then "present" else "MISSING")
 	add("world_descendants_after_boot", worldDescendants)
+	add("vein_count_after_boot", veinCount)
 	add("spawns_after_boot", spawnsAfter)
 	add("vein_sample", if veins then "present" else "MISSING")
 	add("shop", if shop then "present" else "MISSING")
 	check("HiddenGemsWorld after boot", world ~= nil)
 	check("world has geometry after boot", worldDescendants >= 10)
+	check("six veins after boot", veinCount == 6)
 	check("vein after boot", veins ~= nil)
 	check("pickaxe pad after boot", shop ~= nil)
 	check("at least one SpawnLocation after boot", spawnsAfter >= 1)

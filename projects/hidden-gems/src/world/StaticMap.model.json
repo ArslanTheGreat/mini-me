@@ -1,0 +1,2046 @@
+{
+  "className": "Folder",
+  "children": [
+    {
+      "className": "Part",
+      "name": "Path1",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": true,
+        "Size": [
+          4,
+          0.2,
+          4
+        ],
+        "CFrame": [
+          0,
+          0.1,
+          14,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Color": [
+          0.42,
+          0.38,
+          0.32
+        ],
+        "Material": "Slate"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "Path2",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": true,
+        "Size": [
+          4,
+          0.2,
+          4
+        ],
+        "CFrame": [
+          0,
+          0.1,
+          10,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Color": [
+          0.42,
+          0.38,
+          0.32
+        ],
+        "Material": "Slate"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "Path3",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": true,
+        "Size": [
+          4,
+          0.2,
+          4
+        ],
+        "CFrame": [
+          0,
+          0.1,
+          6,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Color": [
+          0.42,
+          0.38,
+          0.32
+        ],
+        "Material": "Slate"
+      }
+    },
+    {
+      "className": "Model",
+      "name": "CrystalVein1",
+      "children": [
+        {
+          "className": "Part",
+          "name": "Base",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": true,
+            "Size": [
+              5.2,
+              1.1,
+              5.2
+            ],
+            "CFrame": [
+              -27,
+              0.4,
+              -8,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.27,
+              0.29,
+              0.34
+            ],
+            "Material": "Slate"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "Core",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              2.6,
+              4.6,
+              2.6
+            ],
+            "CFrame": [
+              -27,
+              2.3,
+              -8,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.48,
+              0.86,
+              0.75
+            ],
+            "Material": "Glass"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "ShardLeft",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              1.1,
+              2.4,
+              1.1
+            ],
+            "CFrame": [
+              -29.1,
+              1.6,
+              -7.6,
+              1.0,
+              0,
+              0.0,
+              0,
+              1,
+              0,
+              -0.0,
+              0,
+              1.0
+            ],
+            "Color": [
+              0.7,
+              0.78,
+              0.82
+            ],
+            "Material": "Glass"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "ShardRight",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              1.0,
+              2.0,
+              1.0
+            ],
+            "CFrame": [
+              -25.0,
+              1.3,
+              -8.5,
+              1.0,
+              0,
+              0.0,
+              0,
+              1,
+              0,
+              -0.0,
+              0,
+              1.0
+            ],
+            "Color": [
+              0.7,
+              0.78,
+              0.82
+            ],
+            "Material": "Glass"
+          }
+        }
+      ]
+    },
+    {
+      "className": "Model",
+      "name": "CrystalVein2",
+      "children": [
+        {
+          "className": "Part",
+          "name": "Base",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": true,
+            "Size": [
+              5.2,
+              1.1,
+              5.2
+            ],
+            "CFrame": [
+              -16,
+              0.4,
+              -26,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.27,
+              0.29,
+              0.34
+            ],
+            "Material": "Slate"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "Core",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              2.6,
+              4.6,
+              2.6
+            ],
+            "CFrame": [
+              -16,
+              2.3,
+              -26,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.48,
+              0.86,
+              0.75
+            ],
+            "Material": "Glass"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "ShardLeft",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              1.1,
+              2.4,
+              1.1
+            ],
+            "CFrame": [
+              -18.1,
+              1.6,
+              -25.6,
+              1.0,
+              0,
+              0.0,
+              0,
+              1,
+              0,
+              -0.0,
+              0,
+              1.0
+            ],
+            "Color": [
+              0.7,
+              0.78,
+              0.82
+            ],
+            "Material": "Glass"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "ShardRight",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              1.0,
+              2.0,
+              1.0
+            ],
+            "CFrame": [
+              -14.0,
+              1.3,
+              -26.5,
+              1.0,
+              0,
+              0.0,
+              0,
+              1,
+              0,
+              -0.0,
+              0,
+              1.0
+            ],
+            "Color": [
+              0.7,
+              0.78,
+              0.82
+            ],
+            "Material": "Glass"
+          }
+        }
+      ]
+    },
+    {
+      "className": "Model",
+      "name": "CrystalVein3",
+      "children": [
+        {
+          "className": "Part",
+          "name": "Base",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": true,
+            "Size": [
+              5.2,
+              1.1,
+              5.2
+            ],
+            "CFrame": [
+              0,
+              0.4,
+              -32,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.27,
+              0.29,
+              0.34
+            ],
+            "Material": "Slate"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "Core",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              2.6,
+              4.6,
+              2.6
+            ],
+            "CFrame": [
+              0,
+              2.3,
+              -32,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.48,
+              0.86,
+              0.75
+            ],
+            "Material": "Glass"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "ShardLeft",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              1.1,
+              2.4,
+              1.1
+            ],
+            "CFrame": [
+              -2.1,
+              1.6,
+              -31.6,
+              1.0,
+              0,
+              0.0,
+              0,
+              1,
+              0,
+              -0.0,
+              0,
+              1.0
+            ],
+            "Color": [
+              0.7,
+              0.78,
+              0.82
+            ],
+            "Material": "Glass"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "ShardRight",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              1.0,
+              2.0,
+              1.0
+            ],
+            "CFrame": [
+              2.0,
+              1.3,
+              -32.5,
+              1.0,
+              0,
+              0.0,
+              0,
+              1,
+              0,
+              -0.0,
+              0,
+              1.0
+            ],
+            "Color": [
+              0.7,
+              0.78,
+              0.82
+            ],
+            "Material": "Glass"
+          }
+        }
+      ]
+    },
+    {
+      "className": "Model",
+      "name": "CrystalVein4",
+      "children": [
+        {
+          "className": "Part",
+          "name": "Base",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": true,
+            "Size": [
+              5.2,
+              1.1,
+              5.2
+            ],
+            "CFrame": [
+              17,
+              0.4,
+              -25,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.27,
+              0.29,
+              0.34
+            ],
+            "Material": "Slate"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "Core",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              2.6,
+              4.6,
+              2.6
+            ],
+            "CFrame": [
+              17,
+              2.3,
+              -25,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.48,
+              0.86,
+              0.75
+            ],
+            "Material": "Glass"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "ShardLeft",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              1.1,
+              2.4,
+              1.1
+            ],
+            "CFrame": [
+              14.9,
+              1.6,
+              -24.6,
+              1.0,
+              0,
+              0.0,
+              0,
+              1,
+              0,
+              -0.0,
+              0,
+              1.0
+            ],
+            "Color": [
+              0.7,
+              0.78,
+              0.82
+            ],
+            "Material": "Glass"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "ShardRight",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              1.0,
+              2.0,
+              1.0
+            ],
+            "CFrame": [
+              19.0,
+              1.3,
+              -25.5,
+              1.0,
+              0,
+              0.0,
+              0,
+              1,
+              0,
+              -0.0,
+              0,
+              1.0
+            ],
+            "Color": [
+              0.7,
+              0.78,
+              0.82
+            ],
+            "Material": "Glass"
+          }
+        }
+      ]
+    },
+    {
+      "className": "Model",
+      "name": "CrystalVein5",
+      "children": [
+        {
+          "className": "Part",
+          "name": "Base",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": true,
+            "Size": [
+              5.2,
+              1.1,
+              5.2
+            ],
+            "CFrame": [
+              28,
+              0.4,
+              -7,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.27,
+              0.29,
+              0.34
+            ],
+            "Material": "Slate"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "Core",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              2.6,
+              4.6,
+              2.6
+            ],
+            "CFrame": [
+              28,
+              2.3,
+              -7,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.48,
+              0.86,
+              0.75
+            ],
+            "Material": "Glass"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "ShardLeft",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              1.1,
+              2.4,
+              1.1
+            ],
+            "CFrame": [
+              25.9,
+              1.6,
+              -6.6,
+              1.0,
+              0,
+              0.0,
+              0,
+              1,
+              0,
+              -0.0,
+              0,
+              1.0
+            ],
+            "Color": [
+              0.7,
+              0.78,
+              0.82
+            ],
+            "Material": "Glass"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "ShardRight",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              1.0,
+              2.0,
+              1.0
+            ],
+            "CFrame": [
+              30.0,
+              1.3,
+              -7.5,
+              1.0,
+              0,
+              0.0,
+              0,
+              1,
+              0,
+              -0.0,
+              0,
+              1.0
+            ],
+            "Color": [
+              0.7,
+              0.78,
+              0.82
+            ],
+            "Material": "Glass"
+          }
+        }
+      ]
+    },
+    {
+      "className": "Model",
+      "name": "CrystalVein6",
+      "children": [
+        {
+          "className": "Part",
+          "name": "Base",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": true,
+            "Size": [
+              5.2,
+              1.1,
+              5.2
+            ],
+            "CFrame": [
+              4,
+              0.4,
+              4,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.27,
+              0.29,
+              0.34
+            ],
+            "Material": "Slate"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "Core",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              2.6,
+              4.6,
+              2.6
+            ],
+            "CFrame": [
+              4,
+              2.3,
+              4,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.48,
+              0.86,
+              0.75
+            ],
+            "Material": "Glass"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "ShardLeft",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              1.1,
+              2.4,
+              1.1
+            ],
+            "CFrame": [
+              1.9,
+              1.6,
+              4.4,
+              1.0,
+              0,
+              0.0,
+              0,
+              1,
+              0,
+              -0.0,
+              0,
+              1.0
+            ],
+            "Color": [
+              0.7,
+              0.78,
+              0.82
+            ],
+            "Material": "Glass"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "ShardRight",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              1.0,
+              2.0,
+              1.0
+            ],
+            "CFrame": [
+              6.0,
+              1.3,
+              3.5,
+              1.0,
+              0,
+              0.0,
+              0,
+              1,
+              0,
+              -0.0,
+              0,
+              1.0
+            ],
+            "Color": [
+              0.7,
+              0.78,
+              0.82
+            ],
+            "Material": "Glass"
+          }
+        }
+      ]
+    },
+    {
+      "className": "Model",
+      "name": "PickaxePad",
+      "children": [
+        {
+          "className": "Part",
+          "name": "Pad",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": true,
+            "Size": [
+              9,
+              0.7,
+              9
+            ],
+            "CFrame": [
+              22,
+              0.35,
+              20,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.11,
+              0.16,
+              0.22
+            ],
+            "Material": "Metal"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "Ring",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              9.4,
+              0.15,
+              9.4
+            ],
+            "CFrame": [
+              22,
+              0.76,
+              20,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.27,
+              0.86,
+              1.0
+            ],
+            "Material": "Neon"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "Marker",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              0.8,
+              3.2,
+              0.8
+            ],
+            "CFrame": [
+              22,
+              2.55,
+              20,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              1.0,
+              0.84,
+              0.43
+            ],
+            "Material": "Neon"
+          }
+        }
+      ]
+    },
+    {
+      "className": "Part",
+      "name": "RimRock1",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": true,
+        "Size": [
+          7,
+          5,
+          6
+        ],
+        "CFrame": [
+          41.25986671312232,
+          1.5,
+          29.97704786691613,
+          0.8090169943749475,
+          0,
+          0.5877852522924731,
+          0,
+          1,
+          0,
+          -0.5877852522924731,
+          0,
+          0.8090169943749475
+        ],
+        "Color": [
+          0.2,
+          0.23,
+          0.27
+        ],
+        "Material": "Rock"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "RimRock2",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": true,
+        "Size": [
+          8,
+          6,
+          6
+        ],
+        "CFrame": [
+          17.304951684997057,
+          1.5,
+          53.2591649125286,
+          0.30901699437494745,
+          0,
+          0.9510565162951535,
+          0,
+          1,
+          0,
+          -0.9510565162951535,
+          0,
+          0.30901699437494745
+        ],
+        "Color": [
+          0.2,
+          0.23,
+          0.27
+        ],
+        "Material": "Rock"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "RimRock3",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": true,
+        "Size": [
+          6,
+          7,
+          6
+        ],
+        "CFrame": [
+          -14.214781741247577,
+          1.5,
+          43.74859974957707,
+          -0.30901699437494734,
+          0,
+          0.9510565162951536,
+          0,
+          1,
+          0,
+          -0.9510565162951536,
+          0,
+          -0.30901699437494734
+        ],
+        "Color": [
+          0.2,
+          0.23,
+          0.27
+        ],
+        "Material": "Rock"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "RimRock4",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": true,
+        "Size": [
+          7,
+          4,
+          6
+        ],
+        "CFrame": [
+          -41.259866713122314,
+          1.5,
+          29.977047866916134,
+          -0.8090169943749473,
+          0,
+          0.5877852522924732,
+          0,
+          1,
+          0,
+          -0.5877852522924732,
+          0,
+          -0.8090169943749473
+        ],
+        "Color": [
+          0.2,
+          0.23,
+          0.27
+        ],
+        "Material": "Rock"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "RimRock5",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": true,
+        "Size": [
+          8,
+          5,
+          6
+        ],
+        "CFrame": [
+          -56.0,
+          1.5,
+          6.858022075225178e-15,
+          -1.0,
+          0,
+          1.2246467991473532e-16,
+          0,
+          1,
+          0,
+          -1.2246467991473532e-16,
+          0,
+          -1.0
+        ],
+        "Color": [
+          0.2,
+          0.23,
+          0.27
+        ],
+        "Material": "Rock"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "RimRock6",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": true,
+        "Size": [
+          6,
+          6,
+          6
+        ],
+        "CFrame": [
+          -37.214781741247585,
+          1.5,
+          -27.03812160545376,
+          -0.8090169943749476,
+          0,
+          -0.587785252292473,
+          0,
+          1,
+          0,
+          0.587785252292473,
+          0,
+          -0.8090169943749476
+        ],
+        "Color": [
+          0.2,
+          0.23,
+          0.27
+        ],
+        "Material": "Rock"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "RimRock7",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": true,
+        "Size": [
+          7,
+          7,
+          6
+        ],
+        "CFrame": [
+          -15.759866713122326,
+          1.5,
+          -48.50388233105283,
+          -0.30901699437494756,
+          0,
+          -0.9510565162951535,
+          0,
+          1,
+          0,
+          0.9510565162951535,
+          0,
+          -0.30901699437494756
+        ],
+        "Color": [
+          0.2,
+          0.23,
+          0.27
+        ],
+        "Material": "Rock"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "RimRock8",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": true,
+        "Size": [
+          8,
+          4,
+          6
+        ],
+        "CFrame": [
+          17.304951684997043,
+          1.5,
+          -53.259164912528604,
+          0.30901699437494723,
+          0,
+          -0.9510565162951536,
+          0,
+          1,
+          0,
+          0.9510565162951536,
+          0,
+          0.30901699437494723
+        ],
+        "Color": [
+          0.2,
+          0.23,
+          0.27
+        ],
+        "Material": "Rock"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "RimRock9",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": true,
+        "Size": [
+          6,
+          5,
+          6
+        ],
+        "CFrame": [
+          37.21478174124758,
+          1.5,
+          -27.038121605453775,
+          0.8090169943749473,
+          0,
+          -0.5877852522924734,
+          0,
+          1,
+          0,
+          0.5877852522924734,
+          0,
+          0.8090169943749473
+        ],
+        "Color": [
+          0.2,
+          0.23,
+          0.27
+        ],
+        "Material": "Rock"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "RimRock10",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": true,
+        "Size": [
+          7,
+          6,
+          6
+        ],
+        "CFrame": [
+          51.0,
+          1.5,
+          -1.2491397351303002e-14,
+          1.0,
+          0,
+          -2.4492935982947064e-16,
+          0,
+          1,
+          0,
+          2.4492935982947064e-16,
+          0,
+          1.0
+        ],
+        "Color": [
+          0.2,
+          0.23,
+          0.27
+        ],
+        "Material": "Rock"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "SpawnPylonLeft",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Size": [
+          1,
+          4,
+          1
+        ],
+        "CFrame": [
+          -7,
+          2,
+          18,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Color": [
+          0.27,
+          0.86,
+          1.0
+        ],
+        "Material": "Neon"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "SpawnPylonRight",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Size": [
+          1,
+          4,
+          1
+        ],
+        "CFrame": [
+          7,
+          2,
+          18,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Color": [
+          0.27,
+          0.86,
+          1.0
+        ],
+        "Material": "Neon"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "TitleAnchor",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Transparency": 1,
+        "Size": [
+          1,
+          1,
+          1
+        ],
+        "CFrame": [
+          0,
+          10,
+          10,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "children": [
+        {
+          "className": "BillboardGui",
+          "name": "Title",
+          "properties": {
+            "Size": {
+              "UDim2": [
+                [
+                  34,
+                  0
+                ],
+                [
+                  10,
+                  0
+                ]
+              ]
+            },
+            "AlwaysOnTop": true,
+            "MaxDistance": 140
+          },
+          "children": [
+            {
+              "className": "TextLabel",
+              "name": "Heading",
+              "properties": {
+                "Size": {
+                  "UDim2": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      0.62,
+                      0
+                    ]
+                  ]
+                },
+                "BackgroundTransparency": 1,
+                "Font": "GothamBold",
+                "Text": "HIDDEN GEMS",
+                "TextColor3": [
+                  1.0,
+                  0.84,
+                  0.43
+                ],
+                "TextScaled": true
+              }
+            },
+            {
+              "className": "TextLabel",
+              "name": "Subtitle",
+              "properties": {
+                "Position": {
+                  "UDim2": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0.62,
+                      0
+                    ]
+                  ]
+                },
+                "Size": {
+                  "UDim2": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      0.3,
+                      0
+                    ]
+                  ]
+                },
+                "BackgroundTransparency": 1,
+                "Font": "Gotham",
+                "Text": "mine the veins \u00b7 press Play to spawn",
+                "TextColor3": [
+                  0.82,
+                  0.92,
+                  0.96
+                ],
+                "TextScaled": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "className": "Part",
+      "name": "MinePillarLeft",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": true,
+        "Size": [
+          6,
+          12,
+          6
+        ],
+        "CFrame": [
+          -7,
+          6,
+          -42,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Color": [
+          0.16,
+          0.14,
+          0.13
+        ],
+        "Material": "Rock"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "MinePillarRight",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": true,
+        "Size": [
+          6,
+          12,
+          6
+        ],
+        "CFrame": [
+          7,
+          6,
+          -42,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Color": [
+          0.16,
+          0.14,
+          0.13
+        ],
+        "Material": "Rock"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "MineLintel",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": true,
+        "Size": [
+          20,
+          3,
+          6
+        ],
+        "CFrame": [
+          0,
+          12.5,
+          -42,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Color": [
+          0.2,
+          0.17,
+          0.15
+        ],
+        "Material": "Rock"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "MineOpening",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Size": [
+          12,
+          10,
+          1
+        ],
+        "CFrame": [
+          0,
+          5,
+          -39.2,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Color": [
+          0.03,
+          0.04,
+          0.06
+        ],
+        "Material": "Rock"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "RailLeft",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Size": [
+          0.4,
+          0.2,
+          54
+        ],
+        "CFrame": [
+          -2,
+          0.2,
+          -9,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Color": [
+          0.35,
+          0.38,
+          0.42
+        ],
+        "Material": "Metal"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "RailRight",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Size": [
+          0.4,
+          0.2,
+          54
+        ],
+        "CFrame": [
+          2,
+          0.2,
+          -9,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Color": [
+          0.35,
+          0.38,
+          0.42
+        ],
+        "Material": "Metal"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "RailTie1",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Size": [
+          4.8,
+          0.2,
+          0.8
+        ],
+        "CFrame": [
+          0,
+          0.16,
+          16,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Color": [
+          0.3,
+          0.21,
+          0.12
+        ],
+        "Material": "Wood"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "RailTie2",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Size": [
+          4.8,
+          0.2,
+          0.8
+        ],
+        "CFrame": [
+          0,
+          0.16,
+          10,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Color": [
+          0.3,
+          0.21,
+          0.12
+        ],
+        "Material": "Wood"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "RailTie3",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Size": [
+          4.8,
+          0.2,
+          0.8
+        ],
+        "CFrame": [
+          0,
+          0.16,
+          4,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Color": [
+          0.3,
+          0.21,
+          0.12
+        ],
+        "Material": "Wood"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "RailTie4",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Size": [
+          4.8,
+          0.2,
+          0.8
+        ],
+        "CFrame": [
+          0,
+          0.16,
+          -2,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Color": [
+          0.3,
+          0.21,
+          0.12
+        ],
+        "Material": "Wood"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "RailTie5",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Size": [
+          4.8,
+          0.2,
+          0.8
+        ],
+        "CFrame": [
+          0,
+          0.16,
+          -8,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Color": [
+          0.3,
+          0.21,
+          0.12
+        ],
+        "Material": "Wood"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "RailTie6",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Size": [
+          4.8,
+          0.2,
+          0.8
+        ],
+        "CFrame": [
+          0,
+          0.16,
+          -14,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Color": [
+          0.3,
+          0.21,
+          0.12
+        ],
+        "Material": "Wood"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "RailTie7",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Size": [
+          4.8,
+          0.2,
+          0.8
+        ],
+        "CFrame": [
+          0,
+          0.16,
+          -20,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Color": [
+          0.3,
+          0.21,
+          0.12
+        ],
+        "Material": "Wood"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "RailTie8",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Size": [
+          4.8,
+          0.2,
+          0.8
+        ],
+        "CFrame": [
+          0,
+          0.16,
+          -26,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Color": [
+          0.3,
+          0.21,
+          0.12
+        ],
+        "Material": "Wood"
+      }
+    },
+    {
+      "className": "Part",
+      "name": "RailTie9",
+      "properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Size": [
+          4.8,
+          0.2,
+          0.8
+        ],
+        "CFrame": [
+          0,
+          0.16,
+          -32,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "Color": [
+          0.3,
+          0.21,
+          0.12
+        ],
+        "Material": "Wood"
+      }
+    }
+  ]
+}

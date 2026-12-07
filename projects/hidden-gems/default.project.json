@@ -11,20 +11,57 @@
         "$className": "Part",
         "$properties": {
           "Anchored": true,
-          "Size": [260, 2, 260],
-          "CFrame": [0, -1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1]
+          "Size": [
+            260,
+            2,
+            260
+          ],
+          "CFrame": [
+            0,
+            -1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
         }
       },
       "FallbackSpawn": {
         "$className": "SpawnLocation",
         "$properties": {
           "Anchored": true,
-          "Size": [18, 1, 18],
-          "CFrame": [0, 0.5, 18, 1, 0, 0, 0, 1, 0, 0, 0, 1],
+          "Size": [
+            18,
+            1,
+            18
+          ],
+          "CFrame": [
+            0,
+            0.5,
+            18,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
           "Neutral": true,
           "Duration": 0,
           "Enabled": true
         }
+      },
+      "StaticMap": {
+        "$path": "src/world/StaticMap.model.json"
       }
     },
     "ReplicatedStorage": {
@@ -43,6 +80,12 @@
         "Client": {
           "$path": "src/client"
         }
+      }
+    },
+    "Players": {
+      "$className": "Players",
+      "$properties": {
+        "CharacterAutoLoads": true
       }
     }
   }

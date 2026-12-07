@@ -31,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from lib import env, research  # noqa: E402
+from lib import env, feature_research, research  # noqa: E402
 
 EXIT_OK = 0
 EXIT_CONFIG = 2
@@ -176,6 +176,35 @@ def cmd_shorts(args: argparse.Namespace) -> int:
     return emit("\n".join(sections), args.out, f"{len(videos)} shorts across {len(queries)} quer{plural}")
 
 
+def cmd_features(args: argparse.Namespace) -> int:
+    key = None if args.no_youtube else os.environ.get("YOUTUBE_API_KEY")
+    try:
+        markdown, stats = feature_research.build_report(
+            args.config,
+            client=client_for(args),
+            limit=args.limit,
+            youtube_key=key,
+            github_token=os.environ.get("GITHUB_TOKEN"),
+        )
+    except research.ResearchError as exc:
+        print(f"feature research failed: {exc}", file=sys.stderr)
+        return EXIT_CONFIG
+
+    out = args.out or str(
+        research.RESEARCH_DIR / "features" / f"{Path(args.config).stem}.md"
+    )
+    summary = (
+        f"{stats['features']} features: {stats['games']} games, {stats['repos']} repos, "
+        f"{stats['videos']} videos ({stats['skipped']} skipped, {stats['failed']} failed)"
+    )
+    target = Path(out).expanduser()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(markdown, encoding="utf-8")
+    print(summary)
+    print(f"written: {target}")
+    return EXIT_OK if stats["evidence_rows"] else EXIT_NO_EVIDENCE
+
+
 def cmd_brief(args: argparse.Namespace) -> int:
     client = client_for(args)
     initiative = Path(args.initiative).expanduser()
@@ -238,6 +267,15 @@ def build_parser() -> argparse.ArgumentParser:
     github.add_argument("--limit", type=int, default=10)
     add_cache_flags(github)
     github.set_defaults(func=cmd_github)
+
+    features = sub.add_parser(
+        "features", help="per-functionality evidence from Roblox, GitHub and YouTube"
+    )
+    features.add_argument("--config", required=True, help="feature research JSON")
+    features.add_argument("--limit", type=int, default=5)
+    features.add_argument("--no-youtube", action="store_true", help="record YouTube as skipped")
+    add_cache_flags(features)
+    features.set_defaults(func=cmd_features)
 
     brief = sub.add_parser("brief", help="full evidence brief for an initiative")
     brief.add_argument("--initiative", required=True)

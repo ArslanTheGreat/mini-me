@@ -5,6 +5,9 @@
 -- Main.server only starts it in a live server.
 
 local Players = game:GetService("Players")
+-- Explicit even if a Studio save changed the service property: a missing character is
+-- indistinguishable from an empty game to a player.
+Players.CharacterAutoLoads = true
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local DataStoreService = game:GetService("DataStoreService")
 local Lighting = game:GetService("Lighting")
@@ -12,6 +15,7 @@ local Lighting = game:GetService("Lighting")
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local Mining = require(Shared:WaitForChild("Mining"))
 local Persistence = require(Shared:WaitForChild("Persistence"))
+local PickaxeFactory = require(script.Parent:WaitForChild("Pickaxe"))
 
 local STORE_NAME = "HiddenGems_v1"
 local SAVE_INTERVAL = 90
@@ -63,6 +67,7 @@ type Deposit = {
 local states: { [Player]: State } = {}
 local loading: { [Player]: boolean } = {}
 local shopPrompt: ProximityPrompt? = nil
+local deposits: { Deposit } = {}
 
 -- ------------------------------------------------------------------- state
 local function key_for(player: Player): string
@@ -236,6 +241,28 @@ local function mine_deposit(player: Player, deposit: Deposit)
 	deposit.hits -= 1
 	if deposit.hits <= 0 then
 		deplete(deposit)
+	end
+end
+
+local function try_mine(player: Player)
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not root or not root:IsA("BasePart") then
+		return
+	end
+	local nearest: Deposit? = nil
+	local best = 14
+	for _, deposit in deposits do
+		if deposit.active then
+			local distance = (root.Position - deposit.core.Position).Magnitude
+			if distance <= best then
+				nearest = deposit
+				best = distance
+			end
+		end
+	end
+	if nearest then
+		mine_deposit(player, nearest)
 	end
 end
 
@@ -455,6 +482,80 @@ local function build_world()
 		spawn.Parent = workspace
 	end
 
+	-- Path tiles and spawn pylons match the edit-view StaticMap. They are visual only.
+	for _, z in ipairs({ 14, 10, 6 }) do
+		local path = make_part(
+			Vector3.new(4, 0.2, 4),
+			Vector3.new(0, 0.1, z),
+			Color3.fromRGB(107, 97, 82),
+			Enum.Material.Slate,
+			world
+		)
+		path.Name = "Path"
+	end
+	for _, x in ipairs({ -7, 7 }) do
+		local pylon = make_part(
+			Vector3.new(1, 4, 1),
+			Vector3.new(x, 2, 18),
+			Color3.fromRGB(70, 220, 255),
+			Enum.Material.Neon,
+			world
+		)
+		pylon.Name = "SpawnPylon"
+		pylon.CanCollide = false
+	end
+
+	-- Mine mouth and rails: the same shapes are in the edit-view StaticMap.
+	for _, x in ipairs({ -7, 7 }) do
+		local pillar = make_part(
+			Vector3.new(6, 12, 6),
+			Vector3.new(x, 6, -42),
+			Color3.fromRGB(41, 36, 33),
+			Enum.Material.Rock,
+			world
+		)
+		pillar.Name = "MinePillar"
+	end
+	local lintel = make_part(
+		Vector3.new(20, 3, 6),
+		Vector3.new(0, 12.5, -42),
+		Color3.fromRGB(51, 43, 38),
+		Enum.Material.Rock,
+		world
+	)
+	lintel.Name = "MineLintel"
+	local opening = make_part(
+		Vector3.new(12, 10, 1),
+		Vector3.new(0, 5, -39.2),
+		Color3.fromRGB(8, 10, 15),
+		Enum.Material.Rock,
+		world
+	)
+	opening.Name = "MineOpening"
+	opening.CanCollide = false
+	for _, x in ipairs({ -2, 2 }) do
+		local rail = make_part(
+			Vector3.new(0.4, 0.2, 54),
+			Vector3.new(x, 0.2, -9),
+			Color3.fromRGB(89, 97, 107),
+			Enum.Material.Metal,
+			world
+		)
+		rail.Name = "MineRail"
+		rail.CanCollide = false
+	end
+	for index = 1, 9 do
+		local tie = make_part(
+			Vector3.new(4.8, 0.2, 0.8),
+			Vector3.new(0, 0.16, 16 - (index - 1) * 6),
+			Color3.fromRGB(77, 54, 31),
+			Enum.Material.Wood,
+			world
+		)
+		tie.Name = "RailTie"
+		tie.CanCollide = false
+	end
+
 	local ringPositions = {
 		Vector3.new(-27, 0, -8),
 		Vector3.new(-16, 0, -26),
@@ -464,7 +565,7 @@ local function build_world()
 		Vector3.new(4, 0, 4),
 	}
 	for _, position in ringPositions do
-		make_deposit(position, world)
+		table.insert(deposits, make_deposit(position, world))
 	end
 
 	build_shop(world, Vector3.new(22, 0, 20))
@@ -538,6 +639,22 @@ local function build_world()
 end
 
 -- --------------------------------------------------------------------- join
+local function give_pickaxe(player: Player)
+	local backpack = player:FindFirstChildOfClass("Backpack")
+	if not backpack then
+		return
+	end
+	if backpack:FindFirstChild("Pickaxe") then
+		return
+	end
+
+	local tool = PickaxeFactory.new()
+	tool.Parent = backpack
+	tool.Activated:Connect(function()
+		try_mine(player)
+	end)
+end
+
 local function setup_player(player: Player)
 	if states[player] or loading[player] then
 		return
@@ -574,6 +691,17 @@ local function setup_player(player: Player)
 			humanoid.WalkSpeed = 20
 			humanoid.JumpPower = 55
 		end
+		task.defer(function()
+			local backpack = player:WaitForChild("Backpack", 5)
+			if not backpack then
+				return
+			end
+			give_pickaxe(player)
+			local tool = backpack:FindFirstChild("Pickaxe")
+			if tool and humanoid and humanoid:IsA("Humanoid") then
+				humanoid:EquipTool(tool)
+			end
+		end)
 	end
 	player.CharacterAdded:Connect(apply_character)
 	if player.Character then
@@ -590,8 +718,16 @@ end
 
 local worldOk, worldErr = pcall(build_world)
 if not worldOk then
-	-- The static floor and spawn stay in Workspace, so players still land somewhere.
+	-- The static floor, spawn and edit-view map stay in Workspace, so players still land
+	-- somewhere and the place does not become a void.
 	warn("[server] world build failed: " .. tostring(worldErr))
+else
+	-- The interactive world is complete. Remove the edit-view preview so the two maps do not
+	-- overlap in a live server. If the build failed, the preview deliberately stays.
+	local staticMap = workspace:FindFirstChild("StaticMap")
+	if staticMap then
+		staticMap:Destroy()
+	end
 end
 
 -- Open the store only after the world exists. If DataStore is unavailable, the map and

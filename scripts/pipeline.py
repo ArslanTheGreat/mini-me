@@ -49,6 +49,7 @@ EXIT_STOPPED = 3
 
 INITIATIVE_DIR = ROOT / "initiatives"
 RESEARCH_DIR = ROOT / "research"
+FEATURE_RESEARCH_DIR = RESEARCH_DIR / "features"
 DIGEST_DIR = ROOT / "digests"
 WORK_DIR = ROOT / "state" / "pipeline"
 PROJECTS_DIR = ROOT / "projects"
@@ -430,23 +431,79 @@ class Pipeline:
                 )
                 return initiative
             self.note("research", f"evidence brief at {out.relative_to(ROOT)}", path=str(out))
-        return self.planning_initiative(initiative, out)
+        feature_evidence = self.feature_research(initiative, slug)
+        return self.planning_initiative(initiative, out, feature_evidence)
 
-    def planning_initiative(self, initiative: Path, evidence: Path) -> Path:
+    def feature_research(self, initiative: Path, slug: str) -> Path | None:
+        """Refresh the per-feature sources when this initiative has a feature config.
+
+        The market brief answers "is this concept interesting?". This stage answers the
+        build question: for each feature, what do comparable Roblox games, open repositories
+        and videos show? It runs every time the pipeline reaches research, not only on the
+        first build, because a feature that changed needs fresh references.
+        """
+        config = FEATURE_RESEARCH_DIR / f"{slug}.json"
+        if not config.exists():
+            return None
+        out = FEATURE_RESEARCH_DIR / f"{slug}.md"
+        # A stale report from a previous run must not stand in for this run's evidence.
+        out.unlink(missing_ok=True)
+        result = _suite(
+            "scripts/research.py", "features", "--config", str(config),
+            "--out", str(out), "--limit", str(min(5, self.trends_limit)),
+        )
+        if not out.exists():
+            self.note(
+                "feature_research_failed",
+                f"feature research unavailable: {(result.stderr or result.stdout).strip()[:300]}",
+            )
+            return None
+        if result.returncode != 0:
+            # Exit 3 means the report was written but every source was empty. Keep the
+            # report for its explicit gaps, but do not call the stage a success.
+            shown = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out
+            self.note(
+                "feature_research_incomplete",
+                f"per-feature gaps at {shown}: "
+                f"{(result.stderr or result.stdout).strip()[:300]}",
+                path=str(out),
+            )
+            return out
+        self.note(
+            "feature_research",
+            f"per-feature evidence at {out.relative_to(ROOT)}",
+            path=str(out),
+        )
+        return out
+
+    def planning_initiative(
+        self, initiative: Path, evidence: Path, feature_evidence: Path | None = None
+    ) -> Path:
         """The initiative the orchestrator reads: original brief plus collected evidence."""
         slug = self.slug or slugify(initiative.stem)
         text = initiative.read_text(encoding="utf-8")
-        brief = evidence.read_text(encoding="utf-8")
-        clipped = brief[:EVIDENCE_LIMIT]
-        note = "\n\n> Truncated here; the full brief is at `{}`.\n".format(
-            evidence.relative_to(ROOT) if evidence.is_relative_to(ROOT) else evidence
-        ) if len(brief) > EVIDENCE_LIMIT else "\n"
+        sections: list[str] = []
+        for label, path in (
+            ("Market evidence", evidence),
+            ("Per-feature evidence", feature_evidence),
+        ):
+            if path is None:
+                continue
+            content = path.read_text(encoding="utf-8")
+            clipped = content[:EVIDENCE_LIMIT]
+            note = (
+                f"\n\n> Truncated here; the full document is at "
+                f"`{path.relative_to(ROOT) if path.is_relative_to(ROOT) else path}`.\n"
+                if len(content) > EVIDENCE_LIMIT
+                else "\n"
+            )
+            sections += [f"### {label}\n", clipped + note]
         body = (
             text.rstrip()
             + "\n\n## Research evidence (collected automatically)\n\n"
             + "Use these findings when planning. Cite the URL for any claim you repeat; do not\n"
             + "invent numbers that are not in this evidence.\n\n"
-            + clipped + note
+            + "\n".join(sections)
         )
         path = self.work_dir / slug / f"{slug}.md"
         path.parent.mkdir(parents=True, exist_ok=True)

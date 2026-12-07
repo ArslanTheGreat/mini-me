@@ -61,6 +61,11 @@ class HiddenGemsPlaceTests(unittest.TestCase):
         self.assertEqual(spawn["$properties"]["Duration"], 0)
         self.assertTrue(spawn["$properties"]["Enabled"])
 
+        self.assertEqual(workspace["StaticMap"], {"$path": "src/world/StaticMap.model.json"})
+        players = manifest["tree"]["Players"]
+        self.assertEqual(players["$className"], "Players")
+        self.assertTrue(players["$properties"]["CharacterAutoLoads"])
+
     def test_the_live_entry_point_requires_the_inspectable_boot_module(self) -> None:
         main = (PROJECT / "src/server/Main.server.luau").read_text(encoding="utf-8")
         boot = (PROJECT / "src/server/Boot.luau").read_text(encoding="utf-8")
@@ -68,6 +73,14 @@ class HiddenGemsPlaceTests(unittest.TestCase):
         self.assertIn("return {}", boot)
         self.assertIn("FallbackFloor", boot)
         self.assertIn("FallbackSpawn", boot)
+        self.assertIn("StaticMap", boot)
+        self.assertIn("Players.CharacterAutoLoads = true", boot)
+        self.assertIn("PickaxeFactory.new()", boot)
+        self.assertIn("EquipTool", boot)
+        self.assertIn("tool.Activated", boot)
+        factory = (PROJECT / "src/server/Pickaxe.luau").read_text(encoding="utf-8")
+        self.assertIn('Instance.new("Tool")', factory)
+        self.assertIn("WeldConstraint", factory)
         # Safety geometry must not be reparented into the folder a rebuild destroys.
         self.assertNotIn("fallbackFloor.Parent", boot)
         self.assertNotIn("fallbackSpawn.Parent", boot)
@@ -104,7 +117,24 @@ class HiddenGemsPlaceTests(unittest.TestCase):
             self.assertEqual(floor_cframe.findtext("Y"), "-1")
             self.assertEqual(spawn_cframe.findtext("Y"), "0.5")
 
+            static_map = _by_name(root, "Folder", "StaticMap")
+            self.assertIsNotNone(static_map, "StaticMap missing from the built place")
+            vein_count = sum(
+                1
+                for item in root.findall(".//Item")
+                if item.get("class") == "Model" and (_name(item) or "").startswith("CrystalVein")
+            )
+            self.assertEqual(vein_count, 6, "the edit-view map must show all six veins")
+            self.assertIsNotNone(_by_name(root, "Model", "PickaxePad"))
+            self.assertIsNotNone(_by_name(root, "Part", "SpawnPylonLeft"))
+
+            players = _by_name(root, "Players", "Players")
+            self.assertIsNotNone(players, "Players service missing from the built place")
+            assert players is not None
+            self.assertEqual(_value(players, "CharacterAutoLoads"), "true")
+
             self.assertIsNotNone(_by_name(root, "ModuleScript", "Boot"))
+            self.assertIsNotNone(_by_name(root, "ModuleScript", "Pickaxe"))
             main = _by_name(root, "Script", "Main")
             self.assertIsNotNone(main)
             assert main is not None

@@ -56,6 +56,7 @@ CACHE_DIR = RESEARCH_DIR / "cache"
 USER_AGENT = "lead-agent-system-research/0.1 (local operator tool)"
 DEFAULT_TTL = 24 * 60 * 60
 ROBLOX_SORTS_URL = "https://apis.roblox.com/explore-api/v1/get-sorts?sessionId={session}"
+ROBLOX_SEARCH_URL = "https://apis.roblox.com/search-api/omni-search"
 ROBLOX_GAME_URL = "https://www.roblox.com/games/{place}"
 GITHUB_SEARCH_URL = "https://api.github.com/search/repositories"
 YOUTUBE_SEARCH_URL = "https://www.googleapis.com/youtube/v3/search"
@@ -276,6 +277,51 @@ def roblox_trends(
         needle = genre.lower()
         games = [game for game in games if needle in game.genre.lower()]
     return games[: max(0, int(limit))]
+
+
+def parse_roblox_search(payload: Any, *, limit: int = 30) -> list[Game]:
+    """Parse the public Discover search response into the same Game rows as trends.
+
+    The omni-search response groups results by content type. Only ``Game`` groups are read;
+    an entry without a root place id is dropped because it cannot be cited with a place URL.
+    """
+    groups = payload.get("searchResults") if isinstance(payload, dict) else None
+    games: list[Game] = []
+    seen: set[int] = set()
+    for group in groups or []:
+        if not isinstance(group, dict) or group.get("contentGroupType") != "Game":
+            continue
+        for entry in group.get("contents") or []:
+            if not isinstance(entry, dict):
+                continue
+            name = str(entry.get("name") or "").strip()
+            place = entry.get("rootPlaceId")
+            if not name or not isinstance(place, int) or place in seen:
+                continue
+            seen.add(place)
+            games.append(
+                Game(
+                    name=name,
+                    url=ROBLOX_GAME_URL.format(place=place),
+                    players=int(entry.get("playerCount") or 0),
+                    up=int(entry.get("totalUpVotes") or 0),
+                    down=int(entry.get("totalDownVotes") or 0),
+                    genre=str(entry.get("genreL1") or ""),
+                )
+            )
+    return games[: max(0, int(limit))]
+
+
+def roblox_search(client: Client, query: str, *, limit: int = 12) -> list[Game]:
+    """Public Roblox Discover search for a feature or genre, no API key required."""
+    query = query.strip()
+    if not query:
+        return []
+    params = urllib.parse.urlencode({"searchQuery": query, "sessionId": uuid.uuid4()})
+    payload = client.get_json(
+        f"{ROBLOX_SEARCH_URL}?{params}", key=f"roblox:search:{query}"
+    )
+    return parse_roblox_search(payload, limit=limit)
 
 
 # ----------------------------------------------------------------------------- youtube

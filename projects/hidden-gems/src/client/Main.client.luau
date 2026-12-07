@@ -129,7 +129,7 @@ hintCorner.Parent = hint
 
 local hintLabel = make_label(
 	hint,
-	"Hold E at a glowing vein · Upgrade at the pickaxe pad",
+	"Click with your pickaxe or hold E · Upgrade at the pad",
 	UDim2.fromOffset(0, 10),
 	UDim2.fromScale(1, 20),
 	WHITE,

@@ -24,11 +24,11 @@ document ─► initiative ─► evidence brief ─► plan queue ─► build 
 | Stage | Script | Output |
 |---|---|---|
 | Intake | `scripts/intake.py` | `.pdf`/`.docx`/`.txt`/`.md` → `initiatives/<slug>.md` with front matter |
-| Research | `scripts/research.py` | Cited brief: trending games, comparable GitHub repos and tooling, optional YouTube Shorts |
+| Research | `scripts/research.py` | Cited market brief plus per-feature evidence from Roblox search, GitHub and YouTube (`features`); config lives in `research/features/` |
 | Plan | `scripts/overnight.py` | Task queue per model tier, each task scoped to one playbook section |
 | Build | `scripts/roblox_build.py` | Rojo project materialised from `-- file: src/....luau` blocks, `rojo build` → `.rbxlx` |
 | Verify | `scripts/lib/roblox.py` | `luau-analyze --!strict`, `luau` specs, `selene` lint |
-| Playtest | `scripts/playtest/` | Studio MCP client (or Windows capture harness) → verdict + captures + `review.json` |
+| Playtest | `scripts/playtest/` | Studio MCP client (or Windows capture harness) → verdict + captures + `review.json`; see [visual capture](docs/visual-capture.md) |
 | Publish | `scripts/lib/actions.py` | Roblox Open Cloud publish, gated by Shield |
 | Inspect | `scripts/roblox_inspect.py` | Luau Execution task inside the published place: static world, boot error, veins and spawn (needs the Luau scopes) |
 | Report | `scripts/pipeline.py` | `digests/pipeline-<stamp>-<slug>.md`, posted into the run's thread in its department channel |
@@ -98,19 +98,29 @@ reports — it just has no model to write or fix code.
 
 Verified by running it here: the chained journal; Shield modes, caps and halts; per-call
 model pricing and the over-cap halt; the unattended queue with resume; document intake;
-the live research brief; the Rojo/Luau/Selene toolchain and a real `.rbxlx`; the full
-pipeline dry run; the dashboard's per-run spend view; the Discord bot against the live guild
-(threads, progress edits and alerts); and a real Roblox Open Cloud publish — Hidden Gems went
-live as place versions 7 and 10–12 on 2026-12-07 after a Studio save lock cleared (10–12 are the
-save-safety, discovery, persistence and HUD passes). The private test place is
-<https://www.roblox.com/games/10782124458>.
+the live research brief; the per-feature research collector; the Rojo/Luau/Selene toolchain and
+a real `.rbxlx`; the full pipeline dry run; the dashboard's per-run spend view; the Discord
+bot against the live guild (threads, progress edits and alerts); and real Roblox Open Cloud
+publishes — this repo published Hidden Gems place versions 7 and 10–22 on 2026-12-07. Versions
+10–12 were the save-safety, discovery, persistence and HUD passes; 13–21 add the safety floor,
+spawn, edit-view map, explicit character auto-load, an equipped pickaxe and the headless
+inspector. Version 18 was written between this repo's v17 and v19; it was not produced here.
+The private test place is <https://www.roblox.com/games/10782124458>.
 
-Not yet exercised: either playtest backend, the vision review, YouTube Shorts (needs
+The v22 published place was booted successfully by the Open Cloud Luau inspector: the static
+edit-view map, floor, spawn, six-vein world, vein, pickaxe pad, shared modules and the pickaxe
+Tool factory (Handle, Head, weld and grip) all asserted `ok`; the client HUD script was present,
+and there were no Luau errors. That is a server-side boot check, not a visual playtest; it does
+not prove a live character receives or swings the Tool.
+
+Not yet exercised: either playtest backend, the vision review, YouTube sources (needs
 `YOUTUBE_API_KEY`), and any live model run. Hidden Gems is compiled, not played: no Studio,
-capture or visual verdict was possible on this host.
+capture or visual verdict is possible on this Linux host. The capture bridge the agent needs is
+laid out in [`docs/visual-capture.md`](docs/visual-capture.md).
 
 ## Where things live
 
+- [`docs/visual-capture.md`](docs/visual-capture.md) — the two supported ways to give the agent real screenshots and clips from a Windows Studio machine.
 - [`CLAUDE.md`](CLAUDE.md) — the root spec: roles, loop, safety rules, commands.
 - [`AGENTS.md`](AGENTS.md) — sub-agent contracts and routing.
 - [`playbooks/`](playbooks) — one SOP per department, with a `Done Means` rubric.

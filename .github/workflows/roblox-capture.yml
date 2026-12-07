@@ -1,0 +1,74 @@
+name: roblox-capture
+
+# Runs on the operator's Windows PC, never on a GitHub-hosted runner. The runner makes only
+# outbound HTTPS connections, so no port or tunnel is exposed to the internet.
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: Recording length in minutes
+        required: true
+        default: "2"
+      place:
+        description: Built place path
+        required: true
+        default: "projects/hidden-gems/build/Hidden Gems.rbxlx"
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    name: Record the Studio window
+    # Install the runner with the custom label `roblox-studio` and start it interactively
+    # (run.cmd), not as a Windows service: gdigrab cannot capture Session 0.
+    runs-on: [self-hosted, Windows, X64, roblox-studio]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the place with Rojo
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $rojo = Get-Command rojo -ErrorAction SilentlyContinue
+          if (-not $rojo) {
+            $release = Invoke-RestMethod "https://api.github.com/repos/rojo-rbx/rojo/releases/latest"
+            $asset = $release.assets |
+              Where-Object { $_.name -like "*windows*x86_64*.zip" } |
+              Select-Object -First 1
+            if (-not $asset) { throw "No Windows Rojo release asset found" }
+            $zip = Join-Path $env:RUNNER_TEMP "rojo.zip"
+            $dir = Join-Path $env:RUNNER_TEMP "rojo"
+            Invoke-WebRequest $asset.browser_download_url -OutFile $zip
+            Expand-Archive $zip -DestinationPath $dir -Force
+            $rojoExe = Get-ChildItem $dir -Filter rojo.exe -Recurse | Select-Object -First 1
+            if (-not $rojoExe) { throw "rojo.exe not found in the downloaded release" }
+            $env:PATH = "$($rojoExe.DirectoryName);$env:PATH"
+          }
+          New-Item -ItemType Directory -Force (Split-Path "${{ inputs.place }}") | Out-Null
+          rojo build "projects/hidden-gems/default.project.json" -o "${{ inputs.place }}"
+
+      - name: Record the Studio window (edit view unless a Play-mode client is configured)
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          # The checked-in Windows harness records the Studio window; it is not a Studio MCP
+          # Play session, so it cannot prove a character walked or mined. For that, use the
+          # MCP path in docs/visual-capture.md. Capture only Studio's window.
+          pwsh -NoProfile -File scripts/playtest/run_playtest.ps1 `
+            -PlacePath "${{ inputs.place }}" `
+            -Minutes ${{ inputs.minutes }} `
+            -WindowTitle "Roblox Studio"
+
+      - name: Upload the recording and frames
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roblox-capture-${{ github.run_id }}
+          path: state/playtests/
+          if-no-files-found: warn
+          retention-days: 14

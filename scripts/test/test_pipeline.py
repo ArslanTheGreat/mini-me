@@ -195,6 +195,41 @@ class PipelineTests(unittest.TestCase):
         run.slug = "demo"
         return run
 
+    def test_planning_brief_includes_market_and_per_feature_evidence(self) -> None:
+        initiative = self.base / "init.md"
+        initiative.write_text("---\ndepartment: roblox\n---\nShip a prototype\n", encoding="utf-8")
+        market = self.base / "market.md"
+        market.write_text("# Market\n\nhttps://example.com/market\n", encoding="utf-8")
+        features = self.base / "features.md"
+        features.write_text("# Features\n\nhttps://example.com/feature\n", encoding="utf-8")
+        run = self.pipeline()
+
+        path = run.planning_initiative(initiative, market, features)
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("### Market evidence", text)
+        self.assertIn("### Per-feature evidence", text)
+        self.assertIn("https://example.com/market", text)
+        self.assertIn("https://example.com/feature", text)
+        self.assertIn("## Research evidence", text)
+
+    def test_per_feature_research_with_zero_rows_is_not_a_success(self) -> None:
+        config = self.base / "demo.json"
+        config.write_text("{\"features\": []}", encoding="utf-8")
+        run = self.pipeline()
+
+        def fake_suite(*_args, **_kwargs):
+            (self.base / "demo.md").write_text("# gaps only\n", encoding="utf-8")
+            return mock.Mock(returncode=3, stdout="0 rows", stderr="")
+
+        with mock.patch.object(pipeline, "FEATURE_RESEARCH_DIR", self.base):
+            with mock.patch.object(pipeline, "_suite", side_effect=fake_suite):
+                out = run.feature_research(ROOT / "initiatives" / "hidden-gems.md", "demo")
+
+        self.assertIsNotNone(out)
+        stages = [stage["stage"] for stage in run.stages]
+        self.assertIn("feature_research_incomplete", stages)
+        self.assertNotIn("feature_research", stages)
+
     def test_build_queue_defers_publishing_until_after_verification(self) -> None:
         initiative = self.base / "init.md"
         initiative.write_text("---\ndepartment: roblox\n---\nShip a prototype\n", encoding="utf-8")
