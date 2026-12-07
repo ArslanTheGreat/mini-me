@@ -61,6 +61,10 @@ ARTIFACT_DIR = ROOT / "state" / "artifacts"
 DIGEST_DIR = ROOT / "digests"
 TASK_TIERS = ("tier1", "tier2")
 
+#: Gated actions that upload a built place, so they need the project's build output rather
+#: than the Markdown artifact they came from.
+PLACE_ACTIONS = ("publish", "upload")
+
 
 class PlanError(Exception):
     """The initiative or the orchestrator's plan cannot be executed."""
@@ -223,6 +227,8 @@ class Runner:
         workers: dict[str, backends.Backend] | None = None,
         reviewer: backends.Backend | None = None,
         plan_only: bool = False,
+        project: str | Path | None = None,
+        place: str | Path | None = None,
         prior: dict | None = None,
     ) -> None:
         self.initiative = initiative
@@ -255,6 +261,8 @@ class Runner:
         self.status = "pending"
 
         self.plan_only = plan_only
+        self.project = Path(project) if project else None
+        self.place = Path(place) if place else None
         self._orchestrator = orchestrator or self._default("orchestrator")
         # --plan-only never reviews, so it must not demand a tier2 backend at startup.
         self._reviewer = reviewer or (None if plan_only else self._default("reviewer"))
@@ -477,10 +485,33 @@ class Runner:
                 f"{task.review}\nblocked by Shield: {decision.code}: {decision.reason}"
             ).strip()
             return
+        target = str(task.artifact or "")
+        if action in PLACE_ACTIONS:
+            resolved = self.verified_place(task)
+            if resolved is not None:
+                target = str(resolved)
+            elif not self.dry_run:
+                # A dry run rehearses the publish without a place; a live one must not.
+                task.status = "escalated"
+                task.review = (
+                    f"{task.review}\nno verified place for {action}: point --project at the "
+                    "project (its build/ output) or --place at the .rbxlx — overnight writes "
+                    "Markdown, it does not build"
+                ).strip()
+                journal.log_event(
+                    "action_unavailable",
+                    f"{action}: no verified place for {task.id}",
+                    actor=self.author,
+                    department=self.initiative.department,
+                    payload={"run_id": self.run_id, "task": task.id, "action": action},
+                    db_path=self.db_path,
+                    md_path=self.md_path,
+                )
+                return
         try:
             result = self._action(
                 action,
-                task.artifact,
+                target,
                 department=self.initiative.department,
                 note=task.title,
                 dry_run=self.dry_run,
@@ -494,6 +525,28 @@ class Runner:
             return
         task.action = result.as_dict()
         task.status = "done"
+
+    def verified_place(self, task: Task) -> Path | None:
+        """The built place a gated publish should upload, if there is a trustworthy one.
+
+        overnight writes Markdown and never builds, so the place has to come from the
+        project's build output (what `pipeline.py` verified) or an explicit `--place`. It must
+        also be at least as new as the artifact that asked for the publish; anything older is
+        an earlier run's build and is refused rather than uploaded.
+        """
+        if self.place is not None:
+            explicit = self.place.expanduser()
+            return explicit if explicit.is_file() else None
+        if self.project is None:
+            return None
+        since = None
+        if task.artifact:
+            artifact = Path(task.artifact)
+            if artifact.is_file():
+                since = artifact.stat().st_mtime
+        root = self.project.expanduser()
+        build = root / "build"
+        return actions.find_place_file(build if build.is_dir() else root, since=since)
 
     # -------------------------------------------------------------------- execute
     def execute(self) -> dict[str, Any]:
@@ -852,11 +905,19 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="print the validated task queue and stop before any worker runs",
     )
+    run.add_argument(
+        "--project", help="project whose build/ output a gated publish uploads"
+    )
+    run.add_argument("--place", help="explicit .rbxlx/.rbxl for a gated publish")
 
     resume = sub.add_parser("resume", help="continue a saved run")
     resume.add_argument("run_id")
     resume.add_argument("--dry-run", action="store_true")
     resume.add_argument("--no-notify", action="store_true")
+    resume.add_argument(
+        "--project", help="project whose build/ output a gated publish uploads"
+    )
+    resume.add_argument("--place", help="explicit .rbxlx/.rbxl for a gated publish")
     return parser
 
 
@@ -876,6 +937,8 @@ def main(argv: list[str] | None = None) -> int:
                 initiative,
                 dry_run=args.dry_run or bool(prior.get("dry_run")),
                 notify=not args.no_notify,
+                project=args.project,
+                place=args.place,
                 prior=prior,
                 db_path=args.db,
                 md_path=args.md,
@@ -891,6 +954,8 @@ def main(argv: list[str] | None = None) -> int:
                 max_tasks=args.max_tasks,
                 author=args.author,
                 plan_only=args.plan_only,
+                project=args.project,
+                place=args.place,
                 notify=not args.no_notify,
                 db_path=args.db,
                 md_path=args.md,

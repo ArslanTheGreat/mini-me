@@ -8,6 +8,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -48,6 +49,19 @@ class Broken:
 
     def complete(self, prompt: str, *, model: str) -> str:
         raise backends.BackendError("provider down")
+
+
+class Building(Scripted):
+    """Worker that also drops a built place, the way the build stage does after it drafts."""
+
+    def __init__(self, reply: str, place: Path) -> None:
+        super().__init__(reply)
+        self.place = place
+
+    def complete(self, prompt: str, *, model: str) -> str:
+        self.place.parent.mkdir(parents=True, exist_ok=True)
+        self.place.write_bytes(b"<roblox/>")
+        return super().complete(prompt, model=model)
 
 
 class StubAction:
@@ -227,6 +241,67 @@ class OvernightTests(unittest.TestCase):
         self.assertTrue(all(task["status"] == "pending" for task in data["tasks"]))
         self.assertEqual(data["tasks"][0]["id"], "t01")
 
+    def test_a_gated_publish_uploads_the_projects_built_place(self) -> None:
+        project = self.base / "game"
+        place = project / "build" / "Game.rbxlx"
+        stub = StubAction()
+        runner = self.runner(
+            orchestrator=Scripted(PUBLISH_PLAN),
+            workers={"tier1": Building("# release digest", place)},
+            reviewer=Scripted(PASS),
+            action_executor=stub,
+            project=project,
+        )
+
+        result = runner.execute()
+
+        self.assertEqual(result["status"], "complete")
+        self.assertEqual(runner.tasks[0].status, "done")
+        # Not the Markdown artifact: the place the build stage produced.
+        self.assertEqual(stub.calls, [("publish", str(place))])
+
+    def test_a_gated_publish_refuses_a_place_older_than_the_artifact(self) -> None:
+        project = self.base / "game-old"
+        place = project / "build" / "Game.rbxlx"
+        place.parent.mkdir(parents=True)
+        place.write_bytes(b"<roblox/>")
+        old = time.time() - 3600
+        os.utime(place, (old, old))
+        stub = StubAction()
+        runner = self.runner(
+            orchestrator=Scripted(PUBLISH_PLAN),
+            workers={"tier1": Scripted("# release digest")},
+            reviewer=Scripted(PASS),
+            action_executor=stub,
+            project=project,
+        )
+
+        result = runner.execute()
+
+        self.assertEqual(stub.calls, [])
+        self.assertEqual(runner.tasks[0].status, "escalated")
+        self.assertEqual(result["status"], "halted")
+        self.assertIn("no verified place", runner.tasks[0].review)
+        self.assertIn("action_unavailable", {row["kind"] for row in journal.tail(20, self.db)})
+
+    def test_an_explicit_place_is_used_for_a_gated_publish(self) -> None:
+        place = self.base / "verified" / "build" / "Verified.rbxlx"
+        place.parent.mkdir(parents=True)
+        place.write_bytes(b"<roblox/>")
+        stub = StubAction()
+        runner = self.runner(
+            orchestrator=Scripted(PUBLISH_PLAN),
+            workers={"tier1": Scripted("# release digest")},
+            reviewer=Scripted(PASS),
+            action_executor=stub,
+            place=place,
+        )
+
+        result = runner.execute()
+
+        self.assertEqual(result["status"], "complete")
+        self.assertEqual(stub.calls, [("publish", str(place))])
+
     def test_strict_mode_awaits_sign_off_for_a_gated_action(self) -> None:
         runner = self.runner(
             orchestrator=Scripted(PUBLISH_PLAN),
@@ -244,19 +319,23 @@ class OvernightTests(unittest.TestCase):
         self.assertIn("shield_block", {row["kind"] for row in journal.tail(20, self.db)})
 
     def test_autopilot_executes_a_gated_action(self) -> None:
+        place = self.base / "auto" / "build" / "Auto.rbxlx"
+        place.parent.mkdir(parents=True)
+        place.write_bytes(b"<roblox/>")
         stub = StubAction()
         runner = self.runner(
             orchestrator=Scripted(PUBLISH_PLAN),
             workers={"tier1": Scripted("# digest")},
             reviewer=Scripted(PASS),
             action_executor=stub,
+            place=place,
         )
         result = runner.execute()
 
         self.assertEqual(result["status"], "complete")
         self.assertEqual(runner.tasks[0].status, "done")
         self.assertEqual(runner.tasks[0].action["version_number"], 7)
-        self.assertEqual(stub.calls, [("publish", str(runner.tasks[0].artifact))])
+        self.assertEqual(stub.calls, [("publish", str(place))])
 
         digest = Path(result["digest"]).read_text(encoding="utf-8")
         self.assertIn("## Executed actions", digest)
@@ -265,10 +344,14 @@ class OvernightTests(unittest.TestCase):
         self.assertNotIn("Needs your sign-off", digest)
 
     def test_autopilot_action_without_credentials_escalates_honestly(self) -> None:
+        place = self.base / "nokey" / "build" / "NoKey.rbxlx"
+        place.parent.mkdir(parents=True)
+        place.write_bytes(b"<roblox/>")
         runner = self.runner(
             orchestrator=Scripted(PUBLISH_PLAN),
             workers={"tier1": Scripted("# digest")},
             reviewer=Scripted(PASS),
+            place=place,
         )
         with mock.patch.dict(os.environ, {}, clear=False):
             for name in CREDS:
@@ -283,18 +366,22 @@ class OvernightTests(unittest.TestCase):
         self.assertIn("Escalated (queue stopped)", digest)
 
     def test_autopilot_action_failure_escalates_and_keeps_the_digest(self) -> None:
-        stub = StubAction(ok=False, detail="no built place file")
+        place = self.base / "refused" / "build" / "Refused.rbxlx"
+        place.parent.mkdir(parents=True)
+        place.write_bytes(b"<roblox/>")
+        stub = StubAction(ok=False, detail="HTTP 403: no scope")
         runner = self.runner(
             orchestrator=Scripted(PUBLISH_PLAN),
             workers={"tier1": Scripted("# digest")},
             reviewer=Scripted(PASS),
             action_executor=stub,
+            place=place,
         )
         result = runner.execute()
 
         self.assertEqual(result["status"], "halted")
         self.assertIn("action publish failed", runner.tasks[0].review)
-        self.assertIn("no built place file", runner.tasks[0].review)
+        self.assertIn("no scope", runner.tasks[0].review)
         self.assertTrue(Path(result["digest"]).exists())
 
     def test_plan_prompt_follows_the_shield_mode(self) -> None:
