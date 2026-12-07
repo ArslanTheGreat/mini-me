@@ -107,9 +107,9 @@ class ThreadNameTests(unittest.TestCase):
     def test_a_pipeline_report_topic_line_beats_the_task_table(self) -> None:
         text = (
             "# Pipeline report — hidden-gems\n\n"
-            "- Department: `roblox`\n"
             "- Thread topic: the onboarding notes for the mining loop\n\n"
-            "| Stage | Outcome |\n| --- | --- |\n"
+            "| Task | Tier | Status |\n| --- | --- | --- |\n"
+            "| t01 Draft the release notes | tier1 | done |\n"
         )
 
         name = threads.digest_thread_name(text, stamp="05:50:18")
@@ -126,6 +126,15 @@ class ThreadNameTests(unittest.TestCase):
 
     def test_an_empty_title_still_gets_a_name(self) -> None:
         self.assertEqual(threads.thread_name("", None, stamp="05:50:18"), "run · 05:50:18 UTC")
+
+    def test_hyphenated_and_underscored_slugs_title_the_same_way(self) -> None:
+        self.assertEqual(threads.title_from_slug("hidden-gems"), "Hidden Gems")
+        self.assertEqual(threads.title_from_slug("hidden_gems"), "Hidden Gems")
+
+    def test_clean_thread_name_is_what_discord_keeps(self) -> None:
+        self.assertEqual(threads.clean_thread_name("  Two   spaces  "), "Two spaces")
+        self.assertEqual(len(threads.clean_thread_name("x" * 130)), 100)
+        self.assertEqual(threads.clean_thread_name(""), "run")
 
 
 if __name__ == "__main__":

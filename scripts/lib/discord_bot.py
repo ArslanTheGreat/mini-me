@@ -39,7 +39,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
 
-from .threads import digest_thread_name
+from .threads import clean_thread_name, digest_thread_name
 
 ROOT = Path(__file__).resolve().parents[2]
 API = "https://discord.com/api/v10"
@@ -368,7 +368,7 @@ class Discord:
     def create_thread(self, channel_id: str, name: str) -> dict[str, Any]:
         # Discord thread names take spaces; collapsing them keeps the name readable in the
         # channel list instead of turning "map details" into "map-details".
-        clean = re.sub(r"\s+", " ", name.strip())[:100] or "run"
+        clean = clean_thread_name(name)
         return self.request(
             "POST",
             f"/channels/{channel_id}/threads",
@@ -402,16 +402,13 @@ class Discord:
         *,
         department: str,
         thread: bool = False,
-        name: str | None = None,
     ) -> dict[str, Any]:
         """Post a digest into the department channel, optionally in a thread named for it.
 
         The thread name is derived from the digest the same way a pipeline run names its
         thread — initiative, first task, HH:MM:SS UTC — so a relayed digest does not appear as
-        a bare run id. `name` overrides the derived name and needs `thread=True`.
+        a bare run id.
         """
-        if name and not thread:
-            raise DiscordError("a thread name needs thread=True; pass --thread as well")
         path = Path(digest_path)
         try:
             text = path.read_text(encoding="utf-8")
@@ -422,7 +419,7 @@ class Discord:
         thread_label: str | None = None
         target = channel
         if thread:
-            thread_label = name or digest_thread_name(text)
+            thread_label = digest_thread_name(text)
             created = self.create_thread(channel, thread_label)
             thread_id = (
                 "dry-thread-" + re.sub(r"[^A-Za-z0-9]+", "-", thread_label).strip("-")

@@ -37,7 +37,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import overnight  # noqa: E402
 from lib import actions, discord_bot, env, journal, roblox  # noqa: E402
-from lib.threads import short_topic, thread_name as run_thread_name  # noqa: E402
+from lib.threads import (  # noqa: E402
+    short_topic,
+    thread_name as run_thread_name,
+    title_from_slug,
+)
 
 EXIT_OK = 0
 EXIT_CONFIG = 2
@@ -206,7 +210,7 @@ class Pipeline:
         the second so two runs started in the same minute still differ.
         """
         if self._thread_name is None:
-            title = self.title or (self.slug or "pipeline").replace("-", " ").title()
+            title = self.title or title_from_slug(self.slug or "pipeline")
             self._thread_name = run_thread_name(
                 title, self.topic, stamp=time.strftime("%H:%M:%S", time.gmtime())
             )
@@ -837,10 +841,10 @@ class Pipeline:
         initiative = self.intake(source)
         if not self.slug:
             parsed = overnight.load_initiative(initiative)
-            title = Path(parsed.path).stem.replace("-", " ").title()
+            title = title_from_slug(Path(parsed.path).stem)
             self.slug = slugify(Path(parsed.path).stem)
         if not self.title:
-            self.title = title or (self.slug or "pipeline").replace("-", " ").title()
+            self.title = title or title_from_slug(self.slug or "pipeline")
 
         evidence = self.research(initiative)
         plan_source = evidence

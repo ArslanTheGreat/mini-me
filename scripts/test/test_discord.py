@@ -201,30 +201,6 @@ class PostingTests(unittest.TestCase):
             )
         )
 
-    def test_an_explicit_thread_name_overrides_the_derived_one(self) -> None:
-        digest = self.base / "run.md"
-        digest.write_text("# Pipeline report — hidden-gems\n", encoding="utf-8")
-        transport = FakeTransport()
-
-        client(transport, self.state).post_digest(
-            digest, department="roblox", thread=True, name="Release review"
-        )
-
-        thread_calls = [call for call in transport.calls if call[1].endswith("/threads")]
-        self.assertEqual(thread_calls[0][2]["name"], "Release review")
-
-    def test_a_name_without_a_thread_is_refused_not_ignored(self) -> None:
-        digest = self.base / "run.md"
-        digest.write_text("# digest\n", encoding="utf-8")
-        transport = FakeTransport()
-
-        with self.assertRaises(discord_bot.DiscordError):
-            client(transport, self.state).post_digest(
-                digest, department="roblox", name="Solo name"
-            )
-
-        self.assertFalse([call for call in transport.calls if call[1].endswith("/threads")])
-
     def test_digest_without_the_thread_flag_posts_into_the_channel(self) -> None:
         digest = self.base / "run.md"
         digest.write_text("# digest\n", encoding="utf-8")
@@ -429,8 +405,8 @@ class RelayTests(unittest.TestCase):
             def __init__(self) -> None:
                 self.calls: list[tuple] = []
 
-            def post_digest(self, path, *, department, thread=False, name=None):
-                self.calls.append((str(path), department, thread, name))
+            def post_digest(self, path, *, department, thread=False):
+                self.calls.append((str(path), department, thread))
                 return {
                     "channel_id": "c",
                     "thread_id": "t-1",
@@ -444,7 +420,7 @@ class RelayTests(unittest.TestCase):
             os.environ.pop("LEAD_DISCORD_WEBHOOK", None)
             runner._relay(self.digest)
 
-        self.assertEqual(fake.calls[0][1:], ("roblox", True, None))
+        self.assertEqual(fake.calls[0][1:], ("roblox", True))
         self.assertIn("digest_relayed", self.kinds())
         conn = journal.connect(self.db)
         try:
@@ -540,22 +516,6 @@ class CliTests(unittest.TestCase):
 
         self.assertEqual(code, 0, err)
         self.assertRegex(out, r"\(Hidden Gems — the map details · \d{2}:\d{2}:\d{2} UTC\)")
-
-    def test_name_without_thread_is_a_usage_error(self) -> None:
-        with self.assertRaises(SystemExit) as raised:
-            self.run_cli(
-                [
-                    "--dry-run",
-                    "post-digest",
-                    "missing.md",
-                    "--department",
-                    "roblox",
-                    "--name",
-                    "Solo name",
-                ]
-            )
-
-        self.assertEqual(raised.exception.code, 2)
 
     def test_missing_token_exits_three(self) -> None:
         with mock.patch.dict(os.environ, {}, clear=False):

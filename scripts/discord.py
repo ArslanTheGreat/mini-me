@@ -51,9 +51,7 @@ def cmd_post(args: argparse.Namespace, client: discord_bot.Discord) -> dict:
 
 
 def cmd_post_digest(args: argparse.Namespace, client: discord_bot.Discord) -> dict:
-    return client.post_digest(
-        args.path, department=args.department, thread=args.thread, name=args.name
-    )
+    return client.post_digest(args.path, department=args.department, thread=args.thread)
 
 
 def cmd_alert(args: argparse.Namespace, client: discord_bot.Discord) -> dict:
@@ -84,7 +82,6 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="post into a new thread named for the digest's initiative and first task",
     )
-    digest.add_argument("--name", help="override the derived thread name")
     digest.set_defaults(func=cmd_post_digest)
 
     alert = sub.add_parser("alert", help="short high-signal notification")
@@ -100,8 +97,6 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    if args.command == "post-digest" and args.name and not args.thread:
-        parser.error("--name requires --thread")
     try:
         client = discord_bot.Discord(state_path=args.state, dry_run=args.dry_run)
         result = args.func(args, client)

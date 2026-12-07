@@ -7,8 +7,8 @@ timestamps. Both paths name a thread for what it is about and when it ran:
 
 The stamp is ``HH:MM:SS UTC``, so two runs started in the same minute still differ. A pipeline
 run builds the name from the initiative title and its first planned task. The digest relay
-reads the same two facts out of the digest it posts (its initiative path and first task row),
-so the thread looks the same whichever path opened it.
+reads the same two facts out of the digest it posts (its ``Thread topic:`` line, else its
+initiative path and first task row), so the thread looks the same whichever path opened it.
 """
 
 from __future__ import annotations
@@ -72,20 +72,27 @@ def thread_name(title: str, topic: str | None = None, *, stamp: str | None = Non
     The stamp is reserved first and only the label is truncated: it is the label that can
     afford to lose a few words, and the stamp is what keeps two runs in the same minute apart.
     """
-    title = str(title or "").strip() or "run"
+    title = re.sub(r"\s+", " ", str(title or "")).strip() or "run"
     label = f"{title} — {topic}" if topic else title
+    label = re.sub(r"\s+", " ", label)
     suffix = f" · {stamp or time.strftime('%H:%M:%S', time.gmtime())} UTC"
     limit = 100 - len(suffix)
     if len(label) > limit:
         label = label[: max(0, limit - 1)].rstrip(" ,;:—-") + "…"
-    return f"{label}{suffix}"
+    return clean_thread_name(f"{label}{suffix}")
 
 
-def _titleise(slug: str) -> str:
-    return re.sub(r"[-_]+", " ", slug).strip().title()
+def clean_thread_name(name: str) -> str:
+    """What Discord actually keeps: collapsed whitespace, stripped, 100 characters at most."""
+    return re.sub(r"\s+", " ", str(name or "").strip())[:100] or "run"
 
 
-def digest_title(text: str) -> str:
+def title_from_slug(slug: str) -> str:
+    """``hidden-gems`` or ``hidden_gems`` -> ``Hidden Gems`` — one title rule for every caller."""
+    return re.sub(r"[-_]+", " ", str(slug or "")).strip().title() or "Pipeline"
+
+
+def _digest_title(text: str) -> str:
     """The initiative a digest belongs to: its `Initiative:` path, else its heading."""
     match = INITIATIVE.search(text)
     if match:
@@ -93,17 +100,17 @@ def digest_title(text: str) -> str:
         stem = re.split(r"[\\/]", raw)[-1]
         stem = re.sub(r"\.(md|markdown|txt)$", "", stem, flags=re.IGNORECASE)
         if stem and stem.lower() not in GENERIC_STEMS:
-            return _titleise(stem)
+            return title_from_slug(stem)
     heading = HEADING.search(text)
     if heading:
         trailing = heading.group("text").split("—")[-1].strip()
         trailing = RUN_STAMP.sub("", trailing).strip()
         if trailing:
-            return _titleise(trailing)
+            return title_from_slug(trailing)
     return "Pipeline"
 
 
-def digest_topic(text: str) -> str | None:
+def _digest_topic(text: str) -> str | None:
     """What the digest says it is about: its `Thread topic:` line, else its first task row.
 
     A topic line is the run's own topic, written the same way its thread was named, so it is
@@ -122,4 +129,4 @@ def digest_topic(text: str) -> str | None:
 
 def digest_thread_name(text: str, *, stamp: str | None = None) -> str:
     """The name a digest relay should give its thread."""
-    return thread_name(digest_title(text), digest_topic(text), stamp=stamp)
+    return thread_name(_digest_title(text), _digest_topic(text), stamp=stamp)
