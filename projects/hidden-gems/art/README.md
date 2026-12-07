@@ -10,7 +10,7 @@ Frames, corners and gradients. The place itself is a blocky Roblox map, not this
 concept environment. Nothing here is a screenshot or a capture of Roblox.
 
 The gallery and the canonical file list are in the [project README](../README.md#concept-art-not-in-game-screenshots).
-`make_teaser.py` reproduces the GIF from the stills and `ART_PROMPTS.md` records the prompts and
+`make_teaser.py` reproduces the GIF, poster and portrait thumbnails from the stills and `ART_PROMPTS.md` records the prompts and
 tool provenance.
 
 These files are for the project's README, Discord updates and review. Keep the concept-art label

@@ -111,3 +111,13 @@ frames[0].save(out, save_all=True, append_images=frames[1:], duration=110, loop=
 # GIF optimization can merge identical frames; report what the saved file actually contains.
 with Image.open(out) as saved:
     print(out, out.stat().st_size, "bytes", saved.n_frames, "displayed frames")
+# Keep the README poster and thumbnails reproducible from the same stills.
+with Image.open(out) as teaser:
+    teaser.seek(0)
+    teaser.convert("RGB").save(ART / "concept-teaser-poster.jpg", quality=90, optimize=True)
+for name in ("mica", "sable", "cinder", "halcyon"):
+    with Image.open(ART / f"{name}-portrait.jpg") as portrait:
+        thumb = portrait.convert("RGB")
+        thumb.thumbnail((256, 256), Image.LANCZOS)
+        thumb.save(ART / f"{name}-portrait-thumb.jpg", quality=82, optimize=True)
+print("poster and portrait thumbnails refreshed")

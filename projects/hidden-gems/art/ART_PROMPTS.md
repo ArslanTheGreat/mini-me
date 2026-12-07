@@ -25,7 +25,7 @@ character description; the jacket has an open collar, not a sealed neckline.
 
 ## Teaser recipe
 
-`make_teaser.py` builds `hidden-gems-concept-teaser.gif` from the five stills with Pillow:
+`make_teaser.py` builds `hidden-gems-concept-teaser.gif` from the five stills with Pillow, and refreshes the poster and four portrait thumbnails:
 
 - 480×270, 42 displayed frames, 110 ms per frame, 2.5 MB.
 - A slow zoom on each scene, a short dip through near-black between scenes, and a lower-third
