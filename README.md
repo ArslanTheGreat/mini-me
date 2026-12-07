@@ -69,7 +69,7 @@ Requires Python 3.10+ and nothing else for the core loop; the Roblox toolchain i
 cp .env.example .env          # fill in only what you have; everything is optional
 python3 scripts/lead.py init  # create the ledger
 python3 scripts/pipeline.py run initiatives/hidden-gems.md --dry-run
-python3 -m unittest discover -s scripts/test     # 234 tests, stdlib only
+python3 -m unittest discover -s scripts/test     # 353 tests, stdlib only
 bash scripts/setup_tools.sh   # rojo, luau and selene into .tools/ (gitignored)
 ```
 
@@ -101,14 +101,14 @@ model pricing and the over-cap halt; the unattended queue with resume; document 
 the live research brief; the per-feature research collector; the Rojo/Luau/Selene toolchain and
 a real `.rbxlx`; the full pipeline dry run; the dashboard's per-run spend view; the Discord
 bot against the live guild (threads, progress edits and alerts); and real Roblox Open Cloud
-publishes — this repo published Hidden Gems place versions 7 and 10–33 on 2026-12-07. Versions
-10–12 were the save-safety, discovery, persistence and HUD passes; 13–33 add the safety floor,
+publishes — this repo published Hidden Gems place versions 7 and 10–34 on 2026-12-07. Versions
+10–12 were the save-safety, discovery, persistence and HUD passes; 13–34 add the safety floor,
 spawn, edit-view map, explicit character auto-load, an equipped pickaxe, original vector
 portrait cards and a first-discovery reveal, a walking/mining NPC (Mica), and the headless
 inspector. Version 18 was written between this repo's v17 and v19; it was not produced here.
 The private test place is <https://www.roblox.com/games/10782124458>.
 
-The v33 published place was booted successfully by the Open Cloud Luau inspector: the static
+The v34 published place was booted successfully by the Open Cloud Luau inspector: the static
 edit-view map, floor, spawn, six-vein world, vein, pickaxe pad, shared modules and the pickaxe
 Tool factory (Handle, Head, weld and grip) all asserted `ok`; Mica exists with a Humanoid and
 root and moved 6.2–8.5 studs across inspector runs while striking a vein; 19 sound

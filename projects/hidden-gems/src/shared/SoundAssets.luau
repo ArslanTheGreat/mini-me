@@ -30,8 +30,6 @@ local Cues: { [string]: Cue } = {
 }
 
 local SoundAssets = {
-	Cues = Cues,
-
 	-- Every cue name, sorted, so tests and diagnostics never hard-code the list twice.
 	names = function(): { string }
 		local list = {}

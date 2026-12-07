@@ -99,7 +99,7 @@ The runner needs only outbound GitHub/HTTPS. There is no inbound endpoint to con
 
 ## What is proven, and what still needs your PC
 
-The v33 headless inspector proves the **server** side: six veins, the six-vein world,
+The v34 headless inspector proves the **server** side: six veins, the six-vein world,
 Mica's Humanoid and root, 19 sound instances (five cue types), and `miner_walk_delta` 6.2–8.5 across runs — she really moves — with three vein
 strikes in the log. That is open-cloud server evidence, not a player screenshot.
 

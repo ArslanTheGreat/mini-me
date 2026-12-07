@@ -5,15 +5,15 @@ An original mining-and-collection prototype for Roblox, built from
 cards, Mica the miner NPC in the world, and a pickaxe upgrade pad. No imported meshes or UI
 assets, no remotes: the server owns every reward.
 
-Published to the operator's private test experience as version 33 on 2026-12-07 (version 7 was
+Published to the operator's private test experience as version 34 on 2026-12-07 (version 7 was
 the first slice; versions 10–12 added save safety, discovery, persistence and HUD polish;
-versions 13–33 add a static floor, spawn and edit-view map so the place is never an empty void,
+versions 13–34 add a static floor, spawn and edit-view map so the place is never an empty void,
 build the map before DataStore setup, explicitly auto-load the player character, give the
 player a real equipped pickaxe, add original vector portrait cards and a first-discovery
 reveal, add Mica, a visible NPC who walks the seams and mines them, add Roblox-provided
 client-shipped sound cues, and run the exact boot through a headless inspector). Version 18
 appeared between this repo's v17 and v19 and was not produced by this repo; close Studio
-without saving if it is open. The v33 published place
+without saving if it is open. The v34 published place
 booted successfully in the Open Cloud Luau inspector: static map, floor, spawn, six veins,
 pickaxe pad, shared modules, pickaxe Tool factory, Mica's Humanoid/root, 19 sound instances
 (five cue types) with exact 6/6/6/1 counts and all 19 loaded, and 6.2–8.5 studs of travel across
@@ -23,7 +23,7 @@ place is private; open it with the operator's account at
 <https://www.roblox.com/games/10782124458>.
 
 In the **Studio edit view** there is no player character until you press **Play**; that is
-Roblox's editor behaviour, not a missing avatar. v33 puts the title, six vein models, the
+Roblox's editor behaviour, not a missing avatar. v34 puts the title, six vein models, the
 pickaxe pad, mine mouth, rails, paths, rim rocks and a static preview of **Mica · Miner** into
 the place file itself, so the edit view shows a real character before any script runs.
 Mica is an NPC preview there; on Play the server replaces her preview with the animated walker.
@@ -92,12 +92,16 @@ and its fake-store integration spec pin that behavior end to end.
 | `src/shared/Mining.luau` | Pure rarity table, roster, pickaxe ladder, power and reward math. |
 | `src/shared/SaveRules.luau` | Pure save policy: never overwrite an unreadable save. |
 | `src/shared/Persistence.luau` | Load/save with an injected store; retries, sanitizes and refuses unsafe writes. |
+| `src/shared/SoundAssets.luau` | The one cue table: Roblox-provided paths plus volume, speed and rolloff tuning. |
+| `src/shared/Sfx.luau` | Pure factory: cue lookup and Sound property assignment from an injected constructor. |
 | `src/server/Main.server.luau` | Live-server entry point; requires the boot module. |
 | `src/server/Boot.luau` | World, veins, prompts, pickaxe Tool, shop, player state, DataStore. A module so the cloud inspector can require the exact same startup path. |
 | `src/client/Main.client.luau` | HUD, hint and discovery toasts built in code. |
 | `tests/Mining.spec.luau` | Headless checks for the mining/roster functions. |
 | `tests/SaveRules.spec.luau` | Headless checks for the no-overwrite save policy. |
 | `tests/Persistence.spec.luau` | Fake-store integration: failed reads never write; recovery and clamping work. |
+| `tests/SoundAssets.spec.luau` | Headless checks for the five cue records and contract. |
+| `tests/Sfx.spec.luau` | Fake-Sound checks for positional and client-local property assignment. |
 | `default.project.json` | Rojo map: shared, server and client scripts, plus the static `FallbackFloor`/`FallbackSpawn` in Workspace. |
 
 There are no RemoteEvents or RemoteFunctions. ProximityPrompts are server-side and pass only

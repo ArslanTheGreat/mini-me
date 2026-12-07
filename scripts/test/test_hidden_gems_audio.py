@@ -67,6 +67,7 @@ class FreeSoundTests(unittest.TestCase):
         text = CLIENT.read_text(encoding="utf-8")
         self.assertIn('Sfx.make_local(SoundAssets, audio, "Discovery"', text)
         self.assertIn('Instance.new("Sound")', text)
+        self.assertIn('Instance.new("Sound")', text)
         self.assertIn("ContentProvider:PreloadAsync", text)
         self.assertIn("discoverySound:Play()", text)
         self.assertIn("audio.Parent = SoundService", text)

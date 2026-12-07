@@ -28,7 +28,7 @@ audio.Name = "HiddenGemsClientAudio"
 audio.Parent = SoundService
 local discoverySound = Sfx.make_local(SoundAssets, audio, "Discovery", function()
 	return Instance.new("Sound")
-end, Enum.RollOffMode.Inverse)
+end)
 task.spawn(function()
 	-- Warm the first-discovery cue so the reveal is not silent while the asset downloads.
 	pcall(function()
