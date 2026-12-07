@@ -855,7 +855,11 @@ class Pipeline:
             self.progress(f"post-publish inspection skipped: {reason[:120]}")
             return
         try:
-            result = luau_cloud.run(script, timeout=180)
+            result = luau_cloud.run(
+                script,
+                version=str(self.publish_version) if self.publish_version else None,
+                timeout=180,
+            )
         except luau_cloud.LuauError as exc:
             reason = str(exc)
             self.note("inspection_skipped", f"post-publish inspection unavailable: {reason}"[:400])
@@ -864,9 +868,12 @@ class Pipeline:
             return
 
         report = luau_cloud.describe(result)
+        detail = result.failure_detail or result.state
         self.note(
             "inspection",
-            f"post-publish boot check: {result.state}",
+            "post-publish boot check: passed"
+            if result.ok
+            else f"post-publish boot check: FAILED ({detail})"[:400],
             output=report[:4000],
         )
         if result.ok:
@@ -876,8 +883,8 @@ class Pipeline:
             self.progress("post-publish boot check **FAILED**; see the report")
             self.post_discord(
                 "info",
-                f"**Post-publish boot check {result.state}:** "
-                f"{(result.error or 'no error text')[:220]}",
+                f"**Post-publish boot check FAILED:** "
+                f"{(result.failure_detail or result.state)[:220]}",
             )
 
     # ----------------------------------------------------------------------- run
@@ -1088,8 +1095,9 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument(
         "--inspect",
         dest="inspect_published",
-        action="store_true",
-        help="after a live publish, boot the place through Open Cloud Luau Execution",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="after a live publish, boot the place through Open Cloud Luau Execution (default on; --no-inspect opts out)",
     )
     run.add_argument("--mode", choices=("autopilot", "strict"))
     run.add_argument("--notify", action="store_true", help="relay the run digest to Discord")

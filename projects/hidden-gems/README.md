@@ -4,12 +4,13 @@ An original mining-and-collection prototype for Roblox, built from
 `initiatives/hidden-gems.md`. One small map, six crystal veins, four living gem miners and a
 pickaxe upgrade pad. No imported assets, no remotes: the server owns every reward.
 
-Published to the operator's private test experience as version 15 on 2026-12-07 (version 7 was
+Published to the operator's private test experience as version 16 on 2026-12-07 (version 7 was
 the first slice; versions 10–12 added save safety, discovery, persistence and HUD polish;
-versions 13–15 add a static floor and spawn so the place is never an empty void, while the
+versions 13–16 add a static floor and spawn so the place is never an empty void, while the
 veins, shop and HUD still depend on the server booting). It has not been playtested yet, and
 the original startup failure has not been confirmed. The version counter advanced from 13 to
-15 between this repo's publishes; version 14 was not produced by this repo. The place is private; open it with the operator's account at
+16 across this repo's publishes; version 14 was not produced by this repo. The place is
+private; open it with the operator's account at
 <https://www.roblox.com/games/10782124458>.
 
 ## The loop

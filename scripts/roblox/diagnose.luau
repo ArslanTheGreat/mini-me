@@ -2,19 +2,38 @@
 -- A task loads the real DataModel but does not auto-run the place's scripts. The place keeps
 -- its startup in ServerScriptService.Server.Boot (a ModuleScript), so requiring that module
 -- here runs the exact production boot: world, veins, shop, state wiring and all.
+--
+-- The return value is a structured assertion, not just text: a task can finish COMPLETE while
+-- the world is missing. The client (scripts/lib/luau_cloud.py) treats ok=false as a failure,
+-- so a completed task can never hide a broken boot.
 
 local report = {}
+local failures: { string } = {}
+
 local function add(key: string, value: any)
 	table.insert(report, string.format("%s=%s", key, tostring(value)))
 end
 
-local function attempt(label: string, fn: () -> any)
+local function check(label: string, condition: boolean)
+	if condition then
+		add("check", label .. "=ok")
+	else
+		add("check", label .. "=FAILED")
+		table.insert(failures, label)
+	end
+end
+
+local function attempt(label: string, fn: () -> any, fatal: boolean?)
 	local ok, result = pcall(fn)
 	if ok then
 		add(label, result)
 	else
 		add(label, "ERROR: " .. tostring(result))
+		if fatal ~= false then
+			table.insert(failures, label)
+		end
 	end
+	return ok
 end
 
 local function count(instance: Instance): number
@@ -40,14 +59,21 @@ add("place_version", game.PlaceVersion)
 add("job_id", if game.JobId ~= "" then game.JobId else "none (execution task)")
 add("workspace_children", #workspace:GetChildren())
 add("workspace_descendants", count(workspace))
-add("fallback_floor", if workspace:FindFirstChild("FallbackFloor") then "present" else "MISSING")
-add("fallback_spawn", if workspace:FindFirstChild("FallbackSpawn") then "present" else "MISSING")
-add("spawn_locations", count_spawns())
-add("hidden_gems_world", if workspace:FindFirstChild("HiddenGemsWorld") then "present" else "MISSING")
+
+local hasFloor = workspace:FindFirstChild("FallbackFloor") ~= nil
+local hasSpawn = workspace:FindFirstChild("FallbackSpawn") ~= nil
+local spawnsBefore = count_spawns()
+add("fallback_floor", if hasFloor then "present" else "MISSING")
+add("fallback_spawn", if hasSpawn then "present" else "MISSING")
+add("spawn_locations_before_boot", spawnsBefore)
+check("static FallbackFloor", hasFloor)
+check("static FallbackSpawn", hasSpawn)
+check("at least one SpawnLocation before boot", spawnsBefore >= 1)
 
 local replicated = game:GetService("ReplicatedStorage")
 local shared = replicated:FindFirstChild("Shared")
 add("shared_folder", if shared then "present" else "MISSING")
+check("ReplicatedStorage.Shared", shared ~= nil)
 if shared then
 	attempt("shared_children", function()
 		local names = {}
@@ -56,7 +82,7 @@ if shared then
 		end
 		table.sort(names)
 		return table.concat(names, ", ")
-	end)
+	end, false)
 	attempt("mining_require", function()
 		local Mining = require(shared:WaitForChild("Mining"))
 		return string.format("ok (%d rarities)", #Mining.rarities())
@@ -75,36 +101,63 @@ end
 local server = game:GetService("ServerScriptService"):FindFirstChild("Server")
 local main = server and server:FindFirstChild("Main")
 local boot = server and server:FindFirstChild("Boot")
+local mainOk = main ~= nil and main:IsA("Script") and main.Enabled
+local bootOk = boot ~= nil and boot:IsA("ModuleScript")
 add("server_folder", if server then "present" else "MISSING")
 add("main_script", if main then ("present, Enabled=" .. tostring(main.Enabled)) else "MISSING")
 add("boot_module", if boot then ("present, " .. boot.ClassName) else "MISSING")
+check("Main server script enabled", mainOk)
+check("Boot ModuleScript", bootOk)
 
 local client = game:GetService("StarterPlayer"):FindFirstChild("StarterPlayerScripts")
 local clientFolder = client and client:FindFirstChild("Client")
 local clientMain = clientFolder and clientFolder:FindFirstChild("Main")
 add("client_script", if clientMain then "present" else "MISSING")
+check("client HUD script", clientMain ~= nil)
 
 attempt("http_service", function()
 	return "HttpEnabled=" .. tostring(game:GetService("HttpService").HttpEnabled)
-end)
+end, false)
 attempt("data_store", function()
 	game:GetService("DataStoreService"):GetDataStore("HiddenGems_v1")
 	return "GetDataStore ok"
-end)
+end, false)
 
-if boot then
+local worldBefore = workspace:FindFirstChild("HiddenGemsWorld")
+add("hidden_gems_world_before_boot", if worldBefore then "present" else "MISSING")
+
+if bootOk and boot then
 	local ok, bootError = pcall(require, boot)
 	add("boot_require", if ok then "ok" else ("ERROR: " .. tostring(bootError)))
+	check("Boot runs without error", ok)
 	task.wait(2)
+
 	local world = workspace:FindFirstChild("HiddenGemsWorld")
-	add("world_after_boot", if world then ("present (" .. count(world) .. " descendants)") else "MISSING")
-	add("spawns_after_boot", count_spawns())
+	local worldDescendants = if world then count(world) else 0
 	local veins = world and world:FindFirstChild("CrystalVein")
-	add("vein_sample", if veins then "present" else "MISSING")
 	local shop = world and world:FindFirstChild("PickaxePad")
+	local spawnsAfter = count_spawns()
+
+	add("world_after_boot", if world then "present" else "MISSING")
+	add("world_descendants_after_boot", worldDescendants)
+	add("spawns_after_boot", spawnsAfter)
+	add("vein_sample", if veins then "present" else "MISSING")
 	add("shop", if shop then "present" else "MISSING")
+	check("HiddenGemsWorld after boot", world ~= nil)
+	check("world has geometry after boot", worldDescendants >= 10)
+	check("vein after boot", veins ~= nil)
+	check("pickaxe pad after boot", shop ~= nil)
+	check("at least one SpawnLocation after boot", spawnsAfter >= 1)
 else
-	add("boot_require", "skipped: Boot module missing")
+	add("boot_require", "skipped: Boot ModuleScript missing")
 end
 
-return table.concat(report, "\n")
+local ok = #failures == 0
+add("ok", ok)
+if not ok then
+	add("failures", table.concat(failures, " | "))
+end
+
+local text = table.concat(report, "\n")
+print(text)
+return { ok = ok, failures = failures, report = text }

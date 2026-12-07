@@ -606,7 +606,10 @@ if game.JobId ~= "" then
 	end)
 end
 
-task.delay(SAVE_INTERVAL, autosave)
+-- A headless Luau task has no live job and must not leave a scheduled save loop behind.
+if game.JobId ~= "" then
+	task.delay(SAVE_INTERVAL, autosave)
+end
 print("[server] Hidden Gems ready: six veins, one pickaxe pad, four original gems")
 
 return {}

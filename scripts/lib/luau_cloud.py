@@ -63,7 +63,8 @@ class LuauResult:
 
     @property
     def ok(self) -> bool:
-        return self.state == "COMPLETE"
+        """A completed task is only a pass when its own assertion did not fail."""
+        return self.state == "COMPLETE" and self.asserted_ok is not False
 
     @property
     def results(self) -> list[Any]:
@@ -72,6 +73,47 @@ class LuauResult:
             return []
         values = output.get("results")
         return values if isinstance(values, list) else []
+
+    @property
+    def assertion(self) -> dict[str, Any] | None:
+        """The structured assertion a diagnostic script returned, when it returned one."""
+        if self.results and isinstance(self.results[0], dict):
+            value = self.results[0]
+            if "ok" in value:
+                return value
+        return None
+
+    @property
+    def asserted_ok(self) -> bool | None:
+        assertion = self.assertion
+        if assertion is None:
+            return None
+        value = assertion.get("ok")
+        if isinstance(value, bool):
+            return value
+        if isinstance(value, str):
+            return value.strip().lower() == "true"
+        return None
+
+    @property
+    def failures(self) -> list[str]:
+        assertion = self.assertion
+        if assertion is None:
+            return []
+        values = assertion.get("failures")
+        if not isinstance(values, list):
+            return []
+        return [str(value) for value in values]
+
+    @property
+    def failure_detail(self) -> str | None:
+        if self.error:
+            return self.error
+        if self.failures:
+            return "; ".join(self.failures)
+        if self.asserted_ok is False:
+            return "the diagnostic reported ok=false"
+        return None
 
     @property
     def error(self) -> str | None:
@@ -284,6 +326,10 @@ def run(
 def describe(result: LuauResult) -> str:
     """A compact report for a terminal task, never inventing a passing state."""
     lines = [f"state: {result.state}"]
+    if result.assertion is not None:
+        lines.append("assertion: " + ("ok" if result.asserted_ok else "FAILED"))
+        for failure in result.failures:
+            lines.append(f"  failed: {failure}")
     if result.error:
         lines.append(f"error: {result.error}")
     for value in result.results:

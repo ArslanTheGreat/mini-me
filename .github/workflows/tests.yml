@@ -48,3 +48,5 @@ jobs:
                   print(item.detail(2000))
           raise SystemExit(0 if result.ok else 1)
           PY
+      - name: Assert the built place has a static floor and spawn
+        run: python3 -m unittest scripts.test.test_hidden_gems_place -v

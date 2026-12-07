@@ -483,7 +483,9 @@ class PipelineTests(unittest.TestCase):
             action="publish", ok=True, detail="ok", version_number=14
         )
         boot = pipeline.luau_cloud.LuauResult(
-            state="COMPLETE", task={}, logs=["world_after_boot=present (31 descendants)"]
+            state="COMPLETE",
+            task={"output": {"results": [{"ok": True, "failures": []}]}},
+            logs=["world_after_boot=present (31 descendants)"],
         )
 
         with mock.patch.object(pipeline.actions, "execute", return_value=action):
@@ -491,9 +493,41 @@ class PipelineTests(unittest.TestCase):
                 run.publish_place(project)
 
         inspect.assert_called_once()
+        self.assertEqual(inspect.call_args.kwargs["version"], "14")
         self.assertEqual(run.publish_outcome, "published")
         self.assertIn("inspection", [stage["stage"] for stage in run.stages])
         self.assertIn("Post-publish boot check passed", fake.alerts[-1][1])
+
+    def test_a_failed_completed_inspection_is_not_reported_as_a_pass(self) -> None:
+        fake = FakeDiscord()
+        run = self.pipeline(discord=fake)
+        run.publish = True
+        run.inspect_published = True
+        project = self.base / "game-inspect-broken"
+        (project / "build").mkdir(parents=True)
+        (project / "build" / "Game.rbxlx").write_text("<roblox/>", encoding="utf-8")
+        action = pipeline.actions.ActionResult(
+            action="publish", ok=True, detail="ok", version_number=14
+        )
+        broken = pipeline.luau_cloud.LuauResult(
+            state="COMPLETE",
+            task={
+                "output": {
+                    "results": [
+                        {"ok": False, "failures": ["HiddenGemsWorld after boot"]}
+                    ]
+                }
+            },
+        )
+
+        with mock.patch.object(pipeline.actions, "execute", return_value=action):
+            with mock.patch.object(pipeline.luau_cloud, "run", return_value=broken):
+                run.publish_place(project)
+
+        self.assertEqual(run.publish_outcome, "published")
+        self.assertIn("inspection", [stage["stage"] for stage in run.stages])
+        self.assertIn("FAILED", fake.alerts[-1][1])
+        self.assertIn("HiddenGemsWorld after boot", fake.alerts[-1][1])
 
     def test_missing_luau_scope_does_not_undo_a_publish(self) -> None:
         fake = FakeDiscord()

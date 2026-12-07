@@ -117,6 +117,37 @@ class LuauCloudTests(unittest.TestCase):
         self.assertTrue(result.ok)
         self.assertIn("/versions/13/luau-execution-session-tasks", opener.calls[0].full_url)
 
+    def test_a_completed_task_with_a_failed_assertion_is_not_a_pass(self) -> None:
+        result = luau_cloud.LuauResult(
+            state="COMPLETE",
+            task={
+                "output": {
+                    "results": [
+                        {"ok": False, "failures": ["HiddenGemsWorld after boot"]}
+                    ]
+                }
+            },
+        )
+        self.assertFalse(result.ok)
+        self.assertIs(result.asserted_ok, False)
+        self.assertEqual(result.failures, ["HiddenGemsWorld after boot"])
+        self.assertIn("assertion: FAILED", luau_cloud.describe(result))
+        self.assertIn("HiddenGemsWorld after boot", result.failure_detail or "")
+
+    def test_a_completed_task_with_a_passing_assertion_is_a_pass(self) -> None:
+        result = luau_cloud.LuauResult(
+            state="COMPLETE",
+            task={"output": {"results": [{"ok": True, "failures": []}]}},
+        )
+        self.assertTrue(result.ok)
+        self.assertIs(result.asserted_ok, True)
+        self.assertIsNone(result.failure_detail)
+
+    def test_a_task_without_an_assertion_still_uses_its_state(self) -> None:
+        result = luau_cloud.LuauResult(state="COMPLETE", task={"output": {"results": ["done"]}})
+        self.assertTrue(result.ok)
+        self.assertIsNone(result.asserted_ok)
+
     def test_a_failed_task_keeps_its_error_and_logs(self) -> None:
         opener = ScriptedOpener(
             [

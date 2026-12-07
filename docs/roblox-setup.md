@@ -7,7 +7,7 @@ the first place.
 This page is written from the code in this repo (`scripts/lib/actions.py`,
 `scripts/pipeline.py`, `scripts/playtest/`) and Roblox's current documentation. The publishing
 path was exercised with a real Open Cloud key on 2026-12-07 (Hidden Gems, place versions 7 and
-10–15); the
+10–16); the
 Studio playtest path still has **not** been run from this repo. See
 [What is proven](../README.md#what-is-and-is-not-proven) for what has actually been exercised.
 Steps that are easy to get wrong carry the error you will see when they are wrong.
@@ -136,9 +136,11 @@ python3 scripts/roblox_inspect.py --json
 python3 scripts/pipeline.py run initiatives/hidden-gems.md --publish --inspect
 ```
 
-With `--inspect`, the pipeline boots the place right after a live publish. A missing Luau scope
-is recorded as `inspection_skipped` and does not undo the publish; a returned task is recorded
-as `inspection` with its output in the digest.
+The pipeline boots the place right after a live publish by default; `--no-inspect` opts out.
+A missing Luau scope is recorded as `inspection_skipped` and does not undo the publish; a
+returned task is recorded as `inspection` with its output in the digest. A task that finishes
+`COMPLETE` but returns `ok=false` (missing world, vein, shop or spawn) is a failed inspection,
+not a pass.
 
 A task runs for at most five minutes, does **not** run the place's scripts automatically, and
 has no physics. That is why the game's startup lives in `src/server/Boot.luau`: the task can
