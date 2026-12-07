@@ -191,15 +191,16 @@ if bootOk and boot then
 	local minerHumanoid = miner and miner:FindFirstChildOfClass("Humanoid")
 	local minerRoot = miner and miner:FindFirstChild("HumanoidRootPart")
 	local spawnsAfter = count_spawns()
-	local soundCount = 0
-	local soundPaths: { string } = {}
+	local soundAssetsOk, soundAssets = pcall(function()
+		return require(shared:FindFirstChild("SoundAssets"))
+	end)
+	local soundList: { Sound } = {}
+	local soundCounts: { [string]: number } = {}
 	if world then
 		for _, item in world:GetDescendants() do
 			if item:IsA("Sound") and item.SoundId ~= "" then
-				soundCount += 1
-				if #soundPaths < 3 then
-					table.insert(soundPaths, item.SoundId)
-				end
+				table.insert(soundList, item)
+				soundCounts[item.SoundId] = (soundCounts[item.SoundId] or 0) + 1
 			end
 		end
 	end
@@ -213,8 +214,7 @@ if bootOk and boot then
 	add("miner", if miner then "present" else "MISSING")
 	add("miner_humanoid", if minerHumanoid then "present" else "MISSING")
 	add("miner_root", if minerRoot then "present" else "MISSING")
-	add("sound_count_after_boot", soundCount)
-	add("sound_sample", table.concat(soundPaths, ","))
+	add("sound_count_after_boot", #soundList)
 	check("HiddenGemsWorld after boot", world ~= nil)
 	check("world has geometry after boot", worldDescendants >= 10)
 	check("six veins after boot", veinCount == 6)
@@ -223,7 +223,43 @@ if bootOk and boot then
 	check("Mica miner with Humanoid after boot", miner ~= nil and minerHumanoid ~= nil)
 	check("Mica miner has a HumanoidRootPart", minerRoot ~= nil)
 	check("at least one SpawnLocation after boot", spawnsAfter >= 1)
-	check("sound cues on every vein and the pickaxe pad", soundCount >= 19)
+	check("sound asset table loads", soundAssetsOk and soundAssets ~= nil)
+
+	local expectedCues = {
+		{ name = "swing", cue = "PickaxeSwing", count = 6 },
+		{ name = "impact", cue = "PickaxeImpact", count = 6 },
+		{ name = "break", cue = "VeinBreak", count = 6 },
+		{ name = "purchase", cue = "PadPurchase", count = 1 },
+	}
+	for _, expected in expectedCues do
+		local path = if soundAssetsOk then soundAssets.cue(expected.cue).id else ""
+		local actual = soundCounts[path] or 0
+		add("sound_" .. expected.name, actual)
+		check(string.format("%s cue has exactly %d instances", expected.name, expected.count), actual == expected.count)
+	end
+	check("exactly 19 positional sound instances", #soundList == 19)
+
+	local preloadOk = pcall(function()
+		game:GetService("ContentProvider"):PreloadAsync(soundList)
+	end)
+	local loaded = 0
+	for _, item in soundList do
+		if item.IsLoaded and item.TimeLength > 0 then
+			loaded += 1
+		end
+	end
+	add("sound_loaded", string.format("%d/%d", loaded, #soundList))
+	check("every positional sound is loaded", preloadOk and loaded == #soundList)
+
+	local discovery = Instance.new("Sound")
+	discovery.SoundId = if soundAssetsOk then soundAssets.cue("Discovery").id else ""
+	discovery.Parent = game:GetService("SoundService")
+	pcall(function()
+		game:GetService("ContentProvider"):PreloadAsync({ discovery })
+	end)
+	add("discovery_time_length", string.format("%.2f", discovery.TimeLength))
+	check("client discovery cue loads", discovery.IsLoaded and discovery.TimeLength > 0)
+	discovery:Destroy()
 
 	if minerRoot then
 		local startPosition = minerRoot.Position

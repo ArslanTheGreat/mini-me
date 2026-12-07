@@ -2,6 +2,7 @@
 -- Client entry point. Presentation only: the server decides every reward.
 -- Builds the HUD in code so the place needs no imported UI assets.
 
+local ContentProvider = game:GetService("ContentProvider")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
@@ -9,7 +10,7 @@ local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local Mining = require(Shared:WaitForChild("Mining"))
-local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
+local Sfx = require(Shared:WaitForChild("Sfx"))
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -24,11 +25,13 @@ local PANEL = Color3.fromRGB(12, 16, 28)
 local audio = Instance.new("Folder")
 audio.Name = "HiddenGemsClientAudio"
 audio.Parent = SoundService
-local discoverySound = Instance.new("Sound")
-discoverySound.Name = "Discovery"
-discoverySound.SoundId = SoundAssets.Discovery
-discoverySound.Volume = 0.55
-discoverySound.Parent = audio
+local discoverySound = Sfx.make_local(audio, "Discovery")
+task.spawn(function()
+	-- Warm the first-discovery cue so the reveal is not silent while the asset downloads.
+	pcall(function()
+		ContentProvider:PreloadAsync({ discoverySound })
+	end)
+end)
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "HiddenGemsHUD"
