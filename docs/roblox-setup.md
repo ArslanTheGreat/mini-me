@@ -140,46 +140,43 @@ Ctrl+S equivalent and never publishes.
 ### 2.3 Point the pipeline at your client
 
 The template substitutes `{prompt_file}` (a path), `{place}` and `{out}` as plain strings; it is
-not a shell. The prompt must reach the client on stdin:
+not a shell. The prompt reaches the client on stdin. Start the client in the repo root so it
+finds `.mcp.json`. Current Claude Code versions start `claude -p` in Manual mode, where a tool
+that needs approval is denied; allow the Studio server and file edits for the session:
 
 ```powershell
 # PowerShell (Windows)
-$env:LEAD_MCP_PLAYTEST_CMD = 'pwsh -NoProfile -Command "claude -p (Get-Content -Raw {prompt_file})"'
+$env:LEAD_MCP_PLAYTEST_CMD = 'pwsh -NoProfile -Command "claude -p --permission-mode acceptEdits --allowedTools mcp__Roblox_Studio__* (Get-Content -Raw {prompt_file})"'
 ```
 
 ```bash
 # bash, e.g. WSL or a Linux client on the same machine
-export LEAD_MCP_PLAYTEST_CMD='sh -c "cat {prompt_file} | claude -p"'
+export LEAD_MCP_PLAYTEST_CMD='sh -c "cat {prompt_file} | claude -p --permission-mode acceptEdits --allowedTools \"mcp__Roblox_Studio__*\""'
 ```
 
-Adjust the client invocation to whichever one you actually use, and run it by hand once with
-`--keep-prompt` before trusting it in a run.
+`mcp__Roblox_Studio__*` allows every tool from that server; `acceptEdits` lets the client save
+the stills it takes. The rule is passed per session rather than kept in a settings file.
+Adjust the invocation to your client, and run it by hand once with `--keep-prompt` before
+trusting it in a run. If the client cannot write the stills, a `pass` is downgraded to
+`needs_review` (no capture under `{out}`); use the recorded fallback in §2.5 then.
 
-**This repo ships the Studio server config.** [`.mcp.json`](../.mcp.json) at the repo root:
-
-```json
-{
-  "mcpServers": {
-    "Roblox_Studio": {
-      "command": "cmd.exe",
-      "args": ["/c", "cd /d %LOCALAPPDATA%\\Roblox && .\\mcp.bat"]
-    }
-  }
-}
-```
-
-`cmd.exe /c` starts `mcp.bat` from `%LOCALAPPDATA%\Roblox`, the stdio launcher Studio installs.
-Claude Code reads project-scoped servers from `.mcp.json`: `claude` started in the repo root
-asks once whether to approve it (`claude mcp list` shows the status, `claude mcp
-reset-project-choices` forgets approvals), while `claude -p` — what the pipeline runs — loads
-project servers without asking. That last part is also why you should not run `claude -p` in a
-repo you do not trust. If this entry fails to start, Roblox's shorter form
+**This repo ships the Studio server config** in [`.mcp.json`](../.mcp.json): `cmd.exe /c` starts
+`mcp.bat` from `%LOCALAPPDATA%\Roblox`, the stdio launcher Studio installs. Claude Code reads
+project-scoped servers from `.mcp.json`; interactive `claude` asks once whether to approve it
+(`claude mcp list` shows the status, `claude mcp reset-project-choices` forgets approvals),
+while `claude -p` loads project servers without asking — which is also why you should not run
+`claude -p` in a repo you do not trust. If the entry fails to start, Roblox's shorter form
 (`cmd.exe /c %LOCALAPPDATA%\Roblox\mcp.bat`) is equivalent.
 
-For Claude Desktop, copy the `mcpServers` block into
-`%APPDATA%\Claude\claude_desktop_config.json` and restart it. Other clients with JSON config
-use their own root key or shape (VS Code wants `servers`); prefer their quick-connect flow. The
-config is Windows-only — `cmd.exe` and `%LOCALAPPDATA%` only exist there.
+Check the connection on Windows with `claude mcp list`: it should list `Roblox_Studio` as
+`✔ Connected`, or `⏸ Pending approval` until you approve it once in an interactive `claude`
+session. `claude mcp get Roblox_Studio` prints the command it spawns. Studio must be installed
+and signed in; the launcher can start before a place is open.
+
+For Claude Desktop, copy the `mcpServers` block from `.mcp.json` into
+`%APPDATA%\Claude\claude_desktop_config.json` and restart it. Other JSON clients use their own
+root key or shape (VS Code wants `servers`); prefer their quick-connect flow. The config is
+Windows-only — `cmd.exe` and `%LOCALAPPDATA%` only exist there.
 
 ### 2.4 Sanity-check the client on a built place
 
