@@ -364,7 +364,9 @@ class Discord:
         )
 
     def create_thread(self, channel_id: str, name: str) -> dict[str, Any]:
-        clean = re.sub(r"\s+", "-", name.strip())[:100] or "run"
+        # Discord thread names take spaces; collapsing them keeps the name readable in the
+        # channel list instead of turning "map details" into "map-details".
+        clean = re.sub(r"\s+", " ", name.strip())[:100] or "run"
         return self.request(
             "POST",
             f"/channels/{channel_id}/threads",

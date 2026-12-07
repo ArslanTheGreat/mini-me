@@ -61,6 +61,47 @@ class PipelineError(Exception):
     """A stage cannot continue; the message is the operator-facing reason."""
 
 
+LEADING_VERBS = {
+    "write",
+    "draft",
+    "propose",
+    "create",
+    "build",
+    "add",
+    "implement",
+    "design",
+    "define",
+    "generate",
+    "test",
+    "document",
+    "research",
+    "plan",
+    "make",
+    "wire",
+    "extract",
+    "review",
+    "sketch",
+    "distil",
+    "distill",
+}
+
+
+def short_topic(title: str, limit: int = 48) -> str:
+    """A thread-sized phrase for what a task is about: "Write the map notes" -> "map notes"."""
+    words = str(title or "").strip().split()
+    if words and words[0].lower().strip(":,.") in ("set",) and len(words) > 1:
+        if words[1].lower() == "up":
+            words = words[2:]
+        else:
+            words = words[1:]
+    if len(words) > 1 and words[0].lower().strip(":,.") in LEADING_VERBS:
+        words = words[1:]
+    text = re.sub(r"\s+", " ", " ".join(words)).strip(" :,.")
+    if len(text) > limit:
+        text = text[: limit - 1].rstrip(" ,;:") + "…"
+    return text or "run"
+
+
 def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
@@ -152,6 +193,8 @@ class Pipeline:
         self._progress_id: str | None = None
         self._progress_lines: list[str] = []
         self.run_id: str | None = None
+        self.title: str | None = None
+        self.topic: str | None = None
 
         self.stages: list[dict[str, Any]] = []
         self.status = "running"
@@ -195,10 +238,16 @@ class Pipeline:
         return self._discord_client
 
     def thread_name(self) -> str:
-        """The run's thread name: the run id once known, else a stamp and the slug."""
+        """A thread name that says what the run is about, not just how it is numbered.
+
+        "Hidden Gems — map details · 05:45 UTC" is readable in a channel list of ten threads;
+        "20261207T054547Z-hidden-gems" is not. The time keeps two runs apart.
+        """
         if self._thread_name is None:
-            stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
-            self._thread_name = self.run_id or f"{stamp}-{self.slug or 'pipeline'}"
+            stamp = time.strftime("%H:%M", time.gmtime())
+            title = self.title or (self.slug or "pipeline").replace("-", " ").title()
+            label = f"{title} — {self.topic}" if self.topic else title
+            self._thread_name = f"{label} · {stamp} UTC"[:100]
         return self._thread_name
 
     def _run_thread(self, client: Any) -> str:
@@ -737,6 +786,18 @@ class Pipeline:
         return path
 
     # ------------------------------------------------------------------- publish
+    def publish_failed(self, reason: str) -> None:
+        """Stop the run on a failed publish, and say so plainly rather than only in the halt."""
+        self.status = "stopped"
+        self.reason = reason
+        self.publish_outcome = "failed"
+        self.note("publish_failed", reason[:400])
+        if self.deferred_actions:
+            self.progress(f"deferred publish failed: {reason[:120]}")
+            self.post_discord(
+                "halt", f"Deferred `publish` failed after verification: {reason[:200]}"
+            )
+
     def publish_place(self, project: Path) -> None:
         if not self.publish:
             if self.deferred_actions:
@@ -757,10 +818,7 @@ class Pipeline:
         # `find_place_file` would pick out of the project directory.
         place = self.place_file(project)
         if place is None:
-            self.status = "stopped"
-            self.reason = "no built place to publish"
-            self.publish_outcome = "failed"
-            self.note("publish_failed", "no .rbxlx/.rbxl under the project's build directory")
+            self.publish_failed("no built place to publish")
             return
         try:
             result = actions.execute(
@@ -774,10 +832,7 @@ class Pipeline:
                 author=self.author,
             )
         except actions.ActionError as exc:
-            self.status = "stopped"
-            self.reason = str(exc)
-            self.publish_outcome = "failed"
-            self.note("publish_failed", str(exc)[:400])
+            self.publish_failed(str(exc))
             return
         self.publish_outcome = "published"
         self.publish_version = result.version_number
@@ -802,6 +857,8 @@ class Pipeline:
             parsed = overnight.load_initiative(initiative)
             title = Path(parsed.path).stem.replace("-", " ").title()
             self.slug = slugify(Path(parsed.path).stem)
+        if not self.title:
+            self.title = title or (self.slug or "pipeline").replace("-", " ").title()
 
         evidence = self.research(initiative)
         plan_source = evidence
@@ -817,6 +874,16 @@ class Pipeline:
                     f"run {result['run_id']} halted; see {Path(result['digest']).name}"
                 )
                 break
+            self.topic = self.topic or short_topic(
+                next(
+                    (
+                        str(task.get("title"))
+                        for task in result.get("tasks") or []
+                        if task.get("title")
+                    ),
+                    "",
+                )
+            )
             self.record_deferred(result)
             self.progress(
                 f"queued **{len(result.get('tasks') or [])}** task(s) — iteration {iteration}"

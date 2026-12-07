@@ -250,16 +250,18 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(fake.alerts[-1][0], "playtest")
         self.assertIn("no reveal seen", fake.alerts[-1][1])
 
-    def test_a_run_posts_everything_into_one_thread_named_for_the_run(self) -> None:
+    def test_a_run_posts_everything_into_one_thread_named_for_its_work(self) -> None:
         fake = FakeDiscord()
         run = self.pipeline(discord=fake)
         run.run_id = "20261207T010000Z-demo"
+        run.title = "Hidden Gems"
+        run.topic = "map details"
 
         run.post_discord("playtest", "frame review: **pass**")
         run.post_discord("halt", "no clean build")
         run.post_discord("info", "# Pipeline report", post_text=True)
 
-        self.assertEqual(fake.threads, ["20261207T010000Z-demo"])
+        self.assertEqual(fake.threads, ["Hidden Gems — map details · " + run.thread_name().split(" · ")[1]])
         self.assertEqual({thread for thread, _ in fake.messages}, {"thread-1"})
         self.assertEqual(
             [text for _, text in fake.messages],
@@ -271,8 +273,18 @@ class PipelineTests(unittest.TestCase):
 
         name = run.thread_name()
 
-        self.assertIn("demo", name)
+        self.assertTrue(name.startswith("Demo · "), name)
+        self.assertIn("UTC", name)
         self.assertEqual(run.thread_name(), name)
+
+    def test_short_topic_names_what_the_task_is_about(self) -> None:
+        self.assertEqual(
+            pipeline.short_topic("Write the onboarding notes for the mining loop"),
+            "the onboarding notes for the mining loop",
+        )
+        self.assertEqual(pipeline.short_topic("Set up the map details"), "the map details")
+        self.assertEqual(pipeline.short_topic(""), "run")
+        self.assertLessEqual(len(pipeline.short_topic("word " * 60)), 48)
 
     def test_a_dry_run_opens_no_thread(self) -> None:
         fake = FakeDiscord()
@@ -327,6 +339,8 @@ class PipelineTests(unittest.TestCase):
         fake = FakeDiscord()
         run = self.pipeline(discord=fake)
         run.run_id = "20261207T010000Z-demo"
+        run.title = "Hidden Gems"
+        run.topic = "map details"
 
         run.progress("queued 2 task(s)")
         run.progress("build passed")
@@ -336,7 +350,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(fake.edits[0][1], "m-progress")
         self.assertIn("queued 2 task(s)", fake.edits[0][2])
         self.assertIn("build passed", fake.edits[0][2])
-        self.assertIn("20261207T010000Z-demo", fake.edits[0][2])
+        self.assertIn("Hidden Gems — map details", fake.edits[0][2])
 
     def test_capture_build_asks_the_mcp_client_for_a_screenshot(self) -> None:
         project = self.base / "game-shot"
@@ -473,6 +487,35 @@ class PipelineTests(unittest.TestCase):
         text = Path(run.report(project)["report"]).read_text(encoding="utf-8")
         self.assertIn("It did not publish", text)
         self.assertIn("--publish", text)
+
+    def test_a_deferred_publish_failure_is_reported_in_the_thread_and_report(self) -> None:
+        fake = FakeDiscord()
+        project = self.base / "game-pubfail"
+        (project / "build").mkdir(parents=True)
+        (project / "build" / "Built.rbxlx").write_text("<roblox/>", encoding="utf-8")
+        run = self.pipeline(discord=fake)
+        run.publish = True
+        run.deferred_actions = ["publish"]
+
+        with mock.patch.object(
+            pipeline.actions,
+            "execute",
+            side_effect=pipeline.actions.ActionFailed("HTTP 403: no scope"),
+        ):
+            run.publish_place(project)
+
+        self.assertEqual(run.status, "stopped")
+        self.assertEqual(run.publish_outcome, "failed")
+        self.assertEqual(fake.alerts[-1][0], "halt")
+        self.assertEqual(
+            fake.alerts[-1][1],
+            "Deferred `publish` failed after verification: HTTP 403: no scope",
+        )
+        self.assertIn("deferred publish failed: HTTP 403: no scope", fake.sent[-1][1])
+        text = Path(run.report(project)["report"]).read_text(encoding="utf-8")
+        self.assertIn(
+            "Publishing after verification failed: HTTP 403: no scope", text
+        )
 
     def test_publish_without_a_place_stops_before_any_upload(self) -> None:
         run = self.pipeline(discord=FakeDiscord())
