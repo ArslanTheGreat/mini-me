@@ -20,26 +20,42 @@ from lib import journal, roblox  # noqa: E402
 
 
 class FakeDiscord:
-    """Records what the pipeline would send to the department channel."""
+    """Records what the pipeline would send, and to which thread."""
 
     def __init__(self) -> None:
         self.alerts: list[tuple[str, str]] = []
         self.texts: list[str] = []
+        self.threads: list[str] = []
+        self.messages: list[tuple[str | None, str]] = []
 
-    def alert(self, department: str, text: str, *, kind: str = "info") -> dict:
+    def open_thread(self, department: str, name: str) -> str:
+        self.threads.append(name)
+        return f"thread-{len(self.threads)}"
+
+    def alert(
+        self, department: str, text: str, *, kind: str = "info", thread_id: str | None = None
+    ) -> dict:
         self.alerts.append((kind, text))
-        return {"channel_id": "chan", "thread_id": None, "message_ids": ["m1"]}
+        self.messages.append((thread_id, text))
+        return {"channel_id": "chan", "thread_id": thread_id, "message_ids": ["m1"]}
 
-    def post_text(self, department: str, text: str) -> dict:
+    def post_text(
+        self, department: str, text: str, *, thread_id: str | None = None
+    ) -> dict:
         self.texts.append(text)
-        return {"channel_id": "chan", "thread_id": None, "message_ids": ["m2"]}
+        self.messages.append((thread_id, text))
+        return {"channel_id": "chan", "thread_id": thread_id, "message_ids": ["m2"]}
 
 
 class BrokenDiscord(FakeDiscord):
-    def alert(self, department: str, text: str, *, kind: str = "info") -> dict:
+    def alert(
+        self, department: str, text: str, *, kind: str = "info", thread_id: str | None = None
+    ) -> dict:
         raise pipeline.discord_bot.DiscordError("discord is down")
 
-    def post_text(self, department: str, text: str) -> dict:
+    def post_text(
+        self, department: str, text: str, *, thread_id: str | None = None
+    ) -> dict:
         raise pipeline.discord_bot.DiscordError("discord is down")
 
 
@@ -186,6 +202,39 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(verdict["verdict"], "fail")
         self.assertEqual(fake.alerts[-1][0], "playtest")
         self.assertIn("no reveal seen", fake.alerts[-1][1])
+
+    def test_a_run_posts_everything_into_one_thread_named_for_the_run(self) -> None:
+        fake = FakeDiscord()
+        run = self.pipeline(discord=fake)
+        run.run_id = "20261207T010000Z-demo"
+
+        run.post_discord("playtest", "frame review: **pass**")
+        run.post_discord("halt", "no clean build")
+        run.post_discord("info", "# Pipeline report", post_text=True)
+
+        self.assertEqual(fake.threads, ["20261207T010000Z-demo"])
+        self.assertEqual({thread for thread, _ in fake.messages}, {"thread-1"})
+        self.assertEqual(
+            [text for _, text in fake.messages],
+            ["frame review: **pass**", "no clean build", "# Pipeline report"],
+        )
+
+    def test_thread_name_is_stable_and_falls_back_to_the_slug(self) -> None:
+        run = self.pipeline(discord=FakeDiscord())
+
+        name = run.thread_name()
+
+        self.assertIn("demo", name)
+        self.assertEqual(run.thread_name(), name)
+
+    def test_a_dry_run_opens_no_thread(self) -> None:
+        fake = FakeDiscord()
+        run = self.pipeline(discord=fake)
+        run.dry_run = True
+
+        run.post_discord("halt", "cap hit")
+
+        self.assertEqual(fake.threads, [])
 
     def test_a_successful_publish_is_posted(self) -> None:
         fake = FakeDiscord()

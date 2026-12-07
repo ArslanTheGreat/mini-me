@@ -315,10 +315,22 @@ class Discord:
             },
         )
 
-    def post_text(self, department: str, text: str) -> dict[str, Any]:
+    def open_thread(self, department: str, name: str) -> str:
+        """Create the per-run thread in a department channel and return its id.
+
+        Every post of a run reuses this id, so a run is one conversation instead of a stream
+        of channel messages.
+        """
+        created = self.create_thread(self.channel_for(department), name)
+        return f"dry-thread-{name}" if self.dry_run else str(created.get("id"))
+
+    def post_text(
+        self, department: str, text: str, *, thread_id: str | None = None
+    ) -> dict[str, Any]:
         channel = self.channel_for(department)
-        ids = [self.send(channel, part).get("id") for part in chunk(text)]
-        return {"channel_id": channel, "thread_id": None, "message_ids": ids}
+        target = thread_id or channel
+        ids = [self.send(target, part).get("id") for part in chunk(text)]
+        return {"channel_id": channel, "thread_id": thread_id, "message_ids": ids}
 
     def post_digest(
         self,
@@ -344,12 +356,14 @@ class Discord:
         return {"channel_id": channel, "thread_id": thread_id, "message_ids": ids}
 
     def alert(
-        self, department: str, text: str, *, kind: str = "info"
+        self, department: str, text: str, *, kind: str = "info", thread_id: str | None = None
     ) -> dict[str, Any]:
         prefix = ALERT_PREFIXES.get(kind, ALERT_PREFIXES["info"])
         channel = self.channel_for(department)
-        message = self.send(channel, f"{prefix} **{department}** — {text.strip()[:MESSAGE_LIMIT]}")
-        return {"channel_id": channel, "thread_id": None, "message_ids": [message.get("id")]}
+        message = self.send(
+            thread_id or channel, f"{prefix} **{department}** — {text.strip()[:MESSAGE_LIMIT]}"
+        )
+        return {"channel_id": channel, "thread_id": thread_id, "message_ids": [message.get("id")]}
 
 
 def _http_transport(token: str, *, timeout: int = 15) -> Transport:

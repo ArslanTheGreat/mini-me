@@ -127,6 +127,8 @@ class Pipeline:
         self.rules_path = rules_path
         self.author = author
         self._discord_client = discord
+        self._thread_id: str | None = None
+        self._thread_name: str | None = None
         self.run_id: str | None = None
 
         self.stages: list[dict[str, Any]] = []
@@ -167,8 +169,25 @@ class Pipeline:
             return None
         return self._discord_client
 
+    def thread_name(self) -> str:
+        """The run's thread name: the run id once known, else a stamp and the slug."""
+        if self._thread_name is None:
+            stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+            self._thread_name = self.run_id or f"{stamp}-{self.slug or 'pipeline'}"
+        return self._thread_name
+
+    def _run_thread(self, client: Any) -> str:
+        """Open the run's thread on first use and reuse it for every later post."""
+        if self._thread_id is None:
+            self._thread_id = client.open_thread(self.department, self.thread_name())
+        return self._thread_id
+
     def post_discord(self, kind: str, text: str, *, post_text: bool = False) -> None:
-        """Post to the department channel; a Discord problem never fails the pipeline."""
+        """Post into the run's own thread; a Discord problem never fails the pipeline.
+
+        One thread per run keeps the department channel readable: the verdict, publish
+        result, halt and full report of a run all land in the same conversation.
+        """
         if self.dry_run:
             journal.log_event(
                 "discord_skipped",
@@ -184,10 +203,11 @@ class Pipeline:
         if client is None:
             return
         try:
+            thread = self._run_thread(client)
             if post_text:
-                result = client.post_text(self.department, text)
+                result = client.post_text(self.department, text, thread_id=thread)
             else:
-                result = client.alert(self.department, text, kind=kind)
+                result = client.alert(self.department, text, kind=kind, thread_id=thread)
         except discord_bot.DiscordError as exc:
             journal.log_event(
                 "discord_notify_failed",
@@ -201,10 +221,14 @@ class Pipeline:
             return
         journal.log_event(
             "discord_notified",
-            f"{kind} posted to Discord",
+            f"{kind} posted to the run thread",
             actor=self.author,
             department=self.department,
-            payload={"kind": kind, "messages": len(result.get("message_ids") or [])},
+            payload={
+                "kind": kind,
+                "thread": thread,
+                "messages": len(result.get("message_ids") or []),
+            },
             db_path=self.db_path,
             md_path=self.md_path,
         )

@@ -174,9 +174,9 @@ The dashboard shows per-run model spend (from each run's saved state, both `stat
 `state/pipeline/runs`) next to the department month-to-date figures, and serves it at
 `/api/runs`. Discord needs `DISCORD_BOT_TOKEN` and `DISCORD_GUILD_ID`; `discord.py setup`
 creates one channel per Shield department under a category and every run opens its own thread
-there, so each idea has its own section of conversations. The pipeline posts its playtest
-verdict, publish result and any halt into the department channel, then the full report as the
-closing message, so a pipeline run is visible without opening the digest. A `--dry-run`
+there, so each idea has its own section of conversations. The pipeline opens one thread per
+run and posts its playtest verdict, publish result and any halt into it, then the full report
+as the closing message, so a run is one conversation and the channel stays quiet. A `--dry-run`
 pipeline journals `discord_skipped` instead of posting. A Discord or webhook failure is
 journaled and never fails a run.
 

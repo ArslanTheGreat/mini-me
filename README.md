@@ -30,7 +30,7 @@ document ─► initiative ─► evidence brief ─► plan queue ─► build 
 | Verify | `scripts/lib/roblox.py` | `luau-analyze --!strict`, `luau` specs, `selene` lint |
 | Playtest | `scripts/playtest/` | Studio MCP client (or Windows capture harness) → verdict + captures + `review.json` |
 | Publish | `scripts/lib/actions.py` | Roblox Open Cloud publish, gated by Shield |
-| Report | `scripts/pipeline.py` | `digests/pipeline-<stamp>-<slug>.md`, posted to the department channel |
+| Report | `scripts/pipeline.py` | `digests/pipeline-<stamp>-<slug>.md`, posted into the run's thread in its department channel |
 
 One command chains those: `python3 scripts/pipeline.py run proposal.pdf --department roblox`.
 

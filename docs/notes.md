@@ -25,8 +25,9 @@ way. Read this before the first real night.
   API without approved research access, so they are recorded as skipped, never scraped.
 - **Discord mirrors the Shield departments.** One channel per department means the
   notification surface cannot drift from the policy: `roblox`, `ai-videos`, `clipping`,
-  `tiktok-shop`, `trading`. Every run gets its own thread inside its channel; the pipeline
-  posts its playtest verdict, publish result, halt and final report into the channel.
+  `tiktok-shop`, `trading`. Every pipeline run opens one thread in its channel and posts its
+  playtest verdict, publish result, halt and final report into that thread, so the channel
+  itself stays quiet and a run reads as one conversation.
 - **Dry runs are silent.** A `--dry-run` pipeline journals `discord_skipped` instead of
   posting, and never touches a credential.
 - **A halted queue stops the pipeline.** Earlier, a queue that halted on a cap or an
@@ -95,7 +96,7 @@ Secrets live in `.env`, which is gitignored and never read into the journal or l
 4. One dry run end to end: `python3 scripts/pipeline.py run initiatives/hidden-gems.md --dry-run`.
 5. One real run with models, playtest and publish:
    `python3 scripts/pipeline.py run initiatives/hidden-gems.md --playtest --publish`.
-6. Check the department channel: report, verdict, publish result. Check
+6. Check the run's thread in its department channel: verdict, publish result, report. Check
    `journal/log.md` for the same events.
 
 ## Known gaps

@@ -200,6 +200,31 @@ class PostingTests(unittest.TestCase):
         self.assertIsNone(result["thread_id"])
         self.assertFalse([call for call in transport.calls if call[1].endswith("/threads")])
 
+    def test_open_thread_creates_one_named_thread_in_the_channel(self) -> None:
+        transport = FakeTransport()
+
+        thread_id = client(transport, self.state).open_thread(
+            "roblox", "20261207T010000Z-demo"
+        )
+
+        thread_calls = [call for call in transport.calls if call[1].endswith("/threads")]
+        self.assertEqual(len(thread_calls), 1)
+        self.assertEqual(thread_calls[0][1], "/channels/chan-roblox/threads")
+        self.assertEqual(thread_calls[0][2]["name"], "20261207T010000Z-demo")
+        self.assertEqual(thread_id, "thread-1")
+
+    def test_alert_and_text_go_into_the_given_thread(self) -> None:
+        transport = FakeTransport()
+        bot = client(transport, self.state)
+
+        bot.alert("roblox", "cap hit", kind="halt", thread_id="thread-9")
+        bot.post_text("roblox", "# report", thread_id="thread-9")
+
+        paths = [path for _, path, _ in transport.calls]
+        self.assertEqual(
+            paths, ["/channels/thread-9/messages", "/channels/thread-9/messages"]
+        )
+
     def test_alert_kinds_carry_a_prefix(self) -> None:
         transport = FakeTransport()
         client(transport, self.state).alert("roblox", "cap hit", kind="spend")
