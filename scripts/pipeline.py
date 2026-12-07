@@ -50,9 +50,11 @@ PROJECTS_DIR = ROOT / "projects"
 PLAYTEST_PS1 = ROOT / "scripts" / "playtest" / "run_playtest.ps1"
 REVIEW_CLI = ROOT / "scripts" / "playtest" / "review_captures.py"
 MCP_CLI = ROOT / "scripts" / "playtest" / "mcp_playtest.py"
+BUILD_SHOT_CLI = ROOT / "scripts" / "playtest" / "build_shot.py"
 EVIDENCE_LIMIT = 12_000
 MEDIA_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".mp4", ".webm", ".mov"}
 MAX_MEDIA = 4
+PROGRESS_LINES = 12
 
 
 class PipelineError(Exception):
@@ -147,6 +149,8 @@ class Pipeline:
         self._discord_client = discord
         self._thread_id: str | None = None
         self._thread_name: str | None = None
+        self._progress_id: str | None = None
+        self._progress_lines: list[str] = []
         self.run_id: str | None = None
 
         self.stages: list[dict[str, Any]] = []
@@ -199,6 +203,62 @@ class Pipeline:
         if self._thread_id is None:
             self._thread_id = client.open_thread(self.department, self.thread_name())
         return self._thread_id
+
+    def progress(self, line: str) -> None:
+        """Keep one progress message per run, edited in place as stages complete.
+
+        One edited message reads as a live status line rather than a stream of alerts, and it
+        stays at the top of the thread instead of being buried by later posts.
+        """
+        stamp = time.strftime("%H:%M:%SZ", time.gmtime())
+        self._progress_lines.append(f"{stamp} · {line}")
+        self._progress_lines = self._progress_lines[-PROGRESS_LINES:]
+        state = "in progress" if self.status == "running" else self.status
+        text = "\n".join(
+            [f"**Run `{self.thread_name()}` — {state}**", ""]
+            + [f"- {item}" for item in self._progress_lines]
+        )[: discord_bot.MESSAGE_LIMIT]
+        if self.dry_run:
+            journal.log_event(
+                "discord_skipped",
+                "progress not posted in a dry run",
+                actor=self.author,
+                department=self.department,
+                payload={"line": line},
+                db_path=self.db_path,
+                md_path=self.md_path,
+            )
+            return
+        client = self._discord()
+        if client is None:
+            return
+        try:
+            thread = self._run_thread(client)
+            if self._progress_id is None:
+                message = client.send(thread, text)
+                self._progress_id = str(message.get("id") or "") or None
+            else:
+                client.edit_message(thread, self._progress_id, text)
+        except discord_bot.DiscordError as exc:
+            journal.log_event(
+                "discord_notify_failed",
+                f"progress: {exc}"[:300],
+                actor=self.author,
+                department=self.department,
+                db_path=self.db_path,
+                md_path=self.md_path,
+            )
+            self._progress_id = None  # a deleted message must not block later updates
+            return
+        journal.log_event(
+            "discord_progress",
+            "progress message updated",
+            actor=self.author,
+            department=self.department,
+            payload={"thread": thread, "lines": len(self._progress_lines)},
+            db_path=self.db_path,
+            md_path=self.md_path,
+        )
 
     def post_discord(self, kind: str, text: str, *, post_text: bool = False) -> None:
         """Post into the run's own thread; a Discord problem never fails the pipeline.
@@ -466,6 +526,39 @@ class Pipeline:
         builds = sorted((project / "build").glob("*.rbxl*"), key=lambda p: p.stat().st_mtime)
         return builds[-1] if builds else None
 
+    def capture_build(self, project: Path) -> Path | None:
+        """One edit-mode screenshot of the built place, when an MCP client can take it.
+
+        Verification says the place compiles, not what it looks like, so runs without a
+        playtest still leave a picture in the thread. Studio is the only thing that can render
+        a `.rbxlx`, which is why this goes through the same MCP client the playtest uses; with
+        no client the run simply goes without, and says so in the journal.
+        """
+        if self.dry_run:
+            return None
+        if not os.environ.get("LEAD_MCP_PLAYTEST_CMD", "").strip():
+            self.note(
+                "build_shot_skipped",
+                "no MCP client: set LEAD_MCP_PLAYTEST_CMD for build screenshots",
+            )
+            return None
+        place = self.place_file(project)
+        if place is None:
+            return None
+        out = project / "captures"
+        out.mkdir(parents=True, exist_ok=True)
+        proc = _suite(str(BUILD_SHOT_CLI), str(place), "--out", str(out), timeout=1800)
+        if proc.returncode != 0:
+            detail = (proc.stderr or proc.stdout or "").strip()[-300:]
+            self.note("build_shot_skipped", detail or f"exit {proc.returncode}")
+            return None
+        shot = out / "build.png"
+        if not shot.is_file() or shot.stat().st_size <= 0:
+            self.note("build_shot_skipped", "the client reported success but wrote no image")
+            return None
+        self.note("build_shot", f"screenshot at {shot.relative_to(project)}", path=str(shot))
+        return shot
+
     def resolve_playtest_backend(self) -> str | None:
         """Which playtest path this host can actually run.
 
@@ -670,34 +763,32 @@ class Pipeline:
                     f"run {result['run_id']} halted; see {Path(result['digest']).name}"
                 )
                 break
-            self.post_discord(
-                "info",
-                f"Milestone: queued **{len(result.get('tasks') or [])}** task(s) for "
-                f"`{self.slug}` — iteration {iteration}, run `{result['run_id']}`.",
+            self.progress(
+                f"queued **{len(result.get('tasks') or [])}** task(s) — iteration {iteration}"
             )
             written = self.materialize(result, project, title)
-            self.post_discord(
-                "info",
-                f"Milestone: **{len(written)}** Luau file(s) written into `{project.name}`; "
-                "building and checking now.",
+            self.progress(
+                f"**{len(written)}** Luau file(s) written into `{project.name}`; building and "
+                "checking"
             )
             verification = self.verify(project)
             if verification is None:
                 break
             defects = [f"{item.tool}: {item.detail(200)}" for item in verification.failures()]
             if defects:
-                self.post_discord(
-                    "info",
-                    f"Checks failed: {len(defects)} defect(s) in iteration {iteration}; "
-                    "starting the fix cycle.",
+                self.progress(
+                    f"{len(defects)} check defect(s) in iteration {iteration}; starting the "
+                    "fix cycle"
                 )
                 plan_source = self.fix_brief(evidence, iteration, defects)
                 iteration += 1
                 continue
-            self.post_discord(
-                "info",
-                f"Milestone: build, strict Luau and specs passed (iteration {iteration}).",
-            )
+            self.progress(f"build, strict Luau and specs passed (iteration {iteration})")
+            if not self.playtest:
+                shot = self.capture_build(project)
+                if shot is not None:
+                    self.progress("build screenshot attached")
+                    self.post_media(f"Build preview — `{self.slug}`", [shot])
 
             verdict = self.run_playtest(project)
             if verdict is None:
@@ -720,6 +811,9 @@ class Pipeline:
             self.status = "complete"
         if self.status == "stopped":
             self.post_discord("halt", self.reason or "pipeline stopped")
+        self.progress(
+            f"finished: **{self.status}**" + (f" — {self.reason}" if self.reason else "")
+        )
         summary = self.report(project)
         self.announce_report(summary)
         return summary

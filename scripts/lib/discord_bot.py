@@ -355,6 +355,14 @@ class Discord:
             {"content": content, "allowed_mentions": {"parse": []}},
         )
 
+    def edit_message(self, channel_id: str, message_id: str, content: str) -> dict[str, Any]:
+        """Rewrite one of our own messages, so a run can keep a single progress post."""
+        return self.request(
+            "PATCH",
+            f"/channels/{channel_id}/messages/{message_id}",
+            {"content": content, "allowed_mentions": {"parse": []}},
+        )
+
     def create_thread(self, channel_id: str, name: str) -> dict[str, Any]:
         clean = re.sub(r"\s+", "-", name.strip())[:100] or "run"
         return self.request(

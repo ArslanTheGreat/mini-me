@@ -28,6 +28,16 @@ class FakeDiscord:
         self.threads: list[str] = []
         self.messages: list[tuple[str | None, str]] = []
         self.media: list[tuple[list[Path], str, str | None]] = []
+        self.sent: list[tuple[str, str]] = []
+        self.edits: list[tuple[str, str, str]] = []
+
+    def send(self, channel_id: str, content: str) -> dict:
+        self.sent.append((channel_id, content))
+        return {"id": "m-progress"}
+
+    def edit_message(self, channel_id: str, message_id: str, content: str) -> dict:
+        self.edits.append((channel_id, message_id, content))
+        return {"id": message_id}
 
     def open_thread(self, department: str, name: str) -> str:
         self.threads.append(name)
@@ -294,6 +304,56 @@ class PipelineTests(unittest.TestCase):
         picked = pipeline.media_candidates(out)
 
         self.assertEqual([path.name for path in picked], ["00.png", "01.png", "02.png", "03.png"])
+
+    def test_progress_keeps_one_edited_message_per_run(self) -> None:
+        fake = FakeDiscord()
+        run = self.pipeline(discord=fake)
+        run.run_id = "20261207T010000Z-demo"
+
+        run.progress("queued 2 task(s)")
+        run.progress("build passed")
+
+        self.assertEqual(len(fake.sent), 1)
+        self.assertEqual(len(fake.edits), 1)
+        self.assertEqual(fake.edits[0][1], "m-progress")
+        self.assertIn("queued 2 task(s)", fake.edits[0][2])
+        self.assertIn("build passed", fake.edits[0][2])
+        self.assertIn("20261207T010000Z-demo", fake.edits[0][2])
+
+    def test_capture_build_asks_the_mcp_client_for_a_screenshot(self) -> None:
+        project = self.base / "game-shot"
+        (project / "build").mkdir(parents=True)
+        (project / "build" / "Demo.rbxlx").write_text("<roblox/>", encoding="utf-8")
+        writer = self.base / "shot.py"
+        writer.write_text(
+            "import pathlib, sys\n"
+            "out = pathlib.Path(sys.argv[1])\n"
+            "(out / 'build.png').write_bytes(b'\\x89PNG\\r\\n\\x1a\\n-demo')\n",
+            encoding="utf-8",
+        )
+        run = self.pipeline(discord=FakeDiscord())
+
+        with mock.patch.dict(
+            os.environ,
+            {"LEAD_MCP_PLAYTEST_CMD": f"{sys.executable} {writer} {{out}}"},
+        ):
+            shot = run.capture_build(project)
+
+        self.assertIsNotNone(shot)
+        self.assertEqual(shot.name, "build.png")
+        self.assertIn("build_shot", [stage["stage"] for stage in run.stages])
+
+    def test_capture_build_is_skipped_without_an_mcp_client(self) -> None:
+        project = self.base / "game-noshot"
+        (project / "build").mkdir(parents=True)
+        (project / "build" / "Demo.rbxlx").write_text("<roblox/>", encoding="utf-8")
+        run = self.pipeline(discord=FakeDiscord())
+
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("LEAD_MCP_PLAYTEST_CMD", None)
+            self.assertIsNone(run.capture_build(project))
+
+        self.assertIn("build_shot_skipped", [stage["stage"] for stage in run.stages])
 
     def test_a_successful_publish_is_posted(self) -> None:
         fake = FakeDiscord()

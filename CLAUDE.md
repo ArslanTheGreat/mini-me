@@ -177,9 +177,11 @@ creates one channel per Shield department under a category and every run opens i
 there, so each idea has its own section of conversations. The pipeline opens one thread per
 run and posts its playtest verdict, publish result and any halt into it, then the full report
 as the closing message, so a run is one conversation and the channel stays quiet. Along the way
-it posts a milestone line when the queue is planned, when files are materialized and when the
-build checks pass, and it uploads the playtest's screenshots (and clip, when the backend
-recorded one) into the same thread, so progress is visible from Discord. A `--dry-run`
+it keeps one progress message in the thread and edits it as the queue is planned, files are
+materialized and the build checks pass; it uploads the playtest's screenshots (and clip, when
+the backend recorded one) into the same thread; and, for a run with no playtest, it takes one
+edit-mode screenshot of the verified build through the Studio MCP client (`build_shot.py`), so
+progress is visible from Discord. A `--dry-run`
 pipeline journals `discord_skipped` instead of posting. A Discord or webhook failure is
 journaled and never fails a run.
 
