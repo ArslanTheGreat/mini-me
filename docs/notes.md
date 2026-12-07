@@ -1,0 +1,107 @@
+# Operator notes
+
+Things that are not obvious from the code, including the decisions and why they went that
+way. Read this before the first real night.
+
+## Decisions
+
+- **The shield became a policy mode, not a removal.** `autopilot` (the shipped default)
+  executes publish, upload and purchase after review and journals each attempt;
+  `strict` demands a single-use token. Deleting the gate would have removed the audit trail
+  and the caps with it. What stayed enforced in *both* modes: spend caps and halts,
+  prohibited actions, unknown departments or actions, and simulation-only trading.
+- **A digest is a claim, so it must say what it did not prove.** Every report has a
+  "not proven" section: no playtest backend, missing key, skipped source. A missing tool is
+  `skipped`, never `passed`.
+- **Playtest uses Studio's own MCP server.** `mcp` hands the place to Roblox Studio through
+  an MCP-capable model client, which plays it, sees the viewport through `screen_capture`
+  and reads `get_console_output`. If that client's model is multimodal, no separate vision
+  model is needed. The older PowerShell + ffmpeg harness remains as the fallback.
+- **Spend is priced from the route, not estimated globally.** `pricing.input_usd_per_1k_tokens`
+  and `output…` sit in `config/routing_config.json`; tokens are estimated at chars/4. Shipped
+  rates are `0` because the planned tiers are flat-rate or local — set real list prices for
+  any metered model, or a live run will journal `spend_pricing_missing` and show $0.
+- **Short-form research is YouTube Shorts only.** TikTok and Instagram have no public trends
+  API without approved research access, so they are recorded as skipped, never scraped.
+- **Discord mirrors the Shield departments.** One channel per department means the
+  notification surface cannot drift from the policy: `roblox`, `ai-videos`, `clipping`,
+  `tiktok-shop`, `trading`. Every run gets its own thread inside its channel; the pipeline
+  posts its playtest verdict, publish result, halt and final report into the channel.
+- **Dry runs are silent.** A `--dry-run` pipeline journals `discord_skipped` instead of
+  posting, and never touches a credential.
+- **A halted queue stops the pipeline.** Earlier, a queue that halted on a cap or an
+  escalation still let the pipeline verify and publish a partial build, then report
+  `complete`. It now stops with the halt reason and posts it.
+- **No third-party service was adopted for research.** A news API was evaluated and
+  rejected: news-only, paid, and a poor fit for game trends. The live sources are Roblox's
+  own discovery endpoints, GitHub, and YouTube.
+
+## Environment
+
+Everything is optional; a missing key downgrades a stage to `skipped` with a reason.
+
+| Variable | Unlocks |
+|---|---|
+| `LEAD_ORCHESTRATOR_CMD`, `LEAD_TIER1_CMD`, `LEAD_TIER2_CMD` | Live model runs (`{model}`, `{prompt_file}` placeholders) |
+| `DISCORD_BOT_TOKEN`, `DISCORD_GUILD_ID`, `DISCORD_CATEGORY` | Channel setup, per-run threads, pipeline posts |
+| `LEAD_DISCORD_WEBHOOK` | The older single-webhook digest relay |
+| `ROBLOX_API_KEY`, `ROBLOX_UNIVERSE_ID`, `ROBLOX_PLACE_ID` | Open Cloud publish (scope `universe-places:write`) |
+| `YOUTUBE_API_KEY` | Shorts trend research |
+| `GITHUB_TOKEN` | Higher GitHub rate limit (research works unauthenticated) |
+| `LEAD_MCP_PLAYTEST_CMD` | The MCP playtest backend |
+| `LEAD_VISION_CMD` | The capture-review fallback backend |
+| `LEAD_DASHBOARD_TOKEN` | The localhost operator panel |
+
+Secrets live in `.env`, which is gitignored and never read into the journal or logs.
+
+## Gotchas
+
+1. **Neither playtest backend runs on Linux.** Studio and the PowerShell recorder are Windows
+   only; on Linux the pipeline reports `playtest_unavailable` rather than guessing.
+2. **The MCP client must be multimodal**, and Roblox Studio's MCP server must already be
+   configured for it. The command template is `claude -p {prompt_file}`-shaped; the pipeline
+   passes a prompt that tells the client to run the playtest and return JSON.
+3. **Discord setup runs once.** `python3 scripts/discord.py setup` writes
+   `state/discord/channels.json`; it is idempotent and reuses channels by name under the
+   category. The mapping is local state, not committed.
+4. **Thread names are run ids**, so two runs never collide, and a re-post for the same run
+   creates a second thread rather than editing the first.
+5. **`--notify` is separate from the Discord bot.** The pipeline only relays each run's
+   overnight digest when you pass `--notify`; the overnight runner relays by default and
+   `--no-notify` turns it off. The pipeline's own report, verdict, publish and halt posts
+   go out whenever the bot is configured.
+6. **The dashboard reads two state trees** — `state/runs` and `state/pipeline/runs` — because
+   overnight runs and pipeline runs write to different places.
+7. **The ledger is append-only by trigger.** If you need to correct a record, add an event;
+   do not try to UPDATE the table.
+8. **Tools live in `.tools/`** (42 MB, gitignored): rojo 7.7.1, luau/luau-analyze 0.749,
+   selene 0.33.0. `scripts/setup_tools.sh` re-downloads them.
+
+## Costs
+
+- Caps are per department, per month, enforced in code: roblox $25, ai-videos $20, clipping
+  $10, tiktok-shop $25, trading $5. Ad credits exist only for roblox (200/month, 20/day) and
+  are off until a playthrough sign-off is logged.
+- Flat-rate tiers ($0 API) and local models do not consume the cap; only metered calls at
+  configured prices do.
+- Hitting a cap freezes the department until `python3 scripts/lead.py resume --department …`.
+
+## First real night
+
+1. `cp .env.example .env` and fill the keys you actually have.
+2. `python3 scripts/setup_tools.sh` (once), then `python3 scripts/discord.py setup` (once).
+3. `python3 scripts/lead.py init` and `python3 scripts/lead.py status` — confirm mode, caps
+   and no stale halts.
+4. One dry run end to end: `python3 scripts/pipeline.py run initiatives/hidden-gems.md --dry-run`.
+5. One real run with models, playtest and publish:
+   `python3 scripts/pipeline.py run initiatives/hidden-gems.md --playtest --publish`.
+6. Check the department channel: report, verdict, publish result. Check
+   `journal/log.md` for the same events.
+
+## Known gaps
+
+- Discord is outbound only; there are no slash commands for approve/halt/resume yet.
+- `pipeline.py` has no `resume`; only the overnight queue does. A stopped pipeline is re-run.
+- The report is posted as messages, not as a file attachment.
+- A failed publish stops the run; there is no automatic retry with backoff.
+- Phase-2 departments are playbooks and caps only — no scripts yet.
