@@ -716,10 +716,18 @@ class Pipeline:
     def publish_place(self, project: Path) -> None:
         if not self.publish:
             return
+        # Publish exactly the place that just passed verification, rather than whatever
+        # `find_place_file` would pick out of the project directory.
+        place = self.place_file(project)
+        if place is None:
+            self.status = "stopped"
+            self.reason = "no built place to publish"
+            self.note("publish_failed", "no .rbxlx/.rbxl under the project's build directory")
+            return
         try:
             result = actions.execute(
                 "publish",
-                project,
+                place,
                 department=self.department,
                 note="pipeline publish",
                 dry_run=self.dry_run,

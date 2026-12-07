@@ -63,8 +63,10 @@ Secrets live in `.env`, which is gitignored and never read into the journal or l
 1. **Neither playtest backend runs on Linux.** Studio and the PowerShell recorder are Windows
    only; on Linux the pipeline reports `playtest_unavailable` rather than guessing.
 2. **The MCP client must be multimodal**, and Roblox Studio's MCP server must already be
-   configured for it. The command template is `claude -p {prompt_file}`-shaped; the pipeline
-   passes a prompt that tells the client to run the playtest and return JSON.
+   configured for it. The command template feeds the prompt in on stdin —
+   `sh -c "cat {prompt_file} | claude -p"` — because `{prompt_file}` is a *path*: putting it
+   straight on the command line would hand the client a filename instead of the prompt. The
+   pipeline writes that prompt to tell the client to run the playtest and return JSON.
 3. **Discord setup runs once.** `python3 scripts/discord.py setup` writes
    `state/discord/channels.json`; it is idempotent and reuses channels by name under the
    category. The mapping is local state, not committed.

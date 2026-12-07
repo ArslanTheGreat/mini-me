@@ -379,15 +379,32 @@ class PipelineTests(unittest.TestCase):
         fake = FakeDiscord()
         run = self.pipeline(discord=fake)
         run.publish = True
+        project = self.base / "game"
+        (project / "build").mkdir(parents=True)
+        place = project / "build" / "Game.rbxlx"
+        place.write_text("<roblox/>", encoding="utf-8")
         result = pipeline.actions.ActionResult(
             action="publish", ok=True, detail="ok", version_number=7
         )
 
-        with mock.patch.object(pipeline.actions, "execute", return_value=result):
-            run.publish_place(self.base / "game")
+        with mock.patch.object(pipeline.actions, "execute", return_value=result) as execute:
+            run.publish_place(project)
 
+        # The place that was verified is the one uploaded, not a directory scan.
+        self.assertEqual(execute.call_args[0][1], place)
         self.assertEqual(fake.alerts[-1][0], "action")
         self.assertIn("version **7**", fake.alerts[-1][1])
+
+    def test_publish_without_a_place_stops_before_any_upload(self) -> None:
+        run = self.pipeline(discord=FakeDiscord())
+        run.publish = True
+
+        with mock.patch.object(pipeline.actions, "execute") as execute:
+            run.publish_place(self.base / "empty-game")
+
+        execute.assert_not_called()
+        self.assertEqual(run.status, "stopped")
+        self.assertEqual(run.reason, "no built place to publish")
 
     def test_a_discord_failure_is_journaled_not_raised(self) -> None:
         run = self.pipeline(discord=BrokenDiscord())

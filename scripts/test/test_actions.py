@@ -7,6 +7,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 import unittest
 import urllib.error
 from pathlib import Path
@@ -220,6 +221,35 @@ class ActionsTests(unittest.TestCase):
                     "publish", self.artifact, department="roblox", db_path=self.db, opener=opener
                 )
         self.assertIn("numeric", str(ctx.exception))
+        self.assertEqual(opener.calls, [])
+
+    def test_a_place_older_than_the_artifact_is_ignored(self) -> None:
+        place = self.place()
+        os.utime(place, (time.time() - 600, time.time() - 600))
+
+        self.assertIsNone(actions.find_place_file(self.artifact))
+        # An explicit cutoff lets a caller accept a build from before the artifact.
+        self.assertEqual(actions.find_place_file(self.artifact, since=0), place)
+
+    def test_the_newest_place_built_after_the_artifact_wins(self) -> None:
+        old = self.place("old.rbxlx")
+        os.utime(old, (time.time() - 600, time.time() - 600))
+        fresh = self.place("new.rbxlx")
+
+        self.assertEqual(actions.find_place_file(self.artifact), fresh)
+
+    def test_publishing_refuses_a_stale_place(self) -> None:
+        place = self.place()
+        os.utime(place, (time.time() - 600, time.time() - 600))
+        opener = FakeOpener()
+
+        with mock.patch.dict(os.environ, CREDS, clear=False):
+            with self.assertRaises(actions.ActionUnavailable) as ctx:
+                actions.execute(
+                    "publish", self.artifact, department="roblox", db_path=self.db, opener=opener
+                )
+
+        self.assertIn("no built place file", str(ctx.exception))
         self.assertEqual(opener.calls, [])
 
     def test_find_place_file_prefers_the_artifact_itself(self) -> None:

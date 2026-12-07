@@ -75,17 +75,29 @@ Opener = Callable[..., Any]
 
 
 # ------------------------------------------------------------------ place files
-def find_place_file(artifact: str | Path | None) -> Path | None:
-    """Locate the built place next to the task artifact.
+#: Filesystem timestamps are coarse on some platforms; a build a moment "before" its own
+#: artifact is not stale evidence, while one from an earlier run is minutes or hours older.
+STAMP_TOLERANCE = 1.0
 
-    A worker writes Markdown, not binary, so the build stage drops `*.rbxlx` beside it. The
-    newest place file under the artifact's directory wins.
+
+def find_place_file(
+    artifact: str | Path | None, *, since: float | None = None
+) -> Path | None:
+    """Locate the built place that belongs to this artifact.
+
+    A worker writes Markdown, not binary, so the build stage drops `*.rbxlx` beside it. Only a
+    place at least as new as the artifact it was built from counts: publishing is
+    irreversible, and an older build left in the same directory is not this run's evidence.
+    Pass `since` to state the cutoff explicitly when the artifact is a directory.
     """
     if not artifact:
         return None
     path = Path(artifact)
     if path.suffix.lower() in PLACE_SUFFIXES and path.is_file():
         return path
+    reference = since
+    if reference is None and path.is_file():
+        reference = path.stat().st_mtime
     if path.is_dir():
         directory = path
     elif path.is_file():
@@ -100,6 +112,9 @@ def find_place_file(artifact: str | Path | None) -> Path | None:
         for candidate in directory.rglob("*")
         if candidate.suffix.lower() in PLACE_SUFFIXES and candidate.is_file()
     ]
+    if reference is not None:
+        cutoff = reference - STAMP_TOLERANCE
+        candidates = [c for c in candidates if c.stat().st_mtime >= cutoff]
     if not candidates:
         return None
     return max(candidates, key=lambda candidate: candidate.stat().st_mtime)
