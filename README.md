@@ -100,8 +100,9 @@ model pricing and the over-cap halt; the unattended queue with resume; document 
 the live research brief; the Rojo/Luau/Selene toolchain and a real `.rbxlx`; the full
 pipeline dry run; the dashboard's per-run spend view; the Discord bot against the live guild
 (threads, progress edits and alerts); and a real Roblox Open Cloud publish — Hidden Gems went
-live as place versions 7, 10 and 11 on 2026-12-07 after a Studio save lock cleared (versions 10
-and 11 are the save-safety, discovery and persistence passes).
+live as place versions 7 and 10–12 on 2026-12-07 after a Studio save lock cleared (10–12 are the
+save-safety, discovery, persistence and HUD passes). The private test place is
+<https://www.roblox.com/games/10782124458>.
 
 Not yet exercised: either playtest backend, the vision review, YouTube Shorts (needs
 `YOUTUBE_API_KEY`), and any live model run. Hidden Gems is compiled, not played: no Studio,

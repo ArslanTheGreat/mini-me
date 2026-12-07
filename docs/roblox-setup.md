@@ -6,8 +6,8 @@ the first place.
 
 This page is written from the code in this repo (`scripts/lib/actions.py`,
 `scripts/pipeline.py`, `scripts/playtest/`) and Roblox's current documentation. The publishing
-path was exercised with a real Open Cloud key on 2026-12-07 (Hidden Gems, place versions 7, 10
-and 11); the
+path was exercised with a real Open Cloud key on 2026-12-07 (Hidden Gems, place versions 7 and
+10–12); the
 Studio playtest path still has **not** been run from this repo. See
 [What is proven](../README.md#what-is-and-is-not-proven) for what has actually been exercised.
 Steps that are easy to get wrong carry the error you will see when they are wrong.

@@ -4,9 +4,10 @@ An original mining-and-collection prototype for Roblox, built from
 `initiatives/hidden-gems.md`. One small map, six crystal veins, four living gem miners and a
 pickaxe upgrade pad. No imported assets, no remotes: the server owns every reward.
 
-Published to the operator's private test experience as version 11 on 2026-12-07 (version 7 was
-the first slice; versions 10 and 11 added the save-safety, discovery and persistence work). It
-has not been playtested yet.
+Published to the operator's private test experience as version 12 on 2026-12-07 (version 7 was
+the first slice; versions 10–12 added save safety, discovery, persistence and HUD polish). It
+has not been playtested yet. The place is private; open it with the operator's account at
+<https://www.roblox.com/games/10782124458>.
 
 ## The loop
 

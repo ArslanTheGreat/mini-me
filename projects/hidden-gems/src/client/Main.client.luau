@@ -21,7 +21,8 @@ local PANEL = Color3.fromRGB(12, 16, 28)
 local gui = Instance.new("ScreenGui")
 gui.Name = "HiddenGemsHUD"
 gui.ResetOnSpawn = false
-gui.IgnoreGuiInset = true
+-- Respect the Roblox topbar and device safe area instead of drawing underneath it.
+gui.IgnoreGuiInset = false
 gui.DisplayOrder = 10
 gui.Parent = playerGui
 
@@ -107,11 +108,16 @@ for index, rarity in Mining.rarities() do
 	collectionLabels[index].Name = gem.id
 end
 
+local function viewport_width(): number
+	local camera = workspace.CurrentCamera
+	return if camera then camera.ViewportSize.X else 1280
+end
+
 local hint = Instance.new("Frame")
 hint.Name = "Hint"
 hint.AnchorPoint = Vector2.new(0.5, 1)
 hint.Position = UDim2.new(0.5, 0, 1, -24)
-hint.Size = UDim2.fromOffset(470, 40)
+hint.Size = UDim2.fromOffset(math.clamp(viewport_width() - 32, 300, 470), 40)
 hint.BackgroundColor3 = PANEL
 hint.BackgroundTransparency = 0.15
 hint.BorderSizePixel = 0
@@ -132,6 +138,14 @@ local hintLabel = make_label(
 )
 hintLabel.TextXAlignment = Enum.TextXAlignment.Center
 
+local function fit_hint()
+	hint.Size = UDim2.fromOffset(math.clamp(viewport_width() - 32, 300, 470), 40)
+end
+fit_hint()
+if workspace.CurrentCamera then
+	workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fit_hint)
+end
+
 local activeToast: Frame? = nil
 local toastSerial = 0
 
@@ -149,7 +163,7 @@ local function show_toast(message: string, accentColor: Color3?)
 	local toast = Instance.new("Frame")
 	toast.AnchorPoint = Vector2.new(0.5, 0)
 	toast.Position = UDim2.new(0.5, 0, 0, 74)
-	toast.Size = UDim2.fromOffset(560, height)
+	toast.Size = UDim2.fromOffset(math.clamp(viewport_width() - 32, 300, 560), height)
 	toast.BackgroundColor3 = PANEL
 	toast.BackgroundTransparency = 0.06
 	toast.BorderSizePixel = 0

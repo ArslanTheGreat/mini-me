@@ -98,7 +98,9 @@ Secrets live in `.env`, which is gitignored and never read into the journal or l
    20 minutes after the place closes. Close the place in Studio and retry. `actions.py` appends
    that hint to the 409 error; the pipeline still stops rather than retrying automatically. The
    Hidden Gems publish on 2026-12-07 failed three times this way and succeeded on the fourth
-   request after the lock cleared (version 7; later passes published versions 10 and 11).
+   request after the lock cleared (version 7; later passes published versions 10–12). The
+   counter advanced twice between 7 and 10 (versions 8–9); the action log records no successful
+   publish for those numbers, so they are not attributed to a build.
 
 ## Costs
 

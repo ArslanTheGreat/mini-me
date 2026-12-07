@@ -65,6 +65,13 @@ local function clean(raw: any, values: Values): Values
 	if type(equipped) == "string" and values.discovered[equipped] and Mining.by_id(equipped) then
 		values.equipped = equipped
 	end
+	Persistence.equip_best(values)
+
+	return values
+end
+
+-- The one auto-equip policy: the strongest discovered gem wins.
+function Persistence.equip_best(values: Values)
 	for id in values.discovered do
 		local gem = Mining.by_id(id)
 		local current = values.equipped and Mining.by_id(values.equipped) or nil
@@ -72,8 +79,6 @@ local function clean(raw: any, values: Values): Values
 			values.equipped = gem.id
 		end
 	end
-
-	return values
 end
 
 -- Two reads, then give up. `waitFor` lets the server pause between attempts; tests pass nil.

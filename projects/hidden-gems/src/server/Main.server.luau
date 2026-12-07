@@ -73,20 +73,6 @@ local function power_of(state: State): number
 	return Mining.mining_power(1, state.pickaxe, if gem then gem.power else 1)
 end
 
-local function equip_best(state: State)
-	local best = equipped_gem(state)
-	for id in state.discovered do
-		local candidate = Mining.by_id(id)
-		if candidate and Mining.stronger(candidate, best) then
-			best = candidate
-			state.equipped = candidate.id
-		end
-	end
-	if best then
-		state.equipped = best.id
-	end
-end
-
 local function load_state(player: Player): State
 	local values = Persistence.load(key_for(player), storeAdapter, task.wait)
 	if not values.loadSucceeded then
@@ -224,7 +210,7 @@ local function mine_deposit(player: Player, deposit: Deposit)
 	local first = not state.discovered[gem.id]
 	if first then
 		state.discovered[gem.id] = true
-		equip_best(state)
+		Persistence.equip_best(state)
 	end
 
 	local award = Mining.reward(gem, power_of(state))

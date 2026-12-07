@@ -101,6 +101,14 @@ check("negative gems clamp to zero", bad.gems == 0, tostring(bad.gems))
 check("pickaxe clamps to one", bad.pickaxe == 1, tostring(bad.pickaxe))
 check("unknown equipped clears", bad.equipped == nil)
 
+local only_mica = Persistence.load("player_6", {
+	get = function(_key: string): any
+		return { discovered = { mica = true } }
+	end,
+	set = function(_key: string, _value: any) end,
+}, nil)
+check("load auto-equips the only discovered gem", only_mica.equipped == "mica")
+
 print(string.format("%d checks failed", failures))
 if failures > 0 then
 	error(string.format("persistence spec: %d failed", failures))
