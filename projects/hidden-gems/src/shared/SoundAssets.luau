@@ -12,7 +12,8 @@ type Cue = {
 	id: string,
 	volume: number,
 	speed: number,
-	maxDistance: number,
+	-- Positional cues need one; the client-local discovery cue is always 2D.
+	maxDistance: number?,
 }
 
 local Cues: { [string]: Cue } = {
@@ -23,7 +24,7 @@ local Cues: { [string]: Cue } = {
 	-- Glass shatter marks the three-hit vein depleting.
 	VeinBreak = { id = "rbxasset://sounds/glassbreak.wav", volume = 0.62, speed = 0.9, maxDistance = 58 },
 	-- A clean electronic ping for the first-discovery reveal (client-local).
-	Discovery = { id = "rbxasset://sounds/electronicpingshort.wav", volume = 0.55, speed = 1.0, maxDistance = 0 },
+	Discovery = { id = "rbxasset://sounds/electronicpingshort.wav", volume = 0.55, speed = 1.0 },
 	-- A short click confirms the pickaxe-pad purchase.
 	PadPurchase = { id = "rbxasset://sounds/clickfast.wav", volume = 0.55, speed = 1.0, maxDistance = 34 },
 }

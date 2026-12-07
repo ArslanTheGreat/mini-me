@@ -101,17 +101,18 @@ model pricing and the over-cap halt; the unattended queue with resume; document 
 the live research brief; the per-feature research collector; the Rojo/Luau/Selene toolchain and
 a real `.rbxlx`; the full pipeline dry run; the dashboard's per-run spend view; the Discord
 bot against the live guild (threads, progress edits and alerts); and real Roblox Open Cloud
-publishes — this repo published Hidden Gems place versions 7 and 10–31 on 2026-12-07. Versions
-10–12 were the save-safety, discovery, persistence and HUD passes; 13–31 add the safety floor,
+publishes — this repo published Hidden Gems place versions 7 and 10–32 on 2026-12-07. Versions
+10–12 were the save-safety, discovery, persistence and HUD passes; 13–32 add the safety floor,
 spawn, edit-view map, explicit character auto-load, an equipped pickaxe, original vector
 portrait cards and a first-discovery reveal, a walking/mining NPC (Mica), and the headless
 inspector. Version 18 was written between this repo's v17 and v19; it was not produced here.
 The private test place is <https://www.roblox.com/games/10782124458>.
 
-The v31 published place was booted successfully by the Open Cloud Luau inspector: the static
+The v32 published place was booted successfully by the Open Cloud Luau inspector: the static
 edit-view map, floor, spawn, six-vein world, vein, pickaxe pad, shared modules and the pickaxe
 Tool factory (Handle, Head, weld and grip) all asserted `ok`; Mica exists with a Humanoid and
-root and moved about 8.5 studs while striking a vein; 19 sound instances (five cue types)
+root and moved 6.7–8.5 studs across inspector runs while striking a vein; 19 sound
+instances (five cue types)
 were present on the veins and pad with exact 6/6/6/1 counts and all 19 loaded, and there were no
 Luau errors. That is a server-side boot check, not a visual playtest; it does not prove
 a live player character receives or swings the Tool, nor that the HUD paints on a client.

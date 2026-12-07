@@ -16,7 +16,9 @@ function Sfx.make(parent: Instance, name: string): Sound
 	sound.PlaybackSpeed = cue.speed
 	sound.RollOffMode = Enum.RollOffMode.InverseTapered
 	sound.RollOffMinDistance = 8
-	sound.RollOffMaxDistance = cue.maxDistance
+	if cue.maxDistance ~= nil then
+		sound.RollOffMaxDistance = cue.maxDistance
+	end
 	sound.Parent = parent
 	return sound
 end

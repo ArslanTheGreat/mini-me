@@ -5,25 +5,25 @@ An original mining-and-collection prototype for Roblox, built from
 cards, Mica the miner NPC in the world, and a pickaxe upgrade pad. No imported meshes or UI
 assets, no remotes: the server owns every reward.
 
-Published to the operator's private test experience as version 31 on 2026-12-07 (version 7 was
+Published to the operator's private test experience as version 32 on 2026-12-07 (version 7 was
 the first slice; versions 10–12 added save safety, discovery, persistence and HUD polish;
-versions 13–31 add a static floor, spawn and edit-view map so the place is never an empty void,
+versions 13–32 add a static floor, spawn and edit-view map so the place is never an empty void,
 build the map before DataStore setup, explicitly auto-load the player character, give the
 player a real equipped pickaxe, add original vector portrait cards and a first-discovery
 reveal, add Mica, a visible NPC who walks the seams and mines them, add Roblox-provided
 client-shipped sound cues, and run the exact boot through a headless inspector). Version 18
 appeared between this repo's v17 and v19 and was not produced by this repo; close Studio
-without saving if it is open. The v31 published place
+without saving if it is open. The v32 published place
 booted successfully in the Open Cloud Luau inspector: static map, floor, spawn, six veins,
 pickaxe pad, shared modules, pickaxe Tool factory, Mica's Humanoid/root, 19 sound instances
-(five cue types) with exact 6/6/6/1 counts and all 19 loaded, and about 8.5 studs of travel
-with three vein strikes all asserted ok with no Luau errors. The inspector cannot create a
+(five cue types) with exact 6/6/6/1 counts and all 19 loaded, and 6.7–8.5 studs of travel across
+inspector runs with three vein strikes all asserted ok with no Luau errors. The inspector cannot create a
 Player or equip it, so a live player's swing/reveal is still a separate visual check. The
 place is private; open it with the operator's account at
 <https://www.roblox.com/games/10782124458>.
 
 In the **Studio edit view** there is no player character until you press **Play**; that is
-Roblox's editor behaviour, not a missing avatar. v31 puts the title, six vein models, the
+Roblox's editor behaviour, not a missing avatar. v32 puts the title, six vein models, the
 pickaxe pad, mine mouth, rails, paths, rim rocks and a static preview of **Mica · Miner** into
 the place file itself, so the edit view shows a real character before any script runs.
 Mica is an NPC preview there; on Play the server replaces her preview with the animated walker.

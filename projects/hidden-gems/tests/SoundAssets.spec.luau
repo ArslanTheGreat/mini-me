@@ -31,7 +31,7 @@ for _, name in names do
 	check(name .. " uses a client sound", string.find(cue.id, "rbxasset://sounds/", 1, true) == 1, cue.id)
 	check(name .. " has positive volume", cue.volume > 0, tostring(cue.volume))
 	check(name .. " has positive speed", cue.speed > 0, tostring(cue.speed))
-	check(name .. " has a rolloff distance", cue.maxDistance >= 0, tostring(cue.maxDistance))
+	check(name .. " has a valid rolloff distance", cue.maxDistance == nil or cue.maxDistance > 0, tostring(cue.maxDistance))
 end
 
 local rejected = false
