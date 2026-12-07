@@ -4,14 +4,14 @@ An original mining-and-collection prototype for Roblox, built from
 `initiatives/hidden-gems.md`. One small map, six crystal veins, four living gem miners and a
 pickaxe upgrade pad. No imported assets, no remotes: the server owns every reward.
 
-Published to the operator's private test experience as version 16 on 2026-12-07 (version 7 was
+Published to the operator's private test experience as version 17 on 2026-12-07 (version 7 was
 the first slice; versions 10–12 added save safety, discovery, persistence and HUD polish;
-versions 13–16 add a static floor and spawn so the place is never an empty void, while the
-veins, shop and HUD still depend on the server booting). It has not been playtested yet, and
-the original startup failure has not been confirmed. The version counter advanced from 13 to
-16 across this repo's publishes; version 14 was not produced by this repo. The place is
-private; open it with the operator's account at
-<https://www.roblox.com/games/10782124458>.
+versions 13–17 add a static floor and spawn so the place is never an empty void, build the map
+before DataStore setup, and run the exact boot through a headless inspector; the veins, shop
+and HUD still depend on the server booting). It has not been playtested yet, and the original
+startup failure has not been confirmed. The version counter advanced from 13 to 17 across this
+repo's publishes; version 14 was not produced by this repo. The place is private; open it with
+the operator's account at <https://www.roblox.com/games/10782124458>.
 
 ## The loop
 
@@ -85,8 +85,10 @@ python3 scripts/roblox_inspect.py
 
 The same `ROBLOX_API_KEY` needs the Luau Execution scopes
 `universe.place.luau-execution-session:write` and `:read`; publish access alone returns
-`403 Scope not authorized`. A task does **not** auto-run the place's scripts and does not run
-physics, so this is server inspection, not a playtest or a screenshot.
+`403 Scope not authorized`. The diagnostic returns a structured `{ok, failures}` assertion; a
+task that finishes `COMPLETE` without an assertion, with `ok=false`, or with any failure is a
+failed inspection. A task does **not** auto-run the place's scripts and does not run physics,
+so this is server inspection, not a playtest or a screenshot.
 
 ## What is not checked
 

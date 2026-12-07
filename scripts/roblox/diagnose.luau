@@ -60,14 +60,32 @@ add("job_id", if game.JobId ~= "" then game.JobId else "none (execution task)")
 add("workspace_children", #workspace:GetChildren())
 add("workspace_descendants", count(workspace))
 
-local hasFloor = workspace:FindFirstChild("FallbackFloor") ~= nil
-local hasSpawn = workspace:FindFirstChild("FallbackSpawn") ~= nil
+local floor = workspace:FindFirstChild("FallbackFloor")
+local spawn = workspace:FindFirstChild("FallbackSpawn")
+local hasFloor = floor ~= nil and floor:IsA("Part")
+local hasSpawn = spawn ~= nil and spawn:IsA("SpawnLocation")
+local floorOk = hasFloor
+	and floor.Parent == workspace
+	and floor.Anchored
+	and floor.CanCollide
+	and floor.Size.X >= 200
+	and floor.Size.Y >= 2
+	and floor.Size.Z >= 200
+	and math.abs(floor.Position.Y + 1) <= 0.5
+local spawnOk = hasSpawn
+	and spawn.Parent == workspace
+	and spawn.Anchored
+	and spawn.Enabled
+	and spawn.Neutral
+	and spawn.Size.X >= 6
+	and spawn.Size.Z >= 6
+	and math.abs(spawn.Position.Y - 0.5) <= 0.51
 local spawnsBefore = count_spawns()
 add("fallback_floor", if hasFloor then "present" else "MISSING")
 add("fallback_spawn", if hasSpawn then "present" else "MISSING")
 add("spawn_locations_before_boot", spawnsBefore)
-check("static FallbackFloor", hasFloor)
-check("static FallbackSpawn", hasSpawn)
+check("static FallbackFloor anchored/sized at y=-1", floorOk)
+check("static FallbackSpawn enabled/neutral/flush at y=0.5", spawnOk)
 check("at least one SpawnLocation before boot", spawnsBefore >= 1)
 
 local replicated = game:GetService("ReplicatedStorage")

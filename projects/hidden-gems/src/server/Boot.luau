@@ -19,14 +19,20 @@ local DEPOSIT_HITS = 3
 local RESPAWN_MIN = 5
 local RESPAWN_MAX = 9
 
-local store = DataStoreService:GetDataStore(STORE_NAME)
+local store: any = nil
 local rng = Random.new()
 
 local storeAdapter = {
 	get = function(key: string)
+		if not store then
+			error("DataStore unavailable")
+		end
 		return store:GetAsync(key)
 	end,
 	set = function(key: string, value: any)
+		if not store then
+			error("DataStore unavailable")
+		end
 		store:SetAsync(key, value)
 	end,
 }
@@ -411,6 +417,8 @@ local function build_world()
 	-- folder is destroyed at the top of a rebuild, and safety geometry must survive it.
 	local fallbackFloor = workspace:FindFirstChild("FallbackFloor")
 	if fallbackFloor and fallbackFloor:IsA("Part") then
+		fallbackFloor.Anchored = true
+		fallbackFloor.CanCollide = true
 		fallbackFloor.Color = Color3.fromRGB(56, 98, 74)
 		fallbackFloor.Material = Enum.Material.Grass
 	else
@@ -426,6 +434,11 @@ local function build_world()
 
 	local fallbackSpawn = workspace:FindFirstChild("FallbackSpawn")
 	if fallbackSpawn and fallbackSpawn:IsA("SpawnLocation") then
+		fallbackSpawn.Anchored = true
+		fallbackSpawn.CanCollide = true
+		fallbackSpawn.Enabled = true
+		fallbackSpawn.Neutral = true
+		fallbackSpawn.Duration = 0
 		fallbackSpawn.Color = Color3.fromRGB(70, 90, 120)
 		fallbackSpawn.Material = Enum.Material.Slate
 	else
@@ -579,6 +592,15 @@ local worldOk, worldErr = pcall(build_world)
 if not worldOk then
 	-- The static floor and spawn stay in Workspace, so players still land somewhere.
 	warn("[server] world build failed: " .. tostring(worldErr))
+end
+
+-- Open the store only after the world exists. If DataStore is unavailable, the map and
+-- character still load and the session runs read-only instead of losing the whole place.
+local storeOk, storeErr = pcall(function()
+	store = DataStoreService:GetDataStore(STORE_NAME)
+end)
+if not storeOk then
+	warn("[server] DataStore unavailable; progress will not be saved: " .. tostring(storeErr))
 end
 
 Players.PlayerAdded:Connect(setup_player)

@@ -63,8 +63,12 @@ class LuauResult:
 
     @property
     def ok(self) -> bool:
-        """A completed task is only a pass when its own assertion did not fail."""
-        return self.state == "COMPLETE" and self.asserted_ok is not False
+        """Only a completed task with an explicit passing assertion is a pass.
+
+        This client exists for diagnostics. A task that returns no structured assertion (or
+        returns one whose failures list is non-empty) must not be treated as a verified boot.
+        """
+        return self.state == "COMPLETE" and self.asserted_ok is True
 
     @property
     def results(self) -> list[Any]:
@@ -88,6 +92,8 @@ class LuauResult:
         assertion = self.assertion
         if assertion is None:
             return None
+        if self.failures:
+            return False
         value = assertion.get("ok")
         if isinstance(value, bool):
             return value
@@ -109,9 +115,11 @@ class LuauResult:
     def failure_detail(self) -> str | None:
         if self.error:
             return self.error
+        if self.assertion is None:
+            return "the diagnostic returned no structured assertion"
         if self.failures:
             return "; ".join(self.failures)
-        if self.asserted_ok is False:
+        if self.asserted_ok is not True:
             return "the diagnostic reported ok=false"
         return None
 
@@ -326,7 +334,9 @@ def run(
 def describe(result: LuauResult) -> str:
     """A compact report for a terminal task, never inventing a passing state."""
     lines = [f"state: {result.state}"]
-    if result.assertion is not None:
+    if result.assertion is None:
+        lines.append("assertion: MISSING")
+    else:
         lines.append("assertion: " + ("ok" if result.asserted_ok else "FAILED"))
         for failure in result.failures:
             lines.append(f"  failed: {failure}")

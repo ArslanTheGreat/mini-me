@@ -189,6 +189,7 @@ class PipelineTests(unittest.TestCase):
             db_path=self.db,
             md_path=self.md,
             halt_dir=self.base / "halted",
+            inspect_published=False,
             discord=discord,
         )
         run.slug = "demo"

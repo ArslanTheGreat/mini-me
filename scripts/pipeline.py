@@ -115,7 +115,7 @@ class Pipeline:
         max_tasks: int = 8,
         iterations: int = 2,
         publish: bool = False,
-        inspect_published: bool = False,
+        inspect_published: bool = True,
         playtest: bool = False,
         skip_research: bool = False,
         playtest_mode: str = "auto",

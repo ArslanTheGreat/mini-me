@@ -80,7 +80,11 @@ class LuauCloudTests(unittest.TestCase):
             [
                 {"path": TASK_PATH, "state": "QUEUED"},
                 {"path": TASK_PATH, "state": "PROCESSING"},
-                {"path": TASK_PATH, "state": "COMPLETE", "output": {"results": ["ready"]}},
+                {
+                    "path": TASK_PATH,
+                    "state": "COMPLETE",
+                    "output": {"results": [{"ok": True, "failures": []}]},
+                },
                 {"luauExecutionSessionTaskLogs": [{"messages": ["world=present", "spawns=1"]}]},
             ]
         )
@@ -88,7 +92,7 @@ class LuauCloudTests(unittest.TestCase):
 
         self.assertTrue(result.ok)
         self.assertEqual(result.state, "COMPLETE")
-        self.assertEqual(result.results, ["ready"])
+        self.assertEqual(result.results, [{"ok": True, "failures": []}])
         self.assertEqual(result.logs, ["world=present", "spawns=1"])
 
         create = opener.calls[0]
@@ -109,7 +113,11 @@ class LuauCloudTests(unittest.TestCase):
     def test_a_specific_version_uses_the_versioned_create_endpoint(self) -> None:
         opener = ScriptedOpener(
             [
-                {"path": TASK_PATH, "state": "COMPLETE", "output": {"results": []}},
+                {
+                    "path": TASK_PATH,
+                    "state": "COMPLETE",
+                    "output": {"results": [{"ok": True, "failures": []}]},
+                },
                 {"luauExecutionSessionTaskLogs": []},
             ]
         )
@@ -143,10 +151,27 @@ class LuauCloudTests(unittest.TestCase):
         self.assertIs(result.asserted_ok, True)
         self.assertIsNone(result.failure_detail)
 
-    def test_a_task_without_an_assertion_still_uses_its_state(self) -> None:
-        result = luau_cloud.LuauResult(state="COMPLETE", task={"output": {"results": ["done"]}})
-        self.assertTrue(result.ok)
-        self.assertIsNone(result.asserted_ok)
+    def test_a_completed_task_without_an_assertion_is_not_a_pass(self) -> None:
+        for results in ([], [None], ["done"]):
+            result = luau_cloud.LuauResult(
+                state="COMPLETE", task={"output": {"results": results}}
+            )
+            self.assertFalse(result.ok)
+            self.assertIsNone(result.asserted_ok)
+            self.assertIn("no structured assertion", result.failure_detail or "")
+
+    def test_ok_true_with_failures_is_not_a_pass(self) -> None:
+        result = luau_cloud.LuauResult(
+            state="COMPLETE",
+            task={
+                "output": {
+                    "results": [{"ok": True, "failures": ["HiddenGemsWorld after boot"]}]
+                }
+            },
+        )
+        self.assertFalse(result.ok)
+        self.assertIs(result.asserted_ok, False)
+        self.assertIn("HiddenGemsWorld after boot", result.failure_detail or "")
 
     def test_a_failed_task_keeps_its_error_and_logs(self) -> None:
         opener = ScriptedOpener(
