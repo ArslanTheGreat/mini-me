@@ -11,9 +11,10 @@ a public thread per run, so every run is its own conversation:
 Setup
 -----
 1. Create an application at https://discord.com/developers/applications, add a **Bot**.
-2. Invite it with the `bot` scope and the **Send Messages**, **Create Public Threads** and
-   **Manage Channels** permissions (Manage Channels is needed only for `setup`, which creates
-   the category and the department channels).
+2. Invite it with the `bot` scope and the **View Channels**, **Send Messages**, **Send
+   Messages in Threads**, **Read Message History**, **Create Public Threads** and **Manage
+   Channels** permissions. `Send Messages` alone does not allow posting inside a thread, and
+   Manage Channels is needed only for `setup`, which creates the category and channels.
 3. Put the bot token in `.env` as `DISCORD_BOT_TOKEN` and the server id as
    `DISCORD_GUILD_ID` (right-click the server -> Copy Server ID, with Developer Mode on).
 4. `python3 scripts/discord.py setup` writes `state/discord/channels.json`.

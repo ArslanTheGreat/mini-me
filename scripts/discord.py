@@ -10,8 +10,9 @@
 stores the ids in `state/discord/channels.json`. Each run gets its own public thread inside
 its department channel. `--dry-run` prints the requests it would make and needs no token.
 
-Bot setup: invite the bot with the `bot` scope and the Send Messages, Create Public Threads
-and Manage Channels permissions; set `DISCORD_BOT_TOKEN` and `DISCORD_GUILD_ID` in `.env`.
+Bot setup: invite the bot with the `bot` scope and the View Channels, Send Messages, Send
+Messages in Threads, Read Message History, Create Public Threads and Manage Channels
+permissions; set `DISCORD_BOT_TOKEN` and `DISCORD_GUILD_ID` in `.env`.
 Never commit or paste the token — it is read from the environment only.
 
 Exit codes: 0 ok, 1 Discord refused / unreachable, 2 usage, 3 not configured.
