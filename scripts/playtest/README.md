@@ -146,8 +146,10 @@ as above) or point the template at your own launcher. Check the exact invocation
 command by hand once with `--keep-prompt`, and confirm it prints the JSON verdict.
 
 Setup checklist: latest Studio installed and signed in; MCP enabled in the Studio Assistant
-UI; the client running on the same machine with the Roblox plugin/MCP entry configured; the
-place built (see **Build the place first**).
+UI; the client running on the same machine with the Roblox plugin/MCP entry configured — the
+repo's [`.mcp.json`](../../.mcp.json) registers `%LOCALAPPDATA%\Roblox\mcp.bat` for Claude Code
+(see [`docs/roblox-setup.md`](../../docs/roblox-setup.md) §2.3); the place built (see **Build
+the place first**).
 
 Exit codes: `0` pass with evidence, `1` fail, `2` bad input (place or rubric), `3` needs
 review (no client, or a pass without a capture / fail without a failing line), `5` client

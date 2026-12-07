@@ -155,6 +155,32 @@ export LEAD_MCP_PLAYTEST_CMD='sh -c "cat {prompt_file} | claude -p"'
 Adjust the client invocation to whichever one you actually use, and run it by hand once with
 `--keep-prompt` before trusting it in a run.
 
+**This repo ships the Studio server config.** [`.mcp.json`](../.mcp.json) at the repo root:
+
+```json
+{
+  "mcpServers": {
+    "Roblox_Studio": {
+      "command": "cmd.exe",
+      "args": ["/c", "cd /d %LOCALAPPDATA%\\Roblox && .\\mcp.bat"]
+    }
+  }
+}
+```
+
+`cmd.exe /c` starts `mcp.bat` from `%LOCALAPPDATA%\Roblox`, the stdio launcher Studio installs.
+Claude Code reads project-scoped servers from `.mcp.json`: `claude` started in the repo root
+asks once whether to approve it (`claude mcp list` shows the status, `claude mcp
+reset-project-choices` forgets approvals), while `claude -p` — what the pipeline runs — loads
+project servers without asking. That last part is also why you should not run `claude -p` in a
+repo you do not trust. If this entry fails to start, Roblox's shorter form
+(`cmd.exe /c %LOCALAPPDATA%\Roblox\mcp.bat`) is equivalent.
+
+For Claude Desktop, copy the `mcpServers` block into
+`%APPDATA%\Claude\claude_desktop_config.json` and restart it. Other clients with JSON config
+use their own root key or shape (VS Code wants `servers`); prefer their quick-connect flow. The
+config is Windows-only — `cmd.exe` and `%LOCALAPPDATA%` only exist there.
+
 ### 2.4 Sanity-check the client on a built place
 
 ```powershell
