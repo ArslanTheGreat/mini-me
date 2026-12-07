@@ -3,7 +3,7 @@
 
     intake -> research -> plan (orchestrator) -> workers -> reviewer
     -> materialize -> rojo build + strict Luau check + specs
-    -> playtest + capture review (Windows harness)
+    -> playtest + direct Studio MCP Play-mode capture (Windows)
     -> fix cycle -> publish (Shield autopilot)
 
 Each stage journals to the same ledger as the rest of the system. Model calls inside the
@@ -56,6 +56,7 @@ PROJECTS_DIR = ROOT / "projects"
 PLAYTEST_PS1 = ROOT / "scripts" / "playtest" / "run_playtest.ps1"
 REVIEW_CLI = ROOT / "scripts" / "playtest" / "review_captures.py"
 MCP_CLI = ROOT / "scripts" / "playtest" / "mcp_playtest.py"
+MCP_CAPTURE_CLI = ROOT / "scripts" / "playtest" / "studio_mcp_capture.py"
 BUILD_SHOT_CLI = ROOT / "scripts" / "playtest" / "build_shot.py"
 EVIDENCE_LIMIT = 12_000
 MEDIA_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".mp4", ".webm", ".mov"}
@@ -676,17 +677,19 @@ class Pipeline:
     def resolve_playtest_backend(self) -> str | None:
         """Which playtest path this host can actually run.
 
-        `mcp` delegates to Roblox Studio's built-in MCP server through the operator's
-        MCP-capable model client: it plays the place and sees the viewport itself, so no
-        separate vision model is needed when that client is multimodal. `harness` is the
-        recorder + frame-review fallback.
+        `capture` is the direct Studio MCP Play-mode client (start, walk, mine, save PNGs);
+        `mcp` is the older prompt-wrapper path; `harness` is the ffmpeg edit recorder and
+        frame-review fallback. On Windows `capture` is the default because it is the only
+        backend that starts a playtest and writes the screenshots itself.
         """
-        if self.playtest_mode in ("mcp", "harness"):
+        if self.playtest_mode in ("capture", "mcp", "harness"):
             return self.playtest_mode
+        if self.playtest_cmd:
+            return "harness"
+        if os.name == "nt":
+            return "capture"
         if os.environ.get("LEAD_MCP_PLAYTEST_CMD", "").strip():
             return "mcp"
-        if os.name == "nt" or self.playtest_cmd:
-            return "harness"
         return None
 
     def run_playtest(self, project: Path) -> dict[str, Any] | None:
@@ -706,11 +709,26 @@ class Pipeline:
                 "or run on a Windows machine with Studio + ffmpeg",
             )
             return None
-        out = project / "captures"
+        # Each attempt gets a fresh directory. Otherwise a failed run that writes no new PNG
+        # would still post the previous run's screenshots as if they were current evidence.
+        stamp = slugify(self.run_id or self.slug or "playtest")
+        out = project / "captures" / f"{stamp}-{time.time_ns()}"
         out.mkdir(parents=True, exist_ok=True)
+        if backend == "capture":
+            return self._playtest_capture(place, out)
         if backend == "mcp":
             return self._playtest_mcp(place, out)
         return self._playtest_harness(place, out)
+
+    def _playtest_capture(self, place: Path, out: Path) -> dict[str, Any]:
+        argv = [
+            sys.executable, str(MCP_CAPTURE_CLI), "--place", str(place),
+            "--out", str(out), "--startup-wait", "8", "--timeout", "120",
+        ]
+        studio = os.environ.get("LEAD_STUDIO_NAME", "").strip()
+        if studio:
+            argv += ["--studio", studio]
+        return self._playtest_run(argv, out, "Studio MCP capture", "playtest-report.json")
 
     def _playtest_mcp(self, place: Path, out: Path) -> dict[str, Any]:
         playbook = ROOT / "playbooks" / f"{self.department}.md"
@@ -760,26 +778,64 @@ class Pipeline:
         )
         return proc
 
-    def _playtest_run(self, argv: list[str], out: Path, label: str) -> dict[str, Any]:
+    def _playtest_run(
+        self, argv: list[str], out: Path, label: str, verdict_file: str = "review.json"
+    ) -> dict[str, Any]:
         proc = self._run_playtest_command(argv, label)
         if proc is None:
             return {"verdict": "error", "failing": [f"{label} could not start"]}
-        return self._verdict(out, proc.returncode, proc.stdout, proc.stderr, label)
+        return self._verdict(
+            out, proc.returncode, proc.stdout, proc.stderr, label, verdict_file=verdict_file
+        )
 
     def _verdict(
-        self, out: Path, code: int, stdout: str, stderr: str, label: str
+        self,
+        out: Path,
+        code: int,
+        stdout: str,
+        stderr: str,
+        label: str,
+        verdict_file: str = "review.json",
     ) -> dict[str, Any]:
-        """Exit code decides; review.json only fills in the detail."""
+        """Exit code decides; a review/report file only fills in the detail."""
         verdict: dict[str, Any] = {"verdict": "unreviewed", "failing": [], "notes": ""}
-        path = out / "review.json"
+        report_ok: bool | None = None
+        path = out / verdict_file
         if path.exists():
             try:
                 loaded = json.loads(path.read_text(encoding="utf-8"))
                 if isinstance(loaded, dict):
                     verdict.update(loaded)
+                    if isinstance(loaded.get("ok"), bool):
+                        report_ok = loaded["ok"]
             except json.JSONDecodeError:
                 pass
         verdict["verdict"] = {0: "pass", 1: "fail", 3: "needs_review"}.get(code, "error")
+        if verdict_file == "playtest-report.json":
+            # The direct client's report carries its own reasons and evidence. Keep the
+            # exit code authoritative, but surface the specific walk/mine/console failure.
+            if not path.exists():
+                verdict["verdict"] = "needs_review"
+                verdict["failing"] = ["the capture client exited 0 but wrote no playtest-report.json"]
+            elif report_ok is False:
+                verdict["verdict"] = "needs_review"
+            if not verdict.get("failing") and not verdict.get("error"):
+                verdict["failing"] = []
+            if verdict.get("error"):
+                verdict["failing"] = [str(verdict["error"])]
+            for key in (
+                "gems_before",
+                "gems_after",
+                "equipped_ok",
+                "miner_ok",
+                "mining_verified",
+                "miner",
+            ):
+                if key in verdict:
+                    verdict.setdefault("notes", "")
+                    verdict["notes"] = (
+                        f"{verdict['notes']}; {key}={verdict[key]}".strip("; ")
+                    )
         if verdict["verdict"] == "fail" and not verdict.get("failing"):
             verdict["failing"] = ["the playtest review rejected the build without naming a line"]
         if verdict["verdict"] == "error":
@@ -1142,9 +1198,12 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument(
         "--playtest-backend",
         dest="playtest_mode",
-        choices=("auto", "mcp", "harness"),
+        choices=("auto", "capture", "mcp", "harness"),
         default="auto",
-        help="mcp = Studio MCP client via LEAD_MCP_PLAYTEST_CMD, harness = record + frame review",
+        help=(
+            "capture = direct Studio MCP Play-mode PNGs (default on Windows); "
+            "mcp = prompt wrapper via LEAD_MCP_PLAYTEST_CMD; harness = record + frame review"
+        ),
     )
     run.add_argument("--playtest-cmd", help="recorder command template with {place} and {out}")
     run.add_argument("--playtest-minutes", type=int, default=3)

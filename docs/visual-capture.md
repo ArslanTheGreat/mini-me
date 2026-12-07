@@ -1,75 +1,121 @@
-# Visual capture: what the agent needs from the desktop
+# Visual capture: the real Studio MCP Play-mode path
 
-Roblox Studio is a Windows desktop application. The build machine for this project is a
-Linux cloud VM, so it can build, publish and inspect the server DataModel, but it cannot run
-Studio, a player client, or a graphics capture. Studio's own MCP server is also a local
-stdio process on the operator's PC; `.mcp.json` tells a local client how to launch it, it is
-not a remote endpoint.
+Roblox Studio is a Windows desktop application. This build host is a Linux VM, so it can
+build, publish and inspect the server DataModel, but it cannot run Studio, render a player
+viewport, or take a Roblox screenshot. Studio's MCP server is a **local stdio process** on
+the PC, not an HTTP URL. The new client in this repo replaces the old edit-only recording
+scaffold with a real Play-mode run.
 
-Two routes can give the agent real images and clips. Pick one; both use outbound connections
-only, so the PC does not need an open inbound port.
+## What the client does
 
-## A. Self-hosted runner (recommended): unattended captures
+[`scripts/playtest/studio_mcp_capture.py`](../scripts/playtest/studio_mcp_capture.py) launches
+Studio's own `mcp.bat`, selects the open Studio instance, and calls:
 
-This is the path the checked-in [roblox-capture workflow](../.github/workflows/roblox-capture.yml)
-expects.
+1. `get_studio_state` and `start_stop_play` — starts an actual playtest.
+2. `execute_luau` on the client to wait for the local player and the Pickaxe.
+3. `character_navigation` — walks the character to the nearest vein.
+4. `user_keyboard_input` — sends a real **E** hold, then a click fallback, so the tool's
+   `Activated` path and the ProximityPrompt both get a chance.
+5. `screen_capture` — saves the viewport as PNG (`spawn`, `at-vein`, `after-mining`).
+6. `execute_luau` on the server — confirms `MicaTheMiner` exists with a Humanoid.
+7. `get_console_output` and `start_stop_play` to stop.
 
-**On the Windows PC:**
+It writes `playtest-report.json`. It **fails** (exit 3) when there is no valid PNG screenshot,
+when the Pickaxe never equips, when `MicaTheMiner` is missing, or when the player's `Gems`
+attribute did not increase, so a pretty picture cannot masquerade as a working pickaxe loop.
 
-1. Install Roblox Studio and sign in. Keep the PC awake while a capture runs.
-2. Install ffmpeg: `winget install Gyan.FFmpeg`.
-3. Optional but recommended for an automatic PASS/FAIL: install
-   [run-in-roblox](https://github.com/rojo-rbx/run-in-roblox/releases).
-4. Install a GitHub Actions **self-hosted runner** for `ArslanTheGreat/mini-me` as the same
-   Windows user that is signed in to Studio. Add the custom label `roblox-studio`.
-5. Start the runner with `run.cmd` from that signed-in desktop session, **not** as a Windows
-   service. A service runs in Session 0, where `gdigrab` cannot see the desktop. Keep the
-   runner window open and the desktop unlocked.
-6. The runner user needs `state/playtests` writable (the workflow writes it in the checkout).
+## One-time setup on the Windows PC
 
-**From the agent:** dispatch `roblox-capture` with the minutes and place path, wait for the
-run, download the `roblox-capture-<run-id>` artifact, then post the MP4 and selected PNGs to
-Discord. The workflow builds the place first, so the recording matches the source commit.
+Run these steps on the same signed-in desktop session that will run Studio.
 
-**Important limit:** the checked-in harness opens the place in Studio and records the Studio
-window. Its `run-in-roblox` path runs in **edit mode with no player**, and its checkpoint tags
-do not exist in Hidden Gems. So this workflow can give an edit-view still/clip, not proof that
-a character walked, equipped a pickaxe or mined. For that Play-mode evidence, use option B
-(Studio MCP `start_stop_play` + `character_navigation` + `screen_capture`). The workflow also
-does not produce a vision verdict; frames are evidence for a multimodal reviewer or the
-operator.
+1. Install Roblox Studio and sign in.
+2. Open the built place in Studio.
+3. In Studio open **Assistant → MCP Servers** and turn on **Enable Studio as MCP server**.
+   Leave Studio open and the desktop unlocked.
+4. Install Python 3.10+ (the `py -3` launcher is enough). No ffmpeg, Node package, open port
+   or tunnel is needed.
+5. Install Rojo once if it is not on `PATH` (the built `.rbxlx` is gitignored, so a clean
+   clone has no place file): download `rojo.exe` from
+   <https://github.com/rojo-rbx/rojo/releases> and put it on `PATH`, or use
+   `cargo install rojo`. Then build from the clone root:
 
-## B. Studio MCP over an authenticated private tunnel (interactive)
+   ```powershell
+   cd C:\path\to\mini-me
+   rojo build projects/hidden-gems/default.project.json -o "projects/hidden-gems/build/Hidden Gems.rbxlx"
+   ```
 
-Studio ships an MCP server with `screen_capture`, `character_navigation`,
-`user_keyboard_input`, `start_stop_play`, `get_console_output` and `execute_luau`. That is the
-most direct visual loop, but the server is stdio-only on the PC. To use it from the cloud VM:
+## The exact command to run on the PC
 
-1. Keep Studio open with the place loaded and MCP enabled.
-2. Run a stdio-to-HTTP MCP proxy on the PC (for example `mcp-proxy`), bound to loopback.
-3. Expose it through a private, authenticated path — Tailscale, or a Cloudflare Tunnel with
-   Cloudflare Access. Do not expose an unauthenticated public URL: the MCP server can edit and
-   save the open place.
-4. Give the agent the endpoint and a short-lived token through a secret, never in chat. Put
-   the endpoint/token in the project's secret store, not in a committed file.
-5. The agent needs a direct MCP client script (the existing `mcp_playtest.py` delegates to a
-   local Claude Code client). Once the endpoint exists, that client can be wired to call
-   `start_stop_play` → `character_navigation` → `screen_capture` → `get_console_output`.
+With Studio open on the built place and MCP enabled:
 
-This route can inspect the live client, walk the character and record interactions. It also
-grants control of the open Studio session, which is why it must be private and revocable.
-The existing `mcp_playtest.py` delegates to a local MCP client; a direct MCP client for the
-cloud agent still needs to be wired once an endpoint exists. Until then, option A is an
-edit-view capture, not a gameplay proof.
+```powershell
+cd C:\path\to\mini-me
+py -3 scripts\playtest\studio_mcp_capture.py `
+  --place "projects\hidden-gems\build\Hidden Gems.rbxlx" `
+  --out "captures\playtest"
+```
 
-## What is still impossible from the cloud alone
+If more than one Studio window is open, name the one to use:
 
-- Running `RobloxStudioBeta.exe`: there is no Linux Studio build.
-- Capturing the 3D client with Open Cloud: Open Cloud can run server Luau, but it does not
-  render a client viewport or return screenshots.
-- Treating a Roblox experience thumbnail as a screenshot: the public thumbnail endpoint
-  currently returns the default placeholder for this experience, not a live frame.
+```powershell
+py -3 scripts\playtest\studio_mcp_capture.py `
+  --place "projects\hidden-gems\build\Hidden Gems.rbxlx" `
+  --studio "Hidden Gems" `
+  --out "captures\playtest"
+```
 
-A server-side boot check (Open Cloud Luau Execution) and a visual capture are different
-evidence. The first can prove the map, veins and prompts exist; only the second can show
-what a player sees.
+Useful flags:
+
+| Flag | Meaning |
+| --- | --- |
+| `--studio-id <id>` | exact id from `list_roblox_studios` |
+| `--allow-any-studio` | skip the default name check against `--place` (only if a renamed place is intentional) |
+| `--studio-wait 45` | seconds to wait for Studio to appear |
+| `--startup-wait 8` | seconds for Play mode and the character to settle |
+| `--keep-playing` | leave the playtest running for manual inspection |
+| `--mcp-cmd "..."` | override the launcher; default `%LOCALAPPDATA%\Roblox\mcp.bat` |
+
+The default launcher is `cmd.exe /c %LOCALAPPDATA%\Roblox\mcp.bat`. That is the whole
+"capture endpoint": a local stdio process, not a public URL. Do not expose it on an
+unauthenticated port; Studio MCP can edit and save the open place.
+
+## Self-hosted runner: the unattended version
+
+The checked-in [roblox-capture workflow](../.github/workflows/roblox-capture.yml) now runs the
+same MCP client instead of the old edit-only screen recorder.
+
+1. Install a GitHub Actions **self-hosted runner** for `ArslanTheGreat/mini-me` as the Windows
+   user who is signed in to Studio.
+2. Give it the custom label `roblox-studio`.
+3. Start it with `run.cmd` from the signed-in desktop session, **not** as a Windows service
+   (a service runs in Session 0 and cannot open an interactive Studio window).
+4. Keep Studio installed, signed in, and **MCP enabled**. The workflow can open a built place
+   if Studio is not already running; if Studio is already open, make sure the built place is
+   the open tab.
+5. From GitHub, run **Actions → roblox-capture → Run workflow** with the place path. The
+   artifact is named `roblox-mcp-capture-<run-id>`.
+
+The runner needs only outbound GitHub/HTTPS. There is no inbound endpoint to configure.
+
+## What is proven, and what still needs your PC
+
+The v29 headless inspector proves the **server** side: six veins, the six-vein world,
+Mica's Humanoid and root, and `miner_walk_delta` about 8.5 — she really moves — with three vein
+strikes in the log. That is open-cloud server evidence, not a player screenshot.
+
+The portrait cards and the first-discovery reveal are built from original Roblox UI primitives
+in `Main.client.luau`; they need a Play-mode client run to be seen. The MCP client above is
+that run. It has only been unit-tested against a fake stdio MCP server on Linux, because this
+host has no Studio. The first real Windows run may need one timing adjustment
+(`--startup-wait` or the vein waypoint) before the gem count changes.
+
+What remains impossible from this Linux host alone:
+
+- running `RobloxStudioBeta.exe` — there is no Linux Studio build;
+- rendering a client viewport through Open Cloud — Luau Execution runs the server, not a
+  player client;
+- treating the experience thumbnail as proof — it is still Roblox's default placeholder.
+
+A server boot check and a visual capture are different evidence. The inspector proves the
+map, NPC and tools exist; the MCP client is what shows the character, the HUD, the portrait
+reveal and the swing.

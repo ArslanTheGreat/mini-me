@@ -187,6 +187,9 @@ if bootOk and boot then
 		end
 	end
 	local shop = world and world:FindFirstChild("PickaxePad")
+	local miner = world and world:FindFirstChild("MicaTheMiner")
+	local minerHumanoid = miner and miner:FindFirstChildOfClass("Humanoid")
+	local minerRoot = miner and miner:FindFirstChild("HumanoidRootPart")
 	local spawnsAfter = count_spawns()
 
 	add("world_after_boot", if world then "present" else "MISSING")
@@ -195,12 +198,26 @@ if bootOk and boot then
 	add("spawns_after_boot", spawnsAfter)
 	add("vein_sample", if veins then "present" else "MISSING")
 	add("shop", if shop then "present" else "MISSING")
+	add("miner", if miner then "present" else "MISSING")
+	add("miner_humanoid", if minerHumanoid then "present" else "MISSING")
+	add("miner_root", if minerRoot then "present" else "MISSING")
 	check("HiddenGemsWorld after boot", world ~= nil)
 	check("world has geometry after boot", worldDescendants >= 10)
 	check("six veins after boot", veinCount == 6)
 	check("vein after boot", veins ~= nil)
 	check("pickaxe pad after boot", shop ~= nil)
+	check("Mica miner with Humanoid after boot", miner ~= nil and minerHumanoid ~= nil)
+	check("Mica miner has a HumanoidRootPart", minerRoot ~= nil)
 	check("at least one SpawnLocation after boot", spawnsAfter >= 1)
+
+	if minerRoot then
+		local startPosition = minerRoot.Position
+		task.wait(4.8)
+		local endPosition = minerRoot.Position
+		local moved = (endPosition - startPosition).Magnitude
+		add("miner_walk_delta", string.format("%.2f", moved))
+		check("Mica walks in the live DataModel", moved >= 0.5)
+	end
 else
 	add("boot_require", "skipped: Boot ModuleScript missing")
 end

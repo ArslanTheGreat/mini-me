@@ -1534,7 +1534,7 @@
                 },
                 "BackgroundTransparency": 1,
                 "Font": "Gotham",
-                "Text": "mine the veins \u00b7 press Play to spawn",
+                "Text": "mine the veins \u00b7 press Play to spawn and meet Mica",
                 "TextColor3": [
                   0.82,
                   0.92,
@@ -2041,6 +2041,404 @@
         ],
         "Material": "Wood"
       }
+    },
+    {
+      "className": "Model",
+      "name": "MicaPreview",
+      "children": [
+        {
+          "className": "Part",
+          "name": "Torso",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              2,
+              2,
+              1
+            ],
+            "CFrame": [
+              7,
+              3.2,
+              8,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.112,
+              0.212,
+              0.22
+            ],
+            "Material": "SmoothPlastic"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "Head",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              1.8,
+              1.5,
+              1.6
+            ],
+            "CFrame": [
+              7,
+              4.9,
+              8,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.925,
+              0.792,
+              0.698
+            ],
+            "Material": "SmoothPlastic"
+          },
+          "children": [
+            {
+              "className": "BillboardGui",
+              "name": "MinerTag",
+              "properties": {
+                "Size": {
+                  "UDim2": [
+                    [
+                      8,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ]
+                  ]
+                },
+                "StudsOffset": [
+                  0,
+                  2.2,
+                  0
+                ],
+                "AlwaysOnTop": true,
+                "MaxDistance": 90
+              },
+              "children": [
+                {
+                  "className": "TextLabel",
+                  "name": "Heading",
+                  "properties": {
+                    "Size": {
+                      "UDim2": [
+                        [
+                          1,
+                          0
+                        ],
+                        [
+                          0.58,
+                          0
+                        ]
+                      ]
+                    },
+                    "BackgroundTransparency": 1,
+                    "Font": "GothamBold",
+                    "Text": "MICA \u00b7 MINER",
+                    "TextColor3": [
+                      0.478,
+                      0.863,
+                      0.745
+                    ],
+                    "TextScaled": true
+                  }
+                },
+                {
+                  "className": "TextLabel",
+                  "name": "Subtitle",
+                  "properties": {
+                    "Position": {
+                      "UDim2": [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0.58,
+                          0
+                        ]
+                      ]
+                    },
+                    "Size": {
+                      "UDim2": [
+                        [
+                          1,
+                          0
+                        ],
+                        [
+                          0.35,
+                          0
+                        ]
+                      ]
+                    },
+                    "BackgroundTransparency": 1,
+                    "Font": "Gotham",
+                    "Text": "NPC preview \u00b7 press Play to see her mine",
+                    "TextColor3": [
+                      0.82,
+                      0.92,
+                      0.96
+                    ],
+                    "TextScaled": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "className": "Part",
+          "name": "LeftArm",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              1,
+              2,
+              1
+            ],
+            "CFrame": [
+              5.5,
+              3.3,
+              8,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.112,
+              0.212,
+              0.22
+            ],
+            "Material": "SmoothPlastic"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "RightArm",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              1,
+              2,
+              1
+            ],
+            "CFrame": [
+              8.5,
+              3.3,
+              8,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.112,
+              0.212,
+              0.22
+            ],
+            "Material": "SmoothPlastic"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "LeftLeg",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              1,
+              2,
+              1
+            ],
+            "CFrame": [
+              6.5,
+              1.2,
+              8,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.112,
+              0.212,
+              0.22
+            ],
+            "Material": "SmoothPlastic"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "RightLeg",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              1,
+              2,
+              1
+            ],
+            "CFrame": [
+              7.5,
+              1.2,
+              8,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.112,
+              0.212,
+              0.22
+            ],
+            "Material": "SmoothPlastic"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "HairShard",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              1.3,
+              1.7,
+              0.7
+            ],
+            "CFrame": [
+              7,
+              5.8,
+              8,
+              0.7071067811865476,
+              -0.7071067811865475,
+              0,
+              0.7071067811865475,
+              0.7071067811865476,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.478,
+              0.863,
+              0.745
+            ],
+            "Material": "SmoothPlastic"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "PickaxeHandle",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              0.22,
+              2.2,
+              0.22
+            ],
+            "CFrame": [
+              9.2,
+              2.8,
+              8,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.357,
+              0.255,
+              0.165
+            ],
+            "Material": "SmoothPlastic"
+          }
+        },
+        {
+          "className": "Part",
+          "name": "PickaxeHead",
+          "properties": {
+            "Anchored": true,
+            "CanCollide": false,
+            "Size": [
+              1.8,
+              0.35,
+              0.35
+            ],
+            "CFrame": [
+              9.9,
+              3.7,
+              8,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "Color": [
+              0.478,
+              0.863,
+              0.745
+            ],
+            "Material": "SmoothPlastic"
+          }
+        }
+      ]
     }
   ]
 }

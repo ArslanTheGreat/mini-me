@@ -58,7 +58,7 @@ and no client secret.
 
 ### 1.4 Put them in `.env`
 
-`lead-agent-system/.env` already has empty lines for all three. It is gitignored — never commit
+`.env` already has empty lines for all three. It is gitignored — never commit
 it or paste the values into chat or a prompt.
 
 ```
@@ -154,6 +154,25 @@ Both use Roblox Studio's built-in **MCP server**, so one client covers gameplay 
 post-verification build screenshot (`screen_capture` in edit mode). Neither works on Linux:
 Studio has no Linux build and the recorder uses ffmpeg's `gdigrab`.
 
+### 2.0 Direct Play-mode client (recommended)
+
+Use this when you want the agent's own client to start Play, walk, mine and save screenshots,
+not a Claude Code wrapper. On the Windows PC with Studio open on the built place and
+**Assistant → MCP Servers → Enable Studio as MCP server** on:
+
+```powershell
+cd C:\path\to\mini-me
+py -3 scripts\playtest\studio_mcp_capture.py `
+  --place "projects\hidden-gems\build\Hidden Gems.rbxlx" `
+  --out "captures\playtest"
+```
+
+It writes PNGs and `playtest-report.json`, and exits 3 if no screenshot was returned or the
+player's gem count did not increase. The endpoint is the local `mcp.bat` stdio process, not a
+URL; no port or tunnel is needed. The full setup and the self-hosted-runner form are in
+[`visual-capture.md`](visual-capture.md). The older Claude prompt-wrapper path below still
+works, but it cannot reliably write `screen_capture` bytes to disk.
+
 ### 2.1 Prerequisites
 
 - Windows 10/11 with an **interactive desktop** session — locked screens and disconnected RDP
@@ -201,12 +220,11 @@ mcp__Roblox_Studio__*`: current Claude Code print-mode runs start in Manual mode
 calls without that rule, and `acceptEdits` lets the client save files. Run the wrapper by hand
 once with `--keep-prompt` before trusting it in a run.
 
-One limit is worth knowing before you rely on this: `screen_capture` returns the image to the
-model, and Claude Code has no supported way to write those bytes into `{out}`. A playtest that
-otherwise passes will therefore land in `needs_review` (a pass with no file on disk). The
-recorded harness in §2.5 is the evidence path when you need captures a run can post; the MCP
-backend is best for a client that can save images, or for interactive work where the model just
-needs to look.
+One limit is worth knowing before you rely on this: the Claude wrapper receives the image in
+its model context and has no supported way to write those bytes into `{out}`. A playtest that
+otherwise passes will therefore land in `needs_review` (a pass with no file on disk). Use
+`studio_mcp_capture.py` above when you need PNGs on disk; the Claude backend is best for
+interactive work where the model just needs to look.
 
 **This repo ships the Studio server config** in [`.mcp.json`](../.mcp.json): `cmd.exe /c` starts
 `%LOCALAPPDATA%\Roblox\mcp.bat`, the stdio launcher Studio installs (Roblox's documented
@@ -226,7 +244,11 @@ For Claude Desktop, copy the `mcpServers` block from `.mcp.json` into
 root key or shape (VS Code wants `servers`); prefer their quick-connect flow. The config is
 Windows-only — `cmd.exe` and `%LOCALAPPDATA%` only exist there.
 
-### 2.4 Sanity-check the client on a built place
+### 2.4 Legacy edit-recorder check (not the Play-mode capture path)
+
+> The current Play-mode capture path is `scripts/playtest/studio_mcp_capture.py`, documented in
+> [`docs/visual-capture.md`](visual-capture.md). This older client only sends a review prompt and
+> does not start Play or walk the character.
 
 ```powershell
 python scripts\playtest\mcp_playtest.py "projects\hidden-gems\build\Hidden Gems.rbxlx" `

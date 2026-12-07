@@ -1,29 +1,31 @@
 name: roblox-capture
 
 # Runs on the operator's Windows PC, never on a GitHub-hosted runner. The runner makes only
-# outbound HTTPS connections, so no port or tunnel is exposed to the internet.
+# outbound HTTPS connections. Roblox's MCP server is a local stdio process launched by
+# mcp.bat; it is not an HTTP endpoint, so no port or tunnel is opened.
 on:
   workflow_dispatch:
     inputs:
-      minutes:
-        description: Recording length in minutes
-        required: true
-        default: "2"
       place:
         description: Built place path
         required: true
         default: "projects/hidden-gems/build/Hidden Gems.rbxlx"
+      studio:
+        description: Optional Studio name or place substring if more than one is open
+        required: false
+        default: ""
 
 permissions:
   contents: read
 
 jobs:
   capture:
-    name: Record the Studio window
+    name: Play, walk, mine and capture through Studio MCP
     # Install the runner with the custom label `roblox-studio` and start it interactively
-    # (run.cmd), not as a Windows service: gdigrab cannot capture Session 0.
+    # (run.cmd), not as a Windows service. Studio must run in the signed-in desktop session,
+    # and Assistant > MCP Servers > "Enable Studio as MCP server" must be on.
     runs-on: [self-hosted, Windows, X64, roblox-studio]
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -52,23 +54,48 @@ jobs:
           New-Item -ItemType Directory -Force (Split-Path "${{ inputs.place }}") | Out-Null
           rojo build "projects/hidden-gems/default.project.json" -o "${{ inputs.place }}"
 
-      - name: Record the Studio window (edit view unless a Play-mode client is configured)
+      - name: Open the place in Studio
         shell: pwsh
-        continue-on-error: true
         run: |
-          # The checked-in Windows harness records the Studio window; it is not a Studio MCP
-          # Play session, so it cannot prove a character walked or mined. For that, use the
-          # MCP path in docs/visual-capture.md. Capture only Studio's window.
-          pwsh -NoProfile -File scripts/playtest/run_playtest.ps1 `
-            -PlacePath "${{ inputs.place }}" `
-            -Minutes ${{ inputs.minutes }} `
-            -WindowTitle "Roblox Studio"
+          $ErrorActionPreference = "Stop"
+          $place = (Resolve-Path "${{ inputs.place }}").Path
+          $running = Get-Process RobloxStudioBeta -ErrorAction SilentlyContinue
+          if (-not $running) {
+            $studio = Get-ChildItem "$env:LOCALAPPDATA\Roblox\Versions" -Filter RobloxStudioBeta.exe -Recurse |
+              Sort-Object LastWriteTime -Descending |
+              Select-Object -First 1
+            if (-not $studio) { throw "RobloxStudioBeta.exe not found. Install and open Roblox Studio once, then rerun." }
+            Write-Host "Opening $place in $($studio.FullName)"
+            Start-Process -FilePath $studio.FullName `
+              -ArgumentList "-task EditFile -localPlaceFile `"$place`""
+            # Give Studio time to load the file and start its MCP bridge.
+            Start-Sleep -Seconds 20
+          } else {
+            Write-Host "Studio is already running; make sure the built place is the open tab."
+          }
 
-      - name: Upload the recording and frames
+      - name: Run the Studio MCP Play-mode capture
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $out = Join-Path "state/playtests" "mcp-${{ github.run_id }}"
+          $captureArgs = @(
+            "scripts/playtest/studio_mcp_capture.py",
+            "--place", "${{ inputs.place }}",
+            "--out", $out,
+            "--startup-wait", "8",
+            "--timeout", "120"
+          )
+          if ("${{ inputs.studio }}" -ne "") {
+            $captureArgs += @("--studio", "${{ inputs.studio }}")
+          }
+          python @captureArgs
+
+      - name: Upload the MCP screenshots and report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: roblox-capture-${{ github.run_id }}
-          path: state/playtests/
+          name: roblox-mcp-capture-${{ github.run_id }}
+          path: state/playtests/mcp-${{ github.run_id }}/
           if-no-files-found: warn
           retention-days: 14

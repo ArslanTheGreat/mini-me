@@ -78,12 +78,28 @@ class HiddenGemsPlaceTests(unittest.TestCase):
         self.assertIn("PickaxeFactory.new()", boot)
         self.assertIn("EquipTool", boot)
         self.assertIn("tool.Activated", boot)
+        self.assertIn("LoadCharacter", boot)
+        self.assertIn("MicaTheMiner", boot)
+        self.assertIn("npc_strike", boot)
+        self.assertIn("Humanoid", boot)
         factory = (PROJECT / "src/server/Pickaxe.luau").read_text(encoding="utf-8")
         self.assertIn('Instance.new("Tool")', factory)
         self.assertIn("WeldConstraint", factory)
         # Safety geometry must not be reparented into the folder a rebuild destroys.
         self.assertNotIn("fallbackFloor.Parent", boot)
         self.assertNotIn("fallbackSpawn.Parent", boot)
+
+    def test_the_client_builds_original_portrait_cards_and_a_discovery_reveal(self) -> None:
+        client = (PROJECT / "src/client/Main.client.luau").read_text(encoding="utf-8")
+        self.assertIn("make_portrait", client)
+        self.assertIn("PortraitCard", client)
+        self.assertIn("collectionCards", client)
+        self.assertIn("show_discovery", client)
+        self.assertIn("GemDiscovery", client)
+        self.assertIn("NEW GEM DISCOVERED", client)
+        self.assertIn("HairSilhouette", client)
+        for variant in ("MinerHeadband", "HoodRim", "EmberSpike", "Halo"):
+            self.assertIn(variant, client)
 
     @unittest.skipUnless(roblox.available("rojo"), "rojo not installed; run scripts/setup_tools.sh")
     def test_the_built_place_contains_the_static_world_and_boot_module(self) -> None:
@@ -127,6 +143,12 @@ class HiddenGemsPlaceTests(unittest.TestCase):
             self.assertEqual(vein_count, 6, "the edit-view map must show all six veins")
             self.assertIsNotNone(_by_name(root, "Model", "PickaxePad"))
             self.assertIsNotNone(_by_name(root, "Part", "SpawnPylonLeft"))
+
+            mica = _by_name(root, "Model", "MicaPreview")
+            self.assertIsNotNone(mica, "MicaPreview missing from the edit-view map")
+            assert mica is not None
+            mica_parts = [item for item in mica.findall(".//Item") if item.get("class") == "Part"]
+            self.assertGreaterEqual(len(mica_parts), 8, "the NPC preview needs a full body")
 
             players = _by_name(root, "Players", "Players")
             self.assertIsNotNone(players, "Players service missing from the built place")

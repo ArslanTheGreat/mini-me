@@ -4,9 +4,26 @@
 > Roblox Studio and ffmpeg's `gdigrab` cannot run. The Python review step is tested end to
 > end; the PowerShell launcher and the Luau harness have only been checked for structure.
 > Run `-WhatIf` first, then a 1-minute real run, and expect to adjust the window/timing
-> settings once on your machine. The new Studio MCP backend (`mcp_playtest.py`) is in the same
-> position: its prompt and verdict parsing are unit-tested with fake clients, but no real
-> Studio MCP handshake has been run from this sandbox.
+> settings once on your machine. `studio_mcp_capture.py` is the direct Play-mode path: its
+> JSON-RPC handshake, tool sequence and PNG saving are unit-tested against a fake stdio MCP
+> server, but no real Studio handshake has been run from this Linux sandbox.
+
+## Direct Studio MCP capture (recommended)
+
+The direct client does the real loop: start Play, wait for the character, walk to a vein, hold
+E, save `screen_capture` PNGs, check the player's gem count, and stop. It needs Studio open
+with MCP enabled, but no HTTP endpoint and no ffmpeg:
+
+```powershell
+cd C:\path\to\mini-me
+py -3 scripts\playtest\studio_mcp_capture.py `
+  --place "projects\hidden-gems\build\Hidden Gems.rbxlx" `
+  --out "captures\playtest"
+```
+
+See [`docs/visual-capture.md`](../../docs/visual-capture.md) for the exact PC setup and the
+self-hosted runner workflow. The older ffmpeg/Claude harness below is retained for manual
+recordings but is no longer the capture path the `roblox-capture` workflow uses.
 
 This is the "play it, record it, judge if it works, fix it, test again" half of the Roblox
 department. It turns a built `.rbxlx` into a recorded, reviewable playtest:
@@ -36,17 +53,23 @@ place.rbxlx ──► run_playtest.ps1 ──► playtest.mp4 + frames/*.png + m
 - Python 3.10+ for `review_captures.py` (this part also runs on Linux/macOS; it only reads
   files).
 
+## Legacy fallback (not recommended)
+
+The rest of this file is the older edit-session recorder. The pipeline and the self-hosted
+workflow now use `studio_mcp_capture.py` above; keep these commands only for troubleshooting a
+machine where the MCP client cannot connect.
+
 ## Build the place first
 
 ```powershell
-cd lead-agent-system
+cd C:\path\to\mini-me
 rojo build -o build/hidden-gems.rbxlx
 ```
 
 ## One command
 
 ```powershell
-# From lead-agent-system\scripts\playtest
+# From mini-me\scripts\playtest
 .\run_playtest.ps1 -PlacePath ..\..\build\hidden-gems.rbxlx -Minutes 4
 ```
 

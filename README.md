@@ -28,7 +28,7 @@ document ─► initiative ─► evidence brief ─► plan queue ─► build 
 | Plan | `scripts/overnight.py` | Task queue per model tier, each task scoped to one playbook section |
 | Build | `scripts/roblox_build.py` | Rojo project materialised from `-- file: src/....luau` blocks, `rojo build` → `.rbxlx` |
 | Verify | `scripts/lib/roblox.py` | `luau-analyze --!strict`, `luau` specs, `selene` lint |
-| Playtest | `scripts/playtest/` | Studio MCP client (or Windows capture harness) → verdict + captures + `review.json`; see [visual capture](docs/visual-capture.md) |
+| Playtest | `scripts/playtest/` | Direct Studio MCP Play-mode client → PNGs + `playtest-report.json`; see [visual capture](docs/visual-capture.md) |
 | Publish | `scripts/lib/actions.py` | Roblox Open Cloud publish, gated by Shield |
 | Inspect | `scripts/roblox_inspect.py` | Luau Execution task inside the published place: static world, boot error, veins and spawn (needs the Luau scopes) |
 | Report | `scripts/pipeline.py` | `digests/pipeline-<stamp>-<slug>.md`, posted into the run's thread in its department channel |
@@ -101,22 +101,25 @@ model pricing and the over-cap halt; the unattended queue with resume; document 
 the live research brief; the per-feature research collector; the Rojo/Luau/Selene toolchain and
 a real `.rbxlx`; the full pipeline dry run; the dashboard's per-run spend view; the Discord
 bot against the live guild (threads, progress edits and alerts); and real Roblox Open Cloud
-publishes — this repo published Hidden Gems place versions 7 and 10–22 on 2026-12-07. Versions
-10–12 were the save-safety, discovery, persistence and HUD passes; 13–21 add the safety floor,
-spawn, edit-view map, explicit character auto-load, an equipped pickaxe and the headless
+publishes — this repo published Hidden Gems place versions 7 and 10–29 on 2026-12-07. Versions
+10–12 were the save-safety, discovery, persistence and HUD passes; 13–28 add the safety floor,
+spawn, edit-view map, explicit character auto-load, an equipped pickaxe, original vector
+portrait cards and a first-discovery reveal, a walking/mining NPC (Mica), and the headless
 inspector. Version 18 was written between this repo's v17 and v19; it was not produced here.
 The private test place is <https://www.roblox.com/games/10782124458>.
 
-The v22 published place was booted successfully by the Open Cloud Luau inspector: the static
+The v29 published place was booted successfully by the Open Cloud Luau inspector: the static
 edit-view map, floor, spawn, six-vein world, vein, pickaxe pad, shared modules and the pickaxe
-Tool factory (Handle, Head, weld and grip) all asserted `ok`; the client HUD script was present,
-and there were no Luau errors. That is a server-side boot check, not a visual playtest; it does
-not prove a live character receives or swings the Tool.
+Tool factory (Handle, Head, weld and grip) all asserted `ok`; Mica exists with a Humanoid and
+root and moved about 8.5 studs while striking a vein; the client HUD script was present and there
+were no Luau errors. That is a server-side boot check, not a visual playtest; it does not prove
+a live player character receives or swings the Tool, nor that the HUD paints on a client.
 
-Not yet exercised: either playtest backend, the vision review, YouTube sources (needs
-`YOUTUBE_API_KEY`), and any live model run. Hidden Gems is compiled, not played: no Studio,
-capture or visual verdict is possible on this Linux host. The capture bridge the agent needs is
-laid out in [`docs/visual-capture.md`](docs/visual-capture.md).
+Not yet exercised: the real Windows Studio MCP run (the client is unit-tested against a fake
+stdio server), the vision review, YouTube sources (needs `YOUTUBE_API_KEY`), and any live model
+run. Hidden Gems is compiled, not visually played: no Studio, capture or visual verdict is
+possible on this Linux host. The new direct client and exact PC command are in
+[`docs/visual-capture.md`](docs/visual-capture.md).
 
 ## Where things live
 

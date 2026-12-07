@@ -11,6 +11,7 @@ Players.CharacterAutoLoads = true
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local DataStoreService = game:GetService("DataStoreService")
 local Lighting = game:GetService("Lighting")
+local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local Mining = require(Shared:WaitForChild("Mining"))
@@ -264,6 +265,236 @@ local function try_mine(player: Player)
 	if nearest then
 		mine_deposit(player, nearest)
 	end
+end
+
+-- ---------------------------------------------------------------- miner NPC
+-- Mica is an original, script-built miner. She is deliberately server-owned so every
+-- player sees the same walk and the same vein strikes. She does not award loot yet; she is
+-- the visible "someone is actually mining" character that the empty edit view was missing.
+local function npc_strike(deposit: Deposit)
+	if not deposit.active then
+		return
+	end
+	local gem = Mining.gem(deposit.rarity)
+	flash(deposit)
+	deposit.hits -= 1
+	print(string.format("[Mica] strikes the %s vein (%d hits left)", gem.name, deposit.hits))
+	if deposit.hits <= 0 then
+		deplete(deposit)
+	end
+end
+
+local function miner_part(
+	name: string,
+	size: Vector3,
+	position: Vector3,
+	color: Color3,
+	parent: Instance
+): Part
+	local part = Instance.new("Part")
+	part.Name = name
+	part.Size = size
+	part.Position = position
+	part.Color = color
+	part.Material = Enum.Material.SmoothPlastic
+	part.Anchored = false
+	part.CanCollide = false
+	part.Massless = true
+	part.TopSurface = Enum.SurfaceType.Smooth
+	part.BottomSurface = Enum.SurfaceType.Smooth
+	part.Parent = parent
+	return part
+end
+
+local function weld_to(part: BasePart, anchor: BasePart): WeldConstraint
+	local weld = Instance.new("WeldConstraint")
+	weld.Part0 = anchor
+	weld.Part1 = part
+	weld.Parent = anchor
+	return weld
+end
+
+local function build_miner(parent: Instance): (Model, Humanoid, Motor6D)
+	local model = Instance.new("Model")
+	model.Name = "MicaTheMiner"
+
+	local mint = Color3.fromRGB(122, 220, 190)
+	local cloth = Color3.fromRGB(29, 54, 56)
+	local skin = Color3.fromRGB(236, 202, 178)
+	local wood = Color3.fromRGB(91, 65, 42)
+
+	local root = miner_part("HumanoidRootPart", Vector3.new(2, 2, 1), Vector3.new(7, 3, 8), mint, model)
+	root.Transparency = 1
+	root.CanCollide = false
+	root.Massless = false
+	-- The world is driven in headless Luau Execution too, where player physics is not
+	-- simulated. An anchored root moved by a server tween keeps the NPC visibly travelling
+	-- on both a live server and the inspector; Humanoid still marks her as a character rig.
+	root.Anchored = true
+
+	local torso = miner_part("Torso", Vector3.new(2, 2, 1), Vector3.new(7, 3, 8), cloth, model)
+	local head = miner_part("Head", Vector3.new(1.8, 1.5, 1.6), Vector3.new(7, 4.7, 8), skin, model)
+	local leftArm = miner_part("Left Arm", Vector3.new(1, 2, 1), Vector3.new(5.5, 3.1, 8), cloth, model)
+	local rightArm = miner_part("Right Arm", Vector3.new(1, 2, 1), Vector3.new(8.5, 3.1, 8), cloth, model)
+	local leftLeg = miner_part("Left Leg", Vector3.new(1, 2, 1), Vector3.new(6.5, 1, 8), cloth, model)
+	local rightLeg = miner_part("Right Leg", Vector3.new(1, 2, 1), Vector3.new(7.5, 1, 8), cloth, model)
+
+	local hair = miner_part("HairShard", Vector3.new(1.3, 1.7, 0.7), Vector3.new(7, 5.65, 8), mint, model)
+	hair.Material = Enum.Material.Glass
+	hair.CFrame = hair.CFrame * CFrame.Angles(0, math.rad(45), math.rad(45))
+
+	weld_to(torso, root)
+	weld_to(head, root)
+	weld_to(leftArm, root)
+
+	-- Hips are motors rather than welds so the walker has visible leg swing while the
+	-- server tween carries the anchored rig between veins.
+	local leftHip = Instance.new("Motor6D")
+	leftHip.Name = "Left Hip"
+	leftHip.Part0 = torso
+	leftHip.Part1 = leftLeg
+	leftHip.C0 = CFrame.new(-0.5, -2, 0)
+	leftHip.C1 = CFrame.new(0, 0, 0)
+	leftHip.Parent = torso
+
+	local rightHip = Instance.new("Motor6D")
+	rightHip.Name = "Right Hip"
+	rightHip.Part0 = torso
+	rightHip.Part1 = rightLeg
+	rightHip.C0 = CFrame.new(0.5, -2, 0)
+	rightHip.C1 = CFrame.new(0, 0, 0)
+	rightHip.Parent = torso
+
+	-- The right shoulder stays a Motor6D so the pickaxe can swing during a strike.
+	local rightShoulder = Instance.new("Motor6D")
+	rightShoulder.Name = "Right Shoulder"
+	rightShoulder.Part0 = torso
+	rightShoulder.Part1 = rightArm
+	rightShoulder.C0 = CFrame.new(1.5, 0.2, 0)
+	rightShoulder.C1 = CFrame.new(0, 0.2, 0)
+	rightShoulder.Parent = torso
+
+	local handle = miner_part("PickaxeHandle", Vector3.new(0.22, 2.2, 0.22), Vector3.new(9.2, 2.6, 8), wood, model)
+	local pickHead = miner_part("PickaxeHead", Vector3.new(1.8, 0.35, 0.35), Vector3.new(9.9, 3.5, 8), mint, model)
+	pickHead.Material = Enum.Material.Neon
+	weld_to(handle, rightArm)
+	weld_to(pickHead, handle)
+
+	local humanoid = Instance.new("Humanoid")
+	humanoid.Name = "Humanoid"
+	humanoid.RigType = Enum.HumanoidRigType.R6
+	humanoid.WalkSpeed = 5
+	humanoid.HipHeight = 0
+	humanoid.Parent = model
+
+	model.PrimaryPart = root
+	model.Parent = parent
+
+	local billboard = Instance.new("BillboardGui")
+	billboard.Name = "MinerTag"
+	billboard.Size = UDim2.fromOffset(210, 54)
+	billboard.StudsOffset = Vector3.new(0, 2.3, 0)
+	billboard.AlwaysOnTop = true
+	billboard.MaxDistance = 90
+	billboard.Parent = head
+
+	local nameLabel = Instance.new("TextLabel")
+	nameLabel.BackgroundTransparency = 1
+	nameLabel.Size = UDim2.fromScale(1, 0.58)
+	nameLabel.Font = Enum.Font.GothamBold
+	nameLabel.Text = "MICA · MINER"
+	nameLabel.TextColor3 = mint
+	nameLabel.TextScaled = true
+	nameLabel.Parent = billboard
+
+	local subLabel = Instance.new("TextLabel")
+	subLabel.BackgroundTransparency = 1
+	subLabel.Position = UDim2.fromScale(0, 0.58)
+	subLabel.Size = UDim2.fromScale(1, 0.35)
+	subLabel.Font = Enum.Font.GothamMedium
+	subLabel.Text = "she walks the seams and mines them"
+	subLabel.TextColor3 = Color3.fromRGB(205, 225, 232)
+	subLabel.TextScaled = true
+	subLabel.Parent = billboard
+
+	return model, humanoid, rightShoulder
+end
+
+local function start_miner(parent: Instance)
+	local model, humanoid, shoulder = build_miner(parent)
+	local root = model.PrimaryPart
+	if not root then
+		warn("[server] Mica has no primary part; skipping her walk")
+		return
+	end
+	local restC0 = shoulder.C0
+	local swingC0 = restC0 * CFrame.Angles(math.rad(-72), 0, 0)
+	local leftHip = model:FindFirstChild("Left Hip") :: Motor6D?
+	local rightHip = model:FindFirstChild("Right Hip") :: Motor6D?
+	local leftHipRest = leftHip and leftHip.C0
+	local rightHipRest = rightHip and rightHip.C0
+	local route = {
+		-- Start with a real move, not the spawn point: a zero-length MoveTo made
+		-- the first four seconds look like a broken walker in the inspector.
+		Vector3.new(4, 3, 6),
+		Vector3.new(-4, 3, 7),
+		Vector3.new(-7, 3, 10),
+		Vector3.new(7, 3, 8),
+	}
+
+	task.spawn(function()
+		local phase = 0
+		while model.Parent do
+			local delta = task.wait()
+			phase += delta * 7
+			if leftHip and rightHip and leftHipRest and rightHipRest then
+				leftHip.C0 = leftHipRest * CFrame.Angles(math.rad(math.sin(phase) * 24), 0, 0)
+				rightHip.C0 = rightHipRest * CFrame.Angles(math.rad(-math.sin(phase) * 24), 0, 0)
+			end
+		end
+	end)
+
+	task.spawn(function()
+		local index = 1
+		while model.Parent and humanoid.Parent and humanoid.Health > 0 do
+			local target = route[index]
+			local distance = (target - root.Position).Magnitude
+			local tween = TweenService:Create(
+				root,
+				TweenInfo.new(math.max(0.8, distance / 5), Enum.EasingStyle.Linear),
+				{ CFrame = CFrame.new(target) }
+			)
+			tween:Play()
+			tween.Completed:Wait()
+
+			local nearest: Deposit? = nil
+			local best = 8
+			for _, deposit in deposits do
+				if deposit.active then
+					local gap = (root.Position - deposit.core.Position).Magnitude
+					if gap <= best then
+						nearest = deposit
+						best = gap
+					end
+				end
+			end
+
+			if nearest then
+				for swing = 1, 3 do
+					if not model.Parent then
+						break
+					end
+					TweenService:Create(shoulder, TweenInfo.new(0.16), { C0 = swingC0 }):Play()
+					task.wait(0.2)
+					npc_strike(nearest)
+					TweenService:Create(shoulder, TweenInfo.new(0.22), { C0 = restC0 }):Play()
+					task.wait(swing == 3 and 1.2 or 0.5)
+				end
+			end
+
+			index = index % #route + 1
+		end
+	end)
 end
 
 local function make_part(size: Vector3, position: Vector3, color: Color3, material: Enum.Material, parent: Instance): Part
@@ -569,6 +800,7 @@ local function build_world()
 	end
 
 	build_shop(world, Vector3.new(22, 0, 20))
+	start_miner(world)
 
 	-- Low rocks around the rim: silhouette, no gameplay.
 	for i = 1, 10 do
@@ -707,6 +939,20 @@ local function setup_player(player: Player)
 	if player.Character then
 		apply_character(player.Character)
 	end
+
+	-- CharacterAutoLoads is explicitly on, but a player who connects during a slow server
+	-- start can still arrive without a body. A delayed, guarded LoadCharacter is the last
+	-- safety net; it never duplicates a character that already exists.
+	task.delay(2, function()
+		if player.Parent and not player.Character then
+			local ok, err = pcall(function()
+				player:LoadCharacter()
+			end)
+			if not ok then
+				warn("[server] could not load character for " .. player.Name .. ": " .. tostring(err))
+			end
+		end
+	end)
 end
 
 local function autosave()

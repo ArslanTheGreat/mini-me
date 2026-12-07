@@ -1,30 +1,34 @@
 # Hidden Gems — first playable slice
 
 An original mining-and-collection prototype for Roblox, built from
-`initiatives/hidden-gems.md`. One small map, six crystal veins, four living gem miners and a
-pickaxe upgrade pad. No imported assets, no remotes: the server owns every reward.
+`initiatives/hidden-gems.md`. One small map, six crystal veins, four gem character portrait
+cards, Mica the miner NPC in the world, and a pickaxe upgrade pad. No imported assets, no
+remotes: the server owns every reward.
 
-Published to the operator's private test experience as version 22 on 2026-12-07 (version 7 was
+Published to the operator's private test experience as version 29 on 2026-12-07 (version 7 was
 the first slice; versions 10–12 added save safety, discovery, persistence and HUD polish;
-versions 13–21 add a static floor, spawn and edit-view map so the place is never an empty void,
+versions 13–28 add a static floor, spawn and edit-view map so the place is never an empty void,
 build the map before DataStore setup, explicitly auto-load the player character, give the
-player a real equipped pickaxe, and run the exact boot through a headless inspector). Version
-18 appeared between this repo's v17 and v19 and was not produced by this repo; close Studio
-without saving if it is open. The v22 published place booted successfully in the Open Cloud
-Luau inspector: static map, floor, spawn, six veins, pickaxe pad, shared modules and the
-pickaxe Tool factory all asserted ok with no Luau errors. The inspector creates the real Tool
-and checks its Handle, Head, weld and grip, but it cannot create a Player or equip it. That is
-server-side evidence; the original startup failure had no captured message and has not been
-reproduced. The place is private; open it with the operator's
-account at <https://www.roblox.com/games/10782124458>.
+player a real equipped pickaxe, add original vector portrait cards and a first-discovery
+reveal, add Mica, a visible NPC who walks the seams and mines them, and run the exact boot
+through a headless inspector). Version 18 appeared between this repo's v17 and v19 and was not
+produced by this repo; close Studio without saving if it is open. The v29 published place
+booted successfully in the Open Cloud Luau inspector: static map, floor, spawn, six veins,
+pickaxe pad, shared modules, pickaxe Tool factory, Mica's Humanoid/root and about 8.5 studs of travel
+with three vein strikes all asserted ok with no Luau errors. The inspector cannot create a
+Player or equip it, so a live player's swing/reveal is still a separate visual check. The
+place is private; open it with the operator's account at
+<https://www.roblox.com/games/10782124458>.
 
 In the **Studio edit view** there is no player character until you press **Play**; that is
-Roblox's editor behaviour, not a missing avatar. v22 puts the title, six vein models, the
-pickaxe pad, mine mouth, rails, paths and rim rocks into the place file itself, so the edit
-view shows the map before any script runs. The interactive prompts, particles, HUD and the
-equipped pickaxe are added by the server on Play/join. The four gem characters are currently
-names, colours, rarities and HUD cards; original character portraits/models are not in this
-slice yet.
+Roblox's editor behaviour, not a missing avatar. v29 puts the title, six vein models, the
+pickaxe pad, mine mouth, rails, paths, rim rocks and a static preview of **Mica · Miner** into
+the place file itself, so the edit view shows a real character before any script runs.
+Mica is an NPC preview there; on Play the server replaces her preview with the animated walker.
+The interactive prompts, particles, HUD, portrait cards, first-discovery reveal and the
+player's equipped pickaxe are added on Play/join. The player's own avatar still only appears
+on Play/join; the delayed `LoadCharacter` fallback in the server is a safety net, not a way to
+make an edit-view avatar.
 
 ## The loop
 
@@ -32,11 +36,15 @@ slice yet.
    glowing vein. Holding **E** at the prompt is the fallback interaction.
 2. Every hit pays gems scaled by your power. A vein takes three hits, then regrows as a
    random rarity after 5–9 seconds.
-3. The first time you find a gem, a discovery card names it and the HUD's **GEMS FOUND** row
-   lights it up. It auto-equips if it is stronger.
-4. Stand on the pickaxe pad and hold **E** to buy the next level (40, 160, 360, … gems).
+3. The first time you find a gem, an original portrait card opens in the discovery reveal and
+   the matching framed card in the HUD's **GEMS FOUND** row lights up. It auto-equips if it is
+   stronger.
+4. **Mica**, the mint-haired NPC miner by the first vein, walks a short route and swings her
+   pickaxe at a vein every few seconds. She demonstrates the mining loop; only the player's
+   own hits award the player gems.
+5. Stand on the pickaxe pad and hold **E** to buy the next level (40, 160, 360, … gems).
    Power is `pickaxe level × equipped gem power`, so every discovery speeds the loop up.
-5. Find all four: **Mica** (Common, 1.25×), **Sable** (Rare, 1.6×), **Cinder** (Epic, 2.1×),
+6. Find all four: **Mica** (Common, 1.25×), **Sable** (Rare, 1.6×), **Cinder** (Epic, 2.1×),
    **Halcyon** (Legendary, 3.0×).
 
 Gems, pickaxe level, discoveries and the equipped gem persist in a DataStore
