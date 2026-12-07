@@ -17,6 +17,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local Mining = require(Shared:WaitForChild("Mining"))
 local Persistence = require(Shared:WaitForChild("Persistence"))
 local PickaxeFactory = require(script.Parent:WaitForChild("Pickaxe"))
+local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
 
 local STORE_NAME = "HiddenGems_v1"
 local SAVE_INTERVAL = 90
@@ -58,6 +59,9 @@ type Deposit = {
 	prompt: ProximityPrompt,
 	light: PointLight,
 	sparkles: ParticleEmitter,
+	swing: Sound,
+	impact: Sound,
+	breakSound: Sound,
 	active: boolean,
 	hits: number,
 	token: number,
@@ -69,6 +73,26 @@ local states: { [Player]: State } = {}
 local loading: { [Player]: boolean } = {}
 local shopPrompt: ProximityPrompt? = nil
 local deposits: { Deposit } = {}
+
+local function make_sound(
+	parent: Instance,
+	name: string,
+	id: string,
+	volume: number,
+	speed: number,
+	maxDistance: number
+): Sound
+	local sound = Instance.new("Sound")
+	sound.Name = name
+	sound.SoundId = id
+	sound.Volume = volume
+	sound.PlaybackSpeed = speed
+	sound.RollOffMode = Enum.RollOffMode.InverseTapered
+	sound.RollOffMinDistance = 8
+	sound.RollOffMaxDistance = maxDistance
+	sound.Parent = parent
+	return sound
+end
 
 -- ------------------------------------------------------------------- state
 local function key_for(player: Player): string
@@ -188,6 +212,7 @@ end
 
 local function deplete(deposit: Deposit)
 	deposit.active = false
+	deposit.breakSound:Play()
 	deposit.token += 1
 	local token = deposit.token
 	deposit.prompt.Enabled = false
@@ -238,6 +263,8 @@ local function mine_deposit(player: Player, deposit: Deposit)
 	end
 	announce(player, state, message, gem.id, first)
 
+	deposit.swing:Play()
+	deposit.impact:Play()
 	flash(deposit)
 	deposit.hits -= 1
 	if deposit.hits <= 0 then
@@ -276,6 +303,7 @@ local function npc_strike(deposit: Deposit)
 		return
 	end
 	local gem = Mining.gem(deposit.rarity)
+	deposit.swing:Play()
 	flash(deposit)
 	deposit.hits -= 1
 	print(string.format("[Mica] strikes the %s vein (%d hits left)", gem.name, deposit.hits))
@@ -579,11 +607,18 @@ local function make_deposit(position: Vector3, parent: Instance): Deposit
 	prompt.RequiresLineOfSight = false
 	prompt.Parent = core
 
+	local swing = make_sound(core, "PickaxeSwing", SoundAssets.PickaxeSwing, 0.42, 0.82, 52)
+	local impact = make_sound(core, "PickaxeImpact", SoundAssets.PickaxeImpact, 0.5, 1.05, 48)
+	local breakSound = make_sound(core, "VeinBreak", SoundAssets.VeinBreak, 0.62, 0.9, 58)
+
 	local deposit: Deposit = {
 		core = core,
 		prompt = prompt,
 		light = light,
 		sparkles = sparkles,
+		swing = swing,
+		impact = impact,
+		breakSound = breakSound,
 		active = true,
 		hits = DEPOSIT_HITS,
 		token = 0,
@@ -633,6 +668,7 @@ local function build_shop(parent: Instance, position: Vector3)
 	prompt.RequiresLineOfSight = false
 	prompt.Parent = pad
 	shopPrompt = prompt
+	local purchase = make_sound(pad, "PurchaseConfirm", SoundAssets.PadPurchase, 0.55, 1.0, 34)
 
 	prompt.Triggered:Connect(function(player)
 		local state = states[player]
@@ -652,6 +688,7 @@ local function build_shop(parent: Instance, position: Vector3)
 		state.pickaxe += 1
 		state.dirty = true
 		publish(player, state)
+		purchase:Play()
 		announce(player, state, string.format("Pickaxe Lv %d — power %.2fx", state.pickaxe, power_of(state)))
 		pad.Color = Color3.new(1, 1, 1)
 		task.delay(0.1, function()

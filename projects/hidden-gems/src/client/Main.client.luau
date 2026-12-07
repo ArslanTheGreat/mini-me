@@ -4,10 +4,12 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local Mining = require(Shared:WaitForChild("Mining"))
+local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -17,6 +19,16 @@ local CYAN = Color3.fromRGB(70, 220, 255)
 local MUTED = Color3.fromRGB(150, 175, 190)
 local WHITE = Color3.fromRGB(238, 244, 248)
 local PANEL = Color3.fromRGB(12, 16, 28)
+
+-- Client-local UI audio stays out of the 3D mixer; the server owns the world sounds.
+local audio = Instance.new("Folder")
+audio.Name = "HiddenGemsClientAudio"
+audio.Parent = SoundService
+local discoverySound = Instance.new("Sound")
+discoverySound.Name = "Discovery"
+discoverySound.SoundId = SoundAssets.Discovery
+discoverySound.Volume = 0.55
+discoverySound.Parent = audio
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "HiddenGemsHUD"
@@ -775,6 +787,7 @@ player:GetAttributeChangedSignal("LastFindEvent"):Connect(function()
 	end
 	local gem = if gemId ~= "" then Mining.by_id(gemId) else nil
 	if firstFlag == "1" and gem then
+		discoverySound:Play()
 		show_discovery(gem)
 	else
 		show_toast(message)

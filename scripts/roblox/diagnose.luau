@@ -191,6 +191,18 @@ if bootOk and boot then
 	local minerHumanoid = miner and miner:FindFirstChildOfClass("Humanoid")
 	local minerRoot = miner and miner:FindFirstChild("HumanoidRootPart")
 	local spawnsAfter = count_spawns()
+	local soundCount = 0
+	local soundPaths: { string } = {}
+	if world then
+		for _, item in world:GetDescendants() do
+			if item:IsA("Sound") and item.SoundId ~= "" then
+				soundCount += 1
+				if #soundPaths < 3 then
+					table.insert(soundPaths, item.SoundId)
+				end
+			end
+		end
+	end
 
 	add("world_after_boot", if world then "present" else "MISSING")
 	add("world_descendants_after_boot", worldDescendants)
@@ -201,6 +213,8 @@ if bootOk and boot then
 	add("miner", if miner then "present" else "MISSING")
 	add("miner_humanoid", if minerHumanoid then "present" else "MISSING")
 	add("miner_root", if minerRoot then "present" else "MISSING")
+	add("sound_count_after_boot", soundCount)
+	add("sound_sample", table.concat(soundPaths, ","))
 	check("HiddenGemsWorld after boot", world ~= nil)
 	check("world has geometry after boot", worldDescendants >= 10)
 	check("six veins after boot", veinCount == 6)
@@ -209,6 +223,7 @@ if bootOk and boot then
 	check("Mica miner with Humanoid after boot", miner ~= nil and minerHumanoid ~= nil)
 	check("Mica miner has a HumanoidRootPart", minerRoot ~= nil)
 	check("at least one SpawnLocation after boot", spawnsAfter >= 1)
+	check("sound cues on every vein and the pickaxe pad", soundCount >= 19)
 
 	if minerRoot then
 		local startPosition = minerRoot.Position
