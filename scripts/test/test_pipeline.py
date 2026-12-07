@@ -4,16 +4,43 @@ from __future__ import annotations
 
 import contextlib
 import io
+import json
+import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import pipeline  # noqa: E402
 from lib import journal, roblox  # noqa: E402
+
+
+class FakeDiscord:
+    """Records what the pipeline would send to the department channel."""
+
+    def __init__(self) -> None:
+        self.alerts: list[tuple[str, str]] = []
+        self.texts: list[str] = []
+
+    def alert(self, department: str, text: str, *, kind: str = "info") -> dict:
+        self.alerts.append((kind, text))
+        return {"channel_id": "chan", "thread_id": None, "message_ids": ["m1"]}
+
+    def post_text(self, department: str, text: str) -> dict:
+        self.texts.append(text)
+        return {"channel_id": "chan", "thread_id": None, "message_ids": ["m2"]}
+
+
+class BrokenDiscord(FakeDiscord):
+    def alert(self, department: str, text: str, *, kind: str = "info") -> dict:
+        raise pipeline.discord_bot.DiscordError("discord is down")
+
+    def post_text(self, department: str, text: str) -> dict:
+        raise pipeline.discord_bot.DiscordError("discord is down")
 
 
 class PipelineTests(unittest.TestCase):
@@ -106,6 +133,103 @@ class PipelineTests(unittest.TestCase):
 
         self.assertIsNone(run.run_playtest(project))
         self.assertIn("playtest_unavailable", [stage["stage"] for stage in run.stages])
+
+    # ------------------------------------------------------------------ discord
+    def pipeline(self, *, discord=None) -> pipeline.Pipeline:
+        run = pipeline.Pipeline(
+            dry_run=False,
+            project=self.base / "game",
+            work_dir=self.base / "work",
+            digests=self.base / "digests",
+            db_path=self.db,
+            md_path=self.md,
+            halt_dir=self.base / "halted",
+            discord=discord,
+        )
+        run.slug = "demo"
+        return run
+
+    def test_a_halted_run_posts_a_halt_and_the_report(self) -> None:
+        fake = FakeDiscord()
+        run = self.pipeline(discord=fake)
+        run.intake = lambda source: source  # type: ignore[method-assign]
+        run.research = lambda initiative: initiative  # type: ignore[method-assign]
+        run.build_queue = lambda initiative, iteration: {  # type: ignore[method-assign]
+            "status": "halted",
+            "run_id": "20261207T010000Z-demo",
+            "digest": str(self.base / "digests" / "20261207T010000Z-demo.md"),
+            "tasks": [],
+        }
+
+        summary = run.run(ROOT / "initiatives" / "hidden-gems.md")
+
+        self.assertEqual(summary["status"], "stopped")
+        self.assertEqual(fake.alerts[-1][0], "halt")
+        self.assertIn("halted", fake.alerts[-1][1])
+        self.assertEqual(len(fake.texts), 1)
+        self.assertIn("Pipeline report", fake.texts[0])
+        kinds = {row["kind"] for row in journal.tail(20, self.db)}
+        self.assertIn("discord_notified", kinds)
+
+    def test_a_playtest_verdict_is_posted(self) -> None:
+        fake = FakeDiscord()
+        run = self.pipeline(discord=fake)
+        out = self.base / "captures"
+        out.mkdir()
+        (out / "review.json").write_text(
+            json.dumps({"verdict": "fail", "failing": ["no reveal seen"], "notes": ""}),
+            encoding="utf-8",
+        )
+
+        verdict = run._verdict(out, 1, "", "", "Studio MCP")
+
+        self.assertEqual(verdict["verdict"], "fail")
+        self.assertEqual(fake.alerts[-1][0], "playtest")
+        self.assertIn("no reveal seen", fake.alerts[-1][1])
+
+    def test_a_successful_publish_is_posted(self) -> None:
+        fake = FakeDiscord()
+        run = self.pipeline(discord=fake)
+        run.publish = True
+        result = pipeline.actions.ActionResult(
+            action="publish", ok=True, detail="ok", version_number=7
+        )
+
+        with mock.patch.object(pipeline.actions, "execute", return_value=result):
+            run.publish_place(self.base / "game")
+
+        self.assertEqual(fake.alerts[-1][0], "action")
+        self.assertIn("version **7**", fake.alerts[-1][1])
+
+    def test_a_discord_failure_is_journaled_not_raised(self) -> None:
+        run = self.pipeline(discord=BrokenDiscord())
+
+        run.post_discord("halt", "cap hit")
+
+        kinds = {row["kind"] for row in journal.tail(10, self.db)}
+        self.assertIn("discord_notify_failed", kinds)
+
+    def test_unconfigured_discord_stays_silent(self) -> None:
+        run = self.pipeline(discord=None)
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("DISCORD_BOT_TOKEN", None)
+            os.environ.pop("DISCORD_GUILD_ID", None)
+            run.post_discord("info", "nothing to send")
+
+        kinds = {row["kind"] for row in journal.tail(10, self.db)}
+        self.assertNotIn("discord_notified", kinds)
+        self.assertNotIn("discord_notify_failed", kinds)
+
+    def test_a_dry_run_journals_a_skip_instead_of_posting(self) -> None:
+        fake = FakeDiscord()
+        run = self.pipeline(discord=fake)
+        run.dry_run = True
+
+        run.post_discord("halt", "cap hit")
+
+        self.assertEqual(fake.alerts, [])
+        kinds = {row["kind"] for row in journal.tail(10, self.db)}
+        self.assertIn("discord_skipped", kinds)
 
     def test_slug_is_stable(self) -> None:
         self.assertEqual(pipeline.slugify("Hidden Gems v0.6"), "hidden-gems-v0-6")

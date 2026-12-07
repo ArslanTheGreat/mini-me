@@ -173,7 +173,10 @@ The dashboard shows per-run model spend (from each run's saved state, both `stat
 `state/pipeline/runs`) next to the department month-to-date figures, and serves it at
 `/api/runs`. Discord needs `DISCORD_BOT_TOKEN` and `DISCORD_GUILD_ID`; `discord.py setup`
 creates one channel per Shield department under a category and every run opens its own thread
-there, so each idea has its own section of conversations. A Discord or webhook failure is
+there, so each idea has its own section of conversations. The pipeline posts its playtest
+verdict, publish result and any halt into the department channel, then the full report as the
+closing message, so a pipeline run is visible without opening the digest. A `--dry-run`
+pipeline journals `discord_skipped` instead of posting. A Discord or webhook failure is
 journaled and never fails a run.
 
 Playtesting has two backends. `mcp` (recommended on Windows) hands the place to Roblox
@@ -208,7 +211,8 @@ Rojo/Luau toolchain via `scripts/setup_tools.sh` (rojo 7.7 builds a `.rbxlx`, `l
 strict and `luau` specs run on project code); and `pipeline.py`, proven by a dry run that
 produced `projects/hidden-gems/build/Hidden Gems.rbxlx`. The dashboard now lists per-run model
 spend and serves `/api/runs`. The Discord bot (channels per department, thread per run,
-chunked digests, alerts, journaled relay) is written and tested offline. The supervisor and
+chunked digests, alerts, journaled relay, plus the pipeline's report, playtest verdict, publish
+result and halt posts) is written and tested offline. The supervisor and
 tmux wrapper are in place; tmux is installed here, but the `lead-hq.sh` session wrapper has not
 been exercised end to end.
 

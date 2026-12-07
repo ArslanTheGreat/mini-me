@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import overnight  # noqa: E402
-from lib import actions, journal, roblox  # noqa: E402
+from lib import actions, discord_bot, journal, roblox  # noqa: E402
 
 EXIT_OK = 0
 EXIT_CONFIG = 2
@@ -102,6 +102,7 @@ class Pipeline:
         halt_dir: str | Path | None = None,
         rules_path: str | Path | None = None,
         author: str = "pipeline",
+        discord: Any | None = None,
     ) -> None:
         self.department = department
         self.slug = slug
@@ -125,6 +126,8 @@ class Pipeline:
         self.halt_dir = halt_dir
         self.rules_path = rules_path
         self.author = author
+        self._discord_client = discord
+        self.run_id: str | None = None
 
         self.stages: list[dict[str, Any]] = []
         self.status = "running"
@@ -142,6 +145,76 @@ class Pipeline:
             db_path=self.db_path,
             md_path=self.md_path,
         )
+
+    # ------------------------------------------------------------------ discord
+    def _discord(self) -> Any | None:
+        """The configured client, or None to stay quiet. Never raises."""
+        if self._discord_client is not None:
+            return self._discord_client
+        if not discord_bot.configured():
+            return None
+        try:
+            self._discord_client = discord_bot.Discord()
+        except discord_bot.DiscordError as exc:
+            journal.log_event(
+                "discord_notify_failed",
+                f"client: {exc}"[:300],
+                actor=self.author,
+                department=self.department,
+                db_path=self.db_path,
+                md_path=self.md_path,
+            )
+            return None
+        return self._discord_client
+
+    def post_discord(self, kind: str, text: str, *, post_text: bool = False) -> None:
+        """Post to the department channel; a Discord problem never fails the pipeline."""
+        if self.dry_run:
+            journal.log_event(
+                "discord_skipped",
+                f"{kind} not posted in a dry run",
+                actor=self.author,
+                department=self.department,
+                payload={"kind": kind},
+                db_path=self.db_path,
+                md_path=self.md_path,
+            )
+            return
+        client = self._discord()
+        if client is None:
+            return
+        try:
+            if post_text:
+                result = client.post_text(self.department, text)
+            else:
+                result = client.alert(self.department, text, kind=kind)
+        except discord_bot.DiscordError as exc:
+            journal.log_event(
+                "discord_notify_failed",
+                f"{kind}: {exc}"[:300],
+                actor=self.author,
+                department=self.department,
+                payload={"kind": kind},
+                db_path=self.db_path,
+                md_path=self.md_path,
+            )
+            return
+        journal.log_event(
+            "discord_notified",
+            f"{kind} posted to Discord",
+            actor=self.author,
+            department=self.department,
+            payload={"kind": kind, "messages": len(result.get("message_ids") or [])},
+            db_path=self.db_path,
+            md_path=self.md_path,
+        )
+
+    def announce_report(self, summary: dict[str, Any]) -> None:
+        try:
+            text = Path(summary["report"]).read_text(encoding="utf-8")
+        except (OSError, KeyError):
+            return
+        self.post_discord("info", text, post_text=True)
 
     # ------------------------------------------------------------------- intake
     def intake(self, source: Path) -> Path:
@@ -228,6 +301,7 @@ class Pipeline:
             digest_dir=self.digests,
         )
         result = runner.execute()
+        self.run_id = result["run_id"]
         self.note(
             "plan",
             f"iteration {iteration}: {len(runner.tasks)} tasks, run {result['run_id']} -> {result['status']}",
@@ -418,6 +492,12 @@ class Pipeline:
             + (f" ({len(verdict.get('failing') or [])} failing)" if verdict.get("failing") else ""),
             verdict=verdict,
         )
+        detail = "; ".join(verdict.get("failing") or [])[:300]
+        self.post_discord(
+            "playtest",
+            f"{label}: **{verdict['verdict']}** for {self.run_id or self.slug or 'pipeline'}"
+            + (f" — {detail}" if detail else ""),
+        )
         return verdict
 
     # ---------------------------------------------------------------- fix cycle
@@ -462,6 +542,12 @@ class Pipeline:
             "simulated" if result.simulated else f"published (version {result.version_number})",
             result=result.as_dict(),
         )
+        self.post_discord(
+            "action",
+            "publish simulated (no credentials used)"
+            if result.simulated
+            else f"published `{self.slug or 'build'}` as version **{result.version_number}**",
+        )
 
     # ----------------------------------------------------------------------- run
     def run(self, source: Path) -> dict[str, Any]:
@@ -479,6 +565,13 @@ class Pipeline:
         iteration = 1
         while iteration <= self.iterations and self.status == "running":
             result = self.build_queue(plan_source, iteration)
+            if result["status"] == "halted":
+                # The queue stopped (cap, escalation, action failure): the build is partial.
+                self.status = "stopped"
+                self.reason = (
+                    f"run {result['run_id']} halted; see {Path(result['digest']).name}"
+                )
+                break
             self.materialize(result, project, title)
             verification = self.verify(project)
             if verification is None:
@@ -508,7 +601,11 @@ class Pipeline:
             self.publish_place(project)
         if self.status == "running":
             self.status = "complete"
-        return self.report(project)
+        if self.status == "stopped":
+            self.post_discord("halt", self.reason or "pipeline stopped")
+        summary = self.report(project)
+        self.announce_report(summary)
+        return summary
 
     # -------------------------------------------------------------------- report
     def report(self, project: Path) -> dict[str, Any]:

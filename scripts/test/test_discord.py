@@ -190,14 +190,12 @@ class PostingTests(unittest.TestCase):
             )
         )
 
-    def test_digest_without_thread_posts_into_the_channel(self) -> None:
+    def test_digest_without_a_run_id_posts_into_the_channel(self) -> None:
         digest = self.base / "run.md"
         digest.write_text("# digest\n", encoding="utf-8")
         transport = FakeTransport()
 
-        result = client(transport, self.state).post_digest(
-            digest, department="roblox", run_id="run", thread=False
-        )
+        result = client(transport, self.state).post_digest(digest, department="roblox")
 
         self.assertIsNone(result["thread_id"])
         self.assertFalse([call for call in transport.calls if call[1].endswith("/threads")])
@@ -330,7 +328,7 @@ class RelayTests(unittest.TestCase):
             def __init__(self) -> None:
                 self.calls: list[tuple] = []
 
-            def post_digest(self, path, *, department, run_id=None, thread=True):
+            def post_digest(self, path, *, department, run_id=None):
                 self.calls.append((str(path), department, run_id))
                 return {"channel_id": "c", "thread_id": f"t-{run_id}", "message_ids": ["m1"]}
 

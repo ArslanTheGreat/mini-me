@@ -31,19 +31,7 @@ from lib import discord_bot  # noqa: E402
 
 EXIT_OK = 0
 EXIT_ERROR = 1
-EXIT_CONFIG = 2
 EXIT_UNCONFIGURED = 3
-
-
-def _require(args: argparse.Namespace) -> bool:
-    if args.dry_run or discord_bot.configured():
-        return True
-    print(
-        f"error: Discord is not configured. Set {discord_bot.TOKEN_ENV} and "
-        f"{discord_bot.GUILD_ENV} in .env, or pass --dry-run.",
-        file=sys.stderr,
-    )
-    return False
 
 
 def _show_plan(client: discord_bot.Discord) -> None:
@@ -62,12 +50,7 @@ def cmd_post(args: argparse.Namespace, client: discord_bot.Discord) -> dict:
 
 
 def cmd_post_digest(args: argparse.Namespace, client: discord_bot.Discord) -> dict:
-    return client.post_digest(
-        args.path,
-        department=args.department,
-        run_id=args.thread,
-        thread=not args.no_thread,
-    )
+    return client.post_digest(args.path, department=args.department, run_id=args.thread)
 
 
 def cmd_alert(args: argparse.Namespace, client: discord_bot.Discord) -> dict:
@@ -79,7 +62,6 @@ def build_parser() -> argparse.ArgumentParser:
         prog="discord", description="Post Lead OS runs and alerts to Discord"
     )
     parser.add_argument("--state", help="override state/discord/channels.json")
-    parser.add_argument("--category", default=discord_bot.DEFAULT_CATEGORY)
     parser.add_argument("--dry-run", action="store_true", help="print requests, send nothing")
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -95,7 +77,6 @@ def build_parser() -> argparse.ArgumentParser:
     digest.add_argument("path")
     digest.add_argument("--department", required=True)
     digest.add_argument("--thread", help="thread name, usually the run id")
-    digest.add_argument("--no-thread", action="store_true", help="post into the channel")
     digest.set_defaults(func=cmd_post_digest)
 
     alert = sub.add_parser("alert", help="short high-signal notification")
@@ -110,16 +91,15 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    if not _require(args):
-        return EXIT_UNCONFIGURED
     try:
-        client = discord_bot.Discord(
-            state_path=args.state, dry_run=args.dry_run, category=args.category
-        )
+        client = discord_bot.Discord(state_path=args.state, dry_run=args.dry_run)
         result = args.func(args, client)
+    except discord_bot.DiscordConfigError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return EXIT_UNCONFIGURED
     except discord_bot.DiscordError as exc:
         print(f"error: {exc}", file=sys.stderr)
-        return EXIT_UNCONFIGURED if "is not set" in str(exc) else EXIT_ERROR
+        return EXIT_ERROR
 
     _show_plan(client)
     if result is not None:

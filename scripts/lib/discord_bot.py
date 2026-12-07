@@ -61,7 +61,11 @@ Transport = Callable[[str, str, dict | None], tuple[int, bytes]]
 
 
 class DiscordError(Exception):
-    """Discord is unconfigured, refused the request, or could not be reached."""
+    """Discord refused the request or could not be reached."""
+
+
+class DiscordConfigError(DiscordError):
+    """A required credential is missing; nothing was sent."""
 
 
 def configured() -> bool:
@@ -75,11 +79,10 @@ def utc_now() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 
-def load_departments(rules_path: str | Path | None = None) -> list[str]:
+def load_departments() -> list[str]:
     """Departments come from Shield, so the channels cannot drift from the policy."""
-    path = Path(rules_path or RULES_PATH)
     try:
-        rules = json.loads(path.read_text(encoding="utf-8"))
+        rules = json.loads(RULES_PATH.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise DiscordError(f"cannot read shield rules: {exc}") from exc
     departments = rules.get("departments")
@@ -133,14 +136,12 @@ class Discord:
         token: str | None = None,
         guild_id: str | None = None,
         *,
-        category: str = DEFAULT_CATEGORY,
         state_path: str | Path | None = None,
         transport: Transport | None = None,
         dry_run: bool = False,
         sleep: Callable[[float], None] = time.sleep,
         max_retries: int = 3,
         timeout: int = 15,
-        rules_path: str | Path | None = None,
     ) -> None:
         self.token = (token if token is not None else os.environ.get(TOKEN_ENV, "")).strip()
         self.guild_id = (
@@ -148,21 +149,20 @@ class Discord:
         ).strip()
         if dry_run and not self.guild_id:
             self.guild_id = "<guild>"  # readable plan output, never sent anywhere
-        self.category = os.environ.get("DISCORD_CATEGORY", "").strip() or category
+        self.category = os.environ.get("DISCORD_CATEGORY", "").strip() or DEFAULT_CATEGORY
         self.state_path = Path(state_path) if state_path else STATE_PATH
         self.dry_run = dry_run
-        self.rules_path = rules_path
         self.planned: list[dict[str, Any]] = []
         self._sleep = sleep
         self.max_retries = max(1, max_retries)
         self._transport = transport or _http_transport(self.token, timeout=timeout)
         if not self.dry_run:
             if not self.token:
-                raise DiscordError(
+                raise DiscordConfigError(
                     f"{TOKEN_ENV} is not set: add the bot token to .env, or use --dry-run"
                 )
             if not self.guild_id:
-                raise DiscordError(
+                raise DiscordConfigError(
                     f"{GUILD_ENV} is not set: add the server id to .env, or use --dry-run"
                 )
 
@@ -210,9 +210,9 @@ class Discord:
         return data if isinstance(data, list) else []
 
     # -------------------------------------------------------------------- setup
-    def setup(self, departments: list[str] | None = None) -> dict[str, Any]:
+    def setup(self) -> dict[str, Any]:
         """Create the category and one text channel per department. Idempotent."""
-        names = departments or load_departments(self.rules_path)
+        names = load_departments()
         existing = self.guild_channels()
         category = next(
             (
@@ -282,7 +282,7 @@ class Discord:
         return data if isinstance(data, dict) else {}
 
     def channel_for(self, department: str, mapping: dict | None = None) -> str:
-        if department not in load_departments(self.rules_path):
+        if department not in load_departments():
             raise DiscordError(f"unknown department '{department}'")
         data = mapping if mapping is not None else self.load_mapping()
         channel = (data.get("channels") or {}).get(department)
@@ -325,7 +325,6 @@ class Discord:
         *,
         department: str,
         run_id: str | None = None,
-        thread: bool = True,
     ) -> dict[str, Any]:
         """Post a digest into a per-run thread inside the department channel."""
         path = Path(digest_path)
@@ -336,7 +335,7 @@ class Discord:
         channel = self.channel_for(department)
         thread_id: str | None = None
         target = channel
-        if thread and run_id:
+        if run_id:
             created = self.create_thread(channel, run_id)
             thread_id = f"dry-thread-{run_id}" if self.dry_run else str(created.get("id"))
             target = thread_id
