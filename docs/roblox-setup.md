@@ -146,19 +146,22 @@ that needs approval is denied; allow the Studio server and file edits for the se
 
 ```powershell
 # PowerShell (Windows)
-$env:LEAD_MCP_PLAYTEST_CMD = 'pwsh -NoProfile -Command "claude -p --permission-mode acceptEdits --allowedTools mcp__Roblox_Studio__* (Get-Content -Raw {prompt_file})"'
+$env:LEAD_MCP_PLAYTEST_CMD = 'pwsh -NoProfile -File scripts/playtest/claude_mcp.ps1'
 ```
 
 ```bash
 # bash, e.g. WSL or a Linux client on the same machine
-export LEAD_MCP_PLAYTEST_CMD='sh -c "cat {prompt_file} | claude -p --permission-mode acceptEdits --allowedTools \"mcp__Roblox_Studio__*\""'
+export LEAD_MCP_PLAYTEST_CMD='bash scripts/playtest/claude_mcp.sh'
 ```
 
-`mcp__Roblox_Studio__*` allows every tool from that server; `acceptEdits` lets the client save
-the stills it takes. The rule is passed per session rather than kept in a settings file.
-Adjust the invocation to your client, and run it by hand once with `--keep-prompt` before
-trusting it in a run. If the client cannot write the stills, a `pass` is downgraded to
-`needs_review` (no capture under `{out}`); use the recorded fallback in §2.5 then.
+The wrappers read `LEAD_MCP_PROMPT_FILE`, `LEAD_MCP_PLACE` and `LEAD_MCP_OUT`, which the
+playtest script sets in the client's environment, so paths with spaces never have to survive a
+command string. They also pass `--permission-mode acceptEdits --allowedTools
+mcp__Roblox_Studio__*`: current Claude Code print-mode runs start in Manual mode and deny MCP
+calls without that rule, and `acceptEdits` lets the client save files. Run the wrapper by hand
+once with `--keep-prompt` before trusting it in a run. If the client cannot write the stills, a
+`pass` is downgraded to `needs_review` (no capture under `{out}`); use the recorded fallback in
+§2.5 then.
 
 **This repo ships the Studio server config** in [`.mcp.json`](../.mcp.json): `cmd.exe /c` starts
 `mcp.bat` from `%LOCALAPPDATA%\Roblox`, the stdio launcher Studio installs. Claude Code reads
@@ -241,8 +244,9 @@ and quick-connect the client (§2.1–2.3), open the built `.rbxlx` in Studio, a
 pipeline with `--playtest`. The prompt asks the client to
 confirm the open place, play it, save `screen_capture` stills under
 `projects/<slug>/captures/`, read the console and print the JSON verdict. The pipeline posts
-the verdict and up to four captures (stills before clips) into the run's Discord thread; the
-build screenshot is only taken when the run has no playtest.
+the verdict and up to four captures (stills before clips) into the run's Discord thread when
+the client saved them; a pass whose images stay inside the model is reported as `needs_review`.
+The build screenshot is only taken when the run has no playtest.
 
 Changes made here reach that machine with `git pull`, then a rebuild and `File → Open`. What
 the run saw reaches me through the run thread: give me its name and I list the active threads,
@@ -291,7 +295,8 @@ bash scripts/setup_tools.sh rojo       # or one tool
 1. `bash scripts/setup_tools.sh` — rojo builds a place: `rojo build -o build/check.rbxlx`.
 2. `.env` has the three publish variables; the `curl` in [1.5](#15-prove-the-key-before-a-run-touches-the-experience)
    returns `200` with a version number.
-3. On Windows: Studio signed in, MCP server enabled, client connected (green indicator), and
+3. On Windows: Studio signed in, MCP server enabled, `claude mcp list` shows `Roblox_Studio`
+   connected (approve it once in an interactive `claude` session if it says pending), and
    `mcp_playtest.py` exits `0` or `1` (a verdict) rather than `3`/`5`.
 4. Set `LEAD_MCP_PLAYTEST_CMD` in the same environment the pipeline runs in.
 5. A dry run first: `--plan-only` for the queue, then a run **without** `--publish` to see the

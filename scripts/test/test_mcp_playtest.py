@@ -44,6 +44,21 @@ class McpPlaytestTests(unittest.TestCase):
         self.out.mkdir(parents=True, exist_ok=True)
         (self.out / name).write_bytes(b"\x89PNG fake")
 
+    def test_the_client_receives_its_paths_in_the_environment(self) -> None:
+        cmd = self.client(
+            "import os\n"
+            "assert pathlib.Path(os.environ['LEAD_MCP_PROMPT_FILE']).is_file()\n"
+            "assert os.environ['LEAD_MCP_PLACE'] == sys.argv[2]\n"
+            "pathlib.Path(os.environ['LEAD_MCP_OUT'], '01-env.png').write_bytes(b'png')\n"
+            "print(json.dumps({'verdict': 'pass', 'failing': [], 'notes': 'env',"
+            " 'captures': ['01-env.png'], 'console_errors': []}))\n"
+        )
+
+        self.assertEqual(self.run_cli(cmd=cmd), 0)
+
+        payload = json.loads((self.out / "review.json").read_text(encoding="utf-8"))
+        self.assertEqual(payload["verdict"], "pass")
+
     # ------------------------------------------------------------------ verdicts
     def test_pass_with_a_real_capture_is_accepted(self) -> None:
         cmd = self.client(

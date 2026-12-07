@@ -127,7 +127,7 @@ vision backend. The two are interchangeable: both end in a `review.json` verdict
 ### Run it
 
 ```bash
-export LEAD_MCP_PLAYTEST_CMD='sh -c "claude -p \"$(cat {prompt_file})\""'   # adjust to your client
+export LEAD_MCP_PLAYTEST_CMD='bash scripts/playtest/claude_mcp.sh'   # adjust to your client
 python3 scripts/playtest/mcp_playtest.py "projects/hidden-gems/build/Hidden Gems.rbxlx" \
     --out projects/hidden-gems/captures-mcp --keep-prompt
 ```
@@ -135,15 +135,21 @@ python3 scripts/playtest/mcp_playtest.py "projects/hidden-gems/build/Hidden Gems
 PowerShell (Windows):
 
 ```powershell
-$env:LEAD_MCP_PLAYTEST_CMD = 'pwsh -NoProfile -Command "claude -p (Get-Content -Raw {prompt_file})"'
+$env:LEAD_MCP_PLAYTEST_CMD = 'pwsh -NoProfile -File scripts/playtest/claude_mcp.ps1'
 python scripts/playtest/mcp_playtest.py "projects/hidden-gems/build/Hidden Gems.rbxlx" `
     --out projects/hidden-gems/captures-mcp --keep-prompt
 ```
 
-The template only substitutes `{prompt_file}`, `{place}` and `{out}` as plain strings — it is
-not a shell. If your client needs the prompt *text*, wrap it (`sh -c "... $(cat {prompt_file})"`
-as above) or point the template at your own launcher. Check the exact invocation by running the
-command by hand once with `--keep-prompt`, and confirm it prints the JSON verdict.
+The wrappers read `LEAD_MCP_PROMPT_FILE` (plus `LEAD_MCP_PLACE` and `LEAD_MCP_OUT`), which the
+script sets in the client's environment, so no path is spliced into a command string. A custom
+template can still use `{prompt_file}`, `{place}` and `{out}` as plain strings — the template is
+not a shell. The wrappers also pass `--permission-mode acceptEdits --allowedTools
+mcp__Roblox_Studio__*`: current Claude Code print-mode runs deny MCP calls without an allow
+rule. Run the wrapper by hand once with `--keep-prompt` and confirm it prints the JSON verdict.
+
+`screen_capture` returns image data to the client's model, and Claude Code has no way to write
+those bytes to a `.png`; a `pass` without a file under `--out` is reported as `needs_review`,
+not as a pass. Use the recorded fallback below when you need frame evidence on disk.
 
 Setup checklist: latest Studio installed and signed in; MCP enabled in the Studio Assistant
 UI; the client running on the same machine with the Roblox plugin/MCP entry configured — the

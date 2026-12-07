@@ -28,9 +28,13 @@ Exit codes
 Nothing is faked: an unconfigured client, a pass without a capture, a fail without a failing
 line and a contradictory pass-with-console-errors all stop with a code instead of a verdict.
 
-    export LEAD_MCP_PLAYTEST_CMD='sh -c "claude -p \\"$(cat {prompt_file})\\""'
+    export LEAD_MCP_PLAYTEST_CMD='bash scripts/playtest/claude_mcp.sh'
     python3 scripts/playtest/mcp_playtest.py "projects/x/build/Game.rbxlx" \\
         --out projects/x/captures-mcp --keep-prompt
+
+Before the client starts, ``LEAD_MCP_PROMPT_FILE``, ``LEAD_MCP_PLACE`` and ``LEAD_MCP_OUT``
+are set in its environment, so a wrapper (like ``claude_mcp.sh`` / ``claude_mcp.ps1``) can
+read the paths instead of having them spliced into a command string.
 """
 
 from __future__ import annotations
@@ -221,7 +225,9 @@ def expand_command(
     ]
 
 
-def run_client(argv: list[str], timeout: int) -> tuple[int, str, str]:
+def run_client(
+    argv: list[str], timeout: int, env: dict[str, str] | None = None
+) -> tuple[int, str, str]:
     """Run the MCP client, killing it on timeout. Returns (code, stdout, stderr)."""
     try:
         proc = subprocess.Popen(
@@ -230,6 +236,7 @@ def run_client(argv: list[str], timeout: int) -> tuple[int, str, str]:
             stderr=subprocess.PIPE,
             text=True,
             cwd=str(ROOT),
+            env=env,
         )
     except FileNotFoundError as exc:
         raise VerdictError(f"MCP client command not found: {argv[0]}") from exc
@@ -342,8 +349,14 @@ def main(argv: list[str] | None = None) -> int:
             print(f"needs review: {ENV_VAR} is empty after substitution", file=sys.stderr)
             return EXIT_NEEDS_REVIEW
 
+        env = {
+            **os.environ,
+            "LEAD_MCP_PROMPT_FILE": str(prompt_file),
+            "LEAD_MCP_PLACE": str(place),
+            "LEAD_MCP_OUT": str(out_dir),
+        }
         try:
-            code, stdout, stderr = run_client(argv_out, args.timeout)
+            code, stdout, stderr = run_client(argv_out, args.timeout, env=env)
         except VerdictError as exc:
             write_request(request_path, prompt, outcome="backend failure", detail=str(exc))
             print(f"mcp_playtest: backend_error: {exc}", file=sys.stderr)
