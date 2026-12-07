@@ -159,17 +159,22 @@ playtest script sets in the client's environment, so paths with spaces never hav
 command string. They also pass `--permission-mode acceptEdits --allowedTools
 mcp__Roblox_Studio__*`: current Claude Code print-mode runs start in Manual mode and deny MCP
 calls without that rule, and `acceptEdits` lets the client save files. Run the wrapper by hand
-once with `--keep-prompt` before trusting it in a run. If the client cannot write the stills, a
-`pass` is downgraded to `needs_review` (no capture under `{out}`); use the recorded fallback in
-§2.5 then.
+once with `--keep-prompt` before trusting it in a run.
+
+One limit is worth knowing before you rely on this: `screen_capture` returns the image to the
+model, and Claude Code has no supported way to write those bytes into `{out}`. A playtest that
+otherwise passes will therefore land in `needs_review` (a pass with no file on disk). The
+recorded harness in §2.5 is the evidence path when you need captures a run can post; the MCP
+backend is best for a client that can save images, or for interactive work where the model just
+needs to look.
 
 **This repo ships the Studio server config** in [`.mcp.json`](../.mcp.json): `cmd.exe /c` starts
-`mcp.bat` from `%LOCALAPPDATA%\Roblox`, the stdio launcher Studio installs. Claude Code reads
-project-scoped servers from `.mcp.json`; interactive `claude` asks once whether to approve it
-(`claude mcp list` shows the status, `claude mcp reset-project-choices` forgets approvals),
-while `claude -p` loads project servers without asking — which is also why you should not run
-`claude -p` in a repo you do not trust. If the entry fails to start, Roblox's shorter form
-(`cmd.exe /c %LOCALAPPDATA%\Roblox\mcp.bat`) is equivalent.
+`%LOCALAPPDATA%\Roblox\mcp.bat`, the stdio launcher Studio installs (Roblox's documented
+Windows form; the `cd /d %LOCALAPPDATA%\Roblox && .\mcp.bat` variant is equivalent). Claude
+Code reads project-scoped servers from `.mcp.json`; interactive `claude` asks once whether to
+approve it (`claude mcp list` shows the status, `claude mcp reset-project-choices` forgets
+approvals), while `claude -p` loads project servers without asking — which is also why you
+should not run `claude -p` in a repo you do not trust.
 
 Check the connection on Windows with `claude mcp list`: it should list `Roblox_Studio` as
 `✔ Connected`, or `⏸ Pending approval` until you approve it once in an interactive `claude`
