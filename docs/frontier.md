@@ -87,7 +87,7 @@ explicitly clear a reused cue's loop flag; engines and beds keep it.
 
 - 18/18 headless Luau specs pass, including the new `SkyLayout`, `Wildlife`, `Vehicles`,
   `WildsLayout`, `Sfx` and `SoundAssets` checks.
-- Strict Luau analysis, Rojo build and Selene (0 errors, 0 parse errors, 15 warnings).
+- Strict Luau analysis and Rojo build; Selene's Roblox std does not load on this host (one metadata error), so it is not counted as a clean lint pass. It still reports 0 parse errors and 15 pre-existing warnings.
 - The full Python suite covers the v54 contract, including 14 surface veins, 5 vehicles,
   nine biomes, wildlife wiring and audio cue names.
 - No Roblox Studio, viewport or live server was available. The reef water, sky lift,

@@ -143,7 +143,7 @@
   ],
   "checks": [
     "21/21 Luau specs passed, including the Muse roster/threshold/album spec and the nine-viewport MuseLayout spec.",
-    "Strict Luau analysis passed for src/shared and tests. Selene reports 0 errors and 0 parse errors; 15 pre-existing unused-variable/shadowing warnings remain in older files.",
+    "Strict Luau analysis passed for src/shared and tests. Selene's Roblox std fails to load on this host (one metadata error), so it is not counted as a clean lint pass; its raw run still reports 0 parse errors and 15 pre-existing unused-variable/shadowing warnings.",
     "Rojo built the place to build/Hidden Gems v56.rbxlx with the Muse module, pure layout, gallery, bond banner and local companion.",
     "The v56 static contract test covers 12 authored Muses, schema 4, SetMuse, the global album, the compact gallery, the companion and the checked-in Build Brain.",
     "The Build Brain passed check and brief: 21 evidence rows, 12 candidates, two verification metric rows, a real verification metric, and a no-match guard that refuses unrelated one-line ideas.",

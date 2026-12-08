@@ -148,7 +148,7 @@ Verification for v56:
   `set_muse`.
 - `tests/test_hidden_gems_v56.py`: source contract for the gallery, companion, server
   selection and brain.
-- Selene: 0 errors and 0 parse errors; the same 15 pre-existing warnings.
+- Selene: its Roblox std cannot load on this host (one metadata error), so it is not counted as a clean lint pass; the raw run still reports 0 parse errors and the same 15 pre-existing warnings.
 - Strict Luau analysis on `src/shared` and `tests`: 0 errors.
 - The full Python suite, `maintain.py --check`, and a fresh Rojo build.
 
