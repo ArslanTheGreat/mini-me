@@ -26,7 +26,7 @@ class V54FrontierTests(unittest.TestCase):
             "Vector3.new(740, 2.1, 720)",
             "terrain:FillBlock",
             "CFrame.new(345, -11.925, 610)",
-            "Vector3.new(166, 24.15, 136)",
+            "Vector3.new(170, 24.15, 140)",
             "0.32 + index * 0.0008",
             "ForestBirds",
             "FrontierSizeX",
@@ -41,11 +41,15 @@ class V54FrontierTests(unittest.TestCase):
             "SkyLayout.validate",
             "Vector3.new(3, 15, 3)",
             "Vector3.new(345, -10.5, z)",
+            "PineBirds",
+            "LakeWater",
+            "MossbackWind",
+            "SkyLayout.veins",
         ):
             self.assertIn(needle, wilds)
         for needle in ("FrontierTrail_%02d", "for index = 1, 11 do", "MossbackBranch_02", "GlasswaterBranch_01", "GlasswaterDock"):
             self.assertIn(needle, layout)
-        for needle in ("SkyBridgeEast", "SkyIslandHigh", "SkyPineWest", "airOnly = true"):
+        for needle in ("SkyBridgeEast", "SkyIslandHigh", "SkyPineWest", "airOnly = true", "SkySeamEast", "mantaCruiseY"):
             self.assertIn(needle, sky)
         self.assertIn('world:SetAttribute("WildsBiomes"', boot)
 
@@ -60,7 +64,7 @@ class V54FrontierTests(unittest.TestCase):
             'mode = "sub"',
             'mode = "air"',
             "depth = -14",
-            "cruiseY = 89.5",
+            "cruiseY = SkyLayout.mantaCruiseY(),",
         ):
             self.assertIn(needle, vehicles)
         for needle in (
@@ -71,8 +75,10 @@ class V54FrontierTests(unittest.TestCase):
             "OUTPOSTS",
             "Glasswater Deeps",
             "Skyreach Dock",
-            "Skyreach High",
             "Vector3.new(284, 0.55, 604)",
+            "BoardPrompt",
+            "MaxActivationDistance = 24",
+            "Vehicles.bounds",
             "spec.mode == \"sub\"",
             "spec.mode == \"air\"",
         ):

@@ -464,7 +464,12 @@ class VerdantWildsTests(unittest.TestCase):
         self.assertIn('"WildsGate"', text)
         self.assertIn('"WayfarersCairn"', text)
         vein_block = _between(text, "veins = {", "},")
-        self.assertEqual(vein_block.count("Vector3.new("), 14)
+        # Twelve land/reef literals plus the one dynamic SkyLayout insert; SkyLayout.spec
+        # pins the two sky seams, so the runtime total still matches the fourteen-vein
+        # contract without repeating their coordinates in this server file.
+        self.assertEqual(vein_block.count("Vector3.new("), 13)
+        self.assertIn("SkyLayout.veins()", vein_block)
+        self.assertIn("table.insert(veins", vein_block)
         self.assertNotIn("rbxassetid://", text)
 
     def test_route_plan_is_pure_and_proves_connectivity(self) -> None:

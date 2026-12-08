@@ -32,6 +32,14 @@ export type Tree = {
 	size: number,
 }
 
+export type Vein = {
+	id: string,
+	x: number,
+	z: number,
+	top: number,
+}
+
+
 local dock: Island = { id = "SkyDock", x = 0, z = 620, w = 58, d = 58, top = 81 }
 
 local islands: { Island } = {
@@ -49,9 +57,14 @@ local bridges: { Bridge } = {
 
 local trees: { Tree } = {
 	{ id = "SkyPineWest", x = -105, z = 600, top = 79.2, island = "SkyIslandWest", size = 18 },
-	{ id = "SkyPineEast", x = 110, z = 660, top = 83.2, island = "SkyIslandEast", size = 18 },
-	-- Keep the high pine clear of the high-island vehicle pad at (-45, 690).
-	{ id = "SkyPineHigh", x = -58, z = 700, top = 87.2, island = "SkyIslandHigh", size = 14 },
+	-- The east seam is at (105, 660); this pine's canopy stops short of it.
+	{ id = "SkyPineEast", x = 122, z = 660, top = 83.2, island = "SkyIslandEast", size = 18 },
+	{ id = "SkyPineHigh", x = -56, z = 696, top = 87.2, island = "SkyIslandHigh", size = 14 },
+}
+
+local veins: { Vein } = {
+	{ id = "SkySeamEast", x = 105, z = 660, top = 83.2 },
+	{ id = "SkySeamWest", x = -90, z = 604, top = 79.2 },
 }
 
 local SkyLayout = {}
@@ -70,6 +83,23 @@ end
 
 function SkyLayout.trees(): { Tree }
 	return trees
+end
+
+function SkyLayout.veins(): { Vein }
+	return veins
+end
+
+function SkyLayout.mantaCruiseY(): number
+	-- A fixed cruise height has to clear the tallest pine, not just the island surface.
+	-- The east/high pines reach 101.2, so 103.5 leaves 1.2 at the chassis underside.
+	local highest = 0
+	for _, island in islands do
+		highest = math.max(highest, island.top)
+	end
+	for _, tree in trees do
+		highest = math.max(highest, tree.top + tree.size)
+	end
+	return highest + 2.3
 end
 
 function SkyLayout.island(id: string): Island?
@@ -165,10 +195,52 @@ function SkyLayout.validate(): { string }
 			table.insert(errors, tree.id .. " is rooted outside " .. island.id)
 		elseif math.abs(tree.top - island.top) > 0.01 then
 			table.insert(errors, tree.id .. " surface does not match " .. island.id)
+		elseif tree.x - tree.size / 2 < island.x - island.w / 2
+			or tree.x + tree.size / 2 > island.x + island.w / 2
+			or tree.z - tree.size / 2 < island.z - island.d / 2
+			or tree.z + tree.size / 2 > island.z + island.d / 2
+		then
+			table.insert(errors, tree.id .. " canopy overhangs " .. island.id)
 		end
 		if tree.size <= 0 then
 			table.insert(errors, tree.id .. " needs a positive size")
 		end
+	end
+
+	-- A vein must sit on the island surface, not float over the void. Pines are thick;
+	-- keep their canopy/trunk radius plus six studs away from the seam so the mining line
+	-- and the glow are both readable.
+	for _, vein in veins do
+		unique(vein.id)
+		local surface = nil
+		for _, island in islands do
+			if contains(island, vein.x, vein.z) and math.abs(vein.top - island.top) < 0.01 then
+				surface = island
+				break
+			end
+		end
+		if not surface then
+			table.insert(errors, vein.id .. " is not on an island surface")
+		end
+		for _, tree in trees do
+			local dx = tree.x - vein.x
+			local dz = tree.z - vein.z
+			local radius = tree.size / 2 + 6
+			if dx * dx + dz * dz < radius * radius then
+				table.insert(errors, vein.id .. " is inside the canopy of " .. tree.id)
+			end
+		end
+	end
+
+	local highest = 0
+	for _, island in islands do
+		highest = math.max(highest, island.top)
+	end
+	for _, tree in trees do
+		highest = math.max(highest, tree.top + tree.size)
+	end
+	if SkyLayout.mantaCruiseY() - 1.1 <= highest + 0.5 then
+		table.insert(errors, "Sky Manta does not clear the tallest sky pine")
 	end
 	return errors
 end

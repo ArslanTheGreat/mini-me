@@ -2,7 +2,16 @@
 -- Pure vehicle blueprints. Physics is built by the server with constraints; these
 -- numbers are the single source for speed, clearance, seat count and garage unlock.
 
+local SkyLayout = require("./SkyLayout")
+
 export type Mode = "land" | "hover" | "sub" | "air"
+
+export type Bounds = {
+	minX: number,
+	maxX: number,
+	minZ: number,
+	maxZ: number,
+}
 
 export type VehicleSpec = {
 	id: string,
@@ -103,8 +112,8 @@ local VEHICLES: { VehicleSpec } = {
 		height = 3.2,
 		hover = true,
 		mode = "air",
-		-- Clears the 87.2-stud high island by 1.3 studs at the chassis underside.
-		cruiseY = 89.5,
+		-- SkyLayout owns the high-island height; this keeps the Manta above its pines.
+		cruiseY = SkyLayout.mantaCruiseY(),
 		accent = { 255, 214, 120 },
 		description = "A wide golden wing that crosses the floating islands above the frontier.",
 	},
@@ -115,7 +124,15 @@ for _, spec in VEHICLES do
 	BY_ID[spec.id] = spec
 end
 
+-- The drive loop keeps every chassis inside the authored frontier. The ground edge
+-- guard is only 30 studs high, so an air machine needs its own horizontal limit.
+local BOUNDS: Bounds = { minX = -460, maxX = 460, minZ = 45, maxZ = 700 }
+
 local Vehicles = {}
+
+function Vehicles.bounds(): Bounds
+	return BOUNDS
+end
 
 function Vehicles.list(): { VehicleSpec }
 	return VEHICLES

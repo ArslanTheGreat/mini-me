@@ -8,7 +8,7 @@ This page is the operator summary for build **54**. The pure numbers live in
 ## The enlarged surface
 
 The original 480 × 320 Wilds is now the southern half of a **960 × 720** continuous
-frontier. Four ground panels leave a real **166 × 136-stud open basin** for
+frontier. Four ground panels leave a real **170 × 140-stud open basin** for
 **Glasswater Deeps**; a Terrain water block fills the basin from Y −24 to Y 0.15, below the dock.
 The route plan has **51 walkable trail rectangles** and **14 mesas**, and the pure
 `WildsLayout.validate()` proof rejects disconnected branches or a mesa cutting a trail.
@@ -58,13 +58,15 @@ footprints are pinned in [`assets/specs/frontier.md`](../projects/hidden-gems/as
 | Cave/hover | Glass Skiff | Lv 4 | Thruster hover, 44 studs/s |
 | Heavy land | Core Rig | Lv 7 | Six wheels, 20 studs/s |
 | Water | Glasswing Sub | Lv 5 | Holds Y −14 in the reef basin |
-| Sky | Sky Manta | Lv 6 | Holds Y 89.5 above Skyreach |
+| Sky | Sky Manta | Lv 6 | Holds Y 103.5 above Skyreach's pines |
 
 Vehicle assemblies are anchored to server network ownership, use `NoCollisionConstraint`
 between chassis and wheels, and have a one-live-vehicle plus 3-second spawn gate. Engine
 loops are positional cues (`EngineBuggy` … `EngineSky`) and pitch rises with throttle.
 The sub and sky outposts are separate pads at the reef dock and the sky dock so a player
-does not have to carry a flying machine through the quarry.
+does not have to carry a flying machine through the quarry. A 24-stud boarding prompt on
+each drive seat lets a player re-enter an unoccupied machine, including a Manta hovering
+above the dock or a sky island; vehicles are also clamped to the 960 × 720 frontier.
 
 ## Wildlife and sound
 
@@ -74,9 +76,9 @@ by `Wildlife.orbit(species, index, time)`; the server only applies it and plays 
 positional cue. No creature carries reward, collision or mining state.
 
 The audio table now has **21 client-shipped cues**, all `rbxasset://sounds/…` (no uploaded
-Audio assets). New groups: creature chirps and low calls, six biome beds (water lap, forest
-birds, canyon wind, frost wind, sky wind and Cinder breath), wingbeat, five engine loops, the
-one-shot Sky Lift and reef pulse. Creature calls
+Audio assets). New groups: creature chirps and low calls, six biome bed cues (water lap,
+forest birds, canyon wind, frost wind, sky wind and Cinder breath) with one anchor in every
+one of the nine biomes, wingbeat, five engine loops, the one-shot Sky Lift and reef pulse. Creature calls
 explicitly clear a reused cue's loop flag; engines and beds keep it.
 
 ## Verification and limits

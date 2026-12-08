@@ -36,11 +36,11 @@
     },
     {
       "title": "Verdant Wilds",
-      "detail": "A 960 x 720-stud roamable frontier beyond the quarry's south arch, with 51 trail segments, 14 mesas, a 166 x 136-stud reef basin and a Y 80 sky layer."
+      "detail": "A 960 x 720-stud roamable frontier beyond the quarry's south arch, with 51 trail segments, 14 mesas, a 170 x 140-stud reef basin and a Y 80 sky layer."
     },
     {
       "title": "Walk the whole frontier",
-      "detail": "A single 51-segment trail leaves the quarry's south arch, crosses Ashen Reach and Mossback, and ends at the Glasswater dock at Z 620; the sky layer is the only route that needs a lift."
+      "detail": "A 31-segment trunk leaves the quarry's south arch, crosses Ashen Reach and Mossback, and ends at the Glasswater dock at Z 620, with branch trails making 51 segments in all; the sky layer is the only route that needs a lift."
     },
     {
       "title": "Nine biomes",
@@ -114,7 +114,7 @@
     },
     {
       "title": "Skyreach",
-      "detail": "Three floating grass islands at Y 79-87, a sky dock, two tested bridges, a paired lift and a high-island pad; the Sky Manta cruises at Y 89.5."
+      "detail": "Three floating grass islands at Y 79-87, a sky dock, two tested bridges, a paired lift and a high-air route; the Sky Manta cruises at Y 103.5 above the pines and a 24-stud boarding prompt lets the player reboard it from the island below."
     }
   ],
   "checks": [
@@ -130,6 +130,6 @@
     "No v54 live publish or Open Cloud inspection was performed. The last recorded place version is 62, from v52.",
     "Two-player network ownership, mobile touch layout and long-session vehicle cleanup were not exercised here."
   ],
-  "source_hash": "6255974df32af6d30bf763d1a7d48818d0291b70f91fd4a55d00c4a3a08cd5e4",
-  "content_hash": "24b346fc316965b0c2c00133d2af40915018146255bea05c8684bf208ba2b1f2"
+  "source_hash": "9a1f76dec7e22063c112e9d4e91c56d414a75972b56c3fcafb198effd2fe0939",
+  "content_hash": "9b42f538ff1ab05190b4cac9a26575587bfafebd9eb43c3a4c2d42ecf9bc78b3"
 }

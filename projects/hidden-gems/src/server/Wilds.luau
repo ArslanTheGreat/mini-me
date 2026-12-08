@@ -169,7 +169,10 @@ local function build_ground(wilds: Instance)
 	if terrain then
 		-- Top at Y 0.15, just above the ground and below the 0.95-stud dock deck. The old
 		-- Y 2 surface would have submerged the boardwalk and left the player no dry way in.
-		terrain:FillBlock(CFrame.new(345, -11.925, 610), Vector3.new(166, 24.15, 136), Enum.Material.Water)
+		-- Match the 170 x 140 wall opening exactly. The old 166 x 136 fill left a
+		-- two-stud dry trench between the water and every wall, deep enough to strand a
+		-- player at Y -24.
+		terrain:FillBlock(CFrame.new(345, -11.925, 610), Vector3.new(170, 24.15, 140), Enum.Material.Water)
 		terrain.WaterWaveSize = 0.35
 		terrain.WaterWaveSpeed = 5
 		terrain.WaterColor = Color3.fromRGB(72, 188, 204)
@@ -744,35 +747,40 @@ function build(parent: Instance, templates: MapKit.TemplateMap): Build
 	build_sky(wilds, templates)
 	build_cairn(wilds)
 	build_road_lanterns(wilds, templates)
-	-- One ambient anchor per outdoor biome. The three new beds cover the legacy biomes
-	-- that previously had no looping sound, so the whole walk has a soundtrack.
+	-- One ambient anchor per outdoor biome. Pines, Lake and Mossback used to be silent
+	-- despite having signs and landmarks; these beds make the whole walk audible.
 	play_ambient(wilds, "MeadowBirds", Vector3.new(0, 1, 100), "ForestBirds")
+	play_ambient(wilds, "PineBirds", Vector3.new(-150, 1, 160), "ForestBirds")
+	play_ambient(wilds, "LakeWater", Vector3.new(144, 1, 166), "WaterLap")
 	play_ambient(wilds, "CanyonWind", Vector3.new(0, 1, 270), "CanyonWind")
 	play_ambient(wilds, "FrostWind", Vector3.new(-135, 1, 295), "FrostWind")
+	play_ambient(wilds, "MossbackWind", Vector3.new(-330, 1, 590), "CanyonWind")
 	build_edge_relief(wilds)
 	build_edge_guard(wilds)
 
+	local veins = {
+		Vector3.new(18, 0, 76),
+		Vector3.new(-140, 0, 136),
+		Vector3.new(66, 0, 110),
+		Vector3.new(22, 0, 252),
+		Vector3.new(-150, 0, 272),
+		Vector3.new(72, 0, 220),
+		Vector3.new(58, 0, 430),
+		Vector3.new(-62, 0, 540),
+		Vector3.new(-300, 0, 620),
+		Vector3.new(-360, 0, 540),
+		Vector3.new(300, -20, 570),
+		Vector3.new(390, -20, 640),
+	}
+	-- The sky seams and their island surface heights live in SkyLayout, not in a second
+	-- literal list here. That keeps the vein, pine and bridge plan on one source.
+	for _, vein in SkyLayout.veins() do
+		table.insert(veins, Vector3.new(vein.x, vein.top, vein.z))
+	end
 	return {
 		folder = wilds,
 		biomes = { "Gateway Meadow", "Whispering Pines", "Sunken Lake", "Redstone Canyon", "Frost Ridge", "Ashen Reach", "Mossback Highlands", "Glasswater Deeps", "Skyreach" },
-		veins = {
-			Vector3.new(18, 0, 76),
-			Vector3.new(-140, 0, 136),
-			Vector3.new(66, 0, 110),
-			Vector3.new(22, 0, 252),
-			Vector3.new(-150, 0, 272),
-			Vector3.new(72, 0, 220),
-			Vector3.new(58, 0, 430),
-			Vector3.new(-62, 0, 540),
-			Vector3.new(-300, 0, 620),
-			Vector3.new(-360, 0, 540),
-			Vector3.new(300, -20, 570),
-			Vector3.new(390, -20, 640),
-			-- Island tops are Y 83.2 and 79.2; the deposit builder lifts its rock base
-			-- 0.4 studs above this point, so exact surface values keep the seam grounded.
-			Vector3.new(105, 83.2, 660),
-			Vector3.new(-90, 79.2, 604),
-		},
+		veins = veins,
 	}
 end
 

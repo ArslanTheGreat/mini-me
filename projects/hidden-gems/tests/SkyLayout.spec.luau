@@ -40,7 +40,19 @@ local trees = SkyLayout.trees()
 check("three sky islands", #islands == 3, tostring(#islands))
 check("two sky bridges", #bridges == 2, tostring(#bridges))
 check("three sky pines", #trees == 3, tostring(#trees))
+check("two sky seams", #SkyLayout.veins() == 2, tostring(#SkyLayout.veins()))
 check("sky plan validates", #SkyLayout.validate() == 0, table.concat(SkyLayout.validate(), "; "))
+check("manta clears the high island", SkyLayout.mantaCruiseY() - 1.1 > 87.2, tostring(SkyLayout.mantaCruiseY()))
+check("manta clears every sky pine", SkyLayout.mantaCruiseY() - 1.1 > 101.2, tostring(SkyLayout.mantaCruiseY()))
+for _, vein in SkyLayout.veins() do
+	local surface = false
+	for _, island in islands do
+		if math.abs(vein.top - island.top) < 0.01 then
+			surface = true
+		end
+	end
+	check(vein.id .. " sits on an island surface", surface)
+end
 
 for _, bridge in bridges do
 	check(bridge.id .. " reaches the dock", touches(bridge, dock))

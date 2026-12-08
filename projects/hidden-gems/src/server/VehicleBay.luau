@@ -16,7 +16,6 @@ local Vehicles = require(Shared:WaitForChild("Vehicles"))
 
 export type Garage = {
 	folder: Folder,
-	spawns: { [string]: Vector3 },
 }
 
 type Spawned = {
@@ -52,9 +51,6 @@ local OUTPOSTS = {
 	-- chassis would spawn inside the ramp; x 284 gives it open water and a flush boarding edge.
 	{ name = "Glasswater Deeps", at = Vector3.new(284, 0.55, 604), vehicles = { "sub" } },
 	{ name = "Skyreach Dock", at = Vector3.new(0, 80.5, 620), vehicles = { "sky" } },
-	-- A second sky pad on the high island gives a player who flew up there a way back
-	-- without relying on a jump from the island to a parked manta.
-	{ name = "Skyreach High", at = Vector3.new(-45, 87.2, 690), vehicles = { "sky" } },
 }
 local VehicleBay = {}
 
@@ -176,6 +172,13 @@ local function wheel(
 	return item
 end
 
+local function weld_to(parent: Model, base: BasePart, item: BasePart): ()
+	local joint = Instance.new("WeldConstraint")
+	joint.Part0 = base
+	joint.Part1 = item
+	joint.Parent = parent
+end
+
 local function build_vehicle(spec: Vehicles.VehicleSpec, at: Vector3): (Model, VehicleSeat, BasePart, { BasePart }, any)
 	-- GarageApron is 0.7 thick with its top at 0.55. Build the machine on that surface
 	-- rather than 0.55 studs inside it, so the wheel bottoms start on the pad.
@@ -243,6 +246,34 @@ local function build_vehicle(spec: Vehicles.VehicleSpec, at: Vector3): (Model, V
 		return item
 	end
 	local seat = make_seat("DriveSeat", 2)
+	-- Spawning is blocked while this player's machine exists, so an unoccupied machine
+	-- needs a reliable way back in. The prompt reaches a hovering Manta from the dock or
+	-- an island below, instead of making the player wait 180 seconds for cleanup.
+	local boardPrompt = Instance.new("ProximityPrompt")
+	boardPrompt.Name = "BoardPrompt"
+	boardPrompt.ActionText = "Board"
+	boardPrompt.ObjectText = spec.name
+	boardPrompt.HoldDuration = 0
+	-- The Manta cruises above the tallest pine (103.5); from the dock that is about 20
+	-- studs, so the prompt deliberately reaches 24.
+	boardPrompt.MaxActivationDistance = 24
+	boardPrompt.RequiresLineOfSight = false
+	boardPrompt.Parent = seat
+	boardPrompt:SetAttribute("VehicleId", spec.id)
+	boardPrompt.Triggered:Connect(function(player: Player)
+		if seat.Occupant then
+			return
+		end
+		local character = player.Character
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		if humanoid and humanoid.Health > 0 and root and root:IsA("BasePart") then
+			if (root.Position - seat.Position).Magnitude > 26 then
+				return
+			end
+			seat:Sit(humanoid)
+		end
+	end)
 	-- The buggy and skiff blueprints are two-seaters. A passenger seat is welded and
 	-- rideable but the server only reads the drive seat, so a passenger cannot steer.
 	if spec.seats >= 2 then
@@ -300,10 +331,32 @@ local function build_vehicle(spec: Vehicles.VehicleSpec, at: Vector3): (Model, V
 	-- A bright tail makes the silhouette readable from behind on a dark cave floor.
 	local tail = part("TailLight", Vector3.new(2.4, 0.5, 0.3), at + Vector3.new(0, chassisY + 0.2, -6.2), green, Enum.Material.Neon, model)
 	tail.CanCollide = false
-	local tailWeld = Instance.new("WeldConstraint")
-	tailWeld.Part0 = chassis
-	tailWeld.Part1 = tail
-	tailWeld.Parent = model
+	weld_to(model, chassis, tail)
+
+	-- Distinct silhouettes, not just different paint: the sub gets a glass canopy and
+	-- side fins, the sky ferry gets a wide wing pair and a dorsal fin. They are welded
+	-- visual parts with collision off, so the driving envelope is unchanged.
+	if spec.mode == "sub" then
+		local canopy = part("GlassCanopy", Vector3.new(3.4, 1.1, 4.2), at + Vector3.new(0, chassisY + bodyHeight / 2 + 0.15, 0.2), Color3.fromRGB(150, 236, 232), Enum.Material.Glass, model)
+		canopy.Shape = Enum.PartType.Ball
+		canopy.Transparency = 0.45
+		canopy.CanCollide = false
+		weld_to(model, chassis, canopy)
+		for _, side in ipairs({ -1, 1 }) do
+			local fin = part("SubFin", Vector3.new(3.6, 0.3, 2.8), at + Vector3.new(side * 4.4, chassisY - 0.35, -2), green, Enum.Material.Neon, model)
+			fin.CanCollide = false
+			weld_to(model, chassis, fin)
+		end
+	elseif spec.mode == "air" then
+		for _, side in ipairs({ -1, 1 }) do
+			local wing = part("MantaWing", Vector3.new(6.2, 0.35, 5), at + Vector3.new(side * 6.1, chassisY + 0.35, -0.8), Color3.fromRGB(255, 226, 150), Enum.Material.Neon, model)
+			wing.CanCollide = false
+			weld_to(model, chassis, wing)
+		end
+		local fin = part("MantaFin", Vector3.new(0.4, 3.2, 3.4), at + Vector3.new(0, chassisY + 1.6, -4.5), green, Enum.Material.Neon, model)
+		fin.CanCollide = false
+		weld_to(model, chassis, fin)
+	end
 
 	local engine = nil
 	local cue = ENGINES[spec.id]
@@ -395,10 +448,23 @@ local function driveUpdate()
 					local forward = entry.chassis.CFrame.LookVector
 					local speed = if throttle >= 0 then throttle * entry.spec.maxSpeed else throttle * entry.spec.reverseSpeed
 					local target = Vector3.new(forward.X, 0, forward.Z) * speed
+					-- The 30-stud edge guard cannot stop an airborne chassis at Y 103.5. Nudge
+					-- every vehicle back inside the authored frontier before it writes velocity.
+					local bounds = Vehicles.bounds()
+					local position = entry.chassis.Position
+					local pushX = if position.X > bounds.maxX
+						then math.clamp((bounds.maxX - position.X) * 3, -80, 80)
+						elseif position.X < bounds.minX then math.clamp((bounds.minX - position.X) * 3, -80, 80)
+						else 0
+					local pushZ = if position.Z > bounds.maxZ
+						then math.clamp((bounds.maxZ - position.Z) * 3, -80, 80)
+						elseif position.Z < bounds.minZ then math.clamp((bounds.minZ - position.Z) * 3, -80, 80)
+						else 0
+					target += Vector3.new(pushX, 0, pushZ)
 					local current = entry.chassis.AssemblyLinearVelocity
 					local vertical = current.Y
 					if entry.spec.mode == "air" then
-						local cruise = entry.spec.cruiseY or 89.5
+						local cruise = entry.spec.cruiseY or 103.5
 						vertical = math.clamp((cruise - entry.chassis.Position.Y) * 2, -12, 12)
 					elseif entry.spec.mode == "sub" then
 						local depth = entry.spec.depth or -14
@@ -428,7 +494,7 @@ local function driveUpdate()
 				-- A parked air/sub machine still holds its lane instead of dropping onto the
 				-- player who just stepped out.
 				if entry.spec.mode == "air" then
-					entry.chassis.AssemblyLinearVelocity = Vector3.new(0, math.clamp(((entry.spec.cruiseY or 89.5) - entry.chassis.Position.Y) * 2, -8, 8), 0)
+					entry.chassis.AssemblyLinearVelocity = Vector3.new(0, math.clamp(((entry.spec.cruiseY or 103.5) - entry.chassis.Position.Y) * 2, -8, 8), 0)
 				elseif entry.spec.mode == "sub" then
 					entry.chassis.AssemblyLinearVelocity = Vector3.new(0, math.clamp(((entry.spec.depth or -14) - entry.chassis.Position.Y) * 2, -6, 6), 0)
 				else
@@ -443,8 +509,7 @@ local function driveUpdate()
 	end
 end
 
-local function add_bay(parent: Instance, spawns: { [string]: Vector3 }, spec: Vehicles.VehicleSpec, at: Vector3): ()
-	spawns[spec.id] = at
+local function add_bay(parent: Instance, spec: Vehicles.VehicleSpec, at: Vector3): ()
 	local pad = part("GaragePad_" .. spec.id, Vector3.new(7, 0.5, 10), at + Vector3.new(0, 0.25, 0), Color3.fromRGB(spec.accent[1], spec.accent[2], spec.accent[3]), Enum.Material.Neon, parent)
 	pad.Anchored = true
 	pad.Transparency = 0.35
@@ -511,9 +576,8 @@ function VehicleBay.build(parent: Instance): Garage
 	glow.Parent = roof
 	label(roof, "WILDS GARAGE", "Three land machines · reef and sky outposts.", Color3.fromRGB(255, 204, 122))
 
-	local spawns: { [string]: Vector3 } = {}
 	for index, id in ipairs({ "buggy", "skiff", "rig" }) do
-		add_bay(garage, spawns, Vehicles.require(id), base + Vector3.new(-9 + (index - 1) * 9, 0, 8))
+		add_bay(garage, Vehicles.require(id), base + Vector3.new(-9 + (index - 1) * 9, 0, 8))
 	end
 
 	-- Remote outposts keep the sub and sky machines at the water and air routes that
@@ -528,10 +592,10 @@ function VehicleBay.build(parent: Instance): Garage
 		beacon.CanCollide = false
 		label(beacon, string.upper(outpost.name), "TRAVEL OUTPOST", Color3.fromRGB(255, 224, 158))
 		for _, id in ipairs(outpost.vehicles) do
-			add_bay(outpostFolder, spawns, Vehicles.require(id), outpost.at)
+			add_bay(outpostFolder, Vehicles.require(id), outpost.at)
 		end
 	end
-	return { folder = garage, spawns = spawns }
+	return { folder = garage }
 end
 
 function VehicleBay.start()

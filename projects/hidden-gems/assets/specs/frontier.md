@@ -2,7 +2,7 @@
 
 Runtime: `src/server/Wilds.luau`, `src/server/VehicleBay.luau`,
 `src/server/Wildlife.luau`; pure data in `src/shared/WildsLayout.luau`,
-`Vehicles.luau`, `Wildlife.luau` and `SoundAssets.luau`. Everything is built from
+`SkyLayout.luau`, `Vehicles.luau`, `Wildlife.luau` and `SoundAssets.luau`. Everything is built from
 Roblox primitives or the existing CC0 KayKit kit; no new upload is required.
 
 ## Hero view
@@ -27,7 +27,7 @@ A full 360° around the frontier hub must show four distinct silhouettes:
 | Layer | Footprint | Surface | Contents |
 | --- | --- | --- | --- |
 | Ground panels | 960 × 720 | Y 0.05 top | West 740 × 720, east 50 × 720, north 170 × 540, south 170 × 40 |
-| Glasswater basin | 166 × 136 | Y −24 floor; water to Y 0.15 | four walls, reef floor, dock, sub pad |
+| Glasswater basin | 170 × 140 | Y −24 floor; water to Y 0.15 | four walls, reef floor, dock, sub pad |
 | Sky dock | 58 × 58 | Y 81 top | stone underside, two bridges, sky machine pad |
 | Sky islands | 44 × 34, 48 × 38, 36 × 30 | tops Y 79.2/83.2/87.2 | grass tops, rock undersides, young pines |
 | Trail network | 51 rectangles | Y 0.32 | main 11 × 28-stud frontier segments plus land branches |
@@ -36,21 +36,23 @@ Seven-point numeric contract:
 
 1. The surface is **960 × 720 studs**; the original quarry Wilds remains the southern
    480 × 320 half, and the main trail reaches **Z 620**.
-2. The basin opening is **170 × 140 studs** with a **166 × 24.15 × 136** Terrain water
+2. The basin opening is **170 × 140 studs** with a **170 × 24.15 × 140** Terrain water
    volume (surface Y 0.15) and a **Y −24** reef floor.
 3. **Nine biomes** and **fourteen surface veins** exist: six original, four land,
    two reef at Y −20 and two sky at Y 79.2–83.2, on the island grass.
 4. **Five vehicles** cover land, hover, sub and air; unlock levels are **1, 4, 7, 5, 6**;
-   the sub holds **Y −14**, the sky ferry **Y 89.5** (above the 87.2-stud high island),
+   the sub holds **Y −14**, the sky ferry **Y 103.5** (above the 101.2-stud tallest pine),
    and each has a server-pinned chassis.
 5. **Six species / nineteen creatures** orbit deterministic centres; no creature has
    collision, reward or mining authority. The high island is air-only and reached by the
-   Sky Manta, which also has a high-island return pad; the other two islands have tested
-   bridges from the dock.
+   Sky Manta; a 24-stud seat prompt lets the player reboard it from the island below. The
+   other two islands have tested bridges from the dock.
 6. **Twenty-one audio cues**, all `rbxasset://sounds/…`; five engine loops, four creature
-   cues, six biome beds, one lift one-shot and the existing mining/UI set.
-7. The route validator rejects disconnected trails and mesa overlaps; the headless
-   `WildsLayout`, `Vehicles`, `Wildlife`, `Sfx` and `SoundAssets` specs pin the numbers.
+   cues, six bed cues with one anchor in each of the nine biomes, one lift one-shot and
+   the existing mining/UI set.
+7. The route validators reject disconnected trails, mesa overlaps, broken sky bridges,
+   floating pines, seam/canopy collisions and Manta clearance; the headless `WildsLayout`,
+   `SkyLayout`, `Vehicles`, `Wildlife`, `Sfx` and `SoundAssets` specs pin the numbers.
 
 ## Surface palette
 
