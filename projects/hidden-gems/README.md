@@ -3,7 +3,7 @@
 An original mining-and-collection Roblox adventure built from `initiatives/hidden-gems.md` and
 the World Atlas concept guide: **three linked territories**, the **three-tier Cinder Descent**,
 a **960 × 720 frontier**, **50 crystal veins**, **12 living gems**, nine connected surface biomes,
-three animated R6 crew NPCs, six expedition gates, three pickaxe upgrade pads, six utility tools,
+three animated R6 crew NPCs, five expedition gates plus the quarry gate, three pickaxe upgrade pads, six utility tools,
 **five land/water/sky vehicles**, **six species of wildlife**, **21 sound cues**, nine CC0 low-poly
 cave props and a 25-clone CC0 forest ring. The server owns every reward, gate and payout. One
 validated `RemoteEvent` exists for player-selected card decks and card upgrades; it re-checks
@@ -32,7 +32,7 @@ a full-screen **Field Guide** with quest tracker, and a **nine-step mining reson
 that makes a steady pickaxe rhythm pay. Every reward, discovery and quest state is server-owned
 and saved in schema 3. The v55 operator notes are [`docs/living-world.md`](../../docs/living-world.md);
 the authored primitive sheet is [`assets/specs/living-world.md`](assets/specs/living-world.md).
-No Studio viewport or live v55 publish has been performed.
+No Studio viewport has been performed; v55's features are included in the live v56 place (version 64).
 
 **Version 54** turns the Verdant Wilds into the **Amberdeep frontier**: 960 × 720 studs with
 **nine biomes**, **51 walkable trail segments**, **14 mesas**, a swimmable **Glasswater Deeps**
@@ -105,7 +105,7 @@ arch and **Wayfarer's Cairn**; **51 built trail segments** and **49 solid edge-c
 back the route. The quarry still has **199** textured anchored meshes across **all 20 map
 IDs**, **25/25 forest clones**, **64 wall colliders**, three crew, nine cave props and all
 five gates. All **181 positional sounds** loaded at exact **57/61/51/3**, and Mica walked
-**2.56 studs**. The Luau Execution task is not a running server (`RunService:IsRunning=false`),
+**9.70 studs**. The Luau Execution task is not a running server (`RunService:IsRunning=false`),
 so the live clock-advance check was skipped; the static day/night phase, atmosphere and
 **FogEnd 590.4** passed. This is server inspection and numeric checks, not a visual playtest:
 no viewport has yet seen the wilds, the day/night transition, the Muse gallery or the pickaxe
@@ -347,7 +347,7 @@ card level/fusion actions, **v55 dialogue choices** and the **v56 Muse choice**.
 validates the action, card ownership, cost, fusion minimum, deck size, conversation node,
 choice index, Muse discovery and current distance against the server's own state; there
 is no client reward write. All other prompts
-are server-side: three pickaxe shops, six expedition gates, four Cinder lifts plus the surface
+are server-side: three pickaxe shops, five expedition gates plus the quarry gate, four Cinder lifts plus the surface
 return, the Warden prompt, three wayfarers and the Wilds Garage terminals. Each passes only
 the player, and the server rechecks purchase distance/price, tier, vehicle level,
 pickaxe-level requirement or quest progress.
