@@ -9,6 +9,31 @@ cave props and a 25-clone CC0 forest ring. The server owns every reward, gate an
 validated `RemoteEvent` exists for player-selected card decks and card upgrades; it re-checks
 ownership and cost server-side.
 
+**Version 56 — Gem Muses** adds a relationship layer to the twelve living gems. Each Muse
+has an authored title, six bond lines and a five-rank track earned by shattering veins
+with her selected. A full-screen **Muse Gallery** shows all twelve portraits, locked
+silhouettes, `points/next` counters and bond stars; a local **gem-spirit companion** appears
+at Kindred, grows a halo at Luminary and a crown at Eternal. The gallery reads a separate
+global album attribute, so a Muse found in another territory never looks locked, and narrow
+or short viewports reflow to a two-column scroller instead of shrinking the whole modal. The choice
+is server-owned, cosmetic and independent of the combat loadout, and persists in schema 4.
+The asset-library pass is deliberately research-only for this slice: the cast reuses the
+existing portraits and primitives, and no new external asset or upload was introduced. The operator notes are
+[`docs/muses.md`](../../docs/muses.md); the authored sheet is
+[`assets/specs/muses.md`](assets/specs/muses.md). The reusable **Build Brain** ledger is
+[`brain/STATE.md`](../../brain/STATE.md). v56 is live as **place version 64**; no Studio
+viewport or mobile session has been available.
+
+**Version 55 — Living World** adds the persistence and story layer the frontier was missing:
+**28 Field Guide discoveries** (22 built waystones, three wayfarer meetings and three mythical
+sightings), **18 repeatable echo-wisp sites**, **three wayfarer NPCs** with branching dialogue
+and server-validated quests, **three original mythical creatures** with deterministic orbits,
+a full-screen **Field Guide** with quest tracker, and a **nine-step mining resonance** meter
+that makes a steady pickaxe rhythm pay. Every reward, discovery and quest state is server-owned
+and saved in schema 3. The v55 operator notes are [`docs/living-world.md`](../../docs/living-world.md);
+the authored primitive sheet is [`assets/specs/living-world.md`](assets/specs/living-world.md).
+No Studio viewport or live v55 publish has been performed.
+
 **Version 54** turns the Verdant Wilds into the **Amberdeep frontier**: 960 × 720 studs with
 **nine biomes**, **51 walkable trail segments**, **14 mesas**, a swimmable **Glasswater Deeps**
 basin filled with real Terrain water, a **Skyreach** layer at Y 80, and a continuous land route
@@ -35,8 +60,8 @@ Sunken Lake, Redstone Canyon and Frost Ridge — with six extra crystal veins, a
 forest shrine, a canyon arch and the Wayfarer's Cairn. A server-owned **seven-minute day/night
 cycle** replaces the permanent night, and the held pickaxe now uses a near-vertical grip instead
 of lying horizontally across the character. The 12-gem collection and all three territories are
-unchanged. The v52 build is published as **place version 62** and its live inspection returned
-**ok=true**; its evidence is recorded below.
+unchanged. The v52 build was published as **place version 63**; v56 is now live as **place
+version 64** and its live inspection returned **ok=true**; the evidence is recorded below.
 
 ## Discord progress
 
@@ -71,24 +96,20 @@ open. Version 35 appeared between v34 and v36; this repo's next published pass w
 v37 fixed it, and v38 added the layout-key warning. **v39** replaced the flat runtime cave with the free CC0 KayKit Amberdeep quarry, three
 hand-built animated R6 crew characters and a mesh pickaxe.
 
-The last live inspection, v52 (place version 62), returned **ok=true** with `BuildVersion` **52**. It
-found **24 veins** — **12** across the quarry and wilds, and **12** across the two expeditions —
-with **12/12** readable quarry-and-wilds HP bars, **six wild veins**, **five named biome signs**,
-the **WildsGate** arch and **Wayfarer's Cairn**, a **six-part boundary** split around the
-16-stud south opening, **35 built trail segments** and **29 solid edge-cliff parts**. The local
-highlight scan was also fixed to walk all descendants, so the wild and expedition veins are no
-longer skipped, and the last pine-corridor rock was moved off the path. The fresh
-server booted at **10.24** with **Brightness 2.14**, phase **0.182**, atmosphere density **0.21**
-and **FogEnd 602.8**, confirming daylight and the longer open-world view; the live probe also
-measured ClockTime advancing **0.1889 hours** in 2.4 seconds, proving the cycle loop runs. All
-**75 positional sounds** loaded at exact **24/24/24/3**. The new grip's handle axis measured
-**16.1°** from vertical, down from the old 82° rotation. The quarry now has **199** textured
-anchored meshes because the two centre south wall spans were removed for the gate, while **all
-20 map IDs**, **25/25 forest clones**, **64 wall colliders**, three crew, nine cave props and all
-five gates still pass. The route is now backed by a pure layout spec: every one of the 35 trail
-segments joins the network, and the eight solid mesas clear every corridor. This is server
-inspection and a numeric grip check, not a visual playtest: no viewport has yet seen the wilds,
-the day/night transition or the pickaxe in a character's hand.
+The last live inspection, v56 (place version 64), returned **ok=true** with `BuildVersion` **56**.
+It found **50 veins** — **20** across the quarry and wilds (**6** quarry plus **14** wild),
+**12** across the two expeditions and **18** in the Cinder Descent — with **50/50** readable
+HP bars, **20/20** in the quarry-and-wilds and **6/6** in each expedition. The **nine**
+surface biomes carry **14 wild veins** and **nine named biome signs**, plus the **WildsGate**
+arch and **Wayfarer's Cairn**; **51 built trail segments** and **49 solid edge-cliff parts**
+back the route. The quarry still has **199** textured anchored meshes across **all 20 map
+IDs**, **25/25 forest clones**, **64 wall colliders**, three crew, nine cave props and all
+five gates. All **181 positional sounds** loaded at exact **57/61/51/3**, and Mica walked
+**2.56 studs**. The Luau Execution task is not a running server (`RunService:IsRunning=false`),
+so the live clock-advance check was skipped; the static day/night phase, atmosphere and
+**FogEnd 590.4** passed. This is server inspection and numeric checks, not a visual playtest:
+no viewport has yet seen the wilds, the day/night transition, the Muse gallery or the pickaxe
+in a character's hand.
 
 **Historical v51 result:** the v51 live inspection (place version 57) returned **ok=true**; the
 `BuildVersion` attribute was **51**. It found **18 veins** (**12** in the two expedition
@@ -262,6 +283,9 @@ and its fake-store integration spec pin that behavior end to end.
 | `src/shared/Deepworks.luau` | Three Cinder tiers, depth bands, local atmosphere values and soundscape mix. |
 | `src/shared/Vehicles.luau` | Five land/hover/sub/air vehicles: unlock levels, speeds, clearance, cruise depth/height, seats and drive deadzone. |
 | `src/shared/Wildlife.luau` | Pure six-species roster and deterministic orbit maths for nineteen ambient creatures. |
+| `src/shared/Discoveries.luau` | 28-entry Field Guide catalogue, 22 waystones and 18 repeatable echo sites. |
+| `src/shared/Wayfarers.luau` | Orin, Nia and Vael: data-driven dialogue trees and derived quest progress. |
+| `src/shared/Mythicals.luau` | Three mythical creatures and their deterministic orbits, sight radii and headings. |
 | `src/shared/IKMath.luau` | Pure foot clamp, look cone and IK weight smoothing. |
 | `src/server/Main.server.luau` | Live-server entry point; requires the boot module. |
 | `src/server/Boot.luau` | World, four-hit veins, pickaxe Tool, shop, player state, DataStore. A module so the cloud inspector can require the exact same startup path. |
@@ -276,7 +300,15 @@ and its fake-store integration spec pin that behavior end to end.
 | `src/server/ToolFactory.luau` | Primitive-only drill, scanner, charge, grapple, lantern and flare Tools. |
 | `src/server/VehicleBay.luau` | Wilds Garage plus reef/sky outposts, hinged wheels, suspension, altitude/depth hold and server seat input. |
 | `src/server/Wildlife.luau` | Builds primitive creatures and applies the orbit, timed calls and server-owned ambience. |
-| `src/client/Main.client.luau` | HUD, hint and discovery toasts built in code, plus the v53 client starters. |
+| `src/server/LivingWorld.luau` | Builds waystones, wayfarers, mythicals and echo wisps; owns discovery scanning, dialogue validation and quest rewards. |
+| `src/client/Main.client.luau` | HUD, hint and discovery toasts built in code, plus the v53 client starters, the v55 Field Guide/resonance modules and the v56 Muse gallery/bond banner. |
+| `src/shared/Muses.luau` | Twelve authored Muse titles and lines, the 0–30 bond ladder, rank maths, global album ids and the packed attribute codec. Pure Luau. |
+| `src/shared/MuseLayout.luau` | Pure wide/compact gallery geometry: modal bounds, close target, columns, rows and canvas height for any viewport. |
+| `src/client/MuseCompanion.luau` | Local-only gem-spirit follower driven by `MuseId`/`MuseData`; rank 3 halo and rank 5 crown. |
+| `tests/Muses.spec.luau` | Muse roster, thresholds, clamping, global album, encoding and tamper checks. |
+| `tests/MuseLayout.spec.luau` | Six-viewport matrix: phone, short landscape, small desktop and desktop bounds, close target and grid fit. |
+| `src/client/FieldGuide.luau` | Guide modal, entry/quest/mythical lists, quest tracker, discovery reveals and dialogue panel. |
+| `src/client/MiningRhythm.luau` | Nine-pip resonance meter driven by the server-owned MineChain attribute. |
 | `src/client/PickaxeAnimator.luau` | Local three-variant swing arcs, trail/motes, impact flash, target highlight and whoosh. |
 | `src/client/CardDeck.luau` | 4×3 collection grid, orbitable 3D card, party slots and leader active button. |
 | `src/client/DepthAtmosphere.luau` | Cinder-only local fog/atmosphere easing; a no-op on the surface. |
@@ -291,14 +323,15 @@ and its fake-store integration spec pin that behavior end to end.
 | `tests/WildsLayout.spec.luau` | Checks all 35 trail segments connect and none intersects one of the eight mesas. |
 | `tests/Mining.spec.luau` | Headless checks for the mining/roster functions. |
 | `tests/SaveRules.spec.luau` | Headless checks for the no-overwrite save policy. |
-| `tests/Persistence.spec.luau` | Fake-store integration: failed reads never write; recovery and clamping work. |
+| `tests/Persistence.spec.luau` | Fake-store integration: failed reads never write; recovery, clamping, schema-3 guide fields and schema-4 Muse bonds work. |
+| `tests/LivingWorld.spec.luau` | 28 discoveries, wayfarer quests, mythical orbits, echo sites and the 1–9 resonance chain. |
 | `tests/Cards.spec.luau` | Card catalogue, level/fusion economy, deck validation and weighted party bonuses. |
 | `tests/Tools.spec.luau` | Pickaxe ladder, tool unlocks, deep requirement and drill/charge/grapple tuning. |
 | `tests/Deepworks.spec.luau` | Three ordered tiers, six seams and two anchors each, depth bands and atmosphere. |
 | `tests/Vehicles.spec.luau` | Vehicle specs, garage unlock rules and drive deadzone. |
 | `tests/Cutscenes.spec.luau` | Shot durations, FOV, easing and shake bounds for the three scenes. |
 | `tests/Juice.spec.luau` | Hit-stop, shake, deterministic pitch, debris and flash bounds. |
-| `assets/specs/` | Authored three-view, seven-point sheets for the Cinder Descent, tools, vehicles, Warden and card viewport. |
+| `assets/specs/` | Authored three-view, seven-point sheets for the Cinder Descent, tools, vehicles, Warden, card viewport and Gem Muses. |
 | `tests/PropAssets.spec.luau` | Headless checks for the five model IDs, unique keys and playable target sizes. |
 | `tests/SceneryAssets.spec.luau` | Headless checks for all twenty-one model IDs, layout order and target sizes. |
 | `tests/SoundAssets.spec.luau` | Headless checks for the five cue records and contract. |
@@ -309,12 +342,15 @@ and its fake-store integration spec pin that behavior end to end.
 | `assets/kaykit/forest-nature-pack/` | CC0 tree/rock/bush sources, embedded-texture GLBs, licence and checksums. |
 | `default.project.json` | Rojo map: shared, server and client scripts, plus the static `FallbackFloor`/`FallbackSpawn` in Workspace. |
 
-There is exactly one RemoteEvent: `HiddenGemsAction`, for the player-selected card deck and
-card level/fusion actions. It validates the action, card ownership, cost, fusion minimum and
-deck size against the server's own state; there is no client reward write. All other prompts
+There is exactly one RemoteEvent: `HiddenGemsAction`, for the player-selected card deck,
+card level/fusion actions, **v55 dialogue choices** and the **v56 Muse choice**. It
+validates the action, card ownership, cost, fusion minimum, deck size, conversation node,
+choice index, Muse discovery and current distance against the server's own state; there
+is no client reward write. All other prompts
 are server-side: three pickaxe shops, six expedition gates, four Cinder lifts plus the surface
-return, the Warden prompt and the Wilds Garage terminals. Each passes only the player, and the
-server rechecks purchase distance/price, tier, vehicle level or pickaxe-level requirement.
+return, the Warden prompt, three wayfarers and the Wilds Garage terminals. Each passes only
+the player, and the server rechecks purchase distance/price, tier, vehicle level,
+pickaxe-level requirement or quest progress.
 Mining is click-only: the equipped Tool's `Activated` event is handled on the server, which
 raycasts line of sight, checks range/facing, applies a hit, and pays only on the break. Travel
 is also server-side: the client never chooses a destination coordinate or an unlock state.

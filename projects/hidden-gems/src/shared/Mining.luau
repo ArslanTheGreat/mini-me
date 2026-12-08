@@ -325,6 +325,26 @@ function Mining.vein_reward(gem: Gem, power: number, hits: number): number
 	return Mining.reward(gem, power) * math.floor(hits)
 end
 
+-- Rhythm is the mining loop's second skill: a player who keeps a steady swing going
+-- builds resonance, while waiting between hits lets it fall back to one. Pure numbers so
+-- the server can own the reward and the client only celebrates the attribute.
+Mining.chainWindow = 1.6
+
+function Mining.chain_step(previous: number, secondsSinceLastHit: number): number
+	local prior = math.max(0, math.floor(previous))
+	if prior < 1 or secondsSinceLastHit < 0 or secondsSinceLastHit > Mining.chainWindow then
+		return 1
+	end
+	return math.min(prior + 1, 9)
+end
+
+-- A small, bounded bonus: a full chain is 12%, never a second economy. It rewards the
+-- act of swinging rather than sitting on a vein at zero risk.
+function Mining.chain_bonus(chain: number): number
+	local steady = math.clamp(math.floor(chain), 1, 9)
+	return 1 + (steady - 1) * 0.015
+end
+
 export type SwingPose = {
 	pitch: number,
 	yaw: number,

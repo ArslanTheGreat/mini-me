@@ -35,6 +35,7 @@ landmark points, so swapping the art never changes gameplay.
 | `utility-tools.md` | `src/server/ToolFactory.luau`, `src/shared/ToolCatalog.luau` | drill, scanner, charge, grapple, lantern, flare |
 | `vehicles.md` | `src/server/VehicleBay.luau`, `src/shared/Vehicles.luau` | Wilds Garage |
 | `warden.md` | `src/server/CinderCore.luau` | Molten Abyssal Core |
+| `living-world.md` | `src/server/LivingWorld.luau`, `src/shared/Discoveries.luau`, `src/shared/Wayfarers.luau`, `src/shared/Mythicals.luau` | Field Guide waystones, wayfarers, mythicals and echo wisps |
 | `cards.md` | `src/client/CardDeck.luau`, `src/shared/Cards.luau` | card inspection UI |
 
 Each sheet's Hero/Turnaround/Exploded headings are part of the contract test in

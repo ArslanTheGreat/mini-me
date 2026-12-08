@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "candidates": [
+    {
+      "id": "muse-bonds",
+      "title": "Gem Muses and the bond album",
+      "summary": "Give each of the twelve existing gem characters an authored title, five spoken bond ranks and a player-selected companion. Bond points come from shattering veins with that Muse selected; ranks are cosmetic and persisted in schema 4.",
+      "status": "shipped",
+      "impact": 5,
+      "effort": 2,
+      "risk": 2,
+      "novelty": 0.86,
+      "confidence": 0.84,
+      "evidence": [
+        "research-bonding-2018",
+        "research-acm-gacha",
+        "research-animal-crossing",
+        "research-gdc-companions",
+        "research-collection-meta"
+      ],
+      "decision": "Shipped in v56: twelve authored Muses, five ranks, server-owned selection, gallery, HUD stars, local spirit companion and schema 4.",
+      "decided": "2026-12-08"
+    },
+    {
+      "id": "companion-pet-follow",
+      "title": "A visible Muse spirit that follows the player",
+      "summary": "A small gemstone constellation follows the local character once a Muse reaches Kindred. It grows a second halo at rank three and a crown at rank five, but never changes collision or mining.",
+      "status": "shipped",
+      "impact": 4,
+      "effort": 2,
+      "risk": 1,
+      "novelty": 0.64,
+      "confidence": 0.78,
+      "evidence": [
+        "research-gdc-companions",
+        "research-pet-system",
+        "research-gachapet-follow",
+        "research-companion-systems"
+      ],
+      "decision": "Shipped in v56 as a local presentation layer driven only by replicated MuseId/MuseData.",
+      "decided": "2026-12-08"
+    },
+    {
+      "id": "muse-gallery",
+      "title": "The twelve-Muse gallery",
+      "summary": "A full-screen album with locked silhouettes, authored titles, five-star bond tracks and a one-tap selection. Reuses the existing vector portraits and the same modal scaling approach as the card deck.",
+      "status": "shipped",
+      "impact": 4,
+      "effort": 1,
+      "risk": 1,
+      "novelty": 0.55,
+      "confidence": 0.85,
+      "evidence": [
+        "research-sticker-psychology",
+        "research-roblox-index-notes",
+        "research-roblox-ui"
+      ],
+      "decision": "Shipped in v56 with an HUD button, 4x3 grid, locked states and live selection.",
+      "decided": "2026-12-08"
+    },
+    {
+      "id": "muse-duets",
+      "title": "Muse duets: pair-specific field banter",
+      "summary": "Let two discovered Muses react to each other during a vein break or a landmark visit. A duet unlocks after both reach rank two and adds a short authored exchange, not a stat bonus. It deepens the cast without adding a new map.",
+      "status": "proposed",
+      "impact": 4,
+      "effort": 2,
+      "risk": 1,
+      "novelty": 0.72,
+      "confidence": 0.72,
+      "evidence": [
+        "research-bonding-2018",
+        "research-gdc-companions",
+        "research-acm-attachment"
+      ]
+    },
+    {
+      "id": "muse-field-notes",
+      "title": "Muse reactions in the Field Guide",
+      "summary": "Each Muse comments on two or three authored discoveries, so the existing 28-note guide becomes a character lens. The player chooses which Muse walks beside them and sees a different line at the same waystone.",
+      "status": "proposed",
+      "impact": 3,
+      "effort": 2,
+      "risk": 1,
+      "novelty": 0.55,
+      "confidence": 0.7,
+      "evidence": [
+        "research-bonding-2018",
+        "research-animal-crossing",
+        "research-roblox-onboarding"
+      ]
+    },
+    {
+      "id": "muse-constellation",
+      "title": "A shared constellation wall",
+      "summary": "Turn the twelve bond tracks into a code-authored constellation in the sky above the Quiet Ring. Each rank lights one star; completing all twelve forms a readable landmark visible from the trail.",
+      "status": "proposed",
+      "impact": 3,
+      "effort": 3,
+      "risk": 2,
+      "novelty": 0.8,
+      "confidence": 0.6,
+      "evidence": [
+        "research-gdc-companions",
+        "research-collection-meta",
+        "research-roblox-ui"
+      ]
+    },
+    {
+      "id": "muse-vignettes",
+      "title": "Unlockable Muse vignettes",
+      "summary": "A short, skippable character scene at ranks two and four, staged at the Muse's home landmark. This is the highest-narrative option, but it needs camera, writing and staging work and is best after duets prove the voice.",
+      "status": "parked",
+      "impact": 5,
+      "effort": 4,
+      "risk": 2,
+      "novelty": 0.7,
+      "confidence": 0.55,
+      "evidence": [
+        "research-acm-attachment",
+        "research-gdc-companions"
+      ],
+      "decision": "Parked: strong but expensive; prove the relationship voice with duets and field notes first."
+    },
+    {
+      "id": "daily-muse-ritual",
+      "title": "Daily Muse check-in",
+      "summary": "A once-a-day conversation that grants bond points. Rejected because it adds appointment pressure and punishes absence; the same attachment can come from play the player already wants to do.",
+      "status": "rejected",
+      "impact": 2,
+      "effort": 1,
+      "risk": 4,
+      "novelty": 0.25,
+      "confidence": 0.66,
+      "evidence": [
+        "research-roblox-retention",
+        "research-acm-gacha"
+      ],
+      "decision": "Rejected: no streak guilt; bond follows the existing vein loop."
+    },
+    {
+      "id": "museum-wing",
+      "title": "A walkable museum wing",
+      "summary": "Build a physical gallery with twelve pedestals and inspectable plaques. Rejected for this slice because the frontier already has a large landmark budget and a new interior would add geometry, lighting and collision risk without a new verb.",
+      "status": "rejected",
+      "impact": 3,
+      "effort": 4,
+      "risk": 3,
+      "novelty": 0.45,
+      "confidence": 0.6,
+      "evidence": [
+        "research-collection-meta",
+        "research-roblox-ui"
+      ],
+      "decision": "Rejected: the UI album delivers the collection read faster; a physical wing is a later expansion."
+    },
+    {
+      "id": "photo-studio",
+      "title": "Muse photo studio",
+      "summary": "Pose a Muse against a backdrop and produce a shareable card. Parked because a real render/export path adds moderation, thumbnailing and platform-sharing surface; a screenshot of the existing gallery is the low-risk first step.",
+      "status": "parked",
+      "impact": 4,
+      "effort": 4,
+      "risk": 3,
+      "novelty": 0.75,
+      "confidence": 0.5,
+      "evidence": [
+        "research-sticker-psychology",
+        "research-roblox-ui"
+      ],
+      "decision": "Parked until a render/export contract exists."
+    },
+    {
+      "id": "muse-trading",
+      "title": "Muse trading or gifting",
+      "summary": "Trade a Muse like a pet. Rejected because it turns a relationship into an economy, invites alt-account farming and conflicts with the 'record of time spent together' premise.",
+      "status": "rejected",
+      "impact": 2,
+      "effort": 3,
+      "risk": 5,
+      "novelty": 0.2,
+      "confidence": 0.72,
+      "evidence": [
+        "research-acm-gacha",
+        "research-pet-system"
+      ],
+      "decision": "Rejected: no tradable affection and no second currency."
+    },
+    {
+      "id": "muse-voice",
+      "title": "Voiced Muse lines",
+      "summary": "Record spoken rank-up lines. Parked because voice adds casting, localization, audio memory and a content cadence that this slice cannot verify.",
+      "status": "parked",
+      "impact": 4,
+      "effort": 5,
+      "risk": 3,
+      "novelty": 0.5,
+      "confidence": 0.45,
+      "evidence": [
+        "research-gdc-companions"
+      ],
+      "decision": "Parked: text carries the current voice without an audio dependency."
+    }
+  ]
+}

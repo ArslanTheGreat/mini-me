@@ -335,7 +335,7 @@ class AtlasBootTests(unittest.TestCase):
             "meridian_vein_bars",
             "hollow_solid_parts",
             "meridian_solid_parts",
-            "twenty-four veins after boot",
+            "fifty veins after boot",
             "each expedition adds six veins",
             "five expedition gates are built",
             "every atlas destination has a gate",
@@ -346,18 +346,18 @@ class AtlasBootTests(unittest.TestCase):
             "meridian hall has both stairs and a landing",
             "meridian hazard line is below the walkable hall",
             "meridian overlook has a walk-on entrance",
-            "quarry and wilds keep twelve veins and twelve HP bars",
+            "quarry and wilds keep twenty veins and twenty HP bars",
             "south wall opens onto the wilds",
-            "Verdant Wilds has five biomes and six veins",
-            "wilds has five named biome signs, an arch and a cairn",
+            "Verdant Wilds has nine biomes and fourteen veins",
+            "wilds has nine named biome signs, an arch and a cairn",
             "wilds has a visible mountain rim and a built trail network",
             "live day/night loop advances the clock",
             "fresh server starts in daylight",
             "day/night phase and open atmosphere are live",
-            "exactly 75 positional sound instances",
+            "exactly 181 positional sound instances",
         ):
             self.assertIn(needle, text)
-        self.assertIn("count = 24", text)
+        self.assertIn("count = 57", text)
         self.assertIn("count = 3", text)
 
 

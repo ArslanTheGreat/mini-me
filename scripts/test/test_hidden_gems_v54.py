@@ -144,7 +144,7 @@ class V54FrontierTests(unittest.TestCase):
         self.assertIn("960", spec)
         self.assertIn("Glasswater Deeps", spec)
         progress = json.loads((PROJECT / "progress.json").read_text(encoding="utf-8"))
-        self.assertEqual(progress["build_version"], 54)
+        self.assertEqual(progress["build_version"], 56)
 
 
 if __name__ == "__main__":

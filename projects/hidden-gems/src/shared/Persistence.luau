@@ -5,17 +5,28 @@
 
 local Atlas = require("./Atlas")
 local Cards = require("./Cards")
+local Discoveries = require("./Discoveries")
 local Mining = require("./Mining")
+local Muses = require("./Muses")
 local SaveRules = require("./SaveRules")
+local Wayfarers = require("./Wayfarers")
 
 local Persistence = {}
 
 export type Values = {
-	-- Version 2 adds cards/decks. Older saves load as level-1 cards without losing gems.
+	-- Version 4 adds the player's chosen Muse and the per-Muse bond album.
+	-- Older saves load with the strongest owned gem as the default Muse.
 	schemaVersion: number,
 	gems: number,
 	pickaxe: number,
 	discovered: { [string]: boolean },
+	-- Field notes read, NPCs met and mythicals witnessed. Filtered against the authored
+	-- catalogue so a tampered save cannot invent a discovery id.
+	codex: { [string]: boolean },
+	-- npc id -> "active" | "done". Progress is derived from codex, never stored.
+	quests: { [string]: string },
+	-- Repeatable echo wisps collected. This has no ceiling and drives the endless loop.
+	echoes: number,
 	-- Territories the player has actually stood in. This is a travel log, not an unlock:
 	-- access is always derived from the pickaxe level, which never goes down.
 	visited: { [string]: boolean },
@@ -23,6 +34,10 @@ export type Values = {
 	cardLevels: { [string]: number },
 	fusion: { [string]: number },
 	deck: { string },
+	-- The character the player chose to bond with, independent of combat loadout.
+	muse: string?,
+	-- gem id -> earned bond points. Filtered to discovered gems and the authored ceiling.
+	museBond: { [string]: number },
 	dirty: boolean,
 	loadSucceeded: boolean,
 }
@@ -36,16 +51,21 @@ export type SaveResult = "saved" | "failed" | "skipped"
 
 function Persistence.defaults(): Values
 	return {
-		schemaVersion = 2,
+		schemaVersion = 4,
 		gems = 0,
 		pickaxe = 1,
 		discovered = {},
+		codex = {},
+		quests = {},
+		echoes = 0,
 		-- Every player starts in the quarry, so the atlas already has its first stamp.
 		visited = { quarry = true },
 		equipped = nil,
 		cardLevels = {},
 		fusion = {},
 		deck = {},
+		muse = nil,
+		museBond = {},
 		dirty = false,
 		-- Never save a state whose real save could not be read: that would overwrite it.
 		loadSucceeded = false,
@@ -75,6 +95,29 @@ local function clean(raw: any, values: Values): Values
 				values.discovered[id] = true
 			end
 		end
+	end
+
+	local codex = data.codex
+	if type(codex) == "table" then
+		for id, found in pairs(codex) do
+			if type(id) == "string" and found == true and Discoveries.by_id(id) then
+				values.codex[id] = true
+			end
+		end
+	end
+
+	local quests = data.quests
+	if type(quests) == "table" then
+		for id, status in pairs(quests) do
+			if type(id) == "string" and Wayfarers.by_id(id) and (status == "active" or status == "done") then
+				values.quests[id] = status
+			end
+		end
+	end
+
+	local echoes = data.echoes
+	if type(echoes) == "number" and echoes >= 0 then
+		values.echoes = math.floor(echoes)
 	end
 
 	local visited = data.visited
@@ -119,6 +162,26 @@ local function clean(raw: any, values: Values): Values
 			end
 		end
 	end
+	-- Muse data is cleaned after discoveries, so a save cannot bond with an unowned gem.
+	local muse = data.muse
+	if type(muse) == "string" and values.discovered[muse] and Mining.by_id(muse) then
+		values.muse = muse
+	end
+	-- Version 3 saves predate the field; let the strongest owned gem welcome them instead
+	-- of dropping them into the gallery with nobody selected.
+	if not values.muse then
+		values.muse = values.equipped
+	end
+	local museBond = data.museBond
+	if type(museBond) == "table" then
+		for id, points in pairs(museBond) do
+			if type(id) == "string" and values.discovered[id] and Mining.by_id(id)
+				and type(points) == "number" and points > 0 then
+				values.museBond[id] = math.clamp(math.floor(points), 0, Muses.max_points())
+			end
+		end
+	end
+
 	local owned = Cards.owned_from_discovered(values.discovered, values.cardLevels, values.fusion)
 	local deckOk = Cards.validate_deck(values.deck, owned)
 	-- An explicit empty deck is a real choice (the UI's "Party cleared" state). Only an
@@ -144,6 +207,20 @@ end
 
 -- Record a real arrival. Returns true only for the first visit, so the caller can decide
 -- whether to announce it and whether the state now needs saving.
+-- Choose a Muse. This is a cosmetic/relationship choice, not a combat loadout: it is
+-- validated against real discoveries but never changes mining power.
+function Persistence.set_muse(values: Values, id: string): boolean
+	if not values.discovered[id] or not Mining.by_id(id) then
+		return false
+	end
+	if values.muse == id then
+		return false
+	end
+	values.muse = id
+	values.dirty = true
+	return true
+end
+
 function Persistence.visit(values: Values, territoryId: string): boolean
 	if not Atlas.is_id(territoryId) or values.visited[territoryId] then
 		return false
@@ -179,11 +256,16 @@ function Persistence.snapshot(values: Values): { [string]: any }
 		gems = values.gems,
 		pickaxe = values.pickaxe,
 		discovered = values.discovered,
+		codex = values.codex,
+		quests = values.quests,
+		echoes = values.echoes,
 		visited = values.visited,
 		equipped = values.equipped,
 		cardLevels = values.cardLevels,
 		fusion = values.fusion,
 		deck = values.deck,
+		muse = values.muse,
+		museBond = values.museBond,
 	}
 end
 

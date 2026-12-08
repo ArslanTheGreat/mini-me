@@ -12,12 +12,36 @@ Studio. This page records the search, the licence checks and the honest integrat
 | [Kenney game assets](https://kenney.nl/support) | CC0 for the assets on its asset pages | Huge coherent low-poly 2D/3D/audio library | Best external audio source; its 3D nature/prototype kits remain candidates |
 | [Kenney Nature Kit](https://kenney.nl/assets/nature-kit) | CC0, 330 assets | Low-poly trees, rocks, foliage for the cave rim | Fits visually; not used because KayKit already covers the cave-rock role |
 | [Kenney Prototype Kit](https://opengameart.org/content/prototype-kit) | CC0, 145 low-poly models | Cave props and modular pieces | Not used; no unique prop need after the KayKit pass |
-| [Quaternius](https://quaternius.com/) | CC0 on 82 of 84 kits; QAL on 2 (per the [comparison checked here](https://mint.gg/best-free-3d-game-assets)) | Low-poly characters, nature, RPG props | Candidate; check each kit, not the site as a whole |
+| [Quaternius](https://quaternius.com/) | Per-pack: current [QAL v1.0](https://quaternius.com/license.html) or CC0; check the included licence | Low-poly characters, nature, RPG props | Candidate; check each kit, not the site as a whole |
 | [Poly Pizza](https://poly.pizza/) | Per model: CC0 or CC-BY | Aggregates Kenney/Quaternius/KayKit low-poly models | Browse only with the licence filter; no blanket licence |
 | [Poly Haven](https://polyhaven.com/) | CC0 | Realistic PBR textures, HDRI and some models | Not used; PBR realism fights the flat low-poly map |
 | [Freesound](https://freesound.org/help/faq/) | Per sound: CC0, CC BY or CC BY-NC | Specific impacts and UI | Not used; the Roblox-provided cues already cover the loop |
 | Roblox Creator Store | Per-asset Roblox licence | Large audio/model catalogue | Not used blind; every asset needs its own licence check |
 | Roblox client sounds | Roblox-provided, under Roblox's terms | Pickaxe, glass, UI | **Used in v38**; no separate upload or attribution step |
+
+## v56 asset decision: a new library inspected, no new upload
+
+The v56 Muse pass deliberately did not add a model, texture, audio file or Roblox asset ID. The
+new library inspected was [Kenney's **UI Pack**](https://kenney.nl/assets/ui-pack): **430 CC0
+1.0 assets** (buttons, panels, sliders and interface chrome; v2.0, last updated 2024), with
+PNG, spritesheet and vector sources and optional attribution. It is a strong future source for
+menu chrome, but the Hidden Gems HUD is built entirely from Roblox UI primitives so it can
+scale, recolour and localise without importing an image. Using the pack now would add an
+upload and a second visual language for no gameplay gain. The pack is therefore recorded as a
+**candidate, not a dependency**.
+
+Quaternius was re-checked during the same pass. Its current [Quaternius Asset License
+(QAL) v1.0](https://quaternius.com/license.html) allows personal, educational and commercial
+use with no credit, but forbids reselling or redistributing the assets themselves as assets.
+That is workable for a game, but it is not a blanket CC0 grant; each pack's included licence
+remains authoritative. No Quaternius asset is used in v56.
+
+The operator's existing KayKit library was reviewed again for a Muse prop. The twelve portraits,
+the gallery and the gem-spirit companion are already authored from vectors and primitives, and
+the companion has to be local, anchored and readable at roughly 1.5 studs. A static KayKit
+character or prop would either duplicate the portrait or need a new rig and upload. Reusing the
+existing art kept the slice coherent and upload-free. This is a deliberate **reuse over
+acquisition** decision, not an exhausted asset search.
 
 The Kenney packs explicitly say **CC0 1.0**, personal/commercial use, credit optional
 ("Kenney or www.kenney.nl would be nice but is not mandatory"). The downloaded RPG Audio,

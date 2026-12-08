@@ -229,8 +229,8 @@ if bootOk and boot then
 	end
 	local shop = world and world:FindFirstChild("PickaxePad")
 
-	-- World Atlas evidence: three territory folders, five gates, 24 veins, three pads,
-	-- two extra respawn points and the five-biome surface wilds. Every number here
+	-- World Atlas evidence: three territory folders, five gates, 50 veins, three pads,
+	-- two extra respawn points and the nine-biome surface wilds. Every number here
 	-- comes from the built DataModel.
 	local hollow = world and world:FindFirstChild("HollowLanterns")
 	local meridian = world and world:FindFirstChild("LostMeridian")
@@ -437,13 +437,15 @@ if bootOk and boot then
 	local trails = wilds and wilds:FindFirstChild("Trails")
 	local trailParts = if trails then #trails:GetChildren() else 0
 	local lighting = game:GetService("Lighting")
+	local runService = game:GetService("RunService")
 	local bootClock = lighting.ClockTime
 	local bootBrightness = lighting.Brightness
 	local rawDayPhase = lighting:GetAttribute("DayPhase")
 	local dayPhase = if typeof(rawDayPhase) == "number" then rawDayPhase else nil
 	local atmosphere = lighting:FindFirstChildOfClass("Atmosphere")
 	local cycleAdvance = 0
-	if game.JobId ~= "" then
+	local serverRunning = runService:IsRunning()
+	if serverRunning then
 		local cycleBefore = lighting.ClockTime
 		task.wait(2.4)
 		cycleAdvance = (lighting.ClockTime - cycleBefore) % 24
@@ -729,11 +731,21 @@ if bootOk and boot then
 	add("world_after_boot", if world then "present" else "MISSING")
 	add("world_descendants_after_boot", worldDescendants)
 	local buildVersion = if world then tonumber(world:GetAttribute("BuildVersion")) else nil
+	local configsOk, configs = pcall(function()
+		return require(shared:FindFirstChild("Configs"))
+	end)
+	local expectedBuild = if configsOk and type(configs) == "table" then tonumber(configs.buildVersion) else nil
 	add("build_version", buildVersion or 0)
+	add("expected_build_version", expectedBuild or 0)
 	add("place_version", game.PlaceVersion)
-	-- BuildVersion is the game build (52), not the Open Cloud upload counter, which increments
-	-- on every publish. The task's place version is reported separately above.
-	check("build version attribute is 52", buildVersion == 52)
+	-- BuildVersion is the game build, not the Open Cloud upload counter, which increments on
+	-- every publish. v56+ carries Configs.buildVersion; the older live v52 place predates that
+	-- module, so keep an explicit legacy assertion only for that case.
+	if expectedBuild then
+		check("build version attribute matches Configs", buildVersion == expectedBuild)
+	else
+		check("legacy build version attribute is 52", buildVersion == 52)
+	end
 	add("vein_count_after_boot", veinCount)
 	add("spawns_after_boot", spawnsAfter)
 	add("atlas_vein_count", atlasVeinCount)
@@ -827,6 +839,8 @@ if bootOk and boot then
 	add("quarry_solid_walls", solidWalls)
 	add("quarry_solid_braces", solidBraces)
 	add("quarry_canopy_solid", tostring(canopySolid))
+	add("vein_bars", veinBars)
+	add("full_veins", fullVeins)
 	add("quarry_vein_bars", quarryVeinBars)
 	add("quarry_full_veins", quarryFullVeins)
 	add("meridian_stair_parts", meridianStairParts)
@@ -848,6 +862,7 @@ if bootOk and boot then
 	add("wilds_cairn", if wildsCairn then "present" else "MISSING")
 	add("wilds_edge_cliffs", edgeCliffParts)
 	add("wilds_trail_segments", trailParts)
+	add("run_service_running", tostring(serverRunning))
 	add("day_cycle_clock_advance", string.format("%.4f", cycleAdvance))
 	add("boot_clock_time", string.format("%.2f", bootClock))
 	add("boot_brightness", string.format("%.2f", bootBrightness))
@@ -879,7 +894,7 @@ if bootOk and boot then
 	add("cave_prop_vein_clearance_min", string.format("%.2f", propVeinClearanceMin))
 	check("HiddenGemsWorld after boot", world ~= nil)
 	check("world has geometry after boot", worldDescendants >= 10)
-	check("twenty-four veins after boot", veinCount == 24)
+	check("fifty veins after boot", veinCount == 50)
 	check("each expedition adds six veins", atlasVeinCount == 12)
 	check("three territories are built", hollow ~= nil and meridian ~= nil and world:GetAttribute("AtlasTerritories") == 3)
 	check("five expedition gates are built", gateModels == 5 and gatePrompts == 5 and gateSigns == 5)
@@ -892,7 +907,7 @@ if bootOk and boot then
 	check("meridian hall has both stairs and a landing", meridianStairParts >= 24 and southStairTop and northStairTop and northStairLanding)
 	check("meridian hazard line is below the walkable hall", typeof(meridianHazard) == "number" and meridianHazard <= 19)
 	check("meridian overlook has a walk-on entrance", overlookBackWest ~= nil and overlookBackEast ~= nil and overlookBackFull == nil)
-	check("quarry and wilds keep twelve veins and twelve HP bars", quarryVeinBars == 12 and quarryFullVeins == 12)
+	check("quarry and wilds keep twenty veins and twenty HP bars", quarryVeinBars == 20 and quarryFullVeins == 20)
 	check("every atlas vein has a readable HP bar", hollowVeinBars == 6 and meridianVeinBars == 6)
 	check("vein after boot", veins ~= nil)
 	check("pickaxe pad after boot", shop ~= nil)
@@ -913,16 +928,16 @@ if bootOk and boot then
 		check("forest ring is outside the walls and clear of every cliff AABB", forestModels == 25 and forestOutside == 25 and forestCliffOverlaps == 0)
 	check("visible quarry walls are solid", solidWalls >= 20)
 	check("tunnel braces and canopy are solid", solidBraces >= 8 and canopySolid)
-	check("every vein has a readable HP bar and server HP", veinBars == 24 and fullVeins >= 23)
+	check("every vein has a readable HP bar and server HP", veinBars == 50 and fullVeins == 50)
 	check("quarry has no stray prompts", mapPrompts == 0)
 	check("quarry carries fire and lantern light", mapFires >= 10)
 	check("mine gate and tunnel are built", tunnel ~= nil and gate ~= nil)
 	check("invisible boundary owns collision", boundaryParts == 6 and boundaryTransparent == 6 and boundaryCollidable == 6 and boundaryAnchored == 6)
 	check("south wall opens onto the wilds", boundary ~= nil and boundary:FindFirstChild("SouthBoundaryLeft") ~= nil and boundary:FindFirstChild("SouthBoundaryRight") ~= nil and boundary:FindFirstChild("SouthBoundary") == nil)
-	check("Verdant Wilds has five biomes and six veins", wilds ~= nil and world:GetAttribute("WildsBiomes") == 5 and world:GetAttribute("WildsVeinCount") == 6 and wildsVeins == 6 and wildsVeinBars == 6)
-	check("wilds has five named biome signs, an arch and a cairn", wildsBiomeSigns == 5 and wildsGate ~= nil and wildsCairn ~= nil)
+	check("Verdant Wilds has nine biomes and fourteen veins", wilds ~= nil and world:GetAttribute("WildsBiomes") == 9 and world:GetAttribute("WildsVeinCount") == 14 and wildsVeins == 14 and wildsVeinBars == 14)
+	check("wilds has nine named biome signs, an arch and a cairn", wildsBiomeSigns == 9 and wildsGate ~= nil and wildsCairn ~= nil)
 	check("wilds has a visible mountain rim and a built trail network", edgeCliffParts >= 20 and trailParts >= 30)
-	check("live day/night loop advances the clock", game.JobId == "" or cycleAdvance > 0.001)
+	check("live day/night loop advances the clock", not serverRunning or cycleAdvance > 0.001)
 	check("fresh server starts in daylight", bootClock >= 6 and bootClock <= 17 and bootBrightness >= 2)
 	check("day/night phase and open atmosphere are live", dayPhase ~= nil and atmosphere ~= nil and lighting.FogEnd >= 500)
 	check("physical gate opening matches the arch", gateOpening >= 6.4 and gateOpening <= 7.0)
@@ -943,9 +958,9 @@ if bootOk and boot then
 	check("cave props keep clear of vein centres", propVeinClearanceMin >= 5)
 
 	local expectedCues = {
-		{ name = "swing", cue = "PickaxeSwing", count = 24 },
-		{ name = "impact", cue = "PickaxeImpact", count = 24 },
-		{ name = "break", cue = "VeinBreak", count = 24 },
+		{ name = "swing", cue = "PickaxeSwing", count = 57 },
+		{ name = "impact", cue = "PickaxeImpact", count = 61 },
+		{ name = "break", cue = "VeinBreak", count = 51 },
 		{ name = "purchase", cue = "PadPurchase", count = 3 },
 	}
 	for _, expected in expectedCues do
@@ -954,7 +969,7 @@ if bootOk and boot then
 		add("sound_" .. expected.name, actual)
 		check(string.format("%s cue has exactly %d instances", expected.name, expected.count), actual == expected.count)
 	end
-	check("exactly 75 positional sound instances", #soundList == 75)
+	check("exactly 181 positional sound instances", #soundList == 181)
 
 	local preloadOk = pcall(function()
 		game:GetService("ContentProvider"):PreloadAsync(soundList)

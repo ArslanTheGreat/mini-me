@@ -11,11 +11,16 @@ local TweenService = game:GetService("TweenService")
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local Atlas = require(Shared:WaitForChild("Atlas"))
 local Mining = require(Shared:WaitForChild("Mining"))
+local MuseLayout = require(Shared:WaitForChild("MuseLayout"))
+local Muses = require(Shared:WaitForChild("Muses"))
 local CardDeck = require(script.Parent:WaitForChild("CardDeck"))
 local CharacterIK = require(script.Parent:WaitForChild("CharacterIK"))
 local CutsceneController = require(script.Parent:WaitForChild("CutsceneController"))
 local DepthAtmosphere = require(script.Parent:WaitForChild("DepthAtmosphere"))
+local FieldGuide = require(script.Parent:WaitForChild("FieldGuide"))
 local HitFeedback = require(script.Parent:WaitForChild("HitFeedback"))
+local MiningRhythm = require(script.Parent:WaitForChild("MiningRhythm"))
+local MuseCompanion = require(script.Parent:WaitForChild("MuseCompanion"))
 local PartyTrail = require(script.Parent:WaitForChild("PartyTrail"))
 local PickaxeAnimator = require(script.Parent:WaitForChild("PickaxeAnimator"))
 local ToolAnimator = require(script.Parent:WaitForChild("ToolAnimator"))
@@ -25,6 +30,7 @@ local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
+local actionRemote = ReplicatedStorage:WaitForChild("HiddenGemsAction", 8) :: RemoteEvent?
 
 local GOLD = Color3.fromRGB(255, 214, 110)
 local CYAN = Color3.fromRGB(70, 220, 255)
@@ -116,8 +122,8 @@ make_label(panel, "POWER", UDim2.fromOffset(160, 72), UDim2.fromOffset(110, 16),
 
 local pickaxeLabel = make_label(panel, "PICKAXE Lv 1", UDim2.fromOffset(22, 106), UDim2.fromOffset(150, 18), WHITE, 13, Enum.Font.GothamMedium)
 local collectionLabel = make_label(panel, "COLLECTION 0/4", UDim2.fromOffset(178, 106), UDim2.fromOffset(106, 18), MUTED, 12, Enum.Font.GothamMedium)
-local equippedLabel = make_label(panel, "Equipped: none", UDim2.fromOffset(22, 128), UDim2.fromOffset(260, 18), GOLD, 13, Enum.Font.Gotham)
-make_label(panel, "GEMS FOUND", UDim2.fromOffset(22, 148), UDim2.fromOffset(120, 14), MUTED, 10, Enum.Font.Gotham)
+local equippedLabel = make_label(panel, "Equipped: none", UDim2.fromOffset(22, 128), UDim2.fromOffset(260, 18), GOLD, 12, Enum.Font.Gotham)
+local museLabel = make_label(panel, "MUSE · none", UDim2.fromOffset(22, 148), UDim2.fromOffset(260, 14), MUTED, 10, Enum.Font.GothamBold)
 
 -- Original vector portrait cards. Every card is built from UI primitives, so the
 -- HUD and the discovery reveal need no imported image asset and no upload step.
@@ -128,6 +134,8 @@ type PortraitCard = {
 	nameLabel: TextLabel,
 	rarityLabel: TextLabel,
 	stroke: UIStroke,
+	button: TextButton,
+	bondPips: { Frame },
 }
 
 local function make_portrait(parent: Instance, gem: any, size: Vector2): Frame
@@ -606,7 +614,7 @@ local function make_card(parent: Instance, gem: any, index: number): PortraitCar
 
 	local nameLabel = Instance.new("TextLabel")
 	nameLabel.BackgroundTransparency = 1
-	nameLabel.Position = UDim2.fromOffset(2, 57)
+	nameLabel.Position = UDim2.fromOffset(2, 55)
 	nameLabel.Size = UDim2.fromOffset(60, 15)
 	nameLabel.Font = Enum.Font.GothamBold
 	nameLabel.Text = "???"
@@ -616,14 +624,53 @@ local function make_card(parent: Instance, gem: any, index: number): PortraitCar
 
 	local rarityLabel = Instance.new("TextLabel")
 	rarityLabel.BackgroundTransparency = 1
-	rarityLabel.Position = UDim2.fromOffset(2, 71)
-	rarityLabel.Size = UDim2.fromOffset(60, 11)
+	rarityLabel.Position = UDim2.fromOffset(2, 69)
+	rarityLabel.Size = UDim2.fromOffset(60, 10)
 	rarityLabel.Font = Enum.Font.GothamMedium
 	rarityLabel.Text = "LOCKED"
 	rarityLabel.TextColor3 = MUTED
 	rarityLabel.TextSize = 8
 	rarityLabel.TextXAlignment = Enum.TextXAlignment.Center
 	rarityLabel.Parent = frame
+
+	-- Five small bond pips sit under the rarity line. They are deliberately tiny: the
+	-- portrait remains the hero, while a finished bond still reads at a glance.
+	local bondPips: { Frame } = {}
+	for pipIndex = 1, 5 do
+		local pip = Instance.new("Frame")
+		pip.Name = "BondPip" .. pipIndex
+		pip.Position = UDim2.fromOffset(18 + (pipIndex - 1) * 6, 80)
+		pip.Size = UDim2.fromOffset(4, 4)
+		pip.BackgroundColor3 = MUTED
+		pip.BackgroundTransparency = 0.55
+		pip.BorderSizePixel = 0
+		pip.ZIndex = 7
+		pip.Parent = frame
+		local pipCorner = Instance.new("UICorner")
+		pipCorner.CornerRadius = UDim.new(0.5, 0)
+		pipCorner.Parent = pip
+		table.insert(bondPips, pip)
+	end
+
+	-- The whole portrait is the touch target. The server re-checks discovery, so a
+	-- stale or tampered HUD cannot make an undiscovered Muse selectable.
+	local button = Instance.new("TextButton")
+	button.Name = "SelectMuse"
+	button.Size = UDim2.fromScale(1, 1)
+	button.BackgroundTransparency = 1
+	button.BorderSizePixel = 0
+	button.Text = ""
+	button.ZIndex = 20
+	button.Parent = frame
+	button.Activated:Connect(function()
+		if button:GetAttribute("Found") ~= true then
+			return
+		end
+		local remote = actionRemote
+		if remote and remote:IsA("RemoteEvent") then
+			remote:FireServer("SetMuse", gem.id)
+		end
+	end)
 
 	return {
 		frame = frame,
@@ -632,8 +679,361 @@ local function make_card(parent: Instance, gem: any, index: number): PortraitCar
 		nameLabel = nameLabel,
 		rarityLabel = rarityLabel,
 		stroke = stroke,
+		button = button,
+		bondPips = bondPips,
 	}
 end
+
+-- ------------------------------------------------------------------ Muse gallery
+-- The four HUD portraits are the quick-select row. The gallery is the album: all twelve
+-- living gems, their authored Muse titles and their five-rank bond track. It reuses the
+-- same vector portraits rather than introducing a second art style.
+local museButton = Instance.new("TextButton")
+museButton.Name = "MuseGalleryButton"
+museButton.Position = UDim2.fromOffset(24, 304)
+museButton.Size = UDim2.fromOffset(300, 44)
+museButton.BackgroundColor3 = Color3.fromRGB(26, 22, 16)
+museButton.BackgroundTransparency = 0.06
+museButton.BorderSizePixel = 0
+museButton.Font = Enum.Font.GothamBold
+museButton.Text = "MUSES · 0/12"
+museButton.TextColor3 = GOLD
+museButton.TextSize = 11
+museButton.ZIndex = 12
+museButton.Parent = gui
+local museButtonCorner = Instance.new("UICorner")
+museButtonCorner.CornerRadius = UDim.new(0, 10)
+museButtonCorner.Parent = museButton
+local museButtonStroke = Instance.new("UIStroke")
+museButtonStroke.Color = GOLD
+museButtonStroke.Transparency = 0.55
+museButtonStroke.Thickness = 1
+museButtonStroke.Parent = museButton
+
+local museModal = Instance.new("Frame")
+museModal.Name = "MuseGallery"
+museModal.AnchorPoint = Vector2.new(0.5, 0.5)
+museModal.Position = UDim2.fromScale(0.5, 0.5)
+museModal.Size = UDim2.fromOffset(940, 590)
+museModal.BackgroundColor3 = Color3.fromRGB(10, 14, 24)
+museModal.BackgroundTransparency = 0.02
+museModal.BorderSizePixel = 0
+museModal.Visible = false
+museModal.ZIndex = 80
+museModal.Parent = gui
+local museModalCorner = Instance.new("UICorner")
+museModalCorner.CornerRadius = UDim.new(0, 17)
+museModalCorner.Parent = museModal
+local museModalStroke = Instance.new("UIStroke")
+museModalStroke.Color = GOLD
+museModalStroke.Transparency = 0.4
+museModalStroke.Thickness = 1.5
+museModalStroke.Parent = museModal
+local museScale = Instance.new("UIScale")
+museScale.Parent = museModal
+
+local museHeader = make_label(
+	museModal,
+	"THE GEM MUSES",
+	UDim2.fromOffset(22, 14),
+	UDim2.fromOffset(460, 28),
+	GOLD,
+	20,
+	Enum.Font.GothamBlack
+)
+museHeader.ZIndex = 81
+local museSubtitle = make_label(
+	museModal,
+	"Twelve characters, twelve stories. Bond by shattering veins with your chosen Muse.",
+	UDim2.fromOffset(22, 42),
+	UDim2.fromOffset(700, 18),
+	MUTED,
+	11,
+	Enum.Font.Gotham
+)
+museSubtitle.TextTruncate = Enum.TextTruncate.AtEnd
+museSubtitle.ZIndex = 81
+
+local museClose = Instance.new("TextButton")
+museClose.AnchorPoint = Vector2.new(1, 0)
+museClose.Position = UDim2.new(1, -16, 0, 12)
+museClose.Size = UDim2.fromOffset(44, 44)
+museClose.BackgroundColor3 = Color3.fromRGB(32, 42, 58)
+museClose.BorderSizePixel = 0
+museClose.Font = Enum.Font.GothamBold
+museClose.Text = "X"
+museClose.TextColor3 = WHITE
+museClose.TextSize = 15
+museClose.ZIndex = 82
+museClose.Parent = museModal
+local museCloseCorner = Instance.new("UICorner")
+museCloseCorner.CornerRadius = UDim.new(0, 7)
+museCloseCorner.Parent = museClose
+
+local museGrid = Instance.new("ScrollingFrame")
+museGrid.Name = "MuseGrid"
+museGrid.Position = UDim2.fromOffset(30, 78)
+museGrid.Size = UDim2.fromOffset(880, 456)
+museGrid.BackgroundTransparency = 1
+museGrid.BorderSizePixel = 0
+museGrid.ScrollBarThickness = 4
+museGrid.ScrollBarImageColor3 = MUTED
+museGrid.ScrollingDirection = Enum.ScrollingDirection.Y
+museGrid.CanvasSize = UDim2.fromOffset(0, 0)
+museGrid.AutomaticCanvasSize = Enum.AutomaticSize.None
+museGrid.ZIndex = 81
+museGrid.Parent = museModal
+local museGridLayout = Instance.new("UIGridLayout")
+museGridLayout.CellSize = UDim2.fromOffset(208, 148)
+museGridLayout.CellPadding = UDim2.fromOffset(8, 6)
+museGridLayout.SortOrder = Enum.SortOrder.LayoutOrder
+museGridLayout.Parent = museGrid
+
+local museFoot = make_label(
+	museModal,
+	"Tap a discovered Muse to make her your companion. Bond ranks are cosmetic; no stat is hidden behind affection.",
+	UDim2.fromOffset(30, 550),
+	UDim2.fromOffset(880, 18),
+	MUTED,
+	10,
+	Enum.Font.Gotham
+)
+museFoot.TextWrapped = true
+museFoot.ZIndex = 82
+
+local function fit_muse(): ()
+	local camera = workspace.CurrentCamera
+	if not camera then
+		return
+	end
+	local layout = MuseLayout.for_viewport(camera.ViewportSize.X, camera.ViewportSize.Y)
+	museModal.Size = UDim2.fromOffset(layout.modalWidth, layout.modalHeight)
+	museScale.Scale = layout.scale
+	museHeader.Position = if layout.compact then UDim2.fromOffset(16, 12) else UDim2.fromOffset(22, 14)
+	museHeader.Size = UDim2.fromOffset(layout.headerWidth, 28)
+	museSubtitle.Position = if layout.compact then UDim2.fromOffset(16, 42) else UDim2.fromOffset(22, 42)
+	museSubtitle.Size = UDim2.fromOffset(layout.subtitleWidth, 18)
+	museClose.Position = if layout.compact then UDim2.new(1, -10, 0, 10) else UDim2.new(1, -16, 0, 12)
+	museClose.Size = UDim2.fromOffset(layout.closeSize, layout.closeSize)
+	museClose.TextSize = layout.closeTextSize
+	museGrid.Position = UDim2.fromOffset(layout.gridX, layout.gridY)
+	museGrid.Size = UDim2.fromOffset(layout.gridWidth, layout.gridHeight)
+	museGridLayout.CellSize = UDim2.fromOffset(layout.cellWidth, layout.cellHeight)
+	museGrid.CanvasSize = UDim2.fromOffset(0, layout.canvasHeight)
+	if layout.compact then
+		museFoot.Position = UDim2.new(0, layout.footX, 1, -layout.footY)
+	else
+		museFoot.Position = UDim2.fromOffset(layout.footX, layout.footY)
+	end
+	museFoot.Size = UDim2.fromOffset(layout.footWidth, layout.footHeight)
+end
+fit_muse()
+
+local function gallery_string(name: string, fallback: string): string
+	local value = player:GetAttribute(name)
+	if typeof(value) == "string" then
+		return value
+	end
+	return fallback
+end
+
+local function muse_bonds(): { [string]: number }
+	return Muses.decode(gallery_string("MuseData", ""))
+end
+
+local function update_muse_header(): ()
+	local id = gallery_string("MuseId", "")
+	local muse = if id ~= "" then Muses.by_id(id) else nil
+	if not muse then
+		museSubtitle.Text = "Twelve characters, twelve stories. Bond by shattering veins with your chosen Muse."
+		return
+	end
+	local points = muse_bonds()[id] or 0
+	museSubtitle.Text = string.format(
+		"%s · %s — %s",
+		string.upper(muse.name),
+		muse.title,
+		Muses.line(id, Muses.rank(points))
+	)
+end
+
+local function select_muse(id: string): ()
+	local remote = actionRemote
+	if remote and remote:IsA("RemoteEvent") then
+		remote:FireServer("SetMuse", id)
+	end
+end
+
+local function build_gallery(): ()
+	for _, child in museGrid:GetChildren() do
+		if child:IsA("Frame") then
+			child:Destroy()
+		end
+	end
+	update_muse_header()
+	-- The album is global: a Muse discovered in the cavern must not look locked while the
+	-- player is standing in the quarry. The HUD strip keeps using territory-scoped ids.
+	local collection = gallery_string("AllCollectionIds", "")
+	local found: { [string]: boolean } = {}
+	for id in string.gmatch(collection, "[^,]+") do
+		found[id] = true
+	end
+	local bonds = muse_bonds()
+	local selected = gallery_string("MuseId", "")
+	local cardWidth = museGridLayout.CellSize.X.Offset
+	local innerWidth = cardWidth - 28
+
+	local order: { any } = {}
+	for _, territory in Atlas.list() do
+		for _, gem in Mining.gems(territory.id) do
+			table.insert(order, gem)
+		end
+	end
+	for index, gem in order do
+		local isFound = found[gem.id] == true
+		local isMuse = selected == gem.id
+		local points = math.clamp(bonds[gem.id] or 0, 0, Muses.max_points())
+		local rank = Muses.rank(points)
+		local _, _, nextThreshold = Muses.progress(points)
+		local progressText = if nextThreshold then string.format("%d/%d", points, nextThreshold) else "MAX"
+		local color = Color3.fromRGB(gem.color[1], gem.color[2], gem.color[3])
+		local muse = Muses.by_id(gem.id)
+		local card = Instance.new("Frame")
+		card.Name = "Muse_" .. gem.id
+		card.Size = UDim2.fromOffset(cardWidth, 148)
+		card.BackgroundColor3 = Color3.fromRGB(18, 26, 40)
+		card.BorderSizePixel = 0
+		card.LayoutOrder = index
+		card.ZIndex = 82
+		card.Parent = museGrid
+		local cardCorner = Instance.new("UICorner")
+		cardCorner.CornerRadius = UDim.new(0, 10)
+		cardCorner.Parent = card
+		local cardStroke = Instance.new("UIStroke")
+		cardStroke.Color = if isMuse then GOLD elseif isFound then color else MUTED
+		cardStroke.Transparency = if isMuse then 0 else 0.58
+		cardStroke.Thickness = if isMuse then 2.2 else 1
+		cardStroke.Parent = card
+
+		local portrait = make_portrait(card, gem, Vector2.new(innerWidth, 92))
+		portrait.Position = UDim2.fromOffset(14, 8)
+		portrait.ZIndex = 83
+		-- Keep the portrait visible for an undiscovered Muse, but dim it under the veil.
+		-- That is the hidden-gem tease: a silhouette to recognise, not a blank slot.
+		portrait.Visible = true
+
+		if not isFound then
+			local veil = Instance.new("Frame")
+			veil.Position = UDim2.fromOffset(14, 8)
+			veil.Size = UDim2.fromOffset(innerWidth, 92)
+			veil.BackgroundColor3 = Color3.fromRGB(9, 13, 22)
+			veil.BackgroundTransparency = 0.52
+			veil.BorderSizePixel = 0
+			veil.ZIndex = 84
+			veil.Parent = card
+			local veilCorner = Instance.new("UICorner")
+			veilCorner.CornerRadius = UDim.new(0, 7)
+			veilCorner.Parent = veil
+			local unknown = make_label(veil, "?", UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), MUTED, 30, Enum.Font.GothamBold)
+			unknown.TextXAlignment = Enum.TextXAlignment.Center
+			unknown.TextYAlignment = Enum.TextYAlignment.Center
+			unknown.ZIndex = 85
+		end
+
+		local nameLabel = make_label(
+			card,
+			if isFound then gem.name else "Unknown Muse",
+			UDim2.fromOffset(14, 104),
+			UDim2.fromOffset(innerWidth, 14),
+			if isMuse then GOLD elseif isFound then color else MUTED,
+			12,
+			Enum.Font.GothamBold
+		)
+		nameLabel.ZIndex = 83
+		local titleLabel = make_label(
+			card,
+			if isFound and muse then muse.title else "Find her in the frontier",
+			UDim2.fromOffset(14, 119),
+			UDim2.fromOffset(innerWidth, 13),
+			MUTED,
+			9,
+			Enum.Font.Gotham
+		)
+		titleLabel.TextTruncate = Enum.TextTruncate.AtEnd
+		titleLabel.ZIndex = 83
+		local bondLabel = make_label(
+			card,
+			if isFound then string.rep("★", rank) .. string.rep("☆", 5 - rank) .. " · " .. progressText else "LOCKED",
+			UDim2.fromOffset(14, 134),
+			UDim2.fromOffset(innerWidth, 10),
+			if isMuse then GOLD else MUTED,
+			9,
+			Enum.Font.GothamBold
+		)
+		bondLabel.ZIndex = 83
+
+		if isMuse then
+			local tag = make_label(card, "MUSE", UDim2.fromOffset(cardWidth - 58, 12), UDim2.fromOffset(44, 12), GOLD, 9, Enum.Font.GothamBlack)
+			tag.TextXAlignment = Enum.TextXAlignment.Right
+			tag.ZIndex = 86
+		end
+
+		local button = Instance.new("TextButton")
+		button.Name = "SelectMuse"
+		button.Size = UDim2.fromScale(1, 1)
+		button.BackgroundTransparency = 1
+		button.Text = ""
+		button.ZIndex = 90
+		button.Active = isFound
+		button.Parent = card
+		if isFound then
+			button.Activated:Connect(function()
+				select_muse(gem.id)
+			end)
+		end
+	end
+end
+
+local function update_muse_button(): ()
+	local bonds = muse_bonds()
+	local complete = Muses.completed(bonds)
+	museButton.Text = string.format(
+		"MUSES · %d/12 · %d RANKS",
+		Muses.bonded(bonds),
+		Muses.total_rank(bonds)
+	)
+	museFoot.Text = string.format(
+		"%d/12 bonds complete · tap a discovered Muse · ranks are cosmetic",
+		complete
+	)
+end
+
+local function set_muse_modal(visible: boolean): ()
+	if visible then
+		fit_muse()
+		museModal.Visible = true
+		build_gallery()
+		update_muse_button()
+	else
+		museModal.Visible = false
+	end
+end
+
+if workspace.CurrentCamera then
+	workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+		fit_muse()
+		if museModal.Visible then
+			build_gallery()
+		end
+	end)
+end
+
+museButton.Activated:Connect(function()
+	set_muse_modal(true)
+end)
+museClose.Activated:Connect(function()
+	set_muse_modal(false)
+end)
 
 local collectionCards: { PortraitCard } = {}
 local collectionTerritory = ""
@@ -836,6 +1236,19 @@ local function fit_atlas()
 	else
 		atlasPanel.Visible = false
 	end
+	-- The gallery button is a sibling of the panel, not part of the Atlas. On devices
+	-- where the Atlas stacks below the stats panel, the button moves below the Atlas
+	-- rather than sitting on top of it.
+	local museY = if atlasPanel.Visible and atlasPanel.AnchorPoint.X == 0 then 494 else 304
+	-- The stats panel itself is 268 px tall. On a 320 x 240 viewport there is no room
+	-- below it, so the gallery entry moves up rather than disappearing off-screen.
+	if height < 360 then
+		museY = math.max(12, height - 56)
+	end
+	local museWidth = math.clamp(width - 48, 180, 300)
+	museButton.Size = UDim2.fromOffset(museWidth, 44)
+	museButton.TextSize = if museWidth < 260 then 10 else 11
+	museButton.Position = UDim2.fromOffset(24, museY)
 end
 fit_hint()
 fit_atlas()
@@ -1056,6 +1469,112 @@ local function string_attribute(name: string, fallback: string): string
 	return fallback
 end
 
+local activeBond: Frame? = nil
+local bondSerial = 0
+
+-- A bond rank-up is a small character moment, not another full-screen discovery card.
+-- It stays below the discovery band and retires itself; the gallery keeps the permanent
+-- record. A first-discovery card owns the centre for a few seconds, so the bond waits.
+local function show_muse_bond(id: string, rank: number): ()
+	local muse = Muses.by_id(id)
+	if not muse then
+		return
+	end
+	bondSerial += 1
+	local serial = bondSerial
+	local function present()
+		if serial ~= bondSerial then
+			return
+		end
+		if activeBond and activeBond.Parent then
+			activeBond:Destroy()
+		end
+		local color = Color3.fromRGB(muse.color[1], muse.color[2], muse.color[3])
+		local banner = Instance.new("Frame")
+		banner.Name = "MuseBond"
+		banner.AnchorPoint = Vector2.new(0.5, 0)
+		local bannerY = math.clamp(viewport_height() - 140, 12, 250)
+		banner.Position = UDim2.new(0.5, 0, 0, bannerY)
+		banner.Size = UDim2.fromOffset(math.clamp(viewport_width() - 32, 180, 420), 104)
+		banner.BackgroundColor3 = PANEL
+		banner.BackgroundTransparency = 0.04
+		banner.BorderSizePixel = 0
+		banner.ZIndex = 30
+		banner.Parent = gui
+		activeBond = banner
+		local bannerCorner = Instance.new("UICorner")
+		bannerCorner.CornerRadius = UDim.new(0, 13)
+		bannerCorner.Parent = banner
+		local bannerStroke = Instance.new("UIStroke")
+		bannerStroke.Color = color
+		bannerStroke.Transparency = 0.15
+		bannerStroke.Thickness = 2
+		bannerStroke.Parent = banner
+		local portrait = make_portrait(banner, muse, Vector2.new(76, 84))
+		portrait.Position = UDim2.fromOffset(10, 10)
+		portrait.ZIndex = 31
+		local kicker = make_label(
+			banner,
+			"MUSE BOND · " .. string.upper(Muses.rank_name(rank)),
+			UDim2.fromOffset(96, 10),
+			UDim2.new(1, -106, 0, 14),
+			color,
+			9,
+			Enum.Font.GothamBold
+		)
+		kicker.ZIndex = 31
+		local name = make_label(banner, muse.name, UDim2.fromOffset(96, 22), UDim2.new(1, -106, 0, 22), WHITE, 17, Enum.Font.GothamBold)
+		name.ZIndex = 31
+		local line = make_label(
+			banner,
+			Muses.line(id, rank),
+			UDim2.fromOffset(96, 48),
+			UDim2.new(1, -106, 0, 34),
+			Color3.fromRGB(205, 220, 232),
+			10,
+			Enum.Font.Gotham
+		)
+		line.TextWrapped = true
+		line.TextYAlignment = Enum.TextYAlignment.Top
+		line.ZIndex = 31
+		local stars = make_label(
+			banner,
+			string.rep("★", rank) .. string.rep("·", 5 - rank),
+			UDim2.new(1, -106, 0, 86),
+			UDim2.fromOffset(150, 10),
+			GOLD,
+			10,
+			Enum.Font.GothamBold
+		)
+		stars.ZIndex = 31
+		TweenService:Create(
+			banner,
+			TweenInfo.new(0.24, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+			{ Position = UDim2.new(0.5, 0, 0, bannerY + 14) }
+		):Play()
+		task.delay(3.2, function()
+			if activeBond == banner then
+				activeBond = nil
+			end
+			TweenService:Create(banner, TweenInfo.new(0.35), { BackgroundTransparency = 1 }):Play()
+			TweenService:Create(bannerStroke, TweenInfo.new(0.35), { Transparency = 1 }):Play()
+			for _, item in banner:GetChildren() do
+				if item:IsA("TextLabel") then
+					TweenService:Create(item, TweenInfo.new(0.3), { TextTransparency = 1 }):Play()
+				end
+			end
+			task.delay(0.4, function()
+				banner:Destroy()
+			end)
+		end)
+	end
+	if activeDiscovery and activeDiscovery.Parent then
+		task.delay(5.4, present)
+	else
+		present()
+	end
+end
+
 type AtlasProgress = {
 	found: number,
 	total: number,
@@ -1132,6 +1651,10 @@ local function refresh()
 	end
 
 	local equipped = string_attribute("Equipped", "None")
+	local museId = string_attribute("MuseId", "")
+	local museName = string_attribute("MuseName", "None")
+	local museRank = number_attribute("MuseRank", 0)
+	local bonds = muse_bonds()
 	gemsValue.Text = tostring(number_attribute("Gems", 0))
 	powerValue.Text = string.format("%.2fx", number_attribute("Power", 1))
 	pickaxeLabel.Text = "PICKAXE Lv " .. tostring(number_attribute("Pickaxe", 1))
@@ -1141,6 +1664,8 @@ local function refresh()
 		number_attribute("CollectionTotal", 4)
 	)
 	equippedLabel.Text = "Equipped: " .. equipped
+	museLabel.Text = if museId ~= "" then string.format("MUSE · %s  %s", string.upper(museName), string.rep("★", museRank) .. string.rep("·", 5 - museRank)) else "MUSE · choose a discovered gem card"
+	museLabel.TextColor3 = if museId ~= "" then GOLD else MUTED
 
 	local found: { [string]: boolean } = {}
 	for id in string.gmatch(string_attribute("CollectionIds", ""), "[^,]+") do
@@ -1151,21 +1676,35 @@ local function refresh()
 		if card then
 			local isFound = found[gem.id] == true
 			local isEquipped = equipped == gem.name
+			local isMuse = museId == gem.id
+			local rank = Muses.rank(bonds[gem.id] or 0)
 			local color = Color3.fromRGB(gem.color[1], gem.color[2], gem.color[3])
 			card.portrait.Visible = isFound
 			card.locked.Visible = not isFound
+			card.button:SetAttribute("Found", isFound)
+			card.button.Active = isFound
 			card.nameLabel.Text = if isFound then gem.name else "???"
-			card.nameLabel.TextColor3 = if isEquipped then GOLD elseif isFound then color else MUTED
+			card.nameLabel.TextColor3 = if isMuse then GOLD elseif isEquipped then CYAN elseif isFound then color else MUTED
 			card.rarityLabel.Text = if isFound then string.upper(gem.rarity) else "LOCKED"
 			card.rarityLabel.TextColor3 = if isFound then color else MUTED
-			card.stroke.Color = if isEquipped then GOLD elseif isFound then color else MUTED
-			card.stroke.Transparency = if isEquipped then 0 else 0.55
+			card.stroke.Color = if isMuse then GOLD elseif isEquipped then CYAN elseif isFound then color else MUTED
+			card.stroke.Transparency = if isMuse then 0 elseif isEquipped then 0.15 else 0.55
+			card.stroke.Thickness = if isMuse then 2 else 1
+			for pipIndex, pip in card.bondPips do
+				pip.Visible = isFound
+				pip.BackgroundColor3 = if pipIndex <= rank then (if isMuse then GOLD else color) else MUTED
+				pip.BackgroundTransparency = if pipIndex <= rank then 0 else 0.7
+			end
 			card.frame.BackgroundColor3 = if isFound
 				then Color3.fromRGB(24, 36, 54)
 				else Color3.fromRGB(19, 27, 42)
 		end
 	end
 
+	update_muse_button()
+	if museModal.Visible then
+		build_gallery()
+	end
 	refresh_atlas()
 end
 
@@ -1273,6 +1812,11 @@ for _, name in {
 	"CollectionIds",
 	"Equipped",
 	"AtlasData",
+	"AllCollectionIds",
+	"MuseData",
+	"MuseId",
+	"MuseName",
+	"MuseRank",
 } do
 	player:GetAttributeChangedSignal(name):Connect(refresh)
 end
@@ -1306,6 +1850,17 @@ player:GetAttributeChangedSignal("LastFindEvent"):Connect(function()
 	end
 end)
 
+player:GetAttributeChangedSignal("MuseEvent"):Connect(function()
+	local event = player:GetAttribute("MuseEvent")
+	if typeof(event) ~= "string" then
+		return
+	end
+	local _, id, rank = string.match(event, "^(%d+)|([^|]+)|(%d+)|(%d+)$")
+	if id and rank then
+		show_muse_bond(id, tonumber(rank) or 1)
+	end
+end)
+
 local currentTerritory = string_attribute("Territory", "quarry")
 build_collection(currentTerritory)
 update_hint(currentTerritory)
@@ -1317,8 +1872,11 @@ CutsceneController.start()
 DepthAtmosphere.start()
 HitFeedback.start()
 PartyTrail.start()
+MuseCompanion.start()
 ToolAnimator.start()
 ZoneSoundscape.start()
+FieldGuide.start()
+MiningRhythm.start()
 
 player:GetAttributeChangedSignal("Territory"):Connect(function()
 	local id = string_attribute("Territory", "quarry")

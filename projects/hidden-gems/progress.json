@@ -1,11 +1,35 @@
 {
   "project": "Hidden Gems",
   "tagline": "An original mining-and-collection adventure across a 960 x 720 frontier, a three-tier descent, water and sky routes.",
-  "build_version": 54,
-  "place_version": 62,
-  "updated": "2026-12-08T08:30:00Z",
+  "build_version": 56,
+  "place_version": 64,
+  "updated": "2026-12-08T14:20:00Z",
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
+    {
+      "title": "Gem Muses",
+      "detail": "Twelve authored Muse titles, six spoken lines and a 0-30 bond ladder earned by shattering veins with a chosen Muse. The global Muse Gallery shows dimmed locked silhouettes, points-to-next counters, five-star tracks and one-tap selection; on narrow or short viewports a pure layout module reflows it to a two-column scroller with fixed touch targets. The choice is cosmetic and persisted in schema 4. The live v56 place (version 64) booted BuildVersion 56 with all 181 positional sounds loaded. The live inspector also confirmed 50/50 readable vein HP bars and Mica walking."
+    },
+    {
+      "title": "Muse spirit companion",
+      "detail": "A local-only gem constellation follows the player from Kindred, adds a tilted halo at Luminary and a particle crown at Eternal. It is anchored, non-collidable, driven only by the server-owned MuseId and MuseData attributes, and its model pivot is pinned to the core so the orbit cannot drift."
+    },
+    {
+      "title": "Living World",
+      "detail": "28 authored Field Guide discoveries across every biome and all three Cinder tiers: 22 built waystones, three wayfarer meetings and three mythical sightings, all persisted per player. The Quiet Ring builds its seven standing stones instead of only a waystone. Wayfarer conversations suppress overlapping quest toasts and echo callouts."
+    },
+    {
+      "title": "Wayfarer quests",
+      "detail": "Orin the Cartographer, Nia the Tidekeeper and Vael the Skykeeper are server-owned primitive NPCs with branching dialogue, named-target quest progress clamped to the authored goal, and 160/200/220-gem rewards."
+    },
+    {
+      "title": "Mythical creatures",
+      "detail": "Aurora the Frost Stag, the Tidecrown and the Aetherwing orbit Frost Ridge, Glasswater Deeps and Skyreach with unique primitive bodies, trails and sight radii."
+    },
+    {
+      "title": "Repeatable echoes and resonance",
+      "detail": "The authored guide is finite; 18 echo wisps return for every player on a 240-second timer, so the discovery loop keeps producing after the guide is complete. A 1-9 swing chain adds up to 12% to the break payout and is drawn as a nine-pip resonance meter."
+    },
     {
       "title": "Cinder Descent",
       "detail": "A fourth landmark expedition with Ember Shelf, Glasswater Grotto and Molten Abyssal Core at Y -40, -300 and -800, connected by server-owned lifts rather than one unbroken fall."
@@ -74,7 +98,7 @@
     },
     {
       "title": "Glasswater Grotto",
-      "detail": "A teal bioluminescent cavern with squeeze corridors and still reflective water."
+      "detail": "A teal bioluminescent cavern with squeeze corridors and still reflective water. The Grotto field note stands in front of the neon heart rather than inside it."
     },
     {
       "title": "Molten Abyssal Core",
@@ -118,18 +142,21 @@
     }
   ],
   "checks": [
-    "18/18 Luau specs passed, including SkyLayout, Wildlife, Vehicles, WildsLayout, Sfx, SoundAssets, Cards, Tools and Deepworks.",
-    "Strict Luau analysis passed for src/shared and tests.",
-    "Rojo built the place and Selene reported 0 parse errors and 0 errors across src.",
-    "467 Python tests passed across the whole pipeline suite.",
-    "The Python suite covers the v53 and v54 contracts; the source/content digest gate and the local docs/link gate are run by maintain.py.",
-    "The authored specs cover pickaxes, six utility tools, five vehicles, the Warden, the card viewport, the three-tier descent and the frontier."
+    "21/21 Luau specs passed, including the Muse roster/threshold/album spec and the nine-viewport MuseLayout spec.",
+    "Strict Luau analysis passed for src/shared and tests. Selene reports 0 errors and 0 parse errors; 15 pre-existing unused-variable/shadowing warnings remain in older files.",
+    "Rojo built the place to build/Hidden Gems v56.rbxlx with the Muse module, pure layout, gallery, bond banner and local companion.",
+    "The v56 static contract test covers 12 authored Muses, schema 4, SetMuse, the global album, the compact gallery, the companion and the checked-in Build Brain.",
+    "The Build Brain passed check and brief: 21 evidence rows, 12 candidates, two verification metric rows, a real verification metric, and a no-match guard that refuses unrelated one-line ideas.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 496 Python tests mirrored.",
+    "The live v56 place (version 64) booted ok=true with BuildVersion 56: 50 veins, 50/50 readable HP bars, 9 biomes/14 wild veins, 181/181 loaded positional sounds and Mica walking."
   ],
   "not_proven": [
-    "There is no Roblox client or Studio viewport in this environment: the card viewport, IK feet, vehicle handling, Terrain water, sky lift, creature motion, engine mix, camera shake and fog are checked from source and numbers, not visually played.",
-    "No v54 live publish or Open Cloud inspection was performed. The last recorded place version is 62, from v52.",
-    "Two-player network ownership, mobile touch layout and long-session vehicle cleanup were not exercised here."
+    "No Roblox Studio viewport, mobile device or live multiplayer session is available here: Muse portrait layout, 940x590 gallery scaling, touch targets, companion motion, banner overlap and bond readability are checked from authored measurements and source only.",
+    "v56 is live as place version 64; the Open Cloud inspection proves the server boot and static DataModel, but no Studio viewport, touch input or live multiplayer session was available.",
+    "Two-player network ownership, long-session companion cleanup and the first-session bond pacing were not exercised here.",
+    "The Build Brain score weights are an authored policy, not an empirically calibrated retention model; they order experiments, they do not prove fun.",
+    "YouTube Shorts, Instagram Reels and TikTok trend feeds were unavailable; no view, engagement or trend claim is based on watching them."
   ],
-  "source_hash": "de5aef5b5ec58ea643697ac9ef9aa29dfb976fe51b1ca69c232708d98201a544",
-  "content_hash": "816d7e3bee132c647c4f74a927add394b24a735c9160a4f39e86f8b1de784671"
+  "source_hash": "b7b1145edaa757d565b9c1e2b5c6a1368a25930eb4a19b52095e648442345480",
+  "content_hash": "92d463a59fc5b9a1e158d1c58fbc42c820ec7c6609b3b4b6f2ab31615f7b71fc"
 }

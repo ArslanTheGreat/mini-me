@@ -13,6 +13,7 @@ local DataStoreService = game:GetService("DataStoreService")
 local Debris = game:GetService("Debris")
 local InsertService = game:GetService("InsertService")
 local Lighting = game:GetService("Lighting")
+local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
@@ -23,6 +24,7 @@ local Cutscenes = require(Shared:WaitForChild("Cutscenes"))
 local Deepworks = require(Shared:WaitForChild("Deepworks"))
 local Juice = require(Shared:WaitForChild("Juice"))
 local Mining = require(Shared:WaitForChild("Mining"))
+local Muses = require(Shared:WaitForChild("Muses"))
 local Persistence = require(Shared:WaitForChild("Persistence"))
 local ToolCatalog = require(Shared:WaitForChild("ToolCatalog"))
 local PickaxeFactory = require(script.Parent:WaitForChild("Pickaxe"))
@@ -38,6 +40,7 @@ local CinderCore = require(script.Parent:WaitForChild("CinderCore"))
 local ToolFactory = require(script.Parent:WaitForChild("ToolFactory"))
 local VehicleBay = require(script.Parent:WaitForChild("VehicleBay"))
 local Wildlife = require(script.Parent:WaitForChild("Wildlife"))
+local LivingWorld = require(script.Parent:WaitForChild("LivingWorld"))
 local Sfx = require(Shared:WaitForChild("Sfx"))
 local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
 
@@ -82,6 +85,13 @@ type State = {
 	gems: number,
 	pickaxe: number,
 	discovered: { [string]: boolean },
+	-- v55 personal guide, quest states and the repeatable echo counter.
+	codex: { [string]: boolean },
+	quests: { [string]: string },
+	echoes: number,
+	-- Session-only rhythm. A saved chain would let a relog bank a bonus.
+	mineChain: number,
+	lastStrikeAt: number,
 	visited: { [string]: boolean },
 	territory: string,
 	-- The deep expedition is a separate landmark state; ``territory`` remains the Atlas
@@ -92,6 +102,11 @@ type State = {
 	cardLevels: { [string]: number },
 	fusion: { [string]: number },
 	deck: { string },
+	-- The chosen relationship, not the strongest combat gem. Bond points are earned
+	-- only by the player who actually shattered the vein.
+	muse: string?,
+	museBond: { [string]: number },
+	museSerial: number,
 	finds: number,
 	lastMine: number,
 	lastNotice: number,
@@ -207,6 +222,11 @@ local function load_state(player: Player): State
 		gems = values.gems,
 		pickaxe = values.pickaxe,
 		discovered = values.discovered,
+		codex = values.codex,
+		quests = values.quests,
+		echoes = values.echoes,
+		mineChain = 0,
+		lastStrikeAt = 0,
 		visited = values.visited,
 		territory = "quarry",
 		zone = "surface",
@@ -215,6 +235,9 @@ local function load_state(player: Player): State
 		cardLevels = values.cardLevels,
 		fusion = values.fusion,
 		deck = values.deck,
+		muse = values.muse,
+		museBond = values.museBond,
+		museSerial = 0,
 		finds = 0,
 		lastMine = 0,
 		lastNotice = 0,
@@ -302,7 +325,15 @@ local function publish(player: Player, state: State)
 	player:SetAttribute("CollectionAll", found_all)
 	player:SetAttribute("CollectionAllTotal", Mining.collection_size())
 	player:SetAttribute("Equipped", if gem then gem.name else "None")
+	local muse = state.muse and Mining.by_id(state.muse) or nil
+	player:SetAttribute("MuseId", if muse then muse.id else "")
+	player:SetAttribute("MuseName", if muse then muse.name else "None")
+	player:SetAttribute("MuseRank", if muse then Muses.rank(state.museBond[muse.id] or 0) else 0)
+	player:SetAttribute("MuseData", Muses.encode(state.museBond))
 	player:SetAttribute("CollectionIds", table.concat(found, ","))
+	-- The HUD strip is territory-scoped, but the Muse album is global. Publishing a
+	-- second list keeps the two views from silently sharing the wrong source.
+	player:SetAttribute("AllCollectionIds", table.concat(Muses.album_ids(state.discovered), ","))
 	player:SetAttribute("AtlasData", atlas_data(state))
 	player:SetAttribute("PickaxeTier", ToolCatalog.pickaxe_tier(state.pickaxe).name)
 	player:SetAttribute("Zone", state.zone)
@@ -347,6 +378,34 @@ end
 local function notify(player: Player, state: State, message: string)
 	state.actionSerial += 1
 	player:SetAttribute("LastActionEvent", string.format("%d|%s", state.actionSerial, message))
+end
+
+-- One bond point per shattered vein with the selected Muse. The helper returns a packed
+-- rank-up event only when the rank actually changes, so the client can celebrate without
+-- replaying the whole album on every join.
+local function add_muse_bond(state: State): string?
+	local id = state.muse
+	if not id then
+		return nil
+	end
+	local muse = Muses.by_id(id)
+	if not muse then
+		return nil
+	end
+	local before = state.museBond[id] or 0
+	local after = Muses.add(before, 1)
+	if after == before then
+		return nil
+	end
+	state.museBond[id] = after
+	state.dirty = true
+	local oldRank = Muses.rank(before)
+	local newRank = Muses.rank(after)
+	if newRank <= oldRank then
+		return nil
+	end
+	state.museSerial += 1
+	return string.format("%d|%s|%d|%d", state.museSerial, id, newRank, after)
 end
 
 local function announce(player: Player, state: State, message: string, gemId: string?, first: boolean?)
@@ -402,6 +461,20 @@ local function handle_action(player: Player, action: string, payload: any): ()
 		state.dirty = true
 		publish(player, state)
 		notify(player, state, if #deck == 0 then "Party cleared" else "Party updated")
+	elseif action == "SetMuse" then
+		if type(payload) ~= "string" then
+			return
+		end
+		if not state.discovered[payload] or not Mining.by_id(payload) then
+			notify(player, state, "That Muse has not been discovered yet")
+			return
+		end
+		if not Persistence.set_muse(state, payload) then
+			notify(player, state, "She is already your Muse")
+			return
+		end
+		publish(player, state)
+		notify(player, state, string.format("Muse bond: %s", Muses.require(payload).name))
 	elseif action == "UseActive" then
 		local bonus = deck_bonus(state)
 		local profile = Cards.active_profile(bonus.active)
@@ -634,14 +707,19 @@ local function damage_vein(deposit: Deposit, player: Player?, power: number?): b
 	if player then
 		local state = states[player]
 		if state then
+			local now = os.clock()
+			state.mineChain = Mining.chain_step(state.mineChain, now - state.lastStrikeAt)
+			state.lastStrikeAt = now
+			player:SetAttribute("MineChain", state.mineChain)
 			state.actionSerial += 1
-			local shake = Juice.shake(power or 1, deposit.rarity)
+			local effectivePower = (power or 1) * Mining.chain_bonus(state.mineChain)
+			local shake = Juice.shake(effectivePower, deposit.rarity)
 			player:SetAttribute(
 				"LastHitEvent",
 				string.format(
 					"%d|%.2f|%s|%s|%.1f|%.1f|%.1f|%.2f",
 					state.actionSerial,
-					power or 1,
+					effectivePower,
 					deposit.material,
 					deposit.rarity,
 					deposit.core.Position.X,
@@ -686,6 +764,11 @@ local function award_deposit(player: Player, deposit: Deposit)
 	if first then
 		state.discovered[gem.id] = true
 		Persistence.equip_best(state)
+		-- The first Muse is a welcoming default, not a permanent choice. The player can
+		-- switch at any time from a discovered portrait card or the gallery.
+		if not state.muse then
+			state.muse = gem.id
+		end
 		local present = false
 		for _, cardId in state.deck do
 			if cardId == gem.id then
@@ -701,18 +784,42 @@ local function award_deposit(player: Player, deposit: Deposit)
 	end
 
 	local drop = bonus.attributes.dropMultiplier * (if profile then profile.dropMultiplier else 1)
-	local award = math.max(1, math.floor(Mining.vein_reward(gem, power_of(state), math.max(1, deposit.playerHits[player] or 1)) * drop + 0.5))
+	local chain = math.max(1, state.mineChain)
+	local award = math.max(
+		1,
+		math.floor(
+			Mining.vein_reward(gem, power_of(state), math.max(1, deposit.playerHits[player] or 1))
+				* drop
+				* Mining.chain_bonus(chain)
+				+ 0.5
+		)
+	)
 	state.gems += award
 	state.dirty = true
+	local museEvent = add_muse_bond(state)
 	publish(player, state)
+	if museEvent then
+		player:SetAttribute("MuseEvent", museEvent)
+	end
 
 	local message = string.format("%s vein shattered! +%d gems · %s", deposit.material, award, gem.name)
 	if upgraded then
 		message ..= " · luck!"
 	end
+	if chain >= 3 then
+		message ..= string.format(" · resonance x%d", chain)
+	end
 	if first then
 		message = string.format("First discovery: %s! +%d gems", gem.name, award)
 	end
+	state.mineChain = 0
+	task.delay(0.8, function()
+		-- Only clear the replicated meter if the next swing has not already started a new
+		-- chain. Otherwise a fast second vein would hide a live chain on the HUD.
+		if states[player] == state and state.mineChain == 0 then
+			player:SetAttribute("MineChain", 0)
+		end
+	end)
 	announce(player, state, message, gem.id, first)
 end
 
@@ -730,10 +837,11 @@ local function mine_deposit(player: Player, deposit: Deposit, cooldown: number?)
 	local broken = damage_vein(deposit, player, power_of(state))
 	deposit.playerHits[player] = (deposit.playerHits[player] or 0) + 1
 	if not broken then
+		local rhythm = if state.mineChain >= 3 then string.format(" · resonance x%d", state.mineChain) else ""
 		notify(
 			player,
 			state,
-			string.format("%s vein: %d swing%s to break", deposit.material, deposit.hits, if deposit.hits == 1 then "" else "s")
+			string.format("%s vein: %d swing%s to break%s", deposit.material, deposit.hits, if deposit.hits == 1 then "" else "s", rhythm)
 		)
 		return
 	end
@@ -2053,10 +2161,26 @@ local function build_world()
 		warn("[server] crew build failed; the map and veins keep running: " .. tostring(crew))
 	end
 
+	-- The v55 living layer owns its own server folder and per-player guide state. It is
+	-- separate from the mining loop so a failed mythical build cannot take the veins down.
+	local livingOk, livingErr = pcall(LivingWorld.start, world, {
+		actionRemote = actionRemote :: RemoteEvent,
+		publish = function(player: Player, state: any)
+			publish(player, state)
+		end,
+		notify = function(player: Player, state: any, message: string)
+			notify(player, state, message)
+		end,
+	})
+	if not livingOk then
+		warn("[server] Living World build failed; the mine keeps running: " .. tostring(livingErr))
+	end
+
 	-- Start in mid-morning, then run a seven-minute server-wide day/night cycle. The
-	-- headless inspector calls Boot.build_world too, so only live servers start the loop.
+	-- headless inspector calls Boot.build_world too, so only a running game starts the
+	-- loop. IsRunning is true in Studio Play and on a live server, false in edit mode.
 	DayNight.apply(0.18)
-	if game.JobId ~= "" then
+	if RunService:IsRunning() then
 		DayNight.start(420, 0.18)
 	end
 	Lighting.EnvironmentDiffuseScale = 0.42
@@ -2207,6 +2331,7 @@ local function setup_player(player: Player)
 	power.Parent = stats
 
 	publish(player, state)
+	LivingWorld.bind(player, state)
 	announce(player, state, "Mine a glowing vein to find your first gem")
 
 	local function apply_character(character: Model)
@@ -2260,6 +2385,21 @@ local function autosave()
 		save_state(player, state)
 	end
 	task.delay(SAVE_INTERVAL, autosave)
+end
+
+-- Resonance is a live rhythm, not a permanent buff. Clear the replicated chain when the
+-- 1.6-second window lapses so an idle player does not keep a stale meter on screen.
+local function watch_chains()
+	while true do
+		task.wait(0.5)
+		local now = os.clock()
+		for player, state in pairs(states) do
+			if state.mineChain > 0 and now - state.lastStrikeAt > Mining.chainWindow then
+				state.mineChain = 0
+				player:SetAttribute("MineChain", 0)
+			end
+		end
+	end
 end
 
 -- A player who slips off the ruins or clips out of the cavern is returned to that
@@ -2364,6 +2504,7 @@ Players.PlayerRemoving:Connect(function(player)
 	loading[player] = nil
 	swingTracks[player] = nil
 	utilityLast[player] = nil
+	LivingWorld.unbind(player)
 	local state = states[player]
 	if state then
 		save_state(player, state)
@@ -2371,25 +2512,23 @@ Players.PlayerRemoving:Connect(function(player)
 	end
 end)
 
--- A Luau Execution task has no live job. Skipping BindToClose there keeps the headless
--- boot report about the world, not a callback that only applies to a real server.
-if game.JobId ~= "" then
+-- A headless Luau Execution task is not a running game. IsRunning keeps BindToClose
+-- and every recurring loop available in Studio Play and on a live server, while leaving
+-- an edit-mode/headless world build free of scheduled work.
+if RunService:IsRunning() then
 	game:BindToClose(function()
 		for player, state in pairs(states) do
 			save_state(player, state)
 		end
 		task.wait(1)
 	end)
+	task.delay(SAVE_INTERVAL, autosave)
+	task.spawn(watch_falls)
+	task.spawn(watch_heat)
+	task.spawn(watch_chains)
+	VehicleBay.start()
+	Wildlife.start()
 end
-
--- A headless Luau task has no live job and must not leave a scheduled save loop behind.
-	if game.JobId ~= "" then
-		task.delay(SAVE_INTERVAL, autosave)
-		task.spawn(watch_falls)
-		task.spawn(watch_heat)
-		VehicleBay.start()
-		Wildlife.start()
-	end
 print("[server] Hidden Gems ready: three territories, nine-biome frontier, Cinder Descent, cards, tools, five vehicles, wildlife, twelve original gems")
 
 return {}

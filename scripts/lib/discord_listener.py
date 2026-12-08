@@ -236,10 +236,12 @@ def serve(
                     if response is not None:
                         author_id = str((message.get("author") or {}).get("id") or "")
                         now = time.monotonic()
+                        last = last_answer.get(author_id)
                         cooling = (
                             cooldown > 0
                             and author_id
-                            and now - last_answer.get(author_id, 0.0) < cooldown
+                            and last is not None
+                            and now - last < cooldown
                         )
                         if not cooling:
                             client.send_text(channel, response)

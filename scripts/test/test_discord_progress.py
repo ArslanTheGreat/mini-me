@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -433,17 +434,21 @@ class ListenerTests(unittest.TestCase):
         self.bot.add("!progress", message_id=2)
         self.bot.add("!nature", message_id=3)
 
-        result = discord_listener.serve(
-            self.bot,
-            channel_ids=["chan"],
-            once=True,
-            state_path=self.state,
-            feed_path=self.feed,
-            cooldown=60,
-            db_path=self.db,
-            md_path=self.md,
-            log=lambda _line: None,
-        )
+        # A fresh CI container can have a monotonic clock below the cooldown. The first
+        # answer must not be suppressed by the implicit zero default; this fake clock makes
+        # the regression deterministic instead of depending on host uptime.
+        with mock.patch.object(discord_listener.time, "monotonic", return_value=1.0):
+            result = discord_listener.serve(
+                self.bot,
+                channel_ids=["chan"],
+                once=True,
+                state_path=self.state,
+                feed_path=self.feed,
+                cooldown=60,
+                db_path=self.db,
+                md_path=self.md,
+                log=lambda _line: None,
+            )
 
         self.assertEqual(result["commands"], 1)
         self.assertEqual(len(self.bot.sent), 1)

@@ -1,0 +1,402 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "id": "research-bonding-2018",
+      "kind": "research",
+      "title": "Shared experiences and player choice build companion attachment",
+      "summary": "Project Horseshoe's companion report separates high-bonding techniques (shared adversity, vulnerability, player-directed relationship choices, resource investment) from low-bonding ones (repetitive dialogue, superficial writing, undermining the player). This supports a bond that records time spent mining together and lets the player choose a favourite, while avoiding generic repeated lines.",
+      "source": "https://www.projecthorseshoe.com/reports/featured/ph18r5.htm",
+      "tags": [
+        "companions",
+        "bond",
+        "narrative",
+        "retention"
+      ],
+      "confidence": 0.82,
+      "status": "active",
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 1
+    },
+    {
+      "id": "research-acm-gacha",
+      "kind": "research",
+      "title": "Character growth and narrative congruence matter more than the pull",
+      "summary": "A 2026 ACM study of gacha games finds that character bio and narrative involvement can conflict with gameplay choice, and that designers bridge the gap through story-gated character information and growth systems. For Hidden Gems, the safer translation is a relationship album with authored ranks, not another random pull.",
+      "source": "https://dl.acm.org/doi/full/10.1145/3831332",
+      "tags": [
+        "collection",
+        "character",
+        "retention",
+        "ethics"
+      ],
+      "confidence": 0.72,
+      "status": "active",
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 1
+    },
+    {
+      "id": "research-acm-attachment",
+      "kind": "research",
+      "title": "Players form seven distinct kinds of attachment to game characters",
+      "summary": "The 2019 CHI PLAY study identifies attachment forms ranging from gameplay competency and role-model admiration to concern for a character's wellbeing. A Muse should therefore express competence, taste and a point of view, not only a decorative portrait.",
+      "source": "https://dl.acm.org/doi/10.1145/3311350.3347169",
+      "tags": [
+        "character",
+        "bond",
+        "design"
+      ],
+      "confidence": 0.74,
+      "status": "active",
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 1
+    },
+    {
+      "id": "research-animal-crossing",
+      "kind": "research",
+      "title": "NPC relationships support retention but are not the only driver",
+      "summary": "A 2021 study of Animal Crossing: New Horizons found villagers play an important retention role, while frequent content updates and new items also matter. This argues for a Muse layer that is visible and recurring, but not the sole content treadmill.",
+      "source": "https://dl.acm.org/doi/fullHtml/10.1145/3450337.3483483",
+      "tags": [
+        "retention",
+        "npc",
+        "content"
+      ],
+      "confidence": 0.7,
+      "status": "active",
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 1
+    },
+    {
+      "id": "research-gdc-companions",
+      "kind": "research",
+      "title": "Companions need participation, reflection and their own point of view",
+      "summary": "The GDC 2025 companion design talk defines a companion as an NPC that follows the player, participates in gameplay and reflects on events. The practical check is that the companion changes the moment-to-moment scene and has something specific to say, not that it has a larger stat block.",
+      "source": "https://media.gdcvault.com/gdc2025/Slides/Moberly%26Dollarhyde_Lis%26Kate_DesigningRelationshipsHow.pdf",
+      "tags": [
+        "companions",
+        "design",
+        "narrative"
+      ],
+      "confidence": 0.82,
+      "status": "active",
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 1
+    },
+    {
+      "id": "research-collection-meta",
+      "kind": "research",
+      "title": "Collections add long-term goals and completion motivation",
+      "summary": "GameRefinery's collection-system analysis describes collections as a meta-game layer that adds long-term goals, differentiation and a completion motive. The caution is to keep the collection legible and not turn it into a second job.",
+      "source": "https://www.gamerefinery.com/attracting-and-retaining-players-with-collection-systems",
+      "tags": [
+        "collection",
+        "retention",
+        "meta"
+      ],
+      "confidence": 0.78,
+      "status": "active",
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 1
+    },
+    {
+      "id": "research-roblox-onboarding",
+      "kind": "research",
+      "title": "Roblox onboarding needs short, mid and long-term goals",
+      "summary": "Roblox's onboarding guidance says players should leave with visible goals and moments of joy, spanning short, mid and long-term horizons. Muse rank 1 at three vein breaks is the short goal; a full album is the long one.",
+      "source": "https://create.roblox.com/docs/production/game-design/onboarding",
+      "tags": [
+        "roblox",
+        "onboarding",
+        "goals"
+      ],
+      "confidence": 0.85,
+      "status": "active",
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 1
+    },
+    {
+      "id": "research-roblox-retention",
+      "kind": "research",
+      "title": "Day 7 retention depends on a clear progression system",
+      "summary": "Roblox's retention documentation links D7 to progression: clear goals, content variety and balanced difficulty. The Muse album adds a non-random progression track that does not require new map geometry.",
+      "source": "https://create.roblox.com/docs/production/analytics/retention",
+      "tags": [
+        "roblox",
+        "retention",
+        "progression"
+      ],
+      "confidence": 0.85,
+      "status": "active",
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 1
+    },
+    {
+      "id": "research-roblox-ui",
+      "kind": "research",
+      "title": "Roblox UI should be designed mobile-first and clear of platform chrome",
+      "summary": "Roblox's design guidance notes that most users play on mobile, so inventory, HUD and modal patterns need to respect touch targets and the system topbar. The Muse gallery uses a scaled fixed canvas like the existing card modal and keeps the quick-select row on the HUD.",
+      "source": "https://create.roblox.com/docs/production/game-design/design-for-roblox",
+      "tags": [
+        "roblox",
+        "ui",
+        "mobile"
+      ],
+      "confidence": 0.8,
+      "status": "active",
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 1
+    },
+    {
+      "id": "research-sticker-psychology",
+      "kind": "research",
+      "title": "Sticker-album psychology maps to empty slots and completion UI",
+      "summary": "A 2025 design analysis of Roblox collection loops describes ownership, series completion, rare finds and visible empty slots as the core appeal. It recommends empty slots that 'speak to the player' and completion bars, which the Muse gallery implements with silhouettes and five-star tracks.",
+      "source": "https://note.com/newgame_inc/n/nb464f731ba60?hl=en",
+      "tags": [
+        "collection",
+        "psychology",
+        "ui"
+      ],
+      "confidence": 0.65,
+      "status": "active",
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 1
+    },
+    {
+      "id": "research-roblox-index-notes",
+      "kind": "research",
+      "title": "Visible indexes and silhouettes create a collection chase",
+      "summary": "A maintained Roblox design reference recommends making the index visible from minute one, using greyed silhouettes and completion rewards, while warning that grind should be capped. The gallery shows locked silhouettes and a 12-Muse completion count, with a finite 30-break ceiling per Muse.",
+      "source": "https://github.com/brockmartin/roblox-game-skill/blob/main/references/game-design-roblox.md",
+      "tags": [
+        "roblox",
+        "collection",
+        "ui",
+        "retention"
+      ],
+      "confidence": 0.68,
+      "status": "active",
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 1
+    },
+    {
+      "id": "research-pet-system",
+      "kind": "research",
+      "title": "A follower is a server-owned inventory plus a presentation layer",
+      "summary": "The MIT-licensed Tristan886/Pet-System separates inventory persistence, equip/unequip mutations and a client-visible tail formation. The useful pattern for Hidden Gems is server-owned selection and cosmetic follow presentation, not client-trusted ownership.",
+      "source": "https://github.com/Tristan886/Pet-System",
+      "tags": [
+        "github",
+        "companions",
+        "architecture",
+        "server"
+      ],
+      "confidence": 0.78,
+      "status": "active",
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 1
+    },
+    {
+      "id": "research-gachapet-follow",
+      "kind": "research",
+      "title": "Constraint-based pet follow is smooth but needs server authority",
+      "summary": "Sang-GameStudio's gachapet-roblox documents an egg-gacha inventory and a constraint-based follow system. It confirms that hover-follow presentation is a solved pattern; Hidden Gems instead uses a local anchored constellation so the cosmetic cannot alter movement physics or network ownership.",
+      "source": "https://github.com/Sang-GameStudio/gachapet-roblox",
+      "tags": [
+        "github",
+        "companions",
+        "follow",
+        "architecture"
+      ],
+      "confidence": 0.6,
+      "status": "active",
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 1
+    },
+    {
+      "id": "research-companion-systems",
+      "kind": "research",
+      "title": "Companion systems separate declared content, collection and rigs",
+      "summary": "pranav-bt/Systems describes a server-side companions package with declared content, per-pet hooks, collection/loadout and server-owned rigs, plus explicit merge and upgrade addons. This reinforces the decision to keep Muse identity/data in a pure module and presentation in the client.",
+      "source": "https://github.com/pranav-bt/Systems",
+      "tags": [
+        "github",
+        "companions",
+        "architecture",
+        "testing"
+      ],
+      "confidence": 0.65,
+      "status": "active",
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 1
+    },
+    {
+      "id": "research-kenney-ui",
+      "kind": "research",
+      "title": "Kenney UI Pack is CC0 and suitable for future interface art",
+      "summary": "Kenney's UI Pack provides 430 interface pieces under CC0. It is a good future source for framed panels and touch controls, but the current HUD is code-authored so the Muse slice can ship without an upload, an external texture dependency or a second visual language.",
+      "source": "https://kenney.nl/assets/ui-pack",
+      "tags": [
+        "assets",
+        "cc0",
+        "ui",
+        "licensing"
+      ],
+      "confidence": 0.85,
+      "status": "active",
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 1
+    },
+    {
+      "id": "research-quaternius-license",
+      "kind": "research",
+      "title": "Quaternius character packs need per-pack licence checks",
+      "summary": "Quaternius has CC0 character packs, but its current site also publishes newer QAL terms that forbid redistributing the assets themselves. Any future Muse mesh should be checked at the individual pack page, not adopted from a site-wide claim.",
+      "source": "https://quaternius.com/license.html",
+      "tags": [
+        "assets",
+        "licensing",
+        "characters"
+      ],
+      "confidence": 0.8,
+      "status": "active",
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 1
+    },
+    {
+      "id": "decision-muse-over-ritual",
+      "kind": "decision",
+      "title": "Ship Muse bonds instead of a daily login ritual",
+      "summary": "A daily ritual adds appointment pressure and punishes absence; a bond album rewards the play that already exists (breaking veins) and gives the player a favourite character to bring along. Choose the album for v56.",
+      "source": "",
+      "tags": [
+        "decision",
+        "retention",
+        "ethics",
+        "scope"
+      ],
+      "confidence": 0.84,
+      "status": "active",
+      "evidence": [
+        "research-bonding-2018",
+        "research-acm-gacha",
+        "research-roblox-retention"
+      ],
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 1
+    },
+    {
+      "id": "decision-cosmetic-only",
+      "kind": "decision",
+      "title": "Muse rank is cosmetic, not a hidden power multiplier",
+      "summary": "Bond ranks unlock lines, titles, companion details and portrait stars. They do not change mining power, drops or luck; the existing card/deck economy remains the only stat progression. This keeps affection from becoming a balance gate.",
+      "source": "",
+      "tags": [
+        "decision",
+        "balance",
+        "ethics",
+        "muses"
+      ],
+      "confidence": 0.9,
+      "status": "active",
+      "evidence": [
+        "research-collection-meta",
+        "research-acm-gacha"
+      ],
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 1
+    },
+    {
+      "id": "decision-reuse-portraits",
+      "kind": "decision",
+      "title": "Reuse the twelve vector portraits rather than adding a new face mesh",
+      "summary": "The cards and HUD already share an authored portrait grammar. Reusing it in the gallery and bond banner keeps the cast coherent and avoids a new upload, a new art style and an asset-license dependency. The companion is a gem constellation, not a second humanoid rig.",
+      "source": "",
+      "tags": [
+        "decision",
+        "assets",
+        "ui",
+        "scope"
+      ],
+      "confidence": 0.82,
+      "status": "active",
+      "evidence": [
+        "research-kenney-ui",
+        "research-quaternius-license"
+      ],
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 1
+    },
+    {
+      "id": "metric-v56-contract",
+      "kind": "metric",
+      "title": "v56 verification target",
+      "summary": "The v56 slice must keep 0 Selene errors, 0 parse errors, 0 strict shared/test errors, all Luau specs and the whole Python suite green, and rebuild a Rojo place containing the Muse module, gallery, companion and brain tool.",
+      "source": "",
+      "tags": [
+        "verification",
+        "v56",
+        "quality"
+      ],
+      "confidence": 0.95,
+      "status": "active",
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 1
+    },
+    {
+      "id": "metric-2026-12-08-verification-snapshot",
+      "kind": "metric",
+      "title": "Verification snapshot",
+      "summary": "tests=496; selene_errors=0; analyze_errors=0; build=projects/hidden-gems/build/Hidden Gems v56.rbxlx; recorded=2026-12-08",
+      "source": "",
+      "tags": [
+        "verification",
+        "gate"
+      ],
+      "confidence": 1.0,
+      "status": "active",
+      "evidence": [],
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "revision": 4,
+      "history": [
+        {
+          "date": "2026-12-08",
+          "summary": "tests=494; selene_errors=0; analyze_errors=0; build=build/Hidden Gems v56.rbxlx; recorded=2026-12-08",
+          "confidence": 1.0
+        },
+        {
+          "date": "2026-12-08",
+          "summary": "tests=496; selene_errors=0; analyze_errors=0; build=build/Hidden Gems v56.rbxlx; recorded=2026-12-08",
+          "confidence": 1.0
+        },
+        {
+          "date": "2026-12-08",
+          "summary": "tests=496; selene_errors=0; analyze_errors=0; build=build/Hidden Gems v56.rbxlx; recorded=2026-12-08",
+          "confidence": 1.0
+        }
+      ]
+    }
+  ]
+}

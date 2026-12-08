@@ -144,6 +144,64 @@ local old_save = Persistence.load("player_9", {
 }, nil)
 check("a pre-deck save gets the starter party", #old_save.deck == 1 and old_save.deck[1] == "mica")
 
+-- v55: the guide is validated against authored ids, and a quest progress number cannot
+-- be smuggled in through the save. Progress is always derived from the codex.
+local guide = Persistence.load("player_10", {
+	get = function(_key: string): any
+		return {
+			codex = { wayfarers_gate = true, myth_aurora = true, not_a_note = true },
+			quests = { orin = "active", nia = "done", vael = "cheated", bogus = "done" },
+			echoes = 6.9,
+		}
+	end,
+	set = function(_key: string, _value: any) end,
+}, nil)
+check("known field notes load", guide.codex.wayfarers_gate and guide.codex.myth_aurora)
+check("unknown field notes are dropped", not guide.codex.not_a_note)
+check("known quest states load", guide.quests.orin == "active" and guide.quests.nia == "done")
+check("unknown quest states are dropped", guide.quests.vael == nil and guide.quests.bogus == nil)
+check("echo count is floored", guide.echoes == 6, tostring(guide.echoes))
+local guideSnapshot = Persistence.snapshot(guide)
+check("snapshot carries field notes", guideSnapshot.codex.wayfarers_gate == true)
+check("snapshot carries quests", guideSnapshot.quests.orin == "active")
+check("snapshot carries echoes", guideSnapshot.echoes == 6)
+
+-- v56: the Muse is a relationship choice, not a loadout. It must be a real discovery,
+-- and bond points are filtered against the same discovery map and the authored ceiling.
+local museSave = Persistence.load("player_11", {
+	get = function(_key: string): any
+		return {
+			schemaVersion = 4,
+			discovered = { mica = true, sable = true },
+			muse = "sable",
+			museBond = { mica = 5.9, sable = 999, cinder = 8, bogus = 4, lumen = -3 },
+		}
+	end,
+	set = function(_key: string, _value: any) end,
+}, nil)
+check("schema four loads", museSave.schemaVersion == 4, tostring(museSave.schemaVersion))
+check("the chosen Muse loads", museSave.muse == "sable", tostring(museSave.muse))
+check("bond points are floored", museSave.museBond.mica == 5, tostring(museSave.museBond.mica))
+check("bond points are capped", museSave.museBond.sable == 30, tostring(museSave.museBond.sable))
+check("undiscovered bonds are dropped", museSave.museBond.cinder == nil)
+check("unknown bonds are dropped", museSave.museBond.bogus == nil)
+check("negative bonds are dropped", museSave.museBond.lumen == nil)
+local museSnapshot = Persistence.snapshot(museSave)
+check("snapshot carries the Muse", museSnapshot.muse == "sable")
+check("snapshot carries the bond album", museSnapshot.museBond.mica == 5)
+
+local fallbackMuse = Persistence.load("player_12", {
+	get = function(_key: string): any
+		return { discovered = { mica = true, sable = true }, muse = "cinder" }
+	end,
+	set = function(_key: string, _value: any) end,
+}, nil)
+check("an unowned Muse falls back to the equipped gem", fallbackMuse.muse == "sable", tostring(fallbackMuse.muse))
+check("choosing an owned Muse marks dirty", Persistence.set_muse(fallbackMuse, "mica") and fallbackMuse.dirty)
+check("choosing the same Muse is not a change", not Persistence.set_muse(fallbackMuse, "mica"))
+check("choosing an unowned Muse is refused", not Persistence.set_muse(fallbackMuse, "cinder"))
+check("choosing an unknown Muse is refused", not Persistence.set_muse(fallbackMuse, "bogus"))
+
 print(string.format("%d checks failed", failures))
 if failures > 0 then
 	error(string.format("persistence spec: %d failed", failures))
