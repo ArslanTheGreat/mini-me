@@ -117,8 +117,9 @@ At the same time, ffmpeg's `gdigrab` records the desktop for up to five minutes 
 wide. When ffmpeg is on `PATH`, the artifact `roblox-tour-<run-id>` contains `tour.mp4`, the
 six PNGs, `tour-report.json` and the ffmpeg log; without it you still get the six PNGs. Keep
 Studio maximized on the primary monitor and the desktop unlocked: a locked or disconnected
-session records black. The recording is silent and desktop-only; the compact phone layout and
-a guaranteed dusk/night frame are follow-ups, not claims of this pass.
+session records black. The workflow activates the Studio window before the tour, so minimize
+the runner console as well. The recording is silent and desktop-only; the compact phone layout
+and a guaranteed dusk/night frame are follow-ups, not claims of this pass.
 
 Run it from **Actions → roblox-tour → Run workflow**, or let the agent dispatch it once the
 runner is online. The manual command is:

@@ -36,7 +36,7 @@ $principal = New-Object Security.Principal.WindowsPrincipal(
     [Security.Principal.WindowsIdentity]::GetCurrent()
 )
 if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-    Write-Warning "This shell is elevated. Configure the runner as the same non-elevated user who is signed in to Studio, or the runner will use the wrong profile."
+    throw "Run this from a non-elevated PowerShell as the same user who is signed in to Studio. An elevated shell configures the runner under the wrong profile."
 }
 if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) {
     Write-Warning "The runner needs .NET 6+. If config.cmd fails, install the .NET Desktop Runtime and rerun."
@@ -73,6 +73,15 @@ try {
     $zip = Join-Path $env:TEMP $asset.name
     Write-Host "Downloading $($asset.name)..."
     Invoke-WebRequest $asset.browser_download_url -OutFile $zip
+
+    $expected = "$($asset.digest)"
+    if ($expected.StartsWith("sha256:")) {
+        $actual = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+        if ($actual -ne $expected.Substring(7).ToLower()) {
+            throw "Download checksum mismatch. Delete $zip and rerun; nothing was configured."
+        }
+    }
+
     Expand-Archive $zip -DestinationPath $InstallDir -Force
     Remove-Item $zip -Force -ErrorAction SilentlyContinue
 

@@ -97,6 +97,19 @@ jobs:
             Write-Warning "ffmpeg was not found; the artifact will contain stills only. Install it with: winget install Gyan.FFmpeg"
           }
 
+          # gdigrab records whatever is in front. Bring Studio forward before the tour so the
+          # video shows the game, not this runner console; the operator should leave it minimized.
+          try {
+            $studio = Get-Process RobloxStudioBeta -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($studio) {
+              $shell = New-Object -ComObject WScript.Shell
+              $shell.AppActivate($studio.Id) | Out-Null
+              Start-Sleep -Milliseconds 600
+            }
+          } catch {
+            Write-Warning "Could not bring Studio to the foreground: $_"
+          }
+
           $tourArgs = @(
             "scripts/playtest/tour_capture.py",
             "--place", "${{ inputs.place }}",

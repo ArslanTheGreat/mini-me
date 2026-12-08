@@ -213,6 +213,7 @@ class TourCaptureTests(unittest.TestCase):
         self.assertIn("Read-Host", script)
         self.assertIn("non-elevated", script)
         self.assertIn("dotnet", script)
+        self.assertIn("Get-FileHash", script)
         self.assertNotIn("--runasservice", script)
 
     def test_tour_workflow_is_wired_to_the_interactive_runner(self) -> None:
@@ -222,6 +223,7 @@ class TourCaptureTests(unittest.TestCase):
         self.assertIn("workflow_dispatch", workflow)
         self.assertIn("actions/upload-artifact@v4", workflow)
         self.assertIn("gdigrab", workflow)
+        self.assertIn("AppActivate", workflow)
         self.assertIn("roblox-tour-${{ github.run_id }}", workflow)
         manifest = json.loads((ROOT / "scripts/playtest/tours/hidden-gems.json").read_text(encoding="utf-8"))
         self.assertEqual(len(manifest["shots"]), 6)

@@ -18,8 +18,8 @@
       "id": "03-vein",
       "label": "Nearest active vein",
       "navigate": "nearest_vein",
-      "stand_offset": [0, 0, 6],
-      "camera": { "kind": "target", "offset": [0, 5, 11], "target_offset": [0, 2, 0] },
+      "stand_offset": [7, 0, 2],
+      "camera": { "kind": "target", "offset": [-2, 6, 10], "target_offset": [0, 2, 0] },
       "wait": 0.8
     },
     {
