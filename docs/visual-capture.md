@@ -85,8 +85,12 @@ unauthenticated port; Studio MCP can edit and save the open place.
 The checked-in [roblox-capture workflow](../.github/workflows/roblox-capture.yml) now runs the
 same MCP client instead of the old edit-only screen recorder.
 
-1. Install a GitHub Actions **self-hosted runner** for `ArslanTheGreat/mini-me` as the Windows
-   user who is signed in to Studio.
+1. On the Windows PC, run
+   [`scripts/playtest/setup_windows_runner.ps1`](../scripts/playtest/setup_windows_runner.ps1)
+   from PowerShell. It downloads GitHub's official runner, asks for the one-time token from
+   **Settings → Actions → Runners → New self-hosted runner** (Windows x64), and configures the
+   `roblox-studio` label. Or install a GitHub Actions **self-hosted runner** for
+   `ArslanTheGreat/mini-me` manually as the Windows user who is signed in to Studio.
 2. Give it the custom label `roblox-studio`.
 3. Start it with `run.cmd` from the signed-in desktop session, **not** as a Windows service
    (a service runs in Session 0 and cannot open an interactive Studio window).

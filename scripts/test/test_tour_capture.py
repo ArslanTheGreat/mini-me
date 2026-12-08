@@ -182,6 +182,16 @@ class TourCaptureTests(unittest.TestCase):
         self.assertIn("gallery button", gallery["error"])
         self.assertEqual(len(report["captures"]), 5)
 
+    def test_runner_bootstrap_configures_the_studio_label(self) -> None:
+        script = (ROOT / "scripts/playtest/setup_windows_runner.ps1").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("--labels roblox-studio", script)
+        self.assertIn("config.cmd", script)
+        self.assertIn("run.cmd", script)
+        self.assertIn("Read-Host", script)
+        self.assertNotIn("--runasservice", script)
+
     def test_tour_workflow_is_wired_to_the_interactive_runner(self) -> None:
         workflow = (ROOT / ".github/workflows/roblox-tour.yml").read_text(encoding="utf-8")
         self.assertIn("tour_capture.py", workflow)

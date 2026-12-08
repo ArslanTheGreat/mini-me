@@ -271,7 +271,6 @@ def click_rect(
     actions = [
         {"action": "move", "x": center_x, "y": center_y},
         {"action": "click", "button": "Left"},
-        {"action": "wait", "wait_time": 900},
     ]
     result = client.call_tool(
         "user_mouse_input",
