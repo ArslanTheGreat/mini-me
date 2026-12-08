@@ -3,7 +3,7 @@
   "tagline": "An original mining-and-collection adventure across a 960 x 720 frontier, a three-tier descent, water and sky routes.",
   "build_version": 56,
   "place_version": 64,
-  "updated": "2026-12-08T14:40:00Z",
+  "updated": "2026-12-08T14:45:00Z",
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
@@ -148,7 +148,7 @@
     "The v56 static contract test covers 12 authored Muses, schema 4, SetMuse, the global album, the compact gallery, the companion and the checked-in Build Brain.",
     "The Build Brain passed check and brief: 21 evidence rows, 12 candidates, two verification metric rows, a real verification metric, and a no-match guard that refuses unrelated one-line ideas.",
     "The source/content digest gate and local docs/link gate pass through maintain.py with 496 Python tests mirrored.",
-    "The live v56 place (version 64) booted ok=true with BuildVersion 56: 50 veins, 50/50 readable HP bars, 9 biomes/14 wild veins, 181/181 loaded positional sounds and Mica walking."
+    "The live v56 place (version 64) booted ok=true with BuildVersion 56: 50 veins, 50/50 readable HP bars, 9 biomes/14 wild veins, 181/181 loaded positional sounds and Mica walking; the execution task explicitly skipped the live day/night loop."
   ],
   "not_proven": [
     "No Roblox Studio viewport, mobile device or live multiplayer session is available here: Muse portrait layout, 940x590 gallery scaling, touch targets, companion motion, banner overlap and bond readability are checked from authored measurements and source only.",

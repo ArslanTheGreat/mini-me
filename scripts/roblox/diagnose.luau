@@ -9,6 +9,7 @@
 
 local report = {}
 local failures: { string } = {}
+local skipped: { string } = {}
 
 local function add(key: string, value: any)
 	table.insert(report, string.format("%s=%s", key, tostring(value)))
@@ -34,6 +35,11 @@ local function attempt(label: string, fn: () -> any, fatal: boolean?)
 		end
 	end
 	return ok
+end
+
+local function skip(label: string, reason: string)
+	add("check", label .. "=SKIPPED (" .. reason .. ")")
+	table.insert(skipped, label)
 end
 
 local function count(instance: Instance): number
@@ -937,7 +943,11 @@ if bootOk and boot then
 	check("Verdant Wilds has nine biomes and fourteen veins", wilds ~= nil and world:GetAttribute("WildsBiomes") == 9 and world:GetAttribute("WildsVeinCount") == 14 and wildsVeins == 14 and wildsVeinBars == 14)
 	check("wilds has nine named biome signs, an arch and a cairn", wildsBiomeSigns == 9 and wildsGate ~= nil and wildsCairn ~= nil)
 	check("wilds has a visible mountain rim and a built trail network", edgeCliffParts >= 20 and trailParts >= 30)
-	check("live day/night loop advances the clock", not serverRunning or cycleAdvance > 0.001)
+	if serverRunning then
+		check("live day/night loop advances the clock", cycleAdvance > 0.001)
+	else
+		skip("live day/night loop advances the clock", "execution task does not run the server loop")
+	end
 	check("fresh server starts in daylight", bootClock >= 6 and bootClock <= 17 and bootBrightness >= 2)
 	check("day/night phase and open atmosphere are live", dayPhase ~= nil and atmosphere ~= nil and lighting.FogEnd >= 500)
 	check("physical gate opening matches the arch", gateOpening >= 6.4 and gateOpening <= 7.0)
@@ -1006,6 +1016,10 @@ else
 end
 
 local ok = #failures == 0
+add("skipped_count", #skipped)
+if #skipped > 0 then
+	add("skipped", table.concat(skipped, " | "))
+end
 add("ok", ok)
 if not ok then
 	add("failures", table.concat(failures, " | "))

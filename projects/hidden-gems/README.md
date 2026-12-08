@@ -105,7 +105,7 @@ arch and **Wayfarer's Cairn**; **51 built trail segments** and **49 solid edge-c
 back the route. The quarry still has **199** textured anchored meshes across **all 20 map
 IDs**, **25/25 forest clones**, **64 wall colliders**, three crew, nine cave props and all
 five gates. All **181 positional sounds** loaded at exact **57/61/51/3**, and Mica walked
-**9.70 studs**. The Luau Execution task is not a running server (`RunService:IsRunning=false`),
+**9.66 studs**. The Luau Execution task is not a running server (`RunService:IsRunning=false`),
 so the live clock-advance check was skipped; the static day/night phase, atmosphere and
 **FogEnd 590.4** passed. This is server inspection and numeric checks, not a visual playtest:
 no viewport has yet seen the wilds, the day/night transition, the Muse gallery or the pickaxe
