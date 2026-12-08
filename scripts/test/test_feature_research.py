@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -14,6 +15,19 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from lib import feature_research, research  # noqa: E402
 
+
+GITHUB_TRENDING_PREFIX = "https://raw.githubusercontent.com/sheb1lmsp/youtube-trending-analytics/"
+GITHUB_TRENDING_CSV = (
+    "video_id,country,fetched_at,published_at,title,localized_title,channel_title,"
+    "channel_id,category_id,category_name,tags,tag_count,thumbnail,default_language,"
+    "audio_language,is_live,duration,duration_raw,definition,caption_available,"
+    "licensed_content,embeddable,made_for_kids,views,likes,comments\n"
+    "roblox00001,US,2026-12-07T08:00:00Z,2026-12-06T12:00:00Z,"
+    "Roblox mining map design secrets,Roblox mining map design secrets,BlockWorks,"
+    "UCblockworks,20,Gaming,\"roblox, mining, map design, tutorial\",4,"
+    "https://i.ytimg.com/vi/roblox00001/hqdefault.jpg,en,en,False,58,PT58S,hd,"
+    "False,True,False,False,900000,50000,700\n"
+)
 
 GITHUB_PAYLOAD = {
     "items": [
@@ -81,6 +95,10 @@ def config(path: Path, *, youtube: bool = True) -> Path:
 
 class FeatureResearchTests(unittest.TestCase):
     def setUp(self) -> None:
+        # Unit tests must not call a yt-dlp that happens to be installed on the host.
+        self.ytdlp = mock.patch.object(feature_research.research, "ytdlp_command", return_value=None)
+        self.ytdlp.start()
+        self.addCleanup(self.ytdlp.stop)
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.dir = Path(self.tmp.name)
@@ -100,6 +118,8 @@ class FeatureResearchTests(unittest.TestCase):
                 return 200, json.dumps(YOUTUBE_SEARCH).encode()
             if "googleapis.com/youtube/v3/videos" in url:
                 return 200, json.dumps(YOUTUBE_STATS).encode()
+            if url.startswith(GITHUB_TRENDING_PREFIX):
+                return 200, GITHUB_TRENDING_CSV.encode()
             return 404, b"unexpected"
 
         client = research.Client(fetch=fetch, use_cache=False)
@@ -125,15 +145,15 @@ class FeatureResearchTests(unittest.TestCase):
         # The second feature has no YouTube query, and that gap is stated.
         self.assertIn("YouTube: no query configured", markdown)
 
-    def test_a_missing_youtube_key_is_a_skip_not_a_failure(self) -> None:
+    def test_a_missing_youtube_key_uses_the_github_dataset(self) -> None:
         path = config(self.dir / "features.json")
         markdown, stats = feature_research.build_report(
             path, client=self.client(), limit=2, youtube_key=None
         )
-        self.assertEqual(stats["videos"], 0)
-        self.assertIn("YOUTUBE_API_KEY is not set", markdown)
+        self.assertEqual(stats["videos"], 1)
+        self.assertIn("https://www.youtube.com/watch?v=roblox00001", markdown)
         self.assertIn("YouTube videos to inspect", markdown)
-        self.assertIn("YouTube: YOUTUBE_API_KEY is not set", markdown)
+        self.assertNotIn("YOUTUBE_API_KEY is not set", markdown)
 
     def test_one_failed_source_does_not_hide_the_others(self) -> None:
         path = config(self.dir / "features.json")

@@ -16,14 +16,30 @@ local function check(name: string, condition: boolean, detail: string?)
 end
 
 local expected = {
+	"CanyonWind",
+	"CinderBreath",
+	"CreatureChirp",
+	"CreatureLow",
 	"Discovery",
+	"EngineBuggy",
+	"EngineRig",
+	"EngineSkiff",
+	"EngineSky",
+	"EngineSub",
+	"ForestBirds",
+	"FrostWind",
 	"PadPurchase",
 	"PickaxeImpact",
 	"PickaxeSwing",
+	"ReefPulse",
+	"SkyLift",
+	"SkyWind",
 	"VeinBreak",
+	"WaterLap",
+	"Wingbeat",
 }
 local names = SoundAssets.names()
-check("five cues are registered", #names == 5, tostring(#names))
+check("twenty-one cues are registered", #names == 21, tostring(#names))
 check("cue names are sorted", table.concat(names, ",") == table.concat(expected, ","), table.concat(names, ","))
 
 for _, name in names do
@@ -32,6 +48,13 @@ for _, name in names do
 	check(name .. " has positive volume", cue.volume > 0, tostring(cue.volume))
 	check(name .. " has positive speed", cue.speed > 0, tostring(cue.speed))
 	check(name .. " has a valid rolloff distance", cue.maxDistance == nil or cue.maxDistance > 0, tostring(cue.maxDistance))
+end
+
+for _, name in { "EngineBuggy", "EngineSkiff", "EngineRig", "EngineSub", "EngineSky", "WaterLap", "SkyWind", "CinderBreath", "ForestBirds", "CanyonWind", "FrostWind" } do
+	check(name .. " is a sustained bed", SoundAssets.cue(name).loop == true, tostring(SoundAssets.cue(name).loop))
+end
+for _, name in { "CreatureChirp", "CreatureLow", "Wingbeat", "ReefPulse", "SkyLift" } do
+	check(name .. " is one-shot", SoundAssets.cue(name).loop ~= true, tostring(SoundAssets.cue(name).loop))
 end
 
 local rejected = false

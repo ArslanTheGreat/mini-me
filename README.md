@@ -11,6 +11,20 @@ This repository is the operating system that does it: the actual pipeline, not a
 build is deterministic, the spend cap is enforced in code rather than by prompt, and the
 operator panel runs on localhost.
 
+## Operating contract
+
+**Default to done.** You give the intent; the system owns routine upkeep. Tests, progress
+feed/report, docs and mirrored counts, local link checks and listener health are part of the
+change — not a separate chore you have to ask for. The system asks only for an irreversible
+action, a missing credential, or a real ambiguity.
+
+Check the current truth with `python3 scripts/maintain.py --check`; add `--listener` when the
+supervised Discord listener should be checked too. After the test count changes, run
+`python3 scripts/maintain.py --write`. After a game-source change, update the feed prose and run
+`--write --ack-source` so the source/content freshness gate is acknowledged. Durable rules live
+in [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md), and the evaluated GitHub tool shortlist
+is in [`docs/tooling.md`](docs/tooling.md).
+
 ```
 document ─► initiative ─► evidence brief ─► plan queue ─► build ─► verify ─► playtest
                                                               ▲                   │
@@ -69,9 +83,17 @@ Requires Python 3.10+ and nothing else for the core loop; the Roblox toolchain i
 cp .env.example .env          # fill in only what you have; everything is optional
 python3 scripts/lead.py init  # create the ledger
 python3 scripts/pipeline.py run initiatives/hidden-gems.md --dry-run
-python3 -m unittest discover -s scripts/test     # 363 tests, stdlib only
-bash scripts/setup_tools.sh   # rojo, luau and selene into .tools/ (gitignored)
+# 467 tests, stdlib only; this gate also runs the suite
+python3 scripts/maintain.py --check
+python3 scripts/discord.py progress --post       # build/nature report into #roblox
+python3 scripts/discord.py listen --post-changes # answer !progress and announce changes
+bash scripts/setup_tools.sh   # rojo, luau, selene and yt-dlp into .tools/ (gitignored)
 ```
+
+Keyless YouTube research needs the optional yt-dlp tool: `bash scripts/setup_tools.sh yt-dlp`.
+Without it, only the GitHub daily trending snapshot is available, and that is a trending table,
+not a query index, so arbitrary searches fail instead of inventing rows. No YouTube API key is
+required. The setup script verifies yt-dlp against a pinned SHA-256 before running it.
 
 A live run needs one model-client command template per tier (`LEAD_ORCHESTRATOR_CMD`,
 `LEAD_TIER1_CMD`, `LEAD_TIER2_CMD`). Without them the pipeline still builds, verifies and
@@ -124,7 +146,7 @@ receives or swings the Tool, that the HUD paints on a client, or how the new pro
 in a real viewport.
 
 Not yet exercised: the real Windows Studio MCP run (the client is unit-tested against a fake
-stdio server), the vision review, YouTube sources (needs `YOUTUBE_API_KEY`), and any live model
+stdio server), the vision review, and any live model
 run. Hidden Gems is compiled, not visually played: no Studio, capture or visual verdict is
 possible on this Linux host. The new direct client and exact PC command are in
 [`docs/visual-capture.md`](docs/visual-capture.md).
@@ -139,5 +161,6 @@ possible on this Linux host. The new direct client and exact PC command are in
 - [`docs/notes.md`](docs/notes.md) — operator notes: decisions, gotchas, first-night checklist.
 - [`docs/roblox-setup.md`](docs/roblox-setup.md) — publishing credentials, Studio MCP playtests, toolchain.
 - [`docs/free-assets.md`](docs/free-assets.md) — free-asset research, the integrated CC0 KayKit props, and the Roblox-provided sounds wired into the mining loop.
+- [`docs/tooling.md`](docs/tooling.md) — evaluated GitHub tools, what is built in, and what is deliberately not adopted.
 
 No credentials are in this repository.

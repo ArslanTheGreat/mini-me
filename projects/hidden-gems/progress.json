@@ -1,0 +1,135 @@
+{
+  "project": "Hidden Gems",
+  "tagline": "An original mining-and-collection adventure across a 960 x 720 frontier, a three-tier descent, water and sky routes.",
+  "build_version": 54,
+  "place_version": 62,
+  "updated": "2026-12-08T08:30:00Z",
+  "experience_url": "https://www.roblox.com/games/10782124458",
+  "features": [
+    {
+      "title": "Cinder Descent",
+      "detail": "A fourth landmark expedition with Ember Shelf, Glasswater Grotto and Molten Abyssal Core at Y -40, -300 and -800, connected by server-owned lifts rather than one unbroken fall."
+    },
+    {
+      "title": "Three tiers, six seams each",
+      "detail": "Each tier has six mining spots, two grapple anchors and its own shell, landmark and heat or light mood. Deep veins roll tier-specific rarity tables, with Core carrying no Commons and a 32% Legendary weight, while the 12-gem Atlas collection stays unchanged."
+    },
+    {
+      "title": "Card deck",
+      "detail": "The 12 living gems are inspectable 3D cards with levels 1-100, five fusion ranks, a rank-5 Transcendent display, real passive stat modifiers and leader actives, and a validated three-card party whose supports contribute 50% of stats and passives."
+    },
+    {
+      "title": "Tool ladder",
+      "detail": "Five pickaxe tiers and six utility tools: drill, scanner, blasting charge, grapple, lantern and flare, each gated by pickaxe level and built server-side."
+    },
+    {
+      "title": "Wilds Garage",
+      "detail": "Five server-spawned machines: the wheeled Dune Buggy, hover Glass Skiff, heavy Core Rig, Glasswing Sub and Sky Manta, with hinge suspension, non-colliding wheels, server-pinned chassis ownership, remote reef/sky outposts, a one-live-vehicle/3s spawn gate and server-read seat input."
+    },
+    {
+      "title": "Hit feel and IK",
+      "detail": "18-34 ms local hit-stop camera hold, material-coloured camera punch, deterministic pitch, R15 foot planting and a 25-stud, 75-degree look-at cone."
+    },
+    {
+      "title": "Cinematic camera",
+      "detail": "Skippable server-signalled shots for the first descent, the Warden and the first Legendary find, with letterbox, FOV and camera restoration."
+    },
+    {
+      "title": "Verdant Wilds",
+      "detail": "A 960 x 720-stud roamable frontier beyond the quarry's south arch, with 51 trail segments, 14 mesas, a 166 x 136-stud reef basin and a Y 80 sky layer."
+    },
+    {
+      "title": "Walk the whole frontier",
+      "detail": "A single 51-segment trail leaves the quarry's south arch, crosses Ashen Reach and Mossback, and ends at the Glasswater dock at Z 620; the sky layer is the only route that needs a lift."
+    },
+    {
+      "title": "Nine biomes",
+      "detail": "Gateway Meadow, Whispering Pines, Sunken Lake, Redstone Canyon, Frost Ridge, Ashen Reach, Mossback Highlands, Glasswater Deeps and Skyreach, each with its own colour, landmarks and travel route."
+    },
+    {
+      "title": "Day and night",
+      "detail": "A server-owned seven-minute cycle moves through dawn, noon, dusk, night and midnight instead of leaving the world dark."
+    },
+    {
+      "title": "Near-vertical pickaxe",
+      "detail": "The held pickaxe now sits 16.1 degrees from vertical, replacing the old horizontal 82-degree pose."
+    },
+    {
+      "title": "More to find",
+      "detail": "Fourteen surface veins, including two underwater and two sky seams on the island grass, plus eighteen deep seams extend the mining route while the 12-gem collection and every gate stays unchanged. The reef water now sits below the boardwalk instead of submerging it."
+    },
+    {
+      "title": "Wildlife and sound",
+      "detail": "Nineteen deterministic creatures across six species, five engine loops, creature calls, forest birds, canyon and frost wind, reef water, sky wind and Cinder breath, all built from Roblox primitives and client-shipped sounds."
+    },
+    {
+      "title": "Discord progress bot",
+      "detail": "Ask the bot for progress, new features or nature notes in #roblox; it also announces feed changes."
+    }
+  ],
+  "nature": [
+    {
+      "title": "Ember Shelf",
+      "detail": "Warm basalt, crystal bluffs and a low amber fog at the top of the Cinder Descent."
+    },
+    {
+      "title": "Glasswater Grotto",
+      "detail": "A teal bioluminescent cavern with squeeze corridors and still reflective water."
+    },
+    {
+      "title": "Molten Abyssal Core",
+      "detail": "Black basalt, magma crust, a monumental geode and the dormant Abyssal Warden."
+    },
+    {
+      "title": "Sunken Lake",
+      "detail": "A lakeside dock over the water, a pine-ringed shore and a quiet place to watch the cycle change."
+    },
+    {
+      "title": "Frost Ridge",
+      "detail": "A frozen pond, ice spires, a snow obelisk and frost pines on the northern edge of the Wilds."
+    },
+    {
+      "title": "Redstone Canyon",
+      "detail": "Layered red mesas, a canyon arch and one wild vein, with a trail that loops back toward the meadow."
+    },
+    {
+      "title": "Whispering Pines",
+      "detail": "A looping forest path, a stone shrine and the pines that give the north-west its hush."
+    },
+    {
+      "title": "Wayfarer's Cairn",
+      "detail": "A nine-biome lookout in the middle of the frontier. The cairn reads: Nine biomes. Roam free."
+    },
+    {
+      "title": "Living daylight",
+      "detail": "The world starts mid-morning at ClockTime 10.24 with open fog, then hands over to sunset and night on its own."
+    },
+    {
+      "title": "Glasswater Deeps",
+      "detail": "A real Terrain-water basin under a boardwalk, with reef arches, coral light and a sub lane at Y -14."
+    },
+    {
+      "title": "Forest birdsong",
+      "detail": "The meadow now carries a looping bird bed; the canyon and frost ridge each have their own wind, so the legacy biomes are no longer silent."
+    },
+    {
+      "title": "Skyreach",
+      "detail": "Three floating grass islands at Y 78-86, a sky dock, two bridges and a paired lift above the frontier."
+    }
+  ],
+  "checks": [
+    "17/17 Luau specs passed, including Wildlife, Vehicles, WildsLayout, Sfx, SoundAssets, Cards, Tools and Deepworks.",
+    "Strict Luau analysis passed for src/shared and tests.",
+    "Rojo built the place and Selene reported 0 parse errors and 0 errors across src.",
+    "467 Python tests passed across the whole pipeline suite.",
+    "The Python suite covers the v53 and v54 contracts; the source/content digest gate and the local docs/link gate are run by maintain.py.",
+    "The authored specs cover pickaxes, six utility tools, five vehicles, the Warden, the card viewport, the three-tier descent and the frontier."
+  ],
+  "not_proven": [
+    "There is no Roblox client or Studio viewport in this environment: the card viewport, IK feet, vehicle handling, Terrain water, sky lift, creature motion, engine mix, camera shake and fog are checked from source and numbers, not visually played.",
+    "No v54 live publish or Open Cloud inspection was performed. The last recorded place version is 62, from v52.",
+    "Two-player network ownership, mobile touch layout and long-session vehicle cleanup were not exercised here."
+  ],
+  "source_hash": "f8a67b7a8ad34df72ffbaa0d85ca4c7cc0d63f1e59277d7a03ec7c98ad2ec16f",
+  "content_hash": "ca89a06905601f6762a946cb805c5901b5fe1bf066bf961aa7704c6793ce4400"
+}

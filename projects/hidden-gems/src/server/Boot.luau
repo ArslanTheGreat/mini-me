@@ -10,15 +10,34 @@ local Players = game:GetService("Players")
 Players.CharacterAutoLoads = true
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local DataStoreService = game:GetService("DataStoreService")
+local Debris = game:GetService("Debris")
 local InsertService = game:GetService("InsertService")
 local Lighting = game:GetService("Lighting")
 local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
+local Atlas = require(Shared:WaitForChild("Atlas"))
+local Cards = require(Shared:WaitForChild("Cards"))
+local Configs = require(Shared:WaitForChild("Configs"))
+local Cutscenes = require(Shared:WaitForChild("Cutscenes"))
+local Deepworks = require(Shared:WaitForChild("Deepworks"))
+local Juice = require(Shared:WaitForChild("Juice"))
 local Mining = require(Shared:WaitForChild("Mining"))
 local Persistence = require(Shared:WaitForChild("Persistence"))
+local ToolCatalog = require(Shared:WaitForChild("ToolCatalog"))
 local PickaxeFactory = require(script.Parent:WaitForChild("Pickaxe"))
 local PropAssets = require(Shared:WaitForChild("PropAssets"))
+local WorldMap = require(script.Parent:WaitForChild("WorldMap"))
+local MapKit = require(script.Parent:WaitForChild("MapKit"))
+local HollowLanterns = require(script.Parent:WaitForChild("HollowLanterns"))
+local LostMeridian = require(script.Parent:WaitForChild("LostMeridian"))
+local Wilds = require(script.Parent:WaitForChild("Wilds"))
+local DayNight = require(script.Parent:WaitForChild("DayNight"))
+local Characters = require(script.Parent:WaitForChild("Characters"))
+local CinderCore = require(script.Parent:WaitForChild("CinderCore"))
+local ToolFactory = require(script.Parent:WaitForChild("ToolFactory"))
+local VehicleBay = require(script.Parent:WaitForChild("VehicleBay"))
+local Wildlife = require(script.Parent:WaitForChild("Wildlife"))
 local Sfx = require(Shared:WaitForChild("Sfx"))
 local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
 
@@ -28,10 +47,16 @@ end
 local TAPERED = Enum.RollOffMode.InverseTapered
 
 local STORE_NAME = "HiddenGems_v1"
-local SAVE_INTERVAL = 90
-local DEPOSIT_HITS = 3
-local RESPAWN_MIN = 5
-local RESPAWN_MAX = 9
+local SAVE_INTERVAL = Configs.saveInterval
+local DEPOSIT_HITS = Configs.depositHits
+local SWING_COOLDOWN = Configs.swingCooldown
+local MINE_RANGE = Configs.mineRange
+local RESPAWN_MIN = Configs.respawnMin
+local RESPAWN_MAX = Configs.respawnMax
+local SWING_R6 = 129967390
+local SWING_R15 = 522635514
+-- The Cinder Descent pass: three tiers, cards, tools, vehicles and authored hit feel.
+local BUILD_VERSION = Configs.buildVersion
 
 local store: any = nil
 local rng = Random.new()
@@ -51,13 +76,31 @@ local storeAdapter = {
 	end,
 }
 
+local cutscene_for: (Player, State, string, Vector3?) -> ()
+
 type State = {
 	gems: number,
 	pickaxe: number,
 	discovered: { [string]: boolean },
+	visited: { [string]: boolean },
+	territory: string,
+	-- The deep expedition is a separate landmark state; ``territory`` remains the Atlas
+	-- territory used by the twelve-gem HUD and all Atlas rewards.
+	zone: string,
+	depthTier: number,
 	equipped: string?,
+	cardLevels: { [string]: number },
+	fusion: { [string]: number },
+	deck: { string },
 	finds: number,
 	lastMine: number,
+	lastNotice: number,
+	lastAction: number,
+	actionSerial: number,
+	-- Session-only leader burst window. Cooldowns are not saved: a relog is not a way
+	-- to bank a second active, and the card economy stays deterministic in the ledger.
+	activeUntil: number,
+	activeCooldown: number,
 	dirty: boolean,
 	loadSucceeded: boolean,
 }
@@ -70,23 +113,45 @@ type CavePropPlacement = {
 
 type Deposit = {
 	core: Part,
-	prompt: ProximityPrompt,
 	light: PointLight,
 	sparkles: ParticleEmitter,
+	burst: ParticleEmitter,
+	billboard: BillboardGui,
+	barFill: Frame,
+	barLabel: TextLabel,
 	swing: Sound,
 	impact: Sound,
 	breakSound: Sound,
 	active: boolean,
 	hits: number,
+	-- Swings landed by each player. The breaker is paid for their own contribution;
+	-- Mica's demonstration hits and another player's swings never inflate it.
+	playerHits: { [Player]: number },
 	token: number,
 	rarity: string,
+	-- Which Atlas territory owns this vein and which material the HP bar names.
+	territory: string,
+	-- Cinder tier id (ember/grotto/core); nil on the surface, where the standard table runs.
+	tier: string?,
+	material: string,
 	baseColor: Color3,
 }
 
+local pickaxe_template: Model? = nil
+
 local states: { [Player]: State } = {}
 local loading: { [Player]: boolean } = {}
-local shopPrompt: ProximityPrompt? = nil
+local shopPrompts: { ProximityPrompt } = {}
 local deposits: { Deposit } = {}
+
+-- Filled by build_world as each territory is constructed. Travel reads only these
+-- tables, so a failed secondary map leaves its gate unbuilt instead of teleporting
+-- players into the void.
+local territory_spawns: { [string]: Vector3 } = {}
+local territory_floors: { [string]: number } = {}
+local territory_hazards: { [string]: number } = {}
+local territory_spawn_parts: { [string]: SpawnLocation } = {}
+local deepBuild: any = nil
 
 -- ------------------------------------------------------------------- state
 local function key_for(player: Player): string
@@ -100,9 +165,37 @@ local function equipped_gem(state: State)
 	return nil
 end
 
+local function owned_cards(state: State): Cards.Owned
+	return Cards.owned_from_discovered(state.discovered, state.cardLevels, state.fusion)
+end
+
+local function deck_bonus(state: State): Cards.Bonus
+	return Cards.deck_bonus(state.deck, owned_cards(state))
+end
+
+local function active_profile(state: State): Cards.ActiveProfile?
+	if os.clock() >= state.activeUntil then
+		return nil
+	end
+	return Cards.active_profile(deck_bonus(state).active)
+end
+
 local function power_of(state: State): number
 	local gem = equipped_gem(state)
+	local profile = active_profile(state)
 	return Mining.mining_power(1, state.pickaxe, if gem then gem.power else 1)
+		* deck_bonus(state).attributes.miningPower
+		* (if profile then profile.power else 1)
+end
+
+-- The server owns the walking-speed bonus too. It is written only when the deck
+-- changes, never from a client attribute.
+local function apply_card_speed(player: Player, state: State): ()
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		humanoid.WalkSpeed = 16 * deck_bonus(state).attributes.staminaSpeedBonus
+	end
 end
 
 local function load_state(player: Player): State
@@ -114,9 +207,21 @@ local function load_state(player: Player): State
 		gems = values.gems,
 		pickaxe = values.pickaxe,
 		discovered = values.discovered,
+		visited = values.visited,
+		territory = "quarry",
+		zone = "surface",
+		depthTier = 0,
 		equipped = values.equipped,
+		cardLevels = values.cardLevels,
+		fusion = values.fusion,
+		deck = values.deck,
 		finds = 0,
 		lastMine = 0,
+		lastNotice = 0,
+		lastAction = 0,
+		actionSerial = 0,
+		activeUntil = 0,
+		activeCooldown = 0,
 		dirty = values.dirty,
 		loadSucceeded = values.loadSucceeded,
 	}
@@ -130,24 +235,97 @@ local function save_state(player: Player, state: State)
 end
 
 -- ------------------------------------------------------------------ player UI
+-- One packed atlas attribute keeps the HUD from reading a half-updated table:
+-- id|found|total|visited for every territory, in Atlas order.
+local function atlas_data(state: State): string
+	local rows: { string } = {}
+	for _, territory in Atlas.list() do
+		local gems = Mining.gems(territory.id)
+		local found = 0
+		for _, gem in gems do
+			if state.discovered[gem.id] then
+				found += 1
+			end
+		end
+		table.insert(
+			rows,
+			string.format("%s|%d|%d|%d", territory.id, found, #gems, if state.visited[territory.id] then 1 else 0)
+		)
+	end
+	return table.concat(rows, ";")
+end
+
+local function card_data(state: State): string
+	local rows: { string } = {}
+	for _, template in Cards.catalog() do
+		if state.discovered[template.id] then
+			local level = state.cardLevels[template.id] or 1
+			local fusion = state.fusion[template.id] or 0
+			table.insert(rows, string.format("%s|%d|%d", template.id, level, fusion))
+		end
+	end
+	return table.concat(rows, ";")
+end
+
 local function publish(player: Player, state: State)
 	local gem = equipped_gem(state)
 	local power = power_of(state)
+	local bonus = deck_bonus(state)
 
 	local found: { string } = {}
-	for _, rarity in Mining.rarities() do
-		local candidate = Mining.gem(rarity)
+	for _, candidate in Mining.gems(state.territory) do
 		if state.discovered[candidate.id] then
 			table.insert(found, candidate.id)
+		end
+	end
+	local found_all = 0
+	for _ in state.discovered do
+		found_all += 1
+	end
+	local territory = Atlas.require(state.territory)
+	local deep = state.zone == "cinder"
+	local depthName = ""
+	if deep then
+		local tier = Deepworks.tiers()[math.clamp(state.depthTier, 1, #Deepworks.tiers())]
+		if tier then
+			depthName = tier.name
 		end
 	end
 
 	player:SetAttribute("Gems", state.gems)
 	player:SetAttribute("Pickaxe", state.pickaxe)
 	player:SetAttribute("Power", power)
+	player:SetAttribute("Territory", state.territory)
+	player:SetAttribute("TerritoryName", territory.name)
 	player:SetAttribute("Collection", #found)
+	player:SetAttribute("CollectionTotal", #Mining.gems(state.territory))
+	player:SetAttribute("CollectionAll", found_all)
+	player:SetAttribute("CollectionAllTotal", Mining.collection_size())
 	player:SetAttribute("Equipped", if gem then gem.name else "None")
 	player:SetAttribute("CollectionIds", table.concat(found, ","))
+	player:SetAttribute("AtlasData", atlas_data(state))
+	player:SetAttribute("PickaxeTier", ToolCatalog.pickaxe_tier(state.pickaxe).name)
+	player:SetAttribute("Zone", state.zone)
+	player:SetAttribute("ZoneName", if deep then "Cinder Descent" else territory.name)
+	player:SetAttribute("DepthName", depthName)
+	player:SetAttribute("DepthTier", state.depthTier)
+	player:SetAttribute("DepthLevel", if deep then Deepworks.depth_level(Deepworks.tiers()[math.clamp(state.depthTier, 1, #Deepworks.tiers())].y) else 0)
+	local ownedCount = 0
+	for _ in owned_cards(state) do
+		ownedCount += 1
+	end
+	player:SetAttribute("CardData", card_data(state))
+	player:SetAttribute("DeckData", table.concat(state.deck, ","))
+	player:SetAttribute("DeckBonus", bonus.attributes.miningPower)
+	player:SetAttribute("DropBonus", bonus.attributes.dropMultiplier)
+	player:SetAttribute("LuckBonus", bonus.attributes.luckBonus)
+	player:SetAttribute("SpeedBonus", bonus.attributes.staminaSpeedBonus)
+	player:SetAttribute("ActiveName", if bonus.active then bonus.active.name else "")
+	player:SetAttribute("ActiveReady", os.clock() >= state.activeCooldown and bonus.active ~= nil)
+	player:SetAttribute("ActiveUntil", state.activeUntil)
+	player:SetAttribute("CardCount", ownedCount)
+	apply_card_speed(player, state)
+	player:SetAttribute("ToolsUnlocked", #ToolCatalog.unlocked(state.pickaxe))
 
 	local stats = player:FindFirstChild("leaderstats")
 	if stats then
@@ -161,9 +339,14 @@ local function publish(player: Player, state: State)
 		end
 	end
 
-	if shopPrompt then
-		shopPrompt.ObjectText = string.format("Pickaxe Lv %d — %d gems", state.pickaxe, Mining.pickaxe_cost(state.pickaxe))
+	for _, prompt in shopPrompts do
+		prompt.ObjectText = string.format("Pickaxe Lv %d — %d gems", state.pickaxe, Mining.pickaxe_cost(state.pickaxe))
 	end
+end
+
+local function notify(player: Player, state: State, message: string)
+	state.actionSerial += 1
+	player:SetAttribute("LastActionEvent", string.format("%d|%s", state.actionSerial, message))
 end
 
 local function announce(player: Player, state: State, message: string, gemId: string?, first: boolean?)
@@ -179,29 +362,223 @@ local function announce(player: Player, state: State, message: string, gemId: st
 	player:SetAttribute("LastFindEvent", event)
 end
 
+-- The only client-to-server gateway. Deck and card upgrades are validated against the
+-- server-owned discovered map; the client can only choose among cards it already owns.
+local actionRemote = ReplicatedStorage:FindFirstChild("HiddenGemsAction")
+if not actionRemote then
+	actionRemote = Instance.new("RemoteEvent")
+	actionRemote.Name = "HiddenGemsAction"
+	actionRemote.Parent = ReplicatedStorage
+end
+
+local function handle_action(player: Player, action: string, payload: any): ()
+	local state = states[player]
+	if not state or os.clock() - state.lastAction < 0.25 then
+		return
+	end
+	state.lastAction = os.clock()
+	if action == "SetDeck" then
+		if type(payload) ~= "table" then
+			return
+		end
+		-- Reject an oversized party instead of silently keeping its first three cards:
+		-- a truncated deck is a different request from the one the client sent.
+		if #payload > Cards.max_deck() then
+			notify(player, state, string.format("A party can hold only %d cards", Cards.max_deck()))
+			return
+		end
+		local deck: { string } = {}
+		for _, id in payload do
+			if type(id) == "string" then
+				table.insert(deck, id)
+			end
+		end
+		local valid, reason = Cards.validate_deck(deck, owned_cards(state))
+		if not valid then
+			notify(player, state, reason)
+			return
+		end
+		state.deck = deck
+		state.dirty = true
+		publish(player, state)
+		notify(player, state, if #deck == 0 then "Party cleared" else "Party updated")
+	elseif action == "UseActive" then
+		local bonus = deck_bonus(state)
+		local profile = Cards.active_profile(bonus.active)
+		if not bonus.active or not profile then
+			notify(player, state, "The party leader has no active ability")
+			return
+		end
+		if os.clock() < state.activeCooldown then
+			notify(player, state, string.format("%s is cooling down (%.1fs)", profile.label, state.activeCooldown - os.clock()))
+			return
+		end
+		state.activeUntil = os.clock() + profile.duration
+		state.activeCooldown = os.clock() + bonus.active.cooldown
+		publish(player, state)
+		notify(player, state, string.format("%s active for %.0fs", profile.label, profile.duration))
+		-- The window ending is a real stat change: publish it so Power, DropBonus and the
+		-- card button do not show the burst until the next swing.
+		task.delay(profile.duration, function()
+			if states[player] == state and os.clock() >= state.activeUntil then
+				publish(player, state)
+			end
+		end)
+		-- A quiet player should still see the button come back when the cooldown ends;
+		-- waiting for the next vein break would leave the UI stale.
+		task.delay(bonus.active.cooldown, function()
+			if states[player] == state and os.clock() >= state.activeCooldown then
+				player:SetAttribute("ActiveReady", true)
+			end
+		end)
+	elseif action == "UpgradeCard" then
+		if type(payload) ~= "string" then
+			return
+		end
+		local owned = owned_cards(state)[payload]
+		if not owned then
+			notify(player, state, "That card is not in your collection")
+			return
+		end
+		local allowed, reason = Cards.can_upgrade(owned, state.gems)
+		if not allowed then
+			notify(player, state, reason)
+			return
+		end
+		local cost = Cards.upgrade_cost(owned.level)
+		state.gems -= cost
+		state.cardLevels[payload] = owned.level + 1
+		state.dirty = true
+		publish(player, state)
+		notify(player, state, string.format("%s reached card level %d", Cards.require(payload).name, owned.level + 1))
+	elseif action == "FuseCard" then
+		if type(payload) ~= "string" then
+			return
+		end
+		local owned = owned_cards(state)[payload]
+		if not owned then
+			notify(player, state, "That card is not in your collection")
+			return
+		end
+		local allowed, reason = Cards.can_fuse(owned, state.gems)
+		if not allowed then
+			notify(player, state, reason)
+			return
+		end
+		local cost = Cards.fuse_cost(owned.level, owned.fusion)
+		state.gems -= cost
+		state.fusion[payload] = owned.fusion + 1
+		state.dirty = true
+		publish(player, state)
+		notify(player, state, string.format("%s fused to %s", Cards.require(payload).name, Cards.fusion_label(owned.fusion + 1)))
+	end
+end
+
+actionRemote.OnServerEvent:Connect(handle_action)
+
 -- ------------------------------------------------------------------- deposits
+local function set_vein_bar(deposit: Deposit): ()
+	local ratio = math.clamp(deposit.hits / DEPOSIT_HITS, 0, 1)
+	deposit.barFill.Size = UDim2.fromScale(ratio, 1)
+	deposit.barFill.BackgroundColor3 = deposit.baseColor
+	deposit.barLabel.Text = string.format("%s vein  %d/%d", deposit.material, deposit.hits, DEPOSIT_HITS)
+end
+
 local function paint_deposit(deposit: Deposit, rarity: string)
-	local gem = Mining.gem(rarity)
+	local gem = Mining.gem(rarity, deposit.territory)
 	local color = Color3.fromRGB(gem.color[1], gem.color[2], gem.color[3])
 
 	deposit.rarity = rarity
+	deposit.material = Atlas.material(deposit.territory, rarity)
 	deposit.baseColor = color
 	deposit.core.Color = color
 	deposit.core.Material = Enum.Material.Glass
-	deposit.core.Transparency = 0
 	deposit.core.Size = Vector3.new(2.6, 4.6, 2.6)
-	deposit.prompt.ObjectText = gem.name .. " vein"
-	deposit.prompt.Enabled = true
+	deposit.core.Transparency = 0
+	deposit.core:SetAttribute("VeinActive", true)
+	deposit.core:SetAttribute("Mineable", true)
+	deposit.core:SetAttribute("HitsRemaining", DEPOSIT_HITS)
+	deposit.core:SetAttribute("MaxHits", DEPOSIT_HITS)
+	deposit.core:SetAttribute("TerritoryId", deposit.territory)
+	deposit.core:SetAttribute("MaterialName", deposit.material)
+	deposit.billboard.Enabled = true
 	deposit.light.Color = color
 	deposit.light.Enabled = true
 	deposit.sparkles.Color = ColorSequence.new(color)
 	deposit.sparkles.Enabled = true
+	deposit.burst.Color = ColorSequence.new(color)
 	deposit.active = true
 	deposit.hits = DEPOSIT_HITS
+	deposit.core.Parent:SetAttribute("TerritoryId", deposit.territory)
+	table.clear(deposit.playerHits)
+	set_vein_bar(deposit)
+end
+
+local function roll_deposit_rarity(deposit: Deposit): string
+	if deposit.tier then
+		return Mining.roll_deep_rarity(rng:NextNumber(), deposit.tier)
+	end
+	return Mining.roll_rarity(rng:NextNumber())
 end
 
 local function respawn(deposit: Deposit)
-	paint_deposit(deposit, Mining.roll_rarity(rng:NextNumber()))
+	paint_deposit(deposit, roll_deposit_rarity(deposit))
+end
+
+local function hit_sparks(deposit: Deposit): ()
+	deposit.burst:Emit(12)
+	local label = Instance.new("BillboardGui")
+	label.Name = "HitFloat"
+	label.Size = UDim2.fromOffset(72, 26)
+	label.StudsOffset = Vector3.new(0, 3.4, 0)
+	label.AlwaysOnTop = true
+	label.MaxDistance = 44
+	label.Parent = deposit.core
+
+	local text = Instance.new("TextLabel")
+	text.BackgroundTransparency = 1
+	text.Size = UDim2.fromScale(1, 1)
+	text.Font = Enum.Font.GothamBold
+	text.Text = "CRACK"
+	text.TextColor3 = deposit.baseColor:Lerp(Color3.new(1, 1, 1), 0.45)
+	text.TextSize = 16
+	text.TextStrokeTransparency = 0.25
+	text.Parent = label
+
+	TweenService:Create(
+		label,
+		TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ StudsOffset = Vector3.new(0, 4.6, 0) }
+	):Play()
+	TweenService:Create(
+		text,
+		TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ TextTransparency = 1, TextStrokeTransparency = 1 }
+	):Play()
+	Debris:AddItem(label, 0.58)
+end
+
+local function break_wave(deposit: Deposit): ()
+	deposit.burst:Emit(36)
+	local ring = Instance.new("Part")
+	ring.Name = "BreakWave"
+	ring.Shape = Enum.PartType.Ball
+	ring.Size = Vector3.new(1, 1, 1)
+	ring.CFrame = CFrame.new(deposit.core.Position)
+	ring.Color = deposit.baseColor
+	ring.Material = Enum.Material.Neon
+	ring.Transparency = 0.15
+	ring.Anchored = true
+	ring.CanCollide = false
+	ring.CanQuery = false
+	ring.CanTouch = false
+	ring.Parent = deposit.core.Parent
+	TweenService:Create(
+		ring,
+		TweenInfo.new(0.38, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ Size = Vector3.new(9, 9, 9), Transparency = 1 }
+	):Play()
+	Debris:AddItem(ring, 0.42)
 end
 
 local function deplete(deposit: Deposit)
@@ -209,10 +586,18 @@ local function deplete(deposit: Deposit)
 	deposit.breakSound:Play()
 	deposit.token += 1
 	local token = deposit.token
-	deposit.prompt.Enabled = false
+	deposit.billboard.Enabled = false
 	deposit.light.Enabled = false
 	deposit.sparkles.Enabled = false
-	deposit.core.Transparency = 0.85
+	deposit.core:SetAttribute("VeinActive", false)
+	deposit.core:SetAttribute("Mineable", false)
+	deposit.core:SetAttribute("HitsRemaining", 0)
+	TweenService:Create(
+		deposit.core,
+		TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+		{ Size = Vector3.new(0.35, 0.8, 0.35), Transparency = 0.95 }
+	):Play()
+	break_wave(deposit)
 	task.delay(RESPAWN_MIN + rng:NextNumber() * (RESPAWN_MAX - RESPAWN_MIN), function()
 		if deposit.token == token then
 			respawn(deposit)
@@ -222,6 +607,13 @@ end
 
 local function flash(deposit: Deposit)
 	deposit.core.Color = Color3.new(1, 1, 1)
+	local baseSize = Vector3.new(2.6, 4.6, 2.6)
+	deposit.core.Size = baseSize * 1.08
+	TweenService:Create(
+		deposit.core,
+		TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ Size = baseSize }
+	):Play()
 	task.delay(0.08, function()
 		if deposit.active then
 			deposit.core.Color = deposit.baseColor
@@ -229,297 +621,524 @@ local function flash(deposit: Deposit)
 	end)
 end
 
-local function mine_deposit(player: Player, deposit: Deposit)
-	local state = states[player]
-	if not state or not deposit.active then
-		return
+local function damage_vein(deposit: Deposit, player: Player?, power: number?): boolean
+	if not deposit.active then
+		return false
 	end
-	if os.clock() - state.lastMine < 0.35 then
-		return
+	deposit.hits -= 1
+	deposit.core:SetAttribute("HitsRemaining", math.max(0, deposit.hits))
+	set_vein_bar(deposit)
+	deposit.swing:Play()
+	deposit.impact.PlaybackSpeed = Juice.pitch(deposit.token * 7 + deposit.hits * 3)
+	deposit.impact:Play()
+	if player then
+		local state = states[player]
+		if state then
+			state.actionSerial += 1
+			local shake = Juice.shake(power or 1, deposit.rarity)
+			player:SetAttribute(
+				"LastHitEvent",
+				string.format(
+					"%d|%.2f|%s|%s|%.1f|%.1f|%.1f|%.2f",
+					state.actionSerial,
+					power or 1,
+					deposit.material,
+					deposit.rarity,
+					deposit.core.Position.X,
+					deposit.core.Position.Y,
+					deposit.core.Position.Z,
+					shake.amplitude
+				)
+			)
+		end
 	end
-	state.lastMine = os.clock()
+	if deposit.hits <= 0 then
+		deplete(deposit)
+		return true
+	end
+	flash(deposit)
+	hit_sparks(deposit)
+	return false
+end
 
-	local gem = Mining.gem(deposit.rarity)
+local function award_deposit(player: Player, deposit: Deposit)
+	local state = states[player]
+	if not state then
+		return
+	end
+	local bonus = deck_bonus(state)
+	local profile = active_profile(state)
+	local baseGem = Mining.gem(deposit.rarity, deposit.territory)
+	local gem = baseGem
+	local upgraded = false
+	-- Luck raises the rare-vein roll. It can promote one step, never past Legendary,
+	-- and the promoted gem is the one actually discovered and paid.
+	local luck = bonus.attributes.luckBonus * (if profile then profile.luckBonus else 1)
+	local chance = math.clamp((luck - 1) * 1.5, 0, 0.5)
+	if rng:NextNumber() < chance then
+		local nextRarity = Mining.next_rarity(baseGem.rarity)
+		if nextRarity then
+			gem = Mining.gem(nextRarity, deposit.territory)
+			upgraded = true
+		end
+	end
 	local first = not state.discovered[gem.id]
 	if first then
 		state.discovered[gem.id] = true
 		Persistence.equip_best(state)
+		local present = false
+		for _, cardId in state.deck do
+			if cardId == gem.id then
+				present = true
+			end
+		end
+		if not present and #state.deck < Cards.max_deck() then
+			table.insert(state.deck, gem.id)
+		end
+		if gem.rarity == "Legendary" then
+			cutscene_for(player, state, "LegendaryFind", deposit.core.Position)
+		end
 	end
 
-	local award = Mining.reward(gem, power_of(state))
+	local drop = bonus.attributes.dropMultiplier * (if profile then profile.dropMultiplier else 1)
+	local award = math.max(1, math.floor(Mining.vein_reward(gem, power_of(state), math.max(1, deposit.playerHits[player] or 1)) * drop + 0.5))
 	state.gems += award
 	state.dirty = true
 	publish(player, state)
 
-	local message = string.format("+%d gems · %s vein", award, gem.name)
+	local message = string.format("%s vein shattered! +%d gems · %s", deposit.material, award, gem.name)
+	if upgraded then
+		message ..= " · luck!"
+	end
 	if first then
 		message = string.format("First discovery: %s! +%d gems", gem.name, award)
 	end
 	announce(player, state, message, gem.id, first)
-
-	deposit.swing:Play()
-	deposit.impact:Play()
-	flash(deposit)
-	deposit.hits -= 1
-	if deposit.hits <= 0 then
-		deplete(deposit)
-	end
 end
 
-local function try_mine(player: Player)
+local function mine_deposit(player: Player, deposit: Deposit, cooldown: number?)
+	local state = states[player]
+	if not state or not deposit.active then
+		return
+	end
+	local wait = cooldown or SWING_COOLDOWN
+	if os.clock() - state.lastMine < wait then
+		return
+	end
+	state.lastMine = os.clock()
+
+	local broken = damage_vein(deposit, player, power_of(state))
+	deposit.playerHits[player] = (deposit.playerHits[player] or 0) + 1
+	if not broken then
+		notify(
+			player,
+			state,
+			string.format("%s vein: %d swing%s to break", deposit.material, deposit.hits, if deposit.hits == 1 then "" else "s")
+		)
+		return
+	end
+
+	award_deposit(player, deposit)
+end
+
+local function line_of_sight(character: Model, deposit: Deposit): boolean
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	-- Exclude only the vein core, not its parent folder: the parent can be the whole
+	-- CinderDescent map, and excluding a folder would let players mine through walls.
+	params.FilterDescendantsInstances = { character, deposit.core }
+	local root = character:FindFirstChild("HumanoidRootPart")
+	if not root or not root:IsA("BasePart") then
+		return false
+	end
+	local result = workspace:Raycast(root.Position, deposit.core.Position - root.Position, params)
+	return result == nil
+end
+
+local function try_mine(player: Player, cooldown: number?)
+	local state = states[player]
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not state or not character or not root or not root:IsA("BasePart") then
+		return
+	end
+
+	local nearest: Deposit? = nil
+	local best = MINE_RANGE
+	for _, deposit in deposits do
+		if deposit.active then
+			local offset = deposit.core.Position - root.Position
+			local flat = Vector3.new(offset.X, 0, offset.Z)
+			local distance = flat.Magnitude
+			if distance <= best then
+				local facing = Vector3.new(root.CFrame.LookVector.X, 0, root.CFrame.LookVector.Z)
+				if distance < 0.01 or facing:Dot(flat.Unit) > -0.25 then
+					nearest = deposit
+					best = distance
+				end
+			end
+		end
+	end
+
+	if not nearest then
+		if os.clock() - state.lastNotice > 1.2 then
+			state.lastNotice = os.clock()
+			notify(player, state, "Move closer to a glowing vein and click")
+		end
+		return
+	end
+	if not line_of_sight(character, nearest) then
+		if os.clock() - state.lastNotice > 1.2 then
+			state.lastNotice = os.clock()
+			notify(player, state, "A wall is blocking that vein")
+		end
+		return
+	end
+	mine_deposit(player, nearest, cooldown)
+end
+
+local make_part: (Vector3, Vector3, Color3, Enum.Material, Instance) -> Part
+
+local function find_nearest_deposit(player: Player, range: number, rareOnly: boolean?): Deposit?
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if not root or not root:IsA("BasePart") then
-		return
+		return nil
 	end
 	local nearest: Deposit? = nil
-	local best = 14
+	local best = range
 	for _, deposit in deposits do
 		if deposit.active then
-			local distance = (root.Position - deposit.core.Position).Magnitude
-			if distance <= best then
+			local distance = (deposit.core.Position - root.Position).Magnitude
+			local rareEnough = not rareOnly or ToolCatalog.rarity_value(deposit.rarity) >= ToolCatalog.rarity_value(ToolCatalog.scanner_min_rarity())
+			if distance <= best and rareEnough then
 				nearest = deposit
 				best = distance
 			end
 		end
 	end
-	if nearest then
-		mine_deposit(player, nearest)
+	return nearest
+end
+
+local function scanner_pulse(player: Player)
+	local state = states[player]
+	if not state then
+		return
 	end
+	local found = find_nearest_deposit(player, 58, true)
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not found or not root or not root:IsA("BasePart") then
+		notify(player, state, "Scanner: no rare seam in range — move deeper")
+		return
+	end
+	local highlight = Instance.new("Highlight")
+	highlight.Name = "ScannerPulse"
+	highlight.Adornee = found.core
+	highlight.FillColor = found.baseColor
+	highlight.FillTransparency = 0.68
+	highlight.OutlineColor = Color3.fromRGB(255, 246, 198)
+	highlight.OutlineSize = 3
+	highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+	highlight.Parent = found.core
+	Debris:AddItem(highlight, 4)
+	local distance = (found.core.Position - root.Position).Magnitude
+	player:SetAttribute("ScannerResult", string.format("%s|%.1f", found.material, distance))
+	notify(player, state, string.format("Scanner: %s seam · %.0f studs", found.material, distance))
+end
+
+local function blast_deposits(player: Player)
+	local state = states[player]
+	if not state then
+		return
+	end
+	local target = find_nearest_deposit(player, 20, false)
+	if not target then
+		notify(player, state, "Blasting charge: no seam in range")
+		return
+	end
+	local charge = make_part(
+		Vector3.new(0.9, 0.9, 0.9),
+		target.core.Position,
+		Color3.fromRGB(220, 62, 42),
+		Enum.Material.Neon,
+		target.core.Parent
+	)
+	charge.Name = "BlastingCharge"
+	charge.Anchored = true
+	charge.CanCollide = false
+	local light = Instance.new("PointLight")
+	light.Range = 12
+	light.Brightness = 2
+	light.Color = Color3.fromRGB(255, 96, 48)
+	light.Parent = charge
+	notify(player, state, "Charge planted — clear the seam")
+	task.delay(ToolCatalog.charge_fuse(), function()
+		if not charge.Parent or not target.core.Parent then
+			if charge.Parent then
+				charge:Destroy()
+			end
+			return
+		end
+		for _, deposit in deposits do
+			if deposit.active and (deposit.core.Position - charge.Position).Magnitude <= ToolCatalog.require("charge").areaOfEffect then
+				for _ = 1, DEPOSIT_HITS do
+					if deposit.active then
+						damage_vein(deposit, player, power_of(state))
+					end
+				end
+				deposit.playerHits[player] = math.max(deposit.playerHits[player] or 0, DEPOSIT_HITS)
+				if not deposit.active then
+					award_deposit(player, deposit)
+				end
+			end
+		end
+		charge:Destroy()
+	end)
+end
+
+local function grapple_to_anchor(player: Player)
+	local state = states[player]
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not state or not root or not root:IsA("BasePart") then
+		return
+	end
+	local best: BasePart? = nil
+	local bestDistance = ToolCatalog.require("grapple").areaOfEffect
+	-- CinderCore already returned every anchor it built; scanning all of Workspace on each
+	-- click is unnecessary work and would pick up a future decorative attribute too.
+	if deepBuild then
+		for _, item in deepBuild.anchors do
+			local distance = (item.Position - root.Position).Magnitude
+			if distance < bestDistance then
+				best = item
+				bestDistance = distance
+			end
+		end
+	end
+	if not best then
+		notify(player, state, "Grapple: no anchor in range")
+		return
+	end
+	local direction = (best.Position - root.Position).Unit
+	root.AssemblyLinearVelocity = direction * ToolCatalog.grapple_boost() + Vector3.new(0, 26, 0)
+	local beamPart = make_part(Vector3.new(0.12, 0.12, 0.12), root.Position, Color3.fromRGB(255, 214, 110), Enum.Material.Neon, workspace)
+	beamPart.Name = "GrappleLine"
+	beamPart.CanCollide = false
+	local a0 = Instance.new("Attachment")
+	a0.Parent = beamPart
+	local a1 = Instance.new("Attachment")
+	a1.Parent = best
+	local beam = Instance.new("Beam")
+	beam.Attachment0 = a0
+	beam.Attachment1 = a1
+	beam.Color = ColorSequence.new(Color3.fromRGB(255, 214, 110))
+	beam.Width0 = 0.18
+	beam.Width1 = 0.18
+	beam.LightEmission = 1
+	beam.Parent = beamPart
+	Debris:AddItem(beamPart, 0.65)
+	notify(player, state, "Grapple line away")
+end
+
+local function launch_flare(player: Player)
+	local state = states[player]
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not state or not root or not root:IsA("BasePart") then
+		return
+	end
+	local flare = make_part(Vector3.new(0.5, 0.5, 0.5), root.Position + root.CFrame.LookVector * 3 + Vector3.new(0, 2, 0), Color3.fromRGB(255, 96, 52), Enum.Material.Neon, workspace)
+	flare.Name = "Flare"
+	flare.CanCollide = false
+	flare.Anchored = false
+	flare.AssemblyLinearVelocity = root.CFrame.LookVector * 45 + Vector3.new(0, 20, 0)
+	local light = Instance.new("PointLight")
+	light.Range = 28
+	light.Brightness = 3
+	light.Color = Color3.fromRGB(255, 112, 52)
+	light.Parent = flare
+	local trail = Instance.new("ParticleEmitter")
+	trail.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+	trail.Rate = 18
+	trail.Lifetime = NumberRange.new(0.2, 0.6)
+	trail.Speed = NumberRange.new(0.1, 0.8)
+	trail.Size = NumberSequence.new(0.25)
+	trail.LightEmission = 1
+	trail.Color = ColorSequence.new(Color3.fromRGB(255, 120, 64))
+	trail.Parent = flare
+	Debris:AddItem(flare, 9)
+	notify(player, state, "Flare away — watch the gallery")
+end
+
+local function start_drill(player: Player, tool: Tool)
+	-- A restarted Activated must never leave a second task boring the same seam. The
+	-- serial identifies this run; a newer run invalidates the old loop. A cooling lock
+	-- also stops a player from resetting DrillHeat to zero and skipping the overheat cost.
+	if tool:GetAttribute("DrillRunning") == true or tool:GetAttribute("DrillCooling") == true then
+		return
+	end
+	local serial = (tonumber(tool:GetAttribute("DrillSerial")) or 0) + 1
+	tool:SetAttribute("DrillSerial", serial)
+	tool:SetAttribute("DrillRunning", true)
+	tool:SetAttribute("DrillCooling", false)
+	tool:SetAttribute("DrillHeat", 0)
+	task.spawn(function()
+		local heat = 0
+		while tool.Parent and player.Character and tool.Parent == player.Character
+			and tool:GetAttribute("DrillSerial") == serial
+			and tool:GetAttribute("DrillRunning") == true do
+			if heat >= ToolCatalog.drill_heat_cap() then
+				local state = states[player]
+				if state then
+					notify(player, state, "Drill overheated — release to cool")
+				end
+				break
+			end
+			try_mine(player, ToolCatalog.drill_interval())
+			heat = math.min(ToolCatalog.drill_heat_cap(), heat + ToolCatalog.drill_heat_per_tick())
+			tool:SetAttribute("DrillHeat", heat)
+			task.wait(ToolCatalog.drill_interval())
+		end
+		if not tool.Parent or tool:GetAttribute("DrillSerial") ~= serial then
+			return
+		end
+		tool:SetAttribute("DrillRunning", false)
+		tool:SetAttribute("DrillCooling", true)
+		while tool.Parent and tool:GetAttribute("DrillSerial") == serial and heat > 0 do
+			heat = math.max(0, heat - ToolCatalog.drill_cool_per_tick())
+			tool:SetAttribute("DrillHeat", heat)
+			task.wait(0.18)
+		end
+		if tool.Parent and tool:GetAttribute("DrillSerial") == serial then
+			tool:SetAttribute("DrillCooling", false)
+		end
+	end)
+end
+
+local utilityLast: { [Player]: { [string]: number } } = {}
+
+local function utility_ready(player: Player, id: string): boolean
+	local now = os.clock()
+	local byTool = utilityLast[player]
+	if not byTool then
+		byTool = {}
+		utilityLast[player] = byTool
+	end
+	if now - (byTool[id] or 0) < ToolCatalog.cooldown(id) then
+		return false
+	end
+	byTool[id] = now
+	return true
+end
+
+local function bind_utility_tool(player: Player, tool: Tool)
+	local id = tool:GetAttribute("ToolId")
+	tool.Activated:Connect(function()
+		if type(id) ~= "string" or not utility_ready(player, id) then
+			return
+		end
+		if id == "drill" then
+			start_drill(player, tool)
+		elseif id == "scanner" then
+			scanner_pulse(player)
+		elseif id == "charge" then
+			blast_deposits(player)
+		elseif id == "grapple" then
+			grapple_to_anchor(player)
+		elseif id == "flare" then
+			launch_flare(player)
+		end
+	end)
+	tool.Deactivated:Connect(function()
+		if id == "drill" then
+			tool:SetAttribute("DrillRunning", false)
+		end
+	end)
+	if id == "lantern" then
+		local light: PointLight? = nil
+		tool.Equipped:Connect(function()
+			local character = player.Character
+			local root = character and character:FindFirstChild("HumanoidRootPart")
+			if root and root:IsA("BasePart") then
+				light = Instance.new("PointLight")
+				light.Name = "CandelaLanternLight"
+				light.Range = 32
+				light.Brightness = 2.4
+				light.Color = Color3.fromRGB(255, 198, 112)
+				light.Shadows = true
+				light.Parent = root
+			end
+		end)
+		tool.Unequipped:Connect(function()
+			if light then
+				light:Destroy()
+				light = nil
+			end
+		end)
+	end
+end
+
+local function sync_tools(player: Player, state: State): { string }
+	local backpack = player:FindFirstChildOfClass("Backpack")
+	if not backpack then
+		return {}
+	end
+	local added: { string } = {}
+	for _, spec in ToolCatalog.unlocked(state.pickaxe) do
+		local existing = backpack:FindFirstChild(spec.name) or (player.Character and player.Character:FindFirstChild(spec.name))
+		if not existing then
+			local tool = ToolFactory.create(spec.id)
+			if tool then
+				tool.Parent = backpack
+				bind_utility_tool(player, tool)
+				table.insert(added, spec.name)
+			end
+		end
+	end
+	return added
 end
 
 -- ---------------------------------------------------------------- miner NPC
 -- Mica is an original, script-built miner. She is deliberately server-owned so every
--- player sees the same walk and the same vein strikes. She does not award loot yet; she is
--- the visible "someone is actually mining" character that the empty edit view was missing.
-local function npc_strike(deposit: Deposit)
-	if not deposit.active then
-		return
+-- player sees the same walk and vein strikes. She chips a vein only down to 2 HP; the
+-- player still lands the last two cracks and owns the break payout.
+local function npc_strike(deposit: Deposit): boolean
+	if not deposit.active or deposit.hits <= 2 then
+		-- Leave the last two cracks for the player: Mica demonstrates the swing
+		-- without turning a node into a one-click reward.
+		return false
 	end
-	local gem = Mining.gem(deposit.rarity)
-	deposit.swing:Play()
-	flash(deposit)
-	deposit.hits -= 1
+	local gem = Mining.gem(deposit.rarity, deposit.territory)
+	damage_vein(deposit)
 	print(string.format("[Mica] strikes the %s vein (%d hits left)", gem.name, deposit.hits))
-	if deposit.hits <= 0 then
-		deplete(deposit)
-	end
+	return true
 end
 
-local function miner_part(
-	name: string,
-	size: Vector3,
-	position: Vector3,
-	color: Color3,
-	parent: Instance
-): Part
-	local part = Instance.new("Part")
-	part.Name = name
-	part.Size = size
-	part.Position = position
-	part.Color = color
-	part.Material = Enum.Material.SmoothPlastic
-	part.Anchored = false
-	part.CanCollide = false
-	part.Massless = true
-	part.TopSurface = Enum.SurfaceType.Smooth
-	part.BottomSurface = Enum.SurfaceType.Smooth
-	part.Parent = parent
-	return part
-end
-
-local function weld_to(part: BasePart, anchor: BasePart): WeldConstraint
-	local weld = Instance.new("WeldConstraint")
-	weld.Part0 = anchor
-	weld.Part1 = part
-	weld.Parent = anchor
-	return weld
-end
-
-local function build_miner(parent: Instance): (Model, Humanoid, Motor6D)
-	local model = Instance.new("Model")
-	model.Name = "MicaTheMiner"
-
-	local mint = Color3.fromRGB(122, 220, 190)
-	local cloth = Color3.fromRGB(29, 54, 56)
-	local skin = Color3.fromRGB(236, 202, 178)
-	local wood = Color3.fromRGB(91, 65, 42)
-
-	local root = miner_part("HumanoidRootPart", Vector3.new(2, 2, 1), Vector3.new(7, 3, 8), mint, model)
-	root.Transparency = 1
-	root.CanCollide = false
-	root.Massless = false
-	-- The world is driven in headless Luau Execution too, where player physics is not
-	-- simulated. An anchored root moved by a server tween keeps the NPC visibly travelling
-	-- on both a live server and the inspector; Humanoid still marks her as a character rig.
-	root.Anchored = true
-
-	local torso = miner_part("Torso", Vector3.new(2, 2, 1), Vector3.new(7, 3, 8), cloth, model)
-	local head = miner_part("Head", Vector3.new(1.8, 1.5, 1.6), Vector3.new(7, 4.7, 8), skin, model)
-	local leftArm = miner_part("Left Arm", Vector3.new(1, 2, 1), Vector3.new(5.5, 3.1, 8), cloth, model)
-	local rightArm = miner_part("Right Arm", Vector3.new(1, 2, 1), Vector3.new(8.5, 3.1, 8), cloth, model)
-	local leftLeg = miner_part("Left Leg", Vector3.new(1, 2, 1), Vector3.new(6.5, 1, 8), cloth, model)
-	local rightLeg = miner_part("Right Leg", Vector3.new(1, 2, 1), Vector3.new(7.5, 1, 8), cloth, model)
-
-	local hair = miner_part("HairShard", Vector3.new(1.3, 1.7, 0.7), Vector3.new(7, 5.65, 8), mint, model)
-	hair.Material = Enum.Material.Glass
-	hair.CFrame = hair.CFrame * CFrame.Angles(0, math.rad(45), math.rad(45))
-
-	weld_to(torso, root)
-	weld_to(head, root)
-	weld_to(leftArm, root)
-
-	-- Hips are motors rather than welds so the walker has visible leg swing while the
-	-- server tween carries the anchored rig between veins.
-	local leftHip = Instance.new("Motor6D")
-	leftHip.Name = "Left Hip"
-	leftHip.Part0 = torso
-	leftHip.Part1 = leftLeg
-	leftHip.C0 = CFrame.new(-0.5, -2, 0)
-	leftHip.C1 = CFrame.new(0, 0, 0)
-	leftHip.Parent = torso
-
-	local rightHip = Instance.new("Motor6D")
-	rightHip.Name = "Right Hip"
-	rightHip.Part0 = torso
-	rightHip.Part1 = rightLeg
-	rightHip.C0 = CFrame.new(0.5, -2, 0)
-	rightHip.C1 = CFrame.new(0, 0, 0)
-	rightHip.Parent = torso
-
-	-- The right shoulder stays a Motor6D so the pickaxe can swing during a strike.
-	local rightShoulder = Instance.new("Motor6D")
-	rightShoulder.Name = "Right Shoulder"
-	rightShoulder.Part0 = torso
-	rightShoulder.Part1 = rightArm
-	rightShoulder.C0 = CFrame.new(1.5, 0.2, 0)
-	rightShoulder.C1 = CFrame.new(0, 0.2, 0)
-	rightShoulder.Parent = torso
-
-	local handle = miner_part("PickaxeHandle", Vector3.new(0.22, 2.2, 0.22), Vector3.new(9.2, 2.6, 8), wood, model)
-	local pickHead = miner_part("PickaxeHead", Vector3.new(1.8, 0.35, 0.35), Vector3.new(9.9, 3.5, 8), mint, model)
-	pickHead.Material = Enum.Material.Neon
-	weld_to(handle, rightArm)
-	weld_to(pickHead, handle)
-
-	local humanoid = Instance.new("Humanoid")
-	humanoid.Name = "Humanoid"
-	humanoid.RigType = Enum.HumanoidRigType.R6
-	humanoid.WalkSpeed = 5
-	humanoid.HipHeight = 0
-	humanoid.Parent = model
-
-	model.PrimaryPart = root
-	model.Parent = parent
-
-	local billboard = Instance.new("BillboardGui")
-	billboard.Name = "MinerTag"
-	billboard.Size = UDim2.fromOffset(210, 54)
-	billboard.StudsOffset = Vector3.new(0, 2.3, 0)
-	billboard.AlwaysOnTop = true
-	billboard.MaxDistance = 90
-	billboard.Parent = head
-
-	local nameLabel = Instance.new("TextLabel")
-	nameLabel.BackgroundTransparency = 1
-	nameLabel.Size = UDim2.fromScale(1, 0.58)
-	nameLabel.Font = Enum.Font.GothamBold
-	nameLabel.Text = "MICA · MINER"
-	nameLabel.TextColor3 = mint
-	nameLabel.TextScaled = true
-	nameLabel.Parent = billboard
-
-	local subLabel = Instance.new("TextLabel")
-	subLabel.BackgroundTransparency = 1
-	subLabel.Position = UDim2.fromScale(0, 0.58)
-	subLabel.Size = UDim2.fromScale(1, 0.35)
-	subLabel.Font = Enum.Font.GothamMedium
-	subLabel.Text = "she walks the seams and mines them"
-	subLabel.TextColor3 = Color3.fromRGB(205, 225, 232)
-	subLabel.TextScaled = true
-	subLabel.Parent = billboard
-
-	return model, humanoid, rightShoulder
-end
-
-local function start_miner(parent: Instance)
-	local model, humanoid, shoulder = build_miner(parent)
-	local root = model.PrimaryPart
-	if not root then
-		warn("[server] Mica has no primary part; skipping her walk")
-		return
-	end
-	local restC0 = shoulder.C0
-	local swingC0 = restC0 * CFrame.Angles(math.rad(-72), 0, 0)
-	local leftHip = model:FindFirstChild("Left Hip") :: Motor6D?
-	local rightHip = model:FindFirstChild("Right Hip") :: Motor6D?
-	local leftHipRest = leftHip and leftHip.C0
-	local rightHipRest = rightHip and rightHip.C0
-	local route = {
-		-- Start with a real move, not the spawn point: a zero-length MoveTo made
-		-- the first four seconds look like a broken walker in the inspector.
-		Vector3.new(4, 3, 6),
-		Vector3.new(-4, 3, 7),
-		Vector3.new(-7, 3, 10),
-		Vector3.new(7, 3, 8),
-	}
-
-	task.spawn(function()
-		local phase = 0
-		while model.Parent do
-			local delta = task.wait()
-			phase += delta * 7
-			if leftHip and rightHip and leftHipRest and rightHipRest then
-				leftHip.C0 = leftHipRest * CFrame.Angles(math.rad(math.sin(phase) * 24), 0, 0)
-				rightHip.C0 = rightHipRest * CFrame.Angles(math.rad(-math.sin(phase) * 24), 0, 0)
+local function npc_strike_at(position: Vector3): boolean
+	-- The crew's strike is decorative, not a player reward. It still uses the real
+	-- vein state and hit count so the visible mining loop is honest.
+	local nearest: Deposit? = nil
+	local best = 9
+	for _, deposit in deposits do
+		if deposit.active then
+			local dx = position.X - deposit.core.Position.X
+			local dz = position.Z - deposit.core.Position.Z
+			local gap = math.sqrt(dx * dx + dz * dz)
+			if gap <= best then
+				nearest = deposit
+				best = gap
 			end
 		end
-	end)
-
-	task.spawn(function()
-		local index = 1
-		while model.Parent and humanoid.Parent and humanoid.Health > 0 do
-			local target = route[index]
-			local distance = (target - root.Position).Magnitude
-			local tween = TweenService:Create(
-				root,
-				TweenInfo.new(math.max(0.8, distance / 5), Enum.EasingStyle.Linear),
-				{ CFrame = CFrame.new(target) }
-			)
-			tween:Play()
-			tween.Completed:Wait()
-
-			local nearest: Deposit? = nil
-			local best = 8
-			for _, deposit in deposits do
-				if deposit.active then
-					local gap = (root.Position - deposit.core.Position).Magnitude
-					if gap <= best then
-						nearest = deposit
-						best = gap
-					end
-				end
-			end
-
-			if nearest then
-				for swing = 1, 3 do
-					if not model.Parent then
-						break
-					end
-					TweenService:Create(shoulder, TweenInfo.new(0.16), { C0 = swingC0 }):Play()
-					task.wait(0.2)
-					npc_strike(nearest)
-					TweenService:Create(shoulder, TweenInfo.new(0.22), { C0 = restC0 }):Play()
-					task.wait(swing == 3 and 1.2 or 0.5)
-				end
-			end
-
-			index = index % #route + 1
-		end
-	end)
+	end
+	if nearest then
+		return npc_strike(nearest)
+	end
+	return false
 end
 
-local function make_part(size: Vector3, position: Vector3, color: Color3, material: Enum.Material, parent: Instance): Part
+function make_part(size: Vector3, position: Vector3, color: Color3, material: Enum.Material, parent: Instance): Part
 	local part = Instance.new("Part")
 	part.Size = size
 	part.Position = position
@@ -617,9 +1236,10 @@ local function build_cave_props(parent: Instance): Folder
 	return folder
 end
 
-local function make_deposit(position: Vector3, parent: Instance): Deposit
+local function make_deposit(position: Vector3, parent: Instance, territory: string, tier: string?): Deposit
 	local model = Instance.new("Model")
 	model.Name = "CrystalVein"
+	model:SetAttribute("TerritoryId", territory)
 	model.Parent = parent
 
 	local core = make_part(
@@ -678,13 +1298,61 @@ local function make_deposit(position: Vector3, parent: Instance): Deposit
 	sparkles.Color = ColorSequence.new(core.Color)
 	sparkles.Parent = core
 
-	local prompt = Instance.new("ProximityPrompt")
-	prompt.ActionText = "Mine"
-	prompt.ObjectText = "Crystal vein"
-	prompt.HoldDuration = 0.65
-	prompt.MaxActivationDistance = 12
-	prompt.RequiresLineOfSight = false
-	prompt.Parent = core
+	-- A world-space HP strip replaces the old hold-E prompt. Players can read the
+	-- remaining swings from anywhere they can see the vein, and the final crack is the
+	-- only thing that pays the gem.
+	local billboard = Instance.new("BillboardGui")
+	billboard.Name = "VeinStatus"
+	billboard.Size = UDim2.fromOffset(104, 24)
+	billboard.StudsOffset = Vector3.new(0, 3.4, 0)
+	billboard.AlwaysOnTop = true
+	billboard.MaxDistance = 45
+	billboard.LightInfluence = 0
+	billboard.Parent = core
+
+	local barBack = Instance.new("Frame")
+	barBack.Name = "Back"
+	barBack.Size = UDim2.fromScale(1, 1)
+	barBack.BackgroundColor3 = Color3.fromRGB(8, 12, 20)
+	barBack.BackgroundTransparency = 0.12
+	barBack.BorderSizePixel = 0
+	barBack.ClipsDescendants = true
+	barBack.Parent = billboard
+
+	local barCorner = Instance.new("UICorner")
+	barCorner.CornerRadius = UDim.new(0, 5)
+	barCorner.Parent = barBack
+
+	local barFill = Instance.new("Frame")
+	barFill.Name = "Fill"
+	barFill.Size = UDim2.fromScale(1, 1)
+	barFill.BackgroundColor3 = core.Color
+	barFill.BorderSizePixel = 0
+	barFill.Parent = barBack
+
+	local barLabel = Instance.new("TextLabel")
+	barLabel.Name = "Label"
+	barLabel.BackgroundTransparency = 1
+	barLabel.Size = UDim2.fromScale(1, 1)
+	barLabel.Font = Enum.Font.GothamBold
+	barLabel.Text = "Crystal vein 4/4"
+	barLabel.TextColor3 = Color3.fromRGB(238, 244, 248)
+	barLabel.TextSize = 11
+	barLabel.TextStrokeTransparency = 0.35
+	barLabel.ZIndex = 2
+	barLabel.Parent = barBack
+
+	local burst = Instance.new("ParticleEmitter")
+	burst.Name = "ChipBurst"
+	burst.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+	burst.Rate = 0
+	burst.Lifetime = NumberRange.new(0.25, 0.65)
+	burst.Speed = NumberRange.new(4, 8)
+	burst.SpreadAngle = Vector2.new(65, 65)
+	burst.Size = NumberSequence.new(0.18)
+	burst.LightEmission = 1
+	burst.Color = ColorSequence.new(core.Color)
+	burst.Parent = core
 
 	local swing = Sfx.make(SoundAssets, core, "PickaxeSwing", new_sound, TAPERED)
 	local impact = Sfx.make(SoundAssets, core, "PickaxeImpact", new_sound, TAPERED)
@@ -692,31 +1360,26 @@ local function make_deposit(position: Vector3, parent: Instance): Deposit
 
 	local deposit: Deposit = {
 		core = core,
-		prompt = prompt,
 		light = light,
 		sparkles = sparkles,
+		burst = burst,
+		billboard = billboard,
+		barFill = barFill,
+		barLabel = barLabel,
 		swing = swing,
 		impact = impact,
 		breakSound = breakSound,
 		active = true,
 		hits = DEPOSIT_HITS,
+		playerHits = {},
 		token = 0,
 		rarity = "Common",
+		territory = territory,
+		tier = tier,
+		material = Atlas.material(territory, "Common"),
 		baseColor = core.Color,
 	}
-	paint_deposit(deposit, Mining.roll_rarity(rng:NextNumber()))
-
-	prompt.Triggered:Connect(function(player)
-		local character = player.Character
-		local root = character and character:FindFirstChild("HumanoidRootPart")
-		if not root or not root:IsA("BasePart") then
-			return
-		end
-		if (root.Position - core.Position).Magnitude > 14 then
-			return
-		end
-		mine_deposit(player, deposit)
-	end)
+	paint_deposit(deposit, roll_deposit_rarity(deposit))
 
 	return deposit
 end
@@ -746,7 +1409,7 @@ local function build_shop(parent: Instance, position: Vector3)
 	prompt.MaxActivationDistance = 14
 	prompt.RequiresLineOfSight = false
 	prompt.Parent = pad
-	shopPrompt = prompt
+	table.insert(shopPrompts, prompt)
 	local purchase = Sfx.make(SoundAssets, pad, "PadPurchase", new_sound, TAPERED)
 
 	prompt.Triggered:Connect(function(player)
@@ -766,13 +1429,393 @@ local function build_shop(parent: Instance, position: Vector3)
 		state.gems -= cost
 		state.pickaxe += 1
 		state.dirty = true
+		local character = player.Character
+		local backpack = player:FindFirstChildOfClass("Backpack")
+		local tool = (character and character:FindFirstChild("Pickaxe")) or (backpack and backpack:FindFirstChild("Pickaxe"))
+		if tool and tool:IsA("Tool") then
+			tool:SetAttribute("PickaxeLevel", state.pickaxe)
+			tool:SetAttribute("PickaxeTier", ToolCatalog.pickaxe_tier(state.pickaxe).name)
+		end
+		local newTools = sync_tools(player, state)
 		publish(player, state)
+		if #newTools > 0 then
+			notify(player, state, "Tool unlocked: " .. table.concat(newTools, ", "))
+		end
 		purchase:Play()
 		announce(player, state, string.format("Pickaxe Lv %d — power %.2fx", state.pickaxe, power_of(state)))
 		pad.Color = Color3.new(1, 1, 1)
 		task.delay(0.1, function()
 			pad.Color = Color3.fromRGB(28, 40, 56)
 		end)
+	end)
+end
+
+-- -------------------------------------------------------------------- travel
+-- The five expedition gates are ordinary server-owned pads. The level check happens
+-- here, never on the client, and the arrival point comes from the built map rather than
+-- from a coordinate in the prompt.
+local deep_spawn_for: (string) -> Vector3?
+local move_to: (Player, Vector3) -> ()
+
+local function respawn_at(player: Player, state: State)
+	if state.zone == "cinder" then
+		local tier = Deepworks.tiers()[math.clamp(state.depthTier, 1, #Deepworks.tiers())]
+		local deepSpawn = tier and deep_spawn_for(tier.id) or nil
+		if deepSpawn then
+			move_to(player, deepSpawn)
+			return
+		end
+	end
+	local spawn_point = territory_spawns[state.territory]
+	local character = player.Character
+	if not spawn_point or not character then
+		return
+	end
+	character:PivotTo(CFrame.new(spawn_point + Vector3.new(0, 3, 0)))
+	local root = character:FindFirstChild("HumanoidRootPart")
+	if root and root:IsA("BasePart") then
+		root.AssemblyLinearVelocity = Vector3.zero
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		humanoid.Jump = false
+	end
+	local respawn_part = territory_spawn_parts[state.territory]
+	if respawn_part then
+		player.RespawnLocation = respawn_part
+	end
+end
+
+local function travel_to(player: Player, destination: string)
+	local state = states[player]
+	if not state or not player.Character then
+		return
+	end
+	local allowed, reason = Atlas.can_enter(destination, state.pickaxe)
+	local territory = Atlas.by_id(destination)
+	if not allowed or not territory then
+		announce(player, state, reason)
+		return
+	end
+	if state.territory == destination then
+		notify(player, state, string.format("You are already in %s", territory.name))
+		return
+	end
+
+	state.territory = destination
+	local first_visit = Persistence.visit(state, destination)
+	state.dirty = true
+	publish(player, state)
+	respawn_at(player, state)
+
+	local message = if first_visit
+		then string.format("%s — first expedition", territory.name)
+		else string.format("Back in %s", territory.name)
+	announce(player, state, message)
+	print(string.format("[server] %s travelled to %s (pickaxe %d)", player.Name, destination, state.pickaxe))
+end
+
+local function build_travel_gate(
+	parent: Instance,
+	destination: string,
+	at: Vector3,
+	yaw: number
+)
+	local territory = Atlas.require(destination)
+	local color = Color3.fromRGB(territory.accent[1], territory.accent[2], territory.accent[3])
+	local model = Instance.new("Model")
+	model.Name = "ExpeditionGate_" .. destination
+	model:SetAttribute("Destination", destination)
+	model:SetAttribute("RequiredPickaxe", territory.level)
+	model:SetAttribute("GateRole", "AtlasTravel")
+	model.Parent = parent
+
+	local apron = make_part(
+		Vector3.new(16, 0.24, 13),
+		at + Vector3.new(0, 0.12, 0),
+		Color3.fromRGB(45, 50, 62),
+		Enum.Material.Slate,
+		model
+	)
+	apron.Name = "TravelApron"
+	apron.CanCollide = true
+
+	MapKit.arch(model, "GateArch", at, yaw, 12, 12, Color3.fromRGB(66, 70, 82))
+
+	local pad = make_part(Vector3.new(7, 0.5, 7), at + Vector3.new(0, 0.45, 0), color, Enum.Material.Neon, model)
+	pad.Name = "TravelPad"
+	pad.CanCollide = true
+	pad.Transparency = 0.15
+	local light = Instance.new("PointLight")
+	light.Range = 14
+	light.Brightness = 1.2
+	light.Color = color
+	light.Parent = pad
+
+	local lintel = model:FindFirstChild("Lintel", true)
+	if lintel and lintel:IsA("BasePart") then
+		local billboard = Instance.new("BillboardGui")
+		billboard.Name = "GateSign"
+		billboard.Size = UDim2.fromOffset(250, 72)
+		billboard.StudsOffset = Vector3.new(0, 1.5, 0)
+		billboard.AlwaysOnTop = true
+		billboard.MaxDistance = 150
+		billboard.Parent = lintel
+
+		local title = Instance.new("TextLabel")
+		title.BackgroundTransparency = 1
+		title.Size = UDim2.fromScale(1, 0.58)
+		title.Font = Enum.Font.GothamBlack
+		title.Text = string.upper(territory.name)
+		title.TextColor3 = color
+		title.TextStrokeTransparency = 0.35
+		title.TextScaled = true
+		title.Parent = billboard
+
+		local requirement = Instance.new("TextLabel")
+		requirement.Position = UDim2.fromScale(0, 0.58)
+		requirement.Size = UDim2.fromScale(1, 0.36)
+		requirement.BackgroundTransparency = 1
+		requirement.Font = Enum.Font.GothamBold
+		requirement.Text = if territory.level <= 1 then "OPEN EXPEDITION" else string.format("PICKAXE LV %d", territory.level)
+		requirement.TextColor3 = Color3.fromRGB(222, 232, 242)
+		requirement.TextScaled = true
+		requirement.Parent = billboard
+	end
+
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.ActionText = "Travel"
+	prompt.ObjectText = territory.name
+	prompt.HoldDuration = 0.4
+	prompt.MaxActivationDistance = 13
+	prompt.RequiresLineOfSight = false
+	prompt.Parent = pad
+	prompt.Triggered:Connect(function(player)
+		-- The prompt fires on the client, so recheck the player is actually standing on
+		-- this pad before moving them; a spoofed trigger must not become free travel.
+		local character = player.Character
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		if not root or not root:IsA("BasePart") or (root.Position - pad.Position).Magnitude > 16 then
+			return
+		end
+		travel_to(player, destination)
+	end)
+end
+
+-- Every territory gets a real SpawnLocation so a death never sends a player back to the
+-- quarry from the far side of the atlas. They are invisible; the stone arrival ring is the art.
+local function build_respawn_points(world: Instance, quarry_spawn: Instance?)
+	local folder = Instance.new("Folder")
+	folder.Name = "AtlasSpawns"
+	folder.Parent = world
+	for _, territory in Atlas.list() do
+		local spawn_point = territory_spawns[territory.id]
+		if territory.id == "quarry" then
+			-- Reuse the static SpawnLocation: a second enabled spawn here would make the
+			-- default arrival random instead of the courtyard.
+			if quarry_spawn and quarry_spawn:IsA("SpawnLocation") then
+				territory_spawn_parts.quarry = quarry_spawn
+			end
+		elseif spawn_point then
+			local spawn = Instance.new("SpawnLocation")
+			spawn.Name = "AtlasSpawn_" .. territory.id
+			spawn.Size = Vector3.new(8, 1, 8)
+			spawn.Position = spawn_point - Vector3.new(0, 0.5, 0)
+			spawn.Anchored = true
+			spawn.CanCollide = false
+			spawn.Transparency = 1
+			spawn.Neutral = true
+			spawn.Duration = 0
+			-- Disabled so Roblox never picks an expedition spawn for a joining player. The
+			-- server still assigns it as RespawnLocation after travel, and CharacterAdded
+			-- teleports the body to the saved territory either way.
+			spawn.Enabled = false
+			spawn.AllowTeamChangeOnTouch = false
+			spawn:SetAttribute("TerritoryId", territory.id)
+			spawn.Parent = folder
+			territory_spawn_parts[territory.id] = spawn
+		end
+	end
+end
+
+-- ------------------------------------------------------------------ cinder descent
+function deep_spawn_for(tierId: string): Vector3?
+	if not deepBuild then
+		return nil
+	end
+	local spawn = deepBuild.spawns[tierId]
+	return if spawn then spawn + Vector3.new(0, 3, 0) else nil
+end
+
+function move_to(player: Player, position: Vector3): ()
+	local character = player.Character
+	if not character then
+		return
+	end
+	character:PivotTo(CFrame.new(position))
+	local root = character:FindFirstChild("HumanoidRootPart")
+	if root and root:IsA("BasePart") then
+		root.AssemblyLinearVelocity = Vector3.zero
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		humanoid.Jump = false
+	end
+end
+
+function cutscene_for(player: Player, state: State, sceneId: string, focus: Vector3?): ()
+	if not Cutscenes.by_id(sceneId) then
+		return
+	end
+	state.actionSerial += 1
+	local at = focus or Vector3.zero
+	player:SetAttribute(
+		"CutsceneEvent",
+		string.format("%s|%d|%.2f|%.2f|%.2f", sceneId, state.actionSerial, at.X, at.Y, at.Z)
+	)
+end
+
+local function travel_to_cinder(player: Player, state: State)
+	if state.zone == "cinder" then
+		notify(player, state, "You are already in the Cinder Descent")
+		return
+	end
+	local allowed, reason = ToolCatalog.can_enter_deep(state.pickaxe)
+	if not allowed then
+		announce(player, state, reason)
+		return
+	end
+	local spawn = deep_spawn_for("ember")
+	if not spawn then
+		announce(player, state, "The Cinder lift is not commissioned")
+		return
+	end
+	state.zone = "cinder"
+	state.depthTier = 1
+	state.dirty = true
+	publish(player, state)
+	move_to(player, spawn)
+	cutscene_for(player, state, "CinderDescent")
+	announce(player, state, "The Cinder Descent — Ember Shelf")
+end
+
+local function leave_cinder(player: Player, state: State)
+	if state.zone ~= "cinder" then
+		return
+	end
+	state.zone = "surface"
+	state.depthTier = 0
+	state.dirty = true
+	publish(player, state)
+	respawn_at(player, state)
+	announce(player, state, string.format("Back in %s", Atlas.require(state.territory).name))
+end
+
+local function use_deep_lift(player: Player, state: State, lift: any)
+	if state.zone ~= "cinder" then
+		return
+	end
+	if state.depthTier ~= (if lift.fromTier == "ember" then 1 elseif lift.fromTier == "grotto" then 2 else 3) then
+		notify(player, state, "That lift is on another tier")
+		return
+	end
+	if lift.toTier == "surface" then
+		leave_cinder(player, state)
+		return
+	end
+	local spawn = deep_spawn_for(lift.toTier)
+	if not spawn then
+		notify(player, state, "That lift has no arrival platform")
+		return
+	end
+	state.depthTier = if lift.toTier == "ember" then 1 elseif lift.toTier == "grotto" then 2 else 3
+	state.dirty = true
+	publish(player, state)
+	move_to(player, spawn)
+	if lift.toTier == "core" then
+		cutscene_for(player, state, "LavaGolem")
+	end
+	announce(player, state, string.format("Cinder Descent — %s", Deepworks.require(lift.toTier).name))
+end
+
+local function add_deep_lift_prompt(pad: BasePart, lift: any)
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "DeepLiftPrompt"
+	prompt.ActionText = if lift.toTier == "surface" then "Return" else "Descend"
+	prompt.ObjectText = lift.label
+	prompt.HoldDuration = 0.35
+	prompt.MaxActivationDistance = 13
+	prompt.RequiresLineOfSight = false
+	prompt.Parent = pad
+	prompt.Triggered:Connect(function(player)
+		local state = states[player]
+		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		if not state or not root or not root:IsA("BasePart") or (root.Position - pad.Position).Magnitude > 17 then
+			return
+		end
+		use_deep_lift(player, state, lift)
+	end)
+end
+
+local function build_deep_gate(parent: Instance)
+	local model = Instance.new("Model")
+	model.Name = "CinderDescentGate"
+	model:SetAttribute("DeepGate", true)
+	model.Parent = parent
+	local at = Vector3.new(28, 0, 72)
+	MapKit.arch(model, "DeepGateArch", at, math.rad(8), 15, 12, Color3.fromRGB(74, 58, 54))
+	local pad = make_part(Vector3.new(9, 0.6, 9), at + Vector3.new(0, 0.35, 0), Color3.fromRGB(255, 142, 82), Enum.Material.Neon, model)
+	pad.Name = "DeepGatePad"
+	pad.Transparency = 0.22
+	local marker = make_part(Vector3.new(1.4, 5, 1.4), at + Vector3.new(0, 3, 0), Color3.fromRGB(255, 196, 112), Enum.Material.Neon, model)
+	marker.Name = "DeepGateMarker"
+	marker.CanCollide = false
+	local light = Instance.new("PointLight")
+	light.Range = 26
+	light.Brightness = 1.8
+	light.Color = Color3.fromRGB(255, 154, 82)
+	light.Parent = marker
+
+	local billboard = Instance.new("BillboardGui")
+	billboard.Name = "DeepGateSign"
+	billboard.Size = UDim2.fromOffset(260, 76)
+	billboard.StudsOffset = Vector3.new(0, 2, 0)
+	billboard.AlwaysOnTop = true
+	billboard.MaxDistance = 180
+	billboard.Parent = marker
+	local title = Instance.new("TextLabel")
+	title.BackgroundTransparency = 1
+	title.Size = UDim2.fromScale(1, 0.62)
+	title.Font = Enum.Font.GothamBlack
+	title.Text = "CINDER DESCENT"
+	title.TextColor3 = Color3.fromRGB(255, 190, 112)
+	title.TextScaled = true
+	title.Parent = billboard
+	local sub = Instance.new("TextLabel")
+	sub.BackgroundTransparency = 1
+	sub.Position = UDim2.fromScale(0, 0.62)
+	sub.Size = UDim2.fromScale(1, 0.34)
+	sub.Font = Enum.Font.GothamBold
+	sub.Text = string.format("PICKAXE LV %d · THREE TIERS", ToolCatalog.deep_requirement())
+	sub.TextColor3 = Color3.fromRGB(230, 216, 202)
+	sub.TextScaled = true
+	sub.Parent = billboard
+
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "DeepGatePrompt"
+	prompt.ActionText = "Descend"
+	prompt.ObjectText = "Cinder Descent"
+	prompt.HoldDuration = 0.45
+	prompt.MaxActivationDistance = 14
+	prompt.RequiresLineOfSight = false
+	prompt.Parent = pad
+	prompt.Triggered:Connect(function(player)
+		local state = states[player]
+		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		if not state or not root or not root:IsA("BasePart") or (root.Position - pad.Position).Magnitude > 18 then
+			return
+		end
+		travel_to_cinder(player, state)
 	end)
 end
 
@@ -785,6 +1828,9 @@ local function build_world()
 	local world = Instance.new("Folder")
 	world.Name = "HiddenGemsWorld"
 	world.Parent = workspace
+	-- v53 Cinder Descent pass: three territories plus the deep expedition, cards and tools.
+	world:SetAttribute("BuildVersion", BUILD_VERSION)
+	world:SetAttribute("AtlasTerritories", Atlas.count())
 
 	-- The floor and spawn are static Workspace children, so a script failure can never leave
 	-- the server with no ground and no character. Keep them out of HiddenGemsWorld: that
@@ -793,14 +1839,14 @@ local function build_world()
 	if fallbackFloor and fallbackFloor:IsA("Part") then
 		fallbackFloor.Anchored = true
 		fallbackFloor.CanCollide = true
-		fallbackFloor.Color = Color3.fromRGB(56, 98, 74)
-		fallbackFloor.Material = Enum.Material.Grass
+		fallbackFloor.Color = Color3.fromRGB(43, 47, 60)
+		fallbackFloor.Material = Enum.Material.Slate
 	else
 		local ground = make_part(
 			Vector3.new(260, 2, 260),
 			Vector3.new(0, -1, 0),
-			Color3.fromRGB(56, 98, 74),
-			Enum.Material.Grass,
+			Color3.fromRGB(43, 47, 60),
+			Enum.Material.Slate,
 			workspace
 		)
 		ground.Name = "FallbackFloor"
@@ -813,7 +1859,7 @@ local function build_world()
 		fallbackSpawn.Enabled = true
 		fallbackSpawn.Neutral = true
 		fallbackSpawn.Duration = 0
-		fallbackSpawn.Color = Color3.fromRGB(70, 90, 120)
+		fallbackSpawn.Color = Color3.fromRGB(47, 59, 77)
 		fallbackSpawn.Material = Enum.Material.Slate
 	else
 		local spawn = Instance.new("SpawnLocation")
@@ -822,85 +1868,34 @@ local function build_world()
 		spawn.Anchored = true
 		spawn.Neutral = true
 		spawn.Duration = 0
-		spawn.Color = Color3.fromRGB(70, 90, 120)
+		spawn.Color = Color3.fromRGB(47, 59, 77)
 		spawn.Material = Enum.Material.Slate
 		spawn.TopSurface = Enum.SurfaceType.Smooth
 		spawn.Name = "FallbackSpawn"
 		spawn.Parent = workspace
 	end
 
-	-- Path tiles and spawn pylons match the edit-view StaticMap. They are visual only.
-	for _, z in ipairs({ 14, 10, 6 }) do
-		local path = make_part(
-			Vector3.new(4, 0.2, 4),
-			Vector3.new(0, 0.1, z),
-			Color3.fromRGB(107, 97, 82),
-			Enum.Material.Slate,
-			world
-		)
-		path.Name = "Path"
-	end
-	for _, x in ipairs({ -7, 7 }) do
-		local pylon = make_part(
-			Vector3.new(1, 4, 1),
-			Vector3.new(x, 2, 18),
-			Color3.fromRGB(70, 220, 255),
-			Enum.Material.Neon,
-			world
-		)
-		pylon.Name = "SpawnPylon"
-		pylon.CanCollide = false
+	-- The map is a separate module so the quarry, tunnel, camp and mesh loading can be
+	-- inspected without reading the gameplay state machine. A failed map build must not
+	-- take the veins or player state with it: keep going on the safety floor.
+	local mapOk, builtMap = pcall(WorldMap.build, world)
+	local scenery: any = nil
+	if mapOk then
+		scenery = builtMap
+		pickaxe_template = scenery.pickaxe
+	else
+		pickaxe_template = nil
+		warn("[server] map build failed; keeping the safety floor: " .. tostring(builtMap))
 	end
 
-	-- Mine mouth and rails: the same shapes are in the edit-view StaticMap.
-	for _, x in ipairs({ -7, 7 }) do
-		local pillar = make_part(
-			Vector3.new(6, 12, 6),
-			Vector3.new(x, 6, -42),
-			Color3.fromRGB(41, 36, 33),
-			Enum.Material.Rock,
-			world
-		)
-		pillar.Name = "MinePillar"
-	end
-	local lintel = make_part(
-		Vector3.new(20, 3, 6),
-		Vector3.new(0, 12.5, -42),
-		Color3.fromRGB(51, 43, 38),
-		Enum.Material.Rock,
-		world
-	)
-	lintel.Name = "MineLintel"
-	local opening = make_part(
-		Vector3.new(12, 10, 1),
-		Vector3.new(0, 5, -39.2),
-		Color3.fromRGB(8, 10, 15),
-		Enum.Material.Rock,
-		world
-	)
-	opening.Name = "MineOpening"
-	opening.CanCollide = false
-	for _, x in ipairs({ -2, 2 }) do
-		local rail = make_part(
-			Vector3.new(0.4, 0.2, 54),
-			Vector3.new(x, 0.2, -9),
-			Color3.fromRGB(89, 97, 107),
-			Enum.Material.Metal,
-			world
-		)
-		rail.Name = "MineRail"
-		rail.CanCollide = false
-	end
-	for index = 1, 9 do
-		local tie = make_part(
-			Vector3.new(4.8, 0.2, 0.8),
-			Vector3.new(0, 0.16, 16 - (index - 1) * 6),
-			Color3.fromRGB(77, 54, 31),
-			Enum.Material.Wood,
-			world
-		)
-		tie.Name = "RailTie"
-		tie.CanCollide = false
+	local templates: MapKit.TemplateMap = if scenery then scenery.templates else {}
+
+	-- Quarry arrival state. FallbackSpawn is static, so it is also the quarry respawn point.
+	territory_spawns.quarry = Vector3.new(0, 0, 18)
+	territory_floors.quarry = 0
+	local quarrySpawn = workspace:FindFirstChild("FallbackSpawn")
+	if quarrySpawn and quarrySpawn:IsA("SpawnLocation") then
+		territory_spawn_parts.quarry = quarrySpawn
 	end
 
 	local ringPositions = {
@@ -911,96 +1906,268 @@ local function build_world()
 		Vector3.new(28, 0, -7),
 		Vector3.new(4, 0, 4),
 	}
-	for _, position in ringPositions do
-		table.insert(deposits, make_deposit(position, world))
+	for _, at in ringPositions do
+		table.insert(deposits, make_deposit(at, world, "quarry"))
+	end
+
+	-- The surface wilds extend the quarry territory through its new south gate. A failed
+	-- expansion must not stop the quarry, gates or saves from coming up.
+	local wildsOk, wildsBuilt = pcall(Wilds.build, world, templates)
+	local wildsVeinCount = 0
+	if wildsOk then
+		for _, at in wildsBuilt.veins do
+			table.insert(deposits, make_deposit(at, wildsBuilt.folder, "quarry"))
+		end
+		wildsVeinCount = #wildsBuilt.veins
+		world:SetAttribute("WildsBiomes", #wildsBuilt.biomes)
+		world:SetAttribute("WildsVeinCount", wildsVeinCount)
+	else
+		warn("[server] Verdant Wilds build failed; the quarry stays playable: " .. tostring(wildsBuilt))
+	end
+
+	-- Wildlife is cosmetic, but it is part of the frontier's readability: the meadow,
+	-- pines, lake, reef and sky each get a deterministic resident creature. A failure is
+	-- isolated so mining and vehicles still come up.
+	local wildlifeOk, wildlifeBuilt = pcall(Wildlife.build, world)
+	if wildlifeOk then
+		world:SetAttribute("WildlifeSpecies", 6)
+		world:SetAttribute("WildlifeCount", wildlifeBuilt:GetAttribute("CreatureCount"))
+	else
+		warn("[server] Wildlife build failed; the frontier stays playable: " .. tostring(wildlifeBuilt))
 	end
 
 	build_shop(world, Vector3.new(22, 0, 20))
-	start_miner(world)
-
-	-- Low rocks around the rim: silhouette, no gameplay.
-	for i = 1, 10 do
-		local angle = (i / 10) * math.pi * 2
-		local radius = 46 + (i % 3) * 5
-		local rock = make_part(
-			Vector3.new(6 + i % 3, 4 + i % 4, 6),
-			Vector3.new(math.cos(angle) * radius, 1.5, math.sin(angle) * radius),
-			Color3.fromRGB(52, 58, 70),
-			Enum.Material.Rock,
-			world
-		)
-		rock.CFrame = rock.CFrame * CFrame.Angles(0, angle, 0.12)
-	end
-
 	build_cave_props(world)
 
-	local signPart = make_part(Vector3.new(1, 1, 1), Vector3.new(0, 10, 10), Color3.new(1, 1, 1), Enum.Material.SmoothPlastic, world)
-	signPart.Transparency = 1
-	signPart.CanCollide = false
-
-	local billboard = Instance.new("BillboardGui")
-	billboard.Name = "Title"
-	billboard.Size = UDim2.fromScale(34, 10)
-	billboard.StudsOffset = Vector3.new(0, 4, 0)
-	billboard.AlwaysOnTop = true
-	billboard.MaxDistance = 140
-	billboard.Parent = signPart
-
-	local title = Instance.new("TextLabel")
-	title.Size = UDim2.fromScale(1, 0.62)
-	title.BackgroundTransparency = 1
-	title.Font = Enum.Font.GothamBold
-	title.Text = "HIDDEN GEMS"
-	title.TextColor3 = Color3.fromRGB(255, 214, 110)
-	title.TextScaled = true
-	title.Parent = billboard
-
-	local subtitle = Instance.new("TextLabel")
-	subtitle.Position = UDim2.fromScale(0, 0.62)
-	subtitle.Size = UDim2.fromScale(1, 0.3)
-	subtitle.BackgroundTransparency = 1
-	subtitle.Font = Enum.Font.Gotham
-	subtitle.Text = "mine the veins · grow your pickaxe · find the four"
-	subtitle.TextColor3 = Color3.fromRGB(210, 235, 245)
-	subtitle.TextScaled = true
-	subtitle.Parent = billboard
-
-	Lighting.ClockTime = 14.25
-	Lighting.Brightness = 2
-	Lighting.Ambient = Color3.fromRGB(74, 82, 100)
-	Lighting.OutdoorAmbient = Color3.fromRGB(96, 104, 122)
-	Lighting.FogEnd = 420
-	Lighting.FogColor = Color3.fromRGB(150, 185, 200)
-
-	if not Lighting:FindFirstChildOfClass("Atmosphere") then
-		local atmosphere = Instance.new("Atmosphere")
-		atmosphere.Density = 0.32
-		atmosphere.Haze = 1.2
-		atmosphere.Color = Color3.fromRGB(190, 220, 235)
-		atmosphere.Decay = Color3.fromRGB(104, 120, 150)
-		atmosphere.Parent = Lighting
+	-- Each expedition map is built independently. A failure leaves that territory's gate
+	-- unbuilt, while the quarry and the other territory keep running.
+	local gates: { { to: string, at: Vector3, yaw: number } } = {
+		{ to = "hollow", at = Vector3.new(-22, 0, 8), yaw = math.rad(90) },
+	}
+	local function build_expedition(builder: any, id: string, displayName: string)
+		local ok, built = pcall(builder.build, world, templates)
+		if not ok then
+			warn(string.format("[server] %s build failed; its gate stays closed: %s", displayName, tostring(built)))
+			return
+		end
+		territory_spawns[id] = built.spawn
+		territory_floors[id] = built.floorY
+		if built.hazardY then
+			territory_hazards[id] = built.hazardY
+		end
+		for _, at in built.veins do
+			-- Nest veins under their territory folder: the inspector (and anyone reading the
+			-- DataModel) can then count each expedition's six veins and HP bars directly.
+			table.insert(deposits, make_deposit(at, built.folder, id))
+		end
+		build_shop(world, built.upgrade)
+		for _, gate in built.gates do
+			table.insert(gates, gate)
+		end
+		print(string.format("[server] %s built: %d veins", displayName, #built.veins))
 	end
-	if not Lighting:FindFirstChildOfClass("BloomEffect") then
-		local bloom = Instance.new("BloomEffect")
-		bloom.Intensity = 0.35
-		bloom.Size = 24
+
+	build_expedition(HollowLanterns, "hollow", "Hollow Lanterns")
+	build_expedition(LostMeridian, "meridian", "Lost Meridian")
+
+	-- The Cinder Descent is a fourth landmark expedition, not a fourth Atlas roster.
+	-- It uses the same deposit factory but its own lift state and three-tier layout.
+	local deepOk, deepBuilt = pcall(CinderCore.build, world)
+	if deepOk then
+		deepBuild = deepBuilt
+		for _, at in deepBuild.veins do
+			local tier = Deepworks.tier_for_depth(at.Y)
+			table.insert(deposits, make_deposit(at, deepBuild.folder, "meridian", if tier then tier.id else nil))
+		end
+		world:SetAttribute("CinderTiers", #Deepworks.tiers())
+		world:SetAttribute("CinderVeinCount", #deepBuild.veins)
+		for _, lift in deepBuild.lifts do
+			local liftModel = deepBuild.folder:FindFirstChild("Lifts"):FindFirstChild("DeepLift_" .. lift.fromTier .. "_" .. lift.toTier)
+			local pad = liftModel and liftModel:FindFirstChild("LiftPad")
+			if pad and pad:IsA("BasePart") then
+				add_deep_lift_prompt(pad, lift)
+			end
+		end
+		local returnLift = deepBuild.folder:FindFirstChild("Lifts"):FindFirstChild("SurfaceReturnLift")
+		local returnPad = returnLift and returnLift:FindFirstChild("LiftPad")
+		if returnPad and returnPad:IsA("BasePart") then
+			add_deep_lift_prompt(returnPad, { fromTier = "ember", toTier = "surface", at = deepBuild.returnPad, label = "RETURN · VERDANT REACH" })
+		end
+		local bossPart = deepBuild.boss.PrimaryPart
+		if bossPart then
+			local bossPrompt = Instance.new("ProximityPrompt")
+			bossPrompt.Name = "WardenPrompt"
+			bossPrompt.ActionText = "Awaken"
+			bossPrompt.ObjectText = "The Abyssal Warden"
+			bossPrompt.HoldDuration = 1.1
+			bossPrompt.MaxActivationDistance = 18
+			bossPrompt.RequiresLineOfSight = false
+			bossPrompt.Parent = bossPart
+			bossPrompt.Triggered:Connect(function(player)
+				local state = states[player]
+				local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+				if not state or not root or not root:IsA("BasePart") or (root.Position - bossPart.Position).Magnitude > 22 then
+					return
+				end
+				if state.zone ~= "cinder" or state.depthTier ~= 3 then
+					notify(player, state, "The Warden only answers in the Molten Abyssal Core")
+					return
+				end
+				deepBuild.boss:SetAttribute("Dormant", false)
+				cutscene_for(player, state, "LavaGolem")
+				announce(player, state, "The Abyssal Warden wakes — the core is listening")
+			end)
+		end
+	else
+		warn("[server] Cinder Descent build failed; the Atlas remains playable: " .. tostring(deepBuilt))
+	end
+
+	build_deep_gate(world)
+
+	-- The Wilds garage is server-owned and starts empty; each terminal spawns one of the
+	-- three physical vehicles and assigns it to the player who paid the prompt.
+	local garageOk, garage = pcall(VehicleBay.build, world)
+	if not garageOk then
+		warn("[server] Wilds Garage build failed: " .. tostring(garage))
+	end
+
+	-- Gates are built only for territories that actually produced a spawn.
+	local gateFolder = Instance.new("Folder")
+	gateFolder.Name = "ExpeditionGates"
+	gateFolder.Parent = world
+	for _, gate in gates do
+		if territory_spawns[gate.to] then
+			build_travel_gate(gateFolder, gate.to, gate.at, gate.yaw)
+		end
+	end
+
+	build_respawn_points(world, quarrySpawn)
+
+	local crewOptions = {
+		pickaxe = pickaxe_template,
+		lantern = if scenery then scenery.templates.Lantern else nil,
+		on_strike = npc_strike_at,
+	}
+	local crewOk, crew = pcall(Characters.start, world, crewOptions)
+	if not crewOk then
+		warn("[server] crew build failed; the map and veins keep running: " .. tostring(crew))
+	end
+
+	-- Start in mid-morning, then run a seven-minute server-wide day/night cycle. The
+	-- headless inspector calls Boot.build_world too, so only live servers start the loop.
+	DayNight.apply(0.18)
+	if game.JobId ~= "" then
+		DayNight.start(420, 0.18)
+	end
+	Lighting.EnvironmentDiffuseScale = 0.42
+	Lighting.EnvironmentSpecularScale = 0.3
+	Lighting.GlobalShadows = true
+
+	local bloom = Lighting:FindFirstChildOfClass("BloomEffect")
+	if not bloom then
+		bloom = Instance.new("BloomEffect")
 		bloom.Parent = Lighting
 	end
+	bloom.Intensity = 0.55
+	bloom.Size = 28
+	bloom.Threshold = 1.05
+
+	local colorCorrection = Lighting:FindFirstChildOfClass("ColorCorrectionEffect")
+	if not colorCorrection then
+		colorCorrection = Instance.new("ColorCorrectionEffect")
+		colorCorrection.Parent = Lighting
+	end
+	colorCorrection.Brightness = 0
+	colorCorrection.Contrast = 0.08
+	colorCorrection.Saturation = -0.04
+	colorCorrection.TintColor = Color3.fromRGB(224, 236, 255)
+
+	print(
+		string.format(
+			"[server] World Atlas built: %d territories, %d veins (%d wilds), %d gates, 5 biomes",
+			Atlas.count(),
+							#deposits,
+				wildsVeinCount,
+				#gateFolder:GetChildren()
+		)
+	)
 end
 
 -- --------------------------------------------------------------------- join
-local function give_pickaxe(player: Player)
+type SwingTrack = {
+	animator: Animator,
+	rig: Enum.HumanoidRigType,
+	track: AnimationTrack,
+}
+
+-- One loaded track per player/rig, reused for every swing. Loading a fresh track
+-- on every click eventually hits the Animator's 256-track limit and the swing goes
+-- silent; this keeps the animation alive for the whole session.
+local swingTracks: { [Player]: SwingTrack } = {}
+
+local function play_swing_animation(player: Player, character: Model): ()
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if not humanoid then
+		return
+	end
+	local animator = humanoid:FindFirstChildOfClass("Animator")
+	if not animator then
+		return
+	end
+	local rig = humanoid.RigType
+	local cached = swingTracks[player]
+	if cached and cached.animator == animator and cached.rig == rig then
+		cached.track:Stop(0.05)
+		cached.track:Play(0.05)
+		return
+	end
+	if cached then
+		cached.track:Stop(0.05)
+		swingTracks[player] = nil
+	end
+	local animation = Instance.new("Animation")
+	animation.AnimationId = string.format(
+		"rbxassetid://%d",
+		if humanoid.RigType == Enum.HumanoidRigType.R6 then SWING_R6 else SWING_R15
+	)
+	local ok, track = pcall(function()
+		return animator:LoadAnimation(animation)
+	end)
+	animation:Destroy()
+	if not ok or not track then
+		warn("[server] player swing animation did not load: " .. tostring(track))
+		return
+	end
+	track.Priority = Enum.AnimationPriority.Action
+	track.Looped = false
+	track:Play(0.05)
+	swingTracks[player] = { animator = animator, rig = rig, track = track }
+end
+
+local function give_pickaxe(player: Player, level: number)
 	local backpack = player:FindFirstChildOfClass("Backpack")
 	if not backpack then
 		return
 	end
-	if backpack:FindFirstChild("Pickaxe") then
+	local existing = backpack:FindFirstChild("Pickaxe")
+	if not existing and player.Character then
+		existing = player.Character:FindFirstChild("Pickaxe")
+	end
+	if existing and existing:IsA("Tool") then
+		existing:SetAttribute("PickaxeLevel", level)
+		existing:SetAttribute("PickaxeTier", ToolCatalog.pickaxe_tier(level).name)
 		return
 	end
 
-	local tool = PickaxeFactory.new()
+	local tool = PickaxeFactory.new(pickaxe_template, level)
+	tool:SetAttribute("PickaxeTier", ToolCatalog.pickaxe_tier(level).name)
 	tool.Parent = backpack
 	tool.Activated:Connect(function()
+		local character = player.Character
+		if not character then
+			return
+		end
+		play_swing_animation(player, character)
 		try_mine(player)
 	end)
 end
@@ -1008,6 +2175,13 @@ end
 local function setup_player(player: Player)
 	if states[player] or loading[player] then
 		return
+	end
+	-- Assign the quarry before the DataStore wait: a slow save read must not let Roblox's
+	-- default spawn selection decide where a new player starts. Expedition spawns are
+	-- disabled, so Verdant Reach is the only enabled arrival.
+	local quarry_respawn = territory_spawn_parts.quarry
+	if quarry_respawn then
+		player.RespawnLocation = quarry_respawn
 	end
 	loading[player] = true
 	local state = load_state(player)
@@ -1036,17 +2210,25 @@ local function setup_player(player: Player)
 	announce(player, state, "Mine a glowing vein to find your first gem")
 
 	local function apply_character(character: Model)
+		swingTracks[player] = nil
 		local humanoid = character:WaitForChild("Humanoid")
 		if humanoid and humanoid:IsA("Humanoid") then
 			humanoid.WalkSpeed = 20
 			humanoid.JumpPower = 55
 		end
 		task.defer(function()
+			-- Place the body before any inventory wait, so a missing Backpack can never strand
+			-- the player at a stale or random spawn.
+			respawn_at(player, state)
 			local backpack = player:WaitForChild("Backpack", 5)
 			if not backpack then
 				return
 			end
-			give_pickaxe(player)
+			give_pickaxe(player, state.pickaxe)
+			local addedTools = sync_tools(player, state)
+			if #addedTools > 0 then
+				notify(player, state, "Tool unlocked: " .. table.concat(addedTools, ", "))
+			end
 			local tool = backpack:FindFirstChild("Pickaxe")
 			if tool and humanoid and humanoid:IsA("Humanoid") then
 				humanoid:EquipTool(tool)
@@ -1080,6 +2262,76 @@ local function autosave()
 	task.delay(SAVE_INTERVAL, autosave)
 end
 
+-- A player who slips off the ruins or clips out of the cavern is returned to that
+-- territory's arrival point instead of falling forever. This is a safety net, not a
+-- gameplay mechanic: the shaft bottom is below its hazard line and lifts the player out.
+local function watch_falls()
+	while true do
+		task.wait(1.5)
+		for player, state in pairs(states) do
+			local character = player.Character
+			local root = character and character:FindFirstChild("HumanoidRootPart")
+			if root and root:IsA("BasePart") then
+				if state.zone == "cinder" then
+					local tier = Deepworks.tiers()[math.clamp(state.depthTier, 1, #Deepworks.tiers())]
+					if tier and root.Position.Y < tier.y - 45 then
+						respawn_at(player, state)
+						notify(player, state, "The lift current pulls you back to the shelf")
+					end
+				else
+					local floor = territory_floors[state.territory] or -1
+					local hazard = territory_hazards[state.territory]
+					if root.Position.Y < floor - 60 or (hazard ~= nil and root.Position.Y < hazard) then
+						respawn_at(player, state)
+						notify(player, state, "The shaft current lifts you back to the rim")
+					end
+				end
+			end
+		end
+	end
+end
+
+local function distance_to_part(part: BasePart, point: Vector3): number
+	local localPoint = part.CFrame:PointToObjectSpace(point)
+	local half = part.Size / 2
+	local clamped = Vector3.new(
+		math.clamp(localPoint.X, -half.X, half.X),
+		math.clamp(localPoint.Y, -half.Y, half.Y),
+		math.clamp(localPoint.Z, -half.Z, half.Z)
+	)
+	return (localPoint - clamped).Magnitude
+end
+
+local function watch_heat()
+	while true do
+		task.wait(1.6)
+		if deepBuild then
+			for player, state in pairs(states) do
+				if state.zone == "cinder" and state.depthTier == 3 then
+					local character = player.Character
+					local root = character and character:FindFirstChild("HumanoidRootPart")
+					local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+					if root and root:IsA("BasePart") and humanoid and humanoid.Health > 0 then
+						for _, zone in deepBuild.heatZones do
+							-- Measure to the fissure's actual strip, not its centre: a 24-stud
+							-- fissure would otherwise stop burning only 25 studs from its middle.
+							if zone.Parent and distance_to_part(zone, root.Position) < 25 then
+								local petra = state.deck[1] == "petra"
+								humanoid:TakeDamage(if petra then 2 else 4)
+								if os.clock() - state.lastNotice > 4 then
+									state.lastNotice = os.clock()
+									notify(player, state, "Heat warning — move off the magma crust")
+								end
+								break
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+end
+
 local worldOk, worldErr = pcall(build_world)
 if not worldOk then
 	-- The static floor, spawn and edit-view map stay in Workspace, so players still land
@@ -1110,6 +2362,8 @@ end
 
 Players.PlayerRemoving:Connect(function(player)
 	loading[player] = nil
+	swingTracks[player] = nil
+	utilityLast[player] = nil
 	local state = states[player]
 	if state then
 		save_state(player, state)
@@ -1129,9 +2383,13 @@ if game.JobId ~= "" then
 end
 
 -- A headless Luau task has no live job and must not leave a scheduled save loop behind.
-if game.JobId ~= "" then
-	task.delay(SAVE_INTERVAL, autosave)
-end
-print("[server] Hidden Gems ready: six veins, one pickaxe pad, four original gems")
+	if game.JobId ~= "" then
+		task.delay(SAVE_INTERVAL, autosave)
+		task.spawn(watch_falls)
+		task.spawn(watch_heat)
+		VehicleBay.start()
+		Wildlife.start()
+	end
+print("[server] Hidden Gems ready: three territories, nine-biome frontier, Cinder Descent, cards, tools, five vehicles, wildlife, twelve original gems")
 
 return {}

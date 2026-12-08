@@ -101,6 +101,24 @@ check("negative gems clamp to zero", bad.gems == 0, tostring(bad.gems))
 check("pickaxe clamps to one", bad.pickaxe == 1, tostring(bad.pickaxe))
 check("unknown equipped clears", bad.equipped == nil)
 
+-- 5. visited territories are a travel log, validated against the Atlas.
+check("a new save starts in the quarry", bad.visited.quarry == true)
+local travelled = Persistence.load("player_7", {
+	get = function(_key: string): any
+		return { visited = { quarry = true, hollow = true, bogus = true, meridian = false } }
+	end,
+	set = function(_key: string, _value: any) end,
+}, nil)
+check("valid visits load", travelled.visited.quarry == true and travelled.visited.hollow == true)
+check("unknown visits are dropped", not travelled.visited.bogus)
+check("false visits are dropped", not travelled.visited.meridian)
+check("first visit marks dirty", Persistence.visit(travelled, "meridian") and travelled.dirty)
+check("new visit is recorded", travelled.visited.meridian == true)
+check("second visit is not a change", not Persistence.visit(travelled, "meridian"))
+check("unknown visit is ignored", not Persistence.visit(travelled, "bogus"))
+local saved = Persistence.snapshot(travelled)
+check("snapshot carries visits", saved.visited.meridian == true)
+
 local only_mica = Persistence.load("player_6", {
 	get = function(_key: string): any
 		return { discovered = { mica = true } }
@@ -108,6 +126,23 @@ local only_mica = Persistence.load("player_6", {
 	set = function(_key: string, _value: any) end,
 }, nil)
 check("load auto-equips the only discovered gem", only_mica.equipped == "mica")
+
+-- An explicit empty deck is the UI's "Party cleared" choice. A pre-deck save still gets
+-- the automatic starter party, but a cleared party must not refill on the next load.
+local cleared = Persistence.load("player_8", {
+	get = function(_key: string): any
+		return { discovered = { mica = true }, deck = {} }
+	end,
+	set = function(_key: string, _value: any) end,
+}, nil)
+check("an explicitly cleared deck stays cleared", #cleared.deck == 0, tostring(#cleared.deck))
+local old_save = Persistence.load("player_9", {
+	get = function(_key: string): any
+		return { discovered = { mica = true } }
+	end,
+	set = function(_key: string, _value: any) end,
+}, nil)
+check("a pre-deck save gets the starter party", #old_save.deck == 1 and old_save.deck[1] == "mica")
 
 print(string.format("%d checks failed", failures))
 if failures > 0 then

@@ -49,6 +49,14 @@ class StructureTests(unittest.TestCase):
             text = (ROOT / name).read_text(encoding="utf-8")
             self.assertGreater(len(text), 500, f"{name} looks empty")
 
+    def test_agent_contracts_keep_default_to_done(self) -> None:
+        for name in ("CLAUDE.md", "AGENTS.md", "README.md"):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            self.assertIn("Default to done", text, f"{name} lost the autonomy contract")
+            self.assertIn("maintain.py", text, f"{name} lost the upkeep gate")
+        self.assertTrue((ROOT / "scripts" / "maintain.py").is_file())
+        self.assertTrue((ROOT / "docs" / "tooling.md").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

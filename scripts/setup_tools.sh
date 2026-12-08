@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Install the Roblox build toolchain into lead-agent-system/.tools (Linux x86_64).
 #
-#   bash scripts/setup_tools.sh          # install rojo, luau and selene
+#   bash scripts/setup_tools.sh          # install rojo, luau, selene and yt-dlp
 #   bash scripts/setup_tools.sh rojo     # install one tool
 #
 # Binaries are pinned, downloaded from their GitHub releases and never committed:
 # `.tools/` is local build state, like `state/`. Re-run this after a fresh checkout.
-# Override a version with ROJO_VERSION / LUAU_VERSION / SELENE_VERSION.
+# Override a version with ROJO_VERSION / LUAU_VERSION / SELENE_VERSION / YTDLP_VERSION.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -14,6 +14,9 @@ TOOLS="$ROOT/.tools"
 ROJO_VERSION="${ROJO_VERSION:-v7.7.1}"
 LUAU_VERSION="${LUAU_VERSION:-0.749}"
 SELENE_VERSION="${SELENE_VERSION:-0.33.0}"
+# Optional no-key YouTube metadata reader. Pinned, but only used by research.
+YTDLP_VERSION="${YTDLP_VERSION:-2026.12.06}"
+YTDLP_SHA256="${YTDLP_SHA256:-72dc239eb5d7706361f166198753981d5353ef2d44672d0a5034a57ce595b26d}"
 
 mkdir -p "$TOOLS"
 
@@ -25,6 +28,7 @@ fi
 
 command -v curl >/dev/null || { echo "error: curl is required" >&2; exit 2; }
 command -v unzip >/dev/null || { echo "error: unzip is required" >&2; exit 2; }
+command -v sha256sum >/dev/null || { echo "error: sha256sum is required" >&2; exit 2; }
 
 # install_zip <url> <zip-name> <binary> [<binary>...]
 install_zip() {
@@ -49,7 +53,7 @@ install_zip() {
 
 wanted=("$@")
 if [ "${#wanted[@]}" -eq 0 ]; then
-  wanted=(rojo luau selene)
+  wanted=(rojo luau selene yt-dlp)
 fi
 
 for tool in "${wanted[@]}"; do
@@ -81,8 +85,24 @@ for tool in "${wanted[@]}"; do
           "selene.zip" selene
       fi
       ;;
+    yt-dlp)
+      if [ ! -x "$TOOLS/yt-dlp" ]; then
+        echo "fetching yt-dlp $YTDLP_VERSION"
+        curl -fsSL --retry 3 --retry-delay 2 \
+          "https://github.com/yt-dlp/yt-dlp/releases/download/$YTDLP_VERSION/yt-dlp" \
+          -o "$TOOLS/yt-dlp"
+        chmod 0755 "$TOOLS/yt-dlp"
+      fi
+      actual="$(sha256sum "$TOOLS/yt-dlp" | awk '{print $1}')"
+      if [ "$actual" != "$YTDLP_SHA256" ]; then
+        echo "error: yt-dlp checksum mismatch (expected $YTDLP_SHA256, got $actual); refusing to run it" >&2
+        rm -f "$TOOLS/yt-dlp"
+        exit 2
+      fi
+      echo "yt-dlp already installed: $("$TOOLS/yt-dlp" --version)"
+      ;;
     *)
-      echo "error: unknown tool '$tool' (expected rojo, luau or selene)" >&2
+      echo "error: unknown tool '$tool' (expected rojo, luau, selene or yt-dlp)" >&2
       exit 2
       ;;
   esac
@@ -97,5 +117,6 @@ for binary in "$TOOLS"/*; do
     luau) echo "  luau         $("$binary" --help 2>&1 | head -n 1)" ;;
     luau-analyze) echo "  luau-analyze $("$binary" --help 2>&1 | head -n 1)" ;;
     selene) echo "  selene       $("$binary" --version)" ;;
+    yt-dlp) echo "  yt-dlp       $("$binary" --version)" ;;
   esac
 done

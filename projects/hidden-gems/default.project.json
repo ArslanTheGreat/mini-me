@@ -7,6 +7,11 @@
     "$className": "DataModel",
     "Workspace": {
       "$className": "Workspace",
+      "$properties": {
+        "StreamingEnabled": true,
+        "StreamingMinRadius": 512,
+        "StreamingTargetRadius": 1024
+      },
       "FallbackFloor": {
         "$className": "Part",
         "$properties": {

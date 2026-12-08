@@ -1,0 +1,10 @@
+# Optional dev-only hooks. The core stays stdlib-only; this file only works after installing
+# pre-commit separately (see docs/tooling.md). It uses local commands, not remote hook repos.
+repos:
+  - repo: local
+    hooks:
+      - id: maintain-check
+        name: tests, progress feed, docs and local links
+        entry: python3 scripts/maintain.py --check
+        language: system
+        pass_filenames: false

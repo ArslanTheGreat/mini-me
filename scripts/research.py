@@ -13,10 +13,14 @@ Examples
         --department ai-videos --out research/ai-slop.md
 
 Sources: Roblox Discover (no key), GitHub (works unauthenticated, `GITHUB_TOKEN` raises the
-rate limit), YouTube (`YOUTUBE_API_KEY`), YouTube Shorts for the video department, and
-optional article search through `LEAD_SEARCH_CMD`. Missing optional sources are recorded as
-skipped, never filled in. TikTok and Reels have no public trend API without approved research
-access and are never scraped.
+rate limit), YouTube through the optional open-source yt-dlp metadata search (no key) with the
+MIT-licensed daily GitHub trending snapshot as fallback — that snapshot is trending-only, not
+a general query index, so yt-dlp is needed for arbitrary no-key query search — and optional article search
+through `LEAD_SEARCH_CMD`. A `YOUTUBE_API_KEY` is optional and only switches YouTube to the live
+Data API. Missing optional sources are recorded as skipped, never filled in. yt-dlp is an
+unofficial public-metadata reader, not the official API; it never downloads video or audio.
+TikTok and Reels have no public trend API without approved research access and are never
+scraped.
 
 Exit codes: 0 evidence written, 2 usage/config error, 3 every source failed.
 """
@@ -36,6 +40,10 @@ from lib import env, feature_research, research  # noqa: E402
 EXIT_OK = 0
 EXIT_CONFIG = 2
 EXIT_NO_EVIDENCE = 3
+
+
+def youtube_key() -> str | None:
+    return os.environ.get("YOUTUBE_API_KEY", "").strip() or None
 
 
 def client_for(args: argparse.Namespace) -> research.Client:
@@ -80,18 +88,30 @@ def cmd_trends(args: argparse.Namespace) -> int:
     ]
 
     videos: list[research.Video] = []
-    if not args.no_youtube and os.environ.get("YOUTUBE_API_KEY"):
+    if not args.no_youtube:
         try:
             videos = research.youtube_videos(
                 client,
                 "roblox trending games",
-                key=os.environ.get("YOUTUBE_API_KEY"),
+                key=youtube_key(),
                 limit=10,
             )
         except research.ResearchError as exc:
             sections += [f"_YouTube skipped: {exc}_", ""]
     if videos:
-        sections += ["## Most-viewed recent videos", "", research.render_videos(videos), ""]
+        route = (
+            "YouTube Data API (last 90 days)"
+            if youtube_key()
+            else "yt-dlp search or GitHub trending snapshot; no recency guarantee"
+        )
+        sections += [
+            "## Most-viewed videos in this fetch",
+            "",
+            f"_YouTube route: {route}. The GitHub snapshot is trending-only, not a query index._",
+            "",
+            research.render_videos(videos),
+            "",
+        ]
 
     sections += [
         "## What this does not prove",
@@ -130,14 +150,7 @@ def cmd_github(args: argparse.Namespace) -> int:
 
 
 def cmd_shorts(args: argparse.Namespace) -> int:
-    key = os.environ.get("YOUTUBE_API_KEY", "").strip()
-    if not key:
-        print(
-            "shorts needs YOUTUBE_API_KEY: YouTube Shorts is the only short-form source here "
-            "(TikTok/Reels have no public trends API without approved research access)",
-            file=sys.stderr,
-        )
-        return EXIT_NO_EVIDENCE
+    key = youtube_key()
     client = client_for(args)
     queries = [query for query in args.query if query.strip()]
     try:
@@ -152,11 +165,21 @@ def cmd_shorts(args: argparse.Namespace) -> int:
         return EXIT_NO_EVIDENCE
 
     patterns = research.title_patterns([video.title for video in videos])
+    source = (
+        "Source: YouTube Data API `videoDuration=short`, most-viewed, last "
+        f"{research.SHORTS_LOOKBACK_DAYS} days, region `{args.region}`. Limit {args.limit}."
+        if key
+        else "Source: optional yt-dlp public search (no API key; "
+        f"{research.YTDLP_REPO_URL}), falling back to the MIT-licensed GitHub daily "
+        f"YouTube trending snapshot ({research.GITHUB_YOUTUBE_URL}), region hint `{args.region}`. "
+        "No API key is needed; yt-dlp reads public metadata only and never downloads a video. "
+        "The public search has no region filter and the fallback is a 7-day trending snapshot "
+        "that is not a general query index; no recency guarantee is claimed."
+    )
     sections = [
         "# Short-form video trends",
         "",
-        "Source: YouTube Data API `videoDuration=short`, most-viewed, last "
-        f"{research.SHORTS_LOOKBACK_DAYS} days, region `{args.region}`. Limit {args.limit}.",
+        source,
         "Queries: " + ", ".join(f"`{query}`" for query in queries),
         "",
         research.render_shorts(videos),
@@ -177,7 +200,7 @@ def cmd_shorts(args: argparse.Namespace) -> int:
 
 
 def cmd_features(args: argparse.Namespace) -> int:
-    key = None if args.no_youtube else os.environ.get("YOUTUBE_API_KEY")
+    key = None if args.no_youtube else youtube_key()
     try:
         markdown, stats = feature_research.build_report(
             args.config,
@@ -208,7 +231,7 @@ def cmd_features(args: argparse.Namespace) -> int:
 def cmd_brief(args: argparse.Namespace) -> int:
     client = client_for(args)
     initiative = Path(args.initiative).expanduser()
-    youtube_key = None if args.no_youtube else os.environ.get("YOUTUBE_API_KEY")
+    api_key = None if args.no_youtube else youtube_key()
     search_cmd = None if args.no_web else os.environ.get("LEAD_SEARCH_CMD")
     department = args.department
     if not department and args.kind:
@@ -218,7 +241,7 @@ def cmd_brief(args: argparse.Namespace) -> int:
             initiative,
             client=client,
             limit=args.limit,
-            youtube_key=youtube_key,
+            youtube_key=api_key,
             github_token=os.environ.get("GITHUB_TOKEN"),
             search_cmd=search_cmd,
             department=department,

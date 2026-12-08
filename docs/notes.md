@@ -31,11 +31,24 @@ way. Read this before the first real night.
   plan, the materialized files and the build check; `build_shot.py` adds an edit-mode
   screenshot of the verified build when no playtest runs; and the playtest's screenshots or
   clip are uploaded as attachments, so "how far along is it" is answerable from Discord.
+- **Discord also answers progress questions.** `scripts/discord.py listen` uses the REST
+  message endpoints (no gateway dependency) to answer `!progress`, `!features`, `!nature`,
+  `!help`, direct mentions, and short natural questions such as "what's the progress?". The
+  report reconciles `BUILD_VERSION` in `Boot.luau` with the newest **matching** successful
+  publish in the append-only ledger, and takes the newer of the feed's place version and that
+  publish; a lagging journal never downgrades a build. With `--post-changes`, the listener
+  posts a short update whenever that feed or the project README changes, naming only the
+  entries that actually changed; it does not post on a timer just to fill the channel.
 - **Dry runs are silent.** A `--dry-run` pipeline journals `discord_skipped` instead of
   posting, and never touches a credential.
 - **A halted queue stops the pipeline.** Earlier, a queue that halted on a cap or an
   escalation still let the pipeline verify and publish a partial build, then report
   `complete`. It now stops with the halt reason and posts it.
+- **Autonomy is a project rule, not a remembered favour.** `AGENTS.md` and `CLAUDE.md` now
+  carry the default-to-done contract, and `scripts/maintain.py` makes the routine part
+  checkable: feed, rendered report, mirrored test count and first-party local links. The
+  agent runs `--write` after a test-count change and `--check` before finishing; the operator
+  does not have to ask for docs upkeep. `docs/tooling.md` records the evaluated GitHub tools.
 - **No third-party service was adopted for research.** A news API was evaluated and
   rejected: news-only, paid, and a poor fit for game trends. The live sources are Roblox's
   own discovery endpoints, GitHub, and YouTube.
@@ -50,8 +63,9 @@ Everything is optional; a missing key downgrades a stage to `skipped` with a rea
 | `DISCORD_BOT_TOKEN`, `DISCORD_GUILD_ID`, `DISCORD_CATEGORY` | Channel setup, per-run threads, pipeline posts |
 | `LEAD_DISCORD_WEBHOOK` | The older single-webhook digest relay |
 | `ROBLOX_API_KEY`, `ROBLOX_UNIVERSE_ID`, `ROBLOX_PLACE_ID` | Open Cloud publish (scope `universe-places:write`); add the two Luau Execution scopes to boot/inspect the published place with `scripts/roblox_inspect.py` |
-| `YOUTUBE_API_KEY` | Shorts trend research |
+| `YOUTUBE_API_KEY` | Optional live YouTube Data API (research also works keyless through the unofficial yt-dlp metadata search / the GitHub snapshot) |
 | `GITHUB_TOKEN` | Higher GitHub rate limit (research works unauthenticated) |
+| `LEAD_YTDLP_CMD` | Optional yt-dlp command override for keyless YouTube search |
 | `LEAD_MCP_PLAYTEST_CMD` | The MCP playtest backend |
 | `LEAD_VISION_CMD` | The capture-review fallback backend |
 | `LEAD_DASHBOARD_TOKEN` | The localhost operator panel |
@@ -122,10 +136,20 @@ Secrets live in `.env`, which is gitignored and never read into the journal or l
    `python3 scripts/pipeline.py run initiatives/hidden-gems.md --playtest --publish`.
 6. Check the run's thread in its department channel: verdict, publish result, report. Check
    `journal/log.md` for the same events.
+7. Start the progress listener in a supervised process (it answers the bot commands and
+   announces feed changes): `bash scripts/discord-service.sh`, or let `bash scripts/lead-hq.sh`
+   start it in the `discord` tmux window. Post the current report once with
+   `python3 scripts/discord.py progress --post`.
 
 ## Known gaps
 
-- Discord is outbound only; there are no slash commands for approve/halt/resume yet.
+- The Discord listener is an operator-run long poll, not a gateway service: `bash
+  scripts/discord-service.sh` runs it under `supervise.py`, and `scripts/lead-hq.sh` adds a
+  `discord` tmux window when credentials are configured. It has progress commands, but no
+  approve/halt/resume commands yet. Prefix commands need Discord's Message Content intent;
+  direct mentions work without it. The live server has only bot-authored messages so far, so
+  the user-message path is unit-tested rather than live-proven; a webhook test was marked as a
+  bot and correctly ignored.
 - `pipeline.py` has no `resume`; only the overnight queue does. A stopped pipeline is re-run.
 - The report is posted as messages, not as a file attachment.
 - A failed publish stops the run; there is no automatic retry with backoff.

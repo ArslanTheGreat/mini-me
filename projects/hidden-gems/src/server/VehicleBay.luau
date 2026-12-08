@@ -1,0 +1,547 @@
+--!strict
+-- Server-owned garage and arcade vehicles. The seat input is server-read; the server
+-- writes the chassis velocity and wheel hinge speed, so a client cannot spoof a free
+-- vehicle or an arbitrary teleport. Wheels use HingeConstraints; the buggy/rig also get
+-- a SpringConstraint per corner for the suspension read.
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
+local Configs = require(Shared:WaitForChild("Configs"))
+local Sfx = require(Shared:WaitForChild("Sfx"))
+local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
+local Vehicles = require(Shared:WaitForChild("Vehicles"))
+
+export type Garage = {
+	folder: Folder,
+	spawns: { [string]: Vector3 },
+}
+
+type Spawned = {
+	model: Model,
+	spec: Vehicles.VehicleSpec,
+	seat: VehicleSeat,
+	chassis: BasePart,
+	wheels: { BasePart },
+	engine: any,
+	owner: Player,
+	lastOccupied: number,
+}
+
+local GARAGE_AT = Vector3.new(Configs.garageAt.x, Configs.garageAt.y, Configs.garageAt.z)
+local MIN_LEVEL = 1
+local CLEANUP_SECONDS = Configs.vehicleCleanupSeconds
+
+local spawned: { [Player]: Spawned } = {}
+local all: { Spawned } = {}
+local lastSpawn: { [Player]: number } = {}
+local started = false
+local SPAWN_COOLDOWN = 3
+local TAPERED = Enum.RollOffMode.InverseTapered
+local ENGINES: { [string]: string } = {
+	buggy = "EngineBuggy",
+	skiff = "EngineSkiff",
+	rig = "EngineRig",
+	sub = "EngineSub",
+	sky = "EngineSky",
+}
+local OUTPOSTS = {
+	-- Keep the reef pad past the end of the dock ramp (x 268..274). At x 272 the sub
+	-- chassis would spawn inside the ramp; x 284 gives it open water and a flush boarding edge.
+	{ name = "Glasswater Deeps", at = Vector3.new(284, 0.55, 604), vehicles = { "sub" } },
+	{ name = "Skyreach Dock", at = Vector3.new(0, 80.5, 620), vehicles = { "sky" } },
+}
+local VehicleBay = {}
+
+local function new_sound(): Sound
+	return Instance.new("Sound")
+end
+
+local function part(
+	name: string,
+	size: Vector3,
+	at: Vector3,
+	color: Color3,
+	material: Enum.Material,
+	parent: Instance
+): Part
+	local item = Instance.new("Part")
+	item.Name = name
+	item.Size = size
+	item.Position = at
+	item.Color = color
+	item.Material = material
+	item.Anchored = false
+	item.CanCollide = true
+	item.CanQuery = true
+	item.CanTouch = false
+	item.TopSurface = Enum.SurfaceType.Smooth
+	item.BottomSurface = Enum.SurfaceType.Smooth
+	item.Parent = parent
+	return item
+end
+
+local function label(parent: BasePart, title: string, subtitle: string, color: Color3)
+	local gui = Instance.new("BillboardGui")
+	gui.Name = "GarageSign"
+	gui.Size = UDim2.fromOffset(240, 58)
+	gui.StudsOffset = Vector3.new(0, 3.2, 0)
+	gui.AlwaysOnTop = true
+	gui.MaxDistance = 100
+	gui.Parent = parent
+
+	local main = Instance.new("TextLabel")
+	main.BackgroundTransparency = 1
+	main.Size = UDim2.fromScale(1, 0.62)
+	main.Font = Enum.Font.GothamBlack
+	main.Text = title
+	main.TextColor3 = color
+	main.TextScaled = true
+	main.TextStrokeTransparency = 0.3
+	main.Parent = gui
+
+	local sub = Instance.new("TextLabel")
+	sub.BackgroundTransparency = 1
+	sub.Position = UDim2.fromScale(0, 0.62)
+	sub.Size = UDim2.fromScale(1, 0.34)
+	sub.Font = Enum.Font.GothamBold
+	sub.Text = subtitle
+	sub.TextColor3 = Color3.fromRGB(205, 220, 230)
+	sub.TextScaled = true
+	sub.Parent = gui
+end
+
+local function attachment(parent: BasePart, name: string, position: Vector3): Attachment
+	local item = Instance.new("Attachment")
+	item.Name = name
+	item.Position = position
+	item.Parent = parent
+	return item
+end
+
+local function wheel(
+	model: Model,
+	chassis: BasePart,
+	position: Vector3,
+	size: Vector3,
+	color: Color3,
+	spec: Vehicles.VehicleSpec
+): BasePart
+	local item = part("Wheel", size, chassis.Position + position, color, Enum.Material.Rubber, model)
+	item.Shape = Enum.PartType.Cylinder
+	-- A Roblox cylinder's axle is its local X axis. Keep that axis across the chassis
+	-- so the disc stands upright and the hinge rolls it forward; rotating it 90 degrees
+	-- would lay the wheel flat like a plate.
+	item.CFrame = CFrame.new(chassis.Position + position)
+	item.Massless = false
+	local chassisAttachment = attachment(chassis, "WheelMount", position)
+	local wheelAttachment = attachment(item, "WheelAxle", Vector3.zero)
+	local hinge = Instance.new("HingeConstraint")
+	hinge.Name = "WheelHinge"
+	hinge.Attachment0 = chassisAttachment
+	hinge.Attachment1 = wheelAttachment
+	hinge.ActuatorType = Enum.ActuatorType.Motor
+	hinge.AngularVelocity = 0
+	hinge.MotorMaxTorque = if spec.id == "rig" then 240000 else 90000
+	hinge.Parent = chassis
+	-- The wheel is tucked partly into the wheel well; without this, the tyre and chassis
+	-- push each other apart every physics step. The hinge still transmits drive force.
+	local noCollision = Instance.new("NoCollisionConstraint")
+	noCollision.Part0 = chassis
+	noCollision.Part1 = item
+	noCollision.Parent = chassis
+	if not spec.hover then
+		-- The spring rest length is the authored chassis-to-axle gap, not a hard-coded
+		-- 0.6 studs. A short free length would pull the wheel up into the chassis, and a
+		-- 1.6-stud limit is shorter than the rig's real 2.4-stud gap.
+		local rest = math.max(0.2, spec.clearance - 0.8)
+		local spring = Instance.new("SpringConstraint")
+		spring.Name = "Suspension"
+		spring.Attachment0 = chassisAttachment
+		spring.Attachment1 = wheelAttachment
+		spring.FreeLength = rest
+		spring.Stiffness = if spec.id == "rig" then 180 else 110
+		spring.Damping = 14
+		spring.MaxForce = 50000
+		spring.LimitsEnabled = true
+		spring.MinLength = 0.2
+		spring.MaxLength = rest + 0.4
+		spring.Parent = chassis
+	end
+	return item
+end
+
+local function build_vehicle(spec: Vehicles.VehicleSpec, at: Vector3): (Model, VehicleSeat, BasePart, { BasePart }, any)
+	-- GarageApron is 0.7 thick with its top at 0.55. Build the machine on that surface
+	-- rather than 0.55 studs inside it, so the wheel bottoms start on the pad.
+	at += Vector3.new(0, 0.55, 0)
+	local model = Instance.new("Model")
+	model.Name = "Vehicle_" .. spec.id
+	model:SetAttribute("VehicleId", spec.id)
+	model:SetAttribute("VehicleName", spec.name)
+	model:SetAttribute("Hover", spec.hover)
+	model.Parent = nil
+
+	local green = Color3.fromRGB(spec.accent[1], spec.accent[2], spec.accent[3])
+	local bodyHeight = if spec.hover then 1.2 else 2.2
+	-- `clearance` and `height` are authored numbers, not decoration. Clearance sets the
+	-- chassis pivot above the apron; height sets how tall the welded roll cage reads.
+	local chassisY = spec.clearance + 0.4
+	local chassis = part(
+		"Chassis",
+		Vector3.new(7.5, bodyHeight, 12),
+		at + Vector3.new(0, chassisY, 0),
+		Color3.fromRGB(44, 56, 66),
+		Enum.Material.Metal,
+		model
+	)
+	chassis.CanCollide = true
+	model.PrimaryPart = chassis
+	local accent = part("AccentBar", Vector3.new(8.2, 0.4, 11.4), at + Vector3.new(0, chassisY + bodyHeight / 2, 0), green, Enum.Material.Neon, model)
+	accent.CanCollide = false
+	local rack = part("CargoRack", Vector3.new(5, 1.1, 3), at + Vector3.new(0, chassisY + bodyHeight / 2 + 0.8, -3.8), Color3.fromRGB(72, 82, 90), Enum.Material.DiamondPlate, model)
+	rack.CanCollide = false
+	local cageHeight = math.max(0.2, spec.height - chassisY - bodyHeight / 2)
+	local cage = part("RollCage", Vector3.new(5.2, cageHeight, 5.5), at + Vector3.new(0, chassisY + bodyHeight / 2 + cageHeight / 2, 0), Color3.fromRGB(62, 72, 80), Enum.Material.DiamondPlate, model)
+	cage.CanCollide = false
+	local cageWeld = Instance.new("WeldConstraint")
+	cageWeld.Part0 = chassis
+	cageWeld.Part1 = cage
+	cageWeld.Parent = model
+	local accentWeld = Instance.new("WeldConstraint")
+	accentWeld.Part0 = chassis
+	accentWeld.Part1 = accent
+	accentWeld.Parent = model
+	local rackWeld = Instance.new("WeldConstraint")
+	rackWeld.Part0 = chassis
+	rackWeld.Part1 = rack
+	rackWeld.Parent = model
+
+	local seatY = chassisY + bodyHeight / 2 + 0.7
+	local function make_seat(name: string, z: number): VehicleSeat
+		local item = Instance.new("VehicleSeat")
+		item.Name = name
+		item.Size = Vector3.new(2.4, 1.2, 2.8)
+		item.Position = at + Vector3.new(0, seatY, z)
+		item.Color = green
+		item.Material = Enum.Material.SmoothPlastic
+		item.Anchored = false
+		item.CanCollide = false
+		item.MaxSpeed = spec.maxSpeed
+		item.Torque = if spec.id == "rig" then 22 else 12
+		item.TurnSpeed = spec.turnSpeed
+		item.Parent = model
+		local weld = Instance.new("WeldConstraint")
+		weld.Part0 = chassis
+		weld.Part1 = item
+		weld.Parent = model
+		return item
+	end
+	local seat = make_seat("DriveSeat", 2)
+	-- The buggy and skiff blueprints are two-seaters. A passenger seat is welded and
+	-- rideable but the server only reads the drive seat, so a passenger cannot steer.
+	if spec.seats >= 2 then
+		make_seat("PassengerSeat", -1.5)
+	end
+
+	local wheels: { BasePart } = {}
+	-- Only land machines get sprung wheels. The skiff, sub and sky ferry use thrusters so
+	-- their silhouettes do not pretend to have road contact in water or air.
+	if spec.mode == "land" then
+		local wheelOffsets: { Vector3 } = if spec.id == "rig" then {
+			Vector3.new(-4, 0, 4),
+			Vector3.new(4, 0, 4),
+			Vector3.new(-4, 0, 0),
+			Vector3.new(4, 0, 0),
+			Vector3.new(-4, 0, -4),
+			Vector3.new(4, 0, -4),
+		} else {
+			Vector3.new(-4, 0, 4),
+			Vector3.new(4, 0, 4),
+			Vector3.new(-4, 0, -4),
+			Vector3.new(4, 0, -4),
+		}
+		-- After the apron lift, the chassis centre is 0.55 + clearance + 0.4 above the
+		-- apron origin. The wheel centre belongs at apron top + 1.2 (its radius), which
+		-- leaves this offset from the chassis.
+		local wheelY = 0.8 - spec.clearance
+		for _, baseOffset in wheelOffsets do
+			local offset = baseOffset + Vector3.new(0, wheelY, 0)
+			table.insert(wheels, wheel(model, chassis, offset, Vector3.new(2.4, 1.1, 2.4), Color3.fromRGB(25, 28, 32), spec))
+		end
+	else
+		for index, offset in ipairs({ Vector3.new(-3, -1.2, 3), Vector3.new(3, -1.2, 3), Vector3.new(-3, -1.2, -3), Vector3.new(3, -1.2, -3) }) do
+			local thruster = part(
+				string.format("HoverThruster_%02d", index),
+				Vector3.new(1.6, 0.5, 1.6),
+				at + offset + Vector3.new(0, spec.clearance * 0.55, 0),
+				green,
+				Enum.Material.Neon,
+				model
+			)
+			thruster.CanCollide = false
+			local thrusterWeld = Instance.new("WeldConstraint")
+			thrusterWeld.Part0 = chassis
+			thrusterWeld.Part1 = thruster
+			thrusterWeld.Parent = model
+			local glow = Instance.new("PointLight")
+			glow.Range = 9
+			glow.Brightness = 1.2
+			glow.Color = green
+			glow.Parent = thruster
+		end
+	end
+
+	-- A bright tail makes the silhouette readable from behind on a dark cave floor.
+	local tail = part("TailLight", Vector3.new(2.4, 0.5, 0.3), at + Vector3.new(0, chassisY + 0.2, -6.2), green, Enum.Material.Neon, model)
+	tail.CanCollide = false
+	local tailWeld = Instance.new("WeldConstraint")
+	tailWeld.Part0 = chassis
+	tailWeld.Part1 = tail
+	tailWeld.Parent = model
+
+	local engine = nil
+	local cue = ENGINES[spec.id]
+	if cue then
+		local ok, sound = pcall(Sfx.make, SoundAssets, chassis, cue, new_sound, TAPERED)
+		if ok and sound then
+			engine = sound
+			engine:Play()
+		else
+			warn(string.format("[vehicle] engine cue %s unavailable: %s", cue, tostring(sound)))
+		end
+	end
+	return model, seat, chassis, wheels, engine
+end
+
+local function track(spawnedVehicle: Spawned)
+	spawnedVehicle.lastOccupied = os.clock()
+	table.insert(all, spawnedVehicle)
+end
+
+local function spawn_for(player: Player, spec: Vehicles.VehicleSpec, at: Vector3): Model?
+	local existing = spawned[player]
+	if existing and existing.model.Parent then
+		existing.model:Destroy()
+	end
+	local ok, model, seat, chassis, wheels, engine = pcall(build_vehicle, spec, at)
+	if not ok or not model then
+		warn("[vehicle] build failed: " .. tostring(model))
+		return nil
+	end
+	model.Parent = workspace:FindFirstChild("HiddenGemsWorld") or workspace
+	-- Roblox otherwise hands an unanchored assembly to the nearest player, which would
+	-- let a client write the chassis velocity that this module treats as server-owned.
+	-- Keep the whole welded assembly on the server; the seat input still drives it.
+	local ownershipOk, ownershipErr = pcall(function()
+		chassis:SetNetworkOwner(nil)
+	end)
+	if not ownershipOk then
+		warn("[vehicle] could not pin server ownership: " .. tostring(ownershipErr))
+	end
+	local spawnedVehicle: Spawned = {
+		model = model,
+		spec = spec,
+		seat = seat,
+		chassis = chassis,
+		wheels = wheels,
+		engine = engine,
+		owner = player,
+		lastOccupied = os.clock(),
+	}
+	spawned[player] = spawnedVehicle
+	track(spawnedVehicle)
+	if player.Character then
+		local humanoid = player.Character:FindFirstChildOfClass("Humanoid")
+		if humanoid then
+			seat:Sit(humanoid)
+		end
+	end
+	-- driveUpdate owns idle cleanup. A delayed destroy here could delete a vehicle while
+	-- its driver is still seated if the player idled past the timer.
+	return model
+end
+
+local function driveUpdate()
+	local now = os.clock()
+	for index = #all, 1, -1 do
+		local entry = all[index]
+		if not entry.model.Parent then
+			table.remove(all, index)
+			if spawned[entry.owner] == entry then
+				spawned[entry.owner] = nil
+			end
+		else
+			local driver = entry.seat.Occupant
+			local occupied = driver ~= nil
+			if not occupied then
+				-- A passenger alone still keeps the machine alive; only the driver can drive.
+				for _, item in entry.model:GetChildren() do
+					if item:IsA("VehicleSeat") and item.Occupant then
+						occupied = true
+						break
+					end
+				end
+			end
+			if occupied then
+				entry.lastOccupied = now
+				if driver then
+					local throttle, steer = Vehicles.drive_command(entry.seat.ThrottleFloat, entry.seat.SteerFloat)
+				local forward = entry.chassis.CFrame.LookVector
+				local speed = if throttle >= 0 then throttle * entry.spec.maxSpeed else throttle * entry.spec.reverseSpeed
+				local target = Vector3.new(forward.X, 0, forward.Z) * speed
+									local current = entry.chassis.AssemblyLinearVelocity
+					local vertical = current.Y
+					if entry.spec.mode == "air" then
+						local cruise = entry.spec.cruiseY or 82
+						vertical = math.clamp((cruise - entry.chassis.Position.Y) * 2, -12, 12)
+					elseif entry.spec.mode == "sub" then
+						local depth = entry.spec.depth or -14
+						vertical = math.clamp((depth - entry.chassis.Position.Y) * 2, -10, 10)
+					elseif entry.spec.hover then
+						local params = RaycastParams.new()
+						params.FilterType = Enum.RaycastFilterType.Exclude
+						params.FilterDescendantsInstances = { entry.model }
+						local floor = workspace:Raycast(entry.chassis.Position, Vector3.new(0, -30, 0), params)
+						local wantedY = if floor then floor.Position.Y + 5 else entry.chassis.Position.Y
+						vertical = math.clamp((wantedY - entry.chassis.Position.Y) * 4, -6, 6)
+					end
+					entry.chassis.AssemblyLinearVelocity = Vector3.new(target.X, vertical, target.Z)
+					entry.chassis.AssemblyAngularVelocity = Vector3.new(0, -steer * entry.spec.turnSpeed, 0)
+					for _, wheelPart in entry.wheels do
+						for _, child in entry.chassis:GetChildren() do
+							if child:IsA("HingeConstraint") and child.Attachment1 and child.Attachment1.Parent == wheelPart then
+								child.AngularVelocity = speed * 2.4
+							end
+						end
+					end
+					if entry.engine then
+						entry.engine.PlaybackSpeed = 0.7 + math.abs(throttle) * 0.55
+					end
+				end
+			else
+				-- A parked air/sub machine still holds its lane instead of dropping onto the
+				-- player who just stepped out.
+				if entry.spec.mode == "air" then
+					entry.chassis.AssemblyLinearVelocity = Vector3.new(0, math.clamp(((entry.spec.cruiseY or 82) - entry.chassis.Position.Y) * 2, -8, 8), 0)
+				elseif entry.spec.mode == "sub" then
+					entry.chassis.AssemblyLinearVelocity = Vector3.new(0, math.clamp(((entry.spec.depth or -14) - entry.chassis.Position.Y) * 2, -6, 6), 0)
+				else
+					entry.chassis.AssemblyLinearVelocity = Vector3.zero
+				end
+				entry.chassis.AssemblyAngularVelocity = Vector3.zero
+				if now - entry.lastOccupied > CLEANUP_SECONDS then
+					entry.model:Destroy()
+				end
+			end
+		end
+	end
+end
+
+local function add_bay(parent: Instance, spawns: { [string]: Vector3 }, spec: Vehicles.VehicleSpec, at: Vector3): ()
+	spawns[spec.id] = at
+	local pad = part("GaragePad_" .. spec.id, Vector3.new(7, 0.5, 10), at + Vector3.new(0, 0.25, 0), Color3.fromRGB(spec.accent[1], spec.accent[2], spec.accent[3]), Enum.Material.Neon, parent)
+	pad.Anchored = true
+	pad.Transparency = 0.35
+	pad:SetAttribute("VehicleId", spec.id)
+	local marker = part("GarageMarker_" .. spec.id, Vector3.new(1.2, 3.6, 1.2), at + Vector3.new(0, 2.2, -5), Color3.fromRGB(spec.accent[1], spec.accent[2], spec.accent[3]), Enum.Material.Neon, parent)
+	marker.Anchored = true
+	marker.CanCollide = false
+	label(marker, string.upper(spec.name), string.format("LV %d · %s", spec.unlockLevel, spec.role), Color3.fromRGB(spec.accent[1], spec.accent[2], spec.accent[3]))
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "GaragePrompt_" .. spec.id
+	prompt.ActionText = "Spawn"
+	prompt.ObjectText = spec.name
+	prompt.HoldDuration = 0.35
+	prompt.MaxActivationDistance = 12
+	prompt.RequiresLineOfSight = false
+	prompt.Parent = pad
+	prompt:SetAttribute("VehicleId", spec.id)
+	prompt.Triggered:Connect(function(player: Player)
+		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		local level = player:GetAttribute("Pickaxe")
+		if not root or not root:IsA("BasePart") or (root.Position - pad.Position).Magnitude > 16 then
+			return
+		end
+		local now = os.clock()
+		local last = lastSpawn[player]
+		if last and now - last < SPAWN_COOLDOWN then
+			return
+		end
+		-- One live machine per player, and a short gate between requests: a spoofed
+		-- prompt must not churn physics assemblies every frame.
+		local existing = spawned[player]
+		if existing and existing.model.Parent then
+			player:SetAttribute("LastActionEvent", string.format("%d|%s is already out", #all + 1, existing.spec.name))
+			return
+		end
+		local allowed, reason = Vehicles.can_spawn(spec.id, if typeof(level) == "number" then level else MIN_LEVEL)
+		if not allowed then
+			player:SetAttribute("LastActionEvent", string.format("%d|%s", #all + 1, reason))
+			return
+		end
+		lastSpawn[player] = now
+		local model = spawn_for(player, spec, at)
+		if model then
+			player:SetAttribute("LastActionEvent", string.format("%d|%s ready — take the driver's seat", #all + 1, spec.name))
+		end
+	end)
+end
+
+function VehicleBay.build(parent: Instance): Garage
+	local garage = Instance.new("Folder")
+	garage.Name = "WildsGarage"
+	garage.Parent = parent
+	local base = GARAGE_AT
+	local floor = part("GarageApron", Vector3.new(32, 0.7, 20), base + Vector3.new(0, 0.2, 0), Color3.fromRGB(62, 68, 72), Enum.Material.Concrete, garage)
+	floor.Anchored = true
+	floor.CanCollide = true
+	local roof = part("GarageBeacon", Vector3.new(5, 1.2, 32), base + Vector3.new(-14, 6, 0), Color3.fromRGB(255, 190, 92), Enum.Material.Neon, garage)
+	roof.Anchored = true
+	roof.CanCollide = false
+	local glow = Instance.new("PointLight")
+	glow.Range = 26
+	glow.Brightness = 1.4
+	glow.Color = Color3.fromRGB(255, 190, 92)
+	glow.Parent = roof
+	label(roof, "WILDS GARAGE", "Three land machines · reef and sky outposts.", Color3.fromRGB(255, 204, 122))
+
+	local spawns: { [string]: Vector3 } = {}
+	for index, id in ipairs({ "buggy", "skiff", "rig" }) do
+		add_bay(garage, spawns, Vehicles.require(id), base + Vector3.new(-9 + (index - 1) * 9, 0, 8))
+	end
+
+	-- Remote outposts keep the sub and sky machines at the water and air routes that
+	-- need them, instead of putting every vehicle in one courtyard.
+	for outpostIndex, outpost in ipairs(OUTPOSTS) do
+		local outpostFolder = Instance.new("Folder")
+		outpostFolder.Name = string.format("VehicleOutpost_%02d", outpostIndex)
+		outpostFolder.Parent = garage
+		part("OutpostApron", Vector3.new(20, 0.7, 22), outpost.at + Vector3.new(0, 0.2, 0), Color3.fromRGB(62, 68, 72), Enum.Material.Concrete, outpostFolder).Anchored = true
+		local beacon = part("OutpostBeacon", Vector3.new(2.4, 8, 2.4), outpost.at + Vector3.new(-8, 4, 0), Color3.fromRGB(255, 214, 120), Enum.Material.Neon, outpostFolder)
+		beacon.Anchored = true
+		beacon.CanCollide = false
+		label(beacon, string.upper(outpost.name), "TRAVEL OUTPOST", Color3.fromRGB(255, 224, 158))
+		for _, id in ipairs(outpost.vehicles) do
+			add_bay(outpostFolder, spawns, Vehicles.require(id), outpost.at)
+		end
+	end
+	return { folder = garage, spawns = spawns }
+end
+
+function VehicleBay.start()
+	if started then
+		return
+	end
+	started = true
+	Players.PlayerRemoving:Connect(function(player)
+		lastSpawn[player] = nil
+	end)
+	RunService.Heartbeat:Connect(function()
+		driveUpdate()
+	end)
+end
+
+return { build = VehicleBay.build, start = VehicleBay.start }

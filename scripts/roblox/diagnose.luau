@@ -56,6 +56,7 @@ end
 
 local workspace = game:GetService("Workspace")
 local players = game:GetService("Players")
+local insertService = game:GetService("InsertService")
 local staticMap = workspace:FindFirstChild("StaticMap")
 add("place_version", game.PlaceVersion)
 check("static edit-view map", staticMap ~= nil and #staticMap:GetChildren() >= 6)
@@ -145,18 +146,56 @@ local pickaxeFactoryOk = attempt("pickaxe_factory", function()
 	local handle = tool:FindFirstChild("Handle")
 	local head = tool:FindFirstChild("Head")
 	local weld = tool:FindFirstChildOfClass("WeldConstraint")
+	local gripUp = tool.Grip.UpVector
+	local gripTilt = math.deg(math.acos(math.clamp(gripUp.Y, -1, 1)))
 	local result = string.format(
-		"Tool=%s handle=%s head=%s weld=%s grip=%s",
+		"Tool=%s handle=%s head=%s weld=%s grip=%s tilt=%.1f",
 		tostring(tool:IsA("Tool")),
 		tostring(handle ~= nil and handle:IsA("BasePart")),
 		tostring(head ~= nil and head:IsA("BasePart")),
 		tostring(weld ~= nil),
-		tostring(tool.Grip ~= nil)
+		tostring(tool.Grip ~= nil),
+		gripTilt
 	)
+	assert(gripTilt <= 30, string.format("pickaxe grip is %.1f degrees from vertical", gripTilt))
 	tool:Destroy()
 	return result
 end)
 check("pickaxe Tool factory", pickaxeFactoryOk)
+
+local pickaxeMeshOk = attempt("pickaxe_mesh_factory", function()
+	assert(pickaxeModule and pickaxeModule:IsA("ModuleScript"), "Pickaxe module missing")
+	local Pickaxe = require(pickaxeModule)
+	local SceneryAssets = require(shared:FindFirstChild("SceneryAssets"))
+	local expectedPickaxeId = SceneryAssets.by_key("Pickaxe").assetId
+	local template = insertService:LoadAsset(expectedPickaxeId)
+	assert(template:IsA("Model"), "pickaxe asset did not load as a Model")
+	local tool = Pickaxe.new(template)
+	local handle = tool:FindFirstChild("Handle")
+	local head = tool:FindFirstChild("Head")
+	local meshWeld = tool:FindFirstChild("MeshWeld")
+	local longest = if head and head:IsA("BasePart") then math.max(head.Size.X, math.max(head.Size.Y, head.Size.Z)) else 0
+	local result = string.format(
+		"MeshPickaxe=%s head=%s texture=%s size=%.2f weld=%s grip=%s",
+		tostring(tool:GetAttribute("MeshPickaxe")),
+		tostring(head ~= nil and head:IsA("MeshPart")),
+		tostring(head ~= nil and head.TextureID ~= ""),
+		longest,
+		tostring(meshWeld ~= nil and meshWeld:IsA("WeldConstraint")),
+		tostring(tool.Grip ~= nil)
+	)
+	assert(tool:GetAttribute("MeshPickaxe") == true, "pickaxe did not take the mesh path")
+	assert(head:GetAttribute("KayKitAssetId") == expectedPickaxeId, "pickaxe asset id is not the registry id")
+	assert(head ~= nil and head:IsA("MeshPart"), "pickaxe head is not a MeshPart")
+	assert(head.TextureID ~= "", "pickaxe mesh has no texture")
+	assert(math.abs(longest - Pickaxe.MODEL_LENGTH) <= 0.05, "pickaxe mesh is not MODEL_LENGTH studs")
+	assert(meshWeld ~= nil and meshWeld:IsA("WeldConstraint"), "pickaxe mesh is not welded")
+	assert(meshWeld.Part0 == handle and meshWeld.Part1 == head, "pickaxe mesh weld does not connect handle to head")
+	tool:Destroy()
+	template:Destroy()
+	return result
+end)
+check("pickaxe uses the uploaded textured mesh", pickaxeMeshOk)
 
 attempt("http_service", function()
 	return "HttpEnabled=" .. tostring(game:GetService("HttpService").HttpEnabled)
@@ -189,9 +228,341 @@ if bootOk and boot then
 		end
 	end
 	local shop = world and world:FindFirstChild("PickaxePad")
-	local miner = world and world:FindFirstChild("MicaTheMiner")
-	local minerHumanoid = miner and miner:FindFirstChildOfClass("Humanoid")
-	local minerRoot = miner and miner:FindFirstChild("HumanoidRootPart")
+
+	-- World Atlas evidence: three territory folders, five gates, 24 veins, three pads,
+	-- two extra respawn points and the five-biome surface wilds. Every number here
+	-- comes from the built DataModel.
+	local hollow = world and world:FindFirstChild("HollowLanterns")
+	local meridian = world and world:FindFirstChild("LostMeridian")
+	local atlasVeinCount = 0
+	local hollowVeinBars = 0
+	local meridianVeinBars = 0
+	if hollow then
+		for _, item in hollow:GetDescendants() do
+			if item:IsA("Model") and item.Name == "CrystalVein" then
+				atlasVeinCount += 1
+			elseif item:IsA("BillboardGui") and item.Name == "VeinStatus" then
+				hollowVeinBars += 1
+			end
+		end
+	end
+	if meridian then
+		for _, item in meridian:GetDescendants() do
+			if item:IsA("Model") and item.Name == "CrystalVein" then
+				atlasVeinCount += 1
+			elseif item:IsA("BillboardGui") and item.Name == "VeinStatus" then
+				meridianVeinBars += 1
+			end
+		end
+	end
+	local gates = world and world:FindFirstChild("ExpeditionGates")
+	local gateModels = 0
+	local gatePrompts = 0
+	local gateSigns = 0
+	local gateDestinations: { [string]: boolean } = {}
+	if gates then
+		for _, item in gates:GetChildren() do
+			if item:IsA("Model") then
+				gateModels += 1
+				local destination = item:GetAttribute("Destination")
+				if typeof(destination) == "string" then
+					gateDestinations[destination] = true
+				end
+				if item:FindFirstChild("GateSign", true) then
+					gateSigns += 1
+				end
+				for _, descendant in item:GetDescendants() do
+					if descendant:IsA("ProximityPrompt") then
+						gatePrompts += 1
+					end
+				end
+			end
+		end
+	end
+	local atlasSpawnCount = 0
+	local atlasSpawnDisabled = 0
+	local atlasSpawns = world and world:FindFirstChild("AtlasSpawns")
+	if atlasSpawns then
+		for _, item in atlasSpawns:GetChildren() do
+			if item:IsA("SpawnLocation") and typeof(item:GetAttribute("TerritoryId")) == "string" then
+				atlasSpawnCount += 1
+				if not item.Enabled then
+					atlasSpawnDisabled += 1
+				end
+			end
+		end
+	end
+	local enabledSpawnCount = 0
+	for _, item in workspace:GetDescendants() do
+		if item:IsA("SpawnLocation") and item.Enabled then
+			enabledSpawnCount += 1
+		end
+	end
+	local upgradePads = 0
+	if world then
+		for _, item in world:GetChildren() do
+			if item:IsA("Model") and item.Name == "PickaxePad" then
+				upgradePads += 1
+			end
+		end
+	end
+	local hollowLandmark = hollow and hollow:FindFirstChild("HangingLanterns")
+	local hollowPool = hollow and hollow:FindFirstChild("StillPool")
+	local hollowCeiling = hollow and hollow:FindFirstChild("CavernCeiling", true)
+	local meridianDoor = meridian and meridian:FindFirstChild("SealedDoor", true)
+	local meridianBridge = meridian and meridian:FindFirstChild("BridgeDeck", true)
+	local meridianStairs = meridian and meridian:FindFirstChild("ShaftStairs")
+	local meridianStairParts = 0
+	local southStairTop = false
+	local northStairTop = false
+	local northStairLanding = false
+	if meridianStairs then
+		for _, item in meridianStairs:GetDescendants() do
+			if item:IsA("BasePart") then
+				meridianStairParts += 1
+				if item.Name == "SouthStair_11" then
+					southStairTop = true
+				elseif item.Name == "NorthStair_12" then
+					northStairTop = true
+				elseif item.Name == "NorthStairLanding" then
+					northStairLanding = true
+				end
+			end
+		end
+	end
+	local meridianHazard = meridian and meridian:GetAttribute("HazardY")
+	local overlookBackWest = meridian and meridian:FindFirstChild("OverlookRailBackWest", true)
+	local overlookBackEast = meridian and meridian:FindFirstChild("OverlookRailBackEast", true)
+	local overlookBackFull = meridian and meridian:FindFirstChild("OverlookRailBack", true)
+	local hollowSolid = 0
+	if hollow then
+		for _, item in hollow:GetDescendants() do
+			if item:IsA("BasePart") and item.CanCollide then
+				hollowSolid += 1
+			end
+		end
+	end
+	local meridianSolid = 0
+	if meridian then
+		for _, item in meridian:GetDescendants() do
+			if item:IsA("BasePart") and item.CanCollide then
+				meridianSolid += 1
+			end
+		end
+	end
+
+	local crew = world and world:FindFirstChild("MineCrew")
+	local mica = crew and crew:FindFirstChild("MicaTheMiner")
+	local micaRoot = mica and mica:FindFirstChild("HumanoidRootPart")
+	local crewModels = 0
+	local crewHumanoids = 0
+	local crewAnimators = 0
+	local crewAnimations = 0
+	local crewLoadedTracks = 0
+	local crewNameplates = 0
+	local crewHeldPickaxes = 0
+	local crewHeldLanterns = 0
+	local crewAnchoredRoots = 0
+	local crewNames: { string } = {}
+	if crew then
+		for _, item in crew:GetChildren() do
+			if item:IsA("Model") then
+				crewModels += 1
+				table.insert(crewNames, item.Name)
+				local humanoid = item:FindFirstChildOfClass("Humanoid")
+				if humanoid then
+					crewHumanoids += 1
+					if humanoid:FindFirstChildOfClass("Animator") then
+						crewAnimators += 1
+					end
+				end
+				local trackCount = item:GetAttribute("AnimationTracks")
+				if typeof(trackCount) == "number" then
+					crewLoadedTracks += trackCount
+				end
+				if item:FindFirstChild("CrewTag", true) then
+					crewNameplates += 1
+				end
+				if item:FindFirstChild("HeldPickaxe", true) then
+					crewHeldPickaxes += 1
+				end
+				if item:FindFirstChild("HeldLantern", true) then
+					crewHeldLanterns += 1
+				end
+				local root = item:FindFirstChild("HumanoidRootPart")
+				if root and root:IsA("BasePart") and root.Anchored then
+					crewAnchoredRoots += 1
+				end
+				for _, descendant in item:GetDescendants() do
+					if descendant:IsA("Animation") then
+						crewAnimations += 1
+					end
+				end
+			end
+		end
+	end
+	table.sort(crewNames)
+	local crewNameList = table.concat(crewNames, ", ")
+
+	local quarry = world and world:FindFirstChild("Quarry")
+	local tunnel = quarry and quarry:FindFirstChild("Tunnel")
+	local gate = tunnel and tunnel:FindFirstChild("MineGate")
+	local boundary = quarry and quarry:FindFirstChild("Boundary")
+	local wilds = world and world:FindFirstChild("VerdantWilds")
+	local wildsVeins = 0
+	local wildsVeinBars = 0
+	local wildsBiomeSigns = 0
+	if wilds then
+		for _, item in wilds:GetDescendants() do
+			if item:IsA("Model") and item.Name == "CrystalVein" then
+				wildsVeins += 1
+			elseif item:IsA("BillboardGui") and string.find(item.Name, "SignLabel") then
+				wildsBiomeSigns += 1
+			elseif item:IsA("BillboardGui") and item.Name == "VeinStatus" then
+				wildsVeinBars += 1
+			end
+		end
+	end
+	local wildsGate = wilds and wilds:FindFirstChild("WildsGate", true)
+	local wildsCairn = wilds and wilds:FindFirstChild("WayfarersCairn", true)
+	local edgeCliffs = wilds and wilds:FindFirstChild("EdgeCliffs")
+	local edgeCliffParts = 0
+	if edgeCliffs then
+		for _, item in edgeCliffs:GetDescendants() do
+			if item:IsA("BasePart") and item.CanCollide then
+				edgeCliffParts += 1
+			end
+		end
+	end
+	local trails = wilds and wilds:FindFirstChild("Trails")
+	local trailParts = if trails then #trails:GetChildren() else 0
+	local lighting = game:GetService("Lighting")
+	local bootClock = lighting.ClockTime
+	local bootBrightness = lighting.Brightness
+	local rawDayPhase = lighting:GetAttribute("DayPhase")
+	local dayPhase = if typeof(rawDayPhase) == "number" then rawDayPhase else nil
+	local atmosphere = lighting:FindFirstChildOfClass("Atmosphere")
+	local cycleAdvance = 0
+	if game.JobId ~= "" then
+		local cycleBefore = lighting.ClockTime
+		task.wait(2.4)
+		cycleAdvance = (lighting.ClockTime - cycleBefore) % 24
+	end
+
+	local boundaryParts = 0
+	local boundaryTransparent = 0
+	local boundaryCollidable = 0
+	local boundaryAnchored = 0
+	if boundary then
+		for _, item in boundary:GetChildren() do
+			if item:IsA("BasePart") then
+				boundaryParts += 1
+				if item.Transparency >= 0.999 then
+					boundaryTransparent += 1
+				end
+				if item.CanCollide then
+					boundaryCollidable += 1
+				end
+				if item.Anchored then
+					boundaryAnchored += 1
+				end
+			end
+		end
+	end
+	local gateOpening = 0
+	if boundary then
+		for _, item in boundary:GetChildren() do
+			if item:IsA("BasePart") and item.Name:find("NorthBoundary") then
+				local inner = math.abs(item.Position.X) - item.Size.X / 2
+				local width = inner * 2
+				if gateOpening == 0 or width < gateOpening then
+					gateOpening = width
+				end
+			end
+		end
+	end
+	local mapModels = 0
+	local mapTextured = 0
+	local mapAnchored = 0
+	local mapPrompts = 0
+	local mapFires = 0
+	local forestModels = 0
+	local forestOutside = 0
+	local forestCliffOverlaps = 0
+	local solidWalls = 0
+	local solidBraces = 0
+	local canopySolid = false
+	local veinBars = 0
+	local fullVeins = 0
+	local cliffBoxes = {}
+	local mapIds: { [number]: boolean } = {}
+	if quarry then
+		for _, item in quarry:GetDescendants() do
+			if item:IsA("BasePart") and item.Name:match("^Cliff_") then
+				-- Cliffs are rotated on Y; expand their box to the yaw-only AABB.
+				local yaw = math.rad(item.Orientation.Y)
+				local halfX = (
+					math.abs(math.cos(yaw)) * item.Size.X / 2
+					+ math.abs(math.sin(yaw)) * item.Size.Z / 2
+				)
+				local halfZ = (
+					math.abs(math.sin(yaw)) * item.Size.X / 2
+					+ math.abs(math.cos(yaw)) * item.Size.Z / 2
+				)
+				table.insert(cliffBoxes, { x = item.Position.X, z = item.Position.Z, hx = halfX, hz = halfZ })
+			end
+		end
+		for _, item in quarry:GetDescendants() do
+			if item:IsA("ProximityPrompt") then
+				mapPrompts += 1
+			elseif item:IsA("Fire") then
+				mapFires += 1
+			end
+		end
+		for _, item in quarry:GetDescendants() do
+			if item:IsA("Model") and item:GetAttribute("SceneryKey") ~= nil then
+				mapModels += 1
+				local sceneryKey = item:GetAttribute("SceneryKey")
+				if typeof(sceneryKey) == "string" and sceneryKey:sub(1, 6) == "Forest" then
+					forestModels += 1
+					local forestCFrame, forestSize = item:GetBoundingBox()
+					if math.abs(forestCFrame.X) > 42 or forestCFrame.Z < -44 or forestCFrame.Z > 36 then
+						forestOutside += 1
+					end
+					for _, cliffBounds in cliffBoxes do
+						if
+							math.abs(forestCFrame.X - cliffBounds.x) < forestSize.X / 2 + cliffBounds.hx
+							and math.abs(forestCFrame.Z - cliffBounds.z) < forestSize.Z / 2 + cliffBounds.hz
+						then
+							forestCliffOverlaps += 1
+							break
+						end
+					end
+				end
+				local mesh = item:FindFirstChildWhichIsA("MeshPart", true)
+				if mesh and mesh.TextureID ~= "" then
+					mapTextured += 1
+				end
+				local anchored = true
+				for _, descendant in item:GetDescendants() do
+					if descendant:IsA("BasePart") and not descendant.Anchored then
+						anchored = false
+					end
+				end
+				if anchored then
+					mapAnchored += 1
+				end
+				local assetId = item:GetAttribute("KayKitAssetId")
+				if typeof(assetId) == "number" then
+					mapIds[assetId] = true
+				end
+			end
+		end
+	end
+	local uniqueMapIds = 0
+	for _ in mapIds do
+		uniqueMapIds += 1
+	end
 	local spawnsAfter = count_spawns()
 	local propAssetsOk, propAssets = pcall(function()
 		return require(shared:FindFirstChild("PropAssets"))
@@ -279,6 +650,68 @@ if bootOk and boot then
 		propVeinClearanceMin = 0
 	end
 
+	-- The crew must stand on the modular pavement and must not be embedded in a cave
+	-- prop. These are runtime checks because both pieces are assembled during boot.
+	local floorFolder = quarry and quarry:FindFirstChild("Floor")
+	local function paved_at(position: Vector3): boolean
+		if not floorFolder then
+			return false
+		end
+		for _, tile in floorFolder:GetChildren() do
+			if tile:IsA("Model") and tile.Name:match("^QuarryTile_") then
+				local bounds, size = tile:GetBoundingBox()
+				if math.abs(position.X - bounds.X) <= size.X / 2 + 0.35
+					and math.abs(position.Z - bounds.Z) <= size.Z / 2 + 0.35
+					then
+					return true
+				end
+			end
+		end
+		return false
+	end
+	local camp = quarry and quarry:FindFirstChild("Camp")
+	local crewPaved = 0
+	local crewPropOverlaps = 0
+	local crewCampOverlaps = 0
+	if crew then
+		for _, item in crew:GetChildren() do
+			if item:IsA("Model") then
+				local root = item:FindFirstChild("HumanoidRootPart")
+				if root and root:IsA("BasePart") then
+					if paved_at(root.Position) then
+						crewPaved += 1
+					end
+					if camp then
+						for _, solid in camp:GetDescendants() do
+							if solid:IsA("BasePart") and solid.CanCollide then
+								local bounds, size = solid.Position, solid.Size
+								if math.abs(root.Position.X - bounds.X) <= size.X / 2 + 0.8
+									and math.abs(root.Position.Z - bounds.Z) <= size.Z / 2 + 0.8
+									then
+									crewCampOverlaps += 1
+									break
+								end
+							end
+						end
+					end
+					if caveProps then
+						for _, prop in caveProps:GetChildren() do
+							if prop:IsA("Model") then
+								local bounds, size = prop:GetBoundingBox()
+								if math.abs(root.Position.X - bounds.X) <= size.X / 2 + 0.8
+									and math.abs(root.Position.Z - bounds.Z) <= size.Z / 2 + 0.8
+									then
+									crewPropOverlaps += 1
+									break
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+
 	local soundAssetsOk, soundAssets = pcall(function()
 		return require(shared:FindFirstChild("SoundAssets"))
 	end)
@@ -295,13 +728,140 @@ if bootOk and boot then
 
 	add("world_after_boot", if world then "present" else "MISSING")
 	add("world_descendants_after_boot", worldDescendants)
+	local buildVersion = if world then tonumber(world:GetAttribute("BuildVersion")) else nil
+	add("build_version", buildVersion or 0)
+	add("place_version", game.PlaceVersion)
+	-- BuildVersion is the game build (52), not the Open Cloud upload counter, which increments
+	-- on every publish. The task's place version is reported separately above.
+	check("build version attribute is 52", buildVersion == 52)
 	add("vein_count_after_boot", veinCount)
 	add("spawns_after_boot", spawnsAfter)
+	add("atlas_vein_count", atlasVeinCount)
+	add("atlas_gate_models", gateModels)
+	add("atlas_gate_prompts", gatePrompts)
+	add("atlas_gate_signs", gateSigns)
+	add("atlas_spawn_locations", atlasSpawnCount)
+	add("atlas_spawn_locations_disabled", atlasSpawnDisabled)
+	add("enabled_spawn_locations", enabledSpawnCount)
+	add("atlas_upgrade_pads", upgradePads)
+	add("hollow_vein_bars", hollowVeinBars)
+	add("meridian_vein_bars", meridianVeinBars)
+	add("hollow_solid_parts", hollowSolid)
+	add("meridian_solid_parts", meridianSolid)
 	add("vein_sample", if veins then "present" else "MISSING")
 	add("shop", if shop then "present" else "MISSING")
-	add("miner", if miner then "present" else "MISSING")
-	add("miner_humanoid", if minerHumanoid then "present" else "MISSING")
-	add("miner_root", if minerRoot then "present" else "MISSING")
+	add("crew_folder", if crew then "present" else "MISSING")
+	add("crew_count", crewModels)
+	add("crew_names", crewNameList)
+	add("crew_humanoids", crewHumanoids)
+	add("crew_animators", crewAnimators)
+	add("crew_animation_assets", crewAnimations)
+	add("crew_loaded_tracks", crewLoadedTracks)
+	add("crew_nameplates", crewNameplates)
+	add("crew_held_pickaxes", crewHeldPickaxes)
+	add("crew_held_lanterns", crewHeldLanterns)
+	add("crew_anchored_roots", crewAnchoredRoots)
+	add("quarry_folder", if quarry then "present" else "MISSING")
+	add("quarry_mesh_models", mapModels)
+	add("quarry_textured_meshes", mapTextured)
+	add("quarry_anchored_meshes", mapAnchored)
+	add("quarry_unique_asset_ids", uniqueMapIds)
+	add("quarry_prompts", mapPrompts)
+	add("quarry_fire_effects", mapFires)
+	add("quarry_tunnel", if tunnel then "present" else "MISSING")
+	add("quarry_gate", if gate then "present" else "MISSING")
+	local wallsFolder = world and world:FindFirstChild("Walls", true)
+	if wallsFolder then
+		for _, item in wallsFolder:GetDescendants() do
+			if item:IsA("BasePart") and item.CanCollide then
+				solidWalls += 1
+			end
+		end
+	end
+	local tunnelFolder = world and world:FindFirstChild("Tunnel", true)
+	if tunnelFolder then
+		for _, item in tunnelFolder:GetChildren() do
+			if item:IsA("Model") and string.find(item.Name, "TunnelBrace") then
+				for _, part in item:GetDescendants() do
+					if part:IsA("BasePart") and part.CanCollide then
+						solidBraces += 1
+					end
+				end
+			end
+		end
+	end
+	local canopy = world and world:FindFirstChild("Canopy", true)
+	if canopy and canopy:IsA("BasePart") then
+		canopySolid = canopy.CanCollide
+	end
+	if world then
+		for _, item in world:GetDescendants() do
+			if item:IsA("BillboardGui") and item.Name == "VeinStatus" then
+				veinBars += 1
+			elseif item:IsA("BasePart") and item.Name == "Core" then
+				if item:GetAttribute("HitsRemaining") ~= nil then
+					fullVeins += 1
+				end
+			end
+		end
+	end
+	local quarryVeinBars = 0
+	local quarryFullVeins = 0
+	if world then
+		for _, item in world:GetDescendants() do
+			if item:IsA("BillboardGui") and item.Name == "VeinStatus" then
+				local veinModel = item.Parent
+				while veinModel and not veinModel:IsA("Model") do
+					veinModel = veinModel.Parent
+				end
+				if veinModel and veinModel:GetAttribute("TerritoryId") == "quarry" then
+					quarryVeinBars += 1
+				end
+			elseif item:IsA("BasePart") and item.Name == "Core" and item:GetAttribute("TerritoryId") == "quarry" then
+				if item:GetAttribute("HitsRemaining") ~= nil then
+					quarryFullVeins += 1
+				end
+			end
+		end
+	end
+	add("quarry_solid_walls", solidWalls)
+	add("quarry_solid_braces", solidBraces)
+	add("quarry_canopy_solid", tostring(canopySolid))
+	add("quarry_vein_bars", quarryVeinBars)
+	add("quarry_full_veins", quarryFullVeins)
+	add("meridian_stair_parts", meridianStairParts)
+	add("meridian_south_stair_top", tostring(southStairTop))
+	add("meridian_north_stair_top", tostring(northStairTop))
+	add("meridian_north_stair_landing", tostring(northStairLanding))
+	add("meridian_hazard_y", tostring(meridianHazard))
+	add("meridian_overlook_entrance_open", tostring(overlookBackWest ~= nil and overlookBackEast ~= nil and overlookBackFull == nil))
+	add("quarry_forest_models", forestModels)
+	add("quarry_forest_outside", forestOutside)
+	add("quarry_forest_cliff_overlaps", forestCliffOverlaps)
+	add("wilds_folder", if wilds then "present" else "MISSING")
+	add("wilds_veins", wildsVeins)
+	add("wilds_vein_bars", wildsVeinBars)
+	add("wilds_biome_signs", wildsBiomeSigns)
+	add("wilds_biomes_attribute", if world then tostring(world:GetAttribute("WildsBiomes")) else "MISSING")
+	add("wilds_vein_attribute", if world then tostring(world:GetAttribute("WildsVeinCount")) else "MISSING")
+	add("wilds_gate", if wildsGate then "present" else "MISSING")
+	add("wilds_cairn", if wildsCairn then "present" else "MISSING")
+	add("wilds_edge_cliffs", edgeCliffParts)
+	add("wilds_trail_segments", trailParts)
+	add("day_cycle_clock_advance", string.format("%.4f", cycleAdvance))
+	add("boot_clock_time", string.format("%.2f", bootClock))
+	add("boot_brightness", string.format("%.2f", bootBrightness))
+	add("day_phase", if dayPhase then string.format("%.3f", dayPhase) else "MISSING")
+	add("atmosphere_density", if atmosphere then string.format("%.2f", atmosphere.Density) else "MISSING")
+	add("fog_end", string.format("%.1f", lighting.FogEnd))
+	add("boundary_parts", boundaryParts)
+	add("boundary_transparent", boundaryTransparent)
+	add("boundary_collidable", boundaryCollidable)
+	add("boundary_anchored", boundaryAnchored)
+	add("gate_opening", string.format("%.2f", gateOpening))
+	add("crew_paved", crewPaved)
+	add("crew_prop_overlaps", crewPropOverlaps)
+	add("crew_camp_overlaps", crewCampOverlaps)
 	add("sound_count_after_boot", #soundList)
 	add("cave_props_folder", if caveProps then "present" else "MISSING")
 	add("cave_prop_models", propModels)
@@ -319,11 +879,53 @@ if bootOk and boot then
 	add("cave_prop_vein_clearance_min", string.format("%.2f", propVeinClearanceMin))
 	check("HiddenGemsWorld after boot", world ~= nil)
 	check("world has geometry after boot", worldDescendants >= 10)
-	check("six veins after boot", veinCount == 6)
+	check("twenty-four veins after boot", veinCount == 24)
+	check("each expedition adds six veins", atlasVeinCount == 12)
+	check("three territories are built", hollow ~= nil and meridian ~= nil and world:GetAttribute("AtlasTerritories") == 3)
+	check("five expedition gates are built", gateModels == 5 and gatePrompts == 5 and gateSigns == 5)
+	check("every atlas destination has a gate", gateDestinations.quarry == true and gateDestinations.hollow == true and gateDestinations.meridian == true)
+	check("two expedition SpawnLocations exist", atlasSpawnCount == 2)
+	check("expedition spawns are disabled and only the quarry is active", atlasSpawnDisabled == 2 and enabledSpawnCount == 1)
+	check("each territory has an upgrade pad", upgradePads == 3)
+	check("hollow has its landmark, pool and solid ceiling", hollowLandmark ~= nil and hollowPool ~= nil and hollowCeiling ~= nil and hollowSolid >= 20)
+	check("meridian has its bridge and sealed door", meridianBridge ~= nil and meridianDoor ~= nil and meridianSolid >= 20)
+	check("meridian hall has both stairs and a landing", meridianStairParts >= 24 and southStairTop and northStairTop and northStairLanding)
+	check("meridian hazard line is below the walkable hall", typeof(meridianHazard) == "number" and meridianHazard <= 19)
+	check("meridian overlook has a walk-on entrance", overlookBackWest ~= nil and overlookBackEast ~= nil and overlookBackFull == nil)
+	check("quarry and wilds keep twelve veins and twelve HP bars", quarryVeinBars == 12 and quarryFullVeins == 12)
+	check("every atlas vein has a readable HP bar", hollowVeinBars == 6 and meridianVeinBars == 6)
 	check("vein after boot", veins ~= nil)
 	check("pickaxe pad after boot", shop ~= nil)
-	check("Mica miner with Humanoid after boot", miner ~= nil and minerHumanoid ~= nil)
-	check("Mica miner has a HumanoidRootPart", minerRoot ~= nil)
+	check("three crew characters after boot", crew ~= nil and crewModels == 3 and crewHumanoids == 3)
+	check("crew names are Mica, Bram and Nell", crewNameList == "BramTheForeman, MicaTheMiner, NellTheProspector")
+	check("all three crew characters are animated", crewAnimators == 3 and crewAnimations >= 9)
+	check("all nine crew animation tracks loaded", crewLoadedTracks == 9)
+	check("all three crew characters have nameplates", crewNameplates == 3)
+	check("all three crew characters stand on pavement", crewPaved == 3)
+	check("crew characters do not overlap cave props", crewPropOverlaps == 0)
+	check("crew characters do not overlap solid camp props", crewCampOverlaps == 0)
+	check("crew roots are anchored for deterministic patrols", crewAnchoredRoots == 3)
+	check("two crew pickaxes and one lantern are held", crewHeldPickaxes == 2 and crewHeldLanterns == 1)
+	check("modular quarry layer after boot", quarry ~= nil and mapModels >= 140)
+	check("every quarry mesh is textured", mapModels > 0 and mapTextured == mapModels)
+	check("every quarry mesh is anchored", mapAnchored == mapModels)
+	check("quarry uses all twenty free map models", uniqueMapIds == 20)
+		check("forest ring is outside the walls and clear of every cliff AABB", forestModels == 25 and forestOutside == 25 and forestCliffOverlaps == 0)
+	check("visible quarry walls are solid", solidWalls >= 20)
+	check("tunnel braces and canopy are solid", solidBraces >= 8 and canopySolid)
+	check("every vein has a readable HP bar and server HP", veinBars == 24 and fullVeins >= 23)
+	check("quarry has no stray prompts", mapPrompts == 0)
+	check("quarry carries fire and lantern light", mapFires >= 10)
+	check("mine gate and tunnel are built", tunnel ~= nil and gate ~= nil)
+	check("invisible boundary owns collision", boundaryParts == 6 and boundaryTransparent == 6 and boundaryCollidable == 6 and boundaryAnchored == 6)
+	check("south wall opens onto the wilds", boundary ~= nil and boundary:FindFirstChild("SouthBoundaryLeft") ~= nil and boundary:FindFirstChild("SouthBoundaryRight") ~= nil and boundary:FindFirstChild("SouthBoundary") == nil)
+	check("Verdant Wilds has five biomes and six veins", wilds ~= nil and world:GetAttribute("WildsBiomes") == 5 and world:GetAttribute("WildsVeinCount") == 6 and wildsVeins == 6 and wildsVeinBars == 6)
+	check("wilds has five named biome signs, an arch and a cairn", wildsBiomeSigns == 5 and wildsGate ~= nil and wildsCairn ~= nil)
+	check("wilds has a visible mountain rim and a built trail network", edgeCliffParts >= 20 and trailParts >= 30)
+	check("live day/night loop advances the clock", game.JobId == "" or cycleAdvance > 0.001)
+	check("fresh server starts in daylight", bootClock >= 6 and bootClock <= 17 and bootBrightness >= 2)
+	check("day/night phase and open atmosphere are live", dayPhase ~= nil and atmosphere ~= nil and lighting.FogEnd >= 500)
+	check("physical gate opening matches the arch", gateOpening >= 6.4 and gateOpening <= 7.0)
 	check("at least one SpawnLocation after boot", spawnsAfter >= 1)
 	check("sound asset table loads", soundAssetsOk and soundAssets ~= nil)
 	check("prop asset table loads", propAssetsOk and propAssets ~= nil)
@@ -341,10 +943,10 @@ if bootOk and boot then
 	check("cave props keep clear of vein centres", propVeinClearanceMin >= 5)
 
 	local expectedCues = {
-		{ name = "swing", cue = "PickaxeSwing", count = 6 },
-		{ name = "impact", cue = "PickaxeImpact", count = 6 },
-		{ name = "break", cue = "VeinBreak", count = 6 },
-		{ name = "purchase", cue = "PadPurchase", count = 1 },
+		{ name = "swing", cue = "PickaxeSwing", count = 24 },
+		{ name = "impact", cue = "PickaxeImpact", count = 24 },
+		{ name = "break", cue = "VeinBreak", count = 24 },
+		{ name = "purchase", cue = "PadPurchase", count = 3 },
 	}
 	for _, expected in expectedCues do
 		local path = if soundAssetsOk then soundAssets.cue(expected.cue).id else ""
@@ -352,7 +954,7 @@ if bootOk and boot then
 		add("sound_" .. expected.name, actual)
 		check(string.format("%s cue has exactly %d instances", expected.name, expected.count), actual == expected.count)
 	end
-	check("exactly 19 positional sound instances", #soundList == 19)
+	check("exactly 75 positional sound instances", #soundList == 75)
 
 	local preloadOk = pcall(function()
 		game:GetService("ContentProvider"):PreloadAsync(soundList)
@@ -376,12 +978,12 @@ if bootOk and boot then
 	check("client discovery cue loads", discovery.IsLoaded and discovery.TimeLength > 0)
 	discovery:Destroy()
 
-	if minerRoot then
-		local startPosition = minerRoot.Position
+	if micaRoot then
+		local startPosition = micaRoot.Position
 		task.wait(4.8)
-		local endPosition = minerRoot.Position
+		local endPosition = micaRoot.Position
 		local moved = (endPosition - startPosition).Magnitude
-		add("miner_walk_delta", string.format("%.2f", moved))
+		add("mica_walk_delta", string.format("%.2f", moved))
 		check("Mica walks in the live DataModel", moved >= 0.5)
 	end
 else

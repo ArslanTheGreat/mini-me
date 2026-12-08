@@ -77,8 +77,11 @@ class FreeSoundTests(unittest.TestCase):
         text = " ".join(DOCS.read_text(encoding="utf-8").split())
         for phrase in ("Kenney", "CC0", "asset:write", "Roblox-provided", "Quaternius", "Poly Pizza"):
             self.assertIn(phrase, text)
-        self.assertIn("19 positional sound instances across four cue types", text)
-        self.assertIn("20 Sound instances across five cue types", text)
+        self.assertIn("75 positional sound instances across four cue types", text)
+        self.assertIn("76 Sound instances across five cue types", text)
+        self.assertIn("24/24/24/3", text)
+        self.assertNotIn("57 positional sound instances across four cue types", text)
+        self.assertNotIn("exact per-cue counts (18/18/18/3)", text)
         self.assertNotIn("license-free", text.lower())
         self.assertNotIn("the game is not silent", text.lower())
 

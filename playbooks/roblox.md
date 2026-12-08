@@ -34,6 +34,50 @@ playthrough sign-off is logged.
    **20 credits/day for 10 days, 200 per title**, and only after playthrough sign-off.
 7. **Patch the playbook.** Every defect class found in QA becomes a line in this file.
 
+## v53 lessons (Cinder Descent)
+
+- **Specify the replacement contract, not just the hero shot.** The six authored sheets in
+  `projects/hidden-gems/assets/specs/` carry front/side/top extents, seven landmark points,
+  pivot, collision, LOD and VFX so a primitive can become a mesh without changing gameplay.
+- **Keep a landmark expedition out of the collection roster.** The Cinder Descent reuses the
+  twelve-gem award gate instead of inventing a thirteenth Atlas territory; old saves and the
+  HUD count stay valid.
+- **Treat a client card action as hostile input.** One `HiddenGemsAction` gateway validates
+  card ownership, level, fusion, cost and deck size. There is no client reward write.
+- **Verify constraint property names before a Studio run.** `SpringConstraint` uses
+  `MinLength`/`MaxLength` with `LimitsEnabled`, not upper/lower limits; `IKControl` look weight
+  should stay below 1 to avoid neck twist. These are now recorded in `docs/tooling.md`.
+- **Depth is local, authority is server.** Lighting/fog and camera feel are client-local;
+  lifts, heat damage, vehicle velocity and every gem payout stay server-owned. A local depth
+  pass must do nothing at module load and should reuse the surface Atmosphere instead of
+  stacking a second one; otherwise the quarry's DayNight owner fights it.
+- **A cleared party is a save state.** Persist an explicit empty deck as empty; only a save
+  that predates the deck field gets the automatic starter party. Otherwise the next load
+  silently refills what the player cleared.
+- **Cap tool activations on the server.** Tool.Activated is client-triggerable; flare, charge,
+  scanner and grapple need per-player cooldowns (and the drill a restart gate) so a spammer
+  cannot create unbounded parts or scans.
+- **Physics numbers must fit the geometry.** A wheel's cylinder axle is local X, and a spring's
+  rest length must equal the real chassis-to-axle gap; hard-coded 0.6/1.6 limits collapse a
+  long-travel rig. Build vehicles on the apron's actual top surface.
+
+## v54 lessons (frontier, water and air)
+
+- **A bigger map needs a route proof, not just more parts.** The 960 × 720 frontier is
+  authored as 51 trail rectangles plus 14 mesas; `WildsLayout.validate()` rejects a branch
+  that does not touch the network and a mesa that cuts a corridor before the server builds.
+- **Water surface is a level-design value, not decoration.** The reef water top must sit
+  below the dock deck (Y 0.15 vs 0.95) and above the reef floor (Y −24). The first pass had
+  water at Y 2, which submerged the boardwalk; a dimension check caught it.
+- **Remote vehicle pads must clear their own geometry.** Put the sub pad past the ramp end
+  and check the chassis footprint, not just the prompt position; otherwise the machine
+  spawns intersecting the dock and physics pushes it through the basin.
+- **Roblox model forward is local +Z, but `CFrame.LookVector` is −Z.** A creature built with
+  its head on +Z must aim `CFrame.lookAt(position, position - tangent)` or it moonwalks
+  around its orbit. Pin facing in the server spec, not by eye.
+- **Ambience is wayfinding.** Give every outdoor region a positional, looping bed with a
+  distance rolloff; a silent biome reads as unfinished even when its geometry is correct.
+
 ## Hard Rules
 
 - Server authority is absolute: validate every remote payload server-side, including type,

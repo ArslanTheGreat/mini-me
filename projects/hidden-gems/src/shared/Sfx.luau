@@ -11,6 +11,7 @@ type Cue = {
 	volume: number,
 	speed: number,
 	maxDistance: number?,
+	loop: boolean?,
 }
 
 type Assets = {
@@ -25,6 +26,7 @@ type SoundLike = {
 	RollOffMode: any,
 	RollOffMinDistance: number,
 	RollOffMaxDistance: number?,
+	Looped: boolean,
 	Parent: any,
 }
 
@@ -37,6 +39,9 @@ local function fill(sound: SoundLike, name: string, cue: Cue): ()
 	sound.SoundId = cue.id
 	sound.Volume = cue.volume
 	sound.PlaybackSpeed = cue.speed
+	-- One-shot cues explicitly clear the flag so a reused Sound instance cannot inherit
+	-- a previous engine's loop state.
+	sound.Looped = cue.loop == true
 end
 
 function Sfx.make(

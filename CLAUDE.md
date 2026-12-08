@@ -6,6 +6,27 @@ implementation work yourself.
 This file is the immutable anchor for the whole system. If a conversation drifts, re-read
 this file and re-anchor to it. Changes here require an operator PR sign-off.
 
+## 0. Default to done
+
+The operator supplies intent, constraints and credentials — not a repeated checklist. Routine
+upkeep is part of every task, not a separate request.
+
+- A user-visible change is complete only when its code, tests, `progress.json`, first-party
+docs and Discord update are current, and `python3 scripts/maintain.py --check` passes
+  (`--listener` when the local Discord listener is part of the check).
+- Run reversible upkeep without asking: tests, count/doc/link checks, progress reports,
+  listener health and feed updates. The agent owns these; the operator should not have to
+  name them again.
+- Ask only when the next action is irreversible (publish, deploy, delete), a credential is
+  missing, or a genuine product ambiguity changes the outcome. Make the smallest reversible
+  assumption otherwise and continue.
+- Put durable preferences and decisions in `AGENTS.md`, this file, `docs/` or a playbook —
+  never only in the conversation. Keep chat replies to the result, evidence and real blockers.
+- Research a new dependency before adopting it; prefer stdlib and record the decision in
+  `docs/tooling.md`.
+- The Lead owns this gate; deterministic scripts or a worker may execute the mechanical part,
+  consistent with the role boundaries in §1. Ownership does not mean doing every keystroke.
+
 ## 1. Identity and boundaries
 
 - The Lead is the only human-facing agent: interview, plan, delegate, synthesize, present.
@@ -91,7 +112,7 @@ lead-agent-system/
 ├── research/               # cited evidence briefs (+ gitignored response cache)
 ├── projects/               # generated Rojo projects and their build output
 ├── playbooks/              # one SOP per department, five mandatory sections
-├── docs/                   # plan.md, notes.md (operator notes), roblox-setup.md
+├── docs/                   # plan.md, notes.md, roblox-setup.md, tooling.md
 ├── toolbox/                # reusable assets; toolbox/roblox is the project template
 ├── scripts/
 │   ├── pipeline.py         # document -> research -> build -> playtest -> publish
@@ -100,6 +121,7 @@ lead-agent-system/
 │   ├── overnight.py        # unattended run: plan -> delegate -> review -> digest
 │   ├── roblox_build.py     # scaffold, materialize, rojo build + checks
 │   ├── discord.py          # bot: channels per department, thread per run
+│   ├── maintain.py         # feed/docs/count/link upkeep and test-count mirror
 │   ├── lead.py             # operator CLI: gate, approve, status
 │   ├── dashboard.py        # localhost status and approval panel
 │   ├── supervise.py        # restart + heartbeat wrapper for the dashboard
@@ -127,7 +149,9 @@ python3 scripts/lead.py approve 3 --operator you --token <token>
 python3 scripts/lead.py gate --department roblox --action publish
 python3 scripts/lead.py resume --department roblox
 python3 scripts/lead.py check-playbooks      # every playbook has all five sections
-python3 -m unittest discover -s scripts/test -v
+python3 scripts/maintain.py --check          # tests, feed, docs, count, source and links
+python3 scripts/maintain.py --write           # run tests and sync the mirrored count
+python3 scripts/maintain.py --write --ack-source  # after updating feed prose for source changes
 
 # Document in, built and checked place out
 python3 scripts/pipeline.py run proposal.pdf --department roblox --dry-run
@@ -154,6 +178,9 @@ bash scripts/lead-hq.sh                      # tmux session 'lead-hq'
 
 # Discord: one channel per department, one thread per run
 python3 scripts/discord.py setup                    # create/reuse channels, save mapping
+python3 scripts/discord.py progress --post          # build/nature report into #roblox
+python3 scripts/discord.py listen --post-changes    # answer !progress and announce feed changes
+bash scripts/discord-service.sh                     # supervised long poll
 python3 scripts/discord.py post-digest digests/<run>.md --department roblox --thread <run-id>
 python3 scripts/discord.py alert --department roblox --kind spend --text "cap 80% used"
 ```
@@ -165,7 +192,10 @@ optional `LEAD_DISCORD_WEBHOOK` receives the morning digest.
 
 Publishing needs `ROBLOX_API_KEY` (universe-places:write), `ROBLOX_UNIVERSE_ID` and
 `ROBLOX_PLACE_ID`. Research uses GitHub unauthenticated (or `GITHUB_TOKEN`) and
-`YOUTUBE_API_KEY` when present; a missing key is recorded as skipped, never invented.
+YouTube through yt-dlp (unofficial public-metadata search, no API key; never downloads video)
+with the MIT-licensed daily GitHub snapshot as fallback; `YOUTUBE_API_KEY` optionally switches
+to the official Data API. A
+source with no rows is recorded as skipped, never invented.
 `--department ai-videos` switches the research brief to YouTube Shorts; TikTok and Instagram
 Reels have no public trends API without approved research access, so they are recorded as
 skipped rather than scraped.
@@ -218,16 +248,22 @@ strict and `luau` specs run on project code); and `pipeline.py`, proven by a dry
 produced `projects/hidden-gems/build/Hidden Gems.rbxlx`. The dashboard now lists per-run model
 spend and serves `/api/runs`. The Discord bot (channels per department, thread per run,
 chunked digests, alerts, journaled relay, plus the pipeline's report, playtest verdict, publish
-result and halt posts) is written and tested offline. The supervisor and
-tmux wrapper are in place; tmux is installed here, but the `lead-hq.sh` session wrapper has not
-been exercised end to end.
+result and halt posts) is live in the server's `#roblox` channel: posting, the REST listener,
+and change announcements are exercised there. It also serves the progress report over REST:
+`!progress`, `!features`, `!nature` and `!help`, with a change-driven watcher for
+`projects/hidden-gems/progress.json` and the project README (no timer posts). Command parsing
+and replies are covered by unit tests; no human-authored command has been sent in the server
+yet, so the Discord user-message path itself is still unproven. The supervisor and tmux
+wrapper are in place; `discord-service.sh` is running, and `lead-hq.sh` was smoke-tested for
+session creation and duplicate-listener avoidance (not left attached).
 
-Written but not verified here, because they need the operator's machine or credentials: the
-Discord bot against a real server (no token here), both
+Written but not verified here: a live human-authored Discord command reply (every message in
+the server is from the bot; a webhook test was marked as a bot and correctly ignored), both
 playtest backends (the Studio MCP client path and the Windows PowerShell + ffmpeg harness), a
 real Roblox publish through Open Cloud, the vision review without `LEAD_VISION_CMD`, the
-YouTube Shorts source without `YOUTUBE_API_KEY`, and any live model run — no provider CLI or
-key exists in this environment. The Luau handlers in `src/server` and `src/client` cannot be
+YouTube Shorts source without `YOUTUBE_API_KEY` (the yt-dlp path is exercised live with
+3–5 relevant rows, and the MIT GitHub snapshot fallback is live-tested), and any live model
+run — no provider CLI or key exists in this environment. The Luau handlers in `src/server` and `src/client` cannot be
 type-checked outside Studio; only `src/shared` and `tests` are gated.
 
 Not implemented: the contextd proxy (plan §7.1), the token-saving tooling (Ponytail, Graphify,

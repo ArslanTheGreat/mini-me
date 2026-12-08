@@ -9,7 +9,17 @@ local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
+local Atlas = require(Shared:WaitForChild("Atlas"))
 local Mining = require(Shared:WaitForChild("Mining"))
+local CardDeck = require(script.Parent:WaitForChild("CardDeck"))
+local CharacterIK = require(script.Parent:WaitForChild("CharacterIK"))
+local CutsceneController = require(script.Parent:WaitForChild("CutsceneController"))
+local DepthAtmosphere = require(script.Parent:WaitForChild("DepthAtmosphere"))
+local HitFeedback = require(script.Parent:WaitForChild("HitFeedback"))
+local PartyTrail = require(script.Parent:WaitForChild("PartyTrail"))
+local PickaxeAnimator = require(script.Parent:WaitForChild("PickaxeAnimator"))
+local ToolAnimator = require(script.Parent:WaitForChild("ToolAnimator"))
+local ZoneSoundscape = require(script.Parent:WaitForChild("ZoneSoundscape"))
 local Sfx = require(Shared:WaitForChild("Sfx"))
 local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
 
@@ -144,7 +154,36 @@ local function make_portrait(parent: Instance, gem: any, size: Vector2): Frame
 	local gemColor = Color3.fromRGB(gem.color[1], gem.color[2], gem.color[3])
 	local hairColor = gemColor:Lerp(Color3.fromRGB(20, 24, 32), 0.22)
 	local skinColor = Color3.fromRGB(236, 202, 178)
-	local variant = gem.id
+	local variant = gem.style or gem.id
+
+	-- Small reusable accessory block for the expedition portrait families below.
+	local function piece(
+		name: string,
+		ax: number,
+		ay: number,
+		w: number,
+		h: number,
+		color: Color3,
+		z: number?,
+		rotation: number?,
+		transparency: number?
+	): Frame
+		local item = Instance.new("Frame")
+		item.Name = name
+		item.AnchorPoint = Vector2.new(0.5, 0.5)
+		item.Position = UDim2.fromScale(ax, ay)
+		item.Size = UDim2.fromScale(w, h)
+		item.Rotation = rotation or 0
+		item.BackgroundColor3 = color
+		item.BackgroundTransparency = transparency or 0
+		item.BorderSizePixel = 0
+		item.ZIndex = z or 2
+		item.Parent = frame
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(0, 4)
+		corner.Parent = item
+		return item
+	end
 
 	-- Hair silhouette is per character: a bob, a hood, three ember spikes and a halo.
 	-- The cards share the same UI grammar but not the same headshot.
@@ -338,6 +377,109 @@ local function make_portrait(parent: Instance, gem: any, size: Vector2): Frame
 			panelCorner.CornerRadius = UDim.new(0, 4)
 			panelCorner.Parent = panel
 		end
+	elseif variant == "lantern" then
+		-- Hollow Lanterns common: a calcite circlet with a lit centre stone.
+		hair.Size = UDim2.fromScale(0.54, 0.46)
+		hairCorner.CornerRadius = UDim.new(0.5, 0)
+		local circlet = piece("CalciteCirclet", 0.5, 0.245, 0.46, 0.06, gemColor, 6)
+		circlet.BackgroundColor3 = gemColor:Lerp(Color3.fromRGB(255, 255, 255), 0.2)
+		piece("CircletLamp", 0.5, 0.245, 0.1, 0.1, Color3.fromRGB(238, 255, 250), 7)
+		piece("LanternLockL", 0.24, 0.45, 0.08, 0.34, hairColor, 2, 6)
+		piece("LanternLockR", 0.76, 0.45, 0.08, 0.34, hairColor, 2, -6)
+	elseif variant == "veil" then
+		-- Hollow Lanterns rare: a long fluorite veil with a glowing rim.
+		hair.Size = UDim2.fromScale(0.6, 0.56)
+		hair.BackgroundColor3 = hairColor:Lerp(Color3.fromRGB(255, 255, 255), 0.08)
+		piece("VeilPanelL", 0.17, 0.5, 0.13, 0.64, hairColor, 1, -4, 0.28)
+		piece("VeilPanelR", 0.83, 0.5, 0.13, 0.64, hairColor, 1, 4, 0.28)
+		local rim = piece("VeilRim", 0.5, 0.34, 0.62, 0.62, Color3.new(1, 1, 1), 2, 0, 1)
+		local rimStroke = Instance.new("UIStroke")
+		rimStroke.Color = gemColor
+		rimStroke.Transparency = 0.2
+		rimStroke.Thickness = 2
+		rimStroke.Parent = rim
+		local rimCorner = Instance.new("UICorner")
+		rimCorner.CornerRadius = UDim.new(0, 20)
+		rimCorner.Parent = rim
+	elseif variant == "bloom" then
+		-- Hollow Lanterns epic: amethyst blooms growing through the hair.
+		hair.Size = UDim2.fromScale(0.5, 0.44)
+		for index, x in ipairs({ 0.35, 0.5, 0.65 }) do
+			local bloom = piece(
+				"AmethystBloom",
+				x,
+				0.13 + (index % 2) * 0.03,
+				0.13,
+				0.13,
+				gemColor:Lerp(Color3.fromRGB(255, 240, 255), 0.12 * index),
+				6,
+				45
+			)
+			local bloomCorner = Instance.new("UICorner")
+			bloomCorner.CornerRadius = UDim.new(0, 2)
+			bloomCorner.Parent = bloom
+		end
+		piece("BloomBand", 0.5, 0.25, 0.42, 0.05, hairColor:Lerp(gemColor, 0.4), 5)
+	elseif variant == "wreath" then
+		-- Hollow Lanterns legendary: a silver wreath above the water.
+		hair.Size = UDim2.fromScale(0.52, 0.46)
+		hair.BackgroundColor3 = gemColor:Lerp(Color3.fromRGB(255, 255, 255), 0.25)
+		local wreath = piece("SilverWreath", 0.5, 0.13, 0.5, 0.14, Color3.new(1, 1, 1), 6, 0, 1)
+		local wreathStroke = Instance.new("UIStroke")
+		wreathStroke.Color = Color3.fromRGB(232, 244, 250)
+		wreathStroke.Thickness = 2
+		wreathStroke.Transparency = 0.05
+		wreathStroke.Parent = wreath
+		local wreathCorner = Instance.new("UICorner")
+		wreathCorner.CornerRadius = UDim.new(0.5, 0)
+		wreathCorner.Parent = wreath
+		piece("WreathGem", 0.5, 0.075, 0.08, 0.08, gemColor, 7, 45)
+		piece("WreathLockL", 0.22, 0.48, 0.09, 0.4, Color3.fromRGB(238, 246, 250), 2, 5, 0.15)
+		piece("WreathLockR", 0.78, 0.48, 0.09, 0.4, Color3.fromRGB(238, 246, 250), 2, -5, 0.15)
+	elseif variant == "helm" then
+		-- Lost Meridian common: a garnet-set ruin helm.
+		hair.Size = UDim2.fromScale(0.62, 0.58)
+		hair.BackgroundColor3 = gemColor:Lerp(Color3.fromRGB(44, 46, 56), 0.62)
+		hairCorner.CornerRadius = UDim.new(0, 10)
+		piece("HelmBrow", 0.5, 0.27, 0.5, 0.06, gemColor, 6)
+		piece("HelmCrest", 0.5, 0.1, 0.07, 0.2, gemColor:Lerp(Color3.fromRGB(255, 226, 210), 0.2), 5, 0)
+		piece("HelmGuardL", 0.2, 0.42, 0.09, 0.22, gemColor:Lerp(Color3.fromRGB(30, 32, 40), 0.7), 4)
+		piece("HelmGuardR", 0.8, 0.42, 0.09, 0.22, gemColor:Lerp(Color3.fromRGB(30, 32, 40), 0.7), 4)
+	elseif variant == "topknot" then
+		-- Lost Meridian rare: a jade chisel and a high topknot.
+		hair.Size = UDim2.fromScale(0.5, 0.44)
+		piece("TopknotBack", 0.5, 0.52, 0.16, 0.5, hairColor, 1)
+		piece("TopknotKnot", 0.5, 0.075, 0.16, 0.13, hairColor, 6)
+		piece("TopknotBand", 0.5, 0.16, 0.3, 0.05, gemColor, 6)
+		piece("JadeMark", 0.64, 0.4, 0.06, 0.1, gemColor, 6, 30)
+	elseif variant == "sun" then
+		-- Lost Meridian epic: a gold sun disc behind the head.
+		hair.Size = UDim2.fromScale(0.46, 0.42)
+		local disc = piece("SunDisc", 0.5, 0.28, 0.58, 0.58, Color3.new(1, 1, 1), 1, 0, 1)
+		local discStroke = Instance.new("UIStroke")
+		discStroke.Color = gemColor
+		discStroke.Transparency = 0.2
+		discStroke.Thickness = 3
+		discStroke.Parent = disc
+		local discCorner = Instance.new("UICorner")
+		discCorner.CornerRadius = UDim.new(0.5, 0)
+		discCorner.Parent = disc
+		for index = 1, 4 do
+			piece("SunRay", 0.5, 0.28, 0.045, 0.72, gemColor, 1, (index - 1) * 45, 0.45)
+		end
+		piece("SunGem", 0.5, 0.13, 0.1, 0.1, gemColor:Lerp(Color3.fromRGB(255, 255, 255), 0.3), 7, 45)
+	elseif variant == "prism" then
+		-- Lost Meridian legendary: a faceted relic prism.
+		hair.Size = UDim2.fromScale(0.48, 0.44)
+		local prism = piece("RelicPrism", 0.5, 0.11, 0.26, 0.26, Color3.new(1, 1, 1), 6, 45, 1)
+		local prismStroke = Instance.new("UIStroke")
+		prismStroke.Color = gemColor
+		prismStroke.Thickness = 2
+		prismStroke.Transparency = 0.1
+		prismStroke.Parent = prism
+		piece("PrismCore", 0.5, 0.11, 0.1, 0.1, gemColor:Lerp(Color3.fromRGB(255, 255, 255), 0.35), 7, 45)
+		piece("PrismFacetL", 0.29, 0.3, 0.09, 0.09, gemColor, 3, 45, 0.4)
+		piece("PrismFacetR", 0.71, 0.3, 0.09, 0.09, gemColor, 3, 45, 0.4)
 	end
 
 	-- Hair fringe across the forehead, kept to two simple geometric strokes.
@@ -494,13 +636,143 @@ local function make_card(parent: Instance, gem: any, index: number): PortraitCar
 end
 
 local collectionCards: { PortraitCard } = {}
-for index, rarity in Mining.rarities() do
-	collectionCards[index] = make_card(panel, Mining.gem(rarity), index)
+local collectionTerritory = ""
+
+-- The HUD shows the four gems of the territory the player is standing in. Rebuild the
+-- strip on travel so Hollow Lanterns never shows the quarry roster.
+local function build_collection(territoryId: string)
+	for _, card in collectionCards do
+		card.frame:Destroy()
+	end
+	table.clear(collectionCards)
+	for index, gem in Mining.gems(territoryId) do
+		collectionCards[index] = make_card(panel, gem, index)
+	end
+	collectionTerritory = territoryId
+end
+
+-- A compact expedition atlas at the top-right: each launch territory, its materials and
+-- whether the gate is open. The server packs the progress into one AtlasData attribute.
+type AtlasRow = {
+	frame: Frame,
+	nameLabel: TextLabel,
+	statusLabel: TextLabel,
+	materialsLabel: TextLabel,
+	dot: Frame,
+	stroke: UIStroke,
+}
+
+local atlasPanel = Instance.new("Frame")
+atlasPanel.Name = "Atlas"
+atlasPanel.AnchorPoint = Vector2.new(1, 0)
+atlasPanel.Position = UDim2.new(1, -24, 0, 24)
+atlasPanel.Size = UDim2.fromOffset(268, 184)
+atlasPanel.BackgroundColor3 = PANEL
+atlasPanel.BackgroundTransparency = 0.08
+atlasPanel.BorderSizePixel = 0
+atlasPanel.Parent = gui
+
+local atlasCorner = Instance.new("UICorner")
+atlasCorner.CornerRadius = UDim.new(0, 14)
+atlasCorner.Parent = atlasPanel
+
+local atlasStroke = Instance.new("UIStroke")
+atlasStroke.Color = CYAN
+atlasStroke.Transparency = 0.65
+atlasStroke.Thickness = 1
+atlasStroke.Parent = atlasPanel
+
+make_label(atlasPanel, "EXPEDITION ATLAS", UDim2.fromOffset(16, 10), UDim2.fromOffset(160, 16), GOLD, 11, Enum.Font.GothamBold)
+local atlasProgress = make_label(atlasPanel, "0/3", UDim2.fromOffset(196, 10), UDim2.fromOffset(56, 16), MUTED, 11, Enum.Font.GothamBold)
+atlasProgress.TextXAlignment = Enum.TextXAlignment.Right
+
+local atlasGems = make_label(atlasPanel, "GEMS 0/12", UDim2.fromOffset(16, 154), UDim2.new(1, -32, 0, 18), GOLD, 10, Enum.Font.GothamBold)
+atlasGems.TextXAlignment = Enum.TextXAlignment.Left
+
+local atlasRows: { AtlasRow } = {}
+for index, territory in Atlas.list() do
+	local row = Instance.new("Frame")
+	row.Name = "Atlas_" .. territory.id
+	row.Position = UDim2.fromOffset(10, 32 + (index - 1) * 40)
+	row.Size = UDim2.new(1, -20, 0, 36)
+	row.BackgroundColor3 = Color3.fromRGB(22, 32, 48)
+	row.BackgroundTransparency = 0.55
+	row.BorderSizePixel = 0
+	row.Parent = atlasPanel
+
+	local rowCorner = Instance.new("UICorner")
+	rowCorner.CornerRadius = UDim.new(0, 8)
+	rowCorner.Parent = row
+
+	local rowStroke = Instance.new("UIStroke")
+	rowStroke.Color = MUTED
+	rowStroke.Transparency = 0.75
+	rowStroke.Thickness = 1
+	rowStroke.Parent = row
+
+	local dot = Instance.new("Frame")
+	dot.Name = "Dot"
+	dot.Position = UDim2.fromOffset(8, 15)
+	dot.Size = UDim2.fromOffset(5, 5)
+	dot.BackgroundColor3 = MUTED
+	dot.BorderSizePixel = 0
+	dot.Parent = row
+	local dotCorner = Instance.new("UICorner")
+	dotCorner.CornerRadius = UDim.new(0.5, 0)
+	dotCorner.Parent = dot
+
+	local nameLabel = Instance.new("TextLabel")
+	nameLabel.BackgroundTransparency = 1
+	nameLabel.Position = UDim2.fromOffset(20, 3)
+	nameLabel.Size = UDim2.new(1, -96, 0, 15)
+	nameLabel.Font = Enum.Font.GothamBold
+	nameLabel.Text = territory.name
+	nameLabel.TextColor3 = WHITE
+	nameLabel.TextSize = 12
+	nameLabel.TextXAlignment = Enum.TextXAlignment.Left
+	nameLabel.Parent = row
+
+	local statusLabel = Instance.new("TextLabel")
+	statusLabel.BackgroundTransparency = 1
+	statusLabel.AnchorPoint = Vector2.new(1, 0)
+	statusLabel.Position = UDim2.new(1, -8, 0, 4)
+	statusLabel.Size = UDim2.fromOffset(70, 13)
+	statusLabel.Font = Enum.Font.GothamBold
+	statusLabel.Text = "LV 3"
+	statusLabel.TextColor3 = MUTED
+	statusLabel.TextSize = 9
+	statusLabel.TextXAlignment = Enum.TextXAlignment.Right
+	statusLabel.Parent = row
+
+	local materialsLabel = Instance.new("TextLabel")
+	materialsLabel.BackgroundTransparency = 1
+	materialsLabel.Position = UDim2.fromOffset(20, 18)
+	materialsLabel.Size = UDim2.new(1, -30, 0, 13)
+	materialsLabel.Font = Enum.Font.Gotham
+	materialsLabel.Text = table.concat(territory.materials, " · ")
+	materialsLabel.TextColor3 = MUTED
+	materialsLabel.TextSize = 9
+	materialsLabel.TextXAlignment = Enum.TextXAlignment.Left
+	materialsLabel.Parent = row
+
+	table.insert(atlasRows, {
+		frame = row,
+		nameLabel = nameLabel,
+		statusLabel = statusLabel,
+		materialsLabel = materialsLabel,
+		dot = dot,
+		stroke = rowStroke,
+	})
 end
 
 local function viewport_width(): number
 	local camera = workspace.CurrentCamera
 	return if camera then camera.ViewportSize.X else 1280
+end
+
+local function viewport_height(): number
+	local camera = workspace.CurrentCamera
+	return if camera then camera.ViewportSize.Y else 720
 end
 
 local hint = Instance.new("Frame")
@@ -519,7 +791,7 @@ hintCorner.Parent = hint
 
 local hintLabel = make_label(
 	hint,
-	"Click with your pickaxe or hold E · Upgrade at the pad",
+	"Click to swing · Break a vein for the gem · Upgrade at the pad",
 	UDim2.fromOffset(0, 10),
 	UDim2.fromScale(1, 20),
 	WHITE,
@@ -528,12 +800,50 @@ local hintLabel = make_label(
 )
 hintLabel.TextXAlignment = Enum.TextXAlignment.Center
 
+local HINTS: { [string]: string } = {
+	quarry = "Click to swing · Break a vein for the gem · Expedition gate west of the plaza",
+	hollow = "Follow the blue stream · Break a vein for the gem · Ruins gate east of the ring",
+	meridian = "Cross the bridge · Break a vein for the gem · The sealed door waits beyond",
+}
+
+local function update_hint(territoryId: string)
+	hintLabel.Text = HINTS[territoryId] or HINTS.quarry
+end
+
 local function fit_hint()
 	hint.Size = UDim2.fromOffset(math.clamp(viewport_width() - 32, 300, 470), 40)
 end
+
+-- Below 700 px the atlas cannot sit beside the 300 px stats panel. On a tall phone it
+-- stacks underneath; on a short landscape phone it still fits at the top right; on a tiny
+-- landscape screen there is no honest room for it, so it hides instead of clipping off-screen.
+local function fit_atlas()
+	local width = viewport_width()
+	local height = viewport_height()
+	atlasPanel.Visible = true
+	if width >= 700 then
+		atlasPanel.AnchorPoint = Vector2.new(1, 0)
+		atlasPanel.Position = UDim2.new(1, -24, 0, 24)
+		atlasPanel.Size = UDim2.fromOffset(268, 184)
+	elseif width >= 660 then
+		atlasPanel.AnchorPoint = Vector2.new(1, 0)
+		atlasPanel.Position = UDim2.new(1, -24, 0, 24)
+		atlasPanel.Size = UDim2.fromOffset(300, 184)
+	elseif height >= 570 then
+		atlasPanel.AnchorPoint = Vector2.new(0, 0)
+		atlasPanel.Position = UDim2.fromOffset(24, 304)
+		atlasPanel.Size = UDim2.fromOffset(300, 184)
+	else
+		atlasPanel.Visible = false
+	end
+end
 fit_hint()
+fit_atlas()
 if workspace.CurrentCamera then
-	workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(fit_hint)
+	workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+		fit_hint()
+		fit_atlas()
+	end)
 end
 
 local activeToast: Frame? = nil
@@ -746,41 +1056,237 @@ local function string_attribute(name: string, fallback: string): string
 	return fallback
 end
 
+type AtlasProgress = {
+	found: number,
+	total: number,
+	visited: boolean,
+}
+
+local function parse_atlas(): { [string]: AtlasProgress }
+	local parsed: { [string]: AtlasProgress } = {}
+	for id, found, total, visited in string.gmatch(string_attribute("AtlasData", ""), "([^|;]+)|(%d+)|(%d+)|(%d)") do
+		parsed[id] = {
+			found = tonumber(found) or 0,
+			total = tonumber(total) or 0,
+			visited = visited == "1",
+		}
+	end
+	return parsed
+end
+
+local function refresh_atlas()
+	local parsed = parse_atlas()
+	local current = string_attribute("Territory", "quarry")
+	local pickaxe = number_attribute("Pickaxe", 1)
+	local visited_count = 0
+	local total_count = 0
+
+	for index, territory in Atlas.list() do
+		local row = atlasRows[index]
+		local data = parsed[territory.id]
+		local found = if data then data.found else 0
+		local total = if data then data.total else #territory.materials
+		local visited = data ~= nil and data.visited
+		if visited then
+			visited_count += 1
+		end
+		total_count += 1
+
+		local is_current = territory.id == current
+		local is_open = pickaxe >= territory.level
+		local color = Color3.fromRGB(territory.accent[1], territory.accent[2], territory.accent[3])
+		local status = if is_current
+			then "HERE"
+			elseif is_open then Atlas.progress(found, total)
+			else string.format("LV %d", territory.level)
+
+		row.nameLabel.Text = territory.name
+		row.nameLabel.TextColor3 = if is_open then WHITE else MUTED
+		row.materialsLabel.Text = table.concat(territory.materials, " · ")
+		row.materialsLabel.TextColor3 = if visited then color else MUTED
+		row.statusLabel.Text = status
+		row.statusLabel.TextColor3 = if is_current then GOLD elseif is_open then color else MUTED
+		row.dot.BackgroundColor3 = if is_open then color else MUTED
+		row.dot.BackgroundTransparency = if is_open then 0 else 0.55
+		row.frame.BackgroundColor3 = if is_current
+			then Color3.fromRGB(28, 44, 62)
+			elseif visited then Color3.fromRGB(22, 32, 48)
+			else Color3.fromRGB(16, 22, 34)
+		row.frame.BackgroundTransparency = if is_current then 0.1 elseif is_open then 0.5 else 0.7
+		row.stroke.Color = if is_current then GOLD elseif is_open then color else MUTED
+		row.stroke.Transparency = if is_current then 0 elseif is_open then 0.6 else 0.85
+	end
+
+	atlasProgress.Text = string.format("%d/%d", visited_count, total_count)
+	atlasGems.Text = string.format(
+		"GEMS %d/%d",
+		number_attribute("CollectionAll", 0),
+		number_attribute("CollectionAllTotal", 12)
+	)
+end
+
 local function refresh()
+	local territory = string_attribute("Territory", "quarry")
+	if collectionTerritory ~= territory then
+		build_collection(territory)
+	end
+
 	local equipped = string_attribute("Equipped", "None")
 	gemsValue.Text = tostring(number_attribute("Gems", 0))
 	powerValue.Text = string.format("%.2fx", number_attribute("Power", 1))
 	pickaxeLabel.Text = "PICKAXE Lv " .. tostring(number_attribute("Pickaxe", 1))
-	collectionLabel.Text = string.format("COLLECTION %d/4", number_attribute("Collection", 0))
+	collectionLabel.Text = string.format(
+		"COLLECTION %d/%d",
+		number_attribute("Collection", 0),
+		number_attribute("CollectionTotal", 4)
+	)
 	equippedLabel.Text = "Equipped: " .. equipped
 
 	local found: { [string]: boolean } = {}
 	for id in string.gmatch(string_attribute("CollectionIds", ""), "[^,]+") do
 		found[id] = true
 	end
-	for index, rarity in Mining.rarities() do
-		local gem = Mining.gem(rarity)
+	for index, gem in Mining.gems(territory) do
 		local card = collectionCards[index]
-		local isFound = found[gem.id] == true
-		local isEquipped = equipped == gem.name
-		local color = Color3.fromRGB(gem.color[1], gem.color[2], gem.color[3])
-		card.portrait.Visible = isFound
-		card.locked.Visible = not isFound
-		card.nameLabel.Text = if isFound then gem.name else "???"
-		card.nameLabel.TextColor3 = if isEquipped then GOLD elseif isFound then color else MUTED
-		card.rarityLabel.Text = if isFound then string.upper(gem.rarity) else "LOCKED"
-		card.rarityLabel.TextColor3 = if isFound then color else MUTED
-		card.stroke.Color = if isEquipped then GOLD elseif isFound then color else MUTED
-		card.stroke.Transparency = if isEquipped then 0 else 0.55
-		card.frame.BackgroundColor3 = if isFound
-			then Color3.fromRGB(24, 36, 54)
-			else Color3.fromRGB(19, 27, 42)
+		if card then
+			local isFound = found[gem.id] == true
+			local isEquipped = equipped == gem.name
+			local color = Color3.fromRGB(gem.color[1], gem.color[2], gem.color[3])
+			card.portrait.Visible = isFound
+			card.locked.Visible = not isFound
+			card.nameLabel.Text = if isFound then gem.name else "???"
+			card.nameLabel.TextColor3 = if isEquipped then GOLD elseif isFound then color else MUTED
+			card.rarityLabel.Text = if isFound then string.upper(gem.rarity) else "LOCKED"
+			card.rarityLabel.TextColor3 = if isFound then color else MUTED
+			card.stroke.Color = if isEquipped then GOLD elseif isFound then color else MUTED
+			card.stroke.Transparency = if isEquipped then 0 else 0.55
+			card.frame.BackgroundColor3 = if isFound
+				then Color3.fromRGB(24, 36, 54)
+				else Color3.fromRGB(19, 27, 42)
+		end
 	end
+
+	refresh_atlas()
 end
 
-for _, name in { "Gems", "Power", "Pickaxe", "Collection", "CollectionIds", "Equipped" } do
+-- A full-width arrival card on travel; the territory and landmark give the new biome a
+-- moment before the mining HUD takes over again.
+local arrivalSerial = 0
+local function show_arrival(territory: any)
+	arrivalSerial += 1
+	local serial = arrivalSerial
+	local color = Color3.fromRGB(territory.accent[1], territory.accent[2], territory.accent[3])
+	local banner = Instance.new("Frame")
+	banner.Name = "TerritoryArrival"
+	banner.AnchorPoint = Vector2.new(0.5, 0.5)
+	banner.Position = UDim2.fromScale(0.5, 0.34)
+	banner.Size = UDim2.fromOffset(math.clamp(viewport_width() - 48, 300, 480), 96)
+	banner.BackgroundColor3 = PANEL
+	banner.BackgroundTransparency = 1
+	banner.BorderSizePixel = 0
+	banner.ZIndex = 15
+	banner.Parent = gui
+
+	local bannerCorner = Instance.new("UICorner")
+	bannerCorner.CornerRadius = UDim.new(0, 14)
+	bannerCorner.Parent = banner
+
+	local bannerStroke = Instance.new("UIStroke")
+	bannerStroke.Color = color
+	bannerStroke.Thickness = 2
+	bannerStroke.Transparency = 1
+	bannerStroke.Parent = banner
+
+	local kicker = Instance.new("TextLabel")
+	kicker.BackgroundTransparency = 1
+	kicker.Position = UDim2.fromOffset(18, 10)
+	kicker.Size = UDim2.new(1, -36, 0, 14)
+	kicker.Font = Enum.Font.GothamBold
+	kicker.Text = "EXPEDITION ARRIVAL"
+	kicker.TextColor3 = color
+	kicker.TextSize = 10
+	kicker.TextXAlignment = Enum.TextXAlignment.Left
+	kicker.ZIndex = 16
+	kicker.Parent = banner
+
+	local title = Instance.new("TextLabel")
+	title.BackgroundTransparency = 1
+	title.Position = UDim2.fromOffset(18, 24)
+	title.Size = UDim2.new(1, -36, 0, 30)
+	title.Font = Enum.Font.GothamBold
+	title.Text = string.upper(territory.name)
+	title.TextColor3 = WHITE
+	title.TextSize = 24
+	title.TextXAlignment = Enum.TextXAlignment.Left
+	title.ZIndex = 16
+	title.Parent = banner
+
+	local subtitle = Instance.new("TextLabel")
+	subtitle.BackgroundTransparency = 1
+	subtitle.Position = UDim2.fromOffset(18, 54)
+	subtitle.Size = UDim2.new(1, -36, 0, 30)
+	subtitle.Font = Enum.Font.Gotham
+	subtitle.Text = string.format("%s  ·  %s", territory.subtitle, territory.landmark)
+	subtitle.TextColor3 = color
+	subtitle.TextSize = 11
+	subtitle.TextWrapped = true
+	subtitle.TextXAlignment = Enum.TextXAlignment.Left
+	subtitle.TextYAlignment = Enum.TextYAlignment.Top
+	subtitle.ZIndex = 16
+	subtitle.Parent = banner
+
+	TweenService:Create(
+		banner,
+		TweenInfo.new(0.24, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ BackgroundTransparency = 0.04 }
+	):Play()
+	TweenService:Create(
+		bannerStroke,
+		TweenInfo.new(0.24, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ Transparency = 0.15 }
+	):Play()
+
+	task.delay(3.4, function()
+		if serial ~= arrivalSerial then
+			return
+		end
+		local labels = { kicker, title, subtitle }
+		TweenService:Create(banner, TweenInfo.new(0.4), { BackgroundTransparency = 1 }):Play()
+		TweenService:Create(bannerStroke, TweenInfo.new(0.4), { Transparency = 1 }):Play()
+		for _, label in labels do
+			TweenService:Create(label, TweenInfo.new(0.3), { TextTransparency = 1 }):Play()
+		end
+		task.delay(0.45, function()
+			banner:Destroy()
+		end)
+	end)
+end
+
+for _, name in {
+	"Gems",
+	"Power",
+	"Pickaxe",
+	"Collection",
+	"CollectionTotal",
+	"CollectionAll",
+	"CollectionAllTotal",
+	"CollectionIds",
+	"Equipped",
+	"AtlasData",
+} do
 	player:GetAttributeChangedSignal(name):Connect(refresh)
 end
+
+player:GetAttributeChangedSignal("LastActionEvent"):Connect(function()
+	local event = player:GetAttribute("LastActionEvent")
+	if typeof(event) ~= "string" then
+		return
+	end
+	local _, message = string.match(event, "^(%d+)|(.*)$")
+	if message and message ~= "" then
+		show_toast(message)
+	end
+end)
 
 player:GetAttributeChangedSignal("LastFindEvent"):Connect(function()
 	local event = player:GetAttribute("LastFindEvent")
@@ -800,10 +1306,38 @@ player:GetAttributeChangedSignal("LastFindEvent"):Connect(function()
 	end
 end)
 
+local currentTerritory = string_attribute("Territory", "quarry")
+build_collection(currentTerritory)
+update_hint(currentTerritory)
 refresh()
+PickaxeAnimator.start(player)
+CardDeck.start()
+CharacterIK.start()
+CutsceneController.start()
+DepthAtmosphere.start()
+HitFeedback.start()
+PartyTrail.start()
+ToolAnimator.start()
+ZoneSoundscape.start()
+
+player:GetAttributeChangedSignal("Territory"):Connect(function()
+	local id = string_attribute("Territory", "quarry")
+	local territory = Atlas.by_id(id)
+	if not territory then
+		return
+	end
+	local changed = id ~= currentTerritory
+	currentTerritory = id
+	build_collection(id)
+	update_hint(id)
+	refresh()
+	if changed then
+		show_arrival(territory)
+	end
+end)
 
 task.delay(1, function()
 	if number_attribute("Collection", 0) == 0 then
-		show_toast("Hold E at a glowing vein to find your first gem")
+		show_toast("Click a glowing vein until it shatters to find your first gem")
 	end
 end)

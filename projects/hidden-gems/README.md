@@ -1,43 +1,177 @@
-# Hidden Gems — first playable slice
+# Hidden Gems — the Amberdeep frontier, World Atlas and Cinder Descent
 
-An original mining-and-collection prototype for Roblox, built from
-`initiatives/hidden-gems.md`. One small map, six crystal veins, four gem character portrait
-cards, Mica the miner NPC in the world, a pickaxe upgrade pad, and nine CC0 low-poly mesh cave
-props. No imported UI assets, no remotes: the server owns every reward.
+An original mining-and-collection Roblox adventure built from `initiatives/hidden-gems.md` and
+the World Atlas concept guide: **three linked territories**, the **three-tier Cinder Descent**,
+a **960 × 720 frontier**, **50 crystal veins**, **12 living gems**, nine connected surface biomes,
+three animated R6 crew NPCs, six expedition gates, three pickaxe upgrade pads, six utility tools,
+**five land/water/sky vehicles**, **six species of wildlife**, **21 sound cues**, nine CC0 low-poly
+cave props and a 25-clone CC0 forest ring. The server owns every reward, gate and payout. One
+validated `RemoteEvent` exists for player-selected card decks and card upgrades; it re-checks
+ownership and cost server-side.
 
-Published to the operator's private test experience as version 38 on 2026-12-07 (version 7 was
+**Version 54** turns the Verdant Wilds into the **Amberdeep frontier**: 960 × 720 studs with
+**nine biomes**, **51 walkable trail segments**, **14 mesas**, a swimmable **Glasswater Deeps**
+basin filled with real Terrain water, a **Skyreach** layer at Y 80, and a continuous land route
+from the quarry to Z 620. It adds the **Glasswing Sub** and **Sky Manta**, bringing the garage to
+five server-owned machines with reef and sky outposts, plus **19 deterministic creatures** across
+six species and an expanded client-shipped audio library for creatures, engines, reef water, forest
+birds, canyon wind, frost wind, sky wind and Cinder breath. The v54 authored sheet is
+[`assets/specs/frontier.md`](assets/specs/frontier.md); the operator notes are
+[`docs/frontier.md`](../../docs/frontier.md). No Studio viewport or live v54 publish has been performed.
+
+**Version 53** adds the **Cinder Descent**, a fourth landmark expedition rather than a fourth
+Atlas roster. Three separated chambers — **Ember Shelf** (Y −40), **Glasswater Grotto**
+(Y −300) and **Molten Abyssal Core** (Y −800) — each expose six seams and two grapple anchors
+and connect through server-owned lift pads. The same pass adds the twelve **inspectable cards**
+(levels 1–100, five fusion ranks, a rank-5 Transcendent display, three-card party with trail
+followers), five pickaxe tiers, six utility tools, the Wilds Garage's three vehicles, R15 foot,
+hand and steering IK, zone sound beds, hit-stop/flash camera punch and skippable cutscene cameras. No paid asset or imported UI asset was added. The 12-gem Atlas
+collection and its three territories are unchanged. The authored 3D sheets are in
+[`assets/specs/`](assets/specs/); no v53 live publish or viewport playtest has been performed.
+
+**Version 52** adds the **Verdant Wilds**, a 480 x 320-stud walkable surface beyond the quarry's
+new south arch. One connected trail network crosses five biomes — Gateway Meadow, Whispering Pines,
+Sunken Lake, Redstone Canyon and Frost Ridge — with six extra crystal veins, a lakeside dock, a
+forest shrine, a canyon arch and the Wayfarer's Cairn. A server-owned **seven-minute day/night
+cycle** replaces the permanent night, and the held pickaxe now uses a near-vertical grip instead
+of lying horizontally across the character. The 12-gem collection and all three territories are
+unchanged. The v52 build is published as **place version 62** and its live inspection returned
+**ok=true**; its evidence is recorded below.
+
+## Discord progress
+
+The project has a small Discord progress feed at
+[`progress.json`](progress.json). It carries the current feature, nature and verification
+notes; the bot reconciles its build and place versions with `Boot.luau` and the append-only
+journal before posting. In `#roblox`, mention the bot with `progress`, `features` or `nature`
+for a report, or use `!progress` when Discord's Message Content intent is enabled. A
+supervised listener (`scripts/discord-service.sh`) announces feed changes without posting on
+a timer.
+
+The version 51 World Atlas build was published to the operator's private test experience as
+**place version 57** on 2026-12-08. `BuildVersion` is **51** (the game build); 57 is Roblox's
+upload counter, which increments on every publish. v51 connected the Amberdeep quarry in
+**Verdant Reach** to the **Hollow Lanterns** cavern and the **Lost Meridian** ruins: level-gated
+travel gates, a per-territory four-gem collection, six start veins per territory and a persistent
+expedition atlas in the HUD. The server still pays only for the player's own swings on the
+breaking hit.
+
+Version 50, published on 2026-12-07, was the mining-feel pass. v50 makes mining click/tap-only: four-hit veins with HP bars, a real
+three-variant tool swing plus Roblox's default slash animation, local trail/impact/highlight
+feedback, and solid visible quarry walls so players stop walking through stone. The previous version 39 was the first Amberdeep publish; version 40 removed a floor-covering slab, lifted the modular tiles clear of the fallback floor and stopped the surface mine cart from fencing the processional path. Version 41 closed the gate perimeter to the real arch opening, moved Bram clear of the cave stone, and paved the trader market. Version 42 makes Nell a stationary market keeper clear of the canopy, crates and campfire, and restores the registry-owned pickaxe ID as a strict runtime assertion. Version 43 adds five free CC0 KayKit Forest Nature Pack models as a non-collidable ring outside the walls, for 20 unique map asset IDs and 25 forest clones. Version 7 was
 the first slice; versions 10–12 added save safety, discovery, persistence and HUD polish;
-versions 13–34 and 36–38 add a static floor, spawn and edit-view map so the place is never an empty void,
-build the map before DataStore setup, explicitly auto-load the player character, give the
-player a real equipped pickaxe, add original vector portrait cards and a first-discovery
-reveal, add Mica, a visible NPC who walks the seams and mines them, add Roblox-provided
-client-shipped sound cues, and load five uploaded KayKit models as nine cave props). Version 18
-appeared between this repo's v17 and v19 and was not produced by this repo; close Studio
-without saving if it is open. Version 35 appeared between v34 and v36; this repo's next
-published pass was v36. Version 36 was the first mesh pass; its inspector caught a `CFrame`
-bounds bug before any prop appeared; v37 fixed it, and v38 adds the layout-key warning. The v38 published place
-booted successfully in the Open Cloud Luau inspector: static map, floor, spawn, six veins,
-pickaxe pad, shared modules, pickaxe Tool factory, Mica's Humanoid/root, **nine anchored,
-non-collidable, textured MeshPart props covering all five uploaded asset IDs**, 19 positional
-sound instances across four cue types with exact 6/6/6/1 counts and all 19 loaded, plus the
-separate client-local discovery cue (20 instances and five cue types total), and 2.69–5.08 studs
-of travel across inspector runs with three vein strikes all asserted ok with no Luau errors. All
-nine props were also grounded at nine distinct positions with at least 5.79 studs of centre
-clearance from every vein. The inspector
-cannot create a Player or equip it, so a live player's swing/reveal is still a separate visual
-check. The place is private; open it with the operator's account at
-<https://www.roblox.com/games/10782124458>.
+versions 13–34 and 36–38 added a static floor, spawn and edit-view map so the place is never an
+empty void, built the map before DataStore setup, explicitly auto-loaded the player character,
+gave the player a real equipped pickaxe, added original vector portrait cards and a
+first-discovery reveal, added the first Mica NPC, added Roblox-provided client-shipped sound
+cues, and loaded five uploaded KayKit models as nine cave props. Version 18 appeared between
+this repo's v17 and v19 and was not produced by this repo; close Studio without saving if it is
+open. Version 35 appeared between v34 and v36; this repo's next published pass was v36. Version
+36 was the first mesh pass; its inspector caught a `CFrame` bounds bug before any prop appeared;
+v37 fixed it, and v38 added the layout-key warning. **v39** replaced the flat runtime cave with the free CC0 KayKit Amberdeep quarry, three
+hand-built animated R6 crew characters and a mesh pickaxe.
+
+The last live inspection, v52 (place version 62), returned **ok=true** with `BuildVersion` **52**. It
+found **24 veins** — **12** across the quarry and wilds, and **12** across the two expeditions —
+with **12/12** readable quarry-and-wilds HP bars, **six wild veins**, **five named biome signs**,
+the **WildsGate** arch and **Wayfarer's Cairn**, a **six-part boundary** split around the
+16-stud south opening, **35 built trail segments** and **29 solid edge-cliff parts**. The local
+highlight scan was also fixed to walk all descendants, so the wild and expedition veins are no
+longer skipped, and the last pine-corridor rock was moved off the path. The fresh
+server booted at **10.24** with **Brightness 2.14**, phase **0.182**, atmosphere density **0.21**
+and **FogEnd 602.8**, confirming daylight and the longer open-world view; the live probe also
+measured ClockTime advancing **0.1889 hours** in 2.4 seconds, proving the cycle loop runs. All
+**75 positional sounds** loaded at exact **24/24/24/3**. The new grip's handle axis measured
+**16.1°** from vertical, down from the old 82° rotation. The quarry now has **199** textured
+anchored meshes because the two centre south wall spans were removed for the gate, while **all
+20 map IDs**, **25/25 forest clones**, **64 wall colliders**, three crew, nine cave props and all
+five gates still pass. The route is now backed by a pure layout spec: every one of the 35 trail
+segments joins the network, and the eight solid mesas clear every corridor. This is server
+inspection and a numeric grip check, not a visual playtest: no viewport has yet seen the wilds,
+the day/night transition or the pickaxe in a character's hand.
+
+**Historical v51 result:** the v51 live inspection (place version 57) returned **ok=true**; the
+`BuildVersion` attribute was **51**. It found **18 veins** (**12** in the two expedition
+territories, **6/6/6** readable HP bars), **five** expedition gates with **five** prompts and
+signs, **two** expedition spawns and **three** upgrade pads. Exactly **one spawn is enabled** (the quarry); both expedition spawns are
+disabled, so Roblox cannot pick a random start. Both expedition maps built: **45** solid parts in the cavern, **100** in
+the ruins, including **24** stair parts, both stair tops, the north landing, the open overlook
+entrance and the hazard line at **18**, below the walkable hall. The quarry still has **201
+textured anchored meshes** across **all 20 free map IDs**, **25/25 forest clones** with **0 cliff
+AABB overlaps**, **66** wall colliders, **eight** braces and **six** quarry vein bars. All **57
+positional sounds** loaded at exact **18/18/18/3**; Mica moved **10.00 studs** in the walk check.
+This is server inspection, not a visual playtest: no viewport has seen the swing arc, the stairs,
+the hanging cluster or the travel prompts in motion.
+
+**Historical v46 result:** the live inspection returned **ok=true**; the `BuildVersion` attribute
+was **46**, matching
+the published place. It found the Quarry with **201 textured, anchored
+mesh models**, **all 20 free map asset IDs** and **25/25 forest clones** in the `ForestRing`
+folder outside the walls with **0 cliff AABB overlaps**, plus the unchanged six veins, three crew, nine cave props and 19 positional
+sounds. The earlier v42 inspection found **176 textured, anchored mesh models** covering
+**all 15 free map asset IDs**, a present MineGate and Tunnel, **five
+invisible collidable boundary parts** with a **6.70-stud physical opening matching the arch**,
+and three R6 crew characters with **three Animators, nine successfully loaded animation tracks
+and three nameplates**. All three crew roots stood on pavement and none overlapped a cave prop or a solid camp prop;
+two carry pickaxes and Bram carries the lantern. The Tool took the **textured 3.20-stud mesh**
+path, and Mica moved **10.15 studs** during the walk check. The original **nine cave props**
+still cover all five v38 IDs with 5.79 studs of vein clearance, and the original **19 positional
+sounds** are unchanged at exact 6/6/6/1 and **19/19 loaded**. This is server inspection, not a
+visual playtest: no viewport has seen the framing, lighting or animation.
+
+The version 38 published place booted successfully in the Open Cloud Luau inspector: static map, floor,
+spawn, six veins, pickaxe pad, shared modules, pickaxe Tool factory, Mica's Humanoid/root,
+**nine anchored, non-collidable, textured MeshPart props covering all five uploaded asset IDs**,
+19 positional sound instances across four cue types with exact 6/6/6/1 counts and all 19 loaded,
+plus the separate client-local discovery cue (20 instances and five cue types total), and
+2.69–5.08 studs of travel across inspector runs with three vein strikes all asserted ok with no
+Luau errors. All nine props were also grounded at nine distinct positions with at least 5.79
+studs of centre clearance from every vein. v39 keeps all of that and adds **fifteen free KayKit
+map models** (4-stud floors, 8-stud walls, 12-stud gate, tunnel braces, torches, camp props),
+**three original R6 NPCs** (Mica, Bram, Nell) with default Roblox R6 animations, and a
+**textured 3.2-stud mesh pickaxe** on the player's Tool. The v39 server inspection is recorded in
+[`docs/free-assets.md`](../../docs/free-assets.md); the place is private and can be opened with
+the operator's account at <https://www.roblox.com/games/10782124458>.
 
 In the **Studio edit view** there is no player character until you press **Play**; that is
-Roblox's editor behaviour, not a missing avatar. v38 puts the title, six vein models, the
-pickaxe pad, mine mouth, rails, paths, rim rocks and a static preview of **Mica · Miner** into
-the place file itself, so the edit view shows a real character before any script runs.
-The nine CC0 mesh props are runtime-only and appear on Play. Mica is an NPC preview there; on
-Play the server replaces her preview with the animated walker. The interactive prompts,
-particles, HUD, portrait cards, first-discovery reveal, cave props and the player's equipped
-pickaxe are added on Play/join. The player's own avatar still only appears on Play/join; the
-delayed `LoadCharacter` fallback in the server is a safety net, not a way to make an edit-view
+Roblox's editor behaviour, not a missing avatar. v38's static edit-view map still shows the
+original title, six vein models, pickaxe pad, mine mouth, rails, paths, rim rocks and a static
+preview of **Mica · Miner**, so the place is never an empty void. The v39 quarry, crew and mesh
+pickaxe and the v43 forest ring are built on Play/join. The nine CC0 mesh props are runtime-only too. The interactive
+prompts, particles, HUD, portrait cards, first-discovery reveal, cave props and the player's
+equipped pickaxe are added on Play/join. The player's own avatar still only appears on Play/join;
+the delayed `LoadCharacter` fallback in the server is a safety net, not a way to make an edit-view
 avatar.
+
+## The World Atlas
+
+| Territory | Concept | Gate | Materials | Four living gems |
+| --- | --- | --- | --- | --- |
+| **Verdant Reach** — Amberdeep quarry | W01 green canyon / tutorial | Open | Quartz · Jasper · Copper · Iron | Mica, Sable, Cinder, Halcyon |
+| **Hollow Lanterns** — bioluminescent cavern | W02 glowing cavern | Pickaxe Lv 3 | Calcite · Fluorite · Amethyst · Silver | Lumen, Vesper, Amara, Selene |
+| **Lost Meridian** — ancient ruins / deep shaft | W03 ruined gate and shaft | Pickaxe Lv 6 | Garnet · Jade · Gold · Relic | Petra, Juno, Auric, Aster |
+
+Each territory is a separate island in the same place. The quarry and the cavern are enclosed;
+the ruins are open to the sky but bounded by ruined walls and a hazard line below the walkable
+hall. The quarry's expedition gate sits west of the spawn plaza; the cavern and the ruins each
+have a return gate and a gate onward. A gate is a server-owned pad: the prompt only identifies
+the destination, and the server rechecks both the pickaxe level and the player's distance from
+the pad before it moves a character. Arrivals are stamped into the save's
+travel log, which fills the **EXPEDITION ATLAS** panel at the top right (`n/3` charted). The HUD
+collection strip swaps to that territory's four gems, and a first arrival shows the territory's
+name, subtitle and signature landmark.
+
+The **Hollow Lanterns** route is arrival shelf → glowing stream → crystal gallery → ledge alcove →
+still pool under the hanging cluster. The **Lost Meridian** route is ruined gate → shaft-overlook
+balcony → bridge → east stair down into the excavation hall → west stair up to the north hall →
+monumental sealed door. Falling from the bridge drops you into the excavation hall, not out of
+the world; only clipping below the hall floor reaches the hazard line, which lifts you back to
+the rim.
+
+The concept guide's other five territories (Petrified Wilds, Drowned Vault, Cinderheart, Pale
+Crater and Prism Below) are deliberately **not** built in v51. The three launch territories are
+the complete playable atlas, and the atlas data is one pure module (`Atlas.luau`) so a future
+territory is a data and map addition, not a rewrite of the travel rules.
 
 ## Concept art (not in-game screenshots)
 
@@ -63,29 +197,43 @@ Art files: the five full stills, four 256 px thumbnails, the teaser GIF, its pos
 
 ## The loop
 
-1. Spawn by the crystal field. The pickaxe auto-equips; **click** to swing it at the nearest
-   glowing vein. Holding **E** at the prompt is the fallback interaction.
-2. Every hit pays gems scaled by your power. A vein takes three hits, then regrows as a
-   random rarity after 5–9 seconds.
+1. Spawn by the crystal field. The pickaxe auto-equips; **click/tap** to swing it at the nearest
+   glowing vein in range. The pickaxe swings in a three-variant local arc while the server
+   plays Roblox's default tool slash on the character; there is no hold prompt on a vein.
+2. Each swing cracks the vein and its HP bar drops. The hit that takes it to zero shatters it
+   and pays the breaker for the swings they landed, scaled by their power; a fresh vein takes four. It
+   regrows as a random rarity after 5–9 seconds.
 3. The first time you find a gem, an original portrait card opens in the discovery reveal and
    the matching framed card in the HUD's **GEMS FOUND** row lights up. It auto-equips if it is
-   stronger.
-4. **Mica**, the mint-haired NPC miner by the first vein, walks a short route and swings her
-   pickaxe at a vein every few seconds. She demonstrates the mining loop; only the player's
-   own hits award the player gems.
-5. Stand on the pickaxe pad and hold **E** to buy the next level (40, 160, 360, … gems).
-   Power is `pickaxe level × equipped gem power`, so every discovery speeds the loop up.
-6. Find all four: **Mica** (Common, 1.25×), **Sable** (Rare, 1.6×), **Cinder** (Epic, 2.1×),
-   **Halcyon** (Legendary, 3.0×).
+   stronger. The strip shows the four gems of the territory you are in, so Hollow Lanterns and
+   Lost Meridian each have their own 0/4 collection.
+4. Walk onto an expedition gate pad and hold the prompt to travel. **Hollow Lanterns** opens at
+   pickaxe Lv 3 and **Lost Meridian** at Lv 6; the atlas panel marks the current territory, the
+   gates you have opened, how many of the three you have charted and your total gems found out
+   of twelve.
+5. **Mica**, the mint-haired R6 miner, patrols the first seam and plays a real pickaxe slash on
+a vein every few seconds, but leaves the last two cracks for you. **Bram** holds the gate with
+his lantern and **Nell** walks the trader's route with a pickaxe. They demonstrate the loop;
+only the player's own hits award the player gems.
+6. Stand on any territory's pickaxe pad and hold **E** to buy the next level (40, 160, 360, …
+   gems). Power is `pickaxe level × equipped gem power`, so every discovery speeds the loop up.
+7. Find all twelve gems, four per territory, each with its own portrait: the quarry's **Mica**
+   (Common), **Sable** (Rare), **Cinder** (Epic) and **Halcyon** (Legendary); the cavern's
+   **Lumen**, **Vesper**, **Amara** and **Selene**; the ruins' **Petra**, **Juno**, **Auric**
+   and **Aster**. Powers stay 1.25×/1.6×/2.1×/3.0× by rarity; later territories pay more.
 
 ## Sound
 
 The mining loop is wired to Roblox-provided, client-shipped sounds for the pickaxe swing,
 impact, vein break, first-discovery chime and pad purchase. They need no Creator Store asset ID
 or upload quota. That is a code and server check, not a listening test; the mix still needs a
-Windows Play session. The licence/provenance research and the integrated CC0 KayKit prop pass
-are in [`docs/free-assets.md`](../../docs/free-assets.md); the source models and licence are in
-[`assets/kaykit/resource-bits/`](assets/kaykit/resource-bits/).
+Windows Play session. The licence/provenance research, the v38 Resource Bits props and the v39
+Amberdeep map/crew kit are in [`docs/free-assets.md`](../../docs/free-assets.md); the source
+models, licences and checksums are in
+[`assets/kaykit/resource-bits/`](assets/kaykit/resource-bits/),
+[`assets/kaykit/dungeon-remastered/`](assets/kaykit/dungeon-remastered/) and
+[`assets/kaykit/rpg-tools-bits/`](assets/kaykit/rpg-tools-bits/) and
+[`assets/kaykit/forest-nature-pack/`](assets/kaykit/forest-nature-pack/).
 
 Gems, pickaxe level, discoveries and the equipped gem persist in a DataStore
 (`HiddenGems_v1`). The server saves on leave and every 90 seconds. If the save cannot be read
@@ -97,26 +245,78 @@ and its fake-store integration spec pin that behavior end to end.
 
 | Path | What it owns |
 | --- | --- |
-| `src/shared/Mining.luau` | Pure rarity table, roster, pickaxe ladder, power and reward math. |
+| `src/shared/Atlas.luau` | Pure World Atlas: three territories, gate levels, materials and progress helpers. |
+| `src/shared/Mining.luau` | Pure rarity table, three territory rosters, pickaxe ladder, power and reward math. |
+| `src/shared/DayCycle.luau` | Pure seven-minute day/night curve: clock, brightness, ambient, fog and atmosphere keyframes. |
+| `src/shared/WildsLayout.luau` | Pure Verdant Wilds trail/mesa plan; validates every branch joins the network and no rock cuts a path. |
 | `src/shared/SaveRules.luau` | Pure save policy: never overwrite an unreadable save. |
 | `src/shared/Persistence.luau` | Load/save with an injected store; retries, sanitizes and refuses unsafe writes. |
-| `src/shared/PropAssets.luau` | The five uploaded KayKit model IDs and their target sizes. |
+| `src/shared/PropAssets.luau` | The five uploaded v38 KayKit prop IDs and their target sizes. |
+| `src/shared/SceneryAssets.luau` | The twenty-one uploaded CC0 map/tool/forest IDs and target sizes. |
 | `src/shared/SoundAssets.luau` | The one cue table: Roblox-provided paths plus volume, speed and rolloff tuning. |
 | `src/shared/Sfx.luau` | Pure factory: cue lookup and Sound property assignment from an injected constructor. |
+| `src/shared/Configs.luau` | Shared build, save, mining, garage and card-modal constants. |
+| `src/shared/Cards.luau` | Twelve cards: levels 1–100, fusion, weighted passives, leader actives and deck validation. |
+| `src/shared/ToolCatalog.luau` | Five pickaxe tiers, six utility tools, deep requirement and server use cooldowns. |
+| `src/shared/Deepworks.luau` | Three Cinder tiers, depth bands, local atmosphere values and soundscape mix. |
+| `src/shared/Vehicles.luau` | Five land/hover/sub/air vehicles: unlock levels, speeds, clearance, cruise depth/height, seats and drive deadzone. |
+| `src/shared/Wildlife.luau` | Pure six-species roster and deterministic orbit maths for nineteen ambient creatures. |
+| `src/shared/IKMath.luau` | Pure foot clamp, look cone and IK weight smoothing. |
 | `src/server/Main.server.luau` | Live-server entry point; requires the boot module. |
-| `src/server/Boot.luau` | World, veins, prompts, pickaxe Tool, shop, player state, DataStore. A module so the cloud inspector can require the exact same startup path. |
-| `src/client/Main.client.luau` | HUD, hint and discovery toasts built in code. |
+| `src/server/Boot.luau` | World, four-hit veins, pickaxe Tool, shop, player state, DataStore. A module so the cloud inspector can require the exact same startup path. |
+| `src/server/WorldMap.luau` | The Amberdeep quarry: modular floors/walls/gate, tunnel, camp, rails, crystals, lighting dressing, and the new south opening. |
+| `src/server/Wilds.luau` | The 960 x 720 Amberdeep frontier: nine biome fields, 51 trails, reef basin and dock, Ashen Reach, Mossback, Skyreach and fourteen surface veins. |
+| `src/server/DayNight.luau` | Applies the pure cycle to Lighting and owns the live server loop. |
+| `src/server/MapKit.luau` | Shared part/placement/arch/crystal helpers for the quarry, wilds and expedition maps. |
+| `src/server/HollowLanterns.luau` | The bioluminescent cavern: shell, stream, pool, gallery, hanging landmark and ledges. |
+| `src/server/LostMeridian.luau` | The ruined gate, shaft bridge, excavation hall, overlook and monumental sealed door. |
+| `src/server/Characters.luau` | Three original R6 crew rigs, default R6 animation tracks, patrols, nameplates and held CC0 props. |
+| `src/server/CinderCore.luau` | Ember Shelf, Glasswater Grotto and Molten Abyssal Core shells, six seams each, lifts and the dormant Warden. |
+| `src/server/ToolFactory.luau` | Primitive-only drill, scanner, charge, grapple, lantern and flare Tools. |
+| `src/server/VehicleBay.luau` | Wilds Garage plus reef/sky outposts, hinged wheels, suspension, altitude/depth hold and server seat input. |
+| `src/server/Wildlife.luau` | Builds primitive creatures and applies the orbit, timed calls and server-owned ambience. |
+| `src/client/Main.client.luau` | HUD, hint and discovery toasts built in code, plus the v53 client starters. |
+| `src/client/PickaxeAnimator.luau` | Local three-variant swing arcs, trail/motes, impact flash, target highlight and whoosh. |
+| `src/client/CardDeck.luau` | 4×3 collection grid, orbitable 3D card, party slots and leader active button. |
+| `src/client/DepthAtmosphere.luau` | Cinder-only local fog/atmosphere easing; a no-op on the surface. |
+| `src/client/CutsceneController.luau` | Skippable letterbox shots, camera collision, FOV and eased return. |
+| `src/client/CharacterIK.luau` | R15 foot planting, tool/steering/lift hand IK and the 25-stud look cone. |
+| `src/client/HitFeedback.luau` | Hit-stop, material-coloured camera punch, flash and impact glyph. |
+| `src/client/PartyTrail.luau` | One local coloured trail per equipped card. |
+| `src/client/ToolAnimator.luau` | Local grip poses and the drill loop. |
+| `src/client/ZoneSoundscape.luau` | Client-local wind, drip and rumble beds by Cinder depth. |
+| `tests/Atlas.spec.luau` | Headless checks for territory order, gate levels, materials and all twelve gems. |
+| `tests/DayCycle.spec.luau` | Headless checks for dawn/noon/dusk/night values, phase wrap and atmosphere ranges. |
+| `tests/WildsLayout.spec.luau` | Checks all 35 trail segments connect and none intersects one of the eight mesas. |
 | `tests/Mining.spec.luau` | Headless checks for the mining/roster functions. |
 | `tests/SaveRules.spec.luau` | Headless checks for the no-overwrite save policy. |
 | `tests/Persistence.spec.luau` | Fake-store integration: failed reads never write; recovery and clamping work. |
+| `tests/Cards.spec.luau` | Card catalogue, level/fusion economy, deck validation and weighted party bonuses. |
+| `tests/Tools.spec.luau` | Pickaxe ladder, tool unlocks, deep requirement and drill/charge/grapple tuning. |
+| `tests/Deepworks.spec.luau` | Three ordered tiers, six seams and two anchors each, depth bands and atmosphere. |
+| `tests/Vehicles.spec.luau` | Vehicle specs, garage unlock rules and drive deadzone. |
+| `tests/Cutscenes.spec.luau` | Shot durations, FOV, easing and shake bounds for the three scenes. |
+| `tests/Juice.spec.luau` | Hit-stop, shake, deterministic pitch, debris and flash bounds. |
+| `assets/specs/` | Authored three-view, seven-point sheets for the Cinder Descent, tools, vehicles, Warden and card viewport. |
 | `tests/PropAssets.spec.luau` | Headless checks for the five model IDs, unique keys and playable target sizes. |
+| `tests/SceneryAssets.spec.luau` | Headless checks for all twenty-one model IDs, layout order and target sizes. |
 | `tests/SoundAssets.spec.luau` | Headless checks for the five cue records and contract. |
 | `tests/Sfx.spec.luau` | Fake-Sound checks for positional and client-local property assignment. |
 | `assets/kaykit/resource-bits/` | CC0 source GLBs, glTF/bin originals, shared texture and licence. |
+| `assets/kaykit/dungeon-remastered/` | CC0 modular quarry sources, licence, upstream notes and checksums. |
+| `assets/kaykit/rpg-tools-bits/` | CC0 pickaxe/lantern/anvil sources, licence and checksums. |
+| `assets/kaykit/forest-nature-pack/` | CC0 tree/rock/bush sources, embedded-texture GLBs, licence and checksums. |
 | `default.project.json` | Rojo map: shared, server and client scripts, plus the static `FallbackFloor`/`FallbackSpawn` in Workspace. |
 
-There are no RemoteEvents or RemoteFunctions. ProximityPrompts are server-side and pass only
-the player; the server checks distance, deposit state and a per-player cooldown before paying.
+There is exactly one RemoteEvent: `HiddenGemsAction`, for the player-selected card deck and
+card level/fusion actions. It validates the action, card ownership, cost, fusion minimum and
+deck size against the server's own state; there is no client reward write. All other prompts
+are server-side: three pickaxe shops, six expedition gates, four Cinder lifts plus the surface
+return, the Warden prompt and the Wilds Garage terminals. Each passes only the player, and the
+server rechecks purchase distance/price, tier, vehicle level or pickaxe-level requirement.
+Mining is click-only: the equipped Tool's `Activated` event is handled on the server, which
+raycasts line of sight, checks range/facing, applies a hit, and pays only on the break. Travel
+is also server-side: the client never chooses a destination coordinate or an unlock state.
 
 ## Check it
 
@@ -125,7 +325,7 @@ From the repository root (the toolchain lives in `.tools/`):
 ```bash
 .tools/rojo build projects/hidden-gems/default.project.json -o "projects/hidden-gems/build/Hidden Gems.rbxlx"
 .tools/luau-analyze --mode=strict projects/hidden-gems/src/shared projects/hidden-gems/tests
-(cd projects/hidden-gems && ../../.tools/luau tests/Mining.spec.luau && ../../.tools/luau tests/SaveRules.spec.luau && ../../.tools/luau tests/Persistence.spec.luau && ../../.tools/luau tests/SoundAssets.spec.luau && ../../.tools/luau tests/Sfx.spec.luau && ../../.tools/luau tests/PropAssets.spec.luau)
+(cd projects/hidden-gems && for spec in tests/*.spec.luau; do ../../.tools/luau "$spec" || exit 1; done)
 ```
 
 Or run the repository's own verifier, which does all three:
@@ -165,5 +365,12 @@ The server and client call Roblox globals, so the strict headless checker only c
 `src/shared` and `tests`. This slice has **not been playedtested**: no Studio, no capture and no
 visual verdict on the machine that built it. Feel, fun and DataStore behaviour in a live server
 still need a Studio session or a published test. The static floor and spawn guarantee somewhere
-to stand, not that the full map or HUD started. The nine mesh props are proven to load and have
-textured MeshParts on the server; no one has seen their framing in a viewport yet.
+to stand, not that the full map or HUD started. The nine cave props and fifteen map models are
+proven to load, stay anchored and carry textures on the server; no one has seen their framing in
+a viewport yet. The three R6 crew models are proven to exist with Animators and animation assets;
+no one has seen them animate. The two expedition maps are proven by the live inspector to have
+their gates, veins, landmarks, stairs and collision counts, but no viewport has seen the
+cavern's hanging cluster, the ruins' shaft silhouette, the stairs in use or a travel prompt in
+motion. The player's Tool is proven to take the textured mesh path; no one
+has seen the held-item placement. Those are the Windows Studio checks in
+[`docs/visual-capture.md`](../../docs/visual-capture.md).

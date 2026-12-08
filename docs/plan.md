@@ -75,7 +75,7 @@ an unknown department, which is the intended behaviour for work that is not auth
 | M5 | Publish: Open Cloud action, gated and journaled | written, not run live |
 | M6 | Notifications: Discord channels per department, threads per run | written, tested offline |
 | M7 | First real night: model CLIs + playtest + publish | needs the operator's machine |
-| M8 | AI short-form department (YouTube Shorts research source) | blocked on `YOUTUBE_API_KEY` |
+| M8 | AI short-form department (YouTube Shorts research source) | done keyless: yt-dlp metadata + MIT GitHub snapshot fallback; no API key required |
 | M9 | Phase-2 modules, one at a time | queued, fail-closed |
 
 ## 6. Open decisions

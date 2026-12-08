@@ -99,15 +99,23 @@ The runner needs only outbound GitHub/HTTPS. There is no inbound endpoint to con
 
 ## What is proven, and what still needs your PC
 
-The v38 headless inspector proves the **server** side: six veins, the six-vein world,
-Mica's Humanoid and root, 19 positional sound instances across four cue types plus the
-client-local discovery cue (20 instances, five cue types total), and `miner_walk_delta` 2.69–5.08
-across runs — she really moves — with three vein strikes in the log. It also found all
-**nine cave props** built from textured MeshParts, anchored, non-collidable, prompt-free,
-grounded at nine distinct positions, covering all five uploaded KayKit asset IDs and keeping
-5.79 studs of minimum centre clearance from the veins. That is open-cloud server evidence, not a player screenshot:
-MeshParts loading in the DataModel does not show how the stone and ore clusters are framed
-alongside the veins, or whether their scale reads well from the player camera.
+The v46 headless inspector proves the **server** side: the Quarry's **201 textured, anchored
+mesh models** cover all **20 free map asset IDs**, including **25/25 ForestRing clones** outside
+the walls with **0 cliff AABB overlaps**; the MineGate, Tunnel and five invisible
+boundary parts exist with a **6.70-stud physical opening matching the arch**; the **three R6
+crew** characters have three Animators, **nine successfully loaded animation tracks** and three
+nameplates, with two held pickaxes and one lantern; all three stood on pavement and none
+overlapped a cave prop or solid camp prop; Mica moved **10.15 studs** during `mica_walk_delta`; and the Tool takes
+the **textured 3.20-stud mesh** path. The six veins
+remain, the **nine cave props** are textured, anchored, non-collidable, prompt-free, grounded at
+nine distinct positions, cover all five v38 KayKit asset IDs and keep 5.79 studs of minimum
+centre clearance, and the 19 positional sounds are unchanged at 6/6/6/1 with 19/19 loaded.
+
+That is open-cloud server evidence, not a player screenshot. MeshParts loading in the DataModel
+does not show how the quarry is framed from the spawn camera, whether the 4-stud floor and 8-stud
+walls line up from a player's eye height, whether Bram and Nell's R6 animation reads at distance,
+or whether the held pickaxe sits in the hand. Those are exactly what the Play-mode MCP run below
+captures.
 
 The portrait cards and first-discovery reveal are built from original Roblox UI primitives; the
 new cave props use uploaded CC0 models. All of them need a Play-mode client run to be seen. The

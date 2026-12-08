@@ -22,8 +22,10 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures" / "research"
 ROBLOX_FIXTURE = json.loads((FIXTURES / "roblox-sorts.json").read_text(encoding="utf-8"))
 GITHUB_FIXTURE = json.loads((FIXTURES / "github-search.json").read_text(encoding="utf-8"))
 SHORTS_FIXTURE = json.loads((FIXTURES / "youtube-shorts.json").read_text(encoding="utf-8"))
+GITHUB_TRENDING_CSV = (FIXTURES / "github-youtube-trending.csv").read_text(encoding="utf-8")
 ROBLOX_PREFIX = "https://apis.roblox.com/explore-api/v1/get-sorts"
 GITHUB_PREFIX = "https://api.github.com/search/repositories"
+GITHUB_TRENDING_PREFIX = "https://raw.githubusercontent.com/sheb1lmsp/youtube-trending-analytics/"
 YOUTUBE_SEARCH_PREFIX = "https://www.googleapis.com/youtube/v3/search"
 YOUTUBE_VIDEOS_PREFIX = "https://www.googleapis.com/youtube/v3/videos"
 research_cli = importlib.import_module("research")
@@ -56,6 +58,11 @@ class ResearchTestCase(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.base = Path(self.tmp.name)
         self.now = 1_800_000_000.0
+        # The no-key tests exercise the deterministic GitHub fallback unless a test
+        # explicitly supplies a yt-dlp command.
+        self.ytdlp = mock.patch.object(research, "ytdlp_command", return_value=None)
+        self.ytdlp.start()
+        self.addCleanup(self.ytdlp.stop)
 
     def client(self, fetch, **kwargs) -> research.Client:
         options = dict(
@@ -121,11 +128,171 @@ class RobloxTests(ResearchTestCase):
         self.assertEqual([game.name for game in games], ["Has id"])
 
 
-class YouTubeTests(ResearchTestCase):
-    def test_missing_key_is_recorded_as_skipped(self) -> None:
+class YtDlpTests(ResearchTestCase):
+    PAYLOAD = {
+        "entries": [
+            {
+                "id": "aimedia0001",
+                "title": "AI video hooks",
+                "webpage_url": "https://www.youtube.com/watch?v=aimedia0001",
+                "channel": "CreatorLab",
+                "view_count": 1_200_000,
+                "like_count": 90_000,
+                "duration": 42,
+                "upload_date": "20261206",
+            },
+            {
+                "id": "longvideo001",
+                "title": "Long AI video",
+                "webpage_url": "https://www.youtube.com/watch?v=longvideo001",
+                "channel": "StudioDeep",
+                "view_count": 800_000,
+                "duration": 600,
+            },
+        ]
+    }
+
+    def completed(self, payload=None, returncode=0, stderr=""):
+        return mock.Mock(
+            returncode=returncode,
+            stdout=json.dumps(self.PAYLOAD if payload is None else payload),
+            stderr=stderr,
+        )
+
+    def test_search_uses_a_flat_metadata_only_command(self) -> None:
+        with mock.patch.object(
+            research.subprocess, "run", return_value=self.completed()
+        ) as run:
+            videos = research.ytdlp_search(
+                "ai video", limit=2, short=True, command=["yt-dlp"]
+            )
+        self.assertEqual([video.duration for video in videos], [42])
+        argv = run.call_args.args[0]
+        self.assertIn("--skip-download", argv)
+        self.assertIn("--flat-playlist", argv)
+        self.assertIn("--ignore-config", argv)
+        self.assertIn("ytsearch6:ai video", argv)
+
+    def test_search_does_not_inherit_project_secrets(self) -> None:
+        with mock.patch.dict(os.environ, {"ROBLOX_API_KEY": "secret"}), mock.patch.object(
+            research.subprocess, "run", return_value=self.completed()
+        ) as run:
+            research.ytdlp_search("ai video", command=["yt-dlp"])
+        child_env = run.call_args.kwargs["env"]
+        self.assertNotIn("ROBLOX_API_KEY", child_env)
+        self.assertIn("PATH", child_env)
+
+    def test_flat_search_without_counts_does_not_invent_a_zero(self) -> None:
+        payload = {
+            "entries": [
+                {
+                    "id": "aimedia0002",
+                    "title": "AI video hooks",
+                    "webpage_url": "https://www.youtube.com/watch?v=aimedia0002",
+                    "channel": "CreatorLab",
+                    "duration": 42,
+                }
+            ]
+        }
+        with mock.patch.object(
+            research.subprocess, "run", return_value=self.completed(payload)
+        ):
+            videos = research.ytdlp_search("ai video", short=True, command=["yt-dlp"])
+        self.assertIsNone(videos[0].views)
+        self.assertIn("n/a | n/a |", research.render_shorts(videos))
+
+    def test_flat_search_without_like_count_renders_not_available(self) -> None:
+        payload = {
+            "entries": [
+                {
+                    "id": "aimedia0001",
+                    "title": "AI video hooks",
+                    "webpage_url": "https://www.youtube.com/watch?v=aimedia0001",
+                    "channel": "CreatorLab",
+                    "view_count": 100,
+                    "duration": 42,
+                }
+            ]
+        }
+        with mock.patch.object(
+            research.subprocess, "run", return_value=self.completed(payload)
+        ):
+            videos = research.ytdlp_search("ai video", short=True, command=["yt-dlp"])
+        self.assertIsNone(videos[0].likes)
+        self.assertEqual(videos[0].views, 100)
+        self.assertIn("100 | n/a |", research.render_shorts(videos))
+
+    def test_no_entries_is_skipped(self) -> None:
+        with mock.patch.object(
+            research.subprocess, "run", return_value=self.completed({"entries": []})
+        ):
+            with self.assertRaises(research.Skipped):
+                research.ytdlp_search("ai video", command=["yt-dlp"])
+
+    def test_failed_command_is_skipped(self) -> None:
+        with mock.patch.object(
+            research.subprocess,
+            "run",
+            return_value=self.completed(returncode=1, stderr="blocked"),
+        ):
+            with self.assertRaises(research.Skipped) as ctx:
+                research.ytdlp_search("ai video", command=["yt-dlp"])
+        self.assertIn("blocked", ctx.exception.reason)
+
+    def test_youtube_uses_ytdlp_before_the_snapshot_when_available(self) -> None:
+        with mock.patch.object(
+            research.subprocess, "run", return_value=self.completed()
+        ), mock.patch.object(research, "ytdlp_command", return_value=["yt-dlp"]):
+            videos = research.youtube_videos(
+                self.client(FakeFetch({})), "ai video", key=None
+            )
+        self.assertEqual(len(videos), 2)
+        self.assertEqual(videos[0].url, "https://www.youtube.com/watch?v=aimedia0001")
+
+
+class ShortsFallbackTests(ResearchTestCase):
+    def test_unavailable_sources_report_both_reasons(self) -> None:
+        fetch = FakeFetch({GITHUB_TRENDING_PREFIX: (404, b"missing")})
         with self.assertRaises(research.Skipped) as ctx:
-            research.youtube_videos(self.client(FakeFetch({})), "q", key=None)
-        self.assertIn("YOUTUBE_API_KEY", ctx.exception.reason)
+            research.shorts_videos(
+                self.client(fetch), ["ai video hooks"], key=None, limit=5
+            )
+        message = str(ctx.exception)
+        self.assertIn("yt-dlp is not installed", message)
+        self.assertIn("GitHub YouTube dataset", message)
+
+
+class YouTubeTests(ResearchTestCase):
+    def trending_client(self) -> research.Client:
+        fetch = FakeFetch({GITHUB_TRENDING_PREFIX: (200, GITHUB_TRENDING_CSV)})
+        return self.client(fetch)
+
+    def test_no_key_uses_the_github_daily_dataset(self) -> None:
+        videos = research.youtube_videos(
+            self.trending_client(), "roblox mining map", key=None
+        )
+        self.assertEqual(len(videos), 1)
+        self.assertEqual(videos[0].url, "https://www.youtube.com/watch?v=roblox00001")
+        self.assertEqual(videos[0].views, 900000)
+
+    def test_no_key_returns_short_rows_with_duration(self) -> None:
+        videos = research.youtube_shorts(
+            self.trending_client(), "ai video", key=None
+        )
+        self.assertEqual(len(videos), 2)
+        self.assertEqual([video.duration for video in videos], [42, 165])
+        self.assertTrue(all(video.url.startswith("https://www.youtube.com/watch?v=") for video in videos))
+
+    def test_a_query_with_no_topic_match_is_skipped_not_filled(self) -> None:
+        with self.assertRaises(research.Skipped) as ctx:
+            research.youtube_videos(self.trending_client(), "quantum basket weaving", key=None)
+        self.assertIn("no rows matching", ctx.exception.reason)
+
+    def test_csv_parser_deduplicates_and_keeps_duration(self) -> None:
+        rows = research.parse_github_trending(GITHUB_TRENDING_CSV)
+        self.assertEqual(len(rows), 6)
+        self.assertEqual(rows[0]["id"], "roblox00001")
+        self.assertEqual(rows[0]["duration"], 58)
 
     def test_views_are_joined_from_the_statistics_call(self) -> None:
         search = {
@@ -269,6 +436,13 @@ Rare captains lead teams.
         self.assertNotIn("roblox glance", queries)
         self.assertIn("roblox core loop design", queries)
 
+    def test_two_letter_concept_terms_are_kept(self) -> None:
+        text = "# AI video hooks\n## 3D mining game\n### VR fitness\n"
+        queries = research.derive_video_queries(text)
+        self.assertIn("ai video hooks", queries)
+        self.assertIn("3d mining game", queries)
+        self.assertIn("vr fitness", queries)
+
     def test_tooling_queries_include_ecosystem_and_concept(self) -> None:
         queries = research.tooling_queries(self.TEXT)
         self.assertIn("roblox rojo project", queries)
@@ -279,7 +453,13 @@ class BriefTests(ResearchTestCase):
     def brief(self, **kwargs):
         initiative = self.base / "init.md"
         initiative.write_text(QueryTests.TEXT, encoding="utf-8")
-        fetch = FakeFetch({ROBLOX_PREFIX: ROBLOX_FIXTURE, GITHUB_PREFIX: GITHUB_FIXTURE})
+        fetch = FakeFetch(
+            {
+                ROBLOX_PREFIX: ROBLOX_FIXTURE,
+                GITHUB_PREFIX: GITHUB_FIXTURE,
+                GITHUB_TRENDING_PREFIX: (200, GITHUB_TRENDING_CSV),
+            }
+        )
         markdown, stats = research.build_brief(
             initiative, client=self.client(fetch), limit=5, youtube_key=None, search_cmd=None
         )
@@ -343,10 +523,11 @@ class ShortsTests(ResearchTestCase):
             [video.views for video in videos], sorted((v.views for v in videos), reverse=True)
         )
 
-    def test_missing_key_is_skipped(self) -> None:
-        with self.assertRaises(research.Skipped) as ctx:
-            research.youtube_shorts(self.client(FakeFetch({})), "q", key=None)
-        self.assertIn("YOUTUBE_API_KEY", ctx.exception.reason)
+    def test_missing_key_uses_the_github_daily_dataset(self) -> None:
+        fetch = FakeFetch({GITHUB_TRENDING_PREFIX: (200, GITHUB_TRENDING_CSV)})
+        videos = research.youtube_shorts(self.client(fetch), "ai video", key=None)
+        self.assertGreaterEqual(len(videos), 1)
+        self.assertTrue(all(video.duration <= 180 for video in videos))
 
     def test_search_asks_for_short_videos_in_the_region(self) -> None:
         fetch = self.fetch()
@@ -454,20 +635,26 @@ class ShortsCliTests(ResearchTestCase):
         def get_json(self, url, *, key, headers=None, attempts=2):
             return SHORTS_FIXTURE["search"] if "/search" in url else SHORTS_FIXTURE["videos"]
 
+        def get_text(self, url, *, key, headers=None, attempts=2):
+            return GITHUB_TRENDING_CSV
+
         def clock(self) -> float:
             return 1_800_000_000.0
 
-    def test_missing_key_exits_three_without_writing(self) -> None:
+    def test_missing_key_writes_a_github_backed_brief(self) -> None:
         out = self.base / "shorts.md"
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop("YOUTUBE_API_KEY", None)
-            with contextlib.redirect_stderr(io.StringIO()) as err:
-                code = research_cli.main(
-                    ["shorts", "--query", "ai video", "--out", str(out)]
-                )
-        self.assertEqual(code, 3)
-        self.assertIn("YOUTUBE_API_KEY", err.getvalue())
-        self.assertFalse(out.exists())
+            with mock.patch.object(research, "Client", lambda **kwargs: self.StubClient()):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    code = research_cli.main(
+                        ["shorts", "--query", "ai video", "--out", str(out)]
+                    )
+        self.assertEqual(code, 0)
+        text = out.read_text(encoding="utf-8")
+        self.assertIn("GitHub daily YouTube trending snapshot", text)
+        self.assertIn("yt-dlp", text)
+        self.assertIn("https://www.youtube.com/watch?v=aimedia0001", text)
 
     def test_writes_a_cited_brief(self) -> None:
         out = self.base / "shorts.md"
@@ -548,22 +735,31 @@ class VideoBriefTests(ResearchTestCase):
         for line in evidence_rows:
             self.assertIn("](http", line, f"row without a source: {line}")
 
-    def test_video_brief_without_a_key_fails_with_the_reason(self) -> None:
-        with self.assertRaises(research.ResearchError) as ctx:
-            research.build_brief(
-                self.initiative(),
-                client=self.client(FakeFetch({})),
-                department="ai-videos",
-                youtube_key=None,
-                search_cmd=None,
-                limit=5,
-            )
-        self.assertIn("YOUTUBE_API_KEY", str(ctx.exception))
+    def test_video_brief_without_a_key_uses_github_rows(self) -> None:
+        fetch = FakeFetch({GITHUB_TRENDING_PREFIX: (200, GITHUB_TRENDING_CSV)})
+        markdown, stats = research.build_brief(
+            self.initiative(),
+            client=self.client(fetch),
+            department="ai-videos",
+            youtube_key=None,
+            search_cmd=None,
+            limit=5,
+        )
+        self.assertGreater(stats["shorts"], 0)
+        self.assertIn("github.com/sheb1lmsp/youtube-trending-analytics", markdown)
+        self.assertIn("No recency guarantee is claimed", markdown)
+        self.assertNotIn("window: last 90 days", markdown)
 
     def test_game_brief_is_unchanged_by_the_video_path(self) -> None:
         initiative = self.base / "game.md"
         initiative.write_text(QueryTests.TEXT, encoding="utf-8")
-        fetch = FakeFetch({ROBLOX_PREFIX: ROBLOX_FIXTURE, GITHUB_PREFIX: GITHUB_FIXTURE})
+        fetch = FakeFetch(
+            {
+                ROBLOX_PREFIX: ROBLOX_FIXTURE,
+                GITHUB_PREFIX: GITHUB_FIXTURE,
+                GITHUB_TRENDING_PREFIX: (200, GITHUB_TRENDING_CSV),
+            }
+        )
         markdown, stats = research.build_brief(initiative, client=self.client(fetch), limit=5)
         self.assertNotIn("Short-form video trends", markdown)
         self.assertGreater(stats["games"], 0)

@@ -139,7 +139,7 @@ class KayKitPropTests(unittest.TestCase):
         text = " ".join(DOCS.read_text(encoding="utf-8").split())
         self.assertIn("nine cave props", text)
         self.assertIn("all five uploaded asset IDs", text)
-        self.assertIn("v38", text)
+        self.assertIn("v39", text)
         for _key, (_stem, asset_id, _target) in SPECS.items():
             self.assertIn(str(asset_id), text)
         self.assertIn("not visually played", text)

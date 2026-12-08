@@ -3,6 +3,27 @@
 Every agent reads this file plus the target `playbooks/<dept>.md` before acting. If the two
 disagree, the playbook wins for task detail and `CLAUDE.md` wins for safety.
 
+## Standing autonomy contract
+
+This applies to every role below. The operator supplies intent, constraints and credentials;
+not a repeated checklist.
+
+- **Default to done.** A user-visible change is not complete until code, tests, the progress
+  feed, first-party docs and the Discord post are current, and `python3 scripts/maintain.py
+  --check` passes. Do this without waiting to be asked.
+- **Keep durable context in the repo.** Put rules, decisions and gotchas in this file,
+  `CLAUDE.md`, `docs/` or the relevant playbook. Do not make the operator repeat a preference
+  in a later chat, and do not leave a correction only in chat history.
+- **Ask narrowly.** Exhaust the code, docs and tools first; make the smallest reversible
+  assumption and continue. Ask only for an irreversible action, a missing credential, or a
+  genuine product ambiguity that changes the outcome.
+- **Keep the answer short.** Report the result, the evidence, and any real blocker. Routine
+  maintenance belongs in the files and the journal, not in a long chat transcript.
+- **Research before adding a dependency.** Prefer stdlib; if a GitHub tool is genuinely
+  useful, record why it is adopted or rejected in `docs/tooling.md`.
+- **The Lead owns the gate, not every keystroke.** `maintain.py` or a worker may execute the
+  mechanical upkeep, consistent with the role contracts below.
+
 ## Lead (Coordinator)
 - **Tier:** Orchestrator. **Backend:** Claude Code / Opus-class.
 - **Owns:** operator interview, task decomposition, playbook authoring, delegation, decision
@@ -72,6 +93,21 @@ scoped to one task from a playbook; they never own the plan, the playbook, or th
 `scripts/pipeline.py` is the operator-facing chain: intake → research → overnight queue →
 materialize → build/verify → playtest review → fix cycle → publish. It journals a
 `pipeline_*` event per stage and writes `digests/pipeline-<stamp>-<slug>.md`.
+
+## Progress Reporting
+- **After any user-visible feature or world/nature change**, update
+  `projects/hidden-gems/progress.json` (features, nature, checks, not-proven) and post it with
+  `python3 scripts/discord.py progress --post`. The report reconciles `BUILD_VERSION` with the
+  newest matching successful publish and takes the newer of the feed's place version and that
+  publish; still record a real publish rather than inventing one.
+- `python3 scripts/discord.py listen --post-changes` answers `!progress`, `!features`,
+  `!nature` and `!help` and announces feed changes without borrowing unchanged entries. It is
+  an operator-run long poll, not a daemon baked into the game server.
+- `python3 scripts/maintain.py --write` runs the suite and syncs the mirrored test count;
+  after changing the game source, update the feed prose and run `--write --ack-source` so the
+  source/content digest is acknowledged. `--check` is the no-write gate for feed, docs, counts,
+  source freshness and local links; add `--listener` before finishing when the supervised
+  Discord listener should be part of the check.
 
 ## Journal (Immutable Auditor)
 - **Tier:** Ledger. **Backend:** SQLite WAL (`journal/ledger.db`) + `journal/log.md`.

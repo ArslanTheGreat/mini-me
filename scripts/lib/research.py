@@ -12,16 +12,22 @@ Sources
   ``scripts/test/fixtures/research/`` is a real captured response.
 * GitHub search (works unauthenticated at a low rate; ``GITHUB_TOKEN`` raises it): comparable
   open-source games and tooling.
-* YouTube Data API (``YOUTUBE_API_KEY``): most-viewed recent videos for a query, and
-  short-form video trends (``videoDuration=short``) with a deterministic title-pattern count
-  for the video department.
+* YouTube without a key: the optional open-source ``yt-dlp`` tool for public search metadata
+  (installed by ``scripts/setup_tools.sh yt-dlp``; no video or audio is downloaded), with the
+  MIT-licensed daily GitHub trending snapshot in ``sheb1lmsp/youtube-trending-analytics`` as a
+  no-tool fallback. The snapshot is trending-only, not a query index: arbitrary query search
+  needs yt-dlp. A key is optional.
+* YouTube Data API (``YOUTUBE_API_KEY``, optional): live most-viewed recent videos for a
+  query, and official ``videoDuration=short`` results with a deterministic title-pattern count
+  for the video department. Without a key, rows are kept by a reported-duration <= 180s
+  heuristic, which is not a verified Shorts classification.
 * Optional ``LEAD_SEARCH_CMD``: any command template that prints
   ``[{"title", "url", "snippet"}]`` JSON, for article search through a search-capable CLI.
 
 Short-form platforms
 --------------------
-YouTube Shorts is the only short-form source here, because it is the only one with an official
-API that answers "what is being watched" without an approved research account.
+YouTube is the only short-form source here. With a key it uses the official Shorts filter;
+without one it uses the yt-dlp search or the GitHub snapshot and a duration heuristic.
 
 * TikTok: the Research API (``POST https://open.tiktokapis.com/v2/research/video/query/``)
   exists but is limited to approved vetted-researcher projects that hold a client key and
@@ -30,16 +36,20 @@ API that answers "what is being watched" without an approved research account.
 * Instagram Reels and Facebook Reels: the Graph API only reads accounts you manage. No public
   trends endpoint exists, so nothing is collected for them.
 
-Nothing in this module scrapes those platforms.
+The yt-dlp route asks a local tool for public search metadata; it is unofficial, not the YouTube
+Data API, and never downloads media. TikTok and Reels rows are never fetched or invented.
 """
 
 from __future__ import annotations
 
+import csv
 import hashlib
+import io
 import json
 import os
 import re
 import shlex
+import shutil
 import subprocess
 import time
 import urllib.error
@@ -61,6 +71,23 @@ ROBLOX_GAME_URL = "https://www.roblox.com/games/{place}"
 GITHUB_SEARCH_URL = "https://api.github.com/search/repositories"
 YOUTUBE_SEARCH_URL = "https://www.googleapis.com/youtube/v3/search"
 YOUTUBE_VIDEOS_URL = "https://www.googleapis.com/youtube/v3/videos"
+#: MIT-licensed daily YouTube trending snapshot. The files are committed to GitHub, so
+#: reading them needs no YouTube Data API key. Only metadata is fetched; no video is downloaded.
+GITHUB_YOUTUBE_REPO = "sheb1lmsp/youtube-trending-analytics"
+GITHUB_YOUTUBE_BRANCH = "main"
+GITHUB_YOUTUBE_URL = "https://github.com/sheb1lmsp/youtube-trending-analytics"
+GITHUB_YOUTUBE_RAW = (
+    "https://raw.githubusercontent.com/{repo}/{branch}/data/videos/"
+    "country={region}/year={year}/month={month:02d}/trending_{region}_{date}.csv"
+)
+GITHUB_YOUTUBE_LOOKBACK_DAYS = 7
+GITHUB_YOUTUBE_MAX_ROWS = 800
+#: yt-dlp is an open-source GitHub project that can read public YouTube search metadata
+#: without an API key. It is optional; the GitHub daily snapshot is the no-dependency fallback.
+YTDLP_REPO_URL = "https://github.com/yt-dlp/yt-dlp"
+YTDLP_TIMEOUT_SECONDS = 90
+YTDLP_MAX_RESULTS = 50
+SHORT_MAX_SECONDS = 180
 TIKTOK_RESEARCH_DOCS = "https://developers.tiktok.com/docs/en/research-api-specs-query-videos"
 RETRY_STATUSES = (403, 429)
 SHORTS_LOOKBACK_DAYS = 90
@@ -151,16 +178,17 @@ class Client:
         temporary.replace(path)
 
     # ------------------------------------------------------------------- GET
-    def get_json(
+    def get_text(
         self,
         url: str,
         *,
         key: str,
         headers: dict[str, str] | None = None,
         attempts: int = 2,
-    ) -> Any:
+    ) -> str:
+        """Fetch a UTF-8 text document with the same cache and retry behaviour as JSON."""
         cached = self._read_cache(key)
-        if cached is not None:
+        if isinstance(cached, str):
             return cached
         status, body = 0, b""
         for attempt in range(1, attempts + 1):
@@ -173,11 +201,25 @@ class Client:
             detail = body.decode("utf-8", "replace").strip()[:200]
             raise SourceError(f"HTTP {status} for {url}: {detail}")
         try:
-            data = json.loads(body.decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            text = body.decode("utf-8")
+        except UnicodeDecodeError as exc:
+            raise SourceError(f"source returned invalid UTF-8 from {url}: {exc}") from exc
+        self._write_cache(key, url, text)
+        return text
+
+    def get_json(
+        self,
+        url: str,
+        *,
+        key: str,
+        headers: dict[str, str] | None = None,
+        attempts: int = 2,
+    ) -> Any:
+        text = self.get_text(url, key=key, headers=headers, attempts=attempts)
+        try:
+            return json.loads(text)
+        except json.JSONDecodeError as exc:
             raise SourceError(f"source returned invalid JSON from {url}: {exc}") from exc
-        self._write_cache(key, url, data)
-        return data
 
 
 # ---------------------------------------------------------------------------- records
@@ -205,7 +247,8 @@ class Video:
     title: str
     url: str
     channel: str
-    views: int
+    views: int | None  # None when a flat search result omits view_count
+    source: str = "YouTube"
 
 
 @dataclass(frozen=True)
@@ -213,10 +256,11 @@ class ShortVideo:
     title: str
     url: str
     channel: str
-    views: int
-    likes: int
+    views: int | None  # None when a flat search result omits view_count
+    likes: int | None  # None when a flat search result omits like_count
     published: str
     duration: int  # seconds; 0 when the source omitted contentDetails
+    source: str = "YouTube"
 
 
 @dataclass(frozen=True)
@@ -325,6 +369,347 @@ def roblox_search(client: Client, query: str, *, limit: int = 12) -> list[Game]:
 
 
 # ----------------------------------------------------------------------------- youtube
+def _date_for(offset_days: int, now: float) -> str:
+    return time.strftime("%Y-%m-%d", time.gmtime(now - offset_days * 86400))
+
+
+def _trending_url(day: str, region: str) -> str:
+    year, month = day[:4], int(day[5:7])
+    return GITHUB_YOUTUBE_RAW.format(
+        repo=GITHUB_YOUTUBE_REPO,
+        branch=GITHUB_YOUTUBE_BRANCH,
+        region=region,
+        year=year,
+        month=month,
+        date=day,
+    )
+
+
+def _csv_int(value: Any) -> int:
+    try:
+        return int(str(value).strip())
+    except (TypeError, ValueError):
+        return 0
+
+
+def _csv_count(value: Any) -> int | None:
+    text = str(value or "").strip()
+    return int(text) if text.isdigit() else None
+
+
+def parse_github_trending(text: str, *, limit: int = GITHUB_YOUTUBE_MAX_ROWS) -> list[dict[str, Any]]:
+    """Parse one daily trending CSV from the GitHub snapshot.
+
+    The repository's columns are documented in its README. Bad rows are dropped rather than
+    guessed at; duplicate video ids keep the row with the highest view count.
+    """
+    reader = csv.DictReader(io.StringIO(text.lstrip("\ufeff")))
+    rows: dict[str, dict[str, Any]] = {}
+    for raw in reader:
+        video_id = str(raw.get("video_id") or "").strip()
+        title = str(raw.get("title") or raw.get("localized_title") or "").strip()
+        if not re.fullmatch(r"[A-Za-z0-9_-]{10,12}", video_id) or not title:
+            continue
+        row = {
+            "id": video_id,
+            "title": title,
+            "url": f"https://www.youtube.com/watch?v={video_id}",
+            "channel": str(raw.get("channel_title") or "").strip(),
+            "views": _csv_count(raw.get("views")),
+            "likes": _csv_count(raw.get("likes")),
+            "comments": _csv_int(raw.get("comments")),
+            "published": str(raw.get("published_at") or "")[:10],
+            "duration": _csv_int(raw.get("duration")),
+            "category": str(raw.get("category_name") or "").strip(),
+            "tags": str(raw.get("tags") or "").strip(),
+        }
+        previous = rows.get(video_id)
+        if previous is None or row["views"] >= previous["views"]:
+            rows[video_id] = row
+        if len(rows) >= max(1, int(limit)):
+            break
+    return list(rows.values())
+
+
+def _match_text(value: str) -> str:
+    """Small, deterministic aliases so a query word matches the snapshot's variant."""
+    text = value.lower()
+    for alias, canonical in (
+        ("gaming", "game"),
+        ("games", "game"),
+        ("videos", "video"),
+        ("shorts", "short"),
+        ("tutorials", "tutorial"),
+    ):
+        text = text.replace(alias, canonical)
+    return text
+
+
+def _query_terms(query: str) -> list[str]:
+    words = re.findall(r"[a-z0-9]+", _match_text(query))
+    return list(dict.fromkeys(word for word in words if len(word) >= 2 and word not in STOPWORDS))
+
+
+def github_trending_videos(
+    client: Client,
+    query: str,
+    *,
+    limit: int = 12,
+    region: str = "US",
+    published_days: int = GITHUB_YOUTUBE_LOOKBACK_DAYS,
+    now: float | None = None,
+    short: bool = False,
+) -> list[Video] | list[ShortVideo]:
+    """Read recent trending metadata from the GitHub snapshot. No API key is needed.
+
+    The dataset is a daily, country-partitioned snapshot of YouTube's public trending page.
+    We read only the newest seven committed files, filter on the query words and rank by
+    relevance then views. It is not a search engine and not live; a missing file is skipped.
+    """
+    region = region.strip().upper()
+    if not re.fullmatch(r"[A-Z]{2}", region):
+        raise Skipped(f"GitHub YouTube dataset needs a two-letter region, got {region!r}")
+    lookback = max(1, min(GITHUB_YOUTUBE_LOOKBACK_DAYS, int(published_days)))
+    rows: list[dict[str, Any]] = []
+    last_error: Exception | None = None
+    for offset in range(lookback):
+        day = _date_for(offset, now or client.clock())
+        url = _trending_url(day, region)
+        try:
+            text = client.get_text(url, key=f"github:youtube:{region}:{day}")
+        except SourceError as exc:
+            last_error = exc
+            # A day with no committed file is normal, especially around a failed Action.
+            if "HTTP 404" in str(exc):
+                continue
+            raise
+        rows.extend(parse_github_trending(text))
+    if not rows:
+        raise Skipped(
+            f"GitHub YouTube dataset has no {region} rows for the last {lookback} day(s)"
+            + (f": {last_error}" if last_error else "")
+        )
+
+    # A video can trend on several days; keep the newest snapshot, which has the newest count.
+    unique: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        previous = unique.get(row["id"])
+        if previous is None or (row["published"], row["views"]) >= (previous["published"], previous["views"]):
+            unique[row["id"]] = row
+    rows = list(unique.values())
+
+    terms = _query_terms(query)
+    topic_terms = [term for term in terms if term not in GENERIC_QUERY_TERMS]
+    anchors = [term for term in terms if term in PLATFORM_QUERY_TERMS]
+    scored: list[tuple[int, dict[str, Any]]] = []
+    for row in rows:
+        tokens = set(
+            re.findall(
+                r"[a-z0-9]+",
+                _match_text(
+                    " ".join([row["title"], row["channel"], row["category"], row["tags"]])
+                ),
+            )
+        )
+        matched = sum(1 for term in terms if term in tokens)
+        topic_matched = sum(1 for term in topic_terms if term in tokens)
+        # Generic words (roblox, video, game) only describe the shelf; a query that has a
+        # topic word must match at least one of those topic words, and a platform anchor
+        # such as Roblox must still be present. Exact tokens avoid "ai" matching "trailer".
+        if terms and (
+            matched == 0
+            or (topic_terms and topic_matched == 0)
+            or (anchors and not all(anchor in tokens for anchor in anchors))
+        ):
+            continue
+        scored.append((matched, row))
+    scored.sort(
+        key=lambda item: (
+            -item[0],
+            -(item[1]["views"] if item[1]["views"] is not None else -1),
+            item[1]["title"].lower(),
+        )
+    )
+
+    if short:
+        scored = [item for item in scored if 0 < item[1]["duration"] <= SHORT_MAX_SECONDS]
+    limit = max(1, min(50, int(limit)))
+    chosen = [row for _matched, row in scored[:limit]]
+    if not chosen:
+        raise Skipped(
+            f"GitHub YouTube dataset had no {'short ' if short else ''}rows matching {query!r} "
+            f"in the last {lookback} day(s); it is a daily trending table, not a query index"
+        )
+
+    if short:
+        return [
+            ShortVideo(
+                title=row["title"],
+                url=row["url"],
+                channel=row["channel"],
+                views=row["views"],
+                likes=row["likes"],
+                published=row["published"],
+                duration=row["duration"],
+                source="GitHub trending snapshot",
+            )
+            for row in chosen
+        ]
+    return [
+        Video(
+            title=row["title"],
+            url=row["url"],
+            channel=row["channel"],
+            views=row["views"],
+            source="GitHub trending snapshot",
+        )
+        for row in chosen
+    ]
+
+
+def ytdlp_command() -> list[str] | None:
+    """The optional yt-dlp command: ``LEAD_YTDLP_CMD`` or a binary on PATH."""
+    configured = os.environ.get("LEAD_YTDLP_CMD", "").strip()
+    if configured:
+        return shlex.split(configured)
+    local = ROOT / ".tools" / "yt-dlp"
+    if local.is_file() and os.access(local, os.X_OK):
+        return [str(local)]
+    found = shutil.which("yt-dlp")
+    return [found] if found else None
+
+
+def _ytdlp_date(entry: dict[str, Any]) -> str:
+    upload = str(entry.get("upload_date") or "")
+    if re.fullmatch(r"\d{8}", upload):
+        return f"{upload[:4]}-{upload[4:6]}-{upload[6:]}"
+    timestamp = entry.get("timestamp")
+    if isinstance(timestamp, (int, float)) and timestamp > 0:
+        return time.strftime("%Y-%m-%d", time.gmtime(timestamp))
+    return ""
+
+
+def _ytdlp_env() -> dict[str, str]:
+    """A minimal child environment: never hand project secrets to a downloaded binary."""
+    allowed = (
+        "PATH", "HOME", "USERPROFILE", "SystemRoot", "WINDIR", "COMSPEC", "PATHEXT",
+        "TMPDIR", "TEMP", "TMP", "LANG", "LC_ALL", "SSL_CERT_FILE", "SSL_CERT_DIR",
+        "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy",
+    )
+    return {name: os.environ[name] for name in allowed if name in os.environ}
+
+
+def ytdlp_search(
+    query: str,
+    *,
+    limit: int = 12,
+    short: bool = False,
+    command: list[str] | None = None,
+) -> list[Video] | list[ShortVideo]:
+    """Read public YouTube search metadata through the optional open-source yt-dlp tool.
+
+    This never downloads video or audio; it asks yt-dlp for a flat search listing only. The
+    command is passed as an argument list (never through a shell), so a query cannot inject a
+    command. If yt-dlp is absent or blocked, the caller falls back to the GitHub daily snapshot.
+    """
+    base = command if command is not None else ytdlp_command()
+    if not base:
+        raise Skipped(
+            "yt-dlp is not installed; set LEAD_YTDLP_CMD or install " + YTDLP_REPO_URL
+        )
+    limit = max(1, min(YTDLP_MAX_RESULTS, int(limit)))
+    search_n = max(limit, min(YTDLP_MAX_RESULTS, limit * 3)) if short else limit
+    argv = [
+        *base,
+        "--ignore-config",
+        "--dump-single-json",
+        "--flat-playlist",
+        "--skip-download",
+        "--no-warnings",
+        "--socket-timeout",
+        "20",
+        f"ytsearch{search_n}:{query}",
+    ]
+    try:
+        completed = subprocess.run(
+            argv,
+            capture_output=True,
+            text=True,
+            timeout=YTDLP_TIMEOUT_SECONDS,
+            check=False,
+            env=_ytdlp_env(),
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise Skipped(f"yt-dlp could not run: {exc}") from exc
+    if completed.returncode != 0:
+        detail = (completed.stderr or "").strip().splitlines()
+        raise Skipped(
+            "yt-dlp search failed" + (f": {detail[-1]}" if detail else "")
+        )
+    try:
+        payload = json.loads(completed.stdout or "{}")
+    except json.JSONDecodeError as exc:
+        raise SourceError("yt-dlp returned invalid JSON") from exc
+    entries = payload.get("entries") if isinstance(payload, dict) else payload
+    if not isinstance(entries, list):
+        entries = []
+
+    videos: list[Video] = []
+    shorts: list[ShortVideo] = []
+    seen: set[str] = set()
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        title = str(entry.get("title") or "").strip()
+        identifier = str(entry.get("id") or "").strip()
+        url = str(entry.get("webpage_url") or entry.get("url") or "").strip()
+        if not url.startswith("http") and re.fullmatch(r"[A-Za-z0-9_-]{10,12}", identifier):
+            url = f"https://www.youtube.com/watch?v={identifier}"
+        if not title or not url.startswith("http") or url in seen:
+            continue
+        seen.add(url)
+        channel = str(entry.get("channel") or entry.get("uploader") or "").strip()
+        raw_views = entry.get("view_count")
+        views = _int(raw_views) if raw_views is not None else None
+        if short:
+            duration = _int(entry.get("duration"))
+            if not 0 < duration <= SHORT_MAX_SECONDS:
+                continue
+            raw_likes = entry.get("like_count")
+            shorts.append(
+                ShortVideo(
+                    title=title,
+                    url=url,
+                    channel=channel,
+                    views=views,
+                    likes=_int(raw_likes) if raw_likes is not None else None,
+                    published=_ytdlp_date(entry),
+                    duration=duration,
+                    source="yt-dlp search",
+                )
+            )
+        else:
+            videos.append(
+                Video(
+                    title=title,
+                    url=url,
+                    channel=channel,
+                    views=views,
+                    source="yt-dlp search",
+                )
+            )
+
+    if short:
+        shorts.sort(key=lambda video: (_views_key(video), video.title.lower()))
+        if not shorts:
+            raise Skipped(f"yt-dlp returned no short videos for {query!r}")
+        return shorts[:limit]
+    videos.sort(key=lambda video: (_views_key(video), video.title.lower()))
+    if not videos:
+        raise Skipped(f"yt-dlp returned no videos for {query!r}")
+    return videos[:limit]
+
+
 def youtube_videos(
     client: Client,
     query: str,
@@ -335,7 +720,15 @@ def youtube_videos(
     now: float | None = None,
 ) -> list[Video]:
     if not key:
-        raise Skipped("YOUTUBE_API_KEY is not set")
+        try:
+            return ytdlp_search(query, limit=limit)  # type: ignore[return-value]
+        except (Skipped, SourceError) as first:
+            try:
+                return github_trending_videos(
+                    client, query, limit=limit, published_days=published_days, now=now
+                )  # type: ignore[return-value]
+            except Skipped as second:
+                raise Skipped(f"{first}; fallback: {second.reason}") from second
     since = time.strftime(
         "%Y-%m-%dT%H:%M:%SZ", time.gmtime((now or client.clock()) - published_days * 86400)
     )
@@ -385,6 +778,7 @@ def youtube_videos(
                 url=f"https://www.youtube.com/watch?v={identifier}",
                 channel=str(snippet.get("channelTitle") or ""),
                 views=views.get(str(identifier), 0),
+                source="YouTube Data API",
             )
         )
     return videos[:limit]
@@ -454,9 +848,10 @@ def parse_youtube_shorts(search_payload: Any, details_payload: Any) -> list[Shor
                 likes=_int(statistics.get("likeCount")),
                 published=str(snippet.get("publishedAt") or "")[:10],
                 duration=parse_iso_duration(str(content.get("duration") or "")),
+                source="YouTube Data API",
             )
         )
-    videos.sort(key=lambda video: (-video.views, video.title.lower()))
+    videos.sort(key=lambda video: (_views_key(video), video.title.lower()))
     return videos
 
 
@@ -470,9 +865,30 @@ def youtube_shorts(
     published_days: int = SHORTS_LOOKBACK_DAYS,
     now: float | None = None,
 ) -> list[ShortVideo]:
-    """Most-viewed recent short videos for one query (YouTube's ``videoDuration=short``)."""
+    """Most-viewed short videos for one query.
+
+    With a key this uses YouTube's ``videoDuration=short`` filter. Without one it tries the
+    unofficial yt-dlp search and then the GitHub trending snapshot, keeping only durations at
+    most 180 seconds; that is a heuristic, not a verified Shorts classification.
+    """
     if not key:
-        raise Skipped("YOUTUBE_API_KEY is not set")
+        try:
+            return ytdlp_search(  # type: ignore[return-value]
+                query, limit=min(SHORTS_MAX_PER_CALL, limit * 3), short=True
+            )[:limit]
+        except (Skipped, SourceError) as first:
+            try:
+                return github_trending_videos(
+                    client,
+                    query,
+                    limit=limit,
+                    region=region,
+                    published_days=published_days,
+                    now=now,
+                    short=True,
+                )  # type: ignore[return-value]
+            except Skipped as second:
+                raise Skipped(f"{first}; fallback: {second.reason}") from second
     limit = max(1, min(SHORTS_MAX_PER_CALL, int(limit)))
     since = time.strftime(
         "%Y-%m-%dT%H:%M:%SZ", time.gmtime((now or client.clock()) - published_days * 86400)
@@ -525,8 +941,39 @@ def shorts_videos(
 ) -> list[ShortVideo]:
     """Run several queries, de-duplicate by URL, keep the most-viewed ``limit`` rows."""
     if not key:
-        raise Skipped("YOUTUBE_API_KEY is not set")
-    rows: list[ShortVideo] = []
+        rows: list[ShortVideo] = []
+        seen: set[str] = set()
+        failures: list[str] = []
+        for query in queries:
+            query = query.strip()
+            if not query:
+                continue
+            try:
+                found = youtube_shorts(
+                    client,
+                    query,
+                    key=None,
+                    limit=min(50, limit),
+                    region=region,
+                    published_days=published_days,
+                    now=now,
+                )
+            except ResearchError as exc:
+                failures.append(f"{query}: {exc}")
+                continue
+            for video in found:
+                if video.url in seen:
+                    continue
+                seen.add(video.url)
+                rows.append(video)
+        if not rows:
+            raise Skipped(
+                "no keyless short rows"
+                + (": " + "; ".join(failures) if failures else " for the queries")
+            )
+        rows.sort(key=lambda video: (_views_key(video), video.title.lower()))
+        return rows[: max(1, min(SHORTS_MAX_PER_CALL, int(limit)))]
+    rows = []
     seen: set[str] = set()
     for query in queries:
         query = query.strip()
@@ -545,7 +992,7 @@ def shorts_videos(
                 continue
             seen.add(video.url)
             rows.append(video)
-    rows.sort(key=lambda video: (-video.views, video.title.lower()))
+    rows.sort(key=lambda video: (_views_key(video), video.title.lower()))
     return rows[: max(0, int(limit))]
 
 
@@ -647,16 +1094,23 @@ def web_search(
 
 # ------------------------------------------------------------------------------ queries
 STOPWORDS = {
-    "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "in", "into", "is",
-    "it", "its", "of", "on", "or", "our", "that", "the", "their", "this", "to", "was",
-    "we", "with", "will", "your", "proposal", "draft", "report", "v0", "v1",
+    "a", "an", "and", "are", "as", "at", "be", "by", "do", "for", "from", "if", "in",
+    "into", "is", "it", "its", "me", "my", "no", "of", "on", "or", "our", "so", "that",
+    "the", "their", "this", "to", "up", "us", "was", "we", "with", "will", "your",
+    "proposal", "draft", "report", "v0", "v1",
 }
+#: These words describe the media type, not the topic; a query needs one other word.
+GENERIC_QUERY_TERMS = {
+    "video", "short", "game", "roblox", "trending", "youtube",
+}
+#: Platform words are generic for scoring, but a row must still be about the platform.
+PLATFORM_QUERY_TERMS = {"roblox"}
 MAX_QUERIES = 6
 
 
 def _phrase(text: str, *, words: int = 3) -> str:
     cleaned = re.sub(r"[^a-z0-9 ]+", " ", text.lower())
-    parts = [part for part in cleaned.split() if part not in STOPWORDS and len(part) > 2]
+    parts = [part for part in cleaned.split() if part not in STOPWORDS and len(part) >= 2]
     return " ".join(parts[:words])
 
 
@@ -772,6 +1226,14 @@ def render_repos(repos: list[Repo]) -> str:
     return "\n".join(lines)
 
 
+def _count(value: int | None) -> str:
+    return f"{value:,}" if value is not None else "n/a"
+
+
+def _views_key(video: Video | ShortVideo) -> int:
+    return -(video.views if video.views is not None else -1)
+
+
 def render_videos(videos: list[Video]) -> str:
     lines = [
         "| Video | Channel | Views | Source |",
@@ -780,7 +1242,7 @@ def render_videos(videos: list[Video]) -> str:
     for video in videos:
         lines.append(
             f"| {_cell(video.title)} | {_cell(video.channel or 'n/a')} | "
-            f"{video.views:,} | [{video.url}]({video.url}) |"
+            f"{_count(video.views)} | [{video.source}]({video.url}) |"
         )
     return "\n".join(lines)
 
@@ -792,9 +1254,10 @@ def render_shorts(videos: list[ShortVideo]) -> str:
     ]
     for video in videos:
         lines.append(
-            f"| {_cell(video.title)} | {_cell(video.channel or 'n/a')} | {video.views:,} | "
-            f"{video.likes:,} | {_cell(video.published or 'n/a')} | "
-            f"{format_duration(video.duration)} | [{video.url}]({video.url}) |"
+            f"| {_cell(video.title)} | {_cell(video.channel or 'n/a')} | {_count(video.views)} | "
+            f"{f'{video.likes:,}' if video.likes is not None else 'n/a'} | "
+            f"{_cell(video.published or 'n/a')} | "
+            f"{format_duration(video.duration)} | [{video.source}]({video.url}) |"
         )
     return "\n".join(lines)
 
@@ -892,12 +1355,18 @@ def render_articles(articles: list[Article]) -> str:
 SHORTS_NOT_PROVEN = """\
 - View counts are YouTube's public counter at fetch time. They are not retention, watch
   time, or evidence that a format will work for this concept.
-- `videoDuration=short` is YouTube's filter, not a guarantee that a video surfaces as a
-  Short everywhere.
+- On the API path, `videoDuration=short` is YouTube's filter, not a guarantee that a video
+  surfaces as a Short everywhere. The keyless path only keeps rows whose reported duration is
+  at most 180 seconds; that is a duration heuristic, not proof the video is a Short.
+- The GitHub snapshot is a daily trending table, not a general search index; it cannot answer
+  an arbitrary query. yt-dlp is required for arbitrary no-key query search.
 - TikTok, Instagram Reels and Facebook Reels have no public trend API without approved
   research access, so no rows for them are collected or invented here.
 - Title counts describe the fetched sample only; they are not a ranking of hooks.
-- Nothing here scrapes a platform; every row has a URL you can open."""
+- The no-key yt-dlp path is an unofficial public-metadata reader, not the official YouTube
+  Data API; it can stop working or raise platform-terms questions. It never downloads video or
+  audio, and the GitHub daily snapshot is the no-tool fallback. Every row keeps a URL you can
+  open, and a source that fails or returns no matching rows is listed as skipped."""
 
 
 NOT_PROVEN = """\
@@ -1009,7 +1478,23 @@ def build_brief(
         f"- Queries: {', '.join(f'`{query}`' for query in queries)}",
     ]
     if video_department:
-        lines.append(f"- Region: `{region}` · window: last {SHORTS_LOOKBACK_DAYS} days")
+        if youtube_key:
+            lines.append(f"- Region: `{region}` · window: last {SHORTS_LOOKBACK_DAYS} days")
+        else:
+            lines.append(
+                f"- Region hint: `{region}`; yt-dlp public search has no region filter, and the "
+                "GitHub fallback is the newest 7 committed days. No recency guarantee is claimed."
+            )
+        lines.append(
+            "- YouTube source: `YouTube Data API`"
+            if youtube_key
+            else (
+                "- YouTube source: optional yt-dlp public search (no API key; "
+                f"{YTDLP_REPO_URL}), falling back to the MIT-licensed GitHub daily "
+                f"trending snapshot ({GITHUB_YOUTUBE_URL}); that snapshot is trending-only, "
+                "not a query index, so yt-dlp is needed for arbitrary search"
+            )
+        )
     lines += [
         "",
         "Every row below carries the URL it came from. Rows without a source are excluded.",

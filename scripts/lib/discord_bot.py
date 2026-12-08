@@ -14,7 +14,9 @@ Setup
 2. Invite it with the `bot` scope and the **View Channels**, **Send Messages**, **Send
    Messages in Threads**, **Read Message History**, **Create Public Threads** and **Manage
    Channels** permissions. `Send Messages` alone does not allow posting inside a thread, and
-   Manage Channels is needed only for `setup`, which creates the category and channels.
+   Manage Channels is needed only for `setup`, which creates the category and channels. For
+   prefix commands such as `!progress`, enable **Message Content** under Developer Portal ->
+   Bot -> Privileged Gateway Intents; direct mentions and replies work without it.
 3. Put the bot token in `.env` as `DISCORD_BOT_TOKEN` and the server id as
    `DISCORD_GUILD_ID` (right-click the server -> Copy Server ID, with Developer Mode on).
 4. `python3 scripts/discord.py setup` writes `state/discord/channels.json`.
@@ -33,6 +35,7 @@ import os
 import re
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import uuid
 from dataclasses import dataclass
@@ -263,6 +266,39 @@ class Discord:
         if self.dry_run:
             return []
         return data if isinstance(data, list) else []
+
+    def me(self) -> dict[str, Any]:
+        """The bot's own user record, used to recognise mentions and ignore its own posts."""
+        if self.dry_run:
+            return {"id": "dry-bot", "username": "Lead"}
+        data = self.request("GET", "/users/@me")
+        return data if isinstance(data, dict) else {}
+
+    def messages(
+        self, channel_id: str, *, after: str | None = None, limit: int = 50
+    ) -> list[dict[str, Any]]:
+        """Read recent messages for the lightweight REST listener.
+
+        Discord returns newest-first without ``after`` and oldest-first with it. The caller
+        sorts by snowflake id anyway, so a polling loop can advance without a gateway.
+        """
+        query: dict[str, str] = {"limit": str(max(1, min(100, int(limit))))}
+        if after:
+            query["after"] = str(after)
+        if self.dry_run:
+            self.planned.append(
+                {"method": "GET", "path": f"/channels/{channel_id}/messages?{urllib.parse.urlencode(query)}", "payload": None}
+            )
+            return []
+        data = self.request(
+            "GET", f"/channels/{channel_id}/messages?{urllib.parse.urlencode(query)}"
+        )
+        return data if isinstance(data, list) else []
+
+    def send_text(self, channel_id: str, text: str) -> dict[str, Any]:
+        """Send long Markdown in Discord-sized chunks to an explicit channel or thread."""
+        ids = [self.send(channel_id, part).get("id") for part in chunk(text)]
+        return {"channel_id": channel_id, "message_ids": ids}
 
     # -------------------------------------------------------------------- setup
     def setup(self) -> dict[str, Any]:

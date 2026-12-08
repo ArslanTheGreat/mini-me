@@ -167,20 +167,19 @@ def collect(
         evidence.skipped.append("Roblox search: no query configured")
 
     if feature.youtube:
-        if not youtube_key:
-            evidence.skipped.append("YouTube: YOUTUBE_API_KEY is not set")
-        else:
-            videos: list[research.Video] = []
-            for query in feature.youtube:
-                try:
-                    videos.extend(
-                        research.youtube_videos(
-                            client, query, key=youtube_key, limit=limit, now=now
-                        )
+        videos: list[research.Video] = []
+        for query in feature.youtube:
+            try:
+                videos.extend(
+                    research.youtube_videos(
+                        client, query, key=youtube_key, limit=limit, now=now
                     )
-                except research.ResearchError as exc:
-                    evidence.failed.append(f"YouTube `{query}`: {exc}")
-            evidence.videos = _dedupe(videos, key=lambda video: video.url)[:limit]
+                )
+            except research.Skipped as exc:
+                evidence.skipped.append(f"YouTube `{query}`: {exc.reason}")
+            except research.ResearchError as exc:
+                evidence.failed.append(f"YouTube `{query}`: {exc}")
+        evidence.videos = _dedupe(videos, key=lambda video: video.url)[:limit]
     else:
         evidence.skipped.append("YouTube: no query configured")
 
