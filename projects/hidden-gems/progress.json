@@ -114,11 +114,11 @@
     },
     {
       "title": "Skyreach",
-      "detail": "Three floating grass islands at Y 78-86, a sky dock, two bridges and a paired lift above the frontier."
+      "detail": "Three floating grass islands at Y 79-87, a sky dock, two tested bridges, a paired lift and a high-island pad; the Sky Manta cruises at Y 89.5."
     }
   ],
   "checks": [
-    "17/17 Luau specs passed, including Wildlife, Vehicles, WildsLayout, Sfx, SoundAssets, Cards, Tools and Deepworks.",
+    "18/18 Luau specs passed, including SkyLayout, Wildlife, Vehicles, WildsLayout, Sfx, SoundAssets, Cards, Tools and Deepworks.",
     "Strict Luau analysis passed for src/shared and tests.",
     "Rojo built the place and Selene reported 0 parse errors and 0 errors across src.",
     "467 Python tests passed across the whole pipeline suite.",
@@ -130,6 +130,6 @@
     "No v54 live publish or Open Cloud inspection was performed. The last recorded place version is 62, from v52.",
     "Two-player network ownership, mobile touch layout and long-session vehicle cleanup were not exercised here."
   ],
-  "source_hash": "f8a67b7a8ad34df72ffbaa0d85ca4c7cc0d63f1e59277d7a03ec7c98ad2ec16f",
-  "content_hash": "ca89a06905601f6762a946cb805c5901b5fe1bf066bf961aa7704c6793ce4400"
+  "source_hash": "6255974df32af6d30bf763d1a7d48818d0291b70f91fd4a55d00c4a3a08cd5e4",
+  "content_hash": "24b346fc316965b0c2c00133d2af40915018146255bea05c8684bf208ba2b1f2"
 }

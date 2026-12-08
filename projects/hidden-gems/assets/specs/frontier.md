@@ -28,8 +28,8 @@ A full 360° around the frontier hub must show four distinct silhouettes:
 | --- | --- | --- | --- |
 | Ground panels | 960 × 720 | Y 0.05 top | West 740 × 720, east 50 × 720, north 170 × 540, south 170 × 40 |
 | Glasswater basin | 166 × 136 | Y −24 floor; water to Y 0.15 | four walls, reef floor, dock, sub pad |
-| Sky dock | 58 × 58 | Y 80 top | stone underside, two bridges, sky machine pad |
-| Sky islands | 44 × 34, 48 × 38, 36 × 30 | Y 78/82/86 | grass tops, rock undersides, young pines |
+| Sky dock | 58 × 58 | Y 81 top | stone underside, two bridges, sky machine pad |
+| Sky islands | 44 × 34, 48 × 38, 36 × 30 | tops Y 79.2/83.2/87.2 | grass tops, rock undersides, young pines |
 | Trail network | 51 rectangles | Y 0.32 | main 11 × 28-stud frontier segments plus land branches |
 
 Seven-point numeric contract:
@@ -39,11 +39,14 @@ Seven-point numeric contract:
 2. The basin opening is **170 × 140 studs** with a **166 × 24.15 × 136** Terrain water
    volume (surface Y 0.15) and a **Y −24** reef floor.
 3. **Nine biomes** and **fourteen surface veins** exist: six original, four land,
-   two reef at Y −20 and two sky at Y 80–84, on the island grass.
+   two reef at Y −20 and two sky at Y 79.2–83.2, on the island grass.
 4. **Five vehicles** cover land, hover, sub and air; unlock levels are **1, 4, 7, 5, 6**;
-   the sub holds **Y −14**, the sky ferry **Y 82**, and each has a server-pinned chassis.
+   the sub holds **Y −14**, the sky ferry **Y 89.5** (above the 87.2-stud high island),
+   and each has a server-pinned chassis.
 5. **Six species / nineteen creatures** orbit deterministic centres; no creature has
-   collision, reward or mining authority.
+   collision, reward or mining authority. The high island is air-only and reached by the
+   Sky Manta, which also has a high-island return pad; the other two islands have tested
+   bridges from the dock.
 6. **Twenty-one audio cues**, all `rbxasset://sounds/…`; five engine loops, four creature
    cues, six biome beds, one lift one-shot and the existing mining/UI set.
 7. The route validator rejects disconnected trails and mesa overlaps; the headless

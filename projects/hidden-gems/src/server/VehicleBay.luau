@@ -52,6 +52,9 @@ local OUTPOSTS = {
 	-- chassis would spawn inside the ramp; x 284 gives it open water and a flush boarding edge.
 	{ name = "Glasswater Deeps", at = Vector3.new(284, 0.55, 604), vehicles = { "sub" } },
 	{ name = "Skyreach Dock", at = Vector3.new(0, 80.5, 620), vehicles = { "sky" } },
+	-- A second sky pad on the high island gives a player who flew up there a way back
+	-- without relying on a jump from the island to a parked manta.
+	{ name = "Skyreach High", at = Vector3.new(-45, 87.2, 690), vehicles = { "sky" } },
 }
 local VehicleBay = {}
 
@@ -389,13 +392,13 @@ local function driveUpdate()
 				entry.lastOccupied = now
 				if driver then
 					local throttle, steer = Vehicles.drive_command(entry.seat.ThrottleFloat, entry.seat.SteerFloat)
-				local forward = entry.chassis.CFrame.LookVector
-				local speed = if throttle >= 0 then throttle * entry.spec.maxSpeed else throttle * entry.spec.reverseSpeed
-				local target = Vector3.new(forward.X, 0, forward.Z) * speed
-									local current = entry.chassis.AssemblyLinearVelocity
+					local forward = entry.chassis.CFrame.LookVector
+					local speed = if throttle >= 0 then throttle * entry.spec.maxSpeed else throttle * entry.spec.reverseSpeed
+					local target = Vector3.new(forward.X, 0, forward.Z) * speed
+					local current = entry.chassis.AssemblyLinearVelocity
 					local vertical = current.Y
 					if entry.spec.mode == "air" then
-						local cruise = entry.spec.cruiseY or 82
+						local cruise = entry.spec.cruiseY or 89.5
 						vertical = math.clamp((cruise - entry.chassis.Position.Y) * 2, -12, 12)
 					elseif entry.spec.mode == "sub" then
 						local depth = entry.spec.depth or -14
@@ -425,7 +428,7 @@ local function driveUpdate()
 				-- A parked air/sub machine still holds its lane instead of dropping onto the
 				-- player who just stepped out.
 				if entry.spec.mode == "air" then
-					entry.chassis.AssemblyLinearVelocity = Vector3.new(0, math.clamp(((entry.spec.cruiseY or 82) - entry.chassis.Position.Y) * 2, -8, 8), 0)
+					entry.chassis.AssemblyLinearVelocity = Vector3.new(0, math.clamp(((entry.spec.cruiseY or 89.5) - entry.chassis.Position.Y) * 2, -8, 8), 0)
 				elseif entry.spec.mode == "sub" then
 					entry.chassis.AssemblyLinearVelocity = Vector3.new(0, math.clamp(((entry.spec.depth or -14) - entry.chassis.Position.Y) * 2, -6, 6), 0)
 				else

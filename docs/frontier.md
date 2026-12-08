@@ -27,8 +27,10 @@ Nine named biomes:
 
 The main trail runs from the quarry's south arch to Z 620 without a teleport. A west
 branch loops through Mossback, and an east spur reaches the Glasswater boardwalk. The
-sky layer is at Y 80: three floating islands, a sky dock, two bridges and a paired
-**Sky Lift** that moves the player between the ground pad at Z 580 and the dock.
+sky layer is at Y 80: three floating islands, a sky dock, two tested bridges and a paired
+**Sky Lift** that moves the player between the ground pad at Z 580 and the dock. The high
+island is air-only and reached by the Sky Manta; the west and east islands have walkable
+bridges from the dock.
 
 ## Hero view
 
@@ -56,7 +58,7 @@ footprints are pinned in [`assets/specs/frontier.md`](../projects/hidden-gems/as
 | Cave/hover | Glass Skiff | Lv 4 | Thruster hover, 44 studs/s |
 | Heavy land | Core Rig | Lv 7 | Six wheels, 20 studs/s |
 | Water | Glasswing Sub | Lv 5 | Holds Y −14 in the reef basin |
-| Sky | Sky Manta | Lv 6 | Holds Y 82 above Skyreach |
+| Sky | Sky Manta | Lv 6 | Holds Y 89.5 above Skyreach |
 
 Vehicle assemblies are anchored to server network ownership, use `NoCollisionConstraint`
 between chassis and wheels, and have a one-live-vehicle plus 3-second spawn gate. Engine
@@ -79,8 +81,8 @@ explicitly clear a reused cue's loop flag; engines and beds keep it.
 
 ## Verification and limits
 
-- 17/17 headless Luau specs pass, including the new `Wildlife`, `Vehicles`, `WildsLayout`,
-  `Sfx` and `SoundAssets` checks.
+- 18/18 headless Luau specs pass, including the new `SkyLayout`, `Wildlife`, `Vehicles`,
+  `WildsLayout`, `Sfx` and `SoundAssets` checks.
 - Strict Luau analysis, Rojo build and Selene (0 errors, 0 parse errors, 15 warnings).
 - The full Python suite covers the v54 contract, including 14 surface veins, 5 vehicles,
   nine biomes, wildlife wiring and audio cue names.

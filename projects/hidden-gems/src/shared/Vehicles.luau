@@ -103,7 +103,8 @@ local VEHICLES: { VehicleSpec } = {
 		height = 3.2,
 		hover = true,
 		mode = "air",
-		cruiseY = 82,
+		-- Clears the 87.2-stud high island by 1.3 studs at the chassis underside.
+		cruiseY = 89.5,
 		accent = { 255, 214, 120 },
 		description = "A wide golden wing that crosses the floating islands above the frontier.",
 	},

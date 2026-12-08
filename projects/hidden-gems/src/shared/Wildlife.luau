@@ -33,6 +33,7 @@ local CUES: { [string]: boolean } = {
 	CreatureLow = true,
 	Wingbeat = true,
 	WaterLap = true,
+	ReefPulse = true,
 }
 
 local SPECIES: { Species } = {
@@ -94,7 +95,7 @@ local SPECIES: { Species } = {
 		count = 3,
 		speed = 5.5,
 		phase = 2.1,
-		cue = "WaterLap",
+		cue = "ReefPulse",
 		cueInterval = 9.0,
 		color = { 164, 126, 244 },
 		accent = { 244, 214, 255 },

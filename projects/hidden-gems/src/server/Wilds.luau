@@ -12,6 +12,7 @@ local MapKit = require(script.Parent:WaitForChild("MapKit"))
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local Sfx = require(Shared:WaitForChild("Sfx"))
 local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
+local SkyLayout = require(Shared:WaitForChild("SkyLayout"))
 local WildsLayout = require(Shared:WaitForChild("WildsLayout"))
 
 export type Build = {
@@ -497,10 +498,13 @@ local function build_reef(wilds: Instance)
 	}) do
 		MapKit.crystal(reef, string.format("ReefCoral_%02d", index), Vector3.new(spec[1], spec[2], spec[3]), REEF, spec[4] / 10, true, 5)
 	end
+	-- The Glasswing's chassis/cage reaches roughly Y -12.7. The old lintel bottom at
+	-- Y -13 left a 0.3-stud collision; this opening starts at Y -11.5 and the posts
+	-- reach up to Y -9, so the sub can actually pass under every arch.
 	for index, z in ipairs({ 570, 590, 630, 650 }) do
-		part("ReefArchPostA_" .. index, Vector3.new(3, 12, 3), Vector3.new(320, -18, z), REEF, Enum.Material.Rock, reef, true)
-		part("ReefArchPostB_" .. index, Vector3.new(3, 12, 3), Vector3.new(370, -18, z), REEF, Enum.Material.Rock, reef, true)
-		part("ReefArchLintel_" .. index, Vector3.new(53, 2, 3), Vector3.new(345, -12, z), REEF_LIGHT, Enum.Material.Rock, reef, true)
+		part("ReefArchPostA_" .. index, Vector3.new(3, 15, 3), Vector3.new(320, -16.5, z), REEF, Enum.Material.Rock, reef, true)
+		part("ReefArchPostB_" .. index, Vector3.new(3, 15, 3), Vector3.new(370, -16.5, z), REEF, Enum.Material.Rock, reef, true)
+		part("ReefArchLintel_" .. index, Vector3.new(53, 2, 3), Vector3.new(345, -10.5, z), REEF_LIGHT, Enum.Material.Rock, reef, true)
 	end
 	local bubbles = part("ReefBubbles", Vector3.new(2, 2, 2), Vector3.new(345, -20, 610), Color3.new(1, 1, 1), Enum.Material.SmoothPlastic, reef, false)
 	bubbles.Transparency = 1
@@ -518,27 +522,67 @@ end
 
 local function build_sky(wilds: Instance, templates: MapKit.TemplateMap)
 	local sky = folder(wilds, "Skyreach")
-	sign(sky, "SkySign", Vector3.new(0, 80, 590), "SKYREACH", GOLD)
-	part("SkyDock", Vector3.new(58, 2, 58), Vector3.new(0, 80, 620), SKY_GRASS, Enum.Material.Grass, sky, true)
-	part("SkyDockStone", Vector3.new(58, 4, 58), Vector3.new(0, 77, 620), ROCK_DARK, Enum.Material.Rock, sky, true)
-	for index, spec in ipairs({
-		{ -105, 78, 600, 44, 34 },
-		{ 110, 82, 660, 48, 38 },
-		{ -45, 86, 690, 36, 30 },
-	}) do
-		part("SkyIsland_" .. index, Vector3.new(spec[4], 2.4, spec[5]), Vector3.new(spec[1], spec[2], spec[3]), SKY_GRASS, Enum.Material.Grass, sky, true)
-		part("SkyIslandRock_" .. index, Vector3.new(spec[4] * 0.8, 8, spec[5] * 0.8), Vector3.new(spec[1], spec[2] - 5, spec[3]), ROCK_DARK, Enum.Material.Rock, sky, true)
+	local problems = SkyLayout.validate()
+	if #problems > 0 then
+		warn("[wilds] sky plan failed: " .. table.concat(problems, "; "))
 	end
-	for _, spec in ipairs({
-		{ -76, 80, 604, 18 }, { 78, 84, 648, 18 }, { -30, 88, 666, 14 },
-	}) do
-		tree(sky, templates, "ForestTreeYoung", Vector3.new(spec[1], spec[2], spec[3]), spec[4], true)
+	local dock = SkyLayout.dock()
+	sign(sky, "SkySign", Vector3.new(dock.x, dock.top, dock.z - 20), "SKYREACH", GOLD)
+	part(
+		"SkyDock",
+		Vector3.new(dock.w, 2, dock.d),
+		Vector3.new(dock.x, dock.top - 1, dock.z),
+		SKY_GRASS,
+		Enum.Material.Grass,
+		sky,
+		true
+	)
+	part(
+		"SkyDockStone",
+		Vector3.new(dock.w, 4, dock.d),
+		Vector3.new(dock.x, dock.top - 4, dock.z),
+		ROCK_DARK,
+		Enum.Material.Rock,
+		sky,
+		true
+	)
+	for _, island in SkyLayout.islands() do
+		part(
+			island.id,
+			Vector3.new(island.w, 2.4, island.d),
+			Vector3.new(island.x, island.top - 1.2, island.z),
+			SKY_GRASS,
+			Enum.Material.Grass,
+			sky,
+			true
+		)
+		part(
+			island.id .. "Rock",
+			Vector3.new(island.w * 0.8, 8, island.d * 0.8),
+			Vector3.new(island.x, island.top - 6.2, island.z),
+			ROCK_DARK,
+			Enum.Material.Rock,
+			sky,
+			true
+		)
 	end
-	part("SkyBridgeA", Vector3.new(76, 1, 8), Vector3.new(-55, 81, 620), SKY_GRASS, Enum.Material.Grass, sky, true)
-	part("SkyBridgeB", Vector3.new(8, 1, 58), Vector3.new(58, 83, 638), SKY_GRASS, Enum.Material.Grass, sky, true)
-	sky_lift(sky, Vector3.new(0, 0.6, 580), Vector3.new(0, 80, 620), "SkyLiftUp", "Ascend")
-	sky_lift(sky, Vector3.new(0, 80.6, 650), Vector3.new(0, 0, 580), "SkyLiftDown", "Return")
-	play_ambient(sky, "SkyWind", Vector3.new(0, 84, 620), "SkyWind")
+	for _, pine in SkyLayout.trees() do
+		tree(sky, templates, "ForestTreeYoung", Vector3.new(pine.x, pine.top, pine.z), pine.size, true)
+	end
+	for _, bridge in SkyLayout.bridges() do
+		part(
+			bridge.id,
+			Vector3.new(bridge.w, 1, bridge.d),
+			Vector3.new(bridge.x, bridge.top - 0.5, bridge.z),
+			SKY_GRASS,
+			Enum.Material.Grass,
+			sky,
+			true
+		)
+	end
+	sky_lift(sky, Vector3.new(0, 0.6, 580), Vector3.new(0, dock.top - 1, dock.z), "SkyLiftUp", "Ascend")
+	sky_lift(sky, Vector3.new(0, dock.top - 0.4, 650), Vector3.new(0, 0, 580), "SkyLiftDown", "Return")
+	play_ambient(sky, "SkyWind", Vector3.new(0, dock.top + 3, dock.z), "SkyWind")
 end
 
 local function build_cairn(wilds: Instance)
@@ -724,9 +768,10 @@ function build(parent: Instance, templates: MapKit.TemplateMap): Build
 			Vector3.new(-360, 0, 540),
 			Vector3.new(300, -20, 570),
 			Vector3.new(390, -20, 640),
-			-- Island tops are Y 83.2 and 79.2; start the shards on the grass, not inside it.
-			Vector3.new(105, 84, 660),
-			Vector3.new(-90, 80, 604),
+			-- Island tops are Y 83.2 and 79.2; the deposit builder lifts its rock base
+			-- 0.4 studs above this point, so exact surface values keep the seam grounded.
+			Vector3.new(105, 83.2, 660),
+			Vector3.new(-90, 79.2, 604),
 		},
 	}
 end

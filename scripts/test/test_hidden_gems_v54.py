@@ -19,6 +19,7 @@ class V54FrontierTests(unittest.TestCase):
     def test_frontier_is_a_connected_land_water_sky_world(self) -> None:
         wilds = (SERVER / "Wilds.luau").read_text(encoding="utf-8")
         layout = (SHARED / "WildsLayout.luau").read_text(encoding="utf-8")
+        sky = (SHARED / "SkyLayout.luau").read_text(encoding="utf-8")
         boot = (SERVER / "Boot.luau").read_text(encoding="utf-8")
         for needle in (
             "WildsGroundWest",
@@ -37,10 +38,15 @@ class V54FrontierTests(unittest.TestCase):
             "SKYREACH",
             "MOSSBACK HIGHLANDS",
             "ASHEN REACH",
+            "SkyLayout.validate",
+            "Vector3.new(3, 15, 3)",
+            "Vector3.new(345, -10.5, z)",
         ):
             self.assertIn(needle, wilds)
         for needle in ("FrontierTrail_%02d", "for index = 1, 11 do", "MossbackBranch_02", "GlasswaterBranch_01", "GlasswaterDock"):
             self.assertIn(needle, layout)
+        for needle in ("SkyBridgeEast", "SkyIslandHigh", "SkyPineWest", "airOnly = true"):
+            self.assertIn(needle, sky)
         self.assertIn('world:SetAttribute("WildsBiomes"', boot)
 
     def test_five_vehicles_cover_land_water_and_air(self) -> None:
@@ -54,7 +60,7 @@ class V54FrontierTests(unittest.TestCase):
             'mode = "sub"',
             'mode = "air"',
             "depth = -14",
-            "cruiseY = 82",
+            "cruiseY = 89.5",
         ):
             self.assertIn(needle, vehicles)
         for needle in (
@@ -65,6 +71,7 @@ class V54FrontierTests(unittest.TestCase):
             "OUTPOSTS",
             "Glasswater Deeps",
             "Skyreach Dock",
+            "Skyreach High",
             "Vector3.new(284, 0.55, 604)",
             "spec.mode == \"sub\"",
             "spec.mode == \"air\"",

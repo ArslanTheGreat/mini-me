@@ -249,6 +249,7 @@ and its fake-store integration spec pin that behavior end to end.
 | `src/shared/Mining.luau` | Pure rarity table, three territory rosters, pickaxe ladder, power and reward math. |
 | `src/shared/DayCycle.luau` | Pure seven-minute day/night curve: clock, brightness, ambient, fog and atmosphere keyframes. |
 | `src/shared/WildsLayout.luau` | Pure Verdant Wilds trail/mesa plan; validates every branch joins the network and no rock cuts a path. |
+| `src/shared/SkyLayout.luau` | Pure Skyreach dock/island/bridge/pine plan; validates bridge endpoints, island links and tree roots. |
 | `src/shared/SaveRules.luau` | Pure save policy: never overwrite an unreadable save. |
 | `src/shared/Persistence.luau` | Load/save with an injected store; retries, sanitizes and refuses unsafe writes. |
 | `src/shared/PropAssets.luau` | The five uploaded v38 KayKit prop IDs and their target sizes. |

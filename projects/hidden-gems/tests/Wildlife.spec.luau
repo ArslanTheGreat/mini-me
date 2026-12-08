@@ -22,7 +22,7 @@ check("two swimmers", Wildlife.require("lake_glimmer").kind == "swimmer" and Wil
 check("one flyer", Wildlife.require("sky_ray").kind == "flyer")
 check("meadow has four hoppers", Wildlife.require("meadow_hopper").count == 4)
 check("reef has three rays", Wildlife.require("reef_ray").count == 3)
-check("all cue names are in the audio set", #Wildlife.cues() == 4, tostring(#Wildlife.cues()))
+check("all cue names are in the audio set", #Wildlife.cues() == 5, tostring(#Wildlife.cues()))
 for _, item in species do
 	check("unique id " .. item.id, Wildlife.by_id(item.id) == item)
 	check("positive count " .. item.id, item.count > 0 and item.count == math.floor(item.count))
