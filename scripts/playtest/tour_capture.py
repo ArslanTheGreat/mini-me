@@ -267,12 +267,20 @@ def button_rect(
     return None
 
 
-def gallery_visible(client: base.StdioMCPClient, studio_id: str) -> bool:
-    try:
-        result = base.client_luau(GALLERY_STATE, studio_id, client)
-    except base.MCPError:
-        return False
-    return "visible=true" in result
+def gallery_visible(client: base.StdioMCPClient, studio_id: str) -> bool | None:
+    """Return the modal state, or None when the query itself failed."""
+    for _ in range(3):
+        try:
+            result = base.client_luau(GALLERY_STATE, studio_id, client)
+        except base.MCPError:
+            time.sleep(0.3)
+            continue
+        if "visible=true" in result:
+            return True
+        if "visible=false" in result:
+            return False
+        time.sleep(0.3)
+    return None
 
 
 def wait_for_gallery(
@@ -392,14 +400,23 @@ def run_tour(args: argparse.Namespace) -> int:
             resolved: tuple[float, float, float] | None = None
             navigation_ok = True
             try:
-                if shot.get("id") != "04-gallery" and gallery_visible(client, studio_id):
-                    close_rect = button_rect("close", client, studio_id)
-                    if close_rect is not None:
-                        click_rect(close_rect, client, studio_id)
-                    if not wait_for_gallery(client, studio_id, False):
+                is_gallery_shot = (
+                    shot.get("click") == "MuseGalleryButton" or bool(shot.get("close"))
+                )
+                if not is_gallery_shot:
+                    gallery_state = gallery_visible(client, studio_id)
+                    if gallery_state is None:
                         raise base.MCPError(
-                            "the Muse gallery is still open; later shots would be blocked"
+                            "could not read the Muse gallery state; refusing to guess whether later shots are blocked"
                         )
+                    if gallery_state:
+                        close_rect = button_rect("close", client, studio_id)
+                        if close_rect is not None:
+                            click_rect(close_rect, client, studio_id)
+                        if not wait_for_gallery(client, studio_id, False):
+                            raise base.MCPError(
+                                "the Muse gallery is still open; later shots would be blocked"
+                            )
 
                 navigation = shot.get("navigate")
                 if navigation:
@@ -519,6 +536,16 @@ def run_tour(args: argparse.Namespace) -> int:
             failed = [shot["id"] for shot in report["shots"] if not shot.get("ok")]
             if failed:
                 report["error"] = "shots failed or were incomplete: " + ", ".join(failed)
+                first_error = next(
+                    (
+                        str(shot.get("error"))
+                        for shot in report["shots"]
+                        if shot.get("error")
+                    ),
+                    "",
+                )
+                if first_error:
+                    report["error"] += f" ({first_error})"
             elif report["console_errors"]:
                 report["error"] = f"{len(report['console_errors'])} console error line(s)"
         return finish(EXIT_PASS if report["ok"] else EXIT_NEEDS_REVIEW)

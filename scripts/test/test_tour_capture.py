@@ -83,6 +83,8 @@ FAKE_SERVER = textwrap.dedent(
             if "WildsGate" in code:
                 return {"jsonrpc": "2.0", "id": rid, "result": text("target=0.00,0.00,35.00")}
             if "modal.Visible" in code:
+                if __GALLERY_STATE_ERROR__:
+                    return {"jsonrpc": "2.0", "id": rid, "error": {"code": -32000, "message": "gallery state unavailable"}}
                 return {"jsonrpc": "2.0", "id": rid, "result": text("visible=" + ("true" if state["gallery"] else "false"))}
             if "MuseGalleryButton" in code:
                 return {"jsonrpc": "2.0", "id": rid, "result": text("__GALLERY_BUTTON__")}
@@ -126,11 +128,12 @@ class TourCaptureTests(unittest.TestCase):
         self,
         gallery_button: str = "button=24,304,300,44",
         gallery_toggle: str = "not state[\"gallery\"]",
+        gallery_state_error: bool = False,
     ) -> None:
         self.fake.write_text(
-            FAKE_SERVER.replace("__GALLERY_BUTTON__", gallery_button).replace(
-                "__GALLERY_TOGGLE__", gallery_toggle
-            ),
+            FAKE_SERVER.replace("__GALLERY_BUTTON__", gallery_button)
+            .replace("__GALLERY_TOGGLE__", gallery_toggle)
+            .replace("__GALLERY_STATE_ERROR__", "True" if gallery_state_error else "False"),
             encoding="utf-8",
         )
 
@@ -202,6 +205,15 @@ class TourCaptureTests(unittest.TestCase):
         self.assertFalse(gallery["ok"])
         self.assertIn("did not become visible", gallery["error"])
         self.assertEqual(len(report["captures"]), 5)
+
+    def test_an_unreadable_gallery_state_is_not_treated_as_closed(self) -> None:
+        self.write_fake(gallery_state_error=True)
+        code = self.run_tour()
+        self.assertEqual(code, tour.EXIT_NEEDS_REVIEW)
+        report = json.loads((self.out / "tour-report.json").read_text(encoding="utf-8"))
+        self.assertFalse(report["ok"])
+        self.assertEqual(len(report["captures"]), 0)
+        self.assertIn("gallery state", report["error"])
 
     def test_runner_bootstrap_configures_the_studio_label(self) -> None:
         script = (ROOT / "scripts/playtest/setup_windows_runner.ps1").read_text(
