@@ -1,0 +1,48 @@
+{
+  "name": "Hidden Gems look tour",
+  "description": "Six frames for judging the spawn, quarry scale, vein readability, Muse gallery, travel gate and Wilds approach. The runner records the desktop alongside these stills.",
+  "shots": [
+    {
+      "id": "01-spawn",
+      "label": "Spawn eye-level",
+      "camera": { "kind": "orbit", "offset": [0, 7, 20], "look": [0, 2, -6] },
+      "wait": 0.8
+    },
+    {
+      "id": "02-quarry",
+      "label": "Quarry wide",
+      "camera": { "kind": "orbit", "offset": [0, 55, 85], "look": [0, 0, 0] },
+      "wait": 0.6
+    },
+    {
+      "id": "03-vein",
+      "label": "Nearest active vein",
+      "navigate": "nearest_vein",
+      "stand_offset": [0, 0, 6],
+      "camera": { "kind": "target", "offset": [0, 5, 11], "target_offset": [0, 2, 0] },
+      "wait": 0.8
+    },
+    {
+      "id": "04-gallery",
+      "label": "Muse gallery open",
+      "click": "MuseGalleryButton",
+      "wait": 1.2,
+      "close": "MuseGalleryClose"
+    },
+    {
+      "id": "05-gate",
+      "label": "Nearest expedition gate",
+      "navigate": "nearest_gate",
+      "stand_offset": [0, 0, 0],
+      "wait": 1.2
+    },
+    {
+      "id": "06-wilds",
+      "label": "Wilds approach",
+      "navigate": "wilds_gate",
+      "stand_offset": [0, 0, -8],
+      "camera": { "kind": "orbit", "offset": [0, 10, -18], "look": [0, 2, 14] },
+      "wait": 0.8
+    }
+  ]
+}

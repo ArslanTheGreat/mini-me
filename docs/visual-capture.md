@@ -32,8 +32,9 @@ Run these steps on the same signed-in desktop session that will run Studio.
 2. Open the built place in Studio.
 3. In Studio open **Assistant → MCP Servers** and turn on **Enable Studio as MCP server**.
    Leave Studio open and the desktop unlocked.
-4. Install Python 3.10+ (the `py -3` launcher is enough). No ffmpeg, Node package, open port
-   or tunnel is needed.
+4. Install Python 3.10+ (the `py -3` launcher is enough). No Node package, open port or
+   tunnel is needed. The mining capture needs no ffmpeg; the look tour uses ffmpeg to record
+   the desktop (`winget install Gyan.FFmpeg`), but still captures stills without it.
 5. Install Rojo once if it is not on `PATH` (the built `.rbxlx` is gitignored, so a clean
    clone has no place file): download `rojo.exe` from
    <https://github.com/rojo-rbx/rojo/releases> and put it on `PATH`, or use
@@ -97,6 +98,36 @@ same MCP client instead of the old edit-only screen recorder.
 
 The runner needs only outbound GitHub/HTTPS. There is no inbound endpoint to configure.
 
+### The look tour and desktop video
+
+The [roblox-tour workflow](../.github/workflows/roblox-tour.yml) adds a visual pass on the same
+runner. It starts Play, then captures six named frames: spawn eye-level, a quarry wide, the
+nearest active `CrystalVein`, the open Muse gallery, the nearest expedition gate and the Wilds
+arch. The shot list and camera offsets live in
+[`scripts/playtest/tours/hidden-gems.json`](../scripts/playtest/tours/hidden-gems.json), so
+framing can be tuned without editing Python.
+
+At the same time, ffmpeg's `gdigrab` records the desktop for up to seven minutes. The artifact
+`roblox-tour-<run-id>` therefore contains `tour.mp4`, the six PNGs, `tour-report.json` and the
+ffmpeg log. Keep Studio maximized on the primary monitor and the desktop unlocked: a locked or
+disconnected session records black.
+
+Run it from **Actions → roblox-tour → Run workflow**, or let the agent dispatch it once the
+runner is online. The manual command is:
+
+```powershell
+py -3 scripts\playtest\tour_capture.py `
+  --place "projects\hidden-gems\build\Hidden Gems.rbxlx" `
+  --out "state\playtests\tour"
+```
+
+The tour exits **0** only when all six frames were saved and no console error line appeared;
+**3** means at least one shot failed and `tour-report.json` names it; **2** means the MCP
+backend or Studio connection failed. A missing gallery button or a timed-out walk is reported
+as a failed shot, never rounded up to a pass. Like the mining client, the tour's JSON-RPC
+sequence is unit-tested against a fake stdio server; the first real Windows run may need one
+camera offset or stand-point adjustment.
+
 ## What is proven, and what still needs your PC
 
 The v46 headless inspector proves the **server** side: the Quarry's **201 textured, anchored
@@ -119,7 +150,7 @@ captures.
 
 The portrait cards and first-discovery reveal are built from original Roblox UI primitives; the
 new cave props use uploaded CC0 models. All of them need a Play-mode client run to be seen. The
-MCP client above is
+MCP client above, and the six-shot look tour, are
 that run. It has only been unit-tested against a fake stdio MCP server on Linux, because this
 host has no Studio. The first real Windows run may need one timing adjustment
 (`--startup-wait` or the vein waypoint) before the gem count changes.

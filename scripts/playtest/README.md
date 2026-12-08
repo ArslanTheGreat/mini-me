@@ -25,6 +25,27 @@ See [`docs/visual-capture.md`](../../docs/visual-capture.md) for the exact PC se
 self-hosted runner workflow. The older ffmpeg/Claude harness below is retained for manual
 recordings but is no longer the capture path the `roblox-capture` workflow uses.
 
+## Look tour (the visual pass)
+
+The mining capture proves the loop; the look tour is for judging the place. It frames the
+spawn, quarry, nearest vein, Muse gallery, nearest gate and Wilds arch, and saves one PNG per
+shot:
+
+```powershell
+cd C:\path\to\mini-me
+py -3 scripts\playtest\tour_capture.py `
+  --place "projects\hidden-gems\build\Hidden Gems.rbxlx" `
+  --out "state\playtests\tour"
+```
+
+The six shots and their camera offsets are in
+[`tours/hidden-gems.json`](tours/hidden-gems.json). The `roblox-tour` workflow runs the same
+tour on the self-hosted `roblox-studio` runner and records the desktop with ffmpeg's `gdigrab`,
+so its artifact contains both the stills and `tour.mp4`. The desktop must stay unlocked and
+Studio maximized; install ffmpeg with `winget install Gyan.FFmpeg`. Exit `0` is a complete
+tour, `3` is a partial tour with the failed shot named in `tour-report.json`, and `2` is a
+backend/Studio connection failure.
+
 This is the "play it, record it, judge if it works, fix it, test again" half of the Roblox
 department. It turns a built `.rbxlx` into a recorded, reviewable playtest:
 
