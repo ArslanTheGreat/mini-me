@@ -11,7 +11,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local Configs = require(Shared:WaitForChild("Configs"))
 local Sfx = require(Shared:WaitForChild("Sfx"))
+local SkyLayout = require(Shared:WaitForChild("SkyLayout"))
 local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
+local WildsLayout = require(Shared:WaitForChild("WildsLayout"))
 local Vehicles = require(Shared:WaitForChild("Vehicles"))
 
 export type Garage = {
@@ -52,6 +54,13 @@ local OUTPOSTS = {
 	{ name = "Glasswater Deeps", at = Vector3.new(284, 0.55, 604), vehicles = { "sub" } },
 	{ name = "Skyreach Dock", at = Vector3.new(0, 80.5, 620), vehicles = { "sky" } },
 }
+for _, outpost in SkyLayout.outposts() do
+	table.insert(OUTPOSTS, {
+		name = "Skyreach High",
+		at = Vector3.new(outpost.x, outpost.top, outpost.z),
+		vehicles = { "sky" },
+	})
+end
 local VehicleBay = {}
 
 local function new_sound(): Sound
@@ -491,10 +500,26 @@ local function driveUpdate()
 					end
 				end
 			else
-				-- A parked air/sub machine still holds its lane instead of dropping onto the
-				-- player who just stepped out.
+				-- A parked air machine settles onto the surface below so its rider can step
+				-- off and reboard from high islands, docks, ground or water. The sub still
+				-- holds its authored depth while empty.
 				if entry.spec.mode == "air" then
-					entry.chassis.AssemblyLinearVelocity = Vector3.new(0, math.clamp(((entry.spec.cruiseY or 103.5) - entry.chassis.Position.Y) * 2, -8, 8), 0)
+					local params = RaycastParams.new()
+					params.FilterType = Enum.RaycastFilterType.Exclude
+					params.FilterDescendantsInstances = { entry.model }
+					local floor = workspace:Raycast(entry.chassis.Position, Vector3.new(0, -260, 0), params)
+					local water = WildsLayout.water()
+					local overWater = entry.chassis.Position.X >= water.minX
+						and entry.chassis.Position.X <= water.maxX
+						and entry.chassis.Position.Z >= water.minZ
+						and entry.chassis.Position.Z <= water.maxZ
+					-- Seven studs leaves the parked chassis above the player's head while
+					-- keeping the seat inside the 24-stud reboard prompt.
+					local wantedY = if overWater
+						then water.surface + 7
+						elseif floor then floor.Position.Y + 7
+						else entry.spec.cruiseY or 103.5
+					entry.chassis.AssemblyLinearVelocity = Vector3.new(0, math.clamp((wantedY - entry.chassis.Position.Y) * 2, -12, 12), 0)
 				elseif entry.spec.mode == "sub" then
 					entry.chassis.AssemblyLinearVelocity = Vector3.new(0, math.clamp(((entry.spec.depth or -14) - entry.chassis.Position.Y) * 2, -6, 6), 0)
 				else
@@ -587,7 +612,9 @@ function VehicleBay.build(parent: Instance): Garage
 		outpostFolder.Name = string.format("VehicleOutpost_%02d", outpostIndex)
 		outpostFolder.Parent = garage
 		part("OutpostApron", Vector3.new(20, 0.7, 22), outpost.at + Vector3.new(0, 0.2, 0), Color3.fromRGB(62, 68, 72), Enum.Material.Concrete, outpostFolder).Anchored = true
-		local beacon = part("OutpostBeacon", Vector3.new(2.4, 8, 2.4), outpost.at + Vector3.new(-8, 4, 0), Color3.fromRGB(255, 214, 120), Enum.Material.Neon, outpostFolder)
+		-- Offset the beacon toward the back corner so a spawned Manta's wings do not
+		-- intersect the post; the apron still labels the pad.
+		local beacon = part("OutpostBeacon", Vector3.new(2.4, 8, 2.4), outpost.at + Vector3.new(-8, 4, -8), Color3.fromRGB(255, 214, 120), Enum.Material.Neon, outpostFolder)
 		beacon.Anchored = true
 		beacon.CanCollide = false
 		label(beacon, string.upper(outpost.name), "TRAVEL OUTPOST", Color3.fromRGB(255, 224, 158))

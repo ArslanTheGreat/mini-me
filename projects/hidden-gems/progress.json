@@ -114,7 +114,7 @@
     },
     {
       "title": "Skyreach",
-      "detail": "Three floating grass islands at Y 79-87, a sky dock, two tested bridges, a paired lift and a high-air route; the Sky Manta cruises at Y 103.5 above the pines and a 24-stud boarding prompt lets the player reboard it from the island below."
+      "detail": "Three floating grass islands at Y 79-87, a sky dock, two tested bridges with at least three studs of overlap, a paired lift and a high-island landing/return pad. The Sky Manta cruises at Y 103.5 above the pines, descends to the surface when empty, and a 24-stud boarding prompt lets the player reboard."
     }
   ],
   "checks": [
@@ -130,6 +130,6 @@
     "No v54 live publish or Open Cloud inspection was performed. The last recorded place version is 62, from v52.",
     "Two-player network ownership, mobile touch layout and long-session vehicle cleanup were not exercised here."
   ],
-  "source_hash": "9a1f76dec7e22063c112e9d4e91c56d414a75972b56c3fcafb198effd2fe0939",
-  "content_hash": "9b42f538ff1ab05190b4cac9a26575587bfafebd9eb43c3a4c2d42ecf9bc78b3"
+  "source_hash": "de5aef5b5ec58ea643697ac9ef9aa29dfb976fe51b1ca69c232708d98201a544",
+  "content_hash": "816d7e3bee132c647c4f74a927add394b24a735c9160a4f39e86f8b1de784671"
 }

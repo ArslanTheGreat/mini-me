@@ -29,7 +29,7 @@ A full 360° around the frontier hub must show four distinct silhouettes:
 | Ground panels | 960 × 720 | Y 0.05 top | West 740 × 720, east 50 × 720, north 170 × 540, south 170 × 40 |
 | Glasswater basin | 170 × 140 | Y −24 floor; water to Y 0.15 | four walls, reef floor, dock, sub pad |
 | Sky dock | 58 × 58 | Y 81 top | stone underside, two bridges, sky machine pad |
-| Sky islands | 44 × 34, 48 × 38, 36 × 30 | tops Y 79.2/83.2/87.2 | grass tops, rock undersides, young pines |
+| Sky islands | 44 × 34, 48 × 38, 36 × 30 | tops Y 79.2/83.2/87.2 | grass tops, rock undersides, pines, high landing pad |
 | Trail network | 51 rectangles | Y 0.32 | main 11 × 28-stud frontier segments plus land branches |
 
 Seven-point numeric contract:
@@ -45,8 +45,9 @@ Seven-point numeric contract:
    and each has a server-pinned chassis.
 5. **Six species / nineteen creatures** orbit deterministic centres; no creature has
    collision, reward or mining authority. The high island is air-only and reached by the
-   Sky Manta; a 24-stud seat prompt lets the player reboard it from the island below. The
-   other two islands have tested bridges from the dock.
+   Sky Manta; an empty Manta settles seven studs over the local surface or water, and a
+   24-stud seat prompt plus the high-island return pad let the player leave and reboard.
+   The other two islands have tested bridges with at least three studs of overlap.
 6. **Twenty-one audio cues**, all `rbxasset://sounds/…`; five engine loops, four creature
    cues, six bed cues with one anchor in each of the nine biomes, one lift one-shot and
    the existing mining/UI set.

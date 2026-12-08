@@ -29,8 +29,8 @@ The main trail runs from the quarry's south arch to Z 620 without a teleport. A 
 branch loops through Mossback, and an east spur reaches the Glasswater boardwalk. The
 sky layer is at Y 80: three floating islands, a sky dock, two tested bridges and a paired
 **Sky Lift** that moves the player between the ground pad at Z 580 and the dock. The high
-island is air-only and reached by the Sky Manta; the west and east islands have walkable
-bridges from the dock.
+island is air-only and reached by the Sky Manta, with a high-island landing/return pad; the
+west and east islands have walkable bridges from the dock.
 
 ## Hero view
 
@@ -63,10 +63,12 @@ footprints are pinned in [`assets/specs/frontier.md`](../projects/hidden-gems/as
 Vehicle assemblies are anchored to server network ownership, use `NoCollisionConstraint`
 between chassis and wheels, and have a one-live-vehicle plus 3-second spawn gate. Engine
 loops are positional cues (`EngineBuggy` … `EngineSky`) and pitch rises with throttle.
-The sub and sky outposts are separate pads at the reef dock and the sky dock so a player
-does not have to carry a flying machine through the quarry. A 24-stud boarding prompt on
+The sub and sky outposts are separate pads at the reef dock, the sky dock and the high
+island so a player does not have to carry a flying machine through the quarry. A 24-stud boarding prompt on
 each drive seat lets a player re-enter an unoccupied machine, including a Manta hovering
-above the dock or a sky island; vehicles are also clamped to the 960 × 720 frontier.
+above the dock or a sky island. An empty Manta raycasts down and settles seven studs above
+the local surface or water, so a deliberate exit is never a 180-second wait; vehicles are
+also clamped to the 960 × 720 frontier.
 
 ## Wildlife and sound
 

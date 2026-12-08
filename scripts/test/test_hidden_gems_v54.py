@@ -49,7 +49,7 @@ class V54FrontierTests(unittest.TestCase):
             self.assertIn(needle, wilds)
         for needle in ("FrontierTrail_%02d", "for index = 1, 11 do", "MossbackBranch_02", "GlasswaterBranch_01", "GlasswaterDock"):
             self.assertIn(needle, layout)
-        for needle in ("SkyBridgeEast", "SkyIslandHigh", "SkyPineWest", "airOnly = true", "SkySeamEast", "mantaCruiseY"):
+        for needle in ("SkyBridgeEast", "SkyIslandHigh", "SkyPineWest", "airOnly = true", "SkySeamEast", "SkyreachHigh", "SkyLayout.outposts", "mantaCruiseY"):
             self.assertIn(needle, sky)
         self.assertIn('world:SetAttribute("WildsBiomes"', boot)
 
@@ -75,9 +75,13 @@ class V54FrontierTests(unittest.TestCase):
             "OUTPOSTS",
             "Glasswater Deeps",
             "Skyreach Dock",
+            "Skyreach High",
+            "SkyLayout.outposts",
             "Vector3.new(284, 0.55, 604)",
             "BoardPrompt",
             "MaxActivationDistance = 24",
+            "WildsLayout.water",
+            "floor.Position.Y + 7",
             "Vehicles.bounds",
             "spec.mode == \"sub\"",
             "spec.mode == \"air\"",

@@ -39,6 +39,15 @@ export type Vein = {
 	top: number,
 }
 
+export type Outpost = {
+	id: string,
+	x: number,
+	z: number,
+	top: number,
+	w: number,
+	d: number,
+}
+
 
 local dock: Island = { id = "SkyDock", x = 0, z = 620, w = 58, d = 58, top = 81 }
 
@@ -49,10 +58,11 @@ local islands: { Island } = {
 }
 
 local bridges: { Bridge } = {
-	-- West bridge: dock x -29..29 to island x -127..-83. It overlaps each by 10+ studs.
-	{ id = "SkyBridgeWest", x = -55, z = 620, w = 76, d = 8, top = 80 },
-	-- East bridge: dock x -29..29 to island x 86..134, with a clean 1.5-stud step up.
-	{ id = "SkyBridgeEast", x = 57.5, z = 645, w = 57, d = 8, top = 82 },
+	-- West bridge: z 608..616, a real 8-stud overlap with the island and 25 with the
+	-- dock; the old z 620 edge joint had only a one-stud lip.
+	{ id = "SkyBridgeWest", x = -55, z = 612, w = 76, d = 8, top = 80 },
+	-- East bridge: x 25.5..89.5, over 3 studs onto both the dock and the island.
+	{ id = "SkyBridgeEast", x = 57.5, z = 645, w = 64, d = 8, top = 82 },
 }
 
 local trees: { Tree } = {
@@ -65,6 +75,12 @@ local trees: { Tree } = {
 local veins: { Vein } = {
 	{ id = "SkySeamEast", x = 105, z = 660, top = 83.2 },
 	{ id = "SkySeamWest", x = -90, z = 604, top = 79.2 },
+}
+
+local outposts: { Outpost } = {
+	-- A real high-island landing/return pad. Its east edge stops one stud short of the
+	-- high pine canopy, so a Manta can spawn and be reboarded without clipping the tree.
+	{ id = "SkyreachHigh", x = -38, z = 690, top = 87.2, w = 20, d = 22 },
 }
 
 local SkyLayout = {}
@@ -87,6 +103,10 @@ end
 
 function SkyLayout.veins(): { Vein }
 	return veins
+end
+
+function SkyLayout.outposts(): { Outpost }
+	return outposts
 end
 
 function SkyLayout.mantaCruiseY(): number
@@ -115,11 +135,6 @@ local function overlap(a: Rect, b: Rect): (number, number)
 	local x = math.min(a.x + a.w / 2, b.x + b.w / 2) - math.max(a.x - a.w / 2, b.x - b.w / 2)
 	local z = math.min(a.z + a.d / 2, b.z + b.d / 2) - math.max(a.z - a.d / 2, b.z - b.d / 2)
 	return x, z
-end
-
-local function touches(a: Rect, b: Rect): boolean
-	local x, z = overlap(a, b)
-	return x >= -0.01 and z >= -0.01
 end
 
 local function contains(rect: Rect, x: number, z: number): boolean
@@ -155,18 +170,20 @@ function SkyLayout.validate(): { string }
 		if bridge.w <= 0 or bridge.d <= 0 or bridge.top <= 0 then
 			table.insert(errors, bridge.id .. " has invalid dimensions")
 		end
-		if not touches(bridge, dock) then
-			table.insert(errors, bridge.id .. " does not reach the sky dock")
+		local dockX, dockZ = overlap(bridge, dock)
+		if dockX < 3 or dockZ < 3 then
+			table.insert(errors, bridge.id .. " has less than 3 studs of dock overlap")
 		end
 		local reachesIsland = false
 		for _, island in islands do
-			if touches(bridge, island) then
+			local islandX, islandZ = overlap(bridge, island)
+			if islandX >= 3 and islandZ >= 3 then
 				reachesIsland = true
 				break
 			end
 		end
 		if not reachesIsland then
-			table.insert(errors, bridge.id .. " does not reach an island")
+			table.insert(errors, bridge.id .. " has less than 3 studs of island overlap")
 		end
 	end
 
@@ -175,7 +192,8 @@ function SkyLayout.validate(): { string }
 		if not island.airOnly then
 			local linked = false
 			for _, bridge in bridges do
-				if touches(bridge, island) then
+				local linkX, linkZ = overlap(bridge, island)
+				if linkX >= 3 and linkZ >= 3 then
 					linked = true
 					break
 				end
@@ -228,6 +246,29 @@ function SkyLayout.validate(): { string }
 			local radius = tree.size / 2 + 6
 			if dx * dx + dz * dz < radius * radius then
 				table.insert(errors, vein.id .. " is inside the canopy of " .. tree.id)
+			end
+		end
+	end
+
+	for _, outpost in outposts do
+		unique(outpost.id)
+		local home = SkyLayout.island("SkyIslandHigh")
+		if not home then
+			table.insert(errors, outpost.id .. " has no high island")
+		elseif not contains(home, outpost.x, outpost.z) then
+			table.insert(errors, outpost.id .. " is outside SkyIslandHigh")
+		elseif math.abs(outpost.top - home.top) > 0.01 then
+			table.insert(errors, outpost.id .. " surface does not match SkyIslandHigh")
+		end
+		if outpost.w <= 0 or outpost.d <= 0 then
+			table.insert(errors, outpost.id .. " has invalid dimensions")
+		end
+		for _, tree in trees do
+			local dx = tree.x - outpost.x
+			local dz = tree.z - outpost.z
+			local radius = tree.size / 2 + math.max(outpost.w, outpost.d) / 2
+			if dx * dx + dz * dz < radius * radius then
+				table.insert(errors, outpost.id .. " overlaps " .. tree.id)
 			end
 		end
 	end

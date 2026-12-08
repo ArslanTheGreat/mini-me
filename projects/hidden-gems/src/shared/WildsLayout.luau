@@ -15,6 +15,18 @@ export type Mesa = Rect & {
 	h: number,
 }
 
+export type Water = {
+	minX: number,
+	maxX: number,
+	minZ: number,
+	maxZ: number,
+	surface: number,
+}
+
+-- Shared with the vehicle parking logic; the server Terrain fill and boardwalk use these
+-- same wall coordinates.
+local WATER: Water = { minX = 260, maxX = 430, minZ = 540, maxZ = 680, surface = 0.15 }
+
 local trails: { Rect } = {
 	-- Main north-south trail. Consecutive segments touch edge to edge.
 	{ id = "MainTrail_01", x = 0, z = 60, w = 12, d = 14 },
@@ -127,6 +139,10 @@ end
 
 -- Returns human-readable errors. An empty list means every branch joins an existing
 -- walkable segment and no mesa footprint cuts through a trail.
+function WildsLayout.water(): Water
+	return WATER
+end
+
 function WildsLayout.validate(): { string }
 	local errors: { string } = {}
 	local seen: { [string]: boolean } = {}
