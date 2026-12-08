@@ -32,6 +32,16 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+$principal = New-Object Security.Principal.WindowsPrincipal(
+    [Security.Principal.WindowsIdentity]::GetCurrent()
+)
+if ($principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    Write-Warning "This shell is elevated. Configure the runner as the same non-elevated user who is signed in to Studio, or the runner will use the wrong profile."
+}
+if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) {
+    Write-Warning "The runner needs .NET 6+. If config.cmd fails, install the .NET Desktop Runtime and rerun."
+}
+
 Write-Host "This downloads GitHub's official Actions runner and configures it for:"
 Write-Host "  $Repo"
 Write-Host ""

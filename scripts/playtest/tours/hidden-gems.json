@@ -5,7 +5,7 @@
     {
       "id": "01-spawn",
       "label": "Spawn eye-level",
-      "camera": { "kind": "orbit", "offset": [0, 7, 20], "look": [0, 2, -6] },
+      "camera": { "kind": "orbit", "offset": [0, 4, 12], "look": [0, 2, -10] },
       "wait": 0.8
     },
     {

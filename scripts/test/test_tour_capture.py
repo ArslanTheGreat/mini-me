@@ -32,7 +32,7 @@ FAKE_SERVER = textwrap.dedent(
     import json
     import sys
 
-    state = {"started": False}
+    state = {"started": False, "gallery": False}
 
     TOOLS = [
         {"name": "list_roblox_studios", "inputSchema": {"properties": {}}},
@@ -72,6 +72,7 @@ FAKE_SERVER = textwrap.dedent(
         if name == "character_navigation":
             return {"jsonrpc": "2.0", "id": rid, "result": text("arrived")}
         if name == "user_mouse_input":
+            state["gallery"] = __GALLERY_TOGGLE__
             return {"jsonrpc": "2.0", "id": rid, "result": text("clicked")}
         if name == "execute_luau":
             code = str(args.get("code", ""))
@@ -81,6 +82,8 @@ FAKE_SERVER = textwrap.dedent(
                 return {"jsonrpc": "2.0", "id": rid, "result": text("target=-20.00,0.00,0.00")}
             if "WildsGate" in code:
                 return {"jsonrpc": "2.0", "id": rid, "result": text("target=0.00,0.00,35.00")}
+            if "modal.Visible" in code:
+                return {"jsonrpc": "2.0", "id": rid, "result": text("visible=" + ("true" if state["gallery"] else "false"))}
             if "MuseGalleryButton" in code:
                 return {"jsonrpc": "2.0", "id": rid, "result": text("__GALLERY_BUTTON__")}
             if "MuseGallery" in code and "TextButton" in code:
@@ -119,9 +122,16 @@ class TourCaptureTests(unittest.TestCase):
         self.out = self.base / "tour"
         self.fake = self.base / "fake_mcp.py"
 
-    def write_fake(self, gallery_button: str = "button=24,304,300,44") -> None:
+    def write_fake(
+        self,
+        gallery_button: str = "button=24,304,300,44",
+        gallery_toggle: str = "not state[\"gallery\"]",
+    ) -> None:
         self.fake.write_text(
-            FAKE_SERVER.replace("__GALLERY_BUTTON__", gallery_button), encoding="utf-8"
+            FAKE_SERVER.replace("__GALLERY_BUTTON__", gallery_button).replace(
+                "__GALLERY_TOGGLE__", gallery_toggle
+            ),
+            encoding="utf-8",
         )
 
     def run_tour(self) -> int:
@@ -182,6 +192,17 @@ class TourCaptureTests(unittest.TestCase):
         self.assertIn("gallery button", gallery["error"])
         self.assertEqual(len(report["captures"]), 5)
 
+    def test_a_click_that_does_not_open_the_gallery_fails_the_shot(self) -> None:
+        self.write_fake(gallery_toggle="False")
+        code = self.run_tour()
+        self.assertEqual(code, tour.EXIT_NEEDS_REVIEW)
+        report = json.loads((self.out / "tour-report.json").read_text(encoding="utf-8"))
+        self.assertFalse(report["ok"])
+        gallery = report["shots"][3]
+        self.assertFalse(gallery["ok"])
+        self.assertIn("did not become visible", gallery["error"])
+        self.assertEqual(len(report["captures"]), 5)
+
     def test_runner_bootstrap_configures_the_studio_label(self) -> None:
         script = (ROOT / "scripts/playtest/setup_windows_runner.ps1").read_text(
             encoding="utf-8"
@@ -190,6 +211,8 @@ class TourCaptureTests(unittest.TestCase):
         self.assertIn("config.cmd", script)
         self.assertIn("run.cmd", script)
         self.assertIn("Read-Host", script)
+        self.assertIn("non-elevated", script)
+        self.assertIn("dotnet", script)
         self.assertNotIn("--runasservice", script)
 
     def test_tour_workflow_is_wired_to_the_interactive_runner(self) -> None:

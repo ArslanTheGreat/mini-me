@@ -87,10 +87,12 @@ same MCP client instead of the old edit-only screen recorder.
 
 1. On the Windows PC, run
    [`scripts/playtest/setup_windows_runner.ps1`](../scripts/playtest/setup_windows_runner.ps1)
-   from PowerShell. It downloads GitHub's official runner, asks for the one-time token from
+   from a **non-elevated** PowerShell as the user who is signed in to Studio:
+   `powershell -ExecutionPolicy Bypass -File scripts\playtest\setup_windows_runner.ps1`.
+   It downloads GitHub's official runner, asks for the one-time token from
    **Settings → Actions → Runners → New self-hosted runner** (Windows x64), and configures the
    `roblox-studio` label. Or install a GitHub Actions **self-hosted runner** for
-   `ArslanTheGreat/mini-me` manually as the Windows user who is signed in to Studio.
+   `ArslanTheGreat/mini-me` manually as that same user.
 2. Give it the custom label `roblox-studio`.
 3. Start it with `run.cmd` from the signed-in desktop session, **not** as a Windows service
    (a service runs in Session 0 and cannot open an interactive Studio window).
@@ -111,10 +113,12 @@ arch. The shot list and camera offsets live in
 [`scripts/playtest/tours/hidden-gems.json`](../scripts/playtest/tours/hidden-gems.json), so
 framing can be tuned without editing Python.
 
-At the same time, ffmpeg's `gdigrab` records the desktop for up to seven minutes. The artifact
-`roblox-tour-<run-id>` therefore contains `tour.mp4`, the six PNGs, `tour-report.json` and the
-ffmpeg log. Keep Studio maximized on the primary monitor and the desktop unlocked: a locked or
-disconnected session records black.
+At the same time, ffmpeg's `gdigrab` records the desktop for up to five minutes at 1280 px
+wide. When ffmpeg is on `PATH`, the artifact `roblox-tour-<run-id>` contains `tour.mp4`, the
+six PNGs, `tour-report.json` and the ffmpeg log; without it you still get the six PNGs. Keep
+Studio maximized on the primary monitor and the desktop unlocked: a locked or disconnected
+session records black. The recording is silent and desktop-only; the compact phone layout and
+a guaranteed dusk/night frame are follow-ups, not claims of this pass.
 
 Run it from **Actions → roblox-tour → Run workflow**, or let the agent dispatch it once the
 runner is online. The manual command is:
@@ -127,8 +131,8 @@ py -3 scripts\playtest\tour_capture.py `
 
 The tour exits **0** only when all six frames were saved and no console error line appeared;
 **3** means at least one shot failed and `tour-report.json` names it; **2** means the MCP
-backend or Studio connection failed. A missing gallery button or a timed-out walk is reported
-as a failed shot, never rounded up to a pass. Like the mining client, the tour's JSON-RPC
+backend or Studio connection failed. A missing gallery button, a gallery that never became
+visible, or a timed-out walk is reported as a failed shot, never rounded up to a pass. Like the mining client, the tour's JSON-RPC
 sequence is unit-tested against a fake stdio server; the first real Windows run may need one
 camera offset or stand-point adjustment.
 

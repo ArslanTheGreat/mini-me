@@ -147,7 +147,7 @@
     "Rojo built the place to build/Hidden Gems v56.rbxlx with the Muse module, pure layout, gallery, bond banner and local companion.",
     "The v56 static contract test covers 12 authored Muses, schema 4, SetMuse, the global album, the compact gallery, the companion and the checked-in Build Brain.",
     "The Build Brain passed check and brief: 21 evidence rows, 12 candidates, two verification metric rows, a real verification metric, and a no-match guard that refuses unrelated one-line ideas.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 500 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 501 Python tests mirrored.",
     "The live v56 place (version 64) booted ok=true with BuildVersion 56: 50 veins, 50/50 readable HP bars, 9 biomes/14 wild veins, 181/181 loaded positional sounds and Mica walking; the execution task explicitly skipped the live day/night loop."
   ],
   "not_proven": [

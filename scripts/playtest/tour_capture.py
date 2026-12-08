@@ -106,6 +106,13 @@ return string.format(
 )
 """
 
+GALLERY_STATE = """
+local player = game.Players.LocalPlayer
+local gui = player:WaitForChild("PlayerGui"):FindFirstChild("HiddenGemsHUD")
+local modal = gui and gui:FindFirstChild("MuseGallery")
+return string.format("visible=%s", tostring(modal ~= nil and modal.Visible == true))
+"""
+
 GALLERY_CLOSE = """
 local player = game.Players.LocalPlayer
 local gui = player.PlayerGui:FindFirstChild("HiddenGemsHUD")
@@ -260,6 +267,25 @@ def button_rect(
     return None
 
 
+def gallery_visible(client: base.StdioMCPClient, studio_id: str) -> bool:
+    try:
+        result = base.client_luau(GALLERY_STATE, studio_id, client)
+    except base.MCPError:
+        return False
+    return "visible=true" in result
+
+
+def wait_for_gallery(
+    client: base.StdioMCPClient, studio_id: str, visible: bool, seconds: float = 4.0
+) -> bool:
+    deadline = time.monotonic() + seconds
+    while time.monotonic() < deadline:
+        if gallery_visible(client, studio_id) == visible:
+            return True
+        time.sleep(0.35)
+    return False
+
+
 def click_rect(
     rect: tuple[int, int, int, int],
     client: base.StdioMCPClient,
@@ -366,6 +392,15 @@ def run_tour(args: argparse.Namespace) -> int:
             resolved: tuple[float, float, float] | None = None
             navigation_ok = True
             try:
+                if shot.get("id") != "04-gallery" and gallery_visible(client, studio_id):
+                    close_rect = button_rect("close", client, studio_id)
+                    if close_rect is not None:
+                        click_rect(close_rect, client, studio_id)
+                    if not wait_for_gallery(client, studio_id, False):
+                        raise base.MCPError(
+                            "the Muse gallery is still open; later shots would be blocked"
+                        )
+
                 navigation = shot.get("navigate")
                 if navigation:
                     resolved = resolve_target(str(navigation), client, studio_id)
@@ -417,8 +452,12 @@ def run_tour(args: argparse.Namespace) -> int:
                     if rect is None:
                         raise base.MCPError("the Muse gallery button was not found on the HUD")
                     record["click"] = click_rect(rect, client, studio_id)
+                    if not wait_for_gallery(client, studio_id, True):
+                        raise base.MCPError(
+                            "the Muse gallery did not become visible after the click"
+                        )
+                    record["gallery_visible"] = True
                     opened_gallery = True
-                    time.sleep(1.2)
 
                 time.sleep(max(0.0, float(shot.get("wait", 0.6))))
                 paths = base.capture(
@@ -436,12 +475,20 @@ def run_tour(args: argparse.Namespace) -> int:
                     rect = button_rect("close", client, studio_id)
                     if rect is None:
                         record["close_error"] = "the Muse gallery close button was not found"
+                        record["ok"] = False
                     else:
                         try:
                             record["close"] = click_rect(rect, client, studio_id)
-                            time.sleep(0.6)
+                            if wait_for_gallery(client, studio_id, False):
+                                record["gallery_closed"] = True
+                            else:
+                                record["close_error"] = (
+                                    "the Muse gallery is still visible after the close click"
+                                )
+                                record["ok"] = False
                         except base.MCPError as exc:
                             record["close_error"] = str(exc)
+                            record["ok"] = False
             except (base.MCPError, OSError, ValueError) as exc:
                 record["error"] = str(exc)
 

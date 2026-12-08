@@ -86,8 +86,9 @@ jobs:
             $video = Join-Path $out "tour.mp4"
             $ffmpegArgs = @(
               "-y", "-f", "gdigrab", "-framerate", "24", "-i", "desktop",
-              "-t", "420", "-c:v", "libx264", "-preset", "ultrafast",
-              "-pix_fmt", "yuv420p", $video
+              "-t", "300", "-vf", "scale=1280:-2", "-c:v", "libx264",
+              "-preset", "ultrafast", "-b:v", "4M", "-maxrate", "4M",
+              "-bufsize", "8M", "-pix_fmt", "yuv420p", $video
             )
             $recorder = Start-Process -FilePath $ffmpeg.Source -ArgumentList $ffmpegArgs `
               -PassThru -NoNewWindow -RedirectStandardError (Join-Path $out "ffmpeg.log")
@@ -111,7 +112,7 @@ jobs:
 
           if ($recorder -and -not $recorder.HasExited) {
             Write-Host "Waiting for the desktop recording to finish..."
-            $recorder.WaitForExit(480000) | Out-Null
+            $recorder.WaitForExit(360000) | Out-Null
           }
           if ($code -ne 0) {
             Write-Host "::warning::tour exited $code; inspect tour-report.json"
