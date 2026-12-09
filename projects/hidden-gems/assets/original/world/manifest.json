@@ -1663,7 +1663,7 @@
     }
   },
   "catalog": "projects/hidden-gems/assets/forge/catalog.json",
-  "catalog_sha256": "ef188a16236d52bb6a3169ef73a6d077301cbbd1a7b7bc64d915eee8366487b6",
+  "catalog_sha256": "13ec66a603fae75272aa6df6392e549cab792257f9f36cc2a2432c4631f56df3",
   "families": {
     "boss": 1,
     "character": 14,

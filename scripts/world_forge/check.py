@@ -17,6 +17,7 @@ PROJECT = ROOT / "projects" / "hidden-gems"
 FORGE = PROJECT / "assets" / "forge"
 SHEETS = PROJECT / "assets" / "specs" / "forge"
 LUAU = PROJECT / "src" / "shared" / "AssetForgeData.luau"
+LUAU_PARTS = [PROJECT / "src" / "shared" / f"AssetForgeData{part}.luau" for part in ("A", "B", "C")]
 
 EXPECTED_FAMILIES = {
     "gem": 21,
@@ -94,7 +95,11 @@ def main() -> None:
             "## Verification rule",
         ):
             assert heading in text, (entry["id"], heading)
-    source = LUAU.read_text(encoding="utf-8")
+    assert LUAU.is_file() and LUAU.stat().st_size < 200_000, LUAU
+    for part in LUAU_PARTS:
+        assert part.is_file(), part
+        assert part.stat().st_size < 200_000, (part, part.stat().st_size)
+    source = "\n".join(path.read_text(encoding="utf-8") for path in LUAU_PARTS)
     assert source.count("id = ") == 116, source.count("id = ")
     assert "return {" in source and "--!strict" in source
     manifest = json.loads((FORGE / "manifest.json").read_text(encoding="utf-8"))
