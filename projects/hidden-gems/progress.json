@@ -92,7 +92,7 @@
     },
     {
       "title": "Snipe world read and stronger feel",
-      "detail": "R-016 reads the Snipe For Animals map as one long valley with six zones and one bright animal per zone; the game keeps its archipelago and uses the read for biome clarity. The Sky Manta climb rises from 70 to 200 studs, so Space reaches Y 602 instead of 472. The hit feedback now emits a 14-particle spark burst at the hit point, not only on the pickaxe head. The surface grade is more vibrant: saturation 0.20, contrast 0.14, bloom threshold 1.0. Every surface seam now sits in a real rock collar: an eleven-stud mouth, eight 4.2 x 5.5 x 4.2 stones and a recessed gem. The deep seams are in the Cinder caves. The Abyssal Forge now builds: the seam data tables are converted to Vector3 before make_deposit, so the six underwater zones and their veins exist. The hub ferry sign no longer doubles with the outpost marker or the gate sign. The life-support panel now hides at the surface, so land no longer reads as a dive site. Night keeps a readable ambient instead of going black."
+      "detail": "R-016 reads the Snipe For Animals map as one long valley with six zones and one bright animal per zone; the game keeps its archipelago and uses the read for biome clarity. The Sky Manta climb rises from 70 to 200 studs, so Space reaches Y 602 instead of 472. The hit feedback now emits a 14-particle spark burst at the hit point, not only on the pickaxe head. The surface grade is more vibrant: saturation 0.20, contrast 0.14, bloom threshold 1.0. Every surface seam now sits in a real rock collar: an eleven-stud mouth, eight 4.2 x 5.5 x 4.2 stones and a recessed gem. The deep seams are in the Cinder caves. The Abyssal Forge now builds: the seam data tables are converted to Vector3 before make_deposit, so the six underwater zones and their veins exist. The hub ferry sign no longer doubles with the outpost marker or the gate sign. The life-support panel now hides at the surface, so land no longer reads as a dive site, and the reef reports its zone without a false heat reading. The old gate board is gone, so the hub path has no stacked sign. Night keeps a readable ambient instead of going black."
     },
     {
       "title": "Dive survival, regional NPCs and live miners",
@@ -231,6 +231,6 @@
     "v58 is included in live place version 81. No Roblox Studio viewport, mobile session or live multiplayer session was available. The volcano silhouette, continuous-water framing, HUD overlaps, ocean grade, NPC dialogue bubbles, companion pathing, pickaxe grip and auto-replace vehicle transition are not visually verified.",
     "The v58 ocean removes the old Seafloor and Kelp pieces after Archipelago.build; a live server has not booted the new FillBlock/Terrain volume, so the boot cost and exact shoreline are unmeasured."
   ],
-  "source_hash": "cc946d4c981ac31f3658636c0e32b2c7d98a2653678e12d2a11989add4d9a4bc",
-  "content_hash": "6d2bf9cc61ee27b9b41f7c2a28c52781b7a4f8a15e20517aee8552adedaed9e6"
+  "source_hash": "eae525b699faa1142d9d7daf88dc561c54715b717f70205fc8ed5e54b05a147d",
+  "content_hash": "ca8636acb0c3a1de68fa6c800d5ff4968bdc5e8f99c9415281757832ebec9590"
 }

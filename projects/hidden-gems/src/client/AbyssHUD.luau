@@ -409,7 +409,11 @@ local function update_survival(): ()
 		depthLabel.TextColor3 = if pressure > rating then Color3.fromRGB(255, 104, 84) else MUTED
 	end
 	if zoneLabel then
-		zoneLabel.Text = string.format("%s · HEAT %d%%", string.upper(zone), heat)
+		-- Only the caldera has heat. The reef and trench read heat 0, which looked like a
+		-- broken instrument, so the heat line appears only when there is heat to report.
+		zoneLabel.Text = if heat > 0
+			then string.format("%s · HEAT %d%%", string.upper(zone), heat)
+			else string.upper(zone)
 	end
 	if scansLabel then
 		scansLabel.Text = string.format("SCANS %d", math.floor(attribute_number("Scans", 0)))

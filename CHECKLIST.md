@@ -122,6 +122,8 @@ when the proof exists in the repo or in a live capture.
   six underwater zones and their veins exist.
 - [x] The hub ferry sign no longer doubles with the outpost marker or the gate sign.
 - [x] The life-support panel hides at the surface and shows underwater.
+- [x] The reef zone label shows heat only in the caldera.
+- [x] The hub path has no stacked gate board.
 - [x] Night keeps a readable ambient (brightness 0.8-0.95) instead of going black.
 - [x] Build, strict analyze, Luau specs, Python suite and the research gate pass.
 - [ ] The new grade and sparks are not seen in a viewport; the built place has them.

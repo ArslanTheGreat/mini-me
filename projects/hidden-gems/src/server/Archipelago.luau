@@ -951,9 +951,9 @@ local function build_hub(world: Instance, templates: MapKit.TemplateMap): Folder
 
 	-- The dock sign already names the harbor. A second wide sign at the gate stacked
 	-- its text on the dock sign from the water, so the gate keeps only its own label.
-	-- The quarry's south gate is the arrival point; this board makes the new route
-	-- impossible to miss from the existing spawn.
-	sign_board(hub, "HarborGateSign", Vector3.new(17, 0, 46), "THE WILDS ARE ISLANDS", "FERRY SOUTH · SKY LIFT EAST", CYAN)
+	-- The old gate board is gone: from the hub path it stacked on the harbor sign and
+	-- the quarry blocks. The pier sign carries the ferry route, and the quarry has its
+	-- own labels, so a third board here only added clutter.
 
 	for index, z in ipairs({ 62, 92, 122, 152 }) do
 		for side, x in ipairs({ -11, 11 }) do
