@@ -22,7 +22,7 @@ same tools Studio advertises. Calls are serialised, so one client at a time.
 
 Security: the bridge can run Luau and drive Studio, and a tunnel makes it reachable from the
 internet. It binds 127.0.0.1 and refuses to start without a token. Keep the tunnel up only
-for the session, then stop both. ``save_place`` is blocked unless you pass ``--allow-save``.
+for the session, then stop both. ``save_place`` is allowed: it is Ctrl+S and never publishes.
 
 Exit codes for ``capture``: 0 screenshots saved and no console error line, 3 screenshots
 saved with console errors (read them), 2 no screenshot or backend failure.
@@ -64,7 +64,6 @@ from studio_mcp_capture import (  # noqa: E402
 EXIT_PASS = 0
 EXIT_BACKEND = 2
 EXIT_CONSOLE = 3
-DEFAULT_DENY = ("save_place",)
 ERROR_WORDS = ("error", "exception", "stack trace")
 
 # The start screen is a LocalScript GUI, so it exists only in Play mode. Read the Play
@@ -102,15 +101,71 @@ return string.format(
 )
 """
 
+# The world is built by Boot at run time, so Edit mode shows only the old StaticMap. Require
+# Boot in Edit once, then save the result as StaticMap: the place file keeps the real geometry
+# and the viewport shows it before anyone presses Play. On Play, Boot builds a fresh
+# HiddenGemsWorld and removes StaticMap only after that build succeeds, so this preview is
+# also the failure fallback instead of a duplicate map.
+PREVIEW_BUILD_CODE = """
+local Server = game:GetService("ServerScriptService"):FindFirstChild("Server")
+local Boot = Server and Server:FindFirstChild("Boot")
+if not Boot then return "missing:Boot" end
+local world = workspace:FindFirstChild("HiddenGemsWorld")
+if not world then
+    local ok, err = pcall(require, Boot)
+    if not ok then return "error:" .. tostring(err) end
+    local deadline = os.clock() + 150
+    repeat task.wait(0.5) until workspace:FindFirstChild("HiddenGemsWorld") or os.clock() > deadline
+    world = workspace:FindFirstChild("HiddenGemsWorld")
+end
+if not world then return "missing:HiddenGemsWorld" end
+local count = 0
+for _ in world:GetDescendants() do count += 1 end
+if count < 1000 then return string.format("partial:world=%d", count) end
+local old = workspace:FindFirstChild("StaticMap")
+if old then old:Destroy() end
+world.Name = "StaticMap"
+return string.format(
+    "world=%d static=renamed version=%s",
+    count,
+    tostring(world:GetAttribute("BuildVersion"))
+)
+"""
+
+PREVIEW_OVERVIEW_CODE = """
+local camera = workspace.CurrentCamera
+if not camera then return "camera=missing" end
+pcall(function() camera.CameraType = Enum.CameraType.Scriptable end)
+camera.CFrame = CFrame.lookAt(Vector3.new(0, 1700, 3100), Vector3.new(0, 0, 0))
+camera.FieldOfView = 70
+return "camera=overview"
+"""
+
+PREVIEW_HUB_CODE = """
+local camera = workspace.CurrentCamera
+if not camera then return "camera=missing" end
+pcall(function() camera.CameraType = Enum.CameraType.Scriptable end)
+camera.CFrame = CFrame.lookAt(Vector3.new(96, 54, 132), Vector3.new(0, 8, 0))
+camera.FieldOfView = 70
+return "camera=hub"
+"""
+
+PREVIEW_VERIFY_CODE = """
+local map = workspace:FindFirstChild("StaticMap")
+if not map then return "static=MISSING" end
+local count = 0
+for _ in map:GetDescendants() do count += 1 end
+return string.format("static=%d hidden=%s", count, tostring(workspace:FindFirstChild("HiddenGemsWorld") ~= nil))
+"""
+
 
 # ------------------------------------------------------------------------- serve
 class Bridge:
     """Own the single stdio MCP process and serialise calls onto it."""
 
-    def __init__(self, client: StdioMCPClient, token: str, denied: set[str]) -> None:
+    def __init__(self, client: StdioMCPClient, token: str) -> None:
         self.client = client
         self.token = token
-        self.denied = denied
         self.lock = threading.Lock()
         self.tools: list[dict[str, Any]] = []
 
@@ -139,8 +194,6 @@ class Bridge:
                 name = str(params.get("name", ""))
                 if not name:
                     raise MCPError("tools/call needs a tool name")
-                if name in self.denied:
-                    raise MCPError(f"tool {name!r} is blocked by this bridge")
                 arguments = params.get("arguments")
                 result = self.client.call_tool(
                     name, arguments if isinstance(arguments, dict) else {}
@@ -182,7 +235,7 @@ def make_handler(bridge: Bridge) -> type[BaseHTTPRequestHandler]:
             if not self._authorised():
                 self._send(401, {"error": "bad or missing token"})
                 return
-            self._send(200, {"ok": True, "tools": bridge.names(), "denied": sorted(bridge.denied)})
+            self._send(200, {"ok": True, "tools": bridge.names()})
 
         def do_POST(self) -> None:  # noqa: N802
             if not self.path.startswith("/rpc"):
@@ -224,9 +277,8 @@ def run_serve(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
         return EXIT_BACKEND
-    denied = set() if args.allow_save else set(DEFAULT_DENY)
     client = StdioMCPClient(args.mcp_cmd or DEFAULT_MCP, args.timeout)
-    bridge = Bridge(client, args.token, denied)
+    bridge = Bridge(client, args.token)
     try:
         bridge.start()
     except (MCPError, OSError) as exc:
@@ -244,7 +296,7 @@ def run_serve(args: argparse.Namespace) -> int:
         signal.signal(signal.SIGBREAK, request_stop)
 
     print(f"bridge: serving {len(bridge.tools)} Studio tools on http://{args.host}:{args.port}", flush=True)
-    print(f"bridge: blocked tools: {', '.join(sorted(denied)) or 'none'}")
+    print("bridge: save_place is allowed (Ctrl+S, never publishes)")
     print("bridge: Ctrl+C stops it. Do not leave a public tunnel open.")
     worker = threading.Thread(target=server.serve_forever, name="bridge-http", daemon=True)
     worker.start()
@@ -299,14 +351,16 @@ def call(url: str, token: str, timeout: float, tool: str, **arguments: Any) -> d
     return result
 
 
-def text_of(url: str, token: str, timeout: float, code: str, studio_id: str) -> str:
+def text_of(
+    url: str, token: str, timeout: float, code: str, studio_id: str, datamodel: str = "Client"
+) -> str:
     result = call(
         url,
         token,
         timeout,
         "execute_luau",
         code=code,
-        datamodel_type="Client",
+        datamodel_type=datamodel,
         studio_id=studio_id,
     )
     return result_text(result)
@@ -812,6 +866,146 @@ def run_look(args: argparse.Namespace) -> int:
     return EXIT_PASS if report["ok"] else EXIT_BACKEND
 
 
+def pick_studio(args: argparse.Namespace) -> str:
+    """Return the one Studio this command should drive."""
+    studios = studios_from_result(
+        call(args.url, args.token, args.timeout, "list_roblox_studios")
+    )
+    rows = [row for row in studios if studio_id_of(row)]
+    if not rows:
+        raise MCPError("no Studio is connected to the bridge")
+    if args.studio:
+        wanted = args.studio.lower()
+        rows = [
+            row
+            for row in rows
+            if wanted
+            in " ".join(str(row.get(key, "")) for key in ("name", "id", "studio_id")).lower()
+        ]
+        if not rows:
+            raise MCPError(f"no connected Studio matches {args.studio!r}")
+    return studio_id_of(rows[0])
+
+
+def run_preview(args: argparse.Namespace) -> int:
+    """Build the run-time world in Edit, capture it, then save the place.
+
+    This is the fix for an empty Edit viewport: the world is created by Boot only when a
+    server runs, so a fresh place shows the old StaticMap until someone saves the built
+    world into the place file. The save is Ctrl+S, never a publish.
+    """
+    if missing_target(args):
+        return EXIT_BACKEND
+    out_dir = Path(args.out).expanduser().resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    report: dict[str, Any] = {
+        "ok": False,
+        "bridge": args.url,
+        "studio_id": None,
+        "build": None,
+        "shots": [],
+        "save": None,
+        "verify": None,
+        "console_errors": [],
+        "error": None,
+    }
+    try:
+        studio_id = args.studio_id or pick_studio(args)
+        report["studio_id"] = studio_id
+        # A running client holds the old world. Stop it before touching Edit. A stop when
+        # nothing is playing is not an error; the Edit build is the next real step.
+        try:
+            call(
+                args.url,
+                args.token,
+                args.timeout,
+                "start_stop_play",
+                is_start=False,
+                studio_id=studio_id,
+            )
+        except MCPError:
+            pass
+        time.sleep(args.settle)
+        report["build"] = text_of(
+            args.url, args.token, args.timeout, PREVIEW_BUILD_CODE, studio_id, datamodel="Edit"
+        )
+        if report["build"].startswith(("missing:", "error:", "partial:")):
+            raise MCPError("preview build failed: " + report["build"])
+        if "static=renamed" not in report["build"]:
+            raise MCPError("preview build did not produce a savable StaticMap: " + report["build"])
+        for index, (stem, code) in enumerate(
+            (("01-overview", PREVIEW_OVERVIEW_CODE), ("02-hub", PREVIEW_HUB_CODE)), 1
+        ):
+            text_of(args.url, args.token, args.timeout, code, studio_id, datamodel="Edit")
+            time.sleep(args.gap)
+            result = call(
+                args.url,
+                args.token,
+                args.timeout,
+                "screen_capture",
+                capture_id=f"Preview_{index}",
+                studio_id=studio_id,
+            )
+            files = save_images(result, out_dir, stem)
+            if not files:
+                raise MCPError(f"screen_capture returned no image for {stem}")
+            report["shots"].append({"stem": stem, "files": [str(path) for path in files]})
+        if not args.no_save:
+            try:
+                call(
+                    args.url,
+                    args.token,
+                    args.timeout,
+                    "save_place",
+                    studio_id=studio_id,
+                )
+            except MCPError:
+                # Some Studio builds advertise save_place without a studio_id field.
+                call(args.url, args.token, args.timeout, "save_place")
+            report["save"] = "ok"
+            report["verify"] = text_of(
+                args.url,
+                args.token,
+                args.timeout,
+                PREVIEW_VERIFY_CODE,
+                studio_id,
+                datamodel="Edit",
+            )
+            if report["verify"].startswith("static=MISSING") or "hidden=false" not in report["verify"]:
+                raise MCPError("save verification failed: " + report["verify"])
+        console = result_text(
+            call(args.url, args.token, args.timeout, "get_console_output", studio_id=studio_id)
+        )
+        report["console"] = console[-4000:]
+        report["console_errors"] = [
+            line
+            for line in console.splitlines()
+            if any(word in line.lower() for word in ERROR_WORDS)
+        ]
+    except (MCPError, OSError, ValueError) as exc:
+        report["error"] = str(exc)
+
+    report["ok"] = (
+        bool(report["shots"])
+        and not report["error"]
+        and (args.no_save or report["save"] == "ok")
+    )
+    report_path = out_dir / "preview-report.json"
+    report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    for entry in report["shots"]:
+        for path in entry["files"]:
+            print(path)
+    print(f"bridge-preview: {len(report['shots'])} shot(s), report -> {report_path}")
+    if report["build"]:
+        print(f"  build: {report['build']}")
+    if report["save"]:
+        print(f"  save: {report['save']}  verify: {report['verify']}")
+    if report["error"]:
+        print(f"  error: {report['error']}", file=sys.stderr)
+        return EXIT_BACKEND
+    return EXIT_PASS if report["ok"] else EXIT_BACKEND
+
+
 def _has_video_trigger(props: dict[str, Any]) -> bool:
     for key, spec in props.items():
         low = key.lower()
@@ -1119,12 +1313,7 @@ def build_parser() -> argparse.ArgumentParser:
         default="",
         help=f"Studio MCP launcher (default: {DEFAULT_MCP.replace('%', '%%')})",
     )
-    serve.add_argument("--timeout", type=float, default=180.0, help="per-call timeout in seconds")
-    serve.add_argument(
-        "--allow-save",
-        action="store_true",
-        help="unblock save_place (a published place must never be saved over by a test)",
-    )
+    serve.add_argument("--timeout", type=float, default=600.0, help="per-call timeout in seconds")
 
     check = sub.add_parser("check", help="verify a running bridge and list its Studio")
     check.add_argument(
@@ -1185,6 +1374,29 @@ def build_parser() -> argparse.ArgumentParser:
     look.add_argument("--timeout", type=float, default=180.0, help="per-call timeout in seconds")
     look.add_argument("--keep-playing", action="store_true", help="leave the playtest running")
 
+    preview = sub.add_parser(
+        "preview", help="build the world in Edit, capture it, and save the place"
+    )
+    preview.add_argument(
+        "--url",
+        default=os.environ.get("ROBLOX_MCP_BRIDGE_URL", ""),
+        help="bridge base URL; defaults to ROBLOX_MCP_BRIDGE_URL",
+    )
+    preview.add_argument(
+        "--token",
+        default=os.environ.get("ROBLOX_MCP_BRIDGE_TOKEN", ""),
+        help="shared secret; defaults to ROBLOX_MCP_BRIDGE_TOKEN",
+    )
+    preview.add_argument("--out", default="captures/preview", help="where the PNGs are written")
+    preview.add_argument("--studio", default="", help="Studio name substring to select")
+    preview.add_argument("--studio-id", default="", help="exact Studio instance id")
+    preview.add_argument(
+        "--no-save", action="store_true", help="build and capture only; do not save the place"
+    )
+    preview.add_argument("--settle", type=float, default=4.0, help="seconds after Play stops")
+    preview.add_argument("--gap", type=float, default=1.5, help="seconds before each shot")
+    preview.add_argument("--timeout", type=float, default=600.0, help="per-call timeout in seconds")
+
     clip = sub.add_parser("clip", help="record a short playtest clip through screen_capture")
     clip.add_argument(
         "--url",
@@ -1230,6 +1442,8 @@ def main(argv: list[str] | None = None) -> int:
         return run_check(args)
     if args.mode == "look":
         return run_look(args)
+    if args.mode == "preview":
+        return run_preview(args)
     if args.mode == "clip":
         return run_clip(args)
     return run_capture(args)

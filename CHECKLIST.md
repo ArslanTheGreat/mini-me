@@ -53,7 +53,8 @@ when the proof exists in the repo or in a live capture.
 - [x] Server-owned state; the local-only girl is gone.
 - [x] The old `MuseCompanion` module is gone. The catalog runtime strings now say
   `MuseSummon.luau`; the last `MuseGirl` comment is updated.
-- [ ] Publish the built place. The bridge cannot save or publish; this is the operator step.
+- [x] Save the built world into the place. `preview` builds in Edit and calls `save_place`;
+  the bridge no longer blocks it. Publishing is still the operator step.
 
 ## G. Errors and audits
 

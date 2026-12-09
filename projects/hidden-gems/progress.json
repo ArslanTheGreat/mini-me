@@ -3,7 +3,7 @@
   "tagline": "An original mining-and-collection adventure across seven island biomes, a continuous deep ocean, a volcano forge, a floating sky island and a three-tier descent.",
   "build_version": 58,
   "place_version": 81,
-  "updated": "2026-12-09T11:10:00Z",
+  "updated": "2026-12-09T12:40:00Z",
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
@@ -141,6 +141,10 @@
     {
       "title": "Island presentation",
       "detail": "Open ocean with a Y -1.5 Terrain surface, seven walkable sand beaches, eight irregular headland wedges and eight offshore skerries per island, a lake pond lowered into its shore, shore foam, a reef boardwalk and glass dome, a 340-stud Skyreach waterfall, a harbor lighthouse, clouds, buoys and a warm Future-lighting grade make the archipelago read as a real place from the air and the dock. Landmark clearances are owned by ArchipelagoLayout, so scatter cannot grow through an authored gate, camp, cairn or biome centre."
+    },
+    {
+      "title": "Saved Edit preview",
+      "detail": "The world is built by Boot at run time, so a fresh place showed only the old StaticMap before Play. The Studio bridge now allows save_place (Ctrl+S, never a publish) and adds a preview command: it stops Play, requires ServerScriptService.Server.Boot in the Edit data model, waits for HiddenGemsWorld, refuses a world under 1,000 descendants, renames it to StaticMap, takes an overview and a hub shot, calls save_place, and reads the map back. The rename keeps the old fallback: a successful Play build removes StaticMap, a failed Play build leaves it as the visible map. The saved place keeps the real geometry, so the viewport shows the archipelago, reef, abyss and Cinder before anyone presses Play. On the Studio PC, start_capture.py --preview runs the same save without a tunnel and keeps the token in the environment. The bridge and preview calls wait up to 600 seconds for the first heavy build, and a stop when nothing is playing is ignored. A fake-bridge test pins the call order and the Edit data model. No real Studio save has run from this sandbox yet."
     }
   ],
   "nature": [
@@ -209,13 +213,14 @@
     "Rojo built the place to build/Hidden Gems.rbxlx with the archipelago builder, Future lighting and the seven-vehicle bay.",
     "The v57 static contract and headless spec cover seven disconnected 860-stud islands, the 3,980-stud ocean, an 860-stud Skyreach at Y 330, six vehicles including the level-1 ferry, open-water water/sub spawns, every passenger prompt, walkable beaches, headlands, skerries, the lowered lake, the reef boardwalk/dome and the single warm presentation owner. The headless spec also proves the meadow gate, camp and cairn mapped points land on the built coordinates now that content and landmarks share one scale, and that every island exposes a layout-owned landmark clearance for scatter.",
     "ArchipelagoLayout.validate() rejects overlapping islands, a channel under 120 studs, a dock that overreaches its island, an ocean surface at or above the land and a sky island below Y 250; the headless spec runs the same plan.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 527 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 531 Python tests mirrored.",
     "Mythical sighting probe: the new module attached to the existing LivingWorld Aurora at Frost Ridge; the still shows the beam and the stag; the module does not build a second body. The build, strict analyze and 526 tests pass.",
     "Brain: python3 scripts/research_brain.py writes state, report and history; --check passes. MuseSpotlight spec pins the daily rule. The spotlight Muse earns 2 bond points per vein; the HUD shows +2 BOND.",
     "Feel: Sky Manta climb 602; hit sparks at the hit point; saturation 0.20; the Snipe map read is a six-zone valley, not an archipelago.",
     "v57.5 is live as place version 78. The Open Cloud inspection returned ok=true with BuildVersion 57. The original Tideferry asset 110614759292387 loaded as 13 MeshParts at 8.40 x 11.01 x 15.82 studs; the Wilds Garage reported TideferryMeshLoaded=true. The assembly probe built the real ferry and reported 13 parts, 13 welds, all 10 fallback names hidden and collision_free=true. The existing world checks stayed green: 54 veins/54 bars, eight island folders, 9 docks, 10 outposts, 432 Terrain water voxels, six vehicles, 197/197 positional sounds, warm presentation and 9.70-stud Mica walk. The server loop check was skipped because the execution task is not a running server.",
     "v57.4 was place version 73. It passed the pre-mesh archipelago inspection; its count and presentation evidence is historical.",
-    "v58 headless verification: Rojo built build/Hidden Gems.rbxlx (934 KB), strict analysis passed for src/shared and tests, all 24 Luau specs passed including Abyss.spec, and 513 Python contract tests passed. A standalone compile of every src/**/*.luau file found 0 syntax errors. The five uploaded pickaxe models were not loaded by InsertService in the headless build."
+    "v58 headless verification: Rojo built build/Hidden Gems.rbxlx (934 KB), strict analysis passed for src/shared and tests, all 24 Luau specs passed including Abyss.spec, and 513 Python contract tests passed. A standalone compile of every src/**/*.luau file found 0 syntax errors. The five uploaded pickaxe models were not loaded by InsertService in the headless build.",
+    "Save/preview: the bridge no longer blocks save_place; preview builds in Edit, captures two shots, saves and verifies. 531 Python tests pass; no real Studio save has run from this sandbox."
   ],
   "not_proven": [
     "The v59 meshes are local .glb/.blend source files, not Roblox MeshParts. No asset ID exists, nothing was uploaded and the runtime cannot load them. The runtime currently adds catalog-coloured primitive details to existing models; it does not replace their bodies with the new meshes.",
@@ -232,5 +237,5 @@
     "The v58 ocean removes the old Seafloor and Kelp pieces after Archipelago.build; a live server has not booted the new FillBlock/Terrain volume, so the boot cost and exact shoreline are unmeasured."
   ],
   "source_hash": "eae525b699faa1142d9d7daf88dc561c54715b717f70205fc8ed5e54b05a147d",
-  "content_hash": "ca8636acb0c3a1de68fa6c800d5ff4968bdc5e8f99c9415281757832ebec9590"
+  "content_hash": "881063d5d3d67d52d42169108200aa7aaef4fa96beba05581ef51ab905a20f9f"
 }

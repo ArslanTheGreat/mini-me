@@ -71,6 +71,29 @@ For motion, `clip` records a short playtest video:
 python3 scripts/playtest/mcp_http_bridge.py clip --out captures/clip --play --click-play --seconds 6
 ```
 
+### Save the built world into the place
+
+The world is built by `Boot` at run time, so a fresh place shows only the old `StaticMap` in
+Edit. Build the real world in Edit, capture it, and save the place:
+
+```bash
+python3 scripts/playtest/mcp_http_bridge.py preview --out captures/preview
+```
+
+On the Studio PC, the same save runs without a tunnel:
+
+```powershell
+py -3 scripts\playtest\start_capture.py --preview
+```
+
+`preview` stops Play, requires `ServerScriptService.Server.Boot` in the Edit data model,
+waits for `HiddenGemsWorld`, refuses a world under 1,000 descendants, renames it to
+`StaticMap`, takes an overview and a hub shot, calls `save_place`, and reads the map back.
+The rename keeps the old fallback rule: a successful Play build removes `StaticMap`, and a
+failed Play build leaves it as the visible map. It never publishes. Add `--no-save` to look
+without saving. The first build can take a few minutes; the bridge now waits up to 600
+seconds for one call.
+
 `--click-play` presses the title button first, so the clip shows the game, not only the title
 screen. Leave it off to record the start-screen animation.
 
@@ -85,8 +108,8 @@ Safety of that tunnel, read before you run it:
 
 - the bridge refuses to start without `--token`, and answers `401` without it;
 - it binds `127.0.0.1`, so only the tunnel reaches it;
-- `save_place` stays blocked unless you pass `--allow-save`, so a test cannot save over the
-  published place;
+- `save_place` is allowed: it is Ctrl+S and never publishes. Use `preview` to build the
+  run-time world in Edit, capture it, and save the place so the viewport is not empty;
 - anyone who has both the URL and the token can run Luau and drive Studio, so stop the
   tunnel and the bridge with Ctrl+C when the session ends;
 - a quick tunnel is a throwaway hostname, not a service to leave running.
@@ -94,9 +117,9 @@ Safety of that tunnel, read before you run it:
 Verified on this host: `start_capture.py` starts the bridge and a fake tunnel, writes the
 secrets file, and stops both on Ctrl+C; `check` reports the tools and the Studio; `capture`
 writes four PNGs, `look` writes N shots, and `clip` inlines a local video file into a saved
-MP4, all against a fake stdio MCP server. `401` without a token and the `save_place` refusal
-still hold. No real Studio handshake, real tunnel or real Studio video has been run from
-here.
+MP4, all against a fake stdio MCP server. `401` without a token still holds, and `preview`
+builds, captures and saves against a fake bridge. No real Studio handshake, real tunnel or
+real Studio video has been run from here.
 
 **If you would rather not open a tunnel**, run the same capture on the PC and attach the
 PNGs to the chat:

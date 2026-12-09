@@ -14,6 +14,10 @@ Settings > Project settings > Secrets, then the agent can take screenshots itsel
 The token is passed to the bridge in its environment, not on its command line. The bridge
 stays bound to 127.0.0.1; only the tunnel can reach it. Stop both with Ctrl+C.
 
+To save the Edit preview without a tunnel, run ``start_capture.py --preview`` on the same PC.
+It starts the local bridge, builds the world in Edit, captures two shots, calls ``save_place``
+and stops. It never publishes.
+
 Exit codes: 0 stopped by the user, 2 setup failed (Python, Studio MCP, cloudflared or the
 tunnel). ``--no-tunnel`` skips cloudflared for a local-only check.
 """
@@ -118,7 +122,16 @@ def existing_token() -> str:
 
 def run(args: argparse.Namespace) -> int:
     token = args.token or existing_token() or secrets.token_urlsafe(32)
-    bridge_cmd = [sys.executable, "-u", str(BRIDGE), "serve", "--port", str(args.port)]
+    bridge_cmd = [
+        sys.executable,
+        "-u",
+        str(BRIDGE),
+        "serve",
+        "--port",
+        str(args.port),
+        "--timeout",
+        "600",
+    ]
     if args.mcp_cmd:
         bridge_cmd += ["--mcp-cmd", args.mcp_cmd]
     env = os.environ.copy()
@@ -155,6 +168,23 @@ def run(args: argparse.Namespace) -> int:
             "'Enable Studio as MCP server' is on."
         )
         return 2
+
+    if args.preview:
+        say("building the world in Edit, capturing it and saving the place")
+        say("This is Ctrl+S on this PC. It does not publish.")
+        preview_cmd = [
+            sys.executable,
+            str(BRIDGE),
+            "preview",
+            "--out",
+            str(ROOT / "captures" / "preview"),
+        ]
+        preview_env = os.environ.copy()
+        preview_env["ROBLOX_MCP_BRIDGE_URL"] = local_url
+        preview_env["ROBLOX_MCP_BRIDGE_TOKEN"] = token
+        code = subprocess.call(preview_cmd, cwd=str(ROOT), env=preview_env)
+        stop(bridge)
+        return code
 
     tunnel: subprocess.Popen | None = None
     public_url = local_url
@@ -244,6 +274,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--mcp-cmd", default="", help="override Studio's MCP launcher")
     parser.add_argument("--cloudflared", default="", help="path to cloudflared")
     parser.add_argument("--no-tunnel", action="store_true", help="local bridge only")
+    parser.add_argument(
+        "--preview",
+        action="store_true",
+        help="build the world in Edit, capture it and save the place, then stop",
+    )
     parser.add_argument("--wait", type=float, default=60.0, help="seconds to wait for startup")
     args = parser.parse_args(argv)
     try:

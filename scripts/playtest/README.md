@@ -144,7 +144,7 @@ Model Context Protocol over **stdio**; on Windows the launcher is
 | `character_navigation`, `user_keyboard_input`, `user_mouse_input` | walk a route and simulate real input |
 | `screen_capture` | a viewport screenshot, or a short recording during a playtest |
 | `get_console_output` | the Output window: Luau errors, warnings, prints |
-| `save_place` | Ctrl+S equivalent — never publishes |
+| `save_place` | Ctrl+S equivalent — never publishes. The bridge allows it. |
 
 An MCP-capable client drives those tools. Roblox publishes an official plugin for it
 (`Roblox/roblox-studio-agent-plugin`, connecting Claude and ChatGPT/Codex), and Claude
