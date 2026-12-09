@@ -72,6 +72,20 @@ local function impact_glyph(position: Vector3, power: number, material: string, 
 	anchor.CanQuery = false
 	anchor.Position = position
 	anchor.Parent = workspace
+	-- A real spark burst at the hit point, not only on the pickaxe head. The anchor is
+	-- transparent and short-lived; the particles carry the material colour.
+	local sparks = Instance.new("ParticleEmitter")
+	sparks.Name = "HitSparks"
+	sparks.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+	sparks.Rate = 0
+	sparks.Lifetime = NumberRange.new(0.18, 0.24)
+	sparks.Speed = NumberRange.new(6, 12)
+	sparks.SpreadAngle = Vector2.new(60, 60)
+	sparks.Size = NumberSequence.new(0.14)
+	sparks.LightEmission = 1
+	sparks.Color = ColorSequence.new(material_color(material))
+	sparks.Parent = anchor
+	sparks:Emit(14)
 	local billboard = Instance.new("BillboardGui")
 	billboard.Name = "HitFeedback"
 	billboard.Size = UDim2.fromOffset(118, 46)

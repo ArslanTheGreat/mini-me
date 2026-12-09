@@ -25,22 +25,32 @@ local Deepworks = require(Shared:WaitForChild("Deepworks"))
 local Juice = require(Shared:WaitForChild("Juice"))
 local Mining = require(Shared:WaitForChild("Mining"))
 local Muses = require(Shared:WaitForChild("Muses"))
+local MuseSpotlight = require(Shared:WaitForChild("MuseSpotlight"))
 local Persistence = require(Shared:WaitForChild("Persistence"))
 local ToolCatalog = require(Shared:WaitForChild("ToolCatalog"))
 local PickaxeFactory = require(script.Parent:WaitForChild("Pickaxe"))
+local OriginalAssets = require(Shared:WaitForChild("OriginalAssets"))
 local PropAssets = require(Shared:WaitForChild("PropAssets"))
 local WorldMap = require(script.Parent:WaitForChild("WorldMap"))
 local MapKit = require(script.Parent:WaitForChild("MapKit"))
 local HollowLanterns = require(script.Parent:WaitForChild("HollowLanterns"))
 local LostMeridian = require(script.Parent:WaitForChild("LostMeridian"))
-local Wilds = require(script.Parent:WaitForChild("Wilds"))
+local Archipelago = require(script.Parent:WaitForChild("Archipelago"))
 local DayNight = require(script.Parent:WaitForChild("DayNight"))
 local Characters = require(script.Parent:WaitForChild("Characters"))
 local CinderCore = require(script.Parent:WaitForChild("CinderCore"))
 local ToolFactory = require(script.Parent:WaitForChild("ToolFactory"))
 local VehicleBay = require(script.Parent:WaitForChild("VehicleBay"))
 local Wildlife = require(script.Parent:WaitForChild("Wildlife"))
+local MythicalSightings = require(script.Parent:WaitForChild("MythicalSightings"))
 local LivingWorld = require(script.Parent:WaitForChild("LivingWorld"))
+local Abyss = require(Shared:WaitForChild("Abyss"))
+local AbyssWorld = require(script.Parent:WaitForChild("AbyssWorld"))
+local Survival = require(script.Parent:WaitForChild("Survival"))
+local CompanionMiners = require(script.Parent:WaitForChild("CompanionMiners"))
+local MuseSummon = require(script.Parent:WaitForChild("MuseSummon"))
+local RegionNPCs = require(script.Parent:WaitForChild("RegionNPCs"))
+local AssetForgeRuntime = require(script.Parent:WaitForChild("AssetForgeRuntime"))
 local Sfx = require(Shared:WaitForChild("Sfx"))
 local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
 
@@ -102,6 +112,11 @@ type State = {
 	cardLevels: { [string]: number },
 	fusion: { [string]: number },
 	deck: { string },
+	-- v58 diving progression and marine/Ignis codex. These are persisted, unlike the
+	-- session-only oxygen meter.
+	diveGear: number,
+	marine: { [string]: boolean },
+	ignis: { [string]: boolean },
 	-- The chosen relationship, not the strongest combat gem. Bond points are earned
 	-- only by the player who actually shattered the vein.
 	muse: string?,
@@ -150,9 +165,39 @@ type Deposit = {
 	tier: string?,
 	material: string,
 	baseColor: Color3,
+	-- v58 marine/Ignis seam metadata. The normal Atlas gem is still awarded for the
+	-- existing collection; the codex records the exclusive formation name.
+	abyssZone: string?,
+	abyssGem: string?,
+	abyssColor: { number }?,
+	abyssKind: string?,
 }
 
 local pickaxe_template: Model? = nil
+local pickaxe_templates: { [string]: Model } = {}
+
+local function load_pickaxe_templates(): ()
+	local keys = {
+		stone = "PickaxeStarter",
+		steel = "PickaxeSteel",
+		titanium = "PickaxeTitanium",
+		obsidian = "PickaxeObsidian",
+		void = "PickaxeVoid",
+	}
+	for tierId, key in pairs(keys) do
+		local spec = OriginalAssets.by_key(key)
+		if spec and spec.assetId > 0 then
+			local ok, template = pcall(function()
+				return InsertService:LoadAsset(spec.assetId)
+			end)
+			if ok and template and template:IsA("Model") and template:FindFirstChildWhichIsA("BasePart", true) then
+				pickaxe_templates[tierId] = template
+			else
+				warn(string.format("[server] pickaxe mesh %s (%d) did not load: %s", key, spec.assetId, tostring(template)))
+			end
+		end
+	end
+end
 
 local states: { [Player]: State } = {}
 local loading: { [Player]: boolean } = {}
@@ -167,6 +212,7 @@ local territory_floors: { [string]: number } = {}
 local territory_hazards: { [string]: number } = {}
 local territory_spawn_parts: { [string]: SpawnLocation } = {}
 local deepBuild: any = nil
+local abyssBuild: any = nil
 
 -- ------------------------------------------------------------------- state
 local function key_for(player: Player): string
@@ -209,7 +255,7 @@ local function apply_card_speed(player: Player, state: State): ()
 	local character = player.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	if humanoid then
-		humanoid.WalkSpeed = 16 * deck_bonus(state).attributes.staminaSpeedBonus
+		humanoid.WalkSpeed = 22 * deck_bonus(state).attributes.staminaSpeedBonus
 	end
 end
 
@@ -235,6 +281,9 @@ local function load_state(player: Player): State
 		cardLevels = values.cardLevels,
 		fusion = values.fusion,
 		deck = values.deck,
+		diveGear = values.diveGear,
+		marine = values.marine,
+		ignis = values.ignis,
 		muse = values.muse,
 		museBond = values.museBond,
 		museSerial = 0,
@@ -355,6 +404,23 @@ local function publish(player: Player, state: State)
 	player:SetAttribute("ActiveReady", os.clock() >= state.activeCooldown and bonus.active ~= nil)
 	player:SetAttribute("ActiveUntil", state.activeUntil)
 	player:SetAttribute("CardCount", ownedCount)
+	local marineCount = 0
+	for _ in state.marine do
+		marineCount += 1
+	end
+	local ignisCount = 0
+	for _ in state.ignis do
+		ignisCount += 1
+	end
+	player:SetAttribute("MarineGemCount", marineCount)
+	player:SetAttribute("IgnisGemCount", ignisCount)
+	player:SetAttribute("DiveGear", state.diveGear)
+	local marineRows: { string } = {}
+	for name in state.marine do
+		table.insert(marineRows, name)
+	end
+	table.sort(marineRows)
+	player:SetAttribute("MarineGemData", table.concat(marineRows, ";"))
 	apply_card_speed(player, state)
 	player:SetAttribute("ToolsUnlocked", #ToolCatalog.unlocked(state.pickaxe))
 
@@ -380,9 +446,21 @@ local function notify(player: Player, state: State, message: string)
 	player:SetAttribute("LastActionEvent", string.format("%d|%s", state.actionSerial, message))
 end
 
--- One bond point per shattered vein with the selected Muse. The helper returns a packed
--- rank-up event only when the rank actually changes, so the client can celebrate without
--- replaying the whole album on every join.
+-- The daily spotlight Muse earns two bond points per vein. The ids come from the same
+-- Atlas/Mining order the HUD uses, so the server and the client agree on the girl.
+local function spotlight_id(): string
+	local ids: { string } = {}
+	for _, territory in Atlas.list() do
+		for _, gem in Mining.gems(territory.id) do
+			table.insert(ids, gem.id)
+		end
+	end
+	return MuseSpotlight.for_day(MuseSpotlight.day_number(os.time()), ids)
+end
+
+-- One bond point per shattered vein with the selected Muse, or two for the spotlight
+-- Muse. The helper returns a packed rank-up event only when the rank actually changes,
+-- so the client can celebrate without replaying the whole album on every join.
 local function add_muse_bond(state: State): string?
 	local id = state.muse
 	if not id then
@@ -394,6 +472,9 @@ local function add_muse_bond(state: State): string?
 	end
 	local before = state.museBond[id] or 0
 	local after = Muses.add(before, 1)
+	if id == spotlight_id() then
+		after = Muses.add(after, 1)
+	end
 	if after == before then
 		return nil
 	end
@@ -436,7 +517,31 @@ local function handle_action(player: Player, action: string, payload: any): ()
 		return
 	end
 	state.lastAction = os.clock()
-	if action == "SetDeck" then
+	if action == "QuickVehicle" then
+		if not VehicleBay.quick_summon(player) then
+			notify(player, state, "Stand near a garage or dock to summon a machine")
+		end
+	elseif action == "SummonCompanion" then
+		if player:GetAttribute("CompanionActive") == true then
+			CompanionMiners.dismiss(player)
+			return
+		end
+		if #state.deck == 0 then
+			notify(player, state, "Equip a leader in the card deck first")
+			return
+		end
+		if not CompanionMiners.summon(player) then
+			notify(player, state, "The party leader is not available")
+		end
+	elseif action == "SummonMuse" then
+		if player:GetAttribute("MuseActive") == true then
+			MuseSummon.dismiss(player)
+			return
+		end
+		if not MuseSummon.summon(player) then
+			notify(player, state, "The Muse is not ready yet (bond rank 1, 5 s cooldown)")
+		end
+	elseif action == "SetDeck" then
 		if type(payload) ~= "table" then
 			return
 		end
@@ -554,7 +659,7 @@ local function set_vein_bar(deposit: Deposit): ()
 	local ratio = math.clamp(deposit.hits / DEPOSIT_HITS, 0, 1)
 	deposit.barFill.Size = UDim2.fromScale(ratio, 1)
 	deposit.barFill.BackgroundColor3 = deposit.baseColor
-	deposit.barLabel.Text = string.format("%s vein  %d/%d", deposit.material, deposit.hits, DEPOSIT_HITS)
+	deposit.barLabel.Text = string.format("%s vein  %d/%d", deposit.abyssGem or deposit.material, deposit.hits, DEPOSIT_HITS)
 end
 
 local function paint_deposit(deposit: Deposit, rarity: string)
@@ -594,12 +699,29 @@ local function roll_deposit_rarity(deposit: Deposit): string
 	return Mining.roll_rarity(rng:NextNumber())
 end
 
+	local function reseed(deposit: Deposit): ()
+	if deposit.abyssGem and deposit.abyssColor then
+		deposit.core.Color = Color3.fromRGB(deposit.abyssColor[1], deposit.abyssColor[2], deposit.abyssColor[3])
+		deposit.baseColor = deposit.core.Color
+	end
+end
+
 local function respawn(deposit: Deposit)
 	paint_deposit(deposit, roll_deposit_rarity(deposit))
+	reseed(deposit)
+	set_vein_bar(deposit)
 end
 
 local function hit_sparks(deposit: Deposit): ()
-	deposit.burst:Emit(12)
+	deposit.burst:Emit(20)
+	local flash = Instance.new("PointLight")
+	flash.Name = "HitFlash"
+	flash.Range = 20
+	flash.Brightness = 3.4
+	flash.Color = deposit.baseColor:Lerp(Color3.new(1, 1, 1), 0.35)
+	flash.Parent = deposit.core
+	TweenService:Create(flash, TweenInfo.new(0.22, Enum.EasingStyle.Quad), { Brightness = 0 }):Play()
+	Debris:AddItem(flash, 0.24)
 	local label = Instance.new("BillboardGui")
 	label.Name = "HitFloat"
 	label.Size = UDim2.fromOffset(72, 26)
@@ -760,6 +882,15 @@ local function award_deposit(player: Player, deposit: Deposit)
 			upgraded = true
 		end
 	end
+	local codexAdded = false
+	if deposit.abyssGem then
+		local bucket = if deposit.abyssKind == "ignis" then state.ignis else state.marine
+		if not bucket[deposit.abyssGem] then
+			bucket[deposit.abyssGem] = true
+			codexAdded = true
+			state.dirty = true
+		end
+	end
 	local first = not state.discovered[gem.id]
 	if first then
 		state.discovered[gem.id] = true
@@ -802,7 +933,10 @@ local function award_deposit(player: Player, deposit: Deposit)
 		player:SetAttribute("MuseEvent", museEvent)
 	end
 
-	local message = string.format("%s vein shattered! +%d gems · %s", deposit.material, award, gem.name)
+	local message = string.format("%s vein shattered! +%d gems · %s", deposit.abyssGem or deposit.material, award, gem.name)
+	if codexAdded and deposit.abyssGem then
+		message ..= " · new codex: " .. deposit.abyssGem
+	end
 	if upgraded then
 		message ..= " · luck!"
 	end
@@ -852,9 +986,19 @@ end
 local function line_of_sight(character: Model, deposit: Deposit): boolean
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
-	-- Exclude only the vein core, not its parent folder: the parent can be the whole
-	-- CinderDescent map, and excluding a folder would let players mine through walls.
-	params.FilterDescendantsInstances = { character, deposit.core }
+	-- Exclude the whole CrystalVein model, including the new host outcrops and base,
+	-- so those rocks cannot block the ray to the core. Never exclude the vein's parent:
+	-- that parent can be the whole CinderDescent map, which would let players mine walls.
+	local filter: { Instance } = { character, deposit.core }
+	local owner = deposit.core.Parent
+	if owner and owner:IsA("Model") and owner.Name == "CrystalVein" then
+		for _, item in owner:GetDescendants() do
+			if item:IsA("BasePart") then
+				table.insert(filter, item)
+			end
+		end
+	end
+	params.FilterDescendantsInstances = filter
 	local root = character:FindFirstChild("HumanoidRootPart")
 	if not root or not root:IsA("BasePart") then
 		return false
@@ -946,7 +1090,6 @@ local function scanner_pulse(player: Player)
 	highlight.FillColor = found.baseColor
 	highlight.FillTransparency = 0.68
 	highlight.OutlineColor = Color3.fromRGB(255, 246, 198)
-	highlight.OutlineSize = 3
 	highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
 	highlight.Parent = found.core
 	Debris:AddItem(highlight, 4)
@@ -1142,6 +1285,7 @@ local function utility_ready(player: Player, id: string): boolean
 end
 
 local function bind_utility_tool(player: Player, tool: Tool)
+	AssetForgeRuntime.tag_tool(tool)
 	local id = tool:GetAttribute("ToolId")
 	tool.Activated:Connect(function()
 		if type(id) ~= "string" or not utility_ready(player, id) then
@@ -1344,7 +1488,7 @@ local function build_cave_props(parent: Instance): Folder
 	return folder
 end
 
-local function make_deposit(position: Vector3, parent: Instance, territory: string, tier: string?): Deposit
+local function make_deposit(position: Vector3, parent: Instance, territory: string, tier: string?, abyss: { zone: string, gem: string, color: { number }, kind: string }?): Deposit
 	local model = Instance.new("Model")
 	model.Name = "CrystalVein"
 	model:SetAttribute("TerritoryId", territory)
@@ -1369,6 +1513,26 @@ local function make_deposit(position: Vector3, parent: Instance, territory: stri
 	)
 	rock.Name = "Base"
 	rock.CanCollide = true
+
+	-- Surface seams grow out of a broken outcrop instead of sitting on the grass like
+	-- a dropped prop. The host rocks leave the luminous core and its front readable.
+	for index, data in ipairs({
+		{ offset = Vector3.new(-2.8, 1.4, 0.8), size = Vector3.new(2.8, 3.4, 2.8), yaw = 18 },
+		{ offset = Vector3.new(2.9, 1.1, -0.7), size = Vector3.new(2.4, 2.8, 2.5), yaw = -24 },
+		{ offset = Vector3.new(0.2, 1.8, -2.2), size = Vector3.new(3.0, 3.8, 2.2), yaw = 8 },
+	}) do
+		local host = make_part(
+			data.size,
+			position + data.offset,
+			Color3.fromRGB(62 + index * 5, 66 + index * 4, 70 + index * 3),
+			Enum.Material.Rock,
+			model
+		)
+		host.Name = "Outcrop_" .. index
+		host.CanCollide = true
+		host:SetAttribute("HostRock", true)
+		host.CFrame = host.CFrame * CFrame.Angles(math.rad(index * 3), math.rad(data.yaw), math.rad(index * 2))
+	end
 
 	local shardLeft = make_part(
 		Vector3.new(1.1, 2.4, 1.1),
@@ -1486,13 +1650,62 @@ local function make_deposit(position: Vector3, parent: Instance, territory: stri
 		tier = tier,
 		material = Atlas.material(territory, "Common"),
 		baseColor = core.Color,
+		abyssZone = nil,
+		abyssGem = nil,
+		abyssColor = nil,
+		abyssKind = nil,
 	}
 	paint_deposit(deposit, roll_deposit_rarity(deposit))
+	if abyss then
+		deposit.abyssZone = abyss.zone
+		deposit.abyssGem = abyss.gem
+		deposit.abyssColor = abyss.color
+		deposit.abyssKind = abyss.kind
+		local color = Color3.fromRGB(abyss.color[1], abyss.color[2], abyss.color[3])
+		deposit.core.Color = color
+		deposit.core:SetAttribute("AbyssZone", abyss.zone)
+		deposit.core:SetAttribute("AbyssGemName", abyss.gem)
+		deposit.core:SetAttribute("AbyssGemKind", abyss.kind)
+		deposit.core:SetAttribute("AbyssGemColor", string.format("%d,%d,%d", abyss.color[1], abyss.color[2], abyss.color[3]))
+		deposit.core:SetAttribute("MaterialName", abyss.gem)
+		deposit.light.Color = color
+		deposit.sparkles.Color = ColorSequence.new(color)
+		deposit.burst.Color = ColorSequence.new(color)
+		deposit.baseColor = color
+		deposit.barLabel.Text = string.format("%s  %d/%d", abyss.gem, deposit.hits, DEPOSIT_HITS)
+	end
 
 	return deposit
 end
 
+-- v58: the air-dome and forge terminals sell the next dive tier. The server owns the
+-- price, the current gear and the balance; a client cannot ask for a free tier.
+local function buy_dive_gear(player: Player): ()
+	local state = states[player]
+	if not state then
+		return
+	end
+	local nextGear = Abyss.next_gear(state.diveGear)
+	if not nextGear then
+		notify(player, state, "Dive gear is already at Mk IV")
+		return
+	end
+	if state.gems < nextGear.cost then
+		notify(player, state, string.format("Need %d more gems for %s", nextGear.cost - state.gems, nextGear.name))
+		return
+	end
+	state.gems -= nextGear.cost
+	state.diveGear = nextGear.level
+	state.dirty = true
+	publish(player, state)
+	Survival.refill(player)
+	notify(player, state, string.format("%s equipped · %ds oxygen · %dm rating", nextGear.name, nextGear.oxygen, nextGear.rating))
+end
+
 -- ----------------------------------------------------------------------- shop
+-- Forward declaration: the upgrade pad and the join path both rebuild the tier mesh.
+local give_pickaxe: (Player, number) -> ()
+
 local function build_shop(parent: Instance, position: Vector3)
 	local model = Instance.new("Model")
 	model.Name = "PickaxePad"
@@ -1544,6 +1757,7 @@ local function build_shop(parent: Instance, position: Vector3)
 			tool:SetAttribute("PickaxeLevel", state.pickaxe)
 			tool:SetAttribute("PickaxeTier", ToolCatalog.pickaxe_tier(state.pickaxe).name)
 		end
+		give_pickaxe(player, state.pickaxe)
 		local newTools = sync_tools(player, state)
 		publish(player, state)
 		if #newTools > 0 then
@@ -1995,6 +2209,10 @@ local function build_world()
 		pickaxe_template = nil
 		warn("[server] map build failed; keeping the safety floor: " .. tostring(builtMap))
 	end
+	load_pickaxe_templates()
+	if pickaxe_templates.stone then
+		pickaxe_template = pickaxe_templates.stone
+	end
 
 	local templates: MapKit.TemplateMap = if scenery then scenery.templates else {}
 
@@ -2018,9 +2236,9 @@ local function build_world()
 		table.insert(deposits, make_deposit(at, world, "quarry"))
 	end
 
-	-- The surface wilds extend the quarry territory through its new south gate. A failed
-	-- expansion must not stop the quarry, gates or saves from coming up.
-	local wildsOk, wildsBuilt = pcall(Wilds.build, world, templates)
+	-- The surface is now a seven-island archipelago: a failed build must not stop the
+	-- quarry, gates or saves from coming up.
+	local wildsOk, wildsBuilt = pcall(Archipelago.build, world, templates)
 	local wildsVeinCount = 0
 	if wildsOk then
 		for _, at in wildsBuilt.veins do
@@ -2031,6 +2249,46 @@ local function build_world()
 		world:SetAttribute("WildsVeinCount", wildsVeinCount)
 	else
 		warn("[server] Verdant Wilds build failed; the quarry stays playable: " .. tostring(wildsBuilt))
+	end
+
+	-- v58 Abyssal Forge. It replaces the retired flat -20 seafloor with one continuous
+	-- water column, adds six marine bands and the open-ocean volcano. Every seam goes
+	-- through make_deposit, so mining authority is unchanged.
+	local abyssOk, abyssBuilt = pcall(AbyssWorld.build, world, {
+		make_vein = function(spec)
+			-- The Abyss data tables carry {x, y, z}; the deposit builder needs a Vector3.
+			local at = if typeof(spec.at) == "Vector3" then spec.at else Vector3.new(spec.at.x, spec.at.y, spec.at.z)
+			table.insert(deposits, make_deposit(at, spec.parent, "quarry", nil, {
+				zone = spec.zone,
+				gem = spec.gemName,
+				color = spec.gemColor,
+				kind = spec.kind,
+			}))
+		end,
+		terminal = function(player: Player, _structure: any)
+			buy_dive_gear(player)
+		end,
+		elevator = function(player: Player, _structure: any)
+			local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+			if root and root:IsA("BasePart") then
+				root.CFrame = CFrame.new(0, -760, -900)
+				notify(player, states[player], "Ruin elevator: trench wall")
+			end
+		end,
+	})
+	if abyssOk then
+		abyssBuild = abyssBuilt
+		world:SetAttribute("AbyssZones", #Abyss.zones())
+		world:SetAttribute("AbyssMarineSeams", #abyssBuilt.marineSeams)
+		world:SetAttribute("AbyssIgnisSeams", #abyssBuilt.ignisSeams)
+	else
+		warn("[server] Abyssal Forge build failed; the archipelago stays playable: " .. tostring(abyssBuilt))
+	end
+	local npcOk, npcBuilt = pcall(RegionNPCs.build, world)
+	if npcOk then
+		world:SetAttribute("RegionNpcCount", npcBuilt.count)
+	else
+		warn("[server] regional NPC build failed: " .. tostring(npcBuilt))
 	end
 
 	-- Wildlife is cosmetic, but it is part of the frontier's readability: the meadow,
@@ -2176,6 +2434,25 @@ local function build_world()
 		warn("[server] Living World build failed; the mine keeps running: " .. tostring(livingErr))
 	end
 
+	-- v59 asset forge: every runtime visual family gets the same catalog identity as its
+	-- Hero sheet. It adds only cosmetic details and reports gaps; it does not touch mining,
+	-- rewards, prompts or physics.
+	local forgeOk, forgeReport = pcall(AssetForgeRuntime.apply, world)
+	if forgeOk and type(forgeReport) == "table" then
+		print(
+			string.format(
+				"[server] Asset forge: %d catalog specs, %d mapped, %d instances, %d candidate misses, %d untagged containers",
+				forgeReport.catalogCount,
+				forgeReport.mappedSpecs,
+				forgeReport.taggedInstances,
+				forgeReport.unmapped,
+				forgeReport.untaggedVisuals
+			)
+		)
+	else
+		warn("[server] Asset forge pass skipped: " .. tostring(forgeReport))
+	end
+
 	-- Start in mid-morning, then run a seven-minute server-wide day/night cycle. The
 	-- headless inspector calls Boot.build_world too, so only a running game starts the
 	-- loop. IsRunning is true in Studio Play and on a live server, false in edit mode.
@@ -2183,32 +2460,13 @@ local function build_world()
 	if RunService:IsRunning() then
 		DayNight.start(420, 0.18)
 	end
-	Lighting.EnvironmentDiffuseScale = 0.42
-	Lighting.EnvironmentSpecularScale = 0.3
-	Lighting.GlobalShadows = true
-
-	local bloom = Lighting:FindFirstChildOfClass("BloomEffect")
-	if not bloom then
-		bloom = Instance.new("BloomEffect")
-		bloom.Parent = Lighting
-	end
-	bloom.Intensity = 0.55
-	bloom.Size = 28
-	bloom.Threshold = 1.05
-
-	local colorCorrection = Lighting:FindFirstChildOfClass("ColorCorrectionEffect")
-	if not colorCorrection then
-		colorCorrection = Instance.new("ColorCorrectionEffect")
-		colorCorrection.Parent = Lighting
-	end
-	colorCorrection.Brightness = 0
-	colorCorrection.Contrast = 0.08
-	colorCorrection.Saturation = -0.04
-	colorCorrection.TintColor = Color3.fromRGB(224, 236, 255)
+	-- v57 presentation is the single owner of the effects and the environment grade.
+	-- DayNight still owns the clock, brightness, fog and atmosphere curve.
+	Archipelago.presentation()
 
 	print(
 		string.format(
-			"[server] World Atlas built: %d territories, %d veins (%d wilds), %d gates, 5 biomes",
+			"[server] World Atlas built: %d territories, %d veins (%d wilds), %d gates, 9 biomes",
 			Atlas.count(),
 							#deposits,
 				wildsVeinCount,
@@ -2268,24 +2526,39 @@ local function play_swing_animation(player: Player, character: Model): ()
 	swingTracks[player] = { animator = animator, rig = rig, track = track }
 end
 
-local function give_pickaxe(player: Player, level: number)
+give_pickaxe = function(player: Player, level: number)
 	local backpack = player:FindFirstChildOfClass("Backpack")
 	if not backpack then
 		return
 	end
+	local tier = ToolCatalog.pickaxe_tier(level)
 	local existing = backpack:FindFirstChild("Pickaxe")
 	if not existing and player.Character then
-		existing = player.Character:FindFirstChild("Pickaxe")
+		existing = player:FindFirstChild("Pickaxe")
 	end
+	local wasEquipped = existing ~= nil and player.Character ~= nil and existing.Parent == player.Character
 	if existing and existing:IsA("Tool") then
-		existing:SetAttribute("PickaxeLevel", level)
-		existing:SetAttribute("PickaxeTier", ToolCatalog.pickaxe_tier(level).name)
-		return
+		local existingTier = existing:GetAttribute("PickaxeTierId")
+		if existingTier == tier.id then
+			existing:SetAttribute("PickaxeLevel", level)
+			existing:SetAttribute("PickaxeTier", tier.name)
+			return
+		end
+		-- A tier change is a real mesh swap. Rebuild instead of relabelling the old
+		-- silhouette; the new Tool keeps the same name so the server still finds it.
+		existing:Destroy()
 	end
 
-	local tool = PickaxeFactory.new(pickaxe_template, level)
-	tool:SetAttribute("PickaxeTier", ToolCatalog.pickaxe_tier(level).name)
+	local tool = PickaxeFactory.new(pickaxe_templates[tier.id] or pickaxe_template, level)
+	tool:SetAttribute("PickaxeTier", tier.name)
+	AssetForgeRuntime.tag_tool(tool)
 	tool.Parent = backpack
+	if wasEquipped and player.Character then
+		local humanoid = player.Character:FindFirstChildOfClass("Humanoid")
+		if humanoid then
+			humanoid:EquipTool(tool)
+		end
+	end
 	tool.Activated:Connect(function()
 		local character = player.Character
 		if not character then
@@ -2338,7 +2611,7 @@ local function setup_player(player: Player)
 		swingTracks[player] = nil
 		local humanoid = character:WaitForChild("Humanoid")
 		if humanoid and humanoid:IsA("Humanoid") then
-			humanoid.WalkSpeed = 20
+			humanoid.WalkSpeed = 24
 			humanoid.JumpPower = 55
 		end
 		task.defer(function()
@@ -2412,6 +2685,11 @@ local function watch_falls()
 			local character = player.Character
 			local root = character and character:FindFirstChild("HumanoidRootPart")
 			if root and root:IsA("BasePart") then
+				-- The abyss is swimmable water, not a missing floor. Do not teleport a diver
+				-- back to the quarry just because they are far below the old land floor.
+				if state.zone ~= "cinder" and (root.Position.Y < -2 or player:GetAttribute("Submerged") == true) then
+					continue
+				end
 				if state.zone == "cinder" then
 					local tier = Deepworks.tiers()[math.clamp(state.depthTier, 1, #Deepworks.tiers())]
 					if tier and root.Position.Y < tier.y - 45 then
@@ -2515,6 +2793,91 @@ end)
 -- A headless Luau Execution task is not a running game. IsRunning keeps BindToClose
 -- and every recurring loop available in Studio Play and on a live server, while leaving
 -- an edit-mode/headless world build free of scheduled work.
+Survival.start({
+	getGear = function(player: Player): number
+		local state = states[player]
+		return if state then state.diveGear else 0
+	end,
+	notify = function(player: Player, message: string)
+		local state = states[player]
+		if state then
+			notify(player, state, message)
+		end
+	end,
+})
+CompanionMiners.start({
+	get_leader = function(player: Player): CompanionMiners.Leader?
+		local state = states[player]
+		if not state or #state.deck == 0 then
+			return nil
+		end
+		local id = state.deck[1]
+		local gem = Mining.by_id(id)
+		local card = Cards.by_id(id)
+		if not gem or not card or not state.discovered[id] then
+			return nil
+		end
+		return { id = id, name = gem.name, color = gem.color, element = card.element }
+	end,
+	find_vein = function(player: Player, from: Vector3, range: number): any?
+		local character = player.Character
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		if not root or not root:IsA("BasePart") then
+			return nil
+		end
+		local nearest: any = nil
+		local best = range
+		for _, deposit in deposits do
+			if deposit.active and (root.Position - deposit.core.Position).Magnitude < 48 then
+				local distance = (deposit.core.Position - from).Magnitude
+				if distance <= best then
+					best = distance
+					nearest = deposit
+				end
+			end
+		end
+		return nearest
+	end,
+	strike = function(player: Player, deposit: any)
+		local state = states[player]
+		if not state or not deposit or not deposit.active then
+			return
+		end
+		local broken = damage_vein(deposit, player, math.max(0.65, power_of(state) * 0.35))
+		deposit.playerHits[player] = (deposit.playerHits[player] or 0) + 1
+		if broken then
+			award_deposit(player, deposit)
+		end
+	end,
+	notify = function(player: Player, message: string)
+		local state = states[player]
+		if state then
+			notify(player, state, message)
+		end
+	end,
+})
+MuseSummon.start({
+	get_muse = function(player: Player): (string?, number)
+		local state = states[player]
+		if not state then
+			return nil, 0
+		end
+		local id = player:GetAttribute("MuseId")
+		if typeof(id) ~= "string" or id == "" then
+			return nil, 0
+		end
+		local data = player:GetAttribute("MuseData")
+		local bonds = if typeof(data) == "string" then Muses.decode(data) else {}
+		return id, Muses.rank(bonds[id] or 0)
+	end,
+	notify = function(player: Player, message: string)
+		local state = states[player]
+		if state then
+			notify(player, state, message)
+		end
+	end,
+})
+
 if RunService:IsRunning() then
 	game:BindToClose(function()
 		for player, state in pairs(states) do
@@ -2527,8 +2890,24 @@ if RunService:IsRunning() then
 	task.spawn(watch_heat)
 	task.spawn(watch_chains)
 	VehicleBay.start()
-	Wildlife.start()
+	Wildlife.start({
+	notify = function(player: Player, message: string)
+		local state = states[player]
+		if state then
+			notify(player, state, message)
+		end
+	end,
+})
+	MythicalSightings.start({
+		notify = function(player: Player, message: string)
+			local state = states[player]
+			if state then
+				notify(player, state, message)
+			end
+		end,
+	})
+	RegionNPCs.start()
 end
-print("[server] Hidden Gems ready: three territories, nine-biome frontier, Cinder Descent, cards, tools, five vehicles, wildlife, twelve original gems")
+print("[server] Hidden Gems ready: three territories, seven-island archipelago, Cinder Descent, cards, tools, seven vehicles, wildlife, twelve original gems")
 
 return {}

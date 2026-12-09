@@ -19,11 +19,17 @@ local layerIds = {
 	wind = "PickaxeSwing",
 	drip = "PickaxeImpact",
 	rumble = "VeinBreak",
+	-- v58 ocean beds. These are local loops: no player can gain an advantage or a
+	-- reward from a sound, and the server never reads them.
+	ocean = "WaterLap",
+	sonar = "ReefPulse",
 }
 local speeds = {
 	wind = 0.5,
 	drip = 1.45,
 	rumble = 0.5,
+	ocean = 0.42,
+	sonar = 0.7,
 }
 
 local folder = Instance.new("Folder")
@@ -100,16 +106,38 @@ local function leave(): ()
 end
 
 local function refresh(): ()
-	if player:GetAttribute("Zone") ~= "cinder" then
+	local cinder = player:GetAttribute("Zone") == "cinder"
+	local submerged = player:GetAttribute("Submerged") == true
+	if not cinder and not submerged then
 		leave()
 		return
 	end
 	enter()
-	local level = player:GetAttribute("DepthLevel")
-	local value = if typeof(level) == "number" then math.floor(level) else 0
-	if value ~= mixLevel then
-		mixLevel = value
-		set_mix(value)
+	if cinder then
+		for _, name in ipairs({ "ocean", "sonar" }) do
+			local bed = ensure_bed(name)
+			if bed then
+				bed.Volume = 0
+			end
+		end
+		local level = player:GetAttribute("DepthLevel")
+		local value = if typeof(level) == "number" then math.floor(level) else 0
+		if value ~= mixLevel then
+			mixLevel = value
+			set_mix(value)
+		end
+		return
+	end
+	-- Shallow beds are bright and busy; the trench drops to a slow, sparse pulse.
+	local zone = player:GetAttribute("AbyssZone")
+	local depth = if zone == "vent" or zone == "trench" then 0.12 elseif zone == "ruins" or zone == "twilight" then 0.18 else 0.24
+	local ocean = ensure_bed("ocean")
+	local sonar = ensure_bed("sonar")
+	if ocean then
+		ocean.Volume = depth
+	end
+	if sonar then
+		sonar.Volume = depth * 0.35
 	end
 end
 
@@ -120,6 +148,8 @@ function ZoneSoundscape.start()
 	started = true
 	player:GetAttributeChangedSignal("Zone"):Connect(refresh)
 	player:GetAttributeChangedSignal("DepthLevel"):Connect(refresh)
+	player:GetAttributeChangedSignal("Submerged"):Connect(refresh)
+	player:GetAttributeChangedSignal("AbyssZone"):Connect(refresh)
 	refresh()
 end
 

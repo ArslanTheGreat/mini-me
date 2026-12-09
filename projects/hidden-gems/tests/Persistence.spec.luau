@@ -2,6 +2,7 @@
 -- Headless integration spec for the load/save path with a fake store.
 -- This is the rule that protects real player progress, not just the three-branch decision.
 
+local Abyss = require("../src/shared/Abyss")
 local Persistence = require("../src/shared/Persistence")
 
 local failures = 0
@@ -179,7 +180,7 @@ local museSave = Persistence.load("player_11", {
 	end,
 	set = function(_key: string, _value: any) end,
 }, nil)
-check("schema four loads", museSave.schemaVersion == 4, tostring(museSave.schemaVersion))
+check("schema four migrates to five", museSave.schemaVersion == 5, tostring(museSave.schemaVersion))
 check("the chosen Muse loads", museSave.muse == "sable", tostring(museSave.muse))
 check("bond points are floored", museSave.museBond.mica == 5, tostring(museSave.museBond.mica))
 check("bond points are capped", museSave.museBond.sable == 30, tostring(museSave.museBond.sable))
@@ -201,6 +202,29 @@ check("choosing an owned Muse marks dirty", Persistence.set_muse(fallbackMuse, "
 check("choosing the same Muse is not a change", not Persistence.set_muse(fallbackMuse, "mica"))
 check("choosing an unowned Muse is refused", not Persistence.set_muse(fallbackMuse, "cinder"))
 check("choosing an unknown Muse is refused", not Persistence.set_muse(fallbackMuse, "bogus"))
+
+-- v58: dive gear is clamped and the marine/Ignis codex is filtered against authored names.
+local dive = Persistence.load("player_13", {
+	get = function(_key: string): any
+		return {
+			schemaVersion = 4,
+			diveGear = 9.8,
+			marine = { ["Sunlit Reef Pearl"] = true, ["Kelp Amber"] = true, bogus = true },
+			ignis = { ["Ignis Ruby"] = true, ["Magma Heart Diamond"] = true, bogus = true },
+		}
+	end,
+	set = function(_key: string, _value: any) end,
+}, nil)
+check("dive gear clamps to the top tier", dive.diveGear == 3, tostring(dive.diveGear))
+check("known marine gems load", dive.marine["Sunlit Reef Pearl"] == true and dive.marine["Kelp Amber"] == true)
+check("unknown marine gems are dropped", dive.marine.bogus == nil)
+check("known Ignis gems load", dive.ignis["Ignis Ruby"] == true and dive.ignis["Magma Heart Diamond"] == true)
+check("unknown Ignis gems are dropped", dive.ignis.bogus == nil)
+local diveSnapshot = Persistence.snapshot(dive)
+check("snapshot carries dive gear", diveSnapshot.diveGear == 3)
+check("snapshot carries the marine codex", diveSnapshot.marine["Sunlit Reef Pearl"] == true)
+check("snapshot carries the Ignis codex", diveSnapshot.ignis["Ignis Ruby"] == true)
+check("marine names are authored", Abyss.is_marine_gem("Vent Opal") == false and Abyss.is_marine_gem("Abyssal Opal") == true)
 
 print(string.format("%d checks failed", failures))
 if failures > 0 then

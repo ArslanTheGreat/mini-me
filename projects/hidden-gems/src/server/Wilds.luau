@@ -1,25 +1,15 @@
 --!strict
--- Amberdeep frontier: the open surface expansion beyond the quarry's south wall.
---
--- One continuous 960 x 720-stud ground plane connects nine readable biomes: the
--- original five plus Ashen Reach, Mossback Highlands, Glasswater Deeps and Skyreach.
--- The quarry's courtyard remains the arrival hub; the south arch opens onto a single
--- trail network, so players can walk from the quarry to the far north without a
--- teleport. All scenery is cloned from the existing CC0 KayKit registry.
+-- v57 biome-scene library. The v54 connected 960 x 720 frontier is retired:
+-- Archipelago.build mounts these same handcrafted scenes on seven separate islands.
+-- Only the builders are exported; the old connected-world build path is gone.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local MapKit = require(script.Parent:WaitForChild("MapKit"))
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local Sfx = require(Shared:WaitForChild("Sfx"))
 local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
-local SkyLayout = require(Shared:WaitForChild("SkyLayout"))
 local WildsLayout = require(Shared:WaitForChild("WildsLayout"))
 
-export type Build = {
-	folder: Folder,
-	veins: { Vector3 },
-	biomes: { string },
-}
 
 local MEADOW = Color3.fromRGB(73, 126, 77)
 local MEADOW_LIGHT = Color3.fromRGB(100, 156, 92)
@@ -121,80 +111,6 @@ local function tree(
 		collide = collide,
 		target = target,
 	})
-end
-
-local function build_ground(wilds: Instance)
-	local ground = folder(wilds, "Ground")
-	-- The original 480 x 320 wilds are the southern half of a 960 x 720 frontier. The
-	-- four ground panels leave a real open basin for Glasswater Deeps; Terrain water is
-	-- filled into that hole below. Top surfaces stay at y=0.05 so the quarry step is tiny.
-	part("WildsGroundWest", Vector3.new(740, 2.1, 720), Vector3.new(-110, -1, 360), MEADOW, Enum.Material.Grass, ground)
-	part("WildsGroundEast", Vector3.new(50, 2.1, 720), Vector3.new(455, -1, 360), MEADOW, Enum.Material.Grass, ground)
-	part("WildsGroundNorth", Vector3.new(170, 2.1, 540), Vector3.new(345, -1, 270), MEADOW, Enum.Material.Grass, ground)
-	part("WildsGroundSouth", Vector3.new(170, 2.1, 40), Vector3.new(345, -1, 700), MEADOW, Enum.Material.Grass, ground)
-
-	-- The reef basin is a real hole, not a blue decal on the grass. Its floor, four walls
-	-- and water fill are all server-built; the dock is the safe land entrance.
-	part("ReefFloor", Vector3.new(170, 2, 140), Vector3.new(345, -25, 610), SAND, Enum.Material.Sand, ground, true)
-	part("ReefWallWest", Vector3.new(4, 30, 140), Vector3.new(258, -15, 610), REEF, Enum.Material.Rock, ground, true)
-	part("ReefWallEast", Vector3.new(4, 30, 140), Vector3.new(432, -15, 610), REEF, Enum.Material.Rock, ground, true)
-	part("ReefWallNorth", Vector3.new(170, 30, 4), Vector3.new(345, -15, 538), REEF, Enum.Material.Rock, ground, true)
-	part("ReefWallSouth", Vector3.new(170, 30, 4), Vector3.new(345, -15, 682), REEF, Enum.Material.Rock, ground, true)
-
-	-- Biome fields overlap at their edges. Each sits at a distinct height so the
-	-- shared spans are layered, not coplanar; the trail is still the highest surface.
-	part("MeadowFloor", Vector3.new(190, 0.12, 120), Vector3.new(0, 0.03, 100), MEADOW_LIGHT, Enum.Material.Grass, ground, false)
-	part("PineFloor", Vector3.new(170, 0.12, 150), Vector3.new(-145, 0.06, 165), PINE, Enum.Material.Grass, ground, false)
-	part("LakeShore", Vector3.new(170, 0.12, 130), Vector3.new(145, 0.09, 160), SAND, Enum.Material.Sand, ground, false)
-	part("CanyonFloor", Vector3.new(230, 0.12, 110), Vector3.new(0, 0.12, 270), CANYON, Enum.Material.Sandstone, ground, false)
-	part("FrostFloor", Vector3.new(180, 0.12, 115), Vector3.new(-135, 0.15, 295), SNOW, Enum.Material.Snow, ground, false)
-	part("AshenFloor", Vector3.new(300, 0.12, 180), Vector3.new(0, 0.18, 470), ASHEN, Enum.Material.Basalt, ground, false)
-	part("MossbackFloor", Vector3.new(250, 0.12, 190), Vector3.new(-330, 0.18, 590), PINE, Enum.Material.Grass, ground, false)
-
-	-- The trail leaves the quarry's south arch through the cliff gap and enters the meadow.
-	part("QuarryTrail", Vector3.new(14, 0.3, 26), Vector3.new(0, 0.1, 46), SAND, Enum.Material.Sandstone, ground, true)
-	part("TrailThreshold", Vector3.new(20, 0.4, 4), Vector3.new(0, 0.14, 34.5), STONE_LIGHT, Enum.Material.Slate, ground, true)
-	MapKit.arch(wilds, "WildsGate", Vector3.new(0, 0, 35), 0, 18, 11, STONE_LIGHT)
-
-	-- A wide boardwalk runs from the land onto the basin. It is intentionally two studs
-	-- above the waterline so a player can choose to dive by stepping off.
-	part("GlasswaterDockDeck", Vector3.new(34, 0.8, 10), Vector3.new(250, 0.55, 604), Color3.fromRGB(102, 77, 53), Enum.Material.WoodPlanks, ground, true)
-	part("GlasswaterDockRamp", Vector3.new(12, 0.5, 10), Vector3.new(268, 0.35, 604), Color3.fromRGB(102, 77, 53), Enum.Material.WoodPlanks, ground, true)
-	for index, x in ipairs({ 238, 248, 258, 268 }) do
-		part("ReefDockPost_" .. index, Vector3.new(0.8, 5, 0.8), Vector3.new(x, -0.4, 599), Color3.fromRGB(72, 54, 38), Enum.Material.Wood, ground, true)
-		part("ReefDockPostBack_" .. index, Vector3.new(0.8, 5, 0.8), Vector3.new(x, -0.4, 609), Color3.fromRGB(72, 54, 38), Enum.Material.Wood, ground, true)
-	end
-
-	local terrain = workspace:FindFirstChildOfClass("Terrain")
-	if terrain then
-		-- Top at Y 0.15, just above the ground and below the 0.95-stud dock deck. The old
-		-- Y 2 surface would have submerged the boardwalk and left the player no dry way in.
-		-- Match the 170 x 140 wall opening exactly. The old 166 x 136 fill left a
-		-- two-stud dry trench between the water and every wall, deep enough to strand a
-		-- player at Y -24.
-		terrain:FillBlock(CFrame.new(345, -11.925, 610), Vector3.new(170, 24.15, 140), Enum.Material.Water)
-		terrain.WaterWaveSize = 0.35
-		terrain.WaterWaveSpeed = 5
-		terrain.WaterColor = Color3.fromRGB(72, 188, 204)
-	end
-end
-
-local function build_paths(wilds: Instance)
-	local paths = folder(wilds, "Trails")
-	for index, trail in WildsLayout.trails() do
-		-- Branches overlap their parent by a stud or two. A sub-millimetre rise per
-		-- segment keeps those overlaps from being exactly coplanar without a real step.
-		local frontier = trail.z > 390
-		part(
-			trail.id,
-			Vector3.new(trail.w, 0.22, trail.d),
-			Vector3.new(trail.x, 0.32 + index * 0.0008, trail.z),
-			if frontier then CANYON else SAND,
-			Enum.Material.Sandstone,
-			paths,
-			true
-		)
-	end
 end
 
 local function build_meadow(wilds: Instance, templates: MapKit.TemplateMap)
@@ -482,306 +398,21 @@ local function build_mossback(wilds: Instance, templates: MapKit.TemplateMap)
 	end
 end
 
-local function build_reef(wilds: Instance)
-	local reef = folder(wilds, "GlasswaterDeeps")
-	sign(reef, "ReefSign", Vector3.new(242, 0, 560), "GLASSWATER DEEPS", REEF_LIGHT)
-	local dome = part("ReefDome", Vector3.new(12, 12, 12), Vector3.new(345, -11, 610), REEF_LIGHT, Enum.Material.Glass, reef, false)
-	dome.Shape = Enum.PartType.Ball
-	dome.Transparency = 0.8
-	dome.CanQuery = false
-	local domeLight = Instance.new("PointLight")
-	domeLight.Range = 34
-	domeLight.Brightness = 1.1
-	domeLight.Color = REEF_LIGHT
-	domeLight.Parent = dome
-
-	for index, spec in ipairs({
-		{ 300, -20, 560, 11 }, { 380, -20, 560, 9 }, { 300, -20, 650, 10 },
-		{ 390, -20, 650, 13 }, { 345, -20, 680, 8 }, { 345, -20, 545, 7 },
-	}) do
-		MapKit.crystal(reef, string.format("ReefCoral_%02d", index), Vector3.new(spec[1], spec[2], spec[3]), REEF, spec[4] / 10, true, 5)
-	end
-	-- The Glasswing's chassis/cage reaches roughly Y -12.7. The old lintel bottom at
-	-- Y -13 left a 0.3-stud collision; this opening starts at Y -11.5 and the posts
-	-- reach up to Y -9, so the sub can actually pass under every arch.
-	for index, z in ipairs({ 570, 590, 630, 650 }) do
-		part("ReefArchPostA_" .. index, Vector3.new(3, 15, 3), Vector3.new(320, -16.5, z), REEF, Enum.Material.Rock, reef, true)
-		part("ReefArchPostB_" .. index, Vector3.new(3, 15, 3), Vector3.new(370, -16.5, z), REEF, Enum.Material.Rock, reef, true)
-		part("ReefArchLintel_" .. index, Vector3.new(53, 2, 3), Vector3.new(345, -10.5, z), REEF_LIGHT, Enum.Material.Rock, reef, true)
-	end
-	local bubbles = part("ReefBubbles", Vector3.new(2, 2, 2), Vector3.new(345, -20, 610), Color3.new(1, 1, 1), Enum.Material.SmoothPlastic, reef, false)
-	bubbles.Transparency = 1
-	local emitter = Instance.new("ParticleEmitter")
-	emitter.Name = "ReefBubbles"
-	emitter.Texture = "rbxasset://textures/particles/sparkles_main.dds"
-	emitter.Rate = 7
-	emitter.Lifetime = NumberRange.new(1.2, 2.4)
-	emitter.Speed = NumberRange.new(1, 3)
-	emitter.Size = NumberSequence.new(0.2)
-	emitter.Color = ColorSequence.new(REEF_LIGHT)
-	emitter.Parent = bubbles
-	play_ambient(reef, "ReefAmbience", Vector3.new(345, -10, 610), "WaterLap")
-end
-
-local function build_sky(wilds: Instance, templates: MapKit.TemplateMap)
-	local sky = folder(wilds, "Skyreach")
-	local problems = SkyLayout.validate()
-	if #problems > 0 then
-		warn("[wilds] sky plan failed: " .. table.concat(problems, "; "))
-	end
-	local dock = SkyLayout.dock()
-	sign(sky, "SkySign", Vector3.new(dock.x, dock.top, dock.z - 20), "SKYREACH", GOLD)
-	part(
-		"SkyDock",
-		Vector3.new(dock.w, 2, dock.d),
-		Vector3.new(dock.x, dock.top - 1, dock.z),
-		SKY_GRASS,
-		Enum.Material.Grass,
-		sky,
-		true
-	)
-	part(
-		"SkyDockStone",
-		Vector3.new(dock.w, 4, dock.d),
-		Vector3.new(dock.x, dock.top - 4, dock.z),
-		ROCK_DARK,
-		Enum.Material.Rock,
-		sky,
-		true
-	)
-	for _, island in SkyLayout.islands() do
-		part(
-			island.id,
-			Vector3.new(island.w, 2.4, island.d),
-			Vector3.new(island.x, island.top - 1.2, island.z),
-			SKY_GRASS,
-			Enum.Material.Grass,
-			sky,
-			true
-		)
-		part(
-			island.id .. "Rock",
-			Vector3.new(island.w * 0.8, 8, island.d * 0.8),
-			Vector3.new(island.x, island.top - 6.2, island.z),
-			ROCK_DARK,
-			Enum.Material.Rock,
-			sky,
-			true
-		)
-	end
-	for _, pine in SkyLayout.trees() do
-		tree(sky, templates, "ForestTreeYoung", Vector3.new(pine.x, pine.top, pine.z), pine.size, true)
-	end
-	for _, bridge in SkyLayout.bridges() do
-		part(
-			bridge.id,
-			Vector3.new(bridge.w, 1, bridge.d),
-			Vector3.new(bridge.x, bridge.top - 0.5, bridge.z),
-			SKY_GRASS,
-			Enum.Material.Grass,
-			sky,
-			true
-		)
-	end
-	sky_lift(sky, Vector3.new(0, 0.6, 580), Vector3.new(0, dock.top - 1, dock.z), "SkyLiftUp", "Ascend")
-	sky_lift(sky, Vector3.new(0, dock.top - 0.4, 650), Vector3.new(0, 0, 580), "SkyLiftDown", "Return")
-	play_ambient(sky, "SkyWind", Vector3.new(0, dock.top + 3, dock.z), "SkyWind")
-end
-
-local function build_cairn(wilds: Instance)
-	local cairn = folder(wilds, "WayfarersCairn")
-	local cairnX = 22
-	local stones = {
-		{ size = Vector3.new(12, 2, 11), y = 1 },
-		{ size = Vector3.new(9, 2, 8), y = 3 },
-		{ size = Vector3.new(6.5, 2, 6), y = 5 },
-		{ size = Vector3.new(4.5, 2, 4.2), y = 7 },
-		{ size = Vector3.new(2.6, 2, 2.6), y = 9 },
-	}
-	for index, spec in ipairs(stones) do
-		local stone = part(
-			string.format("CairnStone_%02d", index),
-			spec.size,
-			Vector3.new(cairnX, spec.y, 190),
-			if index % 2 == 0 then STONE_LIGHT else STONE,
-			Enum.Material.Rock,
-			cairn,
-			true
-		)
-		stone.CFrame = stone.CFrame * CFrame.Angles(0, math.rad(index * 23), 0)
-	end
-	part("CairnBeacon", Vector3.new(2.4, 4.5, 2.4), Vector3.new(cairnX, 12.3, 190), GOLD, Enum.Material.Neon, cairn, false)
-	local light = Instance.new("PointLight")
-	light.Range = 30
-	light.Brightness = 1.4
-	light.Color = GOLD
-	light.Parent = cairn.CairnBeacon
-
-	local board = part("CairnBoard", Vector3.new(10, 4, 0.5), Vector3.new(cairnX + 8, 5.2, 190), Color3.fromRGB(32, 38, 47), Enum.Material.Wood, cairn, false)
-	board.CanCollide = false
-	local billboard = Instance.new("BillboardGui")
-	billboard.Name = "CairnLabel"
-	billboard.Size = UDim2.fromOffset(230, 72)
-	billboard.StudsOffset = Vector3.new(0, 1.5, 0)
-	billboard.MaxDistance = 260
-	billboard.LightInfluence = 0
-	billboard.Parent = board
-	local label = Instance.new("TextLabel")
-	label.BackgroundTransparency = 1
-	label.Size = UDim2.fromScale(1, 1)
-	label.Font = Enum.Font.GothamBold
-	label.Text = "WAYFARER'S CAIRN\nNine biomes. Roam free."
-	label.TextColor3 = GOLD
-	label.TextSize = 12
-	label.TextWrapped = true
-	label.Parent = billboard
-end
-
-local function build_road_lanterns(wilds: Instance, templates: MapKit.TemplateMap)
-	local lights = folder(wilds, "TrailLanterns")
-	for index, z in ipairs({ 72, 112, 152, 192, 232, 272, 312 }) do
-		local side = if index % 2 == 0 then 1 else -1
-		local model = MapKit.place(lights, templates, {
-			key = "Lantern",
-			at = Vector3.new(side * 9, 0, z),
-			yaw = math.rad(if side > 0 then -90 else 90),
-			collide = false,
-			target = 2.2,
-		})
-		if model then
-			MapKit.glow(model, 16, Color3.fromRGB(255, 196, 112), GOLD)
-		end
-	end
-end
-
-local function build_edge_relief(wilds: Instance)
-	local relief = folder(wilds, "EdgeCliffs")
-	-- Visible rock ridges sit just inside the invisible hard limits, so the world ends
-	-- in a readable mountain rim instead of an unexplained invisible wall.
-	local ridgeZ = { 52, 92, 132, 172, 212, 252, 292, 332, 372, 412, 452, 492, 532, 572, 612, 652, 692 }
-	for index, z in ipairs(ridgeZ) do
-		local height = 14 + (index % 3) * 4
-		part(
-			string.format("WestRidge_%02d", index),
-			Vector3.new(18, height, 36),
-			Vector3.new(-471, height / 2, z),
-			if index % 2 == 0 then STONE else ROCK_DARK,
-			Enum.Material.Rock,
-			relief,
-			true
-		)
-		part(
-			string.format("EastRidge_%02d", index),
-			Vector3.new(18, height + 2, 36),
-			Vector3.new(471, (height + 2) / 2, z),
-			if index % 2 == 0 then ROCK_DARK else STONE,
-			Enum.Material.Rock,
-			relief,
-			true
-		)
-	end
-	for index, x in ipairs({ -420, -336, -252, -168, -84, 0, 84, 168, 252, 336, 420 }) do
-		local height = 15 + (index % 4) * 3
-		part(
-			string.format("NorthRidge_%02d", index),
-			Vector3.new(38, height, 18),
-			Vector3.new(x, height / 2, 710),
-			if index % 2 == 0 then STONE_LIGHT else STONE,
-			Enum.Material.Rock,
-			relief,
-			true
-		)
-	end
-	-- South shoulder: the quarry wall closes the middle; these close the open flanks.
-	part("SouthRidgeWest", Vector3.new(188, 13, 18), Vector3.new(-132, 6.5, 41), ROCK_DARK, Enum.Material.Rock, relief, true)
-	part("SouthRidgeEast", Vector3.new(188, 13, 18), Vector3.new(132, 6.5, 41), ROCK_DARK, Enum.Material.Rock, relief, true)
-	part("SouthRidgeFarWest", Vector3.new(240, 13, 18), Vector3.new(-360, 6.5, 41), ROCK_DARK, Enum.Material.Rock, relief, true)
-	part("SouthRidgeFarEast", Vector3.new(240, 13, 18), Vector3.new(360, 6.5, 41), ROCK_DARK, Enum.Material.Rock, relief, true)
-end
-
-local function build_edge_guard(wilds: Instance)
-	local guard = folder(wilds, "EdgeGuard")
-	-- Invisible hard limits keep roving players on the ground plane. The south limit is
-	-- split so the quarry trail still passes through x = -10..10.
-	local walls = {
-		part("NorthEdge", Vector3.new(960, 30, 3), Vector3.new(0, 15, 713), ROCK_DARK, Enum.Material.Rock, guard, true),
-		part("SouthEdgeWest", Vector3.new(230, 30, 3), Vector3.new(-125, 15, 37), ROCK_DARK, Enum.Material.Rock, guard, true),
-		part("SouthEdgeEast", Vector3.new(230, 30, 3), Vector3.new(125, 15, 37), ROCK_DARK, Enum.Material.Rock, guard, true),
-		part("SouthEdgeFarWest", Vector3.new(240, 30, 3), Vector3.new(-360, 15, 37), ROCK_DARK, Enum.Material.Rock, guard, true),
-		part("SouthEdgeFarEast", Vector3.new(240, 30, 3), Vector3.new(360, 15, 37), ROCK_DARK, Enum.Material.Rock, guard, true),
-		part("WestEdge", Vector3.new(3, 30, 720), Vector3.new(-478, 15, 360), ROCK_DARK, Enum.Material.Rock, guard, true),
-		part("EastEdge", Vector3.new(3, 30, 720), Vector3.new(478, 15, 360), ROCK_DARK, Enum.Material.Rock, guard, true),
-	}
-	for _, wall in walls do
-		wall.Transparency = 1
-		wall.CanQuery = false
-	end
-end
-
-function build(parent: Instance, templates: MapKit.TemplateMap): Build
-	local wilds = Instance.new("Folder")
-	wilds.Name = "VerdantWilds"
-	wilds:SetAttribute("TerritoryId", "quarry")
-	wilds:SetAttribute("TerritoryName", "Verdant Wilds")
-	wilds:SetAttribute("BiomeCount", 9)
-	wilds:SetAttribute("FrontierSizeX", 960)
-	wilds:SetAttribute("FrontierSizeZ", 720)
-	wilds:SetAttribute("TravelModes", "land,water,sky")
-	wilds.Parent = parent
-
-	local layout_problems = WildsLayout.validate()
-	if #layout_problems > 0 then
-		warn("[wilds] route plan failed: " .. table.concat(layout_problems, "; "))
-	end
-
-	build_ground(wilds)
-	build_paths(wilds)
-	build_meadow(wilds, templates)
-	build_pines(wilds, templates)
-	build_lake(wilds, templates)
-	build_canyon(wilds)
-	build_frost(wilds, templates)
-	build_ashen(wilds)
-	build_mossback(wilds, templates)
-	build_reef(wilds)
-	build_sky(wilds, templates)
-	build_cairn(wilds)
-	build_road_lanterns(wilds, templates)
-	-- One ambient anchor per outdoor biome. Pines, Lake and Mossback used to be silent
-	-- despite having signs and landmarks; these beds make the whole walk audible.
-	play_ambient(wilds, "MeadowBirds", Vector3.new(0, 1, 100), "ForestBirds")
-	play_ambient(wilds, "PineBirds", Vector3.new(-150, 1, 160), "ForestBirds")
-	play_ambient(wilds, "LakeWater", Vector3.new(144, 1, 166), "WaterLap")
-	play_ambient(wilds, "CanyonWind", Vector3.new(0, 1, 270), "CanyonWind")
-	play_ambient(wilds, "FrostWind", Vector3.new(-135, 1, 295), "FrostWind")
-	play_ambient(wilds, "MossbackWind", Vector3.new(-330, 1, 590), "CanyonWind")
-	build_edge_relief(wilds)
-	build_edge_guard(wilds)
-
-	local veins = {
-		Vector3.new(18, 0, 76),
-		Vector3.new(-140, 0, 136),
-		Vector3.new(66, 0, 110),
-		Vector3.new(22, 0, 252),
-		Vector3.new(-150, 0, 272),
-		Vector3.new(72, 0, 220),
-		Vector3.new(58, 0, 430),
-		Vector3.new(-62, 0, 540),
-		Vector3.new(-300, 0, 620),
-		Vector3.new(-360, 0, 540),
-		Vector3.new(300, -20, 570),
-		Vector3.new(390, -20, 640),
-	}
-	-- The sky seams and their island surface heights live in SkyLayout, not in a second
-	-- literal list here. That keeps the vein, pine and bridge plan on one source.
-	for _, vein in SkyLayout.veins() do
-		table.insert(veins, Vector3.new(vein.x, vein.top, vein.z))
-	end
-	return {
-		folder = wilds,
-		biomes = { "Gateway Meadow", "Whispering Pines", "Sunken Lake", "Redstone Canyon", "Frost Ridge", "Ashen Reach", "Mossback Highlands", "Glasswater Deeps", "Skyreach" },
-		veins = veins,
-	}
-end
-
-return { build = build }
+return {
+	-- v57 reuses these v54 handcrafted biome scenes on separate islands. Each builder
+	-- still owns its furniture and landmarks; the archipelago supplies the land, sea
+	-- and sky around them.
+	builders = {
+		meadow = build_meadow,
+		pines = build_pines,
+		lake = build_lake,
+		canyon = function(parent: Instance, _templates: MapKit.TemplateMap)
+			build_canyon(parent)
+		end,
+		frost = build_frost,
+		ashen = function(parent: Instance, _templates: MapKit.TemplateMap)
+			build_ashen(parent)
+		end,
+		mossback = build_mossback,
+	},
+}

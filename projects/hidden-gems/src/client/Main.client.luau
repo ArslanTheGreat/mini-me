@@ -13,17 +13,23 @@ local Atlas = require(Shared:WaitForChild("Atlas"))
 local Mining = require(Shared:WaitForChild("Mining"))
 local MuseLayout = require(Shared:WaitForChild("MuseLayout"))
 local Muses = require(Shared:WaitForChild("Muses"))
+local MuseSpotlight = require(Shared:WaitForChild("MuseSpotlight"))
 local CardDeck = require(script.Parent:WaitForChild("CardDeck"))
 local CharacterIK = require(script.Parent:WaitForChild("CharacterIK"))
 local CutsceneController = require(script.Parent:WaitForChild("CutsceneController"))
 local DepthAtmosphere = require(script.Parent:WaitForChild("DepthAtmosphere"))
+local AbyssAtmosphere = require(script.Parent:WaitForChild("AbyssAtmosphere"))
 local FieldGuide = require(script.Parent:WaitForChild("FieldGuide"))
 local HitFeedback = require(script.Parent:WaitForChild("HitFeedback"))
 local MiningRhythm = require(script.Parent:WaitForChild("MiningRhythm"))
-local MuseCompanion = require(script.Parent:WaitForChild("MuseCompanion"))
+local AbyssHUD = require(script.Parent:WaitForChild("AbyssHUD"))
+local MuseNameplates = require(script.Parent:WaitForChild("MuseNameplates"))
+local MythicalReveal = require(script.Parent:WaitForChild("MythicalReveal"))
 local PartyTrail = require(script.Parent:WaitForChild("PartyTrail"))
 local PickaxeAnimator = require(script.Parent:WaitForChild("PickaxeAnimator"))
+local StartScreen = require(script.Parent:WaitForChild("StartScreen"))
 local ToolAnimator = require(script.Parent:WaitForChild("ToolAnimator"))
+local VehicleControls = require(script.Parent:WaitForChild("VehicleControls"))
 local ZoneSoundscape = require(script.Parent:WaitForChild("ZoneSoundscape"))
 local Sfx = require(Shared:WaitForChild("Sfx"))
 local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
@@ -58,6 +64,7 @@ gui.ResetOnSpawn = false
 -- Respect the Roblox topbar and device safe area instead of drawing underneath it.
 gui.IgnoreGuiInset = false
 gui.DisplayOrder = 10
+gui.Enabled = false
 gui.Parent = playerGui
 
 local function make_label(
@@ -889,6 +896,11 @@ local function build_gallery(): ()
 			table.insert(order, gem)
 		end
 	end
+	local spotlightIds: { string } = {}
+	for _, gem in order do
+		table.insert(spotlightIds, gem.id)
+	end
+	local spotlight = MuseSpotlight.for_day(MuseSpotlight.day_number(os.time()), spotlightIds)
 	for index, gem in order do
 		local isFound = found[gem.id] == true
 		local isMuse = selected == gem.id
@@ -972,8 +984,13 @@ local function build_gallery(): ()
 		)
 		bondLabel.ZIndex = 83
 
-		if isMuse then
+		if isMuse and gem.id ~= spotlight then
 			local tag = make_label(card, "MUSE", UDim2.fromOffset(cardWidth - 58, 12), UDim2.fromOffset(44, 12), GOLD, 9, Enum.Font.GothamBlack)
+			tag.TextXAlignment = Enum.TextXAlignment.Right
+			tag.ZIndex = 86
+		end
+		if gem.id == spotlight then
+			local tag = make_label(card, "SPOTLIGHT", UDim2.fromOffset(cardWidth - 78, 12), UDim2.fromOffset(64, 12), GOLD, 9, Enum.Font.GothamBlack)
 			tag.TextXAlignment = Enum.TextXAlignment.Right
 			tag.ZIndex = 86
 		end
@@ -1870,10 +1887,14 @@ CardDeck.start()
 CharacterIK.start()
 CutsceneController.start()
 DepthAtmosphere.start()
+AbyssAtmosphere.start()
 HitFeedback.start()
 PartyTrail.start()
-MuseCompanion.start()
-ToolAnimator.start()
+AbyssHUD.start()
+	MuseNameplates.start()
+	MythicalReveal.start()
+	ToolAnimator.start()
+VehicleControls.start()
 ZoneSoundscape.start()
 FieldGuide.start()
 MiningRhythm.start()
@@ -1894,8 +1915,26 @@ player:GetAttributeChangedSignal("Territory"):Connect(function()
 	end
 end)
 
-task.delay(1, function()
-	if number_attribute("Collection", 0) == 0 then
-		show_toast("Click a glowing vein until it shatters to find your first gem")
-	end
+local start_ok, start_err = pcall(function()
+	StartScreen.create({
+		playerGui = playerGui,
+		player = player,
+		audio = audio,
+		onPlay = function()
+			gui.Enabled = true
+			task.delay(0.5, function()
+				if number_attribute("Collection", 0) == 0 then
+					show_toast("Click a glowing vein until it shatters to find your first gem")
+				end
+			end)
+		end,
+	})
 end)
+if not start_ok then
+	local broken_start = playerGui:FindFirstChild("HiddenGemsStart")
+	if broken_start then
+		broken_start:Destroy()
+	end
+	gui.Enabled = true
+	warn("[HiddenGems] start screen unavailable; HUD shown directly: " .. tostring(start_err))
+end

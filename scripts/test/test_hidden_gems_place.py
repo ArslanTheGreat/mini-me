@@ -75,7 +75,7 @@ class HiddenGemsPlaceTests(unittest.TestCase):
         self.assertIn("FallbackSpawn", boot)
         self.assertIn("StaticMap", boot)
         self.assertIn("Players.CharacterAutoLoads = true", boot)
-        self.assertIn("PickaxeFactory.new(pickaxe_template, level)", boot)
+        self.assertIn("PickaxeFactory.new(pickaxe_templates[tier.id] or pickaxe_template, level)", boot)
         self.assertIn("EquipTool", boot)
         self.assertIn("tool.Activated", boot)
         self.assertIn("LoadCharacter", boot)

@@ -237,9 +237,9 @@ class AtlasBootTests(unittest.TestCase):
             'require(script.Parent:WaitForChild("HollowLanterns"))',
             'require(script.Parent:WaitForChild("LostMeridian"))',
             "local BUILD_VERSION = Configs.buildVersion",
-            'require(script.Parent:WaitForChild("Wilds"))',
+            'require(script.Parent:WaitForChild("Archipelago"))',
             'require(script.Parent:WaitForChild("DayNight"))',
-            "Wilds.build",
+            "Archipelago.build",
             "DayNight.apply(0.18)",
             "DayNight.start(420, 0.18)",
             "Atlas.can_enter(destination, state.pickaxe)",
@@ -280,7 +280,7 @@ class AtlasBootTests(unittest.TestCase):
         self.assertIn("deposit.material = Atlas.material(deposit.territory, rarity)", text)
         self.assertIn("Mining.gem(rarity, deposit.territory)", text)
         self.assertIn("Mining.gem(deposit.rarity, deposit.territory)", text)
-        self.assertIn("deposit.barLabel.Text = string.format(\"%s vein  %d/%d\", deposit.material", text)
+        self.assertIn("deposit.barLabel.Text = string.format(\"%s vein  %d/%d\", deposit.abyssGem or deposit.material", text)
         self.assertIn("territory = territory,", text)
         self.assertIn('deposit.core:SetAttribute("TerritoryId", deposit.territory)', text)
 
@@ -335,7 +335,7 @@ class AtlasBootTests(unittest.TestCase):
             "meridian_vein_bars",
             "hollow_solid_parts",
             "meridian_solid_parts",
-            "fifty veins after boot",
+            "fifty-four veins after boot",
             "each expedition adds six veins",
             "five expedition gates are built",
             "every atlas destination has a gate",
@@ -346,18 +346,19 @@ class AtlasBootTests(unittest.TestCase):
             "meridian hall has both stairs and a landing",
             "meridian hazard line is below the walkable hall",
             "meridian overlook has a walk-on entrance",
-            "quarry and wilds keep twenty veins and twenty HP bars",
+            "quarry and islands keep 24 veins and 24 HP bars",
             "south wall opens onto the wilds",
-            "Verdant Wilds has nine biomes and fourteen veins",
-            "wilds has nine named biome signs, an arch and a cairn",
-            "wilds has a visible mountain rim and a built trail network",
+            "Glasswater Archipelago has nine biomes and eighteen island veins",
+            "the islands have seven signs, a Wayfarer gate and a cairn",
+            "seven land islands, Skyreach, ocean and dock network are built",
+            "seven vehicle blueprints include a four-seat water ferry",
             "live day/night loop advances the clock",
             "fresh server starts in daylight",
             "day/night phase and open atmosphere are live",
-            "exactly 181 positional sound instances",
+            "exactly 205 positional sound instances",
         ):
             self.assertIn(needle, text)
-        self.assertIn("count = 57", text)
+        self.assertIn("count = 65", text)
         self.assertIn("count = 3", text)
 
 
@@ -438,38 +439,35 @@ class VerdantWildsTests(unittest.TestCase):
         self.assertIn('model:IsA("Model") and model.Name == "CrystalVein"', text)
         self.assertNotIn("world:GetChildren()", text)
 
-    def test_wilds_has_nine_biomes_fourteen_veins_and_one_gate(self) -> None:
+    def test_wilds_builder_library_serves_seven_land_scenes(self) -> None:
         text = WILDS.read_text(encoding="utf-8")
+        self.assertIn("builders = {", text)
         self.assertIn('require(Shared:WaitForChild("WildsLayout"))', text)
-        self.assertIn("WildsLayout.validate()", text)
-        self.assertIn("WildsLayout.trails()", text)
         self.assertIn("WildsLayout.mesas()", text)
-        self.assertIn("EdgeCliffs", text)
-        for biome in (
-            "GATEWAY MEADOW",
-            "WHISPERING PINES",
-            "SUNKEN LAKE",
-            "REDSTONE CANYON",
-            "FROST RIDGE",
-            "ASHEN REACH",
-            "MOSSBACK HIGHLANDS",
-            "GLASSWATER DEEPS",
-            "SKYREACH",
+        for obsolete in (
+            "function build(parent",
+            "build_ground",
+            "build_paths",
+            "build_reef",
+            "build_sky",
+            "build_cairn",
+            "build_road_lanterns",
+            "build_edge_relief",
+            "build_edge_guard",
+            "export type Build",
+            "SkyLayout",
         ):
-            self.assertIn(biome, text)
-        self.assertIn("Vector3.new(740, 2.1, 720)", text)
-        self.assertIn("terrain:FillBlock", text)
-        self.assertIn('wilds:SetAttribute("BiomeCount", 9)', text)
-        self.assertIn('wilds:SetAttribute("FrontierSizeX", 960)', text)
-        self.assertIn('"WildsGate"', text)
-        self.assertIn('"WayfarersCairn"', text)
-        vein_block = _between(text, "veins = {", "},")
-        # Twelve land/reef literals plus the one dynamic SkyLayout insert; SkyLayout.spec
-        # pins the two sky seams, so the runtime total still matches the fourteen-vein
-        # contract without repeating their coordinates in this server file.
-        self.assertEqual(vein_block.count("Vector3.new("), 13)
-        self.assertIn("SkyLayout.veins()", vein_block)
-        self.assertIn("table.insert(veins", vein_block)
+            self.assertNotIn(obsolete, text)
+        for builder in (
+            "meadow = build_meadow",
+            "pines = build_pines",
+            "lake = build_lake",
+            "canyon = function",
+            "frost = build_frost",
+            "ashen = function",
+            "mossback = build_mossback",
+        ):
+            self.assertIn(builder, text)
         self.assertNotIn("rbxassetid://", text)
 
     def test_route_plan_is_pure_and_proves_connectivity(self) -> None:

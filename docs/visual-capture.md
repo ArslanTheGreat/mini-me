@@ -6,6 +6,108 @@ viewport, or take a Roblox screenshot. Studio's MCP server is a **local stdio pr
 the PC, not an HTTP URL. The new client in this repo replaces the old edit-only recording
 scaffold with a real Play-mode run.
 
+## Let the cloud agent see your Studio (bridge + tunnel)
+
+A cloud agent can only look at the game if the Studio MCP server has a URL. The bridge in
+[`scripts/playtest/mcp_http_bridge.py`](../scripts/playtest/mcp_http_bridge.py) is that URL:
+it keeps Studio's stdio process on your PC and forwards the tools over local HTTP.
+
+**On the PC**, with the built place open in Studio and MCP enabled, double-click
+`scripts\playtest\start_capture.cmd`, or run:
+
+```powershell
+py -3 scripts\playtest\start_capture.py
+```
+
+It makes a random token, starts the bridge on `127.0.0.1:8787`, starts `cloudflared`, waits
+for the public URL, and prints the two values. It also writes them to
+`captures\bridge-secrets.txt` (gitignored). Save them in
+**Freebuff → Settings → Project settings → Secrets** as `ROBLOX_MCP_BRIDGE_URL` and
+`ROBLOX_MCP_BRIDGE_TOKEN`. Do not paste either value into the chat. Keep the window open;
+Ctrl+C stops both. If `cloudflared` is missing, install it with
+`winget install --id Cloudflare.cloudflared`. Then send the agent a message: project secrets
+reach its commands only from the next message.
+
+Check the whole path before you save the values:
+
+```powershell
+py -3 scripts\playtest\mcp_http_bridge.py check
+```
+
+It prints the tool count, whether `screen_capture` is present, the connected Studio and its
+state. `check` and `capture` read `ROBLOX_MCP_BRIDGE_URL` and `ROBLOX_MCP_BRIDGE_TOKEN` from
+the environment, so no secret goes on the command line. The agent then runs:
+
+```bash
+python3 scripts/playtest/mcp_http_bridge.py capture --out captures/start-screen --play --click-play
+```
+
+Manual alternative, if you want two terminals:
+
+```powershell
+$env:ROBLOX_MCP_BRIDGE_TOKEN = "<a long random secret>"
+py -3 scripts\playtest\mcp_http_bridge.py serve --port 8787
+cloudflared tunnel --url http://127.0.0.1:8787
+```
+
+What the agent gets back: `01-start-screen`, `02-start-screen-settled`, `03-after-play`,
+`04-hud` PNGs and `capture-report.json` with the console output, the Play button rectangle it
+clicked, and whether `HiddenGemsStart` was gone while `HiddenGemsHUD.Enabled` was true. That
+is how the title screen, the pop and the Play handoff can be checked without a screenshot
+from you.
+
+For anything other than the title screen, `look` takes N plain viewport shots after Play:
+
+```bash
+python3 scripts/playtest/mcp_http_bridge.py look --out captures/look --play --shots 4
+```
+
+Use it after a Luau call moves the camera or the character, so the agent can inspect the
+pickaxe, a vein or a HUD state it just changed.
+
+For motion, `clip` records a short playtest video:
+
+```bash
+python3 scripts/playtest/mcp_http_bridge.py clip --out captures/clip --play --click-play --seconds 6
+```
+
+`--click-play` presses the title button first, so the clip shows the game, not only the title
+screen. Leave it off to record the start-screen animation.
+
+Studio writes the clip on your PC. The bridge reads that file and sends it to the agent, so
+the agent gets a `clip-1.mp4` it can open. The bridge uses Studio's `video_capture` tool when
+the build has one, and falls back to a video argument on `screen_capture`. `clip-report.json`
+records the tool arguments and
+the schema keys of your Studio build. If your build uses another argument name, pass it with
+`--arg key=value` (for example `--arg record_video=true`).
+
+Safety of that tunnel, read before you run it:
+
+- the bridge refuses to start without `--token`, and answers `401` without it;
+- it binds `127.0.0.1`, so only the tunnel reaches it;
+- `save_place` stays blocked unless you pass `--allow-save`, so a test cannot save over the
+  published place;
+- anyone who has both the URL and the token can run Luau and drive Studio, so stop the
+  tunnel and the bridge with Ctrl+C when the session ends;
+- a quick tunnel is a throwaway hostname, not a service to leave running.
+
+Verified on this host: `start_capture.py` starts the bridge and a fake tunnel, writes the
+secrets file, and stops both on Ctrl+C; `check` reports the tools and the Studio; `capture`
+writes four PNGs, `look` writes N shots, and `clip` inlines a local video file into a saved
+MP4, all against a fake stdio MCP server. `401` without a token and the `save_place` refusal
+still hold. No real Studio handshake, real tunnel or real Studio video has been run from
+here.
+
+**If you would rather not open a tunnel**, run the same capture on the PC and attach the
+PNGs to the chat:
+
+```powershell
+py -3 scripts\playtest\studio_mcp_capture.py --out "captures\playtest"
+# or, for the start screen only:
+py -3 scripts\playtest\mcp_http_bridge.py capture --url http://127.0.0.1:8787 --token <secret> `
+  --out captures\start-screen --play --click-play
+```
+
 ## What the client does
 
 [`scripts/playtest/studio_mcp_capture.py`](../scripts/playtest/studio_mcp_capture.py) launches

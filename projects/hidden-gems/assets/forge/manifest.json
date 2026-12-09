@@ -1,0 +1,958 @@
+{
+  "version": "v59",
+  "generated_by": "scripts/world_forge/build_catalog.py",
+  "asset_count": 116,
+  "families": {
+    "gem": 21,
+    "card": 12,
+    "muse": 12,
+    "creature": 9,
+    "boss": 1,
+    "character": 14,
+    "machine": 7,
+    "tool": 11,
+    "place": 21,
+    "structure": 8
+  },
+  "coverage": {
+    "gems": 21,
+    "creatures": 10,
+    "characters": 14,
+    "machines": 7,
+    "tools": 11,
+    "places": 21,
+    "structures": 8,
+    "cards": 12,
+    "muses": 12
+  },
+  "entries": [
+    {
+      "id": "gem_abyssal_opal",
+      "family": "gem",
+      "name": "Abyssal Opal",
+      "runtime": "AbyssWorld.build_seam",
+      "sheet": "assets/specs/forge/gem/gem_abyssal_opal.md",
+      "meshable": true
+    },
+    {
+      "id": "gem_amara",
+      "family": "gem",
+      "name": "Amara",
+      "runtime": "Boot.make_deposit",
+      "sheet": "assets/specs/forge/gem/gem_amara.md",
+      "meshable": true
+    },
+    {
+      "id": "gem_aster",
+      "family": "gem",
+      "name": "Aster",
+      "runtime": "Boot.make_deposit",
+      "sheet": "assets/specs/forge/gem/gem_aster.md",
+      "meshable": true
+    },
+    {
+      "id": "gem_auric",
+      "family": "gem",
+      "name": "Auric",
+      "runtime": "Boot.make_deposit",
+      "sheet": "assets/specs/forge/gem/gem_auric.md",
+      "meshable": true
+    },
+    {
+      "id": "gem_cinder",
+      "family": "gem",
+      "name": "Cinder",
+      "runtime": "Boot.make_deposit",
+      "sheet": "assets/specs/forge/gem/gem_cinder.md",
+      "meshable": true
+    },
+    {
+      "id": "gem_halcyon",
+      "family": "gem",
+      "name": "Halcyon",
+      "runtime": "Boot.make_deposit",
+      "sheet": "assets/specs/forge/gem/gem_halcyon.md",
+      "meshable": true
+    },
+    {
+      "id": "gem_ignis_ruby",
+      "family": "gem",
+      "name": "Ignis Ruby",
+      "runtime": "AbyssWorld.build_seam",
+      "sheet": "assets/specs/forge/gem/gem_ignis_ruby.md",
+      "meshable": true
+    },
+    {
+      "id": "gem_juno",
+      "family": "gem",
+      "name": "Juno",
+      "runtime": "Boot.make_deposit",
+      "sheet": "assets/specs/forge/gem/gem_juno.md",
+      "meshable": true
+    },
+    {
+      "id": "gem_kelp_amber",
+      "family": "gem",
+      "name": "Kelp Amber",
+      "runtime": "AbyssWorld.build_seam",
+      "sheet": "assets/specs/forge/gem/gem_kelp_amber.md",
+      "meshable": true
+    },
+    {
+      "id": "gem_lumen",
+      "family": "gem",
+      "name": "Lumen",
+      "runtime": "Boot.make_deposit",
+      "sheet": "assets/specs/forge/gem/gem_lumen.md",
+      "meshable": true
+    },
+    {
+      "id": "gem_magma_heart_diamond",
+      "family": "gem",
+      "name": "Magma Heart Diamond",
+      "runtime": "AbyssWorld.build_seam",
+      "sheet": "assets/specs/forge/gem/gem_magma_heart_diamond.md",
+      "meshable": true
+    },
+    {
+      "id": "gem_mica",
+      "family": "gem",
+      "name": "Mica",
+      "runtime": "Boot.make_deposit",
+      "sheet": "assets/specs/forge/gem/gem_mica.md",
+      "meshable": true
+    },
+    {
+      "id": "gem_obsidian_shard",
+      "family": "gem",
+      "name": "Obsidian Shard",
+      "runtime": "AbyssWorld.build_seam",
+      "sheet": "assets/specs/forge/gem/gem_obsidian_shard.md",
+      "meshable": true
+    },
+    {
+      "id": "gem_petra",
+      "family": "gem",
+      "name": "Petra",
+      "runtime": "Boot.make_deposit",
+      "sheet": "assets/specs/forge/gem/gem_petra.md",
+      "meshable": true
+    },
+    {
+      "id": "gem_reef_pearl",
+      "family": "gem",
+      "name": "Sunlit Reef Pearl",
+      "runtime": "AbyssWorld.build_seam",
+      "sheet": "assets/specs/forge/gem/gem_reef_pearl.md",
+      "meshable": true
+    },
+    {
+      "id": "gem_ruin_garnet",
+      "family": "gem",
+      "name": "Ruin Garnet",
+      "runtime": "AbyssWorld.build_seam",
+      "sheet": "assets/specs/forge/gem/gem_ruin_garnet.md",
+      "meshable": true
+    },
+    {
+      "id": "gem_sable",
+      "family": "gem",
+      "name": "Sable",
+      "runtime": "Boot.make_deposit",
+      "sheet": "assets/specs/forge/gem/gem_sable.md",
+      "meshable": true
+    },
+    {
+      "id": "gem_selene",
+      "family": "gem",
+      "name": "Selene",
+      "runtime": "Boot.make_deposit",
+      "sheet": "assets/specs/forge/gem/gem_selene.md",
+      "meshable": true
+    },
+    {
+      "id": "gem_trench_sapphire",
+      "family": "gem",
+      "name": "Trench Sapphire",
+      "runtime": "AbyssWorld.build_seam",
+      "sheet": "assets/specs/forge/gem/gem_trench_sapphire.md",
+      "meshable": true
+    },
+    {
+      "id": "gem_twilight_aquamarine",
+      "family": "gem",
+      "name": "Twilight Aquamarine",
+      "runtime": "AbyssWorld.build_seam",
+      "sheet": "assets/specs/forge/gem/gem_twilight_aquamarine.md",
+      "meshable": true
+    },
+    {
+      "id": "gem_vesper",
+      "family": "gem",
+      "name": "Vesper",
+      "runtime": "Boot.make_deposit",
+      "sheet": "assets/specs/forge/gem/gem_vesper.md",
+      "meshable": true
+    },
+    {
+      "id": "card_amara",
+      "family": "card",
+      "name": "Amara Inspect Card",
+      "runtime": "CardDeck.luau",
+      "sheet": "assets/specs/forge/card/card_amara.md",
+      "meshable": false
+    },
+    {
+      "id": "card_aster",
+      "family": "card",
+      "name": "Aster Inspect Card",
+      "runtime": "CardDeck.luau",
+      "sheet": "assets/specs/forge/card/card_aster.md",
+      "meshable": false
+    },
+    {
+      "id": "card_auric",
+      "family": "card",
+      "name": "Auric Inspect Card",
+      "runtime": "CardDeck.luau",
+      "sheet": "assets/specs/forge/card/card_auric.md",
+      "meshable": false
+    },
+    {
+      "id": "card_cinder",
+      "family": "card",
+      "name": "Cinder Inspect Card",
+      "runtime": "CardDeck.luau",
+      "sheet": "assets/specs/forge/card/card_cinder.md",
+      "meshable": false
+    },
+    {
+      "id": "card_halcyon",
+      "family": "card",
+      "name": "Halcyon Inspect Card",
+      "runtime": "CardDeck.luau",
+      "sheet": "assets/specs/forge/card/card_halcyon.md",
+      "meshable": false
+    },
+    {
+      "id": "card_juno",
+      "family": "card",
+      "name": "Juno Inspect Card",
+      "runtime": "CardDeck.luau",
+      "sheet": "assets/specs/forge/card/card_juno.md",
+      "meshable": false
+    },
+    {
+      "id": "card_lumen",
+      "family": "card",
+      "name": "Lumen Inspect Card",
+      "runtime": "CardDeck.luau",
+      "sheet": "assets/specs/forge/card/card_lumen.md",
+      "meshable": false
+    },
+    {
+      "id": "card_mica",
+      "family": "card",
+      "name": "Mica Inspect Card",
+      "runtime": "CardDeck.luau",
+      "sheet": "assets/specs/forge/card/card_mica.md",
+      "meshable": false
+    },
+    {
+      "id": "card_petra",
+      "family": "card",
+      "name": "Petra Inspect Card",
+      "runtime": "CardDeck.luau",
+      "sheet": "assets/specs/forge/card/card_petra.md",
+      "meshable": false
+    },
+    {
+      "id": "card_sable",
+      "family": "card",
+      "name": "Sable Inspect Card",
+      "runtime": "CardDeck.luau",
+      "sheet": "assets/specs/forge/card/card_sable.md",
+      "meshable": false
+    },
+    {
+      "id": "card_selene",
+      "family": "card",
+      "name": "Selene Inspect Card",
+      "runtime": "CardDeck.luau",
+      "sheet": "assets/specs/forge/card/card_selene.md",
+      "meshable": false
+    },
+    {
+      "id": "card_vesper",
+      "family": "card",
+      "name": "Vesper Inspect Card",
+      "runtime": "CardDeck.luau",
+      "sheet": "assets/specs/forge/card/card_vesper.md",
+      "meshable": false
+    },
+    {
+      "id": "muse_amara",
+      "family": "muse",
+      "name": "Amara Muse Spirit",
+      "runtime": "MuseCompanion.luau",
+      "sheet": "assets/specs/forge/muse/muse_amara.md",
+      "meshable": true
+    },
+    {
+      "id": "muse_aster",
+      "family": "muse",
+      "name": "Aster Muse Spirit",
+      "runtime": "MuseCompanion.luau",
+      "sheet": "assets/specs/forge/muse/muse_aster.md",
+      "meshable": true
+    },
+    {
+      "id": "muse_auric",
+      "family": "muse",
+      "name": "Auric Muse Spirit",
+      "runtime": "MuseCompanion.luau",
+      "sheet": "assets/specs/forge/muse/muse_auric.md",
+      "meshable": true
+    },
+    {
+      "id": "muse_cinder",
+      "family": "muse",
+      "name": "Cinder Muse Spirit",
+      "runtime": "MuseCompanion.luau",
+      "sheet": "assets/specs/forge/muse/muse_cinder.md",
+      "meshable": true
+    },
+    {
+      "id": "muse_halcyon",
+      "family": "muse",
+      "name": "Halcyon Muse Spirit",
+      "runtime": "MuseCompanion.luau",
+      "sheet": "assets/specs/forge/muse/muse_halcyon.md",
+      "meshable": true
+    },
+    {
+      "id": "muse_juno",
+      "family": "muse",
+      "name": "Juno Muse Spirit",
+      "runtime": "MuseCompanion.luau",
+      "sheet": "assets/specs/forge/muse/muse_juno.md",
+      "meshable": true
+    },
+    {
+      "id": "muse_lumen",
+      "family": "muse",
+      "name": "Lumen Muse Spirit",
+      "runtime": "MuseCompanion.luau",
+      "sheet": "assets/specs/forge/muse/muse_lumen.md",
+      "meshable": true
+    },
+    {
+      "id": "muse_mica",
+      "family": "muse",
+      "name": "Mica Muse Spirit",
+      "runtime": "MuseCompanion.luau",
+      "sheet": "assets/specs/forge/muse/muse_mica.md",
+      "meshable": true
+    },
+    {
+      "id": "muse_petra",
+      "family": "muse",
+      "name": "Petra Muse Spirit",
+      "runtime": "MuseCompanion.luau",
+      "sheet": "assets/specs/forge/muse/muse_petra.md",
+      "meshable": true
+    },
+    {
+      "id": "muse_sable",
+      "family": "muse",
+      "name": "Sable Muse Spirit",
+      "runtime": "MuseCompanion.luau",
+      "sheet": "assets/specs/forge/muse/muse_sable.md",
+      "meshable": true
+    },
+    {
+      "id": "muse_selene",
+      "family": "muse",
+      "name": "Selene Muse Spirit",
+      "runtime": "MuseCompanion.luau",
+      "sheet": "assets/specs/forge/muse/muse_selene.md",
+      "meshable": true
+    },
+    {
+      "id": "muse_vesper",
+      "family": "muse",
+      "name": "Vesper Muse Spirit",
+      "runtime": "MuseCompanion.luau",
+      "sheet": "assets/specs/forge/muse/muse_vesper.md",
+      "meshable": true
+    },
+    {
+      "id": "creature_emberling",
+      "family": "creature",
+      "name": "Emberling",
+      "runtime": "Wildlife.luau",
+      "sheet": "assets/specs/forge/creature/creature_emberling.md",
+      "meshable": true
+    },
+    {
+      "id": "creature_lake_glimmer",
+      "family": "creature",
+      "name": "Lake Glimmerfish",
+      "runtime": "Wildlife.luau",
+      "sheet": "assets/specs/forge/creature/creature_lake_glimmer.md",
+      "meshable": true
+    },
+    {
+      "id": "creature_meadow_hopper",
+      "family": "creature",
+      "name": "Meadow Hopper",
+      "runtime": "Wildlife.luau",
+      "sheet": "assets/specs/forge/creature/creature_meadow_hopper.md",
+      "meshable": true
+    },
+    {
+      "id": "creature_pine_stag",
+      "family": "creature",
+      "name": "Pine Stag",
+      "runtime": "Wildlife.luau",
+      "sheet": "assets/specs/forge/creature/creature_pine_stag.md",
+      "meshable": true
+    },
+    {
+      "id": "creature_reef_ray",
+      "family": "creature",
+      "name": "Reef Ray",
+      "runtime": "Wildlife.luau",
+      "sheet": "assets/specs/forge/creature/creature_reef_ray.md",
+      "meshable": true
+    },
+    {
+      "id": "creature_sky_ray",
+      "family": "creature",
+      "name": "Sky Ray",
+      "runtime": "Wildlife.luau",
+      "sheet": "assets/specs/forge/creature/creature_sky_ray.md",
+      "meshable": true
+    },
+    {
+      "id": "mythical_aetherwing",
+      "family": "creature",
+      "name": "The Aetherwing",
+      "runtime": "LivingWorld.luau",
+      "sheet": "assets/specs/forge/creature/mythical_aetherwing.md",
+      "meshable": true
+    },
+    {
+      "id": "mythical_aurora",
+      "family": "creature",
+      "name": "Aurora, the Frost Stag",
+      "runtime": "LivingWorld.luau",
+      "sheet": "assets/specs/forge/creature/mythical_aurora.md",
+      "meshable": true
+    },
+    {
+      "id": "mythical_tidecrown",
+      "family": "creature",
+      "name": "The Tidecrown",
+      "runtime": "LivingWorld.luau",
+      "sheet": "assets/specs/forge/creature/mythical_tidecrown.md",
+      "meshable": true
+    },
+    {
+      "id": "boss_abyssal_warden",
+      "family": "boss",
+      "name": "Abyssal Warden",
+      "runtime": "CinderCore.build_warden",
+      "sheet": "assets/specs/forge/boss/boss_abyssal_warden.md",
+      "meshable": true
+    },
+    {
+      "id": "abyss_npc_cato",
+      "family": "character",
+      "name": "Cato the Ash Guide",
+      "runtime": "RegionNPCs.luau",
+      "sheet": "assets/specs/forge/character/abyss_npc_cato.md",
+      "meshable": true
+    },
+    {
+      "id": "abyss_npc_ignis",
+      "family": "character",
+      "name": "Ignis the Forgekeeper",
+      "runtime": "RegionNPCs.luau",
+      "sheet": "assets/specs/forge/character/abyss_npc_ignis.md",
+      "meshable": true
+    },
+    {
+      "id": "abyss_npc_ione",
+      "family": "character",
+      "name": "Ione the Kelpwarden",
+      "runtime": "RegionNPCs.luau",
+      "sheet": "assets/specs/forge/character/abyss_npc_ione.md",
+      "meshable": true
+    },
+    {
+      "id": "abyss_npc_marlow",
+      "family": "character",
+      "name": "Marlow the Sounder",
+      "runtime": "RegionNPCs.luau",
+      "sheet": "assets/specs/forge/character/abyss_npc_marlow.md",
+      "meshable": true
+    },
+    {
+      "id": "abyss_npc_nix",
+      "family": "character",
+      "name": "Nix the Trench Scout",
+      "runtime": "RegionNPCs.luau",
+      "sheet": "assets/specs/forge/character/abyss_npc_nix.md",
+      "meshable": true
+    },
+    {
+      "id": "abyss_npc_orra",
+      "family": "character",
+      "name": "Orra the Archivist",
+      "runtime": "RegionNPCs.luau",
+      "sheet": "assets/specs/forge/character/abyss_npc_orra.md",
+      "meshable": true
+    },
+    {
+      "id": "abyss_npc_tethys",
+      "family": "character",
+      "name": "Tethys the Domekeeper",
+      "runtime": "RegionNPCs.luau",
+      "sheet": "assets/specs/forge/character/abyss_npc_tethys.md",
+      "meshable": true
+    },
+    {
+      "id": "abyss_npc_vale",
+      "family": "character",
+      "name": "Vale the Bell Diver",
+      "runtime": "RegionNPCs.luau",
+      "sheet": "assets/specs/forge/character/abyss_npc_vale.md",
+      "meshable": true
+    },
+    {
+      "id": "character_bram_foreman",
+      "family": "character",
+      "name": "Bram",
+      "runtime": "Characters.luau",
+      "sheet": "assets/specs/forge/character/character_bram_foreman.md",
+      "meshable": true
+    },
+    {
+      "id": "character_mica_miner",
+      "family": "character",
+      "name": "Mica",
+      "runtime": "Characters.luau",
+      "sheet": "assets/specs/forge/character/character_mica_miner.md",
+      "meshable": true
+    },
+    {
+      "id": "character_nell_prospector",
+      "family": "character",
+      "name": "Nell",
+      "runtime": "Characters.luau",
+      "sheet": "assets/specs/forge/character/character_nell_prospector.md",
+      "meshable": true
+    },
+    {
+      "id": "wayfarer_nia",
+      "family": "character",
+      "name": "Nia",
+      "runtime": "LivingWorld.luau",
+      "sheet": "assets/specs/forge/character/wayfarer_nia.md",
+      "meshable": true
+    },
+    {
+      "id": "wayfarer_orin",
+      "family": "character",
+      "name": "Orin",
+      "runtime": "LivingWorld.luau",
+      "sheet": "assets/specs/forge/character/wayfarer_orin.md",
+      "meshable": true
+    },
+    {
+      "id": "wayfarer_vael",
+      "family": "character",
+      "name": "Vael",
+      "runtime": "LivingWorld.luau",
+      "sheet": "assets/specs/forge/character/wayfarer_vael.md",
+      "meshable": true
+    },
+    {
+      "id": "vehicle_bathysphere",
+      "family": "machine",
+      "name": "Abyssal Bathysphere",
+      "runtime": "VehicleBay.luau",
+      "sheet": "assets/specs/forge/machine/vehicle_bathysphere.md",
+      "meshable": true
+    },
+    {
+      "id": "vehicle_buggy",
+      "family": "machine",
+      "name": "Dune Buggy",
+      "runtime": "VehicleBay.luau",
+      "sheet": "assets/specs/forge/machine/vehicle_buggy.md",
+      "meshable": true
+    },
+    {
+      "id": "vehicle_ferry",
+      "family": "machine",
+      "name": "Tideferry",
+      "runtime": "VehicleBay.luau",
+      "sheet": "assets/specs/forge/machine/vehicle_ferry.md",
+      "meshable": true
+    },
+    {
+      "id": "vehicle_rig",
+      "family": "machine",
+      "name": "Core Rig",
+      "runtime": "VehicleBay.luau",
+      "sheet": "assets/specs/forge/machine/vehicle_rig.md",
+      "meshable": true
+    },
+    {
+      "id": "vehicle_skiff",
+      "family": "machine",
+      "name": "Glass Skiff",
+      "runtime": "VehicleBay.luau",
+      "sheet": "assets/specs/forge/machine/vehicle_skiff.md",
+      "meshable": true
+    },
+    {
+      "id": "vehicle_sky",
+      "family": "machine",
+      "name": "Sky Manta",
+      "runtime": "VehicleBay.luau",
+      "sheet": "assets/specs/forge/machine/vehicle_sky.md",
+      "meshable": true
+    },
+    {
+      "id": "vehicle_sub",
+      "family": "machine",
+      "name": "Glasswing Sub",
+      "runtime": "VehicleBay.luau",
+      "sheet": "assets/specs/forge/machine/vehicle_sub.md",
+      "meshable": true
+    },
+    {
+      "id": "pickaxe_obsidian",
+      "family": "tool",
+      "name": "Obsidian Pickaxe",
+      "runtime": "Pickaxe.luau",
+      "sheet": "assets/specs/forge/tool/pickaxe_obsidian.md",
+      "meshable": true
+    },
+    {
+      "id": "pickaxe_starter",
+      "family": "tool",
+      "name": "Starter Forged Pickaxe",
+      "runtime": "Pickaxe.luau",
+      "sheet": "assets/specs/forge/tool/pickaxe_starter.md",
+      "meshable": true
+    },
+    {
+      "id": "pickaxe_steel",
+      "family": "tool",
+      "name": "Hardened Steel Pickaxe",
+      "runtime": "Pickaxe.luau",
+      "sheet": "assets/specs/forge/tool/pickaxe_steel.md",
+      "meshable": true
+    },
+    {
+      "id": "pickaxe_titanium",
+      "family": "tool",
+      "name": "Titanium Pickaxe",
+      "runtime": "Pickaxe.luau",
+      "sheet": "assets/specs/forge/tool/pickaxe_titanium.md",
+      "meshable": true
+    },
+    {
+      "id": "pickaxe_void",
+      "family": "tool",
+      "name": "Void-Forged Pickaxe",
+      "runtime": "Pickaxe.luau",
+      "sheet": "assets/specs/forge/tool/pickaxe_void.md",
+      "meshable": true
+    },
+    {
+      "id": "tool_charge",
+      "family": "tool",
+      "name": "Blasting Charge",
+      "runtime": "ToolFactory.luau",
+      "sheet": "assets/specs/forge/tool/tool_charge.md",
+      "meshable": true
+    },
+    {
+      "id": "tool_drill",
+      "family": "tool",
+      "name": "Seismic Drill",
+      "runtime": "ToolFactory.luau",
+      "sheet": "assets/specs/forge/tool/tool_drill.md",
+      "meshable": true
+    },
+    {
+      "id": "tool_flare",
+      "family": "tool",
+      "name": "Flare Launcher",
+      "runtime": "ToolFactory.luau",
+      "sheet": "assets/specs/forge/tool/tool_flare.md",
+      "meshable": true
+    },
+    {
+      "id": "tool_grapple",
+      "family": "tool",
+      "name": "Spelunker's Grapple",
+      "runtime": "ToolFactory.luau",
+      "sheet": "assets/specs/forge/tool/tool_grapple.md",
+      "meshable": true
+    },
+    {
+      "id": "tool_lantern",
+      "family": "tool",
+      "name": "Candela Lantern",
+      "runtime": "ToolFactory.luau",
+      "sheet": "assets/specs/forge/tool/tool_lantern.md",
+      "meshable": true
+    },
+    {
+      "id": "tool_scanner",
+      "family": "tool",
+      "name": "Resonance Scanner",
+      "runtime": "ToolFactory.luau",
+      "sheet": "assets/specs/forge/tool/tool_scanner.md",
+      "meshable": true
+    },
+    {
+      "id": "cinder_core",
+      "family": "place",
+      "name": "Molten Abyssal Core",
+      "runtime": "CinderCore.luau",
+      "sheet": "assets/specs/forge/place/cinder_core.md",
+      "meshable": false
+    },
+    {
+      "id": "cinder_ember",
+      "family": "place",
+      "name": "Ember Shelf",
+      "runtime": "CinderCore.luau",
+      "sheet": "assets/specs/forge/place/cinder_ember.md",
+      "meshable": false
+    },
+    {
+      "id": "cinder_grotto",
+      "family": "place",
+      "name": "Glasswater Grotto",
+      "runtime": "CinderCore.luau",
+      "sheet": "assets/specs/forge/place/cinder_grotto.md",
+      "meshable": false
+    },
+    {
+      "id": "expedition_hollow",
+      "family": "place",
+      "name": "Hollow Lanterns",
+      "runtime": "WorldMap.luau / HollowLanterns.luau / LostMeridian.luau",
+      "sheet": "assets/specs/forge/place/expedition_hollow.md",
+      "meshable": false
+    },
+    {
+      "id": "expedition_meridian",
+      "family": "place",
+      "name": "Lost Meridian",
+      "runtime": "WorldMap.luau / HollowLanterns.luau / LostMeridian.luau",
+      "sheet": "assets/specs/forge/place/expedition_meridian.md",
+      "meshable": false
+    },
+    {
+      "id": "expedition_quarry",
+      "family": "place",
+      "name": "Verdant Reach",
+      "runtime": "WorldMap.luau / HollowLanterns.luau / LostMeridian.luau",
+      "sheet": "assets/specs/forge/place/expedition_quarry.md",
+      "meshable": false
+    },
+    {
+      "id": "island_ashen",
+      "family": "place",
+      "name": "Ashen Reach",
+      "runtime": "Archipelago.luau",
+      "sheet": "assets/specs/forge/place/island_ashen.md",
+      "meshable": false
+    },
+    {
+      "id": "island_canyon",
+      "family": "place",
+      "name": "Redstone Canyon",
+      "runtime": "Archipelago.luau",
+      "sheet": "assets/specs/forge/place/island_canyon.md",
+      "meshable": false
+    },
+    {
+      "id": "island_frost",
+      "family": "place",
+      "name": "Frost Ridge",
+      "runtime": "Archipelago.luau",
+      "sheet": "assets/specs/forge/place/island_frost.md",
+      "meshable": false
+    },
+    {
+      "id": "island_lake",
+      "family": "place",
+      "name": "Sunken Lake",
+      "runtime": "Archipelago.luau",
+      "sheet": "assets/specs/forge/place/island_lake.md",
+      "meshable": false
+    },
+    {
+      "id": "island_meadow",
+      "family": "place",
+      "name": "Gateway Meadow",
+      "runtime": "Archipelago.luau",
+      "sheet": "assets/specs/forge/place/island_meadow.md",
+      "meshable": false
+    },
+    {
+      "id": "island_mossback",
+      "family": "place",
+      "name": "Mossback Highlands",
+      "runtime": "Archipelago.luau",
+      "sheet": "assets/specs/forge/place/island_mossback.md",
+      "meshable": false
+    },
+    {
+      "id": "island_pines",
+      "family": "place",
+      "name": "Whispering Pines",
+      "runtime": "Archipelago.luau",
+      "sheet": "assets/specs/forge/place/island_pines.md",
+      "meshable": false
+    },
+    {
+      "id": "place_glasswater_ocean",
+      "family": "place",
+      "name": "Glasswater Deeps",
+      "runtime": "Archipelago.build_ocean / AbyssWorld.build_seabed",
+      "sheet": "assets/specs/forge/place/place_glasswater_ocean.md",
+      "meshable": false
+    },
+    {
+      "id": "place_skyreach",
+      "family": "place",
+      "name": "Skyreach",
+      "runtime": "Archipelago.luau",
+      "sheet": "assets/specs/forge/place/place_skyreach.md",
+      "meshable": false
+    },
+    {
+      "id": "zone_kelp",
+      "family": "place",
+      "name": "Giant Kelp Forest",
+      "runtime": "AbyssWorld.luau",
+      "sheet": "assets/specs/forge/place/zone_kelp.md",
+      "meshable": false
+    },
+    {
+      "id": "zone_reef",
+      "family": "place",
+      "name": "Sunlit Reef",
+      "runtime": "AbyssWorld.luau",
+      "sheet": "assets/specs/forge/place/zone_reef.md",
+      "meshable": false
+    },
+    {
+      "id": "zone_ruins",
+      "family": "place",
+      "name": "Sunken Ruins",
+      "runtime": "AbyssWorld.luau",
+      "sheet": "assets/specs/forge/place/zone_ruins.md",
+      "meshable": false
+    },
+    {
+      "id": "zone_trench",
+      "family": "place",
+      "name": "Trench Wall",
+      "runtime": "AbyssWorld.luau",
+      "sheet": "assets/specs/forge/place/zone_trench.md",
+      "meshable": false
+    },
+    {
+      "id": "zone_twilight",
+      "family": "place",
+      "name": "Twilight Cliff",
+      "runtime": "AbyssWorld.luau",
+      "sheet": "assets/specs/forge/place/zone_twilight.md",
+      "meshable": false
+    },
+    {
+      "id": "zone_vent",
+      "family": "place",
+      "name": "Hydrothermal Vent",
+      "runtime": "AbyssWorld.luau",
+      "sheet": "assets/specs/forge/place/zone_vent.md",
+      "meshable": false
+    },
+    {
+      "id": "structure_diveboard",
+      "family": "structure",
+      "name": "Harbor Dive Board",
+      "runtime": "AbyssWorld.luau",
+      "sheet": "assets/specs/forge/structure/structure_diveboard.md",
+      "meshable": true
+    },
+    {
+      "id": "structure_elevator",
+      "family": "structure",
+      "name": "Ruin Elevator",
+      "runtime": "AbyssWorld.luau",
+      "sheet": "assets/specs/forge/structure/structure_elevator.md",
+      "meshable": true
+    },
+    {
+      "id": "structure_forgedock",
+      "family": "structure",
+      "name": "Forge Dock",
+      "runtime": "AbyssWorld.luau",
+      "sheet": "assets/specs/forge/structure/structure_forgedock.md",
+      "meshable": true
+    },
+    {
+      "id": "structure_reeddome",
+      "family": "structure",
+      "name": "Reef Air-Dome",
+      "runtime": "AbyssWorld.luau",
+      "sheet": "assets/specs/forge/structure/structure_reeddome.md",
+      "meshable": true
+    },
+    {
+      "id": "structure_research",
+      "family": "structure",
+      "name": "Tidewreck Research Station",
+      "runtime": "AbyssWorld.luau",
+      "sheet": "assets/specs/forge/structure/structure_research.md",
+      "meshable": true
+    },
+    {
+      "id": "structure_subdock",
+      "family": "structure",
+      "name": "Glasswing Sub Dock",
+      "runtime": "AbyssWorld.luau",
+      "sheet": "assets/specs/forge/structure/structure_subdock.md",
+      "meshable": true
+    },
+    {
+      "id": "structure_ventcathedral",
+      "family": "structure",
+      "name": "Vent Cathedral",
+      "runtime": "AbyssWorld.luau",
+      "sheet": "assets/specs/forge/structure/structure_ventcathedral.md",
+      "meshable": true
+    },
+    {
+      "id": "structure_volcanicforge",
+      "family": "structure",
+      "name": "Volcanic Forge",
+      "runtime": "AbyssWorld.luau",
+      "sheet": "assets/specs/forge/structure/structure_volcanicforge.md",
+      "meshable": true
+    }
+  ]
+}

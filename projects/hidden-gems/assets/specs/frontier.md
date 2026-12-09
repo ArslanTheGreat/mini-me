@@ -1,73 +1,91 @@
-# Frontier, travel and wildlife — authored spec (v54)
+# Glasswater Archipelago — authored spec (v57)
 
-Runtime: `src/server/Wilds.luau`, `src/server/VehicleBay.luau`,
-`src/server/Wildlife.luau`; pure data in `src/shared/WildsLayout.luau`,
-`SkyLayout.luau`, `Vehicles.luau`, `Wildlife.luau` and `SoundAssets.luau`. Everything is built from
-Roblox primitives or the existing CC0 KayKit kit; no new upload is required.
+Runtime: `src/server/Archipelago.luau`, `src/server/VehicleBay.luau`,
+`src/server/Wildlife.luau`, `src/server/LivingWorld.luau`; pure data in
+`src/shared/ArchipelagoLayout.luau`, `Vehicles.luau`, `Wildlife.luau` and
+`SoundAssets.luau`. Everything is built from Roblox primitives or the existing CC0 KayKit
+kit; no new upload is required.
 
 ## Hero view
 
-The hero view is the **Glasswater Deeps** boardwalk at `(250, 1, 604)` looking east across the
-open basin: the boardwalk and posts in the foreground, the turquoise water surface at
-Y 0.15, the reef arches at Y −12, the far basalt rim, and Skyreach floating above at Y 80.
-The main trail must remain visible as the land route; the water must read as a hole in
-the ground, not a blue decal over it.
+The hero view is the **Glasswater Harbor** south pier at `(0, 1, 180)` looking south:
+the quarry lighthouse on the right, the ferry float and three outpost pads at
+`(22, 314)`, the first channel buoy at `(0, 384)`, the island silhouettes in the haze, and
+the **Skyreach waterfall** falling 340 studs from Y 330 on the right. The harbor board and
+the pier must frame the route; the ocean must read as open water to the horizon.
 
 ## Turnaround view
 
-A full 360° around the frontier hub must show four distinct silhouettes:
+A 360° turn at the harbor must show four distinct layers:
 
-- north: the Ashen Reach basalt pillars, lava fissures and the Ember Gate at Z 500;
-- west: the Mossback standing stones and the pine loop;
-- east: the Glasswater dock, sub outpost and reef glow;
-- south: the quarry's south arch and the original five-biome trail network.
+- **north**: the quarry wall, the garage at `(-120, 0, 90)`, harbor path and lanterns;
+- **east**: the harbor board, the sky lift at `(70, 0, 150)` and the meadow gate/cairn;
+- **south**: the 140-stud pier, the ferry float, the lighthouse and the buoy line;
+- **above**: Skyreach's observatory dome, the gold high tor and the waterfall column.
+
+Each of the seven land islands must read as its own silhouette: meadow gate, pine shrine,
+lake dock, red mesas, ice obelisk, ashen pillars and mossback colonnade. Scatter keeps a
+72-stud clearance around each layout-owned content centre and the three hand-placed meadow
+landmarks; the old connected-world build path is retired.
 
 ## Exploded structural view
 
 | Layer | Footprint | Surface | Contents |
 | --- | --- | --- | --- |
-| Ground panels | 960 × 720 | Y 0.05 top | West 740 × 720, east 50 × 720, north 170 × 540, south 170 × 40 |
-| Glasswater basin | 170 × 140 | Y −24 floor; water to Y 0.15 | four walls, reef floor, dock, sub pad |
-| Sky dock | 58 × 58 | Y 81 top | stone underside, two bridges, sky machine pad |
-| Sky islands | 44 × 34, 48 × 38, 36 × 30 | tops Y 79.2/83.2/87.2 | grass tops, rock undersides, pines, high landing pad |
-| Trail network | 51 rectangles | Y 0.32 | main 11 × 28-stud frontier segments plus land branches |
+| Gateway Meadow | 860 diameter | Y 0 | gate, cairn, camp, sign, ring, flowers, 52 scattered props |
+| Whispering Pines | 860 diameter | Y 0 | shrine, pines, rocks, 60 scattered props |
+| Sunken Lake | 860 diameter | Y 0 | lake water, dock, islet, 40 scattered props |
+| Redstone Canyon | 860 diameter | Y 0 | mesas, arch, posts, 42 scattered props |
+| Frost Ridge | 860 diameter | Y 0 | pond, obelisk, ice spires, 38 scattered props |
+| Ashen Reach | 860 diameter | Y 0 | pillars, fissures, crystals, 40 scattered props |
+| Mossback Highlands | 860 diameter | Y 0 | colonnade, stones, pines, 44 scattered props |
+| Glasswater ocean | 3,980 × 3,980 | Y −1.5 | Terrain water, Y −18 sea floor, reef, wreck, boardwalk, dome, 21 buoys |
+| Skyreach | 860 diameter | Y 330 | observatory, high tor, pool, waterfall, shards, clouds |
+| Docks/outposts | 9 piers, 10 pads | Y 0.6 / Y −0.6 | ferry, skiff, sub, sky spawn pads |
 
 Seven-point numeric contract:
 
-1. The surface is **960 × 720 studs**; the original quarry Wilds remains the southern
-   480 × 320 half, and the main trail reaches **Z 620**.
-2. The basin opening is **170 × 140 studs** with a **170 × 24.15 × 140** Terrain water
-   volume (surface Y 0.15) and a **Y −24** reef floor.
-3. **Nine biomes** and **fourteen surface veins** exist: six original, four land,
-   two reef at Y −20 and two sky at Y 79.2–83.2, on the island grass.
-4. **Five vehicles** cover land, hover, sub and air; unlock levels are **1, 4, 7, 5, 6**;
-   the sub holds **Y −14**, the sky ferry **Y 103.5** (above the 101.2-stud tallest pine),
-   and each has a server-pinned chassis.
-5. **Six species / nineteen creatures** orbit deterministic centres; no creature has
-   collision, reward or mining authority. The high island is air-only and reached by the
-   Sky Manta; an empty Manta settles seven studs over the local surface or water, and a
-   24-stud seat prompt plus the high-island return pad let the player leave and reboard.
-   The other two islands have tested bridges with at least three studs of overlap.
-6. **Twenty-one audio cues**, all `rbxasset://sounds/…`; five engine loops, four creature
-   cues, six bed cues with one anchor in each of the nine biomes, one lift one-shot and
-   the existing mining/UI set.
-7. The route validators reject disconnected trails, mesa overlaps, broken sky bridges,
-   floating pines, seam/canopy collisions and Manta clearance; the headless `WildsLayout`,
-   `SkyLayout`, `Vehicles`, `Wildlife`, `Sfx` and `SoundAssets` specs pin the numbers.
+1. Seven islands at radius **430** on a **1,440** ring; hub radius **300**; Skyreach radius
+   **430** at **Y 330**. The minimum land-to-land channel is **120 studs**.
+2. Ocean **3,980 × 3,980**, surface **Y −1.5**, 16-stud Terrain water block (**3.96M voxels**),
+   sea floor **Y −18**; hub top **Y −0.05**, land tops **Y 0**.
+3. **Nine biomes**: seven land scenes mounted at content scale 1.3–2.2, Glasswater Deeps as
+   the ocean/reef, Skyreach as the floating island. Content and Field Guide landmarks share
+   one scale per biome.
+4. **18 seams**: two per land island at radius 266, two reef at Y −16, two sky at Y 330.
+5. **Six vehicles**: buggy (Lv 1), Tideferry (Lv 1, 4 seats, water), skiff (Lv 4), rig
+   (Lv 7), sub (Lv 5, Y −14), Sky Manta (Lv 6, Y 402). Water vehicles spawn 38 studs off the
+   outpost and hold the surface; bounds are ±1,770.
+6. **9 docks**: 7 island piers + hub + sky landing; **10 outposts**: hub ferry/skiff/sub,
+   7 island ferries, reef sub, sky Manta.
+7. **Legacy placement** is server-side: `ArchipelagoLayout.place` maps the v54 coordinates to
+   islands; Cinder Descent is unchanged; reef surface notes use Y 0.4; deep reef notes use
+   Y −14; Skyreach notes use Y 330+1.
 
 ## Surface palette
 
 | Element | Colour | Material |
 | --- | --- | --- |
-| Ashen basalt | `119, 77, 68` | Basalt |
-| Lava fissure | `255, 112, 58` | Neon |
-| Mossback grass/pine | `42, 84, 62` | Grass |
-| Reef water | `72, 188, 204` | Terrain Water |
+| Meadow grass | `100, 156, 92` | Grass |
+| Pine forest | `42, 84, 62` | Grass |
+| Sand shore | `196, 170, 118` | Sand |
+| Ocean water | `54, 162, 184` | Terrain Water |
 | Reef coral | `56, 154, 168` / `116, 244, 224` | Glass/Neon |
+| Snow | `218, 231, 238` | Snow |
+| Ashen basalt | `119, 77, 68` | Basalt |
 | Sky grass | `118, 196, 126` | Grass |
+| Harbor gold | `255, 205, 116` | Neon |
+
+## Lighting
+
+`Lighting.Technology = Future`; `Archipelago.presentation()` adds Bloom (0.62/30/1.12),
+ColorCorrection (contrast 0.11, saturation 0.08, warm tint), SunRays (0.08/0.45),
+DepthOfField (focus 90, radius 130, near 0.02, far 0.025) and low clouds (cover 0.38).
+DayNight still owns clock time, brightness, fog, ambient and the Atmosphere curve.
 
 ## Limits
 
-No Studio viewport or live server is available in this workspace. Water depth, vehicle
-buoyancy/altitude hold, creature animation and the engine mix are code- and maths-verified,
-not visually played. The place version remains 62 from v52 until a live publish is authorized.
+No Studio viewport or playtest backend is available in this workspace. The island shells,
+ocean volume, dock clearance, ferry/water hold and legacy mapping are geometry- and
+source-verified. A visual pass, swim test, four-seat multiplayer ferry and client framing are
+still unproven until a Studio capture or a human playtest is available.

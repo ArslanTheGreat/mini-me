@@ -9,7 +9,7 @@ the bond rank and the spirit companion change, fill the album.**
 No new currency, no random affection, no purchasable affection and no hidden stat bonus.
 Mining power still belongs to the existing pickaxe, gem and card systems. See
 [`src/shared/Muses.luau`](../projects/hidden-gems/src/shared/Muses.luau),
-[`MuseCompanion.luau`](../projects/hidden-gems/src/client/MuseCompanion.luau) and the
+[`MuseSummon.luau`](../projects/hidden-gems/src/server/MuseSummon.luau) and the
 authored primitive sheet [`assets/specs/muses.md`](../projects/hidden-gems/assets/specs/muses.md).
 
 ## Why this road, not the last one

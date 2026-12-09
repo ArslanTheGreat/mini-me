@@ -27,6 +27,27 @@ local nextTier = Tools.next_pickaxe_tier(1)
 check("next tier is reported", nextTier ~= nil and nextTier.id == "steel")
 check("max tier has no next", Tools.next_pickaxe_tier(20) == nil)
 
+local bands = Tools.pickaxe_grip_bands()
+check("three grip bands", #bands == 3, tostring(#bands))
+check("grip bands ascend", bands[1] < bands[2] and bands[2] < bands[3])
+check(
+	"grip band spacing is even",
+	math.abs((bands[2] - bands[1]) - (bands[3] - bands[2])) < 0.001
+)
+check("grip bands straddle the grip point", bands[1] < -0.35 and bands[3] > -0.35)
+check("void core is larger than the stone core", Tools.pickaxe_core_size("void") > Tools.pickaxe_core_size("stone"))
+local seenCores: { [string]: boolean } = {}
+local uniqueCores = 0
+for _, tier in tiers do
+	check("tier " .. tier.id .. " has a core colour", #tier.core == 3, tostring(#tier.core))
+	local key = string.format("%d-%d-%d", tier.core[1], tier.core[2], tier.core[3])
+	if not seenCores[key] then
+		seenCores[key] = true
+		uniqueCores += 1
+	end
+end
+check("five pickaxe core colours are distinct", uniqueCores == 5, tostring(uniqueCores))
+
 local starter = Tools.unlocked(1)
 check("starter unlocks nothing extra", #starter == 0, tostring(#starter))
 check("level two unlocks lantern", Tools.is_unlocked("lantern", 2))

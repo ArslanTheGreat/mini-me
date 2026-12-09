@@ -2,9 +2,10 @@
 -- Pure vehicle blueprints. Physics is built by the server with constraints; these
 -- numbers are the single source for speed, clearance, seat count and garage unlock.
 
-local SkyLayout = require("./SkyLayout")
+local Layout = require("./ArchipelagoLayout")
+local AirControl = require("./AirControl")
 
-export type Mode = "land" | "hover" | "sub" | "air"
+export type Mode = "land" | "hover" | "sub" | "air" | "water"
 
 export type Bounds = {
 	minX: number,
@@ -100,6 +101,41 @@ local VEHICLES: { VehicleSpec } = {
 		description = "A glass-hulled diver that holds the reef lane below the surface.",
 	},
 	{
+		id = "ferry",
+		name = "Tideferry",
+		role = "Island crossing",
+		unlockLevel = 1,
+		seats = 4,
+		maxSpeed = 50,
+		reverseSpeed = 20,
+		turnSpeed = 1.7,
+		clearance = 0.5,
+		height = 4.2,
+		hover = false,
+		mode = "water",
+		accent = { 92, 220, 255 },
+		description = "A level-one pontoon ferry that carries four across the Glasswater channels.",
+	},
+	{
+		id = "bathysphere",
+		name = "Abyssal Bathysphere",
+		role = "Deep pressure sphere",
+		unlockLevel = 8,
+		seats = 2,
+		maxSpeed = 18,
+		reverseSpeed = 10,
+		turnSpeed = 1.2,
+		clearance = 2.0,
+		height = 5.0,
+		hover = false,
+		mode = "sub",
+		-- The sphere is rated for the Sunken Ruins shelf. It is intentionally slower
+		-- than the Glasswing reef runner, but its depth is the gate to the lower ocean.
+		depth = -420,
+		accent = { 218, 188, 118 },
+		description = "A brass pressure sphere with a forward search lamp for the deep shelf.",
+	},
+	{
 		id = "sky",
 		name = "Sky Manta",
 		role = "Sky ferry",
@@ -112,8 +148,10 @@ local VEHICLES: { VehicleSpec } = {
 		height = 3.2,
 		hover = true,
 		mode = "air",
-		-- SkyLayout owns the high-island height; this keeps the Manta above its pines.
-		cruiseY = SkyLayout.mantaCruiseY(),
+		-- The Manta holds a high cruising lane above every Skyreach pine, then the
+		-- driver can climb or dive with Space/Shift. Holding Shift settles just above
+		-- the sky dock at Y 330; the island itself remains below the flight lane.
+		cruiseY = Layout.sky().top + AirControl.cruiseOffset,
 		accent = { 255, 214, 120 },
 		description = "A wide golden wing that crosses the floating islands above the frontier.",
 	},
@@ -124,9 +162,15 @@ for _, spec in VEHICLES do
 	BY_ID[spec.id] = spec
 end
 
--- The drive loop keeps every chassis inside the authored frontier. The ground edge
--- guard is only 30 studs high, so an air machine needs its own horizontal limit.
-local BOUNDS: Bounds = { minX = -460, maxX = 460, minZ = 45, maxZ = 700 }
+-- The drive loop keeps every chassis inside the authored ocean. The old 30-stud land
+-- guard cannot stop an air machine or a ferry, so all six share the water boundary.
+local WATER = Layout.water()
+local BOUNDS: Bounds = {
+	minX = WATER.minX + 30,
+	maxX = WATER.maxX - 30,
+	minZ = WATER.minZ + 30,
+	maxZ = WATER.maxZ - 30,
+}
 
 local Vehicles = {}
 
@@ -203,8 +247,11 @@ function Vehicles.validate(): { string }
 		if spec.unlockLevel < 1 then
 			table.insert(problems, spec.id .. " has an invalid unlock level")
 		end
-		if spec.mode ~= "land" and spec.mode ~= "hover" and spec.mode ~= "sub" and spec.mode ~= "air" then
+		if spec.mode ~= "land" and spec.mode ~= "hover" and spec.mode ~= "sub" and spec.mode ~= "air" and spec.mode ~= "water" then
 			table.insert(problems, spec.id .. " has an unknown travel mode")
+		end
+		if spec.mode == "water" and not spec.hover and spec.seats < 2 then
+			table.insert(problems, spec.id .. " is a ferry without passenger seats")
 		end
 		if spec.mode == "air" and (spec.cruiseY == nil or spec.cruiseY <= 0) then
 			table.insert(problems, spec.id .. " has no air cruise height")

@@ -17,8 +17,14 @@ local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local Discoveries = require(Shared:WaitForChild("Discoveries"))
+local Layout = require(Shared:WaitForChild("ArchipelagoLayout"))
 local Mythicals = require(Shared:WaitForChild("Mythicals"))
 local Wayfarers = require(Shared:WaitForChild("Wayfarers"))
+
+local function placed(biome: string, point: { x: number, y: number, z: number }): Vector3
+	local mapped = Layout.place(biome, point)
+	return Vector3.new(mapped.x, mapped.y, mapped.z)
+end
 
 export type RuntimeState = {
 	codex: { [string]: boolean },
@@ -286,9 +292,10 @@ local function build_wayfarer(npc: Wayfarers.NPC, parent: Instance): NpcRuntime?
 
 	add_nameplate(head, npc)
 
-	-- The authored position is the meeting point at chest height. The model itself stands
-	-- one stud lower so its base rests on the trail, dock or sky island.
-	local base = Vector3.new(npc.position.x, npc.position.y - 1, npc.position.z)
+	-- The authored position is the meeting point at chest height. The archipelago mapper
+	-- moves the v54 coordinate onto this biome's island, then the model stands one stud
+	-- lower so its base rests on the trail, dock or sky island.
+	local base = placed(npc.biome, npc.position) - Vector3.new(0, 1, 0)
 	model.PrimaryPart = basePart
 	model:PivotTo(CFrame.new(base) * CFrame.Angles(0, npc.yaw, 0))
 
@@ -310,7 +317,7 @@ local function build_marker(entry: Discoveries.Entry, parent: Instance): WorldMa
 	model.Parent = parent
 
 	local color = Color3.fromRGB(entry.color[1], entry.color[2], entry.color[3])
-	local position = Vector3.new(entry.position.x, entry.position.y, entry.position.z)
+	local position = placed(entry.biome, entry.position)
 	-- Discovery centres are at chest height for a forgiving proximity check. The stone
 	-- itself belongs on the ground, one stud below that centre.
 	local ground = position - Vector3.new(0, 1, 0)
@@ -648,7 +655,7 @@ local function build_mythical(def: Mythicals.Mythical, parent: Instance): Mythic
 		primary = primary,
 		animate = animate,
 		burst = if trail and trail:IsA("ParticleEmitter") then trail else nil,
-		position = Vector3.new(def.center.x, def.center.y, def.center.z),
+		position = placed(def.biome, def.center),
 		phase = def.phase,
 	}
 end
@@ -658,7 +665,7 @@ local function build_echo(site: Discoveries.EchoSite, parent: Instance): EchoNod
 	model.Name = "Echo_" .. site.id
 	model:SetAttribute("EchoSite", site.id)
 	model.Parent = parent
-	local base = Vector3.new(site.position.x, site.position.y, site.position.z)
+	local base = placed(site.biome, site.position)
 	local color = Color3.fromRGB(112, 238, 255)
 
 	local core = sphere("Core", Vector3.new(1.2, 1.2, 1.2), CFrame.new(base), color, Enum.Material.Neon, model)
@@ -764,7 +771,7 @@ local function award_discovery(player: Player, state: RuntimeState, entry: Disco
 	player:SetAttribute("DiscoveryEvent", string.format("%d|%s|%d", serial, entry.id, entry.reward))
 	publish_guide(player, state)
 	local color = Color3.fromRGB(entry.color[1], entry.color[2], entry.color[3])
-	effect_at(Vector3.new(entry.position.x, entry.position.y, entry.position.z), color)
+	effect_at(placed(entry.biome, entry.position), color)
 
 	-- A quest that becomes ready gets one nudge, not a stream of them. This is the
 	-- moment the player has a reason to walk back to the person who asked.
@@ -870,7 +877,7 @@ function LivingWorld.talk(player: Player, npcId: string)
 	if not root or not root:IsA("BasePart") then
 		return
 	end
-	if distance_to(root, Vector3.new(npc.position.x, npc.position.y, npc.position.z)) > 24 then
+	if distance_to(root, placed(npc.biome, npc.position)) > 24 then
 		return
 	end
 	local entry = Discoveries.by_id(npc.discoveryId)
@@ -922,7 +929,7 @@ local function handle_choice(player: Player, payload: any)
 		dialogues[player] = nil
 		return
 	end
-	if distance_to(root, Vector3.new(npc.position.x, npc.position.y, npc.position.z)) > 32 then
+	if distance_to(root, placed(npc.biome, npc.position)) > 32 then
 		dialogues[player] = nil
 		return
 	end
@@ -1002,12 +1009,13 @@ local function update_world(delta: number)
 
 	for _, runtime in mythicalRuntimes do
 		local point = Mythicals.orbit(runtime.def, now)
-		local heading = Mythicals.heading(runtime.def, now)
-		local flat = Vector3.new(heading.x, if runtime.def.kind == "skywhale" then heading.y else 0, heading.z)
+		local nextPoint = Mythicals.orbit(runtime.def, now + 0.08)
+		local position = placed(runtime.def.biome, point)
+		local ahead = placed(runtime.def.biome, nextPoint)
+		local flat = Vector3.new(ahead.X - position.X, if runtime.def.kind == "skywhale" then ahead.Y - position.Y else 0, ahead.Z - position.Z)
 		if flat.Magnitude < 0.001 then
 			flat = Vector3.new(0, 0, -1)
 		end
-		local position = Vector3.new(point.x, point.y, point.z)
 		local rootCF = CFrame.lookAt(position, position + flat)
 		runtime.position = position
 		if runtime.animate then

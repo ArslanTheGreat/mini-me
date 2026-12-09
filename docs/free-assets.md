@@ -198,6 +198,34 @@ requires `IsLoaded` with a non-zero `TimeLength`, and loads the discovery path s
 Mica's decorative strike reuses the vein swing cue; it adds no Sound instance, so the counts
 stay exact.
 
+## Original Tideferry mesh (v57.5)
+
+The first **project-owned 3D mesh** is now in the game: a low-poly Tideferry sailing ship for
+the level-1 water vehicle. It is not a download and needs no third-party licence. Blender
+4.5.14 LTS authored the mesh headlessly from the seven-point spec
+[`assets/specs/tideferry.md`](../projects/hidden-gems/assets/specs/tideferry.md). Source,
+preview, `.blend`, `.glb` and upload metadata live in
+[`assets/original/tideferry/`](../projects/hidden-gems/assets/original/tideferry/).
+
+- **892 triangles**, one joined source mesh with 13 material slots. Roblox imports it as
+  **13 MeshParts**; all are welded, massless, non-colliding and non-queryable.
+- Bounds **8.40 × 11.01 × 15.82 studs**; pivot at the hull waterline centre; longest axis
+  scaled to **15.8**. The hull is double-ended, so long-axis correction cannot reverse it.
+- Uploaded through the Open Cloud Assets API as `Model` **`110614759292387`**, owned by the
+experience creator, moderation **Approved**.
+- `VehicleBay.luau` loads the model once, caches the template, and keeps the primitive hull,
+  bow, pontoons, canopy, mast, sails, pennant and cargo as the fallback. A failed load leaves
+  the vehicle fully playable.
+- Live place version **78** returned `ok=true`: the asset loaded as **13 MeshParts**, measured
+  **8.40 × 11.01 × 15.82**, the garage reported `TideferryMeshLoaded=true`, and an assembly
+  probe counted **13 parts / 13 welds**, all **10 fallback names hidden** and zero mesh collision.
+  The v4 mesh rotates the bow onto LookVector (-Z), removes the seat-blocking back glass, raises
+  the stern cargo rack and removes the bow-rail crossbar. Both the object-level and
+  triangle-level seat checks pass.
+
+The model preview was inspected. The in-game viewport, the mesh in motion and the ferry's
+handling were **not** visually played; no Roblox Studio client exists on this Linux host.
+
 ## The upload path is now proven
 
 Earlier research assumed the workspace key only had `universe-places:write`. That was wrong for

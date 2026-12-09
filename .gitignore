@@ -32,3 +32,6 @@ build/
 *.rbxl
 captures/
 research/cache/
+
+# Local publish helper checkout
+.publish/

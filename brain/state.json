@@ -1,0 +1,60 @@
+{
+  "generated": "2026-12-09T09:34:35+00:00",
+  "hash": "c35b29ca2b84d683b607ddab5fd9ea3d8abfb2fbdcc1273c9b268cef5637065a",
+  "research": {
+    "total": 16,
+    "viewed": 15,
+    "by_type": {
+      "image": 8,
+      "roblox": 5,
+      "github": 3
+    },
+    "slices": {
+      "S1": 4,
+      "S2": 0,
+      "S3": 0,
+      "S4": 0,
+      "S5": 0,
+      "S6": 0,
+      "S7": 0,
+      "S8": 11,
+      "S9": 1
+    },
+    "uncovered": [
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S7"
+    ]
+  },
+  "features": 34,
+  "checklist": {
+    "done": 45,
+    "open": 11,
+    "open_items": [
+      "Hit every slice S1..S9. S1 and S8 have v2 specs; S2\u2013S7 and S9 were built in earlier passes without a v2 spec. See the slice table at the end.",
+      "Video research with a viewed timestamp. The three YouTube sources are metadata-only; this sandbox cannot watch video.",
+      "Nameplate renders. The plate exists on the head (server and client) but did not appear in any still.",
+      "Volcano wide shows a flat lava plane.",
+      "New biome or map work. The tour shows the existing biomes.",
+      "Publish the built place. The bridge cannot save or publish; this is the operator step.",
+      "Snipe animal inspiration: the scan uses the bright-focal-animal read; no new creature model.",
+      "Every slice: S1 and S8 have v2 specs; S2\u2013S7 and S9 do not.",
+      "The built place is not published. The live tab is the old place; the operator must open `projects/hidden-gems/build/Hidden Gems.rbxlx` and publish.",
+      "The spotlight is not seen in a viewport; the built place has it.",
+      "The new grade and sparks are not seen in a viewport; the built place has them."
+    ]
+  },
+  "next": [
+    "Hit every slice S1..S9. S1 and S8 have v2 specs; S2\u2013S7 and S9 were built in earlier passes without a v2 spec. See the slice table at the end.",
+    "Video research with a viewed timestamp. The three YouTube sources are metadata-only; this sandbox cannot watch video.",
+    "Nameplate renders. The plate exists on the head (server and client) but did not appear in any still.",
+    "Volcano wide shows a flat lava plane.",
+    "New biome or map work. The tour shows the existing biomes.",
+    "Research S2",
+    "Research S3",
+    "Research S4"
+  ]
+}

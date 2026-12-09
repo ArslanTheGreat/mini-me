@@ -1,0 +1,141 @@
+{
+  "name": "s1-obsidian",
+  "parts": [
+    {
+      "shape": "box",
+      "size": [
+        0.3,
+        2.6,
+        0.3
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "color": "#6E4C30",
+      "label": "handle"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.34,
+        0.09,
+        0.34
+      ],
+      "pos": [
+        0,
+        -0.7,
+        0
+      ],
+      "color": "#3B2C22",
+      "label": "grip band"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.34,
+        0.09,
+        0.34
+      ],
+      "pos": [
+        0,
+        -0.35,
+        0
+      ],
+      "color": "#3B2C22",
+      "label": "grip band"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.34,
+        0.09,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.0,
+        0
+      ],
+      "color": "#3B2C22",
+      "label": "grip band"
+    },
+    {
+      "shape": "box",
+      "size": [
+        1.5,
+        0.45,
+        0.55
+      ],
+      "pos": [
+        0,
+        1.3,
+        0.2
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "color": "#6E5CA8",
+      "label": "head"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.3,
+        0.8,
+        0.6
+      ],
+      "pos": [
+        -0.55,
+        1.22,
+        0.2
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "color": "#C69A55",
+      "label": "brass jaw"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.3,
+        0.8,
+        0.6
+      ],
+      "pos": [
+        0.55,
+        1.22,
+        0.2
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "color": "#C69A55",
+      "label": "brass jaw"
+    },
+    {
+      "shape": "sphere",
+      "size": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.95,
+        0.44
+      ],
+      "color": "#B78CFF",
+      "neon": true,
+      "label": "core"
+    }
+  ]
+}

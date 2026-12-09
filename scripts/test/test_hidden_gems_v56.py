@@ -20,11 +20,11 @@ BRAIN = ROOT / "brain"
 class GemMusesV56Tests(unittest.TestCase):
     def test_version_and_modules_exist(self) -> None:
         configs = (SHARED / "Configs.luau").read_text(encoding="utf-8")
-        self.assertIn("buildVersion = 56", configs)
+        self.assertIn("buildVersion = 58", configs)
         for path in (
             SHARED / "Muses.luau",
             SHARED / "MuseLayout.luau",
-            CLIENT / "MuseCompanion.luau",
+            SERVER / "MuseSummon.luau",
             TESTS / "Muses.spec.luau",
             TESTS / "MuseLayout.spec.luau",
             DOCS / "muses.md",
@@ -91,7 +91,7 @@ class GemMusesV56Tests(unittest.TestCase):
     def test_persistence_is_schema_four_and_filters_tampering(self) -> None:
         text = (SHARED / "Persistence.luau").read_text(encoding="utf-8")
         for needle in (
-            "schemaVersion = 4",
+            			"schemaVersion = 5",
             "muse: string?",
             "museBond: { [string]: number }",
             "function Persistence.set_muse",
@@ -103,7 +103,7 @@ class GemMusesV56Tests(unittest.TestCase):
             self.assertIn(needle, text)
         spec = (TESTS / "Persistence.spec.luau").read_text(encoding="utf-8")
         for needle in (
-            "schema four loads",
+            			"schema four migrates to five",
             "bond points are capped",
             "undiscovered bonds are dropped",
             "choosing an unowned Muse is refused",
@@ -114,7 +114,6 @@ class GemMusesV56Tests(unittest.TestCase):
         main = (CLIENT / "Main.client.luau").read_text(encoding="utf-8")
         for needle in (
             'WaitForChild("Muses")',
-            'WaitForChild("MuseCompanion")',
             "MuseGalleryButton",
             'museModal.Name = "MuseGallery"',
             "THE GEM MUSES",
@@ -125,7 +124,6 @@ class GemMusesV56Tests(unittest.TestCase):
             "show_muse_bond",
             "MuseEvent",
             "bondPips",
-            "MuseCompanion.start()",
             "AllCollectionIds",
             "height - 56",
             "ScrollingFrame",
@@ -137,18 +135,25 @@ class GemMusesV56Tests(unittest.TestCase):
         boot = (SERVER / "Boot.luau").read_text(encoding="utf-8")
         self.assertIn("AllCollectionIds", boot)
         self.assertIn("Muses.album_ids", boot)
-        companion = (CLIENT / "MuseCompanion.luau").read_text(encoding="utf-8")
+        self.assertIn('WaitForChild("MuseSummon")', boot)
+        self.assertIn('action == "SummonMuse"', boot)
+        hud = (CLIENT / "AbyssHUD.luau").read_text(encoding="utf-8")
+        self.assertIn('FireServer("SummonMuse")', hud)
+        self.assertIn('muse.Name = "SummonMuse"', hud)
+        companion = (SERVER / "MuseSummon.luau").read_text(encoding="utf-8")
         for needle in (
-            "GemMuseSpirit",
+            "GemMuseSummon",
+            "MuseGirl.plan",
             "RunService.Heartbeat",
             "MuseId",
-            "MuseData",
-            "Muses.rank",
-            "LocalOnly",
+            "Muses.by_id",
+            "MuseOwner",
             "MuseOrbit",
-            "MuseCrown",
         ):
             self.assertIn(needle, companion)
+        plates = (CLIENT / "MuseNameplates.luau").read_text(encoding="utf-8")
+        self.assertIn('plate.Name = "MuseNameplate"', plates)
+        self.assertIn("DescendantAdded", plates)
 
     def test_build_brain_is_checked_in_and_valid(self) -> None:
         script = (ROOT / "scripts" / "brain.py").read_text(encoding="utf-8")
@@ -187,11 +192,11 @@ class GemMusesV56Tests(unittest.TestCase):
             self.assertIn(needle, spec)
         self.assertIn("No Roblox Studio", doc)
         progress = json.loads((PROJECT / "progress.json").read_text(encoding="utf-8"))
-        self.assertEqual(progress["build_version"], 56)
+        self.assertEqual(progress["build_version"], 58)
         self.assertTrue(any(feature["title"] == "Gem Muses" for feature in progress["features"]))
-        self.assertTrue(any("v56 is live as place version 64" in note for note in progress["not_proven"]))
+        self.assertTrue(any("v57" in note for note in progress["not_proven"]))
         readme = (PROJECT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("Version 56", readme)
+        self.assertIn("Version 57", readme)
         self.assertIn("Gem Muses", readme)
         self.assertIn("Build Brain", readme)
 

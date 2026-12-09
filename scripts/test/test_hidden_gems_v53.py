@@ -18,7 +18,7 @@ class V53ContractTests(unittest.TestCase):
     def test_build_and_default_project_are_the_v53_shape(self) -> None:
         boot = (SERVER / "Boot.luau").read_text(encoding="utf-8")
         configs = (SHARED / "Configs.luau").read_text(encoding="utf-8")
-        self.assertIn("buildVersion = 56", configs)
+        self.assertIn("buildVersion = 58", configs)
         self.assertIn("local BUILD_VERSION = Configs.buildVersion", boot)
         for needle in (
             'require(script.Parent:WaitForChild("CinderCore"))',
@@ -98,7 +98,10 @@ class V53ContractTests(unittest.TestCase):
         self.assertIn("unlockLevel = 1", blueprints)
         self.assertIn("unlockLevel = 4", blueprints)
         self.assertIn("unlockLevel = 7", blueprints)
-        self.assertNotIn("unlockLevel = 8", blueprints)
+        # v58 adds the deep-shelf bathysphere at level eight; it is a supported vehicle
+        # now, so the old "no hidden eighth tier" guard becomes a positive contract.
+        self.assertIn("unlockLevel = 8", blueprints)
+        self.assertIn('name = "Abyssal Bathysphere"', blueprints)
         self.assertIn('name = "Dune Buggy"', blueprints)
         self.assertIn('name = "Glass Skiff"', blueprints)
         self.assertIn('name = "Core Rig"', blueprints)
@@ -179,6 +182,7 @@ class V53ContractTests(unittest.TestCase):
             "warden.md",
             "cards.md",
             "cinder-descent.md",
+            "tideferry.md",
         }
         for name in expected:
             text = (SPECS / name).read_text(encoding="utf-8")

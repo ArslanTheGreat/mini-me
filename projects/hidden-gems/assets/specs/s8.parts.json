@@ -1,0 +1,590 @@
+{
+  "name": "muse_mica_summon",
+  "parts": [
+    {
+      "shape": "box",
+      "size": [
+        1.25,
+        1.45,
+        0.62
+      ],
+      "pos": [
+        0,
+        2.73,
+        0
+      ],
+      "color": "#4FB79A",
+      "label": "torso"
+    },
+    {
+      "shape": "box",
+      "size": [
+        1.05,
+        0.28,
+        0.55
+      ],
+      "pos": [
+        0,
+        1.97,
+        0
+      ],
+      "color": "#FFF0C8",
+      "label": "waist"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.95,
+        1.25,
+        0.18
+      ],
+      "pos": [
+        0,
+        1.5,
+        -0.38
+      ],
+      "rot": [
+        -8,
+        0,
+        0
+      ],
+      "color": "#3A8A74",
+      "label": "skirt_front"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.95,
+        1.25,
+        0.18
+      ],
+      "pos": [
+        0,
+        1.5,
+        0.38
+      ],
+      "rot": [
+        8,
+        0,
+        0
+      ],
+      "color": "#3A8A74",
+      "label": "skirt_back"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.18,
+        1.25,
+        0.8
+      ],
+      "pos": [
+        -0.5,
+        1.5,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -8
+      ],
+      "color": "#3A8A74",
+      "label": "skirt_l"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.18,
+        1.25,
+        0.8
+      ],
+      "pos": [
+        0.5,
+        1.5,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        8
+      ],
+      "color": "#3A8A74",
+      "label": "skirt_r"
+    },
+    {
+      "shape": "cylinder",
+      "size": [
+        0.32,
+        0.36,
+        0.32
+      ],
+      "pos": [
+        0,
+        3.5,
+        0
+      ],
+      "color": "#E8C4A8",
+      "label": "neck"
+    },
+    {
+      "shape": "sphere",
+      "size": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "pos": [
+        0,
+        4.1,
+        0
+      ],
+      "color": "#E8C4A8",
+      "label": "head"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.58,
+        0.4,
+        0.12
+      ],
+      "pos": [
+        0,
+        4.08,
+        -0.6
+      ],
+      "color": "#F6DCC4",
+      "label": "face"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.09,
+        0.12,
+        0.04
+      ],
+      "pos": [
+        -0.16,
+        4.13,
+        -0.67
+      ],
+      "color": "#101624",
+      "label": "eye_l"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.09,
+        0.12,
+        0.04
+      ],
+      "pos": [
+        0.16,
+        4.13,
+        -0.67
+      ],
+      "color": "#101624",
+      "label": "eye_r"
+    },
+    {
+      "shape": "sphere",
+      "size": [
+        1.25,
+        0.75,
+        1.05
+      ],
+      "pos": [
+        0,
+        4.5,
+        0.15
+      ],
+      "color": "#7BF0C0",
+      "label": "hair_cap"
+    },
+    {
+      "shape": "box",
+      "size": [
+        1.0,
+        1.55,
+        0.4
+      ],
+      "pos": [
+        0,
+        3.95,
+        0.55
+      ],
+      "color": "#5CCBA4",
+      "label": "hair_back"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.28,
+        1.1,
+        0.3
+      ],
+      "pos": [
+        -0.62,
+        3.83,
+        -0.22
+      ],
+      "rot": [
+        0,
+        0,
+        -4
+      ],
+      "color": "#60DCAA",
+      "label": "hair_l"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.28,
+        1.1,
+        0.3
+      ],
+      "pos": [
+        0.62,
+        3.83,
+        -0.22
+      ],
+      "rot": [
+        0,
+        0,
+        4
+      ],
+      "color": "#60DCAA",
+      "label": "hair_r"
+    },
+    {
+      "shape": "cylinder",
+      "size": [
+        0.26,
+        1.2,
+        0.26
+      ],
+      "pos": [
+        -0.82,
+        2.6999999999999997,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -10
+      ],
+      "color": "#4FB79A",
+      "label": "arm_l"
+    },
+    {
+      "shape": "cylinder",
+      "size": [
+        0.26,
+        1.2,
+        0.26
+      ],
+      "pos": [
+        0.82,
+        2.6999999999999997,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        10
+      ],
+      "color": "#4FB79A",
+      "label": "arm_r"
+    },
+    {
+      "shape": "sphere",
+      "size": [
+        0.26,
+        0.26,
+        0.26
+      ],
+      "pos": [
+        -0.92,
+        2.07,
+        -0.05
+      ],
+      "color": "#E8C4A8",
+      "label": "hand_l"
+    },
+    {
+      "shape": "sphere",
+      "size": [
+        0.26,
+        0.26,
+        0.26
+      ],
+      "pos": [
+        0.92,
+        2.07,
+        -0.05
+      ],
+      "color": "#E8C4A8",
+      "label": "hand_r"
+    },
+    {
+      "shape": "cylinder",
+      "size": [
+        0.28,
+        1.25,
+        0.28
+      ],
+      "pos": [
+        -0.28,
+        1.2,
+        0
+      ],
+      "color": "#1B2230",
+      "label": "leg_l"
+    },
+    {
+      "shape": "cylinder",
+      "size": [
+        0.28,
+        1.25,
+        0.28
+      ],
+      "pos": [
+        0.28,
+        1.2,
+        0
+      ],
+      "color": "#1B2230",
+      "label": "leg_r"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.4,
+        0.3,
+        0.58
+      ],
+      "pos": [
+        -0.28,
+        0.49999999999999994,
+        -0.08
+      ],
+      "color": "#1B2230",
+      "label": "boot_l"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.4,
+        0.3,
+        0.58
+      ],
+      "pos": [
+        0.28,
+        0.49999999999999994,
+        -0.08
+      ],
+      "color": "#1B2230",
+      "label": "boot_r"
+    },
+    {
+      "shape": "sphere",
+      "size": [
+        0.36,
+        0.36,
+        0.36
+      ],
+      "pos": [
+        0,
+        2.8699999999999997,
+        -0.34
+      ],
+      "color": "#60DCAA",
+      "neon": true,
+      "label": "chest_gem"
+    },
+    {
+      "shape": "sphere",
+      "size": [
+        0.24,
+        0.24,
+        0.24
+      ],
+      "pos": [
+        -0.7,
+        2.82,
+        0
+      ],
+      "color": "#60DCAA",
+      "neon": true,
+      "label": "shoulder_gem_l"
+    },
+    {
+      "shape": "sphere",
+      "size": [
+        0.24,
+        0.24,
+        0.24
+      ],
+      "pos": [
+        0.7,
+        2.82,
+        0
+      ],
+      "color": "#60DCAA",
+      "neon": true,
+      "label": "shoulder_gem_r"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.16,
+        0.55,
+        0.16
+      ],
+      "pos": [
+        -0.75,
+        2.0999999999999996,
+        -0.4
+      ],
+      "rot": [
+        0,
+        0,
+        18
+      ],
+      "color": "#60DCAA",
+      "neon": true,
+      "label": "shard_1"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.16,
+        0.55,
+        0.16
+      ],
+      "pos": [
+        0.75,
+        2.6499999999999995,
+        -0.35
+      ],
+      "rot": [
+        0,
+        0,
+        -18
+      ],
+      "color": "#60DCAA",
+      "neon": true,
+      "label": "shard_2"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.16,
+        0.55,
+        0.16
+      ],
+      "pos": [
+        -0.8,
+        3.1999999999999993,
+        0.2
+      ],
+      "rot": [
+        -14,
+        0,
+        12
+      ],
+      "color": "#A8F4DA",
+      "neon": true,
+      "label": "shard_3"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.16,
+        0.55,
+        0.16
+      ],
+      "pos": [
+        0.8,
+        3.6499999999999995,
+        0.15
+      ],
+      "rot": [
+        14,
+        0,
+        -12
+      ],
+      "color": "#A8F4DA",
+      "neon": true,
+      "label": "shard_4"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.16,
+        0.55,
+        0.16
+      ],
+      "pos": [
+        0.1,
+        1.7,
+        0.7
+      ],
+      "rot": [
+        -18,
+        0,
+        0
+      ],
+      "color": "#60DCAA",
+      "neon": true,
+      "label": "shard_5"
+    },
+    {
+      "shape": "box",
+      "size": [
+        1.3,
+        0.16,
+        1.3
+      ],
+      "pos": [
+        0,
+        4.53,
+        -0.05
+      ],
+      "color": "#D2FFE4",
+      "neon": true,
+      "label": "headlamp_band"
+    },
+    {
+      "shape": "sphere",
+      "size": [
+        0.22,
+        0.22,
+        0.22
+      ],
+      "pos": [
+        0,
+        4.53,
+        -0.66
+      ],
+      "color": "#FFF6C8",
+      "neon": true,
+      "label": "lamp_core"
+    },
+    {
+      "shape": "box",
+      "size": [
+        0.16,
+        0.04,
+        0.03
+      ],
+      "pos": [
+        0,
+        3.98,
+        -0.66
+      ],
+      "color": "#101624",
+      "label": "mouth"
+    }
+  ]
+}

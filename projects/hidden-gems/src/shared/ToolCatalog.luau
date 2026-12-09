@@ -24,14 +24,15 @@ export type PickaxeTier = {
 	level: number,
 	damage: number,
 	color: { number },
+	core: { number },
 }
 
 local PICKAXE_TIERS: { PickaxeTier } = {
-	{ id = "stone", name = "Stone", level = 1, damage = 1.0, color = { 158, 170, 178 } },
-	{ id = "steel", name = "Hardened Steel", level = 3, damage = 1.35, color = { 170, 190, 205 } },
-	{ id = "titanium", name = "Titanium", level = 6, damage = 1.8, color = { 188, 214, 230 } },
-	{ id = "obsidian", name = "Obsidian", level = 9, damage = 2.4, color = { 110, 92, 168 } },
-	{ id = "void", name = "Void-Forged", level = 12, damage = 3.2, color = { 80, 226, 245 } },
+	{ id = "stone", name = "Stone", level = 1, damage = 1.0, color = { 158, 170, 178 }, core = { 242, 179, 92 } },
+	{ id = "steel", name = "Hardened Steel", level = 3, damage = 1.35, color = { 170, 190, 205 }, core = { 141, 231, 255 } },
+	{ id = "titanium", name = "Titanium", level = 6, damage = 1.8, color = { 188, 214, 230 }, core = { 80, 226, 245 } },
+	{ id = "obsidian", name = "Obsidian", level = 9, damage = 2.4, color = { 110, 92, 168 }, core = { 183, 140, 255 } },
+	{ id = "void", name = "Void-Forged", level = 12, damage = 3.2, color = { 80, 226, 245 }, core = { 168, 255, 249 } },
 }
 
 local TOOLS: { ToolSpec } = {
@@ -124,6 +125,20 @@ function ToolCatalog.pickaxe_tier(level: number): PickaxeTier
 		end
 	end
 	return picked
+end
+
+-- Fallback silhouette dressing shared by all five tiers. The bands are flatter than the
+-- head collar and sit around the grip point, so the wooden shaft still shows between them.
+function ToolCatalog.pickaxe_grip_bands(): { number }
+	return { -0.70, -0.35, 0.00 }
+end
+
+-- The neon core is a small seam-side gem. The Void-Forged tier keeps a larger floating core.
+function ToolCatalog.pickaxe_core_size(tierId: string): number
+	if tierId == "void" then
+		return 0.6
+	end
+	return 0.3
 end
 
 function ToolCatalog.next_pickaxe_tier(level: number): PickaxeTier?

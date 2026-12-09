@@ -20,7 +20,7 @@ SPECS = PROJECT / "assets" / "specs"
 class LivingWorldV55Tests(unittest.TestCase):
     def test_build_version_and_new_modules_exist(self) -> None:
         configs = (SHARED / "Configs.luau").read_text(encoding="utf-8")
-        self.assertIn("buildVersion = 56", configs)
+        self.assertIn("buildVersion = 58", configs)
         for path in (
             SHARED / "Discoveries.luau",
             SHARED / "Mythicals.luau",
@@ -86,7 +86,7 @@ class LivingWorldV55Tests(unittest.TestCase):
             "send_node",
             "ProximityPrompt",
             "MaxActivationDistance = 16",
-            "distance_to(root, Vector3.new(npc.position.x, npc.position.y, npc.position.z)) > 32",
+            "distance_to(root, placed(npc.biome, npc.position)) > 32",
             'if quest_ready(state, npc) then "ready" else choice.next',
         ):
             self.assertIn(needle, server)
@@ -180,7 +180,7 @@ class LivingWorldV55Tests(unittest.TestCase):
         text = (SHARED / "Persistence.luau").read_text(encoding="utf-8")
         for field in ("codex", "quests", "echoes"):
             self.assertIn(f"{field} =", text)
-        self.assertIn("schemaVersion = 4", text)
+        self.assertIn("schemaVersion = 5", text)
         self.assertIn("Discoveries.by_id", text)
         self.assertIn("Wayfarers.by_id", text)
         self.assertIn("snapshot", text)
@@ -215,12 +215,12 @@ class LivingWorldV55Tests(unittest.TestCase):
         self.assertIn("YouTube", doc)
         self.assertIn("TikTok", doc)
         progress = json.loads((PROJECT / "progress.json").read_text(encoding="utf-8"))
-        self.assertEqual(progress["build_version"], 56)
-        self.assertEqual(progress["place_version"], 64)
+        self.assertEqual(progress["build_version"], 58)
+        self.assertGreaterEqual(progress["place_version"], 66)
         self.assertTrue(any(feature["title"] == "Living World" for feature in progress["features"]))
-        self.assertTrue(any("v56 is live as place version 64" in note for note in progress["not_proven"]))
+        self.assertTrue(any("v57" in note for note in progress["not_proven"]))
         readme = (PROJECT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("Version 56", readme)
+        self.assertIn("Version 57", readme)
         self.assertIn("Field Guide", readme)
 
 

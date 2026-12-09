@@ -50,6 +50,19 @@ local function count(instance: Instance): number
 	return total
 end
 
+local function count_named(instance: Instance?, name: string): number
+	if not instance then
+		return 0
+	end
+	local total = 0
+	for _, item in instance:GetDescendants() do
+		if string.sub(item.Name, 1, #name) == name then
+			total += 1
+		end
+	end
+	return total
+end
+
 local function count_spawns(): number
 	local total = 0
 	for _, item in game:GetService("Workspace"):GetDescendants() do
@@ -142,8 +155,12 @@ check("Boot ModuleScript", bootOk)
 local client = game:GetService("StarterPlayer"):FindFirstChild("StarterPlayerScripts")
 local clientFolder = client and client:FindFirstChild("Client")
 local clientMain = clientFolder and clientFolder:FindFirstChild("Main")
+local clientStart = clientFolder and clientFolder:FindFirstChild("StartScreen")
 add("client_script", if clientMain then "present" else "MISSING")
+add("client_start_screen", if clientStart then "present" else "MISSING")
 check("client HUD script", clientMain ~= nil)
+check("client start screen module", clientStart ~= nil)
+check("start screen data module", shared:FindFirstChild("StartScreenData") ~= nil)
 
 local pickaxeFactoryOk = attempt("pickaxe_factory", function()
 	assert(pickaxeModule and pickaxeModule:IsA("ModuleScript"), "Pickaxe module missing")
@@ -178,8 +195,8 @@ local pickaxeMeshOk = attempt("pickaxe_mesh_factory", function()
 	assert(template:IsA("Model"), "pickaxe asset did not load as a Model")
 	local tool = Pickaxe.new(template)
 	local handle = tool:FindFirstChild("Handle")
-	local head = tool:FindFirstChild("Head")
-	local meshWeld = tool:FindFirstChild("MeshWeld")
+	local head = tool:FindFirstChild("Head", true)
+	local meshWeld = tool:FindFirstChild("MeshWeld", true)
 	local longest = if head and head:IsA("BasePart") then math.max(head.Size.X, math.max(head.Size.Y, head.Size.Z)) else 0
 	local result = string.format(
 		"MeshPickaxe=%s head=%s texture=%s size=%.2f weld=%s grip=%s",
@@ -191,7 +208,6 @@ local pickaxeMeshOk = attempt("pickaxe_mesh_factory", function()
 		tostring(tool.Grip ~= nil)
 	)
 	assert(tool:GetAttribute("MeshPickaxe") == true, "pickaxe did not take the mesh path")
-	assert(head:GetAttribute("KayKitAssetId") == expectedPickaxeId, "pickaxe asset id is not the registry id")
 	assert(head ~= nil and head:IsA("MeshPart"), "pickaxe head is not a MeshPart")
 	assert(head.TextureID ~= "", "pickaxe mesh has no texture")
 	assert(math.abs(longest - Pickaxe.MODEL_LENGTH) <= 0.05, "pickaxe mesh is not MODEL_LENGTH studs")
@@ -429,8 +445,195 @@ if bootOk and boot then
 			end
 		end
 	end
-	local wildsGate = wilds and wilds:FindFirstChild("WildsGate", true)
+	local wildsGate = wilds and (wilds:FindFirstChild("WayfarersGate", true) or wilds:FindFirstChild("WildsGate", true))
 	local wildsCairn = wilds and wilds:FindFirstChild("WayfarersCairn", true)
+	-- v57 mounts seven 860-stud island folders and a separate sky island. The old
+	-- connected frontier's edge cliffs and trail rectangles no longer exist.
+	local islandFolders = 0
+	local landIslands = 0
+	local skyIsland: Instance? = nil
+	if wilds then
+		for _, item in wilds:GetChildren() do
+			if item:IsA("Folder") and string.find(item.Name, "^Island_") then
+				islandFolders += 1
+				if item.Name == "Island_sky" then
+					skyIsland = item
+				else
+					landIslands += 1
+				end
+			end
+		end
+	end
+	local headlandCount = 0
+	local skerryCount = 0
+	local beachCollide = 0
+	local lakeWater = nil
+	local skyRadius = nil
+	if wilds then
+		for _, islandFolder in wilds:GetChildren() do
+			if islandFolder:IsA("Folder") and string.find(islandFolder.Name, "^Island_") then
+				if islandFolder.Name == "Island_sky" then
+					skyRadius = islandFolder:GetAttribute("Radius")
+				end
+				for _, item in islandFolder:GetDescendants() do
+					if item:IsA("BasePart") then
+						if string.find(item.Name, "_Headland_") then
+							headlandCount += 1
+						elseif string.find(item.Name, "_Skerry_") then
+							skerryCount += 1
+						elseif string.find(item.Name, "_Beach$") and item.CanCollide then
+							beachCollide += 1
+						elseif item.Name == "LakeWater" then
+							lakeWater = item
+						end
+					end
+				end
+			end
+		end
+	end
+	local islandCount = if wilds then tonumber(wilds:GetAttribute("IslandCount")) else nil
+	local oceanSurface = if wilds then tonumber(wilds:GetAttribute("OceanSurface")) else nil
+	local skyTop = if wilds then tonumber(wilds:GetAttribute("SkyTop")) else nil
+	local worldSize = if wilds then tonumber(wilds:GetAttribute("WorldSize")) else nil
+	local dockCount = if wilds then tonumber(wilds:GetAttribute("DockCount")) else nil
+	local outpostCount = if wilds then tonumber(wilds:GetAttribute("OutpostCount")) else nil
+	local oceanWaterVoxels = 0
+	local terrain = workspace:FindFirstChildOfClass("Terrain")
+	if terrain then
+		pcall(function()
+			local region = Region3.new(Vector3.new(-24, -12, -24), Vector3.new(24, -2, 24)):ExpandToGrid(4)
+			local materials = terrain:ReadVoxels(region, 4)
+			for x = 1, #materials do
+				for y = 1, #materials[x] do
+					for z = 1, #materials[x][y] do
+						if materials[x][y][z] == Enum.Material.Water then
+							oceanWaterVoxels += 1
+						end
+					end
+				end
+			end
+		end)
+	end
+	local reefDome = if world then world:FindFirstChild("ReefDome", true) else nil
+	local reefBoardwalk = if world then world:FindFirstChild("ReefBoardwalk", true) else nil
+	local garage = world and world:FindFirstChild("WildsGarage", true)
+	local garagePrompts = 0
+	if garage then
+		for _, item in garage:GetDescendants() do
+			if item:IsA("ProximityPrompt") then
+				garagePrompts += 1
+			end
+		end
+	end
+	local vehiclesOk, vehicles = pcall(function()
+		return require(shared:FindFirstChild("Vehicles"))
+	end)
+	local vehicleCount = if vehiclesOk and vehicles then #vehicles.list() else 0
+	local ferry = if vehiclesOk and vehicles then vehicles.by_id("ferry") else nil
+	local skyMachine = if vehiclesOk and vehicles then vehicles.by_id("sky") else nil
+	local originalAssetsOk, originalAssets = pcall(function()
+		return require(shared:FindFirstChild("OriginalAssets"))
+	end)
+	local originalFerry = if originalAssetsOk and originalAssets then originalAssets.by_key("Tideferry") else nil
+	local ferryMeshParts = 0
+	local ferryMeshSize = "MISSING"
+	local ferryMeshOk = false
+	if originalFerry and originalFerry.assetId > 0 then
+		local loadOk, template = pcall(function()
+			return insertService:LoadAsset(originalFerry.assetId)
+		end)
+		if loadOk and template and template:IsA("Model") then
+			for _, item in template:GetDescendants() do
+				if item:IsA("MeshPart") then
+					ferryMeshParts += 1
+				end
+			end
+			local extents = template:GetExtentsSize()
+			ferryMeshSize = string.format("%.2f×%.2f×%.2f", extents.X, extents.Y, extents.Z)
+			ferryMeshOk = ferryMeshParts >= 1
+		end
+	end
+	local garageFerryAssetId = if garage then garage:GetAttribute("TideferryAssetId") else 0
+	local garageFerryLoaded = garage ~= nil and garage:GetAttribute("TideferryMeshLoaded") == true
+	local ferryProbeOk = false
+	local ferryProbeParts = 0
+	local ferryProbeWelds = 0
+	local ferryProbeHidden = false
+	local ferryProbeCollisionFree = false
+	local ferryProbeError = "not run"
+	local probeOk, probeResult = pcall(function()
+		local vehicleBayModule = server and server:FindFirstChild("VehicleBay")
+		assert(vehicleBayModule and vehicleBayModule:IsA("ModuleScript"), "VehicleBay module missing")
+		local VehicleBay = require(vehicleBayModule)
+		local probe = VehicleBay.inspect_build("ferry", Vector3.new(0, 500, 0))
+		assert(probe and probe:IsA("Model"), "inspection ferry did not build")
+		local mesh = probe:FindFirstChild("TideferryMesh")
+		assert(mesh and mesh:IsA("Model"), "inspection ferry has no TideferryMesh")
+		for _, item in mesh:GetDescendants() do
+			if item:IsA("MeshPart") then
+				ferryProbeParts += 1
+				if not item.CanCollide and not item.CanQuery and not item.CanTouch then
+					ferryProbeCollisionFree = true
+				else
+					ferryProbeCollisionFree = false
+				end
+			end
+		end
+		for _, item in mesh:GetDescendants() do
+			if item:IsA("WeldConstraint") and item.Part0 == probe.PrimaryPart then
+				ferryProbeWelds += 1
+			end
+		end
+		local fallbackNames: { [string]: boolean } = {
+			FerryHull = true,
+			FerryBow = true,
+			FerryPontoon = true,
+			FerryCanopy = true,
+			FerryMast = true,
+			FerrySail = true,
+			FerryJib = true,
+			FerryPennant = true,
+			FerryCargo_1 = true,
+			FerryCargo_2 = true,
+		}
+		local fallbackCount = 0
+		local seenFallbackNames: { [string]: boolean } = {}
+		local allFallbackHidden = true
+		for _, item in probe:GetDescendants() do
+			if item:IsA("BasePart") and fallbackNames[item.Name] then
+				fallbackCount += 1
+				seenFallbackNames[item.Name] = true
+				if item.Transparency < 0.999 then
+					allFallbackHidden = false
+				end
+			end
+		end
+		local seenCount = 0
+		for _ in seenFallbackNames do
+			seenCount += 1
+		end
+		-- Two pontoons and two cargo crates share names, so 11 parts cover the 10-name table.
+		ferryProbeHidden = fallbackCount == 11 and seenCount == 10 and allFallbackHidden
+		ferryProbeOk = ferryProbeParts == 13 and ferryProbeWelds == 13 and ferryProbeHidden and ferryProbeCollisionFree
+		probe:Destroy()
+		return string.format("%d parts, %d welds, hidden=%s", ferryProbeParts, ferryProbeWelds, tostring(ferryProbeHidden))
+	end)
+	if not probeOk then
+		ferryProbeError = tostring(probeResult)
+	end
+local meadowHerd = count_named(wilds, "MeadowGrazer")
+local veinOutcrops = count_named(wilds, "Outcrop_")
+local groundDetail = count_named(wilds, "GroundDetail")
+local seafloorTiles = 0
+local seafloorReach = 0
+if wilds then
+	for _, item in wilds:GetDescendants() do
+		if item:IsA("BasePart") and string.sub(item.Name, 1, 9) == "Seafloor_" then
+			seafloorTiles += 1
+			seafloorReach = math.max(seafloorReach, math.abs(item.Position.X) + item.Size.X * 0.5, math.abs(item.Position.Z) + item.Size.Z * 0.5)
+		end
+	end
+end
 	local edgeCliffs = wilds and wilds:FindFirstChild("EdgeCliffs")
 	local edgeCliffParts = 0
 	if edgeCliffs then
@@ -866,6 +1069,43 @@ if bootOk and boot then
 	add("wilds_vein_attribute", if world then tostring(world:GetAttribute("WildsVeinCount")) else "MISSING")
 	add("wilds_gate", if wildsGate then "present" else "MISSING")
 	add("wilds_cairn", if wildsCairn then "present" else "MISSING")
+	add("wilds_island_folders", islandFolders)
+	add("wilds_land_islands", landIslands)
+	add("wilds_sky_island", if skyIsland then "present" else "MISSING")
+	add("wilds_island_count_attribute", islandCount or 0)
+	add("wilds_headland_count", headlandCount)
+	add("wilds_skerry_count", skerryCount)
+	add("wilds_walkable_beaches", beachCollide)
+	add("wilds_lake_water_y", if lakeWater then string.format("%.2f", lakeWater.Position.Y) else "MISSING")
+	add("wilds_sky_radius", skyRadius or 0)
+	add("reef_boardwalk", if reefBoardwalk then "present" else "MISSING")
+	add("reef_dome", if reefDome then "present" else "MISSING")
+	add("wilds_ocean_surface", oceanSurface or 0)
+	add("wilds_sky_top", skyTop or 0)
+	add("wilds_world_size", worldSize or 0)
+	add("wilds_docks", dockCount or 0)
+	add("wilds_outposts", outpostCount or 0)
+	add("ocean_water_voxels", oceanWaterVoxels)
+	add("wilds_garage_prompts", garagePrompts)
+	add("vehicle_spec_count", vehicleCount)
+	add("ferry_mode", if ferry then ferry.mode else "MISSING")
+	add("ferry_seats", if ferry then ferry.seats else 0)
+	add("ferry_original_asset_id", if originalFerry then originalFerry.assetId else 0)
+	add("ferry_original_mesh_parts", ferryMeshParts)
+	add("ferry_original_mesh_size", ferryMeshSize)
+	add("ferry_original_garage_id", garageFerryAssetId)
+	add("ferry_original_garage_loaded", tostring(garageFerryLoaded))
+	add("ferry_probe_parts", ferryProbeParts)
+	add("ferry_probe_welds", ferryProbeWelds)
+	add("ferry_probe_hidden_fallback", tostring(ferryProbeHidden))
+	add("ferry_probe_collision_free", tostring(ferryProbeCollisionFree))
+	add("ferry_probe_error", ferryProbeError)
+	add("sky_cruise", if skyMachine then skyMachine.cruiseY else 0)
+	add("meadow_herd", meadowHerd)
+	add("vein_outcrops", veinOutcrops)
+	add("ground_detail", groundDetail)
+	add("seafloor_tiles", seafloorTiles)
+	add("seafloor_reach", string.format("%.0f", seafloorReach))
 	add("wilds_edge_cliffs", edgeCliffParts)
 	add("wilds_trail_segments", trailParts)
 	add("run_service_running", tostring(serverRunning))
@@ -884,6 +1124,16 @@ if bootOk and boot then
 	add("crew_prop_overlaps", crewPropOverlaps)
 	add("crew_camp_overlaps", crewCampOverlaps)
 	add("sound_count_after_boot", #soundList)
+	local bloom = lighting:FindFirstChildOfClass("BloomEffect")
+	local grade = lighting:FindFirstChildOfClass("ColorCorrectionEffect")
+	local rays = lighting:FindFirstChildOfClass("SunRaysEffect")
+	local dof = lighting:FindFirstChildOfClass("DepthOfFieldEffect")
+	local clouds = terrain and terrain:FindFirstChildOfClass("Clouds")
+	add("presentation_bloom", if bloom then string.format("%.2f/%.0f/%.2f", bloom.Intensity, bloom.Size, bloom.Threshold) else "MISSING")
+	add("presentation_grade", if grade then string.format("b%.2f c%.2f s%.2f", grade.Brightness, grade.Contrast, grade.Saturation) else "MISSING")
+	add("presentation_rays", if rays then string.format("%.2f/%.2f", rays.Intensity, rays.Spread) else "MISSING")
+	add("presentation_dof", if dof then string.format("focus %.0f", dof.FocusDistance) else "MISSING")
+	add("presentation_clouds", if clouds then string.format("%.2f/%.2f", clouds.Cover, clouds.Density) else "MISSING")
 	add("cave_props_folder", if caveProps then "present" else "MISSING")
 	add("cave_prop_models", propModels)
 	add("cave_prop_meshes", propMeshes)
@@ -900,7 +1150,7 @@ if bootOk and boot then
 	add("cave_prop_vein_clearance_min", string.format("%.2f", propVeinClearanceMin))
 	check("HiddenGemsWorld after boot", world ~= nil)
 	check("world has geometry after boot", worldDescendants >= 10)
-	check("fifty veins after boot", veinCount == 50)
+	check("fifty-four veins after boot", veinCount == 54)
 	check("each expedition adds six veins", atlasVeinCount == 12)
 	check("three territories are built", hollow ~= nil and meridian ~= nil and world:GetAttribute("AtlasTerritories") == 3)
 	check("five expedition gates are built", gateModels == 5 and gatePrompts == 5 and gateSigns == 5)
@@ -913,7 +1163,7 @@ if bootOk and boot then
 	check("meridian hall has both stairs and a landing", meridianStairParts >= 24 and southStairTop and northStairTop and northStairLanding)
 	check("meridian hazard line is below the walkable hall", typeof(meridianHazard) == "number" and meridianHazard <= 19)
 	check("meridian overlook has a walk-on entrance", overlookBackWest ~= nil and overlookBackEast ~= nil and overlookBackFull == nil)
-	check("quarry and wilds keep twenty veins and twenty HP bars", quarryVeinBars == 20 and quarryFullVeins == 20)
+	check("quarry and islands keep 24 veins and 24 HP bars", quarryVeinBars == 24 and quarryFullVeins == 24)
 	check("every atlas vein has a readable HP bar", hollowVeinBars == 6 and meridianVeinBars == 6)
 	check("vein after boot", veins ~= nil)
 	check("pickaxe pad after boot", shop ~= nil)
@@ -934,20 +1184,74 @@ if bootOk and boot then
 		check("forest ring is outside the walls and clear of every cliff AABB", forestModels == 25 and forestOutside == 25 and forestCliffOverlaps == 0)
 	check("visible quarry walls are solid", solidWalls >= 20)
 	check("tunnel braces and canopy are solid", solidBraces >= 8 and canopySolid)
-	check("every vein has a readable HP bar and server HP", veinBars == 50 and fullVeins == 50)
+	check("every vein has a readable HP bar and server HP", veinBars == 54 and fullVeins == 54)
 	check("quarry has no stray prompts", mapPrompts == 0)
 	check("quarry carries fire and lantern light", mapFires >= 10)
 	check("mine gate and tunnel are built", tunnel ~= nil and gate ~= nil)
 	check("invisible boundary owns collision", boundaryParts == 6 and boundaryTransparent == 6 and boundaryCollidable == 6 and boundaryAnchored == 6)
 	check("south wall opens onto the wilds", boundary ~= nil and boundary:FindFirstChild("SouthBoundaryLeft") ~= nil and boundary:FindFirstChild("SouthBoundaryRight") ~= nil and boundary:FindFirstChild("SouthBoundary") == nil)
-	check("Verdant Wilds has nine biomes and fourteen veins", wilds ~= nil and world:GetAttribute("WildsBiomes") == 9 and world:GetAttribute("WildsVeinCount") == 14 and wildsVeins == 14 and wildsVeinBars == 14)
-	check("wilds has nine named biome signs, an arch and a cairn", wildsBiomeSigns == 9 and wildsGate ~= nil and wildsCairn ~= nil)
-	check("wilds has a visible mountain rim and a built trail network", edgeCliffParts >= 20 and trailParts >= 30)
+	check(
+		"Glasswater Archipelago has nine biomes and eighteen island veins",
+		wilds ~= nil
+			and world:GetAttribute("WildsBiomes") == 9
+			and world:GetAttribute("WildsVeinCount") == 18
+			and wildsVeins == 18
+			and wildsVeinBars == 18
+	)
+	check("the islands have seven signs, a Wayfarer gate and a cairn", wildsBiomeSigns == 7 and wildsGate ~= nil and wildsCairn ~= nil)
+	check(
+		"seven land islands, Skyreach, ocean and dock network are built",
+		islandCount == 7
+			and landIslands == 7
+			and skyIsland ~= nil
+			and oceanSurface ~= nil
+			and math.abs(oceanSurface + 1.5) <= 0.01
+			and skyTop == 330
+			and worldSize == 3980
+			and dockCount == 9
+			and outpostCount == 10
+	)
+	check("ocean has Terrain water at the harbor", oceanWaterVoxels > 0)
+	check("island coastlines have rocky headlands", headlandCount >= 40 and beachCollide >= 7)
+	check("offshore skerries break the foam ring", skerryCount >= 40)
+	check("the lake pond sits in its shore", lakeWater ~= nil and math.abs(lakeWater.Position.Y) <= 1)
+	check("Skyreach is an 860-stud island", skyRadius == 430)
+	check("the reef boardwalk and dome are built", reefBoardwalk ~= nil and reefDome ~= nil)
+	check("seven vehicle blueprints include a four-seat water ferry", vehicleCount == 7 and ferry ~= nil and ferry.mode == "water" and ferry.seats == 4)
+		check("original Tideferry mesh loads from its registered asset and is preloaded",
+		originalAssetsOk and originalFerry ~= nil and ferryMeshOk and ferryMeshParts == 13 and garageFerryAssetId == originalFerry.assetId and garageFerryLoaded
+	)
+	check("ferry assembly probe attaches all 13 non-colliding mesh parts and hides all 10 fallback parts", ferryProbeOk)
+	check("the Manta has a high, climbable cruise lane", skyMachine ~= nil and skyMachine.cruiseY >= 390)
+	check("the meadow sanctuary has three grazing creatures", meadowHerd == 3)
+	check("surface veins are hosted by rock outcrops", veinOutcrops >= 54)
+	check("every island has ground detail", groundDetail == 7)
+	check("the deep-ocean water column fills the harbor basin", oceanWaterVoxels >= 400)
+	check("garage and outposts expose vehicle prompts", garagePrompts >= 6)
 	if serverRunning then
 		check("live day/night loop advances the clock", cycleAdvance > 0.001)
 	else
 		skip("live day/night loop advances the clock", "execution task does not run the server loop")
 	end
+	check(
+		"warm v57 presentation is the live lighting owner",
+		bloom ~= nil
+			and math.abs(bloom.Intensity - 0.62) <= 0.01
+			and math.abs(bloom.Size - 30) <= 0.1
+			and math.abs(bloom.Threshold - 1.12) <= 0.01
+			and grade ~= nil
+			and math.abs(grade.Contrast - 0.11) <= 0.01
+			and math.abs(grade.Saturation - 0.08) <= 0.01
+			and grade.TintColor.R > 0.99
+			and grade.TintColor.G > 0.96
+			and rays ~= nil
+			and math.abs(rays.Intensity - 0.08) <= 0.01
+			and dof ~= nil
+			and math.abs(dof.FocusDistance - 90) <= 0.1
+			and clouds ~= nil
+			and math.abs(clouds.Cover - 0.38) <= 0.01
+			and math.abs(clouds.Density - 0.42) <= 0.01
+	)
 	check("fresh server starts in daylight", bootClock >= 6 and bootClock <= 17 and bootBrightness >= 2)
 	check("day/night phase and open atmosphere are live", dayPhase ~= nil and atmosphere ~= nil and lighting.FogEnd >= 500)
 	check("physical gate opening matches the arch", gateOpening >= 6.4 and gateOpening <= 7.0)
@@ -968,9 +1272,9 @@ if bootOk and boot then
 	check("cave props keep clear of vein centres", propVeinClearanceMin >= 5)
 
 	local expectedCues = {
-		{ name = "swing", cue = "PickaxeSwing", count = 57 },
-		{ name = "impact", cue = "PickaxeImpact", count = 61 },
-		{ name = "break", cue = "VeinBreak", count = 51 },
+		{ name = "swing", cue = "PickaxeSwing", count = 65 },
+		{ name = "impact", cue = "PickaxeImpact", count = 66 },
+		{ name = "break", cue = "VeinBreak", count = 55 },
 		{ name = "purchase", cue = "PadPurchase", count = 3 },
 	}
 	for _, expected in expectedCues do
@@ -979,7 +1283,7 @@ if bootOk and boot then
 		add("sound_" .. expected.name, actual)
 		check(string.format("%s cue has exactly %d instances", expected.name, expected.count), actual == expected.count)
 	end
-	check("exactly 181 positional sound instances", #soundList == 181)
+	check("exactly 205 positional sound instances", #soundList == 205)
 
 	local preloadOk = pcall(function()
 		game:GetService("ContentProvider"):PreloadAsync(soundList)

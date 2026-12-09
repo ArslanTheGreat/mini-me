@@ -1,14 +1,22 @@
 {
   "project": "Hidden Gems",
-  "tagline": "An original mining-and-collection adventure across a 960 x 720 frontier, a three-tier descent, water and sky routes.",
-  "build_version": 56,
-  "place_version": 64,
-  "updated": "2026-12-08T14:55:00Z",
+  "tagline": "An original mining-and-collection adventure across seven island biomes, a continuous deep ocean, a volcano forge, a floating sky island and a three-tier descent.",
+  "build_version": 58,
+  "place_version": 81,
+  "updated": "2026-12-09T11:10:00Z",
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
+      "title": "Research start screen",
+      "detail": "A full-screen dark-glass title with a ten-letter popping HIDDEN GEMS masthead, shard burst, one gold PLAY button and a field-research card. The card reads the real 28 field notes, 21 gem signatures and six marine bands from the shared modules, plus live CodexFound/CodexAll progress; four research prompts rotate on a five-second beat. The screen has one visible action, a transparent click shield, keyboard Return/Space and gamepad selection. It writes no attribute, fires no remote and creates no reward. GuiService.ReducedMotionEnabled removes the burst, floating shards, pulse and positional tweens. The Hero/Turnaround/Exploded sheet and cited research are in assets/specs/start-screen.md and docs/start-screen-research.md. No viewport or physical phone has seen it."
+    },
+    {
+      "title": "Whole-World Asset Forge",
+      "detail": "v59 applies one asset process to 116 named visuals in 10 families: 21 gems, 12 cards, 12 Muses, 6 wildlife, 3 mythicals, the Warden, 14 characters, 7 vehicles, 11 tools, 21 places and 8 abyss structures. Every entry has an individual Hero/Turnaround/Exploded sheet and the seven-point numerical contract. The 21 gems and 8 structures have distinct dimensions, parts, features and silhouettes. 83 original low-poly Blender GLB/blend assets (27,044 triangles, 2,213,544 bytes) and 14 contact previews are under assets/original/world. AssetForgeRuntime tags the catalog-owned families, adds one thin ring to every vein and one cosmetic fauna fin; it does not change mining, rewards, prompts or physics. It does not load the new meshes. A four-layer, 48-place WorldPlan checks surface, Skyreach, ocean and Cinder coherence. The mapped total counts world models and player tools, and the report separates all untagged world containers from recognised candidate misses. The meshes are not uploaded and no viewport has seen this pass."
+    },
+    {
       "title": "Gem Muses",
-      "detail": "Twelve authored Muse titles, six spoken lines and a 0-30 bond ladder earned by shattering veins with a chosen Muse. The global Muse Gallery shows dimmed locked silhouettes, points-to-next counters, five-star tracks and one-tap selection; on narrow or short viewports a pure layout module reflows it to a two-column scroller with fixed touch targets. The choice is cosmetic and persisted in schema 4. The live v56 place (version 64) booted BuildVersion 56 with all 181 positional sounds loaded. The live inspector also confirmed 50/50 readable vein HP bars and Mica walking."
+      "detail": "Twelve authored Muse titles, six spoken lines and a 0-30 bond ladder earned by shattering veins with a chosen Muse. The global Muse Gallery shows dimmed locked silhouettes, points-to-next counters, five-star tracks and one-tap selection; on narrow or short viewports a pure layout module reflows it to a two-column scroller with fixed touch targets. The choice is cosmetic and persisted in schema 4. The Muse layer is present in live place version 81; the current inspection confirms 54/54 readable vein HP bars, 205/205 positional sounds loaded and Mica walking."
     },
     {
       "title": "Muse spirit companion",
@@ -16,15 +24,15 @@
     },
     {
       "title": "Living World",
-      "detail": "28 authored Field Guide discoveries across every biome and all three Cinder tiers: 22 built waystones, three wayfarer meetings and three mythical sightings, all persisted per player. The Quiet Ring builds its seven standing stones instead of only a waystone. Wayfarer conversations suppress overlapping quest toasts and echo callouts."
+      "detail": "28 authored Field Guide discoveries mapped onto the seven island biomes and all three Cinder tiers, with built waystones, wayfarer meetings and mythical sightings, all persisted per player. Legacy coordinates pass through ArchipelagoLayout.place so every hint still points at a real island landmark."
     },
     {
       "title": "Wayfarer quests",
-      "detail": "Orin the Cartographer, Nia the Tidekeeper and Vael the Skykeeper are server-owned primitive NPCs with branching dialogue, named-target quest progress clamped to the authored goal, and 160/200/220-gem rewards."
+      "detail": "Orin the Cartographer, Nia the Tidekeeper and Vael the Skykeeper are server-owned primitive NPCs with branching dialogue, named-target quest progress clamped to the authored goal, and 160/200/220-gem rewards. Their camps now sit on the meadow, lake and sky islands."
     },
     {
       "title": "Mythical creatures",
-      "detail": "Aurora the Frost Stag, the Tidecrown and the Aetherwing orbit Frost Ridge, Glasswater Deeps and Skyreach with unique primitive bodies, trails and sight radii."
+      "detail": "Aurora the Frost Stag, the Tidecrown and the Aetherwing orbit Frost Ridge, Glasswater Deeps and Skyreach with unique primitive bodies, trails and sight radii; all three coordinates are mapped onto the new islands."
     },
     {
       "title": "Repeatable echoes and resonance",
@@ -44,11 +52,51 @@
     },
     {
       "title": "Tool ladder",
-      "detail": "Five pickaxe tiers and six utility tools: drill, scanner, blasting charge, grapple, lantern and flare, each gated by pickaxe level and built server-side."
+      "detail": "Five pickaxe tiers and six utility tools: drill, scanner, blasting charge, grapple, lantern and flare, each gated by pickaxe level and built server-side. The local swing binds Tool.Activated, plays one of three arcs with a gold-to-cyan trail and sparks, and outlines the nearest active vein."
     },
     {
-      "title": "Wilds Garage",
-      "detail": "Five server-spawned machines: the wheeled Dune Buggy, hover Glass Skiff, heavy Core Rig, Glasswing Sub and Sky Manta, with hinge suspension, non-colliding wheels, server-pinned chassis ownership, remote reef/sky outposts, a one-live-vehicle/3s spawn gate and server-read seat input."
+      "title": "Archipelago Garage",
+      "detail": "Seven server-spawned machines: the wheeled Dune Buggy, four-seat Tideferry, hover Glass Skiff, heavy Core Rig, Glasswing Sub, Sky Manta and the deep-shelf Abyssal Bathysphere, with hinge suspension, non-colliding wheels, server-pinned chassis ownership, island outposts, a 0.5s auto-replace gate and server-read seat input. Water machines (ferry, skiff, sub and bathysphere) spawn 38 studs off the float in open water, and every passenger seat has its own boarding prompt and holds its occupant without sinking."
+    },
+    {
+      "title": "Original Tideferry mesh",
+      "detail": "A project-owned 892-triangle low-poly sailing ship replaces the primitive ferry silhouette. Blender 4.5.14 LTS authored it from a three-view, seven-landmark spec; the 13-material GLB was uploaded as approved Roblox Model 110614759292387. The generator rotates the bow onto Roblox -Z (LookVector) and the server scales, centers and welds all 13 imported MeshParts to the chassis. A live assembly probe verified 13 parts, 13 welds, all 10 fallback names hidden and zero mesh collision. The raised cabin, roof-stepped mast, open helm and raised stern cargo rack keep the rig out of the four seat volumes. The back glass is gone and the bow rail has no crossbar; both the object-level and triangle-level seat checks pass. The primitive ferry stays as the automatic fallback. Live place version 78 reports the model at 8.40 x 11.01 x 15.82 studs and preloaded in the garage."
+    },
+    {
+      "title": "Abyssal Forge ocean",
+      "detail": "v58 removes the old shallow Seafloor, basin, kelp and ocean rocks from the real HiddenGemsWorld root, then replaces them with a continuous Terrain water column from the surface to an authored -1,080 abyssal floor. Six depth bands carry 12 embedded marine seams: Sunlit Reef, Giant Kelp, Twilight Cliff, Sunken Ruins, Trench Wall and Hydrothermal Vent. Each band has a broad rock shelf and every seam has its own collision ledge, so the deposits and landmarks have support geometry. The Reef Air-Dome, Tidewreck Research station, Ruin Elevator, Vent Cathedral and harbor Dive Board are built as server-owned structures. The HUD minimap tracks nearby cores; the local ocean grade and water/foley beds follow the player's depth. Geometry and source are checked; no viewport has seen it."
+    },
+    {
+      "title": "Volcano Island and Ignis seams",
+      "detail": "An open-ocean volcano at (1650, 0, -1500) has a 300-stud black-sand shield, basalt terraces, obsidian spires, caldera lava, ash and ember emitters, lava-tube interiors and a two-turn summit stair with a shore approach. The Volcanic Forge is a surface shelf south of the shield, joined by a causeway, with the forgekeeper and Cato on the same shelf. Six Ignis seams sit on terrace ledges and carry Ignis Ruby, Magma Heart Diamond and Obsidian Shard; the forge terminal sells dive gear and rechecks server-side distance. Server heat checks and the HUD heat warning read the authored caldera, not a client position."
+    },
+    {
+      "title": "Five original pickaxe silhouettes",
+      "detail": "Starter, Hardened Steel, Titanium, Obsidian and Void-Forged are five separate project-owned Blender 4.5.14 GLBs, 348-460 triangles each, with five materials and 3.9-stud silhouettes. Each approved Roblox model loads its full imported Model, scales to the shared contract, welds every MeshPart to the hidden handle, and keeps a tier-distinct primitive fallback if an asset fails. The v59 S1 pass previewed all five GLBs on Linux (3-view and hero sheets, local only) and dressed the primitive fallback with three flat grip bands and a tier-coloured Neon core at the collar, so the load-failure path also reads as a wrapped pick with a seam-side gem (7/8/7/8/6 parts). No viewport has seen the fallback; the preview found the authored starter and void heads blocky, with no visible split gap or floating core on the void head."
+    },
+    {
+      "title": "Gem Muse summon",
+      "detail": "Twelve Gem Muses now appear as server-owned girls beside the player: a 4.53-stud body with a face, gem-coloured hair and dress, a chest gem, five orbiting shards and a one-shot summon ring, beam and shard gather. Rank 3 adds a six-gem halo and rank 5 a four-gem crown. The server builds from the pure MuseGirl plan, validates the bond rank, owns the 5-second cooldown and replicates the girl to every client; the HUD sends SummonMuse through HiddenGemsAction. The orbit pivot, foot-height floor and backed nameplate are fixed. Live captures cover the surface, reef, volcano and Cinder shelf. The nameplate moved to a client module; both the server and client plates exist on the head but neither rendered in the stills. The Cinder capture is dark and the shelf is not visible. The v56 test pins the server module, the HUD button and the Boot action. The Blender bust (16 parts, 1.70 x 2.13 x 1.47) and its 7-point spec are in assets/original/muses and assets/specs/s8-bust.md; the catalog runtime strings now say MuseSummon.luau. The Cinder floor is visible with a test light; the crane is not in frame. The last MuseGirl comment now names MuseSummon."
+    },
+    {
+      "title": "Start screen, run speed and wildlife scans",
+      "detail": "The start screen pops the whole panel with a Back-eased UIScale, keeps the title-letter pop and the pulsing gold Play button, and respects reduced motion. The base run speed is 22 and the spawn speed is 24. Every wildlife creature carries a server-owned Scan prompt that plays its call and shows a field-note toast. R-009 cites the Roblox UI/UX guide for the bright Play container and the muted HUD panels. The survival panel shows the scan count."
+    },
+    {
+      "title": "Mythical sightings and NPC reactions",
+      "detail": "The LivingWorld already builds and moves the three mythical bodies; the new server module attaches a timed sighting to the existing body — a 70-stud pillar of light, a ground ring, a Photograph prompt and the player attributes. It never builds a second creature and never destroys the LivingWorld model. A photograph adds a scan, raises MythicalReveal and announces the photographer; the client plays a 2.2-second camera orbit. The Field Guide discovery is the existing LivingWorld codex award at sightRadius. Late joiners get the attributes through PlayerAdded. The HUD shows a gold sighting banner with the biome and a live countdown, moved below the atlas. Regional NPCs react to an active Muse. Research R-010/R-011/R-012. The live tab was probed; the still shows the beam and the existing stag. The built place has the banner and the reveal."
+    },
+    {
+      "title": "Muse spotlight and research brain",
+      "detail": "A daily Muse spotlight picks one of the twelve girls from the UTC day, shown in the HUD and tagged in the gallery. The featured Muse earns 2 bond points per vein instead of 1, so the spotlight is a real reason to return. The pure MuseSpotlight module and its spec pin the rule, so the HUD and the gallery agree without a server round trip. A deterministic research brain reads the research log, the progress feed and the checklist, scores coverage by slice and type, and writes brain/state.json, brain/REPORT.md and an append-only brain/history.jsonl. Research R-013 (Dress to Impress daily themes), R-014 (ProfileStore session locking) and R-015 (Kenney CC0 asset library) back the spotlight, the save path and the asset study. The brain is a ledger, not an AI."
+    },
+    {
+      "title": "Snipe world read and stronger feel",
+      "detail": "R-016 reads the Snipe For Animals map as one long valley with six zones and one bright animal per zone; the game keeps its archipelago and uses the read for biome clarity. The Sky Manta climb rises from 70 to 200 studs, so Space reaches Y 602 instead of 472. The hit feedback now emits a 14-particle spark burst at the hit point, not only on the pickaxe head. The surface grade is more vibrant: saturation 0.20, contrast 0.14, bloom threshold 1.0. Every surface seam now sits in a real rock collar: an eleven-stud mouth, eight 4.2 x 5.5 x 4.2 stones and a recessed gem. The deep seams are in the Cinder caves. The Abyssal Forge now builds: the seam data tables are converted to Vector3 before make_deposit, so the six underwater zones and their veins exist. The hub ferry sign no longer doubles with the outpost marker or the gate sign. The life-support panel now hides at the surface, so land no longer reads as a dive site. Night keeps a readable ambient instead of going black."
+    },
+    {
+      "title": "Dive survival, regional NPCs and live miners",
+      "detail": "Server-owned oxygen, pressure rating and caldera heat publish HUD attributes; Mk I-IV gear costs 0/450/1,800/4,500 gems and extends oxygen to 75/130/185/240 seconds and ratings to 120/300/650/1,100. A sealed sub hull protects only inside its authored depth: the server resolves the stable VehicleId attribute, so the Glasswing is shallow-rated and the Bathysphere reaches -420. Eight original regional NPCs have line pools, subtitles, head look-at, leg motion, ambient proximity prompts and a randomised comms-ping cue. The equipped deck leader can be summoned as a server-owned follower that auto-mines a nearby seam through the normal damage/reward path. The deck, gear and marine/Ignis codex persist in schema 5. This is headless and live-inspector design evidence only."
     },
     {
       "title": "Hit feel and IK",
@@ -59,20 +107,20 @@
       "detail": "Skippable server-signalled shots for the first descent, the Warden and the first Legendary find, with letterbox, FOV and camera restoration."
     },
     {
-      "title": "Verdant Wilds",
-      "detail": "A 960 x 720-stud roamable frontier beyond the quarry's south arch, with 51 trail segments, 14 mesas, a 170 x 140-stud reef basin and a Y 80 sky layer."
+      "title": "Seven-island archipelago",
+      "detail": "Seven handcrafted islands, each 860 studs across (radius 430) on a 1,440-stud ring around the quarry harbor, with a 3,980 x 3,980 ocean between them. The v54 continuous 960 x 720 ground is gone; every biome is now its own full-size island."
     },
     {
-      "title": "Walk the whole frontier",
-      "detail": "A 31-segment trunk leaves the quarry's south arch, crosses Ashen Reach and Mossback, and ends at the Glasswater dock at Z 620, with branch trails making 51 segments in all; the sky layer is the only route that needs a lift."
+      "title": "Sail between full-size islands",
+      "detail": "The harbor pier reaches the Tideferry float, nine docks and ten outposts connect all seven islands, the reef and Skyreach. The smallest land-to-land channel is at least 120 studs; the ferry, skiff and sub spawn in open water instead of on a pad."
     },
     {
       "title": "Nine biomes",
-      "detail": "Gateway Meadow, Whispering Pines, Sunken Lake, Redstone Canyon, Frost Ridge, Ashen Reach, Mossback Highlands, Glasswater Deeps and Skyreach, each with its own colour, landmarks and travel route."
+      "detail": "Gateway Meadow, Whispering Pines, Sunken Lake, Redstone Canyon, Frost Ridge, Ashen Reach and Mossback Highlands are separate 860-stud islands. Glasswater Deeps is the ocean and reef between them; Skyreach is an 860-stud floating island at Y 330, reached by the Sky Manta."
     },
     {
       "title": "Day and night",
-      "detail": "A server-owned seven-minute cycle moves through dawn, noon, dusk, night and midnight instead of leaving the world dark."
+      "detail": "A server-owned seven-minute cycle moves through dawn, noon, dusk, night and midnight. A Future-lighting presentation pass adds bloom, warm colour grading, sun rays, shallow depth of field, low clouds and soft shadows without overwriting the clock."
     },
     {
       "title": "Near-vertical pickaxe",
@@ -80,15 +128,19 @@
     },
     {
       "title": "More to find",
-      "detail": "Fourteen surface veins, including two underwater and two sky seams on the island grass, plus eighteen deep seams extend the mining route while the 12-gem collection and every gate stays unchanged. The reef water now sits below the boardwalk instead of submerging it."
+      "detail": "Eighteen surface seams, including two underwater and two on Skyreach, plus the existing deep seams extend the mining route while the 12-gem collection and every gate stays unchanged."
     },
     {
       "title": "Wildlife and sound",
-      "detail": "Nineteen deterministic creatures across six species, five engine loops, creature calls, forest birds, canyon and frost wind, reef water, sky wind and Cinder breath, all built from Roblox primitives and client-shipped sounds."
+      "detail": "Nineteen deterministic creatures across six species, mapped onto their island biomes, plus five engine loops, creature calls, forest birds, canyon and frost wind, ocean water, sky wind and Cinder breath, all built from Roblox primitives and client-shipped sounds."
     },
     {
       "title": "Discord progress bot",
       "detail": "Ask the bot for progress, new features or nature notes in #roblox; it also announces feed changes."
+    },
+    {
+      "title": "Island presentation",
+      "detail": "Open ocean with a Y -1.5 Terrain surface, seven walkable sand beaches, eight irregular headland wedges and eight offshore skerries per island, a lake pond lowered into its shore, shore foam, a reef boardwalk and glass dome, a 340-stud Skyreach waterfall, a harbor lighthouse, clouds, buoys and a warm Future-lighting grade make the archipelago read as a real place from the air and the dock. Landmark clearances are owned by ArchipelagoLayout, so scatter cannot grow through an authored gate, camp, cairn or biome centre."
     }
   ],
   "nature": [
@@ -106,23 +158,23 @@
     },
     {
       "title": "Sunken Lake",
-      "detail": "A lakeside dock over the water, a pine-ringed shore and a quiet place to watch the cycle change."
+      "detail": "A full island with its own pond, dock, pine-ringed shore and a quiet place to watch the cycle change."
     },
     {
       "title": "Frost Ridge",
-      "detail": "A frozen pond, ice spires, a snow obelisk and frost pines on the northern edge of the Wilds."
+      "detail": "A frozen pond, ice spires, a snow obelisk and frost pines on a full island south-west of the harbor."
     },
     {
       "title": "Redstone Canyon",
-      "detail": "Layered red mesas, a canyon arch and one wild vein, with a trail that loops back toward the meadow."
+      "detail": "Layered red mesas, a canyon arch and wild seams on their own island, with a loop trail back to the island dock."
     },
     {
       "title": "Whispering Pines",
-      "detail": "A looping forest path, a stone shrine and the pines that give the north-west its hush."
+      "detail": "A looping forest path, a stone shrine and the pines that give the west-north island its hush."
     },
     {
       "title": "Wayfarer's Cairn",
-      "detail": "A nine-biome lookout in the middle of the frontier. The cairn reads: Nine biomes. Roam free."
+      "detail": "A nine-biome lookout on the meadow island headland. The cairn reads: Nine biomes. Roam free."
     },
     {
       "title": "Living daylight",
@@ -130,7 +182,7 @@
     },
     {
       "title": "Glasswater Deeps",
-      "detail": "A real Terrain-water basin under a boardwalk, with reef arches, coral light and a sub lane at Y -14."
+      "detail": "The open ocean between all seven islands, with a Y -18 reef, coral light, a shipwreck, buoys and a sub lane at Y -14."
     },
     {
       "title": "Forest birdsong",
@@ -138,25 +190,47 @@
     },
     {
       "title": "Skyreach",
-      "detail": "Three floating grass islands at Y 79-87, a sky dock, two tested bridges with at least three studs of overlap, a paired lift and a high-island landing/return pad. The Sky Manta cruises at Y 103.5 above the pines, descends to the surface when empty, and a 24-stud boarding prompt lets the player reboard."
+      "detail": "An 860-stud floating island at Y 330 with an observatory, a gold high tor, a pool, a 340-stud waterfall, floating shards and cloud clusters. The Sky Manta cruises at Y 402, climbs to 472 with Space and settles just above the north pad with Shift; the 82-stud boarding prompt reaches the sky lane."
+    },
+    {
+      "title": "Seven shores",
+      "detail": "Every island carries a walkable sand beach, a translucent shallow shelf, two foam emitters, eight headland wedges and eight offshore skerries, so the waterline reads at speed and from the air. The v54 connected-world builder is retired; only its biome scene builders remain."
+    },
+    {
+      "title": "Skyreach Falls",
+      "detail": "A 340-stud waterfall pours off the floating island and fades into mist above the harbor; it is the landmark that makes the sky island readable from spawn."
     }
   ],
   "checks": [
-    "21/21 Luau specs passed, including the Muse roster/threshold/album spec and the nine-viewport MuseLayout spec.",
+    "v59 asset-forge check: PASS 116 assets; AssetForge spec 0 failures; AssetForgeRuntime spec 0 failures; WorldPlan spec 0 failures; strict analysis clean for src/shared and tests. The Blender generator rebuilt 83/83 meshes with 83 unique SHA-256 hashes, 27,044 triangles and 2,213,544 bytes; a clean re-import passed for every GLB. A v59 Python contract checks the catalog, sheets, manifest and previews.",
+    "v59.1 is live as place version 81. Open Cloud publish returned HTTP 200 / version 81. The live inspection returned ok=true: client StartScreen and StartScreenData modules present, 54/54 readable vein bars, seven vehicle blueprints, 205/205 positional sounds loaded, the four-seat textured Tideferry and a 10.00-stud Mica walk. The server-loop clock check was skipped because the execution task is not a running server.",
+    "29/29 Luau specs passed, including StartScreen, StartScreenLayout, ArchipelagoLayout, Vehicles, WildsLayout, SkyLayout, Wildlife and LivingWorld. StartScreenLayout proves six viewports, including 844x390 and 600x600, have no overlapping bands.",
     "Strict Luau analysis passed for src/shared and tests. Selene's Roblox std fails to load on this host (one metadata error), so it is not counted as a clean lint pass; its raw run still reports 0 parse errors and 15 pre-existing unused-variable/shadowing warnings.",
-    "Rojo built the place to build/Hidden Gems v56.rbxlx with the Muse module, pure layout, gallery, bond banner and local companion.",
-    "The v56 static contract test covers 12 authored Muses, schema 4, SetMuse, the global album, the compact gallery, the companion and the checked-in Build Brain.",
-    "The Build Brain passed check and brief: 21 evidence rows, 12 candidates, two verification metric rows, a real verification metric, and a no-match guard that refuses unrelated one-line ideas.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 502 Python tests mirrored.",
-    "The live v56 place (version 64) booted ok=true with BuildVersion 56: 50 veins, 50/50 readable HP bars, 9 biomes/14 wild veins, 181/181 loaded positional sounds and Mica walking; the execution task explicitly skipped the live day/night loop."
+    "Rojo built the place to build/Hidden Gems.rbxlx with the archipelago builder, Future lighting and the seven-vehicle bay.",
+    "The v57 static contract and headless spec cover seven disconnected 860-stud islands, the 3,980-stud ocean, an 860-stud Skyreach at Y 330, six vehicles including the level-1 ferry, open-water water/sub spawns, every passenger prompt, walkable beaches, headlands, skerries, the lowered lake, the reef boardwalk/dome and the single warm presentation owner. The headless spec also proves the meadow gate, camp and cairn mapped points land on the built coordinates now that content and landmarks share one scale, and that every island exposes a layout-owned landmark clearance for scatter.",
+    "ArchipelagoLayout.validate() rejects overlapping islands, a channel under 120 studs, a dock that overreaches its island, an ocean surface at or above the land and a sky island below Y 250; the headless spec runs the same plan.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 527 Python tests mirrored.",
+    "Mythical sighting probe: the new module attached to the existing LivingWorld Aurora at Frost Ridge; the still shows the beam and the stag; the module does not build a second body. The build, strict analyze and 526 tests pass.",
+    "Brain: python3 scripts/research_brain.py writes state, report and history; --check passes. MuseSpotlight spec pins the daily rule. The spotlight Muse earns 2 bond points per vein; the HUD shows +2 BOND.",
+    "Feel: Sky Manta climb 602; hit sparks at the hit point; saturation 0.20; the Snipe map read is a six-zone valley, not an archipelago.",
+    "v57.5 is live as place version 78. The Open Cloud inspection returned ok=true with BuildVersion 57. The original Tideferry asset 110614759292387 loaded as 13 MeshParts at 8.40 x 11.01 x 15.82 studs; the Wilds Garage reported TideferryMeshLoaded=true. The assembly probe built the real ferry and reported 13 parts, 13 welds, all 10 fallback names hidden and collision_free=true. The existing world checks stayed green: 54 veins/54 bars, eight island folders, 9 docks, 10 outposts, 432 Terrain water voxels, six vehicles, 197/197 positional sounds, warm presentation and 9.70-stud Mica walk. The server loop check was skipped because the execution task is not a running server.",
+    "v57.4 was place version 73. It passed the pre-mesh archipelago inspection; its count and presentation evidence is historical.",
+    "v58 headless verification: Rojo built build/Hidden Gems.rbxlx (934 KB), strict analysis passed for src/shared and tests, all 24 Luau specs passed including Abyss.spec, and 513 Python contract tests passed. A standalone compile of every src/**/*.luau file found 0 syntax errors. The five uploaded pickaxe models were not loaded by InsertService in the headless build."
   ],
   "not_proven": [
-    "No Roblox Studio viewport, mobile device or live multiplayer session is available here: Muse portrait layout, 940x590 gallery scaling, touch targets, companion motion, banner overlap and bond readability are checked from authored measurements and source only.",
-    "v56 is live as place version 64; the Open Cloud inspection proves the server boot and static DataModel, but no Studio viewport, touch input or live multiplayer session was available.",
-    "Two-player network ownership, long-session companion cleanup and the first-session bond pacing were not exercised here.",
+    "The v59 meshes are local .glb/.blend source files, not Roblox MeshParts. No asset ID exists, nothing was uploaded and the runtime cannot load them. The runtime currently adds catalog-coloured primitive details to existing models; it does not replace their bodies with the new meshes.",
+    "The v59 runtime bridge is booted in live place version 81 and the server inspection is green, but no Studio viewport or phone has seen the new gem and structure silhouettes, runtime rings, fauna fin, density or mobile framing. Strict analysis and a Rojo build do not execute the world.",
+    "The built place's HUD banner and reveal camera have not been seen in a viewport; the live tab is the old place. The still shows the beam and the stag but the beam dominates and the scene is dark/bright water.",
+    "The v59.1 start screen is present in the live place and its data module is verified, but no Roblox viewport, touch device or reduced-motion client has rendered it. The pop, burst, compact layout, touch target and fades are specified and statically checked, not seen.",
+    "No Roblox Studio viewport, mobile device or live multiplayer session is available here: island silhouettes, the waterfall, ferry handling, swimming, four-seat boarding, night lighting and client framing are checked from geometry and source only.",
+    "v57.5 was live as place version 78; v59.1 is now version 81. The Open Cloud inspection proves the server boot and static DataModel, but no Studio viewport, touch input or live multiplayer session was available. Island silhouettes, headlands, skerries, the waterfall, ferry handling, swimming and four-seat boarding are not visually verified.",
+    "Two-player network ownership, long-session vehicle cleanup, swimming and the first ferry crossing were not exercised here.",
     "The Build Brain score weights are an authored policy, not an empirically calibrated retention model; they order experiments, they do not prove fun.",
-    "YouTube Shorts, Instagram Reels and TikTok trend feeds were unavailable; no view, engagement or trend claim is based on watching them."
+    "TikTok and Instagram Reels feeds have no public trend API here, so no view or engagement claim is based on watching them; the island direction follows public trend reporting and the repo's original-world rule.",
+    "The Tideferry mesh was inspected as a Cycles preview and loaded by the live server, but no Roblox viewport, water physics session or seat framing check was available. The model in motion, mesh-to-chassis alignment for passengers and ferry handling remain unverified.",
+    "v58 is included in live place version 81. No Roblox Studio viewport, mobile session or live multiplayer session was available. The volcano silhouette, continuous-water framing, HUD overlaps, ocean grade, NPC dialogue bubbles, companion pathing, pickaxe grip and auto-replace vehicle transition are not visually verified.",
+    "The v58 ocean removes the old Seafloor and Kelp pieces after Archipelago.build; a live server has not booted the new FillBlock/Terrain volume, so the boot cost and exact shoreline are unmeasured."
   ],
-  "source_hash": "b7b1145edaa757d565b9c1e2b5c6a1368a25930eb4a19b52095e648442345480",
-  "content_hash": "92d463a59fc5b9a1e158d1c58fbc42c820ec7c6609b3b4b6f2ab31615f7b71fc"
+  "source_hash": "cc946d4c981ac31f3658636c0e32b2c7d98a2653678e12d2a11989add4d9a4bc",
+  "content_hash": "6d2bf9cc61ee27b9b41f7c2a28c52781b7a4f8a15e20517aee8552adedaed9e6"
 }

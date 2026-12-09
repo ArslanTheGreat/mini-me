@@ -58,7 +58,6 @@ local function make_highlight(): Highlight
 	highlight.FillColor = GOLD
 	highlight.FillTransparency = 0.82
 	highlight.OutlineColor = Color3.fromRGB(255, 240, 196)
-	highlight.OutlineSize = 2
 	highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
 	highlight.Enabled = false
 	highlight.Parent = workspace
@@ -76,7 +75,9 @@ local function bind_tool(tool: Tool, flash: Frame, sound: Sound, highlight: High
 	local trail: Trail? = nil
 	local emitter: ParticleEmitter? = nil
 	local glow: PointLight? = nil
-	local head = tool:FindFirstChild("Head")
+	-- The five Blender tiers weld their mesh parts under MeshBody; search the whole Tool
+	-- so the trail attaches to the visible head on both purged and fallback builds.
+	local head = tool:FindFirstChild("Head", true)
 	local connections: { RBXScriptConnection } = {}
 
 	if head and head:IsA("BasePart") then

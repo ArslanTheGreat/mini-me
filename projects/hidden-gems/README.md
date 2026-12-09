@@ -1,13 +1,97 @@
-# Hidden Gems — the Amberdeep frontier, World Atlas and Cinder Descent
+# Hidden Gems — the Glasswater Archipelago, World Atlas and Cinder Descent
 
 An original mining-and-collection Roblox adventure built from `initiatives/hidden-gems.md` and
 the World Atlas concept guide: **three linked territories**, the **three-tier Cinder Descent**,
-a **960 × 720 frontier**, **50 crystal veins**, **12 living gems**, nine connected surface biomes,
-three animated R6 crew NPCs, five expedition gates plus the quarry gate, three pickaxe upgrade pads, six utility tools,
-**five land/water/sky vehicles**, **six species of wildlife**, **21 sound cues**, nine CC0 low-poly
-cave props and a 25-clone CC0 forest ring. The server owns every reward, gate and payout. One
-validated `RemoteEvent` exists for player-selected card decks and card upgrades; it re-checks
-ownership and cost server-side.
+**seven full-size island biomes**, an open **3,980 × 3,980 ocean**, a floating **Skyreach**,
+**12 living gems**, three animated R6 crew NPCs, five expedition gates plus the quarry gate,
+three pickaxe upgrade pads, six utility tools, **seven land/water/deep-sky vehicles**, **six species
+of wildlife**, **21 sound cues**, nine CC0 low-poly cave props, a 25-clone CC0 forest ring and an
+original 892-triangle Tideferry mesh. **v58** adds the continuous deep ocean, the volcano forge,
+five original pickaxe meshes, dive survival, regional NPCs and the Abyssal Forge HUD.
+The server owns every reward, gate and payout. One validated `RemoteEvent` exists for
+player-selected card decks and card upgrades; it re-checks ownership and cost server-side.
+
+**Version 59.1 — Research start screen** adds a client-owned title screen before the HUD. A dark
+Glasswater field, a ten-letter popping **HIDDEN GEMS** masthead, one gold **PLAY** button and a
+research card make the core loop legible in one tap. The card reads the real **28 field notes**,
+**21 gem signatures** and **six marine bands** from the same pure modules as the game, plus the
+player's live `CodexFound / CodexAll` progress. Four research prompts rotate every five seconds.
+The screen writes no attribute, fires no remote and creates no reward. It honours
+`GuiService.ReducedMotionEnabled` by removing the shard burst, floating shards, button pulse and
+positional tweens. The Hero / Turnaround / Exploded sheet is
+[`assets/specs/start-screen.md`](assets/specs/start-screen.md); the cited research is
+[`docs/start-screen-research.md`](../../docs/start-screen-research.md). Published as **place
+version 81**; the live Open Cloud inspection returned **ok=true**, with the client
+`StartScreen` and shared `StartScreenData` modules present. No Roblox viewport or physical
+phone has rendered the screen.
+
+**Version 59 — Whole-World Asset Forge** is the current art-production pass, not a new live
+build. It applies one shared process to **116 named visual assets in 10 families**: every gem,
+card, Muse, creature, character, vehicle, tool, place and abyss structure has a Hero /
+Turnaround / Exploded sheet and the seven-point numerical contract in
+[`assets/specs/forge/INDEX.md`](assets/specs/forge/INDEX.md). **83 meshable assets** have
+original Blender GLB and blend files in [`assets/original/world/`](assets/original/world/),
+with **27,044 triangles** and a manifest. Each of the 21 gems and 8 structures has its own
+dimensions, parts and silhouette. The runtime bridge tags the catalog-owned families and adds one thin
+ring to every vein plus one catalog-coloured fauna fin; it does not change mining,
+rewards, prompts or physics. The new meshes are not loaded by the runtime. A four-layer, 48-place coherence plan covers the surface,
+Skyreach, deep ocean and Cinder Descent. See [`docs/world-forge.md`](../../docs/world-forge.md).
+The new meshes are **not uploaded to Roblox** and no Studio viewport has seen the pass.
+
+**Version 57 — Glasswater Archipelago** rebuilds the retired v54 frontier as **seven separate
+860-stud islands** on a **1,440-stud ring** around the quarry harbor, with a **3,980 × 3,980**
+Terrain ocean between them and **Skyreach** as an 860-stud floating island at Y 330. Every v54
+biome builder is mounted on its own island; the old continuous ground is gone. Nine docks and
+ten outposts connect the islands, and the garage gains the level-1, four-seat **Tideferry**
+alongside the buggy, skiff, rig, sub and Sky Manta. Legacy Field Guide, wayfarer, mythical and
+wildlife coordinates are mapped through `ArchipelagoLayout.place`, while Cinder Descent keeps
+its original coordinates. A Future-lighting presentation pass adds bloom, warm colour grading,
+sun rays, shallow depth of field, low clouds and soft shadows; seven walkable sand shores,
+shore foam, irregular headlands and offshore skerries, a lowered lake pond, a reef boardwalk
+and glass dome, 21 buoys, a harbor lighthouse and a 340-stud Skyreach waterfall make the water
+and sky readable from the dock and the air. Landmark-aware scatter keeps the authored biome
+centres and the meadow gate, camp and cairn clear of collidable trees. The operator notes are [`docs/frontier.md`](../../docs/frontier.md);
+the authored sheet is [`assets/specs/frontier.md`](assets/specs/frontier.md); the public
+trend inputs are in [`docs/trends.md`](../../docs/trends.md). v57.4 was live as **place version 73**; **v57.5 was live as place version 78**. The Open Cloud inspection
+returned **ok=true** with `BuildVersion` **57**, seven land island folders plus Skyreach,
+9 docks, 10 outposts, 432 Terrain water voxels, 54/54 readable vein bars, 197/197 positional
+sounds, six vehicle blueprints and a four-seat Tideferry. No Studio viewport has seen the
+islands, waterfall or ferry in motion.
+
+**Version 57.5 — Original Tideferry mesh** is the first real modeling pass. The primitive ferry
+is replaced by a project-owned low-poly ship: **892 triangles**, an 8.40 × 11.01 × 15.82-stud
+silhouette, deck planks, a white canopy, mast, ivory main sail, pale jib, pennant, brass
+lanterns and two cargo crates. It was authored in headless **Blender 4.5.14 LTS** from the
+three-view, seven-landmark sheet [`assets/specs/tideferry.md`](assets/specs/tideferry.md), then
+uploaded as approved Roblox `Model` **110614759292387**. Roblox imports the 13 materials as
+**13 MeshParts**; the server scales, centres and welds all of them to the existing chassis and
+keeps the primitive hull, bow, pontoons, canopy, rig and cargo as a fallback. Live place
+version **78** loaded the asset as 13 MeshParts at **8.40 × 11.01 × 15.82**, reported the
+garage preload as true, and passed an assembly probe: 13 parts, 13 welds, all 10 fallback
+names hidden, collision-free. The v4 mesh rotates the bow onto Roblox LookVector (-Z), removes
+the seat-blocking back glass, raises the stern cargo rack and removes the bow-rail crossbar;
+both the object-level and triangle-level seat checks pass. The source, preview, GLB and provenance are in
+[`assets/original/tideferry/`](assets/original/tideferry/); the reproduction recipe is
+[`docs/modeling.md`](../../docs/modeling.md). No Studio viewport has seen the ship in motion.
+
+**Version 58 — Abyssal Forge** is the v58 slice: the retired shallow ocean floor is replaced
+by a continuous Terrain water column down to a **−1,080-stud abyssal seabed**, with six
+ordered marine bands (**Sunlit Reef, Giant Kelp, Twilight Cliff, Sunken Ruins, Trench Wall,
+Hydrothermal Vent**) and **12 marine seams** embedded in host rock. The open ocean also gains
+an explorable **Volcano Island** at **(1650, 0, −1500)**: black-sand shield terraces, basalt
+cliffs, obsidian spires, caldera lava, ash/ember particles, walkable lava-tube mouths, a forge
+stair and the **Volcanic Forge** with **six Ignis seams**. Dive gear Mk I–IV is server-owned
+(oxygen 75/130/185/240 s, rating 120/300/650/1,100 m, costs 0/450/1,800/4,500 gems), with an
+ocean depth grade, layered underwater beds, a survival HUD, a radial tool wheel, a party
+quick-bar, a depth minimap and eight regional NPCs with subtitle bubbles and randomised
+comms-ping cues. Five separate original Blender pickaxes replace the placeholder silhouette.
+The five approved Roblox models are **75290600801264**, **133631876670174**,
+**119708386496791**, **96667199858487** and **130277032260092**; each imported Model is
+scaled to **3.9 studs**, and all MeshParts are welded to the hidden handle. Auto-replace now
+swaps a summoned vehicle without a blocking "already out" prompt. Schema 5 adds dive gear
+and the marine/Ignis codex. The operator notes are not a visual claim: no Studio viewport,
+clip or live multiplayer session was available. See [`docs/abyss.md`](../../docs/abyss.md)
+and [`assets/specs/abyss.md`](assets/specs/abyss.md).
 
 **Version 56 — Gem Muses** adds a relationship layer to the twelve living gems. Each Muse
 has an authored title, six bond lines and a five-rank track earned by shattering veins
@@ -21,8 +105,9 @@ The asset-library pass is deliberately research-only for this slice: the cast re
 existing portraits and primitives, and no new external asset or upload was introduced. The operator notes are
 [`docs/muses.md`](../../docs/muses.md); the authored sheet is
 [`assets/specs/muses.md`](assets/specs/muses.md). The reusable **Build Brain** ledger is
-[`brain/STATE.md`](../../brain/STATE.md). v56 is live as **place version 64**; no Studio
-viewport or mobile session has been available.
+[`brain/STATE.md`](../../brain/STATE.md). v56 was published as **place version 64**; the
+current v57 build is the archipelago pass. No Studio viewport or mobile session has been
+available.
 
 **Version 55 — Living World** adds the persistence and story layer the frontier was missing:
 **28 Field Guide discoveries** (22 built waystones, three wayfarer meetings and three mythical
@@ -60,8 +145,9 @@ Sunken Lake, Redstone Canyon and Frost Ridge — with six extra crystal veins, a
 forest shrine, a canyon arch and the Wayfarer's Cairn. A server-owned **seven-minute day/night
 cycle** replaces the permanent night, and the held pickaxe now uses a near-vertical grip instead
 of lying horizontally across the character. The 12-gem collection and all three territories are
-unchanged. The v52 build was published as **place version 63**; v56 is now live as **place
-version 64** and its live inspection returned **ok=true**; the evidence is recorded below.
+unchanged. The v52 build was published as **place version 63**; v56 was published as **place
+version 64**, and v57.4 was **place version 73**. **v57.5 is now live as place version 78**;
+the live inspection returned **ok=true**; the evidence is recorded below.
 
 ## Discord progress
 
@@ -96,7 +182,33 @@ open. Version 35 appeared between v34 and v36; this repo's next published pass w
 v37 fixed it, and v38 added the layout-key warning. **v39** replaced the flat runtime cave with the free CC0 KayKit Amberdeep quarry, three
 hand-built animated R6 crew characters and a mesh pickaxe.
 
-The last live inspection, v56 (place version 64), returned **ok=true** with `BuildVersion` **56**.
+**v57.5 live result (place version 78):** `ok=true`, `BuildVersion` **57**. All v57.4 world
+checks stayed green, and the original Tideferry asset **110614759292387** loaded as **13
+MeshParts** at **8.40 × 11.01 × 15.82** studs; the garage reported
+`TideferryMeshLoaded=true`. A live assembly probe built the real ferry, counted **13 mesh
+parts and 13 welds**, confirmed **all 10 fallback names were hidden** and every mesh part was
+collision-free. The primitive fallback remains in source. This is still server inspection,
+not a visual playtest; the hero and turnaround renders were checked separately in Blender.
+
+**Historical v57.4 live result (place version 73):** `ok=true`, `BuildVersion` **57**, **54** veins with
+**54/54** readable HP bars, a **3,980-stud** world, a **sail-bearing four-seat Tideferry**, **3**
+meadow grazers, **54** island-vein outcrop pieces, **7** ground-detail folders, **4** tiled
+seafloor pieces reaching **1,990** studs, and a **402-stud** Manta lane with keyboard,
+gamepad and touch altitude buttons. The quarry plus the seven islands carry **24** veins (6 quarry +
+18 island); the two expeditions add **12** and Cinder adds **18**. The server built **seven
+land island folders plus Skyreach**, **9 docks**, **10 outposts**, **432** sampled Terrain
+water voxels at the harbor, **7** island biome signs, a Wayfarer gate and cairn. The garage
+exposes **15** vehicle prompts; the shared blueprint table has **six** vehicles and the ferry
+is **water**, **four seats**. All **197 positional sounds** loaded at **65/66/55/3**, and
+Mica walked **9.70 studs**. The coast check found **46** headland parts, **49** offshore
+skerries and **8** walkable beaches; the lake water sits at **Y −0.09**, Skyreach reports
+radius **430**, and the reef boardwalk and dome are present. The warm presentation is owned once by `Archipelago`: bloom
+**0.62/30/1.12**, contrast **0.11**, saturation **0.08**, sun rays **0.08**, depth of field
+**90** and clouds **0.38/0.42** all passed live. The Luau Execution task is not a running
+server, so the live clock-advance check was skipped; this is server inspection, not a visual
+playtest.
+
+**Historical v56 live inspection (place version 64):** returned **ok=true** with `BuildVersion` **56**.
 It found **50 veins** — **20** across the quarry and wilds (**6** quarry plus **14** wild),
 **12** across the two expeditions and **18** in the Cinder Descent — with **50/50** readable
 HP bars, **20/20** in the quarry-and-wilds and **6/6** in each expedition. The **nine**
@@ -275,13 +387,15 @@ and its fake-store integration spec pin that behavior end to end.
 | `src/shared/Persistence.luau` | Load/save with an injected store; retries, sanitizes and refuses unsafe writes. |
 | `src/shared/PropAssets.luau` | The five uploaded v38 KayKit prop IDs and their target sizes. |
 | `src/shared/SceneryAssets.luau` | The twenty-one uploaded CC0 map/tool/forest IDs and target sizes. |
+| `src/shared/OriginalAssets.luau` | Original project-owned mesh IDs, display names and target sizes: the Tideferry and five Blender pickaxe tiers. |
+| `src/shared/Abyss.luau` | Pure v58 Abyss data: six marine bands, four gear tiers, volcano, eight NPCs, structures and validation. |
 | `src/shared/SoundAssets.luau` | The one cue table: Roblox-provided paths plus volume, speed and rolloff tuning. |
 | `src/shared/Sfx.luau` | Pure factory: cue lookup and Sound property assignment from an injected constructor. |
 | `src/shared/Configs.luau` | Shared build, save, mining, garage and card-modal constants. |
 | `src/shared/Cards.luau` | Twelve cards: levels 1–100, fusion, weighted passives, leader actives and deck validation. |
 | `src/shared/ToolCatalog.luau` | Five pickaxe tiers, six utility tools, deep requirement and server use cooldowns. |
 | `src/shared/Deepworks.luau` | Three Cinder tiers, depth bands, local atmosphere values and soundscape mix. |
-| `src/shared/Vehicles.luau` | Five land/hover/sub/air vehicles: unlock levels, speeds, clearance, cruise depth/height, seats and drive deadzone. |
+| `src/shared/Vehicles.luau` | Seven land/hover/water/sub/air machines, including the level-8 Bathysphere: unlock levels, speeds, clearance, cruise depth/height, seats and drive deadzone. |
 | `src/shared/Wildlife.luau` | Pure six-species roster and deterministic orbit maths for nineteen ambient creatures. |
 | `src/shared/Discoveries.luau` | 28-entry Field Guide catalogue, 22 waystones and 18 repeatable echo sites. |
 | `src/shared/Wayfarers.luau` | Orin, Nia and Vael: data-driven dialogue trees and derived quest progress. |
@@ -298,13 +412,17 @@ and its fake-store integration spec pin that behavior end to end.
 | `src/server/Characters.luau` | Three original R6 crew rigs, default R6 animation tracks, patrols, nameplates and held CC0 props. |
 | `src/server/CinderCore.luau` | Ember Shelf, Glasswater Grotto and Molten Abyssal Core shells, six seams each, lifts and the dormant Warden. |
 | `src/server/ToolFactory.luau` | Primitive-only drill, scanner, charge, grapple, lantern and flare Tools. |
-| `src/server/VehicleBay.luau` | Wilds Garage plus reef/sky outposts, hinged wheels, suspension, altitude/depth hold and server seat input. |
+| `src/server/VehicleBay.luau` | Wilds Garage plus reef/sky/deep outposts, hinged wheels, suspension, altitude/depth hold, auto-replace, server seat input and quick summon. |
+| `src/server/AbyssWorld.luau` | Continuous deep water, six zoned shelves, volcano and Forge, seam hosts, air dome, research, elevator and summit stair. |
+| `src/server/Survival.luau` | Server-owned oxygen, pressure, heat, dome/sub refill and hull-rating checks. |
+| `src/server/RegionNPCs.luau` | Eight regional NPCs with prompts, shuffling subtitle lines, comms cues, head look-at and leg motion. |
+| `src/server/CompanionMiners.luau` | Summoned leader miners that follow, mine and recall without touching server rewards. |
 | `src/server/Wildlife.luau` | Builds primitive creatures and applies the orbit, timed calls and server-owned ambience. |
 | `src/server/LivingWorld.luau` | Builds waystones, wayfarers, mythicals and echo wisps; owns discovery scanning, dialogue validation and quest rewards. |
 | `src/client/Main.client.luau` | HUD, hint and discovery toasts built in code, plus the v53 client starters, the v55 Field Guide/resonance modules and the v56 Muse gallery/bond banner. |
 | `src/shared/Muses.luau` | Twelve authored Muse titles and lines, the 0–30 bond ladder, rank maths, global album ids and the packed attribute codec. Pure Luau. |
 | `src/shared/MuseLayout.luau` | Pure wide/compact gallery geometry: modal bounds, close target, columns, rows and canvas height for any viewport. |
-| `src/client/MuseCompanion.luau` | Local-only gem-spirit follower driven by `MuseId`/`MuseData`; rank 3 halo and rank 5 crown. |
+| `src/server/MuseSummon.luau` | Server-owned gem-girl summon driven by `MuseId`/`MuseData`; validates rank, replicates the follower, rank 3 halo and rank 5 crown. |
 | `tests/Muses.spec.luau` | Muse roster, thresholds, clamping, global album, encoding and tamper checks. |
 | `tests/MuseLayout.spec.luau` | Six-viewport matrix: phone, short landscape, small desktop and desktop bounds, close target and grid fit. |
 | `src/client/FieldGuide.luau` | Guide modal, entry/quest/mythical lists, quest tracker, discovery reveals and dialogue panel. |
@@ -317,21 +435,30 @@ and its fake-store integration spec pin that behavior end to end.
 | `src/client/HitFeedback.luau` | Hit-stop, material-coloured camera punch, flash and impact glyph. |
 | `src/client/PartyTrail.luau` | One local coloured trail per equipped card. |
 | `src/client/ToolAnimator.luau` | Local grip poses and the drill loop. |
-| `src/client/ZoneSoundscape.luau` | Client-local wind, drip and rumble beds by Cinder depth. |
+| `src/client/ZoneSoundscape.luau` | Client-local wind, drip and rumble beds by Cinder depth, plus ocean and sonar beds. |
+| `src/client/AbyssHUD.luau` | Oxygen, pressure, heat, party, tool wheel, depth map, touch and quick-vehicle controls. |
+| `src/client/AbyssAtmosphere.luau` | Local ocean fog and lighting grade driven by the server-owned zone. |
 | `tests/Atlas.spec.luau` | Headless checks for territory order, gate levels, materials and all twelve gems. |
 | `tests/DayCycle.spec.luau` | Headless checks for dawn/noon/dusk/night values, phase wrap and atmosphere ranges. |
 | `tests/WildsLayout.spec.luau` | Checks all 35 trail segments connect and none intersects one of the eight mesas. |
 | `tests/Mining.spec.luau` | Headless checks for the mining/roster functions. |
 | `tests/SaveRules.spec.luau` | Headless checks for the no-overwrite save policy. |
-| `tests/Persistence.spec.luau` | Fake-store integration: failed reads never write; recovery, clamping, schema-3 guide fields and schema-4 Muse bonds work. |
+| `tests/Persistence.spec.luau` | Fake-store integration: failed reads never write; recovery, clamping, schema-3 guide fields, schema-4 Muse bonds and schema-5 dive/codex fields work. |
 | `tests/LivingWorld.spec.luau` | 28 discoveries, wayfarer quests, mythical orbits, echo sites and the 1–9 resonance chain. |
 | `tests/Cards.spec.luau` | Card catalogue, level/fusion economy, deck validation and weighted party bonuses. |
 | `tests/Tools.spec.luau` | Pickaxe ladder, tool unlocks, deep requirement and drill/charge/grapple tuning. |
 | `tests/Deepworks.spec.luau` | Three ordered tiers, six seams and two anchors each, depth bands and atmosphere. |
-| `tests/Vehicles.spec.luau` | Vehicle specs, garage unlock rules and drive deadzone. |
+| `tests/Vehicles.spec.luau` | Seven vehicle specs, garage unlock rules, Bathysphere depth and drive deadzone. |
+| `tests/Abyss.spec.luau` | Six bands, twelve marine seams, six Ignis seams, gear and NPC validation. |
 | `tests/Cutscenes.spec.luau` | Shot durations, FOV, easing and shake bounds for the three scenes. |
 | `tests/Juice.spec.luau` | Hit-stop, shake, deterministic pitch, debris and flash bounds. |
 | `assets/specs/` | Authored three-view, seven-point sheets for the Cinder Descent, tools, vehicles, Warden, card viewport and Gem Muses. |
+| `assets/specs/tideferry.md` | Original Tideferry three-view, seven-landmark mesh contract and fallback rules. |
+| `assets/specs/abyss.md` | v58 ocean, volcano, forge, survival and verification contract. |
+| `assets/specs/pickaxe_starter_and_tiers.md` | Five-tier original pickaxe sheet and Blender upload contract. |
+| `assets/original/pickaxes/` | Five Blender sources, GLBs, previews and approved upload metadata. |
+| `assets/original/tideferry/` | Blender source, self-contained GLB, Cycles preview and approved upload metadata for the first original ship. |
+| `scripts/blender/` | Headless Blender wrapper, Tideferry generator and reproducible source workflow. |
 | `tests/PropAssets.spec.luau` | Headless checks for the five model IDs, unique keys and playable target sizes. |
 | `tests/SceneryAssets.spec.luau` | Headless checks for all twenty-one model IDs, layout order and target sizes. |
 | `tests/SoundAssets.spec.luau` | Headless checks for the five cue records and contract. |

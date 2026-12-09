@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
+local Layout = require(Shared:WaitForChild("ArchipelagoLayout"))
 local Sfx = require(Shared:WaitForChild("Sfx"))
 local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
 local WildlifeData = require(Shared:WaitForChild("Wildlife"))
@@ -22,9 +23,14 @@ type State = {
 	sound: any,
 }
 
+export type Context = {
+	notify: ((player: Player, message: string) -> ())?,
+}
+
 local folder: Folder? = nil
 local states: { State } = {}
 local connection: RBXScriptConnection? = nil
+local context: Context? = nil
 
 local function new_sound(): Sound
 	return Instance.new("Sound")
@@ -154,6 +160,14 @@ local function build_flyer(species: WildlifeData.Species, model: Model, color: C
 	return body
 end
 
+local function placed(species: WildlifeData.Species, point: WildlifeData.Point): Vector3
+	local mapped = Layout.place(species.biome, point)
+	-- The sky rays used to circle the small Y 82 islands. Keep them above the new Y 330
+	-- island's grass instead of at its surface.
+	local lift = if species.biome == "Skyreach" then 18 else 0
+	return Vector3.new(mapped.x, mapped.y + lift, mapped.z)
+end
+
 local function build_one(species: WildlifeData.Species, index: number): State?
 	local model = Instance.new("Model")
 	model.Name = string.format("%s_%02d", species.name, index)
@@ -172,8 +186,8 @@ local function build_one(species: WildlifeData.Species, index: number): State?
 	model.PrimaryPart = body
 	model.Parent = folder
 
-	local start = WildlifeData.orbit(species, index, 0)
-	local baseY = species.center.y + (if species.kind == "walker" then species.size * 0.88 else 0)
+	local start = placed(species, WildlifeData.orbit(species, index, 0))
+	local baseY = start.y + (if species.kind == "walker" then species.size * 0.88 else 0)
 	model:PivotTo(CFrame.new(start.x, baseY, start.z))
 
 	local ok, sound = pcall(Sfx.make, SoundAssets, body, species.cue, new_sound, TAPERED)
@@ -187,7 +201,7 @@ local function build_one(species: WildlifeData.Species, index: number): State?
 		sound = nil
 	end
 
-	return {
+	local state: State = {
 		species = species,
 		model = model,
 		root = body,
@@ -195,15 +209,36 @@ local function build_one(species: WildlifeData.Species, index: number): State?
 		cueAt = os.clock() + species.cueInterval * (0.35 + index / species.count),
 		sound = sound,
 	}
+	-- A scan is a cosmetic interaction: it plays the creature call and shows a toast.
+	-- The server owns the prompt, so a client cannot spawn or move the creature.
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "ScanPrompt"
+	prompt.ActionText = "Scan"
+	prompt.ObjectText = species.name
+	prompt.HoldDuration = 0.35
+	prompt.MaxActivationDistance = 10
+	prompt.RequiresLineOfSight = false
+	prompt.Parent = body
+	prompt.Triggered:Connect(function(player)
+		local scans = player:GetAttribute("Scans")
+		player:SetAttribute("Scans", (if type(scans) == "number" then scans else 0) + 1)
+		if context and context.notify then
+			context.notify(player, string.format("Scanned the %s · +5 field notes", species.name))
+		end
+		if state.sound then
+			state.sound:Play()
+		end
+	end)
+	return state
 end
 
 local function update(): ()
 	for _, state in states do
 		local species = state.species
 		local elapsed = os.clock()
-		local point = WildlifeData.orbit(species, state.index, elapsed)
-		local baseY = species.center.y + (if species.kind == "walker" then species.size * 0.88 else 0)
-		local position = Vector3.new(point.x, baseY + (point.y - species.center.y), point.z)
+		local point = placed(species, WildlifeData.orbit(species, state.index, elapsed))
+		local baseY = point.y + (if species.kind == "walker" then species.size * 0.88 else 0)
+		local position = Vector3.new(point.x, baseY, point.z)
 		local angle = species.phase + elapsed * species.speed / species.radius
 		local tangent = Vector3.new(-math.sin(angle), 0, math.cos(angle))
 		-- The primitive models put their head on local +Z. CFrame.lookAt aims its local
@@ -243,7 +278,8 @@ function Wildlife.build(parent: Instance): Folder
 	return built
 end
 
-function Wildlife.start(): ()
+function Wildlife.start(ctx: Context?): ()
+	context = ctx
 	if connection then
 		return
 	end
