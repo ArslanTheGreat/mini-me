@@ -984,6 +984,22 @@ def run_preview(args: argparse.Namespace) -> int:
         ]
     except (MCPError, OSError, ValueError) as exc:
         report["error"] = str(exc)
+        # A failed require prints the real error in Studio's Output window. Read it so the
+        # next step does not depend on a screenshot of the panel.
+        if report["studio_id"]:
+            try:
+                console = result_text(
+                    call(
+                        args.url,
+                        args.token,
+                        args.timeout,
+                        "get_console_output",
+                        studio_id=report["studio_id"],
+                    )
+                )
+                report["console"] = console[-4000:]
+            except (MCPError, OSError, ValueError):
+                pass
 
     report["ok"] = (
         bool(report["shots"])
@@ -1002,6 +1018,10 @@ def run_preview(args: argparse.Namespace) -> int:
         print(f"  save: {report['save']}  verify: {report['verify']}")
     if report["error"]:
         print(f"  error: {report['error']}", file=sys.stderr)
+        if report.get("console"):
+            print("  console tail:", file=sys.stderr)
+            for line in report["console"].splitlines()[-12:]:
+                print("    " + line, file=sys.stderr)
         return EXIT_BACKEND
     return EXIT_PASS if report["ok"] else EXIT_BACKEND
 

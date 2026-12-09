@@ -50,7 +50,17 @@ local Survival = require(script.Parent:WaitForChild("Survival"))
 local CompanionMiners = require(script.Parent:WaitForChild("CompanionMiners"))
 local MuseSummon = require(script.Parent:WaitForChild("MuseSummon"))
 local RegionNPCs = require(script.Parent:WaitForChild("RegionNPCs"))
-local AssetForgeRuntime = require(script.Parent:WaitForChild("AssetForgeRuntime"))
+-- The Edit preview must build the world even when a generated module is over Studio's
+-- 200,000-character Source limit. The forge is cosmetic; its failure must not stop the
+-- world, the veins or the preview. A live server with a valid catalog still runs it.
+local forgeOk, AssetForgeRuntime = pcall(require, script.Parent:WaitForChild("AssetForgeRuntime"))
+if not forgeOk then
+	warn("[server] Asset forge module did not load; building the world without it: " .. tostring(AssetForgeRuntime))
+	AssetForgeRuntime = {
+		tag_tool = function() end,
+		apply = function() return nil end,
+	}
+end
 local Sfx = require(Shared:WaitForChild("Sfx"))
 local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
 
@@ -652,7 +662,11 @@ local function handle_action(player: Player, action: string, payload: any): ()
 	end
 end
 
-actionRemote.OnServerEvent:Connect(handle_action)
+-- A headless or edit-mode build loads Boot without a running server, and OnServerEvent
+-- is server-only. Connect it only when a game actually runs.
+if RunService:IsRunning() then
+	actionRemote.OnServerEvent:Connect(handle_action)
+end
 
 -- ------------------------------------------------------------------- deposits
 local function set_vein_bar(deposit: Deposit): ()

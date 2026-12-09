@@ -90,21 +90,25 @@ local VehicleBay = {}
 local vehicleInput = Instance.new("RemoteEvent")
 vehicleInput.Name = "HiddenGemsVehicleInput"
 vehicleInput.Parent = ReplicatedStorage
-vehicleInput.OnServerEvent:Connect(function(player: Player, requested: any)
-	if typeof(requested) ~= "number" then
-		return
-	end
-	local entry = spawned[player]
-	if not entry or entry.spec.mode ~= "air" then
-		return
-	end
-	local character = player.Character
-	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	if not humanoid or entry.seat.Occupant ~= humanoid then
-		return
-	end
-	entry.climb = AirControl.clamp_climb(requested)
-end)
+-- A headless or edit-mode build loads this module without a running server, and
+-- OnServerEvent is server-only. Connect it only when a game actually runs.
+if RunService:IsRunning() then
+	vehicleInput.OnServerEvent:Connect(function(player: Player, requested: any)
+		if typeof(requested) ~= "number" then
+			return
+		end
+		local entry = spawned[player]
+		if not entry or entry.spec.mode ~= "air" then
+			return
+		end
+		local character = player.Character
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		if not humanoid or entry.seat.Occupant ~= humanoid then
+			return
+		end
+		entry.climb = AirControl.clamp_climb(requested)
+	end)
+end
 
 local function new_sound(): Sound
 	return Instance.new("Sound")
