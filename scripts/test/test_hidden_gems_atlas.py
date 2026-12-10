@@ -30,7 +30,7 @@ INSPECTOR = ROOT / "scripts" / "roblox" / "diagnose.luau"
 README = PROJECT / "README.md"
 DOCS = ROOT / "docs" / "free-assets.md"
 
-LAUNCH_IDS = ("quarry", "hollow", "meridian")
+LAUNCH_IDS = ("quarry", "hollow", "meridian", "volcano")
 GEM_IDS = {
     "mica",
     "sable",
@@ -57,8 +57,8 @@ class AtlasModelTests(unittest.TestCase):
         block = _between(text, "local TERRITORIES: { Territory } = {", "local function")
         ids = re.findall(r'id = "(\w+)"', block)
         self.assertEqual(ids, list(LAUNCH_IDS))
-        self.assertEqual([int(level) for level in re.findall(r"level = (\d+)", block)], [1, 3, 6])
-        for name in ("Verdant Reach", "Hollow Lanterns", "Lost Meridian"):
+        self.assertEqual([int(level) for level in re.findall(r"level = (\d+)", block)], [1, 3, 6, 8])
+        for name in ("Verdant Reach", "Hollow Lanterns", "Lost Meridian", "Ember Isle"):
             self.assertIn(f'name = "{name}"', block)
         for material in (
             "Quartz",
@@ -87,12 +87,15 @@ class AtlasModelTests(unittest.TestCase):
 
     def test_each_territory_has_its_own_four_gems_and_twelve_ids_exist(self) -> None:
         text = MINING.read_text(encoding="utf-8")
-        for territory in LAUNCH_IDS:
+        for territory in ("quarry", "hollow", "meridian"):
             self.assertEqual(
                 len(re.findall(rf'territory = "{territory}"', text)),
                 4,
                 f"{territory} must own four gems",
             )
+        # The volcano borrows the meridian roster on purpose, so the collection stays at
+        # twelve ids and an existing save needs no migration.
+        self.assertIn('volcano = "meridian"', text)
         ids = set(re.findall(r'^\t\t\tid = "(\w+)",$', text, re.M))
         self.assertEqual(ids, GEM_IDS)
         self.assertEqual(len(re.findall(r"style = \"", text)), 12)

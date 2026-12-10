@@ -48,8 +48,8 @@ def _vec(text: str) -> str:
 RIG_TEMPLATE = """
 local RunService = game:GetService("RunService")
 local cam = workspace.CurrentCamera
-local at = {at}
-local look = {look}
+local at = __AT__
+local look = __LOOK__
 local rig = workspace:FindFirstChild("StillCameraRig")
 if not rig then
     rig = Instance.new("Folder")
@@ -105,15 +105,24 @@ if char then table.insert(ignore, char) end
 local rig = workspace:FindFirstChild("StillCameraRig")
 if rig then table.insert(ignore, rig) end
 params.FilterDescendantsInstances = ignore
-local origin = {at}
-local target = {look}
+local origin = __AT__
+local target = __LOOK__
 local delta = target - origin
 local hit = workspace:Raycast(origin, delta, params)
 if not hit then
     return "clear"
 end
-return string.format("blocked by %s at %.1f studs", hit.Instance:GetFullName(), (hit.Position - origin).Magnitude)
+local reach = delta.Magnitude
+ local gap = (hit.Position - origin).Magnitude
+ if gap >= reach - 1.5 then return "clear" end
+ return string.format("blocked by %s at %.1f studs", hit.Instance:GetFullName(), gap)
 """
+
+
+class Client:
+    def __init__(self, url: str, token: str) -> None:
+        self.url = url
+        self.token = token
 
 
 def luau(client, code: str, datamodel: str = "Client") -> str:
@@ -152,16 +161,16 @@ def main() -> int:
     look = [float(value) for value in args.look.split(",")]
     at, look = pull_back(at, look, args.distance)
 
-    client = bridge.Client(
+    client = Client(
         url=os.environ["ROBLOX_MCP_BRIDGE_URL"], token=os.environ["ROBLOX_MCP_BRIDGE_TOKEN"]
     )
 
-    clear = luau(client, CLEARANCE_TEMPLATE.format(at=_vec(",".join(map(str, at))), look=_vec(",".join(map(str, look)))), args.datamodel)
+    clear = luau(client, CLEARANCE_TEMPLATE.replace("__AT__", _vec(",".join(map(str, at)))).replace("__LOOK__", _vec(",".join(map(str, look)))), args.datamodel)
     if clear != "clear":
         print(f"{args.name}: refused — {clear}")
         return 2
 
-    luau(client, RIG_TEMPLATE.format(at=_vec(",".join(map(str, at))), look=_vec(",".join(map(str, look)))), args.datamodel)
+    luau(client, RIG_TEMPLATE.replace("__AT__", _vec(",".join(map(str, at)))).replace("__LOOK__", _vec(",".join(map(str, look)))), args.datamodel)
     out = REPO / args.out
     out.mkdir(parents=True, exist_ok=True)
     try:

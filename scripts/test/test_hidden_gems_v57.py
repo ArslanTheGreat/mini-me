@@ -29,7 +29,7 @@ class V57ArchipelagoTests(unittest.TestCase):
             "local SCALES",
             "ArchipelagoLayout.content_scale",
             "Skyreach must be as large as a land island",
-            "local WATER_BOUNDS = 1990",
+            "local WATER_BOUNDS = 2500",
             "expected 7 islands",
             "only %.1f studs of water",
             "Skyreach is too low to read as a sky island",
