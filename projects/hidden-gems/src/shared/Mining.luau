@@ -43,6 +43,15 @@ local DEEP_WEIGHTS: { [string]: { [Rarity]: number } } = {
 	ember = { Common = 34, Rare = 40, Epic = 21, Legendary = 5 },
 	grotto = { Common = 16, Rare = 34, Epic = 35, Legendary = 15 },
 	core = { Common = 0, Rare = 18, Epic = 50, Legendary = 32 },
+	-- The volcano band sits one step above the abyss core: no commons at all, and a bigger
+	-- share of Legendary than any other table.
+	volcano = { Common = 0, Rare = 10, Epic = 48, Legendary = 42 },
+}
+
+-- The volcano draws its gems from the meridian roster, so the collection stays twelve gems
+-- and an existing save gains no new ids. Only the ore material and the weight band differ.
+local ROSTER_ALIAS: { [string]: string } = {
+	volcano = "meridian",
 }
 
 -- The roster is original: living gems, one per rarity per territory. Portraits, lore and
@@ -191,7 +200,9 @@ local ROSTERS: { [string]: { [Rarity]: Gem } } = {
 local TERRITORY_ORDER = { "quarry", "hollow", "meridian" }
 
 local function roster(territory: string?): { [Rarity]: Gem }
-	local found = ROSTERS[territory or DEFAULT_TERRITORY]
+	local key = territory or DEFAULT_TERRITORY
+	key = ROSTER_ALIAS[key] or key
+	local found = ROSTERS[key]
 	assert(found, "unknown territory " .. tostring(territory))
 	return found
 end

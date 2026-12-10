@@ -32,12 +32,14 @@ local function previous_id(id: string): string?
 end
 
 local territories = Atlas.list()
-check("atlas has three launch territories", #territories == 3, tostring(#territories))
-check("atlas counts three", Atlas.count() == 3, tostring(Atlas.count()))
+check("atlas has three launch territories plus the volcano", #territories == 4, tostring(#territories))
+check("atlas counts four", Atlas.count() == 4, tostring(Atlas.count()))
 check("atlas order starts at the quarry", territories[1].id == "quarry", territories[1].id)
-check("atlas order ends at the meridian", territories[3].id == "meridian", territories[3].id)
-check("territory ids are unique", #Atlas.ids() == 3 and Atlas.ids()[2] == "hollow")
-check("territory order is 1,2,3", territories[1].order == 1 and territories[2].order == 2 and territories[3].order == 3)
+check("atlas order ends at the volcano", territories[4].id == "volcano", territories[4].id)
+check("atlas keeps the meridian third", territories[3].id == "meridian", territories[3].id)
+check("territory ids are unique", #Atlas.ids() == 4 and Atlas.ids()[2] == "hollow")
+check("territory order is 1,2,3,4", territories[1].order == 1 and territories[2].order == 2 and territories[3].order == 3 and territories[4].order == 4)
+check("volcano ore family is its own", Atlas.material("volcano", "Common") == "Basalt" and Atlas.material("volcano", "Legendary") == "Magma")
 
 -- Gate levels: the quarry is open, the cavern needs Lv 3, the ruins Lv 6.
 check("quarry is open at level 1", open("quarry", 1))
@@ -58,7 +60,8 @@ local all = Atlas.unlocked(6)
 check("level 6 unlocks the atlas", all.quarry and all.hollow and all.meridian)
 
 check("next from quarry is hollow", next_id("quarry") == "hollow")
-check("next from meridian is nil", next_id("meridian") == nil)
+check("next from meridian is the volcano", next_id("meridian") == "volcano")
+check("next from the volcano is nil", next_id("volcano") == nil)
 check("previous from meridian is hollow", previous_id("meridian") == "hollow")
 check("previous from quarry is nil", previous_id("quarry") == nil)
 
@@ -72,6 +75,13 @@ check("progress formats cleanly", Atlas.progress(2, 4) == "2/4" and Atlas.progre
 local seen: { [string]: boolean } = {}
 local total = 0
 for _, territory in territories do
+	if territory.id == "volcano" then
+		-- The volcano borrows the meridian roster on purpose, so the collection stays at
+		-- twelve ids and an existing save needs no migration.
+		local borrowed = Mining.gems("volcano")
+		check("volcano borrows the meridian roster", #borrowed == 4 and borrowed[1].territory == "meridian")
+		continue
+	end
 	local gems = Mining.gems(territory.id)
 	check("territory " .. territory.id .. " has four gems", #gems == 4, tostring(#gems))
 	local raritySeen: { [string]: boolean } = {}

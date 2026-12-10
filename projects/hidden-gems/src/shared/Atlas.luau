@@ -55,6 +55,19 @@ local TERRITORIES: { Territory } = {
 		landmark = "The monumental sealed door",
 		accent = { 238, 196, 112 },
 	},
+	{
+		-- A boat or swim crossing, not a gate: the level is the tier the ore family is
+		-- tuned for, not a lock on the beach.
+		id = "volcano",
+		order = 4,
+		name = "Ember Isle",
+		subtitle = "Volcanic caldera",
+		materials = { "Basalt", "Obsidian", "Sulphur", "Magma" },
+		level = 8,
+		blurb = "Black rock, ash fall and a caldera that glows after dark.",
+		landmark = "The caldera rim",
+		accent = { 255, 126, 72 },
+	},
 }
 
 local Atlas = {}
