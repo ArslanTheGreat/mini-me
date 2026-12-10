@@ -9,6 +9,7 @@ local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local Juice = require(Shared:WaitForChild("Juice"))
+local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
 local ActionCamera = require(script.Parent:WaitForChild("ActionCamera"))
 
 local player = Players.LocalPlayer
@@ -47,6 +48,8 @@ flashGradient.Parent = flash
 local HitFeedback = {}
 local lastSerial = ""
 local connection: RBXScriptConnection? = nil
+-- Live strike sounds, so stopping the module mid-run cannot leave one playing forever.
+local sounds: { Sound } = {}
 
 local function material_color(material: string): Color3
 	local cue = Juice.material_cue(material)
@@ -58,6 +61,46 @@ local function material_color(material: string): Color3
 		return Color3.fromRGB(255, 108, 70)
 	end
 	return Color3.fromRGB(246, 210, 160)
+end
+
+-- One short light per strike, in the material colour, gone in a quarter second. It is
+-- local, so a busy vein costs the server nothing and every player sees their own flash.
+local function strike_light(anchor: BasePart, color: Color3, power: number, rarity: string): ()
+	local light = Instance.new("PointLight")
+	light.Name = "StrikeLight"
+	light.Color = color
+	light.Brightness = math.clamp(1.6 + power * 0.35, 1.6, 4.2)
+	light.Range = math.clamp(10 + power * 1.2, 10, 26)
+	light.Shadows = false
+	light.Parent = anchor
+	local life = Juice.light_lifetime(rarity)
+	TweenService:Create(light, TweenInfo.new(life, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Brightness = 0 }):Play()
+	task.delay(life + 0.02, function()
+		if light.Parent then
+			light:Destroy()
+		end
+	end)
+end
+
+-- A short material sound at the strike point, pitched per hit from the strike serial so
+-- a run of swings does not sound like one sample on loop.
+local function strike_sound(anchor: BasePart, serial: number, power: number): ()
+	local cue = SoundAssets.cue("PickaxeImpact")
+	local sound = Instance.new("Sound")
+	sound.Name = "StrikeSound"
+	sound.SoundId = cue.id
+	sound.Volume = math.clamp(cue.volume * (0.75 + power * 0.08), 0.15, 1)
+	sound.PlaybackSpeed = Juice.pitch(serial * 7 + 3)
+	sound.RollOffMaxDistance = cue.maxDistance or 48
+	sound.RollOffMode = Enum.RollOffMode.InverseTapered
+	sound.Parent = anchor
+	sound:Play()
+	table.insert(sounds, sound)
+	task.delay(2.5, function()
+		if sound.Parent then
+			sound:Destroy()
+		end
+	end)
 end
 
 local function impact_glyph(position: Vector3, power: number, material: string, rarity: string)
@@ -145,6 +188,26 @@ local function handle(event: string)
 	fade_flash(color, hitstop)
 	ActionCamera.shake(math.clamp(amplitude * 0.045, 0.015, 0.09), shake.duration, shake.frequency)
 	impact_glyph(Vector3.new(x, y, z), power, material, rarity)
+	-- The light and the sound hang on the same short-lived anchor the sparks use, so a
+	-- fast chain of hits cannot pile up parts in the world.
+	local anchor = Instance.new("Part")
+	anchor.Name = "StrikeAnchor"
+	anchor.Size = Vector3.new(0.1, 0.1, 0.1)
+	anchor.Transparency = 1
+	anchor.Anchored = true
+	anchor.CanCollide = false
+	anchor.CanQuery = false
+	anchor.CanTouch = false
+	anchor.CastShadow = false
+	anchor.Position = Vector3.new(x, y, z)
+	anchor.Parent = workspace
+	strike_light(anchor, color, power, rarity)
+	strike_sound(anchor, tonumber(serial) or 0, power)
+	task.delay(0.9, function()
+		if anchor.Parent then
+			anchor:Destroy()
+		end
+	end)
 end
 
 function HitFeedback.start()
@@ -165,6 +228,12 @@ function HitFeedback.stop()
 		connection:Disconnect()
 		connection = nil
 	end
+	for _, sound in sounds do
+		if sound.Parent then
+			sound:Destroy()
+		end
+	end
+	sounds = {}
 end
 
 return HitFeedback
