@@ -301,3 +301,34 @@ What the repo does carry, and what I looked at instead:
 - HUD rail: four bold tiles (multiplier, luck, gems + rate, collection) plus a depth bar and
   a three-pip party row; the next-gate readout is a number pair (R-022).
 - Veins become a shard cluster in rock jaws, tilted to the ground normal (R-017 world read).
+
+## v61 pass 2 — world dress and the two lost fixes (2026-12-10)
+
+**References re-read.** No new clips arrived, so this pass re-read the frames already listed
+above (the concept teaser GIF, `captures/playtest/reveal.mp4` and
+`captures/showcase/reveal-timeline.mp4` through ffmpeg, the `art/refs/s1` and `art/refs/s8`
+stills, and the five pickaxe renders). `references/video_1.mp4`, `references/video_2.mp4`
+and `references/8696.jpg` are still not in the repo, so the Snipe For Animals look is
+still being worked from the repo stills plus the earlier online research.
+
+**What the stills say about ground.** R-026. The green is never one value: every lawn in
+the stills has at least three tones in large, flat, readable shapes, and the change between
+them has a hard edge, not a gradient. That is why the tone patches in `FloorDress` use a
+24% / 20% / 42% step away from the base colour instead of a soft blend. R-027. The beach is
+a band, not a line: sand reads as its own material for several studs before the water, with
+a softened join. `FloorDress` now lays eighteen half-transparent wedges at each island rim
+to make that join a fade instead of a cut. R-028. Structures in the stills are never one box:
+each has a plinth or a dark contact shadow at the foot, a band at the eaves, a cap or ridge on
+the roof, and windows set proud of the wall with a frame. The Crown Isle hut and the harbour
+lighthouse follow that list now; the market shelf got an inset paving border and a medallion.
+
+**Bug found while looking.** The battlement gap and the bridge block were one fault, not two:
+`ring_band` placed its segments with `sin` on X and `cos` on Z while every other ring caller
+(`CrownPlan`, `stairs`, the banners) uses `cos` on X and `sin` on Z. The gap therefore opened
+on the north rim and a segment stood across the deck at X ≈ -812.5. Fixed by using the shared
+convention; a walk test now crosses from the deck into the island.
+
+**Not seen.** The pass-2 screenshots through the MCP bridge are third-person and fixed-camera
+stills only. Two fixed-camera frames (`05`, `06`) sat inside the crater cloud sheet and are
+washed out, so the market trim is not judged yet. No video, no mobile view, and the five-rung
+ladder on a real mined vein is still unproven: the roll that was mined was common.
