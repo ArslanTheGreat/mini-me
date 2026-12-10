@@ -116,10 +116,13 @@ function DescentPlan.floor_for_index(index: number): Floor
 	local depth = DescentPlan.depth_for_index(safe)
 	local radius = DescentPlan.radius(safe)
 	local accent = band_for_depth(-depth).accent
-	local base = math.rad(18 + safe * 29)
+	-- The landing sits at 45 degrees. Seam angles start at least 120 degrees from it, then
+	-- rotate by a small per-floor jitter, so a seam and its host rocks can never spawn on
+	-- the landing or the lift pads (the closest seam stays about 36 studs away).
+	local jitter = math.rad((safe * 17) % 40)
 	local spots: { Vec } = {}
 	for step = 0, 2 do
-		local angle = base + math.rad(step * 120)
+		local angle = LANDING_ANGLE + math.rad(120 + step * 60) + jitter
 		local reach = radius * 0.64
 		table.insert(spots, {
 			x = MOUTH.x + math.sin(angle) * reach,

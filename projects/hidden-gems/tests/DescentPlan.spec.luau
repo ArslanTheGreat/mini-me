@@ -74,6 +74,18 @@ end
 check("the eight floors have unique names", unique)
 check("every landing is inside its floor", landingInside)
 
+local clearLanding = true
+for _, floor in floors do
+	for _, at in floor.veinSpots do
+		local dx = at.x - floor.landing.x
+		local dz = at.z - floor.landing.z
+		if math.sqrt(dx * dx + dz * dz) < 8 then
+			clearLanding = false
+		end
+	end
+end
+check("no seam blocks a landing or lift pad", clearLanding)
+
 local endless = DescentPlan.floor_for_index(40)
 check("floor 40 is generated past the authored set", endless.index == 40 and endless.y < floors[#floors].y)
 check("floor 40 still has three seams", #endless.veinSpots == 3)

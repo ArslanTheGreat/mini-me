@@ -67,12 +67,6 @@ local function folder(parent: Instance, name: string): Folder
 	return item
 end
 
-local function lane(name: string, at: Vector3, parent: Instance): Part
-	local item = part(name, Vector3.new(1, 1, 1), at, Color3.new(1, 1, 1), Enum.Material.SmoothPlastic, parent, false)
-	item.Transparency = 1
-	return item
-end
-
 local function ring(
 	parent: Instance,
 	name: string,
@@ -290,7 +284,6 @@ function build(parent: Instance, opts: Options?): Build
 	local mouthModel, surfaceLanding = build_mouth(descent, mouth, DescentPlan.floors()[1].accent)
 	local mouthPlate = mouthModel:FindFirstChild("DescentPlate")
 	local veins: { Vector3 } = {}
-	local floorFolders: { Folder } = {}
 
 	for _, floor in DescentPlan.floors() do
 		local room = folder(descent, string.format("Floor_%02d", floor.index))
@@ -298,7 +291,6 @@ function build(parent: Instance, opts: Options?): Build
 		room:SetAttribute("Depth", floor.depth)
 		room:SetAttribute("Tier", floor.tier)
 		room:SetAttribute("FloorName", floor.name)
-		table.insert(floorFolders, room)
 
 		local pivot = Vector3.new(mouth.x, floor.y, mouth.z)
 		local accent = Color3.fromRGB(floor.accent[1], floor.accent[2], floor.accent[3])
@@ -478,6 +470,66 @@ function build(parent: Instance, opts: Options?): Build
 			table.insert(veins, Vector3.new(at.x, at.y, at.z))
 		end
 	end
+
+	-- The Abyss fills one water column from y=-2 down to y=-1080 under the whole map, so
+	-- the shaft would be flooded and a player would swim instead of stand. Carve the
+	-- rooms and the shaft dry after the water exists; Terrain water is static, so the
+	-- cut stays open. This runs after AbyssWorld in the boot order.
+	local terrain = workspace:FindFirstChildOfClass("Terrain")
+	if terrain then
+		for _, floor in DescentPlan.floors() do
+			terrain:FillBlock(
+				CFrame.new(mouth.x, floor.y + 11, mouth.z),
+				Vector3.new(floor.radius * 2 + 4, 34, floor.radius * 2 + 4),
+				Enum.Material.Air
+			)
+		end
+		local bottom = math.abs(DescentPlan.depth_for_index(DescentPlan.authored())) + 30
+		terrain:FillBlock(
+			CFrame.new(mouth.x, -bottom / 2 + 6, mouth.z),
+			Vector3.new(DescentPlan.hole_radius() * 2 + 3, bottom, DescentPlan.hole_radius() * 2 + 3),
+			Enum.Material.Air
+		)
+		descent:SetAttribute("Dry", true)
+	end
+
+	-- A jump into the mouth counts as entering floor 1. Without this catch the player
+	-- falls past floor 1's open ring and lands one floor lower, which looks like a bug.
+	local mouthCatch = part(
+		"MouthCatch",
+		Vector3.new(DescentPlan.mouth_radius() * 1.7, 3.5, DescentPlan.mouth_radius() * 1.7),
+		Vector3.new(mouth.x, mouth.y + 1.4, mouth.z),
+		Color3.new(1, 1, 1),
+		Enum.Material.SmoothPlastic,
+		descent,
+		false
+	)
+	mouthCatch.Transparency = 1
+	mouthCatch.CanTouch = true
+	local mouthFalling: { [Humanoid]: boolean } = {}
+	mouthCatch.Touched:Connect(function(hit: BasePart)
+		local character = hit.Parent
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		if not humanoid or mouthFalling[humanoid] then
+			return
+		end
+		local player = game:GetService("Players"):GetPlayerFromCharacter(character)
+		if not player then
+			return
+		end
+		mouthFalling[humanoid] = true
+		task.delay(0.5, function()
+			mouthFalling[humanoid] = nil
+		end)
+		local first = DescentPlan.floor_for_index(1)
+		teleport(
+			player,
+			Vector3.new(first.landing.x, first.landing.y, first.landing.z),
+			"You drop into the shaft — floor 01 · " .. first.name,
+			options
+		)
+		player:SetAttribute("DescentFloor", 1)
+	end)
 
 	if mouthPlate and mouthPlate:IsA("BasePart") then
 		local prompt = mouthPlate:FindFirstChildOfClass("ProximityPrompt")

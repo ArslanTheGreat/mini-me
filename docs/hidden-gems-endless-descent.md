@@ -20,9 +20,15 @@ and a plan that keeps producing floors past the authored set.
   next cut is still being made. The hole is visibly endless, but a player cannot fall
   out of the world.
 - **Seams**: three per floor, 24 in total, placed on the walkable ring by
-  `DescentPlan`. They go through `make_deposit`, so HP bars, mining authority and
-  payouts are the same code path as the surface. Depth chooses the rarity tier:
-  floor 1–3 `ember`, floor 4–6 `grotto`, floor 7–8 `core`.
+  `DescentPlan`, at least 8 studs clear of the landing and lift pads. They go through
+  `make_deposit`, so HP bars, mining authority and payouts are the same code path as the
+  surface. Depth chooses the rarity tier: floor 1–3 `ember`, floor 4–6 `grotto`, floor
+  7–8 `core`. The seams use the `meridian` territory id, so the cards they drop join the
+  Lost Meridian Atlas roster until the descent gets its own collection.
+
+- **Dry shaft**: the Abyss water column fills y=-2 to y=-1080 under the map. The build
+  carves each room and the shaft with Terrain air fills after the water exists, so a
+  player stands on the stone instead of swimming through the floors.
 
 ## Why the plan is separate
 
