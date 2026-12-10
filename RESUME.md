@@ -158,3 +158,65 @@ the first flight, and re-run the same four path queries.
 
 **Not done this pass:** the real W/A/S/D walk with per-second positions, the six pictures, the mine
 loop proof, the Snip-For-Animals HUD, the palette pass and the world animation.
+
+## Pass 31 — headroom raised; the nav mesh is stopped by village slabs above the tunnel
+
+Changes: stair walls 14 tall, roof bottom at 11.9 above the walking line (was 8.4), all flights
+12 wide (were 9–10), doorways 12 wide and 12 tall, ceiling split into two slabs with an 8-stud
+skylight. Syntax clean.
+
+Path queries after the change:
+
+```
+tower>mouth    Success  33 wp  end (4040, 1, 744)     reachable true
+tower>timber   Success  62 wp  end (4040, 1, 894)     ends on the SURFACE
+mouth>timber   Success  36 wp  end (4040, 1, 886)     ends on the SURFACE
+timber>dark    NoPath    0 wp
+mouth>dark     NoPath    0 wp
+dark>vault     Success  52 wp  end (4040, -118, 1296) reachable true
+```
+
+**Why:** the village puts a roof over the whole tunnel line, measured at x 4040:
+
+- `StreetFloor` y 0 from z 750 to about z 950,
+- `Tread` y 0.4 at z 960,
+- `BoulevardDash` / `Promenade` / `PromenadeOuter` y 12 from z 980 to 1120,
+- `TownWall` y 43 at z 1140 and beyond.
+
+The trench is therefore capped: the nav mesh runs on the slab above and cannot enter the cave.
+Tier 3 is the only chamber the mesh reaches (Success, ends at −118), because it sits beyond that
+line.
+
+**Next:** the descent must be built outside the town's footprint — either through the town wall at
+z ≥ 1140 (past the wall face) or off the rim at x > 4120 where the ray finds air. That is a survey
+job plus a rebuilt entrance, not a headroom fix.
+
+## Pass 31 — headroom raised; the nav mesh is stopped by village slabs above the tunnel
+
+Changes: stair walls 14 tall, roof bottom 11.9 above the walking line (was 8.4), all flights
+12 wide (were 9-10), doorways 12 wide and 12 tall, ceiling split into two slabs with an 8-stud
+skylight. Syntax clean.
+
+Path queries after the change:
+
+```
+tower>mouth    Success  33 wp  end (4040, 1, 744)     reachable true
+tower>timber   Success  62 wp  end (4040, 1, 894)     ends on the SURFACE
+mouth>timber   Success  36 wp  end (4040, 1, 886)     ends on the SURFACE
+timber>dark    NoPath    0 wp
+mouth>dark     NoPath    0 wp
+dark>vault     Success  52 wp  end (4040, -118, 1296) reachable true
+```
+
+Why: the village puts a roof over the whole tunnel line, measured at x 4040:
+
+- StreetFloor y 0 from z 750 to about z 950,
+- Tread y 0.4 at z 960,
+- BoulevardDash / Promenade / PromenadeOuter y 12 from z 980 to 1120,
+- TownWall y 43 at z 1140 and beyond.
+
+The trench is capped: the nav mesh runs on the slab above and cannot enter the cave. Tier 3 is the
+only chamber the mesh reaches, because it sits past that line.
+
+Next: build the descent outside the town footprint - past the wall face at z 1140, or off the rim at
+x > 4120 where the ray finds air. That needs a survey and a rebuilt entrance.

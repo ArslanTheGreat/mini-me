@@ -132,7 +132,7 @@ end
 
 -- A real stair: every step is a box whose top face sits exactly on the walking line, so the
 -- flight lands flush on the tier floor and a humanoid can always follow it.
-local function stairs(parent: Instance, name: string, x: number, zA: number, yA: number, zB: number, yB: number, width: number, color: Color3, material: Enum.Material)
+local function stairs(parent: Instance, name: string, x: number, zA: number, yA: number, zB: number, yB: number, width: number, color: Color3, material: Enum.Material, roofed: boolean?)
 	local drop = yA - yB
 	local run = zB - zA
 	local count = math.max(2, math.ceil(drop / 1.5))
@@ -148,9 +148,11 @@ local function stairs(parent: Instance, name: string, x: number, zA: number, yA:
 	local length = math.sqrt(run * run + drop * drop)
 	local cf = CFrame.new(x, (yA + yB) / 2, (zA + zB) / 2) * CFrame.Angles(angle, 0, 0)
 	for _, side in ipairs({ -1, 1 }) do
-		part(parent, name .. " wall", Vector3.new(1.4, 9, length), cf * CFrame.new(side * (width / 2 + 0.7), 3.8, 0), color, material)
+		part(parent, name .. " wall", Vector3.new(1.4, 14, length), cf * CFrame.new(side * (width / 2 + 0.7), 6.2, 0), color, material)
 	end
-	part(parent, name .. " roof", Vector3.new(width + 3, 1.4, length), cf * CFrame.new(0, 9.2, 0), color, material)
+	if roofed ~= false then
+		part(parent, name .. " roof", Vector3.new(width + 3, 1.4, length), cf * CFrame.new(0, 12.6, 0), color, material)
+	end
 	-- timber hand rail on the right wall
 	part(parent, name .. " handrail", Vector3.new(0.5, 0.5, length), cf * CFrame.new(width / 2 - 0.4, 3.4, 0), WOOD, Enum.Material.Wood)
 end
@@ -302,7 +304,9 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 	local h = tier.height
 
 	part(model, "Floor", Vector3.new(w, 2, length), CFrame.new(x, y - 1, zc), STONE, Enum.Material.Cobblestone)
-	part(model, "Ceiling", Vector3.new(w + 3, 3, length), CFrame.new(x, y + h, zc), tier.rock, tier.rockMaterial)
+	for _, side in ipairs({ -1, 1 }) do
+		part(model, "Ceiling", Vector3.new(w / 2 - 4, 3, length), CFrame.new(x + side * (w / 4 + 2), y + h, zc), tier.rock, tier.rockMaterial)
+	end
 	for _, side in ipairs({ -1, 1 }) do
 		part(model, "Wall", Vector3.new(2.4, h, length), CFrame.new(x + side * (w / 2 + 1.2), y + h / 2, zc), tier.rock, tier.rockMaterial)
 	end
@@ -311,9 +315,9 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 	else
 		-- doorway the next ramp leaves through
 		for _, side in ipairs({ -1, 1 }) do
-			part(model, "Door jamb", Vector3.new((w - 11) / 2 + 1, h, 2.4), CFrame.new(x + side * (w / 2 - (w - 11) / 4 + 0.5), y + h / 2, tier.z1 + 1.2), tier.rock, tier.rockMaterial)
+			part(model, "Door jamb", Vector3.new((w - 12) / 2 + 1, h, 2.4), CFrame.new(x + side * (w / 2 - (w - 12) / 4 + 0.5), y + h / 2, tier.z1 + 1.2), tier.rock, tier.rockMaterial)
 		end
-		part(model, "Door head", Vector3.new(w + 3, h - 10, 2.4), CFrame.new(x, y + 10 + (h - 10) / 2, tier.z1 + 1.2), tier.rock, tier.rockMaterial)
+		part(model, "Door head", Vector3.new(w + 3, h - 12, 2.4), CFrame.new(x, y + 12 + (h - 12) / 2, tier.z1 + 1.2), tier.rock, tier.rockMaterial)
 	end
 
 	-- timber frames every 12 studs; the same framing reads on every tier
@@ -479,12 +483,12 @@ function Cavern.start()
 	-- entry stair: ledge down to tier 1, then one ramp per tier step
 	-- first flight is steep on purpose: it drops under the village parapet at z 732 before the
 	-- player's head can reach it, then the long flight runs to the tier floor.
-	stairs(shaft, "Entry stair steep", Cavern.ENTRY.X, Cavern.ENTRY.Z + 2, ledgeY, Cavern.ENTRY.Z + 20, ledgeY - 16, 10, STONE, Enum.Material.Cobblestone)
-	stairs(shaft, "Entry stair", Cavern.ENTRY.X, Cavern.ENTRY.Z + 20, ledgeY - 16, Cavern.TIERS[1].z0, Cavern.TIERS[1].floor, 10, STONE, Enum.Material.Cobblestone)
+	stairs(shaft, "Entry stair steep", Cavern.ENTRY.X, Cavern.ENTRY.Z + 2, ledgeY, Cavern.ENTRY.Z + 20, ledgeY - 16, 12, STONE, Enum.Material.Cobblestone, false)
+	stairs(shaft, "Entry stair", Cavern.ENTRY.X, Cavern.ENTRY.Z + 20, ledgeY - 16, Cavern.TIERS[1].z0, Cavern.TIERS[1].floor, 12, STONE, Enum.Material.Cobblestone, false)
 	for i = 2, #Cavern.TIERS do
 		local above = Cavern.TIERS[i - 1]
 		local tier = Cavern.TIERS[i]
-		stairs(shaft, "Stair " .. tier.id, Cavern.ENTRY.X, above.z1 - 2, above.floor, tier.z0, tier.floor, 9, STONE, Enum.Material.Cobblestone)
+		stairs(shaft, "Stair " .. tier.id, Cavern.ENTRY.X, above.z1 - 2, above.floor, tier.z0, tier.floor, 12, STONE, Enum.Material.Cobblestone, false)
 	end
 
 	local nodes = workspace:FindFirstChild("BETA_Nodes")
