@@ -345,6 +345,7 @@ def rpc(url: str, token: str, method: str, params: dict[str, Any], timeout: floa
 
 
 def call(url: str, token: str, timeout: float, tool: str, **arguments: Any) -> dict[str, Any]:
+    arguments.setdefault("studio_id", os.environ.get("ROBLOX_MCP_STUDIO_ID", ""))
     result = rpc(url, token, "tools/call", {"name": tool, "arguments": arguments}, timeout)
     if result.get("isError"):
         raise MCPError(f"{tool}: {result_text(result) or 'tool failed'}")

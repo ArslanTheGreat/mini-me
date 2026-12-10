@@ -7770,19 +7770,19 @@ local VEHICLES: { VehicleSpec } = {
 	},
 	{
 		id = "skiff",
-		name = "Glass Skiff",
-		role = "Cavern transport",
+		name = "Harbour Skiff",
+		role = "Water transport",
 		unlockLevel = 4,
 		seats = 2,
-		maxSpeed = 44,
-		reverseSpeed = 18,
-		turnSpeed = 2.0,
+		maxSpeed = 46,
+		reverseSpeed = 16,
+		turnSpeed = 2.1,
 		clearance = 1.6,
 		height = 2.2,
-		hover = true,
-		mode = "hover",
+		hover = false,
+		mode = "water",
 		accent = { 96, 238, 224 },
-		description = "A low-friction hover skiff that skims the dark water and magma crusts.",
+		description = "A small powered boat. It floats, it turns, and it stays on the water.",
 	},
 	{
 		id = "rig",
@@ -23439,6 +23439,9 @@ local function build_vehicle(spec: Vehicles.VehicleSpec, at: Vector3): (Model, V
 		local canopy = part("FerryCanopy", Vector3.new(6.2, 0.3, 5.6), at + Vector3.new(0, chassisY + 2.6, -0.5), Color3.fromRGB(238, 246, 246), Enum.Material.Fabric, model)
 		canopy.CanCollide = false
 		weld_to(model, chassis, canopy)
+		-- The skiff is a small powered boat: hull, bow, pontoons and a canopy only, so it
+		-- reads as a workboat beside the sailing ferry.
+		if spec.id ~= "skiff" then
 		-- A real sailing silhouette instead of a floating tea tray: mast, main sail,
 		-- jib and a warm pennant make the ferry readable from every island shore.
 		local mast = part("FerryMast", Vector3.new(0.55, 8.8, 0.55), at + Vector3.new(0, chassisY + 4.4, 2.2), Color3.fromRGB(86, 62, 44), Enum.Material.Wood, model)
@@ -23451,6 +23454,7 @@ local function build_vehicle(spec: Vehicles.VehicleSpec, at: Vector3): (Model, V
 		jib.CanCollide = false
 		jib.CFrame = jib.CFrame * CFrame.Angles(math.rad(-18), 0, 0)
 		weld_to(model, chassis, jib)
+		end
 		local pennant = part("FerryPennant", Vector3.new(2.4, 0.7, 0.08), at + Vector3.new(0, chassisY + 8.6, 4.3), green, Enum.Material.Neon, model)
 		pennant.CanCollide = false
 		weld_to(model, chassis, pennant)
@@ -23809,7 +23813,50 @@ local function driveUpdate()
 				end
 				entry.chassis.AssemblyAngularVelocity = Vector3.zero
 				if now - entry.lastOccupied > CLEANUP_SECONDS then
-					entry.model:Destroy()
+					if entry.spec.mode == "water" or entry.spec.mode == "sub" then
+						-- A boat is never deleted at sea. It goes home to a bay of its own kind,
+						-- empty and still, so an abandoned run costs a walk back, not a vehicle.
+						local home = GARAGE_AT
+						for _, bay in bays do
+							if bay.spec.mode == entry.spec.mode then
+								home = bay.at
+								break
+							end
+						end
+						entry.chassis.CFrame = CFrame.new(home + Vector3.new(0, 4, 0))
+						entry.chassis.AssemblyLinearVelocity = Vector3.zero
+						entry.chassis.AssemblyAngularVelocity = Vector3.zero
+						entry.lastOccupied = now
+					else
+						entry.model:Destroy()
+						entry.lastOccupied = now
+					end
+				end
+			end
+		end
+
+		-- No player is stranded at sea. A swimmer far from land with no boat within reach
+		-- gets their own boat brought to them, at the surface, after a short wait.
+		for _, player in Players:GetPlayers() do
+			local entry = spawned[player]
+			if entry and entry.spec.mode == "water" and entry.model.Parent and not entry.seat.Occupant then
+				local character = player.Character
+				local root = character and character:FindFirstChild("HumanoidRootPart")
+				local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+				if root and root:IsA("BasePart") and humanoid and humanoid.Health > 0 then
+					local water = Layout.water()
+					local swimming = root.Position.Y < water.surface - 2
+					local away = (root.Position - entry.chassis.Position).Magnitude > 140
+					local lastRecall = tonumber(player:GetAttribute("BoatRecall")) or 0
+					if swimming and away and now - lastRecall > 6 then
+						player:SetAttribute("BoatRecall", now)
+						-- One boat per player: bring it to open water beside the swimmer.
+						local at = Vector3.new(root.Position.X, water.surface + 3, root.Position.Z)
+						entry.chassis.CFrame = CFrame.new(at)
+						entry.chassis.AssemblyLinearVelocity = Vector3.zero
+						entry.chassis.AssemblyAngularVelocity = Vector3.zero
+						entry.lastOccupied = now
+					end
 				end
 			end
 		end
@@ -24621,17 +24668,17 @@ end
 local function build_beacon(isle: Folder, blocks: { number }): ()
 	local beacon = folder(isle, "VolcanoBeacon")
 	local base = Vector3.new(CENTRE.X, terrace_top(STEP_COUNT - CRATER_RINGS), CENTRE.Z)
-	local column = part("EmberColumn", Vector3.new(10, 220, 10), base + Vector3.new(0, 132, 0), LAVA, Enum.Material.Neon, beacon, false)
+	local column = part("EmberColumn", Vector3.new(38, 300, 38), base + Vector3.new(0, 176, 0), LAVA, Enum.Material.Neon, beacon, false)
 	column.Shape = Enum.PartType.Cylinder
-	column.CFrame = CFrame.new(base + Vector3.new(0, 132, 0)) * CFrame.Angles(0, 0, math.rad(90))
-	column.Transparency = 0.72
+	column.CFrame = CFrame.new(base + Vector3.new(0, 176, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	column.Transparency = 0.55
 	column.CanQuery = false
 	column.CastShadow = false
 	blocks[1] += 1
 
-	local core = part("EmberCore", Vector3.new(4, 236, 4), base + Vector3.new(0, 132, 0), LAVA_CORE, Enum.Material.Neon, beacon, false)
+	local core = part("EmberCore", Vector3.new(11, 320, 11), base + Vector3.new(0, 176, 0), LAVA_CORE, Enum.Material.Neon, beacon, false)
 	core.Shape = Enum.PartType.Cylinder
-	core.CFrame = CFrame.new(base + Vector3.new(0, 132, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	core.CFrame = CFrame.new(base + Vector3.new(0, 176, 0)) * CFrame.Angles(0, 0, math.rad(90))
 	core.Transparency = 0.35
 	core.CanQuery = false
 	core.CastShadow = false
@@ -24641,10 +24688,10 @@ local function build_beacon(isle: Folder, blocks: { number }): ()
 	plume.Name = "SmokePlume"
 	plume.Texture = "rbxasset://textures/particles/smoke_main.dds"
 	plume.Color = ColorSequence.new(Color3.fromRGB(58, 52, 54), Color3.fromRGB(24, 22, 24))
-	plume.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 9), NumberSequenceKeypoint.new(1, 34) })
+	plume.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 18), NumberSequenceKeypoint.new(1, 70) })
 	plume.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.45), NumberSequenceKeypoint.new(1, 1) })
 	plume.Lifetime = NumberRange.new(6, 10)
-	plume.Rate = 12
+	plume.Rate = 22
 	plume.Speed = NumberRange.new(14, 22)
 	plume.SpreadAngle = Vector2.new(9, 9)
 	plume.LightEmission = 0.35
@@ -24670,7 +24717,18 @@ local function build_beacon(isle: Folder, blocks: { number }): ()
 		glow.CastShadow = false
 		blocks[1] += 1
 	end
-	isle:SetAttribute("BeaconTop", base.Y + 250)
+	-- A warm halo above the crater: at 1100 studs this is the part that says "volcano"
+	-- before the cone itself resolves out of the fog.
+	local halo = patch("CraterHalo", 88, Vector3.new(CENTRE.X, rimTop + 40, CENTRE.Z), LAVA, beacon)
+	halo.Transparency = 0.45
+	halo.CastShadow = false
+	local haloLight = Instance.new("PointLight")
+	haloLight.Color = LAVA
+	haloLight.Range = 240
+	haloLight.Brightness = 3
+	haloLight.Parent = halo
+	blocks[1] += 1
+	isle:SetAttribute("BeaconTop", base.Y + 330)
 end
 
 function VolcanoIsle.build(parent: Instance, _templates: any, _options: Options?): Build
