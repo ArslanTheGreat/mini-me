@@ -6364,6 +6364,7 @@ function Showcase.rarity_rank(rarity: string?): number
 	return RARITY_RANK[rarity] or 0
 end
 
+
 -- Wheel-of-fortune style bucket for the compact HUD chip. LuckBonus is a plain
 -- multiplier, so the thresholds are presentation only and never feed a roll.
 function Showcase.luck_tier(luck: number): Tier
@@ -6380,20 +6381,54 @@ function Showcase.luck_tier(luck: number): Tier
 	return Showcase.tier_for_rarity("Common")
 end
 
--- `weights` is the table Mining.weights(tier) returns. Luck divides the one-in number,
--- never below one: the caller only shows it, the server still rolls the vein.
+-- The server does not scale the weights. Luck promotes one vein roll one step up with
+-- chance clamp((luck - 1) * 1.5, 0, 0.5) (Boot.award_deposit), never past Legendary.
+-- This is the real promotion chance, mirrored here so the readout cannot lie.
+function Showcase.promotion(luck: number): number
+	local safeLuck = if luck == luck and luck > 0 then luck else 1
+	return math.clamp((safeLuck - 1) * 1.5, 0, 0.5)
+end
+
+local RARITY_ORDER: { string } = { "Common", "Rare", "Epic", "Legendary" }
+
+-- Real chance of ending on `rarity` after one promotion step, from the table Mining.weights
+-- returns. A promoted roll still ends on the gem the server pays, so the readout includes it.
 function Showcase.one_in(rarity: string, weights: { [string]: number }, luck: number): number
-	local weight = weights[rarity]
 	local total = 0
 	for _, value in weights do
 		total += value
 	end
-	if not weight or weight <= 0 or total <= 0 then
+	if total <= 0 then
+		return 0
+	end
+	local weight = weights[rarity]
+	if not weight then
 		return 0
 	end
 	local chance = weight / total
-	local safeLuck = math.clamp(if luck == luck and luck > 0 then luck else 1, 1, 12)
-	return math.max(1, 1 / (chance * safeLuck))
+	local promotion = Showcase.promotion(luck)
+	for index, name in RARITY_ORDER do
+		if name == rarity and index > 1 then
+			chance += (weights[RARITY_ORDER[index - 1]] or 0) / total * promotion
+			break
+		end
+	end
+	return math.max(1, 1 / math.clamp(chance, 0.0001, 1))
+end
+
+-- The celebration level for one find. A full-screen beat needs one-in-eight or rarer;
+-- a good but common find gets the short badge; everything else keeps the HUD streak.
+function Showcase.reveal_stage(rarity: string?, odds: number): string
+	if Showcase.rarity_rank(rarity) < 3 then
+		return "none"
+	end
+	if odds >= 8 then
+		return "full"
+	end
+	if odds >= 3 then
+		return "badge"
+	end
+	return "none"
 end
 
 function Showcase.group_int(value: number): string
@@ -24389,25 +24424,38 @@ local function begin_scriptable(cam: Camera): ()
 	end
 end
 
+local function focus_pose(target: Vector3, t: number): CFrame
+	-- A gentle push-in with a 40 degree arc. The player keeps their place; only the
+	-- lens moves, so the reveal never touches a reward or a cooldown.
+	local ease = 1 - (1 - math.clamp(t, 0, 1)) ^ 3
+	local angle = math.rad(20 + ease * 40)
+	local radius = 24 - ease * 7
+	local height = 8 - ease * 2
+	return CFrame.lookAt(
+		target + Vector3.new(math.cos(angle) * radius, height, math.sin(angle) * radius),
+		target + Vector3.new(0, 1.2, 0)
+	)
+end
+
+local RELEASE_SECONDS = 0.24
+
 local function settle_focus(cam: Camera): ()
 	if not focus then
 		return
 	end
 	local elapsed = os.clock() - focus.started
 	local duration = math.max(0.3, focus.duration)
-	local t = math.clamp(elapsed / duration, 0, 1)
-	-- A gentle push-in with a 40 degree arc. The player keeps their place; only the
-	-- lens moves, so the reveal never touches a reward or a cooldown.
-	local ease = 1 - (1 - t) ^ 3
-	local angle = math.rad(20 + ease * 40)
-	local radius = 24 - ease * 7
-	local height = 8 - ease * 2
-	local target = focus.target
-	cam.CFrame = CFrame.lookAt(
-		target + Vector3.new(math.cos(angle) * radius, height, math.sin(angle) * radius),
-		target + Vector3.new(0, 1.2, 0)
-	)
-	if t >= 1 then
+	local moveWindow = math.max(0.1, duration - RELEASE_SECONDS)
+	local move = math.clamp(elapsed / moveWindow, 0, 1)
+	local pose = focus_pose(focus.target, move)
+	-- The last quarter second leans back to the saved gameplay frame, so the hand-back
+	-- to the default camera is a blend, not a cut.
+	local out = math.clamp((elapsed - moveWindow) / RELEASE_SECONDS, 0, 1)
+	if savedCFrame then
+		pose = pose:Lerp(savedCFrame, out * out)
+	end
+	cam.CFrame = pose
+	if elapsed >= duration then
 		focus = nil
 		restore_camera(cam)
 	end
@@ -24417,6 +24465,7 @@ local function apply_offset(character: Model?)
 	if busy() then
 		return
 	end
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then
 		return
 	end
@@ -24445,6 +24494,13 @@ local function render(delta: number): ()
 		-- A cutscene took the camera. Give it back at once instead of fighting it.
 		focus = nil
 		restore_camera(cam)
+	elseif focus and cam.CameraType ~= Enum.CameraType.Scriptable then
+		-- Another camera owner (a mythical orbit) restored the default type. Drop our
+		-- state without writing, so the two owners cannot trade CFrame writes.
+		focus = nil
+		savedType = nil
+		savedCFrame = nil
+		savedFov = nil
 	end
 
 	local character = player.Character
@@ -24926,8 +24982,6 @@ local emitter: ParticleEmitter? = nil
 local current = Showcase.zone("neutral")
 local target = Showcase.zone("neutral")
 local targetKey = "neutral"
-local particleKey = "mote"
-local accumulator = 0
 local connection: RBXScriptConnection? = nil
 
 local TEXTURES: { [string]: string } = {
@@ -25017,7 +25071,7 @@ local function read_key(): string
 	)
 end
 
-local function apply(style: Showcase.Style): ()
+local function apply(style: Showcase.Style, particles: boolean): ()
 	if grade then
 		grade.TintColor = color(style.tint)
 		grade.Saturation = style.saturation
@@ -25033,7 +25087,9 @@ local function apply(style: Showcase.Style): ()
 		glow.Color = color(style.accent)
 		glow.Transparency = 1 - style.glow
 	end
-	if emitter then
+	-- Emitter properties build a ColorSequence and a NumberRange. Do that on a zone
+	-- change, not on every rendered frame.
+	if particles and emitter then
 		emitter.Color = ColorSequence.new(color(style.accent))
 		emitter.Rate = style.particleRate
 		emitter.Speed = NumberRange.new(style.particleSpeed * 0.4, style.particleSpeed)
@@ -25068,19 +25124,16 @@ end
 
 local function tick(delta: number): ()
 	local key = read_key()
-	if key ~= targetKey then
+	local changed = key ~= targetKey
+	if changed then
 		targetKey = key
 		target = Showcase.zone(key)
 		Lighting:SetAttribute("ShowcaseZone", key)
 	end
 	local blend = 1 - math.exp(-delta * 2.6)
 	current = Showcase.blend(current, target, blend)
-	apply(current)
+	apply(current, changed)
 	follow()
-	accumulator += delta
-	if accumulator >= 0.25 then
-		accumulator = 0
-	end
 end
 
 function BiomeDirector.start(): ()
@@ -25098,7 +25151,7 @@ function BiomeDirector.start(): ()
 	ambient = part
 	emitter = particles
 	Lighting:SetAttribute("ShowcaseZone", targetKey)
-	apply(current)
+	apply(current, true)
 	connection = RunService.RenderStepped:Connect(tick)
 end
 
@@ -31160,6 +31213,8 @@ local activeToken = 0
 local ui: ScreenGui? = nil
 local audioFolder: Folder? = nil
 local sounds: { Sound } = {}
+local activeClose: (() -> ())? = nil
+local lastBadgeAt = 0
 
 local WHITE = Color3.fromRGB(242, 248, 252)
 local INK = Color3.fromRGB(8, 10, 18)
@@ -31201,6 +31256,11 @@ local function play_sound(parent: Instance, speed: number, volume: number): ()
 	task.delay(4, function()
 		if sound.Parent then
 			sound:Destroy()
+		end
+		for index = #sounds, 1, -1 do
+			if sounds[index] == sound then
+				table.remove(sounds, index)
+			end
 		end
 	end)
 end
@@ -31254,14 +31314,12 @@ local function build(gem: any, tier: Showcase.Tier): (ScreenGui, { [string]: any
 	screen.DisplayOrder = 40
 	screen.Parent = playerGui
 
-	local scrim = Instance.new("TextButton")
+	local scrim = Instance.new("Frame")
 	scrim.Name = "Scrim"
 	scrim.Size = UDim2.fromScale(1, 1)
 	scrim.BackgroundColor3 = INK
 	scrim.BackgroundTransparency = 1
 	scrim.BorderSizePixel = 0
-	scrim.Text = ""
-	scrim.AutoButtonColor = false
 	scrim.ZIndex = 1
 	scrim.Parent = screen
 
@@ -31603,6 +31661,11 @@ local function flash_badge(gem: any, tier: Showcase.Tier, targetOdds: number): (
 end
 
 local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
+	-- A second rare find while one beat is open must not orphan the old screen: its
+	-- full-screen frame would keep swallowing clicks after the new one ends.
+	if activeClose then
+		activeClose()
+	end
 	activeToken += 1
 	local token = activeToken
 
@@ -31634,7 +31697,7 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 	local claim = handles.claim :: TextButton
 	local hint = handles.hint :: TextLabel
 	local flash = handles.flash :: Frame
-	local scrim = handles.scrim :: TextButton
+				local scrim = handles.scrim :: Frame
 	local beam = handles.beam :: Frame
 	local rays = handles.rays :: Frame
 	local orb = handles.orb :: Frame
@@ -31676,6 +31739,7 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 		if folder.Parent then
 			folder:Destroy()
 		end
+		audioFolder = nil
 		local dying = screen
 		local scrimOut = TweenService:Create(scrim, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 			BackgroundTransparency = 1,
@@ -31694,6 +31758,7 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 		if ui == dying then
 			ui = nil
 		end
+		activeClose = nil
 	end
 
 	local function reveal(): ()
@@ -31729,6 +31794,19 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 		TweenService:Create(claim, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
 			Size = UDim2.fromOffset(math.floor(230 * scale), math.floor(48 * scale)),
 		}):Play()
+		-- The silhouette resolves at the burst; it is no longer a mystery shape.
+		glyph.Text = "◆"
+		local skip = Instance.new("TextButton")
+		skip.Name = "Skip"
+		skip.Size = UDim2.fromScale(1, 1)
+		skip.BackgroundTransparency = 1
+		skip.Text = ""
+		skip.AutoButtonColor = false
+		skip.ZIndex = 11
+		skip.Parent = screen
+		skip.Activated:Connect(function()
+			close()
+		end)
 
 		-- UI sparks: a cheap, reliable burst that does not need a texture.
 		for index = 1, 18 do
@@ -31835,14 +31913,10 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 		end
 	end)
 
-	scrim.Activated:Connect(function()
-		if revealed then
-			close()
-		end
-	end)
 	claim.Activated:Connect(function()
 		close()
 	end)
+	activeClose = close
 	glyph.Text = "?"
 
 	task.delay(4.6, function()
@@ -31870,10 +31944,15 @@ local function handle_event(raw: string): ()
 	local odds = Showcase.one_in(tostring(gem.rarity), weights_for_player(), luck)
 	-- A full-screen beat is for a genuinely rare find. The deep tables are generous, so
 	-- a common Epic would otherwise interrupt every third vein; those get the short badge.
-	if odds >= 8 then
+	local stage = Showcase.reveal_stage(gem.rarity, odds)
+	if stage == "full" then
 		play(gem, tier, odds)
-	else
-		flash_badge(gem, tier, odds)
+	elseif stage == "badge" then
+		-- A five second floor keeps a generous deep table from stacking badges.
+		if os.clock() - lastBadgeAt >= 5 then
+			lastBadgeAt = os.clock()
+			flash_badge(gem, tier, odds)
+		end
 	end
 end
 
@@ -31932,6 +32011,7 @@ local strokes: { [UIStroke]: boolean } = {}
 local connection: RBXScriptConnection? = nil
 local added: RBXScriptConnection? = nil
 local pulseAccumulator = 0
+local zoneConnection: RBXScriptConnection? = nil
 local MAX_STROKES = 90
 
 local function rgb(values: { number }): Color3
@@ -32005,7 +32085,7 @@ function SignGlow.start(): ()
 			end)
 		end
 	end)
-	Lighting:GetAttributeChangedSignal("ShowcaseZone"):Connect(function()
+	zoneConnection = Lighting:GetAttributeChangedSignal("ShowcaseZone"):Connect(function()
 		local color = accent()
 		for stroke in strokes do
 			if stroke.Parent then
@@ -32024,6 +32104,10 @@ function SignGlow.stop(): ()
 	if added then
 		added:Disconnect()
 		added = nil
+	end
+	if zoneConnection then
+		zoneConnection:Disconnect()
+		zoneConnection = nil
 	end
 	for stroke in strokes do
 		if stroke.Parent then

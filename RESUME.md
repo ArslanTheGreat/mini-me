@@ -32,8 +32,8 @@ Build 60 is still the live build. The working tree now carries a presentation la
 the same server and saves:
 
 - `src/shared/Showcase.luau` (pure): eleven zone palettes, the rarity ladder, one-in-X maths from
-  the real `Mining.weights`, the speed lens and shake curves. `Mining.weights` is the read-only
-  accessor the reveal uses.
+  the real `Mining.weights` plus the server's one-step promotion chance, the speed lens and shake
+  curves. `Mining.weights` is the read-only accessor the reveal uses.
 - `src/client/BiomeDirector.luau`: smooth colour-correction, bloom, accent glow ring and ambient
   motes per zone. It never writes fog, ambient or the sun; those keep their owners.
 - `src/client/ActionCamera.luau`: one camera owner for shake, hit-stop, speed FOV and the rare
@@ -44,7 +44,7 @@ the same server and saves:
 - `src/client/ArcadeHUD.luau`: LUCK / DEPTH / STREAK chips under the stats panel, tweened.
 - `src/client/MotionJuice.luau`: take-off stretch, landing squash, dust puff.
 - `src/client/SignGlow.luau`: zone-coloured outline on the existing station signs.
-- `tests/Showcase.spec.luau`: 38 headless checks.
+- `tests/Showcase.spec.luau`: 45 headless checks.
 
 `captures/showcase/` holds four stills and a 4.6 s clip. They are an **offline design preview**
 drawn from the real palette by `scripts/playtest/render_showcase_preview.py`; they are not an

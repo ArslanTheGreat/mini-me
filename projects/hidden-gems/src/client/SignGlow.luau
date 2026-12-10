@@ -19,6 +19,7 @@ local strokes: { [UIStroke]: boolean } = {}
 local connection: RBXScriptConnection? = nil
 local added: RBXScriptConnection? = nil
 local pulseAccumulator = 0
+local zoneConnection: RBXScriptConnection? = nil
 local MAX_STROKES = 90
 
 local function rgb(values: { number }): Color3
@@ -92,7 +93,7 @@ function SignGlow.start(): ()
 			end)
 		end
 	end)
-	Lighting:GetAttributeChangedSignal("ShowcaseZone"):Connect(function()
+	zoneConnection = Lighting:GetAttributeChangedSignal("ShowcaseZone"):Connect(function()
 		local color = accent()
 		for stroke in strokes do
 			if stroke.Parent then
@@ -111,6 +112,10 @@ function SignGlow.stop(): ()
 	if added then
 		added:Disconnect()
 		added = nil
+	end
+	if zoneConnection then
+		zoneConnection:Disconnect()
+		zoneConnection = nil
 	end
 	for stroke in strokes do
 		if stroke.Parent then

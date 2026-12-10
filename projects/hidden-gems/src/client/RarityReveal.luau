@@ -30,6 +30,8 @@ local activeToken = 0
 local ui: ScreenGui? = nil
 local audioFolder: Folder? = nil
 local sounds: { Sound } = {}
+local activeClose: (() -> ())? = nil
+local lastBadgeAt = 0
 
 local WHITE = Color3.fromRGB(242, 248, 252)
 local INK = Color3.fromRGB(8, 10, 18)
@@ -71,6 +73,11 @@ local function play_sound(parent: Instance, speed: number, volume: number): ()
 	task.delay(4, function()
 		if sound.Parent then
 			sound:Destroy()
+		end
+		for index = #sounds, 1, -1 do
+			if sounds[index] == sound then
+				table.remove(sounds, index)
+			end
 		end
 	end)
 end
@@ -124,14 +131,12 @@ local function build(gem: any, tier: Showcase.Tier): (ScreenGui, { [string]: any
 	screen.DisplayOrder = 40
 	screen.Parent = playerGui
 
-	local scrim = Instance.new("TextButton")
+	local scrim = Instance.new("Frame")
 	scrim.Name = "Scrim"
 	scrim.Size = UDim2.fromScale(1, 1)
 	scrim.BackgroundColor3 = INK
 	scrim.BackgroundTransparency = 1
 	scrim.BorderSizePixel = 0
-	scrim.Text = ""
-	scrim.AutoButtonColor = false
 	scrim.ZIndex = 1
 	scrim.Parent = screen
 
@@ -473,6 +478,11 @@ local function flash_badge(gem: any, tier: Showcase.Tier, targetOdds: number): (
 end
 
 local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
+	-- A second rare find while one beat is open must not orphan the old screen: its
+	-- full-screen frame would keep swallowing clicks after the new one ends.
+	if activeClose then
+		activeClose()
+	end
 	activeToken += 1
 	local token = activeToken
 
@@ -504,7 +514,7 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 	local claim = handles.claim :: TextButton
 	local hint = handles.hint :: TextLabel
 	local flash = handles.flash :: Frame
-	local scrim = handles.scrim :: TextButton
+				local scrim = handles.scrim :: Frame
 	local beam = handles.beam :: Frame
 	local rays = handles.rays :: Frame
 	local orb = handles.orb :: Frame
@@ -546,6 +556,7 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 		if folder.Parent then
 			folder:Destroy()
 		end
+		audioFolder = nil
 		local dying = screen
 		local scrimOut = TweenService:Create(scrim, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 			BackgroundTransparency = 1,
@@ -564,6 +575,7 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 		if ui == dying then
 			ui = nil
 		end
+		activeClose = nil
 	end
 
 	local function reveal(): ()
@@ -599,6 +611,19 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 		TweenService:Create(claim, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
 			Size = UDim2.fromOffset(math.floor(230 * scale), math.floor(48 * scale)),
 		}):Play()
+		-- The silhouette resolves at the burst; it is no longer a mystery shape.
+		glyph.Text = "◆"
+		local skip = Instance.new("TextButton")
+		skip.Name = "Skip"
+		skip.Size = UDim2.fromScale(1, 1)
+		skip.BackgroundTransparency = 1
+		skip.Text = ""
+		skip.AutoButtonColor = false
+		skip.ZIndex = 11
+		skip.Parent = screen
+		skip.Activated:Connect(function()
+			close()
+		end)
 
 		-- UI sparks: a cheap, reliable burst that does not need a texture.
 		for index = 1, 18 do
@@ -705,14 +730,10 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 		end
 	end)
 
-	scrim.Activated:Connect(function()
-		if revealed then
-			close()
-		end
-	end)
 	claim.Activated:Connect(function()
 		close()
 	end)
+	activeClose = close
 	glyph.Text = "?"
 
 	task.delay(4.6, function()
@@ -740,10 +761,15 @@ local function handle_event(raw: string): ()
 	local odds = Showcase.one_in(tostring(gem.rarity), weights_for_player(), luck)
 	-- A full-screen beat is for a genuinely rare find. The deep tables are generous, so
 	-- a common Epic would otherwise interrupt every third vein; those get the short badge.
-	if odds >= 8 then
+	local stage = Showcase.reveal_stage(gem.rarity, odds)
+	if stage == "full" then
 		play(gem, tier, odds)
-	else
-		flash_badge(gem, tier, odds)
+	elseif stage == "badge" then
+		-- A five second floor keeps a generous deep table from stacking badges.
+		if os.clock() - lastBadgeAt >= 5 then
+			lastBadgeAt = os.clock()
+			flash_badge(gem, tier, odds)
+		end
 	end
 end
 

@@ -82,25 +82,38 @@ local function begin_scriptable(cam: Camera): ()
 	end
 end
 
+local function focus_pose(target: Vector3, t: number): CFrame
+	-- A gentle push-in with a 40 degree arc. The player keeps their place; only the
+	-- lens moves, so the reveal never touches a reward or a cooldown.
+	local ease = 1 - (1 - math.clamp(t, 0, 1)) ^ 3
+	local angle = math.rad(20 + ease * 40)
+	local radius = 24 - ease * 7
+	local height = 8 - ease * 2
+	return CFrame.lookAt(
+		target + Vector3.new(math.cos(angle) * radius, height, math.sin(angle) * radius),
+		target + Vector3.new(0, 1.2, 0)
+	)
+end
+
+local RELEASE_SECONDS = 0.24
+
 local function settle_focus(cam: Camera): ()
 	if not focus then
 		return
 	end
 	local elapsed = os.clock() - focus.started
 	local duration = math.max(0.3, focus.duration)
-	local t = math.clamp(elapsed / duration, 0, 1)
-	-- A gentle push-in with a 40 degree arc. The player keeps their place; only the
-	-- lens moves, so the reveal never touches a reward or a cooldown.
-	local ease = 1 - (1 - t) ^ 3
-	local angle = math.rad(20 + ease * 40)
-	local radius = 24 - ease * 7
-	local height = 8 - ease * 2
-	local target = focus.target
-	cam.CFrame = CFrame.lookAt(
-		target + Vector3.new(math.cos(angle) * radius, height, math.sin(angle) * radius),
-		target + Vector3.new(0, 1.2, 0)
-	)
-	if t >= 1 then
+	local moveWindow = math.max(0.1, duration - RELEASE_SECONDS)
+	local move = math.clamp(elapsed / moveWindow, 0, 1)
+	local pose = focus_pose(focus.target, move)
+	-- The last quarter second leans back to the saved gameplay frame, so the hand-back
+	-- to the default camera is a blend, not a cut.
+	local out = math.clamp((elapsed - moveWindow) / RELEASE_SECONDS, 0, 1)
+	if savedCFrame then
+		pose = pose:Lerp(savedCFrame, out * out)
+	end
+	cam.CFrame = pose
+	if elapsed >= duration then
 		focus = nil
 		restore_camera(cam)
 	end
@@ -110,6 +123,7 @@ local function apply_offset(character: Model?)
 	if busy() then
 		return
 	end
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then
 		return
 	end
@@ -138,6 +152,13 @@ local function render(delta: number): ()
 		-- A cutscene took the camera. Give it back at once instead of fighting it.
 		focus = nil
 		restore_camera(cam)
+	elseif focus and cam.CameraType ~= Enum.CameraType.Scriptable then
+		-- Another camera owner (a mythical orbit) restored the default type. Drop our
+		-- state without writing, so the two owners cannot trade CFrame writes.
+		focus = nil
+		savedType = nil
+		savedCFrame = nil
+		savedFov = nil
 	end
 
 	local character = player.Character

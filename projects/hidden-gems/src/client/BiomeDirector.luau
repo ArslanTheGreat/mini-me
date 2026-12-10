@@ -26,8 +26,6 @@ local emitter: ParticleEmitter? = nil
 local current = Showcase.zone("neutral")
 local target = Showcase.zone("neutral")
 local targetKey = "neutral"
-local particleKey = "mote"
-local accumulator = 0
 local connection: RBXScriptConnection? = nil
 
 local TEXTURES: { [string]: string } = {
@@ -117,7 +115,7 @@ local function read_key(): string
 	)
 end
 
-local function apply(style: Showcase.Style): ()
+local function apply(style: Showcase.Style, particles: boolean): ()
 	if grade then
 		grade.TintColor = color(style.tint)
 		grade.Saturation = style.saturation
@@ -133,7 +131,9 @@ local function apply(style: Showcase.Style): ()
 		glow.Color = color(style.accent)
 		glow.Transparency = 1 - style.glow
 	end
-	if emitter then
+	-- Emitter properties build a ColorSequence and a NumberRange. Do that on a zone
+	-- change, not on every rendered frame.
+	if particles and emitter then
 		emitter.Color = ColorSequence.new(color(style.accent))
 		emitter.Rate = style.particleRate
 		emitter.Speed = NumberRange.new(style.particleSpeed * 0.4, style.particleSpeed)
@@ -168,19 +168,16 @@ end
 
 local function tick(delta: number): ()
 	local key = read_key()
-	if key ~= targetKey then
+	local changed = key ~= targetKey
+	if changed then
 		targetKey = key
 		target = Showcase.zone(key)
 		Lighting:SetAttribute("ShowcaseZone", key)
 	end
 	local blend = 1 - math.exp(-delta * 2.6)
 	current = Showcase.blend(current, target, blend)
-	apply(current)
+	apply(current, changed)
 	follow()
-	accumulator += delta
-	if accumulator >= 0.25 then
-		accumulator = 0
-	end
 end
 
 function BiomeDirector.start(): ()
@@ -198,7 +195,7 @@ function BiomeDirector.start(): ()
 	ambient = part
 	emitter = particles
 	Lighting:SetAttribute("ShowcaseZone", targetKey)
-	apply(current)
+	apply(current, true)
 	connection = RunService.RenderStepped:Connect(tick)
 end
 

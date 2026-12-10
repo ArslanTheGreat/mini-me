@@ -319,6 +319,7 @@ function Showcase.rarity_rank(rarity: string?): number
 	return RARITY_RANK[rarity] or 0
 end
 
+
 -- Wheel-of-fortune style bucket for the compact HUD chip. LuckBonus is a plain
 -- multiplier, so the thresholds are presentation only and never feed a roll.
 function Showcase.luck_tier(luck: number): Tier
@@ -335,20 +336,54 @@ function Showcase.luck_tier(luck: number): Tier
 	return Showcase.tier_for_rarity("Common")
 end
 
--- `weights` is the table Mining.weights(tier) returns. Luck divides the one-in number,
--- never below one: the caller only shows it, the server still rolls the vein.
+-- The server does not scale the weights. Luck promotes one vein roll one step up with
+-- chance clamp((luck - 1) * 1.5, 0, 0.5) (Boot.award_deposit), never past Legendary.
+-- This is the real promotion chance, mirrored here so the readout cannot lie.
+function Showcase.promotion(luck: number): number
+	local safeLuck = if luck == luck and luck > 0 then luck else 1
+	return math.clamp((safeLuck - 1) * 1.5, 0, 0.5)
+end
+
+local RARITY_ORDER: { string } = { "Common", "Rare", "Epic", "Legendary" }
+
+-- Real chance of ending on `rarity` after one promotion step, from the table Mining.weights
+-- returns. A promoted roll still ends on the gem the server pays, so the readout includes it.
 function Showcase.one_in(rarity: string, weights: { [string]: number }, luck: number): number
-	local weight = weights[rarity]
 	local total = 0
 	for _, value in weights do
 		total += value
 	end
-	if not weight or weight <= 0 or total <= 0 then
+	if total <= 0 then
+		return 0
+	end
+	local weight = weights[rarity]
+	if not weight then
 		return 0
 	end
 	local chance = weight / total
-	local safeLuck = math.clamp(if luck == luck and luck > 0 then luck else 1, 1, 12)
-	return math.max(1, 1 / (chance * safeLuck))
+	local promotion = Showcase.promotion(luck)
+	for index, name in RARITY_ORDER do
+		if name == rarity and index > 1 then
+			chance += (weights[RARITY_ORDER[index - 1]] or 0) / total * promotion
+			break
+		end
+	end
+	return math.max(1, 1 / math.clamp(chance, 0.0001, 1))
+end
+
+-- The celebration level for one find. A full-screen beat needs one-in-eight or rarer;
+-- a good but common find gets the short badge; everything else keeps the HUD streak.
+function Showcase.reveal_stage(rarity: string?, odds: number): string
+	if Showcase.rarity_rank(rarity) < 3 then
+		return "none"
+	end
+	if odds >= 8 then
+		return "full"
+	end
+	if odds >= 3 then
+		return "badge"
+	end
+	return "none"
 end
 
 function Showcase.group_int(value: number): string

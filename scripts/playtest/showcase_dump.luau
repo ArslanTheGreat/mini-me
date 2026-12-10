@@ -28,12 +28,13 @@ for _, tier in Showcase.tiers() do
 		table.insert(callouts, string.format('"%s"', text))
 	end
 	print(string.format(
-		'{"kind":"tier","id":"%s","label":"%s","color":%s,"sequence":%s,"odds":%.4f,"callouts":[%s]}',
+		'{"kind":"tier","id":"%s","label":"%s","color":%s,"sequence":%s,"odds":%.4f,"odds15":%.4f,"callouts":[%s]}',
 		tier.id,
 		tier.label,
 		triple(tier.color),
 		if tier.sequence then "true" else "false",
 		Showcase.one_in(rarity, weights, 1),
+		Showcase.one_in(rarity, weights, 1.5),
 		table.concat(callouts, ",")
 	))
 end

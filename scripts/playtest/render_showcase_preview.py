@@ -323,7 +323,9 @@ def main() -> int:
 
     palette = load_palette()
     tier = palette["tiers"][args.tier]
-    odds = float(tier["odds"]) / max(1.0, args.luck)
+    # The dump already applies the server's one-step promotion at the preview luck, so
+    # the drawing never invents a rate the game would not show.
+    odds = float(tier.get("odds15", tier["odds"]))
     out = (ROOT / args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
 
