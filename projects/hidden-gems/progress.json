@@ -225,6 +225,10 @@
     {
       "title": "Pass 13: the harbour landmark is 2260 studs away, not 1100",
       "detail": "Measured from the built world: the harbour pier to the Ember Isle centre is 2260 studs, and the closest harbour-side lens tried is 1875. The fog ends at 1800, so the island sits entirely inside the fog from every harbour viewpoint and no change to the cone, the ember column, the lit rim or the plume can make it read. The hut lens at (-1453, 336, -66) also came back empty because that point is inside the Crown terrace rock, which shows sky from the inside."
+    },
+    {
+      "title": "Pass 14: Ember Isle moved to 777 studs from the harbour pier",
+      "detail": "Ember Isle now sits at (775, 373) instead of (1900, -900), which is 777 studs from the harbour pier instead of 2260, so it is inside the day fog and inside the boat crossing. The WorldPlan place and the ocean-bounds note moved with it, and the world-plan clearance still passes at 763 studs to Gateway Meadow and 762 to Whispering Pines. The boat crossing is about 17 seconds at skiff speed. It could not go to exactly 950 studs because the archipelago ring leaves no legal water there with a 210-stud island."
     }
   ],
   "nature": [
@@ -333,7 +337,8 @@
     "Pass 10 (2026-12-10, not published): the build gate returns ok=true with the new fog, and the DayCycle spec still passes on ordering. An Edit-mode capture from (0,140,430) looking at the origin matched the lens, which proves the capture reads the Studio camera; Edit-mode frames of Ember Isle and of the huts came back empty because that world is runtime-built.",
     "Pass 11 (2026-12-10, not published): moving the character does not aim the player camera. Two attempts, one server teleport and one client PivotTo, both left the camera looking due south (look 0.00,-0.04,1.00) with EmberColumn off screen, so the aim has to come from a real mouse drag because the humanoid turns to face the camera.",
     "Pass 12 (2026-12-10, not published): the Play capture gate is proven — readback (30.0,20.0,320.0) against want (30.0,20.0,320.0), posdiff 0.00, dot 1.000, and the frame shows that lens's own view of the hub island and the sea.",
-    "Pass 13 (2026-12-10, not published): two Play stills with exact readbacks — harbour lens (420,90,250) at dot 1.000 shows sky and sea with no island, and the hut lens (-1453,334,-66) shows sky and a white plateau with no wall. Distance from the harbour pier to the island centre measured at 2260 studs against a fog end of 1800."
+    "Pass 13 (2026-12-10, not published): two Play stills with exact readbacks — harbour lens (420,90,250) at dot 1.000 shows sky and sea with no island, and the hut lens (-1453,334,-66) shows sky and a white plateau with no wall. Distance from the harbour pier to the island centre measured at 2260 studs against a fog end of 1800.",
+    "Pass 14 (2026-12-10, not published): the build gate returns ok=true with Ember Isle at (775,373), and in Play the island reported CentreX 775, CentreZ 373, blocks 384. A pier-lens still with an exact readback shows the island as a pale shape at the horizon, not a readable volcano."
   ],
   "not_proven": [
     "Pass 1 was seen in Studio Play with the changed scripts injected through execute_luau, not from a Rojo sync of the built place, and the reveal shots were triggered by setting the LastFindEvent attribute on the local player: no vein was mined end to end in this session. The pickaxe still shows the previous uploaded mesh in game - the rebuilt GLBs are only in the repo until they are uploaded. The vein cluster and the rail were seen from one camera on Crown Isle only; no phone, console or multiplayer view.",
@@ -376,8 +381,9 @@
     "Pass 10 did not prove the harbour read or judge the hut trim: both were shot in Edit mode, where the runtime-built world does not exist. Boats, the sub and the cards were not attempted.",
     "Pass 11 did not open the capture gate: the player camera kept its old facing after the character was turned, so no valid harbour frame exists. Hut, boats, sub and cards were not attempted.",
     "Pass 12 harbour read is a no: from (30,20,320) the volcano does not read, because that lens looks across the hub island and sits too low; the frame shows the hub foreground, sea and only a faint horizon shape. Hut, boats, sub and cards were not attempted.",
-    "Pass 13 did not judge the hut trim (the lens was inside geometry), did not drive the boats, did not test the sub, and did not start the dual 3D cards or the live miners."
+    "Pass 13 did not judge the hut trim (the lens was inside geometry), did not drive the boats, did not test the sub, and did not start the dual 3D cards or the live miners.",
+    "Pass 14 did not make the volcano read from the harbour: the movement fixed the distance, but the island is still washed out at 777 studs and only about four degrees tall at lens height 40. Hut trim, boats driven, the sub, respawn-after-destruction and the dual cards were not attempted."
   ],
-  "source_hash": "dcb03d41a28c4d57c24e6a345a7809bb30dbcae8892839ef01549066d3ba2c43",
-  "content_hash": "b1f8bf709cb107ffca683412c72399bd279757a367236732918c3f68a407e317"
+  "source_hash": "7334b172845d9d70c4dc36244f7b30be90e4133afb5410d45f78b334a6315edc",
+  "content_hash": "6c5e10743e3a1949bef8c43b3c9d6e3b6af6a87a2a5060954750fead37c42ff3"
 }

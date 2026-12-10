@@ -660,7 +660,7 @@ local HUB_RADIUS = 300
 local SKY_RADIUS = 430
 local SKY_TOP = 330
 -- One ocean from the hub to the far volcano island: the bounds clear every shore plus the
--- volcano's own 210-stud radius at (1900, -900).
+-- volcano's own 210-stud radius at (775, 373).
 local WATER_BOUNDS = 2500
 
 -- One uniform scale per biome is shared by the mounted v54 scene and the legacy
@@ -9181,9 +9181,9 @@ add({
 	name = "Ember Isle",
 	kind = "island",
 	layer = "surface",
-	x = 1900,
+	x = 775,
 	y = 0,
-	z = -900,
+	z = 373,
 	radius = 210,
 	top = 0,
 	owner = "territory:volcano",
@@ -24053,7 +24053,7 @@ export type HeatZone = {
 local TAU = math.pi * 2
 
 -- Far side of the map, clear of every archipelago island (nearest is about 680 studs away).
-local CENTRE = Vector3.new(1900, 0, -900)
+local CENTRE = Vector3.new(775, 0, 373)
 local BASE_RADIUS = 210
 local STEP_COUNT = 25
 local STEP_RADIUS = 6
