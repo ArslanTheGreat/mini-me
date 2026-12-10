@@ -362,7 +362,15 @@ bash scripts/setup_tools.sh rojo       # or one tool
 ### 3.1 Preview stills and the reveal clip
 
 `scripts/playtest/render_showcase_preview.py` draws the offline showcase preview: four stills and
-a 13 s clip. Three extras are optional, and each one fails with its own message:
+a 13 s clip. One command installs everything on this page that git does not carry, and skips
+whatever is already there:
+
+```bash
+bash scripts/setup_host.sh              # tools, fonts, ffmpeg, Python libraries and Blender
+bash scripts/setup_host.sh --no-blender # skip the 1.2 GB Blender step
+```
+
+Three extras are optional, and each one fails with its own message:
 
 | Missing | What you see | Fix |
 | --- | --- | --- |

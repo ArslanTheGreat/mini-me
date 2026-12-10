@@ -86,11 +86,18 @@ Not proven, open problems:
 ## Start a new chat
 
 ```bash
+git clone https://github.com/ArslanTheGreat/mini-me.git && cd mini-me
+bash scripts/setup_host.sh                    # every tool git does not carry (~2 GB, no root)
 python3 scripts/check_resume.py               # .env, build file and feed agree
 python3 scripts/maintain.py --check           # 535 tests, feed and docs
-bash scripts/setup_tools.sh                   # rojo, luau, selene, yt-dlp into .tools/ (2 GB, gitignored)
 python3 scripts/roblox_build.py build --project projects/hidden-gems --lint --test
 ```
+
+`scripts/setup_host.sh` covers what a fresh host needs in one command: rojo, luau, selene and
+yt-dlp, Blender 4.5 with its X/GL libraries and the DejaVu fonts, a static ffmpeg, and the
+preview libraries (pillow, numpy, matplotlib, trimesh, requests, pyyaml, av). It skips whatever
+is already in place, so it is safe to re-run. Use `--core` (45 MB), `--no-blender` or
+`--no-ffmpeg` to install less.
 
 `scripts/maintain.py --ack-source` refuses when the feed prose did not change. That is normal: only
 run it after you change a feature line.

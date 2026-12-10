@@ -90,9 +90,10 @@ python3 scripts/discord.py listen --post-changes # answer !progress and announce
 bash scripts/setup_tools.sh   # rojo, luau, selene and yt-dlp into .tools/ (gitignored)
 ```
 
-Preview stills and the reveal clip need three extras that the script does not fetch: DejaVu fonts
-in `.tools/sysroot`, PyAV, and `ffmpeg` on `PATH`. Their errors and install steps are in
-[the build toolchain notes](docs/roblox-setup.md#31-preview-stills-and-the-reveal-clip).
+`bash scripts/setup_host.sh` installs everything git does not carry, including the extras the
+core script skips: DejaVu fonts in `.tools/sysroot`, PyAV, `ffmpeg` and Blender. It is safe to
+re-run; `--core`, `--no-blender` and `--no-ffmpeg` install less. The errors each missing piece
+causes are listed in [the build toolchain notes](docs/roblox-setup.md#31-preview-stills-and-the-reveal-clip).
 
 Keyless YouTube research needs the optional yt-dlp tool: `bash scripts/setup_tools.sh yt-dlp`.
 Without it, only the GitHub daily trending snapshot is available, and that is a trending table,
