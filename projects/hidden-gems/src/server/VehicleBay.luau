@@ -1075,6 +1075,9 @@ function VehicleBay.build(parent: Instance): Garage
 			add_bay(outpostFolder, Vehicles.require(id), outpost.at + offset)
 		end
 	end
+	-- Whoever builds the garage has to start the module too: the drive loop and the bay
+	-- registration live in start(), and boot only ever called build().
+	VehicleBay.start()
 	return { folder = garage }
 end
 
