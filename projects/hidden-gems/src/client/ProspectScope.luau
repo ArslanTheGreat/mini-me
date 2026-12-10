@@ -16,7 +16,6 @@ local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local Configs = require(Shared:WaitForChild("Configs"))
 local Mining = require(Shared:WaitForChild("Mining"))
 local Showcase = require(Shared:WaitForChild("Showcase"))
-local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -27,7 +26,6 @@ local started = false
 local scoped = false
 local zoomLevel = 50
 local gui: ScreenGui? = nil
-local reticle: Frame? = nil
 local ringStroke: UIStroke? = nil
 local zoomLabel: TextLabel? = nil
 local topBanner: TextLabel? = nil
@@ -41,7 +39,6 @@ local buttonGui: ScreenGui? = nil
 local savedCameraMode: Enum.CameraMode? = nil
 local scanAccumulator = 0
 local connections: { RBXScriptConnection } = {}
-local scopeButton: TextButton? = nil
 local actionZoom: ((number?) -> ())? = nil
 
 local INK = Color3.fromRGB(8, 10, 18)
@@ -100,8 +97,31 @@ local function release_highlight(): ()
 	highlightModel = nil
 end
 
+local function modal_open(): boolean
+	local guide = playerGui:FindFirstChild("HiddenGemsFieldGuide")
+	local guideShown = guide and (not guide:IsA("ScreenGui") or guide.Enabled)
+	if guideShown and guide:GetAttribute("GuideOpen") == true then
+		return true
+	end
+	local deck = playerGui:FindFirstChild("HiddenGemsDeck")
+	local deckShown = deck and (not deck:IsA("ScreenGui") or deck.Enabled)
+	local deckModal = if deckShown then deck:FindFirstChild("DeckModal", true) else nil
+	if deckModal and deckModal:IsA("GuiObject") and deckModal.Visible then
+		return true
+	end
+	local hud = playerGui:FindFirstChild("HiddenGemsHUD")
+	local muse = hud and hud:FindFirstChild("MuseGallery", true)
+	if muse and muse:IsA("GuiObject") and muse.Visible then
+		return true
+	end
+	return false
+end
+
 local function scope_wants_release(): boolean
-	return player:GetAttribute("CutsceneActive") == true or player:GetAttribute("RevealActive") == true
+	return playerGui:FindFirstChild("HiddenGemsStart") ~= nil
+		or player:GetAttribute("CutsceneActive") == true
+		or player:GetAttribute("RevealActive") == true
+		or modal_open()
 end
 
 local function apply_zoom(fov: number?): ()
@@ -280,7 +300,6 @@ local function build(): ()
 	reticleHolder.BackgroundTransparency = 1
 	reticleHolder.ZIndex = 5
 	reticleHolder.Parent = screen
-	reticle = reticleHolder
 
 	local ring = Instance.new("Frame")
 	ring.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -466,7 +485,6 @@ local function build(): ()
 	buttonStroke.Transparency = 0.5
 	buttonStroke.Parent = button
 	button.Parent = buttonScreen
-	scopeButton = button
 	button.Activated:Connect(toggle_scope)
 end
 
@@ -477,6 +495,19 @@ function ProspectScope.start(actionCameraZoom: (number?) -> ()): ()
 	started = true
 	actionZoom = actionCameraZoom
 	build()
+
+	-- The SCOPE button sits on its own layer, so keep it off the start page and out of
+	-- cinematics and reveals until the player is back in control.
+	task.spawn(function()
+		while buttonGui and buttonGui.Parent do
+			local blocked = playerGui:FindFirstChild("HiddenGemsStart") ~= nil
+				or player:GetAttribute("CutsceneActive") == true
+				or player:GetAttribute("RevealActive") == true
+				or modal_open()
+			buttonGui.Enabled = not blocked
+			task.wait(0.4)
+		end
+	end)
 
 	connect(UserInputService.InputBegan, function(input, processed)
 		if processed then
@@ -552,8 +583,6 @@ function ProspectScope.stop(): ()
 		buttonGui:Destroy()
 		buttonGui = nil
 	end
-	scopeButton = nil
-	reticle = nil
 end
 
 return ProspectScope

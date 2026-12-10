@@ -241,10 +241,17 @@ function ArcadeHUD.start(): ()
 	-- screen on a phone, while a desktop keeps the full 300 px rail.
 	local uiScale = Instance.new("UIScale")
 	uiScale.Name = "ResponsiveScale"
-	local camera = workspace.CurrentCamera
-	local viewportWidth = if camera then camera.ViewportSize.X else 1280
-	uiScale.Scale = math.clamp(viewportWidth / 1600, 0.72, 1)
 	uiScale.Parent = root
+	local function fit_scale(): ()
+		local camera = workspace.CurrentCamera
+		local viewportWidth = if camera then camera.ViewportSize.X else 1280
+		uiScale.Scale = math.clamp(viewportWidth / 1600, 0.72, 1)
+	end
+	fit_scale()
+	local camera = workspace.CurrentCamera
+	if camera then
+		connect(camera:GetPropertyChangedSignal("ViewportSize"), fit_scale)
+	end
 
 	reachLabel = Instance.new("TextLabel")
 	reachLabel.Name = "Reach"

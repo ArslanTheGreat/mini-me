@@ -23,6 +23,7 @@ local baseFov = 70
 local currentFov = 70
 local crewFadeAccum = 0
 local crewFolder: Folder? = nil
+local crewDecalBase: { [Instance]: number } = {}
 local fovKickUntil = 0
 local fovKickAmount = 0
 local zoomFov: number? = nil
@@ -103,11 +104,29 @@ local function fade_crew(delta: number): ()
 	local camPos = cam.CFrame.Position
 	for _, model in crewFolder:GetChildren() do
 		if model:IsA("Model") then
-			local distance = (model:GetPivot().Position - camPos).Magnitude
-			local alpha = math.clamp((6 - distance) / 2, 0, 1)
+			-- The pivot sits at the feet. A tall rig can put its head on the lens while
+			-- the pivot is many studs away, so measure the nearest body part instead.
+			local nearest = math.huge
+			for _, part in model:GetDescendants() do
+				if part:IsA("BasePart") then
+					local d = (part.Position - camPos).Magnitude
+					if d < nearest then
+						nearest = d
+					end
+				end
+			end
+			local alpha = math.clamp((14 - nearest) / 3, 0, 1)
 			for _, part in model:GetDescendants() do
 				if part:IsA("BasePart") then
 					part.LocalTransparencyModifier = alpha
+				elseif part:IsA("Decal") or part:IsA("Texture") then
+					-- LocalTransparencyModifier hides the body but not the face decal.
+					local base = crewDecalBase[part]
+					if base == nil then
+						base = part.Transparency
+						crewDecalBase[part] = base
+					end
+					part.Transparency = base + alpha * (1 - base)
 				elseif part:IsA("BillboardGui") then
 					part.Enabled = alpha < 0.5
 				end

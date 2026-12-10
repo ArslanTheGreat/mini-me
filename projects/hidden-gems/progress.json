@@ -8,7 +8,7 @@
   "features": [
     {
       "title": "Prospect optic and in-game reveal",
-      "detail": "Hold right mouse or tap SCOPE to lock first person at 50 degrees, read a vein's distance, range and live Legendary odds, and highlight it. Three spinning dice lead the escalating reveal; companions fade out when they fill the lens; the HUD adds a reach bar beside the depth map. Verified in Play through the Studio bridge on 2026-12-10; stills and a 7.9 s clip are in projects/hidden-gems/captures/playtest/."
+      "detail": "Hold right mouse or tap SCOPE to lock first person at 50 degrees, read a vein's distance, range and live Legendary odds, and highlight it. The lens stays shut on the start page and over the Field Guide, Cards and Muse gallery; companions fade before they fill it. Three spinning dice lead the escalating reveal; the HUD adds a reach bar and live chips beside the depth map. Verified in Play through the Studio bridge on 2026-12-10; pass9 stills and a 7.9 s clip are in projects/hidden-gems/captures/playtest/."
     },
     {
       "title": "Research start screen",
@@ -290,6 +290,6 @@
     "Place version 215 has server-side inspection evidence only. No Roblox viewport, screenshot or clip was taken after the publish: the Studio MCP capture bridge answered HTTP 530 (tunnel offline) on 2026-12-10.",
     "The showcase pass is source and design-preview evidence only. No Studio viewport has seen the new zone grade, glow ring, motes, sign outlines, arcade chips, body squash or the rare-vein sequence; the bridge tunnel stayed offline. The captures/showcase/ stills and clip are an offline drawing from the real palette, not an in-game capture. The publish would replace the last Studio bake, so the Edit view still needs the preview command after the next publish."
   ],
-  "source_hash": "0d39020d82090f47782967c03fadacbf8adc2c0760f0c57fde0c77083e943758",
-  "content_hash": "f98375e73498206263138b20f8aeb0a08c03544c5644153ee49414adf36affa4"
+  "source_hash": "d2f712edbdf794f7a743928cf0ac99d99b9f22152da99f097b57af78327abdf8",
+  "content_hash": "82006969bf712145fe5186f4090be1197a97d1e3a3d903fdebcc18497ea8001b"
 }

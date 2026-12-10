@@ -459,7 +459,9 @@ local function flash_badge(gem: any, tier: Showcase.Tier, targetOdds: number): (
 	screen.Name = "HiddenGemsRevealBadge"
 	screen.ResetOnSpawn = false
 	screen.IgnoreGuiInset = true
-	screen.DisplayOrder = 39
+	-- Above the Field Guide (44), pickaxe flash (45) and scope (50), so a deep-table
+	-- badge is never hidden by a panel.
+	screen.DisplayOrder = 56
 	screen.Parent = playerGui
 
 	local frame = Instance.new("Frame")
