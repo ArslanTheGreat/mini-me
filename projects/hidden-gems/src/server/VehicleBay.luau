@@ -44,6 +44,7 @@ local lastSpawn: { [Player]: number } = {}
 -- Every garage/outpost bay registers here once, so the HUD quick-summon button can
 -- resolve the nearest legal terminal without a client-supplied coordinate.
 local bays: { { spec: Vehicles.VehicleSpec, at: Vector3 } } = {}
+local launch_point: (BasePart) -> Vector3?
 local started = false
 local ferryTemplate: Model? = nil
 local SPAWN_COOLDOWN = 0.5
@@ -1174,7 +1175,7 @@ end
 
 -- A water craft must launch on water. Step seaward from the pad two studs at a time and take
 -- the first point where the downward ray finds sea, so a hull never spawns on rock.
-local function launch_point(pad: BasePart): Vector3?
+launch_point = function(pad: BasePart): Vector3?
 	local radial = Vector3.new(pad.Position.X, 0, pad.Position.Z)
 	local seaward = if radial.Magnitude > 1 then radial.Unit else Vector3.new(0, 0, 1)
 	local surface = Layout.water().surface
