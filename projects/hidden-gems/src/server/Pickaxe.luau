@@ -1,15 +1,19 @@
 --!strict
 -- Server-owned pickaxe factory for the five original Blender tiers. A Roblox GLB with
--- five materials imports as five MeshParts; this module collects the whole imported model,
--- scales it to the shared 3.9-stud contract and welds every part to the invisible Tool
--- handle. Headless/asset-failure fallback: if a mesh fails, the tier still gets a distinct
--- forward-crescent silhouette built from primitives.
+-- six materials imports as several MeshParts; this module collects the whole imported
+-- model, scales it to the shared 3.9-stud contract and welds every part to the invisible
+-- Tool handle. Headless/asset-failure fallback: if a mesh fails, the tier still gets a
+-- lofted, tapered crescent built from ~20 small primitives, never the old block.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ToolCatalog = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("ToolCatalog"))
 
 local MODEL_LENGTH = 3.9
 local HANDLE_BOTTOM = -2.28
+-- The head is 1.3 studs above the grip. A shallow tilt hid it above the camera, so the
+-- player only ever saw a shaft; this angle brings the forged head into the lower right of
+-- the frame while the hand stays on the wrap.
+local GRIP_TILT = CFrame.Angles(math.rad(-34), math.rad(6), math.rad(-8))
 local Pickaxe = {}
 Pickaxe.MODEL_LENGTH = MODEL_LENGTH
 
@@ -91,6 +95,20 @@ local function paint_mesh(parts: { BasePart }, tier: ToolCatalog.PickaxeTier): (
 	end
 
 	-- The importer can rename every MeshPart. Fill only the missing roles by shape.
+	-- The Blender export carries six materials. When the importer keeps those colours the
+	-- mesh is already correct, and repainting by volume would flatten the palette (the grip
+	-- sleeve is the biggest volume). Only paint a mesh that arrived nearly monochrome.
+	local palette: { [string]: boolean } = {}
+	local distinct = 0
+	for _, part in parts do
+		local key = tostring(part.Color)
+		if not palette[key] then
+			palette[key] = true
+			distinct += 1
+		end
+	end
+	local needs_paint = distinct < 3
+
 	if not handlePart then
 		local best = math.huge
 		for _, part in parts do
@@ -100,6 +118,13 @@ local function paint_mesh(parts: { BasePart }, tier: ToolCatalog.PickaxeTier): (
 				handlePart = part
 			end
 		end
+	end
+	if not needs_paint then
+		-- Keep the authored gem glow even when the palette is preserved.
+		if corePart then
+			corePart.Material = Enum.Material.Neon
+		end
+		return
 	end
 	if not bodyPart then
 		for _, part in parts do
@@ -293,34 +318,69 @@ local function blade_segment(
 	return part
 end
 
--- The fallback mirrors the mesh: a six-segment crescent on -Z, a collar, a butt cap and
--- the tier hardware. It is deliberately a little shorter than the mesh so the head never
--- floats above the hand if the asset path is unavailable.
+-- The fallback is a lofted crescent: sixteen overlapping, tapering segments follow the
+-- same curve as the Blender pick, so a failed asset never shows the old fist of boxes.
+-- It is deliberately a little shorter than the mesh so the head never floats above the
+-- hand if the asset path is unavailable.
+local PICK_SEGMENTS = 16
+
 local function fallback(tool: Tool, handle: Part, tier: ToolCatalog.PickaxeTier): BasePart
 	local color = Color3.fromRGB(tier.color[1], tier.color[2], tier.color[3])
 	local edge = color:Lerp(Color3.new(1, 1, 1), 0.45)
 	local accent = Color3.fromRGB(198, 154, 85)
-	local head = blade_segment(
-		tool,
-		handle,
-		"Head",
-		Vector3.new(0.5, 0.5, 0.6),
-		Vector3.new(0, 1.32, 0),
-		0,
-		color,
-		Enum.Material.Metal
-	)
-	blade_segment(tool, handle, "PickRoot", Vector3.new(0.46, 0.42, 0.5), Vector3.new(0, 1.34, -0.42), math.rad(-8), color, Enum.Material.Metal)
-	blade_segment(tool, handle, "PickMid", Vector3.new(0.4, 0.32, 0.45), Vector3.new(0, 1.28, -0.78), math.rad(-18), color, Enum.Material.Metal)
-	blade_segment(tool, handle, "PickTip", Vector3.new(0.3, 0.18, 0.30), Vector3.new(0, 1.18, -1.00), math.rad(-28), edge, Enum.Material.Metal)
-	blade_segment(tool, handle, "BackRoot", Vector3.new(0.44, 0.4, 0.45), Vector3.new(0, 1.32, 0.38), math.rad(8), color, Enum.Material.Metal)
-	blade_segment(tool, handle, "BackTip", Vector3.new(0.34, 0.24, 0.32), Vector3.new(0, 1.24, 0.66), math.rad(18), edge, Enum.Material.Metal)
-	local collar = make_part(Vector3.new(0.42, 0.16, 0.42), Vector3.new(0, 1.04, 0), accent, Enum.Material.Metal, tool)
+	local head: BasePart? = nil
+
+	-- The pick: a forward arc from the socket to a thin tip. The section thins in every
+	-- axis as t grows, and each segment turns with the tangent, so the silhouette curves.
+	for index = 1, PICK_SEGMENTS do
+		local t = (index - 1) / (PICK_SEGMENTS - 1)
+		local z = -0.10 - 1.02 * t
+		local y = 1.30 + 0.16 * math.sin(math.pi * t) - 0.14 * t * t
+		local width = 0.26 - 0.20 * t
+		local height = 0.40 - 0.32 * t
+		local part = blade_segment(
+			tool,
+			handle,
+			if index == PICK_SEGMENTS then "Head" else "PickSeg_" .. index,
+			Vector3.new(width, height, 0.16),
+			Vector3.new(0, y, z),
+			math.rad(-30 * t + 12),
+			if t > 0.72 then edge else color,
+			Enum.Material.Metal
+		)
+		if index == PICK_SEGMENTS then
+			head = part
+		end
+	end
+
+	-- The adze: four short, flat segments on +Z, so the back reads as a chisel, not a box.
+	for index = 1, 4 do
+		local t = (index - 1) / 3
+		blade_segment(
+			tool,
+			handle,
+			"Adze_" .. index,
+			Vector3.new(0.22 - 0.06 * t, 0.34 - 0.06 * t, 0.17),
+			Vector3.new(0, 1.30 - 0.04 * t, 0.14 + 0.13 * index),
+			math.rad(4 + 6 * t),
+			if t > 0.6 then edge else color,
+			Enum.Material.Metal
+		)
+	end
+
+	local collar = make_part(Vector3.new(0.40, 0.18, 0.40), Vector3.new(0, 1.04, 0), accent, Enum.Material.Metal, tool)
 	collar.Name = "Collar"
 	weld(tool, handle, collar)
-	local butt = make_part(Vector3.new(0.3, 0.12, 0.3), Vector3.new(0, -2.24, 0), color, Enum.Material.Metal, tool)
+	local butt = make_part(Vector3.new(0.30, 0.14, 0.30), Vector3.new(0, -2.22, 0), color, Enum.Material.Metal, tool)
 	butt.Name = "ButtCap"
 	weld(tool, handle, butt)
+	local buttRing = make_part(Vector3.new(0.32, 0.05, 0.32), Vector3.new(0, -2.10, 0), accent, Enum.Material.Metal, tool)
+	buttRing.Name = "ButtRing"
+	weld(tool, handle, buttRing)
+	-- A leather sleeve under the hand, so the wrap reads over the shaft, not instead of it.
+	local sleeve = make_part(Vector3.new(0.26, 1.44, 0.26), Vector3.new(0, -0.80, 0), Color3.fromRGB(88, 60, 40), Enum.Material.Fabric, tool)
+	sleeve.Name = "GripWrap"
+	weld(tool, handle, sleeve)
 	if tier.id == "steel" then
 		for side = -1, 1, 2 do
 			local cheek = make_part(Vector3.new(0.06, 0.26, 0.18), Vector3.new(side * 0.28, 1.32, 0), edge, Enum.Material.DiamondPlate, tool)
@@ -341,7 +401,7 @@ local function fallback(tool: Tool, handle: Part, tier: ToolCatalog.PickaxeTier)
 		weld(tool, handle, split)
 	end
 	dress(tool, handle, tier)
-	return head
+	return head or collar
 end
 
 function Pickaxe.new(mesh_template: Model?, level: number?): Tool
@@ -357,7 +417,7 @@ function Pickaxe.new(mesh_template: Model?, level: number?): Tool
 	tool:SetAttribute("PickaxeTierId", tier.id)
 	-- The GLB is built upright along Y with the pick point at -Z (forward). The grip
 	-- tilts the head ahead of the hand and keeps the blade in the swing plane.
-	tool.Grip = CFrame.new(0, -0.35, 0.05) * CFrame.Angles(math.rad(-18), 0, math.rad(-4))
+	tool.Grip = CFrame.new(0, -0.35, 0.05) * GRIP_TILT
 
 	local handle = make_handle(tool)
 	local meshHead = if mesh_template then attach_mesh(tool, handle, mesh_template, tier) else nil

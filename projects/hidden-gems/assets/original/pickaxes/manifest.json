@@ -6,15 +6,15 @@
       "level": 1,
       "glb": "starter.glb",
       "blend": "starter.blend",
-      "triangles": 320,
-      "materials": 5,
+      "triangles": 1268,
+      "materials": 6,
       "dimensions": {
-        "x": 0.458,
-        "y": 2.08,
-        "z": 3.91
+        "x": 0.419,
+        "y": 1.56,
+        "z": 3.9
       },
-      "height": 3.91,
-      "sha256": "98eaed79c7b8dc6f5468dcb4bee4141aca0d83a777313a8cac33d33f56742679",
+      "height": 3.9,
+      "sha256": "257fd06414ba9c5673f36f78c18980bc61ba795bc57762d19a74a662f294a543",
       "previews": [
         "starter-hero.png",
         "starter-front.png",
@@ -27,15 +27,15 @@
       "level": 3,
       "glb": "steel.glb",
       "blend": "steel.blend",
-      "triangles": 504,
-      "materials": 5,
+      "triangles": 1452,
+      "materials": 6,
       "dimensions": {
-        "x": 0.53,
-        "y": 2.08,
-        "z": 3.91
+        "x": 0.419,
+        "y": 1.69,
+        "z": 3.89
       },
-      "height": 3.91,
-      "sha256": "1ac275d8a96e325b3193fc4201848ebdb26d7b5cbc2b8bfb349e56e10f62f180",
+      "height": 3.89,
+      "sha256": "4f85e7bde12e1e52a86043cb4f9977309479732daa3c6cdc28ad07613f4f1c9f",
       "previews": [
         "steel-hero.png",
         "steel-front.png",
@@ -48,15 +48,15 @@
       "level": 6,
       "glb": "titanium.glb",
       "blend": "titanium.blend",
-      "triangles": 416,
-      "materials": 5,
+      "triangles": 1376,
+      "materials": 6,
       "dimensions": {
-        "x": 0.45,
-        "y": 2.08,
-        "z": 3.91
+        "x": 0.419,
+        "y": 1.78,
+        "z": 3.87
       },
-      "height": 3.91,
-      "sha256": "ca170d37e68e0457891b464fe968c2da817121edf162dc669e1f249b38d2cfba",
+      "height": 3.87,
+      "sha256": "bb256f94912e7e3a3c3ff6e87a3824784921d930fed91ed9f8392d3cf5cd0e52",
       "previews": [
         "titanium-hero.png",
         "titanium-front.png",
@@ -69,15 +69,15 @@
       "level": 9,
       "glb": "obsidian.glb",
       "blend": "obsidian.blend",
-      "triangles": 504,
-      "materials": 5,
+      "triangles": 1476,
+      "materials": 6,
       "dimensions": {
-        "x": 0.6,
-        "y": 2.08,
-        "z": 3.91
+        "x": 0.419,
+        "y": 1.59,
+        "z": 3.9
       },
-      "height": 3.91,
-      "sha256": "722a0b510d31259cbac9098ec5cf0c88fbcb2a4ec41ff1597b60df13b2668768",
+      "height": 3.9,
+      "sha256": "163054305d6df9434d657b9c938302d87e15731d94ee0f6e086dd0fc20f616f2",
       "previews": [
         "obsidian-hero.png",
         "obsidian-front.png",
@@ -90,15 +90,15 @@
       "level": 12,
       "glb": "void.glb",
       "blend": "void.blend",
-      "triangles": 360,
-      "materials": 5,
+      "triangles": 1312,
+      "materials": 6,
       "dimensions": {
-        "x": 0.53,
-        "y": 2.08,
-        "z": 3.91
+        "x": 0.419,
+        "y": 1.8,
+        "z": 3.895
       },
-      "height": 3.91,
-      "sha256": "e35d2ff728be609caf8eb3f6cc4ee942072ed7dc34acb39b97708ef5815804f1",
+      "height": 3.895,
+      "sha256": "7b39d2022f765c2028202dd004cd793ff5b217e5bb9445f76438bea3e29e98ab",
       "previews": [
         "void-hero.png",
         "void-front.png",

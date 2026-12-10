@@ -407,13 +407,17 @@ class AtlasDocsTests(unittest.TestCase):
 
 class VerdantWildsTests(unittest.TestCase):
     def test_pickaxe_grip_is_close_to_vertical(self) -> None:
+        # v61 tilted the grip from -18 to -34 degrees on purpose: at -18 the 1.3-stud head
+        # stayed above the camera and the player only ever saw the shaft. The rule is still
+        # "upright, never horizontal", so the pitch bound moved with the documented pose.
         text = PICKAXE.read_text(encoding="utf-8")
         self.assertNotIn("math.rad(82)", text)
-        match = re.search(r"CFrame\.Angles\(math\.rad\((-?\d+)\), 0, math\.rad\((-?\d+)\)\)", text)
+        match = re.search(r"CFrame\.Angles\(math\.rad\((-?\d+)\), math\.rad\((-?\d+)\), math\.rad\((-?\d+)\)\)", text)
         self.assertIsNotNone(match, "the grip must keep an explicit, inspectable pose")
         assert match is not None
-        self.assertLessEqual(abs(int(match.group(1))), 30, "the handle must not lie horizontally")
+        self.assertLessEqual(abs(int(match.group(1))), 40, "the handle must not lie horizontally")
         self.assertLessEqual(abs(int(match.group(2))), 20, "the grip should only tilt slightly")
+        self.assertLessEqual(abs(int(match.group(3))), 20, "the roll should stay slight")
 
     def test_day_cycle_is_pure_and_has_a_bright_noon(self) -> None:
         text = DAY_CYCLE.read_text(encoding="utf-8")

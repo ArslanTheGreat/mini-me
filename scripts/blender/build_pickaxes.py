@@ -4,12 +4,18 @@ Run:
   bash scripts/blender/run_blender.sh --background --python scripts/blender/build_pickaxes.py
 
 One Blender unit is one Roblox stud. The handle is authored along Blender Z, which the
-glTF Y-up export maps to Roblox Y. Blender +Y is the seam-facing front. The shared grip
-contract is (0, -0.35, 0.05); the overall Z bounds are -1.70 to +2.177, so every tier is
-3.90 studs tall without a post-export scale guess.
+glTF Y-up export maps to Roblox Y. Blender -Y is the seam-facing pick point, so it
+becomes Roblox -Z. The shared grip contract is (0, -0.35, 0.05); the overall Z bounds
+are -2.28 to +1.62, so every tier is exactly 3.90 studs tall without a post-export
+scale guess.
 
-No external mesh, image or texture is used. Each tier is a joined low-poly mesh with a
-small material set, a distinct silhouette and its own hero/front/side/top previews.
+From v61 the head is a lofted forged pick, not an extruded blob: a long tapered point
+on -Y, a short flat adze on +Y, a socket collar, a leather-wrapped grip, raised wrap
+bands and a glowing crystal core in the collar. Each tier changes the loft curve, the
+thickness and its own hardware, so the five silhouettes differ at 28 studs.
+
+No external mesh, image or texture is used. Each tier exports one joined low-poly mesh
+with a small material set and its own hero/front/side/top previews.
 """
 
 import hashlib
@@ -25,74 +31,120 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_DIR = os.path.join(ROOT, "projects", "hidden-gems", "assets", "original", "pickaxes")
 os.makedirs(OUT_DIR, exist_ok=True)
 
+TOP_Z = 1.62
+BOTTOM_Z = -2.28
+LENGTH = TOP_Z - BOTTOM_Z
+
+# Section = (y, z_centre, half_height_z, half_width_x). The first section of each arm
+# sits inside the socket; the last one is the cutting end.
 TIERS = (
     {
         "key": "starter",
         "name": "Starter Forged Pickaxe",
         "level": 1,
-        "body": (0.55, 0.60, 0.62),
-        "edge": (0.87, 0.91, 0.93),
-        "grip": (0.30, 0.19, 0.12),
-        "accent": (0.74, 0.51, 0.18),
-        "core": (0.95, 0.70, 0.36),
-        "crescent": [
-            (0.98, 1.22), (0.82, 1.44), (0.44, 1.58), (0.00, 1.62),
-            (-0.44, 1.58), (-0.82, 1.44), (-1.06, 1.18), (-1.08, 1.08),
-            (-0.84, 1.06), (-0.48, 1.12), (0.00, 1.10), (0.48, 1.12),
-            (0.84, 1.06), (1.00, 1.08),
+        "body": (0.55, 0.58, 0.60),
+        "edge": (0.88, 0.92, 0.94),
+        "grip": (0.31, 0.20, 0.13),
+        "accent": (0.76, 0.52, 0.18),
+        "core": (0.96, 0.70, 0.36),
+        "wrap": (0.24, 0.15, 0.10),
+        # Compact hand-forged iron: short, thick, blunt adze.
+        "pick": [
+            (0.00, 1.36, 0.26, 0.130),
+            (-0.28, 1.37, 0.20, 0.110),
+            (-0.56, 1.32, 0.145, 0.090),
+            (-0.86, 1.26, 0.075, 0.055),
+            (-1.12, 1.20, 0.022, 0.026),
         ],
-        "head_thickness": 0.44,
+        "adze": [
+            (0.00, 1.36, 0.26, 0.130),
+            (0.20, 1.33, 0.21, 0.105),
+            (0.36, 1.28, 0.195, 0.086),
+            (0.44, 1.22, 0.185, 0.070),
+        ],
+        "core_size": 0.20,
+        "core_y": -0.24,
     },
     {
         "key": "steel",
         "name": "Hardened Steel Pickaxe",
         "level": 3,
-        "body": (0.55, 0.62, 0.68),
-        "edge": (0.93, 0.97, 1.0),
+        "body": (0.56, 0.63, 0.69),
+        "edge": (0.94, 0.97, 1.00),
         "grip": (0.27, 0.20, 0.15),
-        "accent": (0.42, 0.50, 0.57),
-        "core": (0.55, 0.90, 1.0),
-        "crescent": [
-            (0.96, 1.24), (0.80, 1.46), (0.42, 1.58), (0.00, 1.62),
-            (-0.42, 1.58), (-0.80, 1.46), (-1.04, 1.20), (-1.06, 1.10),
-            (-0.82, 1.08), (-0.46, 1.14), (0.00, 1.12), (0.46, 1.14),
-            (0.82, 1.08), (0.98, 1.10),
+        "accent": (0.46, 0.55, 0.62),
+        "core": (0.55, 0.90, 1.00),
+        "wrap": (0.20, 0.16, 0.13),
+        # Narrower and longer than the starter, with two riveted cheek plates.
+        "pick": [
+            (0.00, 1.36, 0.25, 0.100),
+            (-0.32, 1.38, 0.185, 0.088),
+            (-0.64, 1.33, 0.130, 0.072),
+            (-0.96, 1.26, 0.068, 0.046),
+            (-1.20, 1.19, 0.020, 0.022),
         ],
-        "head_thickness": 0.40,
+        "adze": [
+            (0.00, 1.36, 0.25, 0.100),
+            (0.22, 1.33, 0.20, 0.086),
+            (0.40, 1.27, 0.185, 0.070),
+            (0.48, 1.21, 0.170, 0.055),
+        ],
+        "core_size": 0.19,
+        "core_y": -0.22,
     },
     {
         "key": "titanium",
         "name": "Titanium Pickaxe",
         "level": 6,
-        "body": (0.70, 0.80, 0.88),
-        "edge": (1.0, 1.0, 1.0),
-        "grip": (0.16, 0.24, 0.28),
-        "accent": (0.48, 0.68, 0.78),
+        "body": (0.72, 0.81, 0.89),
+        "edge": (1.00, 1.00, 1.00),
+        "grip": (0.16, 0.25, 0.29),
+        "accent": (0.50, 0.70, 0.80),
         "core": (0.30, 0.88, 0.96),
-        "crescent": [
-            (0.88, 1.24), (0.74, 1.46), (0.40, 1.58), (0.00, 1.62),
-            (-0.40, 1.58), (-0.78, 1.44), (-1.12, 1.16), (-1.14, 1.06),
-            (-0.88, 1.04), (-0.50, 1.10), (0.00, 1.10), (0.46, 1.12),
-            (0.80, 1.06), (0.92, 1.08),
+        "wrap": (0.12, 0.19, 0.22),
+        # Longest, thinnest sweep: the precision tool.
+        "pick": [
+            (0.00, 1.36, 0.23, 0.082),
+            (-0.36, 1.40, 0.165, 0.070),
+            (-0.72, 1.36, 0.115, 0.058),
+            (-1.08, 1.28, 0.056, 0.036),
+            (-1.28, 1.20, 0.018, 0.020),
         ],
-        "head_thickness": 0.34,
+        "adze": [
+            (0.00, 1.36, 0.23, 0.082),
+            (0.22, 1.34, 0.185, 0.070),
+            (0.42, 1.28, 0.170, 0.055),
+            (0.50, 1.21, 0.155, 0.042),
+        ],
+        "core_size": 0.17,
+        "core_y": -0.19,
     },
     {
         "key": "obsidian",
         "name": "Obsidian Pickaxe",
         "level": 9,
-        "body": (0.20, 0.15, 0.30),
-        "edge": (0.55, 0.42, 0.88),
-        "grip": (0.12, 0.09, 0.14),
-        "accent": (0.72, 0.53, 0.24),
-        "core": (0.70, 0.48, 0.95),
-        "crescent": [
-            (1.00, 1.20), (0.84, 1.46), (0.46, 1.58), (0.00, 1.62),
-            (-0.46, 1.58), (-0.84, 1.46), (-1.08, 1.18), (-1.10, 1.06),
-            (-0.86, 1.02), (-0.48, 1.10), (0.00, 1.08), (0.48, 1.10),
-            (0.86, 1.02), (1.02, 1.06),
+        "body": (0.21, 0.16, 0.31),
+        "edge": (0.55, 0.43, 0.89),
+        "grip": (0.13, 0.10, 0.15),
+        "accent": (0.74, 0.55, 0.25),
+        "core": (0.71, 0.49, 0.96),
+        "wrap": (0.11, 0.08, 0.13),
+        # Broad, heavy volcanic glass with brass jaws.
+        "pick": [
+            (0.00, 1.36, 0.26, 0.150),
+            (-0.26, 1.36, 0.235, 0.135),
+            (-0.52, 1.31, 0.175, 0.110),
+            (-0.82, 1.24, 0.095, 0.068),
+            (-1.08, 1.17, 0.028, 0.030),
         ],
-        "head_thickness": 0.50,
+        "adze": [
+            (0.00, 1.36, 0.26, 0.150),
+            (0.20, 1.33, 0.230, 0.125),
+            (0.38, 1.26, 0.215, 0.100),
+            (0.46, 1.20, 0.200, 0.082),
+        ],
+        "core_size": 0.23,
+        "core_y": -0.27,
     },
     {
         "key": "void",
@@ -100,16 +152,26 @@ TIERS = (
         "level": 12,
         "body": (0.06, 0.08, 0.14),
         "edge": (0.25, 0.88, 0.95),
-        "grip": (0.04, 0.06, 0.10),
-        "accent": (0.45, 0.30, 0.82),
-        "core": (0.62, 0.95, 1.0),
-        "crescent": [
-            (0.96, 1.22), (0.80, 1.46), (0.42, 1.60), (0.18, 1.62),
-            (0.00, 1.48), (-0.18, 1.62), (-0.42, 1.60), (-0.80, 1.46),
-            (-1.08, 1.18), (-1.10, 1.06), (-0.86, 1.02), (-0.48, 1.10),
-            (0.00, 1.08), (0.48, 1.10), (0.86, 1.02), (1.00, 1.06),
+        "grip": (0.05, 0.07, 0.11),
+        "accent": (0.46, 0.31, 0.83),
+        "core": (0.62, 0.95, 1.00),
+        "wrap": (0.04, 0.05, 0.09),
+        # Asymmetric endgame: longest pick, split crown, floating core.
+        "pick": [
+            (0.00, 1.36, 0.24, 0.105),
+            (-0.34, 1.40, 0.175, 0.092),
+            (-0.70, 1.35, 0.120, 0.072),
+            (-1.06, 1.27, 0.054, 0.044),
+            (-1.26, 1.19, 0.016, 0.018),
         ],
-        "head_thickness": 0.38,
+        "adze": [
+            (0.00, 1.36, 0.24, 0.105),
+            (0.24, 1.34, 0.200, 0.092),
+            (0.44, 1.27, 0.185, 0.072),
+            (0.54, 1.20, 0.170, 0.055),
+        ],
+        "core_size": 0.22,
+        "core_y": -0.30,
     },
 )
 
@@ -150,23 +212,7 @@ def assign(obj, mat):
     return obj
 
 
-def apply_transform(obj):
-    bpy.context.view_layer.objects.active = obj
-    obj.select_set(True)
-    bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
-    obj.select_set(False)
-
-
-def profile(name, points, thickness, mat, bevel=0.0):
-    """Extrude an X/Z polygon through Y, with a closed front, back and edge wall."""
-    y_front = -thickness / 2.0
-    y_back = thickness / 2.0
-    verts = [(x, y_front, z) for x, z in points] + [(x, y_back, z) for x, z in points]
-    count = len(points)
-    faces = [tuple(range(count - 1, -1, -1)), tuple(range(count, count * 2))]
-    for i in range(count):
-        j = (i + 1) % count
-        faces.append((i, j, count + j, count + i))
+def mesh_object(name, verts, faces, mat):
     mesh = bpy.data.meshes.new(name + "Mesh")
     mesh.from_pydata(verts, [], faces)
     mesh.update()
@@ -177,86 +223,59 @@ def profile(name, points, thickness, mat, bevel=0.0):
     bm.free()
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
-    assign(obj, mat)
-    if bevel > 0:
-        modifier = obj.modifiers.new("Edge bevel", "BEVEL")
-        modifier.width = bevel
-        modifier.segments = 1
-    return obj
+    return assign(obj, mat)
 
 
-def profile_yz(name, points, thickness, mat, bevel=0.0):
-    """Extrude a Y/Z polygon through X, so the pick point faces -Y (Roblox -Z)."""
-    x_front = -thickness / 2.0
-    x_back = thickness / 2.0
-    verts = [(x_front, y, z) for y, z in points] + [(x_back, y, z) for y, z in points]
-    count = len(points)
-    faces = [tuple(range(count - 1, -1, -1)), tuple(range(count, count * 2))]
-    for i in range(count):
-        j = (i + 1) % count
-        faces.append((i, j, count + j, count + i))
-    mesh = bpy.data.meshes.new(name + "Mesh")
-    mesh.from_pydata(verts, [], faces)
-    mesh.update()
-    bm = bmesh.new()
-    bm.from_mesh(mesh)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    bm.to_mesh(mesh)
-    bm.free()
-    obj = bpy.data.objects.new(name, mesh)
-    bpy.context.collection.objects.link(obj)
-    assign(obj, mat)
-    if bevel > 0:
-        modifier = obj.modifiers.new("Edge bevel", "BEVEL")
-        modifier.width = bevel
-        modifier.segments = 1
-    return obj
+def loft_arm(name, sections, mat, bevel=0.012):
+    """Loft a tapered four-vertex section along a spine.
 
-
-def profile_tapered(name, points, thickness, mat, bevel=0.0, tip_scale=0.35):
-    """Extrude a Y/Z crescent through X with a thinner section at both tips.
-
-    The centre keeps the full thickness for the collar and hardware; the pick and
-    counterweight taper to ``tip_scale`` of that thickness, so the head reads as a
-    forged pick instead of a flat slab.
+    Every section is a rectangle in the X/Z plane at a given Y. The first ring is the
+    socket (inside the collar), the last ring is the cutting end, so the arm narrows
+    from a thick forged root to a thin point instead of reading as a slab.
     """
-    max_y = max(abs(y) for y, _z in points) or 1.0
     verts = []
-    for y, z in points:
-        t = thickness * (tip_scale + (1.0 - tip_scale) * (1.0 - abs(y) / max_y))
-        verts.append((-t / 2.0, y, z))
-    for y, z in points:
-        t = thickness * (tip_scale + (1.0 - tip_scale) * (1.0 - abs(y) / max_y))
-        verts.append((t / 2.0, y, z))
-    count = len(points)
-    faces = [tuple(range(count - 1, -1, -1)), tuple(range(count, count * 2))]
-    for i in range(count):
-        j = (i + 1) % count
-        faces.append((i, j, count + j, count + i))
-    mesh = bpy.data.meshes.new(name + "Mesh")
-    mesh.from_pydata(verts, [], faces)
-    mesh.update()
-    bm = bmesh.new()
-    bm.from_mesh(mesh)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    bm.to_mesh(mesh)
-    bm.free()
-    obj = bpy.data.objects.new(name, mesh)
-    bpy.context.collection.objects.link(obj)
-    assign(obj, mat)
+    for y, z, half_height, half_width in sections:
+        verts.append((-half_width, y, z - half_height))
+        verts.append((half_width, y, z - half_height))
+        verts.append((half_width, y, z + half_height))
+        verts.append((-half_width, y, z + half_height))
+    faces = [(0, 3, 2, 1)]
+    last = (len(sections) - 1) * 4
+    faces.append((last, last + 1, last + 2, last + 3))
+    for index in range(len(sections) - 1):
+        a = index * 4
+        b = a + 4
+        for corner in range(4):
+            nxt = (corner + 1) % 4
+            faces.append((a + corner, b + corner, b + nxt, a + nxt))
+    obj = mesh_object(name, verts, faces, mat)
     if bevel > 0:
         modifier = obj.modifiers.new("Edge bevel", "BEVEL")
         modifier.width = bevel
-        modifier.segments = 1
+        modifier.segments = 2
+        modifier.limit_method = "ANGLE"
     return obj
 
 
-def cylinder(name, radius, depth, z, mat, vertices=10, location_y=0.0):
+def cylinder(name, radius, depth, z, mat, vertices=14, location_y=0.0):
     bpy.ops.mesh.primitive_cylinder_add(
         vertices=vertices,
         radius=radius,
         depth=depth,
         location=(0.0, location_y, z),
+    )
+    obj = bpy.context.object
+    obj.name = name
+    return assign(obj, mat)
+
+
+def cone(name, radius, depth, z, mat, vertices=12):
+    bpy.ops.mesh.primitive_cone_add(
+        vertices=vertices,
+        radius1=radius,
+        radius2=radius * 0.62,
+        depth=depth,
+        location=(0.0, 0.0, z),
     )
     obj = bpy.context.object
     obj.name = name
@@ -272,24 +291,10 @@ def box(name, size, location, mat):
     return assign(obj, mat)
 
 
-def rivet(name, x, z, mat):
-    bpy.ops.mesh.primitive_cylinder_add(
-        vertices=6,
-        radius=0.055,
-        depth=0.03,
-        location=(x, -0.245, z),
-        rotation=(math.radians(90), 0, 0),
-    )
-    obj = bpy.context.object
-    obj.name = name
-    return assign(obj, mat)
-
-
 def rivet_x(name, x, y, z, mat):
-    """A rivet on an X face: the cylinder axis runs along X."""
     bpy.ops.mesh.primitive_cylinder_add(
         vertices=6,
-        radius=0.055,
+        radius=0.05,
         depth=0.03,
         location=(x, y, z),
         rotation=(0, math.radians(90), 0),
@@ -300,8 +305,7 @@ def rivet_x(name, x, y, z, mat):
 
 
 def octa_core(name, z, y, size, mat):
-    # A compact faceted crystal centred on (0, y, z): points on X, Y and Z, with the
-    # front apex at y - size * 0.65 so the gem reads from the seam side.
+    """A compact faceted crystal centred on (0, y, z), apexes on X, Y and Z."""
     vertices = [
         (size, y, z), (-size, y, z),
         (0.0, y + size * 0.65, z), (0.0, y - size * 0.65, z),
@@ -311,99 +315,109 @@ def octa_core(name, z, y, size, mat):
         (0, 2, 4), (2, 1, 4), (1, 3, 4), (3, 0, 4),
         (2, 0, 5), (1, 2, 5), (3, 1, 5), (0, 3, 5),
     ]
-    mesh = bpy.data.meshes.new(name + "Mesh")
-    mesh.from_pydata(vertices, [], faces)
-    mesh.update()
-    bm = bmesh.new()
-    bm.from_mesh(mesh)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    bm.to_mesh(mesh)
-    bm.free()
-    obj = bpy.data.objects.new(name, mesh)
-    bpy.context.collection.objects.link(obj)
-    return assign(obj, mat)
+    return mesh_object(name, vertices, faces, mat)
+
+
+def build_grip(mats):
+    """Shaft, leather wrap sleeve, raised wrap bands and the butt cap."""
+    cylinder("Handle", 0.108, 3.28, -0.64, mats["body"], vertices=14)
+    # A leather sleeve over the hand zone, so the grip reads as wrapped, not painted.
+    cylinder("GripWrap", 0.124, 1.46, -0.80, mats["grip"], vertices=14)
+    # Thin, closely spaced bands read as a hand-wrapped cord instead of a ribbed hose.
+    for index in range(13):
+        z = -0.24 - index * 0.105
+        band = cylinder("Wrap_%02d" % index, 0.131, 0.026, z, mats["wrap"], vertices=14)
+        band.name = "Wrap_%02d" % index
+        # A few degrees of twist per band sells the spiral of a hand wrap.
+        band.rotation_euler[2] = math.radians(index * 5.0)
+    # Two narrow leather collars at the top and bottom of the wrap.
+    cylinder("WrapTop", 0.150, 0.07, -0.10, mats["accent"], vertices=14)
+    cylinder("WrapBottom", 0.150, 0.07, -1.56, mats["accent"], vertices=14)
+    cone("ButtCap", 0.148, 0.16, -2.20, mats["body"])
+    cylinder("ButtRing", 0.152, 0.05, -2.10, mats["accent"], vertices=14)
 
 
 def build_tier(spec):
     mats = {
-        "body": material(spec["key"].title() + " Body", spec["body"], metallic=0.5, roughness=0.42),
-        "edge": material(spec["key"].title() + " Edge", spec["edge"], metallic=0.72, roughness=0.22),
-        "grip": material(spec["key"].title() + " Wrap", spec["grip"], metallic=0.0, roughness=0.85),
-        "accent": material(spec["key"].title() + " Accent", spec["accent"], metallic=0.8, roughness=0.28),
+        "body": material(spec["key"].title() + " Body", spec["body"], metallic=0.55, roughness=0.40),
+        "edge": material(spec["key"].title() + " Edge", spec["edge"], metallic=0.75, roughness=0.18),
+        "grip": material(spec["key"].title() + " Leather", spec["grip"], metallic=0.0, roughness=0.86),
+        "wrap": material(spec["key"].title() + " Wrap", spec["wrap"], metallic=0.0, roughness=0.92),
+        "accent": material(spec["key"].title() + " Accent", spec["accent"], metallic=0.82, roughness=0.26),
         "core": material(
             spec["key"].title() + " Core",
             spec["core"],
             metallic=0.05,
-            roughness=0.18,
+            roughness=0.15,
             emission=spec["core"],
-            emission_strength=2.4,
+            emission_strength=0.7,
         ),
     }
 
-    # Handle runs from the exact shared bottom (-2.28) to the collar (1.00).
-    handle = cylinder("Handle", 0.115, 3.28, -0.64, mats["grip"], vertices=10)
-    for index, z in enumerate((-0.88, -0.35, 0.30)):
-        band = cylinder("GripBand_%02d" % index, 0.135, 0.085, z, mats["accent"], vertices=10)
-        band.name = "GripBand_%02d" % index
-    cylinder("Collar", 0.19, 0.16, 1.04, mats["accent"], vertices=10)
-    cylinder("ButtCap", 0.15, 0.10, -2.24, mats["body"], vertices=8)
+    build_grip(mats)
 
-    # The blade is a forward crescent: the pick point is -Y (Roblox -Z), the flat faces
-    # are X, and the handle enters the bottom centre. The edge is a slightly larger,
-    # lighter outline behind the body, so the silhouette reads at mobile size.
-    edge_points = [(y * 1.025, z) for y, z in spec["crescent"]]
-    profile_tapered("BladeEdge", edge_points, spec["head_thickness"] * 1.04, mats["edge"], tip_scale=0.35)
-    blade = profile_tapered("Blade", spec["crescent"], spec["head_thickness"], mats["body"], bevel=0.015, tip_scale=0.35)
+    # Socket collar: the head is forged onto the shaft, so the collar is wider than the
+    # shaft and slightly tapered.
+    cone("Collar", 0.205, 0.22, 1.04, mats["accent"])
+    cylinder("CollarRing", 0.215, 0.045, 1.14, mats["body"], vertices=14)
 
-    # Tier-specific silhouette hardware. These are project-authored shapes, not decals.
+    pick = loft_arm("PickArm", spec["pick"], mats["body"], bevel=0.014)
+    adze = loft_arm("AdzeArm", spec["adze"], mats["body"], bevel=0.014)
+    # The last section of each arm is a short bright cutting tip, not a second full
+    # blade. A duplicate outline loft poked through the body and read as a white
+    # plate, so the edge now lives only where the metal is actually sharpened.
+    pick_tip = [(y, z, hh * 1.05, hw * 1.05) for y, z, hh, hw in spec["pick"][-2:]]
+    adze_tip = [(y, z, hh * 1.05, hw * 1.05) for y, z, hh, hw in spec["adze"][-2:]]
+    loft_arm("PickTip", pick_tip, mats["edge"], bevel=0.008)
+    loft_arm("AdzeTip", adze_tip, mats["edge"], bevel=0.008)
+    pick.name = "PickArm"
+    adze.name = "AdzeArm"
+
+    # Tier hardware. All project-authored shapes.
     if spec["key"] == "steel":
         for side in (-1, 1):
-            box(
-                "Cheek_%d" % side,
-                (0.06, 0.26, 0.18),
-                (0.235 * side, 0.0, 1.32),
-                mats["edge"],
-            )
-        for y in (-0.58, -0.12, 0.45, 0.72):
-            rivet_x("Rivet_%s" % str(y).replace(".", "_"), 0.245, y, 1.36, mats["accent"])
-            rivet_x("Rivet_%s_neg" % str(y).replace(".", "_"), -0.245, y, 1.36, mats["accent"])
+            box("Cheek_%d" % side, (0.055, 0.34, 0.20), (0.098 * side, -0.34, 1.36), mats["edge"])
+        for index, y in enumerate((-0.52, -0.24, 0.16, 0.44)):
+            for side in (-1, 1):
+                rivet_x("Rivet_%d_%d" % (index, side), 0.100 * side, y, 1.34, mats["accent"])
     elif spec["key"] == "titanium":
-        for index, y in enumerate((-0.55, -0.22, 0.48, 0.76)):
+        for index, y in enumerate((-0.62, -0.30, 0.10, 0.42)):
             for side in (-1, 1):
                 box(
                     "SweptCheek_%d_%d" % (index, side),
-                    (0.05, 0.10, 0.28),
-                    (0.20 * side, y, 1.28 + index * 0.025),
+                    (0.038, 0.11, 0.13),
+                    (0.072 * side, y, 1.33 + index * 0.012),
                     mats["edge"],
                 )
+        # Hollow spine: two thin rails instead of a solid mid section.
+        box("SpineRail", (0.16, 0.30, 0.035), (0.0, -0.10, 1.47), mats["body"])
     elif spec["key"] == "obsidian":
         for side in (-1, 1):
-            box(
-                "BrassJaw_%d" % side,
-                (0.07, 0.18, 0.34),
-                (0.265 * side, 0.0, 1.24),
-                mats["accent"],
-            )
-        for y in (-0.72, -0.38, 0.40, 0.76):
-            rivet_x("ObsidianRivet_%s" % str(y).replace(".", "_"), 0.275, y, 1.38, mats["accent"])
-            rivet_x("ObsidianRivet_%s_neg" % str(y).replace(".", "_"), -0.275, y, 1.38, mats["accent"])
-    elif spec["key"] == "void":
-        # A visible V-notch at the top centre; the core floats in front of it.
-        core = octa_core("FloatingCore", 1.34, -0.30, 0.20, mats["core"])
-        core.name = "FloatingCore"
-    if spec["key"] != "void":
-        core = octa_core("CollarCore", 0.96, -0.30, 0.15, mats["core"])
-        core.name = "CollarCore"
-
-    if spec["key"] == "void":
-        # Split lower jaw pieces around the floating core.
+            box("BrassJaw_%d" % side, (0.065, 0.26, 0.24), (0.152 * side, -0.18, 1.32), mats["accent"])
+        for index, y in enumerate((-0.56, -0.28, 0.20, 0.46)):
+            for side in (-1, 1):
+                rivet_x("ObsidianRivet_%d_%d" % (index, side), 0.158 * side, y, 1.36, mats["accent"])
         for side in (-1, 1):
-            box(
-                "VoidJaw_%d" % side,
-                (0.09, 0.28, 0.09),
-                (0.22 * side, 0.0, 1.16),
-                mats["accent"],
-            )
+            box("RuneBar_%d" % side, (0.045, 0.075, 0.19), (0.090 * side, -0.40, 1.38), mats["core"])
+    elif spec["key"] == "void":
+        for side in (-1, 1):
+            box("VoidJaw_%d" % side, (0.070, 0.34, 0.10), (0.120 * side, -0.10, 1.52), mats["accent"])
+        box("VoidNotch", (0.11, 0.16, 0.06), (0.0, 0.02, 1.585), mats["body"])
+
+    # A dark bezel around the gem stops the emissive face from reading as a white
+    # sheet at hero angle; the crystal keeps a small, bright, readable apex.
+    bezel = cylinder("CoreBezel", 0.140, 0.06, 1.10, mats["body"], vertices=12, location_y=-0.18)
+    # Turn the disc so it faces the seam (-Y) and the gem sits in its mouth.
+    bezel.rotation_euler[0] = math.radians(90)
+    # The gem is a small, inset apex in the bezel. A large emissive diamond read as a
+    # white sheet under the head at hero angle, so the size is deliberately modest.
+    core = octa_core("CollarCore", 1.11, spec["core_y"], spec["core_size"] * 0.62, mats["core"])
+    core.name = "CollarCore"
+    if spec["key"] == "void":
+        floating = octa_core("FloatingCore", 1.38, -0.34, spec["core_size"] * 0.62, mats["core"])
+        floating.name = "FloatingCore"
+    # Emissive rune ring under the collar, so the core colour reads from the side.
+    cylinder("RuneRing", 0.196, 0.028, 0.94, mats["core"], vertices=14)
 
     pieces = [obj for obj in bpy.context.scene.objects if obj.type == "MESH"]
     bpy.ops.object.select_all(action="DESELECT")
@@ -420,20 +434,9 @@ def build_tier(spec):
         poly.use_smooth = False
     model.data.calc_loop_triangles()
 
-    # Keep the crescent inside the shared 2.10-stud length budget. A tiny Y-only
-    # correction is preferable to silently changing the grip or height contract.
-    if model.dimensions.y > 2.08:
-        factor = 2.08 / model.dimensions.y
-        for vertex in model.data.vertices:
-            vertex.co.y *= factor
-        model.data.update()
-        bpy.context.view_layer.update()
-
-    # The contract is a real assertion, not a comment. It catches a future edit that
-    # lengthens the tool or pushes a blade outside the mobile-readable footprint.
     dims = model.dimensions
-    if abs(dims.z - 3.90) > 0.03:
-        raise RuntimeError("%s height is %.3f, expected 3.900" % (spec["key"], dims.z))
+    if abs(dims.z - LENGTH) > 0.03:
+        raise RuntimeError("%s height is %.3f, expected %.3f" % (spec["key"], dims.z, LENGTH))
     if dims.y > 2.10 or dims.x > 0.95:
         raise RuntimeError("%s footprint is %.3f x %.3f, over the 2.10 x 0.95 budget" % (spec["key"], dims.y, dims.x))
     if model.location.length > 0.001:
@@ -455,18 +458,18 @@ def setup_preview():
     world.use_nodes = True
     background = world.node_tree.nodes.get("Background")
     if background:
-        background.inputs["Color"].default_value = (0.01, 0.018, 0.028, 1.0)
+        background.inputs["Color"].default_value = (0.012, 0.02, 0.032, 1.0)
         background.inputs["Strength"].default_value = 0.45
 
     bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 0, -1.78))
     ground = bpy.context.object
     ground.name = "PreviewGround"
-    assign(ground, material("Preview Ground", (0.025, 0.04, 0.055), roughness=0.42))
+    assign(ground, material("Preview Ground", (0.028, 0.042, 0.058), roughness=0.42))
 
     for name, loc, energy, size, color in (
-        ("Key", (3.8, -5.0, 5.8), 850, 4.0, (1.0, 0.82, 0.62)),
+        ("Key", (3.8, -5.0, 5.8), 900, 4.0, (1.0, 0.84, 0.64)),
         ("Fill", (-3.8, -1.5, 2.6), 420, 3.2, (0.46, 0.70, 1.0)),
-        ("Rim", (0.8, 4.4, 4.4), 620, 2.6, (0.54, 0.8, 1.0)),
+        ("Rim", (0.8, 4.4, 4.4), 700, 2.6, (0.54, 0.8, 1.0)),
     ):
         bpy.ops.object.light_add(type="AREA", location=loc)
         light = bpy.context.object
@@ -478,7 +481,7 @@ def setup_preview():
 
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
-    scene.cycles.samples = 12
+    scene.cycles.samples = 16
     scene.cycles.use_denoising = True
     scene.render.image_settings.file_format = "PNG"
     scene.render.film_transparent = False
@@ -504,7 +507,7 @@ def render_views(key):
     scene.render.resolution_y = 560
     scene.render.resolution_percentage = 100
     views = (
-        ("hero", (3.6, -6.4, 3.3), (0, 0, 0.42), None, 54),
+        ("hero", (3.4, -6.2, 3.0), (0, -0.1, 0.45), None, 56),
         ("front", (0, -9.5, 0.42), (0, 0, 0.42), 4.9, 54),
         ("side", (9.5, 0, 0.42), (0, 0, 0.42), 4.9, 54),
         ("top", (0, 0, 10.0), (0, 0, 0.30), 4.9, 54),
@@ -552,7 +555,7 @@ def roundtrip(key, path):
     height = max(dims)
     tris = len(model.data.loop_triangles)
     print("PICKAXE_ROUNDTRIP", key, "dims", dims, "height", height, "tris", tris, "materials", materials)
-    if abs(height - 3.90) > 0.04:
+    if abs(height - LENGTH) > 0.04:
         raise RuntimeError("%s GLB height drifted to %.3f" % (key, height))
     return {"dims": dims, "height": height, "tris": tris, "materials": materials}
 
