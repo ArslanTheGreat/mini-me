@@ -70,7 +70,9 @@ local SURFACE = -1.5
 local HUB_RADIUS = 300
 local SKY_RADIUS = 430
 local SKY_TOP = 330
-local WATER_BOUNDS = 1990
+-- One ocean from the hub to the far volcano island: the bounds clear every shore plus the
+-- volcano's own 210-stud radius at (1900, -900).
+local WATER_BOUNDS = 2500
 
 -- One uniform scale per biome is shared by the mounted v54 scene and the legacy
 -- Field Guide/NPC mapper. If these drifted apart, an authored waystone could point

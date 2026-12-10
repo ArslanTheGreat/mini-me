@@ -1350,6 +1350,60 @@ local function build_ocean(world: Instance, veins: { Vector3 }): ()
 		terrain.WaterReflectance = 0.28
 	end
 
+	-- One continuous ocean: the terrain water block above is the only swimming surface and
+	-- it now covers the whole map, volcano included. Three huge translucent sheets under it
+	-- give a shallow-to-deep tint from the air without adding a second surface a swimmer
+	-- could stand on: they do not collide and do not answer a raycast.
+	local bands = {
+		{ y = -5.5, color = Color3.fromRGB(104, 216, 216), alpha = 0.7, scale = 0.995 },
+		{ y = -13, color = Color3.fromRGB(32, 138, 170), alpha = 0.78, scale = 0.97 },
+		{ y = -21, color = Color3.fromRGB(12, 64, 98), alpha = 0.86, scale = 0.94 },
+	}
+	for index, band in bands do
+		for column = 0, 1 do
+			for row = 0, 1 do
+				local sizeX = width * band.scale / 2
+				local sizeZ = depth * band.scale / 2
+				local sheet = part(
+					string.format("DepthBand_%d_%d_%d", index, column, row),
+					Vector3.new(sizeX, 0.14, sizeZ),
+					Vector3.new(-sizeX / 2 + sizeX * column, band.y, -sizeZ / 2 + sizeZ * row),
+					band.color,
+					Enum.Material.SmoothPlastic,
+					ocean,
+					false
+				)
+				sheet.Transparency = band.alpha
+				sheet.CanQuery = false
+				sheet.CastShadow = false
+			end
+		end
+	end
+
+	-- A still foam ring on every shore, so the waterline reads from the air and from a boat
+	-- deck. Flat, half transparent and non-colliding: the beach walk is unchanged.
+	for _, island in Layout.islands() do
+		local segments = 18
+		local mid = island.radius + 9
+		local segmentWidth = 2 * mid * math.tan(math.pi / segments) * 1.7
+		for index = 1, segments do
+			local angle = (index - 1) * math.pi * 2 / segments
+			local foam = part(
+				string.format("ShorelineFoam_%s_%02d", island.id, index),
+				Vector3.new(segmentWidth, 0.12, 9),
+				Vector3.new(island.x + math.cos(angle) * mid, 0.1, island.z + math.sin(angle) * mid),
+				WHITE,
+				Enum.Material.SmoothPlastic,
+				ocean,
+				false
+			)
+			foam.Transparency = 0.55
+			foam.CanQuery = false
+			foam.CastShadow = false
+			foam.CFrame = CFrame.new(foam.Position) * CFrame.Angles(0, -angle + math.pi / 2, 0)
+		end
+	end
+
 	local rocks = Random.new(5701)
 	for index = 1, 24 do
 		local angle = rocks:NextNumber(0, math.pi * 2)
