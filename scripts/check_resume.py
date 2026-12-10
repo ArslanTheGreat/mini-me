@@ -4,12 +4,15 @@ Run from the repo root:
 
     python3 scripts/check_resume.py
 
-It prints no secret values, only the key names it found.
+It prints no secret values, only the key names it found. The expected build
+number comes from Configs.luau, and the live place version comes from the feed;
+RESUME.md must name the same live version, so a stale handoff fails here.
 """
 
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -22,6 +25,8 @@ REQUIRED_KEYS = (
 )
 BUILD = ROOT / "projects" / "hidden-gems" / "build" / "Hidden Gems.rbxlx"
 FEED = ROOT / "projects" / "hidden-gems" / "progress.json"
+CONFIGS = ROOT / "projects" / "hidden-gems" / "src" / "shared" / "Configs.luau"
+RESUME = ROOT / "RESUME.md"
 ENV = ROOT / ".env"
 
 
@@ -53,18 +58,27 @@ def main() -> int:
     else:
         print("ok   build file is %.1f MB" % (BUILD.stat().st_size / 1_000_000))
 
+    config_match = re.search(r"buildVersion\s*=\s*(\d+)", CONFIGS.read_text(encoding="utf-8")) if CONFIGS.is_file() else None
+    if not config_match:
+        fail("Configs.luau has no buildVersion")
+        return 1
+    expected_build = int(config_match.group(1))
+
     if not FEED.is_file():
         fail("progress.json is missing")
         return 1
     feed = json.loads(FEED.read_text(encoding="utf-8"))
     build_version = feed.get("build_version")
     place_version = feed.get("place_version")
-    print("ok   feed build %s, place %s" % (build_version, place_version))
-    if build_version != 60:
-        fail("feed build_version is %s, expected 60" % build_version)
+    print("ok   Configs build %d, feed build %s, place %s" % (expected_build, build_version, place_version))
+    if build_version != expected_build:
+        fail("feed build_version is %s, Configs says %d" % (build_version, expected_build))
         errors += 1
-    if not isinstance(place_version, int) or place_version < 242:
-        fail("feed place_version is %s, expected 242 or later" % place_version)
+    if not isinstance(place_version, int):
+        fail("feed place_version is not a number")
+        return 1
+    if not (FEED.parent / "build" / "Hidden Gems.rbxlx").is_file():
+        fail("the feed has no build file next to it")
         errors += 1
 
     checks = feed.get("checks") or []
@@ -74,11 +88,24 @@ def main() -> int:
     else:
         print("ok   the feed records the v%d check" % place_version)
 
-    if (ROOT / "RESUME.md").is_file():
-        print("ok   RESUME.md is present")
-    else:
+    if not RESUME.is_file():
         fail("RESUME.md is missing")
         errors += 1
+    else:
+        resume_text = RESUME.read_text(encoding="utf-8")
+        live = re.search(r"Live place is version \*\*(\d+)\*\*", resume_text)
+        if not live:
+            fail("RESUME.md has no live place version line")
+            errors += 1
+        elif int(live.group(1)) != place_version:
+            fail("RESUME.md says live version %s, the feed says %s" % (live.group(1), place_version))
+            errors += 1
+        else:
+            print("ok   RESUME.md names live version %d" % place_version)
+        stale = re.findall(r"not baked in v(\d+)", resume_text)
+        if stale and stale[0] != str(place_version):
+            fail("RESUME.md names v%s as the current preview version" % stale[0])
+            errors += 1
 
     if errors:
         print("resume check: %d problem(s)" % errors)

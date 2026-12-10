@@ -3,7 +3,7 @@
   "tagline": "An original mining-and-collection adventure across seven island biomes, a continuous deep ocean, a volcano forge, a floating sky island and a three-tier descent.",
   "build_version": 60,
   "place_version": 242,
-  "updated": "2026-12-10T05:24:00Z",
+  "updated": "2026-12-10T08:08:38Z",
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
@@ -257,7 +257,7 @@
     "Endless Descent interaction (2026-12-10, Studio Play, build 59): a drop into the courtyard mouth lands on floor 1 at (33.2, -146.3, -1.8) in state Running, and a drop into floor 1's hole lands on floor 2 at (32.5, -264.3, -2.5) in state Running. A play report then stopped at floor 2, which led to the pad and tube fix below.",
     "Endless Descent Studio pass (2026-12-10): preview built 11,947 parts in Edit, renamed the world to StaticMap and saved the place, so the Edit view is no longer the grey fallback. Captures: captures/endless-descent/32-mouth-dry.jpg, 30-floor-one-dry.jpg and 31-hole-down.jpg.",
     "Endless Descent traversal fix (2026-12-10, place version 240): the lift pads were 6-stud rods instead of flat discs, and the shaft tube ended 5.3 studs above the next floor as a rock collar around the hole, so a run stopped at floor 2. The pads are now flat discs that rest on the floor, the tube meets the next floor's top exactly (a plan spec pins the flush join), and the hole is 5.5 studs wide. The published build checks ok=true with 8 floors, 24 seams and 1,212 parts. Not yet walked past floor 2: Studio was closed for this pass.",
-    "Build 60 published (2026-12-10): place version 242 is live with the rainbow run trail. HTTP 200 from Open Cloud; the gate ran 535 Python tests and all Luau specs. The publish replaced the Studio bake, so the Edit view needs one more preview pass."
+    "Build 60 published (2026-12-10): place version 242 is live with the rainbow run trail. HTTP 200 from Open Cloud; the gate ran 535 Python tests and all Luau specs. The publish replaced the Studio bake, so the Edit view needs one more preview pass. Build sha256 38f712579761e934cfd254e14faa51ef51d498156a7618e3c4c299a3ef33c6c3."
   ],
   "not_proven": [
     "The rebuilt pickaxe was inspected as Blender hero/front/side/top previews and the five GLBs were uploaded as approved Models. No Roblox viewport has seen the new mesh, the repainted MeshParts or the -18/-4 grip. The live place is now version 215 with the rebuilt pickaxe meshes; no viewport has seen them.",

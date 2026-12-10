@@ -26,7 +26,7 @@ Snapshot date: 2026-12-10.
   Geometry: `projects/hidden-gems/src/server/EndlessDescent.luau`.
 - Design note: `docs/hidden-gems-endless-descent.md`.
 
-## Important: the Edit preview is not baked in v240
+## Important: the Edit preview is not baked in v242
 
 The last Studio bake (11,947 parts) was overwritten when later builds were published. The current
 place is the plain Rojo build, so its Edit view is the small grey fallback until someone runs the
