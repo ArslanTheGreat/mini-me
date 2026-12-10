@@ -991,9 +991,10 @@ local function handle_event(raw: string): ()
 	if not gemId or gemId == "" then
 		return
 	end
-	if firstFlag == "1" then
-		return
-	end
+	-- Owner decision, pass 4: the ladder plays on the first find of a gem as well. Main
+	-- holds the portrait card back until this beat has settled, so the order is ladder,
+	-- burst, then the card over the settled reveal.
+	local _ = firstFlag
 	local gem = Mining.by_id(gemId)
 	if not gem then
 		return

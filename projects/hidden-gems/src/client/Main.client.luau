@@ -1869,7 +1869,20 @@ player:GetAttributeChangedSignal("LastFindEvent"):Connect(function()
 	local gem = if gemId ~= "" then Mining.by_id(gemId) else nil
 	if firstFlag == "1" and gem then
 		discoverySound:Play()
-		show_discovery(gem)
+		if Showcase.tier_for_rarity(gem.rarity).sequence then
+			-- The ladder owns the screen first. The portrait card lands on the settled reveal,
+			-- then it is dismissed like any other card, so the two beats never stack.
+			task.spawn(function()
+				local deadline = os.clock() + 10
+				while player:GetAttribute("RevealActive") == true and os.clock() < deadline do
+					task.wait(0.1)
+				end
+				task.wait(0.35)
+				show_discovery(gem)
+			end)
+		else
+			show_discovery(gem)
+		end
 	elseif gem and Showcase.tier_for_rarity(gem.rarity).sequence then
 		-- RarityReveal owns the sequenced beat. A toast here would draw a second
 		-- banner behind its dice and callouts.
