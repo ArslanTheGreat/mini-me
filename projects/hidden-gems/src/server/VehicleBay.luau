@@ -506,6 +506,9 @@ local function build_vehicle(spec: Vehicles.VehicleSpec, at: Vector3): (Model, V
 		local canopy = part("FerryCanopy", Vector3.new(6.2, 0.3, 5.6), at + Vector3.new(0, chassisY + 2.6, -0.5), Color3.fromRGB(238, 246, 246), Enum.Material.Fabric, model)
 		canopy.CanCollide = false
 		weld_to(model, chassis, canopy)
+		-- The skiff is a small powered boat: hull, bow, pontoons and a canopy only, so it
+		-- reads as a workboat beside the sailing ferry.
+		if spec.id ~= "skiff" then
 		-- A real sailing silhouette instead of a floating tea tray: mast, main sail,
 		-- jib and a warm pennant make the ferry readable from every island shore.
 		local mast = part("FerryMast", Vector3.new(0.55, 8.8, 0.55), at + Vector3.new(0, chassisY + 4.4, 2.2), Color3.fromRGB(86, 62, 44), Enum.Material.Wood, model)
@@ -518,6 +521,7 @@ local function build_vehicle(spec: Vehicles.VehicleSpec, at: Vector3): (Model, V
 		jib.CanCollide = false
 		jib.CFrame = jib.CFrame * CFrame.Angles(math.rad(-18), 0, 0)
 		weld_to(model, chassis, jib)
+		end
 		local pennant = part("FerryPennant", Vector3.new(2.4, 0.7, 0.08), at + Vector3.new(0, chassisY + 8.6, 4.3), green, Enum.Material.Neon, model)
 		pennant.CanCollide = false
 		weld_to(model, chassis, pennant)
@@ -876,7 +880,50 @@ local function driveUpdate()
 				end
 				entry.chassis.AssemblyAngularVelocity = Vector3.zero
 				if now - entry.lastOccupied > CLEANUP_SECONDS then
-					entry.model:Destroy()
+					if entry.spec.mode == "water" or entry.spec.mode == "sub" then
+						-- A boat is never deleted at sea. It goes home to a bay of its own kind,
+						-- empty and still, so an abandoned run costs a walk back, not a vehicle.
+						local home = GARAGE_AT
+						for _, bay in bays do
+							if bay.spec.mode == entry.spec.mode then
+								home = bay.at
+								break
+							end
+						end
+						entry.chassis.CFrame = CFrame.new(home + Vector3.new(0, 4, 0))
+						entry.chassis.AssemblyLinearVelocity = Vector3.zero
+						entry.chassis.AssemblyAngularVelocity = Vector3.zero
+						entry.lastOccupied = now
+					else
+						entry.model:Destroy()
+						entry.lastOccupied = now
+					end
+				end
+			end
+		end
+
+		-- No player is stranded at sea. A swimmer far from land with no boat within reach
+		-- gets their own boat brought to them, at the surface, after a short wait.
+		for _, player in Players:GetPlayers() do
+			local entry = spawned[player]
+			if entry and entry.spec.mode == "water" and entry.model.Parent and not entry.seat.Occupant then
+				local character = player.Character
+				local root = character and character:FindFirstChild("HumanoidRootPart")
+				local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+				if root and root:IsA("BasePart") and humanoid and humanoid.Health > 0 then
+					local water = Layout.water()
+					local swimming = root.Position.Y < water.surface - 2
+					local away = (root.Position - entry.chassis.Position).Magnitude > 140
+					local lastRecall = tonumber(player:GetAttribute("BoatRecall")) or 0
+					if swimming and away and now - lastRecall > 6 then
+						player:SetAttribute("BoatRecall", now)
+						-- One boat per player: bring it to open water beside the swimmer.
+						local at = Vector3.new(root.Position.X, water.surface + 3, root.Position.Z)
+						entry.chassis.CFrame = CFrame.new(at)
+						entry.chassis.AssemblyLinearVelocity = Vector3.zero
+						entry.chassis.AssemblyAngularVelocity = Vector3.zero
+						entry.lastOccupied = now
+					end
 				end
 			end
 		end

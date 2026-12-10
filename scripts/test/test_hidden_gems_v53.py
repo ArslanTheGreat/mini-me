@@ -103,7 +103,7 @@ class V53ContractTests(unittest.TestCase):
         self.assertIn("unlockLevel = 8", blueprints)
         self.assertIn('name = "Abyssal Bathysphere"', blueprints)
         self.assertIn('name = "Dune Buggy"', blueprints)
-        self.assertIn('name = "Glass Skiff"', blueprints)
+        self.assertIn('name = "Harbour Skiff"', blueprints)
         self.assertIn('name = "Core Rig"', blueprints)
 
     def test_cards_reach_level_100_and_apply_passives_and_actives(self) -> None:
