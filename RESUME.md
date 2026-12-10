@@ -1,6 +1,6 @@
 # Resume this project in a new chat
 
-This private repo is the memory of the Hidden Gems build. If the old chat is lost, clone this repo
+This public repo is the memory of the Hidden Gems build. If the old chat is lost, clone this repo
 and continue from it. The repo deliberately tracks the working `.env`.
 
 Snapshot date: 2026-12-10. Last commit: `559f086` (branch `main`, pushed).
@@ -95,16 +95,18 @@ python3 scripts/roblox_build.py build --project projects/hidden-gems --lint --te
 `scripts/maintain.py --ack-source` refuses when the feed prose did not change. That is normal: only
 run it after you change a feature line.
 
-## Clone the private repo
+## Clone the repo
 
-Save the GitHub token in Freebuff project settings as `GITHUB_TOKEN`; the shell then has it.
+The repo is **public**, so a new chat reads or clones every file with no token:
+https://github.com/ArslanTheGreat/mini-me
 
 ```bash
-git clone https://x-access-token:$GITHUB_TOKEN@github.com/ArslanTheGreat/mini-me.git
+git clone https://github.com/ArslanTheGreat/mini-me.git
 cd mini-me
 ```
 
-**Token trap:** the `GITHUB_TOKEN` inside `.env` is refused by GitHub ("Invalid username or
+A push still needs a token. Save it in Freebuff project settings as `GITHUB_TOKEN`; the shell then
+has it. **Token trap:** the `GITHUB_TOKEN` inside `.env` is refused by GitHub ("Invalid username or
 token"). Use the shell variable, not the file:
 
 ```bash
@@ -161,6 +163,9 @@ replaces the bake, so the `static edit-view map` check is expected to fail until
 - Feed: `projects/hidden-gems/progress.json`.
 - Captures: `projects/hidden-gems/captures/{crown-isle,playtest,showcase}/`; older sets in
   `captures/` at the repo root.
+- Completeness check for a new chat: `git ls-files | wc -l` returns **898**, and `git status -sb`
+  is clean and level with `origin/main`. The published build, the Crown captures, the playtest
+  clip and `.env` are all tracked.
 
 ## What is not in the repo
 
@@ -181,6 +186,7 @@ replaces the bake, so the `static edit-view map` check is expected to fail until
 
 ## Warning
 
-The repo holds live keys and is private. If it is ever shared or made public, rotate every key in
-`.env` and commit the new file. `.env` is tracked on purpose even though `.gitignore` lists it; do
-not `git rm --cached` it unless you have another copy of the keys.
+The repo is public and tracks `.env`, so every live key in it is world-readable: Roblox, GitHub,
+Anthropic, DeepSeek, Moonshot, Discord and YouTube. The operator chose this on 2026-12-10 so other
+chats can read every file. Rotate the keys in the provider consoles if that changes. Keep `.env`
+tracked; do not `git rm --cached` it unless you have another copy of the keys.
