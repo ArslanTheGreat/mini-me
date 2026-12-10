@@ -75,6 +75,13 @@ local TAPERED = Enum.RollOffMode.InverseTapered
 local STORE_NAME = "HiddenGems_v1"
 local SAVE_INTERVAL = Configs.saveInterval
 local DEPOSIT_HITS = Configs.depositHits
+
+-- A vein is a cluster, not a block. The target core is one slim faceted body; eight shards
+-- fan out of it and three rock jaws grip the base, so the seam reads as growing out of the
+-- ground instead of standing on it like a dropped prop. These live here because
+-- paint_deposit (which runs first on every respawn) resets the core to these numbers.
+local CORE_SIZE = Vector3.new(1.15, 4.15, 1.15)
+local CORE_LIFT = 2.0
 local SWING_COOLDOWN = Configs.swingCooldown
 local MINE_RANGE = Configs.mineRange
 local RESPAWN_MIN = Configs.respawnMin
@@ -178,6 +185,9 @@ type Deposit = {
 	tier: string?,
 	material: string,
 	baseColor: Color3,
+	-- The decorative shard cluster around the target core. Cosmetic only: the core
+	-- stays the mining target, the hit-bar anchor and the glow light's parent.
+	shards: { Part },
 	-- v58 marine/Ignis seam metadata. The normal Atlas gem is still awarded for the
 	-- existing collection; the codex records the exclusive formation name.
 	abyssZone: string?,
@@ -688,8 +698,15 @@ local function paint_deposit(deposit: Deposit, rarity: string)
 	deposit.baseColor = color
 	deposit.core.Color = color
 	deposit.core.Material = Enum.Material.Glass
-	deposit.core.Size = Vector3.new(2.6, 4.6, 2.6)
+	deposit.core.Size = CORE_SIZE
 	deposit.core.Transparency = 0
+	-- The shards take the vein colour with a little white in the tips, so a Legendary
+	-- seam reads different from a Common one from across the quarry.
+	for index, shard in deposit.shards do
+		shard.Color = color:Lerp(Color3.new(1, 1, 1), 0.16 + (index % 3) * 0.08)
+		shard.Material = Enum.Material.Glass
+		shard.Transparency = 0.1 + (index % 4) * 0.05
+	end
 	deposit.core:SetAttribute("VeinActive", true)
 	deposit.core:SetAttribute("Mineable", true)
 	deposit.core:SetAttribute("HitsRemaining", DEPOSIT_HITS)
@@ -819,7 +836,7 @@ end
 
 local function flash(deposit: Deposit)
 	deposit.core.Color = Color3.new(1, 1, 1)
-	local baseSize = Vector3.new(2.6, 4.6, 2.6)
+	local baseSize = deposit.core.Size
 	deposit.core.Size = baseSize * 1.08
 	TweenService:Create(
 		deposit.core,
@@ -946,6 +963,12 @@ local function award_deposit(player: Player, deposit: Deposit)
 	state.dirty = true
 	local museEvent = add_muse_bond(state)
 	publish(player, state)
+	-- Where this find happened, so the client can put its spotlight on the seam that
+	-- broke instead of guessing from the player's own position.
+	player:SetAttribute(
+		"LastFindSpot",
+		string.format("%.1f|%.1f|%.1f", deposit.core.Position.X, deposit.core.Position.Y, deposit.core.Position.Z)
+	)
 	if museEvent then
 		player:SetAttribute("MuseEvent", museEvent)
 	end
@@ -1505,42 +1528,96 @@ local function build_cave_props(parent: Instance): Folder
 	return folder
 end
 
+-- A bounded tilt from the ground normal. A slope tips the cluster; a cliff face is
+-- clamped so a vein can never end up lying on its side and out of reach of the hit ray.
+local function surface_tilt(normal: Vector3?): (number, number)
+	if not normal or normal.Magnitude < 0.01 then
+		return 0, 0
+	end
+	local unit = normal.Unit
+	local pitch = math.clamp(math.asin(math.clamp(unit.Z, -1, 1)), -0.2, 0.2)
+	local roll = math.clamp(-math.asin(math.clamp(unit.X, -1, 1)), -0.2, 0.2)
+	return pitch, roll
+end
+
 local function make_deposit(position: Vector3, parent: Instance, territory: string, tier: string?, abyss: { zone: string, gem: string, color: { number }, kind: string }?): Deposit
 	local model = Instance.new("Model")
 	model.Name = "CrystalVein"
 	model:SetAttribute("TerritoryId", territory)
 	model.Parent = parent
 
+	-- Yaw and tilt come from the placement, so two neighbouring seams never lean the
+	-- same way. The ray ignores the vein model itself, so the cluster cannot find itself.
+	local yaw = math.rad((math.abs(position.X * 37 + position.Z * 23)) % 360)
+	local tiltX, tiltZ = 0, 0
+	local okNormal, normal = pcall(function()
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		params.FilterDescendantsInstances = { model }
+		params.IgnoreWater = true
+		local result = workspace:Raycast(position + Vector3.new(0, 6, 0), Vector3.new(0, -18, 0), params)
+		return if result then result.Normal else nil
+	end)
+	if okNormal then
+		tiltX, tiltZ = surface_tilt(normal)
+	end
+	local cluster = CFrame.new(position) * CFrame.Angles(0, yaw, 0) * CFrame.Angles(tiltX, 0, tiltZ)
+
 	local core = make_part(
-		Vector3.new(2.6, 4.6, 2.6),
-		position + Vector3.new(0, 2.3, 0),
+		CORE_SIZE,
+		position,
 		Color3.fromRGB(122, 220, 190),
 		Enum.Material.Glass,
 		model
 	)
 	core.Name = "Core"
 	core.CanCollide = false
+	core.CFrame = cluster * CFrame.new(0, CORE_LIFT, 0) * CFrame.Angles(0, math.rad(24), 0)
 
 	local rock = make_part(
-		Vector3.new(5.2, 1.1, 5.2),
-		position + Vector3.new(0, 0.4, 0),
+		Vector3.new(4.6, 1.0, 4.6),
+		position,
 		Color3.fromRGB(70, 74, 88),
 		Enum.Material.Slate,
 		model
 	)
 	rock.Name = "Base"
 	rock.CanCollide = true
+	rock.CFrame = cluster * CFrame.new(0, 0.3, 0)
 
-	-- Surface seams grow out of a broken outcrop instead of sitting on the grass like
-	-- a dropped prop. The host rocks leave the luminous core and its front readable.
+	local shards: { Part } = {}
+	for shardIndex = 1, 8 do
+		local angle = (shardIndex - 1) / 8 * math.pi * 2 + 0.35
+		local radius = 0.9 + (shardIndex % 3) * 0.24
+		local height = 1.1 + (shardIndex % 4) * 0.44
+		local width = 0.28 + (shardIndex % 2) * 0.12
+		local shard = make_part(
+			Vector3.new(width, height, width),
+			position,
+			Color3.fromRGB(180, 200, 210),
+			Enum.Material.Glass,
+			model
+		)
+		shard.Name = "Shard_" .. shardIndex
+		shard.CanCollide = false
+		shard.Transparency = 0.16
+		local outward = math.rad(14 + (shardIndex % 3) * 6)
+		shard.CFrame = cluster
+			* CFrame.new(math.cos(angle) * radius, 0.45 + height * 0.5, math.sin(angle) * radius)
+			* CFrame.Angles(math.cos(angle) * outward, angle, -math.sin(angle) * outward)
+		table.insert(shards, shard)
+	end
+
+	-- Two rock jaws grip the cluster. They sit below the core's midpoint, so the glowing
+	-- crystal stays readable from the swing distance and the seam no longer floats.
 	for index, data in ipairs({
-		{ offset = Vector3.new(-2.8, 1.4, 0.8), size = Vector3.new(2.8, 3.4, 2.8), yaw = 18 },
-		{ offset = Vector3.new(2.9, 1.1, -0.7), size = Vector3.new(2.4, 2.8, 2.5), yaw = -24 },
-		{ offset = Vector3.new(0.2, 1.8, -2.2), size = Vector3.new(3.0, 3.8, 2.2), yaw = 8 },
+		{ offset = Vector3.new(-1.9, 0.9, 0.6), size = Vector3.new(2.6, 2.4, 2.4), yaw = 18 },
+		{ offset = Vector3.new(1.9, 0.7, -0.5), size = Vector3.new(2.2, 2.0, 2.2), yaw = -24 },
+		{ offset = Vector3.new(0.1, 0.5, -1.5), size = Vector3.new(2.4, 1.7, 1.9), yaw = 8 },
 	}) do
 		local host = make_part(
 			data.size,
-			position + data.offset,
+			position,
 			Color3.fromRGB(62 + index * 5, 66 + index * 4, 70 + index * 3),
 			Enum.Material.Rock,
 			model
@@ -1548,28 +1625,8 @@ local function make_deposit(position: Vector3, parent: Instance, territory: stri
 		host.Name = "Outcrop_" .. index
 		host.CanCollide = true
 		host:SetAttribute("HostRock", true)
-		host.CFrame = host.CFrame * CFrame.Angles(math.rad(index * 3), math.rad(data.yaw), math.rad(index * 2))
+		host.CFrame = cluster * CFrame.new(data.offset) * CFrame.Angles(math.rad(index * 3), math.rad(data.yaw), math.rad(index * 2))
 	end
-
-	local shardLeft = make_part(
-		Vector3.new(1.1, 2.4, 1.1),
-		position + Vector3.new(-2.1, 1.6, 0.4),
-		Color3.fromRGB(180, 200, 210),
-		Enum.Material.Glass,
-		model
-	)
-	shardLeft.CanCollide = false
-	shardLeft.CFrame = shardLeft.CFrame * CFrame.Angles(0, 0, math.rad(18))
-
-	local shardRight = make_part(
-		Vector3.new(1.0, 2.0, 1.0),
-		position + Vector3.new(2.0, 1.3, -0.5),
-		Color3.fromRGB(180, 200, 210),
-		Enum.Material.Glass,
-		model
-	)
-	shardRight.CanCollide = false
-	shardRight.CFrame = shardRight.CFrame * CFrame.Angles(0, 0, math.rad(-22))
 
 	local light = Instance.new("PointLight")
 	light.Range = 16
@@ -1649,6 +1706,7 @@ local function make_deposit(position: Vector3, parent: Instance, territory: stri
 
 	local deposit: Deposit = {
 		core = core,
+		shards = shards,
 		light = light,
 		sparkles = sparkles,
 		burst = burst,
