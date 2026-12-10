@@ -537,6 +537,163 @@ end
 
 -- --------------------------------------------------------------------------- public
 
+-- --------------------------------------------------------------------------- trail
+
+-- The cone is a stepped shell, so the climb is a spiral of shallow basalt treads: three
+-- tiers of 150 degrees each, 9 studs wide, from the beach edge to the crater rim. Walking
+-- it is a real path, and the same path runs back down to the beach.
+local TRAIL_START = 202
+local TRAIL_END = 62
+local TRAIL_TURNS = 1.25
+local TRAIL_TREADS = 66
+local TRAIL_WIDTH = 9
+
+local function surface_height(radius: number): number
+	return ((BASE_RADIUS - radius) / STEP_RADIUS + 1) * STEP_RISE - 1.5
+end
+
+local function trail_point(t: number): Vector3
+	local radius = TRAIL_START + (TRAIL_END - TRAIL_START) * t
+	local angle = HUB_ANGLE + TAU * 0.5 + TRAIL_TURNS * TAU * t
+	return Vector3.new(CENTRE.X + math.cos(angle) * radius, surface_height(radius) + 0.6, CENTRE.Z + math.sin(angle) * radius)
+end
+
+local function build_trail(isle: Folder, blocks: { number }): ()
+	local trail = folder(isle, "VolcanoTrail")
+	local points: { Vector3 } = {}
+	for index = 0, TRAIL_TREADS do
+		points[index + 1] = trail_point(index / TRAIL_TREADS)
+	end
+
+	local glowAt: { [number]: boolean } = { [10] = true, [30] = true, [52] = true }
+	local posts: { BasePart } = {}
+	for index = 1, #points - 1 do
+		local from, to = points[index], points[index + 1]
+		local mid = (from + to) / 2
+		local tread = part(
+			string.format("TrailTread_%02d", index),
+			Vector3.new(TRAIL_WIDTH, 1.2, (to - from).Magnitude + 2),
+			mid,
+			if index % 3 == 0 then BASALT_LIGHT else BASALT,
+			Enum.Material.Basalt,
+			trail,
+			true
+		)
+		-- lookAt gives the tread both heading and pitch, so the path follows the cone.
+		tread.CFrame = CFrame.lookAt(mid, to)
+		blocks[1] += 1
+
+		-- Ash dusting on every fourth tread breaks the run of black rock.
+		if index % 4 == 0 then
+			local dust = part(string.format("TrailAsh_%02d", index), Vector3.new(TRAIL_WIDTH - 1.6, 0.2, 6), mid + Vector3.new(0, 0.7, 0), ASH, Enum.Material.Sand, trail, false)
+			dust.CFrame = CFrame.lookAt(mid + Vector3.new(0, 0.7, 0), to)
+			dust.CanQuery = false
+			dust.CastShadow = false
+			blocks[1] += 1
+		end
+
+		-- A warm glow line where the trail passes a seam, so the path reads at night.
+		if glowAt[index] then
+			local glow = part(string.format("TrailGlow_%02d", index), Vector3.new(TRAIL_WIDTH - 2, 0.25, 1.6), mid + Vector3.new(0, 0.75, 0), LAVA, Enum.Material.Neon, trail, false)
+			glow.CFrame = CFrame.lookAt(mid + Vector3.new(0, 0.75, 0), to)
+			glow.CanQuery = false
+			glow.CastShadow = false
+			local light = Instance.new("PointLight")
+			light.Color = LAVA
+			light.Range = 18
+			light.Brightness = 1.4
+			light.Parent = glow
+			blocks[1] += 1
+		end
+
+		-- Rope posts on the landward side, every third tread, with a handrail between them.
+		if index % 3 == 1 then
+			local inward = Vector3.new(CENTRE.X - mid.X, 0, CENTRE.Z - mid.Z).Unit
+			local postAt = mid + inward * (TRAIL_WIDTH / 2 - 0.7) + Vector3.new(0, 2.2, 0)
+			local post = part(string.format("TrailPost_%02d", index), Vector3.new(0.8, 4.4, 0.8), postAt, ROPE, Enum.Material.Wood, trail, false)
+			post.CanQuery = false
+			blocks[1] += 1
+			if #posts > 0 then
+				local prev = posts[#posts]
+				local span = (postAt - prev.Position).Magnitude
+				local rail = part(string.format("TrailRail_%02d", index), Vector3.new(0.3, 0.3, span), (postAt + prev.Position) / 2 + Vector3.new(0, 1.7, 0), ROPE, Enum.Material.Wood, trail, false)
+				rail.CFrame = CFrame.lookAt((postAt + prev.Position) / 2 + Vector3.new(0, 1.7, 0), postAt + Vector3.new(0, 1.7, 0))
+				rail.CanQuery = false
+				blocks[1] += 1
+			end
+			table.insert(posts, post)
+		end
+	end
+
+	-- The rim landing, so the last tread meets flat rock at the crater edge.
+	local landing = points[#points]
+	local pad = part("TrailLanding", Vector3.new(16, 1, 16), landing + Vector3.new(0, -0.1, 0), BASALT_LIGHT, Enum.Material.Basalt, trail, true)
+	pad.CanQuery = true
+	blocks[1] += 1
+	isle:SetAttribute("TrailTreads", #points - 1)
+	isle:SetAttribute("TrailStart", Vector3.new(TRAIL_START, 0, 0))
+	isle:SetAttribute("TrailEnd", landing)
+end
+
+-- --------------------------------------------------------------------------- beacon
+
+-- From the harbour the island is 1100 studs away and the fog eats it. A lit ember column
+-- and a warm rim ring rise above the fog line, so the silhouette still reads as a volcano.
+local function build_beacon(isle: Folder, blocks: { number }): ()
+	local beacon = folder(isle, "VolcanoBeacon")
+	local base = Vector3.new(CENTRE.X, terrace_top(STEP_COUNT - CRATER_RINGS), CENTRE.Z)
+	local column = part("EmberColumn", Vector3.new(10, 220, 10), base + Vector3.new(0, 132, 0), LAVA, Enum.Material.Neon, beacon, false)
+	column.Shape = Enum.PartType.Cylinder
+	column.CFrame = CFrame.new(base + Vector3.new(0, 132, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	column.Transparency = 0.72
+	column.CanQuery = false
+	column.CastShadow = false
+	blocks[1] += 1
+
+	local core = part("EmberCore", Vector3.new(4, 236, 4), base + Vector3.new(0, 132, 0), LAVA_CORE, Enum.Material.Neon, beacon, false)
+	core.Shape = Enum.PartType.Cylinder
+	core.CFrame = CFrame.new(base + Vector3.new(0, 132, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	core.Transparency = 0.35
+	core.CanQuery = false
+	core.CastShadow = false
+	blocks[1] += 1
+
+	local plume = Instance.new("ParticleEmitter")
+	plume.Name = "SmokePlume"
+	plume.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	plume.Color = ColorSequence.new(Color3.fromRGB(58, 52, 54), Color3.fromRGB(24, 22, 24))
+	plume.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 9), NumberSequenceKeypoint.new(1, 34) })
+	plume.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.45), NumberSequenceKeypoint.new(1, 1) })
+	plume.Lifetime = NumberRange.new(6, 10)
+	plume.Rate = 12
+	plume.Speed = NumberRange.new(14, 22)
+	plume.SpreadAngle = Vector2.new(9, 9)
+	plume.LightEmission = 0.35
+	plume.Parent = column
+
+	-- A warm ring on the crater rim, above the fog line from the harbour.
+	local rimTop = terrace_top(STEP_COUNT - CRATER_RINGS)
+	local rimRadius = terrace_radius(STEP_COUNT - CRATER_RINGS) + 3
+	local segments = 16
+	for index = 1, segments do
+		local angle = index * (TAU / segments)
+		local glow = part(
+			string.format("RimGlow_%02d", index),
+			Vector3.new(9, 0.8, 3),
+			Vector3.new(CENTRE.X + math.cos(angle) * rimRadius, rimTop + 1.2, CENTRE.Z + math.sin(angle) * rimRadius),
+			LAVA,
+			Enum.Material.Neon,
+			beacon,
+			false
+		)
+		glow.CFrame = CFrame.new(glow.Position) * CFrame.Angles(0, -angle + math.pi / 2, 0)
+		glow.CanQuery = false
+		glow.CastShadow = false
+		blocks[1] += 1
+	end
+	isle:SetAttribute("BeaconTop", base.Y + 250)
+end
+
 function VolcanoIsle.build(parent: Instance, _templates: any, _options: Options?): Build
 	local isle = folder(parent, "VolcanoIsle")
 	isle:SetAttribute("Volcano", true)
@@ -550,6 +707,8 @@ function VolcanoIsle.build(parent: Instance, _templates: any, _options: Options?
 	build_crater(isle, blocks)
 	build_beach(isle, blocks)
 	build_shoreline(isle, blocks)
+	build_trail(isle, blocks)
+	build_beacon(isle, blocks)
 	local veins = build_seams(isle, blocks)
 
 	isle:SetAttribute("Blocks", blocks[1])
