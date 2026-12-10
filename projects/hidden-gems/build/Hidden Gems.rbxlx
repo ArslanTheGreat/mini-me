@@ -2488,6 +2488,252 @@ return Configs
       </Item>
       <Item class="ModuleScript" referent="16">
         <Properties>
+          <string name="Name">CrownPlan</string>
+          <string name="Source"><![CDATA[--!strict
+-- Pure plan for Crown Isle, the floating terraced crater west of Skyreach.
+--
+-- The island is one circle with four grass terraces that step down into a cloud
+-- crater. A long bridge joins the east rim to Skyreach; a processional ramp cuts
+-- through the terraces to the crater lip, then a cloud bridge reaches the Endless
+-- Descent headframe in the centre. The data is pure so the server builder and the
+-- headless spec share one set of radii, heights and seam spots.
+
+export type Vec = { x: number, y: number, z: number }
+
+export type Terrace = {
+	id: string,
+	name: string,
+	-- Walkable ring: the inner edge is nearer the crater.
+	inner: number,
+	outer: number,
+	top: number,
+}
+
+export type VeinSpot = {
+	id: string,
+	angle: number,
+	radius: number,
+	top: number,
+}
+
+export type Bridge = {
+	z: number,
+	width: number,
+	top: number,
+	-- East end on Skyreach, west end on the Crown rim.
+	startX: number,
+	endX: number,
+}
+
+local CENTER: Vec = { x = -1150, y = 330, z = 0 }
+local RADIUS = 340
+local CRATER_RADIUS = 130
+local CRATER_FLOOR = 296
+local PROCESS_ANGLE = 0 -- east; the bridge and the way down share one sightline
+
+-- Rings overlap by four studs so no seam opens between two levels. The outer ring
+-- is the market lawn; each lower ring is a tree terrace; the lip is stone.
+local TERRACES: { Terrace } = {
+	{ id = "crown", name = "Crown Lawn", inner = 248, outer = RADIUS, top = 330 },
+	{ id = "upper", name = "Upper Green", inner = 202, outer = 252, top = 322 },
+	{ id = "middle", name = "Middle Green", inner = 162, outer = 206, top = 314 },
+	{ id = "lip", name = "Crater Lip", inner = 128, outer = 166, top = 306 },
+}
+
+local BRIDGE: Bridge = { z = 0, width = 18, top = 330, startX = -430, endX = -810 }
+
+-- A paved market shelf on the west side. It covers the terraces under it, like the
+-- stone apron in the reference image.
+local PLAZA = { x = CENTER.x - 245, z = CENTER.z, y = 330, w = 200, d = 132 }
+
+-- Eight seams, all on a terrace top, clear of the processional line and the market.
+local VEINS: { VeinSpot } = {
+	{ id = "crown_seam_dawn", angle = 25, radius = 300, top = 330 },
+	{ id = "crown_seam_dusk", angle = 335, radius = 300, top = 330 },
+	{ id = "crown_seam_market", angle = 215, radius = 300, top = 330 },
+	{ id = "crown_seam_north", angle = 100, radius = 225, top = 322 },
+	{ id = "crown_seam_south", angle = 260, radius = 225, top = 322 },
+	{ id = "crown_seam_west", angle = 135, radius = 185, top = 314 },
+	{ id = "crown_seam_east", angle = 20, radius = 185, top = 314 },
+	{ id = "crown_seam_rain", angle = 300, radius = 185, top = 314 },
+}
+
+local ARRIVAL: Vec = { x = -415, y = 332, z = 0 }
+local GATE: Vec = { x = -798, y = 330, z = 0 }
+local QUARRY_PORTAL: Vec = { x = -62, y = 0, z = 48 }
+
+local CrownPlan = {}
+
+function CrownPlan.center(): Vec
+	return { x = CENTER.x, y = CENTER.y, z = CENTER.z }
+end
+
+function CrownPlan.radius(): number
+	return RADIUS
+end
+
+function CrownPlan.crater_radius(): number
+	return CRATER_RADIUS
+end
+
+function CrownPlan.crater_floor(): number
+	return CRATER_FLOOR
+end
+
+function CrownPlan.terraces(): { Terrace }
+	return TERRACES
+end
+
+function CrownPlan.mouth(): Vec
+	return { x = CENTER.x, y = CRATER_FLOOR, z = CENTER.z }
+end
+
+function CrownPlan.bridge(): Bridge
+	return BRIDGE
+end
+
+function CrownPlan.plaza(): { x: number, z: number, y: number, w: number, d: number }
+	return PLAZA
+end
+
+function CrownPlan.veins(): { VeinSpot }
+	return VEINS
+end
+
+function CrownPlan.vein_position(spot: VeinSpot): Vec
+	local angle = math.rad(spot.angle)
+	return {
+		x = CENTER.x + math.cos(angle) * spot.radius,
+		y = spot.top,
+		z = CENTER.z + math.sin(angle) * spot.radius,
+	}
+end
+
+function CrownPlan.arrival(): Vec
+	return ARRIVAL
+end
+
+function CrownPlan.gate(): Vec
+	return GATE
+end
+
+function CrownPlan.quarry_portal(): Vec
+	return QUARRY_PORTAL
+end
+
+function CrownPlan.process_angle(): number
+	return PROCESS_ANGLE
+end
+
+-- A point on the processional line, used by the builder for ramps and rails and by
+-- the validator to keep seams off the walkway.
+function CrownPlan.process_point(radius: number, top: number): Vec
+	return {
+		x = CENTER.x + math.cos(math.rad(PROCESS_ANGLE)) * radius,
+		y = top,
+		z = CENTER.z + math.sin(math.rad(PROCESS_ANGLE)) * radius,
+	}
+end
+
+local function terrace_for_radius(radius: number, top: number): Terrace?
+	for _, terrace in TERRACES do
+		if radius >= terrace.inner and radius <= terrace.outer and math.abs(terrace.top - top) < 0.01 then
+			return terrace
+		end
+	end
+	return nil
+end
+
+local function inside_plaza(x: number, z: number, margin: number): boolean
+	return x >= PLAZA.x - PLAZA.w / 2 - margin
+		and x <= PLAZA.x + PLAZA.w / 2 + margin
+		and z >= PLAZA.z - PLAZA.d / 2 - margin
+		and z <= PLAZA.z + PLAZA.d / 2 + margin
+end
+
+function CrownPlan.validate(): { string }
+	local problems: { string } = {}
+	if RADIUS <= CRATER_RADIUS + 100 then
+		table.insert(problems, "the crown needs a wide walkable rim")
+	end
+	if CRATER_FLOOR >= TERRACES[#TERRACES].top then
+		table.insert(problems, "the crater is not below the lip")
+	end
+	local previous = math.huge
+	for _, terrace in TERRACES do
+		if terrace.inner >= terrace.outer then
+			table.insert(problems, terrace.id .. " has an inverted ring")
+		end
+		if terrace.outer > RADIUS + 0.01 then
+			table.insert(problems, terrace.id .. " leaves the crown")
+		end
+		if terrace.top >= previous then
+			table.insert(problems, terrace.id .. " does not step down toward the crater")
+		end
+		previous = terrace.top
+	end
+	if BRIDGE.endX >= BRIDGE.startX then
+		table.insert(problems, "the bridge does not run from Skyreach to the crown")
+	end
+	if math.abs(BRIDGE.startX - (-430)) > 1 then
+		table.insert(problems, "the bridge start is not on the Skyreach rim")
+	end
+	if math.abs(BRIDGE.endX - (CENTER.x + RADIUS)) > 1 then
+		table.insert(problems, "the bridge end is not on the crown rim")
+	end
+	if BRIDGE.width < 12 then
+		table.insert(problems, "the bridge is too narrow for a party")
+	end
+	if BRIDGE.top ~= TERRACES[1].top then
+		table.insert(problems, "the bridge does not meet the crown lawn")
+	end
+	local mouth = CrownPlan.mouth()
+	if math.abs(mouth.x - CENTER.x) > 0.01 or math.abs(mouth.z - CENTER.z) > 0.01 then
+		table.insert(problems, "the descent mouth is not in the crater centre")
+	end
+	if mouth.y ~= CRATER_FLOOR then
+		table.insert(problems, "the descent mouth is not on the crater floor")
+	end
+	local seen: { [string]: boolean } = {}
+	for _, spot in VEINS do
+		if seen[spot.id] then
+			table.insert(problems, "duplicate seam id " .. spot.id)
+		end
+		seen[spot.id] = true
+		local at = CrownPlan.vein_position(spot)
+		if spot.radius <= CRATER_RADIUS or spot.radius >= RADIUS then
+			table.insert(problems, spot.id .. " is not on a walkable terrace")
+		end
+		if not terrace_for_radius(spot.radius, spot.top) then
+			table.insert(problems, spot.id .. " has no terrace under it")
+		end
+		if inside_plaza(at.x, at.z, 12) then
+			table.insert(problems, spot.id .. " is inside the market")
+		end
+		local dx = at.x - CENTER.x
+		local dz = at.z - CENTER.z
+		local walkX = math.cos(math.rad(PROCESS_ANGLE))
+		local walkZ = math.sin(math.rad(PROCESS_ANGLE))
+		local offLine = math.abs(dx * walkZ - dz * walkX)
+		if offLine < 14 then
+			table.insert(problems, spot.id .. " blocks the processional way")
+		end
+	end
+	if #VEINS < 6 then
+		table.insert(problems, "the crown needs at least six seams")
+	end
+	if inside_plaza(ARRIVAL.x, ARRIVAL.z, 0) then
+		table.insert(problems, "the arrival point is inside the market")
+	end
+	return problems
+end
+
+return CrownPlan
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="17">
+        <Properties>
           <string name="Name">Cutscenes</string>
           <string name="Source"><![CDATA[--!strict
 -- Pure shot-by-shot cutscene data. The client owns camera tweens and HUD restoration;
@@ -2682,7 +2928,7 @@ return Cutscenes
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="17">
+      <Item class="ModuleScript" referent="18">
         <Properties>
           <string name="Name">DayCycle</string>
           <string name="Source"><![CDATA[--!strict
@@ -2868,7 +3114,7 @@ return DayCycle
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="18">
+      <Item class="ModuleScript" referent="19">
         <Properties>
           <string name="Name">Deepworks</string>
           <string name="Source"><![CDATA[--!strict
@@ -3134,17 +3380,17 @@ return Deepworks
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="19">
+      <Item class="ModuleScript" referent="20">
         <Properties>
           <string name="Name">DescentPlan</string>
           <string name="Source"><![CDATA[--!strict
--- Pure Endless Descent layout: the deep mine shaft under the quarry courtyard.
+-- Pure Endless Descent layout: the deep mine shaft under Crown Isle's crater.
 --
--- The mouth is a round hole beside the spawn ring, clear of the six quarry veins, the
--- shop pad and the expedition gates. Eight floors are authored here; `floor_for_index`
--- keeps producing a valid deeper floor for any index, so the server can cut more floors
--- without a data change. The headless spec proves the floors stay ordered, keep their
--- vein spots inside the walkable ring, and get richer with depth.
+-- The mouth is the round cloud platform at the centre of the floating crown. Eight
+-- floors are authored here; `floor_for_index` keeps producing a valid deeper floor for
+-- any index, so the server can cut more floors without a data change. The headless spec
+-- proves the floors stay ordered, keep their vein spots inside the walkable ring, and
+-- get richer with depth.
 
 export type Vec = { x: number, y: number, z: number }
 
@@ -3161,7 +3407,10 @@ export type Floor = {
 	landing: Vec,
 }
 
-local MOUTH: Vec = { x = 20, y = 0, z = -15 }
+local CrownPlan = require("./CrownPlan")
+-- One source for the crater centre and floor. The mouth is not a quarry prop any more:
+-- the island builder and the descent builder now point at the same CrownPlan values.
+local MOUTH: Vec = CrownPlan.mouth()
 local MOUTH_RADIUS = 8.5
 local HOLE_RADIUS = 5.5
 local FIRST_Y = -150
@@ -3328,7 +3577,7 @@ return DescentPlan
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="20">
+      <Item class="ModuleScript" referent="21">
         <Properties>
           <string name="Name">Discoveries</string>
           <string name="Source"><![CDATA[--!strict
@@ -3931,7 +4180,7 @@ return Discoveries
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="21">
+      <Item class="ModuleScript" referent="22">
         <Properties>
           <string name="Name">IKMath</string>
           <string name="Source"><![CDATA[--!strict
@@ -3996,7 +4245,7 @@ return IKMath
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="22">
+      <Item class="ModuleScript" referent="23">
         <Properties>
           <string name="Name">Juice</string>
           <string name="Source"><![CDATA[--!strict
@@ -4066,7 +4315,7 @@ return Juice
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="23">
+      <Item class="ModuleScript" referent="24">
         <Properties>
           <string name="Name">Mining</string>
           <string name="Source"><![CDATA[--!strict
@@ -4464,7 +4713,7 @@ return Mining
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="24">
+      <Item class="ModuleScript" referent="25">
         <Properties>
           <string name="Name">MuseGirl</string>
           <string name="Source"><![CDATA[--!strict
@@ -4701,7 +4950,7 @@ return MuseGirl
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="25">
+      <Item class="ModuleScript" referent="26">
         <Properties>
           <string name="Name">MuseLayout</string>
           <string name="Source"><![CDATA[--!strict
@@ -4819,7 +5068,7 @@ return MuseLayout
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="26">
+      <Item class="ModuleScript" referent="27">
         <Properties>
           <string name="Name">MuseSpotlight</string>
           <string name="Source"><![CDATA[--!strict
@@ -4843,7 +5092,7 @@ return MuseSpotlight
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="27">
+      <Item class="ModuleScript" referent="28">
         <Properties>
           <string name="Name">Muses</string>
           <string name="Source"><![CDATA[--!strict
@@ -5195,7 +5444,7 @@ return Muses
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="28">
+      <Item class="ModuleScript" referent="29">
         <Properties>
           <string name="Name">Mythicals</string>
           <string name="Source"><![CDATA[--!strict
@@ -5376,7 +5625,7 @@ return Mythicals
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="29">
+      <Item class="ModuleScript" referent="30">
         <Properties>
           <string name="Name">OriginalAssets</string>
           <string name="Source"><![CDATA[--!strict
@@ -5459,7 +5708,7 @@ return OriginalAssets
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="30">
+      <Item class="ModuleScript" referent="31">
         <Properties>
           <string name="Name">Persistence</string>
           <string name="Source"><![CDATA[--!strict
@@ -5784,7 +6033,7 @@ return Persistence
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="31">
+      <Item class="ModuleScript" referent="32">
         <Properties>
           <string name="Name">PropAssets</string>
           <string name="Source"><![CDATA[--!strict
@@ -5858,7 +6107,7 @@ return PropAssets
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="32">
+      <Item class="ModuleScript" referent="33">
         <Properties>
           <string name="Name">SaveRules</string>
           <string name="Source"><![CDATA[--!strict
@@ -5884,7 +6133,7 @@ return SaveRules
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="33">
+      <Item class="ModuleScript" referent="34">
         <Properties>
           <string name="Name">SceneryAssets</string>
           <string name="Source"><![CDATA[--!strict
@@ -5953,7 +6202,7 @@ return SceneryAssets
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="34">
+      <Item class="ModuleScript" referent="35">
         <Properties>
           <string name="Name">Sfx</string>
           <string name="Source"><![CDATA[--!strict
@@ -6040,7 +6289,7 @@ return Sfx
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="35">
+      <Item class="ModuleScript" referent="36">
         <Properties>
           <string name="Name">Showcase</string>
           <string name="Source"><![CDATA[--!strict
@@ -6096,12 +6345,12 @@ local ZONES: { [string]: Style } = {
 	-- Verdant Reach: warm camp light over a green canyon, mint edge glow.
 	quarry = {
 		tint = { 255, 246, 226 },
-		saturation = 0.22,
-		contrast = 0.14,
-		brightness = 0.01,
-		bloomIntensity = 0.45,
-		bloomSize = 26,
-		bloomThreshold = 0.95,
+		saturation = 0.3,
+		contrast = 0.2,
+		brightness = 0.015,
+		bloomIntensity = 0.55,
+		bloomSize = 30,
+		bloomThreshold = 0.9,
 		accent = { 122, 220, 190 },
 		particle = "mote",
 		particleRate = 12,
@@ -6298,7 +6547,6 @@ local TERRITORY_ZONE: { [string]: string } = {
 
 -- Deep veins roll a different weight table. The index is the existing DepthTier value.
 local DEEP_TIER_NAME: { [number]: string } = {
-	[0] = "ember",
 	[1] = "ember",
 	[2] = "grotto",
 	[3] = "core",
@@ -6559,7 +6807,7 @@ return Showcase
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="36">
+      <Item class="ModuleScript" referent="37">
         <Properties>
           <string name="Name">SkyLayout</string>
           <string name="Source"><![CDATA[--!strict
@@ -6854,7 +7102,7 @@ return SkyLayout
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="37">
+      <Item class="ModuleScript" referent="38">
         <Properties>
           <string name="Name">SoundAssets</string>
           <string name="Source"><![CDATA[--!strict
@@ -6941,7 +7189,7 @@ return SoundAssets
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="38">
+      <Item class="ModuleScript" referent="39">
         <Properties>
           <string name="Name">StartScreenData</string>
           <string name="Source"><![CDATA[--!strict
@@ -7021,7 +7269,7 @@ return Data
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="39">
+      <Item class="ModuleScript" referent="40">
         <Properties>
           <string name="Name">StartScreenLayout</string>
           <string name="Source"><![CDATA[--!strict
@@ -7196,7 +7444,7 @@ return StartScreenLayout
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="40">
+      <Item class="ModuleScript" referent="41">
         <Properties>
           <string name="Name">ToolCatalog</string>
           <string name="Source"><![CDATA[--!strict
@@ -7440,7 +7688,7 @@ return ToolCatalog
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="41">
+      <Item class="ModuleScript" referent="42">
         <Properties>
           <string name="Name">Vehicles</string>
           <string name="Source"><![CDATA[--!strict
@@ -7712,7 +7960,7 @@ return Vehicles
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="42">
+      <Item class="ModuleScript" referent="43">
         <Properties>
           <string name="Name">Wayfarers</string>
           <string name="Source"><![CDATA[--!strict
@@ -8141,7 +8389,7 @@ return Wayfarers
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="43">
+      <Item class="ModuleScript" referent="44">
         <Properties>
           <string name="Name">Wildlife</string>
           <string name="Source"><![CDATA[--!strict
@@ -8399,7 +8647,7 @@ return Wildlife
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="44">
+      <Item class="ModuleScript" referent="45">
         <Properties>
           <string name="Name">WildsLayout</string>
           <string name="Source"><![CDATA[--!strict
@@ -8580,7 +8828,7 @@ return WildsLayout
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="45">
+      <Item class="ModuleScript" referent="46">
         <Properties>
           <string name="Name">WorldPlan</string>
           <string name="Source"><![CDATA[--!strict
@@ -8593,6 +8841,7 @@ return WildsLayout
 -- allowed to be, which is how a map change is caught before it becomes a floating prop.
 
 local Layout = require("./ArchipelagoLayout")
+local CrownPlan = require("./CrownPlan")
 local Abyss = require("./Abyss")
 local Deepworks = require("./Deepworks")
 local Atlas = require("./Atlas")
@@ -8651,7 +8900,7 @@ local LAYERS: { Layer } = {
 		name = "Skyreach",
 		minY = 300,
 		maxY = 650,
-		role = "The floating island, sky dock, Sky Manta lane and the high-air creatures.",
+		role = "Skyreach and Crown Isle, the sky dock, Sky Manta lane and the high-air creatures.",
 	},
 	{
 		id = "ocean",
@@ -8770,8 +9019,9 @@ add({
 	owner = "territory:meridian",
 })
 
--- Sky: one floating island. Its 430-stud radius is the same authored radius as a land
--- island; the layer is separate, so its XZ footprint may sit above the hub.
+-- Sky: two floating islands. Their radii match the authored radii of land islands;
+-- the layer is separate, so their XZ footprints may sit above the hub. The second is
+-- the terraced crater that holds the Endless Descent mouth.
 local sky = Layout.sky()
 add({
 	id = "skyreach",
@@ -8784,6 +9034,19 @@ add({
 	radius = sky.radius,
 	top = sky.top,
 	owner = "sky",
+})
+local crown = CrownPlan.center()
+add({
+	id = "crown-isle",
+	name = "Crown Isle",
+	kind = "island",
+	layer = "sky",
+	x = crown.x,
+	y = crown.y,
+	z = crown.z,
+	radius = CrownPlan.radius(),
+	top = crown.y,
+	owner = "sky-crown",
 })
 
 -- Deep ocean: six bands share one water column. Their XZ positions are landmarks, not
@@ -9029,8 +9292,11 @@ local function validate(): { string }
 			table.insert(problems, layer.id .. " has an empty identity")
 		end
 	end
-	if #places ~= 48 then
-		table.insert(problems, string.format("expected 48 owned places, got %d", #places))
+	if #places ~= 49 then
+		table.insert(problems, string.format("expected 49 owned places, got %d", #places))
+	end
+	for _, problem in CrownPlan.validate() do
+		table.insert(problems, "crown: " .. problem)
 	end
 	for _, biome in Layout.biomes() do
 		if not BIOME_LAYER[biome] then
@@ -9173,6 +9439,9 @@ local function validate(): { string }
 	if ownerCounts.sky ~= 1 then
 		table.insert(problems, "Skyreach must be owned once")
 	end
+	if ownerCounts["sky-crown"] ~= 1 then
+		table.insert(problems, "Crown Isle must be owned once")
+	end
 
 	-- Every place must have a source key and every source family must have a place.
 	local sourceKeys: { [string]: boolean } = {}
@@ -9257,15 +9526,15 @@ return WorldPlan
       </Item>
     </Item>
   </Item>
-  <Item class="ServerScriptService" referent="46">
+  <Item class="ServerScriptService" referent="47">
     <Properties>
       <string name="Name">ServerScriptService</string>
     </Properties>
-    <Item class="Folder" referent="47">
+    <Item class="Folder" referent="48">
       <Properties>
         <string name="Name">Server</string>
       </Properties>
-      <Item class="ModuleScript" referent="48">
+      <Item class="ModuleScript" referent="49">
         <Properties>
           <string name="Name">AbyssWorld</string>
           <string name="Source"><![CDATA[--!strict
@@ -9940,7 +10209,7 @@ return AbyssWorld
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="49">
+      <Item class="ModuleScript" referent="50">
         <Properties>
           <string name="Name">Archipelago</string>
           <string name="Source"><![CDATA[--!strict
@@ -11628,7 +11897,7 @@ return { build = build_world, presentation = presentation }
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="50">
+      <Item class="ModuleScript" referent="51">
         <Properties>
           <string name="Name">AssetForgeRuntime</string>
           <string name="Source"><![CDATA[--!strict
@@ -12018,7 +12287,7 @@ return AssetForgeRuntime
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="51">
+      <Item class="ModuleScript" referent="52">
         <Properties>
           <string name="Name">Boot</string>
           <string name="Source"><![CDATA[--!strict
@@ -12059,6 +12328,7 @@ local MapKit = require(script.Parent:WaitForChild("MapKit"))
 local HollowLanterns = require(script.Parent:WaitForChild("HollowLanterns"))
 local LostMeridian = require(script.Parent:WaitForChild("LostMeridian"))
 local Archipelago = require(script.Parent:WaitForChild("Archipelago"))
+local CrownIsle = require(script.Parent:WaitForChild("CrownIsle"))
 local DayNight = require(script.Parent:WaitForChild("DayNight"))
 local Characters = require(script.Parent:WaitForChild("Characters"))
 local CinderCore = require(script.Parent:WaitForChild("CinderCore"))
@@ -14427,7 +14697,31 @@ local function build_world()
 		warn("[server] Cinder Descent build failed; the Atlas remains playable: " .. tostring(deepBuilt))
 	end
 
-	-- The Endless Descent: a round shaft in the quarry courtyard with eight cut floors.
+	-- Crown Isle: the terraced floating crater west of Skyreach. It is built before the
+	-- descent so the shaft mouth lands on the finished cloud platform. A failed island
+	-- build leaves its portal unbuilt but does not stop the quarry or any other map.
+	local crownOk, crownBuilt = pcall(CrownIsle.build, world, templates, {
+		notify = function(player: Player, text: string)
+			local state = states[player]
+			if state then
+				notify(player, state, text)
+			end
+		end,
+	})
+	if crownOk then
+		for _, at in crownBuilt.veins do
+			table.insert(deposits, make_deposit(at, crownBuilt.folder, "quarry"))
+		end
+		world:SetAttribute("CrownIsle", true)
+		world:SetAttribute("CrownSeamCount", #crownBuilt.veins)
+		world:SetAttribute("CrownBlocks", crownBuilt.blocks)
+		world:SetAttribute("CrownRays", crownBuilt.rays)
+		print(string.format("[server] Crown Isle built: %d seams, %d blocks", #crownBuilt.veins, crownBuilt.blocks))
+	else
+		warn("[server] Crown Isle build failed; the quarry and Skyreach stay playable: " .. tostring(crownBuilt))
+	end
+
+	-- The Endless Descent: a round shaft in the Crown Isle crater with eight cut floors.
 	-- Its seams go through the same deposit factory as every other vein, so mining
 	-- authority, HP bars and the break payout stay one code path.
 	local descentOk, descentBuilt = pcall(EndlessDescent.build, world, {
@@ -14987,7 +15281,7 @@ return {}
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="52">
+      <Item class="ModuleScript" referent="53">
         <Properties>
           <string name="Name">Characters</string>
           <string name="Source"><![CDATA[--!strict
@@ -15623,7 +15917,7 @@ return Characters
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="53">
+      <Item class="ModuleScript" referent="54">
         <Properties>
           <string name="Name">CinderCore</string>
           <string name="Source"><![CDATA[--!strict
@@ -16037,7 +16331,7 @@ return { build = build }
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="54">
+      <Item class="ModuleScript" referent="55">
         <Properties>
           <string name="Name">CompanionMiners</string>
           <string name="Source"><![CDATA[--!strict
@@ -16271,7 +16565,986 @@ return CompanionMiners
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="55">
+      <Item class="ModuleScript" referent="56">
+        <Properties>
+          <string name="Name">CrownIsle</string>
+          <string name="Source"><![CDATA[--!strict
+-- Crown Isle: a floating terraced crater west of Skyreach.
+--
+-- The shape follows the reference silhouette: one wide disc, stepped grass rings,
+-- a stone outer wall hung with banners, a market shelf with huts and a crane on the
+-- west, a tree belt, and a cloud-filled crater in the middle. A long bridge joins the
+-- east rim to Skyreach. The Endless Descent headframe stands on a stone platform in
+-- the crater; a cloud bridge and four stairs connect it to the rim.
+--
+-- The builder uses primitives and the existing CC0 tree templates only. It owns no
+-- reward logic: Boot turns the returned seam positions into normal deposits, so the
+-- mining authority and every save stay on the existing path.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
+local CrownPlan = require(Shared:WaitForChild("CrownPlan"))
+local MapKit = require(script.Parent:WaitForChild("MapKit"))
+
+export type Options = {
+	notify: ((Player, string) -> ())?,
+}
+
+export type Build = {
+	folder: Folder,
+	veins: { Vector3 },
+	blocks: number,
+	rays: number,
+}
+
+type Vec = { x: number, y: number, z: number }
+
+local GRASS = Color3.fromRGB(94, 148, 96)
+local GRASS_LIGHT = Color3.fromRGB(118, 172, 108)
+local GRASS_DARK = Color3.fromRGB(66, 112, 78)
+local STONE = Color3.fromRGB(176, 170, 152)
+local STONE_LIGHT = Color3.fromRGB(206, 198, 176)
+local STONE_DARK = Color3.fromRGB(112, 110, 100)
+local ROCK = Color3.fromRGB(86, 84, 82)
+local ROCK_DARK = Color3.fromRGB(52, 54, 58)
+local WOOD = Color3.fromRGB(104, 76, 48)
+local WOOD_DARK = Color3.fromRGB(68, 50, 34)
+local CREAM = Color3.fromRGB(232, 218, 184)
+local CREAM_DARK = Color3.fromRGB(196, 178, 140)
+local RED = Color3.fromRGB(176, 78, 62)
+local GOLD = Color3.fromRGB(246, 202, 106)
+local CYAN = Color3.fromRGB(122, 236, 226)
+local WHITE = Color3.fromRGB(246, 250, 255)
+local LEAF = Color3.fromRGB(66, 128, 74)
+local LEAF_LIGHT = Color3.fromRGB(96, 160, 88)
+local LEAF_DARK = Color3.fromRGB(46, 96, 58)
+
+local TAU = math.pi * 2
+
+local function folder(parent: Instance, name: string): Folder
+	local item = Instance.new("Folder")
+	item.Name = name
+	item.Parent = parent
+	return item
+end
+
+local function part(
+	name: string,
+	size: Vector3,
+	at: Vector3,
+	color: Color3,
+	material: Enum.Material,
+	parent: Instance,
+	collide: boolean?
+): Part
+	local item = Instance.new("Part")
+	item.Name = name
+	item.Size = size
+	item.Position = at
+	item.Color = color
+	item.Material = material
+	item.Anchored = true
+	item.CanCollide = if collide == nil then true else collide
+	item.CanQuery = item.CanCollide
+	item.CanTouch = false
+	item.TopSurface = Enum.SurfaceType.Smooth
+	item.BottomSurface = Enum.SurfaceType.Smooth
+	item.Parent = parent
+	return item
+end
+
+local function disc(
+	name: string,
+	radius: number,
+	height: number,
+	at: Vector3,
+	color: Color3,
+	material: Enum.Material,
+	parent: Instance,
+	collide: boolean?
+): Part
+	local item = part(name, Vector3.new(height, radius * 2, radius * 2), at, color, material, parent, collide)
+	item.Shape = Enum.PartType.Cylinder
+	item.CFrame = CFrame.new(at) * CFrame.Angles(0, 0, math.rad(90))
+	return item
+end
+
+-- A ring of boxes with no centre. `top` is the walking surface, not the part centre.
+local function ring_band(
+	parent: Instance,
+	name: string,
+	center: Vec,
+	inner: number,
+	outer: number,
+	top: number,
+	height: number,
+	color: Color3,
+	material: Enum.Material,
+	segments: number,
+	skipAngle: number?,
+	skipWidth: number?
+): (number, number)
+	local mid = (inner + outer) / 2
+	local depth = outer - inner + 0.5
+	-- Size every segment from the outer edge. Sizing from the middle leaves pie-slice
+	-- gaps at the rim of a deep ring, which read as spokes of sky in the crater floor.
+	local width = 2 * outer * math.tan(math.pi / segments) + 0.8
+	local count = 0
+	for index = 1, segments do
+		local angle = (index - 1) * TAU / segments
+		local blocked = false
+		if skipAngle then
+			local delta = math.atan2(math.sin(angle - skipAngle), math.cos(angle - skipAngle))
+			if math.abs(delta) < (skipWidth or math.rad(6)) then
+				blocked = true
+			end
+		end
+		if not blocked then
+			local item = part(
+				string.format("%s_%02d", name, index),
+				Vector3.new(width, height, depth),
+				Vector3.new(center.x + math.sin(angle) * mid, top - height / 2, center.z + math.cos(angle) * mid),
+				color,
+				material,
+				parent,
+				true
+			)
+			item.CFrame = CFrame.new(item.Position) * CFrame.Angles(0, angle, 0)
+			count += 1
+		end
+	end
+	return count, 0
+end
+
+local function wall_ring(
+	parent: Instance,
+	name: string,
+	center: Vec,
+	inner: number,
+	outer: number,
+	top: number,
+	height: number,
+	segments: number,
+	skipAngle: number?,
+	skipWidth: number?
+): ()
+	ring_band(parent, name, center, inner, outer, top + height, height, STONE, Enum.Material.Slate, segments, skipAngle, skipWidth)
+	-- A pale cap makes the top of the retaining wall read from across the crater.
+	ring_band(parent, name .. "Cap", center, inner - 1, outer + 1, top + height + 0.6, 0.6, STONE_LIGHT, Enum.Material.Slate, segments, skipAngle, skipWidth)
+end
+
+-- Four straight flights of stone steps cut one gap in each retaining wall. The
+-- processional line runs east from the bridge to the crater.
+local function stairs(
+	parent: Instance,
+	name: string,
+	center: Vec,
+	angle: number,
+	outer: number,
+	inner: number,
+	top: number,
+	bottom: number,
+	width: number
+): ()
+	local steps = 9
+	local run = (outer - inner) / steps
+	local drop = (top - bottom) / steps
+	local dirX = math.cos(angle)
+	local dirZ = math.sin(angle)
+	for index = 0, steps - 1 do
+		local radius = outer - (index + 0.5) * run
+		local stepTop = top - (index + 1) * drop
+		local slab = part(
+			string.format("%s_%02d", name, index + 1),
+			Vector3.new(width, 1.2, run + 0.4),
+			Vector3.new(center.x + dirX * radius, stepTop - 0.6, center.z + dirZ * radius),
+			STONE_LIGHT,
+			Enum.Material.Slate,
+			parent,
+			true
+		)
+		slab.CFrame = CFrame.new(slab.Position) * CFrame.Angles(0, -angle + math.pi / 2, 0)
+		if index % 3 == 0 then
+			part(
+				string.format("%s_Rail_%02d", name, index + 1),
+				Vector3.new(0.5, 3, 0.5),
+				Vector3.new(center.x + dirX * radius + math.cos(angle + math.pi / 2) * (width / 2 - 1), stepTop + 1.5, center.z + dirZ * radius + math.sin(angle + math.pi / 2) * (width / 2 - 1)),
+				CREAM_DARK,
+				Enum.Material.Wood,
+				parent,
+				false
+			)
+		end
+	end
+end
+
+local function lantern(parent: Instance, at: Vector3, accent: Color3): BasePart
+	part("LanternPost", Vector3.new(0.7, 7, 0.7), at + Vector3.new(0, 3.5, 0), WOOD_DARK, Enum.Material.Wood, parent, true)
+	part("LanternCap", Vector3.new(2.1, 0.5, 2.1), at + Vector3.new(0, 7.2, 0), WOOD_DARK, Enum.Material.Wood, parent, false)
+	local bulb = part("LanternGlass", Vector3.new(1.7, 2.1, 1.7), at + Vector3.new(0, 6.1, 0), accent, Enum.Material.Neon, parent, false)
+	local light = Instance.new("PointLight")
+	light.Range = 34
+	light.Brightness = 2.3
+	light.Color = accent
+	light.Parent = bulb
+	return bulb
+end
+
+local function billboard(parent: BasePart, title: string, subtitle: string, color: Color3, offset: number?): ()
+	local gui = Instance.new("BillboardGui")
+	gui.Name = "CrownLabel"
+	gui.Size = UDim2.fromOffset(360, 96)
+	gui.StudsOffset = Vector3.new(0, offset or 6, 0)
+	gui.MaxDistance = 340
+	gui.LightInfluence = 0.1
+	gui.Parent = parent
+	local main = Instance.new("TextLabel")
+	main.BackgroundTransparency = 1
+	main.Size = UDim2.fromScale(1, 0.62)
+	main.Font = Enum.Font.GothamBlack
+	main.Text = title
+	main.TextColor3 = color
+	main.TextScaled = true
+	main.TextStrokeTransparency = 0.3
+	main.Parent = gui
+	local sub = Instance.new("TextLabel")
+	sub.BackgroundTransparency = 1
+	sub.Position = UDim2.fromScale(0, 0.62)
+	sub.Size = UDim2.fromScale(1, 0.34)
+	sub.Font = Enum.Font.GothamBold
+	sub.Text = subtitle
+	sub.TextColor3 = CREAM
+	sub.TextScaled = true
+	sub.Parent = gui
+end
+
+local function sign(parent: Instance, at: Vector3, title: string, subtitle: string, yaw: number, color: Color3): BasePart
+	local post = part("SignPost", Vector3.new(1.2, 7, 1.2), at + Vector3.new(0, 3.5, 0), WOOD_DARK, Enum.Material.Wood, parent, true)
+	local board = part("SignBoard", Vector3.new(20, 5, 0.6), at + Vector3.new(0, 7.5, 0), WOOD_DARK, Enum.Material.Wood, parent, false)
+	board.CFrame = CFrame.new(board.Position) * CFrame.Angles(0, yaw, 0)
+	billboard(board, title, subtitle, color, 2)
+	return board
+end
+
+local function round_tree(parent: Instance, at: Vector3, size: number, index: number): ()
+	local trunk = part("RoundTreeTrunk", Vector3.new(1.5, size * 0.62, 1.5), at + Vector3.new(0, size * 0.31, 0), WOOD_DARK, Enum.Material.Wood, parent, true)
+	trunk.Shape = Enum.PartType.Cylinder
+	trunk.CFrame = CFrame.new(trunk.Position) * CFrame.Angles(0, 0, math.rad(90))
+	local leaf = if index % 3 == 0 then LEAF_DARK elseif index % 3 == 1 then LEAF else LEAF_LIGHT
+	local offsets = {
+		{ 0, 0.78, 0, 5.2 },
+		{ 2.6, 0.62, 1.2, 4.0 },
+		{ -2.4, 0.66, -1.4, 4.2 },
+		{ 0.4, 0.94, -2.2, 3.6 },
+	}
+	for _, row in offsets do
+		local canopy = part(
+			string.format("RoundTreeCanopy_%d", index),
+			Vector3.new(row[4] * (size / 18), row[4] * 0.9 * (size / 18), row[4] * (size / 18)),
+			at + Vector3.new(row[1] * (size / 18), size * row[2], row[3] * (size / 18)),
+			leaf,
+			Enum.Material.LeafyGrass,
+			parent,
+			false
+		)
+		canopy.Shape = Enum.PartType.Ball
+	end
+end
+
+local function hut(parent: Instance, at: Vector3, yaw: number, color: Color3): ()
+	local base = CFrame.new(at) * CFrame.Angles(0, yaw, 0)
+	local wall = part("HutWall", Vector3.new(22, 9, 16), base.Position + Vector3.new(0, 4.5, 0), color, Enum.Material.WoodPlanks, parent, true)
+	wall.CFrame = base * CFrame.new(0, 4.5, 0)
+	local roofA = part("HutRoofA", Vector3.new(13, 0.9, 18), base.Position + Vector3.new(-5.5, 11, 0), CREAM_DARK, Enum.Material.WoodPlanks, parent, true)
+	roofA.CFrame = base * CFrame.new(-5.6, 11.4, 0) * CFrame.Angles(0, 0, math.rad(28))
+	local roofB = part("HutRoofB", Vector3.new(13, 0.9, 18), base.Position + Vector3.new(5.5, 11, 0), CREAM_DARK, Enum.Material.WoodPlanks, parent, true)
+	roofB.CFrame = base * CFrame.new(5.6, 11.4, 0) * CFrame.Angles(0, 0, math.rad(-28))
+	local door = part("HutDoor", Vector3.new(4.4, 6.6, 0.4), base.Position + Vector3.new(0, 3.3, -8.1), WOOD_DARK, Enum.Material.Wood, parent, false)
+	door.CFrame = base * CFrame.new(0, 3.3, -8.1)
+	local window = part("HutWindow", Vector3.new(3, 3, 0.4), base.Position + Vector3.new(6.4, 5.6, -8.1), GOLD, Enum.Material.Neon, parent, false)
+	window.CFrame = base * CFrame.new(6.4, 5.6, -8.1)
+end
+
+local function stall(parent: Instance, at: Vector3, yaw: number, accent: Color3): ()
+	local base = CFrame.new(at) * CFrame.Angles(0, yaw, 0)
+	local counter = part("StallCounter", Vector3.new(11, 3, 4), base.Position + Vector3.new(0, 1.5, 0), WOOD, Enum.Material.Wood, parent, true)
+	counter.CFrame = base * CFrame.new(0, 1.5, 0)
+	for index, off in { Vector3.new(-5, 0, -1.4), Vector3.new(5, 0, -1.4), Vector3.new(-5, 0, 1.4), Vector3.new(5, 0, 1.4) } do
+		local post = part(string.format("StallPost_%d", index), Vector3.new(0.5, 8, 0.5), base.Position + off + Vector3.new(0, 4, 0), WOOD_DARK, Enum.Material.Wood, parent, true)
+		post.CFrame = base * CFrame.new(off.X, 4, off.Z)
+	end
+	for index = 0, 3 do
+		local awning = part(
+			string.format("StallAwning_%d", index),
+			Vector3.new(2.7, 0.3, 8),
+			base.Position + Vector3.new(-4.2 + index * 2.8, 7.8, 0),
+			if index % 2 == 0 then accent else CREAM,
+			Enum.Material.Fabric,
+			parent,
+			false
+		)
+		awning.CFrame = base * CFrame.new(-4.2 + index * 2.8, 7.8, 0)
+	end
+	for index = 0, 2 do
+		part(
+			string.format("StallCrate_%d", index),
+			Vector3.new(2.2, 2.2, 2.2),
+			base.Position + Vector3.new(-3.4 + index * 3.2, 1.1, 2.7),
+			WOOD_DARK,
+			Enum.Material.WoodPlanks,
+			parent,
+			true
+		)
+	end
+end
+
+local function crane(parent: Instance, at: Vector3): ()
+	for index, off in { Vector3.new(-7, 0, -7), Vector3.new(7, 0, -7), Vector3.new(-7, 0, 7), Vector3.new(7, 0, 7) } do
+		local leg = part(string.format("CraneLeg_%d", index), Vector3.new(1.6, 24, 1.6), at + off + Vector3.new(0, 12, 0), WOOD, Enum.Material.Wood, parent, true)
+		leg.CFrame = CFrame.new(leg.Position) * CFrame.Angles(math.rad(if off.X > 0 then -8 else 8), 0, math.rad(if off.Z > 0 then 8 else -8))
+	end
+	part("CraneBeam", Vector3.new(34, 1.6, 1.6), at + Vector3.new(8, 24, 0), WOOD_DARK, Enum.Material.Wood, parent, true)
+	part("CraneTie", Vector3.new(18, 0.8, 0.8), at + Vector3.new(0, 20, 0), WOOD, Enum.Material.Wood, parent, false).CFrame = CFrame.new(at + Vector3.new(0, 20, 0)) * CFrame.Angles(0, 0, math.rad(-40))
+	part("CraneRope", Vector3.new(0.25, 16, 0.25), at + Vector3.new(22, 15, 0), CREAM_DARK, Enum.Material.Fabric, parent, false)
+	part("CraneHook", Vector3.new(1.6, 2.4, 1.6), at + Vector3.new(22, 6.4, 0), STONE_DARK, Enum.Material.Metal, parent, false)
+end
+
+local function portal(
+	parent: Instance,
+	at: Vector3,
+	yaw: number,
+	label: string,
+	action: string,
+	on_trigger: (Player) -> ()
+): ()
+	local base = CFrame.new(at) * CFrame.Angles(0, yaw, 0)
+	part("PortalBase", Vector3.new(24, 1.2, 16), at + Vector3.new(0, 0.6, 0), STONE, Enum.Material.Slate, parent, true)
+	for _, x in { -10, 10 } do
+		local post = part("PortalPost", Vector3.new(2.4, 18, 2.4), at + Vector3.new(x, 9, 0), STONE_LIGHT, Enum.Material.Slate, parent, true)
+		post.CFrame = base * CFrame.new(x, 9, 0)
+	end
+	local lintel = part("PortalLintel", Vector3.new(24, 2.4, 3), at + Vector3.new(0, 18.4, 0), STONE_LIGHT, Enum.Material.Slate, parent, true)
+	lintel.CFrame = base * CFrame.new(0, 18.4, 0)
+	local veil = part("PortalVeil", Vector3.new(18, 14, 0.4), at + Vector3.new(0, 10, 0), CYAN, Enum.Material.Neon, parent, false)
+	veil.CFrame = base * CFrame.new(0, 10, 0)
+	veil.Transparency = 0.45
+	local light = Instance.new("PointLight")
+	light.Range = 36
+	light.Brightness = 2.6
+	light.Color = CYAN
+	light.Parent = veil
+	local board = part("PortalSign", Vector3.new(18, 4, 0.6), at + Vector3.new(0, 21.5, 0), WOOD_DARK, Enum.Material.Wood, parent, false)
+	board.CFrame = base * CFrame.new(0, 21.5, 0)
+	billboard(board, label, action, GOLD, 2)
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.ActionText = action
+	prompt.ObjectText = label
+	prompt.MaxActivationDistance = 16
+	prompt.HoldDuration = 0.35
+	prompt.RequiresLineOfSight = false
+	prompt.Parent = veil
+	prompt.Triggered:Connect(on_trigger)
+end
+
+local function teleport(player: Player, target: Vector3): ()
+	local now = os.clock()
+	local last = player:GetAttribute("CrownTravelAt")
+	if typeof(last) == "number" and now - last < 1.2 then
+		return
+	end
+	player:SetAttribute("CrownTravelAt", now)
+	local character = player.Character
+	if not character then
+		return
+	end
+	character:PivotTo(CFrame.new(target + Vector3.new(0, 4, 0)))
+end
+
+-- Deterministic scatter. A point is rejected near the processional line, the market
+-- shelf and a seam; the rest of the terrace gets a tree or a rock.
+local function line_distance(x: number, z: number, centerX: number, centerZ: number, angle: number): number
+	local dx = x - centerX
+	local dz = z - centerZ
+	return math.abs(dx * math.sin(angle) - dz * math.cos(angle))
+end
+
+function build(parent: Instance, templates: MapKit.TemplateMap, opts: Options?): Build
+	local options: Options = opts or {}
+	local center = CrownPlan.center()
+	local centerX, centerZ = center.x, center.z
+	local radius = CrownPlan.radius()
+	local crater = CrownPlan.crater_radius()
+	local mouth = CrownPlan.mouth()
+	local bridge = CrownPlan.bridge()
+	local plaza = CrownPlan.plaza()
+	local process = math.rad(CrownPlan.process_angle())
+
+	local isle = folder(parent, "CrownIsle")
+	isle:SetAttribute("CrownIsle", true)
+	isle:SetAttribute("CenterX", centerX)
+	isle:SetAttribute("CenterZ", centerZ)
+	isle:SetAttribute("Radius", radius)
+	isle:SetAttribute("Top", center.y)
+
+	-- ------------------------------------------------------------- floating base
+	-- Boulders only. A flat cylinder as wide as the island reads as a solid lid from
+	-- above and hides the terraces, so the underside is a hanging rock cluster instead.
+	local baseGroup = folder(isle, "Base")
+	for index = 1, 20 do
+		local angle = index / 20 * TAU + 0.4
+		local size = radius * (0.16 + (index % 4) * 0.035)
+		local boulder = part(
+			string.format("KeelBoulder_%02d", index),
+			Vector3.new(size, size * (1.05 + (index % 3) * 0.2), size * 0.9),
+			Vector3.new(centerX + math.cos(angle) * radius * 0.5, center.y - 120 - (index % 5) * 12, centerZ + math.sin(angle) * radius * 0.5),
+			if index % 2 == 0 then ROCK else ROCK_DARK,
+			Enum.Material.Rock,
+			baseGroup,
+			false
+		)
+		boulder.Shape = Enum.PartType.Ball
+		boulder.CFrame = boulder.CFrame * CFrame.Angles(math.rad(index * 17), math.rad(index * 29), math.rad(index * 11))
+	end
+	for index = 1, 3 do
+		local angle = index / 3 * TAU
+		local core = part(
+			string.format("KeelSpur_%02d", index),
+			Vector3.new(120, 150, 120),
+			Vector3.new(centerX + math.cos(angle) * 55, center.y - 150 - index * 18, centerZ + math.sin(angle) * 55),
+			ROCK_DARK,
+			Enum.Material.Rock,
+			baseGroup,
+			false
+		)
+		core.Shape = Enum.PartType.Ball
+	end
+
+	-- --------------------------------------------------------------- grass rings
+	local groundGroup = folder(isle, "Terraces")
+	local terraces = CrownPlan.terraces()
+	for index, terrace in terraces do
+		local color = if terrace.id == "lip" then STONE elseif index % 2 == 0 then GRASS else GRASS_LIGHT
+		local material = if terrace.id == "lip" then Enum.Material.Slate else Enum.Material.Grass
+		ring_band(groundGroup, "Terrace_" .. terrace.id, center, terrace.inner, terrace.outer, terrace.top, 5, color, material, 48)
+	end
+	ring_band(groundGroup, "CraterFloor", center, 12, crater, CrownPlan.crater_floor(), 5, STONE, Enum.Material.Slate, 64)
+	for index, terrace in terraces do
+		local lower = if index < #terraces then terraces[index + 1].top else CrownPlan.crater_floor()
+		local height = terrace.top - lower
+		wall_ring(groundGroup, "Retaining_" .. terrace.id, center, terrace.inner - 1.2, terrace.inner + 1.2, lower, height + 1.2, 48, process, math.rad(6))
+		if terrace.id ~= "lip" then
+			-- A thin stone lip at every grass edge catches the sun like the reference.
+			ring_band(groundGroup, "Trim_" .. terrace.id, center, terrace.inner, terrace.inner + 1.6, terrace.top + 0.08, 0.35, STONE_LIGHT, Enum.Material.Slate, 48, process, math.rad(6))
+		end
+	end
+
+	-- Outer battlement wall, opened at the bridge. Banners hang between the posts.
+	local wallGroup = folder(isle, "CrownWall")
+	local wallTop = center.y + 15
+	ring_band(wallGroup, "OuterWall", center, radius - 5, radius, wallTop, 15, STONE_DARK, Enum.Material.Slate, 56, process, math.rad(3.6))
+	ring_band(wallGroup, "OuterWallCap", center, radius - 6, radius + 1, wallTop + 0.7, 0.7, STONE_LIGHT, Enum.Material.Slate, 56, process, math.rad(3.6))
+	-- Close the rim between the lawn and the first keel shelf so the island reads as
+	-- one rock from outside instead of a thin disc over an open gap.
+	ring_band(wallGroup, "RimSkirt", center, radius - 9, radius + 1, center.y, 46, ROCK_DARK, Enum.Material.Rock, 56, process, math.rad(3.6))
+	for index = 0, 11 do
+		local angle = index / 12 * TAU + 0.16
+		local delta = math.atan2(math.sin(angle - process), math.cos(angle - process))
+		if math.abs(delta) > math.rad(12) then
+			local x = centerX + math.cos(angle) * (radius - 3)
+			local z = centerZ + math.sin(angle) * (radius - 3)
+			local post = part("BannerPost", Vector3.new(0.6, 14, 0.6), Vector3.new(x, center.y + 22, z), WOOD_DARK, Enum.Material.Wood, wallGroup, false)
+			local banner = part("Banner", Vector3.new(6.5, 11, 0.35), Vector3.new(x, center.y + 20.5, z), CREAM, Enum.Material.Fabric, wallGroup, false)
+			banner.CFrame = CFrame.new(banner.Position) * CFrame.Angles(0, -angle + math.pi / 2, 0)
+			local emblem = part("BannerEmblem", Vector3.new(2.2, 2.2, 0.4), Vector3.new(x, center.y + 21.5, z), GOLD, Enum.Material.Neon, wallGroup, false)
+			emblem.CFrame = banner.CFrame * CFrame.new(0, 0, -0.4) * CFrame.Angles(0, 0, math.rad(45))
+		end
+	end
+
+	-- ------------------------------------------------------------ processional way
+	local pathGroup = folder(isle, "Processional")
+	for index, terrace in terraces do
+		if index < #terraces then
+			local lower = terraces[index + 1].top
+			-- A long flight crosses the retaining wall instead of stopping on the four-stud
+			-- overlap between two rings, which would have made a two-to-one cliff step.
+			stairs(
+				pathGroup,
+				"Steps_" .. terrace.id,
+				center,
+				process,
+				terrace.inner + 20,
+				terraces[index + 1].outer - 20,
+				terrace.top,
+				lower,
+				14
+			)
+		end
+	end
+	-- Cloud bridge from the lip to the descent platform, with rope rails.
+	local platformY = CrownPlan.crater_floor()
+	local bridgeCount = 9
+	for index = 0, bridgeCount - 1 do
+		local t0 = index / bridgeCount
+		local t1 = (index + 1) / bridgeCount
+		local r0 = crater - t0 * (crater - 24)
+		local r1 = crater - t1 * (crater - 24)
+		local top = 306 + (platformY - 306) * ((t0 + t1) / 2)
+		local slab = part(
+			string.format("CloudBridge_%02d", index + 1),
+			Vector3.new(10, 1, r0 - r1 + 1),
+			Vector3.new(centerX + (r0 + r1) / 2, top - 0.5, centerZ),
+			STONE_LIGHT,
+			Enum.Material.Slate,
+			pathGroup,
+			true
+		)
+		slab.CFrame = CFrame.new(slab.Position) * CFrame.Angles(0, math.pi / 2, 0)
+		if index % 2 == 0 then
+			for side = -1, 1, 2 do
+				part(
+					string.format("BridgePost_%02d_%d", index + 1, side),
+					Vector3.new(0.4, 4.6, 0.4),
+					Vector3.new(centerX + (r0 + r1) / 2, top + 2.3, centerZ + side * 5),
+					WOOD_DARK,
+					Enum.Material.Wood,
+					pathGroup,
+					false
+				)
+			end
+		end
+	end
+	local platform = disc("DescentPlatform", 27, 1.4, Vector3.new(mouth.x, platformY - 0.7, mouth.z), STONE, Enum.Material.Slate, pathGroup, true)
+	platform:SetAttribute("CrownDescentPlatform", true)
+	for index = 1, 4 do
+		local angle = index / 4 * TAU
+		lantern(pathGroup, Vector3.new(mouth.x + math.cos(angle) * 22, platformY, mouth.z + math.sin(angle) * 22), GOLD)
+	end
+
+	-- ------------------------------------------------------------------- clouds
+	local cloudGroup = folder(isle, "CloudSea")
+	-- One flat white sheet closes the crater into a cloud sea. It leaves the descent
+	-- landing clear and lets puffs sit on top like billows.
+	local sheets = folder(cloudGroup, "CloudSheet")
+	ring_band(sheets, "CloudSheet", center, 31, crater - 2, platformY + 1.6, 1.2, WHITE, Enum.Material.SmoothPlastic, 64)
+	for _, item in sheets:GetChildren() do
+		if item:IsA("BasePart") then
+			item.Transparency = 0.16
+			item.CanCollide = false
+			item.CanQuery = false
+			item.CanTouch = false
+		end
+	end
+	for index = 1, 42 do
+		local angle = index * 2.399
+		local distance = 58 + (index % 11) * 6.4
+		local cloud = part(
+			string.format("Cloud_%02d", index),
+			Vector3.new(14 + (index % 4) * 5, 6 + (index % 3) * 3, 12 + (index % 5) * 4),
+			Vector3.new(centerX + math.cos(angle) * distance, platformY + 1.6 + (index % 4) * 1.6, centerZ + math.sin(angle) * distance),
+			WHITE,
+			Enum.Material.SmoothPlastic,
+			cloudGroup,
+			false
+		)
+		cloud.Shape = Enum.PartType.Ball
+		cloud.Transparency = 0.42 + (index % 3) * 0.08
+		cloud.CanQuery = false
+	end
+	for index = 1, 5 do
+		local angle = index / 5 * TAU + 0.5
+		local mist = part(
+			string.format("CraterMist_%d", index),
+			Vector3.new(1, 1, 1),
+			Vector3.new(centerX + math.cos(angle) * 80, platformY + 5, centerZ + math.sin(angle) * 80),
+			WHITE,
+			Enum.Material.SmoothPlastic,
+			cloudGroup,
+			false
+		)
+		mist.Transparency = 1
+		local emitter = Instance.new("ParticleEmitter")
+		emitter.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+		emitter.Rate = 8
+		emitter.Lifetime = NumberRange.new(1.2, 2.8)
+		emitter.Speed = NumberRange.new(0.4, 1.4)
+		emitter.Size = NumberSequence.new(1.6)
+		emitter.Color = ColorSequence.new(WHITE)
+		emitter.Transparency = NumberSequence.new(0.4)
+		emitter.Parent = mist
+	end
+
+	-- ------------------------------------------------------------ bridge to Skyreach
+	local bridgeGroup = folder(isle, "SkyBridge")
+	local span = bridge.startX - bridge.endX
+	local segments = 16
+	for index = 0, segments - 1 do
+		local x0 = bridge.startX - span * (index / segments)
+		local x1 = bridge.startX - span * ((index + 1) / segments)
+		local deck = part(
+			string.format("BridgeDeck_%02d", index + 1),
+			Vector3.new(x0 - x1 + 1, 1.2, bridge.width),
+			Vector3.new((x0 + x1) / 2, bridge.top - 0.6, bridge.z),
+			STONE,
+			Enum.Material.Slate,
+			bridgeGroup,
+			true
+		)
+		deck:SetAttribute("SkyBridge", true)
+		if index % 2 == 0 then
+			for side = -1, 1, 2 do
+				part(
+					string.format("BridgePost_%02d_%d", index, side),
+					Vector3.new(0.7, 7, 0.7),
+					Vector3.new(x0, bridge.top + 3.5, bridge.z + side * (bridge.width / 2 - 1)),
+					WOOD_DARK,
+					Enum.Material.Wood,
+					bridgeGroup,
+					false
+				)
+			end
+		end
+		part(
+			string.format("BridgeRail_%02d", index + 1),
+			Vector3.new(x0 - x1 + 1, 0.5, 0.5),
+			Vector3.new((x0 + x1) / 2, bridge.top + 3, bridge.z - bridge.width / 2 + 1),
+			CREAM_DARK,
+			Enum.Material.Wood,
+			bridgeGroup,
+			false
+		)
+		part(
+			string.format("BridgeRailRear_%02d", index + 1),
+			Vector3.new(x0 - x1 + 1, 0.5, 0.5),
+			Vector3.new((x0 + x1) / 2, bridge.top + 3, bridge.z + bridge.width / 2 - 1),
+			CREAM_DARK,
+			Enum.Material.Wood,
+			bridgeGroup,
+			false
+		)
+	end
+	for index = 1, 6 do
+		local x = bridge.endX + span * (index / 7)
+		local pier = part(
+			string.format("BridgePier_%02d", index),
+			Vector3.new(5, 34, 9),
+			Vector3.new(x, bridge.top - 18, bridge.z),
+			STONE_DARK,
+			Enum.Material.Slate,
+			bridgeGroup,
+			false
+		)
+		pier.CFrame = pier.CFrame * CFrame.Angles(0, 0, math.rad(2))
+	end
+	-- Landings at both ends.
+	disc("BridgeLandingSky", 24, 1.2, Vector3.new(bridge.startX + 10, bridge.top - 0.6, bridge.z), STONE_LIGHT, Enum.Material.Slate, bridgeGroup, true)
+	disc("BridgeLandingCrown", 26, 1.2, Vector3.new(bridge.endX + 8, bridge.top - 0.6, bridge.z), STONE_LIGHT, Enum.Material.Slate, bridgeGroup, true)
+	local gateZ = bridge.z
+	for _, x in { bridge.endX + 2, bridge.endX + 22 } do
+		for side = -1, 1, 2 do
+			part(
+				"GateTower",
+				Vector3.new(3.2, 20, 3.2),
+				Vector3.new(x, bridge.top + 10, gateZ + side * 10),
+				STONE_LIGHT,
+				Enum.Material.Slate,
+				bridgeGroup,
+				true
+			)
+		end
+	end
+	part("GateLintel", Vector3.new(24, 3, 24), Vector3.new(bridge.endX + 12, bridge.top + 20, gateZ), STONE_DARK, Enum.Material.Slate, bridgeGroup, false)
+	local gateSign = part("GateSign", Vector3.new(20, 4.5, 0.6), Vector3.new(bridge.endX + 12, bridge.top + 25, gateZ), WOOD_DARK, Enum.Material.Wood, bridgeGroup, false)
+	billboard(gateSign, "CROWN ISLE", "MARKET · TERRACES · ENDLESS DESCENT", GOLD, 2)
+	lantern(bridgeGroup, Vector3.new(bridge.endX + 10, bridge.top, gateZ - 12), GOLD)
+	lantern(bridgeGroup, Vector3.new(bridge.endX + 10, bridge.top, gateZ + 12), GOLD)
+
+	-- Return portal on the crown landing.
+	portal(
+		bridgeGroup,
+		Vector3.new(bridge.endX - 34, bridge.top, gateZ + 18),
+		0,
+		"QUARRY",
+		"RETURN",
+		function(player: Player)
+			teleport(player, Vector3.new(0, 0, 18))
+			if options.notify then
+				options.notify(player, "Back at the quarry.")
+			end
+		end
+	)
+
+	-- ---------------------------------------------------------------- market shelf
+	local market = folder(isle, "CloudMarket")
+	local deck = part("MarketDeck", Vector3.new(plaza.w, 1.6, plaza.d), Vector3.new(plaza.x, plaza.y + 0.4, plaza.z), STONE_LIGHT, Enum.Material.Slate, market, true)
+	deck:SetAttribute("MarketDeck", true)
+	for _, edge in {
+		{ plaza.w + 3, 2, -plaza.d / 2 },
+		{ plaza.w + 3, 2, plaza.d / 2 },
+	} do
+		part("MarketEdge", Vector3.new(edge[1], 1.2, edge[2]), Vector3.new(plaza.x, plaza.y + 1.1, plaza.z + edge[3]), STONE, Enum.Material.Slate, market, true)
+	end
+	for _, edge in {
+		{ 2, plaza.d + 3, -plaza.w / 2 },
+		{ 2, plaza.d + 3, plaza.w / 2 },
+	} do
+		part("MarketEdge", Vector3.new(edge[1], 1.2, edge[2]), Vector3.new(plaza.x + edge[3], plaza.y + 1.1, plaza.z), STONE, Enum.Material.Slate, market, true)
+	end
+	-- A short stair from the crown lawn onto the raised shelf.
+	for index = 0, 3 do
+		part(
+			string.format("MarketStep_%d", index),
+			Vector3.new(2.4, 0.5, 26),
+			Vector3.new(plaza.x + plaza.w / 2 + 1.2 + index * 2.2, plaza.y + 0.9 - index * 0.3, plaza.z),
+			STONE,
+			Enum.Material.Slate,
+			market,
+			true
+		)
+	end
+	hut(market, Vector3.new(plaza.x - 58, plaza.y + 1.2, plaza.z - 42), math.rad(18), WOOD)
+	hut(market, Vector3.new(plaza.x - 58, plaza.y + 1.2, plaza.z + 42), math.rad(-18), WOOD)
+	hut(market, Vector3.new(plaza.x - 4, plaza.y + 1.2, plaza.z - 52), math.rad(90), WOOD_DARK)
+	hut(market, Vector3.new(plaza.x - 4, plaza.y + 1.2, plaza.z + 52), math.rad(-90), WOOD_DARK)
+	hut(market, Vector3.new(plaza.x + 62, plaza.y + 1.2, plaza.z - 44), math.rad(-28), WOOD)
+	hut(market, Vector3.new(plaza.x + 34, plaza.y + 1.2, plaza.z - 52), math.rad(64), WOOD_DARK)
+	hut(market, Vector3.new(plaza.x + 62, plaza.y + 1.2, plaza.z + 44), math.rad(24), WOOD_DARK)
+	hut(market, Vector3.new(plaza.x - 82, plaza.y + 1.2, plaza.z - 30), math.rad(-8), WOOD)
+	hut(market, Vector3.new(plaza.x - 82, plaza.y + 1.2, plaza.z + 30), math.rad(8), WOOD_DARK)
+	stall(market, Vector3.new(plaza.x - 42, plaza.y + 1.2, plaza.z - 10), 0, RED)
+	stall(market, Vector3.new(plaza.x - 42, plaza.y + 1.2, plaza.z + 16), 0, CYAN)
+	stall(market, Vector3.new(plaza.x + 28, plaza.y + 1.2, plaza.z - 20), math.rad(180), RED)
+	stall(market, Vector3.new(plaza.x + 28, plaza.y + 1.2, plaza.z + 22), math.rad(180), GOLD)
+	crane(market, Vector3.new(plaza.x - 76, plaza.y + 1.2, plaza.z + 6))
+	-- Camp fire and a spiral paving medallion.
+	local fireAt = Vector3.new(plaza.x, plaza.y + 1.4, plaza.z)
+	part("FireRing", Vector3.new(10, 0.4, 10), fireAt, STONE_DARK, Enum.Material.Slate, market, false).Shape = Enum.PartType.Cylinder
+	for index = 0, 7 do
+		local angle = index / 8 * TAU
+		part("FireStone", Vector3.new(1.4, 1.2, 1.4), fireAt + Vector3.new(math.cos(angle) * 4.4, 0.6, math.sin(angle) * 4.4), STONE, Enum.Material.Rock, market, false)
+	end
+	local flame = part("CampFlame", Vector3.new(3, 4.4, 3), fireAt + Vector3.new(0, 2.2, 0), Color3.fromRGB(255, 142, 62), Enum.Material.Neon, market, false)
+	local fireLight = Instance.new("PointLight")
+	fireLight.Range = 38
+	fireLight.Brightness = 3
+	fireLight.Color = Color3.fromRGB(255, 168, 96)
+	fireLight.Parent = flame
+	for index = 0, 11 do
+		local angle = index / 3.2
+		local r = 12 + index * 1.4
+		part(
+			string.format("SpiralStone_%02d", index),
+			Vector3.new(3.2, 0.25, 2.2),
+			Vector3.new(plaza.x + math.cos(angle) * r, plaza.y + 1.35, plaza.z + math.sin(angle) * r),
+			if index % 2 == 0 then CREAM_DARK else STONE,
+			Enum.Material.Slate,
+			market,
+			false
+		).CFrame = CFrame.new(plaza.x + math.cos(angle) * r, plaza.y + 1.35, plaza.z + math.sin(angle) * r) * CFrame.Angles(0, -angle, 0)
+	end
+	sign(market, Vector3.new(plaza.x + plaza.w / 2 - 8, plaza.y + 1.2, plaza.z - 4), "CLOUD MARKET", "the terraces are open", math.rad(90), GOLD)
+	for index = 0, 3 do
+		local angle = index / 4 * TAU + 0.4
+		lantern(market, Vector3.new(plaza.x + math.cos(angle) * 74, plaza.y + 1.2, plaza.z + math.sin(angle) * 48), GOLD)
+	end
+	-- A small boardwalk over the west edge for the crane's cargo.
+	for index = 0, 5 do
+		part(
+			string.format("MarketPier_%02d", index + 1),
+			Vector3.new(7, 0.5, 8),
+			Vector3.new(plaza.x - plaza.w / 2 - 4 - index * 7, plaza.y + 0.9, plaza.z + 26),
+			WOOD,
+			Enum.Material.WoodPlanks,
+			market,
+			true
+		)
+	end
+
+	-- ------------------------------------------------------------------- trees
+	local trees = folder(isle, "CrownTrees")
+	local veinSpots = CrownPlan.veins()
+	local treeIndex = 0
+	local function free_for_tree(x: number, z: number): boolean
+		if line_distance(x, z, centerX, centerZ, process) < 16 then
+			return false
+		end
+		if x > plaza.x - plaza.w / 2 - 10 and x < plaza.x + plaza.w / 2 + 10
+			and z > plaza.z - plaza.d / 2 - 10 and z < plaza.z + plaza.d / 2 + 10
+		then
+			return false
+		end
+		for _, spot in veinSpots do
+			local at = CrownPlan.vein_position(spot)
+			local dx = x - at.x
+			local dz = z - at.z
+			if dx * dx + dz * dz < 100 then
+				return false
+			end
+		end
+		return true
+	end
+	for index = 0, 175 do
+		local angle = index * 47.7
+		local terrace = terraces[(index % 3) + 1]
+		local radius = terrace.inner + 8 + (index % 7) * ((terrace.outer - terrace.inner - 12) / 7)
+		local x = centerX + math.cos(math.rad(angle)) * radius
+		local z = centerZ + math.sin(math.rad(angle)) * radius
+		if free_for_tree(x, z) then
+			treeIndex += 1
+			local y = terrace.top
+			if treeIndex % 2 == 0 then
+				round_tree(trees, Vector3.new(x, y, z), 24 + (treeIndex % 4) * 3, treeIndex)
+			else
+				MapKit.place(trees, templates, {
+					key = if treeIndex % 3 == 0 then "ForestTreeTall" elseif treeIndex % 3 == 1 then "ForestTreeBroad" else "ForestTreeYoung",
+					at = Vector3.new(x, y, z),
+					yaw = math.rad(angle + 30),
+					collide = true,
+					target = 28 + (treeIndex % 3) * 3,
+				})
+			end
+			if treeIndex % 5 == 0 then
+				part("TreeRock", Vector3.new(3, 2, 2.4), Vector3.new(x + 4, y + 1, z + 3), STONE, Enum.Material.Rock, trees, true).Shape = Enum.PartType.Ball
+			end
+		end
+	end
+
+	-- Seam host rocks keep the mining line readable from the processional way.
+	for _, spot in veinSpots do
+		local at = CrownPlan.vein_position(spot)
+		local host = folder(isle, "CrownSeam_" .. spot.id)
+		for index = 1, 6 do
+			local angle = index / 6 * TAU
+			part(
+				string.format("HostRock_%02d", index),
+				Vector3.new(2.2, 1.6 + (index % 2) * 1.2, 2.4),
+				Vector3.new(at.x + math.cos(angle) * 4.4, at.y + 0.8, at.z + math.sin(angle) * 4.4),
+				if index % 2 == 0 then STONE else STONE_DARK,
+				Enum.Material.Rock,
+				host,
+				false
+			)
+		end
+		MapKit.crystal(host, "CrownCrystal_" .. spot.id, Vector3.new(at.x, at.y, at.z), if spot.top == 330 then GOLD else CYAN, 0.9, true, 4)
+	end
+
+	-- Floating islets around the crown, and a small island beyond the bridge.
+	for index = 1, 6 do
+		local angle = index / 6 * TAU + 0.3
+		local distance = radius + 54 + (index % 3) * 26
+		local y = center.y - 18 + (index % 4) * 16
+		local x = centerX + math.cos(angle) * distance
+		local z = centerZ + math.sin(angle) * distance
+		disc("IsletTop", 9 + (index % 3) * 4, 2, Vector3.new(x, y, z), GRASS_LIGHT, Enum.Material.Grass, isle, false)
+		local rock = part("IsletRock", Vector3.new(14 + index, 18 + index * 2, 14 + index), Vector3.new(x, y - 10, z), ROCK_DARK, Enum.Material.Rock, isle, false)
+		rock.Shape = Enum.PartType.Ball
+		round_tree(isle, Vector3.new(x, y + 1, z), 10 + index, index + 20)
+	end
+
+	-- ------------------------------------------------------------------- sky rays
+	local rayGroup = folder(isle, "SkyRays")
+	local rays: { Model } = {}
+	for index = 1, 3 do
+		local model = Instance.new("Model")
+		model.Name = "SkyRay_" .. index
+		model.Parent = rayGroup
+		local body = part("RayBody", Vector3.new(3, 1.2, 7), Vector3.new(centerX, center.y + 30, centerZ), if index % 2 == 0 then CYAN else GOLD, Enum.Material.Neon, model, false)
+		body.Shape = Enum.PartType.Ball
+		model.PrimaryPart = body
+		for side = -1, 1, 2 do
+			local wing = part("RayWing", Vector3.new(9, 0.35, 4.5), Vector3.new(centerX + side * 5, center.y + 30, centerZ), if index % 2 == 0 then CYAN else GOLD, Enum.Material.Neon, model, false)
+			wing.CFrame = wing.CFrame * CFrame.Angles(0, 0, math.rad(side * 18))
+			local tip = part("RayTip", Vector3.new(2.2, 0.3, 2.2), Vector3.new(centerX + side * 9.4, center.y + 30.8, centerZ), WHITE, Enum.Material.Neon, model, false)
+			tip.Shape = Enum.PartType.Ball
+		end
+		table.insert(rays, model)
+	end
+	task.spawn(function()
+		local clock = 0
+		while rayGroup.Parent do
+			clock += task.wait(0.05)
+			for index, ray in rays do
+				if ray.Parent and ray.PrimaryPart then
+					local angle = clock * 0.055 + index * 2.1
+					local at = Vector3.new(
+						centerX + math.cos(angle) * (215 + index * 18),
+						center.y + 30 + math.sin(clock * 0.4 + index) * 7,
+						centerZ + math.sin(angle) * (215 + index * 18)
+					)
+					local ahead = Vector3.new(
+						centerX + math.cos(angle + 0.1) * (215 + index * 18),
+						at.Y,
+						centerZ + math.sin(angle + 0.1) * (215 + index * 18)
+					)
+					ray:PivotTo(CFrame.lookAt(at, ahead) * CFrame.Angles(0, 0, math.sin(clock * 1.4 + index) * 0.12))
+				end
+			end
+		end
+	end)
+
+	-- ------------------------------------------------------------------- portals
+	local quarryAt = CrownPlan.quarry_portal()
+	local quarryPortal = folder(parent, "CrownPortal")
+	portal(
+		quarryPortal,
+		Vector3.new(quarryAt.x, quarryAt.y, quarryAt.z),
+		0,
+		"CROWN ISLE",
+		"TRAVEL",
+		function(player: Player)
+			local arrival = CrownPlan.arrival()
+			teleport(player, Vector3.new(arrival.x, arrival.y, arrival.z))
+			if options.notify then
+				options.notify(player, "Cross the sky bridge to Crown Isle.")
+			end
+		end
+	)
+	sign(quarryPortal, Vector3.new(quarryAt.x - 23, quarryAt.y, quarryAt.z - 4), "SKYBRIDGE", "Crown Isle · the endless descent", math.rad(90), GOLD)
+
+	-- Motes on the crater lip and over the market.
+	for index, at in {
+		{ centerX, center.y + 8, centerZ - 100 },
+		{ plaza.x, plaza.y + 5, plaza.z },
+	} do
+		local mote = part("CrownMote", Vector3.new(1, 1, 1), Vector3.new(at[1], at[2], at[3]), CYAN, Enum.Material.Neon, isle, false)
+		mote.Transparency = 1
+		local emitter = Instance.new("ParticleEmitter")
+		emitter.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+		emitter.Rate = 12
+		emitter.Lifetime = NumberRange.new(1.4, 3.2)
+		emitter.Speed = NumberRange.new(0.4, 1.6)
+		emitter.Size = NumberSequence.new(0.5)
+		emitter.Color = ColorSequence.new(if index == 1 then CYAN else GOLD)
+		emitter.LightEmission = 0.7
+		emitter.Parent = mote
+	end
+	isle:SetAttribute("TreeCount", treeIndex)
+	isle:SetAttribute("Rays", #rays)
+
+	local veins: { Vector3 } = {}
+	for _, spot in veinSpots do
+		local at = CrownPlan.vein_position(spot)
+		table.insert(veins, Vector3.new(at.x, at.y, at.z))
+	end
+
+	local blocks = 0
+	for _, item in isle:GetDescendants() do
+		if item:IsA("BasePart") then
+			blocks += 1
+		end
+	end
+	isle:SetAttribute("Blocks", blocks)
+
+	print(string.format("[server] Crown Isle built: %d seams, %d trees, %d blocks", #veins, treeIndex, blocks))
+	return { folder = isle, veins = veins, blocks = blocks, rays = #rays }
+end
+
+return { build = build }
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="57">
         <Properties>
           <string name="Name">DayNight</string>
           <string name="Source"><![CDATA[--!strict
@@ -16327,7 +17600,7 @@ return DayNight
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="56">
+      <Item class="ModuleScript" referent="58">
         <Properties>
           <string name="Name">EndlessDescent</string>
           <string name="Source"><![CDATA[--!strict
@@ -16911,7 +18184,7 @@ return { build = build }
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="57">
+      <Item class="ModuleScript" referent="59">
         <Properties>
           <string name="Name">HollowLanterns</string>
           <string name="Source"><![CDATA[--!strict
@@ -17346,7 +18619,7 @@ return { build = build }
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="58">
+      <Item class="ModuleScript" referent="60">
         <Properties>
           <string name="Name">LivingWorld</string>
           <string name="Source"><![CDATA[--!strict
@@ -18489,7 +19762,7 @@ return LivingWorld
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="59">
+      <Item class="ModuleScript" referent="61">
         <Properties>
           <string name="Name">LostMeridian</string>
           <string name="Source"><![CDATA[--!strict
@@ -18954,7 +20227,7 @@ return { build = build }
 ]]></string>
         </Properties>
       </Item>
-      <Item class="Script" referent="60">
+      <Item class="Script" referent="62">
         <Properties>
           <string name="Name">Main</string>
           <token name="RunContext">0</token>
@@ -18966,7 +20239,7 @@ require(script.Parent:WaitForChild("Boot"))
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="61">
+      <Item class="ModuleScript" referent="63">
         <Properties>
           <string name="Name">MapKit</string>
           <string name="Source"><![CDATA[--!strict
@@ -19209,7 +20482,7 @@ return MapKit
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="62">
+      <Item class="ModuleScript" referent="64">
         <Properties>
           <string name="Name">MuseSummon</string>
           <string name="Source"><![CDATA[--!strict
@@ -19483,7 +20756,7 @@ return MuseSummon
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="63">
+      <Item class="ModuleScript" referent="65">
         <Properties>
           <string name="Name">MythicalSightings</string>
           <string name="Source"><![CDATA[--!strict
@@ -19721,7 +20994,7 @@ return MythicalSightings
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="64">
+      <Item class="ModuleScript" referent="66">
         <Properties>
           <string name="Name">Pickaxe</string>
           <string name="Source"><![CDATA[--!strict
@@ -20101,7 +21374,7 @@ return Pickaxe
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="65">
+      <Item class="ModuleScript" referent="67">
         <Properties>
           <string name="Name">RegionNPCs</string>
           <string name="Source"><![CDATA[--!strict
@@ -20464,7 +21737,7 @@ return RegionNPCs
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="66">
+      <Item class="ModuleScript" referent="68">
         <Properties>
           <string name="Name">Survival</string>
           <string name="Source"><![CDATA[--!strict
@@ -20669,7 +21942,7 @@ return Survival
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="67">
+      <Item class="ModuleScript" referent="69">
         <Properties>
           <string name="Name">ToolFactory</string>
           <string name="Source"><![CDATA[--!strict
@@ -20851,7 +22124,7 @@ return ToolFactory
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="68">
+      <Item class="ModuleScript" referent="70">
         <Properties>
           <string name="Name">VehicleBay</string>
           <string name="Source"><![CDATA[--!strict
@@ -21893,7 +23166,7 @@ return exported
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="69">
+      <Item class="ModuleScript" referent="71">
         <Properties>
           <string name="Name">Wildlife</string>
           <string name="Source"><![CDATA[--!strict
@@ -22195,7 +23468,7 @@ return Wildlife
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="70">
+      <Item class="ModuleScript" referent="72">
         <Properties>
           <string name="Name">Wilds</string>
           <string name="Source"><![CDATA[--!strict
@@ -22619,7 +23892,7 @@ return {
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="71">
+      <Item class="ModuleScript" referent="73">
         <Properties>
           <string name="Name">WorldMap</string>
           <string name="Source"><![CDATA[--!strict
@@ -23504,19 +24777,19 @@ return WorldMap
       </Item>
     </Item>
   </Item>
-  <Item class="StarterPlayer" referent="72">
+  <Item class="StarterPlayer" referent="74">
     <Properties>
       <string name="Name">StarterPlayer</string>
     </Properties>
-    <Item class="StarterPlayerScripts" referent="73">
+    <Item class="StarterPlayerScripts" referent="75">
       <Properties>
         <string name="Name">StarterPlayerScripts</string>
       </Properties>
-      <Item class="Folder" referent="74">
+      <Item class="Folder" referent="76">
         <Properties>
           <string name="Name">Client</string>
         </Properties>
-        <Item class="ModuleScript" referent="75">
+        <Item class="ModuleScript" referent="77">
           <Properties>
             <string name="Name">AbyssAtmosphere</string>
             <string name="Source"><![CDATA[--!strict
@@ -23699,7 +24972,7 @@ return AbyssAtmosphere
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="76">
+        <Item class="ModuleScript" referent="78">
           <Properties>
             <string name="Name">AbyssHUD</string>
             <string name="Source"><![CDATA[--!strict
@@ -24337,7 +25610,7 @@ return AbyssHUD
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="77">
+        <Item class="ModuleScript" referent="79">
           <Properties>
             <string name="Name">ActionCamera</string>
             <string name="Source"><![CDATA[--!strict
@@ -24363,8 +25636,12 @@ local started = false
 local connection: RBXScriptConnection? = nil
 local baseFov = 70
 local currentFov = 70
+local crewFadeAccum = 0
+local crewFolder: Folder? = nil
+local crewDecalBase: { [Instance]: number } = {}
 local fovKickUntil = 0
 local fovKickAmount = 0
+local zoomFov: number? = nil
 
 type Shake = {
 	amplitude: number,
@@ -24413,6 +25690,64 @@ local function restore_camera(cam: Camera): ()
 	savedType = nil
 	savedCFrame = nil
 	savedFov = nil
+end
+
+-- A crew member that walks between the lens and the player would fill the frame with
+-- a head. Fade the crew locally when the camera is close; the server model is untouched.
+local function fade_crew(delta: number): ()
+	crewFadeAccum += delta
+	if crewFadeAccum < 0.1 then
+		return
+	end
+	crewFadeAccum = 0
+	local cam = workspace.CurrentCamera
+	if not cam then
+		return
+	end
+	-- A cinematic frames the crew on purpose; do not dissolve them there.
+	if player:GetAttribute("CutsceneActive") == true then
+		return
+	end
+	if not crewFolder or not crewFolder.Parent then
+		local world = workspace:FindFirstChild("HiddenGemsWorld")
+		local found = world and world:FindFirstChild("MineCrew")
+		crewFolder = if found and found:IsA("Folder") then found else nil
+	end
+	if not crewFolder then
+		return
+	end
+	local camPos = cam.CFrame.Position
+	for _, model in crewFolder:GetChildren() do
+		if model:IsA("Model") then
+			-- The pivot sits at the feet. A tall rig can put its head on the lens while
+			-- the pivot is many studs away, so measure the nearest body part instead.
+			local nearest = math.huge
+			for _, part in model:GetDescendants() do
+				if part:IsA("BasePart") then
+					local d = (part.Position - camPos).Magnitude
+					if d < nearest then
+						nearest = d
+					end
+				end
+			end
+			local alpha = math.clamp((14 - nearest) / 3, 0, 1)
+			for _, part in model:GetDescendants() do
+				if part:IsA("BasePart") then
+					part.LocalTransparencyModifier = alpha
+				elseif part:IsA("Decal") or part:IsA("Texture") then
+					-- LocalTransparencyModifier hides the body but not the face decal.
+					local base = crewDecalBase[part]
+					if base == nil then
+						base = part.Transparency
+						crewDecalBase[part] = base
+					end
+					part.Transparency = base + alpha * (1 - base)
+				elseif part:IsA("BillboardGui") then
+					part.Enabled = alpha < 0.5
+				end
+			end
+		end
+	end
 end
 
 local function begin_scriptable(cam: Camera): ()
@@ -24519,7 +25854,7 @@ local function render(delta: number): ()
 		end
 		local now = os.clock()
 		local kick = if now < fovKickUntil then fovKickAmount * math.clamp((fovKickUntil - now) / 0.25, 0, 1) else 0
-		local target = Showcase.fov_for_speed(speed, baseFov) + kick
+		local target = if zoomFov then zoomFov else Showcase.fov_for_speed(speed, baseFov) + kick
 		local blend = 1 - math.exp(-delta * 5.5)
 		currentFov += (target - currentFov) * blend
 		if math.abs(currentFov - cam.FieldOfView) > 0.01 and cam.CameraType ~= Enum.CameraType.Scriptable then
@@ -24542,6 +25877,7 @@ function ActionCamera.start(): ()
 	currentFov = baseFov
 	connection = RunService.RenderStepped:Connect(function(delta)
 		render(delta)
+		fade_crew(delta)
 	end)
 end
 
@@ -24589,6 +25925,12 @@ function ActionCamera.hitstop(duration: number): ()
 	end)
 end
 
+-- The prospect scope owns a fixed lens while it is open. Passing nil gives the lens
+-- back to the speed curve, so two systems never fight over FieldOfView.
+function ActionCamera.zoom(fov: number?): ()
+	zoomFov = if fov then math.clamp(fov, 20, 70) else nil
+end
+
 function ActionCamera.kick(amount: number, duration: number): ()
 	fovKickAmount = math.clamp(amount, 0, 18)
 	fovKickUntil = os.clock() + math.clamp(duration, 0.1, 0.6)
@@ -24625,6 +25967,7 @@ function ActionCamera.release(): ()
 	local cam = camera()
 	focus = nil
 	shake = nil
+	zoomFov = nil
 	fovKickUntil = 0
 	if cam then
 		restore_camera(cam)
@@ -24650,7 +25993,7 @@ return ActionCamera
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="78">
+        <Item class="ModuleScript" referent="80">
           <Properties>
             <string name="Name">ArcadeHUD</string>
             <string name="Source"><![CDATA[--!strict
@@ -24665,6 +26008,8 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
+local Atlas = require(Shared:WaitForChild("Atlas"))
+local Configs = require(Shared:WaitForChild("Configs"))
 local Showcase = require(Shared:WaitForChild("Showcase"))
 
 local player = Players.LocalPlayer
@@ -24684,6 +26029,8 @@ type Chip = {
 local started = false
 local screen: ScreenGui? = nil
 local root: Frame? = nil
+local reachLabel: TextLabel? = nil
+local reachFill: Frame? = nil
 local luckChip: Chip? = nil
 local depthChip: Chip? = nil
 local streakChip: Chip? = nil
@@ -24811,6 +26158,30 @@ local function set_depth(depth: number): ()
 	end)
 end
 
+local function set_reach(pickaxe: number): ()
+	local label = reachLabel
+	if not label then
+		return
+	end
+	local nextGate: any = nil
+	for _, territory in Atlas.list() do
+		if territory.level > pickaxe and (nextGate == nil or territory.level < nextGate.level) then
+			nextGate = territory
+		end
+	end
+	if nextGate then
+		label.Text = string.format("REACH %dm   ·   NEXT Lv %d %s", Configs.mineRange, nextGate.level, string.upper(nextGate.name))
+	else
+		label.Text = string.format("REACH %dm   ·   ALL GATES OPEN", Configs.mineRange)
+	end
+	if reachFill then
+		local target = if nextGate then math.clamp(pickaxe / nextGate.level, 0, 1) else 1
+		TweenService:Create(reachFill, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			Size = UDim2.fromScale(target, 1),
+		}):Play()
+	end
+end
+
 local function set_streak(count: number): ()
 	local chip = streakChip
 	if not chip then
@@ -24855,11 +26226,64 @@ function ArcadeHUD.start(): ()
 
 	root = Instance.new("Frame")
 	root.Name = "Chips"
-	root.Position = UDim2.fromOffset(24, 302)
-	root.Size = UDim2.fromOffset(300, 40)
+	-- Bottom-left, beside the depth map: the top-left card already owns the primary
+	-- stats, so the secondary chips stay out of the first-person view.
+	root.AnchorPoint = Vector2.new(0, 1)
+	root.Position = UDim2.new(0, 118, 1, -46)
+	root.Size = UDim2.fromOffset(300, 66)
 	root.BackgroundTransparency = 1
 	root.Visible = false
 	root.Parent = screen
+
+	-- Shrink the block on narrow screens so the STREAK chip and reach bar stay on
+	-- screen on a phone, while a desktop keeps the full 300 px rail.
+	local uiScale = Instance.new("UIScale")
+	uiScale.Name = "ResponsiveScale"
+	uiScale.Parent = root
+	local function fit_scale(): ()
+		local camera = workspace.CurrentCamera
+		local viewportWidth = if camera then camera.ViewportSize.X else 1280
+		uiScale.Scale = math.clamp(viewportWidth / 1600, 0.72, 1)
+	end
+	fit_scale()
+	local camera = workspace.CurrentCamera
+	if camera then
+		connect(camera:GetPropertyChangedSignal("ViewportSize"), fit_scale)
+	end
+
+	reachLabel = Instance.new("TextLabel")
+	reachLabel.Name = "Reach"
+	reachLabel.Position = UDim2.fromOffset(2, 42)
+	reachLabel.Size = UDim2.fromOffset(300, 12)
+	reachLabel.BackgroundTransparency = 1
+	reachLabel.Font = Enum.Font.GothamBold
+	reachLabel.Text = string.format("REACH %dm", Configs.mineRange)
+	reachLabel.TextColor3 = MUTED
+	reachLabel.TextSize = 9
+	reachLabel.TextXAlignment = Enum.TextXAlignment.Left
+	reachLabel.Parent = root
+
+	local reachTrack = Instance.new("Frame")
+	reachTrack.Name = "ReachTrack"
+	reachTrack.Position = UDim2.fromOffset(2, 58)
+	reachTrack.Size = UDim2.fromOffset(300, 4)
+	reachTrack.BackgroundColor3 = INK
+	reachTrack.BackgroundTransparency = 0.15
+	reachTrack.BorderSizePixel = 0
+	reachTrack.Parent = root
+	local trackCorner = Instance.new("UICorner")
+	trackCorner.CornerRadius = UDim.new(1, 0)
+	trackCorner.Parent = reachTrack
+
+	reachFill = Instance.new("Frame")
+	reachFill.Name = "ReachFill"
+	reachFill.Size = UDim2.fromScale(0, 1)
+	reachFill.BackgroundColor3 = Color3.fromRGB(122, 220, 190)
+	reachFill.BorderSizePixel = 0
+	reachFill.Parent = reachTrack
+	local fillCorner = Instance.new("UICorner")
+	fillCorner.CornerRadius = UDim.new(1, 0)
+	fillCorner.Parent = reachFill
 
 	luckChip = make_chip(root, "LUCK", 0, 112)
 	depthChip = make_chip(root, "DEPTH", 118, 82)
@@ -24884,6 +26308,9 @@ function ArcadeHUD.start(): ()
 	end)
 	connect(player:GetAttributeChangedSignal("DepthLevel"), function()
 		set_depth(number_attribute("DepthLevel", 0))
+	end)
+	connect(player:GetAttributeChangedSignal("Pickaxe"), function()
+		set_reach(number_attribute("Pickaxe", 1))
 	end)
 	connect(player:GetAttributeChangedSignal("RevealActive"), refresh_visible)
 	connect(player:GetAttributeChangedSignal("CutsceneActive"), refresh_visible)
@@ -24927,6 +26354,10 @@ function ArcadeHUD.start(): ()
 	if depthChip then
 		depthChip.tween.Value = number_attribute("DepthLevel", 0)
 	end
+	set_reach(number_attribute("Pickaxe", 1))
+	if reachFill then
+		reachFill.Size = UDim2.fromScale(0, 1)
+	end
 	set_streak(0)
 	refresh_visible()
 end
@@ -24951,7 +26382,7 @@ return ArcadeHUD
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="79">
+        <Item class="ModuleScript" referent="81">
           <Properties>
             <string name="Name">BiomeDirector</string>
             <string name="Source"><![CDATA[--!strict
@@ -24976,7 +26407,9 @@ local BiomeDirector = {}
 local started = false
 local grade: ColorCorrectionEffect? = nil
 local bloom: BloomEffect? = nil
-local glow: Part? = nil
+local ring: Model? = nil
+local ringParts: { Part } = {}
+local ringLight: PointLight? = nil
 local ambient: Part? = nil
 local emitter: ParticleEmitter? = nil
 local current = Showcase.zone("neutral")
@@ -25010,21 +26443,46 @@ local function make_bloom(): BloomEffect
 	return effect
 end
 
-local function make_glow(): Part
-	local part = Instance.new("Part")
-	part.Name = "HiddenGemsAccentGlow"
-	part.Shape = Enum.PartType.Cylinder
-	part.Size = Vector3.new(0.08, 8, 8)
-	part.Material = Enum.Material.Neon
-	part.Color = color(current.accent)
-	part.Transparency = 0.72
-	part.Anchored = true
-	part.CanCollide = false
-	part.CanQuery = false
-	part.CanTouch = false
-	part.CastShadow = false
-	part.Parent = workspace
-	return part
+-- A thin segmented ring reads as a painted lane guide. The old 8-stud neon disc
+-- read as a solid pad and washed out the floor under the player.
+local function make_ring(): Model
+	local model = Instance.new("Model")
+	model.Name = "HiddenGemsAccentRing"
+	model.Parent = workspace
+	ringParts = {}
+	for index = 1, 24 do
+		local angle = (index - 1) / 24 * math.pi * 2
+		local part = Instance.new("Part")
+		part.Name = "Segment"
+		part.Size = Vector3.new(0.18, 0.05, 0.66)
+		part.CFrame = CFrame.new(math.cos(angle) * 2.6, 0, math.sin(angle) * 2.6) * CFrame.Angles(0, -angle, 0)
+		part.Material = Enum.Material.Neon
+		part.Color = color(current.accent)
+		part.Transparency = 0.15
+		part.Anchored = true
+		part.CanCollide = false
+		part.CanQuery = false
+		part.CanTouch = false
+		part.CastShadow = false
+		part.Parent = model
+		table.insert(ringParts, part)
+	end
+	local lightAnchor = Instance.new("Part")
+	lightAnchor.Name = "RingLight"
+	lightAnchor.Size = Vector3.new(0.2, 0.2, 0.2)
+	lightAnchor.Transparency = 1
+	lightAnchor.Anchored = true
+	lightAnchor.CanCollide = false
+	lightAnchor.CanQuery = false
+	lightAnchor.CanTouch = false
+	lightAnchor.CastShadow = false
+	lightAnchor.Parent = model
+	ringLight = Instance.new("PointLight")
+	ringLight.Color = color(current.accent)
+	ringLight.Brightness = 1.1
+	ringLight.Range = 9
+	ringLight.Parent = lightAnchor
+	return model
 end
 
 local function make_ambient(): (Part, ParticleEmitter)
@@ -25083,9 +26541,17 @@ local function apply(style: Showcase.Style, particles: boolean): ()
 		bloom.Size = style.bloomSize
 		bloom.Threshold = style.bloomThreshold
 	end
-	if glow then
-		glow.Color = color(style.accent)
-		glow.Transparency = 1 - style.glow
+	-- The ring only changes colour on a zone change. Writing 24 parts every frame
+	-- was needless work for a static guide.
+	if ring and particles then
+		local accent = color(style.accent)
+		for _, part in ringParts do
+			part.Color = accent
+			part.Transparency = 0.08 + (1 - style.glow) * 0.3
+		end
+		if ringLight then
+			ringLight.Color = accent
+		end
 	end
 	-- Emitter properties build a ColorSequence and a NumberRange. Do that on a zone
 	-- change, not on every rendered frame.
@@ -25103,19 +26569,22 @@ end
 local function follow(): ()
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local submerged = player:GetAttribute("Submerged") == true
 	if not root or not root:IsA("BasePart") then
-		if glow then
-			glow.Transparency = 1
+		if ring then
+			ring:PivotTo(CFrame.new(0, -500, 0))
 		end
 		if ambient then
 			ambient.Position = Vector3.new(0, -500, 0)
 		end
 		return
 	end
-	local submerged = player:GetAttribute("Submerged") == true
-	if glow then
-		glow.CFrame = CFrame.new(root.Position - Vector3.new(0, 2.75, 0)) * CFrame.Angles(0, 0, math.rad(90))
-		glow.Transparency = if submerged then 1 else 0.72 + math.sin(os.clock() * 2.2) * 0.06
+	if ring then
+		local y = root.Position.Y - 2.72
+		ring:PivotTo(CFrame.new(root.Position.X, if submerged then y - 200 else y, root.Position.Z))
+	end
+	if ringLight then
+		ringLight.Brightness = 0.95 + math.sin(os.clock() * 2.2) * 0.25
 	end
 	if ambient then
 		ambient.Position = root.Position + Vector3.new(0, 6, 0)
@@ -25146,7 +26615,7 @@ function BiomeDirector.start(): ()
 	target = current
 	grade = make_effect("HiddenGemsShowcaseGrade")
 	bloom = make_bloom()
-	glow = make_glow()
+	ring = make_ring()
 	local part, particles = make_ambient()
 	ambient = part
 	emitter = particles
@@ -25169,9 +26638,11 @@ function BiomeDirector.stop(): ()
 		bloom:Destroy()
 		bloom = nil
 	end
-	if glow then
-		glow:Destroy()
-		glow = nil
+	if ring then
+		ring:Destroy()
+		ring = nil
+		ringParts = {}
+		ringLight = nil
 	end
 	if ambient then
 		ambient:Destroy()
@@ -25188,7 +26659,7 @@ return BiomeDirector
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="80">
+        <Item class="ModuleScript" referent="82">
           <Properties>
             <string name="Name">CardDeck</string>
             <string name="Source"><![CDATA[--!strict
@@ -25897,7 +27368,7 @@ return CardDeck
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="81">
+        <Item class="ModuleScript" referent="83">
           <Properties>
             <string name="Name">CharacterIK</string>
             <string name="Source"><![CDATA[--!strict
@@ -26159,7 +27630,7 @@ return CharacterIK
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="82">
+        <Item class="ModuleScript" referent="84">
           <Properties>
             <string name="Name">CutsceneController</string>
             <string name="Source"><![CDATA[--!strict
@@ -26532,7 +28003,7 @@ return CutsceneController
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="83">
+        <Item class="ModuleScript" referent="85">
           <Properties>
             <string name="Name">DepthAtmosphere</string>
             <string name="Source"><![CDATA[--!strict
@@ -26781,7 +28252,7 @@ return DepthAtmosphere
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="84">
+        <Item class="ModuleScript" referent="86">
           <Properties>
             <string name="Name">FieldGuide</string>
             <string name="Source"><![CDATA[--!strict
@@ -28035,7 +29506,7 @@ return {
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="85">
+        <Item class="ModuleScript" referent="87">
           <Properties>
             <string name="Name">HitFeedback</string>
             <string name="Source"><![CDATA[--!strict
@@ -28211,7 +29682,7 @@ return HitFeedback
 ]]></string>
           </Properties>
         </Item>
-        <Item class="LocalScript" referent="86">
+        <Item class="LocalScript" referent="88">
           <Properties>
             <string name="Name">Main</string>
             <string name="Source"><![CDATA[--!strict
@@ -28227,6 +29698,7 @@ local TweenService = game:GetService("TweenService")
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local Atlas = require(Shared:WaitForChild("Atlas"))
 local Mining = require(Shared:WaitForChild("Mining"))
+local Showcase = require(Shared:WaitForChild("Showcase"))
 local MuseLayout = require(Shared:WaitForChild("MuseLayout"))
 local Muses = require(Shared:WaitForChild("Muses"))
 local MuseSpotlight = require(Shared:WaitForChild("MuseSpotlight"))
@@ -28246,6 +29718,7 @@ local ActionCamera = require(script.Parent:WaitForChild("ActionCamera"))
 local ArcadeHUD = require(script.Parent:WaitForChild("ArcadeHUD"))
 local BiomeDirector = require(script.Parent:WaitForChild("BiomeDirector"))
 local MotionJuice = require(script.Parent:WaitForChild("MotionJuice"))
+local ProspectScope = require(script.Parent:WaitForChild("ProspectScope"))
 local RarityReveal = require(script.Parent:WaitForChild("RarityReveal"))
 local SignGlow = require(script.Parent:WaitForChild("SignGlow"))
 local PickaxeAnimator = require(script.Parent:WaitForChild("PickaxeAnimator"))
@@ -30084,6 +31557,10 @@ player:GetAttributeChangedSignal("LastFindEvent"):Connect(function()
 	if firstFlag == "1" and gem then
 		discoverySound:Play()
 		show_discovery(gem)
+	elseif gem and Showcase.tier_for_rarity(gem.rarity).sequence then
+		-- RarityReveal owns the sequenced beat. A toast here would draw a second
+		-- banner behind its dice and callouts.
+		return
 	else
 		show_toast(message)
 	end
@@ -30106,6 +31583,7 @@ update_hint(currentTerritory)
 refresh()
 PickaxeAnimator.start(player)
 ActionCamera.start()
+ProspectScope.start(ActionCamera.zoom)
 MotionJuice.start()
 CardDeck.start()
 CharacterIK.start()
@@ -30169,7 +31647,7 @@ end
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="87">
+        <Item class="ModuleScript" referent="89">
           <Properties>
             <string name="Name">MiningRhythm</string>
             <string name="Source"><![CDATA[--!strict
@@ -30345,7 +31823,7 @@ return MiningRhythm
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="88">
+        <Item class="ModuleScript" referent="90">
           <Properties>
             <string name="Name">MotionJuice</string>
             <string name="Source"><![CDATA[--!strict
@@ -30409,6 +31887,16 @@ local function bind(character: Model): ()
 	if not humanoid or not humanoid:IsA("Humanoid") then
 		return
 	end
+	-- Some rigs (and the test avatar) use a Humanoid without the R15 scale properties.
+	-- Squash would error on every state change there, so leave the rig untouched.
+	local scaleOk = pcall(function()
+		baseWidth = humanoid.WidthScale
+		baseHeight = humanoid.HeightScale
+		baseDepth = humanoid.DepthScale
+	end)
+	if not scaleOk then
+		return
+	end
 	token += 1
 	local myToken = token
 	if stateConnection then
@@ -30416,9 +31904,6 @@ local function bind(character: Model): ()
 		stateConnection = nil
 	end
 	bound = humanoid
-	baseWidth = humanoid.WidthScale
-	baseHeight = humanoid.HeightScale
-	baseDepth = humanoid.DepthScale
 
 	local function shape(width: number, height: number, duration: number): ()
 		TweenService:Create(humanoid, TweenInfo.new(duration, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
@@ -30497,7 +31982,7 @@ return MotionJuice
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="89">
+        <Item class="ModuleScript" referent="91">
           <Properties>
             <string name="Name">MuseNameplates</string>
             <string name="Source"><![CDATA[--!strict
@@ -30584,7 +32069,7 @@ return MuseNameplates
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="90">
+        <Item class="ModuleScript" referent="92">
           <Properties>
             <string name="Name">MythicalReveal</string>
             <string name="Source"><![CDATA[--!strict
@@ -30651,7 +32136,7 @@ return MythicalReveal
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="91">
+        <Item class="ModuleScript" referent="93">
           <Properties>
             <string name="Name">PartyTrail</string>
             <string name="Source"><![CDATA[--!strict
@@ -30874,7 +32359,7 @@ return PartyTrail
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="92">
+        <Item class="ModuleScript" referent="94">
           <Properties>
             <string name="Name">PickaxeAnimator</string>
             <string name="Source"><![CDATA[--!strict
@@ -31178,7 +32663,601 @@ return PickaxeAnimator
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="93">
+        <Item class="ModuleScript" referent="95">
+          <Properties>
+            <string name="Name">ProspectScope</string>
+            <string name="Source"><![CDATA[--!strict
+-- A prospecting scope, in the spirit of a sniping lane: hold the right mouse button
+-- (or tap SCOPE) to zoom the lens, put the reticle on a vein, and read its distance,
+-- range status and the table's Legendary odds before you swing.
+--
+-- Client-local and read-only. It never fires a remote, never damages a vein and never
+-- changes a roll; the server still decides every hit.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
+local UserInputService = game:GetService("UserInputService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
+local Configs = require(Shared:WaitForChild("Configs"))
+local Mining = require(Shared:WaitForChild("Mining"))
+local Showcase = require(Shared:WaitForChild("Showcase"))
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local ProspectScope = {}
+
+local started = false
+local scoped = false
+local zoomLevel = 50
+local gui: ScreenGui? = nil
+local ringStroke: UIStroke? = nil
+local zoomLabel: TextLabel? = nil
+local topBanner: TextLabel? = nil
+local targetName: TextLabel? = nil
+local statusLabel: TextLabel? = nil
+local oddsLabel: TextLabel? = nil
+local hintLabel: TextLabel? = nil
+local highlight: Highlight? = nil
+local highlightModel: Instance? = nil
+local buttonGui: ScreenGui? = nil
+local savedCameraMode: Enum.CameraMode? = nil
+local scanAccumulator = 0
+local connections: { RBXScriptConnection } = {}
+local actionZoom: ((number?) -> ())? = nil
+
+local INK = Color3.fromRGB(8, 10, 18)
+local WHITE = Color3.fromRGB(242, 248, 252)
+local MUTED = Color3.fromRGB(176, 194, 210)
+local RED = Color3.fromRGB(255, 96, 96)
+local GREEN = Color3.fromRGB(122, 245, 180)
+
+local function rgb(values: { number }): Color3
+	return Color3.fromRGB(values[1], values[2], values[3])
+end
+
+local function connect(signal: RBXScriptSignal, handler: (...any) -> ()): ()
+	table.insert(connections, signal:Connect(handler))
+end
+
+local function vein_of(part: Instance?): Model?
+	local node: Instance? = part
+	while node and node ~= workspace do
+		if node:IsA("Model") and node.Name == "CrystalVein" then
+			return node
+		end
+		node = node.Parent
+	end
+	return nil
+end
+
+local function core_of(vein: Model): BasePart?
+	local core = vein:FindFirstChild("Core")
+	if core and core:IsA("BasePart") then
+		return core
+	end
+	return vein:FindFirstChildWhichIsA("BasePart")
+end
+
+local function accent(): Color3
+	local zone = player:GetAttribute("Territory")
+	local key = if type(zone) == "string" then zone else "quarry"
+	return rgb(Showcase.zone(key).accent)
+end
+
+local function set_visible(visible: boolean): ()
+	if gui then
+		gui.Enabled = visible
+	end
+	if not visible and highlight then
+		highlight.Enabled = false
+	end
+end
+
+local function release_highlight(): ()
+	if highlight then
+		highlight:Destroy()
+		highlight = nil
+	end
+	highlightModel = nil
+end
+
+local function modal_open(): boolean
+	local guide = playerGui:FindFirstChild("HiddenGemsFieldGuide")
+	local guideShown = guide and (not guide:IsA("ScreenGui") or guide.Enabled)
+	if guideShown and guide:GetAttribute("GuideOpen") == true then
+		return true
+	end
+	local deck = playerGui:FindFirstChild("HiddenGemsDeck")
+	local deckShown = deck and (not deck:IsA("ScreenGui") or deck.Enabled)
+	local deckModal = if deckShown then deck:FindFirstChild("DeckModal", true) else nil
+	if deckModal and deckModal:IsA("GuiObject") and deckModal.Visible then
+		return true
+	end
+	local hud = playerGui:FindFirstChild("HiddenGemsHUD")
+	local muse = hud and hud:FindFirstChild("MuseGallery", true)
+	if muse and muse:IsA("GuiObject") and muse.Visible then
+		return true
+	end
+	return false
+end
+
+local function scope_wants_release(): boolean
+	return playerGui:FindFirstChild("HiddenGemsStart") ~= nil
+		or player:GetAttribute("CutsceneActive") == true
+		or player:GetAttribute("RevealActive") == true
+		or modal_open()
+end
+
+local function apply_zoom(fov: number?): ()
+	if actionZoom then
+		actionZoom(fov)
+	else
+		local camera = workspace.CurrentCamera
+		if camera then
+			camera.FieldOfView = fov or 70
+		end
+	end
+end
+
+local function set_target(vein: Model?, core: BasePart?): ()
+	if not scoped then
+		return
+	end
+	local color = accent()
+	if not vein or not core then
+		if highlight then
+			highlight.Enabled = false
+		end
+		highlightModel = nil
+		if topBanner then
+			topBanner.Text = "AIM AT A VEIN"
+			topBanner.TextColor3 = MUTED
+		end
+		if ringStroke then
+			ringStroke.Color = WHITE
+		end
+		if targetName then
+			targetName.Text = "NO TARGET"
+			targetName.TextColor3 = MUTED
+		end
+		if statusLabel then
+			statusLabel.Text = "HOLD RIGHT MOUSE TO PROSPECT"
+			statusLabel.TextColor3 = MUTED
+		end
+		if oddsLabel then
+			oddsLabel.Text = ""
+		end
+		return
+	end
+	if highlightModel ~= vein then
+		release_highlight()
+		local box = Instance.new("Highlight")
+		box.Name = "ProspectHighlight"
+		box.Adornee = vein
+		box.FillColor = color
+		box.FillTransparency = 0.72
+		box.OutlineColor = WHITE
+		box.OutlineTransparency = 0.15
+		box.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+		box.Parent = workspace
+		highlight = box
+		highlightModel = vein
+	end
+	if highlight then
+		highlight.Enabled = true
+		highlight.FillColor = color
+	end
+
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local origin = if root and root:IsA("BasePart") then root.Position else (workspace.CurrentCamera and workspace.CurrentCamera.CFrame.Position)
+	local distance = if origin and core then (core.Position - origin).Magnitude else 0
+	local reach = Configs.mineRange
+	local inRange = distance <= reach
+	local island = vein:GetAttribute("TerritoryId")
+	if topBanner then
+		topBanner.Text = if inRange then "STRIKE A VEIN!" else "TOO FAR"
+		topBanner.TextColor3 = if inRange then GREEN else RED
+	end
+	if ringStroke then
+		ringStroke.Color = if inRange then GREEN else RED
+	end
+	if targetName then
+		targetName.Text = string.upper(string.format("%s VEIN", tostring(island or "unknown")))
+		targetName.TextColor3 = WHITE
+	end
+	if statusLabel then
+		statusLabel.Text = string.format("%s  ·  %.0fm / %dm", if inRange then "IN RANGE" else "OUT OF REACH", distance, reach)
+		statusLabel.TextColor3 = if inRange then GREEN else RED
+	end
+	if oddsLabel then
+		local index = player:GetAttribute("DepthTier")
+		local deep = Showcase.deep_tier(if typeof(index) == "number" then index else nil)
+		local weights = Mining.weights(deep)
+		local luck = player:GetAttribute("LuckBonus")
+		local safeLuck = if typeof(luck) == "number" then luck else 1
+		oddsLabel.Text = "LEGENDARY  " .. Showcase.format_odds(Showcase.one_in("Legendary", weights, safeLuck))
+		oddsLabel.TextColor3 = color
+	end
+end
+
+local function scan(): ()
+	local camera = workspace.CurrentCamera
+	if not camera or not scoped then
+		return
+	end
+	local character = player.Character
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = if character then { character } else {}
+	params.IgnoreWater = true
+	local result = workspace:Raycast(camera.CFrame.Position, camera.CFrame.LookVector * 260, params)
+	local vein = if result then vein_of(result.Instance) else nil
+	set_target(vein, if vein then core_of(vein) else nil)
+end
+
+local function open_scope(): ()
+	if scoped or scope_wants_release() then
+		return
+	end
+	scoped = true
+	zoomLevel = 50
+	savedCameraMode = player.CameraMode
+	player.CameraMode = Enum.CameraMode.LockFirstPerson
+	if zoomLabel then
+		zoomLabel.Text = "PROSPECT OPTIC  ·  50°"
+	end
+	set_visible(true)
+	player:SetAttribute("Scoped", true)
+	apply_zoom(zoomLevel)
+	scan()
+end
+
+local function close_scope(): ()
+	if not scoped then
+		return
+	end
+	scoped = false
+	set_visible(false)
+	player:SetAttribute("Scoped", false)
+	if savedCameraMode then
+		player.CameraMode = savedCameraMode
+		savedCameraMode = nil
+	end
+	release_highlight()
+	apply_zoom(nil)
+end
+
+local function toggle_scope(): ()
+	if scoped then
+		close_scope()
+	else
+		open_scope()
+	end
+end
+
+local function build(): ()
+	local screen = Instance.new("ScreenGui")
+	screen.Name = "HiddenGemsScope"
+	screen.ResetOnSpawn = false
+	screen.IgnoreGuiInset = true
+	screen.DisplayOrder = 50
+	screen.Enabled = false
+	screen.Parent = playerGui
+	gui = screen
+
+	-- The lens dims the world outside the optic so the reticle reads on a bright day
+	-- and on a black cave floor alike.
+	local lens = Instance.new("Frame")
+	lens.Name = "Lens"
+	lens.Size = UDim2.fromScale(1, 1)
+	lens.BackgroundColor3 = INK
+	lens.BackgroundTransparency = 0.58
+	lens.BorderSizePixel = 0
+	lens.ZIndex = 1
+	lens.Parent = screen
+
+	local reticleHolder = Instance.new("Frame")
+	reticleHolder.AnchorPoint = Vector2.new(0.5, 0.5)
+	reticleHolder.Position = UDim2.fromScale(0.5, 0.5)
+	reticleHolder.Size = UDim2.fromOffset(190, 190)
+	reticleHolder.BackgroundTransparency = 1
+	reticleHolder.ZIndex = 5
+	reticleHolder.Parent = screen
+
+	local ring = Instance.new("Frame")
+	ring.AnchorPoint = Vector2.new(0.5, 0.5)
+	ring.Position = UDim2.fromScale(0.5, 0.5)
+	ring.Size = UDim2.fromOffset(148, 148)
+	ring.BackgroundTransparency = 1
+	ring.ZIndex = 5
+	ring.Parent = reticleHolder
+	local ringCorner = Instance.new("UICorner")
+	ringCorner.CornerRadius = UDim.new(1, 0)
+	ringCorner.Parent = ring
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = WHITE
+	stroke.Thickness = 2
+	stroke.Transparency = 0.05
+	stroke.Parent = ring
+	ringStroke = stroke
+
+	local dot = Instance.new("Frame")
+	dot.AnchorPoint = Vector2.new(0.5, 0.5)
+	dot.Position = UDim2.fromScale(0.5, 0.5)
+	dot.Size = UDim2.fromOffset(5, 5)
+	dot.BackgroundColor3 = WHITE
+	dot.BorderSizePixel = 0
+	dot.ZIndex = 6
+	dot.Parent = reticleHolder
+	local dotCorner = Instance.new("UICorner")
+	dotCorner.CornerRadius = UDim.new(1, 0)
+	dotCorner.Parent = dot
+
+	local ticks = {
+		{ position = UDim2.new(0.5, 20, 0.5, 0), size = UDim2.fromOffset(44, 2), anchor = Vector2.new(0, 0.5) },
+		{ position = UDim2.new(0.5, -20, 0.5, 0), size = UDim2.fromOffset(44, 2), anchor = Vector2.new(1, 0.5) },
+		{ position = UDim2.new(0.5, 0, 0.5, -20), size = UDim2.fromOffset(2, 44), anchor = Vector2.new(0.5, 1) },
+		{ position = UDim2.new(0.5, 0, 0.5, 20), size = UDim2.fromOffset(2, 44), anchor = Vector2.new(0.5, 0) },
+	}
+	for _, spec in ticks do
+		local tick = Instance.new("Frame")
+		tick.AnchorPoint = spec.anchor
+		tick.Position = spec.position
+		tick.Size = spec.size
+		tick.BackgroundColor3 = WHITE
+		tick.BorderSizePixel = 0
+		tick.BackgroundTransparency = 0.15
+		tick.ZIndex = 6
+		tick.Parent = reticleHolder
+	end
+
+	-- Four corner brackets frame the optic like a lens housing.
+	local corners: { Vector2 } = { Vector2.new(-1, -1), Vector2.new(1, -1), Vector2.new(-1, 1), Vector2.new(1, 1) }
+	for _, corner in corners do
+		for axis = 1, 2 do
+			local bracket = Instance.new("Frame")
+			bracket.AnchorPoint = Vector2.new((corner.X + 1) / 2, (corner.Y + 1) / 2)
+			bracket.Position = UDim2.new(0.5, corner.X * 94, 0.5, corner.Y * 94)
+			bracket.Size = if axis == 1 then UDim2.fromOffset(22, 2) else UDim2.fromOffset(2, 22)
+			bracket.BackgroundColor3 = WHITE
+			bracket.BackgroundTransparency = 0.45
+			bracket.BorderSizePixel = 0
+			bracket.ZIndex = 6
+			bracket.Parent = reticleHolder
+		end
+	end
+
+	zoomLabel = Instance.new("TextLabel")
+	zoomLabel.AnchorPoint = Vector2.new(0.5, 1)
+	zoomLabel.Position = UDim2.new(0.5, 0, 0.5, -86)
+	zoomLabel.Size = UDim2.fromOffset(220, 14)
+	zoomLabel.BackgroundTransparency = 1
+	zoomLabel.Font = Enum.Font.GothamBold
+	zoomLabel.Text = "PROSPECT OPTIC  ·  50°"
+	zoomLabel.TextColor3 = MUTED
+	zoomLabel.TextSize = 9
+	zoomLabel.TextStrokeColor3 = INK
+	zoomLabel.TextStrokeTransparency = 0.5
+	zoomLabel.ZIndex = 6
+	zoomLabel.Parent = reticleHolder
+
+	local banner = Instance.new("TextLabel")
+	banner.AnchorPoint = Vector2.new(0.5, 0)
+	banner.Position = UDim2.new(0.5, 0, 0, 96)
+	banner.Size = UDim2.fromOffset(420, 34)
+	banner.BackgroundTransparency = 1
+	banner.Font = Enum.Font.GothamBlack
+	banner.Text = "AIM AT A VEIN"
+	banner.TextColor3 = MUTED
+	banner.TextSize = 24
+	banner.TextStrokeColor3 = INK
+	banner.TextStrokeTransparency = 0.4
+	banner.Parent = screen
+	topBanner = banner
+
+	local panel = Instance.new("Frame")
+	panel.AnchorPoint = Vector2.new(0.5, 0)
+	panel.Position = UDim2.fromScale(0.5, 0.62)
+	panel.Size = UDim2.fromOffset(300, 76)
+	panel.BackgroundColor3 = INK
+	panel.BackgroundTransparency = 0.2
+	panel.BorderSizePixel = 0
+	panel.Parent = screen
+	local panelCorner = Instance.new("UICorner")
+	panelCorner.CornerRadius = UDim.new(0, 12)
+	panelCorner.Parent = panel
+	local panelStroke = Instance.new("UIStroke")
+	panelStroke.Color = WHITE
+	panelStroke.Transparency = 0.55
+	panelStroke.Thickness = 1
+	panelStroke.Parent = panel
+
+	targetName = Instance.new("TextLabel")
+	targetName.Position = UDim2.fromOffset(14, 8)
+	targetName.Size = UDim2.new(1, -28, 0, 18)
+	targetName.BackgroundTransparency = 1
+	targetName.Font = Enum.Font.GothamBold
+	targetName.Text = "NO TARGET"
+	targetName.TextColor3 = MUTED
+	targetName.TextSize = 13
+	targetName.TextXAlignment = Enum.TextXAlignment.Left
+	targetName.Parent = panel
+
+	statusLabel = Instance.new("TextLabel")
+	statusLabel.Position = UDim2.fromOffset(14, 27)
+	statusLabel.Size = UDim2.new(1, -28, 0, 16)
+	statusLabel.BackgroundTransparency = 1
+	statusLabel.Font = Enum.Font.GothamMedium
+	statusLabel.Text = "HOLD RIGHT MOUSE TO PROSPECT"
+	statusLabel.TextColor3 = MUTED
+	statusLabel.TextSize = 11
+	statusLabel.TextXAlignment = Enum.TextXAlignment.Left
+	statusLabel.Parent = panel
+
+	oddsLabel = Instance.new("TextLabel")
+	oddsLabel.Position = UDim2.fromOffset(14, 47)
+	oddsLabel.Size = UDim2.new(1, -28, 0, 18)
+	oddsLabel.BackgroundTransparency = 1
+	oddsLabel.Font = Enum.Font.GothamBold
+	oddsLabel.Text = ""
+	oddsLabel.TextColor3 = WHITE
+	oddsLabel.TextSize = 11
+	oddsLabel.TextXAlignment = Enum.TextXAlignment.Left
+	oddsLabel.Parent = panel
+
+	hintLabel = Instance.new("TextLabel")
+	hintLabel.AnchorPoint = Vector2.new(0.5, 1)
+	hintLabel.Position = UDim2.new(0.5, 0, 1, -22)
+	hintLabel.Size = UDim2.fromOffset(420, 16)
+	hintLabel.BackgroundTransparency = 1
+	hintLabel.Font = Enum.Font.Gotham
+	hintLabel.Text = "RIGHT MOUSE OR SCOPE TO OPEN   ·   Q / E ZOOM   ·   X CLOSE"
+	hintLabel.TextColor3 = MUTED
+	hintLabel.TextSize = 10
+	hintLabel.TextTransparency = 0.25
+	hintLabel.Parent = screen
+
+	-- The entry point must live outside the scope screen: disabling the screen while
+	-- idle would hide the only button a touch player can press to open it.
+	local buttonScreen = Instance.new("ScreenGui")
+	buttonScreen.Name = "HiddenGemsScopeButton"
+	buttonScreen.ResetOnSpawn = false
+	buttonScreen.IgnoreGuiInset = true
+	buttonScreen.DisplayOrder = 50
+	buttonScreen.Parent = playerGui
+	buttonGui = buttonScreen
+
+	local button = Instance.new("TextButton")
+	button.Name = "ScopeButton"
+	button.AnchorPoint = Vector2.new(1, 1)
+	button.Position = UDim2.new(1, -18, 1, -160)
+	button.Size = UDim2.fromOffset(118, 42)
+	button.BackgroundColor3 = INK
+	button.BackgroundTransparency = 0.15
+	button.BorderSizePixel = 0
+	button.Font = Enum.Font.GothamBold
+	button.Text = "SCOPE"
+	button.TextColor3 = WHITE
+	button.TextSize = 13
+	button.Parent = screen
+	local buttonCorner = Instance.new("UICorner")
+	buttonCorner.CornerRadius = UDim.new(0, 12)
+	buttonCorner.Parent = button
+	local buttonStroke = Instance.new("UIStroke")
+	buttonStroke.Color = WHITE
+	buttonStroke.Transparency = 0.5
+	buttonStroke.Parent = button
+	button.Parent = buttonScreen
+	button.Activated:Connect(toggle_scope)
+end
+
+function ProspectScope.start(actionCameraZoom: (number?) -> ()): ()
+	if started then
+		return
+	end
+	started = true
+	actionZoom = actionCameraZoom
+	build()
+
+	-- The SCOPE button sits on its own layer, so keep it off the start page and out of
+	-- cinematics and reveals until the player is back in control.
+	task.spawn(function()
+		while buttonGui and buttonGui.Parent do
+			local blocked = playerGui:FindFirstChild("HiddenGemsStart") ~= nil
+				or player:GetAttribute("CutsceneActive") == true
+				or player:GetAttribute("RevealActive") == true
+				or modal_open()
+			buttonGui.Enabled = not blocked
+			task.wait(0.4)
+		end
+	end)
+
+	connect(UserInputService.InputBegan, function(input, processed)
+		if processed then
+			return
+		end
+		if input.UserInputType == Enum.UserInputType.MouseButton2 then
+			open_scope()
+		elseif scoped and input.KeyCode == Enum.KeyCode.X then
+			close_scope()
+		elseif scoped and input.KeyCode == Enum.KeyCode.Q then
+			zoomLevel = math.clamp(zoomLevel - 5, 28, 60)
+			apply_zoom(zoomLevel)
+			if zoomLabel then
+				zoomLabel.Text = string.format("PROSPECT OPTIC  ·  %d°", zoomLevel)
+			end
+		elseif scoped and input.KeyCode == Enum.KeyCode.E then
+			zoomLevel = math.clamp(zoomLevel + 5, 28, 60)
+			apply_zoom(zoomLevel)
+			if zoomLabel then
+				zoomLabel.Text = string.format("PROSPECT OPTIC  ·  %d°", zoomLevel)
+			end
+		end
+	end)
+	connect(UserInputService.InputEnded, function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton2 then
+			close_scope()
+		end
+	end)
+	connect(player:GetAttributeChangedSignal("CutsceneActive"), function()
+		if player:GetAttribute("CutsceneActive") == true then
+			close_scope()
+		end
+	end)
+	connect(player:GetAttributeChangedSignal("RevealActive"), function()
+		if player:GetAttribute("RevealActive") == true then
+			close_scope()
+		end
+	end)
+	connect(RunService.Heartbeat, function(delta)
+		if not scoped then
+			return
+		end
+		if scope_wants_release() then
+			close_scope()
+			return
+		end
+		scanAccumulator += delta
+		if scanAccumulator >= 0.12 then
+			scanAccumulator = 0
+			scan()
+		end
+	end)
+	connect(player.CharacterAdded, function()
+		close_scope()
+	end)
+	connect(UserInputService.WindowFocusReleased, function()
+		close_scope()
+	end)
+end
+
+function ProspectScope.stop(): ()
+	started = false
+	close_scope()
+	for _, connection in connections do
+		connection:Disconnect()
+	end
+	connections = {}
+	if gui then
+		gui:Destroy()
+		gui = nil
+	end
+	if buttonGui then
+		buttonGui:Destroy()
+		buttonGui = nil
+	end
+end
+
+return ProspectScope
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="96">
           <Properties>
             <string name="Name">RarityReveal</string>
             <string name="Source"><![CDATA[--!strict
@@ -31311,7 +33390,7 @@ local function build(gem: any, tier: Showcase.Tier): (ScreenGui, { [string]: any
 	screen.Name = "HiddenGemsReveal"
 	screen.ResetOnSpawn = false
 	screen.IgnoreGuiInset = true
-	screen.DisplayOrder = 40
+	screen.DisplayOrder = 55
 	screen.Parent = playerGui
 
 	local scrim = Instance.new("Frame")
@@ -31419,6 +33498,47 @@ local function build(gem: any, tier: Showcase.Tier): (ScreenGui, { [string]: any
 	callout.TextTransparency = 1
 	callout.ZIndex = 12
 	callout.Parent = stack
+
+	-- Three dice, read before the burst. The faces spin during the climb, then land on
+	-- a deterministic set, so a replay of the same find looks the same.
+	local diceRow = Instance.new("Frame")
+	diceRow.Name = "Dice"
+	diceRow.AnchorPoint = Vector2.new(0.5, 0)
+	diceRow.Position = UDim2.new(0.5, 0, 0, math.floor(-30 * scale))
+	diceRow.Size = UDim2.fromOffset(math.floor(126 * scale), math.floor(34 * scale))
+	diceRow.BackgroundTransparency = 1
+	diceRow.ZIndex = 12
+	diceRow.Parent = stack
+	local diceFaces: { TextLabel } = {}
+	for index = 1, 3 do
+		local die = Instance.new("Frame")
+		die.Name = "Die" .. index
+		die.Position = UDim2.fromOffset(math.floor((index - 1) * 42 * scale), 0)
+		die.Size = UDim2.fromOffset(math.floor(34 * scale), math.floor(34 * scale))
+		die.BackgroundColor3 = INK
+		die.BackgroundTransparency = 0.15
+		die.BorderSizePixel = 0
+		die.ZIndex = 12
+		die.Parent = diceRow
+		local dieCorner = Instance.new("UICorner")
+		dieCorner.CornerRadius = UDim.new(0, 8)
+		dieCorner.Parent = die
+		local dieStroke = Instance.new("UIStroke")
+		dieStroke.Color = color
+		dieStroke.Transparency = 0.2
+		dieStroke.Thickness = 2
+		dieStroke.Parent = die
+		local face = Instance.new("TextLabel")
+		face.Size = UDim2.fromScale(1, 1)
+		face.BackgroundTransparency = 1
+		face.Font = Enum.Font.GothamBlack
+		face.Text = tostring(index)
+		face.TextColor3 = color
+		face.TextSize = math.floor(16 * scale)
+		face.ZIndex = 13
+		face.Parent = die
+		table.insert(diceFaces, face)
+	end
 
 	local orb = Instance.new("Frame")
 	orb.Name = "Orb"
@@ -31577,6 +33697,7 @@ local function build(gem: any, tier: Showcase.Tier): (ScreenGui, { [string]: any
 		kicker = kicker,
 		callout = callout,
 		orb = orb,
+		dice = diceFaces,
 		orbStroke = orbStroke,
 		glyph = glyph,
 		orbScale = orbScale,
@@ -31600,7 +33721,9 @@ local function flash_badge(gem: any, tier: Showcase.Tier, targetOdds: number): (
 	screen.Name = "HiddenGemsRevealBadge"
 	screen.ResetOnSpawn = false
 	screen.IgnoreGuiInset = true
-	screen.DisplayOrder = 39
+	-- Above the Field Guide (44), pickaxe flash (45) and scope (50), so a deep-table
+	-- badge is never hidden by a panel.
+	screen.DisplayOrder = 56
 	screen.Parent = playerGui
 
 	local frame = Instance.new("Frame")
@@ -31701,6 +33824,7 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 	local beam = handles.beam :: Frame
 	local rays = handles.rays :: Frame
 	local orb = handles.orb :: Frame
+	local diceFaces = handles.dice :: { TextLabel }
 	local glyph = handles.glyph :: TextLabel
 	local orbScale = handles.orbScale :: UIScale
 	local scale = handles.scale :: number
@@ -31796,6 +33920,10 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 		}):Play()
 		-- The silhouette resolves at the burst; it is no longer a mystery shape.
 		glyph.Text = "◆"
+		for index, face in diceFaces do
+			face.Text = tostring(((token + index) % 6) + 1)
+			face.TextColor3 = WHITE
+		end
 		local skip = Instance.new("TextButton")
 		skip.Name = "Skip"
 		skip.Size = UDim2.fromScale(1, 1)
@@ -31886,6 +34014,12 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 		callout.Text = tier.callouts[math.clamp(phase, 1, #tier.callouts)]
 		callout.TextColor3 = color:Lerp(WHITE, climb * 0.6)
 		orbScale.Scale = 1 + math.sin(elapsed * 7) * 0.02 * (1 - climb)
+		if elapsed < 1.15 then
+			local spin = math.floor(elapsed * 14)
+			for index, face in diceFaces do
+				face.Text = tostring(((spin + index * 3) % 6) + 1)
+			end
+		end
 	end)
 
 	task.delay(1.35, function()
@@ -31987,7 +34121,7 @@ return RarityReveal
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="94">
+        <Item class="ModuleScript" referent="97">
           <Properties>
             <string name="Name">SignGlow</string>
             <string name="Source"><![CDATA[--!strict
@@ -32121,7 +34255,7 @@ return SignGlow
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="95">
+        <Item class="ModuleScript" referent="98">
           <Properties>
             <string name="Name">StartScreen</string>
             <string name="Source"><![CDATA[--!strict
@@ -33361,7 +35495,7 @@ return StartScreen
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="96">
+        <Item class="ModuleScript" referent="99">
           <Properties>
             <string name="Name">ToolAnimator</string>
             <string name="Source"><![CDATA[--!strict
@@ -33491,7 +35625,7 @@ return ToolAnimator
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="97">
+        <Item class="ModuleScript" referent="100">
           <Properties>
             <string name="Name">VehicleControls</string>
             <string name="Source"><![CDATA[--!strict
@@ -33660,7 +35794,7 @@ return VehicleControls
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="98">
+        <Item class="ModuleScript" referent="101">
           <Properties>
             <string name="Name">ZoneSoundscape</string>
             <string name="Source"><![CDATA[--!strict
@@ -33834,7 +35968,7 @@ return ZoneSoundscape
       </Item>
     </Item>
   </Item>
-  <Item class="Workspace" referent="99">
+  <Item class="Workspace" referent="102">
     <Properties>
       <string name="Name">Workspace</string>
       <bool name="NeedsPivotMigration">false</bool>
@@ -33842,7 +35976,7 @@ return ZoneSoundscape
       <int name="StreamingMinRadius">512</int>
       <int name="StreamingTargetRadius">1024</int>
     </Properties>
-    <Item class="Part" referent="100">
+    <Item class="Part" referent="103">
       <Properties>
         <string name="Name">FallbackFloor</string>
         <bool name="Anchored">true</bool>
@@ -33867,7 +36001,7 @@ return ZoneSoundscape
         </Vector3>
       </Properties>
     </Item>
-    <Item class="SpawnLocation" referent="101">
+    <Item class="SpawnLocation" referent="104">
       <Properties>
         <string name="Name">FallbackSpawn</string>
         <bool name="Anchored">true</bool>
@@ -33895,11 +36029,11 @@ return ZoneSoundscape
         </Vector3>
       </Properties>
     </Item>
-    <Item class="Folder" referent="102">
+    <Item class="Folder" referent="105">
       <Properties>
         <string name="Name">StaticMap</string>
       </Properties>
-      <Item class="Part" referent="103">
+      <Item class="Part" referent="106">
         <Properties>
           <string name="Name">Path1</string>
           <bool name="Anchored">true</bool>
@@ -33927,7 +36061,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="104">
+      <Item class="Part" referent="107">
         <Properties>
           <string name="Name">Path2</string>
           <bool name="Anchored">true</bool>
@@ -33955,7 +36089,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="105">
+      <Item class="Part" referent="108">
         <Properties>
           <string name="Name">Path3</string>
           <bool name="Anchored">true</bool>
@@ -33983,12 +36117,12 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Model" referent="106">
+      <Item class="Model" referent="109">
         <Properties>
           <string name="Name">CrystalVein1</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="107">
+        <Item class="Part" referent="110">
           <Properties>
             <string name="Name">Base</string>
             <bool name="Anchored">true</bool>
@@ -34016,7 +36150,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="108">
+        <Item class="Part" referent="111">
           <Properties>
             <string name="Name">Core</string>
             <bool name="Anchored">true</bool>
@@ -34044,7 +36178,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="109">
+        <Item class="Part" referent="112">
           <Properties>
             <string name="Name">ShardLeft</string>
             <bool name="Anchored">true</bool>
@@ -34072,7 +36206,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="110">
+        <Item class="Part" referent="113">
           <Properties>
             <string name="Name">ShardRight</string>
             <bool name="Anchored">true</bool>
@@ -34101,12 +36235,12 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Model" referent="111">
+      <Item class="Model" referent="114">
         <Properties>
           <string name="Name">CrystalVein2</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="112">
+        <Item class="Part" referent="115">
           <Properties>
             <string name="Name">Base</string>
             <bool name="Anchored">true</bool>
@@ -34134,7 +36268,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="113">
+        <Item class="Part" referent="116">
           <Properties>
             <string name="Name">Core</string>
             <bool name="Anchored">true</bool>
@@ -34162,7 +36296,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="114">
+        <Item class="Part" referent="117">
           <Properties>
             <string name="Name">ShardLeft</string>
             <bool name="Anchored">true</bool>
@@ -34190,7 +36324,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="115">
+        <Item class="Part" referent="118">
           <Properties>
             <string name="Name">ShardRight</string>
             <bool name="Anchored">true</bool>
@@ -34219,12 +36353,12 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Model" referent="116">
+      <Item class="Model" referent="119">
         <Properties>
           <string name="Name">CrystalVein3</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="117">
+        <Item class="Part" referent="120">
           <Properties>
             <string name="Name">Base</string>
             <bool name="Anchored">true</bool>
@@ -34252,7 +36386,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="118">
+        <Item class="Part" referent="121">
           <Properties>
             <string name="Name">Core</string>
             <bool name="Anchored">true</bool>
@@ -34280,7 +36414,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="119">
+        <Item class="Part" referent="122">
           <Properties>
             <string name="Name">ShardLeft</string>
             <bool name="Anchored">true</bool>
@@ -34308,7 +36442,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="120">
+        <Item class="Part" referent="123">
           <Properties>
             <string name="Name">ShardRight</string>
             <bool name="Anchored">true</bool>
@@ -34337,12 +36471,12 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Model" referent="121">
+      <Item class="Model" referent="124">
         <Properties>
           <string name="Name">CrystalVein4</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="122">
+        <Item class="Part" referent="125">
           <Properties>
             <string name="Name">Base</string>
             <bool name="Anchored">true</bool>
@@ -34370,7 +36504,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="123">
+        <Item class="Part" referent="126">
           <Properties>
             <string name="Name">Core</string>
             <bool name="Anchored">true</bool>
@@ -34398,7 +36532,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="124">
+        <Item class="Part" referent="127">
           <Properties>
             <string name="Name">ShardLeft</string>
             <bool name="Anchored">true</bool>
@@ -34426,7 +36560,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="125">
+        <Item class="Part" referent="128">
           <Properties>
             <string name="Name">ShardRight</string>
             <bool name="Anchored">true</bool>
@@ -34455,12 +36589,12 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Model" referent="126">
+      <Item class="Model" referent="129">
         <Properties>
           <string name="Name">CrystalVein5</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="127">
+        <Item class="Part" referent="130">
           <Properties>
             <string name="Name">Base</string>
             <bool name="Anchored">true</bool>
@@ -34488,7 +36622,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="128">
+        <Item class="Part" referent="131">
           <Properties>
             <string name="Name">Core</string>
             <bool name="Anchored">true</bool>
@@ -34516,7 +36650,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="129">
+        <Item class="Part" referent="132">
           <Properties>
             <string name="Name">ShardLeft</string>
             <bool name="Anchored">true</bool>
@@ -34544,7 +36678,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="130">
+        <Item class="Part" referent="133">
           <Properties>
             <string name="Name">ShardRight</string>
             <bool name="Anchored">true</bool>
@@ -34573,12 +36707,12 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Model" referent="131">
+      <Item class="Model" referent="134">
         <Properties>
           <string name="Name">CrystalVein6</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="132">
+        <Item class="Part" referent="135">
           <Properties>
             <string name="Name">Base</string>
             <bool name="Anchored">true</bool>
@@ -34606,7 +36740,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="133">
+        <Item class="Part" referent="136">
           <Properties>
             <string name="Name">Core</string>
             <bool name="Anchored">true</bool>
@@ -34634,7 +36768,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="134">
+        <Item class="Part" referent="137">
           <Properties>
             <string name="Name">ShardLeft</string>
             <bool name="Anchored">true</bool>
@@ -34662,7 +36796,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="135">
+        <Item class="Part" referent="138">
           <Properties>
             <string name="Name">ShardRight</string>
             <bool name="Anchored">true</bool>
@@ -34691,12 +36825,12 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Model" referent="136">
+      <Item class="Model" referent="139">
         <Properties>
           <string name="Name">PickaxePad</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="137">
+        <Item class="Part" referent="140">
           <Properties>
             <string name="Name">Pad</string>
             <bool name="Anchored">true</bool>
@@ -34724,7 +36858,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="138">
+        <Item class="Part" referent="141">
           <Properties>
             <string name="Name">Ring</string>
             <bool name="Anchored">true</bool>
@@ -34752,7 +36886,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="139">
+        <Item class="Part" referent="142">
           <Properties>
             <string name="Name">Marker</string>
             <bool name="Anchored">true</bool>
@@ -34781,7 +36915,7 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Part" referent="140">
+      <Item class="Part" referent="143">
         <Properties>
           <string name="Name">RimRock1</string>
           <bool name="Anchored">true</bool>
@@ -34809,7 +36943,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="141">
+      <Item class="Part" referent="144">
         <Properties>
           <string name="Name">RimRock2</string>
           <bool name="Anchored">true</bool>
@@ -34837,7 +36971,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="142">
+      <Item class="Part" referent="145">
         <Properties>
           <string name="Name">RimRock3</string>
           <bool name="Anchored">true</bool>
@@ -34865,7 +36999,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="143">
+      <Item class="Part" referent="146">
         <Properties>
           <string name="Name">RimRock4</string>
           <bool name="Anchored">true</bool>
@@ -34893,7 +37027,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="144">
+      <Item class="Part" referent="147">
         <Properties>
           <string name="Name">RimRock5</string>
           <bool name="Anchored">true</bool>
@@ -34921,7 +37055,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="145">
+      <Item class="Part" referent="148">
         <Properties>
           <string name="Name">RimRock6</string>
           <bool name="Anchored">true</bool>
@@ -34949,7 +37083,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="146">
+      <Item class="Part" referent="149">
         <Properties>
           <string name="Name">RimRock7</string>
           <bool name="Anchored">true</bool>
@@ -34977,7 +37111,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="147">
+      <Item class="Part" referent="150">
         <Properties>
           <string name="Name">RimRock8</string>
           <bool name="Anchored">true</bool>
@@ -35005,7 +37139,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="148">
+      <Item class="Part" referent="151">
         <Properties>
           <string name="Name">RimRock9</string>
           <bool name="Anchored">true</bool>
@@ -35033,7 +37167,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="149">
+      <Item class="Part" referent="152">
         <Properties>
           <string name="Name">RimRock10</string>
           <bool name="Anchored">true</bool>
@@ -35061,7 +37195,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="150">
+      <Item class="Part" referent="153">
         <Properties>
           <string name="Name">SpawnPylonLeft</string>
           <bool name="Anchored">true</bool>
@@ -35089,7 +37223,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="151">
+      <Item class="Part" referent="154">
         <Properties>
           <string name="Name">SpawnPylonRight</string>
           <bool name="Anchored">true</bool>
@@ -35117,7 +37251,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="152">
+      <Item class="Part" referent="155">
         <Properties>
           <string name="Name">TitleAnchor</string>
           <bool name="Anchored">true</bool>
@@ -35143,7 +37277,7 @@ return ZoneSoundscape
           </Vector3>
           <float name="Transparency">1</float>
         </Properties>
-        <Item class="BillboardGui" referent="153">
+        <Item class="BillboardGui" referent="156">
           <Properties>
             <string name="Name">Title</string>
             <bool name="AlwaysOnTop">true</bool>
@@ -35155,7 +37289,7 @@ return ZoneSoundscape
               <YO>0</YO>
             </UDim2>
           </Properties>
-          <Item class="TextLabel" referent="154">
+          <Item class="TextLabel" referent="157">
             <Properties>
               <string name="Name">Heading</string>
               <float name="BackgroundTransparency">1</float>
@@ -35181,7 +37315,7 @@ return ZoneSoundscape
               <bool name="TextScaled">true</bool>
             </Properties>
           </Item>
-          <Item class="TextLabel" referent="155">
+          <Item class="TextLabel" referent="158">
             <Properties>
               <string name="Name">Subtitle</string>
               <float name="BackgroundTransparency">1</float>
@@ -35215,7 +37349,7 @@ return ZoneSoundscape
           </Item>
         </Item>
       </Item>
-      <Item class="Part" referent="156">
+      <Item class="Part" referent="159">
         <Properties>
           <string name="Name">MinePillarLeft</string>
           <bool name="Anchored">true</bool>
@@ -35243,7 +37377,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="157">
+      <Item class="Part" referent="160">
         <Properties>
           <string name="Name">MinePillarRight</string>
           <bool name="Anchored">true</bool>
@@ -35271,7 +37405,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="158">
+      <Item class="Part" referent="161">
         <Properties>
           <string name="Name">MineLintel</string>
           <bool name="Anchored">true</bool>
@@ -35299,7 +37433,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="159">
+      <Item class="Part" referent="162">
         <Properties>
           <string name="Name">MineOpening</string>
           <bool name="Anchored">true</bool>
@@ -35327,7 +37461,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="160">
+      <Item class="Part" referent="163">
         <Properties>
           <string name="Name">RailLeft</string>
           <bool name="Anchored">true</bool>
@@ -35355,7 +37489,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="161">
+      <Item class="Part" referent="164">
         <Properties>
           <string name="Name">RailRight</string>
           <bool name="Anchored">true</bool>
@@ -35383,7 +37517,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="162">
+      <Item class="Part" referent="165">
         <Properties>
           <string name="Name">RailTie1</string>
           <bool name="Anchored">true</bool>
@@ -35411,7 +37545,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="163">
+      <Item class="Part" referent="166">
         <Properties>
           <string name="Name">RailTie2</string>
           <bool name="Anchored">true</bool>
@@ -35439,7 +37573,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="164">
+      <Item class="Part" referent="167">
         <Properties>
           <string name="Name">RailTie3</string>
           <bool name="Anchored">true</bool>
@@ -35467,7 +37601,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="165">
+      <Item class="Part" referent="168">
         <Properties>
           <string name="Name">RailTie4</string>
           <bool name="Anchored">true</bool>
@@ -35495,7 +37629,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="166">
+      <Item class="Part" referent="169">
         <Properties>
           <string name="Name">RailTie5</string>
           <bool name="Anchored">true</bool>
@@ -35523,7 +37657,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="167">
+      <Item class="Part" referent="170">
         <Properties>
           <string name="Name">RailTie6</string>
           <bool name="Anchored">true</bool>
@@ -35551,7 +37685,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="168">
+      <Item class="Part" referent="171">
         <Properties>
           <string name="Name">RailTie7</string>
           <bool name="Anchored">true</bool>
@@ -35579,7 +37713,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="169">
+      <Item class="Part" referent="172">
         <Properties>
           <string name="Name">RailTie8</string>
           <bool name="Anchored">true</bool>
@@ -35607,7 +37741,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="170">
+      <Item class="Part" referent="173">
         <Properties>
           <string name="Name">RailTie9</string>
           <bool name="Anchored">true</bool>
@@ -35635,12 +37769,12 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Model" referent="171">
+      <Item class="Model" referent="174">
         <Properties>
           <string name="Name">MicaPreview</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="172">
+        <Item class="Part" referent="175">
           <Properties>
             <string name="Name">Torso</string>
             <bool name="Anchored">true</bool>
@@ -35668,7 +37802,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="173">
+        <Item class="Part" referent="176">
           <Properties>
             <string name="Name">Head</string>
             <bool name="Anchored">true</bool>
@@ -35695,7 +37829,7 @@ return ZoneSoundscape
               <Z>1.6</Z>
             </Vector3>
           </Properties>
-          <Item class="BillboardGui" referent="174">
+          <Item class="BillboardGui" referent="177">
             <Properties>
               <string name="Name">MinerTag</string>
               <bool name="AlwaysOnTop">true</bool>
@@ -35712,7 +37846,7 @@ return ZoneSoundscape
                 <Z>0</Z>
               </Vector3>
             </Properties>
-            <Item class="TextLabel" referent="175">
+            <Item class="TextLabel" referent="178">
               <Properties>
                 <string name="Name">Heading</string>
                 <float name="BackgroundTransparency">1</float>
@@ -35738,7 +37872,7 @@ return ZoneSoundscape
                 <bool name="TextScaled">true</bool>
               </Properties>
             </Item>
-            <Item class="TextLabel" referent="176">
+            <Item class="TextLabel" referent="179">
               <Properties>
                 <string name="Name">Subtitle</string>
                 <float name="BackgroundTransparency">1</float>
@@ -35772,7 +37906,7 @@ return ZoneSoundscape
             </Item>
           </Item>
         </Item>
-        <Item class="Part" referent="177">
+        <Item class="Part" referent="180">
           <Properties>
             <string name="Name">LeftArm</string>
             <bool name="Anchored">true</bool>
@@ -35800,7 +37934,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="178">
+        <Item class="Part" referent="181">
           <Properties>
             <string name="Name">RightArm</string>
             <bool name="Anchored">true</bool>
@@ -35828,7 +37962,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="179">
+        <Item class="Part" referent="182">
           <Properties>
             <string name="Name">LeftLeg</string>
             <bool name="Anchored">true</bool>
@@ -35856,7 +37990,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="180">
+        <Item class="Part" referent="183">
           <Properties>
             <string name="Name">RightLeg</string>
             <bool name="Anchored">true</bool>
@@ -35884,7 +38018,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="181">
+        <Item class="Part" referent="184">
           <Properties>
             <string name="Name">HairShard</string>
             <bool name="Anchored">true</bool>
@@ -35912,7 +38046,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="182">
+        <Item class="Part" referent="185">
           <Properties>
             <string name="Name">PickaxeHandle</string>
             <bool name="Anchored">true</bool>
@@ -35940,7 +38074,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="183">
+        <Item class="Part" referent="186">
           <Properties>
             <string name="Name">PickaxeHead</string>
             <bool name="Anchored">true</bool>

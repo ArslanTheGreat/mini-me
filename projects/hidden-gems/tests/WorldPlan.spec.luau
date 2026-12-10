@@ -22,7 +22,7 @@ for _, layer in layers do
 end
 
 local places = Plan.places()
-check("48 owned places", #places == 48 and Plan.count() == 48, tostring(Plan.count()))
+check("49 owned places", #places == 49 and Plan.count() == 49, tostring(Plan.count()))
 local problems = Plan.validate()
 check("plan validates", #problems == 0, table.concat(problems, "; "))
 
@@ -38,6 +38,7 @@ check("every dock is counted", coverage.counts.docks == 9, tostring(coverage.cou
 local quarry = Plan.by_id("quarry")
 local volcano = Plan.by_id("volcano")
 local skyreach = Plan.by_id("skyreach")
+local crown = Plan.by_id("crown-isle")
 local vent = Plan.by_id("zone-vent")
 local core = Plan.by_id("cinder-core")
 local dome = Plan.by_id("structure-reeddome")
@@ -46,6 +47,8 @@ local skyOutpost = Plan.by_id("outpost-sky-manta")
 check("quarry owns the Atlas quarry", quarry ~= nil and quarry.owner == "territory:quarry")
 check("volcano is one surface place", volcano ~= nil and volcano.layer == "surface")
 check("Skyreach is the sky layer", skyreach ~= nil and skyreach.layer == "sky")
+check("Crown Isle is a second sky place", crown ~= nil and crown.layer == "sky" and crown.owner == "sky-crown")
+check("Crown Isle keeps its authored radius", crown ~= nil and crown.radius == 340, if crown then tostring(crown.radius) else "nil")
 check("vent is the deepest ocean zone", vent ~= nil and vent.minY == -1080)
 check("core is the deepest Cinder tier", core ~= nil and core.y == -800)
 check("air dome belongs to the ocean", dome ~= nil and dome.layer == "ocean")

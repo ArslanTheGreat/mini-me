@@ -8,6 +8,7 @@
 -- allowed to be, which is how a map change is caught before it becomes a floating prop.
 
 local Layout = require("./ArchipelagoLayout")
+local CrownPlan = require("./CrownPlan")
 local Abyss = require("./Abyss")
 local Deepworks = require("./Deepworks")
 local Atlas = require("./Atlas")
@@ -66,7 +67,7 @@ local LAYERS: { Layer } = {
 		name = "Skyreach",
 		minY = 300,
 		maxY = 650,
-		role = "The floating island, sky dock, Sky Manta lane and the high-air creatures.",
+		role = "Skyreach and Crown Isle, the sky dock, Sky Manta lane and the high-air creatures.",
 	},
 	{
 		id = "ocean",
@@ -185,8 +186,9 @@ add({
 	owner = "territory:meridian",
 })
 
--- Sky: one floating island. Its 430-stud radius is the same authored radius as a land
--- island; the layer is separate, so its XZ footprint may sit above the hub.
+-- Sky: two floating islands. Their radii match the authored radii of land islands;
+-- the layer is separate, so their XZ footprints may sit above the hub. The second is
+-- the terraced crater that holds the Endless Descent mouth.
 local sky = Layout.sky()
 add({
 	id = "skyreach",
@@ -199,6 +201,19 @@ add({
 	radius = sky.radius,
 	top = sky.top,
 	owner = "sky",
+})
+local crown = CrownPlan.center()
+add({
+	id = "crown-isle",
+	name = "Crown Isle",
+	kind = "island",
+	layer = "sky",
+	x = crown.x,
+	y = crown.y,
+	z = crown.z,
+	radius = CrownPlan.radius(),
+	top = crown.y,
+	owner = "sky-crown",
 })
 
 -- Deep ocean: six bands share one water column. Their XZ positions are landmarks, not
@@ -444,8 +459,11 @@ local function validate(): { string }
 			table.insert(problems, layer.id .. " has an empty identity")
 		end
 	end
-	if #places ~= 48 then
-		table.insert(problems, string.format("expected 48 owned places, got %d", #places))
+	if #places ~= 49 then
+		table.insert(problems, string.format("expected 49 owned places, got %d", #places))
+	end
+	for _, problem in CrownPlan.validate() do
+		table.insert(problems, "crown: " .. problem)
 	end
 	for _, biome in Layout.biomes() do
 		if not BIOME_LAYER[biome] then
@@ -587,6 +605,9 @@ local function validate(): { string }
 	end
 	if ownerCounts.sky ~= 1 then
 		table.insert(problems, "Skyreach must be owned once")
+	end
+	if ownerCounts["sky-crown"] ~= 1 then
+		table.insert(problems, "Crown Isle must be owned once")
 	end
 
 	-- Every place must have a source key and every source family must have a place.

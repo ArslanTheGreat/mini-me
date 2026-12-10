@@ -7,6 +7,10 @@
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
+      "title": "Crown Isle and the crater descent",
+      "detail": "A second terraced sky island at (-1150, 330, 0), radius 340, joined to Skyreach by an 18-stud bridge. Four grass terraces step down 8 studs each to a 130-stud crater filled with a cloud sea; the west rim carries a 200x132 market shelf with nine huts, four stalls, a crane, a campfire and a CLOUD MARKET sign; a 46-stud stone rim skirt carries twenty cream banners. The Endless Descent mouth moved from the quarry courtyard to the crater centre at (-1150, 296, 0): a 27-stud stone platform, a timber headframe, a cloud bridge and four stair flights lead to it, and all eight relative floors stay below the island. Eight terrace seams feed the normal make_deposit path. The quarry has a CROWN ISLE / TRAVEL portal at (-62, 0, 48) that lands at the Skyreach bridge head, and the Crown landing returns to the quarry. Data is CrownPlan.luau (pure, validated); geometry is CrownIsle.luau; WorldPlan owns 49 places with crown-isle in the sky layer. Seen in Studio Play on 2026-12-10: 8 seams, 147 trees, 2,030 blocks, no errors; a drop from the crater at Y 306 landed on floor 1 at (-1136.8, -146.3, 13.2) with DescentFloor=1. Captures are in projects/hidden-gems/captures/crown-isle/. Not published."
+    },
+    {
       "title": "Prospect optic and in-game reveal",
       "detail": "Hold right mouse or tap SCOPE to lock first person at 50 degrees, read a vein's distance, range and live Legendary odds, and highlight it. The lens stays shut on the start page and over the Field Guide, Cards and Muse gallery; companions fade before they fill it. Three spinning dice lead the escalating reveal; the HUD adds a reach bar and live chips beside the depth map. Verified in Play through the Studio bridge on 2026-12-10; pass9 stills and a 7.9 s clip are in projects/hidden-gems/captures/playtest/."
     },
@@ -238,6 +242,7 @@
     }
   ],
   "checks": [
+    "Crown Isle (2026-12-10, Studio Play, source only): the build gate returns ok=true with all 35 Luau specs, including CrownPlan (four ordered terraces, rim bridge, crater-centre mouth, eight seams on terraces, zero validation problems). Studio built 8 seams, 147 trees and 2,030 blocks with no errors; a drop from the crater at Y 306 landed on Endless Descent floor 1 at (-1136.8, -146.3, 13.2) in state Running with DescentFloor=1. Whole-island, crater, market and top captures were viewed. The quarry and Crown portal prompts exist, are enabled and in range, but a simulated E press and InputHoldBegin did not fire them.",
     "Pickaxe rebuild: the five GLBs re-imported cleanly (320-504 triangles, 5 materials, 0.45-0.60 x 2.08 x 3.91); the five Models were approved; the place build, strict analyze and Luau specs pass. The Blender hero/front/side/top previews were inspected; no Roblox viewport has seen the new mesh or the -18/-4 grip.",
     "Opaque start page and preview (2026-12-09): world_ready() waits for game:IsLoaded(), workspace.WorldReady and the character; Boot sets the flag right after build_world; the 2.4 s minimum and 40 s timeout bound the wait; PLAY is hidden until reveal. The focused test_hidden_gems_start_screen.py passes 10/10 and the build, strict analyze and Luau specs pass. Seen in one Studio desktop viewport: captures/splash/01-loading-1.jpg, 03-ready-1.jpg and 04-after-play-1.jpg; the client read ready=true and the Play click at x=1277 y=803 entered the HUD. The Edit preview was rebuilt in the same session: StaticMap=10,171 current (10,174 at the preview save), saved as Studio version 153, captures/preview-fixed/03-saved-place-1.jpg. Later published as place version 215.",
     "v59 asset-forge check: PASS 116 assets; AssetForge spec 0 failures; AssetForgeRuntime spec 0 failures; WorldPlan spec 0 failures; strict analysis clean for src/shared and tests. The Blender generator rebuilt 83/83 meshes with 83 unique SHA-256 hashes, 27,044 triangles and 2,213,544 bytes; a clean re-import passed for every GLB. A v59 Python contract checks the catalog, sheets, manifest and previews.",
@@ -269,6 +274,7 @@
     "Showcase pass source (2026-12-10, not published): 535 Python tests, the Rojo build, strict analysis for src/shared and tests, and all Luau specs pass, including the new Showcase.spec (45 checks). The four new client modules are required and started by Main.client. The offline design preview in captures/showcase/ (four stills and a 4.6 s clip) is drawn from the real Showcase palette and timings, not from Studio."
   ],
   "not_proven": [
+    "Crown Isle has Studio Play geometry evidence, not a publish or a human playtest. The quarry and Crown portal prompts were never activated: simulated E and InputHoldBegin did not fire them, so portal travel is source-checked only. Floor 1 was reached but its capture is at night and dark. No phone, console, multiplayer or live-place viewport has seen the island; the market is scenery with no shop or reward.",
     "The rebuilt pickaxe was inspected as Blender hero/front/side/top previews and the five GLBs were uploaded as approved Models. No Roblox viewport has seen the new mesh, the repainted MeshParts or the -18/-4 grip. The live place is now version 215 with the rebuilt pickaxe meshes; no viewport has seen them.",
     "The opaque loading page was seen in one Studio desktop viewport on 2026-12-09, including the Play reveal and handoff; the CanvasGroups were removed and the ready frame is sharp. The three TikTok videos were watched as frames. The YouTube videos and the Short are blocked by YouTube's sign-in check in both the downloader and the full browser (the five youtube-*-browser.jpg screenshots show the wall), so only their thumbnails were reviewed. No phone, tablet, console or reduced-motion client has rendered the page; those branches are statically checked only. The zip ships no stale `.rbxlx`; a fresh Rojo build still needs start_capture.py --preview once.",
     "The new page shipped in place version 215, but no publish of this pass was followed by a viewport check.",
@@ -290,6 +296,6 @@
     "Place version 215 has server-side inspection evidence only. No Roblox viewport, screenshot or clip was taken after the publish: the Studio MCP capture bridge answered HTTP 530 (tunnel offline) on 2026-12-10.",
     "The showcase pass is source and design-preview evidence only. No Studio viewport has seen the new zone grade, glow ring, motes, sign outlines, arcade chips, body squash or the rare-vein sequence; the bridge tunnel stayed offline. The captures/showcase/ stills and clip are an offline drawing from the real palette, not an in-game capture. The publish would replace the last Studio bake, so the Edit view still needs the preview command after the next publish."
   ],
-  "source_hash": "d2f712edbdf794f7a743928cf0ac99d99b9f22152da99f097b57af78327abdf8",
-  "content_hash": "82006969bf712145fe5186f4090be1197a97d1e3a3d903fdebcc18497ea8001b"
+  "source_hash": "5d2f673328f77044cf3c2cfd34e5482e20265116dc7dae95e48d8f14ac5fa37b",
+  "content_hash": "321a81e0479160a2341223bfb2459dbecca70c6ca8e4930fd63768b7aaf68221"
 }

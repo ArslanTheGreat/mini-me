@@ -11,6 +11,20 @@ five original pickaxe meshes, dive survival, regional NPCs and the Abyssal Forge
 The server owns every reward, gate and payout. One validated `RemoteEvent` exists for
 player-selected card decks and card upgrades; it re-checks ownership and cost server-side.
 
+**Crown Isle — the terraced sky crater** is a second sky island at **(−1150, 330, 0)**, radius
+**340**, joined to Skyreach by an 18-stud bridge. Four grass terraces step down to a 130-stud
+crater filled with a cloud sea; a market shelf on the west rim carries nine huts, four stalls
+and a crane; a stone rim wall carries twenty cream banners. The image's empty crater centre is
+now the mouth of the **Endless Descent**: a 27-stud platform under a timber headframe, reached
+by a cloud bridge and four stair flights. Eight seams sit on the terraces and feed the normal
+deposit path. The quarry has a **CROWN ISLE / TRAVEL** portal at `(-62, 0, 48)` and the Crown
+landing returns to the quarry. Data is pure in `src/shared/CrownPlan.luau`; geometry is
+`src/server/CrownIsle.luau`; the shape sheet is
+[`assets/specs/crown-isle.md`](assets/specs/crown-isle.md). Seen in Studio Play (`8 seams,
+147 trees, 2030 blocks`) and the crater drop landed on floor 1 at Y −146.3 with
+`DescentFloor=1`. The portal prompts exist and are in range, but no input fired them in this
+session. It is **not published**.
+
 **Version 59.2 — Opaque loading page** replaces the live-world title screen. The first page is
 now an authored poster: a bright indigo-to-cyan sky, a gold horizon, a cyan sea, eight rays
 and a faceted teal-and-gold gem, with a ten-letter **HIDDEN GEMS** masthead and one research
@@ -60,7 +74,7 @@ original Blender GLB and blend files in [`assets/original/world/`](assets/origin
 with **27,044 triangles** and a manifest. Each of the 21 gems and 8 structures has its own
 dimensions, parts and silhouette. The runtime bridge tags the catalog-owned families and adds one thin
 ring to every vein plus one catalog-coloured fauna fin; it does not change mining,
-rewards, prompts or physics. The new meshes are not loaded by the runtime. A four-layer, 48-place coherence plan covers the surface,
+rewards, prompts or physics. The new meshes are not loaded by the runtime. A four-layer, 49-place coherence plan covers the surface,
 Skyreach, deep ocean and Cinder Descent. See [`docs/world-forge.md`](../../docs/world-forge.md).
 The new meshes are **not uploaded to Roblox** and no Studio viewport has seen the pass.
 

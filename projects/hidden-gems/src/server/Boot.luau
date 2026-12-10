@@ -36,6 +36,7 @@ local MapKit = require(script.Parent:WaitForChild("MapKit"))
 local HollowLanterns = require(script.Parent:WaitForChild("HollowLanterns"))
 local LostMeridian = require(script.Parent:WaitForChild("LostMeridian"))
 local Archipelago = require(script.Parent:WaitForChild("Archipelago"))
+local CrownIsle = require(script.Parent:WaitForChild("CrownIsle"))
 local DayNight = require(script.Parent:WaitForChild("DayNight"))
 local Characters = require(script.Parent:WaitForChild("Characters"))
 local CinderCore = require(script.Parent:WaitForChild("CinderCore"))
@@ -2404,7 +2405,31 @@ local function build_world()
 		warn("[server] Cinder Descent build failed; the Atlas remains playable: " .. tostring(deepBuilt))
 	end
 
-	-- The Endless Descent: a round shaft in the quarry courtyard with eight cut floors.
+	-- Crown Isle: the terraced floating crater west of Skyreach. It is built before the
+	-- descent so the shaft mouth lands on the finished cloud platform. A failed island
+	-- build leaves its portal unbuilt but does not stop the quarry or any other map.
+	local crownOk, crownBuilt = pcall(CrownIsle.build, world, templates, {
+		notify = function(player: Player, text: string)
+			local state = states[player]
+			if state then
+				notify(player, state, text)
+			end
+		end,
+	})
+	if crownOk then
+		for _, at in crownBuilt.veins do
+			table.insert(deposits, make_deposit(at, crownBuilt.folder, "quarry"))
+		end
+		world:SetAttribute("CrownIsle", true)
+		world:SetAttribute("CrownSeamCount", #crownBuilt.veins)
+		world:SetAttribute("CrownBlocks", crownBuilt.blocks)
+		world:SetAttribute("CrownRays", crownBuilt.rays)
+		print(string.format("[server] Crown Isle built: %d seams, %d blocks", #crownBuilt.veins, crownBuilt.blocks))
+	else
+		warn("[server] Crown Isle build failed; the quarry and Skyreach stay playable: " .. tostring(crownBuilt))
+	end
+
+	-- The Endless Descent: a round shaft in the Crown Isle crater with eight cut floors.
 	-- Its seams go through the same deposit factory as every other vein, so mining
 	-- authority, HP bars and the break payout stay one code path.
 	local descentOk, descentBuilt = pcall(EndlessDescent.build, world, {

@@ -1,11 +1,11 @@
 --!strict
--- Pure Endless Descent layout: the deep mine shaft under the quarry courtyard.
+-- Pure Endless Descent layout: the deep mine shaft under Crown Isle's crater.
 --
--- The mouth is a round hole beside the spawn ring, clear of the six quarry veins, the
--- shop pad and the expedition gates. Eight floors are authored here; `floor_for_index`
--- keeps producing a valid deeper floor for any index, so the server can cut more floors
--- without a data change. The headless spec proves the floors stay ordered, keep their
--- vein spots inside the walkable ring, and get richer with depth.
+-- The mouth is the round cloud platform at the centre of the floating crown. Eight
+-- floors are authored here; `floor_for_index` keeps producing a valid deeper floor for
+-- any index, so the server can cut more floors without a data change. The headless spec
+-- proves the floors stay ordered, keep their vein spots inside the walkable ring, and
+-- get richer with depth.
 
 export type Vec = { x: number, y: number, z: number }
 
@@ -22,7 +22,10 @@ export type Floor = {
 	landing: Vec,
 }
 
-local MOUTH: Vec = { x = 20, y = 0, z = -15 }
+local CrownPlan = require("./CrownPlan")
+-- One source for the crater centre and floor. The mouth is not a quarry prop any more:
+-- the island builder and the descent builder now point at the same CrownPlan values.
+local MOUTH: Vec = CrownPlan.mouth()
 local MOUTH_RADIUS = 8.5
 local HOLE_RADIUS = 5.5
 local FIRST_Y = -150

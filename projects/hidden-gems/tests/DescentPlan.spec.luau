@@ -4,6 +4,7 @@
 -- keeps producing valid floors past the authored eight.
 
 local DescentPlan = require("../src/shared/DescentPlan")
+local CrownPlan = require("../src/shared/CrownPlan")
 
 local failures = 0
 
@@ -20,6 +21,13 @@ local floors = DescentPlan.floors()
 check("eight floors are authored", #floors == DescentPlan.authored(), tostring(#floors))
 check("the mouth has a radius", DescentPlan.mouth_radius() > DescentPlan.hole_radius())
 check("the first floor sits below the surface", floors[1].y < -100, tostring(floors[1].y))
+local crownMouth = CrownPlan.mouth()
+local mouth = DescentPlan.mouth()
+check(
+	"the shaft mouth sits in the Crown crater",
+	mouth.x == crownMouth.x and mouth.y == crownMouth.y and mouth.z == crownMouth.z
+)
+check("the mouth hangs above floor one", mouth.y > floors[1].y + 100, tostring(mouth.y))
 
 local ordered = true
 local shrinking = true

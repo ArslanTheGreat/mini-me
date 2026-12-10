@@ -1,4 +1,4 @@
-# Hidden Gems — whole-world plan (v59)
+# Hidden Gems — whole-world plan (v60)
 
 Status: **authored before geometry.** Runtime owner: `src/shared/WorldPlan.luau`.
 The plan is pure data. It owns no part, reward or prompt. It gives the server builders,
@@ -35,17 +35,18 @@ open ocean.
 | Layer | Y volume | Contents |
 | --- | --- | --- |
 | Surface Archipelago | −2 to 260 | Quarry hub, seven islands, volcano, two Atlas annexes, surface structures, 10 outposts, 9 docks |
-| Skyreach | 300 to 480 | Skyreach island, sky dock, sky outpost and the Sky Manta lane |
+| Skyreach | 300 to 480 | Skyreach island, sky dock, sky outpost, the Sky Manta lane and Crown Isle with its bridge |
 | Glasswater Deep | −1,080 to −2 | Six ordered marine bands, ocean structures, 12 marine seams |
 | Cinder Descent | −880 to −20 | Ember Shelf, Glasswater Grotto, Molten Abyssal Core and the Warden arena |
 
 ## Seven-point numerical contract
 
-1. **Overview** — 48 owned places in exactly four layers. Surface islands are radius **430**
+1. **Overview** — 49 owned places in exactly four layers. Surface islands are radius **430**
    on a **1,440** ring around a **300**-stud quarry hub. Skyreach is radius **430** at
-   **Y 330**. The ocean is **3,980 × 3,980**, waterline **Y −1.5**, floor **Y −1,080**.
+   **Y 330**; Crown Isle is radius **340** at **(−1150, 330, 0)**, joined to Skyreach by an
+   18-stud bridge. The ocean is **3,980 × 3,980**, waterline **Y −1.5**, floor **Y −1,080**.
 2. **Proportions** — surface owns 11 anchor places (hub, 7 islands, volcano, 2 annexes),
-   sky owns 1 anchor island, ocean owns 6 bands, Cinder owns 3 tiers; 8 structures,
+   sky owns 2 anchor islands, ocean owns 6 bands, Cinder owns 3 tiers; 8 structures,
    10 outposts and 9 docks complete the ownership map.
 3. **Complete parts** — every source entity is owned exactly once: 7 islands, 6 marine
    zones, 3 Cinder tiers, 8 Abyss structures, 10 archipelago outposts, 9 docks, 3 Atlas
@@ -83,6 +84,10 @@ from the authored server bases in `HollowLanterns.luau` and `LostMeridian.luau`.
 | `annex-hollow` | annex | 0 | −160 | 420 | 45 |
 | `annex-meridian` | annex | −420 | 40 | 0 | 45 |
 | `skyreach` | sky island | 0 | 330 | 0 | 430 |
+| `crown-isle` | terraced sky island | −1150 | 330 | 0 | 340 |
+
+Crown Isle's terraces, market shelf, rim bridge and crater mouth are owned by
+`CrownPlan`; the shape and the playable path are in [`crown-isle.md`](crown-isle.md).
 
 ## Exact ocean places
 
@@ -179,6 +184,6 @@ Run from `projects/hidden-gems`:
 ../../.tools/luau-analyze --mode=strict src/shared/WorldPlan.luau tests/WorldPlan.spec.luau
 ```
 
-The spec asserts 48 places, four layers, zero validation problems, zero unmapped content,
+The spec asserts 49 places, four layers, zero validation problems, zero unmapped content,
 and the exact transition floors and landmark layers. No Studio viewport is available; this
 is a geometry/source contract, not a screenshot claim.

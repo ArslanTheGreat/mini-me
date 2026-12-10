@@ -19,11 +19,21 @@ Snapshot date: 2026-12-10.
   territories are built by `projects/hidden-gems/src/server/Boot.luau`.
 - Every player keeps a seven-band **rainbow run trail**. It shows whenever the humanoid runs,
   with or without a card deck (`projects/hidden-gems/src/client/PartyTrail.luau`).
-- **The Endless Descent** is new: a round mine hole in the quarry courtyard at `(20, 0, -15)`,
-  eight dungeon floors from y=-150 to y=-976, a fall that drops you one floor, DEEPER and
-  SURFACE pads on every floor, 24 gem seams, and a sealed floor 8.
+- **The Endless Descent** is new: eight dungeon floors from y=-150 to y=-976, a fall that drops
+  you one floor, DEEPER and SURFACE pads on every floor, 24 gem seams, and a sealed floor 8.
+  The mouth is now the crater centre of Crown Isle at `(-1150, 296, 0)`, not the quarry court.
 - Layout: `projects/hidden-gems/src/shared/DescentPlan.luau` (pure, endless floor generator).
   Geometry: `projects/hidden-gems/src/server/EndlessDescent.luau`.
+- **Crown Isle** is a second terraced sky island at `(-1150, 330, 0)`, radius 340, joined to
+  Skyreach by an 18-stud bridge. Four grass terraces step into a 130-stud cloud crater; a
+  market shelf with nine huts, four stalls and a crane sits on the west rim; a stone rim wall
+  carries twenty cream banners; 147 trees and eight seams dress the terraces. A stone platform
+  under a timber headframe in the crater is the Endless Descent mouth, reached by a cloud
+  bridge from the lip. The quarry portal is at `(-62, 0, 48)`. Data:
+  `src/shared/CrownPlan.luau`; geometry: `src/server/CrownIsle.luau`; sheet:
+  `projects/hidden-gems/assets/specs/crown-isle.md`. Studio Play on 2026-12-10 built 8 seams,
+  147 trees and 2,030 blocks, and a crater drop landed on floor 1 at Y -146.3 with
+  `DescentFloor=1`. Captures: `projects/hidden-gems/captures/crown-isle/`. Not published.
 - Design note: `docs/hidden-gems-endless-descent.md`.
 
 ## Showcase + playtest pass (source and Studio, not published)
