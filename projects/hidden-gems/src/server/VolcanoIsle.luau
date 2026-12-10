@@ -668,9 +668,9 @@ local function build_beacon(isle: Folder, blocks: { number }): ()
 	plume.Color = ColorSequence.new(Color3.fromRGB(58, 52, 54), Color3.fromRGB(24, 22, 24))
 	plume.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 18), NumberSequenceKeypoint.new(1, 70) })
 	plume.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.45), NumberSequenceKeypoint.new(1, 1) })
-	plume.Lifetime = NumberRange.new(6, 10)
+	plume.Lifetime = NumberRange.new(8, 13)
 	plume.Rate = 22
-	plume.Speed = NumberRange.new(14, 22)
+	plume.Speed = NumberRange.new(26, 40)
 	plume.SpreadAngle = Vector2.new(9, 9)
 	plume.LightEmission = 0.35
 	plume.Parent = column
@@ -706,6 +706,25 @@ local function build_beacon(isle: Folder, blocks: { number }): ()
 	haloLight.Brightness = 3
 	haloLight.Parent = halo
 	blocks[1] += 1
+	-- A warm lit rim on the harbour side: at 777 studs the cone is small in frame, so the
+	-- facing rim carries the shape rather than the body.
+	local facing = HUB_ANGLE
+	for index = -3, 3 do
+		local angle = facing + index * 0.16
+		local glow = part(
+			string.format("HarbourRim_%d", index),
+			Vector3.new(16, 1.4, 5),
+			Vector3.new(CENTRE.X + math.cos(angle) * (rimRadius + 4), rimTop + 1.6, CENTRE.Z + math.sin(angle) * (rimRadius + 4)),
+			LAVA_CORE,
+			Enum.Material.Neon,
+			beacon,
+			false
+		)
+		glow.CFrame = CFrame.new(glow.Position) * CFrame.Angles(0, -angle + math.pi / 2, 0)
+		glow.CanQuery = false
+		glow.CastShadow = false
+		blocks[1] += 1
+	end
 	isle:SetAttribute("BeaconTop", base.Y + 330)
 end
 
