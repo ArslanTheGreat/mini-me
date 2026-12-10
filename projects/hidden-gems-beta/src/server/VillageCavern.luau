@@ -1,0 +1,598 @@
+--!strict
+-- ServerScriptService/BetaServer/VillageCavern
+-- The cavern under Ore winding tower 1. It does not own the mining loop: every seam is a node
+-- with the same attributes the place's own MiningService reads, and its prompts call
+-- MiningService._hit, so rolls, saves and the pick gate stay where they already are.
+
+local Cavern = {}
+
+Cavern.ENTRY = Vector3.new(3941, 44, 722)
+Cavern.RESET_SECONDS = 900
+
+type Tier = {
+	id: string,
+	label: string,
+	floor: number,
+	z0: number,
+	z1: number,
+	width: number,
+	height: number,
+	rock: Color3,
+	rockMaterial: Enum.Material,
+	seams: number,
+	pocketSeams: number,
+	lanterns: boolean,
+	kind: string,
+	pick: number,
+	regrow: number,
+	seamColor: Color3,
+	glowRange: number,
+	glowBrightness: number,
+}
+
+-- One row per tier. Depth, ore, light and size all live here.
+Cavern.TIERS = {
+	{
+		id = "timber",
+		label = "Timber workings",
+		floor = -34,
+		z0 = 844,
+		z1 = 944,
+		width = 18,
+		height = 16,
+		rock = Color3.fromRGB(104, 108, 112),
+		rockMaterial = Enum.Material.Slate,
+		seams = 8,
+		pocketSeams = 5,
+		lanterns = true,
+		kind = "tier1",
+		pick = 1,
+		regrow = 45,
+		seamColor = Color3.fromRGB(120, 220, 210),
+		glowRange = 16,
+		glowBrightness = 1.2,
+	},
+	{
+		id = "dark",
+		label = "Dark basalt",
+		floor = -76,
+		z0 = 1024,
+		z1 = 1136,
+		width = 20,
+		height = 18,
+		rock = Color3.fromRGB(78, 80, 88),
+		rockMaterial = Enum.Material.Slate,
+		seams = 10,
+		pocketSeams = 6,
+		lanterns = false,
+		kind = "seam",
+		pick = 1,
+		regrow = 75,
+		seamColor = Color3.fromRGB(96, 235, 190),
+		glowRange = 40,
+		glowBrightness = 6,
+	},
+	{
+		id = "vault",
+		label = "The vault",
+		floor = -118,
+		z0 = 1216,
+		z1 = 1376,
+		width = 36,
+		height = 26,
+		rock = Color3.fromRGB(58, 60, 66),
+		rockMaterial = Enum.Material.Rock,
+		seams = 12,
+		pocketSeams = 8,
+		lanterns = true,
+		kind = "tier2",
+		pick = 1,
+		regrow = 60,
+		seamColor = Color3.fromRGB(170, 130, 255),
+		glowRange = 34,
+		glowBrightness = 4,
+	},
+}
+
+local WOOD = Color3.fromRGB(92, 64, 44)
+local PLANK = Color3.fromRGB(120, 92, 64)
+local STONE = Color3.fromRGB(196, 188, 170)
+local IRON = Color3.fromRGB(120, 122, 126)
+local DARK = Color3.fromRGB(34, 34, 38)
+
+local rng = Random.new(28122026)
+
+local function part(
+	parent: Instance,
+	name: string,
+	size: Vector3,
+	cf: CFrame,
+	color: Color3,
+	material: Enum.Material,
+	extra: { [string]: any }?
+): Part
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.CFrame = cf
+	p.Color = color
+	p.Material = material
+	p.Anchored = true
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	if extra then
+		local target: any = p
+		for key, value in pairs(extra) do
+			target[key] = value
+		end
+	end
+	p.Parent = parent
+	return p
+end
+
+-- The walking surface of a shaft: a flat ramp whose top face runs from (zA, yA) to (zB, yB).
+local function ramp(parent: Instance, name: string, x: number, zA: number, yA: number, zB: number, yB: number, width: number, color: Color3, material: Enum.Material)
+	local run = zB - zA
+	local drop = yA - yB
+	local angle = math.atan2(drop, run)
+	local length = math.sqrt(run * run + drop * drop)
+	local cf = CFrame.new(x, (yA + yB) / 2, (zA + zB) / 2) * CFrame.Angles(angle, 0, 0)
+	part(parent, name, Vector3.new(width, 1.6, length), cf * CFrame.new(0, -0.8, 0), color, material)
+	for _, side in ipairs({ -1, 1 }) do
+		part(parent, name .. "Wall", Vector3.new(1.2, 9, length), cf * CFrame.new(side * (width / 2 + 0.6), 3.4, 0), color, material)
+	end
+	-- step noses, so the ramp reads as cut stairs from below
+	local steps = math.max(2, math.floor(length / 7))
+	for i = 1, steps do
+		local t = i / (steps + 1)
+		local z = zA + run * t
+		local y = yA - drop * t
+		part(parent, "Step nose", Vector3.new(width - 1, 0.8, 1.4), CFrame.new(x, y + 0.2, z), PLANK, Enum.Material.WoodPlanks)
+	end
+end
+
+local function lantern(parent: Instance, cf: CFrame)
+	local bulb = part(parent, "Lantern", Vector3.new(0.8, 1.2, 0.8), cf, Color3.fromRGB(255, 190, 110), Enum.Material.Neon, { Transparency = 0.15 })
+	local light = Instance.new("PointLight")
+	light.Range = 26
+	light.Brightness = 2.2
+	light.Color = Color3.fromRGB(255, 196, 132)
+	light.Shadows = true
+	light.Parent = bulb
+	part(parent, "Lantern cage", Vector3.new(1.2, 0.3, 1.2), cf * CFrame.new(0, 0.85, 0), IRON, Enum.Material.CorrodedMetal)
+end
+
+local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame)
+	local model = Instance.new("Model")
+	model.Name = string.format("Seam_%s_%d", tier.id, index)
+
+	for k = 1, 6 do
+		local shard = Instance.new(if k % 2 == 0 then "WedgePart" else "Part")
+		local shardPart: any = shard
+		shardPart.Size = Vector3.new(rng:NextNumber(1.2, 2.4), rng:NextNumber(3.4, 6.4), rng:NextNumber(1.2, 2.4))
+		shard.Anchored = true
+		shard.Material = if k % 2 == 0 then Enum.Material.Glass else tier.rockMaterial
+		shard.Color = if k % 2 == 0 then tier.seamColor else tier.rock
+		shard.Transparency = if k % 2 == 0 then 0.2 else 0.05
+		shard.CanCollide = false
+		shard.CastShadow = true
+		shard.CFrame = cf
+			* CFrame.new(rng:NextNumber(-1.6, 1.6), rng:NextNumber(0.4, 2.6), rng:NextNumber(-1.6, 1.6))
+			* CFrame.Angles(math.rad(rng:NextNumber(-24, 24)), math.rad(rng:NextNumber(0, 360)), math.rad(rng:NextNumber(-24, 24)))
+		shard.Name = "Shard" .. k
+		shard.Parent = model
+	end
+
+	local core = part(model, "Core", Vector3.new(1.1, 2.6, 1.1), cf * CFrame.new(0, 1.4, 0), tier.seamColor, Enum.Material.Neon, { Transparency = 0.1 })
+	model.PrimaryPart = core
+	local light = Instance.new("PointLight")
+	light.Name = "Glow"
+	light.Color = tier.seamColor
+	light.Range = tier.glowRange
+	light.Brightness = tier.glowBrightness
+	light.Shadows = false
+	light.Parent = core
+
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.ActionText = "Mine"
+	prompt.ObjectText = tier.label .. " seam"
+	prompt.HoldDuration = 0
+	prompt.MaxActivationDistance = 12
+	prompt.RequiresLineOfSight = false
+	prompt.Parent = model
+
+	model:SetAttribute("Kind", tier.kind)
+	model:SetAttribute("Hits", 4)
+	model:SetAttribute("Regrow", tier.regrow)
+	model:SetAttribute("Pick", tier.pick)
+	model:SetAttribute("Spent", false)
+	model:SetAttribute("Linked", 1)
+	model:SetAttribute("SeamTier", tier.id)
+	model:SetAttribute("Cavern", true)
+	model.Parent = parent
+	return model
+end
+
+local function pocket(parent: Instance, tier: Tier)
+	local length = tier.z1 - tier.z0
+	local zc = tier.z0 + length * 0.5
+	local room = Instance.new("Model")
+	room.Name = "Pocket_" .. tier.id
+	room:SetAttribute("PocketClosed", true)
+
+	local x = Cavern.ENTRY.X - (tier.width / 2 + 12)
+	local y = tier.floor
+	local cf = CFrame.new(x, y, zc)
+
+	part(room, "Floor", Vector3.new(24, 2, 24), cf * CFrame.new(0, -1, 0), STONE, Enum.Material.Cobblestone)
+	part(room, "Ceiling", Vector3.new(24, 2, 24), cf * CFrame.new(0, 13, 0), tier.rock, tier.rockMaterial)
+	part(room, "West wall", Vector3.new(2, 14, 24), cf * CFrame.new(-12, 6, 0), tier.rock, tier.rockMaterial)
+	part(room, "North wall", Vector3.new(24, 14, 2), cf * CFrame.new(0, 6, -12), tier.rock, tier.rockMaterial)
+	part(room, "South wall", Vector3.new(24, 14, 2), cf * CFrame.new(0, 6, 12), tier.rock, tier.rockMaterial)
+	part(room, "East wall", Vector3.new(2, 14, 24), cf * CFrame.new(12, 6, 0), tier.rock, tier.rockMaterial)
+
+	local wall = part(room, "PocketWall", Vector3.new(2, 14, 14), cf * CFrame.new(11.6, 6, 0), tier.rock, tier.rockMaterial)
+	wall:SetAttribute("PocketWall", true)
+	for _, extra in ipairs({ 1, -1 }) do
+		part(room, "Pocket jamb", Vector3.new(2.4, 15, 2.4), cf * CFrame.new(11.6, 6.5, extra * 8), PLANK, Enum.Material.WoodPlanks)
+	end
+
+	for i = 1, tier.pocketSeams do
+		local z = zc - 9 + (i - 1) * (18 / math.max(1, tier.pocketSeams - 1))
+		seam(room, tier, 100 + i, CFrame.new(x - 9.5, y + 3.2, z) * CFrame.Angles(0, math.rad(90), 0))
+	end
+
+	room.Parent = parent
+	return room
+end
+
+local function buildMouth(parent: Instance, ledgeY: number)
+	local mouth = Instance.new("Model")
+	mouth.Name = "MineMouth"
+	local x = Cavern.ENTRY.X
+	local z = Cavern.ENTRY.Z
+	local base = ledgeY
+
+	-- worked stone courses either side of the opening, staggered like laid blocks
+	for row = 0, 3 do
+		for col = -3, 3 do
+			if math.abs(col) > 1 or row > 2 then
+				local offset = if row % 2 == 0 then 0 else 3
+				part(
+					mouth,
+					"Stone course",
+					Vector3.new(6.2, 2.4, 2.6),
+					CFrame.new(x + col * 6.4 + offset, base + 1.2 + row * 2.45, z),
+					STONE,
+					Enum.Material.Limestone
+				)
+			end
+		end
+	end
+
+	-- chipped lintel: one long block with a short block wedged under its end
+	part(mouth, "Chipped lintel", Vector3.new(15, 2.2, 3.2), CFrame.new(x, base + 10.9, z) * CFrame.Angles(0, 0, math.rad(-1.6)), STONE, Enum.Material.Limestone)
+	part(mouth, "Lintel chip", Vector3.new(4.2, 1.4, 3.0), CFrame.new(x - 6.2, base + 9.2, z) * CFrame.Angles(0, 0, math.rad(6)), STONE, Enum.Material.Sandstone)
+
+	for _, side in ipairs({ -1, 1 }) do
+		part(mouth, "Portal post", Vector3.new(1.8, 12, 2.4), CFrame.new(x + side * 6.6, base + 5.4, z), WOOD, Enum.Material.Wood)
+		part(mouth, "Post brace", Vector3.new(0.9, 6, 0.9), CFrame.new(x + side * 8.2, base + 3.2, z - 1.6) * CFrame.Angles(math.rad(18), 0, 0), WOOD, Enum.Material.Wood)
+	end
+
+	-- the opening itself: a dark reveal you walk into, then the stair
+	part(mouth, "Shaft reveal", Vector3.new(11.2, 10.4, 6), CFrame.new(x, base + 5.2, z + 3), DARK, Enum.Material.Slate, { Transparency = 0.55, CanCollide = false })
+	part(mouth, "Sill", Vector3.new(11.2, 0.6, 3), CFrame.new(x, base + 0.3, z + 1.2), STONE, Enum.Material.Cobblestone)
+	-- apron: the mouth meets the street at whatever height the street is, not in the air
+	ramp(mouth, "Mouth apron", x, z - 10, base - 3.2, z - 0.5, base, 11, STONE, Enum.Material.Cobblestone)
+
+	return mouth
+end
+
+local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
+	local model = Instance.new("Model")
+	model.Name = "Tier_" .. tier.id
+	local x = Cavern.ENTRY.X
+	local length = tier.z1 - tier.z0
+	local zc = (tier.z0 + tier.z1) / 2
+	local y = tier.floor
+	local w = tier.width
+	local h = tier.height
+
+	part(model, "Floor", Vector3.new(w, 2, length), CFrame.new(x, y - 1, zc), STONE, Enum.Material.Cobblestone)
+	part(model, "Ceiling", Vector3.new(w + 3, 3, length), CFrame.new(x, y + h, zc), tier.rock, tier.rockMaterial)
+	for _, side in ipairs({ -1, 1 }) do
+		part(model, "Wall", Vector3.new(2.4, h, length), CFrame.new(x + side * (w / 2 + 1.2), y + h / 2, zc), tier.rock, tier.rockMaterial)
+	end
+	if tier.id == Cavern.TIERS[#Cavern.TIERS].id then
+		part(model, "End wall", Vector3.new(w + 3, h, 2.4), CFrame.new(x, y + h / 2, tier.z1 + 1.2), tier.rock, tier.rockMaterial)
+	else
+		-- doorway the next ramp leaves through
+		for _, side in ipairs({ -1, 1 }) do
+			part(model, "Door jamb", Vector3.new((w - 11) / 2 + 1, h, 2.4), CFrame.new(x + side * (w / 2 - (w - 11) / 4 + 0.5), y + h / 2, tier.z1 + 1.2), tier.rock, tier.rockMaterial)
+		end
+		part(model, "Door head", Vector3.new(w + 3, h - 10, 2.4), CFrame.new(x, y + 10 + (h - 10) / 2, tier.z1 + 1.2), tier.rock, tier.rockMaterial)
+	end
+
+	-- timber frames every 12 studs; the same framing reads on every tier
+	for z = tier.z0 + 6, tier.z1 - 4, 12 do
+		for _, side in ipairs({ -1, 1 }) do
+			part(model, "Post", Vector3.new(0.9, h - 1, 0.9), CFrame.new(x + side * (w / 2 - 0.6), y + h / 2 - 0.5, z), WOOD, Enum.Material.Wood)
+		end
+		part(model, "Cross beam", Vector3.new(w - 0.5, 0.9, 0.9), CFrame.new(x, y + h - 1.2, z), WOOD, Enum.Material.Wood)
+	end
+
+	if tier.lanterns then
+		for z = tier.z0 + 10, tier.z1 - 6, 18 do
+			for _, side in ipairs({ -1, 1 }) do
+				lantern(model, CFrame.new(x + side * (w / 2 - 1.6), y + h - 3.4, z))
+			end
+		end
+	end
+
+	if tier.id == "timber" then
+		local railX = w / 2 - 5
+		for _, side in ipairs({ -1, 1 }) do
+			part(model, "Rail", Vector3.new(0.35, 0.35, length - 8), CFrame.new(x + side * railX, y + 0.7, zc), IRON, Enum.Material.Metal)
+		end
+		for z = tier.z0 + 6, tier.z1 - 6, 4 do
+			part(model, "Sleeper", Vector3.new(11, 0.3, 1), CFrame.new(x, y + 0.15, z), PLANK, Enum.Material.WoodPlanks)
+		end
+		local cart = Instance.new("Model")
+		cart.Name = "Mine cart"
+		part(cart, "Bed", Vector3.new(8, 0.5, 4.4), CFrame.new(x, y + 1.5, tier.z0 + 20), IRON, Enum.Material.CorrodedMetal)
+		for _, sx in ipairs({ -1, 1 }) do
+			for _, sz in ipairs({ -1, 1 }) do
+				local wheel = Instance.new("Part")
+				wheel.Shape = Enum.PartType.Cylinder
+				wheel.Size = Vector3.new(0.4, 1.4, 1.4)
+				wheel.CFrame = CFrame.new(x + sx * 3, y + 1, tier.z0 + 20 + sz * 1.8) * CFrame.Angles(0, 0, math.rad(90))
+				wheel.Color = DARK
+				wheel.Material = Enum.Material.Metal
+				wheel.Anchored = true
+				wheel.Parent = cart
+			end
+		end
+		for _, side in ipairs({ -1, 1 }) do
+			part(cart, "Side", Vector3.new(8, 3.2, 0.4), CFrame.new(x, y + 3.2, tier.z0 + 20 + side * 2.2), IRON, Enum.Material.CorrodedMetal)
+		end
+		part(cart, "Ore heap", Vector3.new(6.4, 1.6, 3.4), CFrame.new(x, y + 2.4, tier.z0 + 20), tier.seamColor, Enum.Material.Slate, { Transparency = 0.1 })
+		cart.Parent = model
+	end
+
+	if tier.id == "vault" then
+		for _, side in ipairs({ -1, 1 }) do
+			part(model, "Buttress", Vector3.new(5, h, 6), CFrame.new(x + side * (w / 2 - 3), y + h / 2, tier.z0 + 16), tier.rock, tier.rockMaterial)
+			part(model, "Buttress", Vector3.new(5, h, 6), CFrame.new(x + side * (w / 2 - 3), y + h / 2, tier.z1 - 16), tier.rock, tier.rockMaterial)
+		end
+	end
+
+	local seamSpots: { CFrame } = {}
+	for i = 1, tier.seams do
+		local side = if i % 2 == 0 then 1 else -1
+		local z = tier.z0 + 10 + (i - 1) * ((length - 20) / math.max(1, tier.seams - 1))
+		table.insert(seamSpots, CFrame.new(x + side * (w / 2 - 2.6), y + 3.4, z) * CFrame.Angles(0, math.rad(if side > 0 then -90 else 90), 0))
+	end
+
+	model:SetAttribute("TierId", tier.id)
+	model:SetAttribute("FloorY", tier.floor)
+	model:SetAttribute("EntranceZ", tier.z0)
+	model:SetAttribute("ChamberX", x)
+	model:SetAttribute("ChamberZ", zc)
+	model:SetAttribute("LightLevel", if tier.lanterns then 1 else 0.12)
+	model:SetAttribute("RockFamily", tier.rockMaterial.Name)
+	model.Parent = parent
+
+	return model, seamSpots
+end
+
+
+-- Three outcrops on the village rock, close to the spawn, so the first seam is a short walk.
+local function surfaceSeams(holder: Instance, nodes: Instance, MiningService: any): number
+	local spawn = workspace:FindFirstChildOfClass("SpawnLocation")
+	local origin = if spawn then spawn.Position else Vector3.new(4019, -115, 409)
+	local def = Cavern.TIERS[1]
+	local placed = 0
+	for i = 1, 3 do
+		local angle = math.rad((i - 1) * 120 + 24)
+		local radius = 16 + i * 5
+		local x = origin.X + math.cos(angle) * radius
+		local z = origin.Z + math.sin(angle) * radius
+		local params = RaycastParams.new()
+		params.FilterDescendantsInstances = { holder }
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		local hit = workspace:Raycast(Vector3.new(x, origin.Y + 80, z), Vector3.new(0, -160, 0), params)
+		if hit and hit.Normal.Y > 0.55 then
+			local seamModel = seam(holder, def, 200 + i, CFrame.new(hit.Position + Vector3.new(0, 2.2, 0)))
+			seamModel.Name = "VillageOutcrop_" .. i
+			seamModel:SetAttribute("Cavern", true)
+			seamModel:SetAttribute("Surface", true)
+			seamModel:SetAttribute("SeamTier", "village")
+			seamModel.Parent = nodes
+			local prompt = seamModel:FindFirstChildWhichIsA("ProximityPrompt")
+			if prompt then
+				prompt.Triggered:Connect(function(player: Player)
+					MiningService._hit(player, seamModel)
+				end)
+			end
+			placed += 1
+		end
+	end
+	return placed
+end
+
+-- Raycast the village ledge, never a hardcoded height.
+local function ledgeHeight(): number
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { workspace:FindFirstChild("VillageCavern") :: any }
+	local hit = workspace:Raycast(Vector3.new(Cavern.ENTRY.X, 160, Cavern.ENTRY.Z), Vector3.new(0, -260, 0), params)
+	return if hit then hit.Position.Y else Cavern.ENTRY.Y
+end
+
+function Cavern.start()
+	local existing = workspace:FindFirstChild("VillageCavern")
+	if existing then existing:Destroy() end
+
+	local ledgeY = ledgeHeight()
+	local holder = Instance.new("Folder")
+	holder.Name = "VillageCavern"
+	holder:SetAttribute("EntryX", Cavern.ENTRY.X)
+	holder:SetAttribute("EntryZ", Cavern.ENTRY.Z)
+	holder:SetAttribute("LedgeY", ledgeY)
+	holder:SetAttribute("TierCount", #Cavern.TIERS)
+	holder:SetAttribute("ResetSeconds", Cavern.RESET_SECONDS)
+	holder:SetAttribute("ResetAt", os.time() + Cavern.RESET_SECONDS)
+
+	buildMouth(holder, ledgeY).Parent = holder
+
+	local shaft = Instance.new("Model")
+	shaft.Name = "CavernShaft"
+	shaft.Parent = holder
+	shaft:SetAttribute("TopY", ledgeY)
+	shaft:SetAttribute("ShaftTop", Cavern.ENTRY - Vector3.new(0, Cavern.ENTRY.Y - ledgeY, 0))
+
+	-- entry stair: ledge down to tier 1, then one ramp per tier step
+	ramp(shaft, "Entry stair", Cavern.ENTRY.X, Cavern.ENTRY.Z + 4, ledgeY, Cavern.TIERS[1].z0, Cavern.TIERS[1].floor, 10, STONE, Enum.Material.Cobblestone)
+	for i = 2, #Cavern.TIERS do
+		local above = Cavern.TIERS[i - 1]
+		local tier = Cavern.TIERS[i]
+		ramp(shaft, "Stair " .. tier.id, Cavern.ENTRY.X, above.z1 - 2, above.floor, tier.z0, tier.floor, 9, STONE, Enum.Material.Cobblestone)
+	end
+
+	local nodes = workspace:FindFirstChild("BETA_Nodes")
+	local MiningService = require(script.Parent:WaitForChild("MiningService"))
+	local built = 0
+
+	for _, tier in ipairs(Cavern.TIERS) do
+		local model, spots = buildTier(holder, tier, ledgeY)
+		for i, cf in ipairs(spots) do
+			local seamModel = seam(model, tier, i, cf)
+			if nodes then
+				seamModel.Parent = nodes
+				built += 1
+				local prompt = seamModel:FindFirstChildWhichIsA("ProximityPrompt")
+				if prompt then
+					prompt.Triggered:Connect(function(player: Player)
+						MiningService._hit(player, seamModel)
+					end)
+				end
+			end
+		end
+		local room = pocket(model, tier)
+		if nodes then
+			for _, seamModel in ipairs(room:GetChildren()) do
+				if seamModel:IsA("Model") then
+					seamModel.Parent = nodes
+					built += 1
+					local prompt = seamModel:FindFirstChildWhichIsA("ProximityPrompt")
+					if prompt then
+						prompt.Triggered:Connect(function(player: Player)
+							MiningService._hit(player, seamModel)
+						end)
+					end
+				end
+			end
+		end
+	end
+
+	if nodes then
+		built += surfaceSeams(holder, nodes, MiningService)
+	end
+
+	holder.Parent = workspace
+	holder:SetAttribute("SeamCount", built)
+	holder:SetAttribute("LedgeY", ledgeY)
+	print(string.format("[VillageCavern] tiers=%d seams=%d ledgeY=%.1f", #Cavern.TIERS, built, ledgeY))
+	return holder
+end
+
+-- Widen the pocket: lift the wall and brighten its seams for everyone.
+function Cavern.open_pocket(holder: Instance, tierId: string): boolean
+	local tierModel = holder:FindFirstChild("Tier_" .. tierId)
+	local room = tierModel and tierModel:FindFirstChild("Pocket_" .. tierId)
+	if not room or room:GetAttribute("PocketClosed") == false then
+		return false
+	end
+	room:SetAttribute("PocketClosed", false)
+	local wall = room:FindFirstChild("PocketWall")
+	if wall and wall:IsA("BasePart") then
+		wall.Transparency = 1
+		wall.CanCollide = false
+	end
+	for _, child in ipairs(room:GetChildren()) do
+		local glow = child:FindFirstChild("Core")
+		local light = glow and glow:FindFirstChild("Glow")
+		if light and light:IsA("PointLight") then
+			light.Range = math.max(light.Range, 40)
+			light.Brightness = math.max(light.Brightness, 6)
+		end
+	end
+	return true
+end
+
+local function setSpent(model: Instance, spent: boolean)
+	model:SetAttribute("Spent", spent)
+	for _, child in ipairs(model:GetChildren()) do
+		if child:IsA("BasePart") and child.Name ~= "Core" then
+			child.Transparency = if spent then 0.8 else if child.Name:find("Shard") then 0.2 else 0.05
+			child.CanCollide = false
+		end
+	end
+	for _, child in ipairs(model:GetChildren()) do
+		if child:IsA("BasePart") and child.Name == "Core" then
+			child.Transparency = if spent then 0.85 else 0.1
+		end
+	end
+	local light = model:FindFirstChild("Core") and (model:FindFirstChild("Core") :: BasePart):FindFirstChild("Glow")
+	if light and light:IsA("PointLight") then
+		light.Brightness = if spent then 0.2 else math.max(light.Brightness, 1)
+	end
+	local prompt = model:FindFirstChildWhichIsA("ProximityPrompt")
+	if prompt then
+		prompt.Enabled = not spent
+		prompt.ActionText = if spent then "Spent" else "Mine"
+	end
+end
+
+-- Put every seam back. Returns how many seam models were restored.
+function Cavern.reset(holder: Instance): number
+	local restored = 0
+	local folder = workspace:FindFirstChild("BETA_Nodes")
+	local list: { Instance } = {}
+	if folder then
+		for _, child in ipairs(folder:GetChildren()) do
+			table.insert(list, child)
+		end
+	end
+	for _, child in ipairs(list) do
+		if child:GetAttribute("Cavern") then
+			setSpent(child, false)
+			restored += 1
+		end
+	end
+	for _, tier in ipairs(Cavern.TIERS) do
+		local model = holder:FindFirstChild("Tier_" .. tier.id)
+		local room = model and model:FindFirstChild("Pocket_" .. tier.id)
+		if room then
+			room:SetAttribute("PocketClosed", true)
+			local wall = room:FindFirstChild("PocketWall")
+			if wall and wall:IsA("BasePart") then
+				wall.Transparency = 0
+				wall.CanCollide = true
+			end
+		end
+	end
+	holder:SetAttribute("ResetAt", os.time() + Cavern.RESET_SECONDS)
+	return restored
+end
+
+function Cavern.tier(id: string): Tier?
+	for _, tier in ipairs(Cavern.TIERS) do
+		if tier.id == id then
+			return tier
+		end
+	end
+	return nil
+end
+
+return Cavern
