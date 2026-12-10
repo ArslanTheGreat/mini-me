@@ -718,10 +718,12 @@ function VehicleBay.quick_summon(player: Player): boolean
 	end
 	local at = nearestAt
 	if nearestSpec.mode == "water" or nearestSpec.mode == "sub" then
-		local radial = Vector3.new(at.X, 0, at.Z)
-		if radial.Magnitude > 1 then
-			at += radial.Unit * 38
+		local pad = workspace:FindFirstChild("GaragePad_" .. nearestSpec.id, true)
+		local wet = if pad then launch_point(pad) else nil
+		if not wet then
+			return false
 		end
+		at = wet
 	end
 	return spawn_for(player, nearestSpec, at) ~= nil
 end
@@ -1145,10 +1147,12 @@ function VehicleBay.attach_pad(spec: Vehicles.VehicleSpec, pad: BasePart): boole
 		end
 		local at = pad.Position
 		if spec.mode == "water" or spec.mode == "sub" then
-			local radial = Vector3.new(at.X, 0, at.Z)
-			if radial.Magnitude > 1 then
-				at += radial.Unit * 38
+			local wet = launch_point(pad)
+			if not wet then
+				prompt.ActionText = "No water to launch"
+				return
 			end
+			at = wet
 		end
 		spawn_for(player, spec, at)
 	end)
@@ -1166,6 +1170,26 @@ function VehicleBay.install_pads(): number
 		end
 	end
 	return attached
+end
+
+-- A water craft must launch on water. Step seaward from the pad two studs at a time and take
+-- the first point where the downward ray finds sea, so a hull never spawns on rock.
+local function launch_point(pad: BasePart): Vector3?
+	local radial = Vector3.new(pad.Position.X, 0, pad.Position.Z)
+	local seaward = if radial.Magnitude > 1 then radial.Unit else Vector3.new(0, 0, 1)
+	local surface = Layout.water().surface
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { pad.Parent }
+	for step = 4, 60, 2 do
+		local probe = pad.Position + seaward * step
+		local hit = workspace:Raycast(Vector3.new(probe.X, surface + 60, probe.Z), Vector3.new(0, -160, 0), params)
+		local wet = (not hit) or hit.Material == Enum.Material.Water or hit.Position.Y <= surface + 0.4
+		if wet then
+			return Vector3.new(probe.X, surface + 1.6, probe.Z)
+		end
+	end
+	return nil
 end
 
 function VehicleBay.start()
