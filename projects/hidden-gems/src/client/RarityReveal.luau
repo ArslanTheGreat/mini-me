@@ -128,7 +128,9 @@ local function build(gem: any, tier: Showcase.Tier): (ScreenGui, { [string]: any
 	screen.Name = "HiddenGemsReveal"
 	screen.ResetOnSpawn = false
 	screen.IgnoreGuiInset = true
-	screen.DisplayOrder = 55
+	-- Above every gameplay panel, so the scrim really owns the frame and the world
+	-- callouts behind it stop fighting the title.
+	screen.DisplayOrder = 120
 	screen.Parent = playerGui
 
 	local scrim = Instance.new("Frame")
@@ -278,6 +280,45 @@ local function build(gem: any, tier: Showcase.Tier): (ScreenGui, { [string]: any
 		table.insert(diceFaces, face)
 	end
 
+	-- The escalating ladder. It names the whole rarity run up front, then lights one rung
+	-- at a time as the climb rises, so a GODLY find is visible as the top of a ladder
+	-- instead of one isolated word.
+	local ladder = Instance.new("Frame")
+	ladder.Name = "Ladder"
+	ladder.AnchorPoint = Vector2.new(0.5, 0)
+	ladder.Position = UDim2.new(0.5, 0, 0, math.floor(-62 * scale))
+	ladder.Size = UDim2.fromOffset(math.floor(340 * scale), math.floor(18 * scale))
+	ladder.BackgroundTransparency = 1
+	ladder.ZIndex = 12
+	ladder.Parent = stack
+	local ladderChips: { TextLabel } = {}
+	local ladderNames = { "NORMAL", "LUCKY", "INSANE", "GODLY", "MIRACLE" }
+	for index = 1, 5 do
+		local chipLabel = Instance.new("TextLabel")
+		chipLabel.Name = "Rung" .. index
+		chipLabel.Position = UDim2.fromOffset(math.floor((index - 1) * 68 * scale), 0)
+		chipLabel.Size = UDim2.fromOffset(math.floor(62 * scale), math.floor(18 * scale))
+		chipLabel.BackgroundColor3 = INK
+		chipLabel.BackgroundTransparency = 0.55
+		chipLabel.BorderSizePixel = 0
+		chipLabel.Font = Enum.Font.GothamBlack
+		chipLabel.Text = ladderNames[index]
+		chipLabel.TextColor3 = MUTED
+		chipLabel.TextSize = math.floor(9 * scale)
+		chipLabel.TextTransparency = 1
+		chipLabel.ZIndex = 12
+		chipLabel.Parent = ladder
+		local chipCorner = Instance.new("UICorner")
+		chipCorner.CornerRadius = UDim.new(0, 5)
+		chipCorner.Parent = chipLabel
+		local chipStroke = Instance.new("UIStroke")
+		chipStroke.Color = color
+		chipStroke.Transparency = 0.8
+		chipStroke.Thickness = 1
+		chipStroke.Parent = chipLabel
+		table.insert(ladderChips, chipLabel)
+	end
+
 	local orb = Instance.new("Frame")
 	orb.Name = "Orb"
 	orb.AnchorPoint = Vector2.new(0.5, 0)
@@ -397,7 +438,7 @@ local function build(gem: any, tier: Showcase.Tier): (ScreenGui, { [string]: any
 	claim.BorderSizePixel = 0
 	claim.AutoButtonColor = false
 	claim.Font = Enum.Font.GothamBold
-	claim.Text = "CONTINUE"
+	claim.Text = "CLAIM  ›"
 	claim.TextColor3 = WHITE
 	claim.TextSize = math.floor(15 * scale)
 	claim.Visible = false
@@ -436,6 +477,7 @@ local function build(gem: any, tier: Showcase.Tier): (ScreenGui, { [string]: any
 		callout = callout,
 		orb = orb,
 		dice = diceFaces,
+		ladder = ladderChips,
 		orbStroke = orbStroke,
 		glyph = glyph,
 		orbScale = orbScale,
@@ -461,7 +503,7 @@ local function flash_badge(gem: any, tier: Showcase.Tier, targetOdds: number): (
 	screen.IgnoreGuiInset = true
 	-- Above the Field Guide (44), pickaxe flash (45) and scope (50), so a deep-table
 	-- badge is never hidden by a panel.
-	screen.DisplayOrder = 56
+	screen.DisplayOrder = 121
 	screen.Parent = playerGui
 
 	local frame = Instance.new("Frame")
@@ -521,6 +563,92 @@ local function flash_badge(gem: any, tier: Showcase.Tier, targetOdds: number): (
 	end)
 end
 
+-- The world half of the reveal: a beam on the seam that broke, a rim highlight on the
+-- player and a ground ring. Every instance lands in `fx`, and `close()` destroys them, so
+-- a skipped reveal cannot leave a light or a Highlight in the place.
+local function world_spotlight(position: Vector3, color: Color3, fx: { Instance }): ()
+	local beam = Instance.new("Part")
+	beam.Name = "RevealBeam"
+	beam.Shape = Enum.PartType.Cylinder
+	beam.Size = Vector3.new(46, 1.1, 1.1)
+	beam.CFrame = CFrame.new(position + Vector3.new(0, 26, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	beam.Color = color
+	beam.Material = Enum.Material.Neon
+	beam.Transparency = 0.78
+	beam.Anchored = true
+	beam.CanCollide = false
+	beam.CanQuery = false
+	beam.CanTouch = false
+	beam.CastShadow = false
+	beam.Parent = workspace
+	table.insert(fx, beam)
+
+	local halo = Instance.new("Part")
+	halo.Name = "RevealHalo"
+	halo.Shape = Enum.PartType.Cylinder
+	halo.Size = Vector3.new(46, 4.4, 4.4)
+	halo.CFrame = beam.CFrame
+	halo.Color = color
+	halo.Material = Enum.Material.Neon
+	halo.Transparency = 0.95
+	halo.Anchored = true
+	halo.CanCollide = false
+	halo.CanQuery = false
+	halo.CanTouch = false
+	halo.CastShadow = false
+	halo.Parent = workspace
+	table.insert(fx, halo)
+
+	local anchor = Instance.new("Part")
+	anchor.Name = "RevealLight"
+	anchor.Size = Vector3.new(0.2, 0.2, 0.2)
+	anchor.Transparency = 1
+	anchor.Anchored = true
+	anchor.CanCollide = false
+	anchor.CanQuery = false
+	anchor.CanTouch = false
+	anchor.CastShadow = false
+	anchor.CFrame = CFrame.new(position + Vector3.new(0, 1.4, 0))
+	anchor.Parent = workspace
+	table.insert(fx, anchor)
+	local light = Instance.new("PointLight")
+	light.Color = color
+	light.Brightness = 3.2
+	light.Range = 26
+	light.Parent = anchor
+
+	for index = 1, 14 do
+		local angle = (index - 1) / 14 * math.pi * 2
+		local segment = Instance.new("Part")
+		segment.Name = "RevealRing"
+		segment.Size = Vector3.new(0.22, 0.06, 0.9)
+		segment.CFrame = CFrame.new(position + Vector3.new(math.cos(angle) * 3.4, 0.12, math.sin(angle) * 3.4)) * CFrame.Angles(0, -angle, 0)
+		segment.Color = color
+		segment.Material = Enum.Material.Neon
+		segment.Transparency = 0.1
+		segment.Anchored = true
+		segment.CanCollide = false
+		segment.CanQuery = false
+		segment.CanTouch = false
+		segment.CastShadow = false
+		segment.Parent = workspace
+		table.insert(fx, segment)
+	end
+
+	local character = player.Character
+	if character then
+		local highlight = Instance.new("Highlight")
+		highlight.Name = "RevealRim"
+		highlight.Adornee = character
+		highlight.FillTransparency = 1
+		highlight.OutlineColor = color
+		highlight.OutlineTransparency = 0.05
+		highlight.DepthMode = Enum.HighlightDepthMode.Occluded
+		highlight.Parent = character
+		table.insert(fx, highlight)
+	end
+end
+
 local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 	-- A second rare find while one beat is open must not orphan the old screen: its
 	-- full-screen frame would keep swallowing clicks after the new one ends.
@@ -535,6 +663,15 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 	local screen, handles = build(gem, tier)
 	ui = screen
 	local color = rgb(tier.color)
+	-- World instances for this beat only; close() destroys them with the screen.
+	local fx: { Instance } = {}
+	local tiers = Showcase.tiers()
+	local reached = 1
+	for index, entry in tiers do
+		if entry.id == tier.id then
+			reached = index
+		end
+	end
 	local power = number_attribute("Power", 1)
 	local luck = number_attribute("LuckBonus", 1)
 	local depth = number_attribute("DepthLevel", 0)
@@ -563,6 +700,7 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 	local rays = handles.rays :: Frame
 	local orb = handles.orb :: Frame
 	local diceFaces = handles.dice :: { TextLabel }
+	local ladderChips = handles.ladder :: { TextLabel }
 	local glyph = handles.glyph :: TextLabel
 	local orbScale = handles.orbScale :: UIScale
 	local scale = handles.scale :: number
@@ -602,6 +740,12 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 			folder:Destroy()
 		end
 		audioFolder = nil
+		for _, instance in fx do
+			if instance.Parent then
+				instance:Destroy()
+			end
+		end
+		table.clear(fx)
 		local dying = screen
 		local scrimOut = TweenService:Create(scrim, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 			BackgroundTransparency = 1,
@@ -662,14 +806,27 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 			face.Text = tostring(((token + index) % 6) + 1)
 			face.TextColor3 = WHITE
 		end
+		-- A small skip pill, not a full-screen button: a full-screen TextButton swallows
+		-- the touch input a phone player needs to keep moving, and the brief says the
+		-- beat must never block movement.
 		local skip = Instance.new("TextButton")
 		skip.Name = "Skip"
-		skip.Size = UDim2.fromScale(1, 1)
-		skip.BackgroundTransparency = 1
-		skip.Text = ""
+		skip.AnchorPoint = Vector2.new(1, 0)
+		skip.Position = UDim2.new(1, -18, 0, 18)
+		skip.Size = UDim2.fromOffset(92, 32)
+		skip.BackgroundColor3 = INK
+		skip.BackgroundTransparency = 0.25
+		skip.BorderSizePixel = 0
 		skip.AutoButtonColor = false
-		skip.ZIndex = 11
+		skip.Font = Enum.Font.GothamBold
+		skip.Text = "SKIP  ›"
+		skip.TextColor3 = MUTED
+		skip.TextSize = 12
+		skip.ZIndex = 31
 		skip.Parent = screen
+		local skipCorner = Instance.new("UICorner")
+		skipCorner.CornerRadius = UDim.new(1, 0)
+		skipCorner.Parent = skip
 		skip.Activated:Connect(function()
 			close()
 		end)
@@ -705,8 +862,24 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 		local camera = workspace.CurrentCamera
 		local character = player.Character
 		local root = character and character:FindFirstChild("HumanoidRootPart")
+		-- The beam belongs on the seam that broke, not on the player. The server packs
+		-- that spot into LastFindSpot; the player's feet are only the fallback.
+		local spot = player:GetAttribute("LastFindSpot")
+		local spotPosition: Vector3? = nil
+		if typeof(spot) == "string" then
+			local sx, sy, sz = string.match(spot, "^([%-%d%.]+)|([%-%d%.]+)|([%-%d%.]+)$")
+			if sx and sy and sz then
+				spotPosition = Vector3.new(tonumber(sx) or 0, tonumber(sy) or 0, tonumber(sz) or 0)
+			end
+		end
+		if not spotPosition and root and root:IsA("BasePart") then
+			spotPosition = root.Position + Vector3.new(0, 2.2, 0)
+		end
+		if spotPosition then
+			world_burst(spotPosition, color)
+			world_spotlight(spotPosition, color, fx)
+		end
 		if root and root:IsA("BasePart") then
-			world_burst(root.Position + Vector3.new(0, 2.2, 0), color)
 			ActionCamera.focus_on(root.Position, 1.15)
 		end
 		if camera then
@@ -717,11 +890,16 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 	end
 
 	-- Anticipation. The odds climb with the eased curve; the stats climb with it.
+	-- The world is dimmed hard behind the stack. At 0.42 the station signs and the far
+	-- horizon read through the numbers; at 0.78 the arcade beat owns the frame.
 	TweenService:Create(scrim, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-		BackgroundTransparency = 0.42,
+		BackgroundTransparency = 0.78,
 	}):Play()
 	for _, label in { kicker, callout, tierLabel, oddsLabel, statsLabel } do
 		TweenService:Create(label, TweenInfo.new(0.28), { TextTransparency = 0 }):Play()
+	end
+	for _, chip in ladderChips do
+		TweenService:Create(chip, TweenInfo.new(0.28), { TextTransparency = 0 }):Play()
 	end
 	TweenService:Create(tierLabel, TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
 		TextSize = math.floor(50 * scale),
@@ -751,6 +929,18 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 		local phase = if climb >= 1 then 3 elseif climb > 0.55 then 2 else 1
 		callout.Text = tier.callouts[math.clamp(phase, 1, #tier.callouts)]
 		callout.TextColor3 = color:Lerp(WHITE, climb * 0.6)
+		-- The rungs light in order, so the odds climb and the ladder climb together.
+		local lit = math.max(1, math.ceil(climb * reached))
+		for index, chip in ladderChips do
+			local on = index <= lit
+			chip.TextColor3 = if on then rgb(tiers[index].color) else MUTED
+			chip.BackgroundTransparency = if on then 0.05 else 0.55
+			if on and index == lit then
+				chip.TextSize = math.floor(10 * scale)
+			else
+				chip.TextSize = math.floor(9 * scale)
+			end
+		end
 		orbScale.Scale = 1 + math.sin(elapsed * 7) * 0.02 * (1 - climb)
 		if elapsed < 1.15 then
 			local spin = math.floor(elapsed * 14)
