@@ -322,7 +322,8 @@
     "Pass 7 (2026-12-10, not published): the build gate returns ok=true after the vehicle and beacon changes. In Studio Play the island rebuilt with 384 blocks and a beacon top at 372.5 studs.",
     "Pass 8 (2026-12-10, not published): the build gate returns ok=true after the ActionCamera kill switch. In Studio Play the beacon and halo positions printed from the live tree, and a ray from the harbour lens to the beacon returned clear, so nothing blocks the harbour view.",
     "Pass 9 (2026-12-10, not published): the camera readback is exact after the StillCamera fix (want and got both (150.0,60.0,235.0), posdiff 0.00, lookdot 1.000), but the captured frame still shows the player view, so the capture path and not the lens is wrong. At shot time FogEnd was 669 studs with the island 1100 studs away, and Workspace.StreamingEnabled was true.",
-    "Pass 10 (2026-12-10, not published): the build gate returns ok=true with the new fog, and the DayCycle spec still passes on ordering. An Edit-mode capture from (0,140,430) looking at the origin matched the lens, which proves the capture reads the Studio camera; Edit-mode frames of Ember Isle and of the huts came back empty because that world is runtime-built."
+    "Pass 10 (2026-12-10, not published): the build gate returns ok=true with the new fog, and the DayCycle spec still passes on ordering. An Edit-mode capture from (0,140,430) looking at the origin matched the lens, which proves the capture reads the Studio camera; Edit-mode frames of Ember Isle and of the huts came back empty because that world is runtime-built.",
+    "Pass 11 (2026-12-10, not published): moving the character does not aim the player camera. Two attempts, one server teleport and one client PivotTo, both left the camera looking due south (look 0.00,-0.04,1.00) with EmberColumn off screen, so the aim has to come from a real mouse drag because the humanoid turns to face the camera."
   ],
   "not_proven": [
     "Pass 1 was seen in Studio Play with the changed scripts injected through execute_luau, not from a Rojo sync of the built place, and the reveal shots were triggered by setting the LastFindEvent attribute on the local player: no vein was mined end to end in this session. The pickaxe still shows the previous uploaded mesh in game - the rebuilt GLBs are only in the repo until they are uploaded. The vein cluster and the rail were seen from one camera on Crown Isle only; no phone, console or multiplayer view.",
@@ -362,7 +363,8 @@
     "Pass 8 did not prove the harbour read. With the camera fix, one daylight frame at 1100 studs still did not show a readable volcano, so the remaining cause is the fog or the aim and it is not settled.",
     "Pass 8 did not touch the hut trim, did not drive the boats, did not test sub oxygen, and did not start the dual 3D cards or the live miners.",
     "Pass 9 did not settle the harbour read: fog ends 431 studs short of the island and streaming is on, and the no-fog comparison frame is invalid because StillCamera had been cleared before the second shot. The hut, the boats, the sub and the card work were not attempted.",
-    "Pass 10 did not prove the harbour read or judge the hut trim: both were shot in Edit mode, where the runtime-built world does not exist. Boats, the sub and the cards were not attempted."
+    "Pass 10 did not prove the harbour read or judge the hut trim: both were shot in Edit mode, where the runtime-built world does not exist. Boats, the sub and the cards were not attempted.",
+    "Pass 11 did not open the capture gate: the player camera kept its old facing after the character was turned, so no valid harbour frame exists. Hut, boats, sub and cards were not attempted."
   ],
   "source_hash": "dcb03d41a28c4d57c24e6a345a7809bb30dbcae8892839ef01549066d3ba2c43",
   "content_hash": "24a40760212c4c8c2201b9e0121ff5f3d08ac8e73a7feca357dab8a87324af0a"
