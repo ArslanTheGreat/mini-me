@@ -6,7 +6,7 @@
 
 local Cavern = {}
 
-Cavern.ENTRY = Vector3.new(3941, 44, 722)
+Cavern.ENTRY = Vector3.new(4040, 0, 750)
 Cavern.RESET_SECONDS = 900
 
 type Tier = {
@@ -150,6 +150,7 @@ local function stairs(parent: Instance, name: string, x: number, zA: number, yA:
 	for _, side in ipairs({ -1, 1 }) do
 		part(parent, name .. " wall", Vector3.new(1.4, 9, length), cf * CFrame.new(side * (width / 2 + 0.7), 3.8, 0), color, material)
 	end
+	part(parent, name .. " roof", Vector3.new(width + 3, 1.4, length), cf * CFrame.new(0, 9.2, 0), color, material)
 	-- timber hand rail on the right wall
 	part(parent, name .. " handrail", Vector3.new(0.5, 0.5, length), cf * CFrame.new(width / 2 - 0.4, 3.4, 0), WOOD, Enum.Material.Wood)
 end
@@ -422,12 +423,33 @@ local function surfaceSeams(holder: Instance, nodes: Instance, MiningService: an
 	return placed
 end
 
+-- Our own timber bridge from the street over the rim to the mouth. Nothing of the village is moved.
+local function walkway(parent: Instance, x: number, zA: number, zB: number, y: number, width: number)
+	local run = zB - zA
+	local zc = (zA + zB) / 2
+	part(parent, "Walkway deck", Vector3.new(width, 0.6, run), CFrame.new(x, y - 0.3, zc), PLANK, Enum.Material.WoodPlanks)
+	for i = 0, math.floor(run / 3) do
+		local z = zA + i * 3
+		part(parent, "Walkway plank", Vector3.new(width, 0.18, 2.7), CFrame.new(x, y + 0.05, z), PLANK, Enum.Material.WoodPlanks)
+	end
+	for _, side in ipairs({ -1, 1 }) do
+		part(parent, "Walkway rail", Vector3.new(0.4, 0.4, run), CFrame.new(x + side * (width / 2 - 0.3), y + 3.6, zc), WOOD, Enum.Material.Wood)
+		for i = 0, math.floor(run / 4) do
+			local z = zA + i * 4
+			part(parent, "Walkway post", Vector3.new(0.5, 3.8, 0.5), CFrame.new(x + side * (width / 2 - 0.3), y + 1.9, z), WOOD, Enum.Material.Wood)
+		end
+		-- beams under the deck, because the deck hangs past the rim
+		part(parent, "Walkway beam", Vector3.new(0.6, 0.8, run), CFrame.new(x + side * (width / 2 - 1.2), y - 1, zc), WOOD, Enum.Material.Wood)
+	end
+	part(parent, "Walkway support", Vector3.new(width + 1, 1, 1), CFrame.new(x, y - 1.4, zB - 1), WOOD, Enum.Material.Wood)
+end
+
 -- Raycast the village ledge, never a hardcoded height.
 local function ledgeHeight(): number
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { workspace:FindFirstChild("VillageCavern") :: any }
-	local hit = workspace:Raycast(Vector3.new(Cavern.ENTRY.X, 160, Cavern.ENTRY.Z - 12), Vector3.new(0, -260, 0), params)
+	local hit = workspace:Raycast(Vector3.new(Cavern.ENTRY.X, 160, Cavern.ENTRY.Z), Vector3.new(0, -260, 0), params)
 	return if hit then hit.Position.Y else Cavern.ENTRY.Y
 end
 
@@ -446,6 +468,7 @@ function Cavern.start()
 	holder:SetAttribute("ResetAt", os.time() + Cavern.RESET_SECONDS)
 
 	buildMouth(holder, ledgeY).Parent = holder
+	walkway(holder, Cavern.ENTRY.X, Cavern.ENTRY.Z - 26, Cavern.ENTRY.Z - 1, ledgeY, 10)
 
 	local shaft = Instance.new("Model")
 	shaft.Name = "CavernShaft"

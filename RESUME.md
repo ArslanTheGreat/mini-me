@@ -132,3 +132,29 @@ seen in `captures/pass29/mine_mouth-1.jpg`.
   below y −2 (probe x 3980–4100, z 740–860 for open air first).
 
 No mining proof, no HUD, no material pass, no animation, and no tier pictures this pass.
+
+## Pass 30 — mouth moved to the open rim (no village part touched)
+
+**Guard:** GameId 10783977372, 19,281 parts. Passed.
+
+Rim probe (x 3980–4100, z 740–860, air below −30, within 130 of tower 1) found four spots:
+(4040,750) 112 studs from the tower, (4050,740) 119, (4050,750) 121, (4060,740) 128. All on
+`StreetFloor` at y 0 with nothing below y −34.
+
+**Built at (4040, 0, 750):** mouth with stone courses, chipped lintel, timber posts, and our own
+timber walkway (deck 10 × 0.6 × 25 at (4040, −0.3, 736), rails, posts, beams) from the street edge
+to the mouth. Cavern live: 52 seams, 437 pieces.
+
+**Pathfinding (PathfindingService, agent radius 2, height 5, jump on, slope 60):**
+```
+tower>mouth  Success   34 waypoints  ends (4040,1,744)  reachable=true
+tower>timber Success   61 waypoints  ends (4040,1,894)  reachable=false   (walks the surface, y 1)
+mouth>dark   NoPath    0 waypoints
+dark>vault   NoPath    0 waypoints
+```
+So the street-to-mouth route is real. The interior is not in the nav mesh: the path to the timber
+chamber ends on the surface above it. Next fix: widen the stair headroom, remove the roof slab over
+the first flight, and re-run the same four path queries.
+
+**Not done this pass:** the real W/A/S/D walk with per-second positions, the six pictures, the mine
+loop proof, the Snip-For-Animals HUD, the palette pass and the world animation.
