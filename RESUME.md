@@ -9,13 +9,16 @@ Snapshot date: 2026-12-10.
 
 - Experience: https://www.roblox.com/games/10782124458 (Hidden Gems)
 - Place id `103313615111046`, universe id `10782124458`
-- Build **59**, published place version **240** (the feed and `scripts/check_resume.py` agree)
-- Last publish note: "build 59 shaft tube flush with each floor"
+- Build **60** in this repo
+- Live place is version **240** (build 59) until build 60 is published
+- `scripts/check_resume.py` prints both numbers and checks them against the feed
 
 ## What is built
 
 - The quarry hub, seven islands, Verdant Wilds, the Abyss, the Cinder Descent and the Atlas
   territories are built by `projects/hidden-gems/src/server/Boot.luau`.
+- Every player keeps a seven-band **rainbow run trail**. It shows whenever the humanoid runs,
+  with or without a card deck (`projects/hidden-gems/src/client/PartyTrail.luau`).
 - **The Endless Descent** is new: a round mine hole in the quarry courtyard at `(20, 0, -15)`,
   eight dungeon floors from y=-150 to y=-976, a fall that drops you one floor, DEEPER and
   SURFACE pads on every floor, 24 gem seams, and a sealed floor 8.

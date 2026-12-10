@@ -2,6 +2,11 @@
 -- The three-card party has a visible consequence: one coloured trail ribbon per equipped
 -- card, attached to the local character. This is cosmetic and local; the server owns the
 -- stats and never reads a trail.
+--
+-- The card ribbons need an equipped deck, so a fresh save shows none. A seven-band rainbow
+-- ribbon is added for every player instead, and it shows whenever the humanoid runs, with
+-- or without a deck. It lives on the root, outside the card folder, so switching a card
+-- never restarts it.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -13,9 +18,9 @@ local player = Players.LocalPlayer
 local PartyTrail = {}
 
 local folder: Folder? = nil
+local rainbowTrail: Trail? = nil
 local characterConnection: RBXScriptConnection? = nil
 local runConnection: RBXScriptConnection? = nil
-local rainbowTrail: Trail? = nil
 local attributeConnections: { RBXScriptConnection } = {}
 
 local function color_for(id: string): Color3?
@@ -24,6 +29,22 @@ local function color_for(id: string): Color3?
 		return nil
 	end
 	return Color3.fromRGB(template.color[1], template.color[2], template.color[3])
+end
+
+local function style(trail: Trail, color: ColorSequence, emission: number, lifetime: number): ()
+	trail.Color = color
+	trail.LightEmission = emission
+	trail.Lifetime = lifetime
+	trail.MinLength = 0.1
+	trail.FaceCamera = true
+	trail.WidthScale = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(1, 0),
+	})
+	trail.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.18),
+		NumberSequenceKeypoint.new(1, 1),
+	})
 end
 
 local function make_trail(root: BasePart, index: number, id: string): ()
@@ -43,38 +64,24 @@ local function make_trail(root: BasePart, index: number, id: string): ()
 	trail.Name = string.format("PartyTrail_%s", id)
 	trail.Attachment0 = a0
 	trail.Attachment1 = a1
-	trail.Color = ColorSequence.new(color, color:Lerp(Color3.new(1, 1, 1), 0.35))
-	trail.LightEmission = 0.35
-	trail.Lifetime = 0.4
-	trail.MinLength = 0.1
-	trail.FaceCamera = true
-	trail.WidthScale = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 1),
-		NumberSequenceKeypoint.new(1, 0),
-	})
-	trail.Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 0.25),
-		NumberSequenceKeypoint.new(1, 1),
-	})
+	style(trail, ColorSequence.new(color, color:Lerp(Color3.new(1, 1, 1), 0.35)), 0.35, 0.4)
 	trail.Parent = folder or root
 end
 
--- Every player keeps a rainbow ribbon while they run, even with no cards equipped.
--- The deck ribbons are optional; this one is the trail the player expects to see.
 local function make_rainbow(root: BasePart): Trail
-	local top = Instance.new("Attachment")
-	top.Name = "RainbowTrailTop"
-	top.Position = Vector3.new(0, 0.35, 0.55)
-	top.Parent = root
-	local bottom = Instance.new("Attachment")
-	bottom.Name = "RainbowTrailBottom"
-	bottom.Position = Vector3.new(0, -1.25, 0.55)
-	bottom.Parent = root
+	local a0 = Instance.new("Attachment")
+	a0.Name = "RainbowTrailTop"
+	a0.Position = Vector3.new(0, 0.35, 0.55)
+	a0.Parent = root
+	local a1 = Instance.new("Attachment")
+	a1.Name = "RainbowTrailBottom"
+	a1.Position = Vector3.new(0, -1.25, 0.55)
+	a1.Parent = root
 	local trail = Instance.new("Trail")
 	trail.Name = "RainbowRunTrail"
-	trail.Attachment0 = top
-	trail.Attachment1 = bottom
-	trail.Color = ColorSequence.new({
+	trail.Attachment0 = a0
+	trail.Attachment1 = a1
+	style(trail, ColorSequence.new({
 		ColorSequenceKeypoint.new(0.0, Color3.fromRGB(255, 74, 74)),
 		ColorSequenceKeypoint.new(0.16, Color3.fromRGB(255, 158, 66)),
 		ColorSequenceKeypoint.new(0.33, Color3.fromRGB(255, 235, 92)),
@@ -82,22 +89,23 @@ local function make_rainbow(root: BasePart): Trail
 		ColorSequenceKeypoint.new(0.66, Color3.fromRGB(88, 214, 255)),
 		ColorSequenceKeypoint.new(0.83, Color3.fromRGB(112, 128, 255)),
 		ColorSequenceKeypoint.new(1.0, Color3.fromRGB(198, 112, 255)),
-	})
-	trail.LightEmission = 0.65
-	trail.Lifetime = 0.5
-	trail.MinLength = 0.1
-	trail.FaceCamera = true
-	trail.WidthScale = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 1),
-		NumberSequenceKeypoint.new(1, 0),
-	})
-	trail.Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 0.18),
-		NumberSequenceKeypoint.new(1, 1),
-	})
+	}), 0.65, 0.5)
 	trail.Enabled = false
-	trail.Parent = folder or root
+	trail.Parent = root
 	return trail
+end
+
+-- Remove every attachment this module created, including the rainbow pair that the card
+-- cleanup pattern does not match.
+local function clear_attachments(root: BasePart): ()
+	for _, child in root:GetChildren() do
+		if
+			child:IsA("Attachment")
+			and (string.match(child.Name, "^PartyTrail[AB]%d+$") or child.Name == "RainbowTrailTop" or child.Name == "RainbowTrailBottom")
+		then
+			child:Destroy()
+		end
+	end
 end
 
 local function bind_running(character: Model): ()
@@ -105,9 +113,9 @@ local function bind_running(character: Model): ()
 		runConnection:Disconnect()
 		runConnection = nil
 	end
-	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	local trail = rainbowTrail
-	if not humanoid or not trail then
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if not trail or not humanoid then
 		return
 	end
 	local function update(speed: number)
@@ -117,35 +125,20 @@ local function bind_running(character: Model): ()
 	update(if humanoid.MoveDirection.Magnitude > 0.1 then humanoid.WalkSpeed else 0)
 end
 
+-- Card ribbons only. The rainbow is built once per character by setup, so a deck change
+-- never touches it.
 local function rebuild(): ()
-	if folder then
-		folder:Destroy()
-	end
-	folder = nil
-	if runConnection then
-		runConnection:Disconnect()
-		runConnection = nil
-	end
-	rainbowTrail = nil
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
-	if not root or not root:IsA("BasePart") then
+	if not folder or not character or not root or not root:IsA("BasePart") then
 		return
 	end
-	-- Attachments must live on a BasePart, so clean the previous names off the root
-	-- before building the next party's ribbons.
+	folder:ClearAllChildren()
 	for _, child in root:GetChildren() do
-		if string.match(child.Name, "^PartyTrail[AB]%d+$") then
+		if child.Name ~= "RainbowTrailTop" and child.Name ~= "RainbowTrailBottom" and string.match(child.Name, "^PartyTrail[AB]%d+$") then
 			child:Destroy()
 		end
 	end
-	local container = Instance.new("Folder")
-	container.Name = "HiddenGemsPartyTrails"
-	container.Parent = character
-	folder = container
-	rainbowTrail = make_rainbow(root)
-	bind_running(character)
-
 	local deck = tostring(player:GetAttribute("DeckData") or "")
 	local ids: { string } = {}
 	for id in string.gmatch(deck, "[^,]+") do
@@ -154,16 +147,43 @@ local function rebuild(): ()
 		end
 	end
 	for index, id in ids do
-		make_trail(root, index, id)
+		make_trail(root :: BasePart, index, id)
 	end
 end
 
-local function on_character(_character: Model): ()
+local function teardown(): ()
 	if folder then
 		folder:Destroy()
 		folder = nil
 	end
+	if rainbowTrail then
+		rainbowTrail:Destroy()
+		rainbowTrail = nil
+	end
+	if runConnection then
+		runConnection:Disconnect()
+		runConnection = nil
+	end
+end
+
+local function setup(character: Model): ()
+	teardown()
+	local root = character:WaitForChild("HumanoidRootPart", 5)
+	if not root or not root:IsA("BasePart") then
+		return
+	end
+	clear_attachments(root)
+	local container = Instance.new("Folder")
+	container.Name = "HiddenGemsPartyTrails"
+	container.Parent = character
+	folder = container
+	rainbowTrail = make_rainbow(root)
+	bind_running(character)
 	rebuild()
+end
+
+local function on_character(character: Model): ()
+	setup(character)
 end
 
 function PartyTrail.start()
@@ -174,7 +194,12 @@ function PartyTrail.start()
 	for _, name in { "DeckData", "CardData" } do
 		table.insert(attributeConnections, player:GetAttributeChangedSignal(name):Connect(rebuild))
 	end
-	rebuild()
+	local character = player.Character
+	if character then
+		setup(character)
+	else
+		player.CharacterAdded:Once(on_character)
+	end
 end
 
 function PartyTrail.stop()
@@ -182,19 +207,11 @@ function PartyTrail.stop()
 		characterConnection:Disconnect()
 		characterConnection = nil
 	end
-	if runConnection then
-		runConnection:Disconnect()
-		runConnection = nil
-	end
-	rainbowTrail = nil
 	for _, connection in attributeConnections do
 		connection:Disconnect()
 	end
 	attributeConnections = {}
-	if folder then
-		folder:Destroy()
-		folder = nil
-	end
+	teardown()
 end
 
 return PartyTrail
