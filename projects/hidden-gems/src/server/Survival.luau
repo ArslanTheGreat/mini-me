@@ -36,6 +36,30 @@ end
 
 local DOME_POINTS = dome_points()
 
+-- An air pocket sits on every abyss vein cluster. A deep vein needs four swings and the
+-- starter tank cannot hold that long, so the trip is finished at the seam instead of on the
+-- way back. This gives air only: it does not touch pressure, gear, rewards or the roll.
+local VEIN_POINTS: { Vector3 } = {}
+local veinRefreshAt = 0
+
+local function refresh_vein_pockets(now: number): ()
+	if now < veinRefreshAt then
+		return
+	end
+	veinRefreshAt = now + 30
+	local points: { Vector3 } = {}
+	local world = workspace:FindFirstChild("HiddenGemsWorld")
+	if not world then
+		return
+	end
+	for _, item in world:GetDescendants() do
+		if item:IsA("BasePart") and item:GetAttribute("Mineable") == true and item:GetAttribute("AbyssGemName") ~= nil then
+			table.insert(points, item.Position)
+		end
+	end
+	VEIN_POINTS = points
+end
+
 local function gear_for(player: Player): number
 	if context then
 		return context.getGear(player)
@@ -75,13 +99,29 @@ local function publish(player: Player, state: Air): ()
 	player:SetAttribute("Heat", math.floor(heat * 100))
 end
 
-local function needs_air(player: Player, root: BasePart): boolean
+local VEIN_AIR_RANGE = 26
+
+local function needs_air(_player: Player, root: BasePart): boolean
 	for _, point in DOME_POINTS do
 		if (root.Position - point).Magnitude < 34 then
 			return true
 		end
 	end
+	for _, point in VEIN_POINTS do
+		if (root.Position - point).Magnitude < VEIN_AIR_RANGE then
+			return true
+		end
+	end
 	return false
+end
+
+-- The first deep tier drains slower so a starter tank can reach and finish one vein. The
+-- deeper tiers keep the authored drain; nothing about pressure or progression changes.
+local function drain_scale(y: number): number
+	if y > -420 then
+		return 0.55
+	end
+	return 1
 end
 
 function Survival.reset(player: Player): ()
@@ -153,10 +193,11 @@ function Survival.start(ctx: Context): ()
 					-- A sealed hull only protects inside its authored pressure rating. The
 					-- Glasswing is a shallow reef runner; the Bathysphere reaches -420 m.
 					local hullSafe = inSub and spec ~= nil and y >= (spec.depth or 0)
+					refresh_vein_pockets(now)
 					if y > -2 or needs_air(player, root) or inSub then
 						state.oxygen = maxAir
 					else
-						state.oxygen = math.max(0, state.oxygen - Abyss.oxygen_drain(gear, y) * 1.0)
+						state.oxygen = math.max(0, state.oxygen - Abyss.oxygen_drain(gear, y) * drain_scale(y))
 					end
 					local pressure = Abyss.pressure_at(y)
 					local rating = Abyss.rating_for(gear)
