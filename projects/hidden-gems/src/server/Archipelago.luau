@@ -45,6 +45,18 @@ local WHITE = Color3.fromRGB(244, 252, 255)
 local REEF = Color3.fromRGB(56, 154, 168)
 local REEF_LIGHT = Color3.fromRGB(116, 244, 224)
 local FLOWER_PINK = Color3.fromRGB(246, 142, 190)
+
+-- Each biome ends in its own colour, so a player on foot can tell the zones apart at the
+-- shoreline instead of seeing one shared sand ring on every island.
+local RIM_TONE: { [string]: Color3 } = {
+	meadow = SAND,
+	pines = Color3.fromRGB(176, 156, 108),
+	lake = Color3.fromRGB(206, 186, 134),
+	canyon = Color3.fromRGB(178, 96, 72),
+	frost = Color3.fromRGB(226, 238, 244),
+	ashen = Color3.fromRGB(138, 92, 82),
+	mossback = Color3.fromRGB(186, 168, 116),
+}
 local TAPERED = Enum.RollOffMode.InverseTapered
 
 local CONTENT_ORIGIN: { [string]: Vector3 } = {
@@ -314,8 +326,25 @@ local function build_base(
 		avoid = dressAvoid,
 		avoidRadius = 40,
 		rim = not sky,
-		rimTone = SAND,
+		rimTone = RIM_TONE[id] or SAND,
 	})
+	-- A second, darker fringe inside the sand band gives the edge two steps instead of one
+	-- hard cut. Count zero keeps it to the rim wedges only.
+	if not sky then
+		FloorDress.skin({
+			id = id .. "_Fringe",
+			parent = dress,
+			center = Vector3.new(x, top, z),
+			inner = 0,
+			outer = radius - 9,
+			tones = { color },
+			material = material,
+			seed = 4700 + math.floor(z),
+			count = 0,
+			rim = true,
+			rimTone = color:Lerp(Color3.new(0, 0, 0), 0.16),
+		})
+	end
 	-- A wet sand lip and a translucent shallow shelf make the shoreline readable from
 	-- the air before the player reaches it.
 	if not sky then
