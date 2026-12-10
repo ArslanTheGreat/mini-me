@@ -132,16 +132,20 @@ local function ring_band(
 			end
 		end
 		if not blocked then
+			-- The ring angle is the same convention as CrownPlan and stairs(): X = cos,
+			-- Z = sin, angle 0 = east = the bridge. Using sin for X here rotated every
+			-- gap a quarter turn, so the wall's bridge opening landed at the north rim
+			-- and one segment stood across the deck at the east edge (X ~ -812.5).
 			local item = part(
 				string.format("%s_%02d", name, index),
 				Vector3.new(width, height, depth),
-				Vector3.new(center.x + math.sin(angle) * mid, top - height / 2, center.z + math.cos(angle) * mid),
+				Vector3.new(center.x + math.cos(angle) * mid, top - height / 2, center.z + math.sin(angle) * mid),
 				color,
 				material,
 				parent,
 				true
 			)
-			item.CFrame = CFrame.new(item.Position) * CFrame.Angles(0, angle, 0)
+			item.CFrame = CFrame.new(item.Position) * CFrame.Angles(0, -angle + math.pi / 2, 0)
 			count += 1
 		end
 	end
@@ -833,9 +837,6 @@ function build(parent: Instance, templates: MapKit.TemplateMap, opts: Options?):
 					collide = true,
 					target = 28 + (treeIndex % 3) * 3,
 				})
-			end
-			if treeIndex % 5 == 0 then
-				part("TreeRock", Vector3.new(3, 2, 2.4), Vector3.new(x + 4, y + 1, z + 3), STONE, Enum.Material.Rock, trees, true).Shape = Enum.PartType.Ball
 			end
 		end
 	end

@@ -93,7 +93,7 @@ local specs: { { id: string, name: string, angle: number, scale: number, accent:
 		scale = SCALES.meadow,
 		accent = { 124, 212, 128 },
 		content = "meadow",
-		keys = { "ForestTreeBroad", "ForestTreeYoung", "ForestBush", "ForestRock" },
+		keys = { "ForestTreeBroad", "ForestTreeYoung", "ForestBush" },
 		scatter = 52,
 	},
 	{
@@ -103,7 +103,7 @@ local specs: { { id: string, name: string, angle: number, scale: number, accent:
 		scale = SCALES.pines,
 		accent = { 92, 214, 164 },
 		content = "pines",
-		keys = { "ForestTreeTall", "ForestTreeBroad", "ForestTreeYoung", "ForestRock" },
+		keys = { "ForestTreeTall", "ForestTreeBroad", "ForestTreeYoung" },
 		scatter = 60,
 	},
 	{
@@ -113,7 +113,7 @@ local specs: { { id: string, name: string, angle: number, scale: number, accent:
 		scale = SCALES.lake,
 		accent = { 108, 224, 244 },
 		content = "lake",
-		keys = { "ForestTreeYoung", "ForestBush", "ForestRock" },
+		keys = { "ForestTreeYoung", "ForestBush" },
 		scatter = 40,
 	},
 	{
@@ -153,7 +153,7 @@ local specs: { { id: string, name: string, angle: number, scale: number, accent:
 		scale = SCALES.mossback,
 		accent = { 144, 224, 172 },
 		content = "mossback",
-		keys = { "ForestTreeBroad", "ForestTreeTall", "ForestRock" },
+		keys = { "ForestTreeBroad", "ForestTreeTall" },
 		scatter = 44,
 	},
 }
