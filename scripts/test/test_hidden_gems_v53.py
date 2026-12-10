@@ -18,7 +18,7 @@ class V53ContractTests(unittest.TestCase):
     def test_build_and_default_project_are_the_v53_shape(self) -> None:
         boot = (SERVER / "Boot.luau").read_text(encoding="utf-8")
         configs = (SHARED / "Configs.luau").read_text(encoding="utf-8")
-        self.assertIn("buildVersion = 58", configs)
+        self.assertIn("buildVersion = 59", configs)
         self.assertIn("local BUILD_VERSION = Configs.buildVersion", boot)
         for needle in (
             'require(script.Parent:WaitForChild("CinderCore"))',

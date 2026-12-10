@@ -1,7 +1,7 @@
 {
   "project": "Hidden Gems",
   "tagline": "An original mining-and-collection adventure across seven island biomes, a continuous deep ocean, a volcano forge, a floating sky island and a three-tier descent.",
-  "build_version": 58,
+  "build_version": 59,
   "place_version": 215,
   "updated": "2026-12-10T05:24:00Z",
   "experience_url": "https://www.roblox.com/games/10782124458",
@@ -157,6 +157,10 @@
     {
       "title": "Live companion miner",
       "detail": "The equipped deck leader is now a live miner. SummonCompanion spawns the real Mica crew rig behind-right of the player, holding the same pickaxe model, with a one-shot 0.9 s ring, beam and ten-shard effect in the leader colour. The companion follows 5 studs behind and 3 studs to the right, moves at most 0.6 studs per 0.2 s tick with a small bob, and snaps to the player past 16 studs. Every 3.2 s it strikes the nearest active seam within 28 studs while the player stays within 48 studs of that deposit. The hit runs on the server through the same damage_vein and award_deposit path as a player swing, at 35% of the player's power with a 0.65 floor, so it cannot mint a reward. The strike also steps the player's MineChain, so it can raise the player's own next swing by up to 12%. Recall, re-summon and player leave remove the model. The HUD sends the SummonCompanion action and Boot owns the toggle. The build, strict analyze, 535 Python tests and the Luau specs pass. No viewport has seen this pass: the Studio capture bridge answered HTTP 530 on 2026-12-10."
+    },
+    {
+      "title": "The Endless Descent",
+      "detail": "The quarry courtyard has a round mine shaft at (20, 0, -15), clear of the six quarry veins, the shop pad and the expedition gates. A stone collar, a timber headframe with a winch, two lanterns and a lit approach plate mark the mouth; the plate prompt sends a player to floor 1. Eight floors are cut below it: floor 1 at y=-150 and floor 8 at y=-976, 118 studs apart. Each floor is a ring room around the same open shaft, with a stone floor ring, a 26-stud wall and a neon seam, a lantern pair, rock teeth, a floor sign and two lift pads (DEEPER and SURFACE). Walking off the inner lip drops a player to the next floor through a server catch plate; floor 8 ends at a sealed plug with a SEALED sign, and its DEEPER pad says the next cut is still being made. DescentPlan generates a valid floor for any index, so more floors need only a longer build loop. All 24 seams go through make_deposit with a depth tier (ember, grotto, core), so HP bars, mining authority and payouts are the same code path as the surface. The mouth dressing, eight floor rings and the shaft tubes add 1,211 parts. Build 59."
     }
   ],
   "nature": [
@@ -244,7 +248,10 @@
     "Summon HUD and Mica arrival (2026-12-10): the party panel sits below the top-right atlas (live geometry: party y=222, atlas 24..208; no overlap); the leader button reads SUMMON MICA and flips to RECALL MICA; the summon plays a one-shot ring, beam and ten-shard effect around the player and the companion stands behind-right. One Studio desktop Play session (2000x900 capture) showed the panel, the effect, the companion and the toast with 0 console errors; the open place saved as version 178. The build, shared/tests strict analysis, 29 Luau specs and maintain 534 tests pass. The client/server modules ran in Play; the build's strict analyzer still covers src/shared and tests only.",
     "Live companion miner source (2026-12-10): CompanionMiners is required by Boot, the leader is the first equipped card, and the companion strike uses damage_vein/award_deposit at 35% power. 535 Python tests, the rojo build, strict analyze and the Luau specs pass. The scenery test now scopes its crew model-name count to the crew table and pins the companion model name.",
     "Publish and Open Cloud inspection (2026-12-10): the verified build published as place version 215 (HTTP 200). The Luau inspector booted it: world 10,171 descendants, 72 veins with 72 HP bars, build version 58, 259/259 positional sounds loaded, Mica walked 9.90 studs, 0 boot errors. The inspector expected the older 54-vein/205-sound world, so its counts now follow the 72-vein spec in scripts/roblox/diagnose.luau.",
-    "Clone-safe source digest (2026-12-10): the source digest skips Blender `.blend1` autosaves, which are gitignored local working copies. A fresh `git clone` of the pushed main then passes `maintain.py --check` with 534 tests, so the repo can be the loop's storage."
+    "Clone-safe source digest (2026-12-10): the source digest skips Blender `.blend1` autosaves, which are gitignored local working copies. A fresh `git clone` of the pushed main then passes `maintain.py --check` with 534 tests, so the repo can be the loop's storage.",
+    "Endless Descent build 59 (2026-12-10): the strict build gate and all 32 Luau specs pass, and the Open Cloud publish returned place version 222.",
+    "Endless Descent live check (2026-12-10, place version 224): vein_count_after_boot=96, descent_floors=8, descent_depth=-976, descent_vein_count=24, descent_blocks=1211, sound cues 107/108/97 and 331 positional sounds; every check passed, with only the server day/night loop skipped.",
+    "Endless Descent Studio pass (2026-12-10): preview built 11,945 parts in Edit, renamed the world to StaticMap and saved the place, so the Edit view is no longer the grey fallback. Captures: captures/endless-descent/20-mouth-wide.jpg, 21-mouth-ground.jpg, 25-floor-one-room.jpg."
   ],
   "not_proven": [
     "The rebuilt pickaxe was inspected as Blender hero/front/side/top previews and the five GLBs were uploaded as approved Models. No Roblox viewport has seen the new mesh, the repainted MeshParts or the -18/-4 grip. The live place is now version 215 with the rebuilt pickaxe meshes; no viewport has seen them.",
@@ -267,6 +274,6 @@
     "Place version 215 carries the live companion miner, the solid forest ring and the rebuilt pickaxe grip, but no viewport has seen them after the publish. The Studio capture bridge answered HTTP 530 (tunnel offline) on 2026-12-10, so no new screenshot or clip exists for this build.",
     "Place version 215 has server-side inspection evidence only. No Roblox viewport, screenshot or clip was taken after the publish: the Studio MCP capture bridge answered HTTP 530 (tunnel offline) on 2026-12-10."
   ],
-  "source_hash": "4351697aa2c6603c675281ec17fcf68ea94b5c2ca3dbe03ebd9c7ec17924eda9",
-  "content_hash": "1790bb510c7381e9d36aadc277a7b37dbd4403759e0c25c030897b25f8e6c776"
+  "source_hash": "4d1305c6e18aab3f236c9dd3a30b70c6ff18acced6e3d12ec8974b1540d780a5",
+  "content_hash": "2c865533297dadab305eaa95ae6e5fe8cb5bf0834c2df589d3eb0e00a3e18f0c"
 }

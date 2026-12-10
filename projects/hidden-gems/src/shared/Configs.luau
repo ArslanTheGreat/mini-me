@@ -4,7 +4,7 @@
 -- garage and client must agree on.
 
 local Configs = {
-	buildVersion = 58,
+	buildVersion = 59,
 	saveInterval = 90,
 	depositHits = 4,
 	swingCooldown = 0.42,

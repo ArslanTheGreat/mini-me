@@ -956,6 +956,10 @@ end
 		check("legacy build version attribute is 52", buildVersion == 52)
 	end
 	add("vein_count_after_boot", veinCount)
+	add("descent_floors", world and world:GetAttribute("DescentFloors"))
+	add("descent_depth", world and world:GetAttribute("DescentDepth"))
+	add("descent_vein_count", world and world:GetAttribute("DescentVeinCount"))
+	add("descent_blocks", world and world:GetAttribute("DescentBlocks"))
 	add("spawns_after_boot", spawnsAfter)
 	add("atlas_vein_count", atlasVeinCount)
 	add("atlas_gate_models", gateModels)
@@ -1150,9 +1154,13 @@ end
 	add("cave_prop_vein_clearance_min", string.format("%.2f", propVeinClearanceMin))
 	check("HiddenGemsWorld after boot", world ~= nil)
 	check("world has geometry after boot", worldDescendants >= 10)
-	-- 42 in the quarry and islands + 12 atlas + 18 wilds = 72 authored veins. These
-	-- numbers follow the world spec; change them with the world, never to force a pass.
-	check("seventy-two veins after boot", veinCount == 72)
+	-- 42 in the quarry and islands + 12 atlas + 18 wilds = 72 surface veins, plus 24 in
+	-- the Endless Descent (eight floors by three seams) = 96. These numbers follow the
+	-- world spec; change them with the world, never to force a pass.
+	check("ninety-six veins after boot", veinCount == 96)
+	check("the endless descent cuts eight floors", world and world:GetAttribute("DescentFloors") == 8)
+	check("the endless descent cuts twenty-four seams", world and world:GetAttribute("DescentVeinCount") == 24)
+	check("the endless descent reaches below y=-900", world and world:GetAttribute("DescentDepth") <= -900)
 	check("each expedition adds six veins", atlasVeinCount == 12)
 	check("three territories are built", hollow ~= nil and meridian ~= nil and world:GetAttribute("AtlasTerritories") == 3)
 	check("five expedition gates are built", gateModels == 5 and gatePrompts == 5 and gateSigns == 5)
@@ -1186,7 +1194,7 @@ end
 		check("forest ring is outside the walls and clear of every cliff AABB", forestModels == 25 and forestOutside == 25 and forestCliffOverlaps == 0)
 	check("visible quarry walls are solid", solidWalls >= 20)
 	check("tunnel braces and canopy are solid", solidBraces >= 8 and canopySolid)
-	check("every vein has a readable HP bar and server HP", veinBars == 72 and fullVeins == 72)
+	check("every vein has a readable HP bar and server HP", veinBars == 96 and fullVeins == 96)
 	check("quarry has no stray prompts", mapPrompts == 0)
 	check("quarry carries fire and lantern light", mapFires >= 10)
 	check("mine gate and tunnel are built", tunnel ~= nil and gate ~= nil)
@@ -1275,10 +1283,11 @@ end
 
 	local expectedCues = {
 		-- One swing, impact and break cue per vein, plus the harbor, expedition and
-		-- wilds extras. Keep these in step with the world spec.
-		{ name = "swing", cue = "PickaxeSwing", count = 83 },
-		{ name = "impact", cue = "PickaxeImpact", count = 84 },
-		{ name = "break", cue = "VeinBreak", count = 73 },
+		-- wilds extras. The 24 Endless Descent veins add one of each (107/108/97).
+		-- Keep these in step with the world spec.
+		{ name = "swing", cue = "PickaxeSwing", count = 107 },
+		{ name = "impact", cue = "PickaxeImpact", count = 108 },
+		{ name = "break", cue = "VeinBreak", count = 97 },
 		{ name = "purchase", cue = "PadPurchase", count = 3 },
 	}
 	for _, expected in expectedCues do
@@ -1287,7 +1296,7 @@ end
 		add("sound_" .. expected.name, actual)
 		check(string.format("%s cue has exactly %d instances", expected.name, expected.count), actual == expected.count)
 	end
-	check("exactly 259 positional sound instances", #soundList == 259)
+	check("exactly 331 positional sound instances", #soundList == 331)
 
 	local preloadOk = pcall(function()
 		game:GetService("ContentProvider"):PreloadAsync(soundList)

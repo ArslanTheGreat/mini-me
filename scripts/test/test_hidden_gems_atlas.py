@@ -335,7 +335,7 @@ class AtlasBootTests(unittest.TestCase):
             "meridian_vein_bars",
             "hollow_solid_parts",
             "meridian_solid_parts",
-            "seventy-two veins after boot",
+            "ninety-six veins after boot",
             "each expedition adds six veins",
             "five expedition gates are built",
             "every atlas destination has a gate",
@@ -355,10 +355,14 @@ class AtlasBootTests(unittest.TestCase):
             "live day/night loop advances the clock",
             "fresh server starts in daylight",
             "day/night phase and open atmosphere are live",
-            "exactly 259 positional sound instances",
+            "exactly 331 positional sound instances",
+            "the endless descent cuts eight floors",
+            "the endless descent cuts twenty-four seams",
+            "the endless descent reaches below y=-900",
         ):
             self.assertIn(needle, text)
-        self.assertIn("count = 83", text)
+        self.assertIn("count = 107", text)
+        self.assertIn("count = 97", text)
         self.assertIn("count = 3", text)
 
 

@@ -20,7 +20,7 @@ BRAIN = ROOT / "brain"
 class GemMusesV56Tests(unittest.TestCase):
     def test_version_and_modules_exist(self) -> None:
         configs = (SHARED / "Configs.luau").read_text(encoding="utf-8")
-        self.assertIn("buildVersion = 58", configs)
+        self.assertIn("buildVersion = 59", configs)
         for path in (
             SHARED / "Muses.luau",
             SHARED / "MuseLayout.luau",
@@ -192,7 +192,7 @@ class GemMusesV56Tests(unittest.TestCase):
             self.assertIn(needle, spec)
         self.assertIn("No Roblox Studio", doc)
         progress = json.loads((PROJECT / "progress.json").read_text(encoding="utf-8"))
-        self.assertEqual(progress["build_version"], 58)
+        self.assertEqual(progress["build_version"], 59)
         self.assertTrue(any(feature["title"] == "Gem Muses" for feature in progress["features"]))
         self.assertTrue(any("v57" in note for note in progress["not_proven"]))
         readme = (PROJECT / "README.md").read_text(encoding="utf-8")

@@ -19,7 +19,7 @@ ORIGINAL = PROJECT / "assets" / "original" / "pickaxes"
 class AbyssalForgeV58Tests(unittest.TestCase):
     def test_build_version_and_modules_exist(self) -> None:
         configs = (SHARED / "Configs.luau").read_text(encoding="utf-8")
-        self.assertIn("buildVersion = 58", configs)
+        self.assertIn("buildVersion = 59", configs)
         for path in (
             SHARED / "Abyss.luau",
             SERVER / "AbyssWorld.luau",
@@ -181,7 +181,7 @@ class AbyssalForgeV58Tests(unittest.TestCase):
 
     def test_progress_feed_lists_the_abyss(self) -> None:
         progress = json.loads((PROJECT / "progress.json").read_text(encoding="utf-8"))
-        self.assertEqual(progress["build_version"], 58)
+        self.assertEqual(progress["build_version"], 59)
         joined = " ".join(entry["title"] + " " + entry["detail"] for entry in progress["features"])
         self.assertIn("Abyssal Forge", joined)
         self.assertIn("Volcano", joined)

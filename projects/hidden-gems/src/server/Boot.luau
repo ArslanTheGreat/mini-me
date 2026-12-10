@@ -39,12 +39,14 @@ local Archipelago = require(script.Parent:WaitForChild("Archipelago"))
 local DayNight = require(script.Parent:WaitForChild("DayNight"))
 local Characters = require(script.Parent:WaitForChild("Characters"))
 local CinderCore = require(script.Parent:WaitForChild("CinderCore"))
+local EndlessDescent = require(script.Parent:WaitForChild("EndlessDescent"))
 local ToolFactory = require(script.Parent:WaitForChild("ToolFactory"))
 local VehicleBay = require(script.Parent:WaitForChild("VehicleBay"))
 local Wildlife = require(script.Parent:WaitForChild("Wildlife"))
 local MythicalSightings = require(script.Parent:WaitForChild("MythicalSightings"))
 local LivingWorld = require(script.Parent:WaitForChild("LivingWorld"))
 local Abyss = require(Shared:WaitForChild("Abyss"))
+local DescentPlan = require(Shared:WaitForChild("DescentPlan"))
 local AbyssWorld = require(script.Parent:WaitForChild("AbyssWorld"))
 local Survival = require(script.Parent:WaitForChild("Survival"))
 local CompanionMiners = require(script.Parent:WaitForChild("CompanionMiners"))
@@ -2400,6 +2402,36 @@ local function build_world()
 		end
 	else
 		warn("[server] Cinder Descent build failed; the Atlas remains playable: " .. tostring(deepBuilt))
+	end
+
+	-- The Endless Descent: a round shaft in the quarry courtyard with eight cut floors.
+	-- Its seams go through the same deposit factory as every other vein, so mining
+	-- authority, HP bars and the break payout stay one code path.
+	local descentOk, descentBuilt = pcall(EndlessDescent.build, world, {
+		notify = function(player: Player, text: string)
+			local state = states[player]
+			if state then
+				notify(player, state, text)
+			end
+		end,
+	})
+	if descentOk then
+		for _, at in descentBuilt.veins do
+			table.insert(deposits, make_deposit(at, descentBuilt.folder, "meridian", DescentPlan.tier_for_y(at.Y)))
+		end
+		world:SetAttribute("DescentFloors", descentBuilt.floors)
+		world:SetAttribute("DescentDepth", descentBuilt.depth)
+		world:SetAttribute("DescentVeinCount", #descentBuilt.veins)
+		world:SetAttribute("DescentBlocks", descentBuilt.blocks)
+		print(string.format(
+			"[server] Endless Descent built: %d floors, %d veins, %d blocks, first floor y=%d",
+			descentBuilt.floors,
+			#descentBuilt.veins,
+			descentBuilt.blocks,
+			descentBuilt.depth
+		))
+	else
+		warn("[server] Endless Descent build failed; the quarry stays playable: " .. tostring(descentBuilt))
 	end
 
 	build_deep_gate(world)
