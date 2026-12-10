@@ -128,8 +128,22 @@ def _digest(
     return hashlib.sha256(body.encode("utf-8")).hexdigest()
 
 
+def _mirror_path(db_path: str | Path | None, md_path: str | Path | None) -> Path:
+    """Pick the Markdown mirror: explicit path, else next to the database, else the repo default.
+
+    Test fixtures write to a temporary database, so they must not append their fake events
+    to the real ``journal/log.md``.
+    """
+    if md_path:
+        return Path(md_path)
+    if db_path:
+        return Path(db_path).with_name("log.md")
+    return DEFAULT_MD
+
+
 def _append_md(
     md_path: str | Path | None,
+    db_path: str | Path | None,
     ts: str,
     actor: str,
     department: str | None,
@@ -137,7 +151,7 @@ def _append_md(
     summary: str,
     digest: str,
 ) -> None:
-    path = Path(md_path or DEFAULT_MD)
+    path = _mirror_path(db_path, md_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists():
         path.write_text(MD_HEADER, encoding="utf-8")
@@ -161,7 +175,7 @@ def init(db_path: str | Path | None = None, md_path: str | Path | None = None) -
     finally:
         conn.close()
 
-    md = Path(md_path or DEFAULT_MD)
+    md = _mirror_path(db_path, md_path)
     md.parent.mkdir(parents=True, exist_ok=True)
     if not md.exists():
         md.write_text(MD_HEADER, encoding="utf-8")
@@ -208,7 +222,7 @@ def log_event(
     finally:
         conn.close()
 
-    _append_md(md_path, ts, actor, department, kind, summary, digest)
+    _append_md(md_path, db_path, ts, actor, department, kind, summary, digest)
     return {"id": event_id, "ts": ts, "hash": digest, "prev_hash": prev_hash}
 
 
