@@ -41,3 +41,37 @@ versioned builder.
 * **Broken:** walking into it. The descent beam does not meet the tier floors, so a humanoid stays on
   the hub floor. Fix: real stairs or a flush ramp, and the shaft must sit inside the hub floor slab.
 * **Not done:** material pass, mining-loop wiring, 30-second proof, boat water probe.
+
+## STOP — the bridge is on the WRONG PLACE (fingerprint, no guesses)
+
+Probe of the place the Studio bridge is attached to, printed in Edit mode:
+
+```
+PlaceId=103313615111046 Name=hiddengems_m0
+WorkspaceBaseParts=70  WorkspaceDescendants=105  WorkspaceChildren=5
+  01 StaticMap        [Folder]        children=39 desc=84
+  02 Terrain          [Terrain]       children=0  desc=0
+  03 FallbackFloor    [Part]          children=16 desc=16
+  04 FallbackSpawn    [SpawnLocation] children=0  desc=0
+  05 Camera           [Camera]        children=0  desc=0
+distinctive=none
+```
+
+No name anywhere in Workspace contains water, house, wheel, bridge, roof, tree or cliff.
+
+**70 parts is not a village.** So the bridge is not attached to the "HidDen Gems [BETA]" village
+window the owner has open. Every extraction and every build in passes 24 to 26 was done against this
+70-part place, not the village.
+
+Nothing was built, extracted or injected in this pass.
+
+**What has to happen before any more work:**
+1. The owner brings the village window to the front in Studio and confirms the bridge is attached to
+   that window (Roblox Studio only attaches the studio MCP bridge to the focused window).
+2. Re-run this fingerprint. A village world must show hundreds of BaseParts, and distinctive names
+   with water, house, wheel, bridge, roof, tree or cliff.
+3. Only then resume: extract to `projects/hidden-gems-beta/extracted/village/`, then the merge plan.
+
+**State of the repo work that used the 70-part place:** `HubMap.luau` (69 parts) recreates that
+place's mine hub exactly, and `Cavern.luau` builds under it. Both are correct code for the wrong
+world, so they are kept but must be re-pointed at the village once it is extracted.
