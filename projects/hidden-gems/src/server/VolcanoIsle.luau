@@ -548,8 +548,12 @@ local TRAIL_TURNS = 1.25
 local TRAIL_TREADS = 66
 local TRAIL_WIDTH = 9
 
+-- The shell is stepped, not a smooth cone: a tread must sit on the terrace top that
+-- actually owns that radius, or the trail is buried under the next step and the climb
+-- blocks there.
 local function surface_height(radius: number): number
-	return ((BASE_RADIUS - radius) / STEP_RADIUS + 1) * STEP_RISE - 1.5
+	local level = math.clamp(math.ceil((BASE_RADIUS - radius) / STEP_RADIUS) + 1, 1, STEP_COUNT)
+	return terrace_top(level) + 0.55
 end
 
 local function trail_point(t: number): Vector3
