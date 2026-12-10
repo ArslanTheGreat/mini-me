@@ -1112,6 +1112,9 @@ function VehicleBay.start()
 end
 
 local exported: VehicleBayModule = {
+	register_bay = VehicleBay.register_bay,
+	sweep_bays = VehicleBay.sweep_bays,
+	bay_count = VehicleBay.bay_count,
 	build = VehicleBay.build,
 	start = VehicleBay.start,
 	inspect_build = VehicleBay.inspect_build,
