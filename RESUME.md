@@ -22,3 +22,12 @@ The place on the bridge is `hiddengems_m0` (103313615111046): the full Hidden Ge
 hand-placed mine hub. The capture lives in `projects/hidden-gems-beta/extracted/`, the plan in
 `projects/hidden-gems-beta/REPORT.md`. Next step is world data first: turn the capture into a
 versioned builder.
+
+## Pass 25 update
+
+* **Done and proven:** `HubMap.luau` rebuilds the BETA hub exactly (69 parts, sample distance 0.0000)
+  and `Boot` places it at **(0, 0.5, 240)** on the coast.
+* **Open:** `quick_summon` returns false at the harbour pads too, so no hull spawns and the launch
+  proof is still owed. Probe the seaward ray at steps 4/20/40/60 from `GaragePad_skiff` at
+  (22, −1, 314) first.
+* **Not started:** cavern tiers 1–3, hub material pass, mining-loop wiring.
