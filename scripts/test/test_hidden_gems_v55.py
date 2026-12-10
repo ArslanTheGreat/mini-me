@@ -20,7 +20,7 @@ SPECS = PROJECT / "assets" / "specs"
 class LivingWorldV55Tests(unittest.TestCase):
     def test_build_version_and_new_modules_exist(self) -> None:
         configs = (SHARED / "Configs.luau").read_text(encoding="utf-8")
-        self.assertIn("buildVersion = 59", configs)
+        self.assertIn("buildVersion = 60", configs)
         for path in (
             SHARED / "Discoveries.luau",
             SHARED / "Mythicals.luau",
@@ -215,7 +215,7 @@ class LivingWorldV55Tests(unittest.TestCase):
         self.assertIn("YouTube", doc)
         self.assertIn("TikTok", doc)
         progress = json.loads((PROJECT / "progress.json").read_text(encoding="utf-8"))
-        self.assertEqual(progress["build_version"], 59)
+        self.assertEqual(progress["build_version"], 60)
         self.assertGreaterEqual(progress["place_version"], 66)
         self.assertTrue(any(feature["title"] == "Living World" for feature in progress["features"]))
         self.assertTrue(any("v57" in note for note in progress["not_proven"]))

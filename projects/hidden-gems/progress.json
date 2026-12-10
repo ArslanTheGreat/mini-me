@@ -1,7 +1,7 @@
 {
   "project": "Hidden Gems",
   "tagline": "An original mining-and-collection adventure across seven island biomes, a continuous deep ocean, a volcano forge, a floating sky island and a three-tier descent.",
-  "build_version": 59,
+  "build_version": 60,
   "place_version": 240,
   "updated": "2026-12-10T05:24:00Z",
   "experience_url": "https://www.roblox.com/games/10782124458",
@@ -161,6 +161,10 @@
     {
       "title": "The Endless Descent",
       "detail": "The quarry courtyard has a round mine shaft at (20, 0, -15), clear of the six quarry veins, the shop pad and the expedition gates. A stone collar, a timber headframe with a winch, two lanterns and a lit approach plate mark the mouth; the plate prompt sends a player to floor 1. Eight floors are cut below it: floor 1 at y=-150 and floor 8 at y=-976, 118 studs apart. Each floor is a ring room around the same open shaft, with a stone floor ring, a 26-stud wall and a neon seam, a lantern pair, rock teeth, a floor sign and two lift pads (DEEPER and SURFACE). Walking off the inner lip drops a player to the next floor through a server catch plate; floor 8 ends at a sealed plug with a SEALED sign, and its DEEPER pad says the next cut is still being made. DescentPlan generates a valid floor for any index, so more floors need only a longer build loop. All 24 seams go through make_deposit with a depth tier (ember, grotto, core), so HP bars, mining authority and payouts are the same code path as the surface. The Abyss water column would flood the shaft, so the build carves every room and the shaft dry with Terrain air fills after the water exists. The mouth dressing, eight floor rings, the mouth catch and the shaft tubes add 1,212 parts. Build 59. The DEEPER and SURFACE pads are flat discs that rest on the floor, the shaft tube runs from one floor's top to the next floor's top so the hole is always open, and the hole is 5.5 studs wide."
+    },
+    {
+      "title": "Rainbow run trail",
+      "detail": "Every player keeps a seven-band rainbow ribbon on their back while they run. The three card ribbons still stack on top when a deck is equipped, but the rainbow no longer needs a deck or a saved card set. src/client/PartyTrail.luau owns it; it is local and cosmetic."
     }
   ],
   "nature": [
@@ -275,6 +279,6 @@
     "Place version 215 carries the live companion miner, the solid forest ring and the rebuilt pickaxe grip, but no viewport has seen them after the publish. The Studio capture bridge answered HTTP 530 (tunnel offline) on 2026-12-10, so no new screenshot or clip exists for this build.",
     "Place version 215 has server-side inspection evidence only. No Roblox viewport, screenshot or clip was taken after the publish: the Studio MCP capture bridge answered HTTP 530 (tunnel offline) on 2026-12-10."
   ],
-  "source_hash": "1dedf18e7dc8451e154cc15f3036e368a5d3b9ae79edf50e1253f5c6a764d6e3",
-  "content_hash": "c608bccd4ef4a4785ab14fcc10c916fa77d6d497651a28d81648c9d965d22f59"
+  "source_hash": "deba9bbfa672dfb054b3fa2af6d723fa608c35f469d144a5da11c868e044fa94",
+  "content_hash": "d996b137376feb2b94cb20660fa8dc4c6b4e80cab02eb6507e318cae874e16d1"
 }

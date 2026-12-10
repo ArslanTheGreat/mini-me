@@ -60,8 +60,8 @@ def main() -> int:
     build_version = feed.get("build_version")
     place_version = feed.get("place_version")
     print("ok   feed build %s, place %s" % (build_version, place_version))
-    if build_version != 59:
-        fail("feed build_version is %s, expected 59" % build_version)
+    if build_version != 60:
+        fail("feed build_version is %s, expected 60" % build_version)
         errors += 1
     if not isinstance(place_version, int) or place_version < 240:
         fail("feed place_version is %s, expected 240 or later" % place_version)

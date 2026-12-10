@@ -231,7 +231,7 @@ class V57ArchipelagoTests(unittest.TestCase):
             self.assertIn("Glasswater Deeps", text)
             self.assertIn("seven", text.lower())
         progress = json.loads((PROJECT / "progress.json").read_text(encoding="utf-8"))
-        self.assertEqual(progress["build_version"], 59)
+        self.assertEqual(progress["build_version"], 60)
 
 
 if __name__ == "__main__":
