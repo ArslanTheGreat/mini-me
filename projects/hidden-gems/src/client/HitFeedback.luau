@@ -5,11 +5,11 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local Juice = require(Shared:WaitForChild("Juice"))
+local ActionCamera = require(script.Parent:WaitForChild("ActionCamera"))
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -47,8 +47,6 @@ flashGradient.Parent = flash
 local HitFeedback = {}
 local lastSerial = ""
 local connection: RBXScriptConnection? = nil
-local activeShake = false
-local freezeToken = 0
 
 local function material_color(material: string): Color3
 	local cue = Juice.material_cue(material)
@@ -112,62 +110,6 @@ local function impact_glyph(position: Vector3, power: number, material: string, 
 	end)
 end
 
--- A true server-side world pause is not safe in a shared Roblox server, so the local
--- hit-stop holds the camera lens for the authored 18-34 ms. This is the client-side
--- freeze that makes a hit read as impact rather than only as a flash; it yields to a
--- cutscene, which owns the camera itself.
-local function freeze_camera(duration: number): ()
-	local camera = workspace.CurrentCamera
-	if not camera or camera.CameraType == Enum.CameraType.Scriptable then
-		return
-	end
-	if player:GetAttribute("CutsceneActive") == true then
-		return
-	end
-	freezeToken += 1
-	local token = freezeToken
-	local previousType = camera.CameraType
-	camera.CameraType = Enum.CameraType.Scriptable
-	task.delay(duration, function()
-		if token ~= freezeToken or not camera.Parent then
-			return
-		end
-		if camera.CameraType == Enum.CameraType.Scriptable and player:GetAttribute("CutsceneActive") ~= true then
-			camera.CameraType = previousType
-		end
-	end)
-end
-
-local function shake_camera(amplitude: number, duration: number, frequency: number)
-	local character = player.Character
-	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	if not humanoid or player:GetAttribute("CutsceneActive") == true then
-		return
-	end
-	if activeShake then
-		return
-	end
-	activeShake = true
-	local start = os.clock()
-	local connectionShake: RBXScriptConnection
-	connectionShake = RunService.RenderStepped:Connect(function()
-		local elapsed = os.clock() - start
-		if elapsed >= duration or not humanoid.Parent then
-			humanoid.CameraOffset = Vector3.zero
-			connectionShake:Disconnect()
-			activeShake = false
-			return
-		end
-		local falloff = 1 - elapsed / duration
-		local phase = os.clock() * frequency
-		humanoid.CameraOffset = Vector3.new(
-			math.sin(phase * 1.7) * amplitude * falloff,
-			math.cos(phase * 2.1) * amplitude * 0.7 * falloff,
-			math.sin(phase * 2.9) * amplitude * 0.35 * falloff
-		)
-	end)
-end
-
 local function fade_flash(color: Color3, duration: number)
 	flash.BackgroundColor3 = color
 	flashGradient.Color = ColorSequence.new({
@@ -199,9 +141,9 @@ local function handle(event: string)
 	local color = material_color(material)
 	local hitstop = Juice.hitstop(power)
 	local shake = Juice.shake(power, rarity)
-	freeze_camera(hitstop)
+	ActionCamera.hitstop(hitstop)
 	fade_flash(color, hitstop)
-	shake_camera(math.clamp(amplitude * 0.045, 0.015, 0.09), shake.duration, shake.frequency)
+	ActionCamera.shake(math.clamp(amplitude * 0.045, 0.015, 0.09), shake.duration, shake.frequency)
 	impact_glyph(Vector3.new(x, y, z), power, material, rarity)
 end
 

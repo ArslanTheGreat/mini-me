@@ -249,6 +249,17 @@ function Mining.gem(rarity: Rarity, territory: string?): Gem
 	return roster(territory)[rarity]
 end
 
+-- Read-only copy of one weight table. The showcase needs the real odds for its
+-- one-in-X readout; keeping the table private stops a client from changing a roll.
+function Mining.weights(tier: string?): { [Rarity]: number }
+	local source = if tier and DEEP_WEIGHTS[tier] then DEEP_WEIGHTS[tier] else WEIGHTS
+	local copy: { [Rarity]: number } = {}
+	for _, rarity in RARITIES do
+		copy[rarity] = source[rarity]
+	end
+	return copy
+end
+
 -- Luck can promote one vein roll to the next tier, never past Legendary. The caller
 -- decides the probability; this pure helper only owns the ladder.
 function Mining.next_rarity(rarity: Rarity): Rarity?

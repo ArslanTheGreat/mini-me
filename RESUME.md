@@ -26,6 +26,30 @@ Snapshot date: 2026-12-10.
   Geometry: `projects/hidden-gems/src/server/EndlessDescent.luau`.
 - Design note: `docs/hidden-gems-endless-descent.md`.
 
+## Showcase pass (source only, not published)
+
+Build 60 is still the live build. The working tree now carries a presentation layer on top of
+the same server and saves:
+
+- `src/shared/Showcase.luau` (pure): eleven zone palettes, the rarity ladder, one-in-X maths from
+  the real `Mining.weights`, the speed lens and shake curves. `Mining.weights` is the read-only
+  accessor the reveal uses.
+- `src/client/BiomeDirector.luau`: smooth colour-correction, bloom, accent glow ring and ambient
+  motes per zone. It never writes fog, ambient or the sun; those keep their owners.
+- `src/client/ActionCamera.luau`: one camera owner for shake, hit-stop, speed FOV and the rare
+  push-in. It yields to the cutscene controller and restores every value.
+- `src/client/RarityReveal.luau`: multi-beat rare-vein sequence (signal, climbing odds and stats,
+  burst, name and badge, CONTINUE). A full beat needs one-in-eight or rarer; other Epic+ finds get
+  a short badge. First finds keep the existing portrait card.
+- `src/client/ArcadeHUD.luau`: LUCK / DEPTH / STREAK chips under the stats panel, tweened.
+- `src/client/MotionJuice.luau`: take-off stretch, landing squash, dust puff.
+- `src/client/SignGlow.luau`: zone-coloured outline on the existing station signs.
+- `tests/Showcase.spec.luau`: 38 headless checks.
+
+`captures/showcase/` holds four stills and a 4.6 s clip. They are an **offline design preview**
+drawn from the real palette by `scripts/playtest/render_showcase_preview.py`; they are not an
+in-game capture. No Studio viewport has seen this pass, because the bridge tunnel stayed offline.
+
 ## Important: the Edit preview is not baked in v242
 
 The last Studio bake (11,947 parts) was overwritten when later builds were published. The current
@@ -107,11 +131,14 @@ replaces the bake, so `static edit-view map` is expected to fail until the previ
 
 ## Next steps
 
-1. Test floors 2 → 3 → 8 in Studio Play and record a clip. The last fix (tube flush with the next
+1. Open the place in Studio and Play: check the zone grade, the chips, a Legendary reveal and the
+   squash. Re-run `start_capture.py --preview` to restore the Edit map, then publish only when the
+   look is approved (a publish replaces the bake again).
+2. Test floors 2 → 3 → 8 in Studio Play and record a clip. The last fix (tube flush with the next
    floor) is gate-checked but was not walked, because Studio was closed.
-2. Give the floors their own identity: traps, gate rooms, a boss floor, per-floor hazards.
-3. Build floors past eight while descending, instead of stopping at the sealed plug.
-4. Give the descent its own gem collection instead of feeding the Meridian roster.
+3. Give the floors their own identity: traps, gate rooms, a boss floor, per-floor hazards.
+4. Build floors past eight while descending, instead of stopping at the sealed plug.
+5. Give the descent its own gem collection instead of feeding the Meridian roster.
 
 ## Warning
 

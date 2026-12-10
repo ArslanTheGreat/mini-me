@@ -125,7 +125,10 @@ class V53ContractTests(unittest.TestCase):
         self.assertIn("Mining.roll_deep_rarity", mining)
         self.assertIn("Mining.roll_deep_rarity", boot)
         feedback = (CLIENT / "HitFeedback.luau").read_text(encoding="utf-8")
-        self.assertIn("freeze_camera", feedback)
+        # Camera hold and shake now live in one owner, ActionCamera; HitFeedback keeps the
+        # flash and the impact glyph and passes the Juice numbers to that owner.
+        self.assertIn("ActionCamera.hitstop", feedback)
+        self.assertIn("ActionCamera.shake", feedback)
         self.assertIn("Juice.shake(power, rarity)", feedback)
         deck = (CLIENT / "CardDeck.luau").read_text(encoding="utf-8")
         self.assertIn('FireServer("UseActive"', deck)

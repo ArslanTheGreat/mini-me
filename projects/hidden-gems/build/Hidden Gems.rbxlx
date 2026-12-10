@@ -4320,6 +4320,17 @@ function Mining.gem(rarity: Rarity, territory: string?): Gem
 	return roster(territory)[rarity]
 end
 
+-- Read-only copy of one weight table. The showcase needs the real odds for its
+-- one-in-X readout; keeping the table private stops a client from changing a roll.
+function Mining.weights(tier: string?): { [Rarity]: number }
+	local source = if tier and DEEP_WEIGHTS[tier] then DEEP_WEIGHTS[tier] else WEIGHTS
+	local copy: { [Rarity]: number } = {}
+	for _, rarity in RARITIES do
+		copy[rarity] = source[rarity]
+	end
+	return copy
+end
+
 -- Luck can promote one vein roll to the next tier, never past Legendary. The caller
 -- decides the probability; this pure helper only owns the ladder.
 function Mining.next_rarity(rarity: Rarity): Rarity?
@@ -6031,6 +6042,490 @@ return Sfx
       </Item>
       <Item class="ModuleScript" referent="35">
         <Properties>
+          <string name="Name">Showcase</string>
+          <string name="Source"><![CDATA[--!strict
+-- Pure presentation tuning for the visual showcase. No Roblox globals, no `script`
+-- reference: the headless specs pin every palette, and the client modules only read it.
+--
+-- Two owners keep their existing authority:
+--   * DayNight, DepthAtmosphere and AbyssAtmosphere still own fog, ambient and the sun.
+--   * This module owns the extra grade (colour correction, bloom), the zone accents,
+--     the reveal tier ladder and the camera feel numbers. It never writes a reward.
+
+export type RGB = { number }
+
+export type Style = {
+	tint: RGB,
+	saturation: number,
+	contrast: number,
+	brightness: number,
+	bloomIntensity: number,
+	bloomSize: number,
+	bloomThreshold: number,
+	accent: RGB,
+	particle: string,
+	particleRate: number,
+	particleSpeed: number,
+	glow: number,
+}
+
+export type Tier = {
+	id: string,
+	label: string,
+	color: RGB,
+	sequence: boolean,
+	shake: number,
+	callouts: { string },
+}
+
+local ZONES: { [string]: Style } = {
+	neutral = {
+		tint = { 255, 248, 238 },
+		saturation = 0.12,
+		contrast = 0.08,
+		brightness = 0,
+		bloomIntensity = 0.35,
+		bloomSize = 24,
+		bloomThreshold = 0.95,
+		accent = { 140, 220, 235 },
+		particle = "mote",
+		particleRate = 8,
+		particleSpeed = 1.2,
+		glow = 0.35,
+	},
+	-- Verdant Reach: warm camp light over a green canyon, mint edge glow.
+	quarry = {
+		tint = { 255, 246, 226 },
+		saturation = 0.22,
+		contrast = 0.14,
+		brightness = 0.01,
+		bloomIntensity = 0.45,
+		bloomSize = 26,
+		bloomThreshold = 0.95,
+		accent = { 122, 220, 190 },
+		particle = "mote",
+		particleRate = 12,
+		particleSpeed = 1.4,
+		glow = 0.4,
+	},
+	-- Hollow Lanterns: violet cave water with a cool, deep tint.
+	hollow = {
+		tint = { 206, 222, 255 },
+		saturation = 0.3,
+		contrast = 0.2,
+		brightness = 0,
+		bloomIntensity = 0.55,
+		bloomSize = 30,
+		bloomThreshold = 0.9,
+		accent = { 158, 132, 255 },
+		particle = "mote",
+		particleRate = 20,
+		particleSpeed = 1.1,
+		glow = 0.55,
+	},
+	-- Lost Meridian: gold ruin light on old stone.
+	meridian = {
+		tint = { 255, 236, 206 },
+		saturation = 0.26,
+		contrast = 0.18,
+		brightness = 0.005,
+		bloomIntensity = 0.5,
+		bloomSize = 28,
+		bloomThreshold = 0.92,
+		accent = { 238, 196, 112 },
+		particle = "mote",
+		particleRate = 14,
+		particleSpeed = 1.3,
+		glow = 0.5,
+	},
+	-- Cinder Descent: hot rim light and rising embers.
+	cinder = {
+		tint = { 255, 214, 196 },
+		saturation = 0.4,
+		contrast = 0.26,
+		brightness = 0.005,
+		bloomIntensity = 0.6,
+		bloomSize = 34,
+		bloomThreshold = 0.85,
+		accent = { 255, 120, 72 },
+		particle = "ember",
+		particleRate = 26,
+		particleSpeed = 3,
+		glow = 0.6,
+	},
+	reef = {
+		tint = { 204, 246, 255 },
+		saturation = 0.32,
+		contrast = 0.18,
+		brightness = 0.01,
+		bloomIntensity = 0.55,
+		bloomSize = 28,
+		bloomThreshold = 0.9,
+		accent = { 86, 240, 255 },
+		particle = "bubble",
+		particleRate = 16,
+		particleSpeed = 1.6,
+		glow = 0.5,
+	},
+	kelp = {
+		tint = { 196, 255, 220 },
+		saturation = 0.3,
+		contrast = 0.2,
+		brightness = 0,
+		bloomIntensity = 0.5,
+		bloomSize = 26,
+		bloomThreshold = 0.92,
+		accent = { 86, 230, 170 },
+		particle = "bubble",
+		particleRate = 14,
+		particleSpeed = 1.5,
+		glow = 0.45,
+	},
+	twilight = {
+		tint = { 196, 208, 255 },
+		saturation = 0.26,
+		contrast = 0.22,
+		brightness = -0.005,
+		bloomIntensity = 0.48,
+		bloomSize = 26,
+		bloomThreshold = 0.9,
+		accent = { 130, 160, 255 },
+		particle = "bubble",
+		particleRate = 12,
+		particleSpeed = 1.4,
+		glow = 0.4,
+	},
+	ruins = {
+		tint = { 210, 236, 232 },
+		saturation = 0.2,
+		contrast = 0.22,
+		brightness = -0.005,
+		bloomIntensity = 0.42,
+		bloomSize = 24,
+		bloomThreshold = 0.92,
+		accent = { 120, 220, 200 },
+		particle = "bubble",
+		particleRate = 10,
+		particleSpeed = 1.2,
+		glow = 0.35,
+	},
+	trench = {
+		tint = { 190, 210, 255 },
+		saturation = 0.18,
+		contrast = 0.24,
+		brightness = -0.01,
+		bloomIntensity = 0.4,
+		bloomSize = 22,
+		bloomThreshold = 0.94,
+		accent = { 110, 190, 255 },
+		particle = "bubble",
+		particleRate = 8,
+		particleSpeed = 1,
+		glow = 0.3,
+	},
+	vent = {
+		tint = { 255, 214, 204 },
+		saturation = 0.34,
+		contrast = 0.24,
+		brightness = 0,
+		bloomIntensity = 0.55,
+		bloomSize = 30,
+		bloomThreshold = 0.88,
+		accent = { 255, 140, 96 },
+		particle = "ember",
+		particleRate = 22,
+		particleSpeed = 2.4,
+		glow = 0.55,
+	},
+}
+
+local TIERS: { Tier } = {
+	{
+		id = "common",
+		label = "FOUND",
+		color = { 120, 210, 230 },
+		sequence = false,
+		shake = 0.05,
+		callouts = { "VEIN OPEN" },
+	},
+	{
+		id = "rare",
+		label = "LUCKY",
+		color = { 70, 232, 255 },
+		sequence = false,
+		shake = 0.09,
+		callouts = { "LUCK RISING", "LUCKY" },
+	},
+	{
+		id = "epic",
+		label = "INSANE",
+		color = { 255, 92, 214 },
+		sequence = true,
+		shake = 0.14,
+		callouts = { "SIGNAL", "LUCK RISING", "INSANE" },
+	},
+	{
+		id = "legendary",
+		label = "GODLY",
+		color = { 255, 206, 84 },
+		sequence = true,
+		shake = 0.2,
+		callouts = { "SIGNAL", "GODLY LUCK", "GODLY" },
+	},
+	{
+		id = "transcendent",
+		label = "MIRACLE",
+		color = { 160, 255, 232 },
+		sequence = true,
+		shake = 0.26,
+		callouts = { "MIRACLE SIGNAL", "BEYOND LUCK", "MIRACLE" },
+	},
+}
+
+local RARITY_RANK: { [string]: number } = {
+	Common = 1,
+	Rare = 2,
+	Epic = 3,
+	Legendary = 4,
+	Transcendent = 5,
+}
+
+local TERRITORY_ZONE: { [string]: string } = {
+	quarry = "quarry",
+	hollow = "hollow",
+	meridian = "meridian",
+}
+
+-- Deep veins roll a different weight table. The index is the existing DepthTier value.
+local DEEP_TIER_NAME: { [number]: string } = {
+	[0] = "ember",
+	[1] = "ember",
+	[2] = "grotto",
+	[3] = "core",
+}
+
+local Showcase = {}
+
+function Showcase.zone_ids(): { string }
+	local ids: { string } = {}
+	for id in ZONES do
+		table.insert(ids, id)
+	end
+	table.sort(ids)
+	return ids
+end
+
+function Showcase.zone(id: string?): Style
+	if id and ZONES[id] then
+		return ZONES[id]
+	end
+	return ZONES.neutral
+end
+
+-- A player is in the Cinder when the zone says so, underwater when Submerged is true,
+-- and otherwise in the territory. One helper so every client module agrees.
+function Showcase.zone_for(territory: string?, zone: string?, abyss: string?, submerged: boolean): string
+	if zone == "cinder" then
+		return "cinder"
+	end
+	if submerged then
+		if abyss and ZONES[abyss] then
+			return abyss
+		end
+		return "reef"
+	end
+	if territory and TERRITORY_ZONE[territory] then
+		return TERRITORY_ZONE[territory]
+	end
+	return "neutral"
+end
+
+function Showcase.deep_tier(index: number?): string?
+	if not index then
+		return nil
+	end
+	return DEEP_TIER_NAME[math.floor(index)]
+end
+
+function Showcase.tiers(): { Tier }
+	return TIERS
+end
+
+function Showcase.tier_for_rarity(rarity: string?): Tier
+	local rank = if rarity then RARITY_RANK[rarity] else nil
+	local index = math.clamp(rank or 1, 1, #TIERS)
+	return TIERS[index]
+end
+
+function Showcase.rarity_rank(rarity: string?): number
+	if not rarity then
+		return 0
+	end
+	return RARITY_RANK[rarity] or 0
+end
+
+-- Wheel-of-fortune style bucket for the compact HUD chip. LuckBonus is a plain
+-- multiplier, so the thresholds are presentation only and never feed a roll.
+function Showcase.luck_tier(luck: number): Tier
+	local value = math.max(1, luck)
+	if value >= 1.9 then
+		return Showcase.tier_for_rarity("Transcendent")
+	elseif value >= 1.6 then
+		return Showcase.tier_for_rarity("Legendary")
+	elseif value >= 1.35 then
+		return Showcase.tier_for_rarity("Epic")
+	elseif value >= 1.15 then
+		return Showcase.tier_for_rarity("Rare")
+	end
+	return Showcase.tier_for_rarity("Common")
+end
+
+-- `weights` is the table Mining.weights(tier) returns. Luck divides the one-in number,
+-- never below one: the caller only shows it, the server still rolls the vein.
+function Showcase.one_in(rarity: string, weights: { [string]: number }, luck: number): number
+	local weight = weights[rarity]
+	local total = 0
+	for _, value in weights do
+		total += value
+	end
+	if not weight or weight <= 0 or total <= 0 then
+		return 0
+	end
+	local chance = weight / total
+	local safeLuck = math.clamp(if luck == luck and luck > 0 then luck else 1, 1, 12)
+	return math.max(1, 1 / (chance * safeLuck))
+end
+
+function Showcase.group_int(value: number): string
+	local rounded = math.max(0, math.floor(value + 0.5))
+	local text = tostring(rounded)
+	local out = ""
+	local count = 0
+	for index = #text, 1, -1 do
+		out = string.sub(text, index, index) .. out
+		count += 1
+		if count % 3 == 0 and index > 1 then
+			out = " " .. out
+		end
+	end
+	return out
+end
+
+function Showcase.format_odds(value: number): string
+	if value <= 0 then
+		return "?"
+	end
+	if value < 10 then
+		return string.format("1 IN %.1f", value)
+	end
+	return "1 IN " .. Showcase.group_int(value)
+end
+
+function Showcase.climb(t: number): number
+	local clamped = math.clamp(t, 0, 1)
+	return 1 - (1 - clamped) ^ 3
+end
+
+local function lerp(a: number, b: number, t: number): number
+	return a + (b - a) * t
+end
+
+function Showcase.blend(from: Style, to: Style, t: number): Style
+	local alpha = math.clamp(t, 0, 1)
+	local function mix(a: RGB, b: RGB): RGB
+		return {
+			lerp(a[1], b[1], alpha),
+			lerp(a[2], b[2], alpha),
+			lerp(a[3], b[3], alpha),
+		}
+	end
+	return {
+		tint = mix(from.tint, to.tint),
+		saturation = lerp(from.saturation, to.saturation, alpha),
+		contrast = lerp(from.contrast, to.contrast, alpha),
+		brightness = lerp(from.brightness, to.brightness, alpha),
+		bloomIntensity = lerp(from.bloomIntensity, to.bloomIntensity, alpha),
+		bloomSize = lerp(from.bloomSize, to.bloomSize, alpha),
+		bloomThreshold = lerp(from.bloomThreshold, to.bloomThreshold, alpha),
+		accent = mix(from.accent, to.accent),
+		-- A particle family cannot be mixed, so the new zone takes it at once.
+		particle = to.particle,
+		particleRate = lerp(from.particleRate, to.particleRate, alpha),
+		particleSpeed = lerp(from.particleSpeed, to.particleSpeed, alpha),
+		glow = lerp(from.glow, to.glow, alpha),
+	}
+end
+
+-- Speed widens the lens for a launch or a fast run and settles back when the player
+-- stops. Bounded on both ends so a physics glitch cannot change the lens forever.
+function Showcase.fov_for_speed(speed: number, base: number): number
+	local safeBase = math.clamp(base, 40, 100)
+	local fast = math.max(0, speed - 8)
+	return math.clamp(safeBase + fast * 0.22, safeBase, safeBase + 14)
+end
+
+function Showcase.shake_offset(elapsed: number, duration: number, amplitude: number, frequency: number): { x: number, y: number, z: number }
+	local span = math.max(0.01, duration)
+	local falloff = math.clamp(1 - elapsed / span, 0, 1)
+	local phase = math.max(0, elapsed) * math.max(1, frequency)
+	local amp = math.max(0, amplitude) * falloff
+	return {
+		x = math.sin(phase * 1.7) * amp,
+		y = math.cos(phase * 2.1) * amp * 0.7,
+		z = math.sin(phase * 2.9) * amp * 0.35,
+	}
+end
+
+function Showcase.validate(): { string }
+	local problems: { string } = {}
+	local function check_color(name: string, color: RGB)
+		if #color ~= 3 then
+			table.insert(problems, name .. " needs three channels")
+			return
+		end
+		for _, value in color do
+			if value ~= value or value < 0 or value > 255 then
+				table.insert(problems, name .. " has a channel outside 0-255")
+			end
+		end
+	end
+	for id, zone in ZONES do
+		check_color(id .. ".tint", zone.tint)
+		check_color(id .. ".accent", zone.accent)
+		if zone.saturation < 0 or zone.saturation > 1 then
+			table.insert(problems, id .. " saturation is outside 0-1")
+		end
+		if zone.contrast < 0 or zone.contrast > 0.6 then
+			table.insert(problems, id .. " contrast is outside 0-0.6")
+		end
+		if zone.bloomIntensity < 0 or zone.bloomIntensity > 1.5 then
+			table.insert(problems, id .. " bloom is outside 0-1.5")
+		end
+		if zone.particleRate < 0 or zone.particleRate > 60 then
+			table.insert(problems, id .. " particle rate is outside 0-60")
+		end
+	end
+	local lastRank = 0
+	for _, tier in TIERS do
+		check_color(tier.id .. ".color", tier.color)
+		local rank = RARITY_RANK[tier.id == "common" and "Common" or tier.id == "rare" and "Rare" or tier.id == "epic" and "Epic" or tier.id == "legendary" and "Legendary" or "Transcendent"]
+		if rank <= lastRank then
+			table.insert(problems, tier.id .. " breaks the rarity order")
+		end
+		lastRank = rank
+		if tier.sequence and #tier.callouts < 2 then
+			table.insert(problems, tier.id .. " needs at least two callouts")
+		end
+	end
+	return problems
+end
+
+return Showcase
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="36">
+        <Properties>
           <string name="Name">SkyLayout</string>
           <string name="Source"><![CDATA[--!strict
 -- Pure Skyreach plan. The dock, three islands, two bridges and the pines live here so
@@ -6324,7 +6819,7 @@ return SkyLayout
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="36">
+      <Item class="ModuleScript" referent="37">
         <Properties>
           <string name="Name">SoundAssets</string>
           <string name="Source"><![CDATA[--!strict
@@ -6411,7 +6906,7 @@ return SoundAssets
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="37">
+      <Item class="ModuleScript" referent="38">
         <Properties>
           <string name="Name">StartScreenData</string>
           <string name="Source"><![CDATA[--!strict
@@ -6491,7 +6986,7 @@ return Data
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="38">
+      <Item class="ModuleScript" referent="39">
         <Properties>
           <string name="Name">StartScreenLayout</string>
           <string name="Source"><![CDATA[--!strict
@@ -6666,7 +7161,7 @@ return StartScreenLayout
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="39">
+      <Item class="ModuleScript" referent="40">
         <Properties>
           <string name="Name">ToolCatalog</string>
           <string name="Source"><![CDATA[--!strict
@@ -6910,7 +7405,7 @@ return ToolCatalog
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="40">
+      <Item class="ModuleScript" referent="41">
         <Properties>
           <string name="Name">Vehicles</string>
           <string name="Source"><![CDATA[--!strict
@@ -7182,7 +7677,7 @@ return Vehicles
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="41">
+      <Item class="ModuleScript" referent="42">
         <Properties>
           <string name="Name">Wayfarers</string>
           <string name="Source"><![CDATA[--!strict
@@ -7611,7 +8106,7 @@ return Wayfarers
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="42">
+      <Item class="ModuleScript" referent="43">
         <Properties>
           <string name="Name">Wildlife</string>
           <string name="Source"><![CDATA[--!strict
@@ -7869,7 +8364,7 @@ return Wildlife
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="43">
+      <Item class="ModuleScript" referent="44">
         <Properties>
           <string name="Name">WildsLayout</string>
           <string name="Source"><![CDATA[--!strict
@@ -8050,7 +8545,7 @@ return WildsLayout
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="44">
+      <Item class="ModuleScript" referent="45">
         <Properties>
           <string name="Name">WorldPlan</string>
           <string name="Source"><![CDATA[--!strict
@@ -8727,15 +9222,15 @@ return WorldPlan
       </Item>
     </Item>
   </Item>
-  <Item class="ServerScriptService" referent="45">
+  <Item class="ServerScriptService" referent="46">
     <Properties>
       <string name="Name">ServerScriptService</string>
     </Properties>
-    <Item class="Folder" referent="46">
+    <Item class="Folder" referent="47">
       <Properties>
         <string name="Name">Server</string>
       </Properties>
-      <Item class="ModuleScript" referent="47">
+      <Item class="ModuleScript" referent="48">
         <Properties>
           <string name="Name">AbyssWorld</string>
           <string name="Source"><![CDATA[--!strict
@@ -9410,7 +9905,7 @@ return AbyssWorld
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="48">
+      <Item class="ModuleScript" referent="49">
         <Properties>
           <string name="Name">Archipelago</string>
           <string name="Source"><![CDATA[--!strict
@@ -11098,7 +11593,7 @@ return { build = build_world, presentation = presentation }
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="49">
+      <Item class="ModuleScript" referent="50">
         <Properties>
           <string name="Name">AssetForgeRuntime</string>
           <string name="Source"><![CDATA[--!strict
@@ -11488,7 +11983,7 @@ return AssetForgeRuntime
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="50">
+      <Item class="ModuleScript" referent="51">
         <Properties>
           <string name="Name">Boot</string>
           <string name="Source"><![CDATA[--!strict
@@ -14457,7 +14952,7 @@ return {}
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="51">
+      <Item class="ModuleScript" referent="52">
         <Properties>
           <string name="Name">Characters</string>
           <string name="Source"><![CDATA[--!strict
@@ -15093,7 +15588,7 @@ return Characters
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="52">
+      <Item class="ModuleScript" referent="53">
         <Properties>
           <string name="Name">CinderCore</string>
           <string name="Source"><![CDATA[--!strict
@@ -15507,7 +16002,7 @@ return { build = build }
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="53">
+      <Item class="ModuleScript" referent="54">
         <Properties>
           <string name="Name">CompanionMiners</string>
           <string name="Source"><![CDATA[--!strict
@@ -15741,7 +16236,7 @@ return CompanionMiners
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="54">
+      <Item class="ModuleScript" referent="55">
         <Properties>
           <string name="Name">DayNight</string>
           <string name="Source"><![CDATA[--!strict
@@ -15797,7 +16292,7 @@ return DayNight
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="55">
+      <Item class="ModuleScript" referent="56">
         <Properties>
           <string name="Name">EndlessDescent</string>
           <string name="Source"><![CDATA[--!strict
@@ -16381,7 +16876,7 @@ return { build = build }
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="56">
+      <Item class="ModuleScript" referent="57">
         <Properties>
           <string name="Name">HollowLanterns</string>
           <string name="Source"><![CDATA[--!strict
@@ -16816,7 +17311,7 @@ return { build = build }
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="57">
+      <Item class="ModuleScript" referent="58">
         <Properties>
           <string name="Name">LivingWorld</string>
           <string name="Source"><![CDATA[--!strict
@@ -17959,7 +18454,7 @@ return LivingWorld
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="58">
+      <Item class="ModuleScript" referent="59">
         <Properties>
           <string name="Name">LostMeridian</string>
           <string name="Source"><![CDATA[--!strict
@@ -18424,7 +18919,7 @@ return { build = build }
 ]]></string>
         </Properties>
       </Item>
-      <Item class="Script" referent="59">
+      <Item class="Script" referent="60">
         <Properties>
           <string name="Name">Main</string>
           <token name="RunContext">0</token>
@@ -18436,7 +18931,7 @@ require(script.Parent:WaitForChild("Boot"))
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="60">
+      <Item class="ModuleScript" referent="61">
         <Properties>
           <string name="Name">MapKit</string>
           <string name="Source"><![CDATA[--!strict
@@ -18679,7 +19174,7 @@ return MapKit
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="61">
+      <Item class="ModuleScript" referent="62">
         <Properties>
           <string name="Name">MuseSummon</string>
           <string name="Source"><![CDATA[--!strict
@@ -18953,7 +19448,7 @@ return MuseSummon
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="62">
+      <Item class="ModuleScript" referent="63">
         <Properties>
           <string name="Name">MythicalSightings</string>
           <string name="Source"><![CDATA[--!strict
@@ -19191,7 +19686,7 @@ return MythicalSightings
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="63">
+      <Item class="ModuleScript" referent="64">
         <Properties>
           <string name="Name">Pickaxe</string>
           <string name="Source"><![CDATA[--!strict
@@ -19571,7 +20066,7 @@ return Pickaxe
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="64">
+      <Item class="ModuleScript" referent="65">
         <Properties>
           <string name="Name">RegionNPCs</string>
           <string name="Source"><![CDATA[--!strict
@@ -19934,7 +20429,7 @@ return RegionNPCs
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="65">
+      <Item class="ModuleScript" referent="66">
         <Properties>
           <string name="Name">Survival</string>
           <string name="Source"><![CDATA[--!strict
@@ -20139,7 +20634,7 @@ return Survival
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="66">
+      <Item class="ModuleScript" referent="67">
         <Properties>
           <string name="Name">ToolFactory</string>
           <string name="Source"><![CDATA[--!strict
@@ -20321,7 +20816,7 @@ return ToolFactory
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="67">
+      <Item class="ModuleScript" referent="68">
         <Properties>
           <string name="Name">VehicleBay</string>
           <string name="Source"><![CDATA[--!strict
@@ -21363,7 +21858,7 @@ return exported
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="68">
+      <Item class="ModuleScript" referent="69">
         <Properties>
           <string name="Name">Wildlife</string>
           <string name="Source"><![CDATA[--!strict
@@ -21665,7 +22160,7 @@ return Wildlife
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="69">
+      <Item class="ModuleScript" referent="70">
         <Properties>
           <string name="Name">Wilds</string>
           <string name="Source"><![CDATA[--!strict
@@ -22089,7 +22584,7 @@ return {
 ]]></string>
         </Properties>
       </Item>
-      <Item class="ModuleScript" referent="70">
+      <Item class="ModuleScript" referent="71">
         <Properties>
           <string name="Name">WorldMap</string>
           <string name="Source"><![CDATA[--!strict
@@ -22974,19 +23469,19 @@ return WorldMap
       </Item>
     </Item>
   </Item>
-  <Item class="StarterPlayer" referent="71">
+  <Item class="StarterPlayer" referent="72">
     <Properties>
       <string name="Name">StarterPlayer</string>
     </Properties>
-    <Item class="StarterPlayerScripts" referent="72">
+    <Item class="StarterPlayerScripts" referent="73">
       <Properties>
         <string name="Name">StarterPlayerScripts</string>
       </Properties>
-      <Item class="Folder" referent="73">
+      <Item class="Folder" referent="74">
         <Properties>
           <string name="Name">Client</string>
         </Properties>
-        <Item class="ModuleScript" referent="74">
+        <Item class="ModuleScript" referent="75">
           <Properties>
             <string name="Name">AbyssAtmosphere</string>
             <string name="Source"><![CDATA[--!strict
@@ -23169,7 +23664,7 @@ return AbyssAtmosphere
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="75">
+        <Item class="ModuleScript" referent="76">
           <Properties>
             <string name="Name">AbyssHUD</string>
             <string name="Source"><![CDATA[--!strict
@@ -23807,7 +24302,840 @@ return AbyssHUD
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="76">
+        <Item class="ModuleScript" referent="77">
+          <Properties>
+            <string name="Name">ActionCamera</string>
+            <string name="Source"><![CDATA[--!strict
+-- One owner for camera feel. The default Roblox camera stays in charge of movement;
+-- this module only adds a speed lens, a short shake, a hit-stop hold and the dramatic
+-- framing beat for a rare find. It yields to the cutscene controller, which owns the
+-- camera while a cutscene runs, and it restores every value it changed.
+--
+-- No reward, roll or save reads this module.
+
+local GuiService = game:GetService("GuiService")
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared") :: Folder
+local Showcase = require(Shared:WaitForChild("Showcase"))
+
+local player = Players.LocalPlayer
+
+local ActionCamera = {}
+
+local started = false
+local connection: RBXScriptConnection? = nil
+local baseFov = 70
+local currentFov = 70
+local fovKickUntil = 0
+local fovKickAmount = 0
+
+type Shake = {
+	amplitude: number,
+	duration: number,
+	frequency: number,
+	started: number,
+}
+
+local shake: Shake? = nil
+local freezeUntil = 0
+local freezeToken = 0
+
+type Focus = {
+	target: Vector3,
+	duration: number,
+	started: number,
+}
+
+local focus: Focus? = nil
+local savedType: Enum.CameraType? = nil
+local savedCFrame: CFrame? = nil
+local savedFov: number? = nil
+
+local function camera(): Camera?
+	return workspace.CurrentCamera
+end
+
+local function reduced_motion(): boolean
+	return GuiService.ReducedMotionEnabled
+end
+
+local function busy(): boolean
+	return player:GetAttribute("CutsceneActive") == true
+end
+
+local function restore_camera(cam: Camera): ()
+	if savedCFrame then
+		cam.CFrame = savedCFrame
+	end
+	if savedFov then
+		cam.FieldOfView = savedFov
+	end
+	if savedType then
+		cam.CameraType = savedType
+	end
+	savedType = nil
+	savedCFrame = nil
+	savedFov = nil
+end
+
+local function begin_scriptable(cam: Camera): ()
+	if not savedCFrame then
+		savedCFrame = cam.CFrame
+		savedType = cam.CameraType
+		savedFov = cam.FieldOfView
+		cam.CameraType = Enum.CameraType.Scriptable
+	end
+end
+
+local function settle_focus(cam: Camera): ()
+	if not focus then
+		return
+	end
+	local elapsed = os.clock() - focus.started
+	local duration = math.max(0.3, focus.duration)
+	local t = math.clamp(elapsed / duration, 0, 1)
+	-- A gentle push-in with a 40 degree arc. The player keeps their place; only the
+	-- lens moves, so the reveal never touches a reward or a cooldown.
+	local ease = 1 - (1 - t) ^ 3
+	local angle = math.rad(20 + ease * 40)
+	local radius = 24 - ease * 7
+	local height = 8 - ease * 2
+	local target = focus.target
+	cam.CFrame = CFrame.lookAt(
+		target + Vector3.new(math.cos(angle) * radius, height, math.sin(angle) * radius),
+		target + Vector3.new(0, 1.2, 0)
+	)
+	if t >= 1 then
+		focus = nil
+		restore_camera(cam)
+	end
+end
+
+local function apply_offset(character: Model?)
+	if busy() then
+		return
+	end
+	if not humanoid then
+		return
+	end
+	local state = shake
+	if not state then
+		humanoid.CameraOffset = Vector3.zero
+		return
+	end
+	local elapsed = os.clock() - state.started
+	if elapsed >= state.duration then
+		shake = nil
+		humanoid.CameraOffset = Vector3.zero
+		return
+	end
+	local offset = Showcase.shake_offset(elapsed, state.duration, state.amplitude, state.frequency)
+	humanoid.CameraOffset = Vector3.new(offset.x, offset.y, offset.z)
+end
+
+local function render(delta: number): ()
+	local cam = camera()
+	if not cam then
+		return
+	end
+
+	if focus and busy() then
+		-- A cutscene took the camera. Give it back at once instead of fighting it.
+		focus = nil
+		restore_camera(cam)
+	end
+
+	local character = player.Character
+	apply_offset(character)
+
+	if not focus then
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		local speed = 0
+		if humanoid and root and root:IsA("BasePart") then
+			local horizontal = Vector3.new(root.AssemblyLinearVelocity.X, 0, root.AssemblyLinearVelocity.Z)
+			speed = horizontal.Magnitude
+			if humanoid.MoveDirection.Magnitude < 0.05 then
+				speed *= 0.25
+			end
+		end
+		local now = os.clock()
+		local kick = if now < fovKickUntil then fovKickAmount * math.clamp((fovKickUntil - now) / 0.25, 0, 1) else 0
+		local target = Showcase.fov_for_speed(speed, baseFov) + kick
+		local blend = 1 - math.exp(-delta * 5.5)
+		currentFov += (target - currentFov) * blend
+		if math.abs(currentFov - cam.FieldOfView) > 0.01 and cam.CameraType ~= Enum.CameraType.Scriptable then
+			cam.FieldOfView = currentFov
+		end
+	end
+
+	if focus then
+		begin_scriptable(cam)
+		settle_focus(cam)
+	end
+end
+
+function ActionCamera.start(): ()
+	if started then
+		return
+	end
+	started = true
+	baseFov = if camera() then (camera() :: Camera).FieldOfView else 70
+	currentFov = baseFov
+	connection = RunService.RenderStepped:Connect(function(delta)
+		render(delta)
+	end)
+end
+
+-- A short punch on the lens. `amplitude` is in studs of CameraOffset, the same unit
+-- the old hit-feedback path used.
+function ActionCamera.shake(amplitude: number, duration: number, frequency: number): ()
+	if reduced_motion() then
+		amplitude *= 0.25
+	end
+	local now = os.clock()
+	if shake and now - shake.started < shake.duration * 0.5 then
+		-- Do not stack two shakes into one jitter.
+		return
+	end
+	shake = {
+		amplitude = math.clamp(amplitude, 0, 0.3),
+		duration = math.clamp(duration, 0.08, 0.5),
+		frequency = math.clamp(frequency, 8, 60),
+		started = now,
+	}
+end
+
+-- A 20-34 ms hold on the lens sells an impact without pausing the server. It yields to
+-- a cutscene and restores the previous camera type.
+function ActionCamera.hitstop(duration: number): ()
+	if reduced_motion() or busy() then
+		return
+	end
+	local cam = camera()
+	if not cam or cam.CameraType == Enum.CameraType.Scriptable then
+		return
+	end
+	freezeToken += 1
+	local token = freezeToken
+	freezeUntil = os.clock() + math.clamp(duration, 0.012, 0.05)
+	begin_scriptable(cam)
+	task.delay(freezeUntil - os.clock(), function()
+		if token ~= freezeToken then
+			return
+		end
+		local live = camera()
+		if live and not focus and not busy() then
+			restore_camera(live)
+		end
+	end)
+end
+
+function ActionCamera.kick(amount: number, duration: number): ()
+	fovKickAmount = math.clamp(amount, 0, 18)
+	fovKickUntil = os.clock() + math.clamp(duration, 0.1, 0.6)
+end
+
+-- Dramatic framing for a rare find. Returns false when another system owns the camera
+-- or the player asked for reduced motion, so the caller can skip the beat cleanly.
+function ActionCamera.focus_on(target: Vector3, duration: number): boolean
+	if reduced_motion() or busy() then
+		return false
+	end
+	local cam = camera()
+	if not cam then
+		return false
+	end
+	if focus then
+		focus = nil
+		restore_camera(cam)
+	end
+	if cam.CameraType == Enum.CameraType.Scriptable then
+		-- A cutscene or a mythical orbit is in charge.
+		return false
+	end
+	begin_scriptable(cam)
+	focus = {
+		target = target,
+		duration = math.clamp(duration, 0.8, 3),
+		started = os.clock(),
+	}
+	return true
+end
+
+function ActionCamera.release(): ()
+	local cam = camera()
+	focus = nil
+	shake = nil
+	fovKickUntil = 0
+	if cam then
+		restore_camera(cam)
+		cam.FieldOfView = baseFov
+		currentFov = baseFov
+	end
+	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		humanoid.CameraOffset = Vector3.zero
+	end
+end
+
+function ActionCamera.stop(): ()
+	started = false
+	if connection then
+		connection:Disconnect()
+		connection = nil
+	end
+	ActionCamera.release()
+end
+
+return ActionCamera
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="78">
+          <Properties>
+            <string name="Name">ArcadeHUD</string>
+            <string name="Source"><![CDATA[--!strict
+-- A compact arcade strip under the existing stats panel: LUCK, DEPTH and STREAK.
+-- It never draws in the middle of the screen and it hides while a rare reveal or a
+-- cutscene runs. All numbers are local copies of server attributes; this module
+-- writes nothing back.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
+local Showcase = require(Shared:WaitForChild("Showcase"))
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local ArcadeHUD = {}
+
+type Chip = {
+	frame: Frame,
+	value: TextLabel,
+	label: TextLabel,
+	stroke: UIStroke,
+	scale: UIScale,
+	tween: NumberValue,
+}
+
+local started = false
+local screen: ScreenGui? = nil
+local root: Frame? = nil
+local luckChip: Chip? = nil
+local depthChip: Chip? = nil
+local streakChip: Chip? = nil
+local connections: { RBXScriptConnection } = {}
+local streak = 0
+local lastFindClock = 0
+local lastSerial = 0
+local hudEnabled = false
+
+local INK = Color3.fromRGB(10, 14, 24)
+local MUTED = Color3.fromRGB(150, 175, 190)
+local WHITE = Color3.fromRGB(238, 244, 248)
+
+local function connect(signal: RBXScriptSignal, handler: (...any) -> ()): ()
+	table.insert(connections, signal:Connect(handler))
+end
+
+local function rgb(values: { number }): Color3
+	return Color3.fromRGB(values[1], values[2], values[3])
+end
+
+local function number_attribute(name: string, fallback: number): number
+	local value = player:GetAttribute(name)
+	if typeof(value) == "number" then
+		return value
+	end
+	return fallback
+end
+
+local function make_chip(parent: Instance, name: string, x: number, width: number): Chip
+	local frame = Instance.new("Frame")
+	frame.Name = name
+	frame.Position = UDim2.fromOffset(x, 0)
+	frame.Size = UDim2.fromOffset(width, 40)
+	frame.BackgroundColor3 = INK
+	frame.BackgroundTransparency = 0.18
+	frame.BorderSizePixel = 0
+	frame.Parent = parent
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 10)
+	corner.Parent = frame
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = MUTED
+	stroke.Transparency = 0.6
+	stroke.Thickness = 1
+	stroke.Parent = frame
+	local scale = Instance.new("UIScale")
+	scale.Parent = frame
+	local label = Instance.new("TextLabel")
+	label.Name = "ChipName"
+	label.Position = UDim2.fromOffset(9, 3)
+	label.Size = UDim2.new(1, -12, 0, 12)
+	label.BackgroundTransparency = 1
+	label.Font = Enum.Font.GothamBold
+	label.Text = name
+	label.TextColor3 = MUTED
+	label.TextSize = 9
+	label.TextXAlignment = Enum.TextXAlignment.Left
+	label.Parent = frame
+	local value = Instance.new("TextLabel")
+	value.Name = "ChipValue"
+	value.Position = UDim2.fromOffset(9, 15)
+	value.Size = UDim2.new(1, -12, 0, 21)
+	value.BackgroundTransparency = 1
+	value.Font = Enum.Font.GothamBold
+	value.Text = "—"
+	value.TextColor3 = WHITE
+	value.TextSize = 15
+	value.TextXAlignment = Enum.TextXAlignment.Left
+	value.Parent = frame
+	local tween = Instance.new("NumberValue")
+	tween.Value = 0
+	tween.Parent = frame
+	return {
+		frame = frame,
+		value = value,
+		label = label,
+		stroke = stroke,
+		scale = scale,
+		tween = tween,
+	}
+end
+
+local function pop(chip: Chip): ()
+	chip.scale.Scale = 1.09
+	TweenService:Create(chip.scale, TweenInfo.new(0.24, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+end
+
+local function animate(chip: Chip, value: number, format: (number) -> string): ()
+	if math.abs(chip.tween.Value - value) < 0.005 then
+		chip.value.Text = format(value)
+		return
+	end
+	TweenService:Create(chip.tween, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Value = value,
+	}):Play()
+	pop(chip)
+end
+
+local function set_luck(luck: number): ()
+	local chip = luckChip
+	if not chip then
+		return
+	end
+	local tier = Showcase.luck_tier(luck)
+	local color = rgb(tier.color)
+	chip.stroke.Color = color
+	chip.stroke.Transparency = 0.25
+	chip.label.TextColor3 = color
+	chip.label.Text = string.upper(if tier.label == "FOUND" then "STEADY" else tier.label) .. " LUCK"
+	animate(chip, luck, function(value: number): string
+		return string.format("x%.2f", value)
+	end)
+end
+
+local function set_depth(depth: number): ()
+	local chip = depthChip
+	if not chip then
+		return
+	end
+	chip.stroke.Color = if depth >= 100 then Color3.fromRGB(255, 140, 96) else MUTED
+	chip.stroke.Transparency = if depth >= 100 then 0.35 else 0.6
+	animate(chip, depth, function(value: number): string
+		return string.format("%dm", math.floor(value))
+	end)
+end
+
+local function set_streak(count: number): ()
+	local chip = streakChip
+	if not chip then
+		return
+	end
+	if count <= 1 then
+		chip.value.Text = "—"
+		chip.stroke.Color = MUTED
+		chip.stroke.Transparency = 0.7
+		return
+	end
+	local tier = Showcase.tier_for_rarity(if count >= 8 then "Transcendent" elseif count >= 5 then "Legendary" elseif count >= 3 then "Epic" else "Rare")
+	chip.stroke.Color = rgb(tier.color)
+	chip.stroke.Transparency = 0.2
+	chip.label.TextColor3 = rgb(tier.color)
+	chip.value.Text = string.format("x%d", count)
+	pop(chip)
+end
+
+local function refresh_visible(): ()
+	if not root then
+		return
+	end
+	local reveal = player:GetAttribute("RevealActive") == true
+	local cutscene = player:GetAttribute("CutsceneActive") == true
+	root.Visible = hudEnabled and not reveal and not cutscene
+end
+
+function ArcadeHUD.start(): ()
+	if started then
+		return
+	end
+	started = true
+
+	local hud = playerGui:WaitForChild("HiddenGemsHUD", 10)
+	screen = Instance.new("ScreenGui")
+	screen.Name = "HiddenGemsArcade"
+	screen.ResetOnSpawn = false
+	screen.IgnoreGuiInset = false
+	screen.DisplayOrder = 12
+	screen.Parent = playerGui
+
+	root = Instance.new("Frame")
+	root.Name = "Chips"
+	root.Position = UDim2.fromOffset(24, 302)
+	root.Size = UDim2.fromOffset(300, 40)
+	root.BackgroundTransparency = 1
+	root.Visible = false
+	root.Parent = screen
+
+	luckChip = make_chip(root, "LUCK", 0, 112)
+	depthChip = make_chip(root, "DEPTH", 118, 82)
+	streakChip = make_chip(root, "STREAK", 206, 94)
+
+	-- The NumberValue is the single source for the digits, so a tween and an attribute
+	-- change cannot fight over the text.
+	local function bind(chip: Chip, format: (number) -> string)
+		chip.tween.Changed:Connect(function()
+			chip.value.Text = format(chip.tween.Value)
+		end)
+	end
+	bind(luckChip, function(value: number): string
+		return string.format("x%.2f", value)
+	end)
+	bind(depthChip, function(value: number): string
+		return string.format("%dm", math.floor(value))
+	end)
+
+	connect(player:GetAttributeChangedSignal("LuckBonus"), function()
+		set_luck(number_attribute("LuckBonus", 1))
+	end)
+	connect(player:GetAttributeChangedSignal("DepthLevel"), function()
+		set_depth(number_attribute("DepthLevel", 0))
+	end)
+	connect(player:GetAttributeChangedSignal("RevealActive"), refresh_visible)
+	connect(player:GetAttributeChangedSignal("CutsceneActive"), refresh_visible)
+	connect(player:GetAttributeChangedSignal("LastFindEvent"), function()
+		local raw = player:GetAttribute("LastFindEvent")
+		if typeof(raw) ~= "string" then
+			return
+		end
+		local serial = tonumber(string.match(raw, "^(%d+)|") or "")
+		if not serial or serial == lastSerial then
+			return
+		end
+		lastSerial = serial
+		streak += 1
+		lastFindClock = os.clock()
+		set_streak(streak)
+	end)
+
+	-- One cheap heartbeat only resets the streak; it does no other work.
+	connect(RunService.Heartbeat, function()
+		if streak > 0 and os.clock() - lastFindClock > 9 then
+			streak = 0
+			set_streak(0)
+		end
+	end)
+
+	if hud and hud:IsA("ScreenGui") then
+		hudEnabled = hud.Enabled
+		connect(hud:GetPropertyChangedSignal("Enabled"), function()
+			hudEnabled = hud.Enabled
+			refresh_visible()
+		end)
+	end
+
+	-- Populate before the panel appears so the first numbers do not ease from zero.
+	set_luck(number_attribute("LuckBonus", 1))
+	set_depth(number_attribute("DepthLevel", 0))
+	if luckChip then
+		luckChip.tween.Value = number_attribute("LuckBonus", 1)
+	end
+	if depthChip then
+		depthChip.tween.Value = number_attribute("DepthLevel", 0)
+	end
+	set_streak(0)
+	refresh_visible()
+end
+
+function ArcadeHUD.stop(): ()
+	started = false
+	for _, connection in connections do
+		connection:Disconnect()
+	end
+	connections = {}
+	if screen then
+		screen:Destroy()
+		screen = nil
+	end
+	root = nil
+	luckChip = nil
+	depthChip = nil
+	streakChip = nil
+end
+
+return ArcadeHUD
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="79">
+          <Properties>
+            <string name="Name">BiomeDirector</string>
+            <string name="Source"><![CDATA[--!strict
+-- Smooth zone grade. DayNight, DepthAtmosphere and AbyssAtmosphere keep their ownership
+-- of fog, ambient and the sun; this module adds only its own colour correction, bloom,
+-- an accent glow ring under the player and a low-rate ambient particle family.
+--
+-- Every value is cosmetic and client-local. Nothing here reads or writes a reward.
+
+local Lighting = game:GetService("Lighting")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
+local Showcase = require(Shared:WaitForChild("Showcase"))
+
+local player = Players.LocalPlayer
+
+local BiomeDirector = {}
+
+local started = false
+local grade: ColorCorrectionEffect? = nil
+local bloom: BloomEffect? = nil
+local glow: Part? = nil
+local ambient: Part? = nil
+local emitter: ParticleEmitter? = nil
+local current = Showcase.zone("neutral")
+local target = Showcase.zone("neutral")
+local targetKey = "neutral"
+local particleKey = "mote"
+local accumulator = 0
+local connection: RBXScriptConnection? = nil
+
+local TEXTURES: { [string]: string } = {
+	mote = "rbxasset://textures/particles/sparkles_main.dds",
+	ember = "rbxasset://textures/particles/fire_main.dds",
+	bubble = "rbxasset://textures/particles/sparkles_main.dds",
+}
+
+local function color(values: { number }): Color3
+	return Color3.fromRGB(values[1], values[2], values[3])
+end
+
+local function make_effect(name: string): ColorCorrectionEffect
+	local effect = Instance.new("ColorCorrectionEffect")
+	effect.Name = name
+	effect.Enabled = true
+	effect.Parent = Lighting
+	return effect
+end
+
+local function make_bloom(): BloomEffect
+	local effect = Instance.new("BloomEffect")
+	effect.Name = "HiddenGemsShowcaseBloom"
+	effect.Enabled = true
+	effect.Parent = Lighting
+	return effect
+end
+
+local function make_glow(): Part
+	local part = Instance.new("Part")
+	part.Name = "HiddenGemsAccentGlow"
+	part.Shape = Enum.PartType.Cylinder
+	part.Size = Vector3.new(0.08, 8, 8)
+	part.Material = Enum.Material.Neon
+	part.Color = color(current.accent)
+	part.Transparency = 0.72
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanQuery = false
+	part.CanTouch = false
+	part.CastShadow = false
+	part.Parent = workspace
+	return part
+end
+
+local function make_ambient(): (Part, ParticleEmitter)
+	local part = Instance.new("Part")
+	part.Name = "HiddenGemsAmbientMotes"
+	part.Size = Vector3.new(0.1, 0.1, 0.1)
+	part.Transparency = 1
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanQuery = false
+	part.CanTouch = false
+	part.CastShadow = false
+	part.Parent = workspace
+	local particles = Instance.new("ParticleEmitter")
+	particles.Name = "ZoneMotes"
+	particles.Texture = TEXTURES[current.particle]
+	particles.Rate = current.particleRate
+	particles.Lifetime = NumberRange.new(2.2, 4.2)
+	particles.Speed = NumberRange.new(current.particleSpeed * 0.4, current.particleSpeed)
+	particles.SpreadAngle = Vector2.new(70, 70)
+	particles.Size = NumberSequence.new(0.16)
+	particles.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.55),
+		NumberSequenceKeypoint.new(0.7, 0.75),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	particles.Color = ColorSequence.new(color(current.accent))
+	particles.LightEmission = 0.7
+	particles.LightInfluence = 0.2
+	particles.Parent = part
+	return part, particles
+end
+
+local function read_key(): string
+	local territory = player:GetAttribute("Territory")
+	local zone = player:GetAttribute("Zone")
+	local abyss = player:GetAttribute("AbyssZone")
+	local submerged = player:GetAttribute("Submerged") == true
+	return Showcase.zone_for(
+		if type(territory) == "string" then territory else nil,
+		if type(zone) == "string" then zone else nil,
+		if type(abyss) == "string" then abyss else nil,
+		submerged
+	)
+end
+
+local function apply(style: Showcase.Style): ()
+	if grade then
+		grade.TintColor = color(style.tint)
+		grade.Saturation = style.saturation
+		grade.Contrast = style.contrast
+		grade.Brightness = style.brightness
+	end
+	if bloom then
+		bloom.Intensity = style.bloomIntensity
+		bloom.Size = style.bloomSize
+		bloom.Threshold = style.bloomThreshold
+	end
+	if glow then
+		glow.Color = color(style.accent)
+		glow.Transparency = 1 - style.glow
+	end
+	if emitter then
+		emitter.Color = ColorSequence.new(color(style.accent))
+		emitter.Rate = style.particleRate
+		emitter.Speed = NumberRange.new(style.particleSpeed * 0.4, style.particleSpeed)
+		local texture = TEXTURES[style.particle]
+		if texture and emitter.Texture ~= texture then
+			emitter.Texture = texture
+		end
+	end
+end
+
+local function follow(): ()
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not root or not root:IsA("BasePart") then
+		if glow then
+			glow.Transparency = 1
+		end
+		if ambient then
+			ambient.Position = Vector3.new(0, -500, 0)
+		end
+		return
+	end
+	local submerged = player:GetAttribute("Submerged") == true
+	if glow then
+		glow.CFrame = CFrame.new(root.Position - Vector3.new(0, 2.75, 0)) * CFrame.Angles(0, 0, math.rad(90))
+		glow.Transparency = if submerged then 1 else 0.72 + math.sin(os.clock() * 2.2) * 0.06
+	end
+	if ambient then
+		ambient.Position = root.Position + Vector3.new(0, 6, 0)
+	end
+end
+
+local function tick(delta: number): ()
+	local key = read_key()
+	if key ~= targetKey then
+		targetKey = key
+		target = Showcase.zone(key)
+		Lighting:SetAttribute("ShowcaseZone", key)
+	end
+	local blend = 1 - math.exp(-delta * 2.6)
+	current = Showcase.blend(current, target, blend)
+	apply(current)
+	follow()
+	accumulator += delta
+	if accumulator >= 0.25 then
+		accumulator = 0
+	end
+end
+
+function BiomeDirector.start(): ()
+	if started then
+		return
+	end
+	started = true
+	targetKey = read_key()
+	current = Showcase.zone(targetKey)
+	target = current
+	grade = make_effect("HiddenGemsShowcaseGrade")
+	bloom = make_bloom()
+	glow = make_glow()
+	local part, particles = make_ambient()
+	ambient = part
+	emitter = particles
+	Lighting:SetAttribute("ShowcaseZone", targetKey)
+	apply(current)
+	connection = RunService.RenderStepped:Connect(tick)
+end
+
+function BiomeDirector.stop(): ()
+	started = false
+	if connection then
+		connection:Disconnect()
+		connection = nil
+	end
+	if grade then
+		grade:Destroy()
+		grade = nil
+	end
+	if bloom then
+		bloom:Destroy()
+		bloom = nil
+	end
+	if glow then
+		glow:Destroy()
+		glow = nil
+	end
+	if ambient then
+		ambient:Destroy()
+		ambient = nil
+	end
+	emitter = nil
+end
+
+function BiomeDirector.zone_key(): string
+	return targetKey
+end
+
+return BiomeDirector
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="80">
           <Properties>
             <string name="Name">CardDeck</string>
             <string name="Source"><![CDATA[--!strict
@@ -24516,7 +25844,7 @@ return CardDeck
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="77">
+        <Item class="ModuleScript" referent="81">
           <Properties>
             <string name="Name">CharacterIK</string>
             <string name="Source"><![CDATA[--!strict
@@ -24778,7 +26106,7 @@ return CharacterIK
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="78">
+        <Item class="ModuleScript" referent="82">
           <Properties>
             <string name="Name">CutsceneController</string>
             <string name="Source"><![CDATA[--!strict
@@ -25151,7 +26479,7 @@ return CutsceneController
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="79">
+        <Item class="ModuleScript" referent="83">
           <Properties>
             <string name="Name">DepthAtmosphere</string>
             <string name="Source"><![CDATA[--!strict
@@ -25400,7 +26728,7 @@ return DepthAtmosphere
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="80">
+        <Item class="ModuleScript" referent="84">
           <Properties>
             <string name="Name">FieldGuide</string>
             <string name="Source"><![CDATA[--!strict
@@ -26654,7 +27982,7 @@ return {
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="81">
+        <Item class="ModuleScript" referent="85">
           <Properties>
             <string name="Name">HitFeedback</string>
             <string name="Source"><![CDATA[--!strict
@@ -26664,11 +27992,11 @@ return {
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local Juice = require(Shared:WaitForChild("Juice"))
+local ActionCamera = require(script.Parent:WaitForChild("ActionCamera"))
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -26706,8 +28034,6 @@ flashGradient.Parent = flash
 local HitFeedback = {}
 local lastSerial = ""
 local connection: RBXScriptConnection? = nil
-local activeShake = false
-local freezeToken = 0
 
 local function material_color(material: string): Color3
 	local cue = Juice.material_cue(material)
@@ -26771,62 +28097,6 @@ local function impact_glyph(position: Vector3, power: number, material: string, 
 	end)
 end
 
--- A true server-side world pause is not safe in a shared Roblox server, so the local
--- hit-stop holds the camera lens for the authored 18-34 ms. This is the client-side
--- freeze that makes a hit read as impact rather than only as a flash; it yields to a
--- cutscene, which owns the camera itself.
-local function freeze_camera(duration: number): ()
-	local camera = workspace.CurrentCamera
-	if not camera or camera.CameraType == Enum.CameraType.Scriptable then
-		return
-	end
-	if player:GetAttribute("CutsceneActive") == true then
-		return
-	end
-	freezeToken += 1
-	local token = freezeToken
-	local previousType = camera.CameraType
-	camera.CameraType = Enum.CameraType.Scriptable
-	task.delay(duration, function()
-		if token ~= freezeToken or not camera.Parent then
-			return
-		end
-		if camera.CameraType == Enum.CameraType.Scriptable and player:GetAttribute("CutsceneActive") ~= true then
-			camera.CameraType = previousType
-		end
-	end)
-end
-
-local function shake_camera(amplitude: number, duration: number, frequency: number)
-	local character = player.Character
-	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	if not humanoid or player:GetAttribute("CutsceneActive") == true then
-		return
-	end
-	if activeShake then
-		return
-	end
-	activeShake = true
-	local start = os.clock()
-	local connectionShake: RBXScriptConnection
-	connectionShake = RunService.RenderStepped:Connect(function()
-		local elapsed = os.clock() - start
-		if elapsed >= duration or not humanoid.Parent then
-			humanoid.CameraOffset = Vector3.zero
-			connectionShake:Disconnect()
-			activeShake = false
-			return
-		end
-		local falloff = 1 - elapsed / duration
-		local phase = os.clock() * frequency
-		humanoid.CameraOffset = Vector3.new(
-			math.sin(phase * 1.7) * amplitude * falloff,
-			math.cos(phase * 2.1) * amplitude * 0.7 * falloff,
-			math.sin(phase * 2.9) * amplitude * 0.35 * falloff
-		)
-	end)
-end
-
 local function fade_flash(color: Color3, duration: number)
 	flash.BackgroundColor3 = color
 	flashGradient.Color = ColorSequence.new({
@@ -26858,9 +28128,9 @@ local function handle(event: string)
 	local color = material_color(material)
 	local hitstop = Juice.hitstop(power)
 	local shake = Juice.shake(power, rarity)
-	freeze_camera(hitstop)
+	ActionCamera.hitstop(hitstop)
 	fade_flash(color, hitstop)
-	shake_camera(math.clamp(amplitude * 0.045, 0.015, 0.09), shake.duration, shake.frequency)
+	ActionCamera.shake(math.clamp(amplitude * 0.045, 0.015, 0.09), shake.duration, shake.frequency)
 	impact_glyph(Vector3.new(x, y, z), power, material, rarity)
 end
 
@@ -26888,7 +28158,7 @@ return HitFeedback
 ]]></string>
           </Properties>
         </Item>
-        <Item class="LocalScript" referent="82">
+        <Item class="LocalScript" referent="86">
           <Properties>
             <string name="Name">Main</string>
             <string name="Source"><![CDATA[--!strict
@@ -26919,6 +28189,12 @@ local AbyssHUD = require(script.Parent:WaitForChild("AbyssHUD"))
 local MuseNameplates = require(script.Parent:WaitForChild("MuseNameplates"))
 local MythicalReveal = require(script.Parent:WaitForChild("MythicalReveal"))
 local PartyTrail = require(script.Parent:WaitForChild("PartyTrail"))
+local ActionCamera = require(script.Parent:WaitForChild("ActionCamera"))
+local ArcadeHUD = require(script.Parent:WaitForChild("ArcadeHUD"))
+local BiomeDirector = require(script.Parent:WaitForChild("BiomeDirector"))
+local MotionJuice = require(script.Parent:WaitForChild("MotionJuice"))
+local RarityReveal = require(script.Parent:WaitForChild("RarityReveal"))
+local SignGlow = require(script.Parent:WaitForChild("SignGlow"))
 local PickaxeAnimator = require(script.Parent:WaitForChild("PickaxeAnimator"))
 local StartScreen = require(script.Parent:WaitForChild("StartScreen"))
 local ToolAnimator = require(script.Parent:WaitForChild("ToolAnimator"))
@@ -28776,6 +30052,8 @@ build_collection(currentTerritory)
 update_hint(currentTerritory)
 refresh()
 PickaxeAnimator.start(player)
+ActionCamera.start()
+MotionJuice.start()
 CardDeck.start()
 CharacterIK.start()
 CutsceneController.start()
@@ -28789,6 +30067,10 @@ AbyssHUD.start()
 	ToolAnimator.start()
 VehicleControls.start()
 ZoneSoundscape.start()
+BiomeDirector.start()
+SignGlow.start()
+RarityReveal.start()
+ArcadeHUD.start()
 FieldGuide.start()
 MiningRhythm.start()
 
@@ -28834,7 +30116,7 @@ end
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="83">
+        <Item class="ModuleScript" referent="87">
           <Properties>
             <string name="Name">MiningRhythm</string>
             <string name="Source"><![CDATA[--!strict
@@ -29010,7 +30292,159 @@ return MiningRhythm
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="84">
+        <Item class="ModuleScript" referent="88">
+          <Properties>
+            <string name="Name">MotionJuice</string>
+            <string name="Source"><![CDATA[--!strict
+-- Snappy body motion on the local character: a small squash on landing, a stretch on
+-- take-off and a dust puff at the feet. It scales only the Humanoid body scales, so it
+-- never touches velocity, health, the server or another player.
+--
+-- Restores every captured scale on respawn and on stop.
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+
+local MotionJuice = {}
+
+local started = false
+local connections: { RBXScriptConnection } = {}
+local stateConnection: RBXScriptConnection? = nil
+local bound: Humanoid? = nil
+local baseWidth = 1
+local baseHeight = 1
+local baseDepth = 1
+local token = 0
+
+local function dust(position: Vector3): ()
+	local anchor = Instance.new("Part")
+	anchor.Name = "LandingDust"
+	anchor.Size = Vector3.new(0.1, 0.1, 0.1)
+	anchor.Transparency = 1
+	anchor.Anchored = true
+	anchor.CanCollide = false
+	anchor.CanQuery = false
+	anchor.CanTouch = false
+	anchor.CastShadow = false
+	anchor.Position = position
+	anchor.Parent = workspace
+	local emitter = Instance.new("ParticleEmitter")
+	emitter.Name = "Dust"
+	emitter.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+	emitter.Rate = 0
+	emitter.Lifetime = NumberRange.new(0.3, 0.55)
+	emitter.Speed = NumberRange.new(3, 7)
+	emitter.SpreadAngle = Vector2.new(85, 85)
+	emitter.Size = NumberSequence.new(0.28)
+	emitter.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.35),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	emitter.Color = ColorSequence.new(Color3.fromRGB(226, 236, 240))
+	emitter.LightEmission = 0.2
+	emitter.Parent = anchor
+	emitter:Emit(14)
+	task.delay(0.7, function()
+		anchor:Destroy()
+	end)
+end
+
+local function bind(character: Model): ()
+	local humanoid = character:WaitForChild("Humanoid", 8)
+	if not humanoid or not humanoid:IsA("Humanoid") then
+		return
+	end
+	token += 1
+	local myToken = token
+	if stateConnection then
+		stateConnection:Disconnect()
+		stateConnection = nil
+	end
+	bound = humanoid
+	baseWidth = humanoid.WidthScale
+	baseHeight = humanoid.HeightScale
+	baseDepth = humanoid.DepthScale
+
+	local function shape(width: number, height: number, duration: number): ()
+		TweenService:Create(humanoid, TweenInfo.new(duration, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			WidthScale = baseWidth * width,
+			HeightScale = baseHeight * height,
+			DepthScale = baseDepth * width,
+		}):Play()
+	end
+
+	local function settle(): ()
+		task.delay(0.2, function()
+			if myToken ~= token or not humanoid.Parent then
+				return
+			end
+			TweenService:Create(humanoid, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+				WidthScale = baseWidth,
+				HeightScale = baseHeight,
+				DepthScale = baseDepth,
+			}):Play()
+		end)
+	end
+
+	stateConnection = humanoid.StateChanged:Connect(function(_, new)
+		if myToken ~= token or not humanoid.Parent then
+			return
+		end
+		if new == Enum.HumanoidStateType.Jumping then
+			shape(0.97, 1.06, 0.1)
+			settle()
+		elseif new == Enum.HumanoidStateType.Landed then
+			local root = character:FindFirstChild("HumanoidRootPart")
+			if root and root:IsA("BasePart") then
+				local speed = Vector3.new(root.AssemblyLinearVelocity.X, 0, root.AssemblyLinearVelocity.Z).Magnitude
+				if speed > 12 then
+					dust(root.Position - Vector3.new(0, 2.4, 0))
+				end
+			end
+			shape(1.06, 0.9, 0.09)
+			settle()
+		end
+	end)
+end
+
+function MotionJuice.start(): ()
+	if started then
+		return
+	end
+	started = true
+	local character = player.Character
+	if character then
+		bind(character)
+	end
+	table.insert(connections, player.CharacterAdded:Connect(bind))
+end
+
+function MotionJuice.stop(): ()
+	started = false
+	token += 1
+	if stateConnection then
+		stateConnection:Disconnect()
+		stateConnection = nil
+	end
+	for _, connection in connections do
+		connection:Disconnect()
+	end
+	connections = {}
+	if bound and bound.Parent then
+		bound.WidthScale = baseWidth
+		bound.HeightScale = baseHeight
+		bound.DepthScale = baseDepth
+	end
+	bound = nil
+end
+
+return MotionJuice
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="89">
           <Properties>
             <string name="Name">MuseNameplates</string>
             <string name="Source"><![CDATA[--!strict
@@ -29097,7 +30531,7 @@ return MuseNameplates
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="85">
+        <Item class="ModuleScript" referent="90">
           <Properties>
             <string name="Name">MythicalReveal</string>
             <string name="Source"><![CDATA[--!strict
@@ -29164,7 +30598,7 @@ return MythicalReveal
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="86">
+        <Item class="ModuleScript" referent="91">
           <Properties>
             <string name="Name">PartyTrail</string>
             <string name="Source"><![CDATA[--!strict
@@ -29387,7 +30821,7 @@ return PartyTrail
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="87">
+        <Item class="ModuleScript" referent="92">
           <Properties>
             <string name="Name">PickaxeAnimator</string>
             <string name="Source"><![CDATA[--!strict
@@ -29691,7 +31125,919 @@ return PickaxeAnimator
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="88">
+        <Item class="ModuleScript" referent="93">
+          <Properties>
+            <string name="Name">RarityReveal</string>
+            <string name="Source"><![CDATA[--!strict
+-- The escalation beat for a rare vein. The server already owns the roll and the gem is
+-- already in the save; this module only performs the reveal.
+--
+-- Beats: signal -> climbing one-in-X odds and luck/power/depth readout -> burst ->
+-- name and rarity badge -> continue. First-time finds keep the portrait discovery card
+-- from Main.client and skip this sequence, so the two reveals never stack.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
+local Mining = require(Shared:WaitForChild("Mining"))
+local Showcase = require(Shared:WaitForChild("Showcase"))
+local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
+local ActionCamera = require(script.Parent:WaitForChild("ActionCamera"))
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local RarityReveal = {}
+
+local started = false
+local connection: RBXScriptConnection? = nil
+local activeToken = 0
+local ui: ScreenGui? = nil
+local audioFolder: Folder? = nil
+local sounds: { Sound } = {}
+
+local WHITE = Color3.fromRGB(242, 248, 252)
+local INK = Color3.fromRGB(8, 10, 18)
+local MUTED = Color3.fromRGB(176, 194, 210)
+
+local function rgb(values: { number }): Color3
+	return Color3.fromRGB(values[1], values[2], values[3])
+end
+
+local function number_attribute(name: string, fallback: number): number
+	local value = player:GetAttribute(name)
+	if typeof(value) == "number" then
+		return value
+	end
+	return fallback
+end
+
+local function weights_for_player(): { [string]: number }
+	local index = player:GetAttribute("DepthTier")
+	local deep = Showcase.deep_tier(if typeof(index) == "number" then index else nil)
+	local raw = Mining.weights(deep)
+	local copy: { [string]: number } = {}
+	for key, value in raw do
+		copy[key] = value
+	end
+	return copy
+end
+
+local function play_sound(parent: Instance, speed: number, volume: number): ()
+	local cue = SoundAssets.cue("Discovery")
+	local sound = Instance.new("Sound")
+	sound.Name = "RevealPulse"
+	sound.SoundId = cue.id
+	sound.Volume = math.clamp(volume, 0, 1)
+	sound.PlaybackSpeed = math.clamp(speed, 0.5, 2.5)
+	sound.Parent = parent
+	sound:Play()
+	table.insert(sounds, sound)
+	task.delay(4, function()
+		if sound.Parent then
+			sound:Destroy()
+		end
+	end)
+end
+
+local function world_burst(position: Vector3, color: Color3): ()
+	local anchor = Instance.new("Part")
+	anchor.Name = "ShowcaseBurst"
+	anchor.Size = Vector3.new(0.1, 0.1, 0.1)
+	anchor.Transparency = 1
+	anchor.Anchored = true
+	anchor.CanCollide = false
+	anchor.CanQuery = false
+	anchor.CanTouch = false
+	anchor.CastShadow = false
+	anchor.Position = position
+	anchor.Parent = workspace
+	local sparks = Instance.new("ParticleEmitter")
+	sparks.Name = "ShowcaseSparks"
+	sparks.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+	sparks.Rate = 0
+	sparks.Lifetime = NumberRange.new(0.45, 0.85)
+	sparks.Speed = NumberRange.new(9, 18)
+	sparks.SpreadAngle = Vector2.new(80, 80)
+	sparks.Size = NumberSequence.new(0.28)
+	sparks.LightEmission = 1
+	sparks.Color = ColorSequence.new(color)
+	sparks.Parent = anchor
+	sparks:Emit(34)
+	local light = Instance.new("PointLight")
+	light.Color = color
+	light.Brightness = 2.4
+	light.Range = 18
+	light.Parent = anchor
+	TweenService:Create(light, TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Brightness = 0 }):Play()
+	task.delay(1, function()
+		anchor:Destroy()
+	end)
+end
+
+-- Builds the overlay. All sizes scale from the viewport so a phone and a desktop
+-- monitor read the same composition.
+local function build(gem: any, tier: Showcase.Tier): (ScreenGui, { [string]: any })
+	local viewport = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1280, 720)
+	local scale = math.clamp(math.min(viewport.X / 460, viewport.Y / 920), 0.7, 1.25)
+	local color = rgb(tier.color)
+
+	local screen = Instance.new("ScreenGui")
+	screen.Name = "HiddenGemsReveal"
+	screen.ResetOnSpawn = false
+	screen.IgnoreGuiInset = true
+	screen.DisplayOrder = 40
+	screen.Parent = playerGui
+
+	local scrim = Instance.new("TextButton")
+	scrim.Name = "Scrim"
+	scrim.Size = UDim2.fromScale(1, 1)
+	scrim.BackgroundColor3 = INK
+	scrim.BackgroundTransparency = 1
+	scrim.BorderSizePixel = 0
+	scrim.Text = ""
+	scrim.AutoButtonColor = false
+	scrim.ZIndex = 1
+	scrim.Parent = screen
+
+	local flash = Instance.new("Frame")
+	flash.Name = "Flash"
+	flash.Size = UDim2.fromScale(1, 1)
+	flash.BackgroundColor3 = WHITE
+	flash.BackgroundTransparency = 1
+	flash.BorderSizePixel = 0
+	flash.ZIndex = 30
+	flash.Parent = screen
+
+	local rays = Instance.new("Frame")
+	rays.Name = "Rays"
+	rays.AnchorPoint = Vector2.new(0.5, 0.5)
+	rays.Position = UDim2.fromScale(0.5, 0.4)
+	rays.Size = UDim2.fromOffset(2, 2)
+	rays.BackgroundTransparency = 1
+	rays.ZIndex = 2
+	rays.Parent = screen
+
+	for index = 1, 10 do
+		local ray = Instance.new("Frame")
+		ray.Name = "Ray" .. index
+		ray.AnchorPoint = Vector2.new(0.5, 1)
+		ray.Position = UDim2.fromScale(0.5, 0.5)
+		ray.Size = UDim2.fromOffset(math.max(2, math.floor(7 * scale)), math.floor(680 * scale))
+		ray.BackgroundColor3 = color
+		ray.BackgroundTransparency = 1
+		ray.BorderSizePixel = 0
+		ray.Rotation = (index - 1) * 36
+		ray.ZIndex = 2
+		ray.Parent = rays
+		local gradient = Instance.new("UIGradient")
+		gradient.Color = ColorSequence.new(color)
+		gradient.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.55),
+			NumberSequenceKeypoint.new(0.55, 0.92),
+			NumberSequenceKeypoint.new(1, 1),
+		})
+		gradient.Rotation = 90
+		gradient.Parent = ray
+	end
+
+	local beam = Instance.new("Frame")
+	beam.Name = "Beam"
+	beam.AnchorPoint = Vector2.new(0.5, 0)
+	beam.Position = UDim2.new(0.5, 0, -0.08, 0)
+	beam.Size = UDim2.new(0, math.floor(96 * scale), 1, 0)
+	beam.BackgroundColor3 = color
+	beam.BackgroundTransparency = 0.86
+	beam.BorderSizePixel = 0
+	beam.ZIndex = 2
+	beam.Parent = screen
+	local beamGradient = Instance.new("UIGradient")
+	beamGradient.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0),
+		NumberSequenceKeypoint.new(0.35, 0.55),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	beamGradient.Rotation = 90
+	beamGradient.Parent = beam
+
+	local stack = Instance.new("Frame")
+	stack.Name = "Stack"
+	stack.AnchorPoint = Vector2.new(0.5, 0.5)
+	stack.Position = UDim2.fromScale(0.5, 0.45)
+	stack.Size = UDim2.fromOffset(math.floor(420 * scale), math.floor(520 * scale))
+	stack.BackgroundTransparency = 1
+	stack.ZIndex = 10
+	stack.Parent = screen
+
+	local kicker = Instance.new("TextLabel")
+	kicker.Name = "Kicker"
+	kicker.AnchorPoint = Vector2.new(0.5, 0)
+	kicker.Position = UDim2.new(0.5, 0, 0, 0)
+	kicker.Size = UDim2.new(1, 0, 0, 16)
+	kicker.BackgroundTransparency = 1
+	kicker.Font = Enum.Font.GothamBold
+	kicker.Text = "RARE VEIN SIGNAL"
+	kicker.TextColor3 = color
+	kicker.TextSize = math.floor(12 * scale)
+	kicker.TextTransparency = 1
+	kicker.ZIndex = 12
+	kicker.Parent = stack
+
+	local callout = Instance.new("TextLabel")
+	callout.Name = "Callout"
+	callout.AnchorPoint = Vector2.new(0.5, 0)
+	callout.Position = UDim2.new(0.5, 0, 0, 22)
+	callout.Size = UDim2.new(1, 0, 0, 18)
+	callout.BackgroundTransparency = 1
+	callout.Font = Enum.Font.GothamBlack
+	callout.Text = tier.callouts[1]
+	callout.TextColor3 = MUTED
+	callout.TextSize = math.floor(13 * scale)
+	callout.TextTransparency = 1
+	callout.ZIndex = 12
+	callout.Parent = stack
+
+	local orb = Instance.new("Frame")
+	orb.Name = "Orb"
+	orb.AnchorPoint = Vector2.new(0.5, 0)
+	orb.Position = UDim2.new(0.5, 0, 0, math.floor(48 * scale))
+	orb.Size = UDim2.fromOffset(math.floor(132 * scale), math.floor(132 * scale))
+	orb.BackgroundColor3 = INK
+	orb.BackgroundTransparency = 0.25
+	orb.BorderSizePixel = 0
+	orb.ZIndex = 13
+	orb.Parent = stack
+	local orbCorner = Instance.new("UICorner")
+	orbCorner.CornerRadius = UDim.new(1, 0)
+	orbCorner.Parent = orb
+	local orbStroke = Instance.new("UIStroke")
+	orbStroke.Color = color
+	orbStroke.Thickness = 3
+	orbStroke.Transparency = 0.1
+	orbStroke.Parent = orb
+	local glyph = Instance.new("TextLabel")
+	glyph.Name = "Glyph"
+	glyph.Size = UDim2.fromScale(1, 1)
+	glyph.BackgroundTransparency = 1
+	glyph.Font = Enum.Font.GothamBlack
+	glyph.Text = "◆"
+	glyph.TextColor3 = color
+	glyph.TextSize = math.floor(58 * scale)
+	glyph.TextTransparency = 0.15
+	glyph.ZIndex = 14
+	glyph.Parent = orb
+	local orbScale = Instance.new("UIScale")
+	orbScale.Parent = orb
+
+	local tierLabel = Instance.new("TextLabel")
+	tierLabel.Name = "Tier"
+	tierLabel.AnchorPoint = Vector2.new(0.5, 0)
+	tierLabel.Position = UDim2.new(0.5, 0, 0, math.floor(192 * scale))
+	tierLabel.Size = UDim2.new(1, 0, 0, math.floor(60 * scale))
+	tierLabel.BackgroundTransparency = 1
+	tierLabel.Font = Enum.Font.GothamBlack
+	tierLabel.Text = tier.label
+	tierLabel.TextColor3 = WHITE
+	tierLabel.TextSize = math.floor(46 * scale)
+	tierLabel.TextStrokeColor3 = INK
+	tierLabel.TextStrokeTransparency = 0.2
+	tierLabel.TextTransparency = 1
+	tierLabel.ZIndex = 13
+	tierLabel.Parent = stack
+
+	local oddsLabel = Instance.new("TextLabel")
+	oddsLabel.Name = "Odds"
+	oddsLabel.AnchorPoint = Vector2.new(0.5, 0)
+	oddsLabel.Position = UDim2.new(0.5, 0, 0, math.floor(252 * scale))
+	oddsLabel.Size = UDim2.new(1, 0, 0, math.floor(28 * scale))
+	oddsLabel.BackgroundTransparency = 1
+	oddsLabel.Font = Enum.Font.GothamBold
+	oddsLabel.Text = "1 IN 1"
+	oddsLabel.TextColor3 = color
+	oddsLabel.TextSize = math.floor(20 * scale)
+	oddsLabel.TextTransparency = 1
+	oddsLabel.ZIndex = 13
+	oddsLabel.Parent = stack
+
+	local statsLabel = Instance.new("TextLabel")
+	statsLabel.Name = "Stats"
+	statsLabel.AnchorPoint = Vector2.new(0.5, 0)
+	statsLabel.Position = UDim2.new(0.5, 0, 0, math.floor(280 * scale))
+	statsLabel.Size = UDim2.new(1, 0, 0, 18)
+	statsLabel.BackgroundTransparency = 1
+	statsLabel.Font = Enum.Font.GothamMedium
+	statsLabel.Text = ""
+	statsLabel.TextColor3 = MUTED
+	statsLabel.TextSize = math.floor(11 * scale)
+	statsLabel.TextTransparency = 1
+	statsLabel.ZIndex = 13
+	statsLabel.Parent = stack
+
+	local nameLabel = Instance.new("TextLabel")
+	nameLabel.Name = "GemName"
+	nameLabel.AnchorPoint = Vector2.new(0.5, 0)
+	nameLabel.Position = UDim2.new(0.5, 0, 0, math.floor(310 * scale))
+	nameLabel.Size = UDim2.new(1, 0, 0, math.floor(40 * scale))
+	nameLabel.BackgroundTransparency = 1
+	nameLabel.Font = Enum.Font.GothamBold
+	nameLabel.Text = ""
+	nameLabel.TextColor3 = WHITE
+	nameLabel.TextSize = math.floor(32 * scale)
+	nameLabel.TextTransparency = 1
+	nameLabel.ZIndex = 13
+	nameLabel.Parent = stack
+
+	local badge = Instance.new("TextLabel")
+	badge.Name = "Badge"
+	badge.AnchorPoint = Vector2.new(0.5, 0)
+	badge.Position = UDim2.new(0.5, 0, 0, math.floor(352 * scale))
+	badge.Size = UDim2.fromOffset(math.floor(150 * scale), math.floor(24 * scale))
+	badge.BackgroundColor3 = color
+	badge.BackgroundTransparency = 1
+	badge.BorderSizePixel = 0
+	badge.Font = Enum.Font.GothamBlack
+	badge.Text = string.upper(tostring(gem.rarity))
+	badge.TextColor3 = INK
+	badge.TextSize = math.floor(11 * scale)
+	badge.TextTransparency = 1
+	badge.ZIndex = 13
+	badge.Parent = stack
+	local badgeCorner = Instance.new("UICorner")
+	badgeCorner.CornerRadius = UDim.new(1, 0)
+	badgeCorner.Parent = badge
+
+	local claim = Instance.new("TextButton")
+	claim.Name = "Continue"
+	claim.AnchorPoint = Vector2.new(0.5, 0)
+	claim.Position = UDim2.new(0.5, 0, 0, math.floor(396 * scale))
+	claim.Size = UDim2.fromOffset(math.floor(220 * scale), math.floor(46 * scale))
+	claim.BackgroundColor3 = INK
+	claim.BackgroundTransparency = 0.15
+	claim.BorderSizePixel = 0
+	claim.AutoButtonColor = false
+	claim.Font = Enum.Font.GothamBold
+	claim.Text = "CONTINUE"
+	claim.TextColor3 = WHITE
+	claim.TextSize = math.floor(15 * scale)
+	claim.Visible = false
+	claim.ZIndex = 15
+	claim.Parent = stack
+	local claimCorner = Instance.new("UICorner")
+	claimCorner.CornerRadius = UDim.new(0, 12)
+	claimCorner.Parent = claim
+	local claimStroke = Instance.new("UIStroke")
+	claimStroke.Color = color
+	claimStroke.Thickness = 2
+	claimStroke.Transparency = 0.1
+	claimStroke.Parent = claim
+
+	local hint = Instance.new("TextLabel")
+	hint.Name = "Hint"
+	hint.AnchorPoint = Vector2.new(0.5, 0)
+	hint.Position = UDim2.new(0.5, 0, 0, math.floor(448 * scale))
+	hint.Size = UDim2.new(1, 0, 0, 16)
+	hint.BackgroundTransparency = 1
+	hint.Font = Enum.Font.Gotham
+	hint.Text = "SPACE OR CLICK TO CONTINUE"
+	hint.TextColor3 = MUTED
+	hint.TextSize = math.floor(10 * scale)
+	hint.TextTransparency = 1
+	hint.ZIndex = 13
+	hint.Parent = stack
+
+	local handles = {
+		scrim = scrim,
+		flash = flash,
+		rays = rays,
+		beam = beam,
+		stack = stack,
+		kicker = kicker,
+		callout = callout,
+		orb = orb,
+		orbStroke = orbStroke,
+		glyph = glyph,
+		orbScale = orbScale,
+		tierLabel = tierLabel,
+		oddsLabel = oddsLabel,
+		statsLabel = statsLabel,
+		nameLabel = nameLabel,
+		badge = badge,
+		claim = claim,
+		hint = hint,
+		scale = scale,
+	}
+	return screen, handles
+end
+
+-- A short badge for a good but common find. It never takes the camera or blocks input,
+-- so a deep-vein grind stays fluid while the tier still reads.
+local function flash_badge(gem: any, tier: Showcase.Tier, targetOdds: number): ()
+	local color = rgb(tier.color)
+	local screen = Instance.new("ScreenGui")
+	screen.Name = "HiddenGemsRevealBadge"
+	screen.ResetOnSpawn = false
+	screen.IgnoreGuiInset = true
+	screen.DisplayOrder = 39
+	screen.Parent = playerGui
+
+	local frame = Instance.new("Frame")
+	frame.AnchorPoint = Vector2.new(0.5, 0)
+	frame.Position = UDim2.new(0.5, 0, 0, 88)
+	frame.Size = UDim2.fromOffset(320, 62)
+	frame.BackgroundColor3 = Color3.fromRGB(10, 14, 24)
+	frame.BackgroundTransparency = 0.12
+	frame.BorderSizePixel = 0
+	frame.Parent = screen
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 12)
+	corner.Parent = frame
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = color
+	stroke.Transparency = 0.15
+	stroke.Thickness = 2
+	stroke.Parent = frame
+
+	local kicker = Instance.new("TextLabel")
+	kicker.Position = UDim2.fromOffset(14, 8)
+	kicker.Size = UDim2.new(1, -28, 0, 14)
+	kicker.BackgroundTransparency = 1
+	kicker.Font = Enum.Font.GothamBold
+	kicker.Text = string.upper(tier.label) .. "  ·  " .. Showcase.format_odds(targetOdds)
+	kicker.TextColor3 = color
+	kicker.TextSize = 10
+	kicker.TextXAlignment = Enum.TextXAlignment.Left
+	kicker.Parent = frame
+
+	local title = Instance.new("TextLabel")
+	title.Position = UDim2.fromOffset(14, 24)
+	title.Size = UDim2.new(1, -28, 0, 30)
+	title.BackgroundTransparency = 1
+	title.Font = Enum.Font.GothamBold
+	title.Text = tostring(gem.name)
+	title.TextColor3 = WHITE
+	title.TextSize = 22
+	title.TextXAlignment = Enum.TextXAlignment.Left
+	title.Parent = frame
+
+	frame.Position = UDim2.new(0.5, 0, 0, 80)
+	TweenService:Create(frame, TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+		Position = UDim2.new(0.5, 0, 0, 96),
+	}):Play()
+	play_sound(audioFolder or SoundService, 1.3, 0.25)
+	task.delay(1.5, function()
+		if frame.Parent then
+			TweenService:Create(frame, TweenInfo.new(0.25), { BackgroundTransparency = 1 }):Play()
+			for _, label in { kicker, title } do
+				TweenService:Create(label, TweenInfo.new(0.2), { TextTransparency = 1 }):Play()
+			end
+			task.delay(0.3, function()
+				screen:Destroy()
+			end)
+		end
+	end)
+end
+
+local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
+	activeToken += 1
+	local token = activeToken
+
+	-- A first find already gets the full portrait card from Main.client. The cinematic
+	-- celebrates the repeat pulls, so the two never draw over each other.
+	local screen, handles = build(gem, tier)
+	ui = screen
+	local color = rgb(tier.color)
+	local power = number_attribute("Power", 1)
+	local luck = number_attribute("LuckBonus", 1)
+	local depth = number_attribute("DepthLevel", 0)
+	local targetOdds = math.max(1, target_odds)
+
+	local folder = Instance.new("Folder")
+	folder.Name = "HiddenGemsRevealAudio"
+	folder.Parent = SoundService
+	audioFolder = folder
+	sounds = {}
+
+	player:SetAttribute("RevealActive", true)
+
+	local kicker = handles.kicker :: TextLabel
+	local callout = handles.callout :: TextLabel
+	local tierLabel = handles.tierLabel :: TextLabel
+	local oddsLabel = handles.oddsLabel :: TextLabel
+	local statsLabel = handles.statsLabel :: TextLabel
+	local nameLabel = handles.nameLabel :: TextLabel
+	local badge = handles.badge :: TextLabel
+	local claim = handles.claim :: TextButton
+	local hint = handles.hint :: TextLabel
+	local flash = handles.flash :: Frame
+	local scrim = handles.scrim :: TextButton
+	local beam = handles.beam :: Frame
+	local rays = handles.rays :: Frame
+	local orb = handles.orb :: Frame
+	local glyph = handles.glyph :: TextLabel
+	local orbScale = handles.orbScale :: UIScale
+	local scale = handles.scale :: number
+
+	local elapsed = 0
+	local beat = os.clock()
+	local revealed = false
+	local closed = false
+	local inputConnection: RBXScriptConnection? = nil
+	local heartbeatConnection: RBXScriptConnection? = nil
+
+	local function alive(): boolean
+		return token == activeToken and not closed
+	end
+
+	local function close(): ()
+		if not alive() then
+			return
+		end
+		closed = true
+		player:SetAttribute("RevealActive", false)
+		if inputConnection then
+			inputConnection:Disconnect()
+			inputConnection = nil
+		end
+		if heartbeatConnection then
+			heartbeatConnection:Disconnect()
+			heartbeatConnection = nil
+		end
+		for _, sound in sounds do
+			if sound.Parent then
+				sound:Destroy()
+			end
+		end
+		sounds = {}
+		if folder.Parent then
+			folder:Destroy()
+		end
+		local dying = screen
+		local scrimOut = TweenService:Create(scrim, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			BackgroundTransparency = 1,
+		})
+		scrimOut:Play()
+		for _, child in handles do
+			if typeof(child) == "Instance" and (child:IsA("TextLabel") or child:IsA("TextButton")) then
+				TweenService:Create(child, TweenInfo.new(0.18), { TextTransparency = 1 }):Play()
+			end
+		end
+		task.delay(0.26, function()
+			if dying.Parent then
+				dying:Destroy()
+			end
+		end)
+		if ui == dying then
+			ui = nil
+		end
+	end
+
+	local function reveal(): ()
+		if not alive() or revealed then
+			return
+		end
+		revealed = true
+		beam.BackgroundTransparency = 0.45
+		TweenService:Create(beam, TweenInfo.new(0.4), { BackgroundTransparency = 0.7 }):Play()
+		TweenService:Create(flash, TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			BackgroundTransparency = 0,
+		}):Play()
+		task.delay(0.12, function()
+			if alive() then
+				flash.BackgroundTransparency = 0.2
+				TweenService:Create(flash, TweenInfo.new(0.5), { BackgroundTransparency = 1 }):Play()
+			end
+		end)
+		tierLabel.TextColor3 = color
+		tierLabel.TextStrokeTransparency = 0.55
+		TweenService:Create(tierLabel, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+			TextSize = math.floor(56 * scale),
+		}):Play()
+		nameLabel.Text = tostring(gem.name)
+		badge.BackgroundTransparency = 0
+		hint.TextTransparency = 0
+		for _, label in { nameLabel, badge, hint } do
+			TweenService:Create(label, TweenInfo.new(0.32, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				TextTransparency = 0,
+			}):Play()
+		end
+		claim.Visible = true
+		TweenService:Create(claim, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+			Size = UDim2.fromOffset(math.floor(230 * scale), math.floor(48 * scale)),
+		}):Play()
+
+		-- UI sparks: a cheap, reliable burst that does not need a texture.
+		for index = 1, 18 do
+			local spark = Instance.new("Frame")
+			spark.Name = "Spark" .. index
+			spark.AnchorPoint = Vector2.new(0.5, 0.5)
+			spark.Position = UDim2.new(0.5, 0, 0, math.floor(352 * scale))
+			spark.Size = UDim2.fromOffset(math.floor(5 * scale), math.floor(5 * scale))
+			spark.BackgroundColor3 = if index % 3 == 0 then WHITE else color
+			spark.BorderSizePixel = 0
+			spark.ZIndex = 20
+			spark.Parent = handles.stack
+			local corner = Instance.new("UICorner")
+			corner.CornerRadius = UDim.new(1, 0)
+			corner.Parent = spark
+			local angle = (index / 18) * math.pi * 2
+			local reach = (70 + (index % 5) * 34) * scale
+			TweenService:Create(spark, TweenInfo.new(0.55 + (index % 4) * 0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				Position = UDim2.new(0.5, math.cos(angle) * reach, 0, math.floor(352 * scale) + math.sin(angle) * reach),
+				BackgroundTransparency = 1,
+				Rotation = (index % 2 == 0 and 180 or -180),
+			}):Play()
+			task.delay(0.8, function()
+				if spark.Parent then
+					spark:Destroy()
+				end
+			end)
+		end
+
+		local camera = workspace.CurrentCamera
+		local character = player.Character
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		if root and root:IsA("BasePart") then
+			world_burst(root.Position + Vector3.new(0, 2.2, 0), color)
+			ActionCamera.focus_on(root.Position, 1.15)
+		end
+		if camera then
+			ActionCamera.kick(7, 0.3)
+		end
+		ActionCamera.shake(tier.shake * 0.16, 0.34, 30)
+		play_sound(folder, 1.55, 0.5)
+	end
+
+	-- Anticipation. The odds climb with the eased curve; the stats climb with it.
+	TweenService:Create(scrim, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		BackgroundTransparency = 0.42,
+	}):Play()
+	for _, label in { kicker, callout, tierLabel, oddsLabel, statsLabel } do
+		TweenService:Create(label, TweenInfo.new(0.28), { TextTransparency = 0 }):Play()
+	end
+	TweenService:Create(tierLabel, TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+		TextSize = math.floor(50 * scale),
+	}):Play()
+	for _, child in rays:GetChildren() do
+		if child:IsA("Frame") then
+			child.BackgroundTransparency = 0.72
+			TweenService:Create(child, TweenInfo.new(0.5), { BackgroundTransparency = 0.9 }):Play()
+		end
+	end
+	play_sound(folder, 0.85, 0.35)
+	beat = os.clock()
+
+	heartbeatConnection = RunService.Heartbeat:Connect(function()
+		if not alive() then
+			return
+		end
+		elapsed = os.clock() - beat
+		local climb = Showcase.climb(math.clamp((elapsed - 0.15) / 1.25, 0, 1))
+		oddsLabel.Text = Showcase.format_odds(math.max(1, 1 + (targetOdds - 1) * climb))
+		statsLabel.Text = string.format(
+			"POWER x%.2f   ·   LUCK x%.2f   ·   DEPTH %d",
+			1 + (power - 1) * climb,
+			1 + (luck - 1) * climb,
+			math.floor(depth * climb)
+		)
+		local phase = if climb >= 1 then 3 elseif climb > 0.55 then 2 else 1
+		callout.Text = tier.callouts[math.clamp(phase, 1, #tier.callouts)]
+		callout.TextColor3 = color:Lerp(WHITE, climb * 0.6)
+		orbScale.Scale = 1 + math.sin(elapsed * 7) * 0.02 * (1 - climb)
+	end)
+
+	task.delay(1.35, function()
+		if alive() then
+			reveal()
+			play_sound(folder, 1.2, 0.4)
+			task.delay(0.18, function()
+				if alive() then
+					callout.Text = string.upper(tostring(gem.rarity)) .. " GEM"
+					callout.TextColor3 = color
+				end
+			end)
+		end
+	end)
+
+	inputConnection = UserInputService.InputBegan:Connect(function(input, processed)
+		if processed or closed then
+			return
+		end
+		if not revealed then
+			return
+		end
+		if input.KeyCode == Enum.KeyCode.Space or input.KeyCode == Enum.KeyCode.Return or input.KeyCode == Enum.KeyCode.Escape then
+			close()
+		end
+	end)
+
+	scrim.Activated:Connect(function()
+		if revealed then
+			close()
+		end
+	end)
+	claim.Activated:Connect(function()
+		close()
+	end)
+	glyph.Text = "?"
+
+	task.delay(4.6, function()
+		close()
+	end)
+end
+
+local function handle_event(raw: string): ()
+	local _, gemId, firstFlag = string.match(raw, "^(%d+)|([^|]*)|([01])|")
+	if not gemId or gemId == "" then
+		return
+	end
+	if firstFlag == "1" then
+		return
+	end
+	local gem = Mining.by_id(gemId)
+	if not gem then
+		return
+	end
+	local tier = Showcase.tier_for_rarity(gem.rarity)
+	if not tier.sequence then
+		return
+	end
+	local luck = number_attribute("LuckBonus", 1)
+	local odds = Showcase.one_in(tostring(gem.rarity), weights_for_player(), luck)
+	-- A full-screen beat is for a genuinely rare find. The deep tables are generous, so
+	-- a common Epic would otherwise interrupt every third vein; those get the short badge.
+	if odds >= 8 then
+		play(gem, tier, odds)
+	else
+		flash_badge(gem, tier, odds)
+	end
+end
+
+function RarityReveal.start(): ()
+	if started then
+		return
+	end
+	started = true
+	connection = player:GetAttributeChangedSignal("LastFindEvent"):Connect(function()
+		local raw = player:GetAttribute("LastFindEvent")
+		if typeof(raw) == "string" then
+			handle_event(raw)
+		end
+	end)
+end
+
+function RarityReveal.stop(): ()
+	started = false
+	activeToken += 1
+	if connection then
+		connection:Disconnect()
+		connection = nil
+	end
+	if ui then
+		ui:Destroy()
+		ui = nil
+	end
+	player:SetAttribute("RevealActive", false)
+end
+
+return RarityReveal
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="94">
+          <Properties>
+            <string name="Name">SignGlow</string>
+            <string name="Source"><![CDATA[--!strict
+-- Readability pass for the existing diegetic signs. The server already builds the gate,
+-- garage, descent and dock boards; this module adds only a thin zone-coloured outline and
+-- a slow pulse so the text stays readable at a distance and against a bright sky.
+--
+-- It never creates a sign and never changes sign text. Client-local cosmetics only.
+
+local Lighting = game:GetService("Lighting")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
+local Showcase = require(Shared:WaitForChild("Showcase"))
+
+local SignGlow = {}
+
+local started = false
+local strokes: { [UIStroke]: boolean } = {}
+local connection: RBXScriptConnection? = nil
+local added: RBXScriptConnection? = nil
+local pulseAccumulator = 0
+local MAX_STROKES = 90
+
+local function rgb(values: { number }): Color3
+	return Color3.fromRGB(values[1], values[2], values[3])
+end
+
+local function accent(): Color3
+	local key = Lighting:GetAttribute("ShowcaseZone")
+	return rgb(Showcase.zone(if type(key) == "string" then key else "neutral").accent)
+end
+
+local function outline(label: TextLabel): ()
+	if #strokes >= MAX_STROKES or label:FindFirstChild("ShowcaseStroke") then
+		return
+	end
+	local stroke = Instance.new("UIStroke")
+	stroke.Name = "ShowcaseStroke"
+	stroke.Color = accent()
+	stroke.Thickness = 1.5
+	stroke.Transparency = 0.35
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Parent = label
+	strokes[stroke] = true
+end
+
+local function dress(gui: BillboardGui): ()
+	for _, child in gui:GetDescendants() do
+		if child:IsA("TextLabel") then
+			outline(child)
+		end
+	end
+end
+
+local function scan(): ()
+	for _, item in workspace:GetDescendants() do
+		if item:IsA("BillboardGui") then
+			dress(item)
+		end
+	end
+end
+
+function SignGlow.start(): ()
+	if started then
+		return
+	end
+	started = true
+	scan()
+	connection = RunService.Heartbeat:Connect(function(delta)
+		pulseAccumulator += delta
+		if pulseAccumulator < 0.12 then
+			return
+		end
+		pulseAccumulator = 0
+		local color = accent()
+		for stroke in strokes do
+			if stroke.Parent and stroke.Parent.Parent then
+				stroke.Color = color
+				stroke.Transparency = 0.32 + math.sin(os.clock() * 1.6) * 0.08
+			else
+				strokes[stroke] = nil
+			end
+		end
+	end)
+	-- A gate that streams in later gets the same treatment on its first billboard.
+	added = workspace.DescendantAdded:Connect(function(item)
+		if item:IsA("BillboardGui") then
+			task.defer(function()
+				if item.Parent then
+					dress(item)
+				end
+			end)
+		end
+	end)
+	Lighting:GetAttributeChangedSignal("ShowcaseZone"):Connect(function()
+		local color = accent()
+		for stroke in strokes do
+			if stroke.Parent then
+				stroke.Color = color
+			end
+		end
+	end)
+end
+
+function SignGlow.stop(): ()
+	started = false
+	if connection then
+		connection:Disconnect()
+		connection = nil
+	end
+	if added then
+		added:Disconnect()
+		added = nil
+	end
+	for stroke in strokes do
+		if stroke.Parent then
+			stroke:Destroy()
+		end
+	end
+	strokes = {}
+end
+
+return SignGlow
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="95">
           <Properties>
             <string name="Name">StartScreen</string>
             <string name="Source"><![CDATA[--!strict
@@ -30931,7 +33277,7 @@ return StartScreen
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="89">
+        <Item class="ModuleScript" referent="96">
           <Properties>
             <string name="Name">ToolAnimator</string>
             <string name="Source"><![CDATA[--!strict
@@ -31061,7 +33407,7 @@ return ToolAnimator
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="90">
+        <Item class="ModuleScript" referent="97">
           <Properties>
             <string name="Name">VehicleControls</string>
             <string name="Source"><![CDATA[--!strict
@@ -31230,7 +33576,7 @@ return VehicleControls
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="91">
+        <Item class="ModuleScript" referent="98">
           <Properties>
             <string name="Name">ZoneSoundscape</string>
             <string name="Source"><![CDATA[--!strict
@@ -31404,7 +33750,7 @@ return ZoneSoundscape
       </Item>
     </Item>
   </Item>
-  <Item class="Workspace" referent="92">
+  <Item class="Workspace" referent="99">
     <Properties>
       <string name="Name">Workspace</string>
       <bool name="NeedsPivotMigration">false</bool>
@@ -31412,7 +33758,7 @@ return ZoneSoundscape
       <int name="StreamingMinRadius">512</int>
       <int name="StreamingTargetRadius">1024</int>
     </Properties>
-    <Item class="Part" referent="93">
+    <Item class="Part" referent="100">
       <Properties>
         <string name="Name">FallbackFloor</string>
         <bool name="Anchored">true</bool>
@@ -31437,7 +33783,7 @@ return ZoneSoundscape
         </Vector3>
       </Properties>
     </Item>
-    <Item class="SpawnLocation" referent="94">
+    <Item class="SpawnLocation" referent="101">
       <Properties>
         <string name="Name">FallbackSpawn</string>
         <bool name="Anchored">true</bool>
@@ -31465,11 +33811,11 @@ return ZoneSoundscape
         </Vector3>
       </Properties>
     </Item>
-    <Item class="Folder" referent="95">
+    <Item class="Folder" referent="102">
       <Properties>
         <string name="Name">StaticMap</string>
       </Properties>
-      <Item class="Part" referent="96">
+      <Item class="Part" referent="103">
         <Properties>
           <string name="Name">Path1</string>
           <bool name="Anchored">true</bool>
@@ -31497,7 +33843,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="97">
+      <Item class="Part" referent="104">
         <Properties>
           <string name="Name">Path2</string>
           <bool name="Anchored">true</bool>
@@ -31525,7 +33871,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="98">
+      <Item class="Part" referent="105">
         <Properties>
           <string name="Name">Path3</string>
           <bool name="Anchored">true</bool>
@@ -31553,12 +33899,12 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Model" referent="99">
+      <Item class="Model" referent="106">
         <Properties>
           <string name="Name">CrystalVein1</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="100">
+        <Item class="Part" referent="107">
           <Properties>
             <string name="Name">Base</string>
             <bool name="Anchored">true</bool>
@@ -31586,7 +33932,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="101">
+        <Item class="Part" referent="108">
           <Properties>
             <string name="Name">Core</string>
             <bool name="Anchored">true</bool>
@@ -31614,7 +33960,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="102">
+        <Item class="Part" referent="109">
           <Properties>
             <string name="Name">ShardLeft</string>
             <bool name="Anchored">true</bool>
@@ -31642,7 +33988,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="103">
+        <Item class="Part" referent="110">
           <Properties>
             <string name="Name">ShardRight</string>
             <bool name="Anchored">true</bool>
@@ -31671,12 +34017,12 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Model" referent="104">
+      <Item class="Model" referent="111">
         <Properties>
           <string name="Name">CrystalVein2</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="105">
+        <Item class="Part" referent="112">
           <Properties>
             <string name="Name">Base</string>
             <bool name="Anchored">true</bool>
@@ -31704,7 +34050,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="106">
+        <Item class="Part" referent="113">
           <Properties>
             <string name="Name">Core</string>
             <bool name="Anchored">true</bool>
@@ -31732,7 +34078,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="107">
+        <Item class="Part" referent="114">
           <Properties>
             <string name="Name">ShardLeft</string>
             <bool name="Anchored">true</bool>
@@ -31760,7 +34106,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="108">
+        <Item class="Part" referent="115">
           <Properties>
             <string name="Name">ShardRight</string>
             <bool name="Anchored">true</bool>
@@ -31789,12 +34135,12 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Model" referent="109">
+      <Item class="Model" referent="116">
         <Properties>
           <string name="Name">CrystalVein3</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="110">
+        <Item class="Part" referent="117">
           <Properties>
             <string name="Name">Base</string>
             <bool name="Anchored">true</bool>
@@ -31822,7 +34168,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="111">
+        <Item class="Part" referent="118">
           <Properties>
             <string name="Name">Core</string>
             <bool name="Anchored">true</bool>
@@ -31850,7 +34196,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="112">
+        <Item class="Part" referent="119">
           <Properties>
             <string name="Name">ShardLeft</string>
             <bool name="Anchored">true</bool>
@@ -31878,7 +34224,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="113">
+        <Item class="Part" referent="120">
           <Properties>
             <string name="Name">ShardRight</string>
             <bool name="Anchored">true</bool>
@@ -31907,12 +34253,12 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Model" referent="114">
+      <Item class="Model" referent="121">
         <Properties>
           <string name="Name">CrystalVein4</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="115">
+        <Item class="Part" referent="122">
           <Properties>
             <string name="Name">Base</string>
             <bool name="Anchored">true</bool>
@@ -31940,7 +34286,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="116">
+        <Item class="Part" referent="123">
           <Properties>
             <string name="Name">Core</string>
             <bool name="Anchored">true</bool>
@@ -31968,7 +34314,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="117">
+        <Item class="Part" referent="124">
           <Properties>
             <string name="Name">ShardLeft</string>
             <bool name="Anchored">true</bool>
@@ -31996,7 +34342,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="118">
+        <Item class="Part" referent="125">
           <Properties>
             <string name="Name">ShardRight</string>
             <bool name="Anchored">true</bool>
@@ -32025,12 +34371,12 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Model" referent="119">
+      <Item class="Model" referent="126">
         <Properties>
           <string name="Name">CrystalVein5</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="120">
+        <Item class="Part" referent="127">
           <Properties>
             <string name="Name">Base</string>
             <bool name="Anchored">true</bool>
@@ -32058,7 +34404,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="121">
+        <Item class="Part" referent="128">
           <Properties>
             <string name="Name">Core</string>
             <bool name="Anchored">true</bool>
@@ -32086,7 +34432,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="122">
+        <Item class="Part" referent="129">
           <Properties>
             <string name="Name">ShardLeft</string>
             <bool name="Anchored">true</bool>
@@ -32114,7 +34460,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="123">
+        <Item class="Part" referent="130">
           <Properties>
             <string name="Name">ShardRight</string>
             <bool name="Anchored">true</bool>
@@ -32143,12 +34489,12 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Model" referent="124">
+      <Item class="Model" referent="131">
         <Properties>
           <string name="Name">CrystalVein6</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="125">
+        <Item class="Part" referent="132">
           <Properties>
             <string name="Name">Base</string>
             <bool name="Anchored">true</bool>
@@ -32176,7 +34522,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="126">
+        <Item class="Part" referent="133">
           <Properties>
             <string name="Name">Core</string>
             <bool name="Anchored">true</bool>
@@ -32204,7 +34550,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="127">
+        <Item class="Part" referent="134">
           <Properties>
             <string name="Name">ShardLeft</string>
             <bool name="Anchored">true</bool>
@@ -32232,7 +34578,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="128">
+        <Item class="Part" referent="135">
           <Properties>
             <string name="Name">ShardRight</string>
             <bool name="Anchored">true</bool>
@@ -32261,12 +34607,12 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Model" referent="129">
+      <Item class="Model" referent="136">
         <Properties>
           <string name="Name">PickaxePad</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="130">
+        <Item class="Part" referent="137">
           <Properties>
             <string name="Name">Pad</string>
             <bool name="Anchored">true</bool>
@@ -32294,7 +34640,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="131">
+        <Item class="Part" referent="138">
           <Properties>
             <string name="Name">Ring</string>
             <bool name="Anchored">true</bool>
@@ -32322,7 +34668,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="132">
+        <Item class="Part" referent="139">
           <Properties>
             <string name="Name">Marker</string>
             <bool name="Anchored">true</bool>
@@ -32351,7 +34697,7 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Part" referent="133">
+      <Item class="Part" referent="140">
         <Properties>
           <string name="Name">RimRock1</string>
           <bool name="Anchored">true</bool>
@@ -32379,7 +34725,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="134">
+      <Item class="Part" referent="141">
         <Properties>
           <string name="Name">RimRock2</string>
           <bool name="Anchored">true</bool>
@@ -32407,7 +34753,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="135">
+      <Item class="Part" referent="142">
         <Properties>
           <string name="Name">RimRock3</string>
           <bool name="Anchored">true</bool>
@@ -32435,7 +34781,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="136">
+      <Item class="Part" referent="143">
         <Properties>
           <string name="Name">RimRock4</string>
           <bool name="Anchored">true</bool>
@@ -32463,7 +34809,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="137">
+      <Item class="Part" referent="144">
         <Properties>
           <string name="Name">RimRock5</string>
           <bool name="Anchored">true</bool>
@@ -32491,7 +34837,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="138">
+      <Item class="Part" referent="145">
         <Properties>
           <string name="Name">RimRock6</string>
           <bool name="Anchored">true</bool>
@@ -32519,7 +34865,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="139">
+      <Item class="Part" referent="146">
         <Properties>
           <string name="Name">RimRock7</string>
           <bool name="Anchored">true</bool>
@@ -32547,7 +34893,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="140">
+      <Item class="Part" referent="147">
         <Properties>
           <string name="Name">RimRock8</string>
           <bool name="Anchored">true</bool>
@@ -32575,7 +34921,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="141">
+      <Item class="Part" referent="148">
         <Properties>
           <string name="Name">RimRock9</string>
           <bool name="Anchored">true</bool>
@@ -32603,7 +34949,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="142">
+      <Item class="Part" referent="149">
         <Properties>
           <string name="Name">RimRock10</string>
           <bool name="Anchored">true</bool>
@@ -32631,7 +34977,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="143">
+      <Item class="Part" referent="150">
         <Properties>
           <string name="Name">SpawnPylonLeft</string>
           <bool name="Anchored">true</bool>
@@ -32659,7 +35005,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="144">
+      <Item class="Part" referent="151">
         <Properties>
           <string name="Name">SpawnPylonRight</string>
           <bool name="Anchored">true</bool>
@@ -32687,7 +35033,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="145">
+      <Item class="Part" referent="152">
         <Properties>
           <string name="Name">TitleAnchor</string>
           <bool name="Anchored">true</bool>
@@ -32713,7 +35059,7 @@ return ZoneSoundscape
           </Vector3>
           <float name="Transparency">1</float>
         </Properties>
-        <Item class="BillboardGui" referent="146">
+        <Item class="BillboardGui" referent="153">
           <Properties>
             <string name="Name">Title</string>
             <bool name="AlwaysOnTop">true</bool>
@@ -32725,7 +35071,7 @@ return ZoneSoundscape
               <YO>0</YO>
             </UDim2>
           </Properties>
-          <Item class="TextLabel" referent="147">
+          <Item class="TextLabel" referent="154">
             <Properties>
               <string name="Name">Heading</string>
               <float name="BackgroundTransparency">1</float>
@@ -32751,7 +35097,7 @@ return ZoneSoundscape
               <bool name="TextScaled">true</bool>
             </Properties>
           </Item>
-          <Item class="TextLabel" referent="148">
+          <Item class="TextLabel" referent="155">
             <Properties>
               <string name="Name">Subtitle</string>
               <float name="BackgroundTransparency">1</float>
@@ -32785,7 +35131,7 @@ return ZoneSoundscape
           </Item>
         </Item>
       </Item>
-      <Item class="Part" referent="149">
+      <Item class="Part" referent="156">
         <Properties>
           <string name="Name">MinePillarLeft</string>
           <bool name="Anchored">true</bool>
@@ -32813,7 +35159,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="150">
+      <Item class="Part" referent="157">
         <Properties>
           <string name="Name">MinePillarRight</string>
           <bool name="Anchored">true</bool>
@@ -32841,7 +35187,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="151">
+      <Item class="Part" referent="158">
         <Properties>
           <string name="Name">MineLintel</string>
           <bool name="Anchored">true</bool>
@@ -32869,7 +35215,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="152">
+      <Item class="Part" referent="159">
         <Properties>
           <string name="Name">MineOpening</string>
           <bool name="Anchored">true</bool>
@@ -32897,7 +35243,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="153">
+      <Item class="Part" referent="160">
         <Properties>
           <string name="Name">RailLeft</string>
           <bool name="Anchored">true</bool>
@@ -32925,7 +35271,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="154">
+      <Item class="Part" referent="161">
         <Properties>
           <string name="Name">RailRight</string>
           <bool name="Anchored">true</bool>
@@ -32953,7 +35299,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="155">
+      <Item class="Part" referent="162">
         <Properties>
           <string name="Name">RailTie1</string>
           <bool name="Anchored">true</bool>
@@ -32981,7 +35327,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="156">
+      <Item class="Part" referent="163">
         <Properties>
           <string name="Name">RailTie2</string>
           <bool name="Anchored">true</bool>
@@ -33009,7 +35355,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="157">
+      <Item class="Part" referent="164">
         <Properties>
           <string name="Name">RailTie3</string>
           <bool name="Anchored">true</bool>
@@ -33037,7 +35383,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="158">
+      <Item class="Part" referent="165">
         <Properties>
           <string name="Name">RailTie4</string>
           <bool name="Anchored">true</bool>
@@ -33065,7 +35411,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="159">
+      <Item class="Part" referent="166">
         <Properties>
           <string name="Name">RailTie5</string>
           <bool name="Anchored">true</bool>
@@ -33093,7 +35439,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="160">
+      <Item class="Part" referent="167">
         <Properties>
           <string name="Name">RailTie6</string>
           <bool name="Anchored">true</bool>
@@ -33121,7 +35467,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="161">
+      <Item class="Part" referent="168">
         <Properties>
           <string name="Name">RailTie7</string>
           <bool name="Anchored">true</bool>
@@ -33149,7 +35495,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="162">
+      <Item class="Part" referent="169">
         <Properties>
           <string name="Name">RailTie8</string>
           <bool name="Anchored">true</bool>
@@ -33177,7 +35523,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="163">
+      <Item class="Part" referent="170">
         <Properties>
           <string name="Name">RailTie9</string>
           <bool name="Anchored">true</bool>
@@ -33205,12 +35551,12 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Model" referent="164">
+      <Item class="Model" referent="171">
         <Properties>
           <string name="Name">MicaPreview</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="165">
+        <Item class="Part" referent="172">
           <Properties>
             <string name="Name">Torso</string>
             <bool name="Anchored">true</bool>
@@ -33238,7 +35584,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="166">
+        <Item class="Part" referent="173">
           <Properties>
             <string name="Name">Head</string>
             <bool name="Anchored">true</bool>
@@ -33265,7 +35611,7 @@ return ZoneSoundscape
               <Z>1.6</Z>
             </Vector3>
           </Properties>
-          <Item class="BillboardGui" referent="167">
+          <Item class="BillboardGui" referent="174">
             <Properties>
               <string name="Name">MinerTag</string>
               <bool name="AlwaysOnTop">true</bool>
@@ -33282,7 +35628,7 @@ return ZoneSoundscape
                 <Z>0</Z>
               </Vector3>
             </Properties>
-            <Item class="TextLabel" referent="168">
+            <Item class="TextLabel" referent="175">
               <Properties>
                 <string name="Name">Heading</string>
                 <float name="BackgroundTransparency">1</float>
@@ -33308,7 +35654,7 @@ return ZoneSoundscape
                 <bool name="TextScaled">true</bool>
               </Properties>
             </Item>
-            <Item class="TextLabel" referent="169">
+            <Item class="TextLabel" referent="176">
               <Properties>
                 <string name="Name">Subtitle</string>
                 <float name="BackgroundTransparency">1</float>
@@ -33342,7 +35688,7 @@ return ZoneSoundscape
             </Item>
           </Item>
         </Item>
-        <Item class="Part" referent="170">
+        <Item class="Part" referent="177">
           <Properties>
             <string name="Name">LeftArm</string>
             <bool name="Anchored">true</bool>
@@ -33370,7 +35716,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="171">
+        <Item class="Part" referent="178">
           <Properties>
             <string name="Name">RightArm</string>
             <bool name="Anchored">true</bool>
@@ -33398,7 +35744,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="172">
+        <Item class="Part" referent="179">
           <Properties>
             <string name="Name">LeftLeg</string>
             <bool name="Anchored">true</bool>
@@ -33426,7 +35772,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="173">
+        <Item class="Part" referent="180">
           <Properties>
             <string name="Name">RightLeg</string>
             <bool name="Anchored">true</bool>
@@ -33454,7 +35800,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="174">
+        <Item class="Part" referent="181">
           <Properties>
             <string name="Name">HairShard</string>
             <bool name="Anchored">true</bool>
@@ -33482,7 +35828,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="175">
+        <Item class="Part" referent="182">
           <Properties>
             <string name="Name">PickaxeHandle</string>
             <bool name="Anchored">true</bool>
@@ -33510,7 +35856,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="176">
+        <Item class="Part" referent="183">
           <Properties>
             <string name="Name">PickaxeHead</string>
             <bool name="Anchored">true</bool>
