@@ -44,6 +44,7 @@ local CinderCore = require(script.Parent:WaitForChild("CinderCore"))
 local EndlessDescent = require(script.Parent:WaitForChild("EndlessDescent"))
 local ToolFactory = require(script.Parent:WaitForChild("ToolFactory"))
 local VehicleBay = require(script.Parent:WaitForChild("VehicleBay"))
+local HubMap = require(script.Parent:WaitForChild("HubMap"))
 local Wildlife = require(script.Parent:WaitForChild("Wildlife"))
 local MythicalSightings = require(script.Parent:WaitForChild("MythicalSightings"))
 local LivingWorld = require(script.Parent:WaitForChild("LivingWorld"))
@@ -2467,6 +2468,21 @@ local function build_world()
 	-- Crown Isle: the terraced floating crater west of Skyreach. It is built before the
 	-- descent so the shaft mouth lands on the finished cloud platform. A failed island
 	-- build leaves its portal unbuilt but does not stop the quarry or any other map.
+	-- The hand-built mine hub from the BETA place is now source, not only a file. It lands at the
+	-- coast so the harbour pier, the vehicle pads and the mine mouth are one short walk.
+	local hubOk, hubBuilt = pcall(function()
+		local hubFolder = Instance.new("Folder")
+		hubFolder.Name = "MineHub"
+		hubFolder.Parent = world
+		local count = HubMap.build(hubFolder, Vector3.new(0, 0.5, 240))
+		world:SetAttribute("MineHubParts", count)
+		world:SetAttribute("MineHubAnchor", Vector3.new(0, 0.5, 240))
+		return count
+	end)
+	if not hubOk then
+		warn("[world] mine hub build failed: " .. tostring(hubBuilt))
+	end
+
 	local crownOk, crownBuilt = pcall(CrownIsle.build, world, templates, {
 		notify = function(player: Player, text: string)
 			local state = states[player]

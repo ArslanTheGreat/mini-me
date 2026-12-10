@@ -694,9 +694,13 @@ function VehicleBay.quick_summon(player: Player): boolean
 			if spec and Vehicles.can_spawn(spec.id, levelNumber) then
 				local distance = (root.Position - item.Position).Magnitude
 				if distance <= best then
-					best = distance
-					nearestSpec = spec
-					nearestAt = item.Position
+					-- A dry pad is no use to a boat: only count pads that reach open water.
+					local wet = if spec.mode == "water" or spec.mode == "sub" then launch_point(item) else item.Position
+					if wet then
+						best = distance
+						nearestSpec = spec
+						nearestAt = wet
+					end
 				end
 			end
 		end
@@ -717,16 +721,7 @@ function VehicleBay.quick_summon(player: Player): boolean
 			end
 		end
 	end
-	local at = nearestAt
-	if nearestSpec.mode == "water" or nearestSpec.mode == "sub" then
-		local pad = workspace:FindFirstChild("GaragePad_" .. nearestSpec.id, true)
-		local wet = if pad then launch_point(pad) else nil
-		if not wet then
-			return false
-		end
-		at = wet
-	end
-	return spawn_for(player, nearestSpec, at) ~= nil
+	return spawn_for(player, nearestSpec, nearestAt) ~= nil
 end
 
 spawn_for = function(player: Player, spec: Vehicles.VehicleSpec, at: Vector3): Model?
