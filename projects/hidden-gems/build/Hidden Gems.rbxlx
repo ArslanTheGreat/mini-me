@@ -27615,6 +27615,11 @@ function ActionCamera.start(): ()
 		hold_third_person()
 	end)
 	connection = RunService.RenderStepped:Connect(function(delta)
+		-- A capture rig needs the camera left exactly where it puts it. The Player
+		-- attribute StillCamera hands the camera over, and clears it again.
+		if Players.LocalPlayer and Players.LocalPlayer:GetAttribute("StillCamera") == true then
+			return
+		end
 		hold_third_person()
 		render(delta)
 		fade_crew(delta)

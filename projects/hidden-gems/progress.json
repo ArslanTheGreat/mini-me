@@ -205,6 +205,10 @@
     {
       "title": "Pass 7: boats go home, the skiff floats, and the beacon is big enough to see",
       "detail": "A water boat or sub that is left empty no longer disappears at sea: it returns to a bay of its own kind, and a swimmer more than 140 studs from their empty boat has it brought to the water beside them at most once every six seconds, so nobody is stranded. Land vehicles still clean up as before. The skiff is now a real boat: mode water instead of hover, so it uses the same buoyancy, turning and braking path as the ferry and cannot climb an island, and it builds as a workboat hull without the ferry's mast and sails. It is renamed Harbour Skiff. The Ember Isle beacon was also enlarged: a 38-stud ember column 300 tall, an 11-stud core, a plume twice the size and a warm halo disc 176 studs across with a 240-stud light, so the beacon top now sits at 372.5 studs."
+    },
+    {
+      "title": "Pass 8: the capture camera is fixed, and the real positions are on record",
+      "detail": "ActionCamera used to overwrite any scripted camera every frame, so every still taken to judge the world was really the player camera; disabling Main to stop it dropped the client to the title screen. ActionCamera now stands down while the Player attribute StillCamera is true, which gives a capture rig a frame it can trust. The live place was also measured instead of guessed: VolcanoIsle is a folder at (1900, -900) with EmberColumn 38 by 300 at y 218 and CraterHalo 176 across at y 82, the ray from the harbour lens to the beacon is clear, and the hut cluster is CloudMarket with HutWall at (-1453, 336, -42) size 22 by 9 by 16."
     }
   ],
   "nature": [
@@ -307,7 +311,8 @@
     "Pass 4 source (2026-12-10, not published): the build gate returns ok=true after the camera helper, the first-find ladder, the ocean change, Ember Isle and the volcano progression, with the Atlas and WorldPlan specs updated for four territories and fifty owned places. In Studio Play the world rebuilt with Ember Isle (10 seams, 221 blocks) and the Atlas panel listed Ember Isle with its own ore family. The still helper refused two blocked shots before capture, which is the new line-of-sight check working.",
     "Pass 5 (2026-12-10, not published): the build gate returns ok=true after the volcano palette, the silhouette break-up and the fog change. In Studio Play the island rebuilt with 236 blocks and 10 seams and reported CraterRimTop 48.5 and CraterFloorTop 42.5, and the day cycle applied the new fog (fogEnd 1496, haze 0.5 at clock 14). A player walked from the beach at (1712, 5.6, -811) up to (1856, 45.5, -879), into the crater at (1899, 45.5, -899), took heat damage from 100 to 93, and healed back to 100 on leaving.",
     "Pass 6 (2026-12-10, not published): the build gate returns ok=true. In Studio Play the trail walked from the beach at (2086, 9.2, -975) through six new positions to the rim at (1936, 53.2, -849) and back down to the beach at (2084, 9.1, -972). Heat sampled 0, 37, 74, 100 with the warning true at 37 and 74 and damage only at 100. A volcano vein broke on real clicks with HitsRemaining 4 to 0 from 7 studs, the five-rung ladder played with the marker on INSANE, the portrait card showed Auric EPIC with CLAIM, and gems moved from 411327 to 491229.",
-    "Pass 7 (2026-12-10, not published): the build gate returns ok=true after the vehicle and beacon changes. In Studio Play the island rebuilt with 384 blocks and a beacon top at 372.5 studs."
+    "Pass 7 (2026-12-10, not published): the build gate returns ok=true after the vehicle and beacon changes. In Studio Play the island rebuilt with 384 blocks and a beacon top at 372.5 studs.",
+    "Pass 8 (2026-12-10, not published): the build gate returns ok=true after the ActionCamera kill switch. In Studio Play the beacon and halo positions printed from the live tree, and a ray from the harbour lens to the beacon returned clear, so nothing blocks the harbour view."
   ],
   "not_proven": [
     "Pass 1 was seen in Studio Play with the changed scripts injected through execute_luau, not from a Rojo sync of the built place, and the reveal shots were triggered by setting the LastFindEvent attribute on the local player: no vein was mined end to end in this session. The pickaxe still shows the previous uploaded mesh in game - the rebuilt GLBs are only in the repo until they are uploaded. The vein cluster and the rail were seen from one camera on Crown Isle only; no phone, console or multiplayer view.",
@@ -343,8 +348,10 @@
     "Pass 6 did not judge the harbour read: the harbour still came out at night through the day cycle, so the ember beacon and the rim glow are built but unseen. The hut still was taken at the new lens height but not reviewed.",
     "Pass 6 read the vehicle code but built and tested nothing: the skiff is a hover vehicle with no depth rating, no respawn, auto-return or lost-vehicle handling exists in Vehicles.luau or VehicleBay.luau, and it is untested whether the skiff reaches Ember Isle or whether the sub carries its own oxygen.",
     "Pass 7 did not prove the harbour read. Two daylight frames at 1100 studs, one with the small beacon and one with the enlarged beacon, show no volcano at all, so beacon size was not the cause and the camera line or an occluder between lens and island is still to be found.",
-    "Pass 7 did not test the boats. The lost-vehicle return and the skiff water mode are written and gated but never driven; the boat run from the harbour to Ember Isle, the sub dive and the surface were not attempted. The hut trim is still unjudged because the parsed hut positions do not match the built huts."
+    "Pass 7 did not test the boats. The lost-vehicle return and the skiff water mode are written and gated but never driven; the boat run from the harbour to Ember Isle, the sub dive and the surface were not attempted. The hut trim is still unjudged because the parsed hut positions do not match the built huts.",
+    "Pass 8 did not prove the harbour read. With the camera fix, one daylight frame at 1100 studs still did not show a readable volcano, so the remaining cause is the fog or the aim and it is not settled.",
+    "Pass 8 did not touch the hut trim, did not drive the boats, did not test sub oxygen, and did not start the dual 3D cards or the live miners."
   ],
-  "source_hash": "b9809db010d6b647d4bd68b4bc43de8bc37c97e33f43b5b3711e63b3fd529d04",
-  "content_hash": "c6094e275f7f62e44aab5a5e062dd01e32edb6974eb9d6a4aed6e352d3d9f172"
+  "source_hash": "a027938d7aa7a057ba6c687e3057afea3ea15064295acccd68808306e3d465ba",
+  "content_hash": "d83859cd467dde09c603f9981b060f3293048751280b0f9e92e7016940673ee6"
 }
