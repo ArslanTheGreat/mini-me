@@ -372,15 +372,13 @@ end
 
 -- The celebration level for one find. A full-screen beat needs one-in-eight or rarer;
 -- a good but common find gets the short badge; everything else keeps the HUD streak.
-function Showcase.reveal_stage(rarity: string?, odds: number): string
-	if Showcase.rarity_rank(rarity) < 3 then
-		return "none"
-	end
-	if odds >= 8 then
+function Showcase.reveal_stage(rarity: string?, _odds: number): string
+	-- Owner decision, pass 3: any find at or above the rare band plays the full five-rung
+	-- beat, so a real mined vein celebrates on screen and not only an injected event. The
+	-- short banner stays for anything below the band. The beat still prints the real one-in-X
+	-- odds for the roll that happened; nothing here changes the weights or the odds.
+	if Showcase.rarity_rank(rarity) >= 3 then
 		return "full"
-	end
-	if odds >= 3 then
-		return "badge"
 	end
 	return "none"
 end
