@@ -2743,3 +2743,9 @@ Append-only mirror of `journal/ledger.db`. Each row is one sha256-chained ledger
 | 2026-12-10T07:32:45Z | overnight | roblox | action_failed | publish failed: Open Cloud returned HTTP 403: {"error":"no scope"} | `50c23fdd7610` |
 | 2026-12-10T07:32:45Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmp0as2gler/artifacts/run/t01.md; build the place first | `8f3e2a6ddfa2` |
 | 2026-12-10T07:32:45Z | overnight | roblox | action_unsupported | no executor for gated action 'ad_spend'; supported: publish, upload | `37dd0b23bcad` |
+| 2026-12-10T07:37:54Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmpbwgn6bkk/artifacts/run/t01.md; build the place first | `eec645334939` |
+| 2026-12-10T07:37:54Z | overnight | roblox | action_failed | publish failed: Open Cloud request failed: <urlopen error dns is down> | `25aed488a57a` |
+| 2026-12-10T07:37:54Z | overnight | roblox | action_unavailable | ROBLOX_UNIVERSE_ID must be a numeric id, got 'universe-name' | `bde9200e39cd` |
+| 2026-12-10T07:37:54Z | overnight | roblox | action_failed | publish failed: Open Cloud returned HTTP 403: {"error":"no scope"} | `c4d706592ddd` |
+| 2026-12-10T07:37:54Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmp_4ejmcz8/artifacts/run/t01.md; build the place first | `172dd2979e58` |
+| 2026-12-10T07:37:54Z | overnight | roblox | action_unsupported | no executor for gated action 'ad_spend'; supported: publish, upload | `55a757a2c3dd` |

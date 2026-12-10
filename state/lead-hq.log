@@ -1,4 +1,0 @@
-/workspace/chats/989a0692b0a1598cee806c1f/lead-agent-system/scripts/dashboard.py:203: SyntaxWarning: invalid escape sequence '\$'
-  f"{name} {int(row['calls'])}/\${float(row['usd']):.4f}"
-/workspace/chats/989a0692b0a1598cee806c1f/lead-agent-system/scripts/dashboard.py:203: SyntaxWarning: invalid escape sequence '\$'
-  f"{name} {int(row['calls'])}/\${float(row['usd']):.4f}"

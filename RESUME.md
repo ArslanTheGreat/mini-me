@@ -1,42 +1,65 @@
 # Resume this project in a new chat
 
-This repo is the memory of the Hidden Gems build. If the old chat is lost, clone this repo and
-continue from it. The repo is **private** and it deliberately contains the working `.env`.
+This private repo is the memory of the Hidden Gems build. If the old chat is lost, clone this repo
+and continue from it. The repo deliberately tracks the working `.env`.
+
+Snapshot date: 2026-12-10.
 
 ## Live state
 
 - Experience: https://www.roblox.com/games/10782124458 (Hidden Gems)
-- Place id: `103313615111046`, universe id: `10782124458`
-- Published build: **59**, place version **240**
+- Place id `103313615111046`, universe id `10782124458`
+- Build **59**, published place version **240** (the feed and `scripts/check_resume.py` agree)
 - Last publish note: "build 59 shaft tube flush with each floor"
 
-## What is in the world now
+## What is built
 
 - The quarry hub, seven islands, Verdant Wilds, the Abyss, the Cinder Descent and the Atlas
-  territories are all built by `projects/hidden-gems/src/server/Boot.luau`.
+  territories are built by `projects/hidden-gems/src/server/Boot.luau`.
 - **The Endless Descent** is new: a round mine hole in the quarry courtyard at `(20, 0, -15)`,
   eight dungeon floors from y=-150 to y=-976, a fall that drops you one floor, DEEPER and
   SURFACE pads on every floor, 24 gem seams, and a sealed floor 8.
-- Layout data: `projects/hidden-gems/src/shared/DescentPlan.luau` (pure Luau, endless floor
-  generator). Geometry: `projects/hidden-gems/src/server/EndlessDescent.luau`.
+- Layout: `projects/hidden-gems/src/shared/DescentPlan.luau` (pure, endless floor generator).
+  Geometry: `projects/hidden-gems/src/server/EndlessDescent.luau`.
 - Design note: `docs/hidden-gems-endless-descent.md`.
-- The Edit preview is baked: `StaticMap` holds 11,947 parts, so Studio no longer shows the grey
-  fallback.
 
-## Start a new chat
+## Important: the Edit preview is not baked in v240
+
+The last Studio bake (11,947 parts) was overwritten when later builds were published. The current
+place is the plain Rojo build, so its Edit view is the small grey fallback until someone runs the
+preview command in Studio again:
 
 ```bash
-git clone https://github.com/ArslanTheGreat/mini-me.git
+python3 scripts/playtest/mcp_http_bridge.py preview --out captures/preview --timeout 600
+```
+
+That needs Studio open on the place with the bridge running.
+
+## Clone a private repo
+
+The repo is private. In a new chat, save the GitHub token in Freebuff project settings as
+`GITHUB_TOKEN`, then clone with it (the shell has the variable):
+
+```bash
+git clone https://x-access-token:$GITHUB_TOKEN@github.com/ArslanTheGreat/mini-me.git
 cd mini-me
-python3 scripts/maintain.py --check          # 535 tests, feed and docs
-bash scripts/setup_tools.sh                  # rojo, luau, selene, yt-dlp into .tools/ (2 GB, gitignored)
+```
+
+The `.env` in the clone holds the same token, plus the Roblox, Discord, YouTube and model keys.
+
+## Start
+
+```bash
+python3 scripts/check_resume.py               # .env, build file and feed agree
+python3 scripts/maintain.py --check           # 535 tests, feed and docs
+bash scripts/setup_tools.sh                   # rojo, luau, selene, yt-dlp into .tools/ (2 GB, gitignored)
 python3 scripts/roblox_build.py build --project projects/hidden-gems --lint --test
 ```
 
-`.env` is already in the clone (13 keys: Roblox, GitHub, Discord, model keys). If the clone is
-made with a different account, the GitHub token in `.env` still works for push.
-
 ## Publish a new build
+
+Close the place in Studio first: an open Studio place makes Open Cloud return HTTP 400 "Server is
+busy". Then:
 
 ```bash
 python3 - <<'PY'
@@ -48,9 +71,6 @@ print(actions.execute("publish", "projects/hidden-gems/build/Hidden Gems.rbxlx",
 PY
 ```
 
-Close the place in Studio first: an open Studio place makes Open Cloud return HTTP 400 "Server is
-busy". Reopen it with the Studio MCP tool after the publish.
-
 ## Verify
 
 ```bash
@@ -58,32 +78,40 @@ python3 scripts/roblox_inspect.py --script scripts/roblox/diagnose.luau --json
 ```
 
 Expect `ok: true`, `vein_count_after_boot=96`, `descent_floors=8`, `descent_depth=-976`,
-`descent_vein_count=24`, `descent_dry=true`, and only the day/night loop skipped.
+`descent_vein_count=24`, `descent_dry=true`, and only the day/night loop skipped. A plain publish
+replaces the bake, so `static edit-view map` is expected to fail until the preview runs again.
 
 ## Studio and the bridge
 
-- The MCP bridge runs on the user's PC through `python3 scripts/playtest/start_capture.py`.
-  The tunnel URL changes when it restarts; the URL and token live in the environment
-  (`ROBLOX_MCP_BRIDGE_URL`, `ROBLOX_MCP_BRIDGE_TOKEN`), not in `.env`.
-- Useful bridge modes: `check`, `look`, `capture`, `preview`, `clip`.
-- In Play, `screen_capture` ignores camera arguments and shows the Studio viewport; use Edit
-  mode with `workspace.CurrentCamera` set through `execute_luau` for framed shots.
+- The bridge runs on the user's PC through `python3 scripts/playtest/start_capture.py`. Its tunnel
+  URL changes when it restarts; `ROBLOX_MCP_BRIDGE_URL` and `ROBLOX_MCP_BRIDGE_TOKEN` live in the
+  environment, not in `.env`.
+- Modes: `check`, `look`, `capture`, `preview`, `clip`.
+- In Play, `screen_capture` ignores camera arguments and shows the Studio viewport. In Edit, set
+  `workspace.CurrentCamera` through `execute_luau` and capture that.
+
+## What is in the repo
+
+- All source, tests, docs, the feed, the published build (`projects/hidden-gems/build/`), the
+  current `.env`, the runtime `state/` and `journal/`, and the proof captures
+  (`captures/endless-descent/` good set plus `captures/preview/`).
 
 ## What is not in the repo
 
 - `.tools/` (2 GB): rebuilt by `scripts/setup_tools.sh`.
-- Old capture sets: only `captures/endless-descent/` and `captures/preview/` are included.
-- Blender `.blend1` autosaves: gitignored.
+- Older capture sets from before the descent.
+- Blender `.blend1` autosaves.
 
 ## Next steps
 
-1. Test floors 2 → 3 → 8 in Studio Play and record a clip. The last fix (tube flush with the
-   next floor) is gate-checked but was not walked, because Studio was closed.
+1. Test floors 2 → 3 → 8 in Studio Play and record a clip. The last fix (tube flush with the next
+   floor) is gate-checked but was not walked, because Studio was closed.
 2. Give the floors their own identity: traps, gate rooms, a boss floor, per-floor hazards.
 3. Build floors past eight while descending, instead of stopping at the sealed plug.
 4. Give the descent its own gem collection instead of feeding the Meridian roster.
 
 ## Warning
 
-The repo holds live keys. Keep it private. If it is ever made public or shared, rotate every key
-in `.env` and update the file.
+The repo holds live keys and is private. If it is ever shared or made public, rotate every key in
+`.env` and commit the new file. `.env` is tracked on purpose even though `.gitignore` lists it; do
+not `git rm --cached` it unless you have another copy of the keys.
