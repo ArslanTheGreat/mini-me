@@ -1114,9 +1114,24 @@ function VehicleBay.start()
 	end
 	started = true
 	VehicleBay.sweep_bays()
-	-- The world is built after the server starts, so sweep again once it settles.
-	task.delay(3, function()
-		VehicleBay.sweep_bays()
+	-- The world is built after this module starts, so the pads arrive later. Register each
+	-- one as it appears, and keep sweeping until at least one bay exists.
+	workspace.DescendantAdded:Connect(function(item)
+		if item:IsA("BasePart") and string.sub(item.Name, 1, 10) == "GaragePad_" then
+			local spec = Vehicles.by_id(string.sub(item.Name, 11))
+			if spec then
+				VehicleBay.register_bay(spec, item)
+			end
+		end
+	end)
+	task.spawn(function()
+		for _ = 1, 240 do
+			if #bays > 0 then
+				return
+			end
+			VehicleBay.sweep_bays()
+			task.wait(0.25)
+		end
 	end)
 	Players.PlayerRemoving:Connect(function(player)
 		lastSpawn[player] = nil
