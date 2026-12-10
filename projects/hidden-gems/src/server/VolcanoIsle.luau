@@ -424,6 +424,31 @@ local function build_beach(isle: Folder, blocks: { number }): ()
 		blocks[1] += 1
 	end
 
+	-- A 30-stud timber pier out from the ledge. The skiff used to stop six studs past
+	-- the island radius and leave the player in open water, so the arrival point is now
+	-- timber a bow can touch and a humanoid can stand on.
+	local pierAt = Vector3.new(CENTRE.X + dirX * 258, 0.6, CENTRE.Z + dirZ * 258)
+	local pier = part("BeachPier", Vector3.new(30, 0.8, 12), pierAt, STEEL, Enum.Material.WoodPlanks, beach, true)
+	pier.CFrame = CFrame.new(pierAt) * CFrame.Angles(0, -HUB_ANGLE + math.pi / 2, 0)
+	blocks[1] += 1
+	for _, offset in { 240, 252, 264 } do
+		for _, side in { -1, 1 } do
+			local at = Vector3.new(
+				CENTRE.X + dirX * offset + math.cos(HUB_ANGLE + math.pi / 2) * side * 5.2,
+				2.2,
+				CENTRE.Z + dirZ * offset + math.sin(HUB_ANGLE + math.pi / 2) * side * 5.2
+			)
+			part("PierPost", Vector3.new(0.7, 4.4, 0.7), at, ROPE, Enum.Material.Wood, beach, false)
+			blocks[1] += 1
+		end
+	end
+	-- The ramp from the ledge down onto the sand, so a player walks straight ashore.
+	local rampAt = Vector3.new(CENTRE.X + dirX * 222, 1.3, CENTRE.Z + dirZ * 222)
+	local ramp = part("BeachRamp", Vector3.new(24, 0.6, 12), rampAt, SAND_ASH, Enum.Material.Sand, beach, true)
+	ramp.CFrame = CFrame.new(rampAt) * CFrame.Angles(-0.045, -HUB_ANGLE + math.pi / 2, 0)
+	blocks[1] += 1
+	isle:SetAttribute("PierEnd", Vector3.new(CENTRE.X + dirX * 273, 0.6, CENTRE.Z + dirZ * 273))
+
 	-- A signpost at the foot of the climb, so the way up is obvious.
 	local signAt = Vector3.new(CENTRE.X + dirX * 178, 3.6, CENTRE.Z + dirZ * 178)
 	local post = part("ClimbSignPost", Vector3.new(1, 6, 1), signAt + Vector3.new(0, 2, 0), ROPE, Enum.Material.Wood, beach, true)

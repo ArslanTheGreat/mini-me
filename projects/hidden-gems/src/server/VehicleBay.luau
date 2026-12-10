@@ -784,6 +784,21 @@ local function driveUpdate()
 			end
 			if not driver then
 				entry.climb = 0
+				-- A swimmer who reaches the hull must get in. Standing in water beside an
+				-- empty seat used to do nothing, which stranded a player at sea.
+				if entry.spec.mode == "water" or entry.spec.mode == "sub" then
+					for _, player in Players:GetPlayers() do
+						local character = player.Character
+						local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+						local root = character and character:FindFirstChild("HumanoidRootPart")
+						if humanoid and root and root:IsA("BasePart") and humanoid.Health > 0 and not humanoid.Sit then
+							if (root.Position - entry.seat.Position).Magnitude <= 14 then
+								entry.seat:Sit(humanoid)
+								break
+							end
+						end
+					end
+				end
 			end
 			if occupied then
 				entry.lastOccupied = now
