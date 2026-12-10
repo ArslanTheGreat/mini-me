@@ -232,12 +232,31 @@ function Survival.start(ctx: Context): ()
 							context.notify(player, "Oxygen empty — surface or find an air-dome")
 						end
 					end
-					if volcano_heat(root.Position) and now - state.lastDamage > 2.6 then
+					-- Fair heat: a visible ramp runs before any damage, so a player who steps
+					-- back early never loses health, and leaving cools in under a second.
+					local hot = volcano_heat(root.Position)
+					local heatDt = math.clamp(now - (state.lastHeatTick or now), 0, 0.6)
+					state.lastHeatTick = now
+					local ramp = state.volcanoHeat or 0
+					if hot then
+						ramp = math.min(1, ramp + heatDt / 1.6)
+					else
+						ramp = math.max(0, ramp - heatDt / 0.7)
+					end
+					state.volcanoHeat = ramp
+					player:SetAttribute("VolcanoHeat", math.floor(ramp * 100))
+					player:SetAttribute("HeatWarning", hot and ramp < 1)
+					player:SetAttribute("HeatBurning", hot and ramp >= 1)
+					if hot and ramp < 1 and context and now - (state.lastHeatWarn or 0) > 2.5 then
+						state.lastHeatWarn = now
+						context.notify(player, "HEAT — step back from the caldera")
+					end
+					if ramp >= 1 and now - state.lastDamage > 2.6 then
 						state.lastDamage = now
 						humanoid:TakeDamage(4)
 						if context and now - state.lastWarn > 8 then
 							state.lastWarn = now
-							context.notify(player, "HEAT — step back from the caldera")
+							context.notify(player, "HEAT — burning, walk back down the trail")
 						end
 					end
 					-- The abyss caldera is a second heat hazard; this is a check against the
