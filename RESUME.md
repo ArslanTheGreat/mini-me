@@ -3,7 +3,7 @@
 This public repo is the memory of the Hidden Gems build. If the old chat is lost, clone this repo
 and continue from it. The repo deliberately tracks the working `.env`.
 
-Snapshot date: 2026-12-10. Last commit: `559f086` (branch `main`, pushed).
+Snapshot date: 2026-12-10. Last commit: `90cf2af` (branch `main`, pushed).
 
 ## Live state
 
