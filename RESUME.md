@@ -75,3 +75,31 @@ Nothing was built, extracted or injected in this pass.
 **State of the repo work that used the 70-part place:** `HubMap.luau` (69 parts) recreates that
 place's mine hub exactly, and `Cavern.luau` builds under it. Both are correct code for the wrong
 world, so they are kept but must be re-pointed at the village once it is extracted.
+
+## THE GUARD CHANGED — universe id, not place id
+
+```
+GameId=10783977372   → continue
+```
+
+First action every pass: print `game.GameId`, `game.PlaceId`, `game.Name`, Workspace BasePart
+count. Any other GameId means the bridge is attached to a different world: say which one, change
+nothing, stop.
+
+## The village is real and captured (2026-12-10)
+
+`projects/hidden-gems-beta/extracted/village/village-datamodel.json` — 5,028,358 bytes, parses,
+101/101 checksum windows byte-exact. 18,509 BaseParts, 42 scripts, 1 SurfaceAppearance, 0
+MaterialVariants, 8 decals, zero terrain voxels. Report: `REPORT-village.md`. Script sources:
+`scripts/`.
+
+Key positions: spawn (4019, −115.76, 409); `Ore winding tower 1` (3937.9, 40.5, 715.6); tower 2
+(4135.8, 48.9, 696.2); tower 3 (4188.5, −95.8, 386.3); Springveil falls x 3926–4350, y −1307 to
+174. Palette: Grass, Slate, Wood, Limestone, red roof (164,76,51) and teal roof (86,132,118).
+
+**The place already ships `ServerScriptService/BetaServer` with `Save`, `Inventory` and
+`MiningService`.** Our loop must extend those, not add a second save.
+
+Next, in order: `VillageMap.luau` proven exact → cavern re-pointed at (3941, 44, 722) under tower 1
+with a walkable stair shaft → material pass in the village palette → mining loop with the
+30-second first find.
