@@ -21,8 +21,11 @@ local started = false
 local connection: RBXScriptConnection? = nil
 local baseFov = 70
 local currentFov = 70
+local crewFadeAccum = 0
+local crewFolder: Folder? = nil
 local fovKickUntil = 0
 local fovKickAmount = 0
+local zoomFov: number? = nil
 
 type Shake = {
 	amplitude: number,
@@ -71,6 +74,42 @@ local function restore_camera(cam: Camera): ()
 	savedType = nil
 	savedCFrame = nil
 	savedFov = nil
+end
+
+-- A crew member that walks between the lens and the player would fill the frame with
+-- a head. Fade the crew locally when the camera is close; the server model is untouched.
+local function fade_crew(delta: number): ()
+	crewFadeAccum += delta
+	if crewFadeAccum < 0.1 then
+		return
+	end
+	crewFadeAccum = 0
+	local cam = workspace.CurrentCamera
+	if not cam then
+		return
+	end
+	if not crewFolder or not crewFolder.Parent then
+		local world = workspace:FindFirstChild("HiddenGemsWorld")
+		local found = world and world:FindFirstChild("MineCrew")
+		crewFolder = if found and found:IsA("Folder") then found else nil
+	end
+	if not crewFolder then
+		return
+	end
+	local camPos = cam.CFrame.Position
+	for _, model in crewFolder:GetChildren() do
+		if model:IsA("Model") then
+			local distance = (model:GetPivot().Position - camPos).Magnitude
+			local alpha = math.clamp((9 - distance) / 4, 0, 1)
+			for _, part in model:GetDescendants() do
+				if part:IsA("BasePart") then
+					part.LocalTransparencyModifier = alpha
+				elseif part:IsA("BillboardGui") then
+					part.Enabled = alpha < 0.5
+				end
+			end
+		end
+	end
 end
 
 local function begin_scriptable(cam: Camera): ()
@@ -177,7 +216,7 @@ local function render(delta: number): ()
 		end
 		local now = os.clock()
 		local kick = if now < fovKickUntil then fovKickAmount * math.clamp((fovKickUntil - now) / 0.25, 0, 1) else 0
-		local target = Showcase.fov_for_speed(speed, baseFov) + kick
+		local target = if zoomFov then zoomFov else Showcase.fov_for_speed(speed, baseFov) + kick
 		local blend = 1 - math.exp(-delta * 5.5)
 		currentFov += (target - currentFov) * blend
 		if math.abs(currentFov - cam.FieldOfView) > 0.01 and cam.CameraType ~= Enum.CameraType.Scriptable then
@@ -200,6 +239,7 @@ function ActionCamera.start(): ()
 	currentFov = baseFov
 	connection = RunService.RenderStepped:Connect(function(delta)
 		render(delta)
+		fade_crew(delta)
 	end)
 end
 
@@ -247,6 +287,12 @@ function ActionCamera.hitstop(duration: number): ()
 	end)
 end
 
+-- The prospect scope owns a fixed lens while it is open. Passing nil gives the lens
+-- back to the speed curve, so two systems never fight over FieldOfView.
+function ActionCamera.zoom(fov: number?): ()
+	zoomFov = if fov then math.clamp(fov, 20, 70) else nil
+end
+
 function ActionCamera.kick(amount: number, duration: number): ()
 	fovKickAmount = math.clamp(amount, 0, 18)
 	fovKickUntil = os.clock() + math.clamp(duration, 0.1, 0.6)
@@ -283,6 +329,7 @@ function ActionCamera.release(): ()
 	local cam = camera()
 	focus = nil
 	shake = nil
+	zoomFov = nil
 	fovKickUntil = 0
 	if cam then
 		restore_camera(cam)

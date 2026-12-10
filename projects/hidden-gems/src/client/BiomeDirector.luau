@@ -20,7 +20,9 @@ local BiomeDirector = {}
 local started = false
 local grade: ColorCorrectionEffect? = nil
 local bloom: BloomEffect? = nil
-local glow: Part? = nil
+local ring: Model? = nil
+local ringParts: { Part } = {}
+local ringLight: PointLight? = nil
 local ambient: Part? = nil
 local emitter: ParticleEmitter? = nil
 local current = Showcase.zone("neutral")
@@ -54,21 +56,46 @@ local function make_bloom(): BloomEffect
 	return effect
 end
 
-local function make_glow(): Part
-	local part = Instance.new("Part")
-	part.Name = "HiddenGemsAccentGlow"
-	part.Shape = Enum.PartType.Cylinder
-	part.Size = Vector3.new(0.08, 8, 8)
-	part.Material = Enum.Material.Neon
-	part.Color = color(current.accent)
-	part.Transparency = 0.72
-	part.Anchored = true
-	part.CanCollide = false
-	part.CanQuery = false
-	part.CanTouch = false
-	part.CastShadow = false
-	part.Parent = workspace
-	return part
+-- A thin segmented ring reads as a painted lane guide. The old 8-stud neon disc
+-- read as a solid pad and washed out the floor under the player.
+local function make_ring(): Model
+	local model = Instance.new("Model")
+	model.Name = "HiddenGemsAccentRing"
+	model.Parent = workspace
+	ringParts = {}
+	for index = 1, 24 do
+		local angle = (index - 1) / 24 * math.pi * 2
+		local part = Instance.new("Part")
+		part.Name = "Segment"
+		part.Size = Vector3.new(0.18, 0.05, 0.66)
+		part.CFrame = CFrame.new(math.cos(angle) * 2.6, 0, math.sin(angle) * 2.6) * CFrame.Angles(0, -angle, 0)
+		part.Material = Enum.Material.Neon
+		part.Color = color(current.accent)
+		part.Transparency = 0.15
+		part.Anchored = true
+		part.CanCollide = false
+		part.CanQuery = false
+		part.CanTouch = false
+		part.CastShadow = false
+		part.Parent = model
+		table.insert(ringParts, part)
+	end
+	local lightAnchor = Instance.new("Part")
+	lightAnchor.Name = "RingLight"
+	lightAnchor.Size = Vector3.new(0.2, 0.2, 0.2)
+	lightAnchor.Transparency = 1
+	lightAnchor.Anchored = true
+	lightAnchor.CanCollide = false
+	lightAnchor.CanQuery = false
+	lightAnchor.CanTouch = false
+	lightAnchor.CastShadow = false
+	lightAnchor.Parent = model
+	ringLight = Instance.new("PointLight")
+	ringLight.Color = color(current.accent)
+	ringLight.Brightness = 1.1
+	ringLight.Range = 9
+	ringLight.Parent = lightAnchor
+	return model
 end
 
 local function make_ambient(): (Part, ParticleEmitter)
@@ -127,9 +154,15 @@ local function apply(style: Showcase.Style, particles: boolean): ()
 		bloom.Size = style.bloomSize
 		bloom.Threshold = style.bloomThreshold
 	end
-	if glow then
-		glow.Color = color(style.accent)
-		glow.Transparency = 1 - style.glow
+	if ring then
+		local accent = color(style.accent)
+		for _, part in ringParts do
+			part.Color = accent
+			part.Transparency = 0.08 + (1 - style.glow) * 0.3
+		end
+		if ringLight then
+			ringLight.Color = accent
+		end
 	end
 	-- Emitter properties build a ColorSequence and a NumberRange. Do that on a zone
 	-- change, not on every rendered frame.
@@ -147,19 +180,22 @@ end
 local function follow(): ()
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local submerged = player:GetAttribute("Submerged") == true
 	if not root or not root:IsA("BasePart") then
-		if glow then
-			glow.Transparency = 1
+		if ring then
+			ring:PivotTo(CFrame.new(0, -500, 0))
 		end
 		if ambient then
 			ambient.Position = Vector3.new(0, -500, 0)
 		end
 		return
 	end
-	local submerged = player:GetAttribute("Submerged") == true
-	if glow then
-		glow.CFrame = CFrame.new(root.Position - Vector3.new(0, 2.75, 0)) * CFrame.Angles(0, 0, math.rad(90))
-		glow.Transparency = if submerged then 1 else 0.72 + math.sin(os.clock() * 2.2) * 0.06
+	if ring then
+		local y = root.Position.Y - 2.72
+		ring:PivotTo(CFrame.new(root.Position.X, if submerged then y - 200 else y, root.Position.Z))
+	end
+	if ringLight then
+		ringLight.Brightness = 0.95 + math.sin(os.clock() * 2.2) * 0.25
 	end
 	if ambient then
 		ambient.Position = root.Position + Vector3.new(0, 6, 0)
@@ -190,7 +226,7 @@ function BiomeDirector.start(): ()
 	target = current
 	grade = make_effect("HiddenGemsShowcaseGrade")
 	bloom = make_bloom()
-	glow = make_glow()
+	ring = make_ring()
 	local part, particles = make_ambient()
 	ambient = part
 	emitter = particles
@@ -213,9 +249,11 @@ function BiomeDirector.stop(): ()
 		bloom:Destroy()
 		bloom = nil
 	end
-	if glow then
-		glow:Destroy()
-		glow = nil
+	if ring then
+		ring:Destroy()
+		ring = nil
+		ringParts = {}
+		ringLight = nil
 	end
 	if ambient then
 		ambient:Destroy()

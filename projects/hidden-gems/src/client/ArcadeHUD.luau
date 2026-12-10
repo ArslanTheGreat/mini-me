@@ -10,6 +10,8 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
+local Atlas = require(Shared:WaitForChild("Atlas"))
+local Configs = require(Shared:WaitForChild("Configs"))
 local Showcase = require(Shared:WaitForChild("Showcase"))
 
 local player = Players.LocalPlayer
@@ -29,6 +31,8 @@ type Chip = {
 local started = false
 local screen: ScreenGui? = nil
 local root: Frame? = nil
+local reachLabel: TextLabel? = nil
+local reachFill: Frame? = nil
 local luckChip: Chip? = nil
 local depthChip: Chip? = nil
 local streakChip: Chip? = nil
@@ -156,6 +160,30 @@ local function set_depth(depth: number): ()
 	end)
 end
 
+local function set_reach(pickaxe: number): ()
+	local label = reachLabel
+	if not label then
+		return
+	end
+	local nextGate: any = nil
+	for _, territory in Atlas.list() do
+		if territory.level > pickaxe and (nextGate == nil or territory.level < nextGate.level) then
+			nextGate = territory
+		end
+	end
+	if nextGate then
+		label.Text = string.format("REACH %dm   ·   NEXT Lv %d %s", Configs.mineRange, nextGate.level, string.upper(nextGate.name))
+	else
+		label.Text = string.format("REACH %dm   ·   ALL GATES OPEN", Configs.mineRange)
+	end
+	if reachFill then
+		local target = if nextGate then math.clamp(pickaxe / nextGate.level, 0, 1) else 1
+		TweenService:Create(reachFill, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			Size = UDim2.fromScale(target, 1),
+		}):Play()
+	end
+end
+
 local function set_streak(count: number): ()
 	local chip = streakChip
 	if not chip then
@@ -200,11 +228,48 @@ function ArcadeHUD.start(): ()
 
 	root = Instance.new("Frame")
 	root.Name = "Chips"
-	root.Position = UDim2.fromOffset(24, 302)
-	root.Size = UDim2.fromOffset(300, 40)
+	-- Bottom-left, beside the depth map: the top-left card already owns the primary
+	-- stats, so the secondary chips stay out of the first-person view.
+	root.AnchorPoint = Vector2.new(0, 1)
+	root.Position = UDim2.new(0, 170, 1, -46)
+	root.Size = UDim2.fromOffset(300, 66)
 	root.BackgroundTransparency = 1
 	root.Visible = false
 	root.Parent = screen
+
+	reachLabel = Instance.new("TextLabel")
+	reachLabel.Name = "Reach"
+	reachLabel.Position = UDim2.fromOffset(2, 42)
+	reachLabel.Size = UDim2.fromOffset(300, 12)
+	reachLabel.BackgroundTransparency = 1
+	reachLabel.Font = Enum.Font.GothamBold
+	reachLabel.Text = string.format("REACH %dm", Configs.mineRange)
+	reachLabel.TextColor3 = MUTED
+	reachLabel.TextSize = 9
+	reachLabel.TextXAlignment = Enum.TextXAlignment.Left
+	reachLabel.Parent = root
+
+	local reachTrack = Instance.new("Frame")
+	reachTrack.Name = "ReachTrack"
+	reachTrack.Position = UDim2.fromOffset(2, 58)
+	reachTrack.Size = UDim2.fromOffset(300, 4)
+	reachTrack.BackgroundColor3 = INK
+	reachTrack.BackgroundTransparency = 0.15
+	reachTrack.BorderSizePixel = 0
+	reachTrack.Parent = root
+	local trackCorner = Instance.new("UICorner")
+	trackCorner.CornerRadius = UDim.new(1, 0)
+	trackCorner.Parent = reachTrack
+
+	reachFill = Instance.new("Frame")
+	reachFill.Name = "ReachFill"
+	reachFill.Size = UDim2.fromScale(0, 1)
+	reachFill.BackgroundColor3 = Color3.fromRGB(122, 220, 190)
+	reachFill.BorderSizePixel = 0
+	reachFill.Parent = reachTrack
+	local fillCorner = Instance.new("UICorner")
+	fillCorner.CornerRadius = UDim.new(1, 0)
+	fillCorner.Parent = reachFill
 
 	luckChip = make_chip(root, "LUCK", 0, 112)
 	depthChip = make_chip(root, "DEPTH", 118, 82)
@@ -229,6 +294,9 @@ function ArcadeHUD.start(): ()
 	end)
 	connect(player:GetAttributeChangedSignal("DepthLevel"), function()
 		set_depth(number_attribute("DepthLevel", 0))
+	end)
+	connect(player:GetAttributeChangedSignal("Pickaxe"), function()
+		set_reach(number_attribute("Pickaxe", 1))
 	end)
 	connect(player:GetAttributeChangedSignal("RevealActive"), refresh_visible)
 	connect(player:GetAttributeChangedSignal("CutsceneActive"), refresh_visible)
@@ -271,6 +339,10 @@ function ArcadeHUD.start(): ()
 	end
 	if depthChip then
 		depthChip.tween.Value = number_attribute("DepthLevel", 0)
+	end
+	set_reach(number_attribute("Pickaxe", 1))
+	if reachFill then
+		reachFill.Size = UDim2.fromScale(0, 1)
 	end
 	set_streak(0)
 	refresh_visible()

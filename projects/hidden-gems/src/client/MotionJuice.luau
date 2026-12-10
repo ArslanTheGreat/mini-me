@@ -59,6 +59,16 @@ local function bind(character: Model): ()
 	if not humanoid or not humanoid:IsA("Humanoid") then
 		return
 	end
+	-- Some rigs (and the test avatar) use a Humanoid without the R15 scale properties.
+	-- Squash would error on every state change there, so leave the rig untouched.
+	local scaleOk = pcall(function()
+		baseWidth = humanoid.WidthScale
+		baseHeight = humanoid.HeightScale
+		baseDepth = humanoid.DepthScale
+	end)
+	if not scaleOk then
+		return
+	end
 	token += 1
 	local myToken = token
 	if stateConnection then
@@ -66,9 +76,6 @@ local function bind(character: Model): ()
 		stateConnection = nil
 	end
 	bound = humanoid
-	baseWidth = humanoid.WidthScale
-	baseHeight = humanoid.HeightScale
-	baseDepth = humanoid.DepthScale
 
 	local function shape(width: number, height: number, duration: number): ()
 		TweenService:Create(humanoid, TweenInfo.new(duration, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {

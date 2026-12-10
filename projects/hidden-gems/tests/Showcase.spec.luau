@@ -26,6 +26,7 @@ check("cinder wins over territory", Showcase.zone_for("quarry", "cinder", nil, f
 check("underwater uses the abyss band", Showcase.zone_for("quarry", nil, "kelp", true) == "kelp")
 check("underwater falls back to reef", Showcase.zone_for("quarry", nil, nil, true) == "reef")
 check("deep tier maps from the HUD index", Showcase.deep_tier(1) == "ember" and Showcase.deep_tier(3) == "core")
+check("surface tier zero uses surface weights", Showcase.deep_tier(0) == nil)
 
 local raw = Mining.weights(nil)
 local surface: { [string]: number } = {}

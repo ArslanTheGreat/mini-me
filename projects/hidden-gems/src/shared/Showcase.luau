@@ -253,7 +253,6 @@ local TERRITORY_ZONE: { [string]: string } = {
 
 -- Deep veins roll a different weight table. The index is the existing DepthTier value.
 local DEEP_TIER_NAME: { [number]: string } = {
-	[0] = "ember",
 	[1] = "ember",
 	[2] = "grotto",
 	[3] = "core",

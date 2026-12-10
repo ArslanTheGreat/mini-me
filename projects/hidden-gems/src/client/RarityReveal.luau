@@ -237,6 +237,47 @@ local function build(gem: any, tier: Showcase.Tier): (ScreenGui, { [string]: any
 	callout.ZIndex = 12
 	callout.Parent = stack
 
+	-- Three dice, read before the burst. The faces spin during the climb, then land on
+	-- a deterministic set, so a replay of the same find looks the same.
+	local diceRow = Instance.new("Frame")
+	diceRow.Name = "Dice"
+	diceRow.AnchorPoint = Vector2.new(0.5, 0)
+	diceRow.Position = UDim2.new(0.5, 0, 0, math.floor(-30 * scale))
+	diceRow.Size = UDim2.fromOffset(math.floor(126 * scale), math.floor(34 * scale))
+	diceRow.BackgroundTransparency = 1
+	diceRow.ZIndex = 12
+	diceRow.Parent = stack
+	local diceFaces: { TextLabel } = {}
+	for index = 1, 3 do
+		local die = Instance.new("Frame")
+		die.Name = "Die" .. index
+		die.Position = UDim2.fromOffset(math.floor((index - 1) * 42 * scale), 0)
+		die.Size = UDim2.fromOffset(math.floor(34 * scale), math.floor(34 * scale))
+		die.BackgroundColor3 = INK
+		die.BackgroundTransparency = 0.15
+		die.BorderSizePixel = 0
+		die.ZIndex = 12
+		die.Parent = diceRow
+		local dieCorner = Instance.new("UICorner")
+		dieCorner.CornerRadius = UDim.new(0, 8)
+		dieCorner.Parent = die
+		local dieStroke = Instance.new("UIStroke")
+		dieStroke.Color = color
+		dieStroke.Transparency = 0.2
+		dieStroke.Thickness = 2
+		dieStroke.Parent = die
+		local face = Instance.new("TextLabel")
+		face.Size = UDim2.fromScale(1, 1)
+		face.BackgroundTransparency = 1
+		face.Font = Enum.Font.GothamBlack
+		face.Text = tostring(index)
+		face.TextColor3 = color
+		face.TextSize = math.floor(16 * scale)
+		face.ZIndex = 13
+		face.Parent = die
+		table.insert(diceFaces, face)
+	end
+
 	local orb = Instance.new("Frame")
 	orb.Name = "Orb"
 	orb.AnchorPoint = Vector2.new(0.5, 0)
@@ -394,6 +435,7 @@ local function build(gem: any, tier: Showcase.Tier): (ScreenGui, { [string]: any
 		kicker = kicker,
 		callout = callout,
 		orb = orb,
+		dice = diceFaces,
 		orbStroke = orbStroke,
 		glyph = glyph,
 		orbScale = orbScale,
@@ -518,6 +560,7 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 	local beam = handles.beam :: Frame
 	local rays = handles.rays :: Frame
 	local orb = handles.orb :: Frame
+	local diceFaces = handles.dice :: { TextLabel }
 	local glyph = handles.glyph :: TextLabel
 	local orbScale = handles.orbScale :: UIScale
 	local scale = handles.scale :: number
@@ -613,6 +656,10 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 		}):Play()
 		-- The silhouette resolves at the burst; it is no longer a mystery shape.
 		glyph.Text = "◆"
+		for index, face in diceFaces do
+			face.Text = tostring(((token + index) % 6) + 1)
+			face.TextColor3 = WHITE
+		end
 		local skip = Instance.new("TextButton")
 		skip.Name = "Skip"
 		skip.Size = UDim2.fromScale(1, 1)
@@ -703,6 +750,12 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 		callout.Text = tier.callouts[math.clamp(phase, 1, #tier.callouts)]
 		callout.TextColor3 = color:Lerp(WHITE, climb * 0.6)
 		orbScale.Scale = 1 + math.sin(elapsed * 7) * 0.02 * (1 - climb)
+		if elapsed < 1.15 then
+			local spin = math.floor(elapsed * 14)
+			for index, face in diceFaces do
+				face.Text = tostring(((spin + index * 3) % 6) + 1)
+			end
+		end
 	end)
 
 	task.delay(1.35, function()

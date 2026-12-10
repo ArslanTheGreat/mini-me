@@ -30,6 +30,7 @@ local ActionCamera = require(script.Parent:WaitForChild("ActionCamera"))
 local ArcadeHUD = require(script.Parent:WaitForChild("ArcadeHUD"))
 local BiomeDirector = require(script.Parent:WaitForChild("BiomeDirector"))
 local MotionJuice = require(script.Parent:WaitForChild("MotionJuice"))
+local ProspectScope = require(script.Parent:WaitForChild("ProspectScope"))
 local RarityReveal = require(script.Parent:WaitForChild("RarityReveal"))
 local SignGlow = require(script.Parent:WaitForChild("SignGlow"))
 local PickaxeAnimator = require(script.Parent:WaitForChild("PickaxeAnimator"))
@@ -1868,6 +1869,10 @@ player:GetAttributeChangedSignal("LastFindEvent"):Connect(function()
 	if firstFlag == "1" and gem then
 		discoverySound:Play()
 		show_discovery(gem)
+	elseif gem and (gem.rarity == "Epic" or gem.rarity == "Legendary" or gem.rarity == "Mythical" or gem.rarity == "Secret") then
+		-- RarityReveal owns the Epic+ beat. A toast here would draw a second banner
+		-- behind its dice and callouts.
+		return
 	else
 		show_toast(message)
 	end
@@ -1890,6 +1895,7 @@ update_hint(currentTerritory)
 refresh()
 PickaxeAnimator.start(player)
 ActionCamera.start()
+ProspectScope.start(ActionCamera.zoom)
 MotionJuice.start()
 CardDeck.start()
 CharacterIK.start()
