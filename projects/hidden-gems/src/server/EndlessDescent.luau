@@ -96,7 +96,9 @@ local function ring(
 end
 
 local function tube(parent: Instance, at: Vector3, radius: number, height: number, color: Color3, segments: number)
-	local mid = radius + 1.1
+	-- Keep the inner face outside the hole: a tube built at the hole radius intrudes into
+	-- the opening and clips a falling character.
+	local mid = radius + 2.1
 	local span = math.rad(180 / segments)
 	local width = 2 * mid * math.tan(span) + 0.4
 	for index = 1, segments do
@@ -234,7 +236,10 @@ local function pad(
 	action: string,
 	object: string
 ): (Part, ProximityPrompt)
-	local plate = part(name, Vector3.new(size, 0.5, size), at + Vector3.new(0, 0.3, 0), color, Enum.Material.Neon, parent)
+	-- A flat disc (0.5 thick, `size` across) that sits on the floor surface. The earlier
+	-- (size, 0.5, size) size made a thin vertical rod buried in the floor, which hid the
+	-- prompt and left players with only the fall to use.
+	local plate = part(name, Vector3.new(0.5, size, size), at + Vector3.new(0, 1, 0), color, Enum.Material.Neon, parent)
 	plate.Shape = Enum.PartType.Cylinder
 	plate.CFrame = CFrame.new(plate.Position) * CFrame.Angles(0, 0, math.rad(90))
 	local prompt = Instance.new("ProximityPrompt")
@@ -317,8 +322,10 @@ function build(parent: Instance, opts: Options?): Build
 		ring(room, "WallSeam", pivot + Vector3.new(0, 7, 0), wallRadius - 0.4, wallRadius - 0.1, 0.3, accent, Enum.Material.Neon, 24)
 
 		-- The shaft tube between this floor and the next, so the hole reads as one long drop.
-		local dropHeight = if floor.index < DescentPlan.authored() then DescentPlan.spacing() - 2 else 46
-		tube(room, pivot + Vector3.new(0, -dropHeight / 2 - 0.7, 0), DescentPlan.hole_radius(), dropHeight, ROCK_DARK, 8)
+		-- The tube stops 6 studs above the next floor, so it can never narrow or cover the
+		-- hole a player falls through.
+		local dropHeight = if floor.index < DescentPlan.authored() then DescentPlan.spacing() - 12 else 40
+		tube(room, pivot + Vector3.new(0, -6 - dropHeight / 2, 0), DescentPlan.hole_radius(), dropHeight, ROCK_DARK, 8)
 		ring(room, "HoleLip", pivot + Vector3.new(0, 0.35, 0), DescentPlan.hole_radius() - 0.1, DescentPlan.hole_radius() + 0.9, 0.3, accent, Enum.Material.Neon, 24)
 		if floor.index == DescentPlan.authored() then
 			local plug = part(
@@ -428,8 +435,8 @@ function build(parent: Instance, opts: Options?): Build
 		-- The open hole: touch the invisible catch plate under the lip and land one floor down.
 		local catch = part(
 			"FallCatch",
-			Vector3.new(DescentPlan.hole_radius() * 1.7, 3.5, DescentPlan.hole_radius() * 1.7),
-			pivot + Vector3.new(0, -2.6, 0),
+			Vector3.new(DescentPlan.hole_radius() * 2.2, 3, DescentPlan.hole_radius() * 2.2),
+			pivot + Vector3.new(0, -1.6, 0),
 			Color3.new(1, 1, 1),
 			Enum.Material.SmoothPlastic,
 			room,

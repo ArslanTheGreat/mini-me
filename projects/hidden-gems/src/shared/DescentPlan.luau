@@ -24,7 +24,7 @@ export type Floor = {
 
 local MOUTH: Vec = { x = 20, y = 0, z = -15 }
 local MOUTH_RADIUS = 8.5
-local HOLE_RADIUS = 4.6
+local HOLE_RADIUS = 5.5
 local FIRST_Y = -150
 local SPACING = 118
 local AUTHORED = 8
