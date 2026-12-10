@@ -36,7 +36,7 @@ local hintLabel: TextLabel? = nil
 local highlight: Highlight? = nil
 local highlightModel: Instance? = nil
 local buttonGui: ScreenGui? = nil
-local savedCameraMode: Enum.CameraMode? = nil
+
 local scanAccumulator = 0
 local connections: { RBXScriptConnection } = {}
 local actionZoom: ((number?) -> ())? = nil
@@ -157,7 +157,7 @@ local function set_target(vein: Model?, core: BasePart?): ()
 			targetName.TextColor3 = MUTED
 		end
 		if statusLabel then
-			statusLabel.Text = "HOLD RIGHT MOUSE TO PROSPECT"
+			statusLabel.Text = "HOLD RIGHT MOUSE TO PROSPECT · DRAG TO LOOK AROUND"
 			statusLabel.TextColor3 = MUTED
 		end
 		if oddsLabel then
@@ -227,7 +227,11 @@ local function scan(): ()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = if character then { character } else {}
 	params.IgnoreWater = true
-	local result = workspace:Raycast(camera.CFrame.Position, camera.CFrame.LookVector * 260, params)
+	-- The ray starts at the character's eye, not at the lens: in third person the lens sits
+	-- behind the player, and a ray from there would hit whatever is behind the shoulder.
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local origin = if root and root:IsA("BasePart") then root.Position + Vector3.new(0, 1.5, 0) else camera.CFrame.Position
+	local result = workspace:Raycast(origin, camera.CFrame.LookVector * 260, params)
 	local vein = if result then vein_of(result.Instance) else nil
 	set_target(vein, if vein then core_of(vein) else nil)
 end
@@ -237,11 +241,13 @@ local function open_scope(): ()
 		return
 	end
 	scoped = true
-	zoomLevel = 50
-	savedCameraMode = player.CameraMode
-	player.CameraMode = Enum.CameraMode.LockFirstPerson
+	zoomLevel = 58
+	-- The optic narrows the lens a little and shows the vein readout, but the player stays
+	-- behind the character: holding right mouse orbits the view, it never takes the camera
+	-- into the head. The old LockFirstPerson here was the reported bug.
+	player.CameraMode = Enum.CameraMode.Classic
 	if zoomLabel then
-		zoomLabel.Text = "PROSPECT OPTIC  ·  50°"
+		zoomLabel.Text = "PROSPECT OPTIC  ·  58°"
 	end
 	set_visible(true)
 	player:SetAttribute("Scoped", true)
@@ -256,10 +262,8 @@ local function close_scope(): ()
 	scoped = false
 	set_visible(false)
 	player:SetAttribute("Scoped", false)
-	if savedCameraMode then
-		player.CameraMode = savedCameraMode
-		savedCameraMode = nil
-	end
+	-- Leaving the optic always hands back the third-person view.
+	player.CameraMode = Enum.CameraMode.Classic
 	release_highlight()
 	apply_zoom(nil)
 end

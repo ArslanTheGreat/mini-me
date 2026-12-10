@@ -46,6 +46,7 @@ type Focus = {
 }
 
 local focus: Focus? = nil
+local cameraGuard: RBXScriptConnection? = nil
 local savedType: Enum.CameraType? = nil
 local savedCFrame: CFrame? = nil
 local savedFov: number? = nil
@@ -60,6 +61,29 @@ end
 
 local function busy(): boolean
 	return player:GetAttribute("CutsceneActive") == true
+end
+
+-- The player stays in third person at all times, for every input type. `CameraMode` is the
+-- one property that can snap the view into the character's head, so it is held at Classic,
+-- and the near zoom is floored so the lens can never reach the head. With both in place,
+-- right-mouse hold and drag orbits around the character instead of switching view mode, and
+-- a touch drag or a gamepad stick does the same thing.
+local MIN_ZOOM = 4
+local MAX_ZOOM = 96
+
+local function hold_third_person(): ()
+	local cam = camera()
+	if cam then
+		if cam.CameraMinZoomDistance < MIN_ZOOM then
+			cam.CameraMinZoomDistance = MIN_ZOOM
+		end
+		if cam.CameraMaxZoomDistance < 24 then
+			cam.CameraMaxZoomDistance = MAX_ZOOM
+		end
+	end
+	if player.CameraMode ~= Enum.CameraMode.Classic then
+		player.CameraMode = Enum.CameraMode.Classic
+	end
 end
 
 local function restore_camera(cam: Camera): ()
@@ -260,7 +284,14 @@ function ActionCamera.start(): ()
 	started = true
 	baseFov = if camera() then (camera() :: Camera).FieldOfView else 70
 	currentFov = baseFov
+	hold_third_person()
+	cameraGuard = player:GetPropertyChangedSignal("CameraMode"):Connect(hold_third_person)
+	player.CharacterAdded:Connect(function()
+		task.wait(0.1)
+		hold_third_person()
+	end)
 	connection = RunService.RenderStepped:Connect(function(delta)
+		hold_third_person()
 		render(delta)
 		fade_crew(delta)
 	end)
