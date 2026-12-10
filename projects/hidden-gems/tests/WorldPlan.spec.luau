@@ -22,7 +22,7 @@ for _, layer in layers do
 end
 
 local places = Plan.places()
-check("49 owned places", #places == 49 and Plan.count() == 49, tostring(Plan.count()))
+check("50 owned places", #places == 50 and Plan.count() == 50, tostring(Plan.count()))
 local problems = Plan.validate()
 check("plan validates", #problems == 0, table.concat(problems, "; "))
 

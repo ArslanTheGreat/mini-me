@@ -185,6 +185,20 @@ add({
 	top = 40,
 	owner = "territory:meridian",
 })
+-- Ember Isle: the volcanic island across the ocean, reachable by boat or swim rather
+-- than a gate, so it is planned as its own landmass with the volcano ore family.
+add({
+	id = "ember-isle",
+	name = "Ember Isle",
+	kind = "island",
+	layer = "surface",
+	x = 1900,
+	y = 0,
+	z = -900,
+	radius = 210,
+	top = 0,
+	owner = "territory:volcano",
+})
 
 -- Sky: two floating islands. Their radii match the authored radii of land islands;
 -- the layer is separate, so their XZ footprints may sit above the hub. The second is
@@ -459,8 +473,8 @@ local function validate(): { string }
 			table.insert(problems, layer.id .. " has an empty identity")
 		end
 	end
-	if #places ~= 49 then
-		table.insert(problems, string.format("expected 49 owned places, got %d", #places))
+	if #places ~= 50 then
+		table.insert(problems, string.format("expected 50 owned places, got %d", #places))
 	end
 	for _, problem in CrownPlan.validate() do
 		table.insert(problems, "crown: " .. problem)

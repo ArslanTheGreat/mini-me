@@ -37,6 +37,7 @@ local HollowLanterns = require(script.Parent:WaitForChild("HollowLanterns"))
 local LostMeridian = require(script.Parent:WaitForChild("LostMeridian"))
 local Archipelago = require(script.Parent:WaitForChild("Archipelago"))
 local CrownIsle = require(script.Parent:WaitForChild("CrownIsle"))
+local VolcanoIsle = require(script.Parent:WaitForChild("VolcanoIsle"))
 local DayNight = require(script.Parent:WaitForChild("DayNight"))
 local Characters = require(script.Parent:WaitForChild("Characters"))
 local CinderCore = require(script.Parent:WaitForChild("CinderCore"))
@@ -2485,6 +2486,29 @@ local function build_world()
 		print(string.format("[server] Crown Isle built: %d seams, %d blocks", #crownBuilt.veins, crownBuilt.blocks))
 	else
 		warn("[server] Crown Isle build failed; the quarry and Skyreach stay playable: " .. tostring(crownBuilt))
+	end
+
+	-- Ember Isle: the volcanic island on the far side of the ocean. Its seams go through
+	-- the same deposit factory as every other vein, with the volcano weight band, so the
+	-- roll, the hit path and the payout stay one code path.
+	local volcanoOk, volcanoBuilt = pcall(VolcanoIsle.build, world, templates, {
+		notify = function(player: Player, text: string)
+			local state = states[player]
+			if state then
+				notify(player, state, text)
+			end
+		end,
+	})
+	if volcanoOk then
+		for _, at in volcanoBuilt.veins do
+			table.insert(deposits, make_deposit(at, volcanoBuilt.folder, "volcano", "volcano"))
+		end
+		world:SetAttribute("VolcanoIsle", true)
+		world:SetAttribute("VolcanoSeamCount", #volcanoBuilt.veins)
+		world:SetAttribute("VolcanoBlocks", volcanoBuilt.blocks)
+		print(string.format("[server] Ember Isle built: %d seams, %d blocks", #volcanoBuilt.veins, volcanoBuilt.blocks))
+	else
+		warn("[server] Ember Isle build failed; every other map stays playable: " .. tostring(volcanoBuilt))
 	end
 
 	-- The Endless Descent: a round shaft in the Crown Isle crater with eight cut floors.

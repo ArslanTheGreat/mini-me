@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Abyss = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Abyss"))
 local Vehicles = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Vehicles"))
+local VolcanoIsle = require(script.Parent:WaitForChild("VolcanoIsle"))
 
 export type Context = {
 	getGear: (player: Player) -> number,
@@ -100,6 +101,20 @@ local function publish(player: Player, state: Air): ()
 end
 
 local VEIN_AIR_RANGE = 26
+
+-- Ember Isle heat. The zones sit on the caldera floor only, so the beach, the climb and
+-- the rim are outside every one: a player always has a cool route back the way they came.
+local function volcano_heat(position: Vector3): boolean
+	for _, zone in VolcanoIsle.heat_zones() do
+		local dx = position.X - zone.x
+		local dy = position.Y - zone.y
+		local dz = position.Z - zone.z
+		if dx * dx + dy * dy + dz * dz < zone.radius * zone.radius then
+			return true
+		end
+	end
+	return false
+end
 
 local function needs_air(_player: Player, root: BasePart): boolean
 	for _, point in DOME_POINTS do
@@ -217,8 +232,16 @@ function Survival.start(ctx: Context): ()
 							context.notify(player, "Oxygen empty — surface or find an air-dome")
 						end
 					end
-					-- The caldera is a heat hazard; this is a check against the authored
-					-- island centre, not a client-provided position.
+					if volcano_heat(root.Position) and now - state.lastDamage > 2.6 then
+						state.lastDamage = now
+						humanoid:TakeDamage(4)
+						if context and now - state.lastWarn > 8 then
+							state.lastWarn = now
+							context.notify(player, "HEAT — step back from the caldera")
+						end
+					end
+					-- The abyss caldera is a second heat hazard; this is a check against the
+					-- authored island centre, not a client-provided position.
 					local plan = Abyss.volcano()
 					local dx = root.Position.X - plan.x
 					local dz = root.Position.Z - plan.z
