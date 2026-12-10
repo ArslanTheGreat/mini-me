@@ -2,8 +2,8 @@
   "project": "Hidden Gems",
   "tagline": "An original mining-and-collection adventure across seven island biomes, a continuous deep ocean, a volcano forge, a floating sky island and a three-tier descent.",
   "build_version": 60,
-  "place_version": 242,
-  "updated": "2026-12-10T08:08:38Z",
+  "place_version": 257,
+  "updated": "2026-12-10T16:27:00Z",
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
@@ -96,7 +96,7 @@
     },
     {
       "title": "Mythical sightings and NPC reactions",
-      "detail": "The LivingWorld already builds and moves the three mythical bodies; the new server module attaches a timed sighting to the existing body — a 70-stud pillar of light, a ground ring, a Photograph prompt and the player attributes. It never builds a second creature and never destroys the LivingWorld model. A photograph adds a scan, raises MythicalReveal and announces the photographer; the client plays a 2.2-second camera orbit. The Field Guide discovery is the existing LivingWorld codex award at sightRadius. Late joiners get the attributes through PlayerAdded. The HUD shows a gold sighting banner with the biome and a live countdown, moved below the atlas. Regional NPCs react to an active Muse. Research R-010/R-011/R-012. The live tab was probed; the still shows the beam and the existing stag. The built place has the banner and the reveal."
+      "detail": "The LivingWorld already builds and moves the three mythical bodies; the new server module attaches a timed sighting to the existing body \u2014 a 70-stud pillar of light, a ground ring, a Photograph prompt and the player attributes. It never builds a second creature and never destroys the LivingWorld model. A photograph adds a scan, raises MythicalReveal and announces the photographer; the client plays a 2.2-second camera orbit. The Field Guide discovery is the existing LivingWorld codex award at sightRadius. Late joiners get the attributes through PlayerAdded. The HUD shows a gold sighting banner with the biome and a live countdown, moved below the atlas. Regional NPCs react to an active Muse. Research R-010/R-011/R-012. The live tab was probed; the still shows the beam and the existing stag. The built place has the banner and the reveal."
     },
     {
       "title": "Muse spotlight and research brain",
@@ -242,6 +242,7 @@
     }
   ],
   "checks": [
+    "Crown Isle published (place version 257, 2026-12-10): Open Cloud publish of build 60 returned HTTP 200 / version 257. The place now carries Crown Isle (8 seams, 147 trees, 2,030 blocks), the cloud crater and the Endless Descent mouth at its centre. The Edit view stays the plain fallback until the preview runs in Studio; Crown Isle shows on Play.",
     "Crown Isle (2026-12-10, Studio Play, source only): the build gate returns ok=true with all 35 Luau specs, including CrownPlan (four ordered terraces, rim bridge, crater-centre mouth, eight seams on terraces, zero validation problems). Studio built 8 seams, 147 trees and 2,030 blocks with no errors; a drop from the crater at Y 306 landed on Endless Descent floor 1 at (-1136.8, -146.3, 13.2) in state Running with DescentFloor=1. Whole-island, crater, market and top captures were viewed. The quarry and Crown portal prompts exist, are enabled and in range, but a simulated E press and InputHoldBegin did not fire them.",
     "Pickaxe rebuild: the five GLBs re-imported cleanly (320-504 triangles, 5 materials, 0.45-0.60 x 2.08 x 3.91); the five Models were approved; the place build, strict analyze and Luau specs pass. The Blender hero/front/side/top previews were inspected; no Roblox viewport has seen the new mesh or the -18/-4 grip.",
     "Opaque start page and preview (2026-12-09): world_ready() waits for game:IsLoaded(), workspace.WorldReady and the character; Boot sets the flag right after build_world; the 2.4 s minimum and 40 s timeout bound the wait; PLAY is hidden until reveal. The focused test_hidden_gems_start_screen.py passes 10/10 and the build, strict analyze and Luau specs pass. Seen in one Studio desktop viewport: captures/splash/01-loading-1.jpg, 03-ready-1.jpg and 04-after-play-1.jpg; the client read ready=true and the Play click at x=1277 y=803 entered the HUD. The Edit preview was rebuilt in the same session: StaticMap=10,171 current (10,174 at the preview save), saved as Studio version 153, captures/preview-fixed/03-saved-place-1.jpg. Later published as place version 215.",

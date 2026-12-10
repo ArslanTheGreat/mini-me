@@ -10,7 +10,7 @@ Snapshot date: 2026-12-10.
 - Experience: https://www.roblox.com/games/10782124458 (Hidden Gems)
 - Place id `103313615111046`, universe id `10782124458`
 - Build **60** in this repo
-- Live place is version **242** (build 60, rainbow run trail)
+- Live place is version **257** (build 60, Crown Isle and the crater descent)
 - `scripts/check_resume.py` prints both numbers and checks them against the feed
 
 ## What is built
@@ -33,7 +33,8 @@ Snapshot date: 2026-12-10.
   `src/shared/CrownPlan.luau`; geometry: `src/server/CrownIsle.luau`; sheet:
   `projects/hidden-gems/assets/specs/crown-isle.md`. Studio Play on 2026-12-10 built 8 seams,
   147 trees and 2,030 blocks, and a crater drop landed on floor 1 at Y -146.3 with
-  `DescentFloor=1`. Captures: `projects/hidden-gems/captures/crown-isle/`. Not published.
+  `DescentFloor=1`. Captures: `projects/hidden-gems/captures/crown-isle/`. Published as place version **257** on
+  2026-12-10 (Open Cloud HTTP 200).
 - Design note: `docs/hidden-gems-endless-descent.md`.
 
 ## Showcase + playtest pass (source and Studio, not published)
@@ -70,7 +71,7 @@ on top of build 60 for the test and are **not saved there**; the repo source is 
 `captures/showcase/` holds four stills and a 4.6 s clip. They remain an **offline design preview**
 drawn from the real palette by `scripts/playtest/render_showcase_preview.py`.
 
-## Important: the Edit preview is not baked in v242
+## Important: the Edit preview is not baked in v257
 
 The last Studio bake (11,947 parts) was overwritten when later builds were published. The current
 place is the plain Rojo build, so its Edit view is the small grey fallback until someone runs the
