@@ -22695,12 +22695,31 @@ function Survival.start(ctx: Context): ()
 							context.notify(player, "Oxygen empty — surface or find an air-dome")
 						end
 					end
-					if volcano_heat(root.Position) and now - state.lastDamage > 2.6 then
+					-- Fair heat: a visible ramp runs before any damage, so a player who steps
+					-- back early never loses health, and leaving cools in under a second.
+					local hot = volcano_heat(root.Position)
+					local heatDt = math.clamp(now - (state.lastHeatTick or now), 0, 0.6)
+					state.lastHeatTick = now
+					local ramp = state.volcanoHeat or 0
+					if hot then
+						ramp = math.min(1, ramp + heatDt / 1.6)
+					else
+						ramp = math.max(0, ramp - heatDt / 0.7)
+					end
+					state.volcanoHeat = ramp
+					player:SetAttribute("VolcanoHeat", math.floor(ramp * 100))
+					player:SetAttribute("HeatWarning", hot and ramp < 1)
+					player:SetAttribute("HeatBurning", hot and ramp >= 1)
+					if hot and ramp < 1 and context and now - (state.lastHeatWarn or 0) > 2.5 then
+						state.lastHeatWarn = now
+						context.notify(player, "HEAT — step back from the caldera")
+					end
+					if ramp >= 1 and now - state.lastDamage > 2.6 then
 						state.lastDamage = now
 						humanoid:TakeDamage(4)
 						if context and now - state.lastWarn > 8 then
 							state.lastWarn = now
-							context.notify(player, "HEAT — step back from the caldera")
+							context.notify(player, "HEAT — burning, walk back down the trail")
 						end
 					end
 					-- The abyss caldera is a second heat hazard; this is a check against the
@@ -24493,6 +24512,167 @@ end
 
 -- --------------------------------------------------------------------------- public
 
+-- --------------------------------------------------------------------------- trail
+
+-- The cone is a stepped shell, so the climb is a spiral of shallow basalt treads: three
+-- tiers of 150 degrees each, 9 studs wide, from the beach edge to the crater rim. Walking
+-- it is a real path, and the same path runs back down to the beach.
+local TRAIL_START = 202
+local TRAIL_END = 62
+local TRAIL_TURNS = 1.25
+local TRAIL_TREADS = 66
+local TRAIL_WIDTH = 9
+
+-- The shell is stepped, not a smooth cone: a tread must sit on the terrace top that
+-- actually owns that radius, or the trail is buried under the next step and the climb
+-- blocks there.
+local function surface_height(radius: number): number
+	local level = math.clamp(math.ceil((BASE_RADIUS - radius) / STEP_RADIUS) + 1, 1, STEP_COUNT)
+	return terrace_top(level) + 0.55
+end
+
+local function trail_point(t: number): Vector3
+	local radius = TRAIL_START + (TRAIL_END - TRAIL_START) * t
+	local angle = HUB_ANGLE + TAU * 0.5 + TRAIL_TURNS * TAU * t
+	return Vector3.new(CENTRE.X + math.cos(angle) * radius, surface_height(radius) + 0.6, CENTRE.Z + math.sin(angle) * radius)
+end
+
+local function build_trail(isle: Folder, blocks: { number }): ()
+	local trail = folder(isle, "VolcanoTrail")
+	local points: { Vector3 } = {}
+	for index = 0, TRAIL_TREADS do
+		points[index + 1] = trail_point(index / TRAIL_TREADS)
+	end
+
+	local glowAt: { [number]: boolean } = { [10] = true, [30] = true, [52] = true }
+	local posts: { BasePart } = {}
+	for index = 1, #points - 1 do
+		local from, to = points[index], points[index + 1]
+		local mid = (from + to) / 2
+		local tread = part(
+			string.format("TrailTread_%02d", index),
+			Vector3.new(TRAIL_WIDTH, 1.2, (to - from).Magnitude + 2),
+			mid,
+			if index % 3 == 0 then BASALT_LIGHT else BASALT,
+			Enum.Material.Basalt,
+			trail,
+			true
+		)
+		-- lookAt gives the tread both heading and pitch, so the path follows the cone.
+		tread.CFrame = CFrame.lookAt(mid, to)
+		blocks[1] += 1
+
+		-- Ash dusting on every fourth tread breaks the run of black rock.
+		if index % 4 == 0 then
+			local dust = part(string.format("TrailAsh_%02d", index), Vector3.new(TRAIL_WIDTH - 1.6, 0.2, 6), mid + Vector3.new(0, 0.7, 0), ASH, Enum.Material.Sand, trail, false)
+			dust.CFrame = CFrame.lookAt(mid + Vector3.new(0, 0.7, 0), to)
+			dust.CanQuery = false
+			dust.CastShadow = false
+			blocks[1] += 1
+		end
+
+		-- A warm glow line where the trail passes a seam, so the path reads at night.
+		if glowAt[index] then
+			local glow = part(string.format("TrailGlow_%02d", index), Vector3.new(TRAIL_WIDTH - 2, 0.25, 1.6), mid + Vector3.new(0, 0.75, 0), LAVA, Enum.Material.Neon, trail, false)
+			glow.CFrame = CFrame.lookAt(mid + Vector3.new(0, 0.75, 0), to)
+			glow.CanQuery = false
+			glow.CastShadow = false
+			local light = Instance.new("PointLight")
+			light.Color = LAVA
+			light.Range = 18
+			light.Brightness = 1.4
+			light.Parent = glow
+			blocks[1] += 1
+		end
+
+		-- Rope posts on the landward side, every third tread, with a handrail between them.
+		if index % 3 == 1 then
+			local inward = Vector3.new(CENTRE.X - mid.X, 0, CENTRE.Z - mid.Z).Unit
+			local postAt = mid + inward * (TRAIL_WIDTH / 2 - 0.7) + Vector3.new(0, 2.2, 0)
+			local post = part(string.format("TrailPost_%02d", index), Vector3.new(0.8, 4.4, 0.8), postAt, ROPE, Enum.Material.Wood, trail, false)
+			post.CanQuery = false
+			blocks[1] += 1
+			if #posts > 0 then
+				local prev = posts[#posts]
+				local span = (postAt - prev.Position).Magnitude
+				local rail = part(string.format("TrailRail_%02d", index), Vector3.new(0.3, 0.3, span), (postAt + prev.Position) / 2 + Vector3.new(0, 1.7, 0), ROPE, Enum.Material.Wood, trail, false)
+				rail.CFrame = CFrame.lookAt((postAt + prev.Position) / 2 + Vector3.new(0, 1.7, 0), postAt + Vector3.new(0, 1.7, 0))
+				rail.CanQuery = false
+				blocks[1] += 1
+			end
+			table.insert(posts, post)
+		end
+	end
+
+	-- The rim landing, so the last tread meets flat rock at the crater edge.
+	local landing = points[#points]
+	local pad = part("TrailLanding", Vector3.new(16, 1, 16), landing + Vector3.new(0, -0.1, 0), BASALT_LIGHT, Enum.Material.Basalt, trail, true)
+	pad.CanQuery = true
+	blocks[1] += 1
+	isle:SetAttribute("TrailTreads", #points - 1)
+	isle:SetAttribute("TrailStart", Vector3.new(TRAIL_START, 0, 0))
+	isle:SetAttribute("TrailEnd", landing)
+end
+
+-- --------------------------------------------------------------------------- beacon
+
+-- From the harbour the island is 1100 studs away and the fog eats it. A lit ember column
+-- and a warm rim ring rise above the fog line, so the silhouette still reads as a volcano.
+local function build_beacon(isle: Folder, blocks: { number }): ()
+	local beacon = folder(isle, "VolcanoBeacon")
+	local base = Vector3.new(CENTRE.X, terrace_top(STEP_COUNT - CRATER_RINGS), CENTRE.Z)
+	local column = part("EmberColumn", Vector3.new(10, 220, 10), base + Vector3.new(0, 132, 0), LAVA, Enum.Material.Neon, beacon, false)
+	column.Shape = Enum.PartType.Cylinder
+	column.CFrame = CFrame.new(base + Vector3.new(0, 132, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	column.Transparency = 0.72
+	column.CanQuery = false
+	column.CastShadow = false
+	blocks[1] += 1
+
+	local core = part("EmberCore", Vector3.new(4, 236, 4), base + Vector3.new(0, 132, 0), LAVA_CORE, Enum.Material.Neon, beacon, false)
+	core.Shape = Enum.PartType.Cylinder
+	core.CFrame = CFrame.new(base + Vector3.new(0, 132, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	core.Transparency = 0.35
+	core.CanQuery = false
+	core.CastShadow = false
+	blocks[1] += 1
+
+	local plume = Instance.new("ParticleEmitter")
+	plume.Name = "SmokePlume"
+	plume.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	plume.Color = ColorSequence.new(Color3.fromRGB(58, 52, 54), Color3.fromRGB(24, 22, 24))
+	plume.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 9), NumberSequenceKeypoint.new(1, 34) })
+	plume.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.45), NumberSequenceKeypoint.new(1, 1) })
+	plume.Lifetime = NumberRange.new(6, 10)
+	plume.Rate = 12
+	plume.Speed = NumberRange.new(14, 22)
+	plume.SpreadAngle = Vector2.new(9, 9)
+	plume.LightEmission = 0.35
+	plume.Parent = column
+
+	-- A warm ring on the crater rim, above the fog line from the harbour.
+	local rimTop = terrace_top(STEP_COUNT - CRATER_RINGS)
+	local rimRadius = terrace_radius(STEP_COUNT - CRATER_RINGS) + 3
+	local segments = 16
+	for index = 1, segments do
+		local angle = index * (TAU / segments)
+		local glow = part(
+			string.format("RimGlow_%02d", index),
+			Vector3.new(9, 0.8, 3),
+			Vector3.new(CENTRE.X + math.cos(angle) * rimRadius, rimTop + 1.2, CENTRE.Z + math.sin(angle) * rimRadius),
+			LAVA,
+			Enum.Material.Neon,
+			beacon,
+			false
+		)
+		glow.CFrame = CFrame.new(glow.Position) * CFrame.Angles(0, -angle + math.pi / 2, 0)
+		glow.CanQuery = false
+		glow.CastShadow = false
+		blocks[1] += 1
+	end
+	isle:SetAttribute("BeaconTop", base.Y + 250)
+end
+
 function VolcanoIsle.build(parent: Instance, _templates: any, _options: Options?): Build
 	local isle = folder(parent, "VolcanoIsle")
 	isle:SetAttribute("Volcano", true)
@@ -24506,6 +24686,8 @@ function VolcanoIsle.build(parent: Instance, _templates: any, _options: Options?
 	build_crater(isle, blocks)
 	build_beach(isle, blocks)
 	build_shoreline(isle, blocks)
+	build_trail(isle, blocks)
+	build_beacon(isle, blocks)
 	local veins = build_seams(isle, blocks)
 
 	isle:SetAttribute("Blocks", blocks[1])
@@ -31179,6 +31361,136 @@ return {
         </Item>
         <Item class="ModuleScript" referent="89">
           <Properties>
+            <string name="Name">HeatHud</string>
+            <string name="Source"><![CDATA[--!strict
+-- Ember Isle heat readout. Survival owns the numbers and writes them on the Player as
+-- VolcanoHeat (0-100), HeatWarning and HeatBurning, so this file only reads the state.
+-- The warning shows before any damage starts, the pill pulses while the player burns,
+-- and it clears in under a second when the player walks back down the trail.
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local HeatHud = {}
+
+local WARNING = Color3.fromRGB(255, 196, 92)
+local BURNING = Color3.fromRGB(255, 84, 48)
+
+local function build(): (ScreenGui, Frame, TextLabel, Frame)
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "HiddenGemsHeat"
+	gui.ResetOnSpawn = false
+	gui.IgnoreGuiInset = true
+	gui.DisplayOrder = 4
+
+	local pill = Instance.new("Frame")
+	pill.Name = "HeatPill"
+	pill.AnchorPoint = Vector2.new(0.5, 1)
+	pill.Position = UDim2.fromScale(0.5, 0.9)
+	pill.Size = UDim2.fromOffset(250, 44)
+	pill.BackgroundColor3 = Color3.fromRGB(24, 18, 16)
+	pill.BackgroundTransparency = 0.25
+	pill.BorderSizePixel = 0
+	pill.Visible = false
+	pill.Parent = gui
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 10)
+	corner.Parent = pill
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Thickness = 1.5
+	stroke.Color = WARNING
+	stroke.Transparency = 0.3
+	stroke.Parent = pill
+
+	local label = Instance.new("TextLabel")
+	label.Name = "HeatText"
+	label.BackgroundTransparency = 1
+	label.Position = UDim2.fromOffset(10, 4)
+	label.Size = UDim2.new(1, -20, 0, 18)
+	label.Font = Enum.Font.GothamBold
+	label.TextSize = 14
+	label.TextColor3 = WARNING
+	label.TextXAlignment = Enum.TextXAlignment.Left
+	label.Text = "HEAT RISING"
+	label.Parent = pill
+
+	local bar = Instance.new("Frame")
+	bar.Name = "HeatBar"
+	bar.BackgroundColor3 = WARNING
+	bar.BorderSizePixel = 0
+	bar.Position = UDim2.fromOffset(10, 28)
+	bar.Size = UDim2.new(0, 0, 0, 7)
+	bar.Parent = pill
+
+	local barCorner = Instance.new("UICorner")
+	barCorner.CornerRadius = UDim.new(0, 4)
+	barCorner.Parent = bar
+
+	return gui, pill, label, bar
+end
+
+function HeatHud.start(): ()
+	local player = Players.LocalPlayer
+	local gui, pill, label, bar = build()
+
+	local function mount(target: Instance): ()
+		gui.Parent = target
+	end
+
+	if player:FindFirstChild("PlayerGui") then
+		mount(player.PlayerGui)
+	else
+		player.ChildAdded:Connect(function(child)
+			if child.Name == "PlayerGui" then
+				mount(child)
+			end
+		end)
+	end
+
+	local pulse = 0
+	RunService.RenderStepped:Connect(function(dt)
+		local heat = tonumber(player:GetAttribute("VolcanoHeat")) or 0
+		local warning = player:GetAttribute("HeatWarning") == true
+		local burning = player:GetAttribute("HeatBurning") == true
+		local visible = heat > 0 or warning or burning
+		pill.Visible = visible
+		if not visible then
+			return
+		end
+
+		pulse += dt * (if burning then 7 else 3)
+		local shake = if burning then 1 else 0
+		bar.Size = UDim2.new(math.clamp(heat / 100, 0, 1), 0, 0, 7)
+		if burning then
+			label.Text = "BURNING — LEAVE THE CRATER"
+			pill.BackgroundColor3 = Color3.fromRGB(46, 14, 10)
+			label.TextColor3 = BURNING
+			bar.BackgroundColor3 = BURNING
+			pill.Position = UDim2.fromScale(0.5 + math.sin(pulse) * 0.0016 * shake, 0.9)
+		elseif warning then
+			label.Text = "HEAT RISING — STEP BACK"
+			pill.BackgroundColor3 = Color3.fromRGB(38, 26, 14)
+			label.TextColor3 = WARNING
+			bar.BackgroundColor3 = WARNING
+			pill.Position = UDim2.fromScale(0.5, 0.9)
+		else
+			label.Text = "COOLING"
+			pill.BackgroundColor3 = Color3.fromRGB(20, 24, 26)
+			label.TextColor3 = Color3.fromRGB(150, 190, 200)
+			bar.BackgroundColor3 = Color3.fromRGB(150, 190, 200)
+			pill.Position = UDim2.fromScale(0.5, 0.9)
+		end
+	end)
+end
+
+return HeatHud
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="90">
+          <Properties>
             <string name="Name">HitFeedback</string>
             <string name="Source"><![CDATA[--!strict
 -- Hit feel is cosmetic and client-local. The server sends the authoritative hit result;
@@ -31422,7 +31734,7 @@ return HitFeedback
 ]]></string>
           </Properties>
         </Item>
-        <Item class="LocalScript" referent="90">
+        <Item class="LocalScript" referent="91">
           <Properties>
             <string name="Name">Main</string>
             <string name="Source"><![CDATA[--!strict
@@ -31456,6 +31768,7 @@ local MythicalReveal = require(script.Parent:WaitForChild("MythicalReveal"))
 local PartyTrail = require(script.Parent:WaitForChild("PartyTrail"))
 local ActionCamera = require(script.Parent:WaitForChild("ActionCamera"))
 local ArcadeHUD = require(script.Parent:WaitForChild("ArcadeHUD"))
+local HeatHud = require(script.Parent:WaitForChild("HeatHud"))
 local BiomeDirector = require(script.Parent:WaitForChild("BiomeDirector"))
 local MotionJuice = require(script.Parent:WaitForChild("MotionJuice"))
 local ProspectScope = require(script.Parent:WaitForChild("ProspectScope"))
@@ -33355,6 +33668,7 @@ BiomeDirector.start()
 SignGlow.start()
 RarityReveal.start()
 ArcadeHUD.start()
+HeatHud.start()
 FieldGuide.start()
 MiningRhythm.start()
 
@@ -33400,7 +33714,7 @@ end
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="91">
+        <Item class="ModuleScript" referent="92">
           <Properties>
             <string name="Name">MiningRhythm</string>
             <string name="Source"><![CDATA[--!strict
@@ -33576,7 +33890,7 @@ return MiningRhythm
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="92">
+        <Item class="ModuleScript" referent="93">
           <Properties>
             <string name="Name">MotionJuice</string>
             <string name="Source"><![CDATA[--!strict
@@ -33735,7 +34049,7 @@ return MotionJuice
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="93">
+        <Item class="ModuleScript" referent="94">
           <Properties>
             <string name="Name">MuseNameplates</string>
             <string name="Source"><![CDATA[--!strict
@@ -33822,7 +34136,7 @@ return MuseNameplates
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="94">
+        <Item class="ModuleScript" referent="95">
           <Properties>
             <string name="Name">MythicalReveal</string>
             <string name="Source"><![CDATA[--!strict
@@ -33889,7 +34203,7 @@ return MythicalReveal
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="95">
+        <Item class="ModuleScript" referent="96">
           <Properties>
             <string name="Name">PartyTrail</string>
             <string name="Source"><![CDATA[--!strict
@@ -34112,7 +34426,7 @@ return PartyTrail
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="96">
+        <Item class="ModuleScript" referent="97">
           <Properties>
             <string name="Name">PickaxeAnimator</string>
             <string name="Source"><![CDATA[--!strict
@@ -34416,7 +34730,7 @@ return PickaxeAnimator
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="97">
+        <Item class="ModuleScript" referent="98">
           <Properties>
             <string name="Name">ProspectScope</string>
             <string name="Source"><![CDATA[--!strict
@@ -35014,7 +35328,7 @@ return ProspectScope
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="98">
+        <Item class="ModuleScript" referent="99">
           <Properties>
             <string name="Name">RarityReveal</string>
             <string name="Source"><![CDATA[--!strict
@@ -36069,7 +36383,7 @@ return RarityReveal
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="99">
+        <Item class="ModuleScript" referent="100">
           <Properties>
             <string name="Name">SignGlow</string>
             <string name="Source"><![CDATA[--!strict
@@ -36203,7 +36517,7 @@ return SignGlow
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="100">
+        <Item class="ModuleScript" referent="101">
           <Properties>
             <string name="Name">StartScreen</string>
             <string name="Source"><![CDATA[--!strict
@@ -37443,7 +37757,7 @@ return StartScreen
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="101">
+        <Item class="ModuleScript" referent="102">
           <Properties>
             <string name="Name">ToolAnimator</string>
             <string name="Source"><![CDATA[--!strict
@@ -37573,7 +37887,7 @@ return ToolAnimator
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="102">
+        <Item class="ModuleScript" referent="103">
           <Properties>
             <string name="Name">VehicleControls</string>
             <string name="Source"><![CDATA[--!strict
@@ -37742,7 +38056,7 @@ return VehicleControls
 ]]></string>
           </Properties>
         </Item>
-        <Item class="ModuleScript" referent="103">
+        <Item class="ModuleScript" referent="104">
           <Properties>
             <string name="Name">ZoneSoundscape</string>
             <string name="Source"><![CDATA[--!strict
@@ -37916,7 +38230,7 @@ return ZoneSoundscape
       </Item>
     </Item>
   </Item>
-  <Item class="Workspace" referent="104">
+  <Item class="Workspace" referent="105">
     <Properties>
       <string name="Name">Workspace</string>
       <bool name="NeedsPivotMigration">false</bool>
@@ -37924,7 +38238,7 @@ return ZoneSoundscape
       <int name="StreamingMinRadius">512</int>
       <int name="StreamingTargetRadius">1024</int>
     </Properties>
-    <Item class="Part" referent="105">
+    <Item class="Part" referent="106">
       <Properties>
         <string name="Name">FallbackFloor</string>
         <bool name="Anchored">true</bool>
@@ -37949,7 +38263,7 @@ return ZoneSoundscape
         </Vector3>
       </Properties>
     </Item>
-    <Item class="SpawnLocation" referent="106">
+    <Item class="SpawnLocation" referent="107">
       <Properties>
         <string name="Name">FallbackSpawn</string>
         <bool name="Anchored">true</bool>
@@ -37977,11 +38291,11 @@ return ZoneSoundscape
         </Vector3>
       </Properties>
     </Item>
-    <Item class="Folder" referent="107">
+    <Item class="Folder" referent="108">
       <Properties>
         <string name="Name">StaticMap</string>
       </Properties>
-      <Item class="Part" referent="108">
+      <Item class="Part" referent="109">
         <Properties>
           <string name="Name">Path1</string>
           <bool name="Anchored">true</bool>
@@ -38009,7 +38323,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="109">
+      <Item class="Part" referent="110">
         <Properties>
           <string name="Name">Path2</string>
           <bool name="Anchored">true</bool>
@@ -38037,7 +38351,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="110">
+      <Item class="Part" referent="111">
         <Properties>
           <string name="Name">Path3</string>
           <bool name="Anchored">true</bool>
@@ -38065,12 +38379,12 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Model" referent="111">
+      <Item class="Model" referent="112">
         <Properties>
           <string name="Name">CrystalVein1</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="112">
+        <Item class="Part" referent="113">
           <Properties>
             <string name="Name">Base</string>
             <bool name="Anchored">true</bool>
@@ -38098,7 +38412,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="113">
+        <Item class="Part" referent="114">
           <Properties>
             <string name="Name">Core</string>
             <bool name="Anchored">true</bool>
@@ -38126,7 +38440,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="114">
+        <Item class="Part" referent="115">
           <Properties>
             <string name="Name">ShardLeft</string>
             <bool name="Anchored">true</bool>
@@ -38154,7 +38468,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="115">
+        <Item class="Part" referent="116">
           <Properties>
             <string name="Name">ShardRight</string>
             <bool name="Anchored">true</bool>
@@ -38183,12 +38497,12 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Model" referent="116">
+      <Item class="Model" referent="117">
         <Properties>
           <string name="Name">CrystalVein2</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="117">
+        <Item class="Part" referent="118">
           <Properties>
             <string name="Name">Base</string>
             <bool name="Anchored">true</bool>
@@ -38216,7 +38530,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="118">
+        <Item class="Part" referent="119">
           <Properties>
             <string name="Name">Core</string>
             <bool name="Anchored">true</bool>
@@ -38244,7 +38558,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="119">
+        <Item class="Part" referent="120">
           <Properties>
             <string name="Name">ShardLeft</string>
             <bool name="Anchored">true</bool>
@@ -38272,7 +38586,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="120">
+        <Item class="Part" referent="121">
           <Properties>
             <string name="Name">ShardRight</string>
             <bool name="Anchored">true</bool>
@@ -38301,12 +38615,12 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Model" referent="121">
+      <Item class="Model" referent="122">
         <Properties>
           <string name="Name">CrystalVein3</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="122">
+        <Item class="Part" referent="123">
           <Properties>
             <string name="Name">Base</string>
             <bool name="Anchored">true</bool>
@@ -38334,7 +38648,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="123">
+        <Item class="Part" referent="124">
           <Properties>
             <string name="Name">Core</string>
             <bool name="Anchored">true</bool>
@@ -38362,7 +38676,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="124">
+        <Item class="Part" referent="125">
           <Properties>
             <string name="Name">ShardLeft</string>
             <bool name="Anchored">true</bool>
@@ -38390,7 +38704,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="125">
+        <Item class="Part" referent="126">
           <Properties>
             <string name="Name">ShardRight</string>
             <bool name="Anchored">true</bool>
@@ -38419,12 +38733,12 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Model" referent="126">
+      <Item class="Model" referent="127">
         <Properties>
           <string name="Name">CrystalVein4</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="127">
+        <Item class="Part" referent="128">
           <Properties>
             <string name="Name">Base</string>
             <bool name="Anchored">true</bool>
@@ -38452,7 +38766,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="128">
+        <Item class="Part" referent="129">
           <Properties>
             <string name="Name">Core</string>
             <bool name="Anchored">true</bool>
@@ -38480,7 +38794,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="129">
+        <Item class="Part" referent="130">
           <Properties>
             <string name="Name">ShardLeft</string>
             <bool name="Anchored">true</bool>
@@ -38508,7 +38822,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="130">
+        <Item class="Part" referent="131">
           <Properties>
             <string name="Name">ShardRight</string>
             <bool name="Anchored">true</bool>
@@ -38537,12 +38851,12 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Model" referent="131">
+      <Item class="Model" referent="132">
         <Properties>
           <string name="Name">CrystalVein5</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="132">
+        <Item class="Part" referent="133">
           <Properties>
             <string name="Name">Base</string>
             <bool name="Anchored">true</bool>
@@ -38570,7 +38884,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="133">
+        <Item class="Part" referent="134">
           <Properties>
             <string name="Name">Core</string>
             <bool name="Anchored">true</bool>
@@ -38598,7 +38912,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="134">
+        <Item class="Part" referent="135">
           <Properties>
             <string name="Name">ShardLeft</string>
             <bool name="Anchored">true</bool>
@@ -38626,7 +38940,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="135">
+        <Item class="Part" referent="136">
           <Properties>
             <string name="Name">ShardRight</string>
             <bool name="Anchored">true</bool>
@@ -38655,12 +38969,12 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Model" referent="136">
+      <Item class="Model" referent="137">
         <Properties>
           <string name="Name">CrystalVein6</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="137">
+        <Item class="Part" referent="138">
           <Properties>
             <string name="Name">Base</string>
             <bool name="Anchored">true</bool>
@@ -38688,7 +39002,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="138">
+        <Item class="Part" referent="139">
           <Properties>
             <string name="Name">Core</string>
             <bool name="Anchored">true</bool>
@@ -38716,7 +39030,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="139">
+        <Item class="Part" referent="140">
           <Properties>
             <string name="Name">ShardLeft</string>
             <bool name="Anchored">true</bool>
@@ -38744,7 +39058,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="140">
+        <Item class="Part" referent="141">
           <Properties>
             <string name="Name">ShardRight</string>
             <bool name="Anchored">true</bool>
@@ -38773,12 +39087,12 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Model" referent="141">
+      <Item class="Model" referent="142">
         <Properties>
           <string name="Name">PickaxePad</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="142">
+        <Item class="Part" referent="143">
           <Properties>
             <string name="Name">Pad</string>
             <bool name="Anchored">true</bool>
@@ -38806,7 +39120,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="143">
+        <Item class="Part" referent="144">
           <Properties>
             <string name="Name">Ring</string>
             <bool name="Anchored">true</bool>
@@ -38834,7 +39148,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="144">
+        <Item class="Part" referent="145">
           <Properties>
             <string name="Name">Marker</string>
             <bool name="Anchored">true</bool>
@@ -38863,7 +39177,7 @@ return ZoneSoundscape
           </Properties>
         </Item>
       </Item>
-      <Item class="Part" referent="145">
+      <Item class="Part" referent="146">
         <Properties>
           <string name="Name">RimRock1</string>
           <bool name="Anchored">true</bool>
@@ -38891,7 +39205,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="146">
+      <Item class="Part" referent="147">
         <Properties>
           <string name="Name">RimRock2</string>
           <bool name="Anchored">true</bool>
@@ -38919,7 +39233,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="147">
+      <Item class="Part" referent="148">
         <Properties>
           <string name="Name">RimRock3</string>
           <bool name="Anchored">true</bool>
@@ -38947,7 +39261,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="148">
+      <Item class="Part" referent="149">
         <Properties>
           <string name="Name">RimRock4</string>
           <bool name="Anchored">true</bool>
@@ -38975,7 +39289,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="149">
+      <Item class="Part" referent="150">
         <Properties>
           <string name="Name">RimRock5</string>
           <bool name="Anchored">true</bool>
@@ -39003,7 +39317,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="150">
+      <Item class="Part" referent="151">
         <Properties>
           <string name="Name">RimRock6</string>
           <bool name="Anchored">true</bool>
@@ -39031,7 +39345,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="151">
+      <Item class="Part" referent="152">
         <Properties>
           <string name="Name">RimRock7</string>
           <bool name="Anchored">true</bool>
@@ -39059,7 +39373,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="152">
+      <Item class="Part" referent="153">
         <Properties>
           <string name="Name">RimRock8</string>
           <bool name="Anchored">true</bool>
@@ -39087,7 +39401,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="153">
+      <Item class="Part" referent="154">
         <Properties>
           <string name="Name">RimRock9</string>
           <bool name="Anchored">true</bool>
@@ -39115,7 +39429,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="154">
+      <Item class="Part" referent="155">
         <Properties>
           <string name="Name">RimRock10</string>
           <bool name="Anchored">true</bool>
@@ -39143,7 +39457,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="155">
+      <Item class="Part" referent="156">
         <Properties>
           <string name="Name">SpawnPylonLeft</string>
           <bool name="Anchored">true</bool>
@@ -39171,7 +39485,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="156">
+      <Item class="Part" referent="157">
         <Properties>
           <string name="Name">SpawnPylonRight</string>
           <bool name="Anchored">true</bool>
@@ -39199,7 +39513,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="157">
+      <Item class="Part" referent="158">
         <Properties>
           <string name="Name">TitleAnchor</string>
           <bool name="Anchored">true</bool>
@@ -39225,7 +39539,7 @@ return ZoneSoundscape
           </Vector3>
           <float name="Transparency">1</float>
         </Properties>
-        <Item class="BillboardGui" referent="158">
+        <Item class="BillboardGui" referent="159">
           <Properties>
             <string name="Name">Title</string>
             <bool name="AlwaysOnTop">true</bool>
@@ -39237,7 +39551,7 @@ return ZoneSoundscape
               <YO>0</YO>
             </UDim2>
           </Properties>
-          <Item class="TextLabel" referent="159">
+          <Item class="TextLabel" referent="160">
             <Properties>
               <string name="Name">Heading</string>
               <float name="BackgroundTransparency">1</float>
@@ -39263,7 +39577,7 @@ return ZoneSoundscape
               <bool name="TextScaled">true</bool>
             </Properties>
           </Item>
-          <Item class="TextLabel" referent="160">
+          <Item class="TextLabel" referent="161">
             <Properties>
               <string name="Name">Subtitle</string>
               <float name="BackgroundTransparency">1</float>
@@ -39297,7 +39611,7 @@ return ZoneSoundscape
           </Item>
         </Item>
       </Item>
-      <Item class="Part" referent="161">
+      <Item class="Part" referent="162">
         <Properties>
           <string name="Name">MinePillarLeft</string>
           <bool name="Anchored">true</bool>
@@ -39325,7 +39639,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="162">
+      <Item class="Part" referent="163">
         <Properties>
           <string name="Name">MinePillarRight</string>
           <bool name="Anchored">true</bool>
@@ -39353,7 +39667,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="163">
+      <Item class="Part" referent="164">
         <Properties>
           <string name="Name">MineLintel</string>
           <bool name="Anchored">true</bool>
@@ -39381,7 +39695,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="164">
+      <Item class="Part" referent="165">
         <Properties>
           <string name="Name">MineOpening</string>
           <bool name="Anchored">true</bool>
@@ -39409,7 +39723,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="165">
+      <Item class="Part" referent="166">
         <Properties>
           <string name="Name">RailLeft</string>
           <bool name="Anchored">true</bool>
@@ -39437,7 +39751,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="166">
+      <Item class="Part" referent="167">
         <Properties>
           <string name="Name">RailRight</string>
           <bool name="Anchored">true</bool>
@@ -39465,7 +39779,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="167">
+      <Item class="Part" referent="168">
         <Properties>
           <string name="Name">RailTie1</string>
           <bool name="Anchored">true</bool>
@@ -39493,7 +39807,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="168">
+      <Item class="Part" referent="169">
         <Properties>
           <string name="Name">RailTie2</string>
           <bool name="Anchored">true</bool>
@@ -39521,7 +39835,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="169">
+      <Item class="Part" referent="170">
         <Properties>
           <string name="Name">RailTie3</string>
           <bool name="Anchored">true</bool>
@@ -39549,7 +39863,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="170">
+      <Item class="Part" referent="171">
         <Properties>
           <string name="Name">RailTie4</string>
           <bool name="Anchored">true</bool>
@@ -39577,7 +39891,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="171">
+      <Item class="Part" referent="172">
         <Properties>
           <string name="Name">RailTie5</string>
           <bool name="Anchored">true</bool>
@@ -39605,7 +39919,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="172">
+      <Item class="Part" referent="173">
         <Properties>
           <string name="Name">RailTie6</string>
           <bool name="Anchored">true</bool>
@@ -39633,7 +39947,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="173">
+      <Item class="Part" referent="174">
         <Properties>
           <string name="Name">RailTie7</string>
           <bool name="Anchored">true</bool>
@@ -39661,7 +39975,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="174">
+      <Item class="Part" referent="175">
         <Properties>
           <string name="Name">RailTie8</string>
           <bool name="Anchored">true</bool>
@@ -39689,7 +40003,7 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Part" referent="175">
+      <Item class="Part" referent="176">
         <Properties>
           <string name="Name">RailTie9</string>
           <bool name="Anchored">true</bool>
@@ -39717,12 +40031,12 @@ return ZoneSoundscape
           </Vector3>
         </Properties>
       </Item>
-      <Item class="Model" referent="176">
+      <Item class="Model" referent="177">
         <Properties>
           <string name="Name">MicaPreview</string>
           <bool name="NeedsPivotMigration">false</bool>
         </Properties>
-        <Item class="Part" referent="177">
+        <Item class="Part" referent="178">
           <Properties>
             <string name="Name">Torso</string>
             <bool name="Anchored">true</bool>
@@ -39750,7 +40064,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="178">
+        <Item class="Part" referent="179">
           <Properties>
             <string name="Name">Head</string>
             <bool name="Anchored">true</bool>
@@ -39777,7 +40091,7 @@ return ZoneSoundscape
               <Z>1.6</Z>
             </Vector3>
           </Properties>
-          <Item class="BillboardGui" referent="179">
+          <Item class="BillboardGui" referent="180">
             <Properties>
               <string name="Name">MinerTag</string>
               <bool name="AlwaysOnTop">true</bool>
@@ -39794,7 +40108,7 @@ return ZoneSoundscape
                 <Z>0</Z>
               </Vector3>
             </Properties>
-            <Item class="TextLabel" referent="180">
+            <Item class="TextLabel" referent="181">
               <Properties>
                 <string name="Name">Heading</string>
                 <float name="BackgroundTransparency">1</float>
@@ -39820,7 +40134,7 @@ return ZoneSoundscape
                 <bool name="TextScaled">true</bool>
               </Properties>
             </Item>
-            <Item class="TextLabel" referent="181">
+            <Item class="TextLabel" referent="182">
               <Properties>
                 <string name="Name">Subtitle</string>
                 <float name="BackgroundTransparency">1</float>
@@ -39854,7 +40168,7 @@ return ZoneSoundscape
             </Item>
           </Item>
         </Item>
-        <Item class="Part" referent="182">
+        <Item class="Part" referent="183">
           <Properties>
             <string name="Name">LeftArm</string>
             <bool name="Anchored">true</bool>
@@ -39882,7 +40196,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="183">
+        <Item class="Part" referent="184">
           <Properties>
             <string name="Name">RightArm</string>
             <bool name="Anchored">true</bool>
@@ -39910,7 +40224,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="184">
+        <Item class="Part" referent="185">
           <Properties>
             <string name="Name">LeftLeg</string>
             <bool name="Anchored">true</bool>
@@ -39938,7 +40252,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="185">
+        <Item class="Part" referent="186">
           <Properties>
             <string name="Name">RightLeg</string>
             <bool name="Anchored">true</bool>
@@ -39966,7 +40280,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="186">
+        <Item class="Part" referent="187">
           <Properties>
             <string name="Name">HairShard</string>
             <bool name="Anchored">true</bool>
@@ -39994,7 +40308,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="187">
+        <Item class="Part" referent="188">
           <Properties>
             <string name="Name">PickaxeHandle</string>
             <bool name="Anchored">true</bool>
@@ -40022,7 +40336,7 @@ return ZoneSoundscape
             </Vector3>
           </Properties>
         </Item>
-        <Item class="Part" referent="188">
+        <Item class="Part" referent="189">
           <Properties>
             <string name="Name">PickaxeHead</string>
             <bool name="Anchored">true</bool>
