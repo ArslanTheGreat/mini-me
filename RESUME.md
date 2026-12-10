@@ -220,3 +220,26 @@ only chamber the mesh reaches, because it sits past that line.
 
 Next: build the descent outside the town footprint - past the wall face at z 1140, or off the rim at
 x > 4120 where the ray finds air. That needs a survey and a rebuilt entrance.
+
+## Pass 32 - the chosen rim is itself a street slab
+
+Guard: GameId 10783977372, 19,316 parts. Probed x 4120-4220, z 720-900.
+
+Every column there has a walkable surface at **y 0** and the valley floor is only at **y -7**
+(`Wellmouth cliff`). Example rows:
+
+```
+(4120,720) rim 0 StreetFloor   valley AIR          dist 183
+(4120,750) rim 0 StreetFloor   valley -7 cliff     dist 187
+(4160,840) rim 0 StreetFloor   valley -7 cliff     dist 255
+(4180,810) rim 24 Forge_RoofStepped  valley 0 StreetFloor   dist 257
+(4200,810) rim 28 Forge_RoofStepped2 valley 22 Forge_Mass    dist 276
+```
+
+So the "rim" at these x is still the town's `StreetFloor` plateau, and a buttress from valley floor
+to rim would be 7 studs tall. A mine cut into it would be capped by their slab exactly as before.
+At (4180,810) and (4200,810) the surface is a forge roof 24-28 studs up, not open rim.
+
+Nothing was built. The brief assumes open rim at x 4120-4200; the measurement says the slab runs on
+past that. Next step is a survey east of x 4220 to find where `StreetFloor` actually ends, then put
+the buttress past that edge.
