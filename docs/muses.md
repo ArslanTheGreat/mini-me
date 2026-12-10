@@ -152,8 +152,8 @@ Verification for v56:
 - Strict Luau analysis on `src/shared` and `tests`: 0 errors.
 - The full Python suite, `maintain.py --check`, and a fresh Rojo build.
 
-**Not proven:** No Roblox Studio viewport, mobile device or live multiplayer session is
-available here. v56 is live as place version 64 and the server-side Open Cloud inspection
-passed, but the portrait layout, wide and compact gallery geometry, touch targets, companion
+**Not proven:** No Roblox Studio viewport of the Muse gallery, mobile device or live
+multiplayer session is available here. Historical: v56 was place version 64 and the
+server-side Open Cloud inspection passed, but the portrait layout, wide and compact gallery geometry, touch targets, companion
 silhouette in motion, rank-up banner overlap and 12-Muse gallery readability are verified
 from source and authored measurements only.

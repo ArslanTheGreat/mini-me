@@ -35,3 +35,6 @@ research/cache/
 
 # Local publish helper checkout
 .publish/
+
+# Blender autosave duplicates
+*.blend1

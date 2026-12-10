@@ -1150,7 +1150,9 @@ end
 	add("cave_prop_vein_clearance_min", string.format("%.2f", propVeinClearanceMin))
 	check("HiddenGemsWorld after boot", world ~= nil)
 	check("world has geometry after boot", worldDescendants >= 10)
-	check("fifty-four veins after boot", veinCount == 54)
+	-- 42 in the quarry and islands + 12 atlas + 18 wilds = 72 authored veins. These
+	-- numbers follow the world spec; change them with the world, never to force a pass.
+	check("seventy-two veins after boot", veinCount == 72)
 	check("each expedition adds six veins", atlasVeinCount == 12)
 	check("three territories are built", hollow ~= nil and meridian ~= nil and world:GetAttribute("AtlasTerritories") == 3)
 	check("five expedition gates are built", gateModels == 5 and gatePrompts == 5 and gateSigns == 5)
@@ -1163,7 +1165,7 @@ end
 	check("meridian hall has both stairs and a landing", meridianStairParts >= 24 and southStairTop and northStairTop and northStairLanding)
 	check("meridian hazard line is below the walkable hall", typeof(meridianHazard) == "number" and meridianHazard <= 19)
 	check("meridian overlook has a walk-on entrance", overlookBackWest ~= nil and overlookBackEast ~= nil and overlookBackFull == nil)
-	check("quarry and islands keep 24 veins and 24 HP bars", quarryVeinBars == 24 and quarryFullVeins == 24)
+	check("quarry and islands keep 42 veins and 42 HP bars", quarryVeinBars == 42 and quarryFullVeins == 42)
 	check("every atlas vein has a readable HP bar", hollowVeinBars == 6 and meridianVeinBars == 6)
 	check("vein after boot", veins ~= nil)
 	check("pickaxe pad after boot", shop ~= nil)
@@ -1184,7 +1186,7 @@ end
 		check("forest ring is outside the walls and clear of every cliff AABB", forestModels == 25 and forestOutside == 25 and forestCliffOverlaps == 0)
 	check("visible quarry walls are solid", solidWalls >= 20)
 	check("tunnel braces and canopy are solid", solidBraces >= 8 and canopySolid)
-	check("every vein has a readable HP bar and server HP", veinBars == 54 and fullVeins == 54)
+	check("every vein has a readable HP bar and server HP", veinBars == 72 and fullVeins == 72)
 	check("quarry has no stray prompts", mapPrompts == 0)
 	check("quarry carries fire and lantern light", mapFires >= 10)
 	check("mine gate and tunnel are built", tunnel ~= nil and gate ~= nil)
@@ -1234,14 +1236,14 @@ end
 		skip("live day/night loop advances the clock", "execution task does not run the server loop")
 	end
 	check(
-		"warm v57 presentation is the live lighting owner",
+		"the authored warm presentation is the live lighting owner",
 		bloom ~= nil
-			and math.abs(bloom.Intensity - 0.62) <= 0.01
+			and math.abs(bloom.Intensity - 0.75) <= 0.01
 			and math.abs(bloom.Size - 30) <= 0.1
-			and math.abs(bloom.Threshold - 1.12) <= 0.01
+			and math.abs(bloom.Threshold - 1.0) <= 0.01
 			and grade ~= nil
-			and math.abs(grade.Contrast - 0.11) <= 0.01
-			and math.abs(grade.Saturation - 0.08) <= 0.01
+			and math.abs(grade.Contrast - 0.14) <= 0.01
+			and math.abs(grade.Saturation - 0.2) <= 0.01
 			and grade.TintColor.R > 0.99
 			and grade.TintColor.G > 0.96
 			and rays ~= nil
@@ -1272,9 +1274,11 @@ end
 	check("cave props keep clear of vein centres", propVeinClearanceMin >= 5)
 
 	local expectedCues = {
-		{ name = "swing", cue = "PickaxeSwing", count = 65 },
-		{ name = "impact", cue = "PickaxeImpact", count = 66 },
-		{ name = "break", cue = "VeinBreak", count = 55 },
+		-- One swing, impact and break cue per vein, plus the harbor, expedition and
+		-- wilds extras. Keep these in step with the world spec.
+		{ name = "swing", cue = "PickaxeSwing", count = 83 },
+		{ name = "impact", cue = "PickaxeImpact", count = 84 },
+		{ name = "break", cue = "VeinBreak", count = 73 },
 		{ name = "purchase", cue = "PadPurchase", count = 3 },
 	}
 	for _, expected in expectedCues do
@@ -1283,7 +1287,7 @@ end
 		add("sound_" .. expected.name, actual)
 		check(string.format("%s cue has exactly %d instances", expected.name, expected.count), actual == expected.count)
 	end
-	check("exactly 205 positional sound instances", #soundList == 205)
+	check("exactly 259 positional sound instances", #soundList == 259)
 
 	local preloadOk = pcall(function()
 		game:GetService("ContentProvider"):PreloadAsync(soundList)

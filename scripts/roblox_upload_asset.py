@@ -176,7 +176,7 @@ def main() -> int:
         "assetType": "Model",
         "displayName": args.name,
         "description": (
-            "Original Hidden Gems Tideferry, authored in Blender 4.5 LTS for this project. "
+            "Original Hidden Gems asset, authored in Blender 4.5 LTS for this project. "
             "No third-party model or texture data."
         ),
         "creationContext": {"creator": {"userId": creator}},

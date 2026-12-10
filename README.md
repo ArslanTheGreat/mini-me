@@ -83,7 +83,7 @@ Requires Python 3.10+ and nothing else for the core loop; the Roblox toolchain i
 cp .env.example .env          # fill in only what you have; everything is optional
 python3 scripts/lead.py init  # create the ledger
 python3 scripts/pipeline.py run initiatives/hidden-gems.md --dry-run
-# 531 tests, stdlib only; this gate also runs the suite
+# 534 tests, stdlib only; this gate also runs the suite
 python3 scripts/maintain.py --check
 python3 scripts/discord.py progress --post       # build/nature report into #roblox
 python3 scripts/discord.py listen --post-changes # answer !progress and announce changes
@@ -123,7 +123,7 @@ model pricing and the over-cap halt; the unattended queue with resume; document 
 the live research brief; the per-feature research collector; the Rojo/Luau/Selene toolchain and
 a real `.rbxlx`; the full pipeline dry run; the dashboard's per-run spend view; the Discord
 bot against the live guild (threads, progress edits and alerts); and real Roblox Open Cloud
-publishes — this repo published Hidden Gems place versions 7, 10–34 and 36–38 on 2026-12-07; v56 is now live as place version 64 (v52 was place version 63).
+publishes — this repo published Hidden Gems place versions 7, 10–34 and 36–38 on 2026-12-07; v56 was place version 64 (v52 was place version 63); the current published place is version 125.
 Versions 10–12 were the save-safety, discovery, persistence and HUD passes; 13–34 add the safety
 floor, spawn, edit-view map, explicit character auto-load, an equipped pickaxe, original vector
 portrait cards and a first-discovery reveal, a walking/mining NPC (Mica), and the headless

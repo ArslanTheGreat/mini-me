@@ -117,7 +117,7 @@ changes are in [`docs/trends.md`](trends.md). No copyrighted reference asset is 
 - Strict Luau analysis passes for `src/shared` and `tests`; Rojo builds the place with
   `Lighting.Technology = Future`. Server/client Luau cannot be type-checked outside Studio.
 - The Python suite covers the v57 contract, and `maintain.py --check` covers feed/docs/counts.
-- **v57.5 is live as place version 78.** The Open Cloud inspection returned `ok=true` with
+- **Historical: v57.5 was place version 78.** The Open Cloud inspection returned `ok=true` with
   `BuildVersion 57`: eight island folders (seven land plus Skyreach), 9 docks, 10 outposts,
   432 Terrain water voxels at the harbor, a 3,980-stud world, 54/54 readable vein bars, 18 island
   veins, 197/197 positional sounds and six vehicle blueprints including the four-seat

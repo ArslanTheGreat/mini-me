@@ -11,19 +11,45 @@ five original pickaxe meshes, dive survival, regional NPCs and the Abyssal Forge
 The server owns every reward, gate and payout. One validated `RemoteEvent` exists for
 player-selected card decks and card upgrades; it re-checks ownership and cost server-side.
 
-**Version 59.1 — Research start screen** adds a client-owned title screen before the HUD. A dark
-Glasswater field, a ten-letter popping **HIDDEN GEMS** masthead, one gold **PLAY** button and a
-research card make the core loop legible in one tap. The card reads the real **28 field notes**,
-**21 gem signatures** and **six marine bands** from the same pure modules as the game, plus the
-player's live `CodexFound / CodexAll` progress. Four research prompts rotate every five seconds.
-The screen writes no attribute, fires no remote and creates no reward. It honours
-`GuiService.ReducedMotionEnabled` by removing the shard burst, floating shards, button pulse and
-positional tweens. The Hero / Turnaround / Exploded sheet is
+**Version 59.2 — Opaque loading page** replaces the live-world title screen. The first page is
+now an authored poster: a bright indigo-to-cyan sky, a gold horizon, a cyan sea, eight rays
+and a faceted teal-and-gold gem, with a ten-letter **HIDDEN GEMS** masthead and one research
+card. A loading row owns the PLAY slot; the gold **PLAY** button is hidden and inactive until
+`game:IsLoaded()`, the server's `workspace.WorldReady` flag and the player character exist.
+The server sets the flag right after the world build, before the vehicle and wildlife loops;
+a 2.4 s minimum and a 40 s timeout bound the wait, and the world is never visible behind the
+page. The card
+still reads the real **28 field notes**, **21 gem signatures** and **six marine bands** from the
+same pure modules as the game, plus the player's live `CodexFound / CodexAll` progress. Four
+research prompts rotate every five seconds. The page writes no attribute, fires no remote and
+creates no reward. It honours `GuiService.ReducedMotionEnabled` by removing the shimmer,
+shard burst, floating shards, button pulse and positional tweens; the loader snaps and PLAY
+appears at its end state. The Hero / Turnaround / Exploded sheet is
 [`assets/specs/start-screen.md`](assets/specs/start-screen.md); the cited research is
-[`docs/start-screen-research.md`](../../docs/start-screen-research.md). Published as **place
-version 81**; the live Open Cloud inspection returned **ok=true**, with the client
-`StartScreen` and shared `StartScreenData` modules present. No Roblox viewport or physical
-phone has rendered the screen.
+[`docs/start-screen-research.md`](../../docs/start-screen-research.md). The page was seen in
+one Studio desktop viewport on 2026-12-09; the loading gate, ready PLAY and handoff are in
+[`captures/splash/`](../../captures/splash/). The first 1:1 capture showed the CanvasGroups softening the title and card; the page now
+uses plain frames and the ready frame is sharp
+([`03-ready-1.jpg`](../../captures/splash/03-ready-1.jpg)). The card type is 14/13/16, the
+subtitle 22 and the loader 14/12. The video review (yt-dlp, three TikTok frame sheets and the
+YouTube thumbnails; the YouTube player itself is blocked) is in the research doc. The Edit
+preview is fixed too: the open Studio place has a 10,171-part `StaticMap` (10,174 at the
+preview save, saved as version 153); the current harbor is
+[`03-saved-place-1.jpg`](../../captures/preview-fixed/03-saved-place-1.jpg). It is **not
+published** (the live place is version **125**); the earlier live-world page is superseded.
+
+**Version 59.3 — Pickaxe rebuild** replaces the flat slab and vertical fin with a forward
+crescent. The pick point now lies on **−Z** (the swing plane), the blade tapers to 35%
+thickness at the tips, and the handle runs from −2.28 to 1.00 with the hand at −0.35. The
+runtime repaints the imported MeshParts so the wood wrap, steel edge, brass collar and tier
+core survive Roblox's material import. The grip is **−18° pitch and −4° roll**, so the head
+sits ahead of the hand. The five GLBs were rebuilt in Blender 4.5.14 LTS (320–504 triangles,
+0.45–0.60 × 2.08 × 3.91 studs) and uploaded as approved Models; the new IDs are in
+[`OriginalAssets.luau`](src/shared/OriginalAssets.luau). The primitive fallback uses the same
+six-segment crescent, three grip bands and a front Neon core. The Blender hero/front/side/top
+previews were inspected; no Roblox viewport has seen the new mesh or grip. The open Studio
+place (version 153) and the live place (version 125) still carry the old pickaxe. The
+references and decisions are in [`docs/pickaxe-research.md`](../../docs/pickaxe-research.md).
 
 **Version 59 — Whole-World Asset Forge** is the current art-production pass, not a new live
 build. It applies one shared process to **116 named visual assets in 10 families**: every gem,
@@ -416,7 +442,7 @@ and its fake-store integration spec pin that behavior end to end.
 | `src/server/AbyssWorld.luau` | Continuous deep water, six zoned shelves, volcano and Forge, seam hosts, air dome, research, elevator and summit stair. |
 | `src/server/Survival.luau` | Server-owned oxygen, pressure, heat, dome/sub refill and hull-rating checks. |
 | `src/server/RegionNPCs.luau` | Eight regional NPCs with prompts, shuffling subtitle lines, comms cues, head look-at and leg motion. |
-| `src/server/CompanionMiners.luau` | Summoned leader miners that follow, mine and recall without touching server rewards. |
+| `src/server/CompanionMiners.luau` | Summoned leader miners that follow, mine, play a one-shot ring/beam summon, and recall without touching server rewards. |
 | `src/server/Wildlife.luau` | Builds primitive creatures and applies the orbit, timed calls and server-owned ambience. |
 | `src/server/LivingWorld.luau` | Builds waystones, wayfarers, mythicals and echo wisps; owns discovery scanning, dialogue validation and quest rewards. |
 | `src/client/Main.client.luau` | HUD, hint and discovery toasts built in code, plus the v53 client starters, the v55 Field Guide/resonance modules and the v56 Muse gallery/bond banner. |

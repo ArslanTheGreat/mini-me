@@ -1,11 +1,11 @@
 {
-  "asset_id": 133631876670174,
+  "asset_id": 112833353546588,
   "asset_type": "Model",
   "display_name": "Hidden Gems steel pickaxe (original)",
   "creator_user_id": "12141030203",
-  "operation_id": "2c5009f2-4dc9-499c-8d36-cfa1f4236e85",
+  "operation_id": "d42fa85f-c420-4a6d-a757-61627825f625",
   "moderation_state": "Approved",
   "file": "projects/hidden-gems/assets/original/pickaxes/steel.glb",
-  "sha256": "aea5efeea35fbbe335f215cad155b7af8f122109a75e91a619ebab3a9c6de28c",
-  "uploaded_at": "2026-12-08T23:19:57.658359+00:00"
+  "sha256": "1ac275d8a96e325b3193fc4201848ebdb26d7b5cbc2b8bfb349e56e10f62f180",
+  "uploaded_at": "2026-12-10T00:51:19.861652+00:00"
 }

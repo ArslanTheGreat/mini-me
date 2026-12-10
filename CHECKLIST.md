@@ -129,6 +129,69 @@ when the proof exists in the repo or in a live capture.
 - [x] Build, strict analyze, Luau specs, Python suite and the research gate pass.
 - [ ] The new grade and sparks are not seen in a viewport; the built place has them.
 
+## M. Start screen and Edit preview (2026-12-09, sixth pass)
+
+1. [x] Start screen shows in Play. The intro tweens were built but never played; `track()`
+   now calls `tween:Play()`. Real Studio stills: `captures/start-screen-fixed/01-*` and
+   `02-*`. The `pcall` fallback did not fire, and no player-data wait sits in front of the
+   screen. The title now parks a scriptable camera on the harbor pier `(0, 11, 208)` looking
+   south; the before/after Play pair is `captures/hero-camera/02-start-screen-settled-1.jpg`
+   and `03-after-play-1.jpg`. The camera returns to the character on PLAY. **The live-world
+   page is superseded by section N; those stills are not evidence for the opaque page.**
+2. [x] Edit preview shows the built world before Play. `preview` built in Edit, renamed
+   `HiddenGemsWorld` to `StaticMap`, saved the place and read it back (`static=10174` at the
+   preview save; the current open place reads 10,171, `hidden=false`). Shots:
+   `captures/preview-fixed/03-saved-place-1.jpg` (primary), `02-hub-1.jpg` and the older
+   `01-overview-1.jpg`. The saved open Studio place now has the world (Studio version 153). The zip
+   ships no stale `.rbxlx`; the open place is the fixed preview, and a fresh Rojo build still runs
+   `start_capture.py --preview` once to bake it.
+3. [x] PLAY click works. `moveTo` + `mouseButtonClick` clicked the real button
+   (`x=1277 y=818`); the screen destroyed and the HUD showed (`start=false hud=true`).
+4. [x] Clip recorded: `captures/start-clip2/clip-1.mp4`, 9.13 s. It records 2.5 s of the
+   title, then clicks Play, then the handoff and HUD.
+5. [x] Trending research added (sources 11–13) and applied: live world background, top and
+   bottom shade bands, a full-bleed cover and one big PLAY.
+6. [x] Post-design capture: `captures/start-screen-final3/`. The live world shows under a
+   0.42 tint; the outer shade bands cover the other HUD pills.
+7. [ ] Phone, tablet, console and reduced-motion viewport checks.
+8. [x] Publish the rebuilt place: place version 125 (Open Cloud HTTP 200). The published
+   `StartScreen` source reports `tween:Play()` and `BACKDROP = 0.42`, and the layout module
+   is present. **Version 125 is the live-world page; the opaque page in section N is not in
+   it.**
+9. [ ] Publish the harbor hero camera. It is in the built place and the open Studio place
+   (saved as version 153). Open Cloud returned `Server is busy` six times while the place
+   was open; press File → Publish to Roblox in Studio, or close the place and retry the
+   Cloud publish.
+
+## N. Opaque start page (2026-12-09, seventh pass)
+
+1. [x] The blurry live-world page is retired. The start page is an opaque authored poster:
+   bright indigo-to-cyan sky, gold horizon, cyan sea, eight rays and a faceted teal-and-gold
+   gem, with a ten-letter HIDDEN GEMS masthead and a research card. No live world and no
+   screenshot backdrop shows through.
+2. [x] Loading row and gate. The loader owns the PLAY slot; a title, 10 px readiness bar,
+   shimmer and status line fill the wait. PLAY is hidden and inactive until
+   `game:IsLoaded()`, `workspace.WorldReady == true` and the player character exist. The
+   bar stops at 90% until ready, the page shows for at least 2.4 s, and a 40 s timeout
+   reveals PLAY with a warning instead of trapping the player.
+3. [x] Server readiness. `Boot.luau` sets `Workspace.WorldReady = true` right after
+   `build_world` succeeds, before the store, player and vehicle/wildlife loops. The client
+   also waits for the character.
+4. [x] Reduced motion. The shimmer, title-cycle tween, gem/burst drift and button pulse
+   are removed; the bar snaps, the loader hides and PLAY appears at its end state. The
+   loader and PLAY share the slot, so nothing jumps.
+5. [x] Build, strict analyze and focused start-page tests pass (10/10 Python tests and the
+   full Luau spec run).
+6. [x] See the new page in a Studio viewport. Seen on 2026-12-09: the loading page, the
+   ready PLAY and the after-Play HUD are `captures/splash/01-loading-1.jpg`,
+   `03-ready-1.jpg` and `04-after-play-1.jpg`. The client read `WorldReady=true`, and a real
+   click at `x=1277 y=803` entered the harbor. The open place is saved as Studio version 153.
+   The first 1:1 capture showed the CanvasGroups softening the title/card; the page now uses
+   plain frames and the new ready frame is sharp. The three TikTok sheets and the YouTube
+   thumbnails are in `docs/video-research/`; the YouTube player itself is blocked.
+7. [ ] Publish the opaque page. The build contains it; the live place is still version 125.
+   Publish is the operator step.
+
 ## H. Slice table
 
 | Slice | Status | Proof |

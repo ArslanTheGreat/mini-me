@@ -31,6 +31,7 @@ local warningLabel: TextLabel? = nil
 local sightingLabel: TextLabel? = nil
 local spotlightLabel: TextLabel? = nil
 local partyRow: Frame? = nil
+local partyPanel: Frame? = nil
 local wheel: Frame? = nil
 local wheelOpen = false
 local minimap: Frame? = nil
@@ -148,9 +149,7 @@ local function refresh_party(): ()
 		return
 	end
 	for _, child in row:GetChildren() do
-		if child:IsA("Frame") then
-			child:Destroy()
-		end
+		child:Destroy()
 	end
 	local deck = attribute_string("DeckData", "")
 	local cardData = attribute_string("CardData", "")
@@ -158,6 +157,7 @@ local function refresh_party(): ()
 	for id, level in string.gmatch(cardData, "([^|;]+)|(%d+)|%d+") do
 		levels[id] = tonumber(level) or 1
 	end
+	local leaderName = ""
 	local index = 0
 	for id in string.gmatch(deck, "[^,]+") do
 		index += 1
@@ -165,6 +165,9 @@ local function refresh_party(): ()
 			break
 		end
 		local template = Cards.by_id(id)
+		if index == 1 and template then
+			leaderName = template.name
+		end
 		local frame = Instance.new("Frame")
 		frame.Name = "PartySlot_" .. index
 		frame.Size = UDim2.fromOffset(78, 54)
@@ -213,6 +216,8 @@ local function refresh_party(): ()
 	if active and name ~= "" then
 		summon.Text = "RECALL " .. string.upper(name)
 		summon.TextColor3 = GOLD
+	elseif leaderName ~= "" then
+		summon.Text = "SUMMON " .. string.upper(leaderName)
 	end
 	local muse = Instance.new("TextButton")
 	muse.Name = "SummonMuse"
@@ -240,7 +245,12 @@ local function refresh_party(): ()
 end
 
 local function build_party(parent: Instance): ()
-	local panel = make_panel(parent, "PartyPanel", UDim2.fromOffset(330, 108), UDim2.new(1, -18, 0, 18), Vector2.new(1, 0))
+	-- The atlas owns the top-right corner. The party panel sits directly below it on
+	-- wide screens, and in the clear top-right corner when the atlas moves left.
+	-- The AbyssForgeHUD ignores the topbar inset, so 280 px lands at 222 px on screen,
+	-- 14 px below the atlas bottom at 208 px.
+	local panel = make_panel(parent, "PartyPanel", UDim2.fromOffset(330, 108), UDim2.new(1, -18, 0, 280), Vector2.new(1, 0))
+	partyPanel = panel
 	make_label(panel, "SUMMON PARTY · LIVE MINERS", UDim2.new(1, -24, 0, 14), UDim2.fromOffset(12, 6), GOLD, 10)
 	partyRow = Instance.new("Frame")
 	partyRow.Name = "PartyRow"
@@ -251,6 +261,23 @@ local function build_party(parent: Instance): ()
 	refresh_party()
 	player:GetAttributeChangedSignal("MuseActive"):Connect(refresh_party)
 	player:GetAttributeChangedSignal("MuseName"):Connect(refresh_party)
+end
+
+-- The atlas moves left below 700 px, so the party panel follows it: below the atlas
+-- on a wide desktop, and in the free top-right corner on a narrow viewport.
+local function fit_party(): ()
+	local panel = partyPanel
+	if not panel then
+		return
+	end
+	local camera = workspace.CurrentCamera
+	local width = if camera then camera.ViewportSize.X else 1280
+	panel.AnchorPoint = Vector2.new(1, 0)
+	if width >= 700 then
+		panel.Position = UDim2.new(1, -18, 0, 280)
+	else
+		panel.Position = UDim2.new(1, -18, 0, 76)
+	end
 end
 
 local function equip_tool(toolName: string): ()
@@ -555,6 +582,7 @@ local function build(): ()
 		end
 		local viewport = camera.ViewportSize
 		scale.Scale = math.clamp(math.min(viewport.X / 360, viewport.Y / 640), 0.72, 1)
+		fit_party()
 	end
 	fit()
 	if workspace.CurrentCamera then

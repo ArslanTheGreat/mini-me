@@ -248,7 +248,14 @@ class SceneryAssetTests(unittest.TestCase):
         self.assertIn("Vector3.new(-12, 0, -39.5)", text)
         self.assertIn("Vector3.new(18, 0, 28)", text)
         self.assertIn("CFrame.new(0.5, -1, 0)", text)
-        self.assertEqual(len(re.findall(r"modelName = ", text)), 3)
+        crew = text.split("local definitions: { CrewConfig } = {", 1)[1].split(
+            "for _, definition in definitions", 1
+        )[0]
+        self.assertEqual(len(re.findall(r"modelName = ", crew)), 3)
+        companion = text.split("function Characters.build_companion", 1)[1].split(
+            "function Characters.start", 1
+        )[0]
+        self.assertEqual(companion.count('modelName = "CompanionMiner_mica"'), 1)
 
     def test_the_pickaxe_uses_the_uploaded_mesh_and_keeps_a_fallback(self) -> None:
         text = PICKAXE.read_text(encoding="utf-8")

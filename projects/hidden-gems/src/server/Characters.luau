@@ -511,6 +511,37 @@ local function patrol(rig: Rig, route: { Vector3 }, onStrike: StrikeCallback?)
 	end)
 end
 
+-- A summoned copy of the Mica crew rig: the same face, mint hair, headband, vest and
+-- held pickaxe, with the default R6 idle and walk tracks. The caller owns the model and
+-- moves it; the crew folder keeps its own Mica.
+function Characters.build_companion(options: StartOptions): (Model, Part)
+	local config: CrewConfig = {
+		modelName = "CompanionMiner_mica",
+		displayName = "MICA",
+		role = "SEAM RUNNER",
+		subtitle = "crew",
+		accent = MINT,
+		origin = Vector3.zero,
+		facing = Vector3.new(0, 0, -1),
+		kind = "miner",
+		skin = SKIN_LIGHT,
+		shirt = Color3.fromRGB(27, 55, 57),
+		pants = Color3.fromRGB(49, 76, 82),
+		hair = MINT,
+		route = {},
+		works = false,
+		heldTool = true,
+		heldLantern = false,
+	}
+	local rig = build_rig(config, options)
+	local tag = rig.head:FindFirstChild("CrewTag")
+	if tag and tag:IsA("BillboardGui") then
+		tag.MaxDistance = 45
+	end
+	play(rig.idle, 0.2)
+	return rig.model, rig.root
+end
+
 function Characters.start(world: Instance, options: StartOptions): Folder
 	local crew = Instance.new("Folder")
 	crew.Name = "MineCrew"

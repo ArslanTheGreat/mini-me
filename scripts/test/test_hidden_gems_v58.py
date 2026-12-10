@@ -106,11 +106,11 @@ class AbyssalForgeV58Tests(unittest.TestCase):
     def test_pickaxe_registry_has_five_original_tiers(self) -> None:
         registry = (SHARED / "OriginalAssets.luau").read_text(encoding="utf-8")
         for key, asset in (
-            ("PickaxeStarter", 75290600801264),
-            ("PickaxeSteel", 133631876670174),
-            ("PickaxeTitanium", 119708386496791),
-            ("PickaxeObsidian", 96667199858487),
-            ("PickaxeVoid", 130277032260092),
+            ("PickaxeStarter", 112462126218777),
+            ("PickaxeSteel", 112833353546588),
+            ("PickaxeTitanium", 119901978414738),
+            ("PickaxeObsidian", 116762893361962),
+            ("PickaxeVoid", 113387822927740),
         ):
             self.assertIn(f'key = "{key}"', registry)
             self.assertIn(f"assetId = {asset}", registry)

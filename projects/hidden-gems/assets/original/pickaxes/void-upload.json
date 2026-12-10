@@ -1,11 +1,11 @@
 {
-  "asset_id": 130277032260092,
+  "asset_id": 113387822927740,
   "asset_type": "Model",
   "display_name": "Hidden Gems void pickaxe (original)",
   "creator_user_id": "12141030203",
-  "operation_id": "4ea3aa41-145f-4f6c-8cab-dd79b025617f",
+  "operation_id": "511c0353-a121-44d3-97e9-622dd118daf0",
   "moderation_state": "Approved",
   "file": "projects/hidden-gems/assets/original/pickaxes/void.glb",
-  "sha256": "1be88df1e81fe33bc39387b2a72c1d919024e0efd29b12ad7eb17712870d2d24",
-  "uploaded_at": "2026-12-08T23:20:35.768016+00:00"
+  "sha256": "e35d2ff728be609caf8eb3f6cc4ee942072ed7dc34acb39b97708ef5815804f1",
+  "uploaded_at": "2026-12-10T00:52:00.403879+00:00"
 }

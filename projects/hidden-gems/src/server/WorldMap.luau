@@ -425,10 +425,16 @@ local function build_forest_ring(world: Instance, templates: TemplateMap)
 		{ key = "ForestBush", x = -12, z = 82, yaw = math.rad(8) },
 		{ key = "ForestBush", x = 12, z = 82, yaw = math.rad(-39) },
 	}
+	local SOUTH_RING_Z = 60
+	local function ring_is_solid(key: string, z: number): boolean
+		return z >= SOUTH_RING_Z or key ~= "ForestBush"
+	end
 	for index, spec in placements do
-		-- The v52 gate makes the south arc playable meadow. Those props become solid;
-		-- the ring outside the quarry walls remains non-collidable backdrop.
-		local in_wilds = spec.z >= 60
+		-- The v52 gate makes the south arc playable meadow, so those props stay solid.
+		-- Players can also walk around the quarry there and reach the rest of the ring;
+		-- every tree and rock is solid, so the backdrop cannot be walked through. Low
+		-- bushes outside the south arc stay soft.
+		local solid = ring_is_solid(spec.key, spec.z)
 		place(
 			folder,
 			templates,
@@ -436,7 +442,7 @@ local function build_forest_ring(world: Instance, templates: TemplateMap)
 			string.format("Forest_%02d_%s", index, spec.key),
 			Vector3.new(spec.x, 0, spec.z),
 			spec.yaw,
-			in_wilds
+			solid
 		)
 	end
 end

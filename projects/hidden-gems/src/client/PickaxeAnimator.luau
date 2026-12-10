@@ -78,17 +78,20 @@ local function bind_tool(tool: Tool, flash: Frame, sound: Sound, highlight: High
 	-- The five Blender tiers weld their mesh parts under MeshBody; search the whole Tool
 	-- so the trail attaches to the visible head on both purged and fallback builds.
 	local head = tool:FindFirstChild("Head", true)
+	local handle = tool:FindFirstChild("Handle")
 	local connections: { RBXScriptConnection } = {}
 
-	if head and head:IsA("BasePart") then
+	if head and head:IsA("BasePart") and handle and handle:IsA("BasePart") then
+		-- The trail runs from the grip to the head, along the swing line. The old pair sat
+		-- on the head's Y axis, which is now the 2.08-stud blade length, not the swing.
 		local a0 = Instance.new("Attachment")
 		a0.Name = "TrailTop"
-		a0.Position = Vector3.new(0, 0.6, 0)
-		a0.Parent = head
+		a0.Position = Vector3.new(0, 0.5, 0)
+		a0.Parent = handle
 
 		local a1 = Instance.new("Attachment")
 		a1.Name = "TrailBottom"
-		a1.Position = Vector3.new(0, -0.5, 0)
+		a1.Position = Vector3.new(0, 0, 0)
 		a1.Parent = head
 
 		trail = Instance.new("Trail")

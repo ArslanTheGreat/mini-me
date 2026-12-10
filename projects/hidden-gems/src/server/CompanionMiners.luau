@@ -7,6 +7,8 @@
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+local Characters = require(script.Parent:WaitForChild("Characters"))
 
 export type Leader = {
 	id: string,
@@ -20,6 +22,8 @@ export type Context = {
 	find_vein: (player: Player, from: Vector3, range: number) -> any?,
 	strike: (player: Player, vein: any) -> (),
 	notify: (player: Player, message: string) -> (),
+	-- The crew pickaxe model, so the summoned Mica holds the same tool as the crew.
+	pickaxe: Model?,
 }
 
 type Companion = {
@@ -34,73 +38,80 @@ local CompanionMiners = {}
 local companions: { [Player]: Companion } = {}
 local context: Context? = nil
 
-local function part(parent: Instance, name: string, size: Vector3, position: Vector3, color: Color3, material: Enum.Material): Part
-	local item = Instance.new("Part")
-	item.Name = name
-	item.Size = size
-	item.Position = position
-	item.Color = color
-	item.Material = material
-	item.Anchored = false
-	item.CanCollide = false
-	item.CanQuery = false
-	item.CanTouch = false
-	item.Massless = true
-	item.Parent = parent
-	return item
-end
-
-local function weld(parent: Instance, root: BasePart, item: BasePart): ()
-	local joint = Instance.new("WeldConstraint")
-	joint.Part0 = root
-	joint.Part1 = item
-	joint.Parent = parent
-end
-
-local function build_model(leader: Leader): (Model, BasePart)
-	local color = Color3.fromRGB(leader.color[1], leader.color[2], leader.color[3])
-	local model = Instance.new("Model")
+local function build_model(leader: Leader, pickaxe: Model?): (Model, BasePart)
+	-- The deck leader is Mica, so the companion is the real Mica crew rig. A block body
+	-- read as a second, wrong character in the live capture.
+	local model, root = Characters.build_companion({ pickaxe = pickaxe })
 	model.Name = "CompanionMiner_" .. leader.id
-	local root = part(model, "Root", Vector3.new(2.0, 3.0, 1.2), Vector3.zero, color, Enum.Material.SmoothPlastic)
-	root.Anchored = true
-	model.PrimaryPart = root
-	local torso = part(model, "Torso", Vector3.new(2.5, 3.0, 1.5), root.Position, color:Lerp(Color3.new(1, 1, 1), 0.15), Enum.Material.SmoothPlastic)
-	local head = part(model, "Head", Vector3.new(1.8, 1.8, 1.8), root.Position + Vector3.new(0, 2.7, 0), Color3.fromRGB(228, 196, 164), Enum.Material.SmoothPlastic)
-	local hair = part(model, "Hair", Vector3.new(2.1, 1.0, 2.0), head.Position + Vector3.new(0, 0.9, -0.05), color, Enum.Material.SmoothPlastic)
-	local crest = part(model, "Crest", Vector3.new(0.7, 0.7, 0.4), torso.Position + Vector3.new(0, 0.6, 0.95), color, Enum.Material.Neon)
-	local aura = part(model, "Aura", Vector3.new(4.4, 4.6, 4.4), root.Position, color, Enum.Material.ForceField)
-	aura.Transparency = 0.88
-	local armL = part(model, "ArmL", Vector3.new(0.6, 2.6, 0.6), torso.Position + Vector3.new(-1.7, 0.1, 0), color, Enum.Material.SmoothPlastic)
-	local armR = part(model, "ArmR", Vector3.new(0.6, 2.6, 0.6), torso.Position + Vector3.new(1.7, 0.1, 0), color, Enum.Material.SmoothPlastic)
-	weld(model, root, torso)
-	weld(model, root, head)
-	weld(model, root, hair)
-	weld(model, root, crest)
-	weld(model, root, aura)
-	weld(model, root, armL)
-	weld(model, root, armR)
-	local light = Instance.new("PointLight")
-	light.Color = color
-	light.Range = 9
-	light.Brightness = 1.0
-	light.Parent = crest
-	local plate = Instance.new("BillboardGui")
-	plate.Size = UDim2.fromOffset(160, 30)
-	plate.StudsOffset = Vector3.new(0, 4.2, 0)
-	plate.AlwaysOnTop = true
-	plate.MaxDistance = 45
-	plate.Parent = head
-	local label = Instance.new("TextLabel")
-	label.BackgroundTransparency = 1
-	label.Size = UDim2.fromScale(1, 1)
-	label.Font = Enum.Font.GothamBold
-	label.Text = string.upper(leader.name) .. " · " .. leader.element
-	label.TextColor3 = color
-	label.TextSize = 10
-	label.TextStrokeTransparency = 0.45
-	label.Parent = plate
 	root:SetAttribute("CompanionFor", leader.id)
 	return model, root
+end
+
+-- One pass only, on arrival. The ring opens, the beam fades and ten shards gather
+-- at the chest. It never loops and it writes no gameplay state.
+local function play_summon(root: Model, color: Color3): ()
+	local at = root:GetPivot().Position
+	local folder = Instance.new("Folder")
+	folder.Name = "CompanionSummonFX"
+	folder.Parent = workspace
+
+	local ring = Instance.new("Part")
+	ring.Name = "SummonRing"
+	ring.Shape = Enum.PartType.Cylinder
+	ring.Size = Vector3.new(0.16, 2.60, 2.60)
+	ring.CFrame = CFrame.new(at + Vector3.new(0, 0.50, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	ring.Color = color
+	ring.Material = Enum.Material.Neon
+	ring.Transparency = 0.15
+	ring.Anchored = true
+	ring.CanCollide = false
+	ring.CanQuery = false
+	ring.CanTouch = false
+	ring.Parent = folder
+
+	local beam = Instance.new("Part")
+	beam.Name = "SummonBeam"
+	beam.Size = Vector3.new(1.60, 8.00, 1.60)
+	beam.CFrame = CFrame.new(at + Vector3.new(0, 4.0, 0))
+	beam.Color = color
+	beam.Material = Enum.Material.Neon
+	beam.Transparency = 0.55
+	beam.Anchored = true
+	beam.CanCollide = false
+	beam.CanQuery = false
+	beam.CanTouch = false
+	beam.Parent = folder
+
+	local shards: { Part } = {}
+	for index = 1, 10 do
+		local angle = (index - 1) * math.pi / 5
+		local shard = Instance.new("Part")
+		shard.Name = "SummonShard" .. index
+		shard.Size = Vector3.new(0.12, 0.40, 0.12)
+		shard.CFrame = CFrame.new(at + Vector3.new(math.cos(angle) * 3.2, 0.8 + (index % 3) * 0.7, math.sin(angle) * 3.2))
+			* CFrame.Angles(math.rad(index * 11), math.rad(angle), math.rad(index * 7))
+		shard.Color = color
+		shard.Material = Enum.Material.Neon
+		shard.Anchored = true
+		shard.CanCollide = false
+		shard.CanQuery = false
+		shard.CanTouch = false
+		shard.Parent = folder
+		table.insert(shards, shard)
+	end
+
+	local info = TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	TweenService:Create(ring, info, { Size = Vector3.new(0.16, 3.6, 3.6), Transparency = 1 }):Play()
+	TweenService:Create(beam, info, { Transparency = 1 }):Play()
+	for _, shard in shards do
+		TweenService:Create(shard, info, {
+			CFrame = CFrame.new(at + Vector3.new(0, 2.85, 0)),
+			Transparency = 1,
+		}):Play()
+	end
+	task.delay(1.15, function()
+		folder:Destroy()
+	end)
 end
 
 local function remove(player: Player): ()
@@ -122,12 +133,23 @@ function CompanionMiners.summon(player: Player): boolean
 		return false
 	end
 	remove(player)
-	local model, root = build_model(leader)
+	local model, root = build_model(leader, ctx.pickaxe)
 	local character = player.Character
 	local base = character and character:FindFirstChild("HumanoidRootPart")
-	local position = if base and base:IsA("BasePart") then base.Position + Vector3.new(3, 0, 4) else Vector3.new(0, 2, 0)
+	local look = if base and base:IsA("BasePart") then base.CFrame.LookVector else Vector3.new(0, 0, -1)
+	local right = if base and base:IsA("BasePart") then base.CFrame.RightVector else Vector3.new(1, 0, 0)
+	local foot = character and (character:FindFirstChild("LeftFoot") or character:FindFirstChild("Left Leg"))
+	local groundY = if foot and foot:IsA("BasePart") then foot.Position.Y - foot.Size.Y / 2 elseif base and base:IsA("BasePart") then base.Position.Y - 2.5 else 0
+	-- Arrive behind-right, on the ground. The spawn camera sits in front of the face, so
+	-- a forward or side spawn would fill the screen; the effect plays around the player.
+	local position = if base and base:IsA("BasePart")
+		then Vector3.new(base.Position.X - look.X * 5 + right.X * 3, groundY + 1.2, base.Position.Z - look.Z * 5 + right.Z * 3)
+		else Vector3.new(0, 1.2, 0)
 	model:PivotTo(CFrame.new(position))
 	model.Parent = workspace:FindFirstChild("HiddenGemsWorld") or workspace
+	if character then
+		play_summon(character, Color3.fromRGB(leader.color[1], leader.color[2], leader.color[3]))
+	end
 	companions[player] = { model = model, root = root, leader = leader, lastStrike = 0, bob = 0 }
 	player:SetAttribute("CompanionActive", true)
 	player:SetAttribute("CompanionName", leader.name)
@@ -161,15 +183,22 @@ function CompanionMiners.start(ctx: Context): ()
 			for player, companion in pairs(companions) do
 				local character = player.Character
 				local root = character and character:FindFirstChild("HumanoidRootPart")
-				if not root or not root:IsA("BasePart") or not companion.model.Parent then
+				if not character or not root or not root:IsA("BasePart") or not companion.model.Parent then
 					if not player.Parent then
 						remove(player)
 					end
 					continue
 				end
-				-- Follow at a short lag. The clamp keeps a respawn or a teleport from
-				-- dragging the companion through the world.
-				local target = root.Position + root.CFrame.LookVector * -5 + Vector3.new(2.5, 0, 0)
+				-- Follow behind-right at a short lag. The camera sits in front of the face at
+				-- spawn, so a forward or side follower would fill the screen. The clamp keeps
+				-- a respawn or a teleport from dragging the companion through the world.
+				local foot = character:FindFirstChild("LeftFoot") or character:FindFirstChild("Left Leg")
+				local groundY = if foot and foot:IsA("BasePart") then foot.Position.Y - foot.Size.Y / 2 else root.Position.Y - 2.5
+				local target = Vector3.new(
+					root.Position.X - root.CFrame.LookVector.X * 5 + root.CFrame.RightVector.X * 3,
+					groundY + 1.2,
+					root.Position.Z - root.CFrame.LookVector.Z * 5 + root.CFrame.RightVector.Z * 3
+				)
 				local current = companion.root.Position
 				local delta = target - current
 				companion.bob += 0.15

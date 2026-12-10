@@ -27,31 +27,36 @@ local specs: { OriginalSpec } = {
 	},
 	{
 		key = "PickaxeStarter",
-		assetId = 75290600801264,
+		-- Rebuilt forward crescent, approved 2026-12-10.
+		assetId = 112462126218777,
 		displayName = "Hidden Gems starter pickaxe (original)",
 		targetSize = 3.9,
 	},
 	{
 		key = "PickaxeSteel",
-		assetId = 133631876670174,
+		-- Rebuilt forward crescent, approved 2026-12-10.
+		assetId = 112833353546588,
 		displayName = "Hidden Gems steel pickaxe (original)",
 		targetSize = 3.9,
 	},
 	{
 		key = "PickaxeTitanium",
-		assetId = 119708386496791,
+		-- Rebuilt forward crescent, approved 2026-12-10.
+		assetId = 119901978414738,
 		displayName = "Hidden Gems titanium pickaxe (original)",
 		targetSize = 3.9,
 	},
 	{
 		key = "PickaxeObsidian",
-		assetId = 96667199858487,
+		-- Rebuilt forward crescent, approved 2026-12-10.
+		assetId = 116762893361962,
 		displayName = "Hidden Gems obsidian pickaxe (original)",
 		targetSize = 3.9,
 	},
 	{
 		key = "PickaxeVoid",
-		assetId = 130277032260092,
+		-- Rebuilt forward crescent, approved 2026-12-10.
+		assetId = 113387822927740,
 		displayName = "Hidden Gems void pickaxe (original)",
 		targetSize = 3.9,
 	},

@@ -1,11 +1,11 @@
 {
-  "asset_id": 119708386496791,
+  "asset_id": 119901978414738,
   "asset_type": "Model",
   "display_name": "Hidden Gems titanium pickaxe (original)",
   "creator_user_id": "12141030203",
-  "operation_id": "24f5f528-c65b-4c25-b21a-d3922c605673",
+  "operation_id": "89ac64ba-b8c4-4df2-be8d-fb388419070e",
   "moderation_state": "Approved",
   "file": "projects/hidden-gems/assets/original/pickaxes/titanium.glb",
-  "sha256": "b067fb36aa9a9f8b3f2770466b385421c83a3ba2c0bc3931a47506209b8ddc69",
-  "uploaded_at": "2026-12-08T23:20:08.133759+00:00"
+  "sha256": "ca170d37e68e0457891b464fe968c2da817121edf162dc669e1f249b38d2cfba",
+  "uploaded_at": "2026-12-10T00:51:37.721208+00:00"
 }

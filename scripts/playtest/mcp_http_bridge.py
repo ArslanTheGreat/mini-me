@@ -692,24 +692,8 @@ def run_capture(args: argparse.Namespace) -> int:
         report["shots"] += [{"stem": "02-start-screen-settled", "files": shot("02-start-screen-settled")}]
 
         if args.play and args.click_play:
-            location = parse_xy(str(report.get("play_button", "")))
-            if location is None:
-                report["click"] = "skipped: the Play button was not found in PlayerGui"
-            else:
-                x, y = location
-                call(
-                    args.url,
-                    args.token,
-                    args.timeout,
-                    "user_mouse_input",
-                    actions=[
-                        {"action": "move", "x": x, "y": y},
-                        {"action": "click", "button": "Left"},
-                    ],
-                    datamodel_type="Client",
-                    studio_id=studio_id,
-                )
-                report["click"] = f"clicked Play at {x},{y}"
+            report["click"] = click_play(args, studio_id)
+            if report["click"].startswith("clicked"):
                 time.sleep(args.gap)
                 report["hud_after_play"] = text_of(
                     args.url, args.token, args.timeout, HUD_CODE, studio_id
@@ -1129,14 +1113,16 @@ def click_play(args: argparse.Namespace, studio_id: str) -> str:
     if location is None:
         return "skipped: the Play button was not found in PlayerGui"
     x, y = location
+    # Studio's user_mouse_input takes moveTo/mouseButtonClick, not move/click. The
+    # instance_path form also works, but the viewport point is what the shot shows.
     call(
         args.url,
         args.token,
         args.timeout,
         "user_mouse_input",
         actions=[
-            {"action": "move", "x": x, "y": y},
-            {"action": "click", "button": "Left"},
+            {"action": "moveTo", "x": x, "y": y},
+            {"action": "mouseButtonClick", "mouse_button": "left"},
         ],
         datamodel_type="Client",
         studio_id=studio_id,
@@ -1241,7 +1227,9 @@ def run_clip(args: argparse.Namespace) -> int:
             )
             started = True
             time.sleep(args.settle)
-            if args.click_play:
+            # The start screen is gone after the click, so the click must happen inside the
+            # recording, not before it. Otherwise the clip is only post-click HUD footage.
+            if args.click_play and not recording:
                 report["click"] = click_play(args, studio_id)
                 time.sleep(args.gap)
 
@@ -1253,7 +1241,12 @@ def run_clip(args: argparse.Namespace) -> int:
                 tool_name,
                 **{**arguments, "is_start": True},
             )
-            time.sleep(args.seconds)
+            pre_roll = min(2.5, max(0.5, args.seconds * 0.4)) if args.click_play else args.seconds
+            report["pre_roll"] = pre_roll
+            time.sleep(pre_roll)
+            if args.click_play:
+                report["click"] = click_play(args, studio_id)
+                time.sleep(max(0.0, args.seconds - pre_roll))
             result = call(
                 args.url,
                 args.token,

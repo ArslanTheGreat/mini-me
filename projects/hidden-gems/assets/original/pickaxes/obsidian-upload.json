@@ -1,11 +1,11 @@
 {
-  "asset_id": 96667199858487,
+  "asset_id": 116762893361962,
   "asset_type": "Model",
   "display_name": "Hidden Gems obsidian pickaxe (original)",
   "creator_user_id": "12141030203",
-  "operation_id": "01ae5ce7-6091-4baa-b123-06f9ed6ecb77",
+  "operation_id": "064cb93f-7e90-4b13-bf4b-0c8c2a854ad8",
   "moderation_state": "Approved",
   "file": "projects/hidden-gems/assets/original/pickaxes/obsidian.glb",
-  "sha256": "fba41214125b8c2dc55f0cfbc9748626b7f719b7150b160213b4746418a0202d",
-  "uploaded_at": "2026-12-08T23:20:18.519542+00:00"
+  "sha256": "722a0b510d31259cbac9098ec5cf0c88fbcb2a4ec41ff1597b60df13b2668768",
+  "uploaded_at": "2026-12-10T00:51:49.124826+00:00"
 }

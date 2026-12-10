@@ -54,30 +54,54 @@ local StartScreenLayout = {}
 function StartScreenLayout.compute(viewport: Viewport): Layout
 	local compact = viewport.y < 700
 	-- In a short landscape frame the height, not the width, decides whether the title fits.
+	-- A tall desktop frame can carry a bigger masthead; the bands below still cascade so no
+	-- viewport can put two bands on top of each other.
 	local scale = if compact
 		then clamp(viewport.y / 1000, 0.38, 0.62)
-		else clamp(viewport.x / 1000, 0.52, 0.95)
+		else clamp(viewport.x / 1200, 0.52, if viewport.y >= 900 then 1.15 else 1)
 	local button_h = if compact then 56 else 72
-	local subtitle_text = if compact then 14 else 16
+	local subtitle_text = if viewport.x < 600 then 16 elseif compact then 16 else 22
+	local card_max = if compact then 620 elseif viewport.x >= 1800 then 900 else 760
+	local button_max = if compact then 360 elseif viewport.x >= 1800 then 540 else 440
+	local kicker_y = viewport.y * (if compact then 0.055 else 0.1)
+	local title_h = TITLE_H * scale
+	local title_y = if compact
+		then viewport.y * 0.18
+		else math.max(viewport.y * 0.25, kicker_y + KICKER_H / 2 + title_h / 2 + 8)
+	local subtitle_y = if compact
+		then viewport.y * 0.315
+		else math.max(viewport.y * 0.4, title_y + title_h / 2 + SUBTITLE_H / 2 + 12)
+	local card_y = if compact
+		then viewport.y * 0.55
+		else math.max(viewport.y * 0.56, subtitle_y + SUBTITLE_H / 2 + CARD_H / 2 + 10)
+	local button_y = if compact
+		then viewport.y * 0.82
+		else math.max(viewport.y * 0.74, card_y + CARD_H / 2 + button_h / 2 + 16)
+	local hint_y = if compact
+		then viewport.y * 0.93
+		else math.max(viewport.y * 0.86, button_y + button_h / 2 + HINT_H / 2 + 8)
+	local footer_y = if compact
+		then viewport.y * 0.98
+		else math.max(viewport.y * 0.95, hint_y + HINT_H / 2 + FOOTER_H / 2 + 6)
 	return {
 		compact = compact,
 		title_scale = scale,
-		title_y = if compact then viewport.y * 0.18 else viewport.y * 0.25,
-		title_h = TITLE_H * scale,
-		kicker_y = viewport.y * (if compact then 0.055 else 0.1),
+		title_y = title_y,
+		title_h = title_h,
+		kicker_y = kicker_y,
 		kicker_h = KICKER_H,
-		subtitle_y = viewport.y * (if compact then 0.315 else 0.4),
+		subtitle_y = subtitle_y,
 		subtitle_h = SUBTITLE_H,
 		subtitle_text = subtitle_text,
-		card_y = viewport.y * (if compact then 0.55 else 0.56),
+		card_y = card_y,
 		card_h = CARD_H,
-		card_w = clamp(viewport.x * 0.86, 280, 620),
-		button_y = viewport.y * (if compact then 0.82 else 0.74),
+		card_w = clamp(viewport.x * 0.86, 280, card_max),
+		button_y = button_y,
 		button_h = button_h,
-		button_w = clamp(viewport.x * 0.72, 238, 360),
-		hint_y = viewport.y * (if compact then 0.93 else 0.86),
+		button_w = clamp(viewport.x * 0.72, 238, button_max),
+		hint_y = hint_y,
 		hint_h = HINT_H,
-		footer_y = viewport.y * (if compact then 0.98 else 0.95),
+		footer_y = footer_y,
 		footer_h = FOOTER_H,
 	}
 end

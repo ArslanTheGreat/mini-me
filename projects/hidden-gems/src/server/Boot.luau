@@ -2778,6 +2778,10 @@ else
 	end
 end
 
+-- The start page can reveal PLAY now: the world geometry and its props exist. Starting the
+-- wildlife and vehicle loops after this does not change what the first frame shows.
+game:GetService("Workspace"):SetAttribute("WorldReady", true)
+
 -- Open the store only after the world exists. If DataStore is unavailable, the map and
 -- character still load and the session runs read-only instead of losing the whole place.
 local storeOk, storeErr = pcall(function()
@@ -2820,6 +2824,7 @@ Survival.start({
 	end,
 })
 CompanionMiners.start({
+	pickaxe = pickaxe_template,
 	get_leader = function(player: Player): CompanionMiners.Leader?
 		local state = states[player]
 		if not state or #state.deck == 0 then
@@ -2923,5 +2928,4 @@ if RunService:IsRunning() then
 	RegionNPCs.start()
 end
 print("[server] Hidden Gems ready: three territories, seven-island archipelago, Cinder Descent, cards, tools, seven vehicles, wildlife, twelve original gems")
-
 return {}

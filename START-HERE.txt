@@ -1,0 +1,24 @@
+HIDDEN GEMS — PC CAPTURE TOOL
+
+This folder is only the camera tool. The game is already published, so you do not need the
+full project to run it.
+
+Before you start:
+- Roblox Studio is open with the place loaded.
+- In Studio: Assistant > MCP Servers > "Enable Studio as MCP server" is on.
+- Python 3.11 or newer is installed (the py launcher on Windows).
+
+1. Unzip this folder anywhere.
+2. Double-click scripts\playtest\start_capture.cmd
+   (or run: py -3 scripts\playtest\start_capture.py)
+3. Leave the window open. It prints ROBLOX_MCP_BRIDGE_URL and ROBLOX_MCP_BRIDGE_TOKEN.
+   Save both in Freebuff under Settings > Project settings > Secrets.
+   Do not paste them into the chat.
+4. Tell the agent the bridge is live. It can then take screenshots and clips itself.
+
+To save the built world into the place so Edit shows it before Play:
+  py -3 scripts\playtest\start_capture.py --preview
+This builds in Edit, saves the place (Ctrl+S, never publish), and stops.
+
+Ctrl+C stops the bridge and the tunnel. The token is in captures\bridge-secrets.txt.
+Keep that file private.
