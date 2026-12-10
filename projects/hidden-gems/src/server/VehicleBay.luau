@@ -653,6 +653,9 @@ type VehicleBayModule = {
 	start: () -> (),
 	inspect_build: (specId: string, at: Vector3) -> Model?,
 	quick_summon: (player: Player) -> boolean,
+	register_bay: (spec: Vehicles.VehicleSpec, pad: BasePart) -> (),
+	sweep_bays: () -> number,
+	bay_count: () -> number,
 }
 
 function VehicleBay.inspect_build(specId: string, at: Vector3): Model?
@@ -1060,11 +1063,46 @@ function VehicleBay.build(parent: Instance): Garage
 	return { folder = garage }
 end
 
+-- A pad that exists in the world must be a bay, whoever built it. The archipelago and
+-- the outpost builders both make GaragePad_* parts, so the pad itself is the source of
+-- truth: register it once, by name, and never depend on a builder remembering to call in.
+function VehicleBay.register_bay(spec: Vehicles.VehicleSpec, pad: BasePart): ()
+	for _, bay in bays do
+		if bay.spec.id == spec.id and (bay.at - pad.Position).Magnitude < 6 then
+			return
+		end
+	end
+	table.insert(bays, { spec = spec, at = pad.Position + Vector3.new(0, -0.25, 0) })
+end
+
+-- Startup sweep. Register every GaragePad_<vehicle> part in the world, including pads
+-- built after this module started.
+function VehicleBay.sweep_bays(): number
+	for _, part in workspace:GetDescendants() do
+		if part:IsA("BasePart") and string.sub(part.Name, 1, 10) == "GaragePad_" then
+			local spec = Vehicles.by_id(string.sub(part.Name, 11))
+			if spec then
+				VehicleBay.register_bay(spec, part)
+			end
+		end
+	end
+	return #bays
+end
+
+function VehicleBay.bay_count(): number
+	return #bays
+end
+
 function VehicleBay.start()
 	if started then
 		return
 	end
 	started = true
+	VehicleBay.sweep_bays()
+	-- The world is built after the server starts, so sweep again once it settles.
+	task.delay(3, function()
+		VehicleBay.sweep_bays()
+	end)
 	Players.PlayerRemoving:Connect(function(player)
 		lastSpawn[player] = nil
 	end)
