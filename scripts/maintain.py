@@ -89,7 +89,13 @@ def source_hash(root: Path) -> str:
     if assets.is_dir():
         # Asset contents can be large; path + size catches additions/renames and most edits
         # without hashing tens of megabytes on every check. Source text is hashed above.
-        for path in sorted(item for item in assets.rglob("*") if item.is_file()):
+        # Blender autosaves are local working copies, not authored assets: they are gitignored,
+        # so hashing them made a fresh clone of the repo fail its own gate. Skip them.
+        for path in sorted(
+            item
+            for item in assets.rglob("*")
+            if item.is_file() and not item.name.endswith(".blend1")
+        ):
             try:
                 stat = path.stat()
             except OSError as exc:
