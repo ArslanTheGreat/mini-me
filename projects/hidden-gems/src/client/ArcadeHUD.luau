@@ -1,8 +1,11 @@
 --!strict
--- A compact arcade strip under the existing stats panel: LUCK, DEPTH and STREAK.
--- It never draws in the middle of the screen and it hides while a rare reveal or a
--- cutscene runs. All numbers are local copies of server attributes; this module
--- writes nothing back.
+-- The arcade stats rail. One bold block in the lower-left, beside the depth map: the
+-- multiplier and luck a player watches while mining, the gem total with its live rate,
+-- the collection counter and the current depth run. Every number is a local copy of a
+-- server attribute; this module writes nothing back.
+--
+-- The rail never covers the centre of the screen and it hides while a reveal or a
+-- cutscene runs, because those own the frame.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -10,8 +13,7 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
-local Atlas = require(Shared:WaitForChild("Atlas"))
-local Configs = require(Shared:WaitForChild("Configs"))
+local Mining = require(Shared:WaitForChild("Mining"))
 local Showcase = require(Shared:WaitForChild("Showcase"))
 
 local player = Players.LocalPlayer
@@ -19,10 +21,11 @@ local playerGui = player:WaitForChild("PlayerGui")
 
 local ArcadeHUD = {}
 
-type Chip = {
+type Tile = {
 	frame: Frame,
 	value: TextLabel,
 	label: TextLabel,
+	sub: TextLabel?,
 	stroke: UIStroke,
 	scale: UIScale,
 	tween: NumberValue,
@@ -31,20 +34,27 @@ type Chip = {
 local started = false
 local screen: ScreenGui? = nil
 local root: Frame? = nil
-local reachLabel: TextLabel? = nil
-local reachFill: Frame? = nil
-local luckChip: Chip? = nil
-local depthChip: Chip? = nil
-local streakChip: Chip? = nil
+local depthLabel: TextLabel? = nil
+local depthFill: Frame? = nil
+local depthTrack: Frame? = nil
+local partyRow: Frame? = nil
+local powerTile: Tile? = nil
+local luckTile: Tile? = nil
+local gemsTile: Tile? = nil
+local collectionTile: Tile? = nil
 local connections: { RBXScriptConnection } = {}
-local streak = 0
-local lastFindClock = 0
-local lastSerial = 0
 local hudEnabled = false
 
-local INK = Color3.fromRGB(10, 14, 24)
-local MUTED = Color3.fromRGB(150, 175, 190)
-local WHITE = Color3.fromRGB(238, 244, 248)
+-- Gem rate is measured from the attribute itself, so it costs one number per change and
+-- no server work. The window is smoothed so one big vein does not spike the readout.
+local lastGems = -1
+local lastGemsAt = 0
+local gemRate = 0
+
+local INK = Color3.fromRGB(8, 11, 20)
+local MUTED = Color3.fromRGB(150, 172, 190)
+local WHITE = Color3.fromRGB(242, 247, 252)
+local GOLD = Color3.fromRGB(255, 206, 92)
 
 local function connect(signal: RBXScriptSignal, handler: (...any) -> ()): ()
 	table.insert(connections, signal:Connect(handler))
@@ -62,47 +72,71 @@ local function number_attribute(name: string, fallback: number): number
 	return fallback
 end
 
-local function make_chip(parent: Instance, name: string, x: number, width: number): Chip
+local function text_attribute(name: string, fallback: string): string
+	local value = player:GetAttribute(name)
+	if typeof(value) == "string" and value ~= "" then
+		return value
+	end
+	return fallback
+end
+
+local function make_tile(parent: Frame, name: string, x: number, width: number, accent: Color3): Tile
 	local frame = Instance.new("Frame")
 	frame.Name = name
 	frame.Position = UDim2.fromOffset(x, 0)
-	frame.Size = UDim2.fromOffset(width, 40)
+	frame.Size = UDim2.fromOffset(width, 50)
 	frame.BackgroundColor3 = INK
-	frame.BackgroundTransparency = 0.18
+	frame.BackgroundTransparency = 0.1
 	frame.BorderSizePixel = 0
 	frame.Parent = parent
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, 10)
 	corner.Parent = frame
 	local stroke = Instance.new("UIStroke")
-	stroke.Color = MUTED
-	stroke.Transparency = 0.6
-	stroke.Thickness = 1
+	stroke.Color = accent
+	stroke.Transparency = 0.55
+	stroke.Thickness = 2
 	stroke.Parent = frame
 	local scale = Instance.new("UIScale")
 	scale.Parent = frame
+
 	local label = Instance.new("TextLabel")
-	label.Name = "ChipName"
-	label.Position = UDim2.fromOffset(9, 3)
-	label.Size = UDim2.new(1, -12, 0, 12)
+	label.Name = "TileName"
+	label.Position = UDim2.fromOffset(9, 2)
+	label.Size = UDim2.new(1, -14, 0, 11)
 	label.BackgroundTransparency = 1
 	label.Font = Enum.Font.GothamBold
 	label.Text = name
-	label.TextColor3 = MUTED
-	label.TextSize = 9
+	label.TextColor3 = accent
+	label.TextSize = 10
 	label.TextXAlignment = Enum.TextXAlignment.Left
 	label.Parent = frame
+
 	local value = Instance.new("TextLabel")
-	value.Name = "ChipValue"
-	value.Position = UDim2.fromOffset(9, 15)
-	value.Size = UDim2.new(1, -12, 0, 21)
+	value.Name = "TileValue"
+	value.Position = UDim2.fromOffset(8, 13)
+	value.Size = UDim2.new(1, -14, 0, 24)
 	value.BackgroundTransparency = 1
-	value.Font = Enum.Font.GothamBold
+	value.Font = Enum.Font.GothamBlack
 	value.Text = "—"
 	value.TextColor3 = WHITE
-	value.TextSize = 15
+	value.TextSize = 20
 	value.TextXAlignment = Enum.TextXAlignment.Left
 	value.Parent = frame
+
+	local sub = Instance.new("TextLabel")
+	sub.Name = "TileSub"
+	sub.AnchorPoint = Vector2.new(0, 1)
+	sub.Position = UDim2.new(0, 9, 1, -3)
+	sub.Size = UDim2.fromOffset(width - 16, 11)
+	sub.BackgroundTransparency = 1
+	sub.Font = Enum.Font.GothamMedium
+	sub.Text = ""
+	sub.TextColor3 = MUTED
+	sub.TextSize = 9
+	sub.TextXAlignment = Enum.TextXAlignment.Left
+	sub.Parent = frame
+
 	local tween = Instance.new("NumberValue")
 	tween.Value = 0
 	tween.Parent = frame
@@ -110,97 +144,204 @@ local function make_chip(parent: Instance, name: string, x: number, width: numbe
 		frame = frame,
 		value = value,
 		label = label,
+		sub = sub,
 		stroke = stroke,
 		scale = scale,
 		tween = tween,
 	}
 end
 
-local function pop(chip: Chip): ()
-	chip.scale.Scale = 1.09
-	TweenService:Create(chip.scale, TweenInfo.new(0.24, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+local function pop(tile: Tile): ()
+	tile.scale.Scale = 1.12
+	TweenService:Create(tile.scale, TweenInfo.new(0.26, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
 end
 
-local function animate(chip: Chip, value: number, format: (number) -> string): ()
-	if math.abs(chip.tween.Value - value) < 0.005 then
-		chip.value.Text = format(value)
+local function animate(tile: Tile, target: number, format: (number) -> string): ()
+	if math.abs(tile.tween.Value - target) < 0.005 then
+		if tile.value.Text ~= format(target) then
+			tile.value.Text = format(target)
+		end
 		return
 	end
-	TweenService:Create(chip.tween, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-		Value = value,
+	-- Snap a long jump so a huge vein lands instead of scrolling for half a second.
+	local distance = math.abs(tile.tween.Value - target)
+	tile.tween.Value = if distance > 100000 then target else tile.tween.Value
+	TweenService:Create(tile.tween, TweenInfo.new(0.42, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+		Value = target,
 	}):Play()
-	pop(chip)
+	pop(tile)
+end
+
+local function format_short(value: number): string
+	local rounded = math.floor(math.abs(value) + 0.5)
+	if rounded >= 1e9 then
+		return string.format("%.2fB", value / 1e9)
+	elseif rounded >= 1e6 then
+		return string.format("%.2fM", value / 1e6)
+	elseif rounded >= 1e4 then
+		return string.format("%.1fK", value / 1e3)
+	end
+	return Showcase.group_int(value)
+end
+
+local function set_power(power: number): ()
+	local tile = powerTile
+	if not tile then
+		return
+	end
+	local chain = number_attribute("MineChain", 0)
+	local hot = chain >= 3
+	tile.stroke.Color = if hot then GOLD else rgb({ 122, 220, 190 })
+	tile.stroke.Transparency = if hot then 0.15 else 0.5
+	animate(tile, power, function(value: number): string
+		return string.format("x%.2f", value)
+	end)
+	if tile.sub then
+		tile.sub.Text = if hot then string.format("RESONANCE x%d", math.floor(chain)) else "MINING POWER"
+		tile.sub.TextColor3 = if hot then GOLD else MUTED
+	end
 end
 
 local function set_luck(luck: number): ()
-	local chip = luckChip
-	if not chip then
+	local tile = luckTile
+	if not tile then
 		return
 	end
 	local tier = Showcase.luck_tier(luck)
-	local color = rgb(tier.color)
-	chip.stroke.Color = color
-	chip.stroke.Transparency = 0.25
-	chip.label.TextColor3 = color
-	chip.label.Text = string.upper(if tier.label == "FOUND" then "STEADY" else tier.label) .. " LUCK"
-	animate(chip, luck, function(value: number): string
+	local accent = rgb(tier.color)
+	tile.stroke.Color = accent
+	tile.stroke.Transparency = 0.2
+	tile.label.TextColor3 = accent
+	tile.label.Text = string.upper(if tier.label == "FOUND" then "NORMAL" else tier.label)
+	animate(tile, luck, function(value: number): string
 		return string.format("x%.2f", value)
 	end)
+	if tile.sub then
+		tile.sub.Text = string.format("1 IN %d", math.max(1, math.floor(Showcase.one_in("Rare", Mining.weights(), luck))))
+	end
+end
+
+local function set_gems(gems: number): ()
+	local tile = gemsTile
+	if not tile then
+		return
+	end
+	local now = os.clock()
+	if lastGems >= 0 and now - lastGemsAt > 0.4 and gems > lastGems then
+		local instant = (gems - lastGems) / math.max(0.2, now - lastGemsAt) * 60
+		gemRate = if gemRate <= 0 then instant else gemRate * 0.55 + instant * 0.45
+	end
+	if gems ~= lastGems then
+		lastGems = gems
+		lastGemsAt = now
+	end
+	animate(tile, gems, format_short)
+	if tile.sub then
+		tile.sub.Text = if gemRate >= 1 then string.format("+%s/m", format_short(gemRate)) else "GEMS"
+		tile.sub.TextColor3 = if gemRate >= 1 then Color3.fromRGB(140, 240, 200) else MUTED
+	end
+end
+
+local function set_collection(found: number, total: number): ()
+	local tile = collectionTile
+	if not tile then
+		return
+	end
+	tile.value.Text = string.format("%d/%d", math.floor(found), math.floor(total))
+	if tile.sub then
+		tile.sub.Text = "MUSES"
+	end
 end
 
 local function set_depth(depth: number): ()
-	local chip = depthChip
-	if not chip then
-		return
-	end
-	chip.stroke.Color = if depth >= 100 then Color3.fromRGB(255, 140, 96) else MUTED
-	chip.stroke.Transparency = if depth >= 100 then 0.35 else 0.6
-	animate(chip, depth, function(value: number): string
-		return string.format("%dm", math.floor(value))
-	end)
-end
-
-local function set_reach(pickaxe: number): ()
-	local label = reachLabel
+	local label = depthLabel
 	if not label then
 		return
 	end
-	local nextGate: any = nil
-	for _, territory in Atlas.list() do
-		if territory.level > pickaxe and (nextGate == nil or territory.level < nextGate.level) then
-			nextGate = territory
-		end
-	end
-	if nextGate then
-		label.Text = string.format("REACH %dm   ·   NEXT Lv %d %s", Configs.mineRange, nextGate.level, string.upper(nextGate.name))
-	else
-		label.Text = string.format("REACH %dm   ·   ALL GATES OPEN", Configs.mineRange)
-	end
-	if reachFill then
-		local target = if nextGate then math.clamp(pickaxe / nextGate.level, 0, 1) else 1
-		TweenService:Create(reachFill, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+	local zoneName = text_attribute("DepthName", text_attribute("TerritoryName", "VERDANT REACH"))
+	-- The bar fills over the first 500 m of descent, which covers the Cinder tiers a
+	-- player reaches in a normal session. Below that it stays full and the number leads.
+	local target = math.clamp(depth / 500, 0, 1)
+	label.Text = string.format("DEPTH %dm   ·   %s", math.floor(depth), string.upper(zoneName))
+	if depthFill and depthTrack then
+		TweenService:Create(depthFill, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 			Size = UDim2.fromScale(target, 1),
 		}):Play()
 	end
 end
 
-local function set_streak(count: number): ()
-	local chip = streakChip
-	if not chip then
+local function clear_party(): ()
+	local row = partyRow
+	if not row then
 		return
 	end
-	if count <= 1 then
-		chip.value.Text = "—"
-		chip.stroke.Color = MUTED
-		chip.stroke.Transparency = 0.7
+	for _, child in row:GetChildren() do
+		if child:IsA("Frame") then
+			child:Destroy()
+		end
+	end
+end
+
+-- The party quick-bar mirrors the deck the server already published. It is read-only:
+-- the full party editor and its summon buttons live in the deck panel.
+local function set_party(): ()
+	local row = partyRow
+	if not row then
 		return
 	end
-	local tier = Showcase.tier_for_rarity(if count >= 8 then "Transcendent" elseif count >= 5 then "Legendary" elseif count >= 3 then "Epic" else "Rare")
-	chip.stroke.Color = rgb(tier.color)
-	chip.stroke.Transparency = 0.2
-	chip.label.TextColor3 = rgb(tier.color)
-	chip.value.Text = string.format("x%d", count)
-	pop(chip)
+	clear_party()
+	local deck = player:GetAttribute("DeckData")
+	local slot = 0
+	if typeof(deck) == "string" then
+		for id in string.gmatch(deck, "[^,]+") do
+			local gem = Mining.by_id(id)
+			if gem and slot < 3 then
+				local tier = Showcase.tier_for_rarity(gem.rarity)
+				local pip = Instance.new("Frame")
+				pip.Name = "Party" .. (slot + 1)
+				pip.Position = UDim2.fromOffset(slot * 24, 0)
+				pip.Size = UDim2.fromOffset(20, 20)
+				pip.BackgroundColor3 = rgb(gem.color)
+				pip.BackgroundTransparency = 0.15
+				pip.BorderSizePixel = 0
+				pip.Parent = row
+				local corner = Instance.new("UICorner")
+				corner.CornerRadius = UDim.new(1, 0)
+				corner.Parent = pip
+				local stroke = Instance.new("UIStroke")
+				stroke.Color = rgb(tier.color)
+				stroke.Thickness = 2
+				stroke.Transparency = 0.15
+				stroke.Parent = pip
+				local initial = Instance.new("TextLabel")
+				initial.Size = UDim2.fromScale(1, 1)
+				initial.BackgroundTransparency = 1
+				initial.Font = Enum.Font.GothamBlack
+				initial.Text = string.sub(string.upper(gem.name), 1, 1)
+				initial.TextColor3 = INK
+				initial.TextSize = 11
+				initial.Parent = pip
+				slot += 1
+			end
+		end
+	end
+	for index = slot + 1, 3 do
+		local empty = Instance.new("Frame")
+		empty.Name = "PartyEmpty" .. index
+		empty.Position = UDim2.fromOffset((index - 1) * 24, 0)
+		empty.Size = UDim2.fromOffset(20, 20)
+		empty.BackgroundColor3 = INK
+		empty.BackgroundTransparency = 0.2
+		empty.BorderSizePixel = 0
+		empty.Parent = row
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(1, 0)
+		corner.Parent = empty
+		local stroke = Instance.new("UIStroke")
+		stroke.Color = MUTED
+		stroke.Transparency = 0.7
+		stroke.Parent = empty
+	end
 end
 
 local function refresh_visible(): ()
@@ -227,25 +368,23 @@ function ArcadeHUD.start(): ()
 	screen.Parent = playerGui
 
 	root = Instance.new("Frame")
-	root.Name = "Chips"
-	-- Bottom-left, beside the depth map: the top-left card already owns the primary
-	-- stats, so the secondary chips stay out of the first-person view.
+	root.Name = "Rail"
+	-- Bottom-left, above the depth map and the chat line, so the centre stays clear.
 	root.AnchorPoint = Vector2.new(0, 1)
-	root.Position = UDim2.new(0, 118, 1, -46)
-	root.Size = UDim2.fromOffset(300, 66)
+	root.Position = UDim2.new(0, 150, 1, -62)
+	root.Size = UDim2.fromOffset(452, 94)
 	root.BackgroundTransparency = 1
 	root.Visible = false
 	root.Parent = screen
 
-	-- Shrink the block on narrow screens so the STREAK chip and reach bar stay on
-	-- screen on a phone, while a desktop keeps the full 300 px rail.
 	local uiScale = Instance.new("UIScale")
 	uiScale.Name = "ResponsiveScale"
 	uiScale.Parent = root
 	local function fit_scale(): ()
 		local camera = workspace.CurrentCamera
-		local viewportWidth = if camera then camera.ViewportSize.X else 1280
-		uiScale.Scale = math.clamp(viewportWidth / 1600, 0.72, 1)
+		local viewport = if camera then camera.ViewportSize else Vector2.new(1280, 720)
+		local fit = math.min(viewport.X / 1700, viewport.Y / 900)
+		uiScale.Scale = math.clamp(fit, 0.66, 1.05)
 	end
 	fit_scale()
 	local camera = workspace.CurrentCamera
@@ -253,91 +392,103 @@ function ArcadeHUD.start(): ()
 		connect(camera:GetPropertyChangedSignal("ViewportSize"), fit_scale)
 	end
 
-	reachLabel = Instance.new("TextLabel")
-	reachLabel.Name = "Reach"
-	reachLabel.Position = UDim2.fromOffset(2, 42)
-	reachLabel.Size = UDim2.fromOffset(300, 12)
-	reachLabel.BackgroundTransparency = 1
-	reachLabel.Font = Enum.Font.GothamBold
-	reachLabel.Text = string.format("REACH %dm", Configs.mineRange)
-	reachLabel.TextColor3 = MUTED
-	reachLabel.TextSize = 9
-	reachLabel.TextXAlignment = Enum.TextXAlignment.Left
-	reachLabel.Parent = root
+	powerTile = make_tile(root, "MULTIPLIER", 0, 130, Color3.fromRGB(122, 220, 190))
+	luckTile = make_tile(root, "NORMAL", 134, 96, Color3.fromRGB(70, 232, 255))
+	gemsTile = make_tile(root, "GEMS", 234, 132, GOLD)
+	collectionTile = make_tile(root, "COLLECTION", 370, 82, Color3.fromRGB(255, 92, 214))
 
-	local reachTrack = Instance.new("Frame")
-	reachTrack.Name = "ReachTrack"
-	reachTrack.Position = UDim2.fromOffset(2, 58)
-	reachTrack.Size = UDim2.fromOffset(300, 4)
-	reachTrack.BackgroundColor3 = INK
-	reachTrack.BackgroundTransparency = 0.15
-	reachTrack.BorderSizePixel = 0
-	reachTrack.Parent = root
+	depthLabel = Instance.new("TextLabel")
+	depthLabel.Name = "Depth"
+	depthLabel.Position = UDim2.fromOffset(2, 54)
+	depthLabel.Size = UDim2.fromOffset(296, 12)
+	depthLabel.BackgroundTransparency = 1
+	depthLabel.Font = Enum.Font.GothamBold
+	depthLabel.Text = "DEPTH 0m"
+	depthLabel.TextColor3 = MUTED
+	depthLabel.TextSize = 10
+	depthLabel.TextXAlignment = Enum.TextXAlignment.Left
+	depthLabel.Parent = root
+
+	depthTrack = Instance.new("Frame")
+	depthTrack.Name = "DepthTrack"
+	depthTrack.Position = UDim2.fromOffset(2, 68)
+	depthTrack.Size = UDim2.fromOffset(296, 7)
+	depthTrack.BackgroundColor3 = INK
+	depthTrack.BackgroundTransparency = 0.15
+	depthTrack.BorderSizePixel = 0
+	depthTrack.Parent = root
 	local trackCorner = Instance.new("UICorner")
 	trackCorner.CornerRadius = UDim.new(1, 0)
-	trackCorner.Parent = reachTrack
+	trackCorner.Parent = depthTrack
 
-	reachFill = Instance.new("Frame")
-	reachFill.Name = "ReachFill"
-	reachFill.Size = UDim2.fromScale(0, 1)
-	reachFill.BackgroundColor3 = Color3.fromRGB(122, 220, 190)
-	reachFill.BorderSizePixel = 0
-	reachFill.Parent = reachTrack
+	depthFill = Instance.new("Frame")
+	depthFill.Name = "DepthFill"
+	depthFill.Size = UDim2.fromScale(0, 1)
+	depthFill.BackgroundColor3 = Color3.fromRGB(122, 220, 190)
+	depthFill.BorderSizePixel = 0
+	depthFill.Parent = depthTrack
 	local fillCorner = Instance.new("UICorner")
 	fillCorner.CornerRadius = UDim.new(1, 0)
-	fillCorner.Parent = reachFill
+	fillCorner.Parent = depthFill
 
-	luckChip = make_chip(root, "LUCK", 0, 112)
-	depthChip = make_chip(root, "DEPTH", 118, 82)
-	streakChip = make_chip(root, "STREAK", 206, 94)
+	partyRow = Instance.new("Frame")
+	partyRow.Name = "Party"
+	partyRow.AnchorPoint = Vector2.new(0, 0)
+	partyRow.Position = UDim2.new(0, 310, 0, 52)
+	partyRow.Size = UDim2.fromOffset(76, 22)
+	partyRow.BackgroundTransparency = 1
+	partyRow.Parent = root
 
-	-- The NumberValue is the single source for the digits, so a tween and an attribute
-	-- change cannot fight over the text.
-	local function bind(chip: Chip, format: (number) -> string)
-		chip.tween.Changed:Connect(function()
-			chip.value.Text = format(chip.tween.Value)
+	local function bind(tile: Tile, format: (number) -> string)
+		tile.tween.Changed:Connect(function()
+			tile.value.Text = format(tile.tween.Value)
 		end)
 	end
-	bind(luckChip, function(value: number): string
-		return string.format("x%.2f", value)
-	end)
-	bind(depthChip, function(value: number): string
-		return string.format("%dm", math.floor(value))
-	end)
+	if powerTile then
+		bind(powerTile, function(value: number): string
+			return string.format("x%.2f", value)
+		end)
+	end
+	if luckTile then
+		bind(luckTile, function(value: number): string
+			return string.format("x%.2f", value)
+		end)
+	end
+	if gemsTile then
+		bind(gemsTile, format_short)
+	end
 
+	connect(player:GetAttributeChangedSignal("Power"), function()
+		set_power(number_attribute("Power", 1))
+	end)
+	connect(player:GetAttributeChangedSignal("MineChain"), function()
+		set_power(number_attribute("Power", 1))
+	end)
 	connect(player:GetAttributeChangedSignal("LuckBonus"), function()
 		set_luck(number_attribute("LuckBonus", 1))
+	end)
+	connect(player:GetAttributeChangedSignal("Gems"), function()
+		set_gems(number_attribute("Gems", 0))
 	end)
 	connect(player:GetAttributeChangedSignal("DepthLevel"), function()
 		set_depth(number_attribute("DepthLevel", 0))
 	end)
-	connect(player:GetAttributeChangedSignal("Pickaxe"), function()
-		set_reach(number_attribute("Pickaxe", 1))
+	connect(player:GetAttributeChangedSignal("DepthName"), function()
+		set_depth(number_attribute("DepthLevel", 0))
 	end)
+	connect(player:GetAttributeChangedSignal("TerritoryName"), function()
+		set_depth(number_attribute("DepthLevel", 0))
+	end)
+	connect(player:GetAttributeChangedSignal("CollectionAll"), function()
+		set_collection(number_attribute("CollectionAll", 0), number_attribute("CollectionAllTotal", 12))
+	end)
+	connect(player:GetAttributeChangedSignal("CollectionAllTotal"), function()
+		set_collection(number_attribute("CollectionAll", 0), number_attribute("CollectionAllTotal", 12))
+	end)
+	connect(player:GetAttributeChangedSignal("DeckData"), set_party)
+	connect(player:GetAttributeChangedSignal("CardData"), set_party)
 	connect(player:GetAttributeChangedSignal("RevealActive"), refresh_visible)
 	connect(player:GetAttributeChangedSignal("CutsceneActive"), refresh_visible)
-	connect(player:GetAttributeChangedSignal("LastFindEvent"), function()
-		local raw = player:GetAttribute("LastFindEvent")
-		if typeof(raw) ~= "string" then
-			return
-		end
-		local serial = tonumber(string.match(raw, "^(%d+)|") or "")
-		if not serial or serial == lastSerial then
-			return
-		end
-		lastSerial = serial
-		streak += 1
-		lastFindClock = os.clock()
-		set_streak(streak)
-	end)
-
-	-- One cheap heartbeat only resets the streak; it does no other work.
-	connect(RunService.Heartbeat, function()
-		if streak > 0 and os.clock() - lastFindClock > 9 then
-			streak = 0
-			set_streak(0)
-		end
-	end)
 
 	if hud and hud:IsA("ScreenGui") then
 		hudEnabled = hud.Enabled
@@ -347,21 +498,36 @@ function ArcadeHUD.start(): ()
 		end)
 	end
 
-	-- Populate before the panel appears so the first numbers do not ease from zero.
+	-- Populate before the rail appears, so the first numbers never ease up from zero.
+	set_power(number_attribute("Power", 1))
 	set_luck(number_attribute("LuckBonus", 1))
+	set_gems(number_attribute("Gems", 0))
 	set_depth(number_attribute("DepthLevel", 0))
-	if luckChip then
-		luckChip.tween.Value = number_attribute("LuckBonus", 1)
+	set_collection(number_attribute("CollectionAll", 0), number_attribute("CollectionAllTotal", 12))
+	set_party()
+	if powerTile then
+		powerTile.tween.Value = number_attribute("Power", 1)
 	end
-	if depthChip then
-		depthChip.tween.Value = number_attribute("DepthLevel", 0)
+	if luckTile then
+		luckTile.tween.Value = number_attribute("LuckBonus", 1)
 	end
-	set_reach(number_attribute("Pickaxe", 1))
-	if reachFill then
-		reachFill.Size = UDim2.fromScale(0, 1)
+	if gemsTile then
+		gemsTile.tween.Value = number_attribute("Gems", 0)
 	end
-	set_streak(0)
 	refresh_visible()
+
+	-- A gentle idle pulse on the gem total keeps the rail alive between finds without
+	-- touching the layout or the other numbers.
+	connect(RunService.Heartbeat, function()
+		local tile = gemsTile
+		if not tile or not root or not root.Visible then
+			return
+		end
+		if gemRate > 0 and os.clock() - lastGemsAt > 6 then
+			gemRate = 0
+			set_gems(number_attribute("Gems", 0))
+		end
+	end)
 end
 
 function ArcadeHUD.stop(): ()
@@ -375,9 +541,14 @@ function ArcadeHUD.stop(): ()
 		screen = nil
 	end
 	root = nil
-	luckChip = nil
-	depthChip = nil
-	streakChip = nil
+	powerTile = nil
+	luckTile = nil
+	gemsTile = nil
+	collectionTile = nil
+	depthLabel = nil
+	depthFill = nil
+	depthTrack = nil
+	partyRow = nil
 end
 
 return ArcadeHUD
