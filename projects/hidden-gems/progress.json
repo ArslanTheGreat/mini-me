@@ -213,6 +213,10 @@
     {
       "title": "Pass 9: the camera holds its frame, and the harbour gap is fog plus streaming",
       "detail": "The StillCamera switch works: after it is set, the camera reads back exactly the lens it was given (position difference 0.00, look direction dot 1.000). The picture still came from the player camera, so the remaining fault is in the capture path, not in the lens. The fog question is also answered by measurement rather than guess: at shot time the fog ended at 669 studs while Ember Isle sits 1100 studs away, so the island was 431 studs inside the fog, and Workspace.StreamingEnabled is on, which can also drop distant parts."
+    },
+    {
+      "title": "Pass 10: the fog was raised, and the capture path is finally known",
+      "detail": "The day phase fog now ends at 1800 studs instead of 1496, noon at 1800, dusk at 1500 and 1200, and night at 900, so a landmark 1100 studs from the harbour sits inside the fog only at night. A capture test in Edit mode proved what the still tool actually photographs: it reads the Studio camera exactly, but HiddenGemsWorld is built at runtime by Boot, so the saved place has almost none of the world in it. Stills of the islands and huts must therefore be taken in Play by driving the real player camera, not by writing a scripted lens."
     }
   ],
   "nature": [
@@ -317,7 +321,8 @@
     "Pass 6 (2026-12-10, not published): the build gate returns ok=true. In Studio Play the trail walked from the beach at (2086, 9.2, -975) through six new positions to the rim at (1936, 53.2, -849) and back down to the beach at (2084, 9.1, -972). Heat sampled 0, 37, 74, 100 with the warning true at 37 and 74 and damage only at 100. A volcano vein broke on real clicks with HitsRemaining 4 to 0 from 7 studs, the five-rung ladder played with the marker on INSANE, the portrait card showed Auric EPIC with CLAIM, and gems moved from 411327 to 491229.",
     "Pass 7 (2026-12-10, not published): the build gate returns ok=true after the vehicle and beacon changes. In Studio Play the island rebuilt with 384 blocks and a beacon top at 372.5 studs.",
     "Pass 8 (2026-12-10, not published): the build gate returns ok=true after the ActionCamera kill switch. In Studio Play the beacon and halo positions printed from the live tree, and a ray from the harbour lens to the beacon returned clear, so nothing blocks the harbour view.",
-    "Pass 9 (2026-12-10, not published): the camera readback is exact after the StillCamera fix (want and got both (150.0,60.0,235.0), posdiff 0.00, lookdot 1.000), but the captured frame still shows the player view, so the capture path and not the lens is wrong. At shot time FogEnd was 669 studs with the island 1100 studs away, and Workspace.StreamingEnabled was true."
+    "Pass 9 (2026-12-10, not published): the camera readback is exact after the StillCamera fix (want and got both (150.0,60.0,235.0), posdiff 0.00, lookdot 1.000), but the captured frame still shows the player view, so the capture path and not the lens is wrong. At shot time FogEnd was 669 studs with the island 1100 studs away, and Workspace.StreamingEnabled was true.",
+    "Pass 10 (2026-12-10, not published): the build gate returns ok=true with the new fog, and the DayCycle spec still passes on ordering. An Edit-mode capture from (0,140,430) looking at the origin matched the lens, which proves the capture reads the Studio camera; Edit-mode frames of Ember Isle and of the huts came back empty because that world is runtime-built."
   ],
   "not_proven": [
     "Pass 1 was seen in Studio Play with the changed scripts injected through execute_luau, not from a Rojo sync of the built place, and the reveal shots were triggered by setting the LastFindEvent attribute on the local player: no vein was mined end to end in this session. The pickaxe still shows the previous uploaded mesh in game - the rebuilt GLBs are only in the repo until they are uploaded. The vein cluster and the rail were seen from one camera on Crown Isle only; no phone, console or multiplayer view.",
@@ -356,8 +361,9 @@
     "Pass 7 did not test the boats. The lost-vehicle return and the skiff water mode are written and gated but never driven; the boat run from the harbour to Ember Isle, the sub dive and the surface were not attempted. The hut trim is still unjudged because the parsed hut positions do not match the built huts.",
     "Pass 8 did not prove the harbour read. With the camera fix, one daylight frame at 1100 studs still did not show a readable volcano, so the remaining cause is the fog or the aim and it is not settled.",
     "Pass 8 did not touch the hut trim, did not drive the boats, did not test sub oxygen, and did not start the dual 3D cards or the live miners.",
-    "Pass 9 did not settle the harbour read: fog ends 431 studs short of the island and streaming is on, and the no-fog comparison frame is invalid because StillCamera had been cleared before the second shot. The hut, the boats, the sub and the card work were not attempted."
+    "Pass 9 did not settle the harbour read: fog ends 431 studs short of the island and streaming is on, and the no-fog comparison frame is invalid because StillCamera had been cleared before the second shot. The hut, the boats, the sub and the card work were not attempted.",
+    "Pass 10 did not prove the harbour read or judge the hut trim: both were shot in Edit mode, where the runtime-built world does not exist. Boats, the sub and the cards were not attempted."
   ],
-  "source_hash": "a027938d7aa7a057ba6c687e3057afea3ea15064295acccd68808306e3d465ba",
-  "content_hash": "0961c75c63682d5c46c4098d21e541464d403b12c48539d9b99629985e2ee2cc"
+  "source_hash": "dcb03d41a28c4d57c24e6a345a7809bb30dbcae8892839ef01549066d3ba2c43",
+  "content_hash": "24a40760212c4c8c2201b9e0121ff5f3d08ac8e73a7feca357dab8a87324af0a"
 }
