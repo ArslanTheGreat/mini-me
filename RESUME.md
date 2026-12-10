@@ -31,3 +31,13 @@ versioned builder.
   proof is still owed. Probe the seaward ray at steps 4/20/40/60 from `GaragePad_skiff` at
   (22, −1, 314) first.
 * **Not started:** cavern tiers 1–3, hub material pass, mining-loop wiring.
+
+## Pass 26 update — cavern
+
+* **Built:** `Cavern.luau` — shaft, three tiers, one pocket per tier, 900 s reset. Proven live:
+  floors −33/−75/−117, seams 13/16/20, one pocket wall each, rock families and light levels per row.
+* **Working:** `open_pocket` opens a pocket wall, lights 5 seams to brightness 6 / range 40;
+  `reset` restored 51 states.
+* **Broken:** walking into it. The descent beam does not meet the tier floors, so a humanoid stays on
+  the hub floor. Fix: real stairs or a flush ramp, and the shaft must sit inside the hub floor slab.
+* **Not done:** material pass, mining-loop wiring, 30-second proof, boat water probe.
