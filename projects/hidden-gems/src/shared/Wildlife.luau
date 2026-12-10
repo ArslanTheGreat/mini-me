@@ -5,6 +5,10 @@
 
 export type Kind = "walker" | "swimmer" | "flyer"
 
+-- How a creature carries itself. The server reads this through `behaviour_of`, which has
+-- a fallback, so a species without the field still moves exactly as it did before.
+export type Behaviour = "hopper" | "grazer" | "glider"
+
 export type Point = {
 	x: number,
 	y: number,
@@ -26,6 +30,14 @@ export type Species = {
 	color: { number },
 	accent: { number },
 	size: number,
+	-- Optional so a roster entry written before this field keeps its old motion.
+	behaviour: Behaviour?,
+}
+
+local BEHAVIOURS: { [string]: boolean } = {
+	hopper = true,
+	grazer = true,
+	glider = true,
 }
 
 local CUES: { [string]: boolean } = {
@@ -52,6 +64,7 @@ local SPECIES: { Species } = {
 		color = { 224, 205, 166 },
 		accent = { 255, 244, 214 },
 		size = 1.7,
+		behaviour = "hopper",
 	},
 	{
 		id = "pine_stag",
@@ -68,6 +81,7 @@ local SPECIES: { Species } = {
 		color = { 113, 79, 57 },
 		accent = { 198, 158, 106 },
 		size = 3.1,
+		behaviour = "grazer",
 	},
 	{
 		id = "lake_glimmer",
@@ -84,6 +98,7 @@ local SPECIES: { Species } = {
 		color = { 110, 232, 224 },
 		accent = { 210, 255, 244 },
 		size = 1.0,
+		behaviour = "glider",
 	},
 	{
 		id = "reef_ray",
@@ -100,6 +115,7 @@ local SPECIES: { Species } = {
 		color = { 164, 126, 244 },
 		accent = { 244, 214, 255 },
 		size = 2.4,
+		behaviour = "glider",
 	},
 	{
 		id = "sky_ray",
@@ -116,6 +132,7 @@ local SPECIES: { Species } = {
 		color = { 246, 205, 108 },
 		accent = { 255, 242, 188 },
 		size = 3.8,
+		behaviour = "glider",
 	},
 	{
 		id = "emberling",
@@ -132,6 +149,7 @@ local SPECIES: { Species } = {
 		color = { 236, 110, 65 },
 		accent = { 255, 210, 122 },
 		size = 1.5,
+		behaviour = "hopper",
 	},
 }
 
@@ -221,6 +239,9 @@ function Wildlife.validate(): { string }
 		if not finite(species.center.x) or not finite(species.center.y) or not finite(species.center.z) then
 			table.insert(problems, species.id .. " needs a finite centre")
 		end
+		if species.behaviour ~= nil and not BEHAVIOURS[species.behaviour] then
+			table.insert(problems, species.id .. " has an unknown behaviour " .. tostring(species.behaviour))
+		end
 	end
 	return problems
 end
@@ -247,6 +268,117 @@ function Wildlife.orbit(species: Species, index: number, time: number): Point
 		y = species.center.y + bob,
 		z = species.center.z + math.sin(angle) * species.radius,
 	}
+end
+
+-- The read used by the server and the scan billboard. An unknown or missing field falls
+-- back to a motion family, so an older roster entry never loses its creature.
+function Wildlife.behaviour_of(species: Species): string
+	local declared = species.behaviour
+	if declared ~= nil and BEHAVIOURS[declared] then
+		return declared
+	end
+	if species.kind == "flyer" then
+		return "glider"
+	elseif species.kind == "swimmer" then
+		return "glider"
+	end
+	return "grazer"
+end
+
+function Wildlife.behaviours(): { string }
+	local names: { string } = {}
+	for name in BEHAVIOURS do
+		table.insert(names, name)
+	end
+	table.sort(names)
+	return names
+end
+
+-- How close a player can come before a creature reacts. Small creatures startle sooner;
+-- the value is bounded so a scan prompt and a startle never fight over the same studs.
+function Wildlife.startle_radius(species: Species): number
+	local base = if species.kind == "flyer" then 16 elseif species.kind == "swimmer" then 11 else 14
+	return math.clamp(base + species.size * 1.5, 10, 26)
+end
+
+-- A 0..1 multiplier on how fast the creature travels. Grazers stand and crop in long
+-- pauses, hoppers take short breaks, gliders almost never stop. The window is
+-- deterministic from `time`, index and the species phase, so a replay is identical.
+function Wildlife.pause_factor(species: Species, index: number, time: number): number
+	local behaviour = Wildlife.behaviour_of(species)
+	local cycle = if behaviour == "grazer" then 5.4 elseif behaviour == "hopper" then 3.2 else 2.6
+	local duty = if behaviour == "grazer" then 0.46 elseif behaviour == "hopper" then 0.26 else 0.16
+	local idle = cycle * duty
+	local shifted = (time + species.phase + index * 1.37) % cycle
+	if shifted >= idle then
+		return 1
+	end
+	-- Ease in and out of the pause: full speed at both edges, still in the middle.
+	local u = shifted / idle
+	return math.clamp(1 - math.sin(u * math.pi), 0, 1)
+end
+
+-- Ground clearance of the idle bob, in studs. Hoppers bounce, grazers sway, gliders drift.
+-- Never negative and never taller than the creature, so a rig cannot leave its body behind.
+function Wildlife.hop(species: Species, index: number, time: number): number
+	local behaviour = Wildlife.behaviour_of(species)
+	local amplitude = if behaviour == "hopper"
+		then species.size * 0.55
+		elseif behaviour == "grazer" then species.size * 0.06
+		else species.size * 0.12
+	local rate = if behaviour == "hopper" then 4.2 elseif behaviour == "grazer" then 1.6 else 1.9
+	local wave = 0.5 - 0.5 * math.cos(time * rate + species.phase + index * 0.61)
+	return math.clamp(amplitude * wave, 0, species.size * 0.75)
+end
+
+-- Bank into the turn, in degrees. Positive banks one way, negative the other; the value
+-- is bounded so a fast orbit never rolls the model onto its side.
+function Wildlife.lean(species: Species, index: number, time: number): number
+	local amplitude = if species.kind == "flyer" then 14 elseif species.kind == "swimmer" then 9 else 5
+	local rate = species.speed / math.max(1, species.radius)
+	return math.clamp(math.sin((time + index * 0.7) * rate) * amplitude, -14, 14)
+end
+
+-- The startled jump that follows a player walking too close. `elapsed` is seconds since
+-- the reaction; it returns to 0 within 1.1 s so the creature settles instead of hanging.
+function Wildlife.startle_hop(species: Species, elapsed: number): number
+	if elapsed < 0 or elapsed > 1.1 then
+		return 0
+	end
+	local u = elapsed / 1.1
+	return math.clamp(species.size * 0.8 * math.sin(u * math.pi) * (1 - u), 0, species.size * 0.8)
+end
+
+-- The scurry away from a threat, as an offset on X/Z in studs. `awayX` and `awayZ` are a
+-- unit direction (or anything close to it); a zero vector becomes no offset. It decays to
+-- zero by 0.9 s and never moves further than 2.2 creature lengths.
+function Wildlife.scurry(species: Species, elapsed: number, awayX: number, awayZ: number): Point
+	local length = math.sqrt(awayX * awayX + awayZ * awayZ)
+	if elapsed < 0 or elapsed > 0.9 or length < 0.001 then
+		return { x = 0, y = 0, z = 0 }
+	end
+	local u = elapsed / 0.9
+	local reach = species.size * 2.2 * (1 - u) * (1 - u)
+	return {
+		x = (awayX / length) * reach,
+		y = 0,
+		z = (awayZ / length) * reach,
+	}
+end
+
+-- A stable pitch offset in 0.9..1.1, so two hoppers never sound like one duplicated
+-- clip and the same creature always sounds like itself.
+function Wildlife.pitch_drift(species: Species, index: number): number
+	local seed = math.floor(index) * 7
+	for position = 1, #species.id do
+		seed += string.byte(species.id, position) * position
+	end
+	return 0.9 + (math.abs(seed) % 21) / 100
+end
+
+-- The one line the near-player billboard shows. Short enough to read while moving.
+function Wildlife.scan_label(species: Species): string
+	return string.upper(species.name) .. "  ·  " .. string.upper(Wildlife.behaviour_of(species))
 end
 
 return Wildlife

@@ -3,6 +3,7 @@
 -- the server owns its orbit and pulse cue, so clients cannot spawn or teleport fauna.
 -- This is intentionally cosmetic: no rewards, collisions or mining state depend on it.
 
+local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -21,6 +22,16 @@ type State = {
 	index: number,
 	cueAt: number,
 	sound: any,
+	-- Travelled time, not wall clock: a pause slows this, so the creature idles in place
+	-- without the orbit changing shape.
+	progress: number,
+	-- Wall clock at the last startle, and the direction it scurried.
+	startleAt: number,
+	startleX: number,
+	startleZ: number,
+	-- The cue's own speed multiplied by the per-creature drift.
+	pitch: number,
+	label: BillboardGui?,
 }
 
 export type Context = {
@@ -168,6 +179,37 @@ local function placed(species: WildlifeData.Species, point: WildlifeData.Point):
 	return Vector3.new(mapped.x, mapped.y + lift, mapped.z)
 end
 
+local function make_label(root: BasePart, species: WildlifeData.Species, height: number): BillboardGui?
+	local ok, built = pcall(function()
+		local billboard = Instance.new("BillboardGui")
+		billboard.Name = "ScanLabel"
+		billboard.Size = UDim2.fromOffset(190, 22)
+		billboard.StudsOffset = Vector3.new(0, height, 0)
+		billboard.AlwaysOnTop = false
+		billboard.MaxDistance = 34
+		billboard.Enabled = false
+		local text = Instance.new("TextLabel")
+		text.Name = "Line"
+		text.Size = UDim2.fromScale(1, 1)
+		text.BackgroundTransparency = 1
+		text.Font = Enum.Font.GothamBold
+		text.Text = WildlifeData.scan_label(species)
+		text.TextColor3 = Color3.fromRGB(238, 246, 250)
+		text.TextStrokeColor3 = Color3.fromRGB(8, 12, 18)
+		text.TextStrokeTransparency = 0.35
+		text.TextSize = 11
+		text.TextScaled = false
+		text.Parent = billboard
+		billboard.Parent = root
+		return billboard
+	end)
+	if ok and built then
+		return built
+	end
+	warn(string.format("[wildlife] label for %s unavailable: %s", species.id, tostring(built)))
+	return nil
+end
+
 local function build_one(species: WildlifeData.Species, index: number): State?
 	local model = Instance.new("Model")
 	model.Name = string.format("%s_%02d", species.name, index)
@@ -191,10 +233,13 @@ local function build_one(species: WildlifeData.Species, index: number): State?
 	model:PivotTo(CFrame.new(start.x, baseY, start.z))
 
 	local ok, sound = pcall(Sfx.make, SoundAssets, body, species.cue, new_sound, TAPERED)
+	local pitch = WildlifeData.pitch_drift(species, index)
 	if ok and sound then
 		-- WaterLap is also a looping ambience cue. A creature call is a one-shot, so it
 		-- must explicitly clear the loop flag before the timed Play calls below.
 		sound.Looped = false
+		-- One cue, many creatures: the drift keeps two hoppers from sounding identical.
+		sound.PlaybackSpeed = SoundAssets.cue(species.cue).speed * pitch
 	else
 		-- A missing cue must not take the whole world down; the creature remains visible.
 		warn(string.format("[wildlife] cue %s unavailable: %s", species.cue, tostring(sound)))
@@ -208,6 +253,12 @@ local function build_one(species: WildlifeData.Species, index: number): State?
 		index = index,
 		cueAt = os.clock() + species.cueInterval * (0.35 + index / species.count),
 		sound = sound,
+		progress = 0,
+		startleAt = -math.huge,
+		startleX = 0,
+		startleZ = 0,
+		pitch = pitch,
+		label = make_label(body, species, species.size * 1.35),
 	}
 	-- A scan is a cosmetic interaction: it plays the creature call and shows a toast.
 	-- The server owns the prompt, so a client cannot spawn or move the creature.
@@ -232,27 +283,74 @@ local function build_one(species: WildlifeData.Species, index: number): State?
 	return state
 end
 
-local function update(): ()
+-- Nearest player to a creature, plus the flat direction that points away from them.
+-- Players are walked once per creature; the roster is small (19 bodies) and this keeps
+-- the startle and the label on one shared read.
+local function nearest_player(position: Vector3): (number, Vector3)
+	local best = math.huge
+	local away = Vector3.zero
+	for _, other in Players:GetPlayers() do
+		local character = other.Character
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		if root and root:IsA("BasePart") then
+			local offset = position - root.Position
+			local distance = offset.Magnitude
+			if distance < best then
+				best = distance
+				local flat = Vector3.new(offset.X, 0, offset.Z)
+				away = if flat.Magnitude > 0.01 then flat.Unit else Vector3.zero
+			end
+		end
+	end
+	return best, away
+end
+
+local function update(delta: number): ()
+	local now = os.clock()
+	local step = math.clamp(delta, 0, 0.25)
 	for _, state in states do
 		local species = state.species
-		local elapsed = os.clock()
-		local point = placed(species, WildlifeData.orbit(species, state.index, elapsed))
+		-- A pause slows the travelling clock, so the creature stops where it stands and
+		-- resumes the same ring afterwards. The orbit helper itself is untouched.
+		state.progress += step * WildlifeData.pause_factor(species, state.index, now)
+		local point = placed(species, WildlifeData.orbit(species, state.index, state.progress))
 		local baseY = point.y + (if species.kind == "walker" then species.size * 0.88 else 0)
 		local position = Vector3.new(point.x, baseY, point.z)
-		local angle = species.phase + elapsed * species.speed / species.radius
+
+		local distance, away = nearest_player(position)
+		local sinceStartle = now - state.startleAt
+		local hop = WildlifeData.startle_hop(species, sinceStartle)
+		local scurry = WildlifeData.scurry(species, sinceStartle, state.startleX, state.startleZ)
+		position += Vector3.new(scurry.x, WildlifeData.hop(species, state.index, now) + hop, scurry.z)
+
+		local angle = species.phase + state.progress * species.speed / species.radius
 		local tangent = Vector3.new(-math.sin(angle), 0, math.cos(angle))
 		-- The primitive models put their head on local +Z. CFrame.lookAt aims its local
 		-- -Z at the target, so aim at the point behind the creature to face it forward.
-		local look = position - tangent
-		local cf = CFrame.lookAt(position, look)
+		local cf = CFrame.lookAt(position, position - tangent)
+		cf = cf * CFrame.Angles(0, 0, math.rad(WildlifeData.lean(species, state.index, now)))
 		if species.kind == "flyer" then
-			cf = cf * CFrame.Angles(0, 0, math.sin(elapsed * 1.7 + species.phase) * math.rad(12))
+			cf = cf * CFrame.Angles(0, 0, math.sin(now * 1.7 + species.phase) * math.rad(12))
 		end
 		state.model:PivotTo(cf)
 
-		if state.sound and elapsed >= state.cueAt then
+		-- A startle is a reaction, not a second call loop: one chirp, then a 2.6 s rest.
+		if distance <= WildlifeData.startle_radius(species) and sinceStartle > 2.6 then
+			state.startleAt = now
+			state.startleX = away.X
+			state.startleZ = away.Z
+			if state.sound then
+				state.sound:Play()
+				state.cueAt = now + species.cueInterval
+			end
+		end
+		if state.label then
+			state.label.Enabled = distance <= 26
+		end
+
+		if state.sound and now >= state.cueAt then
 			state.sound:Play()
-			state.cueAt = elapsed + species.cueInterval
+			state.cueAt = now + species.cueInterval
 		end
 	end
 end
@@ -260,6 +358,12 @@ end
 local Wildlife = {}
 
 function Wildlife.build(parent: Instance): Folder
+	-- A second build must not leave a duplicate roster moving in place. Tear the previous
+	-- folder down first; its prompts and labels go with it.
+	if folder and folder.Parent then
+		folder:Destroy()
+	end
+	states = {}
 	local built = Instance.new("Folder")
 	built.Name = "Wildlife"
 	built.Parent = parent
