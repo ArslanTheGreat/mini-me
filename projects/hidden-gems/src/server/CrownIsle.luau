@@ -17,6 +17,7 @@ local RunService = game:GetService("RunService")
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local CrownPlan = require(Shared:WaitForChild("CrownPlan"))
 local MapKit = require(script.Parent:WaitForChild("MapKit"))
+local FloorDress = require(script.Parent:WaitForChild("FloorDress"))
 
 export type Options = {
 	notify: ((Player, string) -> ())?,
@@ -289,22 +290,47 @@ end
 
 local function hut(parent: Instance, at: Vector3, yaw: number, color: Color3): ()
 	local base = CFrame.new(at) * CFrame.Angles(0, yaw, 0)
+	-- A dark footprint slab under the hut seats it on the ground. It does not collide and
+	-- does not answer raycasts, so it is dress only.
+	FloorDress.contact("HutShadow", parent, at + Vector3.new(0, 0.06, 0), 27, 21, Color3.fromRGB(48, 60, 46))
+	local plinth = part("HutPlinth", Vector3.new(23.4, 0.7, 17.4), base.Position, CREAM_DARK, Enum.Material.Slate, parent, true)
+	plinth.CFrame = base * CFrame.new(0, 0.35, 0)
 	local wall = part("HutWall", Vector3.new(22, 9, 16), base.Position + Vector3.new(0, 4.5, 0), color, Enum.Material.WoodPlanks, parent, true)
 	wall.CFrame = base * CFrame.new(0, 4.5, 0)
+	-- Corner posts and an eave band in cream, so the walls read as a built box with trim
+	-- instead of a painted slab.
+	for index, off in { Vector3.new(-10.6, 0, -7.6), Vector3.new(10.6, 0, -7.6), Vector3.new(-10.6, 0, 7.6), Vector3.new(10.6, 0, 7.6) } do
+		local post = part(string.format("HutPost_%d", index), Vector3.new(1.1, 9.4, 1.1), base.Position, CREAM_DARK, Enum.Material.WoodPlanks, parent, true)
+		post.CFrame = base * CFrame.new(off.X, 4.6, off.Z)
+	end
+	local frontEave = part("HutEaveFront", Vector3.new(22.8, 0.9, 0.9), base.Position, CREAM, Enum.Material.WoodPlanks, parent, false)
+	frontEave.CFrame = base * CFrame.new(0, 8.9, -8.1)
+	local sideEave = part("HutEaveBack", Vector3.new(22.8, 0.9, 0.9), base.Position, CREAM_DARK, Enum.Material.WoodPlanks, parent, false)
+	sideEave.CFrame = base * CFrame.new(0, 8.9, 8.1)
 	local roofA = part("HutRoofA", Vector3.new(13, 0.9, 18), base.Position + Vector3.new(-5.5, 11, 0), CREAM_DARK, Enum.Material.WoodPlanks, parent, true)
 	roofA.CFrame = base * CFrame.new(-5.6, 11.4, 0) * CFrame.Angles(0, 0, math.rad(28))
 	local roofB = part("HutRoofB", Vector3.new(13, 0.9, 18), base.Position + Vector3.new(5.5, 11, 0), CREAM_DARK, Enum.Material.WoodPlanks, parent, true)
 	roofB.CFrame = base * CFrame.new(5.6, 11.4, 0) * CFrame.Angles(0, 0, math.rad(-28))
+	local ridge = part("HutRidge", Vector3.new(2.4, 0.8, 18.6), base.Position, CREAM, Enum.Material.WoodPlanks, parent, false)
+	ridge.CFrame = base * CFrame.new(0, 12.5, 0)
 	local door = part("HutDoor", Vector3.new(4.4, 6.6, 0.4), base.Position + Vector3.new(0, 3.3, -8.1), WOOD_DARK, Enum.Material.Wood, parent, false)
 	door.CFrame = base * CFrame.new(0, 3.3, -8.1)
-	local window = part("HutWindow", Vector3.new(3, 3, 0.4), base.Position + Vector3.new(6.4, 5.6, -8.1), GOLD, Enum.Material.Neon, parent, false)
-	window.CFrame = base * CFrame.new(6.4, 5.6, -8.1)
+	-- Two lit windows with a cream frame each, at eye height on the front wall.
+	for index, offX in { 6.4, -6.4 } do
+		local frame = part(string.format("HutWindowFrame_%d", index), Vector3.new(4.2, 4.2, 0.3), base.Position, CREAM, Enum.Material.WoodPlanks, parent, false)
+		frame.CFrame = base * CFrame.new(offX, 5.6, -8.05)
+		local window = part(string.format("HutWindow_%d", index), Vector3.new(3, 3, 0.5), base.Position, GOLD, Enum.Material.Neon, parent, false)
+		window.CFrame = base * CFrame.new(offX, 5.6, -8.15)
+	end
 end
 
 local function stall(parent: Instance, at: Vector3, yaw: number, accent: Color3): ()
 	local base = CFrame.new(at) * CFrame.Angles(0, yaw, 0)
 	local counter = part("StallCounter", Vector3.new(11, 3, 4), base.Position + Vector3.new(0, 1.5, 0), WOOD, Enum.Material.Wood, parent, true)
 	counter.CFrame = base * CFrame.new(0, 1.5, 0)
+	local top = part("StallCounterTop", Vector3.new(11.6, 0.35, 4.6), base.Position, CREAM, Enum.Material.WoodPlanks, parent, false)
+	top.CFrame = base * CFrame.new(0, 3.16, 0)
+	FloorDress.contact("StallShadow", parent, at + Vector3.new(0, 0.06, 0), 13, 6, Color3.fromRGB(52, 62, 48))
 	for index, off in { Vector3.new(-5, 0, -1.4), Vector3.new(5, 0, -1.4), Vector3.new(-5, 0, 1.4), Vector3.new(5, 0, 1.4) } do
 		local post = part(string.format("StallPost_%d", index), Vector3.new(0.5, 8, 0.5), base.Position + off + Vector3.new(0, 4, 0), WOOD_DARK, Enum.Material.Wood, parent, true)
 		post.CFrame = base * CFrame.new(off.X, 4, off.Z)
@@ -462,6 +488,36 @@ function build(parent: Instance, templates: MapKit.TemplateMap, opts: Options?):
 		local color = if terrace.id == "lip" then STONE elseif index % 2 == 0 then GRASS else GRASS_LIGHT
 		local material = if terrace.id == "lip" then Enum.Material.Slate else Enum.Material.Grass
 		ring_band(groundGroup, "Terrace_" .. terrace.id, center, terrace.inner, terrace.outer, terrace.top, 5, color, material, 48)
+	end
+
+	-- Ground dress: tone patches and a soft edge on every lawn ring, so the terraces
+	-- read as grass in sunlight instead of four flat green bands. The market shelf and
+	-- the processional line are kept clear, and nothing here collides.
+	local dressGroup = folder(isle, "GroundDress")
+	local dressAvoid: { Vector3 } = { Vector3.new(plaza.x, plaza.y, plaza.z) }
+	for _, spot in CrownPlan.veins() do
+		local at = CrownPlan.vein_position(spot)
+		table.insert(dressAvoid, Vector3.new(at.x, at.y, at.z))
+	end
+	for index, terrace in terraces do
+		if terrace.id ~= "lip" then
+			FloorDress.skin({
+				id = "crown_" .. terrace.id,
+				parent = dressGroup,
+				center = Vector3.new(centerX, terrace.top, centerZ),
+				inner = terrace.inner + 2,
+				outer = terrace.outer - 2,
+				tones = { GRASS_LIGHT, GRASS_DARK, GRASS, STONE_LIGHT },
+				material = Enum.Material.Grass,
+				seed = 730 + index * 37,
+				count = 14,
+				avoid = dressAvoid,
+				avoidRadius = 26,
+				rects = { { x = plaza.x, z = plaza.z, w = plaza.w + 8, d = plaza.d + 8 } },
+				rim = index == 1,
+				rimTone = STONE_LIGHT,
+			})
+		end
 	end
 	ring_band(groundGroup, "CraterFloor", center, 12, crater, CrownPlan.crater_floor(), 5, STONE, Enum.Material.Slate, 64)
 	for index, terrace in terraces do
@@ -688,7 +744,17 @@ function build(parent: Instance, templates: MapKit.TemplateMap, opts: Options?):
 			)
 		end
 	end
+	for _, x in { bridge.endX + 2, bridge.endX + 22 } do
+		for side = -1, 1, 2 do
+			local band = part("GateTowerBand", Vector3.new(4.2, 1.4, 4.2), Vector3.new(x, bridge.top + 15, gateZ + side * 10), CREAM, Enum.Material.Slate, bridgeGroup, false)
+			band.CFrame = band.CFrame * CFrame.Angles(0, math.rad(45), 0)
+			part("GateTowerCap", Vector3.new(5, 1, 5), Vector3.new(x, bridge.top + 20.6, gateZ + side * 10), CREAM_DARK, Enum.Material.Slate, bridgeGroup, false)
+		end
+	end
 	part("GateLintel", Vector3.new(24, 3, 24), Vector3.new(bridge.endX + 12, bridge.top + 20, gateZ), STONE_DARK, Enum.Material.Slate, bridgeGroup, false)
+	-- A flat cream threshold across the gateway. It does not collide, so the deck stays
+	-- walkable end to end.
+	FloorDress.contact("GateThreshold", bridgeGroup, Vector3.new(bridge.endX + 12, bridge.top + 0.08, gateZ), 20, 8, CREAM_DARK)
 	local gateSign = part("GateSign", Vector3.new(20, 4.5, 0.6), Vector3.new(bridge.endX + 12, bridge.top + 25, gateZ), WOOD_DARK, Enum.Material.Wood, bridgeGroup, false)
 	billboard(gateSign, "CROWN ISLE", "MARKET · TERRACES · ENDLESS DESCENT", GOLD, 2)
 	lantern(bridgeGroup, Vector3.new(bridge.endX + 10, bridge.top, gateZ - 12), GOLD)
@@ -713,6 +779,13 @@ function build(parent: Instance, templates: MapKit.TemplateMap, opts: Options?):
 	local market = folder(isle, "CloudMarket")
 	local deck = part("MarketDeck", Vector3.new(plaza.w, 1.6, plaza.d), Vector3.new(plaza.x, plaza.y + 0.4, plaza.z), STONE_LIGHT, Enum.Material.Slate, market, true)
 	deck:SetAttribute("MarketDeck", true)
+	-- Paving: an inset dark border and a cream medallion. Both sit 0.1 studs above the
+	-- deck, are non-colliding and never answer a raycast, so the shelf walks the same.
+	for side = -1, 1, 2 do
+		part("MarketPavingLong", Vector3.new(plaza.w - 12, 0.14, 3), Vector3.new(plaza.x, plaza.y + 1.28, plaza.z + side * (plaza.d / 2 - 6)), STONE_DARK, Enum.Material.Slate, market, false)
+		part("MarketPavingSide", Vector3.new(3, 0.14, plaza.d - 12), Vector3.new(plaza.x + side * (plaza.w / 2 - 6), plaza.y + 1.28, plaza.z), STONE_DARK, Enum.Material.Slate, market, false)
+	end
+	FloorDress.contact("MarketMedallion", market, Vector3.new(plaza.x, plaza.y + 1.26, plaza.z), 46, 46, CREAM)
 	for _, edge in {
 		{ plaza.w + 3, 2, -plaza.d / 2 },
 		{ plaza.w + 3, 2, plaza.d / 2 },

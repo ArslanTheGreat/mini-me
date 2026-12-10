@@ -13,6 +13,7 @@ local Layout = require(Shared:WaitForChild("ArchipelagoLayout"))
 local Sfx = require(Shared:WaitForChild("Sfx"))
 local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
 local Wilds = require(script.Parent:WaitForChild("Wilds"))
+local FloorDress = require(script.Parent:WaitForChild("FloorDress"))
 
 export type Build = {
 	folder: Folder,
@@ -290,6 +291,31 @@ local function build_base(
 
 	local surface = disc(id .. "_Surface", radius, 2.2, Vector3.new(x, top - 1.1, z), color, material, island, true)
 	surface.Name = id .. "_Surface"
+
+	-- Layered ground: tone patches break the one-colour disc, and a soft sand rim fades
+	-- the grass into the beach so the biome edge reads from standing height. Both are
+	-- flat and non-colliding, so the walk surface stays exactly the disc above.
+	local dress = folder(island, "GroundDress")
+	local dockAt = Layout.dock(id)
+	local dressAvoid: { Vector3 } = {}
+	if dockAt then
+		table.insert(dressAvoid, Vector3.new(dockAt.x, top, dockAt.z))
+	end
+	FloorDress.skin({
+		id = id,
+		parent = dress,
+		center = Vector3.new(x, top, z),
+		inner = radius * 0.04,
+		outer = radius,
+		tones = FloorDress.tones(color, if material == Enum.Material.Snow or material == Enum.Material.Sandstone then ROCK else SAND),
+		material = material,
+		seed = 9100 + math.floor(x) + math.floor(z) * 2,
+		count = if sky then 14 else 24,
+		avoid = dressAvoid,
+		avoidRadius = 40,
+		rim = not sky,
+		rimTone = SAND,
+	})
 	-- A wet sand lip and a translucent shallow shelf make the shoreline readable from
 	-- the air before the player reaches it.
 	if not sky then
@@ -971,6 +997,16 @@ local function build_hub(world: Instance, templates: MapKit.TemplateMap): Folder
 	local tower = part("HarborLighthouse", Vector3.new(8, 22, 8), Vector3.new(54, 10.5, 258), Color3.fromRGB(238, 238, 226), Enum.Material.Concrete, hub, true)
 	tower.Name = "HarborLighthouse"
 	part("HarborLighthouseBand", Vector3.new(8.6, 4, 8.6), tower.Position + Vector3.new(0, 4, 0), Color3.fromRGB(214, 88, 74), Enum.Material.SmoothPlastic, hub, false)
+	-- Trim for the cream tower: a plinth at the foot, a cornice band under the lamp and
+	-- four dark window slits, so the tower is not one plain box.
+	FloorDress.contact("HarborLighthouseShadow", hub, Vector3.new(54, 0.07, 258), 14, 14, Color3.fromRGB(46, 58, 46))
+	part("HarborLighthousePlinth", Vector3.new(9.6, 1.2, 9.6), tower.Position + Vector3.new(0, -10.1, 0), WOOD_DARK, Enum.Material.Slate, hub, true)
+	part("HarborLighthouseCornice", Vector3.new(9.2, 0.9, 9.2), tower.Position + Vector3.new(0, 9.4, 0), Color3.fromRGB(214, 88, 74), Enum.Material.SmoothPlastic, hub, false)
+	for index = 1, 4 do
+		local angle = index * math.pi / 2
+		local slit = part("HarborLighthouseWindow", Vector3.new(1.6, 2.4, 0.4), tower.Position + Vector3.new(math.cos(angle) * 4.05, 5.2, math.sin(angle) * 4.05), Color3.fromRGB(46, 62, 74), Enum.Material.Glass, hub, false)
+		slit.CFrame = CFrame.new(slit.Position) * CFrame.Angles(0, -angle + math.pi / 2, 0)
+	end
 	local lamp = part("HarborLighthouseLamp", Vector3.new(5, 3, 5), tower.Position + Vector3.new(0, 12.5, 0), CYAN, Enum.Material.Neon, hub, false)
 	local lampLight = Instance.new("PointLight")
 	lampLight.Range = 80
