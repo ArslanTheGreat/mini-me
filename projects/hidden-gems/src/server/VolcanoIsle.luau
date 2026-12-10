@@ -31,7 +31,7 @@ export type HeatZone = {
 local TAU = math.pi * 2
 
 -- Far side of the map, clear of every archipelago island (nearest is about 680 studs away).
-local CENTRE = Vector3.new(1900, 0, -900)
+local CENTRE = Vector3.new(775, 0, 373)
 local BASE_RADIUS = 210
 local STEP_COUNT = 25
 local STEP_RADIUS = 6
