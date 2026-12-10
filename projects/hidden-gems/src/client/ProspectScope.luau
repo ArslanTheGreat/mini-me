@@ -37,6 +37,8 @@ local oddsLabel: TextLabel? = nil
 local hintLabel: TextLabel? = nil
 local highlight: Highlight? = nil
 local highlightModel: Instance? = nil
+local buttonGui: ScreenGui? = nil
+local savedCameraMode: Enum.CameraMode? = nil
 local scanAccumulator = 0
 local connections: { RBXScriptConnection } = {}
 local scopeButton: TextButton? = nil
@@ -216,6 +218,8 @@ local function open_scope(): ()
 	end
 	scoped = true
 	zoomLevel = 50
+	savedCameraMode = player.CameraMode
+	player.CameraMode = Enum.CameraMode.LockFirstPerson
 	if zoomLabel then
 		zoomLabel.Text = "PROSPECT OPTIC  ·  50°"
 	end
@@ -232,6 +236,10 @@ local function close_scope(): ()
 	scoped = false
 	set_visible(false)
 	player:SetAttribute("Scoped", false)
+	if savedCameraMode then
+		player.CameraMode = savedCameraMode
+		savedCameraMode = nil
+	end
 	release_highlight()
 	apply_zoom(nil)
 end
@@ -249,7 +257,7 @@ local function build(): ()
 	screen.Name = "HiddenGemsScope"
 	screen.ResetOnSpawn = false
 	screen.IgnoreGuiInset = true
-	screen.DisplayOrder = 35
+	screen.DisplayOrder = 50
 	screen.Enabled = false
 	screen.Parent = playerGui
 	gui = screen
@@ -421,16 +429,26 @@ local function build(): ()
 	hintLabel.Size = UDim2.fromOffset(420, 16)
 	hintLabel.BackgroundTransparency = 1
 	hintLabel.Font = Enum.Font.Gotham
-	hintLabel.Text = "RIGHT MOUSE TO SCOPE   ·   W / S TO ZOOM"
+	hintLabel.Text = "RIGHT MOUSE OR SCOPE TO OPEN   ·   Q / E ZOOM   ·   X CLOSE"
 	hintLabel.TextColor3 = MUTED
 	hintLabel.TextSize = 10
 	hintLabel.TextTransparency = 0.25
 	hintLabel.Parent = screen
 
+	-- The entry point must live outside the scope screen: disabling the screen while
+	-- idle would hide the only button a touch player can press to open it.
+	local buttonScreen = Instance.new("ScreenGui")
+	buttonScreen.Name = "HiddenGemsScopeButton"
+	buttonScreen.ResetOnSpawn = false
+	buttonScreen.IgnoreGuiInset = true
+	buttonScreen.DisplayOrder = 50
+	buttonScreen.Parent = playerGui
+	buttonGui = buttonScreen
+
 	local button = Instance.new("TextButton")
 	button.Name = "ScopeButton"
 	button.AnchorPoint = Vector2.new(1, 1)
-	button.Position = UDim2.new(1, -18, 1, -96)
+	button.Position = UDim2.new(1, -18, 1, -160)
 	button.Size = UDim2.fromOffset(118, 42)
 	button.BackgroundColor3 = INK
 	button.BackgroundTransparency = 0.15
@@ -447,6 +465,7 @@ local function build(): ()
 	buttonStroke.Color = WHITE
 	buttonStroke.Transparency = 0.5
 	buttonStroke.Parent = button
+	button.Parent = buttonScreen
 	scopeButton = button
 	button.Activated:Connect(toggle_scope)
 end
@@ -465,13 +484,15 @@ function ProspectScope.start(actionCameraZoom: (number?) -> ()): ()
 		end
 		if input.UserInputType == Enum.UserInputType.MouseButton2 then
 			open_scope()
-		elseif scoped and input.KeyCode == Enum.KeyCode.W then
+		elseif scoped and input.KeyCode == Enum.KeyCode.X then
+			close_scope()
+		elseif scoped and input.KeyCode == Enum.KeyCode.Q then
 			zoomLevel = math.clamp(zoomLevel - 5, 28, 60)
 			apply_zoom(zoomLevel)
 			if zoomLabel then
 				zoomLabel.Text = string.format("PROSPECT OPTIC  ·  %d°", zoomLevel)
 			end
-		elseif scoped and input.KeyCode == Enum.KeyCode.S then
+		elseif scoped and input.KeyCode == Enum.KeyCode.E then
 			zoomLevel = math.clamp(zoomLevel + 5, 28, 60)
 			apply_zoom(zoomLevel)
 			if zoomLabel then
@@ -511,6 +532,9 @@ function ProspectScope.start(actionCameraZoom: (number?) -> ()): ()
 	connect(player.CharacterAdded, function()
 		close_scope()
 	end)
+	connect(UserInputService.WindowFocusReleased, function()
+		close_scope()
+	end)
 end
 
 function ProspectScope.stop(): ()
@@ -524,6 +548,11 @@ function ProspectScope.stop(): ()
 		gui:Destroy()
 		gui = nil
 	end
+	if buttonGui then
+		buttonGui:Destroy()
+		buttonGui = nil
+	end
+	scopeButton = nil
 	reticle = nil
 end
 

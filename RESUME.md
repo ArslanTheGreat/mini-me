@@ -40,8 +40,9 @@ same server and saves. It was exercised in Play mode through the Studio bridge o
 - `src/client/ActionCamera.luau`: one camera owner for shake, hit-stop, speed FOV, the rare
   push-in, the scope's fixed lens and a local crew fade when a companion fills the lens. It yields
   to the cutscene controller and restores every value.
-- `src/client/ProspectScope.luau`: hold right mouse to zoom to 50°, read a vein's distance, range
-  status and live Legendary odds, and highlight the target. Read-only; the server still owns hits.
+- `src/client/ProspectScope.luau`: hold right mouse (or press SCOPE) to lock first person at 50°,
+  read a vein's distance, range status and live Legendary odds, and highlight the target. Q / E
+  zoom, X closes. It never fires a remote; the server still owns every hit.
 - `src/client/RarityReveal.luau`: multi-beat rare-vein sequence (three spinning dice, signal,
   climbing odds and stats, burst, name and badge, CONTINUE). A full beat needs one-in-eight or
   rarer; other Epic+ finds get a short badge. First finds keep the existing portrait card.

@@ -11,6 +11,7 @@ local TweenService = game:GetService("TweenService")
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local Atlas = require(Shared:WaitForChild("Atlas"))
 local Mining = require(Shared:WaitForChild("Mining"))
+local Showcase = require(Shared:WaitForChild("Showcase"))
 local MuseLayout = require(Shared:WaitForChild("MuseLayout"))
 local Muses = require(Shared:WaitForChild("Muses"))
 local MuseSpotlight = require(Shared:WaitForChild("MuseSpotlight"))
@@ -1869,9 +1870,9 @@ player:GetAttributeChangedSignal("LastFindEvent"):Connect(function()
 	if firstFlag == "1" and gem then
 		discoverySound:Play()
 		show_discovery(gem)
-	elseif gem and (gem.rarity == "Epic" or gem.rarity == "Legendary" or gem.rarity == "Mythical" or gem.rarity == "Secret") then
-		-- RarityReveal owns the Epic+ beat. A toast here would draw a second banner
-		-- behind its dice and callouts.
+	elseif gem and Showcase.tier_for_rarity(gem.rarity).sequence then
+		-- RarityReveal owns the sequenced beat. A toast here would draw a second
+		-- banner behind its dice and callouts.
 		return
 	else
 		show_toast(message)

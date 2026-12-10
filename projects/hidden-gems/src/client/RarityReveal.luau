@@ -128,7 +128,7 @@ local function build(gem: any, tier: Showcase.Tier): (ScreenGui, { [string]: any
 	screen.Name = "HiddenGemsReveal"
 	screen.ResetOnSpawn = false
 	screen.IgnoreGuiInset = true
-	screen.DisplayOrder = 40
+	screen.DisplayOrder = 55
 	screen.Parent = playerGui
 
 	local scrim = Instance.new("Frame")

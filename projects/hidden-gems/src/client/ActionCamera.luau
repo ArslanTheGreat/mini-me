@@ -88,6 +88,10 @@ local function fade_crew(delta: number): ()
 	if not cam then
 		return
 	end
+	-- A cinematic frames the crew on purpose; do not dissolve them there.
+	if player:GetAttribute("CutsceneActive") == true then
+		return
+	end
 	if not crewFolder or not crewFolder.Parent then
 		local world = workspace:FindFirstChild("HiddenGemsWorld")
 		local found = world and world:FindFirstChild("MineCrew")
@@ -100,7 +104,7 @@ local function fade_crew(delta: number): ()
 	for _, model in crewFolder:GetChildren() do
 		if model:IsA("Model") then
 			local distance = (model:GetPivot().Position - camPos).Magnitude
-			local alpha = math.clamp((9 - distance) / 4, 0, 1)
+			local alpha = math.clamp((6 - distance) / 2, 0, 1)
 			for _, part in model:GetDescendants() do
 				if part:IsA("BasePart") then
 					part.LocalTransparencyModifier = alpha

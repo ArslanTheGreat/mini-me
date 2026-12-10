@@ -231,11 +231,20 @@ function ArcadeHUD.start(): ()
 	-- Bottom-left, beside the depth map: the top-left card already owns the primary
 	-- stats, so the secondary chips stay out of the first-person view.
 	root.AnchorPoint = Vector2.new(0, 1)
-	root.Position = UDim2.new(0, 170, 1, -46)
+	root.Position = UDim2.new(0, 118, 1, -46)
 	root.Size = UDim2.fromOffset(300, 66)
 	root.BackgroundTransparency = 1
 	root.Visible = false
 	root.Parent = screen
+
+	-- Shrink the block on narrow screens so the STREAK chip and reach bar stay on
+	-- screen on a phone, while a desktop keeps the full 300 px rail.
+	local uiScale = Instance.new("UIScale")
+	uiScale.Name = "ResponsiveScale"
+	local camera = workspace.CurrentCamera
+	local viewportWidth = if camera then camera.ViewportSize.X else 1280
+	uiScale.Scale = math.clamp(viewportWidth / 1600, 0.72, 1)
+	uiScale.Parent = root
 
 	reachLabel = Instance.new("TextLabel")
 	reachLabel.Name = "Reach"

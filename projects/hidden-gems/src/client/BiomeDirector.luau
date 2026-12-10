@@ -154,7 +154,9 @@ local function apply(style: Showcase.Style, particles: boolean): ()
 		bloom.Size = style.bloomSize
 		bloom.Threshold = style.bloomThreshold
 	end
-	if ring then
+	-- The ring only changes colour on a zone change. Writing 24 parts every frame
+	-- was needless work for a static guide.
+	if ring and particles then
 		local accent = color(style.accent)
 		for _, part in ringParts do
 			part.Color = accent
