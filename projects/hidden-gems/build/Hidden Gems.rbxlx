@@ -8399,6 +8399,10 @@ return Wayfarers
 
 export type Kind = "walker" | "swimmer" | "flyer"
 
+-- How a creature carries itself. The server reads this through `behaviour_of`, which has
+-- a fallback, so a species without the field still moves exactly as it did before.
+export type Behaviour = "hopper" | "grazer" | "glider"
+
 export type Point = {
 	x: number,
 	y: number,
@@ -8420,6 +8424,14 @@ export type Species = {
 	color: { number },
 	accent: { number },
 	size: number,
+	-- Optional so a roster entry written before this field keeps its old motion.
+	behaviour: Behaviour?,
+}
+
+local BEHAVIOURS: { [string]: boolean } = {
+	hopper = true,
+	grazer = true,
+	glider = true,
 }
 
 local CUES: { [string]: boolean } = {
@@ -8446,6 +8458,7 @@ local SPECIES: { Species } = {
 		color = { 224, 205, 166 },
 		accent = { 255, 244, 214 },
 		size = 1.7,
+		behaviour = "hopper",
 	},
 	{
 		id = "pine_stag",
@@ -8462,6 +8475,7 @@ local SPECIES: { Species } = {
 		color = { 113, 79, 57 },
 		accent = { 198, 158, 106 },
 		size = 3.1,
+		behaviour = "grazer",
 	},
 	{
 		id = "lake_glimmer",
@@ -8478,6 +8492,7 @@ local SPECIES: { Species } = {
 		color = { 110, 232, 224 },
 		accent = { 210, 255, 244 },
 		size = 1.0,
+		behaviour = "glider",
 	},
 	{
 		id = "reef_ray",
@@ -8494,6 +8509,7 @@ local SPECIES: { Species } = {
 		color = { 164, 126, 244 },
 		accent = { 244, 214, 255 },
 		size = 2.4,
+		behaviour = "glider",
 	},
 	{
 		id = "sky_ray",
@@ -8510,6 +8526,7 @@ local SPECIES: { Species } = {
 		color = { 246, 205, 108 },
 		accent = { 255, 242, 188 },
 		size = 3.8,
+		behaviour = "glider",
 	},
 	{
 		id = "emberling",
@@ -8526,6 +8543,7 @@ local SPECIES: { Species } = {
 		color = { 236, 110, 65 },
 		accent = { 255, 210, 122 },
 		size = 1.5,
+		behaviour = "hopper",
 	},
 }
 
@@ -8615,6 +8633,9 @@ function Wildlife.validate(): { string }
 		if not finite(species.center.x) or not finite(species.center.y) or not finite(species.center.z) then
 			table.insert(problems, species.id .. " needs a finite centre")
 		end
+		if species.behaviour ~= nil and not BEHAVIOURS[species.behaviour] then
+			table.insert(problems, species.id .. " has an unknown behaviour " .. tostring(species.behaviour))
+		end
 	end
 	return problems
 end
@@ -8641,6 +8662,117 @@ function Wildlife.orbit(species: Species, index: number, time: number): Point
 		y = species.center.y + bob,
 		z = species.center.z + math.sin(angle) * species.radius,
 	}
+end
+
+-- The read used by the server and the scan billboard. An unknown or missing field falls
+-- back to a motion family, so an older roster entry never loses its creature.
+function Wildlife.behaviour_of(species: Species): string
+	local declared = species.behaviour
+	if declared ~= nil and BEHAVIOURS[declared] then
+		return declared
+	end
+	if species.kind == "flyer" then
+		return "glider"
+	elseif species.kind == "swimmer" then
+		return "glider"
+	end
+	return "grazer"
+end
+
+function Wildlife.behaviours(): { string }
+	local names: { string } = {}
+	for name in BEHAVIOURS do
+		table.insert(names, name)
+	end
+	table.sort(names)
+	return names
+end
+
+-- How close a player can come before a creature reacts. Small creatures startle sooner;
+-- the value is bounded so a scan prompt and a startle never fight over the same studs.
+function Wildlife.startle_radius(species: Species): number
+	local base = if species.kind == "flyer" then 16 elseif species.kind == "swimmer" then 11 else 14
+	return math.clamp(base + species.size * 1.5, 10, 26)
+end
+
+-- A 0..1 multiplier on how fast the creature travels. Grazers stand and crop in long
+-- pauses, hoppers take short breaks, gliders almost never stop. The window is
+-- deterministic from `time`, index and the species phase, so a replay is identical.
+function Wildlife.pause_factor(species: Species, index: number, time: number): number
+	local behaviour = Wildlife.behaviour_of(species)
+	local cycle = if behaviour == "grazer" then 5.4 elseif behaviour == "hopper" then 3.2 else 2.6
+	local duty = if behaviour == "grazer" then 0.46 elseif behaviour == "hopper" then 0.26 else 0.16
+	local idle = cycle * duty
+	local shifted = (time + species.phase + index * 1.37) % cycle
+	if shifted >= idle then
+		return 1
+	end
+	-- Ease in and out of the pause: full speed at both edges, still in the middle.
+	local u = shifted / idle
+	return math.clamp(1 - math.sin(u * math.pi), 0, 1)
+end
+
+-- Ground clearance of the idle bob, in studs. Hoppers bounce, grazers sway, gliders drift.
+-- Never negative and never taller than the creature, so a rig cannot leave its body behind.
+function Wildlife.hop(species: Species, index: number, time: number): number
+	local behaviour = Wildlife.behaviour_of(species)
+	local amplitude = if behaviour == "hopper"
+		then species.size * 0.55
+		elseif behaviour == "grazer" then species.size * 0.06
+		else species.size * 0.12
+	local rate = if behaviour == "hopper" then 4.2 elseif behaviour == "grazer" then 1.6 else 1.9
+	local wave = 0.5 - 0.5 * math.cos(time * rate + species.phase + index * 0.61)
+	return math.clamp(amplitude * wave, 0, species.size * 0.75)
+end
+
+-- Bank into the turn, in degrees. Positive banks one way, negative the other; the value
+-- is bounded so a fast orbit never rolls the model onto its side.
+function Wildlife.lean(species: Species, index: number, time: number): number
+	local amplitude = if species.kind == "flyer" then 14 elseif species.kind == "swimmer" then 9 else 5
+	local rate = species.speed / math.max(1, species.radius)
+	return math.clamp(math.sin((time + index * 0.7) * rate) * amplitude, -14, 14)
+end
+
+-- The startled jump that follows a player walking too close. `elapsed` is seconds since
+-- the reaction; it returns to 0 within 1.1 s so the creature settles instead of hanging.
+function Wildlife.startle_hop(species: Species, elapsed: number): number
+	if elapsed < 0 or elapsed > 1.1 then
+		return 0
+	end
+	local u = elapsed / 1.1
+	return math.clamp(species.size * 0.8 * math.sin(u * math.pi) * (1 - u), 0, species.size * 0.8)
+end
+
+-- The scurry away from a threat, as an offset on X/Z in studs. `awayX` and `awayZ` are a
+-- unit direction (or anything close to it); a zero vector becomes no offset. It decays to
+-- zero by 0.9 s and never moves further than 2.2 creature lengths.
+function Wildlife.scurry(species: Species, elapsed: number, awayX: number, awayZ: number): Point
+	local length = math.sqrt(awayX * awayX + awayZ * awayZ)
+	if elapsed < 0 or elapsed > 0.9 or length < 0.001 then
+		return { x = 0, y = 0, z = 0 }
+	end
+	local u = elapsed / 0.9
+	local reach = species.size * 2.2 * (1 - u) * (1 - u)
+	return {
+		x = (awayX / length) * reach,
+		y = 0,
+		z = (awayZ / length) * reach,
+	}
+end
+
+-- A stable pitch offset in 0.9..1.1, so two hoppers never sound like one duplicated
+-- clip and the same creature always sounds like itself.
+function Wildlife.pitch_drift(species: Species, index: number): number
+	local seed = math.floor(index) * 7
+	for position = 1, #species.id do
+		seed += string.byte(species.id, position) * position
+	end
+	return 0.9 + (math.abs(seed) % 21) / 100
+end
+
+-- The one line the near-player billboard shows. Short enough to read while moving.
+function Wildlife.scan_label(species: Species): string
+	return string.upper(species.name) .. "  ·  " .. string.upper(Wildlife.behaviour_of(species))
 end
 
 return Wildlife
@@ -12367,6 +12499,13 @@ local TAPERED = Enum.RollOffMode.InverseTapered
 local STORE_NAME = "HiddenGems_v1"
 local SAVE_INTERVAL = Configs.saveInterval
 local DEPOSIT_HITS = Configs.depositHits
+
+-- A vein is a cluster, not a block. The target core is one slim faceted body; eight shards
+-- fan out of it and three rock jaws grip the base, so the seam reads as growing out of the
+-- ground instead of standing on it like a dropped prop. These live here because
+-- paint_deposit (which runs first on every respawn) resets the core to these numbers.
+local CORE_SIZE = Vector3.new(1.15, 4.15, 1.15)
+local CORE_LIFT = 2.0
 local SWING_COOLDOWN = Configs.swingCooldown
 local MINE_RANGE = Configs.mineRange
 local RESPAWN_MIN = Configs.respawnMin
@@ -12470,6 +12609,9 @@ type Deposit = {
 	tier: string?,
 	material: string,
 	baseColor: Color3,
+	-- The decorative shard cluster around the target core. Cosmetic only: the core
+	-- stays the mining target, the hit-bar anchor and the glow light's parent.
+	shards: { Part },
 	-- v58 marine/Ignis seam metadata. The normal Atlas gem is still awarded for the
 	-- existing collection; the codex records the exclusive formation name.
 	abyssZone: string?,
@@ -12980,8 +13122,15 @@ local function paint_deposit(deposit: Deposit, rarity: string)
 	deposit.baseColor = color
 	deposit.core.Color = color
 	deposit.core.Material = Enum.Material.Glass
-	deposit.core.Size = Vector3.new(2.6, 4.6, 2.6)
+	deposit.core.Size = CORE_SIZE
 	deposit.core.Transparency = 0
+	-- The shards take the vein colour with a little white in the tips, so a Legendary
+	-- seam reads different from a Common one from across the quarry.
+	for index, shard in deposit.shards do
+		shard.Color = color:Lerp(Color3.new(1, 1, 1), 0.16 + (index % 3) * 0.08)
+		shard.Material = Enum.Material.Glass
+		shard.Transparency = 0.1 + (index % 4) * 0.05
+	end
 	deposit.core:SetAttribute("VeinActive", true)
 	deposit.core:SetAttribute("Mineable", true)
 	deposit.core:SetAttribute("HitsRemaining", DEPOSIT_HITS)
@@ -13111,7 +13260,7 @@ end
 
 local function flash(deposit: Deposit)
 	deposit.core.Color = Color3.new(1, 1, 1)
-	local baseSize = Vector3.new(2.6, 4.6, 2.6)
+	local baseSize = deposit.core.Size
 	deposit.core.Size = baseSize * 1.08
 	TweenService:Create(
 		deposit.core,
@@ -13238,6 +13387,12 @@ local function award_deposit(player: Player, deposit: Deposit)
 	state.dirty = true
 	local museEvent = add_muse_bond(state)
 	publish(player, state)
+	-- Where this find happened, so the client can put its spotlight on the seam that
+	-- broke instead of guessing from the player's own position.
+	player:SetAttribute(
+		"LastFindSpot",
+		string.format("%.1f|%.1f|%.1f", deposit.core.Position.X, deposit.core.Position.Y, deposit.core.Position.Z)
+	)
 	if museEvent then
 		player:SetAttribute("MuseEvent", museEvent)
 	end
@@ -13797,42 +13952,96 @@ local function build_cave_props(parent: Instance): Folder
 	return folder
 end
 
+-- A bounded tilt from the ground normal. A slope tips the cluster; a cliff face is
+-- clamped so a vein can never end up lying on its side and out of reach of the hit ray.
+local function surface_tilt(normal: Vector3?): (number, number)
+	if not normal or normal.Magnitude < 0.01 then
+		return 0, 0
+	end
+	local unit = normal.Unit
+	local pitch = math.clamp(math.asin(math.clamp(unit.Z, -1, 1)), -0.2, 0.2)
+	local roll = math.clamp(-math.asin(math.clamp(unit.X, -1, 1)), -0.2, 0.2)
+	return pitch, roll
+end
+
 local function make_deposit(position: Vector3, parent: Instance, territory: string, tier: string?, abyss: { zone: string, gem: string, color: { number }, kind: string }?): Deposit
 	local model = Instance.new("Model")
 	model.Name = "CrystalVein"
 	model:SetAttribute("TerritoryId", territory)
 	model.Parent = parent
 
+	-- Yaw and tilt come from the placement, so two neighbouring seams never lean the
+	-- same way. The ray ignores the vein model itself, so the cluster cannot find itself.
+	local yaw = math.rad((math.abs(position.X * 37 + position.Z * 23)) % 360)
+	local tiltX, tiltZ = 0, 0
+	local okNormal, normal = pcall(function()
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		params.FilterDescendantsInstances = { model }
+		params.IgnoreWater = true
+		local result = workspace:Raycast(position + Vector3.new(0, 6, 0), Vector3.new(0, -18, 0), params)
+		return if result then result.Normal else nil
+	end)
+	if okNormal then
+		tiltX, tiltZ = surface_tilt(normal)
+	end
+	local cluster = CFrame.new(position) * CFrame.Angles(0, yaw, 0) * CFrame.Angles(tiltX, 0, tiltZ)
+
 	local core = make_part(
-		Vector3.new(2.6, 4.6, 2.6),
-		position + Vector3.new(0, 2.3, 0),
+		CORE_SIZE,
+		position,
 		Color3.fromRGB(122, 220, 190),
 		Enum.Material.Glass,
 		model
 	)
 	core.Name = "Core"
 	core.CanCollide = false
+	core.CFrame = cluster * CFrame.new(0, CORE_LIFT, 0) * CFrame.Angles(0, math.rad(24), 0)
 
 	local rock = make_part(
-		Vector3.new(5.2, 1.1, 5.2),
-		position + Vector3.new(0, 0.4, 0),
+		Vector3.new(4.6, 1.0, 4.6),
+		position,
 		Color3.fromRGB(70, 74, 88),
 		Enum.Material.Slate,
 		model
 	)
 	rock.Name = "Base"
 	rock.CanCollide = true
+	rock.CFrame = cluster * CFrame.new(0, 0.3, 0)
 
-	-- Surface seams grow out of a broken outcrop instead of sitting on the grass like
-	-- a dropped prop. The host rocks leave the luminous core and its front readable.
+	local shards: { Part } = {}
+	for shardIndex = 1, 8 do
+		local angle = (shardIndex - 1) / 8 * math.pi * 2 + 0.35
+		local radius = 0.9 + (shardIndex % 3) * 0.24
+		local height = 1.1 + (shardIndex % 4) * 0.44
+		local width = 0.28 + (shardIndex % 2) * 0.12
+		local shard = make_part(
+			Vector3.new(width, height, width),
+			position,
+			Color3.fromRGB(180, 200, 210),
+			Enum.Material.Glass,
+			model
+		)
+		shard.Name = "Shard_" .. shardIndex
+		shard.CanCollide = false
+		shard.Transparency = 0.16
+		local outward = math.rad(14 + (shardIndex % 3) * 6)
+		shard.CFrame = cluster
+			* CFrame.new(math.cos(angle) * radius, 0.45 + height * 0.5, math.sin(angle) * radius)
+			* CFrame.Angles(math.cos(angle) * outward, angle, -math.sin(angle) * outward)
+		table.insert(shards, shard)
+	end
+
+	-- Two rock jaws grip the cluster. They sit below the core's midpoint, so the glowing
+	-- crystal stays readable from the swing distance and the seam no longer floats.
 	for index, data in ipairs({
-		{ offset = Vector3.new(-2.8, 1.4, 0.8), size = Vector3.new(2.8, 3.4, 2.8), yaw = 18 },
-		{ offset = Vector3.new(2.9, 1.1, -0.7), size = Vector3.new(2.4, 2.8, 2.5), yaw = -24 },
-		{ offset = Vector3.new(0.2, 1.8, -2.2), size = Vector3.new(3.0, 3.8, 2.2), yaw = 8 },
+		{ offset = Vector3.new(-1.9, 0.9, 0.6), size = Vector3.new(2.6, 2.4, 2.4), yaw = 18 },
+		{ offset = Vector3.new(1.9, 0.7, -0.5), size = Vector3.new(2.2, 2.0, 2.2), yaw = -24 },
+		{ offset = Vector3.new(0.1, 0.5, -1.5), size = Vector3.new(2.4, 1.7, 1.9), yaw = 8 },
 	}) do
 		local host = make_part(
 			data.size,
-			position + data.offset,
+			position,
 			Color3.fromRGB(62 + index * 5, 66 + index * 4, 70 + index * 3),
 			Enum.Material.Rock,
 			model
@@ -13840,28 +14049,8 @@ local function make_deposit(position: Vector3, parent: Instance, territory: stri
 		host.Name = "Outcrop_" .. index
 		host.CanCollide = true
 		host:SetAttribute("HostRock", true)
-		host.CFrame = host.CFrame * CFrame.Angles(math.rad(index * 3), math.rad(data.yaw), math.rad(index * 2))
+		host.CFrame = cluster * CFrame.new(data.offset) * CFrame.Angles(math.rad(index * 3), math.rad(data.yaw), math.rad(index * 2))
 	end
-
-	local shardLeft = make_part(
-		Vector3.new(1.1, 2.4, 1.1),
-		position + Vector3.new(-2.1, 1.6, 0.4),
-		Color3.fromRGB(180, 200, 210),
-		Enum.Material.Glass,
-		model
-	)
-	shardLeft.CanCollide = false
-	shardLeft.CFrame = shardLeft.CFrame * CFrame.Angles(0, 0, math.rad(18))
-
-	local shardRight = make_part(
-		Vector3.new(1.0, 2.0, 1.0),
-		position + Vector3.new(2.0, 1.3, -0.5),
-		Color3.fromRGB(180, 200, 210),
-		Enum.Material.Glass,
-		model
-	)
-	shardRight.CanCollide = false
-	shardRight.CFrame = shardRight.CFrame * CFrame.Angles(0, 0, math.rad(-22))
 
 	local light = Instance.new("PointLight")
 	light.Range = 16
@@ -13941,6 +14130,7 @@ local function make_deposit(position: Vector3, parent: Instance, territory: stri
 
 	local deposit: Deposit = {
 		core = core,
+		shards = shards,
 		light = light,
 		sparkles = sparkles,
 		burst = burst,
@@ -20999,16 +21189,20 @@ return MythicalSightings
           <string name="Name">Pickaxe</string>
           <string name="Source"><![CDATA[--!strict
 -- Server-owned pickaxe factory for the five original Blender tiers. A Roblox GLB with
--- five materials imports as five MeshParts; this module collects the whole imported model,
--- scales it to the shared 3.9-stud contract and welds every part to the invisible Tool
--- handle. Headless/asset-failure fallback: if a mesh fails, the tier still gets a distinct
--- forward-crescent silhouette built from primitives.
+-- six materials imports as several MeshParts; this module collects the whole imported
+-- model, scales it to the shared 3.9-stud contract and welds every part to the invisible
+-- Tool handle. Headless/asset-failure fallback: if a mesh fails, the tier still gets a
+-- lofted, tapered crescent built from ~20 small primitives, never the old block.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ToolCatalog = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("ToolCatalog"))
 
 local MODEL_LENGTH = 3.9
 local HANDLE_BOTTOM = -2.28
+-- The head is 1.3 studs above the grip. A shallow tilt hid it above the camera, so the
+-- player only ever saw a shaft; this angle brings the forged head into the lower right of
+-- the frame while the hand stays on the wrap.
+local GRIP_TILT = CFrame.Angles(math.rad(-34), math.rad(6), math.rad(-8))
 local Pickaxe = {}
 Pickaxe.MODEL_LENGTH = MODEL_LENGTH
 
@@ -21090,6 +21284,20 @@ local function paint_mesh(parts: { BasePart }, tier: ToolCatalog.PickaxeTier): (
 	end
 
 	-- The importer can rename every MeshPart. Fill only the missing roles by shape.
+	-- The Blender export carries six materials. When the importer keeps those colours the
+	-- mesh is already correct, and repainting by volume would flatten the palette (the grip
+	-- sleeve is the biggest volume). Only paint a mesh that arrived nearly monochrome.
+	local palette: { [string]: boolean } = {}
+	local distinct = 0
+	for _, part in parts do
+		local key = tostring(part.Color)
+		if not palette[key] then
+			palette[key] = true
+			distinct += 1
+		end
+	end
+	local needs_paint = distinct < 3
+
 	if not handlePart then
 		local best = math.huge
 		for _, part in parts do
@@ -21099,6 +21307,13 @@ local function paint_mesh(parts: { BasePart }, tier: ToolCatalog.PickaxeTier): (
 				handlePart = part
 			end
 		end
+	end
+	if not needs_paint then
+		-- Keep the authored gem glow even when the palette is preserved.
+		if corePart then
+			corePart.Material = Enum.Material.Neon
+		end
+		return
 	end
 	if not bodyPart then
 		for _, part in parts do
@@ -21292,34 +21507,69 @@ local function blade_segment(
 	return part
 end
 
--- The fallback mirrors the mesh: a six-segment crescent on -Z, a collar, a butt cap and
--- the tier hardware. It is deliberately a little shorter than the mesh so the head never
--- floats above the hand if the asset path is unavailable.
+-- The fallback is a lofted crescent: sixteen overlapping, tapering segments follow the
+-- same curve as the Blender pick, so a failed asset never shows the old fist of boxes.
+-- It is deliberately a little shorter than the mesh so the head never floats above the
+-- hand if the asset path is unavailable.
+local PICK_SEGMENTS = 16
+
 local function fallback(tool: Tool, handle: Part, tier: ToolCatalog.PickaxeTier): BasePart
 	local color = Color3.fromRGB(tier.color[1], tier.color[2], tier.color[3])
 	local edge = color:Lerp(Color3.new(1, 1, 1), 0.45)
 	local accent = Color3.fromRGB(198, 154, 85)
-	local head = blade_segment(
-		tool,
-		handle,
-		"Head",
-		Vector3.new(0.5, 0.5, 0.6),
-		Vector3.new(0, 1.32, 0),
-		0,
-		color,
-		Enum.Material.Metal
-	)
-	blade_segment(tool, handle, "PickRoot", Vector3.new(0.46, 0.42, 0.5), Vector3.new(0, 1.34, -0.42), math.rad(-8), color, Enum.Material.Metal)
-	blade_segment(tool, handle, "PickMid", Vector3.new(0.4, 0.32, 0.45), Vector3.new(0, 1.28, -0.78), math.rad(-18), color, Enum.Material.Metal)
-	blade_segment(tool, handle, "PickTip", Vector3.new(0.3, 0.18, 0.30), Vector3.new(0, 1.18, -1.00), math.rad(-28), edge, Enum.Material.Metal)
-	blade_segment(tool, handle, "BackRoot", Vector3.new(0.44, 0.4, 0.45), Vector3.new(0, 1.32, 0.38), math.rad(8), color, Enum.Material.Metal)
-	blade_segment(tool, handle, "BackTip", Vector3.new(0.34, 0.24, 0.32), Vector3.new(0, 1.24, 0.66), math.rad(18), edge, Enum.Material.Metal)
-	local collar = make_part(Vector3.new(0.42, 0.16, 0.42), Vector3.new(0, 1.04, 0), accent, Enum.Material.Metal, tool)
+	local head: BasePart? = nil
+
+	-- The pick: a forward arc from the socket to a thin tip. The section thins in every
+	-- axis as t grows, and each segment turns with the tangent, so the silhouette curves.
+	for index = 1, PICK_SEGMENTS do
+		local t = (index - 1) / (PICK_SEGMENTS - 1)
+		local z = -0.10 - 1.02 * t
+		local y = 1.30 + 0.16 * math.sin(math.pi * t) - 0.14 * t * t
+		local width = 0.26 - 0.20 * t
+		local height = 0.40 - 0.32 * t
+		local part = blade_segment(
+			tool,
+			handle,
+			if index == PICK_SEGMENTS then "Head" else "PickSeg_" .. index,
+			Vector3.new(width, height, 0.16),
+			Vector3.new(0, y, z),
+			math.rad(-30 * t + 12),
+			if t > 0.72 then edge else color,
+			Enum.Material.Metal
+		)
+		if index == PICK_SEGMENTS then
+			head = part
+		end
+	end
+
+	-- The adze: four short, flat segments on +Z, so the back reads as a chisel, not a box.
+	for index = 1, 4 do
+		local t = (index - 1) / 3
+		blade_segment(
+			tool,
+			handle,
+			"Adze_" .. index,
+			Vector3.new(0.22 - 0.06 * t, 0.34 - 0.06 * t, 0.17),
+			Vector3.new(0, 1.30 - 0.04 * t, 0.14 + 0.13 * index),
+			math.rad(4 + 6 * t),
+			if t > 0.6 then edge else color,
+			Enum.Material.Metal
+		)
+	end
+
+	local collar = make_part(Vector3.new(0.40, 0.18, 0.40), Vector3.new(0, 1.04, 0), accent, Enum.Material.Metal, tool)
 	collar.Name = "Collar"
 	weld(tool, handle, collar)
-	local butt = make_part(Vector3.new(0.3, 0.12, 0.3), Vector3.new(0, -2.24, 0), color, Enum.Material.Metal, tool)
+	local butt = make_part(Vector3.new(0.30, 0.14, 0.30), Vector3.new(0, -2.22, 0), color, Enum.Material.Metal, tool)
 	butt.Name = "ButtCap"
 	weld(tool, handle, butt)
+	local buttRing = make_part(Vector3.new(0.32, 0.05, 0.32), Vector3.new(0, -2.10, 0), accent, Enum.Material.Metal, tool)
+	buttRing.Name = "ButtRing"
+	weld(tool, handle, buttRing)
+	-- A leather sleeve under the hand, so the wrap reads over the shaft, not instead of it.
+	local sleeve = make_part(Vector3.new(0.26, 1.44, 0.26), Vector3.new(0, -0.80, 0), Color3.fromRGB(88, 60, 40), Enum.Material.Fabric, tool)
+	sleeve.Name = "GripWrap"
+	weld(tool, handle, sleeve)
 	if tier.id == "steel" then
 		for side = -1, 1, 2 do
 			local cheek = make_part(Vector3.new(0.06, 0.26, 0.18), Vector3.new(side * 0.28, 1.32, 0), edge, Enum.Material.DiamondPlate, tool)
@@ -21340,7 +21590,7 @@ local function fallback(tool: Tool, handle: Part, tier: ToolCatalog.PickaxeTier)
 		weld(tool, handle, split)
 	end
 	dress(tool, handle, tier)
-	return head
+	return head or collar
 end
 
 function Pickaxe.new(mesh_template: Model?, level: number?): Tool
@@ -21356,7 +21606,7 @@ function Pickaxe.new(mesh_template: Model?, level: number?): Tool
 	tool:SetAttribute("PickaxeTierId", tier.id)
 	-- The GLB is built upright along Y with the pick point at -Z (forward). The grip
 	-- tilts the head ahead of the hand and keeps the blade in the swing plane.
-	tool.Grip = CFrame.new(0, -0.35, 0.05) * CFrame.Angles(math.rad(-18), 0, math.rad(-4))
+	tool.Grip = CFrame.new(0, -0.35, 0.05) * GRIP_TILT
 
 	local handle = make_handle(tool)
 	local meshHead = if mesh_template then attach_mesh(tool, handle, mesh_template, tier) else nil
@@ -23174,6 +23424,7 @@ return exported
 -- the server owns its orbit and pulse cue, so clients cannot spawn or teleport fauna.
 -- This is intentionally cosmetic: no rewards, collisions or mining state depend on it.
 
+local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -23192,6 +23443,16 @@ type State = {
 	index: number,
 	cueAt: number,
 	sound: any,
+	-- Travelled time, not wall clock: a pause slows this, so the creature idles in place
+	-- without the orbit changing shape.
+	progress: number,
+	-- Wall clock at the last startle, and the direction it scurried.
+	startleAt: number,
+	startleX: number,
+	startleZ: number,
+	-- The cue's own speed multiplied by the per-creature drift.
+	pitch: number,
+	label: BillboardGui?,
 }
 
 export type Context = {
@@ -23339,6 +23600,37 @@ local function placed(species: WildlifeData.Species, point: WildlifeData.Point):
 	return Vector3.new(mapped.x, mapped.y + lift, mapped.z)
 end
 
+local function make_label(root: BasePart, species: WildlifeData.Species, height: number): BillboardGui?
+	local ok, built = pcall(function()
+		local billboard = Instance.new("BillboardGui")
+		billboard.Name = "ScanLabel"
+		billboard.Size = UDim2.fromOffset(190, 22)
+		billboard.StudsOffset = Vector3.new(0, height, 0)
+		billboard.AlwaysOnTop = false
+		billboard.MaxDistance = 34
+		billboard.Enabled = false
+		local text = Instance.new("TextLabel")
+		text.Name = "Line"
+		text.Size = UDim2.fromScale(1, 1)
+		text.BackgroundTransparency = 1
+		text.Font = Enum.Font.GothamBold
+		text.Text = WildlifeData.scan_label(species)
+		text.TextColor3 = Color3.fromRGB(238, 246, 250)
+		text.TextStrokeColor3 = Color3.fromRGB(8, 12, 18)
+		text.TextStrokeTransparency = 0.35
+		text.TextSize = 11
+		text.TextScaled = false
+		text.Parent = billboard
+		billboard.Parent = root
+		return billboard
+	end)
+	if ok and built then
+		return built
+	end
+	warn(string.format("[wildlife] label for %s unavailable: %s", species.id, tostring(built)))
+	return nil
+end
+
 local function build_one(species: WildlifeData.Species, index: number): State?
 	local model = Instance.new("Model")
 	model.Name = string.format("%s_%02d", species.name, index)
@@ -23362,10 +23654,13 @@ local function build_one(species: WildlifeData.Species, index: number): State?
 	model:PivotTo(CFrame.new(start.x, baseY, start.z))
 
 	local ok, sound = pcall(Sfx.make, SoundAssets, body, species.cue, new_sound, TAPERED)
+	local pitch = WildlifeData.pitch_drift(species, index)
 	if ok and sound then
 		-- WaterLap is also a looping ambience cue. A creature call is a one-shot, so it
 		-- must explicitly clear the loop flag before the timed Play calls below.
 		sound.Looped = false
+		-- One cue, many creatures: the drift keeps two hoppers from sounding identical.
+		sound.PlaybackSpeed = SoundAssets.cue(species.cue).speed * pitch
 	else
 		-- A missing cue must not take the whole world down; the creature remains visible.
 		warn(string.format("[wildlife] cue %s unavailable: %s", species.cue, tostring(sound)))
@@ -23379,6 +23674,12 @@ local function build_one(species: WildlifeData.Species, index: number): State?
 		index = index,
 		cueAt = os.clock() + species.cueInterval * (0.35 + index / species.count),
 		sound = sound,
+		progress = 0,
+		startleAt = -math.huge,
+		startleX = 0,
+		startleZ = 0,
+		pitch = pitch,
+		label = make_label(body, species, species.size * 1.35),
 	}
 	-- A scan is a cosmetic interaction: it plays the creature call and shows a toast.
 	-- The server owns the prompt, so a client cannot spawn or move the creature.
@@ -23403,27 +23704,74 @@ local function build_one(species: WildlifeData.Species, index: number): State?
 	return state
 end
 
-local function update(): ()
+-- Nearest player to a creature, plus the flat direction that points away from them.
+-- Players are walked once per creature; the roster is small (19 bodies) and this keeps
+-- the startle and the label on one shared read.
+local function nearest_player(position: Vector3): (number, Vector3)
+	local best = math.huge
+	local away = Vector3.zero
+	for _, other in Players:GetPlayers() do
+		local character = other.Character
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		if root and root:IsA("BasePart") then
+			local offset = position - root.Position
+			local distance = offset.Magnitude
+			if distance < best then
+				best = distance
+				local flat = Vector3.new(offset.X, 0, offset.Z)
+				away = if flat.Magnitude > 0.01 then flat.Unit else Vector3.zero
+			end
+		end
+	end
+	return best, away
+end
+
+local function update(delta: number): ()
+	local now = os.clock()
+	local step = math.clamp(delta, 0, 0.25)
 	for _, state in states do
 		local species = state.species
-		local elapsed = os.clock()
-		local point = placed(species, WildlifeData.orbit(species, state.index, elapsed))
+		-- A pause slows the travelling clock, so the creature stops where it stands and
+		-- resumes the same ring afterwards. The orbit helper itself is untouched.
+		state.progress += step * WildlifeData.pause_factor(species, state.index, now)
+		local point = placed(species, WildlifeData.orbit(species, state.index, state.progress))
 		local baseY = point.y + (if species.kind == "walker" then species.size * 0.88 else 0)
 		local position = Vector3.new(point.x, baseY, point.z)
-		local angle = species.phase + elapsed * species.speed / species.radius
+
+		local distance, away = nearest_player(position)
+		local sinceStartle = now - state.startleAt
+		local hop = WildlifeData.startle_hop(species, sinceStartle)
+		local scurry = WildlifeData.scurry(species, sinceStartle, state.startleX, state.startleZ)
+		position += Vector3.new(scurry.x, WildlifeData.hop(species, state.index, now) + hop, scurry.z)
+
+		local angle = species.phase + state.progress * species.speed / species.radius
 		local tangent = Vector3.new(-math.sin(angle), 0, math.cos(angle))
 		-- The primitive models put their head on local +Z. CFrame.lookAt aims its local
 		-- -Z at the target, so aim at the point behind the creature to face it forward.
-		local look = position - tangent
-		local cf = CFrame.lookAt(position, look)
+		local cf = CFrame.lookAt(position, position - tangent)
+		cf = cf * CFrame.Angles(0, 0, math.rad(WildlifeData.lean(species, state.index, now)))
 		if species.kind == "flyer" then
-			cf = cf * CFrame.Angles(0, 0, math.sin(elapsed * 1.7 + species.phase) * math.rad(12))
+			cf = cf * CFrame.Angles(0, 0, math.sin(now * 1.7 + species.phase) * math.rad(12))
 		end
 		state.model:PivotTo(cf)
 
-		if state.sound and elapsed >= state.cueAt then
+		-- A startle is a reaction, not a second call loop: one chirp, then a 2.6 s rest.
+		if distance <= WildlifeData.startle_radius(species) and sinceStartle > 2.6 then
+			state.startleAt = now
+			state.startleX = away.X
+			state.startleZ = away.Z
+			if state.sound then
+				state.sound:Play()
+				state.cueAt = now + species.cueInterval
+			end
+		end
+		if state.label then
+			state.label.Enabled = distance <= 26
+		end
+
+		if state.sound and now >= state.cueAt then
 			state.sound:Play()
-			state.cueAt = elapsed + species.cueInterval
+			state.cueAt = now + species.cueInterval
 		end
 	end
 end
@@ -23431,6 +23779,12 @@ end
 local Wildlife = {}
 
 function Wildlife.build(parent: Instance): Folder
+	-- A second build must not leave a duplicate roster moving in place. Tear the previous
+	-- folder down first; its prompts and labels go with it.
+	if folder and folder.Parent then
+		folder:Destroy()
+	end
+	states = {}
 	local built = Instance.new("Folder")
 	built.Name = "Wildlife"
 	built.Parent = parent
@@ -25997,10 +26351,13 @@ return ActionCamera
           <Properties>
             <string name="Name">ArcadeHUD</string>
             <string name="Source"><![CDATA[--!strict
--- A compact arcade strip under the existing stats panel: LUCK, DEPTH and STREAK.
--- It never draws in the middle of the screen and it hides while a rare reveal or a
--- cutscene runs. All numbers are local copies of server attributes; this module
--- writes nothing back.
+-- The arcade stats rail. One bold block in the lower-left, beside the depth map: the
+-- multiplier and luck a player watches while mining, the gem total with its live rate,
+-- the collection counter and the current depth run. Every number is a local copy of a
+-- server attribute; this module writes nothing back.
+--
+-- The rail never covers the centre of the screen and it hides while a reveal or a
+-- cutscene runs, because those own the frame.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -26008,8 +26365,7 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
-local Atlas = require(Shared:WaitForChild("Atlas"))
-local Configs = require(Shared:WaitForChild("Configs"))
+local Mining = require(Shared:WaitForChild("Mining"))
 local Showcase = require(Shared:WaitForChild("Showcase"))
 
 local player = Players.LocalPlayer
@@ -26017,10 +26373,11 @@ local playerGui = player:WaitForChild("PlayerGui")
 
 local ArcadeHUD = {}
 
-type Chip = {
+type Tile = {
 	frame: Frame,
 	value: TextLabel,
 	label: TextLabel,
+	sub: TextLabel?,
 	stroke: UIStroke,
 	scale: UIScale,
 	tween: NumberValue,
@@ -26029,20 +26386,27 @@ type Chip = {
 local started = false
 local screen: ScreenGui? = nil
 local root: Frame? = nil
-local reachLabel: TextLabel? = nil
-local reachFill: Frame? = nil
-local luckChip: Chip? = nil
-local depthChip: Chip? = nil
-local streakChip: Chip? = nil
+local depthLabel: TextLabel? = nil
+local depthFill: Frame? = nil
+local depthTrack: Frame? = nil
+local partyRow: Frame? = nil
+local powerTile: Tile? = nil
+local luckTile: Tile? = nil
+local gemsTile: Tile? = nil
+local collectionTile: Tile? = nil
 local connections: { RBXScriptConnection } = {}
-local streak = 0
-local lastFindClock = 0
-local lastSerial = 0
 local hudEnabled = false
 
-local INK = Color3.fromRGB(10, 14, 24)
-local MUTED = Color3.fromRGB(150, 175, 190)
-local WHITE = Color3.fromRGB(238, 244, 248)
+-- Gem rate is measured from the attribute itself, so it costs one number per change and
+-- no server work. The window is smoothed so one big vein does not spike the readout.
+local lastGems = -1
+local lastGemsAt = 0
+local gemRate = 0
+
+local INK = Color3.fromRGB(8, 11, 20)
+local MUTED = Color3.fromRGB(150, 172, 190)
+local WHITE = Color3.fromRGB(242, 247, 252)
+local GOLD = Color3.fromRGB(255, 206, 92)
 
 local function connect(signal: RBXScriptSignal, handler: (...any) -> ()): ()
 	table.insert(connections, signal:Connect(handler))
@@ -26060,47 +26424,71 @@ local function number_attribute(name: string, fallback: number): number
 	return fallback
 end
 
-local function make_chip(parent: Instance, name: string, x: number, width: number): Chip
+local function text_attribute(name: string, fallback: string): string
+	local value = player:GetAttribute(name)
+	if typeof(value) == "string" and value ~= "" then
+		return value
+	end
+	return fallback
+end
+
+local function make_tile(parent: Frame, name: string, x: number, width: number, accent: Color3): Tile
 	local frame = Instance.new("Frame")
 	frame.Name = name
 	frame.Position = UDim2.fromOffset(x, 0)
-	frame.Size = UDim2.fromOffset(width, 40)
+	frame.Size = UDim2.fromOffset(width, 50)
 	frame.BackgroundColor3 = INK
-	frame.BackgroundTransparency = 0.18
+	frame.BackgroundTransparency = 0.1
 	frame.BorderSizePixel = 0
 	frame.Parent = parent
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, 10)
 	corner.Parent = frame
 	local stroke = Instance.new("UIStroke")
-	stroke.Color = MUTED
-	stroke.Transparency = 0.6
-	stroke.Thickness = 1
+	stroke.Color = accent
+	stroke.Transparency = 0.55
+	stroke.Thickness = 2
 	stroke.Parent = frame
 	local scale = Instance.new("UIScale")
 	scale.Parent = frame
+
 	local label = Instance.new("TextLabel")
-	label.Name = "ChipName"
-	label.Position = UDim2.fromOffset(9, 3)
-	label.Size = UDim2.new(1, -12, 0, 12)
+	label.Name = "TileName"
+	label.Position = UDim2.fromOffset(9, 2)
+	label.Size = UDim2.new(1, -14, 0, 11)
 	label.BackgroundTransparency = 1
 	label.Font = Enum.Font.GothamBold
 	label.Text = name
-	label.TextColor3 = MUTED
-	label.TextSize = 9
+	label.TextColor3 = accent
+	label.TextSize = 10
 	label.TextXAlignment = Enum.TextXAlignment.Left
 	label.Parent = frame
+
 	local value = Instance.new("TextLabel")
-	value.Name = "ChipValue"
-	value.Position = UDim2.fromOffset(9, 15)
-	value.Size = UDim2.new(1, -12, 0, 21)
+	value.Name = "TileValue"
+	value.Position = UDim2.fromOffset(8, 13)
+	value.Size = UDim2.new(1, -14, 0, 24)
 	value.BackgroundTransparency = 1
-	value.Font = Enum.Font.GothamBold
+	value.Font = Enum.Font.GothamBlack
 	value.Text = "—"
 	value.TextColor3 = WHITE
-	value.TextSize = 15
+	value.TextSize = 20
 	value.TextXAlignment = Enum.TextXAlignment.Left
 	value.Parent = frame
+
+	local sub = Instance.new("TextLabel")
+	sub.Name = "TileSub"
+	sub.AnchorPoint = Vector2.new(0, 1)
+	sub.Position = UDim2.new(0, 9, 1, -3)
+	sub.Size = UDim2.fromOffset(width - 16, 11)
+	sub.BackgroundTransparency = 1
+	sub.Font = Enum.Font.GothamMedium
+	sub.Text = ""
+	sub.TextColor3 = MUTED
+	sub.TextSize = 9
+	sub.TextXAlignment = Enum.TextXAlignment.Left
+	sub.Parent = frame
+
 	local tween = Instance.new("NumberValue")
 	tween.Value = 0
 	tween.Parent = frame
@@ -26108,97 +26496,204 @@ local function make_chip(parent: Instance, name: string, x: number, width: numbe
 		frame = frame,
 		value = value,
 		label = label,
+		sub = sub,
 		stroke = stroke,
 		scale = scale,
 		tween = tween,
 	}
 end
 
-local function pop(chip: Chip): ()
-	chip.scale.Scale = 1.09
-	TweenService:Create(chip.scale, TweenInfo.new(0.24, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+local function pop(tile: Tile): ()
+	tile.scale.Scale = 1.12
+	TweenService:Create(tile.scale, TweenInfo.new(0.26, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
 end
 
-local function animate(chip: Chip, value: number, format: (number) -> string): ()
-	if math.abs(chip.tween.Value - value) < 0.005 then
-		chip.value.Text = format(value)
+local function animate(tile: Tile, target: number, format: (number) -> string): ()
+	if math.abs(tile.tween.Value - target) < 0.005 then
+		if tile.value.Text ~= format(target) then
+			tile.value.Text = format(target)
+		end
 		return
 	end
-	TweenService:Create(chip.tween, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-		Value = value,
+	-- Snap a long jump so a huge vein lands instead of scrolling for half a second.
+	local distance = math.abs(tile.tween.Value - target)
+	tile.tween.Value = if distance > 100000 then target else tile.tween.Value
+	TweenService:Create(tile.tween, TweenInfo.new(0.42, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
+		Value = target,
 	}):Play()
-	pop(chip)
+	pop(tile)
+end
+
+local function format_short(value: number): string
+	local rounded = math.floor(math.abs(value) + 0.5)
+	if rounded >= 1e9 then
+		return string.format("%.2fB", value / 1e9)
+	elseif rounded >= 1e6 then
+		return string.format("%.2fM", value / 1e6)
+	elseif rounded >= 1e4 then
+		return string.format("%.1fK", value / 1e3)
+	end
+	return Showcase.group_int(value)
+end
+
+local function set_power(power: number): ()
+	local tile = powerTile
+	if not tile then
+		return
+	end
+	local chain = number_attribute("MineChain", 0)
+	local hot = chain >= 3
+	tile.stroke.Color = if hot then GOLD else rgb({ 122, 220, 190 })
+	tile.stroke.Transparency = if hot then 0.15 else 0.5
+	animate(tile, power, function(value: number): string
+		return string.format("x%.2f", value)
+	end)
+	if tile.sub then
+		tile.sub.Text = if hot then string.format("RESONANCE x%d", math.floor(chain)) else "MINING POWER"
+		tile.sub.TextColor3 = if hot then GOLD else MUTED
+	end
 end
 
 local function set_luck(luck: number): ()
-	local chip = luckChip
-	if not chip then
+	local tile = luckTile
+	if not tile then
 		return
 	end
 	local tier = Showcase.luck_tier(luck)
-	local color = rgb(tier.color)
-	chip.stroke.Color = color
-	chip.stroke.Transparency = 0.25
-	chip.label.TextColor3 = color
-	chip.label.Text = string.upper(if tier.label == "FOUND" then "STEADY" else tier.label) .. " LUCK"
-	animate(chip, luck, function(value: number): string
+	local accent = rgb(tier.color)
+	tile.stroke.Color = accent
+	tile.stroke.Transparency = 0.2
+	tile.label.TextColor3 = accent
+	tile.label.Text = string.upper(if tier.label == "FOUND" then "NORMAL" else tier.label)
+	animate(tile, luck, function(value: number): string
 		return string.format("x%.2f", value)
 	end)
+	if tile.sub then
+		tile.sub.Text = string.format("1 IN %d", math.max(1, math.floor(Showcase.one_in("Rare", Mining.weights(), luck))))
+	end
+end
+
+local function set_gems(gems: number): ()
+	local tile = gemsTile
+	if not tile then
+		return
+	end
+	local now = os.clock()
+	if lastGems >= 0 and now - lastGemsAt > 0.4 and gems > lastGems then
+		local instant = (gems - lastGems) / math.max(0.2, now - lastGemsAt) * 60
+		gemRate = if gemRate <= 0 then instant else gemRate * 0.55 + instant * 0.45
+	end
+	if gems ~= lastGems then
+		lastGems = gems
+		lastGemsAt = now
+	end
+	animate(tile, gems, format_short)
+	if tile.sub then
+		tile.sub.Text = if gemRate >= 1 then string.format("+%s/m", format_short(gemRate)) else "GEMS"
+		tile.sub.TextColor3 = if gemRate >= 1 then Color3.fromRGB(140, 240, 200) else MUTED
+	end
+end
+
+local function set_collection(found: number, total: number): ()
+	local tile = collectionTile
+	if not tile then
+		return
+	end
+	tile.value.Text = string.format("%d/%d", math.floor(found), math.floor(total))
+	if tile.sub then
+		tile.sub.Text = "MUSES"
+	end
 end
 
 local function set_depth(depth: number): ()
-	local chip = depthChip
-	if not chip then
-		return
-	end
-	chip.stroke.Color = if depth >= 100 then Color3.fromRGB(255, 140, 96) else MUTED
-	chip.stroke.Transparency = if depth >= 100 then 0.35 else 0.6
-	animate(chip, depth, function(value: number): string
-		return string.format("%dm", math.floor(value))
-	end)
-end
-
-local function set_reach(pickaxe: number): ()
-	local label = reachLabel
+	local label = depthLabel
 	if not label then
 		return
 	end
-	local nextGate: any = nil
-	for _, territory in Atlas.list() do
-		if territory.level > pickaxe and (nextGate == nil or territory.level < nextGate.level) then
-			nextGate = territory
-		end
-	end
-	if nextGate then
-		label.Text = string.format("REACH %dm   ·   NEXT Lv %d %s", Configs.mineRange, nextGate.level, string.upper(nextGate.name))
-	else
-		label.Text = string.format("REACH %dm   ·   ALL GATES OPEN", Configs.mineRange)
-	end
-	if reachFill then
-		local target = if nextGate then math.clamp(pickaxe / nextGate.level, 0, 1) else 1
-		TweenService:Create(reachFill, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+	local zoneName = text_attribute("DepthName", text_attribute("TerritoryName", "VERDANT REACH"))
+	-- The bar fills over the first 500 m of descent, which covers the Cinder tiers a
+	-- player reaches in a normal session. Below that it stays full and the number leads.
+	local target = math.clamp(depth / 500, 0, 1)
+	label.Text = string.format("DEPTH %dm   ·   %s", math.floor(depth), string.upper(zoneName))
+	if depthFill and depthTrack then
+		TweenService:Create(depthFill, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 			Size = UDim2.fromScale(target, 1),
 		}):Play()
 	end
 end
 
-local function set_streak(count: number): ()
-	local chip = streakChip
-	if not chip then
+local function clear_party(): ()
+	local row = partyRow
+	if not row then
 		return
 	end
-	if count <= 1 then
-		chip.value.Text = "—"
-		chip.stroke.Color = MUTED
-		chip.stroke.Transparency = 0.7
+	for _, child in row:GetChildren() do
+		if child:IsA("Frame") then
+			child:Destroy()
+		end
+	end
+end
+
+-- The party quick-bar mirrors the deck the server already published. It is read-only:
+-- the full party editor and its summon buttons live in the deck panel.
+local function set_party(): ()
+	local row = partyRow
+	if not row then
 		return
 	end
-	local tier = Showcase.tier_for_rarity(if count >= 8 then "Transcendent" elseif count >= 5 then "Legendary" elseif count >= 3 then "Epic" else "Rare")
-	chip.stroke.Color = rgb(tier.color)
-	chip.stroke.Transparency = 0.2
-	chip.label.TextColor3 = rgb(tier.color)
-	chip.value.Text = string.format("x%d", count)
-	pop(chip)
+	clear_party()
+	local deck = player:GetAttribute("DeckData")
+	local slot = 0
+	if typeof(deck) == "string" then
+		for id in string.gmatch(deck, "[^,]+") do
+			local gem = Mining.by_id(id)
+			if gem and slot < 3 then
+				local tier = Showcase.tier_for_rarity(gem.rarity)
+				local pip = Instance.new("Frame")
+				pip.Name = "Party" .. (slot + 1)
+				pip.Position = UDim2.fromOffset(slot * 24, 0)
+				pip.Size = UDim2.fromOffset(20, 20)
+				pip.BackgroundColor3 = rgb(gem.color)
+				pip.BackgroundTransparency = 0.15
+				pip.BorderSizePixel = 0
+				pip.Parent = row
+				local corner = Instance.new("UICorner")
+				corner.CornerRadius = UDim.new(1, 0)
+				corner.Parent = pip
+				local stroke = Instance.new("UIStroke")
+				stroke.Color = rgb(tier.color)
+				stroke.Thickness = 2
+				stroke.Transparency = 0.15
+				stroke.Parent = pip
+				local initial = Instance.new("TextLabel")
+				initial.Size = UDim2.fromScale(1, 1)
+				initial.BackgroundTransparency = 1
+				initial.Font = Enum.Font.GothamBlack
+				initial.Text = string.sub(string.upper(gem.name), 1, 1)
+				initial.TextColor3 = INK
+				initial.TextSize = 11
+				initial.Parent = pip
+				slot += 1
+			end
+		end
+	end
+	for index = slot + 1, 3 do
+		local empty = Instance.new("Frame")
+		empty.Name = "PartyEmpty" .. index
+		empty.Position = UDim2.fromOffset((index - 1) * 24, 0)
+		empty.Size = UDim2.fromOffset(20, 20)
+		empty.BackgroundColor3 = INK
+		empty.BackgroundTransparency = 0.2
+		empty.BorderSizePixel = 0
+		empty.Parent = row
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(1, 0)
+		corner.Parent = empty
+		local stroke = Instance.new("UIStroke")
+		stroke.Color = MUTED
+		stroke.Transparency = 0.7
+		stroke.Parent = empty
+	end
 end
 
 local function refresh_visible(): ()
@@ -26225,25 +26720,23 @@ function ArcadeHUD.start(): ()
 	screen.Parent = playerGui
 
 	root = Instance.new("Frame")
-	root.Name = "Chips"
-	-- Bottom-left, beside the depth map: the top-left card already owns the primary
-	-- stats, so the secondary chips stay out of the first-person view.
+	root.Name = "Rail"
+	-- Bottom-left, above the depth map and the chat line, so the centre stays clear.
 	root.AnchorPoint = Vector2.new(0, 1)
-	root.Position = UDim2.new(0, 118, 1, -46)
-	root.Size = UDim2.fromOffset(300, 66)
+	root.Position = UDim2.new(0, 150, 1, -62)
+	root.Size = UDim2.fromOffset(452, 94)
 	root.BackgroundTransparency = 1
 	root.Visible = false
 	root.Parent = screen
 
-	-- Shrink the block on narrow screens so the STREAK chip and reach bar stay on
-	-- screen on a phone, while a desktop keeps the full 300 px rail.
 	local uiScale = Instance.new("UIScale")
 	uiScale.Name = "ResponsiveScale"
 	uiScale.Parent = root
 	local function fit_scale(): ()
 		local camera = workspace.CurrentCamera
-		local viewportWidth = if camera then camera.ViewportSize.X else 1280
-		uiScale.Scale = math.clamp(viewportWidth / 1600, 0.72, 1)
+		local viewport = if camera then camera.ViewportSize else Vector2.new(1280, 720)
+		local fit = math.min(viewport.X / 1700, viewport.Y / 900)
+		uiScale.Scale = math.clamp(fit, 0.66, 1.05)
 	end
 	fit_scale()
 	local camera = workspace.CurrentCamera
@@ -26251,91 +26744,103 @@ function ArcadeHUD.start(): ()
 		connect(camera:GetPropertyChangedSignal("ViewportSize"), fit_scale)
 	end
 
-	reachLabel = Instance.new("TextLabel")
-	reachLabel.Name = "Reach"
-	reachLabel.Position = UDim2.fromOffset(2, 42)
-	reachLabel.Size = UDim2.fromOffset(300, 12)
-	reachLabel.BackgroundTransparency = 1
-	reachLabel.Font = Enum.Font.GothamBold
-	reachLabel.Text = string.format("REACH %dm", Configs.mineRange)
-	reachLabel.TextColor3 = MUTED
-	reachLabel.TextSize = 9
-	reachLabel.TextXAlignment = Enum.TextXAlignment.Left
-	reachLabel.Parent = root
+	powerTile = make_tile(root, "MULTIPLIER", 0, 130, Color3.fromRGB(122, 220, 190))
+	luckTile = make_tile(root, "NORMAL", 134, 96, Color3.fromRGB(70, 232, 255))
+	gemsTile = make_tile(root, "GEMS", 234, 132, GOLD)
+	collectionTile = make_tile(root, "COLLECTION", 370, 82, Color3.fromRGB(255, 92, 214))
 
-	local reachTrack = Instance.new("Frame")
-	reachTrack.Name = "ReachTrack"
-	reachTrack.Position = UDim2.fromOffset(2, 58)
-	reachTrack.Size = UDim2.fromOffset(300, 4)
-	reachTrack.BackgroundColor3 = INK
-	reachTrack.BackgroundTransparency = 0.15
-	reachTrack.BorderSizePixel = 0
-	reachTrack.Parent = root
+	depthLabel = Instance.new("TextLabel")
+	depthLabel.Name = "Depth"
+	depthLabel.Position = UDim2.fromOffset(2, 54)
+	depthLabel.Size = UDim2.fromOffset(296, 12)
+	depthLabel.BackgroundTransparency = 1
+	depthLabel.Font = Enum.Font.GothamBold
+	depthLabel.Text = "DEPTH 0m"
+	depthLabel.TextColor3 = MUTED
+	depthLabel.TextSize = 10
+	depthLabel.TextXAlignment = Enum.TextXAlignment.Left
+	depthLabel.Parent = root
+
+	depthTrack = Instance.new("Frame")
+	depthTrack.Name = "DepthTrack"
+	depthTrack.Position = UDim2.fromOffset(2, 68)
+	depthTrack.Size = UDim2.fromOffset(296, 7)
+	depthTrack.BackgroundColor3 = INK
+	depthTrack.BackgroundTransparency = 0.15
+	depthTrack.BorderSizePixel = 0
+	depthTrack.Parent = root
 	local trackCorner = Instance.new("UICorner")
 	trackCorner.CornerRadius = UDim.new(1, 0)
-	trackCorner.Parent = reachTrack
+	trackCorner.Parent = depthTrack
 
-	reachFill = Instance.new("Frame")
-	reachFill.Name = "ReachFill"
-	reachFill.Size = UDim2.fromScale(0, 1)
-	reachFill.BackgroundColor3 = Color3.fromRGB(122, 220, 190)
-	reachFill.BorderSizePixel = 0
-	reachFill.Parent = reachTrack
+	depthFill = Instance.new("Frame")
+	depthFill.Name = "DepthFill"
+	depthFill.Size = UDim2.fromScale(0, 1)
+	depthFill.BackgroundColor3 = Color3.fromRGB(122, 220, 190)
+	depthFill.BorderSizePixel = 0
+	depthFill.Parent = depthTrack
 	local fillCorner = Instance.new("UICorner")
 	fillCorner.CornerRadius = UDim.new(1, 0)
-	fillCorner.Parent = reachFill
+	fillCorner.Parent = depthFill
 
-	luckChip = make_chip(root, "LUCK", 0, 112)
-	depthChip = make_chip(root, "DEPTH", 118, 82)
-	streakChip = make_chip(root, "STREAK", 206, 94)
+	partyRow = Instance.new("Frame")
+	partyRow.Name = "Party"
+	partyRow.AnchorPoint = Vector2.new(0, 0)
+	partyRow.Position = UDim2.new(0, 310, 0, 52)
+	partyRow.Size = UDim2.fromOffset(76, 22)
+	partyRow.BackgroundTransparency = 1
+	partyRow.Parent = root
 
-	-- The NumberValue is the single source for the digits, so a tween and an attribute
-	-- change cannot fight over the text.
-	local function bind(chip: Chip, format: (number) -> string)
-		chip.tween.Changed:Connect(function()
-			chip.value.Text = format(chip.tween.Value)
+	local function bind(tile: Tile, format: (number) -> string)
+		tile.tween.Changed:Connect(function()
+			tile.value.Text = format(tile.tween.Value)
 		end)
 	end
-	bind(luckChip, function(value: number): string
-		return string.format("x%.2f", value)
-	end)
-	bind(depthChip, function(value: number): string
-		return string.format("%dm", math.floor(value))
-	end)
+	if powerTile then
+		bind(powerTile, function(value: number): string
+			return string.format("x%.2f", value)
+		end)
+	end
+	if luckTile then
+		bind(luckTile, function(value: number): string
+			return string.format("x%.2f", value)
+		end)
+	end
+	if gemsTile then
+		bind(gemsTile, format_short)
+	end
 
+	connect(player:GetAttributeChangedSignal("Power"), function()
+		set_power(number_attribute("Power", 1))
+	end)
+	connect(player:GetAttributeChangedSignal("MineChain"), function()
+		set_power(number_attribute("Power", 1))
+	end)
 	connect(player:GetAttributeChangedSignal("LuckBonus"), function()
 		set_luck(number_attribute("LuckBonus", 1))
+	end)
+	connect(player:GetAttributeChangedSignal("Gems"), function()
+		set_gems(number_attribute("Gems", 0))
 	end)
 	connect(player:GetAttributeChangedSignal("DepthLevel"), function()
 		set_depth(number_attribute("DepthLevel", 0))
 	end)
-	connect(player:GetAttributeChangedSignal("Pickaxe"), function()
-		set_reach(number_attribute("Pickaxe", 1))
+	connect(player:GetAttributeChangedSignal("DepthName"), function()
+		set_depth(number_attribute("DepthLevel", 0))
 	end)
+	connect(player:GetAttributeChangedSignal("TerritoryName"), function()
+		set_depth(number_attribute("DepthLevel", 0))
+	end)
+	connect(player:GetAttributeChangedSignal("CollectionAll"), function()
+		set_collection(number_attribute("CollectionAll", 0), number_attribute("CollectionAllTotal", 12))
+	end)
+	connect(player:GetAttributeChangedSignal("CollectionAllTotal"), function()
+		set_collection(number_attribute("CollectionAll", 0), number_attribute("CollectionAllTotal", 12))
+	end)
+	connect(player:GetAttributeChangedSignal("DeckData"), set_party)
+	connect(player:GetAttributeChangedSignal("CardData"), set_party)
 	connect(player:GetAttributeChangedSignal("RevealActive"), refresh_visible)
 	connect(player:GetAttributeChangedSignal("CutsceneActive"), refresh_visible)
-	connect(player:GetAttributeChangedSignal("LastFindEvent"), function()
-		local raw = player:GetAttribute("LastFindEvent")
-		if typeof(raw) ~= "string" then
-			return
-		end
-		local serial = tonumber(string.match(raw, "^(%d+)|") or "")
-		if not serial or serial == lastSerial then
-			return
-		end
-		lastSerial = serial
-		streak += 1
-		lastFindClock = os.clock()
-		set_streak(streak)
-	end)
-
-	-- One cheap heartbeat only resets the streak; it does no other work.
-	connect(RunService.Heartbeat, function()
-		if streak > 0 and os.clock() - lastFindClock > 9 then
-			streak = 0
-			set_streak(0)
-		end
-	end)
 
 	if hud and hud:IsA("ScreenGui") then
 		hudEnabled = hud.Enabled
@@ -26345,21 +26850,36 @@ function ArcadeHUD.start(): ()
 		end)
 	end
 
-	-- Populate before the panel appears so the first numbers do not ease from zero.
+	-- Populate before the rail appears, so the first numbers never ease up from zero.
+	set_power(number_attribute("Power", 1))
 	set_luck(number_attribute("LuckBonus", 1))
+	set_gems(number_attribute("Gems", 0))
 	set_depth(number_attribute("DepthLevel", 0))
-	if luckChip then
-		luckChip.tween.Value = number_attribute("LuckBonus", 1)
+	set_collection(number_attribute("CollectionAll", 0), number_attribute("CollectionAllTotal", 12))
+	set_party()
+	if powerTile then
+		powerTile.tween.Value = number_attribute("Power", 1)
 	end
-	if depthChip then
-		depthChip.tween.Value = number_attribute("DepthLevel", 0)
+	if luckTile then
+		luckTile.tween.Value = number_attribute("LuckBonus", 1)
 	end
-	set_reach(number_attribute("Pickaxe", 1))
-	if reachFill then
-		reachFill.Size = UDim2.fromScale(0, 1)
+	if gemsTile then
+		gemsTile.tween.Value = number_attribute("Gems", 0)
 	end
-	set_streak(0)
 	refresh_visible()
+
+	-- A gentle idle pulse on the gem total keeps the rail alive between finds without
+	-- touching the layout or the other numbers.
+	connect(RunService.Heartbeat, function()
+		local tile = gemsTile
+		if not tile or not root or not root.Visible then
+			return
+		end
+		if gemRate > 0 and os.clock() - lastGemsAt > 6 then
+			gemRate = 0
+			set_gems(number_attribute("Gems", 0))
+		end
+	end)
 end
 
 function ArcadeHUD.stop(): ()
@@ -26373,9 +26893,14 @@ function ArcadeHUD.stop(): ()
 		screen = nil
 	end
 	root = nil
-	luckChip = nil
-	depthChip = nil
-	streakChip = nil
+	powerTile = nil
+	luckTile = nil
+	gemsTile = nil
+	collectionTile = nil
+	depthLabel = nil
+	depthFill = nil
+	depthTrack = nil
+	partyRow = nil
 end
 
 return ArcadeHUD
@@ -29520,6 +30045,7 @@ local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared") :: Folder
 local Juice = require(Shared:WaitForChild("Juice"))
+local SoundAssets = require(Shared:WaitForChild("SoundAssets"))
 local ActionCamera = require(script.Parent:WaitForChild("ActionCamera"))
 
 local player = Players.LocalPlayer
@@ -29558,6 +30084,8 @@ flashGradient.Parent = flash
 local HitFeedback = {}
 local lastSerial = ""
 local connection: RBXScriptConnection? = nil
+-- Live strike sounds, so stopping the module mid-run cannot leave one playing forever.
+local sounds: { Sound } = {}
 
 local function material_color(material: string): Color3
 	local cue = Juice.material_cue(material)
@@ -29569,6 +30097,46 @@ local function material_color(material: string): Color3
 		return Color3.fromRGB(255, 108, 70)
 	end
 	return Color3.fromRGB(246, 210, 160)
+end
+
+-- One short light per strike, in the material colour, gone in a quarter second. It is
+-- local, so a busy vein costs the server nothing and every player sees their own flash.
+local function strike_light(anchor: BasePart, color: Color3, power: number, rarity: string): ()
+	local light = Instance.new("PointLight")
+	light.Name = "StrikeLight"
+	light.Color = color
+	light.Brightness = math.clamp(1.6 + power * 0.35, 1.6, 4.2)
+	light.Range = math.clamp(10 + power * 1.2, 10, 26)
+	light.Shadows = false
+	light.Parent = anchor
+	local life = Juice.light_lifetime(rarity)
+	TweenService:Create(light, TweenInfo.new(life, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Brightness = 0 }):Play()
+	task.delay(life + 0.02, function()
+		if light.Parent then
+			light:Destroy()
+		end
+	end)
+end
+
+-- A short material sound at the strike point, pitched per hit from the strike serial so
+-- a run of swings does not sound like one sample on loop.
+local function strike_sound(anchor: BasePart, serial: number, power: number): ()
+	local cue = SoundAssets.cue("PickaxeImpact")
+	local sound = Instance.new("Sound")
+	sound.Name = "StrikeSound"
+	sound.SoundId = cue.id
+	sound.Volume = math.clamp(cue.volume * (0.75 + power * 0.08), 0.15, 1)
+	sound.PlaybackSpeed = Juice.pitch(serial * 7 + 3)
+	sound.RollOffMaxDistance = cue.maxDistance or 48
+	sound.RollOffMode = Enum.RollOffMode.InverseTapered
+	sound.Parent = anchor
+	sound:Play()
+	table.insert(sounds, sound)
+	task.delay(2.5, function()
+		if sound.Parent then
+			sound:Destroy()
+		end
+	end)
 end
 
 local function impact_glyph(position: Vector3, power: number, material: string, rarity: string)
@@ -29656,6 +30224,26 @@ local function handle(event: string)
 	fade_flash(color, hitstop)
 	ActionCamera.shake(math.clamp(amplitude * 0.045, 0.015, 0.09), shake.duration, shake.frequency)
 	impact_glyph(Vector3.new(x, y, z), power, material, rarity)
+	-- The light and the sound hang on the same short-lived anchor the sparks use, so a
+	-- fast chain of hits cannot pile up parts in the world.
+	local anchor = Instance.new("Part")
+	anchor.Name = "StrikeAnchor"
+	anchor.Size = Vector3.new(0.1, 0.1, 0.1)
+	anchor.Transparency = 1
+	anchor.Anchored = true
+	anchor.CanCollide = false
+	anchor.CanQuery = false
+	anchor.CanTouch = false
+	anchor.CastShadow = false
+	anchor.Position = Vector3.new(x, y, z)
+	anchor.Parent = workspace
+	strike_light(anchor, color, power, rarity)
+	strike_sound(anchor, tonumber(serial) or 0, power)
+	task.delay(0.9, function()
+		if anchor.Parent then
+			anchor:Destroy()
+		end
+	end)
 end
 
 function HitFeedback.start()
@@ -29676,6 +30264,12 @@ function HitFeedback.stop()
 		connection:Disconnect()
 		connection = nil
 	end
+	for _, sound in sounds do
+		if sound.Parent then
+			sound:Destroy()
+		end
+	end
+	sounds = {}
 end
 
 return HitFeedback
@@ -33390,7 +33984,9 @@ local function build(gem: any, tier: Showcase.Tier): (ScreenGui, { [string]: any
 	screen.Name = "HiddenGemsReveal"
 	screen.ResetOnSpawn = false
 	screen.IgnoreGuiInset = true
-	screen.DisplayOrder = 55
+	-- Above every gameplay panel, so the scrim really owns the frame and the world
+	-- callouts behind it stop fighting the title.
+	screen.DisplayOrder = 120
 	screen.Parent = playerGui
 
 	local scrim = Instance.new("Frame")
@@ -33540,6 +34136,45 @@ local function build(gem: any, tier: Showcase.Tier): (ScreenGui, { [string]: any
 		table.insert(diceFaces, face)
 	end
 
+	-- The escalating ladder. It names the whole rarity run up front, then lights one rung
+	-- at a time as the climb rises, so a GODLY find is visible as the top of a ladder
+	-- instead of one isolated word.
+	local ladder = Instance.new("Frame")
+	ladder.Name = "Ladder"
+	ladder.AnchorPoint = Vector2.new(0.5, 0)
+	ladder.Position = UDim2.new(0.5, 0, 0, math.floor(-62 * scale))
+	ladder.Size = UDim2.fromOffset(math.floor(340 * scale), math.floor(18 * scale))
+	ladder.BackgroundTransparency = 1
+	ladder.ZIndex = 12
+	ladder.Parent = stack
+	local ladderChips: { TextLabel } = {}
+	local ladderNames = { "NORMAL", "LUCKY", "INSANE", "GODLY", "MIRACLE" }
+	for index = 1, 5 do
+		local chipLabel = Instance.new("TextLabel")
+		chipLabel.Name = "Rung" .. index
+		chipLabel.Position = UDim2.fromOffset(math.floor((index - 1) * 68 * scale), 0)
+		chipLabel.Size = UDim2.fromOffset(math.floor(62 * scale), math.floor(18 * scale))
+		chipLabel.BackgroundColor3 = INK
+		chipLabel.BackgroundTransparency = 0.55
+		chipLabel.BorderSizePixel = 0
+		chipLabel.Font = Enum.Font.GothamBlack
+		chipLabel.Text = ladderNames[index]
+		chipLabel.TextColor3 = MUTED
+		chipLabel.TextSize = math.floor(9 * scale)
+		chipLabel.TextTransparency = 1
+		chipLabel.ZIndex = 12
+		chipLabel.Parent = ladder
+		local chipCorner = Instance.new("UICorner")
+		chipCorner.CornerRadius = UDim.new(0, 5)
+		chipCorner.Parent = chipLabel
+		local chipStroke = Instance.new("UIStroke")
+		chipStroke.Color = color
+		chipStroke.Transparency = 0.8
+		chipStroke.Thickness = 1
+		chipStroke.Parent = chipLabel
+		table.insert(ladderChips, chipLabel)
+	end
+
 	local orb = Instance.new("Frame")
 	orb.Name = "Orb"
 	orb.AnchorPoint = Vector2.new(0.5, 0)
@@ -33659,7 +34294,7 @@ local function build(gem: any, tier: Showcase.Tier): (ScreenGui, { [string]: any
 	claim.BorderSizePixel = 0
 	claim.AutoButtonColor = false
 	claim.Font = Enum.Font.GothamBold
-	claim.Text = "CONTINUE"
+	claim.Text = "CLAIM  ›"
 	claim.TextColor3 = WHITE
 	claim.TextSize = math.floor(15 * scale)
 	claim.Visible = false
@@ -33698,6 +34333,7 @@ local function build(gem: any, tier: Showcase.Tier): (ScreenGui, { [string]: any
 		callout = callout,
 		orb = orb,
 		dice = diceFaces,
+		ladder = ladderChips,
 		orbStroke = orbStroke,
 		glyph = glyph,
 		orbScale = orbScale,
@@ -33723,7 +34359,7 @@ local function flash_badge(gem: any, tier: Showcase.Tier, targetOdds: number): (
 	screen.IgnoreGuiInset = true
 	-- Above the Field Guide (44), pickaxe flash (45) and scope (50), so a deep-table
 	-- badge is never hidden by a panel.
-	screen.DisplayOrder = 56
+	screen.DisplayOrder = 121
 	screen.Parent = playerGui
 
 	local frame = Instance.new("Frame")
@@ -33783,6 +34419,92 @@ local function flash_badge(gem: any, tier: Showcase.Tier, targetOdds: number): (
 	end)
 end
 
+-- The world half of the reveal: a beam on the seam that broke, a rim highlight on the
+-- player and a ground ring. Every instance lands in `fx`, and `close()` destroys them, so
+-- a skipped reveal cannot leave a light or a Highlight in the place.
+local function world_spotlight(position: Vector3, color: Color3, fx: { Instance }): ()
+	local beam = Instance.new("Part")
+	beam.Name = "RevealBeam"
+	beam.Shape = Enum.PartType.Cylinder
+	beam.Size = Vector3.new(46, 1.1, 1.1)
+	beam.CFrame = CFrame.new(position + Vector3.new(0, 26, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	beam.Color = color
+	beam.Material = Enum.Material.Neon
+	beam.Transparency = 0.78
+	beam.Anchored = true
+	beam.CanCollide = false
+	beam.CanQuery = false
+	beam.CanTouch = false
+	beam.CastShadow = false
+	beam.Parent = workspace
+	table.insert(fx, beam)
+
+	local halo = Instance.new("Part")
+	halo.Name = "RevealHalo"
+	halo.Shape = Enum.PartType.Cylinder
+	halo.Size = Vector3.new(46, 4.4, 4.4)
+	halo.CFrame = beam.CFrame
+	halo.Color = color
+	halo.Material = Enum.Material.Neon
+	halo.Transparency = 0.95
+	halo.Anchored = true
+	halo.CanCollide = false
+	halo.CanQuery = false
+	halo.CanTouch = false
+	halo.CastShadow = false
+	halo.Parent = workspace
+	table.insert(fx, halo)
+
+	local anchor = Instance.new("Part")
+	anchor.Name = "RevealLight"
+	anchor.Size = Vector3.new(0.2, 0.2, 0.2)
+	anchor.Transparency = 1
+	anchor.Anchored = true
+	anchor.CanCollide = false
+	anchor.CanQuery = false
+	anchor.CanTouch = false
+	anchor.CastShadow = false
+	anchor.CFrame = CFrame.new(position + Vector3.new(0, 1.4, 0))
+	anchor.Parent = workspace
+	table.insert(fx, anchor)
+	local light = Instance.new("PointLight")
+	light.Color = color
+	light.Brightness = 3.2
+	light.Range = 26
+	light.Parent = anchor
+
+	for index = 1, 14 do
+		local angle = (index - 1) / 14 * math.pi * 2
+		local segment = Instance.new("Part")
+		segment.Name = "RevealRing"
+		segment.Size = Vector3.new(0.22, 0.06, 0.9)
+		segment.CFrame = CFrame.new(position + Vector3.new(math.cos(angle) * 3.4, 0.12, math.sin(angle) * 3.4)) * CFrame.Angles(0, -angle, 0)
+		segment.Color = color
+		segment.Material = Enum.Material.Neon
+		segment.Transparency = 0.1
+		segment.Anchored = true
+		segment.CanCollide = false
+		segment.CanQuery = false
+		segment.CanTouch = false
+		segment.CastShadow = false
+		segment.Parent = workspace
+		table.insert(fx, segment)
+	end
+
+	local character = player.Character
+	if character then
+		local highlight = Instance.new("Highlight")
+		highlight.Name = "RevealRim"
+		highlight.Adornee = character
+		highlight.FillTransparency = 1
+		highlight.OutlineColor = color
+		highlight.OutlineTransparency = 0.05
+		highlight.DepthMode = Enum.HighlightDepthMode.Occluded
+		highlight.Parent = character
+		table.insert(fx, highlight)
+	end
+end
+
 local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 	-- A second rare find while one beat is open must not orphan the old screen: its
 	-- full-screen frame would keep swallowing clicks after the new one ends.
@@ -33797,6 +34519,15 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 	local screen, handles = build(gem, tier)
 	ui = screen
 	local color = rgb(tier.color)
+	-- World instances for this beat only; close() destroys them with the screen.
+	local fx: { Instance } = {}
+	local tiers = Showcase.tiers()
+	local reached = 1
+	for index, entry in tiers do
+		if entry.id == tier.id then
+			reached = index
+		end
+	end
 	local power = number_attribute("Power", 1)
 	local luck = number_attribute("LuckBonus", 1)
 	local depth = number_attribute("DepthLevel", 0)
@@ -33825,6 +34556,7 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 	local rays = handles.rays :: Frame
 	local orb = handles.orb :: Frame
 	local diceFaces = handles.dice :: { TextLabel }
+	local ladderChips = handles.ladder :: { TextLabel }
 	local glyph = handles.glyph :: TextLabel
 	local orbScale = handles.orbScale :: UIScale
 	local scale = handles.scale :: number
@@ -33864,6 +34596,12 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 			folder:Destroy()
 		end
 		audioFolder = nil
+		for _, instance in fx do
+			if instance.Parent then
+				instance:Destroy()
+			end
+		end
+		table.clear(fx)
 		local dying = screen
 		local scrimOut = TweenService:Create(scrim, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 			BackgroundTransparency = 1,
@@ -33924,14 +34662,27 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 			face.Text = tostring(((token + index) % 6) + 1)
 			face.TextColor3 = WHITE
 		end
+		-- A small skip pill, not a full-screen button: a full-screen TextButton swallows
+		-- the touch input a phone player needs to keep moving, and the brief says the
+		-- beat must never block movement.
 		local skip = Instance.new("TextButton")
 		skip.Name = "Skip"
-		skip.Size = UDim2.fromScale(1, 1)
-		skip.BackgroundTransparency = 1
-		skip.Text = ""
+		skip.AnchorPoint = Vector2.new(1, 0)
+		skip.Position = UDim2.new(1, -18, 0, 18)
+		skip.Size = UDim2.fromOffset(92, 32)
+		skip.BackgroundColor3 = INK
+		skip.BackgroundTransparency = 0.25
+		skip.BorderSizePixel = 0
 		skip.AutoButtonColor = false
-		skip.ZIndex = 11
+		skip.Font = Enum.Font.GothamBold
+		skip.Text = "SKIP  ›"
+		skip.TextColor3 = MUTED
+		skip.TextSize = 12
+		skip.ZIndex = 31
 		skip.Parent = screen
+		local skipCorner = Instance.new("UICorner")
+		skipCorner.CornerRadius = UDim.new(1, 0)
+		skipCorner.Parent = skip
 		skip.Activated:Connect(function()
 			close()
 		end)
@@ -33967,8 +34718,24 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 		local camera = workspace.CurrentCamera
 		local character = player.Character
 		local root = character and character:FindFirstChild("HumanoidRootPart")
+		-- The beam belongs on the seam that broke, not on the player. The server packs
+		-- that spot into LastFindSpot; the player's feet are only the fallback.
+		local spot = player:GetAttribute("LastFindSpot")
+		local spotPosition: Vector3? = nil
+		if typeof(spot) == "string" then
+			local sx, sy, sz = string.match(spot, "^([%-%d%.]+)|([%-%d%.]+)|([%-%d%.]+)$")
+			if sx and sy and sz then
+				spotPosition = Vector3.new(tonumber(sx) or 0, tonumber(sy) or 0, tonumber(sz) or 0)
+			end
+		end
+		if not spotPosition and root and root:IsA("BasePart") then
+			spotPosition = root.Position + Vector3.new(0, 2.2, 0)
+		end
+		if spotPosition then
+			world_burst(spotPosition, color)
+			world_spotlight(spotPosition, color, fx)
+		end
 		if root and root:IsA("BasePart") then
-			world_burst(root.Position + Vector3.new(0, 2.2, 0), color)
 			ActionCamera.focus_on(root.Position, 1.15)
 		end
 		if camera then
@@ -33979,11 +34746,16 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 	end
 
 	-- Anticipation. The odds climb with the eased curve; the stats climb with it.
+	-- The world is dimmed hard behind the stack. At 0.42 the station signs and the far
+	-- horizon read through the numbers; at 0.78 the arcade beat owns the frame.
 	TweenService:Create(scrim, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-		BackgroundTransparency = 0.42,
+		BackgroundTransparency = 0.78,
 	}):Play()
 	for _, label in { kicker, callout, tierLabel, oddsLabel, statsLabel } do
 		TweenService:Create(label, TweenInfo.new(0.28), { TextTransparency = 0 }):Play()
+	end
+	for _, chip in ladderChips do
+		TweenService:Create(chip, TweenInfo.new(0.28), { TextTransparency = 0 }):Play()
 	end
 	TweenService:Create(tierLabel, TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
 		TextSize = math.floor(50 * scale),
@@ -34013,6 +34785,18 @@ local function play(gem: any, tier: Showcase.Tier, target_odds: number): ()
 		local phase = if climb >= 1 then 3 elseif climb > 0.55 then 2 else 1
 		callout.Text = tier.callouts[math.clamp(phase, 1, #tier.callouts)]
 		callout.TextColor3 = color:Lerp(WHITE, climb * 0.6)
+		-- The rungs light in order, so the odds climb and the ladder climb together.
+		local lit = math.max(1, math.ceil(climb * reached))
+		for index, chip in ladderChips do
+			local on = index <= lit
+			chip.TextColor3 = if on then rgb(tiers[index].color) else MUTED
+			chip.BackgroundTransparency = if on then 0.05 else 0.55
+			if on and index == lit then
+				chip.TextSize = math.floor(10 * scale)
+			else
+				chip.TextSize = math.floor(9 * scale)
+			end
+		end
 		orbScale.Scale = 1 + math.sin(elapsed * 7) * 0.02 * (1 - climb)
 		if elapsed < 1.15 then
 			local spin = math.floor(elapsed * 14)

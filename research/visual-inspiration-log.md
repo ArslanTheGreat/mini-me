@@ -185,3 +185,119 @@ Each image was opened in this run and is stored in `projects/hidden-gems/art/ref
 - Seen: Snipe For Animals is one long valley with six zones: starting area, Savanna, Jungle, Desert, Snow and Swamp. Each zone has its own animals and a Range gate.
 - Takeaway: Keep one readable biome per zone and make the animal the bright focal object; do not copy the valley layout into the archipelago.
 - Maps to: S8 Snipe world read
+
+## v61 slice log — pass 1, "look and feel like the clips"
+
+### What was actually available
+
+The brief names `references/video_1.mp4`, `references/video_2.mp4` and `references/8696.jpg`.
+**Those files are not in this repository or this workspace.** `find` over the whole working
+tree returns no `video_1`, `video_2` or `8696`. I did not pretend to watch them.
+
+What the repo does carry, and what I looked at instead:
+
+- Frames I extracted myself with `.tools/ffmpeg` into
+  `projects/hidden-gems/captures/pass1/refstudy/`: 5 frames from
+  `art/hidden-gems-concept-teaser.gif`, 15 from `captures/playtest/reveal.mp4`, 9 from
+  `captures/showcase/reveal-timeline.mp4`.
+- Two real in-game reveals from the previous pass (`reveal-05`, `reveal-07`), the settled
+  state (`reveal-12`), the key art (`teaser-03`).
+- The reference stills in `art/refs/s1` (pickaxes) and `art/refs/s8` (Snipe icon/page,
+  amethyst), and the five pickaxe hero renders in `assets/original/pickaxes/`.
+
+### R-017 | image | the live reveal, before this pass
+- File: projects/hidden-gems/captures/pass1/refstudy/reveal-07.jpg
+- Evidence: viewed
+- Seen: A centred stack ("RARE VEIN SIGNAL", "GODLY", a ringed diamond orb, "1 IN 22",
+  "POWER x75.90 · LUCK x1.10 · DEPTH 0", "Halcyon", a LEGENDARY pill, CONTINUE). The scrim
+  is light, so the world's own station sign "GLASSWATER HARBO…" and a red rumour line read
+  straight through the middle of the numbers. The pickaxe fills the right third as a
+  mottled brown pole with three yellow bands; its head is above the frame.
+- Takeaway: the beat is legible but it competes with the world. Darken the world hard, keep
+  one focal object, and get the pickaxe head into frame.
+- Maps to: slice 1 reveal, slice 4 pickaxe
+
+### R-018 | image | the settled reveal
+- File: projects/hidden-gems/captures/pass1/refstudy/reveal-12.jpg
+- Evidence: viewed
+- Seen: After CONTINUE the HUD returns over flat cream buildings, a gold path and very
+  saturated teal grass; the same giant pole is in frame.
+- Takeaway: the hand-back is clean and needs no new beat. The world wants more contrast,
+  not more objects.
+- Maps to: slice 5 world read
+
+### R-019 | image | key art framing
+- File: projects/hidden-gems/captures/pass1/refstudy/teaser-03.jpg
+- Evidence: viewed
+- Seen: A purple-hooded original character on black, one rim light, a small type block
+  ("SABLE rare · 1.6x power") in the corner, and "CONCEPT ART — NOT GAMEPLAY" on the edge.
+- Takeaway: one subject, one light, one type block. The reveal should follow that rule.
+- Maps to: slice 1 framing
+
+### R-020 | image | Snipe icon
+- File: projects/hidden-gems/art/refs/s8/snipe-page.png
+- Evidence: viewed
+- Seen: A saturated green field, a flat blue sky, a red character oversized in the
+  foreground, and one bright focal object (the animal) inside a black scope ring.
+- Takeaway: complementary backdrop plus one bright subject. Do not add a second effect.
+- Maps to: slice 1 backdrop, slice 2 HUD contrast
+
+### R-021 | image | the old pickaxe renders
+- File: projects/hidden-gems/assets/original/pickaxes/starter-hero.png and void-hero.png
+- Evidence: viewed
+- Seen: A grey or teal faceted blob on a plain pole with three rings. No socket collar, no
+  wrap, no visible crystal core. It reads as a hammer head, not a pick.
+- Takeaway: rebuild the head as a lofted pick with a real point and adze, and put the core
+  in a bezel at the collar.
+- Maps to: slice 4 pickaxe (rebuilt in this pass; see the spec sheet)
+
+### R-022 | roblox
+- URL: https://allthings.how/snipe-for-animals-guide-how-luck-rolls-and-range-training-work
+- Evidence: viewed
+- Seen: On a hit, "three dice spinning across the screen. The counter starts at `Luck x1`
+  and climbs as the dice land." The result card shows name, size, rarity, odds in brackets
+  like `[1 in 60]`, and income. A `LUCKY SNIPE` banner with a `DETAILS` button stays at the
+  top of the screen. The next gate reads `DINO 2.51M / 10M`.
+- Takeaway: the climb is the show. Keep the dice, make the climbing multiplier and the odds
+  the two biggest numbers, and show the next gate as "current / target" rather than a label.
+- Maps to: slice 1 climb, slice 2 rail
+
+### R-023 | roblox
+- URL: https://cavecasualties.org/snipe-for-animals/
+- Evidence: viewed
+- Seen: Rarities run Common → Uncommon → Rare → Epic → Legendary → Mythic → Secret →
+  Ancient → Divine → Ethereal → Cosmic; the Animal Index tracks 162 animals; "Mystery
+  animals show as a black silhouette until they hatch"; badges exist for "rarer than 1 in
+  25,000" and "rarer than 1 in 1,000,000".
+- Takeaway: a public ladder is what makes one pull feel like a step, and the silhouette is a
+  deliberate beat before the reveal. Add a visible five-rung ladder and keep the "?" orb.
+- Maps to: slice 1 ladder + silhouette
+
+### R-024 | roblox
+- URL: https://snipeforanimalsguide.wiki/how-to-play
+- Evidence: excerpt only (search result)
+- Seen: The developer's five-line summary: snipe, keep, buy guns, train Range, reach new
+  areas; six players per server.
+- Takeaway: the loop must survive being said in five lines. Hidden Gems already reads that
+  way; the HUD should name the same five things.
+- Maps to: slice 2 rail
+
+### R-025 | github
+- URL: https://madstudioroblox.github.io/ProfileStore
+- Evidence: viewed (previous pass, R-014; unchanged)
+- Seen: A session lock plus a periodic save is the safe pattern for a profile store.
+- Takeaway: no change to the save path this pass. New client modules only read attributes.
+- Maps to: slice 1/2/3 (read-only clients)
+
+### Decisions this pass
+
+- Reveal scrim 0.42 → 0.78 and DisplayOrder 55 → 120: the world stops competing (R-017).
+- A five-rung ladder (NORMAL, LUCKY, INSANE, GODLY, MIRACLE) lights with the climb (R-023).
+- Dice and the "?" silhouette stay; the silhouette resolves at the burst (R-023).
+- Spotlight beam, ground ring and a rim Highlight on the player go on the seam that broke,
+  not on the camera (R-019, R-020).
+- Skip becomes a small pill at the top right, never a full-screen button, so touch movement
+  is never swallowed (R-019 rule: one subject, and nothing that takes control away).
+- HUD rail: four bold tiles (multiplier, luck, gems + rate, collection) plus a depth bar and
+  a three-pip party row; the next-gate readout is a number pair (R-022).
+- Veins become a shard cluster in rock jaws, tilted to the ground normal (R-017 world read).

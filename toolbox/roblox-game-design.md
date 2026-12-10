@@ -190,3 +190,22 @@ The loop has three nested time scales:
 - YouTube view counts and timestamps are point-in-time and approximate.
 - Reference images have different rights; they were studied, not copied.
 - No claim here is a substitute for a live playtest.
+
+## Pass 1 addendum (2026-12-10): reveal, HUD and world read
+
+Sources read in full this pass: the Snipe For Animals AllThingsHow luck-roll guide and the
+CaveCasualties wiki (both cited in `research/visual-inspiration-log.md` as R-022 and R-023).
+Both describe the same two presentation rules:
+
+1. **The climb is the content.** Three dice spin, a `Luck x1` counter climbs, and only then
+   does a result card show `[1 in 60]`. The number that moves is the hook.
+2. **A public ladder makes one pull a step.** Eleven rarities plus a 162-entry index mean a
+   player always knows what the next rung is, and a silhouette stands in for an unhatched
+   mystery.
+
+Applied to Hidden Gems in pass 1: a five-rung ladder in the reveal, a climbing multiplier
+and odds readout, a silhouette beat before the resolve, and four tiles in the HUD that name
+exactly what the loop adds (multiplier, luck, gems with rate, collection).
+
+Not copied: no Snipe art, layout, numbers, names, dice skin, banner or badge is reused. The
+dice were already in Hidden Gems' own reveal from an earlier pass.
