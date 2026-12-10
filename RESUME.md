@@ -10,7 +10,7 @@ Snapshot date: 2026-12-10.
 - Experience: https://www.roblox.com/games/10782124458 (Hidden Gems)
 - Place id `103313615111046`, universe id `10782124458`
 - Build **60** in this repo
-- Live place is version **240** (build 59) until build 60 is published
+- Live place is version **242** (build 60, rainbow run trail)
 - `scripts/check_resume.py` prints both numbers and checks them against the feed
 
 ## What is built

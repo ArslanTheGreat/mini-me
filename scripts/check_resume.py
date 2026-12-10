@@ -63,16 +63,16 @@ def main() -> int:
     if build_version != 60:
         fail("feed build_version is %s, expected 60" % build_version)
         errors += 1
-    if not isinstance(place_version, int) or place_version < 240:
-        fail("feed place_version is %s, expected 240 or later" % place_version)
+    if not isinstance(place_version, int) or place_version < 242:
+        fail("feed place_version is %s, expected 242 or later" % place_version)
         errors += 1
 
     checks = feed.get("checks") or []
-    if not any("place_version=240" in str(item) or "version 240" in str(item) for item in checks):
-        fail("the feed has no check line for place version 240")
+    if not any(("place version %d" % place_version) in str(item) for item in checks):
+        fail("the feed has no check line for place version %s" % place_version)
         errors += 1
     else:
-        print("ok   the feed records the v240 check")
+        print("ok   the feed records the v%d check" % place_version)
 
     if (ROOT / "RESUME.md").is_file():
         print("ok   RESUME.md is present")

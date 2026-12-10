@@ -2737,15 +2737,78 @@ Append-only mirror of `journal/ledger.db`. Each row is one sha256-chained ledger
 | 2026-12-10T07:29:10Z | overnight | roblox | action_failed | publish failed: Open Cloud returned HTTP 403: {"error":"no scope"} | `2f2294fabdaa` |
 | 2026-12-10T07:29:10Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmpt2zcut8a/artifacts/run/t01.md; build the place first | `f5636f1307c0` |
 | 2026-12-10T07:29:10Z | overnight | roblox | action_unsupported | no executor for gated action 'ad_spend'; supported: publish, upload | `3fdd399804d7` |
-| 2026-12-10T07:32:45Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmp2tuu3yuy/artifacts/run/t01.md; build the place first | `2b44cd9680d5` |
-| 2026-12-10T07:32:45Z | overnight | roblox | action_failed | publish failed: Open Cloud request failed: <urlopen error dns is down> | `efcc1e2465f7` |
-| 2026-12-10T07:32:45Z | overnight | roblox | action_unavailable | ROBLOX_UNIVERSE_ID must be a numeric id, got 'universe-name' | `67156eaccfae` |
-| 2026-12-10T07:32:45Z | overnight | roblox | action_failed | publish failed: Open Cloud returned HTTP 403: {"error":"no scope"} | `50c23fdd7610` |
-| 2026-12-10T07:32:45Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmp0as2gler/artifacts/run/t01.md; build the place first | `8f3e2a6ddfa2` |
-| 2026-12-10T07:32:45Z | overnight | roblox | action_unsupported | no executor for gated action 'ad_spend'; supported: publish, upload | `37dd0b23bcad` |
-| 2026-12-10T07:37:54Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmpbwgn6bkk/artifacts/run/t01.md; build the place first | `eec645334939` |
-| 2026-12-10T07:37:54Z | overnight | roblox | action_failed | publish failed: Open Cloud request failed: <urlopen error dns is down> | `25aed488a57a` |
-| 2026-12-10T07:37:54Z | overnight | roblox | action_unavailable | ROBLOX_UNIVERSE_ID must be a numeric id, got 'universe-name' | `bde9200e39cd` |
-| 2026-12-10T07:37:54Z | overnight | roblox | action_failed | publish failed: Open Cloud returned HTTP 403: {"error":"no scope"} | `c4d706592ddd` |
-| 2026-12-10T07:37:54Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmp_4ejmcz8/artifacts/run/t01.md; build the place first | `172dd2979e58` |
-| 2026-12-10T07:37:54Z | overnight | roblox | action_unsupported | no executor for gated action 'ad_spend'; supported: publish, upload | `55a757a2c3dd` |
+| 2026-12-10T07:38:48Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmp21yrjwbk/artifacts/run/t01.md; build the place first | `9bebff9a4f77` |
+| 2026-12-10T07:38:48Z | overnight | roblox | action_failed | publish failed: Open Cloud request failed: <urlopen error dns is down> | `e8bf1e86b7eb` |
+| 2026-12-10T07:38:48Z | overnight | roblox | action_unavailable | ROBLOX_UNIVERSE_ID must be a numeric id, got 'universe-name' | `d3165cd569b7` |
+| 2026-12-10T07:38:48Z | overnight | roblox | action_failed | publish failed: Open Cloud returned HTTP 403: {"error":"no scope"} | `838e38cc636a` |
+| 2026-12-10T07:38:48Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmpuvwocbjv/artifacts/run/t01.md; build the place first | `c98fd47caf88` |
+| 2026-12-10T07:38:48Z | overnight | roblox | action_unsupported | no executor for gated action 'ad_spend'; supported: publish, upload | `c0fe67acac53` |
+| 2026-12-10T07:53:04Z | overnight | world | action_failed | publish failed: Open Cloud returned HTTP 400: {"code":"InvalidRequest","message":"Save failed. Server is busy and unable to process your upload request. Please try again in a couple minutes."} | `617f8ba0493f` |
+| 2026-12-10T07:55:00Z | overnight | world | action_failed | publish failed: Open Cloud returned HTTP 400: {"code":"InvalidRequest","message":"Save failed. Server is busy and unable to process your upload request. Please try again in a couple minutes."} | `19144dab6afc` |
+| 2026-12-10T07:55:13Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmp9ismvuoa/artifacts/run/t01.md; build the place first | `353007c72ca7` |
+| 2026-12-10T07:55:13Z | overnight | roblox | action_failed | publish failed: Open Cloud request failed: <urlopen error dns is down> | `1eb8a4d14ae8` |
+| 2026-12-10T07:55:13Z | overnight | roblox | action_unavailable | ROBLOX_UNIVERSE_ID must be a numeric id, got 'universe-name' | `401a0e4772ad` |
+| 2026-12-10T07:55:13Z | overnight | roblox | action_failed | publish failed: Open Cloud returned HTTP 403: {"error":"no scope"} | `a070bb438d80` |
+| 2026-12-10T07:55:13Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmpi0apvp52/artifacts/run/t01.md; build the place first | `8df50574da30` |
+| 2026-12-10T07:55:13Z | overnight | roblox | action_unsupported | no executor for gated action 'ad_spend'; supported: publish, upload | `c0eb7fc4290d` |
+| 2026-12-10T07:56:12Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmpvkfd8_gb/artifacts/run/t01.md; build the place first | `d37a157b8cf1` |
+| 2026-12-10T07:56:12Z | overnight | roblox | action_failed | publish failed: Open Cloud request failed: <urlopen error dns is down> | `8c8f4a2b66f2` |
+| 2026-12-10T07:56:12Z | overnight | roblox | action_unavailable | ROBLOX_UNIVERSE_ID must be a numeric id, got 'universe-name' | `54ef5ae6a521` |
+| 2026-12-10T07:56:12Z | overnight | roblox | action_failed | publish failed: Open Cloud returned HTTP 403: {"error":"no scope"} | `0e01c9d9c351` |
+| 2026-12-10T07:56:12Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmpdku1to0a/artifacts/run/t01.md; build the place first | `bec1dc191859` |
+| 2026-12-10T07:56:12Z | overnight | roblox | action_unsupported | no executor for gated action 'ad_spend'; supported: publish, upload | `edb89cab2d79` |
+| 2026-12-10T07:57:11Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmpin0v5oln/artifacts/run/t01.md; build the place first | `434cf86ce0e7` |
+| 2026-12-10T07:57:11Z | overnight | roblox | action_failed | publish failed: Open Cloud request failed: <urlopen error dns is down> | `93126aed7aca` |
+| 2026-12-10T07:57:11Z | overnight | roblox | action_unavailable | ROBLOX_UNIVERSE_ID must be a numeric id, got 'universe-name' | `ed5d20a5ecf1` |
+| 2026-12-10T07:57:11Z | overnight | roblox | action_failed | publish failed: Open Cloud returned HTTP 403: {"error":"no scope"} | `58ddf0765147` |
+| 2026-12-10T07:57:11Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmpo87omdl7/artifacts/run/t01.md; build the place first | `d2e3bebf18b9` |
+| 2026-12-10T07:57:11Z | overnight | roblox | action_unsupported | no executor for gated action 'ad_spend'; supported: publish, upload | `a812172df6d0` |
+| 2026-12-10T07:58:18Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmp6qa82clp/artifacts/run/t01.md; build the place first | `0d4dc3888100` |
+| 2026-12-10T07:58:18Z | overnight | roblox | action_failed | publish failed: Open Cloud request failed: <urlopen error dns is down> | `aef4da258dd1` |
+| 2026-12-10T07:58:18Z | overnight | roblox | action_unavailable | ROBLOX_UNIVERSE_ID must be a numeric id, got 'universe-name' | `be7dc2c21980` |
+| 2026-12-10T07:58:18Z | overnight | roblox | action_failed | publish failed: Open Cloud returned HTTP 403: {"error":"no scope"} | `19a3f2618dce` |
+| 2026-12-10T07:58:18Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmplx2_6k1w/artifacts/run/t01.md; build the place first | `cd51cbe88741` |
+| 2026-12-10T07:58:18Z | overnight | roblox | action_unsupported | no executor for gated action 'ad_spend'; supported: publish, upload | `7d36c282b387` |
+| 2026-12-10T07:59:16Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmpvdkc0385/artifacts/run/t01.md; build the place first | `f752060ca403` |
+| 2026-12-10T07:59:16Z | overnight | roblox | action_failed | publish failed: Open Cloud request failed: <urlopen error dns is down> | `fb69eedfba2a` |
+| 2026-12-10T07:59:16Z | overnight | roblox | action_unavailable | ROBLOX_UNIVERSE_ID must be a numeric id, got 'universe-name' | `f101f2be61c9` |
+| 2026-12-10T07:59:16Z | overnight | roblox | action_failed | publish failed: Open Cloud returned HTTP 403: {"error":"no scope"} | `908ed18cf6b2` |
+| 2026-12-10T07:59:16Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmp7bcamyyh/artifacts/run/t01.md; build the place first | `e37e2680c37a` |
+| 2026-12-10T07:59:16Z | overnight | roblox | action_unsupported | no executor for gated action 'ad_spend'; supported: publish, upload | `4334b68f12d6` |
+| 2026-12-10T08:00:13Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmpslqix834/artifacts/run/t01.md; build the place first | `3acfa291eb6a` |
+| 2026-12-10T08:00:13Z | overnight | roblox | action_failed | publish failed: Open Cloud request failed: <urlopen error dns is down> | `a6db645cda09` |
+| 2026-12-10T08:00:13Z | overnight | roblox | action_unavailable | ROBLOX_UNIVERSE_ID must be a numeric id, got 'universe-name' | `cce40b416ca4` |
+| 2026-12-10T08:00:13Z | overnight | roblox | action_failed | publish failed: Open Cloud returned HTTP 403: {"error":"no scope"} | `4eb4bc89de8c` |
+| 2026-12-10T08:00:13Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmpgjp5_sm6/artifacts/run/t01.md; build the place first | `ed33aae596c3` |
+| 2026-12-10T08:00:13Z | overnight | roblox | action_unsupported | no executor for gated action 'ad_spend'; supported: publish, upload | `be6a6f3bdbbd` |
+| 2026-12-10T08:01:11Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmp7zttevlo/artifacts/run/t01.md; build the place first | `b9cf7ba2d4b3` |
+| 2026-12-10T08:01:11Z | overnight | roblox | action_failed | publish failed: Open Cloud request failed: <urlopen error dns is down> | `1eb73806d904` |
+| 2026-12-10T08:01:11Z | overnight | roblox | action_unavailable | ROBLOX_UNIVERSE_ID must be a numeric id, got 'universe-name' | `1669f518e7fa` |
+| 2026-12-10T08:01:11Z | overnight | roblox | action_failed | publish failed: Open Cloud returned HTTP 403: {"error":"no scope"} | `90e8271fc065` |
+| 2026-12-10T08:01:11Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmp57u51ji7/artifacts/run/t01.md; build the place first | `299c29c5563e` |
+| 2026-12-10T08:01:11Z | overnight | roblox | action_unsupported | no executor for gated action 'ad_spend'; supported: publish, upload | `77a541ec0d88` |
+| 2026-12-10T08:06:50Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmpuz9hwcrf/artifacts/run/t01.md; build the place first | `10b65a3ecb6b` |
+| 2026-12-10T08:06:50Z | overnight | roblox | action_failed | publish failed: Open Cloud request failed: <urlopen error dns is down> | `ff09d0490837` |
+| 2026-12-10T08:06:50Z | overnight | roblox | action_unavailable | ROBLOX_UNIVERSE_ID must be a numeric id, got 'universe-name' | `decaca682d10` |
+| 2026-12-10T08:06:50Z | overnight | roblox | action_failed | publish failed: Open Cloud returned HTTP 403: {"error":"no scope"} | `db0110e09ec4` |
+| 2026-12-10T08:06:50Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmpgd2qkndt/artifacts/run/t01.md; build the place first | `4475a8fa5462` |
+| 2026-12-10T08:06:51Z | overnight | roblox | action_unsupported | no executor for gated action 'ad_spend'; supported: publish, upload | `f52aefadbcc3` |
+| 2026-12-10T08:08:38Z | overnight | world | action_executed | publish -> HTTP 200, version 242 (Hidden Gems.rbxlx) | `3a21f967c34b` |
+| 2026-12-10T08:09:08Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmp88myyzgb/artifacts/run/t01.md; build the place first | `8fa3eefcc283` |
+| 2026-12-10T08:09:08Z | overnight | roblox | action_failed | publish failed: Open Cloud request failed: <urlopen error dns is down> | `c1eb2039cccb` |
+| 2026-12-10T08:09:08Z | overnight | roblox | action_unavailable | ROBLOX_UNIVERSE_ID must be a numeric id, got 'universe-name' | `c39ce97b3aa3` |
+| 2026-12-10T08:09:08Z | overnight | roblox | action_failed | publish failed: Open Cloud returned HTTP 403: {"error":"no scope"} | `ccea925a7666` |
+| 2026-12-10T08:09:08Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmpo2dd8z_q/artifacts/run/t01.md; build the place first | `2d935d57dd11` |
+| 2026-12-10T08:09:08Z | overnight | roblox | action_unsupported | no executor for gated action 'ad_spend'; supported: publish, upload | `d8e6a2dc5411` |
+| 2026-12-10T08:10:12Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmpm2vvfmtv/artifacts/run/t01.md; build the place first | `dfd02f6952c8` |
+| 2026-12-10T08:10:12Z | overnight | roblox | action_failed | publish failed: Open Cloud request failed: <urlopen error dns is down> | `31cef31915d9` |
+| 2026-12-10T08:10:12Z | overnight | roblox | action_unavailable | ROBLOX_UNIVERSE_ID must be a numeric id, got 'universe-name' | `78badc4b1cb2` |
+| 2026-12-10T08:10:12Z | overnight | roblox | action_failed | publish failed: Open Cloud returned HTTP 403: {"error":"no scope"} | `c18e730285f6` |
+| 2026-12-10T08:10:13Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmp3poqbsu0/artifacts/run/t01.md; build the place first | `cda381a7fae3` |
+| 2026-12-10T08:10:13Z | overnight | roblox | action_unsupported | no executor for gated action 'ad_spend'; supported: publish, upload | `36854b1d97c6` |
+| 2026-12-10T08:11:07Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmp1ytnoo8h/artifacts/run/t01.md; build the place first | `f1d78dad5f97` |
+| 2026-12-10T08:11:07Z | overnight | roblox | action_failed | publish failed: Open Cloud request failed: <urlopen error dns is down> | `b60efccd55eb` |
+| 2026-12-10T08:11:07Z | overnight | roblox | action_unavailable | ROBLOX_UNIVERSE_ID must be a numeric id, got 'universe-name' | `727ad929caa9` |
+| 2026-12-10T08:11:07Z | overnight | roblox | action_failed | publish failed: Open Cloud returned HTTP 403: {"error":"no scope"} | `216a212d2cdd` |
+| 2026-12-10T08:11:07Z | overnight | roblox | action_unavailable | no built place file (.rbxlx, .rbxl) next to /tmp/tmpmyqws5f0/artifacts/run/t01.md; build the place first | `c23246b7dfdd` |
+| 2026-12-10T08:11:07Z | overnight | roblox | action_unsupported | no executor for gated action 'ad_spend'; supported: publish, upload | `d2e70153fb55` |
