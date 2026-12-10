@@ -103,3 +103,32 @@ Key positions: spawn (4019, −115.76, 409); `Ore winding tower 1` (3937.9, 40.5
 Next, in order: `VillageMap.luau` proven exact → cavern re-pointed at (3941, 44, 722) under tower 1
 with a walkable stair shaft → material pass in the village palette → mining loop with the
 30-second first find.
+
+## Pass 29 — the village blocks the walk-in (measured, with pictures)
+
+**Guard:** GameId 10783977372, PlaceId 102583151469622, 19,247 parts. Passed.
+
+Built: stairs instead of a ramp (every step top sits exactly on the walking line), a steeper first
+flight, and the mouth anchored to the street (ledgeY 0). Cavern live: 52 seams, tiers −34 / −76 /
+−118, 90 shaft pieces.
+
+**Why the player still cannot walk in — two proven blockers:**
+
+1. `Workspace/HG_Town_G0/A_Backbone/Parapet` (59 × 4 × 5 at z 732) and
+   `HG_Town_G0/HG_Town_G8_Ground/RimGuard` (59 × 18 × 3 at z 732) form a solid wall across the
+   ledge from x 3906 to 3965.
+2. **`StreetFloor_Bedrock` sits at y = −2 across the whole street** (probed at z 704, 716, 728, …,
+   860 — every ray hits it at −2.0). Everything we dig below y −2 is inside solid rock. The stairs
+   render, but the slab stays.
+
+Also measured: the chosen spot (3941, 722) is a *planter bed* (`PlanterWall`, `Handle`, and the
+planter's coloured spheres). The player stops at z 716, y 3.0 on Grass, 6 studs short of the mouth —
+seen in `captures/pass29/mine_mouth-1.jpg`.
+
+**Next, needs one decision:** either
+- cut a 12 × 14 hole through `StreetFloor` and `StreetFloor_Bedrock` at the entrance (edits village
+  content, one part each, reversible), or
+- move the mouth to the open rim beyond the parapet, where the ground falls away and there is air
+  below y −2 (probe x 3980–4100, z 740–860 for open air first).
+
+No mining proof, no HUD, no material pass, no animation, and no tier pictures this pass.

@@ -130,25 +130,28 @@ local function part(
 	return p
 end
 
--- The walking surface of a shaft: a flat ramp whose top face runs from (zA, yA) to (zB, yB).
-local function ramp(parent: Instance, name: string, x: number, zA: number, yA: number, zB: number, yB: number, width: number, color: Color3, material: Enum.Material)
-	local run = zB - zA
+-- A real stair: every step is a box whose top face sits exactly on the walking line, so the
+-- flight lands flush on the tier floor and a humanoid can always follow it.
+local function stairs(parent: Instance, name: string, x: number, zA: number, yA: number, zB: number, yB: number, width: number, color: Color3, material: Enum.Material)
 	local drop = yA - yB
+	local run = zB - zA
+	local count = math.max(2, math.ceil(drop / 1.5))
+	local stepRun = run / count
+	local rise = drop / count
+	for i = 1, count do
+		local topY = yA - rise * i
+		local z = zA + stepRun * (i - 0.5)
+		part(parent, "Step", Vector3.new(width, 1.8, stepRun + 0.6), CFrame.new(x, topY - 0.9, z), color, material)
+	end
+	-- guide walls follow the same line, so nobody walks off the side of a flight
 	local angle = math.atan2(drop, run)
 	local length = math.sqrt(run * run + drop * drop)
 	local cf = CFrame.new(x, (yA + yB) / 2, (zA + zB) / 2) * CFrame.Angles(angle, 0, 0)
-	part(parent, name, Vector3.new(width, 1.6, length), cf * CFrame.new(0, -0.8, 0), color, material)
 	for _, side in ipairs({ -1, 1 }) do
-		part(parent, name .. "Wall", Vector3.new(1.2, 9, length), cf * CFrame.new(side * (width / 2 + 0.6), 3.4, 0), color, material)
+		part(parent, name .. " wall", Vector3.new(1.4, 9, length), cf * CFrame.new(side * (width / 2 + 0.7), 3.8, 0), color, material)
 	end
-	-- step noses, so the ramp reads as cut stairs from below
-	local steps = math.max(2, math.floor(length / 7))
-	for i = 1, steps do
-		local t = i / (steps + 1)
-		local z = zA + run * t
-		local y = yA - drop * t
-		part(parent, "Step nose", Vector3.new(width - 1, 0.8, 1.4), CFrame.new(x, y + 0.2, z), PLANK, Enum.Material.WoodPlanks)
-	end
+	-- timber hand rail on the right wall
+	part(parent, name .. " handrail", Vector3.new(0.5, 0.5, length), cf * CFrame.new(width / 2 - 0.4, 3.4, 0), WOOD, Enum.Material.Wood)
 end
 
 local function lantern(parent: Instance, cf: CFrame)
@@ -282,8 +285,7 @@ local function buildMouth(parent: Instance, ledgeY: number)
 	-- the opening itself: a dark reveal you walk into, then the stair
 	part(mouth, "Shaft reveal", Vector3.new(11.2, 10.4, 6), CFrame.new(x, base + 5.2, z + 3), DARK, Enum.Material.Slate, { Transparency = 0.55, CanCollide = false })
 	part(mouth, "Sill", Vector3.new(11.2, 0.6, 3), CFrame.new(x, base + 0.3, z + 1.2), STONE, Enum.Material.Cobblestone)
-	-- apron: the mouth meets the street at whatever height the street is, not in the air
-	ramp(mouth, "Mouth apron", x, z - 10, base - 3.2, z - 0.5, base, 11, STONE, Enum.Material.Cobblestone)
+
 
 	return mouth
 end
@@ -425,7 +427,7 @@ local function ledgeHeight(): number
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { workspace:FindFirstChild("VillageCavern") :: any }
-	local hit = workspace:Raycast(Vector3.new(Cavern.ENTRY.X, 160, Cavern.ENTRY.Z), Vector3.new(0, -260, 0), params)
+	local hit = workspace:Raycast(Vector3.new(Cavern.ENTRY.X, 160, Cavern.ENTRY.Z - 12), Vector3.new(0, -260, 0), params)
 	return if hit then hit.Position.Y else Cavern.ENTRY.Y
 end
 
@@ -452,11 +454,14 @@ function Cavern.start()
 	shaft:SetAttribute("ShaftTop", Cavern.ENTRY - Vector3.new(0, Cavern.ENTRY.Y - ledgeY, 0))
 
 	-- entry stair: ledge down to tier 1, then one ramp per tier step
-	ramp(shaft, "Entry stair", Cavern.ENTRY.X, Cavern.ENTRY.Z + 4, ledgeY, Cavern.TIERS[1].z0, Cavern.TIERS[1].floor, 10, STONE, Enum.Material.Cobblestone)
+	-- first flight is steep on purpose: it drops under the village parapet at z 732 before the
+	-- player's head can reach it, then the long flight runs to the tier floor.
+	stairs(shaft, "Entry stair steep", Cavern.ENTRY.X, Cavern.ENTRY.Z + 2, ledgeY, Cavern.ENTRY.Z + 20, ledgeY - 16, 10, STONE, Enum.Material.Cobblestone)
+	stairs(shaft, "Entry stair", Cavern.ENTRY.X, Cavern.ENTRY.Z + 20, ledgeY - 16, Cavern.TIERS[1].z0, Cavern.TIERS[1].floor, 10, STONE, Enum.Material.Cobblestone)
 	for i = 2, #Cavern.TIERS do
 		local above = Cavern.TIERS[i - 1]
 		local tier = Cavern.TIERS[i]
-		ramp(shaft, "Stair " .. tier.id, Cavern.ENTRY.X, above.z1 - 2, above.floor, tier.z0, tier.floor, 9, STONE, Enum.Material.Cobblestone)
+		stairs(shaft, "Stair " .. tier.id, Cavern.ENTRY.X, above.z1 - 2, above.floor, tier.z0, tier.floor, 9, STONE, Enum.Material.Cobblestone)
 	end
 
 	local nodes = workspace:FindFirstChild("BETA_Nodes")
