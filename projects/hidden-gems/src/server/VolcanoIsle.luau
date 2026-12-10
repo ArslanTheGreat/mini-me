@@ -42,11 +42,16 @@ local CRATER_RINGS = 3
 -- The beach faces the world hub at the origin.
 local HUB_ANGLE = math.atan2(0 - CENTRE.Z, 0 - CENTRE.X)
 
-local BASALT = Color3.fromRGB(30, 27, 30)
-local BASALT_MID = Color3.fromRGB(48, 42, 45)
-local BASALT_LIGHT = Color3.fromRGB(68, 59, 62)
-local ASH = Color3.fromRGB(96, 90, 88)
-local SAND_ASH = Color3.fromRGB(126, 112, 100)
+-- Near-black rock, ash grey terraces, and a warm underside. Orange is kept for the
+-- crater floor, the glow seams and one thin lava trickle, so the island reads as a
+-- volcano from the harbour instead of a single orange mass.
+local BASALT = Color3.fromRGB(20, 18, 21)
+local BASALT_MID = Color3.fromRGB(34, 30, 34)
+local BASALT_LIGHT = Color3.fromRGB(52, 46, 51)
+local ASH = Color3.fromRGB(108, 104, 102)
+local ASH_DARK = Color3.fromRGB(64, 62, 64)
+local SAND_ASH = Color3.fromRGB(56, 53, 55)
+local WARM_UNDER = Color3.fromRGB(84, 44, 36)
 local LAVA = Color3.fromRGB(255, 108, 40)
 local LAVA_CORE = Color3.fromRGB(255, 214, 140)
 local EMBER = Color3.fromRGB(255, 92, 40)
@@ -192,6 +197,54 @@ local function build_body(isle: Folder, blocks: { number }): ()
 			disc("Terrace_" .. level, radius, STEP_RISE, Vector3.new(CENTRE.X, top - STEP_RISE / 2, CENTRE.Z), color, Enum.Material.Basalt, body, true)
 			blocks[1] += 1
 		end
+	end
+
+	-- Silhouette break-up: six radial spurs, one shoulder ridge and a ring of rim
+	-- boulders. Without these the cone is a smooth triangle from the harbour.
+	for index = 1, 6 do
+		local angle = index * (math.pi * 2 / 6) + 0.35
+		local level = 4 + (index % 3) * 3
+		local radius = terrace_radius(level) * 0.94
+		local spur = part(
+			string.format("Spur_%02d", index),
+			Vector3.new(26 + (index % 3) * 8, 12 + (index % 2) * 6, 44 + (index % 4) * 10),
+			Vector3.new(CENTRE.X + math.cos(angle) * radius, terrace_top(level) - 3, CENTRE.Z + math.sin(angle) * radius),
+			if index % 2 == 0 then BASALT_MID else BASALT,
+			Enum.Material.Basalt,
+			body,
+			true
+		)
+		spur.CFrame = spur.CFrame * CFrame.Angles(0, -angle + math.pi / 2, math.rad(if index % 2 == 0 then 8 else -6))
+		blocks[1] += 1
+	end
+	local shoulderAngle = 2.1
+	local shoulderLevel = 9
+	local shoulder = part(
+		"ShoulderRidge",
+		Vector3.new(120, 16, 40),
+		Vector3.new(CENTRE.X + math.cos(shoulderAngle) * terrace_radius(shoulderLevel) * 0.8, terrace_top(shoulderLevel) - 2, CENTRE.Z + math.sin(shoulderAngle) * terrace_radius(shoulderLevel) * 0.8),
+		BASALT_LIGHT,
+		Enum.Material.Basalt,
+		body,
+		true
+	)
+	shoulder.CFrame = shoulder.CFrame * CFrame.Angles(0, -shoulderAngle + math.pi / 2, math.rad(6))
+	blocks[1] += 1
+	for index = 1, 8 do
+		local angle = index * (math.pi * 2 / 8) + 0.2
+		local radius = terrace_radius(STEP_COUNT - CRATER_RINGS) + 6
+		local boulder = part(
+			string.format("RimBoulder_%02d", index),
+			Vector3.new(9 + (index % 3) * 4, 7 + (index % 2) * 3, 9 + (index % 4) * 3),
+			Vector3.new(CENTRE.X + math.cos(angle) * radius, terrace_top(STEP_COUNT - CRATER_RINGS) + 2, CENTRE.Z + math.sin(angle) * radius),
+			if index % 2 == 0 then BASALT else BASALT_MID,
+			Enum.Material.Basalt,
+			body,
+			true
+		)
+		boulder.Shape = Enum.PartType.Ball
+		boulder.CFrame = boulder.CFrame * CFrame.Angles(math.rad(index * 17), math.rad(index * 29), math.rad(index * 11))
+		blocks[1] += 1
 	end
 
 	-- Flat tone patches break the terrace rings into something less machine-like.
@@ -461,7 +514,7 @@ end
 local function build_shoreline(isle: Folder, blocks: { number }): ()
 	local shore = folder(isle, "VolcanoShore")
 	-- A dark rock skirt below the waterline, so the island does not float on a cut edge.
-	disc("VolcanoKeel", BASE_RADIUS + 6, 26, Vector3.new(CENTRE.X, -14, CENTRE.Z), BASALT, Enum.Material.Rock, shore, false)
+	disc("VolcanoKeel", BASE_RADIUS + 6, 26, Vector3.new(CENTRE.X, -14, CENTRE.Z), WARM_UNDER, Enum.Material.Rock, shore, false)
 	blocks[1] += 1
 	for index = 1, 10 do
 		local angle = index / 10 * TAU + 0.3
