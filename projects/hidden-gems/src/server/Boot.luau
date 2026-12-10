@@ -45,6 +45,7 @@ local EndlessDescent = require(script.Parent:WaitForChild("EndlessDescent"))
 local ToolFactory = require(script.Parent:WaitForChild("ToolFactory"))
 local VehicleBay = require(script.Parent:WaitForChild("VehicleBay"))
 local HubMap = require(script.Parent:WaitForChild("HubMap"))
+local Cavern = require(script.Parent:WaitForChild("Cavern"))
 local Wildlife = require(script.Parent:WaitForChild("Wildlife"))
 local MythicalSightings = require(script.Parent:WaitForChild("MythicalSightings"))
 local LivingWorld = require(script.Parent:WaitForChild("LivingWorld"))
@@ -2481,6 +2482,18 @@ local function build_world()
 	end)
 	if not hubOk then
 		warn("[world] mine hub build failed: " .. tostring(hubBuilt))
+	end
+
+	-- The cavern under the hub: three tiers, a shaft you walk into, a hidden pocket per tier and
+	-- one shared collapse timer.
+	local cavernOk, cavernBuilt = pcall(function()
+		local cavernRoot = Cavern.build(world, Vector3.new(0, 0.5, 240))
+		Cavern.start(cavernRoot)
+		world:SetAttribute("CavernTiers", cavernRoot:GetAttribute("TierCount"))
+		return cavernRoot
+	end)
+	if not cavernOk then
+		warn("[world] cavern build failed: " .. tostring(cavernBuilt))
 	end
 
 	local crownOk, crownBuilt = pcall(CrownIsle.build, world, templates, {
