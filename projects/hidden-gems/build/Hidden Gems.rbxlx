@@ -6666,15 +6666,13 @@ end
 
 -- The celebration level for one find. A full-screen beat needs one-in-eight or rarer;
 -- a good but common find gets the short badge; everything else keeps the HUD streak.
-function Showcase.reveal_stage(rarity: string?, odds: number): string
-	if Showcase.rarity_rank(rarity) < 3 then
-		return "none"
-	end
-	if odds >= 8 then
+function Showcase.reveal_stage(rarity: string?, _odds: number): string
+	-- Owner decision, pass 3: any find at or above the rare band plays the full five-rung
+	-- beat, so a real mined vein celebrates on screen and not only an injected event. The
+	-- short banner stays for anything below the band. The beat still prints the real one-in-X
+	-- odds for the roll that happened; nothing here changes the weights or the odds.
+	if Showcase.rarity_rank(rarity) >= 3 then
 		return "full"
-	end
-	if odds >= 3 then
-		return "badge"
 	end
 	return "none"
 end
@@ -10391,6 +10389,18 @@ local WHITE = Color3.fromRGB(244, 252, 255)
 local REEF = Color3.fromRGB(56, 154, 168)
 local REEF_LIGHT = Color3.fromRGB(116, 244, 224)
 local FLOWER_PINK = Color3.fromRGB(246, 142, 190)
+
+-- Each biome ends in its own colour, so a player on foot can tell the zones apart at the
+-- shoreline instead of seeing one shared sand ring on every island.
+local RIM_TONE: { [string]: Color3 } = {
+	meadow = SAND,
+	pines = Color3.fromRGB(176, 156, 108),
+	lake = Color3.fromRGB(206, 186, 134),
+	canyon = Color3.fromRGB(178, 96, 72),
+	frost = Color3.fromRGB(226, 238, 244),
+	ashen = Color3.fromRGB(138, 92, 82),
+	mossback = Color3.fromRGB(186, 168, 116),
+}
 local TAPERED = Enum.RollOffMode.InverseTapered
 
 local CONTENT_ORIGIN: { [string]: Vector3 } = {
@@ -10660,8 +10670,25 @@ local function build_base(
 		avoid = dressAvoid,
 		avoidRadius = 40,
 		rim = not sky,
-		rimTone = SAND,
+		rimTone = RIM_TONE[id] or SAND,
 	})
+	-- A second, darker fringe inside the sand band gives the edge two steps instead of one
+	-- hard cut. Count zero keeps it to the rim wedges only.
+	if not sky then
+		FloorDress.skin({
+			id = id .. "_Fringe",
+			parent = dress,
+			center = Vector3.new(x, top, z),
+			inner = 0,
+			outer = radius - 9,
+			tones = { color },
+			material = material,
+			seed = 4700 + math.floor(z),
+			count = 0,
+			rim = true,
+			rimTone = color:Lerp(Color3.new(0, 0, 0), 0.16),
+		})
+	end
 	-- A wet sand lip and a translucent shallow shelf make the shoreline readable from
 	-- the air before the player reaches it.
 	if not sky then
@@ -16911,7 +16938,8 @@ local function ring_band(
 	material: Enum.Material,
 	segments: number,
 	skipAngle: number?,
-	skipWidth: number?
+	skipWidth: number?,
+	altColor: Color3?
 ): (number, number)
 	local mid = (inner + outer) / 2
 	local depth = outer - inner + 0.5
@@ -16933,11 +16961,14 @@ local function ring_band(
 			-- Z = sin, angle 0 = east = the bridge. Using sin for X here rotated every
 			-- gap a quarter turn, so the wall's bridge opening landed at the north rim
 			-- and one segment stood across the deck at the east edge (X ~ -812.5).
+			-- An alternating tone breaks a long wall or skirt into layered rock instead of one
+			-- flat band of colour.
+			local tint = if altColor and index % 2 == 0 then altColor else color
 			local item = part(
 				string.format("%s_%02d", name, index),
 				Vector3.new(width, height, depth),
 				Vector3.new(center.x + math.cos(angle) * mid, top - height / 2, center.z + math.sin(angle) * mid),
-				color,
+				tint,
 				material,
 				parent,
 				true
@@ -17329,11 +17360,11 @@ function build(parent: Instance, templates: MapKit.TemplateMap, opts: Options?):
 	-- Outer battlement wall, opened at the bridge. Banners hang between the posts.
 	local wallGroup = folder(isle, "CrownWall")
 	local wallTop = center.y + 15
-	ring_band(wallGroup, "OuterWall", center, radius - 5, radius, wallTop, 15, STONE_DARK, Enum.Material.Slate, 56, process, math.rad(3.6))
+	ring_band(wallGroup, "OuterWall", center, radius - 5, radius, wallTop, 15, STONE_DARK, Enum.Material.Slate, 56, process, math.rad(3.6), STONE)
 	ring_band(wallGroup, "OuterWallCap", center, radius - 6, radius + 1, wallTop + 0.7, 0.7, STONE_LIGHT, Enum.Material.Slate, 56, process, math.rad(3.6))
 	-- Close the rim between the lawn and the first keel shelf so the island reads as
 	-- one rock from outside instead of a thin disc over an open gap.
-	ring_band(wallGroup, "RimSkirt", center, radius - 9, radius + 1, center.y, 46, ROCK_DARK, Enum.Material.Rock, 56, process, math.rad(3.6))
+	ring_band(wallGroup, "RimSkirt", center, radius - 9, radius + 1, center.y, 46, ROCK_DARK, Enum.Material.Rock, 56, process, math.rad(3.6), ROCK)
 	for index = 0, 11 do
 		local angle = index / 12 * TAU + 0.16
 		local delta = math.atan2(math.sin(angle - process), math.cos(angle - process))
@@ -17581,7 +17612,7 @@ function build(parent: Instance, templates: MapKit.TemplateMap, opts: Options?):
 		part("MarketPavingLong", Vector3.new(plaza.w - 12, 0.14, 3), Vector3.new(plaza.x, plaza.y + 1.28, plaza.z + side * (plaza.d / 2 - 6)), STONE_DARK, Enum.Material.Slate, market, false)
 		part("MarketPavingSide", Vector3.new(3, 0.14, plaza.d - 12), Vector3.new(plaza.x + side * (plaza.w / 2 - 6), plaza.y + 1.28, plaza.z), STONE_DARK, Enum.Material.Slate, market, false)
 	end
-	FloorDress.contact("MarketMedallion", market, Vector3.new(plaza.x, plaza.y + 1.26, plaza.z), 46, 46, CREAM)
+	FloorDress.contact("MarketMedallion", market, Vector3.new(plaza.x, plaza.y + 1.26, plaza.z), 46, 46, STONE)
 	for _, edge in {
 		{ plaza.w + 3, 2, -plaza.d / 2 },
 		{ plaza.w + 3, 2, plaza.d / 2 },
@@ -22350,6 +22381,30 @@ end
 
 local DOME_POINTS = dome_points()
 
+-- An air pocket sits on every abyss vein cluster. A deep vein needs four swings and the
+-- starter tank cannot hold that long, so the trip is finished at the seam instead of on the
+-- way back. This gives air only: it does not touch pressure, gear, rewards or the roll.
+local VEIN_POINTS: { Vector3 } = {}
+local veinRefreshAt = 0
+
+local function refresh_vein_pockets(now: number): ()
+	if now < veinRefreshAt then
+		return
+	end
+	veinRefreshAt = now + 30
+	local points: { Vector3 } = {}
+	local world = workspace:FindFirstChild("HiddenGemsWorld")
+	if not world then
+		return
+	end
+	for _, item in world:GetDescendants() do
+		if item:IsA("BasePart") and item:GetAttribute("Mineable") == true and item:GetAttribute("AbyssGemName") ~= nil then
+			table.insert(points, item.Position)
+		end
+	end
+	VEIN_POINTS = points
+end
+
 local function gear_for(player: Player): number
 	if context then
 		return context.getGear(player)
@@ -22389,13 +22444,29 @@ local function publish(player: Player, state: Air): ()
 	player:SetAttribute("Heat", math.floor(heat * 100))
 end
 
-local function needs_air(player: Player, root: BasePart): boolean
+local VEIN_AIR_RANGE = 26
+
+local function needs_air(_player: Player, root: BasePart): boolean
 	for _, point in DOME_POINTS do
 		if (root.Position - point).Magnitude < 34 then
 			return true
 		end
 	end
+	for _, point in VEIN_POINTS do
+		if (root.Position - point).Magnitude < VEIN_AIR_RANGE then
+			return true
+		end
+	end
 	return false
+end
+
+-- The first deep tier drains slower so a starter tank can reach and finish one vein. The
+-- deeper tiers keep the authored drain; nothing about pressure or progression changes.
+local function drain_scale(y: number): number
+	if y > -420 then
+		return 0.55
+	end
+	return 1
 end
 
 function Survival.reset(player: Player): ()
@@ -22467,10 +22538,11 @@ function Survival.start(ctx: Context): ()
 					-- A sealed hull only protects inside its authored pressure rating. The
 					-- Glasswing is a shallow reef runner; the Bathysphere reaches -420 m.
 					local hullSafe = inSub and spec ~= nil and y >= (spec.depth or 0)
+					refresh_vein_pockets(now)
 					if y > -2 or needs_air(player, root) or inSub then
 						state.oxygen = maxAir
 					else
-						state.oxygen = math.max(0, state.oxygen - Abyss.oxygen_drain(gear, y) * 1.0)
+						state.oxygen = math.max(0, state.oxygen - Abyss.oxygen_drain(gear, y) * drain_scale(y))
 					end
 					local pressure = Abyss.pressure_at(y)
 					local rating = Abyss.rating_for(gear)
@@ -26337,6 +26409,7 @@ type Focus = {
 }
 
 local focus: Focus? = nil
+local cameraGuard: RBXScriptConnection? = nil
 local savedType: Enum.CameraType? = nil
 local savedCFrame: CFrame? = nil
 local savedFov: number? = nil
@@ -26351,6 +26424,28 @@ end
 
 local function busy(): boolean
 	return player:GetAttribute("CutsceneActive") == true
+end
+
+-- The player stays in third person at all times, for every input type. `CameraMode` is the
+-- one property that can snap the view into the character's head, so it is held at Classic,
+-- and the near zoom is floored so the lens can never reach the head. With both in place,
+-- right-mouse hold and drag orbits around the character instead of switching view mode, and
+-- a touch drag or a gamepad stick does the same thing.
+local MIN_ZOOM = 4
+local MAX_ZOOM = 96
+
+local function hold_third_person(): ()
+	-- These two limits live on the Player, not on the Camera. Floors, not assignments: a
+	-- player who chose a wider view keeps it.
+	if player.CameraMinZoomDistance < MIN_ZOOM then
+		player.CameraMinZoomDistance = MIN_ZOOM
+	end
+	if player.CameraMaxZoomDistance < MAX_ZOOM then
+		player.CameraMaxZoomDistance = MAX_ZOOM
+	end
+	if player.CameraMode ~= Enum.CameraMode.Classic then
+		player.CameraMode = Enum.CameraMode.Classic
+	end
 end
 
 local function restore_camera(cam: Camera): ()
@@ -26551,7 +26646,14 @@ function ActionCamera.start(): ()
 	started = true
 	baseFov = if camera() then (camera() :: Camera).FieldOfView else 70
 	currentFov = baseFov
+	hold_third_person()
+	cameraGuard = player:GetPropertyChangedSignal("CameraMode"):Connect(hold_third_person)
+	player.CharacterAdded:Connect(function()
+		task.wait(0.1)
+		hold_third_person()
+	end)
 	connection = RunService.RenderStepped:Connect(function(delta)
+		hold_third_person()
 		render(delta)
 		fade_crew(delta)
 	end)
@@ -33620,7 +33722,7 @@ local hintLabel: TextLabel? = nil
 local highlight: Highlight? = nil
 local highlightModel: Instance? = nil
 local buttonGui: ScreenGui? = nil
-local savedCameraMode: Enum.CameraMode? = nil
+
 local scanAccumulator = 0
 local connections: { RBXScriptConnection } = {}
 local actionZoom: ((number?) -> ())? = nil
@@ -33741,7 +33843,7 @@ local function set_target(vein: Model?, core: BasePart?): ()
 			targetName.TextColor3 = MUTED
 		end
 		if statusLabel then
-			statusLabel.Text = "HOLD RIGHT MOUSE TO PROSPECT"
+			statusLabel.Text = "HOLD RIGHT MOUSE TO PROSPECT · DRAG TO LOOK AROUND"
 			statusLabel.TextColor3 = MUTED
 		end
 		if oddsLabel then
@@ -33811,7 +33913,11 @@ local function scan(): ()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = if character then { character } else {}
 	params.IgnoreWater = true
-	local result = workspace:Raycast(camera.CFrame.Position, camera.CFrame.LookVector * 260, params)
+	-- The ray starts at the character's eye, not at the lens: in third person the lens sits
+	-- behind the player, and a ray from there would hit whatever is behind the shoulder.
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local origin = if root and root:IsA("BasePart") then root.Position + Vector3.new(0, 1.5, 0) else camera.CFrame.Position
+	local result = workspace:Raycast(origin, camera.CFrame.LookVector * 260, params)
 	local vein = if result then vein_of(result.Instance) else nil
 	set_target(vein, if vein then core_of(vein) else nil)
 end
@@ -33821,11 +33927,13 @@ local function open_scope(): ()
 		return
 	end
 	scoped = true
-	zoomLevel = 50
-	savedCameraMode = player.CameraMode
-	player.CameraMode = Enum.CameraMode.LockFirstPerson
+	zoomLevel = 58
+	-- The optic narrows the lens a little and shows the vein readout, but the player stays
+	-- behind the character: holding right mouse orbits the view, it never takes the camera
+	-- into the head. The old LockFirstPerson here was the reported bug.
+	player.CameraMode = Enum.CameraMode.Classic
 	if zoomLabel then
-		zoomLabel.Text = "PROSPECT OPTIC  ·  50°"
+		zoomLabel.Text = "PROSPECT OPTIC  ·  58°"
 	end
 	set_visible(true)
 	player:SetAttribute("Scoped", true)
@@ -33840,10 +33948,8 @@ local function close_scope(): ()
 	scoped = false
 	set_visible(false)
 	player:SetAttribute("Scoped", false)
-	if savedCameraMode then
-		player.CameraMode = savedCameraMode
-		savedCameraMode = nil
-	end
+	-- Leaving the optic always hands back the third-person view.
+	player.CameraMode = Enum.CameraMode.Classic
 	release_highlight()
 	apply_zoom(nil)
 end
