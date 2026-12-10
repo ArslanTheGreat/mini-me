@@ -359,6 +359,41 @@ bash scripts/setup_tools.sh rojo       # or one tool
 (`cargo install rojo`, or a release from https://github.com/rojo-rbx/rojo/releases) and put it on
 `PATH`. `luau`/`luau-analyze` have Windows releases too if you want the checks there.
 
+### 3.1 Preview stills and the reveal clip
+
+`scripts/playtest/render_showcase_preview.py` draws the offline showcase preview: four stills and
+a 13 s clip. Three extras are optional, and each one fails with its own message:
+
+| Missing | What you see | Fix |
+| --- | --- | --- |
+| DejaVu fonts | `OSError: cannot open resource`, raised by PIL, and no stills | the renderer reads `.tools/sysroot/usr/share/fonts/truetype/dejavu`, so unpack `fonts-dejavu-core` there (below) |
+| PyAV | `PyAV is missing; stills only` and no `.mp4` | `python3 -m pip install --user --break-system-packages av` |
+| `ffmpeg` on `PATH` | the `harness` playtest backend reports `playtest_unavailable` (§2.5 records with it) | put a static build on `PATH`, e.g. a symlink in `~/.local/bin` |
+
+On a host without root, both the libraries and the fonts go into the same `.tools/sysroot` that
+Blender uses, so nothing is installed system-wide:
+
+```bash
+mkdir -p .tools/sysroot
+python3 -m pip install --user --break-system-packages pillow numpy matplotlib trimesh requests pyyaml av
+curl -L --fail -o /tmp/ffmpeg.tar.xz \
+  https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz
+tar -xf /tmp/ffmpeg.tar.xz -C .tools && mv .tools/ffmpeg-*-static .tools/ffmpeg-static
+ln -sfn "$PWD/.tools/ffmpeg-static/ffmpeg" ~/.local/bin/ffmpeg
+ln -sfn "$PWD/.tools/ffmpeg-static/ffprobe" ~/.local/bin/ffprobe
+mkdir -p .tools/debs && cd .tools/debs
+apt-get -o Dir::State::lists=/tmp/aptroot/lists -o Dir::Cache::archives=. -y --download-only \
+  install fonts-dejavu-core fonts-dejavu-mono
+for d in ./*.deb; do dpkg-deb -x "$d" ../sysroot/; done
+```
+
+The `apt-get update` that fills `/tmp/aptroot/lists` needs no root either:
+
+```bash
+mkdir -p /tmp/aptroot/lists/partial
+apt-get -o Dir::State::lists=/tmp/aptroot/lists -o Dir::Cache=/tmp/aptroot/cache update
+```
+
 ## 4. End-to-end checklist
 
 1. `bash scripts/setup_tools.sh` — rojo builds a place: `rojo build -o build/check.rbxlx`.

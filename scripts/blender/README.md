@@ -19,6 +19,24 @@ root, download the packages with `apt-get ... install --download-only`, extract 
 `dpkg-deb -x` into `.tools/sysroot`, and run through `scripts/blender/run_blender.sh`. The
 wrapper sets `LD_LIBRARY_PATH`; it does not install anything system-wide.
 
+Without them `blender --version` stops at `error while loading shared libraries: libX11.so.6`.
+These nine libraries were enough on Ubuntu 24.04:
+
+```bash
+mkdir -p /tmp/aptroot/lists/partial .tools/debs
+apt-get -o Dir::State::lists=/tmp/aptroot/lists -o Dir::Cache=/tmp/aptroot/cache update
+cd .tools/debs
+apt-get -o Dir::State::lists=/tmp/aptroot/lists -o Dir::Cache=/tmp/aptroot/cache \
+  -o Dir::Cache::archives="$PWD" -y --download-only install \
+  libx11-6 libxext6 libxfixes3 libxi6 libxrender1 libice6 libsm6 libxkbcommon0 libgl1
+for d in ./*.deb; do dpkg-deb -x "$d" ../sysroot/; done
+```
+
+Add `fonts-dejavu-core fonts-dejavu-mono` to that list too: the preview renderer
+(`scripts/playtest/render_showcase_preview.py`) loads DejaVu from
+`.tools/sysroot/usr/share/fonts/truetype/dejavu` and exits with `OSError: cannot open resource`
+from PIL when it is absent. See `docs/roblox-setup.md` §3.1 for the preview and clip extras.
+
 ## Rule: spec before geometry
 
 Every asset starts as a **three-view, seven-landmark** sheet in `projects/hidden-gems/assets/specs/`.
