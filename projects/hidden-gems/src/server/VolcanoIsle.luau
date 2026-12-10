@@ -646,17 +646,17 @@ end
 local function build_beacon(isle: Folder, blocks: { number }): ()
 	local beacon = folder(isle, "VolcanoBeacon")
 	local base = Vector3.new(CENTRE.X, terrace_top(STEP_COUNT - CRATER_RINGS), CENTRE.Z)
-	local column = part("EmberColumn", Vector3.new(10, 220, 10), base + Vector3.new(0, 132, 0), LAVA, Enum.Material.Neon, beacon, false)
+	local column = part("EmberColumn", Vector3.new(38, 300, 38), base + Vector3.new(0, 176, 0), LAVA, Enum.Material.Neon, beacon, false)
 	column.Shape = Enum.PartType.Cylinder
-	column.CFrame = CFrame.new(base + Vector3.new(0, 132, 0)) * CFrame.Angles(0, 0, math.rad(90))
-	column.Transparency = 0.72
+	column.CFrame = CFrame.new(base + Vector3.new(0, 176, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	column.Transparency = 0.55
 	column.CanQuery = false
 	column.CastShadow = false
 	blocks[1] += 1
 
-	local core = part("EmberCore", Vector3.new(4, 236, 4), base + Vector3.new(0, 132, 0), LAVA_CORE, Enum.Material.Neon, beacon, false)
+	local core = part("EmberCore", Vector3.new(11, 320, 11), base + Vector3.new(0, 176, 0), LAVA_CORE, Enum.Material.Neon, beacon, false)
 	core.Shape = Enum.PartType.Cylinder
-	core.CFrame = CFrame.new(base + Vector3.new(0, 132, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	core.CFrame = CFrame.new(base + Vector3.new(0, 176, 0)) * CFrame.Angles(0, 0, math.rad(90))
 	core.Transparency = 0.35
 	core.CanQuery = false
 	core.CastShadow = false
@@ -666,10 +666,10 @@ local function build_beacon(isle: Folder, blocks: { number }): ()
 	plume.Name = "SmokePlume"
 	plume.Texture = "rbxasset://textures/particles/smoke_main.dds"
 	plume.Color = ColorSequence.new(Color3.fromRGB(58, 52, 54), Color3.fromRGB(24, 22, 24))
-	plume.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 9), NumberSequenceKeypoint.new(1, 34) })
+	plume.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 18), NumberSequenceKeypoint.new(1, 70) })
 	plume.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.45), NumberSequenceKeypoint.new(1, 1) })
 	plume.Lifetime = NumberRange.new(6, 10)
-	plume.Rate = 12
+	plume.Rate = 22
 	plume.Speed = NumberRange.new(14, 22)
 	plume.SpreadAngle = Vector2.new(9, 9)
 	plume.LightEmission = 0.35
@@ -695,7 +695,18 @@ local function build_beacon(isle: Folder, blocks: { number }): ()
 		glow.CastShadow = false
 		blocks[1] += 1
 	end
-	isle:SetAttribute("BeaconTop", base.Y + 250)
+	-- A warm halo above the crater: at 1100 studs this is the part that says "volcano"
+	-- before the cone itself resolves out of the fog.
+	local halo = patch("CraterHalo", 88, Vector3.new(CENTRE.X, rimTop + 40, CENTRE.Z), LAVA, beacon)
+	halo.Transparency = 0.45
+	halo.CastShadow = false
+	local haloLight = Instance.new("PointLight")
+	haloLight.Color = LAVA
+	haloLight.Range = 240
+	haloLight.Brightness = 3
+	haloLight.Parent = halo
+	blocks[1] += 1
+	isle:SetAttribute("BeaconTop", base.Y + 330)
 end
 
 function VolcanoIsle.build(parent: Instance, _templates: any, _options: Options?): Build
