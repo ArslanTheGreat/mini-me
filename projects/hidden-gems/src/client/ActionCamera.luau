@@ -72,14 +72,13 @@ local MIN_ZOOM = 4
 local MAX_ZOOM = 96
 
 local function hold_third_person(): ()
-	local cam = camera()
-	if cam then
-		if cam.CameraMinZoomDistance < MIN_ZOOM then
-			cam.CameraMinZoomDistance = MIN_ZOOM
-		end
-		if cam.CameraMaxZoomDistance < 24 then
-			cam.CameraMaxZoomDistance = MAX_ZOOM
-		end
+	-- These two limits live on the Player, not on the Camera. Floors, not assignments: a
+	-- player who chose a wider view keeps it.
+	if player.CameraMinZoomDistance < MIN_ZOOM then
+		player.CameraMinZoomDistance = MIN_ZOOM
+	end
+	if player.CameraMaxZoomDistance < MAX_ZOOM then
+		player.CameraMaxZoomDistance = MAX_ZOOM
 	end
 	if player.CameraMode ~= Enum.CameraMode.Classic then
 		player.CameraMode = Enum.CameraMode.Classic
