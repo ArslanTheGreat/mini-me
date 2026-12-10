@@ -239,7 +239,7 @@ local function pad(
 	-- A flat disc (0.5 thick, `size` across) that sits on the floor surface. The earlier
 	-- (size, 0.5, size) size made a thin vertical rod buried in the floor, which hid the
 	-- prompt and left players with only the fall to use.
-	local plate = part(name, Vector3.new(0.5, size, size), at + Vector3.new(0, 1, 0), color, Enum.Material.Neon, parent)
+	local plate = part(name, Vector3.new(0.5, size, size), at + Vector3.new(0, 0.95, 0), color, Enum.Material.Neon, parent)
 	plate.Shape = Enum.PartType.Cylinder
 	plate.CFrame = CFrame.new(plate.Position) * CFrame.Angles(0, 0, math.rad(90))
 	local prompt = Instance.new("ProximityPrompt")
@@ -322,10 +322,11 @@ function build(parent: Instance, opts: Options?): Build
 		ring(room, "WallSeam", pivot + Vector3.new(0, 7, 0), wallRadius - 0.4, wallRadius - 0.1, 0.3, accent, Enum.Material.Neon, 24)
 
 		-- The shaft tube between this floor and the next, so the hole reads as one long drop.
-		-- The tube stops 6 studs above the next floor, so it can never narrow or cover the
-		-- hole a player falls through.
-		local dropHeight = if floor.index < DescentPlan.authored() then DescentPlan.spacing() - 12 else 40
-		tube(room, pivot + Vector3.new(0, -6 - dropHeight / 2, 0), DescentPlan.hole_radius(), dropHeight, ROCK_DARK, 8)
+		-- The tube runs from this floor's top to the next floor's top, so its opening is
+		-- flush with the hole and never forms a collar. The plan owns both heights.
+		local top = DescentPlan.floor_top(floor.index)
+		local bottom = DescentPlan.tube_bottom(floor.index)
+		tube(room, pivot + Vector3.new(0, (top + bottom) / 2 - floor.y, 0), DescentPlan.hole_radius(), top - bottom, ROCK_DARK, 8)
 		ring(room, "HoleLip", pivot + Vector3.new(0, 0.35, 0), DescentPlan.hole_radius() - 0.1, DescentPlan.hole_radius() + 0.9, 0.3, accent, Enum.Material.Neon, 24)
 		if floor.index == DescentPlan.authored() then
 			local plug = part(

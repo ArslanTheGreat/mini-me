@@ -86,6 +86,18 @@ for _, floor in floors do
 end
 check("no seam blocks a landing or lift pad", clearLanding)
 
+local flush = true
+for index = 1, DescentPlan.authored() - 1 do
+	local bottom = DescentPlan.tube_bottom(index)
+	local nextTop = DescentPlan.floor_top(index + 1)
+	if math.abs(bottom - nextTop) > 0.01 then
+		flush = false
+	end
+end
+check("the shaft tube meets the next floor's top", flush)
+check("the hole is wide enough to fall through", DescentPlan.hole_radius() >= 5)
+check("the sealed floor tube stops above the plug", DescentPlan.tube_bottom(DescentPlan.authored()) > DescentPlan.floor_for_index(DescentPlan.authored()).y - 30)
+
 local endless = DescentPlan.floor_for_index(40)
 check("floor 40 is generated past the authored set", endless.index == 40 and endless.y < floors[#floors].y)
 check("floor 40 still has three seams", #endless.veinSpots == 3)

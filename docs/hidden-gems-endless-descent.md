@@ -26,6 +26,8 @@ and a plan that keeps producing floors past the authored set.
   7–8 `core`. The seams use the `meridian` territory id, so the cards they drop join the
   Lost Meridian Atlas roster until the descent gets its own collection.
 
+- **Open shaft**: the tube from floor n ends exactly at the top of floor n+1 and its inner
+  face sits outside the 5.5-stud hole, so no floor is sealed by a rock collar.
 - **Dry shaft**: the Abyss water column fills y=-2 to y=-1080 under the map. The build
   carves each room and the shaft with Terrain air fills after the water exists, so a
   player stands on the stone instead of swimming through the floors.

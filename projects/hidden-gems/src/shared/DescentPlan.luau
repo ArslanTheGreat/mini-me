@@ -56,6 +56,9 @@ local NAMES: { { name: string, subtitle: string } } = {
 	{ name = "The Deep Market", subtitle = "The last floor the miners finished" },
 }
 
+local FLOOR_TOP = 0.7
+local SEALED_DEPTH = 24
+
 local DescentPlan = {}
 
 local function band_for_depth(depth: number): Band
@@ -154,6 +157,19 @@ function DescentPlan.floors(): { Floor }
 		table.insert(list, DescentPlan.floor_for_index(index))
 	end
 	return list
+end
+
+-- The shaft tube must end flush with the next floor's top, never above it: a tube that
+-- stops above the floor is a rock collar around the hole and blocks the way down.
+function DescentPlan.tube_bottom(index: number): number
+	if index < AUTHORED then
+		return DescentPlan.depth_for_index(index + 1) + FLOOR_TOP
+	end
+	return DescentPlan.depth_for_index(index) - SEALED_DEPTH
+end
+
+function DescentPlan.floor_top(index: number): number
+	return DescentPlan.depth_for_index(index) + FLOOR_TOP
 end
 
 function DescentPlan.tier_for_y(y: number): string
