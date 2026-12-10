@@ -654,6 +654,8 @@ type VehicleBayModule = {
 	inspect_build: (specId: string, at: Vector3) -> Model?,
 	quick_summon: (player: Player) -> boolean,
 	register_bay: (spec: Vehicles.VehicleSpec, pad: BasePart) -> (),
+	attach_pad: (spec: Vehicles.VehicleSpec, pad: BasePart) -> boolean,
+	install_pads: () -> number,
 	sweep_bays: () -> number,
 	bay_count: () -> number,
 }
@@ -681,17 +683,24 @@ function VehicleBay.quick_summon(player: Player): boolean
 	end
 	local level = player:GetAttribute("Pickaxe")
 	local levelNumber = if typeof(level) == "number" then level else MIN_LEVEL
-	local nearest: { spec: Vehicles.VehicleSpec, at: Vector3 }? = nil
+	-- Find the pad at call time. The pad part is the bay; nothing is cached at boot.
+	local nearestSpec: Vehicles.VehicleSpec? = nil
+	local nearestAt: Vector3? = nil
 	local best = 48
-	for _, bay in bays do
-		local allowed = Vehicles.can_spawn(bay.spec.id, levelNumber)
-		local distance = (root.Position - bay.at).Magnitude
-		if allowed and distance <= best then
-			best = distance
-			nearest = bay
+	for _, item in workspace:GetDescendants() do
+		if item:IsA("BasePart") and string.sub(item.Name, 1, 10) == "GaragePad_" then
+			local spec = Vehicles.by_id(string.sub(item.Name, 11))
+			if spec and Vehicles.can_spawn(spec.id, levelNumber) then
+				local distance = (root.Position - item.Position).Magnitude
+				if distance <= best then
+					best = distance
+					nearestSpec = spec
+					nearestAt = item.Position
+				end
+			end
 		end
 	end
-	if not nearest then
+	if not nearestSpec or not nearestAt then
 		return false
 	end
 	local existing = spawned[player]
@@ -707,14 +716,14 @@ function VehicleBay.quick_summon(player: Player): boolean
 			end
 		end
 	end
-	local at = nearest.at
-	if nearest.spec.mode == "water" or nearest.spec.mode == "sub" then
+	local at = nearestAt
+	if nearestSpec.mode == "water" or nearestSpec.mode == "sub" then
 		local radial = Vector3.new(at.X, 0, at.Z)
 		if radial.Magnitude > 1 then
 			at += radial.Unit * 38
 		end
 	end
-	return spawn_for(player, nearest.spec, at) ~= nil
+	return spawn_for(player, nearestSpec, at) ~= nil
 end
 
 spawn_for = function(player: Player, spec: Vehicles.VehicleSpec, at: Vector3): Model?
@@ -1111,6 +1120,54 @@ function VehicleBay.bay_count(): number
 	return #bays
 end
 
+-- The pad owns its spawn. A GaragePad_<vehicle> part carries its own prompt, reads its own
+-- name for the spec and uses its own position, so no builder has to register anything and no
+-- cached table can go stale.
+function VehicleBay.attach_pad(spec: Vehicles.VehicleSpec, pad: BasePart): boolean
+	if pad:GetAttribute("PadReady") then
+		return false
+	end
+	pad:SetAttribute("PadReady", true)
+	pad:SetAttribute("VehicleId", spec.id)
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "PadPrompt_" .. spec.id
+	prompt.ActionText = "Summon " .. spec.name
+	prompt.ObjectText = "Vehicle pad"
+	prompt.HoldDuration = 0.15
+	prompt.MaxActivationDistance = 16
+	prompt.RequiresLineOfSight = false
+	prompt.Parent = pad
+	prompt.Triggered:Connect(function(player: Player)
+		local level = player:GetAttribute("Pickaxe")
+		local levelNumber = if typeof(level) == "number" then level else MIN_LEVEL
+		if not Vehicles.can_spawn(spec.id, levelNumber) then
+			return
+		end
+		local at = pad.Position
+		if spec.mode == "water" or spec.mode == "sub" then
+			local radial = Vector3.new(at.X, 0, at.Z)
+			if radial.Magnitude > 1 then
+				at += radial.Unit * 38
+			end
+		end
+		spawn_for(player, spec, at)
+	end)
+	return true
+end
+
+function VehicleBay.install_pads(): number
+	local attached = 0
+	for _, item in workspace:GetDescendants() do
+		if item:IsA("BasePart") and string.sub(item.Name, 1, 10) == "GaragePad_" then
+			local spec = Vehicles.by_id(string.sub(item.Name, 11))
+			if spec and VehicleBay.attach_pad(spec, item) then
+				attached += 1
+			end
+		end
+	end
+	return attached
+end
+
 function VehicleBay.start()
 	if started then
 		return
@@ -1119,11 +1176,12 @@ function VehicleBay.start()
 	VehicleBay.sweep_bays()
 	-- The world is built after this module starts, so the pads arrive later. Register each
 	-- one as it appears, and keep sweeping until at least one bay exists.
+	VehicleBay.install_pads()
 	workspace.DescendantAdded:Connect(function(item)
 		if item:IsA("BasePart") and string.sub(item.Name, 1, 10) == "GaragePad_" then
 			local spec = Vehicles.by_id(string.sub(item.Name, 11))
 			if spec then
-				VehicleBay.register_bay(spec, item)
+				VehicleBay.attach_pad(spec, item)
 			end
 		end
 	end)
@@ -1146,6 +1204,8 @@ end
 
 local exported: VehicleBayModule = {
 	register_bay = VehicleBay.register_bay,
+	attach_pad = VehicleBay.attach_pad,
+	install_pads = VehicleBay.install_pads,
 	sweep_bays = VehicleBay.sweep_bays,
 	bay_count = VehicleBay.bay_count,
 	build = VehicleBay.build,
