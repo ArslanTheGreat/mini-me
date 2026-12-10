@@ -1,0 +1,165 @@
+{
+  "channels": {
+    "1579350627656401021": "1579862458992951447"
+  },
+  "updated_at": "2026-12-08T20:18:04Z",
+  "signature": "4c4f3f9d7931e65936becd351571625b290bc5cf68a33b9f20eb5843e90e7a4c",
+  "feed": {
+    "features": [
+      {
+        "title": "Gem Muses",
+        "detail": "Twelve authored Muse titles, six spoken lines and a 0-30 bond ladder earned by shattering veins with a chosen Muse. The global Muse Gallery shows dimmed locked silhouettes, points-to-next counters, five-star tracks and one-tap selection; on narrow or short viewports a pure layout module reflows it to a two-column scroller with fixed touch targets. The choice is cosmetic and persisted in schema 4."
+      },
+      {
+        "title": "Muse spirit companion",
+        "detail": "A local-only gem constellation follows the player from Kindred, adds a tilted halo at Luminary and a particle crown at Eternal. It is anchored, non-collidable, driven only by the server-owned MuseId and MuseData attributes, and its model pivot is pinned to the core so the orbit cannot drift."
+      },
+      {
+        "title": "Living World",
+        "detail": "28 authored Field Guide discoveries across every biome and all three Cinder tiers: 22 built waystones, three wayfarer meetings and three mythical sightings, all persisted per player. The Quiet Ring builds its seven standing stones instead of only a waystone. Wayfarer conversations suppress overlapping quest toasts and echo callouts."
+      },
+      {
+        "title": "Wayfarer quests",
+        "detail": "Orin the Cartographer, Nia the Tidekeeper and Vael the Skykeeper are server-owned primitive NPCs with branching dialogue, named-target quest progress clamped to the authored goal, and 160/200/220-gem rewards."
+      },
+      {
+        "title": "Mythical creatures",
+        "detail": "Aurora the Frost Stag, the Tidecrown and the Aetherwing orbit Frost Ridge, Glasswater Deeps and Skyreach with unique primitive bodies, trails and sight radii."
+      },
+      {
+        "title": "Repeatable echoes and resonance",
+        "detail": "The authored guide is finite; 18 echo wisps return for every player on a 240-second timer, so the discovery loop keeps producing after the guide is complete. A 1-9 swing chain adds up to 12% to the break payout and is drawn as a nine-pip resonance meter."
+      },
+      {
+        "title": "Cinder Descent",
+        "detail": "A fourth landmark expedition with Ember Shelf, Glasswater Grotto and Molten Abyssal Core at Y -40, -300 and -800, connected by server-owned lifts rather than one unbroken fall."
+      },
+      {
+        "title": "Three tiers, six seams each",
+        "detail": "Each tier has six mining spots, two grapple anchors and its own shell, landmark and heat or light mood. Deep veins roll tier-specific rarity tables, with Core carrying no Commons and a 32% Legendary weight, while the 12-gem Atlas collection stays unchanged."
+      },
+      {
+        "title": "Card deck",
+        "detail": "The 12 living gems are inspectable 3D cards with levels 1-100, five fusion ranks, a rank-5 Transcendent display, real passive stat modifiers and leader actives, and a validated three-card party whose supports contribute 50% of stats and passives."
+      },
+      {
+        "title": "Tool ladder",
+        "detail": "Five pickaxe tiers and six utility tools: drill, scanner, blasting charge, grapple, lantern and flare, each gated by pickaxe level and built server-side."
+      },
+      {
+        "title": "Wilds Garage",
+        "detail": "Five server-spawned machines: the wheeled Dune Buggy, hover Glass Skiff, heavy Core Rig, Glasswing Sub and Sky Manta, with hinge suspension, non-colliding wheels, server-pinned chassis ownership, remote reef/sky outposts, a one-live-vehicle/3s spawn gate and server-read seat input."
+      },
+      {
+        "title": "Hit feel and IK",
+        "detail": "18-34 ms local hit-stop camera hold, material-coloured camera punch, deterministic pitch, R15 foot planting and a 25-stud, 75-degree look-at cone."
+      },
+      {
+        "title": "Cinematic camera",
+        "detail": "Skippable server-signalled shots for the first descent, the Warden and the first Legendary find, with letterbox, FOV and camera restoration."
+      },
+      {
+        "title": "Verdant Wilds",
+        "detail": "A 960 x 720-stud roamable frontier beyond the quarry's south arch, with 51 trail segments, 14 mesas, a 170 x 140-stud reef basin and a Y 80 sky layer."
+      },
+      {
+        "title": "Walk the whole frontier",
+        "detail": "A 31-segment trunk leaves the quarry's south arch, crosses Ashen Reach and Mossback, and ends at the Glasswater dock at Z 620, with branch trails making 51 segments in all; the sky layer is the only route that needs a lift."
+      },
+      {
+        "title": "Nine biomes",
+        "detail": "Gateway Meadow, Whispering Pines, Sunken Lake, Redstone Canyon, Frost Ridge, Ashen Reach, Mossback Highlands, Glasswater Deeps and Skyreach, each with its own colour, landmarks and travel route."
+      },
+      {
+        "title": "Day and night",
+        "detail": "A server-owned seven-minute cycle moves through dawn, noon, dusk, night and midnight instead of leaving the world dark."
+      },
+      {
+        "title": "Near-vertical pickaxe",
+        "detail": "The held pickaxe now sits 16.1 degrees from vertical, replacing the old horizontal 82-degree pose."
+      },
+      {
+        "title": "More to find",
+        "detail": "Fourteen surface veins, including two underwater and two sky seams on the island grass, plus eighteen deep seams extend the mining route while the 12-gem collection and every gate stays unchanged. The reef water now sits below the boardwalk instead of submerging it."
+      },
+      {
+        "title": "Wildlife and sound",
+        "detail": "Nineteen deterministic creatures across six species, five engine loops, creature calls, forest birds, canyon and frost wind, reef water, sky wind and Cinder breath, all built from Roblox primitives and client-shipped sounds."
+      },
+      {
+        "title": "Discord progress bot",
+        "detail": "Ask the bot for progress, new features or nature notes in #roblox; it also announces feed changes."
+      }
+    ],
+    "nature": [
+      {
+        "title": "Ember Shelf",
+        "detail": "Warm basalt, crystal bluffs and a low amber fog at the top of the Cinder Descent."
+      },
+      {
+        "title": "Glasswater Grotto",
+        "detail": "A teal bioluminescent cavern with squeeze corridors and still reflective water. The Grotto field note stands in front of the neon heart rather than inside it."
+      },
+      {
+        "title": "Molten Abyssal Core",
+        "detail": "Black basalt, magma crust, a monumental geode and the dormant Abyssal Warden."
+      },
+      {
+        "title": "Sunken Lake",
+        "detail": "A lakeside dock over the water, a pine-ringed shore and a quiet place to watch the cycle change."
+      },
+      {
+        "title": "Frost Ridge",
+        "detail": "A frozen pond, ice spires, a snow obelisk and frost pines on the northern edge of the Wilds."
+      },
+      {
+        "title": "Redstone Canyon",
+        "detail": "Layered red mesas, a canyon arch and one wild vein, with a trail that loops back toward the meadow."
+      },
+      {
+        "title": "Whispering Pines",
+        "detail": "A looping forest path, a stone shrine and the pines that give the north-west its hush."
+      },
+      {
+        "title": "Wayfarer's Cairn",
+        "detail": "A nine-biome lookout in the middle of the frontier. The cairn reads: Nine biomes. Roam free."
+      },
+      {
+        "title": "Living daylight",
+        "detail": "The world starts mid-morning at ClockTime 10.24 with open fog, then hands over to sunset and night on its own."
+      },
+      {
+        "title": "Glasswater Deeps",
+        "detail": "A real Terrain-water basin under a boardwalk, with reef arches, coral light and a sub lane at Y -14."
+      },
+      {
+        "title": "Forest birdsong",
+        "detail": "The meadow now carries a looping bird bed; the canyon and frost ridge each have their own wind, so the legacy biomes are no longer silent."
+      },
+      {
+        "title": "Skyreach",
+        "detail": "Three floating grass islands at Y 79-87, a sky dock, two tested bridges with at least three studs of overlap, a paired lift and a high-island landing/return pad. The Sky Manta cruises at Y 103.5 above the pines, descends to the surface when empty, and a 24-stud boarding prompt lets the player reboard."
+      }
+    ],
+    "checks": [
+      "21/21 Luau specs passed, including the Muse roster/threshold/album spec and the nine-viewport MuseLayout spec.",
+      "Strict Luau analysis passed for src/shared and tests. Selene reports 0 errors and 0 parse errors; 15 pre-existing unused-variable/shadowing warnings remain in older files.",
+      "Rojo built the place to build/Hidden Gems v56.rbxlx with the Muse module, pure layout, gallery, bond banner and local companion.",
+      "The v56 static contract test covers 12 authored Muses, schema 4, SetMuse, the global album, the compact gallery, the companion and the checked-in Build Brain.",
+      "The Build Brain passed check and brief: 21 evidence rows, 12 candidates, two verification metric rows, a real verification metric, and a no-match guard that refuses unrelated one-line ideas.",
+      "The source/content digest gate and local docs/link gate pass through maintain.py with 496 Python tests mirrored.",
+      "A read-only Open Cloud inspection of live place 63 returned ok=true with BuildVersion 52; this confirms the published v52 build, not v56."
+    ],
+    "not_proven": [
+      "No Roblox Studio viewport, mobile device or live multiplayer session is available here: Muse portrait layout, 940x590 gallery scaling, touch targets, companion motion, banner overlap and bond readability are checked from authored measurements and source only.",
+      "No v56 live publish was performed. A read-only Open Cloud inspection of the live place (v52, place version 63) returned ok=true; v56 itself remains unpublished.",
+      "Two-player network ownership, long-session companion cleanup and the first-session bond pacing were not exercised here.",
+      "The Build Brain score weights are an authored policy, not an empirically calibrated retention model; they order experiments, they do not prove fun.",
+      "YouTube Shorts, Instagram Reels and TikTok trend feeds were unavailable; no view, engagement or trend claim is based on watching them."
+    ],
+    "build_version": 56,
+    "place_version": 64,
+    "updated": "2026-12-08T14:09:20Z",
+    "readme_hash": "0a7df4fc68a38a794195f7307892dad68d0f0d478c32ca5565d7af514c3f008c"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "ts": "2026-12-08T20:18:05Z",
+  "state": "running",
+  "pid": 887,
+  "restarts": 0,
+  "uptime_s": 21250.4,
+  "command": [
+    "python3",
+    "scripts/discord.py",
+    "listen"
+  ]
+}

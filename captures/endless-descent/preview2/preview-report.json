@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "bridge": "https://kenneth-browse-ronald-eagle.trycloudflare.com",
+  "studio_id": "2898a2de-ca7a-4986-b637-566d7ef6aac4",
+  "build": "world=11945 static=renamed version=59",
+  "shots": [
+    {
+      "stem": "01-overview",
+      "files": [
+        "/workspace/chats/cb277265603033e51f1ec181/from-other-chat/private/lead-agent-system/captures/endless-descent/preview2/01-overview-1.jpg"
+      ]
+    },
+    {
+      "stem": "02-hub",
+      "files": [
+        "/workspace/chats/cb277265603033e51f1ec181/from-other-chat/private/lead-agent-system/captures/endless-descent/preview2/02-hub-1.jpg"
+      ]
+    }
+  ],
+  "save": "ok",
+  "verify": "static=11945 hidden=false",
+  "console_errors": [],
+  "error": null,
+  "console": "ter for Mundane_Lion: LoadCharacter can only be called by the backend server\n[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Scriptable back to Enum.CameraType.Fixed\n[Mica] strikes the Mica vein (3 hits left)\n[Mica] strikes the Sable vein (2 hits left)\n[Mica] strikes the Mica vein (2 hits left)\n[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Scriptable back to Enum.CameraType.Fixed\n[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Scriptable back to Enum.CameraType.Fixed\n[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Scriptable back to Enum.CameraType.Fixed\n[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Scriptable back to Enum.CameraType.Fixed\n[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Scriptable back to Enum.CameraType.Fixed\nMundane_Lion joined live editing session.\n[map] loaded FloorTile (100960685828430)\n[map] loaded FloorTileRocks (132559250537120)\n[map] loaded Wall (92407425870511)\n[map] loaded WallCorner (108060715883783)\n[map] loaded WallPillar (112185708673814)\n[map] loaded WallScaffold (122313561061064)\n[map] loaded MineDoor (98156788322345)\n[map] loaded ArchWindow (133628010236367)\n[map] loaded Column (78752166617335)\n[map] loaded Torch (93973336748842)\n[map] loaded Rubble (101678568955417)\n[map] loaded Crates (79355233138566)\n[map] loaded Barrel (123158372489721)\n[map] loaded Lantern (105039195318348)\n[map] loaded Anvil (85707058150478)\n[map] loaded Pickaxe (88024127501542)\n[map] loaded ForestTreeTall (76057048679379)\n[map] loaded ForestTreeBroad (79606874805612)\n[map] loaded ForestTreeYoung (109936420731869)\n[map] loaded ForestRock (100272863884644)\n[map] loaded ForestBush (70868930861323)\n[server] Hollow Lanterns built: 6 veins\n[server] Lost Meridian built: 6 veins\n[server] Endless Descent built: 8 floors, 24 veins, 1211 blocks, first floor y=-976\n[server] Living World: 22 waystones, 3 wayfarers, 3 mythicals, 18 echo wisps\n[forge] 2805 world models/folders have no catalog tag (sample: Quarry,Floor,QuarryTile_-8_4,HG Quarry Floor 4x4 (CC0 KayKit),floor_tile_large,QuarryTile_-8_8,HG Quarry Rubble Floor 4x4 (CC0 KayKit),floor_tile_large_rocks,QuarryTile_-8_12,HG Quarry Floor 4x4 (CC0 KayKit),floor_tile_large,QuarryTile_-8_16)\n[server] Asset forge: 116 catalog specs, 71 mapped, 167 instances, 0 candidate misses, 2805 untagged containers\n[server] World Atlas built: 3 territories, 96 veins (18 wilds), 5 gates, 9 biomes\n[server] Hidden Gems ready: three territories, seven-island archipelago, Cinder Descent, cards, tools, seven vehicles, wildlife, twelve original gems\n[Mica] strikes the Mica vein (3 hits left)\n[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Scriptable back to Enum.CameraType.Fixed\n[server] could not load character for Mundane_Lion: LoadCharacter can only be called by the backend server\n[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Scriptable back to Enum.CameraType.Fixed\n[Mica] strikes the Mica vein (3 hits left)\n[Mica] strikes the Mica vein (2 hits left)"
+}

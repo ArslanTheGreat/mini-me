@@ -1,0 +1,51 @@
+{
+  "run_id": "20261207T051550Z-plan-smoke",
+  "status": "planned",
+  "department": "roblox",
+  "initiative": "/tmp/lead-demo/plan-smoke.md",
+  "dry_run": false,
+  "tasks": [
+    {
+      "id": "t01",
+      "title": "Distilled loop notes",
+      "tier": "tier1",
+      "acceptance": "Every claim cites a source.",
+      "gated_action": null,
+      "status": "pending",
+      "attempts": 0,
+      "artifact": null,
+      "review": "",
+      "action": null
+    },
+    {
+      "id": "t02",
+      "title": "Three-view spec for the prototype",
+      "tier": "tier2",
+      "acceptance": "Hero shot, exploded diagram, stud dimensions.",
+      "gated_action": null,
+      "status": "pending",
+      "attempts": 0,
+      "artifact": null,
+      "review": "",
+      "action": null
+    },
+    {
+      "id": "t03",
+      "title": "Release digest",
+      "tier": "tier1",
+      "acceptance": "Lists loop, QA, defects.",
+      "gated_action": "publish",
+      "status": "pending",
+      "attempts": 0,
+      "artifact": null,
+      "review": "",
+      "action": null
+    }
+  ],
+  "usage": {
+    "orchestrator": {
+      "calls": 1,
+      "usd": 0.0
+    }
+  }
+}

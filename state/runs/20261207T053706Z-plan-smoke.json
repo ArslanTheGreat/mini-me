@@ -1,0 +1,71 @@
+{
+  "run_id": "20261207T053706Z-plan-smoke",
+  "status": "complete",
+  "department": "roblox",
+  "initiative": "/tmp/lead-demo/plan-smoke.md",
+  "dry_run": true,
+  "tasks": [
+    {
+      "id": "t01",
+      "title": "Distil loop and retention notes into toolbox/roblox-game-design.md",
+      "tier": "tier1",
+      "acceptance": "Every claim cites a source or is marked TODO.",
+      "gated_action": null,
+      "status": "done",
+      "attempts": 1,
+      "artifact": "/workspace/chats/989a0692b0a1598cee806c1f/lead-agent-system/state/artifacts/20261207T053706Z-plan-smoke/t01.md",
+      "review": "dry-run review: the rubric was not actually evaluated",
+      "action": null
+    },
+    {
+      "id": "t02",
+      "title": "Draft the three-view spec for the first prototype",
+      "tier": "tier2",
+      "acceptance": "Hero shot, exploded diagram and turnaround sheet with stud dimensions.",
+      "gated_action": null,
+      "status": "done",
+      "attempts": 1,
+      "artifact": "/workspace/chats/989a0692b0a1598cee806c1f/lead-agent-system/state/artifacts/20261207T053706Z-plan-smoke/t02.md",
+      "review": "dry-run review: the rubric was not actually evaluated",
+      "action": null
+    },
+    {
+      "id": "t03",
+      "title": "Propose the release digest",
+      "tier": "tier1",
+      "acceptance": "Digest lists loop, QA results, known defects and ad credits.",
+      "gated_action": "publish",
+      "status": "done",
+      "attempts": 1,
+      "artifact": "/workspace/chats/989a0692b0a1598cee806c1f/lead-agent-system/state/artifacts/20261207T053706Z-plan-smoke/t03.md",
+      "review": "dry-run review: the rubric was not actually evaluated",
+      "action": {
+        "action": "publish",
+        "ok": true,
+        "detail": "would publish Hidden Gems.rbxlx",
+        "simulated": true,
+        "http_status": null,
+        "version_number": null,
+        "place_file": "/tmp/lead-demo/pubproj/build/Hidden Gems.rbxlx"
+      }
+    }
+  ],
+  "usage": {
+    "orchestrator": {
+      "calls": 1,
+      "usd": 0.0
+    },
+    "tier1": {
+      "calls": 2,
+      "usd": 0.0
+    },
+    "reviewer": {
+      "calls": 3,
+      "usd": 0.0
+    },
+    "tier2": {
+      "calls": 1,
+      "usd": 0.0
+    }
+  }
+}
