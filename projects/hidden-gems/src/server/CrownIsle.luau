@@ -115,7 +115,8 @@ local function ring_band(
 	material: Enum.Material,
 	segments: number,
 	skipAngle: number?,
-	skipWidth: number?
+	skipWidth: number?,
+	altColor: Color3?
 ): (number, number)
 	local mid = (inner + outer) / 2
 	local depth = outer - inner + 0.5
@@ -137,11 +138,14 @@ local function ring_band(
 			-- Z = sin, angle 0 = east = the bridge. Using sin for X here rotated every
 			-- gap a quarter turn, so the wall's bridge opening landed at the north rim
 			-- and one segment stood across the deck at the east edge (X ~ -812.5).
+			-- An alternating tone breaks a long wall or skirt into layered rock instead of one
+			-- flat band of colour.
+			local tint = if altColor and index % 2 == 0 then altColor else color
 			local item = part(
 				string.format("%s_%02d", name, index),
 				Vector3.new(width, height, depth),
 				Vector3.new(center.x + math.cos(angle) * mid, top - height / 2, center.z + math.sin(angle) * mid),
-				color,
+				tint,
 				material,
 				parent,
 				true
@@ -533,11 +537,11 @@ function build(parent: Instance, templates: MapKit.TemplateMap, opts: Options?):
 	-- Outer battlement wall, opened at the bridge. Banners hang between the posts.
 	local wallGroup = folder(isle, "CrownWall")
 	local wallTop = center.y + 15
-	ring_band(wallGroup, "OuterWall", center, radius - 5, radius, wallTop, 15, STONE_DARK, Enum.Material.Slate, 56, process, math.rad(3.6))
+	ring_band(wallGroup, "OuterWall", center, radius - 5, radius, wallTop, 15, STONE_DARK, Enum.Material.Slate, 56, process, math.rad(3.6), STONE)
 	ring_band(wallGroup, "OuterWallCap", center, radius - 6, radius + 1, wallTop + 0.7, 0.7, STONE_LIGHT, Enum.Material.Slate, 56, process, math.rad(3.6))
 	-- Close the rim between the lawn and the first keel shelf so the island reads as
 	-- one rock from outside instead of a thin disc over an open gap.
-	ring_band(wallGroup, "RimSkirt", center, radius - 9, radius + 1, center.y, 46, ROCK_DARK, Enum.Material.Rock, 56, process, math.rad(3.6))
+	ring_band(wallGroup, "RimSkirt", center, radius - 9, radius + 1, center.y, 46, ROCK_DARK, Enum.Material.Rock, 56, process, math.rad(3.6), ROCK)
 	for index = 0, 11 do
 		local angle = index / 12 * TAU + 0.16
 		local delta = math.atan2(math.sin(angle - process), math.cos(angle - process))
@@ -785,7 +789,7 @@ function build(parent: Instance, templates: MapKit.TemplateMap, opts: Options?):
 		part("MarketPavingLong", Vector3.new(plaza.w - 12, 0.14, 3), Vector3.new(plaza.x, plaza.y + 1.28, plaza.z + side * (plaza.d / 2 - 6)), STONE_DARK, Enum.Material.Slate, market, false)
 		part("MarketPavingSide", Vector3.new(3, 0.14, plaza.d - 12), Vector3.new(plaza.x + side * (plaza.w / 2 - 6), plaza.y + 1.28, plaza.z), STONE_DARK, Enum.Material.Slate, market, false)
 	end
-	FloorDress.contact("MarketMedallion", market, Vector3.new(plaza.x, plaza.y + 1.26, plaza.z), 46, 46, CREAM)
+	FloorDress.contact("MarketMedallion", market, Vector3.new(plaza.x, plaza.y + 1.26, plaza.z), 46, 46, STONE)
 	for _, edge in {
 		{ plaza.w + 3, 2, -plaza.d / 2 },
 		{ plaza.w + 3, 2, plaza.d / 2 },
