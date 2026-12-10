@@ -83,7 +83,7 @@ Requires Python 3.10+ and nothing else for the core loop; the Roblox toolchain i
 cp .env.example .env          # fill in only what you have; everything is optional
 python3 scripts/lead.py init  # create the ledger
 python3 scripts/pipeline.py run initiatives/hidden-gems.md --dry-run
-# 534 tests, stdlib only; this gate also runs the suite
+# 535 tests, stdlib only; this gate also runs the suite
 python3 scripts/maintain.py --check
 python3 scripts/discord.py progress --post       # build/nature report into #roblox
 python3 scripts/discord.py listen --post-changes # answer !progress and announce changes
@@ -98,6 +98,24 @@ required. The setup script verifies yt-dlp against a pinned SHA-256 before runni
 A live run needs one model-client command template per tier (`LEAD_ORCHESTRATOR_CMD`,
 `LEAD_TIER1_CMD`, `LEAD_TIER2_CMD`). Without them the pipeline still builds, verifies and
 reports — it just has no model to write or fix code.
+
+## Start a new chat from GitHub
+
+The repo is the storage. A new chat or a fresh machine needs four steps, and none of them
+copy an old workspace:
+
+```bash
+git clone https://github.com/ArslanTheGreat/mini-me.git
+cd mini-me
+bash scripts/setup_tools.sh        # rojo, luau, selene and yt-dlp into .tools/ (gitignored)
+python3 scripts/maintain.py --check
+```
+
+`.env` never goes to GitHub. Copy it from the project secrets (the Roblox key, universe and
+place ids, the Discord token) or the loop runs without a publish. The clone holds the code,
+docs, specs, feed and tests in about 77 MB; the 2 GB toolchain is rebuilt by the script, and
+the screenshots in `captures/` stay local. The source digest ignores Blender `.blend1`
+autosaves, which are gitignored, so a fresh clone passes its own gate.
 
 ## Safety model
 

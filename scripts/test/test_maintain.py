@@ -104,6 +104,16 @@ class MaintainTests(unittest.TestCase):
         maintain.ack_source(self.root)
         self.assertEqual(maintain.check_root(self.root), [])
 
+    def test_source_hash_ignores_blender_autosaves(self) -> None:
+        assets = self.root / "projects" / "hidden-gems" / "assets"
+        assets.mkdir(parents=True, exist_ok=True)
+        (assets / "pickaxe.blend").write_bytes(b"authored blend")
+        before = maintain.source_hash(self.root)
+        (assets / "pickaxe.blend1").write_bytes(b"local autosave")
+        self.assertEqual(before, maintain.source_hash(self.root))
+        (assets / "pickaxe.blend").write_bytes(b"edited blend")
+        self.assertNotEqual(before, maintain.source_hash(self.root))
+
     def test_source_hash_detects_a_new_nature_asset(self) -> None:
         assets = self.root / "projects" / "hidden-gems" / "assets"
         assets.mkdir(parents=True)

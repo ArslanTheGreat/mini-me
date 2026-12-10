@@ -18,6 +18,9 @@ SELENE_VERSION="${SELENE_VERSION:-0.33.0}"
 YTDLP_VERSION="${YTDLP_VERSION:-2026.12.06}"
 YTDLP_SHA256="${YTDLP_SHA256:-72dc239eb5d7706361f166198753981d5353ef2d44672d0a5034a57ce595b26d}"
 
+# A checkout from the retired chat layout can carry a `.tools` symlink that points outside
+# this repo. Replace it so the downloads land here instead.
+if [ -L "$TOOLS" ]; then rm -f "$TOOLS"; fi
 mkdir -p "$TOOLS"
 
 ARCH="$(uname -m)"
