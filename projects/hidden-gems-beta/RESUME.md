@@ -702,3 +702,9 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - A player placed at the timber seam still ends at the village spawn (3994.8, 4.0, 816.6), even though the seam has `Floor` at y -34. Cause not found.
 - `src/server/FindGround.luau` (new): 43 plinths each got a slate step and two rock lips, 129 parts. All 43 now have ground within one stud. It also adds a ledge if a seam has no floor.
 - The find-spot walk-up still does not fire: standing on the sable plinth left met at 1 (Mica Vale).
+
+## Pass 77 — two blockers measured, neither fixed
+
+- Seam: the character is replaced within 3 s of being placed at (4347,-30,909)+(-6,2,0). Killer not identified; the 6 s sampler failed to parse, so there is no health trace. Mine floor is at y -34, so it is not a fall.
+- Walk-up: `GirlCards.watchFinds` runs on the server every 0.6 s, radius 14, over all 43 spots, and is started from `Cards.start()`. It fired in the pass 76 session (Sable Vane, Ines Marrow, Tamsin Vell met at the bottom of the mine) but not at the vault centre now. The stored spot positions and the visible `Find` plinth parts disagree: `Find sable` is a part at (4034,-18,768), but Sable Vane was met at the bottom of the mine.
+- Next: print the stored `findSpots` positions against the part positions, and find what kills a player at the seam.

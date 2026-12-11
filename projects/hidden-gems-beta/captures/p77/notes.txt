@@ -1,0 +1,16 @@
+1. THE SEAM
+Placed at the timber seam (4347, -30, 909) + (-6, 2, 0): after 3 s the humanoid root part no longer exists ("character was replaced"), so the character died and respawned inside 3 s.
+Earlier runs show the result: after 5 s the player is at (3994.8, 4.0, 816.6), the village spawn.
+The seam stand point has floor: Floor at y -34.
+I did not identify the killer. My 6 s sampler did not run (the bridge rejected the script as unparseable), so I have no health trace.
+Candidates left, none proven: creature damage in the timber tier (MineLife attacks both ways), a kill volume, or the stand point being inside the seam model's rock.
+2. THE WALK-UP
+The check is in src/server/GirlCards.luau, lines 305-324, `watchFinds`, started by `Cards.start()` at line 401.
+It runs on the SERVER, every 0.6 s, over all players, over every find spot in `findSpots`, and it fires when `(root.Position - f.pos).Magnitude < 14`.
+So the radius is 14, the distance is a true 3D distance, the module is started, and all 43 spots are in the table.
+Measured: standing at the vault centre (4348, -112, 1143) for 3 s left met at 1 (Mica Vale) and printed no [Cards] met line.
+In the pass 76 session the same check DID fire: "[Cards] met Sable Vane at the bottom of the mine", plus Ines Marrow and Tamsin Vell, while the player was at the vault centre.
+So the check works; the stored spot positions and the visible "Find" plinth parts do not agree. The plinth named "Find sable" sits at (4034, -18, 768) in open air, but Sable Vane was met at the bottom of the mine.
+3. THE LOOP: not played.
+4. HUD overlap: not done.
+Pictures: 01-vault-find.jpg (player at the vault centre), 02-seam.jpg (taken after the seam death).
