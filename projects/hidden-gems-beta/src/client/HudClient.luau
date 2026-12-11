@@ -21,7 +21,8 @@ local function chip(parent, x, w, label, colour)
 	local f = Instance.new("Frame")
 	f.Name = label
 	f.Position = UDim2.new(0, x, 0, 0)
-	f.Size = UDim2.new(0, w, 1, 0)
+	-- Pass 83: a quarter of the strip each, so four chips fit at any screen width
+	f.Size = UDim2.new(0.25, -5, 1, 0)
 	f.BackgroundColor3 = Color3.fromRGB(22, 19, 22)
 	f.BackgroundTransparency = 0.12
 	f.Parent = parent
@@ -48,8 +49,8 @@ end
 -- the bar sits below the notch, with a safe margin
 local strip = Instance.new("Frame")
 strip.Name = "Bar"
-strip.Position = UDim2.new(0, 14, 0, 116)
-strip.Size = UDim2.new(0, 372, 0, 34)
+strip.Position = UDim2.new(0, 14, 0, 174)
+strip.Size = UDim2.new(1, -28, 0, 34)
 strip.BackgroundTransparency = 1
 strip.Parent = bar
 local row = Instance.new("UIListLayout")
@@ -85,7 +86,7 @@ end
 -- the card row: the three party cards, small, at the end of the bar
 local cardRow = Instance.new("Frame")
 cardRow.Name = "Card row"
-cardRow.Position = UDim2.new(0, 14, 0, 154)
+cardRow.Position = UDim2.new(0, 14, 0, 216)
 cardRow.Size = UDim2.new(0, 132, 0, 44)
 cardRow.BackgroundTransparency = 1
 cardRow.Parent = bar

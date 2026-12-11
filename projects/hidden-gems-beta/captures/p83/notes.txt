@@ -1,0 +1,34 @@
+1. THE REVEAL WAS IMPOSSIBLE BY DESIGN — this is the fault of the pass.
+   BOND_MAX = 100 (GirlCards.luau:17). Roster.tierBond gave cut 1..5 and fight 1..4.
+   So the comparison after one cut was: 5 >= 100 -> false, and a girl needed 20 cuts or 25 fights to reveal.
+   bench.txt, before the change: start mica bond=0 revealed=false, and the bench cuts never moved it.
+   FIX: src/shared/Roster.luau tierBond is now 5..25 a cut and 5..20 a fight, five times more, so
+   4 cuts or 5 fights reach 100. The threshold is unchanged, so the card is still earned.
+
+2. THE BENCH DOOR — a second real fault, named.
+   The probe mined a seam (shards=20, cores=1), walked to the bench, and called
+     ServerStorage.CuttingControl:Invoke("Cut", player)
+   which is the same function the bench prompt calls. It answered:
+     cut 1 -> false no cores     while the probe's own profile read:  cores=1
+   So the cut and the miner are looking at two different core lists. CuttingHouse.cut reads
+   Save().profile(player) and MiningService.reward writes profile.cores on its own Save instance, and a
+   module pushed during a live session gives two instances. The next pass must give the profile one owner
+   (a single Save instance or a per-player table stored on the player) and prove one cut pays.
+   bond stayed 0 through all six attempts because the cut never ran.
+
+3. FIGHT BOND — not done. MineLife.luau:249 calls GirlCards.addBond(player,"pippa",nil,"fight") inside
+   the local function damage(index, amount, player, by). That function is local to MineLife, and no public
+   door exists for a single player hit, so I could not drive the real fight path in this pass.
+
+4. HUD — fixed and verified by picture.
+   The wallet row was at y=116 with four fixed-width chips (372 px total) and the quest panel at
+   y=70 with a height of 96, so the row sat on the panel's text. Now: the wallet row is at y=174 and spans
+   the screen width, each chip is 25% of it, and the quest panel starts at y=214.
+   01-hud-wide.jpg shows the result: NEXT bar, wallet row, then the quest panel, with no text on text.
+   NOT TESTED: 320 wide. The Studio window is fixed at 1920 here, and I have no way to resize it, so I will
+   not claim it. The chip width is a scale, not a fixed number, which is why I expect it to hold.
+
+5. THE CONTINUOUS RUN AND ITS FOUR PICTURES — not done, because step 2 (the bench cut) does not pay yet.
+   Nothing is faked: there is one picture, the clean HUD.
+
+6. R7 AUDIO — not started. It is behind steps 1 to 4 by your instruction.

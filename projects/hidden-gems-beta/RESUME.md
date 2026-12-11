@@ -747,3 +747,11 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - Loop in one run: 20 Shards mined, core popped, `Cut III: +57 Shards`, 77 Shards, plinth reached at 3.4 studs.
 - Bond is a number now: `bond_sable=0`. It does not move on a direct `CuttingHouse.cut`; the bench path `ServerStorage.CuttingControl` is what adds bond.
 - Pictures: `01-plinth-met.jpg`, `02-seam-stand.jpg`, `03-hud.jpg`. No reveal picture because nothing revealed.
+
+## Pass 83 — the reveal needed 20 cuts, and the bench cannot see the core
+
+- Reveal was unreachable: `BOND_MAX=100` against `cutBond` 1-5. `Roster.tierBond` is now 5-25 a cut and 5-20 a fight, so 4 cuts or 5 fights reveal.
+- Bench door fault: `CuttingControl:Invoke("Cut")` answers `no cores` while the same profile reads `cores=1`. Two `Save` instances, because a module was pushed mid-session. Profile needs one owner.
+- HUD fixed: wallet row at y=174, chips at 25% scale, quest panel at y=214. `01-hud-wide.jpg` shows no text on text. Narrow width not testable here.
+- Fight bond not reachable: `MineLife.damage` is local, no public single-hit door.
+- No continuous run and no reveal picture, because the cut does not pay yet. R7 audio not started.

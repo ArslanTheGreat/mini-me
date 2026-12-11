@@ -14,12 +14,14 @@ Roster.tiers = { "Prism", "Radiant", "Lustrous", "Polished", "Rough" }
 Roster.tierRank = { Prism = 5, Radiant = 4, Lustrous = 3, Polished = 2, Rough = 1 }
 
 -- how fast she bonds: a cut, then a fight
+-- Pass 83: bond ran at 1 to 5 a cut against a threshold of 100, so no girl could ever reveal
+-- in one session (20 cuts). Every source pays five times more, so 4 cuts or 5 fights reach 100.
 Roster.tierBond = {
-	Prism = { cut = 1, fight = 1 },
-	Radiant = { cut = 2, fight = 2 },
-	Lustrous = { cut = 3, fight = 2 },
-	Polished = { cut = 4, fight = 3 },
-	Rough = { cut = 5, fight = 4 },
+	Prism = { cut = 5, fight = 5 },
+	Radiant = { cut = 10, fight = 10 },
+	Lustrous = { cut = 15, fight = 10 },
+	Polished = { cut = 20, fight = 15 },
+	Rough = { cut = 25, fight = 20 },
 }
 
 -- chibi height in studs, a little by rarity

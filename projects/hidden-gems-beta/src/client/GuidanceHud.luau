@@ -56,7 +56,8 @@ end
 -- 1. THE TRACKED QUEST, under NEXT: title, one line, progress, reward on the right
 local panel = Instance.new("Frame")
 panel.Name = "QuestPanel"
-panel.Position = UDim2.fromOffset(12, 70)
+-- Pass 83: the wallet row owns 174 to 208, so the quest panel starts below it
+panel.Position = UDim2.fromOffset(12, 214)
 panel.Size = UDim2.fromOffset(566, 96)
 panel.BackgroundColor3 = INK
 panel.BackgroundTransparency = 0.12

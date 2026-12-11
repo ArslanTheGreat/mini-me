@@ -1,0 +1,15 @@
+start shards=0 glimmer=0 lumen=0 cores=0 met=1 mica bond=0 revealed=false
+mined Seam_timber_101 shards=0 glimmer=0 lumen=0 cores=0 met=1 mica bond=0 revealed=false
+mined Seam_timber_101 shards=0 glimmer=0 lumen=0 cores=0 met=1 mica bond=0 revealed=false
+mined Seam_timber_101 shards=0 glimmer=0 lumen=0 cores=0 met=1 mica bond=0 revealed=false
+mined Seam_timber_101 shards=20 glimmer=0 lumen=0 cores=1 met=1 mica bond=0 revealed=false
+mined Seam_timber_1 shards=20 glimmer=0 lumen=0 cores=1 met=1 mica bond=0 revealed=false
+mined Seam_timber_1 shards=20 glimmer=0 lumen=0 cores=1 met=1 mica bond=0 revealed=false
+at bench place=true y=13 shards=20 glimmer=0 lumen=0 cores=1 met=4 mica bond=0 revealed=false
+cut 1 -> false no cores shards=20 glimmer=0 lumen=0 cores=1 met=4 mica bond=0 revealed=false
+cut 2 -> false no cores shards=20 glimmer=0 lumen=0 cores=1 met=4 mica bond=0 revealed=false
+cut 3 -> false no cores shards=20 glimmer=0 lumen=0 cores=1 met=4 mica bond=0 revealed=false
+cut 4 -> false no cores shards=20 glimmer=0 lumen=0 cores=1 met=4 mica bond=0 revealed=false
+cut 5 -> false no cores shards=20 glimmer=0 lumen=0 cores=1 met=4 mica bond=0 revealed=false
+cut 6 -> false no cores shards=20 glimmer=0 lumen=0 cores=1 met=4 mica bond=0 revealed=false
+end shards=20 glimmer=0 lumen=0 cores=1 met=4 mica bond=0 revealed=false
