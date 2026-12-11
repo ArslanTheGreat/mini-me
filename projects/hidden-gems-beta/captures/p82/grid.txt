@@ -1,0 +1,47 @@
+[Seam] floor at y -34.2, stand point ray hits Seam landing at 2.8
+[Grid] timber y=-30 holes=134 filled=134
+[Grid] shard y=-62 holes=422 filled=288
+[Grid] vault y=-113 holes=558 filled=136
+[Grid] route y=-18 holes=1341 filled=783
+[Grid] hole timber 4296,-30,884
+[Grid] hole timber 4296,-30,892
+[Grid] hole timber 4296,-30,900
+[Grid] hole timber 4296,-30,908
+[Grid] hole timber 4296,-30,916
+[Grid] hole timber 4296,-30,924
+[Grid] hole timber 4296,-30,932
+[Grid] hole timber 4296,-30,940
+[Grid] hole timber 4296,-30,948
+[Grid] hole timber 4296,-30,956
+[Grid] hole timber 4296,-30,964
+[Grid] hole timber 4304,-30,884
+[Grid] hole timber 4304,-30,892
+[Grid] hole timber 4304,-30,900
+[Grid] hole timber 4304,-30,908
+[Grid] hole timber 4304,-30,916
+[Grid] hole timber 4304,-30,924
+[Grid] hole timber 4304,-30,932
+[Grid] hole timber 4304,-30,940
+[Grid] hole timber 4304,-30,948
+[Grid] hole timber 4304,-30,956
+[Grid] hole timber 4304,-30,964
+[Grid] hole timber 4312,-30,884
+[Grid] hole timber 4312,-30,892
+[Grid] hole timber 4312,-30,900
+[Grid] hole timber 4312,-30,908
+[Grid] hole timber 4312,-30,916
+[Grid] hole timber 4312,-30,924
+[Grid] hole timber 4312,-30,932
+[Grid] hole timber 4312,-30,940
+[Grid] hole timber 4312,-30,948
+[Grid] hole timber 4312,-30,956
+[Grid] hole timber 4312,-30,964
+[Grid] hole timber 4320,-30,884
+[Grid] hole timber 4320,-30,892
+[Grid] hole timber 4320,-30,900
+[Grid] hole timber 4320,-30,908
+[Grid] hole timber 4320,-30,916
+[Grid] hole timber 4320,-30,924
+[Grid] hole timber 4320,-30,932
+[Grid] and 1301 more holes
+[Grid] 1341 holes found, 1341 filled with slate

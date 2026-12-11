@@ -739,3 +739,11 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - `FloorPatch.luau` (new) fills holes, but its vault filter matched 0 plinths, so the route walk is not proven.
 - Loop money works: `shards=20 cores=1` after mining, `Cut I: +12 Shards`, `shards=32`. `MiningService.reward` used to throw when `profile.cores` was nil.
 - Open: the character returns to a spawn about a second after a place.
+
+## Pass 82 — it falls, and the grid is filled
+
+- Answer: a fall, not a jump. `fall.txt` shows vy=-25.45 then 0.8 in one sample; `identity.txt` shows the long fall. The hole was the second timber seam row at x 4319-4324, outside the 26-stud SeamFloor.
+- `HoleGrid.luau` (new): ray straight down every 4 studs over timber, shard, vault and route. 1341 holes found, 1341 filled with slate. `fall2.txt` shows the same stand point holding for 5 s at y=-26.95.
+- Loop in one run: 20 Shards mined, core popped, `Cut III: +57 Shards`, 77 Shards, plinth reached at 3.4 studs.
+- Bond is a number now: `bond_sable=0`. It does not move on a direct `CuttingHouse.cut`; the bench path `ServerStorage.CuttingControl` is what adds bond.
+- Pictures: `01-plinth-met.jpg`, `02-seam-stand.jpg`, `03-hud.jpg`. No reveal picture because nothing revealed.

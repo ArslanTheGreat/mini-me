@@ -1,0 +1,76 @@
+--!nonstrict
+-- ServerScriptService/BetaServer/HoleGrid
+-- Pass 82: cast straight down on a 4 stud grid over every tier and fill the holes with slate.
+
+local HoleGrid = {}
+
+local slate = Color3.fromRGB(74, 70, 66)
+
+local REGIONS = {
+	{ name = "timber", x0 = 4296, x1 = 4400, z0 = 884, z1 = 968, y = -30 },
+	{ name = "shard", x0 = 4296, x1 = 4400, z0 = 968, z1 = 1060, y = -62 },
+	{ name = "vault", x0 = 4296, x1 = 4400, z0 = 1080, z1 = 1190, y = -113 },
+	{ name = "route", x0 = 4020, x1 = 4400, z0 = 780, z1 = 900, y = -18 },
+}
+
+local function slabAt(at: Vector3, parent, folderName: string)
+	local hit = workspace:Raycast(at + Vector3.new(0, 4, 0), Vector3.new(0, -16, 0))
+	if hit and hit.Distance < 10 then
+		return false
+	end
+	local y = hit and (hit.Position.Y - 0.5) or (at.Y - 0.5)
+	local p = Instance.new("Part")
+	p.Name = folderName == "timber" and "Timber floor" or "Tier floor"
+	p.Anchored = true
+	p.CanCollide = true
+	p.CanQuery = false
+	p.CanTouch = false
+	p.Size = Vector3.new(12, 1, 12)
+	p.CFrame = CFrame.new(at.X, y, at.Z)
+	p.Color = slate
+	p.Material = Enum.Material.Slate
+	p.Parent = parent
+	return true
+end
+
+function HoleGrid.start(walkOnly: boolean?)
+	local old = workspace:FindFirstChild("HG_HoleGrid")
+	if old then
+		old:Destroy()
+	end
+	local folder = Instance.new("Folder")
+	folder.Name = "HG_HoleGrid"
+	folder.Parent = workspace
+	local filled = 0
+	local holes = {}
+	for _, r in ipairs(REGIONS) do
+		local made = 0
+		for x = r.x0, r.x1, 4 do
+			for z = r.z0, r.z1, 4 do
+				local at = Vector3.new(x, r.y, z)
+				local hit = workspace:Raycast(at + Vector3.new(0, 4, 0), Vector3.new(0, -16, 0))
+				if not hit or hit.Distance >= 10 then
+					table.insert(holes, string.format("%s %.0f,%.0f,%.0f", r.name, x, r.y, z))
+					if not walkOnly then
+						if slabAt(at, folder, r.name) then
+							made += 1
+						end
+					end
+				end
+			end
+		end
+		filled += made
+		print(string.format("[Grid] %s y=%.0f holes=%d filled=%d", r.name, r.y, #holes, made))
+	end
+	local keep = math.min(#holes, 40)
+	for i = 1, keep do
+		print("[Grid] hole " .. holes[i])
+	end
+	if #holes > keep then
+		print(string.format("[Grid] and %d more holes", #holes - keep))
+	end
+	print(string.format("[Grid] %d holes found, %d filled with slate", #holes, filled))
+	return #holes, filled
+end
+
+return HoleGrid

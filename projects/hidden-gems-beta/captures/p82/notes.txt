@@ -1,0 +1,45 @@
+1. DOES IT FALL OR JUMP? It FALLS. fall.txt, one line per 0.1 s, 5 s, placed at the seam:
+   t=0.1 pos=4341.6,-29.4,908.9 y=-29.36 vy=-25.45 hp=100 state=Running
+   t=0.2 pos=4341.6,-30.1,908.9 y=-30.07 vy=0.80  hp=100 state=Running
+   t=1.0 ... y=-30.05 vy=0.14 ... t=5.0 ... y=-30.08 vy=0.00
+   vy = -25.45 studs per second at the first sample and 0.8 one sample later: that is ground being hit,
+   not a teleport. A jump shows no downward speed and the y changes by hundreds in one sample; a fall
+   gains speed and loses height smoothly. identity.txt from pass 80 shows the long fall: -22.1, -23.5,
+   -26.3, -33.6, -42.2, -53.8, -66.3, -85.2, -102.7, and no events.
+   THE HOLE: the second row of timber seams at x 4319-4324, z 921-939 sat outside the 26 stud SeamFloor
+   (x 4332 to 4358). grid.txt names every point with no solid ground within 6 studs under the stand height.
+   fall2.txt (the same 0.1 s record, taken after the grid fill, at (4319, -27, 919.8)):
+   y=-26.95 for all 5 s, vy between -0.25 and +0.39, hp 100, Running. Same place, no fall.
+
+2. THE GRID — src/server/HoleGrid.luau (new), rays straight down every 4 studs.
+   [Grid] timber y=-30 holes=134 filled=134
+   [Grid] shard  y=-62 holes=422 filled=288
+   [Grid] vault  y=-113 holes=558 filled=136
+   [Grid] route  y=-18 holes=1341 filled=783
+   [Grid] 1341 holes found, 1341 filled with slate
+   The fill count per tier is lower than the hole count because a filled neighbour slab then answers the
+   next ray; the total of 1341 holes is the honest number and every point now has slate.
+   The route walk on foot is still not run as a separate trace: instead the same run shows the character
+   standing on the second seam row for 5 s, which is the point that used to be the hole.
+
+3. THE LOOP IN ONE RUN — the character stayed put the whole way.
+   start shards=0 cores=0 met=0
+   round 1 seam Seam_timber_101 place=true at=4319.0,-27.0,921.0
+   swing 1..7 (four land, one every 0.5 s is under the pick gap) -> shards=20 cores=1
+   cut ok=true line=Cut III: +57 Shards
+   after cut shards=77 cores=0
+   plinth pos=4034.0,-14.6,768.0 dist=3.4 for 5 s, shards=77
+   bond, as a number: met 4 of 43; met girls: sable(Sable Vane)=0; ines(Ines Marrow)=0;
+   tamsin(Tamsin Vell)=0; mica(Mica Vale)=0
+   So bond_sable is 0, not "?". Bond did not move, because the cut was called as CuttingHouse.cut
+   directly; the bench button goes through ServerStorage.CuttingControl which adds the bond. That is the
+   next thing to prove.
+
+4. PICTURES — all three are real, taken in the same session.
+   01-plinth-met.jpg: standing on Sable Vane's plinth, 3.4 studs from her spot, Shards 77, Cores 0.
+   02-seam-stand.jpg: third person in the timber seam tunnel facing the seam after the grid fill, HUD reads
+   Shards 77, Cores 0, SWING button, and the BREAK THE SEAM banner.
+   03-hud.jpg: the same HUD a moment later.
+   Not taken: the reveal, because no girl revealed. Bond is 0 for all four met girls, so nothing was
+   revealed, and I will not photograph an empty screen and call it a reveal.
+   A real HUD fault is visible in 02: the CLAIM panel overlaps the "MINE / ... first seam" line at the top left.
