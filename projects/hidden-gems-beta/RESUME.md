@@ -679,3 +679,10 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - Also narrows the room to about 30 by 50 with pack walls, four props and beams, and sets the shaft to 4.5 studs wide.
 - Pictures `captures/p73/vault-fixed-wide.jpg` and `vault-fixed-close.jpg`. The cream ceiling and wall are gone. The floor still reads pale and a large pale slab sits at the left: neither is a `Tier_vault` child, so neither was touched. Next: ray-cast the floor again and read the full path of what is hit there.
 - Not done: the folk swing picture and the five phone shots.
+
+## Pass 74 — pictures only
+
+- `captures/p74/`: 01-folk-swing (Bram the smith, hammer up, camera (4174.3, 4.2, 808.6)), 02-hud-street and 02-hud-phone (9:19.5 crop), 03-collection and 03-collection-phone (crop), 04-bench (THE CUTTING BENCH, 10 Shards), 05-deepwell (THE DEEP WELL, 25 Shards), 06-button-press (no punch caught), 07-vault-wide.
+- The panels open by clicking the HG_Hud buttons at (45, 868) for BENCH and (45, 826) for DEEP WELL; CARDS is at (45, 956).
+- The mid-press frame missed the animation. The capture takes about a second, so a 0.15 s punch is gone.
+- Phone frames are crops with a thin border, not a rendered phone layout.

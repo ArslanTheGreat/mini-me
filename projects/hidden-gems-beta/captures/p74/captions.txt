@@ -1,0 +1,9 @@
+01-folk-swing.jpg        Bram the smith in daylight, hammer up at the top of its swing, camera (4174.3, 4.2, 808.6), 9.0 studs away at chest height, clear sight.
+02-hud-street.jpg        The street at night with the whole HUD: NEXT strip, CLAIM / GLIMMER / SHARDS chips, DEEP WELL and BENCH buttons, card row and bottom bar.
+02-hud-phone.jpg         The same street shot cropped to a 9:19.5 phone shape with a thin border. Cropped, not rendered on a phone.
+03-collection.jpg        The collection page open: YOUR CARDS, the six family filters, 1/43 met, and the rarity groups RADIANT 0/4, LUSTROUS 0/7, POLISHED 0/12.
+03-collection-phone.jpg  The same page cropped to a narrow phone shape with a thin border. Cropped, not rendered on a phone.
+04-bench.jpg             THE CUTTING BENCH open: costs 10 Shards a cut, what it gives, and what happens when you have fewer than 10.
+05-deepwell.jpg          THE DEEP WELL open: costs 25 Shards a pull, what it gives, and that a pull is refused if you have fewer than 25.
+06-button-press.jpg      Attempt at a mid-press frame. It shows no punch: the shot landed after the press animation ended.
+07-vault-wide.jpg        The vault from the helper camera (4376.0, -116.3, 1135.0), 20 studs to the cart, in photo mode: timber pack walls, beams, the cart and the pale floor slab at the left.
