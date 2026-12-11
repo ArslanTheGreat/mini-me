@@ -791,3 +791,10 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - `CuttingHouse.cut` prints `cores`, `list`, `global` and `profile` addresses on one line, so a split table shows in one line.
 - The proof run failed at placement (`place=false` 24 attempts) in a long-lived session, so no seam broke and no cut ran. No reveal, no picture.
 - HUD strip, pickaxe, chibi 64 px: not started.
+
+## Pass 89 — the chain is closed, and the harness was lying twice
+
+- Placement: `LoadCharacter` + one write + read-back in the same line (`place ok=true delta=0.00`).
+- The probe ran module code in its own VM, so its `_G` and profile were a copy. Mining now enters through `ServerStorage.CuttingControl:Invoke("Mine", player, target)` in the world.
+- Chain: 2 cores mined, cut one → 83 Shards, cores 1, bond 25; cut two → 121 Shards, cores 0, bond 40, reveal; third cut refused. Picture `captures/p89/02-cards.jpg`.
+- HUD strip, pickaxe, chibi 64 px: not started.

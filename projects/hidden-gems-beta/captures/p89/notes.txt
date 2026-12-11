@@ -1,0 +1,30 @@
+1. THE HARNESS WAS THE BUG, twice, and both times my own probe caused it.
+   a) Placement: every move now starts with player:LoadCharacter(), waits for the humanoid and the root,
+      does one write, reads the root back and prints ok and delta. Result, every move:
+        place ok=true delta=0.00 attempt=1     (bench: delta=0.00, seams: delta=0.47 after load)
+      The 24-attempt silent loop is gone. A failure prints the character, humanoid, root, anchored flag and
+      the target, then the run stops.
+   b) Cores: the probe ran module functions in its own VM, with its own _G and its own profile copy, so
+      mining wrote "cores=2" into a table the world could not see. The world was right all along.
+      Fix: ServerStorage.CuttingControl now takes "Mine" and runs the strike inside the world, next to "Cut".
+      Nothing outside the world calls MiningService any more.
+
+2. CHAIN CLOSED, with the one line per step (chain.txt and the log):
+     broke Seam_timber_101 at swing 7 cores=1
+     broke Seam_timber_102 at swing 7 cores=2
+     [Cutting] view cores=2 ... n=2 pairs=2 global=table:0x0cc2... profile=table:0x0cc2... pn=2
+     cut 1 ok=true Cut IV: +83 Shards        cores left 1   [Cards] bond Mica Vale 0 -> 25 of 40
+     cut 2 ok=true Cut III: +121 Shards      cores left 0   [Cards] bond Mica Vale 25 -> 40 of 40
+     [Cards] reveal Mica Vale fires once, card is now hers
+     cut 3 ok=false no cores                  <- cannot cut twice for free
+   Wallet after: shards 234. Picture: 02-cards.jpg, the reveal card "Mica Vale / REVEALED BY CUT" on the
+   bench with the CARDS bond bar at 100.
+
+3. HUD STRIP — FAIL, not started. The picture 02-cards.jpg shows SWING (pink), SPRINT and BOARD still on
+   the bar.
+4. PICKAXE IN HAND — FAIL, not started.
+5. CHIBI 64 px — FAIL, not started.
+
+ALSO FIXED WHILE IN THERE
+- MiningService.cores normalises a list whose keys are not numbers, so a save round trip cannot make a table
+  that holds two cores report zero.

@@ -1,0 +1,9 @@
+place after load delta=0.47
+broke Seam_timber_101 at swing 7 cores=1
+mine1 broke
+place after load delta=0.47
+broke Seam_timber_102 at swing 7 cores=2
+mine2 broke
+cut 1 ok=true Cut IV: +83 Shards nil
+cut 2 ok=true Cut III: +121 Shards nil
+cut 3 ok=false no cores nil

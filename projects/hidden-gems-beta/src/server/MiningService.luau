@@ -24,6 +24,25 @@ function MiningService.cores(player)
 		profile(player).cores = list
 		_G.HG_CORES[player.UserId] = list
 	end
+	-- Pass 89: a save round trip turns array keys into strings, and then #list is 0 while the table still
+	-- holds two cores: that is why the bench saw no cores in the same table the miner wrote. Normalise it.
+	local count = 0
+	for _ in pairs(list) do
+		count += 1
+	end
+	if count ~= #list then
+		local arr = {}
+		for _, v in pairs(list) do
+			table.insert(arr, v)
+		end
+		table.sort(arr, function(a, b)
+			return tostring(a) < tostring(b)
+		end)
+		_G.HG_CORES[player.UserId] = arr
+		profile(player).cores = arr
+		print(string.format("[Cores] normalised %d cores to an array for %s", #arr, player.Name))
+		list = arr
+	end
 	return list
 end
 

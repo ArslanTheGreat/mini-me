@@ -63,8 +63,18 @@ function CuttingHouse.cut(player)
 	local before = #Mining.cores(player)
 	local list = Mining.cores(player)
 	local globalList = _G.HG_CORES and _G.HG_CORES[player.UserId]
-	print(string.format("[Cutting] view cores=%d player=%s uid=%d list=%s global=%s profile=%s",
-		before, player.Name, player.UserId, tostring(list), tostring(globalList), tostring(require(script.Parent:WaitForChild("Save")).profile(player).cores)))
+	local pairs_n = 0
+	for _ in pairs(list) do
+		pairs_n += 1
+	end
+	local prow = require(script.Parent:WaitForChild("Save")).profile(player).cores
+	local prow_n = 0
+	for _ in pairs(prow) do
+		prow_n += 1
+	end
+	local probe = _G.HG_CORES and _G.HG_CORES[player.UserId]
+	print(string.format("[Cutting] view cores=%d player=%s uid=%d list=%s n=%d pairs=%d global=%s profile=%s pn=%d",
+		before, player.Name, player.UserId, tostring(list), #list, pairs_n, tostring(globalList), tostring(prow), prow_n))
 	if before == 0 then
 		toast("No cores to cut")
 		print(string.format("[Cutting] %s has no cores", player.Name))
@@ -186,7 +196,21 @@ function CuttingHouse.build(solidGroundY)
 		control.Name = "CuttingControl"
 		control.Parent = game:GetService("ServerStorage")
 	end
-	control.OnInvoke = function(action, player)
+	control.OnInvoke = function(action, player, arg)
+		-- Pass 89: a probe may not call module functions, because it runs in its own VM with its own _G and
+		-- its own profile copy. Mining must start here, in the world, or the bench can never see the cores.
+		if action == "Mine" then
+			local who = player or game:GetService("Players"):GetPlayers()[1]
+			local Mining = require(script.Parent:WaitForChild("PhysicalMining"))
+			local c = who.Character
+			local r = c and c:FindFirstChild("HumanoidRootPart")
+			if not r then
+				return false, "no root"
+			end
+			local target = typeof(arg) == "Vector3" and arg or (r.Position + r.CFrame.LookVector * 5)
+			local ok = Mining.strike(who, (target - r.Position).Unit)
+			return ok, string.format("cores=%d", #require(script.Parent:WaitForChild("MiningService")).cores(who))
+		end
 		if action == "Cut" then
 			local who = player or game:GetService("Players"):GetPlayers()[1]
 			local ok, line = CuttingHouse.cut(who)
