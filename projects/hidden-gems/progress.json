@@ -317,6 +317,10 @@
     {
       "title": "Pass 95: real voids found with a collidable column, not a ray",
       "detail": "Rays pass through floors whose CanQuery is false, so earlier scans called solid ground a void. An overlap column with RespectCanCollide finds 3266 real voids, 513 of them beside solid ground, and one drop into one of them was saved back to the exact ground the player stood on."
+    },
+    {
+      "title": "Pass 96: the ray rule is written down, and the save checks its landing ground",
+      "detail": "Every later scan must test ground with an overlap column, because floors with CanQuery false are invisible to rays. FallSave now checks that the ground it returns a player to is real, and falls back to a named ground when it is not."
     }
   ],
   "nature": [
@@ -522,8 +526,9 @@
     "pass 92: fall save not proven (the owner was in the place), no trustworthy route gap count, cut save not proven, pick picture not taken",
     "pass 93: the three fall proofs, the misfire checks, the cut-and-close proof and the walking route scan are all not run; the spawn floor drops the character in a loop",
     "pass 94: the three one-save drop proofs (my drop point was inside rock), the cut-and-close proof and the walking route scan",
-    "pass 95: one save per drop (two of three drop points were not falls), the tree platform misfire, cut-and-close and the walking route scan"
+    "pass 95: one save per drop (two of three drop points were not falls), the tree platform misfire, cut-and-close and the walking route scan",
+    "pass 96: the three walk-off falls (0 candidates at my 16 stud grid), the misfire set, cut-and-close and the overlap route scan"
   ],
   "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
-  "content_hash": "ec7c7534cc64a0126c2e524488497cb0db62afba7cf0ec76519c0140c674ecdd"
+  "content_hash": "b87ba8332c1411187595e3c05025f34b88202348c35a493c3fe119e41d6379ea"
 }
