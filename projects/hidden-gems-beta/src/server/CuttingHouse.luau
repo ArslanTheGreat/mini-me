@@ -155,8 +155,21 @@ function CuttingHouse.build(solidGroundY)
 	prompt.MaxActivationDistance = 12
 	prompt.RequiresLineOfSight = false
 	prompt.Parent = benchPart
+	local function bondOnCut(player)
+		local ok, GirlCards = pcall(function()
+			return require(script.Parent:WaitForChild("GirlCards"))
+		end)
+		if ok and GirlCards then
+			pcall(function()
+				GirlCards.addBond(player, "miner", 4, "cut")
+			end)
+		end
+	end
 	prompt.Triggered:Connect(function(player)
-		CuttingHouse.cut(player)
+		local ok = CuttingHouse.cut(player)
+		if ok then
+			bondOnCut(player)
+		end
 	end)
 	print(string.format("[Cutting] bench built at %.0f,%.0f,%.0f with a %.2f s hold, rate table %d tiers",
 		4148, y, 764, prompt.HoldDuration, #Economy.shardPerCut))
@@ -172,6 +185,16 @@ function CuttingHouse.build(solidGroundY)
 		if action == "Cut" then
 			local who = player or game:GetService("Players"):GetPlayers()[1]
 			local ok, line = CuttingHouse.cut(who)
+			if ok then
+				local gok, GirlCards = pcall(function()
+					return require(script.Parent:WaitForChild("GirlCards"))
+				end)
+				if gok and GirlCards then
+					pcall(function()
+						GirlCards.addBond(who, "miner", 4, "cut")
+					end)
+				end
+			end
 			return tostring(ok) .. " " .. tostring(line)
 		end
 		if action == "GiveCore" then
@@ -180,7 +203,7 @@ function CuttingHouse.build(solidGroundY)
 			local Save_ = require(script.Parent:WaitForChild("Save"))
 			local profile = Save_.profile(who)
 			profile.cores = profile.cores or {}
-			table.insert(profile.cores, { tier = "timber", rank = "C", name = "Timber core (test)" })
+			table.insert(profile.cores, { tier = 1, gradeName = "I", fromKind = "seam", name = "Timber core (test)" })
 			print(string.format("[Cutting] gave %s a core, bag now %d", who.Name, #profile.cores))
 			return tostring(#profile.cores)
 		end

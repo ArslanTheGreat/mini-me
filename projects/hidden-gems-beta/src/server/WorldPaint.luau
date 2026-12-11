@@ -126,6 +126,19 @@ local function classifyBuilt(p)
 		or string.find(n, "rail") or tall then
 		return P.timberDark, M.WoodPlanks
 	end
+	-- the street band reads built, not wooden: one part in three is stone or pale mortar
+	if p.Position.Z > 856 and p.Position.Z < 946 and p.Position.Y > -4 and p.Position.Y < 40 then
+		local s = hashOf(p.Position) % 3
+		if s == 0 then
+			local tone = hashOf(p.Position) % 6
+			if tone < 3 then
+				return P.stoneGrey, M.Slate
+			elseif tone < 5 then
+				return P.plaster, M.Concrete
+			end
+			return P.stoneWarm, M.Slate
+		end
+	end
 	local h = hashOf(p.Position)
 	if h < 3 then
 		return P.plaster, M.Concrete

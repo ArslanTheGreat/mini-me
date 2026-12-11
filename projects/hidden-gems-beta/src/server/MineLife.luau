@@ -239,6 +239,17 @@ local function damage(index: number, amount: number, player: Player?, by: string
 	c.model:SetAttribute("HP", math.max(0, c.hp))
 	flash(c.model)
 	print(string.format("[MineLife] %s hit by %s for %d, hp %d", c.kind, by, amount, math.max(0, c.hp)))
+	-- the fight side of the bond
+	if player then
+		local gok, GirlCards = pcall(function()
+			return require(script.Parent:WaitForChild("GirlCards"))
+		end)
+		if gok and GirlCards then
+			pcall(function()
+				GirlCards.addBond(player, "fighter", 3, "fight")
+			end)
+		end
+	end
 	-- a small shove away from the hitter
 	local pivot = c.model:GetPivot()
 	local away = (pivot.Position - (c.base.Position)).Unit
