@@ -328,3 +328,32 @@ camera per shot and the frames differ only slightly, so the tier views are unpro
 
 Not done: tier-specific pictures that actually show each tier, the Snipe HUD, palette pass,
 animation, walk test.
+
+## Pass 37 - camera method (player view + debug label), lighting tuned down
+
+Picture method now: CameraMode Classic, zoom 6-12, PivotTo the character on the feature, wait 1.2 s,
+capture with no Scriptable camera. A `DebugPos` ScreenGui draws `[tier] pos=(x, y, z) cam=(x, y, z)`
+top-left in every frame (test frames only).
+
+Pivot results (server returns the root position after 1.2 s):
+
+```
+mouth outside   (4360.0,   3.0,  848)   stayed on the terrace
+mouth inside    (4360.0,  -4.0,  884)   sank 7 studs from y 3
+tier 1 ask y -30 -> ended (4374.4, -71.0, 977)   fell 41 studs to another floor
+tier 2 ask y -72 -> ended (4365.5, -72.0, 1062.3)
+tier 3 ask y -114 -> ended (4360.0, -114.4, 1150)  held
+seam close      (4358.3, -30.9, 933)   slid 20 in z
+```
+
+So the tier floors are not where the tier table says they are: a character placed at the tier 1
+centre falls 41 studs. That is the real reason the earlier tier pictures all looked alike.
+
+Lighting tuned after the first frames blew out: tier 2 seam glow 40/6.0 -> 20/1.5, vault stage
+2.6 -> 0.9, brazier 3.0 -> 1.2, mouth lamp 2.4 -> 1.5, tier fill 0.7 -> 0.4.
+
+Mine loop re-checked after the tuning: `Seam_timber_4` 8.5 studs, 4 hits, cores 0 -> 1,
+toast "Found a Tier 2 core (IV)".
+
+Frames: captures/pass37 (mouth-outside, mouth-inside, tier1, tier2, tier3, seam, tier2-dim,
+tier3-dim). Not done: Snipe HUD, palette pass, animation.

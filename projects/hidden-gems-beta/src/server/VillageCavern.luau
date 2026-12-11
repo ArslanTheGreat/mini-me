@@ -69,8 +69,8 @@ Cavern.TIERS = {
 		pick = 1,
 		regrow = 75,
 		seamColor = Color3.fromRGB(96, 235, 190),
-		glowRange = 40,
-		glowBrightness = 6,
+		glowRange = 20,
+		glowBrightness = 1.5,
 	},
 	{
 		id = "vault",
@@ -339,7 +339,7 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 	-- faint fill so no tier reads as pure black; one light, cheap
 	local fill = Instance.new("PointLight")
 	fill.Range = math.max(w, length) + 10
-	fill.Brightness = if tier.lanterns then 0.7 else 0.12
+	fill.Brightness = if tier.lanterns then 0.4 else 0.08
 	fill.Color = if tier.lanterns then Color3.fromRGB(255, 214, 170) else tier.seamColor
 	fill.Shadows = false
 	fill.Parent = part(model, "Fill", Vector3.new(0.4, 0.4, 0.4), CFrame.new(x, y + h - 2.2, zc), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, { Transparency = 1, CanCollide = false })
@@ -384,7 +384,7 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 		local stage = part(model, "Arena floor", Vector3.new(24, 0.6, 24), CFrame.new(x, y + 0.3, stageZ), Color3.fromRGB(120, 60, 190), Enum.Material.Neon, { Transparency = 0.35 })
 		local stageLight = Instance.new("PointLight")
 		stageLight.Range = 46
-		stageLight.Brightness = 2.6
+		stageLight.Brightness = 0.9
 		stageLight.Color = Color3.fromRGB(150, 80, 255)
 		stageLight.Shadows = false
 		stageLight.Parent = stage
@@ -393,7 +393,7 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 			local bowl = part(model, "Brazier bowl", Vector3.new(3.4, 1, 3.4), CFrame.new(x + side * 14, y + 5.4, stageZ + 14), Color3.fromRGB(255, 120, 60), Enum.Material.Neon)
 			local fire = Instance.new("PointLight")
 			fire.Range = 30
-			fire.Brightness = 3
+			fire.Brightness = 1.2
 			fire.Color = Color3.fromRGB(255, 130, 70)
 			fire.Shadows = true
 			fire.Parent = bowl
@@ -508,7 +508,7 @@ function Cavern.start()
 	local mouthLamp = part(mouthModel, "Mouth lamp", Vector3.new(1.4, 1.4, 1.4), CFrame.new(Cavern.ENTRY.X, ledgeY + 6.5, Cavern.ENTRY.Z + 2), Color3.fromRGB(255, 200, 140), Enum.Material.Neon)
 	local ml = Instance.new("PointLight")
 	ml.Range = 34
-	ml.Brightness = 2.4
+	ml.Brightness = 1.5
 	ml.Color = Color3.fromRGB(255, 198, 140)
 	ml.Shadows = true
 	ml.Parent = mouthLamp
