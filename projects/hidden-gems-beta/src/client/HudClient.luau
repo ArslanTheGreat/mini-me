@@ -17,9 +17,23 @@ bar.IgnoreGuiInset = true
 bar.DisplayOrder = 5
 bar.Parent = gui
 
-local function chip(parent, x, w, label, colour)
+-- Pass 108: a currency is an icon plus a number, not a word. The four icons are drawn by
+-- scripts/make_hud_atlas.py into assets/hud/currency-atlas.png (128x32, four 32x32 cells).
+-- ONE LINE TO CHANGE when that atlas is uploaded: set ICON_IMAGE to "rbxassetid://<id>". The rects below
+-- already match assets/hud/currency-atlas.json, so nothing else moves.
+local ICON_IMAGE = "rbxasset://textures/ui/GuiImagePlaceholder.png"
+local ICON_RECT = {
+	gem = Rect.new(0, 0, 32, 32),
+	shard = Rect.new(32, 0, 32, 32),
+	lumen = Rect.new(64, 0, 32, 32),
+	glimmer = Rect.new(96, 0, 32, 32),
+}
+
+local function chip(parent, x, w, label, colour, icon)
 	local f = Instance.new("Frame")
 	f.Name = label
+	-- the currency word lives here, not in the visible text
+	f:SetAttribute("Currency", label)
 	f.Position = UDim2.new(0, x, 0, 0)
 	-- Pass 83: a quarter of the strip each, so four chips fit at any screen width
 	f.Size = UDim2.new(0.25, -5, 1, 0)
@@ -34,14 +48,25 @@ local function chip(parent, x, w, label, colour)
 	s.Thickness = 1.2
 	s.Transparency = 0.25
 	s.Parent = f
+	local iconLabel = Instance.new("ImageLabel")
+	iconLabel.Name = "Icon"
+	iconLabel.BackgroundTransparency = 1
+	iconLabel.Image = ICON_IMAGE
+	iconLabel.ImageRectOffset = ICON_RECT[icon].Position
+	iconLabel.ImageRectSize = ICON_RECT[icon].Size
+	iconLabel.Size = UDim2.new(0, 18, 0, 18)
+	iconLabel.Position = UDim2.new(0, 6, 0.5, -9)
+	iconLabel.Parent = f
 	local t = Instance.new("TextLabel")
 	t.Name = "Value"
 	t.BackgroundTransparency = 1
-	t.Size = UDim2.fromScale(1, 1)
+	t.Position = UDim2.new(0, 28, 0, 0)
+	t.Size = UDim2.new(1, -32, 1, 0)
 	t.Font = Enum.Font.GothamBold
 	t.TextScaled = true
+	t.TextXAlignment = Enum.TextXAlignment.Left
 	t.TextColor3 = Color3.fromRGB(246, 240, 230)
-	t.Text = label .. " 0"
+	t.Text = "0"
 	t.Parent = f
 	return f, t
 end
@@ -58,10 +83,10 @@ row.FillDirection = Enum.FillDirection.Horizontal
 row.Padding = UDim.new(0, 6)
 row.Parent = strip
 
-local shardChip, shardText = chip(strip, 0, 108, "SHARDS", Color3.fromRGB(186, 146, 84))
-local glimmerChip, glimmerText = chip(strip, 0, 104, "GLIMMER", Color3.fromRGB(120, 170, 180))
-local lumenChip, lumenText = chip(strip, 0, 96, "LUMEN", Color3.fromRGB(210, 190, 120))
-local claimChip, claimText = chip(strip, 0, 120, "CLAIM", Color3.fromRGB(150, 140, 120))
+local shardChip, shardText = chip(strip, 0, 108, "SHARDS", Color3.fromRGB(186, 146, 84), "shard")
+local glimmerChip, glimmerText = chip(strip, 0, 104, "GLIMMER", Color3.fromRGB(120, 170, 180), "glimmer")
+local lumenChip, lumenText = chip(strip, 0, 96, "LUMEN", Color3.fromRGB(210, 190, 120), "lumen")
+local claimChip, claimText = chip(strip, 0, 120, "CLAIM", Color3.fromRGB(150, 140, 120), "gem")
 lumenChip.Visible = false
 
 local function read(name, fallback)
@@ -75,12 +100,13 @@ local function read(name, fallback)
 end
 
 local function refresh()
-	shardText.Text = "SHARDS " .. tostring(read("Shards", 0))
-	glimmerText.Text = "GLIMMER " .. tostring(read("Glimmer", 0))
+	-- the number only: the icon carries the currency
+	shardText.Text = tostring(read("Shards", 0))
+	glimmerText.Text = tostring(read("Glimmer", 0))
 	local lumen = read("Lumen", 0)
 	lumenChip.Visible = lumen > 0
-	lumenText.Text = "LUMEN " .. tostring(lumen)
-	claimText.Text = "CLAIM +" .. tostring(read("ClaimTrickle", 0))
+	lumenText.Text = tostring(lumen)
+	claimText.Text = "+" .. tostring(read("ClaimTrickle", 0))
 end
 
 -- the card row: the three party cards, small, at the end of the bar

@@ -912,3 +912,14 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - `Chibi.check(girl)` and `Chibi.checkAll(roster)` turn the brief into arithmetic: eye height 1/3 to 1/2 of the head, eyes set low, gap 0.8 eye widths, one lash per eye, no nose, blush on the cheek, mouth under the eyes, fringe above them, height 2.0 to 2.1 studs.
 - `scripts/test/test_chibi_face.py`: 10 tests that read the numbers out of `Chibi.luau` and fail when one drifts. Suite: 568 tests, OK.
 - `CardArt.luau`: plate and tap page read her own colours; `CardArt.ART` holds all 43 ids at 0. Readability at 320/480/960 px is computed from the plate fractions, not measured in a render: smallest is 21.5 px at 320.
+
+## Pass 108 — race and skin from the truth table, currency icons, and a measured card
+- `research/cards/palettes.json` is the operator's table, copied value for value: 43 rows, five colours plus `heritage`.
+- `Roster.luau` `COLOURS` now holds those exact values, in the operator's order, with `heritage` carried onto every row as `g.heritage`. Skin is hers alone; the thin trim stays her family colour.
+- `scripts/check_palettes.py` prints and gates the rules: 43 ids, every value a 6-digit hex, no repeated skin inside one heritage, no shared cloth inside one family, and the 43 skin colours handed to Chibi. It passes.
+- `Chibi.luau`: her own skin now lands on head, ears (new), arms, hands and legs. The arms were wearing the sleeve colour; a test caught it. `Chibi.luau` reads `skinColour` for all five.
+- `CardArt.luau`: heritage shows on the tap page only, never on the card face.
+- HUD: currency is an icon plus a number. `assets/hud/currency-atlas.png` (128x32, four 32x32 cells) with a JSON manifest; `HudClient.luau` uses ImageLabel + number, placeholder texture until the atlas is uploaded. Four chips are 290 px of a 292 px strip at 320 px wide.
+- Card readability measured from pixels, not fractions: at 320 px the name is 33 px, the pill text 22 px, the ability line 18 px; at 480: 51/32/25; at 960: 103/64/53. Floor was 9 px.
+- `captures/p108/chibi-front.jpg` is 520x247, 11.5 KB, brightness 85. It shows her from above; the stall canopy hides the face, so the face review is not done.
+- `plans/chibi-redesign.md` does not exist in the repo.

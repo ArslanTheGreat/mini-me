@@ -95,7 +95,7 @@ class CardPlateTest(unittest.TestCase):
 
     def test_every_girl_has_five_colours(self) -> None:
         text = ROSTER.read_text(encoding="utf-8")
-        rows = re.findall(r'\{ id = "(\w+)", hair = Color3\.fromRGB\([^)]*\), cloth = Color3\.fromRGB\([^)]*\), '
+        rows = re.findall(r'\{ id = "(\w+)", heritage = "[^"]+", hair = Color3\.fromRGB\([^)]*\), cloth = Color3\.fromRGB\([^)]*\), '
                           r'skin = Color3\.fromRGB\([^)]*\), eye = Color3\.fromRGB\([^)]*\), trim = Color3\.fromRGB\([^)]*\) \}', text)
         self.assertEqual(len(rows), 43, "COLOURS must hold all 43 girls, found %d" % len(rows))
         for field in ("hairColour", "clothColour", "skinColour", "eyeColour", "trimColour"):

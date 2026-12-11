@@ -232,7 +232,8 @@ function Chibi.build(parent, girl, cf, scale, anchored)
 	-- short fat arms and mitten hands, no fingers, no elbows
 	local hands = {}
 	for _, side in ipairs({ -1, 1 }) do
-		part(model, "Chibi arm", Vector3.new(0.28 * s, 0.44 * s, 0.30 * s), cloth,
+		-- bare arms in her own skin: the brief asks for skin on head, ears, arms, hands and legs
+		part(model, "Chibi arm", Vector3.new(0.28 * s, 0.44 * s, 0.30 * s), skin,
 			cf * CFrame.new(side * 0.50 * s, 0.82 * s, 0), Enum.PartType.Ball)
 		local hand = part(model, "Chibi hand", Vector3.new(0.28 * s, 0.28 * s, 0.28 * s), skin,
 			cf * CFrame.new(side * 0.52 * s, 0.58 * s, 0.02 * s), Enum.PartType.Ball)
@@ -243,6 +244,12 @@ function Chibi.build(parent, girl, cf, scale, anchored)
 	local headCF = CFrame.new(headCentre) * (cf - cf.Position)
 	part(model, "Chibi head", Vector3.new(headSize, headSize, headSize), skin, headCF, Enum.PartType.Ball)
 	local rot = cf - cf.Position
+	-- ears: small balls in her own skin colour, a little behind the face, so the head is not a bare ball
+	for _, side in ipairs({ -1, 1 }) do
+		part(model, "Chibi ear", Vector3.new(headSize * 0.20, headSize * 0.24, headSize * 0.18), skin,
+			CFrame.new(headCentre) * rot * CFrame.new(side * headSize * 0.47, -headSize * 0.02, headSize * 0.06),
+			Enum.PartType.Ball)
+	end
 	face(model, headCentre, rot, headSize, girl)
 	hair(model, headCentre, rot, headSize, girl)
 	prop(model, hands[1].CFrame, girl)

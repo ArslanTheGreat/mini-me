@@ -467,6 +467,13 @@ function CardArt.page(parent, g, opts)
 	local facts = text(page, "Facts", { x = 0.07, y = 0.78, w = 0.86, h = 0.09 }, Enum.Font.Gotham, trimOf(g),
 		string.format("%s gem   ·   %s trade   ·   %s", g.family or "", g.role or "", g.rarity or ""))
 	facts.TextXAlignment = Enum.TextXAlignment.Left
+	-- Pass 108: heritage is a plain label on the tap page only. It never shows on the card face.
+	if g.heritage and g.heritage ~= "" then
+		local heritageLine = text(page, "Heritage", { x = 0.07, y = 0.87, w = 0.86, h = 0.07 }, Enum.Font.Gotham,
+			trimOf(g), g.heritage)
+		heritageLine.TextXAlignment = Enum.TextXAlignment.Left
+		heritageLine.TextTransparency = 0.25
+	end
 	return page
 end
 

@@ -85,10 +85,40 @@ class ChibiColours(unittest.TestCase):
 
     def test_roster_has_five_colours_for_every_girl(self) -> None:
         text = ROSTER.read_text(encoding="utf-8")
-        rows = re.findall(r"\{ id = \"(\w+)\", hair = .*?trim = Color3\.fromRGB\(\d+, \d+, \d+\) \}", text)
+        rows = re.findall(r"\{ id = \"(\w+)\", heritage = \"[^\"]+\", hair = .*?trim = Color3\.fromRGB\(\d+, \d+, \d+\) \}", text)
         self.assertEqual(len(rows), 43, f"expected 43 colour rows, found {len(rows)}")
         self.assertEqual(len(set(rows)), 43, "colour rows must be unique per girl")
 
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ChibiSkin(unittest.TestCase):
+    """Pass 108: her skin is hers alone, and it must land on every bare part."""
+
+    def test_bare_parts_use_her_own_skin(self) -> None:
+        text = CHIBI.read_text(encoding="utf-8")
+        for name in ("Chibi head", "Chibi ear", "Chibi arm", "Chibi hand", "Chibi leg"):
+            block = text[text.index(f'"{name}"'):]
+            block = block[: block.index("Enum.PartType")]
+            self.assertIn("skin", block, f"{name} must use her own skin colour")
+
+    def test_no_skin_colour_is_a_family_colour(self) -> None:
+        import json
+
+        rows = json.loads((ROOT / "research" / "cards" / "palettes.json").read_text(encoding="utf-8"))
+        families = {}
+        for row in rows:
+            families.setdefault(row["family"], set()).add(row["trim"].lower())
+        for row in rows:
+            self.assertNotIn(row["skin"].lower(), families[row["family"]],
+                             f"{row['id']}: her skin equals her family trim")
+
+    def test_heritage_is_on_every_row(self) -> None:
+        import json
+
+        rows = json.loads((ROOT / "research" / "cards" / "palettes.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(rows), 43)
+        for row in rows:
+            self.assertTrue(row.get("heritage"), f"{row['id']} has no heritage")
