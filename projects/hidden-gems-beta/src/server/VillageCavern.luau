@@ -954,6 +954,11 @@ function Cavern.start()
 		local GirlGear = require(script.Parent:WaitForChild("GirlGear"))
 		GirlGear.start()
 	end)
+	-- pass 55: the look. Runs last so it paints and lights the finished town.
+	pcall(function()
+		local RusticLook = require(script.Parent:WaitForChild("RusticLook"))
+		RusticLook.start()
+	end)
 	print(string.format("[VillageCavern] tiers=%d seams=%d ledgeY=%.1f", #Cavern.TIERS, built, ledgeY))
 	return holder
 end
