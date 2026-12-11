@@ -1,0 +1,106 @@
+--!nonstrict
+-- StarterPlayerScripts/BetaClient/CreatureIdle (LocalScript built from this module)
+-- Pass 68: the seven real creatures breathe, turn a head or crest, and sway a tail, a wing or a leg.
+-- Client only, one slow tick, so nothing replicates.
+
+local RunService = game:GetService("RunService")
+
+local TICK = 0.12
+local function find(model, name)
+	for _, d in ipairs(model:GetDescendants()) do
+		if d:IsA("BasePart") and d.Name == name then
+			return d
+		end
+	end
+	return nil
+end
+
+local list = {}
+local function add(model, name, part, kind, speed, amp)
+	if part and part.Anchored then
+		table.insert(list, { model = model, name = name, part = part, base = part.CFrame, kind = kind, speed = speed, amp = amp, phase = math.random() * 6 })
+	end
+end
+
+local function collect()
+	list = {}
+	local cavern = workspace:FindFirstChild("VillageCavern")
+	local wanted = { CaveBat = 2, GlowMoth = 3, RockBeetle = 1 }
+	local seen = {}
+	for _, m in ipairs(workspace:GetDescendants()) do
+		if m:IsA("Model") and wanted[m.Name] then
+			seen[m.Name] = (seen[m.Name] or 0) + 1
+			local body = find(m, "Body") or find(m, "Shell") or m.PrimaryPart
+			-- breathing: a small scale on the torso
+			if body then
+				table.insert(list, { model = m, name = m.Name, part = body, base = body.CFrame, baseSize = body.Size, kind = "breathe", speed = 0.8, amp = 0.03, phase = math.random() * 6 })
+			end
+			-- head or crest turn
+			local head = find(m, "Head") or find(m, "Crest")
+			if head then
+				add(m, m.Name, head, "turn", 0.35, math.rad(12))
+			end
+			-- tail, wing or leg sway
+			local sway = find(m, "Wing") or find(m, "Antenna") or find(m, "Leg")
+			if sway then
+				add(m, m.Name, sway, "sway", 1.1, math.rad(16))
+			end
+		end
+	end
+	-- the lion: a head turn and a leg sway on its arms
+	local lion = workspace:FindFirstChild("Mundane_Lion")
+	if lion then
+		local body = find(lion, "Torso") or find(lion, "HumanoidRootPart")
+		if body then
+			table.insert(list, { model = lion, name = lion.Name, part = body, base = body.CFrame, baseSize = body.Size, kind = "breathe", speed = 0.7, amp = 0.03, phase = 1 })
+		end
+		add(lion, lion.Name, find(lion, "Head"), "turn", 0.3, math.rad(10))
+		add(lion, lion.Name, find(lion, "RightUpperArm"), "sway", 0.9, math.rad(10))
+	end
+	local groups = { CaveBat = 0, GlowMoth = 0, RockBeetle = 0, Mundane_Lion = 0 }
+	for _, c in ipairs(list) do
+		groups[c.name] = (groups[c.name] or 0) + 1
+	end
+	for _, name in ipairs({ "CaveBat", "GlowMoth", "RockBeetle", "Mundane_Lion" }) do
+		print(string.format("[Creatures] %s in %s: %s", name, "VillageCavern", groups[name] and (groups[name] .. " motions") or "none"))
+	end
+	local kinds = {}
+	for _, c in ipairs(list) do
+		kinds[c.name] = kinds[c.name] or {}
+		table.insert(kinds[c.name], c.kind)
+	end
+	for _, name in ipairs({ "CaveBat", "GlowMoth", "RockBeetle", "Mundane_Lion" }) do
+		if kinds[name] then
+			print(string.format("[Creatures] %s: %s", name, table.concat(kinds[name], ", ")))
+		end
+	end
+	print(string.format("[Creatures] idle motions: %d on %d models", #list, 7))
+end
+
+local acc = 0
+RunService.Heartbeat:Connect(function(dt)
+	acc += dt
+	if acc < TICK then
+		return
+	end
+	acc = 0
+	for _, c in ipairs(list) do
+		if c.part and c.part.Parent then
+			local s = math.sin(os.clock() * c.speed + c.phase)
+			if c.kind == "breathe" and c.baseSize then
+				c.part.Size = c.baseSize * (1 + s * c.amp)
+			elseif c.kind == "turn" then
+				c.part.CFrame = c.base * CFrame.Angles(0, s * c.amp, 0)
+			else
+				c.part.CFrame = c.base * CFrame.Angles(0, 0, s * c.amp)
+			end
+		end
+	end
+end)
+
+task.spawn(function()
+	task.wait(4)
+	collect()
+end)
+
+_G.HG_CREATURE_RECOLL = collect

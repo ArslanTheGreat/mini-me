@@ -629,3 +629,12 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - Photo in photo mode: `captures/p67/vault-tier.jpg` — a roofed chamber with timber posts, two braziers and the crystal seams in the wall.
 - HUD: the bar moved from y 46 to y 116 and the card row to y 154, clear of the NEXT strip.
 - Not done this pass: NPC rigs with shoulder joints, creature idle on the real creatures, the ramp chain print with depth per step, and the Part C shots.
+
+## Pass 68 — rigs, creatures, vault dressing
+
+- `src/server/CastRigs.luau` (new): nine townsfolk rigs, each with a tool part, a WeldConstraint to a hand and a `WorkShoulder` Motor6D from the torso to the tool. Prints each name, tool and loop.
+- `src/client/WorldMotionClient.luau`: drives `WorkShoulder` when it exists, so the tool swings and the body stays still.
+- `src/client/CreatureIdle.luau` (new): the seven real creatures (CaveBat x2, GlowMoth x3, RockBeetle, Mundane_Lion) get breathing, a head or crest turn and a wing or leg sway. 14 motions, but the two wing creatures have no turn (their Crest is not anchored) and the lion only breathes.
+- `src/server/VaultDress.luau` (new): 80 parts in the vault tier (pack walls, four timber props, worn floor, boot prints, ore sacks, rail and cart, lantern on a hook, a shaft of light), three seam cores lit at 4.0, the surface outcrops at the three Node_Seam cores (pit lip, moss, broken stone), the ramp chain print and the stand test.
+- Stand test reads floor y -115, not -117: the vault floor under the chair centre is 2 studs higher than the AreaLight number.
+- Photos are weak: `vault-dark.jpg` is still overexposed and white, so it does not say "deep underground". `folk-swing-day.jpg` shows two dark figures but not a readable mid-swing.

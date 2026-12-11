@@ -153,7 +153,16 @@ local function collectCast()
 							break
 						end
 					end
-					if joint then
+					local work = nil
+					for _, d in ipairs(m:GetDescendants()) do
+						if d:IsA("Motor6D") and d.Name == "WorkShoulder" then
+							work = d
+							break
+						end
+					end
+					if work then
+						table.insert(cast, { model = m, joint = work, base = work.Transform, cfg = cfg, phase = math.random() * 6 })
+					elseif joint then
 						table.insert(cast, { model = m, joint = joint, base = joint.Transform, cfg = cfg, phase = math.random() * 6 })
 					else
 						-- no motor: turn the arm part itself, if it is anchored

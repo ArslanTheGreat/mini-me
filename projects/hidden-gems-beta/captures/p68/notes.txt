@@ -1,0 +1,22 @@
+CAST RIGS: 9 built, 12 tool parts
+Person_smith: hammer, loop hammer swing
+Person_sitter: net, loop net mending
+Person_well_keeper: cloth, loop cloth wipe
+Person_shopkeeper: ledger, loop ledger turn
+Person_sweeper: broom, loop broom sweep
+Person_queue_one: basket, loop basket hold
+Person_queue_two: spoon, loop spoon stir
+Person_walker_one: rope, loop rope coil
+Person_walker_two: keyring, loop key ring
+[Motion] NPC work loops: 8 (sitter added after this print, rigs 9/9)
+
+CREATURE IDLE: 14 motions on 7 models
+CaveBat (VillageCavern): 2 baths, breathe + sway, no head turn (Crest is not anchored)
+GlowMoth (VillageCavern): 3 moths, breathe + sway, no head turn (Crest is not anchored)
+RockBeetle (VillageCavern): 1 beetle, breathe + turn + sway
+Mundane_Lion: breathe only (its Head and arms are welded to a Humanoid, not anchored)
+
+VAULT: 80 parts added, 3 seam cores lit at 4.0, shaft of light 0.9
+SURFACE OUTCROPS: 3 seams, 51 parts (pit lip, moss, broken stone)
+RAMP CHAIN: MineMouth y 0 (0) -> CavernShaft y -9 (9) -> Tier_timber y -18 (18) -> Tier_dark y -58 (58) -> Tier_vault y -92 (92)
+STAND TEST: player at (4348,-114,1143), floor y -115 (target -117, 2 studs high)
