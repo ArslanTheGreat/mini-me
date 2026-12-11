@@ -105,6 +105,10 @@ function CuttingHouse.cut(player)
 	local line = string.format("Cut %s: +%d Shards%s", tostring(core.gradeName), shards,
 		if glimmer > 0 then string.format(" +%d Glimmer", glimmer) else "")
 	toast(line)
+	-- Pass 92: save the moment the cut lands, so a phone closing the app keeps the wallet.
+	local SaveMod = require(script.Parent:WaitForChild("Save"))
+	local saved = SaveMod.save(player)
+	print(string.format("[Cutting] saved after cut: %s ok=%s", player.Name, tostring(saved)))
 	player:SetAttribute("Cut_Result", line)
 	player:SetAttribute("Cut_ResultAt", os.clock())
 	print(string.format("[Cutting] %s cut tier %s grade %s for %d Shards, %d Glimmer, cores left %d, wallet %s",

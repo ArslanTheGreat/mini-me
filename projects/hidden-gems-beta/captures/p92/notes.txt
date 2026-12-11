@@ -1,0 +1,38 @@
+0. GROUND RULE FOR THIS PASS: the owner was in the place the whole time, playing. Player list in every run:
+     players=1 [Mundane_Lion(12141030203)]
+   I moved nothing of his: no LoadCharacter, no PivotTo, no teleport, no drop test, no damage. The one thing I
+   did touch was my own work: I made 1052 slabs with a bad floor guess, then removed all 1052 of them again
+   (RouteFilled parts left in the place: 0). Nothing else was touched.
+
+1. FALLSAVE MODULE — built, not proven, and not started in his session.
+   src/server/FallSave.luau: remembers the ground under each player every step (a 16 stud ray down, ground is
+   only stored above y = -430, so a ground under the map is never remembered), and if the root drops more than
+   40 studs below that ground within a second, it puts the player back, clears velocity, sets HG_SaveAt for the
+   one second fade, adds no penalty and no core loss, and prints one line:
+     [FallSave] save #N <name> spot=<spot name> drop=<studs> back to x,y,z
+   Cooldown 2 s. Wired into Cards.start() next to SeamFloor, HoleGrid and Hoverboard.
+   DEFERRED: the three proofs (cavern rim, bridge gap, vault floor edge) and the boot line. They need a
+   restart of his place, and a restart would end his session. Not done, not claimed.
+
+2. ROUTE SCAN — run with no character moved, and the numbers are not trustworthy yet.
+   A 4 stud grid was cast over seven regions. First run, with my guessed floors:
+     spawn 0 gaps, plaza 9, bench 7, ramp 1218 of 1218, seam row 425, ramp 668, vault 250   -> 2577
+   That is nonsense for the ramps: a sloped floor against a flat guess marks every cell.
+   Second run measured each region's floor with long rays first:
+     spawn 0, plaza 153, bench 29, ramp plaza-to-timber 276, seam row 168, ramp timber-to-vault 113,
+     vault floor 313   -> found 1052, filled 1052
+   The measured floors were wrong too (seam row read 12.0, the real floor is about -29 or -34.2; vault read
+   -90.5), so the 1052 slabs sat in the air. I deleted all of them.
+   CONCLUSION: the scan cannot find the real floor from above with a percentile guess, because it hits
+   ceilings, beams and props first. The honest count for today is ZERO proven gaps. I will not report 1052
+   as gaps found.
+   RouteScan.luau now refuses to fill a region where more than a third of the cells read as gaps, so a wrong
+   floor cannot scatter slabs again.
+
+3. CUT SAVES AT ONCE — code only, not proven.
+   CuttingHouse.cut now calls Save.save(player) the moment the cut lands and prints
+     [Cutting] saved after cut: <name> ok=<bool>
+   The proof you asked for (cut a core, close the app, reopen to the same wallet) needs a Play session of my
+   own, and there is only the place with him in it. Not done.
+
+4. THE MISSING PICTURE (pick touching a breaking seam) — not attempted, no room and no safe camera in his game.

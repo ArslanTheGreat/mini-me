@@ -810,3 +810,10 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - Settings: panel waits for `SnipeHud`, row paints from the real lighting. Pictures `captures/p91/01-settings-high.jpg` and `02-settings-low.jpg`.
 - Pickaxe: `PickaxeClient.luau`, five parts welded to the right hand, tiers 1 and 4, plain line at 0; `PhysicalMining.strike` stamps `Mine_SwingAt` and the client swings the arm on it. Pictures 03–06. A seam break in front of the camera is not proven (the strike returned false).
 - Fall save and the 4-stud route scan: not started.
+
+## Pass 92 — owner in the place: code built, nothing moved, no false numbers
+
+- `FallSave.luau` built: 40 stud drop, 16 stud ground ray every step, ground never below y = -430, 2 s cooldown, one log line per save with spot, drop and number. Wired into boot. Not proven and not started (a restart would end his session).
+- Route scan run twice; both floor guesses were wrong, so no gap count is proven. 1052 slabs I made were all removed (`RouteFilled parts left in the place: 0`). `RouteScan.luau` now refuses to fill a region over a third gaps.
+- `CuttingHouse.cut` saves the profile at once with `[Cutting] saved after cut: …`; proof deferred.
+- Rule for later passes: check `players=` and never touch a character that is not the test one.

@@ -301,6 +301,10 @@
     {
       "title": "Pass 91: settings row and a real pickaxe in hand",
       "detail": "The quality row now lives in the settings panel and shows the state in force. A five part pickaxe sits welded in his right hand at two tiers, and the arm swings on the same stamp as the blow; with no pick there is no model, just one line of text."
+    },
+    {
+      "title": "Pass 92: fall save built, cuts save at once, route scan paused",
+      "detail": "A FallSave module returns a player to the ground he last stood on after a 40 stud drop, with a fade and one log line. A cut now saves the profile the moment it lands. The route scan ran twice and both floor guesses were wrong, so no gap count is claimed and every slab I made was removed."
     }
   ],
   "nature": [
@@ -500,8 +504,9 @@
     "pass 88: the cut proof did not run because the character would not take a placement in that session; HUD strip, pickaxe and chibi 64 px not started",
     "pass 89: HUD strip, pickaxe model and chibi 64 px are not done",
     "pass 90: no phone-size picture, no settings picture, pickaxe, chibi 64 px and the fall save are not done",
-    "pass 91: no picture of the pick breaking a seam, and the fall save with the 4-stud route scan is not started"
+    "pass 91: no picture of the pick breaking a seam, and the fall save with the 4-stud route scan is not started",
+    "pass 92: fall save not proven (the owner was in the place), no trustworthy route gap count, cut save not proven, pick picture not taken"
   ],
   "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
-  "content_hash": "a236087e54c0ecdd1f2e7235a0db64ec22f9eaf5091d5e3247cec3d859563455"
+  "content_hash": "585e45bc0c9f61d700f41e8201d6c8efb58667b13ec470e7c3a5a234cec01ed3"
 }

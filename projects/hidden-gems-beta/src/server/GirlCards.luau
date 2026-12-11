@@ -455,6 +455,13 @@ function Cards.start()
 	end)
 	pcall(function()
 		require(script.Parent:WaitForChild("Hoverboard")).start()
+	end
+	local okFall, FallSave = pcall(function()
+		return require(script.Parent:WaitForChild("FallSave"))
+	end)
+	if okFall and FallSave and FallSave.start then
+		-- Pass 92: a player who falls under the map comes back to the ground he last stood on.
+		FallSave.start()
 	end)
 
 	local hid = hideGirlModels()
