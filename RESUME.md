@@ -381,3 +381,31 @@ stands 2 studs high on a seam shard.
 
 Frames: captures/pass38/t1-wide, t1-seam, t2-wide, t2-seam.
 Not done: the Snipe-For-Animals HUD, palette pass, animation.
+
+## Pass 39 - shaft railings, and why the tier 1 and 2 frames still fail
+
+Railings: every tier that hands off to the next now has two rails (y +1.8 and +3.4) and a post every
+4 studs at z = tier.z1 + 2.4, with a gap only at the 12-wide stair doorway. 17 `Shaft` parts live.
+
+Rail test (server, real Humanoid MoveTo, 6 s):
+`start=(4368.1, -30.7, 959.1) end=(4368.1, -30.8, 959.1)` - walked toward z 1010 and did not move at
+all, so the railing stops the walk into the shaft.
+
+Frames with the "longest clear ray" camera (head + 5 up + dir * (clear - 1)):
+
+```
+t1-wide   pos=(4368.2,-30.9, 959.1) dir +x clear=0.5   <- camera 0.5 studs to a wall
+t1-seam   pos=(4357.3,-30.9, 933.0) dir +x clear=2.6
+t2-wide   pos=(4359.1,-73.1,1042.7) dir +x clear=0.5
+t3-wide   pos=(4360.0,-114.4,1146.0) dir -z clear=17.0  <- good
+t3-arena  pos=(4360.0,-114.4,1156.0) dir -z clear=17.0  <- good
+```
+
+Root cause of the bad frames: after `PivotTo(4360, ...)` the character keeps ending up at x 4368-4369,
+the very edge of the 18-wide tier 1 floor (x 4351-4369), so all four horizontal rays hit inside 0.5
+studs and the camera has nowhere to stand. Tier 3 is 36 wide and takes the pictures cleanly.
+
+Mine loop re-checked: `Seam_timber_4` 8.5 studs, 4 hits, cores 0 -> 1, toast "Found a Tier 2 core
+(IV)".
+
+Not done: the Snipe-For-Animals HUD, palette pass, animation. Tier 1 and 2 frames still unusable.

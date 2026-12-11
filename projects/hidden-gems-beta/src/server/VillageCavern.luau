@@ -318,6 +318,19 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 			part(model, "Door jamb", Vector3.new((w - 12) / 2 + 1, h, 2.4), CFrame.new(x + side * (w / 2 - (w - 12) / 4 + 0.5), y + h / 2, tier.z1 + 1.2), tier.rock, tier.rockMaterial)
 		end
 		part(model, "Door head", Vector3.new(w + 3, h - 12, 2.4), CFrame.new(x, y + 12 + (h - 12) / 2, tier.z1 + 1.2), tier.rock, tier.rockMaterial)
+		-- rail the shaft edge: two rails and a post every 4 studs, gap only at the stair mouth
+		local railZ = tier.z1 + 2.4
+		for _, side in ipairs({ -1, 1 }) do
+			local len = (w - 12) / 2
+			local cx = x + side * (6 + len / 2)
+			part(model, "Shaft rail", Vector3.new(len, 0.35, 0.35), CFrame.new(cx, y + 3.4, railZ), WOOD, Enum.Material.Wood)
+			part(model, "Shaft rail", Vector3.new(len, 0.35, 0.35), CFrame.new(cx, y + 1.8, railZ), WOOD, Enum.Material.Wood)
+			local steps = math.max(1, math.floor((len - 2) / 4))
+			for k = 0, steps do
+				local px = cx - len / 2 + 1 + k * ((len - 2) / steps)
+				part(model, "Shaft post", Vector3.new(0.45, 3.6, 0.45), CFrame.new(px, y + 1.8, railZ), WOOD, Enum.Material.Wood)
+			end
+		end
 	end
 
 	-- timber frames every 12 studs; the same framing reads on every tier
