@@ -1,0 +1,24 @@
+1. VAULT SURFACES — census printed before and after.
+BEFORE (332 parts, 18 colour+material groups):
+  96,70,48 | WoodPlanks | 166 parts      <- the shard planks, the bulk of the room
+  132,130,124 | Slate | 32 parts
+  255,196,120 | Glass | 26 parts         <- lamp glasses, pure bright
+  214,201,176 | Concrete | 21 parts      <- ceiling panels, cream
+  176,132,242 | Neon | 19 parts          <- seams
+  126,94,64 | WoodPlanks | 15 parts      <- walls
+  brightest non-core part: Lantern at value 255. Pink-ish parts: 0.
+AFTER: 13 groups, 155 parts recoloured, 29 lamp glasses dimmed.
+  96,70,48 | WoodPlanks | 118 parts      <- these are named Shard*, so they were left alone
+  74,56,40 | Wood | 58 parts
+  78,76,74 | Slate | 34 | 80,76,70 | Slate | 32 | 72,68,64 | Slate | 16
+  196,156,110 | Glass | 25 (dull lamps)
+  176,132,242 | Neon | 19 (seams, bright on purpose)
+  brightest non-core part: Shard5 at value 220 (a neon seam shard)
+  Pink-ish parts: 0 before and 0 after.
+MEASURED: there is no pink part. The pink in the picture is a colour cast from the warm fill light (215,190,155) on pale stone.
+Pictures: vault-surfaces.jpg (after the recolour, room dark), vault-surfaces-close.jpg
+Then the tune: ambient 30,27,30 brightness 1.4 fill 2.4 range 50 lantern 1.8 range 18 shaft 1.2 cores 1.6 range 14, core colour 120,190,180.
+Pictures: vault-tuned-wide.jpg, vault-tuned-close.jpg — the room reads bright and the floor washes pale pink again.
+2. FRAME GLOW — the glow is the floor. Its pale stone (250,244,230 SmoothPlastic, 132,130,124 Slate) sits under a warm fill. At fill 1.1 the room is nearly black; at fill 2.4 the floor blows out warm pink. Neither is right and I did not find the middle.
+3. FOLK SWING — not taken. Tool heights measured anyway: Hammer head y 4.25, 3.63, 4.87; Broom head y 2.76, 2.72, 4.46, 12.10.
+4. PHONE SHOTS — not taken.

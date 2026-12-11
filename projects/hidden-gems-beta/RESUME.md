@@ -653,3 +653,12 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - `src/server/CreatureShells.luau`: the cause was timing. The `Crest` part is not a child when the server starts (`children 8, body Body, crest nil`). The lookup now uses `FindFirstChild(name, true)` and runs again on demand. Result: 7 of 7 creatures have a neck pivot, 20 motions on 7 models.
 - `src/client/CreatureIdle.luau`: recollects every 8 s so a joint added later is picked up.
 - Not done: the folk mid-swing picture and the five phone shots.
+
+## Pass 71 — surfaces measured, and the pale floor is the glow
+
+- `src/server/VaultSurfaces.luau` (new): prints a colour and material census of the vault region, then applies a dark slate/wood/cloth palette and prints the census again.
+- Measurement: the vault has **no pink part** (0 pink-ish parts before and after). The pink is a colour cast from the warm fill light on pale stone.
+- 155 parts recoloured: ceiling to slate (58,58,62), walls to dark wood (70,54,40), steps and floor to (72,68,64), pack stone (80,76,70), sacks (122,110,92) Fabric, 29 extra lamp glasses dimmed.
+- Left alone because they are named `Shard*`: 118 wood planks at (96,70,48). They are the bulk of the room and they are the next thing to fix.
+- The floor still glows: at fill 1.1 the room is nearly black, at fill 2.4 the floor washes pale pink. No middle value found yet.
+- Not done: the folk swing picture and the five phone shots.
