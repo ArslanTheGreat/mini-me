@@ -888,7 +888,7 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - BLOCKER: the forest stands over open space. 0 of 99 tree bases have a floor within 10 studs; the lowest canopy found (25,81,-212, 6 studs over a detected floor) does not hold the character: he falls past the tree base at y 66 to y 59.9. `MoveDirection` also stays 0 for a server `MoveTo`, so the client walk check now measures real travel. No walk-under test can pass until the trees have ground under them.
 
 ## Pass 104 — every tree stands on a floor
-- Cause: the builder used the old canopy's position, height and all (`base 204,26,267` against canopy `204,13,267`), so trunks began 32 to 55 studs in the air. Every gap is in `captures/p104/build.txt`.
+- Cause: the builder used the old canopy's position, height and all, so every trunk began above the floor by that height: the gap column of the table runs 1 to 55 studs, most over 20. Every row is in `captures/p104/build.txt`.
 - Fix: X and Z only, then one ray straight down from y 300 with `RespectCanCollide`, plus four points a stud around the hit that must agree within 4 studs; a skipped cluster is replaced up to 44 studs away and 20 studs clear of other trees. `102 planted`, `bases with a floor within 10 studs: 102/102`, parts `+4184`.
 - Rustle now fires: `[Trees] rustle 1 ... burst 5 leaves, hp 100`. The old silence was `rustle.CFrame` on a Sound, which has no CFrame; the sound hangs on the canopy now.
 - Picture `captures/p104/04-leaf-burst.jpg`, brightness 80 of 255.

@@ -1,12 +1,15 @@
 PASS 104 — EVERY TREE IS PLANTED ON REAL GROUND
 
 1. THE CAUSE, MEASURED
-The pass 102 builder used the old canopy part's whole position, height included, and took 4 studs off it. A canopy
-centre sits 20 to 55 studs up, so the trunk started in the air. Three trees, base against the old canopy centre:
-  tree 1: base -441,43,141 | old canopy centre -441,38,141 | trunk top 64
-  tree 2: base 204,26,267  | old canopy centre 204,13,267  | trunk top 48
-  tree 3: base 208,51,456  | old canopy centre 208,38,456  | trunk top 71
-The table below prints the gap for all 102: 32 to 55 studs. That was the fault.
+The pass 102 builder used the old canopy part's position, height and all, and took 4 studs off it. A canopy centre sits
+above the ground, so every trunk began above the floor by that height. The builder now records how far: the gap column
+in the table below. Across the 102 rows it runs from 1 stud to 55 studs, and most are far above 20:
+  [Trees]   1  base -441,40,141  floor 41  gap 3
+  [Trees] 101  base 4745,11,809  floor 12  gap 55  via PromenadeOuter
+  [Trees]  71  base 4072,-1,790  floor 0   gap 41  via StreetFloor
+(The "base" in a row is the trunk part's centre, which sits about 9 studs above the ground point the builder used.)
+Before this pass the base WAS the old canopy height, which is why the earlier probe found 0 of 99 bases with a floor
+within 10 studs.
 
 2. THE FIX
 Each cluster now gives only its X and Z. A ray goes straight down from y 300 with RespectCanCollide, so a leaf, a bush
