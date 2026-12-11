@@ -409,3 +409,20 @@ Mine loop re-checked: `Seam_timber_4` 8.5 studs, 4 hits, cores 0 -> 1, toast "Fo
 (IV)".
 
 Not done: the Snipe-For-Animals HUD, palette pass, animation. Tier 1 and 2 frames still unusable.
+
+## Pass 40 - Snipe-For-Animals HUD written, pictures blocked by the bridge
+
+`src/client/VillageSnipeHud.luau` (250 lines) builds, in one ScreenGui named `SnipeHud`:
+
+1. top bar `NEXT: <ZONE> 0/N` (zone from the player's y: > -55 timber, > -97 dark, else vault) with
+   a `PICK I` chip on the right, 3 px black strokes;
+2. bottom row of six buttons BAG / GEMS / PARTY / MAP / SHOP / SET, UIScale tween 1.06 on hover,
+   0.94 on press, 0.12 s Quad tween, and a click sound on Activated;
+3. spot mode: `BREAK THE SEAM!` when the nearest real seam is within 12 studs, a rarity tag over each
+   real seam within 26 studs (`COMMON` timber, `RARE` dark, `LEGENDARY` vault) projected with
+   `WorldToViewportPoint`, and `TOO FAR` when the nearest seam is over 12 but under 26;
+4. a thumb-sized tab strip (six 50x44 tabs) that replaces the row when the viewport is under 640 wide.
+
+It loaded in Play and returned `SnipeHud built`. Then the MCP bridge went offline:
+`HTTP 530 ... error code: 1033` on three retries, so no frame was captured and the seam retest could
+not run. No pictures this pass.
