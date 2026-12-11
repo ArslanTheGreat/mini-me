@@ -7,10 +7,9 @@ local Shells = {}
 
 local function firstPart(model, names)
 	for _, n in ipairs(names) do
-		for _, d in ipairs(model:GetDescendants()) do
-			if d:IsA("BasePart") and d.Name == n then
-				return d
-			end
+		local d = model:FindFirstChild(n, true)
+		if d and d:IsA("BasePart") then
+			return d
 		end
 	end
 	return nil
@@ -67,9 +66,11 @@ function Shells.start()
 		if m:IsA("Model") and wanted[m.Name] then
 			local moved = build(m, Vector3.new(0.5, 0.5, 0.5))
 			if moved then
-				table.insert(lines, string.format("%s: neck pivot, %d parts moved onto it", m.Name, moved))
+				table.insert(lines, string.format("%s (%s): neck pivot, %d parts moved onto it", m.Name, m.Parent and m.Parent.Name or "?", moved))
 			else
-				table.insert(lines, string.format("%s: no body or head found", m.Name))
+				table.insert(lines, string.format("%s (%s): no body or head found; children %d, body %s, crest %s",
+					m.Name, m.Parent and m.Parent.Name or "?", #m:GetChildren(),
+					tostring(m:FindFirstChild("Body")), tostring(m:FindFirstChild("Crest"))))
 			end
 		end
 	end

@@ -646,3 +646,10 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - The two vault pictures (`captures/p69/vault-wide.jpg`, `vault-wide-b.jpg`) are still too dark. An earlier pass with ambient 0 was darker still. The mood needs a third try.
 - `src/server/CreatureShells.luau` (new): neck pivots. The lion and the beetle got one. The bats and moths print "no body or head found" although they have `Body` and `Crest` parts. Unexplained.
 - Not done: a folk mid-swing picture, and the five phone shots.
+
+## Pass 70 — the bracket says the light is not the problem
+
+- Four-setting exposure bracket from one helper camera (`captures/p70/vault-a..d`). The four frames are near identical. The vault is a pink walled room with a white floor that blooms out, so the fault is the room's own surface colours, not the light values. All four fail.
+- `src/server/CreatureShells.luau`: the cause was timing. The `Crest` part is not a child when the server starts (`children 8, body Body, crest nil`). The lookup now uses `FindFirstChild(name, true)` and runs again on demand. Result: 7 of 7 creatures have a neck pivot, 20 motions on 7 models.
+- `src/client/CreatureIdle.luau`: recollects every 8 s so a joint added later is picked up.
+- Not done: the folk mid-swing picture and the five phone shots.

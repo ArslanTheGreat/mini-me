@@ -1,0 +1,22 @@
+BRACKET (item 1) — same camera, four settings, four pictures.
+Camera (from the helper): (4376.0, -116.3, 1135.0), 1.7 above floor y -118.0, 20.0 studs to the Vault cart, head room clear.
+a vault-a-amb20-br11-fill11-shaft09.jpg   ambient 20,19,22 | brightness 1.1 | fill 1.1 | shaft 0.9 | cores 4.0
+b vault-b-amb28-br11-fill16-shaft09.jpg   ambient 28,26,30 | brightness 1.1 | fill 1.6 | shaft 0.9 | cores 4.0
+c vault-c-amb28-fill16-shaft16-cores30.jpg ambient 28,26,30 | fill 1.6 | shaft 1.6 | cores 3.0
+d vault-d-amb28-fill16-shaft16-cores30-bounce08.jpg  as c plus a cool bounce at the floor, 150,170,200, 0.8, range 30
+MEASURED RESULT: the four pictures are near identical. Changing the lights by these amounts did not change the look.
+The frame is a PINK walled room with a WHITE floor that blooms out. The cause is the room's own surface colours, not the light values.
+So all four fail, and the fix is the material palette of the vault, not more numbers.
+(The Ambient prints read 0 because Lighting.Ambient returns 0..1 floats; %d drops the fraction.)
+
+SHELLS (item 3) — FIXED, 7 of 7.
+The tree print showed the Crest part is not a child at start: "children 8, body Body, crest nil". The Crest arrives later, and the old lookup ran before it existed.
+New lookup uses FindFirstChild(name, true) and the script now runs at 2 s and again on demand.
+[Shells] 7 creatures given a neck pivot
+  RockBeetle 6 parts moved | GlowMoth 4 parts moved x3 | CaveBat 3 parts moved x2 | Mundane_Lion 1 part moved
+[Creatures] idle motions: 20 on 7 models
+  CaveBat: breathe, neckt, sway | GlowMoth: breathe, neckt, sway | RockBeetle: breathe, neckt, sway | Mundane_Lion: breathe, neckt
+CreatureIdle now recollects every 8 s, so a joint added later is picked up.
+
+FOLK SWING (item 2): not taken.
+PHONE SHOTS (item 4): not taken.

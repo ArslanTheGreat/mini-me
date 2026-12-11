@@ -110,6 +110,10 @@ end)
 task.spawn(function()
 	task.wait(4)
 	collect()
+	while true do
+		task.wait(8)
+		collect()
+	end
 end)
 
 _G.HG_CREATURE_RECOLL = collect
