@@ -98,6 +98,7 @@ rustle.PlaybackSpeed = 0.65
 rustle.Parent = workspace
 
 local clock = 0
+local lastPos = nil
 RunService.Heartbeat:Connect(function(dt)
 	clock += dt
 	local cam = workspace.CurrentCamera
@@ -120,9 +121,15 @@ RunService.Heartbeat:Connect(function(dt)
 		end
 	end
 
-	-- the walk check: under a canopy and moving
+	-- the walk check: under a canopy and moving. MoveDirection stays 0 for a server MoveTo here, so the
+	-- client measures how far the root actually travelled this frame and calls that a walk above 3 studs a second.
 	local hum = char:FindFirstChildOfClass("Humanoid")
-	local moving = hum and (hum.MoveDirection.Magnitude > 0.1 or (hum.WalkSpeed > 0 and root.AssemblyLinearVelocity.Magnitude > 2))
+	local moved = 0
+	if lastPos then
+		moved = (root.Position - lastPos).Magnitude / math.max(dt, 1 / 240)
+	end
+	lastPos = root.Position
+	local moving = hum and hum.Health > 0 and (hum.MoveDirection.Magnitude > 0.1 or moved > 3)
 	if moving and clock - lastRustle > RUSTLE_GAP then
 		local canopy = canopyOver(root)
 		if canopy then
@@ -131,8 +138,8 @@ RunService.Heartbeat:Connect(function(dt)
 			rustle.CFrame = CFrame.new(root.Position + Vector3.new(0, 9, 0))
 			rustle:Play()
 			burst(root.Position + Vector3.new(0, 7, 0), 5)
-			print(string.format("[Trees] rustle %d: walked under a canopy at %.0f, %.0f, %.0f, burst 5 leaves",
-				rustles, root.Position.X, root.Position.Y, root.Position.Z))
+			print(string.format("[Trees] rustle %d: walked under a canopy at %.0f, %.0f, %.0f at %.0f studs a second, burst 5 leaves, hp %.0f",
+				rustles, root.Position.X, root.Position.Y, root.Position.Z, moved, hum.Health))
 		end
 	end
 

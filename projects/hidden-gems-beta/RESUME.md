@@ -880,3 +880,9 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - Old canopies carry `HG_HidBy = TreeDepth` and the build restores any part it hid that is still at transparency 1.
 - FAIL: `01-tree-close.jpg` is black (camera inside the cliff). A distance check is not a framing check.
 - FAIL: the rustle never fired because the test character spawns dead (`hp 0` at spawn, `hp 0` at all 58 trees, right after `LoadCharacter`). No walk is possible in this session, so the burst cannot be proven.
+
+## Pass 103 — the dead test character is fixed; the rustle is blocked by floating trees
+- Cause of `hp 0`: the character loads with `RequiresNeck = true` and no Neck joint yet, so the Humanoid kills itself; a Dead Humanoid drops any Health set on it back to 0. No game script sets player health.
+- Fix: `src/server/TestHarness.luau`, Studio only (`RunService:IsStudio()`), sets `RequiresNeck = false` and heals on `CharacterAdded`. Proof: `hp 100 state Running`, walked 5 studs.
+- Pictures are now checked by brightness (mean over 60), not distance: close 88, mid 95, wide 73 (pass 102's were 10 to 12).
+- BLOCKER: no tree base has a floor within 10 studs, and no canopy has a floor 6 to 18 studs below it, so no walker can stand under a canopy. The rustle cannot fire until trees stand on reachable ground.

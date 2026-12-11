@@ -1,0 +1,39 @@
+PASS 103 — HEALTH, PICTURES, RUSTLE
+
+1. THE DEAD CHARACTER: CAUSE AND FIX (proven)
+Before: every load came back hp 0, state Dead, and setting Health = 100 fell back to 0 in the same frame.
+Cause: the character in this Studio session comes up with RequiresNeck still true while its Neck joint is not
+there yet, so the Humanoid decides the neck is gone about a second after spawn and kills itself. A Dead
+Humanoid drops any Health you set straight back to 0, so no probe could ever revive it. Nothing in the game
+sets player health: a search of src for MaxHealth / Health = / TakeDamage / :Kill found only People.luau and
+GirlGear.luau, and both touch townswomen, not the player.
+Fix: new Studio-only module src/server/TestHarness.luau. On CharacterAdded it sets RequiresNeck = false and
+Health = MaxHealth. It is gated on RunService:IsStudio(), so a live player is never touched.
+Proof from the run:
+  [Harness] test characters get RequiresNeck off, so health stays up
+  [Harness] Mundane_Lion: RequiresNeck off, joints 311, hp 100 state Enum.HumanoidStateType.Running
+  server: hp 100 max 100 state Running RequiresNeck=false
+  placed under the tree: hp 100 at 4072.0,3.0,790.0, 0.0 studs from the trunk
+  walk: hp 100 at 4076.0,3.0,785.5    (the character really moved, 5 studs)
+
+2. PICTURES: CHECKED BY BRIGHTNESS, NOT BY DISTANCE (pass)
+Each shot was loaded and measured. Threshold: mean over 60 of 255, centre third spread over 8. First try that
+passed is the kept picture.
+  close  01-tree-close.jpg   try 1 mean 16 sd 49 | try 2 mean 15 sd 47 | try 3 mean 57 sd 83 | TRY 4 mean 88 sd 104 PASS
+  mid    02-grove-mid.jpg    TRY 1 mean 95 sd 90 PASS
+  wide   03-plaza-wide.jpg   TRY 1 mean 73 sd 108 PASS
+Camera for the close shot: 4067,51,780 looking at the trunk at 4072,37,790, 8 to 12 studs back.
+For comparison, the pass 102 pictures measure mean 10, 12, 11 and 37: they were black.
+
+3. RUSTLE: STILL NOT PROVEN, AND NOW I KNOW WHY
+The client walk check no longer uses server values. On every Heartbeat it measures how far the root actually moved
+in that frame and calls anything over 3 studs a second a walk, then checks for a canopy base within 9 studs and a
+canopy part above the head.
+It still never printed, and the walk happened with hp 100. The reason is geometry, not the check: at the tree
+nearest the plaza (4072,37,790) the floor under it is y 3, so the canopy cluster sits at y 57, 54 studs above the
+walker's head. The trees do not stand on that ground. A scan of all 99 tree bases found no floor within 10 studs of
+the base, and no canopy with a floor 6 to 18 studs under it.
+So the forest that pass 101 built floats above the ground plane near the plaza. Until a tree stands on ground a
+player can reach, "walk under a canopy" cannot happen and the rustle can never fire. That is the blocker.
+
+FRAME TIME: plaza treeline, high quality: 120 frames in 2.01 s = 59.6 fps, mean 16.8 ms.

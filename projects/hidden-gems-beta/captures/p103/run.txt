@@ -1,0 +1,15 @@
+placed under the tree: hp 100 at 4072.0,3.0,790.0, 0.0 studs from the trunk
+walk: hp 100 at 4076.0,3.0,785.5 leaves 0 ... NONE
+  04 brightness mean 15 centre sd 44
+  close try 1 cam 4081.5,47.0,794.5 | mean 16 centre sd 49
+  close try 2 cam 4083.0,49.0,786.0 | mean 15 centre sd 47
+  close try 3 cam 4062.0,48.0,795.0 | mean 57 centre sd 83
+  close try 4 cam 4067.0,51.0,780.0 | mean 88 centre sd 104
+  mid try 1 cam 4112.0,55.0,812.0 | mean 95 centre sd 90
+  wide try 1 cam 4019,16,706 | mean 73 centre sd 108
+result: close (87.83726927997076, 104.43639652946841, True) mid (95.37651738395468, 89.80736491728629, True) wide (73.3226042808845, 107.6845809732409, True)
+plaza treeline high quality: 120 frames in 2.01 s = 59.6 fps, mean 16.8 ms
+done
+started
+LOWCANOPY 25.0,81.0,-211.9 gap 6.0 partY 87.0
+low canopy at 25.0,81.0,-211.9, 6.0 studs above the floor
