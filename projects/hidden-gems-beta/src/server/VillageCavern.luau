@@ -938,6 +938,10 @@ function Cavern.start()
 		local Guidance = require(script.Parent:WaitForChild("Guidance"))
 		Guidance.start()
 	end)
+	pcall(function()
+		local SeamRush = require(script.Parent:WaitForChild("SeamRush"))
+		SeamRush.start()
+	end)
 	print(string.format("[VillageCavern] tiers=%d seams=%d ledgeY=%.1f", #Cavern.TIERS, built, ledgeY))
 	return holder
 end

@@ -1,0 +1,492 @@
+--!nonstrict
+-- ServerScriptService/BetaServer/SeamRush
+-- The thirty-second thrill: every five minutes a rich vein opens in one of the three tiers.
+-- It is announced to every player, it glows and carries a tall gold beam, it pays triple dust,
+-- it takes three times the hits, and the core it drops is heavy until you bank it at the shop.
+-- Nothing here touches the normal seams, the chain, the markers or the girls.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+
+local SeamRush = {}
+
+SeamRush.PERIOD = 300 -- every five minutes
+SeamRush.OPEN = 90 -- open for ninety seconds
+SeamRush.CLAIM = Vector3.new(4232, 3, 791) -- Marlow's shop counter
+SeamRush.CLAIM_RADIUS = 14
+SeamRush.PAY = { timber = 30, dark = 45, vault = 75 }
+SeamRush.NAMES = { timber = "TIMBER WORKINGS", dark = "DARK BASALT", vault = "THE VAULT" }
+SeamRush.SLOW = 0.8 -- the heavy core takes twenty percent of the walk speed
+
+local active = nil
+local lastTier = nil
+local round = 0
+local carrier = {} -- player -> { part = BasePart, speed = number }
+
+local function tierById(id: string)
+	local ok, Cavern = pcall(function()
+		return require(script.Parent:WaitForChild("VillageCavern"))
+	end)
+	if not ok then
+		return nil
+	end
+	for _, tier in ipairs(Cavern.TIERS) do
+		if tier.id == id then
+			return tier
+		end
+	end
+	return nil
+end
+
+local function nodesFolder()
+	return workspace:FindFirstChild("BETA_Nodes")
+end
+
+local function seamSource(tierId: string)
+	local nodes = nodesFolder()
+	if not nodes then
+		return nil
+	end
+	local list = {}
+	for _, m in ipairs(nodes:GetChildren()) do
+		if m:IsA("Model") and m:GetAttribute("Cavern") and m:GetAttribute("SeamTier") == tierId and not m:GetAttribute("Pocket") then
+			table.insert(list, m)
+		end
+	end
+	if #list == 0 then
+		return nil
+	end
+	return list[math.random(1, #list)]
+end
+
+local function freeSpot(tierId: string): Vector3?
+	local tier = tierById(tierId)
+	if not tier then
+		return nil
+	end
+	local nodes = nodesFolder()
+	local others = {}
+	if nodes then
+		for _, m in ipairs(nodes:GetChildren()) do
+			if m:IsA("Model") and m:GetAttribute("Cavern") then
+				table.insert(others, m:GetPivot().Position)
+			end
+		end
+	end
+	for _ = 1, 24 do
+		local x = 4360 + (math.random() - 0.5) * (tier.width - 10)
+		local z = tier.z0 + 10 + math.random() * math.max(4, (tier.z1 - tier.z0) - 20)
+		local spot = Vector3.new(x, tier.floor + 2, z)
+		local clear = true
+		for _, other in ipairs(others) do
+			if (other - spot).Magnitude < 11 then
+				clear = false
+				break
+			end
+		end
+		if clear then
+			return spot
+		end
+	end
+	return nil
+end
+
+-- ---------------------------------------------------------------- the announcement
+local function publish(text: string, left: number, tierId: string, open: boolean)
+	for _, player in ipairs(Players:GetPlayers()) do
+		player:SetAttribute("Rush_Open", open)
+		player:SetAttribute("Rush_Tier", tierId)
+		player:SetAttribute("Rush_Name", text)
+		player:SetAttribute("Rush_Left", math.max(0, math.floor(left)))
+	end
+end
+
+local function carrying(player: Player): boolean
+	return carrier[player] ~= nil
+end
+
+local function publishCarry(player: Player, has: boolean)
+	player:SetAttribute("Rush_Carry", has)
+	player:SetAttribute("Rush_CarryText", if has then "HEAVY CORE - take it to Marlow's shop" else "")
+end
+
+-- ---------------------------------------------------------------- the beam and the glow
+local function buildBeacon(model: Model, tierId: string): Model
+	local holder = Instance.new("Model")
+	holder.Name = "RushBeacon"
+	local at = model:GetPivot().Position
+	local pillar = Instance.new("Part")
+	pillar.Name = "Rush beam"
+	pillar.Size = Vector3.new(5, 260, 5)
+	pillar.CFrame = CFrame.new(at + Vector3.new(0, 130, 0))
+	pillar.Color = Color3.fromRGB(255, 196, 96)
+	pillar.Material = Enum.Material.Neon
+	pillar.Transparency = 0.15
+	pillar.CanCollide = false
+	pillar.CanQuery = false
+	pillar.Parent = holder
+	local light = Instance.new("PointLight")
+	light.Color = Color3.fromRGB(255, 196, 96)
+	light.Range = 70
+	light.Brightness = 3
+	light.Parent = pillar
+	local cap = Instance.new("Part")
+	cap.Name = "Rush cap"
+	cap.Size = Vector3.new(9, 9, 9)
+	cap.CFrame = CFrame.new(at + Vector3.new(0, 258, 0))
+	cap.Color = Color3.fromRGB(255, 236, 190)
+	cap.Material = Enum.Material.Neon
+	cap.CanCollide = false
+	cap.CanQuery = false
+	cap.Parent = holder
+	local board = Instance.new("Part")
+	board.Name = "Rush sign"
+	board.Size = Vector3.new(16, 5, 0.4)
+	board.CFrame = CFrame.new(at + Vector3.new(0, 236, 0))
+	board.Color = Color3.fromRGB(26, 22, 18)
+	board.Material = Enum.Material.SmoothPlastic
+	board.CanCollide = false
+	board.CanQuery = false
+	board.Parent = holder
+	for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
+		local gui = Instance.new("SurfaceGui")
+		gui.Face = face
+		gui.CanvasSize = Vector2.new(640, 200)
+		gui.Parent = board
+		local label = Instance.new("TextLabel")
+		label.Size = UDim2.fromScale(1, 1)
+		label.BackgroundTransparency = 1
+		label.Font = Enum.Font.GothamBlack
+		label.TextScaled = true
+		label.TextColor3 = Color3.fromRGB(255, 214, 120)
+		label.Text = "RUSH"
+		label.Parent = gui
+	end
+	-- the glow on the vein itself
+	local shell = Instance.new("Part")
+	shell.Name = "Rush glow"
+	shell.Shape = Enum.PartType.Ball
+	shell.Size = Vector3.new(9, 5, 9)
+	shell.CFrame = CFrame.new(at)
+	shell.Color = Color3.fromRGB(255, 200, 110)
+	shell.Material = Enum.Material.Neon
+	shell.Transparency = 0.55
+	shell.CanCollide = false
+	shell.CanQuery = false
+	shell.Parent = holder
+	local vein = Instance.new("PointLight")
+	vein.Color = Color3.fromRGB(255, 200, 110)
+	vein.Range = 34
+	vein.Brightness = 3.2
+	vein.Parent = shell
+	holder.Parent = workspace
+	_ = tierId
+	return holder
+end
+
+-- ---------------------------------------------------------------- the heavy core
+local function CoreReward(player: Player, tierId: string)
+	local ok = pcall(function()
+		local Save = require(script.Parent:WaitForChild("Save"))
+		local Mining = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Mining"))
+		local kind = if tierId == "vault" then "tier2" elseif tierId == "dark" then "seam" else "tier1"
+		local core = Mining.makeCore(kind, math.random(), math.random())
+		table.insert(Save.profile(player).cores, core)
+		Save.push(player)
+		Save.toast(player, "Banked a " .. core.label)
+		Save.save(player)
+	end)
+	return ok
+end
+
+local function giveHeavyCore(player: Player, tierId: string)
+	local ch = player.Character
+	local root = ch and ch:FindFirstChild("HumanoidRootPart")
+	local humanoid = ch and ch:FindFirstChildOfClass("Humanoid")
+	if not root or not humanoid then
+		return
+	end
+	local part = Instance.new("Part")
+	part.Name = "RushCore"
+	part.Size = Vector3.new(1.4, 1.4, 1.4)
+	part.Material = Enum.Material.Neon
+	part.Color = Color3.fromRGB(255, 200, 110)
+	part.CanCollide = false
+	part.CanQuery = false
+	part.CanTouch = false
+	part.Massless = true
+	part.CFrame = (root :: BasePart).CFrame * CFrame.new(0, 2.7, -0.2)
+	part.Parent = ch
+	local weld = Instance.new("WeldConstraint")
+	weld.Part0 = root
+	weld.Part1 = part
+	weld.Parent = part
+	local base = if humanoid.WalkSpeed > 1 then humanoid.WalkSpeed else 16
+	carrier[player] = { part = part, speed = base, tier = tierId }
+	humanoid.WalkSpeed = base * SeamRush.SLOW
+	publishCarry(player, true)
+	print(string.format("[Rush] %s carries the heavy core, walk speed %.1f (was %.1f, -20%%)", player.Name,
+		humanoid.WalkSpeed, base))
+end
+
+local function bankCore(player: Player)
+	local held = carrier[player]
+	if not held then
+		return
+	end
+	local ch = player.Character
+	local humanoid = ch and ch:FindFirstChildOfClass("Humanoid")
+	if held.part and held.part.Parent then
+		held.part:Destroy()
+	end
+	if humanoid then
+		humanoid.WalkSpeed = held.speed
+	end
+	carrier[player] = nil
+	publishCarry(player, false)
+	CoreReward(player, held.tier)
+	print(string.format("[Rush] %s banked the heavy core at the shop, walk speed back to %.1f", player.Name, held.speed))
+end
+
+local function dropCarryPart(player: Player)
+	local held = carrier[player]
+	if held and held.part and held.part.Parent then
+		held.part:Destroy()
+	end
+end
+
+-- ---------------------------------------------------------------- open and close
+local function close(reason: string)
+	if not active then
+		return
+	end
+	local a = active
+	active = nil
+	for _, player in ipairs(Players:GetPlayers()) do
+		publish("", 0, "", false)
+	end
+	if a.model and a.model.Parent then
+		a.model:Destroy()
+	end
+	if a.beacon and a.beacon.Parent then
+		a.beacon:Destroy()
+	end
+	local left = os.clock() - a.openedAt
+	print(string.format("[Rush] closed at +%.0f s (%s), tier %s", left, reason, a.tier))
+end
+
+function SeamRush.paid(player: Player, seam: Model)
+	if not seam:GetAttribute("Rush") or seam:GetAttribute("RushPaid") then
+		return
+	end
+	seam:SetAttribute("RushPaid", true)
+	local tierId = seam:GetAttribute("SeamTier") or "timber"
+	local pay = SeamRush.PAY[tierId] or 30
+	local ok, total = pcall(function()
+		local DeepWell = require(script.Parent:WaitForChild("DeepWell"))
+		return DeepWell.addDust(player, pay)
+	end)
+	print(string.format("[Rush] triple dust paid: %d for %s (3 x %d), dust now %s", pay, player.Name, math.floor(pay / 3),
+		tostring(total)))
+	giveHeavyCore(player, tierId)
+	pcall(function()
+		local Guidance = require(script.Parent:WaitForChild("Guidance"))
+		Guidance.seamBroke(player, tierId)
+	end)
+end
+
+function SeamRush.openNow(forcedTier: string?)
+	if active then
+		return nil
+	end
+	local tierId = forcedTier
+	if not tierId then
+		local pool = { "timber", "dark", "vault" }
+		if lastTier then
+			local trimmed = {}
+			for _, id in ipairs(pool) do
+				if id ~= lastTier then
+					table.insert(trimmed, id)
+				end
+			end
+			pool = trimmed
+		end
+		tierId = pool[math.random(1, #pool)]
+	end
+	local src = seamSource(tierId)
+	local spot = freeSpot(tierId)
+	if not src or not spot then
+		print("[Rush] no seam to open in " .. tostring(tierId))
+		return nil
+	end
+	local model = src:Clone()
+	model.Name = "RushSeam_" .. tierId
+	model:SetAttribute("Spent", false)
+	model:SetAttribute("MineStr", 0)
+	model:SetAttribute("Stage", 0)
+	model:SetAttribute("PaidDust", false)
+	model:SetAttribute("RushPaid", false)
+	model:SetAttribute("Rush", true)
+	local baseHits = tonumber(src:GetAttribute("Hits")) or 4
+	if baseHits < 4 then
+		baseHits = 4
+	end
+	local hits = baseHits * 3
+	model:SetAttribute("Hits", hits)
+	model:SetAttribute("RushPay", SeamRush.PAY[tierId] or 30)
+	model:SetAttribute("Regrow", 99999)
+	model:PivotTo(CFrame.new(spot))
+	local nodes = nodesFolder()
+	model.Parent = nodes or workspace
+	local prompt = model:FindFirstChildWhichIsA("ProximityPrompt")
+	if prompt then
+		prompt.Enabled = true
+		prompt.ActionText = "Rush"
+		prompt.ObjectText = "Rich vein"
+		prompt.HoldDuration = 0
+		prompt.MaxActivationDistance = 14
+		prompt.RequiresLineOfSight = false
+		prompt.Triggered:Connect(function(player)
+			local ok = pcall(function()
+				local MiningService = require(script.Parent:WaitForChild("MiningService"))
+				MiningService._hit(player, model)
+			end)
+			_ = ok
+			task.defer(function()
+				if model.Parent and model:GetAttribute("Spent") then
+					SeamRush.paid(player, model)
+				end
+			end)
+		end)
+	end
+	local beacon = buildBeacon(model, tierId)
+	round += 1
+	lastTier = tierId
+	active = {
+		model = model,
+		beacon = beacon,
+		tier = tierId,
+		openedAt = os.clock(),
+		hits = hits,
+		pay = SeamRush.PAY[tierId] or 30,
+		round = round,
+		left = SeamRush.OPEN,
+	}
+	local name = SeamRush.NAMES[tierId] or tierId
+	publish(string.format("RUSH - %s", name), SeamRush.OPEN, tierId, true)
+	print(string.format("[Rush] open at %s, round %d, tier %s at %.0f,%.0f,%.0f, %d hits (3 x %d), pays %d, open for %d s",
+		os.date("%H:%M:%S"), round, tierId, spot.X, spot.Y, spot.Z, hits, baseHits, active.pay, SeamRush.OPEN))
+	return active
+end
+
+function SeamRush.report(): string
+	if not active then
+		return "rush closed"
+	end
+	local left = SeamRush.OPEN - (os.clock() - active.openedAt)
+	return string.format("rush open tier=%s hits=%d pay=%d left=%.0f s round=%d", active.tier, active.hits, active.pay, left, active.round)
+end
+
+-- ---------------------------------------------------------------- the loops
+function SeamRush.start()
+	Players.PlayerRemoving:Connect(function(player)
+		dropCarryPart(player)
+		carrier[player] = nil
+	end)
+	pcall(function()
+		local Guidance = require(script.Parent:WaitForChild("Guidance"))
+		_ = Guidance
+	end)
+	task.spawn(function()
+		-- the beam breathes the whole time it is open
+		while true do
+			task.wait(0.6)
+			if active and active.beacon and active.beacon.Parent then
+				local beam = active.beacon:FindFirstChild("Rush beam")
+				if beam then
+					TweenService:Create(beam, TweenInfo.new(0.55, Enum.EasingStyle.Sine), {
+						Transparency = if beam.Transparency > 0.2 then 0.1 else 0.32,
+					}):Play()
+				end
+			end
+		end
+	end)
+	task.spawn(function()
+		-- os.clock() is the whole session's uptime, so count from now, not from zero
+		local nextAt = os.clock() + SeamRush.PERIOD
+		while true do
+			task.wait(1)
+			local now = os.clock()
+			if active then
+				active.left = SeamRush.OPEN - (now - active.openedAt)
+				publish(string.format("RUSH - %s", SeamRush.NAMES[active.tier] or active.tier), active.left, active.tier, true)
+				if active.left <= 0 then
+					close("the window ran out")
+				end
+			elseif now >= nextAt then
+				local opened = SeamRush.openNow()
+				nextAt = now + SeamRush.PERIOD
+				_ = opened
+			end
+		end
+	end)
+	task.spawn(function()
+		-- carrying: a bank at the shop, and the carry weight is checked again each half second
+		while true do
+			task.wait(0.5)
+			for player, held in pairs(carrier) do
+				local ch = player.Character
+				local root = ch and ch:FindFirstChild("HumanoidRootPart")
+				local humanoid = ch and ch:FindFirstChildOfClass("Humanoid")
+				if not root or not ch then
+					if held.part and held.part.Parent then
+						held.part:Destroy()
+					end
+					carrier[player] = nil
+					publishCarry(player, false)
+				else
+					if humanoid and math.abs(humanoid.WalkSpeed - held.speed * SeamRush.SLOW) > 0.05 then
+						humanoid.WalkSpeed = held.speed * SeamRush.SLOW
+					end
+					if ((root :: BasePart).Position - SeamRush.CLAIM).Magnitude <= SeamRush.CLAIM_RADIUS then
+						bankCore(player)
+					end
+				end
+			end
+		end
+	end)
+	-- a small hook so a Studio session can open, read and close the real running round
+	local store = game:GetService("ServerStorage")
+	local old = store:FindFirstChild("RushControl")
+	if old then
+		old:Destroy()
+	end
+	local control = Instance.new("Folder")
+	control.Name = "RushControl"
+	local openFn = Instance.new("BindableFunction")
+	openFn.Name = "Open"
+	openFn.OnInvoke = function(tierId)
+		return SeamRush.openNow(if type(tierId) == "string" and tierId ~= "" then tierId else nil)
+	end
+	openFn.Parent = control
+	local reportFn = Instance.new("BindableFunction")
+	reportFn.Name = "Report"
+	reportFn.OnInvoke = function()
+		return SeamRush.report()
+	end
+	reportFn.Parent = control
+	local closeFn = Instance.new("BindableFunction")
+	closeFn.Name = "Close"
+	closeFn.OnInvoke = function()
+		close("closed by hand")
+		return "closed"
+	end
+	closeFn.Parent = control
+	control.Parent = store
+	print(string.format("[Rush] seam rush ready, opens every %d s for %d s, triple pay %d/%d/%d", SeamRush.PERIOD,
+		SeamRush.OPEN, SeamRush.PAY.timber, SeamRush.PAY.dark, SeamRush.PAY.vault))
+	print("[Rush] next opens in " .. tostring(SeamRush.PERIOD) .. " s")
+end
+
+return SeamRush

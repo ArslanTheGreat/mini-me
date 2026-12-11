@@ -344,6 +344,10 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if hits >= needed and not seam:GetAttribute("PaidDust") then
 		seam:SetAttribute("PaidDust", true)
 		pcall(function()
+			if seam:GetAttribute("Rush") then
+				require(script.Parent:WaitForChild("SeamRush")).paid(player, seam)
+				return
+			end
 			local DeepWell = require(script.Parent:WaitForChild("DeepWell"))
 			local Cavern = require(script.Parent:WaitForChild("VillageCavern"))
 			local amount = (Cavern.DUST_BY_TIER and Cavern.DUST_BY_TIER[tier]) or 10

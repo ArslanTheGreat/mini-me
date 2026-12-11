@@ -456,6 +456,33 @@ local function bodyOf(model: Instance?): Instance?
 	return nil
 end
 
+local function boardPad(board: Instance?, post: Instance?): Instance?
+	local y = 3.0
+	if post and post:IsA("BasePart") then
+		y = post.Position.Y - post.Size.Y / 2 + 0.6
+	end
+	local old = workspace:FindFirstChild("QuestBoardTap")
+	if old then
+		old:Destroy()
+	end
+	local pad = Instance.new("Part")
+	pad.Name = "QuestBoardTap"
+	pad.Size = Vector3.new(7, 1.2, 3)
+	pad.Anchored = true
+	pad.CanCollide = false
+	pad.CanQuery = true
+	pad.CanTouch = false
+	pad.Color = Color3.fromRGB(228, 178, 106)
+	pad.Material = Enum.Material.WoodPlanks
+	if board and board:IsA("BasePart") then
+		pad.Position = Vector3.new(board.Position.X, y, board.Position.Z + 4.4)
+	else
+		pad.Position = Vector3.new(SPAWN.X, y, SPAWN.Z - 1)
+	end
+	pad.Parent = workspace
+	return pad
+end
+
 local function buildGivers()
 	if builtGivers then
 		return
@@ -472,6 +499,7 @@ local function buildGivers()
 	for _, spec in ipairs({
 		{ bodyOf(board), "Quest board" },
 		{ bodyOf(post), "Quest board" },
+		{ boardPad(board, post), "Quest board" },
 		{ bodyOf(marlow), "Marlow" },
 		{ bodyOf(sedge), "Sedge" },
 		{ bodyOf(bram), "Bram" },

@@ -322,3 +322,28 @@ Known gaps:
 - Bram beside the forge flames was not framed; fix-bram-forge shows him from behind.
 - The turn pair is Marlow: she starts facing her shop wall (profile to the camera) and turns to face the player in the second frame.
 - The screenshots cannot drive the camera: `CameraType.Scriptable` is overridden by the default camera each frame, so every frame is the player's own third-person view.
+
+## Pass 51 - Seam Rush, and the board prompt fix
+
+Board fix: a ProximityPrompt on the thin quest board and post was created and enabled but never shown to the client (a control prompt on a thick part at the same spot fired at once, with a probe on both `ProximityPromptService.PromptShown` and `PromptTriggered`). `Guidance` now also builds a low wooden tap pad (`QuestBoardTap`, 7 x 1.2 x 3) at the foot of the board and puts the "Accept quest" prompt on it. Proof: `[Guide] Mundane_Lion accepted step 2 five_seams` from one real E press at the board, with the step offered before and accepted after.
+
+Code:
+- `src/server/SeamRush.luau` (new): a rich vein opens every 300 s in a random tier, open for 90 s, 3x hits (12), triple pay (30/45/75), always drops a core, carries a 260-stud gold beam with a RUSH sign and a glow, and closes on its own. The heavy core welds above the player's shoulder, walk speed 12.8 instead of 16 (-20%), and banks within 14 studs of Marlow's shop.
+- `src/client/RushHud.luau` (new): one line for the announcement ("RUSH - TIMBER WORKINGS · 69 s left · triple dust") and one line while a core is carried. No sound, no popup.
+- `PhysicalMining.luau`: a rush seam pays through `SeamRush.paid`, so the triple replaces the normal tier pay.
+- `VillageCavern.luau`: starts `SeamRush` after `Guidance`.
+- A `ServerStorage.RushControl` folder holds BindableFunctions Open/Report/Close, so a Studio session can drive the real running round.
+
+Proof (captures/pass51/): rush-beam-far, rush-beam-near, rush-still-open, rush-closed, rush-core-held, rush-core-banked.
+
+Printed state:
+- `[Rush] open at 22:49:48, round 4, tier timber at 4360,-32,914, 12 hits (3 x 4), pays 30, open for 90 s`
+- T0 `left=89 s` seam present, T+60 `left=27 s` seam present, T+95 `rush closed`, seam gone, `[Rush] closed at +91 s (the window ran out), tier timber`
+- `[Rush] triple dust paid: 30 for Mundane_Lion (3 x 10), dust now 30`
+- `[Rush] Mundane_Lion carries the heavy core, walk speed 12.8 (was 16.0, -20%)`, banked `walk speed back to 16.0`
+- The five-minute cycle fired on its own: `open at 22:49:22` after `[Rush] next opens in 300 s`.
+
+Known gaps:
+- The far beam photo shows the gold column small and partly behind the town's own geometry.
+- The rush seam is a clone of a tier seam, so it looks like its tier with a glow and beam rather than a unique vein.
+- Two hit counters exist side by side (MiningService per player and the seam's Hits); a break takes the full 12 presses for one player, verified, but a second player starts his own count.
