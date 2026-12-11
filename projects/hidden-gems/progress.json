@@ -3,7 +3,7 @@
   "tagline": "An original mining-and-collection adventure across seven island biomes, a continuous deep ocean, a volcano forge, a floating sky island and a three-tier descent.",
   "build_version": 60,
   "place_version": 257,
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
@@ -257,6 +257,10 @@
     {
       "title": "The BETA village is captured in full, guarded by universe id",
       "detail": "The shared BETA experience is universe 10783977372, place 102583151469622, and holds 18,509 BaseParts: a cliff town with 48 modelled groups, hanging gardens, three ore winding towers with waterwheels, a 1,481-stud waterfall, six cabins, six reward chests in a construction zone, and its own save and mining services. Every part, script, texture and lighting value is captured byte-exact, so the world can be rebuilt from source."
+    },
+    {
+      "title": "Pass 81: find plinths standable, seam floored, seams pay",
+      "detail": "Every find plinth now has an 8x1.4x8 slate ground part, the timber seam has a 26x2x26 slate floor with landing, steps and lips, and the seam's physical break pays 20 Shards and a core into the wallet. The card walk-up was proven with a file: met rose 1 to 4 while the player stood still."
     }
   ],
   "nature": [
@@ -379,7 +383,8 @@
     "Pass 24 (2026-12-10, not published): the build gate is ok=true with the water launch. Attempt 1 failed on a nil global because launch_point was declared after quick_summon (VehicleBay:722); that is fixed. Attempt 2 returns summon=false with no hull at all, because launch_point finds no water within 60 studs of GaragePad_skiff at (-120,0,98): the skiff pad sits more than 60 studs from the sea, which is also why the old spawn put a hull on rock.",
     "Pass 25 (2026-12-10, not published): the build gate is ok=true. In Play the MineHub folder holds 69 parts, the MineHubParts attribute reads 69, and ten sampled parts sit 0.0000 studs from their extracted positions. Two defects were fixed on the way: Enum.Material.Rock does not exist (mapped to Granite) and a 9-number CFrame.new is invalid. The boat launch proof did not run because quick_summon returned false at the harbour pads with no hull spawned.",
     "Pass 26 (2026-12-10, not published): place guard reads PlaceId 103313615111046 hiddengems_m0. The build gate is ok=true. In Play the cavern reports 3 tiers, resetSeconds 900, shaftTop (0,1,252), floors -33/-75/-117, seams 13/16/20 including pockets, one pocket wall per tier, rock Limestone/Basalt/Basalt and light 1/0.12/0.55. open_pocket returned true, PocketClosed false and 5 pocket seams lit at brightness 6; reset restored 51 states. The walk-in failed: the character stayed at y 3.0 on Plastic at all three MoveTo targets, because the descent beam does not meet the tier floors.",
-    "Village capture (2026-12-10, not published): guard reads GameId 10783977372, PlaceId 102583151469622, Place2, 18,497 BaseParts. The dump is 5,028,358 bytes, parses as JSON, and all 101 checksum windows match Studio exactly. It holds 18,509 parts, 42 scripts, 1 SurfaceAppearance, 0 MaterialVariants, 8 decals, 0 terrain voxels. Spawn is (4019, -115.76, 409)."
+    "Village capture (2026-12-10, not published): guard reads GameId 10783977372, PlaceId 102583151469622, Place2, 18,497 BaseParts. The dump is 5,028,358 bytes, parses as JSON, and all 101 checksum windows match Studio exactly. It holds 18,509 parts, 42 scripts, 1 SurfaceAppearance, 0 MaterialVariants, 8 decals, 0 terrain voxels. Spawn is (4019, -115.76, 409).",
+    "pass 81: met 1 to 4 on a plinth (walkup-good.txt); a seam paid shards=20 cores=1, one cut paid +12 Shards (loop.txt)"
   ],
   "not_proven": [
     "Pass 1 was seen in Studio Play with the changed scripts injected through execute_luau, not from a Rojo sync of the built place, and the reveal shots were triggered by setting the LastFindEvent attribute on the local player: no vein was mined end to end in this session. The pickaxe still shows the previous uploaded mesh in game - the rebuilt GLBs are only in the repo until they are uploaded. The vein cluster and the rail were seen from one camera on Crown Isle only; no phone, console or multiplayer view.",
@@ -436,8 +441,9 @@
     "Pass 24 did not launch a boat, did not drive, dock, land, reboard or come home, and has no pier frame. The skiff pad is more than 60 studs from water. Respawn, the sub and its oxygen numbers, the cards and miners, the sea mark and the lens helper remain unproven.",
     "Pass 25 did not prove a boat launch or the 30 studs/s run: quick_summon returns false at the harbour pads as well as the garage pad, so launch_point finds no water there either. The three cavern tiers, the hub material pass and the mining-loop wiring were not started.",
     "Pass 26 did not walk into the cavern, did not mine any seam, and did not do the hub or cavern material pass or the mining-loop wiring, so the 30-second first find is unproven. The boat water probe was not run.",
-    "The village has not been rebuilt or played: no VillageMap, the cavern still points at the old 70-part place, and no mining loop runs in the village. The two earlier passes read the wrong place."
+    "The village has not been rebuilt or played: no VillageMap, the cavern still points at the old 70-part place, and no mining loop runs in the village. The two earlier passes read the wrong place.",
+    "pass 81: the character returns to a spawn about a second after a place; the vault route walk and the reveal picture are not taken"
   ],
-  "source_hash": "870ff94b67db59228bce4fcbb5d86ed03e393d8aeab26bd583a7731fc4ee04ca",
-  "content_hash": "151aae869857fe145af0e2e8976756553948c293885e95c5a7c09e3069af72fe"
+  "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
+  "content_hash": "7beffdde9e0fb36d5f165959568a0b50fe26c9619489c56a8e7da179c0d11aaf"
 }
