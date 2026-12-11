@@ -1,0 +1,11 @@
+THE REAL MINE (groups whose name points at the mine, with roof height from the group centre):
+VillageCavern.MineMouth      | 34 parts  | y -7..6     | x 4341..4382 | z 870..876   | roof 3 studs
+VillageCavern.CavernShaft    | 86 parts  | y -119..-9  | x 4353..4367 | z 882..1099  | roof 70 studs
+VillageCavern.Tier_timber    | 80 parts  | y -35..-18  | x 4321..4376 | z 906..962   | roof 7 studs
+VillageCavern.Tier_dark      | 41 parts  | y -77..-58  | x 4321..4376 | z 1006..1062 | roof 8 studs
+VillageCavern.Tier_vault     | 72 parts  | y -119..-92 | x 4318..4379 | z 1106..1181 | roof 12 studs
+Seams: Seam_timber_* at y -30, z 909..950 | Seam_dark_* at y -72, z 1009..1051 | Seam_vault_* at y -114, z 1109..1171
+Open ground, NOT the mine: BETA_Nodes.Node_Seam_1..3 at (4176..4228, -118, 505), roof NONE (open sky)
+Verdict: the tiers exist and are roofed. Only the camera and the rig were wrong.
+Rig now: bottom tier on Seam_vault_* at (4348, -114, 1143), floor y -117; rig check 24 lights, 0 wrong.
+HUD: bar moved from y 46 to y 116, card row to y 154, clear of the NEXT strip.

@@ -48,7 +48,7 @@ end
 -- the bar sits below the notch, with a safe margin
 local strip = Instance.new("Frame")
 strip.Name = "Bar"
-strip.Position = UDim2.new(0, 14, 0, 46)
+strip.Position = UDim2.new(0, 14, 0, 116)
 strip.Size = UDim2.new(0, 372, 0, 34)
 strip.BackgroundTransparency = 1
 strip.Parent = bar
@@ -85,7 +85,7 @@ end
 -- the card row: the three party cards, small, at the end of the bar
 local cardRow = Instance.new("Frame")
 cardRow.Name = "Card row"
-cardRow.Position = UDim2.new(0, 14, 0, 84)
+cardRow.Position = UDim2.new(0, 14, 0, 154)
 cardRow.Size = UDim2.new(0, 132, 0, 44)
 cardRow.BackgroundTransparency = 1
 cardRow.Parent = bar

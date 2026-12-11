@@ -619,3 +619,13 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - The HUD bar overlaps the existing "NEXT: THE VAULT" strip at the top left. That is a real overlap and it needs moving next pass.
 - Deep tier: the seam light was raised from 2.6 to 6.0 (range 16 to 26) for the shot. The shot shows the three seam cores lit, but it also shows grass, boulders and sky: the y -120 floor at x 3960..4240, z 460..620 is open ground, not a mine tier. The mine map measured floors, not rooms, and this is the limit of that method.
 - Proof in `captures/p66/`: hud-full, hud-photo, bottom-tier, notes.txt.
+
+## Pass 67 — the mine truth
+
+- Scanned every group whose name points at the mine, with bounding box, part count and a ray straight up for the roof. The real mine is `VillageCavern`: MineMouth (roof 3), CavernShaft (roof 70), Tier_timber (roof 7, y -35..-18), Tier_dark (roof 8, y -77..-58), Tier_vault (roof 12, y -119..-92). Seams: Seam_timber_* at y -30, Seam_dark_* at y -72, Seam_vault_* at y -114.
+- The three `Node_Seam` cores at (4176..4228, -118, 505) have no roof: that is open ground, which is why the pass 66 shot showed grass and sky. They are not the mine.
+- Verdict: the tiers exist and are roofed. Only the camera and the rig were wrong.
+- The bottom rig now sits on the real vault seams: (4348, -114, 1143), floor y -117. Rig check: 24 lights, 0 wrong.
+- Photo in photo mode: `captures/p67/vault-tier.jpg` — a roofed chamber with timber posts, two braziers and the crystal seams in the wall.
+- HUD: the bar moved from y 46 to y 116 and the card row to y 154, clear of the NEXT strip.
+- Not done this pass: NPC rigs with shoulder joints, creature idle on the real creatures, the ramp chain print with depth per step, and the Part C shots.

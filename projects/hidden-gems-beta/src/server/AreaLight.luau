@@ -138,12 +138,12 @@ function Light.start()
 	-- 4. the bottom tier: the rig sits on the real seam cores, not on a guessed spot
 	local seamSum, seamN = Vector3.new(0, 0, 0), 0
 	for _, d in ipairs(workspace:GetDescendants()) do
-		if d:IsA("BasePart") and string.find(string.lower(d.Name), "node_seam") then
+		if d:IsA("BasePart") and string.find(string.lower(d.Name), "seam_vault") then
 			seamSum += d.Position
 			seamN += 1
 		end
 	end
-	local bottom = (seamN > 0) and (seamSum / seamN) or Vector3.new(4202, -118, 505)
+	local bottom = (seamN > 0) and (seamSum / seamN) or Vector3.new(4348, -114, 1143)
 	local floorY = bottom.Y
 	local hit = workspace:Raycast(bottom + Vector3.new(0, 6, 0), Vector3.new(0, -40, 0))
 	if hit then
