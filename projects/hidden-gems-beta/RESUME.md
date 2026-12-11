@@ -286,6 +286,7 @@ Numbers (Studio play):
 - town 9 rigs, 9 Humanoids, 199 parts; girls 2 rigs, 2 Humanoids, 44 parts.
 - Clearance `clear true` for all nine and the nearest doorway per person: 111, 114, 116, 119, 134, 152, 153, 228, 303 studs.
 - Loops: Toby 4100,800 -> 4140,800 -> 4140,770 -> 4100,770; Rowe 4000,806 -> 4060,806 -> 4060,782 -> 4000,782. Waypoint arrivals print `[People] <name> reached waypoint n`.
+- Walkers finish their loops: `Toby reached waypoint 2,3,4,1,2,3,4` and `Rowe reached waypoint 2,3,4,1,2` in one 40 s run. A humanoid often gives up 3-5 studs short, so `People` reissues `MoveTo` with a 3-stud step every 0.8 s, and after eight nudges steps the root 4 studs along the line; the arrival radius is 4 studs.
 - The build has two gem girls, MICA and RIYA, not four: there is no third or fourth girl in the data.
 
 Captures `captures/pass49/`: <stem>-front and <stem>-side for marlow, ida, nell, sedge, bram, toby, rowe, pip, ottilie, mica, riya; scale-with-player; turn-before; turn-after.

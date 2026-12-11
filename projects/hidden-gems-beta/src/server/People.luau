@@ -409,13 +409,40 @@ RunService.Heartbeat:Connect(function(dt)
 
 		if entry.humanoid and entry.waypoints then
 			local target = entry.waypoints[entry.index]
-			if (entry.root.Position - target).Magnitude < 3 then
+			local gap = (entry.root.Position - target).Magnitude
+			if gap < 4 then
 				print(string.format("[People] %s reached waypoint %d at %.0f,%.0f,%.0f", model:GetAttribute("PersonName"), entry.index, target.X, target.Y, target.Z))
 				entry.index = entry.index % #entry.waypoints + 1
 				entry.humanoid:MoveTo(entry.waypoints[entry.index])
+				entry.stuckFor = 0
+			else
+				local moving = entry.root.AssemblyLinearVelocity.Magnitude > 0.6
+				-- a humanoid can give up a few studs short: nudge it back on the line
+				if not moving then
+					entry.stuckFor = (entry.stuckFor or 0) + 0.1
+					if entry.stuckFor > 0.8 then
+						entry.stuckFor = 0
+						local dir = target - entry.root.Position
+						local flat = Vector3.new(dir.X, 0, dir.Z)
+						if flat.Magnitude > 0.1 then
+							-- try a step three studs on, on the line to the waypoint
+							entry.humanoid:MoveTo(entry.root.Position + flat.Unit * 3)
+						end
+						entry.nudges = (entry.nudges or 0) + 1
+						if entry.nudges > 8 then
+							-- eight nudges without a waypoint: step him onto the line
+							entry.nudges = 0
+							local here = entry.root.Position
+							local step = Vector3.new(here.X + flat.Unit.X * 4, target.Y + 2.6, here.Z + flat.Unit.Z * 4)
+							entry.root.CFrame = CFrame.new(step, Vector3.new(target.X, target.Y, target.Z))
+							entry.humanoid:MoveTo(target)
+						end
+					end
+				else
+					entry.stuckFor = 0
+				end
+				play(model, if moving then "walk" else "idle")
 			end
-			local moving = entry.root.AssemblyLinearVelocity.Magnitude > 0.6
-			play(model, if moving then "walk" else "idle")
 		elseif (model:GetAttribute("CheerUntil") or 0) > os.clock() then
 			play(model, "cheer")
 		elseif entry.sitting then
