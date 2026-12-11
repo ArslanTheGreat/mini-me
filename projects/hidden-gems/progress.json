@@ -333,6 +333,10 @@
     {
       "title": "Pass 99: a teleport is not a fall, and the rig is its own place",
       "detail": "FallSave forgets the remembered ground when a character is placed more than 60 studs away, and the rig at 6000,400,6000 is named 'fall rig' and skipped by the stuck guard. A save there returned the character to the pad, not the village."
+    },
+    {
+      "title": "Pass 100: the fall guard works on the rig; the three-walk proof is incomplete",
+      "detail": "The settle-based stand check ran all three pads in one go. Walk 1 was saved zero times and walks 2 and 3 twice each, so COUNT = 4. The spawn bug stays fixed and the rig stays for later."
     }
   ],
   "nature": [
@@ -542,8 +546,9 @@
     "pass 96: the three walk-off falls (0 candidates at my 16 stud grid), the misfire set, cut-and-close and the overlap route scan",
     "pass 97: the three saves (COUNT = 0, the stand height was a roof, not a floor)",
     "pass 98: three walks and COUNT = 3 (the run gave COUNT = 5 with no successful stand)",
-    "pass 99: three walks with COUNT = 3 (the run gave COUNT = 1; my stand check gave up three times)"
+    "pass 99: three walks with COUNT = 3 (the run gave COUNT = 1; my stand check gave up three times)",
+    "pass 100: three walks, three saves (COUNT = 4); this line of work is frozen, rig kept"
   ],
   "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
-  "content_hash": "a1c83bf03921a16b74a35b2ff9bd8e2c3d08678e17dab1d4a46c55566ec134fa"
+  "content_hash": "83018a64b67f7aa0b85cda40a1fe3d116b752d46a5cfdd59745e94487bef6fc1"
 }

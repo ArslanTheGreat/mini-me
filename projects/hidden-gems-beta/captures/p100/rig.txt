@@ -1,0 +1,6 @@
+players=1 [Mundane_Lion(12141030203)] test account
+pad 1 off the north rim: settled at y=401.0  walked off the north rim  save=false  0 -> 0  lowest=1.5  landed y=1.5  after 10 s = 0  repeat=false  low_after=1.3
+pad 2 into the middle gap: settled at y=401.0  walked into the middle gap  save=true  0 -> 1  lowest=401.0  landed y=404.3  after 10 s = 2  repeat=true  low_after=1.5
+pad 3 off the east corner: settled at y=401.3  walked off the east corner  save=true  2 -> 3  lowest=4.0  landed y=403.7  after 10 s = 4  repeat=true  low_after=1.1
+COUNT = 4
+is n 3? no

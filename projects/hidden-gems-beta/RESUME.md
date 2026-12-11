@@ -861,3 +861,11 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - `[FallSave] save #1 ... spot=fall rig drop=400.1 studs back to 6008,404,6008`: the rig is named, the stuck guard is skipped there, and he comes back to the pad, never the village.
 - The three walks did not run: my probe waits 0.8 s for `FloorMaterial ~= Air`, and gave up with `never stood on the pad` three times. COUNT = 1, not 3.
 - Fix for next run: wait for the character's Y to stop changing instead of reading FloorMaterial.
+
+
+## FALL GUARD — status, frozen by decision (pass 100)
+**Works on the rig; three-walk proof incomplete.**
+
+- Fixed and proven: the stray `SpawnLocation` at 4019,-116,409 (the "always falling under the map" report), the teleport-forget line, the rig spot name, and a real 400 stud fall returned to the pad.
+- Not proven: three walks giving exactly three saves. Measured on the rig: COUNT = 4, with walk 1 saved zero times and walks 2 and 3 each saved twice.
+- The rig stays at 6000,400,6000 (`Workspace.HG_FallRig`, 6 parts, `HG_Rig`). Do not spend another pass on the three-walk proof.

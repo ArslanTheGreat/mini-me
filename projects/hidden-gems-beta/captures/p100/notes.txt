@@ -1,0 +1,29 @@
+ONE RUN, THREE PADS, SETTLED STAND CHECK. COUNT = 4, not 3. is n 3? NO.
+
+  players=1 [Mundane_Lion(12141030203)] test account
+  pad 1 off the north rim:   settled at y=401.0  save=false  0 -> 0  lowest=1.5  landed y=1.5   after 10 s = 0  repeat=false
+  pad 2 into the middle gap: settled at y=401.0  save=true   0 -> 1  lowest=401.0  landed y=404.3 after 10 s = 2  repeat=true
+  pad 3 off the east corner: settled at y=401.3  save=true   2 -> 3  lowest=4.0  landed y=403.7   after 10 s = 4  repeat=true
+  COUNT = 4
+  is n 3? no
+
+  [FallSave] save #1 Mundane_Lion spot=fall rig drop=400.1 studs back to 5992,404,6000
+  [FallSave] save #2 Mundane_Lion spot=village spawn (safe ground) drop=400.1 studs back to 3995,7,814
+  [FallSave] save #3 Mundane_Lion spot=fall rig drop=400.1 studs back to 6008,404,6008
+  [FallSave] save #4 Mundane_Lion spot=village spawn (safe ground) drop=400.1 studs back to 3995,7,814
+
+WHAT IS MISSING, in two lines:
+1. The first walk had no save at all: after the teleport forget the net had no ground, so a 400 stud fall to the
+   village produced nothing.
+2. Both saves that did fire were followed by a second one, because the character is put back on the pad and then
+   falls again: the net returns him to a place he cannot stay on, so the count can never settle at 3.
+
+THIS LINE OF WORK STOPS HERE, per the brief. The rig stays at 6000,400,6000 (Workspace.HG_FallRig, 6 parts,
+tagged HG_Rig) for whenever the fall guard is picked up again.
+
+WHAT THE BUILD HAS, HONESTLY
+- The spawn-under-the-map bug is fixed: `[Spawn] stray spawns under the map: 1 disabled`, and 66 saves became 0 in
+  forty seconds of standing.
+- The guard saves a real 400 stud fall and lands on the rig, named `fall rig`, never the village, when it has a
+  ground to remember.
+- The three-walk proof is incomplete.
