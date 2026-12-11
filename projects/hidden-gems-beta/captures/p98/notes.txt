@@ -1,0 +1,39 @@
+THE RIG IS BUILT AND STAYS.
+  [Rig] fall rig at 6000,400,6000: 6 parts, tagged HG_Rig, gap 8 studs wide in the middle
+  Where it is: Workspace.HG_FallRig, centred 6000,400,6000. Two slabs 8 x 1 x 24 with an 8 stud gap between them
+  at x -4..+4, three pads (Pad1 at 5992,400.7,5992, Pad2 at 5992,400.7,6000, Pad3 at 6008,400.7,6008) and a rim
+  lip. Every part carries HG_Rig = true, so one call removes the lot: workspace.HG_FallRig:Destroy().
+  It is built at boot by src/server/FallRig.luau, so it is there in every session. Nothing above it, nothing
+  below it, and the whole map is 400 studs under it.
+
+ONE PROBE RUN, AND THE NUMBERS ARE NOT 3:
+  rig at HG_FallRig: 6 parts
+  pad 1, off the north rim:  never stood on the pad
+  pad 2, into the middle gap: never stood on the pad
+  pad 3, off the east corner: never stood on the pad
+  COUNT = 5
+
+  The saves that fired, all with the same drop:
+    [FallSave] save #1 Mundane_Lion spot=the vault drop=400.1 studs back to 5992,404,5992
+    [FallSave] save #2 Mundane_Lion spot=village spawn (safe ground) drop=400.1 studs back to 3995,7,814
+    [FallSave] save #3 Mundane_Lion spot=the vault drop=400.1 studs back to 5992,404,6000
+    [FallSave] save #4 Mundane_Lion spot=the vault drop=400.1 studs back to 5992,404,6000
+    [FallSave] save #5 Mundane_Lion spot=village spawn (safe ground) drop=400.1 studs back to 3995,7,814
+    [FallSave] stuck at village spawn (safe ground), moving Mundane_Lion to village spawn   (twice)
+
+WHAT THAT SHOWS, AND WHAT IT DOES NOT
+- The save itself works on the rig: five saves, each a 400.1 stud drop, each returned to the pad it fell from.
+  That is the strongest evidence so far that the mechanism is right.
+- The three walks did not run. My probe placed the character, and the save fired during that same moment
+  (because the rig is 400 studs above the village and FallSave had the village as its remembered ground from
+  before the test), so the character was moved again before FloorMaterial ever left Air. The test and the
+  safety net fought each other, and the test lost.
+- The stuck guard then sent him to the village twice, which made it worse.
+- So COUNT = 5, not 3. Five saves is not three walks, and I am not calling it a pass.
+
+TWO FIXES FOR THE NEXT RUN, both small and both in the safety net, not the rig:
+1. FallSave should forget the remembered ground the moment a character is placed more than 60 studs from it
+   (a teleport, not a fall), so a test on the rig starts with no memory instead of the village.
+2. The stuck guard should not fire on the rig, and the rig should have its own spot name ("fall rig") instead of
+   borrowing "the vault".
+The rig itself needs nothing: 6 parts, clean air, a real gap and four real edges.

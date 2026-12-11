@@ -850,3 +850,8 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - `captures/voids/pairs.json`: 311 ground cells that touch a real void, 4 stud scan with overlap columns. No rescan needed again.
 - Three falls from the file all fell (−411, −400, −485) and none was saved: the stored `gy` was a roof top, so the character never stood and FallSave had no ground to return him to. COUNT = 0.
 - `tools/probe/p97falls.luau` now settles the character and checks `FloorMaterial ~= Air` before the walk. Not run yet.
+
+## Pass 98 — fall rig built at 6000,400,6000 (6 parts, tagged HG_Rig)
+- `src/server/FallRig.luau` builds the rig at boot: two slabs with an 8 stud gap, three pads, a rim lip. `workspace.HG_FallRig` holds it; every part has `HG_Rig`.
+- One probe run: three pads, none stood (`never stood on the pad`), COUNT = 5. Five saves fired with `drop=400.1 studs` back to the pads, so the save works on the rig, but the stands were undone by the save itself.
+- Next: FallSave must forget a remembered ground after a teleport over 60 studs, and the stuck guard must not fire on the rig.

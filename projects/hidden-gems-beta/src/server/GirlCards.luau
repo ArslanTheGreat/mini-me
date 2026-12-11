@@ -460,6 +460,10 @@ function Cards.start()
 	pcall(function()
 		require(script.Parent:WaitForChild("FallSave")).start()
 	end)
+	-- Pass 98: the fall test rig, in clean air far from the map, kept for regression tests.
+	pcall(function()
+		require(script.Parent:WaitForChild("FallRig")).start()
+	end)
 
 	local hid = hideGirlModels()
 	buildFinds()

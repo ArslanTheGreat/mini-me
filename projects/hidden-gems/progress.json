@@ -325,6 +325,10 @@
     {
       "title": "Pass 97: 311 ground-to-void pairs cached, three real falls, zero saves",
       "detail": "A 4 stud overlap scan is now cached in captures/voids/pairs.json so no pass has to find the voids again. Three falls from that file all really fell, but the stored height was a roof top, so the character never stood and the save had no ground to return him to."
+    },
+    {
+      "title": "Pass 98: a fall rig in clean air, and five saves of 400 studs each",
+      "detail": "A six part rig at 6000,400,6000 gives real edges and a real 8 stud gap with nothing above or below. One probe run produced five saves of 400.1 studs, each returned to the pad he fell from, but the three planned walks did not run because the save moved him during the stand."
     }
   ],
   "nature": [
@@ -532,8 +536,9 @@
     "pass 94: the three one-save drop proofs (my drop point was inside rock), the cut-and-close proof and the walking route scan",
     "pass 95: one save per drop (two of three drop points were not falls), the tree platform misfire, cut-and-close and the walking route scan",
     "pass 96: the three walk-off falls (0 candidates at my 16 stud grid), the misfire set, cut-and-close and the overlap route scan",
-    "pass 97: the three saves (COUNT = 0, the stand height was a roof, not a floor)"
+    "pass 97: the three saves (COUNT = 0, the stand height was a roof, not a floor)",
+    "pass 98: three walks and COUNT = 3 (the run gave COUNT = 5 with no successful stand)"
   ],
   "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
-  "content_hash": "92b88a7b1afd9648717a33ef648de108e3beebfca07de4ac2d7d4fdc1f2add18"
+  "content_hash": "8489787e4874f3d6cb42460b29083bad0e226c597c77762b9543737deba9c461"
 }
