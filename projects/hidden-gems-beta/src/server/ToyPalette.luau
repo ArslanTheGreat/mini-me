@@ -1,9 +1,8 @@
 --!nonstrict
 -- ServerScriptService/BetaServer/ToyPalette
 -- The toy look pass. It changes only the Material and the Color of village parts: nothing is
--- moved, resized or deleted. Most parts become SmoothPlastic so the colours stay flat, grass
--- stays grass, water stays water and glass stays glass. Neighbouring surfaces take a value step
--- from a two-tone pair picked on a 9-stud grid, so shapes read from far away.
+-- moved, resized or deleted. It works from an allow list of materials and names, so neon, glass,
+-- ice, fabric and every part it does not understand are left exactly as they were.
 
 local ToyPalette = {}
 
@@ -15,19 +14,23 @@ local P = {
 	butter = Color3.fromRGB(252, 214, 118),
 	butterDeep = Color3.fromRGB(232, 186, 88),
 	sky = Color3.fromRGB(148, 208, 246),
-	skyDeep = Color3.fromRGB(112, 172, 220),
 	cream = Color3.fromRGB(250, 244, 230),
-	creamDeep = Color3.fromRGB(228, 218, 198),
+	creamDeep = Color3.fromRGB(226, 216, 196),
 	honey = Color3.fromRGB(228, 178, 106),
-	honeyDeep = Color3.fromRGB(194, 142, 80),
-	slate = Color3.fromRGB(190, 200, 212),
-	slateDeep = Color3.fromRGB(158, 170, 186),
+	honeyDeep = Color3.fromRGB(198, 148, 84),
+	slate = Color3.fromRGB(206, 212, 214),
+	slateDeep = Color3.fromRGB(178, 186, 192),
 	leaf = Color3.fromRGB(138, 206, 120),
 	leafDeep = Color3.fromRGB(112, 184, 96),
 	sea = Color3.fromRGB(78, 224, 230),
 	seaDeep = Color3.fromRGB(52, 190, 205),
 }
 ToyPalette.COLORS = P
+
+local STONE = {
+	Slate = true, Rock = true, Limestone = true, Concrete = true, Cobblestone = true,
+	Brick = true, Plaster = true, Marble = true, Sandstone = true, Sand = true,
+}
 
 local function has(name: string, ...): boolean
 	local low = name:lower()
@@ -39,7 +42,7 @@ local function has(name: string, ...): boolean
 	return false
 end
 
--- two tones, chosen so a 9-stud grid never puts the same value side by side
+-- two tones, chosen on a 9-stud grid so two neighbouring surfaces never share a value
 local function step(a: Color3, b: Color3, pos: Vector3): Color3
 	local key = math.floor(pos.X / 9) + math.floor(pos.Z / 9) + math.floor(pos.Y / 9)
 	return if key % 2 == 0 then a else b
@@ -47,37 +50,31 @@ end
 
 local function classify(d: BasePart): string
 	local m = d.Material.Name
+	if m == "Neon" then
+		return "skip"
+	end
 	if m == "Water" or has(d.Name, "water", "pond", "falls", "river") then
 		return "water"
 	end
 	if m == "Grass" or m == "LeafyGrass" or m == "Ground" then
 		return "ground"
 	end
-	if has(d.Name, "grass", "fern", "moss", "hedge", "lawn", "turf", "leaves", "bush", "tree", "crop") then
+	if has(d.Name, "grass", "fern", "moss", "hedge", "lawn", "turf", "bush", "crop") then
 		return "ground"
-	end
-	if m == "Neon" then
-		return "neon"
-	end
-	if m == "Glass" or (d.Transparency and d.Transparency < 0.5 and m ~= "Neon") then
-		return "glass"
-	end
-	if has(d.Name, "window") then
-		return "glass"
 	end
 	if has(d.Name, "roof", "gable", "awning", "canopy", "chimney") then
 		return "roof"
 	end
-	if has(d.Name, "street", "path", "road", "court", "market", "plaza", "floor", "step", "threshold", "tile", "sill", "streetfloor") then
+	if has(d.Name, "street", "path", "road", "court", "market", "plaza", "paving", "tile", "threshold") then
 		return "paving"
 	end
-	if m == "Wood" or m == "WoodPlanks" or has(d.Name, "post", "beam", "plank", "deck", "door", "frame", "fence", "rail", "gate", "cart", "barrel", "crate") then
+	if m == "Wood" or m == "WoodPlanks" then
 		return "wood"
 	end
-	if m == "Metal" or m == "CorrodedMetal" or m == "DiamondPlate" or has(d.Name, "chain", "iron", "lamp", "lantern") then
-		return "metal"
+	if STONE[m] then
+		return "stone"
 	end
-	return "stone"
+	return "skip"
 end
 
 local function apply()
@@ -100,19 +97,17 @@ local function apply()
 		return false
 	end
 
-	local before, matsBefore = {}, {}
+	local before = {}
 	local total = 0
 	for _, d in ipairs(workspace:GetDescendants()) do
 		if d:IsA("BasePart") and not skipped(d) then
 			total += 1
 			local key = string.format("%d,%d,%d", d.Color.R * 255, d.Color.G * 255, d.Color.B * 255)
 			before[key] = (before[key] or 0) + 1
-			matsBefore[d.Material.Name] = (matsBefore[d.Material.Name] or 0) + 1
 		end
 	end
 
-	local counts = {}
-	local changed = 0
+	local counts, changed = {}, 0
 	for _, d in ipairs(workspace:GetDescendants()) do
 		if d:IsA("BasePart") and not skipped(d) then
 			local role = classify(d)
@@ -123,14 +118,7 @@ local function apply()
 				c = step(P.sea, P.seaDeep, d.Position)
 			elseif role == "ground" then
 				c = step(P.leaf, P.leafDeep, d.Position)
-				m = if d.Material == Enum.Material.Ground then Enum.Material.LeafyGrass else Enum.Material.Grass
-			elseif role == "neon" then
-				-- keep the glow, warm it toward the palette
-				c = step(P.butter, P.butterDeep, d.Position)
-				m = Enum.Material.Neon
-			elseif role == "glass" then
-				c = P.sky
-				m = Enum.Material.Glass
+				m = Enum.Material.Grass
 			elseif role == "roof" then
 				c = step(P.coral, P.coralDeep, d.Position)
 				m = Enum.Material.SmoothPlastic
@@ -140,14 +128,11 @@ local function apply()
 			elseif role == "wood" then
 				c = step(P.honey, P.honeyDeep, d.Position)
 				m = Enum.Material.SmoothPlastic
-			elseif role == "metal" then
-				c = step(P.skyDeep, P.slateDeep, d.Position)
-				m = Enum.Material.SmoothPlastic
 			elseif role == "stone" then
-				c = step(P.cream, P.slate, d.Position)
+				c = step(P.cream, P.creamDeep, d.Position)
 				m = Enum.Material.SmoothPlastic
 			end
-			if c ~= d.Color or m ~= d.Material then
+			if role ~= "skip" and (c ~= d.Color or m ~= d.Material) then
 				d.Color = c
 				d.Material = m
 				changed += 1
@@ -181,30 +166,30 @@ local function apply()
 
 	print(string.format("[ToyPalette] parts=%d changed=%d", total, changed))
 	print("[ToyPalette] before: " .. top(before, 5))
-	print("[ToyPalette] after:  " .. top(after, 5))
-	print(string.format("[ToyPalette] slate=%d rock=%d smooth=%d grass=%d", matsAfter.Slate or 0, matsAfter.Rock or 0, matsAfter.SmoothPlastic or 0, matsAfter.Grass or 0))
-	print("[ToyPalette] roles: " .. (function()
-		local out = {}
-		for k, v in pairs(counts) do
-			table.insert(out, k .. "=" .. v)
-		end
-		table.sort(out)
-		return table.concat(out, " ")
-	end)())
+	print("[ToyPalette] after:  " .. top(after, 6))
+	print(string.format("[ToyPalette] slate=%d rock=%d smooth=%d grass=%d leafy=%d", matsAfter.Slate or 0, matsAfter.Rock or 0, matsAfter.SmoothPlastic or 0, matsAfter.Grass or 0, matsAfter.LeafyGrass or 0))
+	local out = {}
+	for k, v in pairs(counts) do
+		table.insert(out, k .. "=" .. v)
+	end
+	table.sort(out)
+	print("[ToyPalette] roles: " .. table.concat(out, " "))
 
 	local holder = workspace:FindFirstChild("VillageCavern")
 	if holder then
+		holder:SetAttribute("ToyChanged", changed)
 		holder:SetAttribute("ToySlate", matsAfter.Slate or 0)
 		holder:SetAttribute("ToyRock", matsAfter.Rock or 0)
 		holder:SetAttribute("ToySmooth", matsAfter.SmoothPlastic or 0)
-		holder:SetAttribute("ToyChanged", changed)
+		holder:SetAttribute("ToyGrass", matsAfter.Grass or 0)
+		holder:SetAttribute("ToyTop", top(after, 6))
 	end
 	return changed
 end
 
 -- Interactables get a bright rim and a warm accent so a player knows where to walk.
 function ToyPalette.rimInteractables()
-	local rims = { "PlazaWellHead", "Shopfront", "Bank", "WellHead", "Shop_Sign", "AuctionHall" }
+	local rims = { "PlazaWellHead", "Shopfront", "Shop_Sign", "WellHead" }
 	local made = 0
 	for _, d in ipairs(workspace:GetDescendants()) do
 		if d:IsA("BasePart") then
