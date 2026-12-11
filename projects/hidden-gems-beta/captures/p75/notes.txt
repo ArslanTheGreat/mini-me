@@ -1,0 +1,13 @@
+1. THE LOOP — IT DOES NOT WORK IN MY HANDS. Where it stopped: the character cannot stand anywhere.
+Player placed at the timber seam (4347, -30, 909): 2.5 s later they were at (4016, -112, 407).
+Player placed on the find spot "Find sable" at (4034, -18, 768): 2.5 s later they were at (4016, -112, 407) again.
+Six swings on the SWING button at (2335, 978): no [Mining] line, no [Wallet] line, no core.
+Wallet after every swing: shards=0 glimmer=0 lumen=0, cores 0, met Mica Vale(0).
+No cut, no reveal, no bond. The picture 01-mine-wallet.jpg shows the wallet at that moment.
+2. THE CARD COUNT — 1 of 43.
+The one met girl is Mica Vale: STARTER = "mica" is met in a fresh profile, so she is met before any play.
+A girl is met (a) by walking close to her find spot, (b) by a cut that adds bond, or (c) by a fight that adds bond.
+Find spots: 43 exist, one per girl, named "Find <id>" and "Crest <id>" (Find sable ... Find ede). So the cards are NOT short of find spots.
+They stay NOT MET because the walk-up never fires: the player falls to (4016, -112, 407) instead of standing at the plinth at y -18.
+3. HUD OVERLAP — not done this pass.
+4. PRESS PICTURE — not done this pass.

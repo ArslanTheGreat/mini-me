@@ -686,3 +686,11 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - The panels open by clicking the HG_Hud buttons at (45, 868) for BENCH and (45, 826) for DEEP WELL; CARDS is at (45, 956).
 - The mid-press frame missed the animation. The capture takes about a second, so a 0.15 s punch is gone.
 - Phone frames are crops with a thin border, not a rendered phone layout.
+
+## Pass 75 — the loop, played
+
+- The loop does not work. Placed at the timber seam (4347, -30, 909), the character is at (4016, -112, 407) two seconds later. Placed on the find spot "Find sable" at (4034, -18, 768), the same thing happens.
+- Six SWING clicks produced no `[Mining]` line, no `[Wallet]` line, no core: shards 0, glimmer 0, cores 0.
+- 43 find spots exist, one per girl (`Find sable` ... `Find ede`). Only Mica Vale is met, because `STARTER = "mica"` is met in a blank profile.
+- The likely cause to check next: the find plinths are at y -18 over open air, the character falls, and a fall guard puts them at (4016, -112, 407). Nothing at a plinth ever runs.
+- Not done: the HUD overlap fix and the press picture.
