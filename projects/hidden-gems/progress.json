@@ -281,6 +281,10 @@
     {
       "title": "Pass 86: the shoulder chibi rebuilt from her own row",
       "detail": "The companion is now built per girl: head bigger than the torso, plump legs, chunky faceted hair in her own colour and shape with one bold lock, her own eye colour and one face mark, her gem as the accent, and a single brass lantern. She sits on the shoulder with a hand on his head and runs a small behaviour brain from Sit to Cheer."
+    },
+    {
+      "title": "Pass 87: one save table again",
+      "detail": "The save registry returned a fresh table on every call, so two reads in one module gave two profiles and mining stopped paying. The profiles now live in one global table, and a broken seam pays again."
     }
   ],
   "nature": [
@@ -408,7 +412,8 @@
     "pass 82: seam stand holds 5 s with vy near 0 (fall2.txt); loop pays 20 Shards, Cut III +57, wallet 77; bond_sable=0",
     "pass 83: HUD has no overlapping text at 1920 wide (01-hud-wide.jpg)",
     "pass 84: HUD row bottom 208 and panel top 214 at 1920, 480 and 320 wide",
-    "pass 85: placement lands at 0.0 studs at the seam and 4.4 at the vault; board mounts at walk 34 with base 16"
+    "pass 85: placement lands at 0.0 studs at the seam and 4.4 at the vault; board mounts at walk 34 with base 16",
+    "pass 87: mining pays 20 then 30 Shards with cores=2 in one run (chain.txt)"
   ],
   "not_proven": [
     "Pass 1 was seen in Studio Play with the changed scripts injected through execute_luau, not from a Rojo sync of the built place, and the reveal shots were triggered by setting the LastFindEvent attribute on the local player: no vein was mined end to end in this session. The pickaxe still shows the previous uploaded mesh in game - the rebuilt GLBs are only in the repo until they are uploaded. The vein cluster and the rail were seen from one camera on Crown Isle only; no phone, console or multiplayer view.",
@@ -471,8 +476,9 @@
     "pass 83: the bench cut reports 'no cores' while the profile holds one; the reveal and the continuous run are not shown",
     "pass 84: one owner not shown by a cut; fight door hit the wrong MineLife instance; reveal, continuous run and pictures not taken",
     "pass 85: the bench cut still reports no cores while the profile holds two; the Shift key press cannot be simulated in Studio; reveal and second-account refusal not run",
-    "pass 86: the bench cut still has no proven payout; the chibi 64 px readability, per-state pictures and contact sheet are not shown"
+    "pass 86: the bench cut still has no proven payout; the chibi 64 px readability, per-state pictures and contact sheet are not shown",
+    "pass 87: the bench still reads cores=0 while the miner wrote 2; HUD strip, pickaxe model, control audit, chibi 64 px and the play-through are not done"
   ],
   "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
-  "content_hash": "092230bc125e5a797d3ecb65ac03c60bcfdeb0a5d8cc11328ab3d26971cd0e1a"
+  "content_hash": "0255bfa3ebf17e67adf4ca15cc490abe889b27c94bf8877916e2279df1d1c3d5"
 }

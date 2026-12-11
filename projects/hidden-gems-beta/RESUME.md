@@ -778,3 +778,9 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - `Save.profile` now asks the registry on every call; `CuttingHouse` prints `[Cutting] view cores=N`. The run after the change mined nothing, so the cut is still unproven.
 - `GirlCompanions.luau` chibi rebuilt: head bigger than torso, plump legs, faceted hair with one lock chosen from her hair name, her eye colour and one mark, her gem as accent, one brass lantern, seated on the shoulder with a hand on his head, plus a Sit/Stand/Patrol/Lean/Wave/Cheer/Huddle brain.
 - Not verified: 64 px readability, per-state pictures, hop down, contact sheet.
+
+## Pass 87 — mining pays again, the bench is still cut off
+
+- Save fix: `_G.HG_PROFILES` is the one table; the pass 86 registry returned a fresh table per call (`same=false`). Mining now pays: 20 then 30 Shards, cores=2.
+- Bench still fails: `[Cutting] view cores=0 ... uid=12141030203 global=true` while the miner wrote 2. CuttingHouse's Save is not the same module object, or its `cores` is not an array. Next: print `tostring(p)` in both places.
+- Not started this pass: HUD strip, pickaxe model, control audit, chibi 64 px fix, play-through.

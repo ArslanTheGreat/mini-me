@@ -1,0 +1,27 @@
+0. MINING REGRESSION — found and fixed; the bench is still cut off from the core.
+   Cause: my pass 86 registry returned a NEW table on every invoke, so two calls in one module gave two
+   profiles ("same=false"). Line: Save.luau, registry(). _G.HG_PROFILES now holds the one table and no call
+   can copy it. After that, mining pays again:
+     mined Seam_timber_101 shards=20 cores=1
+     mined Seam_timber_102 shards=30 cores=2
+     [Shards] seam Seam_timber_101 paid 10, Shards now 0
+   The bench still fails, and the trace is now exact:
+     [Cutting] view cores=0 player=Mundane_Lion uid=12141030203 global=true
+   Same player, same UserId, the global table exists, the miner wrote 2 cores into it, and the bench reads
+   0. So CuttingHouse's Save is not the same module object as the one the probe and the miner use, or its
+   profile holds a non-array cores table. The next step is to have CuttingHouse call the Wallet and Save
+   through ServerScriptService.BetaServer paths and print the table address (`tostring(p)`), so the split is
+   visible in one line.
+   No reveal, no picture of a card. 01-reveal.jpg was taken after the failed cut and shows no card.
+
+1. HUD BAR STRIP — FAIL, not started. SWING, SPRINT and BOARD are all still on screen.
+2. PICKAXE IN HAND — FAIL, not started.
+3. CONTROL AUDIT — FAIL, not run. No PASS/FAIL table exists yet.
+4. CHIBI 64 px — FAIL, unchanged from pass 86: at 64 px it reads as a small pale figure and the lantern does
+   not carry. The planned changes (bigger head, more hair mass, lower and wider lantern) are not in.
+5. PLAY-THROUGH — FAIL, not run.
+
+WHAT DID CHANGE THIS PASS
+- Save.luau: one global table, no per-instance cache, no BindableFunction copy. Two calls now agree
+  ("same=true") and mining pays.
+- CuttingHouse.luau: the view line prints cores, name, uid and whether the global table exists.

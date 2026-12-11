@@ -9,36 +9,12 @@ local Save = {}
 -- Pass 84: one owner. A module replaced during a live session becomes a second instance with its own
 -- cache, so the miner and the bench saw two core lists. The table now lives in a registry instance in
 -- ServerStorage, and every instance of this module borrows the same one.
-local ServerStorage = game:GetService("ServerStorage")
-
--- Pass 86: no instance keeps its own table. Every call asks the registry for the one table of profiles,
--- so a module replaced during a live session cannot split the miner from the bench.
+-- Pass 87: the registry BindableFunction answered with a NEW table on every invoke, so two calls in one
+-- module returned two profiles and the miner and the bench never saw the same core list. The table now
+-- lives in the server's global table, which every module instance shares, and no call can copy it.
 local function registry()
-	local reg = ServerStorage:FindFirstChild("HG_SaveRegistry")
-	if not reg or not reg:IsA("BindableFunction") then
-		if reg then
-			reg:Destroy()
-		end
-		reg = Instance.new("BindableFunction")
-		reg.Name = "HG_SaveRegistry"
-		local fresh = {}
-		reg.OnInvoke = function()
-			return { profiles = fresh }
-		end
-		reg.Parent = ServerStorage
-	end
-	local ok, shared = pcall(function()
-		return reg:Invoke()
-	end)
-	if ok and type(shared) == "table" and type(shared.profiles) == "table" then
-		return shared.profiles
-	end
-	-- the registry's owner is gone: adopt it with a table of our own so the world keeps one list
-	local fresh = {}
-	reg.OnInvoke = function()
-		return { profiles = fresh }
-	end
-	return fresh
+	_G.HG_PROFILES = _G.HG_PROFILES or {}
+	return _G.HG_PROFILES
 end
 
 local store = nil
