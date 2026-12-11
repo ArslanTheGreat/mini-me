@@ -1,0 +1,26 @@
+[Cards] roster: 43 girls, Prism=2 Radiant=4 Lustrous=7 Polished=12 Rough=18
+[Cards] finds: 37 placed in the world, 6 waiting on a route
+[Cards] not placed yet: Orla Quill, Brannoc Wisp, Ode Ashby, Sera Thistle, Dora Penry, Ede Prowse (Great Tree route)
+[Cards] client ready: 43 girls, party mica
+row sable|Sable Vane|Prism|Umbra      row orla|Orla Quill|Prism|Radiant
+row ines|Ines Marrow|Radiant|Ember    row brannoc|Brannoc Wisp|Radiant|Gale
+row ysolde|Ysolde Fen|Radiant|Verdant row corin|Corin Slate|Radiant|Tide
+row wrenna|Wrenna Pike|Lustrous|Tide  row cass|Cass Loom|Lustrous|Ember
+row nell|Nell Farrow|Lustrous|Verdant row ode|Ode Ashby|Lustrous|Gale
+row tamsin|Tamsin Vell|Lustrous|Umbra row rook|Rook Halloway|Lustrous|Radiant
+row mira|Mira Sedge|Lustrous|Tide     row pippa|Pippa Posy|Polished|Radiant
+row bess|Bess Crag|Polished|Ember     row ivo|Ivo Penn|Polished|Tide
+row lune|Lune Mock|Polished|Verdant   row sera|Sera Thistle|Polished|Gale
+row odile|Odile Nett|Polished|Umbra   row fen|Fen Marlowe|Polished|Radiant
+row greta|Greta Sorrel|Polished|Ember row pip|Pip Wexley|Polished|Tide
+row anwe|Anwe Hatch|Polished|Verdant  row dora|Dora Penry|Polished|Gale
+row tove|Tove Sandry|Polished|Radiant row mica|Mica Vale|Rough|Verdant
+row tavi|Tavi Flint|Rough|Ember       row hild|Hild Fenwick|Rough|Ember
+row mara|Mara Copp|Rough|Tide         row nan|Nan Sill|Rough|Verdant
+row tobit|Tobit Rye|Rough|Gale        row elska|Elska Dimm|Rough|Umbra
+row wren|Wren Stub|Rough|Radiant      row kit|Kit Tolley|Rough|Ember
+row sook|Sook Fern|Rough|Tide         row bree|Bree Odam|Rough|Verdant
+row coby|Coby Hobb|Rough|Gale         row lyn|Lyn Sallow|Rough|Umbra
+row peg|Peg Doss|Rough|Radiant        row letty|Letty Brim|Rough|Ember
+row ria|Ria Tull|Rough|Tide           row june|June Moss|Rough|Verdant
+row ede|Ede Prowse|Rough|Gale

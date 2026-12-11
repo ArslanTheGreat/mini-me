@@ -246,7 +246,7 @@ local function damage(index: number, amount: number, player: Player?, by: string
 		end)
 		if gok and GirlCards then
 			pcall(function()
-				GirlCards.addBond(player, "fighter", 3, "fight")
+				GirlCards.addBond(player, "pippa", nil, "fight")
 			end)
 		end
 	end

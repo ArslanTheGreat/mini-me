@@ -516,3 +516,16 @@ Audit of default forms still left (spheres and big cubes, by part name in `HG_To
 Pictures in `captures/p60/`: before/after tree-a, after tree-b, tree-c, cave-mouth, town-wide; a-chibi-shoulder, a-card-trailing, a-chibi-carry, a-party-fan, a-cards-off; audit.txt.
 
 Not done: tree-b and tree-c before shots were taken from poor angles (inside a beam and inside the cave mouth), so those pairs are weak; only tree-a is a clean pair.
+
+## Pass 61 — the roster, 43 girls from one table
+
+- `src/shared/Roster.luau` (new) holds every girl as one row: id, name, family, rarity, role, signature ability, hair, skin, cloth, hair style, find zone and slot. Cards, chibis, the collection, the party and the find spots all read from it. A 44th girl is one line.
+- 43 rows, five tiers, counts printed: `[Cards] roster: 43 girls, Prism=2 Radiant=4 Lustrous=7 Polished=12 Rough=18`. Six families spread across the tiers. Starters kept: Mica Vale (Rough, Verdant), Pippa Posy (Polished, Radiant), Tavi Flint (Rough, Ember).
+- Bond by tier, slowest at the top: Prism cut 1 / fight 1, Radiant 2/2, Lustrous 3/2, Polished 4/3, Rough 5/4. The cut and the fight call the roster amount now (`GirlCards.addBond(player, "mica", nil, "cut")`).
+- Card art from the row: family wash, family crest (flame, wave, leaf, feather, moon, sun), portrait with hair style, name, family and role, rarity gem, level, bond bar. Rarity is the frame: Rough thin, Polished brass, Lustrous thick with a gem, Radiant gold with corner diamonds, Prism white double frame with a white band and a white top strip.
+- Chibi from the row: her hair, her family skirt and collar, crest on the back, height by tier (Rough 1.9 to Prism 2.4 studs), and the shoulder offset grows with her height.
+- Collection page: grouped by rarity, top tier first, a count per tier (`PRISM 2 / 2`), a family filter row, a bond bar on every card, greyed with her find spot if not met, one scroller so it works on a phone.
+- Found in the world: 37 find spots built (plinth, crest, name board). Walk within 14 studs and she is met. Print: `[Cards] finds: 37 placed in the world, 6 waiting on a route`.
+- Not placed yet, because the Great Tree route does not exist: Orla Quill (Prism), Brannoc Wisp (Radiant), Ode Ashby (Lustrous), Sera Thistle (Polished), Dora Penry (Polished), Ede Prowse (Rough). The other 37: Wellmouth street 11, plaza 7, Cutting House bench 5, mine mouth 8, bottom of the mine 6.
+- Proof: `captures/p61/` — c-tier-prism, c-tier-radiant, c-tier-lustrous, c-tier-polished, c-tier-rough, c-card-sable, c-card-orla, c-card-ines, c-card-brannoc, c-chibi-prism-sable, c-chibi-prism-orla, roster.txt.
+- Not painted this pass, as asked: the default spheres from the pass 60 audit.

@@ -12,6 +12,7 @@ local RunService = game:GetService("RunService")
 
 local player = Players.LocalPlayer
 local CardArt = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CardArt"))
+local Roster = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Roster"))
 local remotes = ReplicatedStorage:WaitForChild("GirlCardRemotes")
 local StateFn = remotes:WaitForChild("State")
 local PartyFn = remotes:WaitForChild("SetParty")
@@ -19,7 +20,7 @@ local ModeFn = remotes:WaitForChild("SetMode")
 local ChangedEv = remotes:WaitForChild("Changed")
 local RevealEv = remotes:WaitForChild("Reveal")
 
-local state = { girls = {}, party = { "miner" } }
+local state = { girls = {}, party = { "mica" } }
 local shown = {} -- drawn cards by key, so a redraw is cheap
 local chibi = nil
 local shoulder = nil
@@ -41,7 +42,7 @@ local function girlById(id)
 end
 
 local function activeGirl()
-	return girlById(state.party[1] or "miner") or state.girls[1]
+	return girlById(state.party[1] or "mica") or state.girls[1]
 end
 
 -- ---------------------------------------------------------------- the shoulder card
@@ -235,83 +236,227 @@ local function drawEdge()
 end
 
 -- ---------------------------------------------------------------- the collection page
+-- Grouped by rarity, top tier first, with a family filter and a count per tier. Phone first.
 local page = Instance.new("Frame")
 page.Name = "Collection"
 page.Size = UDim2.fromScale(1, 1)
 page.BackgroundColor3 = Color3.fromRGB(14, 12, 16)
-page.BackgroundTransparency = 0.08
+page.BackgroundTransparency = 0
 page.Visible = false
 page.ZIndex = 30
 page.Parent = gui
 
 local pageTitle = Instance.new("TextLabel")
 pageTitle.BackgroundTransparency = 1
-pageTitle.Position = UDim2.new(0, 0, 0, 18)
-pageTitle.Size = UDim2.new(1, 0, 0, 34)
+pageTitle.Position = UDim2.new(0, 16, 0, 12)
+pageTitle.Size = UDim2.new(1, -220, 0, 30)
 pageTitle.Font = Enum.Font.GothamBold
-pageTitle.TextSize = 24
+pageTitle.TextSize = 22
+pageTitle.TextXAlignment = Enum.TextXAlignment.Left
 pageTitle.TextColor3 = Color3.fromRGB(246, 240, 230)
 pageTitle.Text = "YOUR CARDS"
+pageTitle.ZIndex = 31
 pageTitle.Parent = page
+
+local countLabel = Instance.new("TextLabel")
+countLabel.Name = "Count"
+countLabel.BackgroundTransparency = 1
+countLabel.AnchorPoint = Vector2.new(1, 0)
+countLabel.Position = UDim2.new(1, -16, 0, 14)
+countLabel.Size = UDim2.new(0, 190, 0, 26)
+countLabel.Font = Enum.Font.GothamBold
+countLabel.TextSize = 16
+countLabel.TextXAlignment = Enum.TextXAlignment.Right
+countLabel.TextColor3 = Color3.fromRGB(186, 146, 84)
+countLabel.Text = "0 / 43"
+countLabel.ZIndex = 31
+countLabel.Parent = page
 
 local pageHint = Instance.new("TextLabel")
 pageHint.BackgroundTransparency = 1
-pageHint.Position = UDim2.new(0, 0, 0, 50)
-pageHint.Size = UDim2.new(1, 0, 0, 20)
+pageHint.Position = UDim2.new(0, 16, 0, 40)
+pageHint.Size = UDim2.new(1, -32, 0, 18)
 pageHint.Font = Enum.Font.Gotham
-pageHint.TextSize = 13
+pageHint.TextSize = 12
+pageHint.TextXAlignment = Enum.TextXAlignment.Left
 pageHint.TextColor3 = Color3.fromRGB(186, 146, 84)
-pageHint.Text = "tap a card to put her on your shoulder  ·  [C] to close"
+pageHint.Text = "tap a card to lead with her  ·  [C] to close"
+pageHint.ZIndex = 31
 pageHint.Parent = page
 
-local grid = Instance.new("Frame")
-grid.Name = "Grid"
-grid.AnchorPoint = Vector2.new(0.5, 0)
-grid.Position = UDim2.new(0.5, 0, 0, 84)
-grid.Size = UDim2.new(0, 660, 0, 420)
-grid.BackgroundTransparency = 1
-grid.Parent = page
-local layout = Instance.new("UIGridLayout")
-layout.CellSize = UDim2.new(0, 200, 0, 300)
-layout.CellPadding = UDim2.new(0, 16, 0, 16)
-layout.SortOrder = Enum.SortOrder.LayoutOrder
-layout.Parent = grid
+-- family filter
+local filterBar = Instance.new("Frame")
+filterBar.Name = "Filters"
+filterBar.Position = UDim2.new(0, 16, 0, 62)
+filterBar.Size = UDim2.new(1, -32, 0, 34)
+filterBar.BackgroundTransparency = 1
+filterBar.ZIndex = 31
+filterBar.Parent = page
+local filterLayout = Instance.new("UIListLayout")
+filterLayout.FillDirection = Enum.FillDirection.Horizontal
+filterLayout.Padding = UDim.new(0, 6)
+filterLayout.Parent = filterBar
+
+local familyFilter = "ALL"
+local filterButtons = {}
+
+local function makeFilter(name, label)
+	local b = Instance.new("TextButton")
+	b.Name = "Filter " .. name
+	b.Size = UDim2.new(0, 84, 0, 32)
+	b.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
+	b.BackgroundTransparency = 0.15
+	b.Font = Enum.Font.GothamBold
+	b.TextSize = 12
+	b.TextColor3 = Color3.fromRGB(214, 201, 176)
+	b.Text = label
+	b.ZIndex = 32
+	b.Parent = filterBar
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, 6)
+	c.Parent = b
+	local st = Instance.new("UIStroke")
+	st.Color = (name == "ALL") and Color3.fromRGB(186, 146, 84) or Color3.fromRGB(70, 62, 58)
+	st.Thickness = 1.2
+	st.Parent = b
+	b.Activated:Connect(function()
+		familyFilter = name
+		for fname, fb in pairs(filterButtons) do
+			local stroke = fb:FindFirstChildOfClass("UIStroke")
+			if stroke then
+				stroke.Color = (fname == familyFilter) and Color3.fromRGB(186, 146, 84) or Color3.fromRGB(70, 62, 58)
+			end
+		end
+		drawPage()
+	end)
+	filterButtons[name] = b
+	return b
+end
+
+makeFilter("ALL", "ALL")
+for _, fam in ipairs(Roster.families) do
+	makeFilter(fam, string.upper(fam))
+end
+
+local scroll = Instance.new("ScrollingFrame")
+scroll.Name = "Scroll"
+scroll.Position = UDim2.new(0, 12, 0, 104)
+scroll.Size = UDim2.new(1, -24, 1, -116)
+scroll.BackgroundTransparency = 0.25
+scroll.BorderSizePixel = 0
+scroll.BackgroundColor3 = Color3.fromRGB(10, 9, 12)
+scroll.ScrollBarThickness = 6
+scroll.ScrollBarImageColor3 = Color3.fromRGB(120, 104, 88)
+scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+scroll.ZIndex = 31
+scroll.Parent = page
+local scrollList = Instance.new("UIListLayout")
+scrollList.Padding = UDim.new(0, 12)
+scrollList.SortOrder = Enum.SortOrder.LayoutOrder
+scrollList.Parent = scroll
 
 local function drawPage()
-	for _, c in ipairs(grid:GetChildren()) do
+	for _, c in ipairs(scroll:GetChildren()) do
 		if c:IsA("Frame") then
 			c:Destroy()
 		end
 	end
-	for i, girl in ipairs(state.girls) do
-		local slot = Instance.new("Frame")
-		slot.Name = "Card slot " .. girl.id
-		slot.LayoutOrder = i
-		slot.BackgroundTransparency = 1
-		slot.Parent = grid
-		local inner = Instance.new("Frame")
-		inner.Size = UDim2.fromScale(1, 1)
-		inner.BackgroundTransparency = 1
-		inner.Parent = slot
-		CardArt.draw(inner, CardArt.byId[girl.id] or girl, { met = girl.met, bond = (girl.bond or 0) / 100 })
-		local button = Instance.new("TextButton")
-		button.Size = UDim2.fromScale(1, 1)
-		button.BackgroundTransparency = 1
-		button.Text = ""
-		button.Parent = slot
-		button.Activated:Connect(function()
-			if not girl.met then
-				return
+	local byId = {}
+	for _, g in ipairs(state.girls) do
+		byId[g.id] = g
+	end
+	local metCount, total = 0, 0
+	for _, g in ipairs(state.girls) do
+		if g.met then
+			metCount += 1
+		end
+		total += 1
+	end
+	countLabel.Text = string.format("%d / %d met", metCount, total)
+
+	local order = 0
+	for _, tier in ipairs(Roster.tiers) do
+		local group = {}
+		for _, g in ipairs(state.girls) do
+			if g.rarity == tier and (familyFilter == "ALL" or g.family == familyFilter) then
+				table.insert(group, g)
 			end
-			local list = { girl.id }
-			for _, id in ipairs(state.party) do
-				if id ~= girl.id and #list < 3 then
-					table.insert(list, id)
+		end
+		if #group > 0 then
+			order += 1
+			-- owned / total for the tier, from the full roster
+			local owned, ofTier = 0, 0
+			for _, g in ipairs(state.girls) do
+				if g.rarity == tier then
+					ofTier += 1
+					if g.met then
+						owned += 1
+					end
 				end
 			end
-			state = PartyFn:InvokeServer(list) or state
-			refreshAll()
-		end)
+			local block = Instance.new("Frame")
+			block.Name = "Tier " .. tier
+			block.LayoutOrder = order
+			block.BackgroundTransparency = 1
+			block.Parent = scroll
+
+			local head = Instance.new("TextLabel")
+			head.Name = "Header"
+			head.BackgroundTransparency = 1
+			head.Size = UDim2.new(1, 0, 0, 26)
+			head.Font = Enum.Font.GothamBold
+			head.TextSize = 15
+			head.TextXAlignment = Enum.TextXAlignment.Left
+			head.TextColor3 = CardArt.rarityInk[tier] or Color3.fromRGB(214, 201, 176)
+			head.Text = string.format("%s   %d / %d", string.upper(tier), owned, ofTier)
+			head.Parent = block
+
+			local gridFrame = Instance.new("Frame")
+			gridFrame.Name = "Grid"
+			gridFrame.Position = UDim2.new(0, 0, 0, 28)
+			gridFrame.BackgroundTransparency = 1
+			gridFrame.Parent = block
+			local cols = math.max(2, math.floor(math.max(scroll.AbsoluteSize.X, 600) / 142))
+			local rows = math.ceil(#group / cols)
+			gridFrame.Size = UDim2.new(1, 0, 0, rows * 208)
+			block.Size = UDim2.new(1, 0, 0, 28 + rows * 208)
+			local layout = Instance.new("UIGridLayout")
+			layout.CellSize = UDim2.new(0, 132, 0, 198)
+			layout.CellPadding = UDim2.new(0, 10, 0, 10)
+			layout.SortOrder = Enum.SortOrder.LayoutOrder
+			layout.Parent = gridFrame
+
+			for i, girl in ipairs(group) do
+				local slot = Instance.new("Frame")
+				slot.Name = "Card slot " .. girl.id
+				slot.LayoutOrder = i
+				slot.BackgroundTransparency = 1
+				slot.Parent = gridFrame
+				local inner = Instance.new("Frame")
+				inner.Size = UDim2.fromScale(1, 1)
+				inner.BackgroundTransparency = 1
+				inner.Parent = slot
+				CardArt.draw(inner, CardArt.byId[girl.id] or girl, { met = girl.met, bond = (girl.bond or 0) / 100 })
+				if girl.met then
+					local button = Instance.new("TextButton")
+					button.Size = UDim2.fromScale(1, 1)
+					button.BackgroundTransparency = 1
+					button.Text = ""
+					button.Parent = slot
+					button.Activated:Connect(function()
+						local list = { girl.id }
+						for _, id in ipairs(state.party) do
+							if id ~= girl.id and #list < 3 then
+								table.insert(list, id)
+							end
+						end
+						state = PartyFn:InvokeServer(list) or state
+						refreshAll()
+					end)
+				end
+			end
+		end
 	end
 end
 

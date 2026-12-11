@@ -86,8 +86,8 @@ local function buildChibi(girl, big)
 	model.Parent = folder
 	chibiModel = model
 
-	local scale = big and 1.6 or 1.0
-	local out = big and 2.1 or 1.55
+	local scale = ((data.chibiSize or 1.9) / 1.9) * (big and 1.55 or 1.0)
+	local out = (big and 2.1 or 1.55) * (((girl and data.chibiSize) or 1.9) / 1.9)
 	local base = r.CFrame * CFrame.new(out, 2.35, 0) * CFrame.Angles(0, math.rad(-90), 0)
 	local function at(x, y, z)
 		return base * CFrame.new(x * scale, y * scale, z * scale)
@@ -95,7 +95,7 @@ local function buildChibi(girl, big)
 	local skin = data.skin or C.skin
 	local hair = data.hair or C.hair
 	local cloth = data.cloth or C.cloth
-	local accent = data.accent or C.accent
+	local accent = data.accent or data.familyColour or C.accent
 
 	part(model, "Chibi leg", Vector3.new(0.2, 0.4, 0.2) * scale, skin, at(-0.15, -0.85, 0))
 	part(model, "Chibi leg", Vector3.new(0.2, 0.4, 0.2) * scale, skin, at(0.15, -0.85, 0))
@@ -113,7 +113,7 @@ local function buildChibi(girl, big)
 	part(model, "Chibi eye", Vector3.new(0.07, 0.1, 0.05) * scale, Color3.fromRGB(30, 26, 30), at(-0.14, 0.54, -0.38))
 	part(model, "Chibi eye", Vector3.new(0.07, 0.1, 0.05) * scale, Color3.fromRGB(30, 26, 30), at(0.14, 0.54, -0.38))
 	-- her crest, small, on the back so it reads from behind in third person
-	local crestColour = data.accent or accent
+	local crestColour = data.familyColour or accent
 	local crest = part(model, "Chibi crest", Vector3.new(0.22, 0.22, 0.06) * scale, crestColour,
 		at(0, -0.18, 0.26) * CFrame.Angles(0, 0, math.rad(45)))
 	crest.Material = Enum.Material.Metal
@@ -212,7 +212,7 @@ local function refresh()
 	state = StateFn:InvokeServer() or state
 	rebuildCards()
 	refreshCardArt()
-	local lead = girlById(state.party[1] or "miner") or state.girls[1]
+	local lead = girlById(state.party[1] or "mica") or state.girls[1]
 	if lead then
 		buildChibi(lead, carry)
 	end
@@ -234,7 +234,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
 		print(string.format("[Companions] floating cards %s", cardsOn and "on" or "off"))
 	elseif input.KeyCode == Enum.KeyCode.V then
 		carry = not carry
-		local lead = girlById(state.party[1] or "miner")
+		local lead = girlById(state.party[1] or "mica")
 		if lead then
 			buildChibi(lead, carry)
 		end
@@ -258,7 +258,7 @@ end)
 task.spawn(function()
 	state = StateFn:InvokeServer() or state
 	rebuildCards()
-	local lead = girlById(state.party[1] or "miner") or state.girls[1]
+	local lead = girlById(state.party[1] or "mica") or state.girls[1]
 	if lead then
 		buildChibi(lead, carry)
 	end

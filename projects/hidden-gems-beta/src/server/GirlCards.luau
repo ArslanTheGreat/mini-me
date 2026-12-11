@@ -1,38 +1,33 @@
 --!nonstrict
 -- ServerScriptService/BetaServer/GirlCards
--- Pass 59: the gem girls are cards, not models. This module owns who is met, how far her bond has
--- run, which three ride in the party, and whether she shows as a card or as a chibi on the shoulder.
--- Bond rises from a cut and from a fight. At full bond she reveals her card once, and the reveal is
--- a remote the client plays as a short cinematic. Nothing here sells a card.
+-- Pass 61: forty three girls from one table. This module owns who is met, how far her bond has run,
+-- which three ride in the party, and whether she shows as a card or a chibi. Bond rises from a cut and
+-- from a fight. At full bond she reveals her card once. Every girl is met in the world at her find
+-- spot. Nothing here sells a card and nothing here adds a currency.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
+local RunService = game:GetService("RunService")
+
+local Roster = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Roster"))
 
 local Cards = {}
 
-local GIRL_ORDER = { "miner", "fighter", "tavi" }
-local GIRL_NAMES = { miner = "Mica Vale", fighter = "Pippa Posy", tavi = "Tavi Flint" }
 local BOND_MAX = 100
 local PARTY_MAX = 3
+local STARTER = "mica"
 
 local state = {} -- player -> { met, bond, party, mode, revealed }
 
-local function Cards_()
-	local ok, mod = pcall(function()
-		return require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CardArt"))
-	end)
-	return ok and mod or nil
-end
-
 local function blank()
-	return {
-		met = { miner = true, fighter = false, tavi = false },
-		bond = { miner = 0, fighter = 0, tavi = 0 },
-		party = { "miner" },
-		mode = { miner = "chibi", fighter = "chibi", tavi = "chibi" },
-		revealed = { miner = false, fighter = false, tavi = false },
-	}
+	local met, bond, mode, revealed = { [STARTER] = true }, {}, {}, {}
+	for _, g in ipairs(Roster.all) do
+		bond[g.id] = 0
+		mode[g.id] = "chibi"
+		revealed[g.id] = false
+	end
+	return { met = met, bond = bond, party = { STARTER }, mode = mode, revealed = revealed }
 end
 
 local function saved(player)
@@ -45,11 +40,18 @@ local function saved(player)
 	local profile = Save.profile(player)
 	profile.cards = profile.cards or blank()
 	local c = profile.cards
-	c.met = c.met or blank().met
-	c.bond = c.bond or blank().bond
-	c.party = c.party or { "miner" }
-	c.mode = c.mode or blank().mode
-	c.revealed = c.revealed or blank().revealed
+	local fresh = blank()
+	c.met = c.met or fresh.met
+	c.bond = c.bond or {}
+	c.mode = c.mode or {}
+	c.revealed = c.revealed or {}
+	c.party = c.party or { STARTER }
+	-- a new row in the table must not break an old save
+	for _, g in ipairs(Roster.all) do
+		c.bond[g.id] = c.bond[g.id] or 0
+		c.mode[g.id] = c.mode[g.id] or "chibi"
+		c.revealed[g.id] = c.revealed[g.id] or false
+	end
 	return c, Save
 end
 
@@ -72,13 +74,12 @@ local changedEvent = nil
 
 local function push(player)
 	local s = of(player)
-	local party = table.concat(s.party, ",")
-	player:SetAttribute("Cards_party", party)
-	player:SetAttribute("Cards_active", s.party[1] or "miner")
-	for _, id in ipairs(GIRL_ORDER) do
-		player:SetAttribute("Cards_bond_" .. id, s.bond[id] or 0)
-		player:SetAttribute("Cards_met_" .. id, s.met[id] and true or false)
-		player:SetAttribute("Cards_mode_" .. id, s.mode[id] or "chibi")
+	player:SetAttribute("Cards_party", table.concat(s.party, ","))
+	player:SetAttribute("Cards_active", s.party[1] or STARTER)
+	for _, g in ipairs(Roster.all) do
+		player:SetAttribute("Cards_bond_" .. g.id, s.bond[g.id] or 0)
+		player:SetAttribute("Cards_met_" .. g.id, s.met[g.id] and true or false)
+		player:SetAttribute("Cards_mode_" .. g.id, s.mode[g.id] or "chibi")
 	end
 	if changedEvent then
 		pcall(function()
@@ -89,50 +90,58 @@ end
 
 function Cards.state(player)
 	local s = of(player)
-	local art = Cards_()
 	local girls = {}
-	for _, id in ipairs(GIRL_ORDER) do
-		local data = (art and art.byId[id]) or { id = id, name = GIRL_NAMES[id] or id, rank = "C", level = 1, family = "?", role = "?", line = "" }
+	for _, g in ipairs(Roster.all) do
 		local seat = 0
 		for i, pid in ipairs(s.party) do
-			if pid == id then
+			if pid == g.id then
 				seat = i
 			end
 		end
 		table.insert(girls, {
-			id = id,
-			name = data.name,
-			family = data.family,
-			role = data.role,
-			rank = data.rank,
-			level = data.level,
-			line = data.line,
-			met = s.met[id] and true or false,
-			bond = s.bond[id] or 0,
-			revealed = s.revealed[id] and true or false,
-			mode = s.mode[id] or "chibi",
+			id = g.id,
+			name = g.name,
+			family = g.family,
+			rarity = g.rarity,
+			role = g.role,
+			ability = g.ability,
+			zoneName = g.zoneName,
+			rank = g.rank,
+			level = g.level,
+			line = g.line,
+			met = s.met[g.id] and true or false,
+			bond = s.bond[g.id] or 0,
+			revealed = s.revealed[g.id] and true or false,
+			mode = s.mode[g.id] or "chibi",
 			seat = seat,
 		})
 	end
-	return { girls = girls, party = s.party, max = BOND_MAX, partyMax = PARTY_MAX }
+	return { girls = girls, party = s.party, max = BOND_MAX, partyMax = PARTY_MAX, total = #Roster.all, counts = Roster.counts }
 end
 
 -- Bond, the real one. A cut and a fight both call this, and the card is the reward.
-function Cards.addBond(player: Player, girlId: string, amount: number, source: string)
+function Cards.addBond(player: Player, girlId: string, amount, source: string)
 	local s = of(player)
+	local g = Roster.byId[girlId]
+	if not g then
+		return 0
+	end
 	if not s.met[girlId] then
 		s.met[girlId] = true
-		print(string.format("[Cards] met %s (%s)", GIRL_NAMES[girlId] or girlId, tostring(source)))
+		print(string.format("[Cards] met %s (%s)", g.name, tostring(source)))
+	end
+	if amount == nil then
+		amount = (source == "fight") and g.fightBond or g.cutBond
 	end
 	local before = s.bond[girlId] or 0
 	local after = math.clamp(before + (tonumber(amount) or 0), 0, BOND_MAX)
 	s.bond[girlId] = after
 	print(string.format("[Cards] bond %s %d -> %d of %d src=%s player=%s",
-		GIRL_NAMES[girlId] or girlId, before, after, BOND_MAX, tostring(source), player.Name))
+		g.name, before, after, BOND_MAX, tostring(source), player.Name))
 	push(player)
 	if after >= BOND_MAX and not s.revealed[girlId] then
 		s.revealed[girlId] = true
-		print(string.format("[Cards] reveal %s fires once, card is now hers", GIRL_NAMES[girlId] or girlId))
+		print(string.format("[Cards] reveal %s fires once, card is now hers", g.name))
 		if revealEvent then
 			revealEvent:FireClient(player, Cards.state(player), girlId)
 		end
@@ -147,19 +156,23 @@ end
 
 function Cards.meet(player: Player, girlId: string)
 	local s = of(player)
+	local g = Roster.byId[girlId]
+	if not g then
+		return false
+	end
 	if not s.met[girlId] then
 		s.met[girlId] = true
-		print(string.format("[Cards] met %s out in the world", GIRL_NAMES[girlId] or girlId))
+		print(string.format("[Cards] met %s at the %s", g.name, g.zoneName))
 	end
 	push(player)
-	return s.met[girlId]
+	return true
 end
 
 function Cards.setParty(player: Player, list)
 	local s = of(player)
 	local nextParty, seen = {}, {}
 	for _, id in ipairs(list or {}) do
-		if s.met[id] and not seen[id] and #nextParty < PARTY_MAX then
+		if s.met[id] and Roster.byId[id] and not seen[id] and #nextParty < PARTY_MAX then
 			seen[id] = true
 			table.insert(nextParty, id)
 		end
@@ -183,12 +196,11 @@ function Cards.setMode(player: Player, girlId: string, mode: string)
 	end
 	s.mode[girlId] = mode
 	push(player)
-	print(string.format("[Cards] %s shows as a %s", GIRL_NAMES[girlId] or girlId, mode))
+	print(string.format("[Cards] %s shows as a %s", Roster.byId[girlId].name, mode))
 	return true
 end
 
 -- ---------------------------------------------------------------- the world
--- The modelled companions are gone. The card is the companion.
 local function hideGirlModels()
 	local folder = workspace:FindFirstChild("DeepWellGirls")
 	if not folder then
@@ -216,6 +228,114 @@ local function hideGirlModels()
 		end
 	end
 	return hid
+end
+
+-- a find spot per placed girl: a low plinth, her crest, her name. Walk close and you meet her.
+local findSpots = {}
+
+local function makeFind(g, pos)
+	local plinth = Instance.new("Part")
+	plinth.Name = "Find " .. g.id
+	plinth.Anchored = true
+	plinth.CanCollide = false
+	plinth.CanQuery = false
+	plinth.Size = Vector3.new(2.6, 0.4, 2.6)
+	plinth.Color = Color3.fromRGB(132, 126, 116)
+	plinth.Material = Enum.Material.Slate
+	plinth.CFrame = CFrame.new(pos + Vector3.new(0, 0.2, 0))
+	plinth.Parent = workspace
+
+	local gem = Instance.new("Part")
+	gem.Name = "Crest " .. g.id
+	gem.Anchored = true
+	gem.CanCollide = false
+	gem.CanQuery = false
+	gem.Size = Vector3.new(0.55, 0.55, 0.55)
+	gem.Color = g.familyColour
+	gem.Material = Enum.Material.Glass
+	gem.CFrame = CFrame.new(pos + Vector3.new(0, 2.4, 0)) * CFrame.Angles(0, math.rad(45), math.rad(45))
+	gem.Parent = workspace
+
+	local light = Instance.new("PointLight")
+	light.Color = g.familyColour
+	light.Brightness = 0.7
+	light.Range = 7
+	light.Parent = gem
+
+	local billboard = Instance.new("BillboardGui")
+	billboard.Name = "Find label"
+	billboard.Size = UDim2.fromScale(5, 1.4)
+	billboard.StudsOffset = Vector3.new(0, 3.4, 0)
+	billboard.MaxDistance = 60
+	billboard.LightInfluence = 0
+	billboard.Adornee = gem
+	billboard.Parent = gem
+	local label = Instance.new("TextLabel")
+	label.BackgroundTransparency = 1
+	label.Size = UDim2.fromScale(1, 1)
+	label.Font = Enum.Font.GothamBold
+	label.TextScaled = true
+	label.TextColor3 = Color3.fromRGB(246, 240, 230)
+	label.TextStrokeTransparency = 0.4
+	label.Text = g.name .. "  ·  " .. g.rarity
+	label.Parent = billboard
+
+	table.insert(findSpots, { girl = g, pos = pos, gem = gem })
+end
+
+local function buildFinds()
+	local placed = Roster.placed()
+	for _, g in ipairs(placed) do
+		local pos = Roster.spot(g)
+		if pos then
+			makeFind(g, pos)
+		end
+	end
+	print(string.format("[Cards] finds: %d placed in the world, %d waiting on a route",
+		#findSpots, #Roster.unplaced()))
+	local unplaced = {}
+	for _, g in ipairs(Roster.unplaced()) do
+		table.insert(unplaced, g.name)
+	end
+	if #unplaced > 0 then
+		print("[Cards] not placed yet: " .. table.concat(unplaced, ", ") .. " (Great Tree route)")
+	end
+end
+
+local function watchFinds()
+	task.spawn(function()
+		while true do
+			task.wait(0.6)
+			for _, player in ipairs(Players:GetPlayers()) do
+				local ch = player.Character
+				local root = ch and ch:FindFirstChild("HumanoidRootPart")
+				if root then
+					local s = of(player)
+					for _, f in ipairs(findSpots) do
+						if not s.met[f.girl.id] and (root.Position - f.pos).Magnitude < 14 then
+							Cards.meet(player, f.girl.id)
+						end
+					end
+				end
+			end
+		end
+	end)
+end
+
+function Cards.table()
+	local rows = {}
+	for _, g in ipairs(Roster.all) do
+		table.insert(rows, string.format("%s|%s|%s|%s", g.id, g.name, g.rarity, g.family))
+	end
+	local counts = {}
+	for _, t in ipairs(Roster.tiers) do
+		table.insert(counts, string.format("%s=%d", t, Roster.countOf(t)))
+	end
+	print(string.format("[Cards] roster: %d girls, %s", #Roster.all, table.concat(counts, " ")))
+	for _, line in ipairs(rows) do
+		print("[Cards] row " .. line)
+	end
+	return #Roster.all
 end
 
 function Cards.start()
@@ -277,6 +397,8 @@ function Cards.start()
 	end
 
 	local hid = hideGirlModels()
+	buildFinds()
+	watchFinds()
 
 	-- Studio hooks, the same pattern as the rest of the build
 	local old = ServerStorage:FindFirstChild("CardsControl")
@@ -296,7 +418,7 @@ function Cards.start()
 		if not player then
 			return "no player"
 		end
-		return tostring(Cards.addBond(player, tostring(girlId), tonumber(amount) or 1, tostring(source or "hook")))
+		return tostring(Cards.addBond(player, tostring(girlId), tonumber(amount), tostring(source or "hook")))
 	end)
 	hook("Meet", function(girlId)
 		local player = Players:GetPlayers()[1]
@@ -329,13 +451,26 @@ function Cards.start()
 		local s = Cards.state(player)
 		local bits = {}
 		for _, g in ipairs(s.girls) do
-			table.insert(bits, string.format("%s met=%s bond=%d mode=%s seat=%d", g.name, tostring(g.met), g.bond, g.mode, g.seat))
+			if g.seat > 0 then
+				table.insert(bits, string.format("%s bond=%d seat=%d", g.name, g.bond, g.seat))
+			end
 		end
-		return table.concat(bits, " | ")
+		local met = 0
+		for _, g in ipairs(s.girls) do
+			if g.met then
+				met += 1
+			end
+		end
+		return string.format("met %d/%d | %s", met, s.total, table.concat(bits, " | "))
+	end)
+	hook("Table", function()
+		return tostring(Cards.table())
 	end)
 	control.Parent = ServerStorage
 
-	print(string.format("[Cards] %d modelled companions hidden, cards on, party of %d, bond 0..%d", hid, PARTY_MAX, BOND_MAX))
+	print(string.format("[Cards] %d modelled companions hidden, cards on, party of %d, bond 0..%d",
+		hid, PARTY_MAX, BOND_MAX))
+	Cards.table()
 end
 
 return Cards

@@ -161,7 +161,7 @@ function CuttingHouse.build(solidGroundY)
 		end)
 		if ok and GirlCards then
 			pcall(function()
-				GirlCards.addBond(player, "miner", 4, "cut")
+				GirlCards.addBond(player, "mica", nil, "cut")
 			end)
 		end
 	end
@@ -191,7 +191,7 @@ function CuttingHouse.build(solidGroundY)
 				end)
 				if gok and GirlCards then
 					pcall(function()
-						GirlCards.addBond(who, "miner", 4, "cut")
+						GirlCards.addBond(who, "mica", nil, "cut")
 					end)
 				end
 			end
