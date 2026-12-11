@@ -3,6 +3,51 @@
 Place: universe 10783977372, place 102583151469622. Every pass prints `game.GameId` (must be
 10783977372) and the Workspace BasePart count.
 
+## Pass 44 state — life in the mine
+
+### Dust economy (Fix 1)
+`Cavern.DUST_BY_TIER = { timber = 10, dark = 15, vault = 25, village = 10 }`, and Mica still adds
++1 on every seam. The first five seams of a session print their own line. Measured, 30 seams in
+one sitting: timber 10, 20, 30, 40, 50, 60, 70, 80; dark 95, 110, ... 230; vault 255 ... 530.
+
+### Vault floor (Fix 2)
+`Arena floor` is slate `146,150,156` now, with a cobblestone inset and a thin violet Neon rim at
+0.35 transparency. Its light is `190,170,255` at brightness 0.3, and the vault seam glow went from
+2.2 to 1.0 with range 20.
+
+### Life in the mine (`BetaServer/MineLife`, `BetaClient/MineLifeClient`)
+- Critters: `RockBeetle` (7 parts, timber), three `GlowMoth` (5 parts, dark), `CrystalCrab`
+  (7 parts, vault), each on a closed waypoint loop with a bob. All parts CanCollide false, so they
+  never block a player or a seam. Live count at rest: 7 (1 beetle, 3 moths, 1 crab, 2 bats).
+- `BurrowWorm` (120 HP) pops up 4 studs from a dark basalt seam you break, stands for 12 s,
+  hits anyone within 8 studs for 8 and knocks them back.
+- `CaveBat` pair in the vault: swoop path, 6 damage on a 2.2 s cooldown inside 6 studs.
+- Health: `Mine_Health` on the player, 0-100, floors at 10 so a creature never kills. It regens
+  4 every 0.5 s once 4 s pass without a hit. The bar sits bottom left above the tabs.
+- Hit: `MineLifeRemotes/Swing` (RemoteEvent), 34 damage, 11 stud reach, 0.35 s rate limit, white
+  flash 0.09 s, a 1.6 stud shove. On drop the model fades in 0.45 s and pays dust:
+  beetle 3, moth 2, crab 6, worm 8, bat 4.
+- Trigger: a `SWING` button bottom right, plus mouse, touch and F. The button is the path that
+  was proven; the raw InputBegan path could not be proven through the test harness.
+- Girls: on a worm pop, if the player owns `miner` or `fighter`, that girl is cloned into
+  `workspace.MineAssist`, walks to the creature and swings (15 damage every fourth 0.25 s step),
+  then leaves after 14 s.
+
+### Measured in one sitting
+- 30 seams → 530 dust.
+- Ten pull: 530 → 280 (450 spent, 8 duplicates × 25 = 200 back), collection `miner:3,fighter:7`,
+  pity 10/40 and 10/200, best rank B, eleven rows on the summary card.
+- Crab: HP 80 → 46 → 12 → dead; dust 0 → 6; live 7 → 6.
+- Worm: spawned at a dark seam, HP 120 → 75 → 0; assist `Assist_Girl_miner` / `Assist_Girl_fighter`
+  present beside the seam each time; health 100 → 44 → 12 at the floor test.
+
+### Not proven or weak
+- No clean photo of a girl landing a hit: the wave that spawned the assist also had the DeepWell
+  banner open across the middle of the screen. The state and the damage are real, the picture is not.
+- The dark tier reads washed-out white within about 8 studs of a broken seam (bloom plus the fill
+  light). The vault floor is fixed; the dark basalt brightness is not.
+- `Mine_Swings` attribute counts swings; it exists for testing and can stay.
+
 ## Pass 43 state — the toy look pass (landed)
 
 Rule change for this pass only: Material and Color of village parts may change. Nothing is

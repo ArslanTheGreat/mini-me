@@ -9,6 +9,7 @@ local Cavern = {}
 Cavern.ENTRY = Vector3.new(4360, 0, 872)
 Cavern.RESET_SECONDS = 900
 Cavern.DUST_PER_SEAM = 10
+Cavern.DUST_BY_TIER = { timber = 10, dark = 15, vault = 25, village = 10 }
 
 type Tier = {
 	id: string,
@@ -90,8 +91,8 @@ Cavern.TIERS = {
 		pick = 1,
 		regrow = 60,
 		seamColor = Color3.fromRGB(170, 130, 255),
-		glowRange = 30,
-		glowBrightness = 2.2,
+		glowRange = 20,
+		glowBrightness = 1.0,
 	},
 }
 
@@ -506,13 +507,20 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 		end
 		-- the boss arena floor: a marked stage lit from below in deep violet
 		local stageZ = zc + 6
-		local stage = part(model, "Arena floor", Vector3.new(24, 0.6, 24), CFrame.new(x, y + 0.3, stageZ), Color3.fromRGB(120, 60, 190), Enum.Material.Neon, { Transparency = 0.35 })
+		-- the stage is stone now: a slate slab, a lighter inset, and only a thin violet rim so it
+		-- still reads as a marked arena without turning the floor into a purple rug
+		part(model, "Arena floor", Vector3.new(24, 0.6, 24), CFrame.new(x, y + 0.3, stageZ), Color3.fromRGB(146, 150, 156), Enum.Material.Slate)
+		part(model, "Arena inset", Vector3.new(20, 0.62, 20), CFrame.new(x, y + 0.32, stageZ), Color3.fromRGB(178, 182, 188), Enum.Material.Cobblestone)
+		for _, edge in ipairs({ -1, 1 }) do
+			part(model, "Arena rim", Vector3.new(24, 0.66, 0.5), CFrame.new(x, y + 0.34, stageZ + edge * 12), Color3.fromRGB(150, 120, 220), Enum.Material.Neon, { Transparency = 0.35 })
+			part(model, "Arena rim", Vector3.new(0.5, 0.66, 24), CFrame.new(x + edge * 12, y + 0.34, stageZ), Color3.fromRGB(150, 120, 220), Enum.Material.Neon, { Transparency = 0.35 })
+		end
 		local stageLight = Instance.new("PointLight")
-		stageLight.Range = 46
-		stageLight.Brightness = 0.9
-		stageLight.Color = Color3.fromRGB(150, 80, 255)
+		stageLight.Range = 34
+		stageLight.Brightness = 0.3
+		stageLight.Color = Color3.fromRGB(190, 170, 255)
 		stageLight.Shadows = false
-		stageLight.Parent = stage
+		stageLight.Parent = model:FindFirstChild("Arena floor")
 		for _, side in ipairs({ -1, 1 }) do
 			local post = part(model, "Brazier", Vector3.new(1.6, 5, 1.6), CFrame.new(x + side * 14, y + 2.5, stageZ + 14), IRON, Enum.Material.CorrodedMetal)
 			local bowl = part(model, "Brazier bowl", Vector3.new(3.4, 1, 3.4), CFrame.new(x + side * 14, y + 5.4, stageZ + 14), Color3.fromRGB(255, 120, 60), Enum.Material.Neon)
@@ -785,6 +793,7 @@ function Cavern.start()
 	if DeepWell then
 		DeepWell.start()
 		local paid = {}
+		local seamsPaid = {}
 		for _, d in ipairs(nodes and nodes:GetChildren() or {}) do
 			if d:IsA("Model") and d:GetAttribute("Cavern") then
 				local seamModel = d
@@ -798,7 +807,15 @@ function Cavern.start()
 						if seamModel:GetAttribute("Spent") then
 							if not paid[seamModel] then
 								paid[seamModel] = true
-								local total = DeepWell.addDust(player, Cavern.DUST_PER_SEAM)
+								local tierId = seamModel:GetAttribute("SeamTier") or "timber"
+								if type(tierId) ~= "string" then tierId = "timber" end
+								local amount = Cavern.DUST_BY_TIER[tierId] or Cavern.DUST_PER_SEAM
+								local total = DeepWell.addDust(player, amount)
+								-- the first five seams of a session print their own line
+								seamsPaid[player] = (seamsPaid[player] or 0) + 1
+								if seamsPaid[player] <= 5 then
+									print(string.format("[Dust] seam %d %s paid %d, dust now %d", seamsPaid[player], tierId, amount, total))
+								end
 								print(string.format("[DeepWell] seam %s broke for %s, dust now %d", seamModel.Name, player.Name, total))
 							end
 						else
@@ -814,6 +831,10 @@ function Cavern.start()
 		local ToyPalette = require(script.Parent:WaitForChild("ToyPalette"))
 		ToyPalette.apply()
 		print("[ToyPalette] interactable rims=" .. tostring(ToyPalette.rimInteractables()))
+	end)
+	pcall(function()
+		local MineLife = require(script.Parent:WaitForChild("MineLife"))
+		MineLife.start(Cavern, nodes)
 	end)
 	print(string.format("[VillageCavern] tiers=%d seams=%d ledgeY=%.1f", #Cavern.TIERS, built, ledgeY))
 	return holder
