@@ -274,3 +274,34 @@ the target.
 
 Not done: the real-input walk, the seven pictures, the mine-loop proof, the HUD, the palette pass,
 the world animation.
+
+## Pass 35 - geometry numbered, mining proven through BetaServer
+
+Geometry fixes in (12x9 landing inside the mouth at y 0, entry stair starts 6 studs behind it,
+spur face split into two 30-wide segments with a 16-stud gap, spur top capped 2.4 thick). Three
+`PathfindingModifier`s, all `Label = "Wall"`, `PassThrough = false`: two on the face segments, one on
+the top cap. Every CreatePath passes `Costs = { Wall = math.huge }`.
+
+Six queries (dist to target, height error vs the floor it should land on):
+
+```
+terrace>mouth   Success 11 wp  end (4360, -6.0, 872)  dist 0.0  heightErr  -6.0
+mouth>tier1     Success 59 wp  end (4360, 13.0, 930)  dist 0.0  heightErr +47.0
+tier1>tier2     NoPath   0 wp
+tier2>tier3     Success 24 wp  end (4360,-118.0,1140) dist 0.0  heightErr   0.0
+tier3>vault     Success  9 wp  end (4360,-118.0,1172) dist 0.0  heightErr   0.0
+tier3>mouth     NoPath   0 wp
+```
+
+Two good, and the mouth leg still lands 47 studs high: `mouth>tier1` is still walking over the spur
+top even with the wall cost at math.huge. Not rebuilding the spur again - the numbers are above.
+
+Mining, by teleport-to-feature (allowed for content tests), real `MiningService._hit` on real
+cavern seams, no injected rewards:
+
+```
+seam Seam_timber_2  4 hits in 0.78 s  cores 0 -> 1  toast "Found a Tier 3 core (III)"
+3 seams in 1.07 s    cores 1 -> 3
+```
+
+Picture: captures/pass35/card-1.jpg.

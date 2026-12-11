@@ -471,7 +471,9 @@ function Cavern.start()
 	holder:SetAttribute("ResetSeconds", Cavern.RESET_SECONDS)
 	holder:SetAttribute("ResetAt", os.time() + Cavern.RESET_SECONDS)
 
-	buildMouth(holder, ledgeY).Parent = holder
+	local mouthModel = buildMouth(holder, ledgeY)
+	mouthModel.Parent = holder
+	part(mouthModel, "Landing", Vector3.new(12, 0.8, 9), CFrame.new(Cavern.ENTRY.X, ledgeY - 0.4, Cavern.ENTRY.Z + 4.5), STONE, Enum.Material.Cobblestone)
 	walkway(holder, Cavern.ENTRY.X, Cavern.ENTRY.Z - 12, Cavern.ENTRY.Z - 1, ledgeY, 10)
 
 	local shaft = Instance.new("Model")
@@ -483,8 +485,8 @@ function Cavern.start()
 	-- entry stair: ledge down to tier 1, then one ramp per tier step
 	-- first flight is steep on purpose: it drops under the village parapet at z 732 before the
 	-- player's head can reach it, then the long flight runs to the tier floor.
-	stairs(shaft, "Entry stair steep", Cavern.ENTRY.X, Cavern.ENTRY.Z + 2, ledgeY, Cavern.ENTRY.Z + 20, ledgeY - 16, 12, STONE, Enum.Material.Cobblestone, false)
-	stairs(shaft, "Entry stair", Cavern.ENTRY.X, Cavern.ENTRY.Z + 20, ledgeY - 16, Cavern.TIERS[1].z0, Cavern.TIERS[1].floor, 12, STONE, Enum.Material.Cobblestone, false)
+	stairs(shaft, "Entry stair steep", Cavern.ENTRY.X, Cavern.ENTRY.Z + 9, ledgeY, Cavern.ENTRY.Z + 24, ledgeY - 18, 12, STONE, Enum.Material.Cobblestone, false)
+	stairs(shaft, "Entry stair", Cavern.ENTRY.X, Cavern.ENTRY.Z + 24, ledgeY - 18, Cavern.TIERS[1].z0, Cavern.TIERS[1].floor, 12, STONE, Enum.Material.Cobblestone, false)
 	for i = 2, #Cavern.TIERS do
 		local above = Cavern.TIERS[i - 1]
 		local tier = Cavern.TIERS[i]
@@ -539,7 +541,18 @@ function Cavern.start()
 		part(spur, "Spur wall", Vector3.new(4, depth, z1 - z0), CFrame.new(sx + side * 36, 6 - depth / 2, zc), Color3.fromRGB(104, 108, 112), Enum.Material.Slate)
 	end
 	part(spur, "Spur back", Vector3.new(76, depth, 4), CFrame.new(sx, 6 - depth / 2, z1), Color3.fromRGB(104, 108, 112), Enum.Material.Slate)
-	part(spur, "Spur face", Vector3.new(76, 6, 4), CFrame.new(sx, 3, z0), Color3.fromRGB(104, 108, 112), Enum.Material.Slate)
+	for _, side in ipairs({ -1, 1 }) do
+		local seg = part(spur, "Spur face", Vector3.new(30, 6, 4), CFrame.new(sx + side * 23, 3, z0), Color3.fromRGB(104, 108, 112), Enum.Material.Slate)
+		local mod = Instance.new("PathfindingModifier")
+		mod.Label = "Wall"
+		mod.PassThrough = false
+		mod.Parent = seg
+	end
+	local top = part(spur, "Spur top", Vector3.new(76, 2.4, z1 - z0), CFrame.new(sx, 7, zc), Color3.fromRGB(104, 108, 112), Enum.Material.Slate)
+	local topMod = Instance.new("PathfindingModifier")
+	topMod.Label = "Wall"
+	topMod.PassThrough = false
+	topMod.Parent = top
 	for i = 1, 8 do
 		local boulder = Instance.new("Part")
 		boulder.Shape = Enum.PartType.Ball
