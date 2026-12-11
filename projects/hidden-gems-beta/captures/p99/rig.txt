@@ -1,0 +1,6 @@
+players=1 [Mundane_Lion(12141030203)] test account
+rig at HG_FallRig: 6 parts
+pad 1, off the north rim: never stood on the pad
+pad 2, into the middle gap: never stood on the pad
+pad 3, off the east corner: never stood on the pad
+COUNT = 1

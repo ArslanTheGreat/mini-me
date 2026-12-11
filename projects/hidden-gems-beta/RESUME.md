@@ -855,3 +855,9 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - `src/server/FallRig.luau` builds the rig at boot: two slabs with an 8 stud gap, three pads, a rim lip. `workspace.HG_FallRig` holds it; every part has `HG_Rig`.
 - One probe run: three pads, none stood (`never stood on the pad`), COUNT = 5. Five saves fired with `drop=400.1 studs` back to the pads, so the save works on the rig, but the stands were undone by the save itself.
 - Next: FallSave must forget a remembered ground after a teleport over 60 studs, and the stuck guard must not fire on the rig.
+
+## Pass 99 — teleport forget and the rig name both work; the stands did not
+- `[FallSave] forgot ground after a move of 5558.3 studs` on each placement: a teleport no longer counts as a fall.
+- `[FallSave] save #1 ... spot=fall rig drop=400.1 studs back to 6008,404,6008`: the rig is named, the stuck guard is skipped there, and he comes back to the pad, never the village.
+- The three walks did not run: my probe waits 0.8 s for `FloorMaterial ~= Air`, and gave up with `never stood on the pad` three times. COUNT = 1, not 3.
+- Fix for next run: wait for the character's Y to stop changing instead of reading FloorMaterial.

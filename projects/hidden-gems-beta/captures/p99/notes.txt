@@ -1,0 +1,36 @@
+FIX 1 — A TELEPORT IS NOT A FALL. Done, and seen working.
+  In FallSave, a single step of more than 60 studs with the root not below the remembered ground now forgets the
+  ground and starts again from where he stands:
+    [FallSave] forgot ground after a move of 5558.3 studs
+    [FallSave] forgot ground after a move of 5567.7 studs
+    [FallSave] forgot ground after a move of 5580.8 studs
+  Three placements, three forget lines, no pull back to the village at placement time.
+
+FIX 2 — THE RIG IS ITS OWN PLACE. Done, and seen working.
+  The rig has the spot name "fall rig", and the stuck guard is skipped for any character within 80 studs of
+  6000,400,6000 or above y 300. The one save that fired came back to the rig, not the village:
+    [FallSave] save #1 Mundane_Lion spot=fall rig drop=400.1 studs back to 6008,404,6008
+  The spot name is right and the landing is right (Pad3 at 6008,400.7,6008).
+
+THE RUN — NOT DONE. COUNT = 1, not 3.
+  rig at HG_FallRig: 6 parts
+  pad 1, off the north rim:  never stood on the pad
+  pad 2, into the middle gap: never stood on the pad
+  pad 3, off the east corner: never stood on the pad
+  COUNT = 1
+  So none of the three walks was made. The one save that fired was a 400 stud fall off the rig that the probe's
+  stand check never saw: my check asks FloorMaterial after 0.8 s and it was still Air, so the probe gave up even
+  though the character had been standing on the pad long enough for FallSave to remember it (that is how a
+  400 stud drop came to be measured from 404).
+
+WHAT IS PROVEN THIS PASS
+- The teleport forget works: three lines, and placements no longer get pulled back.
+- The rig is named "fall rig" and the save lands on the rig, never the village.
+- A save on the rig is a real 400 stud fall, returned to the pad he fell from.
+
+WHAT IS NOT PROVEN
+- Three walks, three saves, COUNT = 3. The stand check in my probe is what failed, not the save.
+- The ten seconds with no repeat save after each walk: not measured, because the walks did not start.
+
+NEXT, precise: replace the stand check with a wait for the character's Y to stop changing (settled) rather than
+FloorMaterial, and only then MoveTo. Two lines of the probe, nothing in the game.

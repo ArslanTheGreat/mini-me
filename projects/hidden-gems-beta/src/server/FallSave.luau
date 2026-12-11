@@ -26,6 +26,7 @@ local SPOTS = {
 	{ "the vault", Vector3.new(4376, -113, 1135) },
 	{ "cavern rim", Vector3.new(4319, -6, 905) },
 	{ "the bridge", Vector3.new(4360, -8, 1000) },
+	{ "fall rig", Vector3.new(6000, 400, 6000) },
 }
 
 local params = RaycastParams.new()
@@ -81,6 +82,8 @@ function FallSave.forget(player)
 	saves[player] = 0
 end
 
+local rigPoint = Vector3.new(6000, 400, 6000)
+
 local function rescue(player, root, rec, character)
 	local drop = rec.cf.Position.Y - root.Position.Y
 	-- Pass 96: the ground we return him to must really be ground. Last pass the save put him on a ledge that
@@ -102,7 +105,9 @@ local function rescue(player, root, rec, character)
 		stuck[player] = st
 	end
 	st.n += 1
-	if st.n >= 2 then
+	-- Pass 99: the rig is a test place. It never sends a character to the village.
+	local rigDistance = (rigPoint - root.Position).Magnitude
+	if st.n >= 2 and rigDistance > 80 and root.Position.Y < 300 then
 		local best, bestD = nil, 1e9
 		for _, spot in ipairs(SPOTS) do
 			local d = (spot[2] - root.Position).Magnitude
@@ -133,6 +138,18 @@ local function step()
 		local root = ch and ch:FindFirstChild("HumanoidRootPart")
 		if root and hum and hum.Health > 0 then
 			local rec = last[player]
+			-- Pass 99: a single step of more than 60 studs sideways or up is a teleport, not a fall. Forget the
+			-- remembered ground and start again from where he now stands, so a test can place a character without
+			-- the net pulling him back to the last place he stood.
+			if rec then
+				local moved = (root.Position - rec.cf.Position).Magnitude
+				if moved > 60 and root.Position.Y > rec.cf.Position.Y - DROP then
+					print(string.format("[FallSave] forgot ground after a move of %.1f studs", moved))
+					last[player] = nil
+					rec = nil
+					cool[player] = now
+				end
+			end
 			if rec and root.Position.Y < rec.cf.Position.Y - DROP and now - (cool[player] or 0) > COOLDOWN then
 				cool[player] = now
 				rescue(player, root, rec, ch)

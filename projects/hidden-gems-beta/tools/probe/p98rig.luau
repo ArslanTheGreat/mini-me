@@ -108,7 +108,7 @@ for i, w in ipairs(WALKS) do
 				end
 			end
 			table.insert(out, string.format(
-				'%s: stood at y=%.1f  walked to %.0f,%.0f  fell=%s (low %.1f)  save=%s  %d -> %d  landed %.1f,%.1f,%.1f solid_under=%s  after 10 s = %d  low_after=%.1f',
+				'%s: ground under root at %.1f  walked to %.0f,%.0f  fell=%s (low %.1f)  save=%s  %d -> %d  landed %.1f,%.1f,%.1f solid_under=%s  after 10 s = %d  low_after=%.1f',
 				w.name, stoodOn, w.target.X, w.target.Z, tostring(low < stoodOn - 10), low, tostring(saved),
 				before, after, rr.Position.X, landY, rr.Position.Z, tostring(solid), count(), lowAfter))
 		end
