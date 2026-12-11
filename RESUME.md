@@ -243,3 +243,34 @@ At (4180,810) and (4200,810) the surface is a forge roof 24-28 studs up, not ope
 Nothing was built. The brief assumes open rim at x 4120-4200; the measurement says the slab runs on
 past that. Next step is a survey east of x 4220 to find where `StreetFloor` actually ends, then put
 the buttress past that edge.
+
+## Pass 34 - rock spur built at the real edge (4360, 872); 5 of 6 paths green
+
+Survey (x 4300-4400, z 760-880, two rays): the terrace is y 0 to z about 860 at x 4330-4333, then
+`Wellmouth cliff` y -7 with AIR under it from (4340, 860) eastward. So the open valley edge is
+z 862+ at x 4340-4400, not far to the east.
+
+Built now: mouth at (4360, 0, 872) facing the terrace, timber bridge 11 studs (z 861-871), rock spur
+walls at x 4324 and 4396 from y 6 down to -160, back wall at z 1194, 8 boulders and 6 moss patches at
+the base. Tiers compacted inside the spur: timber z 900-960, dark z 1000-1060, vault z 1100-1180.
+Live: 52 seams, 324 pieces.
+
+Six path queries:
+
+```
+terrace>mouth   Success  13 wp  end (4360, -6, 874)
+mouth>tier1     Success  31 wp  end (4360, 13, 928)   <- ends ABOVE the terrace
+tier1>tier2     Success  54 wp  end (4367, -69, 1070)
+tier2>tier3     Success  24 wp  end (4360, -118, 1140)
+tier3>vault     Success   9 wp  end (4360, -118, 1172)
+tier3>mouth     NoPath    0 wp
+```
+
+Five read Success, one NoPath, but two of the Success paths end at the wrong height (y 13 and y -6),
+so the mesh is not trustworthy yet: it is partly routing over the spur top instead of into the
+tunnel. The next fix is to stop the shaft trench intersecting the spur walls and give the entry
+stair an open, flat landing at the mouth, then re-run all six until every end is within 6 studs of
+the target.
+
+Not done: the real-input walk, the seven pictures, the mine-loop proof, the HUD, the palette pass,
+the world animation.

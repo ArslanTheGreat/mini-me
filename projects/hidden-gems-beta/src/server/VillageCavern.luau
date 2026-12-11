@@ -6,7 +6,7 @@
 
 local Cavern = {}
 
-Cavern.ENTRY = Vector3.new(4040, 0, 750)
+Cavern.ENTRY = Vector3.new(4360, 0, 872)
 Cavern.RESET_SECONDS = 900
 
 type Tier = {
@@ -36,8 +36,8 @@ Cavern.TIERS = {
 		id = "timber",
 		label = "Timber workings",
 		floor = -34,
-		z0 = 844,
-		z1 = 944,
+		z0 = 900,
+		z1 = 960,
 		width = 18,
 		height = 16,
 		rock = Color3.fromRGB(104, 108, 112),
@@ -56,8 +56,8 @@ Cavern.TIERS = {
 		id = "dark",
 		label = "Dark basalt",
 		floor = -76,
-		z0 = 1024,
-		z1 = 1136,
+		z0 = 1000,
+		z1 = 1060,
 		width = 20,
 		height = 18,
 		rock = Color3.fromRGB(78, 80, 88),
@@ -76,8 +76,8 @@ Cavern.TIERS = {
 		id = "vault",
 		label = "The vault",
 		floor = -118,
-		z0 = 1216,
-		z1 = 1376,
+		z0 = 1100,
+		z1 = 1180,
 		width = 36,
 		height = 26,
 		rock = Color3.fromRGB(58, 60, 66),
@@ -472,7 +472,7 @@ function Cavern.start()
 	holder:SetAttribute("ResetAt", os.time() + Cavern.RESET_SECONDS)
 
 	buildMouth(holder, ledgeY).Parent = holder
-	walkway(holder, Cavern.ENTRY.X, Cavern.ENTRY.Z - 26, Cavern.ENTRY.Z - 1, ledgeY, 10)
+	walkway(holder, Cavern.ENTRY.X, Cavern.ENTRY.Z - 12, Cavern.ENTRY.Z - 1, ledgeY, 10)
 
 	local shaft = Instance.new("Model")
 	shaft.Name = "CavernShaft"
@@ -526,6 +526,34 @@ function Cavern.start()
 			end
 		end
 	end
+
+	-- the rock spur the mine lives in: our walls, our rock, nothing of the village
+	local spur = Instance.new("Model")
+	spur.Name = "RockSpur"
+	local sx = Cavern.ENTRY.X
+	local z0 = Cavern.ENTRY.Z - 6
+	local z1 = Cavern.TIERS[#Cavern.TIERS].z1 + 14
+	local zc = (z0 + z1) / 2
+	local depth = 6 - (-160)
+	for _, side in ipairs({ -1, 1 }) do
+		part(spur, "Spur wall", Vector3.new(4, depth, z1 - z0), CFrame.new(sx + side * 36, 6 - depth / 2, zc), Color3.fromRGB(104, 108, 112), Enum.Material.Slate)
+	end
+	part(spur, "Spur back", Vector3.new(76, depth, 4), CFrame.new(sx, 6 - depth / 2, z1), Color3.fromRGB(104, 108, 112), Enum.Material.Slate)
+	part(spur, "Spur face", Vector3.new(76, 6, 4), CFrame.new(sx, 3, z0), Color3.fromRGB(104, 108, 112), Enum.Material.Slate)
+	for i = 1, 8 do
+		local boulder = Instance.new("Part")
+		boulder.Shape = Enum.PartType.Ball
+		boulder.Size = Vector3.new(rng:NextNumber(4, 8), rng:NextNumber(4, 8), rng:NextNumber(4, 8))
+		boulder.CFrame = CFrame.new(sx + rng:NextNumber(-30, 30), -5, z0 - rng:NextNumber(1, 5))
+		boulder.Color = Color3.fromRGB(96, 100, 104)
+		boulder.Material = Enum.Material.Rock
+		boulder.Anchored = true
+		boulder.Parent = spur
+	end
+	for i = 1, 6 do
+		part(spur, "Moss", Vector3.new(rng:NextNumber(6, 14), 0.6, rng:NextNumber(4, 8)), CFrame.new(sx + rng:NextNumber(-30, 30), 6.2, z0 + rng:NextNumber(2, 40)), Color3.fromRGB(90, 130, 70), Enum.Material.Grass)
+	end
+	spur.Parent = holder
 
 	if nodes then
 		built += surfaceSeams(holder, nodes, MiningService)
