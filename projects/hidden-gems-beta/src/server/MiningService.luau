@@ -9,6 +9,52 @@ local Nodes = require(script.Parent.Nodes)
 
 local MiningService = {}
 
+-- Pass 88: one owner for cores, and it is the miner. Every module asks this list, so the bench cannot be
+-- out of step with the pick. The list is the same table the profile saves.
+_G.HG_CORES = _G.HG_CORES or {}
+
+local function profile(player)
+	return Save.profile(player)
+end
+
+function MiningService.cores(player)
+	local list = _G.HG_CORES[player.UserId]
+	if not list then
+		list = profile(player).cores or {}
+		profile(player).cores = list
+		_G.HG_CORES[player.UserId] = list
+	end
+	return list
+end
+
+function MiningService.addCores(player, core)
+	local list = MiningService.cores(player)
+	table.insert(list, core)
+	profile(player).cores = list
+	Save.push(player)
+	Save.save(player)
+	return #list
+end
+
+function MiningService.takeCores(player, n)
+	local list = MiningService.cores(player)
+	local want = math.max(1, math.floor(n or 1))
+	local taken = {}
+	for _ = 1, want do
+		local core = table.remove(list)
+		if core then
+			table.insert(taken, core)
+		end
+	end
+	profile(player).cores = list
+	Save.push(player)
+	Save.save(player)
+	if want == 1 then
+		return taken[1]
+	end
+	return taken
+end
+
 local state = {}
 local holder = nil
 
@@ -29,9 +75,8 @@ local function reward(player, model)
 	local profile = Save.profile(player)
 	local kind = model:GetAttribute('Kind') or 'tier1'
 	local core = Mining.makeCore(kind, coin(), coin())
-	-- Pass 81: a profile with no cores table made this line throw, so a physical break paid no core.
-	profile.cores = profile.cores or {}
-	table.insert(profile.cores, core)
+	-- Pass 88: the miner owns the list, so the payout and the bench always agree.
+	MiningService.addCores(player, core)
 	Save.push(player)
 	Save.toast(player, 'Found a ' .. core.label)
 	-- Save the moment the core is cut, not when the player leaves. A phone player who

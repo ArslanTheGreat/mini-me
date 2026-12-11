@@ -1,0 +1,24 @@
+0. ONE OWNER FOR CORES — built as briefed; the proof run failed before it could cut.
+   src/server/MiningService.luau now owns the list:
+     MiningService.cores(player)       the one list, kept in _G.HG_CORES[userId] and in the profile
+     MiningService.addCores(player,c)  the miner's payout, saved on change
+     MiningService.takeCores(player,n) the bench's only way to take a core, saved on change
+   MiningService.reward now calls addCores, so a broken seam and the bench use the same list.
+   CuttingHouse holds no Save at all: `grep -c "Save()"` returns 0. It asks Mining.takeCores(player, 1),
+   pays through Wallet, and prints one line that names both lists:
+     [Cutting] view cores=%d player=%s uid=%d list=%s global=%s profile=%s
+   That line is the proof that will settle it the moment a cut runs.
+
+   THE PROOF RUN DID NOT RUN. chain.txt from this session:
+     place Seam_timber_101=false  (three times)
+     place=false, bench=false, no cores left
+   The character would not take a PivotTo in that session at all, 24 attempts per placement, so no seam
+   broke, no core was mined and no cut was attempted. The reveal is NOT shown and there is NO picture of a
+   card. I will not report the chain as closed.
+
+1. HUD STRIP — FAIL, not started. SWING, SPRINT and BOARD are still on the bar.
+2. PICKAXE IN HAND — FAIL, not started.
+3. CHIBI 64 px — FAIL, not started.
+
+NEXT ACTION, in order: (a) the placement fault in a long-lived session, because it now blocks every proof;
+(b) run the cut and read that one line.

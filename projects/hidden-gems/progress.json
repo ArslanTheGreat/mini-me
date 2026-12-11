@@ -285,6 +285,10 @@
     {
       "title": "Pass 87: one save table again",
       "detail": "The save registry returned a fresh table on every call, so two reads in one module gave two profiles and mining stopped paying. The profiles now live in one global table, and a broken seam pays again."
+    },
+    {
+      "title": "Pass 88: the miner owns the core list",
+      "detail": "Cores now live in one list owned by MiningService, with add and take calls that save on change. The bench holds no save and no profile, so it cannot be out of step with the pick."
     }
   ],
   "nature": [
@@ -477,8 +481,9 @@
     "pass 84: one owner not shown by a cut; fight door hit the wrong MineLife instance; reveal, continuous run and pictures not taken",
     "pass 85: the bench cut still reports no cores while the profile holds two; the Shift key press cannot be simulated in Studio; reveal and second-account refusal not run",
     "pass 86: the bench cut still has no proven payout; the chibi 64 px readability, per-state pictures and contact sheet are not shown",
-    "pass 87: the bench still reads cores=0 while the miner wrote 2; HUD strip, pickaxe model, control audit, chibi 64 px and the play-through are not done"
+    "pass 87: the bench still reads cores=0 while the miner wrote 2; HUD strip, pickaxe model, control audit, chibi 64 px and the play-through are not done",
+    "pass 88: the cut proof did not run because the character would not take a placement in that session; HUD strip, pickaxe and chibi 64 px not started"
   ],
   "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
-  "content_hash": "0255bfa3ebf17e67adf4ca15cc490abe889b27c94bf8877916e2279df1d1c3d5"
+  "content_hash": "8251f0df33eca6075a7a1740d5988f4fb9841998e9517a5814d8963d46372cb1"
 }

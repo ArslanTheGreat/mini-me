@@ -784,3 +784,10 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - Save fix: `_G.HG_PROFILES` is the one table; the pass 86 registry returned a fresh table per call (`same=false`). Mining now pays: 20 then 30 Shards, cores=2.
 - Bench still fails: `[Cutting] view cores=0 ... uid=12141030203 global=true` while the miner wrote 2. CuttingHouse's Save is not the same module object, or its `cores` is not an array. Next: print `tostring(p)` in both places.
 - Not started this pass: HUD strip, pickaxe model, control audit, chibi 64 px fix, play-through.
+
+## Pass 88 — cores have one owner; the proof run could not place the character
+
+- `MiningService` owns the core list (`cores`, `addCores`, `takeCores`), `reward` routes through it, and `CuttingHouse` holds no Save at all.
+- `CuttingHouse.cut` prints `cores`, `list`, `global` and `profile` addresses on one line, so a split table shows in one line.
+- The proof run failed at placement (`place=false` 24 attempts) in a long-lived session, so no seam broke and no cut ran. No reveal, no picture.
+- HUD strip, pickaxe, chibi 64 px: not started.

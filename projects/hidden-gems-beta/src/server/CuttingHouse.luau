@@ -15,10 +15,6 @@ local CuttingHouse = {}
 local holder = nil
 local benchPart = nil
 
-local function Save()
-	return require(script.Parent:WaitForChild("Save"))
-end
-
 local function Wallet()
 	return require(script.Parent:WaitForChild("Wallet"))
 end
@@ -57,44 +53,52 @@ end
 
 -- Cut one core. Returns ok and a short result line.
 function CuttingHouse.cut(player)
-	local Save_ = Save()
+	-- Pass 88: no Save here at all. The miner owns the core list, so this can never be out of step.
+	local Mining = require(script.Parent:WaitForChild("MiningService"))
 	local Wallet_ = Wallet()
-	local p = Save_.profile(player)
-	local cores = p.cores or {}
-	print(string.format("[Cutting] view cores=%d player=%s uid=%d global=%s", #cores, player.Name, player.UserId, tostring(_G.HG_PROFILES ~= nil)))
-	if #cores == 0 then
-		Save_.toast(player, "No cores to cut")
+	local function toast(text)
+		player:SetAttribute("BETA_Toast", text)
+		player:SetAttribute("BETA_ToastAt", os.clock())
+	end
+	local before = #Mining.cores(player)
+	local list = Mining.cores(player)
+	local globalList = _G.HG_CORES and _G.HG_CORES[player.UserId]
+	print(string.format("[Cutting] view cores=%d player=%s uid=%d list=%s global=%s profile=%s",
+		before, player.Name, player.UserId, tostring(list), tostring(globalList), tostring(require(script.Parent:WaitForChild("Save")).profile(player).cores)))
+	if before == 0 then
+		toast("No cores to cut")
 		print(string.format("[Cutting] %s has no cores", player.Name))
 		return false, "no cores"
 	end
-	local core = cores[#cores]
+	local core = Mining.takeCores(player, 1)
+	if not core then
+		toast("No cores to cut")
+		return false, "no cores"
+	end
 	local shards, glimmer = CuttingHouse.rateFor(core)
 	if not shards then
-		Save_.toast(player, "This core cannot be cut yet")
-		print(string.format("[Cutting] no Config rate for tier %s grade %s", tostring(core.tier), tostring(core.gradeName)))
+		Mining.addCores(player, core)
+		toast("This core cannot be cut yet")
+		print("[Cutting] no Config rate for this core")
 		return false, "no rate"
 	end
-	-- take the core and pay it in the same call, then write the profile at once
-	table.remove(cores, #cores)
 	local ok = Wallet_.add(player, "shards", shards, "cut " .. tostring(core.label))
 	if not ok then
-		table.insert(cores, core)
-		Save_.toast(player, "The cut failed, your core is safe")
-		print(string.format("[Cutting] %s cut failed, core restored", player.Name))
+		Mining.addCores(player, core)
+		toast("The cut failed, your core is safe")
+		print("[Cutting] cut failed, core restored")
 		return false, "wallet refused"
 	end
 	if glimmer > 0 then
 		Wallet_.add(player, "glimmer", glimmer, "cut seam " .. tostring(core.label))
 	end
-	Save_.push(player)
-	local saved = Save_.save(player)
 	local line = string.format("Cut %s: +%d Shards%s", tostring(core.gradeName), shards,
 		if glimmer > 0 then string.format(" +%d Glimmer", glimmer) else "")
-	Save_.toast(player, line)
+	toast(line)
 	player:SetAttribute("Cut_Result", line)
 	player:SetAttribute("Cut_ResultAt", os.clock())
-	print(string.format("[Cutting] %s cut tier %d grade %s for %d Shards, %d Glimmer, saved=%s, wallet %s",
-		player.Name, core.tier, tostring(core.gradeName), shards, glimmer, tostring(saved), Wallet_.summary(player)))
+	print(string.format("[Cutting] %s cut tier %s grade %s for %d Shards, %d Glimmer, cores left %d, wallet %s",
+		player.Name, tostring(core.tier), tostring(core.gradeName), shards, glimmer, #Mining.cores(player), Wallet_.summary(player)))
 	return true, line
 end
 
