@@ -122,6 +122,8 @@ local function part(parent, name, size, colour, cframe, shape)
 	return p
 end
 
+local Chibi = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Chibi"))
+
 local function makeChibi(girl)
 	clearChibi()
 	local character = player.Character
@@ -130,40 +132,19 @@ local function makeChibi(girl)
 		return
 	end
 	local data = CardArt.byId[girl.id] or girl
-	local model = Instance.new("Model")
+	local base = root.CFrame * CFrame.new(1.35, 1.15, -0.15)
+	local model = Chibi.build(character, data, base, 0.62, false)
 	model.Name = "ShoulderChibi"
-	model.Parent = character
 	chibi = model
-
-	local base = root.CFrame * CFrame.new(1.6, 2.15, 0)
-	local body = part(model, "Chibi body", Vector3.new(0.62, 0.68, 0.46), data.cloth or Color3.fromRGB(120, 96, 72), base)
-	part(model, "Chibi skirt", Vector3.new(0.7, 0.3, 0.52), data.familyColour or Color3.fromRGB(80, 96, 72), base * CFrame.new(0, -0.4, 0))
-	part(model, "Chibi leg", Vector3.new(0.19, 0.4, 0.19), data.skin or Color3.fromRGB(170, 132, 104), base * CFrame.new(-0.14, -0.62, 0))
-	part(model, "Chibi leg", Vector3.new(0.19, 0.4, 0.19), data.skin or Color3.fromRGB(170, 132, 104), base * CFrame.new(0.14, -0.62, 0))
-	local head = part(model, "Chibi head", Vector3.new(0.78, 0.78, 0.78), data.skin or Color3.fromRGB(170, 132, 104), base * CFrame.new(0, 0.58, 0), Enum.PartType.Ball)
-	part(model, "Chibi hair", Vector3.new(0.8, 0.36, 0.8), data.hair or Color3.fromRGB(50, 40, 34), base * CFrame.new(0, 0.78, 0), Enum.PartType.Ball)
-	part(model, "Chibi collar", Vector3.new(0.66, 0.12, 0.5), data.accent or Color3.fromRGB(220, 200, 160), base * CFrame.new(0, 0.28, 0))
-	_ = body
-
-	for _, d in ipairs(model:GetDescendants()) do
-		if d:IsA("BasePart") then
-			local weld = Instance.new("WeldConstraint")
-			weld.Part0 = root
-			weld.Part1 = d
-			weld.Parent = d
-		end
+	-- the chibi hangs off her shoulder: welded to the root, so she cannot fall off
+	local anchor = model.PrimaryPart
+	if anchor then
+		local weld = Instance.new("WeldConstraint")
+		weld.Part0 = root
+		weld.Part1 = anchor
+		weld.Parent = anchor
 	end
-	-- a small bob so the chibi reads alive
-	local t0 = os.clock()
-	local conn
-	conn = RunService.Heartbeat:Connect(function()
-		if not chibi or chibi ~= model or not model.Parent then
-			conn:Disconnect()
-			return
-		end
-		local t = os.clock() - t0
-		head.CFrame = base * CFrame.new(0, 0.58 + math.sin(t * 2.2) * 0.05, 0)
-	end)
+	Chibi.animate(model, #girl.id)
 end
 
 local function refreshCompanion()

@@ -892,3 +892,9 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - Fix: X and Z only, then one ray straight down from y 300 with `RespectCanCollide`, plus four points a stud around the hit that must agree within 4 studs; a skipped cluster is replaced up to 44 studs away and 20 studs clear of other trees. `102 planted`, `bases with a floor within 10 studs: 102/102`, parts `+4184`.
 - Rustle now fires: `[Trees] rustle 1 ... burst 5 leaves, hp 100`. The old silence was `rustle.CFrame` on a Sound, which has no CFrame; the sound hangs on the canopy now.
 - Picture `captures/p104/04-leaf-burst.jpg`, brightness 80 of 255.
+
+## Pass 105 — one chibi builder from the Roster, proofs missing
+- `src/shared/Chibi.luau`: one function for all 43, two heads tall (2.05 studs, head 0.95), big low eyes with lashes and one highlight, blush, mitten hands, style hair, role prop, no Humanoid (welded to a hidden root). `GirlCardsClient` calls it for the shoulder chibi.
+- Client modules push as LocalScripts and cannot be required, so the builder lives in `ReplicatedStorage/Shared`.
+- NOT PROVEN: no turnaround, no 64 px strip, no shoulder shot, no frame time with a chibi. Studio Play would not start this pass; the stage pictures were empty and were deleted rather than shipped.
+- Card art folder and README exist; the image loader and the five-part card plate are not written.

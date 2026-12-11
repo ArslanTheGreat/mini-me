@@ -353,6 +353,10 @@
     {
       "title": "Pass 104: the forest stands on the ground",
       "detail": "Trees take X and Z from the old canopy, then find the floor with one ray from y 300 and a four-point flatness test. 102 planted, 102/102 bases within 10 studs of a floor, 4184 parts. Walking under a canopy now prints the rustle line and throws 5 leaves."
+    },
+    {
+      "title": "Pass 105: one chibi builder for all 43",
+      "detail": "Chibi.build reads only her Roster row: two heads tall at 2.05 studs, head 0.95, big low eyes with lashes and a highlight, blush bands, mitten hands, style hair, role prop, welded to a hidden root so she cannot die. Pictures are not taken yet."
     }
   ],
   "nature": [
@@ -565,8 +569,9 @@
     "pass 99: three walks with COUNT = 3 (the run gave COUNT = 1; my stand check gave up three times)",
     "pass 100: three walks, three saves (COUNT = 4); this line of work is frozen, rig kept",
     "pass 101: tree count (1379 vs 102), a close/grove/wide picture of a tree, and the rustle burst (attribute nil)",
-    "pass 102: close/grove picture of a tree (close shot is black), and the rustle burst (test character spawns with hp 0)"
+    "pass 102: close/grove picture of a tree (close shot is black), and the rustle burst (test character spawns with hp 0)",
+    "pass 105: every chibi picture (turnaround, 64 px strip with measured heights, shoulder shot, frame time). Studio Play would not start."
   ],
   "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
-  "content_hash": "dbab3d0a8f7b88ded57a125a1dc34f6cf0f1f7aa1945721b823aac50482b75d0"
+  "content_hash": "03d500eaa28d2339930129f5174e4067f5a9b54348aabf0d449c9c4b52a73255"
 }

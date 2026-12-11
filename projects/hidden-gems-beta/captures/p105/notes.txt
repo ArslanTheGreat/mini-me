@@ -1,0 +1,36 @@
+PASS 105 — THE ONE CHIBI BUILDER IS IN, THE PICTURES ARE NOT
+
+WHAT IS BUILT
+src/shared/Chibi.luau, one function `Chibi.build(parent, girl, cf, scale, anchored)`, and `Chibi.animate(model, seed)`.
+It reads her Roster row only: hair colour and style, cloth colour, family trim colour, skin, family colour for the iris
+and the prop by her role. No per-girl model anywhere. A 44th girl works by adding one row.
+
+Built to the numbers you gave:
+  total 2.05 studs: body from the feet to 1.10, head 0.95 sitting straight on it, no neck
+  head a ball as wide as it is tall, no chin, no cheekbones
+  eyes 0.36 tall (0.38 of the head), set low (0.09 of the head under the centre), gap 0.8 eye widths
+  each eye: white ball, coloured iris, black pupil, one big highlight, one clean lash bar above, tilted out
+  one soft blush band on each cheek, a short open smile, and no nose at all
+  plush torso (ball 0.86 x 0.80 x 0.70), one big cloth shape over it, high collar, thin family-colour trim
+  short fat arms with mitten hands, short fat legs, tiny feet, nothing thin
+  hair: cap and three fringe wedges, then her style: long (back mass + side lock), braid (braid + tie + lock),
+  tied (ponytail + tie + lock), short (side panel + lock), bob (two side panels + a lock that breaks the outline)
+  prop by role: cutter pickaxe, hauler sack, guard shield, healer bandage roll, scout spyglass, light-bearer lantern
+  no Humanoid: every part is welded to one invisible root, so she cannot fall, get stuck or die
+GirlCardsClient now calls this one builder for the shoulder chibi and welds her root to the player's root.
+
+HONEST MISS: THE PROOF PICTURES
+Studio Play refused to come up in the time this pass had: `play` returned "started" and the server and client
+datamodels never became available, so `Chibi.build` never ran in the world. I deleted the four stage pictures the
+earlier attempt took, because that stage was empty (`no Chibi module found`) and they would have been a lie.
+So none of the four proofs exist yet: no turnaround, no 64 px strip with measured heights, no shoulder shot,
+no frame time with a chibi in view. Nothing about how she looks is claimed here.
+
+ONE REAL BUG FOUND AND FIXED ON THE WAY
+Pushed client modules arrive as LocalScripts, not ModuleScripts, so `require` on them fails. The builder now lives in
+ReplicatedStorage/Shared/Chibi and GirlCardsClient requires it from there.
+
+CARD SIDE, PART DONE
+projects/hidden-gems-beta/assets/card-art/ exists with a README naming the files (`<id>.jpg`). Roblox cannot read a
+file from disk, so a finished file needs an image id before the card can draw it; the loader and the five-part plate
+(name, family and trade, rule, ability pill, one line, cream number oval) are NOT written yet.
