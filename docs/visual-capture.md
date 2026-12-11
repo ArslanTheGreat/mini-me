@@ -42,6 +42,11 @@ the environment, so no secret goes on the command line. The agent then runs:
 python3 scripts/playtest/mcp_http_bridge.py capture --out captures/start-screen --play --click-play
 ```
 
+More than one Studio window? Start the hub once with
+`py -3 scripts\playtest\studio_hub.py hub --tunnel`, then one
+`py -3 scripts\playtest\studio_hub.py start` per window, and add `--target <place id or name>`
+to every agent call. The full setup is in [`MULTI-STUDIO.md`](MULTI-STUDIO.md).
+
 Manual alternative, if you want two terminals:
 
 ```powershell

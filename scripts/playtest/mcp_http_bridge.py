@@ -20,6 +20,12 @@ The bridge speaks JSON-RPC 2.0 over ``POST /rpc`` and answers ``GET /health``. I
 MCP Streamable HTTP transport; it is the smallest thing that lets a remote caller reach the
 same tools Studio advertises. Calls are serialised, so one client at a time.
 
+Several Studio windows: one bridge per window, one registry, one hub in front. Every command
+here takes ``--target`` (place id, universe id, port or a name substring). With one window open
+and no target it goes there; with several open and no target it refuses and lists them.
+``sessions`` prints that list. ``studio_hub.py`` starts the bridges and the hub; see
+``docs/MULTI-STUDIO.md`` and the map at the top of ``studio_hub.py``.
+
 Security: the bridge can run Luau and drive Studio, and a tunnel makes it reachable from the
 internet. It binds 127.0.0.1 and refuses to start without a token. Keep the tunnel up only
 for the session, then stop both. ``save_place`` is allowed: it is Ctrl+S and never publishes.
@@ -50,6 +56,16 @@ from typing import Any
 PLAYTEST_DIR = Path(__file__).resolve().parent
 if str(PLAYTEST_DIR) not in sys.path:
     sys.path.insert(0, str(PLAYTEST_DIR))
+
+# Every request carries this header when a target was named, so one hub can route the call to
+# the matching bridge, and a directly-addressed bridge can refuse a call for another one.
+TARGET_HEADER = "X-Studio-Target"
+_TARGET = ""
+
+
+def set_target(value: str) -> None:
+    global _TARGET
+    _TARGET = (value or "").strip()
 
 from studio_mcp_capture import (  # noqa: E402
     DEFAULT_MCP,
@@ -160,14 +176,125 @@ return string.format("static=%d hidden=%s", count, tostring(workspace:FindFirstC
 
 
 # ------------------------------------------------------------------------- serve
+_PLACE_KEYS = ("placeid", "place_id", "place")
+_UNIVERSE_KEYS = ("universeid", "universe_id", "universe")
+_NAME_KEYS = ("placename", "place_name", "name", "displayname", "display_name")
+
+
+def _walk_info(value: Any, info: dict[str, str], depth: int = 0) -> None:
+    """Fill place id, universe id and name from free-form Studio state JSON."""
+    if depth > 6:
+        return
+    if isinstance(value, dict):
+        for key, item in value.items():
+            low = str(key).lower()
+            text = str(item) if isinstance(item, (str, int)) else ""
+            if text:
+                if low in _PLACE_KEYS and text.isdigit() and not info["place_id"]:
+                    info["place_id"] = text
+                elif low in _UNIVERSE_KEYS and text.isdigit() and not info["universe_id"]:
+                    info["universe_id"] = text
+                elif low in _NAME_KEYS and not info["name"] and len(text) < 120:
+                    info["name"] = text
+            if isinstance(item, (dict, list)):
+                _walk_info(item, info, depth + 1)
+    elif isinstance(value, list):
+        for item in value:
+            _walk_info(item, info, depth + 1)
+
+
+def parse_place_info(text: str) -> dict[str, str]:
+    """Best-effort identity of the open place from ``get_studio_state`` text."""
+    info = {"place_id": "", "universe_id": "", "name": ""}
+    try:
+        payload = json.loads(text)
+    except (json.JSONDecodeError, TypeError):
+        payload = None
+    if payload is not None:
+        _walk_info(payload, info)
+    for key, pattern in (
+        ("place_id", r"(?:placeId|place_id)\s*[:=]\s*\"?(\d{5,})"),
+        ("universe_id", r"(?:universeId|universe_id)\s*[:=]\s*\"?(\d{5,})"),
+        ("name", r"(?:placeName|displayName|place)\s*[:=]\s*\"([^\"\n]{1,120})\""),
+    ):
+        if info[key]:
+            continue
+        match = re.search(pattern, text or "")
+        if match:
+            info[key] = match.group(1).strip()
+    return info
+
+
 class Bridge:
     """Own the single stdio MCP process and serialise calls onto it."""
 
-    def __init__(self, client: StdioMCPClient, token: str) -> None:
+    def __init__(
+        self,
+        client: StdioMCPClient,
+        token: str,
+        port: int = 0,
+        studio: str = "",
+        place_id: str = "",
+        universe_id: str = "",
+        name: str = "",
+    ) -> None:
         self.client = client
         self.token = token
+        self.port = port
+        self.studio = studio
+        self.place_id = place_id
+        self.universe_id = universe_id
+        self.name = name
+        self.windows = 0
         self.lock = threading.Lock()
         self.tools: list[dict[str, Any]] = []
+
+    def public(self) -> dict[str, Any]:
+        """The identity this bridge reports on /health and /sessions."""
+        return {
+            "ok": True,
+            "port": self.port,
+            "place_id": self.place_id,
+            "universe_id": self.universe_id,
+            "name": self.name,
+            "windows": self.windows,
+            "tools": self.names(),
+        }
+
+    def describe(self) -> None:
+        """Ask Studio which place this window has open. Never fatal: flags still label it."""
+        try:
+            rows = studios_from_result(self.client.call_tool("list_roblox_studios", {}))
+        except (MCPError, OSError):
+            return
+        self.windows = len(rows)
+        if self.studio:
+            wanted = self.studio.lower()
+            rows = [
+                row
+                for row in rows
+                if wanted
+                in " ".join(
+                    str(row.get(key, "")) for key in ("name", "id", "studio_id")
+                ).lower()
+            ]
+        if rows and not self.name:
+            self.name = str(rows[0].get("name") or "")
+        if not rows:
+            return
+        studio_id = studio_id_of(rows[0])
+        if not studio_id:
+            return
+        try:
+            state = result_text(
+                self.client.call_tool("get_studio_state", {"studio_id": studio_id})
+            )
+        except (MCPError, OSError):
+            return
+        found = parse_place_info(state)
+        self.place_id = self.place_id or found["place_id"]
+        self.universe_id = self.universe_id or found["universe_id"]
+        self.name = self.name or found["name"]
 
     def start(self) -> None:
         self.client.start()
@@ -182,6 +309,7 @@ class Bridge:
                 "Studio MCP advertised no tools. Open Studio and turn on "
                 "Assistant > MCP Servers > 'Enable Studio as MCP server'."
             )
+        self.describe()
 
     def names(self) -> list[str]:
         return [str(tool.get("name", "")) for tool in self.tools]
@@ -228,14 +356,45 @@ def make_handler(bridge: Bridge) -> type[BaseHTTPRequestHandler]:
             self.end_headers()
             self.wfile.write(body)
 
+        def _target_problem(self) -> str:
+            """Refuse a call meant for a different window instead of acting on this one."""
+            target = (self.headers.get(TARGET_HEADER) or "").strip()
+            if not target:
+                return ""
+            info = bridge.public()
+            values = [
+                str(info.get(key) or "")
+                for key in ("place_id", "universe_id", "name", "port")
+            ]
+            wanted = target.lower()
+            if any(wanted == value.lower() for value in values if value):
+                return ""
+            if any(wanted in value.lower() for value in values if value):
+                return ""
+            listing = ""
+            try:
+                import studio_hub
+
+                rows = studio_hub.live_sessions(bridge.token, timeout=0.8)
+                listing = "\nOpen sessions:\n" + studio_hub.table(rows)
+            except (ImportError, OSError, ValueError):
+                pass
+            return (
+                f'target "{target}" is not this bridge (place={info.get("place_id") or "?"}, '
+                f'name={info.get("name") or "?"}, port={info.get("port")}).' + listing
+            )
+
         def do_GET(self) -> None:  # noqa: N802
-            if not self.path.startswith("/health"):
-                self._send(404, {"error": "use GET /health or POST /rpc"})
+            if not self.path.startswith(("/health", "/sessions")):
+                self._send(404, {"error": "use GET /health, GET /sessions or POST /rpc"})
                 return
             if not self._authorised():
                 self._send(401, {"error": "bad or missing token"})
                 return
-            self._send(200, {"ok": True, "tools": bridge.names()})
+            if self.path.startswith("/sessions"):
+                self._send(200, {"ok": True, "sessions": [bridge.public()]})
+                return
+            self._send(200, bridge.public())
 
         def do_POST(self) -> None:  # noqa: N802
             if not self.path.startswith("/rpc"):
@@ -243,6 +402,10 @@ def make_handler(bridge: Bridge) -> type[BaseHTTPRequestHandler]:
                 return
             if not self._authorised():
                 self._send(401, {"error": "bad or missing token"})
+                return
+            problem = self._target_problem()
+            if problem:
+                self._send(409, {"error": problem})
                 return
             length = int(self.headers.get("Content-Length") or 0)
             try:
@@ -278,7 +441,15 @@ def run_serve(args: argparse.Namespace) -> int:
         )
         return EXIT_BACKEND
     client = StdioMCPClient(args.mcp_cmd or DEFAULT_MCP, args.timeout)
-    bridge = Bridge(client, args.token)
+    bridge = Bridge(
+        client,
+        args.token,
+        port=args.port,
+        studio=args.studio or "",
+        place_id=args.place_id or "",
+        universe_id=args.universe_id or "",
+        name=args.name or "",
+    )
     try:
         bridge.start()
     except (MCPError, OSError) as exc:
@@ -296,6 +467,13 @@ def run_serve(args: argparse.Namespace) -> int:
         signal.signal(signal.SIGBREAK, request_stop)
 
     print(f"bridge: serving {len(bridge.tools)} Studio tools on http://{args.host}:{args.port}", flush=True)
+    print(
+        "bridge: window place={place} universe={universe} name={name}".format(
+            place=bridge.place_id or "?",
+            universe=bridge.universe_id or "?",
+            name=bridge.name or "(unnamed)",
+        )
+    )
     print("bridge: save_place is allowed (Ctrl+S, never publishes)")
     print("bridge: Ctrl+C stops it. Do not leave a public tunnel open.")
     worker = threading.Thread(target=server.serve_forever, name="bridge-http", daemon=True)
@@ -323,13 +501,16 @@ def run_serve(args: argparse.Namespace) -> int:
 # ----------------------------------------------------------------------- capture
 def rpc(url: str, token: str, method: str, params: dict[str, Any], timeout: float) -> Any:
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params})
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {token}",
+    }
+    if _TARGET:
+        headers[TARGET_HEADER] = _TARGET
     request = urllib.request.Request(
         url.rstrip("/") + "/rpc",
         data=body.encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {token}",
-        },
+        headers=headers,
     )
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
@@ -1328,6 +1509,10 @@ def build_parser() -> argparse.ArgumentParser:
         help=f"Studio MCP launcher (default: {DEFAULT_MCP.replace('%', '%%')})",
     )
     serve.add_argument("--timeout", type=float, default=600.0, help="per-call timeout in seconds")
+    serve.add_argument("--studio", default="", help="Studio name or id this window shows")
+    serve.add_argument("--place-id", default="", help="label the window when Studio does not")
+    serve.add_argument("--universe-id", default="", help="label the window when Studio does not")
+    serve.add_argument("--name", default="", help="label the window when Studio does not")
 
     check = sub.add_parser("check", help="verify a running bridge and list its Studio")
     check.add_argument(
@@ -1445,11 +1630,68 @@ def build_parser() -> argparse.ArgumentParser:
     clip.add_argument("--gap", type=float, default=1.2, help="seconds to wait after the Play click")
     clip.add_argument("--timeout", type=float, default=180.0, help="per-call timeout in seconds")
     clip.add_argument("--keep-playing", action="store_true", help="leave the playtest running")
+
+    sessions = sub.add_parser("sessions", help="list the Studio windows that answer now")
+    sessions.add_argument(
+        "--url",
+        default=os.environ.get("ROBLOX_MCP_BRIDGE_URL", ""),
+        help="hub or bridge base URL; defaults to ROBLOX_MCP_BRIDGE_URL",
+    )
+    sessions.add_argument(
+        "--token",
+        default=os.environ.get("ROBLOX_MCP_BRIDGE_TOKEN", ""),
+        help="shared secret; defaults to ROBLOX_MCP_BRIDGE_TOKEN",
+    )
+    sessions.add_argument("--json", action="store_true", help="print JSON instead of a table")
+
+    # Every call can name the window it wants. One target is enough for any number of windows.
+    for mode in ("check", "capture", "look", "preview", "clip"):
+        sub.choices[mode].add_argument(
+            "--target",
+            default="",
+            help="place id, universe id, port or name of the Studio window to use",
+        )
     return parser
+
+
+def run_sessions(args: argparse.Namespace) -> int:
+    """Delegate to the session listing in studio_hub, so there is one format."""
+    import studio_hub
+
+    argv = ["sessions", "--url", args.url, "--token", args.token or ""]
+    if getattr(args, "json", False):
+        argv.append("--json")
+    return studio_hub.main(argv)
+
+
+def resolve_url(args: argparse.Namespace) -> int | None:
+    """Fill in --url from the local registry when only --target was given."""
+    if args.url or not _TARGET:
+        return None
+    try:
+        import studio_hub
+
+        row = studio_hub.resolve(_TARGET)
+    except ImportError as exc:
+        print(f"cannot load studio_hub: {exc}", file=sys.stderr)
+        return EXIT_BACKEND
+    except Exception as exc:  # HubError carries the session list already
+        print(str(exc), file=sys.stderr)
+        return EXIT_BACKEND
+    args.url = studio_hub.local_url(row)
+    print(f"target {_TARGET}: {args.url}", file=sys.stderr)
+    return None
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    set_target(getattr(args, "target", ""))
+    if args.mode == "sessions":
+        return run_sessions(args)
+    if args.mode != "serve":
+        failed = resolve_url(args)
+        if failed is not None:
+            return failed
     if args.mode == "serve":
         return run_serve(args)
     if args.mode == "check":
