@@ -341,6 +341,10 @@
     {
       "title": "Pass 101: trees rebuilt from one deep path, with too many of them",
       "detail": "Every tree now comes from one function with roots, a tapered leaning trunk and bark ridges, two-level three-way forks, and a three-tone canopy with gaps. The run rebuilt 1379 trees instead of 102 because the leaf test caught bushes, and the close picture missed the tree."
+    },
+    {
+      "title": "Pass 102: the forest is 102 trees again",
+      "detail": "Selection limited to the three old canopy groups and parts over 5 studs, one tree per 26-stud cluster, stop at 102. 102 trees, 4185 parts, workspace 34552 -> 38737, plaza treeline 59.1 fps. The close picture is black and the rustle is unproven because the test character spawns dead."
     }
   ],
   "nature": [
@@ -552,8 +556,9 @@
     "pass 98: three walks and COUNT = 3 (the run gave COUNT = 5 with no successful stand)",
     "pass 99: three walks with COUNT = 3 (the run gave COUNT = 1; my stand check gave up three times)",
     "pass 100: three walks, three saves (COUNT = 4); this line of work is frozen, rig kept",
-    "pass 101: tree count (1379 vs 102), a close/grove/wide picture of a tree, and the rustle burst (attribute nil)"
+    "pass 101: tree count (1379 vs 102), a close/grove/wide picture of a tree, and the rustle burst (attribute nil)",
+    "pass 102: close/grove picture of a tree (close shot is black), and the rustle burst (test character spawns with hp 0)"
   ],
   "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
-  "content_hash": "0f82a86b216d5ebbae61b156587672face84561cebc14f187ba042a7a7be27a6"
+  "content_hash": "78bf132ae89e076ea9a8d715bbdc5972d0ab60031f7c36290ddf39a2e785a06f"
 }

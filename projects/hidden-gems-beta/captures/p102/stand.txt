@@ -1,0 +1,8 @@
+tried 8 trees, standing: 0
+24,66,-212 floor 72 landed 24,73,-212 (off 1) hp 0
+-239,60,364 floor 60 landed -239,61,364 (off 1) hp 0
+186,14,503 floor 20 landed 186,21,503 (off 1) hp 0
+204,16,267 floor 17 landed 204,18,267 (off 1) hp 0
+-96,44,482 floor 45 landed -96,46,482 (off 1) hp 0
+-247,38,139 floor 38 landed -247,39,139 (off 1) hp 0
+-444,20,274 floor 21 landed -444,22,274 (off 1) hp 0

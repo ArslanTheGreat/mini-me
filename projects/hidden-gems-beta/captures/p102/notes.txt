@@ -1,0 +1,32 @@
+PASS 102 NUMBERS (from the run)
+  [Trees] pass 102: 0 old trees removed, 0 old canopies restored, 102 trees built, 15 old canopies hidden, 4185 new parts, 0.10 s
+  [Trees] count check: parts with Tree in the name or the tag 832 -> 4207, workspace parts 34552 -> 38737 (change +4185)
+  [Forms] trees: 102 rebuilt gnarled, 367 old canopy or trunk parts hidden, 2052 new parts   (pass 60, unchanged)
+  plaza treeline high quality: 119 frames in 2.01 s = 59.1 fps, mean 16.9 ms
+
+WHAT CHANGED FOR THE COUNT
+- The pass 101 trees are gone: the whole HG_TreeDepth folder is destroyed by its parent folder at the start of every build.
+- Selection is now only the three old canopy groups (Foliage, HG_Giant_Trees, HG_TreeSpots), only parts over 5 studs across,
+  green, and not named trunk, branch, bough or root. One tree per 26-stud cluster, and the loop stops at 102.
+- Old canopies hidden: 15 this run (the other 367 were already hidden by pass 60). They carry HG_HidBy = TreeDepth so a later
+  pass can put them back.
+- Bushes and hedges: pass 101 hid 7946 leaf parts. The restore loop in this build puts back any part marked HG_HidBy that is
+  still at transparency 1. It reported 0 restored because the Play session had already restarted from the saved place, so
+  nothing from pass 101 was left to restore. The rule is in the code and did not have to fire.
+
+PICTURE CHECKS (printed before each shot)
+  close: camera 4769,50,845, nearest tree base 4757,40,836 at 18.0 studs
+  mid:   camera 4799,55,866, nearest tree base 4757,40,836 at 53.8 studs
+  wide:  camera 4019,18,700 at the plaza, tree clusters in the treeline behind: 60
+  BUT: 01-tree-close.jpg is black. The camera sits inside the cliff, the scene is a silhouette and no tree can be read.
+  02-grove-mid.jpg was not inspected. The distance check passed and the picture still failed, so distance alone does not
+  prove the subject is in frame. The camera spot must be picked from open ground with a clear line to the trunk.
+
+RUSTLE: NOT PROVEN
+- The client now does the whole check itself: nearest canopy by HG_TreeBase within 9 studs, canopy part above the walker's
+  head, and either a non-zero MoveDirection or a real walk speed. On a hit it plays the soft tick, throws 5 leaves and prints
+  "[Trees] rustle N: walked under a canopy at x,y,z, burst 5 leaves".
+- It never printed. The reason is not the check: the test character spawns DEAD in this Studio session. Right after
+  LoadCharacter, before any tree or movement: "t1 hp 0 pos 3997,2,818", then t2 and t3 the same. At 58 different trees,
+  every placement came back hp 0, so no walk of any kind is possible and no rustle can fire.
+- So Tree_RustleAt is gone, the burst is on the client walk check as asked, and the proof waits on a living character.

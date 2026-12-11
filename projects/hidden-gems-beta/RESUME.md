@@ -874,3 +874,9 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - `TreeDepth.luau` builds every tree from one function (roots, tapered leaning trunk with bark ridges, two-level three-way forks, three-tone uneven canopy with gaps). Old leaf parts hidden, not deleted: 7946.
 - Run: `1379 trees, 55692 new parts` — my leaf detection caught bushes and hedges, so the count is 14x the 102 asked for. Plaza high quality: 59.7 fps, 16.8 ms.
 - The close picture shows the village stall, not a tree, and the rustle never fired (`Tree_RustleAt = nil`). Both must be fixed next pass.
+
+## Pass 102 — count fixed to 102; pictures and rustle still open
+- Selection narrowed to the three old canopy groups, parts over 5 studs, one tree per 26-stud cluster, stop at 102. `1379 -> 102` trees, `+4185` parts, workspace `34552 -> 38737`. Frame time at the plaza treeline, high quality: 59.1 fps, 16.9 ms.
+- Old canopies carry `HG_HidBy = TreeDepth` and the build restores any part it hid that is still at transparency 1.
+- FAIL: `01-tree-close.jpg` is black (camera inside the cliff). A distance check is not a framing check.
+- FAIL: the rustle never fired because the test character spawns dead (`hp 0` at spawn, `hp 0` at all 58 trees, right after `LoadCharacter`). No walk is possible in this session, so the burst cannot be proven.

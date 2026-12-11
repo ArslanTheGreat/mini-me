@@ -1,0 +1,3 @@
+close: camera 4769.0,50.0,845.0, nearest tree base 4757,40,836 at 18.0 studs (need under 30)
+mid: camera 4799.0,55.0,866.0, nearest tree base 4757,40,836 at 53.8 studs (need under 30)
+wide: camera 4019,18,700 at the plaza, tree clusters in the treeline behind: 60

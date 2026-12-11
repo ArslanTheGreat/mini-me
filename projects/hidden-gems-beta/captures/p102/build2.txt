@@ -1,0 +1,3 @@
+[Trees] pass 102: 0 old trees removed, 0 old canopies restored, 102 trees built, 15 old canopies hidden, 4185 new parts, 0.10 s
+[Trees] count check: parts with Tree in the name or the tag 832 -> 4207, workspace parts 34552 -> 38737 (change +4185)
+trees=102 grove=4757,43,836 neighbours=4
