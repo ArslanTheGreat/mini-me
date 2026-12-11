@@ -671,3 +671,11 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - The close shot shows the real bright surfaces: a pale ceiling slab and a pale floor at about value 250. The room is also big (61 x 27 x 75 studs) with a 7 stud shaft.
 - Folk swing pictures exist but are not proof: the folk read as very large figures and the HUD labels are visible.
 - Phone shots still not taken.
+
+## Pass 73 — ray, not name
+
+- Ray casts from the vault camera name the real parts: `VillageCavern.Tier_vault.Ceiling` (214,201,176 Concrete, 14x3x80), `Tier_vault.Wall` (214,201,176, 2.4x26x80), `Tier_vault.Floor` (132,130,124 Slate, 36x2x80). The ten brightest parts were all `Lantern` and `Lantern cage` at 255.
+- `src/server/VaultFix.luau` (new): recolours ceiling (60,60,64), walls (70,54,40), floor (62,58,54), lanterns (210,170,120 at 0.9 range 14), and any other part above 90. After: ten brightest are 210, so no 255 remains.
+- Also narrows the room to about 30 by 50 with pack walls, four props and beams, and sets the shaft to 4.5 studs wide.
+- Pictures `captures/p73/vault-fixed-wide.jpg` and `vault-fixed-close.jpg`. The cream ceiling and wall are gone. The floor still reads pale and a large pale slab sits at the left: neither is a `Tier_vault` child, so neither was touched. Next: ray-cast the floor again and read the full path of what is hit there.
+- Not done: the folk swing picture and the five phone shots.
