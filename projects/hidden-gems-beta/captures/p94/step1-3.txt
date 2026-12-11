@@ -1,0 +1,9 @@
+players=1 [Mundane_Lion(12141030203)] test account
+1 spawn 10 s: ground=1.0 saves 0 -> 0 drop=3.9 ZERO=true
+2 plaza 10 s: ground=0.6 saves 0 -> 0 drop=3.5 ZERO=true
+3 bench 10 s: ground=12.6 saves 0 -> 0 drop=15.7 ZERO=true
+4 vault floor 10 s: ground=8.2 saves 0 -> 0 drop=11.1 ZERO=true
+5 drop at cavern rim (4319,909): saves 0 -> 0 (0)
+6 drop at bridge (4360,1000): saves 0 -> 0 (0)
+7 drop at vault edge (4376,1135): saves 0 -> 0 (0)
+8 misfire plaza jump: saves 0 -> 0

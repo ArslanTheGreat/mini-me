@@ -824,3 +824,10 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - FallSave now remembers only ground under a standing foot, and after two saves in ten seconds moves the player to the nearest named ground.
 - The character still falls 116 studs at spawn (`drop=116.5 studs back to 4007,4,818`, 28 saves). The spawn floor is the fault, not FallSave. Named proofs and misfire checks not run.
 - Cut-and-close and the walking route scan not run.
+
+## Pass 94 — the falling bug was a stray spawn under the world
+
+- Three SpawnLocations; `Workspace.SpawnLocation` at 4019,-116,409 was enabled and under the map. Every respawn appeared 116 studs below the village and FallSave pulled it back: 66 saves. `FallSave.start()` now disables any spawn below y = -60: `[Spawn] stray spawns under the map: 1 disabled`.
+- Spawn floor has no holes: 3416 cells at 1 stud, 0 gaps, floor 0.6.
+- Four 10 s standing checks (spawn, plaza, bench, vault): saves 0 -> 0 each, drop 3.5–15.7 studs (settling).
+- The three drop proofs did not fire: my drop point was inside rock, not open air. Cut-and-close and the walking route scan not run.

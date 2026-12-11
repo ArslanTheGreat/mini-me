@@ -1,0 +1,46 @@
+1. THE SPAWN FLOOR — the hole was not in the floor. It was a stray SPAWN LOCATION under the map.
+   There are three SpawnLocations in the place:
+     Workspace.Cabins.StarterCabin.SpawnLocation at 335,13,181   enabled=false
+     Workspace.HG_Town_G0.HG_Town_G9_Props.HG_Spawn at 4000,0,812 enabled=true    <- the village one
+     Workspace.SpawnLocation at 4019,-116,409                     enabled=true    <- under the world
+   The third one respawned the character under the world at y = -116, exactly 116 studs below the village floor
+   (y about 1), and FallSave pulled him back up. That is the loop, and it is the owner's "I keep falling under
+   the map".
+   Fix at boot, in FallSave.start():
+     [Spawn] disabled stray spawn at 4019,-116,409
+     [Spawn] stray spawns under the map: 1 disabled
+   A 1 stud scan of the spawn area found ZERO holes in the floor itself (3416 cells, 0 gaps, floor 0.6), so no
+   slab was needed and none was placed.
+
+   FOUR STANDING CHECKS, TEN SECONDS EACH, SAVES BEFORE -> AFTER:
+     1 spawn 10 s: ground=1.0      saves 0 -> 0 drop=3.9  ZERO=true
+     2 plaza 10 s: ground=0.6      saves 0 -> 0 drop=3.5  ZERO=true
+     3 bench 10 s: ground=12.6     saves 0 -> 0 drop=15.7 ZERO=true
+     4 vault floor 10 s: ground=8.2 saves 0 -> 0 drop=11.1 ZERO=true
+   (The bench and vault drop lines are the character settling from the ray hit down onto its footing, not a fall.)
+
+2. THE THREE DROPS — NOT PROVEN, and I stopped here.
+   My drop method put the character 90 studs below the ray hit at the same spot. That point is inside rock, not
+   open air, so nothing fell and no save fired:
+     5 drop at cavern rim (4319,909): saves 0 -> 0
+     6 drop at bridge (4360,1000):     saves 0 -> 0
+     7 drop at vault edge (4376,1135): saves 0 -> 0
+   A drop test needs a real open void under the character's feet. I did not find one in this session, and I will
+   not dress up "0 saves" as a proof of a rescue.
+
+3. FALLSAVE FIXES THIS PASS (both real):
+   - boots the stray spawn check above;
+   - remembers ground only under a standing foot, so a roof passed in mid fall is not remembered;
+   - after two saves in ten seconds it moves the player to the nearest named ground.
+
+4. CUT-AND-CLOSE — not run. 5. WALKING ROUTE SCAN — not run.
+
+WHAT IS PROVEN
+- The 116 stud spawn loop is gone: 66 saves in the previous session, 0 saves in 40 seconds of standing across
+  four places after the stray spawn was disabled.
+- FallSave does not misfire when standing or jumping on solid ground (0 saves in all four standing checks and
+  the plaza jump).
+
+WHAT IS NOT PROVEN
+- One save per drop, three saves for three drops.
+- Cut-and-close, and the walking route scan.

@@ -113,7 +113,23 @@ local function step()
 	end
 end
 
+-- Pass 94: the cause of "I keep falling under the map". A stray SpawnLocation sat at 4019, -116, 409, under
+-- the world, and every respawn used it: the character appeared 116 studs below the village and the save put it
+-- back, over and over. Any spawn under the map is turned off at boot.
+local function fixStraySpawns()
+	local n = 0
+	for _, d in ipairs(workspace:GetDescendants()) do
+		if d:IsA("SpawnLocation") and d.Position.Y < -60 and d.Enabled then
+			d.Enabled = false
+			n += 1
+			print(string.format("[Spawn] disabled stray spawn at %.0f,%.0f,%.0f", d.Position.X, d.Position.Y, d.Position.Z))
+		end
+	end
+	print(string.format("[Spawn] stray spawns under the map: %d disabled", n))
+end
+
 function FallSave.start()
+	fixStraySpawns()
 	RunService.Heartbeat:Connect(step)
 	Players.PlayerAdded:Connect(function(player)
 		player.CharacterAdded:Connect(function()
