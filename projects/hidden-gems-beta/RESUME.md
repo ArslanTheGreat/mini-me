@@ -845,3 +845,8 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - FallSave checks its rescue destination with an overlap column and falls back to a named ground (code compiles, not seen firing).
 - The three walk-off falls did not run: my 16 stud search grid found 0 ground-touching-void pairs at town level, so there was nothing to walk off. The 513 pairs from pass 95 are real.
 - Plaza jump 0 -> 0; "Cloud climb" jump 0 -> 0; ramps, cut-and-close and the overlap route scan not run.
+
+## Pass 97 — pairs cached (311), three real falls, zero saves
+- `captures/voids/pairs.json`: 311 ground cells that touch a real void, 4 stud scan with overlap columns. No rescan needed again.
+- Three falls from the file all fell (−411, −400, −485) and none was saved: the stored `gy` was a roof top, so the character never stood and FallSave had no ground to return him to. COUNT = 0.
+- `tools/probe/p97falls.luau` now settles the character and checks `FloorMaterial ~= Air` before the walk. Not run yet.

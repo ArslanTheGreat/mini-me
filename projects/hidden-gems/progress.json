@@ -321,6 +321,10 @@
     {
       "title": "Pass 96: the ray rule is written down, and the save checks its landing ground",
       "detail": "Every later scan must test ground with an overlap column, because floors with CanQuery false are invisible to rays. FallSave now checks that the ground it returns a player to is real, and falls back to a named ground when it is not."
+    },
+    {
+      "title": "Pass 97: 311 ground-to-void pairs cached, three real falls, zero saves",
+      "detail": "A 4 stud overlap scan is now cached in captures/voids/pairs.json so no pass has to find the voids again. Three falls from that file all really fell, but the stored height was a roof top, so the character never stood and the save had no ground to return him to."
     }
   ],
   "nature": [
@@ -527,8 +531,9 @@
     "pass 93: the three fall proofs, the misfire checks, the cut-and-close proof and the walking route scan are all not run; the spawn floor drops the character in a loop",
     "pass 94: the three one-save drop proofs (my drop point was inside rock), the cut-and-close proof and the walking route scan",
     "pass 95: one save per drop (two of three drop points were not falls), the tree platform misfire, cut-and-close and the walking route scan",
-    "pass 96: the three walk-off falls (0 candidates at my 16 stud grid), the misfire set, cut-and-close and the overlap route scan"
+    "pass 96: the three walk-off falls (0 candidates at my 16 stud grid), the misfire set, cut-and-close and the overlap route scan",
+    "pass 97: the three saves (COUNT = 0, the stand height was a roof, not a floor)"
   ],
   "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
-  "content_hash": "b87ba8332c1411187595e3c05025f34b88202348c35a493c3fe119e41d6379ea"
+  "content_hash": "92b88a7b1afd9648717a33ef648de108e3beebfca07de4ac2d7d4fdc1f2add18"
 }

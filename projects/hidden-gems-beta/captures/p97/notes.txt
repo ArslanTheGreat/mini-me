@@ -1,0 +1,28 @@
+1. THE PAIRS ARE CACHED, as asked: captures/voids/pairs.json
+     scan 4 studs over x 3950..4450 z 700..1200: 14205 ground cells, 1671 void cells
+     ground cells touching a void: 311
+     pairs written = 311
+   Each entry is {"gx","gz","gy","vx","vz"}: the ground cell, its stored height, and the void cell it touches.
+   No later pass needs to scan for them again.
+
+2. THREE FALLS FROM THE FILE — all three really fell, none was saved. COUNT = 0.
+     fall 1: stand 3962,12.0,1128  void 3962,1132  fell=true (lowest -411.1 from -90.0)  save=false  0 -> 0
+     fall 2: stand 4042,12.0,1128  void 4042,1132  fell=true (lowest -400.0 from -218.6)  save=false  0 -> 0
+     fall 3: stand 4138,12.0,1124  void 4142,1124  fell=true (lowest -485.3 from -374.0)  save=false  0 -> 0
+     [FallSave] ready: drop of 40 studs, fade of 1 s, cooldown 2 s, 8 spot names
+   No `[FallSave] save #N` line. The count is 0, not 3.
+
+3. WHY IT FAILED, and it is my height, not the save.
+   The stand heights read -90.0, -218.6 and -374.0 BEFORE the walk. The character was already far below the
+   stored ground (gy = 12) when MoveTo started: the stored gy is the top of the highest part in the overlap
+   column, and over these cells that top is a roof, not a floor. He was placed above a roof, fell through the
+   hollow under it, and never stood. FallSave only remembers ground under a standing foot, so it had nothing to
+   return him to. That is the whole missing piece.
+
+4. REJECTED PAIRS, named as asked (from the file):
+   - ground 3950,1136 y=0.0: ground is not above y 0
+   - ground 3950,1160 y=0.0: ground is not above y 0
+
+5. NEXT STEP, exact: stand the character, wait for FloorMaterial ~= Air, and only then read the ground under the
+   root and let it walk. tools/probe/p97falls.luau now does that (compile checked, 0 syntax errors) but the run
+   was not made: it needs one more session and I ran out of room in this pass.
