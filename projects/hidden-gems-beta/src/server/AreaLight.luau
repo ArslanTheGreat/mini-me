@@ -91,15 +91,15 @@ function Light.start()
 
 	-- one dim baseline, cool above, so nothing is evenly filled
 	Lighting.ClockTime = 19.0
-	Lighting.Brightness = 0.45
-	Lighting.Ambient = Color3.fromRGB(24, 24, 32)
-	Lighting.OutdoorAmbient = Color3.fromRGB(22, 24, 34)
+	Lighting.Brightness = 0.22
+	Lighting.Ambient = Color3.fromRGB(16, 16, 22)
+	Lighting.OutdoorAmbient = Color3.fromRGB(14, 16, 24)
 	Lighting.FogEnd = 1200
 	Lighting.FogColor = Color3.fromRGB(52, 54, 62)
 	if Lighting:FindFirstChildOfClass("Atmosphere") then
 		local atmo = Lighting:FindFirstChildOfClass("Atmosphere")
-		atmo.Density = 0.17
-		atmo.Haze = 0.7
+		atmo.Density = 0.08
+		atmo.Haze = 0.5
 	end
 
 	-- 1. the street: warm pools under the lanterns that are already there, dark between them

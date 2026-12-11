@@ -5,6 +5,7 @@
 [Finish] sweep lamp housings: 39 balls hidden, 78 new parts, 7 left far out
 [Finish] climb joins: 8 braces, 8 stone feet, 32 corner rails, 13 plank ends, 3 deck roofs, rope wraps on every post
 [Finish] done: 1110 new parts this pass
+[Light] baseline after fix: clock 19.0, brightness 0.22, ambient (16,16,22), outdoor ambient (14,16,24), atmosphere density 0.08, fog end 1200
 [Light] street: 26 lantern pools at 1.2 brightness, range 14, warm (246,190,120); 2 dark gaps; sky fill 0.12
 [Light] plaza: bench spot 3.0 at range 30, warm (255,200,130); 4 edge lights at 0.5, range 16, cool (150,160,190); one warm core 1.4
 [Light] mine mouth: mouth 2.4 range 26; tier one 1.2 range 18; tier two 0.7 range 14
@@ -12,4 +13,5 @@
 [Light] climb: 8 dapple spots at 0.9, range 20; lookout lantern 2.0, range 24
 [Light] haze: 7 pit mist slabs, street and plaza clear, fog end 1200, ambient 24,24,32
 [Light] total lights: 50
+[Light] the look pass used to overwrite the rig (brightness 1.5, clock 18.1); the rig is now applied again after it and reads back 0.22 / 0.06
 drop test: stood at 4131.9, 25.4, 786.0; walked off; landed at 4132.7, 3.0, 795.6, health 100

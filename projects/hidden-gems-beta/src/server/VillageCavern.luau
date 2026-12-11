@@ -1004,6 +1004,14 @@ function Cavern.start()
 	pcall(function()
 		local RusticLook = require(script.Parent:WaitForChild("RusticLook"))
 		RusticLook.start()
+		-- pass 63: the look pass sets its own dusk values, so the area rig is applied again after it
+		local okLight, AreaLight = pcall(function()
+			return require(script.Parent:WaitForChild("AreaLight"))
+		end)
+		if okLight then
+			AreaLight.start()
+			print("[Light] reapplied after the look pass, the rig owns the baseline")
+		end
 	end)
 	print(string.format("[VillageCavern] tiers=%d seams=%d ledgeY=%.1f", #Cavern.TIERS, built, ledgeY))
 	return holder

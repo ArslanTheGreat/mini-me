@@ -570,3 +570,7 @@ Part B, `src/server/AreaLight.luau` (new):
 Proof in `captures/p63/`: before-night and after-night at street, plaza, cave mouth and bottom tier; after-dome; after-climb-dusk; after-lookout-night; numbers.txt.
 
 Known gaps: the capped domes read as stepped slate bands, not a smooth cone; the mine camera sits inside rock at the lower tiers unless the camera is put on the player; watch circles and marker parts from the game UIs appear in some shots.
+
+### Pass 63, follow up on the light baseline
+- Bug found in Play: `RusticLook` runs after `AreaLight` in `VillageCavern` and overwrote the rig with brightness 1.5 and clock 18.1, which made the night shots flat. The rig is now started a second time after the look pass and reads back brightness 0.22, ambient 0.06. Night shots retaken.
+- The bottom tier picture could not be framed: the camera at that depth sits inside rock. The rig is there (4 lanterns at 0.6, seam core at 2.6) but it is not proved by a picture.
