@@ -1,0 +1,6 @@
+[Motion] NPC work loops: 0 ()            <- no Motor6D "Right Shoulder" and no anchored arm found on the nine Person_ models
+[Motion] creature idle: 2 (Girl_miner, Girl_fighter)   <- the two hidden girl models, not the real creatures
+[Motion] animated parts: water 6, wind 52, fire 6, cast 3, total 67
+[Photo] on, 235 things hidden
+[Light] seam glow raised from 2.6 to 6.0, range 16 -> 26 for the bottom tier shot
+bottom tier finding: the y -120 floor at x 3960..4240, z 460..620 is open ground with grass and sky, not a mine tier

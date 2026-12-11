@@ -112,9 +112,101 @@ local function tick(t)
 	end
 end
 
+
+-- ---------------------------------------------------------------- the cast
+-- Nine townsfolk, each with a work loop on the same slow tick. The arms are driven through their
+-- Motor6D transforms, so nothing fights the rig and nothing is sent over the network.
+local cast = {}
+local creatures = {}
+
+local ROLE = {
+	smith = { joint = "Right Shoulder", amp = 0.55, speed = 3.2 },
+	fisher = { joint = "Left Shoulder", amp = 0.4, speed = 1.6 },
+	well_keeper = { joint = "Left Shoulder", amp = 0.3, speed = 1.2 },
+	shopkeeper = { joint = "Right Shoulder", amp = 0.25, speed = 1.0 },
+	sweeper = { joint = "Right Shoulder", amp = 0.45, speed = 2.0 },
+	queue_one = { joint = "Right Shoulder", amp = 0.15, speed = 0.8 },
+	queue_two = { joint = "Left Shoulder", amp = 0.15, speed = 0.7 },
+	walker_one = { joint = "Right Shoulder", amp = 0.35, speed = 1.4 },
+	walker_two = { joint = "Left Shoulder", amp = 0.35, speed = 1.5 },
+	sitter = { joint = "Right Shoulder", amp = 0.1, speed = 0.5 },
+}
+
+local function collectCast()
+	for _, f in ipairs(workspace:GetChildren()) do
+		if f.Name == "TownFolk" then
+			for _, m in ipairs(f:GetChildren()) do
+				if m:IsA("Model") then
+					local role = string.lower(m.Name)
+					local cfg = nil
+					for key, c in pairs(ROLE) do
+						if string.find(role, key) then
+							cfg = c
+							break
+						end
+					end
+					cfg = cfg or { joint = "Right Shoulder", amp = 0.2, speed = 1.0 }
+					local joint = nil
+					for _, d in ipairs(m:GetDescendants()) do
+						if d:IsA("Motor6D") and d.Name == cfg.joint then
+							joint = d
+							break
+						end
+					end
+					if joint then
+						table.insert(cast, { model = m, joint = joint, base = joint.Transform, cfg = cfg, phase = math.random() * 6 })
+					else
+						-- no motor: turn the arm part itself, if it is anchored
+						local arm = m:FindFirstChild("RightUpperArm") or m:FindFirstChild("LeftUpperArm")
+						if arm and arm:IsA("BasePart") and arm.Anchored then
+							table.insert(cast, { model = m, part = arm, base = arm.CFrame, cfg = cfg, phase = math.random() * 6 })
+						end
+					end
+				end
+			end
+		end
+	end
+	for _, m in ipairs(workspace:GetDescendants()) do
+		if m:IsA("Model") and m:FindFirstChildOfClass("Humanoid") and not string.find(m.Name, "Person_") then
+			local root = m:FindFirstChild("HumanoidRootPart") or m:FindFirstChild("Head") or m.PrimaryPart
+			if root and root:IsA("BasePart") and root.Anchored then
+				table.insert(creatures, { part = root, base = root.CFrame, phase = math.random() * 6 })
+			end
+		end
+	end
+	local names = {}
+	for _, c in ipairs(cast) do
+		table.insert(names, c.model.Name)
+	end
+	print(string.format("[Motion] NPC work loops: %d (%s)", #cast, table.concat(names, ", ")))
+	local cnames = {}
+	for _, c in ipairs(creatures) do
+		table.insert(cnames, c.part.Parent.Name)
+	end
+	print(string.format("[Motion] creature idle: %d (%s)", #creatures, table.concat(cnames, ", ")))
+end
+
+local function tickCast(t)
+	for _, c in ipairs(cast) do
+		local s = math.sin(t * c.cfg.speed + c.phase)
+		if c.joint and c.joint.Parent then
+			c.joint.Transform = c.base * CFrame.Angles(s * c.cfg.amp, 0, 0)
+		elseif c.part and c.part.Parent then
+			c.part.CFrame = c.base * CFrame.Angles(s * c.cfg.amp, 0, 0)
+		end
+	end
+	for _, c in ipairs(creatures) do
+		if c.part.Parent then
+			c.part.CFrame = c.base * CFrame.new(0, math.sin(t * 1.4 + c.phase) * 0.12, 0)
+				* CFrame.Angles(0, math.sin(t * 0.6 + c.phase) * 0.12, 0)
+		end
+	end
+end
+
 task.spawn(function()
 	task.wait(3)
 	collect()
+	collectCast()
 	print(string.format("[Motion] animated parts: water %d, wind %d, fire %d, cast %d, total %d",
 		used.water, used.wind, used.fire, used.cast, #moving))
 	local order = {}
@@ -131,5 +223,6 @@ task.spawn(function()
 		end
 		t0 = now
 		tick(now)
+		tickCast(now)
 	end)
 end)

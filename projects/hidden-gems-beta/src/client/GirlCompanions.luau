@@ -139,6 +139,13 @@ local function buildChibi(girl, big)
 		end
 		local t = os.clock() - t0
 		local bob = math.sin(t * 1.9) * 0.05 * scale
+		-- blink now and then, and look around slowly
+		for _, d in ipairs(model:GetChildren()) do
+			if d:IsA("BasePart") and d.Name == "Chibi eye" then
+				local blink = (math.sin(t * 0.7) > 0.985) and 0.15 or 1
+				d.Size = Vector3.new(0.07 * scale, 0.1 * scale * blink, 0.05 * scale)
+			end
+		end
 		local base2 = r2.CFrame * CFrame.new(out, 2.35 + bob, 0) * CFrame.Angles(0, math.rad(-90), 0)
 		model:PivotTo(base2)
 	end)
@@ -270,6 +277,14 @@ task.spawn(function()
 			return
 		end
 		local t = os.clock() - t0
+		-- the card breathes, and only a met girl's card does
+		for i, c in ipairs(cards) do
+			local girl = girlById(c.girlId)
+			if girl and girl.met then
+				local breathe = 1 + math.sin(t * 1.1 + i) * 0.012
+				c.gui.Size = UDim2.fromScale(2.6 * breathe, 3.9 * breathe)
+			end
+		end
 		for i, c in ipairs(cards) do
 			local target = r.CFrame * (OFFSETS[i] or OFFSETS[1])
 			local bob = CFrame.new(0, math.sin(t * 1.5 + i) * 0.12, 0)

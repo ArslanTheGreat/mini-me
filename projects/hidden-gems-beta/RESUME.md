@@ -609,3 +609,13 @@ Part B:
 Proof in `captures/p65/`: mine-mouth, mine-tier-one, mine-tier-two, mine-bottom, mine-deep-well, mine-map.txt.
 
 Known gaps: the bottom tier picture is still dark and does not show the seam cores lit; the find labels are world BillboardGuis, so they still appear in the mine pictures; the cast count is 1 head, so NPC work loops and creature idle motion are not done; no video clips were recorded, only stills.
+
+## Pass 66 — motion, photo mode, HUD, and what the deep tier really is
+
+- `src/client/PhotoModeClient.luau` (new): P hides every billboard, find label, prompt, name tag and ScreenGui, and P again restores them. Print: `[Photo] on, 235 things hidden`.
+- `src/client/WorldMotionClient.luau`: added a cast pass. It found 0 NPC work loops: the nine `Person_` models have no Motor6D named "Right Shoulder" and no anchored arm, so nothing could be driven. Creature idle found 2 models, and both are the hidden girl models, not the real creatures.
+- `src/client/GirlCompanions.luau`: the party card breathes (1.2% size pulse) and only for a met girl; the chibi blinks and bobs.
+- `src/client/HudClient.luau` (new): one bar with Shards, Glimmer, Lumen (only when held), the claim trickle and the party card row; button pops on SWING, CARDS, QUALITY, BAG, GEMS, PARTY, MAP, SHOP, SET; BENCH and DEEP WELL panels in plain words with costs and what happens when you cannot afford it.
+- The HUD bar overlaps the existing "NEXT: THE VAULT" strip at the top left. That is a real overlap and it needs moving next pass.
+- Deep tier: the seam light was raised from 2.6 to 6.0 (range 16 to 26) for the shot. The shot shows the three seam cores lit, but it also shows grass, boulders and sky: the y -120 floor at x 3960..4240, z 460..620 is open ground, not a mine tier. The mine map measured floors, not rooms, and this is the limit of that method.
+- Proof in `captures/p66/`: hud-full, hud-photo, bottom-tier, notes.txt.
