@@ -204,13 +204,13 @@ local function swingArm(breaking: boolean, trail: Color3)
 		trailPart.CFrame = (root :: BasePart).CFrame * CFrame.new(0.8, 0.5, -3.4)
 		trailPart.Color = if breaking then Color3.fromRGB(255, 255, 255) else trail
 		trailPart.Material = Enum.Material.Neon
-		trailPart.Transparency = 0.25
+		trailPart.Transparency = 0.18
 		trailPart.Anchored = true
 		trailPart.CanCollide = false
 		trailPart.CanQuery = false
 		trailPart.Parent = workspace
-		TweenService:Create(trailPart, TweenInfo.new(0.22), { Transparency = 1, Size = Vector3.new(0.1, 2.2, 7.4) }):Play()
-		task.delay(0.26, function()
+		TweenService:Create(trailPart, TweenInfo.new(0.42), { Transparency = 1, Size = Vector3.new(0.1, 2.2, 7.4) }):Play()
+		task.delay(0.55, function()
 			trailPart:Destroy()
 		end)
 	end

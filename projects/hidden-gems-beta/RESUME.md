@@ -247,3 +247,29 @@ Not done:
 - Real 1280x720 HUD photo, same blocker as pass 46: the bridge cannot resize the Studio window. `docs-720p.md` holds Master's step (Test tab -> Device -> 1280x720 -> Play).
 - Water sound is a looped built-in swim clip, not a waterfall recording.
 - Lantern flicker and plant sway cannot be proven by a still; only the frames and the code show it.
+
+## Pass 48 - the town people
+
+Code:
+- `src/server/TownFolk.luau` (new, ModuleScript, started from `VillageCavern` after `BibleSweep`): nine people built the way the Deep Well girls are built - anchored parts in R6 proportions, face, hair, hat, apron / hammer / broom / lantern, name plaque and a line. No Humanoid, no seam attribute, no creature attribute, so the pickaxe cannot target them and the creature counts never see them. All parts `CanCollide = false`, so they cannot block a door or a path.
+- One 10 Hz loop drives pose, walk, look-at and the bubble. A person turns to face the nearest player inside 12 studs and shows the bubble inside 11 studs.
+- Walkers follow two round loops with a floor check at every waypoint, and each waypoint arrival is printed.
+- Name plaques and bubbles are small surface boards on the head, not BillboardGuis: billboards do not draw in this Studio client at all, while surface text does.
+- Placement: each standing person is checked with a 2.4 x 4.2 x 2.4 clearance box and moved around a short ring until clear.
+
+Numbers (Studio play):
+- 9 people, 280 parts: Marlow (shop), Ida and Nell (queue), Sedge (well), Bram (forge), Toby and Rowe (walkers), Pip (sweeper), Ottilie (sitter).
+- Clearance `clear true` for all nine; nearest doorway 111, 114, 116, 119, 134, 152, 153, 228 and 303 studs.
+- Loops: Toby 4100,800 -> 4140,800 -> 4140,770 -> 4100,770; Rowe 4000,806 -> 4060,806 -> 4060,782 -> 4000,782.
+- Lines, all 12 words or less: "Tools and lanterns, all of it good." / "I have been waiting all morning." / "One lantern is all I need." / "Dust wakes the Deep Well." + "Girls come out and fight beside you." / "Cores for me, better picks for you." / "Fine day for walking about." / "The falls are loud today." / "Somebody has to keep this street clean." / "Good spot to watch the well."
+
+Pass 47 gaps closed:
+- Swing trail lasts 0.42 s now and is photographed in the air (`trail-air-0`).
+- The water loop is muted (`Volume = 0`): a swim clip at 0.55 speed does not read as a waterfall, so it stays silent until a real water asset is allowed.
+
+Captures `captures/pass48/`: shopkeeper-close, shop-queue, queue-close, queue-two, well-keeper, smith, toby-a/b, rowe-a/b, pip-a/b, ottilie-a/b, trail-air-0..3, trail-0..3.
+
+Not done:
+- The look-at is shown by the person facing the camera in the close frames, but no frame pair proves the turn over time.
+- Name plaques are small and sit under the HUD bar in close frames.
+- Real 1280x720 HUD photo still needs Master's Device step in `docs-720p.md`.

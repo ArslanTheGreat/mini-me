@@ -285,7 +285,7 @@ local function buildFalls()
 	sound.Name = "WaterLoop"
 	sound.SoundId = "rbxasset://sounds/action_swim.mp3"
 	sound.Looped = true
-	sound.Volume = 0.7
+	sound.Volume = 0 -- muted: a looped swim clip does not read as a waterfall, and uploads are not allowed
 	sound.PlaybackSpeed = 0.55
 	sound.RollOffMode = Enum.RollOffMode.InverseTapered
 	sound.RollOffMaxDistance = 240
