@@ -1,0 +1,9 @@
+spot=sable at 4034,-18,768
+t=0.5 pos=4034,-25,768 dist=6.5 spots=43 ticks=0 met=1 hp=100 state=Enum.HumanoidStateType.Freefall
+t=1.0 pos=4034,-83,768 dist=65.0 spots=43 ticks=0 met=1 hp=100 state=Enum.HumanoidStateType.Freefall
+t=1.5 pos=4034,-198,768 dist=179.6 spots=43 ticks=0 met=1 hp=100 state=Enum.HumanoidStateType.Freefall
+t=2.0 pos=4034,-363,768 dist=344.9 spots=43 ticks=0 met=1 hp=100 state=Enum.HumanoidStateType.Freefall
+t=2.5 no character ticks=0 met=1
+t=5.5 pos=4016,-112,410 dist=370.2 spots=43 ticks=0 met=1 hp=100 state=Enum.HumanoidStateType.Running
+metBefore=1 metAfter=1
+verdict a: tick count 0, the watcher is not running

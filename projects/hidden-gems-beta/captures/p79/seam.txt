@@ -1,0 +1,17 @@
+stand=4341,-28,909 seam=Shard1
+t=0.5 pos=4006,4,815 hp=100 state=Enum.HumanoidStateType.Running creatures=0 near=
+t=1.0 pos=4006,4,815 hp=100 state=Enum.HumanoidStateType.Running creatures=0 near=
+t=1.5 pos=4006,4,815 hp=100 state=Enum.HumanoidStateType.Running creatures=0 near=
+t=2.0 pos=4006,4,815 hp=100 state=Enum.HumanoidStateType.Running creatures=0 near=
+t=2.5 pos=4006,4,815 hp=100 state=Enum.HumanoidStateType.Running creatures=0 near=
+t=3.0 pos=4006,4,815 hp=100 state=Enum.HumanoidStateType.Running creatures=0 near=
+t=3.5 pos=4006,4,815 hp=100 state=Enum.HumanoidStateType.Running creatures=0 near=
+t=4.0 pos=4006,4,815 hp=100 state=Enum.HumanoidStateType.Running creatures=0 near=
+t=4.5 pos=4006,4,815 hp=100 state=Enum.HumanoidStateType.Running creatures=0 near=
+t=5.0 pos=4006,4,815 hp=100 state=Enum.HumanoidStateType.Running creatures=0 near=
+t=5.5 pos=4006,4,815 hp=100 state=Enum.HumanoidStateType.Running creatures=0 near=
+t=6.0 pos=4006,4,815 hp=100 state=Enum.HumanoidStateType.Running creatures=0 near=
+t=6.5 pos=4006,4,815 hp=100 state=Enum.HumanoidStateType.Running creatures=0 near=
+t=7.0 pos=4006,4,815 hp=100 state=Enum.HumanoidStateType.Running creatures=0 near=
+t=7.5 pos=4006,4,815 hp=100 state=Enum.HumanoidStateType.Running creatures=0 near=
+t=8.0 pos=4006,4,815 hp=100 state=Enum.HumanoidStateType.Running creatures=0 near=

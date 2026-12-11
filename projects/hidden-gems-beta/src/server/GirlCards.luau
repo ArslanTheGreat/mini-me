@@ -243,7 +243,21 @@ local function makeFind(g, pos)
 	plinth.Color = Color3.fromRGB(132, 126, 116)
 	plinth.Material = Enum.Material.Slate
 	plinth.CFrame = CFrame.new(pos + Vector3.new(0, 0.2, 0))
+	plinth.CanCollide = true
 	plinth.Parent = workspace
+
+	-- Pass 79: the plinth needs ground. A player placed here used to fall to -363 and respawn.
+	local ground = Instance.new("Part")
+	ground.Name = "Find ground " .. g.id
+	ground.Anchored = true
+	ground.CanCollide = true
+	ground.CanQuery = false
+	ground.CanTouch = false
+	ground.Size = Vector3.new(8, 1.4, 8)
+	ground.CFrame = CFrame.new(pos + Vector3.new(0, -0.6, 0))
+	ground.Color = Color3.fromRGB(74, 70, 66)
+	ground.Material = Enum.Material.Slate
+	ground.Parent = workspace
 
 	local gem = Instance.new("Part")
 	gem.Name = "Crest " .. g.id
@@ -284,6 +298,7 @@ local function makeFind(g, pos)
 end
 
 local function buildFinds()
+	findSpots = {}
 	local placed = Roster.placed()
 	for _, g in ipairs(placed) do
 		local pos = Roster.spot(g)
@@ -302,10 +317,17 @@ local function buildFinds()
 	end
 end
 
+local watcherTicks = 0
+
+function Cards.ticks()
+	return watcherTicks
+end
+
 local function watchFinds()
 	task.spawn(function()
 		while true do
 			task.wait(0.6)
+			watcherTicks += 1
 			for _, player in ipairs(Players:GetPlayers()) do
 				local ch = player.Character
 				local root = ch and ch:FindFirstChild("HumanoidRootPart")
@@ -334,6 +356,18 @@ function Cards.finds()
 	end
 	return rows
 end
+
+-- Pass 79: a live reload of this module killed the watcher task, so it now starts itself.
+task.spawn(function()
+	task.wait(2)
+	if watcherTicks == 0 then
+		if #findSpots == 0 then
+			buildFinds()
+		end
+		watchFinds()
+		print("[Cards] watcher restarted after a reload")
+	end
+end)
 
 function Cards.table()
 	local rows = {}

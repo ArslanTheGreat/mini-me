@@ -1,0 +1,20 @@
+1. WRITING INSTEAD OF PRINTING
+src/server/DebugProbe.luau writes every sample into a folder of StringValues under workspace
+(HG_Log_walkup, HG_Log_seam, HG_Log_wallet), one per half second: "t=1.5 pos=... hp=... state=...".
+Probe.dump() reads them back in order.
+
+2. THE WALK-UP — it works, and here is the file: walkup-good.txt
+The player stood at (4034, -15, 768), 3.5 studs from Sable Vane's spot, hp 100, Running, for all 8 s.
+ticks climbed 0,0,0,0,0 then 1..10, which is the watcher starting at t=2.
+met went 1 -> 4 at t=3.0, the first watcher tick after the restart.
+So the answer is (a) for the first run: the watcher was not running after a reload; and once it restarted, the meet fired and stuck.
+Two fixes in GirlCards:
+  - watchFinds starts itself 2 s after the module loads, if it has not ticked.
+  - every plinth now has an 8 x 1.4 x 8 slate ground part, and the plinth itself is solid.
+Why the ground: the first file (walkup-early.txt) shows the player falling -25, -83, -198, -363 and the character removed. The plinth had no ground at all.
+
+3. THE SEAM — still open. seam.txt shows the player at (4006, 4, 815) from the first sample, with creatures=0, so the placement did not hold and there is no death to name.
+That position is next to the village spawn (4000, 0, 812), and it came from a respawn, not from my placement.
+So a second mover exists and I have not found it. The vault stand test was one; this is another.
+
+4. THE LOOP — not played.

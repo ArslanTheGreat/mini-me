@@ -716,3 +716,11 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - The real fault found: a live edit of GirlCards reloads the module and empties `findSpots`, so the watcher loops over nothing until a server restart. `Cards.finds()` now calls `buildFinds()` when the table is empty.
 - Walk-up still not proven: standing on Sable Vane's point left met at 1. The three `[Cards] met` lines in the log cannot be dated to this run.
 - Not done: the seam sampler and the loop.
+
+## Pass 79 — samples in a file, and the walk-up fires
+
+- `src/server/DebugProbe.luau` (new): writes every sample into StringValues under `HG_Log_*`, one per half second, and `Probe.dump()` reads them back.
+- Walk-up: **it works**. `captures/p79/walkup-good.txt` shows the player standing 3.5 studs from Sable Vane's spot for 8 s, `met 1 -> 4` at the first watcher tick after a restart.
+- Two real faults fixed in `GirlCards`: the watcher died on a live reload (it now starts itself), and the plinths had no ground (the player fell to -363 and the character was removed; every plinth now has an 8x1.4x8 slate ground part and is solid).
+- Seam: still open. `captures/p79/seam.txt` shows the player at (4006, 4, 815) from the first sample, so the placement did not hold; there is a second mover I have not found.
+- The loop was not played.

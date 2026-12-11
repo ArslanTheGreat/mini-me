@@ -1,0 +1,19 @@
+spot=sable at 4034,-18,768
+t=0.5 pos=4006,4,815 dist=59.1 spots=43 ticks=0 met=1 hp=100 state=Enum.HumanoidStateType.Running
+t=1.0 pos=4006,4,815 dist=59.1 spots=43 ticks=0 met=1 hp=100 state=Enum.HumanoidStateType.Running
+t=1.5 pos=4006,4,815 dist=59.1 spots=43 ticks=0 met=1 hp=100 state=Enum.HumanoidStateType.Running
+t=2.0 pos=4006,4,815 dist=59.1 spots=43 ticks=0 met=1 hp=100 state=Enum.HumanoidStateType.Running
+t=2.5 pos=4006,4,815 dist=59.1 spots=43 ticks=0 met=1 hp=100 state=Enum.HumanoidStateType.Running
+t=3.0 pos=4006,4,815 dist=59.1 spots=43 ticks=1 met=1 hp=100 state=Enum.HumanoidStateType.Running
+t=3.5 pos=4006,4,815 dist=59.1 spots=43 ticks=2 met=1 hp=100 state=Enum.HumanoidStateType.Running
+t=4.0 pos=4006,4,815 dist=59.1 spots=43 ticks=3 met=1 hp=100 state=Enum.HumanoidStateType.Running
+t=4.5 pos=4006,4,815 dist=59.1 spots=43 ticks=4 met=1 hp=100 state=Enum.HumanoidStateType.Running
+t=5.0 pos=4006,4,815 dist=59.1 spots=43 ticks=5 met=1 hp=100 state=Enum.HumanoidStateType.Running
+t=5.5 pos=4006,4,815 dist=59.1 spots=43 ticks=5 met=1 hp=100 state=Enum.HumanoidStateType.Running
+t=6.0 pos=4006,4,815 dist=59.1 spots=43 ticks=6 met=1 hp=100 state=Enum.HumanoidStateType.Running
+t=6.5 pos=4006,4,815 dist=59.1 spots=43 ticks=7 met=1 hp=100 state=Enum.HumanoidStateType.Running
+t=7.0 pos=4006,4,815 dist=59.1 spots=43 ticks=8 met=1 hp=100 state=Enum.HumanoidStateType.Running
+t=7.5 pos=4006,4,815 dist=59.1 spots=43 ticks=9 met=1 hp=100 state=Enum.HumanoidStateType.Running
+t=8.0 pos=4006,4,815 dist=59.1 spots=43 ticks=10 met=1 hp=100 state=Enum.HumanoidStateType.Running
+metBefore=1 metAfter=1
+verdict b: distance above 14
