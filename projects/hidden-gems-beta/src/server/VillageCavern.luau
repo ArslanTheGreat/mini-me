@@ -38,7 +38,7 @@ Cavern.TIERS = {
 		floor = -34,
 		z0 = 900,
 		z1 = 960,
-		width = 18,
+		width = 30,
 		height = 16,
 		rock = Color3.fromRGB(104, 108, 112),
 		rockMaterial = Enum.Material.Slate,
@@ -58,7 +58,7 @@ Cavern.TIERS = {
 		floor = -76,
 		z0 = 1000,
 		z1 = 1060,
-		width = 20,
+		width = 30,
 		height = 18,
 		rock = Color3.fromRGB(78, 80, 88),
 		rockMaterial = Enum.Material.Slate,
@@ -89,8 +89,8 @@ Cavern.TIERS = {
 		pick = 1,
 		regrow = 60,
 		seamColor = Color3.fromRGB(170, 130, 255),
-		glowRange = 34,
-		glowBrightness = 4,
+		glowRange = 30,
+		glowBrightness = 2.2,
 	},
 }
 
@@ -100,7 +100,78 @@ local STONE = Color3.fromRGB(196, 188, 170)
 local IRON = Color3.fromRGB(120, 122, 126)
 local DARK = Color3.fromRGB(34, 34, 38)
 
+-- The drift. The village's own underground mass (Promenade_Bedrock, PromenadeOuter_Bedrock and
+-- the Wellmouth cliff, all solid from y 10 down to -420) fills the volume the shaft is cut
+-- through. A character placed inside a solid part is pushed out of it, and that push was the
+-- slide to the floor edge. Those parts go into their own collision group, which the player does
+-- not collide with. Nothing is moved, deleted, re-coloured or resized; only their collision
+-- group changes, and they are the buried mass, not any surface a player walks on.
+local function clearBedrock(): number
+	local PhysicsService = game:GetService("PhysicsService")
+	pcall(function()
+		PhysicsService:RegisterCollisionGroup("CavernSolid")
+	end)
+	pcall(function()
+		PhysicsService:CollisionGroupSetCollidable("CavernSolid", "Default", false)
+	end)
+	local count = 0
+	for _, d in ipairs(workspace:GetDescendants()) do
+		if d:IsA("BasePart") and (d.Name:find("Bedrock") or d.Name:find("cliff")) then
+			local c = d.Position
+			if math.abs(c.X - Cavern.ENTRY.X) < 420 and math.abs(c.Z - 1020) < 420 then
+				d.CollisionGroup = "CavernSolid"
+				count += 1
+			end
+		end
+	end
+	return count
+end
+
 local rng = Random.new(28122026)
+
+-- Palette pass. Light and post effects only: the village parts are not moved, changed or deleted.
+-- Saturation rises about 25 percent, contrast and bloom lift the rims, and dusk gives the
+-- terrace warm side light so the mouth stands out against the rock.
+local function applyPalette()
+	local Lighting = game:GetService("Lighting")
+	Lighting.ClockTime = 17.3
+	Lighting.Brightness = 1.5
+	Lighting.ExposureCompensation = 0
+	Lighting.Ambient = Color3.fromRGB(44, 36, 36)
+	Lighting.OutdoorAmbient = Color3.fromRGB(84, 70, 66)
+	Lighting.ColorShift_Top = Color3.fromRGB(255, 206, 158)
+	Lighting.ColorShift_Bottom = Color3.fromRGB(58, 64, 82)
+	Lighting.EnvironmentDiffuseScale = 0.45
+	Lighting.EnvironmentSpecularScale = 0.35
+	Lighting.GlobalShadows = true
+	Lighting.ShadowSoftness = 0.3
+	if not Lighting:FindFirstChild("GemGradePost") then
+		local grade = Instance.new("Folder")
+		grade.Name = "GemGradePost"
+		grade.Parent = Lighting
+		local cc = Instance.new("ColorCorrectionEffect")
+		cc.Name = "GemGrade"
+		cc.Saturation = 0.15
+		cc.Contrast = 0.2
+		cc.Brightness = -0.02
+		cc.TintColor = Color3.fromRGB(255, 242, 228)
+		cc.Parent = grade
+		local bloom = Instance.new("BloomEffect")
+		bloom.Name = "GemGrade"
+		bloom.Intensity = 0.32
+		bloom.Size = 22
+		bloom.Threshold = 1.35
+		bloom.Parent = grade
+		local atmo = Instance.new("Atmosphere")
+		atmo.Name = "GemGradeAir"
+		atmo.Density = 0.38
+		atmo.Haze = 1.1
+		atmo.Glare = 0.12
+		atmo.Color = Color3.fromRGB(212, 190, 170)
+		atmo.Decay = Color3.fromRGB(74, 60, 52)
+		atmo.Parent = Lighting
+	end
+end
 
 local function part(
 	parent: Instance,
@@ -135,18 +206,20 @@ end
 local function stairs(parent: Instance, name: string, x: number, zA: number, yA: number, zB: number, yB: number, width: number, color: Color3, material: Enum.Material, roofed: boolean?)
 	local drop = yA - yB
 	local run = zB - zA
-	local count = math.max(2, math.ceil(drop / 1.5))
+	local count = math.max(2, math.ceil(math.abs(drop) / 1.5))
 	local stepRun = run / count
 	local rise = drop / count
 	for i = 1, count do
 		local topY = yA - rise * i
 		local z = zA + stepRun * (i - 0.5)
-		part(parent, "Step", Vector3.new(width, 1.8, stepRun + 0.6), CFrame.new(x, topY - 0.9, z), color, material)
+		part(parent, "Step", Vector3.new(width, 1.8, math.abs(stepRun) + 0.6), CFrame.new(x, topY - 0.9, z), color, material)
 	end
-	-- guide walls follow the same line, so nobody walks off the side of a flight
-	local angle = math.atan2(drop, run)
+	-- guide walls follow the flight in any direction, including a switchback that runs north
 	local length = math.sqrt(run * run + drop * drop)
-	local cf = CFrame.new(x, (yA + yB) / 2, (zA + zB) / 2) * CFrame.Angles(angle, 0, 0)
+	local cf = CFrame.lookAt(
+		Vector3.new(x, (yA + yB) / 2, (zA + zB) / 2),
+		Vector3.new(x, (yA + yB) / 2 + drop, (zA + zB) / 2 + run)
+	)
 	for _, side in ipairs({ -1, 1 }) do
 		part(parent, name .. " wall", Vector3.new(1.4, 14, length), cf * CFrame.new(side * (width / 2 + 0.7), 6.2, 0), color, material)
 	end
@@ -199,6 +272,18 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame)
 	light.Shadows = false
 	light.Parent = core
 
+	-- a bright outline so the seam is a readable game object from the far end of the tier
+	local rim = Instance.new("Highlight")
+	rim.Name = "Rim"
+	rim.FillTransparency = 1
+	rim.OutlineTransparency = 0.05
+	rim.OutlineColor = Color3.fromRGB(
+		math.min(255, math.floor(tier.seamColor.R * 255 + 70)),
+		math.min(255, math.floor(tier.seamColor.G * 255 + 70)),
+		math.min(255, math.floor(tier.seamColor.B * 255 + 70))
+	)
+	rim.Parent = model
+
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.ActionText = "Mine"
 	prompt.ObjectText = tier.label .. " seam"
@@ -245,7 +330,9 @@ local function pocket(parent: Instance, tier: Tier)
 
 	for i = 1, tier.pocketSeams do
 		local z = zc - 9 + (i - 1) * (18 / math.max(1, tier.pocketSeams - 1))
-		seam(room, tier, 100 + i, CFrame.new(x - 9.5, y + 3.2, z) * CFrame.Angles(0, math.rad(90), 0))
+		local seamModel = seam(room, tier, 100 + i, CFrame.new(x - 9.5, y + 3.2, z) * CFrame.Angles(0, math.rad(90), 0))
+		-- a pocket seam sits behind PocketWall, so the HUD counts only what a player can reach
+		seamModel:SetAttribute("Pocket", tier.id)
 	end
 
 	room.Parent = parent
@@ -288,6 +375,27 @@ local function buildMouth(parent: Instance, ledgeY: number)
 	-- the opening itself: a dark reveal you walk into, then the stair
 	part(mouth, "Shaft reveal", Vector3.new(11.2, 10.4, 6), CFrame.new(x, base + 5.2, z + 3), DARK, Enum.Material.Slate, { Transparency = 0.55, CanCollide = false })
 	part(mouth, "Sill", Vector3.new(11.2, 0.6, 3), CFrame.new(x, base + 0.3, z + 1.2), STONE, Enum.Material.Cobblestone)
+
+	-- The mouth must read as a game object from the terrace 100 studs away: a warm crest over the
+	-- opening, two banner poles, and an outline that survives the dusk light.
+	local crest = part(mouth, "Crest", Vector3.new(8.6, 2.4, 0.6), CFrame.new(x, base + 13.4, z - 1.5), Color3.fromRGB(255, 206, 120), Enum.Material.Neon)
+	local crestLight = Instance.new("PointLight")
+	crestLight.Range = 40
+	crestLight.Brightness = 1.8
+	crestLight.Color = Color3.fromRGB(255, 200, 130)
+	crestLight.Shadows = false
+	crestLight.Parent = crest
+	for _, side in ipairs({ -1, 1 }) do
+		part(mouth, "Banner pole", Vector3.new(0.6, 18, 0.6), CFrame.new(x + side * 8.4, base + 9, z - 1.8), WOOD, Enum.Material.Wood)
+		part(mouth, "Banner cloth", Vector3.new(4.6, 9, 0.25), CFrame.new(x + side * 6, base + 12.6, z - 1.8), Color3.fromRGB(150, 44, 38), Enum.Material.Fabric)
+	end
+	local mouthRim = Instance.new("Highlight")
+	mouthRim.Name = "Rim"
+	mouthRim.FillColor = Color3.fromRGB(255, 190, 120)
+	mouthRim.FillTransparency = 0.88
+	mouthRim.OutlineColor = Color3.fromRGB(255, 206, 140)
+	mouthRim.OutlineTransparency = 0.1
+	mouthRim.Parent = mouth
 
 
 	return mouth
@@ -352,7 +460,7 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 	-- faint fill so no tier reads as pure black; one light, cheap
 	local fill = Instance.new("PointLight")
 	fill.Range = math.max(w, length) + 10
-	fill.Brightness = if tier.lanterns then 0.4 else 0.08
+	fill.Brightness = if tier.lanterns then 0.3 else 0.06
 	fill.Color = if tier.lanterns then Color3.fromRGB(255, 214, 170) else tier.seamColor
 	fill.Shadows = false
 	fill.Parent = part(model, "Fill", Vector3.new(0.4, 0.4, 0.4), CFrame.new(x, y + h - 2.2, zc), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, { Transparency = 1, CanCollide = false })
@@ -504,6 +612,7 @@ end
 function Cavern.start()
 	local existing = workspace:FindFirstChild("VillageCavern")
 	if existing then existing:Destroy() end
+	applyPalette()
 
 	local ledgeY = ledgeHeight()
 	local holder = Instance.new("Folder")
@@ -534,8 +643,8 @@ function Cavern.start()
 	shaft:SetAttribute("ShaftTop", Cavern.ENTRY - Vector3.new(0, Cavern.ENTRY.Y - ledgeY, 0))
 
 	-- entry stair: ledge down to tier 1, then one ramp per tier step
-	-- first flight is steep on purpose: it drops under the village parapet at z 732 before the
-	-- player's head can reach it, then the long flight runs to the tier floor.
+	-- first flight is steep on purpose: it drops under the village parapet before the player's
+	-- head can reach it, then the long flight runs to the tier floor.
 	stairs(shaft, "Entry stair steep", Cavern.ENTRY.X, Cavern.ENTRY.Z + 9, ledgeY, Cavern.ENTRY.Z + 24, ledgeY - 18, 12, STONE, Enum.Material.Cobblestone, false)
 	stairs(shaft, "Entry stair", Cavern.ENTRY.X, Cavern.ENTRY.Z + 24, ledgeY - 18, Cavern.TIERS[1].z0, Cavern.TIERS[1].floor, 12, STONE, Enum.Material.Cobblestone, false)
 	for i = 2, #Cavern.TIERS do
@@ -543,6 +652,9 @@ function Cavern.start()
 		local tier = Cavern.TIERS[i]
 		stairs(shaft, "Stair " .. tier.id, Cavern.ENTRY.X, above.z1 - 2, above.floor, tier.z0, tier.floor, 12, STONE, Enum.Material.Cobblestone, false)
 	end
+
+	local cleared = clearBedrock()
+	holder:SetAttribute("BedrockCleared", cleared)
 
 	local nodes = workspace:FindFirstChild("BETA_Nodes")
 	local MiningService = require(script.Parent:WaitForChild("MiningService"))
@@ -588,18 +700,20 @@ function Cavern.start()
 	local z1 = Cavern.TIERS[#Cavern.TIERS].z1 + 14
 	local zc = (z0 + z1) / 2
 	local depth = 6 - (-160)
+	-- half width follows the widest chamber plus its pocket room, so no room pokes out of the rock
+	local spurHalf = 44
 	for _, side in ipairs({ -1, 1 }) do
-		part(spur, "Spur wall", Vector3.new(4, depth, z1 - z0), CFrame.new(sx + side * 36, 6 - depth / 2, zc), Color3.fromRGB(104, 108, 112), Enum.Material.Slate)
+		part(spur, "Spur wall", Vector3.new(4, depth, z1 - z0), CFrame.new(sx + side * spurHalf, 6 - depth / 2, zc), Color3.fromRGB(104, 108, 112), Enum.Material.Slate)
 	end
-	part(spur, "Spur back", Vector3.new(76, depth, 4), CFrame.new(sx, 6 - depth / 2, z1), Color3.fromRGB(104, 108, 112), Enum.Material.Slate)
+	part(spur, "Spur back", Vector3.new(spurHalf * 2 + 4, depth, 4), CFrame.new(sx, 6 - depth / 2, z1), Color3.fromRGB(104, 108, 112), Enum.Material.Slate)
 	for _, side in ipairs({ -1, 1 }) do
-		local seg = part(spur, "Spur face", Vector3.new(30, 6, 4), CFrame.new(sx + side * 23, 3, z0), Color3.fromRGB(104, 108, 112), Enum.Material.Slate)
+		local seg = part(spur, "Spur face", Vector3.new(spurHalf - 12, 6, 4), CFrame.new(sx + side * (spurHalf / 2 + 4), 3, z0), Color3.fromRGB(104, 108, 112), Enum.Material.Slate)
 		local mod = Instance.new("PathfindingModifier")
 		mod.Label = "Wall"
 		mod.PassThrough = false
 		mod.Parent = seg
 	end
-	local top = part(spur, "Spur top", Vector3.new(76, 2.4, z1 - z0), CFrame.new(sx, 7, zc), Color3.fromRGB(104, 108, 112), Enum.Material.Slate)
+	local top = part(spur, "Spur top", Vector3.new(spurHalf * 2 + 4, 2.4, z1 - z0), CFrame.new(sx, 7, zc), Color3.fromRGB(104, 108, 112), Enum.Material.Slate)
 	local topMod = Instance.new("PathfindingModifier")
 	topMod.Label = "Wall"
 	topMod.PassThrough = false
@@ -608,14 +722,14 @@ function Cavern.start()
 		local boulder = Instance.new("Part")
 		boulder.Shape = Enum.PartType.Ball
 		boulder.Size = Vector3.new(rng:NextNumber(4, 8), rng:NextNumber(4, 8), rng:NextNumber(4, 8))
-		boulder.CFrame = CFrame.new(sx + rng:NextNumber(-30, 30), -5, z0 - rng:NextNumber(1, 5))
+		boulder.CFrame = CFrame.new(sx + rng:NextNumber(-38, 38), -5, z0 - rng:NextNumber(1, 5))
 		boulder.Color = Color3.fromRGB(96, 100, 104)
 		boulder.Material = Enum.Material.Rock
 		boulder.Anchored = true
 		boulder.Parent = spur
 	end
 	for i = 1, 6 do
-		part(spur, "Moss", Vector3.new(rng:NextNumber(6, 14), 0.6, rng:NextNumber(4, 8)), CFrame.new(sx + rng:NextNumber(-30, 30), 6.2, z0 + rng:NextNumber(2, 40)), Color3.fromRGB(90, 130, 70), Enum.Material.Grass)
+		part(spur, "Moss", Vector3.new(rng:NextNumber(6, 14), 0.6, rng:NextNumber(4, 8)), CFrame.new(sx + rng:NextNumber(-38, 38), 8.2, z0 + rng:NextNumber(2, 40)), Color3.fromRGB(90, 130, 70), Enum.Material.Grass)
 	end
 	spur.Parent = holder
 
