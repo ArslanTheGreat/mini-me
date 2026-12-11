@@ -203,6 +203,16 @@ local function swingArm(breaking: boolean, trail: Color3)
 	end
 end
 
+-- Pass 91: the world's blow moves the arm and the pickaxe here too, so what you see is what hits the seam.
+local lastStamp = 0
+player:GetAttributeChangedSignal("Mine_SwingAt"):Connect(function()
+	local t = player:GetAttribute("Mine_SwingAt")
+	if type(t) == "number" and t ~= lastStamp then
+		lastStamp = t
+		swingArm(false, TOOL_TRAIL[pickTier()])
+	end
+end)
+
 local function swing()
 	if not canSwing then return end
 	local ch = player.Character

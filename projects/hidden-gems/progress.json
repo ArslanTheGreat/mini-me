@@ -297,6 +297,10 @@
     {
       "title": "Pass 90: no buttons on the game view",
       "detail": "Seven controls left the screen. A tap swings, Shift or the stick edge sprints, the bag holds the cards and the owner's board, and the settings panel holds one quality row with two states."
+    },
+    {
+      "title": "Pass 91: settings row and a real pickaxe in hand",
+      "detail": "The quality row now lives in the settings panel and shows the state in force. A five part pickaxe sits welded in his right hand at two tiers, and the arm swings on the same stamp as the blow; with no pick there is no model, just one line of text."
     }
   ],
   "nature": [
@@ -427,7 +431,8 @@
     "pass 85: placement lands at 0.0 studs at the seam and 4.4 at the vault; board mounts at walk 34 with base 16",
     "pass 87: mining pays 20 then 30 Shards with cores=2 in one run (chain.txt)",
     "pass 89: [Cards] reveal Mica Vale fires once, card pictured in captures/p89/02-cards.jpg",
-    "pass 90: 'left on the view: none' for SWING, SPRINT, BOARD, CARDS, BENCH, DEEP WELL and QUALITY"
+    "pass 90: 'left on the view: none' for SWING, SPRINT, BOARD, CARDS, BENCH, DEEP WELL and QUALITY",
+    "pass 91: settings panel found in SnipeHud and shown high and low; pickaxe built at tier 1, tier 4 and cleared at 0"
   ],
   "not_proven": [
     "Pass 1 was seen in Studio Play with the changed scripts injected through execute_luau, not from a Rojo sync of the built place, and the reveal shots were triggered by setting the LastFindEvent attribute on the local player: no vein was mined end to end in this session. The pickaxe still shows the previous uploaded mesh in game - the rebuilt GLBs are only in the repo until they are uploaded. The vein cluster and the rail were seen from one camera on Crown Isle only; no phone, console or multiplayer view.",
@@ -494,8 +499,9 @@
     "pass 87: the bench still reads cores=0 while the miner wrote 2; HUD strip, pickaxe model, control audit, chibi 64 px and the play-through are not done",
     "pass 88: the cut proof did not run because the character would not take a placement in that session; HUD strip, pickaxe and chibi 64 px not started",
     "pass 89: HUD strip, pickaxe model and chibi 64 px are not done",
-    "pass 90: no phone-size picture, no settings picture, pickaxe, chibi 64 px and the fall save are not done"
+    "pass 90: no phone-size picture, no settings picture, pickaxe, chibi 64 px and the fall save are not done",
+    "pass 91: no picture of the pick breaking a seam, and the fall save with the 4-stud route scan is not started"
   ],
   "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
-  "content_hash": "0f00dbfe87f7f5e84024e6608f048f3f2c9e04539f881d6cee4f00473ff73795"
+  "content_hash": "a236087e54c0ecdd1f2e7235a0db64ec22f9eaf5091d5e3247cec3d859563455"
 }

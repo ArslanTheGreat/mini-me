@@ -804,3 +804,9 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - Removed SWING, SPRINT, BOARD, CARDS, QUALITY, BENCH, DEEP WELL and the party row. Tap swings, Shift or stick-edge sprints, bag holds cards and the owner's board, settings holds the quality row, C and G keep their keys.
 - Proof: `left on the view: none`. Pictures `captures/p90/05-clean-left.jpg`, `02-bag-open.jpg`, `07-cards.jpg`.
 - Not done: a phone-size picture, the settings picture (panel parented too early), pickaxe, chibi, fall save.
+
+## Pass 91 — settings row done, pickaxe built, fall save not started
+
+- Settings: panel waits for `SnipeHud`, row paints from the real lighting. Pictures `captures/p91/01-settings-high.jpg` and `02-settings-low.jpg`.
+- Pickaxe: `PickaxeClient.luau`, five parts welded to the right hand, tiers 1 and 4, plain line at 0; `PhysicalMining.strike` stamps `Mine_SwingAt` and the client swings the arm on it. Pictures 03–06. A seam break in front of the camera is not proven (the strike returned false).
+- Fall save and the 4-stud route scan: not started.

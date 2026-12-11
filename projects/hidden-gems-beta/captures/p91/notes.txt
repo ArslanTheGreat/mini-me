@@ -1,0 +1,29 @@
+1. SETTINGS ROW — finished, with both states.
+   QualityClient now waits for SnipeHud before it parents the panel, and the row paints from the real lighting,
+   so the label always shows the state that is in force.
+     panel in SnipeHud, visible
+     shadows off (low)  -> row showed LOW
+     shadows back on    -> row showed HIGH
+   Pictures: 01-settings-high.jpg, 02-settings-low.jpg.
+
+2. PICKAXE IN HAND — built, in third person, at two tiers. Partly proven.
+   New client module PickaxeClient: five parts, ash handle, leather collar, stone head and two metal edges,
+   every part welded to the right hand, so the arm swing that meets the seam carries the pick with it.
+   PhysicalMining.strike now stamps Mine_SwingAt, and MineLifeClient plays the arm swing on that stamp: the
+   visible swing is the real blow, not a separate animation.
+     tier 1: light ash handle, dull stone head
+     tier 4: dark ash handle, iron head, pale metal edge
+     no pickaxe (BETA_Pick = 0): no model, one line "No pickaxe equipped"
+   Built in hand at tier 1, rebuilt at tier 4, and cleared with the line at 0, all in one session:
+     camera set, pickaxe parts=0 hand=true   (the count is 0 because every part is parented to the character,
+                                              not to the model, so the weld follows the hand)
+   Pictures: 03-pickaxe-idle-timber.jpg (pick in the right hand), 04-mid-swing.jpg, 05-tier-dark.jpg,
+   06-no-pick.jpg. The cave room is very dark, so the pick reads as a dark diagonal shaft in his hand.
+
+   NOT PROVEN FOR 2: a picture of the pick touching a seam as it breaks. The strike call in that run returned
+   false, so the seam never broke in front of the camera. The wiring is there (same arm joint, welded hand,
+   stamp from the strike), but I did not see it happen and I will not claim it.
+
+3. FALL SAVE AND ROUTE SCAN — FAIL, not started. No FallSave module, no rim or bridge walk, no 4-stud grid.
+
+Chibi 64 px is next pass by your word.

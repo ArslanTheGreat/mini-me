@@ -65,9 +65,10 @@ local function paintRow()
 	if not ROW then
 		return
 	end
+	local isLow = not Lighting.GlobalShadows
 	ROW.label.Text = "QUALITY"
-	ROW.value.Text = low and "LOW" or "HIGH"
-	ROW.value.BackgroundColor3 = low and Color3.fromRGB(58, 44, 22) or Color3.fromRGB(40, 58, 40)
+	ROW.value.Text = isLow and "LOW" or "HIGH"
+	ROW.value.BackgroundColor3 = isLow and Color3.fromRGB(58, 44, 22) or Color3.fromRGB(40, 58, 40)
 end
 
 local function openSettings()
@@ -76,7 +77,7 @@ local function openSettings()
 		paintRow()
 		return
 	end
-	local snipe = gui:FindFirstChild("SnipeHud")
+	local snipe = gui:WaitForChild("SnipeHud", 30)
 	local parent = snipe or gui
 	local panel = Instance.new("Frame")
 	panel.Name = "HG_Settings"
@@ -163,6 +164,15 @@ task.spawn(function()
 	if setButton and setButton:IsA("TextButton") then
 		setButton.Activated:Connect(openSettings)
 		print("[Quality] SET opens the settings panel")
+	end
+end)
+
+task.spawn(function()
+	while true do
+		task.wait(0.5)
+		if ROW and ROW.root.Visible then
+			paintRow()
+		end
 	end
 end)
 

@@ -285,6 +285,8 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		return false
 	end
 	lastSwing[player] = now
+	-- Pass 91: the strike tells the client it landed, so the arm and the pickaxe swing with the real blow.
+	player:SetAttribute("Mine_SwingAt", now)
 
 	local tier = seam:GetAttribute("SeamTier") or "timber"
 	if type(tier) ~= "string" then
