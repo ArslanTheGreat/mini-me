@@ -305,6 +305,10 @@
     {
       "title": "Pass 92: fall save built, cuts save at once, route scan paused",
       "detail": "A FallSave module returns a player to the ground he last stood on after a 40 stud drop, with a fade and one log line. A cut now saves the profile the moment it lands. The route scan ran twice and both floor guesses were wrong, so no gap count is claimed and every slab I made was removed."
+    },
+    {
+      "title": "Pass 93: FallSave runs and catches a 116 stud hole at spawn",
+      "detail": "FallSave starts with the world, keeps only ground under a standing foot, and returns a falling player to the last ground. Its first live run caught a 116 stud drop at the spawn point that repeats on every respawn."
     }
   ],
   "nature": [
@@ -505,8 +509,9 @@
     "pass 89: HUD strip, pickaxe model and chibi 64 px are not done",
     "pass 90: no phone-size picture, no settings picture, pickaxe, chibi 64 px and the fall save are not done",
     "pass 91: no picture of the pick breaking a seam, and the fall save with the 4-stud route scan is not started",
-    "pass 92: fall save not proven (the owner was in the place), no trustworthy route gap count, cut save not proven, pick picture not taken"
+    "pass 92: fall save not proven (the owner was in the place), no trustworthy route gap count, cut save not proven, pick picture not taken",
+    "pass 93: the three fall proofs, the misfire checks, the cut-and-close proof and the walking route scan are all not run; the spawn floor drops the character in a loop"
   ],
   "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
-  "content_hash": "585e45bc0c9f61d700f41e8201d6c8efb58667b13ec470e7c3a5a234cec01ed3"
+  "content_hash": "817e6894d09ee245d77191dcdb0a83f4e799bcbb087b1787b0d97a1de1ccb47c"
 }

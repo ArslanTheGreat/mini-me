@@ -817,3 +817,10 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - Route scan run twice; both floor guesses were wrong, so no gap count is proven. 1052 slabs I made were all removed (`RouteFilled parts left in the place: 0`). `RouteScan.luau` now refuses to fill a region over a third gaps.
 - `CuttingHouse.cut` saves the profile at once with `[Cutting] saved after cut: …`; proof deferred.
 - Rule for later passes: check `players=` and never touch a character that is not the test one.
+
+## Pass 93 — FallSave runs, but the spawn floor drops the character 116 studs in a loop
+
+- Fixed my own boot bug: `FallSave.start()` was inside the Hoverboard pcall; it now has its own pcall and prints `[FallSave] ready`.
+- FallSave now remembers only ground under a standing foot, and after two saves in ten seconds moves the player to the nearest named ground.
+- The character still falls 116 studs at spawn (`drop=116.5 studs back to 4007,4,818`, 28 saves). The spawn floor is the fault, not FallSave. Named proofs and misfire checks not run.
+- Cut-and-close and the walking route scan not run.

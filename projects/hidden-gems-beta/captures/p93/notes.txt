@@ -1,0 +1,28 @@
+0. GROUND RULE: the owner was out, so the place was restarted. Every run printed the player list first:
+     players=1 [Mundane_Lion(12141030203)]
+   That is the test account. No other player was in the place.
+
+1. FALLSAVE — RUNNING, BUT THE SAVE IS FIRING IN A LOOP AT SPAWN, AND THAT IS THE WHOLE RESULT.
+   Started first time with a bug of mine: my boot edit put FallSave.start() inside the Hoverboard pcall, so a
+   raise there skipped it. Fixed: `pcall(function() require("FallSave").start() end)`, and it now prints
+     [FallSave] ready: drop of 40 studs, fade of 1 s, cooldown 2 s, 8 spot names
+   Then the first live run printed 28 saves in a row:
+     [FallSave] save #1 Mundane_Lion spot=village spawn drop=116.5 studs back to 4005,4,818
+     ... #28 the same, all at village spawn, all 116.5 studs
+   Two fixes: only ground under a standing foot is remembered (a roof passed in mid fall is not), and after two
+   saves in ten seconds the player goes to the nearest named ground.
+   The loop did not stop: the character lands at y about 4, drops to about -112 within a second, is saved to
+   y 4 again, and repeats. So the spawn point itself has a hole under it, about 116 studs deep, and FallSave is
+   doing exactly what it was told, many times.
+     [FallSave] save #23 Mundane_Lion spot=village spawn drop=116.5 studs back to 4007,4,818
+     [FallSave] save #24 Mundane_Lion spot=deep well (safe ground) drop=116.5 studs back to 4080,5,700
+     [FallSave] save #26 ...
+   NOT PROVEN: the three named proofs (cavern rim, bridge gap, vault floor edge) and the zero-save misfire
+   checks. My test character never stood still long enough to run them: it is stuck in the spawn drop loop.
+   The next fix is the spawn floor, not FallSave.
+
+2. CUT AND CLOSE — not run. The session was spent on the spawn loop and never reached a cut.
+
+3. ROUTE SCAN BY WALKING — not run. Same reason: no stable character to drive.
+
+I did not count the loop saves as proofs. A save that fires 28 times at one spot is a bug signal, not a result.
