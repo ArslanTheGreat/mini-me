@@ -25,15 +25,15 @@ passed is the kept picture.
 Camera for the close shot: 4067,51,780 looking at the trunk at 4072,37,790, 8 to 12 studs back.
 For comparison, the pass 102 pictures measure mean 10, 12, 11 and 37: they were black.
 
-3. RUSTLE: STILL NOT PROVEN, AND NOW I KNOW WHY
+3. RUSTLE: STILL NOT PROVEN. THE WALKER FALLS THROUGH THE FOREST FLOOR
 The client walk check no longer uses server values. On every Heartbeat it measures how far the root actually moved
 in that frame and calls anything over 3 studs a second a walk, then checks for a canopy base within 9 studs and a
 canopy part above the head.
-It still never printed, and the walk happened with hp 100. The reason is geometry, not the check: at the tree
-nearest the plaza (4072,37,790) the floor under it is y 3, so the canopy cluster sits at y 57, 54 studs above the
-walker's head. The trees do not stand on that ground. A scan of all 99 tree bases found no floor within 10 studs of
-the base, and no canopy with a floor 6 to 18 studs under it.
-So the forest that pass 101 built floats above the ground plane near the plaza. Until a tree stands on ground a
-player can reach, "walk under a canopy" cannot happen and the rustle can never fire. That is the blocker.
-
-FRAME TIME: plaza treeline, high quality: 120 frames in 2.01 s = 59.6 fps, mean 16.8 ms.
+Runs at a canopy 6 studs over a floor (scan result: LOWCANOPY 25.0,81.0,-211.9 gap 6.0, tree base 24,66,-212):
+  placed at 25,84,-211.9 -> placed ok, hp 100 at 25.0,83.0,-211.9
+  walk -> hp 100 at 34.5,59.9,-210.1, walked 5.7 studs, a fall and not a walk
+  rustle lines: NONE, 04 brightness mean 41
+So the floor the overlap scan found does not hold the character: he falls straight down past the tree base at y 66
+and keeps going. The same happened at the tree nearest the plaza (base 37, floor 3, canopy 57). The forest stands
+over open space, not over ground a player can stand on. No walk-under test can pass until the trees have walkable
+ground under them; that is the blocker, and it is a world problem, not a test problem.

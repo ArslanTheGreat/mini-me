@@ -13,3 +13,11 @@ done
 started
 LOWCANOPY 25.0,81.0,-211.9 gap 6.0 partY 87.0
 low canopy at 25.0,81.0,-211.9, 6.0 studs above the floor
+placed at the low canopy: hp 100 at 25.0,83.0,-211.9
+walk: hp 100 at 25.5,75.4,-214.8 leaves 5 ... NONE
+  04 brightness mean 39 centre sd 39
+done
+standing at 26.0,78.1,-212.0 hp 100 | this canopy base 24.0,66.0,-212.0
+walk: hp 100 walked 5.7 studs to 34.5,59.9,-210.1 leaves 4 ... NONE
+  04 brightness mean 41 centre sd 21
+done
