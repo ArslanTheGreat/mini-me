@@ -708,3 +708,11 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - Seam: the character is replaced within 3 s of being placed at (4347,-30,909)+(-6,2,0). Killer not identified; the 6 s sampler failed to parse, so there is no health trace. Mine floor is at y -34, so it is not a fall.
 - Walk-up: `GirlCards.watchFinds` runs on the server every 0.6 s, radius 14, over all 43 spots, and is started from `Cards.start()`. It fired in the pass 76 session (Sable Vane, Ines Marrow, Tamsin Vell met at the bottom of the mine) but not at the vault centre now. The stored spot positions and the visible `Find` plinth parts disagree: `Find sable` is a part at (4034,-18,768), but Sable Vane was met at the bottom of the mine.
 - Next: print the stored `findSpots` positions against the part positions, and find what kills a player at the seam.
+
+## Pass 78 — the spot table says the data was never wrong
+
+- `Cards.finds()` added to GirlCards, and `src/server/FindTruth.luau` prints one row per girl: id, name, check position, `Find <id>` position, distance, which is right.
+- Result: 43 girls, **0 of 43 disagree**, every distance 0.2 studs. The check and the plinths use the same points.
+- The real fault found: a live edit of GirlCards reloads the module and empties `findSpots`, so the watcher loops over nothing until a server restart. `Cards.finds()` now calls `buildFinds()` when the table is empty.
+- Walk-up still not proven: standing on Sable Vane's point left met at 1. The three `[Cards] met` lines in the log cannot be dated to this run.
+- Not done: the seam sampler and the loop.

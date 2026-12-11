@@ -1,0 +1,17 @@
+1. THE SPOT TABLE — the two lists agree.
+[Find] before: 43 girls
+  sable | Sable Vane | check (4034, -18, 768) | part (4034, -18, 768) | 0.2 studs | check
+  orla | Orla Quill | check (4124, 23, 786) | part (4124, 23, 786) | 0.2 studs | check
+  ines | Ines Marrow | check (4039, -18, 768) | part (4039, -18, 768) | 0.2 studs | check
+  ... all 43 rows the same shape ...
+[Find] before: 0 of 43 plinths disagree with the check
+[Find] rebuilt 43 plinths at the check positions, hid 0 plinths that disagreed
+So my pass 77 line "the data is wrong" was wrong. The check and the plinths use the same points, within 0.2 studs.
+The real fault: a live edit of GirlCards reloads the module, which empties `findSpots`, and the watcher then loops over nothing. Nothing rebuilds it until the server restarts.
+Fix: `Cards.finds()` now calls `buildFinds()` when the table is empty, so a reload heals itself.
+2. WALK-UP PROOF — NOT PROVEN.
+Stood on Sable Vane's check point (4034, -18, 768). After 2.5 s: met 1 (Mica Vale). It did not fire.
+The log does hold three lines, "[Cards] met Sable Vane at the bottom of the mine", plus Ines Marrow and Tamsin Vell, but I cannot prove they came from this run: LogService history carries over between play sessions in Studio.
+3. THE SEAM DEATH — not measured. My 6 s sampler was rejected as unparseable, and I did not get a working one in.
+4. THE LOOP — not played.
+Picture: 01-walkup-reveal.jpg, taken while standing on the plinth with no reveal showing.

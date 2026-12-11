@@ -322,6 +322,19 @@ local function watchFinds()
 	end)
 end
 
+-- Pass 78: the find spots are the one source of truth. Anything that draws a plinth reads this.
+function Cards.finds()
+	-- a live reload of this module clears the table, so refill it before anyone reads it
+	if #findSpots == 0 then
+		buildFinds()
+	end
+	local rows = {}
+	for _, f in ipairs(findSpots) do
+		table.insert(rows, { id = f.girl.id, name = f.girl.name, pos = f.pos, gem = f.gem })
+	end
+	return rows
+end
+
 function Cards.table()
 	local rows = {}
 	for _, g in ipairs(Roster.all) do
