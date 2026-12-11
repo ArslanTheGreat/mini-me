@@ -10,7 +10,7 @@ local RunService = game:GetService("RunService")
 
 local Guidance = {}
 
-local DUST_ATTR = "DW_Dust"
+local DUST_ATTR = "DW_Shards"
 local PULL_ATTR = "DW_Pulls"
 
 -- The opening chain: five steps, in this order, and no way to skip one.
@@ -46,9 +46,9 @@ local STEPS = {
 		spot = "dark",
 	},
 	{
-		key = "fifty_dust",
-		title = "EARN 50 DUST",
-		line = "Every seam pays Gem Dust. The Deep Well asks 50.",
+		key = "fifty_Shards",
+		title = "EARN 50 SHARDS",
+		line = "Every seam pays Shards. The Deep Well asks 50.",
 		goal = 50,
 		reward = 25,
 		beam = "well",
@@ -174,7 +174,7 @@ local function haveOf(s, step): number
 		return math.min(s.breaks, step.goal)
 	elseif step.key == "dark_tier" then
 		return math.min(s.dark, 1)
-	elseif step.key == "fifty_dust" then
+	elseif step.key == "fifty_Shards" then
 		return math.min(s.earned, step.goal)
 	elseif step.key == "first_girl" then
 		return math.min(s.pulls, 1)
@@ -216,7 +216,7 @@ local function publish(player: Player)
 		setIf(player, "Q_Title", step.title)
 		setIf(player, "Q_Line", step.line)
 		setIf(player, "Q_Prog", haveOf(s, step) .. " of " .. step.goal)
-		setIf(player, "Q_Reward", "+" .. step.reward .. " dust")
+		setIf(player, "Q_Reward", "+" .. step.reward .. " Shards")
 		setIf(player, "Q_Accepted", s.accepted)
 		setIf(player, "Q_Where", step.where)
 		setIf(player, "Q_Beam", if s.accepted then step.beam else "")
@@ -261,7 +261,7 @@ local function reportLine(player: Player): string
 		table.insert(bits, string.format("%s %d/%d %s%s", task.key, math.min(slot.have, task.goal), task.goal,
 			wordsLeft(left), if slot.paid then " paid" else ""))
 	end
-	return string.format("[Guide] %s | %s | counts breaks=%d dust=%d pulls=%d kills=%d", player.Name, head,
+	return string.format("[Guide] %s | %s | counts breaks=%d Shards=%d pulls=%d kills=%d", player.Name, head,
 		s.breaks, s.earned, s.pulls, s.kills)
 		.. " | " .. table.concat(bits, " | ")
 end
@@ -277,7 +277,7 @@ local function award(player: Player, s, index: number)
 	if well then
 		local total = well.addDust(player, step.reward)
 		s.lastDust = player:GetAttribute(DUST_ATTR) or s.lastDust
-		print(string.format("[Guide] %s step %d %s paid %d dust, dust now %d", player.Name, index, step.key, step.reward, total))
+		print(string.format("[Guide] %s step %d %s paid %d Shards, Shards now %d", player.Name, index, step.key, step.reward, total))
 	end
 end
 
@@ -411,7 +411,7 @@ local function payDaily(player: Player)
 			if well then
 				local total = well.addDust(player, task.reward)
 				s.lastDust = player:GetAttribute(DUST_ATTR) or s.lastDust
-				print(string.format("[Guide] %s finished field work %s, paid %d dust, dust now %d", player.Name, task.key, task.reward, total))
+				print(string.format("[Guide] %s finished field work %s, paid %d Shards, Shards now %d", player.Name, task.key, task.reward, total))
 			end
 		end
 	end

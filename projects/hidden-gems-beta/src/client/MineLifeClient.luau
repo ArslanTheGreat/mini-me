@@ -1,6 +1,6 @@
 -- StarterPlayerScripts/BetaClient/MineLifeClient
 -- The small health bar in the bottom left, and the swing. The server owns damage, the health
--- value and the dust; this file only draws the bar and sends the swing.
+-- value and the Shards; this file only draws the bar and sends the swing.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")

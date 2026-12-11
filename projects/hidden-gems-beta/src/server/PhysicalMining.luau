@@ -2,7 +2,7 @@
 -- ServerScriptService/BetaServer/PhysicalMining
 -- The pickaxe is physical. A swing aims where the player looks, the seam takes a real hit, the
 -- face cracks in four stages, chips fly, and the last hit collapses it into chunks with a core.
--- Every swing still calls MiningService._hit, so the dust, the core count and the card stay
+-- Every swing still calls MiningService._hit, so the Shards, the core count and the card stay
 -- exactly where they were.
 
 local Players = game:GetService("Players")
@@ -20,13 +20,16 @@ local RANK = {
 }
 local TIER_RANK = { timber = "C", dark = "B", vault = "S", village = "C" }
 
+local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Config"))
+local GAP = Config.economy.toolSwingGap
+
 -- tool feel: a better pick swings faster and lands a power blow every third hit
 local TOOL = {
-	[1] = { gap = 0.62, power = 0, trail = Color3.fromRGB(228, 178, 106) },
-	[2] = { gap = 0.52, power = 1, trail = Color3.fromRGB(138, 206, 120) },
-	[3] = { gap = 0.44, power = 1, trail = Color3.fromRGB(78, 224, 230) },
-	[4] = { gap = 0.38, power = 1, trail = Color3.fromRGB(176, 132, 242) },
-	[5] = { gap = 0.32, power = 1, trail = Color3.fromRGB(255, 255, 255) },
+	[1] = { gap = GAP[1], power = 0, trail = Color3.fromRGB(228, 178, 106) },
+	[2] = { gap = GAP[2], power = 1, trail = Color3.fromRGB(138, 206, 120) },
+	[3] = { gap = GAP[3], power = 1, trail = Color3.fromRGB(78, 224, 230) },
+	[4] = { gap = GAP[4], power = 1, trail = Color3.fromRGB(176, 132, 242) },
+	[5] = { gap = GAP[5], power = 1, trail = Color3.fromRGB(255, 255, 255) },
 }
 
 local lastSwing = {}
@@ -220,7 +223,7 @@ local function popCore(seam: Model, player: Player, tier: string)
 		taken = true
 		print(string.format("[Mining] core picked up by %s in %s", owner.Name, tier))
 		core:Destroy()
-		-- the card and the dust already fired on the break; this is the pickup pop
+		-- the card and the Shards already fired on the break; this is the pickup pop
 		local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
 		local pick = remotes and remotes:FindFirstChild("Pickup")
 		if pick then
@@ -326,13 +329,13 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		fx:FireClient(player, face, tier, tool.trail, false)
 	end
 
-	-- the real hit path, so dust, cores and the card are untouched
+	-- the real hit path, so Shards, cores and the card are untouched
 	local ok = pcall(function()
 		local MiningService = require(script.Parent:WaitForChild("MiningService"))
 		MiningService._hit(player, seam)
 	end)
 	if not ok then
-		-- no service: flip it ourselves so the cavern dust listener still pays
+		-- no service: flip it ourselves so the cavern Shards listener still pays
 		if hits >= needed then
 			seam:SetAttribute("Spent", true)
 		end
@@ -340,7 +343,7 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 
 	print(string.format("[Mining] %s swing %d/%d stage=%s tier=%s pick=%d", player.Name, hits, needed, STAGES[stage + 1], tier, pick))
 
-	-- the tool on the best equipped MICA adds its dust on every landed hit
+	-- the tool on the best equipped Mica Vale adds its Shards on every landed hit
 	pcall(function()
 		local GirlGear = require(script.Parent:WaitForChild("GirlGear"))
 		local bonus = GirlGear.dustOnHit(player)
@@ -365,7 +368,7 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 			local Cavern = require(script.Parent:WaitForChild("VillageCavern"))
 			local amount = (Cavern.DUST_BY_TIER and Cavern.DUST_BY_TIER[tier]) or 10
 			local total = DeepWell.addDust(player, amount)
-			print(string.format("[Dust] seam %s paid %d, dust now %d", seam.Name, amount, total))
+			print(string.format("[Shards] seam %s paid %d, Shards now %d", seam.Name, amount, total))
 			pcall(function()
 				require(script.Parent:WaitForChild("Guidance")).seamBroke(player, tier)
 			end)

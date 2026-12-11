@@ -1,9 +1,9 @@
 --!nonstrict
 -- ServerScriptService/BetaServer/GirlGear
 -- Equipment for the two girls. Three sockets, five grades, one stat each, and a real part on the
--- body so the gear is visible. MICA takes the hands socket (dust per hit), RIYA takes the head
+-- body so the gear is visible. Mica Vale takes the hands socket (Shards per hit), Pippa Posy takes the head
 -- socket (health), and both take the charm (ability charge). A wrong socket is refused with a
--- plain line, the same way the rest of the build talks. Nothing here moves village geometry.
+-- plain line, the same way the rest of the build talks. Nothing here moves Wellmouth geometry.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -19,7 +19,7 @@ GirlGear.GRADE_COLOURS = {
 	S = Color3.fromRGB(176, 132, 242),
 	SS = Color3.fromRGB(255, 255, 255),
 }
-GirlGear.STAT = { head = "health", hands = "dust per hit", charm = "ability charge" }
+GirlGear.STAT = { head = "health", hands = "Shards per hit", charm = "ability charge" }
 -- the plain names, so a player reads "helmet" and "tool" and not a socket id
 GirlGear.PART_NAME = { head = "helmet", hands = "tool", charm = "charm" }
 -- what one grade is worth in its stat
@@ -274,7 +274,7 @@ function GirlGear.dressAll(player: Player)
 end
 
 -- ---------------------------------------------------------------- the numbers
--- dust per hit on a timber seam is 10 a seam over 4 hits: the tool adds to that
+-- Shards per hit on a timber seam is 10 a seam over 4 hits: the tool adds to that
 function GirlGear.dustOnHit(player: Player): number
 	local set = outfitOf(player)
 	local equipped = set.miner
@@ -344,7 +344,7 @@ local function fit(player: Player, girlId: string, socket: string): (boolean, st
 	before[socket] = fitted
 	if mult < 1 then
 		return true, string.format("%s fitted a %s at half power: that is %s's trade", name, item.label,
-			string.upper(GIRL_TRADE[girlId] == "hands" and "miner" or "fighter") == "MINER" and "MICA" or "RIYA")
+			string.upper(GIRL_TRADE[girlId] == "hands" and "miner" or "fighter") == "MINER" and "Mica Vale" or "Pippa Posy")
 	end
 	return true, string.format("%s fitted a %s", name, item.label)
 end
@@ -360,7 +360,7 @@ function GirlGear.equip(player: Player, girlId: string, socket: string)
 	local model = girlModel(girlId)
 	if socket == "hands" then
 		local base = GirlGear.dustPerHit(10, 4)
-		print(string.format("[Gear] %s hands %s fitted on %s: dust per hit %.1f -> %.1f (a 4 hit timber seam: 10 -> %d dust)",
+		print(string.format("[Gear] %s hands %s fitted on %s: Shards per hit %.1f -> %.1f (a 4 hit timber seam: 10 -> %d Shards)",
 			player.Name, equipped.hands.grade, girl and girl.name or girlId, base, base + (equipped.hands.effective or 0),
 			10 + (equipped.hands.effective or 0) * 4))
 	end
@@ -601,7 +601,7 @@ function GirlGear.start()
 	end)
 	control.Parent = store
 
-	print(string.format("[Gear] three sockets, five grades; MICA takes hands, RIYA takes head, both take a charm"))
+	print(string.format("[Gear] three sockets, five grades; Mica Vale takes hands, Pippa Posy takes head, both take a charm"))
 end
 
 return GirlGear

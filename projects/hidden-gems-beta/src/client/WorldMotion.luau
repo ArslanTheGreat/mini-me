@@ -178,7 +178,7 @@ local function buildFalls()
 		return
 	end
 	-- the sheets wrap the cliff in several terraces: pick the z lane with the tallest drop,
-	-- that is the curtain the town calls the waterfall
+	-- that is the curtain the Wellmouth calls the waterfall
 	local lanes = {}
 	for _, d in ipairs(falls:GetDescendants()) do
 		if d:IsA("BasePart") and d.Name:find("Water sheet") then

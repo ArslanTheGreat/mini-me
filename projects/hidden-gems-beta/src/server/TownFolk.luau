@@ -1,6 +1,6 @@
 --!nonstrict
 -- ServerScriptService/BetaServer/TownFolk
--- The nine people of the town, built by People.build on the standard R15 character with a real
+-- The nine people of the Wellmouth, built by People.build on the standard R15 character with a real
 -- Humanoid, so the stock idle, walk and sit animations run. No part-built body. Names, lines, walk
 -- loops and clearance checks are the ones from pass 48. None of them is targetable, breakable or
 -- counted as a creature, and every part they carry is non-colliding.
@@ -123,7 +123,7 @@ local FOLK = {
 		hatColour = HAT[5],
 		height = 1.12,
 		width = 1.06,
-		lines = { "Dust wakes the Deep Well.", "Girls come out and fight beside you." },
+		lines = { "Shards wakes the Deep Well.", "Girls come out and fight beside you." },
 	},
 	{
 		id = "smith",

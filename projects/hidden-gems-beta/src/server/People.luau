@@ -1,6 +1,6 @@
 --!nonstrict
 -- ServerScriptService/BetaServer/People
--- One builder for every person in the build: the nine town folk and the Deep Well girls. Each one is
+-- One builder for every person in the build: the nine Wellmouth folk and the Deep Well girls. Each one is
 -- the standard R15 character with a real Humanoid, so the stock Roblox animations run (idle, walk,
 -- sit). Looks come from body colour, a face, hair, a hat and a role prop, all in the bible palette.
 -- Nobody here is targetable by the pickaxe, breakable, or counted as a creature.

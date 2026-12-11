@@ -81,7 +81,7 @@ rewardChip.Parent = panel
 corner(rewardChip, 10)
 stroke(rewardChip, 2, GOLD)
 
-local rewardLabel = label(rewardChip, "Text", "+10 dust", UDim2.fromScale(1, 1), UDim2.fromScale(0, 0),
+local rewardLabel = label(rewardChip, "Text", "+10 Shards", UDim2.fromScale(1, 1), UDim2.fromScale(0, 0),
 	Enum.Font.GothamBold, 18, Color3.fromRGB(255, 232, 180), Enum.TextXAlignment.Center)
 rewardLabel.BackgroundTransparency = 1
 

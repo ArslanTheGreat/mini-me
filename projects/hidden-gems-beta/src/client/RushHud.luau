@@ -104,7 +104,7 @@ RunService.RenderStepped:Connect(function()
 	line.Visible = open
 	if open and type(name) == "string" then
 		local secs = if type(left) == "number" then math.max(0, math.floor(left)) else 0
-		lineText.Text = string.format("%s   ·   %d s left   ·   triple dust", name, secs)
+		lineText.Text = string.format("%s   ·   %d s left   ·   triple Shards", name, secs)
 		spark.BackgroundColor3 = if secs <= 15 then Color3.fromRGB(255, 120, 96) else GOLD
 		shownLeft = secs
 	end

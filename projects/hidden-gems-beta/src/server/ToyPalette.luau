@@ -1,6 +1,6 @@
 --!nonstrict
 -- ServerScriptService/BetaServer/ToyPalette
--- The toy look pass. It changes only the Material and the Color of village parts: nothing is
+-- The toy look pass. It changes only the Material and the Color of Wellmouth parts: nothing is
 -- moved, resized or deleted. It works from an allow list of materials and names, so neon, glass,
 -- ice, fabric and every part it does not understand are left exactly as they were.
 

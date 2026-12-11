@@ -1,7 +1,7 @@
 --!nonstrict
 -- ServerScriptService/BetaServer/SeamRush
 -- The thirty-second thrill: every five minutes a rich vein opens in one of the three tiers.
--- It is announced to every player, it glows and carries a tall gold beam, it pays triple dust,
+-- It is announced to every player, it glows and carries a tall gold beam, it pays triple Shards,
 -- it takes three times the hits, and the core it drops is heavy until you bank it at the shop.
 -- Nothing here touches the normal seams, the chain, the markers or the girls.
 
@@ -15,8 +15,9 @@ SeamRush.PERIOD = 300 -- every five minutes
 SeamRush.OPEN = 90 -- open for ninety seconds
 SeamRush.CLAIM = Vector3.new(4232, 3, 791) -- Marlow's shop counter
 SeamRush.CLAIM_RADIUS = 14
-SeamRush.PAY = { timber = 30, dark = 45, vault = 75, village = 30 }
-SeamRush.NAMES = { timber = "TIMBER WORKINGS", dark = "DARK BASALT", vault = "THE VAULT", village = "VILLAGE OUTCROP" }
+local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
+SeamRush.PAY = Config.economy.rushPay
+SeamRush.NAMES = { timber = "TIMBER WORKINGS", dark = "DARK BASALT", vault = "THE VAULT", village = "WELLMOUTH OUTCROP" }
 -- set this before the first cycle and that exact spot is used, so a test can pick open ground
 SeamRush.FIRST_SPOT = nil
 SeamRush.SLOW = 0.8 -- the heavy core takes twenty percent of the walk speed
@@ -202,7 +203,7 @@ local function buildBeacon(model: Model, tierId: string): Model
 	local holder = Instance.new("Model")
 	holder.Name = "RushBeacon"
 	local at = model:GetPivot().Position
-	-- raised well above every roofline and nudged a few studs toward town, so the spawn sees it
+	-- raised well above every roofline and nudged a few studs toward Wellmouth, so the spawn sees it
 	local base = Vector3.new(at.X, at.Y, at.Z - 6)
 	local pillar = part(holder, "Rush beam", Vector3.new(7, 340, 7), CFrame.new(base + Vector3.new(0, 170, 0)),
 		Color3.fromRGB(255, 196, 96), Enum.Material.Neon, { Transparency = 0.15 })
@@ -339,7 +340,7 @@ function SeamRush.paid(player: Player, seam: Model)
 		local DeepWell = require(script.Parent:WaitForChild("DeepWell"))
 		return DeepWell.addDust(player, pay)
 	end)
-	print(string.format("[Rush] triple dust paid: %d for %s (3 x %d), dust now %s", pay, player.Name, math.floor(pay / 3),
+	print(string.format("[Rush] triple Shards paid: %d for %s (3 x %d), Shards now %s", pay, player.Name, math.floor(pay / 3),
 		tostring(total)))
 	giveHeavyCore(player, tierId)
 	pcall(function()

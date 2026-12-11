@@ -2,7 +2,7 @@
 -- ServerScriptService/BetaServer/Claim
 -- The claim: a row of small plots past the shop. A player claims one for free, the sign post shows
 -- the owner's name, the best gem and the best girl, a three-tier shelf shows them to everyone, the
--- shelf pays a small dust trickle while the owner plays, a hoist arm rises with each payment, and up
+-- shelf pays a small Shards trickle while the owner plays, a hoist arm rises with each payment, and up
 -- to eight hours of trickle wait for the owner while they are away.
 -- Nothing here touches the seams, the rush, the chain, the creatures, the girls or the HUD.
 
@@ -15,8 +15,11 @@ local Claim = {}
 
 Claim.PLOT_COUNT = 6
 Claim.PLOT_SIZE = 20
-Claim.TRICKLE_CAP = 12 -- dust per minute, never more
-Claim.OFFLINE_CAP = 8 * 3600 -- eight hours of trickle at most
+local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Config"))
+local Economy = Config.economy
+
+Claim.TRICKLE_CAP = Economy.claimTrickleCap -- Shards per minute, never more
+Claim.OFFLINE_CAP = Economy.claimOfflineCapHours * 3600 -- hours of trickle at most
 Claim.PAY_EVERY = 30
 
 local STORE = "HiddenGemsBetaClaim1"
@@ -251,7 +254,7 @@ local function buildPlot(index: number, centre: Vector3)
 	local collectPrompt = Instance.new("ProximityPrompt")
 	collectPrompt.Name = "CollectPrompt"
 	collectPrompt.ActionText = "Collect"
-	collectPrompt.ObjectText = "Offline dust"
+	collectPrompt.ObjectText = "Offline Shards"
 	collectPrompt.HoldDuration = 0
 	collectPrompt.MaxActivationDistance = 14
 	collectPrompt.RequiresLineOfSight = false
@@ -435,12 +438,34 @@ end
 
 -- ---------------------------------------------------------------- claiming
 local function savePlot(plot)
-	if not store then
+	if not Config.savePlots or not store then
 		return
 	end
 	pcall(function()
-		store:SetAsync("plot_" .. plot.index, { owner = plot.owner, name = plot.ownerName })
+		store:SetAsync("plot_" .. plot.index, { owner = plot.owner, name = plot.ownerName, last = os.time() })
 	end)
+end
+
+-- Plot persistence sits behind one value, Config.savePlots. It is false for now, so Studio keeps
+-- working without DataStore, and the owner turns saving on by changing that one line.
+function Claim.restorePlots()
+	if not (Config.savePlots and store) then
+		print("[Claim] plot saving is off (Config.savePlots = false); plots live for this session only")
+		return
+	end
+	local restored = 0
+	for _, plot in ipairs(plots) do
+		local ok, saved = pcall(function()
+			return store:GetAsync("plot_" .. plot.index)
+		end)
+		if ok and type(saved) == "table" and saved.owner then
+			plot.owner = saved.owner
+			plot.ownerName = saved.name
+			lastSeen[saved.owner] = saved.last or os.time()
+			restored += 1
+		end
+	end
+	print(string.format("[Claim] plots restored from DataStore: %d of %d", restored, #plots))
 end
 
 function Claim.claim(player: Player, plot)
@@ -462,7 +487,7 @@ function Claim.claim(player: Player, plot)
 	plot.claimPrompt.Enabled = false
 	setLine(plot.sign, 1, plot.ownerName .. " · PLOT " .. plot.index, Color3.fromRGB(255, 236, 190))
 	local rate = refreshShelf(plot)
-	setLine(plot.sign, 3, string.format("trickle %.1f dust a minute", rate), Color3.fromRGB(255, 214, 120))
+	setLine(plot.sign, 3, string.format("trickle %.1f Shards a minute", rate), Color3.fromRGB(255, 214, 120))
 	savePlot(plot)
 	player:SetAttribute("Claim_Index", plot.index)
 	player:SetAttribute("Claim_Rate", rate)
@@ -470,7 +495,7 @@ function Claim.claim(player: Player, plot)
 	if plot.collectPrompt then
 		plot.collectPrompt.Enabled = false
 	end
-	print(string.format("[Claim] %s claimed plot %d at %.0f,%.0f,%.0f, trickle %.1f dust a minute (cap %d)", player.Name,
+	print(string.format("[Claim] %s claimed plot %d at %.0f,%.0f,%.0f, trickle %.1f Shards a minute (cap %d)", player.Name,
 		plot.index, plot.base.Position.X, plot.base.Position.Y, plot.base.Position.Z, rate, Claim.TRICKLE_CAP))
 	return true
 end
@@ -522,7 +547,7 @@ local function payTrickle(plot)
 			}):Play()
 		end
 	end)
-	print(string.format("[Claim] plot %d paid %.2f dust (%.1f a minute), hoist arm from y %.1f to y %.1f, hook y %.1f",
+	print(string.format("[Claim] plot %d paid %.2f Shards (%.1f a minute), hoist arm from y %.1f to y %.1f, hook y %.1f",
 		plot.index, amount, plot.rate, tipBase, tipUp, hookGoal.Position.Y))
 	_ = ok
 end
@@ -550,7 +575,7 @@ local function setPendingText(plot)
 				player = p
 			end
 		end
-		local text = string.format("%.0f h of dust waiting: %d", math.max(1, math.floor(hours + 0.5)), math.floor(plot.pending))
+		local text = string.format("%.0f h of Shards waiting: %d", math.max(1, math.floor(hours + 0.5)), math.floor(plot.pending))
 		setLine(plot.sign, 4, text, Color3.fromRGB(180, 230, 200))
 		if player then
 			player:SetAttribute("Claim_Pending", math.floor(plot.pending))
@@ -581,7 +606,7 @@ function Claim.collect(player: Player, plot)
 		return DeepWell.addDust(player, amount)
 	end)
 	setPendingText(plot)
-	print(string.format("[Claim] %s collected %d dust of offline crew, dust now %s", player.Name, amount, tostring(total)))
+	print(string.format("[Claim] %s collected %d Shards of offline crew, Shards now %s", player.Name, amount, tostring(total)))
 	_ = ok
 	return true
 end
@@ -595,7 +620,7 @@ function Claim.simulateReturn(player: Player, hours: number)
 	local capped = math.min(hours, Claim.OFFLINE_CAP / 3600)
 	plot.pending = plot.rate * capped * 60
 	setPendingText(plot)
-	print(string.format("[Claim] plot %d simulated a return after %.1f h: %.1f dust a minute x %.0f min = %d waiting (cap %d h)",
+	print(string.format("[Claim] plot %d simulated a return after %.1f h: %.1f Shards a minute x %.0f min = %d waiting (cap %d h)",
 		plot.index, hours, plot.rate, capped * 60, math.floor(plot.pending), Claim.OFFLINE_CAP / 3600))
 	return string.format("pending %d", math.floor(plot.pending))
 end
@@ -619,12 +644,12 @@ local function onPlayerAdded(player)
 				plot.claimPrompt.Enabled = false
 				setLine(plot.sign, 1, player.DisplayName .. " · PLOT " .. plot.index, Color3.fromRGB(255, 236, 190))
 				refreshShelf(plot)
-				setLine(plot.sign, 3, string.format("trickle %.1f dust a minute", plot.rate), Color3.fromRGB(255, 214, 120))
+				setLine(plot.sign, 3, string.format("trickle %.1f Shards a minute", plot.rate), Color3.fromRGB(255, 214, 120))
 				local ago = math.min(Claim.OFFLINE_CAP, math.max(0, os.time() - (lastSeen[player.UserId] or os.time())))
 				if ago > 60 and plot.rate > 0 then
 					plot.pending = math.min(Claim.OFFLINE_CAP, ago) / 60 * plot.rate
 					setPendingText(plot)
-					print(string.format("[Claim] %s came back after %.1f h, %d dust waiting", player.Name, ago / 3600,
+					print(string.format("[Claim] %s came back after %.1f h, %d Shards waiting", player.Name, ago / 3600,
 						math.floor(plot.pending)))
 				end
 			end
@@ -644,6 +669,8 @@ function Claim.start()
 	holder = Instance.new("Folder")
 	holder.Name = "ClaimPlots"
 	holder.Parent = workspace
+
+	Claim.restorePlots()
 
 	local spots = scanSpots()
 	for index, spot in ipairs(spots) do
@@ -666,7 +693,7 @@ function Claim.start()
 		print(string.format("[Claim] plot %d at %.0f,%.0f,%.0f clear of the nearest doorway %s %.0f studs", plot.index,
 			plot.base.Position.X, plot.base.Position.Y, plot.base.Position.Z, nearest, best))
 	end
-	print(string.format("[Claim] %d plots built past the shop, cap %d dust a minute, offline cap %d h", #plots,
+	print(string.format("[Claim] %d plots built past the shop, cap %d Shards a minute, offline cap %d h", #plots,
 		Claim.TRICKLE_CAP, Claim.OFFLINE_CAP / 3600))
 
 	Players.PlayerAdded:Connect(function(player)
@@ -679,7 +706,7 @@ function Claim.start()
 		if plot then
 			savePlot(plot)
 			plot.pending = math.min(plot.pending + plot.rate * (Claim.OFFLINE_CAP / 60), plot.rate * (Claim.OFFLINE_CAP / 60))
-			print(string.format("[Claim] %s left, plot %d holds %d dust", player.Name, plot.index, math.floor(plot.pending)))
+			print(string.format("[Claim] %s left, plot %d holds %d Shards", player.Name, plot.index, math.floor(plot.pending)))
 		end
 		byPlayer[player] = nil
 	end)
@@ -734,7 +761,7 @@ function Claim.start()
 			return "no plot"
 		end
 		local rate = refreshShelf(plot)
-		setLine(plot.sign, 3, string.format("trickle %.1f dust a minute", rate), Color3.fromRGB(255, 214, 120))
+		setLine(plot.sign, 3, string.format("trickle %.1f Shards a minute", rate), Color3.fromRGB(255, 214, 120))
 		return string.format("rate %.1f", rate)
 	end)
 	hook("Pay", function()

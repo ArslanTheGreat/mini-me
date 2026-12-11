@@ -8,8 +8,12 @@ local Cavern = {}
 
 Cavern.ENTRY = Vector3.new(4360, 0, 872)
 Cavern.RESET_SECONDS = 900
-Cavern.DUST_PER_SEAM = 10
-Cavern.DUST_BY_TIER = { timber = 10, dark = 15, vault = 25, village = 10 }
+local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+local Economy = Config.economy
+
+Cavern.DUST_PER_SEAM = Economy.shardsPerSeam
+Cavern.DUST_BY_TIER = Economy.shardsPerTier
 
 type Tier = {
 	id: string,
@@ -102,7 +106,7 @@ local STONE = Color3.fromRGB(196, 188, 170)
 local IRON = Color3.fromRGB(120, 122, 126)
 local DARK = Color3.fromRGB(34, 34, 38)
 
--- The drift. The village's own underground mass (Promenade_Bedrock, PromenadeOuter_Bedrock and
+-- The drift. The Wellmouth's own underground mass (Promenade_Bedrock, PromenadeOuter_Bedrock and
 -- the Wellmouth cliff, all solid from y 10 down to -420) fills the volume the shaft is cut
 -- through. A character placed inside a solid part is pushed out of it, and that push was the
 -- slide to the floor edge. Those parts go into their own collision group, which the player does
@@ -131,7 +135,7 @@ end
 
 local rng = Random.new(28122026)
 
--- Palette pass. Light and post effects only: the village parts are not moved, changed or deleted.
+-- Palette pass. Light and post effects only: the Wellmouth parts are not moved, changed or deleted.
 -- Saturation rises about 25 percent, contrast and bloom lift the rims, and dusk gives the
 -- terrace warm side light so the mouth stands out against the rock.
 local function applyPalette()
@@ -557,13 +561,13 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 end
 
 
--- Three outcrops on the village rock, close to the spawn, so the first seam is a short walk.
+-- Three outcrops on the Wellmouth rock, close to the spawn, so the first seam is a short walk.
 local function surfaceSeams(holder: Instance, nodes: Instance, MiningService: any): number
-	-- the town plaza spawn is the one a new player starts on: HG_Spawn, never the ledge
+	-- the Wellmouth plaza spawn is the one a new player starts on: HG_Spawn, never the ledge
 	local origin = Vector3.new(4000, 0, 812)
-	local town = workspace:FindFirstChild("HG_Town_G0")
+	local town = workspace:FindFirstChild("HG_Wellmouth_G0")
 	if town then
-		local props = town:FindFirstChild("HG_Town_G9_Props")
+		local props = town:FindFirstChild("HG_Wellmouth_G9_Props")
 		local spawn = props and props:FindFirstChild("HG_Spawn")
 		if spawn and spawn:IsA("BasePart") then
 			origin = spawn.Position
@@ -602,7 +606,7 @@ local function surfaceSeams(holder: Instance, nodes: Instance, MiningService: an
 	return placed
 end
 
--- Our own timber bridge from the street over the rim to the mouth. Nothing of the village is moved.
+-- Our own timber bridge from the street over the rim to the mouth. Nothing of the Wellmouth is moved.
 local function walkway(parent: Instance, x: number, zA: number, zB: number, y: number, width: number)
 	local run = zB - zA
 	local zc = (zA + zB) / 2
@@ -623,7 +627,7 @@ local function walkway(parent: Instance, x: number, zA: number, zB: number, y: n
 	part(parent, "Walkway support", Vector3.new(width + 1, 1, 1), CFrame.new(x, y - 1.4, zB - 1), WOOD, Enum.Material.Wood)
 end
 
--- Raycast the village ledge, never a hardcoded height.
+-- Raycast the Wellmouth ledge, never a hardcoded height.
 local function ledgeHeight(): number
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
@@ -666,7 +670,7 @@ function Cavern.start()
 	shaft:SetAttribute("ShaftTop", Cavern.ENTRY - Vector3.new(0, Cavern.ENTRY.Y - ledgeY, 0))
 
 	-- entry stair: ledge down to tier 1, then one ramp per tier step
-	-- first flight is steep on purpose: it drops under the village parapet before the player's
+	-- first flight is steep on purpose: it drops under the Wellmouth parapet before the player's
 	-- head can reach it, then the long flight runs to the tier floor.
 	stairs(shaft, "Entry stair steep", Cavern.ENTRY.X, Cavern.ENTRY.Z + 9, ledgeY, Cavern.ENTRY.Z + 24, ledgeY - 18, 12, STONE, Enum.Material.Cobblestone, false)
 	stairs(shaft, "Entry stair", Cavern.ENTRY.X, Cavern.ENTRY.Z + 24, ledgeY - 18, Cavern.TIERS[1].z0, Cavern.TIERS[1].floor, 12, STONE, Enum.Material.Cobblestone, false)
@@ -680,7 +684,7 @@ function Cavern.start()
 	holder:SetAttribute("BedrockCleared", cleared)
 
 	-- Warm window glow at night: a small PointLight inside existing window panes only. No
-	-- village part is moved, resized, deleted or recoloured, and the count stays under 60.
+	-- Wellmouth part is moved, resized, deleted or recoloured, and the count stays under 60.
 	local function lightWindows(limit: number): number
 		local windows = {}
 		for _, d in ipairs(workspace:GetDescendants()) do
@@ -746,7 +750,7 @@ function Cavern.start()
 		end
 	end
 
-	-- the rock spur the mine lives in: our walls, our rock, nothing of the village
+	-- the rock spur the mine lives in: our walls, our rock, nothing of the Wellmouth
 	local spur = Instance.new("Model")
 	spur.Name = "RockSpur"
 	local sx = Cavern.ENTRY.X
@@ -795,7 +799,7 @@ function Cavern.start()
 	holder:SetAttribute("SeamCount", built)
 	holder:SetAttribute("LedgeY", ledgeY)
 
-	-- Gem Dust. Every break pays once, on the server, through DeepWell. The client only counts
+	-- Shards. Every break pays once, on the server, through DeepWell. The client only counts
 	-- what the server already gave it.
 	local DeepWell = nil
 	pcall(function()
@@ -825,9 +829,9 @@ function Cavern.start()
 								-- the first five seams of a session print their own line
 								seamsPaid[player] = (seamsPaid[player] or 0) + 1
 								if seamsPaid[player] <= 5 then
-									print(string.format("[Dust] seam %d %s paid %d, dust now %d", seamsPaid[player], tierId, amount, total))
+									print(string.format("[Shards] seam %d %s paid %d, Shards now %d", seamsPaid[player], tierId, amount, total))
 								end
-								print(string.format("[DeepWell] seam %s broke for %s, dust now %d", seamModel.Name, player.Name, total))
+								print(string.format("[DeepWell] seam %s broke for %s, Shards now %d", seamModel.Name, player.Name, total))
 								pcall(function()
 									require(script.Parent:WaitForChild("Guidance")).seamBroke(player, tierId)
 								end)
@@ -879,8 +883,8 @@ function Cavern.start()
 		beam("Beam mine", Cavern.ENTRY.X, ledgeY, Cavern.ENTRY.Z, Color3.fromRGB(128, 52, 214))
 		beam("Beam well", 4195, 3, 782, Color3.fromRGB(14, 146, 168))
 		-- the first quest marker, on the plaza spawn
-		local townSpawn = workspace:FindFirstChild("HG_Town_G0")
-		local props = townSpawn and townSpawn:FindFirstChild("HG_Town_G9_Props")
+		local townSpawn = workspace:FindFirstChild("HG_Wellmouth_G0")
+		local props = townSpawn and townSpawn:FindFirstChild("HG_Wellmouth_G9_Props")
 		local sp = props and props:FindFirstChild("HG_Spawn")
 		local sx = if sp then sp.Position.X else 4000
 		local sy = if sp then sp.Position.Y else 0
@@ -933,7 +937,7 @@ function Cavern.start()
 			TownFolk.start()
 		end)
 	end)
-	-- Guidance runs last: it needs the town people and the quest board to hang its prompts on.
+	-- Guidance runs last: it needs the Wellmouth people and the quest board to hang its prompts on.
 	pcall(function()
 		local Guidance = require(script.Parent:WaitForChild("Guidance"))
 		Guidance.start()

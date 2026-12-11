@@ -1,6 +1,6 @@
 -- StarterPlayerScripts/BetaClient/DeepWellClient
 -- The Deep Well summon screen: banner, pull buttons, reveal card, collection tab and the Gem
--- Dust chip. It never decides a result: the server returns the roll and this script draws it.
+-- Shards chip. It never decides a result: the server returns the roll and this script draws it.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -56,7 +56,7 @@ local function label(parent, text, size, pos, font, color)
 	return l
 end
 
--- 1. Gem Dust chip, under the top bar the mine HUD already draws
+-- 1. Shards chip, under the top bar the mine HUD already draws
 local dustChip = Instance.new("Frame")
 dustChip.Name = "DustChip"
 dustChip.AnchorPoint = Vector2.new(1, 0)
@@ -75,7 +75,7 @@ dustIcon.BackgroundColor3 = Color3.fromRGB(200, 160, 255)
 dustIcon.Parent = dustChip
 corner(dustIcon, 2)
 
-local dustLabel = label(dustChip, "0 DUST", 18, UDim2.fromOffset(36, 0), Enum.Font.GothamBold, Color3.fromRGB(235, 220, 255))
+local dustLabel = label(dustChip, "0 SHARDS", 18, UDim2.fromOffset(36, 0), Enum.Font.GothamBold, Color3.fromRGB(235, 220, 255))
 dustLabel.Size = UDim2.new(1, -42, 1, 0)
 
 -- 2. Banner screen
@@ -137,7 +137,7 @@ closeBtn.AutoButtonColor = false
 closeBtn.Parent = screen
 corner(closeBtn, 10)
 
-local balanceLabel = label(screen, "GEM DUST 0", 20, UDim2.fromOffset(20, 158), Enum.Font.GothamBold, Color3.fromRGB(215, 190, 255))
+local balanceLabel = label(screen, "SHARDS 0", 20, UDim2.fromOffset(20, 158), Enum.Font.GothamBold, Color3.fromRGB(215, 190, 255))
 balanceLabel.Size = UDim2.new(1, -40, 0, 26)
 local costLabel = label(screen, "COST 50 PER PULL", 18, UDim2.fromOffset(20, 186), Enum.Font.GothamMedium, Color3.fromRGB(200, 195, 215))
 costLabel.Size = UDim2.new(1, -40, 0, 22)
@@ -241,10 +241,10 @@ corner(band, 18)
 
 local rankLabel = label(band, "A", 44, UDim2.fromOffset(20, 16), Enum.Font.GothamBlack, Color3.fromRGB(20, 20, 30))
 rankLabel.Size = UDim2.fromOffset(120, 54)
-local dupLabel = label(band, "DUPLICATE +25 DUST", 18, UDim2.fromOffset(20, 56), Enum.Font.GothamBold, Color3.fromRGB(40, 40, 50))
+local dupLabel = label(band, "DUPLICATE +25 SHARDS", 18, UDim2.fromOffset(20, 56), Enum.Font.GothamBold, Color3.fromRGB(40, 40, 50))
 dupLabel.Size = UDim2.new(1, -40, 0, 20)
 
-local nameLabel = label(card, "MICA", 36, UDim2.fromOffset(20, 104), Enum.Font.GothamBlack, Color3.fromRGB(255, 240, 210))
+local nameLabel = label(card, "Mica Vale", 36, UDim2.fromOffset(20, 104), Enum.Font.GothamBlack, Color3.fromRGB(255, 240, 210))
 nameLabel.Size = UDim2.new(1, -40, 0, 44)
 local roleLabel = label(card, "MINER", 18, UDim2.fromOffset(22, 150), Enum.Font.GothamBold, Color3.fromRGB(190, 180, 220))
 roleLabel.Size = UDim2.new(1, -44, 0, 24)
@@ -318,17 +318,17 @@ local function tickDust(from, to)
 	task.spawn(function()
 		while n < 12 do
 			n += 1
-			dustLabel.Text = string.format("%d DUST", math.floor(from + (to - from) * (n / 12)))
+			dustLabel.Text = string.format("%d SHARDS", math.floor(from + (to - from) * (n / 12)))
 			task.wait(0.03)
 		end
-		dustLabel.Text = string.format("%d DUST", to)
+		dustLabel.Text = string.format("%d SHARDS", to)
 	end)
 end
 
 local function applyState(s)
 	if type(s) ~= "table" then return end
 	state = s
-	balanceLabel.Text = string.format("GEM DUST %d", s.dust or 0)
+	balanceLabel.Text = string.format("SHARDS %d", s.dust or 0)
 	pityLabel.Text = string.format("PITY  %d/40 A+    %d/200 S+", s.pityA or 0, s.pityS or 0)
 	local collection = s.collection or {}
 	local owned = {}
@@ -341,7 +341,7 @@ local function applyState(s)
 	collectionList.Text = #owned > 0 and ("Collection: " .. table.concat(owned, "   ")) or "Collection: empty"
 end
 
-dustLabel.Text = "0 DUST"
+dustLabel.Text = "0 SHARDS"
 task.spawn(function()
 	local ok, s = pcall(function()
 		return getState:InvokeServer()
@@ -374,7 +374,7 @@ pull1.MouseButton1Click:Connect(function()
 	if not ok or type(result) ~= "table" then return end
 	if not result.ok then
 		applyState(getState:InvokeServer())
-		costLabel.Text = "NEED " .. tostring(state.cost or 50) .. " GEM DUST  (" .. tostring(result.dust or 0) .. ")"
+		costLabel.Text = "NEED " .. tostring(state.cost or 50) .. " SHARDS  (" .. tostring(result.dust or 0) .. ")"
 		return
 	end
 	-- the server decided; this only draws it
@@ -392,7 +392,7 @@ pull1.MouseButton1Click:Connect(function()
 	band.BackgroundColor3 = color
 	stroke(card, 4, color)
 	rankLabel.Text = result.rank
-	dupLabel.Text = result.duplicate and ("DUPLICATE  +" .. tostring(result.refund) .. " DUST") or "NEW"
+	dupLabel.Text = result.duplicate and ("DUPLICATE  +" .. tostring(result.refund) .. " SHARDS") or "NEW"
 	nameLabel.Text = result.girl.name
 	shownGirl = result.girl.id
 	roleLabel.Text = result.girl.role
@@ -421,11 +421,11 @@ reveal.MouseButton1Click:Connect(function()
 	flash.Visible = false
 end)
 
-player:GetAttributeChangedSignal("DW_Dust"):Connect(function()
-	local d = player:GetAttribute("DW_Dust")
+player:GetAttributeChangedSignal("DW_Shards"):Connect(function()
+	local d = player:GetAttribute("DW_Shards")
 	if type(d) == "number" then
 		state.dust = d
-		balanceLabel.Text = string.format("GEM DUST %d", d)
+		balanceLabel.Text = string.format("SHARDS %d", d)
 		tickDust(shownDust, d)
 		shownDust = d
 	end
@@ -473,7 +473,7 @@ pull10.MouseButton1Click:Connect(function()
 		return
 	end
 	if not result.ok then
-		costLabel.Text = "NEED " .. tostring(result.cost or 450) .. " GEM DUST  (" .. tostring(result.dust or 0) .. ")"
+		costLabel.Text = "NEED " .. tostring(result.cost or 450) .. " SHARDS  (" .. tostring(result.dust or 0) .. ")"
 		return
 	end
 	local before = state.dust or 0
@@ -487,7 +487,7 @@ pull10.MouseButton1Click:Connect(function()
 		end
 	end
 	table.insert(lines, "")
-	table.insert(lines, string.format("cost 450   dust %d   pity %d/40   %d/200", result.dust, result.pityAfter.A, result.pityAfter.S))
+	table.insert(lines, string.format("cost 450   Shards %d   pity %d/40   %d/200", result.dust, result.pityAfter.A, result.pityAfter.S))
 	table.insert(lines, "best rank " .. best)
 	summaryBody.Text = table.concat(lines, "\n")
 	summary.Visible = true
@@ -527,7 +527,7 @@ if readyFolder then
 	stroke(toast, 3, Color3.fromRGB(176, 132, 242))
 	if readyEvent then
 		readyEvent.OnClientEvent:Connect(function(dust)
-			toast.Text = "THE DEEP WELL IS READY - " .. tostring(dust) .. " GEM DUST"
+			toast.Text = "THE DEEP WELL IS READY - " .. tostring(dust) .. " SHARDS"
 			toast.Visible = true
 			toast.TextTransparency = 0
 			task.delay(4, function()

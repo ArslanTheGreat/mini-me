@@ -122,7 +122,7 @@ local function targetColour(d: BasePart, role: string): Color3
 	elseif role == "glass" then
 		return TURQUOISE
 	end
-	-- the mine is a mine: its rock reads as light slate, never as village cream
+	-- the mine is a mine: its rock reads as light slate, never as Wellmouth cream
 	local inMine = d:FindFirstAncestor("VillageCavern") ~= nil
 	if inMine then
 		return SLATE

@@ -1,6 +1,6 @@
 --!nonstrict
 -- ServerScriptService/BetaServer/DeepWell
--- The Deep Well summon: portal, Gem Dust, server-authoritative rolls, pity, collection, and two
+-- The Deep Well summon: portal, Shards, server-authoritative rolls, pity, collection, and two
 -- girls built from parts. Everything that matters happens here, on the server. The client only
 -- draws what this module sends it.
 
@@ -12,24 +12,32 @@ local TweenService = game:GetService("TweenService")
 
 local DeepWell = {}
 
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+local Economy = Config.economy
+
 DeepWell.PORTAL = Vector3.new(4240, 0, 800)
-DeepWell.COST = 50
-DeepWell.BULK_COST = 450
-DeepWell.DUST_PER_SEAM = 10
-DeepWell.DUPLICATE_REFUND = 25
+DeepWell.COST = Economy.wellPull
+DeepWell.BULK_COST = Economy.wellPullBulk
+DeepWell.DUST_PER_SEAM = Economy.shardsPerSeam
+DeepWell.DUPLICATE_REFUND = Economy.duplicateRefund
 DeepWell.RANKS = { "C", "B", "A", "S", "SS" }
 DeepWell.RATES = { C = 60, B = 28, A = 9, S = 2.5, SS = 0.5 }
 DeepWell.GIRLS = {
 	{
 		id = "miner",
-		name = "MICA",
+		name = "Mica Vale",
+		family = "Verdant",
+		starter = "verdant",
 		role = "MINER",
-		line = "Works the seams. Every seam you break gives one more Gem Dust.",
+		line = "Works the seams. Every seam you break gives one more Shards.",
 		accent = Color3.fromRGB(255, 190, 96),
 	},
 	{
 		id = "fighter",
-		name = "RIYA",
+		name = "Pippa Posy",
+		family = "Radiant",
+		starter = "radiant",
 		role = "FIGHTER",
 		line = "Guards the Deep Well. Her weapon stays holstered until the fight pass.",
 		accent = Color3.fromRGB(120, 200, 255),
@@ -70,7 +78,7 @@ local function push(player: Player)
 	if not p then return end
 	local before = p.lastDust or 0
 	p.lastDust = p.dust
-	player:SetAttribute("DW_Dust", p.dust)
+	player:SetAttribute("DW_Shards", p.dust)
 	player:SetAttribute("DW_PityA", p.pityA)
 	player:SetAttribute("DW_PityS", p.pityS)
 	player:SetAttribute("DW_Pulls", p.pulls)
@@ -103,7 +111,7 @@ end
 function DeepWell.addDust(player: Player, amount: number)
 	local p = profiles[player]
 	if not p then return 0 end
-	-- the Miner girl is the small mining bonus: one more dust on every seam
+	-- the Miner girl is the small mining bonus: one more Shards on every seam
 	if (p.collection["miner"] or 0) > 0 then
 		amount += 1
 	end
@@ -186,7 +194,7 @@ function DeepWell.pull(player: Player)
 		return { ok = false, reason = "no profile" }
 	end
 	if p.dust < DeepWell.COST then
-		return { ok = false, reason = "not enough gem dust", dust = p.dust, cost = DeepWell.COST }
+		return { ok = false, reason = "not enough shards", dust = p.dust, cost = DeepWell.COST }
 	end
 	p.dust -= DeepWell.COST
 	local r = rollOnce(player)
@@ -208,7 +216,7 @@ function DeepWell.pullMany(player: Player, count: number)
 		return { ok = false, reason = "bulk size is ten" }
 	end
 	if p.dust < cost then
-		return { ok = false, reason = "not enough gem dust", dust = p.dust, cost = cost }
+		return { ok = false, reason = "not enough shards", dust = p.dust, cost = cost }
 	end
 	p.dust -= cost
 	local results = {}
@@ -343,7 +351,7 @@ local function buildPortal(): Model
 end
 
 -- ---------------------------------------------------------------- the girls
--- The girls use the same standard R15 rig as the player and the town, so their scale and their
+-- The girls use the same standard R15 rig as the player and the Wellmouth, so their scale and their
 -- animations match. They keep their gem colour on the shirt and on a small gem on the chest.
 local People = require(script.Parent:WaitForChild("People"))
 
@@ -452,7 +460,7 @@ local function facePlayers()
 	end)
 end
 
--- A short, warm pulse on the portal so a player at 50 dust sees where to walk.
+-- A short, warm pulse on the portal so a player at 50 Shards sees where to walk.
 function DeepWell.pulse()
 	local portal = workspace:FindFirstChild("DeepWellPortal")
 	if not portal then return end

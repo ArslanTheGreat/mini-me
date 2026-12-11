@@ -3,14 +3,15 @@
 -- Life in the mine. Three harmless critters walk their tiers, a burrowing worm pops up near a
 -- seam you break and a pair of cave bats swoop in the vault. They chip a small health bar and
 -- knock you back; they never kill. Your swing hits them, a pulled girl helps you fight.
--- Nothing here touches village geometry.
+-- Nothing here touches Wellmouth geometry.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local MineLife = {}
 
-local DUST = { beetle = 3, moth = 2, crab = 6, worm = 8, bat = 4 }
+local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
+local DUST = Config.economy.creatureShards
 local HP = { beetle = 60, moth = 40, crab = 80, worm = 120, bat = 45 }
 -- the same rank colours as the seams and the cards
 local RANK = {
@@ -200,7 +201,7 @@ MineLife.MIN_HEALTH = 10
 
 function MineLife.report()
 	local n, bits = countLive()
-	return string.format("live=%d %s dust_dropped=%d", n, bits, dustDropped)
+	return string.format("live=%d %s Shards_dropped=%d", n, bits, dustDropped)
 end
 
 -- ---------------------------------------------------------------- the picture is the truth
@@ -266,7 +267,7 @@ local function damage(index: number, amount: number, player: Player?, by: string
 				local amount = DUST[c.kind] or 2
 				local total = DeepWell.addDust(player, amount)
 				dustDropped += amount
-				print(string.format("[MineLife] %s dropped %d dust for %s, dust now %d", c.kind, amount, player.Name, total))
+				print(string.format("[MineLife] %s dropped %d Shards for %s, Shards now %d", c.kind, amount, player.Name, total))
 				pcall(function()
 					require(script.Parent:WaitForChild("GirlGear")).dropFromCreature(player, c.kind)
 				end)
