@@ -828,6 +828,9 @@ function Cavern.start()
 									print(string.format("[Dust] seam %d %s paid %d, dust now %d", seamsPaid[player], tierId, amount, total))
 								end
 								print(string.format("[DeepWell] seam %s broke for %s, dust now %d", seamModel.Name, player.Name, total))
+								pcall(function()
+									require(script.Parent:WaitForChild("Guidance")).seamBroke(player, tierId)
+								end)
 							end
 						else
 							paid[seamModel] = nil
@@ -929,6 +932,11 @@ function Cavern.start()
 			local TownFolk = require(script.Parent:WaitForChild("TownFolk"))
 			TownFolk.start()
 		end)
+	end)
+	-- Guidance runs last: it needs the town people and the quest board to hang its prompts on.
+	pcall(function()
+		local Guidance = require(script.Parent:WaitForChild("Guidance"))
+		Guidance.start()
 	end)
 	print(string.format("[VillageCavern] tiers=%d seams=%d ledgeY=%.1f", #Cavern.TIERS, built, ledgeY))
 	return holder

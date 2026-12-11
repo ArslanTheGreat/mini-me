@@ -1,0 +1,334 @@
+--!nonstrict
+-- StarterPlayer/StarterPlayerScripts/BetaClient/GuidanceHud
+-- The quest panel under NEXT, the field-work panel, the one world marker and the idle pulse.
+-- Every number comes from attributes the server already set. This script decides nothing.
+-- The marker is built on this client only, so each player sees only their own.
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local GOLD = Color3.fromRGB(255, 214, 120)
+local INK = Color3.fromRGB(18, 20, 26)
+local PALE = Color3.fromRGB(226, 230, 238)
+local DIM = Color3.fromRGB(150, 160, 176)
+local GREEN = Color3.fromRGB(138, 226, 166)
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "GuideHud"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = false
+gui.Parent = playerGui
+
+local function corner(parent, radius)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, radius)
+	c.Parent = parent
+end
+
+local function stroke(parent, thick, color)
+	local s = Instance.new("UIStroke")
+	s.Thickness = thick
+	s.Color = color
+	s.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	s.Parent = parent
+end
+
+local function label(parent, name, text, size, pos, font, textSize, color, align)
+	local l = Instance.new("TextLabel")
+	l.Name = name
+	l.BackgroundTransparency = 1
+	l.Text = text
+	l.Size = size
+	l.Position = pos
+	l.Font = font
+	l.TextSize = textSize
+	l.TextColor3 = color
+	l.TextXAlignment = align or Enum.TextXAlignment.Left
+	l.TextYAlignment = Enum.TextYAlignment.Center
+	l.Parent = parent
+	return l
+end
+
+-- 1. THE TRACKED QUEST, under NEXT: title, one line, progress, reward on the right
+local panel = Instance.new("Frame")
+panel.Name = "QuestPanel"
+panel.Position = UDim2.fromOffset(12, 70)
+panel.Size = UDim2.fromOffset(566, 96)
+panel.BackgroundColor3 = INK
+panel.BackgroundTransparency = 0.12
+panel.Parent = gui
+corner(panel, 12)
+stroke(panel, 3, Color3.fromRGB(0, 0, 0))
+
+local questTitle = label(panel, "Title", "BREAK YOUR FIRST SEAM", UDim2.new(1, -170, 0, 26), UDim2.fromOffset(16, 8),
+	Enum.Font.GothamBlack, 22, Color3.fromRGB(255, 255, 255))
+local questLine = label(panel, "Line", "A seam glows close to the spawn. Walk up and swing.", UDim2.new(1, -186, 0, 20),
+	UDim2.fromOffset(16, 36), Enum.Font.GothamMedium, 16, PALE)
+local questProg = label(panel, "Progress", "0 of 5", UDim2.fromOffset(120, 24), UDim2.fromOffset(16, 62),
+	Enum.Font.GothamBold, 17, GOLD)
+
+local rewardChip = Instance.new("Frame")
+rewardChip.Name = "Reward"
+rewardChip.AnchorPoint = Vector2.new(1, 0.5)
+rewardChip.Position = UDim2.new(1, -12, 0.5, 0)
+rewardChip.Size = UDim2.fromOffset(150, 42)
+rewardChip.BackgroundColor3 = Color3.fromRGB(58, 44, 22)
+rewardChip.Parent = panel
+corner(rewardChip, 10)
+stroke(rewardChip, 2, GOLD)
+
+local rewardLabel = label(rewardChip, "Text", "+10 dust", UDim2.fromScale(1, 1), UDim2.fromScale(0, 0),
+	Enum.Font.GothamBold, 18, Color3.fromRGB(255, 232, 180), Enum.TextXAlignment.Center)
+rewardLabel.BackgroundTransparency = 1
+
+local stepDot = Instance.new("Frame")
+stepDot.Name = "StepDot"
+stepDot.AnchorPoint = Vector2.new(1, 0)
+stepDot.Position = UDim2.new(1, -12, 0, 10)
+stepDot.Size = UDim2.fromOffset(10, 10)
+stepDot.BackgroundColor3 = GOLD
+stepDot.Parent = panel
+corner(stepDot, 100)
+
+-- 2. FIELD WORK, three timed tasks. Hidden until the chain is done.
+local field = Instance.new("Frame")
+field.Name = "FieldPanel"
+field.Position = UDim2.fromOffset(12, 176)
+field.Size = UDim2.fromOffset(566, 118)
+field.BackgroundColor3 = INK
+field.BackgroundTransparency = 0.2
+field.Visible = false
+field.Parent = gui
+corner(field, 12)
+stroke(field, 2, Color3.fromRGB(0, 0, 0))
+
+label(field, "Head", "FIELD WORK", UDim2.new(1, -24, 0, 20), UDim2.fromOffset(16, 8),
+	Enum.Font.GothamBlack, 15, DIM)
+
+local rows = {}
+for index = 1, 3 do
+	local y = 30 + (index - 1) * 28
+	local row = Instance.new("Frame")
+	row.Name = "Task" .. index
+	row.BackgroundTransparency = 1
+	row.Position = UDim2.fromOffset(16, y)
+	row.Size = UDim2.new(1, -32, 0, 26)
+	row.Parent = field
+	rows[index] = {
+		row = row,
+		text = label(row, "Text", "BREAK 20 SEAMS", UDim2.new(0, 240, 1, 0), UDim2.fromOffset(0, 0),
+			Enum.Font.GothamBold, 16, PALE),
+		prog = label(row, "Prog", "0/20", UDim2.new(0, 90, 1, 0), UDim2.fromOffset(250, 0),
+			Enum.Font.GothamBold, 16, GOLD),
+		time = label(row, "Time", "resets in 12 min", UDim2.new(0, 210, 1, 0), UDim2.fromOffset(340, 0),
+			Enum.Font.GothamMedium, 15, DIM, Enum.TextXAlignment.Right),
+	}
+end
+
+-- 3. THE WORLD MARKER: a soft gold column and a ground ring, on this client only
+local marker = Instance.new("Folder")
+marker.Name = "GuideMarker"
+marker.Parent = workspace
+
+local function markerPart(name, size, color, transparency, material)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanQuery = false
+	p.CanTouch = false
+	p.CastShadow = false
+	p.Color = color
+	p.Material = material or Enum.Material.Neon
+	p.Transparency = transparency
+	p.Parent = marker
+	return p
+end
+
+local column = markerPart("Column", Vector3.new(1.3, 24, 1.3), GOLD, 0.6)
+local ring = markerPart("Ring", Vector3.new(8.4, 0.22, 8.4), GOLD, 0.45)
+ring.Shape = Enum.PartType.Cylinder
+local board = markerPart("Board", Vector3.new(8.4, 2.1, 0.24), Color3.fromRGB(20, 20, 26), 0.15)
+board.Material = Enum.Material.SmoothPlastic
+local glow = Instance.new("PointLight")
+glow.Color = GOLD
+glow.Range = 22
+glow.Brightness = 1.4
+glow.Parent = column
+
+local textGui = Instance.new("SurfaceGui")
+textGui.Name = "BoardText"
+textGui.Face = Enum.NormalId.Front
+textGui.CanvasSize = Vector2.new(560, 140)
+textGui.Parent = board
+
+local boardText = Instance.new("TextLabel")
+boardText.BackgroundTransparency = 1
+boardText.Size = UDim2.fromScale(1, 1)
+boardText.Font = Enum.Font.GothamBlack
+boardText.TextScaled = true
+boardText.TextColor3 = GOLD
+boardText.Text = "THE SEAM"
+boardText.Parent = textGui
+
+-- 4. the drawing loop
+local shownTarget = nil
+local beamParts = {}
+local beamHome = {}
+
+local function beamFor(name: string)
+	local holder = workspace:FindFirstChild("VillageCavern")
+	local way = holder and holder:FindFirstChild("Wayfinding")
+	if not way then
+		return {}
+	end
+	local out = {}
+	for _, partName in ipairs({ name, name .. " cap" }) do
+		local p = way:FindFirstChild(partName)
+		if p and p:IsA("BasePart") then
+			table.insert(out, p)
+		end
+	end
+	return out
+end
+
+local idle = 0
+local lastPos = nil
+local pulsing = false
+local pulseBeat = 0
+
+local function setIdlePulse(text: string)
+	gui:SetAttribute("IdlePulse", text)
+end
+
+local function setBeam(name: string)
+	if next(beamParts) and beamHome.name == name then
+		return
+	end
+	for part, home in pairs(beamHome) do
+		if home ~= "name" and part.Parent then
+			part.Transparency = home.transparency
+			part.Size = home.size
+		end
+	end
+	beamParts = {}
+	beamHome = { name = name }
+	if name == "" then
+		return
+	end
+	for _, p in ipairs(beamFor(name == "mine" and "Beam mine" or "Beam well")) do
+		table.insert(beamParts, p)
+		beamHome[p] = { transparency = p.Transparency, size = p.Size }
+	end
+end
+
+RunService.RenderStepped:Connect(function(dt)
+	local ch = player.Character
+	local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
+	local camera = workspace.CurrentCamera
+
+	-- the panel, from the server's attributes
+	local title = player:GetAttribute("Q_Title")
+	local state = player:GetAttribute("Q_State")
+	if type(title) == "string" then
+		questTitle.Text = title
+		questLine.Text = tostring(player:GetAttribute("Q_Line") or "")
+		questProg.Text = tostring(player:GetAttribute("Q_Prog") or "")
+		rewardLabel.Text = tostring(player:GetAttribute("Q_Reward") or "")
+		local accepted = player:GetAttribute("Q_Accepted") ~= false
+		questProg.TextColor3 = if accepted then GOLD else DIM
+		stepDot.BackgroundColor3 = if state == "done" then GREEN else if accepted then GOLD else DIM
+		rewardChip.BackgroundColor3 = if accepted then Color3.fromRGB(58, 44, 22) else Color3.fromRGB(40, 40, 46)
+	end
+	local daily = player:GetAttribute("Q_Daily") == true
+	field.Visible = daily
+	if daily then
+		for index = 1, 3 do
+			local row = rows[index]
+			row.text.Text = tostring(player:GetAttribute("Q_D" .. index .. "_Text") or "")
+			row.prog.Text = tostring(player:GetAttribute("Q_D" .. index .. "_Prog") or "")
+			row.time.Text = tostring(player:GetAttribute("Q_D" .. index .. "_Time") or "")
+		end
+	end
+
+	-- the marker, on the exact spot the server points at
+	local target = player:GetAttribute("Q_Target")
+	local where = player:GetAttribute("Q_Where")
+	local beam = player:GetAttribute("Q_Beam")
+	setBeam(if type(beam) == "string" then beam else "")
+	if typeof(target) == "Vector3" then
+		shownTarget = if shownTarget then shownTarget:Lerp(target, math.min(1, dt * 6)) else target
+		column.CFrame = CFrame.new(shownTarget + Vector3.new(0, 12, 0))
+		ring.CFrame = CFrame.new(shownTarget + Vector3.new(0, 0.18, 0)) * CFrame.Angles(0, 0, math.rad(90))
+		local boardAt = shownTarget + Vector3.new(0, 25.5, 0)
+		if camera then
+			local look = camera.CFrame.Position
+			board.CFrame = CFrame.lookAt(boardAt, Vector3.new(look.X, boardAt.Y, look.Z))
+		else
+			board.CFrame = CFrame.new(boardAt)
+		end
+		boardText.Text = if type(where) == "string" and where ~= "" then where else "HERE"
+		marker.Parent = workspace
+	else
+		column.CFrame = CFrame.new(0, -400, 0)
+		ring.CFrame = CFrame.new(0, -400, 0)
+		board.CFrame = CFrame.new(0, -400, 0)
+	end
+
+	-- the lost player: no movement for 30 seconds makes the marker and its beam pulse harder
+	if root then
+		local here = (root :: BasePart).Position
+		if not lastPos or (here - lastPos).Magnitude > 0.6 then
+			lastPos = here
+			idle = 0
+			if pulsing then
+				pulsing = false
+				setIdlePulse("stopped on movement")
+				print("[Guide] idle pulse stopped, the player moved")
+			end
+		else
+			idle += dt
+			if idle > 30 and not pulsing then
+				pulsing = true
+				local stamp = os.date("%H:%M:%S")
+				setIdlePulse("fired at " .. stamp .. " after 30 s")
+				print("[Guide] idle pulse fired after 30 s at " .. stamp)
+			end
+		end
+	end
+
+	if pulsing then
+		pulseBeat += dt
+		local k = 0.5 + 0.5 * math.sin(pulseBeat * 5.2)
+		column.Transparency = 0.15 + 0.35 * k
+		column.Size = Vector3.new(1.3 + 0.9 * k, 24, 1.3 + 0.9 * k)
+		ring.Transparency = 0.1 + 0.4 * (1 - k)
+		ring.Size = Vector3.new(8.4 + 2.6 * k, 0.22, 8.4 + 2.6 * k)
+		glow.Brightness = 1.4 + 3.2 * k
+		for _, p in ipairs(beamParts) do
+			if p.Parent then
+				p.Transparency = 0.05 + 0.35 * k
+			end
+		end
+	else
+		column.Transparency = 0.6
+		column.Size = Vector3.new(1.3, 24, 1.3)
+		ring.Transparency = 0.45
+		ring.Size = Vector3.new(8.4, 0.22, 8.4)
+		glow.Brightness = 1.4
+		for _, p in ipairs(beamParts) do
+			local home = beamHome[p]
+			if home and home ~= "name" and p.Parent then
+				p.Transparency = home.transparency
+			end
+		end
+	end
+end)
+
+setIdlePulse("waiting")
+print("[Guide] guidance hud up")

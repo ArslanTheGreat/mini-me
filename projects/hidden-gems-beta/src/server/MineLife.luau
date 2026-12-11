@@ -270,6 +270,11 @@ local function damage(index: number, amount: number, player: Player?, by: string
 			end
 		end
 		print("[MineLife] down: " .. c.kind .. " | " .. MineLife.report())
+		if player then
+			pcall(function()
+				require(script.Parent:WaitForChild("Guidance")).creatureDown(player)
+			end)
+		end
 		-- a small gem in the creature's rank colour marks the drop
 		local at = c.base.Position
 		local gem = Instance.new("Part")

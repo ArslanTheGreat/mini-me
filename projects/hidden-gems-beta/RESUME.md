@@ -295,3 +295,30 @@ Not done:
 - The turn pair is weak: both frames show Marlow facing the camera because his home already faces the plaza.
 - Boards above the head are small surface boards, not engine nametags, because this Studio client does not draw billboards or nametags.
 - Real 1280x720 HUD photo still needs Master's Device step in `docs-720p.md`.
+
+## Pass 50 - guidance and quests
+
+Code:
+- `src/server/Guidance.luau` (new): the five-step opening chain, the exact spot each step wants, the four quest givers, and three field tasks on their own timers. The server owns every count and publishes it as player attributes (`Q_Title`, `Q_Line`, `Q_Prog`, `Q_Reward`, `Q_Accepted`, `Q_State`, `Q_Target`, `Q_Beam`, `Q_Where`, `Q_Daily`, `Q_D1_*`, `Q_D2_*`, `Q_D3_*`).
+- `src/client/GuidanceHud.luau` (new): the quest panel under NEXT (title, one line, progress, reward on the right), the field-work panel, one gold world marker (soft column, ground ring, facing label) built on the client only, and the 30 s idle pulse.
+- Chain: break your first seam (10 dust), break five seams (15), reach dark basalt (20), earn 50 dust (25), pull your first girl (30). A step only completes once it is accepted, so nothing is skipped, and no step gates mining or the Deep Well.
+- Givers: the quest board and its post, Marlow, Sedge and Bram each carry a ProximityPrompt "Accept quest", enabled only while the current step is offered.
+- Field work after the chain: break 20 seams (40 dust, 15 min), defeat 3 creatures (30 dust, 20 min), clear a whole tier (60 dust, 30 min). The timer is printed in words; a missed window just rolls over.
+- Small fixes: Ottilie moved to 4210,795, clear of the well rim, so her legs no longer clip it.
+
+Proof (captures/pass50/): step1-start, step2-offer, offer-marlow, step3-mine, step3-dark, step5-offer, field-work, idle-pulse, marker-far, fix-ottilie, fix-ottilie-side, turn-before, turn-after.
+
+Printed state, real play (E taps at the prompts, seams broken through the seam prompts, one real pull through `DeepWellRemotes.Pull`):
+- start: `step=1 state=step prog=0 of 1 title=BREAK YOUR FIRST SEAM reward=+10 dust`
+- mid: `step=2 state=step prog=3 of 5`, then `step=3 state=offer prog=1 of 1 title=GO DOWN TO DARK BASALT`
+- finished: `[Guide] Mundane_Lion finished the opening chain | chain finished 5/5 | counts breaks=7 dust=50 pulls=1 kills=0`
+- field work: `seams 0/20 resets in 14 min | beasts 0/3 resets in 9 min | sweep 0/1 resets in 29 min`
+- idle pulse: `[Guide] idle pulse fired after 30 s at 22:25:15`, and the HUD attribute read `fired at 22:25:15 after 30 s`.
+
+Known gaps:
+- The board's own prompt was created and enabled, but my E press at the board did not accept in two tries; the Marlow and Sedge prompts did accept. Not fixed.
+- Step 4 has no dedicated photo; the frame named step5-offer was taken while step 5 was offered.
+- The marker close-up does not read well because the marker sat inside the Deep Well portal glow; only marker-far shows it clearly.
+- Bram beside the forge flames was not framed; fix-bram-forge shows him from behind.
+- The turn pair is Marlow: she starts facing her shop wall (profile to the camera) and turns to face the player in the second frame.
+- The screenshots cannot drive the camera: `CameraType.Scriptable` is overridden by the default camera each frame, so every frame is the player's own third-person view.

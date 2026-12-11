@@ -349,6 +349,9 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 			local amount = (Cavern.DUST_BY_TIER and Cavern.DUST_BY_TIER[tier]) or 10
 			local total = DeepWell.addDust(player, amount)
 			print(string.format("[Dust] seam %s paid %d, dust now %d", seam.Name, amount, total))
+			pcall(function()
+				require(script.Parent:WaitForChild("Guidance")).seamBroke(player, tier)
+			end)
 		end)
 	end
 

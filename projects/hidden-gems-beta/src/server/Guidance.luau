@@ -1,0 +1,562 @@
+--!nonstrict
+-- ServerScriptService/BetaServer/Guidance
+-- The guidance and quest layer. One tracked quest at a time, the five-step opening chain, the
+-- exact spot each step wants, the four quest givers and three timed field objectives.
+-- The server owns every count. The client only draws what this module publishes on the player.
+-- Nothing here gates the mine, the seams, the Deep Well or the girls.
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local Guidance = {}
+
+local DUST_ATTR = "DW_Dust"
+local PULL_ATTR = "DW_Pulls"
+
+-- The opening chain: five steps, in this order, and no way to skip one.
+local STEPS = {
+	{
+		key = "first_seam",
+		title = "BREAK YOUR FIRST SEAM",
+		line = "A seam glows close to the spawn. Walk up and swing.",
+		goal = 1,
+		reward = 10,
+		beam = "mine",
+		where = "THE SEAM",
+		spot = "seam",
+	},
+	{
+		key = "five_seams",
+		title = "BREAK FIVE SEAMS",
+		line = "Any seam counts. Timber is the shallow tier.",
+		goal = 5,
+		reward = 15,
+		beam = "mine",
+		where = "THE SEAM",
+		spot = "seam",
+	},
+	{
+		key = "dark_tier",
+		title = "GO DOWN TO DARK BASALT",
+		line = "Follow the violet beam to the mine mouth, then the stair.",
+		goal = 1,
+		reward = 20,
+		beam = "mine",
+		where = "DARK BASALT",
+		spot = "dark",
+	},
+	{
+		key = "fifty_dust",
+		title = "EARN 50 DUST",
+		line = "Every seam pays Gem Dust. The Deep Well asks 50.",
+		goal = 50,
+		reward = 25,
+		beam = "well",
+		where = "THE DEEP WELL",
+		spot = "well",
+	},
+	{
+		key = "first_girl",
+		title = "PULL YOUR FIRST GIRL",
+		line = "Stand at the Deep Well and pull. She fights beside you.",
+		goal = 1,
+		reward = 30,
+		beam = "well",
+		where = "THE DEEP WELL",
+		spot = "well",
+	},
+}
+
+-- Field work, open after the chain. Each task resets on its own timer and never punishes a miss.
+local DAILY = {
+	{ key = "seams", title = "BREAK 20 SEAMS", goal = 20, reward = 40, period = 15 * 60 },
+	{ key = "beasts", title = "DEFEAT 3 CREATURES", goal = 3, reward = 30, period = 20 * 60 },
+	{ key = "sweep", title = "CLEAR A WHOLE TIER", goal = 1, reward = 60, period = 30 * 60 },
+}
+
+local SPAWN = Vector3.new(4000, 0, 812)
+local DARK_SPOT = Vector3.new(4360, -73, 1010)
+local WELL_SPOT = Vector3.new(4240, 6, 800)
+
+local state = {}   -- player -> one record of counts and step
+local prompts = {} -- every quest giver's prompt
+local builtGivers = false
+
+local function now()
+	return os.time()
+end
+
+local function wordsLeft(seconds: number): string
+	local s = math.max(0, math.floor(seconds))
+	if s < 60 then
+		return "resets in under a minute"
+	end
+	local m = math.floor(s / 60)
+	if m < 60 then
+		return string.format("resets in %d min", m)
+	end
+	local h = math.floor(m / 60)
+	local rest = m % 60
+	if rest == 0 then
+		return string.format("resets in %d h", h)
+	end
+	return string.format("resets in %d h %d min", h, rest)
+end
+
+local function deepWell()
+	local ok, mod = pcall(function()
+		return require(script.Parent:WaitForChild("DeepWell"))
+	end)
+	return if ok then mod else nil
+end
+
+local function record(player: Player)
+	local s = state[player]
+	if s then
+		return s
+	end
+	s = {
+		step = 1,
+		accepted = true, -- the first step is already waiting at the spawn
+		awarded = {},
+		breaks = 0,
+		dark = 0,
+		earned = 0,
+		pulls = 0,
+		kills = 0,
+		lastDust = player:GetAttribute(DUST_ATTR) or 0,
+		daily = {},
+		sweepTier = "",
+	}
+	for index, task in ipairs(DAILY) do
+		s.daily[index] = { win = math.floor(now() / task.period), have = 0, paid = false }
+	end
+	state[player] = s
+	return s
+end
+
+-- ---------------------------------------------------------------- targets
+local function seamSpot(player: Player): Vector3
+	local nodes = workspace:FindFirstChild("BETA_Nodes")
+	local ch = player.Character
+	local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
+	local from = root and (root :: BasePart).Position or SPAWN
+	local best, bestDist = nil, math.huge
+	if nodes then
+		for _, m in ipairs(nodes:GetChildren()) do
+			if m:IsA("Model") and m:GetAttribute("Cavern") and not m:GetAttribute("Spent") and not m:GetAttribute("Pocket") then
+				local tier = m:GetAttribute("SeamTier")
+				if tier ~= "vault" then
+					local pos = m:GetPivot().Position
+					local d = (pos - from).Magnitude
+					if d < bestDist then
+						best, bestDist = pos, d
+					end
+				end
+			end
+		end
+	end
+	return best or SPAWN + Vector3.new(0, 0, 4)
+end
+
+local function spotFor(player: Player, step): Vector3
+	if step.spot == "dark" then
+		return DARK_SPOT
+	elseif step.spot == "well" then
+		return WELL_SPOT
+	end
+	return seamSpot(player)
+end
+
+-- ---------------------------------------------------------------- what the panel says
+local function haveOf(s, step): number
+	if step.key == "first_seam" or step.key == "five_seams" then
+		return math.min(s.breaks, step.goal)
+	elseif step.key == "dark_tier" then
+		return math.min(s.dark, 1)
+	elseif step.key == "fifty_dust" then
+		return math.min(s.earned, step.goal)
+	elseif step.key == "first_girl" then
+		return math.min(s.pulls, 1)
+	end
+	return 0
+end
+
+local function setIf(player: Player, name: string, value: any)
+	if player:GetAttribute(name) ~= value then
+		player:SetAttribute(name, value)
+	end
+end
+
+local function publishDaily(player: Player)
+	local s = record(player)
+	local t = now()
+	for index, task in ipairs(DAILY) do
+		local slot = s.daily[index]
+		local win = math.floor(t / task.period)
+		if slot.win ~= win then
+			slot.win = win
+			slot.have = 0
+			slot.paid = false
+		end
+		local left = task.period - (t % task.period)
+		setIf(player, "Q_D" .. index .. "_Text", task.title)
+		setIf(player, "Q_D" .. index .. "_Prog", math.min(slot.have, task.goal) .. "/" .. task.goal)
+		setIf(player, "Q_D" .. index .. "_Time", wordsLeft(left))
+	end
+end
+
+local function publish(player: Player)
+	local s = record(player)
+	local step = STEPS[s.step]
+	local chainDone = s.step > #STEPS
+	setIf(player, "Q_Step", s.step)
+	setIf(player, "Q_Daily", chainDone)
+	if step then
+		setIf(player, "Q_Title", step.title)
+		setIf(player, "Q_Line", step.line)
+		setIf(player, "Q_Prog", haveOf(s, step) .. " of " .. step.goal)
+		setIf(player, "Q_Reward", "+" .. step.reward .. " dust")
+		setIf(player, "Q_Accepted", s.accepted)
+		setIf(player, "Q_Where", step.where)
+		setIf(player, "Q_Beam", if s.accepted then step.beam else "")
+		setIf(player, "Q_Target", spotFor(player, step))
+		setIf(player, "Q_State", if s.accepted then "step" else "offer")
+	else
+		setIf(player, "Q_Title", "FIELD WORK IS OPEN")
+		setIf(player, "Q_Line", "Three tasks, each with its own timer.")
+		setIf(player, "Q_Prog", "5 of 5")
+		setIf(player, "Q_Reward", "chain done")
+		setIf(player, "Q_Accepted", true)
+		setIf(player, "Q_Where", "")
+		setIf(player, "Q_Beam", "")
+		setIf(player, "Q_Target", WELL_SPOT)
+		setIf(player, "Q_State", "done")
+	end
+	publishDaily(player)
+end
+
+local function setPrompts(open: boolean)
+	for _, prompt in ipairs(prompts) do
+		if prompt.Parent then
+			prompt.Enabled = open
+		end
+	end
+end
+
+local function reportLine(player: Player): string
+	local s = record(player)
+	local step = STEPS[s.step]
+	local head
+	if step then
+		head = string.format("step %d/5 %s %d of %d %s", s.step, step.key, haveOf(s, step), step.goal,
+			if s.accepted then "accepted" else "offered")
+	else
+		head = "chain finished 5/5"
+	end
+	local bits = {}
+	for index, task in ipairs(DAILY) do
+		local slot = s.daily[index]
+		local left = task.period - (now() % task.period)
+		table.insert(bits, string.format("%s %d/%d %s%s", task.key, math.min(slot.have, task.goal), task.goal,
+			wordsLeft(left), if slot.paid then " paid" else ""))
+	end
+	return string.format("[Guide] %s | %s | counts breaks=%d dust=%d pulls=%d kills=%d", player.Name, head,
+		s.breaks, s.earned, s.pulls, s.kills)
+		.. " | " .. table.concat(bits, " | ")
+end
+
+-- ---------------------------------------------------------------- advancing
+local function award(player: Player, s, index: number)
+	local step = STEPS[index]
+	if s.awarded[index] then
+		return
+	end
+	s.awarded[index] = true
+	local well = deepWell()
+	if well then
+		local total = well.addDust(player, step.reward)
+		s.lastDust = player:GetAttribute(DUST_ATTR) or s.lastDust
+		print(string.format("[Guide] %s step %d %s paid %d dust, dust now %d", player.Name, index, step.key, step.reward, total))
+	end
+end
+
+local function advance(player: Player)
+	local s = record(player)
+	while true do
+		local step = STEPS[s.step]
+		if not step then
+			break
+		end
+		if haveOf(s, step) < step.goal then
+			break
+		end
+		if not s.accepted then
+			break
+		end
+		award(player, s, s.step)
+		print("[Guide] " .. player.Name .. " finished step " .. s.step .. " " .. step.key .. " | " .. reportLine(player))
+		s.step += 1
+		if s.step > #STEPS then
+			print("[Guide] " .. player.Name .. " finished the opening chain | " .. reportLine(player))
+			break
+		end
+		s.accepted = false
+	end
+	if s.step > #STEPS then
+		setPrompts(false)
+	else
+		setPrompts(not s.accepted)
+	end
+	publish(player)
+end
+
+function Guidance.accept(player: Player)
+	local s = record(player)
+	local step = STEPS[s.step]
+	if not step or s.accepted then
+		return false
+	end
+	s.accepted = true
+	setPrompts(false)
+	print(string.format("[Guide] %s accepted step %d %s", player.Name, s.step, step.key))
+	publish(player)
+	advance(player)
+	return true
+end
+
+-- ---------------------------------------------------------------- the events the counts follow
+function Guidance.seamBroke(player: Player, tier: string)
+	local s = record(player)
+	s.breaks += 1
+	local index, task = 1, DAILY[1]
+	local slot = s.daily[index]
+	local win = math.floor(now() / task.period)
+	if slot.win ~= win then
+		slot.win = win
+		slot.have = 0
+		slot.paid = false
+	end
+	if s.step > #STEPS then
+		slot.have += 1
+	end
+	advance(player)
+end
+
+function Guidance.creatureDown(player: Player)
+	local s = record(player)
+	s.kills += 1
+	local task = DAILY[2]
+	local slot = s.daily[2]
+	local win = math.floor(now() / task.period)
+	if slot.win ~= win then
+		slot.win = win
+		slot.have = 0
+		slot.paid = false
+	end
+	if s.step > #STEPS then
+		slot.have += 1
+	end
+	publish(player)
+end
+
+local function sweepCheck(player: Player)
+	local s = record(player)
+	if s.step <= #STEPS then
+		return
+	end
+	local nodes = workspace:FindFirstChild("BETA_Nodes")
+	if not nodes then
+		return
+	end
+	local total, spent = {}, {}
+	for _, m in ipairs(nodes:GetChildren()) do
+		if m:IsA("Model") and m:GetAttribute("Cavern") and not m:GetAttribute("Pocket") then
+			local tier = m:GetAttribute("SeamTier")
+			if type(tier) == "string" then
+				total[tier] = (total[tier] or 0) + 1
+				if m:GetAttribute("Spent") then
+					spent[tier] = (spent[tier] or 0) + 1
+				end
+			end
+		end
+	end
+	for tier, count in pairs(total) do
+		if count >= 3 and (spent[tier] or 0) >= count then
+			local slot = s.daily[3]
+			local task = DAILY[3]
+			local win = math.floor(now() / task.period)
+			if slot.win ~= win then
+				slot.win = win
+				slot.have = 0
+				slot.paid = false
+			end
+			if slot.have < 1 then
+				slot.have = 1
+				s.sweepTier = tier
+				print(string.format("[Guide] %s cleared every seam in %s (%d seams)", player.Name, tier, count))
+			end
+			return
+		end
+	end
+end
+
+local function payDaily(player: Player)
+	local s = record(player)
+	for index, task in ipairs(DAILY) do
+		local slot = s.daily[index]
+		if not slot.paid and slot.have >= task.goal then
+			slot.paid = true
+			local well = deepWell()
+			if well then
+				local total = well.addDust(player, task.reward)
+				s.lastDust = player:GetAttribute(DUST_ATTR) or s.lastDust
+				print(string.format("[Guide] %s finished field work %s, paid %d dust, dust now %d", player.Name, task.key, task.reward, total))
+			end
+		end
+	end
+end
+
+-- ---------------------------------------------------------------- quest givers
+local function attach(inst: Instance?, label: string)
+	if not inst or inst:FindFirstChild("QuestPrompt") then
+		return nil
+	end
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "QuestPrompt"
+	prompt.ActionText = "Accept quest"
+	prompt.ObjectText = label
+	prompt.HoldDuration = 0
+	prompt.MaxActivationDistance = 20
+	prompt.RequiresLineOfSight = false
+	prompt.Enabled = false
+	prompt.Parent = inst
+	prompt.Triggered:Connect(function(player)
+		Guidance.accept(player)
+	end)
+	table.insert(prompts, prompt)
+	return prompt
+end
+
+local function bodyOf(model: Instance?): Instance?
+	if not model then
+		return nil
+	end
+	if model:IsA("BasePart") then
+		return model
+	end
+	local root = model:FindFirstChild("HumanoidRootPart")
+	if root and root:IsA("BasePart") then
+		return root
+	end
+	local head = model:FindFirstChild("Head")
+	if head and head:IsA("BasePart") then
+		return head
+	end
+	return nil
+end
+
+local function buildGivers()
+	if builtGivers then
+		return
+	end
+	local holder = workspace:FindFirstChild("VillageCavern")
+	local way = holder and holder:FindFirstChild("Wayfinding")
+	local board = way and way:FindFirstChild("Quest marker")
+	local post = way and way:FindFirstChild("Quest post")
+	local folk = workspace:FindFirstChild("TownFolk")
+	local marlow = folk and folk:FindFirstChild("Person_shopkeeper")
+	local sedge = folk and folk:FindFirstChild("Person_well_keeper")
+	local bram = folk and folk:FindFirstChild("Person_smith")
+	local count = 0
+	for _, spec in ipairs({
+		{ bodyOf(board), "Quest board" },
+		{ bodyOf(post), "Quest board" },
+		{ bodyOf(marlow), "Marlow" },
+		{ bodyOf(sedge), "Sedge" },
+		{ bodyOf(bram), "Bram" },
+	}) do
+		if attach(spec[1], spec[2]) then
+			count += 1
+		end
+	end
+	builtGivers = count > 0
+	print(string.format("[Guide] %d quest givers ready", count))
+end
+
+-- ---------------------------------------------------------------- the loop
+local function tick()
+	for _, player in ipairs(Players:GetPlayers()) do
+		local s = record(player)
+		local dust = player:GetAttribute(DUST_ATTR)
+		if type(dust) == "number" then
+			if dust > s.lastDust then
+				s.earned += dust - s.lastDust
+			end
+			s.lastDust = dust
+		end
+		local pulls = player:GetAttribute(PULL_ATTR)
+		if type(pulls) == "number" then
+			s.pulls = pulls
+		end
+		local ch = player.Character
+		local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
+		if root and (root :: BasePart).Position.Y < -55 then
+			if s.dark < 1 then
+				s.dark = 1
+				print("[Guide] " .. player.Name .. " reached the dark basalt tier")
+			end
+		end
+		sweepCheck(player)
+		advance(player)
+		payDaily(player)
+		publish(player)
+	end
+end
+
+function Guidance.report(player: Player?): string
+	if player then
+		return reportLine(player)
+	end
+	local bits = {}
+	for _, p in ipairs(Players:GetPlayers()) do
+		table.insert(bits, reportLine(p))
+	end
+	return table.concat(bits, "\n")
+end
+
+function Guidance.start()
+	Players.PlayerAdded:Connect(function(player)
+		record(player)
+		publish(player)
+		setPrompts(not record(player).accepted)
+	end)
+	Players.PlayerRemoving:Connect(function(player)
+		state[player] = nil
+	end)
+	for _, player in ipairs(Players:GetPlayers()) do
+		record(player)
+		publish(player)
+	end
+	task.spawn(function()
+		for _ = 1, 40 do
+			buildGivers()
+			if builtGivers then
+				break
+			end
+			task.wait(0.5)
+		end
+		for _, player in ipairs(Players:GetPlayers()) do
+			setPrompts(not record(player).accepted)
+		end
+	end)
+	task.spawn(function()
+		while true do
+			task.wait(0.5)
+			pcall(tick)
+		end
+	end)
+	print("[Guide] guidance started, " .. #STEPS .. " chain steps, " .. #DAILY .. " field tasks")
+end
+
+return Guidance
