@@ -1,0 +1,33 @@
+seam Shard1 at 4347,-30,909
+ray up -> nothing within 10
+ray down -> nothing within 10
+ray east -> Wall (4343,-24,909) at 1.3
+ray west -> nothing within 10
+ray north -> nothing within 10
+ray south -> North wall (4341,-24,917) at 8.1
+ground under the seam: Ceiling, placing at y -12.5
+placing now
+t=0.25 pos=4341.3,-12.5,908.9 hp=100 state=Enum.HumanoidStateType.Running
+t=0.50 pos=4018.7,-112.2,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=0.75 pos=4018.7,-112.3,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=1.00 pos=4018.7,-112.2,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=1.25 pos=4018.7,-112.2,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=1.50 pos=4018.7,-112.3,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=1.75 pos=4018.7,-112.2,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=2.00 pos=4018.7,-112.2,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=2.25 pos=4018.7,-112.3,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=2.50 pos=4018.7,-112.2,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=2.75 pos=4018.7,-112.2,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=3.00 pos=4018.7,-112.3,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=3.25 pos=4018.7,-112.3,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=3.50 pos=4018.7,-112.2,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=3.75 pos=4018.7,-112.3,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=4.00 pos=4018.7,-112.3,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=4.25 pos=4018.7,-112.3,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=4.50 pos=4018.7,-112.3,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=4.75 pos=4018.7,-112.3,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=5.00 pos=4018.7,-112.3,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=5.25 pos=4018.7,-112.3,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=5.50 pos=4018.7,-112.3,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=5.75 pos=4018.7,-112.3,404.5 hp=100 state=Enum.HumanoidStateType.Running
+t=6.00 pos=4018.7,-112.3,404.5 hp=100 state=Enum.HumanoidStateType.Running

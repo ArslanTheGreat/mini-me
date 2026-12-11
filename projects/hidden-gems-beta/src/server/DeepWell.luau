@@ -123,7 +123,17 @@ end
 -- One door for every Shards payout that already exists. The wallet owns the number.
 function DeepWell.addDust(player: Player, amount: number)
 	local p = profiles[player]
-	if not p then return 0 end
+	if not p then
+		-- Pass 80: a seam paid 10 and the counter read 0, because this module had no profile for the
+		-- player. The wallet is the owner of Shards, so pay it even when the well is not running.
+		local ok, balance = pcall(function()
+			return WalletModule().add(player, "shards", math.max(1, math.floor(amount + 0.5)), "deepwell addDust (no well profile)")
+		end)
+		if ok and type(balance) == "number" then
+			return balance
+		end
+		return 0
+	end
 	-- the Miner girl is the small mining bonus: one more Shards on every seam
 	if (p.collection["miner"] or 0) > 0 then
 		amount += 1

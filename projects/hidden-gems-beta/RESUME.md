@@ -724,3 +724,10 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - Two real faults fixed in `GirlCards`: the watcher died on a live reload (it now starts itself), and the plinths had no ground (the player fell to -363 and the character was removed; every plinth now has an 8x1.4x8 slate ground part and is solid).
 - Seam: still open. `captures/p79/seam.txt` shows the player at (4006, 4, 815) from the first sample, so the placement did not hold; there is a second mover I have not found.
 - The loop was not played.
+
+## Pass 80 — the seam killer is missing ground
+
+- Killer: no floor under the seam. `captures/p80/identity.txt` shows the same character falling -22 to -102 with hp 100 and no events; the fall-out-of-world then puts them on the only enabled SpawnLocation, the stray pad at (4019,-116,409).
+- `src/server/SeamFloor.luau` (new) builds a 26x2x26 slate floor at the seam plus landing, steps and lips. `stands-after-floor.txt` shows the player standing for 6 s with no death.
+- Second fault: `DeepWell.addDust` returned 0 when it had no profile, so a broken seam paid nothing (`paid 10, Shards now 0`). It now pays the wallet directly.
+- Blocking the loop: after ~2 s the character (`Workspace.Mundane_Lion`) ignores every CFrame write (`move.txt`), so the run has to place it in the first second.

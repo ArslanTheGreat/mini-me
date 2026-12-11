@@ -1,0 +1,55 @@
+stand pos=4341.6,-30.0,908.9 seam=4347,-30,909
+start shards=0 glimmer=0 lumen=0 cores=0 bond=? met=1
+swing 1 ok=true pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 2 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 3 ok=true pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 4 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 5 ok=true pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 6 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 7 ok=true pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 8 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 9 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 10 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 11 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 12 ok=false pos=4341.6,-30.0,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 13 ok=false pos=4341.6,-30.0,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 14 ok=false pos=4341.6,-30.0,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 15 ok=false pos=4341.6,-30.0,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 16 ok=false pos=4341.6,-30.0,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 17 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 18 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 19 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 20 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 21 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 22 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 23 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 24 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 25 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 26 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 27 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 28 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 29 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 30 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 31 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 32 ok=false pos=4341.6,-30.1,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 33 ok=false pos=4341.6,-30.0,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 34 ok=false pos=4341.6,-30.0,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 35 ok=false pos=4341.6,-30.0,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 36 ok=false pos=4341.6,-30.0,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 37 ok=false pos=4341.6,-30.0,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 38 ok=false pos=4341.6,-30.0,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 39 ok=false pos=4341.6,-30.0,908.9 shards=0 glimmer=0 lumen=0 cores=0
+swing 40 ok=false pos=4341.6,-30.0,908.9 shards=0 glimmer=0 lumen=0 cores=0
+after mining shards=0 glimmer=0 lumen=0 cores=0 bond=? met=1
+before cut shards=0 glimmer=0 lumen=0 cores=0 bond=? met=1
+cut ok=false line=not tried
+after cut shards=0 glimmer=0 lumen=0 cores=0 bond=? met=1
+walk t=0.5 pos=4034.0,-14.6,768.0 dist=3.4 met=4 shards=0 glimmer=0 lumen=0
+walk t=1.0 pos=4034.0,-14.6,768.0 dist=3.4 met=4 shards=0 glimmer=0 lumen=0
+walk t=1.5 pos=4034.0,-14.6,768.0 dist=3.4 met=4 shards=0 glimmer=0 lumen=0
+walk t=2.0 pos=4034.0,-14.6,768.0 dist=3.4 met=4 shards=0 glimmer=0 lumen=0
+walk t=2.5 pos=4034.0,-14.6,768.0 dist=3.4 met=4 shards=0 glimmer=0 lumen=0
+walk t=3.0 pos=4034.0,-14.6,768.0 dist=3.4 met=4 shards=0 glimmer=0 lumen=0
+walk t=3.5 pos=4034.0,-14.6,768.0 dist=3.4 met=4 shards=0 glimmer=0 lumen=0
+walk t=4.0 pos=4034.0,-14.6,768.0 dist=3.4 met=4 shards=0 glimmer=0 lumen=0
+end shards=0 glimmer=0 lumen=0 cores=0 bond=? met=4

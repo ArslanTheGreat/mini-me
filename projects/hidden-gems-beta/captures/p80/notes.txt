@@ -1,0 +1,34 @@
+1. THE KILLER — there was no floor under the seam.
+identity.txt samples the same character every 0.1 s: chr=Mundane_Lion, added=0, hp=100, and the y falls
+-22.1, -23.5, -26.3, -33.6, -42.2, -53.8, -66.3, -85.2, -102.7. No Died, no CharacterRemoving, no CharacterAdded.
+The player was simply falling into empty space under the shaft floor, and the engine's fall-out-of-world
+puts them on the only enabled SpawnLocation, which is the stray pad at (4019, -116, 409). Different pass,
+same cause as the plinths: no ground.
+
+2. THE FIX — src/server/SeamFloor.luau (new).
+It builds a 26 by 2 by 26 slate floor at the seam, an 8 by 8 landing, three steps and two lips, all
+CanCollide. My first version put the floor 13 studs too high, because the downward ray from above hit
+the shaft Ceiling at -16.5; the ray now starts below the ceiling.
+stands-after-floor.txt: the player stands at (4341.7, -12.9, 910.2), hp 100, Running, for 6 s, no events.
+loop1.txt (earlier run, floor at -34.2): stands at (4341.6, -30.0, 908.9), swings land, the seam breaks in
+4 hits, "core pops out", and the walk to Sable Vane's plinth shows met=4 at 3.4 studs.
+
+3. THE SECOND FAULT FOUND — the seam paid 0.
+Log: "[Shards] seam Seam_timber_1 paid 10, Shards now 0". DeepWell.addDust returns 0 when it has no
+profile for the player, so the 10 Shards never reached the wallet. Fixed: with no well profile it now pays
+Wallet.add directly, because the wallet is the owner of Shards.
+
+4. STILL BLOCKING THE LOOP — the character stops taking moves after about 2 s.
+move.txt: after 3 s the model cannot be moved at all. Village attempts 1-4 and seam attempts 1-4 all read
+back (4023.0, -112.2, 408.8). So CFrame writes are ignored or reverted, and the loop cannot start where it
+must. Placement holds only in the first second after Play (that is why loop1 worked).
+
+RULE-OUTS
+- Not a damage part. No kill/lava/void/spike part touched the player.
+- Not a creature. creatures=0 within 40 studs at the seam.
+- Not a kill volume by name. Nothing near the stand point is named for damage.
+- Not a health loss. Health stayed 100 in every sample; no Died ever fired.
+- Not a replace. added=0, chr identity unchanged, CharacterRemoving never fired.
+- Not a fixed-height mistake. Placement is now 4 studs above the highest solid surface within 10 studs.
+- It IS missing ground under the seam, and the stray SpawnLocation at (4019,-116,409) is where every
+  fall-out lands.

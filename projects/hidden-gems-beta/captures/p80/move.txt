@@ -1,0 +1,22 @@
+after play: 4023.0,-112.2,408.8 hp=100
+village try 1 -> 4023.0,-112.2,408.8 hp=100
+village try 2 -> 4023.0,-112.3,408.8 hp=100
+village try 3 -> 4023.0,-112.2,408.8 hp=100
+village try 4 -> 4023.0,-112.2,408.8 hp=100
+seam try 1 -> 4023.0,-112.2,408.8 hp=100
+seam try 2 -> 4023.0,-112.2,408.8 hp=100
+seam try 3 -> 4023.0,-112.2,408.8 hp=100
+seam try 4 -> 4023.0,-112.3,408.8 hp=100
+near spawn pad: 22
+Workspace.HG_Town_G0.HG_SunlitQuarter.Assay Lane.Worn cobbles (Part) at 4030,-120,402 canTouch=false
+Workspace.SpawnLocation (SpawnLocation) at 4019,-116,409 canTouch=true
+Workspace.Mundane_Lion.HumanoidRootPart (Part) at 4023,-112,409 canTouch=true
+Workspace.Mundane_Lion.LeftLowerArm (MeshPart) at 4022,-112,409 canTouch=true
+Workspace.Mundane_Lion.RightLowerArm (MeshPart) at 4024,-113,409 canTouch=true
+Workspace.Mundane_Lion.LeftUpperArm (MeshPart) at 4022,-112,409 canTouch=true
+Workspace.Mundane_Lion.RightUpperArm (MeshPart) at 4024,-112,409 canTouch=true
+Workspace.Mundane_Lion.Head (MeshPart) at 4023,-111,409 canTouch=true
+Workspace.Mundane_Lion.LeftLowerLeg (MeshPart) at 4022,-115,408 canTouch=true
+Workspace.Mundane_Lion.LeftUpperLeg (MeshPart) at 4023,-114,409 canTouch=true
+Workspace.Mundane_Lion.LeftHand (MeshPart) at 4021,-113,408 canTouch=true
+Workspace.Mundane_Lion.RightLowerLeg (MeshPart) at 4024,-115,408 canTouch=true
