@@ -1,0 +1,15 @@
+[Finish] domes: 7 capped (MapDome, MuseumDome, ArchiveDome, VaultDome, TowerCap1, TowerCap2, TowerCap3), 77 new parts
+[Finish] sweep plants: 125 balls hidden, 250 new parts, 35 left far out
+[Finish] sweep flowers: 83 balls hidden, 498 new parts, 34 left far out
+[Finish] sweep goods: 31 balls hidden, 62 new parts, 21 left far out
+[Finish] sweep lamp housings: 39 balls hidden, 78 new parts, 7 left far out
+[Finish] climb joins: 8 braces, 8 stone feet, 32 corner rails, 13 plank ends, 3 deck roofs, rope wraps on every post
+[Finish] done: 1110 new parts this pass
+[Light] street: 26 lantern pools at 1.2 brightness, range 14, warm (246,190,120); 2 dark gaps; sky fill 0.12
+[Light] plaza: bench spot 3.0 at range 30, warm (255,200,130); 4 edge lights at 0.5, range 16, cool (150,160,190); one warm core 1.4
+[Light] mine mouth: mouth 2.4 range 26; tier one 1.2 range 18; tier two 0.7 range 14
+[Light] bottom tier: 4 lanterns at 0.6, range 12; seam core 2.6, range 16, (150,220,210)
+[Light] climb: 8 dapple spots at 0.9, range 20; lookout lantern 2.0, range 24
+[Light] haze: 7 pit mist slabs, street and plaza clear, fog end 1200, ambient 24,24,32
+[Light] total lights: 50
+drop test: stood at 4131.9, 25.4, 786.0; walked off; landed at 4132.7, 3.0, 795.6, health 100

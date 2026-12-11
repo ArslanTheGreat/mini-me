@@ -548,3 +548,25 @@ Part B, the Great Tree climb (`src/server/GreatTreeRoute.luau`, `src/shared/Tree
 - The six waiting girls now stand at the six stops: Orla Quill first deck, Brannoc Wisp rope bridge, Ode Ashby second deck, Sera Thistle bough landing, Dora Penry trunk hollow, Ede Prowse lookout. `Roster.zones.tree.built` is true and her find spot comes from the stop, so `[Cards] finds: 43 placed in the world, 0 waiting on a route` — 43 of 43.
 - Proof in `captures/p62/`: before and after at street, plaza, cave mouth, mine bottom and the town wide; route-from-plaza, route-bridge, route-top; route.txt.
 - Still default and not in the pass 62 list: the big tan building domes over the town (named Dome, not canopy), and the leftover balls outside the five named groups.
+
+## Pass 63 — the last stragglers, the joins, and light per area
+
+Part A, `src/server/RusticFinish.luau` (new), started from `VillageCavern` after the route:
+- Domes: 7 capped (MapDome, MuseumDome, ArchiveDome, VaultDome, TowerCap1, TowerCap2, TowerCap3), 77 parts. Five shrinking eight-sided slate bands with a quarter-turn between each, a shingle band at the foot, three timber ribs and a brass finial. The tan domes are hidden, not deleted.
+- Small ball sweep, by group: plants 125 hidden (250 plates), flowers 83 (498 parts, stem and five petals), goods 31 (62 boxes with an iron band), lamp housings 39 (78 parts). Balls further than 420 studs from the town were left.
+- Climb joins: 8 post braces, 8 stone feet, 32 corner rail returns, 13 staggered plank ends, 3 deck roofs with posts, a rope wrap on every post. `[Finish] done: 1110 new parts this pass`.
+- Drop test: stood on the rope bridge at (4131.9, 25.4, 786.0), walked off the side, fell and landed at (4132.7, 3.0, 795.6) with health 100 — about a 22 stud drop onto the town floor. Nothing was passed through.
+
+Part B, `src/server/AreaLight.luau` (new):
+- One dim baseline: clock 19.0, brightness 0.45, ambient (24,24,32), outdoor ambient (22,24,34), fog end 1200, atmosphere density 0.17.
+- Street: 26 lantern pools at 1.2, range 14, warm (246,190,120); two gaps left dark; a cool sky fill at 0.12 from 120 studs up.
+- Plaza and bench: one bench spot at 3.0, range 30, warm (255,200,130); four edge lights at 0.5, range 16, cool (150,160,190); one warm core at 1.4.
+- Mine mouth: mouth 2.4 range 26; tier one 1.2 range 18; tier two 0.7 range 14.
+- Bottom tier: four lanterns at 0.6, range 12; the seam core at 2.6, range 16, pale teal, the brightest thing in frame.
+- Climb: 8 canopy dapple spots at 0.9, range 20; lookout lantern at 2.0, range 24.
+- Haze is local: 7 mist slabs in the pit only; the street and plaza have none.
+- 50 lights in all, shadows off. Numbers are in `captures/p63/numbers.txt`.
+
+Proof in `captures/p63/`: before-night and after-night at street, plaza, cave mouth and bottom tier; after-dome; after-climb-dusk; after-lookout-night; numbers.txt.
+
+Known gaps: the capped domes read as stepped slate bands, not a smooth cone; the mine camera sits inside rock at the lower tiers unless the camera is put on the player; watch circles and marker parts from the game UIs appear in some shots.
