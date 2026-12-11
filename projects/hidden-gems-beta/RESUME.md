@@ -221,3 +221,29 @@ Not done:
 - Real 1280x720 HUD photo. The bridge has no window resize, so it needs the manual Device step in `docs-720p.md`; the HUD photo here is the normal 2449x1106 viewport.
 - The neon beams read pale under the crisp sun (violet looks warm white, turquoise pale blue); the name labels carry the meaning instead.
 - Rejoin persistence still unproven (DataStore blocked in Studio).
+
+## Pass 47 - the animated world
+
+Code:
+- `src/client/WorldMotion.luau` (new, one LocalScript, one `RunService.Heartbeat`): every effect lives in `workspace.WorldFX` and is made once. Lists grow from `workspace.DescendantAdded` plus a re-scan only when the player has moved 50 studs, because the world streams.
+  - Waterfall: the sheet lanes are grouped by z, the lane with the tallest drop is the curtain (found 3974,-336,-748, 81 wide, 94 tall). 40 pooled streaks scroll the face in 14-26 stud verticals, 3 foam bands travel lip to base on their own phases, 3 dark lanes breathe, 2 splash rings pulse at the base, lip and base spray, one drifting mist cloud (wind drift 7,1.5,9), and one looped water sound at the base (built-in swim clip at 0.55 speed, since uploads are not allowed) with rolloff 12..240.
+  - Water everywhere: a slow drifting quad and a shore wash line on every `ReachStream` and `Jade spring pool` (18 surfaces).
+  - Plants: 192 plant models found at spawn and more as they stream; a 10 models per frame round robin, phase offset from world position, so the swell travels across the town.
+  - Fire and light: lantern and window light flicker on 10 nearest per frame, chimney smoke on the first 8 chimneys (86 in the place), forge glow pulse at `Forge_Mass`.
+  - Gems: intact seam shards shimmer, crystals get a pulsing PointLight inside 150 studs, loose `GemCore` parts get a sparkle emitter and a bob inside 70 studs once the pop tween ends (`Landing` attribute).
+  - Distance: waterfall 320 studs, water wash 160, plants 120, lanterns 120, seams 90, crystals 150, cores 70, smoke 220, forge 220.
+- `PhysicalMining`: the core gets `Landing = true` for 0.5 s so the bob does not fight the pop tween.
+- `VillageCavern`: the wayfinding beams are SmoothPlastic now (violet 128,52,214 and teal 14,146,168) with the name labels, so violet reads violet from the spawn.
+
+Numbers (Studio play):
+- Falls: face 3974,-336,-748, width 81, height 94, built from 20 sheets in the tallest lane of 480.
+- Effect set: 60 parts + 11 particle emitters (38 of the parts are the waterfall).
+- Frame time with everything on: 60 frames in 1 s, 16.7 ms.
+- Tier swing counts in one second of rapid clicks: pick 1 +3, pick 2 +3, pick 3 +6, pick 4 +6, pick 5 +6 (the gate is 0.62 / 0.52 / 0.44 / 0.38 / 0.32 s).
+
+Captures `captures/pass47/`: falls-0..3, falls-foam-1/2, falls-base, falls-mist, pool-wash, sway-a, sway-b, town-dusk-a, lantern-flicker, sunset-b, smoke, seam-shimmer, trail-0..2, core-glow, core-sparkle, reaction-dark, reaction-vault, tier-1..5.
+
+Not done:
+- Real 1280x720 HUD photo, same blocker as pass 46: the bridge cannot resize the Studio window. `docs-720p.md` holds Master's step (Test tab -> Device -> 1280x720 -> Play).
+- Water sound is a looped built-in swim clip, not a waterfall recording.
+- Lantern flicker and plant sway cannot be proven by a still; only the frames and the code show it.

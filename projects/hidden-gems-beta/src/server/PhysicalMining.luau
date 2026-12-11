@@ -188,9 +188,15 @@ local function popCore(seam: Model, player: Player, tier: string)
 	core.CFrame = from
 	core.Parent = workspace:FindFirstChild("VillageCavern") or workspace
 	-- it hops out and stays where it lands, so a player can walk onto it
+	core:SetAttribute("Landing", true)
 	TweenService:Create(core, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 		CFrame = from * CFrame.new(0, 1.6, 1.4),
 	}):Play()
+	task.delay(0.5, function()
+		if core.Parent then
+			core:SetAttribute("Landing", false)
+		end
+	end)
 	local light = Instance.new("PointLight")
 	light.Range = 14
 	light.Brightness = 1.6

@@ -843,13 +843,13 @@ function Cavern.start()
 		local beacon = Instance.new("Model")
 		beacon.Name = "Wayfinding"
 		local function beam(name, x, y, z, colour)
-			local pillar = part(beacon, name, Vector3.new(4.2, 170, 4.2), CFrame.new(x, y + 80, z), colour, Enum.Material.Neon, { Transparency = 0.12, CanCollide = false })
+			local pillar = part(beacon, name, Vector3.new(4.2, 170, 4.2), CFrame.new(x, y + 80, z), colour, Enum.Material.SmoothPlastic, { Transparency = 0.15, CanCollide = false })
 			local glow = Instance.new("PointLight")
 			glow.Range = 60
 			glow.Brightness = 1.2
 			glow.Color = colour
 			glow.Parent = pillar
-			local cap = part(beacon, name .. " cap", Vector3.new(9, 9, 9), CFrame.new(x, y + 168, z), colour, Enum.Material.Neon, { CanCollide = false })
+			local cap = part(beacon, name .. " cap", Vector3.new(7, 7, 7), CFrame.new(x, y + 168, z), colour, Enum.Material.Neon, { CanCollide = false })
 			-- the sun washes the neon beam out, so the name is written on it too
 			local label = Instance.new("BillboardGui")
 			label.Size = UDim2.fromOffset(320, 90)
@@ -873,8 +873,8 @@ function Cavern.start()
 			capLight.Parent = cap
 			return pillar
 		end
-		beam("Beam mine", Cavern.ENTRY.X, ledgeY, Cavern.ENTRY.Z, Color3.fromRGB(96, 58, 168))
-		beam("Beam well", 4195, 3, 782, Color3.fromRGB(20, 132, 150))
+		beam("Beam mine", Cavern.ENTRY.X, ledgeY, Cavern.ENTRY.Z, Color3.fromRGB(128, 52, 214))
+		beam("Beam well", 4195, 3, 782, Color3.fromRGB(14, 146, 168))
 		-- the first quest marker, on the plaza spawn
 		local townSpawn = workspace:FindFirstChild("HG_Town_G0")
 		local props = townSpawn and townSpawn:FindFirstChild("HG_Town_G9_Props")
