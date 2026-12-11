@@ -469,3 +469,17 @@ DataStore answer (not enabled):
 - Known gaps: the bench prompt bubble does not draw in the captured frame even though the prompt is enabled, Default style and fires; the creature photos for the moth and one bat show the creature small in its tunnel; the folk read orange under the dusk sun; the GIF is 12 stills, not a recording.
 - Part C, still untouched (live counts, parts off the palette): HG_HangingGardens 2921, HG_Abyss 1313, HG_CliffFoundations 934, HG_SpringveilFalls 793, HG_Gloaming_Reach 524, HG_Giant_Trees 312, HG_AbyssVeil 243, HG_SwitchbackMistGarden 223, HG_RimGeology 118, HG_TreeSpots 39, HG_RouteRepairs 30, F_SunlitLedge 26, Z_PitBackdrop 6. Partly painted, leftovers: HG_Wellmouth_Workings 314 of 2346, HG_Verdant_Pass 86 of 1679, HG_SunlitQuarter 32 of 456, HG_WellmouthWalkways 28 of 2075, HG_Town_Dressing 18 of 597. Outside the town group: Foliage 711, VillageCavern 422, BETA_Nodes 420, Cabins 387, ConstructionZone 265, Tools 264, ClaimPlots 180, Billboards 90, Props 50, DeepWellGirls 44, DeepWellPortal 27.
 - No geometry moved or deleted, nothing published, no uploads.
+
+## Pass 58 — the whole map in one pass
+
+- `src/server/WorldPaint.luau` (new): four batches after RusticLook, colour and material only, no shape, no position, no size, no delete.
+- Batch 1, the thirteen big groups: 7214 parts painted (HangingGardens, Abyss, CliffFoundations, SpringveilFalls, GloamingReach, GiantTrees, AbyssVeil, SwitchbackMistGarden, RimGeology, TreeSpots, RouteRepairs, SunlitLedge, PitBackdrop). 268 Neon parts kept as lights.
+- Batch 2, the town leftovers: 7031 parts painted across HG_Wellmouth_Workings, HG_Verdant_Pass, HG_SunlitQuarter, HG_WellmouthWalkways, HG_Town_Dressing. 122 Neon kept.
+- Batch 3, outside the town group: 2750 parts painted across Foliage, VillageCavern, BETA_Nodes, Cabins, ConstructionZone, Tools, ClaimPlots, Billboards, Props, DeepWellGirls, DeepWellPortal. 108 Neon kept.
+- Batch 4, the audit: a sweep then a fresh eye rule over the whole place. Sweep painted 2075 parts the batches had not reached (mostly seamed props and a few aisle faces). Audit: 19820 parts in the world, 260 parts in dressed characters skipped, 0 still plain.
+- Total painted 19070. Seam pieces added 0.
+- Dark rule: the Abyss, the PitBackdrop and the Gloaming Reach are painted from shadow, soft shadow, dark stone and dark rust only, and every colour is clamped to a luma of 0.34 or less, so the pit stays in gloom.
+- Nature rule: moss and timber greens, warm stone, muted water glass. No pale sheet, no plastic, no neon added.
+- Pictures in `captures/p58/`: four before/after pairs (pit-gardens, pit-falls, pit-abyss, pit-cliffs), the wide town from above, a street view and the mine mouth, plus five walk shots. The pit pairs were shot with the fog turned down for the photo only (Atmosphere Density 0.02, Haze 0), because the haze hides the pit interior; the fog is restored to 0.30 / 3.0.
+- Walk: the player walked from 3800,902 to 3949,736 (the mine mouth) with real W key holds, and the street and mine-mouth shots are third person.
+- Decisions for the owner: 498 Neon parts were left as they are (seam cores, the Deep Well portal, lantern panes, the shop glows) because the game reads them as light or as rank; say if you want them painted too. 260 parts inside the nine dressed folk were skipped on purpose.

@@ -958,6 +958,11 @@ function Cavern.start()
 		local CuttingHouse = require(script.Parent:WaitForChild("CuttingHouse"))
 		CuttingHouse.start()
 	end)
+	-- pass 58: the whole map. Four batches, after the look so the town is already in the palette.
+	pcall(function()
+		local WorldPaint = require(script.Parent:WaitForChild("WorldPaint"))
+		WorldPaint.start()
+	end)
 	-- pass 57: the cast. The folk and the creatures get the palette and a second motion.
 	pcall(function()
 		local TownDresser = require(script.Parent:WaitForChild("TownDresser"))
