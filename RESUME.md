@@ -357,3 +357,27 @@ toast "Found a Tier 2 core (IV)".
 
 Frames: captures/pass37 (mouth-outside, mouth-inside, tier1, tier2, tier3, seam, tier2-dim,
 tier3-dim). Not done: Snipe HUD, palette pass, animation.
+
+## Pass 38 - floor audit (5x5 rays per tier) and honest tier frames
+
+```
+timber  floor -34              dark  floor -76                vault  floor -118
+z= 905.0 #####                 z=1005.0 #####                 z=1105.0 #####
+z= 917.5 #####                 z=1017.5 X####                 z=1122.5 #####
+z= 930.0 #####                 z=1030.0 #####                 z=1140.0 #####
+z= 942.5 #####                 z=1042.5 #####                 z=1157.5 #####
+z= 955.0 #####                 z=1055.0 #####                 z=1175.0 #####
+```
+
+The single X at (4352.0, 1017.5) is not a hole: the first hit there is `Shard4` at y -72.3,
+`CanCollide = false`, a decorative seam shard 3.7 studs over the floor. Tier 1 and tier 3 are solid
+at every sample. So the tier 1 fall in pass 37 was NOT a missing slab: the character drifted to
+x 4374.4, past the 18-wide floor (x 4351-4369), and dropped into the open tier 1 to tier 2 stair
+shaft at z 960-1000, which has no railing.
+
+Pivot results this pass: t1-wide (4356.6,-31.0,934.6) holds; t1-seam (4367.6,-29.7,957.3) slid to the
+chamber end; t2-wide (4365.5,-73.0,1062.1) is 2 studs past z1=1060; t2-seam (4365.4,-70.8,1061.5)
+stands 2 studs high on a seam shard.
+
+Frames: captures/pass38/t1-wide, t1-seam, t2-wide, t2-seam.
+Not done: the Snipe-For-Animals HUD, palette pass, animation.
