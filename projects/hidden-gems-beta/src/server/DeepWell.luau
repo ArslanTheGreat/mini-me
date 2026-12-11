@@ -14,6 +14,7 @@ local DeepWell = {}
 
 DeepWell.PORTAL = Vector3.new(4240, 0, 800)
 DeepWell.COST = 50
+DeepWell.BULK_COST = 450
 DeepWell.DUST_PER_SEAM = 10
 DeepWell.DUPLICATE_REFUND = 25
 DeepWell.RANKS = { "C", "B", "A", "S", "SS" }
@@ -123,18 +124,11 @@ local function rankAtLeast(rank: string, floorLetter: string): boolean
 	return order[rank] >= order[floorLetter]
 end
 
--- Server-authoritative pull. Returns the whole result, including the pity before and after.
-function DeepWell.pull(player: Player)
+-- One server roll. Costs nothing; the callers charge for it. Pity is applied here.
+local function rollOnce(player: Player)
 	local p = profiles[player]
-	if not p then
-		return { ok = false, reason = "no profile" }
-	end
-	if p.dust < DeepWell.COST then
-		return { ok = false, reason = "not enough gem dust", dust = p.dust, cost = DeepWell.COST }
-	end
-	p.dust -= DeepWell.COST
-	p.pulls += 1
 	local pityBefore = { A = p.pityA, S = p.pityS }
+	p.pulls += 1
 	p.pityA += 1
 	p.pityS += 1
 
@@ -166,21 +160,58 @@ function DeepWell.pull(player: Player)
 	if duplicate then
 		p.dust += DeepWell.DUPLICATE_REFUND
 	end
-	push(player)
-	saveProfile(player)
 
 	return {
-		ok = true,
 		rank = rank,
 		girl = { id = girl.id, name = girl.name, role = girl.role, line = girl.line },
 		duplicate = duplicate,
 		refund = if duplicate then DeepWell.DUPLICATE_REFUND else 0,
-		dust = p.dust,
 		pityBefore = pityBefore,
 		pityAfter = { A = p.pityA, S = p.pityS },
 		pityUsed = pityUsed,
 		pulls = p.pulls,
 	}
+end
+
+-- Server-authoritative single pull. Returns the whole result, pity before and after included.
+function DeepWell.pull(player: Player)
+	local p = profiles[player]
+	if not p then
+		return { ok = false, reason = "no profile" }
+	end
+	if p.dust < DeepWell.COST then
+		return { ok = false, reason = "not enough gem dust", dust = p.dust, cost = DeepWell.COST }
+	end
+	p.dust -= DeepWell.COST
+	local r = rollOnce(player)
+	push(player)
+	saveProfile(player)
+	r.ok = true
+	r.dust = p.dust
+	return r
+end
+
+-- Ten pulls for 450: ten for the price of nine. Same rolls, same pity, same refunds.
+function DeepWell.pullMany(player: Player, count: number)
+	local p = profiles[player]
+	if not p then
+		return { ok = false, reason = "no profile" }
+	end
+	local cost = DeepWell.BULK_COST
+	if count ~= 10 then
+		return { ok = false, reason = "bulk size is ten" }
+	end
+	if p.dust < cost then
+		return { ok = false, reason = "not enough gem dust", dust = p.dust, cost = cost }
+	end
+	p.dust -= cost
+	local results = {}
+	for i = 1, count do
+		table.insert(results, rollOnce(player))
+	end
+	push(player)
+	saveProfile(player)
+	return { ok = true, bulk = true, results = results, dust = p.dust, cost = cost, pityAfter = { A = p.pityA, S = p.pityS } }
 end
 
 -- ---------------------------------------------------------------- the portal
@@ -555,8 +586,16 @@ function DeepWell.start()
 		return DeepWell.state(player)
 	end
 
-	pull.OnServerInvoke = function(player)
-		local result = DeepWell.pull(player)
+	pull.OnServerInvoke = function(player, count)
+		local result = if count == 10 then DeepWell.pullMany(player, 10) else DeepWell.pull(player)
+		if result.ok and result.bulk then
+			for _, r in ipairs(result.results) do
+				if r.rank == "S" or r.rank == "SS" then
+					DeepWell.cheer(r.girl.id)
+				end
+			end
+			return result
+		end
 		if result.ok then
 			DeepWell.cheer(result.girl.id)
 			reveal:FireClient(player, result)

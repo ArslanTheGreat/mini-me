@@ -183,7 +183,7 @@ local function makeButton(text, x, color, enabled)
 end
 
 local pull1 = makeButton("PULL x1", 24, Color3.fromRGB(120, 70, 200), true)
-local pull10 = makeButton("PULL x10", 312, Color3.fromRGB(70, 60, 100), false)
+local pull10 = makeButton("PULL x10   450", 312, Color3.fromRGB(190, 120, 60), true)
 
 local collectionTab = Instance.new("TextButton")
 collectionTab.Name = "CollectionTab"
@@ -344,7 +344,7 @@ end)
 pull1.MouseButton1Click:Connect(function()
 	pull1.Text = "..."
 	local ok, result = pcall(function()
-		return pullRemote:InvokeServer()
+		return pullRemote:InvokeServer(1)
 	end)
 	pull1.Text = "PULL x1"
 	if not ok or type(result) ~= "table" then return end
@@ -404,6 +404,80 @@ player:GetAttributeChangedSignal("DW_Dust"):Connect(function()
 		tickDust(shownDust, d)
 		shownDust = d
 	end
+end)
+
+
+-- PULL x10: ten rolls in one server call, then a ten-card summary
+local summary = Instance.new("TextButton")
+summary.Name = "Bulk"
+summary.Size = UDim2.fromScale(1, 1)
+summary.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+summary.BackgroundTransparency = 0.35
+summary.Text = ""
+summary.AutoButtonColor = false
+summary.Visible = false
+summary.Parent = gui
+
+local summaryCard = Instance.new("Frame")
+summaryCard.AnchorPoint = Vector2.new(0.5, 0.5)
+summaryCard.Position = UDim2.fromScale(0.5, 0.5)
+summaryCard.Size = UDim2.fromOffset(470, 480)
+summaryCard.BackgroundColor3 = Color3.fromRGB(22, 20, 32)
+summaryCard.Parent = summary
+corner(summaryCard, 18)
+stroke(summaryCard, 4, Color3.fromRGB(190, 140, 255))
+
+local summaryTitle = label(summaryCard, "TEN PULLS", 30, UDim2.fromOffset(20, 14), Enum.Font.GothamBlack, Color3.fromRGB(255, 240, 210))
+summaryTitle.Size = UDim2.new(1, -40, 0, 36)
+
+local summaryBody = label(summaryCard, "", 17, UDim2.fromOffset(20, 58), Enum.Font.GothamMedium, Color3.fromRGB(228, 222, 242))
+summaryBody.Size = UDim2.new(1, -40, 0, 370)
+summaryBody.TextYAlignment = Enum.TextYAlignment.Top
+summaryBody.TextWrapped = true
+
+local summaryFoot = label(summaryCard, "click to close", 14, UDim2.new(0, 0, 1, -30), Enum.Font.GothamMedium, Color3.fromRGB(160, 155, 175))
+summaryFoot.TextXAlignment = Enum.TextXAlignment.Center
+
+pull10.MouseButton1Click:Connect(function()
+	pull10.Text = "..."
+	local ok, result = pcall(function()
+		return pullRemote:InvokeServer(10)
+	end)
+	pull10.Text = "PULL x10   450"
+	if not ok or type(result) ~= "table" then
+		return
+	end
+	if not result.ok then
+		costLabel.Text = "NEED " .. tostring(result.cost or 450) .. " GEM DUST  (" .. tostring(result.dust or 0) .. ")"
+		return
+	end
+	local before = state.dust or 0
+	local order = { C = 1, B = 2, A = 3, S = 4, SS = 5 }
+	local lines = {}
+	local best = "C"
+	for i, r in ipairs(result.results) do
+		table.insert(lines, string.format("%2d.  %s   %s   %s", i, r.rank, r.girl.name, r.duplicate and "DUPLICATE" or "NEW"))
+		if order[r.rank] > order[best] then
+			best = r.rank
+		end
+	end
+	table.insert(lines, "")
+	table.insert(lines, string.format("cost 450   dust %d   pity %d/40   %d/200", result.dust, result.pityAfter.A, result.pityAfter.S))
+	table.insert(lines, "best rank " .. best)
+	summaryBody.Text = table.concat(lines, "\n")
+	summary.Visible = true
+	stroke(summaryCard, 4, RANK_COLORS[best] or RANK_COLORS.C)
+	local okState, fresh = pcall(function()
+		return getState:InvokeServer()
+	end)
+	if okState then
+		applyState(fresh)
+	end
+	tickDust(before, result.dust)
+end)
+
+summary.MouseButton1Click:Connect(function()
+	summary.Visible = false
 end)
 
 return "DeepWellClient ready"

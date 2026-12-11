@@ -809,6 +809,12 @@ function Cavern.start()
 			end
 		end
 	end
+	-- The toy look pass runs last, so our mine, portal, girls and seams exist and are skipped.
+	pcall(function()
+		local ToyPalette = require(script.Parent:WaitForChild("ToyPalette"))
+		ToyPalette.apply()
+		print("[ToyPalette] interactable rims=" .. tostring(ToyPalette.rimInteractables()))
+	end)
 	print(string.format("[VillageCavern] tiers=%d seams=%d ledgeY=%.1f", #Cavern.TIERS, built, ledgeY))
 	return holder
 end
