@@ -1,0 +1,9 @@
+player=Mundane_Lion userId=12141030203
+boot: grid parts=1341 seamFloor parts=7
+character=Mundane_Lion
+humanoid=Humanoid root=HumanoidRootPart parent=Mundane_Lion descendant=true anchored=false health=100 state=Enum.HumanoidStateType.Running primaryPart=HumanoidRootPart
+start pos=4016.3,-112.3,411.3
+PivotTo ok=true err=nil returns=1
+after 0.2s pos=4341.0,-27.0,909.0 dist=0.0
+after 1.0s pos=4341.0,-30.0,909.0 dist=3.0
+vault attempt pos=4370.0,-114.4,1135.0 dist=4.4

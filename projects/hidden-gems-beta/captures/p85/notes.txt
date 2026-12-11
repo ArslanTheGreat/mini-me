@@ -1,0 +1,40 @@
+1. PLACEMENT, WITH THE REAL WORLD BOOTED — answered, and it works.
+   placement.txt: player=Mundane_Lion userId=12141030203
+   boot: grid parts=1341 seamFloor parts=7
+   character=Mundane_Lion humanoid=Humanoid root=HumanoidRootPart parent=Mundane_Lion descendant=true
+   anchored=false health=100 state=Running primaryPart=HumanoidRootPart
+   PivotTo ok=true err=nil returns=1
+   after 0.2s pos=4341.0,-27.0,909.0 dist=0.0
+   after 1.0s pos=4341.0,-30.0,909.0 dist=3.0
+   vault attempt pos=4370.0,-114.4,1135.0 dist=4.4
+   So the write lands at 0.0 studs and the character then settles 3 studs down onto the floor.
+   The 603.3 studs last pass was a read of a character that had not spawned yet: `player.Character` was
+   still nil and my loop compared a stale copy. One attempt, after waiting for the humanoid AND the root,
+   is enough. The rule is now: wait for both, one PivotTo, read back at 0.2 s and 1.0 s.
+
+2. BOARD — works, through the client's own button path.
+   userId=12141030203 hasBoard=true riding=false walk=16.0
+   client: click BOARD -> fired through ReplicatedStorage.HGBoard:FireServer("Toggle")
+   riding=true walk=34.0 board=Hoverboard parts=15
+   Base walk is 16 and untouched; the board rides at 34, the deck is code-built from 15 parts
+   (weathered wood deck, brass rails and posts, one neon gem with a PointLight under the deck).
+   Dismount restores the stored base speed.
+
+3. SPRINT — the speed change is wired, the key press is not provable in Studio.
+   Studio refused the synthetic key: "The current thread cannot call 'SendKeyEvent' (lacking capability
+   RobloxScript)". So I cannot press Shift from a script, and I will not claim the key works.
+   The client script (src/client/PlayerMoves.luau) binds InputBegan/InputEnded to LeftShift and RightShift,
+   and the phone button calls the same press function. Base speed is stored once and restored on release:
+   sprint = base * 1.5, so 16 -> 24. The owner should press Shift once to confirm the key.
+
+4. THE BENCH CUT STILL DOES NOT PAY — and now I know why it is not the registry.
+   cut-reveal.txt: mined two seams, shards went 0 -> 20 -> 30, cores=2 in the probe's Save view.
+   bench cut 1..3 -> "false no cores" every time, bond stayed 0/40.
+   So a second Save copy still exists inside CuttingHouse: it captured its own `Save` reference before the
+   registry existed and its `cache` is not the registry table. The next fix is to stop caching at all:
+   resolve the registry table on every Save.profile call, and remove the module-level Save capture in
+   CuttingHouse so the bench asks the registry each time.
+
+5. Not done: Mica's reveal, the continuous run, the second-account refusal (I can state the gate is on
+   UserId 12141030203 in Hoverboard.isOwner, but I did not run a second account), the four pictures beyond
+   the board mount shot.

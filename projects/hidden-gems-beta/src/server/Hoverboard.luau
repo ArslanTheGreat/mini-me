@@ -1,0 +1,163 @@
+--!nonstrict
+-- ServerScriptService/BetaServer/Hoverboard
+-- Pass 85: the owner's board. Gated on the real UserId, never a display name, and it is the only way in.
+-- Weathered wood deck, brass rail, a faint gem glow underneath. All of it is built in code.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Board = {}
+
+local OWNER_ID = 12141030203
+local BOARD_SPEED = 34
+local DECK_Y = -2.6
+
+local P = {
+	wood = Color3.fromRGB(104, 78, 54),
+	woodDark = Color3.fromRGB(74, 56, 40),
+	brass = Color3.fromRGB(168, 132, 66),
+	gem = Color3.fromRGB(120, 200, 180),
+}
+
+local riding = {}
+local remote = nil
+
+function Board.isOwner(player)
+	return player and player.UserId == OWNER_ID
+end
+
+local function part(name, size, cf, colour, material, parent)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Anchored = false
+	p.CanCollide = false
+	p.CanQuery = false
+	p.CanTouch = false
+	p.Massless = true
+	p.Size = size
+	p.CFrame = cf
+	p.Color = colour
+	p.Material = material
+	p.Parent = parent
+	return p
+end
+
+local function build(cf)
+	local model = Instance.new("Model")
+	model.Name = "Hoverboard"
+
+	local deck = part("Deck", Vector3.new(4.2, 0.4, 8.6), cf, P.wood, Enum.Material.WoodPlanks, model)
+	deck.Massless = true
+	part("Nose", Vector3.new(3.2, 0.4, 1.4), cf * CFrame.new(0, 0, -4.4), P.woodDark, Enum.Material.Wood, model)
+	part("Tail", Vector3.new(3.2, 0.4, 1.2), cf * CFrame.new(0, 0, 4.4), P.woodDark, Enum.Material.Wood, model)
+	for _, side in ipairs({ -1, 1 }) do
+		part("Rail", Vector3.new(0.2, 0.2, 7.4), cf * CFrame.new(side * 1.9, 0.5, 0), P.brass, Enum.Material.Metal, model)
+		for _, z in ipairs({ -3.2, -1.1, 1.1, 3.2 }) do
+			part("Post", Vector3.new(0.18, 0.7, 0.18), cf * CFrame.new(side * 1.9, 0.2, z), P.brass, Enum.Material.Metal, model)
+		end
+	end
+	local gem = part("Glow gem", Vector3.new(1.2, 0.2, 1.2), cf * CFrame.new(0, -0.28, 0), P.gem, Enum.Material.Neon, model)
+	local light = Instance.new("PointLight")
+	light.Brightness = 0.7
+	light.Range = 10
+	light.Color = P.gem
+	light.Parent = gem
+	part("Stern gem", Vector3.new(0.7, 0.16, 0.7), cf * CFrame.new(0, -0.26, 3.6), P.gem, Enum.Material.Neon, model)
+	for _, d in ipairs(model:GetDescendants()) do
+		if d:IsA("BasePart") then
+			d.Massless = true
+		end
+	end
+	local weld = Instance.new("WeldConstraint")
+	model.PrimaryPart = deck
+	return model, deck
+end
+
+function Board.has(player)
+	return Board.isOwner(player)
+end
+
+function Board.equip(player)
+	if not Board.isOwner(player) then
+		return false, "not yours"
+	end
+	local c = player.Character
+	local hr = c and c:FindFirstChild("HumanoidRootPart")
+	local hum = c and c:FindFirstChildOfClass("Humanoid")
+	if not hr or not hum then
+		return false, "no character"
+	end
+	if riding[player] then
+		return true, "already riding"
+	end
+	local model, deck = build(hr.CFrame * CFrame.new(0, DECK_Y, 0))
+	model.Parent = workspace
+	local weld = Instance.new("WeldConstraint")
+	weld.Part0 = hr
+	weld.Part1 = deck
+	weld.Parent = deck
+	riding[player] = { model = model, weld = weld, base = hum.WalkSpeed }
+	hum.WalkSpeed = BOARD_SPEED
+	hum.UseJumpPower = true
+	hum.JumpPower = 46
+	player:SetAttribute("HG_Riding", true)
+	print(string.format("[Board] %s mounted, speed %d", player.Name, hum.WalkSpeed))
+	return true, "mounted"
+end
+
+function Board.unequip(player)
+	local r = riding[player]
+	if not r then
+		return false, "not riding"
+	end
+	local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	if hum then
+		hum.WalkSpeed = r.base or 16
+	end
+	r.weld:Destroy()
+	r.model:Destroy()
+	riding[player] = nil
+	player:SetAttribute("HG_Riding", false)
+	print("[Board] dismounted")
+	return true, "dismounted"
+end
+
+function Board.toggle(player)
+	if riding[player] then
+		return Board.unequip(player)
+	end
+	return Board.equip(player)
+end
+
+function Board.start()
+	local old = ReplicatedStorage:FindFirstChild("HGBoard")
+	if old then
+		old:Destroy()
+	end
+	remote = Instance.new("RemoteEvent")
+	remote.Name = "HGBoard"
+	remote.Parent = ReplicatedStorage
+	remote.OnServerEvent:Connect(function(player, action)
+		if action == "Toggle" then
+			Board.toggle(player)
+		elseif action == "State" then
+			player:SetAttribute("HG_Riding", riding[player] ~= nil)
+		end
+	end)
+	local function apply(player)
+		player:SetAttribute("HG_HasBoard", Board.isOwner(player))
+		player:SetAttribute("HG_Riding", false)
+		print(string.format("[Board] %s hasBoard=%s", player.Name, tostring(Board.isOwner(player))))
+	end
+	for _, player in ipairs(Players:GetPlayers()) do
+		apply(player)
+	end
+	Players.PlayerAdded:Connect(apply)
+	Players.PlayerRemoving:Connect(function(player)
+		if riding[player] then
+			riding[player] = nil
+		end
+	end)
+end
+
+return Board

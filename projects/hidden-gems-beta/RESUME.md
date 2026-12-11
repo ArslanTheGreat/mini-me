@@ -764,3 +764,11 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - HUD numbers at 1920/480/320: row bottom 208, panel top 214, clear at all three.
 - Real fault: the seam floor and hole grid were only built by probes, never by a normal boot. `GirlCards.start()` now builds both.
 - New blocker: after the boot grid, a fresh session could not place the character at all (dist stuck at 603.3). Continuous run, pictures and R7 audio not done.
+
+## Pass 85 — placement works, the board rides, the bench still cannot see the core
+
+- Placement answered: wait for humanoid + root, one `PivotTo`, read back at 0.2 s and 1.0 s. Seam dist 0.0 then 3.0; vault dist 4.4. The 603.3 of pass 84 was a pre-spawn read.
+- `Hoverboard.luau` + `PlayerMoves.luau`: board gated on UserId 12141030203, 15-part wood/brass/gem deck, ride speed 34 against base 16, real button path through `ReplicatedStorage.HGBoard`.
+- Sprint is bound to Shift and a phone button, sprint = base x 1.5, but Studio blocks `SendKeyEvent`, so the key press is unproven.
+- Bench still answers `no cores` while the probe reads cores=2: a second `Save` copy survives inside `CuttingHouse`. Next fix: resolve the registry on every call and drop the module-level `Save` capture.
+- Reveal, continuous run and second-account refusal not done.

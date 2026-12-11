@@ -1,0 +1,13 @@
+start shards=0 glimmer=0 lumen=0 cores=0 mica=0/40 revealed=false
+place Seam_timber_101=true
+mined Seam_timber_101 shards=20 glimmer=0 lumen=0 cores=1 mica=0/40 revealed=false
+place Seam_timber_102=true
+mined Seam_timber_102 shards=30 glimmer=0 lumen=0 cores=2 mica=0/40 revealed=false
+bench place=true
+bench cut 1 -> false no cores
+after cut 1 shards=30 glimmer=0 lumen=0 cores=2 mica=0/40 revealed=false
+bench cut 2 -> false no cores
+after cut 2 shards=30 glimmer=0 lumen=0 cores=2 mica=0/40 revealed=false
+bench cut 3 -> false no cores
+after cut 3 shards=30 glimmer=0 lumen=0 cores=2 mica=0/40 revealed=false
+end shards=30 glimmer=0 lumen=0 cores=2 mica=0/40 revealed=false

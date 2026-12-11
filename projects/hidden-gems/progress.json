@@ -273,6 +273,10 @@
     {
       "title": "Pass 84: one profile owner, bond by rarity, floors at boot",
       "detail": "The save cache moved into a registry so the miner and the bench share one core list, bond bars now rise with rarity (40 to 120), and the seam floor and hole grid are built by the game at boot instead of only by a test."
+    },
+    {
+      "title": "Pass 85: placement fixed, sprint and the owner's board",
+      "detail": "Placement now waits for the humanoid and root before one PivotTo, so mid-run moves to the seam and the vault land. Sprint runs at 1.5x the stored base speed on Shift or a phone button, and the owner's hoverboard is a 15-part weathered wood deck with brass rails and a gem glow, riding at 34 studs a second."
     }
   ],
   "nature": [
@@ -399,7 +403,8 @@
     "pass 81: met 1 to 4 on a plinth (walkup-good.txt); a seam paid shards=20 cores=1, one cut paid +12 Shards (loop.txt)",
     "pass 82: seam stand holds 5 s with vy near 0 (fall2.txt); loop pays 20 Shards, Cut III +57, wallet 77; bond_sable=0",
     "pass 83: HUD has no overlapping text at 1920 wide (01-hud-wide.jpg)",
-    "pass 84: HUD row bottom 208 and panel top 214 at 1920, 480 and 320 wide"
+    "pass 84: HUD row bottom 208 and panel top 214 at 1920, 480 and 320 wide",
+    "pass 85: placement lands at 0.0 studs at the seam and 4.4 at the vault; board mounts at walk 34 with base 16"
   ],
   "not_proven": [
     "Pass 1 was seen in Studio Play with the changed scripts injected through execute_luau, not from a Rojo sync of the built place, and the reveal shots were triggered by setting the LastFindEvent attribute on the local player: no vein was mined end to end in this session. The pickaxe still shows the previous uploaded mesh in game - the rebuilt GLBs are only in the repo until they are uploaded. The vein cluster and the rail were seen from one camera on Crown Isle only; no phone, console or multiplayer view.",
@@ -460,8 +465,9 @@
     "pass 81: the character returns to a spawn about a second after a place; the vault route walk and the reveal picture are not taken",
     "pass 82: bond does not rise on a direct cut; no girl revealed, so no reveal picture",
     "pass 83: the bench cut reports 'no cores' while the profile holds one; the reveal and the continuous run are not shown",
-    "pass 84: one owner not shown by a cut; fight door hit the wrong MineLife instance; reveal, continuous run and pictures not taken"
+    "pass 84: one owner not shown by a cut; fight door hit the wrong MineLife instance; reveal, continuous run and pictures not taken",
+    "pass 85: the bench cut still reports no cores while the profile holds two; the Shift key press cannot be simulated in Studio; reveal and second-account refusal not run"
   ],
   "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
-  "content_hash": "c316e56c2e5d10db005cf359ef1c338232f5f9707251880d264cabb610c3ed74"
+  "content_hash": "9526fb8c2a3c7d93eb09c9bf976df34e8da73f54a891e889cf52eb54147d039f"
 }
