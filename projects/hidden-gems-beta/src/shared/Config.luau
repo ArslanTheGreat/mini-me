@@ -178,6 +178,8 @@ Config.economy = {
 	},
 	-- PROPOSED: Glimmer for cutting a seam core. Seam cores are the only cut that pays Glimmer.
 	glimmerPerSeamCut = 3,
+	-- The cutting bench holds for this many seconds. Under two by design.
+	cutHoldSeconds = 0.35,
 	-- PROPOSED: pick prices in the Relic Market. Tier 1 is the free starter pick.
 	pickPrice = {
 		[1] = { shards = 0, glimmer = 0 },
@@ -192,8 +194,10 @@ Config.economy = {
 		seams = { shards = 70, glimmer = 0 },
 		deepRun = { shards = 120, glimmer = 2 },
 	},
-	-- PROPOSED: Lumen is a per-run budget, not a wallet. It resets when the player comes back up.
+	-- PROPOSED: Lumen is paid by Deep Well pulls and held in the wallet.
+	-- A pull pays this much Lumen. The owner has not set a price for it yet.
 	lumen = {
+		perPull = 5,
 		budgetPerDescent = 60, -- Lumen carried into one descent
 		costLantern = 5, -- light a lantern on the way down
 		costHazard = 10, -- pass one hazard check

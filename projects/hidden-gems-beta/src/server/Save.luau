@@ -16,6 +16,7 @@ end
 local function blank()
 	return {
 		cores = {},
+		wallet = { shards = 0, glimmer = 0, lumen = 0 },
 		shards = 0,
 		gems = {},
 		pick = 1,
@@ -46,6 +47,18 @@ function Save.load(player)
 			if data[key] ~= nil then p[key] = data[key] end
 		end
 	end
+	-- old saves: a shard count becomes the wallet, and the wallet always has three counters
+	p.wallet = p.wallet or { shards = 0, glimmer = 0, lumen = 0 }
+	for _, kind in ipairs({ 'shards', 'glimmer', 'lumen' }) do
+		local n = p.wallet[kind]
+		p.wallet[kind] = if type(n) == 'number' and n > 0 then math.floor(n) else 0
+	end
+	if p.wallet.shards == 0 then
+		local legacy = if type(data) == 'table' then (data.wallet and 0 or data.shards) else 0
+		if type(legacy) == 'number' and legacy > 0 then
+			p.wallet.shards = math.floor(legacy)
+		end
+	end
 	return p
 end
 
@@ -57,7 +70,9 @@ function Save.summary(player)
 	end
 	local parts = {
 		"cores=" .. tostring(#p.cores),
-		"shards=" .. tostring(p.shards),
+		"shards=" .. tostring((p.wallet and p.wallet.shards) or p.shards),
+		"glimmer=" .. tostring((p.wallet and p.wallet.glimmer) or 0),
+		"lumen=" .. tostring((p.wallet and p.wallet.lumen) or 0),
 		"pick=" .. tostring(p.pick),
 	}
 	if p.owned then
@@ -89,8 +104,13 @@ end
 
 function Save.push(player)
 	local p = Save.profile(player)
+	p.wallet = p.wallet or { shards = 0, glimmer = 0, lumen = 0 }
+	p.shards = p.wallet.shards
 	player:SetAttribute('BETA_Cores', #p.cores)
-	player:SetAttribute('BETA_Shards', p.shards)
+	player:SetAttribute('BETA_Shards', p.wallet.shards)
+	player:SetAttribute('W_Shards', p.wallet.shards)
+	player:SetAttribute('W_Glimmer', p.wallet.glimmer)
+	player:SetAttribute('W_Lumen', p.wallet.lumen)
 	player:SetAttribute('BETA_Pick', p.pick)
 end
 

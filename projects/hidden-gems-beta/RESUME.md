@@ -441,3 +441,18 @@ DataStore answer (not enabled):
 - Proof: 5 before/after pairs in `captures/look/` from the same camera spots (plaza, street, shop, minemouth, tier2 = landing 2 of the descent), shot before and after with the same PivotTo. Town part count unchanged at 16731; PlazaWellHead 4195,3,782.1 and Bank_Threshold 4345.5,12.4,900 unchanged.
 - Known issues: the white panels along the street fence still read flat (they are not lanterns and no palette rule names them); only 3 of 5 brazier spots were clear; Studio's software renderer reported 66.67 ms per frame, which is not a phone measurement.
 - No geometry moved or deleted, nothing published, no uploads.
+
+## Pass 56 — the three fixes, then the wallets, the bench and the tests
+
+- Fix 1, pale fence panels: name rules for promenade, pad, cap, panel, picket, paling, hoarding and sign (stone slab or painted timber board), plus a guard that turns any near-white sheet to stone. 439 pale fence-line parts were repainted this run.
+- Fix 2, the three heights: the route is now one walk, street -> 8-step timber stair (with a hidden collidable ramp under the steps) -> 20x10 terrace -> 78-stud rope bridge over the street -> 14x14 landing -> 8-step stair down. Decks, steps, posts and rails are CanCollide so nothing can fall through; hand rails sit 3.6 studs above the deck. Two joins were closed this pass: the bridge now overlaps both the terrace and the far landing, and the stair top meets the terrace edge.
+- Fix 3, braziers: each spot retries up to 8 positions, moving 4 studs into open air, and prints the move. 4 of 5 braziers light now; the two deep spots (4300,985 and 4300,1085) found no clear air in 8 tries and say so.
+- `src/shared/WalletLogic.luau` (new, pure Luau): one wallet table, add, spend, no-negative, normalise, save round trip, and the HUD rule (only held currencies show).
+- `src/server/Wallet.luau` (new): the profile owns the wallet (`profile.wallet`), every add and spend prints one line, and the wallet publishes to the client as `W_Shards`, `W_Glimmer`, `W_Lumen`. Old saves migrate their shard count into the wallet.
+- `src/server/CuttingHouse.luau` (new): a stone plinth, timber bench, iron anvil, chiselled block, a board on two chains and a 0.35 s prompt at 4148,764. A cut takes the core, pays shardPerCut and glimmerPerSeamCut, writes the profile in the same call, and puts the core back if the wallet refuses. A Studio hook `ServerStorage.CuttingControl` fires one cut for a test.
+- Wiring: claim trickle and every old `DeepWell.addDust` payout go through the wallet; Deep Well pulls spend Shards and pay 5 Lumen; Seam Rush pays its triple Shards plus 3 Glimmer.
+- `src/client/WalletHud.luau` (new): a right-hand column of chips that appear only when the balance is above zero.
+- Tests: `tests/wallet.spec.luau`, 21 checks, all pass with `.tools/luau` (add, spend, refusals, no negative, normalise, save round trip, HUD rule).
+- Play proof: mined a seam node with real keys (cores=1, `[Save] core cut ... saved now`), cut it at the bench through the hook: `[Wallet] add shards +18 -> 18 src=cut Tier 1 core (II)` and `[Wallet] add glimmer +3 -> 3`, profile saved with cores=0. A claim payout then printed `[Wallet] add shards +1 -> 111 src=deepwell addDust`. HUD showed Shards 18 and Glimmer 3.
+- Known gaps: the old DeepWell "0 SHARDS" chip still shows a zero at the top right (the hide edit did not take effect); the bench screenshot does not show the bench clearly; the scripted walk is camera-steered, not a human thumb, and it slipped off the ramp/street, so I cannot claim a clean end-to-end walk yet.
+- No geometry moved or deleted, nothing published, no uploads.

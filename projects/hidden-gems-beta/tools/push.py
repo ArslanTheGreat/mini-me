@@ -8,7 +8,7 @@ def target(name):
     if os.path.exists(BASE + '/server/' + name + '.luau'):
         return ['ServerScriptService', 'BetaServer', name], 'ModuleScript'
     if os.path.exists(BASE + '/client/' + name + '.luau'):
-        return ['StarterPlayer', 'StarterPlayerScripts', 'BetaClient', name], 'ModuleScript'
+        return ['StarterPlayer', 'StarterPlayerScripts', 'BetaClient', name], 'LocalScript'
     return ['ReplicatedStorage', 'Shared', name], 'ModuleScript'
 
 def push(names):

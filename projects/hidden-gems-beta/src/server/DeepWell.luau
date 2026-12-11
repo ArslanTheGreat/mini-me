@@ -73,9 +73,21 @@ local function saveProfile(player: Player)
 	end
 end
 
+local function WalletModule()
+	return require(script.Parent:WaitForChild("Wallet"))
+end
+
+local function walletShards(player: Player)
+	local ok, balance = pcall(function()
+		return WalletModule().balance(player, "shards")
+	end)
+	return if ok then balance else 0
+end
+
 local function push(player: Player)
 	local p = profiles[player]
 	if not p then return end
+	p.dust = walletShards(player)
 	local before = p.lastDust or 0
 	p.lastDust = p.dust
 	player:SetAttribute("DW_Shards", p.dust)
@@ -99,7 +111,7 @@ function DeepWell.state(player: Player)
 		return { dust = 0, cost = DeepWell.COST, pityA = 0, pityS = 0, pulls = 0, collection = {} }
 	end
 	return {
-		dust = p.dust,
+		dust = walletShards(player),
 		cost = DeepWell.COST,
 		pityA = p.pityA,
 		pityS = p.pityS,
@@ -108,6 +120,7 @@ function DeepWell.state(player: Player)
 	}
 end
 
+-- One door for every Shards payout that already exists. The wallet owns the number.
 function DeepWell.addDust(player: Player, amount: number)
 	local p = profiles[player]
 	if not p then return 0 end
@@ -115,7 +128,13 @@ function DeepWell.addDust(player: Player, amount: number)
 	if (p.collection["miner"] or 0) > 0 then
 		amount += 1
 	end
-	p.dust += amount
+	local ok, balance = pcall(function()
+		return WalletModule().add(player, "shards", math.max(1, math.floor(amount + 0.5)), "deepwell addDust")
+	end)
+	if not ok then
+		return p.dust
+	end
+	p.dust = balance
 	push(player)
 	saveProfile(player)
 	return p.dust
@@ -193,10 +212,21 @@ function DeepWell.pull(player: Player)
 	if not p then
 		return { ok = false, reason = "no profile" }
 	end
-	if p.dust < DeepWell.COST then
-		return { ok = false, reason = "not enough shards", dust = p.dust, cost = DeepWell.COST }
+	local balance = walletShards(player)
+	if balance < DeepWell.COST then
+		return { ok = false, reason = "not enough shards", dust = balance, cost = DeepWell.COST }
 	end
-	p.dust -= DeepWell.COST
+	local spent = pcall(function()
+		return WalletModule().spend(player, "shards", DeepWell.COST, "deepwell pull")
+	end)
+	if not spent then
+		return { ok = false, reason = "wallet refused", dust = balance, cost = DeepWell.COST }
+	end
+	-- a pull pays Lumen at the Config price
+	pcall(function()
+		WalletModule().add(player, "lumen", Config.economy.lumen.perPull, "deepwell pull")
+	end)
+	p.dust = walletShards(player)
 	local r = rollOnce(player)
 	push(player)
 	saveProfile(player)
@@ -215,10 +245,20 @@ function DeepWell.pullMany(player: Player, count: number)
 	if count ~= 10 then
 		return { ok = false, reason = "bulk size is ten" }
 	end
-	if p.dust < cost then
-		return { ok = false, reason = "not enough shards", dust = p.dust, cost = cost }
+	local balance = walletShards(player)
+	if balance < cost then
+		return { ok = false, reason = "not enough shards", dust = balance, cost = cost }
 	end
-	p.dust -= cost
+	local spent = pcall(function()
+		return WalletModule().spend(player, "shards", cost, "deepwell ten pull")
+	end)
+	if not spent then
+		return { ok = false, reason = "wallet refused", dust = balance, cost = cost }
+	end
+	pcall(function()
+		WalletModule().add(player, "lumen", Config.economy.lumen.perPull * count, "deepwell ten pull")
+	end)
+	p.dust = walletShards(player)
 	local results = {}
 	for i = 1, count do
 		table.insert(results, rollOnce(player))

@@ -28,7 +28,9 @@ and keeps its old word; the place it names is Wellmouth.
 
 ## 2. Cutting cores (Shards per cut, by tier and grade)
 
-Nothing cuts a core yet. `CuttingService` will read this table.
+The Cutting House bench reads this table now. One press on the bench turns one core into
+Shards at `shardPerCut[tier][gradeName]`, plus `glimmerPerSeamCut` when the core came from a
+seam. The bench holds for `economy.cutHoldSeconds` (0.35 s, under the two-second rule).
 
 | Tier | I | II | III | IV | V |
 | --- | --- | --- | --- | --- | --- |
@@ -71,13 +73,15 @@ Swing gap by pick tier, seconds: 0.62 / 0.52 / 0.44 / 0.38 / 0.32 —
 
 | Thing | Lumen | Config key | Status |
 | --- | --- | --- | --- |
+| **paid by one Deep Well pull** | 5 | `economy.lumen.perPull` | **PROPOSED, added this pass** |
 | budget per descent | 60 | `economy.lumen.budgetPerDescent` | **PROPOSED** |
 | light a lantern | 5 | `economy.lumen.costLantern` | **PROPOSED** |
 | one hazard check | 10 | `economy.lumen.costHazard` | **PROPOSED** |
 | ride the lift up | 15 | `economy.lumen.costLift` | **PROPOSED** |
 | open the deep gate | 25 | `economy.lumen.costDeepGate` | **PROPOSED** |
 
-No service reads Lumen yet. It is a label and a Config block, as the brief asks.
+Lumen is a wallet now, paid 5 per Deep Well pull (`economy.lumen.perPull`, PROPOSED). Nothing
+spends Lumen yet.
 
 ## 6. Other pay
 

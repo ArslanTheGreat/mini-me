@@ -57,7 +57,7 @@ local NATURE = {
 
 local root = nil
 local lights = {}
-local stats = { repainted = 0, matched = 0, skipped = 0, lanterns = 0, braziers = 0, props = 0, clutter = 0 }
+local stats = { repainted = 0, matched = 0, skipped = 0, pale = 0, lanterns = 0, braziers = 0, props = 0, clutter = 0 }
 
 -- ------------------------------------------------------------------ helpers
 local function folder(name, parent)
@@ -207,6 +207,17 @@ local function classify(p)
 		return P.moss, M.LeafyGrass
 	end
 
+	-- walkway slabs and kerb caps are stone, never a pale sheet
+	if string.find(n, "promenade") or string.find(n, "pad") or string.find(n, "cap") then
+		return P.stoneGrey, M.Slate
+	end
+
+	-- painted boards: fence panels, signs, hoardings
+	if string.find(n, "panel") or string.find(n, "picket") or string.find(n, "paling")
+		or string.find(n, "hoarding") or string.find(n, "sign") then
+		return P.timberMid, M.WoodPlanks
+	end
+
 	-- roofs: rusted sheet and dark timber, the strongest read on the skyline
 	if string.find(n, "roof") or string.find(n, "shingle") or string.find(n, "tile") or string.find(n, "gutter") then
 		if (p.Position.X + p.Position.Z) % 3 < 1.4 then
@@ -242,7 +253,18 @@ local function paintTarget(inst)
 	local changed, matched = 0, 0
 	for _, d in ipairs(inst:GetDescendants()) do
 		if d:IsA("BasePart") and not d:IsA("Terrain") then
+			local before = d.Color
 			local colour, material = classify(d)
+			local beforePale = math.min(before.R, math.min(before.G, before.B))
+			local pos = d.Position
+			if beforePale > 0.66 and pos.Z > 840 and pos.Z < 960 and pos.Y > 3 and pos.Y < 26 then
+				stats.pale += 1
+			end
+			-- guard: a near-white sheet reads as flat plastic. Paint it stone instead.
+			local pale = math.min(colour.R, math.min(colour.G, colour.B))
+			if pale > 0.72 and not d:FindFirstAncestorOfClass("Lighting") then
+				colour, material = P.stoneWarm, M.Slate
+			end
 			if d.Color ~= colour or d.Material ~= material then
 				d.Color = colour
 				d.Material = material
@@ -289,7 +311,7 @@ function Look.repaint()
 			stats.matched += m
 		end
 	end
-	print(string.format("[Look] repaint: %d parts repainted, %d already matched, %d groups left natural", stats.repainted, stats.matched, stats.skipped))
+	print(string.format("[Look] repaint: %d parts repainted, %d already matched, %d groups left natural, %d pale fence-line parts repainted", stats.repainted, stats.matched, stats.skipped, stats.pale))
 end
 
 -- ------------------------------------------------------------------ 2. light
@@ -441,15 +463,29 @@ function Look.mineLight()
 		{ Vector3.new(4300, -71, 985) },
 		{ Vector3.new(4300, -113, 1085) },
 	}
+	local offsets = { { 0, 0 }, { 4, 0 }, { -4, 0 }, { 0, 4 }, { 0, -4 }, { 4, 4 }, { -4, 4 }, { 8, 0 } }
 	for _, t in ipairs(targets) do
 		local p = t[1]
-		local y = groundAt(p.X, p.Z, p.Y + 24)
-		if y then
-			local cf = CFrame.new(p.X, y, p.Z)
-			if freeAt(cf + Vector3.new(0, 1.5, 0), Vector3.new(3, 4, 3), 8) then
-				brazierAt(cf, root)
-				made += 1
+		local placed = false
+		for _, o in ipairs(offsets) do
+			if not placed then
+				local x, z = p.X + o[1], p.Z + o[2]
+				local y = groundAt(x, z, p.Y + 45)
+				if y then
+					local cf = CFrame.new(x, y, z)
+					if freeAt(cf + Vector3.new(0, 2.5, 0), Vector3.new(3, 5, 3), 12) then
+						brazierAt(cf, root)
+						made += 1
+						placed = true
+						if o[1] ~= 0 or o[2] ~= 0 then
+							print(string.format("[Look] brazier at %.0f,%.0f moved %d,%d studs into open air", p.X, p.Z, o[1], o[2]))
+						end
+					end
+				end
 			end
+		end
+		if not placed then
+			print(string.format("[Look] brazier at %.0f,%.0f found no clear air in 8 tries, skipped", p.X, p.Z))
 		end
 	end
 	print(string.format("[Look] braziers: %d in the workings, %d lights total so far", made, #lights))
@@ -472,13 +508,16 @@ local function deck(cf, size, parent)
 	end
 	local heights = folder("Walkways", parent)
 	local top = part("Timber deck", cf, size, P.timberMid, M.WoodPlanks, heights)
+	top.CanCollide = true
+	top.CanQuery = true
 	local halfX, halfZ = size.X / 2 - 1, size.Z / 2 - 1
 	for _, sx in ipairs({ -1, 1 }) do
 		for _, sz in ipairs({ -1, 1 }) do
 			local px, pz = cf.X + sx * halfX, cf.Z + sz * halfZ
 			local y = groundAt(px, pz, cf.Y) or (cf.Y - 9)
 			local height = math.max(cf.Y - size.Y / 2 - y, 1)
-			part("Deck post", CFrame.new(px, y + height / 2, pz), Vector3.new(0.7, height, 0.7), P.timberDark, M.WoodPlanks, heights)
+			local post = part("Deck post", CFrame.new(px, y + height / 2, pz), Vector3.new(0.7, height, 0.7), P.timberDark, M.WoodPlanks, heights)
+		post.CanCollide = true
 			strap(CFrame.new(px, cf.Y - size.Y / 2 - 1.2, pz), heights)
 			-- knee brace, slanted in to the post
 			part("Deck brace", CFrame.new(px - sx * 1.6, cf.Y - 2.2, pz) * CFrame.Angles(0, 0, sx * 0.6), Vector3.new(0.4, 3.2, 0.4), P.timberDark, M.WoodPlanks, heights)
@@ -486,7 +525,8 @@ local function deck(cf, size, parent)
 	end
 	-- rail on the open edges
 	for _, sx in ipairs({ -1, 1 }) do
-		part("Deck rail", cf * CFrame.new(sx * (size.X / 2 - 0.2), size.Y / 2 + 1.5, 0), Vector3.new(0.3, 0.3, size.Z - 1), P.timberDark, M.WoodPlanks, heights)
+		local rail = part("Deck rail", cf * CFrame.new(sx * (size.X / 2 - 0.2), size.Y / 2 + 1.8, 0), Vector3.new(0.3, 0.3, size.Z - 1), P.timberDark, M.WoodPlanks, heights)
+		rail.CanCollide = true
 	end
 	stats.props += 1
 	return true
@@ -496,10 +536,14 @@ local function stair(fromCf, steps, rise, run, parent)
 	local made = 0
 	for i = 1, steps do
 		local cf = fromCf * CFrame.new(0, rise * i, run * i)
-		part("Timber step", cf, Vector3.new(7, 0.5, run + 0.4), P.timberMid, M.WoodPlanks, parent)
+		local step = part("Timber step", cf, Vector3.new(7, 0.5, math.abs(run) + 0.6), P.timberMid, M.WoodPlanks, parent)
+		step.CanCollide = true
+		step.CanQuery = true
 		if i % 3 == 0 then
-			part("Step post", cf * CFrame.new(3.2, 1.6, 0), Vector3.new(0.4, 3.2, 0.4), P.timberDark, M.WoodPlanks, parent)
-			part("Step rail", cf * CFrame.new(3.2, 3.2, 0), Vector3.new(0.3, 0.3, run * 3), P.timberDark, M.WoodPlanks, parent)
+			local sp = part("Step post", cf * CFrame.new(3.2, 1.8, 0), Vector3.new(0.4, 3.6, 0.4), P.timberDark, M.WoodPlanks, parent)
+			sp.CanCollide = true
+			local sr = part("Step rail", cf * CFrame.new(3.2, 3.4, 0), Vector3.new(0.3, 0.3, math.abs(run) * 3), P.timberDark, M.WoodPlanks, parent)
+			sr.CanCollide = true
 		end
 		made += 1
 	end
@@ -510,46 +554,54 @@ end
 local function ropeBridge(cf, length, parent)
 	local bridge = folder("Rope bridges", parent)
 	local deckSize = Vector3.new(6, 0.5, length)
-	part("Bridge deck", cf, deckSize, P.timberMid, M.WoodPlanks, bridge)
+	local bdeck = part("Bridge deck", cf, deckSize, P.timberMid, M.WoodPlanks, bridge)
+	bdeck.CanCollide = true
+	bdeck.CanQuery = true
 	for i = 0, math.floor(length / 8) do
 		part("Bridge slat", cf * CFrame.new(0, 0.32, -length / 2 + i * 8), Vector3.new(6, 0.14, 0.6), P.timberDark, M.WoodPlanks, bridge)
 	end
 	for _, sx in ipairs({ -1, 1 }) do
-		part("Bridge rope", cf * CFrame.new(sx * 2.9, 3.4, 0), Vector3.new(0.22, 0.22, length), P.stoneWarm, M.Fabric, bridge)
+		local rope = part("Bridge rope", cf * CFrame.new(sx * 2.9, 3.6, 0), Vector3.new(0.22, 0.22, length), P.stoneWarm, M.Fabric, bridge)
+		rope.CanCollide = true
 		for _, sz in ipairs({ -1, 1 }) do
-			part("Bridge post", cf * CFrame.new(sx * 2.9, 1.7, sz * length / 2), Vector3.new(0.4, 3.6, 0.4), P.timberDark, M.WoodPlanks, bridge)
+			local bp = part("Bridge post", cf * CFrame.new(sx * 2.9, 1.8, sz * length / 2), Vector3.new(0.4, 3.8, 0.4), P.timberDark, M.WoodPlanks, bridge)
+			bp.CanCollide = true
 		end
 	end
 	stats.props += 1
 end
 
 function Look.heights()
-	local made, skipped = 0, 0
-	-- the mid terrace, off the plaza, reached by a timber stair
-	local plazaY = groundAt(3960, 792, 60) or 12
-	local terraceCf = CFrame.new(3920, plazaY + 11, 792)
-	if deck(terraceCf, Vector3.new(26, 0.8, 13), root) then
+	local made = 0
+	local streetY = groundAt(3760, 930, 60) or 14
+	local deckY = streetY + 9
+	-- the mid terrace on the north side of the street
+	if deck(CFrame.new(3760, deckY, 862), Vector3.new(20, 0.9, 10), root) then
 		made += 1
-		local stepStart = CFrame.new(3958, plazaY + 1, 792)
-		stair(stepStart, 8, 1.35, -1.1, folder("Stairs", root))
-	else
-		skipped += 1
 	end
-	-- the top walkway: rope bridges over the street, at x 4060
-	local streetY = groundAt(4060, 900, 60) or 14
-	for _, z in ipairs({ 900 }) do
-		local ok = freeAt(CFrame.new(4060, streetY + 19, z), Vector3.new(8, 8, 46), 2)
-		if ok then
-			ropeBridge(CFrame.new(4060, streetY + 19, z), 40, root)
-			made += 1
-			-- the two ends sit on decks so nothing floats
-			deck(CFrame.new(4060, streetY + 19, z - 22), Vector3.new(10, 0.8, 8), root)
-			deck(CFrame.new(4060, streetY + 19, z + 22), Vector3.new(10, 0.8, 8), root)
-		else
-			skipped += 1
-		end
+	-- the stair up from the street, along -Z, its top step touching the terrace edge
+	stair(CFrame.new(3760, streetY + 1, 884), 8, 1.05, -2.1, folder("Stairs", root))
+	-- a hidden ramp under the steps: the steps are the look, the ramp is the walk
+	local rampAngle = math.atan((deckY - streetY - 1) / 20)
+	local rampUp = part("Stair ramp", CFrame.new(3760, (streetY + deckY) / 2 + 0.2, 878) * CFrame.Angles(-rampAngle, 0, 0),
+		Vector3.new(7, 0.6, 24), P.timberDark, M.WoodPlanks, folder("Stairs", root))
+	rampUp.Transparency = 1
+	rampUp.CanCollide = true
+	rampUp.CanQuery = true
+	-- the rope bridge over the street: it overlaps the terrace and the far landing, so no gap
+	ropeBridge(CFrame.new(3760, deckY, 904), 78, root)
+	made += 1
+	-- the landing and the stair back down
+	if deck(CFrame.new(3760, deckY, 948), Vector3.new(14, 0.9, 14), root) then
+		made += 1
 	end
-	print(string.format("[Look] heights: %d decks and bridges built on HG_WellmouthWalkways, %d spots were not clear", made, skipped))
+	stair(CFrame.new(3760, streetY + 1, 953), 8, 1.05, 2.1, folder("Stairs", root))
+	local rampDown = part("Stair ramp", CFrame.new(3760, (streetY + deckY) / 2 + 0.2, 963) * CFrame.Angles(rampAngle, 0, 0),
+		Vector3.new(7, 0.6, 24), P.timberDark, M.WoodPlanks, folder("Stairs", root))
+	rampDown.Transparency = 1
+	rampDown.CanCollide = true
+	rampDown.CanQuery = true
+	print(string.format("[Look] heights: %d decks and bridges on HG_WellmouthWalkways, street y %.1f, top deck y %.1f", made, streetY, deckY))
 end
 
 -- ------------------------------------------------------------------ 4. props

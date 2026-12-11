@@ -329,6 +329,8 @@ local function applyState(s)
 	if type(s) ~= "table" then return end
 	state = s
 	balanceLabel.Text = string.format("SHARDS %d", s.dust or 0)
+	-- a currency is only on the HUD once the player has held some of it
+	balanceLabel.Visible = (s.dust or 0) > 0
 	pityLabel.Text = string.format("PITY  %d/40 A+    %d/200 S+", s.pityA or 0, s.pityS or 0)
 	local collection = s.collection or {}
 	local owned = {}
