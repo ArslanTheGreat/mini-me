@@ -17,6 +17,19 @@ ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "projects" / "hidden-gems-beta" / "src" / "client"
 BANNED = ("swing", "sprint", "board")
 
+# Pass 111: every tool must have ONE input path and no visible button. Each entry is the tool id, the file it
+# is bound in, and the binding name. A missing tool id or a button for it is a failure.
+TOOL_BINDINGS = {
+    "pickaxe": ("MineLifeClient.luau", "HG_Swing"),
+    "sack": ("ToolInput.luau", "HG_Use"),
+    "lantern": ("ToolInput.luau", "HG_Use"),
+    "spyglass": ("ToolInput.luau", "HG_Use"),
+    "shield": ("ToolInput.luau", "HG_Use"),
+    "bandage": ("ToolInput.luau", "HG_Use"),
+}
+
+BIND_ACTION = re.compile(r'BindAction\(\s*"([^"]+)"\s*,\s*[^,]+,\s*(true|false)')
+
 NEW_BUTTON = re.compile(r'Instance\.new\("(TextButton|ImageButton)"\)')
 NAME_ASSIGN = re.compile(r'^\s*(\w+)\.Name\s*=\s*"([^"]*)"')
 TEXT_ASSIGN = re.compile(r'^\s*(\w+)\.Text\s*=\s*"([^"]*)"')
@@ -44,6 +57,31 @@ def buttons_in(path: Path) -> list[dict[str, object]]:
                 text = text_match.group(2)
         found.append({"file": path.name, "line": index + 1, "kind": match.group(1), "var": var, "name": name, "text": text})
     return found
+
+
+def tool_binding_rows() -> tuple[list[str], list[str]]:
+    """Check every tool id has one binding, in the expected file, with no visible touch button."""
+    problems: list[str] = []
+    rows: list[str] = []
+    for tool_id, (filename, binding) in sorted(TOOL_BINDINGS.items()):
+        path = CLIENT / filename
+        if not path.is_file():
+            problems.append(f"{tool_id}: {filename} is missing")
+            rows.append(f"{tool_id:9s} {filename:22s} {binding:10s} MISSING FILE")
+            continue
+        text = path.read_text(encoding="utf-8")
+        found = [m.group(1) for m in BIND_ACTION.finditer(text)]
+        if binding not in found:
+            problems.append(f"{tool_id}: {binding} is not bound in {filename} (found {found})")
+        # a touch button for a tool would be BindAction(..., true, ...) with that binding name
+        makes_button = any(m.group(1) == binding and m.group(2) == "true" for m in BIND_ACTION.finditer(text))
+        if makes_button:
+            problems.append(
+                f"{tool_id}: {binding} in {filename} creates a touch button "
+                f"(set the third BindAction argument to false)"
+            )
+        rows.append(f"{tool_id:9s} {filename:22s} {binding:10s} button: {'YES' if makes_button else 'no'}")
+    return rows, problems
 
 
 def main() -> int:
@@ -75,6 +113,20 @@ def main() -> int:
             print(f"  - {row['file']}:{row['line']} {row['name'] or row['var']} mentions '{word}'")
         return 1
     print("PASS: no swing, sprint or board button is created by the client")
+
+    # Pass 111: one input path per tool, no button for any of them
+    tool_rows, tool_problems = tool_binding_rows()
+    print("\ntool        file                   binding    visible button")
+    print("-" * 66)
+    for line in tool_rows:
+        print(line)
+    print("-" * 66)
+    if tool_problems:
+        print("FAIL: a tool has no single input path, or has a button")
+        for line in tool_problems:
+            print(f"  - {line}")
+        return 1
+    print(f"PASS: {len(TOOL_BINDINGS)} tools, each with one binding and no button")
     return 0
 
 

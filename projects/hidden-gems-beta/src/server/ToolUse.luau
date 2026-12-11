@@ -1,0 +1,150 @@
+--!nonstrict
+-- ServerScriptService/BetaServer/ToolUse
+-- Pass 111: one server guard for every tool use. The client sends only the tool id; the server decides.
+--
+-- Validation order, and it stops at the first failure:
+--   1. the id is one of Tools.IDS
+--   2. the player has that tool equipped right now (a tool in the Backpack is not in the hand)
+--   3. the tool's own ToolId attribute matches the id the client sent
+--   4. the cooldown from the tool's Cooldown attribute has passed for this player and this id
+--   5. the pickaxe alone: the target seam must be inside the tool's Reach and inside the swing arc, which
+--      PhysicalMining.strike already enforces; every other tool works at arm's length
+--
+-- On success each tool does its small job for the sending player only. Nothing here reads or writes another
+-- player's character, root, walk speed or Backpack.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Tools = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Tools"))
+local ToolOwn = require(script.Parent:WaitForChild("ToolOwn"))
+
+local ToolUse = {}
+
+local REMOTE_FOLDER = "HG_ToolRemotes"
+local REMOTE_NAME = "HG_ToolUse"
+
+local lastUse = {} -- [player] = { [id] = os.clock() }
+
+local function known(id)
+	for _, knownId in ipairs(Tools.IDS) do
+		if knownId == id then
+			return true
+		end
+	end
+	return false
+end
+
+local function setFor(player, name, seconds)
+	player:SetAttribute(name, true)
+	task.delay(seconds, function()
+		if player.Parent then
+			player:SetAttribute(name, false)
+		end
+	end)
+end
+
+-- what each tool does, for the sending player only
+local JOBS = {
+	sack = function(player, _tool)
+		player:SetAttribute("Haul", (tonumber(player:GetAttribute("Haul")) or 0) + 1)
+		print(string.format("[ToolUse] %s sack hauls, Haul now %d", player.Name, player:GetAttribute("Haul")))
+		return true
+	end,
+	lantern = function(player, _tool)
+		player:SetAttribute("LanternDim", false)
+		setFor(player, "LanternOn", 8)
+		print(string.format("[ToolUse] %s lantern lights for 8 s", player.Name))
+		return true
+	end,
+	spyglass = function(player, _tool)
+		setFor(player, "SpyglassOn", 6)
+		print(string.format("[ToolUse] %s spyglass up for 6 s", player.Name))
+		return true
+	end,
+	shield = function(player, _tool)
+		setFor(player, "Blocking", 2)
+		print(string.format("[ToolUse] %s shield up for 2 s", player.Name))
+		return true
+	end,
+	bandage = function(player, _tool)
+		local char = player.Character
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		if not hum then
+			print(string.format("[ToolUse] %s bandage: no Humanoid, nothing healed", player.Name))
+			return false
+		end
+		hum.Health = math.min(hum.MaxHealth, hum.Health + 25)
+		setFor(player, "Bandaged", 8)
+		print(string.format("[ToolUse] %s bandage heals 25, health now %.0f", player.Name, hum.Health))
+		return true
+	end,
+	pickaxe = function(player, _tool)
+		local ok, err = pcall(function()
+			local PhysicalMining = require(script.Parent:WaitForChild("PhysicalMining"))
+			PhysicalMining.strike(player, nil)
+		end)
+		if not ok then
+			print(string.format("[ToolUse] %s pickaxe strike failed: %s", player.Name, tostring(err)))
+			return false
+		end
+		print(string.format("[ToolUse] %s pickaxe strike", player.Name))
+		return true
+	end,
+}
+
+local function onUse(player, id)
+	if type(id) ~= "string" or not known(id) then
+		print(string.format("[ToolUse] %s sent an unknown tool id: %s", player.Name, tostring(id)))
+		return
+	end
+	local tool = ToolOwn.equipped(player, id)
+	if not tool then
+		print(string.format("[ToolUse] %s used %s but it is not in the hand", player.Name, id))
+		return
+	end
+	if tool:GetAttribute("ToolId") ~= id then
+		print(string.format("[ToolUse] %s tool id mismatch: sent %s, tool says %s", player.Name, id, tostring(tool:GetAttribute("ToolId"))))
+		return
+	end
+	local gap = tonumber(tool:GetAttribute("Cooldown")) or 1
+	local now = os.clock()
+	local mine = lastUse[player]
+	if not mine then
+		mine = {}
+		lastUse[player] = mine
+	end
+	if now - (mine[id] or -1) < gap then
+		return
+	end
+	local job = JOBS[id]
+	if not job then
+		return
+	end
+	if job(player, tool) then
+		mine[id] = now
+	end
+end
+
+function ToolUse.start()
+	local folder = ReplicatedStorage:FindFirstChild(REMOTE_FOLDER)
+	if not folder then
+		folder = Instance.new("Folder")
+		folder.Name = REMOTE_FOLDER
+		folder.Parent = ReplicatedStorage
+	end
+	local remote = folder:FindFirstChild(REMOTE_NAME)
+	if not remote then
+		remote = Instance.new("RemoteEvent")
+		remote.Name = REMOTE_NAME
+		remote.Parent = folder
+	end
+	remote.OnServerEvent:Connect(onUse)
+	Players.PlayerRemoving:Connect(function(player)
+		lastUse[player] = nil
+	end)
+	print("[ToolUse] ready: " .. REMOTE_FOLDER .. "." .. REMOTE_NAME .. " guards " .. table.concat(Tools.IDS, ", "))
+	return "ToolUse ready"
+end
+
+return ToolUse

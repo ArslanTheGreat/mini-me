@@ -928,12 +928,20 @@ function Cavern.start()
 	pcall(function()
 		local MineLife = require(script.Parent:WaitForChild("MineLife"))
 		MineLife.start(Cavern, nodes)
-		-- Pass 109: one real HG_Pickaxe Tool per player, so Tool.Activated and the built-in swing exist at all.
+		-- Pass 109/111: every player tool is a real Tool, and ToolOwn is the only owner of them.
 		local ok, err = pcall(function()
-			require(script.Parent:WaitForChild("PickaxeOwn"))
+			local ToolOwn = require(script.Parent:WaitForChild("ToolOwn"))
+			ToolOwn.start()
 		end)
 		if not ok then
-			print("[PickaxeTool] did not start: " .. tostring(err))
+			print("[ToolOwn] did not start: " .. tostring(err))
+		end
+		local okUse, errUse = pcall(function()
+			local ToolUse = require(script.Parent:WaitForChild("ToolUse"))
+			ToolUse.start()
+		end)
+		if not okUse then
+			print("[ToolUse] did not start: " .. tostring(errUse))
 		end
 	end)
 	pcall(function()

@@ -352,7 +352,7 @@ local function onSwingAction(_name: string, state: Enum.UserInputState)
 	return Enum.ContextActionResult.Pass
 end
 
-ContextActionService:BindAction("HG_Swing", onSwingAction, true,
+ContextActionService:BindAction("HG_Swing", onSwingAction, false,
 	Enum.UserInputType.MouseButton1, Enum.UserInputType.Touch, Enum.KeyCode.F, Enum.KeyCode.ButtonX)
 
 -- Pass 110: one entry for a press, so the pad, a tap and the test hook all run the same code and the rig
