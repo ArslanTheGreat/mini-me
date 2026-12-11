@@ -5,6 +5,21 @@
 local Players = game:GetService("Players")
 local Probe = {}
 
+-- Pass 110: a probe never moves a player who is really playing. If anyone is in the server, it refuses and
+-- changes nothing. The owner was jittering because probes kept writing his HumanoidRootPart.
+local function refuseIfPlayers(tag: string): boolean
+	local names = {}
+	for _, p in ipairs(Players:GetPlayers()) do
+		table.insert(names, p.Name)
+	end
+	if #names == 0 then
+		return false
+	end
+	print(string.format("[%s] REFUSED: %d player(s) in the server (%s); the rig only runs in a place with no player",
+		tag, #names, table.concat(names, ", ")))
+	return true
+end
+
 local folder = nil
 local lineNo = 0
 
@@ -118,6 +133,9 @@ local function metCount(mod, player)
 end
 
 function Probe.walkup(girlId)
+	if refuseIfPlayers("Probe") then
+		return "refused: a player is in the server"
+	end
 	girlId = girlId or "sable"
 	fresh("HG_Log_walkup")
 	local mod = cards()
@@ -205,6 +223,9 @@ local function creatureCount(player)
 end
 
 function Probe.seam()
+	if refuseIfPlayers("Probe") then
+		return "refused: a player is in the server"
+	end
 	fresh("HG_Log_seam")
 	local player = Players:GetPlayers()[1]
 	if not player or not player.Character then
@@ -296,6 +317,9 @@ function Probe.damage()
 end
 
 function Probe.death()
+	if refuseIfPlayers("Probe") then
+		return "refused: a player is in the server"
+	end
 	fresh("HG_Log_death")
 	local player = Players:GetPlayers()[1]
 	if not player then

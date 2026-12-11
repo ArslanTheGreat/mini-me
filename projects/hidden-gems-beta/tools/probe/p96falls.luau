@@ -1,3 +1,16 @@
+-- Pass 110 guard: a probe never moves a player who is really playing. If anyone is in the server it stops here.
+do
+	local names = {}
+	for _, p in ipairs(game:GetService("Players"):GetPlayers()) do
+		table.insert(names, p.Name)
+	end
+	if #names > 0 then
+		print(string.format("[Probe] REFUSED: %d player(s) in the server (%s); the rig only runs in a place with no player",
+			#names, table.concat(names, ", ")))
+		return
+	end
+end
+
 -- Pass 96 step 1 and 3: three real falls by walking off an edge, then the misfire checks.
 -- Ground is always tested with an overlap column, never a ray.
 local ps = game:GetService('Players'):GetPlayers()

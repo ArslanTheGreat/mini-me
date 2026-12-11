@@ -2,6 +2,22 @@ import sys, time, os
 sys.path.insert(0, '/tmp')
 from p44 import *
 
+
+def _refuse_if_players(call, url, token, studio_id):
+    """Pass 110: never move a player who is really playing. Returns True when the run must stop."""
+    try:
+        raw = result_text(call(url, token, 30, "execute_luau", studio_id=studio_id, datamodel_type="Server",
+                               code="local n={} for _,p in ipairs(game:GetService('Players'):GetPlayers()) do table.insert(n,p.Name) end return table.concat(n, ',')"))
+    except Exception as exc:
+        print(f"[Probe] REFUSED: could not read the player list ({str(exc)[-120:]}); nothing was moved")
+        return True
+    names = [n for n in str(raw).strip().split(",") if n]
+    if names:
+        print(f"[Probe] REFUSED: {len(names)} player(s) in the server ({', '.join(names)}); the rig only runs in a place with no player")
+        return True
+    return False
+
+
 OUT = ROOT + '/captures/cast'
 os.makedirs(OUT, exist_ok=True)
 

@@ -1,3 +1,16 @@
+-- Pass 110 guard: a probe never moves a player who is really playing. If anyone is in the server it stops here.
+do
+	local names = {}
+	for _, p in ipairs(game:GetService("Players"):GetPlayers()) do
+		table.insert(names, p.Name)
+	end
+	if #names > 0 then
+		print(string.format("[Probe] REFUSED: %d player(s) in the server (%s); the rig only runs in a place with no player",
+			#names, table.concat(names, ", ")))
+		return
+	end
+end
+
 -- Pass 98: one probe run on the fall rig alone. The only height that counts is the one read from the character
 -- while it stands. Ground is checked with an overlap column, never a ray.
 local ps = game:GetService('Players'):GetPlayers()

@@ -88,20 +88,32 @@ def main() -> int:
         if any(line.startswith("bridge error") for line in lines) or not lines:
             bridge_failed = True
 
+    refused = [line for line in results if "REFUSED:" in line]
+    if refused:
+        print()
+        print("rig: refused, nothing was tested")
+        for line in refused:
+            print("  " + line.strip())
+        return 3
+
     assert_line = re.compile(r"^\s*(PASS|FAIL)\b")
+    skip_line = re.compile(r"^\s*SKIP\b")
     checked = [line for line in results if assert_line.match(line)]
+    skipped = [line for line in results if skip_line.match(line)]
     passed = sum(1 for line in checked if assert_line.match(line).group(1) == "PASS")
     failed = [line for line in checked if assert_line.match(line).group(1) == "FAIL"]
     print()
-    print(f"rig: {passed} pass, {len(failed)} fail")
+    print(f"rig: {passed} pass, {len(failed)} fail, {len(skipped)} skip")
     for line in failed:
+        print("  " + line.strip())
+    for line in skipped:
         print("  " + line.strip())
 
     if bridge_failed:
         print("rig: the bridge did not answer, so nothing was tested")
         return 2
-    if not checked:
-        print("rig: no PASS or FAIL line came back")
+    if not checked and not skipped:
+        print("rig: no PASS, FAIL or SKIP line came back")
         return 2
     return 0 if not failed else 1
 

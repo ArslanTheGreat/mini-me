@@ -355,22 +355,47 @@ end
 ContextActionService:BindAction("HG_Swing", onSwingAction, true,
 	Enum.UserInputType.MouseButton1, Enum.UserInputType.Touch, Enum.KeyCode.F, Enum.KeyCode.ButtonX)
 
--- a touch overlay, above the hotbar, so a thumb can swing without hunting for a tool button
-local swingPad = Instance.new("TextButton")
-swingPad.Name = "SwingPad"
-swingPad.AnchorPoint = Vector2.new(1, 1)
-swingPad.Position = UDim2.new(1, -18, 1, -112)
-swingPad.Size = UDim2.fromOffset(92, 92)
-swingPad.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
-swingPad.BackgroundTransparency = 0.35
-swingPad.Text = "Swing"
-swingPad.Font = Enum.Font.GothamBold
-swingPad.TextSize = 15
-swingPad.TextColor3 = Color3.fromRGB(246, 240, 230)
-swingPad.Parent = gui
-corner(swingPad, 46)
-swingPad.Activated:Connect(swing)
-print("[Swing] input ready: HG_Swing bound to mouse, touch, F and ButtonX, plus the SwingPad")
+-- Pass 110: one entry for a press, so the pad, a tap and the test hook all run the same code and the rig
+-- can read the camera state at the moment of the swing. The hook is inert unless the place attribute
+-- HG_TestHook is true, so it does nothing in normal play.
+local swingResult = Instance.new("BindableEvent")
+swingResult.Name = "HG_SwingTestResult"
+swingResult.Parent = ReplicatedStorage
+
+local function cameraReport()
+	local cam = workspace.CurrentCamera
+	local ch = player.Character
+	local root = ch and ch:FindFirstChild("HumanoidRootPart")
+	local subject = cam and cam.CameraSubject
+	return {
+		cameraType = if cam then tostring(cam.CameraType) else "none",
+		subject = if subject then subject.ClassName else "none",
+		distance = if cam and root then (cam.CFrame.Position - (root :: BasePart).Position).Magnitude else -1,
+	}
+end
+
+local function pressSwing(source: string)
+	swing()
+	swingResult:Fire(cameraReport(), source)
+end
+
+-- Pass 110: no on-screen swing button. The owner's rule, given twice: no SWING button, no SPRINT button,
+-- no BOARD button. A tap anywhere in the world swings, through the HG_Swing binding above, and the Tool's
+-- own Activated is the second desktop trigger. Nothing is drawn for the swing.
+print("[Swing] input ready: HG_Swing bound to mouse, touch, F and ButtonX, no on-screen button")
+
+-- the rig's tap: same function a real tap runs, gated by the place attribute
+local swingTest = Instance.new("BindableEvent")
+swingTest.Name = "HG_SwingTest"
+swingTest.Parent = ReplicatedStorage
+swingTest.Event:Connect(function()
+	local open = workspace:GetAttribute("HG_TestHook") or game:GetAttribute("HG_TestHook")
+	if not open then
+		print("[Swing] test hook called while HG_TestHook is false, ignored")
+		return
+	end
+	pressSwing("hook")
+end)
 
 -- Pass 109: a real Tool is the second desktop trigger. Hooked once per tool, never once per click, and the
 -- tool's own `toolanim` mark plays the built-in Slash swing, so no animation upload is needed.

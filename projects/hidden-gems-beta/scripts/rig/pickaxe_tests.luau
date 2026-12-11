@@ -1,8 +1,12 @@
 --!nonstrict
 -- The pickaxe swing rig. One file, two phases: MODE = "Server" then MODE = "Client".
--- Every test from plans/pickaxe-research.md section 3 prints one line, PASS or FAIL, with the real numbers.
--- It builds its own test seams under workspace.BETA_Nodes, never touches a character that is not the test one,
--- and restores the player's tool, pick tier and every seam attribute it changed before it exits.
+-- Every test from plans/pickaxe-research.md section 3 prints one line, PASS, FAIL or SKIP, with real numbers.
+--
+-- Pass 110: the rig no longer touches a real player. It used to take Players:GetPlayers()[1] - the owner -
+-- put a Tool in his Backpack, moved seams around his root and swung as him, so he could not move and jittered.
+-- Now it builds its own R6 dummy (RigDummy) in clear air, equips the tool on that dummy's Humanoid, and places
+-- every test seam relative to the dummy's root. If any player is in the server it refuses and changes nothing.
+-- Tests 4 and 7 need a LocalPlayer, so with no player they print SKIP instead of a fake pass.
 
 local MODE = "__MODE__"
 
@@ -16,17 +20,40 @@ local function report(ok, name, detail)
 	table.insert(results, string.format("%s  %s  %s", if ok then "PASS" else "FAIL", name, detail or ""))
 	print(string.format("[Rig] %s  %s  %s", if ok then "PASS" else "FAIL", name, detail or ""))
 end
+local function skip(name, detail)
+	table.insert(results, string.format("SKIP  %s  %s", name, detail or ""))
+	print(string.format("[Rig] SKIP  %s  %s", name, detail or ""))
+end
 
-local testPlayer = Players:GetPlayers()[1]
-local names = {}
-for _, p in ipairs(Players:GetPlayers()) do
-	table.insert(names, p.Name)
+-- ---------------------------------------------------------------- the guard
+-- Same function as scripts/rig/guard.luau. The rig is sent as raw text, so it cannot require that file.
+local BETA_PLACE = 102583151469622
+local function refuseIfPlayers(tag)
+	local names = {}
+	for _, p in ipairs(Players:GetPlayers()) do
+		table.insert(names, p.Name)
+	end
+	if #names == 0 then
+		return false
+	end
+	local placeId = 0
+	pcall(function()
+		placeId = game.PlaceId
+	end)
+	local line = string.format(
+		"[%s] REFUSED: %d player(s) in the server (%s); the rig only runs in a place with no player",
+		tag, #names, table.concat(names, ", "))
+	print(line)
+	if placeId == BETA_PLACE then
+		print(string.format("[%s] REFUSED: this is the BETA place (%d) and a player is in it; tests go to a place with no player", tag, placeId))
+	end
+	return true
 end
-print("[Rig] players: " .. table.concat(names, ", "))
-if not testPlayer then
-	print("[Rig] FAIL  setup  no player in the session, nothing to test")
-	return "FAIL setup no player"
+
+if refuseIfPlayers("Rig") then
+	return "[Rig] REFUSED: a player is in the server, nothing was changed"
 end
+print("[Rig] players: none, so the rig may run")
 
 local function nodesFolder()
 	local nodes = workspace:FindFirstChild("BETA_Nodes")
@@ -52,37 +79,65 @@ local function miningModule()
 	return nil
 end
 
-local function rootOf(player)
-	local ch = player.Character
-	return ch and ch:FindFirstChild("HumanoidRootPart"), ch and ch:FindFirstChildOfClass("Humanoid")
+-- ---------------------------------------------------------------- the dummy
+-- An R6 body with a Humanoid, welded parts and an anchored root, so it cannot fall, drift or jitter.
+-- It is not a Player: nothing here can touch a person.
+local function buildDummy(at: Vector3)
+	local model = Instance.new("Model")
+	model.Name = "RigDummy"
+	local grey = Color3.fromRGB(120, 120, 126)
+	local skin = Color3.fromRGB(198, 166, 140)
+	local function part(name, size, colour, cf)
+		local p = Instance.new("Part")
+		p.Name = name
+		p.Size = size
+		p.Color = colour
+		p.Material = Enum.Material.SmoothPlastic
+		p.Anchored = false
+		p.CanCollide = false
+		p.CanQuery = false
+		p.Massless = true
+		p.CFrame = cf
+		p.Parent = model
+		return p
+	end
+	local root = part("HumanoidRootPart", Vector3.new(2, 2, 1), grey, CFrame.new(at))
+	local torso = part("Torso", Vector3.new(2, 2, 1), grey, CFrame.new(at))
+	local head = part("Head", Vector3.new(1.2, 1.2, 1.2), skin, CFrame.new(at + Vector3.new(0, 1.6, 0)))
+	local leftArm = part("Left Arm", Vector3.new(1, 2, 1), skin, CFrame.new(at + Vector3.new(-1.5, 0, 0)))
+	local rightArm = part("Right Arm", Vector3.new(1, 2, 1), skin, CFrame.new(at + Vector3.new(1.5, 0, 0)))
+	local leftLeg = part("Left Leg", Vector3.new(1, 2, 1), grey, CFrame.new(at + Vector3.new(-0.5, -2, 0)))
+	local rightLeg = part("Right Leg", Vector3.new(1, 2, 1), grey, CFrame.new(at + Vector3.new(0.5, -2, 0)))
+	for _, p in ipairs({ torso, head, leftArm, rightArm, leftLeg, rightLeg }) do
+		local w = Instance.new("WeldConstraint")
+		w.Part0 = root
+		w.Part1 = p
+		w.Parent = p
+	end
+	local hum = Instance.new("Humanoid")
+	hum.RigType = Enum.HumanoidRigType.R6
+	hum.Parent = model
+	model.PrimaryPart = root
+	root.Anchored = true
+	model.Parent = workspace
+	return model, hum, root
+end
+
+-- The real strike() takes a Player. A dummy is not one, so the rig hands it a stand-in that carries the
+-- dummy's character and its own attributes. Everything else in strike() is the real code path.
+local function proxyFor(dummy)
+	local attrs = { BETA_Pick = 1 }
+	local proxy = { Character = dummy, Name = "RigDummy" }
+	function proxy:GetAttribute(key)
+		return attrs[key]
+	end
+	function proxy:SetAttribute(key, value)
+		attrs[key] = value
+	end
+	return proxy, attrs
 end
 
 -- ---------------------------------------------------------------- the pickaxe in hand
-local function findTool(player)
-	local ch = player.Character
-	local places = { player:FindFirstChildOfClass("Backpack"), ch }
-	for _, place in ipairs(places) do
-		if place then
-			for _, t in ipairs(place:GetChildren()) do
-				if t:IsA("Tool") and (t:GetAttribute("HG_Tier") or t.Name:find("Pick") or t.Name:find("pick")) then
-					return t
-				end
-			end
-		end
-	end
-	return nil
-end
-
-local function backpackOf()
-	local bp = testPlayer:FindFirstChildOfClass("Backpack")
-	if not bp then
-		bp = Instance.new("Backpack")
-		bp.Parent = testPlayer
-	end
-	return bp
-end
-
--- A stand-in pickaxe so the rig can run before the real one lands: a real Tool, one part named Handle.
 local function buildTool(tier: number)
 	local tool = Instance.new("Tool")
 	tool.Name = "HG_Pickaxe_Rig"
@@ -119,24 +174,7 @@ local function buildTool(tier: number)
 	anim.Name = "toolanim"
 	anim.Value = "Slash"
 	anim.Parent = tool
-
-	tool.Parent = backpackOf()
 	return tool
-end
-
-local function ensureTool(tier: number)
-	local tool = findTool(testPlayer)
-	if tool then
-		return tool, "found"
-	end
-	return buildTool(tier), "rig fallback"
-end
-
-local function equip(tool)
-	local _, hum = rootOf(testPlayer)
-	if hum then
-		hum:EquipTool(tool)
-	end
 end
 
 -- ---------------------------------------------------------------- a throwaway seam
@@ -183,21 +221,13 @@ local function hitsOf(seam)
 	return if type(v) == "number" then v else -1
 end
 
-local function strike(aim: Vector3)
-	local pm = miningModule()
-	if not pm then
-		return false, "PhysicalMining module not found"
-	end
-	local ok, ret = pcall(pm.strike, testPlayer, aim)
-	return ok, ret
-end
-
 -- the world's own seams must not answer while the rig aims at its own: hide them, then restore
 local hidden = {}
 local function hideWorldSeams()
 	for _, m in ipairs(nodesFolder():GetChildren()) do
 		if m:GetAttribute("Cavern") == true and not m:GetAttribute("RigSeam") then
 			table.insert(hidden, m)
+			m:SetAttribute("RigWasCavern", true)
 			m:SetAttribute("Cavern", false)
 		end
 	end
@@ -206,9 +236,33 @@ local function restoreWorldSeams()
 	for _, m in ipairs(hidden) do
 		if m.Parent then
 			m:SetAttribute("Cavern", true)
+			m:SetAttribute("RigWasCavern", nil)
 		end
 	end
 	hidden = {}
+end
+
+-- The impact remote is client-only and needs a real Player. The rig hides it (renames it) for the run and
+-- puts it back afterwards, so strike() runs to the end without a Player anywhere.
+local impactHidden = false
+local function hideImpact()
+	local remotes = ReplicatedStorage:FindFirstChild("MineLifeRemotes")
+	local fx = remotes and remotes:FindFirstChild("Impact")
+	if fx then
+		fx.Name = "Impact_rigHidden"
+		impactHidden = true
+	end
+end
+local function restoreImpact()
+	if not impactHidden then
+		return
+	end
+	local remotes = ReplicatedStorage:FindFirstChild("MineLifeRemotes")
+	local fx = remotes and remotes:FindFirstChild("Impact_rigHidden")
+	if fx then
+		fx.Name = "Impact"
+	end
+	impactHidden = false
 end
 
 local GAP = 0.7
@@ -232,15 +286,20 @@ end
 
 -- ================================================================ the server phase
 local function runServer()
-	local root, hum = rootOf(testPlayer)
-	if not root or not hum then
-		report(false, "setup", "the test character has no HumanoidRootPart")
-		return table.concat(results, "\n")
+	local dummy, hum, root = buildDummy(Vector3.new(0, 500, 0))
+	print(string.format("[Rig] dummy RigDummy at %.0f,%.0f,%.0f, Humanoid=%s, no Player", root.Position.X, root.Position.Y, root.Position.Z, tostring(hum ~= nil)))
+	local proxy, attrs = proxyFor(dummy)
+
+	local pm = miningModule()
+	if not pm then
+		report(false, "setup", "PhysicalMining module not found")
+		dummy:Destroy()
+		return
 	end
 
-	local tierBefore = testPlayer:GetAttribute("BETA_Pick")
-	local tool, how = ensureTool(if type(tierBefore) == "number" then math.floor(tierBefore) else 1)
-	equip(tool)
+	local tool = buildTool(1)
+	tool.Parent = dummy
+	hum:EquipTool(tool)
 	task.wait(0.6)
 
 	-- 1. ManualActivationOnly, then Activate(): Activated exactly once, and a swing proof
@@ -257,42 +316,38 @@ local function runServer()
 	local proof = if legacy and legacy:IsA("StringValue") and legacy.Value == "Slash"
 		then "proof: toolanim StringValue = Slash (legacy swing, no upload)"
 		else "proof: no animation track or toolanim found"
-	report(fired == 1, "1 ManualActivate", string.format("Activated fired %d time(s); %s", fired, proof))
+	report(fired == 1, "1 ManualActivate", string.format("Activated fired %d time(s) on the dummy; %s", fired, proof))
 
-	-- 5. it is a real Tool with a Handle, in the character
+	-- 5. it is a real Tool with a Handle, in the dummy
 	local handle = tool:FindFirstChild("Handle")
-	local inChar = tool.Parent == testPlayer.Character
-	report(tool:IsA("Tool") and handle ~= nil and tool.RequiresHandle and inChar,
+	local inDummy = tool.Parent == dummy
+	report(tool:IsA("Tool") and handle ~= nil and tool.RequiresHandle and inDummy,
 		"5 tool shape",
 		string.format("Tool=%s Handle=%s RequiresHandle=%s parent=%s",
 			tostring(tool:IsA("Tool")), tostring(handle ~= nil), tostring(tool.RequiresHandle),
 			if tool.Parent then tool.Parent.Name else "nil"))
-	if tool:GetAttribute("HG_RigFallback") then
-		print("[Rig] note: no real pickaxe was in the Backpack, so the rig used its own fallback Tool")
-	end
 
 	hideWorldSeams()
-	local aim = (root :: BasePart).CFrame.LookVector
-	local seam = buildSeam((root :: BasePart).Position + aim * 6, 4)
+	hideImpact()
+	local aim = root.CFrame.LookVector
+	local seam = buildSeam(root.Position + aim * 6, 4)
 	task.wait(0.2)
 
 	-- 2. reach: 6 studs loses one hit, 14 studs loses none
-	local okA, errA = strike(aim)
+	local okA, errA = pcall(pm.strike, proxy, aim)
 	task.wait(0.05)
 	local afterNear = hitsOf(seam)
 	local nearOk = okA and afterNear == 1
 	if not okA then
 		print("[Rig] strike error: " .. tostring(errA))
 	end
-	-- the seam moves 14 studs out, not the player: the world pulls a moved player back to the village,
-	-- so moving the player would test the pull, not the reach
 	task.wait(GAP + 0.4)
-	seam:PivotTo(CFrame.new((root :: BasePart).Position + aim * 14))
+	seam:PivotTo(CFrame.new(root.Position + aim * 14))
 	task.wait(0.15)
-	local okB = strike(aim)
+	local okB = pcall(pm.strike, proxy, aim)
 	task.wait(0.05)
 	local afterFar = hitsOf(seam)
-	seam:PivotTo(CFrame.new((root :: BasePart).Position + aim * 6))
+	seam:PivotTo(CFrame.new(root.Position + aim * 6))
 	task.wait(0.2)
 	report(nearOk and afterFar == 1,
 		"2 reach",
@@ -302,13 +357,13 @@ local function runServer()
 	-- 3. cooldown: two strikes inside 0.4 s give one hit, then one more after the gap
 	local before = hitsOf(seam)
 	task.wait(GAP + 0.3)
-	strike(aim)
+	pcall(pm.strike, proxy, aim)
 	task.wait(0.05)
-	strike(aim)
+	pcall(pm.strike, proxy, aim)
 	task.wait(0.1)
 	local quick = hitsOf(seam) - before
 	task.wait(GAP + 0.4)
-	strike(aim)
+	pcall(pm.strike, proxy, aim)
 	task.wait(0.1)
 	local slow = hitsOf(seam) - before
 	report(quick == 1 and slow == 2,
@@ -317,35 +372,22 @@ local function runServer()
 
 	-- 6. tier speed: vault needs fewer swings than timber on a fresh 4-hit seam
 	local function swingsFor(pick: number)
-		-- the server may re-stamp her pick from gear, so set it, read it back, and keep setting until it sticks
-		local effective = pick
-		for _ = 1, 25 do
-			testPlayer:SetAttribute("BETA_Pick", pick)
-			task.wait(0.12)
-			local now = testPlayer:GetAttribute("BETA_Pick")
-			effective = if type(now) == "number" then math.floor(now) else pick
-			if effective == pick then
-				break
-			end
-		end
+		attrs.BETA_Pick = pick
 		task.wait(0.2)
-		local s = buildSeam((root :: BasePart).Position + aim * 6, 4)
+		local s = buildSeam(root.Position + aim * 6, 4)
 		task.wait(0.15)
 		local swings = 0
 		for _ = 1, 12 do
-			local ok = strike(aim)
+			pcall(pm.strike, proxy, aim)
 			task.wait(GAP + 0.12)
 			swings += 1
 			if hitsOf(s) >= 4 then
 				break
 			end
-			if not ok and swings > 8 then
-				break
-			end
 		end
 		local done = hitsOf(s) >= 4
 		s:Destroy()
-		return swings, done, effective
+		return swings, done, attrs.BETA_Pick
 	end
 	local timberSwings, timberDone, timberPick = swingsFor(1)
 	local vaultSwings, vaultDone, vaultPick = swingsFor(4)
@@ -353,9 +395,8 @@ local function runServer()
 		"6 tier speed",
 		string.format("pick %d broke a 4-hit timber seam in %d swings, pick %d in %d swings",
 			timberPick, timberSwings, vaultPick, vaultSwings))
-	testPlayer:SetAttribute("BETA_Pick", tierBefore)
 
-	-- clean up
+	-- clean up: seams, hidden world seams, the hidden remote, the dummy
 	for _, m in ipairs(nodesFolder():GetChildren()) do
 		if m:GetAttribute("RigSeam") then
 			m:Destroy()
@@ -363,17 +404,25 @@ local function runServer()
 	end
 	local hiddenCount = #hidden
 	restoreWorldSeams()
-	if tool:GetAttribute("HG_RigFallback") then
-		tool:Destroy()
-	end
-	print("[Rig] restored: BETA_Pick=" .. tostring(testPlayer:GetAttribute("BETA_Pick"))
-		.. ", " .. tostring(hiddenCount) .. " world seam(s) were hidden and are back")
+	restoreImpact()
+	tool:Destroy()
+	dummy:Destroy()
+	print(string.format("[Rig] restored: %d world seam(s) back, impact remote back, dummy removed", hiddenCount))
+
+	-- 4 and 7 need a LocalPlayer, and there is none in a place with no player
+	skip("4 tap path", "needs a LocalPlayer; run in an empty test place")
+	skip("7 tap swing", "needs a LocalPlayer; run in an empty test place")
 end
 
 -- ================================================================ the client phase
--- One client path for input means a ContextActionService binding plus a touch overlay, not Activated alone.
+-- With no player there is no LocalPlayer, so the two tap tests cannot run and say so.
 local function runClient()
 	local player = Players.LocalPlayer
+	if not player then
+		skip("4 tap path", "needs a LocalPlayer; run in an empty test place")
+		skip("7 tap swing", "needs a LocalPlayer; run in an empty test place")
+		return
+	end
 	local plrGui = player:FindFirstChild("PlayerGui")
 
 	local info = ContextActionService:GetAllBoundActionInfo()
@@ -382,36 +431,63 @@ local function runClient()
 		table.insert(bound, name)
 	end
 	table.sort(bound)
-	local swingName, touchName
+	local swingName
 	for _, name in ipairs(bound) do
 		local lower = string.lower(name)
 		if lower:find("swing") or lower:find("mine") or lower:find("pick") then
 			swingName = swingName or name
 		end
 	end
+	report(swingName ~= nil, "4 tap path",
+		string.format("ContextActionService binding = %s, all bindings: %s", tostring(swingName), table.concat(bound, ",")))
 
-	local overlay
-	if plrGui then
-		for _, gui in ipairs(plrGui:GetChildren()) do
-			if gui:IsA("ScreenGui") then
-				for _, d in ipairs(gui:GetDescendants()) do
-					if (d:IsA("TextButton") or d:IsA("ImageButton"))
-						and (string.lower(d.Name):find("swing") or string.lower(d.Name):find("mine")) then
-						overlay = d
-						touchName = gui.Name .. "." .. d.Name
-						break
-					end
-				end
-			end
-			if overlay then
-				break
-			end
+	local seam
+	for _, d in ipairs(workspace:GetDescendants()) do
+		if d:IsA("Model") and d:GetAttribute("RigTap") then
+			seam = d
+			break
 		end
 	end
-
-	report(swingName ~= nil and overlay ~= nil, "4 tap path",
-		string.format("ContextActionService binding = %s, touch overlay = %s, all bindings: %s",
-			tostring(swingName), tostring(touchName), table.concat(bound, ",")))
+	local swingTest = ReplicatedStorage:FindFirstChild("HG_SwingTest", 10)
+	local resultEv = ReplicatedStorage:FindFirstChild("HG_SwingTestResult", 10)
+	local ch = player.Character
+	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+	local root = ch and ch:FindFirstChild("HumanoidRootPart")
+	if not seam or not swingTest or not resultEv or not hum or not root then
+		skip("7 tap swing", string.format("missing piece: seam=%s hook=%s result=%s humanoid=%s root=%s",
+			tostring(seam ~= nil), tostring(swingTest ~= nil), tostring(resultEv ~= nil),
+			tostring(hum ~= nil), tostring(root ~= nil)))
+		return
+	end
+	local leftover = workspace:FindFirstChild("HGPose")
+	if leftover then
+		leftover:Destroy()
+		task.wait(0.2)
+	end
+	local cam = workspace.CurrentCamera
+	cam.CameraType = Enum.CameraType.Custom
+	cam.CameraSubject = hum
+	task.wait(0.5)
+	local beforeDist = (cam.CFrame.Position - root.Position).Magnitude
+	local before = seam:GetAttribute("MineStr") or 0
+	local got
+	local conn = resultEv.Event:Connect(function(info2)
+		got = info2
+	end)
+	swingTest:Fire()
+	task.wait(0.35)
+	conn:Disconnect()
+	local after = seam:GetAttribute("MineStr") or 0
+	local delta = after - before
+	local okGot = got ~= nil
+	report(delta == 1 and okGot and got.cameraType == "Enum.CameraType.Custom" and got.subject == "Humanoid" and got.distance > 3,
+		"7 tap swing",
+		string.format("one tap: seam MineStr %d -> %d (delta %d, want 1) | camera %s | subject %s | %.1f studs from root (was %.1f)",
+			before, after, delta,
+			if okGot then got.cameraType else "no report",
+			if okGot then got.subject else "no report",
+			if okGot then got.distance else -1,
+			beforeDist))
 end
 
 if MODE == "Client" then
@@ -420,15 +496,18 @@ else
 	runServer()
 end
 
-local pass, fail = 0, 0
+local pass, fail, skipped = 0, 0, 0
 for _, line in ipairs(results) do
-	if line:sub(1, 4) == "PASS" then
+	local head = line:sub(1, 4)
+	if head == "PASS" then
 		pass += 1
+	elseif head == "SKIP" then
+		skipped += 1
 	else
 		fail += 1
 	end
 end
-local summary = string.format("[Rig] %s phase summary: %d pass, %d fail", MODE, pass, fail)
+local summary = string.format("[Rig] %s phase summary: %d pass, %d fail, %d skip", MODE, pass, fail, skipped)
 print(summary)
 table.insert(results, summary)
 return table.concat(results, "\n")

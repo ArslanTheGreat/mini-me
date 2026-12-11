@@ -58,10 +58,10 @@ class ChibiFaceNumbers(unittest.TestCase):
         self.assertGreater(float(mouth.group(1)), 0)
 
     def test_fringe_sits_above_the_eyes(self) -> None:
-        match = re.search(r'"Chibi fringe".*?at\(0, headSize \* ([0-9.]+)', self.text, re.S)
+        match = re.search(r'"Chibi fringe".*?onSkull\(headSize \* fx, headSize \* ([0-9.]+)', self.text, re.S)
         self.assertIsNotNone(match, "fringe must be placed on the brow")
         fringe = float(match.group(1))
-        self.assertGreater(fringe, self.eye_dy + self.eye * 0.5, "fringe must clear the top of the eyes")
+        self.assertGreater(fringe, -self.eye_dy + self.eye * 0.5, "fringe must clear the top of the eyes")
 
     def test_face_and_hair_turn_with_the_model(self) -> None:
         """The +Z / -Z mix-up: every face and hair offset must go through the model rotation."""
@@ -88,6 +88,75 @@ class ChibiColours(unittest.TestCase):
         rows = re.findall(r"\{ id = \"(\w+)\", heritage = \"[^\"]+\", hair = .*?trim = Color3\.fromRGB\(\d+, \d+, \d+\) \}", text)
         self.assertEqual(len(rows), 43, f"expected 43 colour rows, found {len(rows)}")
         self.assertEqual(len(set(rows)), 43, "colour rows must be unique per girl")
+
+
+class ChibiFacePass110(unittest.TestCase):
+    """Pass 110: the seven faults from captures/p109/face-review.md, as numbers in the source."""
+
+    def setUp(self) -> None:
+        self.text = source()
+        self.head = number(r"Chibi\.HEAD\s*=\s*([0-9.]+)", self.text)
+        self.eye = number(r"local eyeH = headSize \* ([0-9.]+)", self.text)
+        self.eye_w = number(r"local eyeW = eyeH \* ([0-9.]+)", self.text)
+        self.gap = number(r"local gap = eyeW \* ([0-9.]+)", self.text)
+        self.eye_dy = number(r"local eyeDy = -headSize \* ([0-9.]+)", self.text)
+
+    def test_iris_and_pupil_sit_in_front_of_the_white(self):
+        iris = re.search(r'"Chibi iris".*?Vector3\.new\([^)]*?eyeH \* ([0-9.]+)\)[^)]*?onFace\(dx, eyeDy, eyeH \* ([0-9.]+)\)',
+                         self.text, re.S)
+        self.assertIsNotNone(iris, "iris must be a part with a depth and an out offset")
+        depth = float(iris.group(1))
+        centre = float(iris.group(2))
+        front = centre - depth / 2
+        self.assertGreater(front, 0.5, f"iris back face must clear the white front (0.5): got {front:.3f}")
+        pupil = re.search(r'"Chibi pupil".*?onFace\([^,]+,[^,]+, eyeH \* ([0-9.]+)\)', self.text, re.S)
+        self.assertIsNotNone(pupil, "pupil must have an out offset")
+        self.assertGreater(float(pupil.group(1)), centre, "pupil must sit in front of the iris")
+
+    def test_eyes_are_low_and_inside_the_outline(self):
+        self.assertAlmostEqual(self.eye_dy, 0.12, places=3, msg="eye centre must be -0.12 of the head")
+        self.assertAlmostEqual(self.eye_w, 0.80, places=3, msg="eyeW must be 0.80 of eyeH")
+        # in head units: eyeH = 0.34, eyeW = 0.80 * eyeH, gap = 0.80 * eyeW
+        eye_w_head = self.eye_w * self.eye
+        offset_head = eye_w_head * (self.gap + 1) / 2
+        outer = offset_head + eye_w_head / 2
+        self.assertLess(outer, 0.40, f"eye outer edge must stay inside 0.40 of the head: got {outer:.3f}")
+
+    def test_mouth_is_a_short_line(self):
+        mouth = re.search(r'"Chibi mouth", Vector3\.new\(headSize \* ([0-9.]+), headSize \* ([0-9.]+)', self.text)
+        self.assertIsNotNone(mouth, "mouth must be sized from the head")
+        self.assertAlmostEqual(float(mouth.group(1)), 0.10, places=3, msg="mouth width must be 0.10 of the head")
+        self.assertLessEqual(float(mouth.group(2)), 0.05, "mouth must be a thin line, not a bar")
+
+    def test_blush_moved_down_and_out(self):
+        blush = re.search(r'"Chibi blush".*?onFace\(s \* headSize \* ([0-9.]+), eyeDy - headSize \* ([0-9.]+)',
+                          self.text, re.S)
+        self.assertIsNotNone(blush, "blush must be placed on the cheek")
+        self.assertAlmostEqual(float(blush.group(1)), 0.34, places=3, msg="blush must sit 0.34 of the head out")
+        self.assertAlmostEqual(float(blush.group(2)), 0.20, places=3, msg="blush must sit 0.20 below the eye")
+
+    def test_fringe_is_a_curved_band_on_the_skull(self):
+        self.assertNotIn('"Chibi fringe", Vector3.new(headSize * 1.00', self.text, "the old flat slab must be gone")
+        fringe = re.search(r'"Chibi fringe", Vector3\.new\(headSize \* (\w+), headSize \* ([0-9.]+)', self.text)
+        self.assertIsNotNone(fringe, "fringe must be built from lenses")
+        self.assertNotIn("0.34", fringe.group(0), "fringe lens must be no wider than 0.34 of the head")
+        band = re.search(r'"Chibi fringe".*?onSkull\(headSize \* fx, headSize \* ([0-9.]+)', self.text, re.S)
+        self.assertIsNotNone(band, "fringe must sit on the skull curve, not on a flat plane")
+        eye_top = -self.eye_dy + self.eye * 0.5
+        self.assertGreater(float(band.group(1)), eye_top, "fringe must clear the top of the eyes")
+
+    def test_hair_covers_the_sides_of_the_skull(self):
+        self.assertIn('"Chibi hair side"', self.text, "there must be a side panel each way")
+        cap = re.search(r'"Chibi hair cap", Vector3\.new\(headSize \* ([0-9.]+)', self.text)
+        self.assertIsNotNone(cap, "the cap must be sized from the head")
+        self.assertGreater(float(cap.group(1)), 1.05, "the cap must be wider than the skull")
+
+    def test_each_arm_has_a_shoulder(self):
+        self.assertIn('"Chibi shoulder"', self.text, "each arm must have a shoulder part")
+        block = self.text[self.text.index('"Chibi shoulder"'):]
+        block = block[: block.index("Enum.PartType")]
+        self.assertIn("cloth", block, "the shoulder must wear her cloth colour")
+        self.assertGreaterEqual(len(re.findall(r'"Chibi arm"', self.text)), 1, "the arm hangs from the shoulder")
 
 
 if __name__ == "__main__":

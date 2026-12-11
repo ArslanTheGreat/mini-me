@@ -1,3 +1,16 @@
+-- Pass 110 guard: a probe never moves a player who is really playing. If anyone is in the server it stops here.
+do
+	local names = {}
+	for _, p in ipairs(game:GetService("Players"):GetPlayers()) do
+		table.insert(names, p.Name)
+	end
+	if #names > 0 then
+		print(string.format("[Probe] REFUSED: %d player(s) in the server (%s); the rig only runs in a place with no player",
+			#names, table.concat(names, ", ")))
+		return
+	end
+end
+
 -- Pass 97: read the cached pairs, stand on real ground, then walk off the edge.
 -- The stored gy is the top of the highest part in the column, which can be a roof, so the stand height is read
 -- from the character after it settles. Ground is always tested with an overlap column, never a ray.
