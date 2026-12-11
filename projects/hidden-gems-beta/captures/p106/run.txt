@@ -1,0 +1,21 @@
+Sable Vane: Umbra light-bearer black hair charcoal cloth long, 68 parts, base 1997.4,1500.4,2000.0
+Wrenna Pike: Tide scout fair hair sea cloth tied, 71 parts, base 2000.0,1500.4,2000.0
+Mica Vale: Verdant cutter brown hair moss cloth bob, 71 parts, base 2002.6,1500.4,2000.0
+camera set: true, type Enum.CameraType.Scriptable, fov 50 at 2000.0,1502.2,2008.5
+  brightness 99
+done
+  10-front brightness 96
+  11-side brightness 97
+  12-back brightness 110
+  13-face brightness 108
+done
+player at 3993.4,4.0,817.7 hp 100
+hud off, camera set
+  20-front brightness 84
+done
+camera locked to HGPose, hud off
+  30-front brightness 61
+  31-side brightness 62
+  32-back brightness 65
+  33-face brightness 49
+done

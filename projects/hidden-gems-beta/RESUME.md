@@ -898,3 +898,9 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - Client modules push as LocalScripts and cannot be required, so the builder lives in `ReplicatedStorage/Shared`.
 - NOT PROVEN: no turnaround, no 64 px strip, no shoulder shot, no frame time with a chibi. Studio Play would not start this pass; the stage pictures were empty and were deleted rather than shipped.
 - Card art folder and README exist; the image loader and the five-part card plate are not written.
+
+## Pass 106 — the chibi face was wrong; fix pushed, picture pending
+- `captures/p106/33-face.jpg`: lashes read as eyebrows on the forehead, eye whites edge-on, blush floating off the cheeks, mouth on the chest. Body proportions were fine.
+- Cause: `face()` placed features on +Z while the chibi faces -Z, and used a flat Z offset instead of the sphere surface.
+- Fix: every feature is placed with `Z = -sqrt(r^2 - dx^2 - dy^2)`; eyes 0.34 of the head with one thin lash on the lid; blush on the cheek; frame band fringe.
+- BLOCKER: each push restarts Play and a Play session takes longer than one 290 s command window. The game also resets `CameraType` to Custom, so the camera needs a RenderStepped lock, and the world returns the player to the village from a sky stage.

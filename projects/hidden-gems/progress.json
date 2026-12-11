@@ -357,6 +357,10 @@
     {
       "title": "Pass 105: one chibi builder for all 43",
       "detail": "Chibi.build reads only her Roster row: two heads tall at 2.05 studs, head 0.95, big low eyes with lashes and a highlight, blush bands, mitten hands, style hair, role prop, welded to a hidden root so she cannot die. Pictures are not taken yet."
+    },
+    {
+      "title": "Pass 106: chibi face rebuilt on the skull",
+      "detail": "The first close-up showed lashes like eyebrows, eye whites edge-on and blush floating: features sat on +Z while she faces -Z, with a flat Z offset. Every feature now sits on the sphere surface, eyes a third of the head, one thin lash, cheek blush, band fringe."
     }
   ],
   "nature": [
@@ -570,8 +574,9 @@
     "pass 100: three walks, three saves (COUNT = 4); this line of work is frozen, rig kept",
     "pass 101: tree count (1379 vs 102), a close/grove/wide picture of a tree, and the rustle burst (attribute nil)",
     "pass 102: close/grove picture of a tree (close shot is black), and the rustle burst (test character spawns with hp 0)",
-    "pass 105: every chibi picture (turnaround, 64 px strip with measured heights, shoulder shot, frame time). Studio Play would not start."
+    "pass 105: every chibi picture (turnaround, 64 px strip with measured heights, shoulder shot, frame time). Studio Play would not start.",
+    "pass 106: the fixed chibi face, the turnaround, the 64 px strip, the shoulder shot and the frame time — each push restarts Play and a Play session is longer than one command window"
   ],
   "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
-  "content_hash": "03d500eaa28d2339930129f5174e4067f5a9b54348aabf0d449c9c4b52a73255"
+  "content_hash": "0d2018e10c84a856a612ed688aa890e0f071fae14b27c1d4c729ee24c6fe60aa"
 }

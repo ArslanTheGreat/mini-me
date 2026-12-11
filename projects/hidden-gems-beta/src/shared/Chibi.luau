@@ -55,35 +55,42 @@ local function part(parent, name, size, colour, cf, shape, material)
 end
 
 -- ---------------------------------------------------------------- the face
+-- The face sits on -Z, the front. Every feature is placed on the sphere itself: for a point dx, dy from the
+-- head centre, the surface z is sqrt(r^2 - dx^2 - dy^2), so nothing floats off the skull.
 local function face(model, centre, headSize, girl)
 	local r = headSize / 2
-	local front = centre + Vector3.new(0, 0, r * 0.96)
-	local eyeH = headSize * 0.38 -- one third to one half of the head
-	local eyeW = eyeH * 0.84
+	local function onFace(dx, dy, out)
+		local inside = r * r - dx * dx - dy * dy
+		local z = -math.sqrt(math.max(inside, 0)) - (out or 0.01)
+		return CFrame.new(centre.X + dx, centre.Y + dy, centre.Z + z)
+	end
+	local eyeH = headSize * 0.34 -- a third of the head, set low
+	local eyeW = eyeH * 0.86
 	local gap = eyeW * 0.8
-	local eyeY = centre.Y - headSize * 0.09 -- set low on the face
-	local offset = (gap + eyeW) / 2
+	local offset = (gap + eyeW) * 0.5
+	local eyeDy = -headSize * 0.10
 	for _, s in ipairs({ -1, 1 }) do
-		local x = centre.X + s * offset
-		local base = CFrame.new(x, eyeY, front.Z) * CFrame.Angles(0, 0, math.rad(s * 4))
-		part(model, "Chibi eye white", Vector3.new(eyeW, eyeH, 0.06), WHITE, base, Enum.PartType.Ball)
-		part(model, "Chibi iris", Vector3.new(eyeW * 0.62, eyeH * 0.66, 0.05), IRIS[girl.family] or IRIS.Verdant,
-			base * CFrame.new(0, -eyeH * 0.04, 0.03), Enum.PartType.Ball)
-		part(model, "Chibi pupil", Vector3.new(eyeW * 0.30, eyeH * 0.36, 0.04), INK,
-			base * CFrame.new(0, -eyeH * 0.03, 0.05), Enum.PartType.Ball)
-		part(model, "Chibi eye shine", Vector3.new(eyeW * 0.26, eyeH * 0.24, 0.03), WHITE,
-			base * CFrame.new(-eyeW * 0.16, eyeH * 0.20, 0.07), Enum.PartType.Ball, Enum.Material.Neon)
-		-- one clean lash shape above each eye
-		part(model, "Chibi lash", Vector3.new(eyeW * 1.14, eyeH * 0.16, 0.05), LASH,
-			base * CFrame.new(0, eyeH * 0.52, 0.02) * CFrame.Angles(0, 0, math.rad(s * 8)))
-		-- one soft blush band on each cheek
-		part(model, "Chibi blush", Vector3.new(headSize * 0.24, headSize * 0.09, 0.04), BLUSH,
-			CFrame.new(x + s * headSize * 0.06, eyeY - eyeH * 0.78, front.Z - 0.05) * CFrame.Angles(0, math.rad(s * 18), math.rad(s * 6)),
+		local dx = s * offset
+		-- white, coloured iris, black pupil, one big highlight
+		part(model, "Chibi eye white", Vector3.new(eyeW, eyeH, eyeH * 0.34), WHITE,
+			onFace(dx, eyeDy, 0.01), Enum.PartType.Ball)
+		part(model, "Chibi iris", Vector3.new(eyeW * 0.64, eyeH * 0.70, eyeH * 0.18),
+			IRIS[girl.family] or IRIS.Verdant, onFace(dx, eyeDy - eyeH * 0.03, 0.045), Enum.PartType.Ball)
+		part(model, "Chibi pupil", Vector3.new(eyeW * 0.30, eyeH * 0.34, eyeH * 0.10), INK,
+			onFace(dx, eyeDy - eyeH * 0.03, 0.065), Enum.PartType.Ball)
+		part(model, "Chibi eye shine", Vector3.new(eyeW * 0.24, eyeH * 0.22, eyeH * 0.08), WHITE,
+			onFace(dx - s * eyeW * 0.14, eyeDy + eyeH * 0.16, 0.085), Enum.PartType.Ball, Enum.Material.Neon)
+		-- one clean lash shape, a thin bar sitting on the top lid, tilted out
+		part(model, "Chibi lash", Vector3.new(eyeW * 1.16, eyeH * 0.13, eyeH * 0.12), LASH,
+			onFace(dx, eyeDy + eyeH * 0.46, 0.03) * CFrame.Angles(0, 0, math.rad(s * 7)))
+		-- one soft blush band on the cheek, lower and further out than the eye
+		part(model, "Chibi blush", Vector3.new(headSize * 0.26, headSize * 0.085, headSize * 0.05), BLUSH,
+			onFace(s * headSize * 0.30, eyeDy - headSize * 0.16, 0.02) * CFrame.Angles(0, math.rad(s * 20), 0),
 			Enum.PartType.Ball)
 	end
-	-- mouth: a short open smile, no nose at all
-	part(model, "Chibi mouth", Vector3.new(eyeW * 0.62, eyeH * 0.18, 0.05), MOUTH,
-		CFrame.new(centre.X, eyeY - eyeH * 0.86, front.Z + 0.01), Enum.PartType.Ball)
+	-- mouth: a short line, just under the eyes. No nose at all.
+	part(model, "Chibi mouth", Vector3.new(eyeW * 0.58, eyeH * 0.16, eyeH * 0.10), MOUTH,
+		onFace(0, eyeDy - headSize * 0.20, 0.03), Enum.PartType.Ball)
 end
 
 -- ---------------------------------------------------------------- the hair
@@ -94,13 +101,13 @@ local function hair(model, centre, headSize, girl)
 	-- crown: always the same cap, then her style on top of it
 	part(model, "Chibi hair cap", Vector3.new(headSize * 1.04, headSize * 0.62, headSize * 1.04), c,
 		CFrame.new(centre.X, centre.Y + headSize * 0.30, centre.Z - 0.02), Enum.PartType.Ball)
-	-- fringe: three simple wedges over the brow
-	for i = -1, 1 do
-		part(model, "Chibi fringe", Vector3.new(headSize * 0.30, headSize * 0.26, headSize * 0.16), c,
-			CFrame.new(centre.X + i * headSize * 0.26, centre.Y + headSize * 0.20, centre.Z + r * 0.86)
-				* CFrame.Angles(math.rad(-10), math.rad(i * 8), math.rad(i * 6)),
-			Enum.PartType.Ball)
-	end
+	-- fringe: one soft band across the brow, cut lower over the middle
+	part(model, "Chibi fringe", Vector3.new(headSize * 1.02, headSize * 0.34, headSize * 0.62), c,
+		CFrame.new(centre.X, centre.Y + headSize * 0.30, centre.Z - r * 0.42) * CFrame.Angles(math.rad(-8), 0, 0),
+		Enum.PartType.Ball)
+	part(model, "Chibi fringe tuft", Vector3.new(headSize * 0.34, headSize * 0.20, headSize * 0.30), c,
+		CFrame.new(centre.X - headSize * 0.22, centre.Y + headSize * 0.20, centre.Z - r * 0.78) * CFrame.Angles(math.rad(-14), 0, math.rad(10)),
+		Enum.PartType.Ball)
 	if style == "long" then
 		part(model, "Chibi hair back", Vector3.new(headSize * 0.92, headSize * 1.5, headSize * 0.5), c,
 			CFrame.new(centre.X, centre.Y - headSize * 0.36, centre.Z - r * 0.52), Enum.PartType.Ball)

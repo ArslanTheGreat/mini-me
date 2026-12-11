@@ -1,0 +1,8 @@
+sable at 1997.4,1501.4,2000.0 parent HG_ChibiStage
+wrenna at 2000.0,1501.4,2000.0 parent HG_ChibiStage
+mica at 2002.6,1501.4,2000.0 parent HG_ChibiStage
+sable at 4016.6,2.0,800.0 parent HG_ChibiStage
+wrenna at 4019.0,2.0,800.0 parent HG_ChibiStage
+mica at 4021.4,2.0,800.0 parent HG_ChibiStage
+player at 3993.4,4.0,817.7 shoulder chibi: false
+camera type Enum.CameraType.Custom at 3993.4,6.5,830.2

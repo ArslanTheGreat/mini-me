@@ -1,0 +1,33 @@
+PASS 106 — THE FACE WAS UGLY, AND I FOUND OUT WHY
+
+WHAT THE PICTURES SHOWED
+`captures/p106/33-face.jpg` is the close on the face, and it is bad:
+  the two lash bars sit across the forehead like thick eyebrows
+  the eye whites are edge-on slivers, the iris and pupil are nearly lost
+  the blush dots float off the cheeks, one outside the head
+  the mouth sits on the chest, not the face
+  the fringe reads as three dots on the forehead
+The head itself is right: one round ball, wider than tall is avoided, no chin, no neck, and the body is plush,
+not thin. The body and limbs pass. The face did not.
+
+THE CAUSE, FOUND BY READING THE CODE AGAINST THE PICTURE
+`face()` put every feature on +Z, and the chibi looks down -Z, so the camera on the front side was looking at the
+back of the skull while the features poked out of its sides. Nothing was placed on the sphere either: a flat offset
+in Z leaves features floating off a round head as soon as they move off centre.
+
+THE FIX, PUSHED, NOT YET PHOTOGRAPHED
+Every feature now sits on the sphere: for a point dx, dy from the head centre the surface Z is
+-sqrt(r^2 - dx^2 - dy^2), so nothing floats. Eyes are 0.34 of the head tall (a third), set 0.10 of the head under
+the centre, gap 0.8 eye widths. Eye white, family-colour iris, black pupil, one neon highlight, and one thin lash bar
+sitting on the top lid, tilted out. Blush goes on the cheek at 0.30 of the head out and 0.16 below the eyes. The
+mouth is a short line under the eyes. The fringe is one band across the brow with a tuft, not three dots.
+
+THE EXACT BLOCKER FOR A NEW SHOT
+Each `tools/push.py` restarts Studio Play, and a Play session takes longer to come up than one command window here
+(290 s), so the stage build and the capture land in different windows. Two more camera facts, both measured:
+  the game resets `CameraType` to Custom every frame, so a one-off set is thrown away; the shot needs a
+  RenderStepped lock that rewrites the camera every frame (that lock is what produced 30, 31, 32 and 33).
+  the world also pulls the player back to the village when he is moved to the sky stage (`asked 2000,1500`;
+  `player at 3993,4,817`), so the stage has to stand in the village instead.
+So the next run must: start Play, wait for it, build the stage at 4019,2,800, lock the camera, and shoot inside
+one window. Nothing here is claimed as seen after the face fix.
