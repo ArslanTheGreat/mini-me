@@ -374,3 +374,46 @@ Known gaps:
 - The rush vein opens inside the cavern tiers, and every free spot found sat against a cavern wall: rush-vein-near is jammed against bedrock and rush-vein-100 looks into rock, so "reads from 100 studs" is not shown. The beam shot from the spawn shows a gold column rising past the rooflines, but the vein itself is not readable in any pass 52 frame.
 - DataStore is blocked in Studio, so plot ownership and the offline clock are not persisted across a rejoin; the 8 h cap is proven with `Claim.simulateReturn`.
 - The plot 2 board in hoist-down/hoist-up reads "shelf of finds" because that session claimed the plot after the shelf items were earned in the earlier session.
+
+## Pass 53 - Equipment for the girls
+
+Code:
+- `src/server/GirlGear.luau` (new): three sockets (head, hands, charm), five grades with the bible colours, one stat per socket (health / dust per hit / ability charge). Items come from three places only: a broken seam drops a tool, the rush core bank at Marlow's shop drops a charm, a killed creature drops a helmet. Each item is a real part welded on the girl in the world: helmet on the head, pick in the right hand, charm on the chest, coloured by grade (S and SS glow). `ServerStorage.GearControl` has Grant / Equip / Best / Clear / State / Look for Studio.
+- `src/client/GearPanel.luau` (new): the gear panel, opened from the girl card's GEAR button or with G. Three socket rows with the item, its grade chip and its one stat, plus EQUIP BEST and TAKE ALL OFF. Small and on the right, out of the way of mining.
+- `src/client/DeepWellClient.luau`: the reveal card carries a GEAR button that opens the panel on that girl.
+- `src/server/PhysicalMining.luau`: every landed hit pays the equipped tool's dust; a break can drop a tool part.
+- `src/server/SeamRush.luau`: the core bank drops a charm; `SeamRush.FIRST_SPOT` and `RushControl.OpenAt(tier, spot)` let a test choose the spot of the next round; a "village" tier name and pay exist for a surface vein.
+- `src/server/MineLife.luau`: a killed creature drops a helmet.
+- `src/server/VillageCavern.luau`: starts `GirlGear` after `Claim`.
+
+Sockets and trades: every girl has all three sockets. Her trade gives full power on her own socket and half on the other: MICA full on hands, half on head; RIYA full on head, half on hands; the charm is full on both. A part only fits its own socket, and a part of the wrong kind is refused.
+
+Proof (captures/pass53/):
+- girl-closeup, girl-geared: MICA with a green B helmet, an A tool in her hand and a glowing S charm on her chest.
+- girl-before: the same girl with every item off.
+- riya-helmet: RIYA with the B helmet.
+- gear-panel: the panel with helmet - health, tool - dust per hit, charm - ability charge, each with its grade.
+- claim-sign, claim-plot: the claimed plot with the gem and the girl on the shelf in the same session as the claim.
+- rush-vein-near, rush-vein-100, rush-beam-spawn.
+
+Printed state:
+- `[Gear] Mundane_Lion hands A fitted on MICA: dust per hit 2.5 -> 4.5 (a 4 hit timber seam: 10 -> 18 dust)`
+- `[Gear] Mundane_Lion head B fitted on RIYA: health 100 -> 140`
+- `[Gear] Mundane_Lion charm S fitted on MICA: ability charge 100 -> 145`
+- `[Gear] Mundane_Lion fitted the best gear on MICA: helmet +40 health, tool +2 dust per hit, charm +45 ability charge`
+- `[Gear] refused: MICA's charm socket takes a charm. A tool will not fit.`
+- `[Gear] Mundane_Lion's gear is on MINER: B helmet (CREATURE)|A tool (SEAM)|S charm (BANK)` and `Look` lists Gear_helmet, Gear_helm_brim, Gear_helm_crest, Gear_tool_handle, Gear_tool_head, Gear_tool_band, Gear_charm_cord, Gear_charm.
+- `MICA[helmet=B helmet (CREATURE),tool=A tool (SEAM),charm=S charm (BANK)] hp 120 charge 145 | RIYA[...] hp 140 charge 100`
+- A core banked in the new pass: `[Gear] Mundane_Lion found a B charm (BANK), +20 ability charge`.
+- `[Rush] open at 23:53:11, round 4, tier village at 4240,0,762, 12 hits (3 x 4), pays 30, open for 90 s`.
+- Claim in the same session as the shelf: `[Mundane_Lion · PLOT 2] [Tier 2 core (I)] [trickle 2.6 dust a minute] [girl RIYA]`.
+
+Known gaps:
+- The vein-on-open-ground photos missed. The vein opened on clear paving at 4240,0,762 and I aimed the camera at the plots instead, so rush-vein-near and rush-vein-100 show the plot row, not the vein. Only the earlier frame shows the gold beam and its cap above the rooflines; the vein itself is readable only in a close frame with the camera jammed against the rock.
+- The gear is shown on the two shared world models, so one player's outfit is what everybody sees; the equipment state itself is per player.
+- Item drops, health and charge are new numbers with no fight or ability behind them yet: the charm only changes the charge cap.
+- Gear is not saved, and neither is the plot (see below).
+
+DataStore answer (not enabled):
+- Claim already asks for a store (`store = DataStoreService:GetDataStore(STORE)`) and writes each plot with `SetAsync("plot_" .. index, { owner, name })`, but nothing ever reads it back, and the offline clock uses `lastSeen`, a table in server memory. So today a rejoin keeps neither the plot nor the hours away.
+- One line starts it: after the plots are built, `plot.owner = (store:GetAsync("plot_" .. plot.index) or {}).owner`. The offline clock needs the timestamp saved with it for the math to work, so that is a second line: store `last = os.time()` in `savePlot` and set `lastSeen[plot.owner] = saved.last` on start. DataStore is left off.

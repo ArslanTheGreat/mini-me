@@ -340,9 +340,22 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 
 	print(string.format("[Mining] %s swing %d/%d stage=%s tier=%s pick=%d", player.Name, hits, needed, STAGES[stage + 1], tier, pick))
 
+	-- the tool on the best equipped MICA adds its dust on every landed hit
+	pcall(function()
+		local GirlGear = require(script.Parent:WaitForChild("GirlGear"))
+		local bonus = GirlGear.dustOnHit(player)
+		if bonus > 0 then
+			local DeepWell = require(script.Parent:WaitForChild("DeepWell"))
+			DeepWell.addDust(player, bonus)
+		end
+	end)
+
 	-- a physical break pays exactly what the prompt break paid
 	if hits >= needed and not seam:GetAttribute("PaidDust") then
 		seam:SetAttribute("PaidDust", true)
+		pcall(function()
+			require(script.Parent:WaitForChild("GirlGear")).dropFromSeam(player, tier)
+		end)
 		pcall(function()
 			if seam:GetAttribute("Rush") then
 				require(script.Parent:WaitForChild("SeamRush")).paid(player, seam)

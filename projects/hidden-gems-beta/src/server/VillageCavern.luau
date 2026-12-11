@@ -946,6 +946,10 @@ function Cavern.start()
 		local Claim = require(script.Parent:WaitForChild("Claim"))
 		Claim.start()
 	end)
+	pcall(function()
+		local GirlGear = require(script.Parent:WaitForChild("GirlGear"))
+		GirlGear.start()
+	end)
 	print(string.format("[VillageCavern] tiers=%d seams=%d ledgeY=%.1f", #Cavern.TIERS, built, ledgeY))
 	return holder
 end

@@ -276,6 +276,29 @@ figureBody.BackgroundColor3 = Color3.fromRGB(110, 140, 200)
 figureBody.Parent = figure
 corner(figureBody, 8)
 
+-- the girl card opens the gear panel: three sockets, the grades and the two weak buttons
+local shownGirl = "miner"
+local gearBtn = Instance.new("TextButton")
+gearBtn.Name = "Gear"
+gearBtn.Position = UDim2.fromOffset(22, 378)
+gearBtn.Size = UDim2.fromOffset(336, 34)
+gearBtn.BackgroundColor3 = Color3.fromRGB(64, 56, 92)
+gearBtn.Text = "GEAR"
+gearBtn.Font = Enum.Font.GothamBlack
+gearBtn.TextSize = 17
+gearBtn.TextColor3 = Color3.fromRGB(235, 228, 250)
+gearBtn.AutoButtonColor = false
+gearBtn.Parent = card
+local gearCorner = Instance.new("UICorner")
+gearCorner.CornerRadius = UDim.new(0, 10)
+gearCorner.Parent = gearBtn
+local gearOpen = ReplicatedStorage:WaitForChild("GearOpen", 20)
+gearBtn.MouseButton1Click:Connect(function()
+	if gearOpen then
+		gearOpen:Fire(shownGirl)
+	end
+end)
+
 local skipLabel = label(card, "click to skip", 18, UDim2.new(0, 0, 1, -34), Enum.Font.GothamMedium, Color3.fromRGB(160, 155, 175))
 skipLabel.TextXAlignment = Enum.TextXAlignment.Center
 
@@ -371,6 +394,7 @@ pull1.MouseButton1Click:Connect(function()
 	rankLabel.Text = result.rank
 	dupLabel.Text = result.duplicate and ("DUPLICATE  +" .. tostring(result.refund) .. " DUST") or "NEW"
 	nameLabel.Text = result.girl.name
+	shownGirl = result.girl.id
 	roleLabel.Text = result.girl.role
 	lineLabel.Text = result.girl.line
 	skipLabel.Text = string.format("rank %s   |   pity %d/40   |   %d/200   |   click to skip", result.rank, result.pityAfter.A, result.pityAfter.S)

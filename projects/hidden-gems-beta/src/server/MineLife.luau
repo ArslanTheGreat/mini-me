@@ -267,6 +267,9 @@ local function damage(index: number, amount: number, player: Player?, by: string
 				local total = DeepWell.addDust(player, amount)
 				dustDropped += amount
 				print(string.format("[MineLife] %s dropped %d dust for %s, dust now %d", c.kind, amount, player.Name, total))
+				pcall(function()
+					require(script.Parent:WaitForChild("GirlGear")).dropFromCreature(player, c.kind)
+				end)
 			end
 		end
 		print("[MineLife] down: " .. c.kind .. " | " .. MineLife.report())

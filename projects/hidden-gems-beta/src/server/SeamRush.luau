@@ -15,8 +15,10 @@ SeamRush.PERIOD = 300 -- every five minutes
 SeamRush.OPEN = 90 -- open for ninety seconds
 SeamRush.CLAIM = Vector3.new(4232, 3, 791) -- Marlow's shop counter
 SeamRush.CLAIM_RADIUS = 14
-SeamRush.PAY = { timber = 30, dark = 45, vault = 75 }
-SeamRush.NAMES = { timber = "TIMBER WORKINGS", dark = "DARK BASALT", vault = "THE VAULT" }
+SeamRush.PAY = { timber = 30, dark = 45, vault = 75, village = 30 }
+SeamRush.NAMES = { timber = "TIMBER WORKINGS", dark = "DARK BASALT", vault = "THE VAULT", village = "VILLAGE OUTCROP" }
+-- set this before the first cycle and that exact spot is used, so a test can pick open ground
+SeamRush.FIRST_SPOT = nil
 SeamRush.SLOW = 0.8 -- the heavy core takes twenty percent of the walk speed
 
 local active = nil
@@ -61,6 +63,11 @@ local function seamSource(tierId: string)
 end
 
 local function freeSpot(tierId: string): Vector3?
+	if SeamRush.FIRST_SPOT then
+		local spot = SeamRush.FIRST_SPOT
+		SeamRush.FIRST_SPOT = nil
+		return spot
+	end
 	local tier = tierById(tierId)
 	if not tier then
 		return nil
@@ -288,6 +295,9 @@ local function bankCore(player: Player)
 	carrier[player] = nil
 	publishCarry(player, false)
 	CoreReward(player, held.tier)
+	pcall(function()
+		require(script.Parent:WaitForChild("GirlGear")).dropFromBank(player, held.tier)
+	end)
 	print(string.format("[Rush] %s banked the heavy core at the shop, walk speed back to %.1f", player.Name, held.speed))
 end
 
@@ -527,6 +537,16 @@ function SeamRush.start()
 		return "closed"
 	end
 	closeFn.Parent = control
+	local openAt = Instance.new("BindableFunction")
+	openAt.Name = "OpenAt"
+	openAt.OnInvoke = function(tierId, spot)
+		if active then
+			close("closed by hand")
+		end
+		SeamRush.FIRST_SPOT = spot
+		return SeamRush.openNow(if type(tierId) == "string" and tierId ~= "" then tierId else "village")
+	end
+	openAt.Parent = control
 	control.Parent = store
 	print(string.format("[Rush] seam rush ready, opens every %d s for %d s, triple pay %d/%d/%d", SeamRush.PERIOD,
 		SeamRush.OPEN, SeamRush.PAY.timber, SeamRush.PAY.dark, SeamRush.PAY.vault))
