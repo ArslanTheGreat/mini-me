@@ -1,0 +1,9 @@
+[Shapes] crowns: 570 balls hidden, 4560 new parts (570 of 570)
+[Shapes] shrubs: 171 balls hidden, 753 new parts (171 of 171)
+[Shapes] flowers: 398 balls hidden, 2220 new parts (398 of 398)
+[Shapes] ivy: 206 balls hidden, 1131 new parts (206 of 206)
+[Shapes] clouds: 215 balls hidden, 645 new parts (215 of 215)
+[Shapes] done: 9309 new parts this pass
+[Route] stops: orla at the first deck (4124, 23, 786) | brannoc at the rope bridge (4132, 23, 786) | ode at the second deck (4140, 23, 786) | sera at the bough landing (4160, 34, 786) | dora at the trunk hollow (4160, 34, 776) | ede at the lookout (4160, 40, 762)
+[Route] great tree climb: 242 parts, 6 stops, hand rail at 3.6 studs, all walked surfaces collidable
+[Cards] finds: 43 placed in the world, 0 waiting on a route

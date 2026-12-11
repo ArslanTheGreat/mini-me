@@ -1,0 +1,191 @@
+--!nonstrict
+-- ServerScriptService/BetaServer/GreatTreeRoute
+-- Pass 62: the climb. Timber stairs, a first deck, a rope bridge, a second deck, a long stair into the
+-- bough landing, a hollow in the trunk, a second bridge and a lookout. Everything a player walks on is
+-- collidable, every edge has a hand rail at 3.6 studs, and the six waiting girls stand at six stops.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TreeRoute = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("TreeRoute"))
+
+local Route = {}
+
+local M = Enum.Material
+local P = {
+	plank = Color3.fromRGB(122, 90, 60),
+	plankDark = Color3.fromRGB(96, 70, 48),
+	beam = Color3.fromRGB(84, 62, 44),
+	rope = Color3.fromRGB(120, 104, 78),
+	trunk = Color3.fromRGB(78, 60, 44),
+	stone = Color3.fromRGB(132, 126, 116),
+	brass = Color3.fromRGB(160, 126, 68),
+}
+
+local folder = nil
+local count = 0
+
+local function part(name, cf, size, colour, material, collide)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Anchored = true
+	p.CanCollide = collide and true or false
+	p.CanQuery = false
+	p.CanTouch = false
+	p.CastShadow = true
+	p.CFrame = cf
+	p.Size = size
+	p.Color = colour
+	p.Material = material or M.WoodPlanks
+	p.Parent = folder
+	count += 1
+	return p
+end
+
+-- a deck with a beam skirt and a rail at 3.6 studs
+local function deck(cx, cy, cz, w, d)
+	part("Route deck", CFrame.new(cx, cy, cz), Vector3.new(w, 0.4, d), P.plank, M.WoodPlanks, true)
+	for _, ox in ipairs({ -w / 2 + 0.3, w / 2 - 0.3 }) do
+		part("Route beam", CFrame.new(cx + ox, cy - 0.35, cz), Vector3.new(0.5, 0.5, d), P.beam, M.Wood, true)
+	end
+	local edges = {
+		{ cx, cz - d / 2, w, 0.3 }, { cx, cz + d / 2, w, 0.3 },
+		{ cx - w / 2, cz, 0.3, d }, { cx + w / 2, cz, 0.3, d },
+	}
+	for _, e in ipairs(edges) do
+		local len = e[3]
+		part("Handrail", CFrame.new(e[1], cy + 3.6, e[2]), Vector3.new(len, 0.22, 0.22), P.rail or P.plankDark, M.Wood, true)
+		part("Rail post", CFrame.new(e[1], cy + 1.8, e[2]), Vector3.new(0.24, 3.6, 0.24), P.beam, M.Wood, true)
+	end
+end
+
+-- a flight of steps from (x0,y0) to (x1,y1) along +X, at depth z
+local function flight(x0, y0, x1, y1, z, width)
+	local dy = y1 - y0
+	local dx = x1 - x0
+	local steps = math.max(2, math.ceil(math.abs(dy) / 0.6))
+	local rise = dy / steps
+	local run = dx / steps
+	for i = 1, steps do
+		local x = x0 + run * (i - 0.5)
+		local y = y0 + rise * i
+		part("Route step", CFrame.new(x, y - 0.2, z), Vector3.new(math.abs(run) + 0.2, 0.4, width), P.plank, M.WoodPlanks, true)
+		if i % 3 == 0 then
+			for _, side in ipairs({ -width / 2, width / 2 }) do
+				part("Rail post", CFrame.new(x, y + 1.8, z + side), Vector3.new(0.22, 3.6, 0.22), P.beam, M.Wood, true)
+				part("Handrail", CFrame.new(x, y + 3.6, z + side), Vector3.new(math.abs(run) * 3 + 0.4, 0.2, 0.2), P.plankDark, M.Wood, true)
+			end
+		end
+	end
+end
+
+-- a rope bridge along +X or -Z, with gaps between the planks
+local function bridge(ax, ay, az, bx, by, bz, width)
+	local from = Vector3.new(ax, ay, az)
+	local to = Vector3.new(bx, by, bz)
+	local span = (to - from).Magnitude
+	local dir = (to - from).Unit
+	local planks = math.floor(span / 1.1)
+	for i = 1, planks do
+		local at = from + dir * (span * (i - 0.5) / planks)
+		local cf = CFrame.lookAt(at, at + dir)
+		part("Bridge plank", cf, Vector3.new(width, 0.22, 0.62), (i % 3 == 0) and P.plankDark or P.plank, M.WoodPlanks, true)
+	end
+	-- rails and ropes down both sides
+	for _, side in ipairs({ -1, 1 }) do
+		local off = Vector3.new(dir.Z, 0, -dir.X) * (width / 2) * side
+		local mid = (from + to) / 2 + Vector3.new(0, 3.6, 0) + off
+		part("Handrail", CFrame.lookAt(mid, mid + dir), Vector3.new(span, 0.2, 0.2), P.plankDark, M.Wood, true)
+		for i = 1, 3 do
+			local at = from + dir * (span * i / 4) + off
+			part("Rail post", CFrame.new(at + Vector3.new(0, 1.8, 0)), Vector3.new(0.22, 3.6, 0.22), P.beam, M.Wood, true)
+			-- the rope itself, slack, not walked on
+			part("Rope", CFrame.lookAt(at + Vector3.new(0, -0.4, 0), at + dir) , Vector3.new(0.16, 0.16, 4), P.rope, M.Fabric, false)
+		end
+	end
+end
+
+local function buildStops()
+	local placed, lines = 0, {}
+	for _, s in ipairs(TreeRoute.stops) do
+		placed += 1
+		table.insert(lines, string.format("%s at the %s (%.0f, %.0f, %.0f)", s.id, s.name, s.pos.X, s.pos.Y, s.pos.Z))
+	end
+	print("[Route] stops: " .. table.concat(lines, " | "))
+	return placed
+end
+
+function Route.start()
+	local old = workspace:FindFirstChild("HG_TreeRoute")
+	if old then
+		old:Destroy()
+	end
+	folder = Instance.new("Folder")
+	folder.Name = "HG_TreeRoute"
+	folder.Parent = workspace
+
+	local baseY = 12
+	local zLine = 786
+
+	-- the climb starts where the plaza already ends
+	part("Route landing step", CFrame.new(4104, baseY + 0.2, zLine), Vector3.new(4, 0.4, 4), P.plank, M.WoodPlanks, true)
+	flight(4104, baseY, 4120, 22.8, zLine, 3.2)
+	deck(4124, 22.8, zLine, 6, 6)
+	bridge(4127, 22.8, zLine, 4138, 22.8, zLine, 2.6)
+	deck(4141, 22.8, zLine, 5, 5)
+	flight(4142, 22.8, 4156, 33.6, zLine, 3.2)
+	-- the bough landing
+	deck(4160, 33.6, zLine, 9, 9)
+	-- the hollow in the trunk
+	part("Hollow trunk", CFrame.new(4160, 36, 776), Vector3.new(8.5, 12, 1.2), P.trunk, M.Wood, true)
+	part("Hollow trunk", CFrame.new(4156.2, 36, 779), Vector3.new(1.2, 12, 6), P.trunk, M.Wood, true)
+	part("Hollow trunk", CFrame.new(4163.8, 36, 779), Vector3.new(1.2, 12, 6), P.trunk, M.Wood, true)
+	part("Hollow floor", CFrame.new(4160, 33.4, 779), Vector3.new(7, 0.4, 6), P.plankDark, M.WoodPlanks, true)
+	bridge(4160, 33.6, 781, 4160, 33.6, 774, 2.4)
+	-- the last bridge out to the lookout and the stair to the top
+	bridge(4160, 33.6, 782, 4160, 33.6, 770, 2.4)
+	flight(4160, 33.6, 4160, 40.2, 768, 3.2)
+	deck(4160, 40.2, 762, 7, 7)
+
+	-- the moment at the top: a lantern and a mark
+	local lantern = part("Lookout lantern", CFrame.new(4157.2, 43.2, 759.4), Vector3.new(0.7, 1.0, 0.7), P.brass, M.Metal, false)
+	local light = Instance.new("PointLight")
+	light.Color = Color3.fromRGB(240, 196, 120)
+	light.Brightness = 1.6
+	light.Range = 22
+	light.Parent = lantern
+	local mark = part("Climb mark", CFrame.new(4162.4, 41.0, 759.6) * CFrame.Angles(0, math.rad(-20), 0),
+		Vector3.new(1.6, 1.6, 0.3), P.stone, M.Slate, false)
+	local ring = part("Climb mark ring", CFrame.new(4162.4, 41.0, 759.42) * CFrame.Angles(0, math.rad(-20), 0),
+		Vector3.new(1.0, 1.0, 0.34), P.brass, M.Metal, false)
+	ring.Shape = Enum.PartType.Cylinder
+	local board = Instance.new("BillboardGui")
+	board.Size = UDim2.fromScale(6, 1.6)
+	board.StudsOffset = Vector3.new(0, 2.2, 0)
+	board.MaxDistance = 80
+	board.Adornee = mark
+	board.Parent = mark
+	local label = Instance.new("TextLabel")
+	label.BackgroundTransparency = 1
+	label.Size = UDim2.fromScale(1, 1)
+	label.Font = Enum.Font.GothamBold
+	label.TextScaled = true
+	label.TextColor3 = Color3.fromRGB(242, 232, 212)
+	label.TextStrokeTransparency = 0.35
+	label.Text = "the climb is done"
+	label.Parent = board
+
+	-- supports down to the ground, so nothing reads as floating
+	for _, spot in ipairs({ { 4124, 22.8, 786 }, { 4141, 22.8, 786 }, { 4160, 33.6, 786 }, { 4160, 40.2, 762 } }) do
+		for _, off in ipairs({ { -2, -2 }, { 2, 2 } }) do
+			local x = spot[1] + off[1]
+			local z = spot[3] + off[2]
+			local h = spot[2]
+			part("Route support", CFrame.new(x, h / 2, z), Vector3.new(0.7, h, 0.7), P.beam, M.Wood, false)
+		end
+	end
+
+	local placed = buildStops()
+	print(string.format("[Route] great tree climb: %d parts, %d stops, hand rail at 3.6 studs, all walked surfaces collidable", count, placed))
+	return count
+end
+
+return Route

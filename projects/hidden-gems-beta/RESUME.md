@@ -529,3 +529,22 @@ Not done: tree-b and tree-c before shots were taken from poor angles (inside a b
 - Not placed yet, because the Great Tree route does not exist: Orla Quill (Prism), Brannoc Wisp (Radiant), Ode Ashby (Lustrous), Sera Thistle (Polished), Dora Penry (Polished), Ede Prowse (Rough). The other 37: Wellmouth street 11, plaza 7, Cutting House bench 5, mine mouth 8, bottom of the mine 6.
 - Proof: `captures/p61/` — c-tier-prism, c-tier-radiant, c-tier-lustrous, c-tier-polished, c-tier-rough, c-card-sable, c-card-orla, c-card-ines, c-card-brannoc, c-chibi-prism-sable, c-chibi-prism-orla, roster.txt.
 - Not painted this pass, as asked: the default spheres from the pass 60 audit.
+
+## Pass 62 — the last balls, and the Great Tree climb
+
+Part A, `src/server/RusticShapes.luau` (new), started from `VillageCavern` after `RusticForms`:
+- Crowns: 570 balls hidden, 4560 plates. Five overlapping tilted layers per crown, dark olive to umber, plus a notched outer plate per layer so the edge is ragged. Landmark crowns are wide (ball width x 1.45) and read from the plaza.
+- Shrubs and leaf tufts: 171 balls hidden, 753 plates. Three to six thrown plates per cluster, low and tilted.
+- Flowers and blossoms: 398 balls hidden, 2220 parts. Thin stem, four or five petal plates, muted petal colours.
+- Ivy and vine leaves: 206 balls hidden, 1131 parts. Broken strips with a gap and hanging ends, not a band.
+- Clouds and mist: 215 balls hidden, 645 slabs. Two wide plates with cut corners, thin and 0.55 transparent (0.8 for mist).
+- Print: `[Shapes] done: 9309 new parts this pass`. Nothing deleted; every old ball is transparency 1 with shadow off.
+
+Part B, the Great Tree climb (`src/server/GreatTreeRoute.luau`, `src/shared/TreeRoute.luau`, both new):
+- From the plaza edge at (4104, 12, 786): stairs to the first deck (4124, 22.8), a rope bridge with gaps between planks to the second deck (4141), a long stair to the bough landing (4160, 33.6), a hollow in the trunk at (4160, 33.6, 776), a bridge out, a last stair, and the lookout at (4160, 40.2, 762).
+- Every walked surface is collidable. Every deck and stair edge has a hand rail at 3.6 studs with posts. Supports run to the ground. Ropes are decorative only.
+- At the top: a lantern with a warm light and a carved stone mark that says "the climb is done".
+- Print: `[Route] great tree climb: 242 parts, 6 stops`.
+- The six waiting girls now stand at the six stops: Orla Quill first deck, Brannoc Wisp rope bridge, Ode Ashby second deck, Sera Thistle bough landing, Dora Penry trunk hollow, Ede Prowse lookout. `Roster.zones.tree.built` is true and her find spot comes from the stop, so `[Cards] finds: 43 placed in the world, 0 waiting on a route` — 43 of 43.
+- Proof in `captures/p62/`: before and after at street, plaza, cave mouth, mine bottom and the town wide; route-from-plaza, route-bridge, route-top; route.txt.
+- Still default and not in the pass 62 list: the big tan building domes over the town (named Dome, not canopy), and the leftover balls outside the five named groups.

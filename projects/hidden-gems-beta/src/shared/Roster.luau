@@ -3,7 +3,10 @@
 -- Pass 61: every girl is one row. Adding a 44th is one line in ROWS. Cards, chibis, the collection,
 -- the party and the find spots all read from here, so nothing is copied per girl.
 
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Roster = {}
+
+local TreeRoute = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("TreeRoute"))
 
 -- five rarities, top to bottom
 Roster.tiers = { "Prism", "Radiant", "Lustrous", "Polished", "Rough" }
@@ -49,7 +52,7 @@ Roster.zones = {
 	cutting = { name = "Cutting House bench", base = Vector3.new(4148, 12.5, 764), built = true },
 	cave = { name = "mine mouth", base = Vector3.new(4000, 12.5, 748), built = true },
 	deep = { name = "bottom of the mine", base = Vector3.new(4046, -18, 770), built = true },
-	tree = { name = "Great Tree route", base = Vector3.new(4300, 26, 700), built = false },
+	tree = { name = "Great Tree route", base = Vector3.new(4160, 34, 786), built = true },
 }
 
 -- ---------------------------------------------------------------- the table
@@ -176,6 +179,12 @@ end
 
 -- where she stands, from her zone and her slot
 function Roster.spot(g)
+	if g.zone == "tree" then
+		local stop = TreeRoute.byId(g.id)
+		if stop then
+			return stop.pos
+		end
+	end
 	local z = Roster.zones[g.zone]
 	if not z then
 		return nil

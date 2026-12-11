@@ -1,0 +1,191 @@
+--!nonstrict
+-- ServerScriptService/BetaServer/RusticShapes
+-- Pass 62: the last default balls go. Crowns become ragged plates, shrubs a thrown cluster, flowers a
+-- petal fan on a stem, ivy a broken strip, clouds and mist wide soft slabs. Every old ball is hidden,
+-- never deleted, and the counts are printed per group.
+
+local Shapes = {}
+
+local M = Enum.Material
+local P = {
+	olive = Color3.fromRGB(88, 96, 58),
+	moss = Color3.fromRGB(96, 124, 78),
+	mossDeep = Color3.fromRGB(72, 94, 60),
+	umber = Color3.fromRGB(78, 60, 44),
+	timber = Color3.fromRGB(104, 78, 54),
+	petalA = Color3.fromRGB(178, 146, 116),
+	petalB = Color3.fromRGB(150, 130, 138),
+	petalC = Color3.fromRGB(186, 168, 128),
+	petalD = Color3.fromRGB(132, 146, 116),
+	cloud = Color3.fromRGB(120, 122, 128),
+	mist = Color3.fromRGB(132, 134, 138),
+}
+
+local folder = nil
+local added = 0
+
+local function part(name, cf, size, colour, material, transparency)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanQuery = false
+	p.CanTouch = false
+	p.CastShadow = (transparency == nil)
+	p.CFrame = cf
+	p.Size = size
+	p.Color = colour
+	p.Material = material or M.LeafyGrass
+	p.Transparency = transparency or 0
+	p.Parent = folder
+	added += 1
+	return p
+end
+
+local function seed(pos)
+	return math.abs(math.floor(pos.X * 3.7 + pos.Z * 9.1 + pos.Y * 5.3))
+end
+
+-- a crown of ragged, tilted, notched plates, wide enough to read from the plaza
+local function crown(pos, size, s)
+	local w = math.max(size.X, size.Z)
+	local layers = 5
+	for i = 1, layers do
+		local wid = w * (1.45 - i * 0.13)
+		local dep = w * (1.2 - i * 0.11)
+		local y = pos.Y + i * (size.Y * 0.16)
+		local cf = CFrame.new(pos.X + (((s + i * 3) % 5) - 2) * 0.9, y, pos.Z + (((s + i * 7) % 5) - 2) * 0.9)
+			* CFrame.Angles(math.rad(((s + i * 5) % 9) - 4), math.rad((s + i * 41) % 360), math.rad(((s + i * 3) % 7) - 3))
+		part("Crown plate", cf, Vector3.new(wid, 0.9, dep), (i % 3 == 0) and P.umber or ((i % 3 == 1) and P.olive or P.mossDeep), M.LeafyGrass)
+		-- a notched outer plate, thrown off the edge so the silhouette is ragged
+		if i <= 3 then
+			local ex = CFrame.new(pos.X + (((s + i * 11) % 7) - 3) * 1.6, y - 0.5, pos.Z + (((s + i * 13) % 7) - 3) * 1.6)
+				* CFrame.Angles(math.rad(((s + i) % 11) - 5), math.rad((s * 7 + i * 29) % 360), math.rad(((s + i * 2) % 13) - 6))
+			part("Crown notch", ex, Vector3.new(wid * 0.55, 0.7, dep * 0.5), P.olive, M.LeafyGrass)
+		end
+	end
+end
+
+-- low thrown cluster, never a ball
+local function shrub(pos, size, s)
+	local n = 3 + (s % 4)
+	for i = 1, n do
+		local cf = CFrame.new(pos.X + (((s + i * 3) % 5) - 2) * 0.7, pos.Y - size.Y * 0.2 + (i % 2) * 0.4, pos.Z + (((s + i * 7) % 5) - 2) * 0.7)
+			* CFrame.Angles(math.rad(((s + i * 13) % 50) - 25), math.rad((s * 5 + i * 47) % 360), math.rad(((s + i * 7) % 40) - 20))
+		part("Shrub plate", cf, Vector3.new(size.X * (0.9 - i * 0.08), 0.35, size.Z * (0.8 - i * 0.06)), (i % 2 == 0) and P.mossDeep or P.olive, M.LeafyGrass)
+	end
+end
+
+-- a small petal fan on a thin stem
+local function flower(pos, size, s)
+	part("Stem", CFrame.new(pos.X, pos.Y + 0.4, pos.Z), Vector3.new(0.12, 1.1, 0.12), P.mossDeep, M.LeafyGrass)
+	local petals = 4 + (s % 2)
+	local colour = ({ P.petalA, P.petalB, P.petalC, P.petalD })[(s % 4) + 1]
+	for i = 1, petals do
+		local a = math.rad(i * (360 / petals) + (s % 40))
+		local cf = CFrame.new(pos.X + math.cos(a) * 0.34, pos.Y + 1.0, pos.Z + math.sin(a) * 0.34)
+			* CFrame.Angles(math.rad(18), -a, 0)
+		part("Petal", cf, Vector3.new(0.5, 0.08, 0.3), colour, M.SmoothPlastic)
+	end
+end
+
+-- a broken strip down the wall, with a gap and a hanging end
+local function ivy(pos, size, s)
+	local h = math.max(size.Y, 2)
+	local strips = 2 + (s % 2)
+	for i = 1, strips do
+		local len = h * (0.3 + ((s + i) % 4) * 0.1)
+		local top = pos.Y + h * 0.4 - (i - 1) * h * 0.28
+		local cf = CFrame.new(pos.X, top - len / 2, pos.Z) * CFrame.Angles(0, math.rad(((s + i) % 30) - 15), math.rad(((s + i * 3) % 8) - 4))
+		part("Ivy strip", cf, Vector3.new(size.X * 0.5, len, 0.16), (i % 2 == 0) and P.moss or P.mossDeep, M.LeafyGrass)
+	end
+	-- a few hanging ends
+	for i = 1, 3 do
+		local cf = CFrame.new(pos.X + (((s + i * 5) % 7) - 3) * 0.5, pos.Y - h * 0.42 - 0.5, pos.Z + (((s + i * 3) % 5) - 2) * 0.3)
+		part("Ivy end", cf, Vector3.new(0.3, 1.1, 0.14), P.moss, M.LeafyGrass)
+	end
+end
+
+-- soft wide slabs with cut corners, a little transparent
+local function cloud(pos, size, s, mist)
+	local w = math.max(size.X, size.Z) * 1.25
+	local col = mist and P.mist or P.cloud
+	for i = 1, 2 do
+		part("Cloud slab", CFrame.new(pos.X, pos.Y + (i - 1) * 1.1, pos.Z) * CFrame.Angles(0, math.rad((s + i * 23) % 30), math.rad(((s + i * 7) % 6) - 3)),
+			Vector3.new(w * (1 - i * 0.12), 1.2, size.Z * 1.15), col, M.SmoothPlastic, mist and 0.8 or 0.55)
+	end
+	-- the cut corners: two smaller slabs, offset, so no edge is round
+	part("Cloud edge", CFrame.new(pos.X - w * 0.28, pos.Y + 0.5, pos.Z + size.Z * 0.2) * CFrame.Angles(0, math.rad((s % 40) - 20), 0),
+		Vector3.new(w * 0.4, 0.9, size.Z * 0.7), col, M.SmoothPlastic, mist and 0.8 or 0.55)
+end
+
+local GROUPS = {
+	{
+		name = "crowns",
+		names = { "GiantCrown", "Layered green crown", "RimLeaf" },
+		cap = 600,
+		build = crown,
+	},
+	{ name = "shrubs", names = { "Shrub", "Leaf tuft" }, cap = 200, build = shrub },
+	{ name = "flowers", names = { "Flower", "Balcony flower", "Berry flower", "Lawn flower", "Blossom" }, cap = 420, build = flower },
+	{ name = "ivy", names = { "Ivy", "Wall ivy", "Vine leaf" }, cap = 240, build = ivy },
+	{ name = "clouds", names = { "Cloud", "Soft cloud shoulder", "MistBank" }, cap = 240, build = cloud },
+}
+
+function Shapes.start()
+	local old = workspace:FindFirstChild("HG_RusticShapes")
+	if old then
+		old:Destroy()
+	end
+	folder = Instance.new("Folder")
+	folder.Name = "HG_RusticShapes"
+	folder.Parent = workspace
+
+	local buckets = {}
+	for _, g in ipairs(GROUPS) do
+		buckets[g.name] = {}
+	end
+	for _, d in ipairs(workspace:GetDescendants()) do
+		if d:IsA("Part") and d.Shape == Enum.PartType.Ball and d.Parent ~= folder then
+			for _, g in ipairs(GROUPS) do
+				local hit = false
+				for _, n in ipairs(g.names) do
+					if d.Name == n then
+						hit = true
+						break
+					end
+				end
+				if hit then
+					table.insert(buckets[g.name], d)
+					break
+				end
+			end
+		end
+	end
+
+	for _, g in ipairs(GROUPS) do
+		local list = buckets[g.name]
+		local built, hidden = 0, 0
+		for i, d in ipairs(list) do
+			if i > g.cap then
+				break
+			end
+			local s = seed(d.Position)
+			local before = added
+			local mist = (d.Name == "MistBank")
+			if g.name == "clouds" then
+				cloud(d.Position, d.Size, s, mist)
+			else
+				g.build(d.Position, d.Size, s)
+			end
+			built += added - before
+			d.Transparency = 1
+			d.CastShadow = false
+			hidden += 1
+		end
+		print(string.format("[Shapes] %s: %d balls hidden, %d new parts (%d of %d)", g.name, hidden, built, math.min(#list, g.cap), #list))
+	end
+	print(string.format("[Shapes] done: %d new parts this pass", added))
+end
+
+return Shapes
