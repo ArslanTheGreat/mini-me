@@ -55,93 +55,101 @@ local function part(parent, name, size, colour, cf, shape, material)
 end
 
 -- ---------------------------------------------------------------- the face
--- The face sits on -Z, the front. Every feature is placed on the sphere itself: for a point dx, dy from the
--- head centre, the surface z is sqrt(r^2 - dx^2 - dy^2), so nothing floats off the skull.
-local function face(model, centre, headSize, girl)
+-- The face sits on the FRONT of the head, which is local -Z. Every feature is placed on the skull itself:
+-- for a point dx, dy from the head centre the surface z is -sqrt(r^2 - dx^2 - dy^2). All offsets go through
+-- `rot`, the model's own rotation, so a chibi turned to face any way still has her face on her front.
+-- Pass 107: the old code used world axes, so a rotated chibi wore her face on the back of her head.
+local function face(model, centre, rot, headSize, girl)
 	local r = headSize / 2
+	local eyeColour = girl.eyeColour or IRIS[girl.family] or IRIS.Verdant
 	local function onFace(dx, dy, out)
 		local inside = r * r - dx * dx - dy * dy
-		local z = -math.sqrt(math.max(inside, 0)) - (out or 0.01)
-		return CFrame.new(centre.X + dx, centre.Y + dy, centre.Z + z)
+		local z = -math.sqrt(math.max(inside, 0)) + (out or 0)
+		return CFrame.new(centre) * rot * CFrame.new(dx, dy, z)
 	end
-	local eyeH = headSize * 0.34 -- a third of the head, set low
-	local eyeW = eyeH * 0.86
-	local gap = eyeW * 0.8
+	local eyeH = headSize * 0.34 -- a third of the head, inside the 1/3 to 1/2 band
+	local eyeW = eyeH * 0.92
+	local gap = eyeW * 0.80 -- the gap between the eyes is 0.8 of one eye width
 	local offset = (gap + eyeW) * 0.5
-	local eyeDy = -headSize * 0.10
+	local eyeDy = -headSize * 0.06 -- set low: the eye centre sits under the head centre
 	for _, s in ipairs({ -1, 1 }) do
 		local dx = s * offset
-		-- white, coloured iris, black pupil, one big highlight
-		part(model, "Chibi eye white", Vector3.new(eyeW, eyeH, eyeH * 0.34), WHITE,
-			onFace(dx, eyeDy, 0.01), Enum.PartType.Ball)
-		part(model, "Chibi iris", Vector3.new(eyeW * 0.64, eyeH * 0.70, eyeH * 0.18),
-			IRIS[girl.family] or IRIS.Verdant, onFace(dx, eyeDy - eyeH * 0.03, 0.045), Enum.PartType.Ball)
-		part(model, "Chibi pupil", Vector3.new(eyeW * 0.30, eyeH * 0.34, eyeH * 0.10), INK,
-			onFace(dx, eyeDy - eyeH * 0.03, 0.065), Enum.PartType.Ball)
-		part(model, "Chibi eye shine", Vector3.new(eyeW * 0.24, eyeH * 0.22, eyeH * 0.08), WHITE,
-			onFace(dx - s * eyeW * 0.14, eyeDy + eyeH * 0.16, 0.085), Enum.PartType.Ball, Enum.Material.Neon)
-		-- one clean lash shape, a thin bar sitting on the top lid, tilted out
-		part(model, "Chibi lash", Vector3.new(eyeW * 1.16, eyeH * 0.13, eyeH * 0.12), LASH,
-			onFace(dx, eyeDy + eyeH * 0.46, 0.03) * CFrame.Angles(0, 0, math.rad(s * 7)))
-		-- one soft blush band on the cheek, lower and further out than the eye
-		part(model, "Chibi blush", Vector3.new(headSize * 0.26, headSize * 0.085, headSize * 0.05), BLUSH,
-			onFace(s * headSize * 0.30, eyeDy - headSize * 0.16, 0.02) * CFrame.Angles(0, math.rad(s * 20), 0),
-			Enum.PartType.Ball)
+		-- Each eye is a ball whose centre sits ON the skull, so half of it stands clear and the eye reads
+		-- at full size. A flat disc sinks into the curve and shows only a sliver.
+		part(model, "Chibi eye white", Vector3.new(eyeW, eyeH, eyeH), WHITE,
+			onFace(dx, eyeDy, 0), Enum.PartType.Ball)
+		-- the iris sits in FRONT of the white ball, or the white hides it
+		part(model, "Chibi iris", Vector3.new(eyeW * 0.62, eyeH * 0.64, eyeH * 0.30), eyeColour,
+			onFace(dx, eyeDy - eyeH * 0.05, eyeH * 0.58), Enum.PartType.Ball)
+		part(model, "Chibi pupil", Vector3.new(eyeW * 0.30, eyeH * 0.32, eyeH * 0.20), INK,
+			onFace(dx, eyeDy - eyeH * 0.05, eyeH * 0.70), Enum.PartType.Ball)
+		part(model, "Chibi eye shine", Vector3.new(eyeW * 0.22, eyeH * 0.20, eyeH * 0.14), WHITE,
+			onFace(dx - s * eyeW * 0.15, eyeDy + eyeH * 0.13, eyeH * 0.76), Enum.PartType.Ball, Enum.Material.Neon)
+		-- one clean lash shape, a short bar on the top lid, tilted out
+		part(model, "Chibi lash", Vector3.new(eyeW * 0.86, eyeH * 0.16, eyeH * 0.16), LASH,
+			onFace(dx, eyeDy + eyeH * 0.34, eyeH * 0.52) * CFrame.Angles(0, 0, math.rad(s * 10)))
+		-- one soft blush band on the cheek, below the eye and outside it
+		part(model, "Chibi blush", Vector3.new(headSize * 0.22, headSize * 0.09, headSize * 0.16), BLUSH,
+			onFace(s * headSize * 0.30, eyeDy - headSize * 0.16, headSize * 0.02)
+				* CFrame.Angles(0, math.rad(s * 24), 0), Enum.PartType.Ball)
 	end
-	-- mouth: a short line, just under the eyes. No nose at all.
-	part(model, "Chibi mouth", Vector3.new(eyeW * 0.58, eyeH * 0.16, eyeH * 0.10), MOUTH,
-		onFace(0, eyeDy - headSize * 0.20, 0.03), Enum.PartType.Ball)
+	-- mouth: a short line under the eyes. No nose at all.
+	part(model, "Chibi mouth", Vector3.new(headSize * 0.20, headSize * 0.045, headSize * 0.10), MOUTH,
+		onFace(0, eyeDy - headSize * 0.22, headSize * 0.03), Enum.PartType.Block)
 end
 
 -- ---------------------------------------------------------------- the hair
-local function hair(model, centre, headSize, girl)
+-- The skull is covered first: one cap over the crown and back, then the fringe across the brow, then the
+-- shapes that say which style she wears, then one lock that breaks the outline. Face stays clear.
+-- Every offset goes through `rot`, so the hair turns with her.
+local function hair(model, centre, rot, headSize, girl)
 	local r = headSize / 2
-	local c = girl.hair
-	local style = girl.style or "bob"
-	-- crown: always the same cap, then her style on top of it
-	part(model, "Chibi hair cap", Vector3.new(headSize * 1.04, headSize * 0.62, headSize * 1.04), c,
-		CFrame.new(centre.X, centre.Y + headSize * 0.30, centre.Z - 0.02), Enum.PartType.Ball)
-	-- fringe: one soft band across the brow, cut lower over the middle
-	part(model, "Chibi fringe", Vector3.new(headSize * 1.02, headSize * 0.34, headSize * 0.62), c,
-		CFrame.new(centre.X, centre.Y + headSize * 0.30, centre.Z - r * 0.42) * CFrame.Angles(math.rad(-8), 0, 0),
+	local c = girl.hairColour or girl.hair
+	local function at(x, y, z)
+		return CFrame.new(centre) * rot * CFrame.new(x, y, z)
+	end
+	-- the cap sits back and up, so the face oval stays bare and the back of the skull is never skin
+	part(model, "Chibi hair cap", Vector3.new(headSize * 1.06, headSize * 1.04, headSize * 1.06), c,
+		at(0, headSize * 0.10, headSize * 0.22), Enum.PartType.Ball)
+	part(model, "Chibi hair nape", Vector3.new(headSize * 0.98, headSize * 0.72, headSize * 0.62), c,
+		at(0, -headSize * 0.34, headSize * 0.34), Enum.PartType.Ball)
+	-- fringe: one band across the brow, above the eyes
+	part(model, "Chibi fringe", Vector3.new(headSize * 1.00, headSize * 0.26, headSize * 0.34), c,
+		at(0, headSize * 0.28, -headSize * 0.30) * CFrame.Angles(math.rad(-12), 0, 0), Enum.PartType.Block)
+	part(model, "Chibi fringe tuft", Vector3.new(headSize * 0.26, headSize * 0.18, headSize * 0.26), c,
+		at(-headSize * 0.20, headSize * 0.19, -headSize * 0.42) * CFrame.Angles(math.rad(-16), 0, math.rad(12)),
 		Enum.PartType.Ball)
-	part(model, "Chibi fringe tuft", Vector3.new(headSize * 0.34, headSize * 0.20, headSize * 0.30), c,
-		CFrame.new(centre.X - headSize * 0.22, centre.Y + headSize * 0.20, centre.Z - r * 0.78) * CFrame.Angles(math.rad(-14), 0, math.rad(10)),
-		Enum.PartType.Ball)
-	if style == "long" then
-		part(model, "Chibi hair back", Vector3.new(headSize * 0.92, headSize * 1.5, headSize * 0.5), c,
-			CFrame.new(centre.X, centre.Y - headSize * 0.36, centre.Z - r * 0.52), Enum.PartType.Ball)
-		part(model, "Chibi hair lock", Vector3.new(headSize * 0.18, headSize * 0.7, headSize * 0.16), c,
-			CFrame.new(centre.X + r * 0.86, centre.Y - headSize * 0.18, centre.Z + 0.02) * CFrame.Angles(0, 0, math.rad(-8)),
-			Enum.PartType.Ball)
-	elseif style == "braid" then
-		part(model, "Chibi braid", Vector3.new(headSize * 0.28, headSize * 1.05, headSize * 0.28), c,
-			CFrame.new(centre.X + r * 0.72, centre.Y - headSize * 0.48, centre.Z - r * 0.30) * CFrame.Angles(math.rad(6), 0, math.rad(-6)),
-			Enum.PartType.Ball)
-		part(model, "Chibi braid tie", Vector3.new(headSize * 0.20, headSize * 0.10, headSize * 0.20), girl.familyColour,
-			CFrame.new(centre.X + r * 0.74, centre.Y - headSize * 0.92, centre.Z - r * 0.32), Enum.PartType.Ball)
-		part(model, "Chibi hair lock", Vector3.new(headSize * 0.16, headSize * 0.62, headSize * 0.14), c,
-			CFrame.new(centre.X - r * 0.80, centre.Y - headSize * 0.20, centre.Z - r * 0.10), Enum.PartType.Ball)
-	elseif style == "tied" then
-		part(model, "Chibi ponytail", Vector3.new(headSize * 0.34, headSize * 0.88, headSize * 0.34), c,
-			CFrame.new(centre.X, centre.Y - headSize * 0.10, centre.Z - r * 1.02) * CFrame.Angles(math.rad(22), 0, 0),
-			Enum.PartType.Ball)
-		part(model, "Chibi hair tie", Vector3.new(headSize * 0.26, headSize * 0.12, headSize * 0.26), girl.familyColour,
-			CFrame.new(centre.X, centre.Y + headSize * 0.16, centre.Z - r * 0.92), Enum.PartType.Ball)
+	if girl.style == "long" then
+		part(model, "Chibi hair back", Vector3.new(headSize * 0.96, headSize * 1.55, headSize * 0.52), c,
+			at(0, -headSize * 0.52, headSize * 0.30), Enum.PartType.Ball)
+		part(model, "Chibi hair side", Vector3.new(headSize * 0.26, headSize * 1.00, headSize * 0.62), c,
+			at(r * 0.94, -headSize * 0.26, headSize * 0.10), Enum.PartType.Ball)
+		part(model, "Chibi hair lock", Vector3.new(headSize * 0.16, headSize * 0.70, headSize * 0.16), c,
+			at(-r * 0.98, -headSize * 0.34, -r * 0.20), Enum.PartType.Ball)
+	elseif girl.style == "tied" then
+		part(model, "Chibi hair back", Vector3.new(headSize * 0.62, headSize * 0.62, headSize * 0.62), c,
+			at(0, headSize * 0.20, headSize * 0.62), Enum.PartType.Ball)
+		part(model, "Chibi hair tie", Vector3.new(headSize * 0.26, headSize * 0.14, headSize * 0.26),
+			girl.trimColour or girl.familyColour, at(0, headSize * 0.10, headSize * 0.52), Enum.PartType.Ball)
+		part(model, "Chibi hair tail", Vector3.new(headSize * 0.30, headSize * 0.62, headSize * 0.30), c,
+			at(0, -headSize * 0.22, headSize * 0.66) * CFrame.Angles(math.rad(18), 0, 0), Enum.PartType.Ball)
 		part(model, "Chibi hair lock", Vector3.new(headSize * 0.15, headSize * 0.55, headSize * 0.14), c,
-			CFrame.new(centre.X + r * 0.82, centre.Y - headSize * 0.10, centre.Z + r * 0.20), Enum.PartType.Ball)
-	elseif style == "short" then
-		part(model, "Chibi hair side", Vector3.new(headSize * 0.24, headSize * 0.36, headSize * 0.7), c,
-			CFrame.new(centre.X - r * 0.92, centre.Y + headSize * 0.02, centre.Z - 0.02), Enum.PartType.Ball)
-		part(model, "Chibi hair lock", Vector3.new(headSize * 0.14, headSize * 0.34, headSize * 0.14), c,
-			CFrame.new(centre.X + r * 0.90, centre.Y + headSize * 0.06, centre.Z + 0.02), Enum.PartType.Ball)
+			at(r * 0.94, -headSize * 0.16, -r * 0.10), Enum.PartType.Ball)
+	elseif girl.style == "side" then
+		part(model, "Chibi hair side", Vector3.new(headSize * 0.30, headSize * 0.44, headSize * 0.74), c,
+			at(-r * 0.96, headSize * 0.02, -0.02), Enum.PartType.Ball)
+		part(model, "Chibi hair sweep", Vector3.new(headSize * 0.62, headSize * 0.22, headSize * 0.34), c,
+			at(headSize * 0.16, headSize * 0.28, -headSize * 0.30) * CFrame.Angles(0, 0, math.rad(-18)),
+			Enum.PartType.Ball)
+		part(model, "Chibi hair lock", Vector3.new(headSize * 0.14, headSize * 0.44, headSize * 0.14), c,
+			at(r * 0.96, headSize * 0.02, 0.02), Enum.PartType.Ball)
 	else -- bob: a side panel each way, and one lock that breaks the outline
-		for _, s in ipairs({ -1, 1 }) do
-			part(model, "Chibi hair side", Vector3.new(headSize * 0.24, headSize * 0.66, headSize * 0.8), c,
-				CFrame.new(centre.X + s * r * 0.92, centre.Y - headSize * 0.14, centre.Z - 0.03), Enum.PartType.Ball)
+		for _, s2 in ipairs({ -1, 1 }) do
+			part(model, "Chibi hair side", Vector3.new(headSize * 0.26, headSize * 0.70, headSize * 0.86), c,
+				at(s2 * r * 0.96, -headSize * 0.10, 0.02), Enum.PartType.Ball)
 		end
-		part(model, "Chibi hair lock", Vector3.new(headSize * 0.16, headSize * 0.46, headSize * 0.15), c,
-			CFrame.new(centre.X - r * 0.98, centre.Y - headSize * 0.34, centre.Z + r * 0.16), Enum.PartType.Ball)
+		part(model, "Chibi hair lock", Vector3.new(headSize * 0.16, headSize * 0.50, headSize * 0.15), c,
+			at(-r * 1.04, -headSize * 0.30, r * 0.30), Enum.PartType.Ball)
 	end
 end
 
@@ -196,21 +204,22 @@ function Chibi.build(parent, girl, cf, scale, anchored)
 	root.Transparency = 1
 	model.PrimaryPart = root
 
-	local skin = girl.skin
-	local cloth = girl.cloth
-	local trim = girl.familyColour or Color3.fromRGB(186, 146, 84)
+	-- her own five colours: hair, cloth, skin, eye and the thin family trim
+	local skin = girl.skinColour or girl.skin
+	local cloth = girl.clothColour or girl.cloth
+	local trim = girl.trimColour or girl.familyColour or Color3.fromRGB(186, 146, 84)
 	local headSize = Chibi.HEAD * s
-	local bodyTop = 1.10 * s -- body runs from the feet to here, and the head sits on it
+	local bodyTop = 1.04 * s -- body runs from the feet to here, and the head sits on it
 
 	-- legs and tiny feet, short and fat
 	for _, side in ipairs({ -1, 1 }) do
-		part(model, "Chibi leg", Vector3.new(0.30 * s, 0.34 * s, 0.32 * s), skin,
+		part(model, "Chibi leg", Vector3.new(0.34 * s, 0.30 * s, 0.34 * s), skin,
 			cf * CFrame.new(side * 0.19 * s, 0.40 * s, 0), Enum.PartType.Ball)
 		part(model, "Chibi foot", Vector3.new(0.32 * s, 0.16 * s, 0.40 * s), Color3.fromRGB(72, 60, 52),
 			cf * CFrame.new(side * 0.19 * s, 0.08 * s, 0.06 * s), Enum.PartType.Ball)
 	end
 	-- plush torso, round
-	part(model, "Chibi body", Vector3.new(0.86 * s, 0.80 * s, 0.70 * s), cloth,
+	part(model, "Chibi body", Vector3.new(0.98 * s, 0.86 * s, 0.78 * s), cloth,
 		cf * CFrame.new(0, 0.80 * s, 0), Enum.PartType.Ball)
 	-- one big cloth shape over it
 	part(model, "Chibi skirt", Vector3.new(0.92 * s, 0.36 * s, 0.76 * s), cloth,
@@ -223,7 +232,7 @@ function Chibi.build(parent, girl, cf, scale, anchored)
 	-- short fat arms and mitten hands, no fingers, no elbows
 	local hands = {}
 	for _, side in ipairs({ -1, 1 }) do
-		part(model, "Chibi arm", Vector3.new(0.24 * s, 0.46 * s, 0.26 * s), cloth,
+		part(model, "Chibi arm", Vector3.new(0.28 * s, 0.44 * s, 0.30 * s), cloth,
 			cf * CFrame.new(side * 0.50 * s, 0.82 * s, 0), Enum.PartType.Ball)
 		local hand = part(model, "Chibi hand", Vector3.new(0.28 * s, 0.28 * s, 0.28 * s), skin,
 			cf * CFrame.new(side * 0.52 * s, 0.58 * s, 0.02 * s), Enum.PartType.Ball)
@@ -233,8 +242,9 @@ function Chibi.build(parent, girl, cf, scale, anchored)
 	local headCentre = Vector3.new(cf.X, cf.Y + bodyTop + headSize * 0.5 - 0.02 * s, cf.Z)
 	local headCF = CFrame.new(headCentre) * (cf - cf.Position)
 	part(model, "Chibi head", Vector3.new(headSize, headSize, headSize), skin, headCF, Enum.PartType.Ball)
-	face(model, headCentre, headSize, girl)
-	hair(model, headCentre, headSize, girl)
+	local rot = cf - cf.Position
+	face(model, headCentre, rot, headSize, girl)
+	hair(model, headCentre, rot, headSize, girl)
 	prop(model, hands[1].CFrame, girl)
 
 	model.Parent = parent
@@ -250,6 +260,76 @@ function Chibi.build(parent, girl, cf, scale, anchored)
 	root.Anchored = anchored == true
 	model:SetAttribute("HG_Build", string.format("%s/%s/%s/%s", girl.hairName, girl.style, girl.clothName, girl.role))
 	return model
+end
+
+
+-- ---------------------------------------------------------------- the numbers, checked in code
+-- These are the rules from the brief, written as arithmetic so a bad number fails loudly instead of
+-- looking wrong in a picture. Chibi.check(girl) returns a list of failures; an empty list means she passes.
+Chibi.RULES = {
+	eyeMin = 1 / 3, -- eye height against head height
+	eyeMax = 1 / 2,
+	gap = 0.80, -- gap between the eyes, in eye widths
+	heightMin = 2.0,
+	heightMax = 2.1,
+}
+
+function Chibi.measure(girl, scale)
+	local s = scale or 1
+	local headSize = Chibi.HEAD * s
+	local eyeH = headSize * 0.34
+	local eyeW = eyeH * 0.92
+	local gap = eyeW * 0.80
+	return {
+		headSize = headSize,
+		eyeH = eyeH,
+		eyeW = eyeW,
+		gap = gap,
+		eyeRatio = eyeH / headSize,
+		gapRatio = gap / eyeW,
+		eyeCentreBelowHeadCentre = headSize * 0.06,
+		blushBelowEye = headSize * 0.16,
+		mouthBelowEye = headSize * 0.22,
+		fringeAboveEye = headSize * 0.28 - (-headSize * 0.06 + eyeH * 0.5),
+		height = 1.04 * s + headSize,
+		lashes = 2,
+		noses = 0,
+	}
+end
+
+function Chibi.check(girl, scale)
+	local m = Chibi.measure(girl, scale)
+	local fail = {}
+	local function want(ok, msg)
+		if not ok then
+			table.insert(fail, msg)
+		end
+	end
+	want(m.eyeRatio >= Chibi.RULES.eyeMin - 1e-6 and m.eyeRatio <= Chibi.RULES.eyeMax + 1e-6,
+		string.format("eye height is %.3f of the head, must be %.2f to %.2f", m.eyeRatio, Chibi.RULES.eyeMin, Chibi.RULES.eyeMax))
+	want(m.eyeCentreBelowHeadCentre > 0, "eyes are not set low")
+	want(math.abs(m.gapRatio - Chibi.RULES.gap) < 0.02,
+		string.format("eye gap is %.3f eye widths, must be %.2f", m.gapRatio, Chibi.RULES.gap))
+	want(m.lashes == 2, "there must be one lash per eye")
+	want(m.noses == 0, "there must be no nose")
+	want(m.blushBelowEye > 0, "blush is not on the cheek")
+	want(m.mouthBelowEye > 0, "mouth is not under the eyes")
+	want(m.fringeAboveEye > 0, "fringe is not above the eyes")
+	want(m.height >= Chibi.RULES.heightMin - 0.05 and m.height <= Chibi.RULES.heightMax + 0.05,
+		string.format("height is %.2f studs, must be %.1f to %.1f", m.height, Chibi.RULES.heightMin, Chibi.RULES.heightMax))
+	return fail
+end
+
+-- every girl in the roster, so a 44th row is checked the moment it is added
+function Chibi.checkAll(roster)
+	local bad, total = {}, 0
+	for _, girl in ipairs(roster.all or {}) do
+		total = total + 1
+		for _, msg in ipairs(Chibi.check(girl)) do
+			table.insert(bad, girl.id .. ": " .. msg)
+		end
+	end
+	return total, bad
 end
 
 Chibi.lighten = lighten

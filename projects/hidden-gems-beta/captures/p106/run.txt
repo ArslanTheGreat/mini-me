@@ -19,3 +19,8 @@ camera locked to HGPose, hud off
   32-back brightness 65
   33-face brightness 49
 done
+stage rebuilt
+locked
+  40-front brightness 126
+  41-face brightness 147
+done

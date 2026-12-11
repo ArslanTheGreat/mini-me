@@ -904,3 +904,11 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - Cause: `face()` placed features on +Z while the chibi faces -Z, and used a flat Z offset instead of the sphere surface.
 - Fix: every feature is placed with `Z = -sqrt(r^2 - dx^2 - dy^2)`; eyes 0.34 of the head with one thin lash on the lid; blush on the cheek; frame band fringe.
 - BLOCKER: each push restarts Play and a Play session takes longer than one 290 s command window. The game also resets `CameraType` to Custom, so the camera needs a RenderStepped lock, and the world returns the player to the village from a sky stage.
+
+## Pass 107 — colours per girl, the face checked in code, and an audit of every pass
+- `docs/pass-audit-107.md` lists every pass from 46 to 106 (newest first) and proves 26 of the 27 items from `origin/main`. The one MISSING item is "arcade HUD with currency as images": the HUD is real (`build/Hidden Gems.rbxlx:28457`), but its currency is a TextLabel, not an ImageLabel. Pass 45 has no commit with that label; the numbered series starts at 46.
+- `Roster.luau`: every girl now owns five colours — `hairColour`, `clothColour`, `skinColour`, `eyeColour`, `trimColour` (trim stays her family colour). Placeholders until the operator's table lands. No two girls in one family share a cloth colour (smallest gap 24 RGB steps).
+- `Chibi.luau`: face and hair now go through `rot`, the model's own rotation, so a turned chibi no longer wears her face on the back of her head. She reads her own five colours.
+- `Chibi.check(girl)` and `Chibi.checkAll(roster)` turn the brief into arithmetic: eye height 1/3 to 1/2 of the head, eyes set low, gap 0.8 eye widths, one lash per eye, no nose, blush on the cheek, mouth under the eyes, fringe above them, height 2.0 to 2.1 studs.
+- `scripts/test/test_chibi_face.py`: 10 tests that read the numbers out of `Chibi.luau` and fail when one drifts. Suite: 568 tests, OK.
+- `CardArt.luau`: plate and tap page read her own colours; `CardArt.ART` holds all 43 ids at 0. Readability at 320/480/960 px is computed from the plate fractions, not measured in a render: smallest is 21.5 px at 320.

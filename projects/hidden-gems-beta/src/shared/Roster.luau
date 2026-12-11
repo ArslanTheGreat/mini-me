@@ -151,6 +151,56 @@ local CLOTH = {
 	gold = Color3.fromRGB(176, 140, 70),
 }
 
+-- ---------------------------------------------------------------- her own five colours
+-- Pass 107: every girl keeps her own hair, cloth, skin and eye colour; only the thin trim stays her
+-- family colour. These are placeholders until the operator's table lands: replace the values, keep the
+-- five field names, and nothing else has to change.
+local COLOURS = {
+	{ id = "sable", hair = Color3.fromRGB(27, 22, 24), cloth = Color3.fromRGB(98, 84, 117), skin = Color3.fromRGB(194, 162, 136), eye = Color3.fromRGB(88, 67, 140), trim = Color3.fromRGB(84, 70, 100) },
+	{ id = "orla", hair = Color3.fromRGB(182, 174, 160), cloth = Color3.fromRGB(117, 102, 77), skin = Color3.fromRGB(174, 138, 110), eye = Color3.fromRGB(153, 119, 64), trim = Color3.fromRGB(196, 168, 108) },
+	{ id = "ines", hair = Color3.fromRGB(126, 63, 42), cloth = Color3.fromRGB(117, 84, 77), skin = Color3.fromRGB(178, 142, 114), eye = Color3.fromRGB(166, 91, 60), trim = Color3.fromRGB(168, 84, 58) },
+	{ id = "brannoc", hair = Color3.fromRGB(131, 121, 109), cloth = Color3.fromRGB(117, 108, 77), skin = Color3.fromRGB(194, 162, 136), eye = Color3.fromRGB(172, 179, 86), trim = Color3.fromRGB(142, 140, 124) },
+	{ id = "ysolde", hair = Color3.fromRGB(73, 51, 34), cloth = Color3.fromRGB(98, 117, 77), skin = Color3.fromRGB(174, 138, 110), eye = Color3.fromRGB(105, 140, 59), trim = Color3.fromRGB(96, 124, 78) },
+	{ id = "corin", hair = Color3.fromRGB(54, 40, 35), cloth = Color3.fromRGB(77, 108, 117), skin = Color3.fromRGB(178, 142, 114), eye = Color3.fromRGB(55, 130, 153), trim = Color3.fromRGB(74, 108, 122) },
+	{ id = "wrenna", hair = Color3.fromRGB(154, 118, 74), cloth = Color3.fromRGB(52, 103, 131), skin = Color3.fromRGB(194, 162, 136), eye = Color3.fromRGB(80, 135, 166), trim = Color3.fromRGB(74, 108, 122) },
+	{ id = "cass", hair = Color3.fromRGB(133, 67, 44), cloth = Color3.fromRGB(131, 76, 52), skin = Color3.fromRGB(174, 138, 110), eye = Color3.fromRGB(179, 118, 75), trim = Color3.fromRGB(168, 84, 58) },
+	{ id = "nell", hair = Color3.fromRGB(73, 51, 34), cloth = Color3.fromRGB(72, 131, 52), skin = Color3.fromRGB(178, 142, 114), eye = Color3.fromRGB(102, 140, 50), trim = Color3.fromRGB(96, 124, 78) },
+	{ id = "ode", hair = Color3.fromRGB(116, 107, 96), cloth = Color3.fromRGB(131, 133, 53), skin = Color3.fromRGB(194, 162, 136), eye = Color3.fromRGB(153, 139, 73), trim = Color3.fromRGB(142, 140, 124) },
+	{ id = "tamsin", hair = Color3.fromRGB(42, 35, 38), cloth = Color3.fromRGB(108, 68, 142), skin = Color3.fromRGB(174, 138, 110), eye = Color3.fromRGB(120, 70, 166), trim = Color3.fromRGB(84, 70, 100) },
+	{ id = "rook", hair = Color3.fromRGB(197, 188, 174), cloth = Color3.fromRGB(133, 114, 53), skin = Color3.fromRGB(202, 170, 144), eye = Color3.fromRGB(179, 163, 64), trim = Color3.fromRGB(196, 168, 108) },
+	{ id = "mira", hair = Color3.fromRGB(139, 108, 67), cloth = Color3.fromRGB(77, 130, 145), skin = Color3.fromRGB(170, 134, 106), eye = Color3.fromRGB(67, 132, 140), trim = Color3.fromRGB(74, 108, 122) },
+	{ id = "pippa", hair = Color3.fromRGB(166, 131, 55), cloth = Color3.fromRGB(150, 122, 79), skin = Color3.fromRGB(174, 138, 110), eye = Color3.fromRGB(153, 119, 64), trim = Color3.fromRGB(196, 168, 108) },
+	{ id = "bess", hair = Color3.fromRGB(126, 67, 42), cloth = Color3.fromRGB(145, 88, 77), skin = Color3.fromRGB(178, 142, 114), eye = Color3.fromRGB(166, 91, 60), trim = Color3.fromRGB(168, 84, 58) },
+	{ id = "ivo", hair = Color3.fromRGB(69, 51, 45), cloth = Color3.fromRGB(105, 138, 159), skin = Color3.fromRGB(170, 134, 106), eye = Color3.fromRGB(86, 135, 179), trim = Color3.fromRGB(74, 108, 122) },
+	{ id = "lune", hair = Color3.fromRGB(73, 49, 34), cloth = Color3.fromRGB(114, 145, 77), skin = Color3.fromRGB(198, 166, 140), eye = Color3.fromRGB(105, 140, 59), trim = Color3.fromRGB(96, 124, 78) },
+	{ id = "sera", hair = Color3.fromRGB(116, 106, 96), cloth = Color3.fromRGB(150, 131, 79), skin = Color3.fromRGB(202, 170, 144), eye = Color3.fromRGB(153, 136, 55), trim = Color3.fromRGB(142, 140, 124) },
+	{ id = "odile", hair = Color3.fromRGB(42, 35, 37), cloth = Color3.fromRGB(124, 99, 166), skin = Color3.fromRGB(170, 134, 106), eye = Color3.fromRGB(125, 80, 166), trim = Color3.fromRGB(84, 70, 100) },
+	{ id = "fen", hair = Color3.fromRGB(197, 190, 174), cloth = Color3.fromRGB(166, 153, 109), skin = Color3.fromRGB(174, 138, 110), eye = Color3.fromRGB(179, 164, 75), trim = Color3.fromRGB(196, 168, 108) },
+	{ id = "greta", hair = Color3.fromRGB(111, 52, 37), cloth = Color3.fromRGB(159, 122, 105), skin = Color3.fromRGB(202, 170, 144), eye = Color3.fromRGB(140, 56, 50), trim = Color3.fromRGB(168, 84, 58) },
+	{ id = "pip", hair = Color3.fromRGB(146, 113, 71), cloth = Color3.fromRGB(69, 152, 173), skin = Color3.fromRGB(170, 134, 106), eye = Color3.fromRGB(73, 135, 153), trim = Color3.fromRGB(74, 108, 122) },
+	{ id = "anwe", hair = Color3.fromRGB(88, 60, 41), cloth = Color3.fromRGB(117, 159, 105), skin = Color3.fromRGB(174, 138, 110), eye = Color3.fromRGB(101, 166, 70), trim = Color3.fromRGB(96, 124, 78) },
+	{ id = "dora", hair = Color3.fromRGB(131, 121, 109), cloth = Color3.fromRGB(162, 166, 109), skin = Color3.fromRGB(178, 142, 114), eye = Color3.fromRGB(171, 179, 64), trim = Color3.fromRGB(142, 140, 124) },
+	{ id = "tove", hair = Color3.fromRGB(175, 168, 153), cloth = Color3.fromRGB(182, 136, 73), skin = Color3.fromRGB(194, 162, 136), eye = Color3.fromRGB(140, 104, 67), trim = Color3.fromRGB(196, 168, 108) },
+	{ id = "mica", hair = Color3.fromRGB(80, 53, 37), cloth = Color3.fromRGB(129, 173, 69), skin = Color3.fromRGB(174, 138, 110), eye = Color3.fromRGB(104, 153, 64), trim = Color3.fromRGB(96, 124, 78) },
+	{ id = "tavi", hair = Color3.fromRGB(42, 35, 37), cloth = Color3.fromRGB(173, 84, 69), skin = Color3.fromRGB(178, 142, 114), eye = Color3.fromRGB(166, 91, 60), trim = Color3.fromRGB(168, 84, 58) },
+	{ id = "hild", hair = Color3.fromRGB(133, 67, 44), cloth = Color3.fromRGB(187, 129, 99), skin = Color3.fromRGB(194, 162, 136), eye = Color3.fromRGB(179, 124, 86), trim = Color3.fromRGB(168, 84, 58) },
+	{ id = "mara", hair = Color3.fromRGB(139, 110, 67), cloth = Color3.fromRGB(99, 152, 187), skin = Color3.fromRGB(174, 138, 110), eye = Color3.fromRGB(59, 131, 140), trim = Color3.fromRGB(74, 108, 122) },
+	{ id = "nan", hair = Color3.fromRGB(80, 57, 37), cloth = Color3.fromRGB(115, 187, 99), skin = Color3.fromRGB(202, 170, 144), eye = Color3.fromRGB(99, 153, 55), trim = Color3.fromRGB(96, 124, 78) },
+	{ id = "tobit", hair = Color3.fromRGB(124, 112, 103), cloth = Color3.fromRGB(182, 148, 73), skin = Color3.fromRGB(170, 134, 106), eye = Color3.fromRGB(166, 161, 80), trim = Color3.fromRGB(142, 140, 124) },
+	{ id = "elska", hair = Color3.fromRGB(49, 42, 44), cloth = Color3.fromRGB(167, 137, 190), skin = Color3.fromRGB(198, 166, 140), eye = Color3.fromRGB(142, 75, 179), trim = Color3.fromRGB(84, 70, 100) },
+	{ id = "wren", hair = Color3.fromRGB(175, 167, 153), cloth = Color3.fromRGB(198, 179, 105), skin = Color3.fromRGB(178, 142, 114), eye = Color3.fromRGB(140, 96, 50), trim = Color3.fromRGB(196, 168, 108) },
+	{ id = "kit", hair = Color3.fromRGB(118, 61, 39), cloth = Color3.fromRGB(200, 141, 132), skin = Color3.fromRGB(170, 134, 106), eye = Color3.fromRGB(153, 87, 73), trim = Color3.fromRGB(168, 84, 58) },
+	{ id = "sook", hair = Color3.fromRGB(154, 124, 74), cloth = Color3.fromRGB(132, 188, 200), skin = Color3.fromRGB(198, 166, 140), eye = Color3.fromRGB(70, 132, 166), trim = Color3.fromRGB(74, 108, 122) },
+	{ id = "bree", hair = Color3.fromRGB(95, 63, 44), cloth = Color3.fromRGB(174, 200, 132), skin = Color3.fromRGB(178, 142, 114), eye = Color3.fromRGB(88, 179, 64), trim = Color3.fromRGB(96, 124, 78) },
+	{ id = "coby", hair = Color3.fromRGB(109, 99, 90), cloth = Color3.fromRGB(188, 198, 105), skin = Color3.fromRGB(194, 162, 136), eye = Color3.fromRGB(140, 119, 67), trim = Color3.fromRGB(142, 140, 124) },
+	{ id = "lyn", hair = Color3.fromRGB(34, 29, 31), cloth = Color3.fromRGB(141, 103, 214), skin = Color3.fromRGB(174, 138, 110), eye = Color3.fromRGB(100, 64, 153), trim = Color3.fromRGB(84, 70, 100) },
+	{ id = "peg", hair = Color3.fromRGB(190, 182, 167), cloth = Color3.fromRGB(214, 182, 141), skin = Color3.fromRGB(202, 170, 144), eye = Color3.fromRGB(166, 138, 60), trim = Color3.fromRGB(196, 168, 108) },
+	{ id = "letty", hair = Color3.fromRGB(133, 71, 44), cloth = Color3.fromRGB(214, 131, 86), skin = Color3.fromRGB(170, 134, 106), eye = Color3.fromRGB(179, 124, 86), trim = Color3.fromRGB(168, 84, 58) },
+	{ id = "ria", hair = Color3.fromRGB(139, 105, 67), cloth = Color3.fromRGB(86, 161, 214), skin = Color3.fromRGB(174, 138, 110), eye = Color3.fromRGB(59, 131, 140), trim = Color3.fromRGB(74, 108, 122) },
+	{ id = "june", hair = Color3.fromRGB(80, 54, 37), cloth = Color3.fromRGB(105, 214, 86), skin = Color3.fromRGB(178, 142, 114), eye = Color3.fromRGB(99, 153, 55), trim = Color3.fromRGB(96, 124, 78) },
+	{ id = "ede", hair = Color3.fromRGB(124, 113, 103), cloth = Color3.fromRGB(214, 189, 141), skin = Color3.fromRGB(194, 162, 136), eye = Color3.fromRGB(166, 161, 80), trim = Color3.fromRGB(142, 140, 124) },
+}
+
 Roster.all = {}
 Roster.byId = {}
 Roster.counts = { Prism = 0, Radiant = 0, Lustrous = 0, Polished = 0, Rough = 0 }
@@ -175,6 +225,13 @@ for i, row in ipairs(ROWS) do
 	g.skin = SKIN[g.skinName] or SKIN.warm
 	g.cloth = CLOTH[g.clothName] or CLOTH.moss
 	g.familyColour = Roster.familyColour[g.family]
+	-- her own five, from COLOURS; the old name tables stay as the fallback
+	local own = COLOURS[g.id]
+	g.hairColour = (own and own.hair) or g.hair
+	g.clothColour = (own and own.cloth) or g.cloth
+	g.skinColour = (own and own.skin) or g.skin
+	g.eyeColour = (own and own.eye) or g.familyColour
+	g.trimColour = (own and own.trim) or g.familyColour
 	g.crest = Roster.familyCrest[g.family]
 	g.rank = ({ Prism = "S", Radiant = "A", Lustrous = "B", Polished = "C", Rough = "D" })[g.rarity]
 	g.level = Roster.tierRank[g.rarity] * 2 - 1
