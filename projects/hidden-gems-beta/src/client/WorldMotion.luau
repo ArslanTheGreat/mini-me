@@ -90,10 +90,6 @@ local function isPlantModel(m: Instance): boolean
 end
 
 local function addWashSurface(d: BasePart)
-	if forged[d] then
-		return
-	end
-	forged[d] = true
 	local quad = part(wash, "Wash", Vector3.new(d.Size.X * 0.92, 0.12, d.Size.Z * 0.92), d.CFrame + Vector3.new(0, d.Size.Y / 2 + 0.12, 0), Color3.fromRGB(198, 232, 246), Enum.Material.Glass, { Transparency = 0.7 })
 	table.insert(washQuads, { p = quad, base = quad.CFrame, phase = RNG:NextNumber() })
 	local line = part(wash, "WashLine", Vector3.new(d.Size.X * 0.94, 0.35, 1.2), d.CFrame * CFrame.new(0, d.Size.Y / 2 + 0.3, d.Size.Z / 2 - 0.6), Color3.fromRGB(236, 250, 255), Enum.Material.Neon, { Transparency = 0.45 })

@@ -227,7 +227,7 @@ Not done:
 Code:
 - `src/client/WorldMotion.luau` (new, one LocalScript, one `RunService.Heartbeat`): every effect lives in `workspace.WorldFX` and is made once. Lists grow from `workspace.DescendantAdded` plus a re-scan only when the player has moved 50 studs, because the world streams.
   - Waterfall: the sheet lanes are grouped by z, the lane with the tallest drop is the curtain (found 3974,-336,-748, 81 wide, 94 tall). 40 pooled streaks scroll the face in 14-26 stud verticals, 3 foam bands travel lip to base on their own phases, 3 dark lanes breathe, 2 splash rings pulse at the base, lip and base spray, one drifting mist cloud (wind drift 7,1.5,9), and one looped water sound at the base (built-in swim clip at 0.55 speed, since uploads are not allowed) with rolloff 12..240.
-  - Water everywhere: a slow drifting quad and a shore wash line on every `ReachStream` and `Jade spring pool` (18 surfaces).
+  - Water everywhere (fixed in this pass: the wash guard returned before building): a slow drifting quad and a shore wash line on every `ReachStream` and `Jade spring pool` (18 surfaces).
   - Plants: 192 plant models found at spawn and more as they stream; a 10 models per frame round robin, phase offset from world position, so the swell travels across the town.
   - Fire and light: lantern and window light flicker on 10 nearest per frame, chimney smoke on the first 8 chimneys (86 in the place), forge glow pulse at `Forge_Mass`.
   - Gems: intact seam shards shimmer, crystals get a pulsing PointLight inside 150 studs, loose `GemCore` parts get a sparkle emitter and a bob inside 70 studs once the pop tween ends (`Landing` attribute).
@@ -237,7 +237,7 @@ Code:
 
 Numbers (Studio play):
 - Falls: face 3974,-336,-748, width 81, height 94, built from 20 sheets in the tallest lane of 480.
-- Effect set: 60 parts + 11 particle emitters (38 of the parts are the waterfall).
+- Effect set after the wash surfaces exist: 106 parts + 8 particle emitters (38 waterfall, 62 water wash, 6 anchors).
 - Frame time with everything on: 60 frames in 1 s, 16.7 ms.
 - Tier swing counts in one second of rapid clicks: pick 1 +3, pick 2 +3, pick 3 +6, pick 4 +6, pick 5 +6 (the gate is 0.62 / 0.52 / 0.44 / 0.38 / 0.32 s).
 
