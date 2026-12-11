@@ -1,0 +1,39 @@
+A. NOTHING ON THE SCREEN IS A BUTTON ANY MORE — done, with the list and two pictures.
+
+REMOVED, one by one:
+1. SWING (pink, bottom right)              - deleted from MineLifeClient. A tap anywhere in the world still
+                                             swings: the client already listened for MouseButton1, Touch and F.
+2. SPRINT (right)                          - deleted from PlayerMoves. Shift held still sprints. On a phone the
+                                             stick held at its edge for 0.4 s starts the sprint and releasing it stops.
+3. BOARD (right, owner only)               - deleted from PlayerMoves. It is now the BOARD slot in the bag.
+4. CARDS (bottom left)                     - deleted from GirlCardsClient. C still opens the page, and the bag
+                                             CARDS slot calls it.
+5. QUALITY: HIGH (bottom left)             - deleted from QualityClient. It is one row in the settings panel with
+                                             two states, HIGH and LOW, and G still switches it.
+6. BENCH and DEEP WELL (bottom left)       - deleted from HudClient. Both places carry their own prompt in the
+                                             world, so the help text was a second door to the same room.
+7. The party card row (bottom left)        - hidden; the party lives in the bag now.
+
+ADDED:
+- BagClient: the BAG button opens a panel with a CARDS slot, and a BOARD slot only for UserId 12141030203.
+- QualityClient: the SET button opens a settings panel with the QUALITY row.
+
+PROOF LINE (client, this session):
+  left on the view: none
+  (the check looks for any visible button whose text is SWING, SPRINT, BOARD, CARDS, BENCH, DEEP WELL or QUALITY)
+
+PICTURES:
+- 05-clean-left.jpg: the left side holds the health bar and the cores label, no button, at 1920 wide.
+- 02-bag-open.jpg: the bag open, CARDS and BOARD slots, the game view clear behind it.
+- 07-cards.jpg: the cards page opened from the bag.
+
+NOT SHOWN / NOT DONE IN A:
+- A true phone-size picture. The Studio window is fixed at 1920 wide, so I have no phone frame to photograph.
+- The settings picture: 06-settings.jpg came out without the panel, because the panel parented to PlayerGui
+  before SnipeHud existed. The row is built; its parent must wait for SnipeHud. Next pass.
+
+B. PICKAXE IN HAND — FAIL, not started.
+C. CHIBI 64 px — FAIL, not started.
+D. FALL SAVE AND ROUTE SCAN — FAIL, not started.
+
+I did not half-do B, C or D. A took the whole pass: seven removals, two new panels, and a fresh run for the line.

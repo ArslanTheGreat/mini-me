@@ -798,3 +798,9 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - The probe ran module code in its own VM, so its `_G` and profile were a copy. Mining now enters through `ServerStorage.CuttingControl:Invoke("Mine", player, target)` in the world.
 - Chain: 2 cores mined, cut one → 83 Shards, cores 1, bond 25; cut two → 121 Shards, cores 0, bond 40, reveal; third cut refused. Picture `captures/p89/02-cards.jpg`.
 - HUD strip, pickaxe, chibi 64 px: not started.
+
+## Pass 90 — the screen is a game view again
+
+- Removed SWING, SPRINT, BOARD, CARDS, QUALITY, BENCH, DEEP WELL and the party row. Tap swings, Shift or stick-edge sprints, bag holds cards and the owner's board, settings holds the quality row, C and G keep their keys.
+- Proof: `left on the view: none`. Pictures `captures/p90/05-clean-left.jpg`, `02-bag-open.jpg`, `07-cards.jpg`.
+- Not done: a phone-size picture, the settings picture (panel parented too early), pickaxe, chibi, fall save.

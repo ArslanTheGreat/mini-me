@@ -115,21 +115,8 @@ RunService.RenderStepped:Connect(function()
 	end
 end)
 
--- A button, so the swing has a trigger that works with a mouse, a finger and a gamepad.
-local swingButton = Instance.new("TextButton")
-swingButton.Name = "Swing"
-swingButton.AnchorPoint = Vector2.new(1, 1)
-swingButton.Position = UDim2.new(1, -16, 1, -92)
-swingButton.Size = UDim2.fromOffset(118, 56)
-swingButton.BackgroundColor3 = Color3.fromRGB(242, 126, 110)
-swingButton.Text = "SWING"
-swingButton.Font = Enum.Font.GothamBlack
-swingButton.TextSize = 20
-swingButton.TextColor3 = Color3.fromRGB(40, 22, 20)
-swingButton.AutoButtonColor = true
-swingButton.Parent = gui
-corner(swingButton, 12)
-
+-- Pass 90: no button on the game view. A tap anywhere in the world swings, a mouse click swings, and F
+-- swings on a keyboard. The handlers at the foot of this file already cover every one of those.
 -- The swing. The arc is drawn on this client only; the hit and the damage are on the server.
 local remotes = ReplicatedStorage:WaitForChild("MineLifeRemotes", 30)
 local canSwing = true
@@ -316,10 +303,6 @@ task.spawn(function()
 		end
 		task.wait(0.3)
 	end
-end)
-
-swingButton.MouseButton1Click:Connect(function()
-	swing()
 end)
 
 UserInputService.InputBegan:Connect(function(input, processed)

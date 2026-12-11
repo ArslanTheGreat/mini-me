@@ -145,7 +145,8 @@ local function pop(button)
 end
 
 local function wirePops()
-	local names = { "SWING", "CARDS", "QUALITY", "BAG", "GEMS", "PARTY", "MAP", "SHOP", "SET", "Cards button", "Quality button" }
+	-- Pass 90: SWING, CARDS and QUALITY are gone from the game view, so they leave this list too
+	local names = { "BAG", "GEMS", "PARTY", "MAP", "SHOP", "SET" }
 	for _, g in ipairs(gui:GetChildren()) do
 		if g:IsA("ScreenGui") then
 			for _, d in ipairs(g:GetDescendants()) do
@@ -248,28 +249,12 @@ local function smallButton(text, y)
 	return b
 end
 
-local benchButton = smallButton("BENCH", -210)
-local wellButton = smallButton("DEEP WELL", -252)
+-- Pass 90: BENCH and DEEP WELL leave the screen. The bench and the well carry their own prompt in the world,
+-- and the left side keeps the health bar alone.
+-- The card row also leaves: the party lives in the bag now.
+cardRow.Visible = false
 
-benchButton.Activated:Connect(function()
-	pop(benchButton)
-	panel("THE CUTTING BENCH", {
-		"Costs 10 Shards a cut.",
-		"Gives one cut core, and a chance of a better grade.",
-		"A cut also warms the girl on your shoulder: +4 bond for a Rough girl, +1 for a Prism.",
-		"If you have fewer than 10 Shards the bench says so and does nothing. Nothing is lost.",
-	})
-end)
-
-wellButton.Activated:Connect(function()
-	pop(wellButton)
-	panel("THE DEEP WELL", {
-		"Costs 25 Shards a pull.",
-		"Gives a Glimmer, and sometimes a Lumen.",
-		"A Lumen shows on your bar only while you hold one.",
-		"If you have fewer than 25 Shards the pull is refused and your Shards stay.",
-	})
-end)
+_G.HG_panel = panel
 
 refresh()
 refreshCards()
@@ -287,4 +272,4 @@ task.spawn(function()
 	end
 end)
 
-print("[Hud] bar ready: Shards, Glimmer, Lumen when held, claim trickle, card row; buttons pop; bench and well panels in plain words")
+print("[Hud] bar ready: Shards, Glimmer, Lumen when held, claim trickle; no bench, well or cards button on the view")

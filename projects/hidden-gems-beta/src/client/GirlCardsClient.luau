@@ -561,26 +561,7 @@ local function refreshAll()
 	drawPage()
 end
 
-local openButton = Instance.new("TextButton")
-openButton.Name = "Cards button"
-openButton.AnchorPoint = Vector2.new(0, 1)
-openButton.Position = UDim2.new(0, 12, 1, -116)
-openButton.Size = UDim2.new(0, 104, 0, 40)
-openButton.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
-openButton.BackgroundTransparency = 0.15
-openButton.Font = Enum.Font.GothamBold
-openButton.TextSize = 15
-openButton.TextColor3 = Color3.fromRGB(246, 240, 230)
-openButton.Text = "CARDS"
-openButton.Parent = gui
-local openCorner = Instance.new("UICorner")
-openCorner.CornerRadius = UDim.new(0, 8)
-openCorner.Parent = openButton
-local openStroke = Instance.new("UIStroke")
-openStroke.Color = Color3.fromRGB(186, 146, 84)
-openStroke.Thickness = 1.4
-openStroke.Parent = openButton
-
+-- Pass 90: the CARDS button is gone. C still opens the page, and the bag has a CARDS slot that calls this.
 local function togglePage(on)
 	page.Visible = (on ~= nil) and on or not page.Visible
 	if page.Visible then
@@ -588,9 +569,8 @@ local function togglePage(on)
 	end
 end
 
-openButton.Activated:Connect(function()
-	togglePage()
-end)
+-- Pass 90: the bag and the C key both call this, and there is no button on the game view.
+_G.HG_openCards = togglePage
 
 UserInputService.InputBegan:Connect(function(input, processed)
 	if processed then
