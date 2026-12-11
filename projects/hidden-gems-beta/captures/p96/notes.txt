@@ -1,0 +1,32 @@
+1. THE RULE, WRITTEN DOWN (RESUME.md, permanent):
+   "Rays lie about floors. Some floors have CanQuery = false: a ray passes straight through them while a
+   character stands on them. Ground must be tested with workspace:GetPartBoundsInBox and
+   OverlapParams.RespectCanCollide = true, never with Workspace:Raycast." Every bad count in passes 92 and 95
+   came from this one fact.
+
+2. SAFE GROUND IS NOW CHECKED (FallSave.luau):
+   before the save returns a player, hasGround() asks for collidable parts in a 2.5 x 20 x 2.5 column under the
+   destination. If that column is empty, it prints
+     [FallSave] <name>: the ground at x,y,z has nothing under it, using a named ground
+   and takes the nearest named ground whose own column is solid. That is the fix for the ledge that dropped him
+   twice in pass 95. It compiles; I did not see it fire, because no save fired this run.
+
+3. THREE FALLS BY WALKING — NOT PROVEN, and I stopped here.
+   This run searched for ground cells that touch a real void at 16 stud spacing, town level only:
+     ground cells with a real void next to them, at town level: 0
+   Zero candidates, so no fall was attempted and the count stayed 0:
+     COUNT AFTER THREE FALLS = 0
+   The 513 pairs from pass 95 exist; my 16 stud grid in this run was too coarse to land on them, and I widened
+   the step to keep the run inside the time limit. That is my error, not a property of the world.
+
+4. MISFIRES — partial:
+     misfire plaza jump: 0 -> 0
+     misfire Cloud climb at 4273,-318.0,-662: 0 -> 0     <- a cloud climb, NOT the Great Tree platform
+     ramps: not tested this run (time)
+   The count stayed 0, but with no fall proven, "stays at 3" is not meaningful yet.
+
+5. CUT-AND-CLOSE and 6. ROUTE SCAN ON OVERLAP COLUMNS — not run.
+
+NEXT STEP, precise: take the 513 ground-touching-void pairs found in pass 95 (4 stud grid, GetPartBoundsInBox), pick
+three more than 80 studs apart whose ground height is above 0, stand two seconds, then Humanoid:MoveTo the void
+cell and wait for the save. That is the same code as this run with the grid step back at 4.

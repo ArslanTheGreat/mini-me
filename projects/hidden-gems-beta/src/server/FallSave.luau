@@ -32,6 +32,34 @@ local params = RaycastParams.new()
 params.FilterType = Enum.RaycastFilterType.Exclude
 params.IgnoreWater = true
 
+-- RULE FOR EVERY LATER SCAN: rays lie about floors. Some floors have CanQuery = false, so a ray passes
+-- straight through them while a character stands on them. Ground is checked with an overlap column and
+-- RespectCanCollide, never with a ray.
+local overlapParams = OverlapParams.new()
+overlapParams.FilterType = Enum.RaycastFilterType.Exclude
+overlapParams.RespectCanCollide = true
+
+local function hasGround(cf: CFrame, character): boolean
+	overlapParams.FilterDescendantsInstances = { character }
+	local parts = workspace:GetPartBoundsInBox(CFrame.new(cf.Position.X, cf.Position.Y - 9, cf.Position.Z),
+		Vector3.new(2.5, 20, 2.5), overlapParams)
+	return #parts > 0
+end
+
+local function nearestSafeGround(pos: Vector3, character): CFrame?
+	local best, bestD = nil, 1e9
+	for _, spot in ipairs(SPOTS) do
+		local cf = CFrame.new(spot[2] + Vector3.new(0, 3.2, 0))
+		if hasGround(cf, character) then
+			local d = (spot[2] - pos).Magnitude
+			if d < bestD then
+				best, bestD = cf, d
+			end
+		end
+	end
+	return best
+end
+
 local function spotName(pos: Vector3): string
 	local best, bestDistance = "unnamed ground", 1e9
 	for _, spot in ipairs(SPOTS) do
@@ -53,8 +81,18 @@ function FallSave.forget(player)
 	saves[player] = 0
 end
 
-local function rescue(player, root, rec)
+local function rescue(player, root, rec, character)
 	local drop = rec.cf.Position.Y - root.Position.Y
+	-- Pass 96: the ground we return him to must really be ground. Last pass the save put him on a ledge that
+	-- dropped him again. Check with an overlap column, then take the next named ground if it fails.
+	if not hasGround(rec.cf, character) then
+		local safe = nearestSafeGround(root.Position, character)
+		if safe then
+			print(string.format("[FallSave] %s: the ground at %.0f,%.0f,%.0f has nothing under it, using a named ground",
+				player.Name, rec.cf.Position.X, rec.cf.Position.Y, rec.cf.Position.Z))
+			rec = { cf = safe, spot = "named ground (checked)" }
+		end
+	end
 	saves[player] = (saves[player] or 0) + 1
 	-- Pass 93: if the same rescue happens twice in ten seconds, the remembered ground itself is the problem
 	-- (a spawn platform over the village is the case that fired 36 times). Go to the nearest named ground.
@@ -97,7 +135,7 @@ local function step()
 			local rec = last[player]
 			if rec and root.Position.Y < rec.cf.Position.Y - DROP and now - (cool[player] or 0) > COOLDOWN then
 				cool[player] = now
-				rescue(player, root, rec)
+				rescue(player, root, rec, ch)
 			elseif now - (cool[player] or 0) > 0.6 and hum.FloorMaterial ~= Enum.Material.Air then
 				-- remember the ground every frame, from a short ray, and only ground above the dead line
 				params.FilterDescendantsInstances = { ch }

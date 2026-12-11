@@ -837,3 +837,11 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - `GetPartBoundsInBox` with `RespectCanCollide` sees 11650 collidable cells where rays saw 44980, and finds 3266 real voids, 513 of them touching solid ground.
 - Drop 1 into a real void: `[FallSave] save #2 ... drop=42.2 studs back to 3700,46,1122`. Drops 2 and 3 were not falls (stand ground read 0.0). Total count 3 came from one drop plus the stuck guard, not one save per drop.
 - Plaza jump misfire: 3 -> 3. Tree platform, cut-and-close and the walking scan not run.
+
+## RULE, for every later scan of this build
+- **Rays lie about floors.** Some floors have `CanQuery = false`: a ray passes straight through them while a character stands on them. Ground must be tested with `workspace:GetPartBoundsInBox` and `OverlapParams.RespectCanCollide = true`, never with `Workspace:Raycast`. Every bad count in passes 92 and 95 came from this one fact.
+
+## Pass 96 — safe ground checked, falls not proven
+- FallSave checks its rescue destination with an overlap column and falls back to a named ground (code compiles, not seen firing).
+- The three walk-off falls did not run: my 16 stud search grid found 0 ground-touching-void pairs at town level, so there was nothing to walk off. The 513 pairs from pass 95 are real.
+- Plaza jump 0 -> 0; "Cloud climb" jump 0 -> 0; ramps, cut-and-close and the overlap route scan not run.

@@ -1,0 +1,9 @@
+players=1 [Mundane_Lion(12141030203)] test account
+ground cells with a real void next to them, at town level: 0
+COUNT AFTER THREE FALLS = 0
+misfire plaza jump: 0 -> 0
+misfire Cloud climb at 4273,-318.0,-662: 0 -> 0
+ramps: not tested this run (time)
+FINAL COUNT = 0
+--- log
+[FallSave] ready: drop of 40 studs, fade of 1 s, cooldown 2 s, 8 spot names
