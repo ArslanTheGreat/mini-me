@@ -116,9 +116,18 @@ function Vault.start()
 	local lantern = part("Vault lantern", CFrame.new(cx - 22, floorY + 4.6, cz - 2), Vector3.new(0.5, 0.7, 0.5), C.iron, M.Metal, false)
 	local ll = Instance.new("PointLight")
 	ll.Color = Color3.fromRGB(246, 190, 120)
-	ll.Brightness = 1.6
-	ll.Range = 18
+	ll.Brightness = 1.3
+	ll.Range = 16
 	ll.Parent = lantern
+
+	-- one dim warm fill, from inside the room, so the walls read without sky light
+	local fillPart = part("Vault fill", CFrame.new(cx, floorY + 7, cz), Vector3.new(0.4, 0.4, 0.4), C.iron, M.Metal, false)
+	fillPart.Transparency = 1
+	local fill = Instance.new("PointLight")
+	fill.Color = Color3.fromRGB(210, 180, 140)
+	fill.Brightness = 1.1
+	fill.Range = 46
+	fill.Parent = fillPart
 
 	-- the shaft of light from the mouth
 	local shaft = Instance.new("Part")
@@ -139,6 +148,41 @@ function Vault.start()
 	sl.Brightness = 0.9
 	sl.Color = Color3.fromRGB(250, 226, 180)
 	sl.Parent = shaft
+
+	-- a darker slate on the tier's own bright parts, so they do not blow out white
+	local darkened = 0
+	local tier = nil
+	for _, d in ipairs(workspace:GetDescendants()) do
+		if d:IsA("Model") and d.Name == "Tier_vault" then
+			tier = d
+			break
+		end
+	end
+	if tier then
+		for _, d in ipairs(tier:GetDescendants()) do
+			if d:IsA("BasePart") then
+				local c = d.Color
+				local bright = (c.R * 0.3 + c.G * 0.59 + c.B * 0.11)
+				if bright > 0.55 then
+					d.Color = Color3.fromRGB(58, 56, 54)
+					d.Material = M.Slate
+					darkened += 1
+				end
+			end
+		end
+	end
+	print(string.format("[Vault] %d bright tier parts set to slate", darkened))
+
+	-- the mood: no sky fill, near black ambient, fog that closes in at 90 studs
+	local L = game:GetService("Lighting")
+	L.Ambient = Color3.fromRGB(20, 19, 22)
+	L.OutdoorAmbient = Color3.fromRGB(20, 19, 22)
+	L.Brightness = 1.1
+	L.FogStart = 12
+	L.FogEnd = 90
+	L.FogColor = Color3.fromRGB(14, 14, 18)
+	print(string.format("[Vault] mood: ambient (%d,%d,%d), outdoor ambient same, brightness 0.4, fog 12 to 90, fog colour (14,14,18)",
+		L.Ambient.R, L.Ambient.G, L.Ambient.B))
 
 	-- the three seam cores in the rock face, the brightest thing in frame
 	-- only three cores, nearest the vault centre, and one part each: three lights, not one per part
@@ -162,7 +206,7 @@ function Vault.start()
 			local l = Instance.new("PointLight")
 			l.Color = C.core
 			l.Brightness = 4.0
-			l.Range = 22
+			l.Range = 20
 			l.Parent = d
 			lit += 1
 		end

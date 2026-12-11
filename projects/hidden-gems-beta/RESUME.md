@@ -638,3 +638,11 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - `src/server/VaultDress.luau` (new): 80 parts in the vault tier (pack walls, four timber props, worn floor, boot prints, ore sacks, rail and cart, lantern on a hook, a shaft of light), three seam cores lit at 4.0, the surface outcrops at the three Node_Seam cores (pit lip, moss, broken stone), the ramp chain print and the stand test.
 - Stand test reads floor y -115, not -117: the vault floor under the chair centre is 2 studs higher than the AreaLight number.
 - Photos are weak: `vault-dark.jpg` is still overexposed and white, so it does not say "deep underground". `folk-swing-day.jpg` shows two dark figures but not a readable mid-swing.
+
+## Pass 69 — the picture method, and the mood that still is not right
+
+- `src/client/PhotoHelper.luau` (new): one helper for proof pictures. Set `workspace` attribute `HGShot` to `name|distance|height|angle` and it puts the camera on the floor a player stands on, then prints the camera, its height above that floor, the distance to the target and whether the sight line is clear. It caught a bad camera by printing `blocked by Ceiling`.
+- `src/server/VaultDress.luau`: vault mood added. Ambient (20,19,22), brightness 1.1, fog 12 to 90, fog colour (14,14,18). 72 bright tier parts set to slate (58,56,54). Cores neon at 4.0 with range 20. Lantern 1.3 range 16. One warm fill 1.1 range 46 inside the room. Shaft spot 0.9.
+- The two vault pictures (`captures/p69/vault-wide.jpg`, `vault-wide-b.jpg`) are still too dark. An earlier pass with ambient 0 was darker still. The mood needs a third try.
+- `src/server/CreatureShells.luau` (new): neck pivots. The lion and the beetle got one. The bats and moths print "no body or head found" although they have `Body` and `Crest` parts. Unexplained.
+- Not done: a folk mid-swing picture, and the five phone shots.

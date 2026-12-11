@@ -36,9 +36,11 @@ local function collect()
 				table.insert(list, { model = m, name = m.Name, part = body, base = body.CFrame, baseSize = body.Size, kind = "breathe", speed = 0.8, amp = 0.03, phase = math.random() * 6 })
 			end
 			-- head or crest turn
-			local head = find(m, "Head") or find(m, "Crest")
-			if head then
-				add(m, m.Name, head, "turn", 0.35, math.rad(12))
+			for _, d in ipairs(m:GetDescendants()) do
+				if d:IsA("Motor6D") and d.Name == "HeadTurn" then
+					table.insert(list, { model = m, name = m.Name, joint = d, base = d.Transform, kind = "neckt", speed = 0.35, amp = math.rad(14), phase = math.random() * 6 })
+					break
+				end
 			end
 			-- tail, wing or leg sway
 			local sway = find(m, "Wing") or find(m, "Antenna") or find(m, "Leg")
@@ -54,7 +56,12 @@ local function collect()
 		if body then
 			table.insert(list, { model = lion, name = lion.Name, part = body, base = body.CFrame, baseSize = body.Size, kind = "breathe", speed = 0.7, amp = 0.03, phase = 1 })
 		end
-		add(lion, lion.Name, find(lion, "Head"), "turn", 0.3, math.rad(10))
+		for _, d in ipairs(lion:GetDescendants()) do
+			if d:IsA("Motor6D") and d.Name == "HeadTurn" then
+				table.insert(list, { model = lion, name = lion.Name, joint = d, base = d.Transform, kind = "neckt", speed = 0.3, amp = math.rad(12), phase = 2 })
+				break
+			end
+		end
 		add(lion, lion.Name, find(lion, "RightUpperArm"), "sway", 0.9, math.rad(10))
 	end
 	local groups = { CaveBat = 0, GlowMoth = 0, RockBeetle = 0, Mundane_Lion = 0 }
@@ -87,7 +94,9 @@ RunService.Heartbeat:Connect(function(dt)
 	for _, c in ipairs(list) do
 		if c.part and c.part.Parent then
 			local s = math.sin(os.clock() * c.speed + c.phase)
-			if c.kind == "breathe" and c.baseSize then
+			if c.kind == "neckt" and c.joint and c.joint.Parent then
+				c.joint.Transform = c.base * CFrame.Angles(0, s * c.amp, 0)
+			elseif c.kind == "breathe" and c.baseSize then
 				c.part.Size = c.baseSize * (1 + s * c.amp)
 			elseif c.kind == "turn" then
 				c.part.CFrame = c.base * CFrame.Angles(0, s * c.amp, 0)
