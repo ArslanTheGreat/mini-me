@@ -273,3 +273,24 @@ Not done:
 - The look-at is shown by the person facing the camera in the close frames, but no frame pair proves the turn over time.
 - Name plaques are small and sit under the HUD bar in close frames.
 - Real 1280x720 HUD photo still needs Master's Device step in `docs-720p.md`.
+
+## Pass 49 - everybody on the standard R15 character
+
+Code:
+- `src/server/People.luau` (new, shared builder): `Players:CreateHumanoidModelFromDescription(desc, R15)` gives a real Humanoid for every person, so the stock idle, walk, sit and cheer animations run from the public R15 ids (507766666, 507777826, 2506281703, 507770677). Body colour, height and width come from the HumanoidDescription, so nine people differ; hair, a hat, a face, a name tag and a line are small welded parts and surface boards. Role props are welded: Marlow an apron, Bram a hammer, Pip a broom, Sedge a lantern, Ottilie a stool.
+- `src/server/TownFolk.luau` rewritten to build through `People.build` with `People.stand`, `People.walkLoop` and `People.sit`. No part-built bodies remain, so there are no doubles.
+- `src/server/DeepWell.luau`: `buildGirl` now builds on the same R15 rig with her accent colour on the shirt and a gem on the chest; the old part body and its pivot loop are gone. Girls keep their `Girl_miner` / `Girl_fighter` names for MineLife and the palette sweep.
+- Placement puts the feet on the floor from the rig's own foot part, so nobody floats or sinks.
+
+Numbers (Studio play):
+- town 9 rigs, 9 Humanoids, 199 parts; girls 2 rigs, 2 Humanoids, 44 parts.
+- Clearance `clear true` for all nine and the nearest doorway per person: 111, 114, 116, 119, 134, 152, 153, 228, 303 studs.
+- Loops: Toby 4100,800 -> 4140,800 -> 4140,770 -> 4100,770; Rowe 4000,806 -> 4060,806 -> 4060,782 -> 4000,782. Waypoint arrivals print `[People] <name> reached waypoint n`.
+- The build has two gem girls, MICA and RIYA, not four: there is no third or fourth girl in the data.
+
+Captures `captures/pass49/`: <stem>-front and <stem>-side for marlow, ida, nell, sedge, bram, toby, rowe, pip, ottilie, mica, riya; scale-with-player; turn-before; turn-after.
+
+Not done:
+- The turn pair is weak: both frames show Marlow facing the camera because his home already faces the plaza.
+- Boards above the head are small surface boards, not engine nametags, because this Studio client does not draw billboards or nametags.
+- Real 1280x720 HUD photo still needs Master's Device step in `docs-720p.md`.

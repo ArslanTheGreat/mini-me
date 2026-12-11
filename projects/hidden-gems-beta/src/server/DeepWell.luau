@@ -343,158 +343,60 @@ local function buildPortal(): Model
 end
 
 -- ---------------------------------------------------------------- the girls
-local function limb(model: Model, name: string, size: Vector3, cf: CFrame, color: Color3, material: Enum.Material)
-	local p = part(model, name, size, cf, color, material, { CanCollide = false })
-	return p
-end
-
-local function faceGui(head: Part, accent: Color3)
-	local gui = Instance.new("SurfaceGui")
-	gui.Face = Enum.NormalId.Front
-	gui.CanvasSize = Vector2.new(100, 100)
-	gui.Parent = head
-	local function eye(x: number)
-		local e = Instance.new("Frame")
-		e.BackgroundColor3 = Color3.fromRGB(40, 30, 30)
-		e.BorderSizePixel = 0
-		e.Position = UDim2.fromScale(x, 0.38)
-		e.Size = UDim2.fromScale(0.1, 0.13)
-		e.Parent = gui
-		local c = Instance.new("UICorner")
-		c.CornerRadius = UDim.new(1, 0)
-		c.Parent = e
-	end
-	eye(0.3)
-	eye(0.6)
-	local mouth = Instance.new("Frame")
-	mouth.BackgroundColor3 = accent
-	mouth.BorderSizePixel = 0
-	mouth.Position = UDim2.fromScale(0.4, 0.64)
-	mouth.Size = UDim2.fromScale(0.2, 0.05)
-	mouth.Parent = gui
-	local c = Instance.new("UICorner")
-	c.CornerRadius = UDim.new(1, 0)
-	c.Parent = mouth
-end
+-- The girls use the same standard R15 rig as the player and the town, so their scale and their
+-- animations match. They keep their gem colour on the shirt and on a small gem on the chest.
+local People = require(script.Parent:WaitForChild("People"))
 
 local function buildGirl(girl): Model
-	local model = Instance.new("Model")
+	local model = People.build({
+		id = girl.id,
+		name = girl.name,
+		role = "girl",
+		skin = Color3.fromRGB(232, 196, 168),
+		shirt = girl.accent,
+		trousers = Color3.fromRGB(48, 52, 66),
+		hair = if girl.id == "miner" then Color3.fromRGB(96, 60, 36) else Color3.fromRGB(38, 32, 40),
+		hairStyle = if girl.id == "miner" then "short" else "long",
+		hat = if girl.id == "miner" then "cap" else "none",
+		hatColour = Color3.fromRGB(240, 196, 70),
+		height = if girl.id == "miner" then 0.98 else 1.06,
+		width = 0.94,
+		accent = girl.accent,
+		lines = { girl.line },
+	})
+	if not model then
+		return nil
+	end
+	-- the name MineLife and the palette sweep look for
 	model.Name = "Girl_" .. girl.id
 
-	local skin = Color3.fromRGB(232, 196, 168)
-	local hairColor = if girl.id == "miner" then Color3.fromRGB(96, 60, 36) else Color3.fromRGB(38, 32, 40)
-	local shirt = if girl.id == "miner" then Color3.fromRGB(220, 150, 70) else Color3.fromRGB(70, 90, 130)
-	local trousers = if girl.id == "miner" then Color3.fromRGB(70, 78, 96) else Color3.fromRGB(48, 52, 66)
-
-	local root = part(model, "HumanoidRootPart", Vector3.new(2, 2, 1), CFrame.new(), Color3.new(0, 0, 1), Enum.Material.SmoothPlastic, { Transparency = 1, CanCollide = false })
-	model.PrimaryPart = root
-
-	-- legs and boots
-	for _, side in ipairs({ -1, 1 }) do
-		local tag = if side < 0 then "Left" else "Right"
-		limb(model, tag .. "Leg", Vector3.new(1, 2, 1), CFrame.new(0.55 * side, -1.6, 0), trousers, Enum.Material.Fabric)
-		limb(model, tag .. "Boot", Vector3.new(1.05, 0.6, 1.35), CFrame.new(0.55 * side, -2.7, 0.15), Color3.fromRGB(52, 40, 32), Enum.Material.Leather)
+	-- the gem, in her own colour, on the chest
+	local torso = model:FindFirstChild("UpperTorso")
+	if torso then
+		local gem = Instance.new("Part")
+		gem.Name = "Gem"
+		gem.Shape = Enum.PartType.Ball
+		gem.Size = Vector3.new(0.42, 0.42, 0.28)
+		gem.Color = girl.accent
+		gem.Material = Enum.Material.Neon
+		gem.Anchored = false
+		gem.CanCollide = false
+		gem.CanQuery = false
+		gem.CanTouch = false
+		gem.Massless = true
+		gem.CFrame = torso.CFrame * CFrame.new(0, 0.25, -0.62)
+		gem.Parent = model
+		local weld = Instance.new("WeldConstraint")
+		weld.Part0 = torso
+		weld.Part1 = gem
+		weld.Parent = gem
 	end
-	-- torso with a shirt, then overalls or a jacket over it
-	limb(model, "Torso", Vector3.new(2, 2, 1), CFrame.new(0, 0, 0), shirt, Enum.Material.Fabric)
-	if girl.id == "miner" then
-		limb(model, "Overalls", Vector3.new(1.7, 1.5, 1.08), CFrame.new(0, -0.35, 0), Color3.fromRGB(60, 92, 140), Enum.Material.Fabric)
-		limb(model, "Overall strap", Vector3.new(0.25, 1.1, 0.12), CFrame.new(-0.5, 0.6, -0.55), Color3.fromRGB(60, 92, 140), Enum.Material.Fabric)
-		limb(model, "Overall strap", Vector3.new(0.25, 1.1, 0.12), CFrame.new(0.5, 0.6, -0.55), Color3.fromRGB(60, 92, 140), Enum.Material.Fabric)
-	else
-		limb(model, "Jacket", Vector3.new(2.15, 1.7, 1.12), CFrame.new(0, 0.15, 0), Color3.fromRGB(40, 52, 78), Enum.Material.Fabric)
-		limb(model, "Collar", Vector3.new(1.5, 0.28, 1.15), CFrame.new(0, 1.05, 0), Color3.fromRGB(210, 216, 228), Enum.Material.Fabric)
-	end
-	-- arms and hands
-	for _, side in ipairs({ -1, 1 }) do
-		local tag = if side < 0 then "Left" else "Right"
-		limb(model, tag .. "Arm", Vector3.new(1, 2, 1), CFrame.new(1.5 * side, 0, 0), shirt, Enum.Material.Fabric)
-		limb(model, tag .. "Hand", Vector3.new(0.95, 0.75, 0.95), CFrame.new(1.5 * side, -1.25, 0), skin, Enum.Material.SmoothPlastic)
-	end
-	-- head and hair
-	local head = limb(model, "Head", Vector3.new(1.9, 1.9, 1.9), CFrame.new(0, 2.1, 0), skin, Enum.Material.SmoothPlastic)
-	head.Name = "Head"
-	limb(model, "Hair", Vector3.new(2.0, 0.9, 2.0), CFrame.new(0, 3.05, 0.05), hairColor, Enum.Material.Fabric)
-	limb(model, "Hair back", Vector3.new(1.9, 1.9, 0.5), CFrame.new(0, 2.3, 0.95), hairColor, Enum.Material.Fabric)
-	limb(model, "Ponytail", Vector3.new(0.8, 1.6, 0.8), CFrame.new(0, 1.7, 1.15), hairColor, Enum.Material.Fabric)
-
-	if girl.id == "miner" then
-		limb(model, "Helmet", Vector3.new(2.1, 0.8, 2.1), CFrame.new(0, 3.3, 0.05), Color3.fromRGB(240, 196, 70), Enum.Material.SmoothPlastic)
-		limb(model, "Helmet brim", Vector3.new(2.2, 0.2, 0.9), CFrame.new(0, 3.0, -1.2), Color3.fromRGB(240, 196, 70), Enum.Material.SmoothPlastic)
-		local lamp = limb(model, "Helmet lamp", Vector3.new(0.6, 0.6, 0.4), CFrame.new(0, 3.35, -1.0), Color3.fromRGB(255, 246, 200), Enum.Material.Neon)
-		local l = Instance.new("PointLight")
-		l.Color = Color3.fromRGB(255, 236, 190)
-		l.Range = 14
-		l.Brightness = 1.2
-		l.Parent = lamp
-		-- pickaxe held at rest, worn on the back strap, not raised
-		limb(model, "Pick handle", Vector3.new(0.22, 3.0, 0.22), CFrame.new(1.05, 0.2, 0.62) * CFrame.Angles(math.rad(18), 0, 0), Color3.fromRGB(150, 110, 70), Enum.Material.Wood)
-		limb(model, "Pick head", Vector3.new(1.5, 0.35, 0.35), CFrame.new(1.05, 1.75, 0.95), Color3.fromRGB(140, 146, 152), Enum.Material.Metal)
-	else
-		for _, side in ipairs({ -1, 1 }) do
-			limb(model, "Glove", Vector3.new(1.0, 0.8, 1.0), CFrame.new(1.5 * side, -1.25, 0), Color3.fromRGB(40, 44, 56), Enum.Material.Leather)
-		end
-		limb(model, "Glove cuff", Vector3.new(1.15, 0.35, 1.15), CFrame.new(-1.5, -0.8, 0), Color3.fromRGB(210, 216, 228), Enum.Material.Fabric)
-		limb(model, "Glove cuff", Vector3.new(1.15, 0.35, 1.15), CFrame.new(1.5, -0.8, 0), Color3.fromRGB(210, 216, 228), Enum.Material.Fabric)
-		limb(model, "Hair tie", Vector3.new(0.9, 0.25, 0.9), CFrame.new(0, 2.5, 1.05), girl.accent, Enum.Material.SmoothPlastic)
-	end
-	faceGui(head, girl.accent)
 
 	model:SetAttribute("GirlId", girl.id)
 	model:SetAttribute("GirlName", girl.name)
 	model:SetAttribute("GirlLine", girl.line)
 	model:SetAttribute("GirlRole", girl.role)
 	return model
-end
-
--- Idle breathing, a walk, and a cheer. Every part is anchored, so the pose is set outright.
-local function animateGirl(model: Model)
-	local base = {}
-	for _, p in ipairs(model:GetChildren()) do
-		if p:IsA("BasePart") then
-			base[p] = model:GetPivot():ToObjectSpace(p.CFrame)
-		end
-	end
-	local state = { cheerUntil = 0, walking = false }
-	model:SetAttribute("CheerUntil", 0)
-
-	local arms = { model:FindFirstChild("LeftArm"), model:FindFirstChild("RightArm") }
-	local legs = { model:FindFirstChild("LeftLeg"), model:FindFirstChild("RightLeg") }
-	local pivot = model:GetPivot()
-
-	RunService.Heartbeat:Connect(function()
-		if not model.Parent then return end
-		local t = os.clock()
-		pivot = model:GetPivot()
-		local cheer = t < (model:GetAttribute("CheerUntil") or 0)
-		local walk = model:GetAttribute("Walking") == true
-		local breath = math.sin(t * 1.6) * 0.06
-		for p, localCf in pairs(base) do
-			if p.Parent == model then
-				local cf = localCf
-				if p.Name == "HumanoidRootPart" then
-					cf = localCf * CFrame.new(0, breath + (cheer and math.abs(math.sin(t * 6)) * 0.5 or 0), 0)
-				elseif p == arms[1] or p == arms[2] then
-					local side = if p == arms[1] then 1 else -1
-					local swing = 0
-					if cheer then
-						swing = math.rad(-150) - math.sin(t * 9 + side) * 0.25
-					elseif walk then
-						swing = math.sin(t * 6 + side * math.pi) * 0.5
-					else
-						swing = math.sin(t * 1.6) * 0.06
-					end
-					cf = localCf * CFrame.new(0, 1, 0) * CFrame.Angles(swing, 0, 0) * CFrame.new(0, -1, 0)
-				elseif p == legs[1] or p == legs[2] then
-					local side = if p == legs[1] then 1 else -1
-					local swing = if walk then math.sin(t * 6 + side * math.pi) * 0.6 else 0
-					cf = localCf * CFrame.new(0, 1, 0) * CFrame.Angles(swing, 0, 0) * CFrame.new(0, -1, 0)
-				end
-				p.CFrame = pivot * cf
-			end
-		end
-	end)
-	return state
 end
 
 DeepWell.girls = {}
@@ -508,12 +410,14 @@ local function spawnGirls()
 	local spots = { miner = Vector3.new(-9, 0, 7), fighter = Vector3.new(9, 0, 7) }
 	for _, girl in ipairs(DeepWell.GIRLS) do
 		local model = buildGirl(girl)
+		if not model then
+			continue
+		end
 		local spot = DeepWell.PORTAL + spots[girl.id]
-		model:PivotTo(CFrame.lookAt(spot, spot + Vector3.new(0, 0, 10)))
 		model.Parent = folder
 		model:SetAttribute("Home", spot)
 		DeepWell.girls[girl.id] = model
-		animateGirl(model)
+		People.stand(model, CFrame.lookAt(spot, spot + Vector3.new(0, 0, 10)))
 	end
 end
 
@@ -686,7 +590,7 @@ function DeepWell.start()
 	end)
 
 	spawnGirls()
-	facePlayers()
+	-- the girls turn to players through People.stand now
 	-- periodic save, so a crash does not lose a pull
 	task.spawn(function()
 		while true do
