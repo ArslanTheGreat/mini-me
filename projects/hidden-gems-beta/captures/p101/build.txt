@@ -1,0 +1,3 @@
+players=1 [Mundane_Lion(12141030203)]
+[Trees] 1379 trees rebuilt from one path, 7946 old canopy or leaf parts hidden, 55692 new parts, 0.95 s
+trees=1379 parts=55692 nearest trunk=4051,0,811 dist=34

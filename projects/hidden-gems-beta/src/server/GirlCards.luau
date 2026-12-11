@@ -464,6 +464,10 @@ function Cards.start()
 	pcall(function()
 		require(script.Parent:WaitForChild("FallRig")).start()
 	end)
+	-- Pass 101: the forest, rebuilt from one path. Old tree parts are hidden, never deleted.
+	pcall(function()
+		require(script.Parent:WaitForChild("TreeDepth")).start()
+	end)
 
 	local hid = hideGirlModels()
 	buildFinds()

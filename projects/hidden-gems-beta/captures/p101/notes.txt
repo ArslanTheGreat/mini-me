@@ -1,0 +1,29 @@
+NUMBERS FROM THE RUN
+  [Trees] 1379 trees rebuilt from one path, 7946 old canopy or leaf parts hidden, 55692 new parts, 0.95 s
+  trees=1379 parts=55692 nearest trunk=4051,0,811 dist=34
+  plaza high: 120 frames in 2.01 s = 59.7 fps, mean 16.8 ms
+  old tree parts: hidden, never deleted (transparency 1, CastShadow false), as the brief asked.
+
+WHAT THE CODE DOES (one path, src/server/TreeDepth.luau, TreeDepth.tree(parent, centre, scale, seed, dead))
+- roots: 3 to 5, swelling out and sunk about a stud into the soil
+- trunk: three segments, each 78% of the width of the one below, with a lean and two bark ridges
+- branches: a two level three-way fork, each fork 60% of the parent, plus dead stubs at the tips
+- canopy: 5 dark clusters under, 6 mid, 4 light on top, scattered on an uneven outline with gaps between them
+- client (src/client/TreeDepthClient.luau): sway on the TreeCanopy tag within 130 studs, a leaf every 0.55 s near the
+  player that fades before it lands, and a rustle tick plus a 4-leaf burst when walking under a canopy.
+
+WHAT IS WRONG, AND I AM NOT CALLING THIS A PASS
+1. TOO MANY TREES. The brief says 102 gnarled trees. I got 1379, because my leaf test caught bushes, hedges, grass
+   and moss as well as canopies, and 24 stud spacing let every cluster through. That is why the part count is
+   55,692 instead of about 4,000. The detection must be limited to the old canopy groups (Foliage, HG_Giant_Trees,
+   HG_TreeSpots) and to parts over 5 studs across, and stop at the 102 clusters.
+2. THE CLOSE PICTURE DOES NOT SHOW A TREE. 01-tree-close.jpg is the camera at the stall in the village with no tree
+   in frame: the trunk I aimed at (4051,0,811) is inside the village, not in a grove. The picture proves nothing
+   about shape, and I will not read depth from it.
+3. THE RUSTLE DID NOT FIRE. Tree_RustleAt came back nil after the walk, so no leaf burst was triggered by the
+   walk. 04-leaf-burst.jpg may show drifting leaves, but not the burst the brief asks for.
+4. Frame time at the plaza in high quality is 59.7 fps (16.8 ms), measured with the 55,692 parts in place. That is
+   the one number that came out well, and it is with far too much geometry.
+
+NOT DONE: a grove picture that shows several trees; a wide plaza picture that shows the forest; the sway making
+the phone slow is untested on a phone (no phone frame here), so I kept the sway.

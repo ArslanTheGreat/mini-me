@@ -337,6 +337,10 @@
     {
       "title": "Pass 100: the fall guard works on the rig; the three-walk proof is incomplete",
       "detail": "The settle-based stand check ran all three pads in one go. Walk 1 was saved zero times and walks 2 and 3 twice each, so COUNT = 4. The spawn bug stays fixed and the rig stays for later."
+    },
+    {
+      "title": "Pass 101: trees rebuilt from one deep path, with too many of them",
+      "detail": "Every tree now comes from one function with roots, a tapered leaning trunk and bark ridges, two-level three-way forks, and a three-tone canopy with gaps. The run rebuilt 1379 trees instead of 102 because the leaf test caught bushes, and the close picture missed the tree."
     }
   ],
   "nature": [
@@ -547,8 +551,9 @@
     "pass 97: the three saves (COUNT = 0, the stand height was a roof, not a floor)",
     "pass 98: three walks and COUNT = 3 (the run gave COUNT = 5 with no successful stand)",
     "pass 99: three walks with COUNT = 3 (the run gave COUNT = 1; my stand check gave up three times)",
-    "pass 100: three walks, three saves (COUNT = 4); this line of work is frozen, rig kept"
+    "pass 100: three walks, three saves (COUNT = 4); this line of work is frozen, rig kept",
+    "pass 101: tree count (1379 vs 102), a close/grove/wide picture of a tree, and the rustle burst (attribute nil)"
   ],
   "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
-  "content_hash": "83018a64b67f7aa0b85cda40a1fe3d116b752d46a5cfdd59745e94487bef6fc1"
+  "content_hash": "0f82a86b216d5ebbae61b156587672face84561cebc14f187ba042a7a7be27a6"
 }

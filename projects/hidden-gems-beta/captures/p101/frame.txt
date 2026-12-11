@@ -1,0 +1,1 @@
+plaza high: 120 frames in 2.01 s = 59.7 fps, mean 16.8 ms

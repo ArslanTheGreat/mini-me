@@ -869,3 +869,8 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - Fixed and proven: the stray `SpawnLocation` at 4019,-116,409 (the "always falling under the map" report), the teleport-forget line, the rig spot name, and a real 400 stud fall returned to the pad.
 - Not proven: three walks giving exactly three saves. Measured on the rig: COUNT = 4, with walk 1 saved zero times and walks 2 and 3 each saved twice.
 - The rig stays at 6000,400,6000 (`Workspace.HG_FallRig`, 6 parts, `HG_Rig`). Do not spend another pass on the three-walk proof.
+
+## Pass 101 — deep tree builder in place; counts and pictures are not acceptable yet
+- `TreeDepth.luau` builds every tree from one function (roots, tapered leaning trunk with bark ridges, two-level three-way forks, three-tone uneven canopy with gaps). Old leaf parts hidden, not deleted: 7946.
+- Run: `1379 trees, 55692 new parts` — my leaf detection caught bushes and hedges, so the count is 14x the 102 asked for. Plaza high quality: 59.7 fps, 16.8 ms.
+- The close picture shows the village stall, not a tree, and the rustle never fired (`Tree_RustleAt = nil`). Both must be fixed next pass.
