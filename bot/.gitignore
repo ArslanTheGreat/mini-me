@@ -1,0 +1,8 @@
+# Downloaded data and generated output never leave this machine.
+cache/
+results/
+__pycache__/
+*.pyc
+
+# Runtime state of the paper loops: equity, cursor, orders, locks, logs.
+state/

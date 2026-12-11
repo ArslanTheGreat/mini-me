@@ -1,0 +1,11 @@
+# Cron example for a machine that has cron. This machine does not, so start.sh is the
+# supported path here.
+#
+# The supervisor already restarts each loop, so cron must not start the loops every minute:
+# a second copy refuses to run and the log fills with refusals. Use cron for one job only,
+# a reboot hook that starts the supervisor once:
+#
+#   crontab -e
+#   @reboot cd /path/to/mini-me/bot/live && bash start.sh --detach
+#
+# To stop: touch /path/to/mini-me/bot/live/state/STOP

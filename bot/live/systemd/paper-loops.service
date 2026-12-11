@@ -1,0 +1,28 @@
+# This file is a template, not a live unit. The current machine has no systemd, so the
+# loops run from start.sh. On a machine that has systemd:
+#
+#   sudo cp bot/live/systemd/paper-loops.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now paper-loops
+#
+# Adjust User= and WorkingDirectory= to the real path first.
+#
+# [Unit]
+# Description=mini-me paper trading loops (momentum and funding carry)
+# After=network-online.target
+# Wants=network-online.target
+#
+# [Service]
+# Type=simple
+# User=your-user
+# WorkingDirectory=/path/to/mini-me/bot/live
+# Environment=PAPER_STEP_SECONDS=60
+# ExecStart=/usr/bin/env bash start.sh
+# Restart=always
+# RestartSec=10
+# StandardOutput=append:/path/to/mini-me/bot/live/state/supervisor.out
+# StandardError=append:/path/to/mini-me/bot/live/state/supervisor.out
+# # start.sh refuses a second copy, so a duplicate unit fails fast instead of trading twice.
+#
+# [Install]
+# WantedBy=multi-user.target
