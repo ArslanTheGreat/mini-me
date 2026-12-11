@@ -8,10 +8,11 @@ local TweenService = game:GetService("TweenService")
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 
+-- the same rank colours the seams, cards and drops use
 local BANDS = {
-	timber = { label = "COMMON", color = Color3.fromRGB(150, 205, 220) },
-	dark = { label = "RARE", color = Color3.fromRGB(140, 240, 200) },
-	vault = { label = "LEGENDARY", color = Color3.fromRGB(200, 150, 255) },
+	timber = { label = "COMMON", color = Color3.fromRGB(206, 212, 214) },
+	dark = { label = "RARE", color = Color3.fromRGB(138, 206, 120) },
+	vault = { label = "LEGENDARY", color = Color3.fromRGB(176, 132, 242) },
 }
 local REACH = 12
 local TAG_RANGE = 26
@@ -212,7 +213,7 @@ for i, spec in ipairs(BUTTONS) do
 	label.Position = UDim2.fromOffset(0, 33)
 	label.Size = UDim2.new(1, 0, 0, 16)
 	label.Font = Enum.Font.GothamBold
-	label.TextSize = 13
+	label.TextSize = 18
 	label.TextColor3 = tint
 	label.Text = name
 	label.Parent = btn
@@ -247,7 +248,7 @@ spot.Size = UDim2.fromOffset(560, 54)
 spot.BackgroundColor3 = Color3.fromRGB(150, 30, 30)
 spot.BackgroundTransparency = 0.05
 spot.Font = Enum.Font.GothamBlack
-spot.TextSize = 30
+spot.TextSize = 28
 spot.TextColor3 = Color3.fromRGB(255, 245, 230)
 spot.Text = "BREAK THE SEAM!"
 spot.Visible = false
@@ -283,11 +284,11 @@ local function tagFor(index)
 	local tag = Instance.new("TextLabel")
 	tag.Name = "Tag" .. index
 	tag.AnchorPoint = Vector2.new(0.5, 1)
-	tag.Size = UDim2.fromOffset(126, 26)
+	tag.Size = UDim2.fromOffset(142, 28)
 	tag.BackgroundColor3 = Color3.fromRGB(20, 22, 28)
 	tag.BackgroundTransparency = 0.1
 	tag.Font = Enum.Font.GothamBold
-	tag.TextSize = 15
+	tag.TextSize = 18
 	tag.TextColor3 = Color3.fromRGB(255, 255, 255)
 	tag.Visible = false
 	tag.Parent = tagHolder
@@ -330,7 +331,12 @@ RunService.RenderStepped:Connect(function()
 	local zoneName, zoneKey = zoneForY(origin.Y)
 	local total, mined = 0, 0
 	for _, m in ipairs(seamList) do
-		if m:GetAttribute("SeamTier") == zoneKey and not m:GetAttribute("Pocket") then
+		local tierOfSeam = m:GetAttribute("SeamTier")
+		-- the three outcrops at the spawn are the first timber seams a player meets
+		if tierOfSeam == "village" then
+			tierOfSeam = "timber"
+		end
+		if tierOfSeam == zoneKey and not m:GetAttribute("Pocket") then
 			total += 1
 			if m:GetAttribute("Spent") then
 				mined += 1

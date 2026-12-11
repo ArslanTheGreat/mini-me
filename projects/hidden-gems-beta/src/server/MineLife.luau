@@ -12,6 +12,16 @@ local MineLife = {}
 
 local DUST = { beetle = 3, moth = 2, crab = 6, worm = 8, bat = 4 }
 local HP = { beetle = 60, moth = 40, crab = 80, worm = 120, bat = 45 }
+-- the same rank colours as the seams and the cards
+local RANK = {
+	C = Color3.fromRGB(206, 212, 214),
+	B = Color3.fromRGB(138, 206, 120),
+	A = Color3.fromRGB(78, 224, 230),
+	S = Color3.fromRGB(176, 132, 242),
+	SS = Color3.fromRGB(255, 255, 255),
+}
+local TIER_RANK = { timber = "C", dark = "B", vault = "S" }
+local RESPAWN = 45
 local SWING_DAMAGE = 34
 local SWING_REACH = 11
 local MAX_HEALTH = 100
@@ -33,6 +43,8 @@ local swingAt = {}
 local assists = {} -- player -> Model
 local lastHit = {}
 local dustDropped = 0
+local CavernRef = nil
+local spawned = 0
 
 local function part(parent, name, size, cf, color, material, extra)
 	local p = Instance.new("Part")
@@ -161,6 +173,15 @@ local function note(kind: string, model: Model, tier: string)
 	table.insert(alive, { model = model, kind = kind, tier = tier, hp = HP[kind], base = model:GetPivot(), hitAt = 0 })
 	model:SetAttribute("HP", HP[kind])
 	model:SetAttribute("MaxHP", HP[kind])
+	model:SetAttribute("Rank", TIER_RANK[tier] or "S")
+	if not model:FindFirstChild("BibleRim") and not model:FindFirstChild("Rim") then
+		local h = Instance.new("Highlight")
+		h.Name = "BibleRim"
+		h.FillTransparency = 1
+		h.OutlineColor = RANK[TIER_RANK[tier] or "S"]
+		h.OutlineTransparency = 0.1
+		h.Parent = model
+	end
 end
 
 local function countLive()
@@ -249,6 +270,28 @@ local function damage(index: number, amount: number, player: Player?, by: string
 			end
 		end
 		print("[MineLife] down: " .. c.kind .. " | " .. MineLife.report())
+		-- a small gem in the creature's rank colour marks the drop
+		local at = c.base.Position
+		local gem = Instance.new("Part")
+		gem.Name = "DustDrop"
+		gem.Size = Vector3.new(0.8, 0.8, 0.8)
+		gem.Shape = Enum.PartType.Ball
+		gem.CFrame = CFrame.new(at.X, at.Y + 2, at.Z)
+		gem.Color = RANK[TIER_RANK[c.tier] or "S"]
+		gem.Material = Enum.Material.Neon
+		gem.Anchored = true
+		gem.CanCollide = false
+		gem.CanQuery = false
+		gem.Parent = workspace:FindFirstChild("VillageCavern") or workspace
+		game:GetService("TweenService"):Create(gem, TweenInfo.new(0.7), { Transparency = 1, Size = Vector3.new(1.4, 1.4, 1.4) }):Play()
+		task.delay(0.8, function()
+			gem:Destroy()
+		end)
+		local kind, tier = c.kind, c.tier
+		task.delay(RESPAWN, function()
+			spawnOne(kind, tier)
+			print(string.format("[MineLife] %s back in %s after %d s | %s", kind, tier, RESPAWN, MineLife.report()))
+		end)
 	end
 end
 
@@ -500,51 +543,68 @@ local function startRemotes()
 	end)
 end
 
-local function startAmbient(Cavern)
-	local tierLookup = {}
-	for _, tier in ipairs(Cavern.TIERS) do
-		tierLookup[tier.id] = tier
+-- One builder for one critter. A respawn calls the same function, so a killed creature comes
+-- back in the same tier after 45 seconds and the mine never goes dead.
+local function spawnOne(kind: string, tierId: string)
+	if not CavernRef then return end
+	local tier = nil
+	for _, t in ipairs(CavernRef.TIERS) do
+		if t.id == tierId then tier = t end
 	end
-	-- one beetle in the timber
-	local timber = tierLookup.timber
-	local beetle = buildBeetle(CFrame.new(4360, timber.floor + 1.6, timber.z0 + 22))
-	beetle.Parent = workspace:FindFirstChild("VillageCavern") or workspace
-	note("beetle", beetle, "timber")
-	loopCritter(alive[#alive], tierPoints(timber, 6), 3.2, 0, 0.12)
-	-- a moth swarm of three in the dark basalt
-	local dark = tierLookup.dark
-	for i = 1, 3 do
-		local moth = buildMoth(CFrame.new(4360 + (i - 2) * 4, dark.floor + 5, dark.z0 + 14 + i * 3))
-		moth.Parent = workspace:FindFirstChild("VillageCavern") or workspace
-		note("moth", moth, "dark")
-		local pts = {}
-		local c = Vector3.new(4360 + (i - 2) * 3, dark.floor + 0.9, dark.z0 + 24)
-		local r = 5 + i * 1.5
+	if not tier then return end
+	local holder = workspace:FindFirstChild("VillageCavern") or workspace
+	local model
+	local points
+	local speed, hover, wobble = 3.0, 0, 0.12
+	if kind == "beetle" then
+		model = buildBeetle(CFrame.new(4360, tier.floor + 1.6, tier.z0 + 22))
+		points = tierPoints(tier, 6)
+	elseif kind == "moth" then
+		model = buildMoth(CFrame.new(4360 + (spawned % 5 - 2) * 4, tier.floor + 5, tier.z0 + 16))
+		local c = Vector3.new(4360, tier.floor + 0.9, tier.z0 + 24)
+		local r = 5 + (spawned % 3) * 1.5
+		points = {}
 		for k = 0, 5 do
-			local ang = (k / 6) * math.pi * 2 + i
-			table.insert(pts, c + Vector3.new(math.cos(ang) * r, 0, math.sin(ang) * r))
+			local ang = (k / 6) * math.pi * 2 + (spawned % 6)
+			table.insert(points, c + Vector3.new(math.cos(ang) * r, 0, math.sin(ang) * r))
 		end
-		loopCritter(alive[#alive], pts, 2.6, 3.4 + i * 0.4, 0.5)
-	end
-	-- one crystal crab in the vault
-	local vault = tierLookup.vault
-	local crab = buildCrab(CFrame.new(4360, vault.floor + 1.6, vault.z0 + 30))
-	crab.Parent = workspace:FindFirstChild("VillageCavern") or workspace
-	note("crab", crab, "vault")
-	loopCritter(alive[#alive], tierPoints(vault, 8), 2.4, 0.1, 0.14)
-	-- two bats in the vault, swooping along the ceiling and back down
-	for i = 1, 2 do
-		local bat = buildBat(CFrame.new(4360 + i * 3 - 4.5, vault.floor + 12, vault.z0 + 12))
-		bat.Parent = workspace:FindFirstChild("VillageCavern") or workspace
-		note("bat", bat, "vault")
-		local pts = {
-			Vector3.new(4352, vault.floor + 9, vault.z0 + 10),
-			Vector3.new(4368, vault.floor + 4, vault.z0 + 30),
-			Vector3.new(4352, vault.floor + 13, vault.z1 - 18),
-			Vector3.new(4368, vault.floor + 6, vault.z1 - 30),
+		speed, hover, wobble = 2.6, 3.4, 0.5
+	elseif kind == "crab" then
+		model = buildCrab(CFrame.new(4360, tier.floor + 1.6, tier.z0 + 30))
+		points = tierPoints(tier, 8)
+		speed, hover, wobble = 2.4, 0.1, 0.14
+	elseif kind == "bat" then
+		model = buildBat(CFrame.new(4360 + (spawned % 2) * 3 - 4.5, tier.floor + 12, tier.z0 + 12))
+		points = {
+			Vector3.new(4352, tier.floor + 9, tier.z0 + 10),
+			Vector3.new(4368, tier.floor + 4, tier.z0 + 30),
+			Vector3.new(4352, tier.floor + 13, tier.z1 - 18),
+			Vector3.new(4368, tier.floor + 6, tier.z1 - 30),
 		}
-		loopCritter(alive[#alive], pts, 8 + i, 0, 0.8)
+		speed, hover, wobble = 8, 0, 0.8
+	elseif kind == "worm" then
+		model = buildWorm(CFrame.new(4360, tier.floor + 1.4, tier.z0 + 30))
+		points = tierPoints(tier, 10)
+		speed, hover, wobble = 1.6, 0, 0.2
+	else
+		return
 	end
+	spawned += 1
+	model.Parent = holder
+	note(kind, model, tierId)
+	loopCritter(alive[#alive], points, speed, hover, wobble)
+	return model
+end
+
+local function startAmbient(Cavern)
+	CavernRef = Cavern
+	spawnOne("beetle", "timber")
+	for i = 1, 3 do
+		spawnOne("moth", "dark")
+	end
+	spawnOne("crab", "vault")
+	spawnOne("bat", "vault")
+	spawnOne("bat", "vault")
 	print("[MineLife] ambient up | " .. MineLife.report())
 end
 

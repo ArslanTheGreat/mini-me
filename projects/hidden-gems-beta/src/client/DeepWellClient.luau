@@ -13,12 +13,13 @@ local getState = remotes:WaitForChild("GetState")
 local pullRemote = remotes:WaitForChild("Pull")
 local openRemote = remotes:WaitForChild("Open")
 
+-- the bible rank colours, identical to the seams, the tags and the drops
 local RANK_COLORS = {
-	C = Color3.fromRGB(150, 158, 170),
-	B = Color3.fromRGB(120, 210, 140),
-	A = Color3.fromRGB(110, 175, 255),
-	S = Color3.fromRGB(190, 130, 255),
-	SS = Color3.fromRGB(255, 200, 90),
+	C = Color3.fromRGB(206, 212, 214),
+	B = Color3.fromRGB(138, 206, 120),
+	A = Color3.fromRGB(78, 224, 230),
+	S = Color3.fromRGB(176, 132, 242),
+	SS = Color3.fromRGB(255, 255, 255),
 }
 local PULL_TIME = 3.5
 
@@ -119,7 +120,7 @@ local ringStroke = stroke(ring, 8, Color3.fromRGB(210, 180, 255))
 
 local artTitle = label(art, "DEEP WELL", 34, UDim2.fromOffset(22, 18), Enum.Font.GothamBlack, Color3.fromRGB(255, 240, 210))
 artTitle.Size = UDim2.new(0.7, 0, 0, 40)
-local artSub = label(art, "SUMMON THE GIRLS OF THE WELL", 14, UDim2.fromOffset(24, 62), Enum.Font.GothamBold, Color3.fromRGB(225, 210, 255))
+local artSub = label(art, "SUMMON THE GIRLS OF THE WELL", 18, UDim2.fromOffset(24, 62), Enum.Font.GothamBold, Color3.fromRGB(225, 210, 255))
 artSub.Size = UDim2.new(0.7, 0, 0, 20)
 
 local closeBtn = Instance.new("TextButton")
@@ -138,7 +139,7 @@ corner(closeBtn, 10)
 
 local balanceLabel = label(screen, "GEM DUST 0", 20, UDim2.fromOffset(20, 158), Enum.Font.GothamBold, Color3.fromRGB(215, 190, 255))
 balanceLabel.Size = UDim2.new(1, -40, 0, 26)
-local costLabel = label(screen, "COST 50 PER PULL", 16, UDim2.fromOffset(20, 186), Enum.Font.GothamMedium, Color3.fromRGB(200, 195, 215))
+local costLabel = label(screen, "COST 50 PER PULL", 18, UDim2.fromOffset(20, 186), Enum.Font.GothamMedium, Color3.fromRGB(200, 195, 215))
 costLabel.Size = UDim2.new(1, -40, 0, 22)
 local oddsLabel = label(screen, "C 60%   B 28%   A 9%   S 2.5%   SS 0.5%", 15, UDim2.fromOffset(20, 210), Enum.Font.GothamMedium, Color3.fromRGB(170, 165, 190))
 oddsLabel.Size = UDim2.new(1, -40, 0, 20)
@@ -192,7 +193,7 @@ collectionTab.Size = UDim2.fromOffset(200, 40)
 collectionTab.BackgroundColor3 = Color3.fromRGB(44, 40, 58)
 collectionTab.Text = "COLLECTION"
 collectionTab.Font = Enum.Font.GothamBlack
-collectionTab.TextSize = 16
+collectionTab.TextSize = 18
 collectionTab.TextColor3 = Color3.fromRGB(220, 215, 235)
 collectionTab.AutoButtonColor = false
 collectionTab.Parent = screen
@@ -203,7 +204,7 @@ collectionList.BackgroundTransparency = 1
 collectionList.Position = UDim2.fromOffset(24, 388)
 collectionList.Size = UDim2.new(1, -48, 0, 44)
 collectionList.Font = Enum.Font.GothamMedium
-collectionList.TextSize = 15
+collectionList.TextSize = 18
 collectionList.TextXAlignment = Enum.TextXAlignment.Left
 collectionList.TextYAlignment = Enum.TextYAlignment.Top
 collectionList.TextWrapped = true
@@ -240,7 +241,7 @@ corner(band, 18)
 
 local rankLabel = label(band, "A", 44, UDim2.fromOffset(20, 16), Enum.Font.GothamBlack, Color3.fromRGB(20, 20, 30))
 rankLabel.Size = UDim2.fromOffset(120, 54)
-local dupLabel = label(band, "DUPLICATE +25 DUST", 14, UDim2.fromOffset(20, 56), Enum.Font.GothamBold, Color3.fromRGB(40, 40, 50))
+local dupLabel = label(band, "DUPLICATE +25 DUST", 18, UDim2.fromOffset(20, 56), Enum.Font.GothamBold, Color3.fromRGB(40, 40, 50))
 dupLabel.Size = UDim2.new(1, -40, 0, 20)
 
 local nameLabel = label(card, "MICA", 36, UDim2.fromOffset(20, 104), Enum.Font.GothamBlack, Color3.fromRGB(255, 240, 210))
@@ -275,7 +276,7 @@ figureBody.BackgroundColor3 = Color3.fromRGB(110, 140, 200)
 figureBody.Parent = figure
 corner(figureBody, 8)
 
-local skipLabel = label(card, "click to skip", 14, UDim2.new(0, 0, 1, -34), Enum.Font.GothamMedium, Color3.fromRGB(160, 155, 175))
+local skipLabel = label(card, "click to skip", 18, UDim2.new(0, 0, 1, -34), Enum.Font.GothamMedium, Color3.fromRGB(160, 155, 175))
 skipLabel.TextXAlignment = Enum.TextXAlignment.Center
 
 local flash = Instance.new("Frame")
@@ -435,7 +436,7 @@ summaryBody.Size = UDim2.new(1, -40, 0, 370)
 summaryBody.TextYAlignment = Enum.TextYAlignment.Top
 summaryBody.TextWrapped = true
 
-local summaryFoot = label(summaryCard, "click to close", 14, UDim2.new(0, 0, 1, -30), Enum.Font.GothamMedium, Color3.fromRGB(160, 155, 175))
+local summaryFoot = label(summaryCard, "click to close", 18, UDim2.new(0, 0, 1, -30), Enum.Font.GothamMedium, Color3.fromRGB(160, 155, 175))
 summaryFoot.TextXAlignment = Enum.TextXAlignment.Center
 
 pull10.MouseButton1Click:Connect(function()
@@ -479,5 +480,42 @@ end)
 summary.MouseButton1Click:Connect(function()
 	summary.Visible = false
 end)
+
+
+-- The well calls out when the balance first covers a pull.
+local readyFolder = game:GetService("ReplicatedStorage"):WaitForChild("DeepWellRemotes", 20)
+if readyFolder then
+	local readyEvent = readyFolder:WaitForChild("Ready", 20)
+	local toast = Instance.new("TextLabel")
+	toast.Name = "Ready"
+	toast.AnchorPoint = Vector2.new(0.5, 0)
+	toast.Position = UDim2.new(0.5, 0, 0, 134)
+	toast.Size = UDim2.fromOffset(560, 44)
+	toast.BackgroundColor3 = Color3.fromRGB(28, 20, 46)
+	toast.BackgroundTransparency = 0.08
+	toast.Font = Enum.Font.GothamBlack
+	toast.TextSize = 20
+	toast.TextColor3 = Color3.fromRGB(255, 240, 210)
+	toast.Text = "THE DEEP WELL IS READY"
+	toast.Visible = false
+	toast.Parent = gui
+	corner(toast, 12)
+	stroke(toast, 3, Color3.fromRGB(176, 132, 242))
+	if readyEvent then
+		readyEvent.OnClientEvent:Connect(function(dust)
+			toast.Text = "THE DEEP WELL IS READY - " .. tostring(dust) .. " GEM DUST"
+			toast.Visible = true
+			toast.TextTransparency = 0
+			task.delay(4, function()
+				for i = 1, 10 do
+					toast.TextTransparency = i / 10
+					task.wait(0.08)
+				end
+				toast.Visible = false
+				toast.TextTransparency = 0
+			end)
+		end)
+	end
+end
 
 return "DeepWellClient ready"

@@ -68,6 +68,8 @@ end
 local function push(player: Player)
 	local p = profiles[player]
 	if not p then return end
+	local before = p.lastDust or 0
+	p.lastDust = p.dust
 	player:SetAttribute("DW_Dust", p.dust)
 	player:SetAttribute("DW_PityA", p.pityA)
 	player:SetAttribute("DW_PityS", p.pityS)
@@ -77,6 +79,10 @@ local function push(player: Player)
 		table.insert(parts, girl.id .. ":" .. tostring(p.collection[girl.id] or 0))
 	end
 	player:SetAttribute("DW_Collection", table.concat(parts, ","))
+	-- the first time the balance covers a pull, the well calls out
+	if before < DeepWell.COST and p.dust >= DeepWell.COST and DeepWell.onReady then
+		DeepWell.onReady(player, p.dust)
+	end
 end
 
 function DeepWell.state(player: Player)
@@ -542,6 +548,42 @@ local function facePlayers()
 	end)
 end
 
+-- A short, warm pulse on the portal so a player at 50 dust sees where to walk.
+function DeepWell.pulse()
+	local portal = workspace:FindFirstChild("DeepWellPortal")
+	if not portal then return end
+	local step = portal:FindFirstChild("Portal step")
+	local face = step and step:FindFirstChild("Face")
+	local ring = portal:FindFirstChild("Ring")
+	local light = portal:FindFirstChild("Well light")
+	local function bump(part, from, to)
+		if part and part:IsA("BasePart") then
+			part:SetAttribute("PulseFrom", from)
+			part:SetAttribute("PulseTo", to)
+		end
+	end
+	bump(face, 1, 1.6)
+	if light and light:IsA("PointLight") then
+		local was = light.Brightness
+		light.Brightness = was + 2.5
+		task.delay(1.4, function()
+			if light.Parent then
+				light.Brightness = was
+			end
+		end)
+	end
+	if ring and ring:IsA("BasePart") then
+		local was = ring.Color
+		ring.Color = Color3.fromRGB(255, 236, 200)
+		task.delay(0.7, function()
+			if ring.Parent then
+				ring.Color = was
+			end
+		end)
+	end
+	print("[DeepWell] portal pulses for the pull price")
+end
+
 function DeepWell.cheer(girlId: string)
 	local model = DeepWell.girls[girlId]
 	if model then
@@ -573,6 +615,15 @@ function DeepWell.start()
 	local reveal = Instance.new("RemoteEvent")
 	reveal.Name = "Reveal"
 	reveal.Parent = remotes
+	local ready = Instance.new("RemoteEvent")
+	ready.Name = "Ready"
+	ready.Parent = remotes
+	DeepWell.onReady = function(player, dust)
+		pcall(function()
+			DeepWell.pulse()
+			ready:FireClient(player, dust)
+		end)
+	end
 
 	local portal = buildPortal()
 	local prompt = portal:FindFirstChild("Portal step") and portal["Portal step"]:FindFirstChild("Summon")

@@ -3,6 +3,57 @@
 Place: universe 10783977372, place 102583151469622. Every pass prints `game.GameId` (must be
 10783977372) and the Workspace BasePart count.
 
+## Pass 45 state — the bible sweep
+
+`BetaServer/BibleSweep` runs last. It audits the whole place, fixes it, then audits again.
+
+Allowed materials: SmoothPlastic, Grass, Wood, WoodPlanks, Slate, Neon, Glass.
+Allowed colours: cream `250,244,230`, light slate `206,212,214`, warm stone `226,216,196`,
+coral `242,126,110`, honey `228,178,106`, leaf `138,206,120`, deep leaf `112,184,96`,
+turquoise `78,224,230`, and the rank colours C light slate, B leaf, A turquoise,
+S violet `176,132,242`, SS white.
+
+| | before | after |
+| --- | --- | --- |
+| parts checked | 19,368 | 19,368 |
+| bad material | 1,496 | 1 |
+| bad colour | 6,310 | 0 |
+| material changed | — | 2,235 |
+| colour changed | — | 14,325 |
+
+Bad materials before: Metal 897, Fabric 175, Plastic 104, Rock 101, Cobblestone 92,
+CorrodedMetal 41, Limestone 38, Water 18. The biggest bad colour was `198,148,84` x2004.
+
+Value steps: 2,962 touching pairs shared one value; 2,432 were stepped. Rims: 75 targets, 14 added,
+all with FillTransparency 1 and OutlineTransparency 0.1. Mine rock is light slate, never cream.
+
+Rank colours are now one table in four places: seams (`VillageCavern.TIERS`), creature rims,
+HUD band tags and the pull cards.
+
+Dust per seam: timber 10, dark 15, vault 25, spawn outcrop 10, Mica +1. Live from the server:
+cost 50, ten pull 450, duplicate refund 25, rates C 60 B 28 A 9 S 2.5 SS 0.5, pity 40 and 200.
+
+Creatures return 45 s after a kill, in the same tier, with a rank-coloured gem at the drop.
+The SWING button stays on every device.
+
+First minute, walked: spawn at HG_Spawn `4000,0,812`; nearest seam `VillageOutcrop_1` at
+`4012.8,4.2,817.7`, 14 studs; three hits break it; dust 10 and NEXT 1/11; at 50 dust the portal
+pulses and the toast `THE DEEP WELL IS READY - 50 GEM DUST` shows.
+
+### Not done or open
+- **Mine interiors wash out.** After the sweep the tier walls are light slate, but the accepted
+  outdoor Lighting (Brightness 1.5, Atmosphere Haze 1.1, Density 0.38) scatters inside a closed
+  room and reads as white fog. The tier fill and seam glow are already down to 0.8/0.45 and
+  0.5/0.45; the cause is the global Atmosphere, and changing it moves the accepted village look.
+- The spawn view does not show the mine mouth or the portal: they are 366 and 242 studs away.
+  Three outcrops now sit 14 to 16 studs from the spawn.
+- No real 1280x720 render: the bridge has no window resize (`screen_capture` takes only camera
+  and look). The HUD was checked by computing every rect and TextSize at 1280x720 and every
+  label is now 18 px or more.
+- One part still fails the material list; it is not ours (a Plastic part outside the characters).
+- C rank is light slate, so a common seam is pale against the cream plaza. The bible fixes that
+  colour, so the contrast comes from the rim only.
+
 ## Pass 44 state — life in the mine
 
 ### Dust economy (Fix 1)

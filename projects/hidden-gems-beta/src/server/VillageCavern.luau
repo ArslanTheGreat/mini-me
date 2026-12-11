@@ -50,9 +50,9 @@ Cavern.TIERS = {
 		kind = "tier1",
 		pick = 1,
 		regrow = 45,
-		seamColor = Color3.fromRGB(150, 225, 200),
-		glowRange = 16,
-		glowBrightness = 0.75,
+		seamColor = Color3.fromRGB(206, 212, 214),
+		glowRange = 14,
+		glowBrightness = 0.45,
 	},
 	{
 		id = "dark",
@@ -70,9 +70,9 @@ Cavern.TIERS = {
 		kind = "seam",
 		pick = 1,
 		regrow = 75,
-		seamColor = Color3.fromRGB(110, 200, 255),
-		glowRange = 20,
-		glowBrightness = 0.9,
+		seamColor = Color3.fromRGB(138, 206, 120),
+		glowRange = 14,
+		glowBrightness = 0.45,
 	},
 	{
 		id = "vault",
@@ -90,9 +90,9 @@ Cavern.TIERS = {
 		kind = "tier2",
 		pick = 1,
 		regrow = 60,
-		seamColor = Color3.fromRGB(170, 130, 255),
+		seamColor = Color3.fromRGB(176, 132, 242),
 		glowRange = 20,
-		glowBrightness = 1.0,
+		glowBrightness = 0.9,
 	},
 }
 
@@ -466,7 +466,7 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 		then Color3.fromRGB(255, 186, 112)
 		elseif tier.id == "dark" then Color3.fromRGB(186, 212, 255)
 		else Color3.fromRGB(255, 214, 170)
-	fill.Brightness = if tier.id == "timber" then 1.15 elseif tier.id == "dark" then 0.95 else 0.35
+	fill.Brightness = if tier.id == "timber" then 0.8 elseif tier.id == "dark" then 0.5 else 0.35
 	fill.Shadows = false
 	fill.Parent = part(model, "Fill", Vector3.new(0.4, 0.4, 0.4), CFrame.new(x, y + h - 2.2, zc), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, { Transparency = 1, CanCollide = false })
 
@@ -559,21 +559,32 @@ end
 
 -- Three outcrops on the village rock, close to the spawn, so the first seam is a short walk.
 local function surfaceSeams(holder: Instance, nodes: Instance, MiningService: any): number
-	local spawn = workspace:FindFirstChildOfClass("SpawnLocation")
-	local origin = if spawn then spawn.Position else Vector3.new(4019, -115, 409)
+	-- the town plaza spawn is the one a new player starts on: HG_Spawn, never the ledge
+	local origin = Vector3.new(4000, 0, 812)
+	local town = workspace:FindFirstChild("HG_Town_G0")
+	if town then
+		local props = town:FindFirstChild("HG_Town_G9_Props")
+		local spawn = props and props:FindFirstChild("HG_Spawn")
+		if spawn and spawn:IsA("BasePart") then
+			origin = spawn.Position
+		end
+	end
 	local def = Cavern.TIERS[1]
 	local placed = 0
 	for i = 1, 3 do
 		local angle = math.rad((i - 1) * 120 + 24)
-		local radius = 16 + i * 5
+		local radius = 13 + i
 		local x = origin.X + math.cos(angle) * radius
 		local z = origin.Z + math.sin(angle) * radius
 		local params = RaycastParams.new()
 		params.FilterDescendantsInstances = { holder }
 		params.FilterType = Enum.RaycastFilterType.Exclude
 		local hit = workspace:Raycast(Vector3.new(x, origin.Y + 80, z), Vector3.new(0, -160, 0), params)
-		if hit and hit.Normal.Y > 0.55 then
-			local seamModel = seam(holder, def, 200 + i, CFrame.new(hit.Position + Vector3.new(0, 2.2, 0)))
+		local ground = if hit and hit.Normal.Y > 0.55 then hit.Position else Vector3.new(x, origin.Y + 1, z)
+		if hit ~= nil or ground.Y > -1000 then
+			local seamModel = seam(holder, def, 200 + i, CFrame.new(ground + Vector3.new(0, 2.2, 0)))
+			-- the very first seam a player meets takes three hits, not four
+			seamModel:SetAttribute("Hits", 3)
 			seamModel.Name = "VillageOutcrop_" .. i
 			seamModel:SetAttribute("Cavern", true)
 			seamModel:SetAttribute("Surface", true)
@@ -835,6 +846,10 @@ function Cavern.start()
 	pcall(function()
 		local MineLife = require(script.Parent:WaitForChild("MineLife"))
 		MineLife.start(Cavern, nodes)
+	end)
+	pcall(function()
+		local BibleSweep = require(script.Parent:WaitForChild("BibleSweep"))
+		BibleSweep.start()
 	end)
 	print(string.format("[VillageCavern] tiers=%d seams=%d ledgeY=%.1f", #Cavern.TIERS, built, ledgeY))
 	return holder
