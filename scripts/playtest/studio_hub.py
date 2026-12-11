@@ -230,7 +230,7 @@ def table(rows: list[dict[str, Any]]) -> str:
     for row in rows:
         lines.append(
             "  port={port}  place={place}  universe={universe}  name={name}  last seen {seen}".format(
-                port=row.get("port"),
+                port=row.get("port") or "?",
                 place=row.get("place_id") or "?",
                 universe=row.get("universe_id") or "?",
                 name=row.get("name") or "(unnamed)",
@@ -366,7 +366,10 @@ def fetch_sessions(url: str, token: str) -> list[dict[str, Any]]:
         rows = body.get("sessions")
         if isinstance(rows, list):
             return [row for row in rows if isinstance(row, dict)]
-        return [body] if body.get("ok") else []
+        if body.get("ok"):
+            # One bridge answers directly: it is one session, with no place id on old builds.
+            return [{**body, "url": base}]
+        return []
     return live_sessions(token)
 
 
