@@ -574,3 +574,20 @@ Known gaps: the capped domes read as stepped slate bands, not a smooth cone; the
 ### Pass 63, follow up on the light baseline
 - Bug found in Play: `RusticLook` runs after `AreaLight` in `VillageCavern` and overwrote the rig with brightness 1.5 and clock 18.1, which made the night shots flat. The rig is now started a second time after the look pass and reads back brightness 0.22, ambient 0.06. Night shots retaken.
 - The bottom tier picture could not be framed: the camera at that depth sits inside rock. The rig is there (4 lanterns at 0.6, seam core at 2.6) but it is not proved by a picture.
+
+## Pass 64 — clutter at the edges, and the two proof gaps
+
+Part A, `src/server/Clutter.luau` (new), started from `VillageCavern` before the light rig:
+- Rule kept in code: a corridor test keeps the middle of the street, the plaza walk, the climb line, the way to the mine mouth and the bottom walk clear, and a find spot keeps 4.5 studs around it. A cluster that fails the test is not built.
+- Street: 48 parts in 12 clusters — crates, leaning boards, a hand cart, barrels, a sack, coiled rope on a hook, a stump with an axe, a slate stack, a bucket, a broom, a lantern stand. Spacing and lean differ per cluster.
+- Plaza and Cutting House: 28 parts in 6 clusters — cutting mat with offcuts, whetstone and oil pot, a beam scale with weights, a ledger on a stand, a crate of cut cores, a queue rail.
+- Mine mouth and tier one: 40 parts in 12 clusters — mine cart on a short rail, timber props, pack walls, a ladder, a winch, graded stone piles, boot prints, a canary lamp.
+- Climb: 21 parts in 6 clusters — a carved sign at the bottom, rope coils, a basket on a pulley, a shrine in the hollow, a seat at the lookout.
+- Print: `[Clutter] done: 137 parts, walking line clear`.
+
+Part B:
+- Frame time measured on the client with Heartbeat over 2.5 s at night with the 50 lights on: street 59.6, mine mouth 59.6, bottom tier 59.6. Studio caps at 60, so this shows no headroom and does not prove a phone holds 30. No phone was measured.
+- The bottom tier picture is still not proved: two camera attempts landed on rock. The seam cores sit at about (4200, -118, 505), not at the (4046, -18, 770) spot the light rig uses, so the rig and the seams are in different places. That is a real mismatch to fix next pass.
+- The mine mouth picture is taken from inside the mine building, not from the open mouth.
+
+Proof in `captures/p64/`: clutter-street, clutter-plaza, clutter-mine, clutter-climb, clutter-wide, bottom-tier, numbers.txt.

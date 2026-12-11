@@ -1,0 +1,10 @@
+[Clutter] street: 48 parts in 12 clusters
+[Clutter] plaza and Cutting House: 28 parts in 6 clusters
+[Clutter] mine mouth and tier one: 40 parts in 12 clusters
+[Clutter] climb: 21 parts in 6 clusters
+[Clutter] done: 137 parts, walking line clear on the street, plaza, mine mouth and bridge
+frame time (Studio, night, 50 lights on):
+street: 59.6 fps over 2.5 s (150 frames)
+mine mouth: 59.6 fps over 2.5 s (149 frames)
+bottom tier: 59.6 fps over 2.5 s (150 frames)
+note: Studio caps at 60, so these numbers show no headroom. A phone was not measured.

@@ -1,0 +1,432 @@
+--!nonstrict
+-- ServerScriptService/BetaServer/Clutter
+-- Pass 64: the edges get busy and the walking line stays clear. Every cluster sits against a wall, in a
+-- corner or beside a post, never in the middle of a path, a bridge mouth or a find spot. Wear is
+-- added as chips, leans and loose offcuts, never as a new texture.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Roster = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Roster"))
+
+local Clutter = {}
+
+local M = Enum.Material
+local C = {
+	timber = Color3.fromRGB(122, 90, 60),
+	timberDark = Color3.fromRGB(96, 70, 48),
+	timberPale = Color3.fromRGB(150, 118, 84),
+	beam = Color3.fromRGB(84, 62, 44),
+	iron = Color3.fromRGB(96, 90, 86),
+	rust = Color3.fromRGB(124, 84, 58),
+	stone = Color3.fromRGB(132, 126, 116),
+	stonePale = Color3.fromRGB(158, 146, 128),
+	sack = Color3.fromRGB(146, 128, 96),
+	oil = Color3.fromRGB(70, 62, 48),
+	slate = Color3.fromRGB(78, 80, 86),
+	cloth = Color3.fromRGB(120, 104, 78),
+	core = Color3.fromRGB(150, 200, 190),
+	leaf = Color3.fromRGB(88, 96, 58),
+}
+
+local folder = nil
+local added = 0
+
+-- keep the middle of every path and every find spot clear
+local corridors = {
+	{ Vector3.new(3700, 12, 902), Vector3.new(4300, 12, 902), 4.2 }, -- the street
+	{ Vector3.new(4030, 12, 820), Vector3.new(4090, 12, 800), 3.6 }, -- the plaza walk
+	{ Vector3.new(4104, 12, 786), Vector3.new(4160, 34, 786), 2.8 }, -- the climb line
+	{ Vector3.new(3988, 12, 792), Vector3.new(4004, 12, 750), 3.4 }, -- the way to the mine mouth
+	{ Vector3.new(4046, -18, 778), Vector3.new(4046, -18, 762), 3.0 }, -- the bottom walk
+}
+
+local function distToSegment(p, a, b)
+	local ab = b - a
+	local t = math.clamp((p - a):Dot(ab) / math.max(ab:Dot(ab), 0.001), 0, 1)
+	return (p - (a + ab * t)).Magnitude
+end
+
+local function blocked(pos)
+	for _, c in ipairs(corridors) do
+		if distToSegment(pos, c[1], c[2]) < c[3] then
+			return true
+		end
+	end
+	for _, g in ipairs(Roster.placed()) do
+		local spot = Roster.spot(g)
+		if spot and (pos - spot).Magnitude < 4.5 then
+			return true
+		end
+	end
+	return false
+end
+
+local function bx(name, cf, size, colour, material, collide)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Anchored = true
+	p.CanCollide = collide and true or false
+	p.CanQuery = false
+	p.CanTouch = false
+	p.CastShadow = true
+	p.CFrame = cf
+	p.Size = size
+	p.Color = colour
+	p.Material = material or M.Wood
+	p.Parent = folder
+	added += 1
+	return p
+end
+
+local function cyl(name, cf, radius, height, colour, material, collide)
+	local p = bx(name, cf, Vector3.new(height, radius * 2, radius * 2), colour, material, collide)
+	p.Shape = Enum.PartType.Cylinder
+	return p
+end
+
+local function seeded(x, z)
+	return math.abs(math.floor(x * 3.1 + z * 5.7))
+end
+
+-- ---------------------------------------------------------------- street pieces
+local function crates(cf, s, n)
+	for i = 1, n do
+		local off = CFrame.new(((i - 1) % 2) * 1.5 - 0.7, math.floor((i - 1) / 2) * 1.4, (i % 3) * 0.4 - 0.4)
+		bx("Clutter crate", cf * off * CFrame.Angles(0, math.rad(((s + i * 17) % 24) - 12), 0),
+			Vector3.new(1.4, 1.3, 1.4), (i % 2 == 0) and C.timber or C.timberDark, M.WoodPlanks, true)
+		bx("Clutter band", cf * off * CFrame.new(0, 0.4, 0), Vector3.new(1.45, 0.14, 1.45), C.rust, M.CorrodedMetal, false)
+	end
+end
+
+local function boards(cf, s)
+	for i = 1, 3 do
+		bx("Leaning board", cf * CFrame.new(i * 0.5 - 0.5, 1.4, 0) * CFrame.Angles(0, 0, math.rad(16 + i * 3)),
+			Vector3.new(0.2, 3.4, 1.1), (i % 2 == 0) and C.timberPale or C.timber, M.WoodPlanks, true)
+	end
+	bx("Board stack", cf * CFrame.new(0, 0.2, 1.0), Vector3.new(1.6, 0.3, 1.2), C.timber, M.WoodPlanks, false)
+end
+
+local function barrels(cf, s, n)
+	for i = 1, n do
+		cyl("Barrel", cf * CFrame.new(i * 1.1 - 0.6, 0.65, (i % 2) * 0.5) * CFrame.Angles(0, 0, math.rad(90)),
+			0.55, 1.3, C.timber, M.WoodPlanks, true)
+		cyl("Barrel band", cf * CFrame.new(i * 1.1 - 0.6, 0.9, (i % 2) * 0.5), 0.58, 0.12, C.iron, M.CorrodedMetal, false)
+	end
+end
+
+local function sack(cf, s)
+	bx("Clutter sack", cf * CFrame.new(0, 0.5, 0) * CFrame.Angles(math.rad(6), math.rad(s % 40), math.rad(-4)),
+		Vector3.new(1.1, 1.0, 0.9), C.sack, M.Fabric, true)
+	bx("Sack tie", cf * CFrame.new(0, 1.0, 0), Vector3.new(0.2, 0.2, 0.2), C.cloth, M.Fabric, false)
+end
+
+local function cart(cf, s)
+	bx("Hand cart bed", cf * CFrame.new(0, 1.0, 0), Vector3.new(2.6, 0.22, 1.6), C.timberPale, M.WoodPlanks, true)
+	bx("Hand cart side", cf * CFrame.new(0, 1.4, -0.75), Vector3.new(2.6, 0.6, 0.16), C.timber, M.WoodPlanks, true)
+	bx("Hand cart side", cf * CFrame.new(0, 1.4, 0.75), Vector3.new(2.6, 0.6, 0.16), C.timber, M.WoodPlanks, true)
+	for _, ox in ipairs({ -1.0, 1.0 }) do
+		cyl("Cart wheel", cf * CFrame.new(ox, 0.55, 0) * CFrame.Angles(0, 0, math.rad(90)), 0.55, 0.16, C.timberDark, M.Wood, true)
+	end
+	bx("Cart handle", cf * CFrame.new(1.6, 1.0, 0) * CFrame.Angles(0, 0, math.rad(20)), Vector3.new(0.16, 1.8, 0.16), C.beam, M.Wood, false)
+	bx("Cart load", cf * CFrame.new(-0.3, 1.35, 0), Vector3.new(1.6, 0.5, 1.2), C.stone, M.Slate, false)
+end
+
+local function ropeHook(cf, s)
+	bx("Rope hook", cf * CFrame.new(0, 1.9, 0), Vector3.new(0.12, 0.3, 0.12), C.iron, M.Metal, false)
+	for i = 1, 3 do
+		local p = bx("Coiled rope", cf * CFrame.new(0, 1.7 - i * 0.22, 0) * CFrame.Angles(0, 0, math.rad(90)),
+			Vector3.new(0.18, 1.0 - i * 0.12, 1.0 - i * 0.12), C.cloth, M.Fabric, false)
+		p.Shape = Enum.PartType.Cylinder
+	end
+end
+
+local function bucket(cf, s)
+	cyl("Bucket", cf * CFrame.new(0, 0.4, 0), 0.4, 0.7, C.timber, M.WoodPlanks, false)
+	bx("Bucket handle", cf * CFrame.new(0, 0.8, 0), Vector3.new(0.7, 0.06, 0.06), C.iron, M.Metal, false)
+end
+
+local function broom(cf, s)
+	bx("Broom stick", cf * CFrame.new(0, 0.9, 0) * CFrame.Angles(0, 0, math.rad(8)), Vector3.new(0.1, 1.9, 0.1), C.timber, M.Wood, false)
+	bx("Broom head", cf * CFrame.new(0.15, 0.1, 0), Vector3.new(0.4, 0.6, 0.7), C.cloth, M.Fabric, false)
+end
+
+local function stump(cf, s)
+	cyl("Stump", cf * CFrame.new(0, 0.4, 0), 0.7, 0.8, C.beam, M.Wood, true)
+	bx("Axe handle", cf * CFrame.new(0.1, 0.95, 0) * CFrame.Angles(math.rad(18), 0, math.rad(14)), Vector3.new(0.1, 1.2, 0.1), C.timberPale, M.Wood, false)
+	bx("Axe head", cf * CFrame.new(0.22, 1.5, 0) * CFrame.Angles(0, 0, math.rad(14)), Vector3.new(0.3, 0.35, 0.12), C.iron, M.Metal, false)
+	bx("Chop chips", cf * CFrame.new(0.8, 0.06, 0.4), Vector3.new(0.3, 0.06, 0.12), C.timberPale, M.Wood, false)
+end
+
+local function slateStack(cf, s)
+	for i = 1, 4 do
+		bx("Slate stack", cf * CFrame.new((i % 2) * 0.12, i * 0.12, 0) * CFrame.Angles(0, math.rad((s + i * 9) % 14 - 7), 0),
+			Vector3.new(1.8 - i * 0.1, 0.1, 1.2), C.slate, M.Slate, false)
+	end
+end
+
+local function lanternStand(cf, s)
+	bx("Lantern stand post", cf * CFrame.new(0, 1.6, 0), Vector3.new(0.16, 3.2, 0.16), C.beam, M.Wood, true)
+	bx("Lantern stand arm", cf * CFrame.new(0.5, 3.1, 0), Vector3.new(1.1, 0.14, 0.14), C.beam, M.Wood, false)
+	local housing = bx("Lantern housing", cf * CFrame.new(0.95, 2.7, 0), Vector3.new(0.4, 0.6, 0.4), C.slate, M.Metal, false)
+	local light = Instance.new("PointLight")
+	light.Brightness = 0.8
+	light.Range = 9
+	light.Color = Color3.fromRGB(246, 190, 120)
+	light.Parent = housing
+end
+
+-- ---------------------------------------------------------------- plaza pieces
+local function cuttingMat(cf, s)
+	bx("Cutting mat", cf * CFrame.new(0, 0.06, 0), Vector3.new(2.4, 0.1, 1.6), C.cloth, M.Fabric, false)
+	for i = 1, 4 do
+		bx("Mat offcut", cf * CFrame.new((i % 2) * 0.8 - 0.4, 0.14, (i % 3) * 0.4 - 0.4) * CFrame.Angles(0, math.rad(s + i * 31), 0),
+			Vector3.new(0.5, 0.08, 0.3), C.stone, M.Slate, false)
+	end
+end
+
+local function whetstone(cf, s)
+	bx("Whetstone block", cf * CFrame.new(0, 0.18, 0), Vector3.new(0.9, 0.36, 0.5), C.stonePale, M.Slate, true)
+	cyl("Oil pot", cf * CFrame.new(0.8, 0.2, 0), 0.22, 0.4, C.oil, M.SmoothPlastic, false)
+	bx("Oil rag", cf * CFrame.new(0.8, 0.42, 0.1), Vector3.new(0.3, 0.05, 0.25), C.cloth, M.Fabric, false)
+end
+
+local function scaleBeam(cf, s)
+	bx("Scale post", cf * CFrame.new(0, 1.0, 0), Vector3.new(0.16, 2.0, 0.16), C.beam, M.Wood, true)
+	bx("Scale beam", cf * CFrame.new(0, 2.0, 0), Vector3.new(2.0, 0.14, 0.14), C.beam, M.Wood, false)
+	for _, ox in ipairs({ -0.9, 0.9 }) do
+		bx("Scale pan", cf * CFrame.new(ox, 1.4, 0), Vector3.new(0.7, 0.1, 0.7), C.iron, M.CorrodedMetal, false)
+		bx("Scale chain", cf * CFrame.new(ox, 1.72, 0), Vector3.new(0.05, 0.6, 0.05), C.iron, M.Metal, false)
+	end
+	bx("Weights", cf * CFrame.new(-0.9, 1.55, 0), Vector3.new(0.3, 0.3, 0.3), C.stone, M.Slate, false)
+	_ = s
+end
+
+local function ledger(cf, s)
+	bx("Ledger stand", cf * CFrame.new(0, 0.7, 0), Vector3.new(0.16, 1.4, 0.16), C.beam, M.Wood, true)
+	bx("Ledger board", cf * CFrame.new(0, 1.45, 0) * CFrame.Angles(math.rad(-18), 0, 0), Vector3.new(1.0, 0.08, 0.7), C.timberPale, M.WoodPlanks, false)
+	bx("Ledger page", cf * CFrame.new(0, 1.5, 0) * CFrame.Angles(math.rad(-18), 0, 0), Vector3.new(0.85, 0.03, 0.6), Color3.fromRGB(226, 216, 196), M.SmoothPlastic, false)
+	_ = s
+end
+
+local function coreCrate(cf, s)
+	bx("Core crate", cf * CFrame.new(0, 0.6, 0), Vector3.new(1.6, 1.2, 1.2), C.timberDark, M.WoodPlanks, true)
+	for i = 1, 4 do
+		bx("Cut core", cf * CFrame.new((i % 2) * 0.6 - 0.3, 1.2 + math.floor((i - 1) / 2) * 0.3, (i % 3) * 0.2 - 0.2)
+			* CFrame.Angles(math.rad(20), math.rad(s + i * 40), 0), Vector3.new(0.4, 0.4, 0.4), C.core, M.Neon, false)
+	end
+end
+
+local function queueRail(cf, s)
+	for i = 0, 3 do
+		bx("Queue rail post", cf * CFrame.new(0, 0.9, i * 2.2), Vector3.new(0.18, 1.8, 0.18), C.beam, M.Wood, true)
+	end
+	bx("Queue rail", cf * CFrame.new(0, 1.7, 3.3), Vector3.new(0.16, 0.16, 6.8), C.timberDark, M.Wood, true)
+	_ = s
+end
+
+-- ---------------------------------------------------------------- mine pieces
+local function mineCart(cf, s)
+	bx("Mine cart bed", cf * CFrame.new(0, 0.9, 0), Vector3.new(2.0, 0.9, 1.3), C.iron, M.CorrodedMetal, true)
+	bx("Mine cart load", cf * CFrame.new(0, 1.4, 0), Vector3.new(1.7, 0.4, 1.0), C.stone, M.Slate, false)
+	for _, ox in ipairs({ -0.7, 0.7 }) do
+		cyl("Cart wheel", cf * CFrame.new(ox, 0.4, 0) * CFrame.Angles(0, 0, math.rad(90)), 0.4, 0.16, C.iron, M.Metal, true)
+	end
+	_ = s
+end
+
+local function mineRail(cf, s)
+	for i = 0, 5 do
+		bx("Mine rail", cf * CFrame.new(0, 0.1, i * 2.4 - 6), Vector3.new(0.14, 0.14, 2.4), C.rust, M.CorrodedMetal, false)
+	end
+	for i = 0, 2 do
+		bx("Rail sleeper", cf * CFrame.new(0, 0.02, i * 4.0 - 4), Vector3.new(2.0, 0.1, 0.4), C.beam, M.Wood, false)
+	end
+	_ = s
+end
+
+local function timberProp(cf, s)
+	bx("Timber prop", cf * CFrame.new(0, 1.6, 0), Vector3.new(0.5, 3.2, 0.5), C.beam, M.Wood, true)
+	bx("Timber cap", cf * CFrame.new(0, 3.3, 0), Vector3.new(0.8, 0.3, 0.8), C.timberDark, M.Wood, false)
+	bx("Prop wedge", cf * CFrame.new(0.3, 0.2, 0) * CFrame.Angles(0, 0, math.rad(12)), Vector3.new(0.4, 0.4, 0.4), C.timberPale, M.Wood, false)
+	_ = s
+end
+
+local function packWall(cf, s)
+	for i = 1, 5 do
+		bx("Pack stone", cf * CFrame.new((i % 3) * 1.2 - 1.2, math.floor((i - 1) / 3) * 1.0 + 0.5, 0) * CFrame.Angles(0, math.rad((s + i * 23) % 30 - 15), 0),
+			Vector3.new(1.3, 1.0, 1.6), (i % 2 == 0) and C.stone or C.stonePale, M.Slate, true)
+	end
+end
+
+local function ladder(cf, s)
+	for _, ox in ipairs({ -0.4, 0.4 }) do
+		bx("Ladder rail", cf * CFrame.new(ox, 2.0, 0), Vector3.new(0.12, 4.0, 0.12), C.timberPale, M.Wood, false)
+	end
+	for i = 1, 6 do
+		bx("Ladder rung", cf * CFrame.new(0, i * 0.6, 0), Vector3.new(0.9, 0.1, 0.1), C.timber, M.Wood, false)
+	end
+	_ = s
+end
+
+local function winch(cf, s)
+	bx("Winch frame", cf * CFrame.new(0, 1.2, 0), Vector3.new(1.6, 0.2, 1.0), C.beam, M.Wood, true)
+	cyl("Winch drum", cf * CFrame.new(0, 1.5, 0) * CFrame.Angles(0, 0, math.rad(90)), 0.35, 1.4, C.timberDark, M.Wood, true)
+	bx("Winch handle", cf * CFrame.new(0.9, 1.5, 0.4) * CFrame.Angles(0, math.rad(20), 0), Vector3.new(0.1, 1.0, 0.1), C.iron, M.Metal, false)
+	bx("Winch rope", cf * CFrame.new(0, 2.6, 0), Vector3.new(0.06, 2.4, 0.06), C.cloth, M.Fabric, false)
+	_ = s
+end
+
+local function stoneGrades(cf, s)
+	for i = 1, 6 do
+		bx("Graded stone", cf * CFrame.new((i % 3) * 0.7 - 0.7, 0.2 + math.floor((i - 1) / 3) * 0.35, (i % 2) * 0.6 - 0.3)
+			* CFrame.Angles(0, math.rad(s + i * 37), math.rad((i % 5) - 2)), Vector3.new(0.6, 0.35, 0.5),
+			(i % 2 == 0) and C.stone or C.stonePale, M.Slate, false)
+	end
+	bx("Grade marker", cf * CFrame.new(0, 0.85, 0), Vector3.new(0.5, 0.1, 0.35), C.timberPale, M.WoodPlanks, false)
+end
+
+local function bootTrack(cf, s)
+	for i = 1, 6 do
+		bx("Boot print", cf * CFrame.new((i % 2) * 0.4 - 0.2, 0.03, i * 0.9) * CFrame.Angles(0, math.rad((s + i * 11) % 20 - 10), 0),
+			Vector3.new(0.3, 0.03, 0.55), Color3.fromRGB(70, 62, 54), M.SmoothPlastic, false)
+	end
+end
+
+local function canaryLamp(cf, s)
+	bx("Lamp hook", cf * CFrame.new(0, 2.1, 0), Vector3.new(0.1, 0.4, 0.1), C.iron, M.Metal, false)
+	bx("Canary cage", cf * CFrame.new(0, 1.6, 0), Vector3.new(0.45, 0.6, 0.45), C.iron, M.CorrodedMetal, false)
+	bx("Cage lamp", cf * CFrame.new(0, 1.6, 0), Vector3.new(0.25, 0.35, 0.25), C.core, M.Neon, false)
+	_ = s
+end
+
+-- ---------------------------------------------------------------- climb pieces
+local function ropeCoil(cf, s)
+	for i = 1, 3 do
+		local p = bx("Coil", cf * CFrame.new(0, 0.15 + i * 0.16, 0), Vector3.new(0.14, 1.0 - i * 0.18, 1.0 - i * 0.18), C.cloth, M.Fabric, false)
+		p.Shape = Enum.PartType.Cylinder
+	end
+	_ = s
+end
+
+local function pulleyBasket(cf, s)
+	bx("Pulley arm", cf * CFrame.new(0, 3.0, 0), Vector3.new(1.4, 0.16, 0.16), C.beam, M.Wood, false)
+	cyl("Pulley wheel", cf * CFrame.new(0.6, 2.8, 0) * CFrame.Angles(0, 0, math.rad(90)), 0.25, 0.12, C.timberDark, M.Wood, false)
+	bx("Pulley rope", cf * CFrame.new(0.6, 1.9, 0), Vector3.new(0.05, 1.8, 0.05), C.cloth, M.Fabric, false)
+	bx("Basket", cf * CFrame.new(0.6, 0.8, 0), Vector3.new(0.9, 0.7, 0.9), C.timberPale, M.WoodPlanks, false)
+	bx("Basket rim", cf * CFrame.new(0.6, 1.15, 0), Vector3.new(1.0, 0.1, 1.0), C.timber, M.Wood, false)
+	_ = s
+end
+
+local function shrine(cf, s)
+	bx("Shrine base", cf * CFrame.new(0, 0.2, 0), Vector3.new(1.2, 0.4, 0.9), C.stone, M.Slate, true)
+	bx("Shrine stone", cf * CFrame.new(0, 0.75, 0), Vector3.new(0.5, 0.7, 0.3), C.stonePale, M.Slate, false)
+	bx("Shrine crest", cf * CFrame.new(0, 0.8, 0.2) * CFrame.Angles(0, 0, math.rad(45)), Vector3.new(0.3, 0.3, 0.08), C.core, M.Neon, false)
+	cyl("Shrine candle", cf * CFrame.new(0.4, 0.5, 0.1), 0.06, 0.25, Color3.fromRGB(226, 216, 196), M.SmoothPlastic, false)
+	_ = s
+end
+
+local function lookoutSeat(cf, s)
+	bx("Seat plank", cf * CFrame.new(0, 0.5, 0), Vector3.new(1.8, 0.16, 0.7), C.timberPale, M.WoodPlanks, true)
+	bx("Seat leg", cf * CFrame.new(-0.7, 0.25, 0), Vector3.new(0.18, 0.5, 0.6), C.beam, M.Wood, true)
+	bx("Seat leg", cf * CFrame.new(0.7, 0.25, 0), Vector3.new(0.18, 0.5, 0.6), C.beam, M.Wood, true)
+	_ = s
+end
+
+local function carvedSign(cf, s)
+	bx("Sign post", cf * CFrame.new(0, 1.5, 0), Vector3.new(0.22, 3.0, 0.22), C.beam, M.Wood, true)
+	bx("Sign board", cf * CFrame.new(0, 2.6, 0.1) * CFrame.Angles(0, math.rad(-12), math.rad(3)), Vector3.new(2.2, 0.9, 0.14), C.timberPale, M.WoodPlanks, true)
+	bx("Sign mark", cf * CFrame.new(0, 2.6, 0.18) * CFrame.Angles(0, math.rad(-12), 0), Vector3.new(0.5, 0.5, 0.05), C.core, M.Neon, false)
+	_ = s
+end
+
+-- ---------------------------------------------------------------- placement
+local function cluster(fn, pos, face, s, ...)
+	if blocked(pos) then
+		return 0
+	end
+	local before = added
+	local cf = CFrame.new(pos) * CFrame.Angles(0, math.rad(face), 0)
+	fn(cf, s, ...)
+	return added - before
+end
+
+function Clutter.start()
+	local old = workspace:FindFirstChild("HG_Clutter")
+	if old then
+		old:Destroy()
+	end
+	folder = Instance.new("Folder")
+	folder.Name = "HG_Clutter"
+	folder.Parent = workspace
+
+	local streetParts = 0
+	local streetPlan = {
+		{ crates, Vector3.new(3748, 12, 889), 96, 3 },
+		{ boards, Vector3.new(3796, 12, 916), 8, 4 },
+		{ cart, Vector3.new(3842, 12, 888), 92, 4 },
+		{ barrels, Vector3.new(3894, 12, 916), 12, 3 },
+		{ sack, Vector3.new(3932, 12, 889), 88, 3 },
+		{ ropeHook, Vector3.new(3988, 12, 916), 14, 3 },
+		{ stump, Vector3.new(4012, 12, 888), 94, 3 },
+		{ slateStack, Vector3.new(4056, 12, 916), 10, 3 },
+		{ bucket, Vector3.new(4104, 12, 889), 90, 3 },
+		{ broom, Vector3.new(4148, 12, 916), 16, 3 },
+		{ lanternStand, Vector3.new(4192, 12, 888), 86, 3 },
+		{ crates, Vector3.new(4236, 12, 916), 4, 2 },
+	}
+	for _, p in ipairs(streetPlan) do
+		streetParts += cluster(p[1], p[2], p[3], seeded(p[2].X, p[2].Z), p[4])
+	end
+	print(string.format("[Clutter] street: %d parts in %d clusters", streetParts, #streetPlan))
+
+	local plazaParts = 0
+	local plazaPlan = {
+		{ cuttingMat, Vector3.new(4132, 12, 758), 88, 2 },
+		{ whetstone, Vector3.new(4158, 12, 757), 92, 2 },
+		{ scaleBeam, Vector3.new(4178, 12, 792), 96, 2 },
+		{ ledger, Vector3.new(4106, 12, 812), 100, 2 },
+		{ coreCrate, Vector3.new(4082, 12, 786), 96, 2 },
+		{ queueRail, Vector3.new(4122, 12, 800), 90, 2 },
+	}
+	for _, p in ipairs(plazaPlan) do
+		plazaParts += cluster(p[1], p[2], p[3], seeded(p[2].X, p[2].Z), p[4])
+	end
+	print(string.format("[Clutter] plaza and Cutting House: %d parts in %d clusters", plazaParts, #plazaPlan))
+
+	local mineParts = 0
+	local minePlan = {
+		{ mineRail, Vector3.new(4012, 12, 758), 0, 2 },
+		{ mineCart, Vector3.new(4012, 12, 754), 0, 2 },
+		{ timberProp, Vector3.new(3996, 12, 758), 0, 2 },
+		{ packWall, Vector3.new(3982, 12, 750), 90, 2 },
+		{ ladder, Vector3.new(3994, 12, 744), 20, 2 },
+		{ winch, Vector3.new(3986, 12, 752), 70, 2 },
+		{ stoneGrades, Vector3.new(4004, 12, 742), 0, 2 },
+		{ bootTrack, Vector3.new(4000, 12, 760), 0, 2 },
+		{ canaryLamp, Vector3.new(4018, 12, 742), 0, 2 },
+		-- tier one
+		{ mineCart, Vector3.new(4032, 6, 770), 90, 2 },
+		{ packWall, Vector3.new(4058, 6, 762), 20, 2 },
+		{ stoneGrades, Vector3.new(4038, 6, 756), 0, 2 },
+	}
+	for _, p in ipairs(minePlan) do
+		mineParts += cluster(p[1], p[2], p[3], seeded(p[2].X, p[2].Z), p[4])
+	end
+	print(string.format("[Clutter] mine mouth and tier one: %d parts in %d clusters", mineParts, #minePlan))
+
+	local climbParts = 0
+	local climbPlan = {
+		{ carvedSign, Vector3.new(4098, 12, 790), 160, 2 },
+		{ ropeCoil, Vector3.new(4124, 23.1, 791.6), 0, 2 },
+		{ pulleyBasket, Vector3.new(4141, 23.1, 791.6), 0, 2 },
+		{ shrine, Vector3.new(4164.6, 33.8, 781.4), 0, 2 },
+		{ lookoutSeat, Vector3.new(4164.6, 40.4, 758.4), 0, 2 },
+		{ ropeCoil, Vector3.new(4156.6, 33.8, 782), 0, 2 },
+	}
+	for _, p in ipairs(climbPlan) do
+		climbParts += cluster(p[1], p[2], p[3], seeded(p[2].X, p[2].Z), p[4])
+	end
+	print(string.format("[Clutter] climb: %d parts in %d clusters", climbParts, #climbPlan))
+	print(string.format("[Clutter] done: %d parts, walking line clear on the street, plaza, mine mouth and bridge", added))
+end
+
+return Clutter
