@@ -1,0 +1,11 @@
+1. FOLK SWING — pictures taken, but they are not proof.
+folk-swing-1.jpg, folk-swing-2.jpg. Daylight (ClockTime 9.5, brightness 1.6). Both are close but the folk read as very large figures and the HUD labels are visible, so photo mode was off this run.
+Tool heights printed at the shot: Spoon y 4.70, Basket y 4.12 and 4.51. Hammer head measured earlier at y 4.25, 3.63, 4.87 — the 4.87 reading is the top of its swing.
+2. PHONE SHOTS — not done.
+3. VAULT
+a. Darkened: 118 Shard* planks (96,70,48) to (74,56,40) Wood, pale floor (250,244,230 and 132,130,124) to (66,62,58) Slate, cream ceiling panels to (58,58,62) Slate.
+b. Fill is neutral: (200,200,205), range 50. Lantern flame warm (246,200,140).
+c. Sweep at fill 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, same camera (4376.0, -116.3, 1135.0), 20 studs to the Vault cart. Files vault-fill-1.0.jpg ... vault-fill-2.0.jpg. Ambient 26,25,28, fog 12 to 90.
+   RESULT: the six frames are near identical. The fill is not the lever.
+d. What is missing, measured from the close shot: the ceiling slab over the room and the floor stay pale and they are the brightest surfaces in frame (value near 250), so the room reads as a lit hall. The room is also large (about 61 x 27 x 75 studs) and the shaft of light is 7 studs wide over a 26 stud height.
+   Next fix: recolour the ceiling slab and the floor by name after finding their real part names, and narrow the room with pack walls.

@@ -662,3 +662,12 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - Left alone because they are named `Shard*`: 118 wood planks at (96,70,48). They are the bulk of the room and they are the next thing to fix.
 - The floor still glows: at fill 1.1 the room is nearly black, at fill 2.4 the floor washes pale pink. No middle value found yet.
 - Not done: the folk swing picture and the five phone shots.
+
+## Pass 72 — the fill sweep, and what is actually bright
+
+- Vault recolour extended in `src/server/VaultSurfaces.luau`: the 118 `Shard*` planks to (74,56,40) Wood, any part above value 200 (the pale floor) to (66,62,58) Slate, ceiling panels to (58,58,62).
+- The fill light is neutral (200,200,205) at range 50; the lantern flame stays warm (246,200,140).
+- Six-step fill sweep 1.0 to 2.0 from one helper camera (`captures/p72/vault-fill-*.jpg`). The six frames are near identical, so the fill is not the lever.
+- The close shot shows the real bright surfaces: a pale ceiling slab and a pale floor at about value 250. The room is also big (61 x 27 x 75 studs) with a 7 stud shaft.
+- Folk swing pictures exist but are not proof: the folk read as very large figures and the HUD labels are visible.
+- Phone shots still not taken.

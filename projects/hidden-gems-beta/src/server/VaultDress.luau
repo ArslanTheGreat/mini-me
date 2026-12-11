@@ -115,7 +115,7 @@ function Vault.start()
 	part("Lantern hook", CFrame.new(cx - 22, floorY + 5.4, cz - 2), Vector3.new(0.12, 0.5, 0.12), C.iron, M.Metal, false)
 	local lantern = part("Vault lantern", CFrame.new(cx - 22, floorY + 4.6, cz - 2), Vector3.new(0.5, 0.7, 0.5), C.iron, M.Metal, false)
 	local ll = Instance.new("PointLight")
-	ll.Color = Color3.fromRGB(246, 190, 120)
+	ll.Color = Color3.fromRGB(246, 200, 140)
 	ll.Brightness = 1.3
 	ll.Range = 16
 	ll.Parent = lantern
@@ -124,7 +124,7 @@ function Vault.start()
 	local fillPart = part("Vault fill", CFrame.new(cx, floorY + 7, cz), Vector3.new(0.4, 0.4, 0.4), C.iron, M.Metal, false)
 	fillPart.Transparency = 1
 	local fill = Instance.new("PointLight")
-	fill.Color = Color3.fromRGB(210, 180, 140)
+	fill.Color = Color3.fromRGB(200, 200, 205)
 	fill.Brightness = 1.1
 	fill.Range = 46
 	fill.Parent = fillPart

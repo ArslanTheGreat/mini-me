@@ -97,8 +97,20 @@ function Vault.start()
 					l.Range = 12
 				end
 				dimmed += 1
-			elseif string.find(n, "core") or string.find(n, "shard") then
+			elseif string.find(n, "core") then
 				-- the seams stay bright on purpose
+			elseif string.find(n, "shard") then
+				-- the bulk of the room: dark timber now, not the old pale planks
+				d.Color = Color3.fromRGB(74, 56, 40)
+				d.Material = M.Wood
+				d.Reflectance = 0.02
+				changed += 1
+			elseif v > 200 then
+				-- anything pale is floor or stone: worn dark stone
+				d.Color = Color3.fromRGB(66, 62, 58)
+				d.Material = M.Slate
+				d.Reflectance = 0.03
+				changed += 1
 			elseif wood then
 				d.Color = Color3.fromRGB(74, 56, 40)
 				d.Material = M.Wood
