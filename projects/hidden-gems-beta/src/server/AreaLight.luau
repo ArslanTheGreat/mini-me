@@ -135,26 +135,40 @@ function Light.start()
 	point("Tier two", Vector3.new(4024, 2, 774), 0.7, 14, Color3.fromRGB(210, 170, 120))
 	print("[Light] mine mouth: mouth 2.4 range 26; tier one 1.2 range 18; tier two 0.7 range 14")
 
-	-- 4. the bottom tier: nearly dark, lantern accents, the seam core the brightest thing
-	local bottom = Vector3.new(4046, -18, 770)
+	-- 4. the bottom tier: the rig sits on the real seam cores, not on a guessed spot
+	local seamSum, seamN = Vector3.new(0, 0, 0), 0
+	for _, d in ipairs(workspace:GetDescendants()) do
+		if d:IsA("BasePart") and string.find(string.lower(d.Name), "node_seam") then
+			seamSum += d.Position
+			seamN += 1
+		end
+	end
+	local bottom = (seamN > 0) and (seamSum / seamN) or Vector3.new(4202, -118, 505)
+	local floorY = bottom.Y
+	local hit = workspace:Raycast(bottom + Vector3.new(0, 6, 0), Vector3.new(0, -40, 0))
+	if hit then
+		floorY = hit.Position.Y
+	end
 	local bottomSpots = {
-		Vector3.new(4040, -14, 776), Vector3.new(4054, -14, 768),
-		Vector3.new(4046, -14, 760), Vector3.new(4036, -14, 764),
+		bottom + Vector3.new(-10, 4, 8), bottom + Vector3.new(10, 4, -8),
+		bottom + Vector3.new(-8, 4, -10), bottom + Vector3.new(9, 4, 10),
 	}
 	for _, b in ipairs(bottomSpots) do
-		point("Bottom lantern", b, 0.6, 12, WARM)
+		point("Bottom lantern", Vector3.new(b.X, floorY + 3.2, b.Z), 0.6, 12, WARM)
 	end
-	point("Seam glow", bottom + Vector3.new(0, 1.4, 0), 2.6, 16, SEAM)
-	print(string.format("[Light] bottom tier: %d lanterns at 0.6, range 12; seam core 2.6, range 16, %s", #bottomSpots, tostring(SEAM)))
+	point("Seam glow", Vector3.new(bottom.X, floorY + 1.4, bottom.Z), 2.6, 16, SEAM)
+	print(string.format("[Light] bottom tier: rig moved to the real seams at (%.0f, %.0f, %.0f), floor y %.0f; %d lanterns at 0.6, range 12; seam core 2.6, range 16, %s",
+		bottom.X, bottom.Y, bottom.Z, floorY, #bottomSpots, tostring(SEAM)))
 
 	-- 5. the climb: dappled light through the canopy, a warm lantern at the top
 	local stops = {
-		Vector3.new(4104, 14, 786), Vector3.new(4124, 26, 786), Vector3.new(4132, 26, 786),
-		Vector3.new(4141, 26, 786), Vector3.new(4150, 30, 786), Vector3.new(4160, 37, 786),
-		Vector3.new(4160, 37, 776), Vector3.new(4160, 43, 768),
+		Vector3.new(4124, 23.0, 786), Vector3.new(4132.5, 23.0, 786), Vector3.new(4140.5, 23.0, 786),
+		Vector3.new(4160, 33.8, 786), Vector3.new(4160, 33.8, 776), Vector3.new(4160, 40.4, 762),
+		Vector3.new(4104, 12.4, 786), Vector3.new(4150, 33.8, 786),
 	}
 	for i, s in ipairs(stops) do
-		spot("Canopy dapple", s + Vector3.new(((i % 3) - 1) * 2, 9, ((i % 5) - 2) * 1.5), 0.9, 20, Color3.fromRGB(255, 225, 170), 70)
+		-- over the deck, so the light is close to a floor a player stands on
+		spot("Canopy dapple", s + Vector3.new(0, 6, 0), 0.9, 20, Color3.fromRGB(255, 225, 170), 70)
 	end
 	point("Lookout lantern", Vector3.new(4157.2, 43.6, 759.4), 2.0, 24, WARM)
 	print(string.format("[Light] climb: %d dapple spots at 0.9, range 20; lookout lantern 2.0, range 24", #stops))
@@ -169,6 +183,28 @@ function Light.start()
 	pitMist += 1
 	print(string.format("[Light] haze: %d pit mist slabs, street and plaza clear, fog end 1200, ambient 24,24,32", pitMist))
 	print(string.format("[Light] total lights: %d, all shadows off, all warm point lights under 3.1 brightness", lights))
+	Light.check()
+end
+
+
+-- every rig light must sit near a floor a player can stand on
+function Light.check()
+	local wrong, checked = 0, 0
+	for _, d in ipairs(folder:GetChildren()) do
+		local l = d:FindFirstChildWhichIsA("PointLight") or d:FindFirstChildWhichIsA("SpotLight")
+		if l then
+			checked += 1
+			local hit = workspace:Raycast(d.Position, Vector3.new(0, -120, 0))
+			local dist = hit and (d.Position.Y - hit.Position.Y) or 999
+			if dist > 20 and not string.find(string.lower(d.Name), "sky") then
+				wrong += 1
+				l.Enabled = false
+				print(string.format("[Light] WRONG rig: %s at (%.0f, %.0f, %.0f) is %.0f studs from a floor, light off",
+					d.Name, d.Position.X, d.Position.Y, d.Position.Z, dist))
+			end
+		end
+	end
+	print(string.format("[Light] rig check: %d lights, %d more than 20 studs from a floor", checked, wrong))
 end
 
 return Light

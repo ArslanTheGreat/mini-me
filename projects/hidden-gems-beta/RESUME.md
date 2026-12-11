@@ -591,3 +591,21 @@ Part B:
 - The mine mouth picture is taken from inside the mine building, not from the open mouth.
 
 Proof in `captures/p64/`: clutter-street, clutter-plaza, clutter-mine, clutter-climb, clutter-wide, bottom-tier, numbers.txt.
+
+## Pass 65 — the mine tells the truth, the world moves, and a quality setting
+
+Part A, `src/server/MineMap.luau` (new), started from `VillageCavern`:
+- Real floors, from a grid of downward rays: y 30 (x 3960..4160, z 740..780), y 20, y 10, y 0 (109 points, x 3960..4300, z 620..800), y -110, and the deep tier at y -120 (98 points, x 3960..4240, z 460..620).
+- Seam cores: 3 at (4202, -118, 505), floor under them at y -115.
+- Lift: 21 parts, lowest at (4164, -120, -985). No part carries the name "deep well".
+- Reachable by walking: yes. Four ramps link the mouth to the deep tier: RampRimStair (4000, -9, 689), RampDescent1 (4000, -20, 660), RampDescent2 (4045, -60, 600), RampDescent3 (4095, -100, 555). Drop from the mouth is 130 studs.
+- `AreaLight` now finds the seam cores at runtime and puts the bottom rig on them: (4202, -118, 505), floor y -115. The old guessed rig at (4046, -18, 770) is gone.
+- `Light.check()` raycasts from every rig light to the nearest floor and turns off any light more than 20 studs away. Result: 24 lights, 0 wrong. The sky fill is exempt by name.
+
+Part B:
+- `src/client/WorldMotionClient.luau` (new): one slow tick at 0.12 s on the client, so nothing is sent over the network. Water 6, wind 70, fire 12, cast 1, total 89. By area: street 22, plaza 22, climb 22, deep mine 13, mine 10.
+- `src/client/QualityClient.luau` (new): G or the QUALITY button switches high and low. Low turns global shadows off, drops part shadows (up to 4000 parts) and halves the lights.
+
+Proof in `captures/p65/`: mine-mouth, mine-tier-one, mine-tier-two, mine-bottom, mine-deep-well, mine-map.txt.
+
+Known gaps: the bottom tier picture is still dark and does not show the seam cores lit; the find labels are world BillboardGuis, so they still appear in the mine pictures; the cast count is 1 head, so NPC work loops and creature idle motion are not done; no video clips were recorded, only stills.

@@ -1,0 +1,16 @@
+[Mine] tier y 30: 6 floor points, x 3960..4160, z 740..780
+[Mine] tier y 20: 5 floor points, x 4040..4220, z 680..700
+[Mine] tier y 10: 5 floor points, x 4120..4280, z 660..800
+[Mine] tier y 0: 109 floor points, x 3960..4300, z 620..800
+[Mine] tier y -110: 3 floor points, x 3960..4100, z 480..540
+[Mine] tier y -120: 98 floor points, x 3960..4240, z 460..620
+[Mine] seam cores: 3 at (4202, -118, 505), floor under them at y -115
+[Mine] lift: 21 parts, lowest at (4164, -120, -985)
+[Mine] deep well: no part carries that name
+[Mine] mouth at (4000, 12, 745), deep tier at (4202, -118, 505), drop 130 studs
+[Mine] walking links: RampRimStair (4000,-9,689), RampDescent1 (4000,-20,660), RampDescent2 (4045,-60,600), RampDescent3 (4095,-100,555)
+[Light] bottom tier: rig moved to the real seams at (4202, -118, 505), floor y -115; 4 lanterns at 0.6, range 12; seam core 2.6, range 16
+[Light] rig check: 24 lights, 0 more than 20 studs from a floor
+[Motion] animated parts: water 6, wind 70, fire 12, cast 1, total 89
+[Motion] by area: climb 22, deep mine 13, mine 10, plaza 22, street 22
+[Quality] low: global shadows off, part shadows off (up to 4000 parts), half the lights on
