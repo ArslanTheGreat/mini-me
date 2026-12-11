@@ -385,6 +385,18 @@
     {
       "title": "Pass 108: card readability measured",
       "detail": "A PIL render of the same plate at 320, 480 and 960 px, with ink rows counted: 33/22/18 px at 320, smallest 18 px against a 9 px floor."
+    },
+    {
+      "title": "Pass 109: a real pickaxe Tool and a swing that fires on any tap",
+      "detail": "Three tiers as real Tools with one Handle each (48/60/48 triangles), one per player from the server. Input is a single ContextActionService binding plus a touch button, with Tool.Activated as a second desktop trigger; legacy toolanim Slash plays the built-in swing."
+    },
+    {
+      "title": "Pass 109: pickaxe rig, six tests",
+      "detail": "Live Play session: ManualActivate, reach, cooldown, tap path, tool shape, tier speed all PASS (6 pass, 0 fail)."
+    },
+    {
+      "title": "Pass 109: chibi face review",
+      "detail": "captures/p109/face-review.md: blank white eyes (iris hidden inside the white ball), fringe a flat slab, hair not covering the sides, mouth a wide bar, blush touching the eyes."
     }
   ],
   "nature": [
@@ -601,8 +613,9 @@
     "pass 105: every chibi picture (turnaround, 64 px strip with measured heights, shoulder shot, frame time). Studio Play would not start.",
     "pass 106: the fixed chibi face, the turnaround, the 64 px strip, the shoulder shot and the frame time — each push restarts Play and a Play session is longer than one command window",
     "pass 107: the chibi face has not been looked at since the rotation fix; the card readability numbers are computed from the plate fractions, not measured in a render",
-    "pass 108: the 43 live chibi skin colours were printed from a stale Roster module in Studio (ede showed the old fallback), so the live print must be re-run; the chibi face in captures/p108/chibi-front.jpg is hidden by the stall canopy"
+    "pass 108: the 43 live chibi skin colours were printed from a stale Roster module in Studio (ede showed the old fallback), so the live print must be re-run; the chibi face in captures/p108/chibi-front.jpg is hidden by the stall canopy",
+    "pass 109: the Studio copy of Roster is stale, so the live 43-skin print is not proof; the chibi face faults are written down but not yet fixed"
   ],
   "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
-  "content_hash": "484c3d46f77b8a7ad5b3300cebb2f9d5d0c4e6b06207feadf5bc3c2c6146a5b1"
+  "content_hash": "d77b41e6e502e27a1be04fff23d22e270a21b400b32fb6a1c30733f808d6d983"
 }

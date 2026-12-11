@@ -1,0 +1,54 @@
+no open spot
+client 0: stantCommand:10: attempt to perform arithmetic (add) on nil and number
+client 1: stantCommand:10: attempt to perform arithmetic (add) on nil and number
+client 2: stantCommand:10: attempt to perform arithmetic (add) on nil and number
+client 3: stantCommand:10: attempt to perform arithmetic (add) on nil and number
+  chibi-face 520x247 22.8 KB brightness 118
+done
+sable|Mixed|#c6a68c
+orla|Mixed|#ae8a6e
+ines|Mixed|#ae8a6e
+brannoc|Mixed|#c6a68c
+ysolde|Mixed|#ae8a6e
+corin|Mixed|#ae8a6e
+wrenna|Mixed|#c6a68c
+cass|Mixed|#ae8a6e
+nell|Mixed|#ae8a6e
+ode|Mixed|#c6a68c
+tamsin|Mixed|#ae8a6e
+rook|Mixed|#c6a68c
+mira|Mixed|#ae8a6e
+pippa|Mixed|#ae8a6e
+bess|Mixed|#ae8a6e
+ivo|Mixed|#ae8a6e
+lune|Mixed|#c6a68c
+sera|Mixed|#c6a68c
+odile|Mixed|#ae8a6e
+fen|Mixed|#ae8a6e
+greta|Mixed|#c6a68c
+pip|Mixed|#ae8a6e
+anwe|Mixed|#ae8a6e
+dora|Mixed|#ae8a6e
+tove|Mixed|#c6a68c
+mica|Mixed|#ae8a6e
+tavi|Mixed|#ae8a6e
+hild|Mixed|#c6a68c
+mara|Mixed|#ae8a6e
+nan|Mixed|#c6a68c
+tobit|Mixed|#ae8a6e
+elska|Mixed|#c6a68c
+wren|Mixed|#ae8a6e
+kit|Mixed|#ae8a6e
+sook|Mixed|#c6a68c
+bree|Mixed|#ae8a6e
+coby|Mixed|#c6a68c
+lyn|Mixed|#ae8a6e
+peg|Mixed|#c6a68c
+letty|Mixed|#ae8a6e
+ria|Mixed|#ae8a6e
+june|Mixed|#ae8a6e
+ede|Mixed|#c6a68c
+ skin 0.682353, 0.541176, 0.431373 parts 75
+camera locked low, looking up at her face
+  chibi-face 520x247 16.9 KB brightness 119
+done

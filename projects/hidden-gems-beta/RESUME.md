@@ -923,3 +923,12 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - Card readability measured from pixels, not fractions: at 320 px the name is 33 px, the pill text 22 px, the ability line 18 px; at 480: 51/32/25; at 960: 103/64/53. Floor was 9 px.
 - `captures/p108/chibi-front.jpg` is 520x247, 11.5 KB, brightness 85. It shows her from above; the stall canopy hides the face, so the face review is not done.
 - `plans/chibi-redesign.md` does not exist in the repo.
+
+## Pass 109 — a real pickaxe Tool, a swing that fires on any tap, and the face review
+- `plans/pickaxe-research.md` and `plans/chibi-redesign.md` are in the repo now (the second one was the missing file).
+- Why the swing was dead, measured: there was no `Tool` at all. `PickaxeClient` welded a Model named `HG_Pickaxe` to the hand, so `Tool.Activated` could never fire and no tool animation could play. Input went through `UserInputService.InputBegan` with `if processed then return end`, so every tap the camera or the HUD took first did nothing.
+- Now: `src/shared/Pickaxe.luau` builds a real `Tool` per tier (timber 48 triangles, dark 60, vault 48; one `Handle`, welded parts, `Massless`, `CanCollide` off, `RequiresHandle` true, legacy `toolanim` = Slash) and `src/server/PickaxeOwn.luau` keeps one on each player, started from `VillageCavern`.
+- `MineLifeClient`: one `ContextActionService` binding `HG_Swing` (mouse, touch, F, ButtonX) plus a 92x92 `SwingPad` touch button, and `Tool.Activated` as the second desktop trigger.
+- Rig: `scripts/rig/pickaxe_tests.luau` and `scripts/rig/run_pickaxe_tests.py`. On a live Play session: **6 pass, 0 fail**.
+- Face review written to `captures/p109/face-review.md` from `captures/p109/chibi-face.jpg` (520x247, 16.9 KB, brightness 119): blank white eyes, fringe a flat slab, hair not covering the sides, mouth a wide bar, blush touching the eyes.
+- The live 43-skin print ran (43 rows) but the Studio copy of `Roster` is stale: `ede` printed heritage `Mixed` and skin `#c6a68c` where the repo says `White, pale` and `#f1ddcd`. Not proof; the repo values are checked by `scripts/check_palettes.py`.

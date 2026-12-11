@@ -155,6 +155,15 @@ local function refresh()
 		print("[Pick] no pickaxe equipped: no model, one line of text")
 		return
 	end
+	-- Pass 109: a real Tool named HG_Pickaxe owns the model now (handle part, grip, welded head). The welded
+	-- client copy would sit on top of it, so it stays off while the Tool is there.
+	local tool = char:FindFirstChild("HG_Pickaxe")
+	if tool and tool:IsA("Tool") then
+		clear()
+		notice.Visible = false
+		print(string.format("[Pick] tier %d carried by the real Tool %s, welded copy off", tier, tool.Name))
+		return
+	end
 	build(char, tier)
 end
 

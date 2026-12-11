@@ -3,6 +3,7 @@
 -- value and the Shards; this file only draws the bar and sends the swing.
 
 local Players = game:GetService("Players")
+local ContextActionService = game:GetService("ContextActionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
@@ -213,16 +214,41 @@ player:GetAttributeChangedSignal("Mine_SwingAt"):Connect(function()
 	end
 end)
 
+-- Pass 109: the pickaxe is a real Tool now, so the reach and the tier come off the tool itself.
+local function toolOnCharacter(): Instance?
+	local ch = player.Character
+	return ch and ch:FindFirstChild("HG_Pickaxe")
+end
+
+local function reachNow(): number
+	local tool = toolOnCharacter()
+	local r = tool and tool:GetAttribute("Reach")
+	if type(r) == "number" and r > 0 then
+		return r
+	end
+	return 10
+end
+
+local lastSwingAt = -1
+
 local function swing()
 	if not canSwing then return end
 	local ch = player.Character
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
 	if not hum or hum.Health <= 0 then return end
-	canSwing = false
 	local tier = pickTier()
+	local now = os.clock()
+	-- two triggers (bind action and Tool.Activated) can fire on one click, so only one may land
+	if now - lastSwingAt < TOOL_GAP[tier] * 0.9 then
+		return
+	end
+	lastSwingAt = now
+	canSwing = false
 	local trail = TOOL_TRAIL[tier]
 	local camera = workspace.CurrentCamera
 	local aim = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
+	-- the arc vector the server tests the seam against, on the record in the log
+	print(string.format("[Swing] arc aim %.2f,%.2f,%.2f tier %d reach %.1f", aim.X, aim.Y, aim.Z, tier, reachNow()))
 	if remotes then
 		local ev = remotes:FindFirstChild("Swing")
 		if ev then
@@ -315,13 +341,96 @@ task.spawn(function()
 	end
 end)
 
-UserInputService.InputBegan:Connect(function(input, processed)
-	if processed then return end
-	if input.UserInputType == Enum.UserInputType.MouseButton1
-		or input.UserInputType == Enum.UserInputType.Touch
-		or input.KeyCode == Enum.KeyCode.F then
+-- Pass 109: one input path. A tap anywhere, a mouse click, F and the gamepad X all land in the same
+-- handler. The old path listened on UserInputService and returned when `processed` was true, so any tap
+-- the camera or the HUD had already eaten never reached the swing. That is why it felt dead.
+local function onSwingAction(_name: string, state: Enum.UserInputState)
+	if state == Enum.UserInputState.Begin then
 		swing()
 	end
+	-- Pass, not Sink: the camera keeps its drag, and the swing happens as well
+	return Enum.ContextActionResult.Pass
+end
+
+ContextActionService:BindAction("HG_Swing", onSwingAction, true,
+	Enum.UserInputType.MouseButton1, Enum.UserInputType.Touch, Enum.KeyCode.F, Enum.KeyCode.ButtonX)
+
+-- a touch overlay, above the hotbar, so a thumb can swing without hunting for a tool button
+local swingPad = Instance.new("TextButton")
+swingPad.Name = "SwingPad"
+swingPad.AnchorPoint = Vector2.new(1, 1)
+swingPad.Position = UDim2.new(1, -18, 1, -112)
+swingPad.Size = UDim2.fromOffset(92, 92)
+swingPad.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
+swingPad.BackgroundTransparency = 0.35
+swingPad.Text = "Swing"
+swingPad.Font = Enum.Font.GothamBold
+swingPad.TextSize = 15
+swingPad.TextColor3 = Color3.fromRGB(246, 240, 230)
+swingPad.Parent = gui
+corner(swingPad, 46)
+swingPad.Activated:Connect(swing)
+print("[Swing] input ready: HG_Swing bound to mouse, touch, F and ButtonX, plus the SwingPad")
+
+-- Pass 109: a real Tool is the second desktop trigger. Hooked once per tool, never once per click, and the
+-- tool's own `toolanim` mark plays the built-in Slash swing, so no animation upload is needed.
+local hooked: { [Instance]: boolean } = setmetatable({}, { __mode = "k" }) :: any
+
+local function hookTool(tool: Instance)
+	if not tool:IsA("Tool") or hooked[tool] then
+		return
+	end
+	hooked[tool] = true
+	local asTool = tool :: Tool
+	asTool.Activated:Connect(function()
+		swing()
+	end)
+	asTool.Equipped:Connect(function()
+		local mark = tool:FindFirstChild("toolanim")
+		print(string.format("[Swing] %s equipped, swing mark %s", tool.Name,
+			if mark and mark:IsA("StringValue") then mark.Value else "none, arm fallback"))
+	end)
+	asTool.Unequipped:Connect(function()
+		hooked[tool] = nil
+	end)
+	print(string.format("[Swing] tool hooked: %s, Handle %s, RequiresHandle %s", tool.Name,
+		tostring(tool:FindFirstChild("Handle") ~= nil), tostring(asTool.RequiresHandle)))
+end
+
+local function watchTools()
+	local ch = player.Character
+	if not ch then
+		return
+	end
+	for _, c in ipairs(ch:GetChildren()) do
+		if c:IsA("Tool") then
+			hookTool(c)
+		end
+	end
+	ch.ChildAdded:Connect(function(c)
+		if c:IsA("Tool") then
+			task.defer(hookTool, c)
+		end
+	end)
+	local bp = player:FindFirstChildOfClass("Backpack")
+	if bp then
+		for _, c in ipairs(bp:GetChildren()) do
+			if c:IsA("Tool") then
+				hookTool(c)
+			end
+		end
+		bp.ChildAdded:Connect(function(c)
+			if c:IsA("Tool") then
+				task.defer(hookTool, c)
+			end
+		end)
+	end
+end
+
+watchTools()
+player.CharacterAdded:Connect(function()
+	task.wait(0.6)
+	watchTools()
 end)
 
 return "MineLifeClient ready"
