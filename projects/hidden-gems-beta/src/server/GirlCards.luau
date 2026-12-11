@@ -111,6 +111,7 @@ function Cards.state(player)
 			line = g.line,
 			met = s.met[g.id] and true or false,
 			bond = s.bond[g.id] or 0,
+		bondMax = g.bondMax or BOND_MAX,
 			revealed = s.revealed[g.id] and true or false,
 			mode = s.mode[g.id] or "chibi",
 			seat = seat,
@@ -133,13 +134,14 @@ function Cards.addBond(player: Player, girlId: string, amount, source: string)
 	if amount == nil then
 		amount = (source == "fight") and g.fightBond or g.cutBond
 	end
+	local bar = g.bondMax or BOND_MAX
 	local before = s.bond[girlId] or 0
-	local after = math.clamp(before + (tonumber(amount) or 0), 0, BOND_MAX)
+	local after = math.clamp(before + (tonumber(amount) or 0), 0, bar)
 	s.bond[girlId] = after
 	print(string.format("[Cards] bond %s %d -> %d of %d src=%s player=%s",
-		g.name, before, after, BOND_MAX, tostring(source), player.Name))
+		g.name, before, after, bar, tostring(source), player.Name))
 	push(player)
-	if after >= BOND_MAX and not s.revealed[girlId] then
+	if after >= bar and not s.revealed[girlId] then
 		s.revealed[girlId] = true
 		print(string.format("[Cards] reveal %s fires once, card is now hers", g.name))
 		if revealEvent then
@@ -442,6 +444,15 @@ function Cards.start()
 		of(player)
 		push(player)
 	end
+
+	-- Pass 84: the floors were only ever built by a test probe, so a normal boot had holes under the
+	-- seams and the player fell out of the world. Build them with the rest of the world.
+	pcall(function()
+		require(script.Parent:WaitForChild("SeamFloor")).start()
+	end)
+	pcall(function()
+		require(script.Parent:WaitForChild("HoleGrid")).start()
+	end)
 
 	local hid = hideGirlModels()
 	buildFinds()

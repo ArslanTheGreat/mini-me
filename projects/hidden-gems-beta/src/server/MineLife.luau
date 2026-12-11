@@ -199,6 +199,18 @@ end
 
 MineLife.MIN_HEALTH = 10
 
+-- Pass 84: the player's own hit, reachable. This is the same damage() the swing uses, including
+-- the fight bond, so a test can drive it without a direct addBond call.
+function MineLife.playerHit(player: Player, model: Model, amount: number?)
+	for i, c in ipairs(alive) do
+		if c.model == model then
+			damage(i, amount or 8, player, player.Name)
+			return true, string.format("%s hit %s", player.Name, c.kind)
+		end
+	end
+	return false, "not a live creature"
+end
+
 function MineLife.report()
 	local n, bits = countLive()
 	return string.format("live=%d %s Shards_dropped=%d", n, bits, dustDropped)

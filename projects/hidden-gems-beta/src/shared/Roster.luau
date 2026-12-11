@@ -16,6 +16,15 @@ Roster.tierRank = { Prism = 5, Radiant = 4, Lustrous = 3, Polished = 2, Rough = 
 -- how fast she bonds: a cut, then a fight
 -- Pass 83: bond ran at 1 to 5 a cut against a threshold of 100, so no girl could ever reveal
 -- in one session (20 cuts). Every source pays five times more, so 4 cuts or 5 fights reach 100.
+-- Pass 84: a reveal is earned over a few sessions, not two cuts, so the bar rises with rarity.
+Roster.tierMax = {
+	Prism = 120,
+	Radiant = 100,
+	Lustrous = 80,
+	Polished = 60,
+	Rough = 40,
+}
+
 Roster.tierBond = {
 	Prism = { cut = 5, fight = 5 },
 	Radiant = { cut = 10, fight = 10 },
@@ -169,6 +178,7 @@ for i, row in ipairs(ROWS) do
 	g.crest = Roster.familyCrest[g.family]
 	g.rank = ({ Prism = "S", Radiant = "A", Lustrous = "B", Polished = "C", Rough = "D" })[g.rarity]
 	g.level = Roster.tierRank[g.rarity] * 2 - 1
+	g.bondMax = Roster.tierMax[g.rarity] or 100
 	g.cutBond = Roster.tierBond[g.rarity].cut
 	g.fightBond = Roster.tierBond[g.rarity].fight
 	g.chibiSize = Roster.tierSize[g.rarity]

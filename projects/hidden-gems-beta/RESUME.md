@@ -755,3 +755,12 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - HUD fixed: wallet row at y=174, chips at 25% scale, quest panel at y=214. `01-hud-wide.jpg` shows no text on text. Narrow width not testable here.
 - Fight bond not reachable: `MineLife.damage` is local, no public single-hit door.
 - No continuous run and no reveal picture, because the cut does not pay yet. R7 audio not started.
+
+## Pass 84 — one owner, a fight door, bond by rarity, and the floors at boot
+
+- `Save` cache now lives in `ServerStorage.HG_SaveRegistry`, so a replaced module shares one profile table.
+- `MineLife.playerHit(player, model, amount)` exists and calls the real `damage()`; it answered "not a live creature" because `alive` is filled by `MineLife.start()`.
+- `Roster.tierMax`: Rough 40, Polished 60, Lustrous 80, Radiant 100, Prism 120; `GirlCards` clamps and reveals per girl.
+- HUD numbers at 1920/480/320: row bottom 208, panel top 214, clear at all three.
+- Real fault: the seam floor and hole grid were only built by probes, never by a normal boot. `GirlCards.start()` now builds both.
+- New blocker: after the boot grid, a fresh session could not place the character at all (dist stuck at 603.3). Continuous run, pictures and R7 audio not done.

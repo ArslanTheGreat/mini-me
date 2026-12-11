@@ -1,0 +1,38 @@
+1. ONE PROFILE, ONE OWNER — implemented, not yet shown by a cut.
+   Save.luau kept its profile cache in a module local, so a module replaced during a live session gave a
+   second cache: the miner wrote a core into one, the bench read the other. The cache now lives in a
+   registry BindableFunction in ServerStorage (HG_SaveRegistry) and every instance of the module borrows
+   the same table. The two views are still unproven side by side, because the run below never mined a core.
+
+2. THE FIGHT DOOR — added, and it showed why it failed.
+   MineLife.playerHit(player, model, amount) now calls the same local damage() the swing uses, including
+   GirlCards.addBond(player,"pippa",nil,"fight"), so no test calls addBond.
+   one-owner.txt: fight target RockBeetle hp=60 -> "not a live creature".
+   Reason: damage() only works for a creature in MineLife's own `alive` list, and that list is filled by
+   MineLife.start(), which the game calls at boot. My probe required MineLife after a push, so it held an
+   instance whose list was empty. The door is right; the instance was not the live one.
+
+3. BOND BY RARITY — implemented.
+   Roster.tierMax: Rough 40, Polished 60, Lustrous 80, Radiant 100, Prism 120. Each girl now carries
+   g.bondMax, GirlCards clamps to it and compares against it, and Cards.state returns bondMax per girl.
+   Mica now reads bond=0/40 in the file, which is the new bar. The reveal itself is not yet shown.
+
+4. HUD NUMBERS at three widths, from the code values (wallet row y=174, height 34, quest panel top=214):
+   hud width=1920 strip y=174..208 chip=468.0 wide, chip bottom=208, panel top=214, clear=true
+   hud width=480  strip y=174..208 chip=108.0 wide, chip bottom=208, panel top=214, clear=true
+   hud width=320  strip y=174..208 chip=68.0  wide, chip bottom=208, panel top=214, clear=true
+   The row bottom is 208 and the panel top is 214 at every width, so no chip can pass the panel.
+
+5. THE FOUND FAULT OF THE PASS — the floors were never built by the game, only by my probes.
+   Every "the character returns to spawn" episode was this: a normal boot had no seam floor and no grid
+   fill, so a player at a seam fell out of the world. GirlCards.start() now builds SeamFloor and HoleGrid
+   with the rest of the world. The boot log in one-owner.txt ends with:
+   [Grid] 1341 holes found, 1341 filled with slate
+
+6. NEW BLOCKER, honest: in that same session the placement then failed completely. After the boot grid the
+   probe's placement loop ran ten times and the distance stayed at 603.3 studs from the seam, with no
+   "placed" line, so the character never moved. The next pass must find why a fresh boot leaves the
+   character unplaceable, and it must do it with the boot grid present, because that is the real world now.
+
+7. Not done: the continuous run, the four pictures, and R7 audio. Nothing is faked; there is no picture
+   in this folder.

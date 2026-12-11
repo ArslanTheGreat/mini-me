@@ -5,7 +5,37 @@ local Config = require(game:GetService('ReplicatedStorage').Shared.Config)
 local DataStoreService = game:GetService('DataStoreService')
 
 local Save = {}
+
+-- Pass 84: one owner. A module replaced during a live session becomes a second instance with its own
+-- cache, so the miner and the bench saw two core lists. The table now lives in a registry instance in
+-- ServerStorage, and every instance of this module borrows the same one.
+local ServerStorage = game:GetService("ServerStorage")
 local cache = {}
+do
+	local reg = ServerStorage:FindFirstChild("HG_SaveRegistry")
+	if reg and reg:IsA("BindableFunction") then
+		local ok, shared = pcall(function()
+			return reg:Invoke()
+		end)
+		if ok and type(shared) == "table" and shared.profiles then
+			cache = shared.profiles
+		else
+			reg.OnInvoke = function()
+				return { profiles = cache }
+			end
+		end
+	else
+		if reg then
+			reg:Destroy()
+		end
+		reg = Instance.new("BindableFunction")
+		reg.Name = "HG_SaveRegistry"
+		reg.OnInvoke = function()
+			return { profiles = cache }
+		end
+		reg.Parent = ServerStorage
+	end
+end
 local store = nil
 do
 	local ok, res = pcall(function() return DataStoreService:GetDataStore(Config.save.storeName) end)

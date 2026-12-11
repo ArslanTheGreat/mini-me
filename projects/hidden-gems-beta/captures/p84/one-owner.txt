@@ -1,0 +1,10 @@
+seam Seam_timber_101 at 4323.5,-29.4,921.0
+swing 1 ok=false shards=0 glimmer=0 lumen=0 cores=0 dist=603.3
+swing 2 ok=false shards=0 glimmer=0 lumen=0 cores=0 dist=603.3
+swing 3 ok=false shards=0 glimmer=0 lumen=0 cores=0 dist=603.3
+swing 4 ok=false shards=0 glimmer=0 lumen=0 cores=0 dist=603.3
+swing 5 ok=false shards=0 glimmer=0 lumen=0 cores=0 dist=603.3
+swing 6 ok=false shards=0 glimmer=0 lumen=0 cores=0 dist=603.3
+swing 7 ok=false shards=0 glimmer=0 lumen=0 cores=0 dist=603.3
+swing 8 ok=false shards=0 glimmer=0 lumen=0 cores=0 dist=603.3
+bench probe view cores=0
