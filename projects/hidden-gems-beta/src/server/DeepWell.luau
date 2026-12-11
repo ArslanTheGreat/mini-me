@@ -545,6 +545,33 @@ end
 
 -- ---------------------------------------------------------------- start
 function DeepWell.start()
+	-- Studio test door, the same pattern as CuttingControl: fire one pull with no portal walk
+	local control = game:GetService("ServerStorage"):FindFirstChild("DeepWellControl")
+	if not control then
+		control = Instance.new("BindableFunction")
+		control.Name = "DeepWellControl"
+		control.Parent = game:GetService("ServerStorage")
+	end
+	control.OnInvoke = function(action, player)
+		local who = player or game:GetService("Players"):GetPlayers()[1]
+		if action == "Pull" then
+			local result = DeepWell.pull(who)
+			return string.format("ok=%s reason=%s shards=%s", tostring(result.ok), tostring(result.reason), tostring(result.dust))
+		end
+		if action == "Seed" then
+			-- test profile: 60 Shards in the live wallet, so one pull can be paid for
+			local who = player or game:GetService("Players"):GetPlayers()[1]
+			pcall(function()
+				WalletModule().add(who, "shards", 60, "test seed")
+			end)
+			return tostring(walletShards(who))
+		end
+		if action == "State" then
+			return tostring(DeepWell.state(who).dust)
+		end
+		return "unknown"
+	end
+
 	pcall(function()
 		store = DataStoreService:GetDataStore(STORE)
 	end)

@@ -174,6 +174,16 @@ function CuttingHouse.build(solidGroundY)
 			local ok, line = CuttingHouse.cut(who)
 			return tostring(ok) .. " " .. tostring(line)
 		end
+		if action == "GiveCore" then
+			-- seeds the bag only; the cut itself still comes from the bench prompt
+			local who = player or game:GetService("Players"):GetPlayers()[1]
+			local Save_ = require(script.Parent:WaitForChild("Save"))
+			local profile = Save_.profile(who)
+			profile.cores = profile.cores or {}
+			table.insert(profile.cores, { tier = "timber", rank = "C", name = "Timber core (test)" })
+			print(string.format("[Cutting] gave %s a core, bag now %d", who.Name, #profile.cores))
+			return tostring(#profile.cores)
+		end
 		return "unknown"
 	end
 	return holder
@@ -184,9 +194,18 @@ function CuttingHouse.start()
 	local ray = RaycastParams.new()
 	ray.FilterType = Enum.RaycastFilterType.Exclude
 	ray.FilterDescendantsInstances = { workspace:FindFirstChild("HG_CuttingHouse") }
-	local hit = workspace:Raycast(Vector3.new(4148, 60, 764), Vector3.new(0, -160, 0), ray)
-	if hit then
-		y = hit.Position.Y
+	-- the bench must stand on the surface players walk on, so take the highest of the bench spot
+	-- and the approach spot: a roof or a floor slab above the bench must not bury it
+	local best = nil
+	for _, z in ipairs({ 764, 770 }) do
+		local hit = workspace:Raycast(Vector3.new(4148, 60, z), Vector3.new(0, -160, 0), ray)
+		if hit and (not best or hit.Position.Y > best) then
+			best = hit.Position.Y
+		end
+	end
+	if best then
+		-- the plaza deck stands about two studs above the ray hit, so the bench sits on the deck
+		y = best + 2.0
 	end
 	CuttingHouse.build(y)
 end

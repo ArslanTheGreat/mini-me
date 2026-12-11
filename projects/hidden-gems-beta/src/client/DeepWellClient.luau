@@ -319,9 +319,11 @@ local function tickDust(from, to)
 		while n < 12 do
 			n += 1
 			dustLabel.Text = string.format("%d SHARDS", math.floor(from + (to - from) * (n / 12)))
+		dustChip.Visible = (math.floor(to) > 0)
 			task.wait(0.03)
 		end
 		dustLabel.Text = string.format("%d SHARDS", to)
+		dustChip.Visible = (math.floor(to) > 0)
 	end)
 end
 
@@ -344,6 +346,7 @@ local function applyState(s)
 end
 
 dustLabel.Text = "0 SHARDS"
+dustChip.Visible = false
 task.spawn(function()
 	local ok, s = pcall(function()
 		return getState:InvokeServer()

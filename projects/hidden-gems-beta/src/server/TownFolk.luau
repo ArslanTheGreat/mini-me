@@ -70,7 +70,7 @@ local FOLK = {
 		hatColour = HAT[2],
 		height = 1.02,
 		width = 1.03,
-		lines = { "Tools and lanterns, all of it good." },
+		lines = { "Tools, lanterns and a fair price in Shards." },
 	},
 	{
 		id = "queue_one",
@@ -87,7 +87,7 @@ local FOLK = {
 		hat = "none",
 		height = 0.94,
 		width = 0.94,
-		lines = { "I have been waiting all morning." },
+		lines = { "The Cutting House opens early. I queue early." },
 	},
 	{
 		id = "queue_two",
@@ -105,7 +105,7 @@ local FOLK = {
 		hatColour = HAT[3],
 		height = 1.08,
 		width = 0.96,
-		lines = { "One lantern is all I need." },
+		lines = { "One lantern and a handful of Glimmer." },
 	},
 	{
 		id = "well_keeper",
@@ -123,7 +123,7 @@ local FOLK = {
 		hatColour = HAT[5],
 		height = 1.12,
 		width = 1.06,
-		lines = { "Shards wakes the Deep Well.", "Girls come out and fight beside you." },
+		lines = { "Lumen opens the Deep Well.", "Girls come out and stand beside you." },
 	},
 	{
 		id = "smith",
@@ -141,7 +141,7 @@ local FOLK = {
 		hatColour = HAT[1],
 		height = 1.1,
 		width = 1.12,
-		lines = { "Cores for me, better picks for you." },
+		lines = { "Cut your cores at the bench. I take the rest." },
 	},
 	{
 		id = "walker_one",
@@ -159,7 +159,7 @@ local FOLK = {
 		hatColour = HAT[4],
 		height = 0.98,
 		width = 0.98,
-		lines = { "Fine day for walking about." },
+		lines = { "Fine day in Wellmouth. Dry, for once." },
 		loop = {
 			Vector3.new(4100, 0, 800),
 			Vector3.new(4140, 0, 800),
@@ -183,7 +183,7 @@ local FOLK = {
 		hatColour = HAT[2],
 		height = 1.04,
 		width = 0.95,
-		lines = { "The falls are loud today." },
+		lines = { "The falls are loud over Wellmouth today." },
 		loop = {
 			Vector3.new(4000, 0, 806),
 			Vector3.new(4060, 0, 806),
@@ -206,7 +206,7 @@ local FOLK = {
 		hat = "none",
 		height = 0.9,
 		width = 0.92,
-		lines = { "Somebody has to keep this street clean." },
+		lines = { "Somebody keeps this Wellmouth street clean. Me." },
 	},
 	{
 		id = "sitter",
@@ -224,7 +224,7 @@ local FOLK = {
 		hatColour = HAT[5],
 		height = 0.96,
 		width = 0.94,
-		lines = { "Good spot to watch the well." },
+		lines = { "Good spot to watch the Deep Well." },
 	},
 }
 
