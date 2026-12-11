@@ -347,3 +347,30 @@ Known gaps:
 - The far beam photo shows the gold column small and partly behind the town's own geometry.
 - The rush seam is a clone of a tier seam, so it looks like its tier with a glow and beam rather than a unique vein.
 - Two hit counters exist side by side (MiningService per player and the seam's Hits); a break takes the full 12 presses for one player, verified, but a second player starts his own count.
+
+## Pass 52 - The Claim and the Shelf
+
+Code:
+- `src/server/Claim.luau` (new): scans for flat clear ground past the shop and builds 6 plots, each a 20 x 20 stud square with a low fence, a three tier shelf, a hoist (two uprights, a bar and an arm that tips up), a sign post with four text lines, and two thick tap pads (claim and collect). Claiming is free, instant and one per player. The shelf takes the player's best core (`Save.profile.cores`) and best girl (`DeepWell.state.collection`); the sign reads "name · PLOT n", the core label, the trickle rate and the girl's name. The trickle is 1 + 0.4 x gem grade + 1.2 for a girl, capped at 12 dust a minute, paid every 30 s. Offline crew banks the same rate for at most 8 h and the sign reads "8 h of dust waiting: N"; one tap collects it. A `ServerStorage.ClaimControl` folder holds BindableFunctions Report/Claim/Refresh/Pay/Simulate/Collect so a Studio session drives the real plots.
+- `src/server/VillageCavern.luau`: starts `Claim` after `SeamRush`.
+- `src/server/SeamRush.luau`: the rush is now its own vein, not a tier seam clone: a jagged dark boulder of four tilted chunks, 14 thin neon gold cracks on its face, a leaning "RUSH" board standing in the rock and a small glow, all under a beam raised to 340 studs and nudged 6 studs toward town.
+
+Proof (captures/pass52/):
+- claim-row: the row of plots from the town path, boards PLOT 1 to PLOT 5 in frame, fences and hoists.
+- claim-plot, claim-sign, claim-shelf: one plot up close; the claimed board reads "Mundane_Lion · PLOT 2", "Tier 2 core (II)", "trickle 2.6 dust a minute", "girl RIYA".
+- hoist-down / hoist-up: the same frame before and during a payment; the arm centre goes from y 8.27 to y 9.42, the hook from 7.50 to 8.87 and the rope from 7.55 to 9.84.
+- claim-offline: the board reading "8 h of dust waiting: 1248".
+- rush-vein-near, rush-vein-100, rush-beam-spawn.
+
+Printed state:
+- `[Claim] plot 1 at 4210,0,720 clear of the nearest doorway Door step 176 studs` ... `plot 6 at 4310,0,730 ... 128 studs`, then `[Claim] 6 plots built past the shop, cap 12 dust a minute, offline cap 8 h`.
+- `[Claim] Mundane_Lion claimed plot 2 at 4230,0,730, trickle 1.0 dust a minute (cap 12)` from a real E press on the claim pad.
+- Rate after a core and a girl: `rate 2.6` (1 + 0.4 x 1 + 1.2), sign line `trickle 2.6 dust a minute`.
+- `[Claim] plot 2 paid 1.30 dust (2.6 a minute), hoist arm from y 8.3 to y 9.4, hook y 8.9`.
+- `[Claim] plot 2 simulated a return after 8.0 h: 2.6 dust a minute x 480 min = 1248 waiting (cap 8 h)`, then `[Claim] Mundane_Lion collected 1248 dust of offline crew, dust now 1385.1`.
+- Rush: `[Rush] open at 23:34:23, round 1, tier timber at 4361,-32,934, 12 hits (3 x 4), pays 30, open for 90 s`. 12 hits at the real tier 1 cadence: 12 x 0.62 = 7.44 s. Measured wall clock for the same 12 key presses through the test bridge: 10.44 s, because the bridge adds about 0.25 s a press.
+
+Known gaps:
+- The rush vein opens inside the cavern tiers, and every free spot found sat against a cavern wall: rush-vein-near is jammed against bedrock and rush-vein-100 looks into rock, so "reads from 100 studs" is not shown. The beam shot from the spawn shows a gold column rising past the rooflines, but the vein itself is not readable in any pass 52 frame.
+- DataStore is blocked in Studio, so plot ownership and the offline clock are not persisted across a rejoin; the 8 h cap is proven with `Claim.simulateReturn`.
+- The plot 2 board in hoist-down/hoist-up reads "shelf of finds" because that session claimed the plot after the shelf items were earned in the earlier session.

@@ -112,47 +112,106 @@ local function publishCarry(player: Player, has: boolean)
 end
 
 -- ---------------------------------------------------------------- the beam and the glow
+local function part(parent: Instance, name: string, size: Vector3, cf: CFrame, colour: Color3,
+	material: Enum.Material?, extra)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.CFrame = cf
+	p.Color = colour
+	p.Material = material or Enum.Material.SmoothPlastic
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanQuery = false
+	p.CanTouch = false
+	p.CastShadow = false
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	if extra then
+		for k, v in pairs(extra) do
+			p[k] = v
+		end
+	end
+	p.Parent = parent
+	return p
+end
+
+-- A rich vein of its own shape: a jagged dark boulder split by gold cracks, with a RUSH sign
+-- standing in the rock. It reads as special from a hundred studs, unlike the flat tier seams.
+local function buildVein(tierId: string, spot: Vector3): Model
+	local m = Instance.new("Model")
+	m.Name = "RushVein_" .. tierId
+	local base = CFrame.new(spot)
+	local rockColour = Color3.fromRGB(58, 50, 60)
+	local rock = part(m, "Rush rock", Vector3.new(7.4, 5.6, 6.2), base * CFrame.new(0, 2.4, 0), rockColour, Enum.Material.Slate,
+		{ CanQuery = true })
+	part(m, "Rush chunk", Vector3.new(4.2, 3.4, 3.8), base * CFrame.new(-2.6, 1.4, 1.6) * CFrame.Angles(0, math.rad(24), math.rad(9)),
+		rockColour, Enum.Material.Slate)
+	part(m, "Rush chunk", Vector3.new(3.6, 3.0, 3.2), base * CFrame.new(2.9, 1.2, -1.2) * CFrame.Angles(0, math.rad(-31), math.rad(-7)),
+		rockColour, Enum.Material.Slate)
+	part(m, "Rush chunk", Vector3.new(2.4, 2.0, 2.2), base * CFrame.new(0.4, 5.4, 0.6) * CFrame.Angles(math.rad(18), 0, math.rad(14)),
+		Color3.fromRGB(74, 62, 72), Enum.Material.Slate)
+	-- the gold crack pattern, thin neon shards on the face of the rock
+	local rng = Random.new(os.time() % 100000 + 7)
+	for i = 1, 14 do
+		local ang = rng:NextNumber(-1, 1)
+		local x = rng:NextNumber(-2.6, 2.6)
+		local y = rng:NextNumber(0.6, 4.6)
+		local len = rng:NextNumber(1.6, 3.4)
+		part(m, "Gold crack", Vector3.new(0.22, len, 0.16),
+			base * CFrame.new(x, y, -3.1) * CFrame.Angles(0, 0, ang), Color3.fromRGB(255, 196, 96), Enum.Material.Neon)
+	end
+	-- the RUSH sign stands in the rock itself, leaning out at the walker
+	local sign = part(m, "Rush sign rock", Vector3.new(5.4, 2.0, 0.3),
+		base * CFrame.new(0, 6.4, -1.4) * CFrame.Angles(math.rad(-16), 0, 0), Color3.fromRGB(28, 22, 18), Enum.Material.SmoothPlastic,
+		{ CanQuery = true })
+	for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
+		local gui = Instance.new("SurfaceGui")
+		gui.Face = face
+		gui.CanvasSize = Vector2.new(540, 200)
+		gui.Parent = sign
+		local label = Instance.new("TextLabel")
+		label.Size = UDim2.fromScale(1, 1)
+		label.BackgroundTransparency = 1
+		label.Font = Enum.Font.GothamBlack
+		label.TextScaled = true
+		label.TextColor3 = Color3.fromRGB(255, 214, 120)
+		label.Text = "RUSH"
+		label.Parent = gui
+	end
+	local glow = part(m, "Rush glow", Vector3.new(3.2, 3.2, 3.2), base * CFrame.new(0, 2.6, -2.2), Color3.fromRGB(255, 200, 110),
+		Enum.Material.Neon, { Shape = Enum.PartType.Ball, Transparency = 0.6 })
+	local light = Instance.new("PointLight")
+	light.Color = Color3.fromRGB(255, 200, 110)
+	light.Range = 14
+	light.Brightness = 0.9
+	light.Parent = glow
+	_ = rock
+	m.Parent = nodesFolder() or workspace
+	return m
+end
+
 local function buildBeacon(model: Model, tierId: string): Model
 	local holder = Instance.new("Model")
 	holder.Name = "RushBeacon"
 	local at = model:GetPivot().Position
-	local pillar = Instance.new("Part")
-	pillar.Name = "Rush beam"
-	pillar.Size = Vector3.new(5, 260, 5)
-	pillar.CFrame = CFrame.new(at + Vector3.new(0, 130, 0))
-	pillar.Color = Color3.fromRGB(255, 196, 96)
-	pillar.Material = Enum.Material.Neon
-	pillar.Transparency = 0.15
-	pillar.CanCollide = false
-	pillar.CanQuery = false
-	pillar.Parent = holder
+	-- raised well above every roofline and nudged a few studs toward town, so the spawn sees it
+	local base = Vector3.new(at.X, at.Y, at.Z - 6)
+	local pillar = part(holder, "Rush beam", Vector3.new(7, 340, 7), CFrame.new(base + Vector3.new(0, 170, 0)),
+		Color3.fromRGB(255, 196, 96), Enum.Material.Neon, { Transparency = 0.15 })
 	local light = Instance.new("PointLight")
 	light.Color = Color3.fromRGB(255, 196, 96)
-	light.Range = 70
-	light.Brightness = 3
+	light.Range = 60
+	light.Brightness = 1.6
 	light.Parent = pillar
-	local cap = Instance.new("Part")
-	cap.Name = "Rush cap"
-	cap.Size = Vector3.new(9, 9, 9)
-	cap.CFrame = CFrame.new(at + Vector3.new(0, 258, 0))
-	cap.Color = Color3.fromRGB(255, 236, 190)
-	cap.Material = Enum.Material.Neon
-	cap.CanCollide = false
-	cap.CanQuery = false
-	cap.Parent = holder
-	local board = Instance.new("Part")
-	board.Name = "Rush sign"
-	board.Size = Vector3.new(16, 5, 0.4)
-	board.CFrame = CFrame.new(at + Vector3.new(0, 236, 0))
-	board.Color = Color3.fromRGB(26, 22, 18)
-	board.Material = Enum.Material.SmoothPlastic
-	board.CanCollide = false
-	board.CanQuery = false
-	board.Parent = holder
+	local cap = part(holder, "Rush cap", Vector3.new(11, 11, 11), CFrame.new(base + Vector3.new(0, 340, 0)),
+		Color3.fromRGB(255, 236, 190), Enum.Material.Neon)
+	local board = part(holder, "Rush sign", Vector3.new(18, 6, 0.4), CFrame.new(base + Vector3.new(0, 312, 0)),
+		Color3.fromRGB(26, 22, 18), Enum.Material.SmoothPlastic)
 	for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
 		local gui = Instance.new("SurfaceGui")
 		gui.Face = face
-		gui.CanvasSize = Vector2.new(640, 200)
+		gui.CanvasSize = Vector2.new(640, 220)
 		gui.Parent = board
 		local label = Instance.new("TextLabel")
 		label.Size = UDim2.fromScale(1, 1)
@@ -163,23 +222,6 @@ local function buildBeacon(model: Model, tierId: string): Model
 		label.Text = "RUSH"
 		label.Parent = gui
 	end
-	-- the glow on the vein itself
-	local shell = Instance.new("Part")
-	shell.Name = "Rush glow"
-	shell.Shape = Enum.PartType.Ball
-	shell.Size = Vector3.new(9, 5, 9)
-	shell.CFrame = CFrame.new(at)
-	shell.Color = Color3.fromRGB(255, 200, 110)
-	shell.Material = Enum.Material.Neon
-	shell.Transparency = 0.55
-	shell.CanCollide = false
-	shell.CanQuery = false
-	shell.Parent = holder
-	local vein = Instance.new("PointLight")
-	vein.Color = Color3.fromRGB(255, 200, 110)
-	vein.Range = 34
-	vein.Brightness = 3.2
-	vein.Parent = shell
 	holder.Parent = workspace
 	_ = tierId
 	return holder
@@ -314,39 +356,41 @@ function SeamRush.openNow(forcedTier: string?)
 		end
 		tierId = pool[math.random(1, #pool)]
 	end
-	local src = seamSource(tierId)
 	local spot = freeSpot(tierId)
-	if not src or not spot then
-		print("[Rush] no seam to open in " .. tostring(tierId))
+	if not spot then
+		print("[Rush] no clear spot to open in " .. tostring(tierId))
 		return nil
 	end
-	local model = src:Clone()
-	model.Name = "RushSeam_" .. tierId
+	local tier = tierById(tierId)
+	local baseHits = 4
+	if tier then
+		baseHits = 4
+	end
+	local model = buildVein(tierId, spot)
+	local hits = baseHits * 3
+	model:SetAttribute("Cavern", true)
+	model:SetAttribute("SeamTier", tierId)
 	model:SetAttribute("Spent", false)
+	model:SetAttribute("Kind", if tierId == "vault" then "tier2" else if tierId == "dark" then "seam" else "tier1")
 	model:SetAttribute("MineStr", 0)
 	model:SetAttribute("Stage", 0)
+	model:SetAttribute("Hits", hits)
+	model:SetAttribute("Pick", 1)
 	model:SetAttribute("PaidDust", false)
 	model:SetAttribute("RushPaid", false)
 	model:SetAttribute("Rush", true)
-	local baseHits = tonumber(src:GetAttribute("Hits")) or 4
-	if baseHits < 4 then
-		baseHits = 4
-	end
-	local hits = baseHits * 3
-	model:SetAttribute("Hits", hits)
 	model:SetAttribute("RushPay", SeamRush.PAY[tierId] or 30)
 	model:SetAttribute("Regrow", 99999)
-	model:PivotTo(CFrame.new(spot))
-	local nodes = nodesFolder()
-	model.Parent = nodes or workspace
-	local prompt = model:FindFirstChildWhichIsA("ProximityPrompt")
-	if prompt then
-		prompt.Enabled = true
+	local rock = model:FindFirstChild("Rush rock")
+	if rock and rock:IsA("BasePart") then
+		local prompt = Instance.new("ProximityPrompt")
+		prompt.Name = "RushPrompt"
 		prompt.ActionText = "Rush"
 		prompt.ObjectText = "Rich vein"
 		prompt.HoldDuration = 0
 		prompt.MaxActivationDistance = 14
 		prompt.RequiresLineOfSight = false
+		prompt.Parent = rock
 		prompt.Triggered:Connect(function(player)
 			local ok = pcall(function()
 				local MiningService = require(script.Parent:WaitForChild("MiningService"))
