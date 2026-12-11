@@ -772,3 +772,9 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - Sprint is bound to Shift and a phone button, sprint = base x 1.5, but Studio blocks `SendKeyEvent`, so the key press is unproven.
 - Bench still answers `no cores` while the probe reads cores=2: a second `Save` copy survives inside `CuttingHouse`. Next fix: resolve the registry on every call and drop the module-level `Save` capture.
 - Reveal, continuous run and second-account refusal not done.
+
+## Pass 86 — chibi rebuilt from her row; the bench chain still open
+
+- `Save.profile` now asks the registry on every call; `CuttingHouse` prints `[Cutting] view cores=N`. The run after the change mined nothing, so the cut is still unproven.
+- `GirlCompanions.luau` chibi rebuilt: head bigger than torso, plump legs, faceted hair with one lock chosen from her hair name, her eye colour and one mark, her gem as accent, one brass lantern, seated on the shoulder with a hand on his head, plus a Sit/Stand/Patrol/Lean/Wave/Cheer/Huddle brain.
+- Not verified: 64 px readability, per-state pictures, hop down, contact sheet.

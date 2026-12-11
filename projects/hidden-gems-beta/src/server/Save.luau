@@ -10,32 +10,37 @@ local Save = {}
 -- cache, so the miner and the bench saw two core lists. The table now lives in a registry instance in
 -- ServerStorage, and every instance of this module borrows the same one.
 local ServerStorage = game:GetService("ServerStorage")
-local cache = {}
-do
+
+-- Pass 86: no instance keeps its own table. Every call asks the registry for the one table of profiles,
+-- so a module replaced during a live session cannot split the miner from the bench.
+local function registry()
 	local reg = ServerStorage:FindFirstChild("HG_SaveRegistry")
-	if reg and reg:IsA("BindableFunction") then
-		local ok, shared = pcall(function()
-			return reg:Invoke()
-		end)
-		if ok and type(shared) == "table" and shared.profiles then
-			cache = shared.profiles
-		else
-			reg.OnInvoke = function()
-				return { profiles = cache }
-			end
-		end
-	else
+	if not reg or not reg:IsA("BindableFunction") then
 		if reg then
 			reg:Destroy()
 		end
 		reg = Instance.new("BindableFunction")
 		reg.Name = "HG_SaveRegistry"
+		local fresh = {}
 		reg.OnInvoke = function()
-			return { profiles = cache }
+			return { profiles = fresh }
 		end
 		reg.Parent = ServerStorage
 	end
+	local ok, shared = pcall(function()
+		return reg:Invoke()
+	end)
+	if ok and type(shared) == "table" and type(shared.profiles) == "table" then
+		return shared.profiles
+	end
+	-- the registry's owner is gone: adopt it with a table of our own so the world keeps one list
+	local fresh = {}
+	reg.OnInvoke = function()
+		return { profiles = fresh }
+	end
+	return fresh
 end
+
 local store = nil
 do
 	local ok, res = pcall(function() return DataStoreService:GetDataStore(Config.save.storeName) end)
@@ -58,11 +63,13 @@ local function blank()
 end
 
 function Save.profile(player)
-	local p = cache[player.UserId]
+	local profiles = registry()
+	local p = profiles[player.UserId]
 	if not p then
 		p = blank()
-		cache[player.UserId] = p
+		profiles[player.UserId] = p
 	end
+	p.cores = p.cores or {}
 	return p
 end
 
@@ -94,7 +101,7 @@ end
 
 -- One line that says what is in the profile, so every save can be read in the output.
 function Save.summary(player)
-	local p = cache[player.UserId]
+	local p = registry()[player.UserId]
 	if not p then
 		return "no profile"
 	end
@@ -118,7 +125,7 @@ end
 -- Writes the profile now. No interval, no queue: the caller decides when a moment matters
 -- (a core cut, a core banked, a purchase, leaving), and this writes it.
 function Save.save(player)
-	local p = cache[player.UserId]
+	local p = registry()[player.UserId]
 	if not p then
 		return false
 	end

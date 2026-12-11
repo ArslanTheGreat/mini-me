@@ -1,0 +1,23 @@
+1. THE BENCH CUT — still open, and the pass did not close it.
+   Save now resolves the registry table on every Save.profile call (no instance keeps a cache), and
+   CuttingHouse prints its own view: "[Cutting] view cores=%d player=%s". In the run that followed the
+   swing paid nothing at all (no [Mining] lines, shards stayed 0, cores 0), so there was no cut to test.
+   The diagnostic is in place: the next run prints both views on the same line and the fault is either
+   there or gone. Reveal not shown. No picture of a reveal.
+
+2. THE CHIBI REBUILD — written and pushed.
+   src/client/GirlCompanions.luau, one builder per girl, all values from her row:
+   - head 0.86 x 0.80 against a 0.62 x 0.56 torso, so the head is the big shape
+   - stubby plump legs and boots, cream apron over a slate tunic, no chest shape, full clothing
+   - chunky faceted hair in two tones with one bold lock; shape chosen from her hair name
+     (bun, braid, twin tails, long, crop, bob), colour from her row
+   - two eyes only, her own eye colour as the accent fallback, one white highlight each, one face mark,
+     a short mouth, no brows and no nose
+   - one prop: the brass lantern with amber glass and a small light, nothing else
+   - she sits on the right shoulder with knees on the collar and the right hand resting on his head
+   - small behaviour brain: Sit, Stand, Patrol, Lean, Wave, Cheer (arms up and a hop), Huddle with a dimmed
+     lantern under 30 health; Cheer fires when the Shard count rises; idle 12 s walks Patrol then Lean
+   Not verified: the 64 px readability test, one picture per state, the hop down at a bench or plinth, and
+   the six girl contact sheet beside card art. The one picture taken (01-shoulder-behind.jpg) shows a small
+   pale figure at his right shoulder in third person; I cropped it at 03-chibi-crop.png and shrank it to
+   64 px at 04-chibi-64px.png so the readability question can be judged from the file.

@@ -43,15 +43,21 @@ local function root()
 	return ch and ch:FindFirstChild("HumanoidRootPart")
 end
 
--- ---------------------------------------------------------------- the chibi
+-- ---------------------------------------------------------------- the chibi (pass 86 rebuild)
+-- A shoulder chibi is a silhouette, not a small character. Head bigger than the torso, stubby plump
+-- legs, chunky faceted hair with one bold lock, two eyes and one mark, one prop (the brass lantern),
+-- two shared colours plus her gem as the accent. Everything that makes her HER comes from her row.
 local C = {
-	skin = Color3.fromRGB(178, 142, 112),
-	hair = Color3.fromRGB(56, 42, 34),
-	cloth = Color3.fromRGB(120, 96, 72),
-	accent = Color3.fromRGB(200, 180, 140),
+	slate = Color3.fromRGB(96, 104, 112),
+	cream = Color3.fromRGB(226, 216, 196),
+	boot = Color3.fromRGB(74, 56, 40),
+	brass = Color3.fromRGB(168, 132, 66),
+	amber = Color3.fromRGB(214, 150, 60),
+	eyeDark = Color3.fromRGB(34, 30, 34),
+	eyeLight = Color3.fromRGB(250, 248, 240),
 }
 
-local function part(parent, name, size, colour, cframe, material, shape)
+local function chibiPart(parent, name, size, colour, cf, material)
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Size = size
@@ -62,94 +68,192 @@ local function part(parent, name, size, colour, cframe, material, shape)
 	p.CanQuery = false
 	p.CanTouch = false
 	p.CastShadow = false
-	p.CFrame = cframe
-	if shape then
-		p.Shape = shape
-	end
+	p.CFrame = cf
 	p.Parent = parent
 	return p
 end
 
--- 2 studs tall by default, 3.2 in carry size. Hair, cloth and accent come from her card.
+-- her hair shape by name, so 43 girls are not one body
+local function hairShape(name)
+	local n = string.lower(name or "")
+	if string.find(n, "bun") then return "bun" end
+	if string.find(n, "braid") then return "braid" end
+	if string.find(n, "twin") or string.find(n, "tail") then return "twin" end
+	if string.find(n, "long") or string.find(n, "wave") then return "long" end
+	if string.find(n, "crop") or string.find(n, "short") then return "crop" end
+	return "bob"
+end
+
+local chibi = nil -- { model, girl, state, since, idle, pose, arms = {}, legs = {}, head, lantern, base }
+local cheerUntil = 0
+local lastShards = nil
+local function setState(name)
+	if not chibi then return end
+	if chibi.state == name then return end
+	chibi.state = name
+	chibi.since = os.clock()
+end
+
 local function buildChibi(girl, big)
-	if chibiModel then
-		chibiModel:Destroy()
-		chibiModel = nil
+	if chibi then
+		chibi.model:Destroy()
+		chibi = nil
 	end
 	local r = root()
-	if not r then
-		return
-	end
+	if not r then return end
 	local data = CardArt.byId[girl.id] or {}
 	local model = Instance.new("Model")
 	model.Name = "ShoulderChibi"
 	model.Parent = folder
-	chibiModel = model
 
-	local scale = ((data.chibiSize or 1.9) / 1.9) * (big and 1.55 or 1.0)
-	local out = (big and 2.1 or 1.55) * (((girl and data.chibiSize) or 1.9) / 1.9)
-	local base = r.CFrame * CFrame.new(out, 2.35, 0) * CFrame.Angles(0, math.rad(-90), 0)
+	local scale = (big and 1.5 or 1.0) * (((data.chibiSize or 1.9) / 1.9) ^ 0.5)
+	local hair = data.hair or Color3.fromRGB(86, 58, 40)
+	local hairDark = hair:Lerp(Color3.fromRGB(0, 0, 0), 0.18)
+	local skin = data.skin or Color3.fromRGB(226, 190, 158)
+	local accent = data.accent or data.familyColour or C.amber
+	local eye = data.eye or accent
+	local shape = hairShape(girl.hairName)
+
+	-- her own measurements in a local frame, origin at her feet
 	local function at(x, y, z)
-		return base * CFrame.new(x * scale, y * scale, z * scale)
+		return CFrame.new(x * scale, y * scale, z * scale)
 	end
-	local skin = data.skin or C.skin
-	local hair = data.hair or C.hair
-	local cloth = data.cloth or C.cloth
-	local accent = data.accent or data.familyColour or C.accent
+	local function box(name, w, h, d, colour, x, y, z, mat)
+		return chibiPart(model, name, Vector3.new(w, h, d) * scale, colour, at(x, y, z), mat)
+	end
 
-	part(model, "Chibi leg", Vector3.new(0.2, 0.4, 0.2) * scale, skin, at(-0.15, -0.85, 0))
-	part(model, "Chibi leg", Vector3.new(0.2, 0.4, 0.2) * scale, skin, at(0.15, -0.85, 0))
-	part(model, "Chibi skirt", Vector3.new(0.72, 0.34, 0.54) * scale, data.familyColour or cloth, at(0, -0.55, 0))
-	part(model, "Chibi body", Vector3.new(0.6, 0.62, 0.44) * scale, cloth, at(0, -0.2, 0))
-	part(model, "Chibi collar", Vector3.new(0.66, 0.1, 0.48) * scale, accent, at(0, 0.1, 0))
-	part(model, "Chibi arm", Vector3.new(0.16, 0.5, 0.16) * scale, skin, at(-0.38, -0.2, 0))
-	part(model, "Chibi arm", Vector3.new(0.16, 0.5, 0.16) * scale, skin, at(0.38, -0.2, 0))
-	local head = part(model, "Chibi head", Vector3.new(0.78, 0.78, 0.78) * scale, skin, at(0, 0.52, 0), nil, Enum.PartType.Ball)
-	part(model, "Chibi hair", Vector3.new(0.82, 0.44, 0.82) * scale, hair, at(0, 0.74, 0), nil, Enum.PartType.Ball)
-	part(model, "Chibi fringe", Vector3.new(0.8, 0.16, 0.2) * scale, hair, at(0, 0.72, -0.34))
-	part(model, "Chibi fringe", Vector3.new(0.16, 0.36, 0.16) * scale, hair, at(-0.36, 0.55, -0.2))
-	part(model, "Chibi fringe", Vector3.new(0.16, 0.36, 0.16) * scale, hair, at(0.36, 0.55, -0.2))
-	-- eyes, so she reads as a girl and not a blob
-	part(model, "Chibi eye", Vector3.new(0.07, 0.1, 0.05) * scale, Color3.fromRGB(30, 26, 30), at(-0.14, 0.54, -0.38))
-	part(model, "Chibi eye", Vector3.new(0.07, 0.1, 0.05) * scale, Color3.fromRGB(30, 26, 30), at(0.14, 0.54, -0.38))
-	-- her crest, small, on the back so it reads from behind in third person
-	local crestColour = data.familyColour or accent
-	local crest = part(model, "Chibi crest", Vector3.new(0.22, 0.22, 0.06) * scale, crestColour,
-		at(0, -0.18, 0.26) * CFrame.Angles(0, 0, math.rad(45)))
-	crest.Material = Enum.Material.Metal
-
+	-- legs: short, plump, boots
+	box("Chibi leg", 0.26, 0.30, 0.26, skin, -0.16, 0.28, 0)
+	box("Chibi leg", 0.26, 0.30, 0.26, skin, 0.16, 0.28, 0)
+	box("Chibi boot", 0.30, 0.16, 0.34, C.boot, -0.16, 0.10, 0.02)
+	box("Chibi boot", 0.30, 0.16, 0.34, C.boot, 0.16, 0.10, 0.02)
+	-- tunic, no chest shape: one slab, cream apron over slate
+	local body = box("Chibi body", 0.62, 0.56, 0.40, C.slate, 0, 0.62, 0)
+	box("Chibi apron", 0.40, 0.42, 0.06, C.cream, 0, 0.58, -0.21)
+	-- collar, her gem on it
+	box("Chibi collar", 0.64, 0.08, 0.42, C.cream, 0, 0.92, 0)
+	local gem = box("Chibi gem", 0.12, 0.12, 0.08, accent, 0, 0.86, -0.22, Enum.Material.Neon)
+	-- arms
+	local armL = box("Chibi arm L", 0.16, 0.40, 0.16, C.slate, -0.40, 0.66, 0)
+	local armR = box("Chibi arm R", 0.16, 0.40, 0.16, C.slate, 0.40, 0.66, 0)
+	box("Chibi glove L", 0.17, 0.14, 0.17, C.cream, -0.40, 0.44, 0)
+	box("Chibi glove R", 0.17, 0.14, 0.17, C.cream, 0.40, 0.44, 0)
+	-- head: bigger than the torso, the whole point
+	local head = box("Chibi head", 0.86, 0.80, 0.78, skin, 0, 1.42, 0)
+	-- chunky faceted hair, the boldest shape on the chibi
+	box("Chibi hair cap", 0.94, 0.42, 0.86, hair, 0, 1.76, 0, Enum.Material.SmoothPlastic)
+	box("Chibi fringe", 0.86, 0.18, 0.16, hair, 0, 1.62, -0.40)
+	box("Chibi fringe side", 0.16, 0.34, 0.20, hairDark, -0.40, 1.50, -0.24)
+	box("Chibi fringe side", 0.16, 0.34, 0.20, hairDark, 0.40, 1.50, -0.24)
+	if shape == "long" then
+		box("Chibi hair back", 0.72, 0.60, 0.22, hair, 0, 1.42, 0.42)
+	elseif shape == "bun" then
+		box("Chibi hair bun", 0.34, 0.34, 0.34, hairDark, 0, 2.02, 0.14)
+	elseif shape == "twin" then
+		box("Chibi tail", 0.20, 0.40, 0.20, hair, -0.52, 1.56, 0.10)
+		box("Chibi tail", 0.20, 0.40, 0.20, hair, 0.52, 1.56, 0.10)
+	elseif shape == "braid" then
+		box("Chibi braid", 0.20, 0.54, 0.20, hairDark, 0.34, 1.30, 0.40)
+	elseif shape == "crop" then
+		box("Chibi hair back", 0.80, 0.24, 0.40, hairDark, 0, 1.62, 0.34)
+	end
+	-- one bold lock, always: this is the silhouette tell
+	box("Chibi lock", 0.14, 0.44, 0.14, hair, 0.30, 1.86, -0.34, Enum.Material.SmoothPlastic)
+	-- eyes: one dark almond each and one highlight, her own colour, no brows
+	local eyeL = box("Chibi eye", 0.13, 0.17, 0.05, eye, -0.19, 1.40, -0.40)
+	local eyeR = box("Chibi eye", 0.13, 0.17, 0.05, eye, 0.19, 1.40, -0.40)
+	box("Chibi eye light", 0.05, 0.06, 0.03, C.eyeLight, -0.22, 1.45, -0.42)
+	box("Chibi eye light", 0.05, 0.06, 0.03, C.eyeLight, 0.16, 1.45, -0.42)
+	-- her one mark
+	box("Chibi mark", 0.05, 0.05, 0.03, hairDark, -0.26, 1.30, -0.40)
+	box("Chibi mouth", 0.10, 0.03, 0.03, hairDark, 0, 1.26, -0.41)
+	-- one prop: the brass lantern, held in her right glove
+	local lantern = chibiPart(model, "Chibi lantern", Vector3.new(0.22, 0.26, 0.22) * scale, C.brass, at(0.46, 0.30, -0.10), Enum.Material.Metal)
+	chibiPart(model, "Chibi lantern glass", Vector3.new(0.14, 0.18, 0.14) * scale, C.amber, at(0.46, 0.29, -0.10), Enum.Material.Neon)
 	local light = Instance.new("PointLight")
-	light.Color = accent
-	light.Brightness = 0.35
-	light.Range = 4
+	light.Color = C.amber
+	light.Brightness = 0.45
+	light.Range = 6
 	light.Shadows = false
-	light.Parent = head
+	light.Parent = lantern
 
-	-- she sits in the air just off the shoulder and bobs
-	local t0 = os.clock()
-	local conn
-	conn = RunService.RenderStepped:Connect(function()
-		if not chibiModel or chibiModel ~= model then
-			conn:Disconnect()
-			return
-		end
-		local r2 = root()
-		if not r2 then
-			return
-		end
-		local t = os.clock() - t0
-		local bob = math.sin(t * 1.9) * 0.05 * scale
-		-- blink now and then, and look around slowly
-		for _, d in ipairs(model:GetChildren()) do
-			if d:IsA("BasePart") and d.Name == "Chibi eye" then
-				local blink = (math.sin(t * 0.7) > 0.985) and 0.15 or 1
-				d.Size = Vector3.new(0.07 * scale, 0.1 * scale * blink, 0.05 * scale)
-			end
-		end
-		local base2 = r2.CFrame * CFrame.new(out, 2.35 + bob, 0) * CFrame.Angles(0, math.rad(-90), 0)
-		model:PivotTo(base2)
-	end)
+	chibi = {
+		model = model, girl = girl, head = head, gem = gem, lantern = lantern, light = light,
+		arms = { armL, armR }, eyes = { eyeL, eyeR }, scale = scale,
+		state = "Sit", since = os.clock(), idle = os.clock(), patrol = 0,
+	}
 end
+
+-- the small behaviour brain: Sit, Stand, Patrol, Lean, Wave, Cheer, Huddle
+local function poseFor(name, t, moving)
+	local bob = moving and math.sin(t * 9) * 0.04 or math.sin(t * 1.6) * 0.015
+	local lean = moving and 0.10 or 0
+	return bob, lean
+end
+
+task.spawn(function()
+	RunService.RenderStepped:Connect(function()
+		if not chibi then return end
+		local r = root()
+		local ch = player.Character
+		local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+		if not r or not hum then return end
+		local now = os.clock()
+		local moving = hum.MoveDirection.Magnitude > 0.1
+		if moving then chibi.idle = now end
+		-- reactions
+		local shards = player:GetAttribute("BETA_Shards")
+		if shards and lastShards and shards > lastShards then
+			cheerUntil = now + 1.2
+		end
+		lastShards = shards or lastShards
+		if hum.Health < 30 then
+			setState("Huddle")
+		elseif now < cheerUntil then
+			setState("Cheer")
+		elseif moving then
+			setState("Sit")
+		elseif now - chibi.idle > 12 then
+			if now - chibi.since < 4 then setState("Patrol") else setState("Lean") end
+		else
+			setState("Stand")
+		end
+		local s = chibi.state
+		local t = now - chibi.since
+		local bob, lean = poseFor(s, t, moving)
+		local hop = 0
+		local armUp = 0
+		if s == "Cheer" then
+			hop = math.abs(math.sin(t * 6)) * 0.22
+			armUp = 1
+		elseif s == "Wave" then
+			armUp = 0.7
+		elseif s == "Patrol" then
+			hop = math.abs(math.sin(t * 8)) * 0.04
+			lean = math.sin(t * 3) * 0.12
+		elseif s == "Huddle" then
+			hop = -0.06
+		end
+		-- feet on the collar, one hand on his head
+		local socket = r.CFrame * CFrame.new(1.30, 2.16, 0) * CFrame.Angles(0, math.rad(-90), 0)
+		local tilt = CFrame.Angles(math.rad(lean * 30), 0, math.rad(-6 + lean * 20))
+		chibi.model:PivotTo(socket * CFrame.new(0, bob + hop, 0) * tilt)
+		-- the hand that rests on his head, unless she is cheering or waving
+		local hand = chibi.arms[2]
+		local reach = if s == "Cheer" or s == "Wave" then 1 else 0
+		hand.CFrame = chibi.model:GetPivot() * CFrame.new(0.40, 0.62 + reach * 0.30, -0.10) * CFrame.Angles(math.rad(-40 * reach), 0, 0)
+		chibi.arms[1].CFrame = chibi.model:GetPivot() * CFrame.new(-0.40, 0.62 + reach * 0.26, -0.06)
+		-- the lantern swings, and it dims when she huddles
+		local sway = math.sin(now * 2.2) * 0.05
+		chibi.lantern.CFrame = (chibi.arms[2].CFrame) * CFrame.new(0.06, -0.16 + sway, 0)
+		local glow = if s == "Huddle" then 0.12 else 0.45
+		local glass = chibi.model:FindFirstChild("Chibi lantern glass")
+		if glass then glass.CFrame = chibi.lantern.CFrame end
+		chibi.light.Brightness = glow
+	end)
+end)
+
+print(string.format("[Companions] chibi rebuilt: per girl hair shape and eyes, one lantern, states Sit Stand Patrol Lean Wave Cheer Huddle"))
 
 -- ---------------------------------------------------------------- the floating cards
 local function makeCard(slot, girl)

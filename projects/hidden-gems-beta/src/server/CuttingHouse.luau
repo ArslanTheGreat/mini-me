@@ -61,6 +61,7 @@ function CuttingHouse.cut(player)
 	local Wallet_ = Wallet()
 	local p = Save_.profile(player)
 	local cores = p.cores or {}
+	print(string.format("[Cutting] view cores=%d player=%s", #cores, player.Name))
 	if #cores == 0 then
 		Save_.toast(player, "No cores to cut")
 		print(string.format("[Cutting] %s has no cores", player.Name))

@@ -277,6 +277,10 @@
     {
       "title": "Pass 85: placement fixed, sprint and the owner's board",
       "detail": "Placement now waits for the humanoid and root before one PivotTo, so mid-run moves to the seam and the vault land. Sprint runs at 1.5x the stored base speed on Shift or a phone button, and the owner's hoverboard is a 15-part weathered wood deck with brass rails and a gem glow, riding at 34 studs a second."
+    },
+    {
+      "title": "Pass 86: the shoulder chibi rebuilt from her own row",
+      "detail": "The companion is now built per girl: head bigger than the torso, plump legs, chunky faceted hair in her own colour and shape with one bold lock, her own eye colour and one face mark, her gem as the accent, and a single brass lantern. She sits on the shoulder with a hand on his head and runs a small behaviour brain from Sit to Cheer."
     }
   ],
   "nature": [
@@ -466,8 +470,9 @@
     "pass 82: bond does not rise on a direct cut; no girl revealed, so no reveal picture",
     "pass 83: the bench cut reports 'no cores' while the profile holds one; the reveal and the continuous run are not shown",
     "pass 84: one owner not shown by a cut; fight door hit the wrong MineLife instance; reveal, continuous run and pictures not taken",
-    "pass 85: the bench cut still reports no cores while the profile holds two; the Shift key press cannot be simulated in Studio; reveal and second-account refusal not run"
+    "pass 85: the bench cut still reports no cores while the profile holds two; the Shift key press cannot be simulated in Studio; reveal and second-account refusal not run",
+    "pass 86: the bench cut still has no proven payout; the chibi 64 px readability, per-state pictures and contact sheet are not shown"
   ],
   "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
-  "content_hash": "9526fb8c2a3c7d93eb09c9bf976df34e8da73f54a891e889cf52eb54147d039f"
+  "content_hash": "092230bc125e5a797d3ecb65ac03c60bcfdeb0a5d8cc11328ab3d26971cd0e1a"
 }
