@@ -1,0 +1,9 @@
+players=1 [Mundane_Lion(12141030203)] test account
+cells: 11650 with a collidable part, 3266 with none (real voids)
+ground cells touching a real void: 513
+drop 1: stood 3700,43.0,1122  void 3700,1130  saves 1 -> 2  after 10 s = 3  low_y=-463.3
+drop 2: stood 3700,0.0,522  void 3708,522  saves 3 -> 3  after 10 s = 3  low_y=1.1
+drop 3: stood 3724,0.0,578  void 3724,570  saves 3 -> 3  after 10 s = 3  low_y=1.5
+DROP TOTAL = 3
+misfire plaza jump: 3 -> 3
+FINAL COUNT = 3

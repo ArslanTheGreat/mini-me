@@ -1,0 +1,40 @@
+1. FINDING REAL VOIDS — done, and it taught me why every earlier scan lied.
+   First try, rays only, 400 studs straight down from y = 60:
+     from y=60 down 400: 354 points hit ground, 78 hit NOTHING
+   Five named candidates all HIT a roof (VillageCavern.RockSpur.Spur top at y=8.2 and so on), so no candidate
+   was a void. Three ray-voids at the map edge (3800,540 / 3880,620 / 3800,1180) had no ground within 40 studs
+   either, so nothing could stand next to them.
+   Then the three ray-voids I dropped into were NOT voids: the character fell 2 studs and stood still. The floor
+   under the rim has CanQuery = false, so a ray passes straight through it.
+   THE TEST THAT WORKS: workspace:GetPartBoundsInBox with RespectCanCollide = true, a 2.5 x 400 x 2.5 column.
+     cells: 11650 with a collidable part, 3266 with none (real voids)
+     ground cells touching a real void: 513
+   That is 513 places where a player can stand on solid ground one step from a real void. The earlier "1052
+   gaps" and "2577 gaps" in the route scan were the same lie in reverse: rays cannot see every floor.
+
+2. THE DROPS — one of three proved a save. Count reached 3, but not one save per drop.
+     drop 1: stood 3700,43.0,1122  void 3700,1130  saves 1 -> 2  after 10 s = 3  low_y=-463.3
+     drop 2: stood 3700,0.0,522    void 3708,522   saves 3 -> 3  after 10 s = 3  low_y=1.1
+     drop 3: stood 3724,0.0,578    void 3724,570   saves 3 -> 3  after 10 s = 3  low_y=1.5
+     DROP TOTAL = 3
+   The log:
+     [FallSave] save #2 Mundane_Lion spot=village spawn drop=42.2 studs back to 3700,46,1122
+     [FallSave] save #3 Mundane_Lion spot=village spawn (safe ground) drop=42.2 studs back to 3995,7,814
+   So one real drop produced a real save (42.2 studs, back to the ground he stood on), and then the stuck guard
+   fired once because the ledge he was returned to drops him again. Drops 2 and 3 produced nothing: their stand
+   ground read 0.0 and the drop point at ground + 10 was not a fall.
+   NOT PROVEN: three drops, three saves, exactly one each.
+
+3. MISFIRE — plaza jump 3 -> 3, count unchanged. The Great Tree platform was not tested (the only model named
+   "tree" in the place sits at y = -441, which is not the platform).
+
+4. CUT-AND-CLOSE — not run. 5. WALKING ROUTE SCAN — not run.
+
+WHAT IS PROVEN
+- The correct void test: collidable-part columns, not rays. 513 stand-next-to-void cells exist.
+- One genuine rescue: a 42.2 stud drop into a real void, saved back to the exact ground, one log line.
+- FallSave stays quiet when standing and jumping on the plaza (3 -> 3).
+
+WHAT IS NOT PROVEN
+- One save per drop, three saves for three drops. Two of three drop points were not falls.
+- The tree platform misfire, cut-and-close, and the walking route scan.

@@ -831,3 +831,9 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - Spawn floor has no holes: 3416 cells at 1 stud, 0 gaps, floor 0.6.
 - Four 10 s standing checks (spawn, plaza, bench, vault): saves 0 -> 0 each, drop 3.5–15.7 studs (settling).
 - The three drop proofs did not fire: my drop point was inside rock, not open air. Cut-and-close and the walking route scan not run.
+
+## Pass 95 — the void test was wrong: rays miss floors with CanQuery = false
+
+- `GetPartBoundsInBox` with `RespectCanCollide` sees 11650 collidable cells where rays saw 44980, and finds 3266 real voids, 513 of them touching solid ground.
+- Drop 1 into a real void: `[FallSave] save #2 ... drop=42.2 studs back to 3700,46,1122`. Drops 2 and 3 were not falls (stand ground read 0.0). Total count 3 came from one drop plus the stuck guard, not one save per drop.
+- Plaza jump misfire: 3 -> 3. Tree platform, cut-and-close and the walking scan not run.

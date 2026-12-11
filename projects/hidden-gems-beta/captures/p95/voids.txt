@@ -1,0 +1,30 @@
+players=1 [Mundane_Lion(12141030203)] test account
+shapes with a void in the name: 10
+  Workspace.HG_Town_G0.HG_Verdant_Pass.Wall tower.Tower shaft at 3200,56,829
+  Workspace.HG_Town_G0.HG_Verdant_Pass.Street bell tower.Tower shaft at 4338,0,853
+  Workspace.HG_Town_G0.HG_Verdant_Pass.Wall tower.Tower shaft at 4000,61,1152
+  Workspace.HG_Town_G0.HG_Verdant_Pass.Wall tower.Tower shaft at 4800,59,829
+  Workspace.HG_Town_G0.HG_Verdant_Pass.Wall tower.Tower shaft at 3606,61,1083
+  Workspace.HG_Town_G0.HG_Verdant_Pass.Wall tower.Tower shaft at 4725,56,895
+  Workspace.HG_Town_G0.HG_Verdant_Pass.Wall tower.Tower shaft at 4394,58,1083
+  Workspace.HG_Town_G0.HG_Verdant_Pass.Street bell tower.Tower shaft at 3652,18,862
+  Workspace.HG_Town_G0.HG_Verdant_Pass.Rim windmill.Mill shaft at 3235,50,864
+  Workspace.HG_Town_G0.HG_Verdant_Pass.Rim windmill.Mill shaft at 3235,60,864
+from y=60 down 400: 354 points hit ground, 78 hit NOTHING
+  void candidate 1: 3800,60,540
+  void candidate 2: 3800,60,580
+  void candidate 3: 3800,60,620
+  void candidate 4: 3800,60,1180
+  void candidate 5: 3800,60,1220
+  void candidate 6: 3840,60,540
+  void candidate 7: 3840,60,580
+  void candidate 8: 3840,60,620
+  void candidate 9: 3840,60,1180
+  void candidate 10: 3840,60,1220
+  void candidate 11: 3880,60,580
+  void candidate 12: 3880,60,620
+pit rim over the cavern (4319,60,909): HIT Workspace.VillageCavern.RockSpur.Spur top at y=8.2
+mouth of the deep well (4080,40,700): HIT Workspace.HG_Town_G0.HG_Wellmouth_Workings.Cliff lodging 11.Limewash at y=29.0
+edge of the vault platform (4376,40,1135): HIT Workspace.VillageCavern.RockSpur.Spur top at y=8.2
+top of the cavern shaft (4345,40,930): HIT Workspace.HG_Town_G0.HG_Town_G8_Ground.Bank_RoofStepped2 at y=32.5
+centre of the big pit floor (4400,60,1050): HIT Workspace.HG_Town_G0.HG_Town_G3_Landmarks.PromenadeOuter at y=12.0

@@ -313,6 +313,10 @@
     {
       "title": "Pass 94: the under-map fall was a stray spawn, now disabled",
       "detail": "A SpawnLocation at 4019,-116,409 under the world was enabled, so every respawn put the character 116 studs below the village and FallSave pulled it back. FallSave now disables any spawn below y = -60 at boot, and four ten second standing checks in a row show zero saves."
+    },
+    {
+      "title": "Pass 95: real voids found with a collidable column, not a ray",
+      "detail": "Rays pass through floors whose CanQuery is false, so earlier scans called solid ground a void. An overlap column with RespectCanCollide finds 3266 real voids, 513 of them beside solid ground, and one drop into one of them was saved back to the exact ground the player stood on."
     }
   ],
   "nature": [
@@ -445,7 +449,8 @@
     "pass 89: [Cards] reveal Mica Vale fires once, card pictured in captures/p89/02-cards.jpg",
     "pass 90: 'left on the view: none' for SWING, SPRINT, BOARD, CARDS, BENCH, DEEP WELL and QUALITY",
     "pass 91: settings panel found in SnipeHud and shown high and low; pickaxe built at tier 1, tier 4 and cleared at 0",
-    "pass 94: [Spawn] stray spawns under the map: 1 disabled; spawn/plaza/bench/vault standing 10 s each = 0 saves"
+    "pass 94: [Spawn] stray spawns under the map: 1 disabled; spawn/plaza/bench/vault standing 10 s each = 0 saves",
+    "pass 95: [FallSave] save #2 ... drop=42.2 studs back to 3700,46,1122; plaza jump misfire 3 -> 3"
   ],
   "not_proven": [
     "Pass 1 was seen in Studio Play with the changed scripts injected through execute_luau, not from a Rojo sync of the built place, and the reveal shots were triggered by setting the LastFindEvent attribute on the local player: no vein was mined end to end in this session. The pickaxe still shows the previous uploaded mesh in game - the rebuilt GLBs are only in the repo until they are uploaded. The vein cluster and the rail were seen from one camera on Crown Isle only; no phone, console or multiplayer view.",
@@ -516,8 +521,9 @@
     "pass 91: no picture of the pick breaking a seam, and the fall save with the 4-stud route scan is not started",
     "pass 92: fall save not proven (the owner was in the place), no trustworthy route gap count, cut save not proven, pick picture not taken",
     "pass 93: the three fall proofs, the misfire checks, the cut-and-close proof and the walking route scan are all not run; the spawn floor drops the character in a loop",
-    "pass 94: the three one-save drop proofs (my drop point was inside rock), the cut-and-close proof and the walking route scan"
+    "pass 94: the three one-save drop proofs (my drop point was inside rock), the cut-and-close proof and the walking route scan",
+    "pass 95: one save per drop (two of three drop points were not falls), the tree platform misfire, cut-and-close and the walking route scan"
   ],
   "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
-  "content_hash": "55f47481f507a57319e621f73c2f2455fb2f5250f4a6067b270ad2b38ba14783"
+  "content_hash": "ec7c7534cc64a0126c2e524488497cb0db62afba7cf0ec76519c0140c674ecdd"
 }
