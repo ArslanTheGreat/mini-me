@@ -958,6 +958,11 @@ function Cavern.start()
 		local CuttingHouse = require(script.Parent:WaitForChild("CuttingHouse"))
 		CuttingHouse.start()
 	end)
+	-- pass 60: the shapes. Gnarled trees, slab rock, ridge and brace detail, then an audit.
+	pcall(function()
+		local RusticForms = require(script.Parent:WaitForChild("RusticForms"))
+		RusticForms.start()
+	end)
 	-- pass 59: the gem girls are cards now.
 	pcall(function()
 		local GirlCards = require(script.Parent:WaitForChild("GirlCards"))

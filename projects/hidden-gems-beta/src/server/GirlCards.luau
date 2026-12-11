@@ -30,7 +30,7 @@ local function blank()
 		met = { miner = true, fighter = false, tavi = false },
 		bond = { miner = 0, fighter = 0, tavi = 0 },
 		party = { "miner" },
-		mode = { miner = "card", fighter = "card", tavi = "card" },
+		mode = { miner = "chibi", fighter = "chibi", tavi = "chibi" },
 		revealed = { miner = false, fighter = false, tavi = false },
 	}
 end
@@ -78,7 +78,7 @@ local function push(player)
 	for _, id in ipairs(GIRL_ORDER) do
 		player:SetAttribute("Cards_bond_" .. id, s.bond[id] or 0)
 		player:SetAttribute("Cards_met_" .. id, s.met[id] and true or false)
-		player:SetAttribute("Cards_mode_" .. id, s.mode[id] or "card")
+		player:SetAttribute("Cards_mode_" .. id, s.mode[id] or "chibi")
 	end
 	if changedEvent then
 		pcall(function()
@@ -110,7 +110,7 @@ function Cards.state(player)
 			met = s.met[id] and true or false,
 			bond = s.bond[id] or 0,
 			revealed = s.revealed[id] and true or false,
-			mode = s.mode[id] or "card",
+			mode = s.mode[id] or "chibi",
 			seat = seat,
 		})
 	end

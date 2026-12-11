@@ -495,3 +495,24 @@ DataStore answer (not enabled):
 - Stone share, from the pass 58 answer: a street-band rule in `WorldPaint.classifyBuilt` puts one part in three between z 856 and 946 into stone grey, warm stone or pale mortar, so the street reads built beside the timber.
 - No right-mouse zoom exists anywhere in the build: nothing binds the second mouse button, and the card is the only companion.
 - Known gaps: the gear panel still works on stats only, because its models are hidden; Tavi still has no world model and no gear, as decided; the fight bond only rises when the player is the one hitting.
+
+## Pass 60 — chibi on the shoulder, cards following, and the shapes
+
+Part A, the right way round (owner: "what sits on the shoulder is actually chibi versions of the girls"):
+- `src/client/GirlCompanions.luau` (new) owns the companion. The lead girl's **chibi** rides the right shoulder by default: about 2 studs tall, her hair colour, her family colour on the skirt, a small crest on the back, eyes, a soft point light, hovering and bobbing, facing out.
+- Her **art card** floats out to the right and a little ahead (3.2 studs right, 3.5 up, 4.4 ahead), about 3 studs tall, and follows a smoothed anchor so it lags and turns behind the player as they run. It never sits between the camera and the player.
+- Both show at once. **B** switches the floating cards (clean screen), **V** switches the chibi to carry size (1.6x, about 3.2 studs). Prints: `[Companions] chibi on the shoulder, 1 floating cards, cards on, chibi shoulder`, `[Companions] chibi carry size`, `[Companions] floating cards off`.
+- Party of three: the lead has the chibi and her card; the other two are floating cards further out and back, fanned (4.5 and 5.7 studs right, 6.8 and 8.4 ahead).
+- Default mode is now chibi in `GirlCards.luau`; the collection, the edge stack and the reveal are unchanged. Nothing binds the right mouse button.
+
+Part B, the shapes (`src/server/RusticForms.luau`, new, started from `VillageCavern`):
+- Trees: 102 rebuilt as gnarled, leaning, split-trunk trees: root flares, two trunk sections, three heavy boughs, five overlapping flat canopy slabs in moss and olive, three bare tips, four strands of hanging moss. One in 13 is a landmark at 1.8x, one in 17 is dead with bare limbs only. 367 old lollipop canopies and straight trunks hidden (transparency 1, shadow off, collision untouched). 2052 new parts.
+- Rocks: 60 boulder spheres broken into 180 ledges and slabs. 60 spheres hidden.
+- Silhouettes: 70 roof ridges, 24 fence braces, 15 crate iron bands, 40 water kerbs.
+- Print: `[Forms] done: 2381 new parts this pass`.
+
+Audit of default forms still left (spheres and big cubes, by part name in `HG_Town_G0`): spheres/RimLeaf=366 spheres/GiantCrown=156 spheres/Flower=147 spheres/Ivy=116 spheres/Balcony flower=108 spheres/Cloud=98 spheres/Leaf tuft=90 spheres/Shrub=81 spheres/Soft cloud shoulder=72 spheres/Berry flower=54 spheres/Layered green crown=48 spheres/Lawn flower=45 spheres/Vine leaf=45 spheres/MistBank=45 spheres/Wall ivy=45 spheres/Blossom=44 . Biggest: GiantCrown 156, RimLeaf 366, the flower and blossom balls (147 + 54 + 45 + 44), the clouds (98 + 72), shrubs 81, ivy and vine leaves (116 + 45 + 45), balcony flower 108.
+
+Pictures in `captures/p60/`: before/after tree-a, after tree-b, tree-c, cave-mouth, town-wide; a-chibi-shoulder, a-card-trailing, a-chibi-carry, a-party-fan, a-cards-off; audit.txt.
+
+Not done: tree-b and tree-c before shots were taken from poor angles (inside a beam and inside the cave mouth), so those pairs are weak; only tree-a is a clean pair.

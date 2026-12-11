@@ -1,0 +1,16 @@
+spheres/RimLeaf=366
+spheres/GiantCrown=156
+spheres/Flower=147
+spheres/Ivy=116
+spheres/Balcony flower=108
+spheres/Cloud=98
+spheres/Leaf tuft=90
+spheres/Shrub=81
+spheres/Soft cloud shoulder=72
+spheres/Berry flower=54
+spheres/Layered green crown=48
+spheres/Lawn flower=45
+spheres/Vine leaf=45
+spheres/MistBank=45
+spheres/Wall ivy=45
+spheres/Blossom=44

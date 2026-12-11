@@ -166,34 +166,9 @@ local function makeChibi(girl)
 end
 
 local function refreshCompanion()
-	local girl = activeGirl()
-	if not girl then
-		return
-	end
-	local character = player.Character
-	local root = character and character:FindFirstChild("HumanoidRootPart")
-	if not root then
-		return
-	end
-	-- keep the card off the road: further right and a little above the eye
-	if shoulder then
-		shoulder.StudsOffset = Vector3.new(2.2, 4.0, 0)
-	end
-	if girl.mode == "chibi" then
-		if shoulder then
-			shoulder.Enabled = false
-		end
-		makeChibi(girl)
-	else
-		clearChibi()
-		if not shoulder or shoulder.Parent ~= root then
-			makeShoulder()
-		end
-		if shoulder then
-			shoulder.Enabled = true
-		end
-		drawShoulder()
-	end
+	-- Pass 60: the companion is GirlCompanions now: a chibi on the shoulder and her card trailing.
+	-- This module keeps the collection, the edge stack and the reveal.
+	return
 end
 
 -- ---------------------------------------------------------------- the party edge
