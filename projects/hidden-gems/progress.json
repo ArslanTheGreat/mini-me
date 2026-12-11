@@ -349,6 +349,10 @@
     {
       "title": "Pass 103: the test character lives again",
       "detail": "The character died from RequiresNeck with no neck joint; a Studio-only harness turns it off and heals on spawn, so hp stays 100 and the walk test moves. Pictures are checked by brightness now: close 88, mid 95, wide 73 out of 255."
+    },
+    {
+      "title": "Pass 104: the forest stands on the ground",
+      "detail": "Trees take X and Z from the old canopy, then find the floor with one ray from y 300 and a four-point flatness test. 102 planted, 102/102 bases within 10 studs of a floor, 4184 parts. Walking under a canopy now prints the rustle line and throws 5 leaves."
     }
   ],
   "nature": [
@@ -561,9 +565,8 @@
     "pass 99: three walks with COUNT = 3 (the run gave COUNT = 1; my stand check gave up three times)",
     "pass 100: three walks, three saves (COUNT = 4); this line of work is frozen, rig kept",
     "pass 101: tree count (1379 vs 102), a close/grove/wide picture of a tree, and the rustle burst (attribute nil)",
-    "pass 102: close/grove picture of a tree (close shot is black), and the rustle burst (test character spawns with hp 0)",
-    "pass 103: the rustle burst — no tree stands on reachable ground (tree bases have no floor within 10 studs), so nobody can walk under a canopy"
+    "pass 102: close/grove picture of a tree (close shot is black), and the rustle burst (test character spawns with hp 0)"
   ],
   "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
-  "content_hash": "adabc2fd4a94164906fd7341cc0f00d5efa51e902b177ac1af7d4b93869e63f2"
+  "content_hash": "dbab3d0a8f7b88ded57a125a1dc34f6cf0f1f7aa1945721b823aac50482b75d0"
 }

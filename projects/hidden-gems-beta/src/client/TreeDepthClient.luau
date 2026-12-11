@@ -93,7 +93,7 @@ end
 local rustle = Instance.new("Sound")
 rustle.Name = "TreeRustle"
 rustle.SoundId = "rbxassetid://6895079853" -- the project's own soft tick, slowed and quiet
-rustle.Volume = 0.2
+rustle.Volume = 0.25
 rustle.PlaybackSpeed = 0.65
 rustle.Parent = workspace
 
@@ -135,7 +135,8 @@ RunService.Heartbeat:Connect(function(dt)
 		if canopy then
 			lastRustle = clock
 			rustles += 1
-			rustle.CFrame = CFrame.new(root.Position + Vector3.new(0, 9, 0))
+			-- a Sound has no CFrame: it is heard from the part it hangs on, so it hangs on the canopy
+			rustle.Parent = canopy
 			rustle:Play()
 			burst(root.Position + Vector3.new(0, 7, 0), 5)
 			print(string.format("[Trees] rustle %d: walked under a canopy at %.0f, %.0f, %.0f at %.0f studs a second, burst 5 leaves, hp %.0f",

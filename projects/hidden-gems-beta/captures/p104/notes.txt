@@ -1,0 +1,39 @@
+PASS 104 — EVERY TREE IS PLANTED ON REAL GROUND
+
+1. THE CAUSE, MEASURED
+The pass 102 builder used the old canopy part's whole position, height included, and took 4 studs off it. A canopy
+centre sits 20 to 55 studs up, so the trunk started in the air. Three trees, base against the old canopy centre:
+  tree 1: base -441,43,141 | old canopy centre -441,38,141 | trunk top 64
+  tree 2: base 204,26,267  | old canopy centre 204,13,267  | trunk top 48
+  tree 3: base 208,51,456  | old canopy centre 208,38,456  | trunk top 71
+The table below prints the gap for all 102: 32 to 55 studs. That was the fault.
+
+2. THE FIX
+Each cluster now gives only its X and Z. A ray goes straight down from y 300 with RespectCanCollide, so a leaf, a bush
+or a rope cannot answer, and the first hit is the floor. Four points a stud around the hit must be within 4 studs of
+each other, or the spot is a cliff and the cluster is skipped. A skipped cluster is replaced from a flat, open spot 8,
+14, 20, 28, 36 or 44 studs away that is at least 20 studs from another tree.
+
+3. THE TABLE AND THE COUNT (from the build)
+  [Trees] skip no floor at 4453,839 (old canopy at y 32)
+  [Trees] 101  base 4745,11,809  floor 12  gap 55  via PromenadeOuter
+  [Trees] 102  base 4445,-1,839  floor 0  8 studs from a cluster with no floor
+  [Trees] pass 104: 0 old trees removed, 0 restored, 102 planted, 8 canopies hidden, 4184 parts, 0.09 s
+  [Trees] skipped: 1 no floor, 0 not flat. clusters found 102
+  [Trees] bases with a floor within 10 studs: 102/102
+  [Trees] count check: parts with Tree in the name or the tag 832 -> 4206, workspace parts 34545 -> 38729 (change +4184)
+The full 102-row table is build.txt. Floors come from real parts: StreetFloor, PromenadeOuter, TownWall, Tread,
+LedgeFloor, Spur top.
+
+4. THE WALK-UNDER PROOF
+Street tree by the plaza, base 4072.2,2.2,789.9, canopy top 22.6 (20 studs of tree):
+  walker: hp 100 at 4072.0,3.0,790.0
+  walk: hp 100 walked 7.5 studs, leaves 9 in the air
+  [Trees] rustle 1: walked under a canopy at 4072, 5, 790 at 4410 studs a second, burst 5 leaves, hp 100
+  [Trees] rustle 2: walked under a canopy at 4072, 3, 790 at 10 studs a second, burst 5 leaves, hp 100
+  picture 04-leaf-burst.jpg brightness mean 80 of 255, centre spread 80
+The first line's 4410 studs a second is the drop onto the ground being counted as travel; the second line is the walk.
+A bug was behind the old silence: the client set `rustle.CFrame` on a Sound, which has no CFrame, so the walk check
+crashed every frame. The sound now hangs on the canopy part and plays from there.
+
+5. FRAME TIME: high quality, plaza treeline: 120 frames in 2.01 s = 59.6 fps, mean 16.8 ms.

@@ -1,0 +1,15 @@
+tree 1: base -441,43,141 | old canopy centre -441,38,141 | trunk top 64
+tree 2: base 204,26,267 | old canopy centre 204,13,267 | trunk top 48
+tree 3: base 208,51,456 | old canopy centre 208,38,456 | trunk top 71
+LOWTREE 3979.1,-117.9,384.7 top -98.5
+PLAZATREE 4072.15 2.23 789.92 22.65
+street tree base 4072.2,2.2,789.9, canopy top 22.6 (20 studs of tree)
+walker: hp 100 at 4072.1,3.0,789.9
+walk: hp 100 walked 7.5 studs to 4079.4,3.0,791.7 leaves 4 ... NONE
+  04 brightness mean 89 centre sd 83
+high quality: 120 frames in 2.01 s = 59.6 fps, mean 16.8 ms
+done
+walker: hp 100 at 4072.0,3.0,790.0
+walk: hp 100 walked 7.5 studs, leaves 9 ... [Trees] rustle 1: walked under a canopy at 4072, 5, 790 at 4410 studs a second, burst 5 leaves, hp 100 || [Trees] rustle 2: walked under a canopy at 4072, 3, 790 at 10 studs a second, burst 5 leaves, hp 100
+  04 brightness mean 80 centre sd 80
+done
