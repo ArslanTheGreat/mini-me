@@ -329,12 +329,20 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 	end
 
 	if tier.lanterns then
-		for z = tier.z0 + 10, tier.z1 - 6, 18 do
+		for z = tier.z0 + 10, tier.z1 - 6, 12 do
 			for _, side in ipairs({ -1, 1 }) do
 				lantern(model, CFrame.new(x + side * (w / 2 - 1.6), y + h - 3.4, z))
 			end
 		end
 	end
+
+	-- faint fill so no tier reads as pure black; one light, cheap
+	local fill = Instance.new("PointLight")
+	fill.Range = math.max(w, length) + 10
+	fill.Brightness = if tier.lanterns then 0.7 else 0.12
+	fill.Color = if tier.lanterns then Color3.fromRGB(255, 214, 170) else tier.seamColor
+	fill.Shadows = false
+	fill.Parent = part(model, "Fill", Vector3.new(0.4, 0.4, 0.4), CFrame.new(x, y + h - 2.2, zc), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, { Transparency = 1, CanCollide = false })
 
 	if tier.id == "timber" then
 		local railX = w / 2 - 5
@@ -370,6 +378,29 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 		for _, side in ipairs({ -1, 1 }) do
 			part(model, "Buttress", Vector3.new(5, h, 6), CFrame.new(x + side * (w / 2 - 3), y + h / 2, tier.z0 + 16), tier.rock, tier.rockMaterial)
 			part(model, "Buttress", Vector3.new(5, h, 6), CFrame.new(x + side * (w / 2 - 3), y + h / 2, tier.z1 - 16), tier.rock, tier.rockMaterial)
+		end
+		-- the boss arena floor: a marked stage lit from below in deep violet
+		local stageZ = zc + 6
+		local stage = part(model, "Arena floor", Vector3.new(24, 0.6, 24), CFrame.new(x, y + 0.3, stageZ), Color3.fromRGB(120, 60, 190), Enum.Material.Neon, { Transparency = 0.35 })
+		local stageLight = Instance.new("PointLight")
+		stageLight.Range = 46
+		stageLight.Brightness = 2.6
+		stageLight.Color = Color3.fromRGB(150, 80, 255)
+		stageLight.Shadows = false
+		stageLight.Parent = stage
+		for _, side in ipairs({ -1, 1 }) do
+			local post = part(model, "Brazier", Vector3.new(1.6, 5, 1.6), CFrame.new(x + side * 14, y + 2.5, stageZ + 14), IRON, Enum.Material.CorrodedMetal)
+			local bowl = part(model, "Brazier bowl", Vector3.new(3.4, 1, 3.4), CFrame.new(x + side * 14, y + 5.4, stageZ + 14), Color3.fromRGB(255, 120, 60), Enum.Material.Neon)
+			local fire = Instance.new("PointLight")
+			fire.Range = 30
+			fire.Brightness = 3
+			fire.Color = Color3.fromRGB(255, 130, 70)
+			fire.Shadows = true
+			fire.Parent = bowl
+			local m = Instance.new("Fire")
+			m.Size = 6
+			m.Heat = 8
+			m.Parent = bowl
 		end
 	end
 
@@ -474,6 +505,13 @@ function Cavern.start()
 	local mouthModel = buildMouth(holder, ledgeY)
 	mouthModel.Parent = holder
 	part(mouthModel, "Landing", Vector3.new(12, 0.8, 9), CFrame.new(Cavern.ENTRY.X, ledgeY - 0.4, Cavern.ENTRY.Z + 4.5), STONE, Enum.Material.Cobblestone)
+	local mouthLamp = part(mouthModel, "Mouth lamp", Vector3.new(1.4, 1.4, 1.4), CFrame.new(Cavern.ENTRY.X, ledgeY + 6.5, Cavern.ENTRY.Z + 2), Color3.fromRGB(255, 200, 140), Enum.Material.Neon)
+	local ml = Instance.new("PointLight")
+	ml.Range = 34
+	ml.Brightness = 2.4
+	ml.Color = Color3.fromRGB(255, 198, 140)
+	ml.Shadows = true
+	ml.Parent = mouthLamp
 	walkway(holder, Cavern.ENTRY.X, Cavern.ENTRY.Z - 12, Cavern.ENTRY.Z - 1, ledgeY, 10)
 
 	local shaft = Instance.new("Model")

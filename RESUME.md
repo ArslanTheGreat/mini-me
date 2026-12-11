@@ -305,3 +305,26 @@ seam Seam_timber_2  4 hits in 0.78 s  cores 0 -> 1  toast "Found a Tier 3 core (
 ```
 
 Picture: captures/pass35/card-1.jpg.
+
+## Pass 36 - lighting pass only
+
+Source changes in `VillageCavern.luau`:
+- lanterns every 12 studs on both walls of every lantern tier (was 18);
+- one faint `Fill` PointLight per tier (0.7 warm / 0.12 seam colour) so no tier is pure black;
+- warm `Mouth lamp` PointLight at the mouth, range 34, brightness 2.4;
+- vault: 24x24 marked `Arena floor` (Neon, violet) with a 46-range violet PointLight, plus two
+  braziers with Fire and a 30-range orange light each.
+
+Live counts: 365 pieces, **27 PointLights**, 24 Neon parts. Lighting: Ambient 0,0,0, Brightness 2,
+ClockTime 14, ExposureCompensation 0.
+
+Mine loop re-checked after the change: `Seam_timber_4` at 8.5 studs, 4 hits, cores 0 -> 1,
+toast "Found a Tier 2 core (I)". Loop still works.
+
+Pictures (captures/pass36): mouth-1, tier1-1, tier2-1, tier3-1, tier3-arena-1. The first four are no
+longer black - warm stone, cobble floor, the character lit - but all four frame the same entry
+chamber and stair walls, so they do NOT show tier 2 or tier 3. Camera script set a Scriptable
+camera per shot and the frames differ only slightly, so the tier views are unproven.
+
+Not done: tier-specific pictures that actually show each tier, the Snipe HUD, palette pass,
+animation, walk test.
