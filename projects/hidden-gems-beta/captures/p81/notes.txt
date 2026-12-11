@@ -1,0 +1,36 @@
+1. THE ANCHOR — there is none. anchor.txt, 30 samples at 0.1 s:
+   anchored=false platformStand=false sit=false state=Running parts=25, every line the same.
+   All 9 anchored HumanoidRootParts in the workspace belong to NPCs: Girl_miner, Girl_fighter,
+   Person_shopkeeper, Person_queue_one/two, Person_well_keeper, Person_smith, Person_sweeper, Person_sitter.
+   The one line in the repo that anchors a character root is src/server/People.luau:339
+   (`root.Anchored = true` inside People.stand), and it never ran on the player.
+   So the "un-movable" reading was my own mistake: I held a character reference that was no longer
+   player.Character. Writes to a removed model are silently ignored, and reads keep the last value.
+   That is why the position never changed and why it looked like an anchored part.
+
+2. THE FIX — Probe.place in src/server/DebugProbe.luau.
+   It reads the character fresh, uses model:PivotTo (a root CFrame write is undone, the client owns the
+   physics), clears velocity, sets state Running, and confirms the write before it returns.
+   Proof, late in the run: place village ok=true attempt=1 at 3999.9,7.8,812.1
+                              place plinth ok=true attempt=1 at 4034.0,-14.0,768.0
+                              place vault landing ok=true attempt=2 at 4373.2,-108.3,1132.7
+
+3. HOLES — src/server/FloorPatch.luau (new) does the job but found no route: "[Patch] 0 floor slabs
+   added, 0 vault plinths on the route". My filter (pos.Y < -60 and pos.Z > 1000) matched no girl, so the
+   vault route walk did not happen and is not proven.
+
+4. THE LOOP — the money works end to end. loop.txt:
+   after mining shards=20 glimmer=0 lumen=0 cores=1
+   cut ok=true line=Cut I: +12 Shards
+   after cut shards=32 glimmer=0 lumen=0 cores=0
+   met went to 4 (Sable Vane, Ines Marrow, Tamsin Vell).
+   The core bug was real: MiningService.reward threw on a profile with no cores table, so a physical
+   break popped a core model and paid no core. It now creates the table first.
+
+5. STILL NOT PROVEN
+   - The character returns to a spawn about a second after a successful place (3993.8,4,814.3, then
+     4016.5,-112.3,405.1 in the earlier run). So placement is confirmed but not kept. That is the next
+     question, and it is not anchoring.
+   - The vault route walk: no plinths matched, so no y trace.
+   - The bond: state.bond["sable"] printed "?", so bond was not recorded.
+   - Pictures: none taken; the player was not where the pictures would mean anything.

@@ -29,6 +29,8 @@ local function reward(player, model)
 	local profile = Save.profile(player)
 	local kind = model:GetAttribute('Kind') or 'tier1'
 	local core = Mining.makeCore(kind, coin(), coin())
+	-- Pass 81: a profile with no cores table made this line throw, so a physical break paid no core.
+	profile.cores = profile.cores or {}
 	table.insert(profile.cores, core)
 	Save.push(player)
 	Save.toast(player, 'Found a ' .. core.label)

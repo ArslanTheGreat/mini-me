@@ -1,0 +1,6 @@
+place village ok=true attempt=1 at=3999.9,7.8,812.1
+place plinth ok=true attempt=1 at=4034.0,-14.0,768.0
+place vault landing ok=true attempt=2 at=4373.2,-108.3,1132.7
+route start ok=true at=4376.0,-110.0,1135.0
+route stops 0
+route y lowest 1000000000.0 highest -1000000000.0 worst single drop 0.0

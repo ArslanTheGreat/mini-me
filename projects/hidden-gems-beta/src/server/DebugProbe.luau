@@ -57,6 +57,35 @@ local function liveRoot(player)
 	return nil, nil
 end
 
+-- Pass 81: a placement must read the character fresh and confirm the write landed.
+function Probe.place(player, cf)
+	-- Pass 81: the client owns the character's physics, so a root CFrame write is undone at once.
+	-- PivotTo on the whole model is the write that holds.
+	for attempt = 1, 12 do
+		local c = player.Character
+		local hum = c and c:FindFirstChildOfClass("Humanoid")
+		if c and hum and c.Parent == workspace and hum.Health > 0 then
+			c:PivotTo(cf)
+			local hr = c:FindFirstChild("HumanoidRootPart")
+			if hr then
+				hr.Anchored = false
+				hr.AssemblyLinearVelocity = Vector3.zero
+			end
+			hum.PlatformStand = false
+			hum.Sit = false
+			hum:ChangeState(Enum.HumanoidStateType.Running)
+			task.wait(0.25)
+			local c2 = player.Character
+			local hr2 = c2 and c2:FindFirstChild("HumanoidRootPart")
+			if c2 == c and hr2 and (hr2.Position - cf.Position).Magnitude < 5 then
+				return true, attempt, hr2.Position
+			end
+		end
+		task.wait(0.25)
+	end
+	return false, 0, nil
+end
+
 local function cards()
 	local ok, mod = pcall(function()
 		return require(script.Parent:WaitForChild("GirlCards"))
@@ -474,6 +503,183 @@ function Probe.loop()
 	end
 	state("end")
 	return "loop done"
+end
+
+
+-- ---------------------------------------------------------------- pass 81: the route on foot
+function Probe.route()
+	fresh("HG_Log_route")
+	local player = Players:GetPlayers()[1]
+	if not player then
+		line("no player")
+		return "no player"
+	end
+	-- item 2: three placements, late in the run, each one confirmed
+	for _, t in ipairs({ { "village", Vector3.new(4000, 8, 812) }, { "plinth", Vector3.new(4034, -14, 768) }, { "vault landing", Vector3.new(4376, -109, 1135) } }) do
+		local ok, attempt, at = Probe.place(player, CFrame.new(t[2]))
+		line(string.format("place %s ok=%s attempt=%d at=%s", t[1], tostring(ok), attempt,
+			at and string.format("%.1f,%.1f,%.1f", at.X, at.Y, at.Z) or "nil"))
+	end
+	-- item 3: walk from the landing to the vault plinths with no teleport
+	local landing = Vector3.new(4376, -110, 1135)
+	local okLanding, _, at = Probe.place(player, CFrame.new(landing))
+	line(string.format("route start ok=%s at=%s", tostring(okLanding), at and string.format("%.1f,%.1f,%.1f", at.X, at.Y, at.Z) or "nil"))
+	local mod = cards()
+	local spots = {}
+	if mod then
+		for _, f in ipairs(mod.finds()) do
+			if f.pos.Y < -60 and f.pos.Z > 1000 then
+				table.insert(spots, f.pos)
+			end
+		end
+	end
+	table.sort(spots, function(a, b)
+		return (a - landing).Magnitude < (b - landing).Magnitude
+	end)
+	line("route stops " .. #spots)
+	local lowest, highest = 1e9, -1e9
+	local lastY = at and at.Y or 0
+	local worstDrop = 0
+	for i, wp in ipairs(spots) do
+		local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+		if not hum then
+			line("no humanoid at stop " .. i)
+			break
+		end
+		hum:MoveTo(Vector3.new(wp.X, wp.Y + 3, wp.Z))
+		for _ = 1, 24 do
+			task.wait(0.5)
+			local c = player.Character
+			local hr = c and c:FindFirstChild("HumanoidRootPart")
+			local h = c and c:FindFirstChildOfClass("Humanoid")
+			if not hr or not h then
+				line("lost the character at stop " .. i)
+				break
+			end
+			lowest = math.min(lowest, hr.Position.Y)
+			highest = math.max(highest, hr.Position.Y)
+			worstDrop = math.max(worstDrop, lastY - hr.Position.Y)
+			lastY = hr.Position.Y
+			line(string.format("stop %d t=%.1f pos=%.1f,%.1f,%.1f dist=%.1f state=%s", i, 0, hr.Position.X, hr.Position.Y, hr.Position.Z,
+				(hr.Position - wp).Magnitude, tostring(h:GetState())))
+			if (hr.Position - wp).Magnitude < 5 then
+				break
+			end
+		end
+	end
+	line(string.format("route y lowest %.1f highest %.1f worst single drop %.1f", lowest, highest, worstDrop))
+	return "route done"
+end
+
+-- ---------------------------------------------------------------- pass 81: the loop end to end
+function Probe.loop2()
+	fresh("HG_Log_loop2")
+	local player = Players:GetPlayers()[1]
+	if not player then
+		line("no player")
+		return "no player"
+	end
+	local W = require(script.Parent:WaitForChild("Wallet"))
+	local Mining = require(script.Parent:WaitForChild("PhysicalMining"))
+	local Cutting = require(script.Parent:WaitForChild("CuttingHouse"))
+	local mod = cards()
+	local function saveProfile()
+		local ok, p2 = pcall(function()
+			return require(script.Parent:WaitForChild("Save")).profile(player)
+		end)
+		return ok and p2 or nil
+	end
+	local function bondOf(id)
+		if not mod then
+			return "?"
+		end
+		local st = mod.state(player)
+		return tostring(st.bond and st.bond[id] or "?")
+	end
+	local function state(tag)
+		local p2 = saveProfile()
+		local met = mod and metCount(mod, player) or 0
+		line(string.format("%s %s cores=%d bond_sable=%s met=%d", tag, W.summary(player), p2 and p2.cores and #p2.cores or 0, bondOf("sable"), met))
+	end
+	local function nearestSeam()
+		local best, bestD = nil, 1e9
+		for _, m in ipairs(workspace:GetDescendants()) do
+			if m:IsA("Model") and m:GetAttribute("Cavern") and not m:GetAttribute("Spent") then
+				local tier = m:GetAttribute("SeamTier")
+				if tier == "timber" then
+					local hr = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+					local d = hr and (m:GetPivot().Position - hr.Position).Magnitude or 1e9
+					if d < bestD then
+						best, bestD = m, d
+					end
+				end
+			end
+		end
+		return best
+	end
+	-- mine until the wallet shows 10 Shards
+	for round = 1, 6 do
+		local seam = nearestSeam()
+		if not seam then
+			line("no unspent timber seam left")
+			break
+		end
+		local sp = seam:GetPivot().Position
+		local ok, attempt, at = Probe.place(player, CFrame.new(sp.X - 5, sp.Y + 2.5, sp.Z))
+		line(string.format("seam %s place ok=%s attempt=%d at=%s", seam.Name, tostring(ok), attempt, at and string.format("%.1f,%.1f,%.1f", at.X, at.Y, at.Z) or "nil"))
+		state("before round " .. round)
+		for i = 1, 8 do
+			local hr = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+			local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+			if not hr or not hum then
+				line("no character mid swing")
+				break
+			end
+			local aim = ((seam:GetPivot().Position + Vector3.new(0, 0.5, 0)) - hr.Position).Unit
+			hr.CFrame = CFrame.lookAt(hr.Position, hr.Position + aim)
+			local hit = Mining.strike(player, aim)
+			task.wait(0.5)
+			local p2 = saveProfile()
+			line(string.format("swing %d ok=%s %s cores=%d pos=%.1f,%.1f,%.1f", i, tostring(hit), W.summary(player), p2 and p2.cores and #p2.cores or 0, hr.Position.X, hr.Position.Y, hr.Position.Z))
+			if W.balance(player, "shards") >= 10 then
+				break
+			end
+		end
+		state("after round " .. round)
+		if W.balance(player, "shards") >= 10 then
+			break
+		end
+	end
+	state("after mining")
+	local okCut, cutLine = false, "no cores"
+	local p2 = saveProfile()
+	if p2 and p2.cores and #p2.cores > 0 then
+		okCut, cutLine = Cutting.cut(player)
+	end
+	line(string.format("cut ok=%s line=%s", tostring(okCut), tostring(cutLine)))
+	state("after cut")
+	-- walk to Sable Vane's plinth on foot
+	local spot = nil
+	if mod then
+		for _, f in ipairs(mod.finds()) do
+			if f.id == "sable" then
+				spot = f
+				break
+			end
+		end
+	end
+	if spot then
+		Probe.place(player, CFrame.new(spot.pos + Vector3.new(0, 4, 0)))
+		for i = 1, 10 do
+			task.wait(0.5)
+			local hr = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+			line(string.format("plinth t=%.1f pos=%s dist=%.1f met=%d %s", i * 0.5,
+				hr and string.format("%.1f,%.1f,%.1f", hr.Position.X, hr.Position.Y, hr.Position.Z) or "nil",
+				hr and (hr.Position - spot.pos).Magnitude or -1, mod and metCount(mod, player) or 0, W.summary(player)))
+		end
+	end
+	state("end")
+	return "loop2 done"
 end
 
 return Probe

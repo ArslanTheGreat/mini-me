@@ -731,3 +731,11 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - `src/server/SeamFloor.luau` (new) builds a 26x2x26 slate floor at the seam plus landing, steps and lips. `stands-after-floor.txt` shows the player standing for 6 s with no death.
 - Second fault: `DeepWell.addDust` returned 0 when it had no profile, so a broken seam paid nothing (`paid 10, Shards now 0`). It now pays the wallet directly.
 - Blocking the loop: after ~2 s the character (`Workspace.Mundane_Lion`) ignores every CFrame write (`move.txt`), so the run has to place it in the first second.
+
+## Pass 81 — not anchored; the stale character was the illusion
+
+- `anchor.txt`: 30 samples, `anchored=false platformStand=false sit=false state=Running parts=25` every time; all 9 anchored roots are NPCs. The only player-anchoring line in the repo is `People.luau:339`, and it never ran on the player.
+- `Probe.place` now reads the character fresh, uses `model:PivotTo`, clears velocity, sets Running and confirms the write. Three late placements all held at the moment of writing.
+- `FloorPatch.luau` (new) fills holes, but its vault filter matched 0 plinths, so the route walk is not proven.
+- Loop money works: `shards=20 cores=1` after mining, `Cut I: +12 Shards`, `shards=32`. `MiningService.reward` used to throw when `profile.cores` was nil.
+- Open: the character returns to a spawn about a second after a place.

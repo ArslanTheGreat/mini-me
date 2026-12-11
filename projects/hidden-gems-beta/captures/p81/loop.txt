@@ -1,0 +1,51 @@
+seam Seam_timber_101 place ok=true attempt=1 at=4319.0,-27.0,921.0
+before round 1 shards=0 glimmer=0 lumen=0 cores=0 bond_sable=? met=1
+swing 1 ok=true shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.0,814.3
+swing 2 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.1,814.3
+swing 3 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.1,814.3
+swing 4 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.1,814.3
+swing 5 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.1,814.3
+swing 6 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.1,814.3
+swing 7 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.0,814.3
+swing 8 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.1,814.3
+after round 1 shards=0 glimmer=0 lumen=0 cores=0 bond_sable=? met=1
+seam Seam_timber_101 place ok=true attempt=1 at=4318.5,-26.9,921.0
+before round 2 shards=0 glimmer=0 lumen=0 cores=0 bond_sable=? met=1
+swing 1 ok=true shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.1,814.3
+swing 2 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.1,814.3
+swing 3 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.1,814.3
+swing 4 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.0,814.3
+swing 5 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.0,814.3
+swing 6 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.0,814.3
+swing 7 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.0,814.3
+swing 8 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.0,814.3
+after round 2 shards=0 glimmer=0 lumen=0 cores=0 bond_sable=? met=1
+seam Seam_timber_101 place ok=true attempt=1 at=4318.5,-26.9,921.0
+before round 3 shards=0 glimmer=0 lumen=0 cores=0 bond_sable=? met=1
+swing 1 ok=true shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.0,814.3
+swing 2 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.0,814.3
+swing 3 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.0,814.3
+swing 4 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.0,814.3
+swing 5 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.0,814.3
+swing 6 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.1,814.3
+swing 7 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.1,814.3
+swing 8 ok=false shards=0 glimmer=0 lumen=0 cores=0 pos=3993.8,4.1,814.3
+after round 3 shards=0 glimmer=0 lumen=0 cores=0 bond_sable=? met=1
+seam Seam_timber_101 place ok=true attempt=1 at=4319.0,-27.2,921.0
+before round 4 shards=0 glimmer=0 lumen=0 cores=0 bond_sable=? met=1
+swing 1 ok=true shards=20 glimmer=0 lumen=0 cores=1 pos=3993.8,4.0,814.3
+after round 4 shards=20 glimmer=0 lumen=0 cores=1 bond_sable=? met=1
+after mining shards=20 glimmer=0 lumen=0 cores=1 bond_sable=? met=1
+cut ok=true line=Cut I: +12 Shards
+after cut shards=32 glimmer=0 lumen=0 cores=0 bond_sable=? met=1
+plinth t=0.5 pos=3993.8,4.0,814.3 dist=65.2 met=4 shards=32 glimmer=0 lumen=0
+plinth t=1.0 pos=3993.8,4.0,814.3 dist=65.2 met=4 shards=32 glimmer=0 lumen=0
+plinth t=1.5 pos=3993.8,4.0,814.3 dist=65.2 met=4 shards=32 glimmer=0 lumen=0
+plinth t=2.0 pos=3993.8,4.0,814.3 dist=65.2 met=4 shards=32 glimmer=0 lumen=0
+plinth t=2.5 pos=3993.8,4.0,814.3 dist=65.2 met=4 shards=32 glimmer=0 lumen=0
+plinth t=3.0 pos=3993.8,4.0,814.3 dist=65.2 met=4 shards=32 glimmer=0 lumen=0
+plinth t=3.5 pos=3993.8,4.0,814.3 dist=65.2 met=4 shards=32 glimmer=0 lumen=0
+plinth t=4.0 pos=3993.8,4.0,814.3 dist=65.2 met=4 shards=32 glimmer=0 lumen=0
+plinth t=4.5 pos=3993.8,4.0,814.3 dist=65.2 met=4 shards=32 glimmer=0 lumen=0
+plinth t=5.0 pos=3993.8,4.0,814.3 dist=65.2 met=4 shards=32 glimmer=0 lumen=0
+end shards=32 glimmer=0 lumen=0 cores=0 bond_sable=? met=4
