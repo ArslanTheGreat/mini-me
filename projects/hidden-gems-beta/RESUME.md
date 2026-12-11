@@ -694,3 +694,11 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - 43 find spots exist, one per girl (`Find sable` ... `Find ede`). Only Mica Vale is met, because `STARTER = "mica"` is met in a blank profile.
 - The likely cause to check next: the find plinths are at y -18 over open air, the character falls, and a fall guard puts them at (4016, -112, 407). Nothing at a plinth ever runs.
 - Not done: the HUD overlap fix and the press picture.
+
+## Pass 76 — who moved the player
+
+- **Culprit: `VaultDress`.** Its pass 68 stand test did `root.CFrame = CFrame.new(4348, floorY + 3, 1143)`, so every player was pulled to the vault centre. Rewritten to a raycast that prints the floor and moves nobody.
+- After the fix, a player placed on `Find sable` stays: (4034.0, -14.6, 768.0) after 5 s.
+- A player placed at the timber seam still ends at the village spawn (3994.8, 4.0, 816.6), even though the seam has `Floor` at y -34. Cause not found.
+- `src/server/FindGround.luau` (new): 43 plinths each got a slate step and two rock lips, 129 parts. All 43 now have ground within one stud. It also adds a ledge if a seam has no floor.
+- The find-spot walk-up still does not fire: standing on the sable plinth left met at 1 (Mica Vale).

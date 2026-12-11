@@ -1,0 +1,16 @@
+1. CULPRIT: VaultDress, the "stand test" I wrote in pass 68. It ran
+     root.CFrame = CFrame.new(4348, floorY + 3, 1143)
+   so every player was pulled to the vault centre (4348, -114, 1143) a moment after they were placed anywhere.
+   Proof: placed at the timber seam and on the sable plinth, both read back (4348.0, -114.3, 1143.0) after 5 s.
+   Codebase search found no other place that moves a player: all PivotTo hits are NPCs, creatures or props.
+   Rewritten to a floor raycast that prints and moves nobody.
+2. AFTER THE FIX
+   placed on Find sable (4034, -18, 768) + 2.5 -> after 5 s still (4034.0, -14.6, 768.0). It stays.
+   placed at the timber seam (4347, -30, 909) + 2 -> after 5 s at (3994.8, 4.0, 816.6), the village spawn. It still does not stay there.
+   The seam has floor: [Ground] under the timber seam (4347, -30, 909) the floor is Floor at y -34.0.
+   So the seam case is a different cause and I did not find it.
+3. PLINTHS: [Ground] 43 find plinths, 129 parts added, 43 of 43 have ground within one stud.
+   Each plinth got a 7.5 x 1.4 x 7.5 slate step and two rock lips.
+4. THE LOOP: not played. The reveal also did not fire while standing on the sable plinth: met stayed 1 (Mica Vale).
+5. HUD overlap and press picture: not done.
+Pictures: 03-seam-stays.jpg (the player at the village spawn, not the seam), 04-plinth-stays.jpg (the player on the sable plinth).

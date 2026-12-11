@@ -258,17 +258,11 @@ function Vault.start()
 	for _, step in ipairs(chain) do
 		print(string.format("[Vault] ramp chain: %s, %s, depth %d studs", step[1], step[3], math.abs(step[2])))
 	end
-	local player = Players:GetPlayers()[1]
-	if player and player.Character then
-		local root = player.Character:FindFirstChild("HumanoidRootPart")
-		if root then
-			root.CFrame = CFrame.new(cx, floorY + 3, cz)
-			task.wait(1.2)
-			local hit = workspace:Raycast(root.Position, Vector3.new(0, -20, 0))
-			print(string.format("[Vault] stand test: player at (%.0f, %.0f, %.0f), floor under them at y %.0f (target -117)",
-				root.Position.X, root.Position.Y, root.Position.Z, hit and hit.Position.Y or -999))
-		end
-	end
+	-- Pass 76: this check used to move the player to the vault to prove the floor. That teleport was
+	-- what pulled every player to (4348, -114, 1143), so it now only measures the floor.
+	local hit = workspace:Raycast(Vector3.new(cx, floorY + 6, cz), Vector3.new(0, -30, 0))
+	print(string.format("[Vault] vault floor check: %s at y %.0f (the player is not moved)",
+		hit and hit.Instance.Name or "nothing", hit and hit.Position.Y or -999))
 end
 
 return Vault
