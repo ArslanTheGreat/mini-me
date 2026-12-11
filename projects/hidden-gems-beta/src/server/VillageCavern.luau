@@ -166,8 +166,8 @@ local function applyPalette()
 		bloom.Parent = grade
 		local atmo = Instance.new("Atmosphere")
 		atmo.Name = "GemGradeAir"
-		atmo.Density = 0.38
-		atmo.Haze = 1.1
+		atmo.Density = 0.18
+		atmo.Haze = 0.45
 		atmo.Glare = 0.12
 		atmo.Color = Color3.fromRGB(212, 190, 170)
 		atmo.Decay = Color3.fromRGB(74, 60, 52)
@@ -837,6 +837,81 @@ function Cavern.start()
 			end
 		end
 	end
+	-- Tall beams over the mine mouth and the well, plus a quest marker at the spawn: the doors are
+	-- 366 studs away, so the player needs something to see from the plaza.
+	do
+		local beacon = Instance.new("Model")
+		beacon.Name = "Wayfinding"
+		local function beam(name, x, y, z, colour)
+			local pillar = part(beacon, name, Vector3.new(4.2, 170, 4.2), CFrame.new(x, y + 80, z), colour, Enum.Material.Neon, { Transparency = 0.12, CanCollide = false })
+			local glow = Instance.new("PointLight")
+			glow.Range = 60
+			glow.Brightness = 1.2
+			glow.Color = colour
+			glow.Parent = pillar
+			local cap = part(beacon, name .. " cap", Vector3.new(9, 9, 9), CFrame.new(x, y + 168, z), colour, Enum.Material.Neon, { CanCollide = false })
+			-- the sun washes the neon beam out, so the name is written on it too
+			local label = Instance.new("BillboardGui")
+			label.Size = UDim2.fromOffset(320, 90)
+			label.StudsOffset = Vector3.new(0, 8, 0)
+			label.AlwaysOnTop = false
+			label.MaxDistance = 1200
+			label.Parent = cap
+			local text = Instance.new("TextLabel")
+			text.Size = UDim2.fromScale(1, 1)
+			text.BackgroundTransparency = 1
+			text.Font = Enum.Font.GothamBlack
+			text.TextScaled = true
+			text.TextColor3 = Color3.fromRGB(255, 250, 240)
+			text.TextStrokeTransparency = 0.2
+			text.Text = (name:gsub("Beam ", "")):upper()
+			text.Parent = label
+			local capLight = Instance.new("PointLight")
+			capLight.Range = 90
+			capLight.Brightness = 2
+			capLight.Color = colour
+			capLight.Parent = cap
+			return pillar
+		end
+		beam("Beam mine", Cavern.ENTRY.X, ledgeY, Cavern.ENTRY.Z, Color3.fromRGB(96, 58, 168))
+		beam("Beam well", 4195, 3, 782, Color3.fromRGB(20, 132, 150))
+		-- the first quest marker, on the plaza spawn
+		local townSpawn = workspace:FindFirstChild("HG_Town_G0")
+		local props = townSpawn and townSpawn:FindFirstChild("HG_Town_G9_Props")
+		local sp = props and props:FindFirstChild("HG_Spawn")
+		local sx = if sp then sp.Position.X else 4000
+		local sy = if sp then sp.Position.Y else 0
+		local sz = if sp then sp.Position.Z else 812
+		local board = part(beacon, "Quest marker", Vector3.new(11, 4.4, 0.4), CFrame.new(sx, sy + 9.5, sz - 4), Color3.fromRGB(250, 244, 230), Enum.Material.SmoothPlastic, { CanCollide = false })
+		for _, face in ipairs({ Enum.NormalId.Back, Enum.NormalId.Front }) do
+			local gui = Instance.new("SurfaceGui")
+			gui.Name = "QuestText"
+			gui.Face = face
+			gui.CanvasSize = Vector2.new(550, 220)
+			gui.Parent = board
+			local title = Instance.new("TextLabel")
+			title.Size = UDim2.fromScale(1, 0.42)
+			title.BackgroundTransparency = 1
+			title.Font = Enum.Font.GothamBlack
+			title.TextScaled = true
+			title.TextColor3 = Color3.fromRGB(40, 34, 30)
+			title.Text = "FOLLOW THE BEAMS"
+			title.Parent = gui
+			local line = Instance.new("TextLabel")
+			line.Position = UDim2.fromScale(0, 0.44)
+			line.Size = UDim2.fromScale(1, 0.5)
+			line.BackgroundTransparency = 1
+			line.Font = Enum.Font.GothamBold
+			line.TextScaled = true
+			line.TextColor3 = Color3.fromRGB(120, 86, 160)
+			line.Text = "VIOLET: MINE    TURQUOISE: DEEP WELL"
+			line.Parent = gui
+		end
+		local post = part(beacon, "Quest post", Vector3.new(0.7, 8, 0.7), CFrame.new(sx, sy + 4, sz - 4), Color3.fromRGB(228, 178, 106), Enum.Material.WoodPlanks, { CanCollide = false })
+		_ = post
+		beacon.Parent = holder
+	end
+
 	-- The toy look pass runs last, so our mine, portal, girls and seams exist and are skipped.
 	pcall(function()
 		local ToyPalette = require(script.Parent:WaitForChild("ToyPalette"))

@@ -198,3 +198,26 @@ only draws: the Gem Dust chip, the banner screen, the reveal card and the collec
   not collide with the player. Nothing in the village moved, resized, deleted or re-coloured.
 - Tiers are 30 wide (timber, dark), the vault 36. The character holds still at 60 frames in all
   three tiers.
+
+## Pass 46 - physical mining, mine mood, wayfinding
+
+Code:
+- `src/server/PhysicalMining.luau` (new): four seam stages INTACT / CRACKED / CHIPPED / BROKEN from real swings, cracks and chunk loss on the face, a chip per hit that falls and fades, per-material sound (stone 1.15, timber 0.75, vault 1.85 pitch on `rbxassetid://6895079853`), shake for timber, flash for crystal, collapse into chunks, gem core pops in rank colour and is picked up by touch, tool tiers 1-5 (gap 0.62 / 0.52 / 0.44 / 0.38 / 0.32, every third hit double from tier 3), nudge back and 60 ms hit-stop, prints `[Mining] ... swing n/4 stage=... tier=... pick=...`.
+- A physical break calls `MiningService._hit` (dust, `BETA_Cores` card) and pays `DeepWell.addDust` itself with `DUST_BY_TIER`, because the prompt never fires on a swing. Printed as `[Dust] seam ... paid 10, dust now 10`.
+- `MineLife`: remotes `Impact`, `Pickup`, `CorePop`; `Swing` now carries the camera look vector and calls `PhysicalMining.strike`.
+- `MineLifeClient`: wind-up / strike / follow-through on `RightShoulder`, trail part in the pick tier colour, hit-stop on the breaking blow, core pop flash, `CORE COLLECTED`, and a client mine mood (below y -20: haze 0.95, density 0.34, brightness 0.86, warm ambient; above: 0.45 / 0.18 / 1.5).
+- `VillageCavern`: `applyPalette` now Haze 0.45 / Density 0.18 (town crisp). `Wayfinding` model: beams over the mine mouth (4360, 872) and the well (4195, 782), 4.2 x 170 studied with name labels, plus a two-sided quest board at the spawn (4000, 10, 808): "FOLLOW THE BEAMS / VIOLET: MINE TURQUOISE: DEEP WELL". Nothing in the village moved.
+
+Numbers (Studio play, live):
+- Seam_timber_1 4348,-29,910: 0/4 INTACT, 1/4 CRACKED, 2/4 CHIPPED, 3/4 BROKEN, 4/4. `[Mining] seam broke in 4 hits`.
+- Break pays: dust 0 -> 10, `Cores` 0 -> 1, card "Tier 2 core / Grade II of 5".
+- Core popped at the seam and was picked up by touch: cores left 0.
+- Atmosphere: village haze 0.46 density 0.18 brightness 1.49; mine haze 0.94 density 0.34 brightness 0.86.
+- Frame time with effects on: 60 frames in 1 s, 16.7 ms per frame.
+
+Captures `captures/pass46/`: stage-0-intact, stage-1..4, reaction-dark, reaction-vault, core, pickup, mine-interior, village-dusk, spawn-beams, spawn-wide, village-beam, hud-viewport.
+
+Not done:
+- Real 1280x720 HUD photo. The bridge has no window resize, so it needs the manual Device step in `docs-720p.md`; the HUD photo here is the normal 2449x1106 viewport.
+- The neon beams read pale under the crisp sun (violet looks warm white, turquoise pale blue); the name labels carry the meaning instead.
+- Rejoin persistence still unproven (DataStore blocked in Studio).

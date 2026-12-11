@@ -517,9 +517,20 @@ local function startRemotes()
 	local swing = Instance.new("RemoteEvent")
 	swing.Name = "Swing"
 	swing.Parent = remotes
+	for _, name in ipairs({ "Impact", "Pickup", "CorePop" }) do
+		local ev = Instance.new("RemoteEvent")
+		ev.Name = name
+		ev.Parent = remotes
+	end
 
-	swing.OnServerEvent:Connect(function(player)
+	swing.OnServerEvent:Connect(function(player, dir)
 		player:SetAttribute("Mine_Swings", (player:GetAttribute("Mine_Swings") or 0) + 1)
+		-- the same swing is the pickaxe hit on the seam
+		pcall(function()
+			local PhysicalMining = require(script.Parent:WaitForChild("PhysicalMining"))
+			local aim = if typeof(dir) == "Vector3" then dir else nil
+			PhysicalMining.strike(player, aim)
+		end)
 		local now = os.clock()
 		if now - (swingAt[player] or -1) < 0.35 then return end
 		swingAt[player] = now

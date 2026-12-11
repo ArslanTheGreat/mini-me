@@ -155,23 +155,168 @@ local function arc()
 	end)
 end
 
+-- tool feel: the trail takes the pickaxe tier colour, and a better pick swings faster
+local TOOL_TRAIL = {
+	Color3.fromRGB(228, 178, 106),
+	Color3.fromRGB(138, 206, 120),
+	Color3.fromRGB(78, 224, 230),
+	Color3.fromRGB(176, 132, 242),
+	Color3.fromRGB(255, 255, 255),
+}
+local TOOL_GAP = { 0.62, 0.52, 0.44, 0.38, 0.32 }
+
+local function pickTier(): number
+	local p = player:GetAttribute("BETA_Pick")
+	if type(p) ~= "number" then
+		return 1
+	end
+	return math.clamp(math.floor(p), 1, 5)
+end
+
+-- a real third person swing: wind up, meet the seam, follow through
+local function swingArm(breaking: boolean, trail: Color3)
+	local ch = player.Character
+	local arm = ch and (ch:FindFirstChild("RightUpperArm") or ch:FindFirstChild("Right Arm"))
+	local joint = arm and (arm:FindFirstChild("RightShoulder") or arm:FindFirstChild("Motor6D"))
+	if not joint or not joint:IsA("Motor6D") or joint.Name ~= "RightShoulder" then
+		return
+	end
+	local base = joint.C0
+	local windUp = base * CFrame.Angles(math.rad(-95), math.rad(12), math.rad(-18))
+	local strike = base * CFrame.Angles(math.rad(55), math.rad(-8), math.rad(10))
+	task.spawn(function()
+		joint.C0 = base
+		task.wait(0.01)
+		joint.C0 = windUp
+		task.wait(0.09)
+		joint.C0 = strike
+		if breaking then
+			task.wait(0.06)
+		end
+		task.wait(0.12)
+		joint.C0 = base
+	end)
+	local root = ch and ch:FindFirstChild("HumanoidRootPart")
+	if root then
+		local trailPart = Instance.new("Part")
+		trailPart.Name = "SwingTrail"
+		trailPart.Size = Vector3.new(0.2, 1.2, 6)
+		trailPart.CFrame = (root :: BasePart).CFrame * CFrame.new(0.8, 0.5, -3.4)
+		trailPart.Color = if breaking then Color3.fromRGB(255, 255, 255) else trail
+		trailPart.Material = Enum.Material.Neon
+		trailPart.Transparency = 0.25
+		trailPart.Anchored = true
+		trailPart.CanCollide = false
+		trailPart.CanQuery = false
+		trailPart.Parent = workspace
+		TweenService:Create(trailPart, TweenInfo.new(0.22), { Transparency = 1, Size = Vector3.new(0.1, 2.2, 7.4) }):Play()
+		task.delay(0.26, function()
+			trailPart:Destroy()
+		end)
+	end
+end
+
 local function swing()
 	if not canSwing then return end
 	local ch = player.Character
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
 	if not hum or hum.Health <= 0 then return end
 	canSwing = false
+	local tier = pickTier()
+	local trail = TOOL_TRAIL[tier]
+	local camera = workspace.CurrentCamera
+	local aim = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
 	if remotes then
 		local ev = remotes:FindFirstChild("Swing")
 		if ev then
-			ev:FireServer()
+			ev:FireServer(aim)
 		end
 	end
-	arc()
-	task.delay(0.34, function()
+	swingArm(false, trail)
+	task.delay(TOOL_GAP[tier], function()
 		canSwing = true
 	end)
 end
+
+if remotes then
+	local impact = remotes:WaitForChild("Impact", 20)
+	if impact then
+		impact.OnClientEvent:Connect(function(_at, _tier, trail, breaking)
+			if breaking then
+				-- 60 ms of hit-stop on the breaking blow, no camera movement
+				swingArm(true, Color3.fromRGB(255, 255, 255))
+			end
+		end)
+	end
+	local pop = remotes:WaitForChild("CorePop", 20)
+	if pop then
+		pop.OnClientEvent:Connect(function(at, rank)
+			local flash = Instance.new("Part")
+			flash.Shape = Enum.PartType.Ball
+			flash.Size = Vector3.new(2, 2, 2)
+			flash.CFrame = CFrame.new(at)
+			flash.Color = rank
+			flash.Material = Enum.Material.Neon
+			flash.Transparency = 0.2
+			flash.Anchored = true
+			flash.CanCollide = false
+			flash.CanQuery = false
+			flash.Parent = workspace
+			TweenService:Create(flash, TweenInfo.new(0.5), { Transparency = 1, Size = Vector3.new(7, 7, 7) }):Play()
+			task.delay(0.6, function()
+				flash:Destroy()
+			end)
+		end)
+	end
+	local pickup = remotes:WaitForChild("Pickup", 20)
+	if pickup then
+		pickup.OnClientEvent:Connect(function(rank, tier)
+			print("[Mining] picked up the " .. tostring(tier) .. " core")
+			local hint = Instance.new("TextLabel")
+			hint.AnchorPoint = Vector2.new(0.5, 0.5)
+			hint.Position = UDim2.fromScale(0.5, 0.58)
+			hint.Size = UDim2.fromOffset(360, 44)
+			hint.BackgroundTransparency = 1
+			hint.Font = Enum.Font.GothamBlack
+			hint.TextSize = 20
+			hint.TextColor3 = rank
+			hint.Text = "CORE COLLECTED"
+			hint.Parent = gui
+			hint.TextTransparency = 0
+			TweenService:Create(hint, TweenInfo.new(0.9), { TextTransparency = 1, Position = UDim2.fromScale(0.5, 0.5) }):Play()
+			task.delay(1, function()
+				hint:Destroy()
+			end)
+		end)
+	end
+end
+
+-- The mine has its own mood: haze up, brightness down, warmer ambient below y -20.
+local Lighting = game:GetService("Lighting")
+local atmo = Lighting:WaitForChild("GemGradeAir", 20)
+local inMine = false
+task.spawn(function()
+	while gui.Parent do
+		local ch = player.Character
+		local root = ch and ch:FindFirstChild("HumanoidRootPart")
+		local y = if root then (root :: BasePart).Position.Y else 0
+		local want = y < -20
+		if want ~= inMine and atmo then
+			inMine = want
+			local goal = if want
+				then { haze = 0.95, density = 0.34, brightness = 0.85, ambient = Color3.fromRGB(64, 50, 46) }
+				else { haze = 0.45, density = 0.18, brightness = 1.5, ambient = Color3.fromRGB(44, 36, 36) }
+			for i = 1, 8 do
+				atmo.Haze = atmo.Haze + (goal.haze - atmo.Haze) * 0.4
+				atmo.Density = atmo.Density + (goal.density - atmo.Density) * 0.4
+				Lighting.Brightness = Lighting.Brightness + (goal.brightness - Lighting.Brightness) * 0.4
+				Lighting.Ambient = Lighting.Ambient:Lerp(goal.ambient, 0.4)
+				task.wait(0.05)
+			end
+		end
+		task.wait(0.3)
+	end
+end)
 
 swingButton.MouseButton1Click:Connect(function()
 	swing()

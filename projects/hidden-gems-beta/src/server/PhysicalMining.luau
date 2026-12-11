@@ -1,0 +1,385 @@
+--!nonstrict
+-- ServerScriptService/BetaServer/PhysicalMining
+-- The pickaxe is physical. A swing aims where the player looks, the seam takes a real hit, the
+-- face cracks in four stages, chips fly, and the last hit collapses it into chunks with a core.
+-- Every swing still calls MiningService._hit, so the dust, the core count and the card stay
+-- exactly where they were.
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local PhysicalMining = {}
+
+local REACH = 13
+local STAGES = { "INTACT", "CRACKED", "CHIPPED", "BROKEN" }
+local RANK = {
+	C = Color3.fromRGB(206, 212, 214),
+	B = Color3.fromRGB(138, 206, 120),
+	A = Color3.fromRGB(78, 224, 230),
+	S = Color3.fromRGB(176, 132, 242),
+}
+local TIER_RANK = { timber = "C", dark = "B", vault = "S", village = "C" }
+
+-- tool feel: a better pick swings faster and lands a power blow every third hit
+local TOOL = {
+	[1] = { gap = 0.62, power = 0, trail = Color3.fromRGB(228, 178, 106) },
+	[2] = { gap = 0.52, power = 1, trail = Color3.fromRGB(138, 206, 120) },
+	[3] = { gap = 0.44, power = 1, trail = Color3.fromRGB(78, 224, 230) },
+	[4] = { gap = 0.38, power = 1, trail = Color3.fromRGB(176, 132, 242) },
+	[5] = { gap = 0.32, power = 1, trail = Color3.fromRGB(255, 255, 255) },
+}
+
+local lastSwing = {}
+local brokeThis = {}
+local hitsByTier = {}
+
+local function part(parent, name, size, cf, color, material, extra)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.CFrame = cf
+	p.Color = color
+	p.Material = material or Enum.Material.SmoothPlastic
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanQuery = false
+	p.CanTouch = false
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	if extra then
+		for k, v in pairs(extra) do
+			p[k] = v
+		end
+	end
+	p.Parent = parent
+	return p
+end
+
+local function toolOf(player: Player)
+	local pick = player:GetAttribute("BETA_Pick")
+	if type(pick) ~= "number" then
+		pick = 1
+	end
+	return TOOL[math.clamp(math.floor(pick), 1, 5)] or TOOL[1], math.clamp(math.floor(pick), 1, 5)
+end
+
+-- one click sample, pitched by material, because uploads are not allowed
+local function sound(parent: Instance, world: Vector3, kind: string)
+	local s = Instance.new("Sound")
+	s.SoundId = "rbxassetid://6895079853"
+	s.Volume = 0.22
+	if kind == "timber" then
+		s.PlaybackSpeed = 0.75
+	elseif kind == "vault" then
+		s.PlaybackSpeed = 1.85
+	else
+		s.PlaybackSpeed = 1.15
+	end
+	s.RollOffMaxDistance = 60
+	s.Parent = parent
+	s:Play()
+	task.delay(1.2, function()
+		s:Destroy()
+	end)
+	_ = world
+end
+
+local function debris(seam: Model, tier: string, rank: Color3, count: number, at: Vector3)
+	local holder = workspace:FindFirstChild("VillageCavern") or workspace
+	local colour = if tier == "timber" then Color3.fromRGB(228, 178, 106) else rank
+	for i = 1, count do
+		local size = Vector3.new(math.random(2, 5) / 10, math.random(2, 5) / 10, math.random(2, 5) / 10)
+		local piece = Instance.new("Part")
+		piece.Name = "Chip"
+		piece.Size = size
+		piece.Color = colour
+		piece.Material = if tier == "timber" then Enum.Material.WoodPlanks else Enum.Material.SmoothPlastic
+		piece.CFrame = CFrame.new(at + Vector3.new(math.random(-8, 8) / 10, math.random(-6, 6) / 10, math.random(-8, 8) / 10))
+		piece.Anchored = false
+		piece.CanCollide = true
+		piece.CanQuery = false
+		piece.Parent = holder
+		piece.AssemblyLinearVelocity = Vector3.new(math.random(-14, 14), math.random(10, 22), math.random(-14, 14))
+		piece.AssemblyAngularVelocity = Vector3.new(math.random(-12, 12), math.random(-12, 12), math.random(-12, 12))
+		task.delay(0.9, function()
+			if piece.Parent then
+				TweenService:Create(piece, TweenInfo.new(0.5), { Transparency = 1 }):Play()
+			end
+		end)
+		task.delay(1.5, function()
+			if piece.Parent then
+				piece:Destroy()
+			end
+		end)
+	end
+	_ = seam
+end
+
+-- cracks are thin dark wedges laid on the face, two more for each stage
+local function cracks(seam: Model, stage: number, at: Vector3)
+	local old = seam:FindFirstChild("Cracks")
+	if old then
+		old:Destroy()
+	end
+	local folder = Instance.new("Folder")
+	folder.Name = "Cracks"
+	folder.Parent = seam
+	for i = 1, stage * 2 do
+		local a = (i * 47) % 360
+		local off = CFrame.Angles(0, math.rad(a), 0) * CFrame.Angles(0, 0, math.rad(18 + (i * 13) % 40))
+		part(folder, "Crack", Vector3.new(0.12, 0.08, 2.4), CFrame.new(at + Vector3.new(math.cos(math.rad(a)) * 0.9, math.sin(math.rad(a * 3)) * 0.7, math.sin(math.rad(a)) * 0.9)) * off, Color3.fromRGB(40, 40, 48), Enum.Material.SmoothPlastic, { Transparency = 0.15 })
+	end
+end
+
+-- the seam reacts: it loses a shard per stage and shakes
+local function loseShard(seam: Model)
+	for i = 6, 1, -1 do
+		local shard = seam:FindFirstChild("Shard" .. i)
+		if shard and shard:IsA("BasePart") and shard.Transparency < 0.7 then
+			shard.Transparency = math.min(1, shard.Transparency + 0.45)
+			shard.CanCollide = false
+			return shard
+		end
+	end
+	return nil
+end
+
+local function collapse(seam: Model, tier: string, rank: Color3)
+	local pivot = seam:GetPivot()
+	for i = 1, 7 do
+		local chunk = Instance.new("Part")
+		chunk.Name = "Chunk"
+		chunk.Size = Vector3.new(math.random(8, 18) / 10, math.random(8, 18) / 10, math.random(8, 18) / 10)
+		chunk.Color = if tier == "timber" then Color3.fromRGB(228, 178, 106) else rank
+		chunk.Material = if tier == "timber" then Enum.Material.WoodPlanks else Enum.Material.SmoothPlastic
+		chunk.CFrame = pivot * CFrame.new(math.random(-10, 10) / 10, math.random(-4, 8) / 10, math.random(-10, 10) / 10)
+		chunk.Anchored = false
+		chunk.CanCollide = true
+		chunk.CanQuery = false
+		chunk.Parent = workspace:FindFirstChild("VillageCavern") or workspace
+		chunk.AssemblyLinearVelocity = Vector3.new(math.random(-10, 10), math.random(6, 16), math.random(-10, 10))
+		task.delay(3, function()
+			if chunk.Parent then
+				TweenService:Create(chunk, TweenInfo.new(1), { Transparency = 1 }):Play()
+			end
+		end)
+		task.delay(4, function()
+			if chunk.Parent then
+				chunk:Destroy()
+			end
+		end)
+	end
+end
+
+-- the gem core: it pops out, glows in the rank colour, and a touch picks it up
+local function popCore(seam: Model, player: Player, tier: string)
+	local rank = RANK[TIER_RANK[tier] or "C"]
+	local pivot = seam:GetPivot()
+	local core = Instance.new("Part")
+	core.Name = "GemCore"
+	core.Size = Vector3.new(1.2, 1.2, 1.2)
+	core.Shape = Enum.PartType.Ball
+	core.Color = rank
+	core.Material = Enum.Material.Neon
+	core.Anchored = true
+	core.CanCollide = false
+	core.CanQuery = false
+	local from = pivot * CFrame.new(0, 0.5, 1.2)
+	core.CFrame = from
+	core.Parent = workspace:FindFirstChild("VillageCavern") or workspace
+	-- it hops out and stays where it lands, so a player can walk onto it
+	TweenService:Create(core, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		CFrame = from * CFrame.new(0, 1.6, 1.4),
+	}):Play()
+	local light = Instance.new("PointLight")
+	light.Range = 14
+	light.Brightness = 1.6
+	light.Color = rank
+	light.Parent = core
+	local h = Instance.new("Highlight")
+	h.Name = "BibleRim"
+	h.FillTransparency = 1
+	h.OutlineColor = rank
+	h.OutlineTransparency = 0.1
+	h.Parent = core
+
+	local taken = false
+	core.Touched:Connect(function(other)
+		if taken then return end
+		local ch = other:FindFirstAncestorOfClass("Model")
+		local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+		if not hum then return end
+		local owner = Players:GetPlayerFromCharacter(ch)
+		if not owner then return end
+		taken = true
+		print(string.format("[Mining] core picked up by %s in %s", owner.Name, tier))
+		core:Destroy()
+		-- the card and the dust already fired on the break; this is the pickup pop
+		local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
+		local pick = remotes and remotes:FindFirstChild("Pickup")
+		if pick then
+			pick:FireClient(owner, rank, tier)
+		end
+	end)
+	task.delay(30, function()
+		if core.Parent then
+			core:Destroy()
+		end
+	end)
+	local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
+	local pop = remotes and remotes:FindFirstChild("CorePop")
+	if pop then
+		pop:FireAllClients(pivot.Position, rank)
+	end
+	print("[Mining] core pops out for " .. player.Name)
+end
+
+local function nearestSeam(player: Player, dir: Vector3): (Model?, number)
+	local ch = player.Character
+	local root = ch and ch:FindFirstChild("HumanoidRootPart")
+	if not root then return nil, 0 end
+	local nodes = workspace:FindFirstChild("BETA_Nodes")
+	if not nodes then return nil, 0 end
+	local eye = root.Position
+	local best, bestScore = nil, -1
+	for _, m in ipairs(nodes:GetChildren()) do
+		if m:IsA("Model") and m:GetAttribute("Cavern") and not m:GetAttribute("Spent") then
+			local pos = m:GetPivot().Position
+			local delta = pos - eye
+			local d = delta.Magnitude
+			if d <= REACH then
+				local facing = if d > 0.1 then delta.Unit:Dot(dir) else 1
+				if facing > 0.1 and facing > bestScore then
+					best, bestScore = m, facing
+				end
+			end
+		end
+	end
+	return best, bestScore
+end
+
+function PhysicalMining.strike(player: Player, dir: Vector3?)
+	local tool, pick = toolOf(player)
+	local now = os.clock()
+	if now - (lastSwing[player] or 0) < tool.gap then
+		return false
+	end
+	local aim = dir
+	if not aim or aim.Magnitude < 0.1 then
+		local ch = player.Character
+		local root = ch and ch:FindFirstChild("HumanoidRootPart")
+		aim = if root then (root :: BasePart).CFrame.LookVector else Vector3.new(0, 0, -1)
+	end
+	aim = aim.Unit
+	local seam, _score = nearestSeam(player, aim)
+	if not seam then
+		return false
+	end
+	lastSwing[player] = now
+
+	local tier = seam:GetAttribute("SeamTier") or "timber"
+	if type(tier) ~= "string" then
+		tier = "timber"
+	end
+	local needed = seam:GetAttribute("Hits") or 4
+	if type(needed) ~= "number" then
+		needed = 4
+	end
+	local hits = seam:GetAttribute("MineStr") or 0
+	if type(hits) ~= "number" then
+		hits = 0
+	end
+	hits += 1
+	if pick >= 2 and hits % 3 == 0 then
+		hits += 1
+	end
+	hits = math.min(hits, needed)
+	seam:SetAttribute("MineStr", hits)
+	local stage = math.clamp(hits, 0, 3)
+	seam:SetAttribute("Stage", stage)
+	seam:SetAttribute("StageName", STAGES[stage + 1])
+
+	local face = seam:GetPivot().Position + aim * 1.1
+	cracks(seam, stage, face)
+	loseShard(seam)
+	debris(seam, tier, RANK[TIER_RANK[tier] or "C"], if tier == "dark" then 5 else 4, face)
+	sound(seam, face, tier)
+	hitsByTier[tier] = (hitsByTier[tier] or 0) + 1
+
+	-- a small nudge back, and the break gets 60 ms of hit-stop on the client
+	local ch = player.Character
+	local root = ch and ch:FindFirstChild("HumanoidRootPart")
+	if root then
+		pcall(function()
+			(root :: BasePart).AssemblyLinearVelocity = (root :: BasePart).AssemblyLinearVelocity - aim * 4
+		end)
+	end
+	local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
+	local fx = remotes and remotes:FindFirstChild("Impact")
+	if fx then
+		fx:FireClient(player, face, tier, tool.trail, false)
+	end
+
+	-- the real hit path, so dust, cores and the card are untouched
+	local ok = pcall(function()
+		local MiningService = require(script.Parent:WaitForChild("MiningService"))
+		MiningService._hit(player, seam)
+	end)
+	if not ok then
+		-- no service: flip it ourselves so the cavern dust listener still pays
+		if hits >= needed then
+			seam:SetAttribute("Spent", true)
+		end
+	end
+
+	print(string.format("[Mining] %s swing %d/%d stage=%s tier=%s pick=%d", player.Name, hits, needed, STAGES[stage + 1], tier, pick))
+
+	-- a physical break pays exactly what the prompt break paid
+	if hits >= needed and not seam:GetAttribute("PaidDust") then
+		seam:SetAttribute("PaidDust", true)
+		pcall(function()
+			local DeepWell = require(script.Parent:WaitForChild("DeepWell"))
+			local Cavern = require(script.Parent:WaitForChild("VillageCavern"))
+			local amount = (Cavern.DUST_BY_TIER and Cavern.DUST_BY_TIER[tier]) or 10
+			local total = DeepWell.addDust(player, amount)
+			print(string.format("[Dust] seam %s paid %d, dust now %d", seam.Name, amount, total))
+		end)
+	end
+
+	if hits >= needed then
+		if not brokeThis[seam] then
+			brokeThis[seam] = true
+			local rank = RANK[TIER_RANK[tier] or "C"]
+			collapse(seam, tier, rank)
+			popCore(seam, player, tier)
+			if fx then
+				fx:FireClient(player, face, tier, tool.trail, true)
+			end
+			print(string.format("[Mining] seam broke in %d hits, stage=%s, tier=%s", hits, STAGES[4], tier))
+			task.wait(0.5)
+			brokeThis[seam] = nil
+		end
+	end
+	return true
+end
+
+function PhysicalMining.hitsByTier()
+	local out = {}
+	for k, v in pairs(hitsByTier) do
+		table.insert(out, k .. "=" .. v)
+	end
+	table.sort(out)
+	return table.concat(out, " ")
+end
+
+function PhysicalMining.report(seam: Model?): string
+	if seam then
+		local hits = seam:GetAttribute("MineStr") or 0
+		local needed = seam:GetAttribute("Hits") or 4
+		local stage = seam:GetAttribute("Stage") or 0
+		return string.format("%s hits=%s/%s stage=%s", seam.Name, tostring(hits), tostring(needed), STAGES[(tonumber(stage) or 0) + 1] or "?")
+	end
+	return "hits by tier: " .. PhysicalMining.hitsByTier()
+end
+
+return PhysicalMining
