@@ -3,53 +3,50 @@
 Place: universe 10783977372, place 102583151469622. Every pass prints `game.GameId` (must be
 10783977372) and the Workspace BasePart count.
 
-## Pass 41 state
+## Pass 42 state
 
 | item | numbers |
 | --- | --- |
-| guard | gameId 10783977372, parts 19281, village parts outside our cavern and nodes 18500, seams 52 |
-| tiers | timber 30 wide (z 900–960, y −34), dark 30 wide (z 1000–1060, y −76), vault 36 wide (z 1100–1180, y −118) |
-| spur | x 4360 ± 44, z 866–1194, y 6 to −160 |
-| seam retest | `Seam_vault_6`, 4 hits, `Spent=true`, cores 0 → 1, toast `Found a Tier 1 core (III)`; `Seam_vault_8` the same on the previous run |
-| HUD counter | `NEXT: THE VAULT 1/12` — mined count and per-tier total read from `workspace.BETA_Nodes` |
-| drift | still for 60 frames at (4360, −31, 930), (4352, −73, 1030), (4360, −114.4, 1146) |
+| portal | (4240, 0, 800), ring 14.4 across, beam 80 tall, sign `DEEP WELL`, 4 rune stones |
+| girls | Mica at (4231, 0, 807), Riya at (4249, 0, 807), 22 and 21 parts |
+| window lights | 54 PointLights, range 11, brightness 0.55, inside existing `Window light` panes |
+| tier 1 | fill amber 255,186,112 at 1.15, seam glow 0.75, seams now (150,225,200) |
+| tier 2 | fill blue-white 186,212,255 at 0.95, seam glow 0.9, seams now (110,200,255) |
+| pull 1 | rank A, NEW, MICA, dust 50 → 0, pity A 0/40, S 1/200 |
+| pull 2 | rank C, DUPLICATE +25, MICA, dust 55 → 30, collection miner:2 |
+| pull 3 | rank C, DUPLICATE +25, MICA, dust 74 → 49, collection miner:3 |
+| pull 4 | rank S, NEW, RIYA, dust 93 → 43, pity 0/40 and 0/200 |
+| dust per seam | 10 (11 if the Miner is owned), granted on the server when `Spent` flips |
 
-## The drift, solved
+## How the Deep Well is built
 
-`Promenade_Bedrock`, `PromenadeOuter_Bedrock` and the `Wellmouth cliff` parts are solid from
-y 10 down to y −420 across z 862–1078, x 4320–4560. Tier 1 and tier 2 sit inside that mass, and
-a character inside a solid part is pushed out of it — that push was the slide to the floor edge.
+`ServerScriptService/BetaServer/DeepWell` owns everything that matters: the portal, the Gem Dust
+ledger, the roll, the pity counters and the collection. `StarterPlayerScripts/BetaClient/DeepWellClient`
+only draws: the Gem Dust chip, the banner screen, the reveal card and the collection line.
 
-Fix: those parts go into the collision group `CavernSolid`, which does not collide with
-`Default` (the player). 163 parts matched by name and position. Nothing in the village is moved,
-deleted, resized or re-coloured; the surface the player walks on (`Promenade`, `MarketCourtFill`)
-is not in that group.
+- Rates: C 60, B 28, A 9, S 2.5, SS 0.5. Cost 50 Gem Dust per pull.
+- Pity: 40 pulls forces A or better, 200 forces S or better. Both counters are saved.
+- Duplicate: the girl is already owned, so the card says DUPLICATE and 25 Gem Dust comes back.
+- The pull is a `RemoteFunction`; the server rolls, the client draws. There is no client roll.
+- Gem Dust comes from mining only. `VillageCavern` connects a second listener to every cavern
+  seam prompt: when `Spent` flips to true it calls `DeepWell.addDust`, once per break.
+- Girl rigs: blocky parts, clothes on the body, no skin, faces drawn with a SurfaceGui. Idle
+  breathing, walk and cheer run on a Heartbeat loop; they turn to face the nearest player in 34.
 
-The village ground ends in a `TownWall` (centre 4355,26,1094, 108 × 34 × 24) with no opening, so
-the mine cannot be entered from ground south of z 1078. The mouth therefore stays at the cliff
-face, 4360, −7, 872.
+## Not proven
 
-## Palette pass (this pass)
+- **Rejoin persistence.** `DataStoreService` answers `StudioAccessToApisNotAllowed` in this
+  Studio (both their `HiddenGemsBeta` store and ours are refused), so the profile lives in memory
+  for the session only. The DataStore code path is written and guarded, but it has not run.
+  Fix: Game Settings → Security → "Enable Studio Access to API Services", or test on a
+  published test place.
+- The x10 button is greyed on purpose and says COMING SOON.
+- The portal at night is readable at about 40 studs, not yet measured at 100.
 
-`applyPalette()` in `VillageCavern`: ClockTime 17.3, Brightness 1.5, ColourCorrection
-saturation +0.15, contrast +0.2, Bloom 0.32 / threshold 1.35, Atmosphere density 0.38. Seams carry
-a `Highlight` rim; the mouth carries a warm crest, two banners and a rim. The first attempt
-(saturation +0.25, bloom 0.55, exposure +0.14) blew the vault out to near white; the vault seam
-glow is now 2.2 instead of 4.0.
+## Pass 41 state
 
-Not done: window glow on village houses (would mean adding parts to the village). The dusk warm
-dots in the village wide shot are the village's own lamp posts.
-
-## Open
-
-- Tier 1 and tier 2 wide frames read teal and cramped: the camera sits inside the 30-wide room
-  and the tier light is cyan. Needs a wider lens or a corner camera next pass.
-- Pocket seams (19 of the 52) sit behind `PocketWall`, which nothing opens. They are marked with
-  attribute `Pocket` and left out of the HUD total.
-- The capture viewport is 2449 × 1106, so `720p readability` has not been tested at 720p.
-- Mobile strip layout threshold changed to `width < 900 or portrait`, not played since.
-
-## Next pass (owner's plan, not started)
-
-The summon system: the Deep Well portal, one banner, one pull, one Miner girl, one Fighter girl.
-Leave the village square ready.
+- Drift: `Promenade_Bedrock`, `PromenadeOuter_Bedrock` and the `Wellmouth cliff` parts are solid
+  from y 10 down to −420 over z 862–1078. They go into collision group `CavernSolid`, which does
+  not collide with the player. Nothing in the village moved, resized, deleted or re-coloured.
+- Tiers are 30 wide (timber, dark), the vault 36. The character holds still at 60 frames in all
+  three tiers.

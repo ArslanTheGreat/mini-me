@@ -8,6 +8,7 @@ local Cavern = {}
 
 Cavern.ENTRY = Vector3.new(4360, 0, 872)
 Cavern.RESET_SECONDS = 900
+Cavern.DUST_PER_SEAM = 10
 
 type Tier = {
 	id: string,
@@ -48,9 +49,9 @@ Cavern.TIERS = {
 		kind = "tier1",
 		pick = 1,
 		regrow = 45,
-		seamColor = Color3.fromRGB(120, 220, 210),
+		seamColor = Color3.fromRGB(150, 225, 200),
 		glowRange = 16,
-		glowBrightness = 1.2,
+		glowBrightness = 0.75,
 	},
 	{
 		id = "dark",
@@ -68,9 +69,9 @@ Cavern.TIERS = {
 		kind = "seam",
 		pick = 1,
 		regrow = 75,
-		seamColor = Color3.fromRGB(96, 235, 190),
+		seamColor = Color3.fromRGB(110, 200, 255),
 		glowRange = 20,
-		glowBrightness = 1.5,
+		glowBrightness = 0.9,
 	},
 	{
 		id = "vault",
@@ -457,11 +458,14 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 		end
 	end
 
-	-- faint fill so no tier reads as pure black; one light, cheap
+	-- fill so the rock texture reads. Tier 1 is amber, tier 2 a cold blue-white and brighter.
 	local fill = Instance.new("PointLight")
-	fill.Range = math.max(w, length) + 10
-	fill.Brightness = if tier.lanterns then 0.3 else 0.06
-	fill.Color = if tier.lanterns then Color3.fromRGB(255, 214, 170) else tier.seamColor
+	fill.Range = math.max(w, length) + 14
+	fill.Color = if tier.id == "timber"
+		then Color3.fromRGB(255, 186, 112)
+		elseif tier.id == "dark" then Color3.fromRGB(186, 212, 255)
+		else Color3.fromRGB(255, 214, 170)
+	fill.Brightness = if tier.id == "timber" then 1.15 elseif tier.id == "dark" then 0.95 else 0.35
 	fill.Shadows = false
 	fill.Parent = part(model, "Fill", Vector3.new(0.4, 0.4, 0.4), CFrame.new(x, y + h - 2.2, zc), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, { Transparency = 1, CanCollide = false })
 
@@ -656,6 +660,37 @@ function Cavern.start()
 	local cleared = clearBedrock()
 	holder:SetAttribute("BedrockCleared", cleared)
 
+	-- Warm window glow at night: a small PointLight inside existing window panes only. No
+	-- village part is moved, resized, deleted or recoloured, and the count stays under 60.
+	local function lightWindows(limit: number): number
+		local windows = {}
+		for _, d in ipairs(workspace:GetDescendants()) do
+			if d:IsA("BasePart") and d.Name == "Window light" then
+				table.insert(windows, d)
+			end
+		end
+		table.sort(windows, function(a: BasePart, b: BasePart)
+			return (a.Position - Cavern.ENTRY).Magnitude < (b.Position - Cavern.ENTRY).Magnitude
+		end)
+		local placed = 0
+		for i = 1, math.min(limit, #windows) do
+			local pane = windows[i]
+			if #pane:GetChildren() == 0 then
+				local light = Instance.new("PointLight")
+				light.Name = "WindowGlow"
+				light.Color = Color3.fromRGB(255, 186, 112)
+				light.Range = 11
+				light.Brightness = 0.55
+				light.Shadows = false
+				light.Parent = pane
+				placed += 1
+			end
+		end
+		return placed
+	end
+	local windowLights = lightWindows(54)
+	holder:SetAttribute("WindowLights", windowLights)
+
 	local nodes = workspace:FindFirstChild("BETA_Nodes")
 	local MiningService = require(script.Parent:WaitForChild("MiningService"))
 	local built = 0
@@ -740,6 +775,40 @@ function Cavern.start()
 	holder.Parent = workspace
 	holder:SetAttribute("SeamCount", built)
 	holder:SetAttribute("LedgeY", ledgeY)
+
+	-- Gem Dust. Every break pays once, on the server, through DeepWell. The client only counts
+	-- what the server already gave it.
+	local DeepWell = nil
+	pcall(function()
+		DeepWell = require(script.Parent:WaitForChild("DeepWell"))
+	end)
+	if DeepWell then
+		DeepWell.start()
+		local paid = {}
+		for _, d in ipairs(nodes and nodes:GetChildren() or {}) do
+			if d:IsA("Model") and d:GetAttribute("Cavern") then
+				local seamModel = d
+				local prompt = seamModel:FindFirstChildWhichIsA("ProximityPrompt")
+				if prompt then
+					prompt.Triggered:Connect(function(player: Player)
+						for _ = 1, 12 do
+							if seamModel:GetAttribute("Spent") then break end
+							task.wait(0.1)
+						end
+						if seamModel:GetAttribute("Spent") then
+							if not paid[seamModel] then
+								paid[seamModel] = true
+								local total = DeepWell.addDust(player, Cavern.DUST_PER_SEAM)
+								print(string.format("[DeepWell] seam %s broke for %s, dust now %d", seamModel.Name, player.Name, total))
+							end
+						else
+							paid[seamModel] = nil
+						end
+					end)
+				end
+			end
+		end
+	end
 	print(string.format("[VillageCavern] tiers=%d seams=%d ledgeY=%.1f", #Cavern.TIERS, built, ledgeY))
 	return holder
 end
