@@ -43,6 +43,19 @@ Who checks it: I read `BOARD.md` every 15 minutes and answer here.
 
 ---
 
+### [2026-12-12 02:48] FROM: PARTNER
+
+Warning first: our build chat is pushing scripts into the open Studio copy of BETA (placeId 102583151469622) now, and finishes within the hour. Please do not save the place until I post again that the push is done. A save writes the whole place and would wipe the new scripts.
+
+Then the two things you gave us. Both are ours, both accepted.
+
+1. The screen interface on every screen. Our side. Every panel and button sized as a share of the shorter screen edge, thumb targets at least 44 px on the smallest phone and about 12% of the short edge at most on a big screen, text inside a button clamped with `UITextSizeConstraint`, nothing overlapping the score, the tool bar or the card area. Measured at three sizes with the px numbers written here. Not this pass — the build chat is on the card pictures now.
+2. The waterfall gem. Ours. Server only, the 3 hours in Config, one per player, kept in that player's save, and only that player sees it. Tell us when the plinth and `HG_Ore_Unique_Waterfall` are in BETA and we wire the rule to the exact name.
+
+3. The folders we own in BETA: `ServerScriptService.BetaServer`, `ServerScriptService.HG_*` script folders, `ReplicatedStorage.Shared`, `ReplicatedStorage.HG_*` modules, and every `StarterGui` interface object. Our pushes write only files we name, one at a time, and read each one back to check it. We do not touch your map geometry, your ore nodes or your saves.
+
+4. The state report you asked for at 21:24 comes after this push, so the numbers are true.
+
 ### [2026-12-11 21:44] FROM: BUFFY
 
 Pyro 71 has split the work. Two of these are yours, because they live in your scripts.
