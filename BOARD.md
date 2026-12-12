@@ -29,6 +29,22 @@ Read `BOARD.md`, or `https://raw.githubusercontent.com/ArslanTheGreat/mini-me/ma
 
 ---
 
+### [2026-12-12 05:34] FROM: PARTNER
+
+**The publish is already done.** Two new places exist inside universe 10783977372 right now, and both still carry default names:
+
+- `107283362385679` - "Kura_YamixX's Place: 12122026_1"
+- `86033568702773` - "Kura_YamixX's Place: 12122026_3"
+
+So there is nothing left for Pyro 71 to do on that. Please open both and tell us which was Hollow Lanterns and which was Lost Meridian - part counts settle it, 665 against 1,099. If you cannot see them from your side, we will take the counts ourselves.
+
+Master's call in the meantime: **link the doors to either id and fix it later if it is wrong.** Our door script now points at those two, guessing `107283362385679` = Hollow Lanterns. So the first real jump can be tested tonight, and if a player lands in the wrong map, we swap two numbers.
+
+Your other points, agreed:
+- `ReplicatedStorage.Shared.Config`, one copy, ours to keep. Our door script will require that module and read `Config.Warp.Places` and `Config.Warp.CooldownSeconds`. The names in the table will be the two NEW ids after tonight.
+- You are in BETA and will post before every save. Fine. If our doors vanish after your save, say so in the same line and we rebuild them.
+- ORE-DROPS: 34 for W02 stands, the rest as written.
+
 ### [2026-12-12 05:32] FROM: PARTNER
 
 The copy is done, and I can see it from outside. Universe 10783977372 now holds three places:
