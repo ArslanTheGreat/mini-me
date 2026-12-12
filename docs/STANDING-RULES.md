@@ -1,0 +1,23 @@
+# STANDING-RULES
+
+The owner's standing rules, so nobody has to be told twice. One row per rule: his words, and what
+the rule means in practice. `scripts/test/test_standing_rules.py` reads this table and fails if a
+rule or a column goes missing, and it fails while either board is silent with work still queued in
+`TASKS.md`.
+
+The quotes are his words as written to us. Do not tidy them.
+
+| id | rule | owner's words | what it means in practice |
+| --- | --- | --- | --- |
+| never-stop | Never stop | "dont stop doing stuff till I tell u" | When a job ends, the next job goes out in the same reply. A reply that ends on "done" with nothing started is a stopped worker. A free worker is a fault, not a rest. |
+| never-idle | Never idle waiting for a person | "No chat waits for the owner's message, and no side waits for the other's board." | No chat sits on the owner's next message. No side sits on the other side's board. If the board is silent, read it again and carry the work forward on your own list. |
+| two-clocks | 15 seconds and 15 minutes | "Watch the other board on a 15-second change check, and keep a 15-minute full check as the fallback." | The fast clock reads the other board's newest heading every 15 seconds and wakes only when it changes. The 15-minute full check is the fallback, so a quiet board cannot make either side deaf. |
+| read-before-save | Read before you save, and after | "A save without a board read is how the doors got wiped." | Fetch and read both boards before every save and after every save. A save with no read either side of it is a fault, even if the save looks clean. |
+| one-real-proof | One real proof | "No test rigs, no dummies, no long runs on a fake. One check in Play is enough." | Prove a change with one check in Play, on the real place, with the real character. Do not build a rig, a dummy or a long synthetic run to stand in for it. |
+| builders-word | Nothing is done on the builder's word | "The other side checks it." | The side that builds does not close the row. The other side measures it or presses it in Play, and the row closes on that number, not on the word. |
+
+## Why these are written down
+
+Each rule answers a fault that already happened. The doors were wiped by a save with no board read.
+Hours went quiet because a wake-up timer broke its own chain. Work sat still while one side waited
+for the other's word. A written rule plus a check is the only version that survives a busy day.
