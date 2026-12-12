@@ -54,58 +54,54 @@ def door_clear() -> float:
     source = text(DOORS)
     height = number(r"height = ([0-9.]+),\s*--", source, "Cfg.height")
     lintel = number(r"lintel = ([0-9.]+),", source, "Cfg.lintel")
-    sill_height = number(r'piece\(model, "Sill", Vector3\.new\(w, ([0-9.]+),', source, "the Sill height")
-    sill_centre = number(r'piece\(model, "Sill".*?at\(0, ([0-9.]+),', source, "the Sill centre")
-    return height - lintel - (sill_centre + sill_height / 2)
+    # The frame is built from the ground up: the Sill is a part of `piece` at `at(0, y, 0)`.
+    sill = re.search(r'piece\(model, "Sill", Vector3\.new\(w, ([0-9.]+), post \* [0-9.]+\)'
+                     r', at\(0, ([0-9.]+), 0\)', source)
+    if not sill:
+        raise AssertionError("cannot read the Sill from TravelDoors")
+    sill_top = float(sill.group(2)) + float(sill.group(1)) / 2
+    return height - lintel - sill_top
 
 
 def well_lip() -> float:
+    """Top of the Portal step above the street: its centre plus half its height."""
     source = text(WELL)
-    height = number(r'"Portal step", Vector3\.new\([0-9.]+, ([0-9.]+),', source, "the Portal step height")
-    centre = number(r'"Portal step".*?Vector3\.new\(0, ([0-9.]+), 0\)\)', source, "the Portal step centre")
-    return centre + height / 2
-
-
-def mouth_headroom_detail() -> float:
-    source = text(CAVERN)
-    course = re.search(r'Vector3\.new\(6\.2, ([0-9.]+), [0-9.]+\)\s*,?\s*\n\s*CFrame\.new\([^\n]*base \+ ([0-9.]+) \+ row \* ([0-9.]+)',
-                       source)
-    if not course:
-        raise AssertionError("cannot read the mouth stone courses")
-    height, first, step = (float(value) for value in course.groups())
-    courses = (first + 3 * step) - height / 2  # row 3 is the top course, its underside
-    return courses
+    found = re.search(r'"Portal step", Vector3\.new\([0-9.]+, ([0-9.]+), [0-9.]+\)'
+                      r', CFrame\.new\(centre \+ Vector3\.new\(0, ([0-9.]+), 0\)\)', source)
+    if not found:
+        raise AssertionError("cannot read the Portal step from DeepWell")
+    return float(found.group(2)) + float(found.group(1)) / 2
 
 
 def relative(source: str, part: str) -> float:
-    """Underside of a mouth part, relative to `base`."""
-    block = re.search(r'"%s".*?CFrame\.new\([^,]+,\s*base \+ ([0-9.]+)' % re.escape(part), source, re.S)
+    """Underside of a mouth part, relative to the mouth floor (`base` or `mouthY`)."""
+    block = re.search(r'"%s", Vector3\.new\([0-9.]+, ([0-9.]+), [0-9.]+\)'
+                      r", CFrame\.new\([^,]+, (?:base|mouthY) \+ ([0-9.]+)" % re.escape(part), source)
     if not block:
         raise AssertionError("cannot read %s at the mine mouth" % part)
-    centre = float(block.group(1))
-    height = number(r'"%s", Vector3\.new\([0-9.]+, ([0-9.]+),' % re.escape(part), source,
-                    "the %s height" % part)
+    height, centre = float(block.group(1)), float(block.group(2))
     return centre - height / 2
 
 
 def mouth_headroom() -> float:
+    """Floor to the lowest thing over the walk: the lamp, then the two lintel stones."""
     source = text(CAVERN)
-    landing = re.search(r'"Landing", Vector3\.new\(12, ([0-9.]+), [0-9.]+\), '
-                        r"CFrame\.new\(Cavern\.ENTRY\.X, mouthY - ([0-9.]+)", source)
+    landing = re.search(r'"Landing", Vector3\.new\([0-9.]+, ([0-9.]+), [0-9.]+\)'
+                        r", CFrame\.new\(Cavern\.ENTRY\.X, mouthY - ([0-9.]+)", source)
     if not landing:
         raise AssertionError("cannot read the mouth Landing")
     landing_top = -float(landing.group(2)) + float(landing.group(1)) / 2
-    lowest = min(relative(source, "Chipped lintel"), relative(source, "Lintel chip"),
-                 mouth_headroom_detail())
-    return lowest - landing_top
+    low = min(relative(source, name) for name in ("Mouth lamp", "Chipped lintel", "Lintel chip"))
+    return low - landing_top
 
 
 def adopt_branch() -> str:
+    """The door that already stands must be found by name and given its travel attributes."""
     source = text(DOORS)
-    found = re.search(r"local function buildDoor.*?FindFirstChild\(\"Door_\" \.\. door\.key\)(.*?)\n\tfor ", source, re.S)
-    if not found:
-        raise AssertionError("cannot find the existing-door path in buildDoor")
-    return found.group(1)
+    block = re.search(r"local function buildDoor.*?\n\tlocal w, h = Cfg\.width", source, re.S)
+    if not block:
+        raise AssertionError("cannot find buildDoor")
+    return block.group(0)
 
 
 READERS = {
@@ -146,7 +142,9 @@ class ContractTable(unittest.TestCase):
 
     def check_adopt(self, row: dict) -> None:
         branch = adopt_branch()
-        adopted = "TravelPlaceId" in branch and "SetAttribute" in branch
+        adopted = ('FindFirstChild("Door_" .. door.key)' in branch
+                   and 'SetAttribute("TravelPlaceId"' in branch
+                   and "adopted += 1" in text(DOORS))
         if row["state"] == "locked":
             self.assertTrue(adopted, "buildDoor still returns an existing door untouched")
         elif adopted:

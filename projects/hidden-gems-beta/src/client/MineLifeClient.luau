@@ -144,10 +144,10 @@ end
 
 -- a real third person swing: the keyframed track in Shared/PickaxeSwing writes the Motor6D animation
 -- channel (wind-up, arc down, follow-through, snap back, recover), so the whole arm is not tweened
-local function swingArm(breaking: boolean, trail: Color3)
+local function swingArm(breaking: boolean, trail: Color3, onImpact)
 	local ch = player.Character
 	local kind = if breaking then "breaking" else "swing"
-	PickaxeSwing.play(ch, kind)
+	PickaxeSwing.play(ch, kind, onImpact)
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if root then
 		local trailPart = Instance.new("Part")
@@ -168,15 +168,8 @@ local function swingArm(breaking: boolean, trail: Color3)
 	end
 end
 
--- Pass 91: the world's blow moves the arm and the pickaxe here too, so what you see is what hits the seam.
-local lastStamp = 0
-player:GetAttributeChangedSignal("Mine_SwingAt"):Connect(function()
-	local t = player:GetAttribute("Mine_SwingAt")
-	if type(t) == "number" and t ~= lastStamp then
-		lastStamp = t
-		swingArm(false, TOOL_TRAIL[pickTier()])
-	end
-end)
+-- Pass 91 replayed the arm when the server landed a blow. Pass 136 lands the blow from the arm's own
+-- impact marker, so that replay started a second swing 0.3 s behind the first one: it is gone.
 
 -- Pass 109: the pickaxe is a real Tool now, so the reach and the tier come off the tool itself.
 local function toolOnCharacter(): Instance?
@@ -221,13 +214,19 @@ local function swing()
 	local aim = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
 	-- the arc vector the server tests the seam against, on the record in the log
 	print(string.format("[Swing] arc aim %.2f,%.2f,%.2f tier %d reach %.1f", aim.X, aim.Y, aim.Z, tier, reachNow()))
-	if remotes then
-		local ev = remotes:FindFirstChild("Swing")
+	-- Pass 136: the arm starts on the click, but the blow waits for the impact marker. The Swing remote goes
+	-- out at frame 7, so the seam damage, the strike sound and the dust all land on the contact pose.
+	local ev = remotes and remotes:FindFirstChild("Swing")
+	local sent = false
+	swingArm(false, trail, function()
+		if sent then
+			return
+		end
+		sent = true
 		if ev then
 			ev:FireServer(aim)
 		end
-	end
-	swingArm(false, trail)
+	end)
 	task.delay(TOOL_GAP[tier], function()
 		canSwing = true
 	end)
@@ -327,6 +326,17 @@ local function pressSwing(source: string)
 	swing()
 	swingResult:Fire(cameraReport(), source)
 end
+
+-- Pass 136: the camera shake is the one piece of screen movement a player may want, so it is off by
+-- default and `/shake` turns it on for this player only. The hit does not depend on it.
+player.Chatted:Connect(function(message: string)
+	if string.lower(message) ~= "/shake" then
+		return
+	end
+	local on = player:GetAttribute("HG_CamShake") == true
+	player:SetAttribute("HG_CamShake", not on)
+	print(string.format("[Swing] camera shake %s", if on then "off" else "on"))
+end)
 
 -- Pass 110: no on-screen swing button. The owner's rule, given twice: no SWING button, no SPRINT button,
 -- no BOARD button. A tap anywhere in the world swings, through the HG_Swing binding above, and the Tool's

@@ -428,7 +428,10 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	end
 	lastSwing[player] = now
 	-- Pass 91: the strike tells the client it landed, so the arm and the pickaxe swing with the real blow.
+	-- Pass 136: this call is now made from the swing's impact marker, so the damage, the sound and the dust
+	-- all land on the contact pose. Mine_HitWall pins the moment on the shared clock for the proof.
 	player:SetAttribute("Mine_SwingAt", now)
+	player:SetAttribute("Mine_HitWall", workspace:GetServerTimeNow())
 
 	local tier = seam:GetAttribute("SeamTier") or "timber"
 	if type(tier) ~= "string" then

@@ -131,12 +131,8 @@ local function bindTool(tool)
 	end
 	bound[tool] = true
 
-	tool.Activated:Connect(function()
-		local char = player.Character
-		if char then
-			PickaxeSwing.play(char, "swing")
-		end
-	end)
+	-- Pass 136: the swing is played in one place, MineLifeClient's HG_Swing, which starts the arm on the click
+	-- and lands the blow on the impact marker. A second play here restarted the pose in the middle of a swing.
 
 	tool.Equipped:Connect(function()
 		local char = player.Character
