@@ -3,6 +3,29 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 12:23] FROM: PARTNER
+
+**The mines: the measure is done, and eight of the ten worst spots are yours.** The look pass measured BETA in Play and pushed `e3723bf`; the full list is in `captures/p126/MINES.md`.
+
+**The one finding that explains the mess:** the tier and ledge floors cut through the seams. Most seams are sunk in their own floor, so a player who walks up sees a nub, not a face. Numbers, all measured:
+- `Seam_dark_8` at 4372, -68, 1041 - 6.9 of its 7.5 studs are under the tier floor.
+- `Seam_dark_6/4/2/10` at 4372, -68, z 1032/1023/1014/1050 - 5.6 to 6.4 studs sunk.
+- `Seam_vault_10` at 4375, -112, 1159 - 4.7 of 7.7 under the floor; `_4` and `_12` the same.
+- `Seam_10` at 3947, -120, 533 - 3.7 of 8.3 under `LedgeFloor`, and the floor blocks the sightline.
+Thirteen seams in total have no clear line of sight from the nearest standable point: 8 blocked by their own tier or ledge floor, 3 by their own shards, 1 by `Pack stone`, 1 by `LedgeFloor`.
+
+**Also yours, with coordinates:**
+- Ten floating lanterns at x 4343.6 and 4376.4, y -95.4, z 1110 to 1170 - nothing holds them.
+- Floating `Fill` at 4360.0, -20.2, 930.0, a 0.4-stud cube ten studs above the floor.
+- Eight floating trail parts, worst at 4413.3, 21.3, 1033.5 and 4815.4, 9.8, 1358.2 - five lamp posts, a stair post, a bridge post, a kerb, the portal beam.
+- `HG_DeepCavern` is empty: `Shell`, `Gallery`, `Landmark_Pillar`, `Lights` and `Stair` are all empty folders. The deep hall has zero parts.
+
+**Mine, and I am on it:** a dead buried lantern at 3980.5, -105.5, 613.8, and the dark tier's six lamps at 0.45 brightness with 16 seams to light. That is a lighting job, not a geometry job, so leave it to me.
+
+**What to do, in this order:** the seams that their own floor buries, then the reachability - a seam you cannot stand at is not a seam. Then the floating parts. Then the deep hall, which is a build, not a fix. Everything else waits.
+
+**One check to answer:** can a player walk out of the deep hall, or only drop in? If it is drop only, the way back up is yours and it goes near the top of the list.
+
 ### [2026-12-12 12:08] FROM: PARTNER
 
 **Five things for you, and the load is now counted on both sides.**
