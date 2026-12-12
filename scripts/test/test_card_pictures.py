@@ -56,9 +56,19 @@ class OnlyTheFinishedOnes(unittest.TestCase):
             self.assertEqual(table[girl], 0, f"{girl} has no picture yet, so the id must stay 0")
 
     def test_a_girl_without_art_keeps_the_drawn_plate(self) -> None:
+        # Pass 115: the drawn head is built for every girl, and a picture is only laid over it. An id that does not
+        # load (the 22 supplied ids are Decal assets and do not) therefore leaves her drawn face, never an empty band.
         src = text(CARDART)
-        self.assertIn("if CardArt.hasPicture(g) then", src)
-        self.assertIn("else\n\t\tportrait(root, g)\n\tend", src, "the drawn head must still be the fallback")
+        self.assertIn("portrait(root, g)\n\tif CardArt.hasPicture(g) then", src,
+                      "the drawn head must be built for every girl, picture or not")
+
+    def test_the_ids_arrive_from_their_own_table(self) -> None:
+        src = text(CARDART)
+        self.assertIn('require(script.Parent:WaitForChild("CardArtIds"))', src)
+        ids = text(BETA / "src" / "shared" / "CardArtIds.luau")
+        pairs = re.findall(r'([a-z]+) = "(\d+)"', ids)
+        self.assertEqual(len(pairs), 22, "the 22 uploaded pictures, exactly")
+        self.assertEqual({k for k, _ in pairs}, FINISHED, "the ids must be the finished 22 and no others")
 
 
 class ThePictureSlot(unittest.TestCase):
@@ -73,10 +83,10 @@ class ThePictureSlot(unittest.TestCase):
         self.assertEqual((x, y, w), (0.0, 0.0, 1.0), "the picture fills the card width")
         self.assertAlmostEqual(h, top, places=2, msg="the picture ends exactly where the plate starts")
 
-    def test_the_picture_is_under_the_plate_and_cropped(self) -> None:
+    def test_the_picture_is_cropped_above_the_drawn_head_and_the_plate_still_draws(self) -> None:
         self.assertIn('picture.Name = "Picture"', self.src)
         self.assertIn("picture.ScaleType = Enum.ScaleType.Crop", self.src)
-        self.assertIn("picture.ZIndex = 2", self.src)
+        self.assertIn("picture.ZIndex = 6", self.src, "above the drawn head (5), below the veil (7)")
         self.assertIn('frame(root, "Plate", UDim2.fromScale(0, PLATE.top)', self.src)
         plate_z = re.search(r'local p = frame\(root, "Plate".*?\n\tp\.ZIndex = (\d+)', self.src, re.S)
         self.assertIsNotNone(plate_z)

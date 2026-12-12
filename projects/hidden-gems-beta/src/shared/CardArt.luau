@@ -31,6 +31,26 @@ CardArt.ART = {
 	june = 0, ede = 0,
 }
 
+-- Pass 115: the 22 uploaded pictures arrive as their own table, so the art switch below stays one line. Each id is
+-- used as "rbxassetid://" .. id. A girl with no id keeps the drawn plate.
+local ok, IDS = pcall(function()
+	return require(script.Parent:WaitForChild("CardArtIds"))
+end)
+if ok and type(IDS) == "table" then
+	local filled = 0
+	for id, asset in pairs(IDS) do
+		if CardArt.ART[id] ~= nil then
+			CardArt.ART[id] = tonumber(asset) or 0
+			if CardArt.ART[id] ~= 0 then
+				filled += 1
+			end
+		end
+	end
+	print(string.format("[CardArt] %d of 43 cards have a painted picture", filled))
+else
+	print("[CardArt] no CardArtIds table, every card is drawn from her roster row")
+end
+
 -- 0 for every girl means every card is drawn, not photographed. This is the one switch the art changes.
 function CardArt.artId(g)
 	return (g and CardArt.ART[g.id]) or 0
@@ -419,7 +439,10 @@ function CardArt.draw(parent, g, opts)
 		level.TextColor3 = INK
 	end
 
-	-- Pass 114: her painted picture when there is one, the drawn head when there is not. Same frame, same plate.
+	-- Pass 115: the drawn head is ALWAYS built, and the picture is laid over it. Measured today: the 22 supplied
+	-- ids are Decal assets and do not load in an ImageLabel (IsLoaded false, while public image ids load true), so
+	-- an id that fails leaves her drawn face showing instead of an empty band.
+	portrait(root, g)
 	if CardArt.hasPicture(g) then
 		local picture = Instance.new("ImageLabel")
 		picture.Name = "Picture"
@@ -429,10 +452,10 @@ function CardArt.draw(parent, g, opts)
 		picture.Size = UDim2.fromScale(CardArt.PICTURE.w, CardArt.PICTURE.h)
 		picture.Image = "rbxassetid://" .. tostring(CardArt.artId(g))
 		picture.ScaleType = Enum.ScaleType.Crop
-		picture.ZIndex = 2
+		-- above the drawn head (5) so a real picture shows, below the not-met veil (7), and inside the band that
+		-- stops where the plate starts, so the plate is never covered
+		picture.ZIndex = 6
 		picture.Parent = root
-	else
-		portrait(root, g)
 	end
 
 	-- name plate: the five things above, drawn for every girl by one function

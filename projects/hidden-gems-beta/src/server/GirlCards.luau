@@ -464,6 +464,11 @@ function Cards.start()
 	pcall(function()
 		require(script.Parent:WaitForChild("FallRig")).start()
 	end)
+	-- Pass 115: a real player died a second after every spawn. The rig repair and the spawn check now run on every
+	-- server for every player, not only on the owner's Studio session.
+	pcall(function()
+		require(script.Parent:WaitForChild("ServerGuard")).start()
+	end)
 	-- Pass 103: the walk tests need a character that lives. Studio only.
 	pcall(function()
 		require(script.Parent:WaitForChild("TestHarness")).start()
