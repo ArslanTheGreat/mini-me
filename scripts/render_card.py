@@ -9,6 +9,7 @@ These numbers are measured from a PIL render of the same layout, not from a Robl
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -17,7 +18,30 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "projects" / "hidden-gems-beta" / "captures" / "p107"
 
-FONT_DIR = Path("/workspace/homes/dc717526213fe0ba6ee8477b/.local/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf")
+def _font_dir() -> Path:
+    """Find DejaVu on this machine: the env var first, then the system, then matplotlib's copy.
+
+    The old line here was one machine's absolute path, so the renderer could not run anywhere else.
+    """
+    env = os.environ.get("CARD_FONT_DIR")
+    candidates = [Path(env)] if env else []
+    candidates += [Path("/usr/share/fonts/truetype/dejavu"), Path("/usr/local/share/fonts")]
+    try:
+        import matplotlib
+
+        candidates.append(Path(matplotlib.__file__).parent / "mpl-data" / "fonts" / "ttf")
+    except ImportError:
+        pass
+    for folder in candidates:
+        if (folder / "DejaVuSerif.ttf").is_file():
+            return folder
+    raise SystemExit(
+        "render_card: no DejaVu fonts found. Install matplotlib (pip install --user matplotlib) "
+        "or set CARD_FONT_DIR to a folder that holds DejaVuSerif.ttf."
+    )
+
+
+FONT_DIR = _font_dir()
 SERIF = FONT_DIR / "DejaVuSerif.ttf"
 SANS = FONT_DIR / "DejaVuSans.ttf"
 SANS_BOLD = FONT_DIR / "DejaVuSans-Bold.ttf"

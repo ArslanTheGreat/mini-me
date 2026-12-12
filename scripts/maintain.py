@@ -213,6 +213,20 @@ def listener_health(root: Path) -> str | None:
     return None
 
 
+OPTIONAL_LIBRARIES = {"PIL": "Pillow"}
+
+
+def missing_optional_libraries() -> list[str]:
+    """Name the optional libraries this machine lacks, so a skipped test is not read as a failed one."""
+    missing: list[str] = []
+    for module, name in OPTIONAL_LIBRARIES.items():
+        try:
+            __import__(module)
+        except ImportError:
+            missing.append(name)
+    return missing
+
+
 def parse_test_count(output: str) -> int:
     matches = [int(value) for value in TEST_COUNT_RE.findall(output)]
     if not matches:
@@ -441,6 +455,15 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.tests is not None and args.tests <= 0:
         parser.error("--tests must be positive")
+
+    missing = missing_optional_libraries()
+    if missing:
+        print(
+            f"maintain: optional library missing: {', '.join(missing)} "
+            "- any test that needs it stops at import, so read those as a missing library, not as broken code. "
+            "Install it with: pip install --user " + " ".join(name.lower() for name in missing),
+            file=sys.stderr,
+        )
 
     try:
         count = args.tests if args.tests is not None else run_tests()
