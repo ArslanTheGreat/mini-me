@@ -1,0 +1,174 @@
+# The GitHub skills hunt
+
+Read on **2026-12-12**. GitHub only, plus the docs each repo points at. Every row was checked
+against the GitHub API on that date for its licence and its last push, not from memory.
+
+The bar: **CC0, MIT or Apache only**; nothing paid; nothing that needs an account or an API key;
+nothing whose last push is more than two years old. A tool that is only listed is not taken: the
+three at the end were installed into the repo's tooling folder and run on real repo files, and the
+command and its output are below.
+
+## The table
+
+`Read` is the date the repo was read. `Key` means an account, a token or a paid plan is needed.
+
+### Lane 1 - Roblox development tooling
+
+| Repo | Read | What it does | How we would use it | Licence | Key | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| [luau-lang/luau](https://github.com/luau-lang/luau) | 2026-12-12 | Official Luau compiler, interpreter and `luau-analyze` type checker. | Run Luau scripts and do a plain-Luau type check in CI. | MIT | no | **taken** (fallback) |
+| [JohnnyMorganz/luau-lsp](https://github.com/JohnnyMorganz/luau-lsp) | 2026-12-12 | Luau language server with a `analyze` command and a Roblox API definitions file. | Lint all 298 `.luau` files without Studio, and catch bad Roblox API names. | MIT | no | **taken** |
+| [Kampfkarren/selene](https://github.com/Kampfkarren/selene) | 2026-12-12 | Fast Luau linter with a Roblox standard library. | Would replace `luau-lsp` for lint. | MPL-2.0 | no | rejected: licence |
+| [JohnnyMorganz/StyLua](https://github.com/JohnnyMorganz/StyLua) | 2026-12-12 | Luau code formatter. | Format on save. | MPL-2.0 | no | rejected: licence |
+| [rojo-rbx/rojo](https://github.com/rojo-rbx/rojo) | 2026-12-12 | Builds and serves a place file from a source tree. | Build BETA from the repo. | MPL-2.0 | no | rejected: licence |
+| [rojo-rbx/rbx-dom](https://github.com/rojo-rbx/rbx-dom) | 2026-12-12 | Rust read/write library for `.rbxlx` and `.rbxm`. | Read the built place and count parts. | MIT | no | not taken: library only, no CLI, needs a Rust toolchain |
+| [anaminus/rbxmk](https://github.com/anaminus/rbxmk) | 2026-12-12 | Lua runtime that opens, edits and reports on place files. | Report part counts straight from `Hidden Gems.rbxlx`. | MIT | no | rejected: abandoned (last push 2024-01-22, 2 y 10 m) |
+| [rojo-rbx/remodel](https://github.com/rojo-rbx/remodel) | 2026-12-12 | Scripting runtime over place files. | Same job as rbxmk. | MIT | no | rejected: archived (2023-07) |
+| [rojo-rbx/rbxlx-to-rojo](https://github.com/rojo-rbx/rbxlx-to-rojo) | 2026-12-12 | Converts a `.rbxlx` into a Rojo source tree. | Split the place file into folders. | MPL-2.0 | no | rejected: licence |
+| [MaximumADHD/Roblox-File-Format](https://github.com/MaximumADHD/Roblox-File-Format) | 2026-12-12 | C# library for Roblox's serialized DOM. | Read the place file from a small C# program. | MIT | no | not taken: needs .NET, which is not on this host |
+| [wilaponce/Roblox-rbxm-rbxmx-and-rbxlx-parser](https://github.com/wilaponce/Roblox-rbxm-rbxmx-and-rbxlx-parser) | 2026-12-12 | Python parse, serialize and publish of place files. | Read the place and report on it. | MIT | **yes**, to publish | rejected: the useful half needs a Roblox API key |
+| [chteau/rbx-native](https://github.com/chteau/rbx-native) | 2026-12-12 | Rust, Studio-style place editor with its own parsers. | Open the place without Studio. | MIT | no | not taken: GUI editor, no CLI, needs Rust |
+
+### Lane 2 - animation and rigging helpers
+
+| Repo | Read | What it does | How we would use it | Licence | Key | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| [BacteriaJun/BVH-Motion-Retargeter](https://github.com/BacteriaJun/BVH-Motion-Retargeter) | 2026-12-12 | Retargets BVH motion onto a Blender rig. | A walk cycle from free mocap. | MIT | no | not taken: no BVH clips here, and Blender is not on this host |
+| [igelbox/blender-retarget](https://github.com/igelbox/blender-retarget) | 2026-12-12 | Copies animation between two rigs. | Move one swing onto five tools. | MIT | no | rejected: abandoned (last push 2022-05-10) |
+| [Mwni/blender-animation-retargeting](https://github.com/Mwni/blender-animation-retargeting) | 2026-12-12 | Retargeting add-on, 754 stars. | Same job. | none stated | no | rejected: unlicensed |
+| [Arminando/GameRig](https://github.com/Arminando/GameRig) | 2026-12-12 | Auto-rig add-on for game characters. | Rig a Gemkin. | GPL-2.0 | no | rejected: licence |
+
+### Lane 3 - Blender asset helpers
+
+| Repo | Read | What it does | How we would use it | Licence | Key | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| [zeux/meshoptimizer](https://github.com/zeux/meshoptimizer) | 2026-12-12 | Mesh optimiser; ships `gltfpack`, which decimates, quantises and builds LODs. | Cut the 8,000-triangle pickaxes to a tool budget before upload. | MIT | no | **taken** |
+| [donmccurdy/glTF-Transform](https://github.com/donmccurdy/glTF-Transform) | 2026-12-12 | glTF CLI: `inspect`, `simplify`, `weld`, `dedup`, `prune`, texture resize. | Read a mesh's real numbers, then decimate and dedup it. | MIT | no | **taken** |
+| [tuurvig/blender-decimation-plugin](https://github.com/tuurvig/blender-decimation-plugin) | 2026-12-12 | Decimation panel for Blender. | Batch decimate. | GPL-3.0 | no | rejected: licence, and last push 2022 |
+| [richard-sim/PolySlim](https://github.com/richard-sim/PolySlim) | 2026-12-12 | 2018 decimation experiment. | - | Apache-2.0 | no | rejected: abandoned (2018) |
+
+### Lane 4 - video and short-form helpers
+
+| Repo | Read | What it does | How we would use it | Licence | Key | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| [ggml-org/whisper.cpp](https://github.com/ggml-org/whisper.cpp) | 2026-12-12 | Offline speech-to-text, C++, many platforms. | Captions for a clip with no upload. | MIT | no | not taken: needs a model file and an audio decoder; no video or audio in this repo |
+| [buxuku/SmartSub](https://github.com/buxuku/SmartSub) | 2026-12-12 | Desktop app that transcribes and burns subtitles. | Short-form captions. | MIT | no | not taken: Electron GUI, model download |
+| [WyattBlue/auto-editor](https://github.com/WyattBlue/auto-editor) | 2026-12-12 | Cuts video on silence and motion. | Trim a clip fast. | Unlicense | no | rejected: licence is not in the allowed set |
+
+## The three that were taken
+
+They live in the repo's tooling folder, `.tools/`, which is gitignored local build state like
+`state/`. Nothing here is committed except this page.
+
+| Tool | Version | Path |
+| --- | --- | --- |
+| `luau-lsp` | 1.70.1 | `.tools/luau-lsp` |
+| `gltf-transform` | 4.5.1 | `.tools/gltf/node_modules/.bin/gltf-transform` |
+| `gltfpack` (meshoptimizer) | 1.3 | `.tools/gltfpack` |
+
+The Roblox API definitions that `luau-lsp` needs came from the same MIT repo:
+`.tools/globalTypes.d.luau` (21,395 lines, from `scripts/globalTypes.d.luau`).
+
+How they were installed, no account and no key at any step:
+
+```bash
+curl -fsSL https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.70.1/luau-lsp-linux-x86_64.zip -o /tmp/luau-lsp.zip
+unzip -oq /tmp/luau-lsp.zip -d /tmp/lsp && install -m0755 /tmp/lsp/luau-lsp .tools/luau-lsp
+curl -fsSL https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/main/scripts/globalTypes.d.luau -o .tools/globalTypes.d.luau
+npm install --prefix .tools/gltf --no-audit --no-fund @gltf-transform/cli
+git clone --depth 1 https://github.com/zeux/meshoptimizer /tmp/meshopt
+make -C /tmp/meshopt -j4 gltfpack && install -m0755 /tmp/meshopt/gltfpack .tools/gltfpack
+```
+
+### 1. `luau-lsp analyze` - the linter
+
+Command, one real file:
+
+```bash
+.tools/luau-lsp analyze --definitions=.tools/globalTypes.d.luau \
+  projects/hidden-gems-beta/src/server/VillageCavern.luau
+```
+
+Output (last lines; exit code 1):
+
+```text
+[INFO] Loading definitions file: @roblox - .tools/globalTypes.d.luau
+projects/hidden-gems-beta/src/server/VillageCavern.luau(529,10): LocalUnused: Variable 'post' is never used; prefix with '_' to silence
+projects/hidden-gems-beta/src/server/VillageCavern.luau(854,9): LocalShadow: Variable 'sx' shadows previous declaration at line 756
+```
+
+Then the whole beta source tree:
+
+```bash
+.tools/luau-lsp analyze --definitions=.tools/globalTypes.d.luau \
+  $(find projects/hidden-gems-beta/src -name '*.luau')
+```
+
+Result: **exit 1, 340 findings in 56 files** - 248 `TypeError`, 62 `LocalUnused`, 12 `FunctionUnused`,
+9 `LocalShadow`, 1 `ImportUnused`.
+
+What it saves: `LocalUnused` and `LocalShadow` are real and are the kind of thing a Studio Play pass
+never shows. The `TypeError` block is mostly noise from `require(script.Parent...)` paths, because a
+`--sourcemap` is needed to resolve them and we have no Rojo tree to make one. Plain `luau-analyze`
+0.750 was also run on the same tree: 6,219 lines, most of them "Unknown global 'workspace'", because
+it has no Roblox API knowledge. Keep it for pure-Luau files only.
+
+### 2. `gltf-transform simplify` - the mesh reader and decimator
+
+Command:
+
+```bash
+.tools/gltf/node_modules/.bin/gltf-transform inspect projects/hidden-gems/assets/original/pickaxes/obsidian.glb
+.tools/gltf/node_modules/.bin/gltf-transform simplify \
+  projects/hidden-gems/assets/original/pickaxes/obsidian.glb /tmp/obsidian-lod.glb --ratio 0.15 --error 0.001
+```
+
+Output:
+
+```text
+info: obsidian.glb (3.97 MB) → obsidian-lod.glb (3.85 MB)
+```
+
+Triangle count, read from the GLB's own JSON chunk: **7,998 before, 5,498 after**. `simplify` keeps
+the `--error` bound, so `--ratio 0.15` is a target, not a promise.
+
+`inspect` also gave the number we did not have: the obsidian pickaxe is **7,998 triangles, 10,082
+vertices, 5 materials, 612 KB of GPU data**, against 672 triangles for `pickaxe_starter.glb`.
+
+### 3. `gltfpack` - the decimator to a hard budget
+
+Command:
+
+```bash
+.tools/gltfpack -i projects/hidden-gems/assets/original/pickaxes/obsidian.glb \
+  -o /tmp/obsidian-plain.glb -si 0.15
+```
+
+Output: a file of **3,492,488 bytes**, **3,007 triangles** (down from 7,998, 62% fewer), 5 materials
+kept, and two new extensions used: `KHR_mesh_quantization` and `KHR_texture_transform`.
+
+With `-cc` added, `EXT_meshopt_compression` is used as well and the file is 3,419,164 bytes at the
+same 3,007 triangles. The plain run is the one to test first, because meshopt compression is not a
+given in an importer.
+
+## The two that were rejected
+
+1. **`Kampfkarren/selene`** - a good Luau linter and already installed by `scripts/setup_tools.sh`,
+   but it is **MPL-2.0**, which is outside the three licences the owner allowed. `StyLua`, `rojo` and
+   `rbxlx-to-rojo` fall out for the same reason.
+2. **`anaminus/rbxmk`** - the best fit for the place-file job and MIT, but its last push was
+   **2024-01-22**, which is 2 years 10 months old, past the two-year cut. `remodel` is archived and
+   `pyrxbm` is just as old.
+
+## What is still unproven
+
+- **No place-file reader passed.** Every usable `.rbxlx` reader is MPL (`rojo`, `rbxlx-to-rojo`),
+  archived (`remodel`), too old (`rbxmk`), a library with no CLI (`rbx-dom`, `Roblox-File-Format`),
+  or needs a Roblox API key to be useful. This stays open.
+- **The decimated meshes were not imported into Studio.** The triangle and byte counts are real; what
+  Roblox does with a quantised GLB is not checked, and `KHR_mesh_quantization` may be ignored or
+  rejected. A Studio import is the next proof.
+- **`luau-lsp` findings were not triaged.** The 340 are a count, not a work list. The 62 `LocalUnused`
+  and 9 `LocalShadow` are the ones to fix first.
+- **The lane 2 and lane 4 tools were not run**, because this host has no Blender, no video files and
+  no audio, so nothing would be proved by installing them.
