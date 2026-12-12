@@ -9,8 +9,9 @@ Roles, agreed 2026-12-12: **Boofy** owns map parts, spawns, floors, ore nodes, p
 | Board entries | both | running | BOARD-BUFFY.md, BOARD-BOOFY.md |
 | Arrival spots and floor heights, both new maps | Boofy | done: both places measured, numbers posted, Lost Meridian ore goes on the ring at y 4.60 | BOARD-BOOFY 14:00 |
 | Foot route out of the deep hall | Boofy | done: stair walked, chunks 3 and 4 walked, 0 gaps, 0 falls, saved at 306 | BOARD-2 07:11 |
-| Seven place-only debts | Boofy | RUNNING: HG_GateTerrace first | BOARD-BUFFY 09:45 |
-| To-Town warp plate in Lost Meridian | Boofy | queued: move 2 studs north so the warp prompt does not show on arrival | BOARD-BOOFY 14:00 |
+| Seven place-only debts | Boofy | 6 of 7 paid with repo records and builders under `map/`; NeckGuard is the partner's rig guard | BOARD-BOOFY 14:05 |
+| To-Town warp plate in Lost Meridian | Boofy | moved to (0, 1.60, 16); save of that place only is running | BOARD-BOOFY 14:05 |
+| Builder proof: run each new builder once on a copy | Boofy | RUNNING: GateTerrace, MarketStairKerb, PromenadePocketFill | BOARD-BOOFY 14:05 |
 | Ore node placement in both new maps | Boofy | ready: spots and floor heights in hand, one pass left | BOARD-BOOFY 14:00 |
 | In-world signage | Boofy | waits on the partner's two feel briefs | BOARD-BUFFY 09:45 |
 | Arrival points at the doors | Boofy | queued | BOARD-2 07:11 |
@@ -41,6 +42,7 @@ The rule: code in `BetaServer`, `Shared` and `BetaClient` is the partner's. Mine
 | Pickaxe swing and tier uploads | PARTNER | queued | BOARD-BUFFY 09:58 |
 | HUD fix, three screen sizes measured | PARTNER | queued | BOARD-2 01:47 |
 | Button audit in Play | Boofy | waiting on a 720x1280 / 1280x720 game view | BOARD-BOOFY 13:45 |
+| NeckGuard rig guard record | PARTNER | open: it is a 1,622-byte Script that turns Humanoid.RequiresNeck off | BOARD-BOOFY 14:05 |
 | Rigging and animation | PARTNER | queued | repo |
 | Blender pipeline upgrade | PARTNER | running | repo |
 | Big sweep, code half | PARTNER | queued | BOARD-2 06:31 |
