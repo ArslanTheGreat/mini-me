@@ -26,17 +26,27 @@ job; no test rigs counted as proof. The owner's standing rules are one row each 
 
 ## NOW
 
-**The town clean-up is saved (pass 142, version 364), with three jobs left over.** Counts are in
-`captures/p142/TOWN-CLEAN.md`: 35 floating models of which **0** are true floor props, 1 floating tree
-(seated, saved), **8 of 9 NPCs 3 studs off the floor**, 2 buildings with seams (`Shift House` 6,
-`HG_CuttingHouse` 5 and 1.70 up), 7,184 coplanar slab pairs, 0 empty textures, **20 invisible walls**
-(colliders off, saved; 29 at runtime). Left over, in this order:
+**The three leftovers are done and saved (pass 143, versions 365, 366, 367); the next item is W02 and
+W03.** Counts are in `captures/p143/LEFTOVERS.md`.
 
-1. **The rebuild**, so the `People.luau` measured-floor fix reaches the place and the 8 people stand
-   on the street.
-2. **`HG_CuttingHouse`**: seat it and close its 5 seams; then `Shift House`, 6 seams.
-3. **The floor pairs**: find the ones that really flicker (a still from each candidate) and lift one
-   of each pair by 0.02.
+Done: the NPC floor fix is **in the place** (module patched in Edit, 6 of 9 people at gap 0.00, floor
+0.03 and 6.00 measured); `HG_CuttingHouse` is set down (gap −0.30, was +1.70) by a measured floor in
+`CuttingHouse.luau`; 129 duplicate floor parts are deleted from 43 stacks, so the town's exact
+duplicate count is 0; the 35 patch pairs and 5,834 partial pairs are by design and left alone.
+
+W02 and W03 counted (Edit): W02 floating 1 (`LanternFungus` 2.4), trees 0, invisible 0, empty textures
+0, duplicates 0. W03 floating 7 (hanging lanterns and architraves, 8.4 to 60.0 up), trees 0, invisible
+0, empty textures 0, duplicates 0. Nothing fixed there yet.
+
+Next, in this order:
+
+1. **W02/W03 fixes**: look at the flagged lanterns by eye, then seat or delete. Their seam lists
+   (1,663 and 881 near-miss pairs, loose rule) must be re-cut with the strict rule first.
+2. **The 3 refused seams** on the cutting house: thin trim under 0.8 studs across the seam. Needs a
+   move, and a still either side.
+3. **The 5,834 partial floor pairs**: sample by eye, fix only a pair that shimmers.
+
+Card work is item 4 and **waits for the desk spec** (72 x 88, 16 px name). Do not start it.
 
 Then the 232 model names in NEXT 1.
 

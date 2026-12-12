@@ -314,7 +314,25 @@ function CuttingHouse.start()
 		-- the plaza deck stands about two studs above the ray hit, so the bench sits on the deck
 		y = best + 2.0
 	end
-	CuttingHouse.build(y)
+	local house = CuttingHouse.build(y)
+	-- Pass 143: the two-stud deck fudge above left the bench 1.70 studs in the air. The surface under
+	-- the house is measured now, and the whole house is set on it. A big gap is ignored, so a house
+	-- over a drop keeps the height its builder chose.
+	if house then
+		local cf, size = house:GetBoundingBox()
+		local drop = RaycastParams.new()
+		drop.FilterType = Enum.RaycastFilterType.Exclude
+		drop.FilterDescendantsInstances = { house }
+		drop.IgnoreWater = true
+		local hit = workspace:Raycast(Vector3.new(cf.X, cf.Y + size.Y / 2 + 1, cf.Z), Vector3.new(0, -60, 0), drop)
+		if hit then
+			local gap = (cf.Y - size.Y / 2) - hit.Position.Y
+			if math.abs(gap) > 0.15 and math.abs(gap) < 4 then
+				house:PivotTo(house:GetPivot() - Vector3.new(0, gap, 0))
+				print(string.format("[Cutting] house set down %.2f onto the plaza", gap))
+			end
+		end
+	end
 end
 
 return CuttingHouse

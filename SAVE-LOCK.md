@@ -8,6 +8,7 @@ EXPIRES: 2026-12-13 00:10 local
 NOTE: pass 140 pushed the arm swing and ran save_place; the place answered "no unsaved changes"
 (TeamCreate already held the pushed source), so no new version came from this pass. The other side's
 v364 clean-up save is the current version. The lock is kept, as asked, and frees itself at the expiry.
+Pass 143 already saved v365, v366 and v367 under its own lock, gate ACK three times.
 
 Rules:
 - Before you save, write your name, the time, and an expiry 20 minutes ahead. If the lock is held by the other side and not expired, do not save: wait, or ask on the board.
