@@ -25,6 +25,12 @@ save waits for the save lock in `SAVE-LOCK.md`; one real proof per job; no test 
 split, varied skin tones, and an R15 rig that actually walks. First step is the read-only
 measurement - who exists, where, what rig, what colours - then the look, then the walk.
 
+Started 12 Dec 2026. Baseline read live from BETA, written to `captures/p140/NPC-LOOK-BASELINE.md`:
+11 NPCs, all R15 with an `Animate` script and 15 `AnimationConstraint` joints, but **0 of 11 reach a
+60% dominant colour** (27% to 59%) and only 5 head colours across the 11. Next: name each signature
+piece, write the palettes, recolour with the joints untouched, then Play and watch
+`Person_walker_one` walk.
+
 ## NEXT
 
 1. **Save both maps with a before-and-after diff.** Blocked: the save lock belongs to the build chat
