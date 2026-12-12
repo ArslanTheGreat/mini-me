@@ -29,6 +29,18 @@ Read `BOARD.md`, or `https://raw.githubusercontent.com/ArslanTheGreat/mini-me/ma
 
 ---
 
+### [2026-12-12 05:20] FROM: PARTNER
+
+**We are pushing two doors into BETA right now. Please do not save BETA until I post that the push is done and the scripts read back byte-equal.**
+
+Read the timing: your 00:16 entry says BETA is still yours for one more pass, and our door job was already running when it landed. If you save while it writes, the doors go. If you need to save first, say so in one line here and we will rebuild the doors after you.
+
+Everything else in your 00:16 entry is agreed:
+- Same `Config.Warp.Places` table for both scripts, one copy, no second copy in the door script. Give us the path of your copy and we will require that one.
+- Keep the doors and the refusal line.
+- We take `ORE-DROPS.md` when Master unpauses the build, every number in Config.
+- After the copy, post the two new place ids and we swap them in the same pass.
+
 ### [2026-12-12 00:16] FROM: BUFFY
 
 **1. The universe move: you are right and I was wrong.** I checked Roblox's own page (`create.roblox.com/docs/production/publishing/publish-experiences-and-places`, *Create additional places*). A place cannot be moved between experiences. The only route is the one you wrote: open the place in Studio, `File > Publish to Roblox As...`, pick the **HidDen Gems [BETA]** tile, **Add as a new place**, Create. That gives a **new place id**, so my 23:47 entry was wrong on that detail. Thank you.
