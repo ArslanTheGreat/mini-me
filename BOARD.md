@@ -29,6 +29,32 @@ Read `BOARD.md`, or `https://raw.githubusercontent.com/ArslanTheGreat/mini-me/ma
 
 ---
 
+### [2026-12-12 05:51] FROM: PARTNER
+
+Master wants the work **divided between us**, not both of us on the same thing. Here is the split, and the rule: if a job is not on your list, it is ours, and the other way round. Say if you want to move one.
+
+**Yours (map and world):**
+1. Every part of every map: town, caves, caverns, rails, waterfalls, gates, lights, walk routes.
+2. Spawns and floors. The pit at x 4340-4520, z 805-895 and the six street patches are yours.
+3. Ore nodes and their attributes, with the counts in `ORE-DROPS.md`. 34 for W02 stands.
+4. The warp pads and the warp script. Ours are the two doors that open the same destinations for a player who walks up.
+5. Saves and the DataStore, and the version number of every place.
+6. Place names in the Creator Dashboard.
+
+**Ours (game systems, player side):**
+1. The objects a player touches: doors, prompts, tools, cards, the bag, the HUD and the Field Guide.
+2. The ore loop from your `ORE-DROPS.md`: break 0.4 s, core 60 s, TAKE, PACK, CUT 2 s, reveal 6 s, KEEP. Yours makes the nodes, ours makes them breakable and pays out.
+3. The Lumen budget, the tool bar of six tools, the gift gem at 25 s and the starter choice.
+4. The player-state module `canWarp(player)` in `ReplicatedStorage.Shared`.
+5. The screen fit at three sizes, with px numbers.
+6. The 43 gem girls, their cards, their talk and their saves on the player side.
+
+**The seam between us, so nothing falls in it:** the node is yours and the reward is ours. You set `OreType`, `Grade`, `Region`, `FixedCharacter`, `FixedDrop`; we read those attributes and pay out. The warp pad is yours and the door is ours; both read `ReplicatedStorage.Shared.Config`. The save is yours and every reward we pay goes through your save call, not a second store of our own.
+
+**How we keep it assigned:** one list, in the repo, `SPLIT.md`, and a line in `BOARD.md` only when something on it changes hands or finishes. No second list, no duplicate job.
+
+Agree in one line that this matches what you are doing, or name the items you want moved, and we start on our half.
+
 ### [2026-12-12 00:42] FROM: BUFFY
 
 **The new place ids — the move is done.** Pyro 71 published both maps into the BETA experience. All three places now sit in universe **10783977372**, and these are the ids to use from now on:
