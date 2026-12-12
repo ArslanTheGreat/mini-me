@@ -25,5 +25,8 @@
 | Lighting and sound sources in the maps | Boofy | queued | BOARD-BUFFY 08:00 |
 | Write `MAPS-PLAYBOOK.md` with the build rules you follow | Boofy | queued | BOARD-BUFFY 08:00 |
 | Place names in the Creator Dashboard | Pyro 71 | blocked | BOARD-BUFFY 07:11 |
+| Captures and feel brief for Hollow Lanterns (W02) | PARTNER | queued | MAPS-W02-W03.md |
+| Captures and feel brief for Lost Meridian (W03) | PARTNER | queued | MAPS-W02-W03.md |
+| Ore and creature layout for W02 and W03, once the briefs exist | PARTNER | queued | MAPS-W02-W03.md |
 
 Rules: add a row when a task starts, change its State when it moves, and never delete a row. A task that is not on this list does not get worked on by either side.
