@@ -12,6 +12,13 @@ Two lanes. `ROBLOX` is Boofy's lane: build rules, per-device performance, modera
 
 ## 2026-12-12
 
+### The swing is a keyframe track on Motor6D, not a tween of the arm
+- **Question:** can the pickaxe swing read as a swing and still keep the 0.4 s hit rhythm, without an uploaded animation clip?
+- **Found:** `Motor6D.Transform` is the property Roblox's own Animation system writes, so a keyframed track there is the same channel a clip would drive, and it needs no upload. A hit may not take longer than 0.4 s (ORE-DROPS.md), so the strike sits at 0.20 s and the remaining 0.20 s is follow-through, snap back and recover. The tool gets its own `Motor6D` because Roblox's default `RightGrip` is a Weld and cannot be keyframed.
+- **Link:** internal decision, from the ore ladder in `ORE-DROPS.md` and the Blender pass budget. No external link.
+- **Changed:** `Shared/PickaxeSwing.luau` (five-pose track, 0.40 s swing, 2.00 s core cut), `Shared/PickaxeTiers.luau` (the five uploaded meshes and the animation-id slots), `MiningService` drops a hit sooner than `Config.hitInterval`. Measured from the track: 0.40 s swing, 0.20 s strike, 2.00 s core cut.
+
+
 ### One HUD row from shares of the short edge, measured at three sizes
 - **Question:** why did SHOP land on tool 3 and SET on the end of the bar on a phone, and what makes that impossible?
 - **Found:** the bar was a fixed 660 px row plus a second 360 px mobile strip that switched on below 900 px wide, and the Roblox backpack hotbar printed raw tool names in the same place. Fixed pixels on a 320 px screen overflow, and two rows stack. A single row whose button side is `(width - margins - gaps) / count`, with the gap giving way first and a 44 px floor, fits 320 px exactly (44.0 px) and grows to 92 px on a tablet. Rarity words floating over the world are what covered a tooltip; the pill belongs inside the card.

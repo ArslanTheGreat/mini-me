@@ -8,6 +8,15 @@ local Players = game:GetService("Players")
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui")
 
+-- Third person only: a fixed minimum zoom keeps the camera off the eyes, so there is no first-person view
+-- and no right-mouse zoom that could put the pickaxe through the lens.
+player.CameraMode = Enum.CameraMode.Classic
+player.CameraMinZoomDistance = 8
+player.CameraMaxZoomDistance = 12
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local PickaxeSwing = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeSwing"))
+
 local hud = Instance.new("ScreenGui")
 hud.Name = "HG_Pick"
 hud.ResetOnSpawn = false
@@ -106,7 +115,7 @@ local function build(char, tier)
 	end
 	local look = lookFor(tier)
 	local model = Instance.new("Model")
-	model.Name = "HG_Pickaxe"
+	model.Name = "Pickaxe welded"
 
 	local handle = part("Handle", Vector3.new(0.24, 2.5, 0.24), look.handle, Enum.Material.Wood)
 	handle.CFrame = (hand :: BasePart).CFrame * CFrame.new(0, -0.9, -0.15) * CFrame.Angles(math.rad(-8), 0, math.rad(6))
@@ -155,9 +164,15 @@ local function refresh()
 		print("[Pick] no pickaxe equipped: no model, one line of text")
 		return
 	end
-	-- Pass 109: a real Tool named HG_Pickaxe owns the model now (handle part, grip, welded head). The welded
-	-- client copy would sit on top of it, so it stays off while the Tool is there.
-	local tool = char:FindFirstChild("HG_Pickaxe")
+	-- Pass 109: a real Tool owns the pickaxe now (a MeshPart Handle from the tier table). The welded client
+	-- copy would sit on top of it, so it stays off while the Tool is there. Found by attribute, not by name.
+	local tool = nil
+	for _, child in ipairs(char:GetChildren()) do
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+			tool = child
+			break
+		end
+	end
 	if tool and tool:IsA("Tool") then
 		clear()
 		notice.Visible = false
@@ -182,5 +197,37 @@ task.spawn(function()
 		end
 	end
 end)
+
+-- Pass 124: the pickaxe gets its own Motor6D channel on equip, and the idle sway starts, so the blade is
+-- never a dead prop. The swing itself is played by MineLifeClient through the same module.
+local function attachSwing(tool)
+	local char = player.Character
+	if not char or not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
+		return
+	end
+	PickaxeSwing.attach(tool, char)
+	PickaxeSwing.idle(char)
+	print(string.format("[Pick] %s equipped: mesh %s, swing track %0.2f s, idle sway on",
+		tool.Name, tostring(tool:GetAttribute("MeshId")), PickaxeSwing.length("swing")))
+end
+
+local function watchTools(char)
+	for _, child in ipairs(char:GetChildren()) do
+		if child:IsA("Tool") then
+			attachSwing(child)
+		end
+	end
+	char.ChildAdded:Connect(function(child)
+		if child:IsA("Tool") then
+			task.wait(0.1)
+			attachSwing(child)
+		end
+	end)
+end
+
+if player.Character then
+	watchTools(player.Character)
+end
+player.CharacterAdded:Connect(watchTools)
 
 return "PickaxeClient ready"

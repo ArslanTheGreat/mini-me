@@ -80,8 +80,12 @@ local holder = nil
 local function nodeState(model)
 	local s = state[model]
 	if not s then
-		s = { hits = {}, respawnAt = 0 }
+		-- lastHit is the ORE-DROPS rhythm: one hit a player every 0.4 s on this seam
+		s = { hits = {}, respawnAt = 0, lastHit = {} }
 		state[model] = s
+	end
+	if not s.lastHit then
+		s.lastHit = {}
 	end
 	return s
 end
@@ -131,6 +135,14 @@ local function onPrompt(player, model)
 		Save.toast(player, 'This seam needs a ' .. (Config.picks[need] or 'better pick') .. '.')
 		return
 	end
+	-- ORE-DROPS.md: a hit every 0.4 s. A faster trigger is dropped, not queued, so three hits always
+	-- take three swings of the pickaxe and the third reads as the break.
+	local now = os.clock()
+	local last = s.lastHit[player.UserId] or -math.huge
+	if now - last < (Config.hitInterval or 0.4) then
+		return
+	end
+	s.lastHit[player.UserId] = now
 	local hits = (s.hits[player.UserId] or 0) + 1
 	s.hits[player.UserId] = hits
 	local needed = model:GetAttribute('Hits') or 2

@@ -23,6 +23,12 @@ Config.nodes = {
 	seam = { hits = 3, regrow = 75, pick = 1, linked = 3 },
 }
 
+-- ORE-DROPS.md, the ore ladder. A hit every 0.4 s is the break rhythm; 3 hits land the break; a core takes
+-- 2 s to cut. The code reads these, so a retune is one edit here.
+Config.hitInterval = 0.4
+Config.seamHits = 3
+Config.coreCutSeconds = 2.0
+
 -- Walk speed is the base every other speed is measured against.
 Config.walkSpeed = 16
 

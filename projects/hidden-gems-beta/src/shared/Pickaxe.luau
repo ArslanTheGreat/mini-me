@@ -13,6 +13,8 @@
 -- Every part is a Block, so the triangle count is honest: 12 triangles a part, counted from the same
 -- table the builder reads. No textures, no meshes, no uploads.
 
+local PickaxeTiers = require(script.Parent:WaitForChild("PickaxeTiers"))
+
 local Pickaxe = {}
 
 local PALETTE = {
@@ -72,18 +74,13 @@ local SHAPE = {
 local HAFT_SIZE = Vector3.new(0.10, 1.50, 0.10)
 local TIERS = { "timber", "dark", "vault" }
 
--- a number from the game (BETA_Pick) reads as a tier name
+-- a number from the game (BETA_Pick) reads as a tier key from the five-tier table
 function Pickaxe.tierFor(pick)
 	local n = tonumber(pick)
 	if not n or n < 1 then
 		return nil
 	end
-	if n >= 4 then
-		return "vault"
-	elseif n >= 2 then
-		return "dark"
-	end
-	return "timber"
+	return PickaxeTiers.forPick(n).key
 end
 
 function Pickaxe.tiers()
@@ -124,45 +121,50 @@ local function part(parent, name, size, cf, colour, material)
 end
 
 -- One Tool per call. The Handle is the haft and is the Grip part, so the head travels with the hand.
+-- The pickaxe as a Tool whose Handle is the uploaded v2 mesh. One MeshPart, so what you carry is the same
+-- mesh the Blender pass measured, and the display name on screen is `name`, never an instance key.
 function Pickaxe.build(tier)
-	local name = SHAPE[tier] and tier or "timber"
-	local pal = PALETTE[name]
-	local shape = SHAPE[name]
+	local record = PickaxeTiers.byKey(tier) or PickaxeTiers.tiers[1]
+	local meshId = record.mesh
 
 	local tool = Instance.new("Tool")
-	tool.Name = "HG_Pickaxe"
+	tool.Name = record.name
+	-- internal identity, so code never has to match on a display name
+	tool:SetAttribute("ToolId", "pickaxe")
 	tool.RequiresHandle = true
 	tool.CanBeDropped = false
-	tool.ToolTip = string.format("%s pickaxe", name)
-	tool:SetAttribute("Tier", name)
-	tool:SetAttribute("Heritage", name)
+	tool.ToolTip = record.name
+	tool:SetAttribute("Tier", record.key)
+	tool:SetAttribute("Heritage", record.key)
 	tool:SetAttribute("Reach", 10)
-	tool:SetAttribute("Cooldown", shape.cooldown)
-	tool:SetAttribute("Triangles", Pickaxe.triangles(name))
+	tool:SetAttribute("Cooldown", PickaxeTiers.HIT_INTERVAL)
+	tool:SetAttribute("Triangles", record.tris)
+	tool:SetAttribute("MeshId", meshId)
 
-	-- the haft: this is the one part named exactly Handle
-	local handle = part(tool, "Handle", HAFT_SIZE, CFrame.new(0, 0, 0), pal.haft, Enum.Material.Wood)
-	handle:SetAttribute("IsHandle", true)
-
-	for _, spec in ipairs(shape.parts) do
-		local p = part(tool, spec.name, spec.size, CFrame.new(spec.at), pal[spec.key],
-			if spec.name == "Head" or spec.name == "Spike" then Enum.Material.Metal else Enum.Material.SmoothPlastic)
-		local weld = Instance.new("WeldConstraint")
-		weld.Part0 = handle
-		weld.Part1 = p
-		weld.Parent = p
+	if meshId and meshId > 0 then
+		local mesh = Instance.new("MeshPart")
+		mesh.Name = "Handle"
+		mesh.MeshId = "rbxassetid://" .. tostring(meshId)
+		mesh.Size = Vector3.new(0.5, 1.15, 0.51) * record.scale
+		mesh.CFrame = CFrame.new(0, 0, 0)
+		mesh.Anchored = false
+		mesh.CanCollide = false
+		mesh.CanQuery = false
+		mesh.CanTouch = false
+		mesh.Massless = true
+		mesh.Material = Enum.Material.Metal
+		mesh.TopSurface = Enum.SurfaceType.Smooth
+		mesh.BottomSurface = Enum.SurfaceType.Smooth
+		mesh:SetAttribute("IsHandle", true)
+		mesh.Parent = tool
+		-- grip: the fist closes on the wrap, so the blade sits forward and slightly up
+		tool.Grip = CFrame.new(0, 0, 0) * CFrame.Angles(math.rad(-9), 0, 0) * CFrame.new(0, 0, -0.35 * record.scale)
+	else
+		-- no mesh id: the block build keeps the game playable
+		local pal = PALETTE[SHAPE[tier] and tier or "timber"]
+		local handle = part(tool, "Handle", HAFT_SIZE, CFrame.new(0, 0, 0), pal.haft, Enum.Material.Wood)
+		handle:SetAttribute("IsHandle", true)
 	end
-
-	-- grip: the handle sits just under the fist, and a small X tilt lifts the head so it points forward
-	-- and slightly up rather than dead flat.
-	tool.Grip = CFrame.new(0, -0.18, 0) * CFrame.Angles(math.rad(-9), 0, 0)
-
-	-- Roblox's own legacy swing. No upload: the default tool controller plays the built-in slash when a
-	-- tool carries a StringValue named toolanim with the value Slash.
-	local anim = Instance.new("StringValue")
-	anim.Name = "toolanim"
-	anim.Value = "Slash"
-	anim.Parent = tool
 
 	return tool
 end

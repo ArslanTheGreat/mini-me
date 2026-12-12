@@ -17,6 +17,7 @@ local ServerStorage = game:GetService("ServerStorage")
 
 local Tools = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Tools"))
 local Pickaxe = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Pickaxe"))
+local PickaxeTiers = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeTiers"))
 
 local ToolOwn = {}
 
@@ -32,10 +33,11 @@ local function retiredFolder()
 	return folder
 end
 
--- the name a tool of this id has when it is correct
-local function toolName(id)
+-- the name a tool of this id has when it is correct. The pickaxe carries the display name from the tier
+-- table, because that name is what the player reads on screen; identity is the ToolId attribute, not a key.
+local function toolName(id, player)
 	if id == "pickaxe" then
-		return "HG_Pickaxe"
+		return PickaxeTiers.forPick(player and player:GetAttribute("BETA_Pick")).name
 	end
 	return "HG_Tool_" .. id
 end
@@ -89,13 +91,12 @@ local function retireExtra(player, id, keep)
 	for _, holder in ipairs(holders(player)) do
 		for _, child in ipairs(holder:GetChildren()) do
 			if child ~= keep and child:IsA("Tool") then
-				local isMine = child.Name == toolName(id)
-					or (id == "pickaxe" and child.Name == "HG_Pickaxe")
+				local isMine = child.Name == toolName(id, player)
 					or (child:GetAttribute("ToolId") == id)
 				if isMine then
 					folder = folder or retiredFolder()
 					retired += 1
-					child.Name = toolName(id) .. "_retired_" .. tostring(retired)
+					child.Name = toolName(id, player) .. "_retired_" .. tostring(retired)
 					child.Parent = folder
 				end
 			end
@@ -107,7 +108,7 @@ end
 local function findOne(player, id)
 	for _, holder in ipairs(holders(player)) do
 		for _, child in ipairs(holder:GetChildren()) do
-			if child:IsA("Tool") and (child.Name == toolName(id) or child:GetAttribute("ToolId") == id) then
+			if child:IsA("Tool") and (child.Name == toolName(id, player) or child:GetAttribute("ToolId") == id) then
 				if not child.Name:find("_retired_") then
 					return child, holder
 				end
@@ -140,7 +141,7 @@ function ToolOwn.sync(player): string
 		end
 		local existing, holder = findOne(player, id)
 		local tool = nil
-		if existing and existing:GetAttribute("Tier") == tier and existing.Name == toolName(id) then
+		if existing and existing:GetAttribute("Tier") == tier and existing.Name == toolName(id, player) then
 			tool = existing
 			table.insert(lines, string.format("%s(%s)", id, tier))
 		else
@@ -174,7 +175,7 @@ function ToolOwn.equipped(player, id)
 	if not char then
 		return nil
 	end
-	local tool = char:FindFirstChild(toolName(id))
+	local tool = char:FindFirstChild(toolName(id, player))
 	if tool and tool:IsA("Tool") and not tool.Name:find("_retired_") then
 		return tool
 	end

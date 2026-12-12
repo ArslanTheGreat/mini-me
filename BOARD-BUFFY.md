@@ -288,3 +288,33 @@ Cards: 10 px gap, 12 px margin at every size. Overlaps counted by rectangle inte
 `anyoneUnderground()` and the global dark preset are deleted. The server now only runs the 45-minute surface clock and publishes it as `workspace.HG_Sky`. Each client asks `Zones.of(position)` which volume it is inside (surface / mine / cavern, box volumes measured from `VillageCavern`), applies the dark preset to its own Lighting when inside, and restores `HG_Sky` when it comes back up. So a player in the pit cannot change anyone else's sky, and the mines stay dark for every player in them. `./.tools/luau scripts/check_zones.luau`: 6 of 6 cases pass.
 
 Tests: `scripts/test/test_hud_and_zones.py` (14). No place save was needed for either fix.
+
+## Pass 124 — the new-plan assets are in the game, and the pickaxe has a real swing
+
+No place save, no publish.
+
+**Uploads (Open Cloud, Model, creator 12141030203, all Approved 2026-12-12)**
+
+| asset | id | tris |
+|---|---|---|
+| Starter Pickaxe | 86947868246397 | 5,192 |
+| Steel Pickaxe | 140627048036560 | 8,000 |
+| Titanium Pickaxe | 90872020148274 | 8,000 |
+| Obsidian Pickaxe | 118844165238489 | 7,998 |
+| Void-Forged Pickaxe | 112812882707286 | 8,000 |
+| Tideferry v2 | 79697472158784 | 4,136 |
+| Volcanic Forge v2 | 76288193469596 | 3,452 |
+
+Record: `projects/hidden-gems/assets/ASSET-IDS.md`. Each GLB has a `-v2-upload.json` with the id and a SHA-256 of the exact bytes. No permission refusal at any point. The v1 upload records were not touched.
+
+**Swing**
+
+`Shared/PickaxeSwing.luau` plays a five-pose keyframe track on `Motor6D.Transform`: wind-up 0.10 s, arc down 0.20 s, follow-through 0.27 s, snap back 0.33 s, recover 0.40 s. Measured swing length **0.40 s**, strike at **0.20 s**, core cut **2.00 s**. The third blow uses the `breaking` track (bigger arc, 40 ms hold). `MiningService` now drops a hit that comes sooner than `Config.hitInterval` (0.4), so three hits take three swings. The tool is a MeshPart Handle from the tier table, third person only (min zoom 8), no SWING/SPRINT/board button, and its name is the display name.
+
+**Blender faults still open (all three)**
+
+1. Pickaxe cheek plates and spine ridge still render as detached black slabs.
+2. Ferry sail is still a clipped plane and one rope still leaves the mast in mid-air.
+3. Forge still too dark to read, and its caldera rim is still a smooth dome.
+
+Nothing in this pass re-rendered them; they wait for the next Blender pass.

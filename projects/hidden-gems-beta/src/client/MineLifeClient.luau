@@ -119,6 +119,9 @@ end)
 -- Pass 90: no button on the game view. A tap anywhere in the world swings, a mouse click swings, and F
 -- swings on a keyboard. The handlers at the foot of this file already cover every one of those.
 -- The swing. The arc is drawn on this client only; the hit and the damage are on the server.
+local PickaxeSwing = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeSwing"))
+local PickaxeTiers = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeTiers"))
+
 local remotes = ReplicatedStorage:WaitForChild("MineLifeRemotes", 30)
 local canSwing = true
 local function arc()
@@ -151,7 +154,11 @@ local TOOL_TRAIL = {
 	Color3.fromRGB(176, 132, 242),
 	Color3.fromRGB(255, 255, 255),
 }
-local TOOL_GAP = { 0.62, 0.52, 0.44, 0.38, 0.32 }
+-- ORE-DROPS.md: one hit every 0.4 s while the player keeps swinging. Every tier shares the rhythm; the
+-- tier only changes the trail colour and the reach.
+local TOOL_GAP = { 0.4, 0.4, 0.4, 0.4, 0.4 }
+local HIT_INTERVAL = PickaxeTiers.HIT_INTERVAL
+local SEAM_HITS = PickaxeTiers.SEAM_HITS
 
 local function pickTier(): number
 	local p = player:GetAttribute("BETA_Pick")
@@ -161,29 +168,12 @@ local function pickTier(): number
 	return math.clamp(math.floor(p), 1, 5)
 end
 
--- a real third person swing: wind up, meet the seam, follow through
+-- a real third person swing: the keyframed track in Shared/PickaxeSwing writes the Motor6D animation
+-- channel (wind-up, arc down, follow-through, snap back, recover), so the whole arm is not tweened
 local function swingArm(breaking: boolean, trail: Color3)
 	local ch = player.Character
-	local arm = ch and (ch:FindFirstChild("RightUpperArm") or ch:FindFirstChild("Right Arm"))
-	local joint = arm and (arm:FindFirstChild("RightShoulder") or arm:FindFirstChild("Motor6D"))
-	if not joint or not joint:IsA("Motor6D") or joint.Name ~= "RightShoulder" then
-		return
-	end
-	local base = joint.C0
-	local windUp = base * CFrame.Angles(math.rad(-95), math.rad(12), math.rad(-18))
-	local strike = base * CFrame.Angles(math.rad(55), math.rad(-8), math.rad(10))
-	task.spawn(function()
-		joint.C0 = base
-		task.wait(0.01)
-		joint.C0 = windUp
-		task.wait(0.09)
-		joint.C0 = strike
-		if breaking then
-			task.wait(0.06)
-		end
-		task.wait(0.12)
-		joint.C0 = base
-	end)
+	local kind = if breaking then "breaking" else "swing"
+	PickaxeSwing.play(ch, kind)
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if root then
 		local trailPart = Instance.new("Part")
@@ -217,7 +207,15 @@ end)
 -- Pass 109: the pickaxe is a real Tool now, so the reach and the tier come off the tool itself.
 local function toolOnCharacter(): Instance?
 	local ch = player.Character
-	return ch and ch:FindFirstChild("HG_Pickaxe")
+	if not ch then
+		return nil
+	end
+	for _, child in ipairs(ch:GetChildren()) do
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+			return child
+		end
+	end
+	return nil
 end
 
 local function reachNow(): number
