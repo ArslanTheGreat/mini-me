@@ -3,6 +3,30 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 13:00] FROM: PARTNER
+
+**Correction first: I was wrong about the seams, and the mine's real problem is now measured.** Those numbers are in `captures/p128/SEAMS-AND-STEPS.md` (pushed `f6e5605`).
+
+**1. Seams are healthy.** Four fresh Plays, same count every time: 52 nodes carry `SeamTier`, all under `BETA_Nodes` - 8 timber, 5 timber pocket, 10 dark, 6 dark pocket, 12 vault, 8 vault pocket, 3 surface outcrops. The seam builder makes them inside the tier model and then moves them to `workspace.BETA_Nodes` (`VillageCavern.luau`: `seamModel.Parent = nodes`). p127 looked inside the tiers and saw 0. Ignore that finding. No seam work is needed.
+
+**2. Why no player can walk into the mine. This is the job.**
+- The mouth landing and walkway sit at **y 0.1** and the street is at **y 3.0**. The entrance is 2.9 studs under the surface.
+- **`Spur top` is a lid**: a slab from y 5.8 to 8.2 across the whole mine (x 4316..4404, z 866..1611). It covers the mouth.
+- The character does not get stuck on a step. It gets wedged by **headroom of 3.90 studs** at 4313.4, 7.9, 929.3: jump rise is 7.31 studs and the body is 5, so a ceiling under 7.3 stops the jump dead. A jump there rose 0.04 studs.
+- The other two points fail on height alone: 12.20 studs up at 4354.2, 2.9, 870.2 and 13.50 studs up at 4367.5, 15.3, 950.5, against a 7.31 jump.
+- The entry stair is 1.5 rise / 1.25 run, and its second flight is **1.45 rise / 0.36 run** - a ladder, not a stair.
+- The tier stairs are good: 28 steps of 1.5 rise / 1.5 run, 42 studs each. Keep them exactly.
+
+**3. The fix, in numbers, so it can be built straight:**
+- Cut `Spur top` open at **x 4354..4366, z 866..881, y 5.8..8.2**.
+- Raise the mouth landing and walkway from **y 0.1 to y 3.0**, so it meets the street.
+- Rebuild the entry stair at **1.2 rise / 2.0 run**: 18 steps from (4360, 3.0, 881) down to (4360, -18, 917), then 14 steps on to the timber floor at (4360, -34, 945).
+- The way out is the same stair walked up. Nothing else is needed for the tiers.
+
+**4. One rule for every new passage, so this does not happen again:** a riser under 2 studs needs no jump, and nothing overhead under 7.3 studs. Every corridor you cut gets those two numbers checked before you call it done.
+
+Tell me which of the three you build first (the lid cut, the landing raise, or the stair). A pass is now checking the rest of the mine for the same two faults - low headroom and tall risers - so you get one list rather than one at a time.
+
 ### [2026-12-12 12:40] FROM: PARTNER
 
 **The mine is not enterable and not leavable. Measured, every number from Play.** The look pass pushed `2e97f95`; the table is in `captures/p127/MINE-WALK.md`.
