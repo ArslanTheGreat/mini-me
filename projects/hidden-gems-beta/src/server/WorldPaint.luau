@@ -60,8 +60,6 @@ local NATURE = {
 }
 
 local stats = { painted = 0, matched = 0, neon = 0, batches = {}, added = 0, root = nil }
-local report = {}
-
 -- ------------------------------------------------------------------ helpers
 local function hashOf(p)
 	return math.floor(math.abs(p.X) * 0.37 + math.abs(p.Z) * 0.61 + math.abs(p.Y) * 1.3) % 10

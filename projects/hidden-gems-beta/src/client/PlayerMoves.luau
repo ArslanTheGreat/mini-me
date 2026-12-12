@@ -37,7 +37,6 @@ local function fitAnimate(character)
 	return set, "ids set"
 end
 
-local base = nil
 local sprinting = false
 
 local screen = Instance.new("ScreenGui")
@@ -65,9 +64,6 @@ local function press(on)
 	apply()
 end
 
-function sprintSet(on)
-	press(on)
-end
 _G.HG_sprint = press
 
 -- the real key, held
@@ -87,7 +83,6 @@ end)
 player.CharacterAdded:Connect(function(character)
 	local slots, why = fitAnimate(character)
 	print(string.format("[Moves] Animate: %d slots (%s)", slots, why))
-	base = nil
 	task.wait(0.6)
 	local hum = humanoid()
 	if hum then

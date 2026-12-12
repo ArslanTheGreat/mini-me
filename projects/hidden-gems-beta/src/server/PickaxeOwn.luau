@@ -4,7 +4,6 @@
 -- there is one place that can put two of the same tool on a player. The file stays because other passes and
 -- logs name it; nothing else should add ownership code here.
 
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ToolOwn = require(script.Parent:WaitForChild("ToolOwn"))
 
 local PickaxeOwn = {}

@@ -11,8 +11,6 @@
 --   arms and legs short and fat, mitten hands, tiny feet
 
 local RunService = game:GetService("RunService")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Roster = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Roster"))
 
 local Chibi = {}
 

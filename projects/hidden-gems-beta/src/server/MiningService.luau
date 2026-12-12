@@ -1,6 +1,5 @@
 -- The mining loop. Hit-based, per player, server owned.
 
-local Players = game:GetService('Players')
 local Shared = game:GetService('ReplicatedStorage').Shared
 local Config = require(Shared.Config)
 local Mining = require(Shared.Mining)
@@ -95,7 +94,7 @@ local function coin()
 end
 
 local function reward(player, model)
-	local profile = Save.profile(player)
+	Save.profile(player)
 	local kind = model:GetAttribute('Kind') or 'tier1'
 	local core = Mining.makeCore(kind, coin(), coin())
 	-- Pass 88: the miner owns the list, so the payout and the bench always agree.

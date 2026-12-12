@@ -27,7 +27,6 @@ folder.Parent = workspace
 -- floating cards live on their own parts, so they can trail and turn
 local cards = {} -- { part, gui, girlId, offset (CFrame), slot }
 
-local chibiModel = nil
 
 local function girlById(id)
 	for _, g in ipairs(state.girls) do
@@ -128,7 +127,7 @@ local function buildChibi(girl, big)
 	box("Chibi boot", 0.30, 0.16, 0.34, C.boot, -0.16, 0.10, 0.02)
 	box("Chibi boot", 0.30, 0.16, 0.34, C.boot, 0.16, 0.10, 0.02)
 	-- tunic, no chest shape: one slab, cream apron over slate
-	local body = box("Chibi body", 0.62, 0.56, 0.40, C.slate, 0, 0.62, 0)
+	box("Chibi body", 0.62, 0.56, 0.40, C.slate, 0, 0.62, 0)
 	box("Chibi apron", 0.40, 0.42, 0.06, C.cream, 0, 0.58, -0.21)
 	-- collar, her gem on it
 	box("Chibi collar", 0.64, 0.08, 0.42, C.cream, 0, 0.92, 0)
@@ -222,12 +221,8 @@ task.spawn(function()
 		local t = now - chibi.since
 		local bob, lean = poseFor(s, t, moving)
 		local hop = 0
-		local armUp = 0
 		if s == "Cheer" then
 			hop = math.abs(math.sin(t * 6)) * 0.22
-			armUp = 1
-		elseif s == "Wave" then
-			armUp = 0.7
 		elseif s == "Patrol" then
 			hop = math.abs(math.sin(t * 8)) * 0.04
 			lean = math.sin(t * 3) * 0.12

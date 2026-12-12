@@ -3,8 +3,6 @@
 -- Pass 68: the vault tier becomes a place, the surface seams get a reason to be there, and the ramp
 -- chain from the mouth is printed with the depth at each step.
 
-local Players = game:GetService("Players")
-
 local Vault = {}
 
 local M = Enum.Material

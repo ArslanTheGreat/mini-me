@@ -70,7 +70,6 @@ local function build(cf)
 			d.Massless = true
 		end
 	end
-	local weld = Instance.new("WeldConstraint")
 	model.PrimaryPart = deck
 	return model, deck
 end

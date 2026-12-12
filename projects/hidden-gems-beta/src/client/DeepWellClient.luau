@@ -116,7 +116,7 @@ ring.Size = UDim2.fromOffset(104, 104)
 ring.BackgroundTransparency = 1
 ring.Parent = art
 corner(ring, 60)
-local ringStroke = stroke(ring, 8, Color3.fromRGB(210, 180, 255))
+	stroke(ring, 8, Color3.fromRGB(210, 180, 255))
 
 local artTitle = label(art, "DEEP WELL", 34, UDim2.fromOffset(22, 18), Enum.Font.GothamBlack, Color3.fromRGB(255, 240, 210))
 artTitle.Size = UDim2.new(0.7, 0, 0, 40)

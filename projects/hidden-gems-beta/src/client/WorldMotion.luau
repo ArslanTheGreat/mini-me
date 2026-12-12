@@ -5,10 +5,8 @@
 -- own distance limit goes quiet. Water reads from 100 studs; plants, lanterns and seams only move
 -- near the player.
 
-local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
-local player = Players.LocalPlayer
 local camera = workspace.CurrentCamera
 
 local FX = workspace:FindFirstChild("WorldFX")

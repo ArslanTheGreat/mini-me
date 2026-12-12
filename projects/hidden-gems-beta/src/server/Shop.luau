@@ -5,7 +5,6 @@
 -- same line every other spend prints. Nothing here is a placeholder: the one item raises the pickaxe tier, and
 -- ToolOwn rebuilds the tool in the hand from that same number.
 
-local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shop = {}

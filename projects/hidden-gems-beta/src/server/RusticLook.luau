@@ -12,7 +12,6 @@
 --  * every new prop is decoration: CanCollide false, so nothing can block a walk line or a pad
 
 local Lighting = game:GetService("Lighting")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Look = {}
@@ -154,8 +153,6 @@ local function clearOfPads(pos, radius)
 end
 
 -- ------------------------------------------------------------------ 1. repaint
-local renamed = 0
-
 local function classify(p)
 	local n = string.lower(p.Name)
 	local size = p.Size
@@ -374,9 +371,9 @@ end
 local function lanternAt(cf, parent, big)
 	local wood = folder("Lanterns", parent)
 	local post = part("Lantern post", cf * CFrame.new(0, 3.4, 0), Vector3.new(0.6, 6.8, 0.6), P.timberDark, M.WoodPlanks, wood)
-	local arm = part("Lantern arm", cf * CFrame.new(0, 6.6, 0.9), Vector3.new(0.35, 0.35, 2.2), P.timberDark, M.WoodPlanks, wood)
-	local hook = part("Lantern hook", cf * CFrame.new(0, 6.2, 1.9), Vector3.new(0.14, 0.9, 0.14), P.rust, M.CorrodedMetal, wood)
-	local cage = part("Lantern cage", cf * CFrame.new(0, 5.45, 1.9), Vector3.new(0.9, 1.15, 0.9), P.rust, M.CorrodedMetal, wood)
+	part("Lantern arm", cf * CFrame.new(0, 6.6, 0.9), Vector3.new(0.35, 0.35, 2.2), P.timberDark, M.WoodPlanks, wood)
+	part("Lantern hook", cf * CFrame.new(0, 6.2, 1.9), Vector3.new(0.14, 0.9, 0.14), P.rust, M.CorrodedMetal, wood)
+	part("Lantern cage", cf * CFrame.new(0, 5.45, 1.9), Vector3.new(0.9, 1.15, 0.9), P.rust, M.CorrodedMetal, wood)
 	local pane = part("Lantern pane", cf * CFrame.new(0, 5.45, 1.9), Vector3.new(0.5, 0.7, 0.5), Color3.fromRGB(255, 168, 84), M.Neon, wood)
 	local light = Instance.new("PointLight")
 	light.Color = P.flame
@@ -392,8 +389,8 @@ end
 local function brazierAt(cf, parent)
 	local iron = folder("Braziers", parent)
 	local bowl = part("Brazier bowl", cf * CFrame.new(0, 1.9, 0), Vector3.new(2.2, 1.1, 2.2), P.rust, M.CorrodedMetal, iron)
-	local leg1 = part("Brazier leg", cf * CFrame.new(0.7, 0.9, 0), Vector3.new(0.24, 1.8, 0.24), P.rust, M.CorrodedMetal, iron)
-	local leg2 = part("Brazier leg", cf * CFrame.new(-0.7, 0.9, 0), Vector3.new(0.24, 1.8, 0.24), P.rust, M.CorrodedMetal, iron)
+	part("Brazier leg", cf * CFrame.new(0.7, 0.9, 0), Vector3.new(0.24, 1.8, 0.24), P.rust, M.CorrodedMetal, iron)
+	part("Brazier leg", cf * CFrame.new(-0.7, 0.9, 0), Vector3.new(0.24, 1.8, 0.24), P.rust, M.CorrodedMetal, iron)
 	local fire = part("Brazier fire", cf * CFrame.new(0, 2.5, 0), Vector3.new(1.5, 0.7, 1.5), P.flame, M.Neon, iron)
 	local light = Instance.new("PointLight")
 	light.Color = P.flame
@@ -463,9 +460,7 @@ end
 
 -- A brazier every second landing in the mine, and one per tier floor.
 function Look.mineLight()
-	local cavern = workspace:FindFirstChild("VillageCavern")
 	local made = 0
-	local shafts = cavern and cavern:FindFirstChild("CavernShaft")
 	local targets = {
 		{ Vector3.new(4000, -41, 600) },
 		{ Vector3.new(4095, -81, 600) },
@@ -503,10 +498,6 @@ function Look.mineLight()
 end
 
 -- ------------------------------------------------------------------ 3. three heights
-local function beam(name, cf, size, colour, material, parent)
-	return part(name, cf, size, colour, material or M.WoodPlanks, parent)
-end
-
 local function strap(cf, parent)
 	part("Iron strap", cf, Vector3.new(1.4, 0.18, 1.4), P.rust, M.CorrodedMetal, parent)
 end
@@ -640,7 +631,7 @@ local function windlass(x, z, top, parent)
 	part("Windlass post", cf * CFrame.new(-1.6, 2.1, 0), Vector3.new(0.6, 4.2, 0.6), P.timberDark, M.WoodPlanks, g)
 	part("Windlass post", cf * CFrame.new(1.6, 2.1, 0), Vector3.new(0.6, 4.2, 0.6), P.timberDark, M.WoodPlanks, g)
 	part("Windlass beam", cf * CFrame.new(0, 4.1, 0), Vector3.new(4, 0.5, 0.5), P.timberMid, M.WoodPlanks, g)
-	local drum = part("Windlass drum", cf * CFrame.new(0, 3.1, 0) * CFrame.Angles(0, 0, math.pi / 2), Vector3.new(1.1, 3.2, 1.1), P.timberMid, M.WoodPlanks, g)
+	part("Windlass drum", cf * CFrame.new(0, 3.1, 0) * CFrame.Angles(0, 0, math.pi / 2), Vector3.new(1.1, 3.2, 1.1), P.timberMid, M.WoodPlanks, g)
 	part("Windlass rope", cf * CFrame.new(0, 2.2, 0), Vector3.new(0.2, 2.2, 0.2), P.stoneWarm, M.Fabric, g)
 	part("Windlass bucket", cf * CFrame.new(0, 1.0, 0), Vector3.new(1.1, 1.2, 1.1), P.rust, M.CorrodedMetal, g)
 	part("Windlass crank", cf * CFrame.new(1.9, 3.1, 0), Vector3.new(0.22, 0.22, 1.4), P.rust, M.CorrodedMetal, g)
@@ -676,7 +667,7 @@ local function bellPost(x, z, top, parent)
 	local g = folder("Bell", parent)
 	part("Bell post", cf * CFrame.new(0, 4.2, 0), Vector3.new(0.7, 8.4, 0.7), P.timberDark, M.WoodPlanks, g)
 	part("Bell arm", cf * CFrame.new(0.9, 8.0, 0), Vector3.new(2.4, 0.4, 0.4), P.timberDark, M.WoodPlanks, g)
-	local bell = part("Bell", cf * CFrame.new(1.8, 7.0, 0), Vector3.new(1.2, 1.4, 1.2), P.brass, M.Metal, g)
+	part("Bell", cf * CFrame.new(1.8, 7.0, 0), Vector3.new(1.2, 1.4, 1.2), P.brass, M.Metal, g)
 	part("Bell strap", cf * CFrame.new(1.8, 7.9, 0), Vector3.new(0.2, 0.6, 0.2), P.rust, M.CorrodedMetal, g)
 	part("Bell rope", cf * CFrame.new(1.8, 4.4, 0), Vector3.new(0.12, 5, 0.12), P.stoneWarm, M.Fabric, g)
 	stats.props += 1
@@ -711,7 +702,7 @@ local function cart(x, z, top, parent)
 		return false
 	end
 	local g = folder("Cart", parent)
-	local bed = part("Cart bed", cf * CFrame.new(0, 1.4, 0), Vector3.new(5.6, 0.4, 3), P.timberMid, M.WoodPlanks, g)
+	part("Cart bed", cf * CFrame.new(0, 1.4, 0), Vector3.new(5.6, 0.4, 3), P.timberMid, M.WoodPlanks, g)
 	part("Cart side", cf * CFrame.new(0, 2.1, 1.4), Vector3.new(5.6, 1.2, 0.24), P.timberMid, M.WoodPlanks, g)
 	part("Cart side", cf * CFrame.new(0, 2.1, -1.4), Vector3.new(5.6, 1.2, 0.24), P.timberMid, M.WoodPlanks, g)
 	part("Cart wheel", cf * CFrame.new(1.9, 1.1, 1.7) * CFrame.Angles(math.pi / 2, 0, 0), Vector3.new(2.2, 0.3, 2.2), P.timberDark, M.WoodPlanks, g)
@@ -732,7 +723,7 @@ local function shrine(x, z, top, parent)
 	part("Shrine back", cf * CFrame.new(0, 1.7, -0.4), Vector3.new(2.6, 2.8, 0.3), P.stoneGrey, M.Slate, g)
 	part("Shrine shelf", cf * CFrame.new(0, 0.9, 0.3), Vector3.new(2.6, 0.26, 1.2), P.stoneWarm, M.Slate, g)
 	for i = -1, 1 do
-		local candle = part("Candle", cf * CFrame.new(i * 0.7, 1.35, 0.3), Vector3.new(0.22, 0.7, 0.22), P.plaster, M.Concrete, g)
+		part("Candle", cf * CFrame.new(i * 0.7, 1.35, 0.3), Vector3.new(0.22, 0.7, 0.22), P.plaster, M.Concrete, g)
 		local flame = part("Candle flame", cf * CFrame.new(i * 0.7, 1.78, 0.3), Vector3.new(0.16, 0.24, 0.16), P.flame, M.Neon, g)
 		local light = Instance.new("PointLight")
 		light.Color = P.flame
@@ -757,7 +748,7 @@ local function cratesAndSacks(x, z, top, parent)
 	part("Crate", cf * CFrame.new(-1.4, 0.9, 0), Vector3.new(1.8, 1.8, 1.8), P.timberMid, M.WoodPlanks, g)
 	part("Crate", cf * CFrame.new(0.5, 0.7, 0.6) * CFrame.Angles(0, 0.3, 0), Vector3.new(1.4, 1.4, 1.4), P.timberMid, M.WoodPlanks, g)
 	part("Crate lid", cf * CFrame.new(0.5, 1.45, 0.6) * CFrame.Angles(0, 0.3, 0.06), Vector3.new(1.5, 0.16, 1.5), P.timberDark, M.WoodPlanks, g)
-	local sack1 = part("Ore sack", cf * CFrame.new(2.2, 0.8, -0.4) * CFrame.Angles(0.1, 0, 0), Vector3.new(1.5, 1.6, 1.3), P.stoneWarm, M.Fabric, g)
+	part("Ore sack", cf * CFrame.new(2.2, 0.8, -0.4) * CFrame.Angles(0.1, 0, 0), Vector3.new(1.5, 1.6, 1.3), P.stoneWarm, M.Fabric, g)
 	part("Ore sack", cf * CFrame.new(2.0, 0.6, 1.2) * CFrame.Angles(0, 0.5, 0.12), Vector3.new(1.3, 1.2, 1.2), P.plaster, M.Fabric, g)
 	part("Crystal in crate", cf * CFrame.new(-1.4, 1.95, 0), Vector3.new(0.5, 0.9, 0.5), Color3.fromRGB(120, 224, 230), M.Glass, g)
 	stats.props += 1

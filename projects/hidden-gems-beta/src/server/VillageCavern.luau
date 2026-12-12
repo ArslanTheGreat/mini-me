@@ -526,7 +526,7 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 		stageLight.Shadows = false
 		stageLight.Parent = model:FindFirstChild("Arena floor")
 		for _, side in ipairs({ -1, 1 }) do
-			local post = part(model, "Brazier", Vector3.new(1.6, 5, 1.6), CFrame.new(x + side * 14, y + 2.5, stageZ + 14), IRON, Enum.Material.CorrodedMetal)
+			part(model, "Brazier", Vector3.new(1.6, 5, 1.6), CFrame.new(x + side * 14, y + 2.5, stageZ + 14), IRON, Enum.Material.CorrodedMetal)
 			local bowl = part(model, "Brazier bowl", Vector3.new(3.4, 1, 3.4), CFrame.new(x + side * 14, y + 5.4, stageZ + 14), Color3.fromRGB(255, 120, 60), Enum.Material.Neon)
 			local fire = Instance.new("PointLight")
 			fire.Range = 30
@@ -851,10 +851,10 @@ function Cavern.start()
 		local townSpawn = workspace:FindFirstChild("HG_Wellmouth_G0")
 		local props = townSpawn and townSpawn:FindFirstChild("HG_Wellmouth_G9_Props")
 		local sp = props and props:FindFirstChild("HG_Spawn")
-		local sx = if sp then sp.Position.X else 4000
+		local spawnX = if sp then sp.Position.X else 4000
 		local sy = if sp then sp.Position.Y else 0
 		local sz = if sp then sp.Position.Z else 812
-		local board = part(beacon, "Quest marker", Vector3.new(11, 4.4, 0.4), CFrame.new(sx, sy + 9.5, sz - 4), Color3.fromRGB(250, 244, 230), Enum.Material.SmoothPlastic, { CanCollide = false })
+		local board = part(beacon, "Quest marker", Vector3.new(11, 4.4, 0.4), CFrame.new(spawnX, sy + 9.5, sz - 4), Color3.fromRGB(250, 244, 230), Enum.Material.SmoothPlastic, { CanCollide = false })
 		for _, face in ipairs({ Enum.NormalId.Back, Enum.NormalId.Front }) do
 			local gui = Instance.new("SurfaceGui")
 			gui.Name = "QuestText"

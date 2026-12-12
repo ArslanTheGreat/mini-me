@@ -19,9 +19,6 @@ local PickaxeTiers = require(script.Parent:WaitForChild("PickaxeTiers"))
 
 local Pickaxe = {}
 
--- The authored size of the blade: 0.5 m x 1.15 m x 0.51 m at 1 unit = 1 stud.
-local AUTHORED = Vector3.new(0.5, 1.15, 0.51)
-
 local PALETTE = {
 	timber = {
 		haft = Color3.fromRGB(196, 176, 142), -- pale ash
@@ -76,7 +73,6 @@ local SHAPE = {
 	},
 }
 
-local HAFT_SIZE = Vector3.new(0.10, 1.50, 0.10)
 local TIERS = { "timber", "dark", "vault" }
 
 -- a number from the game (BETA_Pick) reads as a tier key from the five-tier table

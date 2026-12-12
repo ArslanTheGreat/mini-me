@@ -35,13 +35,10 @@ if not remotes then
 end
 local StateFn = remotes:WaitForChild("State")
 local PartyFn = remotes:WaitForChild("SetParty")
-local ModeFn = remotes:WaitForChild("SetMode")
 local ChangedEv = remotes:WaitForChild("Changed")
 local RevealEv = remotes:WaitForChild("Reveal")
 
 local state = { girls = {}, party = { "mica" } }
-local shown = {} -- drawn cards by key, so a redraw is cheap
-local chibi = nil
 local shoulder = nil
 
 local gui = Instance.new("ScreenGui")
@@ -60,111 +57,6 @@ local function girlById(id)
 	return nil
 end
 
-local function activeGirl()
-	return girlById(state.party[1] or "mica") or state.girls[1]
-end
-
--- ---------------------------------------------------------------- the shoulder card
-local function makeShoulder()
-	local character = player.Character
-	local root = character and character:FindFirstChild("HumanoidRootPart")
-	if not root then
-		return nil
-	end
-	if shoulder and shoulder.Parent then
-		shoulder.Parent = nil
-	end
-	local billboard = Instance.new("BillboardGui")
-	billboard.Name = "ShoulderCard"
-	billboard.Size = UDim2.fromScale(2.1, 3.15)
-	billboard.StudsOffset = Vector3.new(2.2, 4.0, 0)
-	billboard.AlwaysOnTop = false
-	billboard.LightInfluence = 0
-	billboard.MaxDistance = 60
-	billboard.Adornee = root
-	billboard.Parent = root
-	local holder = Instance.new("Frame")
-	holder.Name = "Card holder"
-	holder.Size = UDim2.fromScale(1, 1)
-	holder.BackgroundTransparency = 1
-	holder.Parent = billboard
-	shoulder = billboard
-	return billboard
-end
-
-local function drawShoulder()
-	local girl = activeGirl()
-	if not girl or not shoulder then
-		return
-	end
-	local holder = shoulder:FindFirstChild("Card holder")
-	if not holder then
-		return
-	end
-	holder:ClearAllChildren()
-	CardArt.draw(holder, CardArt.byId[girl.id] or girl, {
-		met = girl.met,
-		bond = (girl.bond or 0) / 100,
-	})
-end
-
--- ---------------------------------------------------------------- the chibi
-local function clearChibi()
-	if chibi then
-		for _, d in ipairs(chibi:GetDescendants()) do
-			if d:IsA("BasePart") then
-				d:Destroy()
-			end
-		end
-		chibi:Destroy()
-		chibi = nil
-	end
-end
-
-local function part(parent, name, size, colour, cframe, shape)
-	local p = Instance.new("Part")
-	p.Name = name
-	p.Size = size
-	p.Color = colour
-	p.Material = Enum.Material.SmoothPlastic
-	p.Anchored = false
-	p.CanCollide = false
-	p.CanQuery = false
-	p.CanTouch = false
-	p.CastShadow = false
-	p.Massless = true
-	p.CFrame = cframe
-	if shape then
-		p.Shape = shape
-	end
-	p.Parent = parent
-	return p
-end
-
-local Chibi = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Chibi"))
-
-local function makeChibi(girl)
-	clearChibi()
-	local character = player.Character
-	local root = character and character:FindFirstChild("HumanoidRootPart")
-	if not root then
-		return
-	end
-	local data = CardArt.byId[girl.id] or girl
-	local base = root.CFrame * CFrame.new(1.35, 1.15, -0.15)
-	local model = Chibi.build(character, data, base, 0.62, false)
-	model.Name = "ShoulderChibi"
-	chibi = model
-	-- the chibi hangs off her shoulder: welded to the root, so she cannot fall off
-	local anchor = model.PrimaryPart
-	if anchor then
-		local weld = Instance.new("WeldConstraint")
-		weld.Part0 = root
-		weld.Part1 = anchor
-		weld.Parent = anchor
-	end
-	Chibi.animate(model, #girl.id)
-end
 
 local function refreshCompanion()
 	-- Pass 60: the companion is GirlCompanions now: a chibi on the shoulder and her card trailing.
@@ -359,7 +251,7 @@ scrollList.Padding = UDim.new(0, 12)
 scrollList.SortOrder = Enum.SortOrder.LayoutOrder
 scrollList.Parent = scroll
 
-local function drawPage()
+local function drawPageNow()
 	for _, c in ipairs(scroll:GetChildren()) do
 		if c:IsA("Frame") then
 			c:Destroy()
@@ -574,7 +466,8 @@ playReveal = function(girlId)
 			endReveal()
 		end
 	end)
-	local skip = UserInputService.InputBegan:Connect(function(input, processed)
+	local skip
+	skip = UserInputService.InputBegan:Connect(function(input, processed)
 		if processed then
 			return
 		end
@@ -598,18 +491,18 @@ revealChip.Activated:Connect(function()
 end)
 
 -- ---------------------------------------------------------------- wiring
-local function refreshAll()
+local function refreshAllNow()
 	state = StateFn:InvokeServer() or state
 	refreshCompanion()
 	drawEdge()
-	drawPage()
+	drawPageNow()
 end
 
 -- Pass 90: the CARDS button is gone. C still opens the page, and the bag has a CARDS slot that calls this.
 local function togglePage(on)
 	page.Visible = (on ~= nil) and on or not page.Visible
 	if page.Visible then
-		drawPage()
+		drawPageNow()
 	end
 end
 
@@ -628,7 +521,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
 			local first = table.remove(list, 1)
 			table.insert(list, first)
 			state = PartyFn:InvokeServer(list) or state
-			refreshAll()
+			refreshAllNow()
 		end
 	end
 end)
@@ -637,28 +530,28 @@ ChangedEv.OnClientEvent:Connect(function(fresh)
 	if fresh then
 		state = fresh
 	end
-	refreshAll()
+	refreshAllNow()
 end)
 
 RevealEv.OnClientEvent:Connect(function(fresh, girlId)
 	if fresh then
 		state = fresh
 	end
-	refreshAll()
+	refreshAllNow()
 	announceCard(girlId)
 end)
 
 player.CharacterAdded:Connect(function()
 	task.wait(0.6)
 	shoulder = nil
-	refreshAll()
+	refreshAllNow()
 end)
 
 task.spawn(function()
 	state = StateFn:InvokeServer() or state
 	refreshCompanion()
 	drawEdge()
-	drawPage()
+	drawPageNow()
 	-- gentle bob on the shoulder card, so it floats and never sits still
 	local t0 = os.clock()
 	RunService.Heartbeat:Connect(function()

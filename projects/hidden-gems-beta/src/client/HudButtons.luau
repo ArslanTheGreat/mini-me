@@ -18,7 +18,6 @@ if not snipe then
 	return "HudButtons: no SnipeHud"
 end
 
-local ROW = { "BAG", "GEMS", "PARTY", "MAP", "SHOP", "SET" }
 local KNOWN_TOOLS = { "pickaxe", "sack", "lantern", "spyglass", "shield", "bandage" }
 
 local panels = {}

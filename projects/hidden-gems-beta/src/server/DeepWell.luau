@@ -7,8 +7,6 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local DataStoreService = game:GetService("DataStoreService")
-local RunService = game:GetService("RunService")
-local TweenService = game:GetService("TweenService")
 
 local DeepWell = {}
 
@@ -479,37 +477,6 @@ local function spawnGirls()
 	end
 end
 
--- Turn to face the nearest player, and take a step in place if the pull happens.
-local function facePlayers()
-	task.spawn(function()
-		while true do
-			task.wait(0.25)
-			for _, girl in ipairs(DeepWell.GIRLS) do
-				local model = DeepWell.girls[girl.id]
-				if model and model.Parent then
-					local home: Vector3 = model:GetAttribute("Home")
-					local nearest, best = nil, 34
-					for _, player in ipairs(Players:GetPlayers()) do
-						local ch = player.Character
-						local root = ch and ch:FindFirstChild("HumanoidRootPart")
-						if root then
-							local d = (root.Position - home).Magnitude
-							if d < best then
-								nearest, best = root.Position, d
-							end
-						end
-					end
-					if nearest then
-						model:PivotTo(CFrame.lookAt(home, Vector3.new(nearest.X, home.Y, nearest.Z)))
-					else
-						model:PivotTo(CFrame.lookAt(home, home + Vector3.new(0, 0, 10)))
-					end
-				end
-			end
-		end
-	end)
-end
-
 -- A short, warm pulse on the portal so a player at 50 Shards sees where to walk.
 function DeepWell.pulse()
 	local portal = workspace:FindFirstChild("DeepWellPortal")
@@ -570,11 +537,11 @@ function DeepWell.start()
 		end
 		if action == "Seed" then
 			-- test profile: 60 Shards in the live wallet, so one pull can be paid for
-			local who = player or game:GetService("Players"):GetPlayers()[1]
+			local seedWho = player or game:GetService("Players"):GetPlayers()[1]
 			pcall(function()
-				WalletModule().add(who, "shards", 60, "test seed")
+				WalletModule().add(seedWho, "shards", 60, "test seed")
 			end)
-			return tostring(walletShards(who))
+			return tostring(walletShards(seedWho))
 		end
 		if action == "State" then
 			return tostring(DeepWell.state(who).dust)

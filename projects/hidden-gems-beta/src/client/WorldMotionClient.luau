@@ -4,11 +4,7 @@
 -- lean, flames flicker in size and light, and the cast breathes and turns its head. Everything runs on
 -- one slow tick on the client, so nothing is sent over the network.
 
-local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
-local Lighting = game:GetService("Lighting")
-
-local player = Players.LocalPlayer
 
 local TICK = 0.12 -- about eight updates a second
 local moving = {} -- { part, base, kind, phase, amp }

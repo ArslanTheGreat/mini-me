@@ -46,23 +46,6 @@ local function nodesFolder()
 	return workspace:FindFirstChild("BETA_Nodes")
 end
 
-local function seamSource(tierId: string)
-	local nodes = nodesFolder()
-	if not nodes then
-		return nil
-	end
-	local list = {}
-	for _, m in ipairs(nodes:GetChildren()) do
-		if m:IsA("Model") and m:GetAttribute("Cavern") and m:GetAttribute("SeamTier") == tierId and not m:GetAttribute("Pocket") then
-			table.insert(list, m)
-		end
-	end
-	if #list == 0 then
-		return nil
-	end
-	return list[math.random(1, #list)]
-end
-
 local function freeSpot(tierId: string): Vector3?
 	if SeamRush.FIRST_SPOT then
 		local spot = SeamRush.FIRST_SPOT
@@ -108,10 +91,6 @@ local function publish(text: string, left: number, tierId: string, open: boolean
 		player:SetAttribute("Rush_Name", text)
 		player:SetAttribute("Rush_Left", math.max(0, math.floor(left)))
 	end
-end
-
-local function carrying(player: Player): boolean
-	return carrier[player] ~= nil
 end
 
 local function publishCarry(player: Player, has: boolean)
@@ -212,7 +191,7 @@ local function buildBeacon(model: Model, tierId: string): Model
 	light.Range = 60
 	light.Brightness = 1.6
 	light.Parent = pillar
-	local cap = part(holder, "Rush cap", Vector3.new(11, 11, 11), CFrame.new(base + Vector3.new(0, 340, 0)),
+	part(holder, "Rush cap", Vector3.new(11, 11, 11), CFrame.new(base + Vector3.new(0, 340, 0)),
 		Color3.fromRGB(255, 236, 190), Enum.Material.Neon)
 	local board = part(holder, "Rush sign", Vector3.new(18, 6, 0.4), CFrame.new(base + Vector3.new(0, 312, 0)),
 		Color3.fromRGB(26, 22, 18), Enum.Material.SmoothPlastic)
@@ -336,7 +315,7 @@ function SeamRush.paid(player: Player, seam: Model)
 	seam:SetAttribute("RushPaid", true)
 	local tierId = seam:GetAttribute("SeamTier") or "timber"
 	local pay = SeamRush.PAY[tierId] or 30
-	local ok, total = pcall(function()
+	local _, total = pcall(function()
 		local DeepWell = require(script.Parent:WaitForChild("DeepWell"))
 		return DeepWell.addDust(player, pay)
 	end)

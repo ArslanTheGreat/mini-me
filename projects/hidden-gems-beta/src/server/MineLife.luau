@@ -243,7 +243,7 @@ local function fadeOut(model: Model)
 	end)
 end
 
-local function damage(index: number, amount: number, player: Player?, by: string)
+local function hitCreature(index: number, amount: number, player: Player?, by: string)
 	local c = alive[index]
 	if not c then return end
 	c.hp -= amount
@@ -287,10 +287,10 @@ local function damage(index: number, amount: number, player: Player?, by: string
 				DeepWell = require(script.Parent:WaitForChild("DeepWell"))
 			end)
 			if DeepWell then
-				local amount = DUST[c.kind] or 2
-				local total = DeepWell.addDust(player, amount)
-				dustDropped += amount
-				print(string.format("[MineLife] %s dropped %d Shards for %s, Shards now %d", c.kind, amount, player.Name, total))
+				local drop = DUST[c.kind] or 2
+				local total = DeepWell.addDust(player, drop)
+				dustDropped += drop
+				print(string.format("[MineLife] %s dropped %d Shards for %s, Shards now %d", c.kind, drop, player.Name, total))
 				pcall(function()
 					require(script.Parent:WaitForChild("GirlGear")).dropFromCreature(player, c.kind)
 				end)
@@ -446,7 +446,7 @@ local function sendAssist(player: Player, at: Vector3, tier: string)
 						if swings % 4 == 0 then
 							for i, c in ipairs(alive) do
 								if c == nearest then
-									damage(i, 15, player, model.Name)
+									hitCreature(i, 15, player, model.Name)
 								end
 							end
 						end
@@ -572,7 +572,7 @@ local function startRemotes()
 		local spot = hand and (hand :: BasePart).Position or Vector3.new()
 		local took = false
 		for _, i in ipairs(hits) do
-			damage(i, SWING_DAMAGE, player, "swing")
+			hitCreature(i, SWING_DAMAGE, player, "swing")
 			took = true
 		end
 		if took then
@@ -588,7 +588,7 @@ end
 
 -- One builder for one critter. A respawn calls the same function, so a killed creature comes
 -- back in the same tier after 45 seconds and the mine never goes dead.
-local function spawnOne(kind: string, tierId: string)
+local function buildCreature(kind: string, tierId: string)
 	if not CavernRef then return end
 	local tier = nil
 	for _, t in ipairs(CavernRef.TIERS) do
@@ -641,13 +641,13 @@ end
 
 local function startAmbient(Cavern)
 	CavernRef = Cavern
-	spawnOne("beetle", "timber")
+	buildCreature("beetle", "timber")
 	for i = 1, 3 do
-		spawnOne("moth", "dark")
+		buildCreature("moth", "dark")
 	end
-	spawnOne("crab", "vault")
-	spawnOne("bat", "vault")
-	spawnOne("bat", "vault")
+	buildCreature("crab", "vault")
+	buildCreature("bat", "vault")
+	buildCreature("bat", "vault")
 	print("[MineLife] ambient up | " .. MineLife.report())
 end
 

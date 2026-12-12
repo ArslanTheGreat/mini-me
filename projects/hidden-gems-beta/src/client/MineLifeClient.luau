@@ -7,7 +7,6 @@ local ContextActionService = game:GetService("ContextActionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
-local UserInputService = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -118,33 +117,11 @@ end)
 
 -- Pass 90: no button on the game view. A tap anywhere in the world swings, a mouse click swings, and F
 -- swings on a keyboard. The handlers at the foot of this file already cover every one of those.
--- The swing. The arc is drawn on this client only; the hit and the damage are on the server.
+-- The swing. The hit and the damage are on the server.
 local PickaxeSwing = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeSwing"))
-local PickaxeTiers = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeTiers"))
 
 local remotes = ReplicatedStorage:WaitForChild("MineLifeRemotes", 30)
 local canSwing = true
-local function arc()
-	local ch = player.Character
-	local root = ch and ch:FindFirstChild("HumanoidRootPart")
-	if not root then return end
-	local wedge = Instance.new("Part")
-	wedge.Name = "SwingArc"
-	wedge.Size = Vector3.new(7, 0.25, 3)
-	wedge.Shape = Enum.PartType.Cylinder
-	wedge.CFrame = CFrame.new(root.Position + root.CFrame.LookVector * 5 + Vector3.new(0, 1, 0)) * CFrame.Angles(0, 0, math.rad(90))
-	wedge.Color = Color3.fromRGB(252, 214, 118)
-	wedge.Material = Enum.Material.Neon
-	wedge.Transparency = 0.45
-	wedge.Anchored = true
-	wedge.CanCollide = false
-	wedge.CanQuery = false
-	wedge.Parent = workspace
-	TweenService:Create(wedge, TweenInfo.new(0.22), { Transparency = 1, Size = Vector3.new(9, 0.25, 4) }):Play()
-	task.delay(0.24, function()
-		wedge:Destroy()
-	end)
-end
 
 -- tool feel: the trail takes the pickaxe tier colour, and a better pick swings faster
 local TOOL_TRAIL = {
@@ -157,9 +134,6 @@ local TOOL_TRAIL = {
 -- ORE-DROPS.md: one hit every 0.4 s while the player keeps swinging. Every tier shares the rhythm; the
 -- tier only changes the trail colour and the reach.
 local TOOL_GAP = { 0.4, 0.4, 0.4, 0.4, 0.4 }
-local HIT_INTERVAL = PickaxeTiers.HIT_INTERVAL
-local SEAM_HITS = PickaxeTiers.SEAM_HITS
-
 local function pickTier(): number
 	local p = player:GetAttribute("BETA_Pick")
 	if type(p) ~= "number" then

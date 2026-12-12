@@ -95,7 +95,6 @@ carryText.TextColor3 = INK
 carryText.Text = ""
 carryText.Parent = carry
 
-local shownLeft = -1
 
 RunService.RenderStepped:Connect(function()
 	local open = player:GetAttribute("Rush_Open") == true
@@ -106,7 +105,6 @@ RunService.RenderStepped:Connect(function()
 		local secs = if type(left) == "number" then math.max(0, math.floor(left)) else 0
 		lineText.Text = string.format("%s   ·   %d s left   ·   triple Shards", name, secs)
 		spark.BackgroundColor3 = if secs <= 15 then Color3.fromRGB(255, 120, 96) else GOLD
-		shownLeft = secs
 	end
 	local hasCore = player:GetAttribute("Rush_Carry") == true
 	carry.Visible = hasCore

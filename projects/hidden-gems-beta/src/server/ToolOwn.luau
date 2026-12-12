@@ -203,7 +203,7 @@ function ToolOwn.sync(player): string
 		if id == "pickaxe" then
 			tier = Pickaxe.tierFor(player:GetAttribute("BETA_Pick")) or "timber"
 		end
-		local existing, holder = findOne(player, id)
+		local existing = findOne(player, id)
 		local tool = nil
 		if existing and existing:GetAttribute("Tier") == tier and existing.Name == toolName(id, player) then
 			tool = existing

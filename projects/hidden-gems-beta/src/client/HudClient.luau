@@ -5,7 +5,6 @@
 
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
-local UserInputService = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui")
@@ -92,10 +91,10 @@ row.FillDirection = Enum.FillDirection.Horizontal
 row.Padding = UDim.new(0, 6)
 row.Parent = strip
 
-local shardChip, shardText = chip(strip, 0, 108, "SHARDS", Color3.fromRGB(186, 146, 84), "shard")
-local glimmerChip, glimmerText = chip(strip, 0, 104, "GLIMMER", Color3.fromRGB(120, 170, 180), "glimmer")
+local _, shardText = chip(strip, 0, 108, "SHARDS", Color3.fromRGB(186, 146, 84), "shard")
+local _, glimmerText = chip(strip, 0, 104, "GLIMMER", Color3.fromRGB(120, 170, 180), "glimmer")
 local lumenChip, lumenText = chip(strip, 0, 96, "LUMEN", Color3.fromRGB(210, 190, 120), "lumen")
-local claimChip, claimText = chip(strip, 0, 120, "CLAIM", Color3.fromRGB(150, 140, 120), "gem")
+local _, claimText = chip(strip, 0, 120, "CLAIM", Color3.fromRGB(150, 140, 120), "gem")
 lumenChip.Visible = false
 
 local function read(name, fallback)
@@ -259,29 +258,6 @@ local function panel(title, lines)
 		p:Destroy()
 	end)
 	return p
-end
-
-local function smallButton(text, y)
-	local b = Instance.new("TextButton")
-	b.Name = text
-	b.AnchorPoint = Vector2.new(0, 1)
-	b.Position = UDim2.new(0, 12, 1, y)
-	b.Size = UDim2.new(0, 104, 0, 34)
-	b.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
-	b.BackgroundTransparency = 0.15
-	b.Font = Enum.Font.GothamBold
-	b.TextSize = 13
-	b.TextColor3 = Color3.fromRGB(246, 240, 230)
-	b.Text = text
-	b.Parent = bar
-	local c = Instance.new("UICorner")
-	c.CornerRadius = UDim.new(0, 8)
-	c.Parent = b
-	local s = Instance.new("UIStroke")
-	s.Color = Color3.fromRGB(186, 146, 84)
-	s.Thickness = 1.2
-	s.Parent = b
-	return b
 end
 
 -- Pass 90: BENCH and DEEP WELL leave the screen. The bench and the well carry their own prompt in the world,

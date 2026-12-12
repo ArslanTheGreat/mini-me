@@ -58,10 +58,6 @@ local function seed(x, z)
 	return math.abs(math.floor(x * 7.3 + z * 11.7))
 end
 
-local function pick(s, n)
-	return (s % n) + 1
-end
-
 -- ---------------------------------------------------------------- trees
 local function isGreen(c)
 	return c.G > c.R + 0.03 and c.G > c.B + 0.03

@@ -5,8 +5,6 @@
 -- loops and clearance checks are the ones from pass 48. None of them is targetable, breakable or
 -- counted as a creature, and every part they carry is non-colliding.
 
-local Players = game:GetService("Players")
-
 local TownFolk = {}
 local People = require(script.Parent:WaitForChild("People"))
 

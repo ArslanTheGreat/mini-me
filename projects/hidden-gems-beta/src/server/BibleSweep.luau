@@ -227,8 +227,8 @@ function BibleSweep.audit(fix: boolean)
 
 	local function top(map, n)
 		local list = {}
-		for k, v in pairs(map) do
-			table.insert(list, { k, v })
+		for key, v in pairs(map) do
+			table.insert(list, { key, v })
 		end
 		table.sort(list, function(a, b)
 			return a[2] > b[2]
@@ -265,9 +265,9 @@ function BibleSweep.valueSteps(fix: boolean): (number, number)
 	for _, d in ipairs(workspace:GetDescendants()) do
 		if d:IsA("BasePart") and not skipped(d) and d.Transparency < 0.95 then
 			table.insert(parts, d)
-			local k = cellKey(d.Position)
-			grid[k] = grid[k] or {}
-			table.insert(grid[k], d)
+			local cellId = cellKey(d.Position)
+			grid[cellId] = grid[cellId] or {}
+			table.insert(grid[cellId], d)
 		end
 	end
 	local function touching(a: BasePart, b: BasePart): boolean
@@ -314,7 +314,6 @@ function BibleSweep.valueSteps(fix: boolean): (number, number)
 			end
 		end
 	end
-	_ = k
 	return pairsFound, stepped
 end
 

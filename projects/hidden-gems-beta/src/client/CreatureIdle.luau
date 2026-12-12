@@ -24,7 +24,6 @@ end
 
 local function collect()
 	list = {}
-	local cavern = workspace:FindFirstChild("VillageCavern")
 	local wanted = { CaveBat = 2, GlowMoth = 3, RockBeetle = 1 }
 	local seen = {}
 	for _, m in ipairs(workspace:GetDescendants()) do

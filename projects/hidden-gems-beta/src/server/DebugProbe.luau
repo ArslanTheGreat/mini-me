@@ -355,11 +355,9 @@ function Probe.death()
 	line(string.format("ground under the seam: %s, placing at y %.1f", ground and ground.Instance.Name or "none", placeY))
 
 	-- events first, then place
-	local hum = nil
 	local function watch(character)
 		local h = character:FindFirstChildOfClass("Humanoid")
 		if h then
-			hum = h
 			h.Died:Connect(function()
 				local tb = debug.traceback()
 				line("DIED at " .. string.format("%.2f", os.clock()) .. " tb=" .. string.gsub(tb, "\n", " / "))
@@ -413,7 +411,6 @@ function Probe.loop()
 	local W = require(script.Parent:WaitForChild("Wallet"))
 	local Mining = require(script.Parent:WaitForChild("PhysicalMining"))
 	local Cutting = require(script.Parent:WaitForChild("CuttingHouse"))
-	local Save_ = require(script.Parent:WaitForChild("Save")).new and require(script.Parent:WaitForChild("Save")) or nil
 	local mod = cards()
 	local seam = nil
 	for _, d in ipairs(workspace:GetDescendants()) do
@@ -485,7 +482,7 @@ function Probe.loop()
 	end
 	state("after mining")
 
-	local cores, metBefore = state("before cut")
+	local cores = state("before cut")
 	local okCut, cutLine = false, "not tried"
 	if cores > 0 then
 		okCut, cutLine = Cutting.cut(player)
@@ -518,7 +515,6 @@ function Probe.loop()
 		for i = 1, 8 do
 			task.wait(0.5)
 			local hr3 = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-			local h = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 			local met = mod and metCount(mod, player) or 0
 			line(string.format("walk t=%.1f pos=%s dist=%.1f met=%d %s", i * 0.5,
 				hr3 and string.format("%.1f,%.1f,%.1f", hr3.Position.X, hr3.Position.Y, hr3.Position.Z) or "nil",

@@ -72,7 +72,6 @@ function CuttingHouse.cut(player)
 	for _ in pairs(prow) do
 		prow_n += 1
 	end
-	local probe = _G.HG_CORES and _G.HG_CORES[player.UserId]
 	print(string.format("[Cutting] view cores=%d player=%s uid=%d list=%s n=%d pairs=%d global=%s profile=%s pn=%d",
 		before, player.Name, player.UserId, tostring(list), #list, pairs_n, tostring(globalList), tostring(prow), prow_n))
 	if before == 0 then

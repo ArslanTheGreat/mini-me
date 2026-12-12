@@ -374,12 +374,12 @@ RunService.RenderStepped:Connect(function()
 	if type(pick) ~= "number" then pick = 1 end
 	pickLabel.Text = "PICK " .. (ROMAN[math.clamp(pick, 1, 5)] or "I")
 
-	local nearest, nearestDist = nil, math.huge
+	local nearestDist = math.huge
 	local shown = 0
 	for _, m in ipairs(seamList) do
 		local pos = m:GetPivot().Position
 		local d = (pos - origin).Magnitude
-		if d < nearestDist then nearest, nearestDist = m, d end
+		if d < nearestDist then nearestDist = d end
 		if d <= TAG_RANGE and not m:GetAttribute("Spent") and shown < 10 then
 			local screen = camera:WorldToViewportPoint(pos + Vector3.new(0, 3, 0))
 			local tag = tagFor(shown + 1)

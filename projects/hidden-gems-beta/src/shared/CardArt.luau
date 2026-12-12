@@ -92,7 +92,6 @@ end
 CardArt.PICTURE = { x = 0, y = 0, w = 1, h = 0.60 }
 
 local INK = Color3.fromRGB(22, 18, 20)
-local BRASS = Color3.fromRGB(186, 146, 84)
 local PAPER = Color3.fromRGB(246, 240, 230)
 
 local RARITY = {

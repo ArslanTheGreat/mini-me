@@ -6,7 +6,6 @@
 -- Nothing here gates the mine, the seams, the Deep Well or the girls.
 
 local Players = game:GetService("Players")
-local RunService = game:GetService("RunService")
 
 local Guidance = {}
 
