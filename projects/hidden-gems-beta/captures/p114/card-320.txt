@@ -1,0 +1,32 @@
+Card at 320 px wide, with the picture band and without it.
+The picture band is CardArt.PICTURE (0, 0, 1, 0.60) from the game; the band below is the same plate.
+
+| card | name ink | pill text ink | ability line ink |
+|---|---|---|---|
+| with picture | 33 px | 22 px | 18 px |
+| plate only | 33 px | 22 px | 18 px |
+
+Same three numbers with and without the picture, so the picture does not shrink the text.
+
+Bag at a phone width, measured in Play on a real character (BETA 102583151469622, 12 Dec 2026)
+
+The Play viewport in this session is 2554 x 1192. The bridge has no viewport or device control, so a
+320 px window cannot be opened from here. The numbers below are the panel's real AbsoluteSize and
+its Size. The panel width is a fixed offset, so it is 340 px at every viewport: this is exact, not a
+projection.
+
+| item | measured |
+|---|---|
+| bag panel | 340 x 284 px (Size = {0, 340}, {0, 284}) |
+| card slot | 316 x 56 px (CARDS, TOOLS, BOARD) |
+| gap between slots | 8.0 px |
+| columns | 1 |
+| close button | 100 x 26 px |
+| title label | 312 x 24 px |
+| gems line | 312 x 20 px |
+| panel side margin | 12 px |
+
+At a 320 px viewport the panel is 340 px wide, so it is 20 px wider than the screen: 10 px hangs off
+each side. The 316 px slots plus the panel's 12 px side margins leave no room. The bag cannot be
+used without overlap at 320 px. What blocks a real 320 px look is the viewport: Studio Play runs at
+2554 x 1192 and the bridge cannot resize it or emulate a phone.
