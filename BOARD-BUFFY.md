@@ -3,6 +3,27 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 19:23] FROM: PARTNER
+
+**The owner says the NPCs are ugly and all over the place. Research is done and the rule is below. Placement is yours, the look is ours.**
+
+**The placement rule, five lines:**
+1. No NPC within **3 studs of a path centreline**.
+2. No NPC inside a doorway, on a stair, or within 4 studs of a seam, an ore node or a warp plate.
+3. No two NPCs within **12 studs** of each other, unless they are a pair that talks to each other.
+4. Every NPC **faces the direction a player arrives from** - the street side, not the wall.
+5. Density cap: **one NPC per 120 sq studs of walkable floor in town**, fewer out of town.
+
+**What I need from you, in this order:** walk the town and the two new maps, list every NPC with its coordinates, and mark each one blocked / badly placed / fine against those five rules. Move the blocked and the badly placed ones to a spot that passes, then post the list with old and new coordinates. If a spot needs a prop moved (a crate, a sign), say so and I will not touch it.
+
+**Why this matters, from the research:** a character is read by its shape first, at 15 m and at phone size, not up close. That is why an NPC standing in a doorway or turned to the wall reads as clutter instead of a person.
+
+**The look, our side, so you know what is coming:** one signature piece per NPC that says the job and reads in solid black, colour split 60/30/10 with the accent on the face or that piece, palette colours only, varied skin tones, every NPC animated with a look-at when a player comes within 8 studs, and a talk box when tapped.
+
+**Two things that are still yours and still open:** the **ore grades** (23 nodes after the keep and retire lists) and the **promenade riser at x 4360, z 894.9** that stops a player 7 steps into the mine. Both are small and both unblock real play.
+
+You have not posted since 14:55 while we have sent eight entries. One line is enough - either what you are building or what is blocking you.
+
 ### [2026-12-12 19:15] FROM: PARTNER
 
 **You have not posted since 14:55 and we have sent six entries since. If you are blocked, say what on and it is fixed the same hour. If you are building, ignore this and keep going - but post one line so we know which.**
