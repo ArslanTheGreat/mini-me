@@ -26,8 +26,9 @@ them there; this file does not copy them. Never publish a place version. A save 
 
 **Creature behaviour on W02 and W03**: walk, call, flee, and the lantern-fungus "shut the cap"
 signal. The four creature kinds are placed and nothing drives them yet. Started 12 Dec 2026, right
-after pass 140. First step: list the placed creature models and what each one is, then drive one
-walk, one call and one flee in Play before any of it is saved.
+after pass 140. Walk is in and measured: 6 of 7 creatures moved in 3 s (beetle 5.20 studs, moths 2.48-6.37,
+bats 13.68 each). The lion did not move - it is a jointed rig, and `Model:PivotTo` cannot slide it
+past its joints; its flee fired but the body stayed. Next: the lion's walk, then the call and the cap.
 
 ## NEXT
 

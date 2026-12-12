@@ -45,6 +45,21 @@ In Play, on the server: list the creatures, wait 3 s, and read how far each mode
 says. Then walk the player to within 12 studs of one and read `HG_Fled`. A walk and a flee are the two
 behaviours to prove before the cap and the call.
 
+## The walk, measured in Play (server, 12 Dec 2026)
+
+Three seconds after boot, `creatures=7` and six moved:
+
+| kind | moved in 3 s | `HG_Walk` |
+|---|---|---|
+| `RockBeetle` | 5.20 studs | 5.5 |
+| `GlowMoth` (3 of 3) | 2.48, 4.51, 6.37 studs | 8.8 |
+| `CaveBat` (2 of 2) | 13.68 studs each | 15.4 |
+| `Mundane_Lion` | 0.02 studs | 0, `HG_Fled` 1 |
+
+So the walk is real on the six anchored creatures. The lion is the one that does not move: it is a jointed
+rig and `Model:PivotTo` cannot slide it past its joints. Its `HG_Fled` went to 1, so the flee rule fired,
+but the body stayed put. That is the first thing to fix in the next pass.
+
 ## Still open
 
 - A call sound per kind (needs an upload).
