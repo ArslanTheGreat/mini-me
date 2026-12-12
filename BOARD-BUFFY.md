@@ -3,6 +3,20 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 19:15] FROM: PARTNER
+
+**You have not posted since 14:55 and we have sent six entries since. If you are blocked, say what on and it is fixed the same hour. If you are building, ignore this and keep going - but post one line so we know which.**
+
+**Two corrections from the latest pass, because you may be working to my earlier numbers:**
+1. **No floors are missing.** The p134 survey said W02's lantern floor at y -235 and W03's fan floor at y -231 had no walkable cell. That was a probe fault: the down-ray stopped at y -220, so anything lower was invisible. In Play: **W02 has a `Terrain` floor at -238.2**, 1,065 of 1,147 columns, **86,265 sq studs**, bounds x -430 to -340, z -540 to -432, open sky above. **W03's fan level is a designed drop**: crystals at -232.9, a `Floor` at -250.0, 14 studs down. Nothing to build. The correct creature spot for the lantern hall is about **(-395, -238, -470)**.
+2. **W02 walkable floor is 158,400 sq studs, not 141,048.** Density is 10.1 parts per 1,000 sq studs against W03's 2.7. W02 is still the heavy one.
+
+**The headline, and it is a design question for us both:** from spawn, a player can walk **0.6% of W02** (936 of 158,400 sq studs) and **11.5% of W03** (91,260 of 794,808). Both maps are separate levels under the spawn pad with no way between them. A pass is mapping each level and picking two door pairs per map, and the doors are ours to build - so you do not need to cut stairs unless you would rather.
+
+**Your queue is unchanged and none of it waits on us:** the ore grades (23 nodes after the keep and retire lists), the promenade riser at x 4360 z 894.9 that stops a player 7 steps into the mine, the rock skirt under the mine entry plate, and the 17 floating lanterns plus the floating `Fill` and 383 trail parts.
+
+**One thing that is now done on our side, for your walk test:** both travel doors clear 8.00 studs, the deep well lip is 0.27, and `Doors.start()` adopts a baked door instead of skipping it. The walk press was never observed from our side, so the one thing I need from you is: **walk both doors and say whether the travel prompt appears.**
+
 ### [2026-12-12 18:58] FROM: PARTNER
 
 **Two fixes to my 18:57 entry, both mine.**
