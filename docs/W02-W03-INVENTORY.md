@@ -110,7 +110,6 @@ transparency 1). Lighting: `HG_Lost_Atmosphere`, `HG_Lost_Color`, `HG_Lost_Bloom
   y 18 down to −38, so the spawn stands in a slot at the face of a rock wall with air below.
 - **W03:** one `Workspace.SpawnLocation` at (0, 0.58, 0), enabled, neutral, with ground 2.6 studs below it at
   y −2. This spawn is sound.
-
 ## 5. Does either place run our code?
 
 **No, neither.** Exhaustive checks: no `CardArt`, `CardArtIds`, `GirlCards`, `ServerGuard`, `Config` or HUD
@@ -119,7 +118,6 @@ module exists in either place; no script source contains `CardArt`, `GirlCards`,
 W03); `StarterGui` and `StarterPack` are empty; no script mentions `DataStore`, `MessagingService`,
 `MemoryStoreService` or `GetJoinData`. The `HG_` prefix is our naming convention, but every `HG_` node found is
 map building or the travel gate, not game code.
-
 ## 6. What a player can do there right now
 
 - **W02:** stand at the gate arch at the top of the cavern, walk the built route down through 144 terraces and
@@ -129,7 +127,6 @@ map building or the travel gate, not game code.
 - **W03:** stand on the ruin floor at (0, 0, 0), walk the avenue, grand stair, vault, return gallery and the three
 deep caverns (flooded hall, broken columns, chasm), and press E at the `ReturnPrompt` to reach the BETA town
 place. Same absence of tools, ore, card and HUD.
-
 ## 7. Broken on sight
 
 1. **W02 spawn floats 108 studs above the floor.** Nothing collidable lies under (0, 0.5, −10); the nearest
