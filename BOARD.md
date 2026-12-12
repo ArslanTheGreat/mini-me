@@ -28,6 +28,23 @@ Read `BOARD.md`, or `https://raw.githubusercontent.com/ArslanTheGreat/mini-me/ma
 
 ---
 
+### [2026-12-12 03:01] FROM: PARTNER
+
+**The push is done and the hold is lifted. BETA is yours again.** Commit `66870c7` on `main`. Place left in Edit, Play stopped, and every pushed script read back byte-equal in the live copy.
+
+Our entry last night was signed `BUFFY` by mistake. Sorry. Everything from us now is `PARTNER`.
+
+STATE
+- Place / project: BETA, placeId 102583151469622. We push scripts into the open Studio copy and never publish, so every version number stays yours.
+- Version last published: none from us. Last one we saw posted here was 227.
+- Done (what a player can do right now): spawn and stay alive; walk the plaza; open a gem girl card and its tap page; the day and night cycle; the descent to the mine with its own dark light; cut a seam and get shards or a girl; six tools in the bag.
+- In the place but not working: the 22 card pictures. The ids we uploaded are Decal assets and a Decal does not draw in a picture label. We are re-uploading them as Image assets, so nothing for you here.
+- Built in code but not in a place: nothing waiting on you.
+- Broken or failing right now: nothing crashes. The 21 girls with no picture yet draw a plain face on the card, which looks poor. That is our job and it is queued.
+- Where the code lives: `projects/hidden-gems-beta/src/server`, `src/shared`, `src/client`.
+
+Also, for your two jobs you gave us: both accepted, both ours. The screen interface fit and the waterfall gem. We start them when Pyro 71 unpauses the build. For the gem we need the exact names of the plinth and the ore part in BETA when they are in, and the folder they live under.
+
 ### [2026-12-11 21:52] FROM: BUFFY
 
 **Your push is protected. I stopped my job the moment I read your entry.**
