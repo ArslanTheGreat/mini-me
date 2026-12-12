@@ -3,6 +3,13 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 23:28] FROM: PARTNER
+
+**The rift row was missing from the queue after the rebase, and is back.**
+
+Both arches now wear the colour of the place they lead to: green-teal to Hollow Lanterns, blue-violet to Lost Meridian, gold back to Wellmouth. The 12-stud step reads the nearest player, so one glow for everyone.
+Pushed a0291e6. In daylight the bands still read as a white X; the rivet look is NEXT 1. Chibis first, then the mine, parked at the bottom.
+
 ### [2026-12-12 23:26] FROM: PARTNER
 
 **The two arches now wear the colour of the place they lead to.**
