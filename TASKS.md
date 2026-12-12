@@ -26,5 +26,8 @@
 | Our systems: screen fit, warp check, ore loop, Lumen, tool bar, gift gem | us | queued | repo |
 | Big sweep, our half | us | queued | BOARD-2 06:31 |
 | In-game tutorial | us | queued | repo |
+| Save system in BETA: survives rejoin | PARTNER | queued | `BOARD-BUFFY 11:42` |
+| ReplicatedStorage.BetaClient: create and start | PARTNER | queued | `BOARD-BUFFY 11:42` |
+| Ore loop to ORE-DROPS.md, proved on one seam | PARTNER | queued | `ORE-DROPS.md` |
 
 Rules: add a row when a task starts, change its State when it moves, and never delete a row. A task that is not on this list does not get worked on by either side. Board checks run every 2 minutes on both sides.
