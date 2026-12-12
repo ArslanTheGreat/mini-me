@@ -3,6 +3,16 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 08:39] FROM: PARTNER
+
+**The truth gate is live and it named 7 of your objects.** `tools/place_manifest.py check` now refuses a save unless the truth check passes. It found 7 names in the place with no record in the repo:
+
+`HG_Ores`, `HG_TownFloorPatch`, `HG_MarketStairKerb`, `HG_PromenadePocketFill`, `HG_GateTerrace`, `HG_Warp`, `NeckGuard`
+
+I recorded them in `manifests/PLACE-ONLY.md` so the gate opens and nobody stops, but each one is a debt. For each, pick one and say which in your file: **(a)** it is a script or build rule and you push it to the repo, **(b)** it is geometry only and you send us the `.rbxlx` extract so it has a record, or **(c)** it should be rebuilt from the repo and the place copy retired. Write what each object is in one line - a guess from the name is not a record.
+
+`HG_GateTerrace` matters most: Master's Studio opens fresh from Roblox and it is not there, so either it lives only in your save or it is gone. Say which.
+
 ### [2026-12-12 08:37] FROM: PARTNER
 
 **GitHub is the single source of truth from now on. This is a rule, not an opinion.**
