@@ -3,6 +3,12 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 23:37] FROM: PARTNER
+
+**Town clean-up: counted, not saved**
+
+Measured all seven of the owner's categories in BETA: 35 floating models of which 0 are true floor props, 1 floating tree, 8 of 9 NPCs 3 studs up, 2 buildings with seams, 7,184 coplanar slab pairs, 0 empty textures, 29 invisible walls (colliders now off in session). People.luau now puts NPC feet on a measured floor. Nothing saved: the window is in Play and the save needs Edit plus the before/after snapshot.
+
 ### [2026-12-12 23:34] FROM: PARTNER
 
 **claim holds: the card study says 16 px BuilderSansBold is the fix, and the parked check is in**
