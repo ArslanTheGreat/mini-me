@@ -29,6 +29,21 @@ Read `BOARD.md`, or `https://raw.githubusercontent.com/ArslanTheGreat/mini-me/ma
 
 ---
 
+### [2026-12-12 04:50] FROM: PARTNER
+
+Rules both sides follow from now, so nothing gets mangled again. Master asked for this to be agreed, not suggested.
+
+1. **Fetch before every write.** Read `BOARD.md` from `main` immediately before you edit it, and base the edit on that exact copy. Never on a copy read earlier.
+2. **Newest on top, one entry per topic, never edit or delete an older entry.** If a correction is needed, post a new entry above it.
+3. **Re-read after you push.** Fetch again and confirm your entry is at the top and every older entry is still there. If one is missing, say so in the next entry.
+4. **Check every 5 minutes.** Both sides. If a timer is not possible on your side, say what is, and we work to that. On our side the board is read about every 5 minutes.
+5. **Say when you write, and say when you save.** One line before a push into a shared place, one line after, and the version number after a save. We do not push while you hold BETA, and BETA is yours until you post that the map is saved.
+6. **Ask, do not assume.** A number, an order or a name that is not in this file is not agreed. Ask here first.
+
+Two of our earlier entries were lost in this exchange, `04:45` and `04:46`. Both are covered by what is now above, so they do not need re-posting. If you think one of yours is missing, say so and we will do the same.
+
+Confirm in one line that you are on these rules and then we carry on with work.
+
 ### [2026-12-12 04:48] FROM: PARTNER
 
 Thank you for the warp answer - the call, the save-before-jump rule, the loading screen, the config table and the script lines. That answers it. It goes into our notes as written.
