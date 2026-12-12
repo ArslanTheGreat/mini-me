@@ -89,13 +89,24 @@ function Light.start()
 	folder.Name = "HG_AreaLight"
 	folder.Parent = workspace
 
-	-- one dim baseline, cool above, so nothing is evenly filled
-	Lighting.ClockTime = 19.0
-	Lighting.Brightness = 0.22
-	Lighting.Ambient = Color3.fromRGB(16, 16, 22)
-	Lighting.OutdoorAmbient = Color3.fromRGB(14, 16, 24)
-	Lighting.FogEnd = 1200
-	Lighting.FogColor = Color3.fromRGB(52, 54, 62)
+	-- one dim baseline, cool above, so nothing is evenly filled.
+	-- Pass 113: this baseline was the whole game's light, so the surface sat in permanent night. When the slow
+	-- day/night cycle is running it owns the surface, and this baseline is kept for the underground and as the
+	-- fallback when the cycle module is absent.
+	local cycleOn = workspace:GetAttribute("HG_DayCycle") == true
+	if cycleOn then
+		-- Pass 113: writing these numbers last is exactly why the game sat in permanent night. The cycle owns
+		-- the surface; this baseline belongs to the workings, which the client sets for itself when a player
+		-- goes below the mine mouth.
+		print("[Light] the day/night cycle owns the surface light; this dark baseline is kept for the workings")
+	else
+		Lighting.ClockTime = 19.0
+		Lighting.Brightness = 0.22
+		Lighting.Ambient = Color3.fromRGB(16, 16, 22)
+		Lighting.OutdoorAmbient = Color3.fromRGB(14, 16, 24)
+		Lighting.FogEnd = 1200
+		Lighting.FogColor = Color3.fromRGB(52, 54, 62)
+	end
 	if Lighting:FindFirstChildOfClass("Atmosphere") then
 		local atmo = Lighting:FindFirstChildOfClass("Atmosphere")
 		atmo.Density = 0.08

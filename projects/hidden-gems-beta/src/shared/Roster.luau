@@ -204,6 +204,14 @@ local COLOURS = {
 	{ id = "ede", heritage = "White, pale", hair = Color3.fromRGB(179, 184, 182), cloth = Color3.fromRGB(181, 188, 187), skin = Color3.fromRGB(241, 221, 205), eye = Color3.fromRGB(138, 143, 150), trim = Color3.fromRGB(111, 114, 104) },
 }
 
+-- the truth table is an array; key it by id once, so every lookup below finds the row
+local BY_ID = {}
+for _, row in ipairs(COLOURS) do
+	if type(row) == "table" and row.id then
+		BY_ID[row.id] = row
+	end
+end
+
 Roster.all = {}
 Roster.byId = {}
 Roster.counts = { Prism = 0, Radiant = 0, Lustrous = 0, Polished = 0, Rough = 0 }
@@ -228,8 +236,10 @@ for i, row in ipairs(ROWS) do
 	g.skin = SKIN[g.skinName] or SKIN.warm
 	g.cloth = CLOTH[g.clothName] or CLOTH.moss
 	g.familyColour = Roster.familyColour[g.family]
-	-- her own five, from COLOURS; the old name tables stay as the fallback
-	local own = COLOURS[g.id]
+	-- her own five, from COLOURS; the old name tables stay as the fallback.
+	-- Pass 113 cause: COLOURS is an ARRAY of rows, so COLOURS[g.id] was nil for all 43 girls and every one fell
+	-- back to heritage "Mixed" and the old name tables. That is the whole of the live 43 MISMATCH.
+	local own = BY_ID[g.id]
 	g.hairColour = (own and own.hair) or g.hair
 	g.clothColour = (own and own.cloth) or g.cloth
 	g.skinColour = (own and own.skin) or g.skin

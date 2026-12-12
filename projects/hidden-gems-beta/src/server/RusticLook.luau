@@ -320,6 +320,17 @@ function Look.dusk()
 	if sky then
 		sky.SkyboxBk = sky.SkyboxBk
 	end
+	-- Pass 113: a fixed 18.1 made every minute of the game dusk, and AreaLight then dropped brightness to 0.22,
+	-- which is why it was "always night". The slow clock now owns the surface light. If the module is missing the
+	-- old fixed dusk below still runs, so nothing breaks.
+	local ok, cycle = pcall(function()
+		return require(script.Parent:FindFirstChild("DayCycle") or game:GetService("ServerScriptService"))
+	end)
+	if ok and type(cycle) == "table" and cycle.start then
+		cycle.start()
+		print("[Look] surface light is on the slow day/night cycle; the mine keeps its own dark look")
+		return
+	end
 	Lighting.ClockTime = 18.1
 	Lighting.Brightness = 1.5
 	Lighting.Ambient = Color3.fromRGB(74, 60, 62)

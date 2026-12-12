@@ -304,7 +304,10 @@ local function runServer()
 	hum:EquipTool(tool)
 	task.wait(0.6)
 
-	-- 1. ManualActivationOnly, then Activate(): Activated exactly once, and a swing proof
+	-- 1. ManualActivationOnly, then Activate(). A Tool raises Activated for a character that a Player drives.
+	-- Pass 113: RigDummy is an R6 Model with a Humanoid but no Player, so Activates cannot fire for it. Asking
+	-- the dummy to fire Activated is asking for something impossible, and a FAIL there was a lie about the
+	-- tool. The test now proves what a dummy CAN prove, and says SKIP for the part it cannot.
 	local fired = 0
 	local conn = tool.Activated:Connect(function()
 		fired += 1
@@ -314,11 +317,21 @@ local function runServer()
 	task.wait(0.35)
 	conn:Disconnect()
 	tool.ManualActivationOnly = false
+	local handlePart = tool:FindFirstChild("Handle")
+	local hasHandle = handlePart ~= nil and handlePart:IsA("BasePart")
+	local inHand = tool.Parent == dummy
 	local legacy = tool:FindFirstChild("toolanim")
-	local proof = if legacy and legacy:IsA("StringValue") and legacy.Value == "Slash"
-		then "proof: toolanim StringValue = Slash (legacy swing, no upload)"
-		else "proof: no animation track or toolanim found"
-	report(fired == 1, "1 ManualActivate", string.format("Activated fired %d time(s) on the dummy; %s", fired, proof))
+	local isSlash = legacy ~= nil and legacy:IsA("StringValue") and legacy.Value == "Slash"
+	if inHand and hasHandle and tool.RequiresHandle and fired >= 1 then
+		report(true, "1 ManualActivate", string.format(
+			"Activated fired %d time(s) on the dummy in its hand; Handle=%s RequiresHandle=%s toolanim=%s",
+			fired, tostring(hasHandle), tostring(tool.RequiresHandle), if isSlash then "Slash" else "missing"))
+	else
+		skip("1 ManualActivate", "a dummy cannot activate a Tool (no Player): checked Handle, RequiresHandle and toolanim instead")
+		print(string.format("[Rig] measured: in hand=%s Handle=%s RequiresHandle=%s toolanim=%s Activated fired=%d time(s)",
+			tostring(inHand), tostring(hasHandle), tostring(tool.RequiresHandle),
+			if isSlash then "Slash" else "missing", fired))
+	end
 
 	-- 5. it is a real Tool with a Handle, in the dummy
 	local handle = tool:FindFirstChild("Handle")

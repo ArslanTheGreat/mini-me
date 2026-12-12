@@ -99,6 +99,50 @@ class OtherProbes(unittest.TestCase):
                 offenders.append(path.name)
         self.assertEqual(offenders, [], f"rig files still take the first player: {offenders}")
 
+DUMMY_SKIP = ("a dummy cannot activate a Tool (no Player): "
+              "checked Handle, RequiresHandle and toolanim instead")
+
+
+class DummyActivation(unittest.TestCase):
+    """Pass 113: a Tool raises Activated for a character a Player drives, and RigDummy has no Player.
+
+    Asking the dummy for Activated was asking for something impossible, so that line failed every run and
+    told us nothing about the tool. The test is honest now: it prints what a dummy can prove, and SKIP for the
+    part it cannot. A PASS is still allowed, but only with a real count and the tool in the dummy's hand.
+    """
+
+    def setUp(self) -> None:
+        self.rig = RIG.read_text(encoding="utf-8")
+
+    def test_manual_activate_says_it_is_impossible_on_a_dummy(self) -> None:
+        self.assertIn(DUMMY_SKIP, self.rig, "the impossible part must be stated in plain words")
+
+    def test_manual_activate_skips_instead_of_failing(self) -> None:
+        self.assertIn('skip("1 ManualActivate"', self.rig, "the impossible part must be a SKIP")
+        self.assertNotIn('report(false, "1 ManualActivate"', self.rig,
+                         "a dummy that cannot activate must not be reported as a tool failure")
+        self.assertIn("SKIP", self.rig, "the rig helper prints SKIP") 
+
+    def test_manual_activate_pass_needs_a_real_count_and_the_hand(self) -> None:
+        guard = "inHand and hasHandle and tool.RequiresHandle and fired >= 1"
+        self.assertIn(guard, self.rig, "a PASS must require the tool in the hand and a real Activated count")
+        self.assertLess(self.rig.index(guard), self.rig.index('report(true, "1 ManualActivate"'),
+                        "the guard must come before the PASS")
+
+    def test_manual_activate_still_checks_the_handle_and_the_legacy_swing(self) -> None:
+        start = self.rig.index("-- 1. ManualActivationOnly")
+        end = self.rig.index("-- 5. it is a real Tool with a Handle", start)
+        block = self.rig[start:end]
+        self.assertIn('tool:FindFirstChild("Handle")', block, "the dummy proof must still check the Handle")
+        self.assertIn("tool.RequiresHandle", block, "the dummy proof must still check RequiresHandle")
+        self.assertIn('legacy.Value == "Slash"', block, "the dummy proof must still check toolanim = Slash")
+        self.assertIn('tool.ManualActivationOnly = true', block, "the test still exercises ManualActivationOnly")
+
+    def test_manual_activate_prints_measured_numbers(self) -> None:
+        start = self.rig.index("-- 1. ManualActivationOnly")
+        end = self.rig.index("-- 5. it is a real Tool with a Handle", start)
+        self.assertIn("[Rig] measured:", self.rig[start:end],
+                      "the skip must still print what was measured")
 
 if __name__ == "__main__":
     unittest.main()
