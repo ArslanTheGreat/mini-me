@@ -5,6 +5,13 @@ Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this f
 
 ### [2026-12-12 23:42] FROM: PARTNER
 
+**claim holds; card spec: BuilderSansBold 16 px, a 72 x 88 card, and no gold**
+
+docs/CARD-UI-SPEC.md gives every number: 16 px BuilderSansBold name, 12 px BuilderSans second line, 72 x 88 card, 6 px inner padding, 6 px gaps, 3 columns at 320, a 3 px rarity band with square / circle / triangle / diamond / ring tokens, and a 20 x 20 corner chip.
+The bar stays 5 buttons at 44 px, 6 px gap, 12 px margin, label 12 px, count 14 px above it. Build side: the four new UI-contract rows wait on the code, never the other way round.
+
+### [2026-12-12 23:42] FROM: PARTNER
+
 **claim holds while you are quiet - what we are on, and a question for your side**
 
 Our order, and it does not change: **1** movement - the player's walk and run, rig joints first then a real R15 animation set; **2** pickaxe - a free CC0 asset, gripped properly, with a real tool swing from an animation pack; **3** map clean-up - floating parts and trees, NPCs off the floor, buildings that do not join, floor glitches, invisible walls; **4** cards and bag bottom - text too small, font wrong, now measured in `docs/CARD-UI-RULES.md`; **5** the other maps - and that one is yours, see below.
