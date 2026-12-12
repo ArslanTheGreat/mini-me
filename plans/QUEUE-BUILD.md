@@ -20,7 +20,7 @@ them there; this file does not copy them. Never publish a place version. A save 
 | 2026-12-12 | Pass 137: our own swing arc on the grip weld, and no strike without a pickaxe in hand | `7d09a34` |
 | 2026-12-12 | Pass 132-135 written back to `src`, including the four road blockers: travel doors 8.00 clear, `Portal step` 0.30, mine mouth headroom 7.35, `Doors.start()` adopts a door that already exists | `cda8b36` |
 | 2026-12-12 | The place contract locked (`docs/PLACE-CONTRACT.md`) and the bag and pickaxe rows of the UI contract green | `7f6196f`, `2681121` |
-| 2026-12-12 | Pass 140: the arm swings. The `RightShoulder` AnimationConstraint carries the arc, written in `PreSimulation` (the only phase that holds: -70 deg lifts the hand from y -0.954 to +0.549 in torso space there, 0.000 from RenderStepped or Heartbeat). The `RightGrip` weld stays at rest so the tool cannot float. Ten swings: hand 0.806 before and after, drift 0.493 deg, windup 74.08 deg, contact 84.03 deg | `9cce652` |
+| 2026-12-12 | Pass 140: the arm swings. The `RightShoulder` AnimationConstraint carries the arc, written in `PreSimulation` (the only phase that holds: -70 deg lifts the hand from y -0.954 to +0.549 in torso space there, 0.000 from RenderStepped or Heartbeat). The `RightGrip` weld stays at rest so the tool cannot float. Ten swings: hand 0.806 before and after, drift 0.493 deg, windup 74.08 deg, contact 84.03 deg | `6ce1848` |
 
 ## NOW
 
