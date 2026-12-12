@@ -561,6 +561,18 @@ local function startRemotes()
 	end
 
 	swing.OnServerEvent:Connect(function(player, dir)
+		-- pass 137: no pickaxe in the hand, no swing at all: no seam hit and no creature damage
+		local hand = player.Character
+		local pick = nil
+		for _, c in ipairs(hand and hand:GetChildren() or {}) do
+			if c:IsA("Tool") and c:GetAttribute("ToolId") == "pickaxe" then
+				pick = c
+			end
+		end
+		if not pick then
+			print(string.format("[MineLife] %s swung with no pickaxe in the hand: ignored", player.Name))
+			return
+		end
 		player:SetAttribute("Mine_Swings", (player:GetAttribute("Mine_Swings") or 0) + 1)
 		-- the same swing is the pickaxe hit on the seam
 		pcall(function()

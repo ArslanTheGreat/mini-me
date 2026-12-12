@@ -198,6 +198,11 @@ local lastSwingAt = -1
 
 local function swing()
 	if not canSwing then return end
+	-- pass 137: a strike needs a pickaxe in the hand. No tool, no swing, no dust, no sound, no ore damage.
+	if not toolOnCharacter() then
+		print("[Swing] no pickaxe in the hand: no swing")
+		return
+	end
 	local ch = player.Character
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
 	if not hum or hum.Health <= 0 then return end

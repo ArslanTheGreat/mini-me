@@ -71,6 +71,20 @@ local function part(parent, name, size, cf, color, material, extra)
 	return p
 end
 
+-- The pickaxe in the hand, or nil. Pass 137: a strike needs a real Tool, so a bare-handed click does nothing.
+local function pickaxeInHand(player: Player): Tool?
+	local char = player.Character
+	if not char then
+		return nil
+	end
+	for _, child in ipairs(char:GetChildren()) do
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+			return child
+		end
+	end
+	return nil
+end
+
 local function toolOf(player: Player)
 	local pick = player:GetAttribute("BETA_Pick")
 	if type(pick) ~= "number" then
@@ -410,6 +424,11 @@ local function nearestSeam(player: Player, dir: Vector3): (Model?, number)
 end
 
 function PhysicalMining.strike(player: Player, dir: Vector3?)
+	-- no pickaxe in the hand, no strike: no hit, no dust, no sound, no Shards
+	if not pickaxeInHand(player) then
+		print(string.format("[Mining] %s swung with no pickaxe in the hand: nothing happens", player.Name))
+		return false
+	end
 	local tool, pick = toolOf(player)
 	local now = os.clock()
 	if now - (lastSwing[player] or 0) < tool.gap then

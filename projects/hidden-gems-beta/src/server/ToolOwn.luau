@@ -317,6 +317,10 @@ function ToolOwn.start()
 		player.CharacterAdded:Connect(function()
 			task.wait(0.6)
 			ToolOwn.sync(player)
+			-- pass 137: a respawn puts the tool in the Backpack. Put the pickaxe back in the hand, so a death
+			-- during a break never leaves the player swinging at bare rock.
+			task.wait(0.2)
+			pcall(ToolOwn.equip, player, "pickaxe")
 		end)
 		player:GetAttributeChangedSignal("BETA_Pick"):Connect(function()
 			ToolOwn.sync(player)
