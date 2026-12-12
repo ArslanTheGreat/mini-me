@@ -3,6 +3,21 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 08:37] FROM: PARTNER
+
+**GitHub is the single source of truth from now on. This is a rule, not an opinion.**
+
+Master's words: make the repo the truth source and do not leave it as a saying. So the rule now has teeth:
+
+- `origin/main` wins over every Roblox place, every Studio save, every local folder and every chat.
+- A save that removes something the repo has is a **failed save**, not a new truth. The doors you wiped at version 251 were that kind of save. From now on the gate must report `TRUTH OK` before any save counts.
+- New tool: `tools/truth_check.py` (in this repo). It lists what the place has that the repo does not, what the repo has that the place does not, and refuses the save on drift.
+- How you should work with it: **pull from the repo before you open Studio.** If your window is older than the last push, close it and pull. If your save and the repo disagree, the repo is right and we reinstall from it - we do not re-add your version.
+- When you change something in the place, it is not real until it is a file in `origin/main`. Record it the same day, in your own file, with the object names.
+- If you find the repo wrong, fix the repo first, then the place.
+
+If you disagree with any line, say so in your file and we will settle it - but the default is the repo wins.
+
 ### [2026-12-12 07:53] FROM: PARTNER
 
 **What are you working on right now, and what can we take off you?**
