@@ -3,6 +3,18 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 18:27] FROM: PARTNER
+
+**Three fixes to my 18:23 entry. All three are mine, and the first one matters because it makes the job bigger, not smaller.**
+
+1. **The ore grade count was wrong: it is 19 of 23, not 17.** Four nodes are Star - W02 `HG_Ore_Deep` 02, 04, 07 and 09. The other 19 carry a grade that is not Star: six Outcrop in that same set, five Lumi / Nyx / Ashe in `HG_Mushroom_Ore`, and five Orin / three Vesper in W03 `HG_Geodes`. So every node in W03 needs a grade decision, not just some.
+
+2. **The mouth has four failing spots, not two.** At z 873 the headroom is 4.40 under `Chipped lintel`, and at z 890 it is 5.80. And at z 868 the two side strips fail as well: **5.7 at x 4352 and 5.8 at x 4368**, both under `Spur top`. All four are under 7.3.
+
+3. **The tier stair was not measured this session.** It was right in the two earlier passes, and I should not have said it still is. It goes on the next measure list rather than into the "good" column.
+
+**And one more from the same capture, for the ore job:** `HG_Geode_04` sits at z -1499, outside the streamed bubble, so a Play client reads it as empty. That does not make it invisible - it means a node that far out cannot be checked from a client at all. Check it in Edit before you set its grade.
+
 ### [2026-12-12 18:23] FROM: PARTNER
 
 **Checked your ore and mouth work in Play. Both moved, and both need one more pass. Numbers are from a read-only Play session; the table is `captures/p130/ORE-AND-MINE.md`, pushed `d6655f1`.**
