@@ -14,7 +14,25 @@ local player = Players.LocalPlayer
 local HudLayout = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("HudLayout"))
 local CardArt = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CardArt"))
 local Roster = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Roster"))
-local remotes = ReplicatedStorage:WaitForChild("GirlCardRemotes")
+-- Pass 127: the server may start after this client, so wait with a timeout and keep asking. A single failed
+-- boot must not leave the cards dead for the whole session.
+local function waitForRemotes(timeout, tries)
+	for attempt = 1, tries do
+		local found = ReplicatedStorage:FindFirstChild("GirlCardRemotes")
+		if found and found:FindFirstChild("State") and found:FindFirstChild("Reveal") then
+			print(string.format("[Cards] remotes found on attempt %d", attempt))
+			return found
+		end
+		task.wait(timeout)
+	end
+	return nil
+end
+
+local remotes = waitForRemotes(1, 60)
+if not remotes then
+	print("[Cards] no GirlCardRemotes after 60 s: card controls stay off, the rest of the HUD is unaffected")
+	return "GirlCardsClient: no remotes"
+end
 local StateFn = remotes:WaitForChild("State")
 local PartyFn = remotes:WaitForChild("SetParty")
 local ModeFn = remotes:WaitForChild("SetMode")

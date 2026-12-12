@@ -230,6 +230,19 @@ function CuttingHouse.build(solidGroundY)
 			end
 			return tostring(ok) .. " " .. tostring(line)
 		end
+		if action == "LooseCore" then
+			-- Pass 128: reveal one core in front of the player, so the cut prompt and the take prompt can be pressed
+			local who = player or game:GetService("Players"):GetPlayers()[1]
+			local ok, name = require(script.Parent:WaitForChild("PhysicalMining")).looseCore(who, tostring(arg or "timber"))
+			return tostring(ok) .. " " .. tostring(name)
+		end
+		if action == "GiveShards" then
+			-- Pass 128: a test hook for the shop, so a Play run can prove a purchase without a long dig
+			local who = player or game:GetService("Players"):GetPlayers()[1]
+			local n = tonumber(arg) or 100
+			local ok, balance = require(script.Parent:WaitForChild("Wallet")).add(who, "shards", n, "test hook")
+			return tostring(ok) .. " " .. tostring(balance)
+		end
 		if action == "GiveCore" then
 			-- seeds the bag only; the cut itself still comes from the bench prompt
 			local who = player or game:GetService("Players"):GetPlayers()[1]

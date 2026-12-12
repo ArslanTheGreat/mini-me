@@ -16,6 +16,7 @@ if not snipe then
 end
 
 local panel = nil
+local refreshGems = nil -- set when the panel is built, called on every open so the list is never stale
 
 local function slot(parent, y, label, note, action)
 	local b = Instance.new("TextButton")
@@ -59,13 +60,16 @@ end
 local function open()
 	if panel then
 		panel.Visible = true
+		if refreshGems then
+			refreshGems()
+		end
 		return
 	end
 	panel = Instance.new("Frame")
 	panel.Name = "HG_Bag"
 	panel.AnchorPoint = Vector2.new(0.5, 0.5)
 	panel.Position = UDim2.fromScale(0.5, 0.5)
-	panel.Size = UDim2.fromOffset(340, 220)
+	panel.Size = UDim2.fromOffset(340, 284)
 	panel.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
 	panel.Parent = snipe
 	local c = Instance.new("UICorner")
@@ -84,14 +88,68 @@ local function open()
 	title.TextColor3 = Color3.fromRGB(246, 240, 230)
 	title.Text = "BAG"
 	title.Parent = panel
+	-- Pass 127: the bag names the gems the player really holds, from the same saved list the GEMS panel reads.
+	local gemsLine = Instance.new("TextLabel")
+	gemsLine.Name = "GemsLine"
+	gemsLine.BackgroundTransparency = 1
+	gemsLine.AnchorPoint = Vector2.new(0, 1)
+	gemsLine.Position = UDim2.new(0, 14, 1, -38)
+	gemsLine.Size = UDim2.new(1, -28, 0, 20)
+	gemsLine.Font = Enum.Font.Gotham
+	gemsLine.TextSize = 12
+	gemsLine.TextXAlignment = Enum.TextXAlignment.Left
+	gemsLine.TextColor3 = Color3.fromRGB(140, 235, 200)
+	gemsLine.Text = "Gems: reading the save..."
+	gemsLine.Parent = panel
+
+	local function readGems()
+		local fn
+		for attempt = 1, 20 do
+			local remotes = ReplicatedStorage:FindFirstChild("ShopRemotes")
+			fn = remotes and remotes:FindFirstChild("Gems")
+			if fn then
+				break
+			end
+			task.wait(0.5)
+		end
+		if not fn then
+			gemsLine.Text = "Gems: the shop service is not up"
+			return
+		end
+		local ok, result = pcall(function()
+			return fn:InvokeServer()
+		end)
+		if not ok or not result then
+			gemsLine.Text = "Gems: no answer from the save"
+			return
+		end
+		local gems = result.gems or {}
+		local parts = {}
+		for index, gem in ipairs(gems) do
+			if index > 3 then
+				break
+			end
+			table.insert(parts, string.format("T%d %s", gem.tier or 1, gem.grade or "I"))
+		end
+		gemsLine.Text = string.format("Gems: %d held, shards %d%s", #gems, result.shards or 0,
+			(#parts > 0 and ("  -  " .. table.concat(parts, ", ")) or ""))
+	end
+
 	slot(panel, 40, "CARDS", "Your girls, their bond and their pages", function()
 		local f = _G.HG_openCards
 		if f then
 			f()
 		end
 	end)
+	slot(panel, 104, "TOOLS", "Put a tool in the hand: pickaxe, sack, lantern, spyglass, shield, bandage", function()
+		local f = _G.HG_openTools
+		if f then
+			f()
+		end
+	end)
 	if player.UserId == OWNER_ID then
-		slot(panel, 104, "BOARD", "Hoverboard: equip, ride, put away", function()
+		-- pass 127: the board slot sat on top of the tools slot, so one of the two was unreachable
+		slot(panel, 168, "BOARD", "Hoverboard: equip, ride, put away", function()
 			local r = ReplicatedStorage:FindFirstChild("HGBoard")
 			if r then
 				r:FireServer("Toggle")
@@ -114,6 +172,8 @@ local function open()
 	close.Activated:Connect(function()
 		panel.Visible = false
 	end)
+	refreshGems = readGems
+	readGems()
 end
 
 -- the panel is built once at start and hides, so a test can show it without a synthetic click

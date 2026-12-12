@@ -7,6 +7,10 @@
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
+      "title": "Pass 128: the HUD row is in BETA and the tools, the shop, the field guide and the core prompts are proved by real input",
+      "detail": "HudLayout and the client scripts were synced into BETA and saved as TeamCreate version 308. Play shows six bottom buttons in BottomRow at y 1019: BAG, GEMS, PARTY - SOON, MAP - SOON, SHOP, SET; PARTY and MAP are drawn at 0.45 transparency and say SOON. Equip now asks the server: ToolOwn owns a ToolRemotes.Equip remote, so tapping the sack row printed 'in hand HG_Tool_sack' and the character held HG_Tool_sack. A shop buy answers with the same call's state, so one click took 360 shards to 310 and pickaxe tier 1 to 2 while the attribute read 310 and the panel showed 310; the earlier redraw closed the panel by itself, and a click on the panel had been landing because a text row named 'Pickaxe tier' matched before the buy row. The field guide has a FIELD GUIDE button and its own CLOSE; a click opened it with five lines and attribute true, a click on CLOSE set both false. A revealed core carries two prompts, E cut and Q take: a held E paid 'Cut II: +18 Shards, 328 in the wallet', and a press of Q put a tier 2 core in the bag."
+    },
+    {
       "title": "Pass 126: the pickaxe swings on its grip weld and a real click proves it; the card waits for a tap",
       "detail": "The swing no longer needs a joint. The tool's own RightGrip weld is animated: weld.C0 = rest x (turn about the hand + up to 0.20 studs of shift), driven by one client RenderStepped loop that is bound on equip and torn down on unequip. Measured from a real mouse click in Play: rest +1.5 degrees, +0.20 s +77.0 degrees (handle 0.85 studs through the arc), +0.40 s -1.0 degrees. Swing 0.40 s, strike 0.20 s, core cut 2.00 s. The girl-card reveal no longer opens by itself: a reveal fills a small corner chip and only a tap opens the card, so nothing covers the character at spawn. The five pickaxe meshes stay part-built in BETA because a script cannot set MeshPart.MeshId there; ASSET-IDS.md now says 'uploaded, placed by hand, not by script'."
     },
@@ -730,8 +734,9 @@
     "pass 112: the new fringe and the disc shield have not been looked at; the pickaxe ManualActivate test FAILs on the dummy; the live Roster still reads 0 MATCH / 43 MISMATCH inside the running module",
     "pass 113: the cycle was watched for about 4 minutes only (8.0 to 10.21), not through a full 45 minute day; the underground preset was not walked in the mine",
     "pass 114: no painted card is uploaded, because the 22 jpg files are not in this workspace and there is no Open Cloud key; the mine and village pictures are invalid (the world pulled the player back to the plaza)",
-    "pass 121: the doors in the two map places have not been pressed in a running session by me (the pictures show them built); Master pressed the BETA doors in the live game and travelled for real; the id-to-map mapping is still a guess"
+    "pass 121: the doors in the two map places have not been pressed in a running session by me (the pictures show them built); Master pressed the BETA doors in the live game and travelled for real; the id-to-map mapping is still a guess",
+    "Pass 128: nothing was published, so the owner still sees the published place, not this save. The proofs ran in Studio Play on the saved place; no phone, tablet or second player was in the session."
   ],
   "source_hash": "f9c7f6cc4307d1496e193ce645e62582fff6563b92be4830aac6ceda10e1bc0e",
-  "content_hash": "51350e81a18d0e69611db7e52a5f09d5924161eaba66abec9d63e2a0ee21e8ba"
+  "content_hash": "bd171b923bf34b970a48d7b5583e018b15e9d163b74a66fe56e5d39b4f7c04bd"
 }
