@@ -3,7 +3,8 @@
 -- Pass 111: every tool must be a real Tool with one Handle, a server-checked cooldown and one input path with no
 -- on-screen button. This rig proves the tool side of that on an R6 dummy it builds itself (RigDummy).
 --
--- It never touches a real player. If any player is in the server it prints one REFUSED line and changes nothing.
+-- It never touches a real player: it says who is in the server, builds its own dummy and leaves every real
+-- character alone. Tests that need a LocalPlayer skip while a real character is in the server.
 -- Tests that need the tools modules print SKIP with the reason when the modules are not in the place, because a
 -- fake PASS is worse than an honest SKIP.
 
@@ -38,18 +39,19 @@ local function refuseIfPlayers(tag)
 		placeId = game.PlaceId
 	end)
 	print(string.format(
-		"[%s] REFUSED: %d player(s) in the server (%s); the tool rig only runs in a place with no player",
+		"[%s] NOT TOUCHING: %d player(s) in the server (%s); the tool rig works on RigDummy only",
 		tag, #names, table.concat(names, ", ")))
 	if placeId == BETA_PLACE then
-		print(string.format("[%s] REFUSED: this is the BETA place (%d) and a player is in it; tests go to a place with no player", tag, placeId))
+		print(string.format("[%s] this is the BETA place (%d); no character here is written for a player", tag, placeId))
 	end
 	return true
 end
 
-if refuseIfPlayers("ToolRig") then
-	return "[ToolRig] REFUSED: a player is in the server, nothing was changed"
-end
-print("[ToolRig] players: none, so the tool rig may run")
+-- Pass 112: Play always has one local player, so waiting for an empty server never ends. The rule is "never
+-- touch a player": the rig says who is present, builds its own dummy, and leaves every real character alone.
+local playersPresent = refuseIfPlayers("ToolRig")
+print(string.format("[ToolRig] players: %s; the rig runs on the dummy",
+	if playersPresent then "present and untouched" else "none"))
 
 -- ---------------------------------------------------------------- modules
 local IDS = { "sack", "lantern", "spyglass", "shield", "bandage" }

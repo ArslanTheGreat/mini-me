@@ -88,12 +88,10 @@ def main() -> int:
         if any(line.startswith("bridge error") for line in lines) or not lines:
             bridge_failed = True
 
-    refused = [line for line in results if "REFUSED:" in line]
-    if refused:
+    tested = [line for line in results if re.match(r"^\s*(PASS|FAIL|SKIP)\b", line)]
+    if not tested:
         print()
-        print("tool rig: refused, nothing was tested")
-        for line in refused:
-            print("  " + line.strip())
+        print("tool rig: no PASS, FAIL or SKIP line, so nothing was tested")
         return 3
 
     assert_line = re.compile(r"^\s*(PASS|FAIL)\b")

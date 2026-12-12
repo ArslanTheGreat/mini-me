@@ -417,6 +417,18 @@
     {
       "title": "Pass 111: Roblox's own touch button was the SWING button",
       "detail": "BindAction's third argument was true, which makes Roblox draw a touch button for the action. It is false now, and a checker fails the build if a tool binding ever creates a visible button."
+    },
+    {
+      "title": "Pass 112: the Swing button came from retired LocalScripts that still ran",
+      "detail": "Retired copies of a client script were parked inside StarterPlayerScripts, where a LocalScript still executes at Play. Eight retired chunks moved to ServerStorage.HG_Retired and disabled; the running session then reported 0 swing buttons."
+    },
+    {
+      "title": "Pass 112: place synced and verified",
+      "detail": "79 chunks compared, 8 differed, all pushed and read back byte for byte, then 0 differences. Chibi and Tools pushed again after pass-112 edits."
+    },
+    {
+      "title": "Pass 112: first face shot after the out fix",
+      "detail": "Eyes too big and too high, blush at eye level, fringe and sides read as lumps. Fringe and shield fixed after the shot; the face numbers are in captures/p112/face-review.md."
     }
   ],
   "nature": [
@@ -636,8 +648,9 @@
     "pass 108: the 43 live chibi skin colours were printed from a stale Roster module in Studio (ede showed the old fallback), so the live print must be re-run; the chibi face in captures/p108/chibi-front.jpg is hidden by the stall canopy",
     "pass 109: the Studio copy of Roster is stale, so the live 43-skin print is not proof; the chibi face faults are written down but not yet fixed",
     "pass 110: no new chibi capture after the out-sign fix, and the live Roster still serves the old table until the Studio window is stopped and played once by hand",
-    "pass 111: the six tool rigs have not run on a dummy because a player is in the BETA place; the tools are not in the place yet, so the owner cannot click them until the next push"
+    "pass 111: the six tool rigs have not run on a dummy because a player is in the BETA place; the tools are not in the place yet, so the owner cannot click them until the next push",
+    "pass 112: the new fringe and the disc shield have not been looked at; the pickaxe ManualActivate test FAILs on the dummy; the live Roster still reads 0 MATCH / 43 MISMATCH inside the running module"
   ],
   "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
-  "content_hash": "3406f429a436fc56e2053da2c8b5ef4ef3149f7351c4c32016a475a3460a44b9"
+  "content_hash": "1beac1a5ccd922ddec394b0839d09559d178f075fd6d0557526e00343e192023"
 }

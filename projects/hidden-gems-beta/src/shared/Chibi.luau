@@ -121,18 +121,21 @@ local function hair(model, centre, rot, headSize, girl)
 		at(0, -headSize * 0.32, headSize * 0.26), Enum.PartType.Ball)
 	-- side panels, just outside the eye line: they cover the skull beside the face and hide the ear tops
 	for _, s2 in ipairs({ -1, 1 }) do
-		part(model, "Chibi hair side", Vector3.new(headSize * 0.24, headSize * 0.86, headSize * 0.86), c,
-			at(s2 * headSize * 0.50, -headSize * 0.04, headSize * 0.02), Enum.PartType.Ball)
+		-- Pass 112: the panels sat low and narrow, so they read as two lumps stuck on the ears. They are taller
+		-- and higher now, so they meet the fringe band and cover the whole side of the skull.
+		part(model, "Chibi hair side", Vector3.new(headSize * 0.28, headSize * 1.00, headSize * 0.94), c,
+			at(s2 * headSize * 0.48, headSize * 0.02, headSize * 0.04), Enum.PartType.Ball)
 	end
-	-- fringe: three lenses across the brow, each 0.30 wide, on the skull, all above the eye tops
-	local fringeX = { -0.20, 0, 0.20 }
+	-- fringe: Pass 112, three lenses read as three lumps with gaps. Five lenses, each wider, all lower than
+	-- before, so they reach past each other and read as one band that follows the skull curve.
+	local fringeX = { -0.30, -0.16, 0, 0.16, 0.30 }
 	for i, fx in ipairs(fringeX) do
-		local wide = 0.26
-		if i == 2 then
-			wide = 0.30
+		local wide = 0.33
+		if i == 3 then
+			wide = 0.34
 		end
-		part(model, "Chibi fringe", Vector3.new(headSize * wide, headSize * 0.22, headSize * 0.16), c,
-			onSkull(headSize * fx, headSize * 0.27, headSize * 0.01), Enum.PartType.Ball)
+		part(model, "Chibi fringe", Vector3.new(headSize * wide, headSize * 0.26, headSize * 0.18), c,
+			onSkull(headSize * fx, headSize * 0.20, headSize * 0.015), Enum.PartType.Ball)
 	end
 	-- one ahoge: a small tuft that breaks the outline
 	part(model, "Chibi ahoge", Vector3.new(headSize * 0.13, headSize * 0.22, headSize * 0.12), c,

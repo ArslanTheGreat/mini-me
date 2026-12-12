@@ -29,14 +29,16 @@ function Guard.players(): { string }
 	return names
 end
 
--- Returns true when the caller must stop. It prints exactly one line and changes nothing.
+-- Returns true when a player is present. It prints exactly one line. Pass 112: Play always has one local
+-- player, so a rig cannot wait for an empty server; the rule is that it never touches one. Callers run on the
+-- dummy and skip the tests that would need a LocalPlayer.
 function Guard.refuse(tag: string): (boolean, string)
 	local names = Guard.players()
 	if #names == 0 then
 		return false, ""
 	end
 	local line = string.format(
-		"[%s] REFUSED: %d player(s) in the server (%s); the rig only runs in a place with no player",
+		"[%s] NOT TOUCHING: %d player(s) in the server (%s); the rig works on RigDummy only",
 		tag, #names, table.concat(names, ", "))
 	print(line)
 	return true, line

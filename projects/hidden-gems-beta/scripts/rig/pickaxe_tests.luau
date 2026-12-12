@@ -41,19 +41,21 @@ local function refuseIfPlayers(tag)
 		placeId = game.PlaceId
 	end)
 	local line = string.format(
-		"[%s] REFUSED: %d player(s) in the server (%s); the rig only runs in a place with no player",
+		"[%s] NOT TOUCHING: %d player(s) in the server (%s); the rig works on RigDummy only",
 		tag, #names, table.concat(names, ", "))
 	print(line)
 	if placeId == BETA_PLACE then
-		print(string.format("[%s] REFUSED: this is the BETA place (%d) and a player is in it; tests go to a place with no player", tag, placeId))
+		print(string.format("[%s] this is the BETA place (%d); no character here is written for a player", tag, placeId))
 	end
 	return true
 end
 
-if refuseIfPlayers("Rig") then
-	return "[Rig] REFUSED: a player is in the server, nothing was changed"
-end
-print("[Rig] players: none, so the rig may run")
+-- Pass 112: Play always has one local player, so "no player" can never be true in Studio. The rule is not
+-- "wait for an empty server", it is "never touch a player". The rig now says who is present and works on its
+-- own dummy; the two tests that need a LocalPlayer skip while a real character is in the server.
+local playersPresent = refuseIfPlayers("Rig")
+print(string.format("[Rig] players: %s; the rig runs on the dummy",
+	if playersPresent then "present and untouched" else "none"))
 
 local function nodesFolder()
 	local nodes = workspace:FindFirstChild("BETA_Nodes")
@@ -409,18 +411,18 @@ local function runServer()
 	dummy:Destroy()
 	print(string.format("[Rig] restored: %d world seam(s) back, impact remote back, dummy removed", hiddenCount))
 
-	-- 4 and 7 need a LocalPlayer, and there is none in a place with no player
-	skip("4 tap path", "needs a LocalPlayer; run in an empty test place")
-	skip("7 tap swing", "needs a LocalPlayer; run in an empty test place")
+	-- 4 and 7 need a LocalPlayer, and the only one in Play is a real character we must not drive
+	skip("4 tap path", "needs a LocalPlayer, and the only one here is a player: not driven")
+	skip("7 tap swing", "needs a LocalPlayer, and the only one here is a player: not driven")
 end
 
 -- ================================================================ the client phase
 -- With no player there is no LocalPlayer, so the two tap tests cannot run and say so.
 local function runClient()
 	local player = Players.LocalPlayer
-	if not player then
-		skip("4 tap path", "needs a LocalPlayer; run in an empty test place")
-		skip("7 tap swing", "needs a LocalPlayer; run in an empty test place")
+	if playersPresent or not player then
+		skip("4 tap path", "the only LocalPlayer here is a real character: not driven")
+		skip("7 tap swing", "the only LocalPlayer here is a real character: not driven")
 		return
 	end
 	local plrGui = player:FindFirstChild("PlayerGui")

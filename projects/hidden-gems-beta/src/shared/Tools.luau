@@ -22,6 +22,15 @@ local Tools = {}
 Tools.IDS = { "pickaxe", "sack", "lantern", "spyglass", "shield", "bandage" }
 
 local TRIS_PER_PART = 12
+-- A Roblox Cylinder part is 96 triangles, not 12. Pass 112: the shield face is a real disc, so its count
+-- must be the real one and not a rounded guess.
+local TRIS_CYLINDER = 96
+local function trisOf(spec)
+	if spec and spec.shape == Enum.PartType.Cylinder then
+		return TRIS_CYLINDER
+	end
+	return TRIS_PER_PART
+end
 
 local PALETTE = {
 	canvas = Color3.fromRGB(196, 176, 142),
@@ -41,6 +50,10 @@ local PALETTE = {
 
 -- `at` and `size` are in Handle space: +Y up out of the fist, -Z the way the tool points.
 -- `grip` puts the fist on the Handle and aims the business end forward.
+-- A Cylinder part lies along X. Turned a quarter about Y, its axis runs along Z, so the shield is a disc
+-- that faces the same way as the rest of the tool.
+local DISC = CFrame.Angles(0, math.rad(90), 0)
+
 local SHAPE = {
 	sack = {
 		cooldown = 1.20,
@@ -106,18 +119,14 @@ local SHAPE = {
 		handle = { size = Vector3.new(0.09, 0.28, 0.09), key = "woodDark", material = Enum.Material.Wood },
 		tiers = {
 			timber = {
-				{ name = "Face", size = Vector3.new(0.80, 0.80, 0.09), at = Vector3.new(0, 0, -0.10), key = "wood", material = Enum.Material.Wood },
-				{ name = "RimTop", size = Vector3.new(0.86, 0.08, 0.11), at = Vector3.new(0, 0.40, -0.10), key = "iron", material = Enum.Material.Metal },
-				{ name = "RimBottom", size = Vector3.new(0.86, 0.08, 0.11), at = Vector3.new(0, -0.40, -0.10), key = "iron", material = Enum.Material.Metal },
-				{ name = "Boss", size = Vector3.new(0.16, 0.16, 0.07), at = Vector3.new(0, 0, -0.18), key = "ironLight", material = Enum.Material.Metal },
+				{ name = "Rim", size = Vector3.new(0.08, 0.88, 0.88), at = Vector3.new(0, 0, -0.09), key = "iron", material = Enum.Material.Metal, shape = Enum.PartType.Cylinder, rot = DISC },
+				{ name = "Face", size = Vector3.new(0.10, 0.78, 0.78), at = Vector3.new(0, 0, -0.10), key = "wood", material = Enum.Material.Wood, shape = Enum.PartType.Cylinder, rot = DISC },
+				{ name = "Boss", size = Vector3.new(0.06, 0.18, 0.18), at = Vector3.new(0, 0, -0.16), key = "ironLight", material = Enum.Material.Metal, shape = Enum.PartType.Cylinder, rot = DISC },
 			},
 			vault = {
-				{ name = "Face", size = Vector3.new(0.94, 0.94, 0.10), at = Vector3.new(0, 0, -0.11), key = "wood", material = Enum.Material.Wood },
-				{ name = "RimTop", size = Vector3.new(1.00, 0.09, 0.12), at = Vector3.new(0, 0.47, -0.11), key = "iron", material = Enum.Material.Metal },
-				{ name = "RimBottom", size = Vector3.new(1.00, 0.09, 0.12), at = Vector3.new(0, -0.47, -0.11), key = "iron", material = Enum.Material.Metal },
-				{ name = "RimLeft", size = Vector3.new(0.09, 1.00, 0.12), at = Vector3.new(-0.47, 0, -0.11), key = "iron", material = Enum.Material.Metal },
-				{ name = "RimRight", size = Vector3.new(0.09, 1.00, 0.12), at = Vector3.new(0.47, 0, -0.11), key = "iron", material = Enum.Material.Metal },
-				{ name = "Boss", size = Vector3.new(0.18, 0.18, 0.07), at = Vector3.new(0, 0, -0.20), key = "ironLight", material = Enum.Material.Metal },
+				{ name = "Rim", size = Vector3.new(0.09, 1.02, 1.02), at = Vector3.new(0, 0, -0.10), key = "iron", material = Enum.Material.Metal, shape = Enum.PartType.Cylinder, rot = DISC },
+				{ name = "Face", size = Vector3.new(0.11, 0.92, 0.92), at = Vector3.new(0, 0, -0.11), key = "wood", material = Enum.Material.Wood, shape = Enum.PartType.Cylinder, rot = DISC },
+				{ name = "Boss", size = Vector3.new(0.07, 0.20, 0.20), at = Vector3.new(0, 0, -0.18), key = "ironLight", material = Enum.Material.Metal, shape = Enum.PartType.Cylinder, rot = DISC },
 			},
 		},
 	},
@@ -149,7 +158,11 @@ function Tools.triangles(id, tier)
 	if not parts then
 		return 0
 	end
-	return (1 + #parts) * TRIS_PER_PART
+	local total = TRIS_PER_PART
+	for _, spec in ipairs(parts) do
+		total = total + trisOf(spec)
+	end
+	return total
 end
 
 function Tools.cooldown(id, tier)
@@ -168,11 +181,19 @@ function Tools.reach(id)
 	return shape and shape.reach or 6
 end
 
-local function part(parent, name, size, cf, colour, material)
+local function part(parent, name, size, cf, colour, material, shape, rot)
 	local p = Instance.new("Part")
+	if shape then
+		p.Shape = shape
+	end
+	if rot then
+		p.CFrame = cf * rot
+	end
 	p.Name = name
 	p.Size = size
-	p.CFrame = cf
+	if not rot then
+		p.CFrame = cf
+	end
 	p.Color = colour
 	p.Material = material or Enum.Material.SmoothPlastic
 	p.Anchored = false
@@ -217,7 +238,7 @@ function Tools.build(id, tier)
 	handle:SetAttribute("IsHandle", true)
 
 	for _, spec in ipairs(parts) do
-		local p = part(tool, spec.name, spec.size, CFrame.new(spec.at), PALETTE[spec.key], spec.material)
+		local p = part(tool, spec.name, spec.size, CFrame.new(spec.at), PALETTE[spec.key], spec.material, spec.shape, spec.rot)
 		local weld = Instance.new("WeldConstraint")
 		weld.Part0 = handle
 		weld.Part1 = p

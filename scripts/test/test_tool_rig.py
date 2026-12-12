@@ -32,14 +32,14 @@ class ToolRigSource(unittest.TestCase):
 
     def test_guard_line_is_exact(self) -> None:
         self.assertIn(
-            "[%s] REFUSED: %d player(s) in the server (%s); the tool rig only runs in a place with no player",
+            "[%s] NOT TOUCHING: %d player(s) in the server (%s); the tool rig works on RigDummy only",
             self.text,
         )
         self.assertIn("refuseIfPlayers", self.text)
         self.assertIn("102583151469622", self.text, "the rig must name the BETA place it refuses to test in")
 
     def test_refusal_happens_before_any_change(self) -> None:
-        guard_call = self.text.index("if refuseIfPlayers(")
+        guard_call = self.text.index('refuseIfPlayers("ToolRig")')
         dummy_build = self.text.index("local function buildDummy")
         self.assertLess(guard_call, dummy_build, "the guard must run before the dummy is built")
 
@@ -129,8 +129,8 @@ class ToolRigRunner(unittest.TestCase):
 
     def test_runner_exits_three_on_a_refusal(self) -> None:
         refusal = (
-            "[ToolRig] REFUSED: 1 player(s) in the server (Master); "
-            "the tool rig only runs in a place with no player"
+            "[ToolRig] NOT TOUCHING: 1 player(s) in the server (Master); "
+            "the tool rig works on RigDummy only"
         )
         self.assertEqual(self._run_runner(refusal), 3)
 

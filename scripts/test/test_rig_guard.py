@@ -17,7 +17,8 @@ GUARD = BETA / "scripts" / "rig" / "guard.luau"
 RUNNER = BETA / "scripts" / "rig" / "run_pickaxe_tests.py"
 DEBUG_PROBE = BETA / "src" / "server" / "DebugProbe.luau"
 
-REFUSAL = "REFUSED: %d player(s) in the server (%s); the rig only runs in a place with no player"
+REFUSAL = "NOT TOUCHING: %d player(s) in the server (%s); the rig works on RigDummy only"
+PROBE_REFUSAL = "REFUSED: %d player(s) in the server (%s); the rig only runs in a place with no player"
 
 
 def code_only(text: str) -> str:
@@ -59,9 +60,9 @@ class RigGuard(unittest.TestCase):
         self.assertIn(REFUSAL, text)
         self.assertIn("102583151469622", text)
 
-    def test_runner_reports_a_refusal(self) -> None:
+    def test_runner_reports_nothing_tested(self) -> None:
         text = RUNNER.read_text(encoding="utf-8")
-        self.assertIn("REFUSED:", text)
+        self.assertIn("no PASS, FAIL or SKIP line", text)
         self.assertIn("return 3", text)
         self.assertIn("SKIP", text)
 
@@ -69,7 +70,7 @@ class RigGuard(unittest.TestCase):
 class OtherProbes(unittest.TestCase):
     def test_debug_probe_refuses_to_move_a_player(self) -> None:
         text = DEBUG_PROBE.read_text(encoding="utf-8")
-        self.assertIn(REFUSAL, text)
+        self.assertIn(PROBE_REFUSAL, text)
         self.assertGreaterEqual(text.count('refuseIfPlayers("Probe")'), 3,
                                 "every DebugProbe function that writes a root must be gated")
 
