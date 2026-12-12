@@ -485,6 +485,37 @@ cinemaLine.Text = "her card is yours  ·  tap to skip"
 cinemaLine.ZIndex = 41
 cinemaLine.Parent = cinema
 
+-- Pass 126: the full-screen reveal opened by itself at spawn and read as "the HUD is gone". A card now only
+-- opens from a small chip in the bottom-right corner, and only when the player taps that chip.
+local revealChip = Instance.new("TextButton")
+revealChip.Name = "CardChip"
+revealChip.AnchorPoint = Vector2.new(1, 1)
+revealChip.Position = UDim2.new(1, -14, 1, -132)
+revealChip.Size = UDim2.fromOffset(196, 42)
+revealChip.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
+revealChip.BackgroundTransparency = 0.1
+revealChip.Font = Enum.Font.GothamBold
+revealChip.TextSize = 14
+revealChip.TextColor3 = Color3.fromRGB(246, 240, 216)
+revealChip.Text = "New card"
+revealChip.Visible = false
+revealChip.ZIndex = 39
+revealChip.Parent = gui
+local chipCorner = Instance.new("UICorner")
+chipCorner.CornerRadius = UDim.new(0, 10)
+chipCorner.Parent = revealChip
+
+local pendingGirl = nil
+local playReveal -- defined below, after the reveal UI
+
+local function announceCard(girlId)
+	local girl = girlById(girlId)
+	pendingGirl = girlId
+	revealChip.Text = "New card: " .. ((girl and girl.name) or tostring(girlId)) .. "  ·  tap"
+	revealChip.Visible = true
+	print("[Cards] " .. tostring(girlId) .. " ready, chip in the corner, nothing opened over the player")
+end
+
 local cinemaToken = 0
 local cinemaConn = nil
 
@@ -498,7 +529,7 @@ local function endReveal()
 	end
 end
 
-local function playReveal(girlId)
+playReveal = function(girlId)
 	local girl = girlById(girlId)
 	if not girl then
 		return
@@ -537,6 +568,15 @@ local function playReveal(girlId)
 		end
 	end)
 end
+
+revealChip.Activated:Connect(function()
+	revealChip.Visible = false
+	local id = pendingGirl
+	pendingGirl = nil
+	if id then
+		playReveal(id)
+	end
+end)
 
 -- ---------------------------------------------------------------- wiring
 local function refreshAll()
@@ -586,7 +626,7 @@ RevealEv.OnClientEvent:Connect(function(fresh, girlId)
 		state = fresh
 	end
 	refreshAll()
-	playReveal(girlId)
+	announceCard(girlId)
 end)
 
 player.CharacterAdded:Connect(function()

@@ -106,54 +106,77 @@ class SwingTest(unittest.TestCase):
         return float(found.group(1))
 
     def test_the_swing_lands_inside_the_four_tenths_budget(self) -> None:
-        duration = self.number(r"PickaxeSwing\.SWING_SECONDS = ([0-9.]+)")
-        strike = self.number(r"PickaxeSwing\.STRIKE_AT = ([0-9.]+)")
-        self.assertAlmostEqual(duration, 0.4, places=3)
-        self.assertLess(strike, duration)
+        self.assertAlmostEqual(self.number(r"PickaxeSwing\.SWING_SECONDS = ([0-9.]+)"), 0.4, places=3)
+        self.assertAlmostEqual(self.number(r"PickaxeSwing\.STRIKE_AT = ([0-9.]+)"), 0.2, places=3)
 
     def test_the_core_cut_is_two_seconds(self) -> None:
         self.assertAlmostEqual(self.number(r"PickaxeSwing\.CORE_SECONDS = ([0-9.]+)"), 2.0, places=3)
 
+    def test_the_tool_swings_on_the_grip_weld(self) -> None:
+        self.assertIn("local function weldOf(character)", self.src)
+        self.assertIn('hand:FindFirstChild("RightGrip")', self.src, "the weld that holds the tool is kept")
+        self.assertIn("rest = weld.C0", self.src, "the rest pose is recorded on equip")
+        self.assertIn("record.weld.C0 = base * PickaxeSwing.offset(pose)", self.src, "the pose is written on C0")
+        self.assertNotIn("handle.CFrame = hand.CFrame", self.src, "the part is not written any more")
+        self.assertNotIn("clearGrip", self.src, "the grip weld must not be deleted")
+
+    def test_the_joint_route_is_kept_but_off(self) -> None:
+        self.assertIn("PickaxeSwing.USE_MOTOR6D = false", self.src)
+        self.assertIn("if PickaxeSwing.USE_MOTOR6D then", self.src)
+
+    def test_one_loop_drives_every_character(self) -> None:
+        self.assertEqual(self.src.count("RunService.RenderStepped:Connect"), 1)
+        self.assertIn("for character, state in pairs(active) do", self.src)
+
+    def test_the_pose_turns_about_the_hand_and_shifts_a_little(self) -> None:
+        shift = self.number(r"PickaxeSwing\.SHIFT_STUDS = ([0-9.]+)")
+        self.assertTrue(0.15 <= shift <= 0.25, shift)
+        self.assertIn("CFrame.Angles(math.rad(pose.pitch or 0), 0, 0) * CFrame.new(0, 0, -shift)", self.src)
+
     def test_the_track_has_windup_arc_follow_snap_and_recover(self) -> None:
-        swing = self.src[self.src.index("swing = {"): self.src.index("-- breaking:")]
+        swing = self.src[self.src.index("swing = {"): self.src.index("-- the third blow")]
         for marker in ("wind-up", "arc down", "follow-through", "snap back", "recover"):
             self.assertIn(marker, swing, marker)
-        keys = [float(t) for t in re.findall(r"\{ t = ([0-9.]+), pose", swing)]
-        self.assertGreaterEqual(len(keys), 5, "a five-pose track is the least that reads as a swing")
+        keys = [float(t) for t in re.findall(r"\{ t = ([0-9.]+), pitch", swing)]
+        self.assertGreaterEqual(len(keys), 5)
         self.assertEqual(keys, sorted(keys))
 
-    def test_the_track_is_written_to_the_animation_channel(self) -> None:
-        self.assertIn("shoulder.Transform", self.src, "Motor6D.Transform is the animation channel")
-        # the rig C0 is set once, when the tool joint is made; no frame of the track writes it
-        self.assertNotIn("shoulder.C0 =", self.src, "the old whole-arm tween must not come back")
-        self.assertIn("joint.Transform", self.src)
-
-    def test_the_tool_joint_survives_an_equip(self) -> None:
-        # parented to the tool's own Handle, so it travels with the tool and is there after an equip
-        self.assertIn("HG_ToolJoint", self.src)
-        self.assertIn("joint.Parent = handle", self.src)
-        self.assertIn("joint.Part0 = hand", self.src)
-        self.assertIn("joint.Part1 = handle", self.src)
-        self.assertIn("function PickaxeSwing.detach", self.src)
-
-    def test_the_grip_weld_is_taken_off_before_the_track_runs(self) -> None:
-        self.assertIn('child.Name == "RightGrip"', self.src)
-        self.assertIn("function PickaxeSwing.clearGrip", self.src)
-        self.assertIn("PickaxeSwing.clearGrip(character)", self.src)
-
-    def test_one_frame_loop_drives_the_joint_and_rebinds(self) -> None:
-        self.assertEqual(self.src.count("RunService.RenderStepped:Connect"), 1)
-        self.assertIn("local function toolOf(character)", self.src, "the loop finds the tool by walking the character")
-        self.assertIn("handle.CFrame = hand.CFrame", self.src, "the pose is placed on the handle every frame")
-
-    def test_the_pose_is_a_pure_function_so_the_numbers_can_be_read(self) -> None:
-        for kind in ("idle", "swing", "breaking", "coreCut"):
-            self.assertIn(f'{kind} = {{', self.src)
-        self.assertIn("function PickaxeSwing.frame", self.src)
+    def test_the_strike_is_far_from_rest(self) -> None:
+        # rest 0 degrees, strike 78: the 30 degree floor is met with room to spare
+        swing = self.src[self.src.index("swing = {"): self.src.index("-- the third blow")]
+        strike = re.search(r"\{ t = 0.20, pitch = (-?[0-9.]+)", swing)
+        self.assertIsNotNone(strike)
+        self.assertGreaterEqual(abs(float(strike.group(1))), 30)
 
     def test_the_third_swing_reads_as_the_break(self) -> None:
         self.assertIn("breaking = {", self.src)
         self.assertIn("held: this is the break", self.src)
+
+    def test_the_pose_is_a_pure_function_so_the_numbers_can_be_read(self) -> None:
+        self.assertIn("function PickaxeSwing.frame", self.src)
+        self.assertIn("function PickaxeSwing.offset", self.src)
+
+
+class CardTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.src = text(CLIENT / "GirlCardsClient.luau")
+
+    def test_no_card_opens_by_itself(self) -> None:
+        # the reveal event fills a corner chip; only a tap opens the full card
+        reveal = self.src[self.src.index("RevealEv.OnClientEvent:Connect"):]
+        self.assertNotIn("playReveal(", reveal.split("end)")[0])
+        self.assertIn("announceCard(girlId)", reveal)
+
+    def test_the_chip_is_small_and_in_the_corner(self) -> None:
+        self.assertIn('revealChip.Name = "CardChip"', self.src)
+        self.assertIn("UDim2.fromOffset(196, 42)", self.src)
+        self.assertIn("revealChip.AnchorPoint = Vector2.new(1, 1)", self.src)
+        self.assertIn("revealChip.Activated:Connect", self.src)
+
+    def test_the_full_card_needs_the_chip(self) -> None:
+        block = self.src[self.src.index("revealChip.Activated:Connect"):]
+        self.assertIn("playReveal(id)", block.split("end)")[0])
 
 
 class PickaxeToolTest(unittest.TestCase):

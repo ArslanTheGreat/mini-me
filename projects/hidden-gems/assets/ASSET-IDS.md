@@ -25,6 +25,18 @@ untouched and still pin the v1 files.
 | tideferry v2 | `src/shared/PickaxeTiers.luau` (`structures.tideferry.mesh`) |
 | volcanic forge v2 | `src/shared/PickaxeTiers.luau` (`structures.volcanicforge.mesh`) |
 
+## Mesh route, decided 2026-12-12
+
+A script in BETA cannot set `MeshPart.MeshId` (the engine answers "cannot write 'MeshId' (lacking capability
+NotAccessible)"), and `InsertService:LoadAsset` of these models is refused as not authorized. So:
+
+- The five pickaxe meshes are **uploaded, placed by hand, not by script**. The tool that a player holds is
+  built from parts at the authored metre proportions (3.3 studs on the longest axis, head 1.10 studs wide).
+- The day a MeshPart with the real mesh is placed in `ReplicatedStorage.ToolMeshes` under the tier key
+  (`starter`, `steel`, `titanium`, `obsidian`, `void`), `Pickaxe.build` clones it instead, because a clone
+  keeps its MeshId. No code change is needed.
+- The ferry and the forge v2 meshes are placed the same way: by hand in the place, id on record here.
+
 ## Unrecorded
 
 None. Seven assets were uploaded in this pass and all seven have a row.

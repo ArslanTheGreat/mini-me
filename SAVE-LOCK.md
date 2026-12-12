@@ -4,9 +4,9 @@ One line only, rewritten by the holder, and only by the holder:
 
 <<<<<<< HEAD
 HOLDER: nobody
-SINCE: 2026-12-12 10:46 local
+SINCE: 2026-12-12 10:25 local
 EXPIRES: (empty)
-NOTE: released after BETA 298, pass 125 pickaxe size, second tool and joint work
+NOTE: released after BETA 300, pass 126 weld swing and card chip
 =======
 HOLDER: PARTNER
 SINCE: 2026-12-12 09:46 UTC

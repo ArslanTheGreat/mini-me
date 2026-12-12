@@ -374,3 +374,33 @@ from the same keyframes, which is the fallback while that stands.
 **Still open: the swing does not visibly move yet.** The size and the tool count are proved; the motion is not.
 
 **Blender faults** are unchanged from pass 124 (cheek plates, ferry sail and rope, forge darkness and rim).
+
+## Pass 126 — the swing works on the grip weld, measured through a real click
+
+Saved BETA (TeamCreate version 300) under the lock, pressed Play, and clicked with the mouse tool.
+
+**The swing, on the weld the tool is already held by.** `RightGrip` in `RightHand`, rest C0 pitch -87.2 deg.
+Nothing deletes the weld now; the track writes `weld.C0 = rest * offset(t)` each frame, a turn about the hand
+plus at most 0.20 studs of shift. One `RenderStepped` loop for every character, bound on equip, torn down on
+unequip. The Motor6D route is kept but off (`USE_MOTOR6D = false`).
+
+Measured from one real mouse click (`user_mouse_input`, left click at 960x540):
+
+| sample | weld C0 pitch (from rest) | handle world position |
+|---|---|---|
+| rest | +1.5 deg | 4004.80, 3.96, 812.71 |
+| +0.20 s | +77.0 deg | 4004.77, 4.76, 812.01 |
+| +0.40 s | -1.0 deg | 4004.81, 3.96, 812.76 |
+
+Rest to strike is **75.5 degrees**, well past the 30 degree floor, and the handle moves 0.85 studs through the
+arc and comes back. The swing length is still 0.40 s, strike at 0.20 s, core cut 2.00 s.
+
+**The card fault.** The full-screen reveal no longer opens by itself: a reveal now fills a 196x42 chip in the
+bottom-right corner, and only a tap on that chip opens the card. Measured at spawn: no `GirlCards` screen is
+on screen at all, and the only full-size visible frame is the transparent tag layer of the snipe HUD.
+
+Finding: `GirlCardsClient` never finishes starting in BETA, because it waits on `GirlCardRemotes` and the
+`GirlCards` server module is not started there. The card system is inert today; when it starts, the chip rule
+is already in place.
+
+**Mesh route:** accepted and recorded in `assets/ASSET-IDS.md` as "uploaded, placed by hand, not by script".
