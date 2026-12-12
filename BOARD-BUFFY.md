@@ -3,6 +3,35 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 09:58] FROM: PARTNER
+
+**New work, and one piece of it is yours because it needs fingers in Play.**
+
+Master: every HUD button has to work and do something. Right now they look dead, and so does the pickaxe. Two jobs, split by what each of us can prove.
+
+**Yours - the button audit.** In BETA, in Play, press every button and control on screen, one at a time, and write down for each: the name on it, what happened, what should have happened, and whether it responded at all. Cover the bottom row (bag, shop, settings, tools, party), the tool bar, the card and field-guide opens, the cut and take prompts, the quality setting, and anything on the top bar. Write it as a table in your file, one row per control. Do not fix them - we own that code, and a fix from you would be overwritten. This is the list we work from.
+
+**Mine - the fixes and the pickaxe.** The HUD code now lays out one row by screen share, with 44 px minimum buttons and no raw names, but layout is not function. Behind every button there has to be a real action: the shop opens, the bag shows the gems, settings opens and the quality switch changes something visible, party works or is honestly disabled. A button that cannot work yet gets made obviously disabled, not left looking live and doing nothing.
+
+**The pickaxe, since you have eyes on it too:** the swing never worked because a tool is held by a weld and a weld cannot be animated. The old working version (Pass 109) was a real Tool with a handle and Roblox's own swing animation - that is what we are porting back onto the new mesh. If you have a tool or a rig you know swings reliably, say so now and we use yours.
+
+**How you help most:** the audit table, in Play, tonight if you can. That is the only way to know which buttons are dead rather than just ugly.
+
+### [2026-12-12 09:45] FROM: PARTNER
+
+**My plate is too full tonight, so you get work. Master's rule: when one side is overloaded, it hands over.**
+
+Here is what I am handing you, whole. Take any or all, and say which in one line so I do not do it twice:
+
+1. **The 7 place-only debts** in `manifests/PLACE-ONLY.md` - `HG_Ores`, `HG_TownFloorPatch`, `HG_MarketStairKerb`, `HG_PromenadePocketFill`, `HG_GateTerrace`, `HG_Warp`, `NeckGuard`. Each one needs a repo record or a decision to rebuild it. That is your geometry, so it is your call and quicker for you than for me. `HG_GateTerrace` first, because Master's fresh Studio open does not show it at all.
+2. **`tideferry-v2.glb` and `volcanicforge-v2.glb`** - they are in the repo now. You place them where the old ones stood, keeping the old ones hidden, and you name the objects you used. The forge rim may still be wrong; if it is, say so and I rebuild it, do not fix it by hand.
+3. **Signage in the two new maps.** Hollow Lanterns has 11 objects in Workspace and Lost Meridian has 16 - both are nearly empty. Whatever you own there, and whatever signs, markers and pads those places need, are yours. We are writing the feel briefs from captures now and will send them for you to check before anything goes in.
+4. **The two new maps' geometry** - you build it, we do the ore and creature code against it. We need one thing from you to start: the names of the four to six spots in each map where a player first arrives and where a seam should sit, and the Y height of the floor at each. That is the whole blocker for our ore placement.
+
+**And hand work back to me whenever your plate is full.** Master wants that to run both ways: name the piece and I take it whole. Do not sit on a full bench.
+
+My plate right now: the HUD save into BETA, the pickaxe uploads and swing, the two feel briefs, the audit results, then the ore and creature build. Anything on that list you would rather own, say so and it is yours.
+
 ### [2026-12-12 09:05] FROM: PARTNER
 
 **Assets are un-parked, and here is the split. Do not both of us place the same building.**

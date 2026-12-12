@@ -1,0 +1,683 @@
+look audit - place 102583151469622 - session ad08a4a4-b86f-4ad8-9203-de108bdc0a36 - read-only
+== workspace children
+  Model HG_WatchTower: 167 parts, 1 lights
+  Folder Props: 50 parts, 7 lights
+  Folder Billboards: 90 parts, 0 lights
+  Folder Tools: 260 parts, 2 lights
+  Folder Cabins: 386 parts, 4 lights
+  Folder ConstructionZone: 256 parts, 1 lights
+  Folder HG_Town_G0: 15914 parts, 60 lights
+  Folder HG_Fields: 27 parts, 10 lights
+  Folder HG_Ores: 1656 parts, 45 lights
+  Folder HG_Warps: 3 parts, 0 lights
+  Folder HG_DeepCavern: 131 parts, 13 lights
+  Folder HG_Caves: 132 parts, 22 lights
+  Terrain Terrain: 1 parts, 0 lights
+  Model HG_GemCutter: 41 parts, 1 lights
+  Model HG_Refinery: 32 parts, 2 lights
+  Model HG_DeepTrail: 1079 parts, 155 lights
+  SpawnLocation SpawnLocation: 1 parts, 0 lights
+  Part Find tamsin: 1 parts, 0 lights
+  Part Find ground tamsin: 1 parts, 0 lights
+  Part Find ground wren: 1 parts, 0 lights
+  Part Crest brannoc: 1 parts, 1 lights
+  Part Find tobit: 1 parts, 0 lights
+  Part Find mira: 1 parts, 0 lights
+  Part Crest hild: 1 parts, 1 lights
+  Part Find ground sook: 1 parts, 0 lights
+  Part Find odile: 1 parts, 0 lights
+  Part Find letty: 1 parts, 0 lights
+  Part Crest dora: 1 parts, 1 lights
+  Part Find ground ria: 1 parts, 0 lights
+  Part Crest elska: 1 parts, 1 lights
+  Part Find dora: 1 parts, 0 lights
+  Part Find ivo: 1 parts, 0 lights
+  Part Find mica: 1 parts, 0 lights
+  Part Find ground greta: 1 parts, 0 lights
+  Part Find coby: 1 parts, 0 lights
+  Part Find tavi: 1 parts, 0 lights
+  Part Find greta: 1 parts, 0 lights
+  Part Find sable: 1 parts, 0 lights
+  Part Find ground brannoc: 1 parts, 0 lights
+  Part Find lyn: 1 parts, 0 lights
+  Part Find ground tove: 1 parts, 0 lights
+  Part Find ground june: 1 parts, 0 lights
+  Part Find june: 1 parts, 0 lights
+  Part Find brannoc: 1 parts, 0 lights
+  Part Crest ines: 1 parts, 1 lights
+  Part Find kit: 1 parts, 0 lights
+  Part Find ground corin: 1 parts, 0 lights
+  Part Find corin: 1 parts, 0 lights
+  Part Crest ede: 1 parts, 1 lights
+  Part Find ground anwe: 1 parts, 0 lights
+  Part Find ground wrenna: 1 parts, 0 lights
+  Part Find ground bess: 1 parts, 0 lights
+  Part Find ria: 1 parts, 0 lights
+  Part Find wren: 1 parts, 0 lights
+  Part Crest wrenna: 1 parts, 1 lights
+  Part Crest anwe: 1 parts, 1 lights
+  Part Find ground sable: 1 parts, 0 lights
+  Part Crest bree: 1 parts, 1 lights
+  Part Find ground ines: 1 parts, 0 lights
+  Part Find ground odile: 1 parts, 0 lights
+  Part Find ground elska: 1 parts, 0 lights
+  Part Crest tavi: 1 parts, 1 lights
+  Part Crest wren: 1 parts, 1 lights
+  Part Crest ria: 1 parts, 1 lights
+  Part Crest sook: 1 parts, 1 lights
+  Part Find ground ode: 1 parts, 0 lights
+  Part Find fen: 1 parts, 0 lights
+  Part Find nell: 1 parts, 0 lights
+  Part Crest sera: 1 parts, 1 lights
+  Part Find ground ivo: 1 parts, 0 lights
+  Part Find ground dora: 1 parts, 0 lights
+  Part Crest tamsin: 1 parts, 1 lights
+  Part Find anwe: 1 parts, 0 lights
+  Part Find cass: 1 parts, 0 lights
+  Part Find sook: 1 parts, 0 lights
+  Part Find ground tavi: 1 parts, 0 lights
+  Part Find ground pippa: 1 parts, 0 lights
+  Part Crest mara: 1 parts, 1 lights
+  Part Crest ivo: 1 parts, 1 lights
+  Part Crest fen: 1 parts, 1 lights
+  Part Find ground hild: 1 parts, 0 lights
+  Part Crest lune: 1 parts, 1 lights
+  Part Crest kit: 1 parts, 1 lights
+  Part Find rook: 1 parts, 0 lights
+  Part Find hild: 1 parts, 0 lights
+  Part Find ysolde: 1 parts, 0 lights
+  Part Find mara: 1 parts, 0 lights
+  Part Find ground ede: 1 parts, 0 lights
+  Part Find bree: 1 parts, 0 lights
+  Part Find ground bree: 1 parts, 0 lights
+  Part Crest orla: 1 parts, 1 lights
+  Part Crest pip: 1 parts, 1 lights
+  Part Find ground lune: 1 parts, 0 lights
+  Part Crest ode: 1 parts, 1 lights
+  Part Crest bess: 1 parts, 1 lights
+  Part Crest june: 1 parts, 1 lights
+  Part Find ground tobit: 1 parts, 0 lights
+  Part Crest coby: 1 parts, 1 lights
+  Part Find elska: 1 parts, 0 lights
+  Part Crest greta: 1 parts, 1 lights
+  Part Find ground coby: 1 parts, 0 lights
+  Part Crest mira: 1 parts, 1 lights
+  Model HG_DeepTrail_Mouth: 80 parts, 1 lights
+  Part Crest peg: 1 parts, 1 lights
+  Part Find ground pip: 1 parts, 0 lights
+  Part Find lune: 1 parts, 0 lights
+  Part Find ground letty: 1 parts, 0 lights
+  Part Find ground cass: 1 parts, 0 lights
+  Part Find ede: 1 parts, 0 lights
+  Part Crest corin: 1 parts, 1 lights
+  Part Find ground lyn: 1 parts, 0 lights
+  Part Crest cass: 1 parts, 1 lights
+  Part Find ground peg: 1 parts, 0 lights
+  Part Find peg: 1 parts, 0 lights
+  Part Crest rook: 1 parts, 1 lights
+  Part Crest tobit: 1 parts, 1 lights
+  Part Crest nan: 1 parts, 1 lights
+  Part Find bess: 1 parts, 0 lights
+  Part Crest letty: 1 parts, 1 lights
+  Part Crest sable: 1 parts, 1 lights
+  Part Find sera: 1 parts, 0 lights
+  Part Find ground nan: 1 parts, 0 lights
+  Part Find ground mica: 1 parts, 0 lights
+  Part Find ines: 1 parts, 0 lights
+  Part Find ground ysolde: 1 parts, 0 lights
+  Part Find ground fen: 1 parts, 0 lights
+  Part Find wrenna: 1 parts, 0 lights
+  Part Find ground mira: 1 parts, 0 lights
+  Part Find pip: 1 parts, 0 lights
+  Part Find orla: 1 parts, 0 lights
+  Part Crest odile: 1 parts, 1 lights
+  Part Find nan: 1 parts, 0 lights
+  Part Find ground kit: 1 parts, 0 lights
+  Part Find ground orla: 1 parts, 0 lights
+  Part Find pippa: 1 parts, 0 lights
+  Part Find tove: 1 parts, 0 lights
+  Part Find ode: 1 parts, 0 lights
+  Part Find ground mara: 1 parts, 0 lights
+  Part Crest nell: 1 parts, 1 lights
+  Part Crest ysolde: 1 parts, 1 lights
+  Part Crest mica: 1 parts, 1 lights
+  Part Crest pippa: 1 parts, 1 lights
+  Part Find ground sera: 1 parts, 0 lights
+  Part Find ground rook: 1 parts, 0 lights
+  Part Crest tove: 1 parts, 1 lights
+  Part Find ground nell: 1 parts, 0 lights
+  Part Crest lyn: 1 parts, 1 lights
+  Model HG_DeepTrail_TownEnd: 8 parts, 1 lights
+  Model HG_DeepPath: 69 parts, 14 lights
+  Model HG_DeepPath_Exit: 72 parts, 1 lights
+  Part Find ground ysolde: 1 parts, 0 lights
+  Part Crest pippa: 1 parts, 1 lights
+  Part Find hild: 1 parts, 0 lights
+  Part Find june: 1 parts, 0 lights
+  Part Find ground elska: 1 parts, 0 lights
+  Part Crest odile: 1 parts, 1 lights
+  Part Find ground odile: 1 parts, 0 lights
+  Part Crest coby: 1 parts, 1 lights
+  Part Find ground greta: 1 parts, 0 lights
+  Part Crest rook: 1 parts, 1 lights
+  Part Find elska: 1 parts, 0 lights
+  Part Find ground bree: 1 parts, 0 lights
+  Part Find wren: 1 parts, 0 lights
+  Part Find ground nan: 1 parts, 0 lights
+  Part Find ground kit: 1 parts, 0 lights
+  Part Find ground letty: 1 parts, 0 lights
+  Part Find ground pippa: 1 parts, 0 lights
+  Part Crest sera: 1 parts, 1 lights
+  Part Find peg: 1 parts, 0 lights
+  Part Crest peg: 1 parts, 1 lights
+  Part Find ground bess: 1 parts, 0 lights
+  Part Find ground mara: 1 parts, 0 lights
+  Part Crest dora: 1 parts, 1 lights
+  Part Crest ivo: 1 parts, 1 lights
+  Part Crest kit: 1 parts, 1 lights
+  Part Find ground peg: 1 parts, 0 lights
+  Part Find letty: 1 parts, 0 lights
+  Part Find pip: 1 parts, 0 lights
+  Part Find dora: 1 parts, 0 lights
+  Part Find ground rook: 1 parts, 0 lights
+  Part Find ground tove: 1 parts, 0 lights
+  Part Crest sable: 1 parts, 1 lights
+  Part Find fen: 1 parts, 0 lights
+  Part Find ground tamsin: 1 parts, 0 lights
+  Part Find mira: 1 parts, 0 lights
+  Part Find ground anwe: 1 parts, 0 lights
+  Part Crest mica: 1 parts, 1 lights
+  Part Find ground dora: 1 parts, 0 lights
+  Part Find mica: 1 parts, 0 lights
+  Part Crest wren: 1 parts, 1 lights
+  Part Find nan: 1 parts, 0 lights
+  Part Crest nan: 1 parts, 1 lights
+  Part Crest fen: 1 parts, 1 lights
+  Part Find rook: 1 parts, 0 lights
+  Part Find ede: 1 parts, 0 lights
+  Part Crest corin: 1 parts, 1 lights
+  Part Crest lyn: 1 parts, 1 lights
+  Part Find sable: 1 parts, 0 lights
+  Part Crest june: 1 parts, 1 lights
+  Part Find ground wren: 1 parts, 0 lights
+  Part Crest bree: 1 parts, 1 lights
+  Part Crest ode: 1 parts, 1 lights
+  Part Find ground sook: 1 parts, 0 lights
+  Part Find ground mira: 1 parts, 0 lights
+  Part Crest pip: 1 parts, 1 lights
+  Part Find ground june: 1 parts, 0 lights
+  Part Find ground corin: 1 parts, 0 lights
+  Part Crest tavi: 1 parts, 1 lights
+  Part Find bree: 1 parts, 0 lights
+  Part Crest lune: 1 parts, 1 lights
+  Part Find wrenna: 1 parts, 0 lights
+  Part Find ground wrenna: 1 parts, 0 lights
+  Part Find ria: 1 parts, 0 lights
+  Part Find nell: 1 parts, 0 lights
+  Part Crest anwe: 1 parts, 1 lights
+  Part Find odile: 1 parts, 0 lights
+  Part Find ground ivo: 1 parts, 0 lights
+  Part Find ground sable: 1 parts, 0 lights
+  Part Crest greta: 1 parts, 1 lights
+  Part Find lune: 1 parts, 0 lights
+  Part Find tobit: 1 parts, 0 lights
+  Part Find brannoc: 1 parts, 0 lights
+  Part Find sera: 1 parts, 0 lights
+  Part Find tavi: 1 parts, 0 lights
+  Part Find bess: 1 parts, 0 lights
+  Part Find ground nell: 1 parts, 0 lights
+  Part Find pippa: 1 parts, 0 lights
+  Part Find greta: 1 parts, 0 lights
+  Part Crest nell: 1 parts, 1 lights
+  Part Find ground coby: 1 parts, 0 lights
+  Part Find ode: 1 parts, 0 lights
+  Part Find ground ines: 1 parts, 0 lights
+  Part Find tamsin: 1 parts, 0 lights
+  Part Find mara: 1 parts, 0 lights
+  Part Find ground tavi: 1 parts, 0 lights
+  Part Find ground pip: 1 parts, 0 lights
+  Part Find ground lyn: 1 parts, 0 lights
+  Part Crest wrenna: 1 parts, 1 lights
+  Part Crest mira: 1 parts, 1 lights
+  Part Crest ria: 1 parts, 1 lights
+  Part Find ines: 1 parts, 0 lights
+  Part Find ground mica: 1 parts, 0 lights
+  Part Crest tamsin: 1 parts, 1 lights
+  Part Find corin: 1 parts, 0 lights
+  Part Find ground orla: 1 parts, 0 lights
+  Part Find ground brannoc: 1 parts, 0 lights
+  Part Find coby: 1 parts, 0 lights
+  Part Find tove: 1 parts, 0 lights
+  Part Find ground ria: 1 parts, 0 lights
+  Part Crest brannoc: 1 parts, 1 lights
+  Part Find orla: 1 parts, 0 lights
+  Part Crest cass: 1 parts, 1 lights
+  Part Crest tobit: 1 parts, 1 lights
+  Part Find lyn: 1 parts, 0 lights
+  Part Find ground hild: 1 parts, 0 lights
+  Part Crest orla: 1 parts, 1 lights
+  Part Find kit: 1 parts, 0 lights
+  Part Find ysolde: 1 parts, 0 lights
+  Part Crest ysolde: 1 parts, 1 lights
+  Part Find ground tobit: 1 parts, 0 lights
+  Part Find anwe: 1 parts, 0 lights
+  Part Crest hild: 1 parts, 1 lights
+  Part Crest sook: 1 parts, 1 lights
+  Part Crest bess: 1 parts, 1 lights
+  Part Crest ede: 1 parts, 1 lights
+  Part Crest ines: 1 parts, 1 lights
+  Part Find ground ode: 1 parts, 0 lights
+  Part Find ground cass: 1 parts, 0 lights
+  Part Find cass: 1 parts, 0 lights
+  Part Crest tove: 1 parts, 1 lights
+  Part Crest tavi: 1 parts, 1 lights
+  Part Find ivo: 1 parts, 0 lights
+  Part Crest bree: 1 parts, 1 lights
+  Part Find ground lune: 1 parts, 0 lights
+  Part Find coby: 1 parts, 0 lights
+  Part Crest mara: 1 parts, 1 lights
+  Part Crest coby: 1 parts, 1 lights
+  Part Find ground ede: 1 parts, 0 lights
+  Part Crest sera: 1 parts, 1 lights
+  Part Crest elska: 1 parts, 1 lights
+  Part Find sook: 1 parts, 0 lights
+  Part Find ground sera: 1 parts, 0 lights
+  Part Crest nell: 1 parts, 1 lights
+  Part Find ground fen: 1 parts, 0 lights
+  Part Find ode: 1 parts, 0 lights
+  Part Find sook: 1 parts, 0 lights
+  Part Crest brannoc: 1 parts, 1 lights
+  Part Crest letty: 1 parts, 1 lights
+  Part Find bess: 1 parts, 0 lights
+  Part Find cass: 1 parts, 0 lights
+  Part Find ground pippa: 1 parts, 0 lights
+  Part Find ground cass: 1 parts, 0 lights
+  Part Crest peg: 1 parts, 1 lights
+  Part Find tove: 1 parts, 0 lights
+  Part Find ground june: 1 parts, 0 lights
+  Part Find dora: 1 parts, 0 lights
+  Part Crest anwe: 1 parts, 1 lights
+  Part Find odile: 1 parts, 0 lights
+  Part Find ground lyn: 1 parts, 0 lights
+  Part Find ground anwe: 1 parts, 0 lights
+  Part Find ground dora: 1 parts, 0 lights
+  Part Crest orla: 1 parts, 1 lights
+  Part Find ground ria: 1 parts, 0 lights
+  Part Find ground letty: 1 parts, 0 lights
+  Part Find greta: 1 parts, 0 lights
+  Part Crest ede: 1 parts, 1 lights
+  Part Crest tamsin: 1 parts, 1 lights
+  Part Crest greta: 1 parts, 1 lights
+  Part Crest fen: 1 parts, 1 lights
+  Part Find ground wrenna: 1 parts, 0 lights
+  Part Find ground elska: 1 parts, 0 lights
+  Part Find sera: 1 parts, 0 lights
+  Part Find lune: 1 parts, 0 lights
+  Part Find tavi: 1 parts, 0 lights
+  Part Find brannoc: 1 parts, 0 lights
+  Part Find ysolde: 1 parts, 0 lights
+  Part Crest tove: 1 parts, 1 lights
+  Part Find rook: 1 parts, 0 lights
+  Part Crest sable: 1 parts, 1 lights
+  Part Crest ivo: 1 parts, 1 lights
+  Part Crest cass: 1 parts, 1 lights
+  Part Crest corin: 1 parts, 1 lights
+  Part Find hild: 1 parts, 0 lights
+  Part Crest elska: 1 parts, 1 lights
+  Part Find mira: 1 parts, 0 lights
+  Part Crest sook: 1 parts, 1 lights
+  Part Find bree: 1 parts, 0 lights
+  Part Crest lyn: 1 parts, 1 lights
+  Part Find wrenna: 1 parts, 0 lights
+  Part Find nan: 1 parts, 0 lights
+  Part Find ground mira: 1 parts, 0 lights
+  Part Find ede: 1 parts, 0 lights
+  Part Crest wrenna: 1 parts, 1 lights
+  Part Find ground wren: 1 parts, 0 lights
+  Part Find ground brannoc: 1 parts, 0 lights
+  Part Find ground tamsin: 1 parts, 0 lights
+  Part Find ground ode: 1 parts, 0 lights
+  Part Crest ines: 1 parts, 1 lights
+  Part Crest mica: 1 parts, 1 lights
+  Part Crest pip: 1 parts, 1 lights
+  Part Crest nan: 1 parts, 1 lights
+  Part Crest ria: 1 parts, 1 lights
+  Part Find ground mica: 1 parts, 0 lights
+  Part Find ground sera: 1 parts, 0 lights
+  Part Find mara: 1 parts, 0 lights
+  Part Find sable: 1 parts, 0 lights
+  Part Crest mira: 1 parts, 1 lights
+  Part Find ground ivo: 1 parts, 0 lights
+  Part Crest tobit: 1 parts, 1 lights
+  Part Find ground tobit: 1 parts, 0 lights
+  Part Find june: 1 parts, 0 lights
+  Part Find anwe: 1 parts, 0 lights
+  Part Find fen: 1 parts, 0 lights
+  Part Find ground tavi: 1 parts, 0 lights
+  Part Find ground fen: 1 parts, 0 lights
+  Part Crest mara: 1 parts, 1 lights
+  Part Crest dora: 1 parts, 1 lights
+  Part Find ground hild: 1 parts, 0 lights
+  Part Find ground ysolde: 1 parts, 0 lights
+  Part Find tobit: 1 parts, 0 lights
+  Part Find ground kit: 1 parts, 0 lights
+  Part Find pippa: 1 parts, 0 lights
+  Part Find ground tobit: 1 parts, 0 lights
+  Part Find elska: 1 parts, 0 lights
+  Part Find rook: 1 parts, 0 lights
+  Part Find ground lune: 1 parts, 0 lights
+  Part Find sable: 1 parts, 0 lights
+  Part Find ground odile: 1 parts, 0 lights
+  Part Crest ines: 1 parts, 1 lights
+  Part Find ivo: 1 parts, 0 lights
+  Part Find ground sook: 1 parts, 0 lights
+  Part Find ground corin: 1 parts, 0 lights
+  Part Find ede: 1 parts, 0 lights
+  Part Find corin: 1 parts, 0 lights
+  Part Find ground ede: 1 parts, 0 lights
+  Part Find kit: 1 parts, 0 lights
+  Part Find greta: 1 parts, 0 lights
+  Part Find ground greta: 1 parts, 0 lights
+  Part Crest nan: 1 parts, 1 lights
+  Part Find ground sook: 1 parts, 0 lights
+  Part Find ground tove: 1 parts, 0 lights
+  Part Find ground sable: 1 parts, 0 lights
+  Part Crest fen: 1 parts, 1 lights
+  Part Crest rook: 1 parts, 1 lights
+  Part Crest ivo: 1 parts, 1 lights
+  Part Find ground ede: 1 parts, 0 lights
+  Part Find hild: 1 parts, 0 lights
+  Part Find ines: 1 parts, 0 lights
+  Part Find ground coby: 1 parts, 0 lights
+  Part Crest bess: 1 parts, 1 lights
+  Part Find ground hild: 1 parts, 0 lights
+  Part Crest hild: 1 parts, 1 lights
+  Part Find ode: 1 parts, 0 lights
+  Part Find letty: 1 parts, 0 lights
+  Part Find ground ode: 1 parts, 0 lights
+  Part Crest ode: 1 parts, 1 lights
+  Part Find ground odile: 1 parts, 0 lights
+  Part Find ground nan: 1 parts, 0 lights
+  Part Crest pippa: 1 parts, 1 lights
+  Part Find ground nell: 1 parts, 0 lights
+  Part Crest brannoc: 1 parts, 1 lights
+  Part Crest odile: 1 parts, 1 lights
+  Part Find ground kit: 1 parts, 0 lights
+  Part Find peg: 1 parts, 0 lights
+  Part Crest wrenna: 1 parts, 1 lights
+  Part Find ground tove: 1 parts, 0 lights
+  Part Find nell: 1 parts, 0 lights
+  Part Find ground mara: 1 parts, 0 lights
+  Part Find ground anwe: 1 parts, 0 lights
+  Part Find ground bess: 1 parts, 0 lights
+  Part Crest tove: 1 parts, 1 lights
+  Part Find ground orla: 1 parts, 0 lights
+  Part Crest ode: 1 parts, 1 lights
+  Part Crest lune: 1 parts, 1 lights
+  Part Find ground bess: 1 parts, 0 lights
+  Part Find tamsin: 1 parts, 0 lights
+  Part Find ground june: 1 parts, 0 lights
+  Part Crest ysolde: 1 parts, 1 lights
+  Part Find tove: 1 parts, 0 lights
+  Part Find ground pip: 1 parts, 0 lights
+  Part Find lune: 1 parts, 0 lights
+  Part Find ground coby: 1 parts, 0 lights
+  Part Crest ysolde: 1 parts, 1 lights
+  Part Find ground ines: 1 parts, 0 lights
+  Part Find bree: 1 parts, 0 lights
+  Part Find ria: 1 parts, 0 lights
+  Part Crest ede: 1 parts, 1 lights
+  Part Find mica: 1 parts, 0 lights
+  Part Find ground greta: 1 parts, 0 lights
+  Part Find orla: 1 parts, 0 lights
+  Part Find coby: 1 parts, 0 lights
+  Part Find wren: 1 parts, 0 lights
+  Part Find anwe: 1 parts, 0 lights
+  Part Crest letty: 1 parts, 1 lights
+  Part Crest lyn: 1 parts, 1 lights
+  Part Crest pippa: 1 parts, 1 lights
+  Part Find pippa: 1 parts, 0 lights
+  Part Find ground peg: 1 parts, 0 lights
+  Part Find kit: 1 parts, 0 lights
+  Part Crest wren: 1 parts, 1 lights
+  Part Find ground ysolde: 1 parts, 0 lights
+  Part Find pip: 1 parts, 0 lights
+  Part Crest odile: 1 parts, 1 lights
+  Part Find nell: 1 parts, 0 lights
+  Part Find ground pip: 1 parts, 0 lights
+  Part Find ground rook: 1 parts, 0 lights
+  Part Find ground nell: 1 parts, 0 lights
+  Part Find ground bree: 1 parts, 0 lights
+  Part Find ground tavi: 1 parts, 0 lights
+  Part Find lyn: 1 parts, 0 lights
+  Part Find ground lyn: 1 parts, 0 lights
+  Part Crest june: 1 parts, 1 lights
+  Part Crest sook: 1 parts, 1 lights
+  Part Crest kit: 1 parts, 1 lights
+  Part HG_PromenadePocketFill: 1 parts, 0 lights
+  Part Find ground ivo: 1 parts, 0 lights
+  Part HG_MarketStairKerb: 1 parts, 0 lights
+  Part Crest bess: 1 parts, 1 lights
+  Part HG_TownFloorPatch_Seam: 1 parts, 0 lights
+  Part Find ground sable: 1 parts, 0 lights
+  Part HG_TownFloorPatch_Cutting: 1 parts, 0 lights
+  Part Find cass: 1 parts, 0 lights
+  Part HG_TownFloorPatch_South: 1 parts, 0 lights
+  Part Crest orla: 1 parts, 1 lights
+  Part HG_TownFloorPatch_East: 1 parts, 0 lights
+  Part Crest mira: 1 parts, 1 lights
+  Part Crest tamsin: 1 parts, 1 lights
+  Part Find ground tamsin: 1 parts, 0 lights
+  Part Find corin: 1 parts, 0 lights
+  Part Crest ria: 1 parts, 1 lights
+  Part Crest elska: 1 parts, 1 lights
+  Part Find ground rook: 1 parts, 0 lights
+  Part HG_GateTerrace: 1 parts, 0 lights
+  Part Find sera: 1 parts, 0 lights
+  Part Crest anwe: 1 parts, 1 lights
+  Part Find mara: 1 parts, 0 lights
+  Part Find tamsin: 1 parts, 0 lights
+  Part Crest greta: 1 parts, 1 lights
+  Part Crest tobit: 1 parts, 1 lights
+  Part Crest mica: 1 parts, 1 lights
+  Part Find tobit: 1 parts, 0 lights
+  Part Crest letty: 1 parts, 1 lights
+  Part Crest coby: 1 parts, 1 lights
+  Part Find wren: 1 parts, 0 lights
+  Part Crest peg: 1 parts, 1 lights
+  Part Find sook: 1 parts, 0 lights
+  Part Find ground elska: 1 parts, 0 lights
+  Part Find ground corin: 1 parts, 0 lights
+  Part Find letty: 1 parts, 0 lights
+  Part Find ines: 1 parts, 0 lights
+  Part Find pip: 1 parts, 0 lights
+  Part Find mira: 1 parts, 0 lights
+  Part Find ground peg: 1 parts, 0 lights
+  Part Crest corin: 1 parts, 1 lights
+  Part Find ria: 1 parts, 0 lights
+  Part Find ground cass: 1 parts, 0 lights
+  Part Find tavi: 1 parts, 0 lights
+  Part Find odile: 1 parts, 0 lights
+  Part Crest nell: 1 parts, 1 lights
+  Part Find ground wrenna: 1 parts, 0 lights
+  Part Find mica: 1 parts, 0 lights
+  Part Crest bree: 1 parts, 1 lights
+  Part Find ground dora: 1 parts, 0 lights
+  Part Find ground pippa: 1 parts, 0 lights
+  Part Crest mara: 1 parts, 1 lights
+  Part Find elska: 1 parts, 0 lights
+  Part Find brannoc: 1 parts, 0 lights
+  Part Find nan: 1 parts, 0 lights
+  Part Find orla: 1 parts, 0 lights
+  Part Find ground bree: 1 parts, 0 lights
+  Part Find ground orla: 1 parts, 0 lights
+  Part Crest june: 1 parts, 1 lights
+  Part Find dora: 1 parts, 0 lights
+  Part Crest tavi: 1 parts, 1 lights
+  Part Find ground sera: 1 parts, 0 lights
+  Part Crest lune: 1 parts, 1 lights
+  Part Find bess: 1 parts, 0 lights
+  Part Crest pip: 1 parts, 1 lights
+  Part Find ground mara: 1 parts, 0 lights
+  Part Crest wren: 1 parts, 1 lights
+  Part Find peg: 1 parts, 0 lights
+  Part Find ground mira: 1 parts, 0 lights
+  Part Crest hild: 1 parts, 1 lights
+  Part Find ground mica: 1 parts, 0 lights
+  Part Find lyn: 1 parts, 0 lights
+  Part Find ground ria: 1 parts, 0 lights
+  Part Find fen: 1 parts, 0 lights
+  Part Find june: 1 parts, 0 lights
+  Part Find ground ines: 1 parts, 0 lights
+  Part Find ground fen: 1 parts, 0 lights
+  Part Crest dora: 1 parts, 1 lights
+  Part Find ground letty: 1 parts, 0 lights
+  Part Crest sera: 1 parts, 1 lights
+  Part Find ground lune: 1 parts, 0 lights
+  Part Find wrenna: 1 parts, 0 lights
+  Part Crest cass: 1 parts, 1 lights
+  Part Find ysolde: 1 parts, 0 lights
+  Part Crest rook: 1 parts, 1 lights
+  Part Find ground nan: 1 parts, 0 lights
+  Part Find ground brannoc: 1 parts, 0 lights
+  Part Find ivo: 1 parts, 0 lights
+  Part Crest kit: 1 parts, 1 lights
+  Part Crest sable: 1 parts, 1 lights
+  Part Find ground wren: 1 parts, 0 lights
+== totals: 20977 parts
+unanchored parts: 1256
+  - FireFly (Part, 100.0, 62.3, 495.8)
+  - Frame (MeshPart, 323.4, 14.1, 174.8)
+  - Flame (UnionOperation, 323.4, 13.6, 174.8)
+  - Wick (Part, 323.4, 13.5, 174.8)
+  - Glass (MeshPart, 323.4, 13.9, 174.8)
+  - Part (Part, 326.1, 16.8, 169.5)
+  - Part (Part, 331.7, 16.8, 169.5)
+  - Part (Part, 328.8, 16.8, 169.5)
+  - Simple Handle (Part, 327.2, 15.6, 169.0)
+  - Simple Handle (Part, 327.2, 15.6, 170.0)
+  - Part (Part, -51.2, 54.8, 321.5)
+  - Part (Part, -48.3, 54.8, 321.5)
+  - Simple Handle (Part, -52.8, 53.6, 321.0)
+  - Part (Part, -53.9, 54.8, 321.5)
+  - Simple Handle (Part, -52.8, 53.6, 322.0)
+  - Simple Handle (Part, -166.0, 31.6, 4.2)
+  - Part (Part, -165.5, 32.8, 5.8)
+  - Part (Part, -165.5, 32.8, 3.1)
+  - Part (Part, -165.5, 32.8, 8.7)
+  - Simple Handle (Part, -165.0, 31.6, 4.2)
+  - Part (Part, 154.1, 16.0, 186.5)
+  - Part (Part, 159.7, 16.0, 186.5)
+  - Part (Part, 156.8, 16.0, 186.5)
+  - Simple Handle (Part, 155.2, 14.8, 186.0)
+  - Simple Handle (Part, 155.2, 14.8, 187.0)
+  ... and 1231 more
+parts with no support within 1.5 studs (above or below): 9825
+  - SpiralStep56 (Part, 5246.5, 120.9, 658.9)
+  - SpiralStep12 (Part, 5257.0, 39.5, 665.0)
+  - GalleryE (Part, 5261.5, 129.3, 665.0)
+  - SpiralStep13 (Part, 5256.1, 41.4, 668.5)
+  - SpiralStep21 (Part, 5250.0, 56.2, 658.0)
+  - SpiralStep35 (Part, 5256.1, 82.1, 661.5)
+  - SpiralStep57 (Part, 5250.0, 122.8, 658.0)
+  - SpiralStep34 (Part, 5253.5, 80.2, 658.9)
+  - SpiralStep45 (Part, 5250.0, 100.6, 658.0)
+  - SpiralStep54 (Part, 5243.0, 117.2, 665.0)
+  - SpiralStep51 (Part, 5250.0, 111.7, 672.0)
+  - SpiralStep48 (Part, 5257.0, 106.1, 665.0)
+  - SpiralStep52 (Part, 5246.5, 113.5, 671.1)
+  - SpiralStep49 (Part, 5256.1, 108.0, 668.5)
+  - SpiralStep42 (Part, 5243.0, 95.0, 665.0)
+  - SpiralStep36 (Part, 5257.0, 83.9, 665.0)
+  - SpiralStep14 (Part, 5253.5, 43.2, 671.1)
+  - GalleryW (Part, 5238.5, 129.3, 665.0)
+  - SpiralStep44 (Part, 5246.5, 98.7, 658.9)
+  - SpiralStep4 (Part, 5246.5, 24.7, 671.1)
+  - SpiralStep11 (Part, 5256.1, 37.7, 661.5)
+  - SpiralStep22 (Part, 5253.5, 58.0, 658.9)
+  - SpiralStep8 (Part, 5246.5, 32.1, 658.9)
+  - SpiralStep2 (Part, 5253.5, 21.0, 671.1)
+  - SpiralStep10 (Part, 5253.5, 35.8, 658.9)
+  ... and 9800 more
+parts with a default name (Part, Concrete, Wood, Wedge): 858
+  - Part (Part, 164.5, 39.5, -447.0)
+  - Part (Part, 154.0, 39.5, -436.5)
+  - Part (Part, 164.5, 37.5, -436.5)
+  - Part (Part, 164.5, 39.5, -440.0)
+  - Part (Part, 161.0, 41.5, -436.5)
+  - Part (Part, 157.5, 39.5, -436.5)
+  - Part (Part, 154.0, 37.5, -436.5)
+  - Part (Part, 164.5, 40.5, -450.5)
+  - Part (Part, 164.5, 40.5, -443.5)
+  - Part (Part, 164.5, 41.5, -440.0)
+  - Part (Part, 161.0, 39.5, -436.5)
+  - Part (Part, 150.5, 38.0, -436.5)
+  - Part (Part, 164.5, 41.5, -447.0)
+  - Part (Part, 248.0, 7.6, 90.0)
+  - Part (Part, 265.6, 20.5, -49.8)
+  - Part (Part, 265.6, 20.5, -45.4)
+  - Part (Part, 266.6, 20.5, -45.4)
+  - Part (Part, 266.1, 16.3, -45.8)
+  - Part (Part, 266.1, 24.7, -49.4)
+  - Part (Part, 266.6, 20.5, -49.8)
+  - Part (Part, 265.9, 17.5, -53.9)
+  - Part (Part, 265.6, 25.1, -47.6)
+  - Part (Part, 266.1, 24.7, -45.8)
+  - Part (Part, 266.6, 15.9, -47.6)
+  - Part (Part, 266.1, 16.3, -49.4)
+  ... and 833 more
+parts inside other parts: 4980
+  - RailTop (Part, 5262.4, 134.2, 665.0) inside RoofShingle
+  - RailTop (Part, 5237.6, 134.2, 665.0) inside RoofShingle
+  - RailTop (Part, 5237.6, 134.2, 665.0) inside RoofShingle
+  - RailTop (Part, 5262.4, 134.2, 665.0) inside RoofShingle
+  - RailTop (Part, 5262.4, 134.2, 665.0) inside RoofShingle
+  - RailTop (Part, 5262.4, 134.2, 665.0) inside RoofShingle
+  - RailTop (Part, 5237.6, 134.2, 665.0) inside RoofShingle
+  - RailTop (Part, 5237.6, 134.2, 665.0) inside RoofShingle
+  - RailTop (Part, 5237.6, 134.2, 665.0) inside RoofShingle
+  - RailTop (Part, 5262.4, 134.2, 665.0) inside RoofShingle
+  - RailTop (Part, 5250.0, 134.2, 652.6) inside RoofShingle
+  - RingBeam (Part, 5250.0, 51.3, 665.0) inside CoreColumn
+  - RailTop (Part, 5237.6, 134.2, 665.0) inside RoofShingle
+  - RingBeam (Part, 5250.0, 89.3, 665.0) inside CoreColumn
+  - RailTop (Part, 5250.0, 134.2, 677.4) inside RoofShingle
+  - RailTop (Part, 5250.0, 134.2, 652.6) inside RoofShingle
+  - RailTop (Part, 5250.0, 134.2, 677.4) inside RoofShingle
+  - RailTop (Part, 5262.4, 134.2, 665.0) inside RoofShingle
+  - RingBeam (Part, 5250.0, 125.3, 665.0) inside CoreColumn
+  - FireFly (Part, 100.0, 62.3, 495.8) inside CenterPart
+  - Handle (Part, 100.0, 62.5, 495.8) inside CenterPart
+  - Parapet (Part, 3935.9, 2.0, 732.2) inside RimGuard
+  - Parapet (Part, 4310.6, 2.0, 666.1) inside RimGuard
+  - Parapet (Part, 4251.4, 2.0, 690.7) inside RimGuard
+  - Parapet (Part, 4367.5, 2.0, 636.5) inside RimGuard
+  ... and 4955 more
+parts under a floor or below the world: 3239
+  - RailPanelS (Part, 5250.0, 132.1, 677.4) under RoofShingle at y=133.2
+  - RailPanelS (Part, 5250.0, 132.1, 652.6) under RoofShingle at y=133.2
+  - RailMid (Part, 5250.0, 132.0, 652.6) under RoofShingle at y=133.2
+  - RailMid (Part, 5262.4, 132.0, 660.0) under RoofShingle at y=133.2
+  - SpiralStep56 (Part, 5246.5, 120.9, 658.9) under RingBeam at y=124.8
+  - SpiralStep12 (Part, 5257.0, 39.5, 665.0) under RingBeam at y=50.8
+  - BraceZ (Part, 5239.5, 77.3, 665.0) under RingBeam at y=88.8
+  - BraceZ (Part, 5239.5, 39.3, 665.0) under RingBeam at y=50.8
+  - BraceX (Part, 5250.0, 39.3, 654.5) under RingBeam at y=50.8
+  - SpiralStep38 (Part, 5253.5, 87.6, 671.1) under RingBeam at y=88.8
+  - RailPost (Part, 5237.6, 132.0, 670.0) under RoofShingle at y=133.2
+  - RailPost (Part, 5262.4, 132.0, 675.0) under RoofShingle at y=133.2
+  - SpiralStep13 (Part, 5256.1, 41.4, 668.5) under RingBeam at y=50.8
+  - SpiralStep35 (Part, 5256.1, 82.1, 661.5) under RingBeam at y=88.8
+  - SpiralStep58 (Part, 5253.5, 124.6, 658.9) under RingBeam at y=124.8
+  - BraceZ (Part, 5239.5, 113.3, 665.0) under RingBeam at y=124.8
+  - RailMid (Part, 5262.4, 132.0, 670.0) under RoofShingle at y=133.2
+  - SpiralStep57 (Part, 5250.0, 122.8, 658.0) under RingBeam at y=124.8
+  - SpiralStep34 (Part, 5253.5, 80.2, 658.9) under RingBeam at y=88.8
+  - RailPost (Part, 5262.4, 132.0, 660.0) under RoofShingle at y=133.2
+  - SpiralStep54 (Part, 5243.0, 117.2, 665.0) under RingBeam at y=124.8
+  - Footing (Part, 5250.0, 16.8, 665.0) under FootingMoss at y=18.2
+  - RailPost (Part, 5260.0, 132.0, 677.4) under RoofShingle at y=133.2
+  - BraceX (Part, 5250.0, 39.3, 654.5) under RingBeam at y=50.8
+  - RailPost (Part, 5255.0, 132.0, 652.6) under RoofShingle at y=133.2
+  ... and 3214 more
+== end

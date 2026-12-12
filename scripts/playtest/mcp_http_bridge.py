@@ -525,12 +525,42 @@ def rpc(url: str, token: str, method: str, params: dict[str, Any], timeout: floa
     return payload.get("result") or {}
 
 
+# A tunnel blip drops a call, not the Studio session. Retry the same call on the same
+# studio_id for up to RETRY_WINDOW_S: a session that answers again is reused as it is.
+RETRY_WINDOW_S = 60.0
+RETRY_PAUSE_S = 5.0
+RETRYABLE_WORDS = (
+    "cannot reach the bridge",
+    "HTTP 5",
+    "no studio is connected",
+    "not connected",
+    "timed out",
+    "connection",
+)
+
+
+def retryable(exc: MCPError) -> bool:
+    text = str(exc).lower()
+    return any(word in text for word in RETRYABLE_WORDS)
+
+
 def call(url: str, token: str, timeout: float, tool: str, **arguments: Any) -> dict[str, Any]:
     arguments.setdefault("studio_id", os.environ.get("ROBLOX_MCP_STUDIO_ID", ""))
-    result = rpc(url, token, "tools/call", {"name": tool, "arguments": arguments}, timeout)
-    if result.get("isError"):
-        raise MCPError(f"{tool}: {result_text(result) or 'tool failed'}")
-    return result
+    deadline = time.monotonic() + RETRY_WINDOW_S
+    while True:
+        try:
+            result = rpc(url, token, "tools/call", {"name": tool, "arguments": arguments}, timeout)
+        except MCPError as exc:
+            if not retryable(exc) or time.monotonic() + RETRY_PAUSE_S > deadline:
+                raise
+            time.sleep(RETRY_PAUSE_S)
+            continue
+        if not result.get("isError"):
+            return result
+        error = MCPError(f"{tool}: {result_text(result) or 'tool failed'}")
+        if not retryable(error) or time.monotonic() + RETRY_PAUSE_S > deadline:
+            raise error
+        time.sleep(RETRY_PAUSE_S)
 
 
 def text_of(
