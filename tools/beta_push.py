@@ -38,6 +38,8 @@ FILES = [
     ("client/BagClient.luau", f"{CLIENT}.BagClient"),
     ("client/BetaClientLink.luau", f"{CLIENT}.BetaClientLink"),
     ("client/MineLifeClient.luau", f"{CLIENT}.MineLifeClient"),
+    ("client/PlayerMoves.luau", f"{CLIENT}.PlayerMoves"),
+    ("server/Hoverboard.luau", f"{SERVER}.Hoverboard"),
     ("server/Save.luau", f"{SERVER}.Save"),
     ("server/VillageCavern.luau", f"{SERVER}.VillageCavern"),
     ("shared/Config.luau", f"{SHARED}.Config"),

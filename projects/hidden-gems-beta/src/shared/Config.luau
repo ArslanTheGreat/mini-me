@@ -33,7 +33,10 @@ Config.coreSeconds = 60
 Config.revealSeconds = 6
 
 -- Walk speed is the base every other speed is measured against.
-Config.walkSpeed = 16
+-- Pass 131, owner's word: a little faster, not fast. Walk 16 -> 18, sprint 24 -> 26, the board stays 34.
+Config.walkSpeed = 18
+Config.sprintSpeed = 26
+Config.boardSpeed = 34
 
 Config.picks = { 'Starter pick', 'Guild pick' }
 
@@ -116,7 +119,7 @@ Config.equipment = {
 			displayName = 'Hoverboard',
 			kind = 'relic',
 			slot = 'relic',
-			speed = 25.6, -- 1.6 x Config.walkSpeed
+			speed = 34, -- Config.boardSpeed: a ride across the map, never a sprint
 			blurb = 'Ride it to cross the map.',
 			tint = Color3.fromRGB(214, 168, 96),
 			mesh = 'rbxassetid://117304028071536',

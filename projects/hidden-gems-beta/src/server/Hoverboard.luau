@@ -9,7 +9,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Board = {}
 
 local OWNER_ID = 12141030203
-local BOARD_SPEED = 34
+-- pass 131: the board speed and the walk it returns to come from Config
+local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
+local BOARD_SPEED = Config.boardSpeed or 34
 local DECK_Y = -2.6
 
 local P = {
@@ -112,7 +114,7 @@ function Board.unequip(player)
 	end
 	local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 	if hum then
-		hum.WalkSpeed = r.base or 16
+		hum.WalkSpeed = r.base or Config.walkSpeed or 18
 	end
 	r.weld:Destroy()
 	r.model:Destroy()

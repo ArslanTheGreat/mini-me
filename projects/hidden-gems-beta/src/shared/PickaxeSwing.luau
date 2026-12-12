@@ -183,6 +183,7 @@ end
 
 local held = {} -- character -> { weld = Weld, rest = CFrame }
 local active = {} -- character -> { track, elapsed }
+local watch -- set below; attach() calls it
 
 -- The shoulder joint: R15 RightUpperArm.RightShoulder, R6 Torso["Right Shoulder"].
 local function shoulderOf(character)
@@ -279,6 +280,7 @@ function PickaxeSwing.attach(tool, character)
 		return nil
 	end
 	held[character] = { weld = weld, rest = weld.C0, tool = tool }
+	watch(character)
 	if PickaxeSwing.USE_MOTOR6D then
 		local hand = handOf(character)
 		local handle = tool:FindFirstChild("Handle")
@@ -394,11 +396,65 @@ function PickaxeSwing.length(kind)
 	return track and track.duration or 0
 end
 
-function PickaxeSwing.idle(character)
-	if character and not active[character] then
-		active[character] = { track = TRACKS.idle, elapsed = 0 }
+-- Pass 131: no idle pose. While the player stands, walks or runs, the character's own Animate clip owns the
+-- arms, and no script of ours may write RightShoulder.C0, LeftShoulder.C0 or RightGrip.C0. So the old idle
+-- track is gone: this call now only puts every joint we touched back where it was.
+function PickaxeSwing.release(character)
+	local record = character and held[character]
+	local state = character and active[character]
+	if state and state.animation then
+		pcall(function()
+			state.animation:Stop(0.05)
+		end)
 	end
+	if record and record.weld and record.weld.Parent and record.rest then
+		record.weld.C0 = record.rest
+	end
+	if record and record.shoulder and record.shoulder.Parent and record.shoulderRest then
+		pcall(function()
+			record.shoulder.C0 = record.shoulderRest
+		end)
+	end
+	if character then
+		active[character] = nil
+	end
+	return true
 end
+
+function PickaxeSwing.idle(character)
+	return PickaxeSwing.release(character)
+end
+
+-- Walk start and respawn release every joint, so the swing can never hold an arm through a walk.
+local watched = setmetatable({}, { __mode = "k" })
+watch = function(character)
+	if not character or watched[character] then
+		return
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if not humanoid then
+		return
+	end
+	watched[character] = true
+	humanoid.StateChanged:Connect(function(_, new)
+		if new == Enum.HumanoidStateType.Running or new == Enum.HumanoidStateType.RunningNoPhysics then
+			PickaxeSwing.release(character)
+		end
+	end)
+end
+
+local function watchPlayer(player)
+	player.CharacterAdded:Connect(function(character)
+		held[character] = nil
+		active[character] = nil
+		task.wait(0.2)
+		watch(character)
+	end)
+end
+for _, player in ipairs(Players:GetPlayers()) do
+	watchPlayer(player)
+end
+Players.PlayerAdded:Connect(watchPlayer)
 
 -- One loop for every character. It re-reads the weld each frame, so a weld rebuilt by an equip is picked up.
 RunService.RenderStepped:Connect(function(dt)

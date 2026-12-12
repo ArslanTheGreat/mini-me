@@ -272,7 +272,7 @@ local function giveHeavyCore(player: Player, tierId: string)
 	weld.Part0 = root
 	weld.Part1 = part
 	weld.Parent = part
-	local base = if humanoid.WalkSpeed > 1 then humanoid.WalkSpeed else 16
+	local base = if humanoid.WalkSpeed > 1 then humanoid.WalkSpeed else 18
 	carrier[player] = { part = part, speed = base, tier = tierId }
 	humanoid.WalkSpeed = base * SeamRush.SLOW
 	publishCarry(player, true)
