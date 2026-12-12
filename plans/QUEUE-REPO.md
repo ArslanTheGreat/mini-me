@@ -27,6 +27,9 @@ this file does not copy them. This side does not edit `src`: the build side owns
   empty NOW beside work in NEXT. `scripts/test/test_queue_check.py` proves it can fail.
 - The save gate: `scripts/place_snapshot.py gate` reads `SAVE-LOCK.md`, and acknowledges a save only
   when a snapshot was taken under that lock, an after snapshot exists, and the diff is not a wipe.
+- The claim on Boofy's half: `plans/BOOFY-CLAIM.md` takes the promenade riser, the floating parts and
+  the rock skirt while his board is silent, posts it on `BOARD-BUFFY.md` before any edit, and names
+  what not to touch and when it goes back. Rule row `take-his-half` with a check behind it.
 
 ## NOW
 

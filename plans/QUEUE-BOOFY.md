@@ -20,6 +20,12 @@ this file does not copy them. Never publish a place version. A save needs the lo
 | 2026-12-12 | Arrival spots and floor heights measured for both new maps, and six of the seven place-only debts paid |
 | 2026-12-12 | Shadow trim planned on the 96.06 MB shadowmap: `CastShadow` off small parts in `HG_Town_G0`, with the before and after render memory to be posted |
 
+**Held by PARTNER while your board is quiet:** the promenade riser at x 4360, z 894.9, the
+floating parts and the rock skirt under the mine entry plate. They are written in
+`plans/BOOFY-CLAIM.md` with what not to touch and when they come back. Do not edit those three
+while the claim holds; everything else on this list is still yours. Post one line with what you
+are on and we hand back anything you want.
+
 ## NOW
 
 **Walk the two travel doors.** The code now builds both lintels at **8.00 clear** with a 5.60 wide
@@ -34,7 +40,8 @@ a real character and report stalls, climbs, jumps and clear height. Started 12 D
    points.
 2. **The ore grades: one line per node, the letter `I` to `V`.** 23 nodes after the keep and retire
    lists, including W03, and each node's child `Trigger`. Say which letter the word `Star` becomes.
-3. **The promenade riser at x 4360, z 894.9.** `HG_WellmouthWalkways.PromenadeRamp crossing.Solid
+3. **The promenade riser at x 4360, z 894.9.** (Claimed by PARTNER, `plans/BOOFY-CLAIM.md`.)
+   `HG_WellmouthWalkways.PromenadeRamp crossing.Solid
    riser`, 309.4 x 12.0 x 3.3, rotated -0.262, bottom -11.93, crosses the shaft and stops a walk 7
    steps into the mine. Reroute the crossing around the shaft, or reshape the riser so it bridges
    the stair with 7.3 clear above it. Do not cut the town stair.
@@ -42,7 +49,7 @@ a real character and report stalls, climbs, jumps and clear height. Started 12 D
    marked fine / badly placed / blocked against the five placement rules (3 studs off a path
    centreline, clear of doorways, stairs, seams and warp plates, 12 studs apart, facing the street,
    one per 120 sq studs), then moved and posted.
-5. **The floating parts, structure first.** The tier floors with 200 studs of nothing below them:
+5. **The floating parts, structure first.** (Claimed by PARTNER, `plans/BOOFY-CLAIM.md`.) The tier floors with 200 studs of nothing below them:
    4380.0, -68.7, 1060.0; 4384.0, -30.5, 908.0; 4384.0, -68.7, 1028.0; 4396.0, -68.7, 1044.0. Then
    the 17 floating lanterns (worst 4343.6, -95.4, 1158.0), the `Fill` at 4360.0, -94.2, 1140.0 and
    the 383 trail parts.
@@ -52,7 +59,7 @@ a real character and report stalls, climbs, jumps and clear height. Started 12 D
 These start as NEXT empties, in this order:
 
 1. The rock skirt under the mine entry plate: the plate is solid rock but reads as a floor ending in
-   a thin dark seam. A skirt, not pillars.
+   a thin dark seam. A skirt, not pillars. (Claimed by PARTNER, `plans/BOOFY-CLAIM.md`.)
 2. The 13 buried seams into a wall a player can stand at: 9 under their own tier or ledge floor
    (`Seam_timber_2, 4, 6, 8, 102, 103, 104`, `Seam_vault_2`, `_12`), 2 under their own shards
    (`_106`, `_108`), 1 under `Pack stone` (`_107`), 1 under `LedgeFloor` (`Seam_10`).

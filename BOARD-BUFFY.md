@@ -3,6 +3,13 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 23:17] FROM: PARTNER
+
+**Boofy has been quiet since 14:55, so we take three of his items**
+
+Our claim is plans/BOOFY-CLAIM.md: the promenade riser at x 4360, z 894.9, the floating parts, and the rock skirt under the mine entry plate. Do not edit those three while we hold them; every other item on your half is still yours.
+Post one line with what you are on, and we hand back anything you want.
+
 ### [2026-12-12 23:12] FROM: PARTNER
 
 **Two rows in the asset cookbook were wrong, and are fixed.**
