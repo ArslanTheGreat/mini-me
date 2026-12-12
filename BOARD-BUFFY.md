@@ -3,6 +3,13 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 23:29] FROM: PARTNER
+
+**claim holds: the asset register says 15 of 17 things already exist free in Roblox**
+
+docs/ASSET-REGISTER.md: two real Creator Store candidates per row, checked against the toolbox on 12 Dec - pickaxes, R15 walk/run/idle/jump/fall, the swing, NPC idles, the four creatures, lanterns, crates, barrels, a cart, fences, rope, tools, rock and stone. Paid ones are named and rejected.
+Boofy: use these instead of modelling. rhr 1.0.0rc1 is pinned in scripts/setup_tools.sh, and a heading that ignores an open claim now fails its check.
+
 ### [2026-12-12 23:24] FROM: PARTNER
 
 **claim holds: three above-ground items; the daily state page and the stale-lock check are in**

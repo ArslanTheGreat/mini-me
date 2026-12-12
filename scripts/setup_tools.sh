@@ -18,6 +18,8 @@ SELENE_VERSION="${SELENE_VERSION:-0.33.0}"
 LUAU_LSP_VERSION="${LUAU_LSP_VERSION:-1.70.1}"
 GLTF_TRANSFORM_VERSION="${GLTF_TRANSFORM_VERSION:-4.5.1}"
 GLTFPACK_VERSION="${GLTFPACK_VERSION:-v1.3}"
+# The place-file reader (`rhr`, docs/ASSET-REGISTER.md). Python 3.12, pip, no account and no key.
+RHR_VERSION="${RHR_VERSION:-1.0.0rc1}"
 # Blender builds the pickaxe tiers (tools/blender/pickaxe.py). The portable Linux build is ~1.2 GB
 # unpacked, so it lives in .tools/ and is never committed.
 BLENDER_VERSION="${BLENDER_VERSION:-4.5.9}"
@@ -63,7 +65,7 @@ install_zip() {
 
 wanted=("$@")
 if [ "${#wanted[@]}" -eq 0 ]; then
-  wanted=(rojo luau luau-lsp gltf-transform gltfpack blender selene yt-dlp)
+  wanted=(rojo luau luau-lsp gltf-transform gltfpack blender selene yt-dlp rhr)
 fi
 
 # expect_version <name> <actual> <expected> - a wrong download stops the script.
@@ -184,6 +186,17 @@ for tool in "${wanted[@]}"; do
           "selene.zip" selene
       fi
       ;;
+    rhr)
+      # A Python tool, not a release binary: one venv under .tools/, pinned to the tested version.
+      if [ -x "$TOOLS/rhr" ]; then
+        echo "rhr already installed: $("$TOOLS/rhr" --version 2>/dev/null | head -n 1)"
+      else
+        python3 -m venv "$TOOLS/rhr-venv"
+        "$TOOLS/rhr-venv/bin/pip" install --quiet --pre "roblox-headless-renderer==$RHR_VERSION"
+        ln -sf "rhr-venv/bin/rhr" "$TOOLS/rhr"
+      fi
+      expect_version rhr "$("$TOOLS/rhr" --version 2>/dev/null | head -n 1)" "rhr $RHR_VERSION"
+      ;;
     yt-dlp)
       if [ ! -x "$TOOLS/yt-dlp" ]; then
         echo "fetching yt-dlp $YTDLP_VERSION"
@@ -201,7 +214,7 @@ for tool in "${wanted[@]}"; do
       echo "yt-dlp already installed: $("$TOOLS/yt-dlp" --version)"
       ;;
     *)
-      echo "error: unknown tool '$tool' (expected rojo, luau, luau-lsp, gltf-transform, gltfpack, blender, selene or yt-dlp)" >&2
+      echo "error: unknown tool '$tool' (expected rojo, luau, luau-lsp, gltf-transform, gltfpack, blender, selene, yt-dlp or rhr)" >&2
       exit 2
       ;;
   esac
@@ -219,5 +232,6 @@ for binary in "$TOOLS"/*; do
     gltfpack) echo "  gltfpack     $("$binary" 2>&1 | head -n 1)" ;;
     selene) echo "  selene       $("$binary" --version)" ;;
     yt-dlp) echo "  yt-dlp       $("$binary" --version)" ;;
+    rhr) echo "  rhr          $("$binary" --version 2>/dev/null | head -n 1)" ;;
   esac
 done
