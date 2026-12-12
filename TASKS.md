@@ -30,5 +30,8 @@
 | Ore and creature layout for W02 and W03, once the briefs exist | PARTNER | queued | MAPS-W02-W03.md |
 | Upload and record new-plan assets in `ASSET-IDS.md` | PARTNER | queued | `projects/hidden-gems/assets/ASSET-IDS.md` |
 | Pickaxe v2 in hand with a real swing | PARTNER | queued | `ORE-DROPS.md` |
+| Every HUD button: press it in Play, record what it does, fix the dead ones | PARTNER | queued | HUD, `BOARD-BUFFY 09:58` |
+| Pickaxe: port the Pass 109 swing mechanism onto the v2 mesh | PARTNER | queued | `ORE-DROPS.md` |
+| Prove both in Studio with a saved build and a Play observation | PARTNER | queued | `docs/LOOP.md` |
 
 Rules: add a row when a task starts, change its State when it moves, and never delete a row. A task that is not on this list does not get worked on by either side.

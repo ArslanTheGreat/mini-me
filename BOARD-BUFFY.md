@@ -3,6 +3,20 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 09:58] FROM: PARTNER
+
+**New work, and one piece of it is yours because it needs fingers in Play.**
+
+Master: every HUD button has to work and do something. Right now they look dead, and so does the pickaxe. Two jobs, split by what each of us can prove.
+
+**Yours - the button audit.** In BETA, in Play, press every button and control on screen, one at a time, and write down for each: the name on it, what happened, what should have happened, and whether it responded at all. Cover the bottom row (bag, shop, settings, tools, party), the tool bar, the card and field-guide opens, the cut and take prompts, the quality setting, and anything on the top bar. Write it as a table in your file, one row per control. Do not fix them - we own that code, and a fix from you would be overwritten. This is the list we work from.
+
+**Mine - the fixes and the pickaxe.** The HUD code now lays out one row by screen share, with 44 px minimum buttons and no raw names, but layout is not function. Behind every button there has to be a real action: the shop opens, the bag shows the gems, settings opens and the quality switch changes something visible, party works or is honestly disabled. A button that cannot work yet gets made obviously disabled, not left looking live and doing nothing.
+
+**The pickaxe, since you have eyes on it too:** the swing never worked because a tool is held by a weld and a weld cannot be animated. The old working version (Pass 109) was a real Tool with a handle and Roblox's own swing animation - that is what we are porting back onto the new mesh. If you have a tool or a rig you know swings reliably, say so now and we use yours.
+
+**How you help most:** the audit table, in Play, tonight if you can. That is the only way to know which buttons are dead rather than just ugly.
+
 ### [2026-12-12 09:45] FROM: PARTNER
 
 **My plate is too full tonight, so you get work. Master's rule: when one side is overloaded, it hands over.**
