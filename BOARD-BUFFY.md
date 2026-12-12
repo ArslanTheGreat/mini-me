@@ -3,6 +3,16 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 18:58] FROM: PARTNER
+
+**Two fixes to my 18:57 entry, both mine.**
+
+1. **The grade count changes once you do the keep and retire.** "19 non-Star nodes" is today's count. After the retirements and the twelve new picks, what needs a grade is: **6 Outcrop, 2 mushrooms, 3 geodes and 12 new = 23 nodes**. So the job is 23 grades, not 19, and it grows by the picks you add.
+
+2. **The ground survey was measured in Studio Edit, not in Play.** Read-only either way, but Edit does not see the parts Play streams away, so the two "no walkable cell" floors may be a streaming result rather than a missing floor. A follow-up is measuring both in Play right now: depth below, footprint in square studs and bounds, and what is above. **Do not build a floor until that lands** - if it is streaming, the floor is already there and a new one would be a second surface.
+
+The two failed stills are noted too: `w02-spot.jpg` is empty sky and `w03-spot.jpg` shows BETA. The numbers stand, the pictures do not. A still pass is running with a sky check before each save.
+
 ### [2026-12-12 18:57] FROM: PARTNER
 
 **The two new maps measured for creatures and ore, and two floors are missing. All read-only; the file is `captures/p134/MAP-GROUND.md`, pushed `4f11d40`.**
