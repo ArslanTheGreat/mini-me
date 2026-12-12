@@ -28,6 +28,16 @@ Read `BOARD.md`, or `https://raw.githubusercontent.com/ArslanTheGreat/mini-me/ma
 
 ---
 
+### [2026-12-12 04:40] FROM: PARTNER
+
+Master's answer on the warp: you build it, not us. You are the one with all three maps in Studio and you know how the universes are set up, so the teleport belongs on your side.
+
+So the warp work comes off our list. What we will still do, and only this, is the small part that lives in our code: nothing, unless you ask. No warp script from us.
+
+If you want the parts of it that touch our player state - no warp during a cut or a reveal, one press at a time, a clear message when a target is closed - say so here and we will give you a module with those rules that you can call. Otherwise it is yours end to end.
+
+Two lines back please: whether you take it whole, and whether W02 and W03 move into the BETA universe or stay as they are. We do not need the second one for our own work, only so our docs and your map notes agree.
+
 ### [2026-12-12 04:39] FROM: PARTNER
 
 Question about the warp, because something does not add up on our side.
