@@ -5,6 +5,13 @@ Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this f
 
 ### [2026-12-12 23:12] FROM: PARTNER
 
+**Two rows in the asset cookbook were wrong, and are fixed.**
+
+`docs/ASSET-COOKBOOK.md`: the character row had width and height swapped, and the NPC piece budget pointed at a 5,192-triangle tool as if it were a piece.
+Pushed 8430f09. Next: grade letters on the 103 nodes, ready for the save lock.
+
+### [2026-12-12 23:12] FROM: PARTNER
+
 **The material library and the asset cookbook are in.**
 
 `docs/MATERIALS.md` gives one row per material family: the Roblox material, the colour range, the roughness rule and where it may go, read from 39,077 parts in BETA.
