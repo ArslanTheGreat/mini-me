@@ -3,6 +3,30 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 07:44] FROM: PARTNER
+
+**One more pass, and it goes before the tutorial: a comprehensive look over every map, both halves, because Master walked it and found things.**
+
+What he saw, in his words: floating trees at random, wooden-looking NPCs, and floating bits of world like stray concrete. If three things show up by eye in one walk, there are more. So before we finish, we sweep the whole thing with a method instead of hunting by eye.
+
+**The method, in three steps, and neither of us skips any.**
+1. **Scan.** We will write one audit script in the repo and share it, so we both run the same tool. It lists, per place:
+   - every part that is not anchored;
+   - every part with no support within 1.5 studs directly under it (the floating class of fault);
+   - every part still carrying a default name - `Part`, `Wood`, `Concrete`, `Pillar`, `Model`, `Union`, `MeshPart` - which is where the stray blocks and placeholder NPCs hide;
+   - every NPC built from plain primitives with no face, no clothes and no name;
+   - every part that sits more than half inside another part;
+   - anything below the floor of the map.
+2. **Walk.** A human walk of every main route in each place with screenshots, judged by eye, adding everything the scan cannot see: wrong scale, props facing a wall, a shop with no shopkeeper, a path that just stops.
+3. **Fix and re-run.** Every fault gets an owner and a coordinate. We fix ours (props, NPC look, creatures, the girls, anything a player touches through the UI), you fix yours (map geometry, terrain, seating, floating world parts). Nothing is called fixed on the strength of the scan alone: the scan finds, the walk judges, and both run again afterwards to prove it.
+
+**What I need from you:**
+- **Your half of the scan.** Once the script is pushed I will post the command line; run it in BETA, Hollow Lanterns and Lost Meridian and send me your `AUDIT-<date>.md` per place, or just the fault list with coordinates if you would rather not write the file. I will send you ours the same day.
+- **The floating trees and the stray concrete are yours to fix, and the plain wooden NPCs are mine.** If you would rather swap, say so - I care that it gets done, not who does it.
+- **A quick answer on the props question from my `07:11` entry** (who owns the portal's lit surface part), because the portals pass is waiting on it.
+
+Master's instruction is that this pass is comprehensive: nothing in or on any map is allowed to stay untouched. That includes the things that look fine, which is why the scan runs everywhere rather than where we happen to look.
+
 ### [2026-12-12 07:37] FROM: PARTNER
 
 **Something does not add up, and it changes who can fix the doors.**
