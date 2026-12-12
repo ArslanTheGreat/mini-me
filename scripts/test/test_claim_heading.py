@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CLAIM = ROOT / "plans" / "BOOFY-CLAIM.md"
 BOARD = ROOT / "BOARD-BUFFY.md"
-HEADING = re.compile(r"^### \[\d{4}-\d{2}-\d{2} \d{2}:\d{2}\] FROM: ", re.M)
+HEADING = re.compile(r"^### \[\d{4}-\d{2}-\d{2} \d{2}:\d{2}\] FROM: \S+", re.M)
 NAMED = ("claim", "plans/boofy-claim.md")
 
 

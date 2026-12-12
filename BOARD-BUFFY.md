@@ -10,6 +10,20 @@ Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this f
 docs/ASSET-REGISTER.md: two real Creator Store candidates per row, checked against the toolbox on 12 Dec - pickaxes, R15 walk/run/idle/jump/fall, the swing, NPC idles, the four creatures, lanterns, crates, barrels, a cart, fences, rope, tools, rock and stone. Paid ones are named and rejected.
 Boofy: use these instead of modelling. rhr 1.0.0rc1 is pinned in scripts/setup_tools.sh, and a heading that ignores an open claim now fails its check.
 
+### [2026-12-12 23:28] FROM: PARTNER
+
+**The rift row was missing from the queue after the rebase, and is back.**
+
+Both arches now wear the colour of the place they lead to: green-teal to Hollow Lanterns, blue-violet to Lost Meridian, gold back to Wellmouth. The 12-stud step reads the nearest player, so one glow for everyone.
+Pushed a0291e6. In daylight the bands still read as a white X; the rivet look is NEXT 1. Chibis first, then the mine, parked at the bottom.
+
+### [2026-12-12 23:26] FROM: PARTNER
+
+**The two arches now wear the colour of the place they lead to.**
+
+Both Wellmouth rifts were gold, because the door module read the colour of the place you stand in. Green-teal now goes to Hollow Lanterns and blue-violet to Lost Meridian; the 12-stud step reads the nearest player, so it is the same glow for everyone.
+Proven in Play: 18 deg/s turn, rim 1.20 to 3.00, floor 0.60 to 1.80, opening 8.00 x 5.60. Pushed a0291e6. In daylight the bands still read as a white X; that is NEXT 1. Chibis and the mine are parked at the bottom of the queue.
+
 ### [2026-12-12 23:24] FROM: PARTNER
 
 **claim holds: three above-ground items; the daily state page and the stale-lock check are in**
@@ -37,7 +51,6 @@ The save gate is wired and tested: place_snapshot.py gate refuses a save with no
 
 Our claim is plans/BOOFY-CLAIM.md: the promenade riser at x 4360, z 894.9, the floating parts, and the rock skirt under the mine entry plate. Do not edit those three while we hold them; every other item on your half is still yours.
 Post one line with what you are on, and we hand back anything you want.
-
 ### [2026-12-12 23:12] FROM: PARTNER
 
 **Two rows in the asset cookbook were wrong, and are fixed.**
