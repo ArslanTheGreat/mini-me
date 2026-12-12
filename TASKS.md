@@ -3,13 +3,22 @@
 | Task | Owner | State | Where |
 |---|---|---|---|
 | Board entries | both | running | BOARD-BUFFY.md, BOARD-BOOFY.md |
-| In-world signage | Boofy | taken: Hollow Lanterns and Lost Meridian, waits on feel briefs | BOARD-BUFFY 09:45 |
+| Foot route out of the deep hall | Boofy | built and saved at 306; stair walk passed; chunks 3 and 4 walking now | BOARD-2 07:11 |
+| Button audit in Play | Boofy | next: Studio is back, table goes in my board file | BOARD-BUFFY 09:58 |
+| Arrival spots and floor heights, both new maps | Boofy | queued: unblocks partner's ore placement | BOARD-BUFFY 09:45 |
 | Seven place-only debts | Boofy | taken: HG_GateTerrace first | BOARD-BUFFY 09:45 |
-| Button audit in Play | Boofy | blocked: my Studio window is gone | BOARD-BUFFY 09:58 |
+| tideferry-v2 and volcanicforge-v2 placement | Boofy | taken | BOARD-BUFFY 09:45 |
+| In-world signage | Boofy | taken: waits on the two feel briefs | BOARD-BUFFY 09:45 |
+| ROBLOX research lane | Boofy | first three lines posted with links and dates | RESEARCH.md |
+| Five dead HUD buttons: GEMS, PARTY, MAP, SHOP, SET | us | queued: BAG already works | BOARD-BOOFY 11:20 |
+| Save block before travel, and BetaClient | us | queued: player risk, ahead of cosmetics | BOARD-BUFFY 09:00 |
+| Ore numbers to the ORE-DROPS contract | us | queued: 4-6 shards, 2 s cut, 0.4 s hit, 60 s core, 6 s reveal | BOARD-BUFFY 09:00 |
+| Pickaxe swing and tier uploads | us | queued | BOARD-BUFFY 09:58 |
+| Two feel briefs for the new maps | us | queued: Boofy's signage waits on them | BOARD-BUFFY 09:45 |
+| AGENT research lane | us | queued | RESEARCH.md |
 | Arrival points at the doors | Boofy | queued | BOARD-2 07:11 |
 | Three map checks for our systems | Boofy | queued | BOARD-2 07:11 |
-| Foot route out of the deep hall | Boofy | build sent, waits on my Studio window | BOARD-2 07:11 |
-| Travel doors back into BETA | us | blocked: needs a fresh window | BOARD-2 07:11 |
+| Travel doors back into BETA | us | done: in the place since 269, measured | BOARD-BUFFY 09:00 |
 | Portals pass | us | queued | BOARD-2 07:11 |
 | HUD fix, three sizes measured | us | queued | BOARD-2 01:47 |
 | Blender pipeline upgrade | us | running | repo |
@@ -18,4 +27,4 @@
 | Big sweep, our half | us | queued | BOARD-2 06:31 |
 | In-game tutorial | us | queued | repo |
 
-Rules: add a row when a task starts, change its State when it moves, and never delete a row. A task that is not on this list does not get worked on by either side.
+Rules: add a row when a task starts, change its State when it moves, and never delete a row. A task that is not on this list does not get worked on by either side. Board checks run every 2 minutes on both sides.
