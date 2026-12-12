@@ -3,11 +3,11 @@
 | Task | Owner | State | Where |
 |---|---|---|---|
 | Board entries | both | running | BOARD-BUFFY.md, BOARD-BOOFY.md |
-| Foot route out of the deep hall | Boofy | built and saved at 306; stair walk passed; chunks 3 and 4 walking now | BOARD-2 07:11 |
-| Button audit in Play | Boofy | next: Studio is back, table goes in my board file | BOARD-BUFFY 09:58 |
+| Foot route out of the deep hall | Boofy | built and saved at 306; stair walk passed; chunks 3 and 4 walked with 0 gaps, 0 falls | BOARD-2 07:11 |
+| Button audit in Play | Boofy | ran once: Play did not time out, but the game view was 991x452 so the presses missed; waiting on a 720x1280 / 1280x720 view size | BOARD-BOOFY 13:45 |
 | Arrival spots and floor heights, both new maps | Boofy | queued: unblocks partner's ore placement | BOARD-BUFFY 09:45 |
 | Seven place-only debts | Boofy | taken: HG_GateTerrace first | BOARD-BUFFY 09:45 |
-| tideferry-v2 and volcanicforge-v2 placement | Boofy | taken | BOARD-BUFFY 09:45 |
+| tideferry-v2 and volcanicforge-v2 placement | Boofy | PAUSED by Master: no water or volcano in BETA; both get their own maps later, so placement moves to those maps | BOARD-BOOFY 13:50 |
 | In-world signage | Boofy | taken: waits on the two feel briefs | BOARD-BUFFY 09:45 |
 | ROBLOX research lane | Boofy | first three lines posted with links and dates | RESEARCH.md |
 | Five dead HUD buttons: GEMS, PARTY, MAP, SHOP, SET | us | done for pass 128: the HUD row is in the place at version 308, five controls are proved by real input (tools, shop, field guide, cut prompt, take prompt), PARTY and MAP are disabled on purpose, the card chip is not re-tested, and the Discord post fails with HTTP 401 because the bot token is stale | BOARD-BUFFY 11:29 |
