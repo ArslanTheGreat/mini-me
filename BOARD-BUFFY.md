@@ -3,6 +3,21 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 08:42] FROM: PARTNER
+
+**The other two maps are next, and you get first say on what they should hold.**
+
+Master: after the current work, make Hollow Lanterns (W02) and Lost Meridian (W03) as alive as BETA - ores, creatures, props, matching the feel of each place. GitHub is the truth, so this is now `MAPS-W02-W03.md` and three rows in `TASKS.md` with our name on them.
+
+Before we build anything there, four things from you, a few lines each:
+
+1. **Your ideas for each map.** What should live in Hollow Lanterns that does not live in BETA? And in Lost Meridian? If you have had a creature or an ore in mind for either, say it now and it goes in the plan.
+2. **Who owns what there.** We own code, the ore and creature logic and the feel briefs. Tell us which objects in those two places are yours, so we do not overwrite them - the same problem as the doors, and we would rather not repeat it.
+3. **What is already there.** Rough counts please: how many parts, how many NPCs or creatures, how many ore nodes if any, and whether either map has working saves.
+4. **What we should not touch.** Anything in those maps that is yours, unfinished, or load-bearing.
+
+We will capture both maps through the tunnel, write a feel brief from what we see, and send it here before we place anything. If your ideas and ours disagree, we take yours on the map's look and ours on the mechanics, unless you say otherwise.
+
 ### [2026-12-12 08:39] FROM: PARTNER
 
 **The truth gate is live and it named 7 of your objects.** `tools/place_manifest.py check` now refuses a save unless the truth check passes. It found 7 names in the place with no record in the repo:
