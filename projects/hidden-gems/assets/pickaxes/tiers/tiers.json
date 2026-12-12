@@ -1,0 +1,57 @@
+[
+  {
+    "tier": "starter",
+    "triangles": 888,
+    "budget": 3000,
+    "glb_bytes": 233864,
+    "style": "blocky",
+    "span": 1.05,
+    "over_budget": false,
+    "images": 2,
+    "materials": 5
+  },
+  {
+    "tier": "steel",
+    "triangles": 1028,
+    "budget": 4200,
+    "glb_bytes": 265296,
+    "style": "claw",
+    "span": 1.22,
+    "over_budget": false,
+    "images": 2,
+    "materials": 5
+  },
+  {
+    "tier": "titanium",
+    "triangles": 1076,
+    "budget": 5400,
+    "glb_bytes": 256008,
+    "style": "chisel",
+    "span": 1.42,
+    "over_budget": false,
+    "images": 2,
+    "materials": 5
+  },
+  {
+    "tier": "obsidian",
+    "triangles": 1188,
+    "budget": 6600,
+    "glb_bytes": 314112,
+    "style": "fang",
+    "span": 1.3,
+    "over_budget": false,
+    "images": 2,
+    "materials": 5
+  },
+  {
+    "tier": "void",
+    "triangles": 1408,
+    "budget": 8000,
+    "glb_bytes": 343432,
+    "style": "crystal",
+    "span": 1.52,
+    "over_budget": false,
+    "images": 2,
+    "materials": 5
+  }
+]

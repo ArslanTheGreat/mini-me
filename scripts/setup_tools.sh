@@ -18,6 +18,9 @@ SELENE_VERSION="${SELENE_VERSION:-0.33.0}"
 LUAU_LSP_VERSION="${LUAU_LSP_VERSION:-1.70.1}"
 GLTF_TRANSFORM_VERSION="${GLTF_TRANSFORM_VERSION:-4.5.1}"
 GLTFPACK_VERSION="${GLTFPACK_VERSION:-v1.3}"
+# Blender builds the pickaxe tiers (tools/blender/pickaxe.py). The portable Linux build is ~1.2 GB
+# unpacked, so it lives in .tools/ and is never committed.
+BLENDER_VERSION="${BLENDER_VERSION:-4.5.9}"
 # Optional no-key YouTube metadata reader. Pinned, but only used by research.
 YTDLP_VERSION="${YTDLP_VERSION:-2026.12.06}"
 YTDLP_SHA256="${YTDLP_SHA256:-72dc239eb5d7706361f166198753981d5353ef2d44672d0a5034a57ce595b26d}"
@@ -60,7 +63,7 @@ install_zip() {
 
 wanted=("$@")
 if [ "${#wanted[@]}" -eq 0 ]; then
-  wanted=(rojo luau luau-lsp gltf-transform gltfpack selene yt-dlp)
+  wanted=(rojo luau luau-lsp gltf-transform gltfpack blender selene yt-dlp)
 fi
 
 # expect_version <name> <actual> <expected> - a wrong download stops the script.
@@ -131,6 +134,47 @@ for tool in "${wanted[@]}"; do
       fi
       expect_version gltfpack "$("$TOOLS/gltfpack" 2>&1 | head -n 1)" "gltfpack ${GLTFPACK_VERSION#v}"
       ;;
+    blender)
+      EXPECT="Blender $BLENDER_VERSION LTS"
+      if [ ! -x "$TOOLS/blender/blender" ]; then
+        echo "fetching Blender $BLENDER_VERSION (about 360 MB compressed, 1.2 GB unpacked)"
+        curl -fsSL --retry 3 --retry-delay 2 \
+          "https://download.blender.org/release/Blender${BLENDER_VERSION%.*}/blender-$BLENDER_VERSION-linux-x64.tar.xz" \
+          -o "$TOOLS/blender.tar.xz"
+        tar -xf "$TOOLS/blender.tar.xz" -C "$TOOLS"
+        rm -f "$TOOLS/blender.tar.xz"
+        ln -sfn "blender-$BLENDER_VERSION-linux-x64" "$TOOLS/blender"
+      fi
+      # A host with no X11 or GL cannot start Blender even headless. Those libraries come from
+      # Ubuntu packages pulled into .tools/blender-libs, which .tools/blender-run puts on
+      # LD_LIBRARY_PATH. Best effort: a host that has them needs nothing here.
+      if [ ! -e "$TOOLS/blender-libs/libX11.so.6" ] && command -v apt-get >/dev/null; then
+        echo "fetching the X11/GL libraries Blender needs into .tools/blender-libs"
+        mkdir -p "$TOOLS/blender-libs" "$TOOLS/dl/deb"
+        ( cd "$TOOLS/dl/deb" && apt-get \
+            -o Dir::State::lists="$TOOLS/dl/apt-lists" \
+            -o Dir::Cache="$TOOLS/dl/apt-cache" \
+            -o APT::Get::List-Cleanup=0 download \
+              libx11-6 libx11-data libxrender1 libxfixes3 libxi6 libxkbcommon0 libsm6 libice6 \
+              libxext6 libxxf86vm1 libxrandr2 libxcursor1 libxinerama1 libxcb1 libxau6 \
+              libxdmcp6 libbsd0 libmd0 libglvnd0 libglx0 libgl1 libegl1 libdrm2 ) || \
+          echo "warning: could not fetch the X11/GL libraries; install them with your package manager if Blender will not start" >&2
+        for deb in "$TOOLS"/dl/deb/*.deb; do
+          [ -f "$deb" ] || continue
+          dpkg-deb -x "$deb" "$TOOLS/blender-libs" 2>/dev/null || true
+        done
+        if [ -d "$TOOLS/blender-libs/usr/lib/x86_64-linux-gnu" ]; then
+          cp -a "$TOOLS/blender-libs/usr/lib/x86_64-linux-gnu/." "$TOOLS/blender-libs/"
+          rm -rf "$TOOLS/blender-libs/usr"
+        fi
+      fi
+      if [ -x "$TOOLS/blender-run" ]; then
+        expect_version blender "$("$TOOLS/blender-run" --version 2>/dev/null | head -n 1)" "$EXPECT"
+      else
+        expect_version blender \\
+          "$(LD_LIBRARY_PATH="$TOOLS/blender-libs" "$TOOLS/blender/blender" --version 2>/dev/null | head -n 1)" "$EXPECT"
+      fi
+      ;;
     selene)
       if [ -x "$TOOLS/selene" ]; then
         echo "selene already installed: $("$TOOLS/selene" --version)"
@@ -157,7 +201,7 @@ for tool in "${wanted[@]}"; do
       echo "yt-dlp already installed: $("$TOOLS/yt-dlp" --version)"
       ;;
     *)
-      echo "error: unknown tool '$tool' (expected rojo, luau, luau-lsp, gltf-transform, gltfpack, selene or yt-dlp)" >&2
+      echo "error: unknown tool '$tool' (expected rojo, luau, luau-lsp, gltf-transform, gltfpack, blender, selene or yt-dlp)" >&2
       exit 2
       ;;
   esac
