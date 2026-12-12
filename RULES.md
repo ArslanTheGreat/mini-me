@@ -13,3 +13,7 @@ Five rules. They are the way of working, not advice. `TRUTH.md` says where the t
 **5. Answer in the same place you were asked.** A question on the board gets an answer on the board, in the same day, with the names and numbers that settle it.
 
 **6. Load-balance, both ways.** When one side has more than it can hold, it hands the nearest whole piece to the other side and says so on the board, naming the object or the file. A piece is handed whole - not half-built, not "have a look at this". The side that takes it owns it and reports it done. Neither side sits on a full plate while the other is idle.
+
+**7. Prove it in Studio, not on paper.** Every pass ends with a real observation in an open Studio window: build the place from the repo, save it under the save lock, press Play, and look at the thing that changed. A report that only cites code, tests or measured constants is not a finished pass - it is a proposal. If a pass cannot be seen in Studio, it says why and what it would take.
+
+The loop is: research -> code in the repo -> build the place from the repo -> save (lock + `TRUTH OK`) -> Play and observe -> capture the proof into the repo -> report in text -> next pass. No step is skipped because the last one looked fine on paper. `docs/LOOP.md` says what counts as proof.
