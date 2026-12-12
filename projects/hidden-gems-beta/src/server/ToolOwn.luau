@@ -21,7 +21,7 @@ local PickaxeTiers = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChi
 
 local ToolOwn = {}
 
-local DEFAULT_TOOLS = "sack,lantern"
+local DEFAULT_TOOLS = "sack,lantern,spyglass,shield,bandage"
 
 local function retiredFolder()
 	local folder = ServerStorage:FindFirstChild("HG_ToolRetired")
