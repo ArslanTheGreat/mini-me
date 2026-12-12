@@ -38,7 +38,7 @@ every element that breaks a rule with its real number.
 | exit-outside-tap | hides the panel | projects/hidden-gems-beta/src/client/BagClient.luau | 1 | a tap outside the panel is caught: `InputBegan` on the player, or a full-screen catcher button behind the panel |
 | exit-escape | hides the panel | projects/hidden-gems-beta/src/client/BagClient.luau | 1 | `Enum.KeyCode.Escape` while the panel is visible |
 | exit-bag-key | hides the panel | projects/hidden-gems-beta/src/client/BagClient.luau | 187 | the `BAG` button handler closes the panel when it is open, not only opens it |
-| bag-starts-closed | closed after boot | projects/hidden-gems-beta/src/client/BagClient.luau | 68 | inside `open()`, `panel.Visible = false` comes before `readGems()`, and no `PlayerAdded`, `CharacterAdded` or frame hook shows the panel |
+| bag-starts-closed | closed after boot | projects/hidden-gems-beta/src/client/BagClient.luau | 96 | inside `open()`, `panel.Visible = false` comes before `readGems()`, and no `PlayerAdded`, `CharacterAdded` or frame hook shows the panel |
 
 ## What is broken today
 
@@ -53,6 +53,11 @@ Measured on the commit that added `bag-starts-closed`: the bag is on screen at l
 `readGems()` (line 176), which waits on `ShopRemotes.Gems` with `task.wait(0.5)` for up to 20
 tries and then waits again on `InvokeServer`. The hide on line 181 runs only after that read
 returns, so the bag is up at boot until the shop answers.
+
+Fixed in pass 138: `open()` builds the panel with `panel.Visible = false` (line 96) before it
+calls `readGems()`, and the boot read fills the counts while the panel stays closed. A full-screen
+`HG_BagCatcher` behind the panel closes it on a tap outside, and the CLOSE button hides both. The
+row reads green; the width, the close button, Escape and the bag-key toggle are still open.
 
 ## When a row goes green
 

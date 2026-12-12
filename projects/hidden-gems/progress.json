@@ -2,10 +2,14 @@
   "project": "Hidden Gems",
   "tagline": "An original mining-and-collection adventure across seven island biomes, a continuous deep ocean, a volcano forge, a floating sky island and a three-tier descent.",
   "build_version": 60,
-  "place_version": 349,
+  "place_version": 350,
   "updated": "2026-12-12",
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
+    {
+      "title": "Pass 138: the bag starts closed, and a tap outside closes it",
+      "detail": "BagClient.open() runs at boot and used to build the 340 px panel visible, then wait up to 10 s on ShopRemotes.Gems before hiding it, so the bag was on screen from load. It now builds the panel with panel.Visible = false before readGems(), and the boot read still fills the counts while the panel is closed. A full-screen HG_BagCatcher behind the panel closes it on an outside tap, and CLOSE hides both. Measured in Play: at load panel false, catcher false, line already 'Gems: 0 held, shards 0'; a click on BAG opened it with the counts filled; CLOSE hid it; an outside tap at 300,400 hid it. The UI contract row bag-starts-closed and exit-outside-tap are green; the width, close size, Escape and bag-key rows are still open and were left alone. A second client could not be joined in this Studio, so a second player's bag was not seen."
+    },
     {
       "title": "Pass 137: our own swing arc, and no strike without a pickaxe",
       "detail": "The built-in slash, the uploaded clip and the joint route are gone: PickaxeSwing turns the tool's RightGrip weld through an arc we own, and the four phases live in PickaxeSwing.TIMING[tier] as frames at 30 fps (4 windup, 3 strike, 5 hold, 8 recovery), with the chamber and contact poses in PickaxeSwing.ARCS. Impact is frame 7 at 0.2333 s and the swing ends on frame 20 at 0.6667 s. One real click at the plaza outcrop: marker frame 7 at 0.2667 s, seam 1 hit and CRACKED, tool chamber 74.1 degrees, contact 83.9, peak 84.0, contact held 6 measured frames (0.1985 s). A strike now needs a pickaxe in the hand on the server, on the creature swing remote and on the client; a bare-hand click left the seam at 0 hits and the log said so. A break no longer leaves the player empty-handed: three clicks broke the outcrop and the pickaxe was still in the hand, because ToolOwn equips it again after a respawn. Stills with the tool in hand are in captures/p137."

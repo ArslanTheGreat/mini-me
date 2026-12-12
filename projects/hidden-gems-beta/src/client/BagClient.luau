@@ -16,6 +16,7 @@ if not snipe then
 end
 
 local panel = nil
+local catcher = nil -- pass 138: the full-screen button behind the panel that closes it on an outside tap
 local refreshGems = nil -- set when the panel is built, called on every open so the list is never stale
 
 local function slot(parent, y, label, note, action)
@@ -60,10 +61,28 @@ end
 local function open()
 	if panel then
 		panel.Visible = true
+		if catcher then
+			catcher.Visible = true
+		end
 		if refreshGems then
 			refreshGems()
 		end
 		return
+	end
+	-- Pass 138: a tap outside the bag closes it. The catcher is full screen and sits behind the panel.
+	catcher = snipe:FindFirstChild("HG_BagCatcher")
+	if not (catcher and catcher:IsA("TextButton")) then
+		if catcher then
+			catcher:Destroy()
+		end
+		catcher = Instance.new("TextButton")
+		catcher.Name = "HG_BagCatcher"
+		catcher.Size = UDim2.fromScale(1, 1)
+		catcher.BackgroundTransparency = 1
+		catcher.Text = ""
+		catcher.AutoButtonColor = false
+		catcher.Visible = false
+		catcher.Parent = snipe
 	end
 	panel = Instance.new("Frame")
 	panel.Name = "HG_Bag"
@@ -72,6 +91,9 @@ local function open()
 	panel.Size = UDim2.fromOffset(340, 284)
 	panel.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
 	panel.Parent = snipe
+	-- Pass 138: the panel is built hidden. The boot read below fills the gem counts while it stays closed,
+	-- so the bag is never on screen at load; only a tap on the bag key shows it.
+	panel.Visible = false
 	local c = Instance.new("UICorner")
 	c.CornerRadius = UDim.new(0, 12)
 	c.Parent = panel
@@ -171,14 +193,25 @@ local function open()
 	cc.Parent = close
 	close.Activated:Connect(function()
 		panel.Visible = false
+		if catcher then
+			catcher.Visible = false
+		end
+	end)
+	catcher.Activated:Connect(function()
+		panel.Visible = false
+		catcher.Visible = false
 	end)
 	refreshGems = readGems
 	readGems()
 end
 
--- the panel is built once at start and hides, so a test can show it without a synthetic click
+-- the panel is built once at start and hides, so a test can show it without a synthetic click.
+-- Pass 138: open() itself leaves the panel hidden at boot; this second hide is belt and braces.
 open()
 panel.Visible = false
+if catcher then
+	catcher.Visible = false
+end
 
 _G.HG_openBag = open
 

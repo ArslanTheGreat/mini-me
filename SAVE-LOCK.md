@@ -2,10 +2,10 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: nobody
-SINCE: 2026-12-12 21:52 local
-EXPIRES: 2026-12-12 22:12 local
-NOTE: pass 137 saved BETA v349 (our own swing arc on the grip weld, the no-tool gate, the respawn re-equip) and released.
+HOLDER: BUFFY
+SINCE: 2026-12-12 22:25 local
+EXPIRES: 2026-12-12 22:45 local
+NOTE: pass 138 saved BETA v350 with the bag closed at boot. The lock is kept, as asked, and frees itself at the expiry.
 
 Rules:
 - Before you save, write your name, the time, and an expiry 20 minutes ahead. If the lock is held by the other side and not expired, do not save: wait, or ask on the board.
