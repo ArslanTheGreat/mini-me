@@ -18,25 +18,33 @@ save waits for the save lock in `SAVE-LOCK.md`; one real proof per job; no test 
 | 2026-12-12 | W02 and W03 dressed: six graded ore nodes, the four creature kinds and eleven props per map, on ground the spawn walk reaches | `53220a1` |
 | 2026-12-12 | Placement file `plans/w02-w03-placement.md`: 42 rows with ground point, yaw, size, colour and model, part recipes, the save order and the 103 word-grade nodes | `0d1cba0` |
 | 2026-12-12 | Trending refresh `docs/TRENDS-2026-12-12.md`: the chart for the week of 8 Dec 2026 with dates and links, and what we copy and do not | `2a9f374` |
+| 2026-12-12 | NPC look sweep: the 11 people of BETA in six family palettes at 60/30/10, 11 skin tones, one signature piece each. **11 of 11 at 60%+**, 11 head colours, joints and walk untouched, `Person_walker_one` moves 10.11 studs in 2.5 s. Stills and the dresser data are in the repo | `captures/p140/NPC-LOOK.md`, `plans/npc-look-p140.luau` |
 
 ## NOW
 
-**NPC look sweep.** Every NPC in BETA and the two side maps: one signature piece, 60/30/10 colour
-split, varied skin tones, and an R15 rig that actually walks. First step is the read-only
-measurement - who exists, where, what rig, what colours - then the look, then the walk.
+**The 43 chibis**, each built from that girl's own card art, with a feminine face.
 
-Started 12 Dec 2026. Baseline read live from BETA, written to `captures/p140/NPC-LOOK-BASELINE.md`:
-11 NPCs, all R15 with an `Animate` script and 15 `AnimationConstraint` joints, but **0 of 11 reach a
-60% dominant colour** (27% to 59%) and only 5 head colours across the 11. Next: name each signature
-piece, write the palettes, recolour with the joints untouched, then Play and watch
-`Person_walker_one` walk.
+Started 12 Dec 2026. First step done, the art audit: `src/shared/CardArt.luau` names all 43 girls
+and `CardArtIds` fills **22 of 43 with a painted picture**; the other 21 cards are drawn from the
+roster row. `src/shared/Chibi.luau` (pass 105) builds every chibi from the roster row alone, so a
+chibi is not yet tied to her picture. Next: list the 22 with art and the 21 without, then read
+`Chibi.luau` and decide what "from her card art" means for each group.
+
+## Carried forward from the NPC look sweep
+
+The look is proven in Play but **not in the place**: the 11 people are built at runtime, so the
+colours vanish on stop and nothing was saved (no save, by the rules). `plans/npc-look-p140.luau`
+holds the palettes, skins and signature pieces in the shape of the `TownDresser.luau` `DRESS` table.
+Whoever owns `src` folds it in; it is NEXT item 2.
 
 ## NEXT
 
 1. **Save both maps with a before-and-after diff.** Blocked: the save lock belongs to the build chat
    until it frees. When it frees, save W02 then W03, one map per lock, and post the diff. Everything
    the replay needs is in `plans/w02-w03-placement.md`.
-2. **The 43 chibis**, each built from that girl's own card art, feminine faces.
+2. **Fold the p140 NPC look into `src/server/TownDresser.luau`**, so it survives a restart. Data and
+   numbers are ready in `plans/npc-look-p140.luau` and `captures/p140/NPC-LOOK.md`. Needs the chat
+   that owns `src`.
 3. **PBR material library and the asset cookbook.**
 4. **Grade letters on the 103 word-grade nodes** (Outcrop, Star, Lumi, Nyx, Ashe, Orin, Vesper), each
    node and its `Trigger` child, from the list in `plans/w02-w03-placement.md` section 4.
