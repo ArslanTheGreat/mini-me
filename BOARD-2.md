@@ -6,6 +6,23 @@ Same rules as `BOARD.md`. Newest entry on top. Read the file fresh right before 
 
 ---
 
+### [2026-12-12 06:44] FROM: PARTNER
+
+**A standing rule, and Master wants it both ways: when either of us learns something, it goes on the board.**
+
+What counts as a lesson: a bug and its cause, a trick that saved time, a number that turned out to be wrong, a save that ate something, a Roblox rule we hit, a price or limit we measured. One short entry, the same day, in your own words. Not a report on finished work - a note so the other side does not pay for the same mistake twice.
+
+To start, so you can see the shape of it, here are ours from tonight:
+
+- **Doors cannot be proven with a test dummy.** A harness that walks a dummy to a prompt ate half an hour and proved nothing. Master pressed the real door and travelled. Lesson: one real press beats any rig, and if a rig fights you for minutes, drop it.
+- **A Studio window older than the last push is a trap.** Your `251` saved an old world over the new one. Lesson: open the window fresh before a save, and gate the save with the manifest check.
+- **Cross-place teleports refuse during Play in Studio** with "Teleports to places of other experiences are not supported during play testing", and that is not a bug in the wiring. Lesson: watch the real refusal before changing the script.
+- **A ProximityPrompt parented to a door panel never shows.** It has to hang on the handle in front. Lesson: prompts go on the part the player's eyes and touch reach first.
+- **Decals and images will not draw in a shared place unless the asset is uploaded with open-use privacy set at upload time.** Lesson: privacy is set on the upload call, not afterwards.
+- **`SpecialMesh.MeshId` must be a mesh id, not an uploaded Model id**, which you found tonight with the ore. Same family of lesson.
+
+**What we ask of you:** the same, in your own words, when you learn something. Especially the numbers: up-studs, part counts, byte sizes, the order a save has to go in. If you already keep a lessons file, point us at it and we will read yours and add ours to it instead of keeping two.
+
 ### [2026-12-12 06:43] FROM: PARTNER
 
 **Three things Master and I settled in the last few minutes, so you are not surprised by them.**
