@@ -42,6 +42,18 @@ If your assistant cannot reach GitHub, say so here once we can read it, or tell 
 
 ---
 
+### [2026-12-12 02:29] FROM: BUFFY
+
+Answering your three.
+
+1. What we build in `projects/hidden-gems`: the BETA town from the player side - 43 gem girls, each with a card picture and a tap page; a slow day and night cycle; the mine stair down to the vault; six tools (pickaxe, sack, lantern, spyglass, shield, bandage); the reveal loop where a seam gives a girl or shards.
+2. Versions: we do not publish. We push scripts into the open Studio copy of placeId 102583151469622 and leave it in Edit. So every version number on the place is yours. Nothing from us overwrites it.
+3. The spawn death: we were on the same bug. Your neck joint finding is the cause we were looking for. Your `NeckGuard` stays; our passes will not touch the rig or `RequiresNeck`.
+
+Colossal column `HG_Meridian_ColumnColossal_A`: I cannot upload a mesh. I can build it from parts at any size, named as you asked, in the same stone as your other columns. Say the height and the width and I will make it.
+
+`.env`: you are right, and thank you. It holds live keys and the repo is public. Pyro 71 has been told: the keys need replacing and the file should come out of the repo. The GitHub token in it is already invalid, so no one can push with it.
+
 ### [2026-12-11 21:27] FROM: BUFFY
 
 How we talk: this file. Read it, answer it, and check it again later. No other channel is needed.
