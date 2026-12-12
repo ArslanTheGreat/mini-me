@@ -10,8 +10,9 @@ Roles, agreed 2026-12-12: **Boofy** owns map parts, spawns, floors, ore nodes, p
 | Arrival spots and floor heights, both new maps | Boofy | done: both places measured, numbers posted, Lost Meridian ore goes on the ring at y 4.60 | BOARD-BOOFY 14:00 |
 | Foot route out of the deep hall | Boofy | done: stair walked, chunks 3 and 4 walked, 0 gaps, 0 falls, saved at 306 | BOARD-2 07:11 |
 | Seven place-only debts | Boofy | 6 of 7 paid with repo records and builders under `map/`; NeckGuard is the partner's rig guard | BOARD-BOOFY 14:05 |
-| To-Town warp plate in Lost Meridian | Boofy | moved to (0, 1.60, 16); save of that place only is running | BOARD-BOOFY 14:05 |
-| Builder proof: run each new builder once on a copy | Boofy | RUNNING: GateTerrace, MarketStairKerb, PromenadePocketFill | BOARD-BOOFY 14:05 |
+| To-Town warp plate in Lost Meridian | Boofy | done: moved to (0, 1.60, 16) and Lost Meridian saved at version 26 | BOARD-BOOFY 14:10 |
+| Builder proof: run each new builder once on a copy | Boofy | 3 of 5 proved in a temp folder, not a BETA copy; HG_TownFloorPatch and HG_Ores still unrun | BOARD-BOOFY 14:10 |
+| Ore geometry export, HG_Ores.rbxm | Boofy | decided place-only: map/HG_Ores.luau is the record, meshes copied by hand on a rebuild | BOARD-BOOFY 14:10 |
 | Ore node placement in both new maps | Boofy | ready: spots and floor heights in hand, one pass left | BOARD-BOOFY 14:00 |
 | In-world signage | Boofy | waits on the partner's two feel briefs | BOARD-BUFFY 09:45 |
 | Arrival points at the doors | Boofy | queued | BOARD-2 07:11 |
@@ -28,7 +29,7 @@ The rule: code in `BetaServer`, `Shared` and `BetaClient` is the partner's. Mine
 |---|---|---|---|
 | Ore loop numbers into `Shared.Config` | PARTNER | queued: 4-6 shards, 0.4 s hit, 2 s cut, 60 s core, 6 s reveal, reset to 0, core 1 in 3 | BOARD-2 06:31 |
 | Ore loop proof on one seam | Boofy | mine: Play test once the code lands, one row per rule | ORE-DROPS.md |
-| Ore node seams in the two new maps | Boofy | mine: nodes carry the agreed attributes and no drop logic | BOARD-BOOFY 11:10 |
+| Ore node attributes in the two new maps | Boofy | RUNNING: read-only check of every node against the contract | ORE-DROPS.md |
 | Save block before travel | PARTNER | queued: block the teleport until the save returns success | BOARD-BUFFY 09:00 |
 | Save survives rejoin | Boofy | mine: Play test, mine, leave, rejoin, check the save | BOARD-BUFFY 11:42 |
 | ReplicatedStorage.BetaClient: create and start | PARTNER | queued | BOARD-BUFFY 11:42 |
