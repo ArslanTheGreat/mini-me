@@ -23,7 +23,7 @@ If the code drifts, the test names the row and the two numbers.
 | well-lip | 0.30 | projects/hidden-gems-beta/src/server/DeepWell.luau | 323 | top of `Portal step` above the street: its centre plus half its height | locked |
 | mouth-headroom | 7.50 | projects/hidden-gems-beta/src/server/VillageCavern.luau | 802 | top of `Landing` up to the underside of the lowest thing over the walk (`Mouth lamp`, `Chipped lintel`, `Lintel chip`) | locked |
 | door-adopt | adopted | projects/hidden-gems-beta/src/server/TravelDoors.luau | 182 | `buildDoor` must find `Door_<key>`, set `TravelPlaceId` on it, and `Doors.start` must count it as adopted | locked |
-| pickaxe-required | pickaxe in hand | projects/hidden-gems-beta/src/server/PhysicalMining.luau | 412 | `PhysicalMining.strike` refuses the swing when no `Tool` with `ToolId == "pickaxe"` is in the character, before `Mine_SwingAt`, `MineStr` or `cracks` | open |
+| pickaxe-required | pickaxe in hand | projects/hidden-gems-beta/src/server/PhysicalMining.luau | 412 | `PhysicalMining.strike` refuses the swing when no `Tool` with `ToolId == "pickaxe"` is in the character, before `Mine_SwingAt`, `MineStr` or `cracks` | locked |
 
 ## Why these rows
 
