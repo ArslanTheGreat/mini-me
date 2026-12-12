@@ -159,7 +159,8 @@ local function onPrompt(player, model)
 end
 
 function MiningService.start()
-	local count = Nodes.build()
+	-- Nodes adopts the folder the mine already fills; it returns the children first, the count second.
+	local _, count = Nodes.build()
 	holder = workspace:FindFirstChild('BETA_Nodes')
 	if holder then
 		for _, model in ipairs(holder:GetChildren()) do

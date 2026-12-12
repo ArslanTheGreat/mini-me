@@ -81,8 +81,10 @@ looked up on the next line, so it cannot yield.
 
 ### `Mining` - `ReplicatedStorage/Shared/Mining`, ModuleScript, `--!strict`, no Roblox globals
 
-Pure Luau: no `Instance`, no `workspace`, no `script`, no yielding. The headless `luau` binary must be
-able to `require` it outside Studio, because that is how the math is tested.
+Pure Luau: no `Instance`, no `workspace`, no yielding, no Roblox API. It does load its Config with
+`script.Parent.Config`, so the standalone `luau` binary cannot require it as it stands; the test for
+it builds a harness with a stub Config and the same file with only that one require path rewritten
+(`scripts/test/test_module_contract.py`).
 
 | Export | Parameters | Returns |
 | --- | --- | --- |

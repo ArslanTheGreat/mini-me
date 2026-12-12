@@ -10,6 +10,10 @@ local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local DataStoreService = game:GetService("DataStoreService")
 
+-- A core carries gradeName ('I' to 'V') and grade (1 to 5). Reading the number against names never
+-- matched, so the rule is shared with Shop in one pure module.
+local GradeLabel = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("GradeLabel"))
+
 local Claim = {}
 
 Claim.PLOT_COUNT = 6
@@ -318,7 +322,7 @@ local function bestGem(player: Player)
 	end
 	local best, bestRung = nil, 0
 	for _, core in ipairs(profile.cores) do
-		local grade = tostring(core.grade or "I")
+		local grade = GradeLabel.of(core)
 		local rung = 0
 		for i, name in ipairs({ "I", "II", "III", "IV", "V" }) do
 			if grade == name then

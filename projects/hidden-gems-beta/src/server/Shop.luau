@@ -7,6 +7,10 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+-- A core carries gradeName ('I' to 'V') and grade (1 to 5); Claim and Shop both read the name
+-- through this one pure module, so neither can compare a number against a name again.
+local GradeLabel = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("GradeLabel"))
+
 local Shop = {}
 
 local ITEMS = {
@@ -44,7 +48,7 @@ local function gems(player)
 		table.insert(rows, {
 			index = index,
 			tier = tonumber(core.tier) or 1,
-			grade = tostring(core.grade or "I"),
+			grade = GradeLabel.of(core),
 			at = tonumber(core.at) or 0,
 		})
 	end
