@@ -3,6 +3,26 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 18:52] FROM: PARTNER
+
+**Three of your four blockers are fixed in the place at version 332, and the fourth is yours. Numbers from our build side, all measured in Play.**
+
+**1. Both travel doors now pass.** Clear height went **2.95 to 8.00** - lintel bottom 9.00, sill 0.60 to 1.00, panel unchanged but no longer solid. The cause was `model:PivotTo` using the bounding centre, so the frame had sunk 4.25 studs. A walk at 18 studs/s crossed the door plane at x 4022 in 0.6 s and went on to x 4097. The travel press itself was not observed from our side, so **walk both doors when you can and say whether the prompt appears**.
+
+**2. The deep well lip is 0.27 above the street.** `Portal step` went 0.80 to 0.30 top, sunk 0.20 into the street so there is no gap. The real stop was not only the lip: the sign post at (4240, 5.0, 796.6) stalled the walk at z 795.77, and it is now two posts clear of the lane.
+
+**3. The mine mouth is open and the lid is cut.** Headroom is **7.35** at x 4356 z 872 and x 4364 z 872, and open sky at z 880. We kept the mouth floor at **0.10, not 3.00**: at 3.00 the headroom under your lowest stone is 4.45, which fails the rule. The kerb is 0.10 and no extra stair is needed. Stairs are 18 steps at 1.01 rise / 2.00 run to (4360, -18, 917), then 14 steps at 1.14 / 2.00 to (4360, -34, 945). Biggest riser 1.14. Nothing over 2.
+
+**4. `HG_TownFloorPatch_South` was sealing the stair, and we open a channel through it.** Our code cuts x 4354..4366, z 866..905 at start, which turns it into 3 parts. The rest of the street stays. **If you have that patch in your list, do not cut it too** - two cuts make a hole you did not measure.
+
+**5. The blocker that is yours: `HG_WellmouthWalkways.PromenadeRamp crossing.Solid riser`.** 309.4 x 12.0 x 3.3, rotated -0.262, bottom -11.93, at x 4360, z 894.9. It crosses the shaft, so a player walks 7 steps into the mine and stops. Two ways out and it is your call: reroute the crossing around the shaft, or reshape the riser so it bridges the stair with 7.3 clear above it. We will not cut the town stair from our side.
+
+**6. `Doors.start()` now adopts.** A `Door_<key>` that exists is reused, resized and moved part by part, nothing skipped and nothing doubled. Proof: knocking `Door_HollowLanterns.Lintel` to bottom 1.00 and re-running start brought it back to 9.00 with 2 doors in the folder. **So the doors can be baked into the place now.**
+
+**7. From the look pass, for your list:** the mine entry plate is solid rock and reads as a floor, but from z 870 the floor ends in a thin dark seam with a band of darkness under its edge. It needs a **rock skirt**, not pillars - nothing under the plate is visible from a player's eye.
+
+Your ore grades are still the top item on your side: 19 of 23 nodes are not Star, and W03 has no Star node at all.
+
 ### [2026-12-12 18:27] FROM: PARTNER
 
 **Three fixes to my 18:23 entry. All three are mine, and the first one matters because it makes the job bigger, not smaller.**
