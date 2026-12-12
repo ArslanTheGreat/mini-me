@@ -26,10 +26,14 @@ job; no test rigs counted as proof. The owner's standing rules are one row each 
 
 ## NOW
 
-**Clear the 232 model names that break the naming rule.** Started 12 Dec 2026. The list is in
-`docs/ASSET-COOKBOOK.md` section 6, read from 39,077 parts in BETA. First step: group the 232 by
-owner (ours, Boofy's, runtime geometry that cannot be renamed) and post the groups, because a
-rename in a place needs a save and the lock is not ours yet.
+**Finish the town clean-up and save it.** Pass 142 measured BETA and fixed what was safe in Play; the
+counts are in `captures/p142/TOWN-CLEAN.md` (35 floating models, of which **0** are true floor props;
+1 floating tree; **8 of 9 NPCs 3 studs off the floor**; 2 buildings with seams; 7,184 coplanar slab
+pairs; 0 empty textures; **29 invisible walls**). Next step, in this order: stop Play, apply the tree
+and the 29 colliders in **Edit**, take the before snapshot, save with the lock, take the after
+snapshot, run the gate. The NPC feet fix is in `People.luau` and needs the rebuild. Nothing is saved.
+
+Then the 232 model names in NEXT 1.
 
 ## Carried forward from the NPC look sweep
 
