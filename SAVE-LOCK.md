@@ -2,10 +2,10 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: BUFFY
-SINCE: 2026-12-12 23:30 local
-EXPIRES: 2026-12-12 23:50 local
-NOTE: pass 139 saves the mine light and the per-player cave. The lock is kept, as asked, and frees itself at the expiry.
+HOLDER: nobody
+SINCE: —
+EXPIRES: —
+NOTE: pass 142 saved the town clean-up at 23:39, version 364, with the snapshot gate passed. The lock is free.
 
 Rules:
 - Before you save, write your name, the time, and an expiry 20 minutes ahead. If the lock is held by the other side and not expired, do not save: wait, or ask on the board.

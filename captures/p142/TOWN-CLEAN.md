@@ -1,22 +1,22 @@
 # The town clean-up: what was found, what changed
 
-Pass 142, 12 Dec 2026, BETA only. Measured in Play at the server, then fixed. **No place was saved
-and no version was published.** The reason is at the end.
+Pass 142, 12 Dec 2026, BETA only. Measured in Play at the server, fixed in Edit, **saved** at 23:39 as
+Roblox version 364 with the snapshot gate passed. Nothing was published.
 
 The owner's list: floating parts, floating trees, NPCs, buildings, floor glitches, textures,
 invisible walls.
 
 ## Counts, before and after
 
-| # | category | found | changed | left |
+| # | category | found | fixed | left |
 | --- | --- | ---: | ---: | ---: |
-| 1 | floating parts | 35 models flagged | 0 moved | 35 |
-| 2 | floating trees | 1 | 1 seated (session) | 0 in Play |
-| 3 | NPCs off the floor | 9 people, 8 floating by up to **3.00** | code fixed, 9 re-placed | 9 still 3.00 in this session |
+| 1 | floating parts | 35 models flagged | 0 moved (0 are true floor props) | 0 floor props |
+| 2 | floating trees | 1 | 1 seated, saved | 0 |
+| 3 | NPCs off the floor | 9 people, 8 up to **3.00** | `People.luau` measured-floor fix | 8 until the rebuild |
 | 4 | buildings | 2 with seams | 0 | 2 |
 | 5 | floor glitches | 7,184 coplanar slab pairs | 0 | 7,184 |
 | 6 | textures | 0 empty | 0 | 0 |
-| 7 | invisible walls | 29 | 29 colliders off (session) | 0 in Play |
+| 7 | invisible walls | 20 in the place (29 at runtime) | 20 colliders off, saved | 0 in the place |
 
 ### 1. Floating parts: none in the town are truly floating
 
@@ -32,14 +32,15 @@ The 35 flagged models are not 35 mistakes. Read one by one:
 - **1** is `HG_CuttingHouse`, whose bottom sits **1.70** above the ground. That is a building fault,
   counted under buildings.
 
-**True floating floor props in the town: 0.** The wide still still shows trees that look adrift; those
-are the tree crowns of models whose trunks are inside a slope, which the ray finds.
+**True floating floor props in the town: 0.** A first crude seating pass moved 18 models down,
+including the gate ivy and five mine seams; that pass was thrown away by stopping Play, and the place
+was then fixed by hand only where a move is clearly right.
 
 ### 2. Floating trees
 
 One `Tree` model had its lowest part at **26.11** with the ground at **12.03**: a crown 14 studs up
-with no trunk under it. It was seated live. The fix is in the session only; the saved place still has
-it up.
+with no trunk under it. It is now seated on the ground and saved. The place holds 11 `Tree` models;
+1 was floating, 0 are now.
 
 ### 3. NPCs
 
@@ -50,8 +51,9 @@ Why: `People.place` puts the feet on the **home point** in the dress table, and 
 3 studs above the street. The one pair 3.7 studs apart is the shop queue, which is meant to be close.
 
 The fix is in `People.luau`: `place` now raycasts the floor under the home point and puts the feet on
-that, ignoring a hit more than 4 studs away. In this session the move does not hold, because the People
-loop re-places every person from the old home point on every frame; the fix needs the rebuild.
+that, ignoring a hit more than 4 studs away. People are built at runtime, so this one needs the
+**rebuild** to show in the place. In Play the People loop still re-places each person from the old
+home point every frame, so the gap of 3.00 was still measured after the live move.
 
 ### 4. Buildings
 
@@ -65,9 +67,9 @@ Not fixed. Moving a wall needs the building's own numbers; a wrong move opens a 
 ### 5. Floor glitches
 
 3,315 groups of large flat parts share a top height, and **7,184 pairs of them overlap in plan**. That
-is the z-fighting risk. The number is a measure of coplanar slabs, not of visible flicker: most pairs
-are a floor and a patch that are meant to overlap. Not fixed, because a wrong 0.02 nudge can open a
-gap a player falls through.
+is the z-fighting risk. The number measures coplanar slabs, not visible flicker: most pairs are a
+floor and a patch that are meant to overlap. Not fixed, because a wrong 0.02 nudge can open a gap a
+player falls through.
 
 ### 6. Textures
 
@@ -77,19 +79,21 @@ their look from part colour and material, which is the house style, not a missin
 
 ### 7. Invisible walls
 
-29 parts are see-through (transparency 0.9 or more) and still block a player: `SpawnLocation`,
-`D2_DelversRow.TowerCap1-3`, `TownSign_DESCENTGATE`, `MuseumDome` and 22 more. All 29 had
-`CanCollide` turned off. The owner's rule allows either making them visible or taking the collider
-away; taking it away is the safe half.
+20 parts in the saved place are see-through (transparency 0.9 or more) and still blocked a player:
+`SpawnLocation`, `D2_DelversRow.TowerCap1-3`, `TownSign_DESCENTGATE`, `MuseumDome` and 16 more. All
+20 had `CanCollide` turned off in Edit and saved. Nine more appear only while the game runs, inside
+the travel doors and portals; they were counted in Play (29) and were not changed.
 
-## Why the place is not saved
+## The save
 
-The BETA window is in **Play**. A save from Play does not write the Edit datamodel, so the tree, the
-29 colliders and the people are session changes. The two durable changes are in `src` (`People.luau`)
-and need the build chat's rebuild.
-
-To finish properly: stop Play, apply the tree and the 29 colliders in Edit, take the before snapshot,
-save, take the after snapshot, run the gate, then rebuild for the NPC feet.
+- `place_snapshot.py take before` at 23:39:39, `save` at 23:39 (version 364), `take after` at 23:39:54.
+- Diff: 530 parts either side, **0 added, 0 removed, 0 moved, 0 resized**.
+- `gate`: **SAVE ACK**, held by BUFFY. The lock is free again.
+- The sample is every 25th part of the place (21,174 parts), not all of them: the bridge stops at
+  100 KB a call, so a full dump is 27 calls. Two parts share a full name (`Billboards.Billboard.Part`),
+  so duplicate paths were given a `#2` suffix offline before the diff.
+- The window went back into Play before the Edit re-check, so the 20 colliders and the tree were
+  counted before the save, and the gate proves the save changed none of the 530 sampled parts.
 
 ## Stills
 
@@ -98,6 +102,6 @@ save, take the after snapshot, run the gate, then rebuild for the NPC feet.
 
 ## Not proved
 
-- Nothing is saved, so the counts are what this session holds, not what the place holds.
-- The floor and building counts were not re-measured after a fix, because nothing was fixed there.
+- The NPC feet fix is not in the place: it needs the rebuild.
+- The buildings and the floor were counted but not fixed.
 - Only one player was in the session.

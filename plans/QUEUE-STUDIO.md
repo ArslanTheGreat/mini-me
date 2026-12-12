@@ -26,12 +26,17 @@ job; no test rigs counted as proof. The owner's standing rules are one row each 
 
 ## NOW
 
-**Finish the town clean-up and save it.** Pass 142 measured BETA and fixed what was safe in Play; the
-counts are in `captures/p142/TOWN-CLEAN.md` (35 floating models, of which **0** are true floor props;
-1 floating tree; **8 of 9 NPCs 3 studs off the floor**; 2 buildings with seams; 7,184 coplanar slab
-pairs; 0 empty textures; **29 invisible walls**). Next step, in this order: stop Play, apply the tree
-and the 29 colliders in **Edit**, take the before snapshot, save with the lock, take the after
-snapshot, run the gate. The NPC feet fix is in `People.luau` and needs the rebuild. Nothing is saved.
+**The town clean-up is saved (pass 142, version 364), with three jobs left over.** Counts are in
+`captures/p142/TOWN-CLEAN.md`: 35 floating models of which **0** are true floor props, 1 floating tree
+(seated, saved), **8 of 9 NPCs 3 studs off the floor**, 2 buildings with seams (`Shift House` 6,
+`HG_CuttingHouse` 5 and 1.70 up), 7,184 coplanar slab pairs, 0 empty textures, **20 invisible walls**
+(colliders off, saved; 29 at runtime). Left over, in this order:
+
+1. **The rebuild**, so the `People.luau` measured-floor fix reaches the place and the 8 people stand
+   on the street.
+2. **`HG_CuttingHouse`**: seat it and close its 5 seams; then `Shift House`, 6 seams.
+3. **The floor pairs**: find the ones that really flicker (a still from each candidate) and lift one
+   of each pair by 0.02.
 
 Then the 232 model names in NEXT 1.
 
