@@ -26,10 +26,19 @@ job; no test rigs counted as proof. The owner's standing rules are one row each 
 
 ## NOW
 
-**Clear the 232 model names that break the naming rule.** Started 12 Dec 2026. The list is in
-`docs/ASSET-COOKBOOK.md` section 6, read from 39,077 parts in BETA. First step: group the 232 by
-owner (ours, Boofy's, runtime geometry that cannot be renamed) and post the groups, because a
-rename in a place needs a save and the lock is not ours yet.
+**The town clean-up is saved (pass 142, version 364), with three jobs left over.** Counts are in
+`captures/p142/TOWN-CLEAN.md`: 35 floating models of which **0** are true floor props, 1 floating tree
+(seated, saved), **8 of 9 NPCs 3 studs off the floor**, 2 buildings with seams (`Shift House` 6,
+`HG_CuttingHouse` 5 and 1.70 up), 7,184 coplanar slab pairs, 0 empty textures, **20 invisible walls**
+(colliders off, saved; 29 at runtime). Left over, in this order:
+
+1. **The rebuild**, so the `People.luau` measured-floor fix reaches the place and the 8 people stand
+   on the street.
+2. **`HG_CuttingHouse`**: seat it and close its 5 seams; then `Shift House`, 6 seams.
+3. **The floor pairs**: find the ones that really flicker (a still from each candidate) and lift one
+   of each pair by 0.02.
+
+Then the 232 model names in NEXT 1.
 
 ## Carried forward from the NPC look sweep
 

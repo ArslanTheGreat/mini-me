@@ -27,6 +27,8 @@ this file does not copy them. This side does not edit `src`: the build side owns
   empty NOW beside work in NEXT. `scripts/test/test_queue_check.py` proves it can fail.
 - The save gate: `scripts/place_snapshot.py gate` reads `SAVE-LOCK.md`, and acknowledges a save only
   when a snapshot was taken under that lock, an after snapshot exists, and the diff is not a wipe.
+- The card build sheet: `docs/CARD-UI-SPEC.md`, every font and pixel the build side needs, the
+  rarity cue in five rows, the bottom bar and the bag, and the seven-line done test.
 - The card and bag reference study: `docs/CARD-UI-RULES.md`, nine Roblox screens and two non-Roblox
   ones, the numbers we can defend, the type scale (16 px name, 12 px label, BuilderSansBold), a
   rarity cue that is not gold, the bottom-bar layout and every place our cards break it.
@@ -42,6 +44,13 @@ this file does not copy them. This side does not edit `src`: the build side owns
   what not to touch and when it goes back. Rule row `take-his-half` with a check behind it.
 
 ## NOW
+
+**The weekly roll-up.** One page per week from `docs/day/`, so a week reads in one screen. Started
+12 Dec 2026. Next: the lint work list for the build side.
+
+**Done in the last job: the card spec.** `docs/CARD-UI-SPEC.md` turns the study into exact numbers:
+BuilderSansBold 16 px, BuilderSans 12 px, a 72 x 88 card, 6 px padding, a 3-column grid at 320, a
+rarity band with a shape token and no gold, and the bar's five buttons with their sizes.
 
 **The parked-item check.** `scripts/test/test_parked_items.py` fails when a mine item or a chibi
 appears in DONE, NOW, NEXT or Later of any queue instead of the `PARKED` section, so the owner's

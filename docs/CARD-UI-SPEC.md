@@ -1,0 +1,139 @@
+# CARD-UI-SPEC - the numbers to build to
+
+The second half of the card work. `docs/CARD-UI-RULES.md` says what is wrong and why; this page is
+the build sheet: every font, every size, every offset, at **320 px** wide. If a number is not here,
+it is not decided yet - do not invent one.
+
+Written 12 Dec 2026. The build side owns `src`; this side does not edit it.
+
+## 0. The fonts, exactly
+
+Roblox's `Enum.Font` list, as of 12 Dec 2026 ([Font enum](https://create.roblox.com/docs/reference/engine/enums/Font)):
+
+| use | font | why this one |
+|---|---|---|
+| card name, card title, button number | **`Enum.Font.BuilderSansBold`** | built in, still current, a real bold without the rounded Cartoon look |
+| second line, rarity word, button label, filters | **`Enum.Font.BuilderSans`** | the same family, so the two lines sit together |
+| the level or count on a card | `Enum.Font.BuilderSansExtraBold` | one weight heavier than the name, for digits only |
+| never | `Gotham`, `GothamMedium`, `GothamBold`, `Arial` | removed from the enum; they map to Montserrat and Arimo today, so the file and the screen disagree |
+
+Every `TextLabel` and `TextButton` sets `Font` by name. No default font is left to inherit.
+
+## 1. The card, at 320 px wide
+
+| property | value |
+|---|---|
+| card size | **72 x 88** px |
+| corner radius | **8** px (`UICorner.CornerRadius = UDim.new(0, 8)`) |
+| background | **`#12100E`**, `BackgroundTransparency = 0` |
+| inner padding | **6** px on all four sides (`UIPadding`, each `UDim.new(0, 6)`) |
+| gap between cards | **6** px both ways |
+| columns at 320 px | **3**. The grid is 3 x 72 + 2 x 6 = 228 px inside a 296 px area; 4 columns need 306 px, so 4 only at 360 px and wider |
+| art window | 60 x 44 at 6, 6 inside the card (a 60-wide, 44-tall `ImageLabel`) |
+| name | **16** px, `BuilderSansBold`, `#F5F1E6`, one line, `TextTruncate = AtEnd` |
+| second line | **12** px, `BuilderSans`, `#CEC6BA`, one line |
+| name baseline | 6 px under the art window; second line 4 px under the name |
+| layer order | card, art, edge band, shape token, name, second line, corner chip |
+| `TextScaled` | **off on every label.** A card must follow the player's Text Size setting |
+| `UITextSizeConstraint` | none on a card; it stops the player's setting from applying |
+
+## 2. What sits where on the card
+
+Read as the card's own 72 x 88 box, x across and y down:
+
+| element | rect | notes |
+|---|---|---|
+| **art window** | x 6..66, y 6..50 | 60 x 44, `ScaleType = Crop` |
+| **name** | x 10..66, y 52..70 | 16 px; starts 4 px right of the edge band so the band is never covered |
+| **second line** (rarity word, weight or value) | x 10..66, y 70..86 | 12 px |
+| **rarity edge band** | x 6..9, y 6..82 | 3 px wide, full height inside the padding, in the rank colour |
+| **shape token** | x 56..66, y 6..16 | 10 x 10, in the rank colour, top-right over the art |
+| **corner chip** (level or count) | x 44..64, y 68..88 | 20 x 20, `BuilderSansExtraBold` 12 px digits, dark text on the rank colour at 90% |
+
+## 3. The rarity cue, in full
+
+Not gold, not rainbow. Three cues at once, and they agree:
+
+| rarity | edge band and token colour | hex | shape token |
+|---|---|---|---|
+| C | light slate | `#CED4D6` | **square**, 10 x 10 |
+| B | leaf | `#8ACE78` | **circle**, 10 across |
+| A | turquoise | `#4EE0E6` | **triangle**, 10 wide, 10 tall |
+| S | violet | `#B084F2` | **diamond**, 10 across |
+| SS | white | `#FFFFFF` | **ring**, 10 across, 3 px stroke, transparent centre |
+
+The word ("RARE", "MYTHIC") is the second line, 12 px, in the same colour as the band. A player who
+cannot see colour still gets the shape; a player who cannot see either still gets the word.
+
+Gold (`#F0C060` and its neighbours) is banned on a card: it is the frame colour of doors, rims and
+the town, so on a card it says "one of many", not "rare".
+
+## 4. The collection page at 320 px
+
+| property | value |
+|---|---|
+| page margins | **12** px left and right (`HudLayout.MARGIN`) |
+| title | 16 px `BuilderSansBold`, 20 px tall, 12 px from the top |
+| filter row | 12 px `BuilderSans`, 16 px tall, **44** px tap height, 6 px gaps |
+| section header (rarity name and count) | 12 px `BuilderSansBold`, 18 px tall, 8 px above the grid |
+| grid | 3 columns at 320; 4 at 360 and wider; 5 at 480 |
+| scrolling | one vertical `ScrollingFrame`, `ScrollBarThickness = 4`, 6 px right padding |
+| the bottom bar | starts 12 px above the screen bottom and never covers the last grid row: the grid's canvas inset keeps **60** px clear at the bottom |
+
+## 5. The bottom bar, exactly
+
+`HudLayout.bottomBar` already computes this; the spec fixes the numbers so a rewrite cannot drift:
+
+| property | value | formula in the code today |
+|---|---|---|
+| buttons | **5** | `#HudLayout.BUTTONS` |
+| button side | `min(short * 0.26, 92)`, floor **44** | `side = math.min(side, MAX_BUTTON, short * 0.26)`; if under 44, the gap gives way first |
+| gap | `clamp(short * 0.02, 6, 10)` → **6** at 320 | `gap = math.clamp(short * 0.02, GAP_MIN, GAP_MAX)` |
+| margin | **12** px each side | `HudLayout.MARGIN` |
+| row share | **0.96** of the width, margins first | `available = math.min(vp.w * BAR_SHARE, vp.w - margin * 2)` |
+| label | **12** px `BuilderSans`, one line, display name only | `HudLayout.displayName` |
+| count or level inside a button | **14** px `BuilderSansBold`, one line **above** the label | new; never in the same line as the label |
+| touch target | **44 x 44** px minimum | `HudLayout.MIN_TOUCH` |
+| the three money chips above the row | 14 px `BuilderSansBold` number, 12 px `BuilderSans` name, 6 px apart, 12 px margins | the part the owner already liked; keep its shape |
+
+## 6. The bag panel, the same width rules
+
+| property | value |
+|---|---|
+| panel | **296** px wide maximum (320 minus 12 each side), `UIScale` under 400 px |
+| close button | **44 x 44**, top-right, 6 px inside the panel edge |
+| row text | 16 px `BuilderSansBold` for an item name, 12 px `BuilderSans` for its count |
+| row height | **44** px minimum |
+| the gems line | 12 px, at least 4 px clear of the close button |
+| ways out | close button, tap outside, Escape, the bag key again |
+
+## 7. Contrast
+
+| text | colour | on | minimum |
+|---|---|---|---|
+| name | `#F5F1E6` | `#12100E` | **7:1** |
+| second line, rarity word | rank colour | `#12100E` | **4.5:1** |
+| button label | `#F5F1E6` | `#1E1B18` | **4.5:1** |
+| count chip digits | `#12100E` | rank colour at 90% | **4.5:1** |
+
+The current name already reads about 9:1 in the capture, so it passes. The 9 px tag fails on size,
+not on contrast - do not "fix" it with a brighter colour.
+
+## 8. Done, when all of these are true
+
+1. The card is **72 x 88**, 3 columns at 320, 6 px padding, 6 px gaps.
+2. The name is **16 px `BuilderSansBold`**; the second line is **12 px `BuilderSans`**.
+3. No label on a card or in the bar is under **12 px**, and no `Gotham` or `Arial` is left in the
+   card, the bag or the bar.
+4. The rarity band, the shape token and the word are all present and agree.
+5. No gold on any card.
+6. The bar is 5 buttons, 44 px, 6 px gap, 12 px margin, label 12 px with the count at 14 px above it.
+7. One real phone-width screenshot at 320 px, in `captures/`, with the card at 1:1 next to a tape
+   measure of the text height.
+
+## 9. Where this lands in the contract
+
+`docs/UI-CONTRACT.md` gets four rows, all measured off `src` by `scripts/test/test_ui_contract.py`:
+`card-size` (72 x 88), `card-name-size` (16), `card-label-size` (12, the smallest on a card) and
+`card-font` (BuilderSans and BuilderSansBold only). A row goes green only when the code matches it;
+no one changes a row to match the code.

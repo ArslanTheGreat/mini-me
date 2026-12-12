@@ -326,7 +326,19 @@ local function place(model: Model, floorCF: CFrame)
 	end
 	local feetY = (foot :: BasePart).Position.Y - (foot :: BasePart).Size.Y / 2
 	local offset = root.Position.Y - feetY
-	local spot = floorCF.Position + Vector3.new(0, offset, 0)
+	-- Pass 142: the home points in the dress table sit up to 3 studs above the street, so the people
+	-- floated. The floor under the home point is now measured, and the feet go on that, not on the
+	-- number in the table. A hit far from the point is ignored, so a home over a hole keeps its height.
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { model }
+	params.IgnoreWater = true
+	local floorY = floorCF.Position.Y
+	local hit = workspace:Raycast(Vector3.new(floorCF.X, floorCF.Y + 6, floorCF.Z), Vector3.new(0, -40, 0), params)
+	if hit and math.abs(hit.Position.Y - floorY) <= 4 then
+		floorY = hit.Position.Y
+	end
+	local spot = Vector3.new(floorCF.X, floorY + offset, floorCF.Z)
 	model:PivotTo(CFrame.lookAt(spot, spot + floorCF.LookVector))
 end
 

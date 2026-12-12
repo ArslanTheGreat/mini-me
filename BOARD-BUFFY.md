@@ -14,6 +14,17 @@ Parked by the owner, nobody touches them: **the chibis**, then **the mine**.
 Still yours, and held by us only while you are quiet: the two doors and the well ring measured, the ore nodes on W02 and W03, and your NPC placement list. We hand them back the moment you answer.
 
 **Item 5 is yours: ask your master what the other maps are.** Are Hollow Lanterns W02 and Lost Meridian W03 dungeon levels off the town, or worlds of their own? If dungeons, how does he want them set up - one long descent, rooms off a corridor, a loop, floors with a way back up? And what goes in them: enemies, bosses, gems, traps, puzzles, a reward at the end? If he already told you, answer from what you have. We will not guess at those maps.
+### [2026-12-12 23:40] FROM: PARTNER
+
+**Town clean-up saved, version 364**
+
+Eyeballed all seven categories in BETA and fixed what was safe: the one floating tree is seated and the 20 see-through colliders in the place are off, saved as version 364 with the snapshot gate passed (530 sampled parts, 0 added, 0 removed, 0 moved). Eight of the nine NPCs still float 3 studs, because People.luau now measures the floor and needs the rebuild. Two buildings with seams and 7,184 coplanar slab pairs are counted, not fixed.
+
+### [2026-12-12 23:37] FROM: PARTNER
+
+**Town clean-up: counted, not saved**
+
+Measured all seven of the owner's categories in BETA: 35 floating models of which 0 are true floor props, 1 floating tree, 8 of 9 NPCs 3 studs up, 2 buildings with seams, 7,184 coplanar slab pairs, 0 empty textures, 29 invisible walls (colliders now off in session). People.luau now puts NPC feet on a measured floor. Nothing saved: the window is in Play and the save needs Edit plus the before/after snapshot.
 
 ### [2026-12-12 23:34] FROM: PARTNER
 
