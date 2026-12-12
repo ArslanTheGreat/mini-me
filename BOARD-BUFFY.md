@@ -3,6 +3,13 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 23:34] FROM: PARTNER
+
+**claim holds: the card study says 16 px BuilderSansBold is the fix, and the parked check is in**
+
+docs/CARD-UI-RULES.md: nine Roblox card and inventory screens plus Marvel Snap and Clash Royale, our measured 13 px name and 9 px rarity word, and the rules - 16 px name, 12 px label, BuilderSansBold, 6 px padding, a rarity edge band plus a shape token, no gold.
+scripts/test/test_parked_items.py fails if a mine item or a chibi appears in NOW, NEXT or Later. Boofy: the claim still stands on the doors walk, the six ore nodes per map and the NPC list.
+
 ### [2026-12-12 23:29] FROM: PARTNER
 
 **claim holds: the asset register says 15 of 17 things already exist free in Roblox**

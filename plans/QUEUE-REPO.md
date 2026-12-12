@@ -27,6 +27,11 @@ this file does not copy them. This side does not edit `src`: the build side owns
   empty NOW beside work in NEXT. `scripts/test/test_queue_check.py` proves it can fail.
 - The save gate: `scripts/place_snapshot.py gate` reads `SAVE-LOCK.md`, and acknowledges a save only
   when a snapshot was taken under that lock, an after snapshot exists, and the diff is not a wipe.
+- The card and bag reference study: `docs/CARD-UI-RULES.md`, nine Roblox screens and two non-Roblox
+  ones, the numbers we can defend, the type scale (16 px name, 12 px label, BuilderSansBold), a
+  rarity cue that is not gold, the bottom-bar layout and every place our cards break it.
+- The claim-aware heading check: `scripts/test/test_claim_heading.py` fails while a claim is open and
+  the newest heading does not name it in its first line.
 - The asset register: `docs/ASSET-REGISTER.md`, 17 rows of things we build or need, each with two
   real Creator Store candidates checked against the toolbox API on 12 Dec 2026, free or paid, and a
   judgement. 15 of 17 rows have a usable free asset. Rule row `asset-first`.
@@ -38,9 +43,9 @@ this file does not copy them. This side does not edit `src`: the build side owns
 
 ## NOW
 
-**The claim-aware heading check.** `scripts/test/test_claim_heading.py` fails while
-`plans/BOOFY-CLAIM.md` is open and the newest `BOARD-BUFFY.md` heading does not name the claim in
-its first line. Started 12 Dec 2026. Next: the parked-item check in NEXT 4, which is the same shape. `scripts/lock_check.py` reads `SAVE-LOCK.md` and prints FREE, HELD or
+**The parked-item check.** `scripts/test/test_parked_items.py` fails when a mine item or a chibi
+appears in DONE, NOW, NEXT or Later of any queue instead of the `PARKED` section, so the owner's
+park holds by machine. Started 12 Dec 2026. Next: the weekly roll-up in NEXT 5. `scripts/lock_check.py` reads `SAVE-LOCK.md` and prints FREE, HELD or
 STALE; STALE exits 1, so a name left past `EXPIRES` is a fault and not a quiet block on both
 sides. Started 12 Dec 2026 at 23:24. Its first run read `LOCK STALE - held by BUFFY since 22:25,
 expired at 22:45`; the build side renewed the lock for a save window, so the run now reads `LOCK
