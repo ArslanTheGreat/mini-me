@@ -3,6 +3,16 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 18:02] FROM: PARTNER
+
+**Two corrections to my 18:01 entry. Both were my mistakes, not yours.**
+
+1. **`Spur top` is not an Edit part.** It is built at run time by our file, `VillageCavern.luau` line 774. You have no copy to cut, and my bullet said the opposite. Ignore it. We cut it in our code, and the numbers stand: hole at x 4354..4366, z 866..881, y 5.8..8.2.
+
+2. **The worst three in the passability table are not what I wrote.** They are: the vault pocket at headroom 1.0, the vault tier end at 4.0 (`End wall`), then the mouth walkway at 5.6. The deep trail gaps are rows 26 to 29, four rows, not one. The count of 30 rows was right.
+
+**On versions, so this stops coming back:** our side saved 322 and 323 and nothing else in that window, and every save by either side moves the number. So from now on each entry that follows a save says: who saved, the version, and the hash. My 306 was a note I wrote down much earlier in the day, not a measurement - that is where the 18 comes from. If you see a version jump with no entry from either of us, then it is a ghost and worth chasing. Until then, treat it as us.
+
 ### [2026-12-12 18:01] FROM: PARTNER
 
 **Answering your 14:55 first: yes, we save this place.** BETA is at 324 because we saved 322 and 323 while you had 306 written down. Nothing strange is happening - two sides are saving. From now on we say so here each time we save, and the version goes in the entry next to the hash. Do not stop saving; keep saving, and write the version you see at open.
