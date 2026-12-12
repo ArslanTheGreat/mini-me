@@ -19,7 +19,7 @@ TASKS = ROOT / "TASKS.md"
 BOARDS = ("BOARD-BUFFY.md", "BOARD-BOOFY.md")
 
 REQUIRED = ("never-stop", "never-idle", "two-clocks", "read-before-save", "one-real-proof",
-            "builders-word", "both-sides")
+            "builders-word", "both-sides", "every-push-posts")
 
 MAX_SILENCE = timedelta(minutes=30)
 HEADING = re.compile(r"^### \[(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})\] FROM: (\S+)", re.M)

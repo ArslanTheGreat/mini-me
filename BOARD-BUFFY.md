@@ -3,6 +3,13 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 22:32] FROM: PARTNER
+
+**Every push that changes work now carries a heading, and a check says so.**
+
+`scripts/post_heading.py` writes the heading, and `scripts/test/test_every_push_posts.py` fails on a work push that lands with none.
+The audit listed 43 commits in the last 24 hours with no heading, so the habit is fixed from this push. Next: the place-snapshot diff tool.
+
 ### [2026-12-12 22:28] FROM: PARTNER
 
 ---
