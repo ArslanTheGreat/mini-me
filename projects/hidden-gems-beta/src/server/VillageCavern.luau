@@ -299,7 +299,7 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame)
 	prompt.Parent = model
 
 	model:SetAttribute("Kind", tier.kind)
-	model:SetAttribute("Hits", 4)
+	model:SetAttribute("Hits", 3)
 	model:SetAttribute("Regrow", tier.regrow)
 	model:SetAttribute("Pick", tier.pick)
 	model:SetAttribute("Spent", false)
@@ -807,42 +807,7 @@ function Cavern.start()
 	end)
 	if DeepWell then
 		DeepWell.start()
-		local paid = {}
-		local seamsPaid = {}
-		for _, d in ipairs(nodes and nodes:GetChildren() or {}) do
-			if d:IsA("Model") and d:GetAttribute("Cavern") then
-				local seamModel = d
-				local prompt = seamModel:FindFirstChildWhichIsA("ProximityPrompt")
-				if prompt then
-					prompt.Triggered:Connect(function(player: Player)
-						for _ = 1, 12 do
-							if seamModel:GetAttribute("Spent") then break end
-							task.wait(0.1)
-						end
-						if seamModel:GetAttribute("Spent") then
-							if not paid[seamModel] then
-								paid[seamModel] = true
-								local tierId = seamModel:GetAttribute("SeamTier") or "timber"
-								if type(tierId) ~= "string" then tierId = "timber" end
-								local amount = Cavern.DUST_BY_TIER[tierId] or Cavern.DUST_PER_SEAM
-								local total = DeepWell.addDust(player, amount)
-								-- the first five seams of a session print their own line
-								seamsPaid[player] = (seamsPaid[player] or 0) + 1
-								if seamsPaid[player] <= 5 then
-									print(string.format("[Shards] seam %d %s paid %d, Shards now %d", seamsPaid[player], tierId, amount, total))
-								end
-								print(string.format("[DeepWell] seam %s broke for %s, Shards now %d", seamModel.Name, player.Name, total))
-								pcall(function()
-									require(script.Parent:WaitForChild("Guidance")).seamBroke(player, tierId)
-								end)
-							end
-						else
-							paid[seamModel] = nil
-						end
-					end)
-				end
-			end
-		end
+		-- MiningService awards the player who actually completed the seam.
 	end
 	-- Tall beams over the mine mouth and the well, plus a quest marker at the spawn: the doors are
 	-- 366 studs away, so the player needs something to see from the plaza.
@@ -920,11 +885,13 @@ function Cavern.start()
 	end
 
 	-- The toy look pass runs last, so our mine, portal, girls and seams exist and are skipped.
+	task.wait()
 	pcall(function()
 		local ToyPalette = require(script.Parent:WaitForChild("ToyPalette"))
 		ToyPalette.apply()
 		print("[ToyPalette] interactable rims=" .. tostring(ToyPalette.rimInteractables()))
 	end)
+	task.wait()
 	pcall(function()
 		local MineLife = require(script.Parent:WaitForChild("MineLife"))
 		MineLife.start(Cavern, nodes)
@@ -944,6 +911,7 @@ function Cavern.start()
 			print("[ToolUse] did not start: " .. tostring(errUse))
 		end
 	end)
+	task.wait()
 	pcall(function()
 		local BibleSweep = require(script.Parent:WaitForChild("BibleSweep"))
 		BibleSweep.start()
@@ -953,106 +921,130 @@ function Cavern.start()
 		end)
 	end)
 	-- Guidance runs last: it needs the Wellmouth people and the quest board to hang its prompts on.
+	task.wait()
 	pcall(function()
 		local Guidance = require(script.Parent:WaitForChild("Guidance"))
 		Guidance.start()
 	end)
+	task.wait()
 	pcall(function()
 		local SeamRush = require(script.Parent:WaitForChild("SeamRush"))
 		SeamRush.start()
 	end)
+	task.wait()
 	pcall(function()
 		local Claim = require(script.Parent:WaitForChild("Claim"))
 		Claim.start()
 	end)
+	task.wait()
 	pcall(function()
 		local GirlGear = require(script.Parent:WaitForChild("GirlGear"))
 		GirlGear.start()
 	end)
+	task.wait()
 	pcall(function()
 		local CuttingHouse = require(script.Parent:WaitForChild("CuttingHouse"))
 		CuttingHouse.start()
 	end)
 	-- pass 60: the shapes. Gnarled trees, slab rock, ridge and brace detail, then an audit.
+	task.wait()
 	pcall(function()
 		local RusticForms = require(script.Parent:WaitForChild("RusticForms"))
 		RusticForms.start()
 	end)
 	-- pass 62: the last default balls, then the Great Tree climb
+	task.wait()
 	pcall(function()
 		local RusticShapes = require(script.Parent:WaitForChild("RusticShapes"))
 		RusticShapes.start()
 	end)
+	task.wait()
 	pcall(function()
 		local GreatTreeRoute = require(script.Parent:WaitForChild("GreatTreeRoute"))
 		GreatTreeRoute.start()
 	end)
 	-- pass 63: the last stragglers, the climb joins, then the light rig
+	task.wait()
 	pcall(function()
 		local RusticFinish = require(script.Parent:WaitForChild("RusticFinish"))
 		RusticFinish.start()
 	end)
+	task.wait()
 	pcall(function()
 		local CreatureShells = require(script.Parent:WaitForChild("CreatureShells"))
 		CreatureShells.start()
 	end)
+	task.wait()
 	pcall(function()
 		local CastRigs = require(script.Parent:WaitForChild("CastRigs"))
 		CastRigs.start()
 	end)
+	task.wait()
 	pcall(function()
 		local VaultDress = require(script.Parent:WaitForChild("VaultDress"))
 		VaultDress.start()
 	end)
+	task.wait()
 	pcall(function()
 		local VaultSurfaces = require(script.Parent:WaitForChild("VaultSurfaces"))
 		VaultSurfaces.start()
 	end)
+	task.wait()
 	pcall(function()
 		local VaultFix = require(script.Parent:WaitForChild("VaultFix"))
 		VaultFix.start()
 	end)
+	task.wait()
 	pcall(function()
 		local FindGround = require(script.Parent:WaitForChild("FindGround"))
 		FindGround.start()
 	end)
+	task.wait()
 	pcall(function()
 		local MineMap = require(script.Parent:WaitForChild("MineMap"))
 		MineMap.start()
 	end)
+	task.wait()
 	pcall(function()
 		local Clutter = require(script.Parent:WaitForChild("Clutter"))
 		Clutter.start()
 	end)
+	task.wait()
 	pcall(function()
 		local AreaLight = require(script.Parent:WaitForChild("AreaLight"))
 		AreaLight.start()
 	end)
 	-- pass 119: the two travel doors by the quest board. They only read Save and TeleportService.
+	task.wait()
 	pcall(function()
 		local TravelDoors = require(script.Parent:WaitForChild("TravelDoors"))
 		TravelDoors.start()
 	end)
 	-- pass 59: the gem girls are cards now.
+	task.wait()
 	pcall(function()
 		local GirlCards = require(script.Parent:WaitForChild("GirlCards"))
 		GirlCards.start()
 	end)
 	-- pass 58: the whole map. Four batches, after the look so the town is already in the palette.
+	task.wait()
 	pcall(function()
 		local WorldPaint = require(script.Parent:WaitForChild("WorldPaint"))
 		WorldPaint.start()
 	end)
 	-- pass 57: the cast. The folk and the creatures get the palette and a second motion.
+	task.wait()
 	pcall(function()
 		local TownDresser = require(script.Parent:WaitForChild("TownDresser"))
 		TownDresser.start()
 	end)
+	task.wait()
 	pcall(function()
 		local CreatureSkin = require(script.Parent:WaitForChild("CreatureSkin"))
 		CreatureSkin.start()
 	end)
 	-- pass 55: the look. Runs last so it paints and lights the finished town.
+	task.wait()
 	pcall(function()
 		local RusticLook = require(script.Parent:WaitForChild("RusticLook"))
 		RusticLook.start()

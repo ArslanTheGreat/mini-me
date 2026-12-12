@@ -18,8 +18,8 @@ Config.coreChance = 1 / 3
 -- hits = swings to break one node for one player.
 Config.nodes = {
 	tutorial = { hits = 3, regrow = 5, guaranteedCore = true, pick = 1 },
-	tier1 = { hits = 2, regrow = 45, pick = 1 },
-	tier2 = { hits = 4, regrow = 60, pick = 2 },
+	tier1 = { hits = 3, regrow = 45, pick = 1 },
+	tier2 = { hits = 3, regrow = 60, pick = 2 },
 	seam = { hits = 3, regrow = 75, pick = 1, linked = 3 },
 }
 
@@ -28,6 +28,9 @@ Config.nodes = {
 Config.hitInterval = 0.4
 Config.seamHits = 3
 Config.coreCutSeconds = 2.0
+-- ORE-DROPS.md: a revealed core lives this long before it goes, and the reveal beat is this long.
+Config.coreSeconds = 60
+Config.revealSeconds = 6
 
 -- Walk speed is the base every other speed is measured against.
 Config.walkSpeed = 16
@@ -153,9 +156,10 @@ Config.save = { storeName = 'HiddenGemsBeta', keyPrefix = 'profile_', minInterva
 Config.economy = {
 	-- shardsPerTier: Shards a broken node of that kind pays, before the tool bonus.
 	-- Existing behaviour, moved here from VillageCavern.DUST_BY_TIER.
-	shardsPerTier = { timber = 10, dark = 15, vault = 25, village = 10, tutorial = 10 },
+	-- ORE-DROPS.md: 4 to 6 Shards per seam, so every tier pays 5.
+	shardsPerTier = { timber = 5, dark = 5, vault = 5, village = 5, tutorial = 5 },
 	-- shardsPerSeam: fallback when a tier is not in the table above.
-	shardsPerSeam = 10,
+	shardsPerSeam = 5,
 	-- rushPay: the triple pay of a rich vein by tier. Existing behaviour, moved from SeamRush.PAY.
 	rushPay = { timber = 30, dark = 45, vault = 75, village = 30 },
 	-- duplicateRefund: Shards back when the Deep Well gives a Gemkin you own. Existing 25.
@@ -170,8 +174,9 @@ Config.economy = {
 	claimTrickleCap = 12,
 	-- claimOfflineCapHours: the offline crew banks at most this many hours. Existing 8.
 	claimOfflineCapHours = 8,
-	-- toolSwingGap: seconds between swings for pick tier 1 to 5. Existing 0.62 .. 0.32.
-	toolSwingGap = { 0.62, 0.52, 0.44, 0.38, 0.32 },
+	-- toolSwingGap: seconds between swings. ORE-DROPS.md sets the hit rhythm at one hit every 0.4 s,
+	-- so every pick swings on that beat; a better pick still lands the power blow.
+	toolSwingGap = { 0.4, 0.4, 0.4, 0.4, 0.4 },
 
 	-- PROPOSED: Shards for cutting a core, by tier 1..5 and grade I..V.
 	-- Read as shardPerCut[tier][gradeName]. Nothing cuts cores yet; CuttingService will read this.
@@ -184,8 +189,8 @@ Config.economy = {
 	},
 	-- PROPOSED: Glimmer for cutting a seam core. Seam cores are the only cut that pays Glimmer.
 	glimmerPerSeamCut = 3,
-	-- The cutting bench holds for this many seconds. Under two by design.
-	cutHoldSeconds = 0.35,
+	-- ORE-DROPS.md: CUT takes 2 s to cut a core into money.
+	cutHoldSeconds = 2.0,
 	-- PROPOSED: pick prices in the Relic Market. Tier 1 is the free starter pick.
 	pickPrice = {
 		[1] = { shards = 0, glimmer = 0 },

@@ -36,6 +36,10 @@ FILES = [
     ("client/GuidanceHud.luau", f"{CLIENT}.GuidanceHud"),
     ("client/VillageSnipeHud.luau", f"{CLIENT}.VillageSnipeHud"),
     ("client/BagClient.luau", f"{CLIENT}.BagClient"),
+    ("client/BetaClientLink.luau", f"{CLIENT}.BetaClientLink"),
+    ("server/Save.luau", f"{SERVER}.Save"),
+    ("server/VillageCavern.luau", f"{SERVER}.VillageCavern"),
+    ("shared/Config.luau", f"{SHARED}.Config"),
     ("client/GirlCardsClient.luau", f"{CLIENT}.GirlCardsClient"),
 ]
 

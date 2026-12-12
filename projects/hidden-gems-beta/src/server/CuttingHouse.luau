@@ -230,6 +230,45 @@ function CuttingHouse.build(solidGroundY)
 			end
 			return tostring(ok) .. " " .. tostring(line)
 		end
+		if action == "Bond" then
+			-- Pass 129: bond through the world's own Cards module, so the reveal remote the client listens to is used
+			local who = player or game:GetService("Players"):GetPlayers()[1]
+			local id = tostring(arg or "tove")
+			local Cards = require(script.Parent:WaitForChild("GirlCards"))
+			local ok, line = pcall(function()
+				return Cards.addBond(who, id, 100, "cut")
+			end)
+			return tostring(ok) .. " " .. tostring(line)
+		end
+		if action == "SaveNow" then
+			local who = player or game:GetService("Players"):GetPlayers()[1]
+			local ok = require(script.Parent:WaitForChild("Save")).save(who)
+			return tostring(ok) .. " " .. tostring(who:GetAttribute("HG_SaveState"))
+		end
+		if action == "FaceSeam" then
+			-- Pass 129: stand the player in front of the tutorial node, so three real clicks can hit one seam
+			local who = player or game:GetService("Players"):GetPlayers()[1]
+			local nodes = workspace:FindFirstChild("BETA_Nodes")
+			local char = who.Character
+			if not nodes or not char then return false, "no nodes or no character" end
+			local best, bestD = nil, math.huge
+			for _, m in ipairs(nodes:GetChildren()) do
+				if m:IsA("Model") and m:GetAttribute("Kind") == "tutorial" then best = m end
+			end
+			if not best then
+				for _, m in ipairs(nodes:GetChildren()) do
+					if m:IsA("Model") then
+						local d = (m:GetPivot().Position - char:GetPivot().Position).Magnitude
+						if d < bestD then best, bestD = m, d end
+					end
+				end
+			end
+			if not best then return false, "no node" end
+			local at = best:GetPivot().Position
+			char:PivotTo(CFrame.lookAt(at + Vector3.new(0, 3, 8), at))
+			print(string.format("[Mining] %s stood in front of %s at %.0f,%.0f,%.0f", who.Name, best.Name, at.X, at.Y, at.Z))
+			return true, best.Name
+		end
 		if action == "LooseCore" then
 			-- Pass 128: reveal one core in front of the player, so the cut prompt and the take prompt can be pressed
 			local who = player or game:GetService("Players"):GetPlayers()[1]

@@ -1,28 +1,76 @@
 -- Save profile. The server owns it; the client only reads attributes.
 -- Studio may block DataStore, so every call is guarded and falls back to memory.
+--
+-- Pass 129: a write that fails is kept and retried in the background, and it is never thrown away.
+-- The profile carries a saved revision, and a write refuses to replace a profile with a revision the
+-- session has not seen, so an older session can never write over a newer one.
+-- The module also publishes ReplicatedStorage.BetaClient, the folder the clients wait for.
 
 local Config = require(game:GetService('ReplicatedStorage').Shared.Config)
 local DataStoreService = game:GetService('DataStoreService')
+local ReplicatedStorage = game:GetService('ReplicatedStorage')
+local HttpService = game:GetService('HttpService')
 
 local Save = {}
 
--- Pass 84: one owner. A module replaced during a live session becomes a second instance with its own
--- cache, so the miner and the bench saw two core lists. The table now lives in a registry instance in
--- ServerStorage, and every instance of this module borrows the same one.
--- Pass 87: the registry BindableFunction answered with a NEW table on every invoke, so two calls in one
--- module returned two profiles and the miner and the bench never saw the same core list. The table now
--- lives in the server's global table, which every module instance shares, and no call can copy it.
-local function registry()
-	_G.HG_PROFILES = _G.HG_PROFILES or {}
-	return _G.HG_PROFILES
+-- One profile per connection. The saved revision protects a newer session from stale writes.
+local sessions = setmetatable({}, { __mode = "k" })
+local closing = false
+local studioTest = game:GetService("RunService"):IsStudio() and game.ServerStorage:GetAttribute("HG_IsolatedReview") == true
+local store
+if not studioTest then
+	local ok, result = pcall(function() return DataStoreService:GetDataStore(Config.save.storeName) end)
+	if ok then store = result end
+end
+local Logic = require(game.ReplicatedStorage.Shared.WalletLogic)
+
+-- writes the store refused, keyed by user id: { key, expected, snapshot, attempts }
+local pending = {}
+
+-- ---------------------------------------------------------------- the client link
+-- ReplicatedStorage.BetaClient is the folder a client waits for. This module creates it on boot, before
+-- any player joins, and keeps its SaveState current: ready, retry, conflict, test or unavailable.
+local function publish(state: string)
+	local folder = ReplicatedStorage:FindFirstChild("BetaClient")
+	if not folder then
+		folder = Instance.new("Folder")
+		folder.Name = "BetaClient"
+		local version = Instance.new("StringValue")
+		version.Name = "Version"
+		version.Value = "129"
+		version.Parent = folder
+		local mode = Instance.new("StringValue")
+		mode.Name = "SaveMode"
+		mode.Value = if store then "datastore" else (studioTest and "test" or "unavailable")
+		mode.Parent = folder
+		folder.Parent = ReplicatedStorage
+		print(string.format("[Save] ReplicatedStorage.BetaClient published, mode %s", mode.Value))
+	end
+	local stateValue = folder:FindFirstChild("SaveState")
+	if not stateValue then
+		stateValue = Instance.new("StringValue")
+		stateValue.Name = "SaveState"
+		stateValue.Parent = folder
+	end
+	if stateValue.Value ~= state then
+		stateValue.Value = state
+		print(string.format("[Save] save state now %s", state))
+	end
+	-- the handshake: a client says it found the folder, and the server logs it, so a slow boot is visible
+	local report = folder:FindFirstChild("ClientReady")
+	if not report then
+		report = Instance.new("RemoteEvent")
+		report.Name = "ClientReady"
+		report.Parent = folder
+		report.OnServerEvent:Connect(function(player)
+			print(string.format("[Save] client link ready for %s (version %s, save %s)", player.Name,
+				tostring(folder:FindFirstChild("Version") and folder.Version.Value or "?"), state))
+		end)
+	end
 end
 
-local store = nil
-do
-	local ok, res = pcall(function() return DataStoreService:GetDataStore(Config.save.storeName) end)
-	store = if ok then res else nil
-	if not store then warn('[BETA] no DataStore; profiles live in memory only') end
-end
+-- the test store needs copy(), so it is created after the helpers below. publish() runs first.
+publish("starting")
 
 local function blank()
 	return {
@@ -38,46 +86,79 @@ local function blank()
 	}
 end
 
-function Save.profile(player)
-	local profiles = registry()
-	local p = profiles[player.UserId]
-	if not p then
-		p = blank()
-		profiles[player.UserId] = p
+local function copy(t)
+	if type(t) ~= "table" then return t end
+	local result = {}
+	for k, v in pairs(t) do result[k] = copy(v) end
+	return result
+end
+
+local function hydrate(data)
+	local p = blank()
+	if data == nil then return p end
+	assert(type(data) == "table", "Bad profile")
+	-- Preserve extension fields, including cards, party and future guide data.
+	for key, value in pairs(data) do p[key] = value end
+	for _,key in {"inventory","equipped","cores","gems","cards","well","wallet"} do
+		assert(data[key] == nil or type(data[key]) == "table", "Bad "..key)
 	end
-	p.cores = p.cores or {}
+	if data.wallet == nil then p.wallet.shards = data.shards or data.dust or 0 end
+	p.wallet = Logic.normalise(p.wallet)
+	p.shards, p.dust = p.wallet.shards, p.wallet.shards
+	local keys, list = {}, {}
+	for key, value in pairs(p.cores) do
+		assert(tonumber(key) and type(value) == "table", "Invalid core record")
+		table.insert(keys, key)
+	end
+	table.sort(keys, function(a,b) return tonumber(a) < tonumber(b) end)
+	for _, key in ipairs(keys) do table.insert(list, p.cores[key]) end
+	p.cores = list
 	return p
 end
 
 function Save.load(player)
-	local p = Save.profile(player)
-	if not store then return p end
-	local ok, data = pcall(function()
-		return store:GetAsync(Config.save.keyPrefix .. player.UserId)
+	local s = sessions[player]
+	if s then
+		while s.loading do task.wait() end
+		return s.profile
+	end
+	if closing or player.Parent == nil then return blank() end
+	s = { loading = true, profile = blank(), writable = false, key = Config.save.keyPrefix .. player.UserId }
+	sessions[player] = s
+	local ok, value = pcall(function()
+		if not store then return nil end
+		local options = Instance.new("DataStoreGetOptions")
+		options.UseCache = false
+		local data = store:GetAsync(s.key, options)
+		return hydrate(data)
 	end)
-	if ok and type(data) == 'table' then
-		for key, value in pairs(blank()) do
-			if data[key] ~= nil then p[key] = data[key] end
-		end
+	if ok and value then
+		s.profile, s.writable = value, true
+		s.expected = value.saveRevision
+	elseif not ok and game:GetService("RunService"):IsStudio() and string.find(string.lower(tostring(value)), "studio access to api", 1, true) then
+		-- API access is off. Keep Play usable without enabling data store access.
+		s.preview = true
+		warn("[Save] Studio preview only. Progress is temporary.")
+	elseif not ok then
+		warn("[Save] Load failed, writes blocked for this session", value)
 	end
-	-- old saves: a shard count becomes the wallet, and the wallet always has three counters
-	p.wallet = p.wallet or { shards = 0, glimmer = 0, lumen = 0 }
-	for _, kind in ipairs({ 'shards', 'glimmer', 'lumen' }) do
-		local n = p.wallet[kind]
-		p.wallet[kind] = if type(n) == 'number' and n > 0 then math.floor(n) else 0
-	end
-	if p.wallet.shards == 0 then
-		local legacy = if type(data) == 'table' then (data.wallet and 0 or data.shards) else 0
-		if type(legacy) == 'number' and legacy > 0 then
-			p.wallet.shards = math.floor(legacy)
-		end
-	end
-	return p
+	s.loading = false
+	local state = s.writable and "ready" or ((studioTest or s.preview) and "test" or "unavailable")
+	player:SetAttribute("HG_SaveState", state)
+	publish(state)
+	return s.profile
+end
+
+Save.profile = Save.load
+
+function Save.isTest(player)
+	local s = sessions[player]
+	return studioTest or (s ~= nil and s.preview == true)
 end
 
 -- One line that says what is in the profile, so every save can be read in the output.
 function Save.summary(player)
-	local p = registry()[player.UserId]
+	local p = sessions[player] and sessions[player].profile
 	if not p then
 		return "no profile"
 	end
@@ -98,21 +179,122 @@ function Save.summary(player)
 	return table.concat(parts, " ")
 end
 
--- Writes the profile now. No interval, no queue: the caller decides when a moment matters
--- (a core cut, a core banked, a purchase, leaving), and this writes it.
+-- One write attempt, with the revision guard. Returns ok and a short reason.
+local function attempt(s, player): (boolean, string)
+	local conflict = false
+	local ok, result = pcall(function()
+		local snapshot = copy(s.profile)
+		snapshot.saveRevision = HttpService:GenerateGUID(false)
+		return store:UpdateAsync(s.key, function(previous, info)
+			if (previous ~= nil and type(previous) ~= "table") or ((previous and previous.saveRevision) ~= s.expected) then
+				conflict = true
+				return nil
+			end
+			return snapshot, { player.UserId }, info and info:GetMetadata() or {}
+		end)
+	end)
+	if conflict then return false, "newer profile" end
+	if not ok then return false, tostring(result) end
+	if result == nil then return false, "no result" end
+	s.expected = result.saveRevision
+	s.profile.saveRevision = s.expected
+	return true, "ok"
+end
+
+-- Keep a refused write. The retry worker below owns it until the store takes it.
+local function remember(s)
+	pending[s.key] = {
+		key = s.key,
+		expected = s.expected,
+		snapshot = copy(s.profile),
+		attempts = 0,
+	}
+end
+
+-- Serialize writers. Snapshot after acquiring the slot so later calls include all prior changes.
 function Save.save(player)
-	local p = registry()[player.UserId]
-	if not p then
+	local s = sessions[player]
+	if not s or not s.writable or s.loading then return false end
+	while s.writing do task.wait() end
+	if not s.writable or sessions[player] ~= s then return false end
+	s.writing = true
+	local ok, why = attempt(s, player)
+	s.writing = false
+	if ok then
+		pending[s.key] = nil
+		player:SetAttribute("HG_SaveState", "ready")
+		publish("ready")
+		print(string.format("[Save] wrote profile for %s %s", player.Name, Save.summary(player)))
+		return true
+	end
+	if why == "newer profile" then
+		s.writable = false
+		player:SetAttribute("HG_SaveState", "conflict")
+		publish("conflict")
+		warn(string.format("[Save] %s stays unwritten: the store holds a newer profile", player.Name))
 		return false
 	end
-	local ok = false
-	if store then
-		ok = pcall(function()
-			store:SetAsync(Config.save.keyPrefix .. player.UserId, p)
-		end)
+	remember(s)
+	player:SetAttribute("HG_SaveState", "retry")
+	publish("retry")
+	warn(string.format("[Save] write refused for %s (%s), kept for retry", player.Name, why))
+	return false
+end
+
+-- The retry worker. A refused write is never dropped: it is tried again every 5 s until the store takes
+-- it, or until the store says a newer profile is there, which is the one case where writing would lose data.
+task.spawn(function()
+	while true do
+		task.wait(5)
+		if store and next(pending) ~= nil then
+			for key, entry in pairs(pending) do
+				local conflict = false
+				local ok, result = pcall(function()
+					return store:UpdateAsync(key, function(previous, info)
+						if (previous ~= nil and type(previous) ~= "table") or ((previous and previous.saveRevision) ~= entry.expected) then
+							conflict = true
+							return nil
+						end
+						return entry.snapshot, (entry.userId and { entry.userId } or nil), info and info:GetMetadata() or {}
+					end)
+				end)
+				if conflict then
+					pending[key] = nil
+					publish("conflict")
+					warn(string.format("[Save] dropped a retry for %s: the store holds a newer profile", key))
+				elseif ok and result ~= nil then
+					pending[key] = nil
+					publish("ready")
+					print(string.format("[Save] retry wrote %s after %d attempt(s)", key, entry.attempts + 1))
+				else
+					entry.attempts += 1
+					if entry.attempts % 6 == 1 then
+						warn(string.format("[Save] retry %d for %s failed: %s", entry.attempts, key, tostring(result)))
+					end
+				end
+			end
+		end
 	end
-	print(string.format("[Save] wrote profile for %s (store=%s) %s", player.Name, tostring(ok), Save.summary(player)))
-	return ok
+end)
+
+function Save.leave(player)
+	local s = sessions[player]
+	if not s or s.closing then return end
+	s.closing = true
+	if not s.loading and s.writable then
+		if not Save.save(player) and s.writable then Save.save(player) end
+	end
+	sessions[player] = nil
+end
+
+function Save.flush()
+	closing = true
+	for player in pairs(table.clone(sessions)) do task.spawn(Save.leave, player) end
+	while next(sessions) do task.wait() end
+	-- last chance for anything the store refused earlier
+	for key in pairs(pending) do
+		print(string.format("[Save] server closing with a write still pending: %s", key))
+	end
 end
 
 function Save.push(player)

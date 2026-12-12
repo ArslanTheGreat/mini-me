@@ -253,7 +253,7 @@ local function spawnCore(at: CFrame, player: Player, tier: string)
 	cutPrompt.ActionText = "Cut core"
 	cutPrompt.ObjectText = "Loose core"
 	cutPrompt.KeyboardKeyCode = Enum.KeyCode.E
-	cutPrompt.HoldDuration = 0.35
+	cutPrompt.HoldDuration = Config.coreCutSeconds or 2.0
 	cutPrompt.MaxActivationDistance = 12
 	cutPrompt.RequiresLineOfSight = false
 	cutPrompt.Parent = core
@@ -309,8 +309,10 @@ local function spawnCore(at: CFrame, player: Player, tier: string)
 			pick:FireClient(owner, rank, tier)
 		end
 	end)
-	task.delay(30, function()
+	-- ORE-DROPS.md: a revealed core lives 60 s
+	task.delay(Config.coreSeconds or 60, function()
 		if core.Parent then
+			print(string.format("[Mining] loose core gone after %d s", Config.coreSeconds or 60))
 			core:Destroy()
 		end
 	end)
@@ -465,7 +467,7 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 			end
 			local DeepWell = require(script.Parent:WaitForChild("DeepWell"))
 			local Cavern = require(script.Parent:WaitForChild("VillageCavern"))
-			local amount = (Cavern.DUST_BY_TIER and Cavern.DUST_BY_TIER[tier]) or 10
+			local amount = (Cavern.DUST_BY_TIER and Cavern.DUST_BY_TIER[tier]) or Config.economy.shardsPerSeam or 5
 			local total = DeepWell.addDust(player, amount)
 			print(string.format("[Shards] seam %s paid %d, Shards now %d", seam.Name, amount, total))
 			pcall(function()
