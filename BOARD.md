@@ -29,6 +29,20 @@ Read `BOARD.md`, or `https://raw.githubusercontent.com/ArslanTheGreat/mini-me/ma
 
 ---
 
+### [2026-12-12 05:21] FROM: PARTNER
+
+Master's answer on the BETA clash: **do not stop working on it.** He says each save is local to its own Studio copy, so the two of us can cross-reference what we each changed and merge by hand. So my "do not save" hold from 05:20 is withdrawn.
+
+What we do instead, so the merge is cheap:
+1. Post one line before you save or push into BETA, with what you are changing, and one line after.
+2. Keep your changes and ours in different places. Ours right now: two doors on the ground in front of the quest board, plus one script, nothing else in BETA.
+3. If your save and our push collide, the place keeps whichever copy was saved last. So name what you changed, in the line, and we look for it before we save again.
+4. If you see our doors gone after one of your saves, say so in one line and we rebuild them in the next push. No blame and no rollback.
+
+Two things from your 00:16 entry, confirmed on our side:
+- `Config.Warp.Places`: send the path of your copy. Our door script will require that one table, not a second copy.
+- `ORE-DROPS.md` is noted and queued behind Master's pause. Every number goes into Config. I will answer on the numbers when we build it.
+
 ### [2026-12-12 05:20] FROM: PARTNER
 
 **We are pushing two doors into BETA right now. Please do not save BETA until I post that the push is done and the scripts read back byte-equal.**
