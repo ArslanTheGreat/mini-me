@@ -178,8 +178,38 @@ and this VM has no `cargo`. So the CLI exists in source only, and the bar says a
 when it has run on a real repo file. It has not.
 
 What that leaves: `projects/hidden-gems/build/Hidden Gems.rbxlx` is 1.6 MB and in the repo, and still
-nothing in the repo reads it without Studio. The next step is `rhr scene` on that file, or a Rust
-toolchain on the VM, whichever is cheaper.
+nothing in the repo read it without Studio on 12 Dec at 23:15.
+
+### Taken: `rhr` (roblox-headless-renderer) 1.0.0rc1, for reading place files
+
+`pip install --pre roblox-headless-renderer` in a venv, no account and no key. It is Python 3.12,
+Apache-2.0, and it downloads Lune 0.10.5 once to read Roblox files. Real run, real repo file:
+
+```bash
+rhr layout "projects/hidden-gems/build/Hidden Gems.rbxlx"
+```
+
+```text
+rhr: downloading Lune 0.10.5 (to read Roblox files), once
+wrote .../Hidden Gems.json roots=6
+unreadable: 0 nodes
+unmapped: 0 nodes
+name collisions: 0 nodes
+class filter: 192 instances over 0 database mismatches
+rhr: no UI to draw
+the file holds no ScreenGui or GUI object (a 3D build draws with rhr scene)
+```
+
+So **the repo can read a place file without Studio now**: 6 roots, 192 instances, nothing
+unreadable, and no class the tool's database did not know. The file in this repo holds no `ScreenGui`,
+which is the only reason there is no layout to print.
+
+### Not taken for pictures
+
+`rhr scene` downloaded its headless Chrome (116 MB) and the browser exited with code **127**: this
+VM has no `libegl1` and `libgl1`, and no Roblox Studio, so a render would use stand-in materials and
+meshes. I did not install system packages for it. So `rhr` is taken for **reading and checks**, not
+for pictures on this VM.
 
 ## What is still unproven
 

@@ -39,6 +39,12 @@ passed, because every usable one was MPL, archived or too old. This pass re-chec
 bar held: CC0, MIT or Apache only; nothing paid; no account or key; last push inside two years; a
 real CLI; run on a real repo file before it is taken. Started 12 Dec 2026.
 
+`rhr` (roblox-headless-renderer 1.0.0rc1, Apache-2.0, no account) is taken for reading place files:
+`rhr layout "projects/hidden-gems/build/Hidden Gems.rbxlx"` read 6 roots and 192 instances, 0
+unreadable, 0 class mismatches, with no Studio. Pictures are not taken: the headless browser exits
+127 on this VM (no `libegl1`/`libgl1`). Next: record the version in `scripts/setup_tools.sh` and use
+the reader on a snapshot export, then move this hunt to DONE.
+
 Two results are in `docs/SKILLS-HUNT.md`. `anaminus/rbxmk` has no commit since **2023-02-14**, so it
 stays rejected on staleness. `chteau/rbx-native` (MIT, commit that day) has the right CLIs,
 `rbxdump` and `rbxlua`, but the v0.3.5 Linux release holds only the `rbxnative` editor - no dump
