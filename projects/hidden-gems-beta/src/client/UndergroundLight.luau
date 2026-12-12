@@ -1,67 +1,60 @@
 --!nonstrict
 -- StarterPlayerScripts/BetaClient/UndergroundLight
--- Pass 123, rewritten in pass 135. This script is the ZONE REPORTER and nothing else.
+-- Pass 123, rewritten in pass 135, rewritten again in pass 139.
 --
--- History, so nobody undoes it: pass 113 held the mine dark on the client and failed, because the server
--- wrote Lighting four times a second and won. Pass 123 moved the dark preset onto each client, which made
--- one player's screen dark while another player's stayed bright - the mixed patches the owner reported.
--- Pass 135 takes the light off the client completely: the server owns it (DayCycle for the surface,
--- ZoneLight for the workings) and every player sees the same values.
+-- What it is now: the cave light for THIS player. A cave gets dark on the screen of the player who is
+-- inside it, inside a named area (LightZone_Mine, LightZone_Vault, LightZone_DeepHall), the smallest
+-- area wins, and every change fades over 0.4 s. Nothing here reads a height: the areas are boxes
+-- measured from the built parts by Shared/CaveLight.
 --
--- What is left here: measure which volume the player is inside from the built parts, publish it as
--- workspace.HG_Zone for the HUD, and say so once per change. It writes no Lighting property at all.
+-- Why it may write Lighting at all: a Lighting write on a client stays on that client. To keep the
+-- server from writing over it, the server holds the surface clock while any player is underground
+-- (workspace.HG_DarkZone, set by ZoneLight) - so this is the only writer while a cave player is in.
+-- The town's day cycle is untouched and nobody else's screen changes.
+--
+-- The pass-135 note below is history, kept so nobody repeats it: per-player light failed then because
+-- the SERVER also wrote the light, four times a second, and the two fought. One local writer and a
+-- held surface clock do not fight.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local Lighting = game:GetService("Lighting")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local Zones = require(Shared:WaitForChild("Zones"))
+local CaveLight = require(Shared:WaitForChild("CaveLight"))
 
 local player = Players.LocalPlayer
 
--- A box measured from the real world, so the volume is where the mine is, not where a number says it is.
-local function measuredVolumes()
-	local holder = workspace:FindFirstChild("VillageCavern")
-	if not holder then
-		return nil
+local areas = nil
+local areasAt = 0
+
+local function freshAreas()
+	local now = os.clock()
+	if areas and now - areasAt < 10 then
+		return areas
 	end
-	-- the holder is a Folder, so the union comes from the Models inside it
-	local minX, maxX, minY, minZ, maxZ = math.huge, -math.huge, math.huge, math.huge, -math.huge
-	local found = false
-	for _, child in ipairs(holder:GetChildren()) do
-		if child:IsA("Model") then
-			local centre, extent = child:GetBoundingBox()
-			minX = math.min(minX, centre.X - extent.X / 2)
-			maxX = math.max(maxX, centre.X + extent.X / 2)
-			minY = math.min(minY, centre.Y - extent.Y / 2)
-			minZ = math.min(minZ, centre.Z - extent.Z / 2)
-			maxZ = math.max(maxZ, centre.Z + extent.Z / 2)
-			found = true
+	-- the server measured the boxes once and published them; both sides then use the same geometry
+	local published = {}
+	local allThere = true
+	for _, name in ipairs(CaveLight.NAMES) do
+		local lo = workspace:GetAttribute(string.format("HG_%s_Min", name))
+		local hi = workspace:GetAttribute(string.format("HG_%s_Max", name))
+		if typeof(lo) == "Vector3" and typeof(hi) == "Vector3" then
+			table.insert(published, { name = name, box = CaveLight.box(lo.X, lo.Y, lo.Z, hi.X, hi.Y, hi.Z) })
+		else
+			allThere = false
 		end
 	end
-	if not found then
-		return nil
+	if allThere and #published == #CaveLight.NAMES then
+		areas = published
+	else
+		local ok, result = pcall(CaveLight.measure)
+		areas = if ok then result else nil
 	end
-	return {
-		cavern = Zones.box(minX, minY, minZ, maxX, Zones.CAVERN_Y, maxZ),
-		mine = Zones.box(minX, Zones.CAVERN_Y, minZ, maxX, Zones.MOUTH_Y, maxZ),
-		surface = Zones.volumes.surface,
-	}
-end
-
-local volumes = nil
-local volumesAt = 0
-
-local function freshVolumes()
-	local now = os.clock()
-	if volumes and now - volumesAt < 10 then
-		return volumes
-	end
-	local ok, result = pcall(measuredVolumes)
-	volumes = if ok then result else nil
-	volumesAt = now
-	return volumes
+	areasAt = now
+	return areas
 end
 
 local function positionOf()
@@ -73,8 +66,103 @@ local function positionOf()
 	return root.Position
 end
 
-local zone = "surface"
+-- The surface look this player last saw. It is what the fade comes back to, and it is refreshed
+-- while the player is outside, so a change of hour is picked up.
+local surface = nil
+local function readSurface()
+	return {
+		brightness = Lighting.Brightness,
+		ambient = Lighting.Ambient,
+		outdoor = Lighting.OutdoorAmbient,
+		fog = Lighting.FogColor,
+		fogStart = Lighting.FogStart,
+		fogEnd = Lighting.FogEnd,
+		exposure = Lighting.ExposureCompensation,
+	}
+end
+surface = readSurface()
+
+-- One local grade for the cave picture. It is made once and never touches a shared object.
+local grade = Lighting:FindFirstChild("CaveGrade")
+if not grade then
+	grade = Instance.new("ColorCorrectionEffect")
+	grade.Name = "CaveGrade"
+	grade.Brightness = 0
+	grade.Contrast = 0
+	grade.Saturation = 0
+	grade.Enabled = false
+	grade.Parent = Lighting
+end
+
+local area = nil
+local fading = false
+
+local function fadeTo(target, preset)
+	local goal = {
+		Brightness = target.brightness,
+		Ambient = target.ambient,
+		OutdoorAmbient = target.outdoor,
+		FogColor = target.fog,
+		FogStart = target.fogStart,
+		FogEnd = target.fogEnd,
+		ExposureCompensation = target.exposure,
+	}
+	-- the clock is set, not tweened: a sliding clock drags the sun across the sky
+	Lighting.ClockTime = if preset then preset.clock else Lighting.ClockTime
+	fading = true
+	local tween = TweenService:Create(Lighting, TweenInfo.new(CaveLight.FADE, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), goal)
+	tween:Play()
+	tween.Completed:Connect(function()
+		fading = false
+	end)
+	pcall(function()
+		local atmos = Lighting:FindFirstChildOfClass("Atmosphere")
+		if atmos then
+			TweenService:Create(atmos, TweenInfo.new(CaveLight.FADE), {
+				Density = if preset then preset.atmosDensity else atmos.Density,
+				Haze = if preset then preset.atmosHaze else atmos.Haze,
+				Color = if preset then CaveLight.colour(preset.atmosColour) else atmos.Color,
+			}):Play()
+		end
+		TweenService:Create(grade, TweenInfo.new(CaveLight.FADE), {
+			Enabled = true,
+			Contrast = if preset then 0.10 else 0,
+			Saturation = if preset then 0.06 else 0,
+		}):Play()
+	end)
+end
+
+local function enter(name)
+	local preset = CaveLight.preset(name)
+	if not preset then
+		return
+	end
+	fadeTo({
+		brightness = preset.brightness,
+		ambient = CaveLight.colour(preset.ambient),
+		outdoor = CaveLight.colour(preset.outdoor),
+		fog = CaveLight.colour(preset.fog),
+		fogStart = preset.fogStart,
+		fogEnd = preset.fogEnd,
+		exposure = preset.exposure,
+	}, preset)
+	workspace:SetAttribute("HG_CaveArea", name)
+	print(string.format("[Cave] %s: this player's screen fades to its fixed look over %.1f s", name, CaveLight.FADE))
+end
+
+local function leave(name)
+	fadeTo(surface, nil)
+	-- the clock comes back from the server's own hour, so the sun returns where the town has it
+	local hour = workspace:GetAttribute("HG_Hour")
+	if type(hour) == "number" then
+		Lighting.ClockTime = hour
+	end
+	workspace:SetAttribute("HG_CaveArea", nil)
+	print(string.format("[Cave] out of %s: the surface look comes back over %.1f s", tostring(name), CaveLight.FADE))
+end
+
 local accrued = 0
+local sample = 0
 
 RunService.Heartbeat:Connect(function(dt)
 	accrued += dt
@@ -86,13 +174,29 @@ RunService.Heartbeat:Connect(function(dt)
 	if not position then
 		return
 	end
-	local here = Zones.of(position, freshVolumes())
-	if here ~= zone then
-		zone = here
-		workspace:SetAttribute("HG_Zone", zone) -- local to this client, read by the HUD
-		print(string.format("[Zones] this player is in the %s volume; the light is the server's, the same for everyone", zone))
+	-- while outside and settled, keep the return look fresh
+	if not area and not fading then
+		sample += 0.2
+		if sample >= 1 then
+			sample = 0
+			surface = readSurface()
+		end
+	end
+	local here = CaveLight.pick(position, freshAreas())
+	if here == area then
+		return
+	end
+	local was = area
+	area = here
+	workspace:SetAttribute("HG_Zone", if here then "cavern" else "surface")
+	if here then
+		surface = if was == nil then readSurface() else surface
+		enter(here)
+	else
+		leave(was)
 	end
 end)
 
 workspace:SetAttribute("HG_Zone", "surface")
-print("[Zones] zone reporter ready: surface, mine and cavern volumes from the built parts; no Lighting writes")
+print("[Cave] cave light ready: LightZone_Mine, LightZone_Vault, LightZone_DeepHall, smallest wins, "
+	.. tostring(CaveLight.FADE) .. " s fade, this client only")

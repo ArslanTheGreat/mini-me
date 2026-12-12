@@ -281,17 +281,29 @@ is enforced by the Reviewer, not by `shield_rules.json`.
 
 - **One lamp per seam cluster, placed by rule.** The lamp is a PointLight named `Glow` on the seam's
   `Core`, which stands proud of the pale `Cut face`. Tier values live in `Cavern.TIERS`
-  (`glowBrightness`, `glowRange`): timber 2.2/20, dark 3.0/24, vault 2.6/22, and the surface
-  outcrops use the timber row. `Cavern.lightSeams()` runs at the end of `Cavern.start` and again
+  (`glowBrightness`, `glowRange`): timber 2.2/20, dark 2.6/22, vault 2.6/22, and the surface
+  outcrops use the timber row. Pass 139: the dark tier's sixteen lamps are one rule at 2.6/22, and
+  its fill went 0.50 to 0.90; a lamp at 3.0 blew the wall out instead of showing the cut face. `Cavern.lightSeams()` runs at the end of `Cavern.start` and again
   after 12 s, because later passes add lights of their own; any other light inside a seam is switched
   off. The rule makes no part - never add a light host part for a seam.
 - **The seam look is the same on every tier.** Pale slate `Cut face`, six shards, three `Crack glow`
   strips in the tier tint, tinted `Core`. Only the tint changes. On break the face takes the
   `BreakTint` attribute, and `PhysicalMining` colours its chips and chunks from the same attribute, so
   a broken face always matches its tier.
-- **A lamp that hangs in rock is switched off, not moved.** `Cavern.dimBuriedLanterns()` turns off a
-  mine-side lantern with no floor within 60 studs of it. The one at (3980.5, -105.5, 613.8) inside
-  `E_DescentStair` is off for that reason; moving it would mean moving Boofy's stair post.
+- **A lamp inside rock is taken out, not switched off.** `Cavern.clearBuriedLanterns()` destroys the
+  host of a light in the workings when there is no floor under it for 60 studs, or when the host is
+  invisible and the light is off. Pass 139 removed two: (3980.5, -105.5, 613.8) inside
+  `E_DescentStair` and (3980.1, -0.1, 697.8) in open air at the head of it.
+- **Every tier is closed over.** One `Ceiling` slab at `w + 2.4` wide. Two half slabs left an 8-stud
+  slot down the middle of each tier and the sun lit the tunnel, which is why the cut faces washed out.
+- **`HG_HoleGrid` never fills a tunnel.** Its "shard" (y -62) and "vault" (y -113) rows sat inside
+  the mine, so every 12 x 12 slab became a false floor across the dark tier and the vault. Only the
+  surface route is left, and `insideMine` is a second guard.
+- **Each seam shows its grade.** `SeamGrade` comes from the tier band (timber I-II, dark II-IV, vault
+  III-V, pocket one step up) and becomes the `Grade`/`GradeName` attribute plus one `GradeTag`
+  BillboardGui on the core, at 45 studs. The core a break pops carries that same grade
+  (`PhysicalMining.spawnCore` with the seam's number), so the numeral on the wall is the numeral in
+  the bag.
 - **`src/server/MineAir.luau` owns dust, the settle and the core hum.** It is a fixed pool of four
   slots (one part each, made once), one `Heartbeat` loop at 4 looks a second, and counters for
   proof (`Emits`, `Played`, `Ticks`, `Cpu`, `Seconds` as attributes on `workspace.MineAir`). Never
@@ -315,7 +327,10 @@ is enforced by the Reviewer, not by `shield_rules.json`.
   an instance in it. Cost measured at 0.0024 s of CPU per second for two doors.
 - **The prompt hangs on the rift**, not on a hidden part: a prompt inside a hidden part still fires.
 
-## One light for everyone (pass 135)
-- `Lighting` has exactly TWO server writers. `DayCycle` owns the surface (the 45-minute cycle). `ZoneLight` owns the dark zones (mine, cavern, hall, trail, deep well, vault), one fixed preset each, applied while a player is inside and released when the last one leaves. While `workspace.HG_DarkZone` is set, `DayCycle.apply` returns false.
-- No client file may assign a Lighting property. That is a per-player write, and per-player writes are the mixed day and night patches the owner reported. `scripts/test/test_lighting_writers.py` fails the build if one appears.
-- A zone volume is measured from the built parts (`GetBoundingBox`, or the parts inside a Folder). The built-in boxes in `Zones.volumes` sit at the origin and do not reach the workings.
+## The cave is dark for the player in it (pass 139, replaces pass 135)
+- **Three named areas**, and only three: `LightZone_Mine`, `LightZone_Vault`, `LightZone_DeepHall`. Each is a box measured from the built parts (`Shared/CaveLight.measure`), never a height, and a point inside more than one takes the **smallest by volume**. `LightZone_DeepHall` is the descent stair's parts below y 0, with 12 studs of slack.
+- **A fixed look per area and a 0.4 s fade.** `CaveLight.PRESETS` holds the clock, brightness, both ambients, fog, exposure and atmosphere; `CaveLight.FADE = 0.4`. The mine reads the same at 06:00 and at 22:00.
+- **Exactly ONE client file writes Lighting:** `src/client/UndergroundLight.luau`. A client write stays on that client, which is what makes one player's cave dark and nobody else's. `scripts/test/test_lighting_writers.py` fails on a second client writer.
+- **The server writes no colour.** `ZoneLight` measures who is underground, publishes the three boxes as `HG_<area>_Min` / `HG_<area>_Max`, sets `workspace.HG_DarkZone` while anyone is inside and `player.HG_CaveArea`. The client paints from the published boxes, so the two sides cannot drift.
+- **`DayCycle` is the only server writer of the surface**, and it still returns false while `HG_DarkZone` is set - that hold is why the surface clock never writes over a fading client. When the last player comes out the clock takes the light back.
+- The owner's rule this replaced (pass 135) made the light one value for the whole server, so a mine visit darkened the town. Do not go back to it.

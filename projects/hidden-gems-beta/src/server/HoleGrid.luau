@@ -6,12 +6,18 @@ local HoleGrid = {}
 
 local slate = Color3.fromRGB(74, 70, 66)
 
+-- Pass 139: the "shard" (y -62) and "vault" (y -113) rows sat inside the mine's own tunnels, 13 and 5
+-- studs above their real floors, so every 12 x 12 slab the grid made became a false floor across the dark
+-- tier and the vault. The two tiers have their own floors, so the grid keeps only the surface route.
 local REGIONS = {
-	{ name = "timber", x0 = 4296, x1 = 4400, z0 = 884, z1 = 968, y = -30 },
-	{ name = "shard", x0 = 4296, x1 = 4400, z0 = 968, z1 = 1060, y = -62 },
-	{ name = "vault", x0 = 4296, x1 = 4400, z0 = 1080, z1 = 1190, y = -113 },
 	{ name = "route", x0 = 4020, x1 = 4400, z0 = 780, z1 = 900, y = -18 },
 }
+
+-- Nothing is ever filled inside the mine: x 4300..4420, z 884..1200 is the tiers, the pockets and the
+-- stairs, and a slab there is a ceiling where a tunnel is.
+local function insideMine(at: Vector3): boolean
+	return at.X > 4300 and at.X < 4420 and at.Z > 884 and at.Z < 1200
+end
 
 local function slabAt(at: Vector3, parent, folderName: string)
 	local hit = workspace:Raycast(at + Vector3.new(0, 4, 0), Vector3.new(0, -16, 0))
@@ -49,7 +55,7 @@ function HoleGrid.start(walkOnly: boolean?)
 			for z = r.z0, r.z1, 4 do
 				local at = Vector3.new(x, r.y, z)
 				local hit = workspace:Raycast(at + Vector3.new(0, 4, 0), Vector3.new(0, -16, 0))
-				if not hit or hit.Distance >= 10 then
+				if (not hit or hit.Distance >= 10) and not insideMine(at) then
 					table.insert(holes, string.format("%s %.0f,%.0f,%.0f", r.name, x, r.y, z))
 					if not walkOnly then
 						if slabAt(at, folder, r.name) then

@@ -232,13 +232,20 @@ local function payLooseCore(player: Player, row): (boolean, string)
 end
 
 -- One revealed core at a spot. Both prompts ride on the part: E cuts, Q takes.
-local function spawnCore(at: CFrame, player: Player, tier: string)
+local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: number?)
 	local rank = RANK[TIER_RANK[tier] or "C"]
 	local kind = TIER_KIND[tier] or "tier1"
 	local row = nil
 	pcall(function()
 		local SharedMining = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Mining"))
 		row = SharedMining.makeCore(kind, math.random(), math.random())
+		-- Pass 139: a seam shows its grade on the wall, so the core it drops must carry that grade. The
+		-- numeral the player walked to is the numeral they get.
+		if row and forcedGrade then
+			row.grade = math.clamp(math.floor(forcedGrade), 1, #Config.gradeNames)
+			row.gradeName = SharedMining.gradeName(row.grade)
+			row.label = "Tier " .. row.tier .. " core (" .. row.gradeName .. ")"
+		end
 	end)
 	if not row then
 		row = { tier = if kind == "tier2" then 2 else 1, gradeName = "I", fromKind = kind, label = tier .. " core" }
@@ -378,7 +385,8 @@ end
 
 local function popCore(seam: Model, player: Player, tier: string)
 	local pivot = seam:GetPivot()
-	local core = spawnCore(pivot * CFrame.new(0, 0.5, 1.2), player, tier)
+	local shown = seam:GetAttribute("Grade")
+	local core = spawnCore(pivot * CFrame.new(0, 0.5, 1.2), player, tier, if type(shown) == "number" then shown else nil)
 	local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
 	local pop = remotes and remotes:FindFirstChild("CorePop")
 	if pop then

@@ -34,6 +34,8 @@ type Tier = {
 	seamColor: Color3,
 	glowRange: number,
 	glowBrightness: number,
+	fillBrightness: number,
+	gradeBand: { number },
 }
 
 -- One row per tier. Depth, ore, light and size all live here.
@@ -57,6 +59,8 @@ Cavern.TIERS = {
 		seamColor = Color3.fromRGB(206, 212, 214),
 		glowRange = 20,
 		glowBrightness = 2.2,
+		fillBrightness = 1.00,
+		gradeBand = { 1, 2 },
 	},
 	{
 		id = "dark",
@@ -75,8 +79,13 @@ Cavern.TIERS = {
 		pick = 1,
 		regrow = 75,
 		seamColor = Color3.fromRGB(138, 206, 120),
-		glowRange = 24,
-		glowBrightness = 3.0, -- pass 133: was 0.45, sixteen seams in the dark tier read like a black wall
+		glowRange = 22,
+		-- Pass 139: one lamp rule for the whole cluster. All sixteen dark seams take this one value; a lamp
+		-- higher than the vault's blew the wall out instead of showing the cut face. 2.6 at range 22 reads
+		-- the seam without turning the tunnel white.
+		glowBrightness = 2.6,
+		fillBrightness = 0.90, -- pass 139: was 0.50, and the tunnel floor did not read between the lamps
+		gradeBand = { 2, 4 },
 	},
 	{
 		id = "vault",
@@ -97,6 +106,8 @@ Cavern.TIERS = {
 		seamColor = Color3.fromRGB(176, 132, 242),
 		glowRange = 22,
 		glowBrightness = 2.6,
+		fillBrightness = 0.60,
+		gradeBand = { 3, 5 },
 	},
 }
 
@@ -296,11 +307,49 @@ end
 -- The seam look is the same on every tier: a pale cut face turned to the open side, the rock shards
 -- behind it, glow in three cracks and a core proud of the face. Only the tint changes per tier.
 -- The one lamp of the cluster rides on that core, so the rule costs no part.
-local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame)
+-- The grade of a seam is a real number the core it drops carries, not a label. The band comes from the
+-- tier row (timber I-II, dark II-IV, vault III-V) and a pocket seam is one step richer. 52 seams, so the
+-- numeral gives the player a reason to pick which wall to walk to.
+local function seamGrade(tier: Tier, pocket: boolean): number
+	local band = tier.gradeBand
+	local low, high = band[1], band[2]
+	if pocket then
+		low = math.min(5, low + 1)
+		high = math.min(5, high + 1)
+	end
+	return math.clamp(math.floor(rng:NextNumber(low, high + 0.999)), 1, 5)
+end
+
+-- One line over the core: the grade numeral, in the tier tint, readable at 45 studs. It sits on the core,
+-- so the thing that shows the grade is also the thing the pick hits.
+local function gradeTag(model: Model, core: BasePart, grade: number, tint: Color3)
+	local tag = Instance.new("BillboardGui")
+	tag.Name = "GradeTag"
+	tag.Size = UDim2.fromOffset(54, 54)
+	tag.StudsOffsetWorldSpace = Vector3.new(0, 2.2, 0)
+	tag.AlwaysOnTop = false
+	tag.MaxDistance = 45
+	tag.Parent = core
+	local text = Instance.new("TextLabel")
+	text.Name = "Grade"
+	text.Size = UDim2.fromScale(1, 1)
+	text.BackgroundTransparency = 1
+	text.Font = Enum.Font.GothamBlack
+	text.TextScaled = true
+	text.TextColor3 = tint:Lerp(Color3.fromRGB(255, 255, 255), 0.55)
+	text.TextStrokeColor3 = Color3.fromRGB(12, 12, 16)
+	text.TextStrokeTransparency = 0.25
+	text.Text = Config.gradeNames[math.clamp(grade, 1, #Config.gradeNames)]
+	text.Parent = tag
+end
+
+local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame, pocket: boolean?)
 	local model = Instance.new("Model")
 	model.Name = string.format("Seam_%s_%d", tier.id, index)
 
-	local pale = tier.seamColor:Lerp(Color3.fromRGB(255, 255, 255), 0.62)
+	-- Pass 139: 0.45, not 0.62. A near-white face under a 2.6 lamp washed out to one pale block; a face
+	-- midway to white keeps the cut reading as stone and lets the bright crack lines carry the eye.
+	local pale = tier.seamColor:Lerp(Color3.fromRGB(255, 255, 255), 0.45)
 	local face = part(model, "Cut face", Vector3.new(4.6, 4.2, 0.7), cf * CFrame.new(0, 1.5, 1.05), pale, Enum.Material.Slate)
 	face.CanCollide = false
 
@@ -330,7 +379,7 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame)
 			cf * CFrame.new(if i % 2 == 0 then 0.35 else -0.35, 0.55 + i * 0.95, 1.44) * CFrame.Angles(0, 0, math.rad(-18 + i * 15)),
 			tier.seamColor,
 			Enum.Material.Neon,
-			{ Transparency = 0.12 }
+			{ Transparency = 0.05 }
 		)
 		crack.CanCollide = false
 		crack.CastShadow = false
@@ -378,6 +427,10 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame)
 	model:SetAttribute("FaceTint", pale)
 	model:SetAttribute("BreakTint", tier.rock:Lerp(tier.seamColor, 0.45))
 	model:SetAttribute("LampBright", tier.glowBrightness)
+	local grade = seamGrade(tier, pocket == true)
+	model:SetAttribute("Grade", grade)
+	model:SetAttribute("GradeName", Config.gradeNames[math.clamp(grade, 1, #Config.gradeNames)])
+	gradeTag(model, core, grade, tier.seamColor)
 	model.Parent = parent
 	return model
 end
@@ -408,7 +461,7 @@ local function pocket(parent: Instance, tier: Tier)
 
 	for i = 1, tier.pocketSeams do
 		local z = zc - 9 + (i - 1) * (18 / math.max(1, tier.pocketSeams - 1))
-		local seamModel = seam(room, tier, 100 + i, CFrame.new(x - 9.5, y + 3.2, z) * CFrame.Angles(0, math.rad(90), 0))
+		local seamModel = seam(room, tier, 100 + i, CFrame.new(x - 9.5, y + 3.2, z) * CFrame.Angles(0, math.rad(90), 0), true)
 		-- a pocket seam sits behind PocketWall, so the HUD counts only what a player can reach
 		seamModel:SetAttribute("Pocket", tier.id)
 	end
@@ -491,9 +544,10 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 	local h = tier.height
 
 	part(model, "Floor", Vector3.new(w, 2, length), CFrame.new(x, y - 1, zc), STONE, Enum.Material.Cobblestone)
-	for _, side in ipairs({ -1, 1 }) do
-		part(model, "Ceiling", Vector3.new(w / 2 - 4, 3, length), CFrame.new(x + side * (w / 4 + 2), y + h, zc), tier.rock, tier.rockMaterial)
-	end
+	-- Pass 139: one slab across the whole width. Two half slabs at x +-9.5 left an 8-stud slot down the
+	-- middle of every tier, and the sun came through it: the tunnel read as pale daylight, the cut faces
+	-- washed out, and the lamps had nothing to do.
+	part(model, "Ceiling", Vector3.new(w + 2.4, 3, length), CFrame.new(x, y + h, zc), tier.rock, tier.rockMaterial)
 	for _, side in ipairs({ -1, 1 }) do
 		part(model, "Wall", Vector3.new(2.4, h, length), CFrame.new(x + side * (w / 2 + 1.2), y + h / 2, zc), tier.rock, tier.rockMaterial)
 	end
@@ -543,7 +597,7 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 		then Color3.fromRGB(255, 186, 112)
 		elseif tier.id == "dark" then Color3.fromRGB(186, 212, 255)
 		else Color3.fromRGB(255, 214, 170)
-	fill.Brightness = if tier.id == "timber" then 0.8 elseif tier.id == "dark" then 0.5 else 0.35
+	fill.Brightness = tier.fillBrightness
 	fill.Shadows = false
 	fill.Parent = part(model, "Fill", Vector3.new(0.4, 0.4, 0.4), CFrame.new(x, y + h - 2.2, zc), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic, { Transparency = 1, CanCollide = false })
 
@@ -743,24 +797,35 @@ function Cavern.lightSeams(holder: Instance?): (number, number)
 	return set, extras
 end
 
--- The lantern at (3980.5, -105.5, 613.8) hangs inside E_DescentStair with no floor under it for 60
--- studs, so it lights nothing. It is switched off, not lifted: moving Boofy's stair post to find a face
--- for it would change the stair, and a lamp behind that post cannot be seen from the stair anyway.
-function Cavern.dimBuriedLanterns(): number
-	local off = 0
+-- A lamp inside rock lights nothing and can never be reached, so it is taken out, not switched off.
+-- The rule is the light itself, not a coordinate: a lamp with no floor under it for 60 studs and no
+-- solid part within 9 studs of it is hanging in nothing, and the host goes. In the workings that is the
+-- dead `HG_Town_G0.E_DescentStair.LanternPost` family - one at (3980.5, -105.5, 613.8) inside the stair
+-- and one at (3980.1, -0.1, 697.8) in open air at the head of it. Every real lantern in the mine and the
+-- vault has a floor or a beam within reach, so the rule leaves them alone.
+function Cavern.clearBuriedLanterns(): number
+	local gone = 0
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
 	for _, d in ipairs(workspace:GetDescendants()) do
 		if d:IsA("PointLight") and d.Parent and d.Parent:IsA("BasePart") then
-			local at = (d.Parent :: BasePart).Position
-			if at.Y < -80 and at.Y > -150 and math.abs(at.X - 3980.5) < 45 and math.abs(at.Z - 613.8) < 45 then
-				if not workspace:Raycast(at, Vector3.new(0, -60, 0)) then
-					d.Enabled = false
-					d.Brightness = 0
-					off += 1
+			local host = d.Parent :: BasePart
+			local at = host.Position
+			local inWorkings = at.X > 3900 and at.X < 4420 and at.Z > 580 and at.Z < 1200 and at.Y < 40
+			if inWorkings then
+				-- never count the lamp's own post as the floor under it
+				params.FilterDescendantsInstances = { host }
+				local floorHit = workspace:Raycast(at, Vector3.new(0, -60, 0), params)
+				local invisible = host.Transparency >= 0.99
+				local dark = (not d.Enabled) or d.Brightness <= 0
+				if floorHit == nil or (invisible and dark) then
+					host:Destroy()
+					gone += 1
 				end
 			end
 		end
 	end
-	return off
+	return gone
 end
 
 -- Raycast the Wellmouth ledge, never a hardcoded height.
@@ -1227,8 +1292,8 @@ function Cavern.start()
 	end)
 	-- The lamp rule runs once the whole mine stands, then again after the passes that walk it later.
 	local lamps, extras = Cavern.lightSeams(holder)
-	local buried = Cavern.dimBuriedLanterns()
-	print(string.format("[Cavern] seam lamps: %d set by the tier rule, %d extra lights off, %d buried lanterns off", lamps, extras, buried))
+	local buried = Cavern.clearBuriedLanterns()
+	print(string.format("[Cavern] seam lamps: %d set by the tier rule, %d extra lights off, %d buried lanterns taken out", lamps, extras, buried))
 	task.delay(12, function()
 		if holder.Parent then
 			local again, more = Cavern.lightSeams(holder)

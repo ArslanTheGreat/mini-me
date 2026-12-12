@@ -3,6 +3,58 @@
 Place: universe 10783977372, place 102583151469622. Every pass prints `game.GameId` (must be
 10783977372) and the Workspace BasePart count.
 
+## Pass 139 state — the mine reads, and the cave belongs to the player in it
+
+Saved as BETA **v356** under the lock; not published. Pushed to the place: `Shared/CaveLight`,
+`BetaServer/VillageCavern`, `HoleGrid`, `PhysicalMining`, `ZoneLight`,
+`BetaClient/UndergroundLight`.
+
+**What was actually wrong with the mine.** Two causes, both outside the light values:
+
+1. `HG_HoleGrid` (pass 82) had a `shard` row at y -62 and a `vault` row at y -113. Both sit inside
+the tunnels, 13 and 5 studs above the real floors, so every 12 x 12 slab it made became a false
+floor across the dark tier and the vault. Live count of those slabs inside the mine: **0** after
+the fix.
+2. Every tier's ceiling was two half slabs at x +-9.5 with an 8-stud slot down the middle, so the
+sun came straight into the tunnel. Each tier is now one slab at `w + 2.4` wide.
+
+**The light, and it is the player's own.** Three named areas - `LightZone_Mine`, `LightZone_Vault`,
+`LightZone_DeepHall` - each a box measured from the built parts, the smallest one wins, and a
+0.4 s fade. `UndergroundLight` is the one client writer of Lighting; `ZoneLight` writes no colour
+and only holds the surface clock while someone is underground. Measured in one Play, on the client:
+
+| area | brightness | ambient | outdoor | fog | fog range | clock |
+| --- | --- | --- | --- | --- | --- | --- |
+| LightZone_Mine | 0.45 | 34/34/42 | 30/30/38 | 58/60/70 | 0..260 | 14.0 |
+| LightZone_Vault | 0.30 | 26/22/36 | 22/20/32 | 20/20/28 | 6..120 | 15.0 |
+| LightZone_DeepHall | 0.50 | 40/34/30 | 34/30/28 | 48/44/40 | 0..200 | 14.5 |
+| surface, after leaving | 2.20 | 85/78/76 | 188/165/144 | 156/144/132 | 0..1200 | 8.58 |
+
+The last row is the proof that the town keeps its own day cycle: the surface values came back
+unchanged. The lamp rule is one value per cluster: dark **2.6 / range 22 x16**, timber 2.2/20 x13,
+vault 2.6/22 x20, village 2.2/20 x3. The dark tier's fill went 0.50 to 0.90, timber 0.80 to 1.00,
+vault 0.35 to 0.60.
+
+**A seam reads at a glance.** 52 seams under `BETA_Nodes` (timber 13, dark 16, vault 20, village 3),
+every one with a `GradeTag`: one line, the numeral only. Grades spread I 6, II 11, III 12, IV 13,
+V 10; `Seam_dark_1` reads **III**. The core a break pops carries that same number, so the numeral
+on the wall is the numeral in the bag. The cut face went from 0.62 to 0.45 toward white so it stops
+blending into the pale wash, and the three crack lines went to 0.05 transparency.
+
+**The dead lantern.** Two, not one: (3980.5, -105.5, 613.8) inside `E_DescentStair` and
+(3980.1, -0.1, 697.8) in open air at its head. Both `LanternPost` hosts were invisible 1.5 x 12
+posts with a 26-stud light off. `Cavern.clearBuriedLanterns` now takes the host out, and the boot
+log says **2 buried lanterns taken out**, 0 lights left in either box.
+
+**Dust and sound on the contact frame.** Unchanged from pass 137 and checked again: one strike on
+`Seam_dark_3` took it from `MineStr` 2 to 3, stage 3, and `MineAir` went `emits` 3 to 4 and
+`played` 3 to 4 in the same call. The client fires that call from the impact frame (7, 0.2333 s).
+
+**What this pass could not show.** The only capture path in this Studio renders with its own
+fixed light: setting the client's `Brightness` to 0 and its `ClockTime` to 0 changed a capture by
+3/255, so a still cannot show the cave's darkness. The stills in `captures/p139` show the tiers,
+the closed ceiling, the seam lines and the grade tag, and nothing about the light.
+
 ## Pass 45 state — the bible sweep
 
 `BetaServer/BibleSweep` runs last. It audits the whole place, fixes it, then audits again.

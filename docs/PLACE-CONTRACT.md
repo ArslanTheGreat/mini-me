@@ -53,3 +53,20 @@ suite.
 The four place rows turned `locked` in pass 136, when the source the place has run since pass 132
 was written back into `src`. The mouth row moved from 7.35 to **7.50**: the lamp that hangs
 over the walk left 7.50 studs of headroom, and the lintel chip above it leaves 8.50.
+
+## The cave light, locked by the owner in pass 139
+
+These are rules, not numbers in the table above, and they are not ours to change:
+
+- A cave is dark **on the screen of the player who is in it**. One player in a cave must not darken
+  anyone else.
+- The areas have **names**: `LightZone_Mine`, `LightZone_Vault`, `LightZone_DeepHall`. An area is a
+  box measured from the built parts. **Smallest area wins.** A height is never an area.
+- Every change of area **fades over 0.4 s** (`CaveLight.FADE`).
+- The **town keeps its own day cycle**. `DayCycle` is the only server writer of the surface, and it
+  takes the light back when the last player leaves the workings.
+- `src/client/UndergroundLight.luau` is the **only client file allowed to write Lighting**.
+  `scripts/test/test_lighting_writers.py` fails on a second one.
+- One lamp value per seam cluster, from the tier row: timber 2.2/20, dark 2.6/22, vault 2.6/22.
+  A seam may never be lit at a different number from its cluster. No light may sit inside rock:
+  `Cavern.clearBuriedLanterns` takes the host out.
