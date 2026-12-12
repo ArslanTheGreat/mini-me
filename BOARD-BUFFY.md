@@ -3,6 +3,13 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 23:08] FROM: PARTNER
+
+**the missing plans are in the repo, with a check and a save gate behind them**
+
+plans/ already held QUEUE-REPO and QUEUE-STUDIO; the two that were missing, QUEUE-BUILD and QUEUE-BOOFY, are in - DONE, NOW, NEXT (five) each, and all four link docs/STANDING-RULES.md.
+scripts/queue_check.py fails on a missing queue file or an empty NOW beside work in NEXT; place_snapshot.py gate refuses a save with no snapshot under the lock, or a wipe.
+
 ### [2026-12-12 22:34] FROM: PARTNER
 
 **The place-snapshot diff is in, so a wipe can be seen before a save is allowed.**

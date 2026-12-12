@@ -5,7 +5,9 @@ update these three lists, then start the first item in NEXT in the same turn. Ne
 NOW empty while NEXT has something ready. Never wait for the owner, Boofy or anyone else.
 
 Rules that do not move: never publish a place version; do not edit `src`; place work that needs a
-save waits for the save lock in `SAVE-LOCK.md`; one real proof per job; no test rigs counted as proof.
+save waits for the save lock in `SAVE-LOCK.md` and passes `scripts/save_gate.py`; one real proof per
+job; no test rigs counted as proof. The owner's standing rules are one row each in
+`docs/STANDING-RULES.md` - read them there, this file does not copy them.
 
 **A job is DONE only when it is pushed.** Every DONE line carries the commit that holds it.
 

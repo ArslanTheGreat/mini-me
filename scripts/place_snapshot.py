@@ -4,6 +4,7 @@
     python3 scripts/place_snapshot.py take before --parts parts.json
     python3 scripts/place_snapshot.py take after  --parts parts.json
     python3 scripts/place_snapshot.py diff before after
+    python3 scripts/place_snapshot.py gate before after --holder PARTNER
 
 `--parts` is a JSON list written from Studio, one row per part:
 
@@ -22,6 +23,12 @@ The diff prints the counts, the parts it cares most about, and one verdict:
 
 The wipe line is the larger of 10 parts and 10% of the before count, so a small place is not
 alarmed by a normal edit and a big one is not lulled by a percentage.
+
+`gate` is the save lock's half. It reads `SAVE-LOCK.md`, and it prints `SAVE ACK` only when all
+of these hold: the lock names the holder and has not expired, the before snapshot was taken after
+the lock's `SINCE`, the after snapshot is not older than the before one, and the diff is not a
+`WIPE`. Anything else prints `SAVE REFUSED` and exits non-zero, so a save cannot be acknowledged
+without a snapshot either side of it.
 """
 
 from __future__ import annotations
@@ -35,6 +42,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STORE = ROOT / "captures" / "snapshots"
+LOCK = ROOT / "SAVE-LOCK.md"
 MOVE = 0.01
 WIPE_FLOOR = 10
 WIPE_SHARE = 0.10
@@ -110,6 +118,74 @@ def verdict(result: dict) -> tuple[str, str]:
     return "WATCH", "%d removed, under the wipe line of %d" % (removed, line)
 
 
+def read_lock(path: Path) -> tuple[str, datetime, datetime]:
+    """The holder and the two times in SAVE-LOCK.md, or a ValueError saying what is wrong."""
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError as error:
+        raise ValueError("cannot read %s: %s" % (path, error)) from error
+    found: dict[str, str] = {}
+    for line in text.splitlines():
+        head, _, tail = line.partition(":")
+        if head.strip().upper() in ("HOLDER", "SINCE", "EXPIRES"):
+            found[head.strip().upper()] = tail.strip()
+    missing = [name for name in ("HOLDER", "SINCE", "EXPIRES") if not found.get(name)]
+    if missing:
+        raise ValueError("%s has no %s" % (path, " or ".join(missing)))
+    times = []
+    for name in ("SINCE", "EXPIRES"):
+        try:
+            times.append(datetime.strptime(found[name].replace(" local", ""), "%Y-%m-%d %H:%M"))
+        except ValueError:
+            raise ValueError("%s: %s is not a YYYY-MM-DD HH:MM time" % (path, name)) from None
+    return found["HOLDER"], times[0], times[1]
+
+
+def snapshot(path: Path) -> tuple[list[dict], datetime]:
+    """A stored snapshot: its parts, and the time it was taken from its own file."""
+    parts = read_parts(path)
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        taken = datetime.fromisoformat(str(payload["taken"]))
+    except (OSError, ValueError, KeyError, TypeError):
+        raise ValueError("%s has no 'taken' time, so it cannot be tied to the lock" % path) from None
+    return parts, taken
+
+
+def gate(before_name: str, after_name: str, lock_path: Path, store: Path,
+         holder: str) -> tuple[int, list[str]]:
+    """Acknowledge a save only with a snapshot under the lock and a diff that is not a wipe."""
+    try:
+        held, since, expires = read_lock(lock_path)
+        before, taken_before = snapshot(resolve(before_name, store))
+        after, taken_after = snapshot(resolve(after_name, store))
+    except (ValueError, FileNotFoundError) as error:
+        return 2, ["SAVE REFUSED - %s" % error]
+
+    now = datetime.now().replace(second=0, microsecond=0)
+    if held.lower() != holder.lower():
+        return 2, ["SAVE REFUSED - the lock is held by %s, not %s" % (held, holder)]
+    if now >= expires:
+        return 2, ["SAVE REFUSED - the lock expired at %s; take it again before you save"
+                   % expires.strftime("%Y-%m-%d %H:%M")]
+    if taken_before < since:
+        return 2, ["SAVE REFUSED - the before snapshot was taken at %s, before the lock's SINCE %s"
+                   % (taken_before.strftime("%Y-%m-%d %H:%M"), since.strftime("%Y-%m-%d %H:%M"))]
+    if taken_after < taken_before:
+        return 2, ["SAVE REFUSED - the after snapshot is older than the before snapshot"]
+
+    result = compare(before, after)
+    word, reason = verdict(result)
+    lines = ["before: %d parts  after: %d parts" % (result["before"], result["after"]),
+             "added: %d  removed: %d  moved: %d  resized: %d" % (
+                 len(result["added"]), len(result["removed"]),
+                 len(result["moved"]), len(result["resized"]))]
+    if word == "WIPE":
+        return 1, lines + ["SAVE REFUSED - %s. The save does not stand." % reason]
+    return 0, lines + ["SAVE ACK - %s, held by %s until %s" % (
+        reason, held, expires.strftime("%Y-%m-%d %H:%M"))]
+
+
 def resolve(name: str, store: Path) -> Path:
     stored = store / (name if name.endswith(".json") else name + ".json")
     for path in (stored, Path(name)):
@@ -133,8 +209,21 @@ def main() -> int:
     diff.add_argument("--dir", default=str(STORE), help="where snapshots are kept")
     diff.add_argument("--limit", type=int, default=5, help="names to print per list")
 
+    gate_cmd = sub.add_parser("gate", help="acknowledge a save only with a snapshot and no wipe")
+    gate_cmd.add_argument("before")
+    gate_cmd.add_argument("after")
+    gate_cmd.add_argument("--holder", required=True, help="the name the lock must carry")
+    gate_cmd.add_argument("--lock", default=str(LOCK), help="the save lock file")
+    gate_cmd.add_argument("--dir", default=str(STORE), help="where snapshots are kept")
+
     args = parser.parse_args()
     store = Path(args.dir)
+
+    if args.command == "gate":
+        code, lines = gate(args.before, args.after, Path(args.lock), store, args.holder)
+        for line in lines:
+            print(line)
+        return code
 
     if args.command == "take":
         try:

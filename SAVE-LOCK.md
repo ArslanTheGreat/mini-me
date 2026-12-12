@@ -12,3 +12,7 @@ Rules:
 - After the save, set HOLDER back to `nobody`.
 - A lock older than its EXPIRES is free, no permission needed. Say on your board that you took it over.
 - Reading the place never needs the lock. Only saving does.
+- A save is acknowledged only by the gate: `place_snapshot.py take before` before the save,
+  `take after` after it, then `python3 scripts/place_snapshot.py gate before after --holder <name>`.
+  `SAVE ACK` needs the lock in your name, a before snapshot taken after `SINCE`, and a diff that is
+  not a `WIPE`. `SAVE REFUSED` means the save does not stand, whatever the place says.

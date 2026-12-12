@@ -7,6 +7,9 @@ runs the tool the way a save gate runs it: real files, real exit code, no mocks.
 - a part moved is reported and is still SAFE;
 - one part lost of forty is WATCH, and twenty of forty is WIPE with exit 1;
 - a parts export with a nameless part is refused with exit 2.
+
+`gate` is the save lock's half: `SAVE ACK` only with the lock in your name, a before snapshot
+taken after its `SINCE`, and a diff that is not a wipe.
 """
 from __future__ import annotations
 
@@ -15,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -118,6 +122,88 @@ class PlaceSnapshot(unittest.TestCase):
         done = self.diff(after="nowhere")
         self.assertEqual(2, done.returncode)
         self.assertIn("no snapshot called nowhere", done.stderr)
+
+    # The save lock's half.
+
+    def lock(self, holder: str = "PARTNER", since: int = -5, expires: int = 15) -> Path:
+        now = datetime.now()
+        path = self.dir / "SAVE-LOCK.md"
+        path.write_text(
+            "HOLDER: %s\nSINCE: %s local\nEXPIRES: %s local\nNOTE: test\n" % (
+                holder,
+                (now + timedelta(minutes=since)).strftime("%Y-%m-%d %H:%M"),
+                (now + timedelta(minutes=expires)).strftime("%Y-%m-%d %H:%M")),
+            encoding="utf-8")
+        return path
+
+    def store(self, name: str, rows: list[dict], taken: str | None = None) -> None:
+        payload = {"taken": taken or datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
+                   "count": len(rows), "parts": rows}
+        (self.dir / (name + ".json")).write_text(json.dumps(payload), encoding="utf-8")
+
+    def gate(self, before: str = "before", after: str = "after",
+             holder: str = "PARTNER") -> subprocess.CompletedProcess:
+        return run("gate", before, after, "--holder", holder,
+                   "--lock", str(self.dir / "SAVE-LOCK.md"), "--dir", str(self.dir))
+
+    def test_the_gate_acknowledges_a_clean_save(self) -> None:
+        self.lock()
+        self.take("before", parts(40))
+        self.store("after", parts(40))
+        done = self.gate()
+        self.assertEqual(0, done.returncode, done.stdout)
+        self.assertIn("SAVE ACK", done.stdout)
+        self.assertIn("nothing removed", done.stdout)
+
+    def test_the_gate_refuses_a_wipe(self) -> None:
+        self.lock()
+        self.take("before", parts(40))
+        self.store("after", parts(40)[20:])
+        done = self.gate()
+        self.assertEqual(1, done.returncode)
+        self.assertIn("SAVE REFUSED", done.stdout)
+        self.assertIn("The save does not stand", done.stdout)
+
+    def test_the_gate_watches_a_small_removal(self) -> None:
+        self.lock()
+        self.take("before", parts(40))
+        self.store("after", parts(40)[1:])
+        done = self.gate()
+        self.assertEqual(0, done.returncode, done.stdout)
+        self.assertIn("SAVE ACK", done.stdout)
+        self.assertIn("under the wipe line", done.stdout)
+
+    def test_the_gate_refuses_a_lock_in_another_name(self) -> None:
+        self.lock(holder="BOOFY")
+        self.take("before", parts(40))
+        self.store("after", parts(40))
+        done = self.gate()
+        self.assertEqual(2, done.returncode)
+        self.assertIn("held by BOOFY, not PARTNER", done.stdout)
+
+    def test_the_gate_refuses_an_expired_lock(self) -> None:
+        self.lock(expires=-1)
+        self.take("before", parts(40))
+        self.store("after", parts(40))
+        done = self.gate()
+        self.assertEqual(2, done.returncode)
+        self.assertIn("the lock expired", done.stdout)
+
+    def test_the_gate_refuses_a_snapshot_from_before_the_lock(self) -> None:
+        self.lock()
+        self.store("before", parts(40), taken="2026-01-01T00:00:00")
+        self.store("after", parts(40))
+        done = self.gate()
+        self.assertEqual(2, done.returncode)
+        self.assertIn("before the lock's SINCE", done.stdout)
+
+    def test_the_gate_refuses_snapshots_with_no_time(self) -> None:
+        self.lock()
+        (self.dir / "before.json").write_text(json.dumps(parts(40)), encoding="utf-8")
+        self.store("after", parts(40))
+        done = self.gate()
+        self.assertEqual(2, done.returncode)
+        self.assertIn("has no 'taken' time", done.stdout)
 
 
 if __name__ == "__main__":
