@@ -1,0 +1,21 @@
+{
+  "note": "Paths that must be in the BETA place before anyone saves it. Ours are the travel doors; Boofy's are listed so a save on either side cannot drop them. A * matches the rest of one name, a ** skips any number of folders, and at least one match must exist. That is how Boofy's pads are found whether they sit loose in Workspace or inside a folder. Checked with: python3 tools/place_manifest.py check <session>",
+  "ours": [
+    "Workspace/HG_TravelDoors",
+    "Workspace/HG_TravelDoors/Door_HollowLanterns",
+    "Workspace/HG_TravelDoors/Door_LostMeridian",
+    "ServerScriptService/TravelDoors",
+    "StarterPlayer/StarterPlayerScripts/TravelDoorsClient",
+    "ReplicatedStorage/Shared/Config"
+  ],
+  "boofy": [
+    "Workspace/HG_Ores",
+    "Workspace/HG_TownFloorPatch_*",
+    "Workspace/HG_MarketStairKerb",
+    "Workspace/HG_PromenadePocketFill",
+    "Workspace/HG_GateTerrace",
+    "ServerScriptService/HG_Warp",
+    "ServerScriptService/NeckGuard",
+    "Workspace/**/HG_Warp_*"
+  ]
+}
