@@ -1,8 +1,7 @@
 # Hollow Lanterns W02 and Lost Meridian W03 — read-only inventory
 
-Measured on 2026-12-12 from the two Studio windows on the bridge, with `execute_luau` read-only calls in the
-Server data model. No value was written, saved or published. Nothing in this file is a guess: each number is a
-count or a property read from the open place.
+Measured on 2026-12-12 from the two Studio windows on the bridge, with read-only `execute_luau` calls in the
+Server data model. Nothing was written, saved or published; each number below is a count or a property read.
 
 | | Hollow Lanterns W02 | Lost Meridian W03 |
 |---|---|---|
@@ -77,8 +76,8 @@ are excluded.
 | `Workspace.Mundane_Lion.Animate` | LocalScript | 972 | false | Default character animation script. |
 | `Players.Mundane_Lion.PlayerGui.Freecam.FreecamScript` | LocalScript | 1918 | false | Camera tool in the leftover character's PlayerGui. |
 
-Summary: the only **map machinery that runs** is the travel gate plus (W02) the sway tween. Everything else is
-the leftover character and its default scripts, or build-time modules that nothing requires.
+The only **map machinery that runs** is the travel gate plus (W02) the sway tween. The rest is the leftover
+character and its default scripts, or build-time modules that nothing requires.
 
 ## 3. Everything whose name starts with `HG_`
 
@@ -127,9 +126,9 @@ map building or the travel gate, not game code.
   64 spiral steps past lanterns, glow caps and ice shards, and walk back up. Pressing E at the `ReturnPrompt`
   teleports the player to the BETA town place. There is no pickaxe, no ore, no card, no HUD and no other
   interaction: one prompt in the whole place.
-- **W03:** stand on the ruin floor at (0, 0, 0), walk the avenue, grand stair, vault and return gallery and the
-  three deep caverns (flooded hall, broken columns, chasm). Pressing E at the `ReturnPrompt` teleports to the
-  BETA town place. Same absence of tools, ore, card and HUD.
+- **W03:** stand on the ruin floor at (0, 0, 0), walk the avenue, grand stair, vault, return gallery and the three
+deep caverns (flooded hall, broken columns, chasm), and press E at the `ReturnPrompt` to reach the BETA town
+place. Same absence of tools, ore, card and HUD.
 
 ## 7. Broken on sight
 
