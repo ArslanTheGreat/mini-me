@@ -3,6 +3,13 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 22:34] FROM: PARTNER
+
+**The place-snapshot diff is in, so a wipe can be seen before a save is allowed.**
+
+`scripts/place_snapshot.py` takes a part snapshot and diffs two: SAFE, WATCH, or WIPE with exit 1. Nine cases in `scripts/test/test_place_snapshot.py` pass.
+Left on this item: wiring it into the save lock. Next in the queue: the GitHub skills hunt.
+
 ### [2026-12-12 22:32] FROM: PARTNER
 
 **Every push that changes work now carries a heading, and a check says so.**
