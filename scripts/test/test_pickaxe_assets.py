@@ -131,14 +131,52 @@ class SwingTest(unittest.TestCase):
         self.assertIn("PickaxeSwing.HITSTOP_FRAMES = 4", self.src)
         self.assertIn("PickaxeSwing.HOLD_FRAMES = 5", self.src)
 
-    def test_the_grip_weld_carries_the_whole_arc(self) -> None:
-        self.assertIn("record.weld.C0 = record.rest * PickaxeSwing.offset(pose)", self.src)
+    def test_the_arm_carries_the_whole_arc(self) -> None:
+        # pass 140: the shoulder is the swing. R15 here joints it with an AnimationConstraint,
+        # whose Transform is the channel the Animator writes, so the pitch goes there.
+        self.assertIn('PickaxeSwing.ARM_JOINT = "RightShoulder"', self.src)
+        self.assertIn("local function shoulderOf(character)", self.src)
+        self.assertIn('joint.ClassName == "AnimationConstraint" or joint:IsA("Motor6D")', self.src)
+        self.assertIn("PickaxeSwing.ARM_SIGN = -1", self.src)
+        # measured in Play: +74 lifts the hand to 2.22 studs over the torso, -84 drops it below the hips
+        self.assertIn("chamber -74 becomes an arm pitch of +74", self.src)
+        self.assertIn("target = state.armBase * CFrame.Angles(math.rad(applied), 0, 0)", self.src)
+        self.assertIn("joint.Transform = target", self.src)
         self.assertNotIn("math.clamp(pose.pitch", self.src, "the whole pose goes on the weld")
         arc = re.search(r"swing = \{ chamber = (-?\d+), contact = (-?\d+), hold = (-?\d+)", self.src)
         self.assertIsNotNone(arc, "the swing arc")
         chamber, contact = int(arc.group(1)), int(arc.group(2))
         self.assertGreaterEqual(abs(chamber), 60, "the chamber must read against the idle")
-        self.assertGreaterEqual(contact - chamber, 120, "the tool must travel a long arc")
+        self.assertGreaterEqual(contact - chamber, 120, "the arm must travel a long arc")
+
+    def test_the_tool_stays_welded_to_the_hand(self) -> None:
+        # the arm branch keeps the grip weld at its rest value: a weld is rigid, so the tool cannot lag
+        self.assertIn("-- and the tool stays welded to the hand at its rest grip", self.src)
+        self.assertIn("record.weld.C0 = record.rest", self.src)
+        # the weld only carries an arc on a rig with no shoulder joint
+        self.assertIn("record.weld.C0 = if done then record.rest else record.rest * PickaxeSwing.offset(pose)", self.src)
+
+    def test_the_arm_returns_to_the_idle_pose_and_cannot_drift(self) -> None:
+        # the base pose is captured once, never re-read, so the swing cannot stack a rotation on itself
+        self.assertIn("if not state.armBase then\n\t\tstate.armBase = current\n\tend", self.src)
+        # and the last frame writes that base back, once: the target is the base when the swing is done
+        self.assertIn("local target = state.armBase", self.src)
+        self.assertIn("if not done then", self.src)
+        self.assertIn("local ok, err = pcall(function()", self.src)
+        # the return pose is the one recorded at equip, not a sample a swing could have moved
+        self.assertIn("local anchors = {} -- character -> CFrame", self.src)
+        self.assertIn("anchors[character] = PickaxeSwing.armPose(joint)", self.src)
+        self.assertIn("armBase = anchors[character]", self.src)
+        # proof attributes for the ten-in-a-row run
+        self.assertIn('character:SetAttribute("HG_ArmDrift"', self.src)
+        self.assertIn('character:SetAttribute("HG_ArmSwings", s.swings)', self.src)
+        self.assertIn('character:SetAttribute("HG_ToolLag", lag)', self.src)
+
+    def test_the_contact_still_can_be_parked_for_a_camera(self) -> None:
+        # proof only: HG_SwingHold stops the clock on the contact frame, the same way HG_SwingSlow slows it
+        self.assertIn('local function holdOn(character): boolean', self.src)
+        self.assertIn('player:GetAttribute("HG_SwingHold") == true', self.src)
+        self.assertIn("state.holdAt = if holdOn(character) then state.track.strike else nil", self.src)
 
     def test_the_contact_pose_holds_five_frames_with_four_of_stop(self) -> None:
         self.assertIn("{ t = impactAt, pitch = arc.contact, shift = arc.contactShift }", self.src)
@@ -171,7 +209,9 @@ class SwingTest(unittest.TestCase):
         self.assertIn('pcall(ToolOwn.equip, player, "pickaxe")', self.own)
 
     def test_one_loop_drives_every_character(self) -> None:
-        self.assertEqual(self.src.count("RunService.RenderStepped:Connect"), 1)
+        # pass 140: the loop runs in PreSimulation, the one phase where a shoulder Transform write is kept
+        self.assertEqual(self.src.count("RunService.PreSimulation:Connect"), 1)
+        self.assertNotIn("RunService.RenderStepped:Connect", self.src)
         self.assertIn("for character, state in pairs(active) do", self.src)
 
     def test_the_pose_turns_about_the_hand_and_shifts_a_little(self) -> None:

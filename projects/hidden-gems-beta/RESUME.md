@@ -1115,3 +1115,29 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - THE ROW IS GREEN: `bag-starts-closed` passes with "the bag hides before it reads the gems, and only the bag key shows it", and `exit-outside-tap` went green with the catcher. The other UI rows (width, close size, Escape, bag-key toggle, close clearance) are separate work and were left alone, so `test_ui_contract` still fails on them.
 - A SECOND CLIENT WAS NOT OBSERVED: this Studio has one player and `start_stop_play` has no player-count option. The panel is built by the same client code on every join and nothing shares it between players, but a real second join was not seen.
 - Saved as TeamCreate version 350. The lock is kept, as asked, until its 20-minute expiry. Nothing published.
+
+## PASS 140 - the arm swings (2026-12-12)
+
+The pickaxe swung alone for three passes. The R15 shoulder in this place is an `AnimationConstraint`
+(plus a `BallSocketConstraint`), and the comment that said a `Transform` write is reverted was half right:
+the value is stored, then the Animator's own evaluation wins before the joint is solved. What was missing
+was the phase. Measured in Play, on the game's client:
+
+- `RunService.PreSimulation`: the same -70 degree write lifts the right hand from y -0.954 to +0.549 in
+  torso space. `RenderStepped`, `Heartbeat`, `PostSimulation` and `BindToSimulation`: 0.000.
+- A runtime `KeyframeSequence` (server `RegisterKeyframeSequence`, client `Animator:LoadAnimation`, Action
+  priority) played at weight 1.00 and moved the arm 0.000 with a `Pose` named `RightShoulder` or
+  `RightUpperArm`. The engine docs say the pose name is the part name; it was not needed here.
+- The swing's own loop now runs in `PreSimulation`: it reads the shoulder `Transform` once, adds the pose
+  pitch, writes it back, and on the last frame writes the pose recorded at equip and stops.
+- `ARM_SIGN = -1` because the arm's local X pitch runs opposite to the grip arc: measured, +74 lifts the
+  hand to 2.200 over the torso centre and -84 drops it to -0.960, which is the blade over the shoulder at
+  the chamber and down at the seam on contact.
+- The `RightGrip` weld is held at its rest C0, so the tool is rigid with the hand: 0.000085 studs of
+  relative movement across a swing.
+- Ten swings, fast clock: hand 0.806 before and 0.806 after, arm drift 0.493 degrees, `HG_ArmRest` 0.206,
+  `HG_ArmDrift` 0.138. Shoulder angle 74.08 degrees at the windup, 83.83 to 84.23 at the contact.
+- Proof-only switches: `HG_SwingSlow` (already there) and `HG_SwingHold`, which parks the clock on the
+  contact frame and is re-read every frame so clearing it lets the swing finish.
+- Stills: the capture rig framed the wrong body or the wrong moment on most attempts and Play dropped to
+  Edit twice mid-run; `captures/p140/` holds the attempts. The numbers above are the proof.

@@ -20,25 +20,25 @@ them there; this file does not copy them. Never publish a place version. A save 
 | 2026-12-12 | Pass 137: our own swing arc on the grip weld, and no strike without a pickaxe in hand | `7d09a34` |
 | 2026-12-12 | Pass 132-135 written back to `src`, including the four road blockers: travel doors 8.00 clear, `Portal step` 0.30, mine mouth headroom 7.35, `Doors.start()` adopts a door that already exists | `cda8b36` |
 | 2026-12-12 | The place contract locked (`docs/PLACE-CONTRACT.md`) and the bag and pickaxe rows of the UI contract green | `7f6196f`, `2681121` |
+| 2026-12-12 | Pass 140: the arm swings. The `RightShoulder` AnimationConstraint carries the arc, written in `PreSimulation` (the only phase that holds: -70 deg lifts the hand from y -0.954 to +0.549 in torso space there, 0.000 from RenderStepped or Heartbeat). The `RightGrip` weld stays at rest so the tool cannot float. Ten swings: hand 0.806 before and after, drift 0.493 deg, windup 74.08 deg, contact 84.03 deg | `9cce652` |
 
 ## NOW
 
-**Fold the p140 NPC look into `src/server/TownDresser.luau`.** The studio side proved the look in
-Play: 11 people, six family palettes at 60/30/10, 11 skin tones, one signature piece each. The
-colours live in `plans/npc-look-p140.luau` in the shape of the `DRESS` table, and in
-`captures/p140/NPC-LOOK.md` with the numbers. Nothing was saved, so a restart throws the look away.
-Started 12 Dec 2026. First step: diff the `DRESS` keys in the plan file against `TownDresser.luau`
-and name the people the table does not cover.
+**Creature behaviour on W02 and W03**: walk, call, flee, and the lantern-fungus "shut the cap"
+signal. The four creature kinds are placed and nothing drives them yet. Started 12 Dec 2026, right
+after pass 140. First step: list the placed creature models and what each one is, then drive one
+walk, one call and one flee in Play before any of it is saved.
 
 ## NEXT
 
-1. **Reconcile `Config.nodes` with the place's 23 ore nodes.** The place count and the code table
+1. **Fold the p140 NPC look into `src/server/TownDresser.luau`** so the look survives a restart. Data in `plans/npc-look-p140.luau`; nothing was saved, so a restart throws it away.
+2. **Reconcile `Config.nodes` with the place's 23 ore nodes.** The place count and the code table
    must agree before grade letters can land, and W03 has no node in one of the two lists.
-2. **Triage the 340 `luau-lsp` findings**: 62 `LocalUnused` and 9 `LocalShadow` first, the 248
+3. **Triage the 340 `luau-lsp` findings**: 62 `LocalUnused` and 9 `LocalShadow` first, the 248
    `TypeError` last. The command and the counts are in `docs/SKILLS-HUNT.md`.
-3. **Rejoin persistence**: the DataStore path is written and guarded but has never run, because
+4. **Rejoin persistence**: the DataStore path is written and guarded but has never run, because
    Studio refuses API access. Prove it on a published test place, or record why it cannot run.
-4. **Draw calls and triangles**: the honest number is one minute of the owner's phone with the
+5. **Draw calls and triangles**: the honest number is one minute of the owner's phone with the
    performance overlay. Until then part count and render memory are what we have.
 ## PARKED - chibis, then the mine (owner's word)
 

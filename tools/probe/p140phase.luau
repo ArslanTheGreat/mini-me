@@ -1,0 +1,43 @@
+local RunService = game:GetService("RunService")
+local ch = game.Players.LocalPlayer.Character
+local upper = ch:FindFirstChild("RightUpperArm")
+local hand = ch:FindFirstChild("RightHand")
+local torso = ch:FindFirstChild("UpperTorso") or ch:FindFirstChild("LowerTorso")
+local joint = upper:FindFirstChild("RightShoulder")
+local out = {}
+local function rel()
+	local p = torso.CFrame:PointToObjectSpace(hand.Position)
+	return string.format("%.3f,%.3f,%.3f", p.X, p.Y, p.Z)
+end
+table.insert(out, "torso=" .. torso.Name .. " joint=" .. joint.ClassName)
+-- 1: baseline, nothing written
+local a0 = rel()
+task.wait(0.6)
+table.insert(out, string.format("baseline %s -> %s", a0, rel()))
+local function trial(label, signal, bend)
+	local base = joint.Transform
+	local p0 = rel()
+	local conn = signal:Connect(function()
+		joint.Transform = bend and (joint.Transform * CFrame.Angles(math.rad(-70), 0, 0)) or (base * CFrame.Angles(math.rad(-70), 0, 0))
+	end)
+	task.wait(0.8)
+	conn:Disconnect()
+	task.wait(0.2)
+	joint.Transform = base
+	table.insert(out, string.format("%s p0=%s p=%s", label, p0, rel()))
+	task.wait(0.3)
+end
+trial("PreSimulation-base", RunService.PreSimulation, false)
+trial("PreSimulation-stack", RunService.PreSimulation, true)
+trial("PostSimulation-base", RunService.PostSimulation, false)
+trial("Heartbeat-stack", RunService.Heartbeat, true)
+local ok, err = pcall(function()
+	RunService:BindToSimulation(function()
+		joint.Transform = joint.Transform * CFrame.Angles(math.rad(-30), 0, 0)
+	end, Enum.StepFrequency.Hz60)
+end)
+table.insert(out, "BindToSimulation ok=" .. tostring(ok) .. " err=" .. tostring(err))
+task.wait(0.8)
+table.insert(out, "after bind p=" .. rel())
+pcall(function() RunService:UnbindFromSimulation() end)
+return table.concat(out, "\n")
