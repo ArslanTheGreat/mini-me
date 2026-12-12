@@ -411,7 +411,7 @@ local function hookTool(tool: Instance)
 	asTool.Equipped:Connect(function()
 		local mark = tool:FindFirstChild("toolanim")
 		print(string.format("[Swing] %s equipped, swing mark %s", tool.Name,
-			if mark and mark:IsA("StringValue") then mark.Value else "none, arm fallback"))
+			if mark and mark:IsA("StringValue") then mark.Value else "none, the Animator clip swings the arm"))
 	end)
 	asTool.Unequipped:Connect(function()
 		-- keep the hook: the connection still exists after a re-equip, so clearing it here would connect

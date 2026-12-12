@@ -283,7 +283,7 @@ pageHint.Font = Enum.Font.Gotham
 pageHint.TextSize = 12
 pageHint.TextXAlignment = Enum.TextXAlignment.Left
 pageHint.TextColor3 = Color3.fromRGB(186, 146, 84)
-pageHint.Text = "tap a card to lead with her  ·  [C] to close"
+pageHint.Text = "tap a card to lead with her  -  [C] to close"
 pageHint.ZIndex = 31
 pageHint.Parent = page
 
@@ -499,7 +499,7 @@ cinemaLine.Size = UDim2.new(1, 0, 0, 20)
 cinemaLine.Font = Enum.Font.Gotham
 cinemaLine.TextSize = 14
 cinemaLine.TextColor3 = Color3.fromRGB(186, 146, 84)
-cinemaLine.Text = "her card is yours  ·  tap to skip"
+cinemaLine.Text = "her card is yours  -  tap to skip"
 cinemaLine.ZIndex = 41
 cinemaLine.Parent = cinema
 
@@ -529,7 +529,8 @@ local playReveal -- defined below, after the reveal UI
 local function announceCard(girlId)
 	local girl = girlById(girlId)
 	pendingGirl = girlId
-	revealChip.Text = "New card: " .. ((girl and girl.name) or tostring(girlId)) .. "  ·  tap"
+	-- pass 130: ASCII only. The middle dot rendered as two broken characters in the place (`-`).
+	revealChip.Text = "New card: " .. ((girl and girl.name) or tostring(girlId)) .. "  -  tap"
 	revealChip.Visible = true
 	print("[Cards] " .. tostring(girlId) .. " ready, chip in the corner, nothing opened over the player")
 end

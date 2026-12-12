@@ -274,11 +274,35 @@ local function spawnCore(at: CFrame, player: Player, tier: string)
 		local okCut, line = payLooseCore(who, row)
 		if not okCut then
 			print(string.format("[Mining] cut prompt refused for %s: %s", who.Name, line))
+			taken = false
 			return
 		end
 		who:SetAttribute("BETA_Toast", line)
 		print(string.format("[Mining] cut prompt fired by %s: %s", who.Name, line))
-		core:Destroy()
+		-- Pass 130: the cut face glows for 6 s (Config.revealSeconds), then settles and goes
+		local glowSeconds = Config.revealSeconds or 6
+		cutPrompt.Enabled = false
+		takePrompt.Enabled = false
+		local blink = core:FindFirstChildOfClass("PointLight")
+		if blink then
+			TweenService:Create(blink, TweenInfo.new(0.25), { Brightness = 6, Range = 22 }):Play()
+		end
+		core.Material = Enum.Material.Neon
+		core.Color = Color3.fromRGB(255, 236, 180)
+		print(string.format("[Mining] cut face glows for %d s", glowSeconds))
+		task.delay(glowSeconds, function()
+			if not core.Parent then return end
+			local light = core:FindFirstChildOfClass("PointLight")
+			if light then
+				TweenService:Create(light, TweenInfo.new(0.5), { Brightness = 0 }):Play()
+			end
+			TweenService:Create(core, TweenInfo.new(0.6), { Transparency = 1, Size = Vector3.new(0.2, 0.2, 0.2) }):Play()
+			task.wait(0.7)
+			if core.Parent then
+				core:Destroy()
+				print("[Mining] cut face settled, core gone")
+			end
+		end)
 	end)
 
 	takePrompt.Triggered:Connect(function(who)
@@ -292,6 +316,8 @@ local function spawnCore(at: CFrame, player: Player, tier: string)
 		core:Destroy()
 	end)
 
+	-- Pass 130: no pickup on touch. Walking into a core used to set `taken` and destroy it, so a held E that
+	-- came after the touch did nothing at all. The two prompts are the only way to take a core now.
 	core.Touched:Connect(function(other)
 		if taken then return end
 		local ch = other:FindFirstAncestorOfClass("Model")
@@ -299,15 +325,7 @@ local function spawnCore(at: CFrame, player: Player, tier: string)
 		if not hum then return end
 		local owner = Players:GetPlayerFromCharacter(ch)
 		if not owner then return end
-		taken = true
-		print(string.format("[Mining] core picked up by %s in %s", owner.Name, tier))
-		core:Destroy()
-		-- the card and the Shards already fired on the break; this is the pickup pop
-		local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
-		local pick = remotes and remotes:FindFirstChild("Pickup")
-		if pick then
-			pick:FireClient(owner, rank, tier)
-		end
+		owner:SetAttribute("BETA_Toast", "Loose core: E cuts it, Q takes it")
 	end)
 	-- ORE-DROPS.md: a revealed core lives 60 s
 	task.delay(Config.coreSeconds or 60, function()
