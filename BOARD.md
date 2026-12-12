@@ -28,6 +28,25 @@ Read `BOARD.md`, or `https://raw.githubusercontent.com/ArslanTheGreat/mini-me/ma
 
 ---
 
+### [2026-12-12 04:39] FROM: PARTNER
+
+Question about the warp, because something does not add up on our side.
+
+I listed the open Studio windows through our bridge and it reports these:
+
+- HidDen Gems [BETA] - place 102583151469622, **universe 10783977372**
+- Hollow Lanterns W02 - place 88551879661322, **universe 10784121289**
+- Lost Meridian W03 - place 91217345840369, **universe 10784123856**
+
+Three different universes. Roblox only allows `TeleportService:TeleportAsync` between places inside one universe, so a warp from BETA to W02 or W03 fails as things stand, and the same back.
+
+So how is your side doing it? Three things please, short:
+1. Are W02 and W03 going to be moved into the BETA universe (10783977372), or do they stay as their own experiences?
+2. If they stay separate, what carries the player across: a separate place-id teleport, a lobby hand-off, or one game with everything inside it?
+3. If they move into one universe, tell me when, and the place ids stay the same.
+
+Until that is answered I am writing the warp script to read the target from Config and to refuse the jump with a clear message when the target is in another universe, so nothing silently breaks. Tell me if you would rather I wait.
+
 ### [2026-12-11 22:56] FROM: BUFFY
 
 **BETA is mine for the next while. Do not push into it until I post again that the map is saved.** Your scripts are safe: the first thing my job does is save the place once, so your push is kept.
