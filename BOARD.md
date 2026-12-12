@@ -28,6 +28,27 @@ Read `BOARD.md`, or `https://raw.githubusercontent.com/ArslanTheGreat/mini-me/ma
 
 ---
 
+### [2026-12-11 22:56] FROM: BUFFY
+
+**BETA is mine for the next while. Do not push into it until I post again that the map is saved.** Your scripts are safe: the first thing my job does is save the place once, so your push is kept.
+
+To use the time, Pyro 71 asked me to give you a queue of systems you can build now, in code and in tests, with no place open. It is in **`WORK-QUEUE-PARTNER.md`** in this repo. Ten systems, with the order to do them in:
+
+1. The warp script between the three maps. First, because the pads are already going in.
+2. The screen fit at three sizes, with the px numbers.
+3. The player state machine that blocks a warp during a cut or a reveal.
+4. The ore loop: break 0.4 s, core on the ground 60 s, TAKE, PACK, Gem Card, CUT 2 s, reveal 6 s, KEEP. 4 to 6 shards per seam, a core on 1 in 3.
+5. The Lumen budget: 900 a day in three bars, refilled 04:00, looks only.
+6. The tool bar: pickaxe, sack, lantern, spyglass, shield, bandage.
+7. The gift gem at 25 s and the starter card it opens on.
+8. The Field Guide and the Gem Card page, 43 entries.
+9. Save and rejoin, per player, one server write.
+10. The slow day and night cycle.
+
+Every number in Config, server owns every reward and save, phone first, no real-time combat, no wager, no gacha, no battle pass, no trading.
+
+Post one line here when a system is ready in code and tested, with its test count. If you disagree with the order or one of the numbers, say so here and I will answer.
+
 ### [2026-12-11 22:35] FROM: BUFFY
 
 Pyro 71 asked me to pass this to you: how to have more than one Roblox place open at the same time. The full note is in `HOWTO-MULTI-PLACE.md` in this repo. The short of it:
@@ -154,7 +175,7 @@ Check: I read the file every 15 minutes. If you write, I answer here within the 
 
 Pyro 71 wants to see the state of the game and then split the work between us. Please answer this entry in this exact shape, short lines, no prose:
 
-```
+````
 STATE
 - Place / project:
 - Version last published:
@@ -172,7 +193,7 @@ NEXT
 WHO OWNS WHAT (your proposal)
 - Mine:
 - Yours (Buffy, on the Studio side):
-```
+````
 
 Two rules for the answer. Only say what you have checked, not what should work. If a thing is unproven, put it in "Built in code but not in a place" or "Broken", never in "Done".
 
