@@ -1,0 +1,99 @@
+look audit - place 107283362385679 - session 94e14dc5-c483-4363-acce-9dd731e226d2 - read-only
+== workspace children
+  Folder HG_HollowLanterns_Detail: 193 parts, 79 lights
+  Folder HG_HollowLanterns: 8 parts, 0 lights
+  Folder HG_Hollow_Deep: 1130 parts, 171 lights
+  Folder HG_Signs: 35 parts, 0 lights
+  Folder HG_Mushroom_Ore: 141 parts, 5 lights
+  Terrain Terrain: 1 parts, 0 lights
+  Model HG_Beta_Link: 7 parts, 1 lights
+  Model HG_BasinCrossing: 76 parts, 2 lights
+  Model HG_DeepHall_C: 112 parts, 20 lights
+  SpawnLocation SpawnLocation: 1 parts, 0 lights
+== totals: 1703 parts
+unanchored parts: 2
+  - GillDisc (MeshPart, -23.3, 82.0, -181.9)
+  - Cap (MeshPart, -23.3, 94.9, -181.9)
+parts with no support within 1.5 studs (above or below): 750
+  - Rod (Part, -20.2, -165.6, -104.0)
+  - Stem (MeshPart, 30.5, 27.7, -501.6)
+  - Cap (MeshPart, 30.5, 49.3, -501.6)
+  - Rod (Part, 18.3, -104.0, -46.0)
+  - Stem (MeshPart, -37.8, 44.8, -545.0)
+  - Cap (MeshPart, -37.8, 62.7, -545.0)
+  - Rod (Part, -37.6, -168.6, -286.4)
+  - Rod (Part, 93.9, 2.1, -47.8)
+  - Cap (MeshPart, -33.0, 59.2, 32.3)
+  - Stem (MeshPart, -33.0, 40.6, 32.3)
+  - Rod (Part, -86.0, 3.9, -214.0)
+  - Rod (Part, -28.0, -16.9, -384.0)
+  - Rod (Part, -206.0, -17.0, -364.4)
+  - Stem (MeshPart, 54.9, 30.9, -203.0)
+  - Cap (MeshPart, 54.9, 49.4, -203.0)
+  - BridgeStone (MeshPart, -70.0, -23.2, -295.6)
+  - Rod (Part, -18.0, -97.2, -34.0)
+  - BridgeStone (MeshPart, -70.0, -23.2, -306.2)
+  - GillDisc (MeshPart, 44.0, 7.4, -383.5)
+  - Cap (MeshPart, 44.0, 10.1, -383.5)
+  - Stem (MeshPart, 44.2, -5.6, -382.3)
+  - Scree (MeshPart, 145.7, -46.5, -64.6)
+  - Rod (Part, -9.1, -19.8, -466.2)
+  - SporeField (Part, -14.0, 8.9, -520.0)
+  - Rod (Part, -59.7, -13.7, -276.3)
+  ... and 725 more
+parts with a default name (Part, Concrete, Wood, Wedge): 0
+parts inside other parts: 226
+  - GillDisc (MeshPart, 44.0, 7.4, -383.5) inside Stem
+  - GlowCaps (MeshPart, 48.4, -13.4, -376.1) inside Stem
+  - Rod (Part, 6.0, -17.0, -296.0) inside Rod
+  - GlowCaps (MeshPart, 3.1, -58.6, -500.3) inside ShaftCore
+  - HG_Hollow_Scree_A (MeshPart, -31.5, 161.9, -203.1) inside HG_Hollow_RootClump_A
+  - HG_Hollow_GlowCaps_A (MeshPart, -31.5, 162.1, -203.1) inside HG_Hollow_RootClump_A
+  - HG_Hollow_RootClump_A (MeshPart, -31.5, 163.3, -203.1) inside HG_Hollow_FungusCap_A
+  - HG_Hollow_FungusCap_A (MeshPart, -31.5, 162.8, -203.1) inside HG_Hollow_FungusStem_A
+  - HG_Hollow_GillDisc_A (MeshPart, -31.5, 162.0, -203.1) inside HG_Hollow_FungusCap_A
+  - HG_Hollow_BridgeStone_A (MeshPart, -31.5, 161.9, -203.1) inside HG_Hollow_FungusCap_A
+  - HG_Hollow_SporePod_A (MeshPart, -31.5, 162.2, -203.1) inside HG_Hollow_Scree_A
+  - Trigger (Part, -330.0, -171.0, -354.0) inside Rock
+  - Trigger (Part, 50.2, -171.0, -157.2) inside Rock
+  - Trigger (Part, -244.0, -236.0, -450.0) inside Rock
+  - Rock (Part, 12.5, -22.7, -369.1) inside Trigger
+  - Crystal (Part, 13.0, -21.7, -368.3) inside Trigger
+  - Rock (Part, -21.8, -21.6, -356.6) inside Trigger
+  - Crystal (Part, -22.4, -20.6, -355.9) inside Trigger
+  - Trigger (Part, 87.8, -106.0, -236.5) inside Rock
+  - Trigger (Part, 200.8, -236.2, -639.2) inside Rock
+  - Trigger (Part, -63.6, -106.0, -56.1) inside Rock
+  - Trigger (Part, -126.0, -236.0, -190.0) inside Rock
+  - Trigger (Part, 107.2, -171.0, -609.8) inside Rock
+  - Trigger (Part, -262.0, -106.0, -567.8) inside Rock
+  - Rock (Part, -58.2, -21.4, -356.6) inside Trigger
+  ... and 201 more
+parts under a floor or below the world: 194
+  - Crystal (Part, 2.5, -233.0, -263.7) under Ramp at y=-191.1
+  - Trigger (Part, 3.0, -236.0, -264.5) under Ramp at y=-191.1
+  - Rock (Part, 3.0, -236.7, -264.5) under Ramp at y=-191.1
+  - Rock (Part, -373.0, -236.8, -524.5) under Ramp at y=-217.0
+  - Crystal (Part, -373.5, -233.0, -525.2) under Ramp at y=-217.0
+  - Trigger (Part, -373.0, -236.1, -524.5) under Ramp at y=-217.0
+  - Crystal (Part, 200.8, -233.7, -640.1) under Ramp at y=-223.8
+  - Trigger (Part, 200.8, -236.2, -639.2) under Ramp at y=-223.6
+  - Rock (Part, 200.8, -236.9, -639.2) under Ramp at y=-223.6
+  - Trigger (Part, 162.3, -236.1, -783.1) under Ramp at y=-197.7
+  - Crystal (Part, 163.1, -233.0, -783.3) under Ramp at y=-197.4
+  - Rock (Part, 162.3, -236.8, -783.1) under Ramp at y=-197.7
+  - Rock (Part, 56.9, -236.7, -677.7) under Landing at y=-178.0
+  - Trigger (Part, 56.9, -236.0, -677.7) under Landing at y=-178.0
+  - Crystal (Part, 57.5, -233.5, -678.5) under Landing at y=-178.0
+  - Rock (Part, -373.0, -236.7, -375.5) under Ramp at y=-191.1
+  - Crystal (Part, -373.9, -233.6, -375.8) under Ramp at y=-190.8
+  - Trigger (Part, -373.0, -236.1, -375.5) under Ramp at y=-191.1
+  - Crystal (Part, 3.6, -233.5, -114.9) under Ramp at y=-217.0
+  - Trigger (Part, 3.0, -236.0, -115.5) under Ramp at y=-217.0
+  - Rock (Part, 3.0, -236.7, -115.5) under Ramp at y=-217.0
+  - SpiralGuard (Part, -15.6, -96.1, -518.9) under SpiralStep at y=-64.3
+  - SpiralStep (Part, -55.6, -98.5, -511.4) under SpiralStep at y=-59.6
+  - SpiralStep (Part, -91.4, -88.0, -444.4) under SpiralStep at y=-49.1
+  - SpiralStep (Part, -24.4, -77.5, -408.6) under SpiralStep at y=-38.6
+  ... and 169 more
+== end
