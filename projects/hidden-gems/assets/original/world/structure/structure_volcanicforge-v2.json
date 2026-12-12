@@ -1,0 +1,31 @@
+{
+  "pass": 123,
+  "asset": {
+    "stem": "structure_volcanicforge-v2",
+    "tris": 3452,
+    "budget": 30000,
+    "over": 0,
+    "lod50": 1725,
+    "lod25": 863,
+    "glb_bytes": 956048,
+    "glb": "projects/hidden-gems/assets/original/world/structure/structure_volcanicforge-v2.glb",
+    "views": [
+      "projects/hidden-gems/assets/original/world/structure/structure_volcanicforge-v2-front.png",
+      "projects/hidden-gems/assets/original/world/structure/structure_volcanicforge-v2-side.png",
+      "projects/hidden-gems/assets/original/world/structure/structure_volcanicforge-v2-back.png",
+      "projects/hidden-gems/assets/original/world/structure/structure_volcanicforge-v2-three_quarter.png",
+      "projects/hidden-gems/assets/original/world/structure/structure_volcanicforge-v2-close.png"
+    ],
+    "name": "Volcanic Forge",
+    "footprint": [
+      33.8,
+      31.3,
+      41.5
+    ],
+    "target_footprint": [
+      46.0,
+      34.0,
+      40.0
+    ]
+  }
+}

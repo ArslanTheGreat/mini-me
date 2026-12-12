@@ -1,0 +1,110 @@
+{
+  "source": "scripts/blender/build_pickaxes.py",
+  "tiers": {
+    "starter": {
+      "name": "Starter Forged Pickaxe",
+      "level": 1,
+      "glb": "starter.glb",
+      "blend": "starter.blend",
+      "triangles": 1268,
+      "materials": 6,
+      "dimensions": {
+        "x": 0.419,
+        "y": 1.56,
+        "z": 3.9
+      },
+      "height": 3.9,
+      "sha256": "257fd06414ba9c5673f36f78c18980bc61ba795bc57762d19a74a662f294a543",
+      "previews": [
+        "starter-hero.png",
+        "starter-front.png",
+        "starter-side.png",
+        "starter-top.png"
+      ]
+    },
+    "steel": {
+      "name": "Hardened Steel Pickaxe",
+      "level": 3,
+      "glb": "steel.glb",
+      "blend": "steel.blend",
+      "triangles": 1452,
+      "materials": 6,
+      "dimensions": {
+        "x": 0.419,
+        "y": 1.69,
+        "z": 3.89
+      },
+      "height": 3.89,
+      "sha256": "4f85e7bde12e1e52a86043cb4f9977309479732daa3c6cdc28ad07613f4f1c9f",
+      "previews": [
+        "steel-hero.png",
+        "steel-front.png",
+        "steel-side.png",
+        "steel-top.png"
+      ]
+    },
+    "titanium": {
+      "name": "Titanium Pickaxe",
+      "level": 6,
+      "glb": "titanium.glb",
+      "blend": "titanium.blend",
+      "triangles": 1376,
+      "materials": 6,
+      "dimensions": {
+        "x": 0.419,
+        "y": 1.78,
+        "z": 3.87
+      },
+      "height": 3.87,
+      "sha256": "bb256f94912e7e3a3c3ff6e87a3824784921d930fed91ed9f8392d3cf5cd0e52",
+      "previews": [
+        "titanium-hero.png",
+        "titanium-front.png",
+        "titanium-side.png",
+        "titanium-top.png"
+      ]
+    },
+    "obsidian": {
+      "name": "Obsidian Pickaxe",
+      "level": 9,
+      "glb": "obsidian.glb",
+      "blend": "obsidian.blend",
+      "triangles": 1476,
+      "materials": 6,
+      "dimensions": {
+        "x": 0.419,
+        "y": 1.59,
+        "z": 3.9
+      },
+      "height": 3.9,
+      "sha256": "163054305d6df9434d657b9c938302d87e15731d94ee0f6e086dd0fc20f616f2",
+      "previews": [
+        "obsidian-hero.png",
+        "obsidian-front.png",
+        "obsidian-side.png",
+        "obsidian-top.png"
+      ]
+    },
+    "void": {
+      "name": "Void-Forged Pickaxe",
+      "level": 12,
+      "glb": "void.glb",
+      "blend": "void.blend",
+      "triangles": 1312,
+      "materials": 6,
+      "dimensions": {
+        "x": 0.419,
+        "y": 1.8,
+        "z": 3.895
+      },
+      "height": 3.895,
+      "sha256": "7b39d2022f765c2028202dd004cd793ff5b217e5bb9445f76438bea3e29e98ab",
+      "previews": [
+        "void-hero.png",
+        "void-front.png",
+        "void-side.png",
+        "void-top.png"
+      ]
+    }
+  }
+}

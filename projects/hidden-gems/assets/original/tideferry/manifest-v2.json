@@ -1,0 +1,21 @@
+{
+  "pass": 123,
+  "asset": {
+    "stem": "tideferry-v2",
+    "tris": 4136,
+    "budget": 20000,
+    "over": 0,
+    "lod50": 2068,
+    "lod25": 1033,
+    "glb_bytes": 1314444,
+    "glb": "projects/hidden-gems/assets/original/tideferry/tideferry-v2.glb",
+    "views": [
+      "projects/hidden-gems/assets/original/tideferry/tideferry-v2-front.png",
+      "projects/hidden-gems/assets/original/tideferry/tideferry-v2-side.png",
+      "projects/hidden-gems/assets/original/tideferry/tideferry-v2-back.png",
+      "projects/hidden-gems/assets/original/tideferry/tideferry-v2-three_quarter.png",
+      "projects/hidden-gems/assets/original/tideferry/tideferry-v2-close.png"
+    ],
+    "name": "Tideferry"
+  }
+}

@@ -1,0 +1,1681 @@
+{
+  "asset_count": 83,
+  "assets": {
+    "abyss_npc_cato": {
+      "blend": "assets/original/world/character/abyss_npc_cato.blend",
+      "blender_dimensions": {
+        "x": 4.6,
+        "y": 3.0,
+        "z": 7.0
+      },
+      "bytes": 23568,
+      "dimensions": {
+        "x": 4.6,
+        "y": 7.0,
+        "z": 3.0
+      },
+      "family": "character",
+      "glb": "assets/original/world/character/abyss_npc_cato.glb",
+      "materials": 4,
+      "name": "Cato the Ash Guide",
+      "sha256": "26bb02642bc3fde68a357c2cdadcf85d4bf5d4087f3622c9df9bc010fba9612d",
+      "triangles": 276
+    },
+    "abyss_npc_ignis": {
+      "blend": "assets/original/world/character/abyss_npc_ignis.blend",
+      "blender_dimensions": {
+        "x": 4.6,
+        "y": 3.0,
+        "z": 7.0
+      },
+      "bytes": 22704,
+      "dimensions": {
+        "x": 4.6,
+        "y": 7.0,
+        "z": 3.0
+      },
+      "family": "character",
+      "glb": "assets/original/world/character/abyss_npc_ignis.glb",
+      "materials": 4,
+      "name": "Ignis the Forgekeeper",
+      "sha256": "3aa70b88bc5391d48c0c56735db0617b5b0646e1b748c720ef52e1a9f959bdb5",
+      "triangles": 260
+    },
+    "abyss_npc_ione": {
+      "blend": "assets/original/world/character/abyss_npc_ione.blend",
+      "blender_dimensions": {
+        "x": 4.6,
+        "y": 3.0,
+        "z": 7.0
+      },
+      "bytes": 28624,
+      "dimensions": {
+        "x": 4.6,
+        "y": 7.0,
+        "z": 3.0
+      },
+      "family": "character",
+      "glb": "assets/original/world/character/abyss_npc_ione.glb",
+      "materials": 4,
+      "name": "Ione the Kelpwarden",
+      "sha256": "3d359a09928501ceef97d854dc4121f515a2c7ae201fed135fa00e47eefb5b14",
+      "triangles": 344
+    },
+    "abyss_npc_marlow": {
+      "blend": "assets/original/world/character/abyss_npc_marlow.blend",
+      "blender_dimensions": {
+        "x": 4.6,
+        "y": 3.0,
+        "z": 7.0
+      },
+      "bytes": 42368,
+      "dimensions": {
+        "x": 4.6,
+        "y": 7.0,
+        "z": 3.0
+      },
+      "family": "character",
+      "glb": "assets/original/world/character/abyss_npc_marlow.glb",
+      "materials": 4,
+      "name": "Marlow the Sounder",
+      "sha256": "0e6daec0f22e64a24a1f3ece0bac57cbda906cd51fa00f194e536223e5386093",
+      "triangles": 528
+    },
+    "abyss_npc_nix": {
+      "blend": "assets/original/world/character/abyss_npc_nix.blend",
+      "blender_dimensions": {
+        "x": 4.6,
+        "y": 3.0,
+        "z": 7.0
+      },
+      "bytes": 21424,
+      "dimensions": {
+        "x": 4.6,
+        "y": 7.0,
+        "z": 3.0
+      },
+      "family": "character",
+      "glb": "assets/original/world/character/abyss_npc_nix.glb",
+      "materials": 4,
+      "name": "Nix the Trench Scout",
+      "sha256": "e002389c5411542c192e225094f050854cbca213723fd8ac248736880f10ccb9",
+      "triangles": 240
+    },
+    "abyss_npc_orra": {
+      "blend": "assets/original/world/character/abyss_npc_orra.blend",
+      "blender_dimensions": {
+        "x": 4.6,
+        "y": 3.0,
+        "z": 7.0
+      },
+      "bytes": 21420,
+      "dimensions": {
+        "x": 4.6,
+        "y": 7.0,
+        "z": 3.0
+      },
+      "family": "character",
+      "glb": "assets/original/world/character/abyss_npc_orra.glb",
+      "materials": 4,
+      "name": "Orra the Archivist",
+      "sha256": "e2e93fc9af2f4eb243961ea7737ea32dda719119bb6b44f1c22b3aaad3584550",
+      "triangles": 240
+    },
+    "abyss_npc_tethys": {
+      "blend": "assets/original/world/character/abyss_npc_tethys.blend",
+      "blender_dimensions": {
+        "x": 4.6,
+        "y": 3.0,
+        "z": 7.0
+      },
+      "bytes": 31524,
+      "dimensions": {
+        "x": 4.6,
+        "y": 7.0,
+        "z": 3.0
+      },
+      "family": "character",
+      "glb": "assets/original/world/character/abyss_npc_tethys.glb",
+      "materials": 4,
+      "name": "Tethys the Domekeeper",
+      "sha256": "8a02ed10e0a2f83a58704dc3ab62652cadcb53f8983a717a4f8f7281deb5f4c9",
+      "triangles": 376
+    },
+    "abyss_npc_vale": {
+      "blend": "assets/original/world/character/abyss_npc_vale.blend",
+      "blender_dimensions": {
+        "x": 4.6,
+        "y": 3.0,
+        "z": 7.0
+      },
+      "bytes": 28948,
+      "dimensions": {
+        "x": 4.6,
+        "y": 7.0,
+        "z": 3.0
+      },
+      "family": "character",
+      "glb": "assets/original/world/character/abyss_npc_vale.glb",
+      "materials": 4,
+      "name": "Vale the Bell Diver",
+      "sha256": "de05d5c33fb98fe9099af49f875e8ebfb5c3199ef46513b13b37c25ec9586392",
+      "triangles": 340
+    },
+    "boss_abyssal_warden": {
+      "blend": "assets/original/world/boss/boss_abyssal_warden.blend",
+      "blender_dimensions": {
+        "x": 24.0,
+        "y": 10.0,
+        "z": 34.0
+      },
+      "bytes": 25196,
+      "dimensions": {
+        "x": 24.0,
+        "y": 34.0,
+        "z": 10.0
+      },
+      "family": "boss",
+      "glb": "assets/original/world/boss/boss_abyssal_warden.glb",
+      "materials": 3,
+      "name": "Abyssal Warden",
+      "sha256": "5d0dcfb67206a506eb5adc214f3f0e4e0d0338e77e91e4e2cae2faac8910ab8c",
+      "triangles": 300
+    },
+    "character_bram_foreman": {
+      "blend": "assets/original/world/character/character_bram_foreman.blend",
+      "blender_dimensions": {
+        "x": 4.8,
+        "y": 2.8,
+        "z": 6.2
+      },
+      "bytes": 24848,
+      "dimensions": {
+        "x": 4.8,
+        "y": 6.2,
+        "z": 2.8
+      },
+      "family": "character",
+      "glb": "assets/original/world/character/character_bram_foreman.glb",
+      "materials": 4,
+      "name": "Bram",
+      "sha256": "bacf0ea1a7d9f3f5fd10c442a9cc057334460ace1ded2c9bc7bd671d15eefb6e",
+      "triangles": 288
+    },
+    "character_mica_miner": {
+      "blend": "assets/original/world/character/character_mica_miner.blend",
+      "blender_dimensions": {
+        "x": 4.8,
+        "y": 2.8,
+        "z": 6.2
+      },
+      "bytes": 21960,
+      "dimensions": {
+        "x": 4.8,
+        "y": 6.2,
+        "z": 2.8
+      },
+      "family": "character",
+      "glb": "assets/original/world/character/character_mica_miner.glb",
+      "materials": 4,
+      "name": "Mica",
+      "sha256": "9c54e1b08f8d39d78b38321eb4d5323fbeafc27b54efa1676f412d9ef8c931ad",
+      "triangles": 248
+    },
+    "character_nell_prospector": {
+      "blend": "assets/original/world/character/character_nell_prospector.blend",
+      "blender_dimensions": {
+        "x": 4.8,
+        "y": 2.8,
+        "z": 6.2
+      },
+      "bytes": 22804,
+      "dimensions": {
+        "x": 4.8,
+        "y": 6.2,
+        "z": 2.8
+      },
+      "family": "character",
+      "glb": "assets/original/world/character/character_nell_prospector.glb",
+      "materials": 4,
+      "name": "Nell",
+      "sha256": "77145129ae10d0c8e039cd06e52041f0de38614fa86c50fc5bdab3e1bc7aa3da",
+      "triangles": 260
+    },
+    "creature_emberling": {
+      "blend": "assets/original/world/creature/creature_emberling.blend",
+      "blender_dimensions": {
+        "x": 2.1,
+        "y": 2.7,
+        "z": 1.5
+      },
+      "bytes": 28348,
+      "dimensions": {
+        "x": 2.1,
+        "y": 1.5,
+        "z": 2.7
+      },
+      "family": "creature",
+      "glb": "assets/original/world/creature/creature_emberling.glb",
+      "materials": 3,
+      "name": "Emberling",
+      "sha256": "0ac3033af9947a523d8958fd2c85b5a9e32224be158c6d026befe9fa244f260f",
+      "triangles": 336
+    },
+    "creature_lake_glimmer": {
+      "blend": "assets/original/world/creature/creature_lake_glimmer.blend",
+      "blender_dimensions": {
+        "x": 1.4,
+        "y": 1.8,
+        "z": 1.0
+      },
+      "bytes": 24272,
+      "dimensions": {
+        "x": 1.4,
+        "y": 1.0,
+        "z": 1.8
+      },
+      "family": "creature",
+      "glb": "assets/original/world/creature/creature_lake_glimmer.glb",
+      "materials": 3,
+      "name": "Lake Glimmerfish",
+      "sha256": "10ed567dda80b945b0d2bf54ca92db75bd35e7b5828cd369d57efd142ef0828a",
+      "triangles": 284
+    },
+    "creature_meadow_hopper": {
+      "blend": "assets/original/world/creature/creature_meadow_hopper.blend",
+      "blender_dimensions": {
+        "x": 2.38,
+        "y": 3.06,
+        "z": 1.7
+      },
+      "bytes": 27316,
+      "dimensions": {
+        "x": 2.38,
+        "y": 1.7,
+        "z": 3.06
+      },
+      "family": "creature",
+      "glb": "assets/original/world/creature/creature_meadow_hopper.glb",
+      "materials": 3,
+      "name": "Meadow Hopper",
+      "sha256": "03177c8b6c3709eba9d697916b245b425a6ac92b428820b0d5e6615c450575f2",
+      "triangles": 320
+    },
+    "creature_pine_stag": {
+      "blend": "assets/original/world/creature/creature_pine_stag.blend",
+      "blender_dimensions": {
+        "x": 4.34,
+        "y": 5.58,
+        "z": 3.1
+      },
+      "bytes": 28540,
+      "dimensions": {
+        "x": 4.34,
+        "y": 3.1,
+        "z": 5.58
+      },
+      "family": "creature",
+      "glb": "assets/original/world/creature/creature_pine_stag.glb",
+      "materials": 3,
+      "name": "Pine Stag",
+      "sha256": "3b53a14bbc59bdcac9f1656a1f5f5efeb8a314fcab27bc0086c28ce18a183ad7",
+      "triangles": 344
+    },
+    "creature_reef_ray": {
+      "blend": "assets/original/world/creature/creature_reef_ray.blend",
+      "blender_dimensions": {
+        "x": 3.36,
+        "y": 4.32,
+        "z": 2.4
+      },
+      "bytes": 20828,
+      "dimensions": {
+        "x": 3.36,
+        "y": 2.4,
+        "z": 4.32
+      },
+      "family": "creature",
+      "glb": "assets/original/world/creature/creature_reef_ray.glb",
+      "materials": 3,
+      "name": "Reef Ray",
+      "sha256": "0c9872ad9a570687e57fe54df83fce8c11870be8540e8429ca58bf1f58c32c1c",
+      "triangles": 244
+    },
+    "creature_sky_ray": {
+      "blend": "assets/original/world/creature/creature_sky_ray.blend",
+      "blender_dimensions": {
+        "x": 5.32,
+        "y": 6.84,
+        "z": 3.8
+      },
+      "bytes": 22528,
+      "dimensions": {
+        "x": 5.32,
+        "y": 3.8,
+        "z": 6.84
+      },
+      "family": "creature",
+      "glb": "assets/original/world/creature/creature_sky_ray.glb",
+      "materials": 3,
+      "name": "Sky Ray",
+      "sha256": "f30b19e167476e52f9ea004d8fa2e02aa3030f123513044f8fb25f9018e324c1",
+      "triangles": 268
+    },
+    "gem_abyssal_opal": {
+      "blend": "assets/original/world/gem/gem_abyssal_opal.blend",
+      "blender_dimensions": {
+        "x": 5.2,
+        "y": 2.4,
+        "z": 4.6
+      },
+      "bytes": 19720,
+      "dimensions": {
+        "x": 5.2,
+        "y": 4.6,
+        "z": 2.4
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_abyssal_opal.glb",
+      "materials": 3,
+      "name": "Abyssal Opal",
+      "sha256": "beebb1cd5b0a4bffc53561a0d9c1073e774501e406e1e0b6cff08e644040fae3",
+      "triangles": 232
+    },
+    "gem_amara": {
+      "blend": "assets/original/world/gem/gem_amara.blend",
+      "blender_dimensions": {
+        "x": 4.6,
+        "y": 4.6,
+        "z": 4.8
+      },
+      "bytes": 25620,
+      "dimensions": {
+        "x": 4.6,
+        "y": 4.8,
+        "z": 4.6
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_amara.glb",
+      "materials": 3,
+      "name": "Amara",
+      "sha256": "685b48e5372d3c9b46422277b19704f5e4ea5ffda9ec1c175f3bfa2bc86f711a",
+      "triangles": 320
+    },
+    "gem_aster": {
+      "blend": "assets/original/world/gem/gem_aster.blend",
+      "blender_dimensions": {
+        "x": 3.6,
+        "y": 3.6,
+        "z": 5.0
+      },
+      "bytes": 19996,
+      "dimensions": {
+        "x": 3.6,
+        "y": 5.0,
+        "z": 3.6
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_aster.glb",
+      "materials": 3,
+      "name": "Aster",
+      "sha256": "78eef2c93787c4868c618622544307be8ca648d66b2eab6c7740c28305db31b1",
+      "triangles": 240
+    },
+    "gem_auric": {
+      "blend": "assets/original/world/gem/gem_auric.blend",
+      "blender_dimensions": {
+        "x": 2.4,
+        "y": 2.4,
+        "z": 6.0
+      },
+      "bytes": 20776,
+      "dimensions": {
+        "x": 2.4,
+        "y": 6.0,
+        "z": 2.4
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_auric.glb",
+      "materials": 3,
+      "name": "Auric",
+      "sha256": "5ef6b37da55e4490e587484b77fc085e5b565cadf11fa1e58208d2d0f4e9709d",
+      "triangles": 244
+    },
+    "gem_cinder": {
+      "blend": "assets/original/world/gem/gem_cinder.blend",
+      "blender_dimensions": {
+        "x": 3.0,
+        "y": 3.0,
+        "z": 5.6
+      },
+      "bytes": 19788,
+      "dimensions": {
+        "x": 3.0,
+        "y": 5.6,
+        "z": 3.0
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_cinder.glb",
+      "materials": 3,
+      "name": "Cinder",
+      "sha256": "ab38bff20ca95dbb30cccefa279e313f217c2f82d753766df23ef7a3a60969ff",
+      "triangles": 244
+    },
+    "gem_halcyon": {
+      "blend": "assets/original/world/gem/gem_halcyon.blend",
+      "blender_dimensions": {
+        "x": 4.4,
+        "y": 4.4,
+        "z": 4.0
+      },
+      "bytes": 37324,
+      "dimensions": {
+        "x": 4.4,
+        "y": 4.0,
+        "z": 4.4
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_halcyon.glb",
+      "materials": 3,
+      "name": "Halcyon",
+      "sha256": "80a2de70a8cad45113218784ae8809c1badf7852c3fe262e174b7a16b421df94",
+      "triangles": 480
+    },
+    "gem_ignis_ruby": {
+      "blend": "assets/original/world/gem/gem_ignis_ruby.blend",
+      "blender_dimensions": {
+        "x": 3.4,
+        "y": 3.4,
+        "z": 6.0
+      },
+      "bytes": 16072,
+      "dimensions": {
+        "x": 3.4,
+        "y": 6.0,
+        "z": 3.4
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_ignis_ruby.glb",
+      "materials": 3,
+      "name": "Ignis Ruby",
+      "sha256": "cefba6368e45bc76394d1034ba35a5a45be0e15f0ceba6556f0b84577b46bbe0",
+      "triangles": 192
+    },
+    "gem_juno": {
+      "blend": "assets/original/world/gem/gem_juno.blend",
+      "blender_dimensions": {
+        "x": 2.2,
+        "y": 1.8,
+        "z": 4.4
+      },
+      "bytes": 11644,
+      "dimensions": {
+        "x": 2.2,
+        "y": 4.4,
+        "z": 1.8
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_juno.glb",
+      "materials": 3,
+      "name": "Juno",
+      "sha256": "010fa5c70dd1ed0cbf38daf07e7a488739ad57ecede2377660d66bfab8184690",
+      "triangles": 124
+    },
+    "gem_kelp_amber": {
+      "blend": "assets/original/world/gem/gem_kelp_amber.blend",
+      "blender_dimensions": {
+        "x": 3.8,
+        "y": 2.2,
+        "z": 5.0
+      },
+      "bytes": 18848,
+      "dimensions": {
+        "x": 3.8,
+        "y": 5.0,
+        "z": 2.2
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_kelp_amber.glb",
+      "materials": 3,
+      "name": "Kelp Amber",
+      "sha256": "9aa194b56e8a5999e72e8a32aeba592abd662e97e26faefe62150f5e30482486",
+      "triangles": 216
+    },
+    "gem_lumen": {
+      "blend": "assets/original/world/gem/gem_lumen.blend",
+      "blender_dimensions": {
+        "x": 2.8,
+        "y": 2.8,
+        "z": 3.8
+      },
+      "bytes": 20132,
+      "dimensions": {
+        "x": 2.8,
+        "y": 3.8,
+        "z": 2.8
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_lumen.glb",
+      "materials": 3,
+      "name": "Lumen",
+      "sha256": "9e30d301d2de6192d893d62b093a7618f0edd6cb1fba8ba8c0694c0c026cb74a",
+      "triangles": 236
+    },
+    "gem_magma_heart_diamond": {
+      "blend": "assets/original/world/gem/gem_magma_heart_diamond.blend",
+      "blender_dimensions": {
+        "x": 4.0,
+        "y": 4.0,
+        "z": 3.8
+      },
+      "bytes": 24352,
+      "dimensions": {
+        "x": 4.0,
+        "y": 3.8,
+        "z": 4.0
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_magma_heart_diamond.glb",
+      "materials": 3,
+      "name": "Magma Heart Diamond",
+      "sha256": "806419581bdd0148e15bff044f9b7686c99bcb3a08f80ff1f3464ee46eb0cf1d",
+      "triangles": 288
+    },
+    "gem_mica": {
+      "blend": "assets/original/world/gem/gem_mica.blend",
+      "blender_dimensions": {
+        "x": 2.4,
+        "y": 2.4,
+        "z": 4.2
+      },
+      "bytes": 16384,
+      "dimensions": {
+        "x": 2.4,
+        "y": 4.2,
+        "z": 2.4
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_mica.glb",
+      "materials": 3,
+      "name": "Mica",
+      "sha256": "420f456b31dfdadeda143cf465df086e7372644a4a6dcdd2d820dc1b93a0aa25",
+      "triangles": 188
+    },
+    "gem_obsidian_shard": {
+      "blend": "assets/original/world/gem/gem_obsidian_shard.blend",
+      "blender_dimensions": {
+        "x": 2.8,
+        "y": 2.8,
+        "z": 4.8
+      },
+      "bytes": 12468,
+      "dimensions": {
+        "x": 2.8,
+        "y": 4.8,
+        "z": 2.8
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_obsidian_shard.glb",
+      "materials": 3,
+      "name": "Obsidian Shard",
+      "sha256": "0da3609a41d98241b2d7c0d84610557bda2bb10a63130c5cb37bdb87aec54155",
+      "triangles": 132
+    },
+    "gem_petra": {
+      "blend": "assets/original/world/gem/gem_petra.blend",
+      "blender_dimensions": {
+        "x": 3.2,
+        "y": 2.4,
+        "z": 3.6
+      },
+      "bytes": 17036,
+      "dimensions": {
+        "x": 3.2,
+        "y": 3.6,
+        "z": 2.4
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_petra.glb",
+      "materials": 3,
+      "name": "Petra",
+      "sha256": "7b786143791dcc2b21d51f40db67161d3f5f96622367dc90a2501bbd5542b3f5",
+      "triangles": 188
+    },
+    "gem_reef_pearl": {
+      "blend": "assets/original/world/gem/gem_reef_pearl.blend",
+      "blender_dimensions": {
+        "x": 3.0,
+        "y": 3.0,
+        "z": 3.0
+      },
+      "bytes": 36812,
+      "dimensions": {
+        "x": 3.0,
+        "y": 3.0,
+        "z": 3.0
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_reef_pearl.glb",
+      "materials": 3,
+      "name": "Sunlit Reef Pearl",
+      "sha256": "76a237fd7d6cda592db80fa00dd4291e1d5731d592e755e3301d0e91be72ac84",
+      "triangles": 468
+    },
+    "gem_ruin_garnet": {
+      "blend": "assets/original/world/gem/gem_ruin_garnet.blend",
+      "blender_dimensions": {
+        "x": 4.8,
+        "y": 2.6,
+        "z": 4.4
+      },
+      "bytes": 15840,
+      "dimensions": {
+        "x": 4.8,
+        "y": 4.4,
+        "z": 2.6
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_ruin_garnet.glb",
+      "materials": 3,
+      "name": "Ruin Garnet",
+      "sha256": "6526922c432dd6660ec793423f16d11de0ff7d3223ace6bd9dc9cabc9b7f3a72",
+      "triangles": 180
+    },
+    "gem_sable": {
+      "blend": "assets/original/world/gem/gem_sable.blend",
+      "blender_dimensions": {
+        "x": 3.4,
+        "y": 2.0,
+        "z": 5.2
+      },
+      "bytes": 11568,
+      "dimensions": {
+        "x": 3.4,
+        "y": 5.2,
+        "z": 2.0
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_sable.glb",
+      "materials": 3,
+      "name": "Sable",
+      "sha256": "2643fc88399bd5c927b8b48620250400dbf605455b275c3322a7d6fcbde4788f",
+      "triangles": 120
+    },
+    "gem_selene": {
+      "blend": "assets/original/world/gem/gem_selene.blend",
+      "blender_dimensions": {
+        "x": 5.0,
+        "y": 5.0,
+        "z": 4.2
+      },
+      "bytes": 32132,
+      "dimensions": {
+        "x": 5.0,
+        "y": 4.2,
+        "z": 5.0
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_selene.glb",
+      "materials": 3,
+      "name": "Selene",
+      "sha256": "640d9e57706239d4225f7e232a3808f71bbce1fbbbd8d761d21ee97117d8fc0b",
+      "triangles": 372
+    },
+    "gem_trench_sapphire": {
+      "blend": "assets/original/world/gem/gem_trench_sapphire.blend",
+      "blender_dimensions": {
+        "x": 1.8,
+        "y": 1.8,
+        "z": 6.2
+      },
+      "bytes": 14648,
+      "dimensions": {
+        "x": 1.8,
+        "y": 6.2,
+        "z": 1.8
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_trench_sapphire.glb",
+      "materials": 3,
+      "name": "Trench Sapphire",
+      "sha256": "b023c0c6ba1e030c864d889aa57a780583a7a9941be3a77904e81c9053d85418",
+      "triangles": 156
+    },
+    "gem_twilight_aquamarine": {
+      "blend": "assets/original/world/gem/gem_twilight_aquamarine.blend",
+      "blender_dimensions": {
+        "x": 4.6,
+        "y": 2.2,
+        "z": 4.0
+      },
+      "bytes": 11596,
+      "dimensions": {
+        "x": 4.6,
+        "y": 4.0,
+        "z": 2.2
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_twilight_aquamarine.glb",
+      "materials": 3,
+      "name": "Twilight Aquamarine",
+      "sha256": "345f56dc95b3af7aa4d5e87dbd044e49e5772032738b2e36c1adcdd8b7b8babc",
+      "triangles": 120
+    },
+    "gem_vesper": {
+      "blend": "assets/original/world/gem/gem_vesper.blend",
+      "blender_dimensions": {
+        "x": 4.8,
+        "y": 2.0,
+        "z": 4.4
+      },
+      "bytes": 17980,
+      "dimensions": {
+        "x": 4.8,
+        "y": 4.4,
+        "z": 2.0
+      },
+      "family": "gem",
+      "glb": "assets/original/world/gem/gem_vesper.glb",
+      "materials": 3,
+      "name": "Vesper",
+      "sha256": "304e7c1c5a5cd540bea83c7cac8063b937cef2224a1085cbd290145980f626e5",
+      "triangles": 204
+    },
+    "muse_amara": {
+      "blend": "assets/original/world/muse/muse_amara.blend",
+      "blender_dimensions": {
+        "x": 3.3,
+        "y": 3.3,
+        "z": 3.58
+      },
+      "bytes": 30952,
+      "dimensions": {
+        "x": 3.3,
+        "y": 3.58,
+        "z": 3.3
+      },
+      "family": "muse",
+      "glb": "assets/original/world/muse/muse_amara.glb",
+      "materials": 3,
+      "name": "Amara Muse Spirit",
+      "sha256": "6853dc182df0a28a8fa9e5bad1eecaf20857001e7a75ba508c1a5d790bfdd085",
+      "triangles": 364
+    },
+    "muse_aster": {
+      "blend": "assets/original/world/muse/muse_aster.blend",
+      "blender_dimensions": {
+        "x": 3.4,
+        "y": 3.4,
+        "z": 3.64
+      },
+      "bytes": 36380,
+      "dimensions": {
+        "x": 3.4,
+        "y": 3.64,
+        "z": 3.4
+      },
+      "family": "muse",
+      "glb": "assets/original/world/muse/muse_aster.glb",
+      "materials": 3,
+      "name": "Aster Muse Spirit",
+      "sha256": "9bb45bcc7cd2ddd6d2d088bbbac0e944f2a49c91c2beb90699dae0bc8babd236",
+      "triangles": 436
+    },
+    "muse_auric": {
+      "blend": "assets/original/world/muse/muse_auric.blend",
+      "blender_dimensions": {
+        "x": 3.3,
+        "y": 3.3,
+        "z": 3.58
+      },
+      "bytes": 30948,
+      "dimensions": {
+        "x": 3.3,
+        "y": 3.58,
+        "z": 3.3
+      },
+      "family": "muse",
+      "glb": "assets/original/world/muse/muse_auric.glb",
+      "materials": 3,
+      "name": "Auric Muse Spirit",
+      "sha256": "3bff2216b82da8776c8148290e44f74f8e07fb88d896c1d326185c9a407b290d",
+      "triangles": 364
+    },
+    "muse_cinder": {
+      "blend": "assets/original/world/muse/muse_cinder.blend",
+      "blender_dimensions": {
+        "x": 3.3,
+        "y": 3.3,
+        "z": 3.58
+      },
+      "bytes": 30948,
+      "dimensions": {
+        "x": 3.3,
+        "y": 3.58,
+        "z": 3.3
+      },
+      "family": "muse",
+      "glb": "assets/original/world/muse/muse_cinder.glb",
+      "materials": 3,
+      "name": "Cinder Muse Spirit",
+      "sha256": "f781c159ee0cc57f11854454e760a93f3bd25b02362b013e1ac4ec396e4e949e",
+      "triangles": 364
+    },
+    "muse_halcyon": {
+      "blend": "assets/original/world/muse/muse_halcyon.blend",
+      "blender_dimensions": {
+        "x": 3.4,
+        "y": 3.4,
+        "z": 3.64
+      },
+      "bytes": 36384,
+      "dimensions": {
+        "x": 3.4,
+        "y": 3.64,
+        "z": 3.4
+      },
+      "family": "muse",
+      "glb": "assets/original/world/muse/muse_halcyon.glb",
+      "materials": 3,
+      "name": "Halcyon Muse Spirit",
+      "sha256": "8776afe2568b611e954db44da244bcd4435a3cbe1f914b7c6af50884f227dde9",
+      "triangles": 436
+    },
+    "muse_juno": {
+      "blend": "assets/original/world/muse/muse_juno.blend",
+      "blender_dimensions": {
+        "x": 3.25,
+        "y": 3.25,
+        "z": 3.55
+      },
+      "bytes": 31756,
+      "dimensions": {
+        "x": 3.25,
+        "y": 3.55,
+        "z": 3.25
+      },
+      "family": "muse",
+      "glb": "assets/original/world/muse/muse_juno.glb",
+      "materials": 3,
+      "name": "Juno Muse Spirit",
+      "sha256": "79a047bd560970d2350c32466c5cd5f83848daf73b59b5a09827b3fea19ae773",
+      "triangles": 376
+    },
+    "muse_lumen": {
+      "blend": "assets/original/world/muse/muse_lumen.blend",
+      "blender_dimensions": {
+        "x": 3.2,
+        "y": 3.2,
+        "z": 3.52
+      },
+      "bytes": 24240,
+      "dimensions": {
+        "x": 3.2,
+        "y": 3.52,
+        "z": 3.2
+      },
+      "family": "muse",
+      "glb": "assets/original/world/muse/muse_lumen.glb",
+      "materials": 3,
+      "name": "Lumen Muse Spirit",
+      "sha256": "d0d4eb2d4c5dee82487909ca79561640ba6b22e55a3e4459a3d97ab36ecc0601",
+      "triangles": 268
+    },
+    "muse_mica": {
+      "blend": "assets/original/world/muse/muse_mica.blend",
+      "blender_dimensions": {
+        "x": 3.2,
+        "y": 3.2,
+        "z": 3.52
+      },
+      "bytes": 24232,
+      "dimensions": {
+        "x": 3.2,
+        "y": 3.52,
+        "z": 3.2
+      },
+      "family": "muse",
+      "glb": "assets/original/world/muse/muse_mica.glb",
+      "materials": 3,
+      "name": "Mica Muse Spirit",
+      "sha256": "873f6022fba6b04368e7c277875308aeec3bfb509d427ba17e6f3936b54b70d1",
+      "triangles": 268
+    },
+    "muse_petra": {
+      "blend": "assets/original/world/muse/muse_petra.blend",
+      "blender_dimensions": {
+        "x": 3.2,
+        "y": 3.2,
+        "z": 3.52
+      },
+      "bytes": 24240,
+      "dimensions": {
+        "x": 3.2,
+        "y": 3.52,
+        "z": 3.2
+      },
+      "family": "muse",
+      "glb": "assets/original/world/muse/muse_petra.glb",
+      "materials": 3,
+      "name": "Petra Muse Spirit",
+      "sha256": "d2dc3d6ed1ee0444c5220c3ff3fc89e1765ddde83a09e7022c72781372a9499a",
+      "triangles": 268
+    },
+    "muse_sable": {
+      "blend": "assets/original/world/muse/muse_sable.blend",
+      "blender_dimensions": {
+        "x": 3.25,
+        "y": 3.25,
+        "z": 3.55
+      },
+      "bytes": 31740,
+      "dimensions": {
+        "x": 3.25,
+        "y": 3.55,
+        "z": 3.25
+      },
+      "family": "muse",
+      "glb": "assets/original/world/muse/muse_sable.glb",
+      "materials": 3,
+      "name": "Sable Muse Spirit",
+      "sha256": "c8dc75356b5ac4d9755d7358f5dc39d9c5cc50ed69cc4184eb91de9054c3f74e",
+      "triangles": 376
+    },
+    "muse_selene": {
+      "blend": "assets/original/world/muse/muse_selene.blend",
+      "blender_dimensions": {
+        "x": 3.4,
+        "y": 3.4,
+        "z": 3.64
+      },
+      "bytes": 36240,
+      "dimensions": {
+        "x": 3.4,
+        "y": 3.64,
+        "z": 3.4
+      },
+      "family": "muse",
+      "glb": "assets/original/world/muse/muse_selene.glb",
+      "materials": 3,
+      "name": "Selene Muse Spirit",
+      "sha256": "c8dadf62ed7847460feeed1da21c8ede7cd31880a6502d95dc774c8861393032",
+      "triangles": 436
+    },
+    "muse_vesper": {
+      "blend": "assets/original/world/muse/muse_vesper.blend",
+      "blender_dimensions": {
+        "x": 3.25,
+        "y": 3.25,
+        "z": 3.55
+      },
+      "bytes": 31740,
+      "dimensions": {
+        "x": 3.25,
+        "y": 3.55,
+        "z": 3.25
+      },
+      "family": "muse",
+      "glb": "assets/original/world/muse/muse_vesper.glb",
+      "materials": 3,
+      "name": "Vesper Muse Spirit",
+      "sha256": "9edb4e6c3a03185712d4c3e9bbbd3ef4eb74e0a2e7143a7f9b0cf99d162b8b84",
+      "triangles": 376
+    },
+    "mythical_aetherwing": {
+      "blend": "assets/original/world/creature/mythical_aetherwing.blend",
+      "blender_dimensions": {
+        "x": 35.2,
+        "y": 22.0,
+        "z": 12.1
+      },
+      "bytes": 38780,
+      "dimensions": {
+        "x": 35.2,
+        "y": 12.1,
+        "z": 22.0
+      },
+      "family": "creature",
+      "glb": "assets/original/world/creature/mythical_aetherwing.glb",
+      "materials": 3,
+      "name": "The Aetherwing",
+      "sha256": "09d5601bfe11284d41ad7d86de28b306417765889a03b0829442c957f8468219",
+      "triangles": 488
+    },
+    "mythical_aurora": {
+      "blend": "assets/original/world/creature/mythical_aurora.blend",
+      "blender_dimensions": {
+        "x": 25.2,
+        "y": 9.0,
+        "z": 4.95
+      },
+      "bytes": 36008,
+      "dimensions": {
+        "x": 25.2,
+        "y": 4.95,
+        "z": 9.0
+      },
+      "family": "creature",
+      "glb": "assets/original/world/creature/mythical_aurora.glb",
+      "materials": 3,
+      "name": "Aurora, the Frost Stag",
+      "sha256": "eaea4fe00dd2cdfc6b9690439e46fc614d976e1e689d1a87894e0e6f6509685a",
+      "triangles": 452
+    },
+    "mythical_tidecrown": {
+      "blend": "assets/original/world/creature/mythical_tidecrown.blend",
+      "blender_dimensions": {
+        "x": 36.8,
+        "y": 23.0,
+        "z": 8.05
+      },
+      "bytes": 48156,
+      "dimensions": {
+        "x": 36.8,
+        "y": 8.05,
+        "z": 23.0
+      },
+      "family": "creature",
+      "glb": "assets/original/world/creature/mythical_tidecrown.glb",
+      "materials": 3,
+      "name": "The Tidecrown",
+      "sha256": "f5f4a521fbe3a497beec69c2ee532098633dde38bc0f7ec1b72dd86db7503540",
+      "triangles": 576
+    },
+    "pickaxe_obsidian": {
+      "blend": "assets/original/world/tool/pickaxe_obsidian.blend",
+      "blender_dimensions": {
+        "x": 2.1,
+        "y": 0.95,
+        "z": 3.9
+      },
+      "bytes": 19004,
+      "dimensions": {
+        "x": 2.1,
+        "y": 3.9,
+        "z": 0.95
+      },
+      "family": "tool",
+      "glb": "assets/original/world/tool/pickaxe_obsidian.glb",
+      "materials": 3,
+      "name": "Obsidian Pickaxe",
+      "sha256": "07c1af8bfaa82d0c48901434b94c70ce662bdc426da9cc22dd65cb9577f89938",
+      "triangles": 236
+    },
+    "pickaxe_starter": {
+      "blend": "assets/original/world/tool/pickaxe_starter.blend",
+      "blender_dimensions": {
+        "x": 2.1,
+        "y": 0.95,
+        "z": 3.9
+      },
+      "bytes": 18216,
+      "dimensions": {
+        "x": 2.1,
+        "y": 3.9,
+        "z": 0.95
+      },
+      "family": "tool",
+      "glb": "assets/original/world/tool/pickaxe_starter.glb",
+      "materials": 3,
+      "name": "Starter Forged Pickaxe",
+      "sha256": "1e67a14c7126739ccc226c4f009a1a54fd74c496cdba0586a500ba51e5dfa83b",
+      "triangles": 224
+    },
+    "pickaxe_steel": {
+      "blend": "assets/original/world/tool/pickaxe_steel.blend",
+      "blender_dimensions": {
+        "x": 2.1,
+        "y": 0.95,
+        "z": 3.9
+      },
+      "bytes": 18160,
+      "dimensions": {
+        "x": 2.1,
+        "y": 3.9,
+        "z": 0.95
+      },
+      "family": "tool",
+      "glb": "assets/original/world/tool/pickaxe_steel.glb",
+      "materials": 3,
+      "name": "Hardened Steel Pickaxe",
+      "sha256": "5fc297a24ce2f91db6d1504ae4578893289f2c49283c451cbbd9e58214f0a8f6",
+      "triangles": 224
+    },
+    "pickaxe_titanium": {
+      "blend": "assets/original/world/tool/pickaxe_titanium.blend",
+      "blender_dimensions": {
+        "x": 2.1,
+        "y": 0.95,
+        "z": 3.9
+      },
+      "bytes": 18212,
+      "dimensions": {
+        "x": 2.1,
+        "y": 3.9,
+        "z": 0.95
+      },
+      "family": "tool",
+      "glb": "assets/original/world/tool/pickaxe_titanium.glb",
+      "materials": 3,
+      "name": "Titanium Pickaxe",
+      "sha256": "d7dae3a594dc2ffff281bfa0404a5b6e31d0bd052fab2d102ccbf8d75bf35795",
+      "triangles": 224
+    },
+    "pickaxe_void": {
+      "blend": "assets/original/world/tool/pickaxe_void.blend",
+      "blender_dimensions": {
+        "x": 2.1,
+        "y": 0.95,
+        "z": 3.9
+      },
+      "bytes": 22032,
+      "dimensions": {
+        "x": 2.1,
+        "y": 3.9,
+        "z": 0.95
+      },
+      "family": "tool",
+      "glb": "assets/original/world/tool/pickaxe_void.glb",
+      "materials": 3,
+      "name": "Void-Forged Pickaxe",
+      "sha256": "e465c54e838853d73879d243d3712c2be3d9eac3f40f9bb23d5599f377273c99",
+      "triangles": 272
+    },
+    "structure_diveboard": {
+      "blend": "assets/original/world/structure/structure_diveboard.blend",
+      "blender_dimensions": {
+        "x": 28.0,
+        "y": 18.0,
+        "z": 16.0
+      },
+      "bytes": 35120,
+      "dimensions": {
+        "x": 28.0,
+        "y": 16.0,
+        "z": 18.0
+      },
+      "family": "structure",
+      "glb": "assets/original/world/structure/structure_diveboard.glb",
+      "materials": 3,
+      "name": "Harbor Dive Board",
+      "sha256": "7dc3a2cc86b801dcd55eaee7d3eb96e56513ca0c0de627f892721910e57de7fb",
+      "triangles": 464
+    },
+    "structure_elevator": {
+      "blend": "assets/original/world/structure/structure_elevator.blend",
+      "blender_dimensions": {
+        "x": 24.0,
+        "y": 24.0,
+        "z": 58.0
+      },
+      "bytes": 27568,
+      "dimensions": {
+        "x": 24.0,
+        "y": 58.0,
+        "z": 24.0
+      },
+      "family": "structure",
+      "glb": "assets/original/world/structure/structure_elevator.glb",
+      "materials": 3,
+      "name": "Ruin Elevator",
+      "sha256": "b687c937dcd04237c8556cde72ae06a55586120fcaaa2a97d4e9d14734ffa5e0",
+      "triangles": 348
+    },
+    "structure_forgedock": {
+      "blend": "assets/original/world/structure/structure_forgedock.blend",
+      "blender_dimensions": {
+        "x": 36.0,
+        "y": 46.0,
+        "z": 18.0
+      },
+      "bytes": 25892,
+      "dimensions": {
+        "x": 36.0,
+        "y": 18.0,
+        "z": 46.0
+      },
+      "family": "structure",
+      "glb": "assets/original/world/structure/structure_forgedock.glb",
+      "materials": 3,
+      "name": "Forge Dock",
+      "sha256": "97e841f5355cb1012914f13af3da3fabb5c86915f51ca940adaa80436405a86b",
+      "triangles": 332
+    },
+    "structure_reeddome": {
+      "blend": "assets/original/world/structure/structure_reeddome.blend",
+      "blender_dimensions": {
+        "x": 46.0,
+        "y": 46.0,
+        "z": 30.0
+      },
+      "bytes": 46784,
+      "dimensions": {
+        "x": 46.0,
+        "y": 30.0,
+        "z": 46.0
+      },
+      "family": "structure",
+      "glb": "assets/original/world/structure/structure_reeddome.glb",
+      "materials": 3,
+      "name": "Reef Air-Dome",
+      "sha256": "6ecfb31c2627c4cedd0d3b2750060c3d39425d4ab65241e8685eb3ea0bb49a65",
+      "triangles": 624
+    },
+    "structure_research": {
+      "blend": "assets/original/world/structure/structure_research.blend",
+      "blender_dimensions": {
+        "x": 38.0,
+        "y": 52.0,
+        "z": 24.0
+      },
+      "bytes": 31440,
+      "dimensions": {
+        "x": 38.0,
+        "y": 24.0,
+        "z": 52.0
+      },
+      "family": "structure",
+      "glb": "assets/original/world/structure/structure_research.glb",
+      "materials": 3,
+      "name": "Tidewreck Research Station",
+      "sha256": "f6d4f860d72f4f12d8709e018ff25c812ee927e5277398ecb7e79d1f08236195",
+      "triangles": 424
+    },
+    "structure_subdock": {
+      "blend": "assets/original/world/structure/structure_subdock.blend",
+      "blender_dimensions": {
+        "x": 44.0,
+        "y": 30.0,
+        "z": 20.0
+      },
+      "bytes": 33596,
+      "dimensions": {
+        "x": 44.0,
+        "y": 20.0,
+        "z": 30.0
+      },
+      "family": "structure",
+      "glb": "assets/original/world/structure/structure_subdock.glb",
+      "materials": 3,
+      "name": "Glasswing Sub Dock",
+      "sha256": "c7b432c303f8a7ebc46fe939629962dd1ba4bbbd979a17a14f4b7eb0659388d3",
+      "triangles": 432
+    },
+    "structure_ventcathedral": {
+      "blend": "assets/original/world/structure/structure_ventcathedral.blend",
+      "blender_dimensions": {
+        "x": 52.0,
+        "y": 52.0,
+        "z": 48.0
+      },
+      "bytes": 38508,
+      "dimensions": {
+        "x": 52.0,
+        "y": 48.0,
+        "z": 52.0
+      },
+      "family": "structure",
+      "glb": "assets/original/world/structure/structure_ventcathedral.glb",
+      "materials": 3,
+      "name": "Vent Cathedral",
+      "sha256": "d65fce842d8699c7019ca73fc4934db0ca76d3428d8868d201ff8188e11e869f",
+      "triangles": 512
+    },
+    "structure_volcanicforge": {
+      "blend": "assets/original/world/structure/structure_volcanicforge.blend",
+      "blender_dimensions": {
+        "x": 46.0,
+        "y": 40.0,
+        "z": 34.0
+      },
+      "bytes": 33700,
+      "dimensions": {
+        "x": 46.0,
+        "y": 34.0,
+        "z": 40.0
+      },
+      "family": "structure",
+      "glb": "assets/original/world/structure/structure_volcanicforge.glb",
+      "materials": 3,
+      "name": "Volcanic Forge",
+      "sha256": "3db9652e1b4413f1061b7f4ae7d43828ed52debb8abb118a5616edb4980dac78",
+      "triangles": 436
+    },
+    "tool_charge": {
+      "blend": "assets/original/world/tool/tool_charge.blend",
+      "blender_dimensions": {
+        "x": 1.6,
+        "y": 0.8,
+        "z": 3.2
+      },
+      "bytes": 19780,
+      "dimensions": {
+        "x": 1.6,
+        "y": 3.2,
+        "z": 0.8
+      },
+      "family": "tool",
+      "glb": "assets/original/world/tool/tool_charge.glb",
+      "materials": 3,
+      "name": "Blasting Charge",
+      "sha256": "01485c59a7d012535cb075608a674833ecc9be967563e3456202908dc9fc8883",
+      "triangles": 260
+    },
+    "tool_drill": {
+      "blend": "assets/original/world/tool/tool_drill.blend",
+      "blender_dimensions": {
+        "x": 1.6,
+        "y": 0.8,
+        "z": 3.2
+      },
+      "bytes": 16824,
+      "dimensions": {
+        "x": 1.6,
+        "y": 3.2,
+        "z": 0.8
+      },
+      "family": "tool",
+      "glb": "assets/original/world/tool/tool_drill.glb",
+      "materials": 3,
+      "name": "Seismic Drill",
+      "sha256": "57cb23cf8117417be8fdbaa21918891a1334e4efe1578ced5bdeaf0c05c64ac6",
+      "triangles": 216
+    },
+    "tool_flare": {
+      "blend": "assets/original/world/tool/tool_flare.blend",
+      "blender_dimensions": {
+        "x": 1.6,
+        "y": 0.8,
+        "z": 3.2
+      },
+      "bytes": 17040,
+      "dimensions": {
+        "x": 1.6,
+        "y": 3.2,
+        "z": 0.8
+      },
+      "family": "tool",
+      "glb": "assets/original/world/tool/tool_flare.glb",
+      "materials": 3,
+      "name": "Flare Launcher",
+      "sha256": "c296f3b428dfc1aeaddfce38637ff4a7fc4d6f3c3246bc1959100f0012c849d3",
+      "triangles": 220
+    },
+    "tool_grapple": {
+      "blend": "assets/original/world/tool/tool_grapple.blend",
+      "blender_dimensions": {
+        "x": 1.6,
+        "y": 0.8,
+        "z": 3.2
+      },
+      "bytes": 23156,
+      "dimensions": {
+        "x": 1.6,
+        "y": 3.2,
+        "z": 0.8
+      },
+      "family": "tool",
+      "glb": "assets/original/world/tool/tool_grapple.glb",
+      "materials": 3,
+      "name": "Spelunker's Grapple",
+      "sha256": "abb0d92b2bd7473653c4ef7a96a8cb616eac4d33b81b14786af3a08fe4b68317",
+      "triangles": 308
+    },
+    "tool_lantern": {
+      "blend": "assets/original/world/tool/tool_lantern.blend",
+      "blender_dimensions": {
+        "x": 1.6,
+        "y": 0.8,
+        "z": 3.2
+      },
+      "bytes": 28676,
+      "dimensions": {
+        "x": 1.6,
+        "y": 3.2,
+        "z": 0.8
+      },
+      "family": "tool",
+      "glb": "assets/original/world/tool/tool_lantern.glb",
+      "materials": 3,
+      "name": "Candela Lantern",
+      "sha256": "72684b461a508b448edbeb801140228e3004d04dd3084a4ac77c65316520ad99",
+      "triangles": 376
+    },
+    "tool_scanner": {
+      "blend": "assets/original/world/tool/tool_scanner.blend",
+      "blender_dimensions": {
+        "x": 1.6,
+        "y": 0.8,
+        "z": 3.2
+      },
+      "bytes": 22788,
+      "dimensions": {
+        "x": 1.6,
+        "y": 3.2,
+        "z": 0.8
+      },
+      "family": "tool",
+      "glb": "assets/original/world/tool/tool_scanner.glb",
+      "materials": 3,
+      "name": "Resonance Scanner",
+      "sha256": "5a357c460dad0232b1c5dbaa54b90b556d4fc87e2cd607f943292d929ba8bfdc",
+      "triangles": 304
+    },
+    "vehicle_bathysphere": {
+      "blend": "assets/original/world/machine/vehicle_bathysphere.blend",
+      "blender_dimensions": {
+        "x": 7.0,
+        "y": 7.0,
+        "z": 5.0
+      },
+      "bytes": 55804,
+      "dimensions": {
+        "x": 7.0,
+        "y": 5.0,
+        "z": 7.0
+      },
+      "family": "machine",
+      "glb": "assets/original/world/machine/vehicle_bathysphere.glb",
+      "materials": 3,
+      "name": "Abyssal Bathysphere",
+      "sha256": "498f38062825a4c40fddf1ba985b873f7d92725cc626201de60339b9846f3dce",
+      "triangles": 740
+    },
+    "vehicle_buggy": {
+      "blend": "assets/original/world/machine/vehicle_buggy.blend",
+      "blender_dimensions": {
+        "x": 8.2,
+        "y": 12.0,
+        "z": 4.4
+      },
+      "bytes": 33588,
+      "dimensions": {
+        "x": 8.2,
+        "y": 4.4,
+        "z": 12.0
+      },
+      "family": "machine",
+      "glb": "assets/original/world/machine/vehicle_buggy.glb",
+      "materials": 3,
+      "name": "Dune Buggy",
+      "sha256": "946c1184d47b7b168e4e5e4040c2bd3be721c85b048e7f9f97630b14a56fd398",
+      "triangles": 456
+    },
+    "vehicle_ferry": {
+      "blend": "assets/original/world/machine/vehicle_ferry.blend",
+      "blender_dimensions": {
+        "x": 8.4,
+        "y": 15.8,
+        "z": 11.0
+      },
+      "bytes": 26116,
+      "dimensions": {
+        "x": 8.4,
+        "y": 11.0,
+        "z": 15.8
+      },
+      "family": "machine",
+      "glb": "assets/original/world/machine/vehicle_ferry.glb",
+      "materials": 3,
+      "name": "Tideferry",
+      "sha256": "307b4fa237ebc26cbc7b411302d0d28604b16e63608244ec33e103a161310567",
+      "triangles": 328
+    },
+    "vehicle_rig": {
+      "blend": "assets/original/world/machine/vehicle_rig.blend",
+      "blender_dimensions": {
+        "x": 8.2,
+        "y": 12.0,
+        "z": 7.2
+      },
+      "bytes": 34088,
+      "dimensions": {
+        "x": 8.2,
+        "y": 7.2,
+        "z": 12.0
+      },
+      "family": "machine",
+      "glb": "assets/original/world/machine/vehicle_rig.glb",
+      "materials": 3,
+      "name": "Core Rig",
+      "sha256": "acc7f5a3cc95f941f6466b30d6afba03867497dad02927c56f2875d2f7185880",
+      "triangles": 476
+    },
+    "vehicle_skiff": {
+      "blend": "assets/original/world/machine/vehicle_skiff.blend",
+      "blender_dimensions": {
+        "x": 8.2,
+        "y": 12.0,
+        "z": 2.2
+      },
+      "bytes": 33108,
+      "dimensions": {
+        "x": 8.2,
+        "y": 2.2,
+        "z": 12.0
+      },
+      "family": "machine",
+      "glb": "assets/original/world/machine/vehicle_skiff.glb",
+      "materials": 3,
+      "name": "Glass Skiff",
+      "sha256": "2977cc9a342bb8c9bb20ae023ffc97e696f2c8b77470d7a2c9e7e5ef3a0dc27f",
+      "triangles": 432
+    },
+    "vehicle_sky": {
+      "blend": "assets/original/world/machine/vehicle_sky.blend",
+      "blender_dimensions": {
+        "x": 18.0,
+        "y": 12.0,
+        "z": 3.2
+      },
+      "bytes": 24996,
+      "dimensions": {
+        "x": 18.0,
+        "y": 3.2,
+        "z": 12.0
+      },
+      "family": "machine",
+      "glb": "assets/original/world/machine/vehicle_sky.glb",
+      "materials": 3,
+      "name": "Sky Manta",
+      "sha256": "dcdb1b207c6cc1aba0c7658b9f7524b1b649025e7a9ce28d96a64bc9951ea9f8",
+      "triangles": 312
+    },
+    "vehicle_sub": {
+      "blend": "assets/original/world/machine/vehicle_sub.blend",
+      "blender_dimensions": {
+        "x": 8.2,
+        "y": 12.0,
+        "z": 3.6
+      },
+      "bytes": 38036,
+      "dimensions": {
+        "x": 8.2,
+        "y": 3.6,
+        "z": 12.0
+      },
+      "family": "machine",
+      "glb": "assets/original/world/machine/vehicle_sub.glb",
+      "materials": 3,
+      "name": "Glasswing Sub",
+      "sha256": "8a0bd1fd4b748f824f52627606c6be703f7eadd7684ec224a59a9c6d298b278d",
+      "triangles": 484
+    },
+    "wayfarer_nia": {
+      "blend": "assets/original/world/character/wayfarer_nia.blend",
+      "blender_dimensions": {
+        "x": 5.8,
+        "y": 5.8,
+        "z": 8.6
+      },
+      "bytes": 32160,
+      "dimensions": {
+        "x": 5.8,
+        "y": 8.6,
+        "z": 5.8
+      },
+      "family": "character",
+      "glb": "assets/original/world/character/wayfarer_nia.glb",
+      "materials": 4,
+      "name": "Nia",
+      "sha256": "04a42acb733451f5530d422fc65b0d6b0c0790480abfe16c8df3fdc09de150b3",
+      "triangles": 388
+    },
+    "wayfarer_orin": {
+      "blend": "assets/original/world/character/wayfarer_orin.blend",
+      "blender_dimensions": {
+        "x": 5.8,
+        "y": 5.8,
+        "z": 8.6
+      },
+      "bytes": 29200,
+      "dimensions": {
+        "x": 5.8,
+        "y": 8.6,
+        "z": 5.8
+      },
+      "family": "character",
+      "glb": "assets/original/world/character/wayfarer_orin.glb",
+      "materials": 4,
+      "name": "Orin",
+      "sha256": "b4b269fe2f63bce0eed6bc61a17d70f351e0a270f89ce6b1df80177a9861d222",
+      "triangles": 352
+    },
+    "wayfarer_vael": {
+      "blend": "assets/original/world/character/wayfarer_vael.blend",
+      "blender_dimensions": {
+        "x": 5.8,
+        "y": 5.8,
+        "z": 8.6
+      },
+      "bytes": 29252,
+      "dimensions": {
+        "x": 5.8,
+        "y": 8.6,
+        "z": 5.8
+      },
+      "family": "character",
+      "glb": "assets/original/world/character/wayfarer_vael.glb",
+      "materials": 4,
+      "name": "Vael",
+      "sha256": "3cceb68e1e381cee6d93f76da0e5d8f17345fe69d7b2aaa7e7d1eab02d3f886d",
+      "triangles": 352
+    }
+  },
+  "catalog": "projects/hidden-gems/assets/forge/catalog.json",
+  "catalog_sha256": "13ec66a603fae75272aa6df6392e549cab792257f9f36cc2a2432c4631f56df3",
+  "families": {
+    "boss": 1,
+    "character": 14,
+    "creature": 9,
+    "gem": 21,
+    "machine": 7,
+    "muse": 12,
+    "structure": 8,
+    "tool": 11
+  },
+  "source": "scripts/blender/build_world_forge.py",
+  "total_bytes": 2213544,
+  "total_triangles": 27044,
+  "version": "v59"
+}

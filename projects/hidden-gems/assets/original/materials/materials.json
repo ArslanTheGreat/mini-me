@@ -1,0 +1,162 @@
+{
+  "forged_iron": {
+    "base": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/forged_iron/forged_iron-base.png",
+      "size": 1024,
+      "bytes": 294280
+    },
+    "rough": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/forged_iron/forged_iron-rough.png",
+      "size": 1024,
+      "bytes": 241083
+    },
+    "normal": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/forged_iron/forged_iron-normal.png",
+      "size": 1024,
+      "bytes": 540528
+    },
+    "material": "forged_iron",
+    "uv": "smart project, 16 px margin at 1024",
+    "swatch": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/forged_iron/forged_iron-swatch.png"
+  },
+  "dark_oak": {
+    "base": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/dark_oak/dark_oak-base.png",
+      "size": 1024,
+      "bytes": 385028
+    },
+    "rough": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/dark_oak/dark_oak-rough.png",
+      "size": 1024,
+      "bytes": 352532
+    },
+    "normal": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/dark_oak/dark_oak-normal.png",
+      "size": 1024,
+      "bytes": 767121
+    },
+    "material": "dark_oak",
+    "uv": "smart project, 16 px margin at 1024",
+    "swatch": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/dark_oak/dark_oak-swatch.png"
+  },
+  "leather": {
+    "base": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/leather/leather-base.png",
+      "size": 1024,
+      "bytes": 377993
+    },
+    "rough": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/leather/leather-rough.png",
+      "size": 1024,
+      "bytes": 351271
+    },
+    "normal": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/leather/leather-normal.png",
+      "size": 1024,
+      "bytes": 842506
+    },
+    "material": "leather",
+    "uv": "smart project, 16 px margin at 1024",
+    "swatch": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/leather/leather-swatch.png"
+  },
+  "gilt_brass": {
+    "base": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/gilt_brass/gilt_brass-base.png",
+      "size": 1024,
+      "bytes": 385144
+    },
+    "rough": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/gilt_brass/gilt_brass-rough.png",
+      "size": 1024,
+      "bytes": 326936
+    },
+    "normal": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/gilt_brass/gilt_brass-normal.png",
+      "size": 1024,
+      "bytes": 459686
+    },
+    "material": "gilt_brass",
+    "uv": "smart project, 16 px margin at 1024",
+    "swatch": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/gilt_brass/gilt_brass-swatch.png"
+  },
+  "salted_rope": {
+    "base": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/salted_rope/salted_rope-base.png",
+      "size": 1024,
+      "bytes": 550806
+    },
+    "rough": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/salted_rope/salted_rope-rough.png",
+      "size": 1024,
+      "bytes": 489663
+    },
+    "normal": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/salted_rope/salted_rope-normal.png",
+      "size": 1024,
+      "bytes": 1026915
+    },
+    "material": "salted_rope",
+    "uv": "smart project, 16 px margin at 1024",
+    "swatch": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/salted_rope/salted_rope-swatch.png"
+  },
+  "cave_rock": {
+    "base": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/cave_rock/cave_rock-base.png",
+      "size": 1024,
+      "bytes": 261023
+    },
+    "rough": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/cave_rock/cave_rock-rough.png",
+      "size": 1024,
+      "bytes": 195865
+    },
+    "normal": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/cave_rock/cave_rock-normal.png",
+      "size": 1024,
+      "bytes": 244560
+    },
+    "material": "cave_rock",
+    "uv": "smart project, 16 px margin at 1024",
+    "swatch": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/cave_rock/cave_rock-swatch.png"
+  },
+  "gem_crystal": {
+    "base": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/gem_crystal/gem_crystal-base.png",
+      "size": 1024,
+      "bytes": 389790
+    },
+    "rough": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/gem_crystal/gem_crystal-rough.png",
+      "size": 1024,
+      "bytes": 297405
+    },
+    "normal": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/gem_crystal/gem_crystal-normal.png",
+      "size": 1024,
+      "bytes": 271745
+    },
+    "material": "gem_crystal",
+    "uv": "smart project, 16 px margin at 1024",
+    "swatch": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/gem_crystal/gem_crystal-swatch.png"
+  },
+  "cloth": {
+    "base": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/cloth/cloth-base.png",
+      "size": 1024,
+      "bytes": 589808
+    },
+    "rough": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/cloth/cloth-rough.png",
+      "size": 1024,
+      "bytes": 482153
+    },
+    "normal": {
+      "path": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/cloth/cloth-normal.png",
+      "size": 1024,
+      "bytes": 1001216
+    },
+    "material": "cloth",
+    "uv": "smart project, 16 px margin at 1024",
+    "swatch": "/workspace/chats/dc717526213fe0ba6ee8477b/projects/hidden-gems/assets/original/materials/cloth/cloth-swatch.png"
+  }
+}

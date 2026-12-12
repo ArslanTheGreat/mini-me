@@ -426,3 +426,77 @@ Not done: the Snipe-For-Animals HUD, palette pass, animation. Tier 1 and 2 frame
 It loaded in Play and returned `SnipeHud built`. Then the MCP bridge went offline:
 `HTTP 530 ... error code: 1033` on three retries, so no frame was captured and the seam retest could
 not run. No pictures this pass.
+
+## Pass 123 — Blender pipeline upgrade (cookbook, material library, rebuilt assets)
+
+Everything below runs headless through `bash scripts/blender/run_blender.sh` with the lavapipe
+Vulkan ICD exported (see AGENTS.md). Nothing here has been uploaded or published.
+
+### 1. Cookbook — `scripts/blender/cookbook/`
+
+22 importable pages, `01_bmesh_loops` … `22_roblox_export`, each with `fast()`, `slow()`, `demo()`
+and a docstring that says what it is for, the fast route, the slow route to avoid, and a timing
+measured on a 10,804-triangle mesh. `run_all.py` runs every page, stamps the seconds back into the
+docstrings and writes `docs/blender-cookbook.md` + `.json`. Full run: **11 s**, no failures.
+Honest exceptions, written into the pages: `20_vertex_colours` and `22_roblox_export` are *faster*
+on the shortcut route (POINT-domain colour, whole-scene export) — those shortcuts break Roblox
+vertex colours and the normal map, so the fast route is the correct one, not the quickest one.
+
+### 2. Material library — `scripts/blender/materials.py`
+
+Eight looks (forged iron, dark oak, leather, gilt brass, salted rope, cave rock, gem crystal,
+cloth) built from noise, voronoi, wave and a gradient, with pointiness edge wear and AO grime.
+Base colour bakes through an **Emission** shader (a metallic Principled bakes black under DIFFUSE
+COLOR); roughness and normal bake with Cycles at 1024, 2048 for the hero pickaxe. Output:
+`assets/original/materials/<look>/{base,rough,normal,swatch}.png` (14 MB total) and the same maps
+packed into each GLB. Library bake: **278 s** for all eight.
+
+### 3. Rebuilt assets (v2), with the old models kept under `v1/`
+
+| asset | tris | budget | LOD50 / LOD25 | build now | build before (v1) | GLB |
+|---|---|---|---|---|---|---|
+| starter pickaxe | 5,192 | 8,000 | 2,596 / 1,298 | 0.10 s | 69 s (all five) | 3.58 MB |
+| steel pickaxe | 8,000 | 8,000 | 4,000 / 2,000 | 0.20 s | — | 3.81 MB |
+| titanium pickaxe | 8,000 | 8,000 | 4,000 / 2,000 | 0.19 s | — | 3.84 MB |
+| obsidian pickaxe | 7,998 | 8,000 | 3,999 / 1,999 | 0.18 s | — | 3.97 MB |
+| void pickaxe (hero, 2048 maps) | 8,000 | 8,000 | 4,000 / 2,000 | 0.21 s | — | 3.98 MB |
+| tideferry-v2 | 4,136 | 20,000 | 2,068 / 1,033 | 42 s | 23 s | 1.31 MB |
+| volcanic forge-v2 | 3,452 | 30,000 | 1,726 / 863 | 49 s | 90 s | 0.96 MB |
+
+The pickaxes are rebuilt in place (the old ones are in `pickaxes/v1/`). The tideferry and the
+forge are written as **`tideferry-v2`** and **`structure_volcanicforge-v2`** next to the uploaded
+`tideferry.glb` / `structure_volcanicforge.glb`: those two byte streams are the ones already in
+Roblox, and the v57/v59 contract tests (13 primitives, 892 tris, 83-asset manifest hash) pin them.
+Replacing them in place would have broken the shipped asset contract. Nothing is published; the
+v2 files wait for an upload pass.
+
+The three heaviest tiers came in at 14,000 tris on the first build; the budget gate printed
+"OVER by 6,032" and the builder decimates to the stated budget before export, so every pickaxe now
+lands at or under 8,000. The tideferry and the forge were under budget first time.
+Forge footprint is **33.8 × 31.3 × 41.5 m** against the 46 × 34 × 40 m target: the caldera is
+narrower than planned.
+
+### 4. What the close-ups prove — and what they do not
+
+Proven: the pickaxe reads as a pickaxe at 10 m (curved pick arm, short adze, 1.15 m tall, origin on
+the ground); the leather wrap and its raised bands survive at arm's length; the forged-iron maps
+show hammered wear and edge brightening instead of the flat grey the first bake produced; the
+dark oak grain and the tideferry planking read under the same light as every other asset.
+
+**Still wrong, and the next three fixes in order:**
+1. The pickaxe cheek plates and the spine ridge render as detached black slabs instead of forgings
+   sunk into the head — they need to sit on the arm's surface, not near it.
+2. The tideferry sail is a clipped plane and one rope leaves the mast in mid-air; both need a
+   second pass with the yard and the shroud attachments.
+3. The forge is still too dark to read, and the caldera rim is a smooth dome rather than a built
+   stone lip.
+
+### 5. Gates
+
+`scripts/test/test_blender_pipeline.py` (9 tests, stdlib only, no bpy) checks that every technique
+in the brief has a page, that each page carries the four docstring sections and a measured timing,
+that the generated doc lists every page, that the library has the eight looks with all their
+channels, that edge wear, grime and the gradient are in the graph, that the bake writes three maps,
+and that `docs/blender-standard.md` still states budget, blockout, edge loops, UV, bake, LOD and
+origin rules. `finish_asset(..., budget=N)` prints `OVER by N` in the build log, and the standard
+is `docs/blender-standard.md`.
