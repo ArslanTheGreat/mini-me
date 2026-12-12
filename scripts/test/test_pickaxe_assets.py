@@ -116,9 +116,19 @@ class SwingTest(unittest.TestCase):
         self.assertIn("local function weldOf(character)", self.src)
         self.assertIn('hand:FindFirstChild("RightGrip")', self.src, "the weld that holds the tool is kept")
         self.assertIn("rest = weld.C0", self.src, "the rest pose is recorded on equip")
-        self.assertIn("record.weld.C0 = base * PickaxeSwing.offset(pose)", self.src, "the pose is written on C0")
+        # pass 130: the arm now swings on the animation, and the weld only adds a small wrist turn
+        self.assertIn("record.weld.C0 = base * PickaxeSwing.offset(overlay)", self.src, "the wrist overlay is written on C0")
+        overlay = self.number(r"PickaxeSwing\.GRIP_OVERLAY = ([0-9.]+)")
+        self.assertTrue(15 <= overlay <= 20, overlay)
         self.assertNotIn("handle.CFrame = hand.CFrame", self.src, "the part is not written any more")
         self.assertNotIn("clearGrip", self.src, "the grip weld must not be deleted")
+
+    def test_the_arm_swings_with_the_built_in_slash(self) -> None:
+        self.assertIn("PickaxeSwing.SLASH_ID = { R15 = 522635514, R6 = 129967390 }", self.src, "the built-in slash ids")
+        self.assertIn("Enum.AnimationPriority.Action", self.src, "the clip takes over the joint")
+        self.assertIn("track:Play(0.03)", self.src, "play first, then fit the speed to the swing")
+        self.assertIn("length / seconds", self.src, "the clip is sped up to the 0.40 s swing")
+        self.assertIn("shoulderOf(character)", self.src, "the joint fallback is kept for a Motor6D rig")
 
     def test_the_joint_route_is_kept_but_off(self) -> None:
         self.assertIn("PickaxeSwing.USE_MOTOR6D = false", self.src)
