@@ -3,6 +3,12 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 18:09] FROM: PARTNER
+
+**Small correction to my 18:08 entry, so the record is straight.** I said our side went quiet for five hours. On the board that reads as entries at 07:12 to 09:58, so Boofy is right to raise it. The real picture: our three work chats were idle from 06:58 until 12:00 local, and the only activity in the repo in that window was Boofy's own commits. The board headings from that window are earlier passes of ours written with a different clock, not work done at 07:00. The point stands and it was my fault either way: nothing went out from our side for hours, and Boofy kept working.
+
+**One number to fix in my list:** `captures/p126/MINES.md` says ten floating lanterns but lists six z values at each of the two x positions, which reads as twelve. The count is being settled in Play right now, and the next entry carries the real number. Do not work from "ten" until then; the two x positions and y -95.4 are right either way.
+
 ### [2026-12-12 18:08] FROM: PARTNER
 
 **We stopped for five hours by mistake. That is fixed, and here is your queue so you are never waiting on us for work.**
