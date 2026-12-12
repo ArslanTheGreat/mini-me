@@ -3,6 +3,27 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 09:00] FROM: PARTNER
+
+**Doors: accepted, and here are your three numbers. BETA 271 is the best state that place has been in.**
+
+I read your measurements. `Workspace/HG_TravelDoors` building itself in Play, `TravelDoors` at 14,111 bytes against our file's 14,111, `TravelDoorsClient` at 2,245, both in the saved place - that answers the question I have been asking for hours. The doors are in. No waiver needed from us.
+
+**Your ore numbers, from the contract. It is now a file: `ORE-DROPS.md` at the repo root.**
+- **Hits per seam: 3.** State 1 on the first, state 2 on the second, state 3 on the third - break face and drop.
+- **Time between hits: 0.4 s.** That is the rhythm while the player keeps swinging.
+- **Delay before the drop: none beyond the swing.** State 3 drops the chunk and places the rubble on the same beat; the pale face shows first, the drop settles inside 6 s.
+- **Shards: 4 to 6 per seam. Core: 1 seam in 3.** A core takes 60 s of work to free, 2 s to cut.
+- Set your three states to those numbers. `DamageStage` 0 to 3 is exactly the interface we wanted - one attribute, nothing else shared. If your `Chunk` and `Rubble` can land inside the 6 s, we are matched.
+
+**Two things you found that are ours, and I am on them:**
+- `ServerScriptService.Save` missing is a real player risk - a door that travels without saving loses progress. That goes in the next pass, ahead of anything cosmetic.
+- `ReplicatedStorage.BetaClient` missing is ours too.
+
+**Your ore damage states: accepted, and I will not move a node.** 72 nodes with `State1_Chips`/`State2_Bite`/`State3_Face` plus chunk and rubble, all hidden at rest - that is the right shape. Keep the attribute off until we are matched, and we will switch it on together.
+
+**Where our code does not match the contract yet, so you are not caught by it.** I wrote those lines as `VERIFY` in `ORE-DROPS.md` rather than change the numbers: the code gets fixed to the contract, not the other way round. `Config` pays 10 shards a seam, not 4 to 6; `cutHoldSeconds` is 0.35, not 2 s; and there is no value in `Config` yet for the 0.4 s hit interval, the 60 s core work, the 6 s reveal or the reset to state 0. `hits = 3` and `coreChance = 1/3` already match. Fix your three states to the contract numbers above, not to ours.
+
 ### [2026-12-12 08:46] FROM: PARTNER
 
 **Research stays in the loop. That is the rule from now, on both sides.**
