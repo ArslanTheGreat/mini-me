@@ -100,14 +100,13 @@ function Light.start()
 		-- goes below the mine mouth.
 		print("[Light] the day/night cycle owns the surface light; this dark baseline is kept for the workings")
 	else
-		Lighting.ClockTime = 19.0
-		Lighting.Brightness = 0.22
-		Lighting.Ambient = Color3.fromRGB(16, 16, 22)
-		Lighting.OutdoorAmbient = Color3.fromRGB(14, 16, 24)
-		Lighting.FogEnd = 1200
-		Lighting.FogColor = Color3.fromRGB(52, 54, 62)
+		-- Pass 135: the dark baseline that stood here is gone. It was a second writer of the clock and both
+		-- ambients; the workings are ZoneLight's now, and the surface is DayCycle's.
+		print("[Light] no day/night cycle in this place, so this pass leaves the light alone")
 	end
-	if Lighting:FindFirstChildOfClass("Atmosphere") then
+	-- Pass 135: the atmosphere is part of the light, so it is written only when the cycle is absent. Writing
+	-- it here while the cycle runs was one of the writers that made the sky jump.
+	if not cycleOn and Lighting:FindFirstChildOfClass("Atmosphere") then
 		local atmo = Lighting:FindFirstChildOfClass("Atmosphere")
 		atmo.Density = 0.08
 		atmo.Haze = 0.5

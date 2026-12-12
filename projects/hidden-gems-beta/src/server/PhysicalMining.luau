@@ -23,6 +23,19 @@ local TIER_RANK = { timber = "C", dark = "B", vault = "S", village = "C" }
 local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Config"))
 local GAP = Config.economy.toolSwingGap
 
+-- Pass 133: the air of the mine lives in MineAir (dust, settle, hum on one loop). It is optional, so a
+-- place without it still plays with the old single sound.
+local MineAir = nil
+local function mineAir()
+	if MineAir == nil then
+		local ok, mod = pcall(function()
+			return require(script.Parent:WaitForChild("MineAir", 5))
+		end)
+		MineAir = if ok then mod else false
+	end
+	return MineAir or nil
+end
+
 -- tool feel: a better pick swings faster and lands a power blow every third hit
 local TOOL = {
 	[1] = { gap = GAP[1], power = 0, trail = Color3.fromRGB(228, 178, 106) },
@@ -89,7 +102,9 @@ end
 
 local function debris(seam: Model, tier: string, rank: Color3, count: number, at: Vector3)
 	local holder = workspace:FindFirstChild("VillageCavern") or workspace
-	local colour = if tier == "timber" then Color3.fromRGB(228, 178, 106) else rank
+	-- the chips are the broken face, so they take the tier's break tint
+	local tint = seam:GetAttribute("BreakTint")
+	local colour = if typeof(tint) == "Color3" then tint else if tier == "timber" then Color3.fromRGB(228, 178, 106) else rank
 	for i = 1, count do
 		local size = Vector3.new(math.random(2, 5) / 10, math.random(2, 5) / 10, math.random(2, 5) / 10)
 		local piece = Instance.new("Part")
@@ -149,11 +164,13 @@ end
 
 local function collapse(seam: Model, tier: string, rank: Color3)
 	local pivot = seam:GetPivot()
+	local breakTint = seam:GetAttribute("BreakTint")
+	local chunkColour = if typeof(breakTint) == "Color3" then breakTint else rank
 	for i = 1, 7 do
 		local chunk = Instance.new("Part")
 		chunk.Name = "Chunk"
 		chunk.Size = Vector3.new(math.random(8, 18) / 10, math.random(8, 18) / 10, math.random(8, 18) / 10)
-		chunk.Color = if tier == "timber" then Color3.fromRGB(228, 178, 106) else rank
+		chunk.Color = chunkColour
 		chunk.Material = if tier == "timber" then Enum.Material.WoodPlanks else Enum.Material.SmoothPlastic
 		chunk.CFrame = pivot * CFrame.new(math.random(-10, 10) / 10, math.random(-4, 8) / 10, math.random(-10, 10) / 10)
 		chunk.Anchored = false
@@ -232,6 +249,10 @@ local function spawnCore(at: CFrame, player: Player, tier: string)
 	task.delay(0.5, function()
 		if core.Parent then
 			core:SetAttribute("Landing", false)
+			local air = mineAir()
+			if air then
+				air.settle(core.Position, rank)
+			end
 		end
 	end)
 	local light = Instance.new("PointLight")
@@ -239,6 +260,10 @@ local function spawnCore(at: CFrame, player: Player, tier: string)
 	light.Brightness = 1.6
 	light.Color = rank
 	light.Parent = core
+	local air = mineAir()
+	if air then
+		air.hum(core, tier, rank)
+	end
 	local h = Instance.new("Highlight")
 	h.Name = "BibleRim"
 	h.FillTransparency = 1
@@ -431,7 +456,12 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	cracks(seam, stage, face)
 	loseShard(seam)
 	debris(seam, tier, RANK[TIER_RANK[tier] or "C"], if tier == "dark" then 5 else 4, face)
-	sound(seam, face, tier)
+	local air = mineAir()
+	if air then
+		air.hit(face, tier, seam:GetAttribute("BreakTint"))
+	else
+		sound(seam, face, tier)
+	end
 	hitsByTier[tier] = (hitsByTier[tier] or 0) + 1
 
 	-- a small nudge back, and the break gets 60 ms of hit-stop on the client

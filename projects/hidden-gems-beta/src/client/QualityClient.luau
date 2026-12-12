@@ -23,8 +23,8 @@ end
 
 local function setLow(on)
 	low = on
-	Lighting.GlobalShadows = not on
-	Lighting.ShadowSoftness = on and 0 or 0.2
+	-- Pass 135: this used to write Lighting.GlobalShadows and ShadowSoftness, which is a per-player light and
+	-- one of the three client writers. The light is the server's now; LOW only culls lights and part shadows.
 	local lights = allLights()
 	for i, l in ipairs(lights) do
 		l.Enabled = (not on) or (i % 2 == 0)
@@ -42,9 +42,8 @@ local function setLow(on)
 			end
 		end
 	end
-	print(string.format("[Quality] %s: global shadows %s, %d of %d lights on, part shadows %s",
-		on and "LOW" or "HIGH", tostring(Lighting.GlobalShadows), on and math.floor(#lights / 2) or #lights, #lights,
-		on and "off" or "on"))
+	print(string.format("[Quality] %s: %d of %d lights on, part shadows %s; the light itself is the server's",
+		on and "LOW" or "HIGH", on and math.floor(#lights / 2) or #lights, #lights, on and "off" or "on"))
 end
 
 UserInputService.InputBegan:Connect(function(input, processed)
@@ -65,7 +64,7 @@ local function paintRow()
 	if not ROW then
 		return
 	end
-	local isLow = not Lighting.GlobalShadows
+	local isLow = low
 	ROW.label.Text = "QUALITY"
 	ROW.value.Text = isLow and "LOW" or "HIGH"
 	ROW.value.BackgroundColor3 = isLow and Color3.fromRGB(58, 44, 22) or Color3.fromRGB(40, 58, 40)

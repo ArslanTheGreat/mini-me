@@ -317,7 +317,10 @@ local function buildPortal(): Model
 	for _, side in ipairs({ -1, 1 }) do
 		part(model, "Ring foot", Vector3.new(4.4, 2.4, 4.4), CFrame.new(centre + Vector3.new(side * 7.2, 1.2, 0)), stone, Enum.Material.Limestone)
 	end
-	part(model, "Portal step", Vector3.new(18, 0.8, 9), CFrame.new(centre + Vector3.new(0, 0.4, 0)), Color3.fromRGB(180, 174, 164), Enum.Material.Cobblestone)
+	-- A kerb, not a lip. It was 0.80 studs high and a walk north stopped dead at its edge: four stalls in
+	-- nine seconds at z 795.8 (measured pass 132). The top now sits 0.30 over the street, sunk 0.20 into it,
+	-- so there is no gap beside it and no riser to catch the foot.
+	part(model, "Portal step", Vector3.new(18, 0.5, 9), CFrame.new(centre + Vector3.new(0, 0.05, 0)), Color3.fromRGB(180, 174, 164), Enum.Material.Cobblestone)
 
 	-- the glowing surface
 	local face = part(model, "Portal face", Vector3.new(13, 13, 0.5), CFrame.new(centre + Vector3.new(0, 7.6, 0)), deep, Enum.Material.Glass, { Transparency = 0.35 })
@@ -337,7 +340,11 @@ local function buildPortal(): Model
 	beamLight.Parent = beam
 
 	-- sign
-	part(model, "Sign post", Vector3.new(0.6, 10, 0.6), CFrame.new(centre + Vector3.new(0, 5, -3.4)), Color3.fromRGB(90, 64, 44), Enum.Material.Wood)
+	-- Two posts, one each side of the lane. A single post at the centre stood in the walkway: a walk north
+	-- crossed the step and stopped on it at z 795.77, 0.53 from the post face (measured pass 132).
+	for _, side in ipairs({ -1, 1 }) do
+		part(model, "Sign post", Vector3.new(0.6, 10, 0.6), CFrame.new(centre + Vector3.new(side * 5, 5, -3.4)), Color3.fromRGB(90, 64, 44), Enum.Material.Wood)
+	end
 	local board = part(model, "Sign board", Vector3.new(11, 3.4, 0.5), CFrame.new(centre + Vector3.new(0, 15.4, -3.2)), Color3.fromRGB(38, 30, 48), Enum.Material.Wood)
 	local gui = Instance.new("SurfaceGui")
 	gui.Face = Enum.NormalId.Front

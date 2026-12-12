@@ -286,32 +286,9 @@ if remotes then
 	end
 end
 
--- The mine has its own mood: haze up, brightness down, warmer ambient below y -20.
-local Lighting = game:GetService("Lighting")
-local atmo = Lighting:WaitForChild("GemGradeAir", 20)
-local inMine = false
-task.spawn(function()
-	while gui.Parent do
-		local ch = player.Character
-		local root = ch and ch:FindFirstChild("HumanoidRootPart")
-		local y = if root then (root :: BasePart).Position.Y else 0
-		local want = y < -20
-		if want ~= inMine and atmo then
-			inMine = want
-			local goal = if want
-				then { haze = 0.95, density = 0.34, brightness = 0.85, ambient = Color3.fromRGB(64, 50, 46) }
-				else { haze = 0.45, density = 0.18, brightness = 1.5, ambient = Color3.fromRGB(44, 36, 36) }
-			for i = 1, 8 do
-				atmo.Haze = atmo.Haze + (goal.haze - atmo.Haze) * 0.4
-				atmo.Density = atmo.Density + (goal.density - atmo.Density) * 0.4
-				Lighting.Brightness = Lighting.Brightness + (goal.brightness - Lighting.Brightness) * 0.4
-				Lighting.Ambient = Lighting.Ambient:Lerp(goal.ambient, 0.4)
-				task.wait(0.05)
-			end
-		end
-		task.wait(0.3)
-	end
-end)
+-- Pass 135: this block used to lerp Lighting.Brightness and Lighting.Ambient for the player below y -20, which
+-- is a per-player light and one of the three client writers the survey found. The mine's mood is the server's
+-- now: ZoneLight holds the fixed dark preset while a player is inside the workings, and every player sees it.
 
 -- Pass 109: one input path. A tap anywhere, a mouse click, F and the gamepad X all land in the same
 -- handler. The old path listened on UserInputService and returned when `processed` was true, so any tap

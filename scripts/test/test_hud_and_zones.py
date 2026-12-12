@@ -101,18 +101,23 @@ class ZonesMeasurementTest(unittest.TestCase):
         data = run_luau("check_zones.luau")
         self.assertEqual(data["failures"], 0, data["cases"])
 
-    def test_the_server_never_darkens_the_whole_sky(self) -> None:
+    def test_the_server_never_darkens_the_whole_sky_by_height(self) -> None:
         text = (SERVER / "DayCycle.luau").read_text(encoding="utf-8")
         self.assertNotIn("anyoneUnderground", text, "the global Y test is back")
         self.assertNotIn("applyUnderground", text)
-        self.assertIn("HG_Sky", text)
+        self.assertIn("HG_DarkZone", text, "the clock must yield to a dark zone")
 
-    def test_the_mine_light_is_per_player_on_the_client(self) -> None:
+    def test_the_mine_light_is_the_servers_and_the_client_only_reports(self) -> None:
+        """Pass 135: a per-player light is what made two players see two skies."""
         text = (CLIENT / "UndergroundLight.luau").read_text(encoding="utf-8")
-        self.assertIn("Zones.isDark", text)
         self.assertIn("Zones.of", text)
-        self.assertIn("HG_Sky", text)
+        self.assertIn("HG_Zone", text)
+        self.assertNotIn("Lighting.ClockTime =", text)
+        self.assertNotIn("Lighting.Brightness =", text)
+        self.assertNotIn("Lighting.Ambient =", text)
         self.assertNotIn(":SetAttribute(\"HG_Underground\", true)", text)
+        zone = (SERVER / "ZoneLight.luau").read_text(encoding="utf-8")
+        self.assertIn("Lighting.ClockTime = preset.clock", zone)
 
     def test_zones_is_volume_based_not_a_height_test(self) -> None:
         text = (SHARED / "Zones.luau").read_text(encoding="utf-8")

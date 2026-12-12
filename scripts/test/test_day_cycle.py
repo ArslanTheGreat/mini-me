@@ -14,6 +14,7 @@ DAY = BETA / "src" / "server" / "DayCycle.luau"
 LOOK = BETA / "src" / "server" / "RusticLook.luau"
 AREA = BETA / "src" / "server" / "AreaLight.luau"
 UNDER = BETA / "src" / "client" / "UndergroundLight.luau"
+ZONE = BETA / "src" / "server" / "ZoneLight.luau"
 
 
 def text(path: Path) -> str:
@@ -156,53 +157,60 @@ class CaptureRig(unittest.TestCase):
 
 
 class UndergroundStaysDark(unittest.TestCase):
-    """Pass 123: the mine light is per player, from a volume. The old server-wide Y test is gone.
+    """Pass 135: one light for everyone. The surface is DayCycle's, the workings are ZoneLight's.
 
     History this class now enforces: pass 113 put the dark pass on the client and the server overwrote it;
-    pass 114 moved it to the server and one player in the pit darkened the sky for everyone. The light is
-    per player, so it can only live on the client, and the zone is a volume, so it can only come from Zones.
+    pass 114 moved it to the server and one player in the pit darkened the sky for everyone; pass 123 moved
+    it back to the client, which is what made two players see two different skies. Pass 135 gives the light
+    to the server alone: one zone switch everyone sees, and no client write at all.
     """
 
+    def setUp(self) -> None:
+        self.zone = text(ZONE)
+
     def test_the_dark_preset_is_the_same_numbers(self) -> None:
-        src = text(UNDER)
+        src = self.zone
         self.assertIn("clock = 19.0", src, "the mine look must not follow the surface clock")
         self.assertIn("brightness = 0.22", src)
         self.assertIn("ambient = { 16, 16, 22 }", src)
         self.assertIn("outdoor = { 14, 16, 24 }", src)
 
-    def test_the_server_no_longer_darkens_the_whole_sky(self) -> None:
+    def test_the_server_never_darkens_the_sky_by_height(self) -> None:
         src = code_only(text(DAY))
         self.assertNotIn("anyoneUnderground", src, "the global Y test must not come back")
         self.assertNotIn("applyUnderground", src)
         self.assertNotIn("root.Position.Y <", src, "no player's height may drive the shared sky")
 
     def test_the_zone_is_a_volume_not_a_height(self) -> None:
-        src = text(UNDER)
-        self.assertIn("Zones.of(position", src)
-        self.assertIn("Zones.isDark", src)
-        zones = (BETA / "src" / "shared" / "Zones.luau").read_text(encoding="utf-8")
+        self.assertIn("Zones.contains(z.volume, point)", self.zone)
+        self.assertIn("buildVolumes()", self.zone)
+        zones = text(BETA / "src" / "shared" / "Zones.luau")
         self.assertIn("volumes", zones)
         self.assertIn("function Zones.contains", zones)
         self.assertIn('"cavern"', zones)
         self.assertIn('"mine"', zones)
 
     def test_the_dark_pass_is_reapplied_after_a_server_write(self) -> None:
-        src = text(UNDER)
-        self.assertIn("Lighting.ClockTime = want.clock", src, "the client applies the dark preset locally")
-        self.assertIn("if Zones.isDark(zone) then", src)
-        self.assertIn("applyDark()", src)
+        self.assertIn("Lighting.ClockTime = preset.clock", self.zone, "the server applies the dark preset")
+        self.assertIn("local drift =", self.zone, "another writer must be repaired")
+        self.assertIn("applyPreset(here)", self.zone)
 
-    def test_the_surface_sky_is_restored_from_the_server(self) -> None:
-        src = text(UNDER)
-        self.assertIn('workspace:GetAttribute("HG_Sky")', src)
-        self.assertIn("applySurfaceSky", src)
-        day = text(DAY)
-        self.assertIn('workspace:SetAttribute("HG_Sky"', day, "the server must publish the surface look")
+    def test_the_surface_light_is_taken_back_when_the_last_player_leaves(self) -> None:
+        self.assertIn("DayCycle.apply(DayCycle.hour(), true)", self.zone)
+        self.assertNotIn('workspace:SetAttribute("HG_Sky"', text(DAY),
+                         "the dictionary attribute threw on every tick; the surface look is not published")
 
-    def test_the_client_never_writes_the_zone_to_the_server(self) -> None:
+    def test_no_client_file_writes_the_light(self) -> None:
+        for path in sorted((BETA / "src" / "client").glob("*.luau")):
+            src = code_only(text(path))
+            for prop in ("ClockTime", "Brightness", "Ambient", "OutdoorAmbient"):
+                self.assertNotIn(f"Lighting.{prop} =", src, f"{path.name} writes the light per player")
+
+    def test_the_client_keeps_the_zone_report(self) -> None:
         src = text(UNDER)
-        self.assertNotIn(":SetAttribute(\"HG_Underground\", true)", src)
-        self.assertIn("never writes to the server", src)
+        self.assertIn("HG_Zone", src, "the HUD still needs the zone this player is in")
+        self.assertIn("Zones.of(position", src)
+        self.assertNotIn("SetAttribute(\"HG_Underground\"", src)
 
 
 class NothingDeleted(unittest.TestCase):
@@ -210,9 +218,9 @@ class NothingDeleted(unittest.TestCase):
         for path in (DAY, UNDER):
             self.assertNotIn(":Destroy()", text(path), f"{path.name} must not delete anything")
 
-    def test_the_old_fixed_dusk_is_kept_as_a_fallback(self) -> None:
+    def test_the_old_fixed_dusk_is_gone(self) -> None:
         src = text(LOOK)
-        self.assertIn("Lighting.ClockTime = 18.1", src, "the fallback dusk stays for a place without the module")
+        self.assertNotIn("Lighting.ClockTime = 18.1", src, "the fallback dusk was a second surface writer")
         self.assertIn("cycle.start()", src, "the look must start the cycle when the module is there")
 
 

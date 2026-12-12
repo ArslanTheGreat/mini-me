@@ -328,23 +328,10 @@ function Look.dusk()
 		print("[Look] surface light is on the slow day/night cycle; the mine keeps its own dark look")
 		return
 	end
-	Lighting.ClockTime = 18.1
-	Lighting.Brightness = 1.5
-	Lighting.Ambient = Color3.fromRGB(74, 60, 62)
-	Lighting.OutdoorAmbient = Color3.fromRGB(138, 104, 88)
-	Lighting.ColorShift_Top = Color3.fromRGB(255, 188, 142)
-	Lighting.ColorShift_Bottom = Color3.fromRGB(86, 64, 58)
-	Lighting.ExposureCompensation = 0.32
-	Lighting.EnvironmentDiffuseScale = 0.35
-	LocalAtmosphere()
-	local atmos = Lighting:FindFirstChildOfClass("Atmosphere")
-	if atmos then
-		atmos.Color = Color3.fromRGB(214, 176, 150)
-		atmos.Decay = Color3.fromRGB(108, 84, 92)
-		atmos.Density = math.max(atmos.Density, 0.30)
-		atmos.Haze = math.max(atmos.Haze, 3.0)
-	end
-	print(string.format("[Look] dusk lighting: brightness %.2f, clock %.1f, haze kept and warmed", Lighting.Brightness, Lighting.ClockTime))
+	-- Pass 135: the fixed dusk that stood here is gone. It was a second surface writer, and the survey found it.
+	-- DayCycle is the only thing that writes the surface light; if it is missing the place keeps the light it was
+	-- saved with, which is honest and quiet, instead of a dusk nobody asked for.
+	print("[Look] DayCycle is absent, so this pass leaves the light alone; no second writer")
 end
 
 function LocalAtmosphere() end

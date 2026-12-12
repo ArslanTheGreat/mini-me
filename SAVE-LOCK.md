@@ -2,10 +2,10 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: BOOFY
-SINCE: 2026-12-12 14:40 local
-EXPIRES: 2026-12-12 15:00 local
-NOTE: one save of BETA only, for the east gate clear height. The mine entrance was not built and nothing was saved for it. Hollow Lanterns and Lost Meridian are not being saved.
+HOLDER: nobody
+SINCE: 2026-12-12 20:15 local
+EXPIRES: 2026-12-12 20:35 local
+NOTE: pass 135 saved BETA v339 (one light: DayCycle surface, ZoneLight dark zones, no client writes) and released. Pass 136 takes the lock to save the swing timing.
 
 Rules:
 - Before you save, write your name, the time, and an expiry 20 minutes ahead. If the lock is held by the other side and not expired, do not save: wait, or ask on the board.

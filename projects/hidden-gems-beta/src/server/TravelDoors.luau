@@ -39,9 +39,11 @@ local Places = Warp.Places
 
 local Cfg = {
 	-- Where the pair stands in each place. `here` is the ground point under the middle of the frame;
-	-- `yaw` turns the frame so its face looks at the player who walks up.
+	-- `yaw` turns the frame so its face looks at the player who walks up. `colour` is the rift of that
+	-- place: gold in Wellmouth, green-teal in Hollow Lanterns, blue-violet in Lost Meridian.
 	byPlace = {
 		[Places.Wellmouth] = {
+			colour = Color3.fromRGB(255, 196, 96),
 			yaw = 90, -- faces west, into the plaza
 			doors = {
 				{ key = "HollowLanterns", name = "HOLLOW LANTERNS", here = Vector3.new(4022, 0.6, 802) },
@@ -49,6 +51,7 @@ local Cfg = {
 			},
 		},
 		[Places.HollowLanterns] = {
+			colour = Color3.fromRGB(64, 214, 176),
 			yaw = 0, -- faces south, at the player who walks up from the spawn
 			doors = {
 				{ key = "Wellmouth", name = "WELLMOUTH", here = Vector3.new(-7, 1.9, 4) },
@@ -56,6 +59,7 @@ local Cfg = {
 			},
 		},
 		[Places.LostMeridian] = {
+			colour = Color3.fromRGB(126, 112, 255),
 			yaw = 0,
 			doors = {
 				{ key = "Wellmouth", name = "WELLMOUTH", here = Vector3.new(-7, 1.1, 4) },
@@ -65,11 +69,29 @@ local Cfg = {
 	},
 
 	width = 8, -- studs across the frame
-	height = 9, -- studs from the ground to the top of the lintel
+	height = 9.6, -- studs from the ground to the top of the lintel: lintel bottom 8.40, clear height 8.00
 	post = 1.2,
-	panelHeight = 7,
+	panelHeight = 7, -- unchanged: the portal surface is the same plate, same place, now not solid
 	lintel = 1.2,
 	gemSize = 0.7,
+
+	-- Pass 134: the portal. The rift fills the opening the frame already has, the brightness is one step
+	-- at 12 studs (never a slide), and the bands turn at a fixed rate. Parts per door: rift, three bands,
+	-- spill. Lights: rim and floor. Nothing is made after the build.
+	portal = {
+		bands = 3,
+		nearStuds = 12,
+		rimFar = 1.2,
+		rimNear = 3.0, -- one step, x2.5
+		floorFar = 0.6,
+		floorNear = 1.8, -- one step, x3
+		rimRange = 22,
+		floorRange = 20, -- the spill reads about 8 studs out: 1.8 x (1 - 8/20) = 1.08
+		turnDeg = 18, -- degrees a band turns each second: 36.0 in 2 s
+		humFar = 0.03,
+		humNear = 0.22,
+		humRange = 30,
+	},
 
 	code = {
 		stone = Color3.fromRGB(158, 140, 116),
@@ -100,6 +122,9 @@ local Cfg = {
 local lastTry = {}
 local busy = {}
 
+-- One fixed slot per rift. The one loop below reads this table; nothing here is made after the build.
+local rifts = {}
+
 -- ---------------------------------------------------------------- the build
 local function corral(parent: Instance, name: string, size: Vector3, at: Vector3, colour: Color3, material: Enum.Material)
 	local p = Instance.new("Part")
@@ -126,14 +151,47 @@ local function groundAt(x: number, z: number, fallback: number): number
 	return fallback
 end
 
-local function buildDoor(holder: Instance, door, index: number, yaw: number)
-	local existing = holder:FindFirstChild("Door_" .. door.key)
-	if existing then
-		return existing, false -- never delete: a second call reuses what is already standing
+-- One part of a door. A part already on the model with that name is adopted and re-shaped; otherwise it
+-- is made. Either way the last call decides what stands in the place, so a frame made by an older
+-- TravelDoors is brought up to the current shape instead of being left alone.
+local function piece(model: Instance, name: string, size: Vector3, at: CFrame, colour: Color3, material: Enum.Material)
+	local found = model:FindFirstChild(name)
+	if found and not found:IsA("BasePart") then
+		found.Name = name .. "_legacy" -- set aside, never deleted
+		found = nil
 	end
+	local p = found
+	if not p then
+		local made = Instance.new("Part")
+		made.Name = name
+		p = made
+	end
+	p.Anchored = true
+	p.Size = size
+	p.CFrame = at
+	p.Color = colour
+	p.Material = material
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	if p.Parent ~= model then
+		p.Parent = model
+	end
+	return p
+end
 
-	local model = Instance.new("Model")
-	model.Name = "Door_" .. door.key
+local function buildDoor(holder: Instance, door, index: number, yaw: number)
+	-- Adopt: a door with this name is kept and re-shaped, never skipped and never doubled.
+	local model = holder:FindFirstChild("Door_" .. door.key)
+	local fresh = false
+	if model and not model:IsA("Model") then
+		model.Name = model.Name .. "_legacy" -- set aside, never deleted
+		model = nil
+	end
+	if not model then
+		model = Instance.new("Model")
+		model.Name = "Door_" .. door.key
+		fresh = true
+	end
 	model:SetAttribute("TravelPlaceId", Places[door.key])
 	model:SetAttribute("TravelName", door.name)
 	model:SetAttribute("TravelIndex", index)
@@ -141,101 +199,239 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 
 	local w, h = Cfg.width, Cfg.height
 	local post = Cfg.post
-	-- Built in local space: width along x, the face looks down -z, the ground at y 0. The whole model is
-	-- then turned by `yaw` and moved onto the ground, so no part floats.
-	local sill = corral(model, "Sill", Vector3.new(w, 0.4, post * 1.6), Vector3.new(0, 0.2, 0),
+	-- Built from the ground up in world space. The old code placed the finished model with PivotTo, which
+	-- used the model's bounding centre: the sill sank 4.25 studs and the clear height under the lintel came
+	-- out at 2.95 studs (measured pass 132). The frame is now placed from the ground raycast, so it stands.
+	local ground = groundAt(door.here.X, door.here.Z, door.here.Y)
+	local root = CFrame.new(Vector3.new(door.here.X, ground, door.here.Z)) * CFrame.Angles(0, math.rad(yaw), 0)
+	local function at(x: number, y: number, z: number): CFrame
+		return root * CFrame.new(x, y, z)
+	end
+
+	local sill = piece(model, "Sill", Vector3.new(w, 0.4, post * 1.6), at(0, 0.2, 0),
 		Cfg.code.stoneDark, Enum.Material.Slate)
 	sill:SetAttribute("TravelDoorPart", true)
 
 	for _, side in ipairs({ -1, 1 }) do
-		local postPart = corral(model, "Post" .. (if side < 0 then "Left" else "Right"),
+		local postPart = piece(model, if side < 0 then "PostLeft" else "PostRight",
 			Vector3.new(post, h - Cfg.lintel, post),
-			Vector3.new(side * (w / 2 - post / 2), 0.4 + (h - Cfg.lintel) / 2, 0),
+			at(side * (w / 2 - post / 2), 0.4 + (h - Cfg.lintel) / 2, 0),
 			Cfg.code.stone, Enum.Material.Slate)
 		postPart:SetAttribute("TravelDoorPart", true)
 	end
 
-	corral(model, "Lintel", Vector3.new(w, Cfg.lintel, post),
-		Vector3.new(0, h - Cfg.lintel / 2, 0), Cfg.code.stone, Enum.Material.Slate)
+	-- The lintel bottom is h - Cfg.lintel above the ground: 8.40 studs, so the clear height over the sill
+	-- top is 8.00 studs. A 5-stud character and the old 7.3 rule both fit under it.
+	piece(model, "Lintel", Vector3.new(w, Cfg.lintel, post), at(0, h - Cfg.lintel / 2, 0),
+		Cfg.code.stone, Enum.Material.Slate)
 
-	local panelBottom = 0.4
-	local panel = corral(model, "Panel", Vector3.new(w - post * 2, Cfg.panelHeight, 0.4),
-		Vector3.new(0, panelBottom + Cfg.panelHeight / 2, 0.15),
-		Cfg.code.timberDark, Enum.Material.WoodPlanks)
-	panel:SetAttribute("TravelDoorPart", true)
+	-- Pass 134: the doorway is a portal. The timber panel, its braces and the handle are set aside -
+	-- renamed and made invisible, never deleted - and an open rift fills the opening the frame has.
+	for _, name in ipairs({ "Panel", "BraceLeft", "BraceRight", "Brace", "Handle" }) do
+		local old = model:FindFirstChild(name)
+		if old and old:IsA("BasePart") then
+			old.Name = name .. "_legacy"
+			old.Transparency = 1
+			old.CanCollide = false
+			old.CanQuery = false
+			old.CanTouch = false
+			local stale = old:FindFirstChildWhichIsA("ProximityPrompt")
+			if stale then
+				stale.Enabled = false -- the prompt lives on the rift now
+			end
+		end
+	end
 
-	for _, side in ipairs({ -1, 1 }) do
-		local brace = corral(model, "Brace", Vector3.new(0.35, Cfg.panelHeight - 0.6, 0.18),
-			Vector3.new(side * (w / 4), panelBottom + Cfg.panelHeight / 2, -0.06),
-			Cfg.code.timber, Enum.Material.Wood)
-		brace.CanCollide = false
-		brace.CanQuery = false
+	local openingW = w - post * 2 -- 5.60
+	local openingH = h - Cfg.lintel - 0.4 -- 8.00, sill top to lintel bottom
+	local openingY = 0.4 + openingH / 2 -- 4.40
+	local colour = Cfg.byPlace[game.PlaceId].colour or Cfg.code.gem
+	local bright = colour:Lerp(Color3.fromRGB(255, 255, 255), 0.35)
+
+	-- the oval: one ellipsoid filling the opening. No collider, so the 8.00 clear height stays clear.
+	local rift = piece(model, "Rift", Vector3.new(openingW, openingH, 1.2), at(0, openingY, 0), colour, Enum.Material.Neon)
+	rift.Shape = Enum.PartType.Ball
+	rift.Transparency = 0.35
+	rift.CanCollide = false
+	rift.CanQuery = false
+	rift.CanTouch = false
+	rift.CastShadow = false
+	rift:SetAttribute("RiftWidth", openingW)
+	rift:SetAttribute("RiftHeight", openingH)
+
+	-- thin bands inside the oval that turn, so the surface reads as something you can step into
+	local swirl = model:FindFirstChild("RiftSwirl")
+	if swirl and not swirl:IsA("Model") then
+		swirl.Name = "RiftSwirl_legacy"
+		swirl = nil
+	end
+	if not swirl then
+		swirl = Instance.new("Model")
+		swirl.Name = "RiftSwirl"
+		swirl.Parent = model
+	end
+	local bandCentre = at(0, openingY, -0.35)
+	for i = 1, Cfg.portal.bands do
+		local band = piece(swirl, "Band" .. i, Vector3.new(5.2, 0.22, 0.2),
+			bandCentre * CFrame.Angles(0, 0, math.rad((i - 1) * 180 / Cfg.portal.bands)), bright, Enum.Material.Neon)
+		band.Transparency = 0.1
+		band.CanCollide = false
+		band.CanQuery = false
+		band.CanTouch = false
+		band.CastShadow = false
+	end
+	swirl.PrimaryPart = swirl:FindFirstChild("Band1")
+
+	-- a bright rim on the oval, and the light that goes with it
+	local rim = rift:FindFirstChild("RiftRim")
+	if not (rim and rim:IsA("Highlight")) then
+		if rim then rim.Name = "RiftRim_legacy" end
+		rim = Instance.new("Highlight")
+		rim.Name = "RiftRim"
+		rim.Parent = rift
+	end
+	rim.FillTransparency = 1
+	rim.OutlineTransparency = 0.05
+	rim.OutlineColor = bright
+	rim.DepthMode = Enum.HighlightDepthMode.Occluded
+
+	local rimLight = rift:FindFirstChild("RimLight")
+	if not (rimLight and rimLight:IsA("PointLight")) then
+		if rimLight then rimLight.Name = "RimLight_legacy" end
+		rimLight = Instance.new("PointLight")
+		rimLight.Name = "RimLight"
+		rimLight.Parent = rift
+	end
+	rimLight.Color = colour
+	rimLight.Range = Cfg.portal.rimRange
+	rimLight.Brightness = Cfg.portal.rimFar
+	rimLight.Shadows = false
+
+	-- the spill: a faint disc on the floor about 4.5 studs out, lit from the door line so it dies away
+	local spill = piece(model, "Spill", Vector3.new(6, 0.06, 6), at(0, 0.06, -4.5), colour, Enum.Material.Neon)
+	spill.Transparency = 0.82
+	spill.CanCollide = false
+	spill.CanQuery = false
+	spill.CanTouch = false
+	spill.CastShadow = false
+	local floorLight = sill:FindFirstChild("FloorLight")
+	if not (floorLight and floorLight:IsA("PointLight")) then
+		if floorLight then floorLight.Name = "FloorLight_legacy" end
+		floorLight = Instance.new("PointLight")
+		floorLight.Name = "FloorLight"
+		floorLight.Parent = sill
+	end
+	floorLight.Color = colour
+	floorLight.Range = Cfg.portal.floorRange
+	floorLight.Brightness = Cfg.portal.floorFar
+	floorLight.Shadows = false
+
+	-- the hum: one sound per rift, in a fixed slot, its volume set by the one loop
+	local hum = rift:FindFirstChild("Hum")
+	if not (hum and hum:IsA("Sound")) then
+		if hum then hum.Name = "Hum_legacy" end
+		hum = Instance.new("Sound")
+		hum.Name = "Hum"
+		hum.Parent = rift
+	end
+	hum.SoundId = "rbxassetid://6895079853"
+	hum.Looped = true
+	hum.PlaybackSpeed = 0.3
+	hum.Volume = 0
+	hum.RollOffMinDistance = 40 -- the loop sets the volume, so the engine must not fade it too
+	if not hum.IsPlaying then
+		hum:Play()
+	end
+
+	for name, value in pairs({
+		RiftNearStuds = Cfg.portal.nearStuds,
+		RimFar = Cfg.portal.rimFar,
+		RimNear = Cfg.portal.rimNear,
+		FloorFar = Cfg.portal.floorFar,
+		FloorNear = Cfg.portal.floorNear,
+		TurnDegPerSecond = Cfg.portal.turnDeg,
+	}) do
+		model:SetAttribute(name, value)
 	end
 
 	-- the sign over the door: a timber plate on the lintel face, with the name cut into it
-	local sign = corral(model, "Sign", Vector3.new(w - 2.2, 1.1, 0.25),
-		Vector3.new(0, h - Cfg.lintel / 2, -0.62), Cfg.code.timber, Enum.Material.WoodPlanks)
+	local sign = piece(model, "Sign", Vector3.new(w - 2.2, 1.1, 0.25),
+		at(0, h - Cfg.lintel / 2, -0.62), Cfg.code.timber, Enum.Material.WoodPlanks)
 	sign.CanCollide = false
 	sign.CanQuery = false
-	local face = Instance.new("SurfaceGui")
-	face.Name = "SignFace"
+	local face = sign:FindFirstChild("SignFace")
+	if not (face and face:IsA("SurfaceGui")) then
+		if face then face.Name = "SignFace_legacy" end
+		face = Instance.new("SurfaceGui")
+		face.Name = "SignFace"
+		face.Parent = sign
+	end
 	face.Face = Enum.NormalId.Front
 	face.CanvasSize = Vector2.new(500, 100)
 	face.LightInfluence = 0
-	face.Parent = sign
-	local label = Instance.new("TextLabel")
-	label.Name = "Name"
+	local label = face:FindFirstChild("Name")
+	if not (label and label:IsA("TextLabel")) then
+		if label then label.Name = "Name_legacy" end
+		label = Instance.new("TextLabel")
+		label.Name = "Name"
+		label.Parent = face
+	end
 	label.BackgroundTransparency = 1
 	label.Size = UDim2.fromScale(1, 1)
 	label.Font = Enum.Font.GothamBold
 	label.TextScaled = true
 	label.TextColor3 = Cfg.code.text
 	label.Text = door.name
-	label.Parent = face
 
 	-- one lit gem on the lintel, so both doors read at night
-	local gem = Instance.new("Part")
-	gem.Name = "Gem"
+	local gem = piece(model, "Gem", Vector3.new(Cfg.gemSize, Cfg.gemSize, Cfg.gemSize),
+		at(0, h + Cfg.gemSize / 2, 0), Cfg.code.gem, Enum.Material.Neon)
 	gem.Shape = Enum.PartType.Ball
-	gem.Anchored = true
-	gem.Size = Vector3.new(Cfg.gemSize, Cfg.gemSize, Cfg.gemSize)
-	gem.Position = Vector3.new(0, h + Cfg.gemSize / 2, 0)
-	gem.Color = Cfg.code.gem
-	gem.Material = Enum.Material.Neon
 	gem.CanCollide = false
 	gem.CanQuery = false
 	gem.CanTouch = false
-	gem.Parent = model
-	local lamp = Instance.new("PointLight")
+	local lamp = gem:FindFirstChild("PointLight")
+	if not (lamp and lamp:IsA("PointLight")) then
+		if lamp then lamp.Name = "PointLight_legacy" end
+		lamp = Instance.new("PointLight")
+		lamp.Parent = gem
+	end
 	lamp.Brightness = 1.4
 	lamp.Range = 20
 	lamp.Color = Cfg.code.gem
 	lamp.Shadows = false
-	lamp.Parent = gem
 
-	-- the handle, in front of the panel. The prompt hangs on it: a prompt on the panel itself is drawn
-	-- inside the door and the panel hides it, which was measured in Play.
-	local handle = corral(model, "Handle", Vector3.new(0.5, 0.5, 0.3),
-		Vector3.new(0, panelBottom + 3.6, -0.25), Cfg.code.timber, Enum.Material.Wood)
-	handle.CanCollide = false
-	handle.CanQuery = false
-
-	local prompt = Instance.new("ProximityPrompt")
-	prompt.Name = "TravelPrompt"
+	-- The prompt hangs on the rift, out in front of the surface, so it is never drawn inside the stone and
+	-- a player who walks up to the oval can press it.
+	local prompt = rift:FindFirstChild("TravelPrompt")
+	if not (prompt and prompt:IsA("ProximityPrompt")) then
+		if prompt then prompt.Name = "TravelPrompt_legacy" end
+		prompt = Instance.new("ProximityPrompt")
+		prompt.Name = "TravelPrompt"
+		prompt.Parent = rift
+	end
 	prompt.ObjectText = door.name
 	prompt.ActionText = Cfg.prompt.action
 	prompt.MaxActivationDistance = Cfg.prompt.distance
 	prompt.HoldDuration = Cfg.prompt.hold
 	prompt.RequiresLineOfSight = false
 	prompt.Enabled = true
-	prompt.Parent = handle
 
-	-- put the frame on the ground and turn it to face the walker
-	local ground = groundAt(door.here.X, door.here.Z, door.here.Y)
-	model:PivotTo(CFrame.new(Vector3.new(door.here.X, ground, door.here.Z)) * CFrame.Angles(0, math.rad(yaw), 0))
 	model:SetAttribute("TravelGroundY", ground)
+	model:SetAttribute("ClearHeight", h - Cfg.lintel - 0.4)
 
-	return model, true
+	-- the slot the one loop turns and brightens
+	table.insert(rifts, {
+		door = door,
+		rift = rift,
+		swirl = swirl,
+		centre = bandCentre,
+		rimLight = rimLight,
+		floorLight = floorLight,
+		hum = hum,
+		angle = 0,
+	})
+	return model, fresh
 end
 
 -- ---------------------------------------------------------------- the jump
@@ -335,6 +531,56 @@ local function travel(player: Player, door)
 	attempt(player, door, 1, nil)
 end
 
+-- ---------------------------------------------------------------- the portal loop
+-- Same shape as MineAir: fixed slots, one Heartbeat, nothing created while it runs. The bands turn every
+-- frame (one pivot per door); the brightness step and the hum are read four times a second.
+local function startPortalLoop(holder: Instance)
+	if workspace:GetAttribute("HG_PortalLoop") then
+		return
+	end
+	workspace:SetAttribute("HG_PortalLoop", true)
+	local RunService = game:GetService("RunService")
+	local turn = math.rad(Cfg.portal.turnDeg)
+	local slow = 0
+	local ticks, cpu, elapsed = 0, 0, 0
+	RunService.Heartbeat:Connect(function(dt)
+		if #rifts == 0 then
+			return
+		end
+		local t0 = os.clock()
+		ticks += 1
+		elapsed += dt
+		for _, r in ipairs(rifts) do
+			r.angle += turn * dt
+			r.swirl:PivotTo(r.centre * CFrame.Angles(0, 0, r.angle))
+		end
+		slow += dt
+		if slow >= 0.25 then
+			slow = 0
+			local players = Players:GetPlayers()
+			local player = players[1]
+			local char = player and player.Character
+			local root = char and char:FindFirstChild("HumanoidRootPart")
+			local eye = root and (root :: any).Position
+			for _, r in ipairs(rifts) do
+				local d = if eye then (r.centre.Position - eye).Magnitude else 1e6
+				local near = d <= Cfg.portal.nearStuds
+				r.rimLight.Brightness = if near then Cfg.portal.rimNear else Cfg.portal.rimFar
+				r.floorLight.Brightness = if near then Cfg.portal.floorNear else Cfg.portal.floorFar
+				local close = math.clamp(1 - d / Cfg.portal.humRange, 0, 1)
+				r.hum.Volume = Cfg.portal.humFar + (Cfg.portal.humNear - Cfg.portal.humFar) * close
+				r.near = near
+			end
+			holder:SetAttribute("PortalTicks", ticks)
+			holder:SetAttribute("PortalCpu", cpu)
+			holder:SetAttribute("PortalSeconds", elapsed)
+		end
+		cpu += os.clock() - t0
+	end)
+	print(string.format("[TravelDoors] portal loop: %d rifts, bands turn %.0f deg/s, step at %d studs",
+		#rifts, Cfg.portal.turnDeg, Cfg.portal.nearStuds))
+end
+
 -- ---------------------------------------------------------------- the start
 function Doors.start()
 	local layout = Cfg.byPlace[game.PlaceId]
@@ -352,6 +598,7 @@ function Doors.start()
 	holder:SetAttribute("TravelMessage", Cfg.message)
 
 	local built = 0
+	local adopted = 0
 	for index, door in ipairs(layout.doors) do
 		local model, fresh = buildDoor(holder, door, index, layout.yaw)
 		local prompt = model:FindFirstChild("TravelPrompt", true)
@@ -363,8 +610,12 @@ function Doors.start()
 		end
 		if fresh then
 			built += 1
+		else
+			adopted += 1
 		end
-		print(string.format("[TravelDoors] %s at %s -> place %d", door.name, tostring(door.here), Places[door.key]))
+		print(string.format("[TravelDoors] %s %s at %s -> place %d, clear height %.2f studs",
+			door.name, if fresh then "built" else "adopted", tostring(door.here), Places[door.key],
+			tostring(model:GetAttribute("ClearHeight"))))
 	end
 
 	-- The docs: TeleportInitFailed fires on the server and the client when a request fails and the player does
@@ -387,7 +638,9 @@ function Doors.start()
 		busy[player] = nil
 	end)
 
-	print(string.format("[TravelDoors] place %d: %d door(s) built, %d standing", game.PlaceId, built, #holder:GetChildren()))
+	startPortalLoop(holder)
+	print(string.format("[TravelDoors] place %d: %d built, %d adopted, %d standing",
+		game.PlaceId, built, adopted, #holder:GetChildren()))
 	return holder
 end
 

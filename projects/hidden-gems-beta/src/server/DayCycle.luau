@@ -102,6 +102,11 @@ local function signatureOf(p)
 end
 
 function DayCycle.apply(hour, force)
+	-- Pass 135: while a player is inside a dark zone the server holds that zone's fixed preset. The surface
+	-- clock must not fight it, so this is the first test, before any write.
+	if workspace:GetAttribute("HG_DarkZone") then
+		return false
+	end
 	local p = DayCycle.preset(hour)
 	local sig = signatureOf(p)
 	-- Pass 113: another module that writes Lighting after the cycle must not leave the surface at 19.0/0.22,
@@ -139,16 +144,9 @@ function DayCycle.apply(hour, force)
 		atmos.Haze = p.atmosHaze
 	end
 	workspace:SetAttribute(DayCycle.HOUR_ATTRIBUTE, math.floor(p.hour * 100 + 0.5) / 100)
-	-- Pass 123: the surface look is published as one table, so a client that went into a mine can put the
-	-- sky back exactly as the server left it. The server never writes a dark preset any more.
-	workspace:SetAttribute("HG_Sky", {
-		clock = p.hour,
-		brightness = p.brightness,
-		ambient = { math.floor(p.ambient.R * 255 + 0.5), math.floor(p.ambient.G * 255 + 0.5), math.floor(p.ambient.B * 255 + 0.5) },
-		outdoor = { math.floor(p.outdoorAmbient.R * 255 + 0.5), math.floor(p.outdoorAmbient.G * 255 + 0.5), math.floor(p.outdoorAmbient.B * 255 + 0.5) },
-		fog = { math.floor(p.fogColour.R * 255 + 0.5), math.floor(p.fogColour.G * 255 + 0.5), math.floor(p.fogColour.B * 255 + 0.5) },
-		exposure = p.exposure,
-	})
+	-- Pass 135: the HG_Sky table is gone. Roblox attributes hold primitives only, so writing a dictionary threw
+	-- "Dictionary is not a supported attribute type" on every tick, and no client reads it any more: the light is
+	-- the server's and every player sees the same values.
 	return true
 end
 
@@ -156,12 +154,10 @@ function DayCycle.hour()
 	return hourNow
 end
 
--- Pass 123: the workings are lit PER PLAYER, on the client, from the volume the player is inside
--- (ReplicatedStorage/Shared/Zones). The server used to darken the whole surface while anyone was below the
--- mine mouth, which is how one player in the pit changed the sky for everyone. There is no server-side dark
--- preset any more: the mines stay dark for every client that is inside them, and the sky above never moves.
+-- Pass 135: the workings are lit by the SERVER, in ZoneLight, from the volume a player is inside. While a
+-- player is in a dark zone the whole server takes that zone's fixed preset and this clock stops writing (see
+-- the HG_DarkZone test at the top of apply). Nobody sees a different sky from anybody else.
 DayCycle.MOUTH_Y = -6 -- kept for the tools that read it; the zone test lives in Zones.luau
-DayCycle.SKY_ATTRIBUTE = "HG_Sky"
 
 -- The capture rig calls this: HG_HoldHour freezes the clock at one hour so a proof shot is never dark.
 function DayCycle.setHour(hour, hold)
@@ -211,6 +207,14 @@ function DayCycle.start()
 	end)
 	print(string.format("[Day] cycle started: %d minutes a day, %.0f seconds an hour, %.1f hour steps at %d Hz, %d write(s)",
 		DayCycle.CYCLE_MINUTES, CYCLE_SECONDS / 24, HOURS_PER_STEP, math.floor(1 / DayCycle.STEP_SECONDS), written))
+	-- Pass 135: the dark zones are watched by ZoneLight, started here so the light has one entry point.
+	local okZone, errZone = pcall(function()
+		local ZoneLight = require(script.Parent:WaitForChild("ZoneLight"))
+		ZoneLight.start()
+	end)
+	if not okZone then
+		print("[Day] ZoneLight did not start: " .. tostring(errZone))
+	end
 end
 
 function DayCycle.stop()

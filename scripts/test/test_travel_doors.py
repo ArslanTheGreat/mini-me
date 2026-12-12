@@ -97,12 +97,13 @@ class TravelDoorsTest(unittest.TestCase):
         self.assertIn("hold = 0", self.src)
         self.assertIn("RequiresLineOfSight = false", self.src)
         self.assertIn("MaxActivationDistance = Cfg.prompt.distance", self.src)
-        self.assertIn("prompt.Parent = handle", self.src, "a prompt on the panel is hidden by the panel")
+        self.assertIn("prompt.Parent = rift", self.src, "the prompt hangs on the rift, not inside the stone")
 
     def test_the_frame_is_eight_wide_and_nine_tall_with_a_lit_gem(self) -> None:
         self.assertIn("width = 8", self.src)
         self.assertIn("height = 9", self.src)
-        self.assertIn("gem.Material = Enum.Material.Neon", self.src)
+        self.assertIn('piece(model, "Gem", Vector3.new(Cfg.gemSize, Cfg.gemSize, Cfg.gemSize)', self.src)
+        self.assertIn("Cfg.code.gem, Enum.Material.Neon)", self.src)
         self.assertIn('Instance.new("PointLight")', self.src)
         self.assertIn("Anchored = true", self.src)
         self.assertIn("groundAt(", self.src, "the frame is put on the ground, never in the air")
@@ -119,6 +120,56 @@ class TravelDoorsTest(unittest.TestCase):
     def test_it_does_not_touch_the_mine_cards_girls_or_pickaxe(self) -> None:
         for word in ("MiningService", "GirlCards", "CardArt", "Pickaxe", "ToolOwn", "HudClient"):
             self.assertNotIn(word, self.src, word)
+
+
+class PortalRiftTest(unittest.TestCase):
+    """Pass 134: the doorway is a portal. One rig, one colour per place, one step of brightness."""
+
+    def setUp(self) -> None:
+        self.src = text(DOORS)
+
+    def test_the_rift_is_the_size_of_the_opening(self) -> None:
+        self.assertIn("local openingW = w - post * 2", self.src)
+        self.assertIn("local openingH = h - Cfg.lintel - 0.4", self.src)
+        self.assertIn('piece(model, "Rift", Vector3.new(openingW, openingH, 1.2)', self.src)
+        self.assertIn("rift.Shape = Enum.PartType.Ball", self.src)
+        self.assertIn("rift.CanCollide = false", self.src, "the clear height must stay clear")
+
+    def test_one_colour_per_place(self) -> None:
+        self.assertIn("colour = Color3.fromRGB(255, 196, 96)", self.src, "gold for Wellmouth")
+        self.assertIn("colour = Color3.fromRGB(64, 214, 176)", self.src, "green-teal for Hollow Lanterns")
+        self.assertIn("colour = Color3.fromRGB(126, 112, 255)", self.src, "blue-violet for Lost Meridian")
+
+    def test_the_brightness_is_one_step_at_twelve_studs(self) -> None:
+        self.assertIn("nearStuds = 12", self.src)
+        self.assertIn("rimFar = 1.2", self.src)
+        self.assertIn("rimNear = 3.0", self.src)
+        self.assertIn("floorFar = 0.6", self.src)
+        self.assertIn("floorNear = 1.8", self.src)
+        self.assertIn("r.rimLight.Brightness = if near then Cfg.portal.rimNear else Cfg.portal.rimFar", self.src)
+
+    def test_the_surface_turns(self) -> None:
+        self.assertIn("turnDeg = 18", self.src)
+        self.assertIn("r.swirl:PivotTo(r.centre * CFrame.Angles(0, 0, r.angle))", self.src)
+        self.assertIn("bands = 3", self.src)
+
+    def test_one_loop_and_nothing_made_while_it_runs(self) -> None:
+        self.assertEqual(self.src.count("RunService.Heartbeat:Connect"), 1)
+        self.assertIn('workspace:GetAttribute("HG_PortalLoop")', self.src)
+        loop = self.src[self.src.index("local function startPortalLoop"):]
+        loop = loop[: loop.index("\nend\n")]
+        self.assertNotIn("Instance.new", loop, "no instance may be made in the loop")
+
+    def test_the_doorway_is_set_aside_not_deleted(self) -> None:
+        self.assertIn('for _, name in ipairs({ "Panel", "BraceLeft", "BraceRight", "Brace", "Handle" })', self.src)
+        self.assertIn('old.Name = name .. "_legacy"', self.src)
+        self.assertNotIn(":Destroy()", self.src)
+
+    def test_the_hum_is_a_fixed_slot(self) -> None:
+        self.assertIn('hum.Name = "Hum"', self.src)
+        self.assertIn("hum.Looped = true", self.src)
+        self.assertIn("hum.RollOffMinDistance = 40", self.src)
+        self.assertIn("r.hum.Volume = Cfg.portal.humFar", self.src)
 
 
 if __name__ == "__main__":

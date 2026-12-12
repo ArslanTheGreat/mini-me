@@ -55,8 +55,8 @@ Cavern.TIERS = {
 		pick = 1,
 		regrow = 45,
 		seamColor = Color3.fromRGB(206, 212, 214),
-		glowRange = 14,
-		glowBrightness = 0.45,
+		glowRange = 20,
+		glowBrightness = 2.2,
 	},
 	{
 		id = "dark",
@@ -75,8 +75,8 @@ Cavern.TIERS = {
 		pick = 1,
 		regrow = 75,
 		seamColor = Color3.fromRGB(138, 206, 120),
-		glowRange = 14,
-		glowBrightness = 0.45,
+		glowRange = 24,
+		glowBrightness = 3.0, -- pass 133: was 0.45, sixteen seams in the dark tier read like a black wall
 	},
 	{
 		id = "vault",
@@ -95,8 +95,8 @@ Cavern.TIERS = {
 		pick = 1,
 		regrow = 60,
 		seamColor = Color3.fromRGB(176, 132, 242),
-		glowRange = 20,
-		glowBrightness = 0.9,
+		glowRange = 22,
+		glowBrightness = 2.6,
 	},
 }
 
@@ -139,18 +139,10 @@ local rng = Random.new(28122026)
 -- Saturation rises about 25 percent, contrast and bloom lift the rims, and dusk gives the
 -- terrace warm side light so the mouth stands out against the rock.
 local function applyPalette()
+	-- Pass 135: this pass used to write the clock, the brightness and both ambients at boot, which is one of
+	-- the writers that fought the day/night cycle. It now owns only the post effects; the light belongs to
+	-- DayCycle (surface) and ZoneLight (the workings).
 	local Lighting = game:GetService("Lighting")
-	Lighting.ClockTime = 17.3
-	Lighting.Brightness = 1.5
-	Lighting.ExposureCompensation = 0
-	Lighting.Ambient = Color3.fromRGB(44, 36, 36)
-	Lighting.OutdoorAmbient = Color3.fromRGB(84, 70, 66)
-	Lighting.ColorShift_Top = Color3.fromRGB(255, 206, 158)
-	Lighting.ColorShift_Bottom = Color3.fromRGB(58, 64, 82)
-	Lighting.EnvironmentDiffuseScale = 0.45
-	Lighting.EnvironmentSpecularScale = 0.35
-	Lighting.GlobalShadows = true
-	Lighting.ShadowSoftness = 0.3
 	if not Lighting:FindFirstChild("GemGradePost") then
 		local grade = Instance.new("Folder")
 		grade.Name = "GemGradePost"
@@ -209,10 +201,11 @@ end
 
 -- A real stair: every step is a box whose top face sits exactly on the walking line, so the
 -- flight lands flush on the tier floor and a humanoid can always follow it.
-local function stairs(parent: Instance, name: string, x: number, zA: number, yA: number, zB: number, yB: number, width: number, color: Color3, material: Enum.Material, roofed: boolean?)
+local function stairs(parent: Instance, name: string, x: number, zA: number, yA: number, zB: number, yB: number, width: number, color: Color3, material: Enum.Material, roofed: boolean?, fixedSteps: number?)
 	local drop = yA - yB
 	local run = zB - zA
-	local count = math.max(2, math.ceil(math.abs(drop) / 1.5))
+	-- A flight that must land on a set tread uses fixedSteps; the tier stairs keep the 1.5 rise rule.
+	local count = fixedSteps or math.max(2, math.ceil(math.abs(drop) / 1.5))
 	local stepRun = run / count
 	local rise = drop / count
 	for i = 1, count do
@@ -236,6 +229,59 @@ local function stairs(parent: Instance, name: string, x: number, zA: number, yA:
 	part(parent, name .. " handrail", Vector3.new(0.5, 0.5, length), cf * CFrame.new(width / 2 - 0.4, 3.4, 0), WOOD, Enum.Material.Wood)
 end
 
+-- The street over the mouth is a place part, HG_TownFloorPatch_South: 145 x 2 x 53, top 0.00, z 852..905.
+-- It lay straight across the entry stair and sealed the mine: at z 884 the step top is -0.50 and the slab
+-- is solid from -2.00 to 0.00 (measured pass 132). One channel is opened through it, 12 wide at
+-- x 4354..4366 from z 866 to 905, and the rest of the street is left exactly as it stands.
+local function openMouth(): number
+	local laneMinX, laneMaxX = Cavern.ENTRY.X - 6, Cavern.ENTRY.X + 6
+	local laneMinZ, laneMaxZ = Cavern.ENTRY.Z - 6, Cavern.TIERS[1].z0 + 5
+	local cut = 0
+	for _, d in ipairs(workspace:GetChildren()) do
+		if d:IsA("BasePart") and d.CanCollide then
+			local pos, half = d.Position, d.Size / 2
+			local minX, maxX = pos.X - half.X, pos.X + half.X
+			local minZ, maxZ = pos.Z - half.Z, pos.Z + half.Z
+			-- the street slab (top 0.00) and the low solid riser of the place's PromenadeRamp crossing
+			-- (top 0.07, measured at z 894.86, where it stood straight in the stair). Neither the treads nor
+			-- the step nose above 0.40 are touched, so the ramp the town walks on keeps its surface.
+			local cuttable = pos.Y + half.Y <= 0.2 or (pos.Y - half.Y < 0.5 and pos.Y + half.Y > -3)
+			if cuttable and d.CollisionGroup ~= "CavernSolid" and maxX > laneMinX and minX < laneMaxX and maxZ > laneMinZ and minZ < laneMaxZ then
+				local parent, name = d.Parent, d.Name
+				local boxes = {
+					{ minX, math.min(laneMinX, maxX), minZ, maxZ },
+					{ math.max(laneMaxX, minX), maxX, minZ, maxZ },
+					{ math.max(laneMinX, minX), math.min(laneMaxX, maxX), minZ, math.min(laneMinZ, maxZ) },
+					{ math.max(laneMinX, minX), math.min(laneMaxX, maxX), math.max(laneMaxZ, minZ), maxZ },
+				}
+				for index, box in ipairs(boxes) do
+					local w = box[2] - box[1]
+					local len = box[4] - box[3]
+					if w > 0.05 and len > 0.05 then
+						local p = Instance.new("Part")
+						p.Name = if index == 1 then name else string.format("%s_%d", name, index)
+						p.Anchored = true
+						p.Size = Vector3.new(w, d.Size.Y, len)
+						p.CFrame = CFrame.new((box[1] + box[2]) / 2, pos.Y, (box[3] + box[4]) / 2)
+						p.Color = d.Color
+						p.Material = d.Material
+						p.Transparency = d.Transparency
+						p.CanCollide = true
+						p.CanQuery = d.CanQuery
+						p.CanTouch = d.CanTouch
+						p.CastShadow = d.CastShadow
+						p.CollisionGroup = d.CollisionGroup
+						p.Parent = parent
+					end
+				end
+				d:Destroy()
+				cut += 1
+			end
+		end
+	end
+	return cut
+end
+
 local function lantern(parent: Instance, cf: CFrame)
 	local bulb = part(parent, "Lantern", Vector3.new(0.8, 1.2, 0.8), cf, Color3.fromRGB(255, 190, 110), Enum.Material.Neon, { Transparency = 0.15 })
 	local light = Instance.new("PointLight")
@@ -247,9 +293,16 @@ local function lantern(parent: Instance, cf: CFrame)
 	part(parent, "Lantern cage", Vector3.new(1.2, 0.3, 1.2), cf * CFrame.new(0, 0.85, 0), IRON, Enum.Material.CorrodedMetal)
 end
 
+-- The seam look is the same on every tier: a pale cut face turned to the open side, the rock shards
+-- behind it, glow in three cracks and a core proud of the face. Only the tint changes per tier.
+-- The one lamp of the cluster rides on that core, so the rule costs no part.
 local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame)
 	local model = Instance.new("Model")
 	model.Name = string.format("Seam_%s_%d", tier.id, index)
+
+	local pale = tier.seamColor:Lerp(Color3.fromRGB(255, 255, 255), 0.62)
+	local face = part(model, "Cut face", Vector3.new(4.6, 4.2, 0.7), cf * CFrame.new(0, 1.5, 1.05), pale, Enum.Material.Slate)
+	face.CanCollide = false
 
 	for k = 1, 6 do
 		local shard = Instance.new(if k % 2 == 0 then "WedgePart" else "Part")
@@ -268,7 +321,23 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame)
 		shard.Parent = model
 	end
 
-	local core = part(model, "Core", Vector3.new(1.1, 2.6, 1.1), cf * CFrame.new(0, 1.4, 0), tier.seamColor, Enum.Material.Neon, { Transparency = 0.1 })
+	-- glow in the cracks: three thin neon strips set into the face, in the tier tint
+	for i = 1, 3 do
+		local crack = part(
+			model,
+			"Crack glow",
+			Vector3.new(3.4 - i * 0.35, 0.16, 0.14),
+			cf * CFrame.new(if i % 2 == 0 then 0.35 else -0.35, 0.55 + i * 0.95, 1.44) * CFrame.Angles(0, 0, math.rad(-18 + i * 15)),
+			tier.seamColor,
+			Enum.Material.Neon,
+			{ Transparency = 0.12 }
+		)
+		crack.CanCollide = false
+		crack.CastShadow = false
+	end
+
+	-- the core sits proud of the face and carries the cluster's one light
+	local core = part(model, "Core", Vector3.new(1.1, 2.6, 1.1), cf * CFrame.new(0, 1.5, 1.5), tier.seamColor, Enum.Material.Neon, { Transparency = 0.1 })
 	model.PrimaryPart = core
 	local light = Instance.new("PointLight")
 	light.Name = "Glow"
@@ -306,6 +375,9 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame)
 	model:SetAttribute("Linked", 1)
 	model:SetAttribute("SeamTier", tier.id)
 	model:SetAttribute("Cavern", true)
+	model:SetAttribute("FaceTint", pale)
+	model:SetAttribute("BreakTint", tier.rock:Lerp(tier.seamColor, 0.45))
+	model:SetAttribute("LampBright", tier.glowBrightness)
 	model.Parent = parent
 	return model
 end
@@ -345,7 +417,7 @@ local function pocket(parent: Instance, tier: Tier)
 	return room
 end
 
-local function buildMouth(parent: Instance, ledgeY: number)
+local function buildMouth(parent: Instance, ledgeY: number, floorY: number)
 	local mouth = Instance.new("Model")
 	mouth.Name = "MineMouth"
 	local x = Cavern.ENTRY.X
@@ -380,7 +452,8 @@ local function buildMouth(parent: Instance, ledgeY: number)
 
 	-- the opening itself: a dark reveal you walk into, then the stair
 	part(mouth, "Shaft reveal", Vector3.new(11.2, 10.4, 6), CFrame.new(x, base + 5.2, z + 3), DARK, Enum.Material.Slate, { Transparency = 0.55, CanCollide = false })
-	part(mouth, "Sill", Vector3.new(11.2, 0.6, 3), CFrame.new(x, base + 0.3, z + 1.2), STONE, Enum.Material.Cobblestone)
+	-- the sill is the stone at the mouth floor, flush with the deck, so it is a kerb and not a step
+	part(mouth, "Sill", Vector3.new(11.2, 0.6, 3), CFrame.new(x, floorY - 0.3, z + 1.2), STONE, Enum.Material.Cobblestone)
 
 	-- The mouth must read as a game object from the terrace 100 studs away: a warm crest over the
 	-- opening, two banner poles, and an outline that survives the dusk light.
@@ -627,6 +700,69 @@ local function walkway(parent: Instance, x: number, zA: number, zB: number, y: n
 	part(parent, "Walkway support", Vector3.new(width + 1, 1, 1), CFrame.new(x, y - 1.4, zB - 1), WOOD, Enum.Material.Wood)
 end
 
+-- One lamp rule per cluster. Every seam keeps exactly one PointLight, on its core, at the value its
+-- tier row gives, so a player at 6 studs sees the cut face on any tier. Any other light inside a seam
+-- is switched off. No part is made and nothing is deleted.
+function Cavern.lightSeams(holder: Instance?): (number, number)
+	local root = holder or workspace:FindFirstChild("VillageCavern")
+	local byTier = {}
+	for _, tier in ipairs(Cavern.TIERS) do
+		byTier[tier.id] = tier
+	end
+	byTier.village = Cavern.TIERS[1]
+	local list = {}
+	for _, parent in ipairs({ root, workspace:FindFirstChild("BETA_Nodes") }) do
+		if parent then
+			for _, d in ipairs(parent:GetDescendants()) do
+				if d:IsA("Model") and d:GetAttribute("Cavern") then
+					table.insert(list, d)
+				end
+			end
+		end
+	end
+	local set, extras = 0, 0
+	for _, m in ipairs(list) do
+		local tier = byTier[tostring(m:GetAttribute("SeamTier"))] or Cavern.TIERS[1]
+		local core = m:FindFirstChild("Core")
+		local lamp = core and core:FindFirstChild("Glow")
+		for _, d in ipairs(m:GetDescendants()) do
+			if d:IsA("PointLight") and d ~= lamp and d.Enabled then
+				d.Enabled = false
+				extras += 1
+			end
+		end
+		if lamp and lamp:IsA("PointLight") then
+			lamp.Enabled = true
+			lamp.Color = tier.seamColor
+			lamp.Range = tier.glowRange
+			lamp.Brightness = if m:GetAttribute("Spent") then 0.2 else tier.glowBrightness
+			m:SetAttribute("LampBright", tier.glowBrightness)
+			set += 1
+		end
+	end
+	return set, extras
+end
+
+-- The lantern at (3980.5, -105.5, 613.8) hangs inside E_DescentStair with no floor under it for 60
+-- studs, so it lights nothing. It is switched off, not lifted: moving Boofy's stair post to find a face
+-- for it would change the stair, and a lamp behind that post cannot be seen from the stair anyway.
+function Cavern.dimBuriedLanterns(): number
+	local off = 0
+	for _, d in ipairs(workspace:GetDescendants()) do
+		if d:IsA("PointLight") and d.Parent and d.Parent:IsA("BasePart") then
+			local at = (d.Parent :: BasePart).Position
+			if at.Y < -80 and at.Y > -150 and math.abs(at.X - 3980.5) < 45 and math.abs(at.Z - 613.8) < 45 then
+				if not workspace:Raycast(at, Vector3.new(0, -60, 0)) then
+					d.Enabled = false
+					d.Brightness = 0
+					off += 1
+				end
+			end
+		end
+	end
+	return off
+end
+
 -- Raycast the Wellmouth ledge, never a hardcoded height.
 local function ledgeHeight(): number
 	local params = RaycastParams.new()
@@ -651,17 +787,26 @@ function Cavern.start()
 	holder:SetAttribute("ResetSeconds", Cavern.RESET_SECONDS)
 	holder:SetAttribute("ResetAt", os.time() + Cavern.RESET_SECONDS)
 
-	local mouthModel = buildMouth(holder, ledgeY)
+	-- The mouth floor is the street's own height, 0.10 (raycast, never a guess). A floor at 3.00 was asked
+	-- for, but the street under it is 0.00 and the whole mouth frame hangs over the lane: stone courses
+	-- 7.45, banners 8.20, chipped lintel 9.90. At 3.00 the headroom under the lowest stone is 4.45, under the
+	-- 7.3 rule. At 0.10 it is 7.35, and the deck meets the street with a 0.10 kerb, no stairs.
+	local mouthY = ledgeY
+	holder:SetAttribute("MouthY", mouthY)
+	local mouthModel = buildMouth(holder, ledgeY, mouthY)
 	mouthModel.Parent = holder
-	part(mouthModel, "Landing", Vector3.new(12, 0.8, 9), CFrame.new(Cavern.ENTRY.X, ledgeY - 0.4, Cavern.ENTRY.Z + 4.5), STONE, Enum.Material.Cobblestone)
-	local mouthLamp = part(mouthModel, "Mouth lamp", Vector3.new(1.4, 1.4, 1.4), CFrame.new(Cavern.ENTRY.X, ledgeY + 6.5, Cavern.ENTRY.Z + 2), Color3.fromRGB(255, 200, 140), Enum.Material.Neon)
+	-- one flat deck from the walkway to the first step, 11 long so it meets the deck at 871
+	part(mouthModel, "Landing", Vector3.new(12, 0.8, 11), CFrame.new(Cavern.ENTRY.X, mouthY - 0.4, Cavern.ENTRY.Z + 3.5), STONE, Enum.Material.Cobblestone)
+	-- Above the walk, under the chipped lintel: at y 5.90..7.30 it stood at head height over the mouth floor
+	-- and a walk north stopped on it at z 872.77 (measured pass 132). Now 10.50..11.90, 7.50 of headroom.
+	local mouthLamp = part(mouthModel, "Mouth lamp", Vector3.new(1.4, 1.4, 1.4), CFrame.new(Cavern.ENTRY.X, mouthY + 8.2, Cavern.ENTRY.Z + 3.5), Color3.fromRGB(255, 200, 140), Enum.Material.Neon)
 	local ml = Instance.new("PointLight")
 	ml.Range = 34
 	ml.Brightness = 1.5
 	ml.Color = Color3.fromRGB(255, 198, 140)
 	ml.Shadows = true
 	ml.Parent = mouthLamp
-	walkway(holder, Cavern.ENTRY.X, Cavern.ENTRY.Z - 12, Cavern.ENTRY.Z - 1, ledgeY, 10)
+	walkway(holder, Cavern.ENTRY.X, Cavern.ENTRY.Z - 12, Cavern.ENTRY.Z - 1, mouthY, 10)
 
 	local shaft = Instance.new("Model")
 	shaft.Name = "CavernShaft"
@@ -669,11 +814,10 @@ function Cavern.start()
 	shaft:SetAttribute("TopY", ledgeY)
 	shaft:SetAttribute("ShaftTop", Cavern.ENTRY - Vector3.new(0, Cavern.ENTRY.Y - ledgeY, 0))
 
-	-- entry stair: ledge down to tier 1, then one ramp per tier step
-	-- first flight is steep on purpose: it drops under the Wellmouth parapet before the player's
-	-- head can reach it, then the long flight runs to the tier floor.
-	stairs(shaft, "Entry stair steep", Cavern.ENTRY.X, Cavern.ENTRY.Z + 9, ledgeY, Cavern.ENTRY.Z + 24, ledgeY - 18, 12, STONE, Enum.Material.Cobblestone, false)
-	stairs(shaft, "Entry stair", Cavern.ENTRY.X, Cavern.ENTRY.Z + 24, ledgeY - 18, Cavern.TIERS[1].z0, Cavern.TIERS[1].floor, 12, STONE, Enum.Material.Cobblestone, false)
+	-- entry stair: 18 steps at 2.00 run from the mouth floor at (4360, 0.10, 881) to y -18.00 at z 917
+	-- (1.01 rise), then 14 steps at 1.14 rise / 2.00 run to the timber floor at (4360, -34.00, 945).
+	stairs(shaft, "Entry stair", Cavern.ENTRY.X, Cavern.ENTRY.Z + 9, mouthY, Cavern.ENTRY.Z + 45, -18, 12, STONE, Enum.Material.Cobblestone, false, 18)
+	stairs(shaft, "Entry stair low", Cavern.ENTRY.X, Cavern.ENTRY.Z + 45, -18, Cavern.ENTRY.Z + 73, Cavern.TIERS[1].floor, 12, STONE, Enum.Material.Cobblestone, false, 14)
 	for i = 2, #Cavern.TIERS do
 		local above = Cavern.TIERS[i - 1]
 		local tier = Cavern.TIERS[i]
@@ -682,6 +826,8 @@ function Cavern.start()
 
 	local cleared = clearBedrock()
 	holder:SetAttribute("BedrockCleared", cleared)
+	local opened = openMouth()
+	holder:SetAttribute("MouthOpened", opened)
 
 	-- Warm window glow at night: a small PointLight inside existing window panes only. No
 	-- Wellmouth part is moved, resized, deleted or recoloured, and the count stays under 60.
@@ -771,11 +917,26 @@ function Cavern.start()
 		mod.PassThrough = false
 		mod.Parent = seg
 	end
-	local top = part(spur, "Spur top", Vector3.new(spurHalf * 2 + 4, 2.4, z1 - z0), CFrame.new(sx, 7, zc), Color3.fromRGB(104, 108, 112), Enum.Material.Slate)
-	local topMod = Instance.new("PathfindingModifier")
-	topMod.Label = "Wall"
-	topMod.PassThrough = false
-	topMod.Parent = top
+	-- The lid over the mine. One hole is cut through it over the entry stair: x 4354..4366 (sx-6..sx+6),
+	-- z 866..886, the full 2.4 thickness (5.80..8.20). The mouth floor is 0.10, so a head at 5.10 just clears
+	-- the 5.80 lid, but the rule is 7.3: the hole gives open sky over the mouth and the first five steps.
+	-- At z 886 the floor is -5.93 and the headroom under the lid is 11.73 studs.
+	local holeHalf = 6
+	local holeZ1 = z0 + 20
+	local lidColour = Color3.fromRGB(104, 108, 112)
+	local function lid(name: string, width: number, cx: number, zA: number, zB: number)
+		local seg = part(spur, name, Vector3.new(width, 2.4, zB - zA), CFrame.new(cx, 7, (zA + zB) / 2), lidColour, Enum.Material.Slate)
+		local mod = Instance.new("PathfindingModifier")
+		mod.Label = "Wall"
+		mod.PassThrough = false
+		mod.Parent = seg
+		return seg
+	end
+	local sideWidth = spurHalf + 2 - holeHalf
+	lid("Spur top left", sideWidth, sx - holeHalf - sideWidth / 2, z0, z1)
+	lid("Spur top right", sideWidth, sx + holeHalf + sideWidth / 2, z0, z1)
+	lid("Spur top north", holeHalf * 2, sx, holeZ1, z1)
+	holder:SetAttribute("LidHole", Vector3.new(holeHalf * 2, 2.4, holeZ1 - z0))
 	for i = 1, 8 do
 		local boulder = Instance.new("Part")
 		boulder.Shape = Enum.PartType.Ball
@@ -787,7 +948,15 @@ function Cavern.start()
 		boulder.Parent = spur
 	end
 	for i = 1, 6 do
-		part(spur, "Moss", Vector3.new(rng:NextNumber(6, 14), 0.6, rng:NextNumber(4, 8)), CFrame.new(sx + rng:NextNumber(-38, 38), 8.2, z0 + rng:NextNumber(2, 40)), Color3.fromRGB(90, 130, 70), Enum.Material.Grass)
+		local w = rng:NextNumber(6, 14)
+		local d = rng:NextNumber(4, 8)
+		local mx = sx + rng:NextNumber(-38, 38)
+		local mz = z0 + rng:NextNumber(2, 40)
+		-- no moss floating over the cut: push any patch that reaches the lane past the hole
+		if math.abs(mx - sx) - w / 2 < holeHalf and mz < holeZ1 + 3 then
+			mz = holeZ1 + 3 + (mz - z0)
+		end
+		part(spur, "Moss", Vector3.new(w, 0.6, d), CFrame.new(mx, 8.2, mz), Color3.fromRGB(90, 130, 70), Enum.Material.Grass)
 	end
 	spur.Parent = holder
 
@@ -1056,6 +1225,31 @@ function Cavern.start()
 			print("[Light] reapplied after the look pass, the rig owns the baseline")
 		end
 	end)
+	-- The lamp rule runs once the whole mine stands, then again after the passes that walk it later.
+	local lamps, extras = Cavern.lightSeams(holder)
+	local buried = Cavern.dimBuriedLanterns()
+	print(string.format("[Cavern] seam lamps: %d set by the tier rule, %d extra lights off, %d buried lanterns off", lamps, extras, buried))
+	task.delay(12, function()
+		if holder.Parent then
+			local again, more = Cavern.lightSeams(holder)
+			if more > 0 then
+				print(string.format("[Cavern] seam lamps again after the late passes: %d set, %d extras off", again, more))
+			end
+		end
+	end)
+	-- the air of the mine: dust, settle and hum, driven by one loop
+	pcall(function()
+		local MineAir = require(script.Parent:WaitForChild("MineAir"))
+		MineAir.start()
+	end)
+	-- Pass 135: the dark zones. One fixed preset per zone, applied by the server only while a player is inside.
+	local okZone, errZone = pcall(function()
+		local ZoneLight = require(script.Parent:WaitForChild("ZoneLight"))
+		ZoneLight.start()
+	end)
+	if not okZone then
+		print("[VillageCavern] ZoneLight did not start: " .. tostring(errZone))
+	end
 	print(string.format("[VillageCavern] tiers=%d seams=%d ledgeY=%.1f", #Cavern.TIERS, built, ledgeY))
 	return holder
 end
@@ -1087,9 +1281,20 @@ end
 local function setSpent(model: Instance, spent: boolean)
 	model:SetAttribute("Spent", spent)
 	for _, child in ipairs(model:GetChildren()) do
-		if child:IsA("BasePart") and child.Name ~= "Core" then
+		if child:IsA("BasePart") and child.Name ~= "Core" and child.Name ~= "Cut face" and child.Name ~= "Crack glow" then
 			child.Transparency = if spent then 0.8 else if child.Name:find("Shard") then 0.2 else 0.05
 			child.CanCollide = false
+		end
+	end
+	-- The cut face is the break face: pale while the seam holds, the tier's own rock once it breaks.
+	local face = model:FindFirstChild("Cut face")
+	if face and face:IsA("BasePart") then
+		face.Color = if spent then (model:GetAttribute("BreakTint") or face.Color) else (model:GetAttribute("FaceTint") or face.Color)
+		face.Transparency = if spent then 0.3 else 0
+	end
+	for _, child in ipairs(model:GetChildren()) do
+		if child:IsA("BasePart") and child.Name == "Crack glow" then
+			child.Transparency = if spent then 0.9 else 0.12
 		end
 	end
 	for _, child in ipairs(model:GetChildren()) do
@@ -1099,7 +1304,8 @@ local function setSpent(model: Instance, spent: boolean)
 	end
 	local light = model:FindFirstChild("Core") and (model:FindFirstChild("Core") :: BasePart):FindFirstChild("Glow")
 	if light and light:IsA("PointLight") then
-		light.Brightness = if spent then 0.2 else math.max(light.Brightness, 1)
+		local base = model:GetAttribute("LampBright")
+		light.Brightness = if spent then 0.2 elseif type(base) == "number" then base else math.max(light.Brightness, 1)
 	end
 	local prompt = model:FindFirstChildWhichIsA("ProximityPrompt")
 	if prompt then

@@ -171,16 +171,11 @@ function Vault.start()
 	end
 	print(string.format("[Vault] %d bright tier parts set to slate", darkened))
 
-	-- the mood: no sky fill, near black ambient, fog that closes in at 90 studs
-	local L = game:GetService("Lighting")
-	L.Ambient = Color3.fromRGB(20, 19, 22)
-	L.OutdoorAmbient = Color3.fromRGB(20, 19, 22)
-	L.Brightness = 1.1
-	L.FogStart = 12
-	L.FogEnd = 90
-	L.FogColor = Color3.fromRGB(14, 14, 18)
-	print(string.format("[Vault] mood: ambient (%d,%d,%d), outdoor ambient same, brightness 0.4, fog 12 to 90, fog colour (14,14,18)",
-		L.Ambient.R, L.Ambient.G, L.Ambient.B))
+	-- Pass 135: the vault mood used to be written to Lighting here, at boot, for the whole place - the leak the
+	-- survey found. It is a per-zone look now: ZoneLight.PRESETS.vault holds the same numbers (ambient 20,19,22,
+	-- brightness 1.1, fog 12 to 90, fog colour 14,14,18) and the server applies them only while a player is
+	-- inside the vault volume.
+	print("[Vault] mood is ZoneLight's vault preset now: ambient (20,19,22), brightness 1.1, fog 12 to 90")
 
 	-- the three seam cores in the rock face, the brightest thing in frame
 	-- only three cores, nearest the vault centre, and one part each: three lights, not one per part

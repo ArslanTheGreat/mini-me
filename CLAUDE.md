@@ -276,3 +276,46 @@ pieces exist.
 and both are gitignored. Department policy that code cannot check (playthrough sign-off,
 synthetic-media disclosure, AI labels, authorised campaigns only) lives in the playbooks and
 is enforced by the Reviewer, not by `shield_rules.json`.
+
+## Mine light and air (pass 133)
+
+- **One lamp per seam cluster, placed by rule.** The lamp is a PointLight named `Glow` on the seam's
+  `Core`, which stands proud of the pale `Cut face`. Tier values live in `Cavern.TIERS`
+  (`glowBrightness`, `glowRange`): timber 2.2/20, dark 3.0/24, vault 2.6/22, and the surface
+  outcrops use the timber row. `Cavern.lightSeams()` runs at the end of `Cavern.start` and again
+  after 12 s, because later passes add lights of their own; any other light inside a seam is switched
+  off. The rule makes no part - never add a light host part for a seam.
+- **The seam look is the same on every tier.** Pale slate `Cut face`, six shards, three `Crack glow`
+  strips in the tier tint, tinted `Core`. Only the tint changes. On break the face takes the
+  `BreakTint` attribute, and `PhysicalMining` colours its chips and chunks from the same attribute, so
+  a broken face always matches its tier.
+- **A lamp that hangs in rock is switched off, not moved.** `Cavern.dimBuriedLanterns()` turns off a
+  mine-side lantern with no floor within 60 studs of it. The one at (3980.5, -105.5, 613.8) inside
+  `E_DescentStair` is off for that reason; moving it would mean moving Boofy's stair post.
+- **`src/server/MineAir.luau` owns dust, the settle and the core hum.** It is a fixed pool of four
+  slots (one part each, made once), one `Heartbeat` loop at 4 looks a second, and counters for
+  proof (`Emits`, `Played`, `Ticks`, `Cpu`, `Seconds` as attributes on `workspace.MineAir`). Never
+  create an instance inside the loop, and never add a second loop: `HG_MineAirLoop` on workspace
+  keeps it to one.
+
+## The travel doors are portals (pass 134)
+
+- **The rig is one function for every door in every place.** `buildDoor` sets the old `Panel`, braces and
+  `Handle` aside (renamed `_legacy`, invisible, never deleted) and builds the rift: one `Rift` ellipsoid
+  sized `openingW x openingH` (5.60 x 8.00, the frame's own opening), a `RiftSwirl` model of three
+  `Band` parts, a `Spill` disc on the floor, a `Highlight` rim, `RimLight` and `FloorLight`, and a `Hum`
+  sound. Ten instances per door, made once.
+- **One colour per place**, in `Cfg.byPlace[place].colour`: gold `255,196,96` Wellmouth, green-teal
+  `64,214,176` Hollow Lanterns, blue-violet `126,112,255` Lost Meridian. A door takes the colour of the
+  place it stands in, not of its destination.
+- **The brightness is one step, never a slide**: `rimFar 1.2` to `rimNear 3.0`, `floorFar 0.6` to
+  `floorNear 1.8`, at `nearStuds 12`. The hum is the only thing that slides, 0.03 to 0.22 over 30 studs.
+- **One loop, fixed slots.** `startPortalLoop` runs one `Heartbeat` (guarded by `HG_PortalLoop`), turns
+  the bands 18 deg/s with one `PivotTo` per door, and reads the distance four times a second. Never make
+  an instance in it. Cost measured at 0.0024 s of CPU per second for two doors.
+- **The prompt hangs on the rift**, not on a hidden part: a prompt inside a hidden part still fires.
+
+## One light for everyone (pass 135)
+- `Lighting` has exactly TWO server writers. `DayCycle` owns the surface (the 45-minute cycle). `ZoneLight` owns the dark zones (mine, cavern, hall, trail, deep well, vault), one fixed preset each, applied while a player is inside and released when the last one leaves. While `workspace.HG_DarkZone` is set, `DayCycle.apply` returns false.
+- No client file may assign a Lighting property. That is a per-player write, and per-player writes are the mixed day and night patches the owner reported. `scripts/test/test_lighting_writers.py` fails the build if one appears.
+- A zone volume is measured from the built parts (`GetBoundingBox`, or the parts inside a Folder). The built-in boxes in `Zones.volumes` sit at the origin and do not reach the workings.
