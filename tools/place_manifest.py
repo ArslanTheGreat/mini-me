@@ -10,7 +10,8 @@ Usage:
   python3 tools/place_manifest.py diff <before.json> <after.json>
 
 <session> is a Studio session id from the bridge, full or the first 8 characters.
-check exits 1 when a listed path is missing, so it can stop a save.
+check exits 1 when a listed path is missing or the truth check reports drift,
+so it can stop a save.
 diff exits 1 when the after picture lost anything the before picture had.
 """
 from __future__ import annotations
@@ -24,6 +25,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, 'scripts'))
 from playtest.bridge import call  # noqa: E402
 from playtest.studio_mcp_capture import result_text  # noqa: E402
+from truth_check import compare as truth_compare, report as truth_report  # noqa: E402
 
 DEFAULT_MANIFEST = os.path.join(HERE, 'manifests', 'SHARED.json')
 
@@ -174,7 +176,14 @@ def cmd_check(args: list[str]) -> int:
         for path in missing:
             print('  - ' + path)
         return 1
-    print('check: every listed path is in the place; a save may go ahead')
+    truth = truth_compare(manifest, None)
+    truth_report(truth)
+    if not truth['ok']:
+        print('check: the gate refuses the save: the place has names the repo does not')
+        for name in truth['drift']:
+            print('  - ' + name)
+        return 1
+    print('check: every listed path is in the place and the truth check passes; a save may go ahead')
     return 0
 
 
