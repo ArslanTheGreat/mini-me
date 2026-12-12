@@ -2,10 +2,14 @@
 import importlib.util
 import json
 import os
+import sys
 import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# tools/place_manifest.py imports its neighbour truth_check, which only resolves when the tool
+# runs as a script; a bare import needs that folder on the path first.
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
 SPEC = importlib.util.spec_from_file_location('place_manifest', os.path.join(ROOT, 'tools', 'place_manifest.py'))
 pm = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(pm)
