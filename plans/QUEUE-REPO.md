@@ -36,11 +36,12 @@ passed, because every usable one was MPL, archived or too old. This pass re-chec
 bar held: CC0, MIT or Apache only; nothing paid; no account or key; last push inside two years; a
 real CLI; run on a real repo file before it is taken. Started 12 Dec 2026.
 
-First result, from the GitHub API on 12 Dec 2026: `anaminus/rbxmk` has no commit since
-**2023-02-14**, so it stays rejected on staleness and does not come back. `chteau/rbx-native` (MIT,
-commit 2026-12-12) ships `rbxdump` and `rbxlua`, and `TabooHarmony/roblox-headless-renderer`
-(Apache-2.0, 2026-09-29) ships `rhr`. Next: read both READMEs, take the one with a real CLI, and run
-it on `Hidden Gems.rbxlx`.
+Two results are in `docs/SKILLS-HUNT.md`. `anaminus/rbxmk` has no commit since **2023-02-14**, so it
+stays rejected on staleness. `chteau/rbx-native` (MIT, commit that day) has the right CLIs,
+`rbxdump` and `rbxlua`, but the v0.3.5 Linux release holds only the `rbxnative` editor - no dump
+binary - and building it needs Rust, which this VM does not have. Next: run
+`TabooHarmony/roblox-headless-renderer` (`rhr scene`, Apache-2.0, 2026-09-29) on
+`projects/hidden-gems/build/Hidden Gems.rbxlx`, or put a Rust toolchain on the VM.
 
 ## NEXT
 

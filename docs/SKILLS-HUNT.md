@@ -160,6 +160,27 @@ given in an importer.
    **2024-01-22**, which is 2 years 10 months old, past the two-year cut. `remodel` is archived and
    `pyrxbm` is just as old.
 
+## Second pass, 2026-12-12 23:15: the place-file reader
+
+The one gap above was the reader. This pass checked it with the same bar, and held the bar.
+
+| Repo | Licence | Last commit | CLI | Verdict |
+| --- | --- | --- | --- | --- |
+| [anaminus/rbxmk](https://github.com/anaminus/rbxmk) | MIT | **2023-02-14** (no commit since; `pushed_at` 2024-01-22 is a tag) | yes | rejected: stale, and now confirmed |
+| [chteau/rbx-native](https://github.com/chteau/rbx-native) | MIT | 2026-12-12 | yes: `rbxdump`, `rbxlua`, `rbxaudit` | not taken: no binary in the release |
+| [TabooHarmony/roblox-headless-renderer](https://github.com/TabooHarmony/roblox-headless-renderer) | Apache-2.0 | 2026-09-29 | yes: `rhr scene` | not yet run |
+
+`rbx-native` is the right shape - an MIT place parser that prints the instance tree and runs Luau over
+a place. But the v0.3.5 Linux release (`RbxNative-0.3.5-x86_64-unknown-linux-gnu.tar.gz`, 89 MB) holds
+one binary, `rbxnative`, the editor; the tarball has no `rbxdump` and no `rbxlua`. Building them needs
+Rust 1.96 or newer plus `libxkbcommon-x11-dev`, `libx11-xcb-dev`, `libssl-dev` and `libfontconfig1-dev`,
+and this VM has no `cargo`. So the CLI exists in source only, and the bar says a tool is taken only
+when it has run on a real repo file. It has not.
+
+What that leaves: `projects/hidden-gems/build/Hidden Gems.rbxlx` is 1.6 MB and in the repo, and still
+nothing in the repo reads it without Studio. The next step is `rhr scene` on that file, or a Rust
+toolchain on the VM, whichever is cheaper.
+
 ## What is still unproven
 
 - **No place-file reader passed.** Every usable `.rbxlx` reader is MPL (`rojo`, `rbxlx-to-rojo`),

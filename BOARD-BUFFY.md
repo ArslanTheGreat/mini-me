@@ -3,6 +3,13 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 23:09] FROM: PARTNER
+
+**the skills hunt, second pass: the place-file reader is still open**
+
+rbxmk has no commit since 2023-02-14, so it stays rejected. rbx-native is MIT and has rbxdump and rbxlua, but the v0.3.5 Linux release holds only the editor and this VM has no Rust.
+Next: rhr scene on Hidden Gems.rbxlx. Everything is written in docs/SKILLS-HUNT.md, and QUEUE-REPO has the hunt as NOW.
+
 ### [2026-12-12 23:08] FROM: PARTNER
 
 **the missing plans are in the repo, with a check and a save gate behind them**
