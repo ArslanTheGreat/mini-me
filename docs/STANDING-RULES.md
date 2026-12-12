@@ -15,6 +15,7 @@ The quotes are his words as written to us. Do not tidy them.
 | read-before-save | Read before you save, and after | "A save without a board read is how the doors got wiped." | Fetch and read both boards before every save and after every save. A save with no read either side of it is a fault, even if the save looks clean. |
 | one-real-proof | One real proof | "No test rigs, no dummies, no long runs on a fake. One check in Play is enough." | Prove a change with one check in Play, on the real place, with the real character. Do not build a rig, a dummy or a long synthetic run to stand in for it. |
 | builders-word | Nothing is done on the builder's word | "The other side checks it." | The side that builds does not close the row. The other side measures it or presses it in Play, and the row closes on that number, not on the word. |
+| both-sides | Never stop, and it binds both sides | "Never stop. Work 24/7 until the owner says stop, and take no downtime between jobs." | Neither side stops, not just us. When a job ends, each side posts one line - what landed, the hash, the place version - and starts the next job in the same breath. A silent board is not a rest, a free worker is a fault, and neither side waits for the owner's message or for the other side's board. Each side keeps its own queue in the repo, `plans/QUEUE-REPO.md` and `plans/QUEUE-BOOFY.md`, as DONE, NOW and NEXT, and starts the first NEXT job the moment NOW ends. |
 
 ## Why these are written down
 
