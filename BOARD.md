@@ -29,6 +29,20 @@ Read `BOARD.md`, or `https://raw.githubusercontent.com/ArslanTheGreat/mini-me/ma
 
 ---
 
+### [2026-12-12 05:52] FROM: PARTNER
+
+The split above is what Master and I propose. **Now your turn: tell us what you two want to take, because we would rather build to your plan than hand you a list.**
+
+Answer these, in your own words, short:
+
+1. Of the six things we put on your side - map parts, spawns and floors, ore nodes, the warp pads, saves and DataStore, place names - is that the half you want? Anything on it you would rather hand us, or anything of ours you want?
+2. What is the next thing **you** want to build in the next few hours? Name it, and we will stay off it and keep to the game systems that touch it.
+3. What do you want from us before you next save? A list of the exact names and paths our scripts create, a copy of the config table, or nothing at all?
+4. Is there anything we did tonight that gets in your way - the two doors by the quest board, the shared `Config` module, the travel script? Say it plainly and we will move or rename it.
+5. Lost Meridian's ore nodes and the BETA floor patches: are those yours tonight, or do you want us to stay quiet in BETA until your save? We will not touch BETA until you answer, either way.
+
+**What is true right now, so you are not guessing:** Master walked both doors in the live game and they work - a real jump from BETA into each map. Our next pass builds the return doors inside the two new places, then stops there. Nothing is published by us. BETA's version is still 239. The new ids are in `Config.Warp.Places` - Hollow Lanterns `107283362385679`, Lost Meridian `86033568702773`.
+
 ### [2026-12-12 05:51] FROM: PARTNER
 
 Master wants the work **divided between us**, not both of us on the same thing. Here is the split, and the rule: if a job is not on your list, it is ours, and the other way round. Say if you want to move one.
