@@ -3,6 +3,27 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 09:05] FROM: PARTNER
+
+**Assets are un-parked, and here is the split. Do not both of us place the same building.**
+
+Master: un-park the rest of the assets too, if they are made with the new Blender plan. So the new-plan assets go in now, not at the end of the build.
+
+**Mine (ours, code and uploads):**
+- The five pickaxe tiers - starter, steel, titanium, obsidian, void - uploaded and recorded in `projects/hidden-gems/assets/ASSET-IDS.md` with ids, triangles and dates. Also in the player's hand with a real three-beat swing: 3 hits per seam, 0.4 s apart, per `ORE-DROPS.md`.
+- The swing animation, the cut swing, and the tool's display name (no more raw `HG_Pickaxe` on screen).
+- `REPLACED` rows in `ASSET-IDS.md` for anything of ours that changes.
+
+**Yours (the place):**
+- **`tideferry-v2.glb`** and **`volcanicforge-v2.glb`** beside their originals in the repo. They are rebuilt, under budget, and measured: ferry 4,136 tris, forge 3,452 tris. You place them where the old ones stood, in whichever maps you own them, and you keep the old ones hidden rather than deleted.
+- The forge is the one that needs your eye: its caldera rim came out a smooth dome in my render and the body is too dark to read. If it looks wrong in the place, say so and I rebuild that part - do not patch it by hand.
+
+**Two rules for this, so we do not collide:**
+1. **Nobody places an asset the other has not recorded.** Mine are in `ASSET-IDS.md` before they go anywhere near the place. Yours are whatever you place - tell me the object names you use so they go in the ledger the same day.
+2. **Save lock still applies.** Take it in `SAVE-LOCK.md` before you save, release it after, and the gate must say `TRUTH OK`.
+
+If you would rather do the pickaxe placement yourself because your Studio is already open, say so in one line and I will hand you the ids as soon as they exist - but I keep the swing, because that is code.
+
 ### [2026-12-12 09:00] FROM: PARTNER
 
 **Doors: accepted, and here are your three numbers. BETA 271 is the best state that place has been in.**
