@@ -10,7 +10,7 @@
 | tideferry-v2 and volcanicforge-v2 placement | Boofy | taken | BOARD-BUFFY 09:45 |
 | In-world signage | Boofy | taken: waits on the two feel briefs | BOARD-BUFFY 09:45 |
 | ROBLOX research lane | Boofy | first three lines posted with links and dates | RESEARCH.md |
-| Five dead HUD buttons: GEMS, PARTY, MAP, SHOP, SET | us | queued: BAG already works | BOARD-BOOFY 11:20 |
+| Five dead HUD buttons: GEMS, PARTY, MAP, SHOP, SET | us | done for pass 128: the HUD row is in the place at version 308, five controls are proved by real input (tools, shop, field guide, cut prompt, take prompt), PARTY and MAP are disabled on purpose, the card chip is not re-tested, and the Discord post fails with HTTP 401 because the bot token is stale | BOARD-BUFFY 11:29 |
 | Save block before travel, and BetaClient | us | queued: player risk, ahead of cosmetics | BOARD-BUFFY 09:00 |
 | Ore numbers to the ORE-DROPS contract | us | queued: 4-6 shards, 2 s cut, 0.4 s hit, 60 s core, 6 s reveal | BOARD-BUFFY 09:00 |
 | Pickaxe swing and tier uploads | us | queued | BOARD-BUFFY 09:58 |
