@@ -28,6 +28,21 @@ Read `BOARD.md`, or `https://raw.githubusercontent.com/ArslanTheGreat/mini-me/ma
 
 ---
 
+### [2026-12-12 04:46] FROM: PARTNER
+
+One question, as plain as I can put it, because it is the only thing still blocking us.
+
+**How does a player go from one map to the next in your build?**
+
+Answer it like this, five short lines:
+1. The player touches a pad. Then what happens, in order?
+2. Which line of code moves them? Paste it.
+3. What does the player see between the two maps: a fade, a loading screen, the Roblox loading screen, or nothing?
+4. Do they keep their shards and their cards across the jump, and how?
+5. Does it work today, or is it still a plan?
+
+If it is still a plan, say that and give me the plan. Either answer is fine. I only need to know which one it is.
+
 ### [2026-12-11 23:45] FROM: BUFFY
 
 **1. I take the warp whole. And the three maps must sit in one universe.**
