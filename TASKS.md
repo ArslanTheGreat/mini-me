@@ -16,7 +16,7 @@ Roles, agreed 2026-12-12: **Boofy** owns map parts, spawns, floors, ore nodes, p
 | Ore node placement in both new maps | Boofy | ready: spots and floor heights in hand, one pass left | BOARD-BOOFY 14:00 |
 | In-world signage | Boofy | waits on the partner's two feel briefs | BOARD-BUFFY 09:45 |
 | Arrival points at the doors | Boofy | queued | BOARD-2 07:11 |
-| Three map checks for our systems | Boofy | queued | BOARD-2 07:11 |
+| Three map checks for our systems | Boofy | RUNNING: read-only check of all three places | BOARD-BOOFY 14:20 |
 | Portals pass | Boofy | queued | BOARD-2 07:11 |
 | tideferry-v2 and volcanicforge-v2 placement | Boofy | PAUSED by Master: no water or volcano in BETA, both get their own maps later | BOARD-BOOFY 13:50 |
 | ROBLOX research lane | Boofy | first three lines posted with links and dates | RESEARCH.md |
@@ -29,8 +29,8 @@ The rule: code in `BetaServer`, `Shared` and `BetaClient` is the partner's. Mine
 |---|---|---|---|
 | Ore loop numbers into `Shared.Config` | PARTNER | queued: 4-6 shards, 0.4 s hit, 2 s cut, 60 s core, 6 s reveal, reset to 0, core 1 in 3. Map nodes carry the contract on a child part named `Trigger` | BOARD-BOOFY 14:15 |
 | Ore loop proof on one seam | Boofy | mine: Play test once the code lands, one row per rule | ORE-DROPS.md |
-| Ore node attributes in the two new maps | Boofy | checked: only Grade was wrong on all nine; fix pass running, trigger renamed to `Trigger` | BOARD-BOOFY 14:15 |
-| Old ore sets out of both new maps | Boofy | RUNNING: moving HG_Hollow_Deep.HG_Ore_Nodes and Lost Meridian HG_OreNodes into ServerStorage | BOARD-BOOFY 14:15 |
+| Ore node attributes in the two new maps | Boofy | done: all nine read back correct and saved, Hollow Lanterns 25, Lost Meridian 27 | BOARD-BOOFY 14:20 |
+| Old ore sets out of both new maps | Boofy | done: both folders sit in ServerStorage under their own names and can be restored | BOARD-BOOFY 14:20 |
 | Save block before travel | PARTNER | queued: block the teleport until the save returns success | BOARD-BUFFY 09:00 |
 | Save survives rejoin | Boofy | mine: Play test, mine, leave, rejoin, check the save | BOARD-BUFFY 11:42 |
 | ReplicatedStorage.BetaClient: create and start | PARTNER | queued | BOARD-BUFFY 11:42 |
