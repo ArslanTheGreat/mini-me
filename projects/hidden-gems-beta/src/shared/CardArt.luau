@@ -40,6 +40,37 @@ function CardArt.usesArt(g)
 	return CardArt.artId(g) ~= 0
 end
 
+-- Pass 114: the 22 girls whose painted card is finished. `tools/card_upload.py` fills CardArt.ART for these ids
+-- when the pictures are uploaded. A girl outside this list keeps the drawn plate with no picture, so no card is
+-- ever empty or broken. The other 21 stay on the old art and are not touched in this pass.
+CardArt.PENDING = {
+	"mica", "corin", "rook", "tove", "ines", "ivo", "ysolde", "nell", "ode", "tamsin", "sera",
+	"odile", "pip", "anwe", "cass", "mira", "dora", "nan", "tobit", "elska", "kit", "bree",
+}
+
+-- true when this girl has a picture to show
+function CardArt.hasPicture(g)
+	return g ~= nil and CardArt.artId(g) ~= 0
+end
+
+-- true when her painted card is finished but the image is not uploaded yet: the plate draws alone, never empty
+function CardArt.awaitsPicture(g)
+	if g == nil or CardArt.artId(g) ~= 0 then
+		return false
+	end
+	-- a straight walk of 22 ids: it keeps the top of this file to the same number of locals it had, because one
+	-- more local there pushed the main chunk over Luau's limit and turned `frame` into a global read.
+	for _, id in ipairs(CardArt.PENDING) do
+		if id == g.id then
+			return true
+		end
+	end
+	return false
+end
+
+-- the picture band: the whole card above the plate, inside the same frame, so the plate still sits on top of it
+CardArt.PICTURE = { x = 0, y = 0, w = 1, h = 0.60 }
+
 local INK = Color3.fromRGB(22, 18, 20)
 local BRASS = Color3.fromRGB(186, 146, 84)
 local PAPER = Color3.fromRGB(246, 240, 230)
@@ -66,6 +97,26 @@ local function frame(parent, name, pos, size, colour)
 	f.Size = size
 	f.Parent = parent
 	return f
+end
+
+local PAPER_RULE = Color3.fromRGB(246, 240, 230)
+
+-- Pass 107: the plate and the page wear her own colours. The trim stays her family colour; the rule and the
+-- pill are tinted from her cloth, so two girls of one family never look the same.
+local function tint(base, other, t)
+	return Color3.new(
+		base.R + (other.R - base.R) * t,
+		base.G + (other.G - base.G) * t,
+		base.B + (other.B - base.B) * t
+	)
+end
+
+local function clothOf(g)
+	return g.clothColour or g.cloth or g.familyColour
+end
+
+local function trimOf(g)
+	return g.trimColour or g.familyColour
 end
 
 -- ---------------------------------------------------------------- crest
@@ -165,26 +216,6 @@ end
 -- Five things, in this order: her name big in a serif on one line, family and trade small under it, a thin rule,
 -- a dark pill holding the ability name, one plain line of what it does. Her card number sits in a cream oval at
 -- the top right, inside the frame. Every number below is a fraction of the card, so one plate reads at any size.
-local PAPER_RULE = Color3.fromRGB(246, 240, 230)
-
--- Pass 107: the plate and the page wear her own colours. The trim stays her family colour; the rule and the
--- pill are tinted from her cloth, so two girls of one family never look the same.
-local function tint(base, other, t)
-	return Color3.new(
-		base.R + (other.R - base.R) * t,
-		base.G + (other.G - base.G) * t,
-		base.B + (other.B - base.B) * t
-	)
-end
-
-local function clothOf(g)
-	return g.clothColour or g.cloth or g.familyColour
-end
-
-local function trimOf(g)
-	return g.trimColour or g.familyColour
-end
-
 local PLATE = {
 	top = 0.60,
 	name = { x = 0.06, y = 0.04, w = 0.70, h = 0.26 },
@@ -388,7 +419,21 @@ function CardArt.draw(parent, g, opts)
 		level.TextColor3 = INK
 	end
 
-	portrait(root, g)
+	-- Pass 114: her painted picture when there is one, the drawn head when there is not. Same frame, same plate.
+	if CardArt.hasPicture(g) then
+		local picture = Instance.new("ImageLabel")
+		picture.Name = "Picture"
+		picture.BackgroundColor3 = INK
+		picture.BackgroundTransparency = 1
+		picture.Position = UDim2.fromScale(CardArt.PICTURE.x, CardArt.PICTURE.y)
+		picture.Size = UDim2.fromScale(CardArt.PICTURE.w, CardArt.PICTURE.h)
+		picture.Image = "rbxassetid://" .. tostring(CardArt.artId(g))
+		picture.ScaleType = Enum.ScaleType.Crop
+		picture.ZIndex = 2
+		picture.Parent = root
+	else
+		portrait(root, g)
+	end
 
 	-- name plate: the five things above, drawn for every girl by one function
 	plate(root, g, bond)

@@ -161,22 +161,34 @@ class UndergroundStaysDark(unittest.TestCase):
         self.assertIn("Lighting.ClockTime = 19.0", src, "the mine look must not follow the surface clock")
         self.assertIn('workspace:GetAttribute("HG_DayCycle")', src, "the baseline must know when the cycle owns the surface")
 
-    def test_the_client_holds_the_old_underground_preset(self) -> None:
-        src = text(UNDER)
-        self.assertIn("ClockTime = 19.0", src)
-        self.assertIn("Brightness = 0.22", src)
-        self.assertIn("Color3.fromRGB(16, 16, 22)", src)
-        self.assertIn("Color3.fromRGB(14, 16, 24)", src)
+    def test_the_one_owner_applies_the_workings_preset(self) -> None:
+        src = text(DAY)
+        self.assertIn("function DayCycle.applyUnderground()", src)
+        self.assertIn("Lighting.ClockTime = 19.0", src)
+        self.assertIn("brightness = 0.22", src)
+        self.assertIn("ambient = { 16, 16, 22 }", src)
+        self.assertIn("outdoor = { 14, 16, 24 }", src)
 
-    def test_the_underground_preset_is_put_back_on_the_way_out(self) -> None:
-        src = text(UNDER)
-        self.assertIn("local function enter()", src)
-        self.assertIn("local function leave()", src)
-        self.assertIn("for key, value in pairs(saved) do", src)
+    def test_the_zone_is_read_from_the_players_not_the_camera(self) -> None:
+        src = text(DAY)
+        self.assertIn("DayCycle.MOUTH_Y = -6", src)
+        self.assertIn("function DayCycle.anyoneUnderground()", src)
+        self.assertIn("root.Position.Y < DayCycle.MOUTH_Y", src)
 
-    def test_the_zone_check_is_cheap_and_not_per_frame(self) -> None:
+    def test_the_clock_pauses_while_anyone_is_in_the_workings(self) -> None:
+        src = text(DAY)
+        self.assertIn("if down then", src)
+        self.assertIn("DayCycle.applyUnderground()", src)
+        self.assertIn("the surface clock %s", src, "the log must say the clock pauses")
+
+    def test_the_client_no_longer_fights_the_server(self) -> None:
+        """Measured in pass 114: the mine read clock 10.27 and brightness 2.43 at y = -112, because Lighting
+        replicates from the server and the client's local preset was overwritten four times a second."""
         src = text(UNDER)
-        self.assertIn("local STEP = 0.5", src)
+        self.assertNotIn("Lighting.ClockTime =", src, "the client must not write the light any more")
+        self.assertNotIn("Lighting.Brightness =", src)
+        self.assertIn("the server day cycle owns the light", src)
+        self.assertIn("local STEP = 0.5", src, "the zone check stays cheap")
         self.assertIn("if now == underground then", src, "it must do nothing when the zone did not change")
 
 

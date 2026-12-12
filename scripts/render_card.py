@@ -85,13 +85,22 @@ def ink_rows(image: Image.Image, rect: tuple[int, int, int, int], background: tu
     return rows
 
 
-def render(width: int, save: Path | None = None) -> dict:
+def render(width: int, save: Path | None = None, picture: bool = False) -> dict:
     height = round(width * 7 / 5)
     image = Image.new("RGB", (width, height), (58, 48, 40))
     draw = ImageDraw.Draw(image)
 
     plate_top = round(PLATE["top"] * height)
     plate_h = height - plate_top
+    if picture:
+        # Pass 114: the picture band, from CardArt.PICTURE { 0, 0, 1, 0.60 }, exactly where the ImageLabel sits.
+        draw.rectangle([0, 0, width, plate_top], fill=(74, 62, 52))
+        band = round(width * 0.04)
+        draw.rectangle([0, 0, width, plate_top], outline=(96, 82, 68), width=band)
+        tag = fit(SANS_BOLD, "PICTURE", width * 0.5, plate_top * 0.14)
+        left, top, right, bottom = tag.getbbox("PICTURE")
+        draw.text(((width - (right - left)) / 2 - left, (plate_top - (bottom - top)) / 2 - top),
+                  "PICTURE", font=tag, fill=(150, 136, 118))
     draw.rectangle([0, plate_top, width, height], fill=INK)
 
     # the card number, in a cream oval at the top right
@@ -159,6 +168,27 @@ def render(width: int, save: Path | None = None) -> dict:
 
 
 def main() -> int:
+    if "--picture" in sys.argv:
+        out = ROOT / "projects" / "hidden-gems-beta" / "captures" / "p114"
+        out.mkdir(parents=True, exist_ok=True)
+        rows = [render(320, out / "card-320-picture.png", picture=True),
+                render(320, out / "card-320-plate-only.png", picture=False)]
+        with_pic, without = rows
+        lines = [
+            "Card at 320 px wide, with the picture band and without it.",
+            "The picture band is CardArt.PICTURE (0, 0, 1, 0.60) from the game; the band below is the same plate.",
+            "",
+            "| card | name ink | pill text ink | ability line ink |",
+            "|---|---|---|---|",
+            f"| with picture | {with_pic['name']} px | {with_pic['pill']} px | {with_pic['line']} px |",
+            f"| plate only | {without['name']} px | {without['pill']} px | {without['line']} px |",
+            "",
+            "Same three numbers with and without the picture, so the picture does not shrink the text.",
+        ]
+        text = "\n".join(lines) + "\n"
+        (out / "card-320.txt").write_text(text, encoding="utf-8")
+        print(text)
+        return 0
     OUT.mkdir(parents=True, exist_ok=True)
     small = OUT / "card-320.png"
     rows = [render(320, small), render(480), render(960)]

@@ -20,6 +20,7 @@
 
 local Lighting = game:GetService("Lighting")
 local RunService = game:GetService("RunService")
+local Players = game:GetService("Players")
 
 local DayCycle = {}
 
@@ -139,11 +140,57 @@ function DayCycle.apply(hour, force)
 		atmos.Haze = p.atmosHaze
 	end
 	workspace:SetAttribute(DayCycle.HOUR_ATTRIBUTE, math.floor(p.hour * 100 + 0.5) / 100)
+	workspace:SetAttribute(DayCycle.UNDERGROUND_ATTRIBUTE, false)
 	return true
 end
 
 function DayCycle.hour()
 	return hourNow
+end
+
+-- The workings keep their own light at every hour: this is the old AreaLight baseline, and it is applied by the
+-- one owner of Lighting (this module), because a client cannot hold a value the server keeps rewriting.
+local UNDERGROUND = {
+	brightness = 0.22,
+	ambient = { 16, 16, 22 },
+	outdoor = { 14, 16, 24 },
+	fog = { 52, 54, 62 },
+	exposure = 0,
+}
+DayCycle.MOUTH_Y = -6
+
+-- true when a player's character is below the mine mouth
+function DayCycle.anyoneUnderground()
+	for _, p in ipairs(Players:GetPlayers()) do
+		local char = p.Character
+		local root = char and char:FindFirstChild("HumanoidRootPart")
+		if root and root.Position.Y < DayCycle.MOUTH_Y then
+			return true
+		end
+	end
+	return false
+end
+
+local undergroundNow = false
+
+function DayCycle.applyUnderground()
+	local sig = "underground"
+	-- same repair as the surface: if anything wrote the light after us, put the workings preset back
+	local drift = math.abs(Lighting.Brightness - UNDERGROUND.brightness) > 0.01
+		or math.abs(Lighting.ClockTime - 19.0) > 0.03
+		or math.abs(Lighting.Ambient.R - UNDERGROUND.ambient[1] / 255) > 0.01
+	if sig == lastSignature and not drift then
+		return false
+	end
+	lastSignature = sig
+	Lighting.ClockTime = 19.0
+	Lighting.Brightness = UNDERGROUND.brightness
+	Lighting.Ambient = Color3.fromRGB(UNDERGROUND.ambient[1], UNDERGROUND.ambient[2], UNDERGROUND.ambient[3])
+	Lighting.OutdoorAmbient = Color3.fromRGB(UNDERGROUND.outdoor[1], UNDERGROUND.outdoor[2], UNDERGROUND.outdoor[3])
+	Lighting.FogColor = Color3.fromRGB(UNDERGROUND.fog[1], UNDERGROUND.fog[2], UNDERGROUND.fog[3])
+	Lighting.ExposureCompensation = UNDERGROUND.exposure
+	workspace:SetAttribute(DayCycle.UNDERGROUND_ATTRIBUTE, true)
+	return true
 end
 
 -- The capture rig calls this: HG_HoldHour freezes the clock at one hour so a proof shot is never dark.
@@ -174,6 +221,19 @@ function DayCycle.start()
 		local now = os.clock()
 		local dt = now - t0
 		t0 = now
+		local down = DayCycle.anyoneUnderground()
+		if down ~= undergroundNow then
+			undergroundNow = down
+			print(string.format("[Day] %s: the workings keep the dark preset, the surface clock %s",
+				if down then "a player went below the mine mouth" else "a player came back up",
+				if down then "pauses" else "resumes"))
+		end
+		if down then
+			if DayCycle.applyUnderground() then
+				written += 1
+			end
+			return
+		end
 		local held = tonumber(workspace:GetAttribute(DayCycle.HOLD_ATTRIBUTE))
 		if held then
 			if DayCycle.apply(held, false) then
