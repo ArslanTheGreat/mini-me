@@ -1,30 +1,30 @@
 --!nonstrict
 -- ReplicatedStorage/Shared/CardArtIds
--- Pass 115. The 22 painted card pictures, uploaded from Mundane_Lion (account 12141030203) as Roblox Decal assets.
+-- Pass 116. The 22 painted card pictures, uploaded from Mundane_Lion (account 12141030203) as IMAGE assets.
 -- CardArt reads this table and uses "rbxassetid://" .. id as the Image of the picture band. A girl not in this
 -- table keeps the drawn plate with no picture, so no card is empty or broken.
 
 return {
-	anwe = "108833983901021",
-	bree = "80724405059121",
-	cass = "96027956966178",
-	corin = "105573471718532",
-	dora = "70618415109995",
-	elska = "137805390587266",
-	ines = "118302310851473",
-	ivo = "81534577188231",
-	kit = "103867941979630",
-	mica = "72570624951761",
-	mira = "98729616285360",
-	nan = "92217045634441",
-	nell = "120378559812995",
-	ode = "98356304721281",
-	odile = "130650789572888",
-	pip = "120478053197490",
-	rook = "126415048268423",
-	sera = "131511833181353",
-	tamsin = "98021389100720",
-	tobit = "83440472905283",
-	tove = "140174268396171",
-	ysolde = "130639434101387",
+	anwe = "104377886362483",
+	bree = "107229022150641",
+	cass = "95512083232829",
+	corin = "112170154211050",
+	dora = "133191766529532",
+	elska = "96679334718139",
+	ines = "115659404557964",
+	ivo = "119316988403671",
+	kit = "100996820479628",
+	mica = "74199049807831",
+	mira = "79018591314466",
+	nan = "131182457715198",
+	nell = "87890859992258",
+	ode = "91882784731356",
+	odile = "102742327088786",
+	pip = "135587364400109",
+	rook = "125701506717865",
+	sera = "133587132962456",
+	tamsin = "138571893056574",
+	tobit = "140181224387908",
+	tove = "88109343870275",
+	ysolde = "117365168842308",
 }

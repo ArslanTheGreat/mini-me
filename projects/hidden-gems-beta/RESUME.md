@@ -985,3 +985,11 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - Wired anyway: `src/shared/CardArtIds.luau` holds the 22 ids, `CardArt` fills `CardArt.ART` from it, and `CardArt.draw` now builds her drawn portrait for EVERY girl and lays the picture over it (ZIndex 6, above the drawn head, below the not-met veil, inside the band that stops at the plate), so an image that fails leaves her drawn face, never an empty band. Shots: `captures/p115/card-320-mica.jpg`, `card-320-bree.jpg`, `card-320-sable.jpg`, plus `decal-test.jpg`, `known-id-test.jpg`, `thumb-test.jpg`.
 - Text sizes unchanged: `CardArt.page` and the plate were not edited, so the pass-114 measurement at 320 px holds (name 33, ability 22, sentence 18).
 - 667 tests pass; place left in Edit with Play stopped.
+
+## Pass 116 — the 22 pictures are Image assets now, and still do not load
+- `src/shared/CardArtIds.luau` replaced with the 22 Image asset ids from Master (`mica 74199049807831`, `bree 107229022150641`, and the other 20). Same file, same shape, so `CardArt` reads it unchanged.
+- MEASURED IN THE RUNNING GAME, visible ImageLabels: `mica`, `bree`, `rook`, `cass` and `kit` all `IsLoaded=false` over three 16 s runs and one run after a further 70 s wait with `ContentProvider:PreloadAsync`, while the control `6444884337` (a public image this place already uses) read `true` in every run. A first run read `control=false` too, because that GUI was `Enabled=false` and a hidden ImageLabel does not load; every run with a visible control is in the "false" list above.
+- So **0 of the 22 draw a picture yet**. The ids may still be under review or not approved for this experience. Nothing else was changed: her drawn face is built first and the picture is laid over it, so a card with an id that does not load still shows her face and a whole plate.
+- Shots: `captures/p116/card-320-mica.jpg`, `card-320-bree.jpg`, `card-320-sable.jpg`. Frame, plate, pill, number and colours are untouched.
+- Text sizes unchanged: `CardArt.page` and the plate were not edited; the same crop measured on p114 and p116 art gives the same ink (24 / 5 / 16 px), and the pass-114 33 / 22 / 18 figures come from the same unchanged boxes.
+- Pickaxe and swing animation: not touched this pass.
