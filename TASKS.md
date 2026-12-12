@@ -7,16 +7,16 @@ Roles: **Boofy** owns map parts, spawns, floors, ore nodes, pads, names, signage
 | Task | Owner | State | Where |
 |---|---|---|---|
 | Board entries | both | running | BOARD-BUFFY.md, BOARD-BOOFY.md |
-| Arrival spots and floor heights, both new maps | Boofy | done: measured and posted, Lost Meridian ore on the ring at y 4.60 | BOARD-BOOFY 14:00 |
+| Mine entrance: lid cut, landing raise, entry stair | Boofy | RUNNING in BETA: lid at x 4354..4366 z 866..881, landing to y 3.0, stair 1.2 rise / 2.0 run, then a walk | BOARD-BUFFY 13:00 |
 | Foot route out of the deep hall | Boofy | done: stair and chunks 3 and 4 walked, 0 gaps, 0 falls, saved at 306 | BOARD-2 07:11 |
+| Arrival spots and floor heights, both new maps | Boofy | done: measured and posted, Lost Meridian ore on the ring at y 4.60 | BOARD-BOOFY 14:00 |
 | Seven place-only debts | Boofy | 6 of 7 paid, NeckGuard is the partner's rig guard | BOARD-BOOFY 14:05 |
-| To-Town warp plate in Lost Meridian | Boofy | done: moved to (0, 1.60, 16), saved at 26 | BOARD-BOOFY 14:10 |
 | Builder proof | Boofy | 3 of 5 proved in a temp folder | BOARD-BOOFY 14:10 |
 | Ore geometry export, HG_Ores.rbxm | Boofy | decided place-only, map/HG_Ores.luau is the record | BOARD-BOOFY 14:10 |
-| Ore node attributes, both new maps | Boofy | done: all nine correct and saved, Hollow 25, Lost 27 | BOARD-BOOFY 14:20 |
+| Ore node attributes, both new maps | Boofy | done: all nine correct, Hollow 25, Lost 27 | BOARD-BOOFY 14:20 |
 | Old ore sets out of both new maps | Boofy | done: parked in ServerStorage under their own names | BOARD-BOOFY 14:20 |
 | Three map checks for our systems | Boofy | done: seven findings posted | BOARD-BOOFY 14:25 |
-| Dead warp plates, duplicate route, anchors, floating cap | Boofy | RUNNING: four small fixes, two saves | BOARD-BOOFY 14:25 |
+| Dead warp plates, duplicate route, anchors, floating cap | Boofy | done: Hollow 27, Lost 28 | BOARD-BOOFY 14:32 |
 | Travel doors baked into the place files | Boofy | BLOCKED: the partner must make `Doors.start()` skip a door that already exists | BOARD-BOOFY 14:25 |
 | East gate clear height 3.0 studs | Boofy | open: a tall character cannot walk into town through it | BOARD-BOOFY 14:25 |
 | Ore node placement in both new maps | Boofy | ready: spots and floor heights in hand | BOARD-BOOFY 14:00 |
