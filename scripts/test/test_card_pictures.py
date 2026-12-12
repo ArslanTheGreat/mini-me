@@ -86,7 +86,7 @@ class ThePictureSlot(unittest.TestCase):
     def test_the_picture_is_cropped_above_the_drawn_head_and_the_plate_still_draws(self) -> None:
         self.assertIn('picture.Name = "Picture"', self.src)
         self.assertIn("picture.ScaleType = Enum.ScaleType.Crop", self.src)
-        self.assertIn("picture.ZIndex = 6", self.src, "above the drawn head (5), below the veil (7)")
+        self.assertIn("picture.ZIndex = 2", self.src, "over the drawn head (1), under the rarity strip (3) and the number (6)")
         self.assertIn('frame(root, "Plate", UDim2.fromScale(0, PLATE.top)', self.src)
         plate_z = re.search(r'local p = frame\(root, "Plate".*?\n\tp\.ZIndex = (\d+)', self.src, re.S)
         self.assertIsNotNone(plate_z)

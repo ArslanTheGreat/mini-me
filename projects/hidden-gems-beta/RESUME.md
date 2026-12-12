@@ -993,3 +993,12 @@ Known gaps: the bottom tier picture is still dark and does not show the seam cor
 - Shots: `captures/p116/card-320-mica.jpg`, `card-320-bree.jpg`, `card-320-sable.jpg`. Frame, plate, pill, number and colours are untouched.
 - Text sizes unchanged: `CardArt.page` and the plate were not edited; the same crop measured on p114 and p116 art gives the same ink (24 / 5 / 16 px), and the pass-114 33 / 22 / 18 figures come from the same unchanged boxes.
 - Pickaxe and swing animation: not touched this pass.
+
+## Pass 118 — the 22 card pictures draw
+- CAUSE OF THE LAST TWO FAILURES: the Open Use flag was at the top of the upload request; Roblox reads it in `creationContext.assetPrivacy`. The third upload sets it there, and the images load in this shared place.
+- PROOF BEFORE WIRING: `mica 90345925998487` and `bree 116946360370612` in a visible ImageLabel read `IsLoaded=true` at every sample of three 16 s runs, with the public control `6444884337` true in the same runs.
+- ALL 22: 22 ImageLabels built from `CardArt.artId`, one per id, 6 s wait -> **22 loaded, 0 not loaded** (`[anwe,bree,cass,corin,dora,elska,ines,ivo,kit,mica,mira,nan,nell,ode,odile,pip,rook,sera,tamsin,tobit,tove,ysolde]`).
+- TABLE: `src/shared/CardArtIds.luau` holds the 22 Open Use ids, same name and shape, so `CardArt.PICTURE` reads it unchanged.
+- ONE FRAME FAULT FOUND IN THE SHOT AND FIXED: at `ZIndex 6` the picture covered the card's own top band, so "ROUGH LV 1", the crest and the gem vanished. The picture is now `ZIndex 2` (over the drawn head at 1, under the rarity strip at 3, the crest at 4-5 and the number at 6) and carries the card's `UICorner` 0.04, so the top stays round. Re-shot and checked.
+- Shots: `captures/p118/card-320-mica.jpg`, `card-320-bree.jpg`, `card-320-sable.jpg`; notes in `captures/p118/notes.txt`.
+- Text sizes unchanged: same crop on p114 and p118 art reads 24 / 5 / 16 px. The 21 girls without a picture, the plate, the pill, the number, the pickaxe and the swing were not touched.

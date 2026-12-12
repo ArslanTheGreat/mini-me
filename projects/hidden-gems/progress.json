@@ -7,6 +7,10 @@
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
+      "title": "Pass 118: the 22 painted card pictures draw",
+      "detail": "The images were uploaded with creationContext.assetPrivacy = OpenUse, which is where Roblox reads the flag, so the 22 pictures now load in the shared BETA place. Measured: 22 ImageLabels built from CardArt.artId, one per girl, all 22 loaded and none failed. The picture sits in the top band, over her drawn face and under the frame's own rarity strip, crest, gem and number, so the frame is unchanged."
+    },
+    {
       "title": "Pass 115: one spawn, one respawn, and a guard on every character",
       "detail": "A player who respawned was sent back to the SpawnLocation his character came in on. One spawn sat 116 studs under the map with holes in its floor, so a character that fell there died and came back into the same hole. The under-map spawn is now off in the place file (hidden, not deleted), every player's respawn is pinned to the village spawn on join, and a new ServerGuard turns off any spawn that is not the village, under y -60 or more than 400 studs away, repairs the rig on every character on every server, grants one fresh character for a death within 6 s of spawn, and puts a character below y -60 back on the ground."
     },
@@ -104,7 +108,7 @@
     },
     {
       "title": "Mythical sightings and NPC reactions",
-      "detail": "The LivingWorld already builds and moves the three mythical bodies; the new server module attaches a timed sighting to the existing body \u2014 a 70-stud pillar of light, a ground ring, a Photograph prompt and the player attributes. It never builds a second creature and never destroys the LivingWorld model. A photograph adds a scan, raises MythicalReveal and announces the photographer; the client plays a 2.2-second camera orbit. The Field Guide discovery is the existing LivingWorld codex award at sightRadius. Late joiners get the attributes through PlayerAdded. The HUD shows a gold sighting banner with the biome and a live countdown, moved below the atlas. Regional NPCs react to an active Muse. Research R-010/R-011/R-012. The live tab was probed; the still shows the beam and the existing stag. The built place has the banner and the reveal."
+      "detail": "The LivingWorld already builds and moves the three mythical bodies; the new server module attaches a timed sighting to the existing body — a 70-stud pillar of light, a ground ring, a Photograph prompt and the player attributes. It never builds a second creature and never destroys the LivingWorld model. A photograph adds a scan, raises MythicalReveal and announces the photographer; the client plays a 2.2-second camera orbit. The Field Guide discovery is the existing LivingWorld codex award at sightRadius. Late joiners get the attributes through PlayerAdded. The HUD shows a gold sighting banner with the biome and a live countdown, moved below the atlas. Regional NPCs react to an active Muse. Research R-010/R-011/R-012. The live tab was probed; the still shows the beam and the existing stag. The built place has the banner and the reveal."
     },
     {
       "title": "Muse spotlight and research brain",
@@ -522,6 +526,7 @@
     }
   ],
   "checks": [
+    "Pass 118: creationContext.assetPrivacy = OpenUse loads in this place. mica 90345925998487 and bree 116946360370612 read IsLoaded=true at every sample of three 16 s runs with the control 6444884337 true; then 22 ImageLabels, one per card id, read 22 loaded and 0 not loaded after 6 s. Shots in captures/p118 show the picture with the rarity strip, crest, gem and number still on top; text ink unchanged (24/5/16 on the same crop as pass 114).",
     "Pass 116: the 22 card ids are now Image asset ids (mica 74199049807831, bree 107229022150641, rook 125701506717865, cass 95512083232829, kit 100996820479628 and the other 17). In the running game all five tested read IsLoaded=false over three 16 s runs and one run after a further 70 s wait with ContentProvider:PreloadAsync, while the public control image 6444884337 read true in every run. The drawn face stays under the band, so the cards are whole; 0 of 22 draw a picture yet.",
     "Pass 115: the spawn death is the stray under-map SpawnLocation. A natural character came in at 4016,-112,412 in the place as it stood, and a respawn reuses the spawn the character came in on, so a hole in that floor is an endless death loop. After the fix (spawn disabled in the file, RespawnLocation pinned to the village, ServerGuard) the first character came in at 4001,4,815, a forced natural death respawned at 4003,4,813, 30 samples a second apart all read hp 100 state Running, and the walk went 19 studs. Two R6 dummies held hp 100 for 30 s then walked 21 studs. Traces: captures/p115/health-trace.txt.",
     "Crown Isle published (place version 257, 2026-12-10): Open Cloud publish of build 60 returned HTTP 200 / version 257. The place now carries Crown Isle (8 seams, 147 trees, 2,030 blocks), the cloud crater and the Endless Descent mouth at its centre. The Edit view stays the plain fallback until the preview runs in Studio; Crown Isle shows on Play.",
@@ -566,8 +571,8 @@
     "Pass 9 (2026-12-10, not published): the camera readback is exact after the StillCamera fix (want and got both (150.0,60.0,235.0), posdiff 0.00, lookdot 1.000), but the captured frame still shows the player view, so the capture path and not the lens is wrong. At shot time FogEnd was 669 studs with the island 1100 studs away, and Workspace.StreamingEnabled was true.",
     "Pass 10 (2026-12-10, not published): the build gate returns ok=true with the new fog, and the DayCycle spec still passes on ordering. An Edit-mode capture from (0,140,430) looking at the origin matched the lens, which proves the capture reads the Studio camera; Edit-mode frames of Ember Isle and of the huts came back empty because that world is runtime-built.",
     "Pass 11 (2026-12-10, not published): moving the character does not aim the player camera. Two attempts, one server teleport and one client PivotTo, both left the camera looking due south (look 0.00,-0.04,1.00) with EmberColumn off screen, so the aim has to come from a real mouse drag because the humanoid turns to face the camera.",
-    "Pass 12 (2026-12-10, not published): the Play capture gate is proven \u2014 readback (30.0,20.0,320.0) against want (30.0,20.0,320.0), posdiff 0.00, dot 1.000, and the frame shows that lens's own view of the hub island and the sea.",
-    "Pass 13 (2026-12-10, not published): two Play stills with exact readbacks \u2014 harbour lens (420,90,250) at dot 1.000 shows sky and sea with no island, and the hut lens (-1453,334,-66) shows sky and a white plateau with no wall. Distance from the harbour pier to the island centre measured at 2260 studs against a fog end of 1800.",
+    "Pass 12 (2026-12-10, not published): the Play capture gate is proven — readback (30.0,20.0,320.0) against want (30.0,20.0,320.0), posdiff 0.00, dot 1.000, and the frame shows that lens's own view of the hub island and the sea.",
+    "Pass 13 (2026-12-10, not published): two Play stills with exact readbacks — harbour lens (420,90,250) at dot 1.000 shows sky and sea with no island, and the hut lens (-1453,334,-66) shows sky and a white plateau with no wall. Distance from the harbour pier to the island centre measured at 2260 studs against a fog end of 1800.",
     "Pass 14 (2026-12-10, not published): the build gate returns ok=true with Ember Isle at (775,373), and in Play the island reported CentreX 775, CentreZ 373, blocks 384. A pier-lens still with an exact readback shows the island as a pale shape at the horizon, not a readable volcano.",
     "Pass 15 (2026-12-10, not published): the build gate is ok=true with the new harbour-side rim and plume. Two harbour stills from 90 and 190 studs of lens height both show haze and a pale horizon wedge with no volcano, and both readbacks match the requested lens exactly.",
     "Pass 16 (2026-12-10, not published): the skiff builds (inspect_build true), its spec is water, and can_spawn is true at pickaxe level 20, but VehicleBay.quick_summon returns false at the pier even nine studs from GaragePad_skiff at (22,-1,314), because the live GaragePad parts come from the archipelago builder and never register in the module's bays table. No boat can be spawned, so the crossing could not be driven.",
@@ -597,7 +602,6 @@
     "Pass 114: 666 tests pass; measured ink at 320 px is 33 / 22 / 18 px with and without the picture band; server light in the mine is clock 19.00, brightness 0.22, ambient 16,16,22"
   ],
   "not_proven": [
-    "Pass 116: the 22 Image ids do not load in this place yet (5 of them tested, control true in the same runs), so no card shows a painted picture. They are probably still under review or not approved for this experience; a later check needs no code change because CardArtIds already holds them.",
     "Pass 115: the 22 supplied ids are Decal assets and do not load in an ImageLabel (mica, bree and kit all IsLoaded=false while two public image ids load true in the same session; rbxthumb Asset/Image/Decal and the raw rbxassetid are false too). The cards are wired and fall back to the drawn portrait, so no card is empty, but no painted picture is visible until the underlying Image ids are supplied.",
     "Pass 1 was seen in Studio Play with the changed scripts injected through execute_luau, not from a Rojo sync of the built place, and the reveal shots were triggered by setting the LastFindEvent attribute on the local player: no vein was mined end to end in this session. The pickaxe still shows the previous uploaded mesh in game - the rebuilt GLBs are only in the repo until they are uploaded. The vein cluster and the rail were seen from one camera on Crown Isle only; no phone, console or multiplayer view.",
     "Crown Isle has Studio Play geometry evidence, not a publish or a human playtest. The quarry and Crown portal prompts were never activated: simulated E and InputHoldBegin did not fire them, so portal travel is source-checked only. Floor 1 was reached but its capture is at night and dark. No phone, console, multiplayer or live-place viewport has seen the island; the market is scenery with no shop or reward.",
@@ -677,7 +681,7 @@
     "pass 101: tree count (1379 vs 102), a close/grove/wide picture of a tree, and the rustle burst (attribute nil)",
     "pass 102: close/grove picture of a tree (close shot is black), and the rustle burst (test character spawns with hp 0)",
     "pass 105: every chibi picture (turnaround, 64 px strip with measured heights, shoulder shot, frame time). Studio Play would not start.",
-    "pass 106: the fixed chibi face, the turnaround, the 64 px strip, the shoulder shot and the frame time \u2014 each push restarts Play and a Play session is longer than one command window",
+    "pass 106: the fixed chibi face, the turnaround, the 64 px strip, the shoulder shot and the frame time — each push restarts Play and a Play session is longer than one command window",
     "pass 107: the chibi face has not been looked at since the rotation fix; the card readability numbers are computed from the plate fractions, not measured in a render",
     "pass 108: the 43 live chibi skin colours were printed from a stale Roster module in Studio (ede showed the old fallback), so the live print must be re-run; the chibi face in captures/p108/chibi-front.jpg is hidden by the stall canopy",
     "pass 109: the Studio copy of Roster is stale, so the live 43-skin print is not proof; the chibi face faults are written down but not yet fixed",
@@ -688,5 +692,5 @@
     "pass 114: no painted card is uploaded, because the 22 jpg files are not in this workspace and there is no Open Cloud key; the mine and village pictures are invalid (the world pulled the player back to the plaza)"
   ],
   "source_hash": "3c25b4498ecd9a1ae0ea7816c6d67b9b2b72792a0178fdd60f50d17cb08e7b49",
-  "content_hash": "238840f0e516af9c0e042adeef1808c7370eec04caf7752e4e7187fe68cb6350"
+  "content_hash": "85bd8127ae793949613eef099ef5b8f40deede55947307da7835f4ee30c136c0"
 }

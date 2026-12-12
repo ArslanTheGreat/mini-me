@@ -439,9 +439,9 @@ function CardArt.draw(parent, g, opts)
 		level.TextColor3 = INK
 	end
 
-	-- Pass 115: the drawn head is ALWAYS built, and the picture is laid over it. Measured today: the 22 supplied
-	-- ids are Decal assets and do not load in an ImageLabel (IsLoaded false, while public image ids load true), so
-	-- an id that fails leaves her drawn face showing instead of an empty band.
+	-- Pass 118: the drawn head is ALWAYS built and the picture is laid over it, so an image that fails to load
+	-- leaves her drawn face instead of an empty band. The picture sits at ZIndex 2: over the drawn head (1) and
+	-- under everything the frame draws on top of that band (the rarity strip and crest at 3 to 5, the number at 6).
 	portrait(root, g)
 	if CardArt.hasPicture(g) then
 		local picture = Instance.new("ImageLabel")
@@ -452,9 +452,11 @@ function CardArt.draw(parent, g, opts)
 		picture.Size = UDim2.fromScale(CardArt.PICTURE.w, CardArt.PICTURE.h)
 		picture.Image = "rbxassetid://" .. tostring(CardArt.artId(g))
 		picture.ScaleType = Enum.ScaleType.Crop
-		-- above the drawn head (5) so a real picture shows, below the not-met veil (7), and inside the band that
-		-- stops where the plate starts, so the plate is never covered
-		picture.ZIndex = 6
+		picture.ZIndex = 2
+		-- the card's own corner, so the picture does not square off the frame's rounded top
+		local pictureCorner = Instance.new("UICorner")
+		pictureCorner.CornerRadius = UDim.new(0.04, 0)
+		pictureCorner.Parent = picture
 		picture.Parent = root
 	end
 
