@@ -25,7 +25,7 @@ Roblox only teleports inside one universe; see `docs/ROBLOX-PLACE-LINKING.md`.
 | Top-level node | Parts | What the name and contents say it is |
 |---|---|---|
 | `HG_Hollow_Deep` | 438 | The playable cavern route. Terrace 144, SpiralStep 64, GlowCaps 28, LampRock 24, Landing 24, RampLip 24, RootClump 21, TerraceLamp 18, Ramp 12, VolumeAnchor 12, WallLamp 12, IceShard 7, FungusStem 6, GillDisc 6, RootPillar 6, ShroomGlow 6, SpiralGuard 6, Spire 5, SpireTop 5, IceLake 1, ShaftCore 1, ShaftGuard 1, ShaftLanding 1, plus 4 `HG_Warp_*` markers. Runs from about y 3 down to −240. |
-| `HG_HollowLanterns_Detail` | 193 | Decoration pass: 164 children — GlowCaps, RootClump, SporePod, Rod, Scree, `LanternFungus` and `GillFungus` models. The `LanternFungus` models carry `SwayRoot` and a `Sway` attribute. |
+| `HG_HollowLanterns_Detail` | 193 | Decoration pass: 164 children — GlowCaps, RootClump, SporePod, Rod, Scree, `LanternFungus` and `GillFungus` models, which carry `SwayRoot` and a `Sway` attribute. |
 | `HG_HollowLanterns` | 8 | Mesh kit copy: a `Meshes` folder holding FungusStem, FungusCap, GillDisc, RootClump, Scree, SporePod, GlowCaps, BridgeStone. |
 | `Mundane_Lion` | 17 | A leftover player character (R15, 17 parts) with `Health` and `Animate`. Its `PlayerGui` holds a `Freecam` ScreenGui. |
 | `HG_Beta_Link` | 7 | The travel gate: ArchTop (with PointLight `GateGlow`), ArchLeft, ArchRight, SignPostL, SignPostR, `ReturnPad` (ProximityPrompt `ReturnPrompt`), `MapSign` with SurfaceGui text "HOLLOW LANTERNS" and "RETURN GATE". |
@@ -41,7 +41,7 @@ Roblox only teleports inside one universe; see `docs/ROBLOX-PLACE-LINKING.md`.
 | `Mundane_Lion` | 17 | The same leftover character, with `Health`, `Animate` and the `Freecam` GUI. |
 | `HG_Beta_Link` | 7 | The same travel gate, sign text "LOST MERIDIAN" and "RETURN GATE". |
 | `SpawnLocation` | — | At (0, 0.58, 0), `Enabled = true`, ground under it at y −2 (terrain, material Ground). |
-| `HG_Warp_W03_To_W01`, `HG_Warp_W03_To_W02`, `HG_Warp_W03_To_Town`, `HG_Warp_W03_Deep` | 4 parts | Warp markers left at Workspace top level here, not inside `HG_LostMeridian` as in W02. |
+| 4 `HG_Warp_W03_*` parts | 4 | Warp markers left at Workspace top level here, not inside `HG_LostMeridian` as in W02. |
 
 W03 Lighting holds a default set (Sky, SunRays, Atmosphere, Bloom, DepthOfField) plus the map set
 (`HG_Lost_Atmosphere`, `HG_Lost_Color`, `HG_Lost_Bloom`, `HG_Lost_DOF`); W02 holds Sky plus the four `HG_Hollow_*`
