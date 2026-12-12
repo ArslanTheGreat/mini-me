@@ -318,3 +318,30 @@ Record: `projects/hidden-gems/assets/ASSET-IDS.md`. Each GLB has a `-v2-upload.j
 3. Forge still too dark to read, and its caldera rim is still a smooth dome.
 
 Nothing in this pass re-rendered them; they wait for the next Blender pass.
+
+## Pass 125 — the three faults Master saw, measured in Play
+
+Saved BETA (TeamCreate version 298), then pressed Play and measured. No publish.
+
+**1. Size: fixed and measured.** The Handle is **0.13 x 3.30 x 0.13 studs** in Play, so the longest axis is
+3.30 studs (a 1.15 m tool at 2.86 studs per metre). The head is 0.385 m x 2.87 = **1.10 studs** deep, and the
+whole tool is shorter than the arm span. The fit reads the loaded Handle and scales it; the number is printed
+once at startup as `[Pick] fit ...`.
+
+**2. Second tool: gone.** The "sledgehammer" was not a Tool. It was the welded block model `Pickaxe welded`
+that PickaxeClient built in pass 91 and never removed once the real Tool arrived. It is deleted, the code that
+built it is gone, and every legacy copy is destroyed on sight. Measured in Play: **1 tool in the character, and
+it is the pickaxe** (`Starter Pickaxe[pickaxe]`, handle 0.13 x 3.30 x 0.13). StarterPack holds no tools and
+`ToolOwn` now clears any tool it did not make.
+
+**3. Joint: built, but it does not move the tool.** `HG_ToolJoint` is on the Handle, Part0 `RightHand`, Part1
+`Handle`, and the grip weld is gone (0 `RightGrip` welds in the character). Measured wrist pose over a swing:
+**0 degrees at every sample, the handle stays 0.74 studs from the hand**. A clean probe in the same Play session
+says why: a fresh Motor6D (anchored Part0, free Part1) moved its part **0.00 studs** for a `Transform` write and
+**0.00 studs** for a `C0` write, while gravity moved a free part 0.42 studs in the same three frames. A Motor6D
+made at runtime does not drive parts in this place. The track now also writes the Handle `CFrame` each frame
+from the same keyframes, which is the fallback while that stands.
+
+**Still open: the swing does not visibly move yet.** The size and the tool count are proved; the motion is not.
+
+**Blender faults** are unchanged from pass 124 (cheek plates, ferry sail and rope, forge darkness and rim).

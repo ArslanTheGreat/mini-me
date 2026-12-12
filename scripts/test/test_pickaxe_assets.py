@@ -126,12 +126,30 @@ class SwingTest(unittest.TestCase):
         self.assertIn("shoulder.Transform", self.src, "Motor6D.Transform is the animation channel")
         # the rig C0 is set once, when the tool joint is made; no frame of the track writes it
         self.assertNotIn("shoulder.C0 =", self.src, "the old whole-arm tween must not come back")
-        self.assertNotIn("joint.C0 = base", self.src)
-        self.assertIn("stay untouched", self.src)
+        self.assertIn("joint.Transform", self.src)
 
-    def test_the_tool_has_its_own_motor6d(self) -> None:
+    def test_the_tool_joint_survives_an_equip(self) -> None:
+        # parented to the tool's own Handle, so it travels with the tool and is there after an equip
         self.assertIn("HG_ToolJoint", self.src)
-        self.assertIn("Motor6D", self.src)
+        self.assertIn("joint.Parent = handle", self.src)
+        self.assertIn("joint.Part0 = hand", self.src)
+        self.assertIn("joint.Part1 = handle", self.src)
+        self.assertIn("function PickaxeSwing.detach", self.src)
+
+    def test_the_grip_weld_is_taken_off_before_the_track_runs(self) -> None:
+        self.assertIn('child.Name == "RightGrip"', self.src)
+        self.assertIn("function PickaxeSwing.clearGrip", self.src)
+        self.assertIn("PickaxeSwing.clearGrip(character)", self.src)
+
+    def test_one_frame_loop_drives_the_joint_and_rebinds(self) -> None:
+        self.assertEqual(self.src.count("RunService.RenderStepped:Connect"), 1)
+        self.assertIn("local function toolOf(character)", self.src, "the loop finds the tool by walking the character")
+        self.assertIn("handle.CFrame = hand.CFrame", self.src, "the pose is placed on the handle every frame")
+
+    def test_the_pose_is_a_pure_function_so_the_numbers_can_be_read(self) -> None:
+        for kind in ("idle", "swing", "breaking", "coreCut"):
+            self.assertIn(f'{kind} = {{', self.src)
+        self.assertIn("function PickaxeSwing.frame", self.src)
 
     def test_the_third_swing_reads_as_the_break(self) -> None:
         self.assertIn("breaking = {", self.src)
@@ -152,13 +170,57 @@ class PickaxeToolTest(unittest.TestCase):
         self.assertIn("tool.Name = record.name", self.pickaxe)
         self.assertIn('tool:SetAttribute("ToolId", "pickaxe")', self.pickaxe)
 
-    def test_the_handle_is_the_uploaded_mesh(self) -> None:
-        self.assertIn("MeshPart", self.pickaxe)
-        self.assertIn("mesh.MeshId =", self.pickaxe)
+    def test_the_handle_is_the_uploaded_blade_at_its_measured_size(self) -> None:
+        # a script in this place cannot write MeshPart.MeshId, so the blade is built from parts at the authored
+        # metre proportions, and a MeshPart template is cloned instead when the place has one
+        self.assertIn('game:GetService("ReplicatedStorage"):FindFirstChild("ToolMeshes")', self.pickaxe)
+        self.assertIn("template:Clone()", self.pickaxe)
+        self.assertIn("local AUTHORED_LENGTH = 1.15", self.pickaxe)
+        self.assertIn("STUDS_PER_M = PickaxeTiers.TARGET_STUDS / AUTHORED_LENGTH", self.pickaxe)
+        self.assertNotIn("mesh.MeshId =", self.pickaxe, "MeshId cannot be written in this place")
+
+    def test_the_head_depth_lands_near_one_point_one_studs(self) -> None:
+        metres = float(re.search(r"head = \{ size = Vector3\.new\([0-9.]+, [0-9.]+, ([0-9.]+)\)", self.pickaxe).group(1))
+        self.assertAlmostEqual(metres * 3.3 / 1.15, 1.10, places=2)
+
+    def test_the_size_is_measured_and_scaled_to_three_point_three_studs(self) -> None:
+        tiers = text(SHARED / "PickaxeTiers.luau")
+        self.assertIn("PickaxeTiers.TARGET_STUDS = 3.3", tiers)
+        self.assertIn("function Pickaxe.fit", self.pickaxe)
+        self.assertIn("PreloadAsync", self.pickaxe, "the size is only true after the mesh loads")
+        self.assertIn("ScaleTo", self.pickaxe, "ScaleTo keeps the shape even")
+        self.assertIn("handle.Size", self.pickaxe)
+        self.assertIn("TARGET_STUDS", self.client)
+        self.assertIn("ScaleTo", self.client)
+
+    def test_no_second_object_is_built_in_the_hand(self) -> None:
+        # pass 91 welded a block model into the hand; it read as a sledgehammer next to the Tool
+        self.assertNotIn('model.Name = "Pickaxe welded"', self.client)
+        self.assertNotIn("WeldConstraint", self.client)
+        self.assertIn("sweep(char)", self.client)
+        self.assertIn('child:GetAttribute("ToolId")', self.client)
 
     def test_the_click_swings_with_no_button(self) -> None:
         self.assertIn("Tool.Activated", self.mine)
         self.assertIn("PickaxeSwing.play", self.mine)
+
+    def test_the_client_swing_is_bound_on_equip_and_released_on_unequip(self) -> None:
+        self.assertIn("tool.Activated:Connect", self.client)
+        self.assertIn("tool.Equipped:Connect", self.client)
+        self.assertIn("tool.Unequipped:Connect", self.client)
+        self.assertIn("PickaxeSwing.attach(tool, char)", self.client)
+        self.assertIn("PickaxeSwing.detach(tool", self.client)
+
+    def test_a_stray_tool_is_removed_from_the_player_and_the_starterpack(self) -> None:
+        own = text(SERVER / "ToolOwn.luau")
+        self.assertIn("function ToolOwn.sanitizeStarterPack", own)
+        self.assertIn('game:GetService("StarterPack")', own)
+        self.assertIn("function ToolOwn.sanitize(player)", own)
+        self.assertIn("child:Destroy()", own)
+        self.assertIn("Pickaxe.fit", own)
+
+    def test_the_hook_is_bound_once_so_one_click_is_one_swing(self) -> None:
+        self.assertNotIn("hooked[tool] = nil", self.mine)
 
     def test_third_person_only(self) -> None:
         self.assertIn("CameraMode.Classic", self.client)

@@ -12,6 +12,13 @@ Two lanes. `ROBLOX` is Boofy's lane: build rules, per-device performance, modera
 
 ## 2026-12-12
 
+### A Motor6D made at runtime does not move its part in BETA
+- **Question:** why does the tool not move when the swing writes `Motor6D.Transform`?
+- **Found:** in Studio Play on BETA, a fresh Motor6D (anchored Part0, free unanchored Part1, `C0` = the offset) moved its Part1 **0.00 studs** for a `Transform` write and **0.00 studs** for a `C0` write, while a free part fell 0.42 studs under gravity in the same three frames. The same holds for the pickaxe joint on the Handle. A script in this place also cannot write `MeshPart.MeshId` ("lacking capability NotAccessible") and `InsertService:LoadAsset` of our own model is refused, so the blade is built from parts at the authored metre proportions.
+- **Link:** measured in the BETA Play session, 2026-12-12; no external link.
+- **Changed:** `PickaxeSwing` drives the Handle `CFrame` from the same keyframes as the `Transform` write, `Pickaxe` builds the blade from parts at 3.3 studs, `PickaxeClient` no longer builds the welded model.
+
+
 ### The swing is a keyframe track on Motor6D, not a tween of the arm
 - **Question:** can the pickaxe swing read as a swing and still keep the 0.4 s hit rhythm, without an uploaded animation clip?
 - **Found:** `Motor6D.Transform` is the property Roblox's own Animation system writes, so a keyframed track there is the same channel a clip would drive, and it needs no upload. A hit may not take longer than 0.4 s (ORE-DROPS.md), so the strike sits at 0.20 s and the remaining 0.20 s is follow-through, snap back and recover. The tool gets its own `Motor6D` because Roblox's default `RightGrip` is a Weld and cannot be keyframed.

@@ -105,6 +105,70 @@ local function retireExtra(player, id, keep)
 	return retired
 end
 
+-- A tool is ours only if it carries one of our ToolIds. Anything else in the StarterPack or in the player's
+-- hands was put there by the place or by an old pass, and it must not reach the character: a second object in
+-- the hand reads as a second tool. This is a pass-125 fix for the welded block model that sat beside the
+-- pickaxe and looked like a sledgehammer.
+local function ours(tool)
+	local id = tool:GetAttribute("ToolId")
+	if type(id) ~= "string" then
+		return false
+	end
+	for _, known in ipairs(Tools.IDS) do
+		if known == id then
+			return true
+		end
+	end
+	return false
+end
+
+function ToolOwn.sanitizeStarterPack()
+	local pack = game:GetService("StarterPack")
+	local removed = 0
+	for _, child in ipairs(pack:GetChildren()) do
+		if child:IsA("Tool") and not ours(child) then
+			print(string.format("[ToolOwn] StarterPack held a tool that is not ours: %s (ToolId %s), removed",
+				child.Name, tostring(child:GetAttribute("ToolId"))))
+			child:Destroy()
+			removed += 1
+		end
+	end
+	return removed
+end
+
+-- take anything that is not ours out of the player, and print the count that is left
+function ToolOwn.sanitize(player)
+	local removed = 0
+	for _, holder in ipairs(holders(player)) do
+		for _, child in ipairs(holder:GetChildren()) do
+			local id = child:GetAttribute("ToolId")
+			-- only judge a tool that says what it is: a missing attribute is not proof it is foreign
+			if child:IsA("Tool") and type(id) == "string" and not ours(child) then
+				removed += 1
+				print(string.format("[ToolOwn] removed a tool that is not ours from %s: %s (ToolId %s)",
+					holder.Name, child.Name, tostring(child:GetAttribute("ToolId"))))
+				child:Destroy()
+			elseif child:IsA("Model") and child.Name == "Pickaxe welded" then
+				removed += 1
+				child:Destroy()
+			end
+		end
+	end
+	local char = player.Character
+	local inHand, picks = 0, 0
+	for _, child in ipairs(char and char:GetChildren() or {}) do
+		if child:IsA("Tool") then
+			inHand += 1
+			if child:GetAttribute("ToolId") == "pickaxe" then
+				picks += 1
+			end
+		end
+	end
+	print(string.format("[ToolOwn] %s holds %d tool(s) in the character, %d pickaxe, %d stray removed",
+		player.Name, inHand, picks, removed))
+	return inHand, picks, removed
+end
+
 local function findOne(player, id)
 	for _, holder in ipairs(holders(player)) do
 		for _, child in ipairs(holder:GetChildren()) do
@@ -151,6 +215,11 @@ function ToolOwn.sync(player): string
 			local fresh = Tools.build(id, tier)
 			if fresh then
 				fresh.Parent = player:FindFirstChildOfClass("Backpack") or player
+				-- measure the mesh once it is in the world, then scale it to TARGET_STUDS
+				task.spawn(function()
+					task.wait(0.2)
+					pcall(Pickaxe.fit, fresh)
+				end)
 				retiredTotal += retireExtra(player, id, fresh)
 				table.insert(lines, string.format("%s(%s)", id, tier))
 				tool = fresh
@@ -195,8 +264,13 @@ function ToolOwn.start()
 	end
 	started = true
 
+	ToolOwn.sanitizeStarterPack()
+
 	local function hook(player)
 		ToolOwn.sync(player)
+		task.delay(1, function()
+			ToolOwn.sanitize(player)
+		end)
 		player.CharacterAdded:Connect(function()
 			task.wait(0.6)
 			ToolOwn.sync(player)

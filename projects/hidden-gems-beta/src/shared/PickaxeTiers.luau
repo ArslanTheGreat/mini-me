@@ -70,6 +70,11 @@ PickaxeTiers.tiers = {
 	},
 }
 
+-- The tool is authored 1.15 m long. A GLB comes in at 1 unit = 1 stud, so it must be measured after the mesh
+-- loads and scaled to read in a third-person hand: 1.15 m x 2.86 studs per metre = 3.3 studs on the longest
+-- axis. The fit reads the loaded Handle and calls ScaleTo, so the shape is never stretched unevenly.
+PickaxeTiers.TARGET_STUDS = 3.3
+
 -- one swing every 0.4 s: the break rhythm in ORE-DROPS.md
 PickaxeTiers.HIT_INTERVAL = 0.4
 PickaxeTiers.SEAM_HITS = 3

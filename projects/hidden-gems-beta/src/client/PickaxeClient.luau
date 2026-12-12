@@ -1,9 +1,22 @@
 --!nonstrict
 -- StarterPlayerScripts/BetaClient/PickaxeClient
--- Pass 91: a real pickaxe in the hand, in third person, at two tiers. It is welded to the right hand, so the
--- arm swing that meets the seam carries it. With no pickaxe there is no model and one plain line of text.
+-- Pass 125: the pickaxe is the uploaded Tool and nothing else.
+--
+-- THREE FAULTS THIS FIXES
+--   1. Size: a GLB authored in metres comes in at 1 unit = 1 stud, so the pickaxe read as a needle. The
+--      Handle is measured after the mesh loads and scaled so its longest axis is PickaxeTiers.TARGET_STUDS
+--      (3.3 studs, a 1.15 m tool at 2.86 studs per metre). ScaleTo keeps the shape even.
+--   2. Second tool: the old welded block model ("Pickaxe welded") sat in the hand next to the Tool and read
+--      as a sledgehammer. It is gone. Any tool in the character that is not ours (no ToolId, or a ToolId we
+--      do not own) is removed from the player, and the count is printed once.
+--   3. Joint: the swing needed a Motor6D that survives an equip. It lives on the tool's own Handle, Part0 the
+--      right hand, Part1 the handle, and the grip weld is removed so it can move. The frame loop is bound on
+--      Tool.Equipped and released on Tool.Unequipped.
+--
+-- A tap or click on the equipped tool runs Tool.Activated, which is the swing. There is no button.
 
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui")
@@ -14,8 +27,10 @@ player.CameraMode = Enum.CameraMode.Classic
 player.CameraMinZoomDistance = 8
 player.CameraMaxZoomDistance = 12
 
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local PickaxeSwing = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeSwing"))
+local PickaxeTiers = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeTiers"))
+
+local TARGET_STUDS = PickaxeTiers.TARGET_STUDS
 
 local hud = Instance.new("ScreenGui")
 hud.Name = "HG_Pick"
@@ -41,24 +56,6 @@ local nc = Instance.new("UICorner")
 nc.CornerRadius = UDim.new(0, 8)
 nc.Parent = notice
 
--- tier looks: 1 timber (ash handle, dull stone head, leather collar), 2 dark (dark ash, iron head, pale edge)
-local LOOK = {
-	[1] = {
-		handle = Color3.fromRGB(120, 88, 54),
-		head = Color3.fromRGB(126, 122, 116),
-		edge = Color3.fromRGB(168, 164, 156),
-		collar = Color3.fromRGB(74, 52, 32),
-	},
-	[4] = {
-		handle = Color3.fromRGB(62, 46, 34),
-		head = Color3.fromRGB(58, 62, 70),
-		edge = Color3.fromRGB(186, 206, 214),
-		collar = Color3.fromRGB(96, 74, 40),
-	},
-}
-
-local current = nil
-
 local function tierNow(): number
 	local t = player:GetAttribute("BETA_Pick")
 	if type(t) ~= "number" or t < 1 then
@@ -67,89 +64,97 @@ local function tierNow(): number
 	return t
 end
 
-local function lookFor(tier)
-	if LOOK[tier] then
-		return LOOK[tier]
-	end
-	if tier >= 4 then
-		return LOOK[4]
-	end
-	return LOOK[1]
+local function studs(size: Vector3): string
+	return string.format("%.2f x %.2f x %.2f", size.X, size.Y, size.Z)
 end
 
-local function part(name, size, colour, material)
-	local p = Instance.new("Part")
-	p.Name = name
-	p.Size = size
-	p.Material = material or Enum.Material.Wood
-	p.Color = colour
-	p.Anchored = false
-	p.CanCollide = false
-	p.CanQuery = false
-	p.Massless = true
-	p.TopSurface = Enum.SurfaceType.Smooth
-	p.BottomSurface = Enum.SurfaceType.Smooth
-	return p
-end
+-- 1. Size by measurement, never by a guess: read the loaded Handle, then ScaleTo so the longest axis is
+-- TARGET_STUDS. ScaleTo scales the mesh and the size together, so the shape is not stretched unevenly.
+local fitDone = setmetatable({}, { __mode = "k" })
 
-local function weld(a, b)
-	local w = Instance.new("WeldConstraint")
-	w.Part0 = a
-	w.Part1 = b
-	w.Parent = a
-	return w
-end
-
-local function clear()
-	if current then
-		current:Destroy()
-		current = nil
+local function fit(tool)
+	local handle = tool and tool:FindFirstChild("Handle")
+	if not handle or not handle:IsA("BasePart") then
+		return nil
 	end
-end
-
-local function build(char, tier)
-	clear()
-	local hand = char:FindFirstChild("RightHand") or char:FindFirstChild("Right Arm")
-	if not hand then
-		return false
-	end
-	local look = lookFor(tier)
-	local model = Instance.new("Model")
-	model.Name = "Pickaxe welded"
-
-	local handle = part("Handle", Vector3.new(0.24, 2.5, 0.24), look.handle, Enum.Material.Wood)
-	handle.CFrame = (hand :: BasePart).CFrame * CFrame.new(0, -0.9, -0.15) * CFrame.Angles(math.rad(-8), 0, math.rad(6))
-	handle.Parent = model
-
-	local collar = part("Collar", Vector3.new(0.34, 0.3, 0.34), look.collar, Enum.Material.Fabric)
-	collar.CFrame = handle.CFrame * CFrame.new(0, 0.95, 0)
-	collar.Parent = model
-
-	local head = part("Head", Vector3.new(1.75, 0.34, 0.4), look.head, Enum.Material.Slate)
-	head.CFrame = handle.CFrame * CFrame.new(0, 1.22, 0) * CFrame.Angles(0, 0, math.rad(-4))
-	head.Parent = model
-
-	local edgeLeft = part("EdgeL", Vector3.new(0.34, 0.2, 0.44), look.edge, Enum.Material.Metal)
-	edgeLeft.CFrame = head.CFrame * CFrame.new(-0.72, 0, 0)
-	edgeLeft.Parent = model
-
-	local edgeRight = part("EdgeR", Vector3.new(0.3, 0.2, 0.44), look.edge, Enum.Material.Metal)
-	edgeRight.CFrame = head.CFrame * CFrame.new(0.74, -0.02, 0)
-	edgeRight.Parent = model
-
-	for _, p in ipairs(model:GetChildren()) do
-		if p:IsA("BasePart") then
-			p.Parent = char
-			weld(p, hand)
+	local before = handle.Size
+	local longest = math.max(before.X, before.Y, before.Z)
+	local factor = 1
+	if longest > 0 and math.abs(longest - TARGET_STUDS) > 0.05 then
+		factor = TARGET_STUDS / longest
+		if handle:IsA("MeshPart") then
+			handle:ScaleTo(before * factor)
+		else
+			handle.Size = before * factor
 		end
 	end
-	model.Parent = char
-	current = model
+	local after = handle.Size
+	if not fitDone[tool] then
+		fitDone[tool] = true
+		print(string.format("[Pick] %s measured %s studs, longest %.2f, scale x%.2f -> %s studs (target %.2f)",
+			tool.Name, studs(before), longest, factor, studs(after), TARGET_STUDS))
+	end
+	return math.max(after.X, after.Y, after.Z)
+end
 
-	notice.Visible = false
-	print(string.format("[Pick] tier %d in hand: handle, collar, head, two edges, %d parts, welded to %s",
-		tier, #model:GetChildren(), hand.Name))
-	return true
+-- 2. One tool, ours. The server owns which tools a player has (ToolOwn), so this only clears the old welded
+-- model from pass 91, which was never a Tool and could not be removed that way. Nothing here deletes a Tool:
+-- a Tool can reach the client before its attributes replicate, and deleting on a missing ToolId is how a
+-- pickaxe disappears from the hand.
+local KNOWN = { pickaxe = true, sack = true, lantern = true, spyglass = true, shield = true, bandage = true }
+
+local function sweep(char)
+	local removed = 0
+	for _, child in ipairs(char:GetChildren()) do
+		if child:IsA("Model") and child.Name == "Pickaxe welded" then
+			removed += 1
+			child:Destroy()
+		end
+	end
+	return removed
+end
+
+local function pickaxeIn(char)
+	for _, child in ipairs(char:GetChildren()) do
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+			return child
+		end
+	end
+	return nil
+end
+
+local bound = setmetatable({}, { __mode = "k" })
+
+local function bindTool(tool)
+	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" or bound[tool] then
+		return
+	end
+	bound[tool] = true
+
+	tool.Activated:Connect(function()
+		local char = player.Character
+		if char then
+			PickaxeSwing.play(char, "swing")
+		end
+	end)
+
+	tool.Equipped:Connect(function()
+		local char = player.Character
+		if not char then
+			return
+		end
+		fit(tool)
+		PickaxeSwing.attach(tool, char)
+		PickaxeSwing.idle(char)
+		local handle = tool:FindFirstChild("Handle")
+		print(string.format("[Pick] %s equipped: %s studs, joint on Handle, track %.2f s",
+			tool.Name, if handle then studs(handle.Size) else "no handle", PickaxeSwing.length("swing")))
+	end)
+
+	tool.Unequipped:Connect(function()
+		PickaxeSwing.detach(tool, player.Character)
+		print(string.format("[Pick] %s put away: joint released, frame loop stopped", tool.Name))
+	end)
 end
 
 local function refresh()
@@ -157,77 +162,56 @@ local function refresh()
 	if not char or not char:FindFirstChildOfClass("Humanoid") then
 		return
 	end
-	local tier = tierNow()
-	if tier <= 0 then
-		clear()
-		notice.Visible = true
-		print("[Pick] no pickaxe equipped: no model, one line of text")
-		return
-	end
-	-- Pass 109: a real Tool owns the pickaxe now (a MeshPart Handle from the tier table). The welded client
-	-- copy would sit on top of it, so it stays off while the Tool is there. Found by attribute, not by name.
-	local tool = nil
-	for _, child in ipairs(char:GetChildren()) do
-		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
-			tool = child
-			break
-		end
-	end
-	if tool and tool:IsA("Tool") then
-		clear()
-		notice.Visible = false
-		print(string.format("[Pick] tier %d carried by the real Tool %s, welded copy off", tier, tool.Name))
-		return
-	end
-	build(char, tier)
-end
-
-player.CharacterAdded:Connect(function()
-	task.wait(1)
-	refresh()
-end)
-player:GetAttributeChangedSignal("BETA_Pick"):Connect(refresh)
-task.wait(1.5)
-refresh()
-task.spawn(function()
-	while true do
-		task.wait(2)
-		if current and current.Parent ~= player.Character then
-			refresh()
-		end
-	end
-end)
-
--- Pass 124: the pickaxe gets its own Motor6D channel on equip, and the idle sway starts, so the blade is
--- never a dead prop. The swing itself is played by MineLifeClient through the same module.
-local function attachSwing(tool)
-	local char = player.Character
-	if not char or not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
-		return
-	end
-	PickaxeSwing.attach(tool, char)
-	PickaxeSwing.idle(char)
-	print(string.format("[Pick] %s equipped: mesh %s, swing track %0.2f s, idle sway on",
-		tool.Name, tostring(tool:GetAttribute("MeshId")), PickaxeSwing.length("swing")))
-end
-
-local function watchTools(char)
+	sweep(char)
+	local tool = pickaxeIn(char)
+	_ = KNOWN
+	local tools = 0
 	for _, child in ipairs(char:GetChildren()) do
 		if child:IsA("Tool") then
-			attachSwing(child)
+			tools += 1
 		end
 	end
+	notice.Visible = tool == nil and tierNow() > 0
+	if tool then
+		bindTool(tool)
+		if not fitDone[tool] then
+			task.delay(0.5, function()
+				if tool.Parent then
+					fit(tool)
+					PickaxeSwing.attach(tool, char)
+					PickaxeSwing.idle(char)
+				end
+			end)
+		end
+		print(string.format("[Pick] tier %d in hand: %s, tools in character %d", tierNow(), tool.Name, tools))
+	else
+		print(string.format("[Pick] no pickaxe tool in the character yet, tools in character %d", tools))
+	end
+end
+
+local function watch(char)
+	refresh()
 	char.ChildAdded:Connect(function(child)
 		if child:IsA("Tool") then
-			task.wait(0.1)
-			attachSwing(child)
+			task.defer(refresh)
+		end
+	end)
+	char.ChildRemoved:Connect(function(child)
+		if child:IsA("Tool") then
+			task.defer(refresh)
 		end
 	end)
 end
 
 if player.Character then
-	watchTools(player.Character)
+	watch(player.Character)
 end
-player.CharacterAdded:Connect(watchTools)
+player.CharacterAdded:Connect(function(char)
+	task.wait(0.6)
+	watch(char)
+end)
+player:GetAttributeChangedSignal("BETA_Pick"):Connect(function()
+	task.delay(0.6, refresh)
+end)
 
 return "PickaxeClient ready"

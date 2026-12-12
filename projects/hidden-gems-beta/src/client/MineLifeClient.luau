@@ -414,7 +414,9 @@ local function hookTool(tool: Instance)
 			if mark and mark:IsA("StringValue") then mark.Value else "none, arm fallback"))
 	end)
 	asTool.Unequipped:Connect(function()
-		hooked[tool] = nil
+		-- keep the hook: the connection still exists after a re-equip, so clearing it here would connect
+		-- Activated twice and fire two swings on one click
+		print(string.format("[Swing] %s put away", tool.Name))
 	end)
 	print(string.format("[Swing] tool hooked: %s, Handle %s, RequiresHandle %s", tool.Name,
 		tostring(tool:FindFirstChild("Handle") ~= nil), tostring(asTool.RequiresHandle)))
