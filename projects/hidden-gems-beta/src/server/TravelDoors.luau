@@ -1,42 +1,68 @@
 --!nonstrict
--- ServerScriptService/BetaServer/TravelDoors
--- Pass 119: two doors in the village that prove travel. They stand side by side on the plaza floor east of the
--- quest board, facing the plaza: one for Hollow Lanterns (place 88551879661322), one for Lost Meridian
--- (91217345840369). A prompt on each door saves the player first, then calls TeleportAsync.
+-- ServerScriptService/BetaServer/TravelDoors  (also runs as a Script in the two map places)
+-- Pass 120: the doors now point at the two live copies inside BETA's universe, so a real jump is possible.
+--   Wellmouth       102583151469622  (BETA, the village)
+--   Hollow Lanterns 107283362385679
+--   Lost Meridian   86033568702773
+-- Every id comes from ReplicatedStorage.Shared.Config.Warp.Places. The two old map ids are separate
+-- experiences now, are not in that table, and are never used.
 --
--- The honest part: both maps are still their own universes, so Roblox refuses the jump. This module follows the
--- docs' retry pattern (TeleportOptions, TeleportInitFailed, five attempts) and tells the player the plain truth
--- instead of pretending. See docs/ROBLOX-PLACE-LINKING.md.
+-- In BETA the pair stands east of the quest board. In each map the pair stands either side of the path
+-- between the spawn and the return gate, facing the player who walks up from the spawn.
 --
--- Every value lives in Config. Nothing here touches the mine, the cards, the girls, the pickaxe or the HUD.
+-- A prompt on a door saves the player first, then calls TeleportAsync with TeleportOptions. A refusal is
+-- retried up to the docs' five attempts, then the player is told the plain truth. See
+-- docs/ROBLOX-PLACE-LINKING.md.
 
 local Players = game:GetService("Players")
 local TeleportService = game:GetService("TeleportService")
 
-local Save = require(script.Parent:WaitForChild("Save"))
+local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+
+-- BETA has the Save module next to this file. A map place does not, so the save step is skipped there and the
+-- log says so; the doors still work.
+local Save = nil
+do
+	local ok, mod = pcall(function()
+		return require(script.Parent:WaitForChild("Save", 5))
+	end)
+	if ok then
+		Save = mod
+	end
+end
 
 local Doors = {}
 
-local Config = {
-	-- The two places. Place id only: Roblox picks a public server of that place.
-	doors = {
-		{
-			key = "HollowLanterns",
-			placeId = 88551879661322,
-			name = "HOLLOW LANTERNS",
-			-- Ground here is the plaza inlay, top at y 0.60. The pair stands east of the quest board at
-			-- (4000, 808), side by side along z with 6 studs of clear floor between them, and faces west
-			-- into the plaza, where the player walks up.
-			here = Vector3.new(4022, 0.6, 802),
+local Warp = Config.Warp
+local Places = Warp.Places
+
+local Cfg = {
+	-- Where the pair stands in each place. `here` is the ground point under the middle of the frame;
+	-- `yaw` turns the frame so its face looks at the player who walks up.
+	byPlace = {
+		[Places.Wellmouth] = {
+			yaw = 90, -- faces west, into the plaza
+			doors = {
+				{ key = "HollowLanterns", name = "HOLLOW LANTERNS", here = Vector3.new(4022, 0.6, 802) },
+				{ key = "LostMeridian", name = "LOST MERIDIAN", here = Vector3.new(4022, 0.6, 816) },
+			},
 		},
-		{
-			key = "LostMeridian",
-			placeId = 91217345840369,
-			name = "LOST MERIDIAN",
-			here = Vector3.new(4022, 0.6, 816),
+		[Places.HollowLanterns] = {
+			yaw = 0, -- faces south, at the player who walks up from the spawn
+			doors = {
+				{ key = "Wellmouth", name = "WELLMOUTH", here = Vector3.new(-7, 1.9, 4) },
+				{ key = "LostMeridian", name = "LOST MERIDIAN", here = Vector3.new(7, 1.9, 4) },
+			},
+		},
+		[Places.LostMeridian] = {
+			yaw = 0,
+			doors = {
+				{ key = "Wellmouth", name = "WELLMOUTH", here = Vector3.new(-7, 1.1, 4) },
+				{ key = "HollowLanterns", name = "HOLLOW LANTERNS", here = Vector3.new(7, 1.1, 4) },
+			},
 		},
 	},
-	facing = Vector3.new(-1, 0, 0), -- the doors look this way: west, at the plaza and the quest board
 
 	width = 8, -- studs across the frame
 	height = 9, -- studs from the ground to the top of the lintel
@@ -60,11 +86,11 @@ local Config = {
 		hold = 0,
 	},
 
-	cooldown = 8, -- seconds between tries for one player
+	cooldown = Warp.CooldownSeconds,
 	attempts = 5, -- the docs' cap
 	retryDelay = 1,
 	floodDelay = 15,
-	settleDelay = 6, -- how long to wait before calling a silent failure a failure
+	settleDelay = 6,
 
 	message = "This route is not open yet.",
 
@@ -89,7 +115,18 @@ local function corral(parent: Instance, name: string, size: Vector3, at: Vector3
 	return p
 end
 
-local function buildDoor(holder: Instance, door, index: number)
+local function groundAt(x: number, z: number, fallback: number): number
+	local ray = RaycastParams.new()
+	ray.FilterType = Enum.RaycastFilterType.Exclude
+	ray.FilterDescendantsInstances = { workspace:FindFirstChild(Cfg.folder) }
+	local hit = workspace:Raycast(Vector3.new(x, fallback + 40, z), Vector3.new(0, -80, 0), ray)
+	if hit then
+		return hit.Position.Y
+	end
+	return fallback
+end
+
+local function buildDoor(holder: Instance, door, index: number, yaw: number)
 	local existing = holder:FindFirstChild("Door_" .. door.key)
 	if existing then
 		return existing, false -- never delete: a second call reuses what is already standing
@@ -97,56 +134,52 @@ local function buildDoor(holder: Instance, door, index: number)
 
 	local model = Instance.new("Model")
 	model.Name = "Door_" .. door.key
-	model:SetAttribute("TravelPlaceId", door.placeId)
+	model:SetAttribute("TravelPlaceId", Places[door.key])
 	model:SetAttribute("TravelName", door.name)
 	model:SetAttribute("TravelIndex", index)
 	model.Parent = holder
 
-	local w, h = Config.width, Config.height
-	local post = Config.post
-	local ground = door.here
-	-- Width runs along z here, so the frame's face looks west at the plaza. Every height is measured from the
-	-- ground under the door, so no part floats.
-	local front = ground.X - 0.6
-
-	-- the sill the frame stands on, so the posts are never in the air
-	corral(model, "Sill", Vector3.new(post * 1.6, 0.4, w), Vector3.new(ground.X, ground.Y + 0.2, ground.Z),
-		Config.code.stoneDark, Enum.Material.Slate)
+	local w, h = Cfg.width, Cfg.height
+	local post = Cfg.post
+	-- Built in local space: width along x, the face looks down -z, the ground at y 0. The whole model is
+	-- then turned by `yaw` and moved onto the ground, so no part floats.
+	local sill = corral(model, "Sill", Vector3.new(w, 0.4, post * 1.6), Vector3.new(0, 0.2, 0),
+		Cfg.code.stoneDark, Enum.Material.Slate)
+	sill:SetAttribute("TravelDoorPart", true)
 
 	for _, side in ipairs({ -1, 1 }) do
 		local postPart = corral(model, "Post" .. (if side < 0 then "Left" else "Right"),
-			Vector3.new(post, h - Config.lintel, post),
-			Vector3.new(front, ground.Y + 0.4 + (h - Config.lintel) / 2, ground.Z + side * (w / 2 - post / 2)),
-			Config.code.stone, Enum.Material.Slate)
+			Vector3.new(post, h - Cfg.lintel, post),
+			Vector3.new(side * (w / 2 - post / 2), 0.4 + (h - Cfg.lintel) / 2, 0),
+			Cfg.code.stone, Enum.Material.Slate)
 		postPart:SetAttribute("TravelDoorPart", true)
 	end
 
-	corral(model, "Lintel", Vector3.new(post, Config.lintel, w),
-		Vector3.new(front, ground.Y + h - Config.lintel / 2, ground.Z), Config.code.stone, Enum.Material.Slate)
+	corral(model, "Lintel", Vector3.new(w, Cfg.lintel, post),
+		Vector3.new(0, h - Cfg.lintel / 2, 0), Cfg.code.stone, Enum.Material.Slate)
 
-	local panelBottom = ground.Y + 0.4
-	local panel = corral(model, "Panel", Vector3.new(0.4, Config.panelHeight, w - post * 2),
-		Vector3.new(front + 0.15, panelBottom + Config.panelHeight / 2, ground.Z),
-		Config.code.timberDark, Enum.Material.WoodPlanks)
+	local panelBottom = 0.4
+	local panel = corral(model, "Panel", Vector3.new(w - post * 2, Cfg.panelHeight, 0.4),
+		Vector3.new(0, panelBottom + Cfg.panelHeight / 2, 0.15),
+		Cfg.code.timberDark, Enum.Material.WoodPlanks)
 	panel:SetAttribute("TravelDoorPart", true)
 
-	-- two braces on the panel face, so it reads as timber and not a slab
 	for _, side in ipairs({ -1, 1 }) do
-		local brace = corral(model, "Brace", Vector3.new(0.18, Config.panelHeight - 0.6, 0.35),
-			Vector3.new(front - 0.06, panelBottom + Config.panelHeight / 2, ground.Z + side * (w / 4)),
-			Config.code.timber, Enum.Material.Wood)
+		local brace = corral(model, "Brace", Vector3.new(0.35, Cfg.panelHeight - 0.6, 0.18),
+			Vector3.new(side * (w / 4), panelBottom + Cfg.panelHeight / 2, -0.06),
+			Cfg.code.timber, Enum.Material.Wood)
 		brace.CanCollide = false
 		brace.CanQuery = false
 	end
 
 	-- the sign over the door: a timber plate on the lintel face, with the name cut into it
-	local sign = corral(model, "Sign", Vector3.new(0.25, 1.1, w - 2.2),
-		Vector3.new(front - 0.62, ground.Y + h - Config.lintel / 2, ground.Z), Config.code.timber, Enum.Material.WoodPlanks)
+	local sign = corral(model, "Sign", Vector3.new(w - 2.2, 1.1, 0.25),
+		Vector3.new(0, h - Cfg.lintel / 2, -0.62), Cfg.code.timber, Enum.Material.WoodPlanks)
 	sign.CanCollide = false
 	sign.CanQuery = false
 	local face = Instance.new("SurfaceGui")
 	face.Name = "SignFace"
-	face.Face = Enum.NormalId.Left
+	face.Face = Enum.NormalId.Front
 	face.CanvasSize = Vector2.new(500, 100)
 	face.LightInfluence = 0
 	face.Parent = sign
@@ -156,7 +189,7 @@ local function buildDoor(holder: Instance, door, index: number)
 	label.Size = UDim2.fromScale(1, 1)
 	label.Font = Enum.Font.GothamBold
 	label.TextScaled = true
-	label.TextColor3 = Config.code.text
+	label.TextColor3 = Cfg.code.text
 	label.Text = door.name
 	label.Parent = face
 
@@ -165,9 +198,9 @@ local function buildDoor(holder: Instance, door, index: number)
 	gem.Name = "Gem"
 	gem.Shape = Enum.PartType.Ball
 	gem.Anchored = true
-	gem.Size = Vector3.new(Config.gemSize, Config.gemSize, Config.gemSize)
-	gem.Position = Vector3.new(front, ground.Y + h + Config.gemSize / 2, ground.Z)
-	gem.Color = Config.code.gem
+	gem.Size = Vector3.new(Cfg.gemSize, Cfg.gemSize, Cfg.gemSize)
+	gem.Position = Vector3.new(0, h + Cfg.gemSize / 2, 0)
+	gem.Color = Cfg.code.gem
 	gem.Material = Enum.Material.Neon
 	gem.CanCollide = false
 	gem.CanQuery = false
@@ -176,27 +209,31 @@ local function buildDoor(holder: Instance, door, index: number)
 	local lamp = Instance.new("PointLight")
 	lamp.Brightness = 1.4
 	lamp.Range = 20
-	lamp.Color = Config.code.gem
+	lamp.Color = Cfg.code.gem
 	lamp.Shadows = false
 	lamp.Parent = gem
 
-	-- the handle, in front of the panel. The prompt hangs on it: a prompt on the panel itself is drawn inside
-	-- the door and the panel hides it, which was measured in Play before this part existed.
-	local handle = corral(model, "Handle", Vector3.new(0.3, 0.5, 0.5),
-		Vector3.new(front - 0.25, panelBottom + 3.6, ground.Z), Config.code.timber, Enum.Material.Wood)
+	-- the handle, in front of the panel. The prompt hangs on it: a prompt on the panel itself is drawn
+	-- inside the door and the panel hides it, which was measured in Play.
+	local handle = corral(model, "Handle", Vector3.new(0.5, 0.5, 0.3),
+		Vector3.new(0, panelBottom + 3.6, -0.25), Cfg.code.timber, Enum.Material.Wood)
 	handle.CanCollide = false
 	handle.CanQuery = false
 
-	-- the prompt the player sees: one touch on a phone, one key on a keyboard
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "TravelPrompt"
 	prompt.ObjectText = door.name
-	prompt.ActionText = Config.prompt.action
-	prompt.MaxActivationDistance = Config.prompt.distance
-	prompt.HoldDuration = Config.prompt.hold
+	prompt.ActionText = Cfg.prompt.action
+	prompt.MaxActivationDistance = Cfg.prompt.distance
+	prompt.HoldDuration = Cfg.prompt.hold
 	prompt.RequiresLineOfSight = false
 	prompt.Enabled = true
 	prompt.Parent = handle
+
+	-- put the frame on the ground and turn it to face the walker
+	local ground = groundAt(door.here.X, door.here.Z, door.here.Y)
+	model:PivotTo(CFrame.new(Vector3.new(door.here.X, ground, door.here.Z)) * CFrame.Angles(0, math.rad(yaw), 0))
+	model:SetAttribute("TravelGroundY", ground)
 
 	return model, true
 end
@@ -209,9 +246,11 @@ local function refusalOf(err: any): string
 end
 
 local function say(player: Player, text: string)
-	pcall(function()
-		Save.toast(player, text)
-	end)
+	if Save then
+		pcall(function()
+			Save.toast(player, text)
+		end)
+	end
 	player:SetAttribute("BETA_TravelNote", text)
 	player:SetAttribute("BETA_TravelAt", os.clock())
 end
@@ -227,18 +266,18 @@ local function finish(player: Player, door, reason: string)
 	busy[player] = nil
 	player:SetAttribute("BETA_TravelState", "refused")
 	player:SetAttribute("BETA_TravelLast", reason)
-	print(string.format("[TravelDoors] REFUSED %s -> %s (%d): %s", player.Name, door.name, door.placeId, reason))
-	say(player, Config.message)
+	print(string.format("[TravelDoors] REFUSED %s -> %s (%d): %s", player.Name, door.name, Places[door.key], reason))
+	say(player, Cfg.message)
 end
 
 local attempt
 
 local function succeed(player: Player, door)
 	player:SetAttribute("BETA_TravelState", "asked")
-	print(string.format("[TravelDoors] asked Roblox to move %s to %s (%d)", player.Name, door.name, door.placeId))
+	print(string.format("[TravelDoors] asked Roblox to move %s to %s (%d)", player.Name, door.name, Places[door.key]))
 	-- The docs say a call can be accepted and still fail without an error. If the player is still here after
 	-- the settle delay, treat it as a refusal and say so.
-	task.delay(Config.settleDelay, function()
+	task.delay(Cfg.settleDelay, function()
 		if player.Parent == Players then
 			finish(player, door, "the player is still in this server after the call, so the jump did not happen")
 		end
@@ -249,13 +288,13 @@ function attempt(player: Player, door, count: number, options: TeleportOptions?)
 	if player.Parent ~= Players then
 		return
 	end
-	if count > Config.attempts then
-		finish(player, door, string.format("stopped after %d attempts, the docs' cap", Config.attempts))
+	if count > Cfg.attempts then
+		finish(player, door, string.format("stopped after %d attempts, the docs' cap", Cfg.attempts))
 		return
 	end
 	local opts = options or optionsFor(door)
 	local ok, err = pcall(function()
-		return TeleportService:TeleportAsync(door.placeId, { player }, opts)
+		return TeleportService:TeleportAsync(Places[door.key], { player }, opts)
 	end)
 	if ok then
 		succeed(player, door)
@@ -264,15 +303,15 @@ function attempt(player: Player, door, count: number, options: TeleportOptions?)
 	local reason = refusalOf(err)
 	player:SetAttribute("BETA_TravelLast", reason)
 	print(string.format("[TravelDoors] attempt %d/%d refused %s -> %s (%d): %s",
-		count, Config.attempts, player.Name, door.name, door.placeId, reason))
-	task.delay(Config.retryDelay, function()
+		count, Cfg.attempts, player.Name, door.name, Places[door.key], reason))
+	task.delay(Cfg.retryDelay, function()
 		attempt(player, door, count + 1, opts)
 	end)
 end
 
 local function travel(player: Player, door)
 	local now = os.clock()
-	if lastTry[player] and now - lastTry[player] < Config.cooldown then
+	if lastTry[player] and now - lastTry[player] < Cfg.cooldown then
 		return
 	end
 	if busy[player] then
@@ -284,27 +323,37 @@ local function travel(player: Player, door)
 
 	-- Save first, then jump. The docs discard all local data at the teleport, so the profile must be written
 	-- before the call. Studio may have no DataStore; the save result is logged either way.
-	local ok, saved = pcall(function()
-		return Save.save(player)
-	end)
-	print(string.format("[TravelDoors] save before travel for %s: ok=%s saved=%s", player.Name, tostring(ok), tostring(saved)))
+	if Save then
+		local ok, saved = pcall(function()
+			return Save.save(player)
+		end)
+		print(string.format("[TravelDoors] save before travel for %s: ok=%s saved=%s", player.Name, tostring(ok), tostring(saved)))
+	else
+		print(string.format("[TravelDoors] no Save module in place %d, nothing to write for %s", game.PlaceId, player.Name))
+	end
 
 	attempt(player, door, 1, nil)
 end
 
 -- ---------------------------------------------------------------- the start
 function Doors.start()
-	local holder = workspace:FindFirstChild(Config.folder)
+	local layout = Cfg.byPlace[game.PlaceId]
+	if not layout then
+		print(string.format("[TravelDoors] place %d has no door layout, nothing built", game.PlaceId))
+		return nil
+	end
+
+	local holder = workspace:FindFirstChild(Cfg.folder)
 	if not holder then
 		holder = Instance.new("Folder")
-		holder.Name = Config.folder
+		holder.Name = Cfg.folder
 		holder.Parent = workspace
 	end
-	holder:SetAttribute("TravelMessage", Config.message)
+	holder:SetAttribute("TravelMessage", Cfg.message)
 
 	local built = 0
-	for index, door in ipairs(Config.doors) do
-		local model, fresh = buildDoor(holder, door, index)
+	for index, door in ipairs(layout.doors) do
+		local model, fresh = buildDoor(holder, door, index, layout.yaw)
 		local prompt = model:FindFirstChild("TravelPrompt", true)
 		if prompt and not prompt:GetAttribute("TravelWired") then
 			prompt:SetAttribute("TravelWired", true)
@@ -315,7 +364,7 @@ function Doors.start()
 		if fresh then
 			built += 1
 		end
-		print(string.format("[TravelDoors] %s at %.1f, %.1f, %.1f -> place %d", door.name, door.here.X, door.here.Y, door.here.Z, door.placeId))
+		print(string.format("[TravelDoors] %s at %s -> place %d", door.name, tostring(door.here), Places[door.key]))
 	end
 
 	-- The docs: TeleportInitFailed fires on the server and the client when a request fails and the player does
@@ -326,7 +375,7 @@ function Doors.start()
 		player:SetAttribute("BETA_TravelLast", text)
 		local door = busy[player]
 		if options and door then
-			local wait = if result == Enum.TeleportResult.Flooded then Config.floodDelay else Config.retryDelay
+			local wait = if result == Enum.TeleportResult.Flooded then Cfg.floodDelay else Cfg.retryDelay
 			task.delay(wait, function()
 				attempt(player, door, 2, options)
 			end)
@@ -338,10 +387,21 @@ function Doors.start()
 		busy[player] = nil
 	end)
 
-	print(string.format("[TravelDoors] %d door(s) built, %d standing", built, #holder:GetChildren()))
+	print(string.format("[TravelDoors] place %d: %d door(s) built, %d standing", game.PlaceId, built, #holder:GetChildren()))
 	return holder
 end
 
-Doors.Config = Config
+Doors.Config = Cfg
+
+-- In BETA this file is a ModuleScript and VillageCavern starts it. In the two map places it is a Script,
+-- so it starts itself.
+if script:IsA("Script") then
+	task.defer(function()
+		local ok, err = pcall(Doors.start)
+		if not ok then
+			print("[TravelDoors] did not start: " .. tostring(err))
+		end
+	end)
+end
 
 return Doors

@@ -210,4 +210,19 @@ Config.economy = {
 -- Set true once DataStore is on for the place: Claim then reads and writes each plot.
 Config.savePlots = false
 
+-- Travel. One universe, many places: every id here must sit in universe 10783977372, because Roblox only
+-- teleports inside one universe. The two map ids are a guess by name: 107283362385679 carries the three
+-- HG_Hollow_Sway scripts and the spawn at (0, 0.5, -10), so it is Hollow Lanterns; 86033568702773 carries
+-- HG_LostMeridian_MapConfig and the spawn at (0, 0.58, 0), so it is Lost Meridian. Swap the two if a look
+-- inside says otherwise.
+-- The two old map ids are separate experiences now. They are not in this table and are never used.
+Config.Warp = {
+	Places = {
+		Wellmouth = 102583151469622,
+		HollowLanterns = 107283362385679,
+		LostMeridian = 86033568702773,
+	},
+	CooldownSeconds = 8,
+}
+
 return Config

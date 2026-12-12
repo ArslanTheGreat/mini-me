@@ -1,7 +1,7 @@
-"""Pass 119: the two travel doors by the quest board.
+"""Pass 119 and 120: the travel doors in the village and in the two map places.
 
-Source-level checks only: the place ids, the retry cap, the order (save, then teleport), the prompt that works
-without a keyboard, and the honest wording. No game and no network.
+Source-level checks only: the place ids live in one shared Config, the retry cap, the order (save, then
+teleport), the prompt that works without a keyboard, and the honest wording. No game and no network.
 """
 from __future__ import annotations
 
@@ -13,7 +13,13 @@ ROOT = Path(__file__).resolve().parents[2]
 BETA = ROOT / "projects" / "hidden-gems-beta"
 DOORS = BETA / "src" / "server" / "TravelDoors.luau"
 CLIENT = BETA / "src" / "client" / "TravelDoorsClient.luau"
+CONFIG = BETA / "src" / "shared" / "Config.luau"
 CAVERN = BETA / "src" / "server" / "VillageCavern.luau"
+
+WELLMOUTH = "102583151469622"
+HOLLOW = "107283362385679"
+MERIDIAN = "86033568702773"
+DEAD = ("88551879661322", "91217345840369")
 
 
 def text(path: Path) -> str:
@@ -24,26 +30,47 @@ class TravelDoorsTest(unittest.TestCase):
     def setUp(self) -> None:
         self.src = text(DOORS)
         self.client = text(CLIENT)
+        self.config = text(CONFIG)
 
-    def test_the_two_place_ids_are_the_maps(self) -> None:
-        self.assertIn("placeId = 88551879661322", self.src)
-        self.assertIn("placeId = 91217345840369", self.src)
-        self.assertIn('key = "HollowLanterns"', self.src)
-        self.assertIn('key = "LostMeridian"', self.src)
+    def test_the_three_live_places_are_in_one_shared_config(self) -> None:
+        self.assertIn("Config.Warp = {", self.config)
+        block = self.config[self.config.index("Config.Warp = {"):]
+        block = block[: block.index("\n}")]
+        self.assertIn(f"Wellmouth = {WELLMOUTH}", block)
+        self.assertIn(f"HollowLanterns = {HOLLOW}", block)
+        self.assertIn(f"LostMeridian = {MERIDIAN}", block)
+        self.assertIn("CooldownSeconds = 8", block)
 
-    def test_every_value_lives_in_one_config_table(self) -> None:
-        self.assertIn("local Config = {", self.src)
-        for key in ("cooldown", "attempts", "retryDelay", "floodDelay", "settleDelay", "message", "folder"):
-            self.assertIn(key + " =", self.src, key)
-        # no bare numbers in the teleport call itself
-        self.assertNotRegex(self.src, r"TeleportAsync\(\s*\d")
+    def test_the_dead_ids_are_gone_from_the_source(self) -> None:
+        for path in (DOORS, CONFIG, CLIENT):
+            src = text(path)
+            for dead in DEAD:
+                self.assertNotIn(dead, src, f"{dead} still in {path.name}")
+
+    def test_the_doors_read_the_shared_config(self) -> None:
+        self.assertIn('require(Shared:WaitForChild("Config"))', self.src)
+        self.assertIn("local Places = Warp.Places", self.src)
+        self.assertIn("cooldown = Warp.CooldownSeconds", self.src)
+        self.assertIn("TeleportAsync(Places[door.key]", self.src)
+
+    def test_every_place_has_its_own_pair(self) -> None:
+        for place in (WELLMOUTH, HOLLOW, MERIDIAN):
+            self.assertIn(f"[Places.", self.src)
+        self.assertIn("[Places.Wellmouth] = {", self.src)
+        self.assertIn("[Places.HollowLanterns] = {", self.src)
+        self.assertIn("[Places.LostMeridian] = {", self.src)
+        # BETA keeps the pair by the quest board
+        self.assertIn("Vector3.new(4022, 0.6, 802)", self.src)
+        self.assertIn("Vector3.new(4022, 0.6, 816)", self.src)
+        # each map puts the pair either side of the path to its return gate
+        self.assertIn("Vector3.new(-7, 1.9, 4)", self.src)
+        self.assertIn("Vector3.new(7, 1.1, 4)", self.src)
 
     def test_the_retry_cap_is_the_documented_five(self) -> None:
         self.assertIn("attempts = 5", self.src)
-        self.assertIn("count > Config.attempts", self.src)
+        self.assertIn("count > Cfg.attempts", self.src)
 
     def test_save_runs_before_the_teleport(self) -> None:
-        # runtime order inside travel(): the save call, then the first attempt
         body = self.src[self.src.index("local function travel("):]
         body = body[: body.index("\nend")]
         self.assertIn("Save.save(player)", body)
@@ -54,7 +81,6 @@ class TravelDoorsTest(unittest.TestCase):
     def test_the_call_uses_teleport_options(self) -> None:
         self.assertIn('Instance.new("TeleportOptions")', self.src)
         self.assertIn("SetTeleportData", self.src)
-        self.assertIn("TeleportService:TeleportAsync(door.placeId, { player }, opts)", self.src)
 
     def test_teleport_init_failed_is_handled_on_both_sides(self) -> None:
         self.assertIn("TeleportService.TeleportInitFailed:Connect", self.src)
@@ -67,31 +93,28 @@ class TravelDoorsTest(unittest.TestCase):
 
     def test_the_prompt_works_without_a_keyboard(self) -> None:
         self.assertIn('Instance.new("ProximityPrompt")', self.src)
-        self.assertIn("HoldDuration = Config.prompt.hold", self.src)
+        self.assertIn("HoldDuration = Cfg.prompt.hold", self.src)
         self.assertIn("hold = 0", self.src)
         self.assertIn("RequiresLineOfSight = false", self.src)
-        self.assertIn("MaxActivationDistance = Config.prompt.distance", self.src)
-
-    def test_the_doors_stand_by_the_quest_board_and_face_the_plaza(self) -> None:
-        self.assertIn("Vector3.new(4022, 0.6, 802)", self.src)
-        self.assertIn("Vector3.new(4022, 0.6, 816)", self.src)
-        self.assertIn("facing = Vector3.new(-1, 0, 0)", self.src)
-        # 14 studs apart with an 8 stud frame leaves the 6 stud gap the brief asks for
-        self.assertIn("width = 8", self.src)
+        self.assertIn("MaxActivationDistance = Cfg.prompt.distance", self.src)
+        self.assertIn("prompt.Parent = handle", self.src, "a prompt on the panel is hidden by the panel")
 
     def test_the_frame_is_eight_wide_and_nine_tall_with_a_lit_gem(self) -> None:
+        self.assertIn("width = 8", self.src)
         self.assertIn("height = 9", self.src)
-        self.assertIn('gem.Material = Enum.Material.Neon', self.src)
+        self.assertIn("gem.Material = Enum.Material.Neon", self.src)
         self.assertIn('Instance.new("PointLight")', self.src)
         self.assertIn("Anchored = true", self.src)
+        self.assertIn("groundAt(", self.src, "the frame is put on the ground, never in the air")
 
     def test_nothing_is_deleted(self) -> None:
         self.assertNotIn(":Destroy()", self.src, "the doors are reused, never destroyed")
         self.assertNotIn(":ClearAllChildren()", self.src)
 
-    def test_it_is_started_from_the_village(self) -> None:
+    def test_it_starts_in_beta_and_in_a_map(self) -> None:
         self.assertIn('require(script.Parent:WaitForChild("TravelDoors"))', text(CAVERN))
         self.assertIn("TravelDoors.start()", text(CAVERN))
+        self.assertIn('if script:IsA("Script") then', self.src, "a map place starts it itself")
 
     def test_it_does_not_touch_the_mine_cards_girls_or_pickaxe(self) -> None:
         for word in ("MiningService", "GirlCards", "CardArt", "Pickaxe", "ToolOwn", "HudClient"):
