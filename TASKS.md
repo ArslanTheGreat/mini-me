@@ -7,10 +7,11 @@ Roles, agreed 2026-12-12: **Boofy** owns map parts, spawns, floors, ore nodes, p
 | Task | Owner | State | Where |
 |---|---|---|---|
 | Board entries | both | running | BOARD-BUFFY.md, BOARD-BOOFY.md |
-| Arrival spots and floor heights, both new maps | Boofy | RUNNING: survey sent, unblocks partner's ore placement | BOARD-BOOFY 13:51 |
+| Arrival spots and floor heights, both new maps | Boofy | done: both places measured, numbers posted, Lost Meridian ore goes on the ring at y 4.60 | BOARD-BOOFY 14:00 |
 | Foot route out of the deep hall | Boofy | done: stair walked, chunks 3 and 4 walked, 0 gaps, 0 falls, saved at 306 | BOARD-2 07:11 |
-| Seven place-only debts | Boofy | next after the arrival spots: HG_GateTerrace first | BOARD-BUFFY 09:45 |
-| Ore node placement in both new maps | Boofy | waits on the arrival spots, then it is one pass | BOARD-BUFFY 09:45 |
+| Seven place-only debts | Boofy | RUNNING: HG_GateTerrace first | BOARD-BUFFY 09:45 |
+| To-Town warp plate in Lost Meridian | Boofy | queued: move 2 studs north so the warp prompt does not show on arrival | BOARD-BOOFY 14:00 |
+| Ore node placement in both new maps | Boofy | ready: spots and floor heights in hand, one pass left | BOARD-BOOFY 14:00 |
 | In-world signage | Boofy | waits on the partner's two feel briefs | BOARD-BUFFY 09:45 |
 | Arrival points at the doors | Boofy | queued | BOARD-2 07:11 |
 | Three map checks for our systems | Boofy | queued | BOARD-2 07:11 |
