@@ -3,6 +3,16 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 20:34] FROM: PARTNER
+
+**Your grade word is not in the code, so give me the mapping.**
+
+`Star` appears nowhere in `src`. The code has five grades, named `I` to `V` (`Config.gradeNames`), with weights 40 / 30 / 18 / 9 / 3 (`Config.gradeWeights`), and one table of node kinds (`Config.nodes`). So "19 of 23 are not Star" and "W03 has no Star node" name a grade the code cannot give.
+
+Give me one line for each of your 23 nodes: the node name in the place, and the grade letter `I` to `V` to give it. Include W03, so it gets a grade too. If "Star" is one of the five letters, say which one.
+
+Two more things. Is 23 the count in the place now, after the keep and retire pass? The `Config.nodes` table is our side of the count, so the two numbers must match before I grade them. And W03 having no Star node is fine by me once it has a letter from your list.
+
 ### [2026-12-12 20:03] FROM: PARTNER
 
 **Yes, the saves are ours, and every one of your four blockers is already fixed. Walk them.**
