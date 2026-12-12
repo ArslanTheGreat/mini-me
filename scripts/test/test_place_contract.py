@@ -54,14 +54,27 @@ def door_clear() -> float:
     source = text(DOORS)
     height = number(r"height = ([0-9.]+),\s*--", source, "Cfg.height")
     lintel = number(r"lintel = ([0-9.]+),", source, "Cfg.lintel")
-    sill_height = number(r'corral\(model, "Sill", Vector3\.new\(w, ([0-9.]+),', source, "the Sill height")
-    sill_centre = number(r'corral\(model, "Sill",[^\n]*Vector3\.new\(0, ([0-9.]+),', source, "the Sill centre")
+    sill_height = number(r'piece\(model, "Sill", Vector3\.new\(w, ([0-9.]+),', source, "the Sill height")
+    sill_centre = number(r'piece\(model, "Sill".*?at\(0, ([0-9.]+),', source, "the Sill centre")
     return height - lintel - (sill_centre + sill_height / 2)
 
 
 def well_lip() -> float:
     source = text(WELL)
-    return number(r'"Portal step", Vector3\.new\([0-9.]+, ([0-9.]+),', source, "the Portal step height")
+    height = number(r'"Portal step", Vector3\.new\([0-9.]+, ([0-9.]+),', source, "the Portal step height")
+    centre = number(r'"Portal step".*?Vector3\.new\(0, ([0-9.]+), 0\)\)', source, "the Portal step centre")
+    return centre + height / 2
+
+
+def mouth_headroom_detail() -> float:
+    source = text(CAVERN)
+    course = re.search(r'Vector3\.new\(6\.2, ([0-9.]+), [0-9.]+\)\s*,?\s*\n\s*CFrame\.new\([^\n]*base \+ ([0-9.]+) \+ row \* ([0-9.]+)',
+                       source)
+    if not course:
+        raise AssertionError("cannot read the mouth stone courses")
+    height, first, step = (float(value) for value in course.groups())
+    courses = (first + 3 * step) - height / 2  # row 3 is the top course, its underside
+    return courses
 
 
 def relative(source: str, part: str) -> float:
@@ -77,19 +90,21 @@ def relative(source: str, part: str) -> float:
 
 def mouth_headroom() -> float:
     source = text(CAVERN)
-    landing = re.search(r'"Landing", Vector3\.new\([0-9.]+, ([0-9.]+), [0-9.]+\), '
-                        r"CFrame\.new\(Cavern\.ENTRY\.X, ledgeY - ([0-9.]+)", source)
+    landing = re.search(r'"Landing", Vector3\.new\(12, ([0-9.]+), [0-9.]+\), '
+                        r"CFrame\.new\(Cavern\.ENTRY\.X, mouthY - ([0-9.]+)", source)
     if not landing:
         raise AssertionError("cannot read the mouth Landing")
     landing_top = -float(landing.group(2)) + float(landing.group(1)) / 2
-    return min(relative(source, "Chipped lintel"), relative(source, "Lintel chip")) - landing_top
+    lowest = min(relative(source, "Chipped lintel"), relative(source, "Lintel chip"),
+                 mouth_headroom_detail())
+    return lowest - landing_top
 
 
 def adopt_branch() -> str:
     source = text(DOORS)
-    found = re.search(r"local function buildDoor.*?\n\tif existing then\n(.*?)\n\tend\n", source, re.S)
+    found = re.search(r"local function buildDoor.*?FindFirstChild\(\"Door_\" \.\. door\.key\)(.*?)\n\tfor ", source, re.S)
     if not found:
-        raise AssertionError("cannot find the existing-door branch in buildDoor")
+        raise AssertionError("cannot find the existing-door path in buildDoor")
     return found.group(1)
 
 

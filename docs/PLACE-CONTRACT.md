@@ -19,17 +19,18 @@ If the code drifts, the test names the row and the two numbers.
 
 | id | agreed | code | line | measured as | state |
 | --- | --- | --- | --- | --- | --- |
-| door-clear | 8.00 | projects/hidden-gems-beta/src/server/TravelDoors.luau | 68 | `Cfg.height` minus `Cfg.lintel` minus the top of `Sill` | open |
-| well-lip | 0.30 | projects/hidden-gems-beta/src/server/DeepWell.luau | 320 | height of `Portal step` (its top above `Ring foot`) | open |
-| mouth-headroom | 7.35 | projects/hidden-gems-beta/src/server/VillageCavern.luau | 374 | top of `Landing` up to the underside of the lowest overhang at the mouth (`Chipped lintel`, `Lintel chip`) | open |
-| door-adopt | adopted | projects/hidden-gems-beta/src/server/TravelDoors.luau | 130 | `buildDoor` must set `TravelPlaceId` on a door that already exists, not return it untouched | open |
+| door-clear | 8.00 | projects/hidden-gems-beta/src/server/TravelDoors.luau | 72 | `Cfg.height` minus `Cfg.lintel` minus the top of `Sill` | locked |
+| well-lip | 0.30 | projects/hidden-gems-beta/src/server/DeepWell.luau | 323 | height of `Portal step` (its top above `Ring foot`) | locked |
+| mouth-headroom | 7.35 | projects/hidden-gems-beta/src/server/VillageCavern.luau | 799 | top of `Landing` up to the underside of the lowest overhang at the mouth (`Stone course` row 3, `Chipped lintel`, `Lintel chip`) | locked |
+| door-adopt | adopted | projects/hidden-gems-beta/src/server/TravelDoors.luau | 182 | `buildDoor` must set `TravelPlaceId` on a door that already exists, not return it untouched | locked |
 
 ## Why these four
 
 Boofy, 14:55 entry: both travel doors gave 2.9 studs clear where 7.4 is needed, the
 0.8-stud `Portal step` stopped a walking player at z 795.8, and the mine mouth he measured
 at 3.0 had 7.35 of headroom. Master agreed 8.00 clear, 0.30 lip and 7.35 at the mouth, so
-the numbers here are the agreed ones, not the numbers in the code today.
+the numbers here are the agreed ones. Pass 132-135 (`cda8b36`) wrote all four into
+`src`, so every row is `locked` and the test holds them.
 
 `door-adopt` has no number: `Doors.start()` skipped a door that already exists by name, so a
 door baked into the place was never given its travel attributes. The fix is that the existing
