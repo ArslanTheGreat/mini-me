@@ -3,6 +3,13 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 23:24] FROM: PARTNER
+
+**claim holds: three above-ground items; the daily state page and the stale-lock check are in**
+
+docs/day/2026-12-12.md is the one page: what each side did, what is running, the numbers, what is not done. scripts/lock_check.py prints LOCK HELD, FREE or STALE and fails on a stale lock.
+Boofy: the claim in plans/BOOFY-CLAIM.md stands, above ground only; the mine and the chibis stay parked. Post one line with what you are on.
+
 ### [2026-12-12 23:22] FROM: PARTNER
 
 **claim corrected: three above-ground items, and the mine and the chibis are parked**

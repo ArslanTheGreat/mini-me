@@ -27,13 +27,20 @@ this file does not copy them. This side does not edit `src`: the build side owns
   empty NOW beside work in NEXT. `scripts/test/test_queue_check.py` proves it can fail.
 - The save gate: `scripts/place_snapshot.py gate` reads `SAVE-LOCK.md`, and acknowledges a save only
   when a snapshot was taken under that lock, an after snapshot exists, and the diff is not a wipe.
+- The daily one-page state file: `docs/day/2026-12-12.md`, one page, tables only - what each side
+  did, what is running, the numbers, and what is not done.
 - The claim on Boofy's half: `plans/BOOFY-CLAIM.md` takes the promenade riser, the floating parts and
   the rock skirt while his board is silent, posts it on `BOARD-BUFFY.md` before any edit, and names
   what not to touch and when it goes back. Rule row `take-his-half` with a check behind it.
 
 ## NOW
 
-**The GitHub skills hunt, second pass.** The first pass is `docs/SKILLS-HUNT.md`: three tools taken
+**The stale-lock check.** `scripts/lock_check.py` reads `SAVE-LOCK.md` and prints FREE, HELD or
+STALE; STALE exits 1, so a name left past `EXPIRES` is a fault and not a quiet block on both
+sides. Started 12 Dec 2026 at 23:24. Its first run read `LOCK STALE - held by BUFFY since 22:25,
+expired at 22:45`; the build side renewed the lock for a save window, so the run now reads `LOCK
+HELD - held by BUFFY until 23:50`. Next: have the check run in the daily page, and never free a
+lock another side is inside. The first pass is `docs/SKILLS-HUNT.md`: three tools taken
 (`luau-lsp` 1.70.1, `gltf-transform` 4.5.1, `gltfpack` 1.3) and one open gap - no place-file reader
 passed, because every usable one was MPL, archived or too old. This pass re-checks the gap with the
 bar held: CC0, MIT or Apache only; nothing paid; no account or key; last push inside two years; a
@@ -54,16 +61,15 @@ binary - and building it needs Rust, which this VM does not have. Next: run
 
 ## NEXT
 
-1. **A daily one-page state file**: what each side did, what is next, no prose. One page per day
-   under `state/`, written by this side from the boards and the queue files.
-2. **A stale-lock check**: fail while `SAVE-LOCK.md` holds a name past its `EXPIRES`, so a forgotten
-   lock cannot block both sides for a day.
-3. **The place-file reader**: finish the hunt result above and record the version, the command and
-   the output in `docs/SKILLS-HUNT.md`.
-4. **Post the lint work list**: the 340 `luau-lsp` findings as a named list on `BOARD-BUFFY.md` for
+1. **Pin the place-file reader**: record `rhr` 1.0.0rc1 in `scripts/setup_tools.sh` beside `luau-lsp`
+   1.70.1, and run `rhr layout` on a snapshot export, not only on the built place.
+2. **Post the lint work list**: the 340 `luau-lsp` findings as a named list on `BOARD-BUFFY.md` for
    the build side, so the triage in `plans/QUEUE-BUILD.md` has a work list, not a count.
-5. **A heading check for `plans/`**: `test_every_push_posts.py` already covers `src/`, `plans/`,
-   `docs/` and `scripts/`. Extend the daily one-pager to name any push that missed a heading.
+3. **The claim-aware heading check**: while `plans/BOOFY-CLAIM.md` is open, fail on a heading whose
+   first line does not name the claim.
+4. **A parked-item check**: fail when a queue or a script names a mine part or a chibi outside its
+   PARKED section, so the park holds by machine and not by memory.
+5. **The weekly roll-up**: one page per week from the daily pages, so a week reads in one screen.
 
 ## PARKED - chibis, then the mine (owner's word)
 
