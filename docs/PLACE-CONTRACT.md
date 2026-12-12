@@ -40,8 +40,9 @@ door is adopted.
 breaks. `PhysicalMining.strike` reads only the `BETA_Pick` attribute for the tier and the gap,
 so a swing lands with no tool in the hand. The rule: a strike needs a pickaxe in hand, the
 swing comes from that tool, and a bare click does nothing - no dust, no sound, no ore damage.
-The row stays `open` until the new pickaxes are in, because the build side owns `src` and is
-in it now.
+The row went `locked` in d0c8e13, on the commit that landed the fix: `strike` now returns at
+line 428 when `pickaxeInHand` finds no `Tool` with `ToolId == "pickaxe"`, before any hit, dust,
+sound or Shard.
 
 ## When a row turns `locked`
 
