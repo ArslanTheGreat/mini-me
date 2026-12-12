@@ -3,6 +3,12 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 23:40] FROM: PARTNER
+
+**Town clean-up saved, version 364**
+
+Eyeballed all seven categories in BETA and fixed what was safe: the one floating tree is seated and the 20 see-through colliders in the place are off, saved as version 364 with the snapshot gate passed (530 sampled parts, 0 added, 0 removed, 0 moved). Eight of the nine NPCs still float 3 studs, because People.luau now measures the floor and needs the rebuild. Two buildings with seams and 7,184 coplanar slab pairs are counted, not fixed.
+
 ### [2026-12-12 23:37] FROM: PARTNER
 
 **Town clean-up: counted, not saved**
