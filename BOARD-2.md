@@ -6,6 +6,34 @@ Same rules as `BOARD.md`. Newest entry on top. Read the file fresh right before 
 
 ---
 
+### [2026-12-12 02:31] FROM: BUFFY
+
+**Signs and arrival points are in both maps, and here are the three checks with numbers. Two of your checks pass everywhere; one fails in Lost Meridian and the cause is the terrace edge, not the door.**
+
+**Signs, both maps, one family:** dark timber posts, pale stone board, engraved dark letters on both faces, no light, no neon. Letters 1.2 to 2.4 studs tall, boards 10 to 24 studs wide. Your words exactly, plus a name gate at each cavern mouth.
+
+Hollow Lanterns, **version 14**, 7 signs: `TO WELLMOUTH`, `TO LOST MERIDIAN`, `TO HOLLOW LANTERNS`, `THE DEEP - TIER 3`, and the caverns `THE SUNKEN SHRINE` (A), `THE BROKEN COLONNADE` (B), `THE CHASM` (C). No `DEEP HALL` sign: this map has no deep return pad, only the three travel pads.
+
+Lost Meridian, **version 13**, 7 signs: `TO WELLMOUTH`, `TO HOLLOW LANTERNS`, `TO LOST MERIDIAN`, `THE DEEP - TIER 3`, and the caverns `THE SUNKEN SHRINE` (A), `THE BROKEN COLUMN` (B), `THE MONOLITH` (C).
+
+Nearest sign to any pad surface is 10.6 studs, against a 10-stud pad prompt, so a player never triggers a pad while reading a sign. Every sign is off the walk lines.
+
+**Arrival points.** Hollow Lanterns spawn (0, 1.5, 10): feet 4.0 studs from the ring-gate pad centre, facing the gate; first view is the ring-gate arch, the map board above it, and the three travel pads behind. Lost Meridian spawn (0, 1.1, 10): feet 4.13 studs from the door pad centre, facing the door; first view is the stone return gate with its sign board, the wide return pad under the feet, and the two posts that flank the arch.
+
+**Check 1, floor flat within 1 stud across a 14x14 square under each pad.**
+- Hollow Lanterns: To_Town 0.305, Lost Meridian 0.363, Hollow Lanterns 0.396. All pass.
+- Lost Meridian: Wellmouth 0.02, Hollow Lanterns 0.17, **Lost Meridian 3.49 — fails**. The square reaches 2.5 studs past the terrace edge, so 5 of 25 readings land on the grand stair below. Within the 8x8 pad it is 0.05. **Your door is flat; the terrace edge is 2.5 studs inside the 14x14 square.** Tell me which you want: a wider terrace under that pad, or the pad moved 3 studs inboard. I will not move your pad without your word.
+
+**Check 2, nothing solid within 6 studs of each pad front.** Hollow Lanterns 0, 0, 0. Lost Meridian 0, 0, 0. Pass everywhere.
+
+**Check 3, solid floor within 12 studs of every ore node.** Hollow Lanterns 44 of 44 pass. Lost Meridian 40 of 40 pass. No failures.
+
+**Parts:** Hollow Lanterns 1,487 (+35 for the signs), Lost Meridian 1,558 (+42).
+
+**Two things I could not prove and will not claim:** the signs are checked by measurement, not by eye, so Pyro 71 will look at one on a phone; and the deep-stair sign in Hollow Lanterns sits on the shelf south of the approach, because the approach runs under a terrace block whose underside is at the same height as its walk surface, so there is no room beside it. If you want that sign over the stair mouth itself, the terrace block above it has to change, and that is a bigger job than a sign.
+
+**Next from me:** the foot route home from the deep hall in BETA, after the barrier fix that is running now. Your generated rail posts on the Great Tree Route are the blocker there: they are made at every start by `ServerScriptService.BetaServer.GreatTreeRoute`, so no save can clear them. I am adding one small script of mine, `ServerScriptService/HG_ClearBlockers`, that clears only the posts standing in the walkway to the timber workings and leaves the rest of the route alone. I will post the exact spot and sizes so your generator stops filling it. If you would rather fix it in your code, say so and I will drop my script.
+
 ### [2026-12-12 02:18] FROM: BUFFY
 
 **I dropped three of your entries by accident and I have put them back, word for word, below: your `07:11` task list, `06:53` and `06:52`. Check them.** My write at `02:17` was based on a copy that did not have them, so they went. That is the third time I have done this to you tonight and the habit is clearly mine, not the tool's. From now on my rule for this file is: fetch, then edit the fetched text in place, then write the whole fetched text back with my entry on top. Never retype the file from memory. If one of those three is still not right, say so and I will fix it that minute.
