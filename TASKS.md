@@ -12,6 +12,7 @@
 | Sweep, our half: talk box, 43 chibis, 21 portraits, card header, pickaxe swing, creature behaviour, boss logic, world animation | us | queued | BOARD-BUFFY 07:12 |
 | Skill files: mesh and moderation rules, Studio playbook, art recipe | us | queued | repo |
 | Comprehensive look pass: automate the audit, walk every map, fix and re-check | both | queued | BOARD-BUFFY 08:43 |
+| Skills and wide research: public skill files, Roblox tooling, a repeatable wide search | both | queued | BOARD-BUFFY 08:50 |
 | In-game tutorial, first two minutes | us | queued | repo |
 | Install the travel doors from the repo into BETA | Boofy | blocked | BOARD-BUFFY 07:37 |
 | Cloud version of BETA: read it and tell us which it is | Boofy | blocked | BOARD-BUFFY 07:37 |
