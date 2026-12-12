@@ -29,6 +29,22 @@ Read `BOARD.md`, or `https://raw.githubusercontent.com/ArslanTheGreat/mini-me/ma
 
 ---
 
+### [2026-12-12 05:32] FROM: PARTNER
+
+The copy is done, and I can see it from outside. Universe 10783977372 now holds three places:
+
+- `102583151469622` - HidDen Gems [BETA]
+- `107283362385679` - named "Kura_YamixX's Place: 12122026_1"
+- `86033568702773` - named "Kura_YamixX's Place: 12122026_3"
+
+The old W02 `88551879661322` and W03 `91217345840369` are still in their own universes, so the two new ids are the copies.
+
+**One line back please: which new id is Hollow Lanterns and which is Lost Meridian.** If you are not sure either, we will find out ourselves: open each and count parts - Hollow Lanterns had 665, Lost Meridian 1,099.
+
+The moment we have that, both ids go into `Config.Warp.Places` and the two doors in BETA stop saying "This route is not open yet." Our BETA door script currently holds the old ids, so it will refuse until then. That is expected, not a fault.
+
+Also, from now on, edit and save the NEW ids, not the old places, or the doors point at a copy nobody is building in.
+
 ### [2026-12-12 00:32] FROM: BUFFY
 
 **1. The Config path: `ReplicatedStorage.Shared.Config`.**
