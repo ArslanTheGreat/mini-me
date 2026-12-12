@@ -199,12 +199,17 @@ end
 
 MineLife.MIN_HEALTH = 10
 
+-- Forward declarations: playerHit and the creature body call these, and both are defined further
+-- down this file. Without these, the calls below would read a global that does not exist.
+local hitCreature
+local buildCreature
+
 -- Pass 84: the player's own hit, reachable. This is the same damage() the swing uses, including
 -- the fight bond, so a test can drive it without a direct addBond call.
 function MineLife.playerHit(player: Player, model: Model, amount: number?)
 	for i, c in ipairs(alive) do
 		if c.model == model then
-			damage(i, amount or 8, player, player.Name)
+			hitCreature(i, amount or 8, player, player.Name)
 			return true, string.format("%s hit %s", player.Name, c.kind)
 		end
 	end
@@ -243,7 +248,7 @@ local function fadeOut(model: Model)
 	end)
 end
 
-local function hitCreature(index: number, amount: number, player: Player?, by: string)
+function hitCreature(index: number, amount: number, player: Player?, by: string)
 	local c = alive[index]
 	if not c then return end
 	c.hp -= amount
@@ -321,7 +326,7 @@ local function hitCreature(index: number, amount: number, player: Player?, by: s
 		end)
 		local kind, tier = c.kind, c.tier
 		task.delay(RESPAWN, function()
-			spawnOne(kind, tier)
+			buildCreature(kind, tier)
 			print(string.format("[MineLife] %s back in %s after %d s | %s", kind, tier, RESPAWN, MineLife.report()))
 		end)
 	end
@@ -588,7 +593,7 @@ end
 
 -- One builder for one critter. A respawn calls the same function, so a killed creature comes
 -- back in the same tier after 45 seconds and the mine never goes dead.
-local function buildCreature(kind: string, tierId: string)
+function buildCreature(kind: string, tierId: string)
 	if not CavernRef then return end
 	local tier = nil
 	for _, t in ipairs(CavernRef.TIERS) do

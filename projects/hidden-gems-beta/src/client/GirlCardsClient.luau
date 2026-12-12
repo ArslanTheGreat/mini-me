@@ -41,6 +41,11 @@ local RevealEv = remotes:WaitForChild("Reveal")
 local state = { girls = {}, party = { "mica" } }
 local shoulder = nil
 
+-- Forward declarations: makeFilter and the edge cards are built above these two, so the calls
+-- inside those closures need the names in scope before the bodies are defined.
+local refreshAllNow
+local drawPageNow
+
 local gui = Instance.new("ScreenGui")
 gui.Name = "GirlCards"
 gui.ResetOnSpawn = false
@@ -123,7 +128,7 @@ local function drawEdge()
 			if mine then
 				list[1], list[mine] = list[mine], list[1]
 				state = PartyFn:InvokeServer(list) or state
-				refreshAll()
+				refreshAllNow()
 			end
 		end)
 		table.insert(edgeCards, slot)
@@ -222,7 +227,7 @@ local function makeFilter(name, label)
 				stroke.Color = (fname == familyFilter) and Color3.fromRGB(186, 146, 84) or Color3.fromRGB(70, 62, 58)
 			end
 		end
-		drawPage()
+		drawPageNow()
 	end)
 	filterButtons[name] = b
 	return b
@@ -251,7 +256,7 @@ scrollList.Padding = UDim.new(0, 12)
 scrollList.SortOrder = Enum.SortOrder.LayoutOrder
 scrollList.Parent = scroll
 
-local function drawPageNow()
+function drawPageNow()
 	for _, c in ipairs(scroll:GetChildren()) do
 		if c:IsA("Frame") then
 			c:Destroy()
@@ -347,7 +352,7 @@ local function drawPageNow()
 							end
 						end
 						state = PartyFn:InvokeServer(list) or state
-						refreshAll()
+						refreshAllNow()
 					end)
 				end
 			end
@@ -491,7 +496,7 @@ revealChip.Activated:Connect(function()
 end)
 
 -- ---------------------------------------------------------------- wiring
-local function refreshAllNow()
+function refreshAllNow()
 	state = StateFn:InvokeServer() or state
 	refreshCompanion()
 	drawEdge()
