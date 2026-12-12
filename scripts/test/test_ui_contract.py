@@ -179,6 +179,34 @@ def check_exit_escape() -> tuple[bool, str]:
     return caught, ("Escape hides the panel" if caught else "no Escape handler in the bag")
 
 
+def check_bag_starts_closed() -> tuple[bool, str]:
+    """After boot, with no tap, the bag is not visible - for this player and the next one."""
+    source = text(BAG)
+    builder = re.search(r"local function open\(\)(.*?)\nend\n", source, re.S)
+    if not builder:
+        raise AssertionError("cannot read open() from the bag")
+    body = builder.group(1)
+    # a hide at the builder's own level runs while the panel is built; a deeper one sits in a tap handler
+    read = re.search(r"^\treadGems\(\)$", body, re.M)
+    hide = re.search(r"^\tpanel\.Visible = false$", body, re.M)
+    faults = []
+    if read and (hide is None or hide.start() > read.start()):
+        read_line = source[:builder.start(1)].count("\n") + body[:read.start()].count("\n") + 1
+        boot_hide = next((index for index, line in enumerate(source.splitlines(), start=1)
+                          if line == "panel.Visible = false"), None)
+        if boot_hide is None:
+            faults.append("the bag is never hidden: readGems() at line %d returns and the panel stays up" % read_line)
+        else:
+            faults.append("the bag is visible at boot: readGems() waits at line %d while the panel is up, "
+                          "and the hide at line %d runs only after the read" % (read_line, boot_hide))
+    hook = re.search(r"(PlayerAdded|CharacterAdded|RenderStepped|Heartbeat)[\s\S]{0,400}?open\(\)", source)
+    if hook:
+        faults.append("a %s hook shows the bag (line %d): a second player would see it open too"
+                      % (hook.group(1), source[:hook.start(1)].count("\n") + 1))
+    return not faults, ("; ".join(faults) if faults
+                        else "the bag hides before it reads the gems, and only the bag key shows it")
+
+
 def check_exit_bag_key() -> tuple[bool, str]:
     source = text(BAG)
     handler = re.search(r"bagButton\.Activated:Connect\((function\(\))?(.*?)\n?end\)", source, re.S)
@@ -202,6 +230,7 @@ CHECKS = {
     "exit-outside-tap": check_exit_outside,
     "exit-escape": check_exit_escape,
     "exit-bag-key": check_exit_bag_key,
+    "bag-starts-closed": check_bag_starts_closed,
 }
 
 

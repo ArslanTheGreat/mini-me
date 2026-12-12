@@ -23,8 +23,9 @@ If the code drifts, the test names the row and the two numbers.
 | well-lip | 0.30 | projects/hidden-gems-beta/src/server/DeepWell.luau | 323 | top of `Portal step` above the street: its centre plus half its height | locked |
 | mouth-headroom | 7.50 | projects/hidden-gems-beta/src/server/VillageCavern.luau | 802 | top of `Landing` up to the underside of the lowest thing over the walk (`Mouth lamp`, `Chipped lintel`, `Lintel chip`) | locked |
 | door-adopt | adopted | projects/hidden-gems-beta/src/server/TravelDoors.luau | 182 | `buildDoor` must find `Door_<key>`, set `TravelPlaceId` on it, and `Doors.start` must count it as adopted | locked |
+| pickaxe-required | pickaxe in hand | projects/hidden-gems-beta/src/server/PhysicalMining.luau | 412 | `PhysicalMining.strike` refuses the swing when no `Tool` with `ToolId == "pickaxe"` is in the character, before `Mine_SwingAt`, `MineStr` or `cracks` | open |
 
-## Why these four
+## Why these rows
 
 Boofy, 14:55 entry: both travel doors gave 2.9 studs clear where 7.4 is needed, the
 0.8-stud `Portal step` stopped a walking player at z 795.8, and the mine mouth he measured
@@ -35,12 +36,19 @@ the lamp that hangs over the walk - so that row holds the number the place now h
 door baked into the place was never given its travel attributes. The fix is that the existing
 door is adopted.
 
+`pickaxe-required` is the owner's second report, 12.12. He clicks a seam with bare hands and it
+breaks. `PhysicalMining.strike` reads only the `BETA_Pick` attribute for the tier and the gap,
+so a swing lands with no tool in the hand. The rule: a strike needs a pickaxe in hand, the
+swing comes from that tool, and a bare click does nothing - no dust, no sound, no ore damage.
+The row stays `open` until the new pickaxes are in, because the build side owns `src` and is
+in it now.
+
 ## When a row turns `locked`
 
 Change `open` to `locked` in the table on the same commit that lands the fix. The test then
 holds the number, and a rebuild from `origin/main` cannot put the old one back without a red
 suite.
 
-All four rows turned `locked` in pass 136, when the source the place has run since pass 132
+The four place rows turned `locked` in pass 136, when the source the place has run since pass 132
 was written back into `src`. The mouth row moved from 7.35 to **7.50**: the lamp that hangs
 over the walk left 7.50 studs of headroom, and the lintel chip above it leaves 8.50.

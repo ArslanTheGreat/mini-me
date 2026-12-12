@@ -16,6 +16,10 @@ every element that breaks a rule with its real number.
 - **12 px text.** No label in the bag or a HUD panel is smaller than **12 px**.
 - **Four ways out.** The close button, a tap outside the panel, the Escape key and the bag key
   again must all close it, and the panel's own frame may not sit over the close button.
+- **Starts closed.** After boot, with no tap on the bag key, the panel is not visible. The
+  builder hides the panel before it reads the gems, because that read waits on the shop, and a
+  wait with the panel up is a bag on screen at load. Its state comes from the same code for
+  every client, so a second player who joins later sees a closed bag too.
 
 ## Rows
 
@@ -34,6 +38,7 @@ every element that breaks a rule with its real number.
 | exit-outside-tap | hides the panel | projects/hidden-gems-beta/src/client/BagClient.luau | 1 | a tap outside the panel is caught: `InputBegan` on the player, or a full-screen catcher button behind the panel |
 | exit-escape | hides the panel | projects/hidden-gems-beta/src/client/BagClient.luau | 1 | `Enum.KeyCode.Escape` while the panel is visible |
 | exit-bag-key | hides the panel | projects/hidden-gems-beta/src/client/BagClient.luau | 187 | the `BAG` button handler closes the panel when it is open, not only opens it |
+| bag-starts-closed | closed after boot | projects/hidden-gems-beta/src/client/BagClient.luau | 68 | inside `open()`, `panel.Visible = false` comes before `readGems()`, and no `PlayerAdded`, `CharacterAdded` or frame hook shows the panel |
 
 ## What is broken today
 
@@ -42,6 +47,12 @@ a 320 px screen; the bag and HUD close buttons are 100 x 26; three of the four w
 missing, and the bag key only opens; `GemsLine` overlaps the close button by 16 px. The bottom
 HUD row is 44 px at 320 px wide, and the smallest text in these files is 12 px, so those two
 rules hold.
+
+Measured on the commit that added `bag-starts-closed`: the bag is on screen at load. `open()`
+(line 180) builds the panel, and a new `Frame` is visible at once. `open()` then calls
+`readGems()` (line 176), which waits on `ShopRemotes.Gems` with `task.wait(0.5)` for up to 20
+tries and then waits again on `InvokeServer`. The hide on line 181 runs only after that read
+returns, so the bag is up at boot until the shop answers.
 
 ## When a row goes green
 

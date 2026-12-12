@@ -18,6 +18,7 @@ CONTRACT = ROOT / "docs" / "PLACE-CONTRACT.md"
 DOORS = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "TravelDoors.luau"
 WELL = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "DeepWell.luau"
 CAVERN = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "VillageCavern.luau"
+MINING = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "PhysicalMining.luau"
 
 TOLERANCE = 0.005
 
@@ -95,6 +96,27 @@ def mouth_headroom() -> float:
     return low - landing_top
 
 
+def strike_gate() -> tuple[bool, str]:
+    """Does `strike` ask for a pickaxe in the hand before it touches the seam?"""
+    source = text(MINING)
+    start = source.index("function PhysicalMining.strike")
+    effects = [index for index in (source.find('player:SetAttribute("Mine_SwingAt"', start),
+                                   source.find('seam:SetAttribute("MineStr"', start),
+                                   source.find("cracks(seam", start)) if index != -1]
+    if not effects:
+        raise AssertionError("cannot read the effects of PhysicalMining.strike")
+    zone = source[start:min(effects)]
+    hold = re.search(r':IsA\("Tool"\)[\s\S]{0,400}?ToolId', source)
+    gate = re.search(r"if not (\w*[Pp]ick\w*)", zone)
+    ok = bool(hold) and bool(gate)
+    if gate and not hold:
+        return False, "%s is tested, but nothing reads an equipped Tool" % gate.group(1)
+    if hold and not gate:
+        return False, "an equipped Tool is read, but strike never refuses a bare swing"
+    return ok, ("strike refuses the swing on %s before the first effect" % gate.group(1) if ok
+                else "strike reads only the BETA_Pick attribute: a bare click lands")
+
+
 def adopt_branch() -> str:
     """The door that already stands must be found by name and given its travel attributes."""
     source = text(DOORS)
@@ -119,7 +141,7 @@ class ContractTable(unittest.TestCase):
                 self.assertTrue(path.is_file(), "%s is missing" % row["code"])
                 self.assertGreaterEqual(row["line"], 1)
                 self.assertLessEqual(row["line"], len(text(path).splitlines()))
-                self.assertIn(row["id"], set(READERS) | {"door-adopt"},
+                self.assertIn(row["id"], set(READERS) | {"door-adopt", "pickaxe-required"},
                               "%s has no reader" % row["id"])
 
     def test_rows_match_the_code(self) -> None:
@@ -127,6 +149,9 @@ class ContractTable(unittest.TestCase):
             with self.subTest(row["id"]):
                 if row["id"] == "door-adopt":
                     self.check_adopt(row)
+                    continue
+                if row["id"] == "pickaxe-required":
+                    self.check_pickaxe(row)
                     continue
                 live = READERS[row["id"]]()
                 agreed = float(row["agreed"])
@@ -139,6 +164,16 @@ class ContractTable(unittest.TestCase):
                 else:
                     print("DRIFT %s: agreed %.2f, code %.2f (%s line %d)"
                           % (row["id"], agreed, live, row["code"], row["line"]))
+
+    def check_pickaxe(self, row: dict) -> None:
+        ok, real = strike_gate()
+        if row["state"] == "locked":
+            self.assertTrue(ok, "pickaxe-required: %s" % real)
+        elif ok:
+            self.fail("pickaxe-required now holds (%s): change its state to locked" % real)
+        else:
+            print("DRIFT pickaxe-required: agreed %s, code %s (%s line %d)"
+                  % (row["agreed"], real, row["code"], row["line"]))
 
     def check_adopt(self, row: dict) -> None:
         branch = adopt_branch()
