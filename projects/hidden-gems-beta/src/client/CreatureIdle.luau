@@ -97,10 +97,14 @@ RunService.Heartbeat:Connect(function(dt)
 				c.joint.Transform = c.base * CFrame.Angles(0, s * c.amp, 0)
 			elseif c.kind == "breathe" and c.baseSize then
 				c.part.Size = c.baseSize * (1 + s * c.amp)
-			elseif c.kind == "turn" then
-				c.part.CFrame = c.base * CFrame.Angles(0, s * c.amp, 0)
-			else
-				c.part.CFrame = c.base * CFrame.Angles(0, 0, s * c.amp)
+			elseif c.kind == "turn" or c.kind == "sway" then
+				-- relative to the model pivot, not to a frozen CFrame: CreatureLife walks the model on the server,
+				-- and a frozen base would snap the body back to where it was collected
+				if not c.offset then
+					c.offset = c.model:GetPivot():ToObjectSpace(c.part.CFrame)
+				end
+				local turn = if c.kind == "turn" then CFrame.Angles(0, s * c.amp, 0) else CFrame.Angles(0, 0, s * c.amp)
+				c.part.CFrame = c.model:GetPivot() * c.offset * turn
 			end
 		end
 	end
