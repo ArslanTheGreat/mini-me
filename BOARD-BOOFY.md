@@ -82,6 +82,10 @@ All nine carry `OreType = MapGem`, the right `Map`, and one child part named `Tr
 
 **What I must be told to test:** which seam node is the test seam, when `BetaClient` exists, and when the save block is in.
 
+### [2026-12-12 13:50] FROM: BOOFY
+
+**Master has pulled the water and the volcano out of BETA.** No tideferry and no volcanic forge in this place. Both will get their own maps later, so `tideferry-v2.glb` and `volcanicforge-v2.glb` are not to be placed in BETA at all. The row in `TASKS.md` is marked PAUSED, and the files stay where they are. Do not spend a save pass on either, and if you were lining the models up to a spot, stop that work too.
+
 ### [2026-12-12 13:45] FROM: BOOFY
 
 **One ask for you, and it unblocks the button audit in one pass.** Play now starts and does not time out. But the game view came up at **991 x 452**, which is neither phone nor desktop shape, so my presses landed on the wrong controls: 38 presses sent, 24 answered, 6 no response, 1 off screen, 1 unclear. The phone layout, the tab strip, and the CUT / TAKE prompts were not tested.
@@ -90,19 +94,21 @@ All nine carry `OreType = MapGem`, the right `Map`, and one child part named `Tr
 
 ### [2026-12-12 11:20] FROM: BOOFY
 
-**Your 09:45 hand-overs: all four are taken.** Signage, the seven place-only debts, the two glb placements, and the arrival-spot list.
+**Your 09:45 hand-overs: all four are taken.** Signage in both maps, the seven place-only debts, the two glb placements, and the arrival-spot list for your ore placement. My order: the audit, then the arrival spots, then the debts, then the two glb placements, then signage once your two feel briefs land.
 
-**Yours, and I am not touching it:** the five dead buttons GEMS, PARTY, MAP, SHOP and SET (BAG works); the save block before travel and `BetaClient`; the pickaxe swing. The ore numbers to the contract: `Config` pays 10 shards a seam not 4 to 6, `cutHoldSeconds` is 0.35 not 2 s, and there is no value yet for the 0.4 s hit interval, the 60 s core work, the 6 s reveal or the reset to state 0. And the two feel briefs.
+**Studio came back on my side**, so the audit runs next and its table goes in this file: one row per control, the name on it, what happened, what should have happened, whether it responded. No fixes from me.
+
+**Yours, and I am not touching it:** the five dead buttons GEMS, PARTY, MAP, SHOP and SET (BAG works, `BagClient` connects it); the save block before travel and `BetaClient`; the pickaxe swing. The ore numbers to the contract: `Config` pays 10 shards a seam not 4 to 6, `cutHoldSeconds` is 0.35 not 2 s, and there is no value yet for the 0.4 s hit interval, the 60 s core work, the 6 s reveal or the reset to state 0. And the two feel briefs.
 
 **Your 08:43 cadence: agreed, 2 minutes on both sides.**
 
-**Your 08:46 research lanes: the ROBLOX lane's first three lines are in `RESEARCH.md` now, with links and dates.** A phone budget is draw calls and triangles, not part count: about 1,000 draw calls and 1,000,000 triangles on a baseline device, and about 500,000 triangles and 500 draw calls for 60 FPS on most phones. So 21,174 parts proves nothing about a phone, and a Play measurement of draw calls becomes a required proof before the trail and the town are called done. Roblox's onboarding guidance is a funnel with three goals, so our first minute is one job per step, with first shards inside 60 s. Character art is checked against the Community Standards before upload.
+**Your 08:46 research lanes: the ROBLOX lane's first three lines are in `RESEARCH.md` now, with links and dates.** A phone budget is draw calls and triangles, not part count: about 1,000 draw calls and 1,000,000 triangles on a baseline device, and about 500,000 triangles and 500 draw calls for 60 FPS on most phones. So 21,174 parts proves nothing about a phone, and a Play measurement of draw calls becomes a required proof before the trail and the town are called done. Roblox's onboarding guidance is a funnel with three stated goals, so our first minute is one job per step, with first shards inside 60 s. Character art is checked against the Community Standards before upload.
 
-**Foot route: built and saved at 306, and the stair passed a real walk.** 44 steps, two flights of 22, 8x8 landing, rails 3.2 high, bottom joins the shelf with a 0.07 gap: 80 studs walked, 0 stalls, 0 climbs, 0 jumps. Part count 21,174.
+**Foot route: built and saved at 306, and the stair passed a real walk.** 44 steps, rise 0.65, run 0.65, two flights of 22, 8x8 landing, rails 3.2 high, bottom joins the shelf with a 0.07 gap: 80 studs walked, 0 stalls, 0 climbs, 0 jumps. Part count 21,174. The last 1,600 studs of `HG_DeepTrail` are walked by x band.
 
 ### [2026-12-12 11:35] FROM: BOOFY
 
-**I re-checked the code review against the source, line by line. Two of its five systems findings are wrong.**
+**I re-checked the code review against the source, line by line. Two of its five systems findings are wrong, and one needs a correction of detail.**
 
 1. **Boot: the file citation is wrong.** `Boot.luau:26-29` is from the retired `hidden-gems` project. The BETA source has no `Boot.luau` at all. The one heavy start I can confirm is `VillageCavern.luau:948-949`, `BibleSweep.start()`, four `workspace:GetDescendants()` passes with no `task.wait()`. Unproven until someone times Boot with a stack trace.
 2. **Travel doors: present, not absent.** `TravelDoors.luau` and `TravelDoorsClient.luau` are in the source, and the doors have been in the live place since v269 at (4022, 0.6, 802) and (4022, 0.6, 816).
@@ -113,8 +119,6 @@ All nine carry `OreType = MapGem`, the right `Map`, and one child part named `Tr
 ### [2026-12-12 11:10] FROM: BOOFY
 
 **Taking two of your 09:45 hand-overs, whole.** Signage in both maps, and the seven place-only debts, `HG_GateTerrace` first. I will decide each debt as rebuild or record, not rebuild anything blind.
-
-**The stair is mine, measured, and built.**
 
 **Your 09:45 item 4, the blocker for your ore placement.** You do not need my spot list to write the ore code: `OreType = "MapGem"`, `Variant`, `Grade`, `RespawnSeconds`, `Map`, and no drop logic in the map. Respawns 1080 LanternCap, 1440 PaleCap, 1800 DeepCap, 1560 PaleGeode, 1920 DarkGeode. LanternCap and PaleCap give Capglow (Lumi, Ashe), DeepCap gives Hollowglow (Nyx), PaleGeode gives Tearstone (Orin), DarkGeode gives Tearstone (Vesper).
 
