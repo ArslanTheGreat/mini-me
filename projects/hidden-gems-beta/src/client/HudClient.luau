@@ -10,6 +10,15 @@ local UserInputService = game:GetService("UserInputService")
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui")
 
+-- Pass 123: the Roblox backpack hotbar printed raw instance names (HG_Pickaxe, Starter pick, Hoverboard)
+-- right where our own bar sits, so it is off. One row owns the bottom of the screen: ours.
+local ok = pcall(function()
+	game:GetService("StarterGui"):SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false)
+end)
+if not ok then
+	print("[Hud] the core backpack GUI could not be turned off on this client")
+end
+
 local bar = Instance.new("ScreenGui")
 bar.Name = "HG_Hud"
 bar.ResetOnSpawn = false

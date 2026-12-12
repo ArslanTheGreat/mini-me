@@ -11,6 +11,7 @@ local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 
 local player = Players.LocalPlayer
+local HudLayout = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("HudLayout"))
 local CardArt = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CardArt"))
 local Roster = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Roster"))
 local remotes = ReplicatedStorage:WaitForChild("GirlCardRemotes")
@@ -156,9 +157,9 @@ end
 -- ---------------------------------------------------------------- the party edge
 local edge = Instance.new("Frame")
 edge.Name = "Party edge"
-edge.AnchorPoint = Vector2.new(1, 0.5)
-edge.Position = UDim2.new(1, -10, 0.5, 0)
-edge.Size = UDim2.new(0, 62, 0, 168)
+edge.AnchorPoint = Vector2.new(1, 0)
+edge.Position = UDim2.new(1, -HudLayout.MARGIN, 0, 96)
+edge.Size = UDim2.new(0, HudLayout.CARD_W + 4, 0, 168)
 edge.BackgroundTransparency = 1
 edge.Parent = gui
 
@@ -169,7 +170,8 @@ edgeTitle.Size = UDim2.new(1, 0, 0, 16)
 edgeTitle.Font = Enum.Font.GothamBold
 edgeTitle.TextSize = 10
 edgeTitle.TextColor3 = Color3.fromRGB(214, 201, 176)
-edgeTitle.Text = "PARTY  [Q]"
+-- Pass 123: a display name, never a raw key hint. HudLayout.displayName turns "Party [Q]" into "Party".
+edgeTitle.Text = HudLayout.displayName("PARTY")
 edgeTitle.Parent = edge
 
 local edgeCards = {}
@@ -189,8 +191,10 @@ local function drawEdge()
 	for i, girl in ipairs(others) do
 		local slot = Instance.new("Frame")
 		slot.Name = "Slot " .. girl.id
-		slot.Position = UDim2.new(0, 0, 0, 20 + (i - 1) * 74)
-		slot.Size = UDim2.new(0, 58, 0, 70)
+		-- margin from the edge, gap between the cards: two never touch and never clip
+		slot.AnchorPoint = Vector2.new(1, 0)
+		slot.Position = UDim2.new(1, 0, 0, 20 + (i - 1) * (HudLayout.CARD_H + 10))
+		slot.Size = UDim2.fromOffset(HudLayout.CARD_W, HudLayout.CARD_H)
 		slot.BackgroundTransparency = 1
 		slot.Parent = edge
 		local inner = Instance.new("Frame")

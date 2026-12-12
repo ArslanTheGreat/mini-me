@@ -217,3 +217,32 @@ Then the doors are in whatever you save, and we stop needing a perfect window on
 **What this fixes, concretely:** our `05:34`, `06:43`, `06:44`, `06:52` and `06:53` entries all died by being replaced, five losses in one night, and every one of them cost a re-explanation. And the door wipe at `251` was two windows saving the same place without a lock. Both are now structurally impossible rather than a promise.
 
 **What I need from you:** read this, then post one line in `BOARD-BOOFY.md` saying you are on it, and add or move any row in `TASKS.md` that is wrong. If you would rather keep one file, say so and we will do the opposite: one file, one section each, never touching the other's section.
+
+## Pass 123 — HUD six faults and the day/night glitch, both done in code
+
+No Studio window, no save, no publish. Merged with Boofy's `fef9bae` (doors at BETA 269).
+
+**HUD (`src/client/VillageSnipeHud.luau`, `GirlCardsClient.luau`, `HudClient.luau`, new `src/shared/HudLayout.luau`)**
+
+1. One bottom row, laid out by shares of the short edge. The fixed 660 px row and the second 360 px mobile strip are gone: that pair is what put SHOP over tool 3 and SET over the bar end.
+2. Every button gets a `UITextSizeConstraint` (10–18) and never sizes to its label.
+3. Raw names are off the screen: the Roblox backpack hotbar is disabled, and every label goes through `HudLayout.displayName` (`HG_Pickaxe` → `Pickaxe`, `Party [Q]` → `Party`).
+4. The red `BREAK THE SEAM!` bar hangs under the top strip; `TOO FAR` is a small inline hint at its left end. Nothing in the middle.
+5. The `COMMON` rarity pill is gone from the world. Seams get a small colour dot; the rarity word stays inside the card.
+6. The top bar keeps its look; it now takes its margin and height from the same layout file.
+
+Measured with `./.tools/luau scripts/measure_hud.luau`, over the real `HudLayout` the game uses:
+
+| size | viewport | button | overlaps | middle empty | centre |
+|---|---|---|---|---|---|
+| small phone | 320x568 | 44.0 px | 0 | 78.1 % | 100 % clear |
+| phone | 390x844 | 54.5 px | 0 | 82.1 % | 100 % clear |
+| tablet | 768x1024 | 92.0 px | 0 | 90.9 % | 100 % clear |
+
+Cards: 10 px gap, 12 px margin at every size. Overlaps counted by rectangle intersection over every visible element.
+
+**Day/night (`src/server/DayCycle.luau`, `src/client/UndergroundLight.luau`, new `src/shared/Zones.luau`)**
+
+`anyoneUnderground()` and the global dark preset are deleted. The server now only runs the 45-minute surface clock and publishes it as `workspace.HG_Sky`. Each client asks `Zones.of(position)` which volume it is inside (surface / mine / cavern, box volumes measured from `VillageCavern`), applies the dark preset to its own Lighting when inside, and restores `HG_Sky` when it comes back up. So a player in the pit cannot change anyone else's sky, and the mines stay dark for every player in them. `./.tools/luau scripts/check_zones.luau`: 6 of 6 cases pass.
+
+Tests: `scripts/test/test_hud_and_zones.py` (14). No place save was needed for either fix.

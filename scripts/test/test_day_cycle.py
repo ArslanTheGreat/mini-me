@@ -156,40 +156,53 @@ class CaptureRig(unittest.TestCase):
 
 
 class UndergroundStaysDark(unittest.TestCase):
-    def test_the_mine_baseline_is_still_nineteen_hundred_hours(self) -> None:
-        src = code_only(text(AREA))
-        self.assertIn("Lighting.ClockTime = 19.0", src, "the mine look must not follow the surface clock")
-        self.assertIn('workspace:GetAttribute("HG_DayCycle")', src, "the baseline must know when the cycle owns the surface")
+    """Pass 123: the mine light is per player, from a volume. The old server-wide Y test is gone.
 
-    def test_the_one_owner_applies_the_workings_preset(self) -> None:
-        src = text(DAY)
-        self.assertIn("function DayCycle.applyUnderground()", src)
-        self.assertIn("Lighting.ClockTime = 19.0", src)
+    History this class now enforces: pass 113 put the dark pass on the client and the server overwrote it;
+    pass 114 moved it to the server and one player in the pit darkened the sky for everyone. The light is
+    per player, so it can only live on the client, and the zone is a volume, so it can only come from Zones.
+    """
+
+    def test_the_dark_preset_is_the_same_numbers(self) -> None:
+        src = text(UNDER)
+        self.assertIn("clock = 19.0", src, "the mine look must not follow the surface clock")
         self.assertIn("brightness = 0.22", src)
         self.assertIn("ambient = { 16, 16, 22 }", src)
         self.assertIn("outdoor = { 14, 16, 24 }", src)
 
-    def test_the_zone_is_read_from_the_players_not_the_camera(self) -> None:
-        src = text(DAY)
-        self.assertIn("DayCycle.MOUTH_Y = -6", src)
-        self.assertIn("function DayCycle.anyoneUnderground()", src)
-        self.assertIn("root.Position.Y < DayCycle.MOUTH_Y", src)
+    def test_the_server_no_longer_darkens_the_whole_sky(self) -> None:
+        src = code_only(text(DAY))
+        self.assertNotIn("anyoneUnderground", src, "the global Y test must not come back")
+        self.assertNotIn("applyUnderground", src)
+        self.assertNotIn("root.Position.Y <", src, "no player's height may drive the shared sky")
 
-    def test_the_clock_pauses_while_anyone_is_in_the_workings(self) -> None:
-        src = text(DAY)
-        self.assertIn("if down then", src)
-        self.assertIn("DayCycle.applyUnderground()", src)
-        self.assertIn("the surface clock %s", src, "the log must say the clock pauses")
-
-    def test_the_client_no_longer_fights_the_server(self) -> None:
-        """Measured in pass 114: the mine read clock 10.27 and brightness 2.43 at y = -112, because Lighting
-        replicates from the server and the client's local preset was overwritten four times a second."""
+    def test_the_zone_is_a_volume_not_a_height(self) -> None:
         src = text(UNDER)
-        self.assertNotIn("Lighting.ClockTime =", src, "the client must not write the light any more")
-        self.assertNotIn("Lighting.Brightness =", src)
-        self.assertIn("the server day cycle owns the light", src)
-        self.assertIn("local STEP = 0.5", src, "the zone check stays cheap")
-        self.assertIn("if now == underground then", src, "it must do nothing when the zone did not change")
+        self.assertIn("Zones.of(position", src)
+        self.assertIn("Zones.isDark", src)
+        zones = (BETA / "src" / "shared" / "Zones.luau").read_text(encoding="utf-8")
+        self.assertIn("volumes", zones)
+        self.assertIn("function Zones.contains", zones)
+        self.assertIn('"cavern"', zones)
+        self.assertIn('"mine"', zones)
+
+    def test_the_dark_pass_is_reapplied_after_a_server_write(self) -> None:
+        src = text(UNDER)
+        self.assertIn("Lighting.ClockTime = want.clock", src, "the client applies the dark preset locally")
+        self.assertIn("if Zones.isDark(zone) then", src)
+        self.assertIn("applyDark()", src)
+
+    def test_the_surface_sky_is_restored_from_the_server(self) -> None:
+        src = text(UNDER)
+        self.assertIn('workspace:GetAttribute("HG_Sky")', src)
+        self.assertIn("applySurfaceSky", src)
+        day = text(DAY)
+        self.assertIn('workspace:SetAttribute("HG_Sky"', day, "the server must publish the surface look")
+
+    def test_the_client_never_writes_the_zone_to_the_server(self) -> None:
+        src = text(UNDER)
+        self.assertNotIn(":SetAttribute(\"HG_Underground\", true)", src)
+        self.assertIn("never writes to the server", src)
 
 
 class NothingDeleted(unittest.TestCase):

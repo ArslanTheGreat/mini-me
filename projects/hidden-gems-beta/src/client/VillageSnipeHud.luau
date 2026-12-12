@@ -8,6 +8,10 @@ local TweenService = game:GetService("TweenService")
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 
+-- Pass 123: every position comes from ReplicatedStorage/Shared/HudLayout, the one place that turns a
+-- viewport into rectangles. scripts/measure_hud.luau runs that same file at three sizes.
+local HudLayout = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("HudLayout"))
+
 -- the same rank colours the seams, cards and drops use
 local BANDS = {
 	timber = { label = "COMMON", color = Color3.fromRGB(206, 212, 214) },
@@ -107,8 +111,8 @@ end
 -- 1. TOP BAR: NEXT: <zone> x/y and the pickaxe chip
 local top = Instance.new("Frame")
 top.Name = "TopBar"
-top.Size = UDim2.new(1, -24, 0, 52)
-top.Position = UDim2.fromOffset(12, 10)
+top.Size = UDim2.fromOffset(100, 52)
+top.Position = UDim2.fromOffset(12, 12)
 top.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
 top.BackgroundTransparency = 0.12
 top.Parent = gui
@@ -160,38 +164,47 @@ pickLabel.TextColor3 = Color3.fromRGB(255, 232, 180)
 pickLabel.Text = "PICK I"
 pickLabel.Parent = pickChip
 
--- 2. BOTTOM ROW: six buttons with drawn icons
+-- 2. BOTTOM ROW: ONE row, sized by shares of the short edge. Pass 123 replaced the fixed 660 px row and
+-- the separate mobile strip that sat on top of it: that pair is what put SHOP over tool 3 and SET over the
+-- end of the bar. Every button keeps a 44 px short side and a UITextSizeConstraint, so a long label can
+-- never grow it past its slot.
 local row = Instance.new("Frame")
 row.Name = "BottomRow"
-row.AnchorPoint = Vector2.new(0.5, 1)
-row.Position = UDim2.new(0.5, 0, 1, -12)
-row.Size = UDim2.fromOffset(660, 68)
+row.AnchorPoint = Vector2.new(0, 0)
 row.BackgroundTransparency = 1
 row.Parent = gui
 
-local rowLayout = Instance.new("UIListLayout")
-rowLayout.FillDirection = Enum.FillDirection.Horizontal
-rowLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-rowLayout.Padding = UDim.new(0, 8)
-rowLayout.SortOrder = Enum.SortOrder.LayoutOrder
-rowLayout.Parent = row
-
 local CLICK = "rbxassetid://6895079853"
-local BUTTONS = {
-	{ "BAG", Color3.fromRGB(210, 170, 110) },
-	{ "GEMS", Color3.fromRGB(140, 235, 200) },
-	{ "PARTY", Color3.fromRGB(150, 190, 240) },
-	{ "MAP", Color3.fromRGB(220, 215, 170) },
-	{ "SHOP", Color3.fromRGB(240, 190, 120) },
-	{ "SET", Color3.fromRGB(200, 200, 210) },
-}
+local BUTTONS = HudLayout.BUTTONS
+local buttons = {}
 
-for i, spec in ipairs(BUTTONS) do
-	local name, tint = spec[1], spec[2]
+local function placeRow()
+	local vp = HudLayout.viewport(gui.AbsoluteSize.X, gui.AbsoluteSize.Y)
+	local bar = HudLayout.bottomBar(vp)
+	local layoutTop = HudLayout.topBar(vp)
+	top.Position = UDim2.fromOffset(layoutTop.x, layoutTop.y)
+	top.Size = UDim2.fromOffset(layoutTop.w, layoutTop.h)
+	row.Position = UDim2.fromOffset(bar.row.x, bar.row.y)
+	row.Size = UDim2.fromOffset(bar.row.w, bar.row.h)
+	for i, btn in ipairs(buttons) do
+		local r = bar.buttons[i]
+		btn.Size = UDim2.fromOffset(r.w, r.h)
+		btn.Position = UDim2.fromOffset(r.x - bar.row.x, 0)
+	end
+end
+
+for i, name in ipairs(BUTTONS) do
+	local tint = ({
+		BAG = Color3.fromRGB(210, 170, 110),
+		GEMS = Color3.fromRGB(140, 235, 200),
+		PARTY = Color3.fromRGB(150, 190, 240),
+		MAP = Color3.fromRGB(220, 215, 170),
+		SHOP = Color3.fromRGB(240, 190, 120),
+		SET = Color3.fromRGB(200, 200, 210),
+	})[name] or Color3.fromRGB(200, 200, 210)
 	local btn = Instance.new("TextButton")
 	btn.Name = name
 	btn.LayoutOrder = i
-	btn.Size = UDim2.fromOffset(96, 64)
 	btn.BackgroundColor3 = Color3.fromRGB(24, 27, 34)
 	btn.Text = ""
 	btn.AutoButtonColor = false
@@ -200,6 +213,7 @@ for i, spec in ipairs(BUTTONS) do
 	stroke(btn, 3, Color3.fromRGB(0, 0, 0))
 
 	local holder = Instance.new("Frame")
+	holder.Name = "IconHolder"
 	holder.Size = UDim2.fromOffset(26, 26)
 	holder.AnchorPoint = Vector2.new(0.5, 0)
 	holder.Position = UDim2.new(0.5, 0, 0, 5)
@@ -209,14 +223,21 @@ for i, spec in ipairs(BUTTONS) do
 	drawn.Position = UDim2.fromOffset(0, 0)
 
 	local label = Instance.new("TextLabel")
+	label.Name = "Label"
 	label.BackgroundTransparency = 1
-	label.Position = UDim2.fromOffset(0, 33)
-	label.Size = UDim2.new(1, 0, 0, 16)
+	label.AnchorPoint = Vector2.new(0.5, 0)
+	label.Position = UDim2.new(0.5, 0, 1, -19)
+	label.Size = UDim2.new(1, -6, 0, 16)
 	label.Font = Enum.Font.GothamBold
-	label.TextSize = 18
+	label.TextScaled = true
 	label.TextColor3 = tint
-	label.Text = name
+	-- the label never sets the button size: the constraint holds it between 10 and 18
+	label.Text = HudLayout.displayName(name)
 	label.Parent = btn
+	local clamp = Instance.new("UITextSizeConstraint")
+	clamp.MinTextSize = 10
+	clamp.MaxTextSize = 18
+	clamp.Parent = label
 
 	local scale = Instance.new("UIScale")
 	scale.Parent = btn
@@ -237,14 +258,17 @@ for i, spec in ipairs(BUTTONS) do
 		sound:Play()
 		task.delay(1, function() sound:Destroy() end)
 	end)
+	buttons[i] = btn
 end
+
+placeRow()
 
 -- 3. SPOT MODE: header, real seam tags, TOO FAR
 local spot = Instance.new("TextLabel")
 spot.Name = "SpotHeader"
-spot.AnchorPoint = Vector2.new(0.5, 0)
-spot.Position = UDim2.new(0.5, 0, 0, 74)
-spot.Size = UDim2.fromOffset(560, 54)
+spot.AnchorPoint = Vector2.new(0, 0)
+spot.Position = UDim2.fromOffset(12, 70)
+spot.Size = UDim2.fromOffset(100, 34)
 spot.BackgroundColor3 = Color3.fromRGB(150, 30, 30)
 spot.BackgroundTransparency = 0.05
 spot.Font = Enum.Font.GothamBlack
@@ -258,13 +282,13 @@ stroke(spot, 3, Color3.fromRGB(0, 0, 0))
 
 local far = Instance.new("TextLabel")
 far.Name = "TooFar"
-far.AnchorPoint = Vector2.new(0.5, 0)
-far.Position = UDim2.new(0.5, 0, 0, 74)
-far.Size = UDim2.fromOffset(260, 44)
+far.AnchorPoint = Vector2.new(0, 0)
+far.Position = UDim2.fromOffset(12, 74)
+far.Size = UDim2.fromOffset(86, 26)
 far.BackgroundColor3 = Color3.fromRGB(40, 40, 46)
 far.BackgroundTransparency = 0.1
 far.Font = Enum.Font.GothamBold
-far.TextSize = 22
+far.TextSize = 14
 far.TextColor3 = Color3.fromRGB(230, 230, 235)
 far.Text = "TOO FAR"
 far.Visible = false
@@ -272,28 +296,29 @@ far.Parent = gui
 corner(far, 10)
 stroke(far, 3, Color3.fromRGB(0, 0, 0))
 
+-- the rects the tags must dodge, rebuilt whenever the viewport changes
+local panelRects = { top = HudLayout.topBar(HudLayout.viewport(1, 1)), banner = {}, hint = {}, cards = {} }
+
 local tagHolder = Instance.new("Frame")
 tagHolder.Name = "Tags"
 tagHolder.Size = UDim2.fromScale(1, 1)
 tagHolder.BackgroundTransparency = 1
 tagHolder.Parent = gui
 
+-- A LITTLE DOT sits on each seam. Pass 123 took the rarity word ("COMMON", "RARE") out of the world:
+-- Master and Pyro agreed the rarity tag belongs inside the card or the tooltip, never on top of one. The
+-- dot is clamped into the play area and hidden when it would land on a panel or in the middle of the view.
 local tags = {}
 local function tagFor(index)
 	if tags[index] then return tags[index] end
-	local tag = Instance.new("TextLabel")
+	local tag = Instance.new("Frame")
 	tag.Name = "Tag" .. index
-	tag.AnchorPoint = Vector2.new(0.5, 1)
-	tag.Size = UDim2.fromOffset(142, 28)
-	tag.BackgroundColor3 = Color3.fromRGB(20, 22, 28)
-	tag.BackgroundTransparency = 0.1
-	tag.Font = Enum.Font.GothamBold
-	tag.TextSize = 18
-	tag.TextColor3 = Color3.fromRGB(255, 255, 255)
+	tag.Size = UDim2.fromOffset(14, 14)
+	tag.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	tag.Visible = false
 	tag.Parent = tagHolder
-	corner(tag, 8)
-	stroke(tag, 2, Color3.fromRGB(255, 255, 255))
+	corner(tag, 100)
+	stroke(tag, 2, Color3.fromRGB(20, 22, 28))
 	tags[index] = tag
 	return tag
 end
@@ -358,14 +383,19 @@ RunService.RenderStepped:Connect(function()
 		if d <= TAG_RANGE and not m:GetAttribute("Spent") and shown < 10 then
 			local screen = camera:WorldToViewportPoint(pos + Vector3.new(0, 3, 0))
 			local tag = tagFor(shown + 1)
-			if screen.Z > 0 then
-				local tierId = m:GetAttribute("SeamTier") or "timber"
-				local band = BANDS[tierId] or BANDS.timber
-				tag.Text = band.label
-				tag.TextColor3 = band.color
+			local tierId = m:GetAttribute("SeamTier") or "timber"
+			local band = BANDS[tierId] or BANDS.timber
+			local vp = HudLayout.viewport(gui.AbsoluteSize.X, gui.AbsoluteSize.Y)
+			local reserved = { panelRects.top, panelRects.banner, panelRects.hint }
+			for _, card in ipairs(panelRects.cards) do
+				table.insert(reserved, card)
+			end
+			local box = if screen.Z > 0 then HudLayout.clampTag(vp, screen.X, screen.Y, 14, 14, reserved) else nil
+			if box then
+				tag.BackgroundColor3 = band.color
 				local s = tag:FindFirstChildOfClass("UIStroke")
-				if s then s.Color = band.color end
-				tag.Position = UDim2.fromOffset(screen.X, screen.Y)
+				if s then s.Color = Color3.fromRGB(20, 22, 28) end
+				tag.Position = UDim2.fromOffset(box.x, box.y)
 				tag.Visible = true
 				shown += 1
 			else
@@ -379,54 +409,29 @@ RunService.RenderStepped:Connect(function()
 	far.Visible = nearestDist > REACH and nearestDist <= TAG_RANGE
 end)
 
--- 4. MOBILE TAB STRIP: same six entries, thumb sized, when the viewport is narrow
-local strip = Instance.new("Frame")
-strip.Name = "MobileStrip"
-strip.AnchorPoint = Vector2.new(0.5, 1)
-strip.Position = UDim2.new(0.5, 0, 1, -8)
-strip.Size = UDim2.fromOffset(360, 56)
-strip.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
-strip.BackgroundTransparency = 0.1
-strip.Visible = false
-strip.Parent = gui
-corner(strip, 14)
-stroke(strip, 3, Color3.fromRGB(0, 0, 0))
-
-local stripLayout = Instance.new("UIListLayout")
-stripLayout.FillDirection = Enum.FillDirection.Horizontal
-stripLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-stripLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-stripLayout.Padding = UDim.new(0, 6)
-stripLayout.Parent = strip
-
-for _, spec in ipairs(BUTTONS) do
-	local tab = Instance.new("TextButton")
-	tab.Name = "Tab" .. spec[1]
-	tab.Size = UDim2.fromOffset(52, 46)
-	tab.BackgroundColor3 = Color3.fromRGB(34, 38, 48)
-	tab.Text = ""
-	tab.AutoButtonColor = false
-	tab.Parent = strip
-	corner(tab, 10)
-	local holder = Instance.new("Frame")
-	holder.Size = UDim2.fromOffset(26, 26)
-	holder.AnchorPoint = Vector2.new(0.5, 0.5)
-	holder.Position = UDim2.fromScale(0.5, 0.5)
-	holder.BackgroundTransparency = 1
-	holder.Parent = tab
-	local drawn = icon(holder, spec[1], spec[2])
-	drawn.Position = UDim2.fromOffset(0, 0)
+-- 4. one layout at every size: no second row, no narrow-mode switch. placeRow reads the real viewport
+-- from HudLayout and puts the banner under the top strip and the hint at its left end.
+local function placeBanner()
+	local vp = HudLayout.viewport(gui.AbsoluteSize.X, gui.AbsoluteSize.Y)
+	local banner = HudLayout.banner(vp)
+	local hint = HudLayout.hint(vp)
+	local topBar = HudLayout.topBar(vp)
+	spot.Position = UDim2.fromOffset(banner.x, banner.y)
+	spot.Size = UDim2.fromOffset(banner.w, banner.h)
+	spot.TextSize = if banner.h < 30 then 18 else 22
+	far.Position = UDim2.fromOffset(hint.x, hint.y)
+	far.Size = UDim2.fromOffset(hint.w, hint.h)
+	panelRects.top = topBar
+	panelRects.banner = banner
+	panelRects.hint = hint
+	nextLabel.TextSize = if topBar.h < 48 then 18 else 26
 end
 
-local function updateLayout()
-	-- a portrait phone is 720 or more wide with UI scaling, so width alone is not enough
-	local narrow = gui.AbsoluteSize.X < 900 or gui.AbsoluteSize.Y > gui.AbsoluteSize.X
-	row.Visible = not narrow
-	strip.Visible = narrow
-	nextLabel.TextSize = narrow and 18 or 26
-	top.Size = UDim2.new(1, -24, 0, narrow and 44 or 52)
+local function relayout()
+	placeRow()
+	placeBanner()
 end
-gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateLayout)
-updateLayout()
+gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(relayout)
+relayout()
 
 return "SnipeHud built"

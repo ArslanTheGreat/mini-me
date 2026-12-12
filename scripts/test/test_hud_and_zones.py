@@ -1,0 +1,126 @@
+"""Gates for the HUD layout and the per-player mine light (pass 123).
+
+The numbers come from the real code, not from a test dummy: `scripts/measure_hud.luau` runs the same
+ReplicatedStorage/Shared/HudLayout module the game positions its bar with, and `scripts/check_zones.luau`
+runs the same Zones module the client asks about its volume. Both run under the repo's Luau binary.
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+LUAU = ROOT / ".tools" / "luau"
+CLIENT = ROOT / "projects" / "hidden-gems-beta" / "src" / "client"
+SERVER = ROOT / "projects" / "hidden-gems-beta" / "src" / "server"
+SHARED = ROOT / "projects" / "hidden-gems-beta" / "src" / "shared"
+
+SIZES = ("small phone", "phone", "tablet")
+
+
+def run_luau(script: str) -> dict:
+    out = subprocess.run(
+        [str(LUAU), str(ROOT / "scripts" / script), "-a", "--json"],
+        cwd=ROOT, capture_output=True, text=True, timeout=120,
+    )
+    assert out.returncode == 0, out.stderr or out.stdout
+    return json.loads(out.stdout)
+
+
+@unittest.skipUnless(LUAU.is_file(), "the Luau binary is not in .tools")
+class HudLayoutMeasurementTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.data = run_luau("measure_hud.luau")
+        cls.by_name = {row["name"]: row for row in cls.data["sizes"]}
+
+    def test_three_screen_sizes_are_measured(self) -> None:
+        self.assertEqual([row["name"] for row in self.data["sizes"]], list(SIZES))
+
+    def test_every_button_keeps_the_44_px_short_side(self) -> None:
+        for name in SIZES:
+            row = self.by_name[name]
+            self.assertGreaterEqual(row["minTouchPx"], 44, f"{name}: {row}")
+
+    def test_no_two_visible_elements_overlap(self) -> None:
+        for name in SIZES:
+            row = self.by_name[name]
+            self.assertEqual(row["overlaps"], 0, f"{name}: {row}")
+
+    def test_the_middle_band_is_empty(self) -> None:
+        for name in SIZES:
+            row = self.by_name[name]
+            self.assertGreaterEqual(row["middleEmpty"], 0.7, f"{name}: {row}")
+            self.assertEqual(row["centreClear"], 1.0, f"{name}: the centre is not clear")
+
+    def test_cards_keep_a_margin_and_a_gap(self) -> None:
+        for name in SIZES:
+            row = self.by_name[name]
+            self.assertGreaterEqual(row["cardGap"], 8, f"{name}: cards touch")
+            self.assertGreaterEqual(row["cardMargin"], 12, f"{name}: cards clip the edge")
+
+
+class HudSourceTest(unittest.TestCase):
+    def test_the_bottom_bar_is_one_row_from_the_shared_layout(self) -> None:
+        text = (CLIENT / "VillageSnipeHud.luau").read_text(encoding="utf-8")
+        self.assertIn("HudLayout.bottomBar", text)
+        self.assertNotIn("MobileStrip", text, "the second bottom row is back")
+        self.assertNotIn("fromOffset(660, 68)", text, "the fixed 660 px row is back")
+        self.assertNotIn("UDim2.fromOffset(96, 64)", text)
+
+    def test_every_button_label_is_clamped(self) -> None:
+        text = (CLIENT / "VillageSnipeHud.luau").read_text(encoding="utf-8")
+        self.assertIn("UITextSizeConstraint", text)
+        self.assertIn("HudLayout.displayName", text)
+
+    def test_no_raw_instance_names_or_key_hints_on_screen(self) -> None:
+        text = (CLIENT / "GirlCardsClient.luau").read_text(encoding="utf-8")
+        self.assertNotIn('"PARTY  [Q]"', text)
+        self.assertIn("HudLayout.displayName", text)
+        hud = (CLIENT / "HudClient.luau").read_text(encoding="utf-8")
+        self.assertIn("CoreGuiType.Backpack", hud,
+                      "the default hotbar shows HG_Pickaxe and must stay off")
+        self.assertNotIn('t.Text = "HG_', hud)
+
+    def test_rarity_is_not_a_world_pill(self) -> None:
+        text = (CLIENT / "VillageSnipeHud.luau").read_text(encoding="utf-8")
+        self.assertNotIn("tag.Text = band.label", text)
+        self.assertIn("HudLayout.clampTag", text)
+
+    def test_the_banner_is_not_mid_screen(self) -> None:
+        text = (CLIENT / "VillageSnipeHud.luau").read_text(encoding="utf-8")
+        self.assertNotIn('spot.Position = UDim2.new(0.5, 0, 0, 74)', text)
+        self.assertIn("HudLayout.banner", text)
+
+
+@unittest.skipUnless(LUAU.is_file(), "the Luau binary is not in .tools")
+class ZonesMeasurementTest(unittest.TestCase):
+    def test_each_point_gets_its_own_volume(self) -> None:
+        data = run_luau("check_zones.luau")
+        self.assertEqual(data["failures"], 0, data["cases"])
+
+    def test_the_server_never_darkens_the_whole_sky(self) -> None:
+        text = (SERVER / "DayCycle.luau").read_text(encoding="utf-8")
+        self.assertNotIn("anyoneUnderground", text, "the global Y test is back")
+        self.assertNotIn("applyUnderground", text)
+        self.assertIn("HG_Sky", text)
+
+    def test_the_mine_light_is_per_player_on_the_client(self) -> None:
+        text = (CLIENT / "UndergroundLight.luau").read_text(encoding="utf-8")
+        self.assertIn("Zones.isDark", text)
+        self.assertIn("Zones.of", text)
+        self.assertIn("HG_Sky", text)
+        self.assertNotIn(":SetAttribute(\"HG_Underground\", true)", text)
+
+    def test_zones_is_volume_based_not_a_height_test(self) -> None:
+        text = (SHARED / "Zones.luau").read_text(encoding="utf-8")
+        for needle in ("volumes", "function Zones.of", "function Zones.contains", "function Zones.isDark"):
+            self.assertIn(needle, text)
+        self.assertIn("min", text)
+        self.assertIn("max", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

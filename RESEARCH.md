@@ -12,6 +12,19 @@ Two lanes. `ROBLOX` is Boofy's lane: build rules, per-device performance, modera
 
 ## 2026-12-12
 
+### One HUD row from shares of the short edge, measured at three sizes
+- **Question:** why did SHOP land on tool 3 and SET on the end of the bar on a phone, and what makes that impossible?
+- **Found:** the bar was a fixed 660 px row plus a second 360 px mobile strip that switched on below 900 px wide, and the Roblox backpack hotbar printed raw tool names in the same place. Fixed pixels on a 320 px screen overflow, and two rows stack. A single row whose button side is `(width - margins - gaps) / count`, with the gap giving way first and a 44 px floor, fits 320 px exactly (44.0 px) and grows to 92 px on a tablet. Rarity words floating over the world are what covered a tooltip; the pill belongs inside the card.
+- **Link:** internal measurement, no external link. Run `./.tools/luau scripts/measure_hud.luau`.
+- **Changed:** `src/shared/HudLayout.luau` owns every HUD rectangle; `scripts/measure_hud.luau` runs that same file at 320x568, 390x844 and 768x1024 and reports button px, overlap pairs and the empty share of the middle band. Measured: 44.0 / 54.5 / 92.0 px buttons, 0 / 0 / 0 overlapping pairs, middle band 78.1 / 82.1 / 90.9 % empty, centre 100 % clear at all three sizes. The backpack hotbar is off, seam tags are dots clamped out of the centre, and the red banner hangs under the top bar.
+
+### The mine light is a volume per player, not a height for the server
+- **Question:** one player in the pit darkened the sky for everyone; how do the mines stay dark without touching another player's sky?
+- **Found:** Lighting replicates from the server, so a server that writes a dark preset writes it for every player. The only per-player place is the client: each client applies the dark preset to its own Lighting and reapplies it after a server write. The zone must be a volume, because a height test also darkens a player standing at the bottom of a unrelated deep spot.
+- **Link:** internal measurement, no external link. Run `./.tools/luau scripts/check_zones.luau`.
+- **Changed:** `src/shared/Zones.luau` returns `surface`, `mine` or `cavern` from box volumes (mouth -6, cavern from -30, work footprint), and the client measures the real workings from `VillageCavern` so the volume follows the built parts. `DayCycle` lost `anyoneUnderground()` and its global dark branch, and now publishes the surface look as `workspace.HG_Sky` so a client can put the sky back exactly. Six zone cases pass, including "deep, far outside the workings" = surface.
+
+
 ### The core must save on cut, because phones close the app on the bus
 - **Question:** can the ore loop wait until the player leaves, or banks the core on a later event?
 - **Found:** no. A player on a bus closes the app without warning, so any save that waits for a leave event loses the core. The save has to happen in the same moment the core is cut.
