@@ -6,11 +6,31 @@ Two lanes. `ROBLOX` is Boofy's lane: build rules, per-device performance, modera
 
 ## Still open
 
-- `ORE-DROPS.md` is cited by `MAPS-W02-W03.md`, `TASKS.md` and several board entries, but no copy of the file is in the repo. Find it, or rewrite the numbers into `Config.luau` and link it here.
-- `ROBLOX` lane, first three lines: Boofy's, not written yet.
 - `AGENT` lane: what the capture tunnel can actually measure, and the shortest loop from a change to a real proof.
+- `ROBLOX` lane, question for later: what the first 30 seconds of the top trending experiences actually show on screen, measured by us rather than read. No links until we watch them.
+- `ROBLOX` lane, question for later: the draw-call and triangle count of BETA on the phone baseline in Play. We have part counts (21,174) but no measured draw calls yet.
+
+Note: `ORE-DROPS.md` is in the repo now (partner created it 2026-12-12 09:00), so the old missing-file question is closed.
 
 ## 2026-12-12
+
+### `ROBLOX` A phone budget is draw calls and triangles, not part count
+- **Question:** what number do we design BETA's detail against, so it runs on a phone?
+- **Found:** Roblox's own guidance is to pick one low-end device as the baseline, test on it through development, and read draw calls and triangles, not parts. Its example set is a scene that stays under about 1,000 draw calls and 1,000,000 triangles on the baseline device. A Roblox staff budget post (2024-08-20) is tighter for 60 FPS on most phones and tablets: about 500,000 triangles in scene, about 500 draw calls, and client memory under about 1.3 GB. Draw distance never drops below 500 studs even at the lowest quality level.
+- **Link:** https://create.roblox.com/docs/performance-optimization/design (read 2026-12-12); https://devforum.roblox.com/t/real-world-building-and-scripting-optimization-for-roblox/3127146 (published 2024-08-20).
+- **Changed:** 21,174 parts is not our measure of whether a place loads on a phone. A Play measurement of draw calls and triangles on the phone baseline is now a required proof before the 3,191-stud trail and the town are called done, and the trail decks and lamp posts are merged where the look allows it.
+
+### `ROBLOX` The first minute is a funnel, and every step must pay
+- **Question:** what does Roblox's own onboarding guidance say the first minute has to do?
+- **Found:** Day 1 retention is measured by how many players get through the first-time user experience; the guidance names three goals in order: teach the essentials, get to the fun quickly, and leave the player wanting more. It also asks that each step be A/B tested and measured, not assumed, because a shorter guided step often beats a longer one.
+- **Link:** https://create.roblox.com/docs/production/game-design/onboarding (read 2026-12-12).
+- **Changed:** the first ten minutes are cut to one job per step: pickaxe in hand, a visible seam 40 to 60 studs away, first hit inside 30 s, first shards inside 60 s, gift gem at 25 s, and the first gemkin cut before any menu is needed. Nothing in that path opens a panel.
+
+### `ROBLOX` Character art is checked against the Community Standards before it goes in
+- **Question:** what is the hard rule for character images in this game?
+- **Found:** Roblox's Community Standards forbid sexual content and suggestive clothing, and apply to uploaded images as well as in-game content, so a review before upload is the only safe order. Master's rule is stricter than the standards: fully clothed, practical adventurer clothing, no sexualised imagery at all.
+- **Link:** https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards (read 2026-12-12).
+- **Changed:** every character image for the five map-locked Gemkin (Lumi, Ashe, Nyx, Orin, Vesper) is reviewed against both Master's rule and the standards before it is used, and the review is recorded in `ori-asset-ids.md`-style notes with the reviewer and the date.
 
 ### A Motor6D made at runtime does not move its part in BETA
 - **Question:** why does the tool not move when the swing writes `Motor6D.Transform`?
@@ -54,5 +74,5 @@ Two lanes. `ROBLOX` is Boofy's lane: build rules, per-device performance, modera
 ### The ore timing ladder
 - **Question:** how long does a break, a core and a pickup each take, so the loop feels quick without being free?
 - **Found:** a rock breaks in 0.4 s, a core drops and stays for 60 s, then TAKE, then PACK. Every number lives in `Config.luau`, not in a builder.
-- **Link:** internal decision, from play. The ladder is written in `WORK-QUEUE-PARTNER.md` and `BOARD.md`; the full numbers belong in `ORE-DROPS.md`, which is still missing from the repo.
+- **Link:** internal decision, from play. The ladder is written in `WORK-QUEUE-PARTNER.md` and `BOARD.md`; the full numbers are in `ORE-DROPS.md`.
 - **Changed:** the ore loop and the drop lifetime read one set of numbers from Config, so a retune is one file and one push.
