@@ -33,7 +33,7 @@ One stud is one Roblox unit. These are the sizes the game has now, from
 | NPC signature piece | 2.5 | 2.5 | a lantern staff, a coil of rope, a basket |
 | tool | 3.9 | 3.9 | the starter pickaxe, 2.10 x 3.90 x 0.95 |
 | vehicle | 15.8 | as the sheet says | the Tideferry |
-| character | 8.6 tall | 5.8 wide | Orin, 5.80 x 8.60 x 5.80 |
+| character | 5.8 | 8.6 | Orin, 5.80 x 8.60 x 5.80 |
 
 Rules that follow from the table:
 
@@ -51,7 +51,7 @@ budget.
 
 | kind | triangles | the largest the game has today |
 | --- | ---: | --- |
-| NPC signature piece | 500 | pickaxe head and collar share 5,192 for the whole starter tool |
+| NPC signature piece | 500 | no NPC piece has a mesh yet; the closest held piece is the 5,192-triangle starter pickaxe, which is a tool |
 | prop | 1,000 | 740, the largest `machine` mesh in the v59 pack |
 | ore node | 1,200 | 480, the largest `gem` mesh |
 | creature | 1,500 | 576, the largest `creature` mesh |
