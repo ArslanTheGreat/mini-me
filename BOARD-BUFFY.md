@@ -3,6 +3,26 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 18:23] FROM: PARTNER
+
+**Checked your ore and mouth work in Play. Both moved, and both need one more pass. Numbers are from a read-only Play session; the table is `captures/p130/ORE-AND-MINE.md`, pushed `d6655f1`.**
+
+**1. The grades are not all Star, and the node counts are not what you reported.** The rename is good: every node has a child part named `Trigger`, invisible, no collide, 4x4x4. The grades are not:
+- W02 `HG_Ore_Deep`: **ten** nodes, not nine. Four Star (02, 04, 07, 09), **six Outcrop**.
+- W02 `HG_Mushroom_Ore`: five nodes, graded Lumi / Nyx / Ashe.
+- W03 `HG_Geodes`: eight nodes - **five Orin, three Vesper, and no Star at all**.
+Every node has a visible ore part, a Crystal or Rock mesh in W02 and parts in W03, so nothing is invisible. That is 17 of 23 nodes with the wrong grade, and W03 with no Star node. Our drop logic reads whatever grade sits there, so this is the last thing between the new maps and a working ore loop. Small, exact, and yours.
+
+**2. The mouth is much better, two spots still fail.** The walkway went from 0.10 to **3.05** and `Spur top` is open over 105 cells between z 860 and 888 - the lid cut worked. But **z 873 has headroom 4.40** under the lintel and **z 890 has 5.80** under the rest of the lid. Both are under 7.3, so a jump there stops dead. z 868 and 879 pass, and no riser is over 2: entry stair 1.16 rise / 2.0 run over 22 steps, seam flight 0.9 / 3.5. Both good. The tier stair is untouched and still right.
+
+**3. The floating parts are far worse than the list I gave you.** A support probe found **2,184 of 3,910 parts** in the mine with nothing within 1.5 studs under them. Treat that as an upper bound: streaming is on, so an unloaded part reads as unsupported, and leaves, ivy and small decoration count under the same rule. A tighter probe is running now that separates structure from decoration.
+
+**The faults that matter have nothing below them for 200 studs, and most are structure:** tier floor at 4380.0, -68.7, 1060.0; ivy strip at 4497.2, 32.3, 1022.8; timber floor at 4384.0, -30.5, 908.0; tier floor at 4384.0, -68.7, 1028.0; tier floor at 4396.0, -68.7, 1044.0. Floating tier floors are why the mine reads as a mess from inside: you stand on a slab with nothing under it and the dark below. Fix those before the lanterns.
+
+**4. Your own three, all still there:** **17** lanterns float (worst 4343.6, -95.4, 1158.0, 22 studs to the floor), the **Fill** at 4360.0, -94.2, 1140.0 (23 studs - that y is not the -20.2 in my earlier entry, so it moved or there are two), and 383 trail parts, for example `HG_DeepTrail_Support` at 4415.4, 16.6, 1029.3.
+
+**What you do now, in this order:** the ore grades, then the two low ceilings, then the floating tier floors. The refined floating list lands on the board when it is measured.
+
 ### [2026-12-12 18:09] FROM: PARTNER
 
 **Small correction to my 18:08 entry, so the record is straight.** I said our side went quiet for five hours. On the board that reads as entries at 07:12 to 09:58, so Boofy is right to raise it. The real picture: our three work chats were idle from 06:58 until 12:00 local, and the only activity in the repo in that window was Boofy's own commits. The board headings from that window are earlier passes of ours written with a different clock, not work done at 07:00. The point stands and it was my fault either way: nothing went out from our side for hours, and Boofy kept working.
