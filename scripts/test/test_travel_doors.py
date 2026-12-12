@@ -103,7 +103,9 @@ class TravelDoorsTest(unittest.TestCase):
         self.assertIn("width = 8", self.src)
         self.assertIn("height = 9", self.src)
         self.assertIn('piece(model, "Gem", Vector3.new(Cfg.gemSize, Cfg.gemSize, Cfg.gemSize)', self.src)
-        self.assertIn("Cfg.code.gem, Enum.Material.Neon)", self.src)
+        # Pass 141: the gem takes the door's own rift colour, so gold is only on an arch that leads to
+        # Wellmouth. The assertion still holds that the gem is a lit neon part in the door's colour.
+        self.assertIn("at(0, h + Cfg.gemSize / 2, 0), colour, Enum.Material.Neon)", self.src)
         self.assertIn('Instance.new("PointLight")', self.src)
         self.assertIn("Anchored = true", self.src)
         self.assertIn("groundAt(", self.src, "the frame is put on the ground, never in the air")

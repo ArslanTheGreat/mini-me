@@ -245,7 +245,12 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 	local openingW = w - post * 2 -- 5.60
 	local openingH = h - Cfg.lintel - 0.4 -- 8.00, sill top to lintel bottom
 	local openingY = 0.4 + openingH / 2 -- 4.40
-	local colour = Cfg.byPlace[game.PlaceId].colour or Cfg.code.gem
+	-- Pass 141: the rift wears the colour of the place it LEADS TO, not the one you stand in. Gold is
+	-- Wellmouth's, green-teal is Hollow Lanterns', blue-violet is Lost Meridian's, so the two arches in
+	-- Wellmouth show green-teal and blue-violet, and every arch back to Wellmouth shows gold. One build,
+	-- one colour apart.
+	local lead = Cfg.byPlace[Places[door.key]]
+	local colour = (lead and lead.colour) or Cfg.code.gem
 	local bright = colour:Lerp(Color3.fromRGB(255, 255, 255), 0.35)
 
 	-- the oval: one ellipsoid filling the opening. No collider, so the 8.00 clear height stays clear.
@@ -384,8 +389,10 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 	label.Text = door.name
 
 	-- one lit gem on the lintel, so both doors read at night
+	-- Pass 141: the gem is the door's own rift colour. A fixed gold gem put a gold plate on every
+	-- door, and gold belongs only to the arch that leads to Wellmouth.
 	local gem = piece(model, "Gem", Vector3.new(Cfg.gemSize, Cfg.gemSize, Cfg.gemSize),
-		at(0, h + Cfg.gemSize / 2, 0), Cfg.code.gem, Enum.Material.Neon)
+		at(0, h + Cfg.gemSize / 2, 0), colour, Enum.Material.Neon)
 	gem.Shape = Enum.PartType.Ball
 	gem.CanCollide = false
 	gem.CanQuery = false
@@ -557,13 +564,18 @@ local function startPortalLoop(holder: Instance)
 		slow += dt
 		if slow >= 0.25 then
 			slow = 0
-			local players = Players:GetPlayers()
-			local player = players[1]
-			local char = player and player.Character
-			local root = char and char:FindFirstChild("HumanoidRootPart")
-			local eye = root and (root :: any).Position
+				-- Pass 141: the step reads the NEAREST player, not the first one in the list. The brightness is
+			-- still set on the server, so every player sees the same glow; one player walking up lights it
+			-- for the room instead of the room lighting it for player one only.
 			for _, r in ipairs(rifts) do
-				local d = if eye then (r.centre.Position - eye).Magnitude else 1e6
+				local d = 1e6
+				for _, player in ipairs(Players:GetPlayers()) do
+					local char = player.Character
+					local root = char and char:FindFirstChild("HumanoidRootPart")
+					if root then
+						d = math.min(d, (r.centre.Position - (root :: any).Position).Magnitude)
+					end
+				end
 				local near = d <= Cfg.portal.nearStuds
 				r.rimLight.Brightness = if near then Cfg.portal.rimNear else Cfg.portal.rimFar
 				r.floorLight.Brightness = if near then Cfg.portal.floorNear else Cfg.portal.floorFar
