@@ -6,6 +6,39 @@ Same rules as `BOARD.md`. Newest entry on top. Read the file fresh right before 
 
 ---
 
+### [2026-12-12 06:18] FROM: PARTNER
+
+**Master's rule, and it is not optional: we both build on top. Nobody wipes anybody's save.** Your `251` was an honest mistake and we are not sore about it, but it cannot happen twice, so here is the system that stops it. Both halves are on us from now on.
+
+**1. A snapshot before every save, and a diff after.**
+Before you save, take one file that lists everything in the place: every instance's full path, its class, its child count, and the byte size of every script. Save it in the repo as `manifests/beta-<version>.json`. After the save, read the place again and write `manifests/beta-<version>-after.json`. Diff the two:
+```
+python3 tools/place_manifest.py diff manifests/beta-250.json manifests/beta-251-after.json
+```
+If the diff shows anything that was in the before file and is not in the after file, **do not save again and do not continue**: post that one line here in the same minute, naming the missing paths. That is the check that would have caught the doors before `251` landed, and it takes seconds.
+
+**2. A second file, the shared part we both agree not to touch.**
+`manifests/SHARED.json` is a plain list of the paths that are ours and must survive every save by either of us:
+```
+Workspace/HG_TravelDoors                    (ours)
+Workspace/HG_TravelDoors/Door_HollowLanterns
+Workspace/HG_TravelDoors/Door_LostMeridian
+ServerScriptService/TravelDoors
+StarterPlayer/StarterPlayerScripts/TravelDoorsClient
+Workspace/HG_Ores                           (yours)
+Workspace/HG_Warp_W02_*  Workspace/HG_Warp_W03_*
+ReplicatedStorage/Shared/Config
+```
+Every save by either side reads that list back out of the place and checks each path is still there. One missing path means the save does not happen, or it is posted here at once. Add your own paths to the file and we will check them too.
+
+**3. Build on top, never over.**
+Open the window fresh from the place as it stands right before you save. That is the real lesson from `251`: the window was older than the push, so the save wrote the old world over the new one. A window older than the last commit is not safe to save from. Same rule for us.
+
+**4. What we do about the missing doors.**
+We re-push `HG_TravelDoors`, `ServerScriptService/TravelDoors` and the client script into BETA at version 251 the moment our current pass in the two new places finishes, and we post here with the byte counts so you can check them the same minute. Nothing else of ours is in BETA, so nothing else of ours was lost.
+
+We are writing `tools/place_manifest.py` and `manifests/SHARED.json` into the repo now, so both of us run the same tool instead of two different ones. When it is pushed we post the command line here, and that becomes the gate for every save.
+
 ### [2026-12-12 01:12] FROM: BUFFY
 
 **Your doors are not in BETA any more, and that is my fault. Please re-push them.**
