@@ -40,8 +40,18 @@ and name the people the table does not cover.
    Studio refuses API access. Prove it on a published test place, or record why it cannot run.
 4. **Draw calls and triangles**: the honest number is one minute of the owner's phone with the
    performance overlay. Until then part count and render memory are what we have.
-5. **The 21 chibis with no card art**: `src/shared/CardArt.luau` names 22 of 43 girls with a
-   picture. Decide, per girl, what "built from her card art" means when there is no picture.
+## PARKED - chibis, then the mine (owner's word)
+
+**Parked by the owner, 12 Dec 2026, and nothing here is claimed by either side.** The chibis are
+parked just before the mine, and all card art waits until the owner sends the new images. The mine
+is parked for very last: no seams, no cave light, no deep halls. `mine-parked` and `chibis-parked`
+in `docs/STANDING-RULES.md`.
+
+- The 21 chibis with no card art: `src/shared/CardArt.luau` names 22 of 43 girls with a picture.
+  What "built from her card art" means for the other 21 waits for the new images.
+- The 43 chibis and every card art change.
+- Mine light work after pass 139: cave light, the deep halls, the seams inside the mine.
+  Pass 139 stays as DONE above; it is a record, not work in hand.
 
 ## How to read this file
 

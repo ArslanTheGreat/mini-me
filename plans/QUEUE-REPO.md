@@ -65,6 +65,17 @@ binary - and building it needs Rust, which this VM does not have. Next: run
 5. **A heading check for `plans/`**: `test_every_push_posts.py` already covers `src/`, `plans/`,
    `docs/` and `scripts/`. Extend the daily one-pager to name any push that missed a heading.
 
+## PARKED - chibis, then the mine (owner's word)
+
+**Parked by the owner, 12 Dec 2026, and nothing here is claimed by either side.** The chibis are
+parked just before the mine, and all card art waits until the owner sends the new images. The mine
+is parked for very last: no riser, no floating parts, no rock skirt, no seams, no cave light, no
+deep halls. `mine-parked` and `chibis-parked` in `docs/STANDING-RULES.md`.
+
+Nothing on this list is parked. This section is here so all four queue files read the same way, and
+so a parked item can never be picked up here by mistake: no check, doc or script on this side names
+a mine part or a chibi until the owner unparkes them.
+
 ## How to read this file
 
 - **DONE** is a record, never re-opened without a reason in the entry.

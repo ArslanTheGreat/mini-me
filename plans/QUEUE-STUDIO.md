@@ -25,12 +25,10 @@ job; no test rigs counted as proof. The owner's standing rules are one row each 
 
 ## NOW
 
-**Grade letters on the 103 word-grade nodes.** Started 12 Dec 2026 and written as a placement job,
-because it changes the place and the place needs a save. `plans/w02-w03-grades.md` holds all 39 W02
-nodes and all 64 W03 nodes with the letter each one gets, the reason for the mapping, the run order
-and the read-back check. `plans/w02-w03-grades.luau` is the script, one map per run. **Waits for the
-save lock**: the side that holds it runs the script and saves in the same window, then reads back 45
-letters / 0 words on W02 and 70 / 0 on W03. Nothing has run, nothing is saved, `src` was not touched.
+**Clear the 232 model names that break the naming rule.** Started 12 Dec 2026. The list is in
+`docs/ASSET-COOKBOOK.md` section 6, read from 39,077 parts in BETA. First step: group the 232 by
+owner (ours, Boofy's, runtime geometry that cannot be renamed) and post the groups, because a
+rename in a place needs a save and the lock is not ours yet.
 
 ## Carried forward from the NPC look sweep
 
@@ -41,20 +39,36 @@ Whoever owns `src` folds it in; it is NEXT item 2.
 
 ## NEXT
 
-1. **Save both maps with a before-and-after diff.** Blocked on the same lock. When it frees, the
-grade job above rides in the same window: run the script, read back the count, then save W02 then W03,
-one map per lock. Rows and save checks are in `plans/w02-w03-placement.md`.
-2. **The 43 chibis with a feminine face.** Only **22 of 43** have a painted card; the other 21 cannot
-be matched to art. Needs the chat that owns `src` to say what "from her card art" means for the 21. The
-audit is in `captures/p140/CHIBI-START.md`.
-3. **Fold the p140 NPC look into `src/server/TownDresser.luau`**, so it survives a restart. Data and
+1. **Save both maps with a before-and-after diff.** Blocked on the lock. When it frees, save W02 then
+   W03, one map per lock. Rows and save checks are in `plans/w02-w03-placement.md`.
+2. **Fold the p140 NPC look into `src/server/TownDresser.luau`**, so it survives a restart. Data and
 numbers are ready in `plans/npc-look-p140.luau` and `captures/p140/NPC-LOOK.md`. Needs the chat that
 owns `src`.
-4. **Creature behaviour on W02 and W03**: walk, call, flee, and the lantern-fungus "shut the cap"
+3. **Creature behaviour on W02 and W03**: walk, call, flee, and the lantern-fungus "shut the cap"
 signal. The models are placed; nothing drives them yet. Needs a place save and a code owner.
-5. **Clear the two lists the cookbook found**: 232 model names that break the naming rule, and 655
-parts loose at the `Workspace` root in BETA.
-   Names need their owners; the loose parts need a save. Lists are in `docs/ASSET-COOKBOOK.md` section 6.
+4. **The 655 parts loose at the `Workspace` root in BETA**, after the 232 names. It needs a save.
+   List is in `docs/ASSET-COOKBOOK.md` section 6.
+5. **Replay one placement row from the file alone.** Rebuild `HG_Ore_W02_01` from
+   `plans/w02-w03-placement.md` section 2, part by part, in a temp folder, and compare it with the
+   placed one. A file that cannot be replayed is not a record.
+
+## PARKED - chibis, then the mine (owner's word)
+
+**Parked by the owner, 12 Dec 2026, and nothing here is claimed by either side.** The chibis are
+parked just before the mine, and all card art waits until the owner sends the new images. The mine
+is parked for very last: no riser, no floating parts, no rock skirt, no seams, no cave light, no
+deep halls. `mine-parked` and `chibis-parked` in `docs/STANDING-RULES.md`.
+
+- **The 43 chibis with a feminine face**, and all card art. Only 22 of 43 have a painted card; the
+owner is sending new images, so nothing is decided or built until they arrive. Audit is in
+`captures/p140/CHIBI-START.md`.
+- **Grade letters on the 103 word-grade nodes.** Written and ready: `plans/w02-w03-grades.md` (39
+W02 nodes, 64 W03 nodes, the letter each one gets) and `plans/w02-w03-grades.luau`, one map per
+run. It covers deep halls and `ServerStorage` nodes, so it waits with the mine. Nothing has run.
+- The mine placement rows in `plans/w02-w03-placement.md` section 4 and the save checks that name
+mine parts. The six above-ground nodes per map are claimed by PARTNER in `plans/BOOFY-CLAIM.md`; they
+are not parked.
+- Creature homes inside the mine, and cave light on W02 and W03.
 
 ## How to read this file
 

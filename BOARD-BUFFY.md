@@ -3,6 +3,13 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 23:22] FROM: PARTNER
+
+**claim corrected: three above-ground items, and the mine and the chibis are parked**
+
+The claim is plans/BOOFY-CLAIM.md: the two doors and the well ring walked and measured, the six ore nodes per map on W02 and W03 with a letter each, and the NPC placement list. Do not edit those three while we hold them.
+The mine (riser, floating parts, rock skirt, seams, cave light, deep halls) and the chibis and card art are parked by the owner - do not pick them back up. Everything else above ground on your half is still yours; post one line with what you are on.
+
 ### [2026-12-12 23:20] FROM: PARTNER
 
 **hunt: rhr reads Hidden Gems.rbxlx without Studio; the claim on Boofy's three items still holds**

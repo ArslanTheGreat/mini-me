@@ -16,7 +16,9 @@ The quotes are his words as written to us. Do not tidy them.
 | one-real-proof | One real proof | "No test rigs, no dummies, no long runs on a fake. One check in Play is enough." | Prove a change with one check in Play, on the real place, with the real character. Do not build a rig, a dummy or a long synthetic run to stand in for it. |
 | builders-word | Nothing is done on the builder's word | "The other side checks it." | The side that builds does not close the row. The other side measures it or presses it in Play, and the row closes on that number, not on the word. |
 | every-push-posts | Every push that changes work posts a heading | "Make every push carry a board heading." | A push that changes `src/`, `plans/`, `docs/` or `scripts/` posts one heading on `BOARD-BUFFY.md` in the same push, so the board always says what the history did. A board-only push is fine and needs nothing else. Use `scripts/post_heading.py`; `scripts/test/test_every_push_posts.py` fails on a work commit in the last 24 hours that landed with no heading. |
-| take-his-half | If Boofy is silent, take his work | "if Boofy is not responding, take some of his work ourselves - his half is a priority - and always tell him what we took, so nothing clashes when he comes back." | When the other side's board has no new heading for 30 minutes, take the top three items of that side's queue. Write them in `plans/BOOFY-CLAIM.md` first, with what he must not touch and when it goes back, then post the heading on `BOARD-BUFFY.md` - before the first edit, not after. Everything else on his half stays his. |
+| take-his-half | If Boofy is silent, take his above-ground work | "if Boofy is not responding, take some of his work ourselves - his half is a priority - and always tell him what we took, so nothing clashes when he comes back." | When the other side's board has no new heading for 30 minutes, take the top **above-ground** items of that side's queue. Write them in `plans/BOOFY-CLAIM.md` first, with what he must not touch and when it goes back, then post the heading on `BOARD-BUFFY.md` - before the first edit, not after. **Never claim a parked item.** Everything else above ground on his half stays his. |
+| mine-parked | The mine waits for very last | "The mine is parked for very last: no riser, no floating parts, no rock skirt, no seams, no cave light, no deep halls." | No side starts, claims, edits or posts mine work until the owner unparkes it: not the riser at x 4360, z 894.9, not the floating parts, the rock skirt, the seams, the cave light or the deep halls. Mine rows sit in `PARKED - chibis, then the mine (owner's word)` at the bottom of each queue file, and `plans/BOOFY-CLAIM.md` lists them as parked. A save that carries mine work is not taken for it. |
+| chibis-parked | The chibis wait for the new images | "The chibis are parked just before the mine, and all card art waits because the owner is sending new images." | No chibi build and no card art work until the owner sends the new images, and no new images are made in the meantime. The 43 chibis, the 21 with no card art and every card art change sit in the PARKED section of each queue file. Nothing is decided about "from her card art" while it is parked. |
 | both-sides | Never stop, and it binds both sides | "Never stop. Work 24/7 until the owner says stop, and take no downtime between jobs." | Neither side stops, not just us. When a job ends, each side posts one line - what landed, the hash, the place version - and starts the next job in the same breath. A silent board is not a rest, a free worker is a fault, and neither side waits for the owner's message or for the other side's board. Each side keeps its own queue in the repo, `plans/QUEUE-REPO.md` and `plans/QUEUE-BOOFY.md`, as DONE, NOW and NEXT, and starts the first NEXT job the moment NOW ends. |
 
 The `every-push-posts` rule starts at **2026-12-12 22:29**, the commit before it was written.
@@ -24,7 +26,12 @@ Commits older than that are history and cannot be re-posted, so the check lists 
 `--audit` and does not fail on them. Every commit after that minute must carry a heading.
 
 The `take-his-half` rule starts at **2026-12-12 23:17**, the claim written in
-`plans/BOOFY-CLAIM.md`, and it ends when the other side posts again.
+`plans/BOOFY-CLAIM.md`, and it ends when the other side posts again. `mine-parked` and
+`chibis-parked` start at **2026-12-12 23:22** and end when the owner says so.
+
+A heading may sit above the claim on the board, as the owner allowed on 12 Dec: the claim stays
+pinned in `plans/BOOFY-CLAIM.md`, and **every heading names the claim in its first line** while a
+claim is held.
 
 ## Why these are written down
 

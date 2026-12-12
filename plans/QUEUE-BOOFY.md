@@ -20,11 +20,12 @@ this file does not copy them. Never publish a place version. A save needs the lo
 | 2026-12-12 | Arrival spots and floor heights measured for both new maps, and six of the seven place-only debts paid |
 | 2026-12-12 | Shadow trim planned on the 96.06 MB shadowmap: `CastShadow` off small parts in `HG_Town_G0`, with the before and after render memory to be posted |
 
-**Held by PARTNER while your board is quiet:** the promenade riser at x 4360, z 894.9, the
-floating parts and the rock skirt under the mine entry plate. They are written in
-`plans/BOOFY-CLAIM.md` with what not to touch and when they come back. Do not edit those three
-while the claim holds; everything else on this list is still yours. Post one line with what you
-are on and we hand back anything you want.
+**Held by PARTNER while your board is quiet (above ground only):** the two doors and the well
+ring walked, the six ore nodes per map on W02 and W03, and the NPC placement list. They are
+written in `plans/BOOFY-CLAIM.md` with what not to touch and when they come back. The mine and
+the chibis are parked by the owner and nothing there is claimed by either side. Do not edit the
+three held items; everything else above ground on this list is still yours. Post one line with
+what you are on and we hand back anything you want.
 
 ## NOW
 
@@ -34,40 +35,46 @@ a real character and report stalls, climbs, jumps and clear height. Started 12 D
 
 ## NEXT
 
-1. **Walk the well ring and the mine mouth.** `Portal step` is 0.30 with no gap beside it, and the
-   mouth reads headroom 7.35. Walk north through the ring, then the whole entry stair: 18 steps at
-   1.01 rise / 2.00 run, then 14 at 1.14 / 2.00. Report stalls, climbs, jumps and headroom at three
-   points.
-2. **The ore grades: one line per node, the letter `I` to `V`.** 23 nodes after the keep and retire
-   lists, including W03, and each node's child `Trigger`. Say which letter the word `Star` becomes.
-3. **The promenade riser at x 4360, z 894.9.** (Claimed by PARTNER, `plans/BOOFY-CLAIM.md`.)
-   `HG_WellmouthWalkways.PromenadeRamp crossing.Solid
-   riser`, 309.4 x 12.0 x 3.3, rotated -0.262, bottom -11.93, crosses the shaft and stops a walk 7
-   steps into the mine. Reroute the crossing around the shaft, or reshape the riser so it bridges
-   the stair with 7.3 clear above it. Do not cut the town stair.
-4. **The NPC placement list, old and new coordinates.** Every NPC in the town and both new maps,
+1. **Walk the well ring.** (Claimed by PARTNER, `plans/BOOFY-CLAIM.md`.) `Portal step` is 0.30 with
+   no gap beside it. Walk north through the ring and report stalls, climbs, jumps and clear height.
+   The mine mouth walk is parked with the rest of the mine.
+2. **The ore grades: one line per node, the letter `I` to `V`.** (Claimed by PARTNER,
+   `plans/BOOFY-CLAIM.md`, above ground only: the six nodes per map.) 23 nodes after the keep and
+   retire lists, including W03, and each node's child `Trigger`. Say which letter `Star` becomes.
+3. **The NPC placement list, old and new coordinates.** (Claimed by PARTNER,
+   `plans/BOOFY-CLAIM.md`.) Every NPC in the town and both new maps,
    marked fine / badly placed / blocked against the five placement rules (3 studs off a path
    centreline, clear of doorways, stairs, seams and warp plates, 12 studs apart, facing the street,
    one per 120 sq studs), then moved and posted.
-5. **The floating parts, structure first.** (Claimed by PARTNER, `plans/BOOFY-CLAIM.md`.) The tier floors with 200 studs of nothing below them:
-   4380.0, -68.7, 1060.0; 4384.0, -30.5, 908.0; 4384.0, -68.7, 1028.0; 4396.0, -68.7, 1044.0. Then
-   the 17 floating lanterns (worst 4343.6, -95.4, 1158.0), the `Fill` at 4360.0, -94.2, 1140.0 and
-   the 383 trail parts.
 
 ## Later
 
 These start as NEXT empties, in this order:
 
-1. The rock skirt under the mine entry plate: the plate is solid rock but reads as a floor ending in
-   a thin dark seam. A skirt, not pillars. (Claimed by PARTNER, `plans/BOOFY-CLAIM.md`.)
-2. The 13 buried seams into a wall a player can stand at: 9 under their own tier or ledge floor
-   (`Seam_timber_2, 4, 6, 8, 102, 103, 104`, `Seam_vault_2`, `_12`), 2 under their own shards
-   (`_106`, `_108`), 1 under `Pack stone` (`_107`), 1 under `LedgeFloor` (`Seam_10`).
-3. `HG_DeepCavern`: 0 parts and five empty folders. It needs to be a hall.
-4. A way back up from the deep halls on W02 and W03. Both are drop-only, so a player who drops in is
-   stuck. No riser over 2, nothing overhead under 7.3.
-5. Creature homes: two spots with coordinates and a floor height for each of the four new creatures,
+1. Creature homes: two spots with coordinates and a floor height for each of the four new creatures,
    and `Humanoid`, `Animator` and `Animate` on every NPC placed.
+
+## PARKED - chibis, then the mine (owner's word)
+
+**The mine and the chibis are parked by the owner, and nothing here is claimed by either side.**
+The mine is parked for very last: no riser, no floating parts, no rock skirt, no seams, no cave
+light, no deep halls. The chibis are parked just before the mine, and all card art waits until the
+owner sends the new images. `mine-parked` and `chibis-parked` in `docs/STANDING-RULES.md`.
+
+- The mine mouth walk: the entry stair, 18 steps at 1.01 rise / 2.00 run then 14 at 1.14 / 2.00,
+  headroom 7.35 at the mouth.
+- The promenade riser at x 4360, z 894.9: `HG_WellmouthWalkways.PromenadeRamp crossing.Solid riser`,
+  309.4 x 12.0 x 3.3, rotated -0.262, bottom -11.93.
+- The floating parts: tier floors at 4380.0, -68.7, 1060.0; 4384.0, -30.5, 908.0; 4384.0, -68.7,
+  1028.0; 4396.0, -68.7, 1044.0; the 17 lanterns (worst 4343.6, -95.4, 1158.0); the `Fill` at
+  4360.0, -94.2, 1140.0; the 383 trail parts.
+- The rock skirt under the mine entry plate.
+- The 13 buried seams: 9 under their own tier or ledge floor (`Seam_timber_2, 4, 6, 8, 102, 103,
+  104`, `Seam_vault_2`, `_12`), 2 under their own shards (`_106`, `_108`), 1 under `Pack stone`
+  (`_107`), 1 under `LedgeFloor` (`Seam_10`).
+- `HG_DeepCavern`: 0 parts and five empty folders.
+- The ways back up from the deep halls on W02 and W03 (drop-only today).
+- The 43 chibis and all card art.
 
 ## How to read this file
 
