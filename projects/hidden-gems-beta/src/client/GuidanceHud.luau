@@ -130,7 +130,114 @@ for index = 1, 3 do
 	}
 end
 
--- 3. THE WORLD MARKER: a soft gold column and a ground ring, on this client only
+-- 3. THE FIELD GUIDE: a real open and close control. The button opens it, its CLOSE shuts it.
+-- The lines are plain play advice, and the three field tasks are added when the server runs them.
+local guideButton = Instance.new("TextButton")
+guideButton.Name = "GuideButton"
+guideButton.AnchorPoint = Vector2.new(0, 0)
+guideButton.Position = UDim2.fromOffset(12, 320)
+guideButton.Size = UDim2.fromOffset(150, 32)
+guideButton.BackgroundColor3 = Color3.fromRGB(58, 44, 22)
+guideButton.Text = "FIELD GUIDE"
+guideButton.Font = Enum.Font.GothamBold
+guideButton.TextSize = 15
+guideButton.TextColor3 = Color3.fromRGB(255, 232, 180)
+guideButton.Parent = gui
+corner(guideButton, 10)
+stroke(guideButton, 2, GOLD)
+
+local guidePanel = Instance.new("Frame")
+guidePanel.Name = "FieldGuide"
+guidePanel.Position = UDim2.fromOffset(12, 360)
+guidePanel.Size = UDim2.fromOffset(566, 250)
+guidePanel.BackgroundColor3 = INK
+guidePanel.BackgroundTransparency = 0.08
+guidePanel.Visible = false
+guidePanel.Parent = gui
+corner(guidePanel, 12)
+stroke(guidePanel, 3, GOLD)
+
+label(guidePanel, "Head", "FIELD GUIDE", UDim2.new(1, -28, 0, 24), UDim2.fromOffset(16, 8),
+	Enum.Font.GothamBlack, 17, GOLD)
+
+local guideLines = Instance.new("Frame")
+guideLines.Name = "Lines"
+guideLines.BackgroundTransparency = 1
+guideLines.Position = UDim2.fromOffset(16, 38)
+guideLines.Size = UDim2.new(1, -32, 0, 160)
+guideLines.Parent = guidePanel
+
+local guideClose = Instance.new("TextButton")
+guideClose.Name = "Close"
+guideClose.AnchorPoint = Vector2.new(0.5, 1)
+guideClose.Position = UDim2.new(0.5, 0, 1, -8)
+guideClose.Size = UDim2.fromOffset(110, 28)
+guideClose.BackgroundColor3 = Color3.fromRGB(40, 34, 26)
+guideClose.Text = "CLOSE"
+guideClose.Font = Enum.Font.GothamBold
+guideClose.TextSize = 14
+guideClose.TextColor3 = Color3.fromRGB(255, 232, 180)
+guideClose.Parent = guidePanel
+corner(guideClose, 8)
+stroke(guideClose, 1.5, GOLD)
+
+local GUIDE_LINES = {
+	"1. Swing at a seam three times to break it.",
+	"2. A revealed core: E cuts it for Shards, Q takes it whole.",
+	"3. The bench at the town centre cuts a core you carry.",
+	"4. Tools: BAG then TOOLS, or tap the tool in the row.",
+	"5. Cards come from bond. Cut, and the chip shows who is close.",
+}
+
+local function fillGuide()
+	for _, child in ipairs(guideLines:GetChildren()) do
+		child:Destroy()
+	end
+	local rows = {}
+	for index, text in ipairs(GUIDE_LINES) do
+		rows[index] = text
+	end
+	if player:GetAttribute("Q_Daily") == true then
+		for index = 1, 3 do
+			local task = player:GetAttribute("Q_D" .. index .. "_Text")
+			local prog = player:GetAttribute("Q_D" .. index .. "_Prog")
+			if type(task) == "string" and task ~= "" then
+				table.insert(rows, string.format("Field: %s %s", task, tostring(prog or "")))
+			end
+		end
+	end
+	for index, text in ipairs(rows) do
+		local line = Instance.new("TextLabel")
+		line.BackgroundTransparency = 1
+		line.Position = UDim2.fromOffset(0, (index - 1) * 26)
+		line.Size = UDim2.new(1, 0, 0, 24)
+		line.Font = Enum.Font.GothamMedium
+		line.TextSize = 15
+		line.TextXAlignment = Enum.TextXAlignment.Left
+		line.TextYAlignment = Enum.TextYAlignment.Center
+		line.TextColor3 = PALE
+		line.Text = text
+		line.Parent = guideLines
+	end
+end
+
+local function setGuide(open: boolean)
+	if open then
+		fillGuide()
+	end
+	guidePanel.Visible = open
+	gui:SetAttribute("FieldGuide", open)
+	print(string.format("[Guide] field guide %s", if open then "opened" else "closed"))
+end
+
+guideButton.Activated:Connect(function()
+	setGuide(not guidePanel.Visible)
+end)
+guideClose.Activated:Connect(function()
+	setGuide(false)
+end)
+
+-- 4. THE WORLD MARKER: a soft gold column and a ground ring, on this client only
 local marker = Instance.new("Folder")
 marker.Name = "GuideMarker"
 marker.Parent = workspace

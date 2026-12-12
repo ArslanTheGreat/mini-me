@@ -109,6 +109,15 @@ local function show(name, size)
 	return panel
 end
 
+-- keep the panel open and redraw it. show() toggles, so a redraw after a buy closed the shop by itself.
+local function refresh(name, size)
+	local panel = panelFor(name, size)
+	closeAll()
+	panel.Visible = true
+	openName = name
+	return panel
+end
+
 local function row(parent, y, height, label, note, action, tint)
 	local b = Instance.new("TextButton")
 	b.Name = label
@@ -197,8 +206,10 @@ local function drawGems()
 end
 
 -- ---------------------------------------------------------------- shop
-local function drawShop()
-	local panel = show("SHOP", Vector2.new(360, 340))
+-- drawShop(state) draws the answer it was given; with no answer it asks once. A buy hands over the same
+-- call's state, so the balance and the tier on screen come from the step that just happened.
+local function drawShop(stateOverride)
+	local panel = refresh("SHOP", Vector2.new(360, 380))
 	local body = clearBody(panel)
 	local remotes = ReplicatedStorage:FindFirstChild("ShopRemotes")
 	if not remotes then
@@ -207,31 +218,42 @@ local function drawShop()
 	end
 	local stateFn = remotes:FindFirstChild("State")
 	local buyFn = remotes:FindFirstChild("Buy")
-	local ok, state = pcall(function()
-		return stateFn:InvokeServer()
-	end)
-	if not ok or not state then
+	local state = stateOverride
+	if not state then
+		local ok, answer = pcall(function()
+			return stateFn:InvokeServer()
+		end)
+		if ok then
+			state = answer
+		end
+	end
+	if not state then
 		row(body, 0, 50, "Shop did not answer", "Try again in a moment", nil, Color3.fromRGB(200, 120, 120))
 		return panel
 	end
-	row(body, 0, 40, string.format("Shards: %d", state.shards or 0), "spend shards, not gems", nil,
+	local attributeShards = player:GetAttribute("BETA_Shards")
+	row(body, 0, 40, string.format("Shards: %d", state.profileShards or state.shards or 0),
+		string.format("attribute %s - spend shards, not gems", tostring(attributeShards)), nil,
 		Color3.fromRGB(140, 235, 200))
-	local y = 46
+	row(body, 46, 34, string.format("Pickaxe tier: %d of 5", state.pickAfter or state.pick or 1), "the blade changes", nil,
+		Color3.fromRGB(246, 240, 230))
+	local y = 86
 	for _, item in ipairs(state.items or {}) do
-		local b = row(body, y, 62, string.format("%s - %d shards", item.name, item.price), item.note,
+		row(body, y, 62, string.format("%s - %d shards", item.name, item.price), item.note,
 			function()
 				local bought = buyFn:InvokeServer(item.id)
 				if bought and bought.ok then
-					print(string.format("[Buttons] SHOP bought %s, shards now %d", item.name, bought.shards or -1))
-					drawShop()
+					print(string.format("[Buttons] SHOP bought %s, shards now %d, tier %d", item.name,
+						bought.profileShards or -1, bought.pickAfter or -1))
 				else
 					print(string.format("[Buttons] SHOP refused %s: %s", item.name, tostring(bought and bought.line)))
-					drawShop()
 				end
+				drawShop(bought)
 			end, item.canBuy and Color3.fromRGB(246, 240, 230) or Color3.fromRGB(150, 130, 110))
 		y += 68
 	end
-	print(string.format("[Buttons] SHOP opened: %d items, shards %d", #(state.items or {}), state.shards or 0))
+	print(string.format("[Buttons] SHOP drawn: %d items, shards %d, tier %d", #(state.items or {}),
+		state.profileShards or state.shards or 0, state.pickAfter or state.pick or 1))
 	return panel
 end
 
@@ -262,13 +284,18 @@ local function drawTools()
 			seen[id] = true
 			local inHand = tool.Parent == player.Character
 			row(body, y, 42, tool.Name, if inHand then "in the hand" else "tap to hold", function()
-				local char = player.Character
-				local humanoid = char and char:FindFirstChildOfClass("Humanoid")
-				if humanoid then
-					humanoid:EquipTool(tool)
-					print(string.format("[Buttons] TOOLS put %s in the hand", tool.Name))
-					task.delay(0.3, drawTools)
+				-- The server puts it in the hand: a client EquipTool on a row's old instance is dropped.
+				local remotes = ReplicatedStorage:FindFirstChild("ToolRemotes")
+				local equipFn = remotes and remotes:FindFirstChild("Equip")
+				if not equipFn then
+					print("[Buttons] TOOLS has no Equip remote")
+					return
 				end
+				local ok, line = pcall(function()
+					return equipFn:InvokeServer(id)
+				end)
+				print(string.format("[Buttons] TOOLS tap %s -> %s", id, if ok then tostring(line) else ("failed: " .. tostring(line))))
+				drawTools()
 			end, if inHand then Color3.fromRGB(140, 235, 200) else nil)
 			y += 48
 		end
@@ -325,7 +352,10 @@ local function bind(name, action)
 end
 
 bind("GEMS", drawGems)
-bind("SHOP", drawShop)
+-- Activated hands the handler an InputObject, so drawShop must be called with no answer, not with that object.
+bind("SHOP", function()
+	drawShop(nil)
+end)
 
 -- PARTY and MAP have no system behind them yet. They say so and look switched off.
 disable("PARTY", "PARTY - SOON")

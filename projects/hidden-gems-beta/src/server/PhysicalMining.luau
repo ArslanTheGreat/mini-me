@@ -174,10 +174,45 @@ local function collapse(seam: Model, tier: string, rank: Color3)
 	end
 end
 
--- the gem core: it pops out, glows in the rank colour, and a touch picks it up
-local function popCore(seam: Model, player: Player, tier: string)
+-- the gem core: it pops out, glows in the rank colour, and it carries a cut prompt and a take prompt
+-- Pass 128: a revealed core is a choice. E cuts it for Shards now, Q takes the whole core for the bench.
+local TIER_KIND = { timber = "tier1", village = "tier1", dark = "seam", vault = "tier2" }
+
+-- The Shards a loose core pays, read from the same Config table the Cutting House reads.
+local function payLooseCore(player: Player, row): (boolean, string)
+	local shards, glimmer = nil, 0
+	pcall(function()
+		local CuttingHouse = require(script.Parent:WaitForChild("CuttingHouse"))
+		shards, glimmer = CuttingHouse.rateFor(row)
+	end)
+	if not shards then
+		return false, "no Config rate for this core"
+	end
+	local Wallet = require(script.Parent:WaitForChild("Wallet"))
+	local paid, balance = Wallet.add(player, "shards", shards, "cut " .. tostring(row.label))
+	if not paid then
+		return false, "the wallet refused the cut"
+	end
+	if glimmer > 0 then
+		Wallet.add(player, "glimmer", glimmer, "cut seam " .. tostring(row.label))
+	end
+	local line = string.format("Cut %s: +%d Shards, %d in the wallet", tostring(row.gradeName), shards, balance)
+	return true, line
+end
+
+-- One revealed core at a spot. Both prompts ride on the part: E cuts, Q takes.
+local function spawnCore(at: CFrame, player: Player, tier: string)
 	local rank = RANK[TIER_RANK[tier] or "C"]
-	local pivot = seam:GetPivot()
+	local kind = TIER_KIND[tier] or "tier1"
+	local row = nil
+	pcall(function()
+		local SharedMining = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Mining"))
+		row = SharedMining.makeCore(kind, math.random(), math.random())
+	end)
+	if not row then
+		row = { tier = if kind == "tier2" then 2 else 1, gradeName = "I", fromKind = kind, label = tier .. " core" }
+	end
+
 	local core = Instance.new("Part")
 	core.Name = "GemCore"
 	core.Size = Vector3.new(1.2, 1.2, 1.2)
@@ -187,13 +222,12 @@ local function popCore(seam: Model, player: Player, tier: string)
 	core.Anchored = true
 	core.CanCollide = false
 	core.CanQuery = false
-	local from = pivot * CFrame.new(0, 0.5, 1.2)
-	core.CFrame = from
+	core.CFrame = at
 	core.Parent = workspace:FindFirstChild("VillageCavern") or workspace
 	-- it hops out and stays where it lands, so a player can walk onto it
 	core:SetAttribute("Landing", true)
 	TweenService:Create(core, TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-		CFrame = from * CFrame.new(0, 1.6, 1.4),
+		CFrame = at * CFrame.new(0, 1.6, 1.4),
 	}):Play()
 	task.delay(0.5, function()
 		if core.Parent then
@@ -213,6 +247,51 @@ local function popCore(seam: Model, player: Player, tier: string)
 	h.Parent = core
 
 	local taken = false
+
+	local cutPrompt = Instance.new("ProximityPrompt")
+	cutPrompt.Name = "CutPrompt"
+	cutPrompt.ActionText = "Cut core"
+	cutPrompt.ObjectText = "Loose core"
+	cutPrompt.KeyboardKeyCode = Enum.KeyCode.E
+	cutPrompt.HoldDuration = 0.35
+	cutPrompt.MaxActivationDistance = 12
+	cutPrompt.RequiresLineOfSight = false
+	cutPrompt.Parent = core
+
+	local takePrompt = Instance.new("ProximityPrompt")
+	takePrompt.Name = "TakePrompt"
+	takePrompt.ActionText = "Take core"
+	takePrompt.ObjectText = "Loose core"
+	takePrompt.KeyboardKeyCode = Enum.KeyCode.Q
+	takePrompt.HoldDuration = 0
+	takePrompt.MaxActivationDistance = 12
+	takePrompt.RequiresLineOfSight = false
+	takePrompt.Parent = core
+
+	cutPrompt.Triggered:Connect(function(who)
+		if taken then return end
+		taken = true
+		local okCut, line = payLooseCore(who, row)
+		if not okCut then
+			print(string.format("[Mining] cut prompt refused for %s: %s", who.Name, line))
+			return
+		end
+		who:SetAttribute("BETA_Toast", line)
+		print(string.format("[Mining] cut prompt fired by %s: %s", who.Name, line))
+		core:Destroy()
+	end)
+
+	takePrompt.Triggered:Connect(function(who)
+		if taken then return end
+		taken = true
+		local Mining = require(script.Parent:WaitForChild("MiningService"))
+		local held = Mining.addCores(who, row)
+		local line = string.format("Took %s, %d cores in the bag", tostring(row.label), held)
+		who:SetAttribute("BETA_Toast", line)
+		print(string.format("[Mining] take prompt fired by %s: %s", who.Name, line))
+		core:Destroy()
+	end)
+
 	core.Touched:Connect(function(other)
 		if taken then return end
 		local ch = other:FindFirstAncestorOfClass("Model")
@@ -235,12 +314,30 @@ local function popCore(seam: Model, player: Player, tier: string)
 			core:Destroy()
 		end
 	end)
+	return core, row
+end
+
+local function popCore(seam: Model, player: Player, tier: string)
+	local pivot = seam:GetPivot()
+	local core = spawnCore(pivot * CFrame.new(0, 0.5, 1.2), player, tier)
 	local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
 	local pop = remotes and remotes:FindFirstChild("CorePop")
 	if pop then
-		pop:FireAllClients(pivot.Position, rank)
+		pop:FireAllClients(pivot.Position, RANK[TIER_RANK[tier] or "C"])
 	end
-	print("[Mining] core pops out for " .. player.Name)
+	print("[Mining] core pops out for " .. player.Name .. ", cut prompt E, take prompt Q, " .. core.Name)
+end
+
+-- Play hook: reveal one loose core a few steps in front of the player, so the two prompts can be pressed.
+function PhysicalMining.looseCore(player: Player, tier: string?)
+	local ch = player.Character
+	local root = ch and ch:FindFirstChild("HumanoidRootPart")
+	if not root then
+		return false, "no root"
+	end
+	local at = (root :: BasePart).CFrame * CFrame.new(0, -2.4, -5)
+	local core = spawnCore(at, player, if type(tier) == "string" then tier else "timber")
+	return true, core.Name
 end
 
 local function nearestSeam(player: Player, dir: Vector3): (Model?, number)

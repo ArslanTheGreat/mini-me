@@ -71,6 +71,9 @@ function Shop.state(player)
 		glimmer = wallet.glimmer or 0,
 		lumen = wallet.lumen or 0,
 		pick = tonumber(player:GetAttribute("BETA_Pick")) or 1,
+		-- Pass 128: both balances together, so the panel can show that the attribute and the profile agree
+		attributeShards = tonumber(player:GetAttribute("BETA_Shards")),
+		profileShards = wallet.shards or 0,
 	}
 end
 
@@ -96,9 +99,15 @@ function Shop.buy(player, id)
 	end
 	Save().save(player)
 	print(string.format("[Shop] %s bought %s for %d %s, wallet %d", player.Name, item.name, item.price, item.kind, balance))
+	-- Pass 128: one step, one answer. The spend, the attribute push, the tier and the save all land before
+	-- the state is read, so the panel that draws this answer shows the new balance and the new tier together.
 	local state = Shop.state(player)
 	state.ok = true
 	state.line = string.format("bought %s", item.name)
+	state.pickAfter = tonumber(player:GetAttribute("BETA_Pick")) or 1
+	state.attributeAfter = tonumber(player:GetAttribute("BETA_Shards"))
+	print(string.format("[Shop] after %s: profile shards %d, attribute shards %s, pick %d", item.name,
+		state.profileShards, tostring(state.attributeAfter), state.pickAfter))
 	return state
 end
 

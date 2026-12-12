@@ -256,6 +256,34 @@ function ToolOwn.equipped(player, id)
 	return nil
 end
 
+-- Pass 128: the tool row asks the server to put a tool in the hand. A client-side EquipTool call is dropped
+-- when the row holds an instance the owner has already replaced, so the owner of the tools does the equipping.
+function ToolOwn.equip(player, id): string
+	local char = player.Character
+	local humanoid = char and char:FindFirstChildOfClass("Humanoid")
+	if not humanoid then
+		return "no humanoid"
+	end
+	local tool = findOne(player, id)
+	if not tool then
+		ToolOwn.sync(player)
+		tool = findOne(player, id)
+	end
+	if not tool then
+		print(string.format("[ToolOwn] %s equip %s -> no tool", player.Name, tostring(id)))
+		return "no tool " .. tostring(id)
+	end
+	if tool.Parent ~= char then
+		humanoid:UnequipTools()
+		humanoid:EquipTool(tool)
+	end
+	task.wait(0.05)
+	local hand = ToolOwn.equipped(player, id)
+	local line = if hand then ("in hand " .. hand.Name) else "not in the hand"
+	print(string.format("[ToolOwn] %s equip %s -> %s", player.Name, tostring(id), line))
+	return line
+end
+
 local started = false
 
 function ToolOwn.start()
@@ -263,6 +291,21 @@ function ToolOwn.start()
 		return "ToolOwn already started"
 	end
 	started = true
+
+	-- the tool row's remote, made on boot so the client finds it the first time
+	local remotes = ReplicatedStorage:FindFirstChild("ToolRemotes")
+	if remotes then
+		remotes:Destroy()
+	end
+	remotes = Instance.new("Folder")
+	remotes.Name = "ToolRemotes"
+	remotes.Parent = ReplicatedStorage
+	local equipFn = Instance.new("RemoteFunction")
+	equipFn.Name = "Equip"
+	equipFn.Parent = remotes
+	equipFn.OnServerInvoke = function(player, id)
+		return ToolOwn.equip(player, tostring(id))
+	end
 
 	ToolOwn.sanitizeStarterPack()
 
@@ -288,7 +331,7 @@ function ToolOwn.start()
 	end
 	Players.PlayerAdded:Connect(hook)
 
-	print("[ToolOwn] ready: " .. table.concat(Tools.IDS, ", "))
+	print("[ToolOwn] ready: " .. table.concat(Tools.IDS, ", ") .. ", equip remote up")
 	return "ToolOwn ready"
 end
 
