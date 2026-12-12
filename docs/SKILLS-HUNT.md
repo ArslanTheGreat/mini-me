@@ -164,7 +164,8 @@ given in an importer.
 
 - **No place-file reader passed.** Every usable `.rbxlx` reader is MPL (`rojo`, `rbxlx-to-rojo`),
   archived (`remodel`), too old (`rbxmk`), a library with no CLI (`rbx-dom`, `Roblox-File-Format`),
-  or needs a Roblox API key to be useful. This stays open.
+  or needs a Roblox API key to be useful. This stays open. `rbxmk` was rejected only on staleness,
+  not on quality, and the next time we need a place-file reader it is the first one to re-check.
 - **The decimated meshes were not imported into Studio.** The triangle and byte counts are real; what
   Roblox does with a quantised GLB is not checked, and `KHR_mesh_quantization` may be ignored or
   rejected. A Studio import is the next proof.

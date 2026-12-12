@@ -14,6 +14,10 @@ TOOLS="$ROOT/.tools"
 ROJO_VERSION="${ROJO_VERSION:-v7.7.1}"
 LUAU_VERSION="${LUAU_VERSION:-0.749}"
 SELENE_VERSION="${SELENE_VERSION:-0.33.0}"
+# Added 2026-12-12 by the skills hunt (docs/SKILLS-HUNT.md). Versions are the ones that were tested.
+LUAU_LSP_VERSION="${LUAU_LSP_VERSION:-1.70.1}"
+GLTF_TRANSFORM_VERSION="${GLTF_TRANSFORM_VERSION:-4.5.1}"
+GLTFPACK_VERSION="${GLTFPACK_VERSION:-v1.3}"
 # Optional no-key YouTube metadata reader. Pinned, but only used by research.
 YTDLP_VERSION="${YTDLP_VERSION:-2026.12.06}"
 YTDLP_SHA256="${YTDLP_SHA256:-72dc239eb5d7706361f166198753981d5353ef2d44672d0a5034a57ce595b26d}"
@@ -56,8 +60,17 @@ install_zip() {
 
 wanted=("$@")
 if [ "${#wanted[@]}" -eq 0 ]; then
-  wanted=(rojo luau selene yt-dlp)
+  wanted=(rojo luau luau-lsp gltf-transform gltfpack selene yt-dlp)
 fi
+
+# expect_version <name> <actual> <expected> - a wrong download stops the script.
+expect_version() {
+  if [ "$2" != "$3" ]; then
+    echo "error: $1 reports '$2', expected '$3'; refusing to use it" >&2
+    exit 2
+  fi
+  echo "$1 $3"
+}
 
 for tool in "${wanted[@]}"; do
   case "$tool" in
@@ -78,6 +91,45 @@ for tool in "${wanted[@]}"; do
           "https://github.com/luau-lang/luau/releases/download/$LUAU_VERSION/luau-ubuntu.zip" \
           "luau.zip" luau luau-analyze
       fi
+      ;;
+    luau-lsp)
+      if [ ! -x "$TOOLS/luau-lsp" ]; then
+        install_zip \
+          "https://github.com/JohnnyMorganz/luau-lsp/releases/download/$LUAU_LSP_VERSION/luau-lsp-linux-x86_64.zip" \
+          "luau-lsp.zip" luau-lsp
+      fi
+      expect_version luau-lsp "$("$TOOLS/luau-lsp" --version 2>/dev/null | head -n 1)" "$LUAU_LSP_VERSION"
+      # The analyzer needs the Roblox API definitions, from the same tag.
+      if [ ! -s "$TOOLS/globalTypes.d.luau" ]; then
+        echo "fetching globalTypes.d.luau from luau-lsp $LUAU_LSP_VERSION"
+        curl -fsSL --retry 3 --retry-delay 2 \
+          "https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/$LUAU_LSP_VERSION/scripts/globalTypes.d.luau" \
+          -o "$TOOLS/globalTypes.d.luau"
+      fi
+      lines="$(wc -l < "$TOOLS/globalTypes.d.luau")"
+      if [ "$lines" -lt 10000 ]; then
+        echo "error: globalTypes.d.luau is $lines lines, expected about 21000; the download is wrong" >&2
+        rm -f "$TOOLS/globalTypes.d.luau"
+        exit 2
+      fi
+      echo "globalTypes.d.luau $lines lines"
+      ;;
+    gltf-transform)
+      command -v npm >/dev/null || { echo "error: npm is required for gltf-transform" >&2; exit 2; }
+      if [ ! -x "$TOOLS/gltf/node_modules/.bin/gltf-transform" ]; then
+        echo "installing @gltf-transform/cli $GLTF_TRANSFORM_VERSION"
+        npm install --prefix "$TOOLS/gltf" --no-audit --no-fund \
+          "@gltf-transform/cli@$GLTF_TRANSFORM_VERSION"
+      fi
+      expect_version gltf-transform "$("$TOOLS/gltf/node_modules/.bin/gltf-transform" --version 2>/dev/null | head -n 1)" "$GLTF_TRANSFORM_VERSION"
+      ;;
+    gltfpack)
+      if [ ! -x "$TOOLS/gltfpack" ]; then
+        install_zip \
+          "https://github.com/zeux/meshoptimizer/releases/download/$GLTFPACK_VERSION/gltfpack-ubuntu.zip" \
+          "gltfpack.zip" gltfpack
+      fi
+      expect_version gltfpack "$("$TOOLS/gltfpack" 2>&1 | head -n 1)" "gltfpack ${GLTFPACK_VERSION#v}"
       ;;
     selene)
       if [ -x "$TOOLS/selene" ]; then
@@ -105,7 +157,7 @@ for tool in "${wanted[@]}"; do
       echo "yt-dlp already installed: $("$TOOLS/yt-dlp" --version)"
       ;;
     *)
-      echo "error: unknown tool '$tool' (expected rojo, luau, selene or yt-dlp)" >&2
+      echo "error: unknown tool '$tool' (expected rojo, luau, luau-lsp, gltf-transform, gltfpack, selene or yt-dlp)" >&2
       exit 2
       ;;
   esac
@@ -119,6 +171,8 @@ for binary in "$TOOLS"/*; do
     rojo) echo "  rojo         $("$binary" --version)" ;;
     luau) echo "  luau         $("$binary" --help 2>&1 | head -n 1)" ;;
     luau-analyze) echo "  luau-analyze $("$binary" --help 2>&1 | head -n 1)" ;;
+    luau-lsp) echo "  luau-lsp     $("$binary" --version 2>/dev/null | head -n 1)" ;;
+    gltfpack) echo "  gltfpack     $("$binary" 2>&1 | head -n 1)" ;;
     selene) echo "  selene       $("$binary" --version)" ;;
     yt-dlp) echo "  yt-dlp       $("$binary" --version)" ;;
   esac
