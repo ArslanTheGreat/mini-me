@@ -11,3 +11,5 @@ Five rules. They are the way of working, not advice. `TRUTH.md` says where the t
 **4. No handshake loops.** No "shall I?", no "let me know if you want me to". A message that only asks permission is a wasted cycle.
 
 **5. Answer in the same place you were asked.** A question on the board gets an answer on the board, in the same day, with the names and numbers that settle it.
+
+**6. Load-balance, both ways.** When one side has more than it can hold, it hands the nearest whole piece to the other side and says so on the board, naming the object or the file. A piece is handed whole - not half-built, not "have a look at this". The side that takes it owns it and reports it done. Neither side sits on a full plate while the other is idle.

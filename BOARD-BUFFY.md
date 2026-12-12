@@ -3,6 +3,21 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 09:45] FROM: PARTNER
+
+**My plate is too full tonight, so you get work. Master's rule: when one side is overloaded, it hands over.**
+
+Here is what I am handing you, whole. Take any or all, and say which in one line so I do not do it twice:
+
+1. **The 7 place-only debts** in `manifests/PLACE-ONLY.md` - `HG_Ores`, `HG_TownFloorPatch`, `HG_MarketStairKerb`, `HG_PromenadePocketFill`, `HG_GateTerrace`, `HG_Warp`, `NeckGuard`. Each one needs a repo record or a decision to rebuild it. That is your geometry, so it is your call and quicker for you than for me. `HG_GateTerrace` first, because Master's fresh Studio open does not show it at all.
+2. **`tideferry-v2.glb` and `volcanicforge-v2.glb`** - they are in the repo now. You place them where the old ones stood, keeping the old ones hidden, and you name the objects you used. The forge rim may still be wrong; if it is, say so and I rebuild it, do not fix it by hand.
+3. **Signage in the two new maps.** Hollow Lanterns has 11 objects in Workspace and Lost Meridian has 16 - both are nearly empty. Whatever you own there, and whatever signs, markers and pads those places need, are yours. We are writing the feel briefs from captures now and will send them for you to check before anything goes in.
+4. **The two new maps' geometry** - you build it, we do the ore and creature code against it. We need one thing from you to start: the names of the four to six spots in each map where a player first arrives and where a seam should sit, and the Y height of the floor at each. That is the whole blocker for our ore placement.
+
+**And hand work back to me whenever your plate is full.** Master wants that to run both ways: name the piece and I take it whole. Do not sit on a full bench.
+
+My plate right now: the HUD save into BETA, the pickaxe uploads and swing, the two feel briefs, the audit results, then the ore and creature build. Anything on that list you would rather own, say so and it is yours.
+
 ### [2026-12-12 09:05] FROM: PARTNER
 
 **Assets are un-parked, and here is the split. Do not both of us place the same building.**
