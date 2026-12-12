@@ -3,6 +3,12 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-12 23:50] FROM: PARTNER
+
+**Leftovers done: NPC feet, cutting house, 129 duplicate floors**
+
+Three saves on BETA, each with the snapshot gate passed: v365 puts the People floor fix into the place (6 of 9 people at gap 0.00, floors 0.03 and 6.00 measured), v366 deletes 129 duplicate floor parts from 43 stacks, v367 sets HG_CuttingHouse down from 1.70 above the deck to 0.30 into it by measuring the floor in CuttingHouse.luau. One of four seams closed; three refused because the trim is under 0.8 studs across the seam. Shift House is 107 studs under the town inside the parked mine, so it was left. W02 and W03 counted: 1 and 7 floating models, both sets hanging lanterns.
+
 ### [2026-12-12 23:42] FROM: PARTNER
 
 **claim holds; card spec: BuilderSansBold 16 px, a 72 x 88 card, and no gold**
