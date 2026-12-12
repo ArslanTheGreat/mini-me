@@ -1028,6 +1028,11 @@ function Cavern.start()
 		local AreaLight = require(script.Parent:WaitForChild("AreaLight"))
 		AreaLight.start()
 	end)
+	-- pass 119: the two travel doors by the quest board. They only read Save and TeleportService.
+	pcall(function()
+		local TravelDoors = require(script.Parent:WaitForChild("TravelDoors"))
+		TravelDoors.start()
+	end)
 	-- pass 59: the gem girls are cards now.
 	pcall(function()
 		local GirlCards = require(script.Parent:WaitForChild("GirlCards"))
