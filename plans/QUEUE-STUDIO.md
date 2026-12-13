@@ -26,24 +26,25 @@ job; no test rigs counted as proof. The owner's standing rules are one row each 
 
 ## NOW
 
-**Lanterns, seams and flicker are done for this pass (pass 144: W02 v29, W03 v34, BETA v371).** The
-numbers are in `captures/p144/LANTERNS-SEAMS-FLICKER.md`.
+**Pass 145 (BETA v373, W03 v35) closed the nine flicker pairs, the shopfront plane and the architrave
+question.** Numbers: `captures/p145/FLICKER-ARCHITRAVES-SHOPFRONT.md`.
 
-Done. The float rule no longer measures a hanging lamp against the ground: `LanternHang_*` chains grow
-to their ceiling (W03: 3 chains, gaps 0.00 at −174.00, −64.00, −64.00), and standing lanterns are set
-down by up to 3 studs (W03: 22; W02: 7). Flicker has a stated test and **128 parts were lifted by
-0.02** in the saved place; 9 pairs and 50 architraves were left because the rule cannot close them.
-`Shift House` went 8 seams to 10 on an unmeasured pass, was restored to **6**, and every further move
-is refused. `HG_CuttingHouse` keeps its 4 seams.
+Done. The 9 flicker pairs are named and lifted 0.02; the test now finds **3** left. The Shift House
+plane never moved — my parts did — and they are back at their pre-144 faces: seams **6 → 4**, gaps
+0.215 and 0.225 over two windows. The 10 W03 architraves are measured at 26.6–42.0 studs above any
+support and 32.0 above the roof, so every move is refused and they are left. The 4 cutting-house seams
+took a 0.02 nudge each (step 5.6 mm, invisible) and keep a 0.18–0.73 gap. W02: 0 flicker pairs, 318
+strict seam pairs, mostly mushroom gills.
 
 Next, in this order:
 
-1. **The 9 flicker pairs and the 50 architraves** of W03: name each one and decide seat or delete.
-2. **`Shift House`'s shopfront plane** is 0.435 behind its mullion. That is a builder number, not a
-   nudge: find the builder and set the plane.
-3. **`HG_CuttingHouse`'s 4 seams** in `CuttingHouse.luau`, at the offsets that make them.
+1. **The 3 flicker pairs left** and the 3 W02 pieces with no floor under them.
+2. **W03's colonnade**: 10 architraves 26.6–42.0 studs above their columns. This is a builder job —
+   find the builder and set the column height or the architrave height.
+3. **`HG_CuttingHouse`'s 4 seams** in `CuttingHouse.luau`: the plinth/bench 0.450, leg/tray 0.350,
+   anvil/block 0.750, block/tray 0.200 — the offsets that make them.
 
-Card work is item 4 and **waits for the desk spec** (72 x 88, 16 px name). Do not start it.
+Card work and the bag belong to the build side this pass: do not touch them.
 
 Then the 232 model names in NEXT 1.
 
