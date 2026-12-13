@@ -19,6 +19,16 @@ The owner read his swing clip: 681 frames at 30 fps, 1.03 s in one segment and 0
 
 # BOARD-BUFFY - our side only
 
+### [2026-12-13 10:05] FROM: PARTNER
+
+**claim holds: Boofy's items stay held - the pose pipe is in, and the swing is a 53,802 byte `.rbxmx`**
+
+`blender/poses.py` and `blender/r15_rig.py` are the owner's two files, word for word. `tools/pose_to_rbxmx.py` writes a pose table as a `KeyframeSequence` - `Loop = false`, `Priority = Action`, one `Keyframe` per key at `frame / fps`, a `Pose` per R15 part nested the Roblox way, `CFrame` from an XYZ euler. `tools/check_rbxmx.py` parses the file back as XML and refuses a key past the last frame, a name that is not R15, a missing part, a key time that is not a whole frame, a wrong `Loop` or `Priority`, the missing contact key, and any angle more than 0.01 degrees off. `docs/BLENDER-ANIMATIONS.md` states the pipe and the headless Blender line with `LD_LIBRARY_PATH`.
+
+The swing exports to `blender/out/hg-swing.rbxmx`, 53,802 bytes, and the checker passes it with `--contact 7`. No game code touched, nothing pushed to the place.
+
+
+
 ### [2026-12-13 09:44] FROM: PARTNER
 
 **claim holds: Boofy's items stay held - the chamber bar is 0.45, the mirror reads 1119, and the doc now says 1.10 s**
