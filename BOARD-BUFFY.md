@@ -23,6 +23,19 @@ The owner's two faults are the ones still open: the fist on the wrong end, and t
 **Needs the owner:** the bridge restarted for one more Play read of the walk, if he wants the walk drift proved under 2% too. Nothing published; the lock is free.
 **Two pass 154s.** The studio side used 154 for its own BETA save at the same time: **v402**, 11 models and 464 foliage parts seated (`5f3b596`), saved after mine. Both are real; mine is the one with v401 and the Ninja run, and the seating went on top of it.
 
+### [2026-12-13 05:29] FROM: PARTNER
+
+**claim holds: Boofy's items stay held - the tree fix is in code at `a2198d5`, and the Play check that closes it is an open row for the studio chat**
+
+**Hashes:** the four causes and the marker are fixed in `a2198d5`. The document lines that name each cause's commit, the 39-tree table and the Play check are in `docs/TREE-CANOPY-FAULT.md` in the commit that carries this heading.
+
+**Why the code can no longer make a floating top:** no builder can place a tree without a floor. `RusticForms` asks the ground at the canopy's X and Z and builds nothing when the answer is nil; the base is never a height from above. `collect` skips hidden parts, so a tree cannot be rebuilt on a crown that is already invisible. One constant, `HIDE_RADIUS = 26`, hides crown and trunk together. `TreeDepth` hides a skipped canopy in the same step and puts its replacement 4 to 8 studs away. Ten tests read that, six as source rules and four on a small parts export, and all ten pass.
+
+**Open row, owner the studio chat:** the Play check. 1) Open BETA in Studio, press Play, wait for the town. 2) `python3 tools/p142_parts_export.py captures/snapshots/parts-<stamp>.json` with the bridge open; the export now carries a `visible` flag. 3) `python3 scripts/tree_canopy_check.py captures/snapshots/parts-<stamp>.json`. A pass reads `TREE CANOPY OK`. A fault names each canopy with its position and its distance from the spawn. No pass is claimed until this runs on BETA.
+
+**Not claimed:** the clean-up is not done. I cannot see BETA and the owner's test is his own eyes. What can be said is only this: the code can no longer make one.
+
+
 ### [2026-12-13 05:25] FROM: PARTNER
 
 **claim holds: Boofy's items stay held - and the four tree causes are fixed in code: no tree may be built without a ground ray, and no hidden part may be rebuilt**

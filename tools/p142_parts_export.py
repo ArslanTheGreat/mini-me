@@ -23,7 +23,7 @@ import beta_push  # noqa: E402
 CHUNK = 600
 
 # The bridge cuts a returned string at about 100 KB, so a row is five fields in one line, not JSON:
-#   path|name|x,y,z|sx,sy,sz
+#   path|name|x,y,z|sx,sy,sz|visible   (1 = transparency under 1)
 TEMPLATE = """local START = %d
 local COUNT = %d
 local rows = {}
@@ -38,8 +38,8 @@ for _, d in ipairs(workspace:GetDescendants()) do
 		if seen[path] > 1 then
 			path = path .. "#" .. tostring(seen[path])
 		end
-		table.insert(rows, string.format("%%s|%%s|%%.3f,%%.3f,%%.3f|%%.3f,%%.3f,%%.3f",
-			path, d.Name, p.X, p.Y, p.Z, s.X, s.Y, s.Z))
+		table.insert(rows, string.format("%%s|%%s|%%.3f,%%.3f,%%.3f|%%.3f,%%.3f,%%.3f|%%d",
+			path, d.Name, p.X, p.Y, p.Z, s.X, s.Y, s.Z, (d.Transparency < 1) and 1 or 0))
 	end
 end
 local total = #rows
@@ -58,12 +58,14 @@ def chunk(start: int) -> tuple[int, list[dict]]:
     for line in payload.splitlines():
         if not line.strip():
             continue
-        path, name, pos, size = line.split("|")
+        fields = line.split("|")
+        path, name, pos, size = fields[:4]
         rows.append({
             "path": path,
             "name": name,
             "pos": [float(x) for x in pos.split(",")],
             "size": [float(x) for x in size.split(",")],
+            "visible": len(fields) < 5 or fields[4].strip() != "0",
         })
     return total, rows
 

@@ -6,7 +6,10 @@ test the studio chat runs on one Play parts export.
 """
 from __future__ import annotations
 
+import json
 import re
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -82,6 +85,41 @@ class SkipTest(unittest.TestCase):
         source = text(DEPTH)
         self.assertIn("ipairs({ 4, 6, 8 })", source,
                       "a replacement may still grow 44 studs away from the skipped spot")
+
+
+class DumpTest(unittest.TestCase):
+    """The Play check itself: the owner's rule, on a small export."""
+
+    def run_check(self, rows: list[dict]) -> int:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import tree_canopy_check
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "parts.json"
+            path.write_text(json.dumps({"parts": rows}), encoding="utf-8")
+            parts = tree_canopy_check.read(path)
+        self.found = tree_canopy_check.faults(parts)
+        return 1 if self.found else 0
+
+    def row(self, name: str, y: float, visible: bool = True, x: float = 4010.0) -> dict:
+        return {"path": "Workspace.HG_TreeDepth." + name, "name": name,
+                "pos": [x, y, 812.0], "size": [12.0, 10.0, 12.0], "visible": visible}
+
+    def test_a_tree_standing_on_its_trunk_passes(self) -> None:
+        rows = [self.row("Tree trunk", 10.0), self.row("Canopy mid", 25.0), self.row("TreeSpot", 43.0)]
+        self.assertEqual(0, self.run_check(rows))
+
+    def test_a_canopy_with_no_trunk_fails_and_is_named(self) -> None:
+        rows = [self.row("Canopy mid", 25.0)]
+        self.assertEqual(1, self.run_check(rows))
+        self.assertIn("Canopy mid", self.found[0])
+
+    def test_a_hidden_canopy_is_not_counted(self) -> None:
+        rows = [self.row("Canopy mid", 25.0, visible=False)]
+        self.assertEqual(0, self.run_check(rows))
+
+    def test_a_canopy_out_past_200_studs_is_not_counted(self) -> None:
+        rows = [self.row("Canopy mid", 25.0, x=4300.0)]
+        self.assertEqual(0, self.run_check(rows))
 
 
 if __name__ == "__main__":
