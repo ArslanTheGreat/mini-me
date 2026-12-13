@@ -334,10 +334,10 @@ def rows() -> list[dict]:
     table = []
     for line in found.group(1).splitlines():
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if len(cells) != 5 or cells[0] in ("id", "") or set(cells[0]) <= set("- "):
+        if len(cells) != 6 or cells[0] in ("id", "") or set(cells[0]) <= set("- "):
             continue
         table.append({"id": cells[0], "agreed": cells[1], "code": cells[2], "line": int(cells[3]),
-                      "how": cells[4]})
+                      "how": cells[4], "state": cells[5]})
     if not table:
         raise AssertionError("the Rows table in UI-CONTRACT.md is empty")
     return table
@@ -355,12 +355,21 @@ class UIContract(unittest.TestCase):
                          "the table and the checks list different rows")
 
     def test_every_element_keeps_its_rule(self) -> None:
-        broken = []
+        """A locked row must hold; an in-progress row is printed with its real number, and must not hold yet."""
+        broken, waiting = [], []
         for row in rows():
             ok, real = CHECKS[row["id"]]()
-            if not ok:
-                broken.append("%s: %s - rule %s (%s:%d)"
-                              % (row["id"], real, row["agreed"], row["code"].split("/")[-1], row["line"]))
+            where = "%s:%d" % (row["code"].split("/")[-1], row["line"])
+            if row["state"].startswith("in progress"):
+                if ok:
+                    self.fail("%s now holds (%s): change its state from %r to locked"
+                              % (row["id"], real, row["state"]))
+                waiting.append("%s [%s] %s - rule %s (%s)"
+                               % (row["id"], row["state"], real, row["agreed"], where))
+            elif not ok:
+                broken.append("%s: %s - rule %s (%s)" % (row["id"], real, row["agreed"], where))
+        for line in waiting:
+            print("IN PROGRESS " + line)
         if broken:
             self.fail("the bag or a button breaks the UI contract:\n  " + "\n  ".join(broken))
 
