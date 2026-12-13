@@ -185,21 +185,28 @@ SHAPES = SERVER / "RusticShapes.luau"
 
 
 class ShapesCrownTest(unittest.TestCase):
-    """The crown plates stand on a trunk that stands on its own ground, and the cliff gardens too."""
+    """A crown is bound to the spot that built its trunk, not to a part called trunk nearby."""
 
-    def test_a_crown_asks_for_a_trunk_spot(self) -> None:
+    def test_a_crown_asks_its_own_spot_for_its_trunk(self) -> None:
         source = text(SHAPES)
-        self.assertIn("local function crownSpot", source, "RusticShapes has no trunk test")
-        self.assertIn("workspace:Raycast", source, "RusticShapes has no ground ray")
-        block = between(source, 'if g.name == "crowns" then', 'elseif g.name == "clouds"')
-        self.assertIn("local spot = crownSpot(d.Position)", block, "a crown is built without asking")
-        self.assertIn("crown(spot, d.Size, s)", block, "the crown is not built on the trunk's spot")
-        self.assertNotIn("crown(d.Position", block, "the crown is still built at the old canopy's height")
+        self.assertIn("local function spotTrunk", source, "RusticShapes has no spot-bound trunk test")
+        block = between(source, "local function spotTrunk", "\nend\n")
+        self.assertIn('GetAttribute("HG_SpotId") == spotName', block,
+                      "a crown can still take any trunk near it")
+        self.assertNotIn("TRUNK_RADIUS", block, "the crown still reads a radius, not a spot")
 
-    def test_a_crown_with_no_trunk_is_not_built(self) -> None:
-        block = between(text(SHAPES), 'if g.name == "crowns" then', "hidden += 1")
-        self.assertIn("uncrowned += 1", block, "a crown with no trunk is not counted and not skipped")
-        self.assertIn("d.Transparency = 1", block, "the old ball is left in the picture")
+    def test_a_crown_comes_from_a_spot(self) -> None:
+        source = text(SHAPES)
+        self.assertIn("local function crownSpots", source, "no pass builds a crown per spot")
+        block = between(source, "local function crownSpots", "\nend\n")
+        self.assertIn('FindFirstChild("HG_TreeSpots")', block, "the spot folder is not read")
+        self.assertIn('GetAttribute("HG_TreeSpot")', block, "a part that is not a spot is read as one")
+        self.assertIn("spotTrunk(spot.Name)", block, "the crown is not bound to the spot's own trunk")
+        self.assertIn("bare += 1", block, "a spot with no trunk is not counted and not skipped")
+
+    def test_the_old_balls_build_no_crown(self) -> None:
+        block = between(text(SHAPES), 'if g.name == "crowns" then', "elseif g.name == \"clouds\"")
+        self.assertNotIn("crown(", block, "an old ball still builds a crown at its own height")
 
     def test_every_crown_plate_sits_close_over_its_trunk(self) -> None:
         """A plate more than 8 studs over the trunk tip reads as a crown with no trunk under it."""
@@ -214,20 +221,21 @@ class ShapesCrownTest(unittest.TestCase):
         self.assertIn('d.Name == "Moss crown"', block, "the guard does not read the moss crowns")
         self.assertIn('SetAttribute("HG_HidBy", "RusticShapes")', block, "a hidden crown is not marked")
 
-class EveryTrunkTest(unittest.TestCase):
-    """A trunk is a tree, so it gets a crown; a trunk with no ground under it is not a tree."""
 
-    def test_every_trunk_gets_a_crown_sized_to_it(self) -> None:
-        source = text(SHAPES)
-        self.assertIn("local function crownTrunks", source, "RusticShapes does not crown every trunk")
-        block = between(source, "local function crownTrunks", "\nend\n")
-        self.assertIn('not t:GetAttribute("HG_CrownBuilt")', block, "a trunk can be crowned twice")
-        self.assertIn("math.clamp", block, "a crown is not sized to its own trunk")
+class EveryTrunkTest(unittest.TestCase):
+    """The builder names its trunk after its spot, and a trunk in the air comes out."""
+
+    def test_the_builder_tags_its_trunk_with_the_spot(self) -> None:
+        source = text(RUSTIC)
+        self.assertIn("local function buildTree(centre, scale, dead, parent, s, spotName)", source,
+                      "buildTree does not know which spot it plants")
+        self.assertIn('trunk:SetAttribute("HG_SpotId", spotName)', source,
+                      "the trunk does not carry its spot's name")
+        self.assertIn("treeFolder, s, spot.Name)", source, "the spot name is not passed to the builder")
 
     def test_a_trunk_in_the_air_is_removed(self) -> None:
-        block = between(text(SHAPES), "local function crownTrunks", "\nend\n")
+        block = between(text(SHAPES), "local function removeAirTrunks", "\nend\n")
         self.assertIn("t:Destroy()", block, "an air trunk is left in the place")
         self.assertIn("base - ground > 2", block, "the ground test for a trunk is missing")
+        self.assertIn("isolated(t)", block, "a leaning trunk that holds limbs would be removed")
 
-if __name__ == "__main__":
-    unittest.main()

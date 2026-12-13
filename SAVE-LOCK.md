@@ -2,7 +2,7 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: none
-SINCE: -
-EXPIRES: -
-NOTE: BUFFY saved BETA v419 (pass 153, SAVE ACK, nothing removed, not published): a hit now shows dust, a crack that grows over three stages, a hit sound and a different break sound, and the shard count pops once on the break. The lock is free.
+HOLDER: BUFFY
+SINCE: 2026-12-13 06:35
+EXPIRES: 2026-12-13 07:15
+NOTE: pass 159 binds every crown to its own tree spot. Not published.

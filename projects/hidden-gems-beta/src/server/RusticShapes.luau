@@ -50,28 +50,20 @@ local function collectTrunks()
 	end
 end
 
--- Where a crown may stand: the top of a trunk inside TRUNK_RADIUS whose base is on the ground, or
--- nil. The height is the trunk's, never the old canopy's, so a crown cannot be left in the air.
-local function crownSpot(pos)
-	local ground = groundUnder(pos.X, pos.Z)
-	if not ground then
-		return nil
-	end
+-- The trunk one spot built, or nil. A crown is bound to its own spot: the trunk carries that spot's
+-- name in `HG_SpotId`, so a leftover trunk, or a post that happens to be called "trunk", can never
+-- carry a crown. A spot with no trunk gets no crown.
+local function spotTrunk(spotName)
 	local best, top = nil, nil
-	for _, d in ipairs(trunks) do
-		local dx, dz = d.Position.X - pos.X, d.Position.Z - pos.Z
-		if dx * dx + dz * dz <= TRUNK_RADIUS * TRUNK_RADIUS then
-			local base = d.Position.Y - d.Size.Y / 2
-			local tip = d.Position.Y + d.Size.Y / 2
-			if tip <= pos.Y + 0.5 and math.abs(base - ground) <= 2 and (top == nil or tip > top) then
-				best, top = d, tip
+	for _, t in ipairs(trunks) do
+		if t.Parent and t.Transparency < 1 and t:GetAttribute("HG_SpotId") == spotName then
+			local tip = t.Position.Y + t.Size.Y / 2
+			if top == nil or tip > top then
+				best, top = t, tip
 			end
 		end
 	end
-	if best then
-		return Vector3.new(best.Position.X, top, best.Position.Z)
-	end
-	return nil
+	return best
 end
 
 -- The cliff gardens keep old moss crowns that no trunk holds and that hang clear of the ground. They
@@ -179,9 +171,37 @@ local function crownAlreadyThere(tip)
 	return false
 end
 
--- Every trunk is a tree, so every trunk gets the crown that belongs to it. A trunk in the air with
--- nothing beside it is a leftover from an old build and nothing can hang on it: it comes out.
-local function crownTrunks()
+-- One crown per spot, over the trunk that spot built. A spot whose trunk is missing, or whose trunk
+-- does not stand on the ground, gets no crown: no crown is ever hung on a trunk that is not its own.
+local function crownSpots()
+	local spots = workspace:FindFirstChild("HG_TreeSpots")
+	if not spots then
+		return 0, 0
+	end
+	local crowned, bare = 0, 0
+	for _, spot in ipairs(spots:GetChildren()) do
+		if spot:IsA("BasePart") and spot:GetAttribute("HG_TreeSpot") then
+			local trunk = spotTrunk(spot.Name)
+			local ground = trunk and groundUnder(trunk.Position.X, trunk.Position.Z) or nil
+			local base = trunk and (trunk.Position.Y - trunk.Size.Y / 2) or nil
+			if trunk and ground and base - ground <= 2 and not crownAlreadyThere(Vector3.new(trunk.Position.X, trunk.Position.Y + trunk.Size.Y / 2, trunk.Position.Z)) then
+				-- the crown is sized to its own trunk: a thin pole gets a small crown, a wide trunk a wide one
+				local tip = Vector3.new(trunk.Position.X, trunk.Position.Y + trunk.Size.Y / 2, trunk.Position.Z)
+				local w = math.clamp(math.max(trunk.Size.X, trunk.Size.Z) * 4, 3, 16)
+				local h = math.min(trunk.Size.Y * 0.5, 6)
+				crown(tip, Vector3.new(w, h, w), seed(trunk.Position))
+				crowned += 1
+			else
+				bare += 1
+			end
+		end
+	end
+	return crowned, bare
+end
+
+-- A trunk in the air with nothing beside it is a leftover from an old build and nothing can hang on
+-- it: it comes out. A leaning trunk that holds limbs is still a tree, so it stays.
+local function removeAirTrunks()
 	local removed, names = 0, {}
 	for _, t in ipairs(trunks) do
 		if t.Parent and t.Transparency < 1 then
@@ -199,21 +219,7 @@ local function crownTrunks()
 		table.insert(listed, name .. "=" .. count)
 	end
 	table.sort(listed)
-	local crowned = 0
-	for _, t in ipairs(trunks) do
-		if t.Parent and t.Transparency < 1 and not t:GetAttribute("HG_CrownBuilt") then
-			local tip = Vector3.new(t.Position.X, t.Position.Y + t.Size.Y / 2, t.Position.Z)
-			if not crownAlreadyThere(tip) then
-				-- the crown is sized to its own trunk: a thin pole gets a small crown, a wide trunk a wide one
-				local w = math.clamp(math.max(t.Size.X, t.Size.Z) * 4, 3, 16)
-				local h = math.min(t.Size.Y * 0.5, 6)
-				crown(tip, Vector3.new(w, h, w), seed(t.Position))
-			end
-			t:SetAttribute("HG_CrownBuilt", true)
-			crowned += 1
-		end
-	end
-	return crowned, removed, table.concat(listed, " ")
+	return removed, table.concat(listed, " ")
 end
 
 -- low thrown cluster, never a ball
@@ -326,21 +332,9 @@ function Shapes.start()
 			local before = added
 			local mist = (d.Name == "MistBank")
 			if g.name == "crowns" then
-				-- A crown is only built on a trunk that stands on its own ground. No trunk, or a trunk
-				-- that does not reach the ground, and no crown is made: the old ball is hidden with it.
-				local spot = crownSpot(d.Position)
-				if spot then
-					crown(spot, d.Size, s)
-					crowned += 1
-					for _, t in ipairs(trunks) do
-						local dx, dz = t.Position.X - spot.X, t.Position.Z - spot.Z
-						if dx * dx + dz * dz <= 1 then
-							t:SetAttribute("HG_CrownBuilt", true)
-						end
-					end
-				else
-					uncrowned += 1
-				end
+				-- The old crown balls are hidden and nothing is built here: a crown comes from its own
+				-- spot below, never from the height of an old ball.
+				uncrowned += 1
 			elseif g.name == "clouds" then
 				cloud(d.Position, d.Size, s, mist)
 			else
@@ -355,9 +349,11 @@ function Shapes.start()
 		print(string.format("[Shapes] %s: %d balls hidden, %d new parts (%d of %d)", g.name, hidden, built, math.min(#list, g.cap), #list))
 	end
 	local cliff = guardCliffGardens()
-	local treed, lifted, airTrunks = crownTrunks()
-	print(string.format("[Shapes] crowns: %d built on a trunk, %d left unbuilt (no trunk on the ground), %d cliff-garden moss crowns hidden", crowned, uncrowned, cliff))
-	print(string.format("[Shapes] trunks: %d crowned to their own trunk, %d air trunks removed (%s)", treed, lifted, airTrunks))
+	local treed, bare = crownSpots()
+	local lifted, airTrunks = removeAirTrunks()
+	print(string.format("[Shapes] crowns: %d old balls hidden, %d cliff-garden moss crowns hidden", uncrowned, cliff))
+	print(string.format("[Shapes] spots: %d crowned on their own spot trunk, %d spot(s) with no trunk on the ground", treed, bare))
+	print(string.format("[Shapes] trunks: %d air trunks removed (%s)", lifted, airTrunks))
 	print(string.format("[Shapes] done: %d new parts this pass", added))
 end
 

@@ -88,7 +88,7 @@ end
 local groups = { "Foliage", "HG_Giant_Trees", "HG_TreeSpots" }
 
 -- one gnarled tree per cluster of canopies
-local function buildTree(centre, scale, dead, parent, s)
+local function buildTree(centre, scale, dead, parent, s, spotName)
 	local h = (dead and 14 or 20) * scale
 	local lean = CFrame.Angles(math.rad(((s % 9) - 4) * 1.6), math.rad(s % 360), math.rad(((s % 7) - 3) * 1.4))
 	local base = CFrame.new(centre) * lean
@@ -101,11 +101,18 @@ local function buildTree(centre, scale, dead, parent, s)
 			Vector3.new(3.2 * scale, 0.55, 1.0 * scale), P.umber, M.Wood, parent)
 	end
 	-- lower trunk, leaning
-	part("Tree trunk", base * CFrame.new(0, h * 0.3, 0), Vector3.new(trunkW, h * 0.62, trunkW * 0.92), P.timberDark, M.Wood, parent)
+	-- the trunk carries the name of the spot that built it, so a crown can be bound to its own tree
+	local trunk = part("Tree trunk", base * CFrame.new(0, h * 0.3, 0), Vector3.new(trunkW, h * 0.62, trunkW * 0.92), P.timberDark, M.Wood, parent)
+	if spotName then
+		trunk:SetAttribute("HG_SpotId", spotName)
+	end
 	-- split: a second trunk off the first at sixty percent
 	local splitA = math.rad(((s % 5) - 2) * 9)
-	part("Tree trunk split", base * CFrame.new(0, h * 0.62, 0) * CFrame.Angles(0, 0, splitA) * CFrame.new(0, h * 0.22, 0),
+	local split = part("Tree trunk split", base * CFrame.new(0, h * 0.62, 0) * CFrame.Angles(0, 0, splitA) * CFrame.new(0, h * 0.22, 0),
 		Vector3.new(trunkW * 0.62, h * 0.5, trunkW * 0.62), P.timberMid, M.Wood, parent)
+	if spotName then
+		split:SetAttribute("HG_SpotId", spotName)
+	end
 	local top = base * CFrame.new(0, h * 0.95, 0)
 	if dead then
 		-- bare, broken limbs only
@@ -241,7 +248,7 @@ function Forms.trees()
 		else
 			local s = seed(x, z)
 			local before = added
-			buildTree(Vector3.new(x, floorY - 0.6, z), (s % 13 == 0) and 1.8 or 1.0, (s % 17 == 0), treeFolder, s)
+			buildTree(Vector3.new(x, floorY - 0.6, z), (s % 13 == 0) and 1.8 or 1.0, (s % 17 == 0), treeFolder, s, spot.Name)
 			treeParts += added - before
 			rebuilt += 1
 		end
