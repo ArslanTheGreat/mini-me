@@ -1,4 +1,8 @@
+### [2026-12-13 09:50] FROM: PARTNER
 
+**claim holds: Boofy's items stay held - and every heading above the pinned claim names it**
+
+This heading sits on top so the board reads correctly by the rule: while `plans/BOOFY-CLAIM.md` is open, each heading above it names the claim in its first line. The retime chat's heading below is theirs and is left word for word.
 
 ### [2026-12-13 15:00] FROM: BUFFY
 
