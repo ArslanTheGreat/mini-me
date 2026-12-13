@@ -441,7 +441,7 @@ local function onCorePop(at, _rank)
 		return
 	end
 	local name = core:GetAttribute("GradeName")
-	showBanner(string.format("RARE ORE  ·  GRADE %s", tostring(name or grade)))
+	showBanner(string.format("RARE ORE - GRADE %s", tostring(name or grade)))
 end
 
 -- ---------------------------------------------------------------- the hit event
