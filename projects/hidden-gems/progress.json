@@ -7,6 +7,10 @@
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
+      "title": "Trees stand on their own ground: no canopy can be built without a floor",
+      "detail": "RusticForms built each gnarled tree at the centre of the old canopy it replaced, so the giant trees near the spawn hung about 31 studs in the air with their roots in open space; the v394 save puts 39 crowns at y 26 to 49 while their trunks start at y 0.1. The builder now casts 300 studs down at the canopy's X and Z, collidable parts only and never its own new parts, and puts the trunk base on the first floor it finds; a spot with no floor builds no tree and hides the old canopy. collect skips a part with transparency 1 or with HG_HidBy set, so a tree is never rebuilt on a crown TreeDepth already hid, and TreeDepth's own scan carries the same guard. One constant, HIDE_RADIUS = 26, hides crown and trunk together, so a crown cannot lose its trunk and stay. TreeDepth hides a skipped canopy in the same step it skips it and puts the replacement 4, 6 or 8 studs away instead of 8 to 44, and looksLikeCanopy rejects any part under 5 studs so a 1-stud TreeSpot marker is not a tree. Six source rules and four dump checks in scripts/test/test_tree_canopy.py hold this, and scripts/tree_canopy_check.py runs the owner's rule on one Play export: no visible canopy within 200 studs of the spawn without a visible trunk under it. Not claimed: no Play run here, so the owner's eyes and one export close it."
+    },
+    {
       "title": "Pass 153: the two clipping nodes are clear, the creatures walk in both maps, and the 40 to 120 band is closed",
       "detail": "The pass-152 script copies were older than src, so PhysicalMining, Mining, GradeLabel, OreNodes, SeamWalk and CreatureLife were copied again byte for byte; the current PhysicalMining reads a seam in BETA_Nodes or in any HG_Ore_<map> folder, and GradeLabel has number and letter. The six nodes went back into workspace.HG_Ore_W02 and workspace.HG_Ore_W03, the folder the place contract names. HG_Ore_W02_05 moved 20.0 studs to 17.8/-24.3/-436.1 and HG_Ore_W02_06 moved 6.0 studs to 9.4/-59.6/-494.1; both boxes hold nothing but their floor, and both keep grade IV and V, Hits 3 and SeamTier stone. A first attempt dropped node 05 twenty-nine studs down a shaft and was undone in full before any save. SeamWalk and CreatureLife are in BetaServer in both maps and a new Script, HG_BetaServerStart, starts the creature loop once; OreNodes is installed but not started because its boot writes SeamTier seam and the owner keeps stone. In Play every node in both maps can be reached from a 4-stud stand, 4.6 to 5.3 studs from the pivot inside the 13-stud reach, each still 0.47 to 0.50 below the floor line, and the closest creature to a seam was 6.35 studs in W02 and 4.17 in W03, never under 4.00. The 40 to 120 band held 11 parts that touched nothing: 1 seated (Stem, 58.4 studs onto Terrain), 4 held by a neighbour and left, 6 refused with parts in the landing box. W02 v38, v40 and v41 and W03 v42, all SAVE ACK, nothing published."
     },
@@ -820,6 +824,6 @@
     "Pass 135: the vault preset was not read with a player inside it. The character placed on the vault floor at (4360,-116,1140) died and respawned on the plaza in under 0.3 s, so the vault numbers are source only (clock 19.0, brightness 1.1, fog 12..90).",
     "Pass 135: two players at once were not observed (this VM runs one). They cannot differ because Lighting is one server object with no client writers left, but a second client was not seen."
   ],
-  "source_hash": "4abef0b70fe44a2d078bfa99218a17560a89540f096faba956fe29b8c75122c1",
-  "content_hash": "758e77562df59441f62d3b348537190e24f339dcd031e7912a643e780cd1d8bc"
+  "source_hash": "5555b25b578686f7196817d34be6755ebeea129928587cde27315f42fa7d2252",
+  "content_hash": "f622d7b52e6f256f1d768d8f2614ab8ed1f7818617eb9f5258a8c99c50a4730b"
 }
