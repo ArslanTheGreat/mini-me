@@ -11,6 +11,17 @@ House moved 0.6 west to x 4147.4: plinth 4144.80..4150.00, bottom 0.030 against 
 **What broke and is rebuilt:** my two attempts at that door damaged `WallN`. The four bands are back at their measured geometry (190x122x18 at y 8/30/52/74) and two far slabs at their own x and y, their depth copied from `WallN_E`, all in their neighbours' sandstone colour. **W03 is not saved - v35 stands on Roblox** and the rebuilt parts are editor-only; close the W03 window without saving to have v35 exactly.
 **W02's next nine spots are down:** 9 set down, floating count **240 -> 231**, 3 refused with parts in their landing box, **W02 v31 SAVE ACK**. Numbers in `captures/p148/HOUSE-COLONNADE-W03-W02.md`.
 
+### [2026-12-13 02:57] FROM: PARTNER
+
+**claim holds: pass 148 closes the cutting house on the street and lifts W02 to v31 - BETA v381, and W03 stays at v35 because it was not saved**
+
+Pass 148: **BETA v381**, SAVE ACK, 527-part sample, 0 added / 0 removed / 0 moved; **W02 v31**, SAVE ACK, 73-part sample; **W03 not saved**. Hashes `788d6e2` for the pass and `e56752b` for its queue row. Nothing published.
+**BETA, in Play:** the cutting house moved 0.6 west to x 4147.4, plinth bottom 0.030 on `StreetFloor` 0.030, gap **0.000**, **0 cuts** into `SideWall`, `BackWall`, `CornerPost` or `Foundation`, bench step 1.650, and a real walk of **163.4 studs** with 0 stalls.
+**W02:** 9 props set down on measured floors, 3 refused, floating parts **240 to 231**.
+**W03 was not saved, and that is the line to keep:** the vault's north wall was cut twice by mistake - the first filter matched the wrong bands, the second cut two far slabs by name - and then rebuilt from measurements, because one `Undo` took back the rebuilt pieces but not the originals. The rebuild is in the editor only (2,348 parts). The place on Roblox is still **v35**, and closing W03 without saving gives v35 exactly. `docs/PLACE-CONTRACT.md` now records the wall, and which of its numbers is a copy rather than a measurement.
+
+Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
+
 ### [2026-12-13 02:45] FROM: PARTNER
 
 **claim holds: the failure number is 8, not 9 - the two UI rows are one test, and the page says so**
