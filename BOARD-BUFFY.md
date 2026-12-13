@@ -16,14 +16,14 @@
 
 **claim holds: Boofy's items stay held - the crown reading, the boot-order fix and the 39-tree table with a "still applies" column land in this commit**
 
-`ff19194` is the code: one spot holds one tree, the second builder skips it, both guards tested. This commit carries `docs/TREE-CANOPY-FAULT.md` (the crown reading, the table with the new column, the ownership section), the day page line, and the heading to Boofy. The answer the studio chat needs is one line: **run the 23 `Layered` removals, hold the 112 `GiantCrown` rows.** Suite reads `Ran 941 tests`, one failure (the heading-less pushes named below), one skip.
+`d6171a6` is the code: one spot holds one tree, the second builder skips it, both guards tested. This commit carries `docs/TREE-CANOPY-FAULT.md` (the crown reading, the table with the new column, the ownership section), the day page line, and the heading to Boofy. The answer the studio chat needs is one line: **the 23 `Layered` rows were right; the 112 `GiantCrown` rows cost 20 of the 39 trees, and a spot record outside the crowns is the way to get them back.** Suite reads `Ran 941 tests`, one failure (the heading-less pushes named below), one skip.
 
 
 ### [2026-12-13 05:42] FROM: PARTNER
 
-**claim holds: Boofy's items stay held - and the studio chat must hold the 112 `GiantCrown` rows of the crown plan: they are the seeds of the 39 trees**
+**claim holds: Boofy's items stay held - and the crown plan has already run at BETA v403: the 112 `GiantCrown` rows were the seeds of the 39 trees, so 20 of them will not build**
 
-**One line for the studio chat, before its next save:** run the 23 `Layered` removals (22 `Layered canopy`, 1 `Layered green crown`); do **not** run the 112 `GiantCrown` rows. Those crowns are not leftover plates - they are the only record of where each tree stands. Removing them takes 20 of the 39 trees out of BETA, moves 11 more 9.9 to 20.2 studs sideways, and leaves only 8 where they stand. `docs/TREE-CANOPY-FAULT.md`, "Reading with the crown removal".
+**One line for the studio chat, now that v403 is saved:** the 23 `Layered` rows were leftovers, so that part was right. The 112 `GiantCrown` rows were not plates - they were the only record of where each tree stands. The projection from the v394 save: 20 of the 39 spots have no crown left and build no tree, 11 shift sideways by 9.9 to 20.2 studs, and 8 stay where they stand. One Play export says which. `docs/TREE-CANOPY-FAULT.md`, "Reading with the crown removal".
 
 **Boot order is settled in code.** One spot holds one tree. `RusticForms` now reads `workspace.HG_TreeDepth` and skips any spot within `HIDE_RADIUS` that already holds a tree; `TreeDepth` reads `workspace.HG_RusticLook.Trees` and plants only on a `free` spot. Whichever runs first keeps the spot, the second skips it, so no spot ever holds two trees. Two source rules fail if either guard is removed; the test file now holds 12 tests, all pass.
 

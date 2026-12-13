@@ -137,7 +137,8 @@ file `place_snapshot.py take` reads) and never needs Studio:
 
 ## Reading with the crown removal
 
-The parked plan in `captures/p154/beta-crown-removal-plan.luau` (`ea41f3f`, not run) holds 135 parts:
+**The removal already ran: BETA v403, `495187d`, takes all 135 parts out of the place.** The plan in
+`captures/p154/beta-crown-removal-plan.luau` (`ea41f3f`) held 135 parts:
 112 `GiantCrown`, 22 `Layered canopy`, 1 `Layered green crown`. The two groups are not the same thing.
 
 **The 23 `Layered` parts are leftovers.** They sit in `HG_HangingGardens.Switchback outcrops` (4),
@@ -160,9 +161,10 @@ So the 112 crowns are not leftovers. They are the only record of where those tre
 code hides them as soon as it builds the tree at that spot. Removing them is not a clean-up: it takes
 20 trees out of the town, moves 11 more sideways, and leaves 8 where they stand.
 
-**Recommendation, one line:** run the 23 `Layered` removals now; hold the 112 `GiantCrown` rows until
-the build chat either gives the builders a spot record that does not live in the crowns, or the owner
-says he accepts 20 fewer trees and 11 that move up to 20 studs.
+**What this means now, one line:** the 23 `Layered` rows did the right thing; the 112 `GiantCrown` rows
+were already out at v403, so 20 of the 39 spots now have no crown and build no tree. The Play export
+tells which spots those are. If the owner wants those 20 back, the build chat has to give the builders
+a spot record that does not live in the crowns, then the spots are seeded again by hand.
 
 ## What the fix changes in the town
 
@@ -223,7 +225,7 @@ for. See "Reading with the crown removal".
 
 ## Who owns a tree spot
 
-**Settled in code at `ff19194`.** One spot holds one tree. Before a builder plants, it reads the other
+**Settled in code at `d6171a6`.** One spot holds one tree. Before a builder plants, it reads the other
 builder's trees and skips a spot within 26 studs that already holds one: `RusticForms` reads
 `workspace.HG_TreeDepth`, and `TreeDepth` reads `workspace.HG_RusticLook.Trees`. Two source rules in
 `scripts/test/test_tree_canopy.py` fail if either guard is removed.
