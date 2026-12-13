@@ -3,7 +3,7 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
-### [2026-12-13 02:21] FROM: BUFFY - pass 143, no place version (no save, no publish)
+### [2026-12-13 02:21] FROM: BUFFY - pass 143, `5017e8d`, no place version (no save, no publish)
 
 **claim holds: the spawn bug is fixed, the swing is proven, the bag is 340 px**
 
