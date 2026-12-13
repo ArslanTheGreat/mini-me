@@ -187,6 +187,22 @@ local function groundUnder(x, z, treeFolder)
 	return nil
 end
 
+-- A spot a tree already stands on is not built twice. `TreeDepth` runs from the boot and owns the
+-- forest, so this pass fills only the spots no tree has taken.
+local function occupied()
+	local spots = {}
+	local depth = workspace:FindFirstChild("HG_TreeDepth")
+	if depth then
+		for _, t in ipairs(depth:GetChildren()) do
+			local trunk = t:FindFirstChild("Tree trunk", true)
+			if trunk then
+				table.insert(spots, trunk.Position)
+			end
+		end
+	end
+	return spots
+end
+
 -- hide a part of the old look. Collision untouched, as every pass since 60 has done it.
 local function hide(part)
 	part.Transparency = 1
@@ -198,6 +214,7 @@ function Forms.trees()
 	local rebuilt, hidden, treeParts, noGround = 0, 0, 0, 0
 	local treeFolder = folder("Trees")
 	local handled = {}
+	local taken = occupied()
 	for _, gname in ipairs(groups) do
 		local group = workspace:FindFirstChild(gname, true)
 		if group then
@@ -208,6 +225,14 @@ function Forms.trees()
 					if (c - canopy.Position).Magnitude < HIDE_RADIUS then
 						done = true
 						break
+					end
+				end
+				if not done then
+					for _, spot in ipairs(taken) do
+						if (spot - canopy.Position).Magnitude < HIDE_RADIUS then
+							done = true
+							break
+						end
 					end
 				end
 				if not done then

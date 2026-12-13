@@ -70,6 +70,25 @@ class RadiusTest(unittest.TestCase):
         self.assertEqual(2, block.count("hide("), "the crown and the trunk are not hidden by one rule")
 
 
+class OwnershipTest(unittest.TestCase):
+    """One spot, one tree: the second builder skips a spot the first already filled."""
+
+    def test_rusticforms_skips_a_spot_treedepth_filled(self) -> None:
+        source = text(RUSTIC)
+        self.assertIn('FindFirstChild("HG_TreeDepth")', source,
+                      "RusticForms does not look at the trees TreeDepth planted")
+        self.assertIn("local taken = occupied()", source, "RusticForms does not ask which spots are taken")
+        block = between(source, "if not done then", "table.insert(handled")
+        self.assertIn("ipairs(taken)", block, "a taken spot is still built on")
+
+    def test_treedepth_skips_a_spot_rusticforms_filled(self) -> None:
+        source = text(DEPTH)
+        self.assertIn('FindFirstChild("HG_RusticLook")', source,
+                      "TreeDepth does not look at the gnarled trees")
+        self.assertIn("for _, d in ipairs(free) do", source,
+                      "TreeDepth plants on a spot a gnarled tree already holds")
+
+
 class SkipTest(unittest.TestCase):
     def test_a_skipped_canopy_is_hidden_in_the_same_step(self) -> None:
         source = text(DEPTH)

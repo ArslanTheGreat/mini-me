@@ -300,7 +300,34 @@ function TreeDepth.run()
 		return rebuilt
 	end
 
+	-- A spot a gnarled tree already stands on is left to it, whichever builder ran first, so no
+	-- spot ever holds two trees.
+	local occupied = {}
+	local look = workspace:FindFirstChild("HG_RusticLook")
+	local shaped = look and look:FindFirstChild("Trees")
+	if shaped then
+		for _, t in ipairs(shaped:GetChildren()) do
+			local trunk = t:FindFirstChild("Tree trunk", true)
+			if trunk then
+				table.insert(occupied, trunk.Position)
+			end
+		end
+	end
+	local free = {}
 	for _, d in ipairs(clusters) do
+		local busy = false
+		for _, spot in ipairs(occupied) do
+			if (spot - d.Position).Magnitude < CLUSTER then
+				busy = true
+				break
+			end
+		end
+		if not busy then
+			table.insert(free, d)
+		end
+	end
+
+	for _, d in ipairs(free) do
 		if rebuilt >= LIMIT then
 			break
 		end
@@ -398,7 +425,8 @@ function TreeDepth.run()
 	print(string.format("[Trees] count check: parts with Tree in the name or the tag %d -> %d, workspace parts %d -> %d (change %+d)",
 		named0, treeNameCount(), parts0, partCount(), partCount() - parts0))
 	if rebuilt ~= LIMIT then
-		print(string.format("[Trees] STOP: planted %d, not %d", rebuilt, LIMIT))
+		print(string.format("[Trees] STOP: planted %d, not %d (%d spots held by a gnarled tree)",
+			rebuilt, LIMIT, #clusters - #free))
 	end
 	return rebuilt, hidden, parts
 end
