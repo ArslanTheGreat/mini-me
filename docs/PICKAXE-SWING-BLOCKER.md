@@ -67,3 +67,49 @@ One of these, in this order of preference:
    worse for the owner than what he has.
 
 Do not write another key table and call the swing fixed until a track with a real length plays those keys.
+
+## Pass 158: three routes, and route C is the one that works
+
+Run in Play on BETA v406, one session each. No save.
+
+**Route A - make the shoulder a motor.** `RightShoulder.IsKinematic = false`, `MaxForce = 10000`, then
+`Transform = CFrame.Angles(60°, 0, 0)`, written once and left alone. Answer: **the Transform stayed written
+(kept = true) but the hand moved 0.15 studs at the write and 0.11 one second later, and 0.12 after another half
+second**. The joint does not drive the arm in that mode, so the key table still cannot move it. A clean walk in the
+same session is 1.19 studs in 1.5 s with a WalkSpeed of 18, so the earlier "walking broke" reading was the
+baseline, not the joint.
+
+**Route B - a real asset from inside Studio.**
+`AssetService:CreateAssetAsync(kfs, Enum.AssetType.Animation, {Name = "HG Pickaxe Swing", Description = "20
+frames, contact at frame 7"})` answers **"CreateAssetAsync and CreateAssetVersionAsync are not available yet"**.
+Route stopped there, as instructed.
+
+**Route C - a second joint chain - works.** Three `Motor6D`s beside the constraints: `HGShoulderMotor`
+(UpperTorso -> RightUpperArm), `HGElbowMotor` (RightUpperArm -> RightLowerArm), `HGWaistMotor` (LowerTorso ->
+UpperTorso), each with `C0 = parent.CFrame:Inverse() * child.CFrame` at the moment it is made, `C1` identity.
+The three `AnimationConstraint`s are set `Enabled = false` while a swing runs. Measured: a 60 degree write on
+`HGShoulderMotor` moves the hand **1.24 studs**, where the constraint moved it 0.02. A walk with the chain in place
+reads **1.19 studs in 1.5 s**, the same as the clean baseline, so walking is not affected.
+
+Poses driven through the motors and held for the picture, measured the same way as before:
+
+| key | angles (pitch, roll, elbow, waist) | blade ahead / up | fist ahead / up |
+| --- | --- | --- | --- |
+| chamber | 60, 0, -45, 0 | +0.34, +2.55 | +0.05, +0.15 |
+| contact | -30, -40, -45, 30 | +1.43, -0.82 | -1.11, 0.00 |
+| follow | -30, 0, -90, 30 | +1.00, -1.38 | -0.75, +0.76 |
+
+Pictures: `captures/p155/rc2-chamber-1.jpg`, `rc2-contact-1.jpg`, `rc2-follow-1.jpg`, strip
+`captures/p155/swing-strip.png`. The arm is different in all three frames, which is what route C had to prove.
+
+**The caveat, measured.** The motor's `C0` is taken from the pose the rig holds when the motor is made, and that
+pose drifts by up to half a stud between sessions, so the same angles read about half a stud apart in a later
+session (the same table read chamber -1.12 ahead, +2.66 up in the first session). Production code should take the
+base from the rig's rest pose, not from the live pose, so the numbers stop moving.
+
+**Cost in risk before it is built for real:** two joints on one pair of parts must never fight, so the constraint
+must be switched off for the whole swing and back on in the same frame the swing ends, including on a respawn, a
+tool drop or a death in the middle; a missed switch leaves an arm frozen or a limb snapping back. The idle and walk
+tracks keep writing to the disabled constraint, so the arm stops following locomotion for 0.67 s. The motors also
+add a second physics constraint to the same two parts, which can make the arm drift or the character slide under
+load. Every one of those is a bug a player can see, and none of them exists today.
