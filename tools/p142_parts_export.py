@@ -10,6 +10,7 @@ The desk is still fixing `place_snapshot take --parts`, so this writes the file 
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -21,6 +22,10 @@ sys.path.insert(0, str(ROOT / "scripts" / "playtest"))
 import beta_push  # noqa: E402
 
 CHUNK = 600
+
+# The town only exists in a Play session, and Studio refuses the Edit datamodel while it runs, so the
+# datamodel is selectable: PLACE_DM=Server reads the running town, the default reads the saved place.
+DM = os.environ.get("PLACE_DM", "Edit")
 
 # The bridge cuts a returned string at about 100 KB, so a row is five fields in one line, not JSON:
 #   path|name|x,y,z|sx,sy,sz|visible   (1 = transparency under 1)
@@ -49,7 +54,7 @@ return string.format("TOTAL %%d\\n%%s", total, table.concat(slice, "\\n"))
 
 
 def chunk(start: int) -> tuple[int, list[dict]]:
-    answer = beta_push.text(TEMPLATE % (start, CHUNK), "Edit", 180.0)
+    answer = beta_push.text(TEMPLATE % (start, CHUNK), DM, 180.0)
     head, _, payload = answer.partition("\n")
     if not head.startswith("TOTAL "):
         raise RuntimeError("unexpected answer: " + answer[:300])

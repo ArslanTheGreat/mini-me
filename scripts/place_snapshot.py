@@ -70,8 +70,26 @@ def read_parts(path: Path) -> list[dict]:
     return parts
 
 
+def part_name(part: dict) -> str:
+    """The part's own name, without the repeat number the export adds to a shared path."""
+    name = part.get("name")
+    if name:
+        return str(name)
+    path = str(part.get("path") or "?")
+    return path.rsplit(".", 1)[-1].split("#", 1)[0]
+
+
 def key(part: dict) -> str:
-    return str(part.get("path") or part.get("name"))
+    """A part's identity: its name and where it sits, not its place in the list.
+
+    A path is not stable. The export numbers repeats of one path in the order it meets them, and a
+    parts export may sample every Nth part, so removing one part shifts every number after it and
+    a small removal reads as a wipe. Name and rounded position stay the same when a neighbour goes.
+    """
+    pos = part.get("pos")
+    if isinstance(pos, list) and len(pos) >= 3:
+        return "%s@%.1f,%.1f,%.1f" % (part_name(part), float(pos[0]), float(pos[1]), float(pos[2]))
+    return str(part.get("path") or part_name(part))
 
 
 def dist(a: list, b: list) -> float:
@@ -82,12 +100,15 @@ def dist(a: list, b: list) -> float:
 
 
 def index(parts: list[dict]) -> dict[str, dict]:
+    """One entry per identity. Two parts that share a name and a position are numbered in turn."""
     found: dict[str, dict] = {}
     for part in parts:
         name = key(part)
         if name in found:
-            raise ValueError("two parts share the name %s, so a diff cannot tell them apart"
-                             % name)
+            count = 2
+            while "%s#%d" % (name, count) in found:
+                count += 1
+            name = "%s#%d" % (name, count)
         found[name] = part
     return found
 
@@ -95,6 +116,8 @@ def index(parts: list[dict]) -> dict[str, dict]:
 def compare(before: list[dict], after: list[dict]) -> dict:
     """What changed between two part lists. Keys only: added, removed, moved, resized."""
     old, new = index(before), index(after)
+    removed = [name for name in old if name not in new]
+    added = [name for name in new if name not in old]
     moved, resized = [], []
     for name, part in old.items():
         if name not in new:
@@ -103,9 +126,21 @@ def compare(before: list[dict], after: list[dict]) -> dict:
             moved.append(name)
         if dist(part.get("size"), new[name].get("size")) > MOVE:
             resized.append(name)
+    # A part that moved is a new identity. Pair it with a part of the same name and size that is
+    # in the same place shape, so a move reads as a move and not as a removal plus an addition.
+    for name in list(removed):
+        part = old[name]
+        for other in added:
+            if part_name(part) != part_name(new[other]):
+                continue
+            if dist(part.get("size"), new[other].get("size")) > MOVE:
+                continue
+            moved.append(name)
+            removed.remove(name)
+            added.remove(other)
+            break
     return {"before": len(old), "after": len(new),
-            "added": [name for name in new if name not in old],
-            "removed": [name for name in old if name not in new],
+            "added": added, "removed": removed,
             "moved": moved, "resized": resized}
 
 

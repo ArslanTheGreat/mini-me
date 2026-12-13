@@ -111,13 +111,30 @@ class PlaceSnapshot(unittest.TestCase):
         self.assertIn("has no name or path", done.stderr)
         self.assertFalse((self.dir / "bad.json").exists(), "nothing is stored from a bad export")
 
-    def test_two_parts_with_one_name_are_refused(self) -> None:
+    def test_two_parts_in_one_place_are_two_parts(self) -> None:
+        """A part that sits in the same place twice is counted twice: one more copy is one addition."""
         self.take("before", parts(38))
-        twice = parts(38) + [parts(38)[0]]
-        self.take("after", twice)
+        self.take("after", parts(38) + [parts(38)[0]])
         done = self.diff()
-        self.assertEqual(2, done.returncode)
-        self.assertIn("share the name", done.stderr)
+        self.assertEqual(0, done.returncode, done.stderr)
+        self.assertIn("added: 1", done.stdout)
+        self.assertIn("removed: 0", done.stdout)
+
+    def test_a_copy_that_goes_is_one_removal(self) -> None:
+        self.take("before", parts(38) + [parts(38)[0]])
+        self.take("after", parts(38))
+        done = self.diff()
+        self.assertEqual(0, done.returncode, done.stderr)
+        self.assertIn("removed: 1", done.stdout)
+
+    def test_a_removal_does_not_shift_the_parts_after_it(self) -> None:
+        """The bug this fixes: identity is the name and the position, not the place in the list."""
+        self.take("before", parts(38))
+        self.take("after", parts(38)[1:])
+        done = self.diff()
+        self.assertIn("removed: 1", done.stdout)
+        self.assertIn("added: 0", done.stdout)
+        self.assertIn("moved: 0", done.stdout)
 
     def test_a_take_with_no_parts_flag_reads_the_default_export(self) -> None:
         (self.dir / "parts.json").write_text(json.dumps(parts(3)), encoding="utf-8")
