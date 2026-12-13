@@ -1,0 +1,1 @@
+TREE CANOPY OK: every visible canopy within 200 studs of the spawn has a visible trunk under it

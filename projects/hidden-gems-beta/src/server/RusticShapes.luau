@@ -23,6 +23,88 @@ local P = {
 
 local folder = nil
 local added = 0
+local trunks = {}
+
+-- The ground under a point, or nil. Collidable only, so a leaf is not a floor, and never a part this
+-- pass built, so a crown cannot stand on the crown next to it. Same cast as RusticForms.groundUnder.
+local SKY = 300
+local TRUNK_RADIUS = 8
+
+local function groundUnder(x, z)
+	local params = RaycastParams.new()
+	params.RespectCanCollide = true
+	params.IgnoreWater = true
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { folder }
+	local hit = workspace:Raycast(Vector3.new(x, SKY, z), Vector3.new(0, -SKY * 2, 0), params)
+	return hit and hit.Position.Y or nil
+end
+
+-- Every trunk that is in the picture now. A crown is only built on one of these.
+local function collectTrunks()
+	trunks = {}
+	for _, d in ipairs(workspace:GetDescendants()) do
+		if d:IsA("BasePart") and d.Transparency < 1 and string.find(string.lower(d.Name), "trunk", 1, true) then
+			table.insert(trunks, d)
+		end
+	end
+end
+
+-- Where a crown may stand: the top of a trunk inside TRUNK_RADIUS whose base is on the ground, or
+-- nil. The height is the trunk's, never the old canopy's, so a crown cannot be left in the air.
+local function crownSpot(pos)
+	local ground = groundUnder(pos.X, pos.Z)
+	if not ground then
+		return nil
+	end
+	local best, top = nil, nil
+	for _, d in ipairs(trunks) do
+		local dx, dz = d.Position.X - pos.X, d.Position.Z - pos.Z
+		if dx * dx + dz * dz <= TRUNK_RADIUS * TRUNK_RADIUS then
+			local base = d.Position.Y - d.Size.Y / 2
+			local tip = d.Position.Y + d.Size.Y / 2
+			if tip <= pos.Y + 0.5 and math.abs(base - ground) <= 2 and (top == nil or tip > top) then
+				best, top = d, tip
+			end
+		end
+	end
+	if best then
+		return Vector3.new(best.Position.X, top, best.Position.Z)
+	end
+	return nil
+end
+
+-- The cliff gardens keep old moss crowns that no trunk holds and that hang clear of the ground. They
+-- are hidden, never deleted, in the same step the guard fails, so no crown is left in the air.
+local function guardCliffGardens()
+	local garden = workspace:FindFirstChild("HG_SwitchbackMistGarden", true)
+	if not garden then
+		return 0
+	end
+	local hidden = 0
+	for _, d in ipairs(garden:GetDescendants()) do
+		if d:IsA("BasePart") and d.Name == "Moss crown" and d.Transparency < 1 then
+			-- the same two numbers the canopy check uses: a trunk top 8 studs below, 12 studs sideways
+			local base = d.Position.Y - d.Size.Y / 2
+			local held = false
+			for _, t in ipairs(trunks) do
+				local dx, dz = t.Position.X - d.Position.X, t.Position.Z - d.Position.Z
+				local tip = t.Position.Y + t.Size.Y / 2
+				if dx * dx + dz * dz <= 144 and tip <= base + 0.5 and base - tip <= 8 then
+					held = true
+					break
+				end
+			end
+			if not held then
+				d.Transparency = 1
+				d.CastShadow = false
+				d:SetAttribute("HG_HidBy", "RusticShapes")
+				hidden += 1
+			end
+		end
+	end
+	return hidden
+end
 
 local function part(name, cf, size, colour, material, transparency)
 	local p = Instance.new("Part")
@@ -53,7 +135,9 @@ local function crown(pos, size, s)
 	for i = 1, layers do
 		local wid = w * (1.45 - i * 0.13)
 		local dep = w * (1.2 - i * 0.11)
-		local y = pos.Y + i * (size.Y * 0.16)
+		-- close over the trunk tip: every plate stays inside the 8 studs a trunk may sit below a
+		-- crown, so a plate can never read as a crown with no trunk under it
+		local y = pos.Y + math.min(i * 1.3, 6.0)
 		local cf = CFrame.new(pos.X + (((s + i * 3) % 5) - 2) * 0.9, y, pos.Z + (((s + i * 7) % 5) - 2) * 0.9)
 			* CFrame.Angles(math.rad(((s + i * 5) % 9) - 4), math.rad((s + i * 41) % 360), math.rad(((s + i * 3) % 7) - 3))
 		part("Crown plate", cf, Vector3.new(wid, 0.9, dep), (i % 3 == 0) and P.umber or ((i % 3 == 1) and P.olive or P.mossDeep), M.LeafyGrass)
@@ -140,6 +224,7 @@ function Shapes.start()
 	folder = Instance.new("Folder")
 	folder.Name = "HG_RusticShapes"
 	folder.Parent = workspace
+	collectTrunks()
 
 	local buckets = {}
 	for _, g in ipairs(GROUPS) do
@@ -163,6 +248,7 @@ function Shapes.start()
 		end
 	end
 
+	local crowned, uncrowned = 0, 0
 	for _, g in ipairs(GROUPS) do
 		local list = buckets[g.name]
 		local built, hidden = 0, 0
@@ -173,7 +259,17 @@ function Shapes.start()
 			local s = seed(d.Position)
 			local before = added
 			local mist = (d.Name == "MistBank")
-			if g.name == "clouds" then
+			if g.name == "crowns" then
+				-- A crown is only built on a trunk that stands on its own ground. No trunk, or a trunk
+				-- that does not reach the ground, and no crown is made: the old ball is hidden with it.
+				local spot = crownSpot(d.Position)
+				if spot then
+					crown(spot, d.Size, s)
+					crowned += 1
+				else
+					uncrowned += 1
+				end
+			elseif g.name == "clouds" then
 				cloud(d.Position, d.Size, s, mist)
 			else
 				g.build(d.Position, d.Size, s)
@@ -181,10 +277,13 @@ function Shapes.start()
 			built += added - before
 			d.Transparency = 1
 			d.CastShadow = false
+			d:SetAttribute("HG_HidBy", "RusticShapes")
 			hidden += 1
 		end
 		print(string.format("[Shapes] %s: %d balls hidden, %d new parts (%d of %d)", g.name, hidden, built, math.min(#list, g.cap), #list))
 	end
+	local cliff = guardCliffGardens()
+	print(string.format("[Shapes] crowns: %d built on a trunk, %d left unbuilt (no trunk on the ground), %d cliff-garden moss crowns hidden", crowned, uncrowned, cliff))
 	print(string.format("[Shapes] done: %d new parts this pass", added))
 end
 

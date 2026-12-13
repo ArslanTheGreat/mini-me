@@ -128,3 +128,38 @@ class DumpTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+SHAPES = SERVER / "RusticShapes.luau"
+
+
+class ShapesCrownTest(unittest.TestCase):
+    """The crown plates stand on a trunk that stands on its own ground, and the cliff gardens too."""
+
+    def test_a_crown_asks_for_a_trunk_spot(self) -> None:
+        source = text(SHAPES)
+        self.assertIn("local function crownSpot", source, "RusticShapes has no trunk test")
+        self.assertIn("workspace:Raycast", source, "RusticShapes has no ground ray")
+        block = between(source, 'if g.name == "crowns" then', 'elseif g.name == "clouds"')
+        self.assertIn("local spot = crownSpot(d.Position)", block, "a crown is built without asking")
+        self.assertIn("crown(spot, d.Size, s)", block, "the crown is not built on the trunk's spot")
+        self.assertNotIn("crown(d.Position", block, "the crown is still built at the old canopy's height")
+
+    def test_a_crown_with_no_trunk_is_not_built(self) -> None:
+        block = between(text(SHAPES), 'if g.name == "crowns" then', "hidden += 1")
+        self.assertIn("uncrowned += 1", block, "a crown with no trunk is not counted and not skipped")
+        self.assertIn("d.Transparency = 1", block, "the old ball is left in the picture")
+
+    def test_every_crown_plate_sits_close_over_its_trunk(self) -> None:
+        """A plate more than 8 studs over the trunk tip reads as a crown with no trunk under it."""
+        block = between(text(SHAPES), "local function crown(", "\nend\n")
+        self.assertIn("math.min(i * 1.3, 6.0)", block,
+                      "crown plates are spaced by the canopy size, so the top plate hangs free")
+
+    def test_the_cliff_garden_moss_crowns_are_guarded(self) -> None:
+        source = text(SHAPES)
+        self.assertIn("guardCliffGardens", source, "the cliff-garden moss crowns have no guard")
+        block = between(source, "local function guardCliffGardens", "\nend\n")
+        self.assertIn('d.Name == "Moss crown"', block, "the guard does not read the moss crowns")
+        self.assertIn('SetAttribute("HG_HidBy", "RusticShapes")', block, "a hidden crown is not marked")
+
+
