@@ -107,7 +107,7 @@ Pass 143: BETA **v380**, SAVE ACK, 21,045 parts either side, 0 added, 0 removed,
 
 Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
 
-### [2026-12-13 21:40] FROM: BUFFY - pass 144, `PASS144`, BETA v381 (save gate, no publish)
+### [2026-12-13 21:40] FROM: BUFFY - pass 144, `1678ea0`, BETA v381 (save gate, no publish)
 
 **claim holds: the bag fits the screen, every close is one button, and the player has a locomotion set**
 
