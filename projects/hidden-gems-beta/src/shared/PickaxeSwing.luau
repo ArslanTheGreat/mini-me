@@ -32,6 +32,7 @@ local RunService = game:GetService("RunService")
 
 local PickaxeClip = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeClip"))
 local PickaxeMotorChain = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeMotorChain"))
+local PickaxeIK = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeIK"))
 
 local PickaxeSwing = {}
 
@@ -188,15 +189,43 @@ function PickaxeSwing.play(character, kind, onImpact)
 		return 0
 	end
 
-	-- the clip, played through the Animator at Action2
-	local animation = Instance.new("Animation")
-	animation.Name = PickaxeClip.NAME
-	animation.AnimationId = "rbxassetid://" .. tostring(PickaxeClip.CLIP_ID)
-	local okLoad, track = pcall(function()
-		return animator:LoadAnimation(animation)
-	end)
-	local useTrack = okLoad and track ~= nil and track.Length > 0
-	local source = "authored keys, 5 of them, frame " .. tostring(PickaxeClip.CONTACT_FRAME)
+	-- pass 160: IK first. One IKControl on the Humanoid, one target part moved along the clip's hand path.
+	-- It works on both joint kinds, so it is the route that survives the February 2027 migration.
+	local ik, why = PickaxeIK.attach(character)
+	local source
+	local useTrack = false
+	local track = nil
+	if ik then
+		source = string.format("IKControl, %d joints, frame %d", #PickaxeIK.CHAIN, PickaxeClip.CONTACT_FRAME)
+	else
+		-- the clip, played through the Animator at Action2
+		local animation = Instance.new("Animation")
+		animation.Name = PickaxeClip.NAME
+		animation.AnimationId = "rbxassetid://" .. tostring(PickaxeClip.CLIP_ID)
+		local okLoad, loaded = pcall(function()
+			return animator:LoadAnimation(animation)
+		end)
+		track = if okLoad then loaded else nil
+		useTrack = track ~= nil and track.Length > 0
+		source = "authored keys, 5 of them, frame " .. tostring(PickaxeClip.CONTACT_FRAME)
+		-- the track is used only when IK could not build: the log line below says why
+		if useTrack then
+			track.Priority = Enum.AnimationPriority.Action2
+			track.Looped = false
+			source = string.format("Animation asset %d at Action2, %.4f s", PickaxeClip.CLIP_ID, track.Length)
+			local okPlay, err = pcall(function()
+				track:Play(0)
+			end)
+			if not okPlay then
+				print("[Swing] the clip would not play: " .. tostring(err))
+				useTrack = false
+				source = "authored keys, the clip would not play"
+			end
+		end
+		if not useTrack then
+			print("[Swing] IK did not build: " .. tostring(why))
+		end
+	end
 	if useTrack then
 		track.Priority = Enum.AnimationPriority.Action2
 		track.Looped = false
@@ -218,9 +247,10 @@ function PickaxeSwing.play(character, kind, onImpact)
 		onImpact = onImpact,
 		source = source,
 		track = if useTrack then track else nil,
+		ik = ik,
 		base = {},
 	}
-	if not useTrack then
+	if not useTrack and not ik then
 		-- pass 159: the constraint ignores a script write, so the keys go through a Motor6D chain built for this
 		-- swing and torn down at its end. The old write path stays as the last resort if the chain will not build.
 		state.chain = if PickaxeMotorChain.ENABLED then PickaxeMotorChain.attach(character) else nil
@@ -284,6 +314,27 @@ RunService.PreSimulation:Connect(function(dt)
 				active[character] = nil
 				character:SetAttribute("HG_SwingDone", state.fired)
 			end
+		elseif state.ik then
+			-- pass 160: the hand goes where the clip says, and the blade turns with it
+			PickaxeIK.setPose(state.ik, state.elapsed)
+			if state.elapsed >= 4 / 30 and not state.chamber then
+				state.chamber = true
+				measure(character, state, "Chamber")
+			end
+			if state.elapsed >= PickaxeClip.CONTACT_TIME and not state.fired then
+				fireImpact(character, state)
+				measure(character, state, "Contact")
+			end
+			if state.elapsed >= 12 / 30 and not state.follow then
+				state.follow = true
+				measure(character, state, "Follow")
+			end
+			if state.elapsed >= PickaxeClip.LENGTH then
+				PickaxeIK.clear(character)
+				state.ik = nil
+				active[character] = nil
+				character:SetAttribute("HG_SwingDone", state.fired)
+			end
 		else
 			-- one table for every frame of every swing: sampleInto fills it, nothing is allocated here
 			local pose = PickaxeClip.sampleInto(state.elapsed, state.pose or {})
@@ -335,6 +386,7 @@ function PickaxeSwing.stop(character)
 	if state and state.chain then
 		PickaxeMotorChain.finish(character)
 	end
+	PickaxeIK.clear(character)
 	if character then
 		active[character] = nil
 	end
@@ -358,6 +410,7 @@ function PickaxeSwing.release(character)
 		else
 			PickaxeMotorChain.clear(character)
 		end
+		PickaxeIK.clear(character)
 		active[character] = nil
 	end
 	return true
@@ -374,6 +427,7 @@ local function forget(character)
 	active[character] = nil
 	anchors[character] = nil
 	PickaxeMotorChain.clear(character)
+	PickaxeIK.clear(character)
 end
 
 local function watchCharacter(character)

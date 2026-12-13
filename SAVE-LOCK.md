@@ -2,7 +2,7 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: BUFFY
-SINCE: 2026-12-13 06:35
-EXPIRES: 2026-12-13 07:15
-NOTE: pass 159 binds every crown to its own tree spot. Not published.
+HOLDER: free
+SINCE: 2026-12-13 04:04
+EXPIRES: 2026-12-13 04:04
+NOTE: pass 160 released the lock after BETA v423.
