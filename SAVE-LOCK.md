@@ -5,9 +5,7 @@ One line only, rewritten by the holder, and only by the holder:
 HOLDER: nobody
 SINCE: —
 EXPIRES: —
-NOTE: pass 146 saved BETA v378 (the last 3 flicker pairs), gate ACK, 527 parts either side, 0 added, 0 removed. W03 and W02 changed nothing. The lock is free.
-pass took it over, as the rules allow. Save run through the snapshot gate; the lock is kept after the save.
-Pass 144 already saved W02 v29, W03 v34 and BETA v371 under its own lock, gate ACK three times.
+NOTE: pass 147 saved W02 v30 (the ten worst floating spots, 15 parts set down), gate ACK, 73 parts either side, 0 added, 0 removed. BETA and W03 changed nothing and were not saved. The lock is free.
 
 Rules:
 - Before you save, write your name, the time, and an expiry 20 minutes ahead. If the lock is held by the other side and not expired, do not save: wait, or ask on the board.

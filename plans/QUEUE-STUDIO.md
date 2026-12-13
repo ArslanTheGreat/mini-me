@@ -27,32 +27,37 @@ job; no test rigs counted as proof. The owner's standing rules are one row each 
 
 ## NOW
 
-**Pass 146 (BETA v378) closed the last 3 flicker pairs, cleared the colonnade question and walked
-W02 once.** Numbers: `captures/p146/FLICKER-CUTTING-COLONNADE-W02.md`.
+**Pass 147 (W02 v30) set the ten worst W02 spots down, walked the W03 colonnade and measured the
+cutting house on the street.** Numbers: `captures/p147/HOUSE-COLONNADE-W02.md`.
 
-Done. The 3 leftover pairs read 12.070 against 12.070; the parts pass 145 had lifted went back
-−0.015 and −0.020, so each pair now reads 12.055/12.050 against 12.070 and the same test finds
-**0 pairs**. The W03 colonnade was **not** floating: the pass-145 ray started inside the column, so
-all 10 beams sit on `Column_A_W`, `Column_B_W` or `Column_B_E` with 0.018–0.104 of contact; **0 parts
-added**, clearance under the soffit **41.91**. W02 has a real Play walk now: 1,841 parts, 166 studs
-from the arrival point, one stop at z −97.8, no ceiling within 40 studs.
+**The cutting house is measured and stopped, waiting on one word.** On the street its plinth bottom
+reads **0.030** against `StreetFloor` **0.030**, gap **0.000**, bench step **1.650**, and its four
+seams read 0.450 / 0.350 / 0.750 / 0.200 — the same as before the drop, **change 0.00**. But at its
+own x the 5.20 plinth cuts 0.4 to 0.6 into the wall east of it (`SideWall`, `BackWall`,
+`CornerPost`, `Foundation`). One 0.6 shift west gives **0 cuts**. That shift is the owner's call.
+**W03 has a real Play walk now:** 2,003 parts, **105.8 studs**, 0 stalls on the route, lowest
+headroom **4.60** at the screen (z −86.8), and **no column caught the player** — Terrain stopped it
+1.26 studs from the body, 2.07 from the nearest column. **W02's ten worst spots are set down:** 15
+decoration parts, 16.5 to 37.7 studs of air gone, **15 of 15** re-measured at gap −0.000, **W02
+v30 SAVE ACK**.
 
-**Blocked, and it is `src`:** in BETA Play the player spawns anchored, ragdolled and at WalkSpeed 0
-at (3994, 3.6, 818), and `character_navigation` finds no route to the bench. So the four
-cutting-house 0.02 shifts stay Edit-numbered (gaps 0.43 / 0.33 / 0.73 / 0.18) until that is fixed.
+**BETA Play stays with the build chat.** The owner said the spawn bug is `src` and the build chat has
+it; I did not start a BETA Play session this pass, and I stopped two stale sessions that had been
+running for 16.7 hours so Edit work could go ahead.
 
-The cutting-house deck is also a place job now: the house and 5 NPCs stand on 1.4-thick `Find`
-patches 12.57 above `StreetFloor`, with a 12.87-stud edge 0.6 studs from the bench and no stair.
+**The house is one word from done**, and no part of it has been moved: the owner picks the 0.6 cut
+or the 0.6 shift west.
 
 Next, in this order:
 
-1. **The cutting-house deck**: put a floor under the house and a stair from the street, or move the
-   house down to the street. Needs the owner's choice — see the report's last section.
-2. **The 3 W02 pieces with no floor under them** (`two LanternFungus`, `Sign_ToHollowLanterns`).
-3. **`Architrave_W_7` and `Architrave_E_3` cut 1.34 and 1.48 through `RoofSlab` and `RoofPortal`.**
+1. **The cutting-house shift**, once the owner answers: at x 4147.4 the same seat gives 0 cuts, floor
+gap 0.000. It is one measured move in the place's own `BetaServer.CuttingHouse` copy, no rebuild.
+2. **The 42 W02 parts with nothing within 40 studs under them** (crystals, root clumps, the spore pod
+   at y 162, the `Stem` at y 65.9). Each needs a rock or a layout call before it moves.
+3. **The 5 `CoolWallLamp`s now on the hall floor** of `HG_DeepHall_C`: if they belong on a wall,
+   the owner names the wall and they go back up.
+4. **`Architrave_W_7` and `Architrave_E_3` cut 1.34 and 1.48 through `RoofSlab` and `RoofPortal`.**
    A 0.02 nudge cannot fix it; it needs a 1.5-stud move or a builder change.
-4. **`HG_CuttingHouse`'s 4 seams** in `CuttingHouse.luau`: plinth/bench 0.450, leg/tray 0.350,
-   anvil/block 0.750, block/tray 0.200. Still waiting on the walk above.
 
 Card work and the bag belong to the build side this pass: do not touch them.
 
