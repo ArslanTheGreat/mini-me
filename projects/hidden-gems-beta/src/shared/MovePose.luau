@@ -54,21 +54,22 @@ MovePose.DIRECTIONS = {
 }
 
 -- The pose per direction, in degrees, on top of the walk or run clip. All small on purpose:
---   lean     torso pitch, positive tips forward
+--   lean     torso pitch, positive tips forward. PASS 180: the three forward rows are 0. A run's 9 degrees and a
+--            sprint's 32 are the SPEED lean, and a fixed 4 on top of them read 13 at a run and 35 at a sprint.
 --   bank     torso roll, positive rolls toward the character's left
 --   waist    torso twist, positive turns the chest to the left
 --   armOpen  the shoulder's Z, how far the arms come off the body. CLIP-SPEC part 1 reads 0 in every
 --            direction: the clip's strafe does not open the arms, and an open here was read as the fold.
 --   stride   how much of the clip's stride this direction keeps, 1 is the full forward stride
 MovePose.ANGLES = {
-	forward = { yaw = 0, lean = 4, bank = 0, waist = 0, armOpen = 0, stride = 1.00 },
-	forwardLeft = { yaw = 45, lean = 4, bank = 4, waist = 6, armOpen = 0, stride = 0.95 },
+	forward = { yaw = 0, lean = 0, bank = 0, waist = 0, armOpen = 0, stride = 1.00 },
+	forwardLeft = { yaw = 45, lean = 0, bank = 4, waist = 6, armOpen = 0, stride = 0.95 },
 	left = { yaw = 90, lean = 2, bank = 8, waist = 10, armOpen = 0, stride = 0.85 },
 	backLeft = { yaw = 135, lean = -3, bank = 4, waist = 6, armOpen = 0, stride = 0.80 },
 	back = { yaw = 180, lean = -4, bank = 0, waist = 0, armOpen = 0, stride = 0.75 },
 	backRight = { yaw = -135, lean = -3, bank = -4, waist = -6, armOpen = 0, stride = 0.80 },
 	right = { yaw = -90, lean = 2, bank = -8, waist = -10, armOpen = 0, stride = 0.85 },
-	forwardRight = { yaw = -45, lean = 4, bank = -4, waist = -6, armOpen = 0, stride = 0.95 },
+	forwardRight = { yaw = -45, lean = 0, bank = -4, waist = -6, armOpen = 0, stride = 0.95 },
 }
 
 -- The lean a speed adds, in degrees: none at a walk, nine at a run, thirty-two at a sprint.
@@ -155,6 +156,7 @@ end
 
 function MovePose.newState()
 	return {
+		trueSpeed = 0,
 		direction = "forward",
 		yaw = 0,
 		speed = 0,
@@ -213,9 +215,14 @@ function MovePose.step(state, input, dt: number)
 		beat = state.beat * (state.beatLeft / state.beatSeconds)
 	end
 
-	-- 3. the speed the pose believes it is at, and the lean that speed brings
+	-- 3. THE SPEED THE BODY IS REALLY GOING, AND THE LEAN THAT SPEED BRINGS.
+	--   PASS 180: the lean used to be read off `state.speed`, an eased belief this module kept for itself. It
+	--   lagged, and when a runner was rebuilt the belief restarted at zero, so a body held at 26 studs sat at 22
+	--   in the pose and never reached the sprint gear. The lean now reads the true speed the caller measured this
+	--   frame. The eased value is still kept, but only as a number to report.
+	state.trueSpeed = speed
 	state.speed = MovePose.ease(state.speed, speed, dt, MovePose.EASE.speed)
-	state.leanSpeed = MovePose.leanFor(state.speed)
+	state.leanSpeed = MovePose.leanFor(state.trueSpeed)
 
 	-- 4. the four pose angles ease toward the direction's numbers, on top of the clip the legs play
 	local angles = MovePose.ANGLES[state.direction] or MovePose.ANGLES.forward

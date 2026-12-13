@@ -44,6 +44,7 @@ local MovePoseRunner = {}
 local LocomotionSet = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("LocomotionSet"))
 
 MovePoseRunner.TRACKS = {}
+MovePoseRunner.LAST_TRY = {}
 MovePoseRunner.CLIP_NAMES = { "idle", "walk", "run" }
 
 function MovePoseRunner.clips(character)
@@ -56,6 +57,13 @@ function MovePoseRunner.clips(character)
 	if cached and next(cached) ~= nil then
 		return cached
 	end
+	-- PASS 180: an empty set is retried at most once a second. Retrying every frame reloaded the clips, stopped
+	-- the track that was playing, and left the mixer with a half-faded old track and a new one.
+	local lastTry = MovePoseRunner.LAST_TRY[character]
+	if lastTry and os.clock() - lastTry < 1 then
+		return cached
+	end
+	MovePoseRunner.LAST_TRY[character] = os.clock()
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	local animator = humanoid and humanoid:FindFirstChildOfClass("Animator")
 	if not animator then
@@ -89,9 +97,17 @@ function MovePoseRunner.playClips(character, state)
 	if not tracks then
 		return nil
 	end
+	-- PASS 180: ONE CLIP AT A TIME, AT FULL WEIGHT. A fade let two and three clips share the mixer (measured
+	-- 0.70 and 0.30 on HG_run and HG_walk, and three tracks once), which blends the poses and reads as a fold.
+	-- A clip that is not the wanted one goes to weight zero in this frame, then stops.
 	for name, track in pairs(tracks) do
-		if name ~= state and track.IsPlaying then
-			track:Stop(0.12)
+		if name ~= state then
+			if track.WeightCurrent > 0 then
+				track:AdjustWeight(0, 0)
+			end
+			if track.IsPlaying then
+				track:Stop(0)
+			end
 		end
 	end
 	local wanted = tracks[state]
@@ -143,6 +159,7 @@ local function publish(character, state)
 	character:SetAttribute("HG_PoseArmOpen", math.floor(state.outArmOpen * 10 + 0.5) / 10)
 	character:SetAttribute("HG_PoseStride", math.floor(state.outStride * 100 + 0.5) / 100)
 	character:SetAttribute("HG_PoseSpeed", math.floor(state.outSpeed * 10 + 0.5) / 10)
+	character:SetAttribute("HG_PoseTrueSpeed", math.floor((state.trueSpeed or 0) * 10 + 0.5) / 10)
 	character:SetAttribute("HG_PoseSprint", math.floor((state.outSprint or 0) * 100 + 0.5) / 100)
 	character:SetAttribute("HG_PoseFov", math.floor((MovePoseRunner.fov or MovePose.FOV.base) * 10 + 0.5) / 10)
 end
@@ -199,7 +216,8 @@ function MovePoseRunner.attach(character)
 			live:Stop(0)
 		end
 	end
-	MovePoseRunner.TRACKS[character] = nil
+	-- PASS 180: the tracks are NOT dropped on attach. Dropping them here is what let a reload stop a clip in the
+	-- middle of a stride, so every attach made a new set and the mixer saw two clips at once.
 	-- The right shoulder is never this runner's: `PickaxeIK` puts one IKControl on that chain for the length of
 	-- a swing, and a second writer on the same chain makes the arm jitter. Dropping the row here is the whole
 	-- guard, and `MovePose.apply` skips a joint it does not have.
@@ -271,9 +289,23 @@ function MovePoseRunner.tick(runner, dt: number)
 		return 0
 	end
 	local move = humanoid.MoveDirection
-	local velocity = root.AssemblyLinearVelocity
-	local flat = Vector3.new(velocity.X, 0, velocity.Z)
-	local speed = flat.Magnitude
+	-- PASS 180: THE TRUE GROUND SPEED. Not a velocity component, not a walk speed, and not a value this runner
+	-- sets for itself: the ground the body actually covered since the last frame, over the time it took. That
+	-- is the one number the lean and the sprint gear may read.
+	local here = root.Position
+	local last = runner.lastPos or here
+	runner.lastPos = here
+	local delta = here - last
+	local flat = Vector3.new(delta.X, 0, delta.Z)
+	local raw = flat.Magnitude / math.max(dt, 1 / 240)
+	if raw > 60 then
+		raw = 0 -- a teleport, not movement
+	end
+	-- A single frame over a physics step is noisy on this rig (reads of 19.5, 15.0, 1.3 and 25.5 inside half a
+	-- second while the body was moving). The measurement stays the real distance covered; it is averaged over
+	-- 0.08 s so one stumble cannot throw the gear. Nothing here is a target speed.
+	runner.speedRaw = MovePose.ease(runner.speedRaw or raw, raw, dt, 0.08)
+	local speed = math.max(runner.speedRaw, math.min(raw, (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude * 3))
 	-- PASS 179: the sprint state is the GEAR, not "faster than a walk". At 19 studs a second the owner still
 	-- sees a run, so the sprint amount may not start until the body is at SPRINT_GEAR.
 	local sprinting = speed >= MovePose.SPRINT_GEAR
@@ -289,9 +321,14 @@ function MovePoseRunner.tick(runner, dt: number)
 		moveX, moveZ = unit.X, unit.Z
 	end
 	-- the clip that plays is chosen from the same speed this pose reads, so the two never disagree
+	-- PASS 180: ONE CLIP AT A TIME, AND ONLY ON A CHANGE. Calling the mixer every frame played, stopped and
+	-- weighed the same tracks 60 times a second, and two clips sat at weight 1.00 together. The state is now
+	-- played once, when it changes.
 	local clipState = if speed < MovePoseRunner.QUIET_SPEED then "idle" elseif running then "run" else "walk"
-	MovePoseRunner.playClips(runner.character, clipState)
-	runner.clip = clipState
+	if runner.clip ~= clipState then
+		MovePoseRunner.playClips(runner.character, clipState)
+		runner.clip = clipState
+	end
 	MovePose.step(runner.state, { moveX = moveX, moveZ = moveZ, speed = speed, sprint = sprinting }, dt)
 	MovePoseRunner.easeFov(runner.character, runner.state)
 	publish(runner.character, runner.state)
@@ -314,7 +351,11 @@ RunService.Heartbeat:Connect(function(dt)
 end)
 
 local function watchPlayer(player)
+	-- PASS 180: how many times this player's character has been attached, so a rebuilt runner is visible in a
+	-- plain read rather than guessed at.
+	player:SetAttribute("HG_AttachCount", 0)
 	player.CharacterAdded:Connect(function(character)
+		player:SetAttribute("HG_AttachCount", (tonumber(player:GetAttribute("HG_AttachCount")) or 0) + 1)
 		task.defer(MovePoseRunner.attach, character)
 	end)
 	if player.Character then

@@ -98,7 +98,7 @@ class DirectionTest(unittest.TestCase):
         row = self.pose.angles["forward"]
         self.assertEqual(0, self.pose.directions["forward"])
         self.assertEqual(0, row["yaw"])
-        self.assertEqual(4, row["lean"], "the forward pose must tip forward")
+        self.assertEqual(0, row["lean"], "the forward rows add no pitch: the speed lean is the lean")
         self.assertEqual(0, row["bank"], "forward banks nowhere")
         self.assertEqual(1.0, row["stride"])
 
