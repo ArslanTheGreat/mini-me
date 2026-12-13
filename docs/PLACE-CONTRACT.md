@@ -152,6 +152,36 @@ plus six legs, `Humanoid` with `HumanoidRootPart`, attribute `Kind = "skitter"`,
 4 studs from any seam inside `HG_Creature_W02` or `HG_Creature_W03`.** Until it exists, the loop runs the
 `SandSkitter` row on a placeholder body cloned in Play only, which is never saved.
 
+## The ore in W02 and W03, wired in pass 152
+
+Both maps had their six nodes and no script. Pass 152 added exactly three scripts and one tool, and
+saved both places.
+
+| what | where | what it is |
+|---|---|---|
+| `PhysicalMining` | `ServerScriptService.BetaServer` | a copy of `src/server/PhysicalMining.luau`, byte for byte; the swing rule is the `pickaxe-required` row |
+| `Mining` | `ReplicatedStorage.Shared` | a copy of `src/shared/Mining.luau`, the core maths |
+| `GradeLabel` | `ReplicatedStorage.Shared` | a copy of `src/shared/GradeLabel.luau` |
+| the six nodes | `workspace.BETA_Nodes` | moved whole from `Workspace.HG_Ore_W0N`; names unchanged; `Cavern` set true on each |
+| `Pickaxe` | `StarterPack` | one `Handle`, `ToolId` = `pickaxe`; the strike is refused without it |
+
+**The eight placeholders.** `PhysicalMining` calls `MiningService`, `GirlGear`, `DeepWell`,
+`VillageCavern`, `Guidance`, `SeamRush`, `CuttingHouse` and `Wallet` with `WaitForChild` and no
+timeout. A map that lacks one waits for ever on the last swing and never drops its core. `BetaServer`
+holds those eight names as `ModuleScript`s that return `{}` and say on their first line that they are
+placeholders. **They are not the game.** The Shards, the dust, the guidance and the wallet do nothing
+in a map place, and the cut prompt answers "no Config rate for this core".
+
+**The grade on a drop.** `popCore` reads `seam:GetAttribute("Grade")` and passes it on only when it
+is a **number**. The nodes carry a **letter** (`plans/w02-w03-grades.md`), so a dropped core takes a
+random letter and the node's own numeral is lost on the drop. The node reads its letter, the core does
+not. One line in `src/server/PhysicalMining.luau` would fix it and that file is the build side's.
+
+Play, pass 152: one node mined on each map in three swings to `BROKEN`, a `GemCore` dropped **2.8**
+studs from it with `Cut core` and `Take core` on it, and the console line
+`[Mining] core pops out for Mundane_Lion, cut prompt E, take prompt Q, GemCore`. Numbers in
+`captures/p152/W02-W03-ORE-PLAY.md`.
+
 ## The cave light, locked by the owner in pass 139
 
 These are rules, not numbers in the table above, and they are not ours to change:
