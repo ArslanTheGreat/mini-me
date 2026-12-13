@@ -56,7 +56,11 @@ function OreNodes.dress(node: any, index: number): string
 	local number = GradeLabel.number(shown)
 	node:SetAttribute("GradeNumber", number)
 	node:SetAttribute("Hits", Config.seamHits)
-	node:SetAttribute("SeamTier", "seam")
+	-- Pass 149: a place may already say what its nodes are, and the owner's word keeps a map node at
+	-- `stone`. The boot writes a default only when there is nothing there.
+	if node:GetAttribute("SeamTier") == nil then
+		node:SetAttribute("SeamTier", "seam")
+	end
 	if node:GetAttribute("DamageStage") == nil then
 		node:SetAttribute("DamageStage", 0)
 	end

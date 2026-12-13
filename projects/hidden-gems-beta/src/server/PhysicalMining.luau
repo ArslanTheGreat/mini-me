@@ -47,6 +47,40 @@ local TOOL = {
 	[5] = { gap = GAP[5], power = 1, trail = Color3.fromRGB(255, 255, 255) },
 }
 
+-- Pass 149: a map place may not have these siblings at all. A `WaitForChild` with no timeout waited for
+-- ever on the first breaking swing, and the place answered HTTP 524. Every wait now has a timeout, and a
+-- missing sibling returns nil, so the caller gives a plain line and plays on. When the sibling is there the
+-- call is the same call as before.
+local SIBLING_TIMEOUT = 2
+local siblings = {}
+
+local function sibling(name: string)
+	local known = siblings[name]
+	if known ~= nil then
+		return known or nil
+	end
+	local leaf = script.Parent:FindFirstChild(name)
+	if not leaf then
+		local ok, later = pcall(function()
+			return script.Parent:WaitForChild(name, SIBLING_TIMEOUT)
+		end)
+		leaf = if ok then later else nil
+	end
+	if not leaf or not leaf:IsA("ModuleScript") then
+		siblings[name] = false
+		return nil
+	end
+	local ok, module = pcall(require, leaf)
+	if not ok then
+		siblings[name] = false
+		return nil
+	end
+	siblings[name] = module
+	return module
+end
+
+PhysicalMining.sibling = sibling
+
 local lastSwing = {}
 local brokeThis = {}
 local hitsByTier = {}
@@ -214,14 +248,20 @@ local TIER_KIND = { timber = "tier1", village = "tier1", dark = "seam", vault = 
 -- The Shards a loose core pays, read from the same Config table the Cutting House reads.
 local function payLooseCore(player: Player, row): (boolean, string)
 	local shards, glimmer = nil, 0
+	local CuttingHouse = sibling("CuttingHouse")
+	if not CuttingHouse then
+		return false, "no Cutting House here, so no rate for this core"
+	end
 	pcall(function()
-		local CuttingHouse = require(script.Parent:WaitForChild("CuttingHouse"))
 		shards, glimmer = CuttingHouse.rateFor(row)
 	end)
 	if not shards then
 		return false, "no Config rate for this core"
 	end
-	local Wallet = require(script.Parent:WaitForChild("Wallet"))
+	local Wallet = sibling("Wallet")
+	if not Wallet then
+		return false, "no Wallet here, so the cut pays nothing"
+	end
 	local paid, balance = Wallet.add(player, "shards", shards, "cut " .. tostring(row.label))
 	if not paid then
 		return false, "the wallet refused the cut"
@@ -244,8 +284,11 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 		-- Pass 139: a seam shows its grade on the wall, so the core it drops must carry that grade. The
 		-- numeral the player walked to is the numeral they get.
 		if row and forcedGrade then
+			-- Pass 149: the letter comes from Config, not from a second helper. A missing or old
+			-- `Mining.gradeName` used to stop this block half way and leave the core wearing the random
+			-- letter it was made with.
 			row.grade = math.clamp(math.floor(forcedGrade), 1, #Config.gradeNames)
-			row.gradeName = SharedMining.gradeName(row.grade)
+			row.gradeName = Config.gradeNames[row.grade]
 			row.label = "Tier " .. row.tier .. " core (" .. row.gradeName .. ")"
 		end
 	end)
@@ -360,7 +403,13 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 	takePrompt.Triggered:Connect(function(who)
 		if taken then return end
 		taken = true
-		local Mining = require(script.Parent:WaitForChild("MiningService"))
+		local Mining = sibling("MiningService")
+		if not Mining then
+			who:SetAttribute("BETA_Toast", "Cores are not kept in this place")
+			print("[Mining] take prompt: no MiningService here, core dropped")
+			core:Destroy()
+			return
+		end
 		local held = Mining.addCores(who, row)
 		local line = string.format("Took %s, %d cores in the bag", tostring(row.label), held)
 		who:SetAttribute("BETA_Toast", line)
@@ -397,9 +446,15 @@ local function popCore(seam: Model, player: Player, tier: string)
 	local shown = seam:GetAttribute("Grade")
 	local forced = nil
 	if type(shown) == "number" then
-		forced = shown
-	elseif type(shown) == "string" then
+		forced = math.clamp(math.floor(shown), 1, #Config.gradeNames)
+	elseif type(shown) == "string" and shown ~= "" then
 		forced = GradeLabel.number(shown)
+	else
+		-- a node with no letter at all still gets the number it carries, so the core is never random
+		local number = seam:GetAttribute("GradeNumber")
+		if type(number) == "number" then
+			forced = math.clamp(math.floor(number), 1, #Config.gradeNames)
+		end
 	end
 	local core = spawnCore(pivot * CFrame.new(0, 0.5, 1.2), player, tier, forced)
 	local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
@@ -550,10 +605,13 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	end
 
 	-- the real hit path, so Shards, cores and the card are untouched
-	local ok = pcall(function()
-		local MiningService = require(script.Parent:WaitForChild("MiningService"))
-		MiningService._hit(player, seam)
-	end)
+	local MiningService = sibling("MiningService")
+	local ok = false
+	if MiningService then
+		ok = pcall(function()
+			MiningService._hit(player, seam)
+		end)
+	end
 	if not ok then
 		-- no service: flip it ourselves so the cavern Shards listener still pays
 		if hits >= needed then
@@ -565,10 +623,13 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 
 	-- the tool on the best equipped Mica Vale adds its Shards on every landed hit
 	pcall(function()
-		local GirlGear = require(script.Parent:WaitForChild("GirlGear"))
+		local GirlGear = sibling("GirlGear")
+		local DeepWell = sibling("DeepWell")
+		if not GirlGear or not DeepWell then
+			return
+		end
 		local bonus = GirlGear.dustOnHit(player)
 		if bonus > 0 then
-			local DeepWell = require(script.Parent:WaitForChild("DeepWell"))
 			DeepWell.addDust(player, bonus)
 		end
 	end)
@@ -577,20 +638,37 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if hits >= needed and not seam:GetAttribute("PaidDust") then
 		seam:SetAttribute("PaidDust", true)
 		pcall(function()
-			require(script.Parent:WaitForChild("GirlGear")).dropFromSeam(player, tier)
+			local GirlGear = sibling("GirlGear")
+			if GirlGear then
+				GirlGear.dropFromSeam(player, tier)
+			end
 		end)
 		pcall(function()
 			if seam:GetAttribute("Rush") then
-				require(script.Parent:WaitForChild("SeamRush")).paid(player, seam)
+				local SeamRush = sibling("SeamRush")
+				if not SeamRush then
+					print("[Shards] no SeamRush here, rush seam pays nothing")
+					return
+				end
+				SeamRush.paid(player, seam)
 				return
 			end
-			local DeepWell = require(script.Parent:WaitForChild("DeepWell"))
-			local Cavern = require(script.Parent:WaitForChild("VillageCavern"))
-			local amount = (Cavern.DUST_BY_TIER and Cavern.DUST_BY_TIER[tier]) or Config.economy.shardsPerSeam or 5
+			local DeepWell = sibling("DeepWell")
+			if not DeepWell then
+				print("[Shards] no DeepWell here, so no Shards are banked (the seam still breaks)")
+				return
+			end
+			local Cavern = sibling("VillageCavern")
+			local amount = (Cavern and Cavern.DUST_BY_TIER and Cavern.DUST_BY_TIER[tier])
+				or Config.economy.shardsPerSeam
+				or 5
 			local total = DeepWell.addDust(player, amount)
 			print(string.format("[Shards] seam %s paid %d, Shards now %d", seam.Name, amount, total))
 			pcall(function()
-				require(script.Parent:WaitForChild("Guidance")).seamBroke(player, tier)
+				local Guidance = sibling("Guidance")
+				if Guidance then
+					Guidance.seamBroke(player, tier)
+				end
 			end)
 		end)
 	end

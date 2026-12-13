@@ -101,10 +101,73 @@ class OreNodeWiringTest(unittest.TestCase):
         self.assertIn("local function seamFolders(): { any }", mining)
         self.assertIn("for _, folder in ipairs(folders) do", mining)
 
+    def test_a_place_that_already_says_stone_keeps_stone(self) -> None:
+        """Pass 149: the boot writes a default tier only when the node has none."""
+        ore = text(ORE)
+        guarded = ore.split('if node:GetAttribute("SeamTier") == nil then', 1)
+        self.assertEqual(len(guarded), 2, "SeamTier must be written only when it is missing")
+        self.assertIn('node:SetAttribute("SeamTier", "seam")', guarded[1], "the default lives inside the guard")
+        before = ore.split('if node:GetAttribute("SeamTier") == nil then', 1)[0]
+        self.assertNotIn('node:SetAttribute("SeamTier", "seam")', before, "nothing writes the tier before the guard")
+
+    def test_the_drop_carries_the_letter_the_node_wears(self) -> None:
+        """Pass 149: a IV node drops a IV core. The letter comes from Config, not from a second helper."""
+        mining = text(MINING)
+        spawn = mining.split("local function spawnCore(", 1)[1].split("\nend", 1)[0]
+        self.assertIn("row.gradeName = Config.gradeNames[row.grade]", spawn)
+        self.assertNotIn("SharedMining.gradeName(row.grade)", spawn, "a missing helper must not leave a random letter")
+        pop = mining.split("local function popCore(", 1)[1].split("\nend", 1)[0]
+        self.assertIn('seam:GetAttribute("Grade")', pop)
+        self.assertIn("GradeLabel.number(shown)", pop)
+        self.assertIn('seam:GetAttribute("GradeNumber")', pop, "a node with no letter still pays its number")
+        self.assertLess(pop.index("GradeLabel.number(shown)"), pop.index("spawnCore("))
+
     def test_it_starts_on_the_server(self) -> None:
         cavern = text(SRC / "server" / "VillageCavern.luau")
         self.assertIn('require(script.Parent:WaitForChild("OreNodes"))', cavern)
         self.assertIn("OreNodes.start()", cavern)
+
+
+class SiblingTest(unittest.TestCase):
+    """Pass 149: a missing sibling degrades, it never waits for ever."""
+
+    NAMES = ("MiningService", "GirlGear", "DeepWell", "VillageCavern", "Guidance", "SeamRush",
+             "CuttingHouse", "Wallet")
+
+    def test_every_wait_has_a_timeout(self) -> None:
+        mining = text(MINING)
+        self.assertIn("local SIBLING_TIMEOUT = 2", mining)
+        self.assertIn("script.Parent:WaitForChild(name, SIBLING_TIMEOUT)", mining)
+        for line in mining.splitlines():
+            if "script.Parent:WaitForChild(" not in line:
+                continue
+            name = re.search(r'script\.Parent:WaitForChild\("([^"]+)"', line)
+            if not name or name.group(1) == "MineAir":
+                continue
+            self.assertRegex(line, r'WaitForChild\("[^"]+", (?:\d+|SIBLING_TIMEOUT)\)',
+                             "a wait with no timeout hangs the place: " + line.strip())
+
+    def test_the_eight_siblings_go_through_the_helper(self) -> None:
+        mining = text(MINING)
+        for name in self.NAMES:
+            self.assertIn('"%s"' % name, mining)
+            self.assertNotIn('script.Parent:WaitForChild("%s")' % name, mining,
+                             "%s is still waited on without a timeout" % name)
+        self.assertIn("PhysicalMining.sibling = sibling", mining)
+
+    def test_a_missing_service_still_breaks_the_seam(self) -> None:
+        mining = text(MINING)
+        self.assertIn('local MiningService = sibling("MiningService")', mining)
+        self.assertIn("local ok = false\n\tif MiningService then", mining, "the service is optional")
+        self.assertIn('local Mining = sibling("MiningService")', mining, "the take prompt asks the helper")
+        self.assertIn("Cores are not kept in this place", mining, "and says so in plain words")
+        self.assertIn('print("[Shards] no DeepWell here, so no Shards are banked (the seam still breaks)")', mining)
+        self.assertIn('seam:SetAttribute("Spent", true)', mining, "the swing finishes without the service")
+
+    def test_the_travel_doors_wait_for_save_with_a_timeout(self) -> None:
+        doors = text(SRC / "server" / "TravelDoors.luau")
+        self.assertIn('script.Parent:WaitForChild("Save", 5)', doors)
+        self.assertIn("local Save = nil", doors, "a map place has no Save, and the doors still work")
 
 
 if __name__ == "__main__":

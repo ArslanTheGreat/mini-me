@@ -96,6 +96,22 @@ The four place rows turned `locked` in pass 136, when the source the place has r
 was written back into `src`. The mouth row moved from 7.35 to **7.50**: the lamp that hangs
 over the walk left 7.50 studs of headroom, and the lintel chip above it leaves 8.50.
 
+## Mining that ships openly wrong (pass 149)
+
+Three faults the studio found in real Play, and the rule each one is now held by.
+
+| fault | what it did | the rule now |
+| --- | --- | --- |
+| the grade was lost on the drop | a player broke a `IV` node and the core it dropped wore a random letter | the core's letter comes from the node: `popCore` reads `Grade` (number or letter) and `GradeNumber`, and `spawnCore` writes `Config.gradeNames[row.grade]` itself, so a broken or old `Mining.gradeName` cannot leave the random letter behind |
+| a missing sibling hung the server | the first breaking swing waited for ever on eight `WaitForChild` calls and the place answered HTTP 524 | `PhysicalMining.sibling(name)` waits at most **2 s**, caches the answer, and returns nil when the sibling is absent. A missing `MiningService` still breaks the seam (`Spent` is set here), a missing `DeepWell` skips banking, and a missing `Wallet` or `CuttingHouse` gives a plain line. Nothing waits for ever |
+| `OreNodes` overwrote what a place says | its boot wrote `SeamTier = "seam"` on every node | the boot writes a tier **only when the attribute is missing**. A place that says `stone` keeps `stone` |
+
+`TravelDoors` already waits for `Save` with a timeout of 5 s and carries `Save = nil`, so a map place without
+`Save` still opens its doors. `scripts/test/test_ore_grades.py` holds all four rules.
+
+Play, BETA v400 (pass 149, before the save): a `IV` node broke in 3 swings and its core read `GradeName` **IV**
+and `Grade` **4**; the three swings returned inside one server call, so no wait hung.
+
 ## The ultimate contract (pass 148)
 
 Every one of the 43 girls feeds the same module: `Shared/Ultimate`. The card already holds her family, and
