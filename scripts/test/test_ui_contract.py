@@ -307,6 +307,52 @@ def check_exit_bag_key() -> tuple[bool, str]:
                    else "the bag key only opens: no close path in its handler")
 
 
+TALK = BETA / "client" / "TalkBox.luau"
+
+
+def check_talk_width() -> tuple[bool, str]:
+    """Pass 147: the talk box is as wide as the bag - min(340, screen - 24) - so it fits a 320 px phone."""
+    source = text(HUD)
+    formula = "math.min(HudLayout.BAG_MAX, vp.w - HudLayout.TALK_MARGIN * 2)"
+    at320 = min(BAG_MAX, 320 - 12 * 2)
+    at760 = min(BAG_MAX, 760 - 12 * 2)
+    ok = formula in source and at320 == BAG_AT_320 and at760 == BAG_MAX
+    return ok, "%.0f px at 320, %.0f px at 760 (agreed %d and %d), formula %s" % (
+        at320, at760, BAG_AT_320, BAG_MAX, "present" if formula in source else "missing")
+
+
+def check_talk_close() -> tuple[bool, str]:
+    source = text(TALK)
+    width, height = close_button_size()
+    shared = "local close = CloseButton.make(box)" in source
+    own = 'Text = "CLOSE"' in source or 'Text = "X"' in source
+    ok = shared and not own and (width, height) == BAG_CLOSE
+    return ok, "shared close %s, own close text %s, button %.0f x %.0f" % (
+        "used" if shared else "missing", "yes" if own else "no", width, height)
+
+
+def check_talk_font() -> tuple[bool, str]:
+    source = text(TALK)
+    card = numbers(r"HudLayout\.CARD_NAME = ([0-9.]+)", text(HUD), "CARD_NAME")[0]
+    ok = ("local FONT = Enum.Font.BuilderSansBold" in source and "local TEXT = HudLayout.CARD_NAME" in source
+          and card >= MIN_TEXT)
+    return ok, "BuilderSansBold at %.0f px (card name size, min %d)" % (card, MIN_TEXT)
+
+
+def check_talk_four_ways() -> tuple[bool, str]:
+    source = text(TALK)
+    faults = []
+    if "catcher.Activated:Connect(TalkBox.hide)" not in source:
+        faults.append("no outside tap")
+    if "Enum.KeyCode.Escape" not in source:
+        faults.append("no Escape")
+    if '"HG_Bag"' not in source:
+        faults.append("no bag key path")
+    if "close.Activated:Connect(TalkBox.hide)" not in source:
+        faults.append("no close button path")
+    return not faults, ("; ".join(faults) if faults else "close, outside tap, Escape and the bag key all close it")
+
+
 CHECKS = {
     "bag-panel-width": check_bag_width,
     "bag-panel-scale": check_bag_scale,
@@ -324,6 +370,10 @@ CHECKS = {
     "exit-escape": check_exit_escape,
     "exit-bag-key": check_exit_bag_key,
     "bag-starts-closed": check_bag_starts_closed,
+    "talk-width": check_talk_width,
+    "talk-close": check_talk_close,
+    "talk-font": check_talk_font,
+    "talk-four-ways": check_talk_four_ways,
 }
 
 

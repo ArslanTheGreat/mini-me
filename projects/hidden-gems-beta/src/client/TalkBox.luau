@@ -1,38 +1,52 @@
 --!nonstrict
 -- StarterPlayer/StarterPlayerScripts/BetaClient/TalkBox
--- Pass 146: the NPC talk box. One box, one voice, short lines.
+-- Pass 147: the NPC talk box, measured against `docs/UI-CONTRACT.md` and `docs/UI-SPEC` rules.
 --
--- Rules this file keeps:
---   * ONE box on screen. A new line replaces the old one; lines never stack.
---   * Short lines only: a line is cut at 92 letters and the box holds three short lines at most.
---   * It never covers the bag or the HUD. The rectangle comes from `HudLayout.talkBox`, which is measured
---     against the bag panel and the bottom bar at 320, 800 and 2554 px wide in
---     `scripts/test/test_talk_box.py`.
---   * It closes itself after 5 s, and a tap on it closes it at once.
---
--- The lines come from the server: `NpcTalk` puts a prompt on every person and fires `HG_Talk` with the name
--- of the person and one short line. Nothing here reads the place.
+-- The rules this file keeps:
+--   * ONE box. A new press replaces the lines; lines never stack.
+--   * SHORT: at most three lines, each at most 46 letters. Never a wall of text.
+--   * PHONE FIRST: the box is `min(340, screen - 24)` wide - 296 px at 320 px wide - the same rule as the bag.
+--   * ONE CLOSE: the shared `CloseButton`, 100 x 26, top right, 6 px inside. No panel close is drawn here.
+--   * FOUR WAYS OUT, the same four as the bag: the CLOSE button, a tap outside the box, Escape, and the bag
+--     key (the bag opens and this box hides, so the key's effect is to close the talk).
+--   * TALKING STOPS THE WALK: the player's own Humanoid is put to WalkSpeed 0 while the box is up and the
+--     speed it had is given back when the box closes.
+--   * THE TEXT IS THE CARD NAME TEXT: BuilderSansBold at `HudLayout.CARD_NAME` (16 px), the same as a card name.
+--   * One line a press, up to three, then a single "…" press closes. The "…" is a button in the box, and a
+--     second press on the same NPC's prompt closes it too.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local HudLayout = require(Shared:WaitForChild("HudLayout"))
+local CloseButton = require(Shared:WaitForChild("CloseButton"))
 
 local TalkBox = {}
 
-local SHOW_SECONDS = 5
-local MAX_LINE = 92
 local MAX_LINES = 3
+local MAX_LINE = 46
+local IDLE_SECONDS = 20
+local FONT = Enum.Font.BuilderSansBold
+local TEXT = HudLayout.CARD_NAME
 
 local screen = nil
+local catcher = nil
 local box = nil
 local who = nil
-local lineLabel = nil
-local lines = {}
+local rows = {}
+local more = nil
+local shown = {}
 local hideAt = 0
+local savedWalk = nil
+
+local function humanoid()
+	local character = player.Character
+	return character and character:FindFirstChildOfClass("Humanoid") or nil
+end
 
 local function viewport()
 	local camera = workspace.CurrentCamera
@@ -40,17 +54,72 @@ local function viewport()
 	return HudLayout.viewport(size.X, size.Y)
 end
 
+local function short(text)
+	local one = string.gsub(tostring(text or ""), "%s+", " ")
+	one = string.gsub(one, "^%s+", "")
+	one = string.gsub(one, "%s+$", "")
+	if #one > MAX_LINE then
+		one = string.sub(one, 1, MAX_LINE - 1) .. "."
+	end
+	return one
+end
+
+local function stopWalk()
+	local hum = humanoid()
+	if hum and hum.WalkSpeed > 0 then
+		savedWalk = hum.WalkSpeed
+		hum.WalkSpeed = 0
+		box:SetAttribute("TalkWalk", 0)
+	end
+end
+
+local function giveWalkBack()
+	local hum = humanoid()
+	if savedWalk and hum then
+		hum.WalkSpeed = savedWalk
+	end
+	savedWalk = nil
+	if box then
+		box:SetAttribute("TalkWalk", hum and hum.WalkSpeed or -1)
+	end
+end
+
+-- The four ways out all land here.
+function TalkBox.hide()
+	if box then
+		box.Visible = false
+	end
+	if catcher then
+		catcher.Visible = false
+	end
+	hideAt = 0
+	giveWalkBack()
+	box:SetAttribute("TalkOpen", false)
+end
+
 local function build()
 	screen = Instance.new("ScreenGui")
 	screen.Name = "HG_TalkScreen"
 	screen.ResetOnSpawn = false
 	screen.IgnoreGuiInset = true
-	screen.DisplayOrder = 40
+	screen.DisplayOrder = 41
 	screen.Parent = playerGui
+
+	-- a tap outside the box: a full screen catcher BEHIND the box, so the box is never under its own catcher
+	catcher = Instance.new("TextButton")
+	catcher.Name = "HG_TalkCatcher"
+	catcher.BackgroundTransparency = 1
+	catcher.Text = ""
+	catcher.Size = UDim2.fromScale(1, 1)
+	catcher.ZIndex = 1
+	catcher.Visible = false
+	catcher.Parent = screen
+	catcher.Activated:Connect(TalkBox.hide)
 
 	box = Instance.new("Frame")
 	box.Name = "HG_TalkBox"
 	box.Visible = false
+	box.ZIndex = 2
 	box.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
 	box.BackgroundTransparency = 0.08
 	box.BorderSizePixel = 0
@@ -65,43 +134,55 @@ local function build()
 	who = Instance.new("TextLabel")
 	who.Name = "Who"
 	who.BackgroundTransparency = 1
-	who.Position = UDim2.fromOffset(14, 6)
-	who.Size = UDim2.new(1, -28, 0, 20)
-	who.Font = Enum.Font.BuilderSansBold
-	who.TextSize = 15
+	who.Position = UDim2.new(0, 12, 0, 6)
+	who.Size = UDim2.new(1, -(CloseButton.W + CloseButton.INSET * 2 + 12), 0, 26)
+	who.Font = FONT
+	who.TextSize = TEXT
 	who.TextXAlignment = Enum.TextXAlignment.Left
 	who.TextColor3 = Color3.fromRGB(255, 196, 96)
+	who.ZIndex = 3
 	who.Text = ""
 	who.Parent = box
 
-	lineLabel = Instance.new("TextLabel")
-	lineLabel.Name = "Line"
-	lineLabel.BackgroundTransparency = 1
-	lineLabel.Position = UDim2.fromOffset(14, 28)
-	lineLabel.Size = UDim2.new(1, -28, 1, -34)
-	lineLabel.Font = Enum.Font.BuilderSans
-	lineLabel.TextSize = 16
-	lineLabel.TextWrapped = true
-	lineLabel.TextXAlignment = Enum.TextXAlignment.Left
-	lineLabel.TextYAlignment = Enum.TextYAlignment.Top
-	lineLabel.TextColor3 = Color3.fromRGB(245, 241, 230)
-	lineLabel.Text = ""
-	lineLabel.Parent = box
-	local limit = Instance.new("UITextSizeConstraint")
-	limit.MaxTextSize = 16
-	limit.Parent = lineLabel
+	for index = 1, MAX_LINES do
+		local row = Instance.new("TextLabel")
+		row.Name = "Line" .. index
+		row.BackgroundTransparency = 1
+		row.Position = UDim2.fromOffset(12, 34 + (index - 1) * 20)
+		row.Size = UDim2.new(1, -24, 0, 20)
+		row.Font = FONT
+		row.TextSize = TEXT
+		row.TextWrapped = true
+		row.TextXAlignment = Enum.TextXAlignment.Left
+		row.TextColor3 = Color3.fromRGB(245, 241, 230)
+		row.ZIndex = 3
+		row.Text = ""
+		row.Parent = box
+		local limit = Instance.new("UITextSizeConstraint")
+		limit.MaxTextSize = TEXT
+		limit.Parent = row
+		rows[index] = row
+	end
 
-	local button = Instance.new("TextButton")
-	button.Name = "Close"
-	button.BackgroundTransparency = 1
-	button.Text = ""
-	button.Size = UDim2.fromScale(1, 1)
-	button.ZIndex = 2
-	button.Parent = box
-	button.Activated:Connect(function()
-		box.Visible = false
-		hideAt = 0
-	end)
+	-- the one shared close button, 100 x 26, top right, 6 px inside
+	local close = CloseButton.make(box)
+	close.ZIndex = 4
+	close.Activated:Connect(TalkBox.hide)
+
+	-- the "…" press: the last press of a conversation closes it
+	more = Instance.new("TextButton")
+	more.Name = "More"
+	more.BackgroundTransparency = 1
+	more.Font = FONT
+	more.TextSize = TEXT
+	more.TextColor3 = Color3.fromRGB(245, 241, 230)
+	more.Text = "…"
+	more.AnchorPoint = Vector2.new(1, 1)
+	more.Position = UDim2.new(1, -6, 1, -6)
+	more.Size = UDim2.fromOffset(44, 26)
+	more.ZIndex = 4
+	more.Parent = box
+	more.Activated:Connect(TalkBox.hide)
 end
 
 local function place()
@@ -115,52 +196,58 @@ local function place()
 	box:SetAttribute("TalkRect", string.format("%d,%d,%d,%d", r.x, r.y, r.w, r.h))
 end
 
--- One short line: cut at MAX_LINE and wrapped onto at most MAX_LINES lines.
-local function tidy(text)
-	local one = string.gsub(tostring(text or ""), "%s+", " ")
-	one = string.gsub(one, "^%s+", "")
-	one = string.gsub(one, "%s+$", "")
-	if #one > MAX_LINE then
-		one = string.sub(one, 1, MAX_LINE - 1) .. "."
-	end
-	return one
-end
-
--- Show one line from one person. The old line is replaced, never joined.
-function TalkBox.say(name, text)
+-- Show up to three short lines from one person. No lines means the conversation is over.
+function TalkBox.say(name, lines)
 	if not box then
 		return
 	end
-	local line = tidy(text)
-	if line == "" then
+	if type(lines) ~= "table" or #lines == 0 then
+		TalkBox.hide()
 		return
 	end
-	lines = { line }
+	shown = {}
+	for index = 1, MAX_LINES do
+		local line = short(lines[index])
+		if line ~= "" then
+			shown[#shown + 1] = line
+		end
+	end
+	if #shown == 0 then
+		TalkBox.hide()
+		return
+	end
+	for index = 1, MAX_LINES do
+		rows[index].Text = shown[index] or ""
+	end
 	who.Text = string.upper(HudLayout.displayName(name))
-	lineLabel.Text = line
 	place()
 	box.Visible = true
-	hideAt = os.clock() + SHOW_SECONDS
-	box:SetAttribute("TalkLines", #lines)
+	catcher.Visible = true
+	hideAt = os.clock() + IDLE_SECONDS
+	stopWalk()
+	box:SetAttribute("TalkOpen", true)
+	box:SetAttribute("TalkLines", #shown)
 	box:SetAttribute("TalkWho", who.Text)
+	box:SetAttribute("TalkText", table.concat(shown, " | "))
 end
 
-function TalkBox.hide()
-	if box then
-		box.Visible = false
+build()
+place()
+
+UserInputService.InputBegan:Connect(function(input, processed)
+	if processed then
+		return
 	end
-	hideAt = 0
-end
+	if input.KeyCode == Enum.KeyCode.Escape and box and box.Visible then
+		TalkBox.hide()
+	end
+end)
 
--- The bag is 340 x 260 and stands in the middle of the screen. On a tall screen the box has a band of its
--- own; on a 360 px tall screen the bag leaves no band at all, so the box gives way: while a full panel is
--- open the box is hidden, and it comes back when the panel closes.
-local panels = {}
-panels[#panels + 1] = "HG_Bag"
-panels[#panels + 1] = "HG_Gems"
-panels[#panels + 1] = "HG_Shop"
+-- The bag, the gems page and the shop all take the screen; when one opens the box gives way, which is what
+-- the bag key does when a player presses it while talking.
+local panels = { "HG_Bag", "HG_Gems", "HG_Shop" }
 
-local function bagOpen(): boolean
+local function panelOpen(): boolean
 	for _, name in ipairs(panels) do
 		local gui = playerGui:FindFirstChild(name)
 		if gui and gui:IsA("ScreenGui") then
@@ -174,45 +261,31 @@ local function bagOpen(): boolean
 	return false
 end
 
--- Every frame the box is up, its rectangle is checked against the two things it must not cover. A hit is
--- printed once with the numbers, so a screen that breaks the rule says so instead of hiding it.
-local warned = false
 local function watch()
-	if not box then
+	if not box or not box.Visible then
 		return
 	end
-	-- the line lives for 5 s; the box shows whenever it can and hides while a panel is open
-	if hideAt <= 0 or os.clock() > hideAt then
-		hideAt = 0
-		if box.Visible then
-			box.Visible = false
-		end
+	if os.clock() > hideAt then
+		TalkBox.hide()
 		return
 	end
-	if bagOpen() then
-		if box.Visible then
-			box.Visible = false
-		end
-		box:SetAttribute("TalkClear", true)
+	if panelOpen() then
+		TalkBox.hide()
 		return
 	end
-	if not box.Visible then
-		box.Visible = true
+	-- the walk stays stopped while the box is up, even if something else writes the humanoid
+	local hum = humanoid()
+	if hum and hum.WalkSpeed ~= 0 then
+		hum.WalkSpeed = 0
 	end
 	local vp = viewport()
 	local mine = HudLayout.talkBox(vp)
-	local bag = HudLayout.bagRect(vp, 260)
 	local bar = HudLayout.bottomBar(vp).row
-	if (HudLayout.crosses(mine, bag) or HudLayout.crosses(mine, bar)) and not warned then
-		warned = true
-		print(string.format("[TalkBox] OVERLAP at %dx%d: box %d,%d %dx%d bag %d,%d %dx%d",
-			vp.w, vp.h, mine.x, mine.y, mine.w, mine.h, bag.x, bag.y, bag.w, bag.h))
-	end
-	box:SetAttribute("TalkClear", not (HudLayout.crosses(mine, bag) or HudLayout.crosses(mine, bar)))
+	local guide = HudLayout.guideRect()
+	local bag = HudLayout.bagRect(vp, HudLayout.BAG_PANEL_H)
+	box:SetAttribute("TalkClear", not (HudLayout.crosses(mine, bar) or HudLayout.crosses(mine, guide)
+		or HudLayout.crosses(mine, bag)))
 end
-
-build()
-place()
 
 local remote = ReplicatedStorage:WaitForChild("HG_Talk", 30)
 if remote and remote:IsA("RemoteEvent") then
@@ -222,5 +295,6 @@ end
 game:GetService("RunService").Heartbeat:Connect(watch)
 
 player:SetAttribute("HG_TalkAt", os.clock())
-print("[TalkBox] ready: one box, lines of 92 letters or less, closes itself after 5 s")
+print(string.format("[TalkBox] ready: %d short lines of %d letters at most, %d px text, one shared close",
+	MAX_LINES, MAX_LINE, TEXT))
 return TalkBox

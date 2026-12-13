@@ -13,6 +13,9 @@
 local RunService = game:GetService("RunService")
 local Players = game:GetService("Players")
 
+-- Pass 147: where a body may step. Pure numbers, so the choice of a slide is tested headless.
+local SeamWalk = require(script.Parent:WaitForChild("SeamWalk"))
+
 local CreatureLife = {}
 
 local TICK = 0.1
@@ -190,10 +193,13 @@ local function waypoint(home, range)
 end
 
 -- Pass 145: the seam list, read once at start and refreshed with the herd.
+-- Pass 147: the same list in flat numbers, which is the form `SeamWalk` takes.
 local seams = {}
+local seamSpots = {}
 
 local function collectSeams()
 	seams = {}
+	seamSpots = {}
 	for _, thing in ipairs(workspace:GetDescendants()) do
 		-- a seam is a MODEL with `SeamTier` (VillageCavern marks the outcrops), not a bare part
 		if thing:GetAttribute("SeamTier") then
@@ -203,6 +209,9 @@ local function collectSeams()
 				table.insert(seams, thing:GetPivot().Position)
 			end
 		end
+	end
+	for _, spot in ipairs(seams) do
+		table.insert(seamSpots, { x = spot.X, z = spot.Z })
 	end
 end
 
@@ -261,6 +270,7 @@ local function collect()
 				target = pivot.Position,
 				calls = 0,
 				fled = 0,
+				held = 0,
 				walked = 0,
 				nextCall = os.clock() + math.random() * CALL_EVERY,
 				fleeUntil = 0,
@@ -355,18 +365,25 @@ local function step(entry, dt, now)
 	model:SetAttribute("HG_Goal", distanceToGoal)
 	if distanceToGoal > 0.2 then
 		local stepLength = math.min(kind.speed * dt, distanceToGoal)
+		local want = delta.Unit * stepLength
 		-- Pass 145: clamp the STEP as well as the target, so a body can never be outside its area even for a
-		-- tick (a moth measured 10.9 studs from home with a range of 8 before this).
-		local nextPosition = inArea(entry.home, position + delta.Unit * stepLength, kind.range)
-		-- Pass 146: a seam is never blocked. If the step would put the body inside the clearance, the body
-		-- holds this tick and picks a new waypoint, so a creature walks round a seam instead of onto it.
-		if not clearOfSeams(nextPosition) then
+		-- tick. Pass 147: the step is a CHOICE, not a stop. The wanted step first, then a slide along the seam
+		-- either way, then a step away, then the clearest of eight directions, and only then hold. A body was
+		-- measured 3.90 studs from a seam (0.10 inside the 4.00 rule) while holding was the only answer.
+		local nx, nz, how, gap = SeamWalk.next(position.X, position.Z, want.X, want.Z,
+			entry.home.X, entry.home.Z, kind.range, seamSpots, SEAM_CLEAR)
+		local nextPosition = Vector3.new(nx, position.Y, nz)
+		model:SetAttribute("HG_Clear", gap)
+		model:SetAttribute("HG_Step", how)
+		if how == "hold" then
+			entry.held += 1
+			model:SetAttribute("HG_Held", entry.held)
 			entry.target = safeWaypoint(entry.home, kind.range)
-			nextPosition = position
-		end
-		if (nextPosition - position).Magnitude > 0.01 then
-			entry.walked += stepLength
-			local look = CFrame.lookAt(nextPosition + Vector3.new(0, kind.lift, 0), nextPosition + delta.Unit * 4 + Vector3.new(0, kind.lift, 0))
+		else
+			entry.walked += (nextPosition - position).Magnitude
+			local facing = Vector3.new(nx - position.X, 0, nz - position.Z)
+			local ahead = if facing.Magnitude > 1e-3 then facing.Unit else delta.Unit
+			local look = CFrame.lookAt(nextPosition + Vector3.new(0, kind.lift, 0), nextPosition + ahead * 4 + Vector3.new(0, kind.lift, 0))
 			if entry.root and entry.root.Parent then
 				entry.root.CFrame = look
 			else
@@ -413,6 +430,25 @@ local function step(entry, dt, now)
 		end
 		drift = Vector2.new(settled.Position.X - entry.home.X, settled.Position.Z - entry.home.Z)
 	end
+
+	-- Pass 147: the last word. Whatever moved the body - the walk, the pull back into the area, a call hop -
+	-- the body does not end closer than SEAM_CLEAR to a seam. A body was measured 2.99 studs from a seam
+	-- after a teleport put it outside its area and the pull brought it back across the seam.
+	local nowClear = SeamWalk.clearance(settled.Position.X, settled.Position.Z, seamSpots)
+	if nowClear + 1e-6 < SEAM_CLEAR then
+		local nx, nz, gap = SeamWalk.pullOut(settled.Position.X, settled.Position.Z,
+			entry.home.X, entry.home.Z, kind.range, seamSpots, SEAM_CLEAR)
+		local fixed = CFrame.new(nx, settled.Position.Y, nz) * settled.Rotation
+		if entry.root and entry.root.Parent then
+			entry.root.CFrame = fixed
+		else
+			model:PivotTo(fixed)
+		end
+		settled = model:GetPivot()
+		nowClear = gap
+	end
+	model:SetAttribute("HG_Clear", nowClear)
+	drift = Vector2.new(settled.Position.X - entry.home.X, settled.Position.Z - entry.home.Z)
 	model:SetAttribute("HG_Area", drift.Magnitude)
 
 	-- a call: face the nearest player and hop once

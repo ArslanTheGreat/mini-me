@@ -67,9 +67,11 @@ HudLayout.rect = rect
 
 -- Pass 146: the NPC talk box. ONE box, one short line, and it sits in its own band: centred, clear above
 -- the bottom bar, and far enough from the middle that the bag panel (340 x 260, centred) never touches it.
-HudLayout.TALK_H = 84
-HudLayout.TALK_W_MAX = 560
+-- Pass 147: the talk box follows the bag's width rule - `min(340, screen - 24)` - and holds the shared
+-- 100 x 26 close button, one name line and three short lines. At 320 px wide it is 296 px, like the bag.
+HudLayout.TALK_H = 110
 HudLayout.TALK_GAP = 8
+HudLayout.TALK_MARGIN = 12
 HudLayout.BAG_PANEL_H = 260 -- BagClient's PANEL_H
 
 -- The guide card: the quest panel GuidanceHud draws at the left, 566 x 96 at (12, 214).
@@ -91,8 +93,8 @@ end
 -- panel is open, which `TalkBox` does.
 function HudLayout.talkBox(vp)
 	local bar = HudLayout.bottomBar(vp)
-	local margin = math.max(HudLayout.MARGIN, vp.short * 0.02)
-	local w = math.min(HudLayout.TALK_W_MAX, vp.w - margin * 2)
+	local margin = math.max(HudLayout.TALK_MARGIN, vp.short * 0.02)
+	local w = math.min(HudLayout.BAG_MAX, vp.w - HudLayout.TALK_MARGIN * 2)
 	local h = HudLayout.TALK_H
 	local x = (vp.w - w) / 2
 	local guide = HudLayout.guideRect()

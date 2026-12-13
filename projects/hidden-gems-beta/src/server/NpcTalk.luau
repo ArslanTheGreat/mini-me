@@ -1,14 +1,14 @@
 --!nonstrict
 -- ServerScriptService/BetaServer/NpcTalk
--- Pass 146: one voice for the people of Wellmouth.
+-- Pass 147: one voice for the people of Wellmouth, in short lines.
 --
--- Every person in the build is the standard R15 rig with a Humanoid (`People.luau` names them `Person_<role>`
--- and `Girl_<role>`). This module ADDS a prompt to each one and one remote, and nothing else: no part is
--- moved, made or deleted. A player walks up, holds for no time at all, and the server sends ONE short line
--- for that person. The client's `TalkBox` is the only thing that draws it.
+-- Every person is the standard R15 rig with a Humanoid (`People.luau` names them `Person_<role>` and
+-- `Girl_<role>`). This module ADDS one prompt and one remote and nothing else: no part is moved, made or
+-- deleted.
 --
--- Short lines only: every line here is under 92 letters, and a line is picked by the person's role, so the
--- smith talks about iron and the well keeper talks about water.
+-- The owner's rule: no wall of text. One press shows at most THREE short lines, each at most 46 letters.
+-- A second press on the same person within 12 s sends an empty list, which is the "…" press that closes the
+-- box. Nothing here shows a fifth page of lore.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -17,28 +17,44 @@ local NpcTalk = {}
 
 NpcTalk.REMOTE = "HG_Talk"
 NpcTalk.REACH = 10
+NpcTalk.MAX_LINES = 3
+NpcTalk.MAX_LINE = 46
+NpcTalk.SECOND_PRESS = 12
 
--- One short line a role. First word of the role in the model name picks the line.
+-- One to three short lines a role. The first role word in the model name picks the lines.
 NpcTalk.LINES = {
-	smith = "Iron wants a slow hand. Swing too fast and you lose the edge.",
-	shopkeeper = "Good ore buys good gear. Bring me a core and we will talk.",
-	queue = "We wait our turn. The board will call us when it is ready.",
-	well_keeper = "The well is deep and the water is cold. Do not lean too far.",
-	sweeper = "Dust everywhere. It gets into the seams and hides the shine.",
-	sitter = "Sit a while. The sun on these stones is worth the wait.",
-	walker = "I walk the ring twice a day. It keeps my knees honest.",
-	miner = "Every seam has a grain. Find it and the core comes free.",
-	fighter = "Guard your back in the dark. The bats do not ask first.",
+	smith = { "Iron wants a slow hand.", "Swing fast and you lose the edge." },
+	shopkeeper = { "Good ore buys good gear.", "Bring me a core and we will talk." },
+	queue = { "We wait our turn.", "The board calls us when it is ready." },
+	well_keeper = { "The well is deep.", "The water is cold. Do not lean too far." },
+	sweeper = { "Dust everywhere.", "It hides the shine in the seams." },
+	sitter = { "Sit a while.", "The sun on these stones is worth it." },
+	walker = { "I walk the ring twice a day.", "It keeps my knees honest." },
+	miner = { "Every seam has a grain.", "Find it and the core comes free.", "The dark ones fight back." },
+	fighter = { "Guard your back in the dark.", "The bats do not ask first." },
 }
 
-local function lineFor(name: string): string
+NpcTalk.DEFAULT = { "Morning.", "Mind the seams on the way down." }
+
+-- The lines for a person. Every line is cut at MAX_LINE and there are never more than MAX_LINES.
+function NpcTalk.linesFor(name: string): { string }
 	local lower = string.lower(name)
-	for role, line in pairs(NpcTalk.LINES) do
+	local chosen = NpcTalk.DEFAULT
+	for role, lines in pairs(NpcTalk.LINES) do
 		if string.find(lower, role, 1, true) then
-			return line
+			chosen = lines
+			break
 		end
 	end
-	return "Morning. Mind the seams on the way down."
+	local out = {}
+	for index = 1, math.min(#chosen, NpcTalk.MAX_LINES) do
+		local line = tostring(chosen[index])
+		if #line > NpcTalk.MAX_LINE then
+			line = string.sub(line, 1, NpcTalk.MAX_LINE - 1) .. "."
+		end
+		out[index] = line
+	end
+	return out
 end
 
 -- The people: a model with a Humanoid that is not a player's character.
@@ -57,7 +73,8 @@ function NpcTalk.start()
 		remote.Parent = ReplicatedStorage
 	end
 
-	local dressed, prompts = 0, 0
+	local last = {}
+	local dressed, prompts, closed = 0, 0, 0
 	for _, model in ipairs(workspace:GetDescendants()) do
 		if isPerson(model) then
 			local prompt = model:FindFirstChild("HG_TalkPrompt")
@@ -80,20 +97,32 @@ function NpcTalk.start()
 				said.Value = ""
 				said.Parent = model
 			end
-			local line = lineFor(model.Name)
+			local lines = NpcTalk.linesFor(model.Name)
 			prompt.Triggered:Connect(function(player)
-				said.Value = line
-				model:SetAttribute("HG_TalkCount", (model:GetAttribute("HG_TalkCount") or 0) + 1)
 				if remote:IsA("RemoteEvent") then
-					remote:FireClient(player, model.Name, line)
+					-- the same person pressed again inside the window: the "…" press closes the box
+					local previous = last[player]
+					local now = os.clock()
+					if previous and previous.who == model.Name and now - previous.at < NpcTalk.SECOND_PRESS then
+						last[player] = nil
+						remote:FireClient(player, model.Name, {})
+						model:SetAttribute("HG_TalkClosed", (model:GetAttribute("HG_TalkClosed") or 0) + 1)
+						closed += 1
+						return
+					end
+					last[player] = { who = model.Name, at = now }
+					said.Value = table.concat(lines, " / ")
+					model:SetAttribute("HG_TalkCount", (model:GetAttribute("HG_TalkCount") or 0) + 1)
+					remote:FireClient(player, model.Name, lines)
 				end
-				print(string.format("[NpcTalk] %s said one line to %s", model.Name, player.Name))
 			end)
 			dressed += 1
 		end
 	end
 	workspace:SetAttribute("HG_TalkPrompts", prompts)
-	print(string.format("[NpcTalk] %d people have a Talk prompt, %d prompts made", dressed, prompts))
+	workspace:SetAttribute("HG_TalkClosed", closed)
+	print(string.format("[NpcTalk] %d people have a Talk prompt, %d prompts made, %d lines at most",
+		dressed, prompts, NpcTalk.MAX_LINES))
 	return dressed
 end
 

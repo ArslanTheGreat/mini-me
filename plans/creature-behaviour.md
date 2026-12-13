@@ -152,3 +152,42 @@ player: HG_Kind = nil, walkSpeed 18 (a player is never a creature)
 The sand skitter has no model in BETA, so its loop was proved on one clone of the crab named
 `SandSkitter_stand_in` with `Kind = "sand skitter"`. The clone is made in Play only and is not saved. The
 real sand skitter model is still needed.
+
+## Pass 147 — the step is a choice, not a stop
+
+Pass 146 left a body **3.90 studs** from a seam, 0.10 inside the 4.00 rule, because a refused step simply
+held position. Two things were wrong: holding is a stop, and the area pull-back could walk a body across a
+seam (2.99 studs measured after a teleport put a body outside its area).
+
+`src/server/SeamWalk.luau` now chooses, in the owner's order:
+
+1. the wanted step,
+2. a slide along the seam, one way,
+3. a slide along the seam, the other way,
+4. a step away, toward home,
+5. the clearest of eight directions (the escape), still inside the body's own area,
+6. hold, and then `HG_Held` counts the frame.
+
+After everything that can move a body (the walk, the pull back into the area, a call hop) the last word is
+`SeamWalk.pullOut`: rings outward from where the body stands, 16 directions a ring, half a stud a ring, and
+the nearest clear point wins. A straight line toward home was not enough - with seams on both sides the whole
+line can stay inside 4.00 (14 of 96 measured cases).
+
+### Measured in Play, pass 147 (BETA v396)
+
+All seven bodies, the mine's 52 seams, 12 s of samples every 0.1 s:
+
+```
+closest body to a seam over 12 s: 4.017 studs; rule 4.00
+moves by kind: step 827, slide 3, escape 1; frames held by any one body at the end: 0
+```
+
+One body forced to the far side of a seam from its own home (a grub, its nearest seam 3.10 studs from home):
+
+```
+closest to the seam over 4 s: 4.041 studs; frames held 24
+```
+
+`scripts/test/test_seam_walk.py` runs `SeamWalk` headless: 6,744 single steps over random seam fields and 96
+pull-out cases, and it fails on any point under 4.00 or outside the body's area. It also checks the order of
+the six choices from the source.

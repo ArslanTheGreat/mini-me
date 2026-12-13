@@ -44,6 +44,10 @@ every element that breaks a rule with its real number.
 | exit-escape | hides the panel | projects/hidden-gems-beta/src/client/BagClient.luau | 1 | `Enum.KeyCode.Escape` while the panel is visible | locked |
 | exit-bag-key | hides the panel | projects/hidden-gems-beta/src/client/BagClient.luau | 187 | the `BAG` button handler closes the panel when it is open, not only opens it | locked |
 | bag-starts-closed | closed after boot | projects/hidden-gems-beta/src/client/BagClient.luau | 96 | inside `open()`, `panel.Visible = false` comes before `readGems()`, and no `PlayerAdded`, `CharacterAdded` or frame hook shows the panel | locked |
+| talk-width | the bag's rule, `min(340, screen - 24)`: 296 px at 320 | projects/hidden-gems-beta/src/shared/HudLayout.luau | 97 | `HudLayout.talkBox` width at 320 and at 760 | locked |
+| talk-close | 100 x 26, the shared close, and no close drawn by the talk box | projects/hidden-gems-beta/src/client/TalkBox.luau | 168 | `CloseButton.make(box)` plus no `Text = "CLOSE"` in the file | locked |
+| talk-font | 16 px BuilderSansBold, the card name text | projects/hidden-gems-beta/src/client/TalkBox.luau | 33 | `Enum.Font.BuilderSansBold` and `TEXT = HudLayout.CARD_NAME` (16) | locked |
+| talk-four-ways | close, outside tap, Escape, bag key | projects/hidden-gems-beta/src/client/TalkBox.luau | 117 | the catcher, the Escape handler and the panel list that hides the box | locked |
 
 ## What is broken today
 
@@ -83,6 +87,10 @@ in Play; where no capture file records it, the line says so.
 | hud-row-height | code only, `HudLayout.luau` | no place version | none - measured by running `HudLayout.bottomBar` at 320 x 568 in the test |
 | font-size | code only, `BagClient` and `HudButtons` | no place version | none - read from the smallest `TextSize` in the two files |
 | exit-close | code only, `BagClient` | no place version | none - read from the `close.Activated` handler |
+| talk-width | pass 147 | **v396** | none - Play read: the box measured 340 x 110 px at 2554 x 1192; headless at 320 px wide it is 296 px, the bag's own number |
+| talk-close | pass 147 | **v396** | none - Play read: the close measured 100 x 26 at x 1341 (box right edge 1447 - 6 - 100) |
+| talk-font | pass 147 | **v396** | none - Play read: `Enum.Font.BuilderSansBold` at 16 px |
+| talk-four-ways | pass 147 | **v396** | none - Play read: the second press closed the box and the walk came back (18 -> 0 -> 18); the close button, the "…" and the catcher are wired, and a GUI click cannot be fired from a script |
 
 ## Why the numbers changed
 

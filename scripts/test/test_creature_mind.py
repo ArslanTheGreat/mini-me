@@ -42,8 +42,12 @@ class CreatureMindTest(unittest.TestCase):
         source = text(LIFE)
         self.assertRegex(source, r"local FLEE_RANGE = 8\n")
         self.assertIn("local function inArea(home, point, range)", source)
-        # the step is clamped, not only the target
-        self.assertIn("inArea(entry.home, position + delta.Unit * stepLength, kind.range)", source)
+        # the step is clamped, not only the target. Pass 147 moved the clamp into SeamWalk, so the step is
+        # clamped and seam-aware in one place.
+        self.assertIn("SeamWalk.next(position.X, position.Z, want.X, want.Z", source)
+        walk = text(BETA / "server" / "SeamWalk.luau")
+        self.assertIn("local function clamp(hx, hz, x, z, range)", walk)
+        self.assertIn("local nx, nz = clamp(hx, hz, x, z, range)", walk)
         self.assertIn('model:SetAttribute("HG_Range", kind.range)', source)
 
     def test_the_area_is_kept_on_the_body_that_results(self) -> None:
@@ -57,9 +61,10 @@ class CreatureMindTest(unittest.TestCase):
         # the pull never parks a body on a seam: it walks in toward home until it is clear
         self.assertIn("local probe = spot + (entry.home - spot).Unit * (1.5 * step)", source)
         self.assertIn("if not clearOfSeams(settled.Position) then", source)
-        # a step that lands inside the seam clearance is not taken
-        self.assertIn("if not clearOfSeams(nextPosition) then", source)
-        self.assertIn("nextPosition = position", source)
+        # a step that lands inside the seam clearance is refused by SeamWalk, not taken and not held flat
+        self.assertIn("SEAM_CLEAR)", source)
+        self.assertIn("if how == \"hold\" then", source)
+        self.assertIn("local nx, nz, gap = SeamWalk.pullOut(settled.Position.X, settled.Position.Z", source)
 
     def test_a_creature_never_blocks_a_seam(self) -> None:
         source = text(LIFE)

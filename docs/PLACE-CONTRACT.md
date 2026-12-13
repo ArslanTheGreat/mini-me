@@ -129,6 +129,29 @@ These are not faults and they are not work. Do not re-open them.
 Pass 149 saved the wall in **Edit only** (no Play session ran); the Play reads above are
 pass 150. The v35 build from pass 148 was never saved and does not stand.
 
+## What a map place must hold for the four scripts (pass 147)
+
+The studio chat pushes `OreNodes`, `PhysicalMining`, `GradeLabel` and `CreatureLife` into W02 and W03. Those
+four scripts adopt what the place already has. Nothing in them builds, moves or deletes a part, so the maps
+must hold exactly this:
+
+| what | where | must be true |
+| --- | --- | --- |
+| the ore folder | `workspace.HG_Ore_W02` on Hollow Lanterns, `workspace.HG_Ore_W03` on Lost Meridian | a `Folder` with that exact name. The name after `HG_Ore_` is the map label the report prints |
+| the six nodes | six `Model`s inside that folder | each has a `PrimaryPart` or a part to pivot on. Six is the number the owner agreed; the module says `six=false` if it is not six |
+| the letter | attribute `Grade` on each node `Model` | a string, `I` `II` `III` `IV` `V` only, roman numerals, one letter a node. A node with no letter, or with any other value, is given the next letter in order, so it still reads I to V - but the studio should set them and not leave it to the script |
+| the strike values | written by `OreNodes` | `GradeNumber` (1 to 5), `Hits` = `Config.seamHits` (3), `SeamTier` = `"seam"`, `DamageStage` 0. Do not hand-set these; the script writes them at boot |
+| the creature folder | wherever the four creature models stand | each model's exact name does not matter. What matters is attribute `Kind` = `moth`, `crab`, `skitter`, `grub` or `beetle` (lower case), or a model name that ends with one of those words. `HG_Creature_W02_02_moth` works by name; a name like `Fred` needs `Kind` |
+| the creature body | each creature `Model` | anchored parts, or a `HumanoidRootPart` for a rig; a `Humanoid` makes it a rig and the loop pins the root. No seam part may sit within 4 studs of where a creature starts, or it will walk away from that spot |
+| the scripts themselves | `ServerScriptService.BetaServer` | `OreNodes`, `PhysicalMining`, `CreatureLife`, `SeamWalk` are ModuleScripts there. `GradeLabel` is a ModuleScript in `ReplicatedStorage.Shared`. `OreNodes.start()` and `CreatureLife.start()` must be called once by that place's own server script |
+
+### The sand skitter: what a real model must satisfy
+
+One line, so nobody has to ask: **a `GlowMoth`-sized ground rig, about 4.5 x 1.5 x 3.0 studs, part `Body`
+plus six legs, `Humanoid` with `HumanoidRootPart`, attribute `Kind = "skitter"`, dropped on a floor at least
+4 studs from any seam inside `HG_Creature_W02` or `HG_Creature_W03`.** Until it exists, the loop runs the
+`SandSkitter` row on a placeholder body cloned in Play only, which is never saved.
+
 ## The cave light, locked by the owner in pass 139
 
 These are rules, not numbers in the table above, and they are not ours to change:
