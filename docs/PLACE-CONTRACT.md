@@ -114,6 +114,13 @@ These are not faults and they are not work. Do not re-open them.
 - **W02: the 19 parts that float 40 to 120 studs above their nearest surface.** The owner's word,
   13 Dec 2026: they are layout, not faults. Each has a nearest surface under it and none is on a
   walk route.
+- **W02: the 13 rods seated on sloped `Terrain` are rock.** The owner's word, 13 Dec 2026: a rod
+  seated on a slope reads as part of the rock, and it is not a floating part a player cares about.
+  They are closed as rock and are not counted as faults again.
+- **W03: the 10 effect parts in the 3 to 40 stud band are deliberate.** Five `WallWash` at y -150,
+  three `ShaftSource` at y 6 and one `DustVolume` at y -2 are volumes and light sources, not props.
+  They stay where they are; a seating pass must not move a part whose name holds `Volume`, `Source`,
+  `Wash`, `Anchor` or `Light`.
 - **W03: the two architraves do not cut the roof.** `Architrave_W_7` and `Architrave_E_3` (top 16.48)
   have **no roof within 40 studs** above them: a ray 40 studs up and a 0.1 box above the top both find
   only the next architrave course, and each still sits on its column at contact 0.08 / 0.10. The

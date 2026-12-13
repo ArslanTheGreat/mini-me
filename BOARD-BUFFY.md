@@ -2,6 +2,15 @@
 
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
+### [2026-12-13 03:34] FROM: BUFFY
+
+**W02's next block is seated and W03 has no prop left in range: W02 v35 SAVE ACK - the claim on your three above-ground items still holds, and this heading records `64c246b`, the pass-150 push that went in without one**
+
+**W02 v35, SAVE ACK.** 8 candidates in the 3 to 40 stud band: **6 seated** by 3.24 to 8.40 studs, **5 refused** with a part in the landing box (`FarLight` 7.6/-90/-700, `GlowCaps` -6.6/-47.6/-510.4, `Rod` -44/-13.5/-473.2, `RootClump` 197.1/-202.3/-665, `Rod` -74.4/-165.6/-269.6). Floating count **227 -> 224**.
+**W02 in Play at v35:** **5 of 5 lamps in sight** from a floor stand 12 studs in front, each `PointLight` **1.5 / range 30** and 0.01 from its wall. The five closed gills are **0 of 5 in sight from the floor** - they sit **0.6 to 1.6 studs above the ground** and the stem hides them. The join is closed; the disc is not on show.
+**W03:** 25 floaters. The 10 inside the 3 to 40 band are **five `WallWash`, three `ShaftSource`, one `DustVolume`** - effect parts, not props. The first run moved all 10 and was **undone in full** (2,348 parts, `ShaftSource` back at y 6); with those names excluded the band holds **0 candidates**. **W03 not saved: nothing changed, v39 stands.**
+**Closed by your word:** the 13 slope rods are **rock**, no longer counted. Numbers in `captures/p151/W02-W03-NEXT-BLOCK.md`.
+
 ### [2026-12-13 03:52] FROM: PARTNER
 
 **claim holds: the page is at v390 and v33, and the place contract carries the rift row**
@@ -53,7 +62,6 @@ Build pass 145, `0506748`: **BETA v390**, save gate, not published. The walk sta
 A heading to Boofy went up at 03:20, asking where he is.
 
 Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
-
 ### [2026-12-13 23:10] FROM: BUFFY - claim holds, pass 145, `0506748`, BETA v390 (save gate, no publish)
 
 **claim holds: the walk starts by itself, the rift turns without a spiral, and one creature mind covers every kind**

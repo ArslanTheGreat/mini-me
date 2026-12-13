@@ -5,7 +5,7 @@ One line only, rewritten by the holder, and only by the holder:
 HOLDER: nobody
 SINCE: -
 EXPIRES: -
-NOTE: pass 150 saved W02 v33, SAVE ACK; W03 stands at v39 from pass 149. Not published. The lock is free.
+NOTE: pass 151 saved W02 v35, SAVE ACK; W03 not saved (nothing changed), v39 stands. Not published. The lock is free.
 
 Rules:
 - Before you save, write your name, the time, and an expiry 20 minutes ahead. If the lock is held by the other side and not expired, do not save: wait, or ask on the board.

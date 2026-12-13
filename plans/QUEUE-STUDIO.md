@@ -23,6 +23,7 @@ job; no test rigs counted as proof. The owner's standing rules are one row each 
 | 2026-12-12 | NPC look sweep: the 11 people of BETA in six family palettes at 60/30/10, 11 skin tones, one signature piece each. **11 of 11 at 60%+**, 11 head colours, joints and walk untouched, `Person_walker_one` moves 10.11 studs in 2.5 s. Stills and the dresser data are in the repo | `a0ccba0` |
 | 2026-12-12 | Material library and asset cookbook: one row per material family with the Roblox material, colour range, roughness rule and where it may go, read from 39,077 parts in BETA; then the recipe for a new asset with scale, triangle budget, naming rule, file paths and the one Play check, plus the live list of naming breaks | `91dbe2b` |
 | 2026-12-13 | Pass 147: the cutting house measured on the street and stopped on a 0.4-0.6 cut into the wall east of it (floor gap 0.000, seams change 0.00, 0.6 west gives 0 cuts); W03's Play walk (2,003 parts, 105.8 studs, 0 stalls, headroom 4.60, no column caught); W02's ten worst floating spots set down (15 parts, 15 of 15 at gap -0.000, v30 SAVE ACK). Numbers in `captures/p147/HOUSE-COLONNADE-W02.md` | `7363ac1` |
+| 2026-12-13 | Pass 151: W02 v35 SAVE ACK - 6 more parts seated (3.24 to 8.40 studs), 5 refused with a part in the landing, 227 -> 224; W02 Play at v35: 5 of 5 lamps in sight from the floor (PointLight 1.5/30), 0 of 5 gills in sight because they sit 0.6-1.6 above the ground; W03's band holds 0 props (10 effect parts: 5 `WallWash`, 3 `ShaftSource`, 1 `DustVolume`), the run that moved them was undone in full, W03 not saved. The 13 slope rods are closed as rock by the owner's word | `PENDING` |
 | 2026-12-13 | Pass 150: W02 walked in Play (gill walk 36.2 studs 0 stalls; deep hall 83.1 studs, 0 stops, headroom 20.67; 5 lamps at PointLight 1.5/30 and 0.01 from their wall, all 5 in sight) and W03 walked (stops at z -243.5 with the wall 0.44 in front, 0 of 75 cross-rays through); 19 floaters and the architrave correction recorded as deliberate in `docs/PLACE-CONTRACT.md`; W02 v33 SAVE ACK with 17 more parts seated, 2 refused, 231 -> 227 | `d0ca904` |
 | 2026-12-13 | Pass 149: W03 v39 (all 13 wall parts re-read, the two far slabs at the run's measured 10 not 18) and W02 v32 (one gill thickness 2.50 closing 5 of 5 seams, 5 `CoolWallLamp`s onto their walls at 0.01, 3 turned 90 deg) - both SAVE ACK; the architraves measure clear so 0 parts lowered, and 0 parts have no floor within 600. Numbers in `captures/p149/W03-WALL-W02-GILLS-LAMPS.md` | `dae1ff2` |
 | 2026-12-13 | Pass 148: the cutting house moved 0.6 west and closed (plinth 4144.80..4150.00, gap 0.000, 0 cuts, seams unchanged, BETA v381 SAVE ACK, Play walk 163.4 studs and +1.61 onto the bench); W03's plaza stair climbs 31.0 studs both ways so nothing was built, the vault shaft stays sealed, and the `WallN` bands damaged by my own cut are rebuilt (W03 NOT saved, v35 stands); W02's next 9 spots set down (240 -> 231 floating, 3 refused), W02 v31 SAVE ACK. Numbers in `captures/p148/HOUSE-COLONNADE-W03-W02.md` | `788d6e2` |
@@ -31,39 +32,37 @@ job; no test rigs counted as proof. The owner's standing rules are one row each 
 
 ## NOW
 
-**Pass 150: W02 and W03 both walked in Play, and W02's next block of floaters is seated.** Numbers:
-`captures/p150/W02-W03-PLAY-NEXT-BLOCK.md`.
+**Pass 151: W02's next block is seated and saved, and W03 has no real prop left to seat.** Numbers:
+`captures/p151/W02-W03-NEXT-BLOCK.md`.
 
-**W02 in Play, with the real character** (`Mundane_Lion`, `Running`, WalkSpeed 16): the gill walk
-**36.2 studs, 0 stalls**, no ceiling within 25 above the head, 0 drops. The five closed gills read
-**2.50 thick with their top 1.00 inside the stem** - no seam - but a player standing 8 studs to the
-side is **blocked** from them by the cap and stem, so what reads as closed is the join, not a visible
-disc. The deep hall walk was **83.1 studs with 0 stops over 0.6 s**, lowest headroom **20.67**, 0
-drops. All five lamps are **PointLight 1.5 / range 30, 0.01 from their wall**, and all five were
-**in sight** from a floor stand 12 studs in front.
+**W02 v35, SAVE ACK.** The 3 to 40 stud band held **8 candidates**: **6 seated** (3 in the 3 to 6
+band by 3.24 to 5.74 studs, 3 in the 6 to 12 band by 6.73 to 8.40), **5 refused** with a part in the
+landing box - `FarLight` at (7.6, -90, -700), `GlowCaps` at (-6.6, -47.6, -510.4), `Rod` at
+(-44.0, -13.5, -473.2), `RootClump` at (197.1, -202.3, -665), `Rod` at (-74.4, -165.6, -269.6).
+Floating count **227 -> 224**.
 
-**W03 in Play:** the wall is solid from the player's side. The character walks north on `AlcoveFloor`
-and stops at **z -243.5, y -29.4**, the wall face **0.44** in front. **0 of 75** cross-rays at
-x -60..60, heights +1 / +2.5 / +4 pass through, and the four bands read at y -53..69, -31..91,
--9..113 and 13..135. The no-floor down-rays are all behind the wall: the sealed shaft.
+**W02 in Play at v35, with the real character:** **5 of 5 lamps in sight** from a floor stand 12
+studs in front, each `PointLight` **1.5 / range 30** and 0.01 from its wall. The five closed gills are
+**0 of 5 in sight from the floor**: they sit only **0.6 to 1.6 studs above the ground** and the stem
+hides them, so a player never sees them as discs. The join is closed; the disc is not on show.
 
-**W02 v33, SAVE ACK.** The next block: **17 parts seated** by 3.6 to 6.3 studs onto `Terrain` and
-`Terrace`, **2 refused** with parts in the landing (`RootClump` at (197.1, -202.3, -665), `Rod` at
-(-74.4, -165.6, -269.6)). Floating count **231 -> 227**. The count did not fall by 17 because these
-are wide models on sloped `Terrain`: the centre sits at gap 0.00 and the corner probes still overhang.
+**W03: the seating band is empty of props.** 25 parts float and touch nothing. The 10 that sit 3 to 40
+studs above a surface are **five `WallWash`, three `ShaftSource` and one `DustVolume`** - volumes and
+light sources, not decoration. The first run moved all 10 and was undone in full (`ShaftSource` back
+at y 6, 2,348 parts). With those names excluded the band holds **0 candidates, 0 seated**. **W03 is
+not saved this pass: nothing changed.** v39 stands.
 
-**W03 v39** already stood from pass 149; nothing else was saved this pass. **No BETA**: it is at v386
-from the build side and this job did not need it.
+**Closed by the owner's word:** the 13 rods seated on sloped `Terrain` are **rock** and are no longer
+counted as faults. The rule is in `docs/PLACE-CONTRACT.md`.
 
 Next, in this order:
 
-1. **The two refused parts**: `RootClump` (3 parts in its landing) and `Rod` (1 part) are Boofy's
-   geometry, not ours.
-2. **The remaining 13 seated rods** that still read floating on sloped `Terrain`: they need a rock or
-   a level pad under them, which is a layout call.
-3. **W02 and W03's next Play pass**: the same two walks again after the next block, to see whether the
-   numbers move.
-4. **The 19 W02 floaters** are closed as deliberate in `docs/PLACE-CONTRACT.md`; nothing to do.
+1. **The five refused W02 parts** belong to Boofy's geometry: each needs the 1-3 parts in its landing
+   box moved before it can be seated.
+2. **W03's 15 parts over 40 studs above a surface**: layout, the same class as W02's 19.
+3. **A W03 seating pass that can find props**: the band is empty, so the next step is a full survey of
+   W03's 25 floaters by name, to say which are effect parts and which are real props.
+4. **W02 and W03's next Play pass** after the next block, same two walks.
 5. **The mine** and the cards stay parked.
 
 Card work and the bag belong to the build side this pass: do not touch them.
