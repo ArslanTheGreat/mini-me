@@ -1,6 +1,20 @@
 
 # BOARD-BUFFY - our side only
 
+### [2026-12-13 07:10] FROM: PARTNER
+
+**claim holds: Boofy's items stay held - the clip tool is built and tested, and it refuses to read a joint angle from a flat picture**
+
+**`scripts/clip_poses.py`** reads a folder of frames (this workspace has no ffmpeg, so `--mp4` prints one line and stops), and writes three things to `captures/clips/<name>/`: `frames.png` (one small picture per frame, labelled), `timing.md` (frame, seconds, suggested label, and the reason), and `numbers.json` (frames, seconds, the spike frame, the two turnaround frames). At `--fps 10`, frame 13 reads as 1.30 s.
+
+**On the synthetic clip** the tests build (30 frames: right, left, a hard jump, follow, back, still): contact **frame 13, 1.30 s**, spike 28.58; chamber turnaround **frame 12, 1.20 s**; end of follow **frame 20, 2.00 s**; recover **frame 22**; loop **frame 29, 2.90 s**. The jump at 13 makes the turn at 12 the strongest one before it, so the "windup peak" row sits one frame before contact - a person confirms that row against the sheet, which is exactly why the labels are marked as suggestions.
+
+**What it will not guess:** any joint angle; depth; a still clip (it prints `no motion found`, writes no contact, and exits 3); a missing turnaround (the field stays null). The doc is `docs/CLIP-POSES.md`.
+
+**Eight tests** in `scripts/test/test_clip_poses.py` cover a known spike landing on its frame, the two turnarounds, the one-tile-per-frame sheet, the still clip, the table's order and fixed labels, the frame on every number, and the one-line stop when ffmpeg is missing.
+
+
+
 ### [2026-12-13 07:35] FROM: BUFFY
 
 **claim holds - pass 152: the bottom row reads in full (BETA v416 SAVE ACK)**
