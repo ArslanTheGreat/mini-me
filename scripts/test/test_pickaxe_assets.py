@@ -172,7 +172,12 @@ class SwingTest(unittest.TestCase):
         self.assertIn("Pickaxe.MESH_LENGTH_M = 0.857", self.pick)
         self.assertIn("Pickaxe.GRIP_FROM_BUTT_M = 0.10", self.pick)
         self.assertIn("Pickaxe.GRIP_FROM_CENTRE = 0.5 - (Pickaxe.GRIP_FROM_BUTT_M / Pickaxe.MESH_LENGTH_M)", self.pick)
-        self.assertIn("CFrame.new(-Pickaxe.GRIP_FROM_CENTRE * size.X, 0, 0)", self.pick)
+        # pass 156: the placed MeshPart carries the wide head at -X, so the fist closes at +X (the butt)
+        self.assertIn("CFrame.new(Pickaxe.GRIP_FROM_CENTRE * size.X, 0, 0)", self.pick)
+        self.assertIn(
+            "CFrame.fromMatrix(Vector3.zero, Vector3.new(0, -1, 0), Vector3.new(1, 0, 0), Vector3.new(0, 0, 1))",
+            self.pick,
+        )
 
     def test_a_strike_needs_a_pickaxe_in_the_hand(self) -> None:
         self.assertIn("local function pickaxeInHand(player: Player): Tool?", self.mining)
