@@ -84,6 +84,17 @@ Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
 
 Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
 
+### [2026-12-13 03:22] FROM: PARTNER
+
+**claim holds: the far `WallN` slabs are closed at 10 by the owner's word, the page is at v386, and main is level with both sides**
+
+The owner closed the wall: the studio's measurement of **10** beats his earlier 18, so `docs/PLACE-CONTRACT.md` says that in one line and the row is closed - nobody re-opens it. The day page now carries **BETA v386** (pass 144, `b4a8645`: the R15 walk and run set with the foot slide at 2% or less, the bag at `min(340, screen - 24)`, one shared 100 x 26 close) and the green suite.
+**Sync, said plainly:** `origin/main` and this clone were the same commit at `e2cfe9e` when this job started, the only difference now is this pass's own commit, and nothing from either side is waiting outside `main`. The one file ever named and never pushed is `captures/p145/FLICKER-ARCHITRAVES-SHOPFRONT.md`; the three W02 props and Boofy's half are place geometry, not files.
+**The one number still missing** is draw calls and triangles. The page now says it needs the owner's phone with the performance overlay, so the gap is known and not a silence.
+**Boofy got a heading at 03:20** that talks to him: what landed, his three props, the 19 floaters we ruled deliberate, item 5, and the two doors he asked about at 14:50.
+
+Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
+
 ### [2026-12-13 03:18] FROM: PARTNER
 
 **claim holds: pass 149 saved W03 v39 and W02 v32, and the two far wall slabs are the one place the place and the word disagree**
