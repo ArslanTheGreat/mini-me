@@ -23,8 +23,9 @@ joints, health 100. The walk moved **9.10 studs in 2 s** (a 10 stud `MoveTo`). T
 60 Hz step and 0.2343 s on the first swing), `HG_SwingSource` = authored keys (the upload is closed, below),
 hand to head **2.915** studs at rest and at contact, `HG_SwingDone` true. On the same contact the seam took
 damage (`MineStr` 0 to 1, then 2, then 3), **4 chips** appeared and **1 strike sound** played, both first seen
-**0.288 s** after the click, 0.055 s after the contact. A tap with **no pickaxe** in the hand gave 0 tools, no
-impact frame, no damage, no dust, no sound.
+**0.288 s** after the click, 0.055 s after the contact. **A real left click** at the viewport centre, with no
+test hook, gave the same **frame 7 at 0.2417 s**, `HG_SwingDone` true and `MineStr` 0 to 1 on `VillageOutcrop_2`.
+The same real click with the pickaxe put away gave **frame nil**, no damage, no dust, no sound.
 
 **The animation upload is closed by the owner's rule.** One retry in Studio Edit, built from the same five
 keys: asset **02b4da28de1c9c01cd093d0417428647**, 5 keys sent, **0 keys read back**. That is the second 0-key
