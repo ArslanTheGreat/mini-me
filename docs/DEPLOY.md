@@ -100,3 +100,5 @@ nothing is lost without a record.
 | `client/RushHud.luau` | `StarterPlayer.StarterPlayerScripts.BetaClient.RushHud` | `56727920da7a` | `6be052241f4c` | 116 -> 117 |
 | `client/TalkBox.luau` | `StarterPlayer.StarterPlayerScripts.BetaClient.TalkBox` | `f21448f59e0b` | `08b16f762570` | 300 -> 301 |
 | `client/VillageReveal.luau` | `StarterPlayer.StarterPlayerScripts.BetaClient.VillageReveal` | `cd1b3bed253b` | `5a78e952f744` | 217 -> 218 |
+
+- **v435 is the first save after the full deploy gate**: 123 of 123 files matched, nothing removed.
