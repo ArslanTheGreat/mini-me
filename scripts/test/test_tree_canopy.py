@@ -116,6 +116,15 @@ class SpotTruthTest(unittest.TestCase):
                               f"{path.name} holds a second copy of the spot list")
 
 
+    def test_the_crown_table_matches_the_data(self) -> None:
+        """The 39-row crown table in the doc is the second copy; it must read the same numbers."""
+        rows = {i: (x, z, y) for i, x, z, y in spot_rows()}
+        table = re.findall(r"^\| (\d+) \| ([-\d.]+) \| ([-\d.]+) \| \d+ \| [-\d.]+ \| ([-\d.]+) \|",
+                           text(DOC), re.M)
+        self.assertEqual(39, len(table), "the crown table lost a row")
+        for n, x, z, y in table:
+            self.assertEqual(rows["T" + n.zfill(2)], (x, z, y), f"the crown table and the data disagree on T{n}")
+
 class SpotReaderTest(unittest.TestCase):
     def test_every_tree_stands_on_the_ground(self) -> None:
         rustic = text(RUSTIC)
