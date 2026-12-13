@@ -65,8 +65,8 @@ def ranks() -> dict[str, dict[str, object]]:
 
 
 class TheCardSize(unittest.TestCase):
-    def test_the_card_is_72_by_114(self) -> None:
-        self.assertEqual((number("W"), number("H")), (72, 114), "the card must be 72 x 114 px")
+    def test_the_card_is_72_by_130(self) -> None:
+        self.assertEqual((number("W"), number("H")), (72, 130), "the card must be 72 x 130 px")
 
     def test_the_corner_and_the_padding(self) -> None:
         self.assertEqual(number("RADIUS"), 8, "the corner radius is 8 px")
@@ -79,21 +79,33 @@ class TheCardSize(unittest.TestCase):
         self.assertEqual(art["x"], number("PAD"), "the art starts at the padding")
 
     def test_the_footer_has_three_rows_that_never_overlap(self) -> None:
-        # docs/CARD-UI-SPEC.md, section 2: name x 10..66 y 62..80, rarity y 80..94, level y 94..108
+        # docs/CARD-UI-SPEC.md, section 2: name x 10..66 y 62..96 (two lines), rarity y 96..110, level y 110..124
         name = rect("NAME")
         rarity = rect("RARITY")
         level = rect("LEVEL")
         self.assertEqual((name["x"], name["y"]), (10, 62))
-        self.assertEqual((name["w"], name["h"]), (56, 18))
-        self.assertEqual((rarity["x"], rarity["y"], rarity["w"], rarity["h"]), (10, 80, 56, 14))
-        self.assertEqual((level["x"], level["y"], level["w"], level["h"]), (10, 94, 56, 14))
+        self.assertEqual((name["w"], name["h"]), (56, 34))
+        self.assertEqual((rarity["x"], rarity["y"], rarity["w"], rarity["h"]), (10, 96, 56, 14))
+        self.assertEqual((level["x"], level["y"], level["w"], level["h"]), (10, 110, 56, 14))
         art = rect("PICTURE")
         self.assertGreaterEqual(name["y"], art["y"] + art["h"], "the name sits under the art window")
         self.assertGreaterEqual(rarity["y"], name["y"] + name["h"], "the rarity sits under the name")
         self.assertGreaterEqual(level["y"], rarity["y"] + rarity["h"], "the level sits under the rarity")
         self.assertEqual(level["y"] + level["h"], number("H") - number("PAD"),
                          "the level row ends 6 px above the card edge, so nothing clips")
-        self.assertEqual(rect("FOOTER"), {"x": 6, "y": 62, "w": 60, "h": 46})
+        self.assertEqual(rect("FOOTER"), {"x": 6, "y": 62, "w": 60, "h": 62})
+
+    def test_the_name_is_never_cut(self) -> None:
+        # pass 151: 16 px, then 14, then 13, whichever size fits the whole name in the two-line row
+        body = source()
+        sizes = re.search(r"CardArt\.NAME_SIZES = \{ ([0-9, ]+) \}", body)
+        self.assertIsNotNone(sizes, "CardArt.NAME_SIZES is missing")
+        self.assertEqual(tuple(int(v) for v in sizes.group(1).split(",")), (16, 14, 13))
+        self.assertEqual(number("NAME_MIN"), 13)
+        self.assertIn("CardArt.nameSize", body, "the size comes from a measurement, not a constant")
+        self.assertIn("TextService:GetTextSize(name", body, "the whole name is measured before it is drawn")
+        self.assertIn("nameLabel.TextWrapped = true", body, "two lines are allowed before a name is cut")
+        self.assertIn("nameLabel.TextTruncate = Enum.TextTruncate.None", body, "the name is never truncated")
 
     def test_three_columns_fit_320(self) -> None:
         layout = LAYOUT.read_text(encoding="utf-8")
@@ -167,11 +179,11 @@ class TheRarityCue(unittest.TestCase):
 
     def test_the_card_draws_the_band_and_the_token(self) -> None:
         body = source()
-        self.assertIn('local band = frame(root, "Band", UDim2.fromOffset(6, 6), UDim2.fromOffset(3, 102)', body)
+        self.assertIn('local band = frame(root, "Band", UDim2.fromOffset(6, 6), UDim2.fromOffset(3, 118)', body)
         self.assertIn("token(root, rank.token, rank.colour)", body)
 
     def test_the_band_is_3_px_wide(self) -> None:
-        self.assertIn("UDim2.fromOffset(3, 102)", source())
+        self.assertIn("UDim2.fromOffset(3, 118)", source())
         self.assertEqual(BAND, 3)
 
     def test_no_gold_on_a_card(self) -> None:

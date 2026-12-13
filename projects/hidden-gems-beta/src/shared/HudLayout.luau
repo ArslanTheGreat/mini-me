@@ -22,11 +22,11 @@ HudLayout.GAP_MAX = 12
 HudLayout.BAR_SHARE = 0.96 -- the row uses the width up to this share, margins first
 HudLayout.TOP_HEIGHT = 52
 HudLayout.BANNER_HEIGHT = 34
--- The card is 72 x 114 px at 320 px wide, with 6 px of inner padding and 6 px between cards
--- (docs/CARD-UI-SPEC.md). The top 60 x 56 is her art and the footer under it is three rows: the name at
--- 16 px BuilderSansBold, the rarity word at 12 px and the level at 12 px.
+-- The card is 72 x 130 px at 320 px wide, with 6 px of inner padding and 6 px between cards
+-- (docs/CARD-UI-SPEC.md). The top 60 x 56 is her art and the footer under it is three rows: her name (two
+-- lines, 16 px BuilderSansBold down to 13 so it is never cut), the rarity word at 12 px, the level at 12 px.
 HudLayout.CARD_W = 72
-HudLayout.CARD_H = 114
+HudLayout.CARD_H = 130
 HudLayout.CARD_PAD = 6
 HudLayout.CARD_GAP = 6
 HudLayout.CARD_RADIUS = 8

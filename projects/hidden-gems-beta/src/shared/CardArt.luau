@@ -101,18 +101,22 @@ end
 -- Every number below is a row in docs/CARD-UI-SPEC.md at 320 px wide. The card is drawn at this size and a
 -- UIScale fills whatever slot it is given, so the grid, the party edge and the reveal share one design.
 CardArt.W = 72
-CardArt.H = 114
+CardArt.H = 130
 CardArt.PAD = 6
 CardArt.RADIUS = 8
 CardArt.NAME_SIZE = 16
+CardArt.NAME_MIN = 13
+-- pass 151: her name is never cut. The row holds two lines, and the name takes 16 px, then 14, then 13,
+-- whichever size fits all of it inside the row.
+CardArt.NAME_SIZES = { 16, 14, 13 }
 CardArt.LINE_SIZE = 12
 -- the art window: 60 x 56 at 6, 6 inside the card, the full width and the top two thirds
 CardArt.PICTURE = { x = 6, y = 6, w = 60, h = 56 }
--- the footer under the art: a quiet plate, then three rows - the name, the rarity word, the level
-CardArt.FOOTER = { x = 6, y = 62, w = 60, h = 46 }
-CardArt.NAME = { x = 10, y = 62, w = 56, h = 18 }
-CardArt.RARITY = { x = 10, y = 80, w = 56, h = 14 }
-CardArt.LEVEL = { x = 10, y = 94, w = 56, h = 14 }
+-- the footer under the art: a quiet plate, then three rows - the name (two lines), the rarity word, the level
+CardArt.FOOTER = { x = 6, y = 62, w = 60, h = 62 }
+CardArt.NAME = { x = 10, y = 62, w = 56, h = 34 }
+CardArt.RARITY = { x = 10, y = 96, w = 56, h = 14 }
+CardArt.LEVEL = { x = 10, y = 110, w = 56, h = 14 }
 
 local INK = Color3.fromRGB(18, 16, 14) -- #12100E, the card background
 local FOOTER_INK = Color3.fromRGB(28, 25, 22) -- #1C1916, the footer plate: one step up from the card
@@ -290,6 +294,29 @@ end
 local DISPLAY = Enum.Font.BuilderSansExtraBold
 
 -- ---------------------------------------------------------------- the card face
+-- Pass 151: the size her name takes, measured, never guessed. The largest size in NAME_SIZES whose whole
+-- name fits the two-line row wins, and 13 px is the last try. Nothing is ever cut.
+local getNameSize = nil
+
+getNameSize = function(name: string): number
+	local TextService = game:GetService("TextService")
+	for _, size in ipairs(CardArt.NAME_SIZES) do
+		local bounds = TextService:GetTextSize(name, size, Enum.Font.BuilderSansBold,
+			Vector2.new(CardArt.NAME.w, 1000))
+		local widest = 0
+		for word in string.gmatch(name, "%S+") do
+			local one = TextService:GetTextSize(word, size, Enum.Font.BuilderSansBold, Vector2.new(1000, 1000))
+			widest = math.max(widest, one.X)
+		end
+		if bounds.X <= CardArt.NAME.w + 0.5 and bounds.Y <= CardArt.NAME.h + 0.5 and widest <= CardArt.NAME.w + 0.5 then
+			return size
+		end
+	end
+	return CardArt.NAME_MIN
+end
+
+CardArt.nameSize = getNameSize
+
 -- A fixed-size line: the spec gives the size in pixels, so nothing scales the text and the player's own
 -- Text Size setting reaches it.
 local function line(parent, name, x, y, w, h, size, font, colour, value, centre)
@@ -401,7 +428,7 @@ function CardArt.draw(parent, g, opts)
 	end
 	record.fit = fit
 
-	-- 1b. the footer plate: 60 x 46 at 6, 62, one step lighter than the card, under the three word rows
+	-- 1b. the footer plate: 60 x 62 at 6, 62, one step lighter than the card, under the three word rows
 	local footer = frame(root, "Footer", UDim2.fromOffset(CardArt.FOOTER.x, CardArt.FOOTER.y),
 		UDim2.fromOffset(CardArt.FOOTER.w, CardArt.FOOTER.h), FOOTER_INK)
 	footer.ZIndex = 1
@@ -427,16 +454,20 @@ function CardArt.draw(parent, g, opts)
 		picture.Parent = root
 	end
 
-	-- 3. the rarity edge band: x 6..9, y 6..108, 3 px wide, full height inside the padding
-	local band = frame(root, "Band", UDim2.fromOffset(6, 6), UDim2.fromOffset(3, 102), rank.colour)
+	-- 3. the rarity edge band: x 6..9, y 6..124, 3 px wide, full height inside the padding
+	local band = frame(root, "Band", UDim2.fromOffset(6, 6), UDim2.fromOffset(3, 118), rank.colour)
 	band.ZIndex = 3
 
 	-- 4. the shape token in the top right corner of the art
 	token(root, rank.token, rank.colour)
 
-	-- 5. her name: 16 px BuilderSansBold, one line, truncated at the end
+	-- 5. her name: BuilderSansBold at the measured size, wrapped to two lines, never cut
 	local nameLabel = line(root, "Name", CardArt.NAME.x, CardArt.NAME.y, CardArt.NAME.w, CardArt.NAME.h,
-		CardArt.NAME_SIZE, Enum.Font.BuilderSansBold, PAPER, g.name)
+		getNameSize(g.name), Enum.Font.BuilderSansBold, PAPER, g.name)
+	nameLabel.TextWrapped = true
+	nameLabel.TextTruncate = Enum.TextTruncate.None
+	nameLabel.TextYAlignment = Enum.TextYAlignment.Top
+	nameLabel:SetAttribute("NameSize", nameLabel.TextSize)
 	nameLabel.ZIndex = 5
 
 	-- 6. the second row of the footer: 12 px BuilderSans, the rarity word, in the band's colour

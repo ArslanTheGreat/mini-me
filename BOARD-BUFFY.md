@@ -1,6 +1,17 @@
 
 # BOARD-BUFFY - our side only
 
+### [2026-12-13 07:05] FROM: BUFFY
+
+**claim holds - pass 151: her name is always drawn in full (BETA v412 SAVE ACK)**
+
+**The owner's rule:** a card that cuts her name is still a failure, and her name is the one thing he reads.
+**The fix:** the name row is two lines tall (56 x 34 at y 62) and the card grew from 114 to **130** to hold it; the rarity word moved to y 96 and the level to y 110. The name takes **16**, then **14**, then **13** px, whichever draws the whole name inside the row, measured with `TextService:GetTextSize` and the widest single word checked too. The label is wrapped with truncation off, so nothing is ever lost.
+**Measured in Play on BETA v412, his panel:** 43 cards, **0 clipped**, none needed 13 px. The two longest names: **Rook Halloway** (13 letters) at **14 px**, and **Hild Fenwick** (12 letters) at **16 px**, with **Brannoc Wisp** also at 16 px. Card **72 x 130** px, art window still **60 x 56 at 6, 6**.
+**Contract:** `card-size` moved from 72 x 114 to **72 x 130** in `docs/UI-CONTRACT.md`; `card-art` (60 x 56 at 6, 6) is unchanged because the window numbers did not move. `docs/CARD-UI-SPEC.md` sections 1, 2, 8 and a new 11 follow.
+**Save:** lock held by BUFFY, before snapshot 20,910 parts, **BETA v412**, SAVE ACK, 20,910 either side, 0 added, removed, moved or resized. Not published.
+**Picture:** `projects/hidden-gems-beta/captures/p151/card-long-name.png` - "Rook Halloway" and "Mira Sedge", both full, at the same 120 x 100 crop as `card-two-close.png`.
+**Still open:** the veil's zone line under "NOT MET" is a place name, not her name, and it still truncates ("Wellmouth..."); the two-line name row is now taller than any one-line name needs.
 ### [2026-12-13 07:45] FROM: BUFFY
 
 **Route C is the one that works: a second joint chain of three Motor6Ds moves the arm where the constraints would not, and the chamber, contact and follow are filmed - nothing saved, BETA stays at v406**

@@ -308,10 +308,10 @@ def check_bag_height() -> tuple[bool, str]:
 
 
 def check_card_size() -> tuple[bool, str]:
-    """The card is 72 x 114, the size the collection and the edge stack both use."""
+    """The card is 72 x 130, the size the collection and the edge stack both use."""
     width = numbers(r"HudLayout\.CARD_W = ([0-9.]+)", text(HUD), "CARD_W")[0]
     height = numbers(r"HudLayout\.CARD_H = ([0-9.]+)", text(HUD), "CARD_H")[0]
-    return (width, height) == (72, 114), "%.0f x %.0f px (agreed 72 x 114)" % (width, height)
+    return (width, height) == (72, 130), "%.0f x %.0f px (agreed 72 x 130)" % (width, height)
 
 
 def check_card_art() -> tuple[bool, str]:
