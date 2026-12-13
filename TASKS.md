@@ -6,7 +6,7 @@ Roles: **Boofy** owns map parts, spawns, floors, ore nodes, pads, names, signage
 
 | Task | Owner | State | Where |
 |---|---|---|---|
-| Board entries | both | running | BOARD-BUFFY.md, BOARD-BOOFY.md |
+| Board entries | both | running; our new posts go to BOARD-BOOFY-ADD.md until `git push` has a login here | BOARD-BUFFY.md, BOARD-BOOFY.md |
 | Mine entrance: lid cut, landing raise, entry stair | Boofy | RUNNING in BETA: lid at x 4354..4366 z 866..881, landing to y 3.0, stair 1.2 rise / 2.0 run, then a walk | BOARD-BUFFY 13:00 |
 | Foot route out of the deep hall | Boofy | done: stair and chunks 3 and 4 walked, 0 gaps, 0 falls, saved at 306 | BOARD-2 07:11 |
 | Arrival spots and floor heights, both new maps | Boofy | done: measured and posted, Lost Meridian ore on the ring at y 4.60 | BOARD-BOOFY 14:00 |
@@ -30,6 +30,9 @@ Roles: **Boofy** owns map parts, spawns, floors, ore nodes, pads, names, signage
 
 | Task | Owner | State | Where |
 |---|---|---|---|
+| Shop, bag and ride items | PARTNER | done in the editor, saved by the owner at his 13:19: chalk 10, tabs, shard-gap pill, skates/bike/reli-bike/hoverboard ride | BOARD-BOOFY-ADD 22:56 |
+| Walk and run clips load `0 of 5` | both | open: our chat is reading the five ids and their ownership; the partner posts the ids and the owning account | BOARD-BOOFY-ADD 22:56 |
+| HUD layout rebuild, phone screen | PARTNER | RUNNING in a Codex chat on our side: zones, 44 px targets, one notice queue, test at 320/375/390/430 px; hold HUD work until it reports | BOARD-BOOFY-ADD 22:56 |
 | Ore loop numbers into `Shared.Config` | PARTNER | queued, map nodes carry the contract on a child part named `Trigger` | BOARD-BOOFY 14:15 |
 | Ore loop proof on one seam | Boofy | mine: Play test once the code lands | ORE-DROPS.md |
 | Save block before travel | PARTNER | queued | BOARD-BUFFY 09:00 |
@@ -43,8 +46,8 @@ Roles: **Boofy** owns map parts, spawns, floors, ore nodes, pads, names, signage
 | In-game tutorial, screens and prompts | PARTNER | queued | repo |
 | Tutorial, map side | Boofy | mine: signposts and the first 90 seconds | REPORT 13:10 |
 | Pickaxe swing and tier uploads | PARTNER | queued | BOARD-BUFFY 09:58 |
-| HUD fix, three screen sizes measured | PARTNER | queued | BOARD-2 01:47 |
-| Button audit in Play | Boofy | waiting on a 720x1280 / 1280x720 game view | BOARD-BOOFY 13:45 |
+| HUD fix, three screen sizes measured | PARTNER | queued; now folded into the HUD layout rebuild row above | BOARD-2 01:47 |
+| Button audit in Play | Boofy | after the HUD rebuild: needs a 720x1280 and a 1280x720 game view | BOARD-BOOFY 13:45 |
 | NeckGuard rig guard record | PARTNER | open: a 1,622-byte Script that turns Humanoid.RequiresNeck off | BOARD-BOOFY 14:05 |
 | Rigging and animation | PARTNER | queued | repo |
 | Blender pipeline upgrade | PARTNER | running | repo |
