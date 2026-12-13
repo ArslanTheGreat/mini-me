@@ -135,63 +135,108 @@ file `place_snapshot.py take` reads) and never needs Studio:
 3. Fail with each part's path, position and height, and the count. The owner's rule is one line: no
    canopy without a trunk within 200 studs of spawn.
 
+## Reading with the crown removal
+
+The parked plan in `captures/p154/beta-crown-removal-plan.luau` (`ea41f3f`, not run) holds 135 parts:
+112 `GiantCrown`, 22 `Layered canopy`, 1 `Layered green crown`. The two groups are not the same thing.
+
+**The 23 `Layered` parts are leftovers.** They sit in `HG_HangingGardens.Switchback outcrops` (4),
+`HG_LaneGarden` (18) and `HG_SwitchbackMistGarden.Cliff gardens` (1). Neither builder scans those
+groups, so this fix does not touch them, they stay wrong after it, and removing them is the only thing
+that fixes them. **Run that part of the plan.**
+
+**The 112 `GiantCrown` parts are the seeds, and removing them deletes trees.** Both builders decide
+where a tree goes by finding a canopy. Every one of the 39 gnarled trees is seeded by the crowns of one
+giant tree. Read against the v394 save, the 112 rows fall into those 39 groups like this:
+
+| what happens to the spot | trees |
+| --- | --- |
+| every crown at the spot is in the plan | **20** - no crown left, so no tree is built |
+| one or more crowns are left | 16 - a tree still builds |
+| ... and the first crown is removed, so the seed changes | 11 - the tree moves 9.9 to 20.2 studs sideways |
+| no crown at the spot is in the plan | 3 - no change |
+
+So the 112 crowns are not leftovers. They are the only record of where those trees stand, and the
+code hides them as soon as it builds the tree at that spot. Removing them is not a clean-up: it takes
+20 trees out of the town, moves 11 more sideways, and leaves 8 where they stand.
+
+**Recommendation, one line:** run the 23 `Layered` removals now; hold the 112 `GiantCrown` rows until
+the build chat either gives the builders a spot record that does not live in the crowns, or the owner
+says he accepts 20 fewer trees and 11 that move up to 20 studs.
+
 ## What the fix changes in the town
 
-39 gnarled trees stand on their own ground. No tree moves sideways; only its base comes down. This is
-every gnarled tree the v394 save holds: its spot, the height its base had, the ground under it, and
-the drop.
+39 gnarled trees stand on their own ground. No tree moves sideways because of the tree fix; only its
+base comes down. This is every gnarled tree the v394 save holds: its spot, the height its base had,
+the ground under it, the drop, and what the crown removal leaves of it (see the section above).
 
-| # | x | z | studs from the spawn | old base y | new base y | drop |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | 4741.1 | 808.3 | 741 | 49.2 | 12.0 | **37.2** |
-| 2 | 4197.2 | 923.6 | 227 | 45.0 | 8.3 | **36.6** |
-| 3 | 4655.1 | 883.5 | 659 | 48.1 | 12.1 | **36.0** |
-| 4 | 4593.2 | 947.4 | 608 | 48.1 | 12.1 | **36.0** |
-| 5 | 4455.8 | 1024.3 | 503 | 48.1 | 12.1 | **36.0** |
-| 6 | 4324.0 | 887.3 | 333 | 36.1 | 0.1 | **36.0** |
-| 7 | 4039.8 | 1116.6 | 307 | 48.0 | 12.0 | **36.0** |
-| 8 | 3961.7 | 1116.6 | 307 | 48.0 | 12.0 | **36.0** |
-| 9 | 3938.8 | 883.2 | 94 | 36.1 | 0.1 | **36.0** |
-| 10 | 3910.8 | 857.2 | 100 | 36.1 | 0.1 | **36.0** |
-| 11 | 3724.0 | 1109.3 | 406 | 79.0 | 43.0 | **36.0** |
-| 12 | 3408.3 | 947.4 | 607 | 48.1 | 12.1 | **36.0** |
-| 13 | 3361.0 | 947.7 | 653 | 79.0 | 43.0 | **36.0** |
-| 14 | 3804.3 | 923.6 | 225 | 40.0 | 8.3 | **31.6** |
-| 15 | 4248.8 | 439.2 | 448 | -89.0 | -120.0 | **31.0** |
-| 16 | 4194.9 | 1100.3 | 348 | 43.0 | 12.0 | **31.0** |
-| 17 | 4090.8 | 857.2 | 101 | 31.1 | 0.1 | **31.0** |
-| 18 | 4072.8 | 789.2 | 76 | 31.0 | 0.0 | **31.0** |
-| 19 | 4018.8 | 344.2 | 468 | -89.0 | -120.0 | **31.0** |
-| 20 | 3920.9 | 1140.5 | 338 | 74.0 | 43.0 | **31.0** |
-| 21 | 3806.6 | 1100.3 | 347 | 43.0 | 12.0 | **31.0** |
-| 22 | 3677.5 | 887.3 | 331 | 31.1 | 0.1 | **31.0** |
-| 23 | 3557.1 | 833.6 | 443 | 31.1 | 0.1 | **31.0** |
-| 24 | 3535.4 | 1044.3 | 519 | 74.0 | 43.0 | **31.0** |
-| 25 | 3400.0 | 754.5 | 603 | 43.0 | 12.0 | **31.0** |
-| 26 | 3252.7 | 830.1 | 748 | 43.0 | 12.0 | **31.0** |
-| 27 | 4747.9 | 830.4 | 748 | 38.0 | 12.0 | **26.0** |
-| 28 | 4705.2 | 845.4 | 706 | 38.1 | 12.1 | **26.0** |
-| 29 | 4640.5 | 947.7 | 655 | 69.0 | 43.0 | **26.0** |
-| 30 | 4469.0 | 1046.1 | 524 | 69.0 | 43.0 | **26.0** |
-| 31 | 4444.4 | 833.6 | 445 | 26.0 | 0.0 | **26.0** |
-| 32 | 4346.2 | 1062.5 | 427 | 38.0 | 12.0 | **26.0** |
-| 33 | 4277.5 | 1109.3 | 407 | 69.0 | 43.0 | **26.0** |
-| 34 | 4062.8 | 883.2 | 95 | 26.1 | 0.1 | **26.0** |
-| 35 | 3970.8 | 379.2 | 434 | -94.0 | -120.0 | **26.0** |
-| 36 | 3928.8 | 789.2 | 75 | 26.1 | 0.1 | **26.0** |
-| 37 | 3655.3 | 1062.5 | 426 | 38.0 | 12.0 | **26.0** |
-| 38 | 3546.0 | 1020.6 | 500 | 38.1 | 12.1 | **26.0** |
-| 39 | 3446.1 | 999.8 | 585 | 69.0 | 43.0 | **26.0** |
+| # | x | z | studs from the spawn | old base y | new base y | drop | crowns in the removal plan | still applies after both changes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 4741.1 | 808.3 | 741 | 49.2 | 12.0 | **37.2** | 3 of 3 | no: the tree goes |
+| 2 | 4197.2 | 923.6 | 227 | 45.0 | 8.3 | **36.6** | 0 of 4 | yes, same spot |
+| 3 | 4655.1 | 883.5 | 659 | 48.1 | 12.1 | **36.0** | 4 of 4 | no: the tree goes |
+| 4 | 4593.2 | 947.4 | 608 | 48.1 | 12.1 | **36.0** | 3 of 4 | yes, and it shifts 20 studs |
+| 5 | 4455.8 | 1024.3 | 503 | 48.1 | 12.1 | **36.0** | 4 of 5 | yes, and it shifts 18 studs |
+| 6 | 4324.0 | 887.3 | 333 | 36.1 | 0.1 | **36.0** | 3 of 4 | yes, same spot |
+| 7 | 4039.8 | 1116.6 | 307 | 48.0 | 12.0 | **36.0** | 4 of 4 | no: the tree goes |
+| 8 | 3961.7 | 1116.6 | 307 | 48.0 | 12.0 | **36.0** | 4 of 4 | no: the tree goes |
+| 9 | 3938.8 | 883.2 | 94 | 36.1 | 0.1 | **36.0** | 4 of 4 | no: the tree goes |
+| 10 | 3910.8 | 857.2 | 100 | 36.1 | 0.1 | **36.0** | 4 of 4 | no: the tree goes |
+| 11 | 3724.0 | 1109.3 | 406 | 79.0 | 43.0 | **36.0** | 4 of 4 | no: the tree goes |
+| 12 | 3408.3 | 947.4 | 607 | 48.1 | 12.1 | **36.0** | 4 of 4 | no: the tree goes |
+| 13 | 3361.0 | 947.7 | 653 | 79.0 | 43.0 | **36.0** | 4 of 4 | no: the tree goes |
+| 14 | 3804.3 | 923.6 | 225 | 40.0 | 8.3 | **31.6** | 0 of 4 | yes, same spot |
+| 15 | 4248.8 | 439.2 | 448 | -89.0 | -120.0 | **31.0** | 3 of 4 | yes, and it shifts 10 studs |
+| 16 | 4194.9 | 1100.3 | 348 | 43.0 | 12.0 | **31.0** | 2 of 4 | yes, and it shifts 10 studs |
+| 17 | 4090.8 | 857.2 | 101 | 31.1 | 0.1 | **31.0** | 4 of 4 | no: the tree goes |
+| 18 | 4072.8 | 789.2 | 76 | 31.0 | 0.0 | **31.0** | 3 of 4 | yes, and it shifts 20 studs |
+| 19 | 4018.8 | 344.2 | 468 | -89.0 | -120.0 | **31.0** | 3 of 4 | yes, and it shifts 10 studs |
+| 20 | 3920.9 | 1140.5 | 338 | 74.0 | 43.0 | **31.0** | 3 of 4 | yes, and it shifts 20 studs |
+| 21 | 3806.6 | 1100.3 | 347 | 43.0 | 12.0 | **31.0** | 4 of 4 | no: the tree goes |
+| 22 | 3677.5 | 887.3 | 331 | 31.1 | 0.1 | **31.0** | 4 of 4 | no: the tree goes |
+| 23 | 3557.1 | 833.6 | 443 | 31.1 | 0.1 | **31.0** | 4 of 4 | no: the tree goes |
+| 24 | 3535.4 | 1044.3 | 519 | 74.0 | 43.0 | **31.0** | 4 of 4 | no: the tree goes |
+| 25 | 3400.0 | 754.5 | 603 | 43.0 | 12.0 | **31.0** | 3 of 4 | yes, same spot |
+| 26 | 3252.7 | 830.1 | 748 | 43.0 | 12.0 | **31.0** | 4 of 4 | no: the tree goes |
+| 27 | 4747.9 | 830.4 | 748 | 38.0 | 12.0 | **26.0** | 2 of 4 | yes, same spot |
+| 28 | 4705.2 | 845.4 | 706 | 38.1 | 12.1 | **26.0** | 4 of 5 | yes, and it shifts 11 studs |
+| 29 | 4640.5 | 947.7 | 655 | 69.0 | 43.0 | **26.0** | 3 of 4 | yes, and it shifts 20 studs |
+| 30 | 4469.0 | 1046.1 | 524 | 69.0 | 43.0 | **26.0** | 3 of 3 | no: the tree goes |
+| 31 | 4444.4 | 833.6 | 445 | 26.0 | 0.0 | **26.0** | 2 of 4 | yes, same spot |
+| 32 | 4346.2 | 1062.5 | 427 | 38.0 | 12.0 | **26.0** | 3 of 4 | yes, and it shifts 20 studs |
+| 33 | 4277.5 | 1109.3 | 407 | 69.0 | 43.0 | **26.0** | 3 of 4 | yes, and it shifts 20 studs |
+| 34 | 4062.8 | 883.2 | 95 | 26.1 | 0.1 | **26.0** | 4 of 4 | no: the tree goes |
+| 35 | 3970.8 | 379.2 | 434 | -94.0 | -120.0 | **26.0** | 0 of 4 | yes, same spot |
+| 36 | 3928.8 | 789.2 | 75 | 26.1 | 0.1 | **26.0** | 1 of 4 | yes, same spot |
+| 37 | 3655.3 | 1062.5 | 426 | 38.0 | 12.0 | **26.0** | 4 of 4 | no: the tree goes |
+| 38 | 3546.0 | 1020.6 | 500 | 38.1 | 12.1 | **26.0** | 4 of 4 | no: the tree goes |
+| 39 | 3446.1 | 999.8 | 585 | 69.0 | 43.0 | **26.0** | 4 of 4 | no: the tree goes |
 
 The two nearest to the spawn (94 and 100 studs) drop 36.0 studs. The biggest drop is 37.2 studs at
-(4741.1, 808.3). None moves sideways, so nothing is re-seated and no extra change was made. If the
-owner wants one of these trees somewhere else, that is his word; this fix does not decide it.
+(4741.1, 808.3). The fix alone moves no tree sideways.
 
-**Which builder's look shows is a second question, and this fix does not settle it.** Both `TreeDepth`
-and `RusticForms` build trees at the same spots. Now that hidden parts are skipped, the builder that
-runs first hides the old crowns and the second stands down, so the town shows one look, not both.
-Which one wins depends on the boot order. Before this fix both built, and the second one floated. The
-build chat should give the trees one owner; that is a look decision, not a fault.
+**After both changes:** 20 trees are gone, because the crown plan removes every crown at their spot
+and a builder needs one to know where the tree goes. 19 trees still stand: 8 at the same spot with a
+base drop, and 11 at a spot 9.9 to 20.2 studs away, because the crown that seeded them is removed and
+the next crown in file order is the seed. That sideways move is a look change the owner did not ask
+for. See "Reading with the crown removal".
+
+## Who owns a tree spot
+
+**Settled in code at `ff19194`.** One spot holds one tree. Before a builder plants, it reads the other
+builder's trees and skips a spot within 26 studs that already holds one: `RusticForms` reads
+`workspace.HG_TreeDepth`, and `TreeDepth` reads `workspace.HG_RusticLook.Trees`. Two source rules in
+`scripts/test/test_tree_canopy.py` fail if either guard is removed.
+
+**Intent, read from the two files:** `TreeDepth` (pass 104) is the forest owner: it plants on real
+ground, counts 102, and stops with a printed STOP if the count is short. `RusticForms` (pass 60) is a
+shape pass that came before it. So where `TreeDepth` runs first, the gnarled tree at that spot stands
+down, and where `RusticForms` runs first, `TreeDepth` leaves those spots to it. The winner per server
+is fixed by boot order, so the look is stable, but it is not the same for both orders.
+
+**Still open, owner the build chat:** if the owner wants one look everywhere, one builder must be
+turned off for trees, in `Forms.start` or in the boot order. That is a look decision and this side
+does not make it.
 
 ## The Play check the studio chat runs to close this
 

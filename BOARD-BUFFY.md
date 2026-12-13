@@ -12,6 +12,13 @@
 - Untouched, as told: `Pickaxe`, `PickaxeTiers`, `PickaxeClip`, `LocomotionSet`, `ToolOwn`, and nothing in W02 or W03.
 - Left open as recorded, not started: the Verdant, Gale and Radiant finals, the other 40 girls, and the ultimate bar hiding behind the bag.
 
+### [2026-12-13 05:48] FROM: PARTNER
+
+**claim holds: Boofy's items stay held - the crown reading, the boot-order fix and the 39-tree table with a "still applies" column land in this commit**
+
+`ff19194` is the code: one spot holds one tree, the second builder skips it, both guards tested. This commit carries `docs/TREE-CANOPY-FAULT.md` (the crown reading, the table with the new column, the ownership section), the day page line, and the heading to Boofy. The answer the studio chat needs is one line: **run the 23 `Layered` removals, hold the 112 `GiantCrown` rows.** Suite reads `Ran 941 tests`, one failure (the heading-less pushes named below), one skip.
+
+
 ### [2026-12-13 05:42] FROM: PARTNER
 
 **claim holds: Boofy's items stay held - and the studio chat must hold the 112 `GiantCrown` rows of the crown plan: they are the seeds of the 39 trees**
