@@ -26,23 +26,32 @@ job; no test rigs counted as proof. The owner's standing rules are one row each 
 
 ## NOW
 
-**Pass 145 (BETA v373, W03 v35) closed the nine flicker pairs, the shopfront plane and the architrave
-question.** Numbers: `captures/p145/FLICKER-ARCHITRAVES-SHOPFRONT.md`.
+**Pass 146 (BETA v378) closed the last 3 flicker pairs, cleared the colonnade question and walked
+W02 once.** Numbers: `captures/p146/FLICKER-CUTTING-COLONNADE-W02.md`.
 
-Done. The 9 flicker pairs are named and lifted 0.02; the test now finds **3** left. The Shift House
-plane never moved — my parts did — and they are back at their pre-144 faces: seams **6 → 4**, gaps
-0.215 and 0.225 over two windows. The 10 W03 architraves are measured at 26.6–42.0 studs above any
-support and 32.0 above the roof, so every move is refused and they are left. The 4 cutting-house seams
-took a 0.02 nudge each (step 5.6 mm, invisible) and keep a 0.18–0.73 gap. W02: 0 flicker pairs, 318
-strict seam pairs, mostly mushroom gills.
+Done. The 3 leftover pairs read 12.070 against 12.070; the parts pass 145 had lifted went back
+−0.015 and −0.020, so each pair now reads 12.055/12.050 against 12.070 and the same test finds
+**0 pairs**. The W03 colonnade was **not** floating: the pass-145 ray started inside the column, so
+all 10 beams sit on `Column_A_W`, `Column_B_W` or `Column_B_E` with 0.018–0.104 of contact; **0 parts
+added**, clearance under the soffit **41.91**. W02 has a real Play walk now: 1,841 parts, 166 studs
+from the arrival point, one stop at z −97.8, no ceiling within 40 studs.
+
+**Blocked, and it is `src`:** in BETA Play the player spawns anchored, ragdolled and at WalkSpeed 0
+at (3994, 3.6, 818), and `character_navigation` finds no route to the bench. So the four
+cutting-house 0.02 shifts stay Edit-numbered (gaps 0.43 / 0.33 / 0.73 / 0.18) until that is fixed.
+
+The cutting-house deck is also a place job now: the house and 5 NPCs stand on 1.4-thick `Find`
+patches 12.57 above `StreetFloor`, with a 12.87-stud edge 0.6 studs from the bench and no stair.
 
 Next, in this order:
 
-1. **The 3 flicker pairs left** and the 3 W02 pieces with no floor under them.
-2. **W03's colonnade**: 10 architraves 26.6–42.0 studs above their columns. This is a builder job —
-   find the builder and set the column height or the architrave height.
-3. **`HG_CuttingHouse`'s 4 seams** in `CuttingHouse.luau`: the plinth/bench 0.450, leg/tray 0.350,
-   anvil/block 0.750, block/tray 0.200 — the offsets that make them.
+1. **The cutting-house deck**: put a floor under the house and a stair from the street, or move the
+   house down to the street. Needs the owner's choice — see the report's last section.
+2. **The 3 W02 pieces with no floor under them** (`two LanternFungus`, `Sign_ToHollowLanterns`).
+3. **`Architrave_W_7` and `Architrave_E_3` cut 1.34 and 1.48 through `RoofSlab` and `RoofPortal`.**
+   A 0.02 nudge cannot fix it; it needs a 1.5-stud move or a builder change.
+4. **`HG_CuttingHouse`'s 4 seams** in `CuttingHouse.luau`: plinth/bench 0.450, leg/tray 0.350,
+   anvil/block 0.750, block/tray 0.200. Still waiting on the walk above.
 
 Card work and the bag belong to the build side this pass: do not touch them.
 
