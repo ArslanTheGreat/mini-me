@@ -9,6 +9,11 @@ A phone clip also holds two things that are not the move: **cuts** between takes
 subtitles, a name plate, a progress bar. The tool separates both from the motion, and it measures **one
 move at a time** on request.
 
+**A clip gives a length and an order.** A swing copied from a clip should be that length. The owner's
+seraph swing is **1.0 to 1.2 s** (37 frames in the first range, 25 in the second, at 30 fps). Our swing is
+**0.667 s** - 20 frames at 30 fps. Ours is about half his speed, and that is a finding for the swing work,
+not a rounding error.
+
 ## Run it
 
 Plain Python 3 and nothing else: no numpy, no PIL, no pip step. PGM, PPM and PNG frames are read by
@@ -82,16 +87,43 @@ fixed set: `idle`, `windup start`, `windup peak`, `strike start`, `contact`, `fo
   and exits 3, so a still clip cannot pass as a spec.
 - **A missing turnaround.** The field stays `null` and it says so; it does not invent a chamber.
 
+## "Chamber not found" on the owner's clip
+
+The owner ran the tool on the seraph clip. Both ranges came back with **chamber: not found** and with the
+contact on the **first frame of the range** (421 = 14.033 s, the first frame after 14.00; 588 = 19.600 s,
+exactly 19.60). Two readings are possible, and the numbers pick one:
+
+- **The range starts mid-move.** If the biggest frame change in a range is its first frame, the change
+  that starts the move happened between the frame before the range and the range's first frame. The
+  wind-up comes before the strike, so a wind-up that lies before 14.00 s is outside the measured range and
+  no turnaround exists inside it. **This is what the numbers say.** Try `--segment 13.4:15.2` before
+  concluding anything about the clip.
+- **The bar was too strict.** On a slow wind-up the moving region can step under 0.6 scaled px a frame,
+  and the old bar could not see the reversal. That is a tool fault, so it is fixed: the bar is now
+  **0.45 px each side of the sign change**, proven by two tests (a one-pixel-a-frame wind-up is found; a
+  forward-only move still reports no chamber).
+
+What is not claimed: that his clip has no wind-up. No frame of his clip is in this workspace, so it was
+not measured here. The verdict comes from his printed numbers and it points at the range, with the tool's
+bar now lowered as well.
+
 ## The real fixture
 
 `scripts/test/fixtures/seraph/` holds **six real frames** of a swing, as grey PGM at 160 wide, with
 `expected.json` beside them: 73 KB in total, under the 200 KB cap. The test runs the whole path - read,
 band, cut, segment, spike - on those frames and compares every number to the file.
 
-The frames are six of our own swing captures (`captures/p160/swing-f4,-f7,-f12.png` and
-`captures/p124/swing-01,-02,-03.jpg`), two takes, so frame 3 is a real cut and the tool must report it
-and keep it out of the contact. The owner's six seraph frames drop into the same folder, in order, and
-`expected.json` is regenerated from one run.
+The frames now in the folder are six of **our own** swing captures (`captures/p160/swing-f4,-f7,-f12.png`
+and `captures/p124/swing-01,-02,-03.jpg`), two takes, so frame 3 is a real cut. The owner's six seraph
+frames (source frames 405, 412, 421, 430, 445, 452 - 14.00 to 15.07 s of his clip) were sent as
+attachments in chat, not as files in this workspace, so they could not be converted here. When they are
+saved as `f001.png` ... `f006.png` in this folder:
+
+```
+python3 tools/png_to_pgm.py scripts/test/fixtures/seraph   # grey PGM, 160 wide, from the PNGs
+python3 scripts/clip_poses.py --frames scripts/test/fixtures/seraph --fps 30 --name seraph --out captures/clips
+# then copy the contact, chamber, follow and table from captures/clips/seraph/numbers.json into expected.json
+```
 
 ## The tests
 

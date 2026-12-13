@@ -7,6 +7,10 @@
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
+      "title": "Clip poses: the turnaround bar is 0.45 and a swing copies a clip's length",
+      "detail": "The chamber test needs 0.45 scaled px a step on each side of a sign change, down from 0.6, so a slow wind-up is found; two tests hold the line at both ends. docs/CLIP-POSES.md now says what the owner's clip showed: his swing is 1.0 to 1.2 s, ours is 0.667 s, and both of his 'chamber not found' results sit at a range edge, so the wind-up lies before 14.00 s. tools/png_to_pgm.py turns PNG frames into the grey PGM the fixture uses, with no package."
+    },
+    {
       "title": "Pass 166: the swing is retimed to the owner's one second, and a tier shortens the gap not the clip",
       "detail": "The owner read his own swing clip at 681 frames and 30 fps: 1.03 s in one segment, 0.83 s in another, about one second. Ours was 20 frames = 0.667 s, two thirds of it, which is why it read quick. PickaxeClip is now 33 frames at 30 fps = 1.10 s with the contact at the same 35% share, frame 12 at 0.4000 s, the follow starting on frame 20 (0.6667 s), recover to frame 33; the phase split is wind-up 6, strike 6, follow 8, recover 13, and the five keys move to 0, 6, 12, 20, 33 with their angles untouched. PickaxeIK.PATH moves to frames 6, 12 and 20 and reads CLIP_FRAMES 33 and CLIP_SECONDS 33/30. The tier multiplier no longer shortens the animation: the clip is 1.10 s on all eight rungs and the multiplier now shortens the gap between swings, 0.750 s at wood to 0.528 s at uranium, floored at 0.42 s so it never reaches back past the contact at 0.400 s; HIT_INTERVAL is the base gap and Config.economy.toolSwingGap is eight gaps from the ladder. docs/SWING-RETIME.md has the frame table and the gap table; scripts/test/test_pickaxe_retime.py has 9 offline tests, including one that no live file still quotes the old timing. Historical pass logs keep their dated numbers."
     },
@@ -709,7 +713,7 @@
     "Rojo built the place to build/Hidden Gems.rbxlx with the archipelago builder, Future lighting and the seven-vehicle bay.",
     "The v57 static contract and headless spec cover seven disconnected 860-stud islands, the 3,980-stud ocean, an 860-stud Skyreach at Y 330, six vehicles including the level-1 ferry, open-water water/sub spawns, every passenger prompt, walkable beaches, headlands, skerries, the lowered lake, the reef boardwalk/dome and the single warm presentation owner. The headless spec also proves the meadow gate, camp and cairn mapped points land on the built coordinates now that content and landmarks share one scale, and that every island exposes a layout-owned landmark clearance for scatter.",
     "ArchipelagoLayout.validate() rejects overlapping islands, a channel under 120 studs, a dock that overreaches its island, an ocean surface at or above the land and a sky island below Y 250; the headless spec runs the same plan.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 1100 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 1102 Python tests mirrored.",
     "Mythical sighting probe: the new module attached to the existing LivingWorld Aurora at Frost Ridge; the still shows the beam and the stag; the module does not build a second body. The build, strict analyze and 526 tests pass.",
     "Brain: python3 scripts/research_brain.py writes state, report and history; --check passes. MuseSpotlight spec pins the daily rule. The spotlight Muse earns 2 bond points per vein; the HUD shows +2 BOND.",
     "Feel: Sky Manta climb 602; hit sparks at the hit point; saturation 0.20; the Snipe map read is a six-zone valley, not an archipelago.",
@@ -872,8 +876,8 @@
     "Pass 135: the vault preset was not read with a player inside it. The character placed on the vault floor at (4360,-116,1140) died and respawned on the plaza in under 0.3 s, so the vault numbers are source only (clock 19.0, brightness 1.1, fog 12..90).",
     "Pass 135: two players at once were not observed (this VM runs one). They cannot differ because Lighting is one server object with no client writers left, but a second client was not seen."
   ],
-  "source_hash": "5555b25b578686f7196817d34be6755ebeea129928587cde27315f42fa7d2252",
-  "content_hash": "7797d69fa5c668ed8cd5e7950bd537e982b3143c904795d91f2ab563f1a1dcd0",
+  "source_hash": "e5d442ac1fdfca7fa8f11b3d4701c71541f142a441f1b1d0fe6acb41168fa07b",
+  "content_hash": "b51b9cbdc249b36f886b17c14653ca2508b7461b764054f16903993f42b77415",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ]

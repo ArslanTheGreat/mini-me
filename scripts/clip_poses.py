@@ -49,7 +49,7 @@ TILE_GAP = 4
 LABEL_BAR = 14
 COLUMNS = 6
 MIN_SPEED = 0.6        # grey levels of change: below this the clip is still
-TURN = 0.6             # a direction sign change under this is noise, not a turnaround
+TURN = 0.45            # scaled px a step must reach, each side of a sign change, to count as a turn
 CUT_SHARE = 0.55       # this share of the full frame changing at once is a cut, not a limb
 PIXEL_CHANGE = 25      # grey levels: a pixel moved by less than this has not changed scene
 BAND = (0.6, 0.8)      # middle 60% of the height, middle 80% of the width
@@ -379,6 +379,13 @@ def motion_rows(series: list[dict], start: int, end: int) -> list[dict]:
 
 
 def turnarounds(rows: list[dict], spike: int) -> tuple[int | None, int | None, str]:
+    """A turnaround is a sign change on the main axis, a real step on both sides of it.
+
+    The bar is 0.45 scaled px each side: low enough to catch a slow windup (about 1 px a frame on a
+    1200 wide frame), high enough that a still clip or pixel noise cannot make one. The owner's seraph
+    clip was measured with the older 0.6 bar and no reversal was found in either segment; that is about
+    the segment edges, see `docs/CLIP-POSES.md`.
+    """
     axis = "dx" if sum(abs(r["dx"]) for r in rows) >= sum(abs(r["dy"]) for r in rows) else "dy"
     turns = []
     for i in range(1, len(rows) - 1):

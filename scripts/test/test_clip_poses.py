@@ -370,6 +370,43 @@ class RealFixtureTest(unittest.TestCase):
             self.assertEqual(expected["table"], numbers["table"], printed)
             self.assertEqual(expected["frames"], numbers["frames"])
 
+class TurnaroundBarTest(unittest.TestCase):
+    """A slow windup must be found; noise alone must not make a turnaround."""
+
+    def build(self, folder: Path, steps: list[float], width: int = 120, height: int = 60) -> None:
+        folder.mkdir(parents=True, exist_ok=True)
+        x = 20.0
+        xs = []
+        for step in steps:
+            x += step
+            xs.append(round(x))
+        for i, px in enumerate(xs):
+            buf = bytearray([25] * (width * height))
+            for row in range(22, 34):
+                for col in range(max(0, px), min(width, px + 12)):
+                    buf[row * width + col] = 235
+            pgm(folder / f"f{i:03d}.pgm", bytes(buf), width, height)
+
+    def test_a_slow_windup_is_a_turn(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "frames"
+            self.build(folder, [-1, -1, -1, 10, 2, 1, 1])
+            out = Path(tmp) / "captures"
+            code, printed = run(["--frames", str(folder), "--fps", "30", "--name", "slow", "--out", str(out)])
+            self.assertEqual(0, code, printed)
+            numbers = json.loads((out / "slow" / "numbers.json").read_text())
+            self.assertIsNotNone(numbers["chamber"], printed)
+            self.assertLess(numbers["chamber"]["frame"], numbers["contact"]["frame"])
+
+    def test_a_forward_only_move_has_no_turn(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "frames"
+            self.build(folder, [6, 6, 6, 6, 6, 1, 1])
+            out = Path(tmp) / "captures"
+            run(["--frames", str(folder), "--fps", "30", "--name", "oneway", "--out", str(out)])
+            numbers = json.loads((out / "oneway" / "numbers.json").read_text())
+            self.assertIsNone(numbers["chamber"], "a move that never reverses must not report a chamber")
+
 
 if __name__ == "__main__":
     unittest.main()
