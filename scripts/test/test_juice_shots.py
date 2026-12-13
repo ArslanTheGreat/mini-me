@@ -74,6 +74,10 @@ class FakeBridge:
         self.captures.append(name)
         return b"png:" + name.encode()
 
+    def push(self, place_path: str, source: str, datamodel: str = "Edit") -> str:
+        self.calls.append(("push", place_path))
+        return "pushed"
+
     def sleep(self, seconds: float) -> None:
         self.sleeps.append(seconds)
 

@@ -312,6 +312,11 @@ class Bridge:
                 return base64.b64decode(data)
         raise RuntimeError("no image in the answer")
 
+    def push(self, place_path: str, source: str, datamodel: str = "Edit") -> str:
+        import beta_push
+
+        return beta_push.push(place_path, source, datamodel)
+
     def sleep(self, seconds: float) -> None:
         time.sleep(seconds)
 
@@ -366,13 +371,11 @@ SOURCES = [
 ]
 
 
-def push_sources(log=print) -> str:
-    import beta_push
-
+def push_sources(bridge, log=print) -> str:
     pushed = 0
     for place_path, repo_path in SOURCES:
         source = (SRC / repo_path.split("src/", 1)[1]).read_text(encoding="utf-8")
-        beta_push.push(place_path, source)
+        bridge.push(place_path, source)
         pushed += 1
     log(f"sources pushed: {pushed} files")
     return f"{pushed} files"
@@ -522,7 +525,7 @@ def run(bridge, out_dir: Path = OUT, log=print) -> dict:
         if not str(answer).startswith("stage ok"):
             raise SetupFailed(str(answer)[:120])
         summary["scripts"] = ensure_scripts(bridge)
-        summary["sources"] = push_sources(log)
+        summary["sources"] = push_sources(bridge, log)
         bridge.start_play()
         bridge.sleep(8.0)
         wait_for_play(bridge, log)
