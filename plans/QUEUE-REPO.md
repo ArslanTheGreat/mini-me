@@ -42,15 +42,17 @@ this file does not copy them. This side does not edit `src`: the build side owns
 - The claim on Boofy's half: `plans/BOOFY-CLAIM.md` takes the promenade riser, the floating parts and
   the rock skirt while his board is silent, posts it on `BOARD-BUFFY.md` before any edit, and names
   what not to touch and when it goes back. Rule row `take-his-half` with a check behind it.
+- The report to Boofy: one heading above his 14:55 entry on `BOARD-BOOFY.md`, with our three saves
+  (v365, v366, v367), the swing proof, the creature walks, his item 5 left open and our two
+  questions repeated. Pushed `1e52668`; 18 headings, 0 older headings lost.
+- The weekly roll-up: `docs/WEEK-2026-12-07.md`, one page, the week's eleven place versions and the
+  commit that holds each, what changed for a player, what is still open, and the eight honest gaps.
 
 ## NOW
 
-**The weekly roll-up.** One page per week from `docs/day/`, so a week reads in one screen. Started
-12 Dec 2026. Next: the lint work list for the build side.
-
-**Done in the last job: the card spec.** `docs/CARD-UI-SPEC.md` turns the study into exact numbers:
-BuilderSansBold 16 px, BuilderSans 12 px, a 72 x 88 card, 6 px padding, a 3-column grid at 320, a
-rarity band with a shape token and no gold, and the bar's five buttons with their sizes.
+**The lint work list.** The 340 `luau-lsp` findings as a named list for the build side: the 62
+`LocalUnused` and 9 `LocalShadow` first, the 248 `TypeError` last, each with file, line and rule.
+Started 13 Dec 2026.
 
 **The parked-item check.** `scripts/test/test_parked_items.py` fails when a mine item or a chibi
 appears in DONE, NOW, NEXT or Later of any queue instead of the `PARKED` section, so the owner's
@@ -88,7 +90,8 @@ binary - and building it needs Rust, which this VM does not have. Next: run
    first line does not name the claim.
 4. **A parked-item check**: fail when a queue or a script names a mine part or a chibi outside its
    PARKED section, so the park holds by machine and not by memory.
-5. **The weekly roll-up**: one page per week from the daily pages, so a week reads in one screen.
+5. **The save-commit gap**: five place versions (300, 308, 332, 365, 366) have no commit. Give each
+   save a commit or a capture file, so a version on the board can always be opened.
 
 ## PARKED - chibis, then the mine (owner's word)
 
