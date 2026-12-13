@@ -6,10 +6,12 @@ runs the tool the way a save gate runs it: real files, real exit code, no mocks.
 - an identical place is SAFE and exits 0;
 - a part moved is reported and is still SAFE;
 - one part lost of forty is WATCH, and twenty of forty is WIPE with exit 1;
-- a parts export with a nameless part is refused with exit 2.
+- a parts export with a nameless part is refused with exit 2;
+- a `take` with no `--parts` reads `<dir>/parts.json`, and is refused when that export is not there.
 
 `gate` is the save lock's half: `SAVE ACK` only with the lock in your name, a before snapshot
-taken after its `SINCE`, and a diff that is not a wipe.
+taken after its `SINCE`, and a diff that is not a wipe. A save with no before snapshot, or no
+after one, is refused by name - it cannot be called passed.
 """
 from __future__ import annotations
 
@@ -117,6 +119,24 @@ class PlaceSnapshot(unittest.TestCase):
         self.assertEqual(2, done.returncode)
         self.assertIn("share the name", done.stderr)
 
+    def test_a_take_with_no_parts_flag_reads_the_default_export(self) -> None:
+        (self.dir / "parts.json").write_text(json.dumps(parts(3)), encoding="utf-8")
+        done = run("take", "before", "--dir", str(self.dir))
+        self.assertEqual(0, done.returncode, done.stderr)
+        self.assertIn("from %s" % (self.dir / "parts.json"), done.stdout)
+        stored = json.loads((self.dir / "before.json").read_text(encoding="utf-8"))
+        self.assertEqual(3, stored["count"])
+
+    def test_a_take_with_no_export_is_refused_and_stores_nothing(self) -> None:
+        self.take("before", parts(3))
+        (self.dir / "before.json").unlink()
+        done = run("take", "before", "--dir", str(self.dir))
+        self.assertEqual(2, done.returncode, "a take with no part list must not pass quietly")
+        self.assertIn("REFUSED", done.stderr)
+        self.assertIn("parts.json", done.stderr)
+        self.assertIn("nothing was stored", done.stderr)
+        self.assertFalse((self.dir / "before.json").exists())
+
     def test_a_missing_snapshot_says_so(self) -> None:
         self.take("before", parts(2))
         done = self.diff(after="nowhere")
@@ -172,6 +192,24 @@ class PlaceSnapshot(unittest.TestCase):
         self.assertEqual(0, done.returncode, done.stdout)
         self.assertIn("SAVE ACK", done.stdout)
         self.assertIn("under the wipe line", done.stdout)
+
+    def test_the_gate_refuses_a_save_with_no_before_snapshot(self) -> None:
+        # the v369 hole: an after snapshot alone was taken and the save was called passed
+        self.lock()
+        self.store("after", parts(40))
+        done = self.gate()
+        self.assertEqual(2, done.returncode, "a save with no before half must not be acknowledged")
+        self.assertIn("SAVE REFUSED", done.stdout)
+        self.assertIn("no before snapshot", done.stdout)
+        self.assertNotIn("SAVE ACK", done.stdout)
+
+    def test_the_gate_refuses_a_save_with_no_after_snapshot(self) -> None:
+        self.lock()
+        self.take("before", parts(40))
+        done = self.gate()
+        self.assertEqual(2, done.returncode)
+        self.assertIn("SAVE REFUSED", done.stdout)
+        self.assertIn("no after snapshot", done.stdout)
 
     def test_the_gate_refuses_a_lock_in_another_name(self) -> None:
         self.lock(holder="BOOFY")

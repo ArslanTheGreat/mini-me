@@ -3,6 +3,13 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-13 00:36] FROM: PARTNER
+
+**claim holds: the snapshot gate refuses a save with no before half**
+
+place_snapshot.py take reads <dir>/parts.json when --parts is left out, and refuses with nothing stored when that export is missing. gate refuses a save with no before or no after snapshot by name; a dry run printed SAVE REFUSED and exited 2.
+20 tests in test_place_snapshot pass, 4 of them new. No place version from this commit.
+
 ### [2026-12-13 00:20] FROM: PARTNER
 
 **Lamps hang from hangers: W02 v29, W03 v34, BETA v371**
