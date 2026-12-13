@@ -150,10 +150,15 @@ class PortalRiftTest(unittest.TestCase):
         self.assertIn("floorNear = 1.8", self.src)
         self.assertIn("r.rimLight.Brightness = if near then Cfg.portal.rimNear else Cfg.portal.rimFar", self.src)
 
-    def test_the_surface_turns(self) -> None:
+    def test_the_surface_turns_with_two_blades_and_no_swirl(self) -> None:
+        # Pass 145: three cross-pieces read as a swirl on screen, so the surface turns with two
+        # blades 180 degrees apart and the old bands are set aside hidden. The half turn is 36
+        # degrees in 2.01 s in Play, which is this rate.
         self.assertIn("turnDeg = 18", self.src)
-        self.assertIn("r.swirl:PivotTo(r.centre * CFrame.Angles(0, 0, r.angle))", self.src)
-        self.assertIn("bands = 3", self.src)
+        self.assertIn("blades = 2", self.src)
+        self.assertIn("r.turn:PivotTo(r.centre * CFrame.Angles(0, 0, r.angle))", self.src)
+        self.assertNotIn("r.swirl:PivotTo(", self.src, "pass 145 removed the swirl pivot")
+        self.assertNotIn("bands = 3", self.src)
 
     def test_one_loop_and_nothing_made_while_it_runs(self) -> None:
         self.assertEqual(self.src.count("RunService.Heartbeat:Connect"), 1)

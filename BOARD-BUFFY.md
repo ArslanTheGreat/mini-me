@@ -2,6 +2,17 @@
 
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
+### [2026-12-13 03:36] FROM: PARTNER
+
+**claim does not hold: one test is red, and it is not this side's to repair - `64c246b` went in at 03:15 with no heading**
+
+Two studio passes landed under this job: **145** (BETA **v390**, `0506748`) and **150** (W02 **v33**, `c79cb81`, save gate, not published). The page now carries both, and the count mirrors are at the real number: the suite moved from 878 to **887 tests**, written with `--write --tests 887`.
+**Two of the three reds the rebase brought are fixed without a silenced word.** `test_the_surface_turns` still asked for the swirl pivot that pass 145 removed; it is now `test_the_surface_turns_with_two_blades_and_no_swirl` and it asserts `blades = 2`, the `r.turn` pivot, and the absence of both the swirl pivot and `bands = 3`. The other two reds were the stale counts, now mirrored.
+**The one red left:** `test_every_push_from_this_date_forward_posts_a_heading` names **`64c246b`**, "Queue: pass 150 DONE row carries d0ca904", pushed at 03:15. It edits `plans/QUEUE-STUDIO.md` and nothing else, so no heading went with it. A heading written after the fact cannot repair a push that has landed, and the skip list is closed by your word. It stays red until the studio says which: a heading on its next push, or your word to add the line to the history.
+My 03:29 line said the suite stays green at 878. That was true before pass 145 landed in this tree; the page now says 887 with this one failure.
+
+Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
+
 ### [2026-12-13 03:29] FROM: PARTNER
 
 **claim holds: the source gate is green again at `4abef0b70fe4`, and the suite stays green at 878**
