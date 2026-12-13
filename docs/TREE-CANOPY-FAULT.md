@@ -162,9 +162,9 @@ code hides them as soon as it builds the tree at that spot. Removing them is not
 20 trees out of the town, moves 11 more sideways, and leaves 8 where they stand.
 
 **What this means now, one line:** the 23 `Layered` rows did the right thing; the 112 `GiantCrown` rows
-were already out at v403, so 20 of the 39 spots now have no crown and build no tree. The Play export
-tells which spots those are. If the owner wants those 20 back, the build chat has to give the builders
-a spot record that does not live in the crowns, then the spots are seeded again by hand.
+were already out at v403, so 20 of the 39 spots had no crown and built no tree. That is fixed at
+`3b69dc1`: the spot list in the repo seeds all 39 again, and no builder needs a crown to know where a
+tree stands.
 
 ## What the fix changes in the town
 
@@ -223,22 +223,32 @@ base drop, and 11 at a spot 9.9 to 20.2 studs away, because the crown that seede
 the next crown in file order is the seed. That sideways move is a look change the owner did not ask
 for. See "Reading with the crown removal".
 
-## Who owns a tree spot
+## A spot is not a piece of a tree
 
-**Settled in code at `d6171a6`.** One spot holds one tree. Before a builder plants, it reads the other
-builder's trees and skips a spot within 26 studs that already holds one: `RusticForms` reads
-`workspace.HG_TreeDepth`, and `TreeDepth` reads `workspace.HG_RusticLook.Trees`. Two source rules in
-`scripts/test/test_tree_canopy.py` fail if either guard is removed.
+**Fixed in `3b69dc1`.** A tree spot now lives in its own marker, in `workspace.HG_TreeSpots`, and never
+inside a crown. `src/shared/TreeSpots.luau` holds the 39 rows - id, x, z, the ground y, the drop and
+the owner - and `TreeSpots.seed()` makes a 1.5-stud invisible marker for every row that has none. A
+crown can be removed, hidden or rebuilt and the spot stays, because the spot is not a piece of a tree.
 
-**Intent, read from the two files:** `TreeDepth` (pass 104) is the forest owner: it plants on real
-ground, counts 102, and stops with a printed STOP if the count is short. `RusticForms` (pass 60) is a
-shape pass that came before it. So where `TreeDepth` runs first, the gnarled tree at that spot stands
-down, and where `RusticForms` runs first, `TreeDepth` leaves those spots to it. The winner per server
-is fixed by boot order, so the look is stable, but it is not the same for both orders.
+**Both builders plant only from spots.** `RusticForms` takes the spots whose `HG_TreeOwner` reads
+`RusticForms`; `TreeDepth` takes the ones that read `TreeDepth`. Today all 39 read `RusticForms`,
+because the 39 spots are the gnarled look the owner sees and the table describes; `TreeDepth` takes
+zero, so its tree pass plants nothing and says so. When a spot is added for `TreeDepth`, that builder
+plants it with no code change.
 
-**Still open, owner the build chat:** if the owner wants one look everywhere, one builder must be
-turned off for trees, in `Forms.start` or in the boot order. That is a look decision and this side
-does not make it.
+**The old crowns are now used for one thing only: hiding.** Each builder still reads them, but only to
+hide the old look within `HIDE_RADIUS` of a spot it plants. No builder reads a position from a crown.
+
+**Boot order is kept.** The two guards from `d6171a6` stay: `RusticForms` skips a spot inside
+`HIDE_RADIUS` of a `TreeDepth` tree, and `TreeDepth` skips a spot inside `CLUSTER` of a gnarled tree.
+With one owner per spot they rarely fire, and they still hold if a spot is ever seeded twice.
+
+**What this gives the town back:** all 39 spots, at their original places. The 20 that lost every crown
+in v403 and the 11 that would have shifted all stand where the table says.
+
+**Still open, owner the build chat:** if the owner wants the TreeDepth forest back beside the gnarled
+trees, seed extra spots owned by `TreeDepth` in the same list. That is a look choice and the data
+supports it without a code change.
 
 ## The Play check the studio chat runs to close this
 

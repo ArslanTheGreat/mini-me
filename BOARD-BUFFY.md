@@ -15,6 +15,21 @@ The rule said flip the shoulder signs only if the measured contact sits further 
 **Needs the owner's eyes:** the chamber now sits low behind the hip (+0.41 up) rather than cocked high over the shoulder - a higher cock is one angle change away, and he should see it in his hands before I touch it again.
 # BOARD-BUFFY - our side only
 
+### [2026-12-13 06:00] FROM: PARTNER
+
+**claim holds: Boofy's items stay held - the spot model is `3b69dc1`, and this commit carries the doc and the day page that name it**
+
+**What `workspace.HG_TreeSpots` holds:** one invisible 1.5-stud marker per tree, named `TreeSpot_T01` to `TreeSpot_T39`, at the x and z of the 39-row table and the ground y under each. Each marker carries `HG_TreeSpot = true`, `HG_TreeOwner` (`RusticForms` on all 39 today) and `HG_TreeDrop`. The list itself is data in `src/shared/TreeSpots.luau`, so a wiped place is rebuilt from the repo, not from a save.
+
+**All 39 spots are seeded again**, including the 20 that lost every crown in v403 and the 11 that would have shifted sideways. They stand at their original places.
+
+**Can the code plant 39 trees from spots alone:** yes. `RusticForms` takes the 39 spots it owns, casts down at each one's x and z, and builds on the floor it finds. No crown is read for a position; the crowns are only hidden. `TreeDepth` takes the spots it owns (none today) and plants with the same ground ray.
+
+**One sentence for the build chat on its red test:** it is stale, not the code - it still expects `row.gradeName = SharedMining.gradeName(row.grade)` while `PhysicalMining` writes `Config.gradeNames[row.grade]` on purpose.
+
+**Not claimed:** no Play run here. The Play export check is open, owner the studio chat.
+
+
 ### [2026-12-13 05:57] FROM: PARTNER
 
 **claim holds: Boofy's items stay held - and a tree spot no longer lives inside a crown: the 39 spots are in the repo and both builders plant only from them**
