@@ -41,6 +41,22 @@ WalkClip.BOUNCE = 0.10
 WalkClip.SECONDS = 0.75
 WalkClip.KEYS = 8
 
+-- PASS 182: THE RUN, built the same way and kept here so every locomotion curve is one file. The numbers are the
+-- owner's close read: lean 10, knee lift 55, shoulder swing 32, elbow 88, hip bounce 0.17, both feet off the
+-- ground for part of the stride. Blender on the owner's machine mirrors these curves key for key.
+WalkClip.RUN = {
+	LEAN = 10,
+	SHOULDER = 32,
+	ELBOW = 88,
+	OPEN = 12,
+	KNEE = 55,
+	HIP = 38,
+	BOUNCE = 0.17,
+	FLIGHT = 0.30,
+	SECONDS = 0.55,
+	KEYS = 10,
+}
+
 local rad = math.rad
 
 -- One pose at phase `p` in [0, 1). Left and right are the same curve half a cycle apart, so the loop closes.
@@ -72,6 +88,74 @@ function WalkClip.pose(p: number)
 		Waist = CFrame.new(),
 		Neck = CFrame.new(),
 	}
+end
+
+-- One run pose at phase `p`. The run has a flight phase: at the two crossing points of the cycle the support leg
+-- is tucked and the Root is lifted, so both feet leave the ground. That is the one shape a walk must not have.
+function WalkClip.runPose(p: number)
+	local R = WalkClip.RUN
+	local tau = math.pi * 2
+	local s = math.sin(tau * p)
+	local c = math.cos(tau * p)
+	local left = s
+	local right = -s
+	-- the knee is at its highest as its leg swings through, and straight at the plant
+	local kneeLeft = 0.5 + 0.5 * math.sin(tau * p - math.pi / 2)
+	local kneeRight = 0.5 + 0.5 * math.sin(tau * p + math.pi / 2)
+	-- flight: the body is highest between the two plants, which is where both feet are clear of the floor
+	local flight = R.FLIGHT * (0.5 + 0.5 * math.abs(c))
+	local bounce = R.BOUNCE * (0.5 + 0.5 * math.cos(tau * (p * 2)))
+	return {
+		Root = CFrame.new(0, flight + bounce, 0) * CFrame.Angles(rad(R.LEAN), 0, 0),
+		LeftHip = CFrame.Angles(rad(R.HIP * left), 0, 0),
+		RightHip = CFrame.Angles(rad(R.HIP * right), 0, 0),
+		LeftKnee = CFrame.Angles(rad(-R.KNEE * kneeLeft), 0, 0),
+		RightKnee = CFrame.Angles(rad(-R.KNEE * kneeRight), 0, 0),
+		LeftAnkle = CFrame.Angles(rad(10 * left), 0, 0),
+		RightAnkle = CFrame.Angles(rad(10 * right), 0, 0),
+		LeftShoulder = CFrame.Angles(rad(R.SHOULDER * -left), 0, rad(-R.OPEN)),
+		RightShoulder = CFrame.Angles(rad(R.SHOULDER * -right), 0, rad(R.OPEN)),
+		LeftElbow = CFrame.Angles(rad(-R.ELBOW), 0, 0),
+		RightElbow = CFrame.Angles(rad(-R.ELBOW), 0, 0),
+		Waist = CFrame.new(),
+		Neck = CFrame.new(),
+	}
+end
+
+-- A registered `Animation` from any pose function. The register call is what makes the clip loadable:
+-- `LoadAnimation` refuses an empty asset id, so the provider's `rbxasset://` hash is set as the id.
+function WalkClip.build(name: string, seconds: number, keys: number, poseFn)
+	local sequence = Instance.new("KeyframeSequence")
+	sequence.Name = name
+	sequence.Loop = true
+	sequence.Priority = Enum.AnimationPriority.Movement
+	for index = 0, keys - 1 do
+		local phase = index / keys
+		local key = Instance.new("Keyframe")
+		key.Time = phase * seconds
+		for joint, cframe in pairs(poseFn(phase)) do
+			local pose = Instance.new("Pose")
+			pose.Name = joint
+			pose.CFrame = cframe
+			pose.Weight = 1
+			pose.Parent = key
+		end
+		key.Parent = sequence
+	end
+	local animation = Instance.new("Animation")
+	animation.Name = name
+	local ok, hash = pcall(function()
+		return game:GetService("KeyframeSequenceProvider"):RegisterKeyframeSequence(sequence)
+	end)
+	if ok and type(hash) == "string" then
+		animation.AnimationId = hash
+	end
+	sequence.Parent = animation
+	return animation
+end
+
+function WalkClip.runAnimation()
+	return WalkClip.build("HG_run_local", WalkClip.RUN.SECONDS, WalkClip.RUN.KEYS, WalkClip.runPose)
 end
 
 -- The sequence, ready to be a child of an `Animation` object.

@@ -81,6 +81,8 @@ function MovePoseRunner.clips(character)
 		local animation
 		if name == "walk" then
 			animation = WalkClip.animation()
+		elseif name == "run" then
+			animation = WalkClip.runAnimation()
 		else
 			animation = Instance.new("Animation")
 			animation.Name = "HG_" .. name
@@ -97,6 +99,36 @@ function MovePoseRunner.clips(character)
 	end
 	MovePoseRunner.TRACKS[character] = tracks
 	return tracks
+end
+
+-- How many tracks are really playing. One is the only correct answer while the body moves.
+function MovePoseRunner.mixer(character)
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local animator = humanoid and humanoid:FindFirstChildOfClass("Animator")
+	if not animator then
+		return 0, {}
+	end
+	local live = {}
+	for _, track in ipairs(animator:GetPlayingAnimationTracks()) do
+		if track.WeightCurrent > 0.01 then
+			table.insert(live, string.format("%s w%.2f", track.Name, track.WeightCurrent))
+		end
+	end
+	return #live, live
+end
+
+function MovePoseRunner.checkMixer(character)
+	if not character then
+		return 0
+	end
+	local count, names = MovePoseRunner.mixer(character)
+	character:SetAttribute("HG_MixCount", count)
+	MovePoseRunner.lastMix = { count = count, names = names }
+	if count > 1 then
+		warn(string.format("[Move] MIXER FAULT: %d tracks above 0.01 on %s: %s", count, character.Name,
+			table.concat(names, " ; ")))
+	end
+	return count
 end
 
 -- One state, one track, rate 1.0. Anything else playing is stopped, so the screen and the read agree.
@@ -118,13 +150,18 @@ function MovePoseRunner.playClips(character, state)
 			end
 		end
 	end
+	-- PASS 182: THE STATE OWNS THE MIXER, AND THE MIXER IS CHECKED. Every other track is stopped and set to
+	-- weight 0 in this same frame, then the count of tracks over 0.01 is read and a count above one is reported
+	-- loudly with the names. A blend of two clips is the one thing that reads as a fold, so it may not pass unseen.
 	local wanted = tracks[state]
 	if wanted then
 		-- PASS 179: play it once. A `Play` on every frame kept restarting the fade, so the track never reached
 		-- its full weight. The rate stays 1.0: the clip is not over-driven.
 		if not wanted.IsPlaying then
-			wanted:Play(0.12, 1, 1)
+			wanted:Play(0, 1, 1)
 		end
+		-- PASS 182: the check runs AFTER the new track is playing, so the count belongs to this frame.
+		MovePoseRunner.checkMixer(character)
 		return wanted
 	end
 	return nil
