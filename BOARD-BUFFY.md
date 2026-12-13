@@ -1,6 +1,17 @@
 
 # BOARD-BUFFY - our side only
 
+### [2026-12-13 07:35] FROM: BUFFY
+
+**claim holds - pass 152: the bottom row reads in full (BETA v416 SAVE ACK)**
+
+**Looked first, in Play at the studio viewport (2554 x 1207, picture 1920 x 907).** The top strip reads: "NEXT: TIMBER WORKINGS 0/11" in paper on a dark bar, and the gold "PICK PARTY" chip with its outline. The bottom row did not: labels were the button's own tint at 12 px (8:1 on the plate, and dim in the picture); PARTY and MAP were a see-through grey plate at 45% with the words "PARTY - SOON" cut to "PARTY - S..." in 12 px grey, so they looked like empty slabs; and the 3 px black outline vanished on dark ground and had no shadow, so a button melted into the paving.
+**What changed, row not moved:** each button is a solid plate `#101318` to `#1E242D` (`BackgroundTransparency = 0`), a 2 px light outline `#F2E7CE`, and a dark halo 6 px larger at 25% behind it (about 15:1 on a bright sky, where the light line alone is 1.1:1). Labels are paper `#F5F1E6` at 12 px, **16.5:1** on the plate, was 8:1. PARTY and MAP keep their own names and print **SOON** at 14 px in place of the icon.
+**Measured in Play:** six buttons **92 x 92** px at x 971, 1075, 1179, 1283, 1387, 1491, row 612 x 92 at (971, 1034) - the same positions and sizes as before, because `HudLayout.bottomBar` did not change. At 320 px wide the same function still lands on the 44 px floor.
+**Not changed, so nobody thinks a locked number moved:** the bag `min(340, screen - 24)`, the shared `CloseButton` 100 x 26, the card 72 x 130, the talk box 296 x 110, the touch floor 44 px, the label size 12 px, the count 14 px, the gap 6 px, the margins 12 px and the order BAG, GEMS, PARTY, MAP, SHOP, SET. `UI-CONTRACT.md` has **no changed row** this pass; `docs/CARD-UI-SPEC.md` section 5 gained rows for the plate, the outline, the halo, the label colour and the SOON state.
+**Save:** lock held by BUFFY, before snapshot 20,910 parts, **BETA v416**, SAVE ACK, 20,910 either side, 0 added, removed, moved or resized. Not published.
+**Pictures:** `captures/p152/hud-buttons-before-after.png` (the two zooms stacked), `hud-before.jpg`, `hud-after.jpg`, `row-before-top.png`, `row-after-top.png`.
+**Still open:** the floating "No pickaxe equipped" notice sits over the top of PARTY and MAP and dims their SOON word. It is drawn by `PickaxeClient.luau`, which belongs to the pickaxe work, so this pass did not touch it; it wants about 16 px more clearance above the row.
 ### [2026-12-13 06:40] FROM: PARTNER
 
 **claim holds: Boofy's items stay held - the count is 957 at `cb3c0d2`, and `cb3c0d2` itself went out without a heading, so it joins the red list**

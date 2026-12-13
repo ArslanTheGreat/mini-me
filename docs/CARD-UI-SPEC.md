@@ -99,6 +99,11 @@ the town, so on a card it says "one of many", not "rare".
 | count or level inside a button | **14** px `BuilderSansBold`, one line **above** the label | new; never in the same line as the label |
 | touch target | **44 x 44** px minimum | `HudLayout.MIN_TOUCH` |
 | the three money chips above the row | 14 px `BuilderSansBold` number, 12 px `BuilderSans` name, 6 px apart, 12 px margins | the part the owner already liked; keep its shape |
+| the button plate | solid **`#101318`** to **`#1E242D`** (a 90 degree gradient), `BackgroundTransparency = 0` | pass 152: a button never shows the world through itself |
+| the button outline | **2** px **`#F2E7CE`**, `ApplyStrokeMode = Border` | the light line is the one that survives a bright sky |
+| the button halo | a **6** px larger plate **3** px left and **1** px down, `#060709` at 25% | a dark halo, about 15:1 on a bright sky, where the light outline is only 1.1:1 |
+| the label colour | **`#F5F1E6`**, 12 px `BuilderSans` | 13:1 on the plate, up from about 5:1 in the tint |
+| a button that is not built yet | its own name stays readable and the word **SOON** replaces the icon at 14 px `BuilderSansExtraBold` | pass 152, was "PARTY - SOON" at 12 px on a see-through plate |
 
 ## 6. The bag panel, the same width rules
 

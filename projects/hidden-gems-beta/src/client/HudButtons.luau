@@ -324,11 +324,13 @@ local function disable(name, label)
 	if not btn then
 		return false
 	end
-	btn.BackgroundTransparency = 0.45
+	-- pass 152: the button keeps its solid plate and its own name, and says SOON over the icon. The old way
+	-- wrote "PARTY - SOON" into a 12 px label on a see-through grey plate, and neither word could be read.
+	btn:SetAttribute("Soon", true)
 	local tag = btn:FindFirstChild("Label")
 	if tag and tag:IsA("TextLabel") then
-		tag.Text = label
-		tag.TextColor3 = Color3.fromRGB(128, 124, 118)
+		-- the label already carries the display name; it only loses a little brightness
+		tag.TextColor3 = Color3.fromRGB(214, 206, 192)
 	end
 	btn.Activated:Connect(function()
 		print(string.format("[Buttons] %s is disabled on purpose: %s", name, label))

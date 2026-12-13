@@ -190,6 +190,12 @@ local function placeRow()
 		local r = bar.buttons[i]
 		btn.Size = UDim2.fromOffset(r.w, r.h)
 		btn.Position = UDim2.fromOffset(r.x - bar.row.x, 0)
+		-- the shadow sits 2 px right and 3 px down and is 4 px larger, so it reads under the plate only
+		local shadow = row:FindFirstChild("Shadow " .. btn.Name)
+		if shadow then
+			shadow.Size = UDim2.fromOffset(r.w + 6, r.h + 6)
+			shadow.Position = UDim2.fromOffset(r.x - bar.row.x - 3, 1)
+		end
 	end
 end
 
@@ -202,15 +208,37 @@ for i, name in ipairs(BUTTONS) do
 		SHOP = Color3.fromRGB(240, 190, 120),
 		SET = Color3.fromRGB(200, 200, 210),
 	})[name] or Color3.fromRGB(200, 200, 210)
+	-- pass 152: a solid plate, a soft shadow under it and a light outline, so a button never melts into the
+	-- paving or the sky. The plate, the corner and the position are the row's own; the row does not move.
+	local shadow = Instance.new("Frame")
+	shadow.Name = "Shadow " .. name
+	shadow.AnchorPoint = Vector2.new(0, 0)
+	shadow.BackgroundColor3 = Color3.fromRGB(6, 7, 9)
+	-- a dark halo, not just a drop shadow: against a bright sky the light outline is only 1.1:1, and this
+	-- halo is about 15:1, so each button keeps a hard edge on bright ground and a light line on dark ground
+	shadow.BackgroundTransparency = 0.25
+	shadow.BorderSizePixel = 0
+	shadow.ZIndex = 1
+	shadow.Parent = row
+	corner(shadow, 12)
+
 	local btn = Instance.new("TextButton")
 	btn.Name = name
 	btn.LayoutOrder = i
-	btn.BackgroundColor3 = Color3.fromRGB(24, 27, 34)
+	btn.BackgroundColor3 = Color3.fromRGB(16, 19, 24)
+	btn.BackgroundTransparency = 0
 	btn.Text = ""
 	btn.AutoButtonColor = false
+	-- no ZIndex here: the icon frames are built at 1, and a higher button would draw over them
 	btn.Parent = row
 	corner(btn, 12)
-	stroke(btn, 3, Color3.fromRGB(0, 0, 0))
+	-- the light outline is the one that survives a bright sky; the shadow does the work on dark ground
+	stroke(btn, 2, Color3.fromRGB(242, 231, 206))
+	local plate = Instance.new("UIGradient")
+	plate.Color = ColorSequence.new(Color3.fromRGB(30, 36, 45), Color3.fromRGB(10, 13, 17))
+	plate.Rotation = 90
+	plate.Parent = btn
+	btn:SetAttribute("Soon", false)
 
 	local holder = Instance.new("Frame")
 	holder.Name = "IconHolder"
@@ -250,16 +278,45 @@ for i, name in ipairs(BUTTONS) do
 	label.TextSize = 12
 	label.TextScaled = false
 	label.TextTruncate = Enum.TextTruncate.AtEnd
-	label.TextColor3 = tint
+	-- pass 152: the label is paper, not the tint: 13:1 on the plate instead of about 5:1
+	label.TextColor3 = Color3.fromRGB(245, 241, 230)
+	label.ZIndex = 3
 	label.Text = HudLayout.displayName(name)
 	label.Parent = btn
+
+	-- a button that is not built yet says SOON in place of its icon, and keeps its readable name under it
+	local soon = Instance.new("TextLabel")
+	soon.Name = "Soon"
+	soon.BackgroundTransparency = 1
+	soon.AnchorPoint = Vector2.new(0.5, 0)
+	soon.Position = UDim2.new(0.5, 0, 0, 5)
+	soon.Size = UDim2.new(1, -6, 0, 18)
+	soon.Font = Enum.Font.BuilderSansExtraBold
+	soon.TextSize = 14
+	soon.TextScaled = false
+	soon.TextXAlignment = Enum.TextXAlignment.Center
+	soon.TextColor3 = Color3.fromRGB(201, 194, 180)
+	soon.Text = "SOON"
+	soon.Visible = false
+	soon.ZIndex = 3
+	soon.Parent = btn
+
+	btn:GetAttributeChangedSignal("Soon"):Connect(function()
+		local on = btn:GetAttribute("Soon") == true
+		soon.Visible = on
+		holder.Visible = (not on) and (tonumber(btn:GetAttribute("Count")) or 0) <= 0
+		if holder.Visible then
+			holder.ZIndex = 2
+		end
+		label.TextColor3 = if on then Color3.fromRGB(214, 206, 192) else Color3.fromRGB(245, 241, 230)
+	end)
 
 	-- a button with a count shows the count instead of the icon, so the two never sit on each other
 	btn:GetAttributeChangedSignal("Count"):Connect(function()
 		local n = tonumber(btn:GetAttribute("Count")) or 0
 		count.Text = if n > 0 then tostring(math.floor(n)) else ""
-		count.Visible = n > 0
-		holder.Visible = n <= 0
+		count.Visible = n > 0 and btn:GetAttribute("Soon") ~= true
+		holder.Visible = n <= 0 and btn:GetAttribute("Soon") ~= true
 	end)
 
 	local scale = Instance.new("UIScale")
