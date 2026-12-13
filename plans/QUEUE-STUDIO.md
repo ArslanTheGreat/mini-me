@@ -15,7 +15,7 @@ job; no test rigs counted as proof. The owner's standing rules are one row each 
 
 | date | job | hash |
 |---|---|---|
-| 2026-12-12 | Map light survey of Hollow Lanterns (W02) and Lost Meridian (W03): floor, zones, seam and arrival coordinates, read in Play | `a90ba26` |
+| 2026-12-12 | Map light survey of Hollow Lanterns (W02) and Lost Meridian (W03): floor, zones, seam and arrival coordinates, read in Play | `PENDING` |
 | 2026-12-12 | Pickaxe hold proof at p138: all five tiers imported, held, struck at 76 deg, face counts against the ladder, grip offsets named | `e682d38` |
 | 2026-12-12 | W02 and W03 dressed: six graded ore nodes, the four creature kinds and eleven props per map, on ground the spawn walk reaches | `53220a1` |
 | 2026-12-12 | Placement file `plans/w02-w03-placement.md`: 42 rows with ground point, yaw, size, colour and model, part recipes, the save order and the 103 word-grade nodes | `0d1cba0` |
@@ -23,49 +23,45 @@ job; no test rigs counted as proof. The owner's standing rules are one row each 
 | 2026-12-12 | NPC look sweep: the 11 people of BETA in six family palettes at 60/30/10, 11 skin tones, one signature piece each. **11 of 11 at 60%+**, 11 head colours, joints and walk untouched, `Person_walker_one` moves 10.11 studs in 2.5 s. Stills and the dresser data are in the repo | `a0ccba0` |
 | 2026-12-12 | Material library and asset cookbook: one row per material family with the Roblox material, colour range, roughness rule and where it may go, read from 39,077 parts in BETA; then the recipe for a new asset with scale, triangle budget, naming rule, file paths and the one Play check, plus the live list of naming breaks | `91dbe2b` |
 | 2026-12-13 | Pass 147: the cutting house measured on the street and stopped on a 0.4-0.6 cut into the wall east of it (floor gap 0.000, seams change 0.00, 0.6 west gives 0 cuts); W03's Play walk (2,003 parts, 105.8 studs, 0 stalls, headroom 4.60, no column caught); W02's ten worst floating spots set down (15 parts, 15 of 15 at gap -0.000, v30 SAVE ACK). Numbers in `captures/p147/HOUSE-COLONNADE-W02.md` | `7363ac1` |
+| 2026-12-13 | Pass 149: W03 v39 (all 13 wall parts re-read, the two far slabs at the run's measured 10 not 18) and W02 v32 (one gill thickness 2.50 closing 5 of 5 seams, 5 `CoolWallLamp`s onto their walls at 0.01, 3 turned 90 deg) - both SAVE ACK; the architraves measure clear so 0 parts lowered, and 0 parts have no floor within 600. Numbers in `captures/p149/W03-WALL-W02-GILLS-LAMPS.md` | `dae1ff2` |
 | 2026-12-13 | Pass 148: the cutting house moved 0.6 west and closed (plinth 4144.80..4150.00, gap 0.000, 0 cuts, seams unchanged, BETA v381 SAVE ACK, Play walk 163.4 studs and +1.61 onto the bench); W03's plaza stair climbs 31.0 studs both ways so nothing was built, the vault shaft stays sealed, and the `WallN` bands damaged by my own cut are rebuilt (W03 NOT saved, v35 stands); W02's next 9 spots set down (240 -> 231 floating, 3 refused), W02 v31 SAVE ACK. Numbers in `captures/p148/HOUSE-COLONNADE-W03-W02.md` | `788d6e2` |
 | 2026-12-13 | Pass 146: the last 3 flicker pairs closed (12.055/12.050 against 12.070, test 3 → 0); the W03 colonnade measured whole (10 of 10 on `Column_A_W`/`B`/`E_1`, 0 parts added, clearance 41.91); W02's first Play walk (1,841 parts, 166 studs, one stop at z −97.8). BETA v378, SAVE ACK. Numbers in `captures/p146/FLICKER-CUTTING-COLONNADE-W02.md` | `bcf758d` |
 | 2026-12-12 | Portal rifts: both arches in Wellmouth now wear the destination's colour (green-teal to Hollow Lanterns, blue-violet to Lost Meridian, gold back to Wellmouth), the lintel gem takes the same colour, and the 12-stud step reads the nearest player. Proven in Play: 18 deg/s turn, rim 1.20 to 3.00, floor 0.60 to 1.80, 8.00 x 5.60 opening. Stills and the report are in `captures/p141/RIFT.md` | `a0291e6` |
 
 ## NOW
 
-**Pass 148 closed the cutting house, found W03's way up already built, and set W02's next nine
-spots down.** Numbers: `captures/p148/HOUSE-COLONNADE-W03-W02.md`.
+**Pass 149: W03's wall is saved, W02's gills and lamps are saved, the architraves measure clear.**
+Numbers: `captures/p149/W03-WALL-W02-GILLS-LAMPS.md`.
 
-**The cutting house is closed: BETA v381.** The owner called the 0.6 shift west. In the place's own
-`BetaServer.CuttingHouse` copy the base moved to x **4147.4**, the seat rays to 4147.4, the `+2.0`
-deck fudge came out (`y = best`) and the `Find *` NPC pads are excluded from the seat ray. Measured
-in Edit: plinth **4144.80..4150.00**, bottom **0.030** against `StreetFloor` **0.030**, gap
-**0.000**, 5 of 5 probes on the street, **0 cuts** (4 at x 4148), bench top **1.680**, step
-**1.650**, four seams 0.450 / 0.350 / 0.750 / 0.200 unchanged. Play with the real character: spawn
-runs at **WalkSpeed 18**, **163.4 studs** to the house, 0 route stalls, root **+1.61** onto the
-bench, lowest overhead **4.53**. **BETA v381 SAVE ACK.**
+**W03 v39, SAVE ACK.** All 13 `WallN*` parts re-read. The four local bands are 190x122x18 at y
+8/30/52/74. The two far slabs are back at the **run's depth 10**, not 18: `WallN_E`, `WallN_W` and
+`WallN_Header` at those two z measure 10, so 18 would push each slab 4 studs through its own wall.
+One word from the owner decides 18 or 10. The shaft stays sealed, as called.
 
-**W03's way up exists and works: nothing was built.** The 25-step plaza stair (z -16.6 to -62.2,
-0.14 to -30.00, 1.21 rise / 1.82 run) is climbed both ways in Play: **31.0 studs up**, 302.0 studs
-walked, risers about 1.21, lowest headroom **4.60**, 0 falls.
+**W02 v32, SAVE ACK.** The gill batch is one constant: **2.50 studs**, each disc keeping its bottom
+and growing into its `Stem`. **5 of 5** seams closed, **0** left, 25 gills clean. The 20 thin discs
+(0.03-0.04) have nothing within 12 above them and no seam to close. The five `CoolWallLamp`s moved
+**7.99 / 7.99 / 13.99 / 11.50 / 4.18** studs onto `WallWest` x2, `WallEastA`, `Terrain` and `Rock`,
+each reading **0.01**; three were turned 90 degrees so the 2-stud face meets the wall.
 
-**W03 is not saved and one thing is open on it.** The deep shaft is sealed by `WallN` (four
-190x122x18 slabs across the zig-zag ramps); a player stops at z -243.9, y -29.6, and a doorway
-there is a design call. My two attempts at that door damaged the wall; the four bands are rebuilt at
-their measured geometry and two far slabs at their own x and y, with depth copied from `WallN_E`.
-The place on Roblox is still **v35**; the rebuilt parts are editor-only.
+**The two architraves are clear, so nothing was lowered.** `Architrave_W_7` and `Architrave_E_3`
+(top 16.48) have no roof within 40 studs above them: a 40-stud down-ray and a 0.1 box above the top
+both find only the next architrave course. The 1.34 / 1.48 cut does not reproduce.
 
-**W02's next nine spots are down: W02 v31, SAVE ACK.** 9 parts set down, floating count **240 ->
-231**, 3 refused with parts in their landing box. **BETA v381, W02 v31.**
+**No floor at all: 0 parts** by a 600-stud down-ray. Of the 231 that float and touch nothing, **19**
+sit 40-120 above their surface (not moved, that is a layout change) and **14** sit over 120 above it
+and stay as silhouette; the nearest walk surface passes **18.0 studs** from one of them.
 
 Next, in this order:
 
-1. **W03's vault doorway**, if the owner wants the shaft open: one 24-wide cut through `WallN` at
-   z -253.5, opening x +-12 to y -20.5, then one Play round trip to `Landing3` and back.
-2. **The 42 W02 parts with nothing within 40 studs under them** (crystals, root clumps, the spore pod
-   at y 162, the `Stem` at y 65.9). Each needs a rock or a layout call before it moves.
-3. **The 3 W02 props refused this pass** - `Rod` at (-44, -13.5, -473.2), `FarLight` at
-   (7.6, -90, -700), `GlowCaps` at (-6.6, -47.6, -510.4) - each has 1-2 parts in its landing box.
-4. **The 5 `CoolWallLamp`s now on the hall floor** of `HG_DeepHall_C`: if they belong on a wall,
-   the owner names the wall and they go back up.
-5. **`Architrave_W_7` and `Architrave_E_3` cut 1.34 and 1.48 through `RoofSlab` and `RoofPortal`.**
-   A 0.02 nudge cannot fix it; it needs a 1.5-stud move or a builder change.
+1. **The two far `WallN` slabs at 10 or 18**, one word, then the run matches whichever you pick.
+2. **W02's `Rod`, `FarLight` and `GlowCaps`** are Boofy's: each needs 1-2 parts in its landing box
+   moved before it can be set down.
+3. **The 19 W02 parts 40-120 above their surface**: each needs a rock or a layout call.
+4. **W03's architrave reference**: the 1.34 / 1.48 cut is not in the place any more, so the note that
+   carries it should be corrected where it lives.
+5. **A Play pass on W02 and W03 together**, now that both saved clean: one walk each, with the
+   lowest headroom and the stall count.
 
 Card work and the bag belong to the build side this pass: do not touch them.
 

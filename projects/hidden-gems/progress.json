@@ -2,10 +2,14 @@
   "project": "Hidden Gems",
   "tagline": "An original mining-and-collection adventure across seven island biomes, a continuous deep ocean, a volcano forge, a floating sky island and a three-tier descent.",
   "build_version": 60,
-  "place_version": 373,
+  "place_version": 381,
   "updated": "2026-12-13",
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
+    {
+      "title": "Pass 148 and pass 149: the cutting house closed on the street, W03's way up already built, and W02's gills, lamps and wall saved",
+      "detail": "BETA v381, SAVE ACK: the cutting house moved 0.6 west to x 4147.4 in the place's own ServerScriptService.BetaServer.CuttingHouse copy (seat rays at 4147.4, the +2.0 deck fudge out, the Find * NPC pads excluded), plinth 4144.80..4150.00, bottom 0.030 against StreetFloor 0.030, gap 0.000, 5 of 5 probes on the street, 0 cuts where x 4148 cut 4, bench top 1.680, step 1.650, four seams unchanged; Play with the real character runs at WalkSpeed 18, 163.4 studs to the house with 0 route stalls and steps +1.61 onto the bench. W03 v39, SAVE ACK: the plaza stair is W03's way up - 31.0 studs climbed both ways, 302 studs walked, risers about 1.21, lowest headroom 4.60, 0 falls - so nothing was built there; the deep shaft behind WallN stays sealed by the owner's call, and the four WallN bands damaged by an earlier doorway attempt are rebuilt at their measured geometry while the two far slabs sit at their run's measured depth of 10. W02 v32, SAVE ACK: one gill thickness of 2.50 closed 5 of 5 seams (0 left, 25 gills clean), five CoolWallLamps moved 4.18 to 13.99 studs onto their nearest wall face at 0.01 with three turned 90 degrees, and the two architraves read clear of any roof so 0 parts were lowered. No Play session ran this pass, so every W02 and W03 number is Edit only."
+    },
     {
       "title": "Pass 143: the spawn bug was CreatureLife, and a real click swings the pickaxe",
       "detail": "BETA v380, SAVE ACK, 21,045 parts either side with 0 added, 0 removed, 0 moved and 0 resized, not published. Every player joined anchored at WalkSpeed 0 because CreatureLife.collect() found creatures by model name, and a player's character carries the player's own name - the test player is called Mundane_Lion - so the player's rig was taken for the lion and frozen; belongsToPlayer() now refuses a player's character in collect() and in prepareRig(). Play reads Running, WalkSpeed 18, jump 7.2, 0 anchored parts, the pickaxe in the hand and 9.10 studs of walk in 2 s, and the same numbers come back after LoadCharacter() and a real health reset. A real left click at the viewport centre swings with contact frame 7 at 0.2417 s, HG_SwingDone true and MineStr 0 to 1; with no pickaxe in hand there is no damage, dust or sound. The bag is 340 x 260 with two 100 x 26 closes, and docs/UI-CONTRACT.md now carries the owner's rule for it: min(340, screenWidth - 24) - 296 at 320 px - and 100 x 26 on every close button, on every panel."
