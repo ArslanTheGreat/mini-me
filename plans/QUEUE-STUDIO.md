@@ -23,6 +23,7 @@ job; no test rigs counted as proof. The owner's standing rules are one row each 
 | 2026-12-12 | NPC look sweep: the 11 people of BETA in six family palettes at 60/30/10, 11 skin tones, one signature piece each. **11 of 11 at 60%+**, 11 head colours, joints and walk untouched, `Person_walker_one` moves 10.11 studs in 2.5 s. Stills and the dresser data are in the repo | `a0ccba0` |
 | 2026-12-12 | Material library and asset cookbook: one row per material family with the Roblox material, colour range, roughness rule and where it may go, read from 39,077 parts in BETA; then the recipe for a new asset with scale, triangle budget, naming rule, file paths and the one Play check, plus the live list of naming breaks | `91dbe2b` |
 | 2026-12-13 | Pass 147: the cutting house measured on the street and stopped on a 0.4-0.6 cut into the wall east of it (floor gap 0.000, seams change 0.00, 0.6 west gives 0 cuts); W03's Play walk (2,003 parts, 105.8 studs, 0 stalls, headroom 4.60, no column caught); W02's ten worst floating spots set down (15 parts, 15 of 15 at gap -0.000, v30 SAVE ACK). Numbers in `captures/p147/HOUSE-COLONNADE-W02.md` | `7363ac1` |
+| 2026-12-13 | Pass 153: `src` copies refreshed (six files), six nodes back in `HG_Ore_W02`/`W03`, nodes 05 and 06 moved 20.0 and 6.0 studs clear; `SeamWalk` and `CreatureLife` in both maps with `HG_BetaServerStart`; Play closest creature to a seam 6.35 W02 and 4.17 W03; 40 to 120 band 1 seated, 4 neighbour-held, 6 refused; W02 v38/v40/v41 and W03 v42 SAVE ACK; `OreNodes` installed not started | `PENDING` |
 | 2026-12-13 | Pass 152: ore wired in W02 and W03 - `BetaServer.PhysicalMining`, `Shared.Mining`, `Shared.GradeLabel` copied from `src`, six nodes into `workspace.BETA_Nodes` with `Cavern`, `StarterPack.Pickaxe`; Play mined one node per map to BROKEN and dropped a `GemCore` 2.8 studs away; eight `WaitForChild` siblings had to be placeholders or the swing waits for ever; W02 v37 and W03 v40 SAVE ACK; W02 look band 3-40 empty, 5 refused, two nodes clip other geometry | `f10e7fb` |
 | 2026-12-13 | Pass 151: W02 v35 SAVE ACK - 6 more parts seated (3.24 to 8.40 studs), 5 refused with a part in the landing, 227 -> 224; W02 Play at v35: 5 of 5 lamps in sight from the floor (PointLight 1.5/30), 0 of 5 gills in sight because they sit 0.6-1.6 above the ground; W03's band holds 0 props (10 effect parts: 5 `WallWash`, 3 `ShaftSource`, 1 `DustVolume`), the run that moved them was undone in full, W03 not saved. The 13 slope rods are closed as rock by the owner's word | `8a7000b` |
 | 2026-12-13 | Pass 150: W02 walked in Play (gill walk 36.2 studs 0 stalls; deep hall 83.1 studs, 0 stops, headroom 20.67; 5 lamps at PointLight 1.5/30 and 0.01 from their wall, all 5 in sight) and W03 walked (stops at z -243.5 with the wall 0.44 in front, 0 of 75 cross-rays through); 19 floaters and the architrave correction recorded as deliberate in `docs/PLACE-CONTRACT.md`; W02 v33 SAVE ACK with 17 more parts seated, 2 refused, 231 -> 227 | `d0ca904` |
@@ -33,43 +34,37 @@ job; no test rigs counted as proof. The owner's standing rules are one row each 
 
 ## NOW
 
-**Pass 152: the ore is wired in both maps and both are saved. W02 v37, W03 v40, both SAVE ACK.** Numbers
-and the caveats: `captures/p152/W02-W03-ORE-PLAY.md`, and the wiring is now a section of
-`docs/PLACE-CONTRACT.md`.
+**Pass 153: the two clipping nodes are moved, the creatures walk in both maps, and the 40 to 120 band is
+closed.** Numbers: `captures/p153/W02-W03-NODES-CREATURES-BAND.md`.
 
-**What went in, per map:** `ServerScriptService.BetaServer.PhysicalMining`, `Shared.Mining`,
-`Shared.GradeLabel` (all three copied from `src` byte for byte), the six nodes moved whole into
-`workspace.BETA_Nodes` with `Cavern` true, and a `StarterPack.Pickaxe` with `ToolId` pickaxe.
+**Versions:** W02 **v38** (nodes), W02 **v40** (creatures), W02 **v41** (look band), W03 **v42**
+(creatures). All SAVE ACK, nothing published.
 
-**Play, one node per map:** three swings took `HG_Ore_W02_02` and `HG_Ore_W03_02` through CRACKED,
-CHIPPED, BROKEN; the console read `seam broke in 3 hits` and `core pops out ... GemCore`; the drop
-stood **2.8** studs from the node with `Cut core` and `Take core` on it.
+**The copies from `src` were stale.** The current `PhysicalMining` reads `HG_Ore_<map>` folders and a
+string grade; `GradeLabel` has `number` and `letter`. Six files were recopied byte for byte, and the six
+nodes went back into `workspace.HG_Ore_W02` / `HG_Ore_W03`, which is what the contract names.
 
-**What broke:** `PhysicalMining` calls eight siblings with `WaitForChild` and no timeout, so the first
-swing that broke a seam waited for ever and the place answered HTTP 524. `BetaServer` now holds those
-eight names as marked placeholders that return `{}`; the swing finishes and the Shards, dust, guidance
-and wallet do nothing. `HG_TravelDoors` in both maps still waits for a `Save` module that was never
-there - unchanged by this pass. A dropped core takes a random letter, because `popCore` only honours a
-numeric `Grade` and the nodes carry letters.
+**The two nodes:** `HG_Ore_W02_05` 20.0 studs to (17.8, -24.3, -436.1), `HG_Ore_W02_06` 6.0 studs to
+(9.4, -59.6, -494.1); both boxes clear, both still grade IV and V with `Hits 3` and `SeamTier stone`.
+A first attempt dropped 05 twenty-nine studs down a shaft and was undone in full.
 
-**W02 look block:** the 3 to 40 stud band is **empty** - 0 parts may be seated. Left: the **5**
-refused with a part in the landing box, **20** in 3 to 40 and **11** in 40 to 120 that touch nothing
-at 0.12 but have a neighbour within 2.5 studs, **5** over 120, and your 19 layout parts at 40 to 120.
+**Play:** every node in both maps can be reached from a 4-stud stand (4.6 to 5.3 studs, inside the
+13-stud reach), each still 0.47 to 0.50 below the floor line. Closest creature to a seam: **6.35** W02,
+**4.17** W03, never under 4.00.
 
-**W02 walk in Play:** all six nodes stand in the floor (lowest part 0.47 to 0.50 below the floor
-line), the character walked the row at 8.0 to 8.2 studs a step with no stall, and **two nodes clip
-other geometry**: `HG_Ore_W02_05` shares its box with 3 `Rail` parts of `HG_BasinCrossing`, and
-`HG_Ore_W02_06` with 3 `SpiralStep` parts and `ShaftCore` of `HG_Hollow_Deep`.
+**The band:** 11 parts in 40 to 120 touched nothing; **1 seated** (`Stem`, 58.4 studs onto `Terrain`),
+**4 held by a neighbour** (one borderline), **6 refused** with parts in the landing box.
+
+**`OreNodes` is installed and not started**, because its boot rewrites `SeamTier` to `seam` and the owner
+keeps `stone`.
 
 Next, in this order:
 
-1. **Your word on the neighbour band**: is a part held only by a neighbour within 2.5 studs supported?
-   20 parts in W02 sit in 3 to 40 that way.
-2. **Your word on the two clipping nodes**: move 05 out of the basin rail, move 06 off the spiral
-   stair, or accept them.
-3. **The grade on a drop** needs one line in `src/server/PhysicalMining.luau` (`popCore`), which is the
-   build side's.
-4. **The same wiring proof on W03's walk** after the next block.
+1. **The owner's word on `SeamTier`**: keep `stone` and leave `OreNodes` unstarted, or start it and take
+   `seam`.
+2. **The six refused 40 to 120 parts**: each needs the parts in its landing box moved first.
+3. **W03's 40 to 120 band**, the same measure.
+4. **W03's creature margin**: 4.17 is 0.17 over the line.
 5. **The mine** and the cards stay parked.
 
 Card work and the bag belong to the build side this pass: do not touch them.

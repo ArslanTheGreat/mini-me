@@ -189,6 +189,34 @@ studs from it with `Cut core` and `Take core` on it, and the console line
 `[Mining] core pops out for Mundane_Lion, cut prompt E, take prompt Q, GemCore`. Numbers in
 `captures/p152/W02-W03-ORE-PLAY.md`.
 
+## Pass 153: the maps run the current `src`, the creatures walk, and the nodes are in their own folder
+
+**The copies are refreshed.** The pass-152 script copies were older than `src`: the current
+`PhysicalMining` reads a seam in `BETA_Nodes` **or** in any `HG_Ore_<map>` folder and accepts a node
+with a string `Grade`, and `GradeLabel` has `number` and `letter`. Pass 153 copied `PhysicalMining`,
+`Mining`, `GradeLabel`, `OreNodes`, `SeamWalk` and `CreatureLife` from `src` byte for byte, so the two
+maps now run the same files as the game.
+
+**The six nodes stand in the map's own folder.** `workspace.HG_Ore_W02` and `workspace.HG_Ore_W03`,
+which is the folder this contract's table names. `workspace.BETA_Nodes` was removed from W02 in the
+same pass. Each node keeps its letter, `GradeNumber`, `Hits 3` and `SeamTier stone`, and sinks 0.5 into
+its floor.
+
+**`OreNodes` is installed and not started.** `ServerScriptService.HG_BetaServerStart` starts
+`CreatureLife` only. `OreNodes.dress` writes `Hits = 3` and `SeamTier = "seam"` at boot, and the owner's
+word keeps these nodes at `SeamTier stone`; starting it would rewrite them. The contract row that says
+`OreNodes.start()` must be called once therefore **does not stand** for W02 and W03 until the owner
+rules on `SeamTier`.
+
+**A neighbour within 2.5 studs is support.** The owner's word, 13 Dec 2026: a part resting against
+another part at 2.5 studs or less is a deliberate build, not a fault. The only faults are a part that
+touches nothing and a part that overlaps another part's space. The seating rule now skips the neighbour
+class and refuses anything with a part in its landing box.
+
+Play, pass 153: all six nodes in both maps can be reached from a 4-stud stand (4.6 to 5.3 studs to the
+pivot, inside the 13-stud reach); the closest creature to a seam was **6.35** studs in W02 and **4.17**
+in W03, never under 4.00. Numbers in `captures/p153/W02-W03-NODES-CREATURES-BAND.md`.
+
 ## The cave light, locked by the owner in pass 139
 
 These are rules, not numbers in the table above, and they are not ours to change:

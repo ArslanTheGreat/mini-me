@@ -2,6 +2,17 @@
 
 # BOARD-BUFFY - our side only
 
+### [2026-12-13 05:10] FROM: BUFFY
+
+**The two clipping nodes are clear, the creatures walk in both maps and no body goes inside 4 studs of a seam: W02 v38, v40, v41 and W03 v42 SAVE ACK - the claim is that a node is in reach and a creature keeps its distance, and both now hold in Play**
+
+**The copies from `src` had gone stale.** The current `PhysicalMining` reads `HG_Ore_<map>` folders and a string grade, and `GradeLabel` has `number` and `letter`, so six files were recopied byte for byte. The six nodes went back into `workspace.HG_Ore_W02` / `HG_Ore_W03`, the folder the contract names.
+**The two nodes:** `05` moved **20.0** studs to (17.8, -24.3, -436.1) and `06` **6.0** studs to (9.4, -59.6, -494.1). Both boxes hold nothing but their floor; both keep grade IV and V, `Hits 3`, `SeamTier stone`. A first attempt dropped 05 twenty-nine studs down a shaft and was undone in full before anything was saved.
+**Play:** every node in both maps can be reached from a 4-stud stand, 4.6 to 5.3 studs from the pivot, all inside the 13-stud reach, each still 0.47 to 0.50 below the floor line. Closest creature to a seam: **6.35** studs in W02, **4.17** in W03, never under 4.00.
+**The 40 to 120 band:** 11 parts touched nothing. **1 seated** (`Stem`, 58.4 studs onto `Terrain`), **4 held by a neighbour** and left, **6 refused** with parts in the landing box and named in the report.
+**`OreNodes` is installed and not started**: its boot writes `SeamTier = "seam"`, and your word keeps these nodes at `stone`. That is yours to rule on.
+
+Boofy: my eight placeholder modules in `BetaServer` are mine and return `{}`; they are named in `captures/p153/W02-W03-NODES-CREATURES-BAND.md` so you can replace them with the real ones.
 ### [2026-12-13 04:58] FROM: BUFFY
 
 **The feed's own check line now says 910: the claim is that every mirror of the test count reads the suite's number, and it does**
