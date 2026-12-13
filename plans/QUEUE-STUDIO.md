@@ -26,25 +26,22 @@ job; no test rigs counted as proof. The owner's standing rules are one row each 
 
 ## NOW
 
-**The three leftovers are done and saved (pass 143, versions 365, 366, 367); the next item is W02 and
-W03.** Counts are in `captures/p143/LEFTOVERS.md`.
+**Lanterns, seams and flicker are done for this pass (pass 144: W02 v29, W03 v34, BETA v371).** The
+numbers are in `captures/p144/LANTERNS-SEAMS-FLICKER.md`.
 
-Done: the NPC floor fix is **in the place** (module patched in Edit, 6 of 9 people at gap 0.00, floor
-0.03 and 6.00 measured); `HG_CuttingHouse` is set down (gap −0.30, was +1.70) by a measured floor in
-`CuttingHouse.luau`; 129 duplicate floor parts are deleted from 43 stacks, so the town's exact
-duplicate count is 0; the 35 patch pairs and 5,834 partial pairs are by design and left alone.
-
-W02 and W03 counted (Edit): W02 floating 1 (`LanternFungus` 2.4), trees 0, invisible 0, empty textures
-0, duplicates 0. W03 floating 7 (hanging lanterns and architraves, 8.4 to 60.0 up), trees 0, invisible
-0, empty textures 0, duplicates 0. Nothing fixed there yet.
+Done. The float rule no longer measures a hanging lamp against the ground: `LanternHang_*` chains grow
+to their ceiling (W03: 3 chains, gaps 0.00 at −174.00, −64.00, −64.00), and standing lanterns are set
+down by up to 3 studs (W03: 22; W02: 7). Flicker has a stated test and **128 parts were lifted by
+0.02** in the saved place; 9 pairs and 50 architraves were left because the rule cannot close them.
+`Shift House` went 8 seams to 10 on an unmeasured pass, was restored to **6**, and every further move
+is refused. `HG_CuttingHouse` keeps its 4 seams.
 
 Next, in this order:
 
-1. **W02/W03 fixes**: look at the flagged lanterns by eye, then seat or delete. Their seam lists
-   (1,663 and 881 near-miss pairs, loose rule) must be re-cut with the strict rule first.
-2. **The 3 refused seams** on the cutting house: thin trim under 0.8 studs across the seam. Needs a
-   move, and a still either side.
-3. **The 5,834 partial floor pairs**: sample by eye, fix only a pair that shimmers.
+1. **The 9 flicker pairs and the 50 architraves** of W03: name each one and decide seat or delete.
+2. **`Shift House`'s shopfront plane** is 0.435 behind its mullion. That is a builder number, not a
+   nudge: find the builder and set the plane.
+3. **`HG_CuttingHouse`'s 4 seams** in `CuttingHouse.luau`, at the offsets that make them.
 
 Card work is item 4 and **waits for the desk spec** (72 x 88, 16 px name). Do not start it.
 

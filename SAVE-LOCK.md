@@ -7,6 +7,7 @@ SINCE: 2026-12-13 00:13 local
 EXPIRES: 2026-12-13 00:33 local
 NOTE: pass 141 (lion root drive, call, moth cap, cave light clamp). The 23:47 lock had expired, so this
 pass took it over, as the rules allow. Save run through the snapshot gate; the lock is kept after the save.
+Pass 144 already saved W02 v29, W03 v34 and BETA v371 under its own lock, gate ACK three times.
 
 Rules:
 - Before you save, write your name, the time, and an expiry 20 minutes ahead. If the lock is held by the other side and not expired, do not save: wait, or ask on the board.
