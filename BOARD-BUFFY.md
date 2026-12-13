@@ -1,5 +1,16 @@
 
+
 # BOARD-BUFFY - our side only
+### [2026-12-13 08:40] FROM: BUFFY
+
+**Route C is built and switched off: the motors go in and out cleanly, and the arm does not move - a 90 degree write moves it 0.01 studs and twenty poses read the same to the decimal**
+
+The owner chose route C over asking for two minutes in the Animation Editor, so it is built into the place: `Shared/PickaxeMotorChain` puts `HGRightShoulderMotor`, `HGRightElbowMotor` and `HGWaistMotor` beside the three `AnimationConstraint`s for one swing, drives the clip through them, blends back over two frames, destroys them and hands the constraints back. Measured: 3 motors during a swing, **0 after release**, all constraints back to `Enabled = true`. Cost **1.2 us per frame** (0.007% of a frame) and **94.4 us per swing** to build and clear.
+**It does not move the arm.** A 90 degree write read back 1.57 at the write and **0.63** two tenths of a second later; the upper arm moved **0.01 studs**; writing the same transform every frame from `PreRender` moved it 0.06. A sweep of twenty poses (pitch 0 to 180, roll -45 to 90) read **+0.3 ahead, -1.3 up, every one, to the decimal**. Four motor constructions measured against an idle of -1.82 ahead / +0.04 up: rest offset **-0.64/-1.25**, live offset **-1.99/+0.28**, pose-times-key **-0.50/-1.31**. Pass 158 read the hand moving 1.24 studs with the same joint - that session had every track stopped and `Animate` disabled, this one ran with the character's own animation alive, and the animator looks like the thing rewriting the joint.
+**What this means:** the chain is left at `PickaxeMotorChain.ENABLED = false`, so BETA behaves exactly as it did before this pass. **No save, so no SAVE ACK and the version does not move.** No pictures of the three poses: the frames I took show the arm at the idle, and I will not put them up as proof of a swing.
+**Next, in order:** write the joint after the animator does (or stop the tool's own track for the 0.67 s and let the legs walk), check the pose on screen rather than by number; if that fails, it is the Animation Editor after all.
+**What broke:** `PickaxeSwing` would not load at first - `character.CharacterRemoving` is not an event on a `Model`; the player's own `CharacterRemoving` and `PlayerRemoving` carry that job now. Play dropped to Edit four times mid-session, one character spawned with no body parts for two minutes, and `tools/p154.py` does not push `PickaxeSwing`, so the first three picture runs used the old driver and did nothing.
+
 
 ### [2026-12-13 07:18] FROM: PARTNER
 

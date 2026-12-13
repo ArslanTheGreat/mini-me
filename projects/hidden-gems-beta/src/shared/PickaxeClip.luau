@@ -3,21 +3,24 @@
 -- The pickaxe swing as one clip: five keys at 30 fps, the four phases the owner asked for.
 --
 --   frame 0   the idle pose, the hand at rest
---   frame 4   the chamber: the arm up and back over the shoulder, the elbow bent, the waist turned away
+--   frame 4   the chamber: the pick cocked up and behind the head, the elbow folded, the waist turned away
 --   frame 7   the contact: 4 wind-up frames plus 3 strike frames. The pick meets the seam here, once.
---   frame 12  the follow-through: 5 frames past the contact, the arm still down
+--   frame 12  the follow-through: 5 frames past the contact, the pick still down and a little lower
 --   frame 20  the recover: 8 frames back to the idle pose
 --
 -- 20 frames at 30 fps is 0.6667 s. `contact` is frame 7 at 0.2333 s.
 --
--- TWO WAYS TO PLAY IT, ONE CLIP
---   `CLIP_ID` is a real Animation asset, uploaded from `scripts/pickaxe_swing_clip.py` through
---   `scripts/roblox_upload_asset.py` (asset type Animation, R15 skeleton, approved). The client loads it with
---   the Animator at `Enum.AnimationPriority.Action2` and lands the blow on `TimePosition >= CONTACT_TIME`.
---   Roblox answered "0 keyframes" for every upload of it on 13 Dec 2026, so the same file is also kept here as
---   the five keys below: when the track comes back empty, the client drives those keys into the same joints
---   (PreSimulation, the one phase that keeps a joint write) on the same 30 fps clock. The contact frame, the
---   timing and the pose are identical either way, and the client says which path it took in `HG_SwingSource`.
+-- ONE JOINT CANNOT DO BOTH HALVES (pass 157)
+--   Measured: the shoulder's pitch alone runs up-and-forward against down-and-back, so no single number on it can
+--   put the blade high behind the head at the chamber and forward and low at the contact. The clip therefore
+--   drives the shoulder on two axes - pitch and roll - and adds elbow fold and waist twist on top, which is what a
+--   person's arm does. All four are measured numbers, not guessed (pass 158, see docs/PICKAXE-SWING-BLOCKER.md).
+--
+-- WHO PLAYS IT (pass 159)
+--   The rig's limb joints are `AnimationConstraint`s with `IsKinematic = true`, so a script write to their
+--   `Transform` is thrown away and a keyframe sequence loads at 0 seconds. `Shared/PickaxeMotorChain` adds a
+--   `Motor6D` beside each constraint for the length of a swing and drives these keys through it; the constraint
+--   keeps the walk and the idle. This file stays pure numbers, so a test and the log read the same values.
 
 local PickaxeClip = {}
 
@@ -50,49 +53,57 @@ PickaxeClip.JOINTS = {
 	{ joint = "Waist", part = "UpperTorso" },
 }
 
-local function deg(x: number, axis: string): CFrame
-	local r = math.rad(x)
-	if axis == "y" then
-		return CFrame.Angles(0, r, 0)
-	end
-	return CFrame.Angles(r, 0, 0)
+-- One row per key: frame, and the angle of each joint in degrees.
+-- `RightShoulder` is pitch (forward and back), `RightShoulderRoll` is roll (the arm's line across the body),
+-- `RightElbow` is the fold, and `Waist` is the twist about the vertical.
+--
+-- Measured in Play on pass 158 through the motor chain, blade = the wide head of the pickaxe, `ahead` = dot with
+-- the root's LookVector, `up` = over the root:
+--   chamber 60 / 0 / -45 / 0    ->  blade +0.34 ahead, +2.55 up  (above the shoulder, over the head)
+--   contact -30 / -40 / -45 / 30 ->  blade +1.43 ahead, -0.82 up  (in front, below the chest)
+--   follow  -30 / 0 / -90 / 30   ->  blade +1.00 ahead, -1.38 up  (further down, just past the contact)
+-- The pass-156 keys (74 / -84 / -92) read chamber -1.54 ahead, -0.32 up; contact +1.40 ahead, +0.41 up: a low
+-- chop that never went up, measured the same way.
+PickaxeClip.KEYS = {
+	{ frame = 0, RightShoulder = 0, RightShoulderRoll = 0, RightElbow = 0, Waist = 0 },
+	{ frame = 4, RightShoulder = 60, RightShoulderRoll = 0, RightElbow = -45, Waist = 0 },
+	{ frame = 7, RightShoulder = -30, RightShoulderRoll = -40, RightElbow = -45, Waist = 30 },
+	{ frame = 12, RightShoulder = -30, RightShoulderRoll = 0, RightElbow = -90, Waist = 30 },
+	{ frame = 20, RightShoulder = 0, RightShoulderRoll = 0, RightElbow = 0, Waist = 0 },
+}
+
+local function shoulderFrame(pitch: number, roll: number): CFrame
+	return CFrame.Angles(math.rad(pitch), 0, 0) * CFrame.Angles(0, 0, math.rad(roll))
 end
 
--- One row per key: frame, and the pitch of each joint in degrees.
--- Pass 156, measured in Play with the tool in hand and the joint's rest pose as the base (ahead = dot with
--- the root's LookVector, up = over the root):
---   old table {74, 18, -7} / {-84, -5, 9} / {-92, -5, 9} put the blade 2.38 studs AHEAD and 2.77 up at the
---   chamber, then 3.18 studs BEHIND at the contact: the strike travelled backwards, which is what the owner
---   felt in his hands. Flipping the signs alone measured worse (contact 2.46 behind, 2.53 up), because the
---   shoulder's pitch axis runs up-and-forward against down-and-back: no sign makes it reach forward and down.
---   The table below is the one that does, read the same way: chamber 1.15 ahead and 3.88 up (the pick cocked
---   overhead), contact 1.51 ahead and 2.24 down (the pick in front, at the ground), follow 0.83 ahead and
---   2.58 down. The blade travels overhead -> down in front.
-PickaxeClip.KEYS = {
-	{ frame = 0, RightShoulder = 0, RightElbow = 0, Waist = 0 },
-	{ frame = 4, RightShoulder = 120, RightElbow = 0, Waist = -7 },
-	{ frame = 7, RightShoulder = 0, RightElbow = -5, Waist = 9 },
-	{ frame = 12, RightShoulder = -12, RightElbow = -5, Waist = 9 },
-	{ frame = 20, RightShoulder = 0, RightElbow = 0, Waist = 0 },
-}
+local function elbowFrame(fold: number): CFrame
+	return CFrame.Angles(math.rad(fold), 0, 0)
+end
+
+local function waistFrame(twist: number): CFrame
+	return CFrame.Angles(0, math.rad(twist), 0)
+end
 
 -- The pose of one key, as a table of joint -> CFrame.
 function PickaxeClip.poseAt(index: number)
 	local key = PickaxeClip.KEYS[index]
 	local out = {}
-	for _, row in ipairs(PickaxeClip.JOINTS) do
-		local axis = if row.joint == "Waist" then "y" else "x"
-		out[row.joint] = deg(key[row.joint] or 0, axis)
-	end
+	out.RightShoulder = shoulderFrame(key.RightShoulder or 0, key.RightShoulderRoll or 0)
+	out.RightElbow = elbowFrame(key.RightElbow or 0)
+	out.Waist = waistFrame(key.Waist or 0)
 	return out
 end
 
--- The pose at a moment of the clip. Pure: no instances, so a test and the log read the same numbers.
-function PickaxeClip.sample(time: number)
+-- The pose at a moment of the clip, written into `out` so the swing loop allocates nothing per frame.
+function PickaxeClip.sampleInto(time: number, out)
 	local t = math.clamp(time, 0, PickaxeClip.LENGTH)
 	local keys = PickaxeClip.KEYS
 	if t <= keys[1].frame / PickaxeClip.FPS then
-		return PickaxeClip.poseAt(1)
+		local first = keys[1]
+		out.RightShoulder = shoulderFrame(first.RightShoulder or 0, first.RightShoulderRoll or 0)
+		out.RightElbow = elbowFrame(first.RightElbow or 0)
+		out.Waist = waistFrame(first.Waist or 0)
+		return out
 	end
 	for i = 1, #keys - 1 do
 		local a = keys[i]
@@ -103,17 +114,27 @@ function PickaxeClip.sample(time: number)
 			local span = tb - ta
 			local k = if span > 0 then (t - ta) / span else 1
 			k = k * k * (3 - 2 * k) -- smoothstep, the easing the clip's keys carry
-			local out = {}
-			for _, row in ipairs(PickaxeClip.JOINTS) do
-				local axis = if row.joint == "Waist" then "y" else "x"
-				local from = a[row.joint] or 0
-				local to = b[row.joint] or 0
-				out[row.joint] = deg(from + (to - from) * k, axis)
+			local function blend(field: string): number
+				local from = a[field] or 0
+				local to = b[field] or 0
+				return from + (to - from) * k
 			end
+			out.RightShoulder = shoulderFrame(blend("RightShoulder"), blend("RightShoulderRoll"))
+			out.RightElbow = elbowFrame(blend("RightElbow"))
+			out.Waist = waistFrame(blend("Waist"))
 			return out
 		end
 	end
-	return PickaxeClip.poseAt(#keys)
+	local last = keys[#keys]
+	out.RightShoulder = shoulderFrame(last.RightShoulder or 0, last.RightShoulderRoll or 0)
+	out.RightElbow = elbowFrame(last.RightElbow or 0)
+	out.Waist = waistFrame(last.Waist or 0)
+	return out
+end
+
+-- The pose at a moment of the clip. Pure: no instances, so a test and the log read the same numbers.
+function PickaxeClip.sample(time: number)
+	return PickaxeClip.sampleInto(time, {})
 end
 
 -- The frame table in one line, for the board and the log.

@@ -153,7 +153,9 @@ class SwingTest(unittest.TestCase):
 
     def test_the_keys_are_the_writer_when_the_clip_is_empty(self) -> None:
         self.assertIn("local useTrack = okLoad and track ~= nil and track.Length > 0", self.src)
-        self.assertIn("PickaxeClip.sample(state.elapsed)", self.src)
+        self.assertIn("PickaxeClip.sampleInto(state.elapsed, state.pose or {})", self.src)
+        self.assertIn("PickaxeMotorChain.apply(state.chain, pose, state.elapsed)", self.src)
+        self.assertIn("PickaxeMotorChain.finish(character)", self.src)
         self.assertIn("joint.Transform = base * target", self.src)
         # and the base pose goes back on the last frame, so a swing cannot build on a swing
         self.assertIn("joint.Transform = base", self.src)

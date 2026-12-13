@@ -113,3 +113,56 @@ tool drop or a death in the middle; a missed switch leaves an arm frozen or a li
 tracks keep writing to the disabled constraint, so the arm stops following locomotion for 0.67 s. The motors also
 add a second physics constraint to the same two parts, which can make the arm drift or the character slide under
 load. Every one of those is a bug a player can see, and none of them exists today.
+
+
+## Pass 159: route C built into the swing - and it does not move the arm in this build
+
+The owner asked for route C for real: a `Motor6D` beside each `AnimationConstraint` for the length of a swing, the
+constraints keeping the walk, the motors thrown away at the end, no orphan joints, and three pictures. It is built,
+wired into the swing and covered by tests, and it fails its own bar: **the arm does not move.** It is switched off
+(`PickaxeMotorChain.ENABLED = false`), so BETA behaves exactly as it did before this pass.
+
+**What was built.** `ReplicatedStorage.Shared.PickaxeMotorChain` adds `HGRightShoulderMotor`, `HGRightElbowMotor` and
+`HGWaistMotor` (Part0 the parent part, Part1 the child, `C0` the constraint's own rest offset, `C1` empty), switches
+those three constraints off, drives the clip into the motors once per frame from `PickaxeClip.sampleInto`, blends the
+last pose back to the pose the rig stood in over two frames, destroys the motors and gives each constraint back the
+`Enabled` it had. `PickaxeSwing` calls it in the authored-keys path and tears it down on the end of the clip, on
+`release`, on `stop`, on `detach`, on `Humanoid.Died`, on the character leaving the world and on the player leaving;
+`attach` clears first so an interrupted swing cannot leave a motor behind, and the loop finishes any chain older than
+the clip plus 0.4 s. Measured in Play: 3 motors during a swing, 0 after `release`, and all three constraints back to
+`Enabled = true`.
+
+**What it costs.** `apply` is **1.2 us per frame** (0.007% of a 16.667 ms frame) with three motor writes and no table
+allocated per frame (`sampleInto` fills one table that the swing keeps). `attach` plus `clear` is **94.4 us per
+swing**, so three `Instance.new` calls and six property writes. On a phone that is not visible in a frame.
+
+**Why the arm does not move.** The motor is there and the value goes in, and something rewrites it: a 90 degree write
+read back 1.57 at the write and **0.63 two tenths of a second later**, and the upper arm moved **0.01 studs**. Writing
+the same transform every frame from `PreRender` instead moved it **0.06 studs**. A sweep of twenty poses (pitch 0 to
+180, roll -45 to 90) read **+0.3 ahead, -1.3 up for every one of them, to the decimal**: the pose never arrives.
+Four ways of building the motor, measured in the same session against an idle read of -1.82 ahead / +0.04 up:
+
+| motor `C0` / `Transform` | blade ahead | blade up |
+| --- | --- | --- |
+| constraint's rest offset, `Transform` = key | -0.64 | -1.25 |
+| the live part offset, `Transform` = key | -1.99 | +0.28 |
+| rest offset, `Transform` = the pose it stood in times the key | -0.50 | -1.31 |
+| idle, nothing attached | -1.82 | +0.04 |
+
+That table is the opposite of pass 158, where the same motor moved the hand 1.24 studs. The difference between the two
+sessions is the build, not the code: pass 158 posed a rig with every animation track stopped and `Animate` disabled in
+one place, and this pass ran the swing with the character's own tracks alive. The likely reader of these joints is the
+animator, which writes the joint every frame after anything the script does.
+
+**What was not done.** No BETA save, so the version stays where it was. No pictures of the three poses: the frames
+taken (`captures/p159/rc3-frame*.jpg`) show the arm at the idle and are not proof of a swing, and the two attempts at a
+held chamber (`captures/p159/prerender-1.jpg`) show the pickaxe across the chest, not cocked behind the shoulder.
+
+**What to try next, in this order.**
+1. Write the motor in the same frame the animator writes and after it: hold the three joints' `Transform` from a
+   `Humanoid.AnimationPlayed`-free path, or set the three constraints' `IsKinematic = false` with a real `MaxForce`
+   on the motor and check the pose on screen rather than by number.
+2. Stop the tool's own animation track for the 0.67 s of the swing (it is the one that holds the arm) and let the walk
+   keep its legs, then see whether the motor's pose survives.
+3. If neither holds, the honest answer is Studio's Animation Editor: one real animation asset, which route B shows
+   this Studio will not create for us by script.

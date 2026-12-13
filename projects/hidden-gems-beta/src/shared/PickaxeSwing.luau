@@ -31,6 +31,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local PickaxeClip = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeClip"))
+local PickaxeMotorChain = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeMotorChain"))
 
 local PickaxeSwing = {}
 
@@ -77,10 +78,21 @@ local function shakeOn(character): boolean
 	return player ~= nil and player:GetAttribute("HG_CamShake") == true
 end
 
--- Proof only: park the clip on its contact frame so a camera can catch the pose there.
-local function holdOn(character): boolean
+-- Proof only: park the clip on a frame so a camera can catch the pose there. `true` means the contact frame,
+-- a number means that many seconds into the clip (`HG_SwingHold = 4/30` holds the chamber).
+local function holdTime(character): number?
 	local player = Players:GetPlayerFromCharacter(character)
-	return player ~= nil and player:GetAttribute("HG_SwingHold") == true
+	if not player then
+		return nil
+	end
+	local hold = player:GetAttribute("HG_SwingHold")
+	if hold == true then
+		return PickaxeClip.CONTACT_TIME
+	end
+	if type(hold) == "number" and hold >= 0 then
+		return math.min(hold, PickaxeClip.LENGTH)
+	end
+	return nil
 end
 
 -- The camera shake is the one piece of screen movement a player may want, so it is off unless the player asks:
@@ -209,10 +221,19 @@ function PickaxeSwing.play(character, kind, onImpact)
 		base = {},
 	}
 	if not useTrack then
-		for _, row in ipairs(PickaxeClip.JOINTS) do
-			local joint = jointOf(character, row.joint)
-			if joint then
-				state.base[row.joint] = joint.Transform
+		-- pass 159: the constraint ignores a script write, so the keys go through a Motor6D chain built for this
+		-- swing and torn down at its end. The old write path stays as the last resort if the chain will not build.
+		state.chain = if PickaxeMotorChain.ENABLED then PickaxeMotorChain.attach(character) else nil
+		state.pose = {}
+		if state.chain then
+			source = string.format("motor chain, %d keys, frame %d", #PickaxeClip.KEYS, PickaxeClip.CONTACT_FRAME)
+			state.source = source
+		else
+			for _, row in ipairs(PickaxeClip.JOINTS) do
+				local joint = jointOf(character, row.joint)
+				if joint then
+					state.base[row.joint] = joint.Transform
+				end
 			end
 		end
 	end
@@ -233,8 +254,17 @@ RunService.PreSimulation:Connect(function(dt)
 			continue
 		end
 		state.elapsed += dt
-		if holdOn(character) and state.elapsed > PickaxeClip.CONTACT_TIME then
-			state.elapsed = PickaxeClip.CONTACT_TIME
+		local hold = holdTime(character)
+		if hold and state.elapsed > hold then
+			state.elapsed = hold
+		end
+		-- a chain can never stay on a character longer than its clip: the arm always comes back
+		if state.chain and os.clock() - state.chain.startedAt > PickaxeClip.LENGTH + 0.4 then
+			PickaxeMotorChain.finish(character)
+			state.chain = nil
+			active[character] = nil
+			character:SetAttribute("HG_SwingDone", state.fired)
+			continue
 		end
 		if state.track then
 			-- the clip's own clock is the authority: the blow waits for its contact frame
@@ -255,17 +285,22 @@ RunService.PreSimulation:Connect(function(dt)
 				character:SetAttribute("HG_SwingDone", state.fired)
 			end
 		else
-			local pose = PickaxeClip.sample(state.elapsed)
-			for jointName, target in pairs(pose) do
-				local joint = jointOf(character, jointName)
-				if joint then
-					local base = state.base[jointName] or joint.Transform
-					local ok, err = pcall(function()
-						joint.Transform = base * target
-					end)
-					if not ok and not state.err then
-						state.err = tostring(err)
-						character:SetAttribute("HG_SwingErr", state.err)
+			-- one table for every frame of every swing: sampleInto fills it, nothing is allocated here
+			local pose = PickaxeClip.sampleInto(state.elapsed, state.pose or {})
+			if state.chain then
+				PickaxeMotorChain.apply(state.chain, pose, state.elapsed)
+			else
+				for jointName, target in pairs(pose) do
+					local joint = jointOf(character, jointName)
+					if joint then
+						local base = state.base[jointName] or joint.Transform
+						local ok, err = pcall(function()
+							joint.Transform = base * target
+						end)
+						if not ok and not state.err then
+							state.err = tostring(err)
+							character:SetAttribute("HG_SwingErr", state.err)
+						end
 					end
 				end
 			end
@@ -274,12 +309,18 @@ RunService.PreSimulation:Connect(function(dt)
 				measure(character, state, "Contact")
 			end
 			if state.elapsed >= PickaxeClip.LENGTH then
-				for jointName, base in pairs(state.base) do
-					local joint = jointOf(character, jointName)
-					if joint then
-						pcall(function()
-							joint.Transform = base
-						end)
+				if state.chain then
+					-- two frames back to the neutral, then the motors go and the constraints take the arm
+					PickaxeMotorChain.finish(character)
+					state.chain = nil
+				else
+					for jointName, base in pairs(state.base) do
+						local joint = jointOf(character, jointName)
+						if joint then
+							pcall(function()
+								joint.Transform = base
+							end)
+						end
 					end
 				end
 				active[character] = nil
@@ -290,7 +331,13 @@ RunService.PreSimulation:Connect(function(dt)
 end)
 
 function PickaxeSwing.stop(character)
-	active[character] = nil
+	local state = character and active[character]
+	if state and state.chain then
+		PickaxeMotorChain.finish(character)
+	end
+	if character then
+		active[character] = nil
+	end
 end
 
 function PickaxeSwing.length(_kind)
@@ -306,6 +353,11 @@ function PickaxeSwing.release(character)
 		end)
 	end
 	if character then
+		if state and state.chain then
+			PickaxeMotorChain.finish(character)
+		else
+			PickaxeMotorChain.clear(character)
+		end
 		active[character] = nil
 	end
 	return true
@@ -315,10 +367,45 @@ function PickaxeSwing.idle(character)
 	return PickaxeSwing.release(character)
 end
 
+local function forget(character)
+	if not character then
+		return
+	end
+	active[character] = nil
+	anchors[character] = nil
+	PickaxeMotorChain.clear(character)
+end
+
+local function watchCharacter(character)
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if humanoid then
+		humanoid.Died:Connect(function()
+			forget(character)
+		end)
+	end
+	character.AncestryChanged:Connect(function()
+		if not character.Parent then
+			forget(character)
+		end
+	end)
+end
+
 local function watchPlayer(player)
 	player.CharacterAdded:Connect(function(character)
 		active[character] = nil
 		anchors[character] = nil
+		watchCharacter(character)
+	end)
+	if player.Character then
+		watchCharacter(player.Character)
+	end
+	player.CharacterRemoving:Connect(function()
+		forget(player.Character)
+	end)
+	Players.PlayerRemoving:Connect(function(leaving)
+		if leaving == player then
+			forget(player.Character)
+		end
 	end)
 end
 for _, player in ipairs(Players:GetPlayers()) do

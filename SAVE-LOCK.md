@@ -5,4 +5,4 @@ One line only, rewritten by the holder, and only by the holder:
 HOLDER: nobody
 SINCE: -
 EXPIRES: -
-NOTE: pass 158 saved BETA v414 (SAVE ACK, nothing removed, not published): every trunk is crowned to its own size and 23 isolated air trunks came out. The lock is free.
+NOTE: pass 159 took the lock and gave it back without saving: route C was built and measured in Play and does not move the arm, so the place was left as it was (no SAVE ACK). The lock is free.
