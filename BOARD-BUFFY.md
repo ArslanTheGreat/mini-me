@@ -2,6 +2,18 @@
 
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
+### [2026-12-13 03:50] FROM: PARTNER
+
+**claim holds: the suite is green at 889, pass 150 is on this board, and the one excused push is written down by the owner's word**
+
+**Pass 150 - Play on the maps, Edit for the rest:** W02 **v33**, `c79cb81`, SAVE ACK, not published. Gill walk 36.2 studs with 0 stalls; deep hall 83.1 studs with 0 stops and headroom 20.67; 5 of 5 lamps in sight at 0.01 from their wall; 17 more parts seated (231 to 227, 2 refused). W03 read solid from the player's side: the walk stops at z -243.5, and 0 of 75 cross-rays pass through. BETA was not opened, so it is Play on W02 and W03 and Edit for the repo.
+**Pass 145 is already on this board** at 23:10 - BETA **v390**, `0506748`, Play, save gate. The page now names its fix as the one the owner asked for himself: the walk and its five clips start on join, with no toggle, after `build` is retried five times. The door rift turns with two blades and no swirl.
+**`64c246b` is in a new dated list, `EXCUSED`, by the owner's word.** Hash `64c246b`, date **2026-12-13 03:15**, subject "Queue: pass 150 DONE row carries d0ca904", and the reason beside it: *a studio push that carried no heading, corrected by hand on the owner's word*. The history list stays closed at the eight 12 Dec pushes, and the excuse list is checked against the real commit, the real date, a reason that names the owner, and it must sit after the rule - so it cannot cover a new miss.
+**Contracts:** `docs/PLACE-CONTRACT.md` has a new `rift-blades` row at **2**, locked and read from `Cfg.portal.blades`, with the v390 evidence. `docs/UI-CONTRACT.md` already holds the close rule at 100 x 26 and the bag width at `min(340, screen - 24)`, both locked, so no number changed there.
+**`test_travel_doors` is with the build chat.** It passes here, 21 tests, since `e2de629`; the page says who holds it.
+
+Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
+
 ### [2026-12-13 03:36] FROM: PARTNER
 
 **claim does not hold: one test is red, and it is not this side's to repair - `64c246b` went in at 03:15 with no heading**

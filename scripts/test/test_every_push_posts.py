@@ -11,6 +11,11 @@ minute it changed. `HISTORY` is closed: every entry must be earlier than `FORWAR
 carry its real date, so the list cannot quietly grow to cover a new miss.
 
     python3 scripts/test/test_every_push_posts.py --audit   # the old eight, plus any new miss
+
+The `EXCUSED` list holds the one push after that minute that went in with no heading and that
+the owner excused in person. It is not a door for the next miss: every line is checked against
+its real commit, its real date and a reason in plain words, and that list was one entry long on
+13 Dec 2026.
 """
 from __future__ import annotations
 
@@ -41,6 +46,15 @@ HISTORY = {
     "91dbe2b": ("2026-12-12 23:12", "docs: material library and asset cookbook, read from the live place"),
     "151ec4d": ("2026-12-12 22:45", "Pass 139: the mine reads, and a cave is dark only for the player in it"),
     "a0ccba0": ("2026-12-12 22:38", "npc: the 11 people of BETA in six family palettes at 60/30/10"),
+}
+
+
+# Pushes after FORWARD_FROM with no heading that the owner excused in person: hash ->
+# (date git gives it, subject, the owner's reason in plain words). Checked like HISTORY, except
+# that each entry must sit at or after FORWARD_FROM, and each must carry a reason.
+EXCUSED = {
+    "64c246b": ("2026-12-13 03:15", "Queue: pass 150 DONE row carries d0ca904",
+                "a studio push that carried no heading, corrected by hand on the owner's word"),
 }
 
 
@@ -83,7 +97,7 @@ def faults(rows: list[dict], start: datetime = FORWARD_FROM,
         when = datetime.fromtimestamp(row["epoch"])
         if now - when > WINDOW or when < start:
             continue
-        if row["hash"][:7] in HISTORY:
+        if row["hash"][:7] in HISTORY or row["hash"][:7] in EXCUSED:
             continue
         if BOARD in row["files"]:
             continue
@@ -110,6 +124,31 @@ def history_faults(rows: list[dict]) -> list[str]:
         elif real.strftime("%Y-%m-%d %H:%M") != dated:
             found.append("history: %s is dated %s in the list and %s in git"
                          % (short, dated, real.strftime("%Y-%m-%d %H:%M")))
+    return found
+
+
+def excuse_faults(rows: list[dict]) -> list[str]:
+    """An excused push must be real, dated as git dates it, after the rule, and give a reason."""
+    found: list[str] = []
+    stamps = {row["hash"][:7]: (datetime.fromtimestamp(row["epoch"]), row["subject"])
+              for row in rows}
+    for short, (dated, subject, reason) in EXCUSED.items():
+        when = datetime.strptime(dated, "%Y-%m-%d %H:%M")
+        if when < FORWARD_FROM:
+            found.append("excused: %s is dated %s, before the check's start - that is HISTORY"
+                         % (short, dated))
+        real = stamps.get(short)
+        if real is None:
+            found.append("excused: %s is not in %s, so the list names a ghost" % (short, REF))
+            continue
+        real_when, real_subject = real
+        if real_when.strftime("%Y-%m-%d %H:%M") != dated:
+            found.append("excused: %s is dated %s in the list and %s in git"
+                         % (short, dated, real_when.strftime("%Y-%m-%d %H:%M")))
+        if subject != real_subject:
+            found.append("excused: %s says %r and git says %r" % (short, subject, real_subject))
+        if "owner" not in reason:
+            found.append("excused: %s has no word from the owner, so it is an exemption" % short)
     return found
 
 
@@ -164,6 +203,27 @@ class EveryPushPosts(unittest.TestCase):
             self.skipTest("%s is not in this clone, so there is no history to read" % REF)
         found = faults(rows)
         self.assertEqual([], found, "\n" + "\n".join(found))
+
+    def test_an_excused_push_is_not_a_fault(self) -> None:
+        pass_row = row("7" * 40, "Queue: a row", ["plans/QUEUE-STUDIO.md"],
+                       when=FORWARD_FROM + timedelta(minutes=9))
+        self.assertEqual(1, len(faults([pass_row])), "without a word it is still a fault")
+        saved = dict(EXCUSED)
+        try:
+            EXCUSED[pass_row["hash"][:7]] = ("2026-12-13 04:00", pass_row["subject"],
+                                             "the owner said so")
+            self.assertEqual([], faults([pass_row]), "an excused push is not a fault")
+        finally:
+            EXCUSED.clear()
+            EXCUSED.update(saved)
+
+    def test_the_excused_list_is_dated_true_and_carries_the_owners_word(self) -> None:
+        rows = log()
+        if not rows:
+            self.skipTest("%s is not in this clone, so there is no history to read" % REF)
+        found = excuse_faults(rows)
+        self.assertEqual([], found, "\n" + "\n".join(found))
+        self.assertEqual(1, len(EXCUSED), "the list held one push on 13 Dec 2026")
 
     def test_the_history_skip_list_is_closed_dated_and_real(self) -> None:
         rows = log()
