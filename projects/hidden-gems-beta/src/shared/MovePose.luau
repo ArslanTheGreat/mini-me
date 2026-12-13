@@ -76,7 +76,7 @@ MovePose.BEAT = { start = 3, stop = -2, seconds = 0.25 }
 -- Degrees the arms swing forward and back on the shoulder's X axis, opposite each other, scaled by the
 -- stride. A real run holds the body near vertical with the elbows at about 90 degrees; this is the arm half
 -- only, the clip bends the elbows.
-MovePose.SWING = 18
+MovePose.SWING = 0 -- pass 174: the clip owns the arm beat now; a second swing on top drifted out of step
 
 -- The seven names in the order the doc and the log print them.
 MovePose.ORDER = { "forward", "forwardLeft", "left", "backLeft", "back", "backRight", "right", "forwardRight" }

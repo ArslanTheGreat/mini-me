@@ -42,10 +42,15 @@ LocomotionSet.IDS = {
 	-- The owner read it as "always in a running pose even at rest". The stock R15 idle is the relaxed stand he
 	-- asked for: arms down, body straight, feet flat.
 	idle = 507766388,
-	walk = 656121766,
-	run = 656118852,
-	jump = 656117878,
-	fall = 656115606,
+	-- PASS 174: the Ninja pack's walk and run are a low-torso sprint with the arms trailing behind the body.
+	-- Playing that at rate 3.07 is the 60 degree dive the owner saw in captures/p173/run-1.jpg: the pitch is in
+	-- the CLIP, not in the pose (the Waist read X -6.2 Y 8.1 Z 1.0 while the dive was on screen). The stock R15
+	-- clips are the upright run the stride sheet shows: body vertical, a small lean, elbows bent, arms crossing
+	-- the leg line. They are authored at 16 studs/s, so the rate is the speed over 16.
+	walk = 507777826,
+	run = 507767714,
+	jump = 507765000,
+	fall = 507767968,
 }
 
 -- the five states the owner asked for, in the order the log prints them
@@ -54,8 +59,8 @@ LocomotionSet.ORDER = { "idle", "walk", "run", "jump", "fall" }
 -- playback rate per clip, so the feet meet the ground at the speed the body moves
 LocomotionSet.RATE = {
 	idle = 1,
-	walk = 3.85,
-	run = 3.07,
+	walk = 1.125, -- 18 / 16, the speed the stock clips are authored at
+	run = 1.625, -- 26 / 16
 	jump = 1,
 	fall = 1,
 }
