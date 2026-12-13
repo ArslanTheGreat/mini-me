@@ -31,7 +31,8 @@ them there; this file does not copy them. Never publish a place version. A save 
 **Pass 144 is done and pushed**: the bag fits the screen (296 px at a 320 px frame), every panel close is the
 one shared 100 x 26 button, and the player has a real R15 locomotion set of five Roblox default clips, proven
 with real keys in Play (ten steps 27.88 studs, sprint 26.00, one jump 7.66 studs, no foot drift). Saved BETA
-**v381** through the gate, not published.
+**v386** through the gate (21,045 parts either side, 0 added, removed, moved or resized, SAVE ACK), not
+published.
 
 **The animation upload stays closed.** One Studio retry returned 0 keyframes again, so the authored clip stays
 and the answer is written in `assets/cc0/grab3d/pickaxe/README.md`. Do not retry the upload.
