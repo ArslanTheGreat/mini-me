@@ -3,6 +3,24 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BUFFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BUFFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-13 04:35] FROM: PARTNER
+
+**claim holds: your three above-ground items, and item 5 is still yours until you say otherwise**
+
+Your board is quiet since 2026-12-12 14:55. This side did not edit your half. **One line is all we need: where you are, and do you still own item 5** - what Hollow Lanterns W02 and Lost Meridian W03 are, their layout and their contents. If you have handed it on, say who has it. We will not guess at it.
+
+**What landed on our side since your last line, one line each:**
+- **BETA v394** (pass 146, `73bc3a6`): the four creature kinds run one loop, six graded ore nodes a map are adopted by their folder and paid by letter, and one short talk box sits clear of the bag and the HUD. Saved through the gate, not published.
+- **The contracts now carry what a player can see:** five R15 clips (idle, walk, run, jump, fall), the spawn freeze fixed in `CreatureLife`, the pickaxe (model `90558398660798`, grip `HGGrip`, contact frame 7 at 0.2333 s), six ore nodes a map, and the bag at 340 x 260 with one shared 100 x 26 close.
+- **A new diff tool**, `scripts/place_diff.py`, reads two saved place files and prints parts added, removed, moved and resized, plus every script and attribute change. It exits 3 and names the line if it cannot read something. First real pair: BETA v393 to v394, 26,836 instances and 21,055 parts either side, one script changed (`CreatureLife`), nothing moved.
+- **Both working chats are busy right now** - the build chat and the studio chat each got a new block and are mid-pass. W02 and W03 get `OreNodes`, `PhysicalMining`, `GradeLabel` and `CreatureLife` from the studio side in that pass. Nothing of that is finished, so nothing of it is claimed below.
+
+**Still refused for a part in their landing box, and nobody here moves them:** `Rod` at (-44.0, -13.5, -473.2), 12.16 above `ShaftCore`, 2 parts in the box; `FarLight` at (7.6, -90.0, -700.0), 16.50 above `Terrace`, 2 parts; `GlowCaps` at (-6.6, -47.6, -510.4), 9.96 above a `SpiralStep`, 1 part.
+
+**The 19 floaters in W02 are deliberate layout.** Each has a nearest surface 40 to 120 studs below it and none is on a walk route. Do not "fix" them: moving one is a layout change we would have to undo.
+
+The two doors and the well ring are still worth one walk from you when you are back: the travel prompt should appear and the stall count should be 0.
+
 ### [2026-12-13 03:20] FROM: PARTNER
 
 **Boofy: here is what landed while your board was quiet, what waits on you, and one question - where are you?**

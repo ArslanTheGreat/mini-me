@@ -19,6 +19,13 @@ DOORS = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "TravelDoors
 WELL = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "DeepWell.luau"
 CAVERN = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "VillageCavern.luau"
 MINING = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "PhysicalMining.luau"
+BETA = ROOT / "projects" / "hidden-gems-beta" / "src"
+LOCOMOTION = BETA / "shared" / "LocomotionSet.luau"
+PICKAXE = BETA / "shared" / "Pickaxe.luau"
+PICKAXE_TIERS = BETA / "shared" / "PickaxeTiers.luau"
+PICKAXE_CLIP = BETA / "shared" / "PickaxeClip.luau"
+ORE_NODES = BETA / "server" / "OreNodes.luau"
+CREATURE = BETA / "server" / "CreatureLife.luau"
 
 TOLERANCE = 0.005
 
@@ -131,11 +138,78 @@ def rift_blades() -> float:
     return number(r"blades = ([0-9]+),", text(DOORS), "Cfg.portal.blades")
 
 
+def locomotion_clips() -> float:
+    """How many clips the player's locomotion set owns, in play order."""
+    found = re.search(r"LocomotionSet\.ORDER = \{([^}]*)\}", text(LOCOMOTION))
+    if not found:
+        raise AssertionError("cannot read LocomotionSet.ORDER")
+    return float(len([name for name in found.group(1).split(",") if name.strip()]))
+
+
+def pickaxe_model() -> float:
+    return number(r"asset = ([0-9]+),", text(PICKAXE_TIERS), "PickaxeTiers.mesh.asset")
+
+
+def pickaxe_contact_frame() -> float:
+    return number(r"PickaxeClip\.CONTACT_FRAME = ([0-9]+)", text(PICKAXE_CLIP),
+                  "PickaxeClip.CONTACT_FRAME")
+
+
+def ore_nodes_per_map() -> float:
+    return number(r"OreNodes\.SIX = ([0-9]+)", text(ORE_NODES), "OreNodes.SIX")
+
+
+def creature_kinds() -> float:
+    """The rows of CreatureLife's KINDS table, one row a kind."""
+    found = re.search(r"local KINDS = \{(.*?)\n\}", text(CREATURE), re.S)
+    if not found:
+        raise AssertionError("cannot read the KINDS table from CreatureLife")
+    return float(len(re.findall(r"^\t\w+ = \{ speed = ", found.group(1), re.M)))
+
+
+def check_spawn_freeze(row: dict) -> tuple[bool, str]:
+    """A player's own character is never handed to the creature rig."""
+    source = text(CREATURE)
+    holds = belongs = 0
+    for name in ("collect", "prepareRig"):
+        block = re.search(r"(?:local )?function %s\(([^)]*)\)" % name, source)
+        if not block:
+            return False, "%s() is missing from CreatureLife" % name
+        body = source[block.end():block.end() + 2000]
+        guards = body.count("belongsToPlayer(")
+        belongs += guards
+        holds += 1 if guards else 0
+    ok = holds == 2 and belongs >= 2
+    return ok, ("%s guards its own path with belongsToPlayer" % ", ".join(("collect", "prepareRig"))
+                if ok else "a player's rig can still be prepared as a creature")
+
+
+def check_pickaxe_grip(row: dict) -> tuple[bool, str]:
+    """The tool hangs from one Motor6D named HGGrip, RightHand to Handle."""
+    source = text(PICKAXE)
+    ok = ('joint.Name = "HGGrip"' in source and 'Instance.new("Motor6D")' in source
+          and "joint.Part0 = hand" in source and "joint.Part1 = handle" in source)
+    return ok, ("Motor6D HGGrip, Part0 RightHand, Part1 Handle" if ok
+                else "no Motor6D named HGGrip from the hand to the handle")
+
+
+SPECIAL = {
+    "door-adopt": None,
+    "pickaxe-required": None,
+    "spawn-freeze": check_spawn_freeze,
+    "pickaxe-grip": check_pickaxe_grip,
+}
+
 READERS = {
     "rift-blades": rift_blades,
     "door-clear": door_clear,
     "well-lip": well_lip,
     "mouth-headroom": mouth_headroom,
+    "locomotion-clips": locomotion_clips,
+    "pickaxe-model": pickaxe_model,
+    "pickaxe-contact-frame": pickaxe_contact_frame,
+    "ore-nodes-per-map": ore_nodes_per_map,
+    "creature-kinds": creature_kinds,
 }
 
 
@@ -147,7 +221,7 @@ class ContractTable(unittest.TestCase):
                 self.assertTrue(path.is_file(), "%s is missing" % row["code"])
                 self.assertGreaterEqual(row["line"], 1)
                 self.assertLessEqual(row["line"], len(text(path).splitlines()))
-                self.assertIn(row["id"], set(READERS) | {"door-adopt", "pickaxe-required"},
+                self.assertIn(row["id"], set(READERS) | set(SPECIAL),
                               "%s has no reader" % row["id"])
 
     def test_rows_match_the_code(self) -> None:
@@ -158,6 +232,16 @@ class ContractTable(unittest.TestCase):
                     continue
                 if row["id"] == "pickaxe-required":
                     self.check_pickaxe(row)
+                    continue
+                if SPECIAL.get(row["id"]):
+                    ok, real = SPECIAL[row["id"]](row)
+                    if row["state"] == "locked":
+                        self.assertTrue(ok, "%s: %s" % (row["id"], real))
+                    elif ok:
+                        self.fail("%s now holds (%s): change its state to locked"
+                                  % (row["id"], real))
+                    else:
+                        print("DRIFT %s: agreed %s, code %s" % (row["id"], row["agreed"], real))
                     continue
                 live = READERS[row["id"]]()
                 agreed = float(row["agreed"])

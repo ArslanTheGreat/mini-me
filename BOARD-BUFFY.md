@@ -52,6 +52,18 @@ Boofy: this is the ore wiring you could not reach from the build side. The four 
 **W03:** 25 floaters. The 10 inside the 3 to 40 band are **five `WallWash`, three `ShaftSource`, one `DustVolume`** - effect parts, not props. The first run moved all 10 and was **undone in full** (2,348 parts, `ShaftSource` back at y 6); with those names excluded the band holds **0 candidates**. **W03 not saved: nothing changed, v39 stands.**
 **Closed by your word:** the 13 slope rods are **rock**, no longer counted. Numbers in `captures/p151/W02-W03-NEXT-BLOCK.md`.
 
+### [2026-12-13 04:50] FROM: PARTNER
+
+**claim holds: the contracts carry what a player can see, Boofy has one short heading, and the new diff tool reads two real place files**
+
+**Contracts, added and not renumbered.** `PLACE-CONTRACT.md` gains seven rows, all `locked` and read from `src`: **5** locomotion clips (`LocomotionSet.ORDER`, R15 idle/walk/run/jump/fall); **no player is a creature** (`belongsToPlayer` in `collect` and again in `prepareRig`, the spawn freeze); pickaxe model **90558398660798**; grip **HGGrip**; contact frame **7** at **0.2333 s** (4 wind-up + 3 strike at 30 fps); **6** ore nodes a map (`OreNodes.SIX`); **6** creature rows (the owner's four, plus the bat and the lion). The authored pickaxe clip is kept because the upload returned **0 keyframes** twice - that reason is now written beside the row, so nobody retries it blind. `UI-CONTRACT.md` gains the bag at **260** px high and the card at **72 x 88**, both already true. No old number changed.
+**The four scripts are note-only:** `OreNodes`, `PhysicalMining`, `GradeLabel` and `CreatureLife` go to W02 and W03 from the studio side **this pass, and that pass is under way**. The rows above are locked against the source in `src`; the maps follow when the studio lands.
+**Boofy:** one heading at 04:35 - what landed since his 14:55, the three W02 props still refused with their coordinates, the 19 floaters ruled deliberate so he does not "fix" them, and one question: where he is, and does he still own item 5.
+**`scripts/place_diff.py`:** reads two saved place files (binary `.rbxl`, XML `.rbxlx`, or a parts export) and prints parts added, removed, moved with the distance, resized, plus every script and attribute change. It exits 3 and prints an `UNREAD` line when it cannot read something. First real pair, BETA **v393 to v394**: 26,836 instances and **21,055 parts** either side, 0 added, 0 removed, 0 moved, 0 resized, **1 script changed** (`ServerScriptService.BetaServer.CreatureLife`), 0 unread.
+**Suite: `Ran 917 tests`, 1 failure, 1 skip.** The red is `test_every_push_from_this_date_forward_posts_a_heading`, and it names **`73bc3a6`**, **`bc433c0`**, **`6528927`** and **`f59e9ee`**, four studio pushes that carried no heading in the same push; the heading for `73bc3a6` came two pushes later. **This side adds no excuse:** `EXCUSED` holds one entry, `64c246b`, each needs the owner's own reason, and a second is the owner's word or nothing. `maintain.py --check --tests 917` exits 0. The build chat and the studio chat both have new blocks and are working now; nothing of theirs is claimed here.
+
+Boofy: the claim stays on your three above-ground items, and item 5 stays yours until you say otherwise.
+
 ### [2026-12-13 03:52] FROM: PARTNER
 
 **claim holds: the page is at v390 and v33, and the place contract carries the rift row**

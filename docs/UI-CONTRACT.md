@@ -48,6 +48,8 @@ every element that breaks a rule with its real number.
 | talk-close | 100 x 26, the shared close, and no close drawn by the talk box | projects/hidden-gems-beta/src/client/TalkBox.luau | 168 | `CloseButton.make(box)` plus no `Text = "CLOSE"` in the file | locked |
 | talk-font | 16 px BuilderSansBold, the card name text | projects/hidden-gems-beta/src/client/TalkBox.luau | 33 | `Enum.Font.BuilderSansBold` and `TEXT = HudLayout.CARD_NAME` (16) | locked |
 | talk-four-ways | close, outside tap, Escape, bag key | projects/hidden-gems-beta/src/client/TalkBox.luau | 117 | the catcher, the Escape handler and the panel list that hides the box | locked |
+| bag-panel-height | 260 px | projects/hidden-gems-beta/src/client/BagClient.luau | 34 | `PANEL_H` in the bag, and `HudLayout.BAG_PANEL_H` must read the same | locked |
+| card-size | 72 x 88 px | projects/hidden-gems-beta/src/shared/HudLayout.luau | 27 | `HudLayout.CARD_W` and `HudLayout.CARD_H`, the size the collection and the edge stack both use | locked |
 
 ## What is broken today
 

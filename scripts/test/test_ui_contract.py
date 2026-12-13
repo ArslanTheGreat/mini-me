@@ -298,6 +298,21 @@ def check_bag_starts_closed() -> tuple[bool, str]:
                         else "the bag hides before it reads the gems, and only the bag key shows it")
 
 
+def check_bag_height() -> tuple[bool, str]:
+    """The bag's own height, and the shared layout must read the same number."""
+    panel = numbers(r"^local PANEL_H = ([0-9.]+)$", text(BAG), "PANEL_H")[0]
+    shared = numbers(r"HudLayout\.BAG_PANEL_H = ([0-9.]+)", text(HUD), "BAG_PANEL_H")[0]
+    return panel == 260 and shared == panel, "%.0f px in the bag, %.0f px in HudLayout" % (
+        panel, shared)
+
+
+def check_card_size() -> tuple[bool, str]:
+    """The card is 72 x 88, the size the collection and the edge stack both use."""
+    width = numbers(r"HudLayout\.CARD_W = ([0-9.]+)", text(HUD), "CARD_W")[0]
+    height = numbers(r"HudLayout\.CARD_H = ([0-9.]+)", text(HUD), "CARD_H")[0]
+    return (width, height) == (72, 88), "%.0f x %.0f px (agreed 72 x 88)" % (width, height)
+
+
 def check_exit_bag_key() -> tuple[bool, str]:
     source = text(BAG)
     handler = re.search(r"bagButton\.Activated:Connect\((function\(\))?(.*?)\n?end\)", source, re.S)
@@ -374,6 +389,8 @@ CHECKS = {
     "talk-close": check_talk_close,
     "talk-font": check_talk_font,
     "talk-four-ways": check_talk_four_ways,
+    "bag-panel-height": check_bag_height,
+    "card-size": check_card_size,
 }
 
 

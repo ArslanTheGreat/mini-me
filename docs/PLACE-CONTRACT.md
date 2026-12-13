@@ -25,6 +25,13 @@ If the code drifts, the test names the row and the two numbers.
 | door-adopt | adopted | projects/hidden-gems-beta/src/server/TravelDoors.luau | 182 | `buildDoor` must find `Door_<key>`, set `TravelPlaceId` on it, and `Doors.start` must count it as adopted | locked |
 | rift-blades | 2 | projects/hidden-gems-beta/src/server/TravelDoors.luau | 84 | `Cfg.portal.blades`: two blades 180 degrees apart, no swirl; the old three bands are set aside hidden, not deleted | locked |
 | pickaxe-required | pickaxe in hand | projects/hidden-gems-beta/src/server/PhysicalMining.luau | 412 | `PhysicalMining.strike` refuses the swing when no `Tool` with `ToolId == "pickaxe"` is in the character, before `Mine_SwingAt`, `MineStr` or `cracks` | locked |
+| locomotion-clips | 5 | projects/hidden-gems-beta/src/shared/LocomotionSet.luau | 44 | `LocomotionSet.ORDER`: idle, walk, run, jump and fall, five R15 clips from one pack | locked |
+| spawn-freeze | no player is a creature | projects/hidden-gems-beta/src/server/CreatureLife.luau | 99 | `belongsToPlayer` is tested in `collect` and again in `prepareRig`, so a player's own rig is never frozen | locked |
+| pickaxe-model | 90558398660798 | projects/hidden-gems-beta/src/shared/PickaxeTiers.luau | 28 | `PickaxeTiers.mesh.asset`, the imported grab3d model every tier draws | locked |
+| pickaxe-grip | HGGrip | projects/hidden-gems-beta/src/shared/Pickaxe.luau | 136 | the joint that holds the tool is one `Motor6D` named `HGGrip`, RightHand to Handle | locked |
+| pickaxe-contact-frame | 7 | projects/hidden-gems-beta/src/shared/PickaxeClip.luau | 41 | `PickaxeClip.CONTACT_FRAME`: 4 wind-up plus 3 strike frames at 30 fps, so 0.2333 s | locked |
+| ore-nodes-per-map | 6 | projects/hidden-gems-beta/src/server/OreNodes.luau | 21 | `OreNodes.SIX`: the nodes adopted in each `HG_Ore_<map>` folder, one roman letter a node | locked |
+| creature-kinds | 6 | projects/hidden-gems-beta/src/server/CreatureLife.luau | 40 | the rows in `KINDS`: the owner's four kinds, plus the bat and the lion, all on one loop | locked |
 
 ## Evidence - the place version each row was read in
 
