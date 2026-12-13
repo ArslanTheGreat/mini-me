@@ -3,12 +3,10 @@
 One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: BUFFY
-SINCE: 2026-12-12 23:47 local
-EXPIRES: 2026-12-13 00:10 local
-NOTE: pass 140 pushed the arm swing and ran save_place; the place answered "no unsaved changes"
-(TeamCreate already held the pushed source), so no new version came from this pass. The other side's
-v364 clean-up save is the current version. The lock is kept, as asked, and frees itself at the expiry.
-Pass 143 already saved v365, v366 and v367 under its own lock, gate ACK three times.
+SINCE: 2026-12-13 00:13 local
+EXPIRES: 2026-12-13 00:33 local
+NOTE: pass 141 (lion root drive, call, moth cap, cave light clamp). The 23:47 lock had expired, so this
+pass took it over, as the rules allow. Save run through the snapshot gate; the lock is kept after the save.
 
 Rules:
 - Before you save, write your name, the time, and an expiry 20 minutes ahead. If the lock is held by the other side and not expired, do not save: wait, or ask on the board.

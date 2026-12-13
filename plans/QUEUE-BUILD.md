@@ -14,6 +14,7 @@ them there; this file does not copy them. Never publish a place version. A save 
 ## DONE
 
 | date | job | hash |
+| 2026-12-13 | Pass 141: the lion walks on one root part (an explicit `RootDrive` Motor6D in place of the animated `Root` joint, state machine off, only the root written): 18.00 studs of path in 3.0 s, 0 still ticks. The call is one sound that cannot stack, the lantern moths are capped at 6 and the runtime count is printed once. `LightZone_DeepHall` no longer reaches the street (`maxY` -46), so the gate route stays day: client clock 9.04 at brightness 2.30. Saved BETA v369 | `6efe6ba` |
 |---|---|---|
 | 2026-12-12 | Pass 139: the mine reads. `HG_HoleGrid` false floors gone (0 slabs inside the mine), one ceiling slab per tier, three named light areas with a 0.4 s fade, `GradeTag` on all 52 seams, two buried lanterns taken out. Saved BETA v356, not published | `151ec4d` |
 | 2026-12-12 | The bag is built closed and the boot read fills it hidden, so no raw item name shows at start | `b5ff4ce` |
@@ -24,23 +25,29 @@ them there; this file does not copy them. Never publish a place version. A save 
 
 ## NOW
 
-**Creature behaviour on W02 and W03**: walk, call, flee, and the lantern-fungus "shut the cap"
-signal. The four creature kinds are placed and nothing drives them yet. Started 12 Dec 2026, right
-after pass 140. Walk is in and measured: 6 of 7 creatures moved in 3 s (beetle 5.20 studs, moths 2.48-6.37,
-bats 13.68 each). The lion did not move - it is a jointed rig, and `Model:PivotTo` cannot slide it
-past its joints; its flee fired but the body stayed. Next: the lion's walk, then the call and the cap.
+**Owner item 2: the imported pickaxe.** Stop modelling it and grip a free CC0 asset with a `Motor6D`
+(Part0 = RightHand, Part1 = Handle, replacing `RightGrip`), driven by a real tool animation at Action2
+priority with the 4 / 3 / 5 / 8 frame timing at 30 fps, damage, dust and sound on the contact frame only, and
+a bare click still doing nothing. **BLOCKED on the file**, with evidence on the board at 00:34: the itch
+download is a JavaScript form and its POST answered HTTP 429 from this machine. Needs the .glb/.fbx, or a link
+that ends in a file.
+
+**While it waits, the NOW in hand is NEXT item 1**: fold the p140 NPC look into
+`src/server/TownDresser.luau`, because a restart still throws that look away.
 
 ## NEXT
 
-1. **Fold the p140 NPC look into `src/server/TownDresser.luau`** so the look survives a restart. Data in `plans/npc-look-p140.luau`; nothing was saved, so a restart throws it away.
-2. **Reconcile `Config.nodes` with the place's 23 ore nodes.** The place count and the code table
-   must agree before grade letters can land, and W03 has no node in one of the two lists.
-3. **Triage the 340 `luau-lsp` findings**: 62 `LocalUnused` and 9 `LocalShadow` first, the 248
-   `TypeError` last. The command and the counts are in `docs/SKILLS-HUNT.md`.
-4. **Rejoin persistence**: the DataStore path is written and guarded but has never run, because
-   Studio refuses API access. Prove it on a published test place, or record why it cannot run.
-5. **Draw calls and triangles**: the honest number is one minute of the owner's phone with the
-   performance overlay. Until then part count and render memory are what we have.
+1. **The imported pickaxe** (owner item 2) once the asset file is in the repo: `Motor6D` grip, Action2 clip,
+   contact-frame damage, dust and sound, and the hand position at rest and at contact as the proof.
+2. **Reconcile `Config.nodes` with the place's 23 ore nodes.** The place count and the code table must agree
+   before grade letters can land, and W03 has no node in one of the two lists.
+3. **Triage the 340 `luau-lsp` findings**: 62 `LocalUnused` and 9 `LocalShadow` first, the 248 `TypeError`
+   last. The command and the counts are in `docs/SKILLS-HUNT.md`.
+4. **Rejoin persistence**: the DataStore path is written and guarded but has never run, because Studio
+   refuses API access. Prove it on a published test place, or record why it cannot run.
+5. **Draw calls and triangles**: the honest number is one minute of the owner's phone with the performance
+   overlay. Until then part count and render memory are what we have.
+
 ## PARKED - chibis, then the mine (owner's word)
 
 **Parked by the owner, 12 Dec 2026, and nothing here is claimed by either side.** The chibis are

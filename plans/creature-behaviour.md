@@ -67,3 +67,23 @@ but the body stayed put. That is the first thing to fix in the next pass.
   their spawn height.
 - The lion has joints, so its walk should be a leg animation, not a `PivotTo` slide.
 - The cap models must be named consistently before the cap rule can find them.
+
+## Pass 141 - the lion walks, the call, the moth cap
+
+- The lion is an R15 rig of 18 unanchored parts whose joints are `AnimationConstraint`s, `Root` wired
+  Part0 = HumanoidRootPart, Part1 = LowerTorso. `Model:PivotTo` cannot move it: a 3 stud write moved 0.60.
+  `Humanoid:MoveTo` for 2 s moved 0.02 (state Running, HipHeight 1.998).
+- The second cause was our own flee target: the player spawns on the lion, the away vector was zero, and the
+  target then became `home`, which is where the lion stood - so `HG_Fled` rose and `HG_Walk` stayed 0. A
+  random direction now breaks the tie.
+- The fix: `RootDrive`, one explicit Motor6D from HumanoidRootPart to LowerTorso, in place of the animated
+  `Root` joint (which is disabled, not deleted); `EvaluateStateMachine = false`; the root anchored; only the
+  root written each tick. The other joints stay exactly as they were.
+- Measured in Play, 3.0 s: **18.00 studs of path, 3.48 net, 0 of 30 samples still, `HG_Walk` +18.00**.
+  Same window, same probe as the others: beetle 6.90, moths 5.25 / 12.58 / 1.33, bats 15.04 each, 7 of 7.
+- The call: one `Sound` per creature, `rbxasset://sounds/bass.wav`, `Play()` only when `not IsPlaying`.
+  A real roar still needs an uploaded id.
+- The moth cap: `MOTH_MAX = 6`, counted at runtime, printed once as
+  `lantern moths: 3 of a hard max of 6 (0 hidden)`; a moth over the cap is hidden and not stepped.
+- `HG_Goal` (distance to the current target) was added because the first stubborn symptom was a creature that
+  believed it had arrived; it is the quickest read when a walk stops.
