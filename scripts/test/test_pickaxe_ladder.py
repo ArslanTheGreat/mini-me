@@ -20,15 +20,15 @@ CONFIG = (SHARED / "Config.luau").read_text(encoding="utf-8")
 
 ROW = re.compile(
     r'\{ key = "(\w+)", name = "([^"]+)", price = (\d+), glimmer = (\d+), speed = ([\d.]+), '
-    r"glow = \{ (\d+), (\d+), (\d+) \}, borrow = \"(\w+)\" \}")
+    r"gap = ([\d.]+), glow = \{ (\d+), (\d+), (\d+) \}, borrow = \"(\w+)\" \}")
 
 
 def rows() -> list[dict]:
     out = []
     for match in ROW.finditer(LADDER):
-        key, name, price, glimmer, speed, r, g, b, borrow = match.groups()
+        key, name, price, glimmer, speed, gap, r, g, b, borrow = match.groups()
         out.append({"key": key, "name": name, "price": int(price), "glimmer": int(glimmer),
-                    "speed": float(speed), "glow": (int(r), int(g), int(b)), "borrow": borrow})
+                    "speed": float(speed), "gap": float(gap), "glow": (int(r), int(g), int(b)), "borrow": borrow})
     return out
 
 
@@ -70,9 +70,12 @@ class LadderTest(unittest.TestCase):
         for speed in speeds:
             self.assertLessEqual(speed, MAX_SPEED, f"{speed} is over the cap of {MAX_SPEED}")
         self.assertLessEqual(MAX_SPEED, 1.5)
-        frames_at_top = 20 / speeds[-1]
-        self.assertGreater(frames_at_top, 13, "at the top speed the 20 frame clip must still read as a swing")
-        self.assertGreater(20 / MAX_SPEED, 13, "the cap itself must not blur the clip")
+        # pass 166: the speed column no longer touches the clip, so it cannot blur it; it only shortens the gap
+        gaps = [row["gap"] for row in ROWS]
+        for before, after in zip(gaps, gaps[1:]):
+            self.assertLess(after, before, f"a better pick swings sooner: {gaps}")
+        for gap in gaps:
+            self.assertGreaterEqual(gap, 0.42, "no gap may go under 0.42 s")
 
     def test_every_rung_borrows_one_of_the_five_meshes_we_own(self) -> None:
         self.assertEqual(5, len(OWNED), "five meshes, one per old tier")

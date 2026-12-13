@@ -29,9 +29,9 @@ the shape. A sixth row is one line in `PickaxeJuice.PROFILES`, one line in `Pick
 
 ## The strike window
 
-`PickaxeClip` is 20 frames at 30 fps with contact at frame 7. The trail is on for frames 0 to 12, which is
+`PickaxeClip` is 33 frames at 30 fps (1.10 s) with contact at frame 12 (0.4000 s). The trail is on for frames 0 to 12, which is
 0.0000 s to 0.4000 s, and it is switched off at `0.4000 + trailLife`, so the ribbon fades over the
-follow-through and is gone before the clip ends at 0.6667 s. Outside that window `Trail.Enabled` is false, so
+the strike and the contact and is gone long before the clip ends at 1.1000 s. Outside that window `Trail.Enabled` is false, so
 nothing draws while the pickaxe is idle, walking, or down.
 
 ## The switch

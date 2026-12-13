@@ -29,7 +29,7 @@ A script cannot write `MeshPart.MeshId` here ("lacking capability NotAccessible"
 ## The swing animation: answered, do not retry
 
 The swing is our own clip, `Shared/PickaxeClip` in `projects/hidden-gems-beta/src`: five keys at 30 fps
-(0, 4, 7, 12, 20), the contact on frame 7 (0.2333 s), played at `Action2`.
+(0, 6, 12, 20, 33) over 1.10 s, the contact on frame 12 (0.4000 s), played at `Action2`.
 
 It was uploaded as Animation asset **74454413073147** and read back with **0 keyframes**. The owner
 asked for exactly one more try through Studio, and then a stop. On 13 Dec 2026 the retry was built

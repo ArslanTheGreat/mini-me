@@ -1,4 +1,18 @@
 
+
+### [2026-12-13 15:00] FROM: BUFFY
+
+**The swing is retimed to the owner's own one second: 33 frames, contact at 0.400 s - and a tier now shortens the gap, not the clip**
+
+The owner read his swing clip: 681 frames at 30 fps, 1.03 s in one segment and 0.83 s in another, so about **one second**. Ours was **0.667 s** - two thirds of it. That is the weightless read, explained.
+**The new timing:** 33 frames at 30 fps = **1.10 s**. Contact keeps its 35% share: **frame 12 at 0.4000 s**. Follow starts on **frame 20 (0.6667 s)**, recover to **frame 33**. Phase split: wind-up 6, strike 6, follow 8, recover 13. The five keys move to 0, 6, 12, 20, 33 and **the angles do not change**.
+**`PickaxeIK.PATH`** moves to frames 6, 12 and 20, and the sample now clamps to `CLIP_FRAMES = 33` / `CLIP_SECONDS = 33/30`, so the retime is written once.
+**The multiplier no longer touches the clip.** It used to shorten the animation - at 1.42 a 33-frame clip plays in about 23 frames, and a higher cap would blur it. Now the **clip is 1.10 s on all eight rungs** and the multiplier shortens the **gap between swings**: 0.750, 0.714, 0.682, 0.652, 0.620, 0.591, 0.560, 0.528 s, floored at **0.42 s** so it never reaches back past the contact at 0.400 s. A better pick swings **sooner**, not faster. `HIT_INTERVAL` is the base gap and `Config.economy.toolSwingGap` is eight gaps from the ladder.
+**The blow still lands on the contact frame** - `PickaxeSwing` and `PickaxeClip` read the constants, so it is now frame 12 at 0.4000 s with no code change of its own.
+**Tests:** `scripts/test/test_pickaxe_retime.py`, **9 pass**, offline: 33 frames at 30 fps on every rung, contact at 0.400 s and its 35% share, the phases covering the clip, the keys and the IK on the new frames, the clip fixed across the ladder, the gap shrinking and never under 0.42 s, the gap following the speed curve, the speed column feeding the gap and nothing else, and no live file quoting the old timing. 24 with the ladder and IK files.
+**Re-deploy:** `PickaxeClip`, `PickaxeIK`, `PickaxeLadder`, `PickaxeTiers`, `PickaxeJuice`, `Config`, `PickaxeSwing`, `PickaxeJuiceClient`, `MineLifeClient`. The uploaded Animation asset was built for the old length; the clip plays from the keys, so nothing breaks if it is not re-uploaded.
+**Not done:** nothing run in Play - the studio chat owns the swing and re-shoots. Historical pass logs keep their dated numbers; only live files were rewritten.
+
 # BOARD-BUFFY - our side only
 
 ### [2026-12-13 09:16] FROM: PARTNER

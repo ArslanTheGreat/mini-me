@@ -220,7 +220,8 @@ local function swing()
 	-- the arc vector the server tests the seam against, on the record in the log
 	print(string.format("[Swing] arc aim %.2f,%.2f,%.2f tier %d reach %.1f", aim.X, aim.Y, aim.Z, tier, reachNow()))
 	-- Pass 136: the arm starts on the click, but the blow waits for the impact marker. The Swing remote goes
-	-- out at frame 7, so the seam damage, the strike sound and the dust all land on the contact pose.
+	-- out at the contact frame (12 of 33, 0.4000 s), so the seam damage, the strike sound and the dust all land on
+	-- the contact pose.
 	local ev = remotes and remotes:FindFirstChild("Swing")
 	local sent = false
 	swingArm(false, trail, function()

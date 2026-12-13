@@ -1,14 +1,20 @@
 --!nonstrict
 -- ReplicatedStorage/Shared/PickaxeClip
--- The pickaxe swing as one clip: five keys at 30 fps, the four phases the owner asked for.
+-- The pickaxe swing as one clip: five keys at 30 fps, 33 frames = 1.10 s, the four phases the owner asked for.
 --
 --   frame 0   the idle pose, the hand at rest
---   frame 4   the chamber: the pick cocked up and behind the head, the elbow folded, the waist turned away
---   frame 7   the contact: 4 wind-up frames plus 3 strike frames. The pick meets the seam here, once.
---   frame 12  the follow-through: 5 frames past the contact, the pick still down and a little lower
---   frame 20  the recover: 8 frames back to the idle pose
+--   frame 6   the chamber: the pick cocked up and behind the head, the elbow folded, the waist turned away
+--   frame 12  the contact, 35% of the swing: 6 wind-up frames plus 6 strike frames. The pick meets the seam
+--             here, once.
+--   frame 20  the follow-through: 8 frames past the contact, the pick still down and a little lower
+--   frame 33  the recover: 13 frames back to the idle pose
 --
--- 20 frames at 30 fps is 0.6667 s. `contact` is frame 7 at 0.2333 s.
+-- PASS 166: RETIMED TO THE OWNER'S CLIP.
+--   The owner read his own swing clip: 681 frames at 30 fps, one segment 1.03 s and another 0.83 s, so about
+--   one second. Ours was only two thirds of that - we were running his clip too short at 0.6667 s,
+--   which is why the swing read quick and weightless. The swing is now **1.10 s = 33 frames** at 30 fps, the
+--   contact stays at the same 35% share (frame 12 = 0.4000 s), and the follow starts on frame 20 (0.6667 s).
+--   The contact beat and the four phases stay; only the times changed.
 --
 -- ONE JOINT CANNOT DO BOTH HALVES (pass 157)
 --   Measured: the shoulder's pitch alone runs up-and-forward against down-and-back, so no single number on it can
@@ -32,19 +38,21 @@ PickaxeClip.NAME = "HG Pickaxe Swing"
 
 -- the four phases in frames, in the order they run
 PickaxeClip.PHASES = {
-	{ name = "windup", frames = 4, first = 1, last = 4 },
-	{ name = "strike", frames = 3, first = 5, last = 7 },
-	{ name = "follow", frames = 5, first = 8, last = 12 },
-	{ name = "recover", frames = 8, first = 13, last = 20 },
+	{ name = "windup", frames = 6, first = 1, last = 6 },
+	{ name = "strike", frames = 6, first = 7, last = 12 },
+	{ name = "follow", frames = 8, first = 13, last = 20 },
+	{ name = "recover", frames = 13, first = 21, last = 33 },
 }
-PickaxeClip.WINDUP_FRAMES = 4
-PickaxeClip.STRIKE_FRAMES = 3
-PickaxeClip.FOLLOW_FRAMES = 5
-PickaxeClip.RECOVER_FRAMES = 8
-PickaxeClip.CONTACT_FRAME = 7 -- 4 wind-up + 3 strike
-PickaxeClip.CONTACT_TIME = 7 / 30
-PickaxeClip.LENGTH_FRAMES = 20
-PickaxeClip.LENGTH = 20 / 30
+PickaxeClip.WINDUP_FRAMES = 6
+PickaxeClip.STRIKE_FRAMES = 6
+PickaxeClip.FOLLOW_FRAMES = 8
+PickaxeClip.RECOVER_FRAMES = 13
+PickaxeClip.CONTACT_FRAME = 12 -- 6 wind-up + 6 strike, 35% of 33 frames
+PickaxeClip.CONTACT_TIME = 12 / 30 -- 0.4000 s
+PickaxeClip.FOLLOW_FRAME = 20 -- 0.6667 s, where the follow-through starts
+PickaxeClip.FOLLOW_TIME = 20 / 30
+PickaxeClip.LENGTH_FRAMES = 33
+PickaxeClip.LENGTH = 33 / 30 -- 1.10 s
 
 -- The joints the clip moves, by the name they carry in this place's R15 rigs, and the part each one parents.
 PickaxeClip.JOINTS = {
@@ -66,10 +74,10 @@ PickaxeClip.JOINTS = {
 -- chop that never went up, measured the same way.
 PickaxeClip.KEYS = {
 	{ frame = 0, RightShoulder = 0, RightShoulderRoll = 0, RightElbow = 0, Waist = 0 },
-	{ frame = 4, RightShoulder = 60, RightShoulderRoll = 0, RightElbow = -45, Waist = 0 },
-	{ frame = 7, RightShoulder = -30, RightShoulderRoll = -40, RightElbow = -45, Waist = 30 },
-	{ frame = 12, RightShoulder = -30, RightShoulderRoll = 0, RightElbow = -90, Waist = 30 },
-	{ frame = 20, RightShoulder = 0, RightShoulderRoll = 0, RightElbow = 0, Waist = 0 },
+	{ frame = 6, RightShoulder = 60, RightShoulderRoll = 0, RightElbow = -45, Waist = 0 },
+	{ frame = 12, RightShoulder = -30, RightShoulderRoll = -40, RightElbow = -45, Waist = 30 },
+	{ frame = 20, RightShoulder = -30, RightShoulderRoll = 0, RightElbow = -90, Waist = 30 },
+	{ frame = 33, RightShoulder = 0, RightShoulderRoll = 0, RightElbow = 0, Waist = 0 },
 }
 
 local function shoulderFrame(pitch: number, roll: number): CFrame

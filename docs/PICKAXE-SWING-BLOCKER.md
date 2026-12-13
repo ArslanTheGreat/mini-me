@@ -14,7 +14,7 @@ Measured in Play on the BETA character (`--dm Client`, then again on `--dm Serve
   `#Animator:GetPlayingAnimationTracks() == 0`), writing `RightShoulder.Transform = CFrame.Angles(90°, 0, 0)`
   gives: **write kept = false, hand moved 0.02 studs**. The Animator puts its own value back.
 - Consequence: `PickaxeSwing`'s authored-keys path (`joint.Transform = base * target` in PreSimulation) cannot
-  move this rig. The client still reports `HG_SwingSource = "authored keys, 5 of them, frame 7"` on a click, so
+  move this rig. The client still reports `HG_SwingSource` with the contact frame number on a click, so
   the path runs and prints - it just has no effect on the pose.
 
 ## What the owner actually sees
@@ -49,7 +49,7 @@ with the root's LookVector, `up` is over the root, and the blade is the wide hea
 | key | pass-156 keys (in BETA v406) | searched target table |
 | --- | --- | --- |
 | frame 4 chamber | -1.54 ahead, -0.32 up | -1.01 ahead, +2.52 up |
-| frame 7 contact | +1.40 ahead, +0.41 up | +2.23 ahead, +0.44 up |
+| the contact pose | +1.40 ahead, +0.41 up | +2.23 ahead, +0.44 up |
 | frame 12 follow | +1.43 ahead, +0.23 up | +2.60 ahead, -0.44 up |
 
 The target table is `105/40/-120/-40`, `15/20/-90/20`, `30/-20/-120/20` (pitch, roll, elbow, waist). It meets
@@ -81,7 +81,7 @@ baseline, not the joint.
 
 **Route B - a real asset from inside Studio.**
 `AssetService:CreateAssetAsync(kfs, Enum.AssetType.Animation, {Name = "HG Pickaxe Swing", Description = "20
-frames, contact at frame 7"})` answers **"CreateAssetAsync and CreateAssetVersionAsync are not available yet"**.
+frames, contact at the 35% mark"})` answers **"CreateAssetAsync and CreateAssetVersionAsync are not available yet"**.
 Route stopped there, as instructed.
 
 **Route C - a second joint chain - works.** Three `Motor6D`s beside the constraints: `HGShoulderMotor`

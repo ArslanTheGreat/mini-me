@@ -9,7 +9,7 @@
 --   owns those and this file only reads them.
 --
 -- WHY THE WINDOW IS FRAMES
---   The swing is `Shared/PickaxeClip`: 20 frames at 30 fps, contact at frame 7. The trail is on for frames 0
+--   The swing is `Shared/PickaxeClip`: 33 frames at 30 fps (1.10 s), contact at frame 12 (0.4000 s). The trail is on for frames 0
 --   to 12 (0 to 0.4000 s) and off after that, so it never draws while the pickaxe is idle, walking or down.
 --
 -- THE LADDER
@@ -34,7 +34,7 @@ PickaxeJuice.CONFIG = {
 	numbers = true,
 	banner = true,
 
-	-- the strike window, in frames of the 20-frame clip: contact is frame 7
+	-- the strike window, in frames of the 33-frame clip: contact is frame 12 (0.4000 s)
 	trailFromFrame = 0,
 	trailToFrame = 12,
 

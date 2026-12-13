@@ -41,9 +41,11 @@ Three things were true of all five:
 before, so each pick is a session's work and never a wall, and Glimmer climbs faster than Shards because it comes only
 from cut seam cores - which keeps the top of the ladder tied to the loop the owner wants run.
 
-**Why the speed curve is shaped this way:** a better pick is faster, slowly - 1.00 to 1.42. The swing is 20 frames at
-30 fps, so at 1.42 it plays in under 14 frames and still reads as a swing; the cap is 1.50, which is 13 frames, and no
-pick may go past it.
+**Why the speed curve is shaped this way:** pass 166 split what the multiplier was doing. **The clip is fixed at
+1.10 s (33 frames at 30 fps) on every rung** - a better pick must not make the animation shorter, or it goes floaty
+with a new coat of paint. The multiplier now shortens the **gap between swings** instead, 0.750 s at wood to 0.528 s
+at uranium, so a better pick swings **sooner**, not faster, and the gap never drops under 0.42 s, which is past the
+contact at 0.400 s.
 
 ## What replaced what in the juice profiles
 

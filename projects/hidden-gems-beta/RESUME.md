@@ -48,7 +48,7 @@ log says **2 buried lanterns taken out**, 0 lights left in either box.
 
 **Dust and sound on the contact frame.** Unchanged from pass 137 and checked again: one strike on
 `Seam_dark_3` took it from `MineStr` 2 to 3, stage 3, and `MineAir` went `emits` 3 to 4 and
-`played` 3 to 4 in the same call. The client fires that call from the impact frame (7, 0.2333 s).
+`played` 3 to 4 in the same call. The client fires that call from the impact frame (12 of 33, 0.4000 s).
 
 **What this pass could not show.** The only capture path in this Studio renders with its own
 fixed light: setting the client's `Brightness` to 0 and its `ClockTime` to 0 changed a capture by

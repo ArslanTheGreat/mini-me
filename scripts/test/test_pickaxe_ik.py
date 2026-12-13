@@ -65,29 +65,29 @@ class ArcTest(unittest.TestCase):
 
     def test_the_chamber_is_up_and_behind(self) -> None:
         rows = self.rows()
-        self.assertIn(4, rows, "the clip has no chamber row")
-        x, y, z, ax, ay, az = rows[4]
+        self.assertIn(6, rows, "the clip has no chamber row")
+        x, y, z, ax, ay, az = rows[6]
         self.assertGreater(y, 1.0, "the chamber hand is not above the root")
         self.assertGreater(z, 0.0, "the chamber hand is not behind the root")
         self.assertGreater(ay, 0.0, "the chamber blade does not point up")
 
     def test_the_contact_is_forward_and_low(self) -> None:
         rows = self.rows()
-        self.assertIn(7, rows, "the clip has no contact row")
-        x, y, z, ax, ay, az = rows[7]
+        self.assertIn(12, rows, "the clip has no contact row")
+        x, y, z, ax, ay, az = rows[12]
         self.assertLess(z, -1.0, "the contact hand is not in front of the root")
         self.assertLess(ay, 0.0, "the contact blade does not point down")
 
     def test_the_follow_is_lower_than_the_contact(self) -> None:
         rows = self.rows()
-        self.assertIn(12, rows, "the clip has no follow row")
-        self.assertLess(rows[12][1], rows[7][1], "the follow hand is not lower than the contact hand")
+        self.assertIn(20, rows, "the clip has no follow row")
+        self.assertLess(rows[20][1], rows[12][1], "the follow hand is not lower than the contact hand")
 
-    def test_the_clip_is_still_twenty_frames_at_thirty(self) -> None:
+    def test_the_clip_is_thirty_three_frames_at_thirty(self) -> None:
         block = text(CLIP)
         self.assertIn("PickaxeClip.FPS = 30", block, "the clip is not at 30 fps")
-        self.assertIn("PickaxeClip.LENGTH_FRAMES = 20", block, "the clip is not 20 frames")
-        self.assertIn("PickaxeClip.CONTACT_FRAME = 7", block, "the contact is no longer frame 7")
+        self.assertIn("PickaxeClip.LENGTH_FRAMES = 33", block, "the clip is not 33 frames")
+        self.assertIn("PickaxeClip.CONTACT_FRAME = 12", block, "the contact is no longer frame 12")
 
 
 if __name__ == "__main__":

@@ -17,7 +17,8 @@ local PickaxeTiers = {}
 
 PickaxeTiers.animations = {
 	idle = 0, -- the character's own idle clip owns this
-	swing = 74454413073147, -- the uploaded Animation asset: 20 frames at 30 fps, authored by scripts/pickaxe_swing_clip.py
+	swing = 74454413073147, -- the uploaded Animation asset built by scripts/pickaxe_swing_clip.py; retimed on pass
+	-- 166 to 33 frames at 30 fps (1.10 s), so the asset itself must be re-uploaded by the studio chat
 	breaking = 74454413073147, -- the same clip; a break blow reads its weight from the seam, not a second clip
 	coreCut = 0, -- the core cut keeps the 2.00 s key track in PickaxeSwing
 }
@@ -59,7 +60,10 @@ for i, row in ipairs(Ladder.rows) do
 		-- the ladder's own numbers, so nothing writes a price or a glow twice
 		price = row.price,
 		glimmer = row.glimmer,
+		-- the speed column now feeds the gap only; the clip is the same 1.10 s on every rung
 		speed = math.min(Ladder.MAX_SPEED, row.speed),
+		gap = Ladder.gapFor(i),
+		clip = Ladder.CLIP_SECONDS,
 		glow = row.glow,
 		borrow = row.borrow,
 		borrowMesh = Ladder.OWNED_MESHES[row.borrow],
@@ -71,8 +75,10 @@ end
 -- fit reads the loaded Handle and calls ScaleTo, so the shape is never stretched unevenly.
 PickaxeTiers.TARGET_STUDS = 3.3
 
--- one swing every 0.4 s: the break rhythm in ORE-DROPS.md
-PickaxeTiers.HIT_INTERVAL = 0.4
+-- Pass 166: the clip is 33 frames at 30 fps (1.10 s), the same on every tier. `HIT_INTERVAL` is now the BASE gap
+-- between swings, and a tier shortens it through `tier.gap`; it never goes under Ladder.GAP_MIN (0.42 s), which is
+-- past the contact at 0.400 s, so two strikes never overlap.
+PickaxeTiers.HIT_INTERVAL = Ladder.GAP_BASE
 PickaxeTiers.SEAM_HITS = 3
 PickaxeTiers.CORE_CUT_SECONDS = 2.0
 

@@ -1,5 +1,6 @@
 --!nonstrict
 -- ReplicatedStorage/Shared/PickaxeIK
+-- Pass 166: the swing is 33 frames at 30 fps (1.10 s), contact frame 12 at 0.4000 s.
 -- Pass 160: the swing drives the arm with `IKControl`, the route Roblox documents for posing a limb toward a
 -- goal point, and the one it says "seamlessly bridges with the new joint upgrade".
 --
@@ -19,10 +20,9 @@
 --
 -- THE PATH
 --   `PATH` is the hand's own path in the root's frame, one row per clip key, and the aim is the direction the
---   blade points. Frames 0 and 20 are the pose the rig stood in when the swing started, measured at attach, so
---   the arm neither jumps when the target appears nor when it goes. Frames 4, 7 and 12 are the chamber, the
---   contact and the follow, and they are the numbers the owner asked for: cocked up and behind the shoulder,
---   then down and in front, then a little lower.
+--   blade points. Frames 0 and 33 are the pose the rig stood in when the swing started, measured at attach, so
+--   the arm neither jumps when the target appears nor when it goes. Frames 6, 12 and 20 are the chamber, the
+--   contact and the follow, retimed on pass 166 to the clip's 1.10 s: the contact is 35% of the swing, 0.4000 s.
 --
 -- NO ORPHANS
 --   `clear` destroys the target, the attachment and the control, whatever state the swing was in, and it is
@@ -36,12 +36,17 @@ PickaxeIK.TARGET_NAME = "HG_IKTarget"
 PickaxeIK.CONTROL_NAME = "HG_IKControl"
 
 -- frame, hand position in the root's frame, and the direction the blade points in the root's frame.
+-- Frames 6 / 12 / 20 are the retimed chamber, contact and follow (pass 166: 33 frames, 1.10 s).
 -- -Z is forward, +Y is up, +X is the character's right.
 PickaxeIK.PATH = {
-	{ frame = 4, pos = Vector3.new(0.75, 1.55, 0.85), aim = Vector3.new(0, 1, 0.55) }, -- chamber: up and behind
-	{ frame = 7, pos = Vector3.new(0.55, -0.30, -1.55), aim = Vector3.new(0, -0.75, -1) }, -- contact: low, forward
-	{ frame = 12, pos = Vector3.new(0.45, -0.70, -1.15), aim = Vector3.new(0, -1, -0.35) }, -- follow: lower still
+	{ frame = 6, pos = Vector3.new(0.75, 1.55, 0.85), aim = Vector3.new(0, 1, 0.55) }, -- chamber: up and behind
+	{ frame = 12, pos = Vector3.new(0.55, -0.30, -1.55), aim = Vector3.new(0, -0.75, -1) }, -- contact: low, forward
+	{ frame = 20, pos = Vector3.new(0.45, -0.70, -1.15), aim = Vector3.new(0, -1, -0.35) }, -- follow: lower still
 }
+
+-- The clip's own length, so the retime is written once: 33 frames at 30 fps is 1.10 s.
+PickaxeIK.CLIP_FRAMES = 33
+PickaxeIK.CLIP_SECONDS = 33 / 30
 
 local states = {}
 PickaxeIK.states = states
@@ -71,7 +76,7 @@ end
 
 -- The hand's place and the blade's aim at a moment of the clip, in the root's frame. Pure numbers, no instances.
 function PickaxeIK.sample(time: number, restPos: Vector3, restAim: Vector3, out)
-	local t = math.clamp(time, 0, 20 / 30)
+	local t = math.clamp(time, 0, PickaxeIK.CLIP_SECONDS)
 	local rows = PickaxeIK.PATH
 	local first = rows[1]
 	local last = rows[#rows]
@@ -81,7 +86,7 @@ function PickaxeIK.sample(time: number, restPos: Vector3, restAim: Vector3, out)
 		pos = restPos:Lerp(first.pos, k)
 		aim = restAim:Lerp(first.aim, k)
 	elseif t >= last.frame / 30 then
-		local k = smooth(math.clamp((t - last.frame / 30) / ((20 - last.frame) / 30), 0, 1))
+		local k = smooth(math.clamp((t - last.frame / 30) / ((PickaxeIK.CLIP_FRAMES - last.frame) / 30), 0, 1))
 		pos = last.pos:Lerp(restPos, k)
 		aim = last.aim:Lerp(restAim, k)
 	else

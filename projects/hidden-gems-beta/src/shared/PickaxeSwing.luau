@@ -5,7 +5,7 @@
 -- WHAT CHANGED FROM PASS 140
 --   Pass 140 built the arc as a table of numbers and wrote the shoulder's Transform itself. That is a
 --   procedural offset, not an animation. The clip is now a real KeyframeSequence with five keys (0, 4, 7, 12,
---   20 at 30 fps), uploaded as Animation asset 74454413073147 and recorded in ASSET-IDS.md, and the client
+--   33 at 30 fps, retimed on pass 166), uploaded as Animation asset 74454413073147 and recorded in ASSET-IDS.md, and the client
 --   loads it with the Animator at `Enum.AnimationPriority.Action2` - above the character's own idle and walk,
 --   below nothing else.
 --
@@ -18,7 +18,8 @@
 --   which one ran, so nobody has to guess which they are looking at.
 --
 -- THE BLOW LANDS ON THE CONTACT FRAME
---   Damage, dust and sound are one call, fired once, when the clip's clock first reaches frame 7 (0.2333 s):
+--   Damage, dust and sound are one call, fired once, when the clip's clock first reaches contact, frame 12 of 33
+--   (0.4000 s), 35% into the 1.10 s swing:
 --   the end of the 3 strike frames that follow the 4 wind-up frames. Not on the click, not at the end.
 --
 -- THE TOOL CANNOT FLOAT OR LAG

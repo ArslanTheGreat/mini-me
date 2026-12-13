@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Write the pickaxe swing as a Roblox KeyframeSequence (.rbxmx), the file the Assets API uploads.
 
-The clip is ours, authored here, at 30 fps: wind-up 4 frames, strike 3 (contact on frame 7),
-follow-through 5 (to frame 12), recover 8 (to frame 20). 20 frames = 0.6667 s.
+The clip is ours, authored here, at 30 fps: wind-up 6 frames, strike 6 (contact on frame 12),
+follow-through 8 (to frame 20), recover 13 (to frame 33). 33 frames = 1.1000 s - pass 166 retimed it to the
+owner's own swing, which reads about one second; the old build was 0.6667 s, two thirds of that. Contact stays at
+the same 35% share of the swing, frame 12 at 0.4000 s.
 
 The clip is a full R15 skeleton, the way Studio writes one: every part carries a pose, the bones
 nest from `HumanoidRootPart` down through `LowerTorso` -> `UpperTorso` -> arms, and the parts we do
@@ -34,7 +36,7 @@ KEYS = [
     (4, {"RightUpperArm": ("x", 74), "RightLowerArm": ("x", 18), "UpperTorso": ("y", -7)}),
     (7, {"RightUpperArm": ("x", -84), "RightLowerArm": ("x", -5), "UpperTorso": ("y", 9)}),
     (12, {"RightUpperArm": ("x", -92), "RightLowerArm": ("x", -5), "UpperTorso": ("y", 9)}),
-    (20, {}),
+    (33, {}),
 ]
 
 # The R15 hierarchy Studio writes: part name -> children.

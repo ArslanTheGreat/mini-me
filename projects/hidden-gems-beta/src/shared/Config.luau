@@ -179,9 +179,11 @@ Config.economy = {
 	claimTrickleCap = 12,
 	-- claimOfflineCapHours: the offline crew banks at most this many hours. Existing 8.
 	claimOfflineCapHours = 8,
-	-- toolSwingGap: seconds between swings. ORE-DROPS.md sets the hit rhythm at one hit every 0.4 s,
-	-- so every pick swings on that beat; a better pick still lands the power blow.
-	toolSwingGap = { 0.4, 0.4, 0.4, 0.4, 0.4 },
+	-- toolSwingGap: seconds between swings, per pick level, read from Shared/PickaxeLadder. Pass 166: the clip is
+	-- the same 1.10 s on every tier, so a better pick swings sooner, not faster; the gap shortens from 0.750 s at
+	-- wood to 0.528 s at uranium and never drops under GAP_MIN 0.42 s, past the contact at 0.400 s.
+	toolSwingGap = { PickaxeLadder.gapFor(1), PickaxeLadder.gapFor(2), PickaxeLadder.gapFor(3), PickaxeLadder.gapFor(4),
+		PickaxeLadder.gapFor(5), PickaxeLadder.gapFor(6), PickaxeLadder.gapFor(7), PickaxeLadder.gapFor(8) },
 
 	-- PROPOSED: Shards for cutting a core, by tier 1..5 and grade I..V.
 	-- Read as shardPerCut[tier][gradeName]. Nothing cuts cores yet; CuttingService will read this.

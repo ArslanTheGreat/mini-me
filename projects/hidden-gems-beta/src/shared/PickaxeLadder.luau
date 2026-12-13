@@ -25,10 +25,12 @@
 --   session's work each, and the last three are a goal you aim at. Glimmer climbs faster than Shards, because it
 --   comes only from cut seam cores, so the top of the ladder is gated by the loop the owner wants players to run.
 --
--- THE SPEED CURVE
---   A better pick is faster, slowly: 1.00, 1.05, 1.10, 1.15, 1.21, 1.27, 1.34, 1.42. The swing is 20 frames at
---   30 fps, so 1.42 is under 14 frames and still reads as a swing rather than a blur. The cap is 1.50: no pick may
---   play the clip in fewer than 13 frames.
+-- THE CLIP IS FIXED, THE GAP SHORTENS (pass 166)
+--   Every pick plays the SAME clip: 1.10 s, 33 frames at 30 fps, contact on frame 12 at 0.4000 s. The speed column
+--   no longer shortens the animation - a better pick must not make the swing shorter, or it goes floaty with a new
+--   coat of paint. The speed column now feeds the gap between swings and nothing else: `gap` shortens as the pick
+--   rises, 0.750 s at wood to 0.528 s at uranium, so a better pick swings SOONER, not faster. The gap never goes
+--   under `GAP_MIN` 0.42 s, which is past the contact at 0.400 s, so two swings can never overlap the strike.
 
 local PickaxeLadder = {}
 
@@ -46,19 +48,27 @@ PickaxeLadder.ACTIVE_MESH = 90558398660798
 PickaxeLadder.ACTIVE_MESHPART = 135832411190704
 
 PickaxeLadder.MAX_SPEED = 1.5
+-- the clip every pick plays, fixed: 33 frames at 30 fps
+PickaxeLadder.CLIP_FRAMES = 33
+PickaxeLadder.CLIP_SECONDS = 33 / 30
+PickaxeLadder.CONTACT_FRAME = 12
+PickaxeLadder.CONTACT_SECONDS = 12 / 30
+-- the gap between swings: the base at wood, the floor no pick may pass
+PickaxeLadder.GAP_BASE = 0.750
+PickaxeLadder.GAP_MIN = 0.42
 PickaxeLadder.MAX_TIER = 8
 
 -- The ladder, first row first. `pick` is the level `BETA_Pick` carries, and it is the row number.
 -- `borrow` is which of the five owned meshes this tier means until the owner's own model arrives.
 PickaxeLadder.rows = {
-	{ key = "wood", name = "Wood Pickaxe", price = 0, glimmer = 0, speed = 1.00, glow = { 228, 178, 106 }, borrow = "starter" },
-	{ key = "stone", name = "Stone Pickaxe", price = 250, glimmer = 20, speed = 1.05, glow = { 168, 176, 168 }, borrow = "starter" },
-	{ key = "copper", name = "Copper Pickaxe", price = 650, glimmer = 45, speed = 1.10, glow = { 214, 132, 74 }, borrow = "steel" },
-	{ key = "iron", name = "Iron Pickaxe", price = 1600, glimmer = 100, speed = 1.15, glow = { 138, 206, 120 }, borrow = "steel" },
-	{ key = "gold", name = "Gold Pickaxe", price = 3800, glimmer = 220, speed = 1.21, glow = { 246, 206, 96 }, borrow = "titanium" },
-	{ key = "crystal", name = "Crystal Pickaxe", price = 9000, glimmer = 480, speed = 1.27, glow = { 78, 224, 230 }, borrow = "titanium" },
-	{ key = "obsidian", name = "Obsidian Pickaxe", price = 21000, glimmer = 1000, speed = 1.34, glow = { 176, 132, 242 }, borrow = "obsidian" },
-	{ key = "uranium", name = "Uranium Pickaxe", price = 48000, glimmer = 2100, speed = 1.42, glow = { 255, 255, 255 }, borrow = "void" },
+	{ key = "wood", name = "Wood Pickaxe", price = 0, glimmer = 0, speed = 1.00, gap = 0.750, glow = { 228, 178, 106 }, borrow = "starter" },
+	{ key = "stone", name = "Stone Pickaxe", price = 250, glimmer = 20, speed = 1.05, gap = 0.714, glow = { 168, 176, 168 }, borrow = "starter" },
+	{ key = "copper", name = "Copper Pickaxe", price = 650, glimmer = 45, speed = 1.10, gap = 0.682, glow = { 214, 132, 74 }, borrow = "steel" },
+	{ key = "iron", name = "Iron Pickaxe", price = 1600, glimmer = 100, speed = 1.15, gap = 0.652, glow = { 138, 206, 120 }, borrow = "steel" },
+	{ key = "gold", name = "Gold Pickaxe", price = 3800, glimmer = 220, speed = 1.21, gap = 0.620, glow = { 246, 206, 96 }, borrow = "titanium" },
+	{ key = "crystal", name = "Crystal Pickaxe", price = 9000, glimmer = 480, speed = 1.27, gap = 0.591, glow = { 78, 224, 230 }, borrow = "titanium" },
+	{ key = "obsidian", name = "Obsidian Pickaxe", price = 21000, glimmer = 1000, speed = 1.34, gap = 0.560, glow = { 176, 132, 242 }, borrow = "obsidian" },
+	{ key = "uranium", name = "Uranium Pickaxe", price = 48000, glimmer = 2100, speed = 1.42, gap = 0.528, glow = { 255, 255, 255 }, borrow = "void" },
 }
 
 -- The keys in order, which is the order `BETA_Pick` counts in.
@@ -90,10 +100,21 @@ function PickaxeLadder.meshFor(key: string): number?
 	return row and PickaxeLadder.OWNED_MESHES[row.borrow] or nil
 end
 
--- The swing speed multiplier for a pick level, capped so the clip never reads as a blur.
+-- The speed multiplier for a pick level. It is a gap factor: the clip length never changes.
 function PickaxeLadder.speedFor(pick: number): number
 	local row = PickaxeLadder.row(pick)
 	return math.min(PickaxeLadder.MAX_SPEED, row.speed)
+end
+
+-- Seconds between two swings for a pick level, never under the floor, so the strikes never overlap.
+function PickaxeLadder.gapFor(pick: number): number
+	local row = PickaxeLadder.row(pick)
+	return math.max(PickaxeLadder.GAP_MIN, math.min(PickaxeLadder.GAP_BASE, row.gap))
+end
+
+-- The clip length for every rung: the same number, whatever the pick.
+function PickaxeLadder.clipFor(_pick: number): number
+	return PickaxeLadder.CLIP_SECONDS
 end
 
 -- The prices as `Config.economy.pickPrice` wants them: [1] = { shards, glimmer }, first row free.
