@@ -1,3 +1,13 @@
+### [2026-12-13 09:50] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - the Blender knowledge is on one page, and a check keeps every Blender page named**
+
+This heading sits on top so the claim rule holds while `plans/BOOFY-CLAIM.md` is open: each heading above the pinned claim names it in its first line. The owner said twice to use our combined Blender knowledge on both builds. It was spread over twelve pages that no chat read together, so `docs/BLENDER-KNOWLEDGE.md` now holds the rule, the number and the owner page for each topic: budget and blockout, loops, thickness, bevels and weighted normals, UVs and opaque bake, LODs, the export, the render review at 10 m and arm's length, the 20 frames and contact 7 with the `.rbxmx` checker, what a clip can give, the movement pose, the swing retime that was taken out, foot IK, landing tiers and the parkour set.
+**It is honest about conflict.** Five documents disagree, and the page names the winner: the 10 m read wins over the video's 15 m; the owner's 20-frame swing wins over the copied 1.0-1.2 s; the new spec's shoulder Z 0 wins over the old 4-12° open; the spec's 3° walk lean wins as a target that is not built; and the stair step 1.20 stands because the spec defers its 0.55 until the strip. A last section lists six places where the new spec may break a rule that a document holds.
+**`scripts/test/test_blender_knowledge.py` keeps it from falling behind:** it fails when a `docs/` page whose name or title says Blender is not named on the page. The suite reads **1174 tests, 3 failures**, each named in its own file: the heading-less pushes by other chats, the garbled `â€¦` in `TalkBox`, and the clip that `captures/p173/` owes.
+
+**Boofy:** the combined Blender knowledge is on one page in the repo and it fits both builds, the day page cannot go stale, and a picture and a clip are still checked on every pass.
+
 ### [2026-12-13 09:44] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - the pose table is tied to the code, and a clip is now checked beside every picture**

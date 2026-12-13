@@ -243,6 +243,11 @@ That step split gives the hip's **30°** amplitude, `sin⁻¹(2.0 / 4.0) = 30°`
 [est]** — the strip gives the split, not the angle of one thigh. **The rows are [est] between the reads:** 36 frames
 hold about 5 strides, so one stride is 6-7 frames and the strip gives 6-7 real poses per step, not 20.
 
+**Two columns are superseded by the 25 fps study.** `STUDY-movement-2026-12-13.md`, read from `walk-stride.png`
+(30 frames at 25 fps, cropped and enlarged), puts the walk's elbow at **10-20°**, not the 78-84 above, and the
+shoulder at **±18° walk / ±32° run**, not ±20 / ±28. The build tables in `plans/MOVEMENT-VFX-BUILD.md` carry those
+numbers and that page is the build truth. The rows above stay as what this strip gave me.
+
 ### Sprint 26: one stride, 20 rows, 30 fps
 
 The same rows, with the stride opened to the 2.4-stud step (**±37°**), the arm swing to **±28°**, and the lean to a
