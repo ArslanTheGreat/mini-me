@@ -42,7 +42,8 @@ hud.Parent = gui
 local notice = Instance.new("TextLabel")
 notice.Name = "NoPick"
 notice.AnchorPoint = Vector2.new(0.5, 1)
-notice.Position = UDim2.new(0.5, 0, 1, -96)
+	-- 168 px up, clear of the PARTY and MAP row: at 96 it sat on top of both.
+	notice.Position = UDim2.new(0.5, 0, 1, -168)
 notice.Size = UDim2.fromOffset(260, 30)
 notice.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
 notice.BackgroundTransparency = 0.15

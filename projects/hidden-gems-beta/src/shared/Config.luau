@@ -40,6 +40,16 @@ Config.walkSpeed = 18
 Config.sprintSpeed = 26
 Config.boardSpeed = 34
 
+-- One body for every player (pass 171, hidden-gems/AVATAR-BODIES.md). The rig is the Studio StarterCharacter;
+-- ServerScriptService/BetaServer/BlockyBody starts the guard, turns the player's own appearance off and puts the
+-- smile on the head. Every body number the movement and the foot IK solve against lives in this row, so a change
+-- of body is one edit here. Walk 18 and sprint 26 above do not move.
+Config.BLOCKY_BODY = {
+	enabled = true,
+	hipHeight = 2.0, -- the value the shipped R15 rig carries; read once in Play and kept
+	face = "rbxasset://textures/face.png",
+}
+
 Config.picks = { 'Starter pick', 'Guild pick' }
 
 -- Dev allowance: user ids that get the dev loadout. Add a tester by adding one id here.

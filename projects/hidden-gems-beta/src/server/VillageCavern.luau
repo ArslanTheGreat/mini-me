@@ -1048,14 +1048,18 @@ function Cavern.start()
 	do
 		local beacon = Instance.new("Model")
 		beacon.Name = "Wayfinding"
+		-- These are the two sighting beams the spawn board points at: "Beam mine" (violet, the mine) and
+		-- "Beam well" (turquoise, the deep well). At 0.15 transparency with a 1.2 light and a solid neon cap
+		-- they blew out to a white bar over the spawn deck in the owner's frame, so they are turned down to
+		-- read as light: 0.62 see-through, a 0.5 light, and a cap that glows instead of a slab.
 		local function beam(name, x, y, z, colour)
-			local pillar = part(beacon, name, Vector3.new(4.2, 170, 4.2), CFrame.new(x, y + 80, z), colour, Enum.Material.SmoothPlastic, { Transparency = 0.15, CanCollide = false })
+			local pillar = part(beacon, name, Vector3.new(4.2, 170, 4.2), CFrame.new(x, y + 80, z), colour, Enum.Material.SmoothPlastic, { Transparency = 0.62, CanCollide = false })
 			local glow = Instance.new("PointLight")
-			glow.Range = 60
-			glow.Brightness = 1.2
+			glow.Range = 44
+			glow.Brightness = 0.5
 			glow.Color = colour
 			glow.Parent = pillar
-			local cap = part(beacon, name .. " cap", Vector3.new(7, 7, 7), CFrame.new(x, y + 168, z), colour, Enum.Material.Neon, { CanCollide = false })
+			local cap = part(beacon, name .. " cap", Vector3.new(7, 7, 7), CFrame.new(x, y + 168, z), colour, Enum.Material.Neon, { Transparency = 0.45, CanCollide = false })
 			-- the sun washes the neon beam out, so the name is written on it too
 			local label = Instance.new("BillboardGui")
 			label.Size = UDim2.fromOffset(320, 90)
@@ -1074,7 +1078,7 @@ function Cavern.start()
 			text.Parent = label
 			local capLight = Instance.new("PointLight")
 			capLight.Range = 90
-			capLight.Brightness = 2
+			capLight.Brightness = 0.6
 			capLight.Color = colour
 			capLight.Parent = cap
 			return pillar

@@ -448,7 +448,35 @@ RunService.RenderStepped:Connect(function()
 			end
 		end
 	end
-	nextLabel.Text = string.format("NEXT: %s %d/%d", zoneName, mined, total)
+			-- A zone with no seam yet read 0/0 on every map. Fall back to the first zone that does have seams,
+		-- and show the name alone when there is nothing to count: a goal counter must count or not be shown.
+		if total == 0 then
+			for _, m in ipairs(seamList) do
+				local tier = m:GetAttribute("Tier") or m:GetAttribute("tier")
+				if type(tier) == "string" and not m:GetAttribute("Pocket") then
+					if tier == "village" then tier = "timber" end
+					if tier ~= zoneKey then
+						zoneKey = tier
+						zoneName = if zoneKey == "timber" then "TIMBER WORKINGS" else string.upper(zoneKey)
+						mined, total = 0, 0
+						for _, n in ipairs(seamList) do
+							local t2 = n:GetAttribute("Tier") or n:GetAttribute("tier")
+							if t2 == "village" then t2 = "timber" end
+							if t2 == zoneKey and not n:GetAttribute("Pocket") then
+								total += 1
+								if n:GetAttribute("Spent") then mined += 1 end
+							end
+						end
+					end
+				end
+				if total > 0 then break end
+			end
+		end
+		if total > 0 then
+			nextLabel.Text = string.format("NEXT: %s %d/%d", zoneName, mined, total)
+		else
+			nextLabel.Text = string.format("NEXT: %s", zoneName)
+		end
 
 	local pick = player:GetAttribute("BETA_Pick")
 	if type(pick) ~= "number" then pick = 1 end

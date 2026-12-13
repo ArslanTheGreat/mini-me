@@ -229,8 +229,19 @@ task.spawn(function()
 		elseif s == "Huddle" then
 			hop = -0.06
 		end
-		-- feet on the collar, one hand on his head
-		local socket = r.CFrame * CFrame.new(1.30, 2.16, 0) * CFrame.Angles(0, math.rad(-90), 0)
+		-- Feet on the shoulder, one hand on his head. The seat is measured from the right shoulder joint in the
+		-- character's own space, so it holds for a blocky body too: no fixed height above the root. A fixed
+		-- 1.30 across and 2.16 up put her at the neck, half inside the hair, in every frame the owner saw.
+		local arm = ch:FindFirstChild("RightUpperArm")
+		local seat
+		if arm and arm:IsA("BasePart") then
+			seat = arm.CFrame * CFrame.new(0, arm.Size.Y * 0.5 + 0.10, 0)
+		else
+			local humanoid = ch:FindFirstChildOfClass("Humanoid")
+			local height = if humanoid then humanoid.HipHeight + 2.0 else 2.0
+			seat = r.CFrame * CFrame.new(0.55, height - 0.55, 0)
+		end
+		local socket = seat * CFrame.Angles(0, math.rad(-90), 0)
 		local tilt = CFrame.Angles(math.rad(lean * 30), 0, math.rad(-6 + lean * 20))
 		chibi.model:PivotTo(socket * CFrame.new(0, bob + hop, 0) * tilt)
 		-- the hand that rests on his head, unless she is cheering or waving
