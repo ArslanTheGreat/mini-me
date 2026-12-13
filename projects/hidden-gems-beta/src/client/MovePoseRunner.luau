@@ -42,6 +42,9 @@ local MovePoseRunner = {}
 --   every time, so a second loader cannot appear by accident. They play at rate 1.0: the rate is not carried by the
 --   clip any more, because a rate was over-driving a clip authored for another pose set.
 local LocomotionSet = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("LocomotionSet"))
+-- PASS 181: OUR WALK. The walk is authored in `Shared/WalkClip` and played from a `KeyframeSequence`, so it
+-- needs no asset id. The idle and the run stay on the stock clips until their own pass.
+local WalkClip = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("WalkClip"))
 
 MovePoseRunner.TRACKS = {}
 MovePoseRunner.LAST_TRY = {}
@@ -75,9 +78,14 @@ function MovePoseRunner.clips(character)
 	end
 	local tracks = {}
 	for _, name in ipairs(MovePoseRunner.CLIP_NAMES) do
-		local animation = Instance.new("Animation")
-		animation.Name = "HG_" .. name
-		animation.AnimationId = "rbxassetid://" .. tostring(LocomotionSet.IDS[name])
+		local animation
+		if name == "walk" then
+			animation = WalkClip.animation()
+		else
+			animation = Instance.new("Animation")
+			animation.Name = "HG_" .. name
+			animation.AnimationId = "rbxassetid://" .. tostring(LocomotionSet.IDS[name])
+		end
 		local ok, track = pcall(function()
 			return animator:LoadAnimation(animation)
 		end)
