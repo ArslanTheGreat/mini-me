@@ -13,6 +13,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui")
 local snipe = gui:WaitForChild("SnipeHud", 30)
+local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
 
 if not snipe then
 	return "HudButtons: no SnipeHud"
@@ -75,20 +76,8 @@ local function panelFor(name, size)
 	body.Size = UDim2.new(1, -28, 1, -84)
 	body.Parent = panel
 
-	local close = Instance.new("TextButton")
-	close.Name = "Close"
-	-- 44 x 44 in the top right corner, 6 px inside the panel edge, so a thumb can always reach it
-	close.AnchorPoint = Vector2.new(0, 0)
-	close.Position = UDim2.new(1, -50, 0, 6)
-	close.Size = UDim2.fromOffset(44, 44)
-	close.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
-	close.Font = Enum.Font.BuilderSansBold
-	close.TextSize = 12
-	close.TextScaled = false
-	close.TextColor3 = Color3.fromRGB(246, 240, 230)
-	close.Text = "CLOSE"
-	close.Parent = panel
-	corner(close, 8)
+	-- Pass 144: the one close button, 100 x 26 in the top right corner, from Shared/CloseButton
+	local close = CloseButton.make(panel)
 	close.Activated:Connect(function()
 		panel.Visible = false
 		openName = nil

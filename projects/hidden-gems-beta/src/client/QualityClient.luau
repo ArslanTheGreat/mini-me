@@ -5,9 +5,11 @@
 
 local Players = game:GetService("Players")
 local Lighting = game:GetService("Lighting")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
+local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
 local low = false
 
 local function allLights()
@@ -124,19 +126,8 @@ local function openSettings()
 	local vc = Instance.new("UICorner")
 	vc.CornerRadius = UDim.new(0, 8)
 	vc.Parent = value
-	local close = Instance.new("TextButton")
-	close.AnchorPoint = Vector2.new(0.5, 1)
-	close.Position = UDim2.new(0.5, 0, 1, -8)
-	close.Size = UDim2.fromOffset(100, 26)
-	close.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
-	close.Font = Enum.Font.GothamBold
-	close.TextSize = 13
-	close.TextColor3 = Color3.fromRGB(246, 240, 230)
-	close.Text = "CLOSE"
-	close.Parent = panel
-	local cc = Instance.new("UICorner")
-	cc.CornerRadius = UDim.new(0, 8)
-	cc.Parent = close
+	-- Pass 144: the one close button, 100 x 26 in the top right corner, from Shared/CloseButton
+	local close = CloseButton.make(panel)
 	close.Activated:Connect(function()
 		panel.Visible = false
 	end)

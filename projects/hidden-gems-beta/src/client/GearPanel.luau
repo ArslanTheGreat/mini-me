@@ -11,6 +11,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
+local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
 local remotes = ReplicatedStorage:WaitForChild("GearRemotes")
 
 local gui = Instance.new("ScreenGui")
@@ -60,17 +61,8 @@ local header = text(panel, "GIRL GEAR", 22, Color3.fromRGB(255, 240, 210), Enum.
 header.Position = UDim2.fromOffset(14, 8)
 header.Size = UDim2.fromOffset(220, 26)
 
-local close = Instance.new("TextButton")
-close.Size = UDim2.fromOffset(28, 28)
-close.Position = UDim2.new(1, -38, 0, 8)
-close.BackgroundColor3 = Color3.fromRGB(50, 44, 66)
-close.Text = "X"
-close.Font = Enum.Font.GothamBlack
-close.TextSize = 16
-close.TextColor3 = Color3.fromRGB(255, 255, 255)
-close.AutoButtonColor = false
-close.Parent = panel
-corner(close, 8)
+-- Pass 144: the one close button, 100 x 26 in the top right corner, from Shared/CloseButton
+local close = CloseButton.make(panel)
 
 -- girl tabs
 local tabs = {}

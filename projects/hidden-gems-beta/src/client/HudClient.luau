@@ -4,10 +4,12 @@
 -- bench and the Deep Well. Nothing here is a new currency: it only shows what the game already holds.
 
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui")
+local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
 
 -- Pass 123: the Roblox backpack hotbar printed raw instance names (HG_Pickaxe, Starter pick, Hoverboard)
 -- right where our own bar sits, so it is off. One row owns the bottom of the screen: ours.
@@ -241,19 +243,8 @@ local function panel(title, lines)
 	body.TextColor3 = Color3.fromRGB(214, 201, 176)
 	body.Text = table.concat(lines, "\n\n")
 	body.Parent = p
-	local close = Instance.new("TextButton")
-	close.AnchorPoint = Vector2.new(0.5, 1)
-	close.Position = UDim2.new(0.5, 0, 1, -12)
-	close.Size = UDim2.new(0, 120, 0, 34)
-	close.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
-	close.Font = Enum.Font.GothamBold
-	close.TextSize = 14
-	close.TextColor3 = Color3.fromRGB(246, 240, 230)
-	close.Text = "CLOSE"
-	close.Parent = p
-	local cc = Instance.new("UICorner")
-	cc.CornerRadius = UDim.new(0, 8)
-	cc.Parent = close
+	-- Pass 144: the one close button, 100 x 26 in the top right corner, from Shared/CloseButton
+	local close = CloseButton.make(p)
 	close.Activated:Connect(function()
 		p:Destroy()
 	end)

@@ -100,17 +100,17 @@ the town, so on a card it says "one of many", not "rare".
 
 | property | value |
 |---|---|
-| panel | **340** px wide, and it keeps 340 px on a 320 px screen, so it hangs **10 px off each side**. No `UIScale` |
+| panel | **`min(340, screen - 24)`** px wide: 340 on a normal phone, **296 px at 320 px**, 12 px clear on each side. No `UIScale` |
 | close buttons | **100 x 26**, one at the top right and one at the bottom right, each 6 px inside the panel edge |
 | row text | 16 px `BuilderSansBold` for an item name, 12 px `BuilderSans` for its count |
 | row height | **44** px minimum |
 | the gems line | 12 px, at least 4 px clear of both close buttons |
 | ways out | a close button, tap outside, Escape, the bag key again |
 
-The owner's word of 13 Dec 2026 set the bag and the close button: 340 px and **100 x 26**, not
-296 px and 44 x 44. 44 px is the floor for a grid slot a thumb taps and for the bottom bar, never
-for the close button. The measured overhang at 320 px is 10 px each side; that is the number the
-owner asked for, not a fault to fix.
+The owner's word of 13 Dec 2026 set the bag and the close button: the bag fits the screen, at most
+340 px and 12 px clear on each side, so it is **296 px at 320 px**; and the close is **100 x 26**,
+not 44 x 44. 44 px is the floor for a grid slot a thumb taps and for the bottom bar, never for the
+close button. Every panel a player closes uses the same close, from `Shared/CloseButton`.
 
 ## 7. Contrast
 

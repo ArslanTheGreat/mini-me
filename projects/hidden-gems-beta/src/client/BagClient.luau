@@ -19,19 +19,20 @@ local UserInputService = game:GetService("UserInputService")
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui")
 local OWNER_ID = 12141030203
+local HudLayout = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("HudLayout"))
+local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
 
 local snipe = gui:WaitForChild("SnipeHud", 30)
 if not snipe then
 	return "BagClient: no SnipeHud"
 end
 
--- the panel is 340 x 260 px, both close buttons are 100 x 26 at 6 px inside a corner, and every row is
--- 52 px tall (44 px is the floor), all from the owner's word of 13 Dec 2026 and docs/CARD-UI-SPEC.md
+-- the panel is min(340, screen - 24) wide and 260 px tall, both close buttons are 100 x 26 at 6 px inside a
+-- corner, and every row is 52 px tall (44 px is the floor), all from the owner's word of 13 Dec 2026 and
+-- docs/CARD-UI-SPEC.md. It fits the screen: 340 px on a normal phone, 296 px at 320 px.
 
-local PANEL_W = 340
 local PANEL_H = 260
-local CLOSE_W = 100
-local CLOSE_H = 26
+local PANEL_W = HudLayout.BAG_MAX
 
 local panel = nil
 local catcher = nil -- pass 138: the full-screen button behind the panel that closes it on an outside tap
@@ -84,6 +85,22 @@ local function slot(parent, y, label, note, action)
 	return b
 end
 
+-- Pass 144: the bag fits the screen. 340 px is the ceiling; 12 px on each side is kept, so a 320 px
+-- screen gets 296 px. The two close buttons are positioned from the panel's right edge, so they follow.
+local function fitWidth()
+	if not panel then
+		return PANEL_W
+	end
+	local camera = workspace.CurrentCamera
+	local viewport = camera and camera.ViewportSize or Vector2.new(360, 640)
+	-- Pass 144: at boot the camera can still report a tiny viewport, and the bag was built 112 px wide.
+	-- The gui's own width is the real screen, so take the larger of the two.
+	local screen = math.max(viewport.X, snipe.AbsoluteSize.X or 0)
+	PANEL_W = HudLayout.bagWidth(screen)
+	panel.Size = UDim2.fromOffset(PANEL_W, PANEL_H)
+	return PANEL_W
+end
+
 local function closeBag()
 	if panel then
 		panel.Visible = false
@@ -96,6 +113,7 @@ end
 
 local function open()
 	if panel then
+		fitWidth()
 		panel.Visible = true
 		if catcher then
 			catcher.Visible = true
@@ -137,6 +155,7 @@ local function open()
 	local st = Instance.new("UIStroke")
 	st.Color = Color3.fromRGB(186, 146, 84)
 	st.Parent = panel
+	fitWidth()
 
 	local title = Instance.new("TextLabel")
 	title.BackgroundTransparency = 1
@@ -223,27 +242,11 @@ local function open()
 	end
 
 	-- the two close buttons: 100 x 26 each, 6 px inside the panel edge, one at the top right and one at the
-	-- bottom right. 340 - 6 - 100 px across, 6 px down and 260 - 6 - 26 px down.
-	local function closeButton(name: string, y: number): TextButton
-		local b = Instance.new("TextButton")
-		b.Name = name
-		b.Position = UDim2.fromOffset(PANEL_W - 6 - CLOSE_W, y)
-		b.Size = UDim2.fromOffset(CLOSE_W, CLOSE_H)
-		b.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
-		b.Font = Enum.Font.BuilderSansBold
-		b.TextSize = 12
-		b.TextScaled = false
-		b.TextColor3 = Color3.fromRGB(245, 241, 230)
-		b.Text = "CLOSE"
-		b.Parent = panel
-		local cc = Instance.new("UICorner")
-		cc.CornerRadius = UDim.new(0, 8)
-		cc.Parent = b
-		b.Activated:Connect(closeBag)
-		return b
-	end
-	local close = closeButton("Close", 6)
-	closeButton("CloseBottom", PANEL_H - 6 - CLOSE_H)
+	-- bottom right. Both come from Shared/CloseButton, so they are the same button a player closes elsewhere.
+	local close = CloseButton.make(panel)
+	close.Activated:Connect(closeBag)
+	local closeBottom = CloseButton.make(panel, "CloseBottom", PANEL_H - CloseButton.INSET - CloseButton.H)
+	closeBottom.Activated:Connect(closeBag)
 	catcher.Activated:Connect(closeBag)
 
 	-- Escape closes the bag too, and the bag key is the only thing that opens it
@@ -274,6 +277,11 @@ local function toggle()
 end
 
 _G.HG_openBag = toggle
+
+-- a rotated screen or a window resize re-measures the width while the bag is open
+workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+	fitWidth()
+end)
 
 local bagButton = snipe:FindFirstChild("BAG", true)
 if bagButton and bagButton:IsA("TextButton") then

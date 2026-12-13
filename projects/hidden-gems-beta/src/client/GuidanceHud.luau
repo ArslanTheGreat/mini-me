@@ -5,10 +5,12 @@
 -- The marker is built on this client only, so each player sees only their own.
 
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
+local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
 
 local GOLD = Color3.fromRGB(255, 214, 120)
 local INK = Color3.fromRGB(18, 20, 26)
@@ -166,19 +168,8 @@ guideLines.Position = UDim2.fromOffset(16, 38)
 guideLines.Size = UDim2.new(1, -32, 0, 160)
 guideLines.Parent = guidePanel
 
-local guideClose = Instance.new("TextButton")
-guideClose.Name = "Close"
-guideClose.AnchorPoint = Vector2.new(0.5, 1)
-guideClose.Position = UDim2.new(0.5, 0, 1, -8)
-guideClose.Size = UDim2.fromOffset(110, 28)
-guideClose.BackgroundColor3 = Color3.fromRGB(40, 34, 26)
-guideClose.Text = "CLOSE"
-guideClose.Font = Enum.Font.GothamBold
-guideClose.TextSize = 14
-guideClose.TextColor3 = Color3.fromRGB(255, 232, 180)
-guideClose.Parent = guidePanel
-corner(guideClose, 8)
-stroke(guideClose, 1.5, GOLD)
+-- Pass 144: the one close button, 100 x 26 in the top right corner, from Shared/CloseButton
+local guideClose = CloseButton.make(guidePanel)
 
 local GUIDE_LINES = {
 	"1. Swing at a seam three times to break it.",

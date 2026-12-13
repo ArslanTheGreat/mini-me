@@ -20,6 +20,11 @@ untouched and still pin the v1 files.
 | Pickaxe mesh part (the mesh inside it) | the MeshPart in `ReplicatedStorage.ToolMeshes.starter` | `135832411190704` | 5640 | 2026-12-13 | `projects/hidden-gems/assets/cc0/grab3d/pickaxe/pickaxe.glb` |
 | Pickaxe swing (ours) | the tool animation, Action2 | `74454413073147` | 0 | 2026-12-13 | `projects/hidden-gems/assets/original/pickaxe-swing/pickaxe-swing.rbxm` |
 | Pickaxe swing retry (ours) | the one Studio retry the owner allowed; 5 keys sent, 0 read back | `02b4da28de1c9c01cd093d0417428647` | 0 | 2026-12-13 | built in Studio Edit from `Shared/PickaxeClip` |
+| Locomotion idle (Roblox R15 default) | the player's idle, all R15 | `507766388` | 0 | 2026-12-13 | Roblox default pack, used by id, Roblox Terms of Use |
+| Locomotion walk (Roblox R15 default) | the player's walk at 18 studs/s | `507777826` | 0 | 2026-12-13 | Roblox default pack, used by id, Roblox Terms of Use |
+| Locomotion run (Roblox R15 default) | the player's sprint at 26 studs/s | `507767714` | 0 | 2026-12-13 | Roblox default pack, used by id, Roblox Terms of Use |
+| Locomotion jump (Roblox R15 default) | the player's jump, one shot | `507765000` | 0 | 2026-12-13 | Roblox default pack, used by id, Roblox Terms of Use |
+| Locomotion fall (Roblox R15 default) | the player's fall, looped | `507767968` | 0 | 2026-12-13 | Roblox default pack, used by id, Roblox Terms of Use |
 
 ## Where each id is used in code
 
@@ -27,6 +32,7 @@ untouched and still pin the v1 files.
 |---|---|
 | the pickaxe mesh | `src/shared/PickaxeTiers.luau` (`PickaxeTiers.mesh`), cloned from `ReplicatedStorage.ToolMeshes.starter` by `src/shared/Pickaxe.luau` |
 | the pickaxe swing | `src/shared/PickaxeClip.luau` (`CLIP_ID`), played by `src/shared/PickaxeSwing.luau` at Action2 |
+| the five locomotion clips | `src/shared/LocomotionSet.luau` (`IDS`), played by `src/client/Locomotion.luau`, one at a time |
 | tideferry v2 | `src/shared/PickaxeTiers.luau` (`structures.tideferry.mesh`) |
 | volcanic forge v2 | `src/shared/PickaxeTiers.luau` (`structures.volcanicforge.mesh`) |
 

@@ -15,27 +15,8 @@ local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Co
 local WALK_SPEED = Config.walkSpeed or 18
 local SPRINT_SPEED = Config.sprintSpeed or 26
 
--- Pass 131: the character's own Animate script must carry the owner's R15 clips, or the arms do not swing
--- when the player walks. The default script ships the idle, jump and fall ids already; walk and run are
--- replaced here so all five match the list.
-local ANIMATE_IDS = { idle = 507766388, walk = 507777826, run = 507767714, jump = 507765000, fall = 507767968 }
-
-local function fitAnimate(character)
-	local animate = character and character:FindFirstChild("Animate")
-	if not animate then
-		return 0, "no Animate script"
-	end
-	local set = 0
-	for slot, id in pairs(ANIMATE_IDS) do
-		local holder = animate:FindFirstChild(slot)
-		local clip = holder and holder:FindFirstChildWhichIsA("Animation")
-		if clip then
-			clip.AnimationId = "rbxassetid://" .. tostring(id)
-			set += 1
-		end
-	end
-	return set, "ids set"
-end
+-- Pass 144: the clips moved to Shared/LocomotionSet and the player's own Locomotion module, which owns all
+-- five states and turns the character's Animate script off. This file is only the speed: walk 18, sprint 26.
 
 local sprinting = false
 
@@ -61,6 +42,8 @@ end
 
 local function press(on)
 	sprinting = on
+	-- Pass 144: Locomotion reads this attribute to pick the run clip, so the clip and the speed never disagree
+	player:SetAttribute("HG_Sprint", on)
 	apply()
 end
 
@@ -80,24 +63,13 @@ UserInputService.InputEnded:Connect(function(input)
 		press(false)
 	end
 end)
-player.CharacterAdded:Connect(function(character)
-	local slots, why = fitAnimate(character)
-	print(string.format("[Moves] Animate: %d slots (%s)", slots, why))
+player.CharacterAdded:Connect(function()
 	task.wait(0.6)
 	local hum = humanoid()
 	if hum then
 		hum.WalkSpeed = WALK_SPEED
 	end
 	press(false)
-end)
-
-task.defer(function()
-	local character = player.Character
-	if not character then
-		return
-	end
-	local slots, why = fitAnimate(character)
-	print(string.format("[Moves] Animate on first spawn: %d slots (%s)", slots, why))
 end)
 
 -- Pass 90: no SPRINT button, no BOARD button. On a phone the stick held at its edge for 0.4 s sprints,

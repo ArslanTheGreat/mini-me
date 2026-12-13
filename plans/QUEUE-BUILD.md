@@ -14,6 +14,7 @@ them there; this file does not copy them. Never publish a place version. A save 
 ## DONE
 
 | date | job | hash |
+| 2026-12-13 | Pass 144: the bag fits the screen and every close is one button, and the player has a real locomotion set. Bag `min(340, screen - 24)` in `HudLayout.bagWidth`, measured in a 320 px frame at 296 x 260 with both closes 100 x 26 at x 190, 6 px inside; the live bag is 340 x 260 at 2554 px. Every panel close now comes from `Shared/CloseButton` (100 x 26, top right, 6 px inside): HudButtons, GuidanceHud, GearPanel, HudClient, DeepWellClient, QualityClient and the bag's two. Locomotion: five Roblox R15 default clips (idle `507766388`, walk `507777826`, run `507767714`, jump `507765000`, fall `507767968`), one owner module, `Animate` disabled and its leftover tracks stopped. Play: ten steps 27.88 studs in 1.53 s (stride 5.58 per loop), walk 62.46 studs in 3.4 s over 11 loops (5.68 per loop), sprint 78.26 studs in 3 s at 26.00 top speed over 14 loops (5.59 per loop), jump 7.66 studs on a real Space, states jump-fall-walk. Playback rates 2.08 walk and 2.96 run from the measured foot travel (2.89 and 2.85 studs a step), so the body covers 5.68 and 5.59 studs per loop against the clip's own 5.78 and 5.70: no drift. Still: `screen_capture` and `video_capture` both return empty in this session | `PASS144` |
 | 2026-12-13 | Pass 143: the spawn bug is fixed - `CreatureLife` found creatures by `KINDS[model.Name]` and the player's character is named `Mundane_Lion`, so it froze the player's rig (`EvaluateStateMachine` false, `WalkSpeed` 0, `JumpPower` 0, root anchored, `Root` joint disabled). `belongsToPlayer()` now refuses a player's character in `collect()` and `prepareRig()`. Play: after a respawn and after a rig reset, `Running`, `WalkSpeed` 18, jump 7.2, 0 anchored parts, pickaxe in hand, walk 9.10 studs in 2 s. Swing: contact frame 7 at 0.2333 s, damage `MineStr` 0-1-2-3, 4 chips and 1 strike sound at 0.288 s; a real left click at the viewport centre gave frame 7 at 0.2417 s, and a real click with the pickaxe away gave nothing. Bag 340 x 260 at 320 px (10 px off each side), two close buttons 100 x 26, four ways out clicked for real. Animation closed: Studio retry asset `02b4da28de1c9c01cd093d0417428647`, 5 keys sent, 0 read back. Saved BETA v380 through the gate: 21,045 parts either side, 0 changed. Not published | `5017e8d` |
 | 2026-12-13 | Pass 142: the pickaxe is the imported CC0 mesh (asset `90558398660798`, mesh part `135832411190704`, 5,640 tris) cloned from `ReplicatedStorage.ToolMeshes.starter` and fitted 0.857 m -> 3.300 x 0.285 x 2.225 studs, head span 2.225. Held by a `Motor6D` `HGGrip` (RightHand -> Handle, `RightGrip` destroyed, 1 weld removed) with C1 -1.265 = -0.3833 of the length and C0 measured in Play. Swing is one 20-frame clip at 30 fps, keys 0/4/7/12/20, windup 4, strike 3, follow 5, recover 8, contact frame 7 at 0.2333 s, Action2. Four Animation uploads Approved but load 0 keyframes, so the keys are written in `PreSimulation`. Cards/bag/bar to `CARD-UI-SPEC`. Save gate: 21,045 parts, 0 removed, SAVE ACK; the save answered `NotNeeded` | `b5cb28b` |
 | 2026-12-13 | Pass 141: the lion walks on one root part (an explicit `RootDrive` Motor6D in place of the animated `Root` joint, state machine off, only the root written): 18.00 studs of path in 3.0 s, 0 still ticks. The call is one sound that cannot stack, the lantern moths are capped at 6 and the runtime count is printed once. `LightZone_DeepHall` no longer reaches the street (`maxY` -46), so the gate route stays day: client clock 9.04 at brightness 2.30. Saved BETA v369 | `6efe6ba` |
@@ -27,13 +28,16 @@ them there; this file does not copy them. Never publish a place version. A save 
 
 ## NOW
 
-**The owner's three items are done and pushed** (pass 143 above): the spawn bug is fixed and proven by a
-respawn and a rig reset, the swing is proven on its contact frame, and the bag and cards are to his numbers.
-Saved BETA **v380** through the gate (21,045 parts either side, 0 added, removed, moved or resized) and
-not published, as his rules for this pass say.
+**Pass 144 is done and pushed**: the bag fits the screen (296 px at a 320 px frame), every panel close is the
+one shared 100 x 26 button, and the player has a real R15 locomotion set of five Roblox default clips, proven
+with real keys in Play (ten steps 27.88 studs, sprint 26.00, one jump 7.66 studs, no foot drift). Saved BETA
+**v381** through the gate, not published.
 
-**The animation is closed.** One Studio retry returned 0 keyframes again, so the authored clip stays and the
-answer is written in `assets/cc0/grab3d/pickaxe/README.md`. Do not retry the upload.
+**The animation upload stays closed.** One Studio retry returned 0 keyframes again, so the authored clip stays
+and the answer is written in `assets/cc0/grab3d/pickaxe/README.md`. Do not retry the upload.
+
+**The still is the one open proof.** `screen_capture` and `video_capture` both return an empty answer in this
+session, so the mid-run still was not taken. Try the capture again from a fresh Studio window.
 
 ## NEXT
 

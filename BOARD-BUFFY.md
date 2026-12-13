@@ -107,6 +107,51 @@ Pass 143: BETA **v380**, SAVE ACK, 21,045 parts either side, 0 added, 0 removed,
 
 Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
 
+### [2026-12-13 21:40] FROM: BUFFY - pass 144, `PASS144`, BETA v381 (save gate, no publish)
+
+**claim holds: the bag fits the screen, every close is one button, and the player has a locomotion set**
+
+**The bag is `min(340, screen - 24)`, in one place.** `HudLayout.bagWidth(screen)` holds the rule, the bag
+uses it on build (taking the larger of the camera viewport and the gui's own width, because at boot the camera
+reported a tiny viewport and the bag was built **112 px** wide) and on every open and every `ViewportSize`
+change. **Measured in Play in a 320 px frame: 296 x 260**, both closes **100 x 26** at **x 190**, y **6** and
+y **228**, **6 px** inside the right edge; at 760 px the width is **340**. The live bag at the 2554 px viewport
+is **340 x 260**. The old 340 px hanging 10 px off each side at 320 is gone.
+
+**Every close is 100 x 26 in the same place, from `Shared/CloseButton`.** One builder: 100 x 26, top right
+corner, 6 px inside, `BuilderSansBold` 12, "CLOSE". It replaces the bag's own builder (two closes), the HUD
+panel close (**44 x 44**), the guide close (**110 x 28**, bottom centre), the gear close (**28 x 28** "X"), the
+settings close (**120 x 34**, bottom centre), the Deep Well close (**38 x 38** "X") and the quality close
+(100 x 26 but bottom centre). No client file writes its own `CLOSE` or `X` text now. The rule and the agreement
+are in `docs/UI-CONTRACT.md` (`close-rule` row) and `docs/CARD-UI-SPEC.md` section 6; the test reads them.
+
+**A real locomotion set, one style, five states, all R15.** The owner's asset rule said look before building:
+Roblox's own packs first. The five are Roblox's R15 defaults, used by id, no upload and no retarget:
+idle **507766388**, walk **507777826**, run **507767714**, jump **507765000**, fall **507767968** (Roblox Terms
+of Use; re-uploading them is not allowed and is not needed). KayKit Character Animations and Quaternius UAL are
+both CC0, but every clip is authored on their own rigs, so they need Blender retargeting and an upload, and the
+upload route already answers 0 keyframes. `Shared/LocomotionSet` holds the ids, the priorities (legs
+Movement, jump Action so the pickaxe swing at Action2 still wins), the loop flags and the playback rates;
+`client/Locomotion` is the one owner: it disables the character's `Animate` script, stops the tracks that
+script had already started (two other clips were live at once), loads and checks all five clips and plays
+exactly one at a time. Clip lengths in Play: idle **3.767 s**, walk **0.667**, run **0.650**, jump **1.083**,
+fall **0.792**. Third person kept, walk 18, sprint 26 on Shift, no right-mouse first person.
+
+**Play, on the flat plaza lane at (4032, 3, 820), real keys only.** Ten steps at walk speed: **27.88 studs in
+1.53 s**, five walk loops, **5.58 studs per loop**. A longer walk: **62.46 studs in 3.4 s**, 11 loops, 5.68 per
+loop, state `walk` and the walk clip only. Shift sprint: **78.26 studs in 3 s**, top speed **26.00**, 14 loops,
+5.59 per loop, state `run` and the run clip only. One jump on a real Space: **7.66 studs** of rise, animation
+states `jump`, `fall`, back on the floor. Feet: at rate 1.0 the body covered **12.0** studs per walk loop while
+the clip's own feet carry **5.78**, so the planted foot slid; measured foot travel is **2.89** studs a step in
+the walk and **2.85** in the run, so the rates are **2.08** and **2.96**, and the body now covers **5.68** and
+**5.59** studs per loop against **5.78** and **5.70**: **no drift** (2% or less). The bag and card numbers, the
+save gate and the exact push hash are below in the pass notes.
+
+**What does not work:** `screen_capture` and `video_capture` both return an empty answer in this session, so the
+mid-run still was **not** taken; the numbers above are the proof. Studio also left the new `Locomotion`
+LocalScript not running until it was disabled and enabled once (its source was already the new one), so a fresh
+`open` of the place is worth one look.
+
 ### [2026-12-13 02:21] FROM: BUFFY - pass 143, `5017e8d`, BETA v380 (save gate ACK, no publish)
 
 **claim holds: the spawn bug is fixed, the swing is proven, the bag is 340 px**

@@ -32,6 +32,18 @@ HudLayout.CARD_RADIUS = 8
 HudLayout.CARD_NAME = 16
 HudLayout.CARD_LINE = 12
 
+-- The bag fits the screen (owner's word, 13 Dec 2026): 340 px is the ceiling and 12 px is kept on each
+-- side, so a 320 px screen gets 296 px. Both close buttons are 100 x 26 and need room: 112 px is the floor.
+HudLayout.BAG_MAX = 340
+HudLayout.BAG_MARGIN = 12
+HudLayout.BAG_CLOSE_W = 100
+HudLayout.BAG_CLOSE_H = 26
+HudLayout.BAG_MIN = HudLayout.BAG_CLOSE_W + 2 * 6
+
+function HudLayout.bagWidth(screenWidth: number): number
+	return math.max(HudLayout.BAG_MIN, math.min(HudLayout.BAG_MAX, screenWidth - HudLayout.BAG_MARGIN * 2))
+end
+
 -- 3 columns at 320 px wide, 4 at 360, 5 at 480: a row of n cards is n * 72 + (n - 1) * 6 px
 function HudLayout.cardColumns(width: number): number
 	if width >= 480 then

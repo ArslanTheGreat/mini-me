@@ -8,6 +8,7 @@ local TweenService = game:GetService("TweenService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
+local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
 local remotes = ReplicatedStorage:WaitForChild("DeepWellRemotes")
 local getState = remotes:WaitForChild("GetState")
 local pullRemote = remotes:WaitForChild("Pull")
@@ -123,19 +124,8 @@ artTitle.Size = UDim2.new(0.7, 0, 0, 40)
 local artSub = label(art, "SUMMON THE GIRLS OF THE WELL", 18, UDim2.fromOffset(24, 62), Enum.Font.GothamBold, Color3.fromRGB(225, 210, 255))
 artSub.Size = UDim2.new(0.7, 0, 0, 20)
 
-local closeBtn = Instance.new("TextButton")
-closeBtn.Name = "Close"
-closeBtn.AnchorPoint = Vector2.new(1, 0)
-closeBtn.Position = UDim2.new(1, -22, 0, 22)
-closeBtn.Size = UDim2.fromOffset(38, 38)
-closeBtn.BackgroundColor3 = Color3.fromRGB(50, 44, 66)
-closeBtn.Text = "X"
-closeBtn.Font = Enum.Font.GothamBlack
-closeBtn.TextSize = 20
-closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-closeBtn.AutoButtonColor = false
-closeBtn.Parent = screen
-corner(closeBtn, 10)
+-- Pass 144: the one close button, 100 x 26 in the top right corner, from Shared/CloseButton
+local closeBtn = CloseButton.make(screen, "Close")
 
 local balanceLabel = label(screen, "SHARDS 0", 20, UDim2.fromOffset(20, 158), Enum.Font.GothamBold, Color3.fromRGB(215, 190, 255))
 balanceLabel.Size = UDim2.new(1, -40, 0, 26)
