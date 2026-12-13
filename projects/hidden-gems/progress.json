@@ -7,6 +7,10 @@
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
+      "title": "Pass 164: landing tiers, fall damage, the health flash and one death counter on the old save",
+      "detail": "The last offline item on the owner's list, rules only. src/shared/Landing.luau sets the small tier under 50 studs/s down, medium from 50 to 86, heavy at 87 and over, from real numbers: a jump of 50 lands at 50, and three times that jump height (19.1 studs) is reached at 86.6, so the heavy line is 87 on gravity 196.2. Small settles 0.12 s; medium settles 0.28, crouches 1.2 and puts one puff at the feet; heavy settles 0.55, crouches 3.0, puts two puffs and dips the camera 0.9. Fall damage is heavy only: 5 at the line, 0.5 per stud/s above it, capped at 60, which is under a full 100 bar, so one fall cannot kill from full; below medium no damage at all. The flash is one red pulse per drop in health, strength the drop over 40 held between 0.35 and 1, fading over 0.45 s, and it touches only the health bar's colour. Death counts profile.deaths on the existing saved profile through Save.save and the same key, respawns after 4.0 s and puts one burst at the feet. Three calls: Landing.start(player) on the server, Landing.client(player) on the client, Landing.landed(player, character, speedDown) for a direct landing. docs/LANDING.md carries every number; scripts/test/test_landing.py has 11 offline tests. Not wired in and never run in the engine."
+    },
+    {
       "title": "Pass 163: the parkour set as rules, every move behind its own switch",
       "detail": "Step 6 of the owner's order, offline: the rules, not the art. src/shared/Parkour.luau holds one config table with an on/off flag per move (slide, slide jump, roll, vault, dash, boost, wall run) and one state machine, Parkour.step(state, input, dt), that answers what the character may do now and what the move does to speed, direction, lift and height. Base speeds stay 18 walk and 26 sprint, every plan is clamped to 18..60 so a move can raise the speed and never drop it below the base, and every mode ends at its own time, so nothing is left behind; Parkour.clear wipes a character on death or leave. With every flag off the module returns mode off and touches no timer, cooldown, energy or height, which is the tested case that matters most. Numbers: slide 30 with decay 12/s over 0.85 s, floor 20, height 2.0, cooldown 0.35; slide jump 34; roll 26 for 0.55 s, cooldown 0.9, on a landing above 40; vault within 5.0, top 4.0, clear 4.5, 24 for 0.45 s; dash 60 for 0.18 s, cooldown 1.2, two uses refilled on landing; boost top 36, drain 0.4/s, refill 0.2/s, restart line 0.25; wall run at 22 or more for 1.1 s, push 8. docs/PARKOUR.md carries the table and which moves to ship on and off; scripts/test/test_parkour.py has 20 offline tests, including the 600 frame random run. Not wired into a client and never run in the engine."
     },
@@ -861,5 +865,8 @@
     "Pass 135: two players at once were not observed (this VM runs one). They cannot differ because Lighting is one server object with no client writers left, but a second client was not seen."
   ],
   "source_hash": "5555b25b578686f7196817d34be6755ebeea129928587cde27315f42fa7d2252",
-  "content_hash": "7720c012f84195018bbcc17bdcc50e236dda17d9dbdd9dd48c889fedf56353ba"
+  "content_hash": "7720c012f84195018bbcc17bdcc50e236dda17d9dbdd9dd48c889fedf56353ba",
+  "notes": [
+    "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
+  ]
 }

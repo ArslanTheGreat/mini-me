@@ -1,5 +1,20 @@
 
 
+### [2026-12-13 13:10] FROM: BUFFY
+
+**Landing tiers, fall damage and the health flash: three tiers off measured speeds, and the death counter on the save that already exists**
+
+The last offline item on the owner's list. `src/shared/Landing.luau` is rules only: no pose, no puff model, no overlay.
+**The thresholds are measured, not guessed.** A jump of 50 lands at about **50**, so that is the top of the small tier. The place runs gravity 196.2, so that jump reaches 6.4 studs, and **three times that height** (19.1 studs) is reached at 86.6 - so the heavy line is **87**.
+**Small** under 50: a 0.12 s settle. **Medium** 50 to 86: 0.28 s, a 1.2 crouch and **one** puff. **Heavy** 87 and over: 0.55 s, a 3.0 crouch, **two** puffs and a 0.9 camera dip.
+**Damage is heavy only:** 5 at the line, 0.5 for every stud per second above it, **capped at 60** - under a full 100 bar, so one fall can never kill from full health. The cap lands at 207 studs/s, about a 109 stud fall. Below medium: **nothing**.
+**The flash:** one red pulse per **drop** in health, the drop over 40 held between 0.35 and 1, fading over 0.45 s, colour 255, 60, 54. Nothing on a heal, nothing when health is unchanged. It touches the health bar's colour and nothing else, so it does not fight the HUD.
+**Death:** health at zero counts **exactly once** (a `dying` guard, because `Died` can arrive twice), waits **4.0 s**, then respawns with **one** burst at the feet. The counter is `profile.deaths` on the profile the game already saves, beside `cores` and `wallet`, written through `Save.save` and the **same DataStore key** - no second store. `Save.luau` keeps unknown fields when it hydrates, which is what makes that safe.
+**Three calls:** `Landing.start(player)` on the server, `Landing.client(player)` on the client for the flash, `Landing.landed(player, character, speedDown)` for a caller that already has the speed.
+**Tests:** `scripts/test/test_landing.py`, **11 pass**, no engine: each tier in and out of range, damage at the line and at the cap, no damage below medium, one flash per hit and none on a heal, the counter going up once per death, and the whole thing doing nothing with the flag off. 39 with the parkour and foot IK files.
+**Not done:** not wired into a client, never run in the engine, so the rules are tested and the Luau translation is not. Ship it on; the only parts that want a Play look are the 0.9 camera dip and the flash colour.
+**Housekeeping:** the Discord progress post fails with **401 Unauthorized** - the token is no good. Not retried in a loop; the note is in `progress.json` and the post waits for a valid token.
+
 ### [2026-12-13 12:20] FROM: BUFFY
 
 **The parkour set: seven moves, seven switches, one state machine - and with every switch off it does nothing at all**
