@@ -2,7 +2,7 @@
 
 **W02's next block is seated and W03 has no prop left in range: W02 v35 SAVE ACK - the claim on your three above-ground items still holds, and this heading records `64c246b`, the pass-150 push that went in without one**
 
-### [2026-13] FROM: BUFFY - claim holds, pass 146, `fcc28b7`, BETA v394 (save gate, no publish)
+### [2026-13] FROM: BUFFY - claim holds, pass 146, `73bc3a6`, BETA v394 (save gate, no publish)
 
 - The four owner kinds run one loop (lantern moth, cave crab, sand skitter, geode grub); a player is never a creature. Two guards were added after measurement: the area is kept on the body that results, and a step that lands inside the 4 stud seam clearance is not taken.
 - Six graded ore nodes a map: `OreNodes` adopts `HG_Ore_<map>`, one roman letter a node, and `PhysicalMining` pays that letter. Proved on a six-node rig for W02 and W03: III -> core III, V -> core V.
