@@ -100,3 +100,15 @@ nothing is lost without a record.
 | `client/RushHud.luau` | `StarterPlayer.StarterPlayerScripts.BetaClient.RushHud` | `56727920da7a` | `6be052241f4c` | 116 -> 117 |
 | `client/TalkBox.luau` | `StarterPlayer.StarterPlayerScripts.BetaClient.TalkBox` | `f21448f59e0b` | `08b16f762570` | 300 -> 301 |
 | `client/VillageReveal.luau` | `StarterPlayer.StarterPlayerScripts.BetaClient.VillageReveal` | `cd1b3bed253b` | `5a78e952f744` | 217 -> 218 |
+
+### What the nine adopted files do - do not clean them up
+
+- `CardArt`: the gem girl card's art: plate, colours and the name lettering.
+- `Pickaxe`: the pickaxe tool and its grip joint (the swing is PickaxeSwing's alone; this is the tool, not the swing).
+- `Claim`: the first-claim panel on the board: which claim is open, who holds it, when it pays.
+- `GirlCards`: the server side of the gem girl cards: worth and what a pull gives.
+- `NpcTalk`: the talk box's server side: what an NPC says, in order, and what a line unlocks.
+- `HudClient`: the HUD wiring: which panel is up and what a button does.
+- `RushHud`: the seam-rush HUD: bar, timer and break count while a rush runs.
+- `TalkBox`: the talk box on screen: plate, portrait and the line being typed.
+- `VillageReveal`: the village reveal: the camera move and fade on first sight of town.

@@ -79,14 +79,56 @@ def long_string(source: str) -> tuple[str, str]:
     return "[" + "=" * level + "[", "]" + "=" * level + "]"
 
 
+def escaped(source: str) -> str:
+    """The text as a Luau double-quoted string made only of ASCII.
+
+    Pass 167: a source written through a long string lost every byte above 127 - the bridge carries the request as
+    text, and a `·` came back as `Â·`, written twice. So every byte outside 32..126, plus the quote and the
+    backslash, is sent as a Lua decimal escape: the request is pure ASCII, and the place assembles the exact UTF-8
+    bytes. Nothing above 127 is ever sent literally again.
+    """
+    out = ['"']
+    for byte in source.encode("utf-8"):
+        if 32 <= byte <= 126 and byte not in (34, 92):
+            out.append(chr(byte))
+        else:
+            out.append("\\%03d" % byte)
+    out.append('"')
+    return "".join(out)
+
+
+# How many times a pass had to stop Play because something else had started it.
+PLAY_STOPS = 0
+
+
+def mode() -> str:
+    text = call("get_studio_state", 40)
+    return "Play" if "Mode: Play" in text else ("Edit" if "Mode: Edit" in text else "unknown")
+
+
+def ensure_edit() -> str:
+    """Read the studio mode, and stop Play if something started it. The owner's own window does this mid-pass."""
+    global PLAY_STOPS
+    state = mode()
+    if state == "Play":
+        call("start_stop_play", 120, is_start=False)
+        PLAY_STOPS += 1
+        state = mode()
+        print(f"[deploy] something put the place into Play; stopped it (stop {PLAY_STOPS}), mode now {state}")
+    return state
+
+
 def push_one(place_path: str, source: str, datamodel: str = "Edit") -> str:
+    if datamodel == "Edit":
+        state = ensure_edit()
+        if state != "Edit":
+            return f"NOT-EDIT {place_path}: mode is {state}"
     segments = place_path.split(".")
-    # walk every segment but the leaf, so target is the folder that holds the script
     walk = "\n".join(
         f'local n{index} = n{index - 1}:FindFirstChild("{seg}", true)'
         for index, seg in enumerate(segments[1:-1], start=1)
     )
-    body_open, body_close = long_string(source)
+    literal = escaped(source)
     script = (
         f'local n0 = game:GetService("{segments[0]}")\n'
         f"{walk}\n"
@@ -94,7 +136,19 @@ def push_one(place_path: str, source: str, datamodel: str = "Edit") -> str:
         f'if not target then return "MISSING " .. "{place_path}" end\n'
         f'local s = target:FindFirstChild("{segments[-1]}", true)\n'
         f'if not s then return "MISSING-LEAF " .. "{place_path}" end\n'
-        f"s.Source = {body_open}\n{source}\n{body_close}\n"
+        f"local expected = {literal}\n"
+        f"s.Source = expected\n"
+        "-- verify the true text, not the escaped one: a row that differs only in encoding is a fault\n"
+        "local got = s.Source\n"
+        "if got ~= expected then\n"
+        "\tfor i = 1, math.min(#got, #expected) do\n"
+        "\t\tif string.byte(got, i) ~= string.byte(expected, i) then\n"
+        "\t\t\treturn string.format(\"FAULT %s at byte %d: expected U+%04X, place has U+%04X\", "
+        "s:GetFullName(), i, string.byte(expected, i), string.byte(got, i))\n"
+        "\t\tend\n"
+        "\tend\n"
+        "\treturn string.format(\"FAULT %s: length %d expected, place has %d\", s:GetFullName(), #expected, #got)\n"
+        "end\n"
         f'return string.format("OK %s %d lines", s:GetFullName(), {len(source.splitlines())})\n'
     )
     return luau(script, datamodel)

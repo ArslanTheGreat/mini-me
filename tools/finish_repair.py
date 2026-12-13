@@ -162,7 +162,11 @@ def lock_holder(root: Path = ROOT) -> str:
         return "nobody"
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.upper().startswith("HOLDER:"):
-            return line.split(":", 1)[1].strip() or "nobody"
+            value = line.split(":", 1)[1].strip().strip("*_` ").lower()
+            # "nobody", "free", "-" and an empty line all mean the lock is open
+            if value in ("", "-", "nobody", "free", "open"):
+                return "nobody"
+            return value
     return "nobody"
 
 
