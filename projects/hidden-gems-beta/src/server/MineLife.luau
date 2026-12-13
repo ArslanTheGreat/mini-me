@@ -574,12 +574,9 @@ local function startRemotes()
 			return
 		end
 		player:SetAttribute("Mine_Swings", (player:GetAttribute("Mine_Swings") or 0) + 1)
-		-- the same swing is the pickaxe hit on the seam
-		pcall(function()
-			local PhysicalMining = require(script.Parent:WaitForChild("PhysicalMining"))
-			local aim = if typeof(dir) == "Vector3" then dir else nil
-			PhysicalMining.strike(player, aim)
-		end)
+		-- Pass 161: the seam hit moved to PhysicalMining, which binds its own listener on the same Swing remote.
+		-- One swing, one strike, and a place with no MineLife still gets a hit and a reason when it is refused.
+		_ = dir
 		local now = os.clock()
 		if now - (swingAt[player] or -1) < 0.35 then return end
 		swingAt[player] = now

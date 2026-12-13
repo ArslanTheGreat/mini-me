@@ -149,9 +149,11 @@ function PickaxeSwing.attach(tool, character)
 	return joint
 end
 
+-- Pass 161: an unequip in the middle of a swing used to leave the IK control on the Humanoid: the arm stayed
+-- where the target was and the pick was held in a pose that never ended. Detach now releases everything.
 function PickaxeSwing.detach(_tool, character)
 	if character then
-		active[character] = nil
+		PickaxeSwing.release(character)
 		anchors[character] = nil
 	end
 	return true
@@ -250,6 +252,11 @@ function PickaxeSwing.play(character, kind, onImpact)
 		track = if useTrack then track else nil,
 		ik = ik,
 		base = {},
+		-- Pass 161: the stand the swing started in, kept so the release can put it back exactly.
+		sit = hum.Sit,
+		platformStand = hum.PlatformStand,
+		walkSpeed = hum.WalkSpeed,
+		jumpPower = hum.JumpPower,
 	}
 	if not useTrack and not ik then
 		-- pass 159: the constraint ignores a script write, so the keys go through a Motor6D chain built for this
@@ -291,10 +298,8 @@ RunService.PreSimulation:Connect(function(dt)
 		end
 		-- a chain can never stay on a character longer than its clip: the arm always comes back
 		if state.chain and os.clock() - state.chain.startedAt > PickaxeClip.LENGTH + 0.4 then
-			PickaxeMotorChain.finish(character)
-			state.chain = nil
-			active[character] = nil
 			character:SetAttribute("HG_SwingDone", state.fired)
+			PickaxeSwing.release(character)
 			continue
 		end
 		if state.track then
@@ -309,11 +314,8 @@ RunService.PreSimulation:Connect(function(dt)
 			end
 			local done = not ok or clock >= PickaxeClip.LENGTH - 0.001
 			if done then
-				pcall(function()
-					state.track:Stop(0)
-				end)
-				active[character] = nil
 				character:SetAttribute("HG_SwingDone", state.fired)
+				PickaxeSwing.release(character)
 			end
 		elseif state.ik then
 			-- pass 160: the hand goes where the clip says, and the blade turns with it
@@ -331,10 +333,8 @@ RunService.PreSimulation:Connect(function(dt)
 				measure(character, state, "Follow")
 			end
 			if state.elapsed >= PickaxeClip.LENGTH then
-				PickaxeIK.clear(character)
-				state.ik = nil
-				active[character] = nil
 				character:SetAttribute("HG_SwingDone", state.fired)
+				PickaxeSwing.release(character)
 			end
 		else
 			-- one table for every frame of every swing: sampleInto fills it, nothing is allocated here
@@ -361,22 +361,8 @@ RunService.PreSimulation:Connect(function(dt)
 				measure(character, state, "Contact")
 			end
 			if state.elapsed >= PickaxeClip.LENGTH then
-				if state.chain then
-					-- two frames back to the neutral, then the motors go and the constraints take the arm
-					PickaxeMotorChain.finish(character)
-					state.chain = nil
-				else
-					for jointName, base in pairs(state.base) do
-						local joint = jointOf(character, jointName)
-						if joint then
-							pcall(function()
-								joint.Transform = base
-							end)
-						end
-					end
-				end
-				active[character] = nil
 				character:SetAttribute("HG_SwingDone", state.fired)
+				PickaxeSwing.release(character)
 			end
 		end
 	end
@@ -398,6 +384,9 @@ function PickaxeSwing.length(_kind)
 end
 
 -- Put every joint back where it was. The Animator owns the arms again on the next frame.
+-- Pass 161: ONE release, called by every way a swing can end, so nothing survives it: the track stops, the motor
+-- chain and the IK control go, the shoulder returns to the pose it held at equip, and the humanoid is put back in
+-- the stand it started in. A leftover sit, platform stand or camera offset is the kneel and the hidden pick.
 function PickaxeSwing.release(character)
 	local state = character and active[character]
 	if state and state.track then
@@ -413,6 +402,27 @@ function PickaxeSwing.release(character)
 		end
 		PickaxeIK.clear(character)
 		active[character] = nil
+		local hum = character:FindFirstChildOfClass("Humanoid")
+		if hum then
+			hum.CameraOffset = Vector3.zero
+			local startedSitting = state ~= nil and state.sit == true
+			local startedFrozen = state ~= nil and state.platformStand == true
+			hum.Sit = startedSitting
+			hum.PlatformStand = startedFrozen
+			if state and state.walkSpeed then
+				hum.WalkSpeed = state.walkSpeed
+			end
+			if state and state.jumpPower then
+				hum.JumpPower = state.jumpPower
+			end
+		end
+		local anchor = anchors[character]
+		local joint = jointOf(character, "RightShoulder")
+		if joint and anchor then
+			pcall(function()
+				joint.Transform = anchor
+			end)
+		end
 	end
 	return true
 end

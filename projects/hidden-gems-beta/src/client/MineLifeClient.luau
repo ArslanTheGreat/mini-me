@@ -194,6 +194,43 @@ local function reachNow(): number
 	return 10
 end
 
+-- Pass 161: one line per swing names the seam the blow is aimed at, so a swing that lands nothing is never
+-- silent. The server still picks the seam; this only says what the client saw when it sent the blow.
+local function seamAhead(aim: Vector3): (string, string)
+	local ch = player.Character
+	local root = ch and ch:FindFirstChild("HumanoidRootPart")
+	if not root then
+		return "none", "no root"
+	end
+	local folders = {}
+	local beta = workspace:FindFirstChild("BETA_Nodes")
+	if beta then
+		table.insert(folders, beta)
+	end
+	for _, child in ipairs(workspace:GetChildren()) do
+		if child:IsA("Folder") and string.sub(child.Name, 1, 7) == "HG_Ore_" then
+			table.insert(folders, child)
+		end
+	end
+	local best, bestD, bestFacing = nil, math.huge, -1
+	for _, folder in ipairs(folders) do
+		for _, m in ipairs(folder:GetChildren()) do
+			if m:IsA("Model") and not m:GetAttribute("Spent") then
+				local delta = m:GetPivot().Position - root.Position
+				local d = delta.Magnitude
+				local facing = if d > 0.1 then delta.Unit:Dot(aim) else 1
+				if d < bestD then
+					best, bestD, bestFacing = m, d, facing
+				end
+			end
+		end
+	end
+	if not best then
+		return "none", "no seam in BETA_Nodes or an HG_Ore_* folder"
+	end
+	return best.Name, string.format("%.1f studs, facing %.2f", bestD, bestFacing)
+end
+
 local lastSwingAt = -1
 
 local function swing()
@@ -229,8 +266,13 @@ local function swing()
 			return
 		end
 		sent = true
+		local target, where = seamAhead(aim)
+		print(string.format("[Swing] sent at %.4f s: aim %.2f,%.2f,%.2f, target %s (%s)",
+			PickaxeSwing.CONTACT_TIME, aim.X, aim.Y, aim.Z, target, where))
 		if ev then
 			ev:FireServer(aim)
+		else
+			print("[Swing] no Swing remote: MineLifeRemotes is missing, so this blow cannot land")
 		end
 	end)
 	task.delay(TOOL_GAP[tier], function()

@@ -25,6 +25,52 @@ local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared
 local GradeLabel = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("GradeLabel"))
 local GAP = Config.economy.toolSwingGap
 
+-- Pass 161: the mining remotes are made HERE, not only in MineLife. A place where MineLife is absent left
+-- `MineLifeRemotes` missing, so `MineLifeClient` waited its 30 s and then swung with no remote at all: the arm
+-- moved, the blow never left the client, and nothing said why. This module now owns the folder and the Swing
+-- listener for the seam, and MineLife keeps its creatures.
+local remotesFolder: Folder? = nil
+local swingBound: RemoteEvent? = nil
+
+local function miningRemotes(): Folder?
+	local folder = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
+	if folder then
+		remotesFolder = folder
+		return folder
+	end
+	if not remotesFolder or not remotesFolder.Parent then
+		local made = Instance.new("Folder")
+		made.Name = "MineLifeRemotes"
+		made.Parent = game:GetService("ReplicatedStorage")
+		for _, name in ipairs({ "Swing", "Impact", "Pickup", "CorePop" }) do
+			if not made:FindFirstChild(name) then
+				local ev = Instance.new("RemoteEvent")
+				ev.Name = name
+				ev.Parent = made
+			end
+		end
+		remotesFolder = made
+		print("[Mining] MineLifeRemotes made here: Swing, Impact, Pickup, CorePop")
+	end
+	return remotesFolder
+end
+
+-- One listener for the seam, bound to whatever Swing remote is current. MineLife can destroy and rebuild the
+-- folder at any time, so the binding follows the instance rather than the name.
+local function bindSwing()
+	local folder = miningRemotes()
+	local swing = folder and folder:FindFirstChild("Swing")
+	if not swing or not swing:IsA("RemoteEvent") or swing == swingBound then
+		return
+	end
+	swingBound = swing
+	swing.OnServerEvent:Connect(function(player, dir)
+		local aim = if typeof(dir) == "Vector3" then dir else nil
+		PhysicalMining.strike(player, aim)
+	end)
+	print("[Mining] the Swing remote runs PhysicalMining.strike")
+end
+
 -- Pass 133: the air of the mine lives in MineAir (dust, settle, hum on one loop). It is optional, so a
 -- place without it still plays with the old single sound.
 local MineAir = nil
@@ -568,20 +614,27 @@ local function isSeam(m): boolean
 	return m:GetAttribute("Cavern") == true or type(m:GetAttribute("Grade")) == "string"
 end
 
-local function nearestSeam(player: Player, dir: Vector3): (Model?, number)
+-- Returns the seam, its facing score, and why a blow was refused when it is nil. Silence is not allowed: the
+-- caller prints this reason and puts it on the player as `HG_LastRefusal`.
+local function nearestSeam(player: Player, dir: Vector3): (Model?, number, string)
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
-	if not root then return nil, 0 end
+	if not root then return nil, 0, "no character to swing from" end
 	local folders = seamFolders()
-	if #folders == 0 then return nil, 0 end
+	if #folders == 0 then return nil, 0, "no seam folder in this place: needs BETA_Nodes or a folder named HG_Ore_*" end
 	local eye = root.Position
 	local best, bestScore = nil, -1
+	local nearestName, nearestD, seen = nil, math.huge, 0
 	for _, folder in ipairs(folders) do
 		for _, m in ipairs(folder:GetChildren()) do
 			if isSeam(m) then
+				seen += 1
 				local pos = m:GetPivot().Position
 				local delta = pos - eye
 				local d = delta.Magnitude
+				if d < nearestD then
+					nearestName, nearestD = m.Name, d
+				end
 				if d <= REACH then
 					local facing = if d > 0.1 then delta.Unit:Dot(dir) else 1
 					if facing > 0.1 and facing > bestScore then
@@ -591,19 +644,35 @@ local function nearestSeam(player: Player, dir: Vector3): (Model?, number)
 			end
 		end
 	end
-	return best, bestScore
+	if best then
+		return best, bestScore, ""
+	end
+	if seen == 0 then
+		return nil, 0, "no seam is tagged for a strike: a seam needs Cavern true or a string Grade, and must not be Spent"
+	end
+	if nearestD > REACH then
+		return nil, 0, string.format("nearest seam %s is %.1f studs away, reach is %d", tostring(nearestName), nearestD, REACH)
+	end
+	return nil, 0, string.format("nearest seam %s is behind the swing, %.1f studs away", tostring(nearestName), nearestD)
+end
+
+-- A refused blow says why, once, in one line, and leaves the reason on the player for a probe to read.
+local function refuse(player: Player, why: string): boolean
+	player:SetAttribute("HG_LastRefusal", why)
+	print(string.format("[Mining] %s refused: %s", player.Name, why))
+	return false
 end
 
 function PhysicalMining.strike(player: Player, dir: Vector3?)
 	-- no pickaxe in the hand, no strike: no hit, no dust, no sound, no Shards
 	if not pickaxeInHand(player) then
-		print(string.format("[Mining] %s swung with no pickaxe in the hand: nothing happens", player.Name))
-		return false
+		return refuse(player, "no pickaxe in the hand")
 	end
 	local tool, pick = toolOf(player)
 	local now = os.clock()
-	if now - (lastSwing[player] or 0) < tool.gap then
-		return false
+	local since = now - (lastSwing[player] or 0)
+	if since < tool.gap then
+		return refuse(player, string.format("the pick is still on cooldown, %.2f s of %.2f s left", tool.gap - since, tool.gap))
 	end
 	local aim = dir
 	if not aim or aim.Magnitude < 0.1 then
@@ -612,11 +681,12 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		aim = if root then (root :: BasePart).CFrame.LookVector else Vector3.new(0, 0, -1)
 	end
 	aim = aim.Unit
-	local seam, _score = nearestSeam(player, aim)
+	local seam, _score, why = nearestSeam(player, aim)
 	if not seam then
-		return false
+		return refuse(player, string.format("%s (aim %.2f,%.2f,%.2f)", why, aim.X, aim.Y, aim.Z))
 	end
 	lastSwing[player] = now
+	player:SetAttribute("HG_LastRefusal", nil)
 	-- Pass 91: the strike tells the client it landed, so the arm and the pickaxe swing with the real blow.
 	-- Pass 136: this call is now made from the swing's impact marker, so the damage, the sound and the dust
 	-- all land on the contact pose. Mine_HitWall pins the moment on the shared clock for the proof.
@@ -689,7 +759,9 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		end
 	end
 
-	print(string.format("[Mining] %s swing %d/%d stage=%s tier=%s pick=%d", player.Name, hits, needed, STAGES[stage + 1], tier, pick))
+	print(string.format("[Mining] %s swing %d/%d stage=%s tier=%s pick=%d target=%s at %.1f,%.1f,%.1f",
+		player.Name, hits, needed, STAGES[stage + 1], tier, pick, seam.Name,
+		seam:GetPivot().Position.X, seam:GetPivot().Position.Y, seam:GetPivot().Position.Z))
 
 	-- the tool on the best equipped Mica Vale adds its Shards on every landed hit
 	pcall(function()
@@ -760,6 +832,19 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	end
 	return true
 end
+
+-- The remotes exist from boot, and again whenever the folder is rebuilt, so the client never waits for one.
+function PhysicalMining.start()
+	bindSwing()
+	game:GetService("ReplicatedStorage").ChildAdded:Connect(function(child)
+		if child.Name == "MineLifeRemotes" then
+			bindSwing()
+		end
+	end)
+	return true
+end
+
+bindSwing()
 
 function PhysicalMining.hitsByTier()
 	local out = {}

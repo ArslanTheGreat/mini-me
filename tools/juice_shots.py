@@ -207,10 +207,18 @@ local now = char:FindFirstChildOfClass("Tool")
 local root = char.HumanoidRootPart.Position
 return string.format("player at %.2f,%.2f,%.2f holding %s", root.X, root.Y, root.Z, tostring(now and now.Name))'''
 
-SWING = '''local ev = game:GetService("ReplicatedStorage"):FindFirstChild("HG_SwingTest")
-if not ev then return "no swing hook" end
-ev:Fire()
-return "swing"'''
+# The real trigger: Tool.Activated is what a click runs, so the blow takes the path a player takes. The test
+# bindable is used first when it is there, because it is the same function the input binding calls.
+SWING = '''-- The client's own gate. The hook is inert unless HG_TestHook is true, and the client reads the attribute on
+-- its own workspace, so the shot sets it here as well as on the server.
+workspace:SetAttribute("HG_TestHook", true)
+local ev = game:GetService("ReplicatedStorage"):FindFirstChild("HG_SwingTest")
+if ev then ev:Fire() return "swing hook" end
+local ch = game:GetService("Players").LocalPlayer.Character
+local tool = ch and ch:FindFirstChildOfClass("Tool")
+if not tool then return "no tool in hand" end
+tool:Activate()
+return "swing activate"'''
 
 CAMERA = '''local cam = workspace.CurrentCamera
 cam.CameraType = Enum.CameraType.Scriptable
@@ -265,14 +273,15 @@ class Bridge:
         self._push = None
 
     def probe(self) -> str:
+        """One call, one answer, from our own Studio. Several Studios may be connected, so the id names it."""
         try:
-            listing = str(self._beta.call("list_roblox_studios", self.probe_seconds))
+            self._beta.text("execute_luau", self.probe_seconds, code='return "ok"', datamodel_type="Edit")
+            return "Edit"
         except Exception as exc:  # noqa: BLE001
-            raise BridgeDown(str(exc)[:80]) from exc
-        found = re.findall(r'"mode":"(\w+)"', listing)
-        if not found:
-            raise BridgeDown("no studio answered")
-        return found[0]
+            message = str(exc)
+            if "Edit datamodel is not available in Play mode" in message:
+                return "Play"
+            raise BridgeDown(message[:80]) from exc
 
     def _text(self, code: str, datamodel: str, timeout: float = 90.0) -> str:
         return self._beta.text("execute_luau", timeout, code=code, datamodel_type=datamodel)
@@ -343,6 +352,32 @@ def long_string(source: str) -> tuple[str, str]:
     return "[" + "=" * level + "[", "]" + "=" * level + "]"
 
 
+# The place runs whatever copies it holds. A shot of the swing is worthless on a stale copy, so the command
+# installs the sources it is about to photograph, into Edit, without a save.
+SOURCES = [
+    ("ReplicatedStorage.Shared.PickaxeClip", "src/shared/PickaxeClip.luau"),
+    ("ReplicatedStorage.Shared.PickaxeSwing", "src/shared/PickaxeSwing.luau"),
+    ("ReplicatedStorage.Shared.PickaxeIK", "src/shared/PickaxeIK.luau"),
+    ("ReplicatedStorage.Shared.PickaxeMotorChain", "src/shared/PickaxeMotorChain.luau"),
+    ("ReplicatedStorage.Shared.PickaxeJuice", "src/shared/PickaxeJuice.luau"),
+    ("ServerScriptService.BetaServer.PhysicalMining", "src/server/PhysicalMining.luau"),
+    ("StarterPlayer.StarterPlayerScripts.BetaClient.MineLifeClient", "src/client/MineLifeClient.luau"),
+    ("StarterPlayer.StarterPlayerScripts.BetaClient.PickaxeJuiceClient", "src/client/PickaxeJuiceClient.luau"),
+]
+
+
+def push_sources(log=print) -> str:
+    import beta_push
+
+    pushed = 0
+    for place_path, repo_path in SOURCES:
+        source = (SRC / repo_path.split("src/", 1)[1]).read_text(encoding="utf-8")
+        beta_push.push(place_path, source)
+        pushed += 1
+    log(f"sources pushed: {pushed} files")
+    return f"{pushed} files"
+
+
 def ensure_scripts(bridge) -> str:
     """The two sources must be in the place. Missing parts are made and pushed; nothing is saved."""
     juice, client = load_scripts()
@@ -370,6 +405,26 @@ cl.Source = {body}
 {tail}
 return "both pushed"'''
     return bridge.edit(make)
+
+
+def wait_for_edit(bridge, log=print, limit: float = 90.0, step: float = 5.0) -> str:
+    """A Play left running by an earlier session blocks every Edit write. Ask for a stop, then wait for Edit."""
+    waited = 0.0
+    while waited <= limit:
+        try:
+            if bridge.probe() == "Edit":
+                log(f"edit up after {waited:.0f} s")
+                return "edit"
+        except BridgeDown:
+            raise
+        if waited == 0.0:
+            try:
+                bridge.stop_play()
+            except Exception:  # noqa: BLE001 - the stop is a request, not a promise
+                pass
+        bridge.sleep(step)
+        waited += step
+    raise SetupFailed(f"Edit did not open in {limit:.0f} s")
 
 
 def wait_for_play(bridge, log=print, limit: float = 120.0, step: float = 5.0) -> str:
@@ -462,10 +517,12 @@ def run(bridge, out_dir: Path = OUT, log=print) -> dict:
         shoot(name, *next((c, l) for n, c, l in CAMERAS if n == name))
 
     try:
+        wait_for_edit(bridge, log)
         answer = bridge.edit(stage)
         if not str(answer).startswith("stage ok"):
             raise SetupFailed(str(answer)[:120])
         summary["scripts"] = ensure_scripts(bridge)
+        summary["sources"] = push_sources(log)
         bridge.start_play()
         bridge.sleep(8.0)
         wait_for_play(bridge, log)
@@ -520,7 +577,9 @@ def print_summary(summary: dict, log=print) -> None:
     log("  shot-only: " + ", ".join(f"{k}={v}" for k, v in summary["shot"].items()))
     log("  real values put back: " + ", ".join(f"{k}={v}" for k, v in summary["restored"].items()))
     log(f"  clip: contact {summary['times']['contact']:.4f} s, length {summary['times']['length']:.4f} s")
-    log("  scripts in the place: " + str(summary["scripts"]))
+    log("  scripts in the place: " + str(summary["scripts"]) + ", sources " + str(summary.get("sources", "?")))
+    for line in summary.get("console") or []:
+        log("  console: " + line[:180])
     log("  nothing saved, no lock taken")
 
 
@@ -541,6 +600,12 @@ def main(argv=None, bridge_factory=Bridge, out_dir: Path = OUT) -> int:
 
     try:
         summary = run(bridge, out_dir)
+        try:
+            console = str(bridge._beta.text("get_console_output", 60))
+            lines = [line for line in console.splitlines() if "[Mining]" in line or "[Swing]" in line]
+            summary["console"] = lines[-12:]
+        except Exception:  # noqa: BLE001
+            summary["console"] = []
     except SetupFailed as exc:
         print(f"setup failed: {exc}")
         return 2
