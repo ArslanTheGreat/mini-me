@@ -7,7 +7,7 @@
 -- deleted.
 --
 -- The owner's rule: no wall of text. One press shows at most THREE short lines, each at most 46 letters.
--- A second press on the same person within 12 s sends an empty list, which is the "…" press that closes the
+-- A second press on the same person within 12 s sends an empty list, which is the "â€¦" press that closes the
 -- box. Nothing here shows a fifth page of lore.
 
 local Players = game:GetService("Players")
@@ -100,7 +100,7 @@ function NpcTalk.start()
 			local lines = NpcTalk.linesFor(model.Name)
 			prompt.Triggered:Connect(function(player)
 				if remote:IsA("RemoteEvent") then
-					-- the same person pressed again inside the window: the "…" press closes the box
+					-- the same person pressed again inside the window: the "â€¦" press closes the box
 					local previous = last[player]
 					local now = os.clock()
 					if previous and previous.who == model.Name and now - previous.at < NpcTalk.SECOND_PRESS then
@@ -127,3 +127,4 @@ function NpcTalk.start()
 end
 
 return NpcTalk
+

@@ -181,7 +181,7 @@ local function show(text: string)
 
 	title.Text = "Tier " .. tier .. " core"
 	title.TextColor3 = Color3.fromRGB(238, 242, 250)
-	grade.Text = "Grade " .. tostring(gradeText or "I") .. " of " .. tostring(#Config.gradeNames) .. "  ·  " .. string.format("tier %d of %d", tier, #Config.tierWeights)
+	grade.Text = "Grade " .. tostring(gradeText or "I") .. " of " .. tostring(#Config.gradeNames) .. "  Â·  " .. string.format("tier %d of %d", tier, #Config.tierWeights)
 	grade.TextColor3 = gradeColor
 	odds.Text = string.format("1 in %.1f cores", oneIn)
 	running.Text = "Cores " .. tostring(coreCount())
@@ -215,3 +215,4 @@ player.AttributeChanged:Connect(function(name)
 end)
 
 running.Text = "Cores " .. tostring(coreCount())
+

@@ -292,7 +292,7 @@ local function makeFind(g, pos)
 	label.TextScaled = true
 	label.TextColor3 = Color3.fromRGB(246, 240, 230)
 	label.TextStrokeTransparency = 0.4
-	label.Text = g.name .. "  ·  " .. g.rarity
+	label.Text = g.name .. "  Â·  " .. g.rarity
 	label.Parent = billboard
 
 	table.insert(findSpots, { girl = g, pos = pos, gem = gem })
@@ -560,3 +560,4 @@ function Cards.start()
 end
 
 return Cards
+

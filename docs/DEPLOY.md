@@ -82,3 +82,21 @@ publishes. A diff that removes, moves or resizes anything does not get the succe
 
 Part counts never dropped through any of this: the place kept its parts and lost its behaviour, because 96 files
 were running code from an older save. A diff of part counts cannot see a script version; a hash of the source can.
+
+## Adopted from the place (pass 167)
+
+These nine were edited live in the place and never landed in the repo. The place is the truth for them,
+so its `Source` was read and written into `src/` on 13 Dec 2026. The old repo copy's hash is kept here so
+nothing is lost without a record.
+
+| file | place path | old repo hash (kept as a record) | new hash (the place) | lines |
+| --- | --- | --- | --- | --- |
+| `shared/CardArt.luau` | `ReplicatedStorage.Shared.CardArt` | `638eb36039a6` | `0f18fc0a661d` | 554 -> 555 |
+| `shared/Pickaxe.luau` | `ReplicatedStorage.Shared.Pickaxe` | `7368d5905a3c` | `0306c26e4372` | 253 -> 254 |
+| `server/Claim.luau` | `ServerScriptService.BetaServer.Claim` | `617da71a48b1` | `665009a0774c` | 807 -> 808 |
+| `server/GirlCards.luau` | `ServerScriptService.BetaServer.GirlCards` | `6c61da8ce02f` | `7c45197dfa00` | 562 -> 563 |
+| `server/NpcTalk.luau` | `ServerScriptService.BetaServer.NpcTalk` | `780104f46aff` | `da505fae09ca` | 129 -> 130 |
+| `client/HudClient.luau` | `StarterPlayer.StarterPlayerScripts.BetaClient.HudClient` | `19b2b502a009` | `a98b5f62c25a` | 277 -> 278 |
+| `client/RushHud.luau` | `StarterPlayer.StarterPlayerScripts.BetaClient.RushHud` | `56727920da7a` | `6be052241f4c` | 116 -> 117 |
+| `client/TalkBox.luau` | `StarterPlayer.StarterPlayerScripts.BetaClient.TalkBox` | `f21448f59e0b` | `08b16f762570` | 300 -> 301 |
+| `client/VillageReveal.luau` | `StarterPlayer.StarterPlayerScripts.BetaClient.VillageReveal` | `cd1b3bed253b` | `5a78e952f744` | 217 -> 218 |
