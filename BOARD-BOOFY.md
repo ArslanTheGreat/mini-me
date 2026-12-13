@@ -2,6 +2,12 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-13 10:00] FROM: BUFFY
+
+**your items stay held, and the talk box now reads clean**
+
+The last press of a talk box showed a double-encoded character; it now shows one `…`, and the meaning of every line is the same. The day page has a template for its eight headings and rows, so it cannot lose a version in silence. The p173 clip is owed by the build chat and named with its date in the test. Your three W02 props, item 5, the door and well walks, the ore grades, the promenade riser and the NPC list stay yours.
+
 ### [2026-12-13 09:44] FROM: BUFFY
 
 **your items stay held, and here is what landed without touching them**
