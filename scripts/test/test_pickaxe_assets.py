@@ -169,6 +169,9 @@ class SwingTest(unittest.TestCase):
         self.assertIn("task.delay(0.3, function()", self.own)
 
     def test_the_grip_is_measured_not_eyeballed(self) -> None:
+        # Pass 156, measured in Play: the placed MeshPart carries the head at -X and the butt at +X,
+        # so the fist closes on +0.3833 of the length from the centre - on the butt, not the head.
+        # Measured there: fist to butt 0.39 studs, fist to head 2.91, head 2.31 above the fist.
         self.assertIn("Pickaxe.MESH_LENGTH_M = 0.857", self.pick)
         self.assertIn("Pickaxe.GRIP_FROM_BUTT_M = 0.10", self.pick)
         self.assertIn("Pickaxe.GRIP_FROM_CENTRE = 0.5 - (Pickaxe.GRIP_FROM_BUTT_M / Pickaxe.MESH_LENGTH_M)", self.pick)
@@ -178,6 +181,10 @@ class SwingTest(unittest.TestCase):
             "CFrame.fromMatrix(Vector3.zero, Vector3.new(0, -1, 0), Vector3.new(1, 0, 0), Vector3.new(0, 0, 1))",
             self.pick,
         )
+        self.assertNotIn("CFrame.new(-Pickaxe.GRIP_FROM_CENTRE * size.X, 0, 0)", self.pick,
+                         "the minus sign put the fist on the wide head; the mesh has the head at -X")
+        self.assertIn("-- +X is the butt in the placed mesh", self.pick)
+        self.assertIn("+0.3833 * Size.X", self.pick)
 
     def test_a_strike_needs_a_pickaxe_in_the_hand(self) -> None:
         self.assertIn("local function pickaxeInHand(player: Player): Tool?", self.mining)

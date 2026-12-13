@@ -250,6 +250,39 @@ in v403 and the 11 that would have shifted all stand where the table says.
 trees, seed extra spots owned by `TreeDepth` in the same list. That is a look choice and the data
 supports it without a code change.
 
+## What the owner should see at the end
+
+Walk the town in Play and look for three things, and nothing else:
+
+1. **39 trees standing on the ground**, one at each spot below. No tree floats, and no tree stands on a
+   roof or in the air over a road.
+2. **No crown in the air** over the square, over a roof or beside a wall. A crown with no trunk under it
+   is the fault this page is about, and there should be none.
+3. **A gnarled tree at every spot**, the look you asked for, on the ground that is under it.
+
+The spots are invisible markers, so you will not see them. To read them in Studio or in a Play session,
+open `workspace.HG_TreeSpots`: one `TreeSpot_T01` ... `TreeSpot_T39` part per row, each with the owner
+in `HG_TreeOwner`. The 39 rows, x, z and the ground y (studs):
+
+```
+T01 x4741.1 z808.3 y12.0    T02 x4197.2 z923.6 y8.3     T03 x4655.1 z883.5 y12.1
+T04 x4593.2 z947.4 y12.1    T05 x4455.8 z1024.3 y12.1   T06 x4324.0 z887.3 y0.1
+T07 x4039.8 z1116.6 y12.0   T08 x3961.7 z1116.6 y12.0   T09 x3938.8 z883.2 y0.1
+T10 x3910.8 z857.2 y0.1     T11 x3724.0 z1109.3 y43.0   T12 x3408.3 z947.4 y12.1
+T13 x3361.0 z947.7 y43.0    T14 x3804.3 z923.6 y8.3     T15 x4248.8 z439.2 y-120.0
+T16 x4194.9 z1100.3 y12.0   T17 x4090.8 z857.2 y0.1     T18 x4072.8 z789.2 y0.0
+T19 x4018.8 z344.2 y-120.0  T20 x3920.9 z1140.5 y43.0   T21 x3806.6 z1100.3 y12.0
+T22 x3677.5 z887.3 y0.1     T23 x3557.1 z833.6 y0.1     T24 x3535.4 z1044.3 y43.0
+T25 x3400.0 z754.5 y12.0    T26 x3252.7 z830.1 y12.0    T27 x4747.9 z830.4 y12.0
+T28 x4705.2 z845.4 y12.1    T29 x4640.5 z947.7 y43.0    T30 x4469.0 z1046.1 y43.0
+T31 x4444.4 z833.6 y0.0     T32 x4346.2 z1062.5 y12.0   T33 x4277.5 z1109.3 y43.0
+T34 x4062.8 z883.2 y0.1     T35 x3970.8 z379.2 y-120.0  T36 x3928.8 z789.2 y0.1
+T37 x3655.3 z1062.5 y12.0   T38 x3546.0 z1020.6 y12.1   T39 x3446.1 z999.8 y43.0
+```
+
+If a tree is missing from a spot, a ray down at that x and z found no floor - the town part under it is
+gone, not the tree. If a crown floats, it was not hidden: say which spot is nearest it.
+
 ## The Play check the studio chat runs to close this
 
 1. Open BETA in Studio and press Play. Wait until the town and its trees are built.

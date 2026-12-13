@@ -67,9 +67,16 @@ class MineLightTest(unittest.TestCase):
         self.assertNotIn("text.Text = tier.label", self.cavern)
 
     def test_the_grade_on_the_wall_is_the_grade_in_the_core(self) -> None:
+        # Pass 149: the letter comes from Config, from the node's own numeral. The old helper is gone
+        # on purpose - a missing `Mining.gradeName` stopped this block half way and left the core
+        # wearing the random letter it was made with. These four lines fail if that path comes back.
         self.assertIn('local shown = seam:GetAttribute("Grade")', self.mining)
         self.assertIn("row.grade = math.clamp(math.floor(forcedGrade), 1, #Config.gradeNames)", self.mining)
-        self.assertIn("row.gradeName = SharedMining.gradeName(row.grade)", self.mining)
+        self.assertIn("row.gradeName = Config.gradeNames[row.grade]", self.mining)
+        self.assertNotIn("row.gradeName = SharedMining.gradeName(", self.mining)
+        self.assertLess(self.mining.index("row.gradeName = Config.gradeNames[row.grade]"),
+                        self.mining.index('row.label = "Tier "'), "the letter must be set before the label")
+        self.assertIn('core:SetAttribute("GradeName", row.gradeName)', self.mining)
 
     def test_one_lamp_rule_switches_any_extra_light_off(self) -> None:
         self.assertIn("function Cavern.lightSeams", self.cavern)
