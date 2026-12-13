@@ -46,6 +46,21 @@ class CreatureMindTest(unittest.TestCase):
         self.assertIn("inArea(entry.home, position + delta.Unit * stepLength, kind.range)", source)
         self.assertIn('model:SetAttribute("HG_Range", kind.range)', source)
 
+    def test_the_area_is_kept_on_the_body_that_results(self) -> None:
+        # Pass 146: a bat was measured 34 studs from home with a range of 12, so the rule is now checked on
+        # the pivot after the move, not only on the point that was asked for.
+        source = text(LIFE)
+        self.assertIn("local settled = model:GetPivot()", source)
+        self.assertIn("if drift.Magnitude > kind.range + 0.05 then", source)
+        self.assertIn("local pulled = CFrame.new(edge.X, settled.Position.Y, edge.Z) * settled.Rotation", source)
+        self.assertIn('model:SetAttribute("HG_Area", drift.Magnitude)', source)
+        # the pull never parks a body on a seam: it walks in toward home until it is clear
+        self.assertIn("local probe = spot + (entry.home - spot).Unit * (1.5 * step)", source)
+        self.assertIn("if not clearOfSeams(settled.Position) then", source)
+        # a step that lands inside the seam clearance is not taken
+        self.assertIn("if not clearOfSeams(nextPosition) then", source)
+        self.assertIn("nextPosition = position", source)
+
     def test_a_creature_never_blocks_a_seam(self) -> None:
         source = text(LIFE)
         self.assertIn("local SEAM_CLEAR = 4", source)
@@ -53,6 +68,26 @@ class CreatureMindTest(unittest.TestCase):
         self.assertIn("local function clearOfSeams(point): boolean", source)
         self.assertIn("local function safeWaypoint(home, range)", source)
         self.assertIn("safeWaypoint(entry.home, kind.range)", source)
+
+    def test_the_owners_four_kinds_each_have_a_row(self) -> None:
+        source = text(LIFE)
+        kinds = re.search(r"local KINDS = \{(.*?)\n\}", source, re.S)
+        self.assertIsNotNone(kinds)
+        assert kinds is not None
+        for name in ("LanternMoth", "CaveCrab", "SandSkitter", "GeodeGrub"):
+            self.assertIn(f"{name} = {{ speed =", kinds.group(1), name)
+        # a kind is found by its Kind attribute and by the place's own model name
+        self.assertIn("local function kindOf(model): (any, string?)", source)
+        self.assertIn('model:GetAttribute("Kind")', source)
+        self.assertIn('moth = "LanternMoth"', source)
+        self.assertIn('crab = "CaveCrab"', source)
+        self.assertIn('skitter = "SandSkitter"', source)
+        self.assertIn('grub = "GeodeGrub"', source)
+        self.assertIn('crystalcrab = "CaveCrab"', source, "the place calls the crab CrystalCrab")
+        self.assertIn('rockbeetle = "GeodeGrub"', source, "the place calls the grub RockBeetle")
+        collect = source.split("local function collect()", 1)[1].split("\nend", 1)[0]
+        self.assertIn("kind, kindName = kindOf(model)", collect, "every body goes through one name table")
+        self.assertIn('model:SetAttribute("HG_Kind", kindName)', collect)
 
     def test_one_loop_drives_every_kind(self) -> None:
         source = text(LIFE)

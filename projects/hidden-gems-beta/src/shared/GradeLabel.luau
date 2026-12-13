@@ -27,4 +27,27 @@ function GradeLabel.of(core: any): string
 	return "I"
 end
 
+-- Pass 146: the other direction. A map ore node wears ONE roman letter ('I' to 'V') and the core table
+-- counts in numbers, so this is the one place the letter is turned back into a number. 'III' -> 3, 3 -> 3,
+-- and anything else -> 1, never an error.
+local LETTERS = { "I", "II", "III", "IV", "V" }
+
+function GradeLabel.number(shown: any): number
+	if type(shown) == "number" then
+		return math.clamp(math.floor(shown), 1, #LETTERS)
+	end
+	local text = string.upper(tostring(shown or ""))
+	for index, letter in ipairs(LETTERS) do
+		if text == letter then
+			return index
+		end
+	end
+	return 1
+end
+
+-- The letter for a number, 1 -> 'I'. A node's grade is written with this, never with a bare digit.
+function GradeLabel.letter(number: number): string
+	return LETTERS[math.clamp(math.floor(number), 1, #LETTERS)]
+end
+
 return GradeLabel

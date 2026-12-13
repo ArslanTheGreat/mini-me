@@ -3,9 +3,9 @@
 One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: nobody
-SINCE: -
-EXPIRES: -
-NOTE: pass 151 saved W02 v35, SAVE ACK; W03 not saved (nothing changed), v39 stands. Not published. The lock is free.
+SINCE: 2026-12-13 03:55 local
+EXPIRES: 2026-12-13 04:15 local
+NOTE: pass 146 saved BETA v394 (four kinds on one loop with the area and seam kept on the body, six graded ore nodes a map paid by letter, one talk box clear of the bag and the HUD; 21,045 parts either side, 0 changed, SAVE ACK). Not published. The lock is free.
 
 Rules:
 - Before you save, write your name, the time, and an expiry 20 minutes ahead. If the lock is held by the other side and not expired, do not save: wait, or ask on the board.

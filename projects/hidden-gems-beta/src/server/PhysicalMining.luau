@@ -21,6 +21,8 @@ local RANK = {
 local TIER_RANK = { timber = "C", dark = "B", vault = "S", village = "C" }
 
 local Config = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Config"))
+-- Pass 146: a map ore node wears one roman letter; this turns it back into the 1 to 5 the core table counts in.
+local GradeLabel = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("GradeLabel"))
 local GAP = Config.economy.toolSwingGap
 
 -- Pass 133: the air of the mine lives in MineAir (dust, settle, hum on one loop). It is optional, so a
@@ -253,6 +255,10 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 
 	local core = Instance.new("Part")
 	core.Name = "GemCore"
+	-- Pass 146: the core says its own grade, so a seam on a map can be checked from outside and a player's
+	-- core can never show a numeral that is not the one it pays.
+	core:SetAttribute("GradeName", row.gradeName)
+	core:SetAttribute("Grade", row.grade)
 	core.Size = Vector3.new(1.2, 1.2, 1.2)
 	core.Shape = Enum.PartType.Ball
 	core.Color = rank
@@ -385,8 +391,17 @@ end
 
 local function popCore(seam: Model, player: Player, tier: string)
 	local pivot = seam:GetPivot()
+	-- Pass 146: a map node shows its grade as one roman letter (the owner's rule), the mine as a number.
+	-- Both are turned into the same 1 to 5 before the core is made, so a seam on a map pays the same as a
+	-- seam in the town.
 	local shown = seam:GetAttribute("Grade")
-	local core = spawnCore(pivot * CFrame.new(0, 0.5, 1.2), player, tier, if type(shown) == "number" then shown else nil)
+	local forced = nil
+	if type(shown) == "number" then
+		forced = shown
+	elseif type(shown) == "string" then
+		forced = GradeLabel.number(shown)
+	end
+	local core = spawnCore(pivot * CFrame.new(0, 0.5, 1.2), player, tier, forced)
 	local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
 	local pop = remotes and remotes:FindFirstChild("CorePop")
 	if pop then
@@ -407,23 +422,49 @@ function PhysicalMining.looseCore(player: Player, tier: string?)
 	return true, core.Name
 end
 
+-- Pass 146: a seam stands in BETA_Nodes (the mine's 52 outcrops) or in a map's own `HG_Ore_<map>` folder
+-- (W02 and W03, six graded nodes each). Both are cut by the same strike and pay by the same table.
+local function seamFolders(): { any }
+	local list = {}
+	local beta = workspace:FindFirstChild("BETA_Nodes")
+	if beta then
+		table.insert(list, beta)
+	end
+	for _, child in ipairs(workspace:GetChildren()) do
+		if child:IsA("Folder") and string.sub(child.Name, 1, 7) == "HG_Ore_" then
+			table.insert(list, child)
+		end
+	end
+	return list
+end
+
+-- The mine marks its outcrops `Cavern`; a map node carries a letter `Grade` (I to V) and no `Cavern`.
+local function isSeam(m): boolean
+	if not m:IsA("Model") or m:GetAttribute("Spent") then
+		return false
+	end
+	return m:GetAttribute("Cavern") == true or type(m:GetAttribute("Grade")) == "string"
+end
+
 local function nearestSeam(player: Player, dir: Vector3): (Model?, number)
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then return nil, 0 end
-	local nodes = workspace:FindFirstChild("BETA_Nodes")
-	if not nodes then return nil, 0 end
+	local folders = seamFolders()
+	if #folders == 0 then return nil, 0 end
 	local eye = root.Position
 	local best, bestScore = nil, -1
-	for _, m in ipairs(nodes:GetChildren()) do
-		if m:IsA("Model") and m:GetAttribute("Cavern") and not m:GetAttribute("Spent") then
-			local pos = m:GetPivot().Position
-			local delta = pos - eye
-			local d = delta.Magnitude
-			if d <= REACH then
-				local facing = if d > 0.1 then delta.Unit:Dot(dir) else 1
-				if facing > 0.1 and facing > bestScore then
-					best, bestScore = m, facing
+	for _, folder in ipairs(folders) do
+		for _, m in ipairs(folder:GetChildren()) do
+			if isSeam(m) then
+				local pos = m:GetPivot().Position
+				local delta = pos - eye
+				local d = delta.Magnitude
+				if d <= REACH then
+					local facing = if d > 0.1 then delta.Unit:Dot(dir) else 1
+					if facing > 0.1 and facing > bestScore then
+						best, bestScore = m, facing
+					end
 				end
 			end
 		end

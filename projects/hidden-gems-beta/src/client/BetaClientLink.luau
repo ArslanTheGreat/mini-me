@@ -78,4 +78,16 @@ task.spawn(function()
 	print(if ok then "[ClientLink] locomotion started" else "[ClientLink] locomotion failed: " .. tostring(err))
 end)
 
+-- Pass 146: the NPC talk box. It starts here for the same reason: a module required by this script runs on
+-- join, and the box then waits for the server's one remote.
+task.spawn(function()
+	local ok, err = pcall(function()
+		return require(script.Parent:WaitForChild("TalkBox", 20))
+	end)
+	if not ok then
+		game:GetService("Players").LocalPlayer:SetAttribute("HG_TalkErr", tostring(err))
+	end
+	print(if ok then "[ClientLink] talk box started" else "[ClientLink] talk box failed: " .. tostring(err))
+end)
+
 return "BetaClientLink ready"

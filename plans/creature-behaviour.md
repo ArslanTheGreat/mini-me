@@ -111,3 +111,44 @@ written once.
 The names the owner listed (lantern moth, cave crab, sand skitter, geode grub) are not the names in the
 place yet: the four kinds that exist are `CaveBat`, `GlowMoth`, `RockBeetle` and `Mundane_Lion`. The loop is
 written by kind, so a renamed or new kind needs one row in `KINDS`, nothing else.
+
+## Pass 146 — the owner's four kinds, one loop, and the two guards
+
+The owner names four kinds: **lantern moth, cave crab, sand skitter, geode grub**. They are now the rows of
+`KINDS`, and a kind is found by its `Kind` attribute first, then by the model name, so the same loop runs a
+model called `GlowMoth` in BETA and one called `HG_Creature_W02_02_moth` on a map.
+
+| owner's kind | row | speed | range | lift | the place's name for it |
+|---|---|---|---|---|---|
+| lantern moth | `LanternMoth` | 4 | 8 | 2.5 | `GlowMoth` (`Kind` = moth) |
+| cave crab | `CaveCrab` | 3 | 7 | 0.7 | `CrystalCrab` (`Kind` = crab) |
+| sand skitter | `SandSkitter` | 5 | 9 | 0.0 | no model in BETA yet |
+| geode grub | `GeodeGrub` | 2.5 | 6 | 0.6 | `RockBeetle` (`Kind` = beetle) |
+
+The bat is not one of the owner's four and keeps its own row (`CaveBat`, speed 7, range 12, lift 4).
+
+Two guards were added after measurement, not before:
+
+* **The area is kept on the body that results.** The old clamp held the *target* and the *step*, and a bat
+  was still measured 34 studs from home with a range of 12 (something else had moved it). After the move the
+  body's own pivot is read; if it is outside the range it is set back on the edge, and its waypoint is
+  cleared.
+* **A seam is never covered.** A step that lands inside the 4 stud clearance is not taken: the body holds
+  and picks a new waypoint. The pull-back also walks the body in toward home until it is clear, so a body is
+  never parked on a seam.
+
+### Measured in one Play run (pass 146)
+
+```
+LanternMoth (GlowMoth):  walk +7.60 studs in 2 s, fled +1 at 3.68 studs, area 8.00 of 8
+CaveCrab (CrystalCrab):  walk +5.70 studs in 2 s, fled +1 at 6.55 studs, area 7.00 of 7
+SandSkitter (stand-in):  walk +9.50 studs in 2 s, fled +1 at 7.09 studs, area 7.87 of 9
+GeodeGrub (RockBeetle):  walk +4.75 studs in 2 s, fled +1 at 6.94 studs, area 6.00 of 6
+area over 3 s: worst body over its range by 0.00
+seam over 3 s: closest body 3.90 studs, clearance 4
+player: HG_Kind = nil, walkSpeed 18 (a player is never a creature)
+```
+
+The sand skitter has no model in BETA, so its loop was proved on one clone of the crab named
+`SandSkitter_stand_in` with `Kind = "sand skitter"`. The clone is made in Play only and is not saved. The
+real sand skitter model is still needed.

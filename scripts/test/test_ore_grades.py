@@ -1,0 +1,111 @@
+"""Pass 146: the ore nodes on W02 and W03 and the drop contract that pays them.
+
+Master's rule: one letter a node, roman numerals. A map node wears `Grade` as 'I' to 'V'; the core table
+counts in 1 to 5. `GradeLabel.number` is the one place the letter is turned back into a number, and this
+file runs that file headless (it uses no Roblox API) and reads the wiring from the source.
+"""
+
+from __future__ import annotations
+
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+BETA = ROOT / "projects" / "hidden-gems-beta"
+SRC = BETA / "src"
+GRADE = SRC / "shared" / "GradeLabel.luau"
+ORE = SRC / "server" / "OreNodes.luau"
+MINING = SRC / "server" / "PhysicalMining.luau"
+CONFIG = SRC / "shared" / "Config.luau"
+
+
+def _luau() -> str | None:
+    for candidate in (ROOT / ".tools" / "luau", ROOT / ".tools" / "dl" / "luau" / "luau"):
+        if candidate.exists():
+            return str(candidate)
+    return shutil.which("luau") or shutil.which("luau.exe")
+
+
+LUAU = _luau()
+
+SPEC = """
+local GradeLabel = require("./GradeLabel")
+assert(GradeLabel.number("I") == 1, "I")
+assert(GradeLabel.number("III") == 3, "III")
+assert(GradeLabel.number("V") == 5, "V")
+assert(GradeLabel.number(4) == 4, "a number stays a number")
+assert(GradeLabel.number("junk") == 1, "junk reads as I")
+assert(GradeLabel.number(nil) == 1, "nil reads as I")
+assert(GradeLabel.letter(1) == "I", "letter 1")
+assert(GradeLabel.letter(5) == "V", "letter 5")
+assert(GradeLabel.letter(9) == "V", "letter is clamped")
+print("letter and number agree")
+"""
+
+
+def text(path: Path) -> str:
+    return path.read_text(encoding="utf-8")
+
+
+class GradeLetterTest(unittest.TestCase):
+    def test_the_letter_and_the_number_agree(self) -> None:
+        if LUAU is None:
+            self.skipTest("no luau binary: run bash scripts/setup_tools.sh luau")
+        with tempfile.TemporaryDirectory() as tmp:
+            spec = Path(tmp) / "grade_number.spec.luau"
+            (Path(tmp) / "GradeLabel.luau").write_text(text(GRADE), encoding="utf-8")
+            spec.write_text(SPEC, encoding="utf-8")
+            run = subprocess.run([LUAU, str(spec)], capture_output=True, text=True, timeout=60)
+        self.assertEqual(run.returncode, 0, run.stderr or run.stdout)
+        self.assertIn("letter and number agree", run.stdout)
+
+    def test_the_letters_are_the_five_the_owner_named(self) -> None:
+        config = text(CONFIG)
+        self.assertIn("Config.gradeNames = { 'I', 'II', 'III', 'IV', 'V' }", config)
+        grade = text(GRADE)
+        self.assertIn('local LETTERS = { "I", "II", "III", "IV", "V" }', grade)
+
+
+class OreNodeWiringTest(unittest.TestCase):
+    def test_six_nodes_a_map_and_one_letter_each(self) -> None:
+        ore = text(ORE)
+        self.assertIn("OreNodes.SIX = 6", ore)
+        self.assertIn('string.sub(child.Name, 1, 7) == "HG_Ore_"', ore)
+        self.assertIn('node:SetAttribute("Grade", shown)', ore, "one letter a node")
+        self.assertIn('node:SetAttribute("GradeNumber", number)', ore)
+        self.assertIn('node:SetAttribute("SeamTier", "seam")', ore, "the strike reads the same tier as the town")
+        self.assertIn("node:SetAttribute(\"Hits\", Config.seamHits)", ore)
+        # it adopts, it never builds or removes
+        for bad in ('Instance.new("Part")', ":Destroy()", "PivotTo", ":Clone()"):
+            self.assertNotIn(bad, ore, bad)
+
+    def test_the_cut_reads_a_map_node_and_pays_its_letter(self) -> None:
+        mining = text(MINING)
+        self.assertIn('string.sub(child.Name, 1, 7) == "HG_Ore_"', mining, "the strike looks in a map folder")
+        self.assertIn('m:GetAttribute("Cavern") == true or type(m:GetAttribute("Grade")) == "string"', mining)
+        self.assertIn("forced = GradeLabel.number(shown)", mining, "the letter becomes the core's grade")
+        self.assertIn("spawnCore(pivot * CFrame.new(0, 0.5, 1.2), player, tier, forced)", mining)
+        # the letter path sits inside popCore, before the core is made
+        pop = mining.split("local function popCore(", 1)[1].split("\nend", 1)[0]
+        self.assertIn('seam:GetAttribute("Grade")', pop)
+        self.assertIn("GradeLabel.number(shown)", pop)
+        self.assertLess(pop.index("GradeLabel.number(shown)"), pop.index("spawnCore("))
+
+    def test_the_mine_folders_and_the_map_folders_are_one_list(self) -> None:
+        mining = text(MINING)
+        self.assertIn('local beta = workspace:FindFirstChild("BETA_Nodes")', mining)
+        self.assertIn("local function seamFolders(): { any }", mining)
+        self.assertIn("for _, folder in ipairs(folders) do", mining)
+
+    def test_it_starts_on_the_server(self) -> None:
+        cavern = text(SRC / "server" / "VillageCavern.luau")
+        self.assertIn('require(script.Parent:WaitForChild("OreNodes"))', cavern)
+        self.assertIn("OreNodes.start()", cavern)
+
+
+if __name__ == "__main__":
+    unittest.main()

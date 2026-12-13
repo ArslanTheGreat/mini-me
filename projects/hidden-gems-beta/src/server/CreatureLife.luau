@@ -17,8 +17,9 @@ local CreatureLife = {}
 
 local TICK = 0.1
 -- Pass 141: a hard cap on the lantern moths. The number is counted at runtime and printed once; any moth
--- over the cap is hidden and given no behaviour.
-local MOTH_NAME = "GlowMoth"
+-- over the cap is hidden and given no behaviour. Pass 146: the cap counts the KIND, not the model name, so
+-- the moths called `GlowMoth` in BETA and the ones called `HG_Creature_W02_02_moth` on a map both count.
+local MOTH_KIND = "LanternMoth"
 local MOTH_MAX = 6
 -- One short call sound per creature, a built-in Roblox sound so no upload is needed. A real roar needs one.
 local CALL_SOUND = "rbxasset://sounds/bass.wav"
@@ -32,12 +33,61 @@ local SEAM_CLEAR = 4
 
 -- What each kind does. Speed is studs per second, range is how far it strays from home, lift is how high it
 -- keeps its body off the ground (the bats and moths fly).
+--
+-- Pass 146: the owner's four kinds are the rows. A kind is found by its `Kind` attribute first ('moth',
+-- 'crab', 'skitter', 'grub'), then by the model name, so a place that calls the model `GlowMoth` and a place
+-- that calls it `HG_Creature_W02_02_moth` run the same one loop.
 local KINDS = {
+	LanternMoth = { speed = 4, range = 8, lift = 2.5 },
+	CaveCrab = { speed = 3, range = 7, lift = 0.7 },
+	SandSkitter = { speed = 5, range = 9, lift = 0.0 },
+	GeodeGrub = { speed = 2.5, range = 6, lift = 0.6 },
+	-- The bat is not one of the owner's four. It keeps its own row, so it still walks its own loop.
 	CaveBat = { speed = 7, range = 12, lift = 4.0 },
-	GlowMoth = { speed = 4, range = 8, lift = 2.5 },
-	RockBeetle = { speed = 2.5, range = 6, lift = 0.6 },
 	Mundane_Lion = { speed = 6, range = 16, lift = 0.0 },
 }
+
+-- Every name a place may use for a kind. Lower case, spaces and underscores dropped, so 'Moth', 'moth' and
+-- 'GlowMoth' all land on the lantern moth.
+local ALIASES = {
+	moth = "LanternMoth", lanternmoth = "LanternMoth", glowmoth = "LanternMoth",
+	crab = "CaveCrab", cavecrab = "CaveCrab", crystalcrab = "CaveCrab",
+	skitter = "SandSkitter", sandskitter = "SandSkitter",
+	grub = "GeodeGrub", geodegrub = "GeodeGrub", beetle = "GeodeGrub", rockbeetle = "GeodeGrub",
+	bat = "CaveBat", cavebat = "CaveBat",
+	mundanelion = "Mundane_Lion",
+}
+
+local function slug(text): string
+	return string.gsub(string.lower(tostring(text)), "[%s_%-]", "")
+end
+
+-- The row for a model, and the row's name. `nil` means this model is not a creature.
+local function kindOf(model): (any, string?)
+	local named = model:GetAttribute("Kind")
+	if type(named) == "string" then
+		local row = ALIASES[slug(named)]
+		if row then
+			return KINDS[row], row
+		end
+	end
+	local name = slug(model.Name)
+	if ALIASES[name] then
+		local row = ALIASES[name]
+		return KINDS[row], row
+	end
+	-- a place may prefix the kind ('HG_Creature_W02_02_moth'): the longest alias the name ends with wins
+	local best, longest = nil, 0
+	for alias, row in pairs(ALIASES) do
+		if #alias > longest and string.sub(name, -#alias) == alias then
+			best, longest = row, #alias
+		end
+	end
+	if best then
+		return KINDS[best], best
+	end
+	return nil
+end
 
 local herd = {}
 
@@ -190,9 +240,12 @@ local function collect()
 	collectSeams()
 	herd = {}
 	for _, model in ipairs(workspace:GetDescendants()) do
-		local kind = model:IsA("Model") and KINDS[model.Name]
+		local kind, kindName = nil, nil
+		if model:IsA("Model") then
+			kind, kindName = kindOf(model)
+		end
 		if kind and belongsToPlayer(model) then
-			kind = nil
+			kind, kindName = nil, nil
 		end
 		if kind then
 			local pivot = model:GetPivot()
@@ -200,6 +253,7 @@ local function collect()
 			table.insert(herd, {
 				model = model,
 				kind = kind,
+				kindName = kindName,
 				root = root,
 				sound = root and callSound(model, root) or nil,
 				home = pivot.Position,
@@ -214,6 +268,8 @@ local function collect()
 			model:SetAttribute("HG_Walk", 0)
 			model:SetAttribute("HG_Calls", 0)
 			model:SetAttribute("HG_Fled", 0)
+			-- Pass 146: the kind this body runs, so a check from outside needs no name table.
+			model:SetAttribute("HG_Kind", kindName)
 			-- Pass 145: the home point is on record, so the area rule can be checked from outside.
 			model:SetAttribute("HG_Home", pivot.Position)
 		end
@@ -223,7 +279,7 @@ local function collect()
 	-- the harness counts the lantern moths at runtime and prints the number once
 	local moths = 0
 	for _, entry in ipairs(herd) do
-		if entry.model.Name == MOTH_NAME then
+		if entry.kindName == MOTH_KIND then
 			moths += 1
 		end
 	end
@@ -231,7 +287,7 @@ local function collect()
 	if moths > MOTH_MAX then
 		local seen = 0
 		for _, entry in ipairs(herd) do
-			if entry.model.Name == MOTH_NAME then
+			if entry.kindName == MOTH_KIND then
 				seen += 1
 				if seen > MOTH_MAX then
 					for _, part in ipairs(entry.model:GetDescendants()) do
@@ -248,10 +304,10 @@ local function collect()
 		end
 	end
 	print(string.format("[CreatureLife] lantern moths: %d of a hard max of %d (%d hidden)", moths, MOTH_MAX, hidden))
-	for _, name in ipairs({ "CaveBat", "GlowMoth", "RockBeetle", "Mundane_Lion" }) do
+	for _, name in ipairs({ "LanternMoth", "CaveCrab", "SandSkitter", "GeodeGrub", "CaveBat", "Mundane_Lion" }) do
 		local count = 0
 		for _, entry in ipairs(herd) do
-			if entry.model.Name == name then
+			if entry.kindName == name then
 				count += 1
 			end
 		end
@@ -302,15 +358,62 @@ local function step(entry, dt, now)
 		-- Pass 145: clamp the STEP as well as the target, so a body can never be outside its area even for a
 		-- tick (a moth measured 10.9 studs from home with a range of 8 before this).
 		local nextPosition = inArea(entry.home, position + delta.Unit * stepLength, kind.range)
-		entry.walked += stepLength
-		local look = CFrame.lookAt(nextPosition + Vector3.new(0, kind.lift, 0), nextPosition + delta.Unit * 4 + Vector3.new(0, kind.lift, 0))
-		if entry.root and entry.root.Parent then
-			entry.root.CFrame = look
-		else
-			model:PivotTo(look)
+		-- Pass 146: a seam is never blocked. If the step would put the body inside the clearance, the body
+		-- holds this tick and picks a new waypoint, so a creature walks round a seam instead of onto it.
+		if not clearOfSeams(nextPosition) then
+			entry.target = safeWaypoint(entry.home, kind.range)
+			nextPosition = position
 		end
-		model:SetAttribute("HG_Walk", entry.walked)
+		if (nextPosition - position).Magnitude > 0.01 then
+			entry.walked += stepLength
+			local look = CFrame.lookAt(nextPosition + Vector3.new(0, kind.lift, 0), nextPosition + delta.Unit * 4 + Vector3.new(0, kind.lift, 0))
+			if entry.root and entry.root.Parent then
+				entry.root.CFrame = look
+			else
+				model:PivotTo(look)
+			end
+			model:SetAttribute("HG_Walk", entry.walked)
+		end
 	end
+
+	-- Pass 146: the area rule is kept on the body that results, not only on the point we asked for. A body
+	-- found outside its range is set back on the edge and its waypoint is cleared, so a walk starts again
+	-- from inside. This is what makes "never leave their own area" true whatever else moves a body.
+	local settled = model:GetPivot()
+	local drift = Vector2.new(settled.Position.X - entry.home.X, settled.Position.Z - entry.home.Z)
+	if drift.Magnitude > kind.range + 0.05 then
+		local edge = entry.home + Vector3.new(drift.Unit.X, 0, drift.Unit.Y) * kind.range
+		local pulled = CFrame.new(edge.X, settled.Position.Y, edge.Z) * settled.Rotation
+		if entry.root and entry.root.Parent then
+			entry.root.CFrame = pulled
+		else
+			model:PivotTo(pulled)
+		end
+		entry.target = safeWaypoint(entry.home, kind.range)
+		settled = model:GetPivot()
+		-- Pass 146: the pull must not park a body on a seam. If the edge it was pulled to is inside the
+		-- clearance, the body walks in toward its own home until it is clear (a grub was measured 2.01
+		-- studs from a seam before this).
+		if not clearOfSeams(settled.Position) then
+			local spot = settled.Position
+			for step = 1, 10 do
+				local probe = spot + (entry.home - spot).Unit * (1.5 * step)
+				if clearOfSeams(probe) then
+					spot = probe
+					break
+				end
+			end
+			local pulledIn = CFrame.new(spot) * settled.Rotation
+			if entry.root and entry.root.Parent then
+				entry.root.CFrame = pulledIn
+			else
+				model:PivotTo(pulledIn)
+			end
+			settled = model:GetPivot()
+		end
+		drift = Vector2.new(settled.Position.X - entry.home.X, settled.Position.Z - entry.home.Z)
+	end
+	model:SetAttribute("HG_Area", drift.Magnitude)
 
 	-- a call: face the nearest player and hop once
 	if player and now >= entry.nextCall and distance > 4 then
@@ -396,5 +499,11 @@ function CreatureLife.start()
 	end)
 	print("[CreatureLife] walking, calling, fleeing")
 end
+
+-- Pass 146: the kind table and the name lookup are readable from outside, so a check in Play can ask
+-- "what would this model run as?" without a second copy of the rules.
+CreatureLife.KINDS = KINDS
+CreatureLife.ALIASES = ALIASES
+CreatureLife.kindOf = kindOf
 
 return CreatureLife

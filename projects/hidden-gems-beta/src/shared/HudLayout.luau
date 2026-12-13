@@ -65,6 +65,63 @@ end
 
 HudLayout.rect = rect
 
+-- Pass 146: the NPC talk box. ONE box, one short line, and it sits in its own band: centred, clear above
+-- the bottom bar, and far enough from the middle that the bag panel (340 x 260, centred) never touches it.
+HudLayout.TALK_H = 84
+HudLayout.TALK_W_MAX = 560
+HudLayout.TALK_GAP = 8
+HudLayout.BAG_PANEL_H = 260 -- BagClient's PANEL_H
+
+-- The guide card: the quest panel GuidanceHud draws at the left, 566 x 96 at (12, 214).
+function HudLayout.guideRect()
+	return rect(12, 214, 566, 96)
+end
+
+-- The bag panel's rectangle, from the same numbers BagClient uses: the width fits the screen and the panel
+-- stands in the middle of it.
+function HudLayout.bagRect(vp, panelHeight: number)
+	local w = HudLayout.bagWidth(vp.w)
+	local h = math.max(1, panelHeight)
+	return rect((vp.w - w) / 2, (vp.h - h) / 2, w, h)
+end
+
+-- The talk band: centred on the screen, its top edge 8 px above the bottom bar's top edge. If that band
+-- would sit on the bag panel or the guide card, the box moves up above the guide card instead. If neither
+-- band is clear (a 360 px tall screen is that tight), the first band is kept and the box hides while a
+-- panel is open, which `TalkBox` does.
+function HudLayout.talkBox(vp)
+	local bar = HudLayout.bottomBar(vp)
+	local margin = math.max(HudLayout.MARGIN, vp.short * 0.02)
+	local w = math.min(HudLayout.TALK_W_MAX, vp.w - margin * 2)
+	local h = HudLayout.TALK_H
+	local x = (vp.w - w) / 2
+	local guide = HudLayout.guideRect()
+	local bag = HudLayout.bagRect(vp, HudLayout.BAG_PANEL_H)
+	local top = HudLayout.topBar(vp)
+	local banner = HudLayout.banner(vp)
+	local first = rect(x, bar.row.y - HudLayout.TALK_GAP - h, w, h)
+	-- the bars and the guide card are always on screen when they show, so they are the hard rule; the bag is
+	-- a panel that opens and closes, so the box gives way to it instead of moving for it
+	local hard = function(r)
+		return HudLayout.crosses(r, guide) or HudLayout.crosses(r, top) or HudLayout.crosses(r, banner)
+			or HudLayout.crosses(r, bar.row)
+	end
+	if not hard(first) and not HudLayout.crosses(first, bag) then
+		return first
+	end
+	local second = rect(x, guide.y - HudLayout.TALK_GAP - h, w, h)
+	if not hard(second) then
+		return second
+	end
+	return first
+end
+
+-- Two rectangles touch or cross. A gap of exactly one pixel is clear. (`HudLayout.overlaps` is the older
+-- list version further down, so this one is named for the pair it takes.)
+function HudLayout.crosses(a, b): boolean
+	return a.x < b.x + b.w and b.x < a.x + a.w and a.y < b.y + b.h and b.y < a.y + a.h
+end
+
 function HudLayout.viewport(width: number, height: number)
 	local w = math.max(1, width)
 	local h = math.max(1, height)
