@@ -1,6 +1,6 @@
 --!nonstrict
 -- StarterPlayerScripts/BetaClient/MovePoseRunner
--- Pass 161: the movement pose, wired to the character, one runner per player.
+-- Pass 162: the movement pose, wired to the character, one runner per player.
 --
 -- WHAT IT DOES
 --   Every frame it reads the move vector the Humanoid is walking on, the real speed and the sprint state, calls
@@ -16,6 +16,12 @@
 --   Standing still, the pose is not written at all: the clips own the joints and nothing here fights them. The
 --   runner starts on every spawn and stops on death, respawn and leave, so a dead rig is never written.
 --
+-- FAIL LOUDLY (pass 162)
+--   `Died` is not an event on a Model: connecting to it threw, and the throw killed `attach` after the
+--   runner table was already in the list, so the runner stayed half-built and published nothing. The death signal
+--   is `humanoid.Died` now, every connection is kept in `runner.connections`, and a character that cannot give
+--   the humanoid, the root or the waist joint prints one line and gets no runner at all.
+--
 -- THE PROOF NUMBERS
 --   Every frame the pose it computed is published on the character as `HG_Pose*`, so a picture and a log line
 --   read the same values: direction, yaw, lean, bank, waist, arm open, stride and speed.
@@ -29,6 +35,9 @@ local MovePose = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("
 local MovePoseRunner = {}
 
 MovePoseRunner.QUIET_SPEED = 0.6 -- studs/s. Below this the character is standing, and the pose writes nothing.
+-- The joints the pose cannot work without. The waist carries the turn, the lean and the bank; a character with
+-- no waist joint gets no runner, rather than a runner that writes half a pose every frame.
+MovePoseRunner.REQUIRED = { "waist" }
 
 local runners = {}
 MovePoseRunner.runners = runners
@@ -44,20 +53,47 @@ local function publish(character, state)
 	character:SetAttribute("HG_PoseSpeed", math.floor(state.outSpeed * 10 + 0.5) / 10)
 end
 
+-- One line, naming what is missing, and no runner. A silent return is what hid the fault last pass.
+local function refuse(character, reason)
+	local name = "no character"
+	if character then
+		name = character.Name or "unnamed"
+	end
+	warn(string.format("[Move] no runner for %s: %s", name, reason))
+	MovePoseRunner.lastRefusal = { character = character, reason = reason }
+	return nil
+end
+
 function MovePoseRunner.attach(character)
-	if not character or runners[character] then
-		return runners[character]
+	if not character then
+		return refuse(nil, "no character")
+	end
+	if runners[character] then
+		return runners[character] -- a second attach for the same character binds nothing twice
 	end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if not humanoid then
+		return refuse(character, "no Humanoid")
+	end
 	local root = character:FindFirstChild("HumanoidRootPart")
-	if not humanoid or not root then
-		return nil
+	if not root then
+		return refuse(character, "no HumanoidRootPart")
 	end
 	local joints = MovePose.bind(character)
 	-- The right shoulder is never this runner's: `PickaxeIK` puts one IKControl on that chain for the length of
 	-- a swing, and a second writer on the same chain makes the arm jitter. Dropping the row here is the whole
 	-- guard, and `MovePose.apply` skips a joint it does not have.
 	joints.shoulderRight = nil
+	local missing = {}
+	for _, name in ipairs(MovePoseRunner.REQUIRED) do
+		if not joints[name] then
+			table.insert(missing, name)
+		end
+	end
+	if #missing > 0 then
+		return refuse(character, "no joint " .. table.concat(missing, ", "))
+	end
+
 	local runner = {
 		character = character,
 		humanoid = humanoid,
@@ -65,12 +101,21 @@ function MovePoseRunner.attach(character)
 		joints = joints,
 		state = MovePose.newState(),
 		written = 0,
+		connections = {},
 	}
 	runners[character] = runner
-	character.Died:Connect(function()
+
+	local function watch(signal, handler)
+		if signal and signal.Connect then
+			table.insert(runner.connections, signal:Connect(handler))
+		end
+	end
+
+	-- the death signal is the Humanoid's, not the Model's: a Model has no `Died`
+	watch(humanoid.Died, function()
 		MovePoseRunner.detach(character)
 	end)
-	character.AncestryChanged:Connect(function()
+	watch(character.AncestryChanged, function()
 		if not character.Parent then
 			MovePoseRunner.detach(character)
 		end
@@ -78,11 +123,22 @@ function MovePoseRunner.attach(character)
 	return runner
 end
 
+-- Take the runner off the character and disconnect everything it connected, so a dead rig leaves nothing behind.
 function MovePoseRunner.detach(character)
 	if not character then
 		return false
 	end
+	local runner = runners[character]
 	runners[character] = nil
+	if not runner then
+		return false
+	end
+	for _, connection in ipairs(runner.connections or {}) do
+		if connection and connection.Disconnect then
+			connection:Disconnect()
+		end
+	end
+	runner.connections = {}
 	return true
 end
 
@@ -119,7 +175,7 @@ end
 RunService.Heartbeat:Connect(function(dt)
 	for character, runner in pairs(runners) do
 		if not character.Parent then
-			runners[character] = nil
+			MovePoseRunner.detach(character)
 			continue
 		end
 		MovePoseRunner.tick(runner, dt)

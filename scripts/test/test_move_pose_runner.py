@@ -41,7 +41,7 @@ class RunnerWiringTest(unittest.TestCase):
 
     def test_it_stops_on_death_respawn_and_leave(self) -> None:
         source = text(RUNNER)
-        self.assertIn("character.Died:Connect", source, "a dead rig keeps being written")
+        self.assertIn("watch(humanoid.Died", source, "a dead rig keeps being written")
         self.assertIn("MovePoseRunner.detach(character)", source, "there is no detach path")
         self.assertIn("player.CharacterRemoving:Connect", source, "a leaving character is not detached")
         self.assertIn("Players.PlayerRemoving:Connect", source, "a leaving player is not detached")
@@ -59,6 +59,43 @@ class RunnerWiringTest(unittest.TestCase):
         runner = text(RUNNER)
         self.assertNotIn("LoadAnimation", runner, "the runner loads a clip of its own")
         self.assertNotIn("AnimationId", runner, "the runner uses an asset")
+
+
+class BindAndDeathTest(unittest.TestCase):
+    """The fault that hid the runner last pass: a Model has no `Died`, and the throw killed attach."""
+
+    def test_death_is_the_humanoids_signal(self) -> None:
+        source = text(RUNNER)
+        self.assertNotIn("character.Died", source, "the runner connects to a Model's Died, which does not exist")
+        self.assertIn("watch(humanoid.Died", source, "the death signal is not the Humanoid's")
+
+    def test_every_connection_is_kept_and_dropped(self) -> None:
+        source = text(RUNNER)
+        self.assertIn("connections = {}", source, "the runner keeps no list of its connections")
+        self.assertIn("table.insert(runner.connections", source, "a connection is made and not kept")
+        self.assertIn("connection:Disconnect()", source, "detach does not disconnect what it connected")
+
+    def test_it_refuses_loudly_and_gets_no_runner(self) -> None:
+        source = text(RUNNER)
+        self.assertIn("local function refuse(character, reason)", source, "a missing part returns silently")
+        self.assertIn("warn(string.format(\"[Move] no runner for %s: %s\"", source, "the refusal is not printed")
+        self.assertIn("MovePoseRunner.REQUIRED", source, "the runner does not name the joints it cannot work without")
+        for reason in ("no Humanoid", "no HumanoidRootPart", "no joint "):
+            self.assertIn(reason, source, "the refusal for %r is missing" % reason)
+
+    def test_a_second_attach_binds_nothing_twice(self) -> None:
+        source = text(RUNNER)
+        block = source[source.index("function MovePoseRunner.attach"):source.index("local runner = {")]
+        self.assertIn("if runners[character] then", block, "attach has no guard against a second bind")
+        self.assertIn("return runners[character]", block, "a second attach makes a second runner")
+
+    def test_the_self_test_covers_the_four_cases(self) -> None:
+        path = ROOT / "scripts" / "test" / "move_pose_runner_selftest.luau"
+        self.assertTrue(path.exists(), "the runner self-test file is gone")
+        body = path.read_text(encoding="utf-8")
+        for case in ('check("withHumanoid"', 'check("noHumanoid"', 'check("death"', 'check("respawn"'):
+            self.assertIn(case, body, "the self-test has no %s case" % case)
+        self.assertIn("MovePoseRunner.attach(char)", body, "the self-test never attaches a fake character")
 
 
 if __name__ == "__main__":
