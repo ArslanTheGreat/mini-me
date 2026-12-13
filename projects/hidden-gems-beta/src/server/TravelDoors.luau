@@ -75,11 +75,13 @@ local Cfg = {
 	lintel = 1.2,
 	gemSize = 0.7,
 
-	-- Pass 134: the portal. The rift fills the opening the frame already has, the brightness is one step
-	-- at 12 studs (never a slide), and the bands turn at a fixed rate. Parts per door: rift, three bands,
-	-- spill. Lights: rim and floor. Nothing is made after the build.
+	-- Pass 134: the portal. The rift fills the opening the frame already has and the brightness is one step
+	-- at 12 studs (never a slide).
+	-- Pass 145: no spiral. Three cross-pieces read as a swirl, so the surface now turns with two blades at
+	-- the rim, 180 degrees apart, around the middle of the oval. Visible parts per door: 10 (sill, 2 posts,
+	-- lintel, rift, 2 blades, spill, sign, gem); the old three bands are set aside, hidden, not deleted.
 	portal = {
-		bands = 3,
+		blades = 2,
 		nearStuds = 12,
 		rimFar = 1.2,
 		rimNear = 3.0, -- one step, x2.5
@@ -264,28 +266,44 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 	rift:SetAttribute("RiftWidth", openingW)
 	rift:SetAttribute("RiftHeight", openingH)
 
-	-- thin bands inside the oval that turn, so the surface reads as something you can step into
-	local swirl = model:FindFirstChild("RiftSwirl")
-	if swirl and not swirl:IsA("Model") then
-		swirl.Name = "RiftSwirl_legacy"
-		swirl = nil
+	-- Pass 145: the surface turns. No spiral: two blades at the rim, 180 degrees apart, turn around the middle
+	-- of the oval, so the rift reads as moving without a swirl. Two parts per door, one pivot per frame.
+	local oldSwirl = model:FindFirstChild("RiftSwirl")
+	if oldSwirl then
+		-- the pass-134 bands are set aside, hidden and never deleted: no spiral is left on screen.
+		oldSwirl.Name = "RiftSwirl_legacy"
+		for _, old in ipairs(oldSwirl:GetDescendants()) do
+			if old:IsA("BasePart") then
+				old.Transparency = 1
+				old.CanCollide = false
+				old.CanQuery = false
+				old.CanTouch = false
+				old.CastShadow = false
+			end
+		end
 	end
-	if not swirl then
-		swirl = Instance.new("Model")
-		swirl.Name = "RiftSwirl"
-		swirl.Parent = model
+	local turn = model:FindFirstChild("RiftTurn")
+	if turn and not turn:IsA("Model") then
+		turn.Name = "RiftTurn_legacy"
+		turn = nil
+	end
+	if not turn then
+		turn = Instance.new("Model")
+		turn.Name = "RiftTurn"
+		turn.Parent = model
 	end
 	local bandCentre = at(0, openingY, -0.35)
-	for i = 1, Cfg.portal.bands do
-		local band = piece(swirl, "Band" .. i, Vector3.new(5.2, 0.22, 0.2),
-			bandCentre * CFrame.Angles(0, 0, math.rad((i - 1) * 180 / Cfg.portal.bands)), bright, Enum.Material.Neon)
-		band.Transparency = 0.1
-		band.CanCollide = false
-		band.CanQuery = false
-		band.CanTouch = false
-		band.CastShadow = false
+	for i = 1, Cfg.portal.blades do
+		local blade = piece(turn, "Blade" .. i, Vector3.new(0.5, 2.1, 0.28),
+			bandCentre * CFrame.Angles(0, 0, math.rad((i - 1) * 180)) * CFrame.new(0, openingH / 2 - 1.4, 0),
+			bright, Enum.Material.Neon)
+		blade.Transparency = 0.15
+		blade.CanCollide = false
+		blade.CanQuery = false
+		blade.CanTouch = false
+		blade.CastShadow = false
 	end
-	swirl.PrimaryPart = swirl:FindFirstChild("Band1")
+	turn.PrimaryPart = turn:FindFirstChild("Blade1")
 
 	-- a bright rim on the oval, and the light that goes with it
 	local rim = rift:FindFirstChild("RiftRim")
@@ -431,7 +449,7 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 	table.insert(rifts, {
 		door = door,
 		rift = rift,
-		swirl = swirl,
+		turn = turn,
 		centre = bandCentre,
 		rimLight = rimLight,
 		floorLight = floorLight,
@@ -559,7 +577,9 @@ local function startPortalLoop(holder: Instance)
 		elapsed += dt
 		for _, r in ipairs(rifts) do
 			r.angle += turn * dt
-			r.swirl:PivotTo(r.centre * CFrame.Angles(0, 0, r.angle))
+			if r.turn then
+				r.turn:PivotTo(r.centre * CFrame.Angles(0, 0, r.angle))
+			end
 		end
 		slow += dt
 		if slow >= 0.25 then

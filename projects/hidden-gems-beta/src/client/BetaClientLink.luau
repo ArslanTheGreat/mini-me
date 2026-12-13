@@ -6,6 +6,9 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+-- Pass 145: one attribute says this script ran, so a fresh join can be checked without the console.
+game:GetService("Players").LocalPlayer:SetAttribute("HG_LinkAt", os.clock())
+
 local TRIES = 10
 local WAIT_SECONDS = 15
 
@@ -60,5 +63,19 @@ if state then
 		print(string.format("[ClientLink] save state now %s", tostring(value)))
 	end)
 end
+
+-- Pass 145: the player's five animation states have one owner, and it starts here. A LocalScript added to the
+-- open place did not start on a play start until it was disabled and enabled once (proved with a probe script
+-- on 13 Dec 2026), and a player who joins without it walks with no animation at all. This script has always
+-- run on join, so it requires the module and the module starts itself when it is required.
+task.spawn(function()
+	local ok, err = pcall(function()
+		return require(script.Parent:WaitForChild("Locomotion", 20))
+	end)
+	if not ok then
+		game:GetService("Players").LocalPlayer:SetAttribute("HG_LinkErr", tostring(err))
+	end
+	print(if ok then "[ClientLink] locomotion started" else "[ClientLink] locomotion failed: " .. tostring(err))
+end)
 
 return "BetaClientLink ready"

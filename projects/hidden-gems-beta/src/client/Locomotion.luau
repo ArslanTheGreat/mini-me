@@ -1,5 +1,10 @@
 --!nonstrict
--- StarterPlayerScripts/BetaClient/Locomotion
+-- StarterPlayerScripts/BetaClient/Locomotion (ModuleScript, started by BetaClientLink)
+-- Pass 145: this is a module now, not a LocalScript. A LocalScript added to the open place did not start on a
+-- play start until it was disabled and enabled once (proved with a probe script on 13 Dec 2026), and a player
+-- who joins without it walks with no animation at all. BetaClientLink has always run on join, so it requires
+-- this module and the module starts itself when it is required. Nothing else changed.
+--
 -- Pass 144: the player's locomotion set, all R15, one style. Idle, walk, run, jump and fall come from
 -- `Shared/LocomotionSet` (Roblox's own R15 defaults, used by id) and this one module owns them.
 --
@@ -21,9 +26,12 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local player = Players.LocalPlayer
+player:SetAttribute("HG_MoveStarted", os.clock())
 print("[Move] start")
+player:SetAttribute("HG_MoveStage", 1)
 local Set = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("LocomotionSet"))
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
+player:SetAttribute("HG_MoveStage", 2)
 
 local Locomotion = {}
 
@@ -94,9 +102,10 @@ local function build(char): boolean
 		print(string.format("[Move] %s %d: %s", name, id, (ok and track and track.Length > 0)
 			and string.format("%.3f s, rate %.2f", track.Length, Set.RATE[name]) or "no clip"))
 	end
+	player:SetAttribute("HG_MoveClips", loaded)
 	print(string.format("[Move] %s: %d of %d clips, walk %d, sprint %d", Set.NAME, loaded, #Set.ORDER,
 		Config.walkSpeed or 18, Config.sprintSpeed or 26))
-	return loaded == #Set.ORDER
+	return loaded > 0
 end
 
 local function play(name: string)
@@ -141,15 +150,24 @@ local function wanted(): string
 end
 
 local function watch(char)
-	-- Pass 144: the first build ran 0.3 s after spawn, before `HumanoidRootPart` existed, and the module
-	-- then never tried again (state stayed nil). Wait for the rig here instead of betting on one tick.
+	-- Pass 145: a fault here used to kill the thread with no trace on the client. Every step now reports
+	-- itself in an attribute and a fault is caught, so a join can be checked without the console.
+	player:SetAttribute("HG_MoveStage", 3)
 	char:WaitForChild("Humanoid", 15)
 	char:WaitForChild("HumanoidRootPart", 15)
-	if not build(char) then
-		print("[Move] no rig to animate")
-		return
+	player:SetAttribute("HG_MoveStage", 4)
+	-- Pass 145: the first build can run before the rig is ready to load clips (0 of 5), and the old code
+	-- then stopped for good with no state. Try five times, a half second apart, and keep whatever loads.
+	local ready = false
+	for attempt = 1, 5 do
+		ready = build(char)
+		if ready then
+			break
+		end
+		player:SetAttribute("HG_MoveStage", 4 + attempt)
+		task.wait(0.5)
 	end
-	print("[Move] watching " .. char.Name)
+	print("[Move] watching " .. char.Name .. (if ready then "" else " with no clips yet"))
 	report()
 	play("idle")
 	humanoid.StateChanged:Connect(function()
@@ -157,8 +175,16 @@ local function watch(char)
 	end)
 end
 
+local function runWatch(char)
+	local ok, err = pcall(watch, char)
+	if not ok then
+		player:SetAttribute("HG_MoveErr", tostring(err))
+		print("[Move] failed: " .. tostring(err))
+	end
+end
+
 if player.Character then
-	watch(player.Character)
+	runWatch(player.Character)
 end
 player.CharacterAdded:Connect(function(char)
 	local animate = char:FindFirstChild("Animate")
@@ -166,7 +192,7 @@ player.CharacterAdded:Connect(function(char)
 		animate.Disabled = true
 	end
 	task.wait(0.3)
-	watch(char)
+	runWatch(char)
 end)
 
 -- one tick, cheap: the state is written only when it changes

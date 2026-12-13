@@ -23,8 +23,12 @@ local MOTH_MAX = 6
 -- One short call sound per creature, a built-in Roblox sound so no upload is needed. A real roar needs one.
 local CALL_SOUND = "rbxasset://sounds/bass.wav"
 local FLEE_SECONDS = 3
-local FLEE_RANGE = 12
+-- Pass 145: the owner's number. A creature runs when a player is inside 8 studs, not 12.
+local FLEE_RANGE = 8
 local CALL_EVERY = 11
+-- A creature never stands on a seam: every ore seam carries `SeamTier`, and a target within this many studs
+-- of one is refused, so a seam is never hidden by a body.
+local SEAM_CLEAR = 4
 
 -- What each kind does. Speed is studs per second, range is how far it strays from home, lift is how high it
 -- keeps its body off the ground (the bats and moths fly).
@@ -135,7 +139,55 @@ local function waypoint(home, range)
 	return home + Vector3.new(math.cos(angle) * radius, 0, math.sin(angle) * radius)
 end
 
+-- Pass 145: the seam list, read once at start and refreshed with the herd.
+local seams = {}
+
+local function collectSeams()
+	seams = {}
+	for _, thing in ipairs(workspace:GetDescendants()) do
+		-- a seam is a MODEL with `SeamTier` (VillageCavern marks the outcrops), not a bare part
+		if thing:GetAttribute("SeamTier") then
+			if thing:IsA("BasePart") then
+				table.insert(seams, thing.Position)
+			elseif thing:IsA("Model") then
+				table.insert(seams, thing:GetPivot().Position)
+			end
+		end
+	end
+end
+
+local function clearOfSeams(point): boolean
+	for _, seam in ipairs(seams) do
+		if Vector2.new(seam.X - point.X, seam.Z - point.Z).Magnitude < SEAM_CLEAR then
+			return false
+		end
+	end
+	return true
+end
+
+-- A waypoint that stands clear of every seam, or home if eight tries all land near one.
+local function safeWaypoint(home, range)
+	for _ = 1, 8 do
+		local point = waypoint(home, range)
+		if clearOfSeams(point) then
+			return point
+		end
+	end
+	return home
+end
+
+-- A creature never leaves its own area: the target is clamped to `range` of home, measured flat.
+local function inArea(home, point, range)
+	local flat = Vector2.new(point.X - home.X, point.Z - home.Z)
+	if flat.Magnitude <= range then
+		return point
+	end
+	local edge = home + Vector3.new(flat.Unit.X, 0, flat.Unit.Y) * range
+	return Vector3.new(edge.X, point.Y, edge.Z)
+end
+
 local function collect()
+	collectSeams()
 	herd = {}
 	for _, model in ipairs(workspace:GetDescendants()) do
 		local kind = model:IsA("Model") and KINDS[model.Name]
@@ -162,9 +214,12 @@ local function collect()
 			model:SetAttribute("HG_Walk", 0)
 			model:SetAttribute("HG_Calls", 0)
 			model:SetAttribute("HG_Fled", 0)
+			-- Pass 145: the home point is on record, so the area rule can be checked from outside.
+			model:SetAttribute("HG_Home", pivot.Position)
 		end
 	end
-	print(string.format("[CreatureLife] %d creatures awake", #herd))
+	print(string.format("[CreatureLife] %d creatures awake, %d seams kept clear, flee at %d studs, 1 tick of %.2f s",
+		#herd, #seams, FLEE_RANGE, TICK))
 	-- the harness counts the lantern moths at runtime and prints the number once
 	local moths = 0
 	for _, entry in ipairs(herd) do
@@ -225,11 +280,17 @@ local function step(entry, dt, now)
 		local flatAway = Vector3.new(away.X, 0, away.Z)
 		local direction = if flatAway.Magnitude > 0.5 then flatAway.Unit
 			else Vector3.new(math.random() - 0.5, 0, math.random() - 0.5).Unit
-		entry.target = entry.home + direction * kind.range
+		local runTo = inArea(entry.home, entry.home + direction * kind.range, kind.range)
+		entry.target = if clearOfSeams(runTo) then runTo else safeWaypoint(entry.home, kind.range)
 	elseif (entry.target - position).Magnitude < 1.5 then
 		-- arrived, or the flee point is where it already stands: choose a walk of its own
-		entry.target = waypoint(entry.home, kind.range)
+		entry.target = safeWaypoint(entry.home, kind.range)
 	end
+
+	-- Pass 145: stay inside the area, whatever the target says.
+	entry.target = inArea(entry.home, entry.target, kind.range)
+	model:SetAttribute("HG_Area", Vector2.new(position.X - entry.home.X, position.Z - entry.home.Z).Magnitude)
+	model:SetAttribute("HG_Range", kind.range)
 
 	local goal = entry.target
 	local flat = Vector3.new(goal.X, position.Y, goal.Z)
@@ -238,7 +299,9 @@ local function step(entry, dt, now)
 	model:SetAttribute("HG_Goal", distanceToGoal)
 	if distanceToGoal > 0.2 then
 		local stepLength = math.min(kind.speed * dt, distanceToGoal)
-		local nextPosition = position + delta.Unit * stepLength
+		-- Pass 145: clamp the STEP as well as the target, so a body can never be outside its area even for a
+		-- tick (a moth measured 10.9 studs from home with a range of 8 before this).
+		local nextPosition = inArea(entry.home, position + delta.Unit * stepLength, kind.range)
 		entry.walked += stepLength
 		local look = CFrame.lookAt(nextPosition + Vector3.new(0, kind.lift, 0), nextPosition + delta.Unit * 4 + Vector3.new(0, kind.lift, 0))
 		if entry.root and entry.root.Parent then

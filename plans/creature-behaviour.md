@@ -87,3 +87,27 @@ but the body stayed put. That is the first thing to fix in the next pass.
   `lantern moths: 3 of a hard max of 6 (0 hidden)`; a moth over the cap is hidden and not stepped.
 - `HG_Goal` (distance to the current target) was added because the first stubborn symptom was a creature that
   believed it had arrived; it is the quickest read when a walk stops.
+
+## Pass 145 - the mind: flee at 8, the area, the seam, the player
+
+The owner's four rules for a creature: flee at **8 studs**, never block a seam, never leave its own area,
+one behaviour loop for each kind. One `step()` and one `Heartbeat` drive every kind, so the four rules are
+written once.
+
+- **Flee at 8.** `FLEE_RANGE` is 8, down from 12. Measured: the player was set 7.9 studs from a `GlowMoth`
+  and `HG_Fled` went **0 to 1**.
+- **Its own area.** `inArea(home, point, range)` clamps the **target and the step**, so a body cannot be
+  outside its range for a tick. Measured over 2 s: the moth walked **3.89 studs** at speed 4 and sat
+  **3.7 studs** from home of a range of 8; the worst body over 3 s was a `CaveBat` at **11.55 of 12**.
+- **Never blocks a seam.** Every model with `SeamTier` is a seam; 52 were found. A waypoint within
+  **4 studs** of one is refused, and a flee point is checked the same way. Measured: the closest body to a
+  seam was **4.2 studs** (`RockBeetle`).
+- **The player is never a creature.** Pass 143's bug: `KINDS[model.Name]` matched the player's own
+  character (`Mundane_Lion`), and `prepareRig` froze it. `belongsToPlayer()` refuses a player's character in
+  both `collect()` and `prepareRig()`, and **`scripts/test/test_creature_mind.py`** fails if either path
+  loses that check, if the flee range leaves 8, if the step loses its clamp, or if the seam guard goes.
+- `HG_Home`, `HG_Range` and `HG_Area` are on each model, so the area rule can be read from outside.
+
+The names the owner listed (lantern moth, cave crab, sand skitter, geode grub) are not the names in the
+place yet: the four kinds that exist are `CaveBat`, `GlowMoth`, `RockBeetle` and `Mundane_Lion`. The loop is
+written by kind, so a renamed or new kind needs one row in `KINDS`, nothing else.
