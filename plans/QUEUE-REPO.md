@@ -67,6 +67,16 @@ this file does not copy them. This side does not edit `src`: the build side owns
 - The freed lock: `scripts/lock_check.py` read the two times before the holder, so a released lock
   (`HOLDER: nobody`, a dash for each time) exited 2 on its normal end state. It now reads `nobody`
   first and prints `LOCK FREE`, with a check behind it.
+- Pass 146 and pass 142 on the board: one heading with BETA v378, `bcf758d` and `b5cb28b`, the
+  flicker list at 0, and one honest line each on what Play showed and what was Edit only.
+- The pickaxe in the register: licence CC0 1.0, sha256, Model 90558398660798, MeshPart
+  135832411190704, and BUFFY as the one who placed it at `b5cb28b` - recorded first at `b7dc2eb`.
+- The daily page: `docs/day/2026-12-13.md` now carries BETA v378 and pass 142, and is updated every
+  pass. Draw calls and triangles are marked as not available yet, with the reason, and no number.
+- The count tool narrowed: `maintain.py --write` rewrites only the one mirror line it owns, and
+  `test_maintain.py` proves an old feature line and an older check line keep their number.
+- The lock cannot be taken twice: `lock_check.py take --holder NAME` refuses another name and
+  refuses a second take by the same one; a stale lock is taken over with a line that says so.
 
 ## NOW
 
