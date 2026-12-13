@@ -38,6 +38,7 @@ inside 0-9 s, though: rows 1-3 (18 frames) are the stair clip and **row 4 (6 fra
 | sheet | length | what it shows | item it serves |
 | --- | --- | --- | --- |
 | `a-8865-move8` | 12.9 s | "Realistic 8 Directional Movement": a blocky figure running the eight directions in a grey tiled arena, mostly from behind. Intro card on `f1`-`f2` (0.00-0.86 s), motion from `f3` (1.72 s). Six bullets on screen. | **1** 8-direction movement, and the lean |
+| `a-8865-stride` | 1.2 s | 36 frames at 30 fps, six across, one frame is 1/30 s: the same 8-direction run, one and a bit strides, **the walk and sprint table's source**. | **1** the arm axis, the lean and the knee plane |
 | `b-8866-sprint` | 16.3 s | "Realistic Sprint System": the same kind of figure sprinting in the arena with a forward lean, a stamina bar top right, dust at the start. Dark title card on `f7` (6.52 s) and `f16` (16.30 s). | **2** sprint lean, and the cadence of **1** |
 | `d-8868-stair` + `d-8868-stairs` | 30.4 s | Three sections in one clip: "IK FOOT" walking up a white staircase (`f1`-`f5`, 0.00-8.11 s); "Realistic Health System" with a red voxel, a health bar and a red screen vignette (`f6`-`f12`, 10.13-22.29 s); "Realistic Landing System + Fall Damage" (`f13`-`f16`, 24.32-30.40 s). | **3** foot IK, **5** the health flash, **7** the landing tiers |
 | `e-8870-r15adv` | 20.8 s | "ADVANCED R15 MOVEMENT SYSTEM": slide, slide jump, wall run, dashing, boosting, roll, afterimages, vaulting. Sections in order on the sheet: `f1` "8+ UNIQUE INPUT ACTIONS", `f2`-`f5` slide/wall run/dash, `f5`-`f9` mobile pad, `f11`-`f12` "AFTERIMAGES", `f13`-`f16` "VAULTING". | **6** parkour |
@@ -146,8 +147,20 @@ are 0.86 s apart, so the frame count comes from the ease maths, not from the she
 
 ### The walk and sprint table, 20 rows
 
+**Read these three lines first. They are the three things the game does wrong now, and the number that fixes each.**
+
+1. **The arms cross the chest.** The shoulder is written on **Z** (a roll across the body), not on X. A Z rotation is
+   what folds the arms inward. **Fix: shoulder forward/back on X only, Z = 0, swing ±20° at the walk and ±28° at the
+   sprint.**
+2. **The body bends at the waist.** `blender/poses.py` carries `LowerTorso = 14°` plus `UpperTorso = 2°`, so the
+   chest folds forward 16° on a walk. **Fix: one lean number, 3° at the walk and 8° at the sprint, and 0° of extra
+   waist bend.**
+3. **The knees swing inward.** Any Y or Z on the leg joints turns the knee toward the other leg. **Fix: hip and knee
+   on X only, knee peak 64° at the walk and 78° at the sprint, the two shins parallel.**
+
 This is the table to type into `Animator`: one row per frame of **one full stride**, both steps. Every number is in
-degrees except the hip height, which is in studs.
+degrees except the hip height, which is in studs. **The source is `a-8865-stride.png`**: 36 frames across 1.2 s at
+30 fps, six across, one frame is 1/30 s. It replaces the 16-frame `a-8865` sheet for the walk.
 
 **How the rows run.** Row 0 is the **left heel strike**. The right heel strikes on **row 10**, and row 19 leads back
 into row 0, so the stride loops. **Rows 0-9: the left leg leads. Rows 10-19: the right leg leads.**
@@ -156,9 +169,11 @@ into row 0, so the stride loops. **Rows 0-9: the left leg leads. Rows 10-19: the
 above needs **6.67 frames at walk 18** and **5.56 at sprint 26**, so the Animator speed is **3.00 at walk** and
 **3.60 at sprint**. That is a real cost and it is in the limits row under the table.
 
-**What the two angle signs mean.** Hip positive is the thigh forward, knee positive is the shin folded back,
-shoulder positive is the arm forward, lean positive is the chest forward. The left shoulder is always the right
-shoulder with the sign flipped, so it is not printed twice.
+**What each sign and axis means.** Every hip, knee, shoulder and elbow number is a rotation on **X only**: hip
+positive is the thigh forward, knee positive is the shin folded back, shoulder positive is the arm forward, elbow
+positive is the forearm straightened. **Any Y or Z on these joints is a fault**, not a small number. The left
+shoulder carries the right shoulder's number with the sign flipped, so the arms alternate. Lean is one number, in
+degrees off vertical, on the lower torso, with the chest and head at 0.
 
 **The hip height** is the distance from the hip line to the planted sole, in studs, from the rig's own leg: two
 0.97-stud bones, so `h = 0.97·cos(hip) + 0.97·cos(hip − knee)` on the straighter leg (the larger of the two).
@@ -169,92 +184,111 @@ Idle is 1.93, and every height below is that formula, not a read.
 The clip does not hold eight separate poses: it turns one stride and keeps the steps. So the stride above is shared,
 and each direction adds these five numbers to it.
 
-| direction | yaw | bank | waist twist | arm open | stride kept | tag |
+| direction | yaw | bank | waist twist | shoulder Z | stride kept | tag |
 | --- | --- | --- | --- | --- | --- | --- |
-| forward | 0° | 0° | 0° | 0° | 1.00 | yaw [read ±10°] at `a-8865` `f3` |
-| forwardLeft | +45° | +4° | +6° | 6° | 0.95 | yaw [read ±12°] at `f5`-`f8` |
-| left | +90° | +8° | +10° | 12° | 0.85 | yaw [read ±10°] at `f11`-`f12` |
-| backLeft | +135° | +4° | +6° | 8° | 0.80 | [est], midpoint |
-| back | 180° | 0° | 0° | 4° | 0.75 | yaw [read ±10°] at `f15`-`f16` |
-| backRight | −135° | −4° | −6° | 8° | 0.80 | [est], midpoint |
-| right | −90° | −8° | −10° | 12° | 0.85 | [read ±10°] at `f11`-`f12`, mirrored |
-| forwardRight | −45° | −4° | −6° | 6° | 0.95 | [read ±12°], mirrored |
+| forward | 0° | 0° | 0° | **0°** | 1.00 | yaw [read ±10°] at `a-8865` `f3` |
+| forwardLeft | +45° | +4° | +6° | **0°** | 0.95 | yaw [read ±12°] at `f5`-`f8` |
+| left | +90° | +8° | +10° | **0°** | 0.85 | yaw [read ±10°] at `f11`-`f12` |
+| backLeft | +135° | +4° | +6° | **0°** | 0.80 | [est], midpoint |
+| back | 180° | 0° | 0° | **0°** | 0.75 | yaw [read ±10°] at `f15`-`f16` |
+| backRight | −135° | −4° | −6° | **0°** | 0.80 | [est], midpoint |
+| right | −90° | −8° | −10° | **0°** | 0.85 | [read ±10°] at `f11`-`f12`, mirrored |
+| forwardRight | −45° | −4° | −6° | **0°** | 0.95 | [read ±12°], mirrored |
 
-These are the numbers `MovePose` already holds. **The yaw stands**; the **bank is ours** (the clip stays upright in
-a strafe, section 1) and must not grow. The stride scale is what a diagonal keeps: `0.95` at 45°, `0.85` across, `0.75`
-at the back, so the feet do not skate further than forward.
+These are the numbers `MovePose` already holds, with **one change: the shoulder's Z is 0 in every direction**, where
+the old table opened it 4-12°. That was the fold. The clip's strafe does not open the arms at all (section 1: no
+roll of the shoulders in the strafe frames), so the fold had no source. **The yaw stands**; the **bank is ours** and
+must not grow. The stride scale is what a diagonal keeps: `0.95` at 45°, `0.85` across, `0.75` at the back, so the
+feet do not skate further than forward.
 
 ### Walk 18: one stride, 20 rows, 30 fps
 
-| row | lead | L hip | L knee | R hip | R knee | L shoulder | R shoulder | elbow | hip h | lean |
+| row | lead | L hip X | L knee X | R hip X | R knee X | L shoulder X | R shoulder X | elbow X | hip h | lean |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | L plant | +30 | 8 | −30 | 26 | −20 | +20 | 78 | 1.74 | 2 |
-| 1 | L | +27 | 11 | −27 | 36 | −19 | +19 | 78 | 1.80 | 2 |
-| 2 | L | +19 | 14 | −19 | 54 | −16 | +16 | 79 | 1.88 | 2 |
-| 3 | L | +11 | 16 | −11 | 64 | −12 | +12 | 80 | 1.92 | 2 |
-| 4 | L | +3 | 20 | −3 | 58 | −6 | +6 | 82 | 1.90 | 2 |
-| 5 | L | +0 | 22 | +0 | 48 | 0 | 0 | 84 | 1.87 | 2 |
-| 6 | L | −3 | 20 | +3 | 42 | +6 | −6 | 82 | 1.86 | 2 |
-| 7 | L | −11 | 18 | +11 | 35 | +12 | −12 | 80 | 1.84 | 2 |
-| 8 | L | −19 | 16 | +19 | 21 | +16 | −16 | 79 | 1.88 | 2 |
-| 9 | L | −27 | 21 | +27 | 14 | +19 | −19 | 78 | 1.81 | 2 |
-| **10** | **R plant** | **−30** | **26** | **+30** | **8** | **+20** | **−20** | **78** | **1.74** | **2** |
-| 11 | R | −27 | 36 | +27 | 11 | +19 | −19 | 78 | 1.80 | 2 |
-| 12 | R | −19 | 54 | +19 | 14 | +16 | −16 | 79 | 1.88 | 2 |
-| 13 | R | −11 | 64 | +11 | 16 | +12 | −12 | 80 | 1.92 | 2 |
-| 14 | R | −3 | 58 | +3 | 20 | +6 | −6 | 82 | 1.90 | 2 |
-| 15 | R | +0 | 48 | +0 | 22 | 0 | 0 | 84 | 1.87 | 2 |
-| 16 | R | +3 | 42 | −3 | 20 | −6 | +6 | 82 | 1.86 | 2 |
-| 17 | R | +11 | 35 | −11 | 18 | −12 | +12 | 80 | 1.84 | 2 |
-| 18 | R | +19 | 21 | −19 | 16 | −16 | +16 | 79 | 1.88 | 2 |
-| 19 | R | +27 | 14 | −27 | 21 | −19 | +19 | 78 | 1.81 | 2 |
+| 0 | L plant | +30 | 8 | −30 | 26 | −20 | +20 | 78 | 1.74 | 3 |
+| 1 | L | +27 | 11 | −27 | 36 | −19 | +19 | 78 | 1.80 | 3 |
+| 2 | L | +19 | 14 | −19 | 54 | −16 | +16 | 79 | 1.88 | 3 |
+| 3 | L | +11 | 16 | −11 | 64 | −12 | +12 | 80 | 1.92 | 3 |
+| 4 | L | +3 | 20 | −3 | 58 | −6 | +6 | 82 | 1.90 | 3 |
+| 5 | L | +0 | 22 | +0 | 48 | 0 | 0 | 84 | 1.87 | 3 |
+| 6 | L | −3 | 20 | +3 | 42 | +6 | −6 | 82 | 1.86 | 3 |
+| 7 | L | −11 | 18 | +11 | 35 | +12 | −12 | 80 | 1.84 | 3 |
+| 8 | L | −19 | 16 | +19 | 21 | +16 | −16 | 79 | 1.88 | 3 |
+| 9 | L | −27 | 21 | +27 | 14 | +19 | −19 | 78 | 1.81 | 3 |
+| **10** | **R plant** | **−30** | **26** | **+30** | **8** | **+20** | **−20** | **78** | **1.74** | **3** |
+| 11 | R | −27 | 36 | +27 | 11 | +19 | −19 | 78 | 1.80 | 3 |
+| 12 | R | −19 | 54 | +19 | 14 | +16 | −16 | 79 | 1.88 | 3 |
+| 13 | R | −11 | 64 | +11 | 16 | +12 | −12 | 80 | 1.92 | 3 |
+| 14 | R | −3 | 58 | +3 | 20 | +6 | −6 | 82 | 1.90 | 3 |
+| 15 | R | +0 | 48 | +0 | 22 | 0 | 0 | 84 | 1.87 | 3 |
+| 16 | R | +3 | 42 | −3 | 20 | −6 | +6 | 82 | 1.86 | 3 |
+| 17 | R | +11 | 35 | −11 | 18 | −12 | +12 | 80 | 1.84 | 3 |
+| 18 | R | +19 | 21 | −19 | 16 | −16 | +16 | 79 | 1.88 | 3 |
+| 19 | R | +27 | 14 | −27 | 21 | −19 | +19 | 78 | 1.81 | 3 |
 
-**Tags on this table:** every hip, knee, shoulder and elbow number is **[est]**. The sheet cannot give them: one
-`a-8865` frame is 0.86 s and a step is 0.22 s, so no joint is caught twice in the same step. They are built from the
-one measured fact (step 2.0 studs, the leg limit at ±30°) plus the gait order the frames show: front leg straightens
-as the back leg pushes off. **The lean is [read ±5°]** for the sprint and **our choice** for the 2° walk (section 2).
-**The hip amplitude
-is [est ±5°]**: it is the angle that gives the 2.0-stud step, `sin⁻¹(2.0 / 4.0) = 30°`.
+**What `a-8865-stride.png` settles, and what it does not.** The figure is seen from behind at about 40 × 70 px per
+tile, so the reads are against the tile grid and the figure's own height:
+
+| read | value | why | tag |
+| --- | --- | --- | --- |
+| the swing axis | **X, forward and back** | no frame shows a hand in front of the chest; both hands stay outboard of the torso the whole stride, which a Z roll cannot do | [read] |
+| shoulder swing | **±20°** | the hands travel 6-8 px fore-aft, and a 1.0-stud arm moves 0.017 studs per degree | [read ±6°] |
+| elbow bend | **84°**, 78-84 | forearms held forward, hands at hip height, all 36 frames | [read ±8°] |
+| lean off vertical | **3°** | the hip-to-head line against the grout lines; 3-4° is the most any frame shows | [read ±3°] |
+| knee plane | **X only, shins parallel** | no frame shows a shin angled toward the midline | [read] |
+| knee peak | **64°** | the swing foot lifts 9-13 px, 0.6-0.9 studs | [read ±12°] |
+| step split | **1.9-2.3 studs** | the feet are 28-34 px apart at the widest | [read ±0.4] |
+
+That step split gives the hip's **30°** amplitude, `sin⁻¹(2.0 / 4.0) = 30°`. **The hip numbers themselves are
+[est]** — the strip gives the split, not the angle of one thigh. **The rows are [est] between the reads:** 36 frames
+hold about 5 strides, so one stride is 6-7 frames and the strip gives 6-7 real poses per step, not 20.
 
 ### Sprint 26: one stride, 20 rows, 30 fps
 
-The same rows, with the stride opened to the 2.4-stud step (**±37°**) and the lean grown to the sprint numbers:
-lower torso 12°, chest +4°, head −8°.
+The same rows, with the stride opened to the 2.4-stud step (**±37°**), the arm swing to **±28°**, and the lean to a
+single **8°**. The chest and the head stay at 0: the head is level because nothing bends above the hips, not because
+the head is counter-rotated.
 
-| row | lead | L hip | L knee | R hip | R knee | L shoulder | R shoulder | elbow | hip h | lean |
+| row | lead | L hip X | L knee X | R hip X | R knee X | L shoulder X | R shoulder X | elbow X | hip h | lean |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | L plant | +37 | 12 | −37 | 55 | −35 | +35 | 86 | 1.65 | 16 |
-| 1 | L | +33 | 16 | −33 | 66 | −33 | +33 | 86 | 1.74 | 16 |
-| 2 | L | +24 | 20 | −24 | 78 | −28 | +28 | 87 | 1.85 | 16 |
-| 3 | L | +13 | 22 | −13 | 73 | −21 | +21 | 88 | 1.90 | 16 |
-| 4 | L | +4 | 26 | −4 | 63 | −11 | +11 | 90 | 1.87 | 16 |
-| 5 | L | +0 | 28 | +0 | 53 | 0 | 0 | 92 | 1.83 | 16 |
-| 6 | L | −4 | 27 | +4 | 48 | +11 | −11 | 90 | 1.80 | 16 |
-| 7 | L | −13 | 25 | +13 | 40 | +21 | −21 | 88 | 1.81 | 16 |
-| 8 | L | −24 | 24 | +24 | 26 | +28 | −28 | 87 | 1.86 | 16 |
-| 9 | L | −33 | 40 | +33 | 18 | +33 | −33 | 86 | 1.75 | 16 |
-| **10** | **R plant** | **−37** | **55** | **+37** | **12** | **+35** | **−35** | **86** | **1.65** | **16** |
-| 11 | R | −33 | 66 | +33 | 16 | +33 | −33 | 86 | 1.74 | 16 |
-| 12 | R | −24 | 78 | +24 | 20 | +28 | −28 | 87 | 1.85 | 16 |
-| 13 | R | −13 | 73 | +13 | 22 | +21 | −21 | 88 | 1.90 | 16 |
-| 14 | R | −4 | 63 | +4 | 26 | +11 | −11 | 90 | 1.87 | 16 |
-| 15 | R | +0 | 53 | +0 | 28 | 0 | 0 | 92 | 1.83 | 16 |
-| 16 | R | +4 | 48 | −4 | 27 | −11 | +11 | 90 | 1.80 | 16 |
-| 17 | R | +13 | 40 | −13 | 25 | −21 | +21 | 88 | 1.81 | 16 |
-| 18 | R | +24 | 26 | −24 | 24 | −28 | +28 | 87 | 1.86 | 16 |
-| 19 | R | +33 | 18 | −33 | 40 | −33 | +33 | 86 | 1.75 | 16 |
+| 0 | L plant | +37 | 12 | −37 | 55 | −28 | +28 | 86 | 1.65 | 8 |
+| 1 | L | +33 | 16 | −33 | 66 | −27 | +27 | 86 | 1.74 | 8 |
+| 2 | L | +24 | 20 | −24 | 78 | −23 | +23 | 87 | 1.85 | 8 |
+| 3 | L | +13 | 22 | −13 | 73 | −16 | +16 | 88 | 1.90 | 8 |
+| 4 | L | +4 | 26 | −4 | 63 | −9 | +9 | 90 | 1.87 | 8 |
+| 5 | L | +0 | 28 | +0 | 53 | 0 | 0 | 92 | 1.83 | 8 |
+| 6 | L | −4 | 27 | +4 | 48 | +9 | −9 | 90 | 1.80 | 8 |
+| 7 | L | −13 | 25 | +13 | 40 | +16 | −16 | 88 | 1.81 | 8 |
+| 8 | L | −24 | 24 | +24 | 26 | +23 | −23 | 87 | 1.86 | 8 |
+| 9 | L | −33 | 40 | +33 | 18 | +27 | −27 | 86 | 1.75 | 8 |
+| **10** | **R plant** | **−37** | **55** | **+37** | **12** | **+28** | **−28** | **86** | **1.65** | **8** |
+| 11 | R | −33 | 66 | +33 | 16 | +27 | −27 | 86 | 1.74 | 8 |
+| 12 | R | −24 | 78 | +24 | 20 | +23 | −23 | 87 | 1.85 | 8 |
+| 13 | R | −13 | 73 | +13 | 22 | +16 | −16 | 88 | 1.90 | 8 |
+| 14 | R | −4 | 63 | +4 | 26 | +9 | −9 | 90 | 1.87 | 8 |
+| 15 | R | +0 | 53 | +0 | 28 | 0 | 0 | 92 | 1.83 | 8 |
+| 16 | R | +4 | 48 | −4 | 27 | −9 | +9 | 90 | 1.80 | 8 |
+| 17 | R | +13 | 40 | −13 | 25 | −16 | +16 | 88 | 1.81 | 8 |
+| 18 | R | +24 | 26 | −24 | 24 | −23 | +23 | 87 | 1.86 | 8 |
+| 19 | R | +33 | 18 | −33 | 40 | −27 | +27 | 86 | 1.75 | 8 |
 
-**Tags:** the lean (12° / +4° / −8°) is **[read ±5°]** from `b-8866` `f5`-`f9`; the hip amplitude (**±37°**) is
-[est] from the 2.4-stud step; the arm swing (`±35°`) and the elbow bend (86-92°) are **[est]**, read only as "arms
-bent and driving" in `b-8866`. **The bob is 1.65 to 1.90, 0.25 studs**, twice the walk's — a consequence of the 74°
-leg split, and it is the number most likely to need a fix after the strip.
+**Tags:** the sprint's **8° lean is [est ±4°]**. The strip `a-8865-stride.png` is the run, not the sprint, and it
+shows the torso within 3-4° of vertical; `b-8866` (a sprint start) was read at 16°. A steady sprint sits between the
+two, and the owner's fault is a body that folds, so the build takes **8**, not 16. **The arm swing (±28°) and the
+elbow (86-92°) are [est ±8°]** — the strip's walk amplitude scaled up, since the sprint needs the same path at
+5.56 frames per stride instead of 6.67. **The hip amplitude (±37°) is [est]** from the 2.4-stud step; the knee peak
+(**78°**) is [est], above the walk's 64° because the foot must clear at a lower hip. **The bob is 1.65 to 1.90,
+0.25 studs**, twice the walk's — a consequence of the 74° leg split, and the number most likely to need a fix after
+the sprint strip.
 
-**Limits row, walk and sprint.** The sheet **cannot show** the roll of the foot from heel strike to toe-off, the hip's
-side-to-side sway, the wrist or forearm roll, or whether the arm crosses the body at the stride's end — at 40 × 70 px
-the wrist is 2 px. It also cannot show which rows survive 3× playback: at Animator speed 3.00 the renderer shows
-about 7 of these 20 rows per cycle, and that chop is the honest price of a 2.0-stud step at 18 studs/s. **The one
-extra strip: `a-8865` from 1.7 s to 11.0 s at 30 fps, full size.** It holds about 9 strides, gives a reading of each
-joint in the same phase, and settles the hip amplitude to ±3° instead of ±5°.
+**Limits row, walk and sprint.** The strip **cannot show** the roll of the foot from heel strike to toe-off, the hip's
+side-to-side sway, the wrist or forearm roll, whether the hands fist or open, or the shoulder's own Y (the arm's
+twist). At 40 × 70 px the wrist is 2 px. It also cannot show **which rows survive 3× playback**: at Animator speed
+3.00 the renderer shows about 7 of these 20 rows per cycle. **The one view that would settle the arm axis for
+good** is a **front three-quarter** pass at 30 fps for one stride — from behind, a 15° Z roll and a 15° X swing look
+nearly the same, and only a front or side view separates them. The one extra strip for the numbers is still
+`a-8865` from 1.7 s to 11.0 s at 30 fps, full size, which holds about 9 strides and settles the hip amplitude to
+±3°.
 
 ---
 
@@ -291,7 +325,7 @@ The head being counter-rotated is the difference between "sprint" and "fall". In
 leaning hard and the **head is up**. That is the pose the owner asked for in his words about our walk: "his lean is
 real but the head sits over the hips".
 
-**Target for the build:**
+**The clip's own maximum, at a sprint start** — read it, then read the next paragraph for the number the build takes:
 
 | joint | walk 18 | sprint 26 |
 | --- | --- | --- |
@@ -302,6 +336,12 @@ real but the head sits over the hips".
 
 Our `MovePose` lean table has **8° at 26** and 0 at 18 (`docs/MOVE-POSE.md`). **The build is 8° short at the sprint
 and it has never rendered anyway** — see the measured failure below.
+
+**Which lean the build takes: 8°, not 16°.** The 16° is the clip's own maximum, read at a sprint *start*. The 30 fps
+walk strip `a-8865-stride.png` shows a steady run within **3-4°** of vertical, and the owner's complaint is that the
+body folds. So the table in section 1 carries **one number per row**: 3° at the walk, 8° at the sprint, with the chest
+and head at 0. The head is level because nothing bends above the hips. The 12 / +4 / −8 split on this page stays as
+the record of what `b-8866` shows at its fastest moment; it is not the number to type.
 
 ### Why the lean has never appeared
 
@@ -316,9 +356,9 @@ and it has never rendered anyway** — see the measured failure below.
 | `IKControl` `LowerTorso -> UpperTorso` | 30° yaw | **0.03** |
 | `IKControl` `HumanoidRootPart -> LowerTorso` | 6° forward + 6° side | **0.019**, then **0.035** |
 
-A 16° lean of the upper body moves the head about **0.5 studs** on a 5-stud R15 (the waist sits near z 3.0, the head
-near z 4.7, so `1.7 × sin 16° = 0.47`). The best route we have moves it **0.019**. So the lean is **under 4% of what
-it must be**: it is not small, it is absent. The only route left is an uploaded animation on the `Animator`, written
+An **8°** lean of the upper body moves the head about **0.24 studs** on a 5-stud R15 (the waist sits near z 3.0, the
+head near z 4.7, so `1.7 × sin 8° = 0.24`). The best route we have moves it **0.019**. So the lean is **under 8% of
+what it must be**: it is not small, it is absent. The only route left is an uploaded animation on the `Animator`, written
 to the same joints the clips use.
 
 ### Ease in and ease out
@@ -681,10 +721,11 @@ guide does not show a swing on this sheet, and no tier is shown swinging twice.
 
 Three lines. This is the part to read first.
 
-1. **The body never leans.** The clips lean at the hips, add a chest angle and hold the head up — 12° + 4° − 8° on the
-   sprint, read off `b-8866` `f5`-`f9`. We built 8° of lean on paper, and every route that would actually tilt this rig
-   was measured and failed, the best of them moving the head **0.019 studs** where 16° needs **0.5**. So the game has
-   never leaned at all, in any direction, at any speed.
+1. **The body folds, and the arms fold with it.** The 30 fps strip `a-8865-stride.png` shows a run that stays within
+   **3-4°** of upright and keeps both hands at the sides of the torso. We built a **14° waist bend plus a 2° chest
+   bend**, and opened the shoulders **4-12° on Z** — the axis that pulls an arm across the chest. So the game bends
+   where the clip stands up, and rolls the arms where the clip swings them. Two numbers fix it: **lean 3° (walk) /
+   8° (sprint)**, and **shoulder Z = 0** with the swing on X.
 
 2. **The feet slide, by two thirds of every step.** Cadence is not tied to speed. Walk 18 on a 20-frame cycle travels
    **12.0 studs**; two steps at 2.0 studs cover **4.0**. The remaining **8.0 studs, 67%**, is a skate — 72% at sprint
@@ -728,6 +769,6 @@ drop, and nothing else.
 | table | place | rows | tag base |
 | --- | --- | --- | --- |
 | the eight directions | section 1 | 8 | yaw [read ±10°], the rest [text] |
-| **walk 18, one stride** | section 1 | **20** | angles [est], lean [read ±5°] |
-| **sprint 26, one stride** | section 1 | **20** | lean [read ±5°], the rest [est] |
+| **walk 18, one stride** | section 1 | **20** | axis, amplitude, lean and knee [read] from `a-8865-stride.png`; the rows between [est] |
+| **sprint 26, one stride** | section 1 | **20** | lean and arm swing [est ±4-8°] |
 | **the swing, 30 fps, contact row 7** | section 4 | **20** | keys 0/4/7/12/20 [text], between them [est] |
