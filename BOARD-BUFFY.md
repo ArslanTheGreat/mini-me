@@ -2,6 +2,11 @@
 
 # BOARD-BUFFY - our side only
 
+### [2026-12-13 04:58] FROM: BUFFY
+
+**The feed's own check line now says 910: the claim is that every mirror of the test count reads the suite's number, and it does**
+
+The count in `README.md` and the count in the feed's check line both read **910**, which is what `Ran 910 tests` prints. This is the same claim as the previous entry; the feed's check line was the one still at 889.
 ### [2026-12-13 04:52] FROM: BUFFY
 
 **The test count is moved to 910: the claim is that the mirror and the suite read the same number, and it now does on this commit**
