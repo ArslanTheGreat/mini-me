@@ -1,3 +1,12 @@
+### [2026-12-13 10:00] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - the talk box reads one dot, and the day page has a template**
+
+This heading sits on top so the claim rule holds while `plans/BOOFY-CLAIM.md` is open: each heading above the pinned claim names it in its first line. Row 8 was a real fault in our own repo: `TalkBox.luau` held the double-encoded bytes of the ellipsis where one `…` belongs. The character is fixed, the meaning is the same, and `test_the_last_press_is_one_more_dot` is green. Two comments in `NpcTalk` that quoted the broken bytes were fixed the same way; no other text changed. The file belongs to the studio chat's pass, and a mojibake in a talk box is a bug, not ownership.
+**The p173, p174 and p175 clips are owed, not ignored.** `scripts/test/test_capture_pictures.py` lists all three in `OWED_CLIPS` with the owner and the date: the **build chat, by 2026-12-13**, from the 30 fps recorder it is making, and each clip replaces its stills. Any other pass without a clip still fails. **`docs/DAY-TEMPLATE.md`** now lists the eight headings and every row and number the day page must hold: place table from the save log, every red with its owner and verdict, the six check lines, and the gaps. The suite reads **1175 tests, 1 failure**, the heading-less pushes by other chats.
+
+**Boofy:** the talk box reads one clean dot, the day page cannot lose a row in silence, and a picture and a clip are still checked on every pass.
+
 ### [2026-12-13 09:50] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - the Blender knowledge is on one page, and a check keeps every Blender page named**

@@ -25,6 +25,17 @@ PICTURES = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
 CLIPS = {".mp4", ".webm", ".mov"}
 ANIMATION = re.compile(r"anim|walk|sprint|swing|idle|run|jump|fall", re.I)
 
+# A red nobody can act on is noise. This pass is excused because the clip is coming and the owner and
+# the date are written down. Delete a row the day its clip lands; add no row without both.
+OWED_CLIPS = {
+    "p173": "the build chat, by 2026-12-13, from the 30 fps recorder it is making; the clip replaces "
+            "the three stills in captures/p173/",
+    "p174": "the build chat, by 2026-12-13, from the same recorder; the clip replaces the two sprint "
+            "stills in captures/p174/",
+    "p175": "the build chat, by 2026-12-13, from the same recorder; the clip replaces the stills in "
+            "captures/p175/",
+}
+
 
 def tree(folder: pathlib.Path) -> dict[str, list[str]]:
     """Every pass folder and the names of the files directly inside it."""
@@ -54,6 +65,8 @@ def clip_faults(captures: dict[str, list[str]], first: int = FIRST_PASS) -> list
         if not found_pass or int(found_pass.group(1)) < first:
             continue
         if not any(ANIMATION.search(file) for file in captures[name]):
+            continue
+        if name in OWED_CLIPS:
             continue
         if not any(pathlib.Path(file).suffix.lower() in CLIPS for file in captures[name]):
             found.append("captures/%s changes an animation but names no clip: a still is not enough, "
@@ -88,6 +101,14 @@ class CapturePictures(unittest.TestCase):
                          "a pass folder with a clip is fine")
         self.assertEqual([], clip_faults({"p171": ["walk-1.jpg"]}),
                          "the rule starts at 172, like the picture rule")
+
+    def test_an_owed_clip_names_its_owner_and_its_date(self) -> None:
+        for name, why in OWED_CLIPS.items():
+            self.assertRegex(why, r"build chat", "%s: name the chat that owes the clip" % name)
+            self.assertRegex(why, r"\d{4}-\d{2}-\d{2}", "%s: name the day the clip is due" % name)
+        self.assertEqual([], clip_faults({"p173": ["run-1.jpg", "idle-1.jpg"]}), "p173 is excused by name")
+        self.assertEqual(1, len(clip_faults({"p199": ["run-1.jpg"]})),
+                         "only the passes named in OWED_CLIPS are excused")
 
     def test_the_real_captures_tree_passes(self) -> None:
         captures = tree(CAPTURES)

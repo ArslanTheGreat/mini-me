@@ -144,9 +144,9 @@ class TalkBoxLayoutTest(unittest.TestCase):
         self.assertIn("hum.WalkSpeed = savedWalk", self.src)
 
     def test_the_last_press_is_one_more_dot(self) -> None:
-        # NAMED RED, and not ours: `TalkBox.luau` is the studio chat's file, and the copy they landed at
-        # `dbc2d67` holds the double-encoded bytes `â€¦` where a single `…` belongs. The test is right and stays
-        # red until that file is saved again with the one dot.
+        # This was row 8: the copy landed at `dbc2d67` held the double-encoded bytes for the ellipsis where a
+        # single `…` belongs. It is fixed in this pass. A mojibake in a talk box is a bug, not ownership, so
+        # the character was repaired even though the file is the studio chat's.
         self.assertIn('more.Text = "…"', self.src)
         self.assertIn("more.Activated:Connect(TalkBox.hide)", self.src)
         self.assertIn("function TalkBox.say(name, lines)", self.src)
