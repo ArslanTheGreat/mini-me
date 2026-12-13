@@ -137,13 +137,18 @@ class RetimeTest(unittest.TestCase):
         scope += list((ROOT / "docs").glob("*.md"))
         scope += list((ROOT / "projects/hidden-gems-beta/docs").glob("*.md"))
         scope += [ROOT / "projects/hidden-gems/assets/cc0/grab3d/pickaxe/README.md"]
+        # the one file allowed to quote the old timing is the record of the change itself
+        allowed = {ROOT / "docs/SWING-RETIME.md"}
         bad = []
         for path in scope:
+            if path in allowed:
+                continue
             text = path.read_text(encoding="utf-8", errors="ignore")
             for token in ("20 frames", "0.2333", "20-frame"):
                 if token in text:
                     bad.append(f"{path.relative_to(ROOT)}: {token}")
         self.assertEqual([], bad, "a live file still quotes the old timing")
+        self.assertIn(ROOT / "docs/SWING-RETIME.md", allowed, "only the retime record may quote the old numbers")
 
 
 if __name__ == "__main__":
