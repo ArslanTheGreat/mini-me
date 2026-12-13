@@ -6,6 +6,11 @@ The build document for the movement refactor. It is written from the owner's gov
 disagree, the spec wins. Where this page and an old doc disagree, this page wins** — it says which old number it
 replaces.
 
+**The one conflict, settled once.** `docs/BLENDER-KNOWLEDGE.md` (commit `54a6cb3`) joins the Blender knowledge and
+names this page the build truth, with the 25 fps study superseding the walk's elbow and shoulder columns: **the
+study's numbers stand here, the older sheet's stay in `plans/CLIP-SPEC-v2.md` as the earlier read, and there is no
+third estimate.** Every rule on that page is obeyed here; where it changes this page, it says so in place.
+
 **Two rules from the owner, both binding.**
 1. **A pass with no picture is a failed pass.** Every state below is proved by a capture laid beside the clip frame
    or the strip frame it came from, with the angle and the lean written on the picture.
@@ -54,6 +59,18 @@ Locomotion, the eight directions and the sprint loop already run; they have no o
 Theirs is the one behaviour change: the shoulder moves to X, the elbow to the STUDY's numbers, and the Z roll goes
 to 0.
 
+**Two rules from `docs/BLENDER-KNOWLEDGE.md` that change how this page is built.**
+
+- **The lean cannot be written by script on this rig.** The `AnimationConstraint` joints refuse the write and
+  `IKControl` on the torso moved the head 0.019 studs. So every lean on this page is carried **by the uploaded
+  animation**, and `MovePose` keeps only the facing, the bank and the waist. A pass that adds a lean to `MovePose`
+  is a failed pass, whatever the picture shows.
+- **The 20-frame walk replaces the stock walk clip.** `LocomotionSet` still owns the state, the rate and the five
+  slots; the walk and run slots get the new assets. No second animation system is added.
+- **The walk lean is a target, not a code edit.** The code holds **0°** at the walk and `scripts/test/test_move_pose.py`
+  pins it; the 3° on this page arrives with the uploaded clip. Changing `MovePose.LEAN.walk` alone would pass no picture
+  and break a test.
+
 ---
 
 ## Part A — the one stride every grounded state starts from
@@ -71,6 +88,44 @@ straight (10-20°)** at a walk and **80-90°** at a run, the arms opposing the l
    lean number — 3° at the walk, 8° at the sprint — with the chest at 0.**
 3. **The knees cross inward.** **Fix: hip and knee on X only, the knee peak 64° at the walk, and the two shins
    parallel in every frame.**
+
+### A0. The disputed numbers, settled
+
+One row per number. No third estimate.
+
+| number | the 25 fps study (`STUDY-movement-2026-12-13.md`, from `walk-stride.png`) | the older 30 fps strip (`a-8865-stride.png`, read in `CLIP-SPEC-v2` section 1) | this build page | **kept** |
+| --- | --- | --- | --- | --- |
+| walk elbow bend | **10-20°**, read as "almost straight" | 78-84° | 15° (table A1) | **the study: 15°** |
+| walk shoulder swing | **±18°** | ±20° | ±18° (table A1) | **the study: ±18°** |
+| sprint shoulder swing | **±32°** | ±28° | ±32° (table A2) | **the study: ±32°** |
+
+The study wins for all three: it is a 25 fps close-up of the arm and the lean from the same walk, cropped and
+enlarged for exactly this question, and the 30 fps strip was read for the leg phase, not the arm. `docs/BLENDER-KNOWLEDGE.md`
+says the same, and `CLIP-SPEC-v2.md` carries the note that its two columns are superseded.
+
+### A0b. The three strips the owner watched: idle, walk, sprint
+
+**These strips are not cut, and the page says so rather than pretending.** The source files `8865.mp4` and
+`8866 (3).mp4` are **not in this repo and not on disk** — the owner's clips have only ever reached this chat as
+pictures, so there is nothing here to cut frames from. The three files below are the answer the moment the mp4s are
+saved to `captures/ref/`; the cut is one command each and takes seconds.
+
+| state | strip file | source | seconds | frames at 25 fps | what it shows |
+| --- | --- | --- | --- | --- | --- |
+| idle | `captures/ref/idle-loop-strip.png` | `8865.mp4` | 0.90-1.90 | 25 | one second of standing, after the title card |
+| walk | `captures/ref/walk-stride-strip.png` | `8865.mp4` | 2.80-4.00 | 30 | one full stride, arms and lean |
+| sprint | `captures/ref/sprint-stride-strip.png` | `8866 (3).mp4` | 4.30-5.30 | 25 | one stride at speed, the lean, the dust |
+
+```
+ffmpeg -ss 2.80 -to 4.00 -i "captures/ref/8865.mp4" -vf fps=25 "captures/ref/walk/f%02d.png"
+ffmpeg -i "captures/ref/walk/f%02d.png" -filter_complex tile=6x5 "captures/ref/walk-stride-strip.png"
+```
+
+A strip is 6 across and N down, one frame per cell, reading order left to right then down — the same shape as every
+other sheet on this job. The walk's range is the STUDY's own (2.80-4.00 s). The sprint's 4.30-5.30 s sits inside the
+window where `b-8866` shows the sprint (4.35-8.69 s, the lean read). The exact first and last frame of "one stride"
+is set on the first look, because a sprint stride at 26 studs/s is about 9 frames and a 25-frame window holds more
+than one.
 
 ### A1. Walk 18 — 20 rows, 30 fps, source `walk-stride.png`
 
@@ -154,6 +209,8 @@ clip stays upright in a strafe — but the owner's spec asks for a bank, so they
 ## Part B — the state blocks
 
 ### 1. Idle
+- **Picture.** `captures/ref/idle-loop-strip.png` — **not cut yet**: `8865.mp4` is missing from `captures/ref/`. The
+  strip is 25 frames at 25 fps (0.90-1.90 s) and it goes here, above the numbers, before this block is called done.
 - **Posture.** Torso 0 / 0 / 0. Hip 1.93. Shoulders 0 / 0 on X, elbow 12, hips 0 / 0, knees 0 / 0, head 0. Source:
   STUDY "the body stays upright", the idle frame of `walk-stride.png`.
 - **Beat.** From any locomotion: 6 frames (0.20 s) to 90%, started when speed stays under 0.6 studs/s for 2 frames.
@@ -166,6 +223,8 @@ clip stays upright in a strafe — but the owner's spec asks for a bank, so they
   Flag: none, always on.
 
 ### 2. Forward walk (18 studs/s)
+- **Picture.** `captures/ref/walk-stride-strip.png` — **not cut yet**: `8865.mp4` is missing from `captures/ref/`. The
+  strip is 30 frames at 25 fps (2.80-4.00 s), one stride, and it goes here above the numbers.
 - **Posture.** Torso 3 / 0 / 0. Hip 1.74 at the plants, 1.92 at mid-stance. Shoulders ±18 on X, elbow 15, hips ±30,
   knees 8-64, head 0. Source: `walk-stride.png` (STUDY), table A1, 20 rows.
 - **Beat.** Idle to walk 4 frames (0.133 s) at speed 1.5; walk to run 5 frames at 18; the legs are the clip's, the
@@ -257,6 +316,8 @@ clip stays upright in a strafe — but the owner's spec asks for a bank, so they
   then hands to the sprint loop at frame 16.
 
 ### 11. Sprint loop (26 studs/s)
+- **Picture.** `captures/ref/sprint-stride-strip.png` — **not cut yet**: `8866 (3).mp4` is missing from `captures/ref/`.
+  The strip is 25 frames at 25 fps (4.30-5.30 s), one stride, and it goes here above the numbers.
 - **Posture.** Torso 8 / 0 / 0. Hip 1.65 at the plants, 1.90 at mid-stance. Shoulders ±32 on X, elbow 85, hips ±37,
   knees 12-78, head 0. Source: STUDY (shoulder ±32, elbow 80-90, lean 8-12) and table A2. Play at rate 3.60.
 - **Beat.** 5 frames from the walk stride; nothing loops inside the state — the clip is the loop.
@@ -473,9 +534,51 @@ The build must choose here, and the owner must see the choice on a picture.
 | the QTE prompt and its window | `f-8871-qte` has not been received | **not specified here**; it needs that clip |
 | the vault's obstacle heights | the vault frames show one blue block, one figure tall | `rise 4.0`, `reach 5.0` (already in `Parkour`) |
 
+### The QTE state: no block, and it says so
+
+**There is no QTE state block on this page, because there is no QTE clip.** `f-8871-qte` (23.6 s) **does not exist in
+this repo and is not on this disk** — it has never been received, only named. Nothing about the prompt, the window, the
+input or the fail is written here, and no number is invented for it.
+
+What the missing block is waiting on:
+
+1. **The clip or a 30 fps strip of it**, over the prompt and the window, so the window's length can be counted in
+   frames instead of guessed.
+2. **Three answers from the owner:** which input opens the prompt, how long the window lasts, and what a miss does
+   (nothing, a stumble, or a fall).
+3. **A place in the state machine:** this page has no QTE state between the parkour states, and `src` has no module
+   for it — a search for `QTE` finds nothing.
+
+Until all three land, the QTE is a named gap and not a state. The other 28 blocks are unaffected.
+
 **One more thing no clip can show:** whether the walk reads right at 3× playback. At Animator speed 3.00 the renderer
 shows about 7 of the 20 rows per stride. The only honest proof is the side-by-side capture: the game's walk beside
 `walk-stride.png` at the same four moments — contact, mid-stance, toe-off, swing peak.
+
+## Part D — the picture ledger
+
+**Every state on this page is unproved today.** That is the honest count: three blocks name the strip they need and
+the strip is not cut, and the other 25 have no picture at all. A state leaves this table only when a picture sits
+beside its block.
+
+| state | the picture it needs | where the picture comes from | state today |
+| --- | --- | --- | --- |
+| idle | `captures/ref/idle-loop-strip.png` | `8865.mp4` 0.90-1.90 s, 25 fps | **strip owed: source missing** |
+| forward walk | `captures/ref/walk-stride-strip.png` | `8865.mp4` 2.80-4.00 s, 25 fps | **strip owed: source missing** |
+| sprint loop | `captures/ref/sprint-stride-strip.png` | `8866 (3).mp4` 4.30-5.30 s, 25 fps | **strip owed: source missing** |
+| forward-left, forward-right, left, right, back-left, back-right, backpedal | one strip per direction from the same walk clip | `8865.mp4`, the direction change beats | no picture |
+| sprint start, sprint stop | a strip over the beat | `8866 (3).mp4` 2.0-3.5 s and the stop | no picture |
+| crouch, crouch walk, crawl | a recording of the built state | the Studio recorder (plugin not in the repo yet) | no picture, and no clip exists |
+| slide, slide jump, roll, vault, dash, boost, wall run | the built state, recorded at 30 fps | Studio recorder; the target move is in `8870 (3).mp4`, 1.39 s apart | no picture |
+| small, medium, heavy landing | the built state, recorded | Studio recorder; target in `8868 (3).mp4` section 3 | no picture |
+| hit reaction | the built state, recorded | Studio recorder; **no clip shows a hit reaction** | no picture, and no clip exists |
+| death, respawn | the built state, recorded | Studio recorder; **no clip shows a death or a respawn** | no picture, and no clip exists |
+| QTE | the clip | `f-8871-qte`, **not received** | no block, no picture |
+
+**Read that table as the size of the job left, not as an excuse.** Every state with a clip behind it — idle, walk,
+the eight directions, the sprint, the parkour set, the three landings — can be proved the day the owner's mp4s are in
+`captures/ref/`. The six with no clip at all — crouch, crouch walk, crawl, hit reaction, death, respawn — can only be
+proved against his word, and their blocks say `[est]` because of it.
 
 ## The check list before any pass is called done
 
