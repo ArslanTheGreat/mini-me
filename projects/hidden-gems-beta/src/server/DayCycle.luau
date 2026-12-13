@@ -136,12 +136,25 @@ function DayCycle.apply(hour, force)
 	-- a low arc keeps the sun warm and the shadows long, which is the rustic look
 	Lighting.GeographicLatitude = 24
 
+	-- Pass 161: this used to write the air only when the place already had one, so a lost Atmosphere stayed lost.
 	local atmos = Lighting:FindFirstChildOfClass("Atmosphere")
-	if atmos then
-		atmos.Color = p.atmosColour
-		atmos.Decay = p.atmosDecay
-		atmos.Density = p.atmosDensity
-		atmos.Haze = p.atmosHaze
+	if not atmos then
+		atmos = Instance.new("Atmosphere")
+		atmos.Name = "HG_Atmosphere"
+		atmos.Parent = Lighting
+		print("[Day] the place had no Atmosphere: made one from the hour's values")
+	end
+	atmos.Color = p.atmosColour
+	atmos.Decay = p.atmosDecay
+	atmos.Density = p.atmosDensity
+	atmos.Haze = p.atmosHaze
+	if not Lighting:FindFirstChildOfClass("Sky") then
+		local sky = Instance.new("Sky")
+		sky.Name = "HG_Sky"
+		sky.CelestialBodiesShown = true
+		sky.StarCount = 2500
+		sky.Parent = Lighting
+		print("[Day] the place had no Sky: made one")
 	end
 	workspace:SetAttribute(DayCycle.HOUR_ATTRIBUTE, math.floor(p.hour * 100 + 0.5) / 100)
 	-- Pass 135: the HG_Sky table is gone. Roblox attributes hold primitives only, so writing a dictionary threw

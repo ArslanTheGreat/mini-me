@@ -313,6 +313,7 @@ end
 
 -- ------------------------------------------------------------------ 2. light
 function Look.dusk()
+	pcall(Look.LocalAtmosphere)
 	local sky = Lighting:FindFirstChildOfClass("Sky")
 	if sky then
 		sky.SkyboxBk = sky.SkyboxBk
@@ -334,7 +335,50 @@ function Look.dusk()
 	print("[Look] DayCycle is absent, so this pass leaves the light alone; no second writer")
 end
 
-function LocalAtmosphere() end
+-- ------------------------------------------------------------------ 2b. the air
+-- Pass 161: the haze was a property of the place, not of the repo. A partial deploy took the Atmosphere away and
+-- nothing could bring it back, because this stub did nothing and DayCycle only wrote an Atmosphere it found. The
+-- values below are the warm, hazy air the look wants, and they live here now.
+Look.AIR = {
+	colour = Color3.fromRGB(214, 206, 192), -- warm daylight haze, the colour the town reads at noon
+	decay = Color3.fromRGB(136, 120, 112), -- a warm decay, never blue
+	density = 0.18, -- low: the town stands in haze, not in fog
+	offset = 0.10,
+	glare = 0,
+	haze = 2.4, -- high: this is the Abyss air
+}
+
+-- Create the Atmosphere and the Sky if the place has lost them, and put the warm values on both. Returns the
+-- two instances, so a caller can read what it got. This is the one owner of the surface air.
+function Look.LocalAtmosphere()
+	local made = 0
+	local air = Lighting:FindFirstChildOfClass("Atmosphere")
+	if not air then
+		air = Instance.new("Atmosphere")
+		air.Name = "HG_Atmosphere"
+		air.Parent = Lighting
+		made += 1
+	end
+	air.Color = Look.AIR.colour
+	air.Decay = Look.AIR.decay
+	air.Density = Look.AIR.density
+	air.Offset = Look.AIR.offset
+	air.Glare = Look.AIR.glare
+	air.Haze = Look.AIR.haze
+	local sky = Lighting:FindFirstChildOfClass("Sky")
+	if not sky then
+		sky = Instance.new("Sky")
+		sky.Name = "HG_Sky"
+		sky.CelestialBodiesShown = true
+		sky.StarCount = 2500
+		sky.SunAngularSize = 11
+		sky.MoonAngularSize = 11
+		sky.Parent = Lighting
+		made += 1
+	end
+	print(string.format("[Look] air: %s density %.2f, haze %.2f, sky %s, %d made", air.Name, air.Density, air.Haze, sky.Name, made))
+	return air, sky
+end
 
 local function flicker(p, light, base, speed, phase)
 	lights[#lights + 1] = { light = light, base = base, speed = speed, phase = phase }
@@ -872,8 +916,9 @@ end
 
 -- ------------------------------------------------------------------ run
 function Look.start()
+	pcall(Look.LocalAtmosphere)
 	if workspace:GetAttribute("HG_LookOff") then
-		print("[Look] HG_LookOff is set: before-frame mode, nothing painted or built")
+		print("[Look] HG_LookOff is set: before-frame mode, nothing painted or built; the air is still made")
 		return
 	end
 	root = workspace:FindFirstChild("HG_RusticLook")

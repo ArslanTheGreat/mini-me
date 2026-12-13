@@ -50,10 +50,13 @@ local function collectTrunks()
 	end
 end
 
--- The trunk one spot built, or nil. A crown is bound to its own spot: the trunk carries that spot's
--- name in `HG_SpotId`, so a leftover trunk, or a post that happens to be called "trunk", can never
--- carry a crown. A spot with no trunk gets no crown.
-local function spotTrunk(spotName)
+-- The trunk that stands on a spot, or nil. Two ways to be that trunk, in this order:
+--   1. it carries the spot's own name in `HG_SpotId` - the trunk this spot built;
+--   2. it is the nearest visible trunk within 10 studs of the spot - a tree whose trunk was planted before the
+--      spot id was written, or by another builder, is still that spot's tree.
+-- Pass 161: rule 1 alone left a bare tree wherever the id did not match, which is why trees stood bare after a
+-- partial deploy. Nothing here invents a trunk: a spot with no trunk within 10 studs stays bare and is named.
+local function spotTrunk(spotName, spotPosition)
 	local best, top = nil, nil
 	for _, t in ipairs(trunks) do
 		if t.Parent and t.Transparency < 1 and t:GetAttribute("HG_SpotId") == spotName then
@@ -63,7 +66,20 @@ local function spotTrunk(spotName)
 			end
 		end
 	end
-	return best
+	if best or not spotPosition then
+		return best
+	end
+	local near, nearDist = nil, 10
+	for _, t in ipairs(trunks) do
+		if t.Parent and t.Transparency < 1 and string.find(string.lower(t.Name), "trunk", 1, true) then
+			local dx, dz = t.Position.X - spotPosition.X, t.Position.Z - spotPosition.Z
+			local d = math.sqrt(dx * dx + dz * dz)
+			if d <= nearDist then
+				near, nearDist = t, d
+			end
+		end
+	end
+	return near
 end
 
 -- The cliff gardens keep old moss crowns that no trunk holds and that hang clear of the ground. They
@@ -176,12 +192,13 @@ end
 local function crownSpots()
 	local spots = workspace:FindFirstChild("HG_TreeSpots")
 	if not spots then
-		return 0, 0
+		return 0, 0, {}, {}
 	end
 	local crowned, bare = 0, 0
+	local bareNames, crownedNames = {}, {}
 	for _, spot in ipairs(spots:GetChildren()) do
 		if spot:IsA("BasePart") and spot:GetAttribute("HG_TreeSpot") then
-			local trunk = spotTrunk(spot.Name)
+			local trunk = spotTrunk(spot.Name, spot.Position)
 			local ground = trunk and groundUnder(trunk.Position.X, trunk.Position.Z) or nil
 			local base = trunk and (trunk.Position.Y - trunk.Size.Y / 2) or nil
 			if trunk and ground and base - ground <= 2 and not crownAlreadyThere(Vector3.new(trunk.Position.X, trunk.Position.Y + trunk.Size.Y / 2, trunk.Position.Z)) then
@@ -191,12 +208,14 @@ local function crownSpots()
 				local h = math.min(trunk.Size.Y * 0.5, 6)
 				crown(tip, Vector3.new(w, h, w), seed(trunk.Position))
 				crowned += 1
+				table.insert(crownedNames, spot.Name)
 			else
 				bare += 1
+				table.insert(bareNames, spot.Name)
 			end
 		end
 	end
-	return crowned, bare
+	return crowned, bare, crownedNames, bareNames
 end
 
 -- A trunk in the air with nothing beside it is a leftover from an old build and nothing can hang on
@@ -349,10 +368,26 @@ function Shapes.start()
 		print(string.format("[Shapes] %s: %d balls hidden, %d new parts (%d of %d)", g.name, hidden, built, math.min(#list, g.cap), #list))
 	end
 	local cliff = guardCliffGardens()
-	local treed, bare = crownSpots()
+	local treed, bare, treedNames, bareNames = crownSpots()
 	local lifted, airTrunks = removeAirTrunks()
 	print(string.format("[Shapes] crowns: %d old balls hidden, %d cliff-garden moss crowns hidden", uncrowned, cliff))
-	print(string.format("[Shapes] spots: %d crowned on their own spot trunk, %d spot(s) with no trunk on the ground", treed, bare))
+	local spotCount = 0
+	local spotFolder = workspace:FindFirstChild("HG_TreeSpots")
+	if spotFolder then
+		for _, spot in ipairs(spotFolder:GetChildren()) do
+			if spot:IsA("BasePart") and spot:GetAttribute("HG_TreeSpot") then
+				spotCount += 1
+			end
+		end
+	end
+	print(string.format("[Shapes] spots: %d spots, %d trunks in the picture, %d crowned, %d bare", spotCount, #trunks, treed, bare))
+	if bare > 0 then
+		print(string.format("[Shapes] bare spots (no trunk within 10 studs, or its trunk stands off the ground): %s", table.concat(bareNames, ", ")))
+	end
+	workspace:SetAttribute("HG_SpotCount", spotCount)
+	workspace:SetAttribute("HG_TrunkCount", #trunks)
+	workspace:SetAttribute("HG_CrownCount", treed)
+	workspace:SetAttribute("HG_BareSpotCount", bare)
 	print(string.format("[Shapes] trunks: %d air trunks removed (%s)", lifted, airTrunks))
 	print(string.format("[Shapes] done: %d new parts this pass", added))
 end

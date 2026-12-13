@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""Deploy the whole `src/` folder to BETA, and prove the place holds it.
+
+    python3 tools/deploy.py list          # every file and the place path it goes to
+    python3 tools/deploy.py push          # push every .luau file, then print what landed
+    python3 tools/deploy.py check         # hash each repo file against the place's Source
+    python3 tools/deploy.py check --doc   # the same, and write the table to docs/DEPLOY.md
+
+WHY THIS EXISTS
+    `tools/beta_push.py` had a hand-written list of 19 files while `src/` holds 114. The other 95 - the floating
+    card, the paint, the doors, the air, the crowns - kept running whatever old copy the place was saved with, and
+    every save looked clean because no part count ever dropped. This tool has no list: it walks the folder.
+
+    `check` is the gate before a save. Every repo file is hashed with sha256 and the place's `Source` is hashed the
+    same way; a single row that differs means the place is not the repo, and a save would freeze that difference in.
+    Nothing here writes the place except `push`, and nothing here saves.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "scripts" / "playtest"))
+
+from playtest.mcp_http_bridge import call as raw_call, result_text  # noqa: E402
+
+SRC = ROOT / "projects" / "hidden-gems-beta" / "src"
+DOC = ROOT / "docs" / "DEPLOY.md"
+SID = os.environ.get("ROBLOX_MCP_STUDIO_ID") or "ad08a4a4-b86f-4ad8-9203-de108bdc0a36"
+
+# folder in the repo -> folder in the place
+FOLDERS = [
+    ("shared", "ReplicatedStorage.Shared"),
+    ("server", "ServerScriptService.BetaServer"),
+    ("client", "StarterPlayer.StarterPlayerScripts.BetaClient"),
+]
+
+CHUNK = 8
+
+
+def call(tool: str, timeout: float = 120.0, **arguments) -> str:
+    arguments.setdefault("studio_id", SID)
+    return result_text(raw_call(os.environ["ROBLOX_MCP_BRIDGE_URL"], os.environ["ROBLOX_MCP_BRIDGE_TOKEN"],
+                                timeout, tool, **arguments))
+
+
+def luau(code: str, datamodel: str = "Edit", timeout: float = 180.0) -> str:
+    return call("execute_luau", timeout, code=code, datamodel_type=datamodel)
+
+
+def repo_files() -> list[tuple[Path, str]]:
+    """Every .luau file under src, with the place path it belongs to. No hand-written list."""
+    out: list[tuple[Path, str]] = []
+    for folder, place in FOLDERS:
+        base = SRC / folder
+        if not base.is_dir():
+            continue
+        for path in sorted(base.rglob("*.luau")):
+            rel = path.relative_to(base).with_suffix("")
+            out.append((path, place + "." + ".".join(rel.parts)))
+    return out
+
+
+def sha(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def long_string(source: str) -> tuple[str, str]:
+    level = 1
+    while ("]" + "=" * level + "]") in source:
+        level += 1
+    return "[" + "=" * level + "[", "]" + "=" * level + "]"
+
+
+def push_one(place_path: str, source: str, datamodel: str = "Edit") -> str:
+    segments = place_path.split(".")
+    # walk every segment but the leaf, so target is the folder that holds the script
+    walk = "\n".join(
+        f'local n{index} = n{index - 1}:FindFirstChild("{seg}", true)'
+        for index, seg in enumerate(segments[1:-1], start=1)
+    )
+    body_open, body_close = long_string(source)
+    script = (
+        f'local n0 = game:GetService("{segments[0]}")\n'
+        f"{walk}\n"
+        f'local target = n{len(segments) - 2}\n'
+        f'if not target then return "MISSING " .. "{place_path}" end\n'
+        f'local s = target:FindFirstChild("{segments[-1]}", true)\n'
+        f'if not s then return "MISSING-LEAF " .. "{place_path}" end\n'
+        f"s.Source = {body_open}\n{source}\n{body_close}\n"
+        f'return string.format("OK %s %d lines", s:GetFullName(), {len(source.splitlines())})\n'
+    )
+    return luau(script, datamodel)
+
+
+def place_sources(place_paths: list[str]) -> dict[str, str | None]:
+    """The Source of each place script, in chunks so one call is not a megabyte.
+
+    The bridge turns a returned table into the text "[Complex Table]", so the sources come back as one string with
+    a marker between them.
+    """
+    found: dict[str, str | None] = {}
+    for start in range(0, len(place_paths), CHUNK):
+        chunk = place_paths[start:start + CHUNK]
+        rows = []
+        for place_path in chunk:
+            segments = place_path.split(".")
+            walk = "\n".join(
+                f'local n{index} = n{index - 1} and n{index - 1}:FindFirstChild("{seg}", true)'
+                for index, seg in enumerate(segments[1:-1], start=1)
+            )
+            rows.append(
+                f'do\n\tlocal n0 = game:GetService("{segments[0]}")\n{walk}\n'
+                f'\tlocal s = n{len(segments) - 2} and n{len(segments) - 2}:FindFirstChild("{segments[-1]}", true)\n'
+                f'\tif s then out[#out + 1] = "@@FILE@@{place_path}\\n" .. s.Source .. "\\n@@END@@" end\nend'
+            )
+        code = "local out = {}\n" + "\n".join(rows) + '\nreturn table.concat(out, "\\n")'
+        answer = luau(code, "Edit")
+        for place_path, source in re.findall(r"@@FILE@@(.*?)\n(.*?)\n@@END@@", answer, re.DOTALL):
+            found[place_path] = source
+        # a big source can be cut from the answer, so a path with no block is fetched on its own
+        for place_path in chunk:
+            if place_path not in found:
+                found.update(_place_source_one(place_path))
+    return found
+
+
+def _place_source_one(place_path: str) -> dict[str, str | None]:
+    segments = place_path.split(".")
+    walk = "\n".join(
+        f'local n{index} = n{index - 1} and n{index - 1}:FindFirstChild("{seg}", true)'
+        for index, seg in enumerate(segments[1:-1], start=1)
+    )
+    code = (
+        f'local n0 = game:GetService("{segments[0]}")\n{walk}\n'
+        f'\tlocal s = n{len(segments) - 2} and n{len(segments) - 2}:FindFirstChild("{segments[-1]}", true)\n'
+        f'if s then return "@@FILE@@{place_path}\\n" .. s.Source .. "\\n@@END@@" end\n'
+        f'return "no script"'
+    )
+    answer = luau(code, "Edit")
+    for found_path, source in re.findall(r"@@FILE@@(.*?)\n(.*?)\n@@END@@", answer, re.DOTALL):
+        return {found_path: source}
+    return {place_path: None}
+
+
+def build_table(rows: list[tuple[Path, str, str, str]]) -> str:
+    """file | place path | repo hash | place hash | same or different."""
+    lines = ["| file | place path | repo | place | same |", "| --- | --- | --- | --- | --- |"]
+    for path, place_path, repo_hash, place_hash in rows:
+        same = "same" if repo_hash == place_hash else "**different**"
+        lines.append(f"| `{path.relative_to(ROOT).as_posix()}` | `{place_path}` | `{repo_hash[:12]}` | "
+                     f"`{place_hash[:12]}` | {same} |")
+    return "\n".join(lines)
+
+
+def check(write_doc: bool) -> int:
+    files = repo_files()
+    sources = place_sources([place for _path, place in files])
+    rows = []
+    missing = []
+    different = 0
+    for path, place_path in files:
+        # a trailing newline is not a code difference: compare the text as it is written
+        text = path.read_text(encoding="utf-8").rstrip("\n")
+        repo_hash = sha(text)
+        source = sources.get(place_path)
+        if source is None:
+            missing.append(place_path)
+            rows.append((path, place_path, repo_hash, "no script"))
+            different += 1
+            continue
+        place_hash = sha(source.rstrip("\n"))
+        rows.append((path, place_path, repo_hash, place_hash))
+        if place_hash != repo_hash:
+            different += 1
+    table = build_table(rows)
+    print(table)
+    print(f"\n{len(files)} files, {len(files) - different} same, {different} different")
+    if missing:
+        print("no script in the place for: " + ", ".join(missing))
+    if write_doc:
+        DOC.write_text(
+            "# The deploy table: the repo against the place\n\n"
+            "Run this from the repo root before any save:\n\n"
+            "```\n"
+            "python3 tools/deploy.py check          # prints the table, exits 1 while a row differs\n"
+            "python3 tools/deploy.py push           # pushes every .luau file under src/\n"
+            "python3 tools/deploy.py check --doc    # the same check, and writes this file\n"
+            "```\n\n"
+            "**Refuse the save while any row says different.** A place that is not the repo is not evidence of\n"
+            "anything: it is the exact hole the fixed 19-file list left open while 114 files sat in `src/`.\n\n"
+            f"{table}\n\n{len(files)} files, {len(files) - different} same, {different} different.\n",
+            encoding="utf-8",
+        )
+        print(f"wrote {DOC.relative_to(ROOT)}")
+    return 0 if different == 0 else 1
+
+
+def push(names: list[str]) -> int:
+    files = repo_files()
+    if names:
+        files = [row for row in files if any(name in row[0].as_posix() for name in names)]
+    pushed = 0
+    failed = []
+    for path, place_path in files:
+        answer = push_one(place_path, path.read_text(encoding="utf-8"))
+        if answer.startswith("OK"):
+            pushed += 1
+        else:
+            failed.append(f"{place_path}: {answer}")
+            print(answer)
+    print(f"pushed {pushed} of {len(files)}")
+    if failed:
+        print("stopped: " + "; ".join(failed))
+        return 2
+    return 0
+
+
+def main(argv: list[str]) -> int:
+    action = argv[0] if argv else "list"
+    if action == "list":
+        files = repo_files()
+        for path, place_path in files:
+            print(f"{path.relative_to(ROOT).as_posix()} -> {place_path}")
+        print(f"{len(files)} files")
+        return 0
+    if action == "push":
+        return push(argv[1:])
+    if action == "check":
+        return check("--doc" in argv)
+    print(f"unknown action {action}")
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
