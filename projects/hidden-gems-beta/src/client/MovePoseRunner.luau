@@ -142,9 +142,8 @@ function MovePoseRunner.playClips(character, state)
 	-- A clip that is not the wanted one goes to weight zero in this frame, then stops.
 	for name, track in pairs(tracks) do
 		if name ~= state then
-			if track.WeightCurrent > 0 then
-				track:AdjustWeight(0, 0)
-			end
+			-- zero first, so the mixer never sums two clips even for one frame
+			track:AdjustWeight(0, 0)
 			if track.IsPlaying then
 				track:Stop(0)
 			end
@@ -160,6 +159,7 @@ function MovePoseRunner.playClips(character, state)
 		if not wanted.IsPlaying then
 			wanted:Play(0, 1, 1)
 		end
+		wanted:AdjustWeight(1, 0)
 		-- PASS 182: the check runs AFTER the new track is playing, so the count belongs to this frame.
 		MovePoseRunner.checkMixer(character)
 		return wanted
@@ -370,10 +370,11 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- weighed the same tracks 60 times a second, and two clips sat at weight 1.00 together. The state is now
 	-- played once, when it changes.
 	local clipState = if speed < MovePoseRunner.QUIET_SPEED then "idle" elseif running then "run" else "walk"
-	if runner.clip ~= clipState then
-		MovePoseRunner.playClips(runner.character, clipState)
-		runner.clip = clipState
-	end
+	-- PASS 183: THE MIXER IS WRITTEN EVERY FRAME, NOT ONLY WHEN THE STATE CHANGES. A state that flickers at the
+	-- walk/run boundary used to leave the old track playing; the owner now writes both weights every frame, so
+	-- exactly one clip can be above zero no matter how the speed moves.
+	MovePoseRunner.playClips(runner.character, clipState)
+	runner.clip = clipState
 	MovePose.step(runner.state, { moveX = moveX, moveZ = moveZ, speed = speed, sprint = sprinting }, dt)
 	MovePoseRunner.easeFov(runner.character, runner.state)
 	publish(runner.character, runner.state)
