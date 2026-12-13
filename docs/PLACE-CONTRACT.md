@@ -23,6 +23,7 @@ If the code drifts, the test names the row and the two numbers.
 | well-lip | 0.30 | projects/hidden-gems-beta/src/server/DeepWell.luau | 323 | top of `Portal step` above the street: its centre plus half its height | locked |
 | mouth-headroom | 7.50 | projects/hidden-gems-beta/src/server/VillageCavern.luau | 802 | top of `Landing` up to the underside of the lowest thing over the walk (`Mouth lamp`, `Chipped lintel`, `Lintel chip`) | locked |
 | door-adopt | adopted | projects/hidden-gems-beta/src/server/TravelDoors.luau | 182 | `buildDoor` must find `Door_<key>`, set `TravelPlaceId` on it, and `Doors.start` must count it as adopted | locked |
+| rift-blades | 2 | projects/hidden-gems-beta/src/server/TravelDoors.luau | 84 | `Cfg.portal.blades`: two blades 180 degrees apart, no swirl; the old three bands are set aside hidden, not deleted | locked |
 | pickaxe-required | pickaxe in hand | projects/hidden-gems-beta/src/server/PhysicalMining.luau | 412 | `PhysicalMining.strike` refuses the swing when no `Tool` with `ToolId == "pickaxe"` is in the character, before `Mine_SwingAt`, `MineStr` or `cracks` | locked |
 
 ## Evidence - the place version each row was read in
@@ -37,6 +38,7 @@ instead of naming one.
 | well-lip | the same commit | **v332** (board, 18:52: `Portal step` 0.80 to 0.30) | none - no capture records the 0.30; the number rests on the board and the locked test |
 | mouth-headroom | the same commit, under the lamp that hangs over the walk | **v339** (feed, pass 136: "7.50 of headroom under the lamp") | none - no capture records the 7.50 |
 | door-adopt | the same commit | **v332 / v335** (board, 18:52 and 20:03) | none - the check reads the code, not a place |
+| rift-blades | `0506748` (pass 145) | **v390** (board, 23:10) | none - Play read: both doors have 10 visible parts, 2 blades, no swirl on screen, 36.0 degrees in 2.01 s |
 | pickaxe-required | `d0c8e13` (pass 137) | no place version recorded | none - feed pass 137 records the Play read: a bare click left the seam at 0 hits |
 
 **One capture was never committed.** Pass 145's seam numbers have no file of their own:

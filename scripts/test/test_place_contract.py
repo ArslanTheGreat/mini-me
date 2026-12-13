@@ -126,7 +126,13 @@ def adopt_branch() -> str:
     return block.group(0)
 
 
+def rift_blades() -> float:
+    """How many blades the door rift turns with: pass 145 replaced the three-band swirl."""
+    return number(r"blades = ([0-9]+),", text(DOORS), "Cfg.portal.blades")
+
+
 READERS = {
+    "rift-blades": rift_blades,
     "door-clear": door_clear,
     "well-lip": well_lip,
     "mouth-headroom": mouth_headroom,
