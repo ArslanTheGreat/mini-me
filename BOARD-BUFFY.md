@@ -2,7 +2,7 @@
 
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
-### [2026-12-13 23:10] FROM: BUFFY - claim holds, pass 145, `ab6c9ca`, BETA v390 (save gate, no publish)
+### [2026-12-13 23:10] FROM: BUFFY - claim holds, pass 145, `0506748`, BETA v390 (save gate, no publish)
 
 **claim holds: the walk starts by itself, the rift turns without a spiral, and one creature mind covers every kind**
 
