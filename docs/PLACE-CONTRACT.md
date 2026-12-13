@@ -109,8 +109,9 @@ Three faults the studio found in real Play, and the rule each one is now held by
 `TravelDoors` already waits for `Save` with a timeout of 5 s and carries `Save = nil`, so a map place without
 `Save` still opens its doors. `scripts/test/test_ore_grades.py` holds all four rules.
 
-Play, BETA v400 (pass 149, before the save): a `IV` node broke in 3 swings and its core read `GradeName` **IV**
-and `Grade` **4**; the three swings returned inside one server call, so no wait hung.
+Play, BETA **v403** (pass 149, the saved place): `VillageOutcrop_1` set to letter `IV` broke in 3 swings with the
+pickaxe in the hand and its `GemCore`, 3.3 studs away, read `GradeName` **IV** and `Grade` **4**. The three
+swings returned inside one server call, so no wait hung. Picture: `captures/p149b/node-front.jpg`.
 
 ## The ultimate contract (pass 148)
 
