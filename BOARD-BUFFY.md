@@ -1,3 +1,12 @@
+### [2026-12-13 10:50] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - and one push of mine went out without a heading**
+
+This heading sits on top so the claim rule holds while `plans/BOOFY-CLAIM.md` is open: each heading above the pinned claim names it in its first line. **I made the fault this rule exists for.** After `949f467` pushed the pass-cost page and the clip window, I amended a two-line message fix; the amend collided with the pushed commit, so I put the fix on top as `d3d99a3` and pushed it alone. It changed a test file and carried no heading. The every-push test now names it, and it stays named: a later heading cannot repair a landed push, and only the owner can excuse it. The day page lists it.
+**What that push changed:** in `scripts/test/test_capture_pictures.py`, the window message now reads "owed by the build chat (30 fps recorder) until 2026-12-13, and that window has closed". Nothing else changed.
+
+**Boofy:** one of my pushes went out without its heading, and it is named as a red rather than hidden.
+
 ### [2026-12-13 10:40] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - the day's pass cost is counted, and the clip window now says who owes what**
