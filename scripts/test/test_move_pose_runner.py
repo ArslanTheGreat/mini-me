@@ -52,13 +52,17 @@ class RunnerWiringTest(unittest.TestCase):
                      "HG_PoseArmOpen", "HG_PoseStride", "HG_PoseSpeed"):
             self.assertIn(name, source, "the pose number %s is not published" % name)
 
-    def test_the_module_keeps_no_new_asset_and_no_new_speed(self) -> None:
+    def test_the_runner_is_the_one_clip_owner_and_keeps_the_speed(self) -> None:
         pose = text(POSE)
         self.assertIn("MovePose.WALK_SPEED = 18", pose, "the walk speed moved")
         self.assertIn("MovePose.SPRINT_SPEED = 26", pose, "the sprint speed moved")
         runner = text(RUNNER)
-        self.assertNotIn("LoadAnimation", runner, "the runner loads a clip of its own")
-        self.assertNotIn("AnimationId", runner, "the runner uses an asset")
+        # Pass 177 moved the clips here: one call site, three states, rate 1.0. Two loaders made every still
+        # a blend, so the count is the rule. The old "no LoadAnimation at all" rule is superseded.
+        self.assertEqual(1, runner.count("LoadAnimation(animation)"),
+                         "the runner must have exactly one load call site")
+        self.assertIn('MovePoseRunner.CLIP_NAMES = { "idle", "walk", "run" }', runner)
+        self.assertIn("wanted:Play(0.12, 1, 1)", runner, "the track does not play at rate 1.0")
 
 
 class BindAndDeathTest(unittest.TestCase):
