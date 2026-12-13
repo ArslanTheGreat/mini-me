@@ -80,6 +80,14 @@ function MovePoseRunner.attach(character)
 		return refuse(character, "no HumanoidRootPart")
 	end
 	local joints = MovePose.bind(character)
+	-- PASS 175: ONE CLIP STACK. Roblox's own `Animate` script was playing its idle, walk and run beside our
+	-- `HG_idle`, `HG_walk` and `HG_run` at the same priorities, and two clips blended together do not make a
+	-- run: the torso folds and the arms trail. Measured in Play: with `Animate` disabled the only track left is
+	-- `HG_run w=1.00` and the body reads upright. So the stock script is switched off here, once per character.
+	local animate = character:FindFirstChild("Animate")
+	if animate and animate:IsA("BaseScript") then
+		animate.Disabled = true
+	end
 	-- The right shoulder is never this runner's: `PickaxeIK` puts one IKControl on that chain for the length of
 	-- a swing, and a second writer on the same chain makes the arm jitter. Dropping the row here is the whole
 	-- guard, and `MovePose.apply` skips a joint it does not have.
