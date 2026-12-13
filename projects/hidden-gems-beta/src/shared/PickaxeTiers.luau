@@ -16,63 +16,38 @@
 local PickaxeTiers = {}
 
 PickaxeTiers.animations = {
-	idle = 0, -- 0 = keyframed sway in PickaxeSwing
-	swing = 0, -- 0 = keyframed swing (0.40 s)
-	breaking = 0, -- 0 = keyframed break blow (0.40 s, bigger pose)
-	coreCut = 0, -- 0 = keyframed core cut (2.00 s, slow follow-through)
+	idle = 0, -- the character's own idle clip owns this
+	swing = 74454413073147, -- the uploaded Animation asset: 20 frames at 30 fps, authored by scripts/pickaxe_swing_clip.py
+	breaking = 74454413073147, -- the same clip; a break blow reads its weight from the seam, not a second clip
+	coreCut = 0, -- the core cut keeps the 2.00 s key track in PickaxeSwing
 }
+
+-- The imported CC0 pickaxe (grab3d.com, CC0 1.0) and the mesh asset Roblox made out of it. The uploaded Model
+-- id is the record; the mesh id is what the placed MeshPart in ReplicatedStorage.ToolMeshes.starter carries.
+PickaxeTiers.mesh = {
+	asset = 90558398660798,
+	meshPart = 135832411190704,
+	template = "starter",
+	triangles = 5640,
+	glb = "projects/hidden-gems/assets/cc0/grab3d/pickaxe/pickaxe.glb",
+}
+
+-- Pass 142: one imported asset, so every tier draws the same mesh and differs by its name, its reach and its
+-- swing gap. The five Blender meshes of pass 122 are still in ASSET-IDS.md, unused, and their upload records
+-- stay where they are.
+local MESH = PickaxeTiers.mesh
 
 PickaxeTiers.tiers = {
-	{
-		key = "starter",
-		pick = 1,
-		name = "Starter Pickaxe",
-		mesh = 86947868246397,
-		tris = 5192,
-		scale = 2.1,
-		glb = "projects/hidden-gems/assets/original/pickaxes/starter.glb",
-	},
-	{
-		key = "steel",
-		pick = 2,
-		name = "Steel Pickaxe",
-		mesh = 140627048036560,
-		tris = 8000,
-		scale = 2.15,
-		glb = "projects/hidden-gems/assets/original/pickaxes/steel.glb",
-	},
-	{
-		key = "titanium",
-		pick = 3,
-		name = "Titanium Pickaxe",
-		mesh = 90872020148274,
-		tris = 8000,
-		scale = 2.2,
-		glb = "projects/hidden-gems/assets/original/pickaxes/titanium.glb",
-	},
-	{
-		key = "obsidian",
-		pick = 4,
-		name = "Obsidian Pickaxe",
-		mesh = 118844165238489,
-		tris = 7998,
-		scale = 2.2,
-		glb = "projects/hidden-gems/assets/original/pickaxes/obsidian.glb",
-	},
-	{
-		key = "void",
-		pick = 5,
-		name = "Void-Forged Pickaxe",
-		mesh = 112812882707286,
-		tris = 8000,
-		scale = 2.25,
-		glb = "projects/hidden-gems/assets/original/pickaxes/void.glb",
-	},
+	{ key = "starter", pick = 1, name = "Starter Pickaxe", mesh = MESH.asset, meshPart = MESH.meshPart, template = MESH.template, tris = MESH.triangles, glb = MESH.glb },
+	{ key = "steel", pick = 2, name = "Steel Pickaxe", mesh = MESH.asset, meshPart = MESH.meshPart, template = MESH.template, tris = MESH.triangles, glb = MESH.glb },
+	{ key = "titanium", pick = 3, name = "Titanium Pickaxe", mesh = MESH.asset, meshPart = MESH.meshPart, template = MESH.template, tris = MESH.triangles, glb = MESH.glb },
+	{ key = "obsidian", pick = 4, name = "Obsidian Pickaxe", mesh = MESH.asset, meshPart = MESH.meshPart, template = MESH.template, tris = MESH.triangles, glb = MESH.glb },
+	{ key = "void", pick = 5, name = "Void-Forged Pickaxe", mesh = MESH.asset, meshPart = MESH.meshPart, template = MESH.template, tris = MESH.triangles, glb = MESH.glb },
 }
 
--- The tool is authored 1.15 m long. A GLB comes in at 1 unit = 1 stud, so it must be measured after the mesh
--- loads and scaled to read in a third-person hand: 1.15 m x 2.86 studs per metre = 3.3 studs on the longest
--- axis. The fit reads the loaded Handle and calls ScaleTo, so the shape is never stretched unevenly.
+-- The imported GLB is 0.857 m long and arrives at 1 unit = 1 stud, so it must be measured after the mesh loads
+-- and scaled to read in a third-person hand: 3.3 studs on the longest axis, a head span of about 2.2 studs. The
+-- fit reads the loaded Handle and calls ScaleTo, so the shape is never stretched unevenly.
 PickaxeTiers.TARGET_STUDS = 3.3
 
 -- one swing every 0.4 s: the break rhythm in ORE-DROPS.md

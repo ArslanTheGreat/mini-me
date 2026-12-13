@@ -1,216 +1,153 @@
 --!nonstrict
 -- ReplicatedStorage/Shared/Pickaxe
--- Pass 109: a real pickaxe you can hold. Before this the pickaxe was a welded Model, so it had no Handle,
--- no grip, no Tool.Activated and no swing animation. Here it is an actual Tool: one part named exactly
--- `Handle`, every other part welded to it, nothing collides, everything is massless, and the head is
--- under 0.9 studs so it reads in hand at the default camera.
+-- Pass 142: the pickaxe is an imported CC0 mesh, gripped by a Motor6D. It is not modelled here any more.
 --
--- Three tiers, one silhouette family (plans/pickaxe-research.md):
---   timber: rough flat iron head, pale ash haft, no band
---   dark:   heavier head with a short back spike, dark oak haft, thin cold band
---   vault:  sharp narrow head, near-black haft, thin bronze band
+-- THE ASSET
+--   grab3d.com `pickaxe` (https://grab3d.com/models/tools/pickaxe), CC0 1.0, part of their Cozy Adventure
+--   Kit: a stylised low-poly pickaxe, curved steel head, honey-wood handle, leather grip, thin gold ring.
+--   5,640 triangles, 2K PBR textures. The file and its hash are in `projects/hidden-gems/assets/cc0/grab3d/`
+--   and the row is in `projects/hidden-gems/assets/ASSET-IDS.md`.
 --
--- Every part is a Block, so the triangle count is honest: 12 triangles a part, counted from the same
--- table the builder reads. No textures, no meshes, no uploads.
+-- HOW IT GETS INTO THE PLACE
+--   A script in this place cannot write `MeshPart.MeshId` (the engine answers "lacking capability
+--   NotAccessible"), so the mesh is placed once, by hand, in `ReplicatedStorage.ToolMeshes`:
+--     ToolMeshes.starter  a MeshPart, MeshId rbxassetid://135832411190704, size 0.857 x 0.074 x 0.578 studs,
+--                         with the SurfaceAppearance the import brought (colour, normal, metal, roughness)
+--   `Pickaxe.build` clones that part as the tool's `Handle`, because a clone keeps its MeshId. There is no
+--   block fallback any more: a tool with no mesh is no tool, and the builder says so.
+--
+-- THE GRIP, MEASURED
+--   A Tool is held by a weld. This one is held by a `Motor6D` instead, Part0 the right hand and Part1 the
+--   Handle, installed by `Pickaxe.grip` when the tool reaches the hand: the engine's `RightGrip` weld is
+--   destroyed first, so nothing fights the joint.
+--     C1 - the point on the handle the fist closes on, read from the mesh: the butt end is half the length
+--          back from the mesh centre, and the fist sits 0.10 m up from the butt on a 0.857 m tool, which is
+--          11.67% of the length, so C1 = Vector3(-0.3833 * Size.X, 0, 0).
+--     C0 - the turn from the hand's frame to the handle's. Measured in Play on this place's R15 rig, with the
+--          tool in hand (13 Dec 2026): the hand's X points to the character's right, its +Y points backward and
+--          its +Z points down, so world up is the hand's -Z. The mesh runs its handle along +X with the head at
+--          +X and the two tips along ±Z. So the handle's +X goes to the hand's -Z (the head above the fist) and
+--          its ±Z (the head's tips) to the hand's ±Y (one tip forward, one back, in the swing's plane).
+--   Nothing is placed by eye: both offsets are printed when the tool is gripped.
 
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ContentProvider = game:GetService("ContentProvider")
 
 local PickaxeTiers = require(script.Parent:WaitForChild("PickaxeTiers"))
 
 local Pickaxe = {}
 
-local PALETTE = {
-	timber = {
-		haft = Color3.fromRGB(196, 176, 142), -- pale ash
-		iron = Color3.fromRGB(126, 122, 116), -- rough iron
-		edge = Color3.fromRGB(168, 164, 156),
-		band = Color3.fromRGB(120, 88, 54),
-	},
-	dark = {
-		haft = Color3.fromRGB(74, 56, 40), -- dark oak
-		iron = Color3.fromRGB(62, 66, 74), -- heavy dark iron
-		edge = Color3.fromRGB(186, 206, 214),
-		band = Color3.fromRGB(150, 168, 178), -- thin cold band
-	},
-	vault = {
-		haft = Color3.fromRGB(38, 36, 40), -- near black
-		iron = Color3.fromRGB(96, 100, 112),
-		edge = Color3.fromRGB(226, 232, 238),
-		band = Color3.fromRGB(196, 146, 74), -- thin bronze
-	},
-}
+-- The mesh, measured on 13 Dec 2026 from the GLB and again from the MeshPart in the place.
+Pickaxe.MESH_LENGTH_M = 0.857 -- handle butt to the far side of the head, in metres
+Pickaxe.GRIP_FROM_BUTT_M = 0.10 -- the fist closes 10 cm up from the butt end
+Pickaxe.GRIP_FROM_CENTRE = 0.5 - (Pickaxe.GRIP_FROM_BUTT_M / Pickaxe.MESH_LENGTH_M) -- 0.3833 of the length
 
--- one part is a Block: 12 triangles. Keep this in step with the builder.
-local TRIS_PER_PART = 12
+-- The hand's frame, measured in Play with the tool in hand: X right across the palm, +Y backward, +Z down
+-- (world up dot hand Y was 0.032, arm Y 0.199, so nothing in the fist points up). World up is the hand's -Z,
+-- which is where the handle's +X goes. The columns below are the handle's X, Y and Z in the hand's frame.
+local HAND_TO_HANDLE = CFrame.fromMatrix(Vector3.zero, Vector3.new(0, 0, -1), Vector3.new(-1, 0, 0), Vector3.new(0, 1, 0))
 
--- The shape of each tier. `y` and `z` are in Handle space: +Y is up the haft, -Z is the way the head
--- points (forward, out of the player's hand), +Z is back over the shoulder.
-local SHAPE = {
-	timber = {
-		cooldown = 0.55,
-		parts = {
-			{ name = "Head", size = Vector3.new(0.20, 0.16, 0.82), at = Vector3.new(0, 0.66, -0.20), key = "iron" },
-			{ name = "Tip", size = Vector3.new(0.13, 0.12, 0.22), at = Vector3.new(0, 0.64, -0.62), key = "edge" },
-			{ name = "Collar", size = Vector3.new(0.15, 0.10, 0.15), at = Vector3.new(0, 0.50, 0), key = "band" },
-		},
-	},
-	dark = {
-		cooldown = 0.45,
-		parts = {
-			{ name = "Head", size = Vector3.new(0.24, 0.20, 0.80), at = Vector3.new(0, 0.64, -0.18), key = "iron" },
-			{ name = "Tip", size = Vector3.new(0.16, 0.14, 0.22), at = Vector3.new(0, 0.62, -0.60), key = "edge" },
-			{ name = "Spike", size = Vector3.new(0.16, 0.16, 0.30), at = Vector3.new(0, 0.64, 0.28), key = "iron" },
-			{ name = "Band", size = Vector3.new(0.13, 0.06, 0.13), at = Vector3.new(0, 0.46, 0), key = "band" },
-		},
-	},
-	vault = {
-		cooldown = 0.35,
-		parts = {
-			{ name = "Head", size = Vector3.new(0.18, 0.15, 0.86), at = Vector3.new(0, 0.66, -0.18), key = "iron" },
-			{ name = "Tip", size = Vector3.new(0.11, 0.10, 0.26), at = Vector3.new(0, 0.64, -0.64), key = "edge" },
-			{ name = "Band", size = Vector3.new(0.12, 0.05, 0.12), at = Vector3.new(0, 0.46, 0), key = "band" },
-		},
-	},
-}
-
-local TIERS = { "timber", "dark", "vault" }
-
--- a number from the game (BETA_Pick) reads as a tier key from the five-tier table
-function Pickaxe.tierFor(pick)
-	local n = tonumber(pick)
-	if not n or n < 1 then
-		return nil
-	end
-	return PickaxeTiers.forPick(n).key
+function Pickaxe.gripFrames(handle)
+	local size = handle.Size
+	local c1 = CFrame.new(-Pickaxe.GRIP_FROM_CENTRE * size.X, 0, 0)
+	return HAND_TO_HANDLE, c1
 end
 
-function Pickaxe.tiers()
-	return TIERS
-end
-
--- honest triangle count: every part is a Block, and the haft counts too
-function Pickaxe.triangles(tier)
-	local shape = SHAPE[tier]
-	if not shape then
-		return 0
-	end
-	return (1 + #shape.parts) * TRIS_PER_PART
-end
-
-function Pickaxe.cooldown(tier)
-	local shape = SHAPE[tier]
-	return shape and shape.cooldown or 0.55
-end
-
-local function part(parent, name, size, cf, colour, material)
-	local p = Instance.new("Part")
-	p.Name = name
-	p.Size = size
-	p.CFrame = cf
-	p.Color = colour
-	p.Material = material or Enum.Material.SmoothPlastic
-	p.Anchored = false
-	p.CanCollide = false
-	p.CanQuery = false
-	p.CanTouch = false
-	p.CastShadow = true
-	p.Massless = true
-	p.TopSurface = Enum.SurfaceType.Smooth
-	p.BottomSurface = Enum.SurfaceType.Smooth
-	p.Parent = parent
-	return p
-end
-
--- One Tool per call. The head sits on the haft and every part is welded to it, so the pickaxe travels with
--- the hand as one piece.
---
--- WHY THERE IS NO MESHID HERE (pass 125)
---   A script in this place cannot write MeshPart.MeshId: the engine answers "cannot write 'MeshId' (lacking
---   capability NotAccessible)", and InsertService:LoadAsset refuses our model too (not authorized). So the
---   handle is built from parts, at the same proportions as the uploaded blade, and a template with the real
---   mesh is used the day it can be placed. Put a MeshPart named for the tier key in
---   ReplicatedStorage.ToolMeshes and this builder clones it instead; a clone keeps its MeshId.
---
--- The authored shape is in metres, the unit the Blender file was measured in. The builder multiplies by
--- studs per metre, with 3.3 studs on the longest axis (a 1.15 m tool at 2.86 studs per metre), so the head
--- lands near 1.1 studs wide and the whole tool is shorter than the character's arm span.
-local AUTHORED_LENGTH = 1.15 -- metres, haft tip to butt
-local STUDS_PER_M = PickaxeTiers.TARGET_STUDS / AUTHORED_LENGTH
-
--- metres: haft, head, tip, collar. +Y is up the haft, -Z is the way the head points.
-local BLOCK = {
-	haft = { size = Vector3.new(0.045, 1.15, 0.045), at = Vector3.new(0, 0, 0) },
-	head = { size = Vector3.new(0.10, 0.14, 0.385), at = Vector3.new(0, 0.52, -0.115) },
-	tip = { size = Vector3.new(0.075, 0.05, 0.10), at = Vector3.new(0, 0.52, -0.34) },
-	collar = { size = Vector3.new(0.062, 0.045, 0.062), at = Vector3.new(0, 0.40, 0) },
-}
-
-local function meshTemplate(key)
-	local folder = game:GetService("ReplicatedStorage"):FindFirstChild("ToolMeshes")
-	local template = folder and folder:FindFirstChild(key)
+local function meshTemplate(record)
+	local folder = ReplicatedStorage:FindFirstChild("ToolMeshes")
+	local name = record.template or "starter"
+	local template = folder and folder:FindFirstChild(name)
 	if template and template:IsA("MeshPart") then
 		return template
 	end
 	return nil
 end
 
+-- One Tool per call, named for its tier. Identity is the ToolId attribute, the name is what a player reads.
 function Pickaxe.build(tier)
 	local record = PickaxeTiers.byKey(tier) or PickaxeTiers.tiers[1]
-	local meshId = record.mesh
+	local template = meshTemplate(record)
+	if not template then
+		print(string.format("[Pick] no mesh template in ReplicatedStorage.ToolMeshes.%s: no %s", tostring(record.template or "starter"), record.name))
+		return nil
+	end
 
 	local tool = Instance.new("Tool")
 	tool.Name = record.name
-	-- internal identity, so code never has to match on a display name
 	tool:SetAttribute("ToolId", "pickaxe")
 	tool.RequiresHandle = true
 	tool.CanBeDropped = false
 	tool.ToolTip = record.name
 	tool:SetAttribute("Tier", record.key)
-	tool:SetAttribute("Heritage", record.key)
 	tool:SetAttribute("Reach", 10)
 	tool:SetAttribute("Cooldown", PickaxeTiers.HIT_INTERVAL)
 	tool:SetAttribute("Triangles", record.tris)
-	tool:SetAttribute("MeshId", meshId)
-	tool:SetAttribute("AuthoredMetres", AUTHORED_LENGTH)
+	tool:SetAttribute("MeshId", record.meshPart)
+	tool:SetAttribute("MeshAsset", record.mesh)
+	tool:SetAttribute("HandleKind", "mesh")
 
-	local template = meshTemplate(record.key)
-	local handle
-	if template then
-		-- the real uploaded blade, cloned: a clone carries the MeshId it was placed with
-		handle = template:Clone()
-		handle.Name = "Handle"
-		handle.Anchored = false
-		handle.CanCollide = false
-		handle.CanQuery = false
-		handle.CanTouch = false
-		handle.Massless = true
-		handle.Parent = tool
-		tool:SetAttribute("HandleKind", "mesh")
-	else
-		local pal = PALETTE[SHAPE[record.key] and record.key or "timber"]
-		handle = part(tool, "Handle", BLOCK.haft.size * STUDS_PER_M, CFrame.new(BLOCK.haft.at * STUDS_PER_M), pal.haft, Enum.Material.Wood)
-		handle:SetAttribute("IsHandle", true)
-		local head = part(tool, "Head", BLOCK.head.size * STUDS_PER_M, CFrame.new(BLOCK.head.at * STUDS_PER_M), pal.iron, Enum.Material.Metal)
-		local tip = part(tool, "Tip", BLOCK.tip.size * STUDS_PER_M, CFrame.new(BLOCK.tip.at * STUDS_PER_M), pal.edge, Enum.Material.Metal)
-		local collar = part(tool, "Collar", BLOCK.collar.size * STUDS_PER_M, CFrame.new(BLOCK.collar.at * STUDS_PER_M), pal.band, Enum.Material.Fabric)
-		for _, p in ipairs({ head, tip, collar }) do
-			local weld = Instance.new("WeldConstraint")
-			weld.Part0 = handle
-			weld.Part1 = p
-			weld.Parent = p
-		end
-		tool:SetAttribute("HandleKind", "block")
-	end
+	local handle = template:Clone()
+	handle.Name = "Handle"
+	handle.Anchored = false
+	handle.CanCollide = false
+	handle.CanQuery = false
+	handle.CanTouch = false
+	handle.Massless = true
+	handle.CastShadow = true
+	handle.Parent = tool
+	handle:SetAttribute("IsHandle", true)
 
-	-- grip: the fist closes on the lower third of the haft, so the head sits above the hand and forward
-	tool.Grip = CFrame.new(0, 0.75, 0) * CFrame.Angles(math.rad(-9), 0, 0) * CFrame.new(0, 0, -0.10)
+	local c0, c1 = Pickaxe.gripFrames(handle)
+	tool:SetAttribute("GripC0", c0)
+	tool:SetAttribute("GripC1", c1)
 	return tool
 end
 
--- Size by measurement (pass 125): a GLB authored in metres lands at 1 unit = 1 stud, so a 1.15 m pickaxe is
--- about 1.15 studs next to a 5 stud character. Read the loaded Handle and scale it so the longest axis is
--- PickaxeTiers.TARGET_STUDS (3.3). ScaleTo scales the mesh and the size together, so the shape stays even.
--- Called from ToolOwn once the tool is in the player's Backpack, which is when PreloadAsync can load the mesh.
+-- The tool's own grip: a Motor6D from the hand to the Handle, in place of the engine's weld.
+function Pickaxe.grip(tool, character)
+	if not tool or not character then
+		return nil
+	end
+	local hand = character:FindFirstChild("RightHand") or character:FindFirstChild("Right Arm")
+	local handle = tool:FindFirstChild("Handle")
+	if not hand or not handle or not handle:IsA("BasePart") then
+		return nil
+	end
+	-- the engine makes a `RightGrip` weld on equip, and it can arrive a frame after Tool.Equipped fires. So every
+	-- weld called RightGrip on the hand, the handle or the tool goes, and the caller grips again a moment later.
+	local dropped = 0
+	for _, holder in ipairs({ hand, handle, tool }) do
+		for _, child in ipairs(holder:GetChildren()) do
+			if child.Name == "RightGrip" and (child:IsA("Weld") or child:IsA("Motor6D")) then
+				child:Destroy()
+				dropped += 1
+			end
+		end
+	end
+	local existing = hand:FindFirstChild("HGGrip")
+	if existing and existing:IsA("Motor6D") and existing.Part1 == handle and dropped == 0 then
+		return existing
+	end
+	if existing then
+		existing:Destroy()
+	end
+	local c0, c1 = Pickaxe.gripFrames(handle)
+	local joint = Instance.new("Motor6D")
+	joint.Name = "HGGrip"
+	joint.Part0 = hand
+	joint.Part1 = handle
+	joint.C0 = c0
+	joint.C1 = c1
+	joint.Parent = hand
+	tool:SetAttribute("GripKind", "Motor6D")
+	print(string.format("[Pick] gripped %s: Motor6D %s -> %s, C0 %s, C1 %.3f,%.3f,%.3f, handle %.2f x %.2f x %.2f studs, %d RightGrip weld(s) removed",
+		tool.Name, hand.Name, handle.Name, tostring(c0), c1.Position.X, c1.Position.Y, c1.Position.Z,
+		handle.Size.X, handle.Size.Y, handle.Size.Z, dropped))
+	return joint
+end
+
+-- Size by measurement: the GLB is authored in metres, so a 1 unit = 1 stud import of a 0.857 m tool reads as
+-- a needle. Read the loaded Handle and scale it so the longest axis is PickaxeTiers.TARGET_STUDS (3.3).
 function Pickaxe.fit(tool)
 	local handle = tool and tool:FindFirstChild("Handle")
 	if not handle or not handle:IsA("BasePart") then
@@ -224,40 +161,45 @@ function Pickaxe.fit(tool)
 	local factor = 1
 	if longest > 0 and math.abs(longest - PickaxeTiers.TARGET_STUDS) > 0.05 then
 		factor = PickaxeTiers.TARGET_STUDS / longest
-		if handle:IsA("MeshPart") then
-			handle:ScaleTo(before * factor)
-		else
-			handle.Size = before * factor
-		end
+		-- MeshPart is not a Model here: it has no ScaleTo in this engine version. Size scales the mesh too,
+		-- and every axis takes the same factor, so the shape is not stretched.
+		handle.Size = before * factor
 	end
 	local after = handle.Size
-	local head = tool:FindFirstChild("Head")
-	local whole = after
-	if tool:IsA("Model") then
-		local ok, size = pcall(function() return tool:GetExtentsSize() end)
-		if ok and size then
-			whole = size
-		end
-	end
+	local c0, c1 = Pickaxe.gripFrames(handle)
+	tool:SetAttribute("GripC0", c0)
+	tool:SetAttribute("GripC1", c1)
 	tool:SetAttribute("StudsSize", after)
 	tool:SetAttribute("StudsLongest", math.max(after.X, after.Y, after.Z))
-	tool:SetAttribute("HeadWidthStuds", if head and head:IsA("BasePart") then head.Size.Z else 0)
-	print(string.format("[Pick] fit %s: handle %.2f x %.2f x %.2f studs, tool %.2f x %.2f x %.2f, head %.2f studs wide, scale x%.2f",
-		tool.Name, after.X, after.Y, after.Z, whole.X, whole.Y, whole.Z,
-		if head and head:IsA("BasePart") then head.Size.Z else 0, factor))
+	tool:SetAttribute("HeadSpanStuds", after.Z)
+	print(string.format("[Pick] fit %s: handle %.2f x %.2f x %.2f studs, longest %.2f, scale x%.2f, head span %.2f, grip at x %.2f",
+		tool.Name, after.X, after.Y, after.Z, math.max(after.X, after.Y, after.Z), factor, after.Z, c1.Position.X))
 	return after
 end
 
--- what the swing looks like from outside, for the log line
-function Pickaxe.describe(tier)
-	local name = SHAPE[tier] and tier or "timber"
-	local shape = SHAPE[name]
-	local names = { "Handle" }
-	for _, spec in ipairs(shape.parts) do
-		table.insert(names, spec.name)
+-- a number from the game (BETA_Pick) reads as a tier key from the five-tier table
+function Pickaxe.tierFor(pick)
+	local n = tonumber(pick)
+	if not n or n < 1 then
+		return nil
 	end
-	return string.format("%s: %d parts (%s), %d triangles, cooldown %.2f s, head forward and slightly up",
-		name, #names, table.concat(names, ", "), Pickaxe.triangles(name), shape.cooldown)
+	return PickaxeTiers.forPick(n).key
+end
+
+-- the swing gap is the break rhythm in ORE-DROPS.md, the same for every tier
+function Pickaxe.cooldown(_tier)
+	return PickaxeTiers.HIT_INTERVAL
+end
+
+function Pickaxe.triangles(tier)
+	local record = PickaxeTiers.byKey(tier) or PickaxeTiers.tiers[1]
+	return record.tris
+end
+
+function Pickaxe.describe(tier)
+	local record = PickaxeTiers.byKey(tier) or PickaxeTiers.tiers[1]
+	return string.format("%s: the imported mesh (asset %d, mesh %d), %d triangles, gripped by a Motor6D",
+		record.name, record.mesh, record.meshPart, record.tris)
 end
 
 return Pickaxe

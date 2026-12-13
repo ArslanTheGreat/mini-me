@@ -1,8 +1,13 @@
 --!nonstrict
 -- ReplicatedStorage/Shared/CardArt
--- Pass 61: the card is drawn from her roster row alone. Family wash, crest, portrait, name, role,
--- rarity gem, level and bond bar. Rarity reads at a glance from the frame weight and its ornament,
--- never from a new currency. One function draws all forty three, at any size.
+-- Pass 142: the card is built to docs/CARD-UI-SPEC.md. One design, drawn at 72 x 88 px and scaled to the
+-- slot it is given: a 60 x 44 art window at 6, 6, her name at 16 px BuilderSansBold, the rarity word at
+-- 12 px BuilderSans under it, a 3 px rank edge band down the left, a 10 x 10 shape token in the corner and
+-- the level in a 20 x 20 chip. Rarity is a band, a shape and a word at once, and never gold: gold belongs
+-- to the doors, rims and the town, not to a card.
+--
+-- No label on a card is TextScaled and no label carries a UITextSizeConstraint, so the player's own Text
+-- Size setting reaches every word.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Roster = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Roster"))
@@ -88,23 +93,41 @@ function CardArt.awaitsPicture(g)
 	return false
 end
 
--- the picture band: the whole card above the plate, inside the same frame, so the plate still sits on top of it
-CardArt.PICTURE = { x = 0, y = 0, w = 1, h = 0.60 }
+-- ---------------------------------------------------------------- the numbers, from the spec
+-- Every number below is a row in docs/CARD-UI-SPEC.md at 320 px wide. The card is drawn at this size and a
+-- UIScale fills whatever slot it is given, so the grid, the party edge and the reveal share one design.
+CardArt.W = 72
+CardArt.H = 88
+CardArt.PAD = 6
+CardArt.RADIUS = 8
+CardArt.NAME_SIZE = 16
+CardArt.LINE_SIZE = 12
+-- the art window: 60 x 44 at 6, 6 inside the card
+CardArt.PICTURE = { x = 6, y = 6, w = 60, h = 44 }
+-- the name and the second line sit 6 px and 4 px under the art window
+CardArt.NAME = { x = 10, y = 52, w = 56, h = 18 }
+CardArt.LINE = { x = 10, y = 70, w = 56, h = 16 }
+-- the chip is 20 x 20 in the bottom right corner, and the second line stops before it
+CardArt.CHIP = { x = 44, y = 68, w = 20, h = 20 }
 
-local INK = Color3.fromRGB(22, 18, 20)
-local PAPER = Color3.fromRGB(246, 240, 230)
+local INK = Color3.fromRGB(18, 16, 14) -- #12100E, the card background
+local PAPER = Color3.fromRGB(245, 241, 230) -- #F5F1E6, the name
+local LINE_INK = Color3.fromRGB(206, 198, 186) -- #CEC6BA
+local PAGE_INK = Color3.fromRGB(246, 240, 230)
 
-local RARITY = {
-	Rough = { stroke = 1.0, ink = Color3.fromRGB(92, 84, 72), word = "ROUGH", ornament = 0 },
-	Polished = { stroke = 1.6, ink = Color3.fromRGB(150, 130, 96), word = "POLISHED", ornament = 1 },
-	Lustrous = { stroke = 2.4, ink = Color3.fromRGB(196, 176, 120), word = "LUSTROUS", ornament = 2 },
-	Radiant = { stroke = 3.2, ink = Color3.fromRGB(226, 196, 122), word = "RADIANT", ornament = 3 },
-	Prism = { stroke = 4.2, ink = Color3.fromRGB(232, 226, 214), word = "PRISM", ornament = 4 },
+-- Rank per rarity: the band colour and the shape token that carries the rank when colour cannot.
+local RANK = {
+	Rough = { rank = "C", colour = Color3.fromRGB(206, 212, 214), token = "square" },
+	Polished = { rank = "B", colour = Color3.fromRGB(138, 206, 120), token = "circle" },
+	Lustrous = { rank = "A", colour = Color3.fromRGB(78, 224, 230), token = "triangle" },
+	Radiant = { rank = "S", colour = Color3.fromRGB(176, 132, 242), token = "diamond" },
+	Prism = { rank = "SS", colour = Color3.fromRGB(255, 255, 255), token = "ring" },
 }
 
+CardArt.RANK = RANK
 CardArt.rarityInk = {}
-for k, v in pairs(RARITY) do
-	CardArt.rarityInk[k] = v.ink
+for key, row in pairs(RANK) do
+	CardArt.rarityInk[key] = row.colour
 end
 
 local function frame(parent, name, pos, size, colour)
@@ -118,9 +141,7 @@ local function frame(parent, name, pos, size, colour)
 	return f
 end
 
-local PAPER_RULE = Color3.fromRGB(246, 240, 230)
-
--- Pass 107: the plate and the page wear her own colours. The trim stays her family colour; the rule and the
+-- Pass 107: the art and the page wear her own colours. The trim stays her family colour; the rule and the
 -- pill are tinted from her cloth, so two girls of one family never look the same.
 local function tint(base, other, t)
 	return Color3.new(
@@ -144,7 +165,7 @@ local function crest(parent, kind, colour, y)
 	box.AnchorPoint = Vector2.new(0.5, 0.5)
 	box.Position = UDim2.new(0.5, 0, y or 0.12, 0)
 	box.BackgroundTransparency = 0
-	box.ZIndex = 4
+	box.ZIndex = 3
 	local parts = {}
 	if kind == "flame" then
 		parts = { { 0.5, 0.62, 0.3, 0.36 }, { 0.5, 0.38, 0.18, 0.22 } }
@@ -163,13 +184,13 @@ local function crest(parent, kind, colour, y)
 		local q = frame(box, "Crest part", UDim2.fromScale(p[1], p[2]), UDim2.fromScale(p[3], p[4]), INK)
 		q.AnchorPoint = Vector2.new(0.5, 0.5)
 		q.BackgroundTransparency = 0.85
-		q.ZIndex = 5
+		q.ZIndex = 4
 	end
 	if kind == "moon" then
 		box.BackgroundTransparency = 0
 		local cutout = frame(box, "Crest part", UDim2.fromScale(0.66, 0.42), UDim2.fromScale(0.34, 0.34), INK)
 		cutout.AnchorPoint = Vector2.new(0.5, 0.5)
-		cutout.ZIndex = 5
+		cutout.ZIndex = 4
 	end
 	return box
 end
@@ -231,21 +252,6 @@ local function portrait(parent, g)
 	return head
 end
 
--- ---------------------------------------------------------------- the plate
--- Five things, in this order: her name big in a serif on one line, family and trade small under it, a thin rule,
--- a dark pill holding the ability name, one plain line of what it does. Her card number sits in a cream oval at
--- the top right, inside the frame. Every number below is a fraction of the card, so one plate reads at any size.
-local PLATE = {
-	top = 0.60,
-	name = { x = 0.06, y = 0.04, w = 0.70, h = 0.26 },
-	role = { x = 0.06, y = 0.31, w = 0.70, h = 0.12 },
-	rule = { x = 0.06, y = 0.455, w = 0.88 },
-	pill = { x = 0.06, y = 0.50, w = 0.58, h = 0.17 },
-	line = { x = 0.06, y = 0.70, w = 0.88, h = 0.14 },
-	bond = { x = 0.06, y = 0.87, w = 0.88 },
-	number = { x = 0.855, y = 0.205, w = 0.115, h = 0.058 },
-}
-
 -- "Steady Hand: the first cut of the day is clean." splits into the name and the plain line.
 local function abilityParts(g)
 	local full = tostring(g.ability or "")
@@ -257,6 +263,7 @@ local function abilityParts(g)
 end
 CardArt.abilityParts = abilityParts
 
+-- the page under a tapped card keeps its fraction layout; the card face is the one drawn in pixels
 local function text(parent, name, box, font, colour, value)
 	local t = Instance.new("TextLabel")
 	t.Name = name
@@ -275,67 +282,64 @@ local function text(parent, name, box, font, colour, value)
 	return t
 end
 
-local SERIF = Enum.Font.Merriweather
+local DISPLAY = Enum.Font.BuilderSansExtraBold
 
-local function plate(root, g, bond)
-	local p = frame(root, "Plate", UDim2.fromScale(0, PLATE.top), UDim2.fromScale(1, 1 - PLATE.top), INK)
-	p.BackgroundTransparency = 0.05
-	p.ZIndex = 3
-
-	-- her name, big, serif, one line
-	local nameLabel = text(p, "Name", PLATE.name, SERIF, PAPER, g.name)
-	nameLabel.TextXAlignment = Enum.TextXAlignment.Left
-
-	-- family and trade, small, quiet: "Verdant · Cutter"
-	local trade = tostring(g.role or "")
-	trade = trade:sub(1, 1):upper() .. trade:sub(2)
-	text(p, "Role", PLATE.role, SERIF, trimOf(g), string.format("%s · %s", g.family or "", trade))
-
-	-- a thin rule
-	local rule = frame(p, "Rule", UDim2.new(PLATE.rule.x, 0, PLATE.rule.y, 0), UDim2.new(PLATE.rule.w, 0, 0, 1), tint(PAPER_RULE, clothOf(g), 0.35))
-	rule.BackgroundTransparency = 0.62
-	rule.ZIndex = 4
-
-	-- the ability, in a dark pill
-	local abilityName, abilityText = abilityParts(g)
-	local pill = frame(p, "Ability pill", UDim2.new(PLATE.pill.x, 0, PLATE.pill.y, 0),
-		UDim2.new(PLATE.pill.w, 0, PLATE.pill.h, 0), tint(Color3.fromRGB(40, 34, 36), clothOf(g), 0.30))
-	pill.ZIndex = 4
-	local pillCorner = Instance.new("UICorner")
-	pillCorner.CornerRadius = UDim.new(0.5, 0)
-	pillCorner.Parent = pill
-	local pillText = text(pill, "Ability name", { x = 0.07, y = 0.06, w = 0.86, h = 0.88 }, Enum.Font.GothamBold, PAPER, abilityName)
-	pillText.ZIndex = 5
-
-	-- one plain line of what it does
-	local abilityLine = text(p, "Ability line", PLATE.line, Enum.Font.Gotham, Color3.fromRGB(206, 198, 186), abilityText)
-	abilityLine.TextXAlignment = Enum.TextXAlignment.Left
-
-	-- the bond she has earned, kept from the older plate, quiet at the bottom
-	local barBack = frame(p, "Bond", UDim2.new(PLATE.bond.x, 0, PLATE.bond.y, 0), UDim2.new(PLATE.bond.w, 0, 0, 2),
-		Color3.fromRGB(62, 54, 52))
-	barBack.ZIndex = 4
-	local fill = frame(barBack, "Fill", UDim2.fromScale(0, 0), UDim2.fromScale(bond, 1), trimOf(g))
-	fill.ZIndex = 5
-	local heart = text(p, "Heart", { x = 0.06, y = 0.92, w = 0.5, h = 0.07 }, Enum.Font.Gotham,
-		Color3.fromRGB(150, 138, 126), string.format("bond %d", math.floor(bond * 100)))
-	heart.ZIndex = 5
-
-	-- her card number, in a small cream oval at the top right, inside the frame
-	local oval = frame(root, "Card number", UDim2.fromScale(PLATE.number.x - PLATE.number.w / 2, PLATE.number.y - PLATE.number.h / 2),
-		UDim2.fromScale(PLATE.number.w, PLATE.number.h), PAPER)
-	oval.ZIndex = 6
-	local ovalCorner = Instance.new("UICorner")
-	ovalCorner.CornerRadius = UDim.new(0.5, 0)
-	ovalCorner.Parent = oval
-	local num = text(oval, "Number", { x = 0, y = 0, w = 1, h = 1 }, Enum.Font.GothamBold, INK,
-		string.format("%02d", g.order or 0))
-	num.TextXAlignment = Enum.TextXAlignment.Center
-	num.ZIndex = 6
-	return p
+-- ---------------------------------------------------------------- the card face
+-- A fixed-size line: the spec gives the size in pixels, so nothing scales the text and the player's own
+-- Text Size setting reaches it.
+local function line(parent, name, x, y, w, h, size, font, colour, value, centre)
+	local t = Instance.new("TextLabel")
+	t.Name = name
+	t.BackgroundTransparency = 1
+	t.Position = UDim2.fromOffset(x, y)
+	t.Size = UDim2.fromOffset(w, h)
+	t.Font = font
+	t.TextSize = size
+	t.TextScaled = false
+	t.TextWrapped = false
+	t.TextTruncate = Enum.TextTruncate.AtEnd
+	t.TextXAlignment = if centre then Enum.TextXAlignment.Center else Enum.TextXAlignment.Left
+	t.TextYAlignment = Enum.TextYAlignment.Center
+	t.TextColor3 = colour
+	t.Text = value
+	t.Parent = parent
+	return t
 end
 
--- ---------------------------------------------------------------- the card
+-- The shape token: 10 x 10 at 56, 6. Square for C, circle for B, triangle for A, diamond for S, ring for SS,
+-- so a player who cannot see the colour still reads the rank.
+local function token(parent, kind, colour)
+	local at = frame(parent, "Token", UDim2.fromOffset(56, 6), UDim2.fromOffset(10, 10), colour)
+	at.ZIndex = 4
+	if kind == "circle" or kind == "ring" then
+		local round = Instance.new("UICorner")
+		round.CornerRadius = UDim.new(0.5, 0)
+		round.Parent = at
+	end
+	if kind == "ring" then
+		at.BackgroundTransparency = 1
+		local ring = Instance.new("UIStroke")
+		ring.Color = colour
+		ring.Thickness = 3
+		ring.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		ring.Parent = at
+	elseif kind == "diamond" then
+		at.Rotation = 45
+	elseif kind == "triangle" then
+		-- four bars, each a little wider, read as a triangle at 10 px with no image and no upload
+		at.BackgroundTransparency = 1
+		for row = 1, 4 do
+			local w = 2 + (row - 1) * 2
+			local bar = frame(at, "Step", UDim2.fromOffset((10 - w) / 2, (row - 1) * 2.5), UDim2.fromOffset(w, 2.5), colour)
+			bar.ZIndex = 4
+		end
+	end
+	return at
+end
+
+-- one card face. The slot it is given decides the scale, never the design.
+local fits = setmetatable({}, { __mode = "k" })
+
 function CardArt.draw(parent, g, opts)
 	opts = opts or {}
 	if not g then
@@ -346,153 +350,116 @@ function CardArt.draw(parent, g, opts)
 			c:Destroy()
 		end
 	end
-	local tier = RARITY[g.rarity] or RARITY.Rough
+	local rank = RANK[g.rarity] or RANK.Rough
 	local met = opts.met ~= false
-	local bond = math.clamp(tonumber(opts.bond) or 0, 0, 1)
+	local word = string.upper(tostring(g.rarity or "Rough"))
+	local count = tonumber(opts.count) or tonumber(g.level) or 0
 
-	local root = frame(parent, "Card", UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), INK)
-	root.BackgroundTransparency = 0.02
+	local root = Instance.new("Frame")
+	root.Name = "Card"
+	root.AnchorPoint = Vector2.new(0.5, 0.5)
+	root.Position = UDim2.fromScale(0.5, 0.5)
+	root.Size = UDim2.fromOffset(CardArt.W, CardArt.H)
+	root.BackgroundColor3 = INK
+	root.BackgroundTransparency = 0
+	root.BorderSizePixel = 0
+	root:SetAttribute("Rank", rank.rank)
+	root:SetAttribute("Token", rank.token)
+	root:SetAttribute("Word", word)
+	root.Parent = parent
 	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0.045, 0)
+	corner.CornerRadius = UDim.new(0, CardArt.RADIUS)
 	corner.Parent = root
-	local stroke = Instance.new("UIStroke")
-	stroke.Color = tier.ink
-	stroke.Thickness = tier.stroke
-	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	stroke.Parent = root
 
-	-- white inner hairline for the top tiers, so the frame has weight
-	if tier.ornament >= 3 then
-		local inner = Instance.new("UIStroke")
-		inner.Color = Color3.fromRGB(246, 240, 230)
-		inner.Thickness = 1
-		inner.Transparency = 0.45
-		inner.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-		inner.Parent = root
-		frame(parent, "Inset", UDim2.fromScale(0.035, 0.03), UDim2.fromScale(0.93, 0.94), tier.ink).BackgroundTransparency = 1
-	end
-
-	-- corner ornament for the top two tiers
-	if tier.ornament >= 3 then
-		for _, pos in ipairs({ { 0.06, 0.045 }, { 0.94, 0.045 }, { 0.06, 0.955 }, { 0.94, 0.955 } }) do
-			local d = frame(root, "Ornament", UDim2.fromScale(pos[1], pos[2]), UDim2.fromScale(0.055, 0.032), tier.ink)
-			d.AnchorPoint = Vector2.new(0.5, 0.5)
-			d.Rotation = 45
-			d.ZIndex = 6
+	-- the design is 72 x 88; a UIScale fills the slot, so a bigger card is the same card
+	local scale = Instance.new("UIScale")
+	scale.Parent = root
+	local function fit()
+		local slot = parent.AbsoluteSize
+		if slot.X < 1 or slot.Y < 1 then
+			scale.Scale = 1
+			return
 		end
+		scale.Scale = math.min(slot.X / CardArt.W, slot.Y / CardArt.H)
 	end
-	if tier.ornament == 4 then
-		-- a second band, so a Prism card is a different object from a Radiant one
-		local band = frame(root, "Prism band", UDim2.fromScale(0.5, 0.028), UDim2.fromScale(0.5, 0.006), Color3.fromRGB(232, 226, 214))
-		band.AnchorPoint = Vector2.new(0.5, 0.5)
-		band.ZIndex = 6
+	fit()
+	local record = fits[parent]
+	if not record then
+		record = {}
+		fits[parent] = record
+		parent:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+			if record.fit then
+				record.fit()
+			end
+		end)
 	end
+	record.fit = fit
 
-	-- top strip: crest, rarity gem, level
-	local strip = frame(root, "Top", UDim2.fromScale(0, 0), UDim2.fromScale(1, 0.2), INK)
-	strip.BackgroundTransparency = 1
-	strip.ZIndex = 3
-	crest(strip, g.crest, g.familyColour, 0.5)
-
-	local gem = frame(strip, "Rarity gem", UDim2.fromScale(0.845, 0.42), UDim2.fromScale(0.13, 0.2), tier.ink)
-	gem.AnchorPoint = Vector2.new(0.5, 0.5)
-	gem.Rotation = 45
-	gem.ZIndex = 4
-	local gemCore = frame(strip, "Rarity core", UDim2.fromScale(0.845, 0.42), UDim2.fromScale(0.05, 0.08), g.familyColour)
-	gemCore.AnchorPoint = Vector2.new(0.5, 0.5)
-	gemCore.Rotation = 45
-	gemCore.ZIndex = 5
-
-	local rarityWord = Instance.new("TextLabel")
-	rarityWord.Name = "Rarity"
-	rarityWord.BackgroundTransparency = 1
-	rarityWord.Position = UDim2.fromScale(0.12, 0.22)
-	rarityWord.Size = UDim2.fromScale(0.5, 0.38)
-	rarityWord.Font = Enum.Font.GothamBold
-	rarityWord.TextSize = 9
-	rarityWord.TextScaled = true
-	rarityWord.TextXAlignment = Enum.TextXAlignment.Left
-	rarityWord.TextColor3 = tier.ink
-	rarityWord.Text = tier.word
-	rarityWord.ZIndex = 4
-	rarityWord.Parent = strip
-
-	local level = Instance.new("TextLabel")
-	level.Name = "Level"
-	level.BackgroundTransparency = 1
-	level.AnchorPoint = Vector2.new(1, 0.5)
-	level.Position = UDim2.fromScale(0.72, 0.42)
-	level.Size = UDim2.fromScale(0.16, 0.34)
-	level.Font = Enum.Font.GothamBold
-	level.TextScaled = true
-	level.TextXAlignment = Enum.TextXAlignment.Right
-	level.TextColor3 = PAPER
-	level.Text = "LV " .. tostring(g.level or 1)
-	level.ZIndex = 4
-	level.Parent = strip
-
-	if g.rarity == "Prism" then
-		strip.BackgroundTransparency = 0
-		strip.BackgroundColor3 = Color3.fromRGB(236, 230, 218)
-		rarityWord.TextColor3 = INK
-		level.TextColor3 = INK
-	end
-
-	-- Pass 118: the drawn head is ALWAYS built and the picture is laid over it, so an image that fails to load
-	-- leaves her drawn face instead of an empty band. The picture sits at ZIndex 2: over the drawn head (1) and
-	-- under everything the frame draws on top of that band (the rarity strip and crest at 3 to 5, the number at 6).
-	portrait(root, g)
+	-- 2. the art window: 60 x 44 at 6, 6. Her drawn head is always built, and a picture is laid over it, so a
+	-- picture that fails to load leaves her face instead of an empty window.
+	local art = frame(root, "Art", UDim2.fromOffset(CardArt.PICTURE.x, CardArt.PICTURE.y),
+		UDim2.fromOffset(CardArt.PICTURE.w, CardArt.PICTURE.h), clothOf(g))
+	art.ClipsDescendants = true
+	art.ZIndex = 2
+	portrait(art, g)
+	crest(art, g.crest, g.familyColour, 0.14)
 	if CardArt.hasPicture(g) then
 		local picture = Instance.new("ImageLabel")
 		picture.Name = "Picture"
 		picture.BackgroundColor3 = INK
 		picture.BackgroundTransparency = 1
-		picture.Position = UDim2.fromScale(CardArt.PICTURE.x, CardArt.PICTURE.y)
-		picture.Size = UDim2.fromScale(CardArt.PICTURE.w, CardArt.PICTURE.h)
+		picture.Position = UDim2.fromOffset(CardArt.PICTURE.x, CardArt.PICTURE.y)
+		picture.Size = UDim2.fromOffset(CardArt.PICTURE.w, CardArt.PICTURE.h)
 		picture.Image = "rbxassetid://" .. tostring(CardArt.artId(g))
 		picture.ScaleType = Enum.ScaleType.Crop
 		picture.ZIndex = 2
-		-- the card's own corner, so the picture does not square off the frame's rounded top
-		local pictureCorner = Instance.new("UICorner")
-		pictureCorner.CornerRadius = UDim.new(0.04, 0)
-		pictureCorner.Parent = picture
 		picture.Parent = root
 	end
 
-	-- name plate: the five things above, drawn for every girl by one function
-	plate(root, g, bond)
+	-- 3. the rarity edge band: x 6..9, y 6..82, 3 px wide, full height inside the padding
+	local band = frame(root, "Band", UDim2.fromOffset(6, 6), UDim2.fromOffset(3, 76), rank.colour)
+	band.ZIndex = 3
 
-	-- un met: dark, quiet, and still a card
-	if not met then
-		local veil = frame(root, "Not met", UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), Color3.fromRGB(12, 10, 14))
-		veil.BackgroundTransparency = 0.45
-		veil.ZIndex = 7
-		local tag = Instance.new("TextLabel")
-		tag.Name = "Tag"
-		tag.BackgroundTransparency = 1
-		tag.AnchorPoint = Vector2.new(0.5, 0.5)
-		tag.Position = UDim2.fromScale(0.5, 0.52)
-		tag.Size = UDim2.fromScale(0.8, 0.14)
-		tag.Font = Enum.Font.GothamBold
-		tag.TextScaled = true
-		tag.TextColor3 = Color3.fromRGB(196, 186, 172)
-		tag.Text = "NOT MET"
-		tag.ZIndex = 8
-		tag.Parent = veil
-		local where = Instance.new("TextLabel")
-		where.Name = "Where"
-		where.BackgroundTransparency = 1
-		where.AnchorPoint = Vector2.new(0.5, 0.5)
-		where.Position = UDim2.fromScale(0.5, 0.62)
-		where.Size = UDim2.fromScale(0.82, 0.1)
-		where.Font = Enum.Font.Gotham
-		where.TextScaled = true
-		where.TextColor3 = Color3.fromRGB(140, 130, 120)
-		where.Text = g.zoneName or ""
-		where.ZIndex = 8
-		where.Parent = veil
+	-- 4. the shape token in the top right corner of the art
+	token(root, rank.token, rank.colour)
+
+	-- 5. her name: 16 px BuilderSansBold, one line, truncated at the end
+	local nameLabel = line(root, "Name", CardArt.NAME.x, CardArt.NAME.y, CardArt.NAME.w, CardArt.NAME.h,
+		CardArt.NAME_SIZE, Enum.Font.BuilderSansBold, PAPER, g.name)
+	nameLabel.ZIndex = 5
+
+	-- 6. the second line: 12 px BuilderSans, the rarity word, in the band's colour
+	local hasChip = count > 0
+	local lineW = if hasChip then CardArt.CHIP.x - CardArt.LINE.x else CardArt.LINE.w
+	local wordLabel = line(root, "Rarity", CardArt.LINE.x, CardArt.LINE.y, lineW, CardArt.LINE.h,
+		CardArt.LINE_SIZE, Enum.Font.BuilderSans, rank.colour, word)
+	wordLabel.ZIndex = 5
+
+	-- 7. the corner chip: 20 x 20, digits 12 px, dark on the rank colour at 90%
+	if hasChip then
+		local chip = frame(root, "Chip", UDim2.fromOffset(CardArt.CHIP.x, CardArt.CHIP.y),
+			UDim2.fromOffset(CardArt.CHIP.w, CardArt.CHIP.h), rank.colour)
+		chip.BackgroundTransparency = 0.1
+		chip.ZIndex = 6
+		local digits = line(chip, "Count", 0, 0, CardArt.CHIP.w, CardArt.CHIP.h, CardArt.LINE_SIZE,
+			Enum.Font.BuilderSansExtraBold, INK, tostring(math.floor(count)), true)
+		digits.ZIndex = 6
 	end
 
+	-- not met: dark, quiet, and still a card
+	if not met then
+		local veil = frame(root, "Not met", UDim2.fromOffset(0, 0), UDim2.fromOffset(CardArt.W, CardArt.H), Color3.fromRGB(12, 10, 14))
+		veil.BackgroundTransparency = 0.45
+		veil.ZIndex = 7
+		local tag = line(veil, "Tag", 6, 34, 60, 16, 12, Enum.Font.BuilderSansBold,
+			Color3.fromRGB(196, 186, 172), "NOT MET", true)
+		tag.ZIndex = 8
+		local where = line(veil, "Where", 6, 50, 60, 16, 12, Enum.Font.BuilderSans,
+			Color3.fromRGB(140, 130, 120), g.zoneName or "", true)
+		where.ZIndex = 8
+	end
+
+	_ = LINE_INK
 	return root
 end
 
@@ -512,10 +479,10 @@ function CardArt.page(parent, g, opts)
 	local page = frame(parent, "Page", UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), INK)
 	page.BackgroundTransparency = 0.04
 	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0.04, 0)
+	corner.CornerRadius = UDim.new(0, CardArt.RADIUS)
 	corner.Parent = page
 
-	local heading = text(page, "Name", { x = 0.07, y = 0.05, w = 0.86, h = 0.16 }, SERIF, PAPER, g.name)
+	local heading = text(page, "Name", { x = 0.07, y = 0.05, w = 0.86, h = 0.16 }, DISPLAY, PAGE_INK, g.name)
 	heading.TextXAlignment = Enum.TextXAlignment.Left
 
 	local abilityName = abilityParts(g)
@@ -525,20 +492,20 @@ function CardArt.page(parent, g, opts)
 	local pillCorner = Instance.new("UICorner")
 	pillCorner.CornerRadius = UDim.new(0.5, 0)
 	pillCorner.Parent = pill
-	local pillText = text(pill, "Ability name", { x = 0.06, y = 0.06, w = 0.88, h = 0.88 }, Enum.Font.GothamBold, PAPER, abilityName)
+	local pillText = text(pill, "Ability name", { x = 0.06, y = 0.06, w = 0.88, h = 0.88 }, Enum.Font.BuilderSansBold, PAGE_INK, abilityName)
 	pillText.ZIndex = 5
 
-	local sentence = text(page, "Ability sentence", { x = 0.07, y = 0.37, w = 0.86, h = 0.36 }, Enum.Font.Gotham,
+	local sentence = text(page, "Ability sentence", { x = 0.07, y = 0.37, w = 0.86, h = 0.36 }, Enum.Font.BuilderSans,
 		Color3.fromRGB(228, 222, 212), g.ability)
 	sentence.TextWrapped = true
 	sentence.TextYAlignment = Enum.TextYAlignment.Top
 
-	local facts = text(page, "Facts", { x = 0.07, y = 0.78, w = 0.86, h = 0.09 }, Enum.Font.Gotham, trimOf(g),
+	local facts = text(page, "Facts", { x = 0.07, y = 0.78, w = 0.86, h = 0.09 }, Enum.Font.BuilderSans, trimOf(g),
 		string.format("%s gem   ·   %s trade   ·   %s", g.family or "", g.role or "", g.rarity or ""))
 	facts.TextXAlignment = Enum.TextXAlignment.Left
 	-- Pass 108: heritage is a plain label on the tap page only. It never shows on the card face.
 	if g.heritage and g.heritage ~= "" then
-		local heritageLine = text(page, "Heritage", { x = 0.07, y = 0.87, w = 0.86, h = 0.07 }, Enum.Font.Gotham,
+		local heritageLine = text(page, "Heritage", { x = 0.07, y = 0.87, w = 0.86, h = 0.07 }, Enum.Font.BuilderSans,
 			trimOf(g), g.heritage)
 		heritageLine.TextXAlignment = Enum.TextXAlignment.Left
 		heritageLine.TextTransparency = 0.25

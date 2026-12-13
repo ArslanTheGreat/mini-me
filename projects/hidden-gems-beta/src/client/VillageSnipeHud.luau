@@ -124,7 +124,7 @@ nextLabel.Name = "Next"
 nextLabel.BackgroundTransparency = 1
 nextLabel.Position = UDim2.fromOffset(16, 0)
 nextLabel.Size = UDim2.new(1, -160, 1, 0)
-nextLabel.Font = Enum.Font.GothamBold
+nextLabel.Font = Enum.Font.BuilderSansBold
 nextLabel.TextSize = 26
 nextLabel.TextXAlignment = Enum.TextXAlignment.Left
 nextLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -157,7 +157,7 @@ pickLabel.Name = "PickText"
 pickLabel.BackgroundTransparency = 1
 pickLabel.Position = UDim2.fromOffset(46, 0)
 pickLabel.Size = UDim2.new(1, -50, 1, 0)
-pickLabel.Font = Enum.Font.GothamBold
+pickLabel.Font = Enum.Font.BuilderSansBold
 pickLabel.TextSize = 19
 pickLabel.TextXAlignment = Enum.TextXAlignment.Left
 pickLabel.TextColor3 = Color3.fromRGB(255, 232, 180)
@@ -216,28 +216,51 @@ for i, name in ipairs(BUTTONS) do
 	holder.Name = "IconHolder"
 	holder.Size = UDim2.fromOffset(26, 26)
 	holder.AnchorPoint = Vector2.new(0.5, 0)
-	holder.Position = UDim2.new(0.5, 0, 0, 5)
+	holder.Position = UDim2.new(0.5, 0, 0, 2)
 	holder.BackgroundTransparency = 1
 	holder.Parent = btn
 	local drawn = icon(holder, name, tint)
 	drawn.Position = UDim2.fromOffset(0, 0)
 
+	-- docs/CARD-UI-SPEC.md: the count or level is 14 px BuilderSansBold, one line ABOVE the label, never in
+	-- the same line. It is hidden until a button carries one.
+	local count = Instance.new("TextLabel")
+	count.Name = "Count"
+	count.BackgroundTransparency = 1
+	count.AnchorPoint = Vector2.new(0.5, 0)
+	count.Position = UDim2.new(0.5, 0, 0, 4)
+	count.Size = UDim2.new(1, -6, 0, 18)
+	count.Font = Enum.Font.BuilderSansExtraBold
+	count.TextSize = 14
+	count.TextScaled = false
+	count.TextXAlignment = Enum.TextXAlignment.Center
+	count.TextColor3 = tint
+	count.Text = ""
+	count.Visible = false
+	count.Parent = btn
+
+	-- the label: 12 px BuilderSans, one line, the display name only. Fixed size, so it can never grow the button.
 	local label = Instance.new("TextLabel")
 	label.Name = "Label"
 	label.BackgroundTransparency = 1
 	label.AnchorPoint = Vector2.new(0.5, 0)
-	label.Position = UDim2.new(0.5, 0, 1, -19)
-	label.Size = UDim2.new(1, -6, 0, 16)
-	label.Font = Enum.Font.GothamBold
-	label.TextScaled = true
+	label.Position = UDim2.new(0.5, 0, 1, -15)
+	label.Size = UDim2.new(1, -6, 0, 14)
+	label.Font = Enum.Font.BuilderSans
+	label.TextSize = 12
+	label.TextScaled = false
+	label.TextTruncate = Enum.TextTruncate.AtEnd
 	label.TextColor3 = tint
-	-- the label never sets the button size: the constraint holds it between 10 and 18
 	label.Text = HudLayout.displayName(name)
 	label.Parent = btn
-	local clamp = Instance.new("UITextSizeConstraint")
-	clamp.MinTextSize = 10
-	clamp.MaxTextSize = 18
-	clamp.Parent = label
+
+	-- a button with a count shows the count instead of the icon, so the two never sit on each other
+	btn:GetAttributeChangedSignal("Count"):Connect(function()
+		local n = tonumber(btn:GetAttribute("Count")) or 0
+		count.Text = if n > 0 then tostring(math.floor(n)) else ""
+		count.Visible = n > 0
+		holder.Visible = n <= 0
+	end)
 
 	local scale = Instance.new("UIScale")
 	scale.Parent = btn
@@ -271,7 +294,7 @@ spot.Position = UDim2.fromOffset(12, 70)
 spot.Size = UDim2.fromOffset(100, 34)
 spot.BackgroundColor3 = Color3.fromRGB(150, 30, 30)
 spot.BackgroundTransparency = 0.05
-spot.Font = Enum.Font.GothamBlack
+spot.Font = Enum.Font.BuilderSansExtraBold
 spot.TextSize = 28
 spot.TextColor3 = Color3.fromRGB(255, 245, 230)
 spot.Text = "BREAK THE SEAM!"
@@ -287,7 +310,7 @@ far.Position = UDim2.fromOffset(12, 74)
 far.Size = UDim2.fromOffset(86, 26)
 far.BackgroundColor3 = Color3.fromRGB(40, 40, 46)
 far.BackgroundTransparency = 0.1
-far.Font = Enum.Font.GothamBold
+far.Font = Enum.Font.BuilderSansBold
 far.TextSize = 14
 far.TextColor3 = Color3.fromRGB(230, 230, 235)
 far.Text = "TOO FAR"

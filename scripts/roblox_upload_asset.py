@@ -62,7 +62,7 @@ def _request_json(request: urllib.request.Request, timeout: int = 60) -> dict:
     return payload
 
 
-def multipart_body(metadata: dict, file_path: Path) -> tuple[bytes, str]:
+def multipart_body(metadata: dict, file_path: Path, content_type: str = "model/gltf-binary") -> tuple[bytes, str]:
     boundary = "----hidden-gems-" + uuid.uuid4().hex
     body = bytearray()
     body.extend(f"--{boundary}\r\n".encode())
@@ -74,7 +74,7 @@ def multipart_body(metadata: dict, file_path: Path) -> tuple[bytes, str]:
     body.extend(
         f'Content-Disposition: form-data; name="fileContent"; filename="{file_path.name}"\r\n'.encode()
     )
-    body.extend(b"Content-Type: model/gltf-binary\r\n\r\n")
+    body.extend(f"Content-Type: {content_type}\r\n\r\n".encode())
     body.extend(file_path.read_bytes())
     body.extend(b"\r\n")
     body.extend(f"--{boundary}--\r\n".encode())
@@ -152,6 +152,9 @@ def main() -> int:
     parser.add_argument("--creator-user-id", default=None)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--timeout", type=int, default=240)
+    parser.add_argument("--asset-type", default="Model", help="Model (a .glb) or Animation (a .rbxmx)")
+    parser.add_argument("--content-type", default="model/gltf-binary")
+    parser.add_argument("--description", default=None)
     args = parser.parse_args()
 
     env.load()
@@ -173,15 +176,15 @@ def main() -> int:
         return 2
 
     metadata = {
-        "assetType": "Model",
+        "assetType": args.asset_type,
         "displayName": args.name,
-        "description": (
+        "description": args.description or (
             "Original Hidden Gems asset, authored in Blender 4.5 LTS for this project. "
             "No third-party model or texture data."
         ),
         "creationContext": {"creator": {"userId": creator}},
     }
-    body, boundary = multipart_body(metadata, path)
+    body, boundary = multipart_body(metadata, path, args.content_type)
     request = urllib.request.Request(
         ASSETS_URL,
         data=body,
@@ -208,7 +211,7 @@ def main() -> int:
             raise UploadError(f"asset not approved ({moderation}): {json.dumps(final)[:1000]}")
         result = {
             "asset_id": asset_id,
-            "asset_type": "Model",
+            "asset_type": args.asset_type,
             "display_name": args.name,
             "creator_user_id": creator,
             "operation_id": op,

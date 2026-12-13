@@ -22,8 +22,25 @@ HudLayout.GAP_MAX = 12
 HudLayout.BAR_SHARE = 0.96 -- the row uses the width up to this share, margins first
 HudLayout.TOP_HEIGHT = 52
 HudLayout.BANNER_HEIGHT = 34
-HudLayout.CARD_W = 58
-HudLayout.CARD_H = 70
+-- The card is 72 x 88 px at 320 px wide, with 6 px of inner padding and 6 px between cards
+-- (docs/CARD-UI-SPEC.md). The name is 16 px BuilderSansBold and the second line 12 px BuilderSans.
+HudLayout.CARD_W = 72
+HudLayout.CARD_H = 88
+HudLayout.CARD_PAD = 6
+HudLayout.CARD_GAP = 6
+HudLayout.CARD_RADIUS = 8
+HudLayout.CARD_NAME = 16
+HudLayout.CARD_LINE = 12
+
+-- 3 columns at 320 px wide, 4 at 360, 5 at 480: a row of n cards is n * 72 + (n - 1) * 6 px
+function HudLayout.cardColumns(width: number): number
+	if width >= 480 then
+		return 5
+	elseif width >= 360 then
+		return 4
+	end
+	return 3
+end
 
 -- the six bottom buttons, in the order Pyro agreed
 HudLayout.BUTTONS = { "BAG", "GEMS", "PARTY", "MAP", "SHOP", "SET" }

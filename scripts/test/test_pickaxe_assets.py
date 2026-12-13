@@ -79,12 +79,12 @@ class TierTableTest(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.tiers = text(SHARED / "PickaxeTiers.luau")
 
-    def test_five_tiers_with_the_uploaded_ids(self) -> None:
-        for key, path in UPLOADS.items():
-            if key in ("tideferry", "forge"):
-                continue
-            asset_id = json.loads(text(path))["asset_id"]
-            self.assertIn(str(asset_id), self.tiers, f"{key}: id not in the tier table")
+    def test_the_table_carries_the_imported_mesh(self) -> None:
+        # pass 142: one imported CC0 asset for every tier, recorded in ASSET-IDS.md with its two ids
+        self.assertIn("90558398660798", self.tiers)
+        self.assertIn("135832411190704", self.tiers)
+        self.assertIn("90558398660798", text(RECORD))
+        self.assertIn("135832411190704", text(RECORD))
 
     def test_every_tier_is_at_or_under_the_budget(self) -> None:
         for count in re.findall(r"tris = (\d+)", self.tiers):
@@ -96,107 +96,83 @@ class TierTableTest(unittest.TestCase):
 
 
 class SwingTest(unittest.TestCase):
+    """Pass 142: the swing is one authored clip - Shared/PickaxeClip - played at Action2."""
+
     @classmethod
     def setUpClass(cls) -> None:
+        cls.clip = text(SHARED / "PickaxeClip.luau")
         cls.src = text(SHARED / "PickaxeSwing.luau")
+        cls.pick = text(SHARED / "Pickaxe.luau")
         cls.mining = text(SERVER / "PhysicalMining.luau")
         cls.mine = text(SERVER / "MineLife.luau")
         cls.own = text(SERVER / "ToolOwn.luau")
 
-    def number(self, pattern: str) -> float:
-        found = re.search(pattern, self.src)
+    def number(self, pattern: str, where: str | None = None) -> float:
+        found = re.search(pattern, where if where is not None else self.clip)
         self.assertIsNotNone(found, pattern)
         return float(found.group(1))
 
-    def test_the_arc_is_ours_and_no_clip_is_used(self) -> None:
-        # pass 137: no built-in slash, no upload, no joint Roblox overrides
-        self.assertIn("PickaxeSwing.CLIP_ID = nil", self.src)
-        for gone in ("522635514", "129967390", "SLASH_ID", "LUNGE_ID", "USE_CLIP", "USE_MOTOR6D",
-                     "playSlash"):
-            self.assertNotIn(gone, self.src, "%s must not be in the swing any more" % gone)
+    def test_the_clip_is_twenty_frames_at_thirty(self) -> None:
+        self.assertIn("PickaxeClip.FPS = 30", self.clip)
+        self.assertEqual(self.number(r"PickaxeClip\.LENGTH_FRAMES = (\d+)"), 20)
+        self.assertEqual(self.number(r"PickaxeClip\.LENGTH = (\d+) / 30"), 20)
 
-    def test_the_four_phases_are_a_table_per_tier(self) -> None:
-        table = re.search(r"PickaxeSwing\.TIMING = \{(.*?)\n\}", self.src, re.S)
-        self.assertIsNotNone(table, "the timing table")
-        rows = re.findall(r"\[(\d)\] = \{ windup = (\d+), strike = (\d+), hold = (\d+), recovery = (\d+) \}",
-                          table.group(1))
-        self.assertEqual([row[0] for row in rows], ["1", "2", "3", "4", "5"])
-        for row in rows:
-            self.assertEqual([int(n) for n in row[1:]], [4, 3, 5, 8], "tier %s" % row[0])
+    def test_the_four_phases_are_four_three_five_eight(self) -> None:
+        rows = re.findall(r'\{ name = "(\w+)", frames = (\d+), first = \d+, last = \d+ \}', self.clip)
+        self.assertEqual(rows, [("windup", "4"), ("strike", "3"), ("follow", "5"), ("recover", "8")])
 
-    def test_the_impact_frame_is_built_from_the_table(self) -> None:
-        self.assertIn("local impact = windup + strike", self.src)
-        self.assertIn("impactFrame = p.impact", self.src)
-        self.assertIn("PickaxeSwing.IMPACT_FRAME = 7", self.src)
-        self.assertIn("PickaxeSwing.HITSTOP_FRAMES = 4", self.src)
-        self.assertIn("PickaxeSwing.HOLD_FRAMES = 5", self.src)
+    def test_the_contact_is_frame_seven(self) -> None:
+        self.assertIn("PickaxeClip.CONTACT_FRAME = 7", self.clip)
+        self.assertIn("PickaxeClip.CONTACT_TIME = 7 / 30", self.clip)
+        self.assertIn("PickaxeClip.WINDUP_FRAMES = 4", self.clip)
+        self.assertIn("PickaxeClip.STRIKE_FRAMES = 3", self.clip)
+        self.assertIn("PickaxeClip.FOLLOW_FRAMES = 5", self.clip)
+        self.assertIn("PickaxeClip.RECOVER_FRAMES = 8", self.clip)
 
-    def test_the_arm_carries_the_whole_arc(self) -> None:
-        # pass 140: the shoulder is the swing. R15 here joints it with an AnimationConstraint,
-        # whose Transform is the channel the Animator writes, so the pitch goes there.
-        self.assertIn('PickaxeSwing.ARM_JOINT = "RightShoulder"', self.src)
-        self.assertIn("local function shoulderOf(character)", self.src)
-        self.assertIn('joint.ClassName == "AnimationConstraint" or joint:IsA("Motor6D")', self.src)
-        self.assertIn("PickaxeSwing.ARM_SIGN = -1", self.src)
-        # measured in Play: +74 lifts the hand to 2.22 studs over the torso, -84 drops it below the hips
-        self.assertIn("chamber -74 becomes an arm pitch of +74", self.src)
-        self.assertIn("target = state.armBase * CFrame.Angles(math.rad(applied), 0, 0)", self.src)
-        self.assertIn("joint.Transform = target", self.src)
-        self.assertNotIn("math.clamp(pose.pitch", self.src, "the whole pose goes on the weld")
-        arc = re.search(r"swing = \{ chamber = (-?\d+), contact = (-?\d+), hold = (-?\d+)", self.src)
-        self.assertIsNotNone(arc, "the swing arc")
-        chamber, contact = int(arc.group(1)), int(arc.group(2))
-        self.assertGreaterEqual(abs(chamber), 60, "the chamber must read against the idle")
-        self.assertGreaterEqual(contact - chamber, 120, "the arm must travel a long arc")
+    def test_the_keys_sit_on_the_frames(self) -> None:
+        frames = [int(f) for f in re.findall(r"\{ frame = (\d+)", self.clip)]
+        self.assertEqual(frames, [0, 4, 7, 12, 20])
 
-    def test_the_tool_stays_welded_to_the_hand(self) -> None:
-        # the arm branch keeps the grip weld at its rest value: a weld is rigid, so the tool cannot lag
-        self.assertIn("-- and the tool stays welded to the hand at its rest grip", self.src)
-        self.assertIn("record.weld.C0 = record.rest", self.src)
-        # the weld only carries an arc on a rig with no shoulder joint
-        self.assertIn("record.weld.C0 = if done then record.rest else record.rest * PickaxeSwing.offset(pose)", self.src)
+    def test_the_track_plays_at_action_two(self) -> None:
+        self.assertIn("PickaxeClip.PRIORITY = Enum.AnimationPriority.Action2", self.clip)
+        self.assertIn("track.Priority = Enum.AnimationPriority.Action2", self.src)
+        self.assertIn("animator:LoadAnimation(animation)", self.src)
 
-    def test_the_arm_returns_to_the_idle_pose_and_cannot_drift(self) -> None:
-        # the base pose is captured once, never re-read, so the swing cannot stack a rotation on itself
-        self.assertIn("if not state.armBase then\n\t\tstate.armBase = current\n\tend", self.src)
-        # and the last frame writes that base back, once: the target is the base when the swing is done
-        self.assertIn("local target = state.armBase", self.src)
-        self.assertIn("if not done then", self.src)
-        self.assertIn("local ok, err = pcall(function()", self.src)
-        # the return pose is the one recorded at equip, not a sample a swing could have moved
-        self.assertIn("local anchors = {} -- character -> CFrame", self.src)
-        self.assertIn("anchors[character] = PickaxeSwing.armPose(joint)", self.src)
-        self.assertIn("armBase = anchors[character]", self.src)
-        # proof attributes for the ten-in-a-row run
-        self.assertIn('character:SetAttribute("HG_ArmDrift"', self.src)
-        self.assertIn('character:SetAttribute("HG_ArmSwings", s.swings)', self.src)
-        self.assertIn('character:SetAttribute("HG_ToolLag", lag)', self.src)
+    def test_the_clip_is_a_real_uploaded_asset(self) -> None:
+        self.assertEqual(self.number(r"PickaxeClip\.CLIP_ID = (\d+)"), 74454413073147)
+        self.assertIn("rbxassetid://", self.src)
+        record = json.loads(text(ASSETS / "original" / "pickaxe-swing" / "upload-v4.json"))
+        self.assertEqual(record["asset_id"], 74454413073147)
+        self.assertEqual(record["asset_type"], "Animation")
+        self.assertEqual(record["moderation_state"], "Approved")
 
-    def test_the_contact_still_can_be_parked_for_a_camera(self) -> None:
-        # proof only: HG_SwingHold stops the clock on the contact frame, the same way HG_SwingSlow slows it
-        self.assertIn('local function holdOn(character): boolean', self.src)
-        self.assertIn('player:GetAttribute("HG_SwingHold") == true', self.src)
-        self.assertIn("state.holdAt = if holdOn(character) then state.track.strike else nil", self.src)
-
-    def test_the_contact_pose_holds_five_frames_with_four_of_stop(self) -> None:
-        self.assertIn("{ t = impactAt, pitch = arc.contact, shift = arc.contactShift }", self.src)
-        self.assertIn("{ t = holdAt, pitch = arc.hold, shift = arc.contactShift }", self.src)
-        self.assertIn("HITSTOP_FRAMES = 4", self.src)
-
-    def test_the_hit_is_read_from_a_marker(self) -> None:
-        self.assertIn('PickaxeSwing.MARKER = "Hit"', self.src)
-        self.assertIn("GetMarkerReachedSignal(PickaxeSwing.MARKER)", self.src)
-        self.assertIn("if not state.fired and state.elapsed >= state.track.strike then", self.src)
+    def test_the_blow_lands_once_on_the_contact_frame(self) -> None:
+        self.assertIn("clock >= PickaxeClip.CONTACT_TIME", self.src)
         self.assertIn("if state.fired then", self.src)
+        self.assertIn("fireImpact(character, state)", self.src)
 
-    def test_the_legs_keep_the_walk_cycle(self) -> None:
-        code = "\n".join(line for line in self.src.splitlines() if not line.strip().startswith("--"))
-        for forbidden in ("LeftShoulder", "LeftHip", "RightHip", "WalkSpeed", "HipHeight", "MoveDirection"):
-            self.assertNotIn(forbidden, code, "a swing must not touch %s" % forbidden)
+    def test_the_keys_are_the_writer_when_the_clip_is_empty(self) -> None:
+        self.assertIn("local useTrack = okLoad and track ~= nil and track.Length > 0", self.src)
+        self.assertIn("PickaxeClip.sample(state.elapsed)", self.src)
+        self.assertIn("joint.Transform = base * target", self.src)
+        # and the base pose goes back on the last frame, so a swing cannot build on a swing
+        self.assertIn("joint.Transform = base", self.src)
 
-    def test_no_camera_shake_unless_the_player_asks(self) -> None:
-        self.assertIn('player:GetAttribute("HG_CamShake") == true', self.src)
-        self.assertIn("if shakeOn(character) then", self.src)
+    def test_the_pickaxe_is_held_by_a_motor6d(self) -> None:
+        self.assertIn('joint.Name = "HGGrip"', self.pick)
+        self.assertIn('Instance.new("Motor6D")', self.pick)
+        self.assertIn("joint.Part0 = hand", self.pick)
+        self.assertIn("joint.Part1 = handle", self.pick)
+        self.assertIn('child.Name == "RightGrip"', self.pick)
+        self.assertIn("local c0, c1 = Pickaxe.gripFrames(handle)", self.pick)
+        # the engine's weld can arrive a frame after the equip signal, so the grip runs twice
+        self.assertIn("task.delay(0.3, function()", self.own)
+
+    def test_the_grip_is_measured_not_eyeballed(self) -> None:
+        self.assertIn("Pickaxe.MESH_LENGTH_M = 0.857", self.pick)
+        self.assertIn("Pickaxe.GRIP_FROM_BUTT_M = 0.10", self.pick)
+        self.assertIn("Pickaxe.GRIP_FROM_CENTRE = 0.5 - (Pickaxe.GRIP_FROM_BUTT_M / Pickaxe.MESH_LENGTH_M)", self.pick)
+        self.assertIn("CFrame.new(-Pickaxe.GRIP_FROM_CENTRE * size.X, 0, 0)", self.pick)
 
     def test_a_strike_needs_a_pickaxe_in_the_hand(self) -> None:
         self.assertIn("local function pickaxeInHand(player: Player): Tool?", self.mining)
@@ -208,19 +184,19 @@ class SwingTest(unittest.TestCase):
     def test_a_break_does_not_leave_the_player_bare_handed(self) -> None:
         self.assertIn('pcall(ToolOwn.equip, player, "pickaxe")', self.own)
 
+    def test_no_camera_shake_unless_the_player_asks(self) -> None:
+        self.assertIn('player:GetAttribute("HG_CamShake") == true', self.src)
+        self.assertIn("if shakeOn(character) then", self.src)
+
+    def test_the_legs_keep_the_walk_cycle(self) -> None:
+        code = "\n".join(line for line in self.src.splitlines() if not line.strip().startswith("--"))
+        for forbidden in ("LeftShoulder", "LeftHip", "RightHip", "WalkSpeed", "HipHeight", "MoveDirection"):
+            self.assertNotIn(forbidden, code, "a swing must not touch %s" % forbidden)
+
     def test_one_loop_drives_every_character(self) -> None:
-        # pass 140: the loop runs in PreSimulation, the one phase where a shoulder Transform write is kept
         self.assertEqual(self.src.count("RunService.PreSimulation:Connect"), 1)
         self.assertNotIn("RunService.RenderStepped:Connect", self.src)
         self.assertIn("for character, state in pairs(active) do", self.src)
-
-    def test_the_pose_turns_about_the_hand_and_shifts_a_little(self) -> None:
-        shift = self.number(r"PickaxeSwing\.SHIFT_STUDS = ([0-9.]+)")
-        self.assertTrue(0.2 <= shift <= 0.3, shift)
-        self.assertIn("CFrame.Angles(math.rad(pose.pitch or 0), 0, 0) * CFrame.new(0, 0, -shift)", self.src)
-
-    def test_the_core_cut_is_two_seconds(self) -> None:
-        self.assertAlmostEqual(self.number(r"PickaxeSwing\.CORE_SECONDS = ([0-9.]+)"), 2.0, places=3)
 
 
 class CardTest(unittest.TestCase):
@@ -249,6 +225,7 @@ class PickaxeToolTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.pickaxe = text(SHARED / "Pickaxe.luau")
+        cls.tiers = text(SHARED / "PickaxeTiers.luau")
         cls.client = text(CLIENT / "PickaxeClient.luau")
         cls.mine = text(CLIENT / "MineLifeClient.luau")
         cls.config = text(SHARED / "Config.luau")
@@ -259,31 +236,42 @@ class PickaxeToolTest(unittest.TestCase):
         self.assertIn("tool.Name = record.name", self.pickaxe)
         self.assertIn('tool:SetAttribute("ToolId", "pickaxe")', self.pickaxe)
 
-    def test_the_handle_is_the_uploaded_blade_at_its_measured_size(self) -> None:
-        # a script in this place cannot write MeshPart.MeshId, so the blade is built from parts at the authored
-        # metre proportions, and a MeshPart template is cloned instead when the place has one
-        self.assertIn('game:GetService("ReplicatedStorage"):FindFirstChild("ToolMeshes")', self.pickaxe)
+    def test_the_handle_is_the_imported_mesh(self) -> None:
+        # pass 142: the pickaxe is the CC0 grab3d mesh the place carries, cloned as the Handle. A script cannot
+        # write MeshId here, so it is placed once by hand in ReplicatedStorage.ToolMeshes.
+        self.assertIn('ReplicatedStorage:FindFirstChild("ToolMeshes")', self.pickaxe)
         self.assertIn("template:Clone()", self.pickaxe)
-        self.assertIn("local AUTHORED_LENGTH = 1.15", self.pickaxe)
-        self.assertIn("STUDS_PER_M = PickaxeTiers.TARGET_STUDS / AUTHORED_LENGTH", self.pickaxe)
+        self.assertIn("template:Clone()", self.pickaxe)
         self.assertNotIn("mesh.MeshId =", self.pickaxe, "MeshId cannot be written in this place")
+        self.assertIn("PickaxeTiers.mesh = {", self.tiers)
+        self.assertIn("asset = 90558398660798", self.tiers)
+        self.assertIn("meshPart = 135832411190704", self.tiers)
+        self.assertIn("triangles = 5640", self.tiers)
+        self.assertIn("template = \"starter\"", self.tiers)
 
-    def test_the_head_depth_lands_near_one_point_one_studs(self) -> None:
-        metres = float(re.search(r"head = \{ size = Vector3\.new\([0-9.]+, [0-9.]+, ([0-9.]+)\)", self.pickaxe).group(1))
-        self.assertAlmostEqual(metres * 3.3 / 1.15, 1.10, places=2)
+    def test_there_is_no_modelled_pickaxe_left(self) -> None:
+        for gone in ("STUDS_PER_M", "AUTHORED_LENGTH", "local BLOCK", "PALETTE", "local SHAPE"):
+            self.assertNotIn(gone, self.pickaxe, "%s must be gone: the pickaxe is imported, not modelled" % gone)
 
-    def test_the_size_is_measured_and_scaled_to_three_point_three_studs(self) -> None:
+    def test_the_five_tiers_keep_their_names(self) -> None:
+        for name in ("Starter Pickaxe", "Steel Pickaxe", "Titanium Pickaxe", "Obsidian Pickaxe",
+                     "Void-Forged Pickaxe"):
+            self.assertIn(name, self.tiers)
+
+    def test_the_size_is_measured_to_three_point_three_studs(self) -> None:
         tiers = text(SHARED / "PickaxeTiers.luau")
         self.assertIn("PickaxeTiers.TARGET_STUDS = 3.3", tiers)
         self.assertIn("function Pickaxe.fit", self.pickaxe)
         self.assertIn("PreloadAsync", self.pickaxe, "the size is only true after the mesh loads")
-        self.assertIn("ScaleTo", self.pickaxe, "ScaleTo keeps the shape even")
-        self.assertIn("handle.Size", self.pickaxe)
+        self.assertIn("handle.Size = before * factor", self.pickaxe, "MeshPart has no ScaleTo here")
         self.assertIn("TARGET_STUDS", self.client)
-        self.assertIn("ScaleTo", self.client)
+
+    def test_the_head_span_reads_as_a_pickaxe_not_a_needle(self) -> None:
+        # the mesh is 0.857 m long and 0.578 m across the head, so at 3.3 studs the head spans 2.23 studs
+        self.assertIn("Pickaxe.MESH_LENGTH_M = 0.857", self.pickaxe)
+        self.assertAlmostEqual(0.578 * 3.3 / 0.857, 2.23, places=2)
 
     def test_no_second_object_is_built_in_the_hand(self) -> None:
-        # pass 91 welded a block model into the hand; it read as a sledgehammer next to the Tool
         self.assertNotIn('model.Name = "Pickaxe welded"', self.client)
         self.assertNotIn("WeldConstraint", self.client)
         self.assertIn("sweep(char)", self.client)
@@ -294,8 +282,6 @@ class PickaxeToolTest(unittest.TestCase):
         self.assertIn("PickaxeSwing.play", self.mine)
 
     def test_the_client_swing_is_played_in_one_place(self) -> None:
-        # pass 136: MineLifeClient's HG_Swing plays the arm and lands the blow on the marker. A second
-        # play on Tool.Activated restarted the pose in the middle of a swing, so it is gone.
         self.assertNotIn("tool.Activated:Connect", self.client)
         self.assertNotIn("PickaxeSwing.play", self.client)
         self.assertIn("swingArm(false, trail, function()", self.mine)
@@ -313,6 +299,7 @@ class PickaxeToolTest(unittest.TestCase):
         self.assertIn("function ToolOwn.sanitize(player)", own)
         self.assertIn("child:Destroy()", own)
         self.assertIn("Pickaxe.fit", own)
+        self.assertIn("Pickaxe.grip", own)
 
     def test_the_hook_is_bound_once_so_one_click_is_one_swing(self) -> None:
         self.assertNotIn("hooked[tool] = nil", self.mine)

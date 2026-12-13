@@ -57,10 +57,11 @@ class OnlyTheFinishedOnes(unittest.TestCase):
 
     def test_a_girl_without_art_keeps_the_drawn_plate(self) -> None:
         # Pass 115: the drawn head is built for every girl, and a picture is only laid over it. An id that does not
-        # load (the 22 supplied ids are Decal assets and do not) therefore leaves her drawn face, never an empty band.
+        # load (the 22 supplied ids are Decal assets and do not) therefore leaves her drawn face, never an empty window.
         src = text(CARDART)
-        self.assertIn("portrait(root, g)\n\tif CardArt.hasPicture(g) then", src,
-                      "the drawn head must be built for every girl, picture or not")
+        self.assertIn("portrait(art, g)", src, "the drawn head must be built for every girl, picture or not")
+        self.assertLess(src.index("portrait(art, g)"), src.index("if CardArt.hasPicture(g) then"),
+                        "the picture is laid over the drawn head, never instead of it")
 
     def test_the_ids_arrive_from_their_own_table(self) -> None:
         src = text(CARDART)
@@ -75,51 +76,56 @@ class ThePictureSlot(unittest.TestCase):
     def setUp(self) -> None:
         self.src = text(CARDART)
 
-    def test_the_band_sits_above_the_plate(self) -> None:
+    def test_the_picture_sits_in_the_art_window(self) -> None:
+        # Pass 142: the art window is 60 x 44 at 6, 6 inside the 72 x 88 card, and the picture fills it.
         match = re.search(r"CardArt\.PICTURE = \{ x = ([0-9.]+), y = ([0-9.]+), w = ([0-9.]+), h = ([0-9.]+) \}", self.src)
         self.assertIsNotNone(match, "the picture band must have one home")
         x, y, w, h = (float(v) for v in match.groups())
-        top = float(re.search(r"local PLATE = \{\n\ttop = ([0-9.]+)", self.src).group(1))
-        self.assertEqual((x, y, w), (0.0, 0.0, 1.0), "the picture fills the card width")
-        self.assertAlmostEqual(h, top, places=2, msg="the picture ends exactly where the plate starts")
+        self.assertEqual((x, y, w, h), (6.0, 6.0, 60.0, 44.0), "the art window is 60 x 44 at 6, 6")
+        card_w = float(re.search(r"CardArt\.W = ([0-9.]+)", self.src).group(1))
+        self.assertEqual(x + w, card_w - x, "the art window ends at the 6 px padding")
 
-    def test_the_picture_is_cropped_above_the_drawn_head_and_the_plate_still_draws(self) -> None:
+    def test_the_picture_is_cropped_over_the_drawn_head(self) -> None:
         self.assertIn('picture.Name = "Picture"', self.src)
         self.assertIn("picture.ScaleType = Enum.ScaleType.Crop", self.src)
-        self.assertIn("picture.ZIndex = 2", self.src, "over the drawn head (1), under the rarity strip (3) and the number (6)")
-        self.assertIn('frame(root, "Plate", UDim2.fromScale(0, PLATE.top)', self.src)
-        plate_z = re.search(r'local p = frame\(root, "Plate".*?\n\tp\.ZIndex = (\d+)', self.src, re.S)
-        self.assertIsNotNone(plate_z)
-        self.assertGreater(int(plate_z.group(1)), 2, "the plate must draw on top of the picture")
+        self.assertIn("picture.ZIndex = 2", self.src, "over the drawn head (1), under the band (3) and the token (4)")
+        self.assertIn("UDim2.fromOffset(CardArt.PICTURE.x, CardArt.PICTURE.y)", self.src)
 
     def test_the_picture_sits_in_the_frame_it_does_not_replace_it(self) -> None:
-        self.assertIn('local root = frame(parent, "Card", UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), INK)', self.src)
+        self.assertIn('root.Size = UDim2.fromOffset(CardArt.W, CardArt.H)', self.src)
         picture_parent = re.search(r"picture\.Parent = (\w+)", self.src)
         self.assertEqual(picture_parent.group(1), "root", "the picture goes inside the card frame")
 
 
-class ThePlateDidNotChange(unittest.TestCase):
+class TheCardFace(unittest.TestCase):
     def setUp(self) -> None:
         self.src = text(CARDART)
 
-    def test_the_five_things_are_still_there(self) -> None:
-        for part in ('text(p, "Name"', 'text(p, "Role"', 'frame(p, "Rule"', 'frame(p, "Ability pill"',
-                     'text(p, "Ability line"', 'frame(root, "Card number"'):
-            self.assertIn(part, self.src, f"the plate must still draw {part}")
-
-    def test_the_plate_fractions_are_the_same(self) -> None:
-        for line in ('name = { x = 0.06, y = 0.04, w = 0.70, h = 0.26 }',
-                     'role = { x = 0.06, y = 0.31, w = 0.70, h = 0.12 }',
-                     'pill = { x = 0.06, y = 0.50, w = 0.58, h = 0.17 }',
-                     'line = { x = 0.06, y = 0.70, w = 0.88, h = 0.14 }'):
-            self.assertIn(line, self.src)
+    def test_the_seven_layers_are_drawn_in_order(self) -> None:
+        # card, art, band, token, name, second line, chip: every layer has one home in the draw call
+        for part in ('root.Name = "Card"', 'local art = frame(root, "Art"', 'local band = frame(root, "Band"',
+                     "token(root, rank.token, rank.colour)", 'local nameLabel = line(root, "Name"',
+                     'local wordLabel = line(root, "Rarity"', 'local chip = frame(root, "Chip"'):
+            self.assertIn(part, self.src, f"the card must still draw {part}")
+        order = [self.src.index(part) for part in ('local art = frame(root, "Art"', 'local band = frame(root, "Band"',
+                                                                    "token(root, rank.token, rank.colour)",
+                                                                    'local nameLabel = line(root, "Name"',
+                                                                    'local wordLabel = line(root, "Rarity"',
+                                                                    'local chip = frame(root, "Chip"')]
+        self.assertEqual(order, sorted(order), "the layers must be built in the spec's order")
 
     def test_no_new_colour_or_shape_creeping_in(self) -> None:
         lowered = self.src.lower()
         for banned in ("rainbow", "halo", "glow"):
             self.assertNotIn(banned, lowered, f"the frame design must not grow a {banned}")
-        self.assertIn("tint(Color3.fromRGB(40, 34, 36), clothOf(g), 0.30)", self.src, "the pill keeps her cloth tint")
-        self.assertIn("corner.CornerRadius = UDim.new(0.045, 0)", self.src, "the card corner is unchanged")
+        self.assertIn("tint(Color3.fromRGB(40, 34, 36), clothOf(g), 0.30)", self.src, "the page pill keeps her cloth tint")
+        self.assertIn("corner.CornerRadius = UDim.new(0, CardArt.RADIUS)", self.src, "the card corner is 8 px")
+
+    def test_the_word_and_the_shape_agree_with_the_band(self) -> None:
+        self.assertIn("root:SetAttribute(\"Rank\", rank.rank)", self.src)
+        self.assertIn("root:SetAttribute(\"Token\", rank.token)", self.src)
+        self.assertIn("root:SetAttribute(\"Word\", word)", self.src)
+        self.assertIn('Enum.Font.BuilderSans, rank.colour, word', self.src, "the word takes the band's colour")
 
     def test_the_page_under_the_card_keeps_its_lines(self) -> None:
         page = self.src[self.src.index("function CardArt.page("):]

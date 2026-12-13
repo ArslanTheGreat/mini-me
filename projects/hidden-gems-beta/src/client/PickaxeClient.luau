@@ -68,8 +68,9 @@ local function studs(size: Vector3): string
 	return string.format("%.2f x %.2f x %.2f", size.X, size.Y, size.Z)
 end
 
--- 1. Size by measurement, never by a guess: read the loaded Handle, then ScaleTo so the longest axis is
--- TARGET_STUDS. ScaleTo scales the mesh and the size together, so the shape is not stretched unevenly.
+-- 1. Size by measurement, never by a guess: read the loaded Handle, then set Size so the longest axis is
+-- TARGET_STUDS. Every axis takes the same factor, so the mesh is scaled evenly. (Pass 142: MeshPart has no
+-- ScaleTo in this engine version - it answered "ScaleTo is not a valid member of MeshPart" - so Size does it.)
 local fitDone = setmetatable({}, { __mode = "k" })
 
 local function fit(tool)
@@ -82,11 +83,7 @@ local function fit(tool)
 	local factor = 1
 	if longest > 0 and math.abs(longest - TARGET_STUDS) > 0.05 then
 		factor = TARGET_STUDS / longest
-		if handle:IsA("MeshPart") then
-			handle:ScaleTo(before * factor)
-		else
-			handle.Size = before * factor
-		end
+		handle.Size = before * factor
 	end
 	local after = handle.Size
 	if not fitDone[tool] then

@@ -71,6 +71,26 @@ local function wantedIds(player): ({ [string]: boolean }, { string })
 	return want, order
 end
 
+-- Pass 142: the imported pickaxe is held by a Motor6D (Part0 = RightHand, Part1 = Handle) in place of the
+-- engine's RightGrip weld. It is installed here, on the server, the moment the tool reaches the hand, so every
+-- client sees the same grip. `gripped` keeps it to one hook per tool.
+local gripped = setmetatable({}, { __mode = "k" })
+local function gripOnEquip(tool, player)
+	if gripped[tool] or not tool:IsA("Tool") then
+		return
+	end
+	gripped[tool] = true
+	tool.Equipped:Connect(function()
+		Pickaxe.grip(tool, player.Character)
+		-- the engine's RightGrip weld can arrive a frame after this signal, so grip once more after it
+		task.delay(0.3, function()
+			if tool.Parent then
+				Pickaxe.grip(tool, player.Character)
+			end
+		end)
+	end)
+end
+
 local function holders(player)
 	local list = {}
 	local bag = player:FindFirstChildOfClass("Backpack")
@@ -227,6 +247,9 @@ function ToolOwn.sync(player): string
 		end
 		if not tool then
 			table.insert(lines, string.format("%s(FAILED)", id))
+		elseif id == "pickaxe" then
+			gripOnEquip(tool, player)
+			Pickaxe.grip(tool, player.Character)
 		end
 	end
 

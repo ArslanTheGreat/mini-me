@@ -2,9 +2,19 @@
 -- StarterPlayerScripts/BetaClient/BagClient
 -- Pass 90: the bag is where the cards and the owner's hoverboard live now. No button sits on the game view
 -- except the bottom row, and the board slot exists only for UserId 12141030203.
+--
+-- Pass 142, to docs/CARD-UI-SPEC.md and docs/UI-CONTRACT.md:
+--   * the panel is 296 px wide at most (320 minus 12 px each side), with a UIScale under 400 px so the same
+--     numbers reach a narrower screen;
+--   * the close button is 44 x 44 in the top right corner, 6 px inside the panel edge;
+--   * an item name is 16 px BuilderSansBold and its count 12 px BuilderSans under it;
+--   * the gems line is 12 px and sits clear of the close button;
+--   * four ways out: the close button, a tap outside, Escape, and the bag key again;
+--   * the panel is built hidden and only the bag key shows it.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
 
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui")
@@ -15,15 +25,19 @@ if not snipe then
 	return "BagClient: no SnipeHud"
 end
 
+-- the panel is 296 x 236 px, the close button 44 x 44 at 6 px inside the top right corner, and every row
+-- 52 px tall (44 px is the floor), all from docs/CARD-UI-SPEC.md
+
 local panel = nil
 local catcher = nil -- pass 138: the full-screen button behind the panel that closes it on an outside tap
+local scale = nil -- pass 142: the UIScale that shrinks the panel on a screen under 400 px
 local refreshGems = nil -- set when the panel is built, called on every open so the list is never stale
 
 local function slot(parent, y, label, note, action)
 	local b = Instance.new("TextButton")
 	b.Name = label
 	b.Position = UDim2.fromOffset(12, y)
-	b.Size = UDim2.new(1, -24, 0, 56)
+	b.Size = UDim2.new(1, -24, 0, 52)
 	b.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
 	b.Text = ""
 	b.Parent = parent
@@ -34,32 +48,67 @@ local function slot(parent, y, label, note, action)
 	st.Color = Color3.fromRGB(186, 146, 84)
 	st.Thickness = 1.2
 	st.Parent = b
+	-- the item name: 16 px BuilderSansBold, one line
 	local t = Instance.new("TextLabel")
 	t.BackgroundTransparency = 1
 	t.Position = UDim2.fromOffset(12, 6)
-	t.Size = UDim2.new(1, -24, 0, 24)
-	t.Font = Enum.Font.GothamBold
+	t.Size = UDim2.new(1, -24, 0, 22)
+	t.Font = Enum.Font.BuilderSansBold
 	t.TextSize = 16
+	t.TextScaled = false
+	t.TextTruncate = Enum.TextTruncate.AtEnd
 	t.TextXAlignment = Enum.TextXAlignment.Left
-	t.TextColor3 = Color3.fromRGB(246, 240, 230)
+	t.TextYAlignment = Enum.TextYAlignment.Center
+	t.TextColor3 = Color3.fromRGB(245, 241, 230)
 	t.Text = label
 	t.Parent = b
+	-- its count or note: 12 px BuilderSans, one line under the name
 	local n = Instance.new("TextLabel")
 	n.BackgroundTransparency = 1
-	n.Position = UDim2.fromOffset(12, 30)
-	n.Size = UDim2.new(1, -24, 0, 20)
-	n.Font = Enum.Font.Gotham
-	n.TextSize = 13
+	n.Position = UDim2.fromOffset(12, 28)
+	n.Size = UDim2.new(1, -24, 0, 18)
+	n.Font = Enum.Font.BuilderSans
+	n.TextSize = 12
+	n.TextScaled = false
+	n.TextTruncate = Enum.TextTruncate.AtEnd
 	n.TextXAlignment = Enum.TextXAlignment.Left
-	n.TextColor3 = Color3.fromRGB(214, 201, 176)
+	n.TextYAlignment = Enum.TextYAlignment.Center
+	n.TextColor3 = Color3.fromRGB(206, 198, 186)
 	n.Text = note
 	n.Parent = b
 	b.Activated:Connect(action)
 	return b
 end
 
+-- The panel is drawn at 296 px and shrunk with a UIScale on a screen under 400 px, so the same numbers reach
+-- a 320 px phone and a tablet.
+local function fitScale()
+	if not (panel and scale) then
+		return
+	end
+	local camera = workspace.CurrentCamera
+	local viewport = camera and camera.ViewportSize or Vector2.new(320, 568)
+	local room = viewport.X - 24
+	if viewport.X < 400 then
+		scale.Scale = math.clamp(room / 296, 0.5, 1)
+	else
+		scale.Scale = 1
+	end
+end
+
+local function closeBag()
+	if panel then
+		panel.Visible = false
+	end
+	if catcher then
+		catcher.Visible = false
+	end
+	_G.HG_bagOpen = false
+end
+
 local function open()
 	if panel then
+		fitScale()
 		panel.Visible = true
 		if catcher then
 			catcher.Visible = true
@@ -67,6 +116,7 @@ local function open()
 		if refreshGems then
 			refreshGems()
 		end
+		_G.HG_bagOpen = true
 		return
 	end
 	-- Pass 138: a tap outside the bag closes it. The catcher is full screen and sits behind the panel.
@@ -88,7 +138,7 @@ local function open()
 	panel.Name = "HG_Bag"
 	panel.AnchorPoint = Vector2.new(0.5, 0.5)
 	panel.Position = UDim2.fromScale(0.5, 0.5)
-	panel.Size = UDim2.fromOffset(340, 284)
+	panel.Size = UDim2.fromOffset(296, 236)
 	panel.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
 	panel.Parent = snipe
 	-- Pass 138: the panel is built hidden. The boot read below fills the gem counts while it stays closed,
@@ -100,26 +150,36 @@ local function open()
 	local st = Instance.new("UIStroke")
 	st.Color = Color3.fromRGB(186, 146, 84)
 	st.Parent = panel
+
+	scale = Instance.new("UIScale")
+	scale.Parent = panel
+	fitScale()
+
 	local title = Instance.new("TextLabel")
 	title.BackgroundTransparency = 1
 	title.Position = UDim2.fromOffset(14, 8)
-	title.Size = UDim2.new(1, -28, 0, 24)
-	title.Font = Enum.Font.GothamBold
-	title.TextSize = 15
+	title.Size = UDim2.new(1, -70, 0, 24)
+	title.Font = Enum.Font.BuilderSansBold
+	title.TextSize = 16
+	title.TextScaled = false
 	title.TextXAlignment = Enum.TextXAlignment.Left
-	title.TextColor3 = Color3.fromRGB(246, 240, 230)
+	title.TextColor3 = Color3.fromRGB(245, 241, 230)
 	title.Text = "BAG"
 	title.Parent = panel
+
 	-- Pass 127: the bag names the gems the player really holds, from the same saved list the GEMS panel reads.
+	-- 12 px, and it sits clear of the close button in the top right corner.
 	local gemsLine = Instance.new("TextLabel")
 	gemsLine.Name = "GemsLine"
 	gemsLine.BackgroundTransparency = 1
-	gemsLine.AnchorPoint = Vector2.new(0, 1)
-	gemsLine.Position = UDim2.new(0, 14, 1, -38)
-	gemsLine.Size = UDim2.new(1, -28, 0, 20)
-	gemsLine.Font = Enum.Font.Gotham
+	gemsLine.Position = UDim2.fromOffset(14, 208)
+	gemsLine.Size = UDim2.new(1, -28, 0, 16)
+	gemsLine.Font = Enum.Font.BuilderSans
 	gemsLine.TextSize = 12
+	gemsLine.TextScaled = false
+	gemsLine.TextTruncate = Enum.TextTruncate.AtEnd
 	gemsLine.TextXAlignment = Enum.TextXAlignment.Left
+	gemsLine.TextYAlignment = Enum.TextYAlignment.Center
 	gemsLine.TextColor3 = Color3.fromRGB(140, 235, 200)
 	gemsLine.Text = "Gems: reading the save..."
 	gemsLine.Parent = panel
@@ -157,13 +217,13 @@ local function open()
 			(#parts > 0 and ("  -  " .. table.concat(parts, ", ")) or ""))
 	end
 
-	slot(panel, 40, "CARDS", "Your girls, their bond and their pages", function()
+	slot(panel, 44, "CARDS", "Your girls, their bond and their pages", function()
 		local f = _G.HG_openCards
 		if f then
 			f()
 		end
 	end)
-	slot(panel, 104, "TOOLS", "Put a tool in the hand: pickaxe, sack, lantern, spyglass, shield, bandage", function()
+	slot(panel, 96, "TOOLS", "Put a tool in the hand: pickaxe, sack, lantern, spyglass, shield, bandage", function()
 		local f = _G.HG_openTools
 		if f then
 			f()
@@ -171,36 +231,43 @@ local function open()
 	end)
 	if player.UserId == OWNER_ID then
 		-- pass 127: the board slot sat on top of the tools slot, so one of the two was unreachable
-		slot(panel, 168, "BOARD", "Hoverboard: equip, ride, put away", function()
+		slot(panel, 148, "BOARD", "Hoverboard: equip, ride, put away", function()
 			local r = ReplicatedStorage:FindFirstChild("HGBoard")
 			if r then
 				r:FireServer("Toggle")
 			end
 		end)
 	end
+
+	-- the close button: 44 x 44, top right, 6 px inside the panel edge, and it never sits over a row
+	-- 296 - 6 - 44 px across, 6 px down: the top right corner, inside the panel edge
 	local close = Instance.new("TextButton")
-	close.AnchorPoint = Vector2.new(0.5, 1)
-	close.Position = UDim2.new(0.5, 0, 1, -8)
-	close.Size = UDim2.fromOffset(100, 26)
+	close.Name = "Close"
+	close.Position = UDim2.fromOffset(246, 6)
+	close.Size = UDim2.fromOffset(44, 44)
 	close.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
-	close.Font = Enum.Font.GothamBold
-	close.TextSize = 13
-	close.TextColor3 = Color3.fromRGB(246, 240, 230)
+	close.Font = Enum.Font.BuilderSansBold
+	close.TextSize = 12
+	close.TextScaled = false
+	close.TextColor3 = Color3.fromRGB(245, 241, 230)
 	close.Text = "CLOSE"
 	close.Parent = panel
 	local cc = Instance.new("UICorner")
 	cc.CornerRadius = UDim.new(0, 8)
 	cc.Parent = close
-	close.Activated:Connect(function()
-		panel.Visible = false
-		if catcher then
-			catcher.Visible = false
+	close.Activated:Connect(closeBag)
+	catcher.Activated:Connect(closeBag)
+
+	-- Escape closes the bag too, and the bag key is the only thing that opens it
+	UserInputService.InputBegan:Connect(function(input, processed)
+		if processed then
+			return
+		end
+		if input.KeyCode == Enum.KeyCode.Escape and panel and panel.Visible then
+			closeBag()
 		end
 	end)
-	catcher.Activated:Connect(function()
-		panel.Visible = false
-		catcher.Visible = false
-	end)
+
 	refreshGems = readGems
 	readGems()
 end
@@ -208,16 +275,28 @@ end
 -- the panel is built once at start and hides, so a test can show it without a synthetic click.
 -- Pass 138: open() itself leaves the panel hidden at boot; this second hide is belt and braces.
 open()
-panel.Visible = false
-if catcher then
-	catcher.Visible = false
+closeBag()
+
+local function toggle()
+	if panel and panel.Visible then
+		closeBag()
+	else
+		open()
+	end
 end
 
-_G.HG_openBag = open
+_G.HG_openBag = toggle
 
 local bagButton = snipe:FindFirstChild("BAG", true)
 if bagButton and bagButton:IsA("TextButton") then
-	bagButton.Activated:Connect(open)
+	-- the bag key opens the bag and closes it again: the fourth way out
+	bagButton.Activated:Connect(function()
+		if panel and panel.Visible then
+			closeBag()
+		else
+			open()
+		end
+	end)
 	print(string.format("[Bag] ready: CARDS slot for everyone, BOARD slot only for %d", OWNER_ID))
 end
 

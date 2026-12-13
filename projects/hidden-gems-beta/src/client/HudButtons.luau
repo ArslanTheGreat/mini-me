@@ -59,9 +59,10 @@ local function panelFor(name, size)
 	title.Name = "Title"
 	title.BackgroundTransparency = 1
 	title.Position = UDim2.fromOffset(14, 8)
-	title.Size = UDim2.new(1, -28, 0, 24)
-	title.Font = Enum.Font.GothamBold
-	title.TextSize = 15
+	title.Size = UDim2.new(1, -70, 0, 24)
+	title.Font = Enum.Font.BuilderSansBold
+	title.TextSize = 16
+	title.TextScaled = false
 	title.TextXAlignment = Enum.TextXAlignment.Left
 	title.TextColor3 = Color3.fromRGB(246, 240, 230)
 	title.Text = name
@@ -76,12 +77,14 @@ local function panelFor(name, size)
 
 	local close = Instance.new("TextButton")
 	close.Name = "Close"
-	close.AnchorPoint = Vector2.new(0.5, 1)
-	close.Position = UDim2.new(0.5, 0, 1, -8)
-	close.Size = UDim2.fromOffset(100, 26)
+	-- 44 x 44 in the top right corner, 6 px inside the panel edge, so a thumb can always reach it
+	close.AnchorPoint = Vector2.new(0, 0)
+	close.Position = UDim2.new(1, -50, 0, 6)
+	close.Size = UDim2.fromOffset(44, 44)
 	close.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
-	close.Font = Enum.Font.GothamBold
-	close.TextSize = 13
+	close.Font = Enum.Font.BuilderSansBold
+	close.TextSize = 12
+	close.TextScaled = false
 	close.TextColor3 = Color3.fromRGB(246, 240, 230)
 	close.Text = "CLOSE"
 	close.Parent = panel
@@ -135,8 +138,10 @@ local function row(parent, y, height, label, note, action, tint)
 	t.BackgroundTransparency = 1
 	t.Position = UDim2.fromOffset(12, 6)
 	t.Size = UDim2.new(1, -24, 0, 22)
-	t.Font = Enum.Font.GothamBold
-	t.TextSize = 15
+	t.Font = Enum.Font.BuilderSansBold
+	t.TextSize = 16
+	t.TextScaled = false
+	t.TextTruncate = Enum.TextTruncate.AtEnd
 	t.TextXAlignment = Enum.TextXAlignment.Left
 	t.TextColor3 = tint or Color3.fromRGB(246, 240, 230)
 	t.Text = label
@@ -145,8 +150,10 @@ local function row(parent, y, height, label, note, action, tint)
 	n.BackgroundTransparency = 1
 	n.Position = UDim2.fromOffset(12, 28)
 	n.Size = UDim2.new(1, -24, 0, 18)
-	n.Font = Enum.Font.Gotham
+	n.Font = Enum.Font.BuilderSans
 	n.TextSize = 12
+	n.TextScaled = false
+	n.TextTruncate = Enum.TextTruncate.AtEnd
 	n.TextXAlignment = Enum.TextXAlignment.Left
 	n.TextColor3 = Color3.fromRGB(214, 201, 176)
 	n.Text = note or ""
@@ -167,7 +174,7 @@ end
 
 -- ---------------------------------------------------------------- gems
 local function drawGems()
-	local panel = show("GEMS", Vector2.new(340, 320))
+	local panel = show("GEMS", Vector2.new(296, 320))
 	local body = clearBody(panel)
 	local remotes = ReplicatedStorage:FindFirstChild("ShopRemotes")
 	local list = nil
@@ -208,7 +215,7 @@ end
 -- drawShop(state) draws the answer it was given; with no answer it asks once. A buy hands over the same
 -- call's state, so the balance and the tier on screen come from the step that just happened.
 local function drawShop(stateOverride)
-	local panel = refresh("SHOP", Vector2.new(360, 380))
+	local panel = refresh("SHOP", Vector2.new(296, 380))
 	local body = clearBody(panel)
 	local remotes = ReplicatedStorage:FindFirstChild("ShopRemotes")
 	if not remotes then
@@ -272,7 +279,7 @@ local function toolsHeld()
 end
 
 local function drawTools()
-	local panel = show("TOOLS", Vector2.new(340, 360))
+	local panel = show("TOOLS", Vector2.new(296, 360))
 	local body = clearBody(panel)
 	local tools = toolsHeld()
 	local seen = {}

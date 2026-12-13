@@ -16,27 +16,37 @@ untouched and still pin the v1 files.
 | Void-Forged Pickaxe | 5 (void) | `112812882707286` | 8000 | 2026-12-12 | `projects/hidden-gems/assets/original/pickaxes/void.glb` |
 | Tideferry v2 | world vehicle | `79697472158784` | 4136 | 2026-12-12 | `projects/hidden-gems/assets/original/tideferry/tideferry-v2.glb` |
 | Volcanic Forge v2 | world structure | `76288193469596` | 3452 | 2026-12-12 | `projects/hidden-gems/assets/original/world/structure/structure_volcanicforge-v2.glb` |
+| Pickaxe (grab3d, CC0) | every tier, the imported mesh | `90558398660798` | 5640 | 2026-12-13 | `projects/hidden-gems/assets/cc0/grab3d/pickaxe/pickaxe.glb` |
+| Pickaxe mesh part (the mesh inside it) | the MeshPart in `ReplicatedStorage.ToolMeshes.starter` | `135832411190704` | 5640 | 2026-12-13 | `projects/hidden-gems/assets/cc0/grab3d/pickaxe/pickaxe.glb` |
+| Pickaxe swing (ours) | the tool animation, Action2 | `74454413073147` | 0 | 2026-12-13 | `projects/hidden-gems/assets/original/pickaxe-swing/pickaxe-swing.rbxm` |
 
 ## Where each id is used in code
 
 | asset | code |
 |---|---|
-| the five pickaxes | `src/shared/PickaxeTiers.luau` (`tiers[].mesh`), used by `src/shared/Pickaxe.luau` as the MeshPart MeshId |
+| the pickaxe mesh | `src/shared/PickaxeTiers.luau` (`PickaxeTiers.mesh`), cloned from `ReplicatedStorage.ToolMeshes.starter` by `src/shared/Pickaxe.luau` |
+| the pickaxe swing | `src/shared/PickaxeClip.luau` (`CLIP_ID`), played by `src/shared/PickaxeSwing.luau` at Action2 |
 | tideferry v2 | `src/shared/PickaxeTiers.luau` (`structures.tideferry.mesh`) |
 | volcanic forge v2 | `src/shared/PickaxeTiers.luau` (`structures.volcanicforge.mesh`) |
 
-## Mesh route, decided 2026-12-12
+## Mesh route, decided 2026-12-12, used 2026-12-13
 
 A script in BETA cannot set `MeshPart.MeshId` (the engine answers "cannot write 'MeshId' (lacking capability
-NotAccessible)"), and `InsertService:LoadAsset` of these models is refused as not authorized. So:
+NotAccessible)"), and `InsertService:LoadAsset` and `AssetService:CreateMeshPartAsync` both fail for these
+assets in this build. So a mesh is **placed once, by hand** through the Studio asset insert, and a script
+clones the placed part, because a clone keeps its MeshId.
 
-- The five pickaxe meshes are **uploaded, placed by hand, not by script**. The tool that a player holds is
-  built from parts at the authored metre proportions (3.3 studs on the longest axis, head 1.10 studs wide).
-- The day a MeshPart with the real mesh is placed in `ReplicatedStorage.ToolMeshes` under the tier key
-  (`starter`, `steel`, `titanium`, `obsidian`, `void`), `Pickaxe.build` clones it instead, because a clone
-  keeps its MeshId. No code change is needed.
+- Pass 142 used that: `ReplicatedStorage.ToolMeshes.starter` is a MeshPart with MeshId
+  `rbxassetid://135832411190704`, the mesh Roblox made from the grab3d GLB (Model asset `90558398660798`), with
+  the SurfaceAppearance the import brought (colour, normal, metal and roughness at 2K). `Pickaxe.build` clones
+  it as the tool's `Handle` and scales it to 3.3 studs on its longest axis. The five tier names share it.
+- The five Blender pickaxes of pass 122 stay on record above, unused.
 - The ferry and the forge v2 meshes are placed the same way: by hand in the place, id on record here.
+- The swing animation is a different route: `scripts/roblox_upload_asset.py --asset-type Animation` takes the
+  `.rbxm` from `scripts/pickaxe_swing_clip.py`. The asset is Approved but the engine loads it with **0
+  keyframes** (four uploads, two text and two binary, 13 Dec 2026), so `PickaxeSwing` drives the same five keys
+  itself until Roblox returns the content.
 
 ## Unrecorded
 
-None. Seven assets were uploaded in this pass and all seven have a row.
+None. Ten assets now have a row: the seven of pass 122 and the three of pass 142.

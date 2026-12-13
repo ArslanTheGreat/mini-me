@@ -146,24 +146,31 @@ def check_fonts() -> tuple[bool, str]:
 
 
 def check_close_clear() -> tuple[bool, str]:
+    """Pass 142: the close button is in the top right corner, so the gems line is measured against it
+    from the top of the panel: the line's top must sit at least 4 px under the button's bottom."""
     source = text(BAG)
-    _, panel_height = numbers(r"^\tpanel\.Size = UDim2\.fromOffset\(([0-9.]+), ([0-9.]+)\)", source, "bag size")
-    line_y = numbers(r"^\tgemsLine\.Position = UDim2\.new\(0, [0-9.]+, 1, (-?[0-9.]+)\)", source, "GemsLine y")[0]
-    line_h = numbers(r"^\tgemsLine\.Size = UDim2\.new\(1, -[0-9.]+, 0, ([0-9.]+)\)", source, "GemsLine height")[0]
-    close_lift = numbers(r"^\tclose\.Position = UDim2\.new\(0\.5, 0, 1, -([0-9.]+)\)", source, "close lift")[0]
-    _, close_height = size_of(source, "close")
-    line_bottom = panel_height + line_y + line_h
-    close_top = panel_height - close_lift - close_height
-    gap = close_top - line_bottom
-    return gap >= MIN_GAP, "GemsLine bottom %.0f px, close top %.0f px, gap %.0f px (min %d px)" % (
-        line_bottom, close_top, gap, MIN_GAP)
+    panel_w, _ = numbers(r"^\tpanel\.Size = UDim2\.fromOffset\(([0-9.]+), ([0-9.]+)\)", source, "bag size")
+    line_x, line_y = numbers(r"^\tgemsLine\.Position = UDim2\.fromOffset\(([0-9.]+), ([0-9.]+)\)",
+                             source, "GemsLine position")
+    close_x, close_y = numbers(r"^\tclose\.Position = UDim2\.fromOffset\(([0-9.]+), ([0-9.]+)\)",
+                               source, "close position")
+    close_w, close_h = size_of(source, "close")
+    close_bottom = close_y + close_h
+    gap = line_y - close_bottom
+    inside = close_x + close_w <= panel_w
+    ok = gap >= MIN_GAP and inside and line_x < close_x
+    return ok, ("GemsLine top %.0f px, close bottom %.0f px, gap %.0f px (min %d px), "
+                "close right edge %.0f px inside a %.0f px panel" % (
+                    line_y, close_bottom, gap, MIN_GAP, close_x + close_w, panel_w))
 
 
 def check_exit_close() -> tuple[bool, str]:
+    """Pass 142: the close button calls closeBag(), and closeBag() is what hides the panel."""
     source = text(BAG)
-    shuts = re.search(r"close\.Activated:Connect\(function\(\)\s*\n\s*panel\.Visible = false", source)
-    return shuts is not None, ("close.Activated hides the panel" if shuts
-                               else "close.Activated does not hide the panel")
+    hides = re.search(r"local function closeBag\(\)\s*\n\tif panel then\s*\n\t\tpanel\.Visible = false", source)
+    wired = re.search(r"close\.Activated:Connect\((?:closeBag|function\(\))", source)
+    return bool(hides and wired), ("close.Activated calls closeBag(), which hides the panel"
+                                   if hides and wired else "close.Activated does not hide the panel")
 
 
 def check_exit_outside() -> tuple[bool, str]:
@@ -211,7 +218,7 @@ def check_exit_bag_key() -> tuple[bool, str]:
     source = text(BAG)
     handler = re.search(r"bagButton\.Activated:Connect\((function\(\))?(.*?)\n?end\)", source, re.S)
     body = handler.group(2) if handler and handler.group(1) else ""
-    shuts = "Visible = false" in body
+    shuts = ("Visible = false" in body) or ("closeBag" in body)
     return shuts, ("the bag key closes the panel when it is open" if shuts
                    else "the bag key only opens: no close path in its handler")
 

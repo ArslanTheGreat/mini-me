@@ -212,6 +212,11 @@ end
 function Tools.build(id, tier)
 	if id == "pickaxe" then
 		local tool = Pickaxe.build(tier)
+		if not tool then
+			-- pass 142: the pickaxe is the imported mesh or nothing. There is no modelled fallback.
+			print("[Tools] the pickaxe mesh is missing, so no pickaxe was built")
+			return nil
+		end
 		tool:SetAttribute("ToolId", "pickaxe")
 		return tool
 	end
