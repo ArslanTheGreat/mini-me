@@ -53,17 +53,18 @@ MovePose.DIRECTIONS = {
 --   lean     torso pitch, positive tips forward
 --   bank     torso roll, positive rolls toward the character's left
 --   waist    torso twist, positive turns the chest to the left
---   armOpen  how far the arms come off the body, positive opens them
+--   armOpen  the shoulder's Z, how far the arms come off the body. CLIP-SPEC part 1 reads 0 in every
+--            direction: the clip's strafe does not open the arms, and an open here was read as the fold.
 --   stride   how much of the clip's stride this direction keeps, 1 is the full forward stride
 MovePose.ANGLES = {
 	forward = { yaw = 0, lean = 4, bank = 0, waist = 0, armOpen = 0, stride = 1.00 },
-	forwardLeft = { yaw = 45, lean = 4, bank = 4, waist = 6, armOpen = 6, stride = 0.95 },
-	left = { yaw = 90, lean = 2, bank = 8, waist = 10, armOpen = 12, stride = 0.85 },
-	backLeft = { yaw = 135, lean = -3, bank = 4, waist = 6, armOpen = 8, stride = 0.80 },
-	back = { yaw = 180, lean = -4, bank = 0, waist = 0, armOpen = 4, stride = 0.75 },
-	backRight = { yaw = -135, lean = -3, bank = -4, waist = -6, armOpen = 8, stride = 0.80 },
-	right = { yaw = -90, lean = 2, bank = -8, waist = -10, armOpen = 12, stride = 0.85 },
-	forwardRight = { yaw = -45, lean = 4, bank = -4, waist = -6, armOpen = 6, stride = 0.95 },
+	forwardLeft = { yaw = 45, lean = 4, bank = 4, waist = 6, armOpen = 0, stride = 0.95 },
+	left = { yaw = 90, lean = 2, bank = 8, waist = 10, armOpen = 0, stride = 0.85 },
+	backLeft = { yaw = 135, lean = -3, bank = 4, waist = 6, armOpen = 0, stride = 0.80 },
+	back = { yaw = 180, lean = -4, bank = 0, waist = 0, armOpen = 0, stride = 0.75 },
+	backRight = { yaw = -135, lean = -3, bank = -4, waist = -6, armOpen = 0, stride = 0.80 },
+	right = { yaw = -90, lean = 2, bank = -8, waist = -10, armOpen = 0, stride = 0.85 },
+	forwardRight = { yaw = -45, lean = 4, bank = -4, waist = -6, armOpen = 0, stride = 0.95 },
 }
 
 -- The lean a speed adds, in degrees: none at a walk, eight at a sprint, smooth in between.
@@ -296,7 +297,8 @@ function MovePose.apply(joints, state)
 			written += 1
 		end
 	end
-	-- The arms swing opposite each other on X, in step with the stride the clip plays; `open` stays a small roll.
+	-- The arms swing opposite each other on X, in step with the stride the clip plays. The roll stays clamped:
+	-- every direction asks 0 now (CLIP-SPEC part 1), and the clamp keeps a pose card from opening it wide again.
 	local open = math.clamp(state.outArmOpen or 0, 0, 6)
 	local swing = math.clamp((state.swing or 0) * (state.outStride or 1), -24, 24)
 	if joints.shoulderLeft then

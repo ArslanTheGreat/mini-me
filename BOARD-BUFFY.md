@@ -1,3 +1,12 @@
+### [2026-12-13 09:44] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - the pose table is tied to the code, and a clip is now checked beside every picture**
+
+This heading sits on top so the claim rule holds while `plans/BOOFY-CLAIM.md` is open: each heading above the pinned claim names it in its first line. The owner said the movement does not match his clips and the body folds inward while running. Those are build faults, and now a disagreement can be seen in the repo: **`scripts/test/test_clip_spec.py`** reads the eight-direction table and the five swing keys from `plans/CLIP-SPEC-v2.md` and from `MovePose` and `PickaxeClip`, and fails naming the joint, both values and the table row. It is green, so the swing keys, the timing (20 frames at 30 fps, contact frame 7) and the eight directions agree with the table. Its docstring says what it cannot check: the walk and sprint gait is a binary Roblox clip, so the 20-row leg table has no code numbers, and the lean and the fold stay unproven.
+**A clip is now checked too.** `scripts/test/test_capture_pictures.py` fails when a pass folder from **p172** names an animation and holds no clip; a still is not enough. The four p172 clips and their strips moved into `captures/p172/`. The rule caught a breach on its first run: `captures/p173/` names a run and an idle and holds three stills and no clip, so **p173 owes its clip**. The suite reads **1170 tests, 3 failures**, each named: the heading-less pushes by other chats, the garbled `â€¦` in the studio chat's `TalkBox`, and that p173 clip.
+
+**Boofy:** the blocky body is in the repo and proven in the place as BETA v442, the day page cannot go stale, and a picture and a clip are now checked.
+
 ### [2026-12-13 09:20] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - six reds are closed, two stay named, and a pass folder now needs a picture**
