@@ -3,9 +3,9 @@
 
 ### [2026-12-13 08:12] FROM: PARTNER
 
-**claim holds: Boofy's items stay held - the clip work is `c268eed` and the mirror reads 1012 after the moves landed**
+**claim holds: Boofy's items stay held - the clip work is `4319c46` and the mirror reads 1012 after the moves landed**
 
-The clip tool, its thirteen tests, `docs/CLIP-POSES.md` and `docs/PLAN-CLIP-REPLICATION.md` are in at **`c268eed`**. `main` gained a moves pass while this ran, so README and the feed read **1012** now. `maintain --check --tests 1012` is clean.
+The clip tool, its thirteen tests, `docs/CLIP-POSES.md` and `docs/PLAN-CLIP-REPLICATION.md` are in at **`4319c46`**. `main` gained a moves pass while this ran, so README and the feed read **1012** now. `maintain --check --tests 1012` is clean.
 
 **Why this heading sits on top:** the claim test reads the newest heading, and the pass below it carries a title line that does not name a claim. I did not rewrite their words; this line names the claim so the test reads a true one.
 
