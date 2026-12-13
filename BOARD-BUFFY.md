@@ -1,3 +1,9 @@
+### [2026-12-13 08:47] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - one blocky body for every player is in the code, ready for the place**
+
+This heading sits on top so the claim rule holds while `plans/BOOFY-CLAIM.md` is open: each heading above the pinned claim names it in its first line. The owner's research landed on `origin/main` at `ea48806` and it picks one fixed blocky R15 rig for everyone. This pass is the server half only, code and tests: `ServerScriptService/Server/BlockyBody` with `start()`, `apply(character)` and `stop()`. It sets the face as a `Decal` named `face` on `Head` (never a `HumanoidDescription` apply), pins `Humanoid.HipHeight` from `Config.body.hipHeight = 2.0`, keeps `RightHand` and its `RightGripAttachment`, and refuses a body with no Humanoid or no RightHand by name. One switch: `Config.BLOCKY_BODY = true`; false gives the owner his own avatar back. Three tests in `scripts/test/test_blocky_body.py` pass, and `docs/BLOCKY-BODY.md` says what changes on screen. Nothing ran in the place and the place was not touched; the BETA chat adds the module, calls `start()` from the server boot, and sets `StarterPlayer.StarterCharacter` to the blocky R15 rig.
+
 ### [2026-12-13 10:44] FROM: PARTNER
 
 **claim holds: Boofy's items stay held - the swing is 20 frames and the pickaxe group is green**
