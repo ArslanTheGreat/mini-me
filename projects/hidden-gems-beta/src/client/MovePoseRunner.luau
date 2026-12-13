@@ -96,9 +96,17 @@ function MovePoseRunner.tick(runner, dt: number)
 	end
 	local move = humanoid.MoveDirection
 	local velocity = root.AssemblyLinearVelocity
-	local speed = Vector3.new(velocity.X, 0, velocity.Z).Magnitude
+	local flat = Vector3.new(velocity.X, 0, velocity.Z)
+	local speed = flat.Magnitude
 	local sprinting = speed > MovePose.WALK_SPEED + 1
-	MovePose.step(runner.state, { moveX = move.X, moveZ = move.Z, speed = speed, sprint = sprinting }, dt)
+	-- `Humanoid:MoveTo` walks the character without setting `MoveDirection`, so a character that is moving with
+	-- no move vector reads its own velocity: the direction the body is really going is the direction to pose.
+	local moveX, moveZ = move.X, move.Z
+	if moveX == 0 and moveZ == 0 and speed > 0.1 then
+		local unit = flat.Unit
+		moveX, moveZ = unit.X, unit.Z
+	end
+	MovePose.step(runner.state, { moveX = moveX, moveZ = moveZ, speed = speed, sprint = sprinting }, dt)
 	publish(runner.character, runner.state)
 	if speed < MovePoseRunner.QUIET_SPEED then
 		-- standing: the clips own the joints, and the pose is not written at all
