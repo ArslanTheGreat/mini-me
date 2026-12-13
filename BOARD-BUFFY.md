@@ -1,3 +1,12 @@
+### [2026-12-13 09:20] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - six reds are closed, two stay named, and a pass folder now needs a picture**
+
+This heading sits on top so the claim rule holds while `plans/BOOFY-CLAIM.md` is open: each heading above the pinned claim names it in its first line. The six reds that were ours or a stale test are closed: the held-lock test reads the holder's name in the case the tool prints; the pickaxe test reads the shipped `refuse(player, "no pickaxe in the hand")`; the walk-cycle test allows the swing to save and restore the speed and refuses a new one; the IK test knows the loop ends through `release` (three sites); and the swing `.rbxmx` is exported again with Priority Action, so its own checker passes. **Two reds stay, both named inside the test:** `test_every_push_from_this_date_forward_posts_a_heading` (32 pushes by other chats carry no heading; only the owner can excuse one) and `test_the_last_press_is_one_more_dot` (`TalkBox.luau` is the studio chat's file and holds `â€¦` instead of `…`).
+**The new guard:** `scripts/test/test_capture_pictures.py` fails when a pass folder from **p172** on has no picture in it, because the owner's rule is that a pass with no picture is a failed pass. The folders up to p171 are history and are named in that test. The suite reads **1164 tests, 2 failures**; the day page and its numbers are updated.
+
+**Boofy:** the blocky body is in the repo and proven in the place as BETA v442, and the day page now fails on a stale version.
+
 ### [2026-12-13 09:06] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - the day page says BETA v439 again, and a stale version now fails the suite**

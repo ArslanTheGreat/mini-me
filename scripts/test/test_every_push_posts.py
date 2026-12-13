@@ -10,6 +10,11 @@ listed in `HISTORY` with the date git gives them, and the check starts at `FORWA
 minute it changed. `HISTORY` is closed: every entry must be earlier than `FORWARD_FROM` and must
 carry its real date, so the list cannot quietly grow to cover a new miss.
 
+NAMED RED, not ours: the pushes the failure lists after the gate belong to the other chats - the
+studio saves, the Blender passes and the queue rows - and this side cannot write their headings.
+The test is right and stays red until each of those pushes posts, or the owner excuses it in
+`EXCUSED`. Do not add an entry there without his word.
+
     python3 scripts/test/test_every_push_posts.py --audit   # the old eight, plus any new miss
 
 The `EXCUSED` list holds the one push after that minute that went in with no heading and that

@@ -192,7 +192,8 @@ class SwingTest(unittest.TestCase):
     def test_a_strike_needs_a_pickaxe_in_the_hand(self) -> None:
         self.assertIn("local function pickaxeInHand(player: Player): Tool?", self.mining)
         self.assertIn("if not pickaxeInHand(player) then", self.mining)
-        self.assertIn("no pickaxe in the hand: nothing happens", self.mining)
+        # The studio chat shortened the message to the refusal itself; the guard and its place did not move.
+        self.assertIn('refuse(player, "no pickaxe in the hand")', self.mining)
         self.assertIn("no pickaxe in the hand: no swing", self.src)
         self.assertIn("no pickaxe in the hand: ignored", self.mine)
 
@@ -205,8 +206,13 @@ class SwingTest(unittest.TestCase):
 
     def test_the_legs_keep_the_walk_cycle(self) -> None:
         code = "\n".join(line for line in self.src.splitlines() if not line.strip().startswith("--"))
-        for forbidden in ("LeftShoulder", "LeftHip", "RightHip", "WalkSpeed", "HipHeight", "MoveDirection"):
+        # Pass 161: the swing saves the walk speed and puts the same value back, so a sit or a platform
+        # stand cannot leave the player slower. It never sets a new speed; only the restore writes it.
+        for forbidden in ("LeftShoulder", "LeftHip", "RightHip", "HipHeight", "MoveDirection"):
             self.assertNotIn(forbidden, code, "a swing must not touch %s" % forbidden)
+        self.assertIn("walkSpeed = hum.WalkSpeed", self.src, "the walk speed is not saved")
+        self.assertEqual(1, code.count("hum.WalkSpeed ="), "more than the one restore writes WalkSpeed")
+        self.assertIn("hum.WalkSpeed = state.walkSpeed", self.src)
 
     def test_one_loop_drives_every_character(self) -> None:
         self.assertEqual(self.src.count("RunService.PreSimulation:Connect"), 1)

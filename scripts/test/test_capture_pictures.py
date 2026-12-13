@@ -1,0 +1,75 @@
+"""Every pass folder carries a picture (the owner's rule: no picture, failed pass).
+
+`docs/LOOP.md` says a change is not real until it is seen working in Studio, and a report that only
+cites code is a proposal. Nothing checked the `captures/` tree, so a pass could post a note and no
+picture and no test said a word.
+
+The rule starts at pass **172**, the pass after this one. Folders up to p171 are history: several
+were notes-only passes from before the rule. A folder from p172 on with no picture in it is a
+fault, and the test names the folder.
+
+`captures/` is gitignored, so a clone without it skips.
+"""
+
+from __future__ import annotations
+
+import pathlib
+import re
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+CAPTURES = ROOT / "captures"
+FIRST_PASS = 172
+PASS = re.compile(r"^(?:p|pass)(\d+)$", re.I)
+PICTURES = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
+
+
+def tree(folder: pathlib.Path) -> dict[str, list[str]]:
+    """Every pass folder and the names of the files directly inside it."""
+    if not folder.is_dir():
+        return {}
+    return {path.name: [file.name for file in path.iterdir() if file.is_file()]
+            for path in folder.iterdir() if path.is_dir()}
+
+
+def faults(captures: dict[str, list[str]], first: int = FIRST_PASS) -> list[str]:
+    """One line per pass folder at or after `first` that holds no picture."""
+    found: list[str] = []
+    for name in sorted(captures):
+        found_pass = PASS.match(name)
+        if not found_pass or int(found_pass.group(1)) < first:
+            continue
+        if not any(pathlib.Path(file).suffix.lower() in PICTURES for file in captures[name]):
+            found.append("captures/%s has no picture: a pass with no picture is a failed pass" % name)
+    return found
+
+
+class CapturePictures(unittest.TestCase):
+    def test_a_new_pass_folder_with_no_picture_fails(self) -> None:
+        found = faults({"p172": ["NOTES.md", "numbers.txt"]})
+        self.assertEqual(1, len(found), found)
+        self.assertIn("captures/p172 has no picture", found[0])
+
+    def test_a_new_pass_folder_with_a_picture_passes(self) -> None:
+        self.assertEqual([], faults({"p172": ["NOTES.md", "body.png"]}))
+        self.assertEqual([], faults({"pass173": ["walk.JPG"]}), "the suffix is read in any case")
+
+    def test_the_folders_before_the_rule_are_history(self) -> None:
+        self.assertEqual([], faults({"p171": ["NOTES.md"]}),
+                         "the rule starts at 172; an old notes-only pass cannot be re-posted")
+
+    def test_the_rule_applies_to_every_newer_pass(self) -> None:
+        found = faults({"p171": ["NOTES.md"], "p172": ["shot.jpg"], "p173": ["NOTES.md"]})
+        self.assertEqual(1, len(found), found)
+        self.assertIn("p173", found[0])
+
+    def test_the_real_captures_tree_passes(self) -> None:
+        captures = tree(CAPTURES)
+        if not captures:
+            self.skipTest("no captures folder in this clone: captures/ is gitignored")
+        found = faults(captures)
+        self.assertEqual([], found, "\n" + "\n".join(found))
+
+
+if __name__ == "__main__":
+    unittest.main()

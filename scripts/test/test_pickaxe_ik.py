@@ -44,8 +44,10 @@ class IKRouteTest(unittest.TestCase):
         source = text(SWING)
         for hook in ("PickaxeIK.clear(character)",):
             self.assertIn(hook, source, "no swing path clears the IK control")
-        self.assertGreaterEqual(source.count("PickaxeIK.clear(character)"), 4,
-                                "the loop, stop, release and forget do not all clear the control")
+        # Pass 161: the loop ends through `release`, so three call sites cover every way a swing can end:
+        # stop, release (the loop, the finish and the idle all use it) and forget (death and leaving).
+        self.assertGreaterEqual(source.count("PickaxeIK.clear(character)"), 3,
+                                "stop, release and forget do not all clear the control")
         block = text(IK)
         self.assertIn("state.control:Destroy()", block, "the control is never destroyed")
         self.assertIn("state.target:Destroy()", block, "the target part is never destroyed")

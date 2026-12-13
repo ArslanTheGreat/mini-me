@@ -108,7 +108,9 @@ class WindowTest(unittest.TestCase):
         code, printed = run(bridge, self.root, compared=[])
         self.assertEqual(3, code)
         self.assertEqual(0, bridge.writes, "it wrote while another holder had the lock")
-        self.assertIn("STUDIO", printed)
+        # The tool lowercases the holder when it reads the lock and prints that name. The test used to
+        # want the file's own case; the name is what matters, not its case.
+        self.assertIn("studio", printed.lower())
         self.assertIn("Not my window", printed)
 
     def test_a_clean_run_prints_the_five_counts_and_the_six_paths_in_order(self) -> None:
