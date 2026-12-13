@@ -114,3 +114,5 @@ nothing is lost without a record.
 - `VillageReveal`: the village reveal: the camera move and fade on first sight of town.
 
 - **v435 is the first save after the full deploy gate**: 123 of 123 files matched, nothing removed.
+- **Crown count unproven (pass 168):** the 37 crowned / 2 bare line was withdrawn. `RusticShapes` prints its own
+  count inside `start()`; capture that print, not a guess at the naming.
