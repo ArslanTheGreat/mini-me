@@ -249,8 +249,23 @@ def run_tests(root: Path = ROOT) -> int:
     return parse_test_count(result.stderr + "\n" + result.stdout)
 
 
+def owned_check_index(checks: list[object]) -> int | None:
+    """The one feed check line whose count this tool owns - the first one `check_root` reads."""
+    for index, line in enumerate(checks):
+        if isinstance(line, str) and CHECK_COUNT_RE.search(line):
+            return index
+    return None
+
+
 def update_counts(root: Path, count: int) -> list[str]:
-    """Update the two mirrored count strings, but only after both patterns are found."""
+    """Update the two mirrored count strings, and not one other line.
+
+    Each mirror has exactly one line this tool owns: the README's `# <n> tests, stdlib only`
+    header, and the first `<n> Python tests` entry in the feed's checks - the same line
+    `check_root` reads as the mirror. Every other mention is history: a feature line that says what
+    the suite held on an older day stays exactly as it was written, so a count update cannot restyle
+    the record. If rewriting the feed would move any line but its own, the tool refuses.
+    """
     paths = _paths(root)
     try:
         feed_text = paths["feed"].read_text(encoding="utf-8")
@@ -258,17 +273,48 @@ def update_counts(root: Path, count: int) -> list[str]:
     except OSError as exc:
         raise MaintainError(f"cannot read the count mirrors: {exc}") from exc
 
-    feed_new, feed_hits = CHECK_COUNT_RE.subn(f"{count} Python tests", feed_text)
     readme_new, readme_hits = README_COUNT_RE.subn(
-        rf"\g<1>{count}\g<3>", readme_text
+        rf"\g<1>{count}\g<3>", readme_text, count=1
     )
-    if feed_hits == 0:
-        raise MaintainError(
-            f"{paths['feed']} has no '<number> Python tests' check line to mirror"
-        )
     if readme_hits == 0:
         raise MaintainError(
             f"{paths['readme']} has no '# <number> tests, stdlib only' line to mirror"
+        )
+
+    try:
+        raw = json.loads(feed_text)
+    except json.JSONDecodeError as exc:
+        raise MaintainError(f"cannot read {paths['feed']}: {exc}") from exc
+    checks = raw.get("checks") if isinstance(raw, dict) else None
+    if not isinstance(checks, list):
+        raise MaintainError(f"{paths['feed']} has no checks list")
+    owned = owned_check_index(checks)
+    if owned is None:
+        raise MaintainError(
+            f"{paths['feed']} has no '<number> Python tests' check line to mirror"
+        )
+    new_check = CHECK_COUNT_RE.sub(f"{count} Python tests", checks[owned], count=1)
+    # Replace the owned entry's own text, so no other byte of the feed can move. Reserialising the
+    # whole file would restyle every line; this touches one entry and nothing else.
+    old_entry = json.dumps(checks[owned], ensure_ascii=False)
+    new_entry = json.dumps(new_check, ensure_ascii=False)
+    if feed_text.count(old_entry) != 1:
+        raise MaintainError(
+            f"refusing to rewrite {paths['feed']}: its mirrored check line does not appear as "
+            "exactly one entry, so the count cannot be changed in place"
+        )
+    feed_new = feed_text.replace(old_entry, new_entry, 1)
+
+    # Prove it: every other check line and every other key reads back as it was.
+    try:
+        after = json.loads(feed_new)
+    except json.JSONDecodeError as exc:  # pragma: no cover - replace() above cannot corrupt JSON
+        raise MaintainError(f"refusing to rewrite {paths['feed']}: {exc}") from exc
+    expected = list(checks)
+    expected[owned] = new_check
+    if after != {**raw, "checks": expected}:
+        raise MaintainError(
+            f"refusing to rewrite {paths['feed']}: a line other than the mirrored count would change"
         )
 
     changed: list[str] = []

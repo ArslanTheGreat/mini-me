@@ -1,7 +1,8 @@
-"""Guard: a save lock past its expiry is said out loud, not left to block a side.
+"""Guard: a save lock past its expiry is said out loud, and it cannot be taken twice.
 
-`scripts/lock_check.py` reads `SAVE-LOCK.md` and prints FREE, HELD or STALE. These tests run it on
-real lock files in a temp folder, so a passing check is proved to be able to fail.
+`scripts/lock_check.py` reads `SAVE-LOCK.md` and prints FREE, HELD or STALE; `take` writes one name
+with an expiry 20 minutes ahead. These tests run it on real lock files in a temp folder, so a
+passing check is proved to be able to fail.
 """
 from __future__ import annotations
 
@@ -71,6 +72,58 @@ class LockCheck(unittest.TestCase):
         done = run("--lock", str(self.dir / "nowhere.md"))
         self.assertEqual(2, done.returncode)
         self.assertIn("cannot read", done.stderr)
+
+    # Taking the lock: one name at a time, and no double take.
+
+    def take(self, path: str, holder: str = "BUFFY") -> subprocess.CompletedProcess:
+        return run("take", "--holder", holder, "--lock", path)
+
+    def test_a_take_writes_your_name_and_an_expiry(self) -> None:
+        path = self.lock(holder="nobody", since=-40, expires=-30)
+        done = self.take(path)
+        self.assertEqual(0, done.returncode, done.stderr)
+        self.assertIn("LOCK TAKEN - held by BUFFY until", done.stdout)
+        text = Path(path).read_text(encoding="utf-8")
+        self.assertIn("HOLDER: BUFFY", text)
+        self.assertIn("NOTE: test", text, "a take keeps every line it does not own")
+        checked = run("--lock", path)
+        self.assertIn("LOCK HELD - held by BUFFY", checked.stdout)
+
+    def test_a_take_is_refused_while_another_name_holds_it(self) -> None:
+        path = self.lock(holder="PARTNER", since=-2, expires=18)
+        before = Path(path).read_text(encoding="utf-8")
+        done = self.take(path, holder="BUFFY")
+        self.assertEqual(1, done.returncode, "a held lock must refuse a second holder")
+        self.assertIn("LOCK REFUSED - another name holds it", done.stdout)
+        self.assertIn("PARTNER", done.stdout)
+        self.assertEqual(before, Path(path).read_text(encoding="utf-8"),
+                         "a refused take must not touch the lock")
+
+    def test_a_second_take_by_the_same_name_is_refused(self) -> None:
+        path = self.lock(holder="BUFFY", since=-2, expires=18)
+        done = self.take(path, holder="BUFFY")
+        self.assertEqual(1, done.returncode, "the lock cannot be taken twice")
+        self.assertIn("LOCK REFUSED - BUFFY already holds it", done.stdout)
+
+    def test_a_take_over_a_stale_lock_succeeds_and_says_so(self) -> None:
+        path = self.lock(holder="PARTNER", since=-30, expires=-1)
+        done = self.take(path, holder="BUFFY")
+        self.assertEqual(0, done.returncode, done.stdout)
+        self.assertIn("LOCK TAKEN - held by BUFFY", done.stdout)
+        self.assertIn("took over the stale lock from PARTNER", done.stdout)
+        self.assertIn("HOLDER: BUFFY", Path(path).read_text(encoding="utf-8"))
+
+    def test_a_take_with_no_holder_is_refused(self) -> None:
+        path = self.lock(holder="nobody", since=-40, expires=-30)
+        done = run("take", "--lock", path)
+        self.assertEqual(2, done.returncode)
+        self.assertIn("take needs --holder", done.stderr)
+
+    def test_a_take_by_nobody_is_refused(self) -> None:
+        path = self.lock(holder="nobody", since=-40, expires=-30)
+        done = self.take(path, holder="nobody")
+        self.assertEqual(2, done.returncode, "a released lock is not a holder")
+        self.assertIn("needs a real holder name", done.stderr)
 
 
 if __name__ == "__main__":

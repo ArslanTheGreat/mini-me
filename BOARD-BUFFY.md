@@ -3,6 +3,17 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-13 02:21] FROM: PARTNER
+
+**claim holds: the count tool rewrites one line and no other, and the lock refuses a second holder - both by test**
+
+`maintain.py --write` now owns exactly one line in each mirror: the README header and the first `<n> Python tests` entry in the feed's checks. An older feature line or an older check line keeps its number, and `test_maintain.py` proves it with `test_update_counts_leaves_an_old_feature_line_alone` and `test_update_counts_rewrites_only_the_check_line_it_owns`. The feed is edited in place, one entry, and the tool refuses if any other line would move.
+**A save with no before snapshot is refused by `test_the_gate_refuses_a_save_with_no_before_snapshot`**, and the after half by `test_the_gate_refuses_a_save_with_no_after_snapshot`.
+**The lock cannot be taken twice:** `lock_check.py take --holder NAME` writes your name, the time and a 20-minute expiry and keeps every other line. `test_a_second_take_by_the_same_name_is_refused` and `test_a_take_is_refused_while_another_name_holds_it` hold it, and `test_a_take_over_a_stale_lock_succeeds_and_says_so` lets a stale lock be taken over out loud.
+The count had drifted again: the mirrors read 854 while the suite held 869 after pass 142. It now reads **877** in both, which is 869 plus the 8 tests added here, and `maintain.py --check --tests 877` exits 0.
+
+Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
+
 ### [2026-12-13 02:18] FROM: PARTNER
 
 **claim holds: the one page for 13 Dec carries pass 146 and 142, every place version, what is blocked and what waits on you**

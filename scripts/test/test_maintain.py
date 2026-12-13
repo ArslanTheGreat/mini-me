@@ -67,6 +67,34 @@ class MaintainTests(unittest.TestCase):
             "# 441 tests, stdlib only", (self.root / "README.md").read_text()
         )
 
+    def test_update_counts_leaves_an_old_feature_line_alone(self) -> None:
+        # The owner's rule: only the line this tool owns moves. A feature line is history.
+        feed = self.root / "projects" / "hidden-gems" / "progress.json"
+        payload = json.loads(feed.read_text())
+        payload["features"].append(
+            {"title": "An old feature", "detail": "It held 7 Python tests when it landed."}
+        )
+        feed.write_text(json.dumps(payload), encoding="utf-8")
+
+        maintain.update_counts(self.root, 441)
+
+        text = feed.read_text()
+        self.assertIn("It held 7 Python tests when it landed.", text)
+        self.assertIn("441 Python tests", text)
+        self.assertNotIn("10 Python tests", text)
+
+    def test_update_counts_rewrites_only_the_check_line_it_owns(self) -> None:
+        feed = self.root / "projects" / "hidden-gems" / "progress.json"
+        payload = json.loads(feed.read_text())
+        payload["checks"].append("Pass 90: 9 Python tests passed, no more.")
+        feed.write_text(json.dumps(payload), encoding="utf-8")
+
+        maintain.update_counts(self.root, 441)
+
+        text = feed.read_text()
+        self.assertIn("Pass 90: 9 Python tests passed, no more.", text)
+        self.assertIn("441 Python tests passed.", text)
+
     def test_update_counts_refuses_a_missing_mirror_before_writing(self) -> None:
         (self.root / "README.md").write_text("# Project\n", encoding="utf-8")
 

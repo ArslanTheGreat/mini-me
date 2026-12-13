@@ -7,6 +7,10 @@
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
+      "title": "Pass 146 and pass 142: the flicker list at 0, and an imported pickaxe that sits in the fist",
+      "detail": "Studio pass 146 closed the last three flicker pairs - all three `Terrace coping` under `EastMarketStairs` with both tops at 12.070, one part of each dropped 0.015 and 0.020, re-run 3 pairs to 0 - and measured the ten W03 architraves on their own columns (contact 0.018 to 0.104, 0 parts added, clearance 41.91). BETA v378, SAVE ACK, 527 parts either side. W02's main avenue walked 166.1 studs in Play with one real stop and no part within 40 studs above the head. Build pass 142 replaced the modelled pickaxe with the grab3d CC0 mesh (5,640 triangles, 526,068 bytes, sha256 4d4934af...51282b3ff, Model 90558398660798), gripped by a Motor6D at C1 -1.265, 0, 0; hand-to-head reads 2.915 studs at rest and at contact. That save answered NotNeeded, so BETA stayed at v369. Its Play proof stops at the spawn: the character reads anchored, ragdolled and at WalkSpeed 0."
+    },
+    {
       "title": "Pass 139: the mine reads, and the cave is dark for the player in it",
       "detail": "Two world faults were why the mine did not read, and neither was a light value. HG_HoleGrid (pass 82) filled its 'shard' row at y -62 and its 'vault' row at y -113, which are inside the tunnels 13 and 5 studs above the real floors, so every 12 x 12 slab became a false floor across the dark tier and the vault; those rows are gone and the grid refuses the mine footprint (0 slabs left inside it). Every tier's ceiling was two half slabs with an 8-stud slot down the middle, so the sun lit the tunnel; each tier is now one slab 32.4 wide. The light is now the player's own: three named areas - LightZone_Mine, LightZone_Vault, LightZone_DeepHall - each a box measured from the built parts, smallest area wins, 0.4 s fade, and UndergroundLight is the one client writer of Lighting while the server publishes the boxes and holds the surface clock. Measured in one Play on the client: mine brightness 0.45 ambient 34/34/42 clock 14.0; vault 0.30 ambient 26/22/36 clock 15.0; deep hall 0.50 ambient 40/34/30 clock 14.5; and the surface came back at 2.20 with clock 8.58, so the town keeps its own cycle. One lamp rule per cluster: dark 2.6/22 x16 (was 3.0/24), timber 2.2/20 x13, vault 2.6/22 x20; dark fill 0.50 to 0.90. All 52 seams are under BETA_Nodes and each shows one line, its grade numeral: I 6, II 11, III 12, IV 13, V 10, and the core a break pops carries the same grade. Two dead LanternPosts inside rock were taken out, not switched off. Dust and sound still land on the contact frame: one strike on Seam_dark_3 took MineStr 2 to 3 and MineAir emits and played both rose by one in the same call. The capture path in this Studio renders with its own fixed light (client Brightness 0 and ClockTime 0 changed a still by 3/255), so no still can show the cave's darkness; the stills in captures/p139 show the tiers and the grade tag only. Saved as BETA v356 under the lock, not published."
     },
@@ -625,7 +629,7 @@
     "Rojo built the place to build/Hidden Gems.rbxlx with the archipelago builder, Future lighting and the seven-vehicle bay.",
     "The v57 static contract and headless spec cover seven disconnected 860-stud islands, the 3,980-stud ocean, an 860-stud Skyreach at Y 330, six vehicles including the level-1 ferry, open-water water/sub spawns, every passenger prompt, walkable beaches, headlands, skerries, the lowered lake, the reef boardwalk/dome and the single warm presentation owner. The headless spec also proves the meadow gate, camp and cairn mapped points land on the built coordinates now that content and landmarks share one scale, and that every island exposes a layout-owned landmark clearance for scatter.",
     "ArchipelagoLayout.validate() rejects overlapping islands, a channel under 120 studs, a dock that overreaches its island, an ocean surface at or above the land and a sky island below Y 250; the headless spec runs the same plan.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 854 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 877 Python tests mirrored.",
     "Mythical sighting probe: the new module attached to the existing LivingWorld Aurora at Frost Ridge; the still shows the beam and the stag; the module does not build a second body. The build, strict analyze and 526 tests pass.",
     "Brain: python3 scripts/research_brain.py writes state, report and history; --check passes. MuseSpotlight spec pins the daily rule. The spotlight Muse earns 2 bond points per vein; the HUD shows +2 BOND.",
     "Feel: Sky Manta climb 602; hit sparks at the hit point; saturation 0.20; the Snipe map read is a six-zone valley, not an archipelago.",
@@ -788,6 +792,6 @@
     "Pass 135: the vault preset was not read with a player inside it. The character placed on the vault floor at (4360,-116,1140) died and respawned on the plaza in under 0.3 s, so the vault numbers are source only (clock 19.0, brightness 1.1, fog 12..90).",
     "Pass 135: two players at once were not observed (this VM runs one). They cannot differ because Lighting is one server object with no client writers left, but a second client was not seen."
   ],
-  "source_hash": "843add16e184b024be0317a0e9a9e45203eb3cf13c2d85c2cdbccaf0bac1f112",
-  "content_hash": "c69a590fc6a37ae22545e1d4229608e5f06e0da5e98240cd3ce643c60c0df454"
+  "source_hash": "1cca82c6e2085bdc6ff5a50e43fab62f961492f6a9c3ebfcdbacccf408111587",
+  "content_hash": "86285637c764cf6cb8d1e3baa937b849a1aa3a083a2f996873b933774a8d7c31"
 }

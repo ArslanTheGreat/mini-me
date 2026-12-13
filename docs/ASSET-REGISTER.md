@@ -47,7 +47,7 @@ store pickaxe ships as a `Tool` with three scripts instead of a mesh with a clea
 
 | asset | source | licence | the numbers | placed |
 |---|---|---|---|---|
-| Pickaxe, stylised: curved steel head, honey wood handle, leather grip, gold ring | [grab3d.com/models/tools/pickaxe](https://grab3d.com/models/tools/pickaxe), part of the Cozy Adventure Kit | **CC0 1.0**, public domain, no attribution, no account; stated on the model page and on [grab3d.com/license](https://grab3d.com/license) | **5,640 triangles**, 2K textures, **526,068 bytes GLB**, sha256 `4d4934af2674233f166d2ebbbdd43626e9677f2da9ba426a3e551fd51282b3ff`; other formats FBX 987 KB, BLEND 464 KB, USDZ 895 KB, OBJ 531 KB | **BUFFY**, build pass 142, `b5cb28b` |
+| Pickaxe, stylised: curved steel head, honey wood handle, leather grip, gold ring | [grab3d.com/models/tools/pickaxe](https://grab3d.com/models/tools/pickaxe), part of the Cozy Adventure Kit | **CC0 1.0**, public domain, no attribution, no account; stated on the model page and on [grab3d.com/license](https://grab3d.com/license) | **5,640 triangles**, 2K textures, **526,068 bytes GLB**, sha256 `4d4934af2674233f166d2ebbbdd43626e9677f2da9ba426a3e551fd51282b3ff`; other formats FBX 987 KB, BLEND 464 KB, USDZ 895 KB, OBJ 531 KB; direct file [pickaxe.glb](https://grab3d.com/dl/pickaxe/pickaxe.glb) | **BUFFY**, build pass 142, `b5cb28b` |
 
 **Its asset id.** Model **90558398660798** (Approved, upload record in
 `projects/hidden-gems/assets/cc0/grab3d/pickaxe/upload.json`), and the MeshPart inside it
