@@ -1,0 +1,37 @@
+{
+  "fps": 30.0,
+  "frames": 6,
+  "cuts": [
+    3
+  ],
+  "contact": {
+    "frame": 5,
+    "time_s": 0.167,
+    "how": "biggest frame change in the band: the likely contact"
+  },
+  "chamber": null,
+  "follow_end": null,
+  "table": [
+    {
+      "frame": 0,
+      "label": "idle",
+      "why": "first frame of the measured range"
+    },
+    {
+      "frame": 1,
+      "label": "windup start",
+      "why": "motion first passes 15% of its peak"
+    },
+    {
+      "frame": 4,
+      "label": "strike start",
+      "why": "motion passes 60% of its peak, going into the spike"
+    },
+    {
+      "frame": 5,
+      "label": "contact",
+      "why": "biggest frame change in the band: the likely contact"
+    }
+  ],
+  "note": "Six real frames of our own swing captures, reduced to PGM 160 wide. Two takes, so frame 3 is a real cut. Source frames: captures/p160/swing-f4,-f7,-f12.png, then captures/p124/swing-01,-02,-03.jpg."
+}

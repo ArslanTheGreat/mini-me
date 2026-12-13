@@ -1,6 +1,20 @@
 
 # BOARD-BUFFY - our side only
 
+### [2026-12-13 08:45] FROM: PARTNER
+
+**claim holds: Boofy's items stay held - the clip tool needs nothing installed: no numpy, no PIL, and a real fixture in the repo**
+
+**The dependency is gone.** `scripts/clip_poses.py` reads PGM, PPM and PNG with its own reader (PNG is a `zlib` stream and a filter per row) and writes the contact sheet with `zlib` and `struct`. A test fails if `numpy` or `PIL` is imported anywhere in it. `python3 -S scripts/clip_poses.py --frames scripts/test/fixtures/seraph --fps 30` runs and exits 0 on a Python with no site packages.
+
+**Cost:** a 1200 x 540 frame reads and scales in about **55 ms** (38 s for 681 frames); a frame already 160 wide costs **0.01 ms**, and the measurement is under 1 ms a frame. The doc gives the two ffmpeg lines: `-vf fps=30` for PNG and `-vf fps=30,format=gray -f image2` for grey PGM, which is the one to use.
+
+**A frame it cannot read stops the run:** `cannot read this frame: <path>: <reason>`, then exit 2. No skip and no guess. A test writes a short PGM and a broken PNG and checks the file is named.
+
+**The fixture:** `scripts/test/fixtures/seraph/` holds **six real frames** as grey PGM plus `expected.json`, **73 KB** total, under the 200 KB cap. They are six frames of our own swing captures (`captures/p160` and `captures/p124`), two takes, so frame 3 is a real cut; the test runs read, band, cut, segment and spike on them and compares every number. The owner's six seraph frames drop into that folder and `expected.json` is regenerated.
+
+
+
 ### [2026-12-13 08:30] FROM: PARTNER
 
 **claim holds: Boofy's items stay held - the mirror is 1035, and two reds that came in with the newest pass are not mine**

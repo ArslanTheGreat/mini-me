@@ -11,21 +11,31 @@ move at a time** on request.
 
 ## Run it
 
+Plain Python 3 and nothing else: no numpy, no PIL, no pip step. PGM, PPM and PNG frames are read by
+the tool itself, and the contact sheet is written with `zlib`. It runs on a machine with nothing
+installed.
+
 ```
-python3 scripts/clip_poses.py --frames <folder of png/jpg> --fps 30 --name seraph \
+python3 scripts/clip_poses.py --frames frames --fps 30 --name seraph \
         --segment 14.0:15.2 --segment 19.6:20.4
-python3 scripts/clip_poses.py --mp4 <clip.mp4> --fps 30 --name seraph --segment 14.0:15.2
 ```
 
-**This workspace has no ffmpeg.** With no ffmpeg, `--mp4` prints one line and stops; the tool reads a
-folder of frames instead. Make the frames on a machine that has ffmpeg:
+**Make the frames with ffmpeg**, on a machine that has it:
 
 ```
-ffmpeg -i clip.mp4 -vf fps=30 frames/f%04d.png
+ffmpeg -i clip.mp4 -vf fps=30 frames/f%04d.png                          # PNG, 8 bit grey or RGB
+ffmpeg -i clip.mp4 -vf fps=30,format=gray -f image2 frames/f%04d.pgm    # the smaller grey frames
 ```
 
-Sample at the rate of the source (30 fps for a phone clip) and the times match the game. `--fps` is the
-rate the times are divided by; it is not a sampling request.
+The PGM line is the one to use for measurement: grey is all the tool measures, and a frame already 160
+wide costs about **0.01 ms** to read. A 1200 x 540 PNG costs about **55 ms** a frame to read and scale
+(38 s for 681 frames); the measurement is under 1 ms a frame either way. `--fps` is the rate the times
+are divided by, so sample at the source rate and the seconds match the game.
+
+With no ffmpeg, `--mp4` prints one line and stops; the frame folder is the normal input.
+
+**A frame it cannot read stops the run.** The tool prints `cannot read this frame: <path>: <reason>`,
+the name of the file, and exits 2. It does not skip the frame, and it does not guess what was in it.
 
 ## The three rules that keep a phone clip honest
 
@@ -71,6 +81,17 @@ fixed set: `idle`, `windup start`, `windup peak`, `strike start`, `contact`, `fo
 - **A still clip or a still segment.** It prints `no motion found`, writes no contact and no turnaround,
   and exits 3, so a still clip cannot pass as a spec.
 - **A missing turnaround.** The field stays `null` and it says so; it does not invent a chamber.
+
+## The real fixture
+
+`scripts/test/fixtures/seraph/` holds **six real frames** of a swing, as grey PGM at 160 wide, with
+`expected.json` beside them: 73 KB in total, under the 200 KB cap. The test runs the whole path - read,
+band, cut, segment, spike - on those frames and compares every number to the file.
+
+The frames are six of our own swing captures (`captures/p160/swing-f4,-f7,-f12.png` and
+`captures/p124/swing-01,-02,-03.jpg`), two takes, so frame 3 is a real cut and the tool must report it
+and keep it out of the contact. The owner's six seraph frames drop into the same folder, in order, and
+`expected.json` is regenerated from one run.
 
 ## The tests
 
