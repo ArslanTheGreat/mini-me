@@ -34,6 +34,71 @@ local MovePose = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("
 
 local MovePoseRunner = {}
 
+-- PASS 177: THE ONLY OWNER OF THE LOCOMOTION CLIPS.
+--   Two scripts were loading and playing clips: this one and `Locomotion`. Every still since pass 174 shows a blend
+--   (measured once as HG_run w=0.55 beside Animation1 w=1.00 and HG_idle w=0.45). So the clips live here now.
+--   `MovePoseRunner.clips(character)` is the ONLY function in the place that calls `Animator:LoadAnimation` for a
+--   player's idle, walk or run. Every caller goes through it, and it returns the same three tracks for a character
+--   every time, so a second loader cannot appear by accident. They play at rate 1.0: the rate is not carried by the
+--   clip any more, because a rate was over-driving a clip authored for another pose set.
+local LocomotionSet = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("LocomotionSet"))
+
+MovePoseRunner.TRACKS = {}
+MovePoseRunner.CLIP_NAMES = { "idle", "walk", "run" }
+
+function MovePoseRunner.clips(character)
+	if not character then
+		return nil
+	end
+	if MovePoseRunner.TRACKS[character] then
+		return MovePoseRunner.TRACKS[character]
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	local animator = humanoid and humanoid:FindFirstChildOfClass("Animator")
+	if not animator then
+		return nil
+	end
+	-- nothing else may be playing when this set starts
+	for _, live in ipairs(animator:GetPlayingAnimationTracks()) do
+		live:Stop(0)
+	end
+	local tracks = {}
+	for _, name in ipairs(MovePoseRunner.CLIP_NAMES) do
+		local animation = Instance.new("Animation")
+		animation.Name = "HG_" .. name
+		animation.AnimationId = "rbxassetid://" .. tostring(LocomotionSet.IDS[name])
+		local ok, track = pcall(function()
+			return animator:LoadAnimation(animation)
+		end)
+		if ok and track and track.Length > 0 then
+			track.Priority = LocomotionSet.PRIORITY[name]
+			track.Looped = true
+			tracks[name] = track
+		end
+	end
+	MovePoseRunner.TRACKS[character] = tracks
+	return tracks
+end
+
+-- One state, one track, rate 1.0. Anything else playing is stopped, so the screen and the read agree.
+function MovePoseRunner.playClips(character, state)
+	local tracks = MovePoseRunner.clips(character)
+	if not tracks then
+		return nil
+	end
+	for name, track in pairs(tracks) do
+		if name ~= state and track.IsPlaying then
+			track:Stop(0.12)
+		end
+	end
+	local wanted = tracks[state]
+	if wanted then
+		wanted:Play(0.12, 1, 1)
+		return wanted
+	end
+	return nil
+end
+
 MovePoseRunner.QUIET_SPEED = 0.6 -- studs/s. Below this the character is standing, and the pose writes nothing.
 -- The joints the pose cannot work without. The waist carries the turn, the lean and the bank; a character with
 -- no waist joint gets no runner, rather than a runner that writes half a pose every frame.
@@ -88,6 +153,14 @@ function MovePoseRunner.attach(character)
 	if animate and animate:IsA("BaseScript") then
 		animate.Disabled = true
 	end
+	-- every track already alive is stopped, whatever played it: this module is the only owner from here on
+	local animator = humanoid:FindFirstChildOfClass("Animator")
+	if animator then
+		for _, live in ipairs(animator:GetPlayingAnimationTracks()) do
+			live:Stop(0)
+		end
+	end
+	MovePoseRunner.TRACKS[character] = nil
 	-- The right shoulder is never this runner's: `PickaxeIK` puts one IKControl on that chain for the length of
 	-- a swing, and a second writer on the same chain makes the arm jitter. Dropping the row here is the whole
 	-- guard, and `MovePose.apply` skips a joint it does not have.
@@ -170,6 +243,10 @@ function MovePoseRunner.tick(runner, dt: number)
 		local unit = flat.Unit
 		moveX, moveZ = unit.X, unit.Z
 	end
+	-- the clip that plays is chosen from the same speed this pose reads, so the two never disagree
+	local clipState = if speed < MovePoseRunner.QUIET_SPEED then "idle" elseif sprinting then "run" else "walk"
+	MovePoseRunner.playClips(runner.character, clipState)
+	runner.clip = clipState
 	MovePose.step(runner.state, { moveX = moveX, moveZ = moveZ, speed = speed, sprint = sprinting }, dt)
 	publish(runner.character, runner.state)
 	if speed < MovePoseRunner.QUIET_SPEED then

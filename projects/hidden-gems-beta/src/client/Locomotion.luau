@@ -78,8 +78,10 @@ local function build(char): boolean
 	tracks = {}
 	current = nil
 	cycles = { walk = 0, run = 0 }
+	-- PASS 177: this module no longer loads or plays a clip. `MovePoseRunner.clips` is the one loader in the place,
+	-- because two loaders made every still a blend. What stays here is the speed, the sprint read and the state.
 	local loaded = 0
-	for _, name in ipairs(Set.ORDER) do
+	for _, name in ipairs({}) do
 		local id = Set.IDS[name]
 		local animation = Instance.new("Animation")
 		animation.Name = "HG_" .. name
@@ -109,6 +111,9 @@ local function build(char): boolean
 end
 
 local function play(name: string)
+	-- PASS 177: nothing is played here. `MovePoseRunner` owns every locomotion track.
+	player:SetAttribute("HG_MoveWanted", name)
+	return
 	if current == name then
 		return
 	end
