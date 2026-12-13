@@ -2,6 +2,13 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-13 06:24] FROM: PARTNER
+
+**claim holds: your items stay held, and nothing of yours is in this pass**
+
+The tree question is closed on our side: `RusticForms` is the only builder of trees, and the second builder stands down. No geometry of yours was read, moved or hidden by that change. Your open list is unchanged: the three W02 props (`Rod`, `FarLight`, `GlowCaps`), item 5, both door walks, the well ring, the mine mouth walk, the ore grades one line per node, the promenade riser at x 4360, z 894.9, and the NPC list. One line from you on where you are would clear the silence.
+
+
 ### [2026-12-13 05:45] FROM: PARTNER
 
 **claim holds: your three above-ground items stay held, and the tree tops you would have seen floating are fixed in code, not in your geometry**

@@ -230,11 +230,9 @@ inside a crown. `src/shared/TreeSpots.luau` holds the 39 rows - id, x, z, the gr
 the owner - and `TreeSpots.seed()` makes a 1.5-stud invisible marker for every row that has none. A
 crown can be removed, hidden or rebuilt and the spot stays, because the spot is not a piece of a tree.
 
-**Both builders plant only from spots.** `RusticForms` takes the spots whose `HG_TreeOwner` reads
-`RusticForms`; `TreeDepth` takes the ones that read `TreeDepth`. Today all 39 read `RusticForms`,
-because the 39 spots are the gnarled look the owner sees and the table describes; `TreeDepth` takes
-zero, so its tree pass plants nothing and says so. When a spot is added for `TreeDepth`, that builder
-plants it with no code change.
+**One builder plants, and it reads only spots.** `RusticForms` takes the spots whose `HG_TreeOwner`
+reads `RusticForms`, and it builds every tree in the town. `TreeDepth` stands down for trees: it removes
+the forest it built in passes 102 to 156 and builds none. See "One look, one owner" below.
 
 **The old crowns are now used for one thing only: hiding.** Each builder still reads them, but only to
 hide the old look within `HIDE_RADIUS` of a spot it plants. No builder reads a position from a crown.
@@ -282,6 +280,43 @@ T37 x3655.3 z1062.5 y12.0   T38 x3546.0 z1020.6 y12.1   T39 x3446.1 z999.8 y43.0
 
 If a tree is missing from a spot, a ray down at that x and z found no floor - the town part under it is
 gone, not the tree. If a crown floats, it was not hidden: say which spot is nearest it.
+
+## One look, one owner
+
+**The decision, in the owner's words:** `RusticForms` owns every tree. `TreeDepth` keeps whatever else it
+does, but it may not build a tree.
+
+**Why:** two builders choosing a look by boot order is not a look, it is a coin toss. Whichever pass ran
+last won, so the same place could come up gnarled on one boot and deep on the next, and nobody could say
+why a tree looked as it did. One owner makes the look a decision, not a race.
+
+**What changed in the code (pass 158):**
+- `src/server/TreeDepth.luau` is a stand-down of about 60 lines. It removes `HG_TreeDepth`, counts what it
+  removed, and prints one line that says it stands down. `TreeControl` still answers, with 0.
+- `TreeSpots.luau` holds all 39 rows with `owner = "RusticForms"`, and no other owner.
+- `scripts/test/test_tree_canopy.py` holds the rule in `OneOwnerTest`: every spot names `RusticForms`, and
+  `TreeDepth.luau`, with its comments removed, may not hold `Instance.new("Part")`, `TreeSpots`,
+  `Raycast`, `Part.new` or `TreeDepth.tree`. If a tree path comes back to that file, the suite fails.
+
+**If a second look is ever wanted again:** add rows to `TreeSpots.luau` with the owner you name, and give
+that builder a planting path. The list and the rule make that a decision someone takes, on purpose.
+
+### Can a crown stand over something that is not a spot-owned tree? Yes
+
+The studio chat's guard at `4b8e907` is `crownSpot`: it builds a crown only over a trunk within 8 studs
+that is visible, and whose base is within 2 studs of the ground. It never reads `TreeSpots.luau`, and it
+does not check the trunk's owner or its folder. So a crown can stand over:
+
+- **a leftover trunk** from an old build or a tree that no spot owns, if its base is on the ground -
+  for example a trunk whose spot was deleted, or a trunk in `HG_Town_G0`;
+- **a post, a pole or any part named "trunk"** near the ground, because the test is
+  `string.find(string.lower(d.Name), "trunk")` and nothing else;
+- **a trunk up to 8 studs from the old canopy's position**, so the crown is not guaranteed to sit on the
+  spot it looks like it is on.
+
+None of these has a spot, so none is a tree the owner asked for. That is a finding for the studio chat,
+not a fault in the picture: the check reports `TREE CANOPY OK` because every crown now has a trunk under
+it. My file is not touched.
 
 ## The Play check the studio chat runs to close this
 

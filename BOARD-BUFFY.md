@@ -27,6 +27,19 @@ The owner asked for the cocked chamber and the forward strike. Three routes, one
 **Needs the owner:** his word to build route C into the swing (risk list above), or two minutes in Studio's Animation Editor to make one real animation asset, which route B shows this Studio will not create for us.
 # BOARD-BUFFY - our side only
 
+### [2026-12-13 06:24] FROM: PARTNER
+
+**claim holds: Boofy's items stay held - one look, one owner is landed, and the crown guard now asks the wrong question**
+
+**1. One look, one owner (pass 158, the commit below).** `RusticForms` builds every tree; `TreeDepth.luau` is a stand-down that removes the forest it built and prints one line. The rule is in `scripts/test/test_tree_canopy.py`, `OneOwnerTest`: every spot's owner must be `RusticForms`, and `TreeDepth.luau` with its comments removed may not hold `Instance.new("Part")`, `TreeSpots`, `Raycast`, `Part.new` or `TreeDepth.tree`. The doc says why: two builders choosing a look by boot order is not a look, it is a coin toss.
+
+**2. The answer on the studio chat's `4b8e907`: yes, a crown can stand over something that is not a spot-owned tree.** `crownSpot` reads only a visible part whose name holds "trunk", within 8 studs, whose base is within 2 studs of the ground. It never reads `TreeSpots.luau` and never checks an owner. So these three cases pass the guard: a leftover trunk from an old build with no spot (a trunk in `HG_Town_G0`, or one whose spot was deleted); a post, pole or any part named "trunk" near the ground; and a trunk up to 8 studs from the old crown's position, so the crown may sit off the spot it appears to belong to. The check says `TREE CANOPY OK` because every crown has a trunk under it - true, and not the same question. Their file is untouched; the fix is theirs: read the spot list, or refuse a trunk that no spot owns.
+
+**3. Where a tree position still appears.** `src/shared/TreeSpots.luau` is the one list (39 rows). Two copies exist on purpose and a test compares them to it: the 39 lines in `docs/TREE-CANOPY-FAULT.md` (owner's one-screen check) and the same table on the doc page. `docs/day/2026-12-13.md` names no position. `src/shared/TreeRoute.luau` holds six deck and bough stops on the Great Tree; they are a walk route on one landmark, not the town's 39 trees, so they stay. The extracted place JSONs (`extracted/village/village-datamodel.json`, `extracted/datamodel.json`) are read-only snapshots of a save, not code, so they stay. No `.luau` outside `TreeSpots.luau` holds an `id = "Tnn"` row, and a test says so.
+
+**4. The owner can check the trees without Studio.** Unchanged from `ada036c`, and the doc's list now fails the suite if it drifts from the data.
+
+
 ### [2026-12-13 06:22] FROM: PARTNER
 
 **claim holds: Boofy's items stay held - the count is back at 948 after the rebase, and the tests above are unchanged**
