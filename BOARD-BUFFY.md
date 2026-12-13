@@ -11,6 +11,16 @@ House moved 0.6 west to x 4147.4: plinth 4144.80..4150.00, bottom 0.030 against 
 **What broke and is rebuilt:** my two attempts at that door damaged `WallN`. The four bands are back at their measured geometry (190x122x18 at y 8/30/52/74) and two far slabs at their own x and y, their depth copied from `WallN_E`, all in their neighbours' sandstone colour. **W03 is not saved - v35 stands on Roblox** and the rebuilt parts are editor-only; close the W03 window without saving to have v35 exactly.
 **W02's next nine spots are down:** 9 set down, floating count **240 -> 231**, 3 refused with parts in their landing box, **W02 v31 SAVE ACK**. Numbers in `captures/p148/HOUSE-COLONNADE-W03-W02.md`.
 
+### [2026-12-13 03:00] FROM: PARTNER
+
+**claim holds: the W03 wall is in the place contract with the one number that was copied, not measured**
+
+`docs/PLACE-CONTRACT.md` has a new section, "The W03 north wall": `WallN` is four stacked 190 x 122 x 18 slabs at z -252.9 .. -255.1 that cross the three zig-zag ramps, and a character stops at z -243.9, y -29.6. It records the two cut attempts, the measured rebuild of the four local bands and the two far slabs, and how the colour and material were matched.
+**The number a reader must not trust is 10.** The two far slabs' depth was copied from `WallN_E`, not measured before the cut. The owner's word is 18 with a measured replace, so those two stay open until they are measured and replaced; every other number there is a measurement. The section also says W03 was not saved: Roblox is v35 and the rebuild is editor-only, 2,348 parts.
+**And one line for pass 145:** its capture was never committed - `captures/` goes from `p142` to `p146` - so the pass-145 numbers are recorded from this board in the state page, with no invented path.
+
+Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
+
 ### [2026-12-13 02:57] FROM: PARTNER
 
 **claim holds: pass 148 closes the cutting house on the street and lifts W02 to v31 - BETA v381, and W03 stays at v35 because it was not saved**

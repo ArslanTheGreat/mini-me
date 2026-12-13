@@ -39,6 +39,14 @@ instead of naming one.
 | door-adopt | the same commit | **v332 / v335** (board, 18:52 and 20:03) | none - the check reads the code, not a place |
 | pickaxe-required | `d0c8e13` (pass 137) | no place version recorded | none - feed pass 137 records the Play read: a bare click left the seam at 0 hits |
 
+**One capture was never committed.** Pass 145's seam numbers have no file of their own:
+`captures/p145/FLICKER-ARCHITRAVES-SHOPFRONT.md` was never pushed - `captures/` goes from `p142`
+to `p146` - so those numbers live on `BOARD-BUFFY.md` and in `docs/day/2026-12-13.md` and nowhere
+else. Pass 145: 7 of 9 flicker pairs fixed, the 10 W03 architraves refused as 26.6 to 42.0 above
+any support, and 4 cutting-house seams nudged 0.02 in Edit only. Pass 146 then showed the architrave
+refusal was a ray fault - all 10 sit on columns with 0.018 to 0.104 contact - so the pass-145 number
+for that row is wrong and stays on the board as history, not as a reading.
+
 ## Why these rows
 
 Boofy, 14:55 entry: both travel doors gave 2.9 studs clear where 7.4 is needed, the
@@ -67,6 +75,33 @@ suite.
 The four place rows turned `locked` in pass 136, when the source the place has run since pass 132
 was written back into `src`. The mouth row moved from 7.35 to **7.50**: the lamp that hangs
 over the walk left 7.50 studs of headroom, and the lintel chip above it leaves 8.50.
+
+## The W03 north wall: what was cut, what was rebuilt, and what is uncertain
+
+`WallN` closes the vault's north wall on W03 and it is also what seals the deeper levels from the
+avenue: four stacked slabs, **190 x 122 x 18** each, at x -93..97, z -252.9 .. -255.1, with bottoms
+-53, -31, -9 and 13. They cross the three zig-zag ramps (`Flight1`, `Flight2`, `Flight3`, 25.4
+degrees, z -231 .. -308) between z -244.5 and z -262.5, so a character stops at **z -243.9, y -29.6**.
+
+| what | number | how it was got |
+| --- | --- | --- |
+| the opening the owner may want | 24 wide, 20+ tall through z -253.5 | a design call, not a clean-up: it was **not** cut |
+| first cut attempt | the filter matched the wrong bands | nothing was left changed |
+| second cut attempt | two far wall slabs cut by name | rebuilt, see below |
+| `WallN` x4 | (2, 8, -253.5), (2, 30, -255.1), (2, 52, -252.87), (2, 74, -253.6), each 190 x 122 x 18 | measured before the cut, exact |
+| `WallN` at z -795 | x -12..750, y -250..-70 | x and y from its own pieces |
+| `WallN` at z -1295 | x -240..12, y -250..-70 | x and y from its own pieces |
+| colour and material | 148, 138, 122 Sandstone on the four local bands; 150, 130, 102 on the two far slabs | matched to `WallN1` / `WallN2` and `WallN_E` at their own z |
+
+**The uncertain number is 10.** The two far slabs' **depth of 10** is copied from `WallN_E` at their
+own z. It was not measured before the cut. The owner's word for this wall is **18 with a measured
+replace**, so those two slabs stay uncertain until someone measures them and replaces them; every
+other number above is a measurement.
+
+**W03 was not saved.** The place on Roblox is **v35**; the rebuilt parts exist in the editor only
+(2,348 parts). Closing W03 without saving gives v35 exactly, and that is what stands. So the wall
+numbers above are editor-only as well as partly copied: do not read them as the saved place, and do
+not save W03 until the two far slabs are measured.
 
 ## The cave light, locked by the owner in pass 139
 
