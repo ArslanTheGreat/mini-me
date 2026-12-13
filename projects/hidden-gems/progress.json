@@ -228,7 +228,7 @@
     },
     {
       "title": "Mythical sightings and NPC reactions",
-      "detail": "The LivingWorld already builds and moves the three mythical bodies; the new server module attaches a timed sighting to the existing body \u2014 a 70-stud pillar of light, a ground ring, a Photograph prompt and the player attributes. It never builds a second creature and never destroys the LivingWorld model. A photograph adds a scan, raises MythicalReveal and announces the photographer; the client plays a 2.2-second camera orbit. The Field Guide discovery is the existing LivingWorld codex award at sightRadius. Late joiners get the attributes through PlayerAdded. The HUD shows a gold sighting banner with the biome and a live countdown, moved below the atlas. Regional NPCs react to an active Muse. Research R-010/R-011/R-012. The live tab was probed; the still shows the beam and the existing stag. The built place has the banner and the reveal."
+      "detail": "The LivingWorld already builds and moves the three mythical bodies; the new server module attaches a timed sighting to the existing body — a 70-stud pillar of light, a ground ring, a Photograph prompt and the player attributes. It never builds a second creature and never destroys the LivingWorld model. A photograph adds a scan, raises MythicalReveal and announces the photographer; the client plays a 2.2-second camera orbit. The Field Guide discovery is the existing LivingWorld codex award at sightRadius. Late joiners get the attributes through PlayerAdded. The HUD shows a gold sighting banner with the biome and a live countdown, moved below the atlas. Regional NPCs react to an active Muse. Research R-010/R-011/R-012. The live tab was probed; the still shows the beam and the existing stag. The built place has the banner and the reveal."
     },
     {
       "title": "Muse spotlight and research brain",
@@ -701,7 +701,7 @@
     "Rojo built the place to build/Hidden Gems.rbxlx with the archipelago builder, Future lighting and the seven-vehicle bay.",
     "The v57 static contract and headless spec cover seven disconnected 860-stud islands, the 3,980-stud ocean, an 860-stud Skyreach at Y 330, six vehicles including the level-1 ferry, open-water water/sub spawns, every passenger prompt, walkable beaches, headlands, skerries, the lowered lake, the reef boardwalk/dome and the single warm presentation owner. The headless spec also proves the meadow gate, camp and cairn mapped points land on the built coordinates now that content and landmarks share one scale, and that every island exposes a layout-owned landmark clearance for scatter.",
     "ArchipelagoLayout.validate() rejects overlapping islands, a channel under 120 studs, a dock that overreaches its island, an ocean surface at or above the land and a sky island below Y 250; the headless spec runs the same plan.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 1089 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 1100 Python tests mirrored.",
     "Mythical sighting probe: the new module attached to the existing LivingWorld Aurora at Frost Ridge; the still shows the beam and the stag; the module does not build a second body. The build, strict analyze and 526 tests pass.",
     "Brain: python3 scripts/research_brain.py writes state, report and history; --check passes. MuseSpotlight spec pins the daily rule. The spotlight Muse earns 2 bond points per vein; the HUD shows +2 BOND.",
     "Feel: Sky Manta climb 602; hit sparks at the hit point; saturation 0.20; the Snipe map read is a six-zone valley, not an archipelago.",
@@ -732,8 +732,8 @@
     "Pass 9 (2026-12-10, not published): the camera readback is exact after the StillCamera fix (want and got both (150.0,60.0,235.0), posdiff 0.00, lookdot 1.000), but the captured frame still shows the player view, so the capture path and not the lens is wrong. At shot time FogEnd was 669 studs with the island 1100 studs away, and Workspace.StreamingEnabled was true.",
     "Pass 10 (2026-12-10, not published): the build gate returns ok=true with the new fog, and the DayCycle spec still passes on ordering. An Edit-mode capture from (0,140,430) looking at the origin matched the lens, which proves the capture reads the Studio camera; Edit-mode frames of Ember Isle and of the huts came back empty because that world is runtime-built.",
     "Pass 11 (2026-12-10, not published): moving the character does not aim the player camera. Two attempts, one server teleport and one client PivotTo, both left the camera looking due south (look 0.00,-0.04,1.00) with EmberColumn off screen, so the aim has to come from a real mouse drag because the humanoid turns to face the camera.",
-    "Pass 12 (2026-12-10, not published): the Play capture gate is proven \u2014 readback (30.0,20.0,320.0) against want (30.0,20.0,320.0), posdiff 0.00, dot 1.000, and the frame shows that lens's own view of the hub island and the sea.",
-    "Pass 13 (2026-12-10, not published): two Play stills with exact readbacks \u2014 harbour lens (420,90,250) at dot 1.000 shows sky and sea with no island, and the hut lens (-1453,334,-66) shows sky and a white plateau with no wall. Distance from the harbour pier to the island centre measured at 2260 studs against a fog end of 1800.",
+    "Pass 12 (2026-12-10, not published): the Play capture gate is proven — readback (30.0,20.0,320.0) against want (30.0,20.0,320.0), posdiff 0.00, dot 1.000, and the frame shows that lens's own view of the hub island and the sea.",
+    "Pass 13 (2026-12-10, not published): two Play stills with exact readbacks — harbour lens (420,90,250) at dot 1.000 shows sky and sea with no island, and the hut lens (-1453,334,-66) shows sky and a white plateau with no wall. Distance from the harbour pier to the island centre measured at 2260 studs against a fog end of 1800.",
     "Pass 14 (2026-12-10, not published): the build gate returns ok=true with Ember Isle at (775,373), and in Play the island reported CentreX 775, CentreZ 373, blocks 384. A pier-lens still with an exact readback shows the island as a pale shape at the horizon, not a readable volcano.",
     "Pass 15 (2026-12-10, not published): the build gate is ok=true with the new harbour-side rim and plume. Two harbour stills from 90 and 190 studs of lens height both show haze and a pale horizon wedge with no volcano, and both readbacks match the requested lens exactly.",
     "Pass 16 (2026-12-10, not published): the skiff builds (inspect_build true), its spec is water, and can_spawn is true at pickaxe level 20, but VehicleBay.quick_summon returns false at the pier even nine studs from GaragePad_skiff at (22,-1,314), because the live GaragePad parts come from the archipelago builder and never register in the module's bays table. No boat can be spawned, so the crossing could not be driven.",
@@ -848,7 +848,7 @@
     "pass 101: tree count (1379 vs 102), a close/grove/wide picture of a tree, and the rustle burst (attribute nil)",
     "pass 102: close/grove picture of a tree (close shot is black), and the rustle burst (test character spawns with hp 0)",
     "pass 105: every chibi picture (turnaround, 64 px strip with measured heights, shoulder shot, frame time). Studio Play would not start.",
-    "pass 106: the fixed chibi face, the turnaround, the 64 px strip, the shoulder shot and the frame time \u2014 each push restarts Play and a Play session is longer than one command window",
+    "pass 106: the fixed chibi face, the turnaround, the 64 px strip, the shoulder shot and the frame time — each push restarts Play and a Play session is longer than one command window",
     "pass 107: the chibi face has not been looked at since the rotation fix; the card readability numbers are computed from the plate fractions, not measured in a render",
     "pass 108: the 43 live chibi skin colours were printed from a stale Roster module in Studio (ede showed the old fallback), so the live print must be re-run; the chibi face in captures/p108/chibi-front.jpg is hidden by the stall canopy",
     "pass 109: the Studio copy of Roster is stale, so the live 43-skin print is not proof; the chibi face faults are written down but not yet fixed",
@@ -865,7 +865,7 @@
     "Pass 135: two players at once were not observed (this VM runs one). They cannot differ because Lighting is one server object with no client writers left, but a second client was not seen."
   ],
   "source_hash": "5555b25b578686f7196817d34be6755ebeea129928587cde27315f42fa7d2252",
-  "content_hash": "7720c012f84195018bbcc17bdcc50e236dda17d9dbdd9dd48c889fedf56353ba",
+  "content_hash": "7797d69fa5c668ed8cd5e7950bd537e982b3143c904795d91f2ab563f1a1dcd0",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ]
