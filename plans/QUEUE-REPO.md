@@ -77,6 +77,15 @@ this file does not copy them. This side does not edit `src`: the build side owns
   `test_maintain.py` proves an old feature line and an older check line keep their number.
 - The lock cannot be taken twice: `lock_check.py take --holder NAME` refuses another name and
   refuses a second take by the same one; a stale lock is taken over with a line that says so.
+- Pass 143 on the board: BETA v380 with all four hashes, and the `CreatureLife` spawn bug written in
+  one line so it can be found again. A heading also went to `BOARD-BOOFY.md`, so no board is silent.
+- The owner's bag rule in the page and the test: the bag is `min(340, screenWidth - 24)` (296 at
+  320) and every close button, on every panel, is 100 x 26. Two rows are red on the build side
+  with their real numbers: a fixed 340 with no clamp, and a 44 x 44 HUD close.
+- The failure sort: 5 light tests, 1 HUD light row and 8 missing headings are not this side's; the
+  two bookkeeping failures (claim naming, silent board) are fixed.
+- The state page for 13 Dec with passes 141 to 147, nine place versions and the hash for each - and
+  the finding that `captures/p145/FLICKER-ARCHITRAVES-SHOPFRONT.md` is not on `main` at `2eac75b`.
 
 ## NOW
 
