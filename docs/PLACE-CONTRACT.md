@@ -25,6 +25,11 @@ If the code drifts, the test names the row and the two numbers.
 | door-adopt | adopted | projects/hidden-gems-beta/src/server/TravelDoors.luau | 182 | `buildDoor` must find `Door_<key>`, set `TravelPlaceId` on it, and `Doors.start` must count it as adopted | locked |
 | rift-blades | 2 | projects/hidden-gems-beta/src/server/TravelDoors.luau | 84 | `Cfg.portal.blades`: two blades 180 degrees apart, no swirl; the old three bands are set aside hidden, not deleted | locked |
 | pickaxe-required | pickaxe in hand | projects/hidden-gems-beta/src/server/PhysicalMining.luau | 412 | `PhysicalMining.strike` refuses the swing when no `Tool` with `ToolId == "pickaxe"` is in the character, before `Mine_SwingAt`, `MineStr` or `cracks` | locked |
+| ultimate-cap | 100 | projects/hidden-gems-beta/src/shared/Ultimate.luau | 22 | `Ultimate.CHARGE.cap`: a full charge. A cut pays 12, a fight 8, and `Ultimate.add` stops at the cap | locked |
+| ultimate-cooldown | 45 | projects/hidden-gems-beta/src/shared/Ultimate.luau | 24 | `Ultimate.COOLDOWN`, in seconds, from a fire to the next charge counting again | locked |
+| ultimate-cinematic | 3.50 | projects/hidden-gems-beta/src/shared/Ultimate.luau | 25 | `Ultimate.CINEMATIC`, in seconds; `UltimateCinema.SECONDS` must agree | locked |
+| ultimate-bar | 296 | projects/hidden-gems-beta/src/shared/Ultimate.luau | 27 | `Ultimate.SHOW.width` in px, with height 44 and text 12: the UI contract's panel width at 320 and its touch floor | locked |
+| ultimate-wired | 3 | projects/hidden-gems-beta/src/shared/Ultimate.luau | 140 | the families with `wired = true`: Ember, Tide and Umbra. Verdant, Gale and Radiant are in the contract and say "not wired yet" | locked |
 | locomotion-clips | 5 | projects/hidden-gems-beta/src/shared/LocomotionSet.luau | 44 | `LocomotionSet.ORDER`: idle, walk, run, jump and fall, five R15 clips from one pack | locked |
 | spawn-freeze | no player is a creature | projects/hidden-gems-beta/src/server/CreatureLife.luau | 99 | `belongsToPlayer` is tested in `collect` and again in `prepareRig`, so a player's own rig is never frozen | locked |
 | pickaxe-model | 90558398660798 | projects/hidden-gems-beta/src/shared/PickaxeTiers.luau | 28 | `PickaxeTiers.mesh.asset`, the imported grab3d model every tier draws | locked |
@@ -47,6 +52,11 @@ instead of naming one.
 | door-adopt | the same commit | **v332 / v335** (board, 18:52 and 20:03) | none - the check reads the code, not a place |
 | rift-blades | `0506748` (pass 145) | **v390** (board, 23:10) | none - Play read: both doors have 10 visible parts, 2 blades, no swirl on screen, 36.0 degrees in 2.01 s |
 | pickaxe-required | `d0c8e13` (pass 137) | no place version recorded | none - feed pass 137 records the Play read: a bare click left the seam at 0 hits |
+| ultimate-cap | pass 148, `Ultimate.luau` | **v400** (board, pass 148) | `captures/p148/bar.jpg` is an aerial of the town with no HUD - Play read the bar at 100% after 9 seam breaks, 12 a break |
+| ultimate-cooldown | pass 148 | **v400** | none - Play read: 24 s after an Ember fire the bar label said COOLING DOWN FOR 24 S |
+| ultimate-cinematic | pass 148 | **v400** | none - Play read: `HG_CinemaSeconds` 3.50 (Ember), 3.50 (Tide), 3.54 (Umbra), `HG_CinemaEnd` done, camera Custom before and after |
+| ultimate-bar | pass 148 | **v400** | none - Play read: `HG_UltBar` 296 x 44, Label TextSize 12 |
+| ultimate-wired | pass 148 | **v400** | none - Play read: Ember left 2 seams at `MineStr` = `Hits` 3, Tide lifted the nearest core from Grade 1 to 2, Umbra set `HG_Revealed` on 3 seams |
 
 **One capture was never committed.** Pass 145's seam numbers have no file of their own:
 `captures/p145/FLICKER-ARCHITRAVES-SHOPFRONT.md` was never pushed - `captures/` goes from `p142`
@@ -84,6 +94,38 @@ suite.
 The four place rows turned `locked` in pass 136, when the source the place has run since pass 132
 was written back into `src`. The mouth row moved from 7.35 to **7.50**: the lamp that hangs
 over the walk left 7.50 studs of headroom, and the lintel chip above it leaves 8.50.
+
+## The ultimate contract (pass 148)
+
+Every one of the 43 girls feeds the same module: `Shared/Ultimate`. The card already holds her family, and
+the family decides the final, so a new girl needs no new code. Colour means race: the six families are the
+six colours of `Roster.familyColour`.
+
+| what | rule | number |
+| --- | --- | --- |
+| charge from a cut | one seam that breaks (`Spent` turns true on a seam model) | **12** |
+| charge from a fight | one creature driven off (`HG_Fled` on its model rises) | **8** |
+| cap | a full charge, and the bar reads READY | **100** |
+| how it is earned | the two events above, read from the world; no shop row, no coin, no price path, and no bond bar in the way | - |
+| the moment it fires | the player taps the bar or presses V, the charge is full, and the cooldown has run out | - |
+| what it does | only seam attributes change. No part is built, moved or deleted | - |
+| Ember (Ines Marrow) | Cinder Break: the nearest 3 seams inside 18 studs are left one swing from breaking (`MineStr` = `Hits`) | 3 seams |
+| Tide (Wrenna Pike) | Salt Sweep: the nearest seam's core pays one letter higher (`Grade` I..V) | +1 letter |
+| Umbra (Sable Vane) | Nightglass: seams inside 30 studs are shown for 20 s (`HG_Revealed`), and the nearest is left one swing short | 30 studs / 20 s |
+| Verdant, Gale, Radiant | in the contract, `wired = false`. The bar says FINAL NOT WIRED and nothing fires | - |
+| cooldown | from the fire to the next charge counting again | **45 s** |
+| the cinematic | one shared driver, `UltimateCinema`, any girl can play | **3.5 s** |
+| the HUD | one bar, 296 x 44, BuilderSansBold 12 px, the family's colour; it reads the server's attributes only | 296 px |
+| a phone | the cinematic makes no part and no screen effect: it writes the camera once a frame | 0 parts |
+
+The cinematic keeps the player's own character in frame: the camera looks at the character for the whole
+move, from 13 studs in to 9. It is Scriptable for those 3.5 s and then set back to the type the player had,
+so third person is kept and first person is never locked. Any tap skips it. A death, a respawn or leaving
+stops it, and a watchdog puts the camera back 0.3 s after the move should have ended.
+
+Rows `ultimate-cap`, `ultimate-cooldown`, `ultimate-cinematic`, `ultimate-bar` and `ultimate-wired` are in
+the table above, so a balance pass changes the data in `Ultimate.luau` and the contract test fails if the
+agreed number and the code part.
 
 ## The W03 north wall: what was cut, what was rebuilt, and what is uncertain
 

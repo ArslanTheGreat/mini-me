@@ -1273,6 +1273,13 @@ function Cavern.start()
 		local GirlCards = require(script.Parent:WaitForChild("GirlCards"))
 		GirlCards.start()
 	end)
+	-- pass 148: the ultimates. The contract lives in Shared/Ultimate; this carries it out, after the cards
+	-- so the active girl's family is already known.
+	task.wait()
+	pcall(function()
+		local GirlUltimate = require(script.Parent:WaitForChild("GirlUltimate"))
+		GirlUltimate.start()
+	end)
 	-- pass 58: the whole map. Four batches, after the look so the town is already in the palette.
 	task.wait()
 	pcall(function()

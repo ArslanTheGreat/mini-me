@@ -1,0 +1,81 @@
+# The gem girls' ultimates (pass 148)
+
+One contract, one cinematic, three girls wired. All numbers live in `src/shared/Ultimate.luau`.
+
+## What exists
+
+| file | job |
+|---|---|
+| `shared/Ultimate.luau` | the contract: charge, cap, the moment it fires, what each family does, the cooldown, the HUD text. No Roblox API, so it runs headless |
+| `server/GirlUltimate.luau` | carries the contract out: reads the events, fires, touches seam attributes, sends the cinematic message |
+| `server/UltimateBoot.luau` | a Script that starts the carrier, so the place needs no edit to `VillageCavern` |
+| `client/UltimateCinema.luau` | ONE driver: 3.5 s, character in frame, any tap skips, death stops it, camera type put back |
+| `client/UltimateBar.luau` | ONE bar: 296 x 44, BuilderSansBold 12 px, the family's colour; tap or V to fire |
+
+## Charge, and what pays it
+
+Charge is earned in play and never sold. No shop row, no coin, no price path, and no Robux.
+
+| source | what it is in the world | charge |
+|---|---|---|
+| cut | a seam model's `Spent` turns true | 12 |
+| fight | a creature's `HG_Fled` rises | 8 |
+| cap | - | 100 |
+| cooldown | from a fire to the next charge counting | 45 s |
+
+The first version read the rise in `Cards_bond_<id>`, because a cut and a fight both pay bond. Play showed the
+limit: a girl whose bond is at max cannot fill the bar (Wrenna stopped at 68% after ten cuts). The source was
+moved to the two world events, so a bond at max costs nothing.
+
+A source is read only when a player is within 24 studs of the model that changed, so a cut pays the player who
+made it and not everyone in the mine.
+
+## The three families wired, and the three that wait
+
+| family | girl | the final | what it does |
+|---|---|---|---|
+| Ember | Ines Marrow | Cinder Break | up to 3 seams inside 18 studs are left one swing from breaking (`MineStr` = `Hits`) |
+| Tide | Wrenna Pike | Salt Sweep | the nearest seam's core pays one letter higher (`Grade` I..V) |
+| Umbra | Sable Vane | Nightglass | seams inside 30 studs are shown for 20 s (`HG_Revealed`), nearest left one swing short |
+| Verdant, Gale, Radiant | - | not wired yet | the bar says FINAL NOT WIRED and nothing fires |
+
+Only seam attributes change. No part is built, moved or destroyed. That is why the save shows no part diff.
+
+## The cinematic
+
+- **3.5 s** exactly; the move ends on the first frame past 3.5 s.
+- The camera looks at the player's own character for the whole move, 13 studs in, 9 studs out, about 40 degrees of turn.
+- `CameraType` is `Scriptable` for the move and then set back to the type the player had (`Custom`). Third person is kept; first person is never locked.
+- Any input skips it. A death, a respawn or leaving stops it. A watchdog puts the camera back 0.3 s after the move should end.
+- It makes no part, no image and no screen effect: it writes one CFrame a frame.
+
+## Measured in Play, pass 148 (BETA v400)
+
+```
+Ember:  9 seam breaks -> charge 100, CINDER BREAK; fire -> 2 seams at MineStr = Hits 3
+        HG_CinemaSeconds 3.50, end = done, frames 53, HG_CinemaMs 67, HG_CinemaCost 0.01 ms
+Tide:   charge 100, SALT SWEEP; fire -> nearest core Grade 1 -> 2
+        HG_CinemaSeconds 3.50, end = done, HG_CinemaCost 0.01 ms
+Umbra:  charge 100, NIGHTGLASS; fire -> 3 seams with HG_Revealed set
+        HG_CinemaSeconds 3.54, end = done, HG_CinemaCost 0.01 ms
+bar:    296 x 44, Label TextSize 12; camera Custom before and after every fire
+```
+
+`HG_CinemaMs` is the whole frame (67 ms in this loaded Studio session, 17 ms in an earlier one), so it says
+more about the emulator than the move. `HG_CinemaCost` is the move's own work: **0.01 ms a frame**.
+
+## What is left
+
+- **40 girls** are not wired in effect. Four of six families (Verdant, Gale, Radiant) have no final; 38 girls
+  ride on those three families. The two wired-but-unnamed girls in each family work already, because the
+  family decides the effect: this pass wired 3 girls by naming 3 cards, and 5 more girls share those families
+  and would work the same way.
+- The bar does not hide itself when the bag opens.
+- A tap was not fired in Play, so skipping rests on the code and `test_ultimate`, not on a tap.
+- The charge reads a cut only when the player stands within 24 studs of the seam that broke.
+
+## Side effects of the proof, and how they were put back
+
+Nine seam breaks were made by toggling `Spent` on the three nearest seams three times each, and then put back.
+Four seams near the player were reset to `MineStr` 0, `Grade` I, `Spent` false, and `HG_Revealed` and
+`HG_Ultimatum` were removed, so the mine reads as found.

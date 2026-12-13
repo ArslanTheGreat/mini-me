@@ -200,7 +200,46 @@ SPECIAL = {
     "pickaxe-grip": check_pickaxe_grip,
 }
 
+ULTIMATE = ROOT / "projects" / "hidden-gems-beta" / "src" / "shared" / "Ultimate.luau"
+
+
+def ultimate_number(pattern: str, what: str) -> float:
+    return number(pattern, text(ULTIMATE), what)
+
+
+def ultimate_cap() -> float:
+    return ultimate_number(r"cap = ([0-9]+),", "Ultimate.CHARGE.cap")
+
+
+def ultimate_cooldown() -> float:
+    return ultimate_number(r"Ultimate\.COOLDOWN = ([0-9.]+)", "Ultimate.COOLDOWN")
+
+
+def ultimate_cinematic() -> float:
+    return ultimate_number(r"Ultimate\.CINEMATIC = ([0-9.]+)", "Ultimate.CINEMATIC")
+
+
+def ultimate_bar() -> float:
+    """The bar's width, with the height and the text size held to the UI contract beside it."""
+    source = text(ULTIMATE)
+    height = number(r"\theight = ([0-9]+),", source, "Ultimate.SHOW.height")
+    size = number(r"\ttext = ([0-9]+),", source, "Ultimate.SHOW.text")
+    if (height, size) != (44.0, 12.0):
+        raise AssertionError("Ultimate.SHOW is %s tall at %s px, not 44 at 12" % (height, size))
+    return number(r"\twidth = ([0-9]+),", source, "Ultimate.SHOW.width")
+
+
+def ultimate_wired() -> float:
+    """How many families say `wired = true`."""
+    return float(text(ULTIMATE).count("wired = true"))
+
+
 READERS = {
+    "ultimate-wired": ultimate_wired,
+    "ultimate-cap": ultimate_cap,
+    "ultimate-cooldown": ultimate_cooldown,
+    "ultimate-cinematic": ultimate_cinematic,
+    "ultimate-bar": ultimate_bar,
     "rift-blades": rift_blades,
     "door-clear": door_clear,
     "well-lip": well_lip,

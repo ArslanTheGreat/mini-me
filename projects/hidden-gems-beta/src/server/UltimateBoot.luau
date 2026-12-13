@@ -1,0 +1,18 @@
+--!nonstrict
+-- ServerScriptService/BetaServer/UltimateBoot  [Script]
+-- Pass 148: the one line that starts the ultimates on the server. It is a Script, so it runs on its own
+-- once the place starts, and it waits for the contract and the carrier to arrive. `GirlUltimate.start`
+-- holds a guard, so a second caller (VillageCavern, on the next studio push) does nothing.
+
+local folder = script.Parent
+local ok, GirlUltimate = pcall(function()
+	return require(folder:WaitForChild("GirlUltimate", 60))
+end)
+if not ok or type(GirlUltimate) ~= "table" or type(GirlUltimate.start) ~= "function" then
+	warn("[Ultimate] boot could not load GirlUltimate: " .. tostring(GirlUltimate))
+	return
+end
+local started = GirlUltimate.start()
+if started then
+	print("[Ultimate] boot started the contract")
+end
