@@ -122,8 +122,28 @@ function WalkClip.runPose(p: number)
 	}
 end
 
--- A registered `Animation` from any pose function. The register call is what makes the clip loadable:
--- `LoadAnimation` refuses an empty asset id, so the provider's `rbxasset://` hash is set as the id.
+-- PASS 185: THE POSE TREE. A `Pose` must sit under the `Pose` of its PARENT joint, not flat under the keyframe.
+--   The rig's own joints, read from the character: Root, Waist, Neck, LeftShoulder, LeftElbow, LeftWrist,
+--   RightShoulder, RightElbow, RightWrist, LeftHip, LeftKnee, LeftAnkle and the same on the right. Every one is an
+--   `AnimationConstraint`. Flat poses reached no joint at all, which is why the run drew a column.
+WalkClip.PARENT = {
+	Waist = "Root",
+	Neck = "Waist",
+	LeftShoulder = "Waist",
+	RightShoulder = "Waist",
+	LeftElbow = "LeftShoulder",
+	RightElbow = "RightShoulder",
+	LeftWrist = "LeftElbow",
+	RightWrist = "RightElbow",
+	LeftHip = "Root",
+	RightHip = "Root",
+	LeftKnee = "LeftHip",
+	RightKnee = "RightHip",
+	LeftAnkle = "LeftKnee",
+	RightAnkle = "RightKnee",
+}
+
+-- A registered `Animation` from any pose function, built as a nested tree.
 function WalkClip.build(name: string, seconds: number, keys: number, poseFn)
 	local sequence = Instance.new("KeyframeSequence")
 	sequence.Name = name
@@ -133,12 +153,25 @@ function WalkClip.build(name: string, seconds: number, keys: number, poseFn)
 		local phase = index / keys
 		local key = Instance.new("Keyframe")
 		key.Time = phase * seconds
-		for joint, cframe in pairs(poseFn(phase)) do
+		key.Weight = 1
+		local poses = poseFn(phase)
+		local made = {}
+		local function poseFor(joint)
+			local existing = made[joint]
+			if existing then
+				return existing
+			end
 			local pose = Instance.new("Pose")
 			pose.Name = joint
-			pose.CFrame = cframe
+			pose.CFrame = poses[joint] or CFrame.new()
 			pose.Weight = 1
-			pose.Parent = key
+			local parentName = WalkClip.PARENT[joint]
+			pose.Parent = parentName and poseFor(parentName) or key
+			made[joint] = pose
+			return pose
+		end
+		for joint in pairs(poses) do
+			poseFor(joint)
 		end
 		key.Parent = sequence
 	end

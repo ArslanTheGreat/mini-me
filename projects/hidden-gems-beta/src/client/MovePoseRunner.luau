@@ -50,86 +50,8 @@ MovePoseRunner.TRACKS = {}
 MovePoseRunner.LAST_TRY = {}
 MovePoseRunner.CLIP_NAMES = { "idle", "walk", "run" }
 
-function MovePoseRunner.clips(character)
-	if not character then
-		return nil
-	end
-	-- PASS 179: an EMPTY set is not cached. The first frame after a spawn can run before the rig will load a
-	-- clip, and the old cache then kept the empty table for the life of the character, so nothing ever played.
-	local cached = MovePoseRunner.TRACKS[character]
-	if cached and next(cached) ~= nil then
-		return cached
-	end
-	-- PASS 180: an empty set is retried at most once a second. Retrying every frame reloaded the clips, stopped
-	-- the track that was playing, and left the mixer with a half-faded old track and a new one.
-	local lastTry = MovePoseRunner.LAST_TRY[character]
-	if lastTry and os.clock() - lastTry < 1 then
-		return cached
-	end
-	MovePoseRunner.LAST_TRY[character] = os.clock()
-	local humanoid = character:FindFirstChildOfClass("Humanoid")
-	local animator = humanoid and humanoid:FindFirstChildOfClass("Animator")
-	if not animator then
-		return nil
-	end
-	-- nothing else may be playing when this set starts
-	for _, live in ipairs(animator:GetPlayingAnimationTracks()) do
-		live:Stop(0)
-	end
-	local tracks = {}
-	for _, name in ipairs(MovePoseRunner.CLIP_NAMES) do
-		local animation
-		if name == "walk" then
-			animation = WalkClip.animation()
-		elseif name == "run" then
-			animation = WalkClip.runAnimation()
-		else
-			animation = Instance.new("Animation")
-			animation.Name = "HG_" .. name
-			animation.AnimationId = "rbxassetid://" .. tostring(LocomotionSet.IDS[name])
-		end
-		local ok, track = pcall(function()
-			return animator:LoadAnimation(animation)
-		end)
-		if ok and track and track.Length > 0 then
-			track.Priority = LocomotionSet.PRIORITY[name]
-			track.Looped = true
-			tracks[name] = track
-		end
-	end
-	MovePoseRunner.TRACKS[character] = tracks
-	return tracks
-end
-
--- How many tracks are really playing. One is the only correct answer while the body moves.
-function MovePoseRunner.mixer(character)
-	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	local animator = humanoid and humanoid:FindFirstChildOfClass("Animator")
-	if not animator then
-		return 0, {}
-	end
-	local live = {}
-	for _, track in ipairs(animator:GetPlayingAnimationTracks()) do
-		if track.WeightCurrent > 0.01 then
-			table.insert(live, string.format("%s w%.2f", track.Name, track.WeightCurrent))
-		end
-	end
-	return #live, live
-end
-
-function MovePoseRunner.checkMixer(character)
-	if not character then
-		return 0
-	end
-	local count, names = MovePoseRunner.mixer(character)
-	character:SetAttribute("HG_MixCount", count)
-	MovePoseRunner.lastMix = { count = count, names = names }
-	if count > 1 then
-		warn(string.format("[Move] MIXER FAULT: %d tracks above 0.01 on %s: %s", count, character.Name,
-			table.concat(names, " ; ")))
-	end
-	return count
-end
+-- PASS 186: the old `clips()` loader is gone. It built a SECOND set of tracks beside `trackFor`, and two
+-- sets are what kept a second clip alive at weight 1.00 no matter how the mixer was written.
 
 -- PASS 184: THE STATE OWNS ONE LIVE TRACK, AND THE OTHER IS DESTROYED.
 --   Lowering a weight was not enough: a track can write its own weight back, so `HG_walk_local` and `HG_run_local`
@@ -447,7 +369,12 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- PASS 180: ONE CLIP AT A TIME, AND ONLY ON A CHANGE. Calling the mixer every frame played, stopped and
 	-- weighed the same tracks 60 times a second, and two clips sat at weight 1.00 together. The state is now
 	-- played once, when it changes.
-	local clipState = if speed < MovePoseRunner.QUIET_SPEED then "idle" elseif running then "run" else "walk"
+	-- PASS 185: THE CLIP STATE READS THE BODY'S VELOCITY, NOT THE ONE-FRAME DISTANCE. The distance measure
+	-- stumbles (reads of 8.9, 14.4, 13 and 22.9 in one stride), so at 22.9 studs it could still ask for the walk.
+	-- The velocity is the body's real speed and does not stumble, and the run starts above the walk's own top.
+	local bodySpeed = (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude
+	runner.bodySpeed = bodySpeed
+	local clipState = if speed < MovePoseRunner.QUIET_SPEED then "idle" elseif bodySpeed > MovePose.WALK_SPEED + 1 then "run" else "walk"
 	-- PASS 183: THE MIXER IS WRITTEN EVERY FRAME, NOT ONLY WHEN THE STATE CHANGES. A state that flickers at the
 	-- walk/run boundary used to leave the old track playing; the owner now writes both weights every frame, so
 	-- exactly one clip can be above zero no matter how the speed moves.

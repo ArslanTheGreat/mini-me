@@ -59,8 +59,8 @@ class RunnerWiringTest(unittest.TestCase):
         runner = text(RUNNER)
         self.assertEqual(1, runner.count("animator:LoadAnimation(animation)"),
                          "the runner loads a clip anywhere but the one owner function")
-        self.assertEqual(1, runner.count('animation.AnimationId = "rbxassetid://"'),
-                         "the runner uses an asset in more than one place")
+        self.assertEqual(1, runner.count('LocomotionSet.IDS[state]'),
+                         "the runner uses an asset id in more than one place")
         locomotion = text(SRC / "client" / "Locomotion.luau")
         self.assertNotIn("LoadAnimation", locomotion, "a second script loads a locomotion clip")
 
