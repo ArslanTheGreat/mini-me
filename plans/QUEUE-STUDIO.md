@@ -23,41 +23,48 @@ job; no test rigs counted as proof. The owner's standing rules are one row each 
 | 2026-12-12 | NPC look sweep: the 11 people of BETA in six family palettes at 60/30/10, 11 skin tones, one signature piece each. **11 of 11 at 60%+**, 11 head colours, joints and walk untouched, `Person_walker_one` moves 10.11 studs in 2.5 s. Stills and the dresser data are in the repo | `a0ccba0` |
 | 2026-12-12 | Material library and asset cookbook: one row per material family with the Roblox material, colour range, roughness rule and where it may go, read from 39,077 parts in BETA; then the recipe for a new asset with scale, triangle budget, naming rule, file paths and the one Play check, plus the live list of naming breaks | `91dbe2b` |
 | 2026-12-13 | Pass 147: the cutting house measured on the street and stopped on a 0.4-0.6 cut into the wall east of it (floor gap 0.000, seams change 0.00, 0.6 west gives 0 cuts); W03's Play walk (2,003 parts, 105.8 studs, 0 stalls, headroom 4.60, no column caught); W02's ten worst floating spots set down (15 parts, 15 of 15 at gap -0.000, v30 SAVE ACK). Numbers in `captures/p147/HOUSE-COLONNADE-W02.md` | `7363ac1` |
+| 2026-12-13 | Pass 148: the cutting house moved 0.6 west and closed (plinth 4144.80..4150.00, gap 0.000, 0 cuts, seams unchanged, BETA v381 SAVE ACK, Play walk 163.4 studs and +1.61 onto the bench); W03's plaza stair climbs 31.0 studs both ways so nothing was built, the vault shaft stays sealed, and the `WallN` bands damaged by my own cut are rebuilt (W03 NOT saved, v35 stands); W02's next 9 spots set down (240 -> 231 floating, 3 refused), W02 v31 SAVE ACK. Numbers in `captures/p148/HOUSE-COLONNADE-W03-W02.md` | `f2930d8` |
 | 2026-12-13 | Pass 146: the last 3 flicker pairs closed (12.055/12.050 against 12.070, test 3 → 0); the W03 colonnade measured whole (10 of 10 on `Column_A_W`/`B`/`E_1`, 0 parts added, clearance 41.91); W02's first Play walk (1,841 parts, 166 studs, one stop at z −97.8). BETA v378, SAVE ACK. Numbers in `captures/p146/FLICKER-CUTTING-COLONNADE-W02.md` | `bcf758d` |
 | 2026-12-12 | Portal rifts: both arches in Wellmouth now wear the destination's colour (green-teal to Hollow Lanterns, blue-violet to Lost Meridian, gold back to Wellmouth), the lintel gem takes the same colour, and the 12-stud step reads the nearest player. Proven in Play: 18 deg/s turn, rim 1.20 to 3.00, floor 0.60 to 1.80, 8.00 x 5.60 opening. Stills and the report are in `captures/p141/RIFT.md` | `a0291e6` |
 
 ## NOW
 
-**Pass 147 (W02 v30) set the ten worst W02 spots down, walked the W03 colonnade and measured the
-cutting house on the street.** Numbers: `captures/p147/HOUSE-COLONNADE-W02.md`.
+**Pass 148 closed the cutting house, found W03's way up already built, and set W02's next nine
+spots down.** Numbers: `captures/p148/HOUSE-COLONNADE-W03-W02.md`.
 
-**The cutting house is measured and stopped, waiting on one word.** On the street its plinth bottom
-reads **0.030** against `StreetFloor` **0.030**, gap **0.000**, bench step **1.650**, and its four
-seams read 0.450 / 0.350 / 0.750 / 0.200 — the same as before the drop, **change 0.00**. But at its
-own x the 5.20 plinth cuts 0.4 to 0.6 into the wall east of it (`SideWall`, `BackWall`,
-`CornerPost`, `Foundation`). One 0.6 shift west gives **0 cuts**. That shift is the owner's call.
-**W03 has a real Play walk now:** 2,003 parts, **105.8 studs**, 0 stalls on the route, lowest
-headroom **4.60** at the screen (z −86.8), and **no column caught the player** — Terrain stopped it
-1.26 studs from the body, 2.07 from the nearest column. **W02's ten worst spots are set down:** 15
-decoration parts, 16.5 to 37.7 studs of air gone, **15 of 15** re-measured at gap −0.000, **W02
-v30 SAVE ACK**.
+**The cutting house is closed: BETA v381.** The owner called the 0.6 shift west. In the place's own
+`BetaServer.CuttingHouse` copy the base moved to x **4147.4**, the seat rays to 4147.4, the `+2.0`
+deck fudge came out (`y = best`) and the `Find *` NPC pads are excluded from the seat ray. Measured
+in Edit: plinth **4144.80..4150.00**, bottom **0.030** against `StreetFloor` **0.030**, gap
+**0.000**, 5 of 5 probes on the street, **0 cuts** (4 at x 4148), bench top **1.680**, step
+**1.650**, four seams 0.450 / 0.350 / 0.750 / 0.200 unchanged. Play with the real character: spawn
+runs at **WalkSpeed 18**, **163.4 studs** to the house, 0 route stalls, root **+1.61** onto the
+bench, lowest overhead **4.53**. **BETA v381 SAVE ACK.**
 
-**BETA Play stays with the build chat.** The owner said the spawn bug is `src` and the build chat has
-it; I did not start a BETA Play session this pass, and I stopped two stale sessions that had been
-running for 16.7 hours so Edit work could go ahead.
+**W03's way up exists and works: nothing was built.** The 25-step plaza stair (z -16.6 to -62.2,
+0.14 to -30.00, 1.21 rise / 1.82 run) is climbed both ways in Play: **31.0 studs up**, 302.0 studs
+walked, risers about 1.21, lowest headroom **4.60**, 0 falls.
 
-**The house is one word from done**, and no part of it has been moved: the owner picks the 0.6 cut
-or the 0.6 shift west.
+**W03 is not saved and one thing is open on it.** The deep shaft is sealed by `WallN` (four
+190x122x18 slabs across the zig-zag ramps); a player stops at z -243.9, y -29.6, and a doorway
+there is a design call. My two attempts at that door damaged the wall; the four bands are rebuilt at
+their measured geometry and two far slabs at their own x and y, with depth copied from `WallN_E`.
+The place on Roblox is still **v35**; the rebuilt parts are editor-only.
+
+**W02's next nine spots are down: W02 v31, SAVE ACK.** 9 parts set down, floating count **240 ->
+231**, 3 refused with parts in their landing box. **BETA v381, W02 v31.**
 
 Next, in this order:
 
-1. **The cutting-house shift**, once the owner answers: at x 4147.4 the same seat gives 0 cuts, floor
-gap 0.000. It is one measured move in the place's own `BetaServer.CuttingHouse` copy, no rebuild.
+1. **W03's vault doorway**, if the owner wants the shaft open: one 24-wide cut through `WallN` at
+   z -253.5, opening x +-12 to y -20.5, then one Play round trip to `Landing3` and back.
 2. **The 42 W02 parts with nothing within 40 studs under them** (crystals, root clumps, the spore pod
    at y 162, the `Stem` at y 65.9). Each needs a rock or a layout call before it moves.
-3. **The 5 `CoolWallLamp`s now on the hall floor** of `HG_DeepHall_C`: if they belong on a wall,
+3. **The 3 W02 props refused this pass** - `Rod` at (-44, -13.5, -473.2), `FarLight` at
+   (7.6, -90, -700), `GlowCaps` at (-6.6, -47.6, -510.4) - each has 1-2 parts in its landing box.
+4. **The 5 `CoolWallLamp`s now on the hall floor** of `HG_DeepHall_C`: if they belong on a wall,
    the owner names the wall and they go back up.
-4. **`Architrave_W_7` and `Architrave_E_3` cut 1.34 and 1.48 through `RoofSlab` and `RoofPortal`.**
+5. **`Architrave_W_7` and `Architrave_E_3` cut 1.34 and 1.48 through `RoofSlab` and `RoofPortal`.**
    A 0.02 nudge cannot fix it; it needs a 1.5-stud move or a builder change.
 
 Card work and the bag belong to the build side this pass: do not touch them.
