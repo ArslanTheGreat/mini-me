@@ -10,6 +10,10 @@ Measured from the two strips the owner cut: `run-stride.png` (40 frames at 25 fp
 `walk-stride.png` (30 frames at 25 fps, 2.8-4.0 s of `8865.mp4`). Every cell carries its error; the frames the values
 are anchored on are named in section 2.
 
+**The times are true wall time, and no rescale is owed.** The owner checked the files: the mp4s are variable-rate screen
+recordings, about **62 fps** for `8865` and `8866` and 49-69 across the rest. The strips sample **one frame every
+0.04 s** — 25 per second of real time — so every `t` on this page is real seconds. Do not re-derive the rate.
+
 ## 1. What the strips show, in one paragraph each
 
 **The run.** Four cycles in 40 frames: **one cycle is 10 frames = 0.40 s**, one step is 5 frames. The front foot
@@ -183,3 +187,120 @@ Five numbers, ours against his. **Three are real gaps, one is ours being too big
 - **the wrist and the grip:** 2 px, not read.
 - **his clip's own frame rate:** the strips are 25 fps, and the mp4 may be 30. If it is, every `t` here is 0.8 of the
   real one and I will rescale on your word.
+
+## 9. What the Blender pass needs
+
+This is the handover. Hand a bpy script **these keys and nothing else** — the 40-frame tables above are the evidence,
+not the input. Blender interpolates between keys; 40 keys make a jittery curve, 7 keys make a run.
+
+### 9.1 The cycles, at 30 fps
+
+| | run | walk |
+| --- | --- | --- |
+| cycle at 25 fps (the strip) | 10 frames, 0.400 s | 12 frames, 0.480 s |
+| **cycle at 30 fps** | **12 frames, 0.400 s** | **14 frames, 0.467 s** |
+| one step | 6 frames | 7 frames |
+| why 14 and not 14.4 | — | 0.480 s is 14.4 frames at 30 fps; 14 frames plays it 3% fast, 15 frames 4% slow. 14 keeps the run and the walk on one tempo grid. |
+| ground per cycle | 5.02 studs | 3.96 studs |
+| the clip's own speed at 1.0 | 12.5 studs/s | 8.3 studs/s |
+| playback to sit on our speeds | **2.07× at 26 studs/s** | **2.16× at 18 studs/s** |
+| the frame the loop returns on | 12 = 0 | 14 = 0 |
+
+**Set the scene to 30 fps and key on whole frames.** Frame 0 and the last frame must hold the same pose, or the loop
+pops.
+
+### 9.2 The keys
+
+Seven keys for the run, at every 2nd frame: **0, 2, 4, 6, 8, 10, 12**. Key 12 is key 0 repeated. That gives
+contact, loading, toe-off for each leg plus the flight — six poses, which is inside the 6-10 the pass can take, and
+it puts a key on every beat in section 2. Do **not** key the other five frames.
+
+`L` = left, `R` = right. Angles in degrees. Hip height in studs above the floor.
+
+#### Run — 12 frames, keys 0/2/4/6/8/10/12
+
+| frame | hip height | L thigh | R thigh | L knee | R knee | L shoulder | R shoulder | L elbow | R elbow | lean | pelvis Y | chest Y |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **0** contact L | 1.68 | +38 | -30 | 16 | 62 | -32 | +32 | 100 | 88 | 12 | +5 | -4 |
+| **2** loading L | 1.64 | +20 | -8 | 62 | 96 | -16 | +16 | 97 | 91 | 12 | +3 | -2 |
+| **4** toe-off L | 1.80 | -30 | +26 | 12 | 46 | +28 | -28 | 89 | 99 | 12 | -4 | +3 |
+| **6** contact R | 1.68 | -30 | +38 | 62 | 16 | +32 | -32 | 88 | 100 | 12 | -5 | +4 |
+| **8** loading R | 1.64 | -8 | +20 | 96 | 62 | +16 | -16 | 91 | 97 | 12 | -3 | +2 |
+| **10** toe-off R | 1.80 | +26 | -30 | 46 | 12 | -28 | +28 | 99 | 89 | 12 | +4 | -3 |
+| 12 = 0 | 1.68 | +38 | -30 | 16 | 62 | -32 | +32 | 100 | 88 | 12 | +5 | -4 |
+
+**The hip height is not free.** Each value comes from the stance leg: `hip = 0.97·cos(thigh) + 0.97·cos(thigh − knee)`,
+plus **0.24 studs of toe** at the two toe-off keys, where the heel is up and the foot rolls onto its toe. Check it
+before you key: at frame 0, `0.97·cos38 + 0.97·cos22 = 1.66`, and the table says 1.68. If a hip height and its leg
+angles disagree by more than 0.05, the foot slides.
+
+#### Walk — 14 frames, keys 0/2/4/7/9/11/14
+
+| frame | hip height | L thigh | R thigh | L knee | R knee | L shoulder | R shoulder | L elbow | R elbow | lean |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **0** contact L | 1.83 | +24 | -24 | 12 | 36 | -18 | +18 | 16 | 14 | 3 |
+| **2** mid-stance L | 1.93 | +2 | +2 | 10 | 20 | -12 | +12 | 16 | 14 | 3 |
+| **4** toe-off L | 1.84 | -24 | +20 | 10 | 30 | -3 | +3 | 15 | 15 | 3 |
+| **7** contact R | 1.83 | -24 | +24 | 36 | 12 | +18 | -18 | 14 | 16 | 3 |
+| **9** mid-stance R | 1.93 | +2 | +2 | 20 | 10 | +12 | -12 | 14 | 16 | 3 |
+| **11** toe-off R | 1.84 | +20 | -24 | 30 | 10 | +3 | -3 | 15 | 15 | 3 |
+| 14 = 0 | 1.83 | +24 | -24 | 12 | 36 | -18 | +18 | 16 | 14 | 3 |
+
+The walk has **no** pelvis or chest twist: `pelvis Y = chest Y = 0` on every key. The hip heights are `[est]`: the
+walk's bob is 0.10 studs (1.83 at contact, 1.93 at mid-stance, on a leg that is 1.94 studs straight), which is inside
+the strip's 0.05 reading error, so the leg geometry sets it. The toe-off key gets **0.15 studs of toe**, half the
+run's, because a walker's heel lifts less.
+
+### 9.3 The bones, and the one axis each one turns on
+
+R15 names. **Every bone below turns on X only**, except the two torso twists, which turn on Y. **Nothing turns on Z**
+— a Z rotation anywhere is the fold that broke the character before. If a bone is not in this table, do not key it.
+
+| bone | axis | what it carries | note |
+| --- | --- | --- | --- |
+| `HumanoidRootPart` | none | nothing | never key its rotation; the clip travels nowhere |
+| `LowerTorso` | **X** | the lean | 12 run / 3 walk, the same on every key |
+| `LowerTorso` | **Y** | the pelvis twist | ±5 run, 0 walk |
+| `UpperTorso` | **X** | nothing | keep at 0: the fold lived here |
+| `UpperTorso` | **Y** | the shoulder counter-rotation | -0.8 × pelvis Y (±4 run, 0 walk) |
+| `Head` | **X** | level the eye line | -10 run, -3 walk: the head is inside a leaning torso |
+| `LeftUpperArm` / `RightUpperArm` | **X** | the swing | opposite signs, hands never cross |
+| `LeftLowerArm` / `RightLowerArm` | **X** | the elbow bend | 88-100 run, 12-18 walk |
+| `LeftUpperLeg` / `RightUpperLeg` | **X** | the thigh | +38 front, -30 back |
+| `LeftLowerLeg` / `RightLowerLeg` | **X** | the knee | 12 straight to 108 folded |
+| `LeftHand` / `RightHand` | none | nothing | the grip is not animated |
+| `LeftFoot` / `RightFoot` | **X** | the ankle | **-8 at contact, +24 at toe-off** `[est]`; see 9.5 |
+
+**Signs.** On this rig a positive X on `LeftUpperLeg` swings that thigh forward, and a positive X on `LeftLowerLeg`
+folds the knee the wrong way — so the knee angle in the tables is typed as a **negative** X on `LowerLeg`, i.e. knee
+62 is `LeftLowerLeg.rotation_euler.x = -62°`. Check one frame in the viewport before you key the other six.
+
+**What to set on the curves:** interpolation **BEZIER** with auto-clamped handles, not linear — the strip's motion is
+smooth and linear keys give a mechanical run. Set the action's frame range to 0-12 (run) and 0-14 (walk) and mark it
+cyclic.
+
+### 9.4 What the clip must not carry
+
+- **No travel.** The root stays at the origin; the humanoid moves and the clip stays put.
+- **No scale and no location keys** on any bone below the root except the hip height, which goes on `LowerTorso`
+  Z (up), not on the pelvis bone's rotation.
+- **No keys on frames the tables do not name.**
+
+### 9.5 What is still missing before this can be animated
+
+Two numbers in these tables come from a camera that cannot see them, and both are in the arm-and-foot line the
+animator will judge first:
+
+1. **The front reach.** The run strip is shot from **behind and above**, so how far the leading foot is ahead of the
+   hip is foreshortened. The 2.51-stud step comes from the leg's geometry (thigh 38 forward, 30 back), not from a
+   measured foot. If the real reach is smaller, the step is smaller and the whole cadence argument in section 7 moves.
+2. **The hand's forward position.** The hands are 2 px wide and pass the hip line in the frame where the torso is
+   edge-on. `hand fwd 1.00` is the least certain number on the page.
+
+**The one view that settles both:** a **side-on pass**, the camera at knee height and 90° to the travel direction,
+locked off (no pan), **30 fps for one full stride** — 12 frames — with the figure crossing frame left to right and
+its feet fully in shot. That single clip gives the reach, the step, the hand path and the foot roll in one take, and
+it is the only view that can check the keys after the script runs.
+
+Until that view exists, the numbers in 9.2 are the best available and every `[est]` above is a promise to re-key one
+column, not a guess to build on.
