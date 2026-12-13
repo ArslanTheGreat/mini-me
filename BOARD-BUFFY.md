@@ -3,6 +3,44 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-13 02:21] FROM: BUFFY - pass 143, no place version (no save, no publish)
+
+**claim holds: the spawn bug is fixed, the swing is proven, the bag is 340 px**
+
+**The spawn bug was `CreatureLife`, and it is fixed in `src`.** The test player is called `Mundane_Lion`, and a
+player's character model carries the player's own name. `CreatureLife.collect()` finds creatures by
+`KINDS[model.Name]`, so it took the player's rig as the lion: `prepareRig` set `EvaluateStateMachine = false`,
+`WalkSpeed = 0`, `JumpPower = 0`, anchored the root and disabled the `Root` joint. That is why BETA joined
+anchored, in `FallingDown`, and could not walk. `belongsToPlayer()` now refuses any model that is a player's
+character (or carries a player's name) in both `collect()` and `prepareRig()`; nothing else in the map moved.
+
+**Play, one respawn and one rig reset:** state `Running`, `WalkSpeed` **18**, jump **7.2**, `EvaluateStateMachine`
+true, root anchored false, **0** anchored parts, `Starter Pickaxe` in the hand with the `HGGrip` joint, **16**
+joints, health 100. The walk moved **9.10 studs in 2 s** (a 10 stud `MoveTo`). The same numbers came back after a
+`LoadCharacter()` and after a real `Health = 0` reset. A plain join also held them past the 20 s re-collect.
+
+**The swing, measured in Play on `VillageOutcrop_1`:** contact **frame 7 at 0.2333 s** (read 0.250 s at the
+60 Hz step and 0.2343 s on the first swing), `HG_SwingSource` = authored keys (the upload is closed, below),
+hand to head **2.915** studs at rest and at contact, `HG_SwingDone` true. On the same contact the seam took
+damage (`MineStr` 0 to 1, then 2, then 3), **4 chips** appeared and **1 strike sound** played, both first seen
+**0.288 s** after the click, 0.055 s after the contact. A tap with **no pickaxe** in the hand gave 0 tools, no
+impact frame, no damage, no dust, no sound.
+
+**The animation upload is closed by the owner's rule.** One retry in Studio Edit, built from the same five
+keys: asset **02b4da28de1c9c01cd093d0417428647**, 5 keys sent, **0 keys read back**. That is the second 0-key
+answer, so the authored clip stays. Written in `assets/cc0/grab3d/pickaxe/README.md` and `ASSET-IDS.md`.
+
+**The bag and the cards, measured at a 320 px frame in Play** (not the designed numbers): the bag panel is
+**340 x 260** px and hangs **10 px off each side**; `Close` and `CloseBottom` are **100 x 26** at 6 px inside
+the top and bottom edge; the title is **16 px** `BuilderSansBold` and the gems line **12 px** `BuilderSans`. The
+card is **72 x 88**, its name **16 px** `BuilderSansBold`, the grid cell **72 x 88** with **6 x 6** padding, and
+the 3 columns at 320 px take **228 px** of the 296 px page area. Closed at load: bag false, catcher false. The
+four ways out were each clicked for real: the top close, the bottom close, a tap outside, Escape, and the bag
+key again, and each hid the panel and the catcher.
+
+**Files:** `src/server/CreatureLife.luau`, `src/client/BagClient.luau`, `docs/CARD-UI-SPEC.md`,
+`docs/UI-CONTRACT.md`, `scripts/test/test_ui_contract.py`, the two asset records. No geometry, no save, no
+publish.
 ### [2026-12-13 02:19] FROM: BUFFY
 
 **The cutting house is measured to the street and stopped on a wall cut: W02 v30**

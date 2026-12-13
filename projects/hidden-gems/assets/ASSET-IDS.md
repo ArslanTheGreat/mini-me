@@ -19,6 +19,7 @@ untouched and still pin the v1 files.
 | Pickaxe (grab3d, CC0) | every tier, the imported mesh | `90558398660798` | 5640 | 2026-12-13 | `projects/hidden-gems/assets/cc0/grab3d/pickaxe/pickaxe.glb` |
 | Pickaxe mesh part (the mesh inside it) | the MeshPart in `ReplicatedStorage.ToolMeshes.starter` | `135832411190704` | 5640 | 2026-12-13 | `projects/hidden-gems/assets/cc0/grab3d/pickaxe/pickaxe.glb` |
 | Pickaxe swing (ours) | the tool animation, Action2 | `74454413073147` | 0 | 2026-12-13 | `projects/hidden-gems/assets/original/pickaxe-swing/pickaxe-swing.rbxm` |
+| Pickaxe swing retry (ours) | the one Studio retry the owner allowed; 5 keys sent, 0 read back | `02b4da28de1c9c01cd093d0417428647` | 0 | 2026-12-13 | built in Studio Edit from `Shared/PickaxeClip` |
 
 ## Where each id is used in code
 
@@ -44,8 +45,9 @@ clones the placed part, because a clone keeps its MeshId.
 - The ferry and the forge v2 meshes are placed the same way: by hand in the place, id on record here.
 - The swing animation is a different route: `scripts/roblox_upload_asset.py --asset-type Animation` takes the
   `.rbxm` from `scripts/pickaxe_swing_clip.py`. The asset is Approved but the engine loads it with **0
-  keyframes** (four uploads, two text and two binary, 13 Dec 2026), so `PickaxeSwing` drives the same five keys
-  itself until Roblox returns the content.
+  keyframes** (four uploads, two text and two binary, 13 Dec 2026). The owner allowed one more try through
+  Studio: 5 keys sent, asset **02b4da28de1c9c01cd093d0417428647**, **0 read back** on 13 Dec 2026. That route
+  is closed; `PickaxeSwing` drives the same five keys itself, and the answer is in the pickaxe README.
 
 ## Unrecorded
 

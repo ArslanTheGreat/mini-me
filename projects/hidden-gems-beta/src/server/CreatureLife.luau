@@ -37,6 +37,23 @@ local KINDS = {
 
 local herd = {}
 
+-- Pass 143: a player's character model carries the player's own name, and the test player is called
+-- Mundane_Lion, which is also a creature kind. `collect()` matched it by name, so `prepareRig` treated the
+-- player's rig as a prop: EvaluateStateMachine false, WalkSpeed 0, JumpPower 0, the root anchored and the
+-- Root joint disabled. That is why BETA's player joined anchored, in FallingDown, and could not walk.
+-- A model that belongs to a player is never a creature, whatever its name.
+local function belongsToPlayer(model): boolean
+	if Players:GetPlayerFromCharacter(model) then
+		return true
+	end
+	for _, player in ipairs(Players:GetPlayers()) do
+		if player.Character == model or player.Name == model.Name then
+			return true
+		end
+	end
+	return false
+end
+
 -- A jointed rig cannot be moved by writing the model's pivot: the joints pull it back (measured on the lion:
 -- 0.60 of a 3 stud move, and 0.02 studs in 2 s of Humanoid:MoveTo). So the rig gets one root part, pinned to
 -- its lower torso by an explicit Motor6D in place of the animated `Root` joint, and only that part is moved.
@@ -44,6 +61,10 @@ local function prepareRig(model)
 	local hum = model:FindFirstChildOfClass("Humanoid")
 	local root = model:FindFirstChild("HumanoidRootPart")
 	if not root then
+		return nil
+	end
+	-- Pass 143: asked a second time here, because this is the one function that freezes a rig.
+	if belongsToPlayer(model) then
 		return nil
 	end
 	if hum then
@@ -118,6 +139,9 @@ local function collect()
 	herd = {}
 	for _, model in ipairs(workspace:GetDescendants()) do
 		local kind = model:IsA("Model") and KINDS[model.Name]
+		if kind and belongsToPlayer(model) then
+			kind = nil
+		end
 		if kind then
 			local pivot = model:GetPivot()
 			local root = prepareRig(model)

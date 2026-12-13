@@ -14,6 +14,7 @@ them there; this file does not copy them. Never publish a place version. A save 
 ## DONE
 
 | date | job | hash |
+| 2026-12-13 | Pass 143: the spawn bug is fixed - `CreatureLife` found creatures by `KINDS[model.Name]` and the player's character is named `Mundane_Lion`, so it froze the player's rig (`EvaluateStateMachine` false, `WalkSpeed` 0, `JumpPower` 0, root anchored, `Root` joint disabled). `belongsToPlayer()` now refuses a player's character in `collect()` and `prepareRig()`. Play: after a respawn and after a rig reset, `Running`, `WalkSpeed` 18, jump 7.2, 0 anchored parts, pickaxe in hand, walk 9.10 studs in 2 s. Swing: contact frame 7 at 0.2333 s, damage `MineStr` 0-1-2-3, 4 chips and 1 strike sound at 0.288 s, no pickaxe = nothing. Bag 340 x 260 at 320 px (10 px off each side), two close buttons 100 x 26, four ways out clicked for real. Animation closed: Studio retry asset `02b4da28de1c9c01cd093d0417428647`, 5 keys sent, 0 read back | this pass |
 | 2026-12-13 | Pass 142: the pickaxe is the imported CC0 mesh (asset `90558398660798`, mesh part `135832411190704`, 5,640 tris) cloned from `ReplicatedStorage.ToolMeshes.starter` and fitted 0.857 m -> 3.300 x 0.285 x 2.225 studs, head span 2.225. Held by a `Motor6D` `HGGrip` (RightHand -> Handle, `RightGrip` destroyed, 1 weld removed) with C1 -1.265 = -0.3833 of the length and C0 measured in Play. Swing is one 20-frame clip at 30 fps, keys 0/4/7/12/20, windup 4, strike 3, follow 5, recover 8, contact frame 7 at 0.2333 s, Action2. Four Animation uploads Approved but load 0 keyframes, so the keys are written in `PreSimulation`. Cards/bag/bar to `CARD-UI-SPEC`. Save gate: 21,045 parts, 0 removed, SAVE ACK; the save answered `NotNeeded` | `b5cb28b` |
 | 2026-12-13 | Pass 141: the lion walks on one root part (an explicit `RootDrive` Motor6D in place of the animated `Root` joint, state machine off, only the root written): 18.00 studs of path in 3.0 s, 0 still ticks. The call is one sound that cannot stack, the lantern moths are capped at 6 and the runtime count is printed once. `LightZone_DeepHall` no longer reaches the street (`maxY` -46), so the gate route stays day: client clock 9.04 at brightness 2.30. Saved BETA v369 | `6efe6ba` |
 |---|---|---|
@@ -26,26 +27,22 @@ them there; this file does not copy them. Never publish a place version. A save 
 
 ## NOW
 
-**Owner item 2 is done and pushed** (pass 142 above). The one open piece inside it is the Animation asset: it is
-Approved but the engine loads it with 0 keyframes, so the clip is written by our own module. Retry the upload
-route once - a `KeyframeSequence` saved into the place and uploaded from Studio, not by Open Cloud - and keep
-the fallback if that returns 0 again.
+**The owner's three items are done and pushed** (pass 143 above): the spawn bug is fixed and proven by a
+respawn and a rig reset, the swing is proven on its contact frame, and the bag and cards are to his numbers.
+No place version was made: no save and no publish, as his rules for this pass say.
 
-**The owner's numbers against the spec** is the next thing to settle: `100 x 26` close buttons and a 340 px
-bag on a 320 px screen (his words) against the 44 x 44 and 296 px the spec measures. If he confirms, it is one
-constant in `BagClient.luau` and one row in `docs/UI-CONTRACT.md`.
+**The animation is closed.** One Studio retry returned 0 keyframes again, so the authored clip stays and the
+answer is written in `assets/cc0/grab3d/pickaxe/README.md`. Do not retry the upload.
 
 ## NEXT
 
-1. **The tool animation via Studio**, not Open Cloud: build the `KeyframeSequence` in the place, save, upload
-   from the Animation Editor, then read `GetKeyframeSequenceAsync` for a key count above 0.
-2. **Reconcile `Config.nodes` with the place's 23 ore nodes.** The place count and the code table must agree
+1. **Reconcile `Config.nodes` with the place's 23 ore nodes.** The place count and the code table must agree
    before grade letters can land, and W03 has no node in one of the two lists.
-3. **Triage the 340 `luau-lsp` findings**: 62 `LocalUnused` and 9 `LocalShadow` first, the 248 `TypeError`
+2. **Triage the 340 `luau-lsp` findings**: 62 `LocalUnused` and 9 `LocalShadow` first, the 248 `TypeError`
    last. The command and the counts are in `docs/SKILLS-HUNT.md`.
-4. **Rejoin persistence**: the DataStore path is written and guarded but has never run, because Studio
+3. **Rejoin persistence**: the DataStore path is written and guarded but has never run, because Studio
    refuses API access. Prove it on a published test place, or record why it cannot run.
-5. **Draw calls and triangles**: the honest number is one minute of the owner's phone with the performance
+4. **Draw calls and triangles**: the honest number is one minute of the owner's phone with the performance
    overlay. Until then part count and render memory are what we have.
 
 ## PARKED - chibis, then the mine (owner's word)

@@ -3,13 +3,13 @@
 -- Pass 90: the bag is where the cards and the owner's hoverboard live now. No button sits on the game view
 -- except the bottom row, and the board slot exists only for UserId 12141030203.
 --
--- Pass 142, to docs/CARD-UI-SPEC.md and docs/UI-CONTRACT.md:
---   * the panel is 296 px wide at most (320 minus 12 px each side), with a UIScale under 400 px so the same
---     numbers reach a narrower screen;
---   * the close button is 44 x 44 in the top right corner, 6 px inside the panel edge;
+-- Pass 143, to the owner's word and docs/CARD-UI-SPEC.md:
+--   * the panel is 340 px wide and keeps that width on a 320 px screen, so it hangs 10 px off each side.
+--     There is no UIScale: the owner's number is the width at 320 px;
+--   * both close buttons - one at the top, one at the bottom - are 100 x 26, 6 px inside the panel edge;
 --   * an item name is 16 px BuilderSansBold and its count 12 px BuilderSans under it;
---   * the gems line is 12 px and sits clear of the close button;
---   * four ways out: the close button, a tap outside, Escape, and the bag key again;
+--   * the gems line is 12 px and sits clear of both close buttons;
+--   * four ways out: a close button, a tap outside, Escape, and the bag key again;
 --   * the panel is built hidden and only the bag key shows it.
 
 local Players = game:GetService("Players")
@@ -25,12 +25,16 @@ if not snipe then
 	return "BagClient: no SnipeHud"
 end
 
--- the panel is 296 x 236 px, the close button 44 x 44 at 6 px inside the top right corner, and every row
--- 52 px tall (44 px is the floor), all from docs/CARD-UI-SPEC.md
+-- the panel is 340 x 260 px, both close buttons are 100 x 26 at 6 px inside a corner, and every row is
+-- 52 px tall (44 px is the floor), all from the owner's word of 13 Dec 2026 and docs/CARD-UI-SPEC.md
+
+local PANEL_W = 340
+local PANEL_H = 260
+local CLOSE_W = 100
+local CLOSE_H = 26
 
 local panel = nil
 local catcher = nil -- pass 138: the full-screen button behind the panel that closes it on an outside tap
-local scale = nil -- pass 142: the UIScale that shrinks the panel on a screen under 400 px
 local refreshGems = nil -- set when the panel is built, called on every open so the list is never stale
 
 local function slot(parent, y, label, note, action)
@@ -80,22 +84,6 @@ local function slot(parent, y, label, note, action)
 	return b
 end
 
--- The panel is drawn at 296 px and shrunk with a UIScale on a screen under 400 px, so the same numbers reach
--- a 320 px phone and a tablet.
-local function fitScale()
-	if not (panel and scale) then
-		return
-	end
-	local camera = workspace.CurrentCamera
-	local viewport = camera and camera.ViewportSize or Vector2.new(320, 568)
-	local room = viewport.X - 24
-	if viewport.X < 400 then
-		scale.Scale = math.clamp(room / 296, 0.5, 1)
-	else
-		scale.Scale = 1
-	end
-end
-
 local function closeBag()
 	if panel then
 		panel.Visible = false
@@ -108,7 +96,6 @@ end
 
 local function open()
 	if panel then
-		fitScale()
 		panel.Visible = true
 		if catcher then
 			catcher.Visible = true
@@ -138,7 +125,7 @@ local function open()
 	panel.Name = "HG_Bag"
 	panel.AnchorPoint = Vector2.new(0.5, 0.5)
 	panel.Position = UDim2.fromScale(0.5, 0.5)
-	panel.Size = UDim2.fromOffset(296, 236)
+	panel.Size = UDim2.fromOffset(PANEL_W, PANEL_H)
 	panel.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
 	panel.Parent = snipe
 	-- Pass 138: the panel is built hidden. The boot read below fills the gem counts while it stays closed,
@@ -151,14 +138,10 @@ local function open()
 	st.Color = Color3.fromRGB(186, 146, 84)
 	st.Parent = panel
 
-	scale = Instance.new("UIScale")
-	scale.Parent = panel
-	fitScale()
-
 	local title = Instance.new("TextLabel")
 	title.BackgroundTransparency = 1
 	title.Position = UDim2.fromOffset(14, 8)
-	title.Size = UDim2.new(1, -70, 0, 24)
+	title.Size = UDim2.new(1, -160, 0, 24)
 	title.Font = Enum.Font.BuilderSansBold
 	title.TextSize = 16
 	title.TextScaled = false
@@ -239,23 +222,28 @@ local function open()
 		end)
 	end
 
-	-- the close button: 44 x 44, top right, 6 px inside the panel edge, and it never sits over a row
-	-- 296 - 6 - 44 px across, 6 px down: the top right corner, inside the panel edge
-	local close = Instance.new("TextButton")
-	close.Name = "Close"
-	close.Position = UDim2.fromOffset(246, 6)
-	close.Size = UDim2.fromOffset(44, 44)
-	close.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
-	close.Font = Enum.Font.BuilderSansBold
-	close.TextSize = 12
-	close.TextScaled = false
-	close.TextColor3 = Color3.fromRGB(245, 241, 230)
-	close.Text = "CLOSE"
-	close.Parent = panel
-	local cc = Instance.new("UICorner")
-	cc.CornerRadius = UDim.new(0, 8)
-	cc.Parent = close
-	close.Activated:Connect(closeBag)
+	-- the two close buttons: 100 x 26 each, 6 px inside the panel edge, one at the top right and one at the
+	-- bottom right. 340 - 6 - 100 px across, 6 px down and 260 - 6 - 26 px down.
+	local function closeButton(name: string, y: number): TextButton
+		local b = Instance.new("TextButton")
+		b.Name = name
+		b.Position = UDim2.fromOffset(PANEL_W - 6 - CLOSE_W, y)
+		b.Size = UDim2.fromOffset(CLOSE_W, CLOSE_H)
+		b.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
+		b.Font = Enum.Font.BuilderSansBold
+		b.TextSize = 12
+		b.TextScaled = false
+		b.TextColor3 = Color3.fromRGB(245, 241, 230)
+		b.Text = "CLOSE"
+		b.Parent = panel
+		local cc = Instance.new("UICorner")
+		cc.CornerRadius = UDim.new(0, 8)
+		cc.Parent = b
+		b.Activated:Connect(closeBag)
+		return b
+	end
+	local close = closeButton("Close", 6)
+	closeButton("CloseBottom", PANEL_H - 6 - CLOSE_H)
 	catcher.Activated:Connect(closeBag)
 
 	-- Escape closes the bag too, and the bag key is the only thing that opens it

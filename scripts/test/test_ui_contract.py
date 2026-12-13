@@ -18,7 +18,11 @@ LAYOUT = BETA / "shared" / "HudLayout.luau"
 
 SCREEN = (320, 568)
 MARGIN = 12
-MAX_PANEL = SCREEN[0] - MARGIN * 2
+MAX_PANEL = SCREEN[0] - MARGIN * 2  # every panel but the bag
+BAG_WIDTH = 340  # the owner's word of 13 Dec 2026: 340 px on a 320 px screen, 10 px off each side
+BAG_OVERHANG = (BAG_WIDTH - SCREEN[0]) / 2
+BAG_CLOSE = (100, 26)  # both bag close buttons, top and bottom
+BAG_INSET = 6
 MIN_TOUCH = 44
 MIN_TEXT = 12
 MIN_GAP = 4
@@ -86,19 +90,22 @@ def bottom_row() -> float:
 
 
 def bag_panel() -> float:
-    return numbers(r"^\tpanel\.Size = UDim2\.fromOffset\(([0-9.]+), ([0-9.]+)\)", text(BAG), "bag width")[0]
+    return bag_parts()[0]
 
 
 def check_bag_width() -> tuple[bool, str]:
     live = bag_panel()
-    return live <= MAX_PANEL, "%.0f px wide on a %d px screen (max %d px)" % (live, SCREEN[0], MAX_PANEL)
+    hang = (live - SCREEN[0]) / 2
+    ok = live == BAG_WIDTH and hang == BAG_OVERHANG
+    return ok, "%.0f px wide on a %d px screen, %.0f px off each side (agreed %d and %.0f)" % (
+        live, SCREEN[0], hang, BAG_WIDTH, BAG_OVERHANG)
 
 
 def check_bag_scale() -> tuple[bool, str]:
     source = text(BAG)
-    scaled = 'Instance.new("UIScale")' in source and re.search(r"<\s*400\b", source) is not None
-    return scaled, ("a UIScale shrinks the panel under 400 px" if scaled
-                    else "no UIScale in the bag: the 340 px width is fixed")
+    scaled = 'Instance.new("UIScale")' in source
+    return not scaled, ("no UIScale in the bag: the 340 px width is fixed" if not scaled
+                        else "a UIScale still shrinks the bag on a narrow screen")
 
 
 def check_hud_width() -> tuple[bool, str]:
@@ -117,17 +124,46 @@ def close_check(source: str, owner: str):
     return run
 
 
+def bag_parts() -> tuple[float, float, float, float]:
+    """PANEL_W, PANEL_H, CLOSE_W, CLOSE_H, read from BagClient."""
+    source = text(BAG)
+    return tuple(numbers(r"^local %s = ([0-9.]+)$" % name, source, name)[0]
+                 for name in ("PANEL_W", "PANEL_H", "CLOSE_W", "CLOSE_H"))  # type: ignore[return-value]
+
+
+def check_bag_close() -> tuple[bool, str]:
+    panel_w, _, width, height = bag_parts()
+    top = re.search(r'local close = closeButton\("Close", ([0-9]+)\)', text(BAG))
+    inside = panel_w - BAG_INSET - width >= 0
+    ok = (width, height) == BAG_CLOSE and top is not None and int(top.group(1)) == BAG_INSET and inside
+    return ok, "top close %.0f x %.0f px at %d px inside a %.0f px panel (agreed %d x %d)" % (
+        width, height, BAG_INSET, panel_w, BAG_CLOSE[0], BAG_CLOSE[1])
+
+
+def check_bag_close_bottom() -> tuple[bool, str]:
+    _, panel_h, width, height = bag_parts()
+    built = re.search(r'closeButton\("CloseBottom", PANEL_H - 6 - CLOSE_H\)', text(BAG))
+    bottom_y = panel_h - BAG_INSET - height
+    gap = panel_h - (bottom_y + height)
+    ok = (built is not None and (width, height) == BAG_CLOSE and gap == BAG_INSET)
+    return ok, "bottom close at y %.0f, %.0f px above the bottom edge of a %.0f px panel" % (
+        bottom_y, gap, panel_h)
+
+
 def check_tap_targets() -> tuple[bool, str]:
     small = []
     for path in (BAG, BUTTONS):
         for name, width, height in text_buttons(text(path)):
+            # the owner's word: the two bag close buttons are 100 x 26, not 44 x 44
+            if path == BAG and name in ("Close", "CloseBottom"):
+                continue
             known = [value for value in (width, height) if value is not None]
             if not known:
                 continue
             short = min(known)
             if short < MIN_TOUCH:
                 small.append("%s %s %.0f px" % (path.name, name, short))
-    return not small, ("; ".join(small) if small else "every TextButton is %d px or wider" % MIN_TOUCH)
+    return not small, ("; ".join(small) if small else "every other TextButton is %d px or wider" % MIN_TOUCH)
 
 
 def check_row_height() -> tuple[bool, str]:
@@ -146,29 +182,32 @@ def check_fonts() -> tuple[bool, str]:
 
 
 def check_close_clear() -> tuple[bool, str]:
-    """Pass 142: the close button is in the top right corner, so the gems line is measured against it
-    from the top of the panel: the line's top must sit at least 4 px under the button's bottom."""
+    """The gems line sits clear of both close buttons: 4 px under the top one, 4 px above the bottom one."""
     source = text(BAG)
-    panel_w, _ = numbers(r"^\tpanel\.Size = UDim2\.fromOffset\(([0-9.]+), ([0-9.]+)\)", source, "bag size")
+    panel_w, panel_h, close_w, close_h = bag_parts()
     line_x, line_y = numbers(r"^\tgemsLine\.Position = UDim2\.fromOffset\(([0-9.]+), ([0-9.]+)\)",
                              source, "GemsLine position")
-    close_x, close_y = numbers(r"^\tclose\.Position = UDim2\.fromOffset\(([0-9.]+), ([0-9.]+)\)",
-                               source, "close position")
-    close_w, close_h = size_of(source, "close")
-    close_bottom = close_y + close_h
-    gap = line_y - close_bottom
-    inside = close_x + close_w <= panel_w
-    ok = gap >= MIN_GAP and inside and line_x < close_x
-    return ok, ("GemsLine top %.0f px, close bottom %.0f px, gap %.0f px (min %d px), "
-                "close right edge %.0f px inside a %.0f px panel" % (
-                    line_y, close_bottom, gap, MIN_GAP, close_x + close_w, panel_w))
+    line_inset, line_h = numbers(r"^\tgemsLine\.Size = UDim2\.new\(1, (-?[0-9.]+), 0, ([0-9.]+)\)",
+                                 source, "GemsLine size")
+    line_w = panel_w + line_inset
+    top_bottom = BAG_INSET + close_h
+    bottom_top = panel_h - BAG_INSET - close_h
+    top_gap = line_y - top_bottom
+    bottom_gap = bottom_top - (line_y + line_h)
+    right_edge = panel_w - BAG_INSET
+    ok = top_gap >= MIN_GAP and bottom_gap >= MIN_GAP and line_x + line_w <= right_edge
+    return ok, ("gems line %.0f..%.0f px, top close ends %.0f, bottom close starts %.0f, gaps %.0f and %.0f px "
+                "(min %d px), right edge %.0f px inside a %.0f px panel" % (
+                    line_y, line_y + line_h, top_bottom, bottom_top, top_gap, bottom_gap, MIN_GAP,
+                    line_x + line_w, panel_w))
 
 
 def check_exit_close() -> tuple[bool, str]:
     """Pass 142: the close button calls closeBag(), and closeBag() is what hides the panel."""
     source = text(BAG)
     hides = re.search(r"local function closeBag\(\)\s*\n\tif panel then\s*\n\t\tpanel\.Visible = false", source)
-    wired = re.search(r"close\.Activated:Connect\((?:closeBag|function\(\))", source)
+    # both close buttons are built by closeButton(), and that builder wires the one handler
+    wired = re.search(r"b\.Activated:Connect\((?:closeBag|function\(\))", source)
     return bool(hides and wired), ("close.Activated calls closeBag(), which hides the panel"
                                    if hides and wired else "close.Activated does not hide the panel")
 
@@ -227,7 +266,8 @@ CHECKS = {
     "bag-panel-width": check_bag_width,
     "bag-panel-scale": check_bag_scale,
     "hud-panel-width": check_hud_width,
-    "bag-close": close_check(text(BAG), "close"),
+    "bag-close": check_bag_close,
+    "bag-close-bottom": check_bag_close_bottom,
     "hud-close": close_check(text(BUTTONS), "close"),
     "tap-targets": check_tap_targets,
     "hud-row-height": check_row_height,

@@ -100,12 +100,17 @@ the town, so on a card it says "one of many", not "rare".
 
 | property | value |
 |---|---|
-| panel | **296** px wide maximum (320 minus 12 each side), `UIScale` under 400 px |
-| close button | **44 x 44**, top-right, 6 px inside the panel edge |
+| panel | **340** px wide, and it keeps 340 px on a 320 px screen, so it hangs **10 px off each side**. No `UIScale` |
+| close buttons | **100 x 26**, one at the top right and one at the bottom right, each 6 px inside the panel edge |
 | row text | 16 px `BuilderSansBold` for an item name, 12 px `BuilderSans` for its count |
 | row height | **44** px minimum |
-| the gems line | 12 px, at least 4 px clear of the close button |
-| ways out | close button, tap outside, Escape, the bag key again |
+| the gems line | 12 px, at least 4 px clear of both close buttons |
+| ways out | a close button, tap outside, Escape, the bag key again |
+
+The owner's word of 13 Dec 2026 set the bag and the close button: 340 px and **100 x 26**, not
+296 px and 44 x 44. 44 px is the floor for a grid slot a thumb taps and for the bottom bar, never
+for the close button. The measured overhang at 320 px is 10 px each side; that is the number the
+owner asked for, not a fault to fix.
 
 ## 7. Contrast
 
@@ -129,7 +134,8 @@ not on contrast - do not "fix" it with a brighter colour.
 5. No gold on any card.
 6. The bar is 5 buttons, 44 px, 6 px gap, 12 px margin, label 12 px with the count at 14 px above it.
 7. One real phone-width screenshot at 320 px, in `captures/`, with the card at 1:1 next to a tape
-   measure of the text height.
+   measure of the text height. The bag is 340 px wide there, 10 px off each side, with a 100 x 26
+   close button at the top and another at the bottom.
 
 ## 9. Where this lands in the contract
 

@@ -26,6 +26,22 @@ The pickaxe the player holds from pass 142. Imported, not modelled.
 
 A script cannot write `MeshPart.MeshId` here ("lacking capability NotAccessible"), which is why step 3 exists.
 
+## The swing animation: answered, do not retry
+
+The swing is our own clip, `Shared/PickaxeClip` in `projects/hidden-gems-beta/src`: five keys at 30 fps
+(0, 4, 7, 12, 20), the contact on frame 7 (0.2333 s), played at `Action2`.
+
+It was uploaded as Animation asset **74454413073147** and read back with **0 keyframes**. The owner
+asked for exactly one more try through Studio, and then a stop. On 13 Dec 2026 the retry was built
+in Studio Edit and registered with `KeyframeSequenceProvider:RegisterKeyframeSequence`: 5 keyframes
+sent, asset **02b4da28de1c9c01cd093d0417428647**, **0 keyframes read back** by
+`GetKeyframeSequenceAsync`. That is the second 0-key answer, so the upload route is closed.
+
+**The answer: keep the authored clip and drive it directly.** `PickaxeSwing` writes the same five
+keys into `RightShoulder`, `RightElbow` and `Waist` in `PreSimulation` when the track comes back
+empty, on the same 30 fps clock, and the contact frame is the same. Do not spend another hour on
+an upload. `HG_SwingSource` on the character says which writer ran.
+
 ## Fallbacks, if this asset ever has to be replaced
 
 - Quaternius Stone Pickaxe on poly.pizza (CC0).
