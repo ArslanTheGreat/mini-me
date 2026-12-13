@@ -9,10 +9,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import render_card  # noqa: E402
+try:
+    import render_card  # noqa: E402
+except ImportError:  # Pillow is the only import here that a bare machine can lack
+    render_card = None
 
 
 class CardRender(unittest.TestCase):
+    def setUp(self) -> None:
+        if render_card is None:
+            self.skipTest("Pillow is not installed: pip install Pillow, or run bash scripts/setup_host.sh")
+
     def test_320_px_text_is_at_least_nine_pixels(self) -> None:
         row = render_card.render(320)
         for key in ("name", "pill", "line"):

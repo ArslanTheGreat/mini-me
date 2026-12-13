@@ -201,7 +201,8 @@ class ShapesCrownTest(unittest.TestCase):
         block = between(source, "local function crownSpots", "\nend\n")
         self.assertIn('FindFirstChild("HG_TreeSpots")', block, "the spot folder is not read")
         self.assertIn('GetAttribute("HG_TreeSpot")', block, "a part that is not a spot is read as one")
-        self.assertIn("spotTrunk(spot.Name)", block, "the crown is not bound to the spot's own trunk")
+        self.assertIn("spotTrunk(spot.Name, spot.Position)", block,
+                      "the crown is not bound to the spot's own trunk and place")
         self.assertIn("bare += 1", block, "a spot with no trunk is not counted and not skipped")
 
     def test_the_old_balls_build_no_crown(self) -> None:

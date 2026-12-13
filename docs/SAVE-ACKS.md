@@ -1,0 +1,16 @@
+# SAVE ACK - every save the repo records
+
+One row per place save. `scripts/day_page.py` reads this table, and the day page must name the
+newest version here or `scripts/test/test_day_page.py` fails and names both numbers. A pass that
+saves a place adds its row in the same push, then runs `python3 scripts/day_page.py --write`.
+
+A save with no repo hash keeps `-` in the commit cell, and the row says in words where the record
+came from. Never invent a hash to fill the cell.
+
+| date | place | version | commit | gate | what changed |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-13 | BETA | v442 | `e5e010f` | saved, nothing removed | the blocky body is in the place and proven on the spawn deck; four p171 pictures in `captures/p161` |
+| 2026-12-13 | BETA | v439 | - | 123 of 123 at v435 | the studio chat's save after the gate; the owner's word is the record and no repo hash holds this save |
+| 2026-12-13 | BETA | v435 | `a0c95b3` | 123 of 123 | the first save after the full deploy gate: the air and 37 crowns are in the place |
+| 2026-12-13 | Hollow Lanterns W02 | v41 | `e685df8` | pass 153 | six ore nodes reachable, the same 4-stud creature rule |
+| 2026-12-13 | Lost Meridian W03 | v42 | `e685df8` | pass 153 | the same ore reach and the same 4-stud rule, proved in Play |

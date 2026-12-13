@@ -47,7 +47,10 @@ class HudCurrencyIcons(unittest.TestCase):
         self.assertEqual((manifest["width"], manifest["height"]), (128, 32))
 
     def test_atlas_png_matches_the_manifest(self) -> None:
-        from PIL import Image
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest("Pillow is not installed: pip install Pillow, or run bash scripts/setup_host.sh")
 
         with Image.open(ATLAS) as img:
             self.assertEqual(img.size, (128, 32))

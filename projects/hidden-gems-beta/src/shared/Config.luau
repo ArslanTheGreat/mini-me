@@ -9,17 +9,6 @@ local Config = {}
 
 Config.version = 'canon-0.1'
 
--- One body for every player: the blocky R15 character from the owner's clips. Server/BlockyBody sets the face,
--- the hip height and the hand grip, and switches the player's own avatar off. false gives the owner his avatar
--- back. docs/BLOCKY-BODY.md is the note on what this changes on screen.
-Config.BLOCKY_BODY = true
-Config.body = {
-	-- Read off the shipped R15 rig: the Studio file ships HipHeight = 2. 1.35 comes from an old thread and is not
-	-- this rig. CONFIRM this number on the real rig in the place before the body art is locked.
-	hipHeight = 2.0,
-	faceTexture = 'rbxasset://textures/face.png',
-}
-
 -- Rarity is a tier 1..5 and a grade I..V. No band names.
 Config.tierWeights = { 50, 27, 14, 7, 2 }
 Config.gradeWeights = { 40, 30, 18, 9, 3 }
