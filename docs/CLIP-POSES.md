@@ -14,6 +14,10 @@ seraph swing is **1.0 to 1.2 s** (37 frames in the first range, 25 in the second
 is **0.667 s** (20 frames at 30 fps, contact on frame 7) because that is the owner's own spec, repeated in his
 words after a longer retime was tried and taken out. The numbers are his call, not the tool's.
 
+## Frame rate of the owner's clips
+
+The owner's mp4s are variable-rate screen recordings, about **62 fps** for `8865` and `8866` and **49 to 69** across the rest, so every strip we cut samples **one frame per 0.04 s of real time** (25 fps) and no table is rescaled to the file's own rate.
+
 ## Run it
 
 Plain Python 3 and nothing else: no numpy, no PIL, no pip step. PGM, PPM and PNG frames are read by

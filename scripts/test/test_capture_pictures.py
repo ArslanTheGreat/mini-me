@@ -76,8 +76,10 @@ def clip_faults(captures: dict[str, list[str]], first: int = FIRST_PASS,
         if excused and number >= OWED_FROM:
             continue
         if not any(pathlib.Path(file).suffix.lower() in CLIPS for file in captures[name]):
-            found.append("captures/%s changes an animation but names no clip: a still is not enough, "
-                         "anything that moves needs a clip in the pass folder" % name)
+            owed = ("%s owed it by %s, and that window has closed" % (OWED_OWNER, OWED_BY)
+                    if number >= OWED_FROM else "no window covers this pass")
+            found.append("captures/%s changes an animation but names no clip: %s; a still is not "
+                         "enough, so put the clip in the pass folder" % (name, owed))
     return found
 
 
@@ -117,7 +119,11 @@ class CapturePictures(unittest.TestCase):
                          "inside the window every recorder pass is excused")
         after = clip_faults(live, today=datetime.date(2026, 12, 14))
         self.assertEqual(2, len(after), after)
-        self.assertTrue(all("no clip" in line for line in after), after)
+        for line in after:
+            self.assertIn("no clip", line)
+            self.assertIn("build chat", line, "the message must name the chat that owes the clip")
+            self.assertIn(OWED_BY, line, "the message must name the day the window closes")
+            self.assertIn("captures/p1", line, "the message must name the pass")
         self.assertEqual(1, len(clip_faults({"p172": ["run-1.jpg"]}, today=datetime.date(2026, 12, 13))),
                          "a pass before the window is never excused")
 

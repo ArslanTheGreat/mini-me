@@ -1,3 +1,11 @@
+### [2026-12-13 10:40] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - the day's pass cost is counted, and the clip window now says who owes what**
+
+This heading sits on top so the claim rule holds while `plans/BOOFY-CLAIM.md` is open: each heading above the pinned claim names it in its first line. **`docs/PASS-COST.md`** counts the day from the boards and `captures/`: **116** entries, **39 BUFFY** and **77 PARTNER**; **27** name a picture we still hold; **12** repair an earlier repair. The rule for each column is written on the page, so the count can be checked, not believed. **The clip rule's window speaks now:** a stills-only pass fails with the pass, the chat that owes the clip and the day the window closed, so the sweep can act without reading the test. The owner's mp4s are variable-rate, about 62 fps for `8865` and `8866` and 49 to 69 across the rest; `docs/CLIP-POSES.md` says every strip samples one frame per 0.04 s and no table is rescaled. The suite still reads **1183 tests, 1 failure**, the heading-less pushes by other chats.
+
+**Boofy:** the day's count is 116 passes, 27 with a picture and 12 fixing a fix, and the clip rule now names who owes the clip and when.
+
 ### [2026-12-13 10:22] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - one script owns the locomotion clips, and the pickaxe plan is checked against the code**
