@@ -2,8 +2,8 @@
   "project": "Hidden Gems",
   "tagline": "An original mining-and-collection adventure across seven island biomes, a continuous deep ocean, a volcano forge, a floating sky island and a three-tier descent.",
   "build_version": 60,
-  "place_version": 356,
-  "updated": "2026-12-12",
+  "place_version": 373,
+  "updated": "2026-12-13",
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
@@ -625,7 +625,7 @@
     "Rojo built the place to build/Hidden Gems.rbxlx with the archipelago builder, Future lighting and the seven-vehicle bay.",
     "The v57 static contract and headless spec cover seven disconnected 860-stud islands, the 3,980-stud ocean, an 860-stud Skyreach at Y 330, six vehicles including the level-1 ferry, open-water water/sub spawns, every passenger prompt, walkable beaches, headlands, skerries, the lowered lake, the reef boardwalk/dome and the single warm presentation owner. The headless spec also proves the meadow gate, camp and cairn mapped points land on the built coordinates now that content and landmarks share one scale, and that every island exposes a layout-owned landmark clearance for scatter.",
     "ArchipelagoLayout.validate() rejects overlapping islands, a channel under 120 studs, a dock that overreaches its island, an ocean surface at or above the land and a sky island below Y 250; the headless spec runs the same plan.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 781 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 851 Python tests mirrored.",
     "Mythical sighting probe: the new module attached to the existing LivingWorld Aurora at Frost Ridge; the still shows the beam and the stag; the module does not build a second body. The build, strict analyze and 526 tests pass.",
     "Brain: python3 scripts/research_brain.py writes state, report and history; --check passes. MuseSpotlight spec pins the daily rule. The spotlight Muse earns 2 bond points per vein; the HUD shows +2 BOND.",
     "Feel: Sky Manta climb 602; hit sparks at the hit point; saturation 0.20; the Snipe map read is a six-zone valley, not an archipelago.",
@@ -789,5 +789,5 @@
     "Pass 135: two players at once were not observed (this VM runs one). They cannot differ because Lighting is one server object with no client writers left, but a second client was not seen."
   ],
   "source_hash": "843add16e184b024be0317a0e9a9e45203eb3cf13c2d85c2cdbccaf0bac1f112",
-  "content_hash": "108291b76cee4fd4483d7b0b7bbff44ce640969d2624564fd679d19d0af66485"
+  "content_hash": "a82eb209bafd394359c4a7b41800d335ad0e7fb3033fecc3db55445a487bc6ad"
 }
