@@ -125,6 +125,21 @@ class GoodRunTest(unittest.TestCase):
             self.assertEqual(len(restored), 1, "the shot values must be put back exactly once")
             self.assertEqual(bridge.calls[-1][0], "edit", "the stage comes down last")
 
+    def test_the_shot_values_carry_no_placeholder(self) -> None:
+        # a placeholder inside a placeholder (FLASH_S inside FLASH_SIZE) once shipped as "2.4IZE" and read as a
+        # Luau error, so every name is spelled out and every substitution is checked
+        bridge = FakeBridge()
+        with tempfile.TemporaryDirectory() as tmp:
+            with contextlib.redirect_stdout(quiet()):
+                juice_shots.main([], bridge_factory=lambda: bridge, out_dir=Path(tmp) / "shots")
+        sent = [c for kind, c in bridge.calls if kind == "client" and "shot values on" in c]
+        self.assertEqual(len(sent), 1)
+        code = sent[0]
+        for value in ("3.0", "2.4", "3.2", "3.5", "4.0"):
+            self.assertIn(value, code)
+        for wrong in ("FLASH", "NUMBER_", "BANNER_", "TRAIL_L", "AURA_B"):
+            self.assertNotIn(wrong, code, wrong + " was left in the shot values")
+
     def test_the_waits_are_read_from_the_clip(self) -> None:
         times = juice_shots.clip_times()
         self.assertEqual(times["fps"], 30)

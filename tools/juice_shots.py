@@ -48,17 +48,17 @@ CAPTURE_LAG = 0.45
 
 PAD = (4420.0, 11.0, 700.0)          # flat ground away from the town, the pad centre sits 0.5 above it
 FACE = (4420.0, 14.2, 699.2)         # the middle of the cut face the player swings at
-PLAYER = (4420.0, 15.4, 703.4)       # the character's root, 4.2 studs in front of the face
+PLAYER = (4421.8, 15.2, 702.6)       # the character's root, 3.6 studs in front of the face and to its right
 SUN = 14                             # clock time: the sun is high and behind every camera below
 
 # name, camera position, look-at position
 CAMERAS = [
-    ("trail", (4423.8, 14.6, 705.6), (4420.0, 14.4, 700.2)),
-    ("flash", (4420.0, 14.6, 706.2), (4420.0, 14.4, 699.4)),
-    ("number", (4420.0, 15.3, 706.4), (4420.0, 15.0, 699.4)),
-    ("crit", (4419.4, 15.5, 706.6), (4420.0, 15.1, 699.4)),
-    ("banner", (4420.0, 16.2, 708.6), (4420.0, 15.8, 699.4)),
-    ("aura", (4423.0, 15.4, 705.2), (4421.2, 15.0, 703.6)),
+    ("trail", (4416.2, 15.6, 706.2), (4419.8, 15.0, 702.8)),
+    ("flash", (4414.8, 15.4, 704.8), (4420.0, 14.6, 699.6)),
+    ("number", (4414.8, 15.7, 704.8), (4420.0, 14.9, 699.6)),
+    ("crit", (4414.4, 15.9, 705.2), (4420.0, 15.1, 699.6)),
+    ("banner", (4415.4, 16.8, 706.8), (4420.0, 15.8, 699.6)),
+    ("aura", (4424.0, 15.6, 704.6), (4422.2, 15.2, 703.0)),
 ]
 
 # a share of the clip's length after the contact, per picture; the clip owns the seconds
@@ -174,23 +174,38 @@ if nodes then nodes:Destroy() end
 return "teardown ok"'''
 
 PLACE_PLAYER = '''local plr = game:GetService("Players"):GetPlayers()[1]
-local char = plr and plr.Character
+local char = plr and (plr.Character or plr.CharacterAdded:Wait())
 local hum = char and char:FindFirstChildOfClass("Humanoid")
 if not hum then return "no character" end
-local bp = plr:FindFirstChildOfClass("Backpack")
-local tool = nil
-if bp then
-	for _, c in ipairs(bp:GetChildren()) do
-		if c:IsA("Tool") and string.find(c.Name, "Pickaxe") then tool = c break end
-	end
-end
-if tool then hum:EquipTool(tool) end
-task.wait(0.6)
 char.HumanoidRootPart.CFrame = CFrame.lookAt(Vector3.new(PLAYER_X, PLAYER_Y, PLAYER_Z), Vector3.new(FACE_X, FACE_Y, FACE_Z))
 plr:SetAttribute("BETA_Pick", 3)
 workspace:SetAttribute("HG_TestHook", true)
-task.wait(0.7)
-return string.format("player at %.2f,%.2f,%.2f", char.HumanoidRootPart.Position.X, char.HumanoidRootPart.Position.Y, char.HumanoidRootPart.Position.Z)'''
+task.wait(1.0)
+local tool = char:FindFirstChildOfClass("Tool")
+if not tool then
+	local bp = plr:FindFirstChildOfClass("Backpack")
+	if bp then
+		for _, c in ipairs(bp:GetChildren()) do
+			if c:IsA("Tool") and string.find(c.Name, "Pickaxe") then tool = c break end
+		end
+		if not tool then tool = bp:FindFirstChildOfClass("Tool") end
+	end
+end
+if not tool then return "no pickaxe in the bag" end
+if not char:FindFirstChildOfClass("Tool") then hum:EquipTool(tool) task.wait(1.0) end
+-- one more equip cycle, so a client script reloaded after the tool already sat in the hand still sees the tool
+local held = char:FindFirstChildOfClass("Tool")
+if held then
+	hum:UnequipTools()
+	task.wait(0.5)
+	hum:EquipTool(held)
+	task.wait(1.0)
+end
+char.HumanoidRootPart.CFrame = CFrame.lookAt(Vector3.new(PLAYER_X, PLAYER_Y, PLAYER_Z), Vector3.new(FACE_X, FACE_Y, FACE_Z))
+task.wait(0.8)
+local now = char:FindFirstChildOfClass("Tool")
+local root = char.HumanoidRootPart.Position
+return string.format("player at %.2f,%.2f,%.2f holding %s", root.X, root.Y, root.Z, tostring(now and now.Name))'''
 
 SWING = '''local ev = game:GetService("ReplicatedStorage"):FindFirstChild("HG_SwingTest")
 if not ev then return "no swing hook" end
@@ -204,19 +219,19 @@ return "camera"'''
 
 APPLY_SHOT_VALUES = '''local Juice = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("PickaxeJuice"))
 local c = Juice.CONFIG
-c.flashSeconds = FLASH_S
+c.flashSeconds = FLASH_SECONDS
 c.flashSize = FLASH_SIZE
-c.numberSeconds = NUMBER_S
-c.bannerSeconds = BANNER_S
+c.numberSeconds = NUMBER_SECONDS
+c.bannerSeconds = BANNER_SECONDS
 workspace:SetAttribute("HG_ShotValue", true)
 local ch = game:GetService("Players").LocalPlayer.Character
 local t = ch and ch:FindFirstChildOfClass("Tool")
 local h = t and t:FindFirstChild("Handle")
 local tr = h and h:FindFirstChild("HG_Slash")
-if tr then tr.Lifetime = TRAIL_S end
+if tr then tr.Lifetime = TRAIL_LIFETIME end
 local a = h and h:FindFirstChild("HG_Aura")
-if a then a.Brightness = AURA_B end
-return string.format("shot values on: trail %.1f s, flash %.1f s at %.1f, number %.1f s, banner %.1f s, aura %.1f",
+if a then a.Brightness = AURA_BRIGHTNESS end
+return string.format("shot values on: trail %s, flash %.1f s at %.1f, number %.1f s, banner %.1f s, aura %s",
 	tostring(tr and tr.Lifetime), c.flashSeconds, c.flashSize, c.numberSeconds, c.bannerSeconds, tostring(a and a.Brightness))'''
 
 RESTORE_VALUES = '''local Juice = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("PickaxeJuice"))
@@ -229,7 +244,7 @@ workspace:SetAttribute("HG_ShotValue", false)
 local ch = game:GetService("Players").LocalPlayer.Character
 local t = ch and ch:FindFirstChildOfClass("Tool")
 local h = t and t:FindFirstChild("Handle")
-local tr = h and h:FindFirstChild("Slash")
+local tr = h and h:FindFirstChild("HG_Slash")
 if tr then tr.Lifetime = 0.2 end
 local a = h and h:FindFirstChild("HG_Aura")
 if a then a.Brightness = 0.4 end
@@ -357,6 +372,20 @@ return "both pushed"'''
     return bridge.edit(make)
 
 
+def wait_for_play(bridge, log=print, limit: float = 120.0, step: float = 5.0) -> str:
+    """Play takes a few seconds to stand up. Wait for the client to answer, bounded, then give up clearly."""
+    waited = 0.0
+    while waited <= limit:
+        try:
+            bridge.client('return "awake"')
+            log(f"play up after {waited:.0f} s")
+            return "up"
+        except Exception:  # noqa: BLE001 - the client datamodel is simply not there yet
+            bridge.sleep(step)
+            waited += step
+    raise SetupFailed(f"play did not come up in {limit:.0f} s")
+
+
 def reload_client(bridge) -> str:
     """Fresh CONFIG and fresh connections on the running player, so a restarted server cannot leave it deaf."""
     _, client = load_scripts()
@@ -405,9 +434,9 @@ def run(bridge, out_dir: Path = OUT, log=print) -> dict:
     placed = PLACE_PLAYER.replace("PLAYER_X", str(PLAYER[0])).replace("PLAYER_Y", str(PLAYER[1])).replace("PLAYER_Z", str(PLAYER[2]))
     placed = placed.replace("FACE_X", str(FACE[0])).replace("FACE_Y", str(FACE[1])).replace("FACE_Z", str(FACE[2]))
     values = APPLY_SHOT_VALUES
-    values = values.replace("FLASH_S", str(SHOT_VALUES["flashSeconds"])).replace("FLASH_SIZE", str(SHOT_VALUES["flashSize"]))
-    values = values.replace("NUMBER_S", str(SHOT_VALUES["numberSeconds"])).replace("BANNER_S", str(SHOT_VALUES["bannerSeconds"]))
-    values = values.replace("TRAIL_S", str(SHOT_VALUES["trailLifetime"])).replace("AURA_B", str(SHOT_VALUES["auraBrightness"]))
+    values = values.replace("FLASH_SIZE", str(SHOT_VALUES["flashSize"])).replace("FLASH_SECONDS", str(SHOT_VALUES["flashSeconds"]))
+    values = values.replace("NUMBER_SECONDS", str(SHOT_VALUES["numberSeconds"])).replace("BANNER_SECONDS", str(SHOT_VALUES["bannerSeconds"]))
+    values = values.replace("TRAIL_LIFETIME", str(SHOT_VALUES["trailLifetime"])).replace("AURA_BRIGHTNESS", str(SHOT_VALUES["auraBrightness"]))
 
     def shoot(name: str, camera, look) -> None:
         try:
@@ -438,7 +467,8 @@ def run(bridge, out_dir: Path = OUT, log=print) -> dict:
             raise SetupFailed(str(answer)[:120])
         summary["scripts"] = ensure_scripts(bridge)
         bridge.start_play()
-        bridge.sleep(PLAY_SECONDS)
+        bridge.sleep(8.0)
+        wait_for_play(bridge, log)
         log(reload_client(bridge)[:60])
         bridge.sleep(1.5)
         log(bridge.server(placed)[:60])
@@ -463,6 +493,7 @@ def run(bridge, out_dir: Path = OUT, log=print) -> dict:
     finally:
         try:
             log(str(bridge.client(RESTORE_VALUES))[:60])
+            log(str(reload_client(bridge))[:60] + " (real profile back on the handle)")
         except Exception as exc:  # noqa: BLE001
             log("restore failed on the running game: " + str(exc)[:60])
         try:
@@ -511,7 +542,10 @@ def main(argv=None, bridge_factory=Bridge, out_dir: Path = OUT) -> int:
     try:
         summary = run(bridge, out_dir)
     except SetupFailed as exc:
-        print(f"stage failed: {exc}")
+        print(f"setup failed: {exc}")
+        return 2
+    except Exception as exc:  # noqa: BLE001 - one line, not a traceback: the stage was torn down already
+        print(f"run failed: {str(exc)[:400]}")
         return 2
     print_summary(summary)
     return 1 if summary["failed"] else 0
