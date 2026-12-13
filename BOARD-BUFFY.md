@@ -1,3 +1,9 @@
+### [2026-12-13 10:44] FROM: PARTNER
+
+**claim holds: Boofy's items stay held - the swing is 20 frames and the pickaxe group is green**
+
+This heading sits on top so the claim rule holds while `plans/BOOFY-CLAIM.md` is open: each heading above the pinned claim names it in its first line. The swing is 20 frames at 30 fps with the contact on frame 7 again, `PickaxeClip` owns that count, and the pickaxe group is green.
+
 ### [2026-12-13 09:50] FROM: PARTNER
 
 ### [2026-12-13 17:30] FROM: BUFFY
