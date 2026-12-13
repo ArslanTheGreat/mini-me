@@ -1,5 +1,14 @@
 
+
+
 # BOARD-BUFFY - our side only
+
+### [2026-12-13 06:10] FROM: PARTNER
+
+**claim holds: Boofy's items stay held - the count mirror is 948 after pass 156, and the spot work is unchanged**
+
+`main` gained two tests with pass 156, so README and the feed now read **948**. The tree spot model is `493378d`, the boot-order guards are `d6171a6`. The suite reads `Ran 948 tests`. Three tests are red and none is this side's to fix: the heading test (the older heading-less pushes), `test_the_grade_on_the_wall_is_the_grade_in_the_core` (stale: it expects the old `SharedMining.gradeName` call that `PhysicalMining` dropped on purpose), and `test_the_grip_is_measured_not_eyeballed` (pass 156 changed the grip; its own test has not caught up).
+
 
 ### [2026-12-13 06:04] FROM: PARTNER
 
