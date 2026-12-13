@@ -45,17 +45,29 @@ before anyone places it. It is not a Roblox store asset and it does not change t
 the rule is still Roblox first, and this file is taken because the owner named it and because the
 store pickaxe ships as a `Tool` with three scripts instead of a mesh with a clean clip.
 
-| asset | source | licence | the numbers | taken |
+| asset | source | licence | the numbers | placed |
 |---|---|---|---|---|
-| Pickaxe, stylised: curved steel head, honey wood handle, leather grip, gold ring | [grab3d.com/models/tools/pickaxe](https://grab3d.com/models/tools/pickaxe), part of the Cozy Adventure Kit | **CC0 1.0**, public domain, no attribution, no account; stated on the model page and on [grab3d.com/license](https://grab3d.com/license) | **5,640 triangles**, 2K textures, **514 KB GLB**; other formats FBX 987 KB, BLEND 464 KB, USDZ 895 KB, OBJ 531 KB | PARTNER, 2026-12-13; direct file [pickaxe.glb](https://grab3d.com/dl/pickaxe/pickaxe.glb) |
+| Pickaxe, stylised: curved steel head, honey wood handle, leather grip, gold ring | [grab3d.com/models/tools/pickaxe](https://grab3d.com/models/tools/pickaxe), part of the Cozy Adventure Kit | **CC0 1.0**, public domain, no attribution, no account; stated on the model page and on [grab3d.com/license](https://grab3d.com/license) | **5,640 triangles**, 2K textures, **526,068 bytes GLB**, sha256 `4d4934af2674233f166d2ebbbdd43626e9677f2da9ba426a3e551fd51282b3ff`; other formats FBX 987 KB, BLEND 464 KB, USDZ 895 KB, OBJ 531 KB | **BUFFY**, build pass 142, `b5cb28b` |
 
-**Not placed yet.** Nothing has been imported into Studio, so its scale in studs, its grip and its
-triangle count inside the place are not proven. The build side takes it for the grip and a real
-swing clip; the pass that puts it in the hand moves it into `docs/PROOF-CONTRACT.md` with a Play
-reading. 5,640 triangles is under the 8,000 budget in `docs/ASSET-COOKBOOK.md`.
+**Its asset id.** Model **90558398660798** (Approved, upload record in
+`projects/hidden-gems/assets/cc0/grab3d/pickaxe/upload.json`), and the MeshPart inside it
+**135832411190704**, which is `ReplicatedStorage.ToolMeshes.starter` in the place. The file is
+`projects/hidden-gems/assets/cc0/grab3d/pickaxe/pickaxe.glb`, with the full sha256 in that folder's
+`README.md`.
 
-**What to keep.** The licence line, the triangle count and the file size stay with every copy. A
-copy without them is an asset nobody can clear later.
+**Recorded first, then placed.** It went into this page at `b7dc2eb` and into the place at
+`b5cb28b`, in that order, which is the owner's rule: no asset is placed that is not in the register
+first.
+
+**What Play proved.** The MeshPart measured 0.857 x 0.074 x 0.578 m loaded and was scaled x3.85 to
+**3.300 x 0.285 x 2.225 studs**, so the head spans 2.225 studs. The grip is a `Motor6D` with C1
+**-1.265, 0, 0**, the handle upright in the fist (handle X dot world up 0.999), and hand-to-head is
+**2.915 studs at rest and 2.915 at contact**, so the joint holds the tool through the swing. Its
+save answered `NotNeeded`, so it adds no place version of its own. 5,640 triangles is under the
+8,000 budget in `docs/ASSET-COOKBOOK.md`.
+
+**What to keep.** The licence line, the sha256, the asset id and the triangle count stay with every
+copy. A copy without them is an asset nobody can clear later.
 
 ## Two candidates for two rows that need a second look
 
