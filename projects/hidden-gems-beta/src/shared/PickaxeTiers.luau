@@ -37,13 +37,34 @@ PickaxeTiers.mesh = {
 -- stay where they are.
 local MESH = PickaxeTiers.mesh
 
-PickaxeTiers.tiers = {
-	{ key = "starter", pick = 1, name = "Starter Pickaxe", mesh = MESH.asset, meshPart = MESH.meshPart, template = MESH.template, tris = MESH.triangles, glb = MESH.glb },
-	{ key = "steel", pick = 2, name = "Steel Pickaxe", mesh = MESH.asset, meshPart = MESH.meshPart, template = MESH.template, tris = MESH.triangles, glb = MESH.glb },
-	{ key = "titanium", pick = 3, name = "Titanium Pickaxe", mesh = MESH.asset, meshPart = MESH.meshPart, template = MESH.template, tris = MESH.triangles, glb = MESH.glb },
-	{ key = "obsidian", pick = 4, name = "Obsidian Pickaxe", mesh = MESH.asset, meshPart = MESH.meshPart, template = MESH.template, tris = MESH.triangles, glb = MESH.glb },
-	{ key = "void", pick = 5, name = "Void-Forged Pickaxe", mesh = MESH.asset, meshPart = MESH.meshPart, template = MESH.template, tris = MESH.triangles, glb = MESH.glb },
-}
+-- Pass 165: the tiers are the ladder, row for row. Eight rows now (wood to uranium), because the owner's guide
+-- clip sells eight; the five old names are gone. Every row still draws the one imported mesh until the owner sends
+-- the new models, and `borrow` records which of the five owned meshes a tier means.
+local Ladder = require(script.Parent:WaitForChild("PickaxeLadder"))
+
+PickaxeTiers.ladder = Ladder
+PickaxeTiers.MAX_TIER = Ladder.MAX_TIER
+
+PickaxeTiers.tiers = {}
+for i, row in ipairs(Ladder.rows) do
+	PickaxeTiers.tiers[i] = {
+		key = row.key,
+		pick = i,
+		name = row.name,
+		mesh = MESH.asset,
+		meshPart = MESH.meshPart,
+		template = MESH.template,
+		tris = MESH.triangles,
+		glb = MESH.glb,
+		-- the ladder's own numbers, so nothing writes a price or a glow twice
+		price = row.price,
+		glimmer = row.glimmer,
+		speed = math.min(Ladder.MAX_SPEED, row.speed),
+		glow = row.glow,
+		borrow = row.borrow,
+		borrowMesh = Ladder.OWNED_MESHES[row.borrow],
+	}
+end
 
 -- The imported GLB is 0.857 m long and arrives at 1 unit = 1 stud, so it must be measured after the mesh loads
 -- and scaled to read in a third-person hand: 3.3 studs on the longest axis, a head span of about 2.2 studs. The

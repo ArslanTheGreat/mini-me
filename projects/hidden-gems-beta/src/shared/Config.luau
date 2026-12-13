@@ -3,6 +3,8 @@
 -- The vision leaves weights, level curves, Lumen values and depth gates open.
 -- Change a value here; no other file should hold a magic number.
 
+local PickaxeLadder = require(script.Parent.PickaxeLadder)
+
 local Config = {}
 
 Config.version = 'canon-0.1'
@@ -194,14 +196,9 @@ Config.economy = {
 	glimmerPerSeamCut = 3,
 	-- ORE-DROPS.md: CUT takes 2 s to cut a core into money.
 	cutHoldSeconds = 2.0,
-	-- PROPOSED: pick prices in the Relic Market. Tier 1 is the free starter pick.
-	pickPrice = {
-		[1] = { shards = 0, glimmer = 0 },
-		[2] = { shards = 250, glimmer = 20 },
-		[3] = { shards = 900, glimmer = 60 },
-		[4] = { shards = 2400, glimmer = 160 },
-		[5] = { shards = 6000, glimmer = 400 },
-	},
+	-- Pick prices in the Relic Market, read from Shared/PickaxeLadder: 1 wood is free, 8 uranium is the top.
+	-- The ladder is the truth; a price is edited there, not here.
+	pickPrice = PickaxeLadder.prices(),
 	-- PROPOSED: job pay at the guild board, per job. Shards now, Glimmer for the longer ones.
 	jobPay = {
 		starter = { shards = 40, glimmer = 0 },

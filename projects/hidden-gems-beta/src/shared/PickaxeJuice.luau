@@ -12,12 +12,13 @@
 --   The swing is `Shared/PickaxeClip`: 20 frames at 30 fps, contact at frame 7. The trail is on for frames 0
 --   to 12 (0 to 0.4000 s) and off after that, so it never draws while the pickaxe is idle, walking or down.
 --
--- THE FIVE TIERS WE HAVE
---   starter, steel, titanium, obsidian, void. The guide clip sells a longer ladder (wood up to uranium); this
---   place has five, and a sixth row is one line in PROFILES plus one row in PickaxeTiers.tiers. The glow
---   colours are the same five the trail already used in MineLifeClient, so nothing shifts under the player.
+-- THE LADDER
+--   Pass 165: the eight rungs from the owner's guide clip - wood, stone, copper, iron, gold, crystal, obsidian,
+--   uranium - live in `Shared/PickaxeLadder`, and this file builds its profiles from them. It holds no tier name,
+--   price or glow colour of its own, so the trail and the forge cannot drift apart.
 
 local PickaxeClip = require(script.Parent:WaitForChild("PickaxeClip"))
+local PickaxeLadder = require(script.Parent:WaitForChild("PickaxeLadder"))
 
 local PickaxeJuice = {}
 
@@ -69,16 +70,24 @@ PickaxeJuice.CONFIG = {
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the
 -- head, `trailLife` is how long the ribbon stays behind the head, `aura` is the PointLight brightness in hand.
-PickaxeJuice.PROFILES = {
-	starter = { key = "starter", name = "Starter Pickaxe", glow = Color3.fromRGB(228, 178, 106), trailWidth = 1.00, trailLife = 0.18, aura = 0.25 },
-	steel = { key = "steel", name = "Steel Pickaxe", glow = Color3.fromRGB(138, 206, 120), trailWidth = 1.10, trailLife = 0.20, aura = 0.32 },
-	titanium = { key = "titanium", name = "Titanium Pickaxe", glow = Color3.fromRGB(78, 224, 230), trailWidth = 1.20, trailLife = 0.22, aura = 0.40 },
-	obsidian = { key = "obsidian", name = "Obsidian Pickaxe", glow = Color3.fromRGB(176, 132, 242), trailWidth = 1.35, trailLife = 0.26, aura = 0.50 },
-	void = { key = "void", name = "Void-Forged Pickaxe", glow = Color3.fromRGB(255, 255, 255), trailWidth = 1.50, trailLife = 0.30, aura = 0.60 },
-}
+-- Pass 165: one row per rung of the ladder, built from `PickaxeLadder`, so a glow colour or a name is written in
+-- one file. The trail numbers climb across the ladder from the first rung to the last: width 1.00 to 1.50, life
+-- 0.18 to 0.30 s, aura 0.25 to 0.60 - the same numbers the old void row carried at the top.
+PickaxeJuice.PROFILES = {}
+for i, row in ipairs(PickaxeLadder.rows) do
+	local k = if #PickaxeLadder.rows > 1 then (i - 1) / (#PickaxeLadder.rows - 1) else 1
+	PickaxeJuice.PROFILES[row.key] = {
+		key = row.key,
+		name = row.name,
+		glow = Color3.fromRGB(row.glow[1], row.glow[2], row.glow[3]),
+		trailWidth = 1.00 + 0.50 * k,
+		trailLife = 0.18 + 0.12 * k,
+		aura = 0.25 + 0.35 * k,
+	}
+end
 
--- the order `BETA_Pick` counts in: 1 starter, 5 void
-PickaxeJuice.ORDER = { "starter", "steel", "titanium", "obsidian", "void" }
+-- the order `BETA_Pick` counts in: 1 wood, 8 uranium, read from the ladder
+PickaxeJuice.ORDER = PickaxeLadder.order()
 
 function PickaxeJuice.on(name: string): boolean
 	if not PickaxeJuice.CONFIG.enabled then

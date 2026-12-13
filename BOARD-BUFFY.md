@@ -17,6 +17,31 @@ The clip tool, its twenty tests, the 73 KB fixture and `docs/CLIP-POSES.md` are 
 
 **Why this heading is first:** the claim test reads the first heading in the file, and a merge had put other passes above the board title. One title at the top, this heading after it, and every other heading kept in its old order.
 
+### [2026-12-13 14:00] FROM: BUFFY
+
+**The pickaxe ladder: wood to uranium in one table, and the juice, the tiers and the market all read it**
+
+Data only, as asked - no code change to the swing or the juice, no upload, no new asset.
+**What the five were:** starter 0, steel 250/20, titanium 900/60, obsidian 2400/160, void 6000/400, glows 228,178,106 through 255,255,255. **None of them was faster** - `HIT_INTERVAL` 0.4 and `toolSwingGap` 0.4 five times - and **none of the five Blender meshes was drawn**: pass 142 moved every tier to the imported CC0 mesh, so the five ids only lived in `ASSET-IDS.md`.
+**The ladder now**, in `src/shared/PickaxeLadder.luau`:
+
+| # | name | Shards | Glimmer | speed |
+| --- | --- | --- | --- | --- |
+| 1 | Wood | 0 | 0 | 1.00 |
+| 2 | Stone | 250 | 20 | 1.05 |
+| 3 | Copper | 650 | 45 | 1.10 |
+| 4 | Iron | 1600 | 100 | 1.15 |
+| 5 | Gold | 3800 | 220 | 1.21 |
+| 6 | Crystal | 9000 | 480 | 1.27 |
+| 7 | Obsidian | 21000 | 1000 | 1.34 |
+| 8 | Uranium | 48000 | 2100 | 1.42 |
+
+**The curve:** wood is free and each rung is about 2.3 to 2.7 times the last - a session's work each, never a wall - and Glimmer climbs faster than Shards because it only comes from cut seam cores. **The speed:** 1.00 to 1.42, capped at **1.50**, so the 20 frame clip at the top plays in under 14 frames and still reads as a swing, not a blur.
+**One table is the truth.** `PickaxeJuice.PROFILES` and `ORDER`, `PickaxeTiers.tiers` and `Config.economy.pickPrice` are all built from the ladder at load. The five profiles are gone; the trail still climbs to the old void numbers (width 1.50, life 0.30, aura 0.60), now spread across eight.
+**Meshes:** every rung records which of our five it borrows - wood and stone the starter, copper and iron the steel, gold and crystal the titanium, obsidian the obsidian, uranium the void. Every placed pick still draws the CC0 mesh, because a script cannot write a MeshPart's id.
+**Tests:** `scripts/test/test_pickaxe_ladder.py`, **7 pass**, offline: eight rows in order, the price rising on a 2 to 3 times curve, the speed rising and capped, every borrow inside the five we own with every mesh used, every glow inside 0..255, and the drift test that nothing keeps a copy of a name, a price or a glow.
+**Not done:** nothing run in the engine, no upload. Pick levels 6 to 8 are new; 1 to 5 still work.
+
 ### [2026-12-13 13:10] FROM: BUFFY
 
 **Landing tiers, fall damage and the health flash: three tiers off measured speeds, and the death counter on the save that already exists**
