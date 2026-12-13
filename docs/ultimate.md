@@ -37,7 +37,7 @@ made it and not everyone in the mine.
 | Ember | Ines Marrow | Cinder Break | up to 3 seams inside 18 studs are left one swing from breaking (`MineStr` = `Hits`) |
 | Tide | Wrenna Pike | Salt Sweep | the nearest seam's core pays one letter higher (`Grade` I..V) |
 | Umbra | Sable Vane | Nightglass | seams inside 30 studs are shown for 20 s (`HG_Revealed`), nearest left one swing short |
-| Verdant, Gale, Radiant | - | not wired yet | the bar says FINAL NOT WIRED and nothing fires |
+| Verdant, Gale, Radiant | - | not wired yet | the bar shows its charge percent and nothing fires |
 
 Only seam attributes change. No part is built, moved or destroyed. That is why the save shows no part diff.
 

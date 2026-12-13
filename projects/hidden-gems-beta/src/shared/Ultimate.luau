@@ -123,8 +123,10 @@ function Ultimate.label(charge: number, now: number, readyAt: number, family: st
 	if not row then
 		return "NO FINAL"
 	end
+	-- An unwired family still has a real bar, so it shows the real number and never a words-only
+	-- notice: a string like "FINAL NOT WIRED" sat under the health bar in every frame the owner saw.
 	if row.wired ~= true then
-		return "FINAL NOT WIRED"
+		return string.format("%s %d%%", Ultimate.SHOW.label, math.floor(Ultimate.share(charge) * 100))
 	end
 	local ok, reason = Ultimate.canFire(charge, now, readyAt, family)
 	if ok then
