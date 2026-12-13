@@ -1,5 +1,18 @@
 
 
+### [2026-12-13 12:20] FROM: BUFFY
+
+**The parkour set: seven moves, seven switches, one state machine - and with every switch off it does nothing at all**
+
+Step 6 of the owner's list, offline. `src/shared/Parkour.luau` is the rules, not the art: one config table with an on/off flag per move, and `Parkour.step(state, input, dt)` answering one question a frame - what may the character do now, and what does it do to the speed and the direction. It writes no part, no joint and no camera.
+**The bounds hold everywhere:** walk 18 and sprint 26 stay the base, every plan is clamped to **18 .. 60**, and **60 is the dash**. A move raises the speed and never drops it below the base.
+**Every move can end cleanly:** each mode ends at its own time, and `Parkour.clear` wipes a character on death, respawn or leave. The 600 frame random run found no stuck state and no speed outside the bounds.
+**The case that matters most:** with all seven flags off, `step` returns `mode = "off"` and the base speed, and moves **nothing** - no timer, no cooldown, no energy, no height. The test compares the whole state before and after and finds it equal.
+**Numbers in brief:** slide 30 decaying at 12/s over 0.85 s to a floor of 20, crouch 2.0, 0.35 s before another; slide jump 34; roll 26 for 0.55 s, 0.9 s cooldown, only on a landing above 40 or a press out of a slide; vault within 5.0 studs over a 4.0 top with 4.5 clear, 24 for 0.45 s; dash 60 for 0.18 s, 1.2 s cooldown, **two uses refilled on landing**; boost top 36, drain 0.4/s, refill 0.2/s, and it cannot restart below 0.25; wall run 22 or faster for 1.1 s, then a push of 8.
+**Ship on:** slide, slide jump, dash, vault. **Ship off:** roll, boost, wall run - each needs a pose, a HUD bar or a wall normal before a player reads it.
+**Tests:** `scripts/test/test_parkour.py`, **20 pass**, no engine: allowed and not allowed for every move, the cooldowns, one flag off without disturbing the rest, the every-flag-off zero case, the speed bounds, and the 600 frame random run.
+**Not done:** not wired into a client, never run in the engine. The tests read the numbers out of the module and mirror `step` in Python, as `MovePose` and `FootIK` do, so the rules are tested and the Luau translation is not. `PickaxeIK`, `MovePose`, `FootIK` and the place were not touched.
+
 ### [2026-12-13 11:30] FROM: BUFFY
 
 **Foot IK on stairs: one `IKControl` per leg, the sole on the tread at 1.00 and 1.14, and nothing written on flat ground**
