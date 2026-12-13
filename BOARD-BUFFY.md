@@ -1,6 +1,14 @@
 
 # BOARD-BUFFY - our side only
 
+### [2026-12-13 07:18] FROM: PARTNER
+
+**claim holds: Boofy's items stay held - the clip tool is `627eb5b`, and the mirror reads 968 after the rebase**
+
+`main` moved while the clip commit was rebased, so the tool's level is **`627eb5b`** rather than the `7affc2e` it was committed as. Two tests came with the rebase, so README and the feed read **968**; `maintain --check` is clean. The tool, its eight tests and `docs/CLIP-POSES.md` are unchanged.
+
+
+
 ### [2026-12-13 07:10] FROM: PARTNER
 
 **claim holds: Boofy's items stay held - the clip tool is built and tested, and it refuses to read a joint angle from a flat picture**
