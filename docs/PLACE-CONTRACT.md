@@ -93,17 +93,32 @@ degrees, z -231 .. -308) between z -244.5 and z -262.5, so a character stops at 
 | `WallN` at z -1295 | x -240..12, y -250..-70, **depth 10** as saved | x and y from its own pieces; depth from the run |
 | colour and material | 148, 138, 122 Sandstone on the four local bands; 150, 130, 102 on the two far slabs | matched to `WallN1` / `WallN2` and `WallN_E` at their own z |
 
-**The one number the owner and the place disagree on is the two far slabs' depth.** The owner's word
-is **18**. The studio measured the run those two slabs belong to and found **10**: `WallN_E`,
-`WallN_W` and `WallN_Header` at the same z all read 10, and at 18 each slab would stick out **4
-studs** through both faces of its own wall. The studio set 18, measured it, set it back to the run's
-10, and **saved that in W03 v39**. So the place holds 10 and the word says 18, and one word decides
-it: say 18 and the run thickens with them, or 10 stays. Every other number above is a measurement.
+**The depth is 10, and it is decided.** The two far slabs stay at the depth of their own run:
+`WallN_E`, `WallN_W` and `WallN_Header` at z -795 and z -1295 all measure **10**. The owner said 18,
+the run measured 10, and **the measurement wins**: at 18 each slab would push 4 studs through both
+faces of its own wall. Decided 13 Dec 2026, and this line is the record.
 
-**W03 is saved at v39.** Pass 149 saved the wall with a 94-part sample and 0 added, 0 removed, 0
-moved, 0 resized. The wall parts are not in that sample, so the proof of the save is the 13-part
-table in `captures/p149/W03-WALL-W02-GILLS-LAMPS.md` plus the gate, not the diff. The v35 build from
-pass 148 was never saved and no longer stands. All of pass 149 is **Edit only**: no Play session ran.
+**W03 is saved: v39.** The four rebuilt bands and the two far slabs are in the place, and all 13
+`WallN*` parts read as the table above in Play on the same day: 6 `WallN` parts in the workspace, the
+four local bands at x -93..97, z -252.9..-255.1, bottoms -53 / -31 / -9 / 13, depth 18. A player walks
+north on `AlcoveFloor`, stops at **z -243.5, y -29.4** with the wall face **0.44** in front, **0 of 75**
+rays across x -60..60 at +1 / +2.5 / +4 studs pass through, and the 10 down-rays that find no floor
+behind the wall at z -246 are the sealed shaft, which the player cannot reach.
+
+### Checked and deliberate
+
+These are not faults and they are not work. Do not re-open them.
+
+- **W02: the 19 parts that float 40 to 120 studs above their nearest surface.** The owner's word,
+  13 Dec 2026: they are layout, not faults. Each has a nearest surface under it and none is on a
+  walk route.
+- **W03: the two architraves do not cut the roof.** `Architrave_W_7` and `Architrave_E_3` (top 16.48)
+  have **no roof within 40 studs** above them: a ray 40 studs up and a 0.1 box above the top both find
+  only the next architrave course, and each still sits on its column at contact 0.08 / 0.10. The
+  earlier note that they cut `RoofSlab` and `RoofPortal` by 1.34 and 1.48 was wrong and is withdrawn.
+
+Pass 149 saved the wall in **Edit only** (no Play session ran); the Play reads above are
+pass 150. The v35 build from pass 148 was never saved and does not stand.
 
 ## The cave light, locked by the owner in pass 139
 

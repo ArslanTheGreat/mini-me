@@ -3,10 +3,9 @@
 One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: nobody
-HOLDER: nobody
 SINCE: -
 EXPIRES: -
-NOTE: pass 149 saved W03 v39 and W02 v32, both SAVE ACK; after that the other side saved BETA v386 and freed the lock. Not published. The lock is free.
+NOTE: pass 150 saved W02 v33, SAVE ACK; W03 stands at v39 from pass 149. Not published. The lock is free.
 
 Rules:
 - Before you save, write your name, the time, and an expiry 20 minutes ahead. If the lock is held by the other side and not expired, do not save: wait, or ask on the board.
