@@ -102,7 +102,8 @@ class DirectionTest(unittest.TestCase):
         self.assertNotEqual(self.pose.angles["forward"], row)
         self.assertNotEqual(self.pose.angles["left"], row)
         self.assertGreater(row["bank"], 0, "a left strafe rolls toward the left")
-        self.assertGreater(row["arm_open"], self.pose.angles["forward"]["arm_open"])
+        self.assertEqual(0, row["arm_open"], "CLIP-SPEC part 1: a strafe does not open the arms")
+        self.assertEqual(6, row["waist"])
 
     def test_left_banks_the_most_and_keeps_less_stride(self) -> None:
         row = self.pose.angles["left"]

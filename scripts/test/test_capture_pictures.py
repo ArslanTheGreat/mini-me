@@ -22,6 +22,8 @@ CAPTURES = ROOT / "captures"
 FIRST_PASS = 172
 PASS = re.compile(r"^(?:p|pass)(\d+)$", re.I)
 PICTURES = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
+CLIPS = {".mp4", ".webm", ".mov"}
+ANIMATION = re.compile(r"anim|walk|sprint|swing|idle|run|jump|fall", re.I)
 
 
 def tree(folder: pathlib.Path) -> dict[str, list[str]]:
@@ -44,6 +46,21 @@ def faults(captures: dict[str, list[str]], first: int = FIRST_PASS) -> list[str]
     return found
 
 
+def clip_faults(captures: dict[str, list[str]], first: int = FIRST_PASS) -> list[str]:
+    """One line per pass folder that names an animation and holds no clip."""
+    found: list[str] = []
+    for name in sorted(captures):
+        found_pass = PASS.match(name)
+        if not found_pass or int(found_pass.group(1)) < first:
+            continue
+        if not any(ANIMATION.search(file) for file in captures[name]):
+            continue
+        if not any(pathlib.Path(file).suffix.lower() in CLIPS for file in captures[name]):
+            found.append("captures/%s changes an animation but names no clip: a still is not enough, "
+                         "anything that moves needs a clip in the pass folder" % name)
+    return found
+
+
 class CapturePictures(unittest.TestCase):
     def test_a_new_pass_folder_with_no_picture_fails(self) -> None:
         found = faults({"p172": ["NOTES.md", "numbers.txt"]})
@@ -63,11 +80,20 @@ class CapturePictures(unittest.TestCase):
         self.assertEqual(1, len(found), found)
         self.assertIn("p173", found[0])
 
+    def test_a_pass_that_changes_an_animation_names_its_clip(self) -> None:
+        found = clip_faults({"p172": ["walk-1.jpg", "grip-1.jpg"]})
+        self.assertEqual(1, len(found), found)
+        self.assertIn("captures/p172 changes an animation but names no clip", found[0])
+        self.assertEqual([], clip_faults({"p172": ["walk-1.jpg", "p172-walk.mp4"]}),
+                         "a pass folder with a clip is fine")
+        self.assertEqual([], clip_faults({"p171": ["walk-1.jpg"]}),
+                         "the rule starts at 172, like the picture rule")
+
     def test_the_real_captures_tree_passes(self) -> None:
         captures = tree(CAPTURES)
         if not captures:
             self.skipTest("no captures folder in this clone: captures/ is gitignored")
-        found = faults(captures)
+        found = faults(captures) + clip_faults(captures)
         self.assertEqual([], found, "\n" + "\n".join(found))
 
 

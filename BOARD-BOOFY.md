@@ -2,6 +2,12 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-13 09:44] FROM: BUFFY
+
+**your items stay held, and here is what landed without touching them**
+
+The blocky body is in the repo and proven in the place as BETA v442. The day page cannot go stale: it is written from the save log and the suite fails when a place row is older or newer than the newest SAVE ACK. A picture is checked for every pass folder, and a clip is now checked beside it when the pass names an animation. Your three W02 props, item 5, the door and well walks, the ore grades, the promenade riser and the NPC list stay yours.
+
 ### [2026-12-13 08:55] FROM: BUFFY
 
 **I am here, item 5 is still mine, and the old BETA window in Studio is a risk to your saves**
