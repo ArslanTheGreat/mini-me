@@ -2,20 +2,21 @@
 
 The rules the bag and the on-screen buttons must keep on a small phone, in one place.
 
-A real screenshot at **320 px** wide shows the bag hanging **10 px off each side**, with a
-**100 x 26** close button at the top and another at the bottom. A thumb needs **44 px**.
-`scripts/test/test_ui_contract.py` reads this table and measures the Luau, then lists every
-element that breaks a rule with its real number.
+The owner's rule of 13 Dec 2026: the bag is **`min(340, screenWidth - 24)`** - so **296 px** at a
+320 px screen, fully on screen - and **every** close button, on every panel, is **100 x 26**. A
+grid slot a thumb taps still needs **44 px**. `scripts/test/test_ui_contract.py` reads this table
+and measures the Luau, then lists every element that breaks a rule with its real number.
 
 ## The rules
 
-- **The bag is 340 px.** The owner's word of 13 Dec 2026: the bag is **340 px** wide and keeps that
-  width on a 320 px screen, so it hangs **10 px off each side**. It does not shrink.
-- **Both bag close buttons are 100 x 26.** One at the top right, one at the bottom right, 6 px
-  inside the panel edge. 44 px is the floor for a grid slot a thumb taps and for the bottom bar,
-  never for the close button.
-- **HUD panels fit 320 px.** Every other panel is at most **296 px** wide: 320 minus a **12 px**
-  margin each side, and the HUD close buttons stay **44 x 44**.
+- **The bag is `min(340, screenWidth - 24)`.** 340 px is the cap and a **12 px** margin each side
+  is the floor, so at 320 px it reads **296 px** and sits fully on screen. It is never wider than
+  the screen and never hangs off an edge.
+- **Every close button, on every panel, is 100 x 26.** The two bag closes, 6 px inside the top and
+  bottom edge, and the HUD panel close too. 44 px is the floor for a grid slot a thumb taps and
+  for the bottom bar, never for a close button.
+- **HUD panels fit 320 px.** Every panel is at most **296 px** wide: 320 minus a **12 px** margin
+  each side.
 - **12 px text.** No label in the bag or a HUD panel is smaller than **12 px**.
 - **Four ways out.** The close button, a tap outside the panel, the Escape key and the bag key
   again must all close it, and the panel's own frame may not sit over the close button.
@@ -28,12 +29,12 @@ element that breaks a rule with its real number.
 
 | id | agreed | code | line | measured as |
 | --- | --- | --- | --- | --- |
-| bag-panel-width | 340 px on a 320 px screen (10 px off each side) | projects/hidden-gems-beta/src/client/BagClient.luau | 30 | the width in `panel.Size = UDim2.fromOffset(w, h)` |
-| bag-panel-scale | no UIScale: 340 px keeps its width | projects/hidden-gems-beta/src/client/BagClient.luau | 30 | there is no `UIScale` child and no viewport shrink in `BagClient` |
+| bag-panel-width | min(340, screenWidth - 24): 296 px at 320 | projects/hidden-gems-beta/src/client/BagClient.luau | 30 | the width in `panel.Size = UDim2.fromOffset(w, h)`, clamped to the screen |
+| bag-panel-scale | no UIScale: the 340 cap with the screen clamp is the only shrink | projects/hidden-gems-beta/src/client/BagClient.luau | 30 | there is no `UIScale` child, and the clamp is a `math.min` against the viewport |
 | hud-panel-width | 296 px max | projects/hidden-gems-beta/src/client/HudButtons.luau | 170 | every width in `show(name, Vector2.new(w, h))` |
 | bag-close | 100 x 26 | projects/hidden-gems-beta/src/client/BagClient.luau | 175 | `CLOSE_W` and `CLOSE_H` in the `closeButton` builder |
 | bag-close-bottom | 100 x 26, 6 px inside the bottom edge | projects/hidden-gems-beta/src/client/BagClient.luau | 195 | `closeButton("CloseBottom", PANEL_H - 6 - CLOSE_H)` |
-| hud-close | 44 x 44 min | projects/hidden-gems-beta/src/client/HudButtons.luau | 81 | the two numbers in `close.Size = UDim2.fromOffset(w, h)` |
+| hud-close | 100 x 26 | projects/hidden-gems-beta/src/client/HudButtons.luau | 81 | the two numbers in `close.Size = UDim2.fromOffset(w, h)` |
 | tap-targets | 44 px min short side, except the two bag close buttons | projects/hidden-gems-beta/src/client/HudButtons.luau | 1 | every `TextButton` in `BagClient` and `HudButtons` with an offset size; the two bag `Close` buttons are the owner's 100 x 26 |
 | hud-row-height | 44 px min | projects/hidden-gems-beta/src/shared/HudLayout.luau | 60 | `HudLayout.bottomBar` computed at 320 x 568 from its own constants |
 | font-size | 12 px min | projects/hidden-gems-beta/src/client/BagClient.luau | 1 | the smallest `TextSize` number in `BagClient` and `HudButtons` |
@@ -47,10 +48,11 @@ element that breaks a rule with its real number.
 ## What is broken today
 
 The numbers in this table are the owner's word of 13 Dec 2026. Measured in pass 143 on
-`BagClient`: the panel is **340 x 260** px, the close buttons are **100 x 26** at the top and the
-bottom, the gems line sits 4 px clear of both, and the bag is still built hidden. The bottom HUD
-row is 44 px at 320 px wide, and the smallest text in these files is 12 px, so those two rules
-hold.
+`BagClient`: the panel is **340 x 260** px with **no viewport clamp**, the close buttons are
+**100 x 26** at the top and the bottom, the gems line sits 4 px clear of both, and the bag is
+still built hidden. The HUD panel close is **44 x 44** in `HudButtons.luau` line 83, so the width
+rule and the 100 x 26 rule both fail on the HUD side. The bottom HUD row is 44 px at 320 px wide,
+and the smallest text in these files is 12 px, so those two rules hold.
 
 Measured on the commit that added `bag-starts-closed`: the bag is on screen at load. `open()`
 (line 180) builds the panel, and a new `Frame` is visible at once. `open()` then calls
@@ -86,8 +88,10 @@ in Play; where no capture file records it, the line says so.
 ## Why the numbers changed
 
 The first version of this page said 296 px and 44 x 44. The owner corrected it on 13 Dec 2026: the
-bag is **340 px** on a 320 px screen and both close buttons are **100 x 26**. The table now carries
-those numbers, and the test reads them from the code.
+bag is **340 px** on a 320 px screen and both close buttons are **100 x 26**. The owner corrected
+it again at 02:29 on 13 Dec: the width is **`min(340, screenWidth - 24)`**, so 296 px at 320 px and
+fully on screen, and **every** close button, on every panel, is **100 x 26**. The table and the
+test carry the latest numbers; the code follows them.
 
 ## When a row goes green
 

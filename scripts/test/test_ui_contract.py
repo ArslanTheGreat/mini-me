@@ -18,10 +18,11 @@ LAYOUT = BETA / "shared" / "HudLayout.luau"
 
 SCREEN = (320, 568)
 MARGIN = 12
-MAX_PANEL = SCREEN[0] - MARGIN * 2  # every panel but the bag
-BAG_WIDTH = 340  # the owner's word of 13 Dec 2026: 340 px on a 320 px screen, 10 px off each side
-BAG_OVERHANG = (BAG_WIDTH - SCREEN[0]) / 2
+MAX_PANEL = SCREEN[0] - MARGIN * 2  # every panel, the bag included
+BAG_CAP = 340  # the owner's word of 13 Dec 2026: min(340, screenWidth - 24)
+BAG_WIDTH = min(BAG_CAP, SCREEN[0] - MARGIN * 2)  # 296 on a 320 px screen, fully on screen
 BAG_CLOSE = (100, 26)  # both bag close buttons, top and bottom
+CLOSE = (100, 26)  # every close button, on every panel
 BAG_INSET = 6
 MIN_TOUCH = 44
 MIN_TEXT = 12
@@ -93,19 +94,31 @@ def bag_panel() -> float:
     return bag_parts()[0]
 
 
+def bag_clamped() -> bool:
+    """True when the bag reads the screen: a math.min of the cap against the viewport."""
+    source = text(BAG)
+    return re.search(r"math\.min\([^)\n]*(?:PANEL_W|ViewportSize)[^)\n]*\)", source) is not None
+
+
 def check_bag_width() -> tuple[bool, str]:
-    live = bag_panel()
-    hang = (live - SCREEN[0]) / 2
-    ok = live == BAG_WIDTH and hang == BAG_OVERHANG
-    return ok, "%.0f px wide on a %d px screen, %.0f px off each side (agreed %d and %.0f)" % (
-        live, SCREEN[0], hang, BAG_WIDTH, BAG_OVERHANG)
+    cap = bag_panel()
+    clamped = bag_clamped()
+    live = min(cap, SCREEN[0] - MARGIN * 2) if clamped else cap
+    hang = (cap - SCREEN[0]) / 2
+    ok = cap == BAG_CAP and live == BAG_WIDTH
+    return ok, ("%s at a %d px screen: %.0f px wide%s (agreed %.0f = min(%d, %d - 2 x %d))" % (
+        "clamped" if clamped else "fixed", SCREEN[0], live,
+        "" if hang <= 0 else ", %.0f px off each side" % hang,
+        BAG_WIDTH, BAG_CAP, SCREEN[0], MARGIN))
 
 
 def check_bag_scale() -> tuple[bool, str]:
     source = text(BAG)
     scaled = 'Instance.new("UIScale")' in source
-    return not scaled, ("no UIScale in the bag: the 340 px width is fixed" if not scaled
-                        else "a UIScale still shrinks the bag on a narrow screen")
+    if scaled:
+        return False, "a UIScale still shrinks the bag on a narrow screen"
+    return True, ("no UIScale in the bag: the %d px cap and the screen clamp are the only change"
+                  % BAG_CAP)
 
 
 def check_hud_width() -> tuple[bool, str]:
@@ -116,12 +129,11 @@ def check_hud_width() -> tuple[bool, str]:
     return worst <= MAX_PANEL, "%.0f px wide on a %d px screen (max %d px)" % (worst, SCREEN[0], MAX_PANEL)
 
 
-def close_check(source: str, owner: str):
-    def run() -> tuple[bool, str]:
-        width, height = size_of(source, owner)
-        return (width >= MIN_TOUCH and height >= MIN_TOUCH,
-                "%.0f x %.0f px (min %d x %d)" % (width, height, MIN_TOUCH, MIN_TOUCH))
-    return run
+def check_hud_close() -> tuple[bool, str]:
+    """The owner's rule: every close button, on every panel, is 100 x 26 - the HUD one as well."""
+    width, height = size_of(text(BUTTONS), "close")
+    return (width, height) == CLOSE, "%.0f x %.0f px (agreed %d x %d on every panel)" % (
+        width, height, CLOSE[0], CLOSE[1])
 
 
 def bag_parts() -> tuple[float, float, float, float]:
@@ -154,8 +166,8 @@ def check_tap_targets() -> tuple[bool, str]:
     small = []
     for path in (BAG, BUTTONS):
         for name, width, height in text_buttons(text(path)):
-            # the owner's word: the two bag close buttons are 100 x 26, not 44 x 44
-            if path == BAG and name in ("Close", "CloseBottom"):
+            # the owner's word: every close button is 100 x 26, and that is not a thumb target
+            if name in ("Close", "CloseBottom"):
                 continue
             known = [value for value in (width, height) if value is not None]
             if not known:
@@ -268,7 +280,7 @@ CHECKS = {
     "hud-panel-width": check_hud_width,
     "bag-close": check_bag_close,
     "bag-close-bottom": check_bag_close_bottom,
-    "hud-close": close_check(text(BUTTONS), "close"),
+    "hud-close": check_hud_close,
     "tap-targets": check_tap_targets,
     "hud-row-height": check_row_height,
     "font-size": check_fonts,
