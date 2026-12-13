@@ -27,6 +27,12 @@ import sys
 import time
 from pathlib import Path
 
+def BRIDGE_URL() -> str:
+    """The tunnel address with a leading 'h' restored: the stored secret says `ttps://`."""
+    url = os.environ["ROBLOX_MCP_BRIDGE_URL"]
+    return "h" + url if url.startswith("ttps") else url
+
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -134,7 +140,7 @@ class Bridge:
         from playtest.mcp_http_bridge import call as raw_call, save_images, image_bytes
 
         path.parent.mkdir(parents=True, exist_ok=True)
-        result = raw_call(os.environ["ROBLOX_MCP_BRIDGE_URL"], os.environ["ROBLOX_MCP_BRIDGE_TOKEN"], 180,
+        result = raw_call(BRIDGE_URL(), os.environ["ROBLOX_MCP_BRIDGE_TOKEN"], 180,
                           "screen_capture", capture_id="P161_" + path.stem, studio_id=deploy.SID)
         raw = image_bytes(result) if isinstance(result, dict) else []
         return save_images(result, path.parent, path.stem) if raw else []

@@ -50,8 +50,11 @@ function MovePoseRunner.clips(character)
 	if not character then
 		return nil
 	end
-	if MovePoseRunner.TRACKS[character] then
-		return MovePoseRunner.TRACKS[character]
+	-- PASS 179: an EMPTY set is not cached. The first frame after a spawn can run before the rig will load a
+	-- clip, and the old cache then kept the empty table for the life of the character, so nothing ever played.
+	local cached = MovePoseRunner.TRACKS[character]
+	if cached and next(cached) ~= nil then
+		return cached
 	end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	local animator = humanoid and humanoid:FindFirstChildOfClass("Animator")
@@ -93,7 +96,11 @@ function MovePoseRunner.playClips(character, state)
 	end
 	local wanted = tracks[state]
 	if wanted then
-		wanted:Play(0.12, 1, 1)
+		-- PASS 179: play it once. A `Play` on every frame kept restarting the fade, so the track never reached
+		-- its full weight. The rate stays 1.0: the clip is not over-driven.
+		if not wanted.IsPlaying then
+			wanted:Play(0.12, 1, 1)
+		end
 		return wanted
 	end
 	return nil
@@ -107,6 +114,26 @@ MovePoseRunner.REQUIRED = { "waist" }
 local runners = {}
 MovePoseRunner.runners = runners
 
+-- PASS 179: THE FIELD OF VIEW. The camera widens 8 degrees with the sprint gear over 0.4 s, and comes back
+-- when the sprint ends. Only the local player's camera is touched; every other runner leaves it alone.
+MovePoseRunner.fov = MovePose.FOV.base
+function MovePoseRunner.easeFov(character, state)
+	local player = Players.LocalPlayer
+	if not player or player.Character ~= character then
+		return MovePoseRunner.fov
+	end
+	local camera = workspace.CurrentCamera
+	if not camera then
+		return MovePoseRunner.fov
+	end
+	local target = MovePose.FOV.base + (MovePose.FOV.sprint - MovePose.FOV.base) * (state.outSprint or 0)
+	MovePoseRunner.fov = MovePose.ease(MovePoseRunner.fov, target, 1 / 60, MovePose.FOV.seconds)
+	if math.abs(camera.FieldOfView - MovePoseRunner.fov) > 0.05 then
+		camera.FieldOfView = MovePoseRunner.fov
+	end
+	return MovePoseRunner.fov
+end
+
 local function publish(character, state)
 	character:SetAttribute("HG_PoseDirection", state.outDirection)
 	character:SetAttribute("HG_PoseYaw", math.floor(state.outYaw * 10 + 0.5) / 10)
@@ -116,6 +143,8 @@ local function publish(character, state)
 	character:SetAttribute("HG_PoseArmOpen", math.floor(state.outArmOpen * 10 + 0.5) / 10)
 	character:SetAttribute("HG_PoseStride", math.floor(state.outStride * 100 + 0.5) / 100)
 	character:SetAttribute("HG_PoseSpeed", math.floor(state.outSpeed * 10 + 0.5) / 10)
+	character:SetAttribute("HG_PoseSprint", math.floor((state.outSprint or 0) * 100 + 0.5) / 100)
+	character:SetAttribute("HG_PoseFov", math.floor((MovePoseRunner.fov or MovePose.FOV.base) * 10 + 0.5) / 10)
 end
 
 -- One line, naming what is missing, and no runner. A silent return is what hid the fault last pass.
@@ -149,9 +178,19 @@ function MovePoseRunner.attach(character)
 	-- `HG_idle`, `HG_walk` and `HG_run` at the same priorities, and two clips blended together do not make a
 	-- run: the torso folds and the arms trail. Measured in Play: with `Animate` disabled the only track left is
 	-- `HG_run w=1.00` and the body reads upright. So the stock script is switched off here, once per character.
+	-- PASS 178: THE FOREIGN CLIP, FOUND. Asset 14366558676 was never ours and was never in the repo: it is
+	-- `Workspace.<npc>.Animate.mood.Animation1`, an NPC mood animation built by `ServerScriptService.BetaServer.
+	-- People`. The player's character carries that same `Animate` script, and it re-parses its `mood` folder and
+	-- plays at weight 1.00 over our run, which is why our run never reached the screen. `Disabled = true` is not
+	-- enough for a script that has already started its own tracks, so the script is removed from the character
+	-- and its `mood` animations are cleared. This is the source, not a filter: nothing on this character can play
+	-- a clip except `MovePoseRunner.clips`.
 	local animate = character:FindFirstChild("Animate")
-	if animate and animate:IsA("BaseScript") then
-		animate.Disabled = true
+	if animate then
+		if animate:IsA("BaseScript") then
+			animate.Disabled = true
+		end
+		animate:Destroy()
 	end
 	-- every track already alive is stopped, whatever played it: this module is the only owner from here on
 	local animator = humanoid:FindFirstChildOfClass("Animator")
@@ -235,7 +274,13 @@ function MovePoseRunner.tick(runner, dt: number)
 	local velocity = root.AssemblyLinearVelocity
 	local flat = Vector3.new(velocity.X, 0, velocity.Z)
 	local speed = flat.Magnitude
-	local sprinting = speed > MovePose.WALK_SPEED + 1
+	-- PASS 179: the sprint state is the GEAR, not "faster than a walk". At 19 studs a second the owner still
+	-- sees a run, so the sprint amount may not start until the body is at SPRINT_GEAR.
+	local sprinting = speed >= MovePose.SPRINT_GEAR
+	local running = speed > MovePose.WALK_SPEED + 1
+	-- PASS 179: THE SPRINT GEAR IS ITS OWN SPEED. The extra lean to 32 degrees and the 8 degree field of view
+	-- may only arrive at full sprint speed, and the body has to accelerate into that speed first, so the gear
+	-- engages within half a stud of 26 and then eases over 0.45 s (`MovePose.EASE.sprint`).
 	-- `Humanoid:MoveTo` walks the character without setting `MoveDirection`, so a character that is moving with
 	-- no move vector reads its own velocity: the direction the body is really going is the direction to pose.
 	local moveX, moveZ = move.X, move.Z
@@ -244,10 +289,11 @@ function MovePoseRunner.tick(runner, dt: number)
 		moveX, moveZ = unit.X, unit.Z
 	end
 	-- the clip that plays is chosen from the same speed this pose reads, so the two never disagree
-	local clipState = if speed < MovePoseRunner.QUIET_SPEED then "idle" elseif sprinting then "run" else "walk"
+	local clipState = if speed < MovePoseRunner.QUIET_SPEED then "idle" elseif running then "run" else "walk"
 	MovePoseRunner.playClips(runner.character, clipState)
 	runner.clip = clipState
 	MovePose.step(runner.state, { moveX = moveX, moveZ = moveZ, speed = speed, sprint = sprinting }, dt)
+	MovePoseRunner.easeFov(runner.character, runner.state)
 	publish(runner.character, runner.state)
 	if speed < MovePoseRunner.QUIET_SPEED then
 		-- standing: the clips own the joints, and the pose is not written at all

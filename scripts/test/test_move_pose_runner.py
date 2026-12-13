@@ -57,8 +57,11 @@ class RunnerWiringTest(unittest.TestCase):
         self.assertIn("MovePose.WALK_SPEED = 18", pose, "the walk speed moved")
         self.assertIn("MovePose.SPRINT_SPEED = 26", pose, "the sprint speed moved")
         runner = text(RUNNER)
-        self.assertNotIn("LoadAnimation", runner, "the runner loads a clip of its own")
-        self.assertNotIn("AnimationId", runner, "the runner uses an asset")
+        self.assertEqual(1, runner.count("animator:LoadAnimation(animation)"),
+                         "the runner loads a clip anywhere but the one owner function")
+        self.assertEqual(1, runner.count("AnimationId"), "the runner uses an asset in more than one place")
+        locomotion = text(SRC / "client" / "Locomotion.luau")
+        self.assertNotIn("LoadAnimation", locomotion, "a second script loads a locomotion clip")
 
 
 class BindAndDeathTest(unittest.TestCase):

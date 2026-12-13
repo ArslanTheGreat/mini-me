@@ -45,9 +45,15 @@ FOLDERS = [
 CHUNK = 8
 
 
+def bridge_url() -> str:
+    """The tunnel address, with a leading 'h' restored: the stored secret says `ttps://`."""
+    url = os.environ["ROBLOX_MCP_BRIDGE_URL"]
+    return "h" + url if url.startswith("ttps") else url
+
+
 def call(tool: str, timeout: float = 120.0, **arguments) -> str:
     arguments.setdefault("studio_id", SID)
-    return result_text(raw_call(os.environ["ROBLOX_MCP_BRIDGE_URL"], os.environ["ROBLOX_MCP_BRIDGE_TOKEN"],
+    return result_text(raw_call(bridge_url(), os.environ["ROBLOX_MCP_BRIDGE_TOKEN"],
                                 timeout, tool, **arguments))
 
 

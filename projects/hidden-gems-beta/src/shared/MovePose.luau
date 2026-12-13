@@ -26,6 +26,10 @@ local MovePose = {}
 
 MovePose.WALK_SPEED = 18
 MovePose.SPRINT_SPEED = 26
+-- PASS 179: THE SPRINT GEAR. The owner says the run has two gears, not one: a run lean of 8 to 10 degrees
+-- and a sprint lean of 30 to 35 degrees, and the sprint lean may only come in through the acceleration at
+-- full sprint speed. So the sprint gear does not start until the body is within half a stud of 26.
+MovePose.SPRINT_GEAR = 25.5
 
 -- How long each eased value takes to cover 90% of the way to its target, in seconds. The stock humanoid snaps
 -- its facing in one frame; these are the times that make the turn and the ramp read as a movement, not a step.
@@ -33,7 +37,7 @@ MovePose.EASE = {
 	turn = 0.18, -- the body's facing
 	speed = 0.14, -- the speed the pose believes it is at
 	pose = 0.10, -- each angle below, so a change of direction leans through, not to
-	sprint = 0.20, -- the sprint amount itself
+	sprint = 0.45, -- the sprint amount itself: 30 to 35 degrees may not arrive in one frame
 }
 
 -- 8 directions. `yaw` is where the body ends up, in degrees, 0 straight forward and positive to the
@@ -67,8 +71,15 @@ MovePose.ANGLES = {
 	forwardRight = { yaw = -45, lean = 4, bank = -4, waist = -6, armOpen = 0, stride = 0.95 },
 }
 
--- The lean a speed adds, in degrees: none at a walk, eight at a sprint, smooth in between.
-MovePose.LEAN = { walk = 0, sprint = 8 }
+-- The lean a speed adds, in degrees: none at a walk, nine at a run, thirty-two at a sprint.
+-- PASS 179: the numbers are the owner's close read, not ours. A run leans 8 to 10 degrees off vertical;
+-- a full sprint leans 30 to 35. `runFrom` and `sprintFrom` are the two speeds the gears are locked to:
+-- the run gear is full by 22 studs a second, and the sprint gear only opens at SPRINT_GEAR and is full at 26.
+MovePose.LEAN = { walk = 0, run = 9, sprint = 32 }
+MovePose.LEAN_SPEED = { runFrom = 22, sprintFrom = 26 }
+
+-- The field of view widens with the sprint gear: 8 degrees over 0.4 s, and back when the sprint ends.
+MovePose.FOV = { base = 70, sprint = 78, seconds = 0.4 }
 
 -- The sprint beat: a lean in on the first stride and a settle out on the stop, each 0.25 s and each fading
 -- to nothing, so it is a beat and not a permanent angle.
@@ -107,19 +118,26 @@ function MovePose.turnToward(from: number, to: number, dt: number, seconds: numb
 	return (next + 180) % 360 - 180
 end
 
--- The lean a speed adds: 0 up to the walk speed, 8 at the sprint speed, smooth between.
+-- The lean a speed adds: 0 at a walk, 9 by 22 studs a second, 32 at a full sprint, smooth between.
+-- PASS 179: two gears, so the curve is two smooth steps, not one straight ramp from 18 to 26.
 function MovePose.leanFor(speed: number): number
 	local walk = MovePose.WALK_SPEED
-	local sprint = MovePose.SPRINT_SPEED
+	local runFrom = MovePose.LEAN_SPEED.runFrom
+	local sprintFrom = MovePose.LEAN_SPEED.sprintFrom
 	if not speed or speed <= walk then
 		return MovePose.LEAN.walk
 	end
-	if speed >= sprint then
+	if speed <= runFrom then
+		local k = (speed - walk) / (runFrom - walk)
+		local smooth = k * k * (3 - 2 * k)
+		return MovePose.LEAN.walk + (MovePose.LEAN.run - MovePose.LEAN.walk) * smooth
+	end
+	if speed >= sprintFrom then
 		return MovePose.LEAN.sprint
 	end
-	local k = (speed - walk) / (sprint - walk)
+	local k = (speed - runFrom) / (sprintFrom - runFrom)
 	local smooth = k * k * (3 - 2 * k)
-	return MovePose.LEAN.walk + (MovePose.LEAN.sprint - MovePose.LEAN.walk) * smooth
+	return MovePose.LEAN.run + (MovePose.LEAN.sprint - MovePose.LEAN.run) * smooth
 end
 
 -- The nearest of the 8 directions for a world-space move vector, and the yaw that goes with it.
@@ -267,6 +285,27 @@ function MovePose.bind(character)
 		local part = character:FindFirstChild(partName)
 		return part and part:FindFirstChild(jointName) or nil
 	end
+	-- PASS 179: THE LEAN IS THE WHOLE BODY, TURNED AT THE HIP.
+	--   The lean used to be written on the Waist, which is the spine: a 9 degree lean plus the clip's own
+	--   torso pitch plus the sprint beat bent the chest over the hips and the owner read that as "folds over".
+	--   The lean now turns the character at the hip joint (`Root`, inside the HumanoidRootPart), so the body
+	--   stays one straight line from the head to the feet, and the Neck carries the opposite angle so the
+	--   head stays level. The Waist only twists, never pitches.
+	-- The hip joint is `LowerTorso.Root` on an R15 rig, not a child of the HumanoidRootPart: a Play read on
+	-- 13 Dec 2026 listed 17 joints and `LowerTorso.Root` is the one that carries the pelvis. Any joint named
+	-- `Root` is accepted, so both rig kinds bind.
+	local lower = character:FindFirstChild("LowerTorso")
+	joints.hip = lower and lower:FindFirstChild("Root") or nil
+	if not joints.hip then
+		for _, part in ipairs(character:GetChildren()) do
+			local joint = part:FindFirstChild("Root")
+			if joint and (joint:IsA("Motor6D") or joint:IsA("AnimationConstraint")) then
+				joints.hip = joint
+				break
+			end
+		end
+	end
+	joints.neck = jointOn("Head", "Neck")
 	joints.waist = jointOn("UpperTorso", "Waist")
 	joints.shoulderLeft = jointOn("LeftUpperArm", "LeftShoulder")
 	joints.shoulderRight = jointOn("RightUpperArm", "RightShoulder")
@@ -291,9 +330,25 @@ function MovePose.apply(joints, state)
 	--      Lean is X (forward/back), bank is Z (side to side), twist is Y. One axis each, in that order.
 	--   3. The shoulders were written on Z, which ROLLS the arm across the chest. An arm swings forward and back
 	--      on X; Z only opens it off the body, and a real run keeps that small.
+	-- PASS 179, the two lean gears, one axis each:
+	--   hip   X = the lean that turns the whole straight body; Z = the bank
+	--   waist Y = the small chest twist only. The waist never pitches any more, so the body cannot fold.
+	--   neck  X = the opposite of the lean and half the bank, so the head stays level while the body tilts
+	local lean = rad(state.outLean or 0)
+	local bank = rad(state.outBank or 0)
+	if joints.hip then
+		if MovePose.write(joints.hip, CFrame.Angles(lean, 0, bank)) then
+			written += 1
+		end
+	end
 	if joints.waist then
-		local target = CFrame.Angles(rad(state.outLean or 0), rad(state.outWaist or 0), rad(state.outBank or 0))
+		local target = CFrame.Angles(0, rad(state.outWaist or 0), 0)
 		if MovePose.write(joints.waist, target) then
+			written += 1
+		end
+	end
+	if joints.neck then
+		if MovePose.write(joints.neck, CFrame.Angles(-lean, 0, -bank * 0.5)) then
 			written += 1
 		end
 	end

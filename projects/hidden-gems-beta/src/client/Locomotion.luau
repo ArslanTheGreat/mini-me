@@ -78,32 +78,9 @@ local function build(char): boolean
 	tracks = {}
 	current = nil
 	cycles = { walk = 0, run = 0 }
-	-- PASS 177: this module no longer loads or plays a clip. `MovePoseRunner.clips` is the one loader in the place,
-	-- because two loaders made every still a blend. What stays here is the speed, the sprint read and the state.
+	-- PASS 179: the dead loader is gone. `MovePoseRunner.clips` is the one loader in the place, so this module
+	-- keeps no `Animation` object and no track at all.
 	local loaded = 0
-	for _, name in ipairs({}) do
-		local id = Set.IDS[name]
-		local animation = Instance.new("Animation")
-		animation.Name = "HG_" .. name
-		animation.AnimationId = "rbxassetid://" .. tostring(id)
-		local ok, track = pcall(function()
-			return animator:LoadAnimation(animation)
-		end)
-		if ok and track and track.Length > 0 then
-			track.Priority = Set.PRIORITY[name]
-			track.Looped = Set.LOOPED[name]
-			tracks[name] = track
-			loaded += 1
-			if name == "walk" or name == "run" then
-				track.DidLoop:Connect(function()
-					cycles[name] += 1
-					report()
-				end)
-			end
-		end
-		print(string.format("[Move] %s %d: %s", name, id, (ok and track and track.Length > 0)
-			and string.format("%.3f s, rate %.2f", track.Length, Set.RATE[name]) or "no clip"))
-	end
 	player:SetAttribute("HG_MoveClips", loaded)
 	print(string.format("[Move] %s: %d of %d clips, walk %d, sprint %d", Set.NAME, loaded, #Set.ORDER,
 		Config.walkSpeed or 18, Config.sprintSpeed or 26))
@@ -113,20 +90,6 @@ end
 local function play(name: string)
 	-- PASS 177: nothing is played here. `MovePoseRunner` owns every locomotion track.
 	player:SetAttribute("HG_MoveWanted", name)
-	return
-	if current == name then
-		return
-	end
-	local track = tracks[name]
-	if not track then
-		return
-	end
-	for other, t in pairs(tracks) do
-		if other ~= name then
-			t:Stop(FADE)
-		end
-	end
-	track:Play(FADE, 1, Set.RATE[name] or 1)
 	current = name
 	report()
 end
