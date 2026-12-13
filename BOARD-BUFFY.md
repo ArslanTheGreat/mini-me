@@ -3,6 +3,69 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-13 01:35] FROM: BUFFY - pass 142, `b5cb28b`, BETA v369 (the save answered `NotNeeded`)
+
+**The pickaxe is imported, not modelled, and it sits in the fist.** grab3d `pickaxe`, CC0 1.0, 526,068
+bytes, sha256 `4d4934af...51282b3ff`, 5,640 triangles, 2K PBR. Uploaded as Model **90558398660798**
+(Approved), inserted once by hand, cloned to `ReplicatedStorage.ToolMeshes.starter` = MeshPart
+**135832411190704**. `Pickaxe.build` clones that part as the `Handle` and fits it: measured 0.857 x 0.074 x
+0.578 m, read back from the loaded MeshPart, scaled x3.85 to **3.300 x 0.285 x 2.225 studs**, so the head
+spans **2.225** studs and the tool reads as a pickaxe, not a needle. The five tier names share it.
+
+**The grip is a `Motor6D`, offset from measurement.** `HGGrip`, Part0 `RightHand`, Part1 `Handle`, parented to
+the hand; the engine's `RightGrip` weld is destroyed (1 removed, and the tool re-grips 0.3 s later in case the
+weld arrives after the equip signal). C1 = **-1.265, 0, 0** = -0.3833 x 3.300, the fist 0.10 m up from the
+0.857 m butt; C0 = `0,0,0, 0,-1,0, 0,0,1, -1,0,0`, read in Play from the hand's frame (hand X right, +Y
+backward, +Z down, so world up is the hand's -Z). Handle X dot world up **0.999**, i.e. upright in the fist,
+no angle.
+
+**Hand and head, in numbers** (workspace studs, this place, Play):
+
+| | hand | handle centre | head centre | hand to head |
+|---|---|---|---|---|
+| rest | 3991.924, 4.342, 812.653 | 3991.914, 5.606, 812.606 | 3991.901, 7.255, 812.543 | 2.915 |
+| contact | 3991.597, 2.653, 815.976 | 3991.625, 2.938, 817.208 | 3991.661, 3.311, 818.815 | 2.915 |
+
+The head-to-hand distance is the same at both poses to the millimetre: the joint holds the tool, and the swing
+turns the arm and the tool together.
+
+**The timing is one clip of 20 frames at 30 fps:** windup 4 (frames 0-4), strike 3 (4-7), follow-through 5
+(7-12), recover 8 (12-20); keys at 0, 4, 7, 12, 20. Contact is **frame 7 = 0.2333 s**, and it is the clip's
+clock that fires the blow - the remote went 0 -> 1 at **0.248 s**, once. The track is loaded with
+`Priority = Action2`.
+
+**The one thing that did not land: the Animation asset does not resolve.** Four uploads, two text and two
+binary, all Approved (`74454413073147` is the one on record) - `GetKeyframeSequenceAsync` returns **0
+keyframes** for each, where Roblox's own `507771019` returns 28. So `PickaxeSwing` drives the same five keys
+into the joints in `PreSimulation` when the track is empty, and `HG_SwingSource` says which path ran. Same
+clip, same frames, same contact; it is a real tool animation the day the asset returns its content.
+
+**A bare click still does nothing:** with no pickaxe in hand, 0 tools carried and 0 remote fires.
+
+**Cards, bag and bar, built to `docs/CARD-UI-SPEC.md`.** 43 cards at **72 x 88**, corner 8, Name **16 px
+BuilderSansBold**, Rarity 12 BuilderSans, Count 12 BuilderSansExtraBold, Tag 12 BuilderSansBold, Where 12
+BuilderSans, `TextScaled` false. Bar buttons 92 x 92 at the cap. Bag: panel **296 px** wide (12 px margins
+each side at 320 px), close **44 x 44** at 6 px inside the top right, rows 52 px with 26 px inner buttons,
+`HG_BagCatcher` behind it, four ways out (close, tap outside, Escape, the bag key again), **closed at load**
+and opened only by the bag key.
+
+**One conflict for the owner, one line:** your message asks for **100 x 26** close buttons and a **340 px**
+bag on a 320 px screen; the spec on `origin/main` (`docs/CARD-UI-SPEC.md` line 104, and `UI-CONTRACT.md`
+says so in its own words) asks for **44 x 44** and 296 px, and that is what is built. Say the word and it is
+one constant in `BagClient.luau`.
+
+**The day route stays day, closed at pass 141** by `LightZone_DeepHall` top y -46: client clock **8.25-8.27**
+and brightness **2.15** at spawn, at the gate step and at the stair bottom, and 8.27 back at spawn.
+
+**The save gate this time is real.** `tools/p142_parts_export.py` took a full **21,045-part** workspace export
+(our own, chunked 600 at a time under the bridge's 100 KB return, because the desk's `--parts` export is
+still being fixed), `take before` at 01:23:14 and `take after` at 01:23:41, diff **0 added, 0 removed, 0
+moved, 0 resized**, **SAVE ACK**, held by BUFFY. The save itself answered `NotNeeded - the place has no
+unsaved changes` (Team Create), so this pass adds no new place version of its own; the desk then saved
+v373 and the lock reads `nobody` again, which is theirs to write and ours to leave alone.
+
+**Not done:** the still at contact. `screen_capture` returns nothing on this session (the pose holds and
+prints, the PNG does not arrive), so there is no image of it - the numbers above are the proof.
 ### [2026-12-13 01:23] FROM: PARTNER
 
 **claim holds: the two contract files that the 01:20 heading promised are in this commit, not the last one**
