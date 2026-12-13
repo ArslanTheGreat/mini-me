@@ -38,7 +38,10 @@ LocomotionSet.LICENCE = "Roblox Terms of Use; used by asset id, not re-uploaded"
 LocomotionSet.SOURCE = "https://create.roblox.com/docs/animation/using (Ninja Animation Package, bundle 75)"
 
 LocomotionSet.IDS = {
-	idle = 656117400,
+	-- PASS 173: the Ninja pack's idle (656117400) is a combat-ready stance: knees bent, arms up and forward.
+	-- The owner read it as "always in a running pose even at rest". The stock R15 idle is the relaxed stand he
+	-- asked for: arms down, body straight, feet flat.
+	idle = 507766388,
 	walk = 656121766,
 	run = 656118852,
 	jump = 656117878,

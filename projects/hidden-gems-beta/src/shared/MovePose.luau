@@ -73,6 +73,11 @@ MovePose.LEAN = { walk = 0, sprint = 8 }
 -- to nothing, so it is a beat and not a permanent angle.
 MovePose.BEAT = { start = 3, stop = -2, seconds = 0.25 }
 
+-- Degrees the arms swing forward and back on the shoulder's X axis, opposite each other, scaled by the
+-- stride. A real run holds the body near vertical with the elbows at about 90 degrees; this is the arm half
+-- only, the clip bends the elbows.
+MovePose.SWING = 18
+
 -- The seven names in the order the doc and the log print them.
 MovePose.ORDER = { "forward", "forwardLeft", "left", "backLeft", "back", "backRight", "right", "forwardRight" }
 
@@ -203,9 +208,11 @@ function MovePose.step(state, input, dt: number)
 
 	-- 5. the pose the joints get. A strafe's bank only counts while the body moves, so a standing character
 	-- does not lean into a direction it is not going.
-	local moving01 = math.clamp(state.speed / MovePose.WALK_SPEED, 0, 1)
 	state.outYaw = state.yaw
-	state.outLean = state.lean + state.leanSpeed + beat
+	-- A standing body is upright. The lean, the sprint beat and the direction's small pitch only count while the
+	-- body is actually moving: at rest the idle clip owns everything and this writes the rest pose back.
+	local moving01 = math.clamp(state.speed / MovePose.WALK_SPEED, 0, 1)
+	state.outLean = (state.lean + state.leanSpeed + beat) * (if moving then moving01 else 0)
 	state.outBank = state.bank * (if moving then moving01 else 0)
 	state.outWaist = state.waist * (if moving then moving01 else 0)
 	state.outArmOpen = state.armOpen * (if moving then moving01 else 0)
@@ -213,6 +220,8 @@ function MovePose.step(state, input, dt: number)
 	state.outSprint = state.sprint
 	state.outDirection = state.direction
 	state.outSpeed = state.speed
+	-- the arms swing with the legs: the clip's own stride scaled into degrees, zero at rest
+	state.swing = MovePose.SWING * (if moving then moving01 else 0) * (if sprint then 1 else 0.6)
 	return state
 end
 
@@ -272,22 +281,31 @@ function MovePose.apply(joints, state)
 	end
 	local written = 0
 	local rad = math.rad
+	-- THE FOLD-INWARD FIX (pass 173)
+	--   Three faults were in this one block, and the owner saw all three as "folded inward, not upright":
+	--   1. `outYaw` is the DIRECTION the player moves, up to 180 degrees. It was written onto the Waist, so a
+	--      player walking back or sideways had the whole chest twisted round by up to a half turn. The facing is
+	--      the root's job by the platform's own turning; the waist only carries the small twist below.
+	--   2. The bank was on the same axis family as the lean, so a strafe rolled the chest instead of tilting it.
+	--      Lean is X (forward/back), bank is Z (side to side), twist is Y. One axis each, in that order.
+	--   3. The shoulders were written on Z, which ROLLS the arm across the chest. An arm swings forward and back
+	--      on X; Z only opens it off the body, and a real run keeps that small.
 	if joints.waist then
-		local target = CFrame.Angles(0, rad(state.outYaw or 0), 0)
-			* CFrame.Angles(rad(state.outLean or 0), 0, rad(state.outBank or 0))
-			* CFrame.Angles(0, rad(state.outWaist or 0), 0)
+		local target = CFrame.Angles(rad(state.outLean or 0), rad(state.outWaist or 0), rad(state.outBank or 0))
 		if MovePose.write(joints.waist, target) then
 			written += 1
 		end
 	end
-	local open = state.outArmOpen or 0
+	-- The arms swing opposite each other on X, in step with the stride the clip plays; `open` stays a small roll.
+	local open = math.clamp(state.outArmOpen or 0, 0, 6)
+	local swing = math.clamp((state.swing or 0) * (state.outStride or 1), -24, 24)
 	if joints.shoulderLeft then
-		if MovePose.write(joints.shoulderLeft, CFrame.Angles(0, 0, rad(-open))) then
+		if MovePose.write(joints.shoulderLeft, CFrame.Angles(rad(swing), 0, rad(-open))) then
 			written += 1
 		end
 	end
 	if joints.shoulderRight then
-		if MovePose.write(joints.shoulderRight, CFrame.Angles(0, 0, rad(open))) then
+		if MovePose.write(joints.shoulderRight, CFrame.Angles(rad(-swing), 0, rad(open))) then
 			written += 1
 		end
 	end
