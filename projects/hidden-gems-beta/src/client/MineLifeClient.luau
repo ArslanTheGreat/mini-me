@@ -243,7 +243,12 @@ if remotes then
 		impact.OnClientEvent:Connect(function(_at, _tier, trail, breaking)
 			if breaking then
 				-- 60 ms of hit-stop on the breaking blow, no camera movement
-				swingArm(true, Color3.fromRGB(255, 255, 255))
+			swingArm(true, Color3.fromRGB(255, 255, 255))
+				-- pass 153: the shard count pops once, on the break only, and nothing else on screen moves
+				local pop = _G.HG_WalletPop
+				if type(pop) == "function" then
+					pcall(pop, "Shards")
+				end
 			end
 		end)
 	end

@@ -183,20 +183,87 @@ local function debris(seam: Model, tier: string, rank: Color3, count: number, at
 	_ = seam
 end
 
--- cracks are thin dark wedges laid on the face, two more for each stage
-local function cracks(seam: Model, stage: number, at: Vector3)
+-- Pass 153: the strike a player sees. Four dust motes at the blade point, alive for half a second and gone.
+-- Parts only: no decal, no texture, no asset to load.
+local function dust(at: Vector3, colour: Color3)
+	local holder = workspace:FindFirstChild("VillageCavern") or workspace
+	for i = 1, 4 do
+		local mote = Instance.new("Part")
+		mote.Name = "Dust"
+		mote.Shape = Enum.PartType.Ball
+		mote.Size = Vector3.new(0.42, 0.42, 0.42) * (0.7 + i * 0.12)
+		mote.Color = colour
+		mote.Material = Enum.Material.SmoothPlastic
+		mote.Transparency = 0.2
+		mote.Anchored = true
+		mote.CanCollide = false
+		mote.CanQuery = false
+		mote.CanTouch = false
+		mote.CastShadow = false
+		mote.CFrame = CFrame.new(at + Vector3.new(math.random(-10, 10) / 20, math.random(-8, 8) / 20, math.random(-10, 10) / 20))
+		mote.Parent = holder
+		TweenService:Create(mote, TweenInfo.new(0.42, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			Size = mote.Size * 1.9,
+			Transparency = 1,
+			CFrame = mote.CFrame * CFrame.new(math.random(-8, 8) / 10, math.random(0, 10) / 10, math.random(-8, 8) / 10),
+		}):Play()
+		task.delay(0.5, function()
+			if mote.Parent then
+				mote:Destroy()
+			end
+		end)
+	end
+end
+
+-- Pass 153: three readable stages on the face, drawn in parts and colour, never a decal.
+--   1 CRACKED  one hairline,  2 CHIPPED  a wider crack with two branches,  3 BROKEN  the dark break face.
+local function cracks(seam: Model, stage: number, at: Vector3, aim: Vector3)
 	local old = seam:FindFirstChild("Cracks")
 	if old then
 		old:Destroy()
 	end
+	if stage <= 0 then
+		return
+	end
 	local folder = Instance.new("Folder")
 	folder.Name = "Cracks"
 	folder.Parent = seam
-	for i = 1, stage * 2 do
-		local a = (i * 47) % 360
-		local off = CFrame.Angles(0, math.rad(a), 0) * CFrame.Angles(0, 0, math.rad(18 + (i * 13) % 40))
-		part(folder, "Crack", Vector3.new(0.12, 0.08, 2.4), CFrame.new(at + Vector3.new(math.cos(math.rad(a)) * 0.9, math.sin(math.rad(a * 3)) * 0.7, math.sin(math.rad(a)) * 0.9)) * off, Color3.fromRGB(40, 40, 48), Enum.Material.SmoothPlastic, { Transparency = 0.15 })
+	local ink = Color3.fromRGB(30, 27, 30)
+	local face = CFrame.lookAt(at, at + aim)
+	if stage == 1 then
+		part(folder, "Hairline", Vector3.new(1.7, 0.07, 0.07), face * CFrame.Angles(0, 0, math.rad(22)), ink,
+			Enum.Material.SmoothPlastic, { Transparency = 0.05 })
+	elseif stage == 2 then
+		part(folder, "Crack", Vector3.new(2.2, 0.18, 0.18), face * CFrame.Angles(0, 0, math.rad(22)), ink,
+			Enum.Material.SmoothPlastic, { Transparency = 0 })
+		part(folder, "Branch", Vector3.new(1.2, 0.12, 0.12), face * CFrame.Angles(0, 0, math.rad(-34)) * CFrame.new(0.25, -0.35, 0), ink,
+			Enum.Material.SmoothPlastic, { Transparency = 0 })
+		part(folder, "Branch", Vector3.new(0.9, 0.12, 0.12), face * CFrame.Angles(0, 0, math.rad(64)) * CFrame.new(-0.2, 0.45, 0), ink,
+			Enum.Material.SmoothPlastic, { Transparency = 0 })
+	else
+		-- the break face: a dark plate the width of the seam, readable from four studs away
+		part(folder, "BreakFace", Vector3.new(2.7, 2.7, 0.12), face * CFrame.new(0, 0, 0.04), Color3.fromRGB(22, 18, 16),
+			Enum.Material.SmoothPlastic, { Transparency = 0 })
+		part(folder, "Crack", Vector3.new(2.4, 0.22, 0.22), face * CFrame.new(0, 0, 0.12) * CFrame.Angles(0, 0, math.rad(18)), ink,
+			Enum.Material.SmoothPlastic, { Transparency = 0 })
 	end
+end
+
+-- Pass 153: the break gets its own sound: the same tick, slower and a little louder, so a hit and a break
+-- never sound the same. Nothing new is uploaded.
+local function breakSound(seam: Model, tier: string)
+	local s = Instance.new("Sound")
+	s.SoundId = "rbxassetid://6895079853"
+	s.Volume = 0.3
+	s.PlaybackSpeed = if tier == "timber" then 0.55 else 0.82
+	s.RollOffMaxDistance = 80
+	s.Parent = seam
+	s:Play()
+	task.delay(1.4, function()
+		if s.Parent then
+			s:Destroy()
+		end
+	end)
 end
 
 -- the seam reacts: it loses a shard per stage and shakes
@@ -579,7 +646,10 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	seam:SetAttribute("StageName", STAGES[stage + 1])
 
 	local face = seam:GetPivot().Position + aim * 1.1
-	cracks(seam, stage, face)
+	cracks(seam, stage, face, aim)
+	-- the dust takes the seam's own break tint, so a timber hit is not stone grey
+	local tint = seam:GetAttribute("BreakTint")
+	dust(face, if typeof(tint) == "Color3" then tint else RANK[TIER_RANK[tier] or "C"])
 	loseShard(seam)
 	debris(seam, tier, RANK[TIER_RANK[tier] or "C"], if tier == "dark" then 5 else 4, face)
 	local air = mineAir()
@@ -678,6 +748,7 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 			brokeThis[seam] = true
 			local rank = RANK[TIER_RANK[tier] or "C"]
 			collapse(seam, tier, rank)
+			breakSound(seam, tier)
 			popCore(seam, player, tier)
 			if fx then
 				fx:FireClient(player, face, tier, tool.trail, true)

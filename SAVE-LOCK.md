@@ -2,7 +2,7 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: nobody
+HOLDER: none
 SINCE: -
 EXPIRES: -
-NOTE: pass 159 took the lock and gave it back without saving: route C was built and measured in Play and does not move the arm, so the place was left as it was (no SAVE ACK). The lock is free.
+NOTE: BUFFY saved BETA v419 (pass 153, SAVE ACK, nothing removed, not published): a hit now shows dust, a crack that grows over three stages, a hit sound and a different break sound, and the shard count pops once on the break. The lock is free.

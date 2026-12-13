@@ -5,6 +5,7 @@
 
 local Players = game:GetService("Players")
 local player = Players.LocalPlayer
+local TweenService = game:GetService("TweenService")
 
 local CHIPS = {
 	{ attr = "W_Shards", name = "Shards", colour = Color3.fromRGB(255, 196, 120) },
@@ -58,8 +59,32 @@ for index, chip in ipairs(CHIPS) do
 	label.Text = chip.name .. " 0"
 	label.Parent = row
 
-	rows[chip.attr] = { row = row, label = label, chip = chip }
+	-- pass 153: one short pop on a break, no shake. The scale is 1 until the pop, so the layout never moves.
+	local scale = Instance.new("UIScale")
+	scale.Scale = 1
+	scale.Parent = row
+
+	rows[chip.attr] = { row = row, label = label, chip = chip, scale = scale }
 end
+
+-- Pass 153: the break cue. MineLifeClient calls this when the Impact remote says a seam broke.
+local function pop(name: string)
+	for _, entry in pairs(rows) do
+		if entry.chip.name == name then
+			local scale = entry.scale
+			if not scale then
+				return
+			end
+			TweenService:Create(scale, TweenInfo.new(0.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 1.14 }):Play()
+			task.delay(0.1, function()
+				TweenService:Create(scale, TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Scale = 1 }):Play()
+			end)
+			return
+		end
+	end
+end
+
+_G.HG_WalletPop = pop
 
 local function refresh(attr)
 	local entry = rows[attr]
