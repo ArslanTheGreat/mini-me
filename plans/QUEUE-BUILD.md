@@ -73,3 +73,4 @@ in `docs/STANDING-RULES.md`.
 - **NEXT** holds five, in order. When NOW finishes, its first item moves up in the same turn.
 - Checked by `python3 scripts/queue_check.py`: a missing file, a missing list, an empty NOW beside
   a full NEXT, or a missing link to the rules fails the check.
+| 2026-12-13 | Pass 146: the four creature kinds on one loop (area and seam kept on the body), six graded ore nodes a map paid by letter, one talk box clear of the bag and the HUD, and `test_travel_doors` green on the two-blade rift; BETA v394 SAVE ACK, no publish | `fcc28b7` |
