@@ -216,8 +216,14 @@ function CaveLight.measure(): { any }
 	-- 12 studs of slack each way gives the hall the width of the walk rather than the width of one face.
 	-- DeepWellPortal is a surface door, so it is not a cave and it is not in this area.
 	local deepHall = union({
-		boundsBelow(stair, 0, 12),
+		boundsBelow(stair, 0, 4),
 	})
+	if deepHall then
+		-- Pass 141: the stair reaches the street, and one tall part near y 0 pushed this box up to y 19.9, so a
+		-- player at the gate was "inside the deep hall" and the whole screen went to the cave look. The hall
+		-- stops 5 studs below the stair top (the top part sits at y -41), so the gate and the stairs stay day.
+		deepHall.maxY = math.min(deepHall.maxY, -46)
+	end
 
 	return {
 		{ name = "LightZone_Mine", box = mine },

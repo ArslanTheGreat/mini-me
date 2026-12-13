@@ -16,6 +16,12 @@ local Players = game:GetService("Players")
 local CreatureLife = {}
 
 local TICK = 0.1
+-- Pass 141: a hard cap on the lantern moths. The number is counted at runtime and printed once; any moth
+-- over the cap is hidden and given no behaviour.
+local MOTH_NAME = "GlowMoth"
+local MOTH_MAX = 6
+-- One short call sound per creature, a built-in Roblox sound so no upload is needed. A real roar needs one.
+local CALL_SOUND = "rbxasset://sounds/bass.wav"
 local FLEE_SECONDS = 3
 local FLEE_RANGE = 12
 local CALL_EVERY = 11
@@ -30,6 +36,61 @@ local KINDS = {
 }
 
 local herd = {}
+
+-- A jointed rig cannot be moved by writing the model's pivot: the joints pull it back (measured on the lion:
+-- 0.60 of a 3 stud move, and 0.02 studs in 2 s of Humanoid:MoveTo). So the rig gets one root part, pinned to
+-- its lower torso by an explicit Motor6D in place of the animated `Root` joint, and only that part is moved.
+local function prepareRig(model)
+	local hum = model:FindFirstChildOfClass("Humanoid")
+	local root = model:FindFirstChild("HumanoidRootPart")
+	if not root then
+		return nil
+	end
+	if hum then
+		-- a prop, not a player: the state machine must not move the body out from under the walk
+		hum.EvaluateStateMachine = false
+		hum.WalkSpeed = 0
+		hum.JumpPower = 0
+	end
+	local body = model:FindFirstChild("LowerTorso") or model:FindFirstChild("Torso") or model.PrimaryPart
+	if not body then
+		return root
+	end
+	if not root:FindFirstChild("RootDrive") then
+		local c0, c1 = CFrame.new(), CFrame.new()
+		local animated = model:FindFirstChild("Root", true)
+		if animated and animated.ClassName == "AnimationConstraint" then
+			local ac = animated :: any
+			c0 = ac.Attachment0 and ac.Attachment0.CFrame or c0
+			c1 = ac.Attachment1 and ac.Attachment1.CFrame or c1
+			ac.Enabled = false
+		end
+		local motor = Instance.new("Motor6D")
+		motor.Name = "RootDrive"
+		motor.Part0 = root
+		motor.Part1 = body
+		motor.C0 = c0
+		motor.C1 = c1
+		motor.Parent = root
+	end
+	root.Anchored = true
+	return root
+end
+
+-- One sound per creature, played only when it is not already playing, so a call cannot stack.
+local function callSound(model, anchor)
+	local holder = model:FindFirstChild("HGCall")
+	if holder and holder:IsA("Sound") then
+		return holder
+	end
+	local sound = Instance.new("Sound")
+	sound.Name = "HGCall"
+	sound.SoundId = CALL_SOUND
+	sound.Volume = 0.45
+	sound.RollOffMaxDistance = 70
+	sound.Parent = anchor or model.PrimaryPart or model
+	return sound
+end
 
 local function nearestPlayer(position)
 	local best, bestDistance = nil, math.huge
@@ -59,9 +120,12 @@ local function collect()
 		local kind = model:IsA("Model") and KINDS[model.Name]
 		if kind then
 			local pivot = model:GetPivot()
+			local root = prepareRig(model)
 			table.insert(herd, {
 				model = model,
 				kind = kind,
+				root = root,
+				sound = root and callSound(model, root) or nil,
 				home = pivot.Position,
 				facing = pivot.LookVector,
 				target = pivot.Position,
@@ -77,6 +141,34 @@ local function collect()
 		end
 	end
 	print(string.format("[CreatureLife] %d creatures awake", #herd))
+	-- the harness counts the lantern moths at runtime and prints the number once
+	local moths = 0
+	for _, entry in ipairs(herd) do
+		if entry.model.Name == MOTH_NAME then
+			moths += 1
+		end
+	end
+	local hidden = 0
+	if moths > MOTH_MAX then
+		local seen = 0
+		for _, entry in ipairs(herd) do
+			if entry.model.Name == MOTH_NAME then
+				seen += 1
+				if seen > MOTH_MAX then
+					for _, part in ipairs(entry.model:GetDescendants()) do
+						if part:IsA("BasePart") then
+							part.Transparency = 1
+							part.CanCollide = false
+							part.CanQuery = false
+						end
+					end
+					entry.quiet = true
+					hidden += 1
+				end
+			end
+		end
+	end
+	print(string.format("[CreatureLife] lantern moths: %d of a hard max of %d (%d hidden)", moths, MOTH_MAX, hidden))
 	for _, name in ipairs({ "CaveBat", "GlowMoth", "RockBeetle", "Mundane_Lion" }) do
 		local count = 0
 		for _, entry in ipairs(herd) do
@@ -90,26 +182,28 @@ end
 
 local function step(entry, dt, now)
 	local model = entry.model
-	if not model.Parent then
+	if not model.Parent or entry.quiet then
 		return
 	end
 	local kind = entry.kind
 	local position = model:GetPivot().Position
 	local player, distance = nearestPlayer(position)
-	if distance < FLEE_RANGE and now > entry.fleeUntil - FLEE_SECONDS + 0.5 then
-		-- run: away from the player, for a few seconds, and towards home if home is the far side
-		if player then
-			if now > entry.fleeUntil then
-				entry.fled += 1
-				model:SetAttribute("HG_Fled", entry.fled)
-			end
-			entry.fleeUntil = now + FLEE_SECONDS
-			local away = (position - player.HumanoidRootPart.Position)
-			entry.target = entry.home + (away.Magnitude > 0.1 and away.Unit or Vector3.zero) * kind.range
+	if distance < FLEE_RANGE and player then
+		-- run: away from the player for a few seconds. Pass 141: when the player stands on the creature the
+		-- away vector is zero, and the old code then set the target to home, which is where the creature was
+		-- standing - so the lion never moved. A random direction breaks that tie.
+		if now > entry.fleeUntil then
+			entry.fled += 1
+			model:SetAttribute("HG_Fled", entry.fled)
 		end
-	elseif now < entry.fleeUntil then
-		-- keep running to the flee point, then go home
-	elseif (entry.target - position).Magnitude < 1.2 then
+		entry.fleeUntil = now + FLEE_SECONDS
+		local away = position - player.HumanoidRootPart.Position
+		local flatAway = Vector3.new(away.X, 0, away.Z)
+		local direction = if flatAway.Magnitude > 0.5 then flatAway.Unit
+			else Vector3.new(math.random() - 0.5, 0, math.random() - 0.5).Unit
+		entry.target = entry.home + direction * kind.range
+	elseif (entry.target - position).Magnitude < 1.5 then
+		-- arrived, or the flee point is where it already stands: choose a walk of its own
 		entry.target = waypoint(entry.home, kind.range)
 	end
 
@@ -117,29 +211,45 @@ local function step(entry, dt, now)
 	local flat = Vector3.new(goal.X, position.Y, goal.Z)
 	local delta = flat - position
 	local distanceToGoal = delta.Magnitude
+	model:SetAttribute("HG_Goal", distanceToGoal)
 	if distanceToGoal > 0.2 then
 		local stepLength = math.min(kind.speed * dt, distanceToGoal)
 		local nextPosition = position + delta.Unit * stepLength
 		entry.walked += stepLength
 		local look = CFrame.lookAt(nextPosition + Vector3.new(0, kind.lift, 0), nextPosition + delta.Unit * 4 + Vector3.new(0, kind.lift, 0))
-		model:PivotTo(look)
-		if entry.walked - (model:GetAttribute("HG_Walk") or 0) >= 0.25 then
-			model:SetAttribute("HG_Walk", entry.walked)
+		if entry.root and entry.root.Parent then
+			entry.root.CFrame = look
+		else
+			model:PivotTo(look)
 		end
+		model:SetAttribute("HG_Walk", entry.walked)
 	end
 
 	-- a call: face the nearest player and hop once
-	if player and now >= entry.nextCall and now > entry.fleeUntil then
+	if player and now >= entry.nextCall and distance > 4 then
 		entry.nextCall = now + CALL_EVERY + math.random() * 5
 		entry.calls += 1
 		model:SetAttribute("HG_Calls", entry.calls)
+		if entry.sound and not entry.sound.IsPlaying then
+			entry.sound:Play()
+		end
 		local here = model:GetPivot().Position
 		local toward = (player.HumanoidRootPart.Position - here)
 		if toward.Magnitude > 0.1 then
-			model:PivotTo(CFrame.lookAt(here + Vector3.new(0, kind.lift + 0.35, 0), here + toward.Unit * 4))
+			local hop = CFrame.lookAt(here + Vector3.new(0, kind.lift + 0.35, 0), here + toward.Unit * 4)
+			local drop = CFrame.lookAt(here + Vector3.new(0, kind.lift, 0), here + toward.Unit * 4)
+			if entry.root and entry.root.Parent then
+				entry.root.CFrame = hop
+			else
+				model:PivotTo(hop)
+			end
 			task.delay(0.25, function()
 				if model.Parent then
-					model:PivotTo(CFrame.lookAt(here + Vector3.new(0, kind.lift, 0), here + toward.Unit * 4))
+					if entry.root and entry.root.Parent then
+						entry.root.CFrame = drop
+					else
+						model:PivotTo(drop)
+					end
 				end
 			end)
 		end
