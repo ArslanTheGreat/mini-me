@@ -38,6 +38,25 @@ Studio; a paid asset needs Robux, so every paid one is rejected.
 
 **Rows with a usable free asset: 15 of 17.** The two without are the beetle body and a rope.
 
+## Taken from outside Roblox: the pickaxe file
+
+The owner sent this one on **2026-12-13**, with the licence and the numbers, so it is recorded here
+before anyone places it. It is not a Roblox store asset and it does not change the 17 rows above:
+the rule is still Roblox first, and this file is taken because the owner named it and because the
+store pickaxe ships as a `Tool` with three scripts instead of a mesh with a clean clip.
+
+| asset | source | licence | the numbers | taken |
+|---|---|---|---|---|
+| Pickaxe, stylised: curved steel head, honey wood handle, leather grip, gold ring | [grab3d.com/models/tools/pickaxe](https://grab3d.com/models/tools/pickaxe), part of the Cozy Adventure Kit | **CC0 1.0**, public domain, no attribution, no account; stated on the model page and on [grab3d.com/license](https://grab3d.com/license) | **5,640 triangles**, 2K textures, **514 KB GLB**; other formats FBX 987 KB, BLEND 464 KB, USDZ 895 KB, OBJ 531 KB | PARTNER, 2026-12-13; direct file [pickaxe.glb](https://grab3d.com/dl/pickaxe/pickaxe.glb) |
+
+**Not placed yet.** Nothing has been imported into Studio, so its scale in studs, its grip and its
+triangle count inside the place are not proven. The build side takes it for the grip and a real
+swing clip; the pass that puts it in the hand moves it into `docs/PROOF-CONTRACT.md` with a Play
+reading. 5,640 triangles is under the 8,000 budget in `docs/ASSET-COOKBOOK.md`.
+
+**What to keep.** The licence line, the triangle count and the file size stay with every copy. A
+copy without them is an asset nobody can clear later.
+
 ## Two candidates for two rows that need a second look
 
 - **Beetle.** No free beetle was found with a real search, so the row stays open. Next pass searches
@@ -55,7 +74,9 @@ that already exists.
 
 ## How to use this file
 
-1. Before you model or animate anything, find its row here.
+1. Before you model or animate anything, find its row here. A file from outside Roblox is taken only
+   with its licence, its triangle count and its source in this page, and only when the owner names it
+   or the register has no free Roblox asset.
 2. If a free candidate exists, take it, note the id, and add a "taken" line with the date and who
    took it. Do not tidy the row away.
 3. If the row says no, say what you searched and on what date, then build.
