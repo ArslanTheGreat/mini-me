@@ -23,17 +23,20 @@ Every `TextLabel` and `TextButton` sets `Font` by name. No default font is left 
 
 | property | value |
 |---|---|
-| card size | **72 x 88** px |
+| card size | **72 x 114** px |
 | corner radius | **8** px (`UICorner.CornerRadius = UDim.new(0, 8)`) |
 | background | **`#12100E`**, `BackgroundTransparency = 0` |
 | inner padding | **6** px on all four sides (`UIPadding`, each `UDim.new(0, 6)`) |
 | gap between cards | **6** px both ways |
 | columns at 320 px | **3**. The grid is 3 x 72 + 2 x 6 = 228 px inside a 296 px area; 4 columns need 306 px, so 4 only at 360 px and wider |
-| art window | 60 x 44 at 6, 6 inside the card (a 60-wide, 44-tall `ImageLabel`) |
-| name | **16** px, `BuilderSansBold`, `#F5F1E6`, one line, `TextTruncate = AtEnd` |
-| second line | **12** px, `BuilderSans`, `#CEC6BA`, one line |
-| name baseline | 6 px under the art window; second line 4 px under the name |
-| layer order | card, art, edge band, shape token, name, second line, corner chip |
+| art window | 60 x 56 at 6, 6 inside the card: the full width inside the padding, the top two thirds of the card (a 60-wide, 56-tall `ImageLabel`) |
+| footer plate | 60 x 46 at 6, 62, `#1C1916`, one step lighter than the card |
+| name | **16** px, `BuilderSansBold`, `#F5F1E6`, one line, `TextTruncate = AtEnd`, first footer row at y 62 |
+| second line (rarity word) | **12** px, `BuilderSans`, `#CEC6BA`, one line, second footer row at y 80 |
+| level | **12** px, `BuilderSansExtraBold`, `#CEC6BA`, one line, third footer row at y 94 |
+| row spacing | the three footer rows are 18, 14 and 14 px tall at y 62, 80 and 94: no row overlaps another and the last one ends 6 px above the card edge |
+| layer order | card, footer, art, edge band, shape token, name, rarity word, level |
+| a slot smaller than the card | **never** scales the card down: a card under 72 x 114 keeps scale 1 and the panel drops to two columns |
 | `TextScaled` | **off on every label.** A card must follow the player's Text Size setting |
 | `UITextSizeConstraint` | none on a card; it stops the player's setting from applying |
 
@@ -43,12 +46,13 @@ Read as the card's own 72 x 88 box, x across and y down:
 
 | element | rect | notes |
 |---|---|---|
-| **art window** | x 6..66, y 6..50 | 60 x 44, `ScaleType = Crop` |
-| **name** | x 10..66, y 52..70 | 16 px; starts 4 px right of the edge band so the band is never covered |
-| **second line** (rarity word, weight or value) | x 10..66, y 70..86 | 12 px |
-| **rarity edge band** | x 6..9, y 6..82 | 3 px wide, full height inside the padding, in the rank colour |
+| **art window** | x 6..66, y 6..62 | 60 x 56, `ScaleType = Crop` |
+| **footer plate** | x 6..66, y 62..108 | 60 x 46, `#1C1916` |
+| **name** | x 10..66, y 62..80 | 16 px; starts 4 px right of the edge band so the band is never covered |
+| **second line** (rarity word) | x 10..66, y 80..94 | 12 px |
+| **level** | x 10..66, y 94..108 | 12 px `BuilderSansExtraBold`, printed as `LEVEL 7`; no chip in the corner any more |
+| **rarity edge band** | x 6..9, y 6..108 | 3 px wide, full height inside the padding, in the rank colour |
 | **shape token** | x 56..66, y 6..16 | 10 x 10, in the rank colour, top-right over the art |
-| **corner chip** (level or count) | x 44..64, y 68..88 | 20 x 20, `BuilderSansExtraBold` 12 px digits, dark text on the rank colour at 90% |
 
 ## 3. The rarity cue, in full
 
@@ -126,8 +130,10 @@ not on contrast - do not "fix" it with a brighter colour.
 
 ## 8. Done, when all of these are true
 
-1. The card is **72 x 88**, 3 columns at 320, 6 px padding, 6 px gaps.
-2. The name is **16 px `BuilderSansBold`**; the second line is **12 px `BuilderSans`**.
+1. The card is **72 x 114**, 3 columns at 320, 6 px padding, 6 px gaps, and a card never draws under
+   that size: a panel too narrow for 3 columns gets 2 columns.
+2. The name is **16 px `BuilderSansBold`**; the rarity word and the level are **12 px**. The art window is
+   **60 x 56** and the footer is three rows that never overlap or clip.
 3. No label on a card or in the bar is under **12 px**, and no `Gotham` or `Arial` is left in the
    card, the bag or the bar.
 4. The rarity band, the shape token and the word are all present and agree.
@@ -139,7 +145,14 @@ not on contrast - do not "fix" it with a brighter colour.
 
 ## 9. Where this lands in the contract
 
-`docs/UI-CONTRACT.md` gets four rows, all measured off `src` by `scripts/test/test_ui_contract.py`:
-`card-size` (72 x 88), `card-name-size` (16), `card-label-size` (12, the smallest on a card) and
-`card-font` (BuilderSans and BuilderSansBold only). A row goes green only when the code matches it;
-no one changes a row to match the code.
+`docs/UI-CONTRACT.md` carries two card rows, both measured off `src` by `scripts/test/test_ui_contract.py`:
+`card-size` (**72 x 114**) and `card-art` (**60 x 56 at 6, 6**). A row goes green only when the code
+matches it; no one changes a row to match the code. The name, the rarity word and the level are checked by
+`scripts/test/test_card_plate.py`, which reads every rect and size out of `CardArt.luau`.
+
+## 10. Changes in pass 150
+
+The owner's word of 13 Dec 2026: "the card looks smaller then it was and even less detail, i feel like
+the bottom half is gone". The card is taller (**114**, was 88), the art window fills the full width and
+the top two thirds (**60 x 56**, was 60 x 44), the footer is three rows and the corner chip is gone: the
+level is the third row. The contract's `card-size` row moved from 72 x 88 to 72 x 114 for the same reason.

@@ -24,6 +24,7 @@ BAG_AT_320 = 296
 BAG_CLOSE = (100, 26)  # the one close button, on every panel
 BAG_INSET = 6
 HUD = BETA / "shared" / "HudLayout.luau"
+CARDART = BETA / "shared" / "CardArt.luau"
 CLOSE_BUTTON = BETA / "shared" / "CloseButton.luau"
 CLOSE_FILES = (BAG, BUTTONS, BETA / "client" / "GuidanceHud.luau", BETA / "client" / "GearPanel.luau",
                BETA / "client" / "HudClient.luau", BETA / "client" / "DeepWellClient.luau",
@@ -307,10 +308,23 @@ def check_bag_height() -> tuple[bool, str]:
 
 
 def check_card_size() -> tuple[bool, str]:
-    """The card is 72 x 88, the size the collection and the edge stack both use."""
+    """The card is 72 x 114, the size the collection and the edge stack both use."""
     width = numbers(r"HudLayout\.CARD_W = ([0-9.]+)", text(HUD), "CARD_W")[0]
     height = numbers(r"HudLayout\.CARD_H = ([0-9.]+)", text(HUD), "CARD_H")[0]
-    return (width, height) == (72, 88), "%.0f x %.0f px (agreed 72 x 88)" % (width, height)
+    return (width, height) == (72, 114), "%.0f x %.0f px (agreed 72 x 114)" % (width, height)
+
+
+def check_card_art() -> tuple[bool, str]:
+    """The art window is 60 x 56 at 6, 6: the full width inside the padding, the top two thirds."""
+    found = re.search(r"CardArt\.PICTURE = \{ x = ([0-9.]+), y = ([0-9.]+), w = ([0-9.]+), h = ([0-9.]+) \}",
+                      text(CARDART))
+    if not found:
+        return False, "CardArt.PICTURE is missing"
+    x, y, w, h = (float(v) for v in found.groups())
+    pad = numbers(r"HudLayout\.CARD_PAD = ([0-9.]+)", text(HUD), "CARD_PAD")[0]
+    card_w = numbers(r"HudLayout\.CARD_W = ([0-9.]+)", text(HUD), "CARD_W")[0]
+    ok = (x, y, w, h) == (6.0, 6.0, 60.0, 56.0) and w == card_w - pad * 2
+    return ok, "%.0f x %.0f at %.0f, %.0f (agreed 60 x 56 at 6, 6)" % (w, h, x, y)
 
 
 def check_exit_bag_key() -> tuple[bool, str]:
@@ -391,6 +405,7 @@ CHECKS = {
     "talk-four-ways": check_talk_four_ways,
     "bag-panel-height": check_bag_height,
     "card-size": check_card_size,
+    "card-art": check_card_art,
 }
 
 

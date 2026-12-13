@@ -74,7 +74,7 @@ local edge = Instance.new("Frame")
 edge.Name = "Party edge"
 edge.AnchorPoint = Vector2.new(1, 0)
 edge.Position = UDim2.new(1, -HudLayout.MARGIN, 0, 96)
-edge.Size = UDim2.new(0, HudLayout.CARD_W + 4, 0, 168)
+edge.Size = UDim2.new(0, HudLayout.CARD_W + 4, 0, HudLayout.CARD_H + 4)
 edge.BackgroundTransparency = 1
 edge.Parent = gui
 
@@ -330,7 +330,8 @@ function drawPageNow()
 			gridFrame.Position = UDim2.new(0, 0, 0, 26)
 			gridFrame.BackgroundTransparency = 1
 			gridFrame.Parent = block
-			-- 3 columns at 320 px wide, 4 at 360, 5 at 480; cells are 72 x 88 with 6 px gaps
+			-- 3 columns at 320 px wide, 4 at 360, 5 at 480, 2 when the panel is too narrow; cells are 72 x 114
+			-- with 6 px gaps, and a card is never drawn under its design size
 			local gridW = math.max(scroll.AbsoluteSize.X, page.AbsoluteSize.X - 30)
 			local cols = HudLayout.cardColumns(gridW)
 			local rows = math.ceil(#group / cols)

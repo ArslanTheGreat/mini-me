@@ -22,10 +22,11 @@ HudLayout.GAP_MAX = 12
 HudLayout.BAR_SHARE = 0.96 -- the row uses the width up to this share, margins first
 HudLayout.TOP_HEIGHT = 52
 HudLayout.BANNER_HEIGHT = 34
--- The card is 72 x 88 px at 320 px wide, with 6 px of inner padding and 6 px between cards
--- (docs/CARD-UI-SPEC.md). The name is 16 px BuilderSansBold and the second line 12 px BuilderSans.
+-- The card is 72 x 114 px at 320 px wide, with 6 px of inner padding and 6 px between cards
+-- (docs/CARD-UI-SPEC.md). The top 60 x 56 is her art and the footer under it is three rows: the name at
+-- 16 px BuilderSansBold, the rarity word at 12 px and the level at 12 px.
 HudLayout.CARD_W = 72
-HudLayout.CARD_H = 88
+HudLayout.CARD_H = 114
 HudLayout.CARD_PAD = 6
 HudLayout.CARD_GAP = 6
 HudLayout.CARD_RADIUS = 8
@@ -44,14 +45,18 @@ function HudLayout.bagWidth(screenWidth: number): number
 	return math.max(HudLayout.BAG_MIN, math.min(HudLayout.BAG_MAX, screenWidth - HudLayout.BAG_MARGIN * 2))
 end
 
--- 3 columns at 320 px wide, 4 at 360, 5 at 480: a row of n cards is n * 72 + (n - 1) * 6 px
+-- 3 columns at 320 px wide, 4 at 360, 5 at 480: a row of n cards is n * 72 + (n - 1) * 6 px.
+-- A card never draws under its design size, so a panel too narrow for 3 columns gets 2, not smaller cards
+-- (owner's word, 13 Dec 2026: the card must not look smaller than it is).
 function HudLayout.cardColumns(width: number): number
 	if width >= 480 then
 		return 5
 	elseif width >= 360 then
 		return 4
+	elseif width >= HudLayout.CARD_W * 3 + HudLayout.CARD_GAP * 2 then
+		return 3
 	end
-	return 3
+	return 2
 end
 
 -- the six bottom buttons, in the order Pyro agreed

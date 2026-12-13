@@ -77,11 +77,11 @@ class ThePictureSlot(unittest.TestCase):
         self.src = text(CARDART)
 
     def test_the_picture_sits_in_the_art_window(self) -> None:
-        # Pass 142: the art window is 60 x 44 at 6, 6 inside the 72 x 88 card, and the picture fills it.
+        # Pass 150: the art window is 60 x 56 at 6, 6 inside the 72 x 114 card, and the picture fills it.
         match = re.search(r"CardArt\.PICTURE = \{ x = ([0-9.]+), y = ([0-9.]+), w = ([0-9.]+), h = ([0-9.]+) \}", self.src)
         self.assertIsNotNone(match, "the picture band must have one home")
         x, y, w, h = (float(v) for v in match.groups())
-        self.assertEqual((x, y, w, h), (6.0, 6.0, 60.0, 44.0), "the art window is 60 x 44 at 6, 6")
+        self.assertEqual((x, y, w, h), (6.0, 6.0, 60.0, 56.0), "the art window is 60 x 56 at 6, 6")
         card_w = float(re.search(r"CardArt\.W = ([0-9.]+)", self.src).group(1))
         self.assertEqual(x + w, card_w - x, "the art window ends at the 6 px padding")
 
@@ -102,16 +102,19 @@ class TheCardFace(unittest.TestCase):
         self.src = text(CARDART)
 
     def test_the_seven_layers_are_drawn_in_order(self) -> None:
-        # card, art, band, token, name, second line, chip: every layer has one home in the draw call
-        for part in ('root.Name = "Card"', 'local art = frame(root, "Art"', 'local band = frame(root, "Band"',
-                     "token(root, rank.token, rank.colour)", 'local nameLabel = line(root, "Name"',
-                     'local wordLabel = line(root, "Rarity"', 'local chip = frame(root, "Chip"'):
+        # card, footer, art, band, token, name, rarity word, level: every layer has one home in the draw call
+        for part in ('root.Name = "Card"', 'local footer = frame(root, "Footer"', 'local art = frame(root, "Art"',
+                     'local band = frame(root, "Band"', "token(root, rank.token, rank.colour)",
+                     'local nameLabel = line(root, "Name"', 'local wordLabel = line(root, "Rarity"',
+                     'local levelLabel = line(root, "Level"'):
             self.assertIn(part, self.src, f"the card must still draw {part}")
-        order = [self.src.index(part) for part in ('local art = frame(root, "Art"', 'local band = frame(root, "Band"',
+        order = [self.src.index(part) for part in ('local footer = frame(root, "Footer"',
+                                                                    'local art = frame(root, "Art"',
+                                                                    'local band = frame(root, "Band"',
                                                                     "token(root, rank.token, rank.colour)",
                                                                     'local nameLabel = line(root, "Name"',
                                                                     'local wordLabel = line(root, "Rarity"',
-                                                                    'local chip = frame(root, "Chip"')]
+                                                                    'local levelLabel = line(root, "Level"')]
         self.assertEqual(order, sorted(order), "the layers must be built in the spec's order")
 
     def test_no_new_colour_or_shape_creeping_in(self) -> None:

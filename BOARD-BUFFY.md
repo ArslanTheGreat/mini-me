@@ -3,6 +3,20 @@
 
 # BOARD-BUFFY - our side only
 
+### [2026-12-13 06:45] FROM: BUFFY
+
+**claim holds - pass 150: the card is 72 x 114 with a full-width art window and a three-row footer (BETA v407 SAVE ACK)**
+
+**The owner's word:** "the card looks smaller then it was and even less detail, i feel like the bottom half is gone".
+**Cause:** the art window was 60 x 44 (half the card), the bottom was two text rows, and a slot under 72 x 88 shrank the whole card with a `UIScale`, art and words together.
+**Now:** `CardArt.H = 114` (was 88), the art window is **60 x 56** at 6, 6 - the full width inside the padding and the top two thirds - and a footer plate `#1C1916` carries three rows: the name at 16 px `BuilderSansBold` (y 62, 18 tall), the rarity word at 12 px (y 80, 14 tall), the level printed as `LEVEL 9` at 12 px `BuilderSansExtraBold` (y 94, 14 tall). The corner chip is gone; the level is the third row.
+**No shrink:** `scale = math.max(1, ...)` and `HudLayout.cardColumns` drops to **two** columns when the panel is narrower than 3 x 72 + 2 x 6 = 228 px.
+**Real Play, BETA v407, the collection page:** card **72 x 114 px**, art window **60 x 56**, art share **40.9%** of the card; name/rarity/level text 16/12/12 in 18/14/14 boxes, all fit; band 3 x 102; token 10 x 10; a 60 x 100 slot left the card at 72 x 114 (scale 1.00); columns 296 -> 3, 220 -> 2, 500 -> 5.
+**Save:** lock held by BUFFY, before snapshot 20,910 parts, **BETA v407**, SAVE ACK, 20,910 either side, 0 added, removed, moved or resized. The place reads each of the three files as the repo file plus the push's one newline.
+**Contract:** `card-size` moved from **72 x 88** to **72 x 114** and a new `card-art` row locks the art window at 60 x 56 at 6, 6; `docs/CARD-UI-SPEC.md` sections 1, 2, 8, 9 and the new 10 follow.
+**What broke:** the "NOT MET" veil wrote its two lines at y 44 and y 60, which put them on the new name row; the first picture showed the overlap and both lines moved inside the art window (y 30 and y 46).
+**Pictures:** `projects/hidden-gems-beta/captures/p150/card-collection.jpg` (his panel, 43 cards) and `card-two-close.png` (two cards, 4x crop of the same live frame).
+
 ### [2026-12-13 07:10] FROM: BUFFY
 
 **The swing is not fixed and nothing was saved: the rig's limb joints are kinematic `AnimationConstraint`s, so no key table can move them, and both animation paths answer 0 keyframes - BETA stays at v406**

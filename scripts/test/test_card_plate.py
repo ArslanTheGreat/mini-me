@@ -65,33 +65,35 @@ def ranks() -> dict[str, dict[str, object]]:
 
 
 class TheCardSize(unittest.TestCase):
-    def test_the_card_is_72_by_88(self) -> None:
-        self.assertEqual((number("W"), number("H")), (72, 88), "the card must be 72 x 88 px")
+    def test_the_card_is_72_by_114(self) -> None:
+        self.assertEqual((number("W"), number("H")), (72, 114), "the card must be 72 x 114 px")
 
     def test_the_corner_and_the_padding(self) -> None:
         self.assertEqual(number("RADIUS"), 8, "the corner radius is 8 px")
         self.assertEqual(number("PAD"), 6, "the inner padding is 6 px")
 
-    def test_the_art_window_is_60_by_44_inside_the_padding(self) -> None:
+    def test_the_art_window_is_60_by_56_inside_the_padding(self) -> None:
         art = rect("PICTURE")
-        self.assertEqual(art, {"x": 6, "y": 6, "w": 60, "h": 44})
+        self.assertEqual(art, {"x": 6, "y": 6, "w": 60, "h": 56})
         self.assertEqual(art["x"] + art["w"], number("W") - number("PAD"), "the art ends at the padding")
         self.assertEqual(art["x"], number("PAD"), "the art starts at the padding")
 
-    def test_the_name_and_the_line_use_the_spec_rects(self) -> None:
-        # docs/CARD-UI-SPEC.md, section 2: name x 10..66 y 52..70, second line x 10..66 y 70..86
+    def test_the_footer_has_three_rows_that_never_overlap(self) -> None:
+        # docs/CARD-UI-SPEC.md, section 2: name x 10..66 y 62..80, rarity y 80..94, level y 94..108
         name = rect("NAME")
-        line = rect("LINE")
-        self.assertEqual((name["x"], name["y"]), (10, 52))
+        rarity = rect("RARITY")
+        level = rect("LEVEL")
+        self.assertEqual((name["x"], name["y"]), (10, 62))
         self.assertEqual((name["w"], name["h"]), (56, 18))
-        self.assertEqual((line["x"], line["y"]), (10, 70))
-        self.assertEqual((line["w"], line["h"]), (56, 16))
+        self.assertEqual((rarity["x"], rarity["y"], rarity["w"], rarity["h"]), (10, 80, 56, 14))
+        self.assertEqual((level["x"], level["y"], level["w"], level["h"]), (10, 94, 56, 14))
         art = rect("PICTURE")
-        self.assertGreater(name["y"], art["y"] + art["h"], "the name sits under the art window")
-        self.assertGreaterEqual(line["y"], name["y"] + name["h"], "the second line sits under the name")
-
-    def test_the_chip_is_20_by_20_in_the_corner(self) -> None:
-        self.assertEqual(rect("CHIP"), {"x": 44, "y": 68, "w": 20, "h": 20})
+        self.assertGreaterEqual(name["y"], art["y"] + art["h"], "the name sits under the art window")
+        self.assertGreaterEqual(rarity["y"], name["y"] + name["h"], "the rarity sits under the name")
+        self.assertGreaterEqual(level["y"], rarity["y"] + rarity["h"], "the level sits under the rarity")
+        self.assertEqual(level["y"] + level["h"], number("H") - number("PAD"),
+                         "the level row ends 6 px above the card edge, so nothing clips")
+        self.assertEqual(rect("FOOTER"), {"x": 6, "y": 62, "w": 60, "h": 46})
 
     def test_three_columns_fit_320(self) -> None:
         layout = LAYOUT.read_text(encoding="utf-8")
@@ -143,7 +145,7 @@ class TheType(unittest.TestCase):
                                 "a label on the card is under 12 px")
         body = source()
         self.assertIn("CardArt.LINE_SIZE,\n\t\t\tEnum.Font.BuilderSansExtraBold", body,
-                      "the chip digits take the 12 px line size")
+                      "the level row takes the 12 px line size")
 
 
 class TheRarityCue(unittest.TestCase):
@@ -165,11 +167,11 @@ class TheRarityCue(unittest.TestCase):
 
     def test_the_card_draws_the_band_and_the_token(self) -> None:
         body = source()
-        self.assertIn('local band = frame(root, "Band", UDim2.fromOffset(6, 6), UDim2.fromOffset(3, 76)', body)
+        self.assertIn('local band = frame(root, "Band", UDim2.fromOffset(6, 6), UDim2.fromOffset(3, 102)', body)
         self.assertIn("token(root, rank.token, rank.colour)", body)
 
     def test_the_band_is_3_px_wide(self) -> None:
-        self.assertIn("UDim2.fromOffset(3, 76)", source())
+        self.assertIn("UDim2.fromOffset(3, 102)", source())
         self.assertEqual(BAND, 3)
 
     def test_no_gold_on_a_card(self) -> None:

@@ -1,10 +1,14 @@
 --!nonstrict
 -- ReplicatedStorage/Shared/CardArt
--- Pass 142: the card is built to docs/CARD-UI-SPEC.md. One design, drawn at 72 x 88 px and scaled to the
--- slot it is given: a 60 x 44 art window at 6, 6, her name at 16 px BuilderSansBold, the rarity word at
--- 12 px BuilderSans under it, a 3 px rank edge band down the left, a 10 x 10 shape token in the corner and
--- the level in a 20 x 20 chip. Rarity is a band, a shape and a word at once, and never gold: gold belongs
--- to the doors, rims and the town, not to a card.
+-- Pass 142: the card is built to docs/CARD-UI-SPEC.md. One design, drawn at 72 x 114 px and scaled up to
+-- the slot it is given: a 60 x 56 art window at 6, 6 - the top two thirds - and a footer of three rows under
+-- it: her name at 16 px BuilderSansBold, the rarity word at 12 px BuilderSans, the level at 12 px. A 3 px
+-- rank edge band runs down the left and a 10 x 10 shape token sits in the corner of the art. Rarity is a
+-- band, a shape and a word at once, and never gold: gold belongs to the doors, rims and the town, not to a
+-- card.
+--
+-- Pass 150: the card never draws smaller than this design. A slot under 72 x 114 keeps scale 1, and the
+-- panel gives that width two columns instead of smaller cards (HudLayout.cardColumns).
 --
 -- No label on a card is TextScaled and no label carries a UITextSizeConstraint, so the player's own Text
 -- Size setting reaches every word.
@@ -97,20 +101,21 @@ end
 -- Every number below is a row in docs/CARD-UI-SPEC.md at 320 px wide. The card is drawn at this size and a
 -- UIScale fills whatever slot it is given, so the grid, the party edge and the reveal share one design.
 CardArt.W = 72
-CardArt.H = 88
+CardArt.H = 114
 CardArt.PAD = 6
 CardArt.RADIUS = 8
 CardArt.NAME_SIZE = 16
 CardArt.LINE_SIZE = 12
--- the art window: 60 x 44 at 6, 6 inside the card
-CardArt.PICTURE = { x = 6, y = 6, w = 60, h = 44 }
--- the name and the second line sit 6 px and 4 px under the art window
-CardArt.NAME = { x = 10, y = 52, w = 56, h = 18 }
-CardArt.LINE = { x = 10, y = 70, w = 56, h = 16 }
--- the chip is 20 x 20 in the bottom right corner, and the second line stops before it
-CardArt.CHIP = { x = 44, y = 68, w = 20, h = 20 }
+-- the art window: 60 x 56 at 6, 6 inside the card, the full width and the top two thirds
+CardArt.PICTURE = { x = 6, y = 6, w = 60, h = 56 }
+-- the footer under the art: a quiet plate, then three rows - the name, the rarity word, the level
+CardArt.FOOTER = { x = 6, y = 62, w = 60, h = 46 }
+CardArt.NAME = { x = 10, y = 62, w = 56, h = 18 }
+CardArt.RARITY = { x = 10, y = 80, w = 56, h = 14 }
+CardArt.LEVEL = { x = 10, y = 94, w = 56, h = 14 }
 
 local INK = Color3.fromRGB(18, 16, 14) -- #12100E, the card background
+local FOOTER_INK = Color3.fromRGB(28, 25, 22) -- #1C1916, the footer plate: one step up from the card
 local PAPER = Color3.fromRGB(245, 241, 230) -- #F5F1E6, the name
 local LINE_INK = Color3.fromRGB(206, 198, 186) -- #CEC6BA
 local PAGE_INK = Color3.fromRGB(246, 240, 230)
@@ -371,7 +376,8 @@ function CardArt.draw(parent, g, opts)
 	corner.CornerRadius = UDim.new(0, CardArt.RADIUS)
 	corner.Parent = root
 
-	-- the design is 72 x 88; a UIScale fills the slot, so a bigger card is the same card
+	-- the design is 72 x 114: a bigger slot is the same card, and a smaller one never scales the card down.
+	-- A card under its design size loses its words, so the floor is 1 and the panel gives two columns instead.
 	local scale = Instance.new("UIScale")
 	scale.Parent = root
 	local function fit()
@@ -380,7 +386,7 @@ function CardArt.draw(parent, g, opts)
 			scale.Scale = 1
 			return
 		end
-		scale.Scale = math.min(slot.X / CardArt.W, slot.Y / CardArt.H)
+		scale.Scale = math.max(1, math.min(slot.X / CardArt.W, slot.Y / CardArt.H))
 	end
 	fit()
 	local record = fits[parent]
@@ -395,7 +401,12 @@ function CardArt.draw(parent, g, opts)
 	end
 	record.fit = fit
 
-	-- 2. the art window: 60 x 44 at 6, 6. Her drawn head is always built, and a picture is laid over it, so a
+	-- 1b. the footer plate: 60 x 46 at 6, 62, one step lighter than the card, under the three word rows
+	local footer = frame(root, "Footer", UDim2.fromOffset(CardArt.FOOTER.x, CardArt.FOOTER.y),
+		UDim2.fromOffset(CardArt.FOOTER.w, CardArt.FOOTER.h), FOOTER_INK)
+	footer.ZIndex = 1
+
+	-- 2. the art window: 60 x 56 at 6, 6. Her drawn head is always built, and a picture is laid over it, so a
 	-- picture that fails to load leaves her face instead of an empty window.
 	local art = frame(root, "Art", UDim2.fromOffset(CardArt.PICTURE.x, CardArt.PICTURE.y),
 		UDim2.fromOffset(CardArt.PICTURE.w, CardArt.PICTURE.h), clothOf(g))
@@ -416,8 +427,8 @@ function CardArt.draw(parent, g, opts)
 		picture.Parent = root
 	end
 
-	-- 3. the rarity edge band: x 6..9, y 6..82, 3 px wide, full height inside the padding
-	local band = frame(root, "Band", UDim2.fromOffset(6, 6), UDim2.fromOffset(3, 76), rank.colour)
+	-- 3. the rarity edge band: x 6..9, y 6..108, 3 px wide, full height inside the padding
+	local band = frame(root, "Band", UDim2.fromOffset(6, 6), UDim2.fromOffset(3, 102), rank.colour)
 	band.ZIndex = 3
 
 	-- 4. the shape token in the top right corner of the art
@@ -428,22 +439,17 @@ function CardArt.draw(parent, g, opts)
 		CardArt.NAME_SIZE, Enum.Font.BuilderSansBold, PAPER, g.name)
 	nameLabel.ZIndex = 5
 
-	-- 6. the second line: 12 px BuilderSans, the rarity word, in the band's colour
-	local hasChip = count > 0
-	local lineW = if hasChip then CardArt.CHIP.x - CardArt.LINE.x else CardArt.LINE.w
-	local wordLabel = line(root, "Rarity", CardArt.LINE.x, CardArt.LINE.y, lineW, CardArt.LINE.h,
+	-- 6. the second row of the footer: 12 px BuilderSans, the rarity word, in the band's colour
+	local wordLabel = line(root, "Rarity", CardArt.RARITY.x, CardArt.RARITY.y, CardArt.RARITY.w, CardArt.RARITY.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSans, rank.colour, word)
 	wordLabel.ZIndex = 5
 
-	-- 7. the corner chip: 20 x 20, digits 12 px, dark on the rank colour at 90%
-	if hasChip then
-		local chip = frame(root, "Chip", UDim2.fromOffset(CardArt.CHIP.x, CardArt.CHIP.y),
-			UDim2.fromOffset(CardArt.CHIP.w, CardArt.CHIP.h), rank.colour)
-		chip.BackgroundTransparency = 0.1
-		chip.ZIndex = 6
-		local digits = line(chip, "Count", 0, 0, CardArt.CHIP.w, CardArt.CHIP.h, CardArt.LINE_SIZE,
-			Enum.Font.BuilderSansExtraBold, INK, tostring(math.floor(count)), true)
-		digits.ZIndex = 6
+	-- 7. the third row of the footer: 12 px BuilderSansExtraBold digits, quiet under the name
+	if count > 0 then
+		local levelLabel = line(root, "Level", CardArt.LEVEL.x, CardArt.LEVEL.y, CardArt.LEVEL.w, CardArt.LEVEL.h,
+			CardArt.LINE_SIZE,
+			Enum.Font.BuilderSansExtraBold, LINE_INK, string.format("LEVEL %d", math.floor(count)))
+		levelLabel.ZIndex = 5
 	end
 
 	-- not met: dark, quiet, and still a card
@@ -451,10 +457,11 @@ function CardArt.draw(parent, g, opts)
 		local veil = frame(root, "Not met", UDim2.fromOffset(0, 0), UDim2.fromOffset(CardArt.W, CardArt.H), Color3.fromRGB(12, 10, 14))
 		veil.BackgroundTransparency = 0.45
 		veil.ZIndex = 7
-		local tag = line(veil, "Tag", 6, 34, 60, 16, 12, Enum.Font.BuilderSansBold,
+		-- pass 150: both veil lines sit inside the art window (6..62), so they never land on the footer rows
+		local tag = line(veil, "Tag", 6, 30, 60, 16, 12, Enum.Font.BuilderSansBold,
 			Color3.fromRGB(196, 186, 172), "NOT MET", true)
 		tag.ZIndex = 8
-		local where = line(veil, "Where", 6, 50, 60, 16, 12, Enum.Font.BuilderSans,
+		local where = line(veil, "Where", 6, 46, 60, 16, 12, Enum.Font.BuilderSans,
 			Color3.fromRGB(140, 130, 120), g.zoneName or "", true)
 		where.ZIndex = 8
 	end

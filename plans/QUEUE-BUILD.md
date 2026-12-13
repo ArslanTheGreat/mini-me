@@ -77,3 +77,4 @@ in `docs/STANDING-RULES.md`.
 | 2026-12-13 | Pass 147: a refused step is now a slide, a step away and an escape, and the last word pulls any body to 4.00 from a seam; one short talk box at the bag's width with the shared close, the walk stopped and a dot press to end. BETA v396 SAVE ACK, no publish | `bc433c0` |
 | 2026-12-13 | Pass 148: the ultimate contract in one module, one 3.5 s cinematic any girl can play, and three girls wired end to end (Ember, Tide, Umbra). Charge in play only, cooldown 45 s, seam effects only, no parts. BETA v400 SAVE ACK, no publish | `82a7a42` |
 | 2026-12-13 | Pass 149: the core keeps the node's letter, eight sibling waits get a 2 s timeout and a plain fallback, and OreNodes keeps a place's own SeamTier. Played on the saved place: node IV -> core IV in 3 swings. BETA v403 SAVE ACK, nothing removed, not published | `f65ee20` |
+| 150 | Card layout: 72 x 114, art 60 x 56, three-row footer, no scale under design | done, BETA v407 SAVE ACK |
