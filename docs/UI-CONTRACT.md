@@ -59,6 +59,27 @@ calls `readGems()`, and the boot read fills the counts while the panel stays clo
 `HG_BagCatcher` behind the panel closes it on a tap outside, and the CLOSE button hides both. The
 row reads green; the width, the close button, Escape and the bag-key toggle are still open.
 
+## Evidence - the green rows
+
+One line per row that a finished job closed. **version** is the place version the number was read
+in Play; where no capture file records it, the line says so.
+
+| row | closed by | place version | capture |
+| --- | --- | --- | --- |
+| bag-starts-closed | `b5ff4ce` (pass 138) | no place version - this is client code, so it runs in every place | none - feed pass 138 records the Play read: panel false at load, catcher false, counts already filled |
+| exit-outside-tap | `b5ff4ce` | same | none - same pass 138 read: an outside tap at 300,400 hid the panel |
+| hud-row-height | code only, `HudLayout.luau` | no place version | none - measured by running `HudLayout.bottomBar` at 320 x 568 in the test |
+| font-size | code only, `BagClient` and `HudButtons` | no place version | none - read from the smallest `TextSize` in the two files |
+| exit-close | code only, `BagClient` | no place version | none - read from the `close.Activated` handler |
+
+## Why nine rows fail, and why that is not a break
+
+**Nine of the fourteen rows fail today on purpose** - `bag-panel-width`, `bag-panel-scale`,
+`hud-panel-width`, `bag-close`, `hud-close`, `tap-targets`, `bag-close-clear`, `exit-escape` and
+`exit-bag-key`. The build side owns `src`, and it still carries the old numbers: a 340 px panel with
+no `UIScale`, 100 x 26 close buttons, no Escape handler, and a bag key that only opens. The red test
+is the work list, not a regression: it goes green when the code changes, never by editing this table.
+
 ## When a row goes green
 
 The build side owns `src`. Do not change a number here to match the code: change the code until

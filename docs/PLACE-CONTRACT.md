@@ -25,6 +25,20 @@ If the code drifts, the test names the row and the two numbers.
 | door-adopt | adopted | projects/hidden-gems-beta/src/server/TravelDoors.luau | 182 | `buildDoor` must find `Door_<key>`, set `TravelPlaceId` on it, and `Doors.start` must count it as adopted | locked |
 | pickaxe-required | pickaxe in hand | projects/hidden-gems-beta/src/server/PhysicalMining.luau | 412 | `PhysicalMining.strike` refuses the swing when no `Tool` with `ToolId == "pickaxe"` is in the character, before `Mine_SwingAt`, `MineStr` or `cracks` | locked |
 
+## Evidence - the place version each row was read in
+
+One line per row that a finished job closed. **version** is the place version the number was read
+in Play, not the version of a build. Where no capture file records the number, the line says so
+instead of naming one.
+
+| row | closed by | place version | capture |
+| --- | --- | --- | --- |
+| door-clear | `cda8b36`, the source the place has run since pass 132, written back in pass 136 | **v332** first (board, 18:52: clear height 2.95 to 8.00), **v339** held it (feed, pass 136) | `captures/p141/RIFT.md` - read in Play: "clear height 8.00 under the lintel, 5.60 wide: unchanged" |
+| well-lip | the same commit | **v332** (board, 18:52: `Portal step` 0.80 to 0.30) | none - no capture records the 0.30; the number rests on the board and the locked test |
+| mouth-headroom | the same commit, under the lamp that hangs over the walk | **v339** (feed, pass 136: "7.50 of headroom under the lamp") | none - no capture records the 7.50 |
+| door-adopt | the same commit | **v332 / v335** (board, 18:52 and 20:03) | none - the check reads the code, not a place |
+| pickaxe-required | `d0c8e13` (pass 137) | no place version recorded | none - feed pass 137 records the Play read: a bare click left the seam at 0 hits |
+
 ## Why these rows
 
 Boofy, 14:55 entry: both travel doors gave 2.9 studs clear where 7.4 is needed, the
