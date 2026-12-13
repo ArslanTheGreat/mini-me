@@ -5,5 +5,4 @@ One line only, rewritten by the holder, and only by the holder:
 HOLDER: nobody
 SINCE: -
 EXPIRES: -
-NOTE: BUFFY saved BETA v416 (pass 152, SAVE ACK, nothing removed, not published): the bottom buttons
-have solid plates, a light outline and a dark halo, and their names read in paper white. The lock is free.
+NOTE: pass 158 saved BETA v414 (SAVE ACK, nothing removed, not published): every trunk is crowned to its own size and 23 isolated air trunks came out. The lock is free.

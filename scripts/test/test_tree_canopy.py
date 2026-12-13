@@ -214,6 +214,20 @@ class ShapesCrownTest(unittest.TestCase):
         self.assertIn('d.Name == "Moss crown"', block, "the guard does not read the moss crowns")
         self.assertIn('SetAttribute("HG_HidBy", "RusticShapes")', block, "a hidden crown is not marked")
 
+class EveryTrunkTest(unittest.TestCase):
+    """A trunk is a tree, so it gets a crown; a trunk with no ground under it is not a tree."""
+
+    def test_every_trunk_gets_a_crown_sized_to_it(self) -> None:
+        source = text(SHAPES)
+        self.assertIn("local function crownTrunks", source, "RusticShapes does not crown every trunk")
+        block = between(source, "local function crownTrunks", "\nend\n")
+        self.assertIn('not t:GetAttribute("HG_CrownBuilt")', block, "a trunk can be crowned twice")
+        self.assertIn("math.clamp", block, "a crown is not sized to its own trunk")
+
+    def test_a_trunk_in_the_air_is_removed(self) -> None:
+        block = between(text(SHAPES), "local function crownTrunks", "\nend\n")
+        self.assertIn("t:Destroy()", block, "an air trunk is left in the place")
+        self.assertIn("base - ground > 2", block, "the ground test for a trunk is missing")
 
 if __name__ == "__main__":
     unittest.main()

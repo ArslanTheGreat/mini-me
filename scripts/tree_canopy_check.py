@@ -55,10 +55,11 @@ def spawn_of(parts: list[dict]) -> tuple[float, float]:
     return SPAWN_X, SPAWN_Z
 
 
-def faults(parts: list[dict]) -> list[str]:
+def faults(parts: list[dict], near: float | None = NEAR) -> list[str]:
+    """Every visible canopy with no visible trunk under it. `near` of None reads the whole place."""
     sx, sz = spawn_of(parts)
     canopies = [p for p in parts if p["visible"] and is_canopy(p["path"])
-                and math.hypot(p["pos"][0] - sx, p["pos"][2] - sz) <= NEAR]
+                and (near is None or math.hypot(p["pos"][0] - sx, p["pos"][2] - sz) <= near)]
     trunks = [p for p in parts if p["visible"] and is_trunk(p["path"])]
     found = []
     for canopy in canopies:
@@ -75,23 +76,35 @@ def faults(parts: list[dict]) -> list[str]:
 
 
 def main() -> int:
-    if len(sys.argv) < 2:
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    flags = [a for a in sys.argv[1:] if a.startswith("--")]
+    near: float | None = NEAR
+    if "--all" in flags:
+        near = None
+    for flag in flags:
+        if flag.startswith("--near=") or flag.startswith("--near"):
+            try:
+                near = float(flag.split("=", 1)[1]) if "=" in flag else near
+            except (IndexError, ValueError):
+                print("--near needs a distance, for example --near=400")
+                return 2
+    if not args:
         print(__doc__)
         return 2
-    path = Path(sys.argv[1])
+    path = Path(args[0])
     try:
         parts = read(path)
     except (OSError, ValueError) as error:
         print("cannot read %s: %s" % (path, error))
         return 2
-    found = faults(parts)
+    found = faults(parts, near)
+    where = "the whole place" if near is None else "%.0f studs of the spawn" % near
     if found:
-        print("TREE CANOPY: %d fault(s) within %.0f studs of the spawn" % (len(found), NEAR))
+        print("TREE CANOPY: %d fault(s) in %s" % (len(found), where))
         for line in found:
             print("  " + line)
         return 1
-    print("TREE CANOPY OK: every visible canopy within %.0f studs of the spawn has a visible trunk under it"
-          % NEAR)
+    print("TREE CANOPY OK: every visible canopy in %s has a visible trunk under it" % where)
     return 0
 
 

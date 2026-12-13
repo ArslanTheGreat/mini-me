@@ -150,6 +150,72 @@ local function crown(pos, size, s)
 	end
 end
 
+-- Nothing beside a part of this pass, so a part that has no neighbour is a leftover.
+local function isolated(t)
+	local params = OverlapParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { folder, t }
+	for _, q in ipairs(workspace:GetPartBoundsInBox(t.CFrame, t.Size + Vector3.new(3, 3, 3), params)) do
+		if q:IsA("BasePart") and q.Transparency < 1 then
+			return false
+		end
+	end
+	return true
+end
+
+-- A trunk that already carries a crown keeps it, so a juniper is not crowned twice.
+local function crownAlreadyThere(tip)
+	local params = OverlapParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { folder }
+	for _, d in ipairs(workspace:GetPartBoundsInBox(CFrame.new(tip + Vector3.new(0, 3, 0)), Vector3.new(14, 12, 14), params)) do
+		if d:IsA("BasePart") and d.Transparency < 1 then
+			local n = string.lower(d.Name)
+			if string.find(n, "crown", 1, true) or string.find(n, "canopy", 1, true) then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+-- Every trunk is a tree, so every trunk gets the crown that belongs to it. A trunk in the air with
+-- nothing beside it is a leftover from an old build and nothing can hang on it: it comes out.
+local function crownTrunks()
+	local removed, names = 0, {}
+	for _, t in ipairs(trunks) do
+		if t.Parent and t.Transparency < 1 then
+			local base = t.Position.Y - t.Size.Y / 2
+			local ground = groundUnder(t.Position.X, t.Position.Z)
+			if (not ground or base - ground > 2) and isolated(t) then
+				t:Destroy()
+				removed += 1
+				names[t.Name] = (names[t.Name] or 0) + 1
+			end
+		end
+	end
+	local listed = {}
+	for name, count in pairs(names) do
+		table.insert(listed, name .. "=" .. count)
+	end
+	table.sort(listed)
+	local crowned = 0
+	for _, t in ipairs(trunks) do
+		if t.Parent and t.Transparency < 1 and not t:GetAttribute("HG_CrownBuilt") then
+			local tip = Vector3.new(t.Position.X, t.Position.Y + t.Size.Y / 2, t.Position.Z)
+			if not crownAlreadyThere(tip) then
+				-- the crown is sized to its own trunk: a thin pole gets a small crown, a wide trunk a wide one
+				local w = math.clamp(math.max(t.Size.X, t.Size.Z) * 4, 3, 16)
+				local h = math.min(t.Size.Y * 0.5, 6)
+				crown(tip, Vector3.new(w, h, w), seed(t.Position))
+			end
+			t:SetAttribute("HG_CrownBuilt", true)
+			crowned += 1
+		end
+	end
+	return crowned, removed, table.concat(listed, " ")
+end
+
 -- low thrown cluster, never a ball
 local function shrub(pos, size, s)
 	local n = 3 + (s % 4)
@@ -266,6 +332,12 @@ function Shapes.start()
 				if spot then
 					crown(spot, d.Size, s)
 					crowned += 1
+					for _, t in ipairs(trunks) do
+						local dx, dz = t.Position.X - spot.X, t.Position.Z - spot.Z
+						if dx * dx + dz * dz <= 1 then
+							t:SetAttribute("HG_CrownBuilt", true)
+						end
+					end
 				else
 					uncrowned += 1
 				end
@@ -283,7 +355,9 @@ function Shapes.start()
 		print(string.format("[Shapes] %s: %d balls hidden, %d new parts (%d of %d)", g.name, hidden, built, math.min(#list, g.cap), #list))
 	end
 	local cliff = guardCliffGardens()
+	local treed, lifted, airTrunks = crownTrunks()
 	print(string.format("[Shapes] crowns: %d built on a trunk, %d left unbuilt (no trunk on the ground), %d cliff-garden moss crowns hidden", crowned, uncrowned, cliff))
+	print(string.format("[Shapes] trunks: %d crowned to their own trunk, %d air trunks removed (%s)", treed, lifted, airTrunks))
 	print(string.format("[Shapes] done: %d new parts this pass", added))
 end
 

@@ -1,0 +1,296 @@
+TREE CANOPY: 295 fault(s) in the whole place
+  no trunk under Workspace.HG_Town_G0.HG_Verdant_Pass.Dome crown.Crown spire at (3739.9, 94.3, 1043.1), 347.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_Verdant_Pass.Dome crown.Crown spire#2 at (3739.9, 96.9, 1043.1), 347.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_Verdant_Pass.Dome crown.Crown spire#3 at (3739.9, 95.6, 1043.1), 347.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_Verdant_Pass.Dome crown.Crown spire#4 at (4358.4, 64.9, 933.6), 378.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_Verdant_Pass.Dome crown.Crown spire#5 at (4358.4, 63.6, 933.6), 378.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_Verdant_Pass.Dome crown.Crown spire#6 at (4358.4, 62.3, 933.6), 378.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_Verdant_Pass.Dome crown.Crown spire#7 at (3895.5, 60.6, 994.5), 210.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_Verdant_Pass.Dome crown.Crown spire#8 at (3895.5, 61.9, 994.5), 210.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_Verdant_Pass.Dome crown.Crown spire#9 at (3895.5, 59.3, 994.5), 210.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy at (4527.4, -193.3, -403.3), 1324.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#2 at (4294.0, -174.4, -755.7), 1595.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#3 at (3600.3, -150.3, 67.8), 844.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#4 at (3462.4, -169.5, -401.8), 1327.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#5 at (4353.4, -187.8, 44.6), 844.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#6 at (3458.3, -145.2, -477.7), 1398.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#7 at (4079.3, -208.2, 214.7), 602.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#8 at (3658.3, -152.1, -683.7), 1534.2 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#9 at (4479.7, -171.3, -516.3), 1412.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#10 at (4144.6, -210.8, 218.0), 611.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#11 at (3448.8, -161.6, -407.9), 1338.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#12 at (4327.1, -178.9, 109.3), 775.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#13 at (3447.8, -165.6, -387.4), 1320.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#14 at (3873.8, -194.5, 175.8), 648.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#15 at (4495.5, -176.4, -537.4), 1437.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#16 at (4451.3, -185.8, -677.6), 1556.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#18 at (3791.3, -203.3, 162.9), 681.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#19 at (3491.7, -157.2, -97.2), 1041.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#20 at (4546.6, -176.7, -192.5), 1143.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#21 at (3856.6, -200.0, 199.0), 629.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#22 at (4181.6, -179.6, -819.3), 1641.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#23 at (4383.0, -185.0, -712.2), 1571.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#24 at (4418.2, -194.0, 11.7), 903.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#25 at (3503.6, -131.3, -183.7), 1112.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#26 at (3479.7, -149.9, -14.2), 976.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#27 at (3467.8, -152.6, -100.3), 1056.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#28 at (3665.2, -139.3, -707.1), 1555.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#30 at (3466.1, -155.1, -322.4), 1253.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#31 at (3772.3, -157.0, -776.6), 1604.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#32 at (3877.7, -164.2, -854.3), 1670.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#34 at (3518.9, -153.4, -626.8), 1517.2 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#35 at (3855.2, -183.4, 185.4), 643.2 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#36 at (4554.0, -195.8, -248.3), 1196.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#37 at (3921.8, -211.4, 215.5), 601.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#38 at (4309.5, -189.1, 101.5), 775.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#39 at (3809.9, -208.0, 178.7), 661.2 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#40 at (3476.1, -161.8, -115.6), 1065.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#41 at (4083.3, -215.6, 228.3), 589.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#42 at (3457.3, -161.3, -464.4), 1387.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#43 at (4070.1, -219.4, 213.9), 602.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#44 at (3499.4, -139.3, -11.2), 963.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#45 at (4125.4, -145.9, -848.0), 1664.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#46 at (3892.3, -158.1, -882.8), 1698.2 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#47 at (4229.8, -202.7, 201.2), 652.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#48 at (3536.5, -164.1, -616.8), 1502.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#49 at (4328.3, -184.0, 82.7), 799.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#50 at (3642.4, -132.8, -682.3), 1536.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#51 at (4439.3, -198.1, 9.8), 914.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#52 at (4430.9, -189.9, -685.2), 1558.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#53 at (3534.5, -148.0, -603.7), 1490.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#54 at (4493.1, -174.0, -445.7), 1350.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#55 at (3649.5, -183.5, 120.4), 775.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#56 at (3772.1, -145.5, -798.2), 1626.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#57 at (4319.1, -169.4, -748.7), 1593.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#58 at (3658.1, -189.5, 150.6), 744.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#59 at (3676.2, -177.5, 136.9), 748.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#60 at (4385.2, -176.9, -727.4), 1586.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#61 at (4469.6, -181.4, -532.5), 1424.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#62 at (3444.0, -150.7, -315.3), 1256.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#63 at (4541.3, -199.3, -261.7), 1202.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#64 at (4492.0, -186.5, -518.6), 1418.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#65 at (4125.2, -158.4, -824.4), 1641.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#66 at (3490.5, -143.9, -163.8), 1100.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#67 at (4551.8, -187.3, -173.1), 1129.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#68 at (4508.3, -179.2, -468.2), 1377.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#69 at (3445.1, -159.6, -332.1), 1271.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#70 at (4541.2, -171.4, -165.3), 1117.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#71 at (3493.4, -144.6, -38.0), 989.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#72 at (4183.7, -186.7, -806.0), 1628.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#73 at (4360.1, -170.4, 31.8), 859.2 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#74 at (3475.7, -150.5, -455.7), 1371.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#75 at (3582.7, -177.8, -664.6), 1534.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#76 at (4213.8, -194.2, 203.2), 645.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#77 at (4094.9, -152.1, -836.4), 1651.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#78 at (4305.0, -159.4, -761.3), 1602.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#80 at (4165.6, -183.2, -810.0), 1630.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#81 at (3876.7, -188.9, 204.6), 619.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#82 at (4431.1, -181.6, -669.4), 1542.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#83 at (4481.9, -184.4, -461.9), 1362.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#85 at (4422.5, -202.1, -3.0), 918.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#86 at (3672.2, -195.5, 122.6), 763.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#88 at (4111.0, -164.6, -853.7), 1669.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#89 at (3744.4, -151.3, -787.1), 1619.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#90 at (4535.2, -190.8, -100.8), 1058.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#91 at (4376.4, -189.1, -732.4), 1589.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#92 at (3631.7, -145.7, -704.2), 1560.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#93 at (3804.5, -148.6, -849.0), 1672.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#94 at (3924.8, -197.9, 204.8), 611.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#95 at (4521.9, -189.4, -384.1), 1305.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#96 at (4440.8, -194.1, -665.8), 1542.2 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#97 at (3900.8, -152.0, -851.9), 1666.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#98 at (3941.7, -206.9, 203.2), 611.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#99 at (4336.0, -194.2, 100.3), 787.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#100 at (4173.0, -190.3, -821.2), 1642.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#101 at (4518.0, -195.8, -120.8), 1067.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#102 at (4489.1, -168.8, -472.6), 1374.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#103 at (3505.9, -155.1, -22.5), 969.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#104 at (3477.7, -155.9, -483.6), 1396.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#105 at (3815.7, -198.6, 162.0), 675.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#106 at (4224.4, -198.4, 222.7), 630.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#107 at (4050.2, -155.1, -861.2), 1673.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#108 at (4530.4, -180.7, -119.3), 1071.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#109 at (4524.2, -182.0, -176.0), 1118.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#110 at (3759.2, -139.8, -771.3), 1601.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#111 at (3935.3, -202.4, 225.7), 589.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#113 at (3618.2, -145.3, 86.3), 820.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#114 at (4367.8, -176.2, 61.2), 836.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#116 at (3873.7, -145.8, -869.0), 1685.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#117 at (3471.5, -137.6, -190.6), 1133.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#118 at (4509.0, -185.7, -104.0), 1047.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#119 at (4512.9, -185.6, -402.0), 1317.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#120 at (3821.4, -154.0, -826.1), 1647.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#121 at (3514.8, -158.7, -599.2), 1492.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#122 at (3592.5, -140.4, 84.7), 833.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#123 at (3798.3, -193.9, 179.1), 664.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#124 at (4381.9, -182.0, 34.3), 866.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#125 at (4052.2, -166.2, -840.3), 1653.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#126 at (4144.6, -214.1, 235.5), 594.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#128 at (4426.2, -206.2, 17.8), 901.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#129 at (3601.0, -155.2, 93.5), 821.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#130 at (3461.9, -157.7, -392.1), 1318.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#131 at (4295.8, -164.4, -736.9), 1576.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#132 at (4156.4, -207.5, 230.9), 601.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#133 at (4234.8, -189.9, 210.5), 645.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#134 at (4550.0, -188.7, -261.1), 1205.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#135 at (3455.5, -146.3, -335.4), 1270.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#136 at (3487.5, -148.0, -114.1), 1058.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#137 at (3475.2, -125.0, -167.1), 1110.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Veil gardens.Layered canopy#138 at (3824.4, -159.5, -854.4), 1675.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy at (4460.2, 142.9, -886.3), 1759.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#2 at (3274.2, 153.9, -19.6), 1103.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#3 at (4699.7, 149.5, -84.7), 1137.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#4 at (4310.0, 151.1, -1007.5), 1845.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#5 at (4210.5, 156.3, -1080.0), 1903.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#7 at (4309.4, 145.1, -1038.8), 1876.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#8 at (4288.4, 157.1, -1030.1), 1864.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#10 at (3285.5, 162.8, -32.0), 1105.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#11 at (4703.7, 139.0, -65.3), 1124.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#12 at (3423.2, 138.6, -832.3), 1742.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#13 at (3328.7, 164.2, 68.1), 1002.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#15 at (4676.6, 144.2, -69.9), 1111.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#18 at (4462.7, 134.2, -869.9), 1744.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#21 at (4440.4, 138.5, -874.9), 1743.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#22 at (3466.0, 172.6, 220.8), 796.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#23 at (4751.1, 124.6, -459.8), 1477.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#24 at (4083.5, 147.8, -1070.8), 1884.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#26 at (4100.2, 143.7, -1057.3), 1872.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#27 at (4708.6, 138.2, -579.5), 1561.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#28 at (4489.2, 107.5, 272.9), 727.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#29 at (4759.2, 133.9, -475.3), 1494.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#30 at (3237.9, 150.2, -340.1), 1381.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#32 at (3263.8, 158.3, -40.4), 1126.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#33 at (3312.8, 160.1, 54.0), 1023.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#34 at (3507.3, 134.1, -906.2), 1787.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#36 at (3779.6, 155.6, -1035.7), 1860.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#37 at (3304.1, 149.5, -549.9), 1529.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#38 at (4725.5, 133.3, -559.9), 1551.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#39 at (3805.9, 161.1, -1024.0), 1846.2 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#40 at (3362.5, 145.1, -753.1), 1690.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#41 at (4523.4, 146.6, -807.4), 1701.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#42 at (4623.2, 147.0, -739.2), 1671.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#45 at (4665.6, 129.0, 22.5), 1032.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#46 at (4602.4, 152.3, -757.0), 1680.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#48 at (4726.4, 131.3, -168.3), 1220.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#49 at (4189.3, 168.6, -1070.4), 1891.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#50 at (3270.7, 156.6, -453.2), 1460.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#51 at (3362.1, 148.8, -734.0), 1672.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#52 at (4190.1, 150.1, -1055.1), 1876.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#53 at (3307.5, 168.3, 68.4), 1016.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#54 at (4735.2, 129.3, -478.0), 1484.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#55 at (4212.3, 162.4, -1047.9), 1872.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#56 at (3792.6, 172.1, -1040.0), 1863.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#57 at (4713.3, 148.1, -561.3), 1547.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#58 at (4629.8, 157.5, -757.9), 1691.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#60 at (4778.2, 139.7, -372.3), 1417.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#61 at (3466.4, 177.0, 197.6), 813.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#62 at (4707.6, 127.4, -175.7), 1215.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#64 at (4752.6, 145.6, -355.5), 1389.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#65 at (4583.1, 113.5, 213.6), 835.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#66 at (4686.8, 133.7, -86.9), 1131.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#67 at (3881.6, 154.5, -1035.9), 1851.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#69 at (3681.8, 150.3, -984.4), 1824.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#70 at (3239.1, 146.5, -142.4), 1220.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#71 at (3244.8, 143.1, -125.4), 1203.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#72 at (3481.9, 168.1, 204.0), 798.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#73 at (3227.5, 146.8, -354.5), 1399.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#74 at (4716.4, 123.6, -157.5), 1205.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#75 at (4734.2, 143.2, -576.5), 1570.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#76 at (4760.1, 151.5, -385.2), 1418.2 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#77 at (3308.4, 152.8, -533.0), 1512.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#78 at (3703.3, 146.1, -979.9), 1816.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#79 at (4619.9, 141.7, -766.4), 1695.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#80 at (4748.0, 133.9, -377.2), 1404.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#82 at (3254.8, 150.0, -133.7), 1204.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#83 at (3778.7, 166.6, -1014.9), 1840.2 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#85 at (4453.3, 147.3, -864.5), 1736.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#86 at (3418.8, 145.7, -845.1), 1756.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#87 at (3501.3, 137.3, -890.3), 1773.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#88 at (4739.7, 138.5, -461.1), 1472.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#89 at (4097.0, 139.6, -1078.5), 1893.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#90 at (4522.7, 138.1, -823.5), 1717.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#91 at (4319.7, 163.1, -1028.0), 1867.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#93 at (4680.1, 121.4, 21.8), 1042.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#96 at (3312.3, 142.8, -540.3), 1517.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#97 at (4673.8, 125.2, 40.8), 1024.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#98 at (4543.9, 142.4, -816.3), 1716.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#100 at (4478.4, 104.3, 259.6), 730.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#101 at (3263.9, 167.2, -23.5), 1113.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#103 at (3260.7, 160.5, -435.7), 1450.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#105 at (3700.7, 154.5, -995.6), 1832.2 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Rim orchards.Layered canopy#106 at (3877.8, 145.3, -1052.8), 1868.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Switchback outcrops.Layered canopy at (4280.9, 62.3, 362.7), 529.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Switchback outcrops.Layered canopy#2 at (4285.8, 59.3, 347.8), 545.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Switchback outcrops.Layered canopy#4 at (3672.1, -73.4, 246.1), 654.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Switchback outcrops.Layered canopy#8 at (3690.3, -96.2, 262.3), 630.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Switchback outcrops.Layered canopy#11 at (3695.2, -99.2, 247.4), 641.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Switchback outcrops.Layered canopy#12 at (3649.4, -127.2, 196.1), 708.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Switchback outcrops.Layered canopy#13 at (3674.4, -79.0, 256.3), 644.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Switchback outcrops.Layered canopy#14 at (3636.0, -123.7, 208.2), 705.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Switchback outcrops.Layered canopy#15 at (3687.2, -116.6, 237.0), 654.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Switchback outcrops.Layered canopy#16 at (4341.2, 37.8, 311.6), 605.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Switchback outcrops.Layered canopy#18 at (3644.6, -134.1, 208.3), 700.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Switchback outcrops.Layered canopy#19 at (3680.1, -110.2, 227.2), 666.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Switchback outcrops.Layered canopy#21 at (3682.9, -107.0, 243.8), 650.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Switchback outcrops.Layered canopy#26 at (4349.8, 27.4, 311.6), 610.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Switchback outcrops.Layered canopy#29 at (4310.5, 78.0, 357.4), 550.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Switchback outcrops.Layered canopy#30 at (4288.9, 68.3, 354.6), 541.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Switchback outcrops.Layered canopy#31 at (4299.0, 49.8, 328.6), 568.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Switchback outcrops.Layered canopy#34 at (4354.5, 34.3, 299.5), 623.2 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_HangingGardens.Switchback outcrops.Layered canopy#36 at (4306.1, 43.4, 338.5), 563.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy at (4017.2, -157.8, -870.2), 1682.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#2 at (4037.5, 157.7, -1044.3), 1856.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#4 at (4028.0, 155.3, -1075.2), 1887.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#5 at (4032.5, 148.2, -1033.8), 1846.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#6 at (3951.8, -176.6, -879.5), 1692.2 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#8 at (3902.1, -12.7, -958.6), 1773.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#9 at (3945.8, -166.9, -916.5), 1729.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#11 at (3955.8, -158.2, -920.4), 1732.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#13 at (4016.9, 160.1, -1078.0), 1890.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#14 at (3924.2, 172.7, -1115.7), 1929.2 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#15 at (3895.9, -4.7, -958.3), 1773.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#16 at (3948.2, -166.2, -915.4), 1728.2 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#17 at (4033.4, 148.9, -1091.3), 1903.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#19 at (4020.1, -168.0, -884.3), 1696.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#20 at (4036.5, 156.9, -1096.3), 1908.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#22 at (4037.5, 161.0, -1061.1), 1873.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#23 at (4026.4, -176.0, -885.1), 1697.3 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#24 at (4005.4, -154.3, -919.8), 1731.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#25 at (4007.7, -162.3, -913.6), 1725.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#27 at (4035.5, 162.7, -1043.6), 1856.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#29 at (4036.7, 154.7, -1052.1), 1864.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#31 at (3918.3, -162.2, -856.5), 1670.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#34 at (4030.8, -158.2, -924.9), 1737.2 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#39 at (3955.1, -170.0, -881.8), 1694.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#40 at (4045.6, 149.0, -1054.8), 1867.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#41 at (4008.3, -161.6, -919.4), 1731.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#42 at (3935.9, -169.7, -876.3), 1689.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#43 at (3948.1, -178.0, -878.9), 1691.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#45 at (4018.7, 168.1, -1085.9), 1898.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#50 at (4027.5, 147.3, -1071.8), 1884.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#51 at (4034.2, -57.5, -992.1), 1804.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#54 at (4028.8, 156.2, -1039.7), 1851.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#55 at (4045.0, 157.0, -1060.1), 1872.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#57 at (3958.4, -168.6, -872.1), 1684.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#58 at (4011.6, -3.1, -976.4), 1788.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#59 at (4017.2, -165.8, -863.5), 1675.6 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#60 at (4029.3, 153.0, -1055.5), 1867.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#62 at (3928.2, 3.2, -988.1), 1801.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#63 at (4041.2, 165.7, -1038.0), 1850.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_LaneGarden.Layered canopy#66 at (3945.7, -167.4, -893.5), 1706.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_AbyssVeil.Garden canopy#2 at (3699.2, -287.5, -684.6), 1526.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_AbyssVeil.Garden canopy#10 at (3699.2, -287.0, -684.6), 1526.5 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_AbyssVeil.Cloud crown#22 at (3565.6, -341.0, -397.3), 1284.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_AbyssVeil.Cloud crown#23 at (4371.9, -339.0, -622.3), 1481.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_SunlitQuarter.Stores.Chimney crown at (3950.8, -97.9, 480.9), 334.8 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_SunlitQuarter.West Bunks.Chimney crown at (3949.5, -95.9, 429.3), 386.0 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_SunlitQuarter.Coopers.Chimney crown at (4130.0, -97.9, 360.2), 470.1 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_SunlitQuarter.Lampwright.Chimney crown at (3989.3, -97.9, 362.2), 449.9 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_SunlitQuarter.Stonecutters.Chimney crown at (4180.6, -95.9, 355.8), 490.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_SunlitQuarter.Cable Works.Chimney crown at (4227.8, -94.9, 376.6), 491.4 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_SunlitQuarter.Shift House.Chimney crown at (4032.5, -93.9, 358.5), 454.7 studs from the spawn
+  no trunk under Workspace.HG_Town_G0.HG_SunlitQuarter.Assay Office.Chimney crown at (4080.6, -92.9, 354.5), 464.6 studs from the spawn
+  no trunk under Workspace.Trees.Canopy layer#34 at (3548.2, 44.8, 1018.7), 496.9 studs from the spawn
+  no trunk under Workspace.Trees.Canopy layer#35 at (3542.6, 47.7, 1019.0), 502.1 studs from the spawn
+  no trunk under Workspace.Trees.Canopy layer#56 at (4687.9, 47.2, 836.8), 688.4 studs from the spawn
+  no trunk under Workspace.Trees.Canopy layer#62 at (4689.8, 44.8, 840.6), 690.4 studs from the spawn
