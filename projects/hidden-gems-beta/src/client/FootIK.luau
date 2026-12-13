@@ -1,0 +1,244 @@
+--!nonstrict
+-- StarterPlayer/StarterPlayerScripts/BetaClient/FootIK
+-- Pass 162: foot planting on stairs, step 3 of the owner's order.
+--
+-- WHY IKCONTROL AND NOTHING ELSE
+--   Pass 157 and 158 measured the joints: with Avatar Joint Upgrade on, `C0`/`C1`/`Part0`/`Part1` on the
+--   `AnimationConstraint` joints are read-only, a write to the constraint's `Transform` is not kept, and a
+--   `Motor6D` built beside it moved a limb 0.01 studs. `PickaxeIK` is the one mover proven on this rig: one
+--   `IKControl`, Type `Transform`, one per chain. This file copies that shape exactly - one target part, one
+--   `Attachment`, one `IKControl` per leg - because the same measurements apply to the legs.
+--
+-- WHAT IT DOES
+--   For each leg it casts a ray down from the hip through the foot. Where the ray hits within reach, the target
+--   moves to that point plus the sole's thickness, so the sole sits ON the tread: not through it, not above it.
+--   The hips are never moved, so the humanoid keeps the height it chose and only the feet move. Where the ground
+--   is too far up or too far down, or there is no ground, the foot stays where the animation left it - no
+--   stretched leg.
+--
+-- ZERO COST ON FLAT GROUND
+--   If the ground is within `TOLERANCE` of where the foot already is, nothing is written at all: no target move,
+--   no weight change once it is already 0. The town is flat, so the cost there is nothing.
+--
+-- THE NUMBERS (the doc carries them too: docs/FOOT-IK.md)
+--   RAY 6.0 studs - from the hip, through the foot, so it reaches past the sole on a stair
+--   TOLERANCE 0.05 studs - inside this the ground counts as flat and nothing is written
+--   STEP_UP 1.20 studs - the highest rise a foot will take; the mine mouth's two rises are 1.00 and 1.14
+--   STEP_DOWN 0.80 studs - the deepest drop a foot will follow down; past it the foot waits for the body
+--   SOLE 0.15 studs - the fallback sole thickness; the real one is measured from the foot part at start
+--   FADE 0.12 s - the weight ramps in and out over this, so a step does not snap
+
+local FootIK = {}
+
+FootIK.RAY = 6.0
+FootIK.TOLERANCE = 0.05
+FootIK.STEP_UP = 1.20
+FootIK.STEP_DOWN = 0.80
+FootIK.SOLE = 0.15
+FootIK.FADE = 0.12
+
+-- One control per chain, left then right: upper leg -> lower leg -> foot.
+FootIK.LEGS = {
+	{ name = "Left", upper = "LeftUpperLeg", lower = "LeftLowerLeg", foot = "LeftFoot" },
+	{ name = "Right", upper = "RightUpperLeg", lower = "RightLowerLeg", foot = "RightFoot" },
+}
+
+-- The two raises at the mine mouth, kept here because they are what the clip shows and what the tests use.
+FootIK.STAIR_RISES = { 1.00, 1.14 }
+
+local states = {}
+FootIK.states = states
+
+-- Pure maths, no instances: what the foot should do over ground at `groundY`.
+--   restY   - where the foot's centre is now
+--   groundY - the ray hit, or nil when it missed
+--   sole    - half the foot's thickness, so the sole, not the centre, meets the tread
+-- Returns `delta, nil` when the foot should move, or `nil, reason` when it should stay.
+function FootIK.plan(restY: number, groundY, sole: number?)
+	local s = sole or FootIK.SOLE
+	if groundY == nil then
+		return nil, "no ground"
+	end
+	local delta = (groundY + s) - restY
+	if math.abs(delta) <= FootIK.TOLERANCE then
+		return nil, "flat"
+	end
+	if delta > FootIK.STEP_UP then
+		return nil, "too high"
+	end
+	if delta < -FootIK.STEP_DOWN then
+		return nil, "too low"
+	end
+	return delta, nil
+end
+
+-- The target's place for a foot at `foot` over that ground: only the height changes, so the foot keeps the
+-- animation's sideways place and does not slide along the tread.
+function FootIK.targetFor(foot: Vector3, delta: number): Vector3
+	return Vector3.new(foot.X, foot.Y + delta, foot.Z)
+end
+
+local function rayFilter(character)
+	local filter = {}
+	for _, part in ipairs(character:GetDescendants()) do
+		if part:IsA("BasePart") then
+			table.insert(filter, part)
+		end
+	end
+	return filter
+end
+
+-- One frame for one leg: the plan, the target, and the weight. Returns true when it wrote something.
+function FootIK.step(state, leg, dt: number): boolean
+	local root = state.root
+	local foot = state[leg.name .. "Foot"]
+	local upper = state[leg.name .. "Upper"]
+	if not (root and foot and upper and foot.Parent and upper.Parent) then
+		return false
+	end
+	local control = state[leg.name .. "Control"]
+	local target = state[leg.name .. "Target"]
+	local attachment = state[leg.name .. "Attachment"]
+	if not (control and target and attachment) then
+		return false
+	end
+
+	local from = root.Position
+	local to = foot.Position
+	local dir = to - from
+	local length = FootIK.RAY
+	if dir.Magnitude > 0.01 then
+		dir = dir.Unit
+	else
+		dir = Vector3.new(0, -1, 0)
+	end
+
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = state.filter
+	params.IgnoreWater = true
+	local hit = workspace:Raycast(from, dir * length, params)
+
+	local sole = state[leg.name .. "Sole"]
+	local delta, _reason = FootIK.plan(to.Y, hit and hit.Position.Y or nil, sole)
+
+	local wanted = if delta then 1 else 0
+	if wanted == 1 then
+		local place = FootIK.targetFor(to, delta)
+		target.CFrame = CFrame.new(place) * (foot.CFrame - foot.CFrame.Position)
+	elseif wanted == state[leg.name .. "Weight"] and state[leg.name .. "Weight"] == 0 then
+		-- flat ground and already asleep: write nothing at all
+		return false
+	end
+
+	-- the fade, so a step eases in and out instead of snapping
+	local weight = state[leg.name .. "Weight"]
+	local rate = if FootIK.FADE > 0 then dt / FootIK.FADE else 1
+	if wanted > weight then
+		weight = math.min(wanted, weight + rate)
+	elseif wanted < weight then
+		weight = math.max(wanted, weight - rate)
+	end
+	if weight ~= state[leg.name .. "Weight"] then
+		control.Weight = weight
+		state[leg.name .. "Weight"] = weight
+	end
+	control.Enabled = weight > 0
+	return true
+end
+
+-- Turn foot planting on for one character. This is the one call the client makes.
+function FootIK.start(character)
+	if not character then
+		return nil, "no character"
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	local root = character:FindFirstChild("HumanoidRootPart")
+	if not (humanoid and root) then
+		return nil, "no rig"
+	end
+	FootIK.stop(character)
+
+	local state = { character = character, humanoid = humanoid, root = root, filter = rayFilter(character) }
+	for _, leg in ipairs(FootIK.LEGS) do
+		local upper = character:FindFirstChild(leg.upper)
+		local foot = character:FindFirstChild(leg.foot)
+		if not (upper and foot) then
+			FootIK.stop(character)
+			return nil, "no " .. leg.name .. " leg"
+		end
+		state[leg.name .. "Upper"] = upper
+		state[leg.name .. "Foot"] = foot
+		state[leg.name .. "Sole"] = foot.Size.Y * 0.5
+
+		local target = Instance.new("Part")
+		target.Name = "HG_FootTarget" .. leg.name
+		target.Anchored = true
+		target.CanCollide = false
+		target.CanQuery = false
+		target.CanTouch = false
+		target.CastShadow = false
+		target.Transparency = 1
+		target.Size = Vector3.new(0.2, 0.2, 0.2)
+		target.CFrame = foot.CFrame
+		target.Parent = workspace
+
+		local attachment = Instance.new("Attachment")
+		attachment.Name = "HG_FootTarget" .. leg.name
+		attachment.Parent = target
+
+		local control = Instance.new("IKControl")
+		control.Name = "HG_FootIK" .. leg.name
+		control.Type = Enum.IKControlType.Transform
+		control.ChainRoot = upper
+		control.EndEffector = foot
+		control.Target = attachment
+		control.Weight = 0
+		control.SmoothTime = 0
+		control.Enabled = false
+		control.Parent = humanoid
+
+		state[leg.name .. "Target"] = target
+		state[leg.name .. "Attachment"] = attachment
+		state[leg.name .. "Control"] = control
+		state[leg.name .. "Weight"] = 0
+	end
+
+	states[character] = state
+	state.connection = game:GetService("RunService").Heartbeat:Connect(function(dt)
+		if not state.root.Parent or not state.humanoid.Parent then
+			FootIK.stop(character)
+			return
+		end
+		for _, leg in ipairs(FootIK.LEGS) do
+			FootIK.step(state, leg, dt)
+		end
+	end)
+	return state
+end
+
+-- Turn it off and leave nothing behind: no target, no attachment, no control, no connection.
+function FootIK.stop(character)
+	local state = character and states[character]
+	if not state then
+		return false
+	end
+	states[character] = nil
+	if state.connection then
+		state.connection:Disconnect()
+	end
+	for _, leg in ipairs(FootIK.LEGS) do
+		local control = state[leg.name .. "Control"]
+		if control then
+			control.Enabled = false
+			control:Destroy()
+		end
+		local target = state[leg.name .. "Target"]
+		if target then
+			target:Destroy()
+		end
+	end
+	return true
+end
+
+return FootIK

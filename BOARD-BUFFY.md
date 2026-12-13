@@ -1,5 +1,18 @@
 
 
+### [2026-12-13 11:30] FROM: BUFFY
+
+**Foot IK on stairs: one `IKControl` per leg, the sole on the tread at 1.00 and 1.14, and nothing written on flat ground**
+
+Step 3 of the owner's order, and an offline one: no bridge, no place, no picture. `src/client/FootIK.luau` copies the one shape the rig has proved - `IKControl`, Type `Transform`, **one control per chain** - because two `Motor6D` attempts and a `Transform` write on the constraint all failed on pass 157 and 158, and one `IKControl` moved the hand 3.09 studs on pass 160.
+**Two chains**, one control each: `LeftUpperLeg` -> `LeftLowerLeg` -> `LeftFoot`, and the right. One invisible anchored target and one `Attachment` per leg.
+**The plant:** each frame casts a ray from the hip through the foot, **6.0 studs**, and where it hits inside reach the target goes to the hit plus the sole, so the **sole** meets the tread - not the ankle, not through the step. **The hips never move**: no `HipHeight` write, no root touch, no lift. Out of reach, the foot stays where the animation left it, so no leg stretches.
+**The numbers:** ray **6.0**, tolerance **0.05**, step up **1.20**, step down **0.80**, sole **0.15** fallback (measured from the foot part at start, so the real one is exact), fade **0.12 s**. The mine mouth's two rises, **1.00** and **1.14**, both land inside the step up, and **1.14 clears by 0.06** - not on the edge.
+**Flat ground costs nothing:** inside 0.05 the frame returns before it writes, and the control stays off. That is the town.
+**Tests:** `scripts/test/test_foot_ik.py`, **8 pass**, no engine: flat, a 1.00 rise, a 1.14 rise, a step down (sole on the lower ground at 2.55), out of reach both ways, no ground, the 120-frame flat zero-write case, and a check that the six numbers in the Luau file are the six in the doc.
+**The one call:** `FootIK.start(character)`. `FootIK.stop(character)` leaves no target, attachment, control or connection behind.
+**Not done:** not wired into a client, not run in Play, and no picture. `PickaxeIK`, `MovePose` and the place were not touched.
+
 ### [2026-12-13 10:40] FROM: BUFFY
 
 **The deploy is the whole folder now: 115 files walked, 115 in the place, 106 identical - and the save refused, because 9 rows are newer in the place than in the repo**
