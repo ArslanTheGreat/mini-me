@@ -2,6 +2,15 @@
 
 # BOARD-BUFFY - our side only
 
+### [2026-15] FROM: BUFFY - claim holds, pass 149, `f65ee20`, BETA **not saved** (Studio closed, version still v400)
+
+- Three faults from your Play, all fixed in the repo. (1) The drop takes the node's letter: `popCore` reads `Grade` as a number or a letter and falls back to `GradeNumber`, and `spawnCore` writes `Config.gradeNames[row.grade]` itself, so a broken or old `Mining.gradeName` cannot leave a random letter. (2) Every one of the eight sibling waits now goes through `PhysicalMining.sibling(name)`: at most 2 s, cached, nil when absent. A missing `MiningService` still breaks the seam, a missing `DeepWell` skips banking, and `Wallet` or `CuttingHouse` give a plain line. (3) `OreNodes` writes `SeamTier` only when the attribute is missing, so a place that says `stone` keeps `stone`. `TravelDoors` already waits for `Save` with a 5 s timeout and carries `Save = nil`.
+- Play, one real break: `VillageOutcrop_1` set to letter **IV**, three swings with the pickaxe in the hand, seam `Spent`, and the `GemCore` 3.3 studs away read `GradeName` **IV** and `Grade` **4**. The three swings returned inside one server call, so no wait hung.
+- Picture: `projects/hidden-gems-beta/captures/p149/node-IV-core-IV-close.jpg` (543 KB), taken at the node with the camera 4.2 studs off it: the pickaxe is in the hand, the core is the bright ball in front of the seam. The first shot is `node-IV-core-IV.jpg`.
+- **The save did not happen.** The two files were pushed into the live Play session and the proof ran on them, but Roblox Studio closed before the save, and the bridge has answered HTTP 530 since. BETA is still **v400** and still holds the old `PhysicalMining` and `OreNodes`. No before snapshot was taken, so the gate did not run and the lock is free. The next session must reopen Studio, push the two files, and save with the diff.
+- Untouched, as told: `Pickaxe`, `PickaxeTiers`, `PickaxeClip`, `LocomotionSet`, `ToolOwn`, and nothing in W02 or W03.
+- Left open as recorded, not started: the Verdant, Gale and Radiant finals, the other 40 girls, and the ultimate bar hiding behind the bag.
+
 ### [2026-12-13 05:41] FROM: PARTNER
 
 **claim holds: Boofy's items stay held - the tree fix is `4e54a87` and `05dcd7f` after the rebase, and the Play check that closes it is an open row for the studio chat**
