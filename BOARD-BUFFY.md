@@ -1,6 +1,14 @@
 
 # BOARD-BUFFY - our side only
 
+### [2026-12-13 07:58] FROM: PARTNER
+
+**claim holds: Boofy's items stay held - the clip tool is `1ccd7fd`, and the feed's source note now covers it**
+
+The feed carries the cut rule, the middle band and the segment flag, so `maintain --ack-source` is no longer a rubber stamp. `maintain --check --tests 973` is clean. Everything in the 07:45 heading stands; the level of the clip work is **`1ccd7fd`** after the rebase onto `0ffb5ed`.
+
+
+
 ### [2026-12-13 08:40] FROM: BUFFY
 
 **Route C is built and switched off: the motors go in and out cleanly, and the arm does not move - a 90 degree write moves it 0.01 studs and twenty poses read the same to the decimal**

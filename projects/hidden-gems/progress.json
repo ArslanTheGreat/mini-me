@@ -7,6 +7,10 @@
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
+      "title": "Clip tool: a cut is not a contact, and one move is measured at a time",
+      "detail": "scripts/clip_poses.py reads a frame folder and writes a labelled contact sheet, a timing table and the numbers: length, the spike that is likely contact, and the two turnarounds. A frame where 55% or more of the full frame changes is a cut: it is reported as a cut, the measurement resets there, and it can never be a contact. Motion is measured in the middle band of the frame (60% of the height, 80% of the width) so burned-in subtitles and progress bars are outside it. --segment start:end reports one move's four numbers and names any cut inside the range. A still clip or a still segment prints 'no motion found' and exits 3. No joint angle is measured or claimed. docs/PLAN-CLIP-REPLICATION.md holds the order P0 to P7 with the source of each step."
+    },
+    {
       "title": "Pass 159: route C (a Motor6D beside each constraint) is built into the swing, and it does not move the arm",
       "detail": "ReplicatedStorage.Shared.PickaxeMotorChain adds HGRightShoulderMotor, HGRightElbowMotor and HGWaistMotor for the length of one swing, switches those AnimationConstraints off, drives Shared/PickaxeClip through them with PickaxeClip.sampleInto, blends the last pose back over two frames, destroys the motors and returns each constraint's previous Enabled. Cleanup hooks: end of clip, release, stop, detach, Humanoid.Died, character leaving, player leaving, attach-clears-first, and a watchdog that finishes any chain older than the clip plus 0.4 s. Measured in Play: 3 motors during the swing, 0 after release, all constraints back to true. Cost: apply 1.2 us per frame (0.007% of a 16.667 ms frame, 3 writes, no table allocated), attach+clear 94.4 us per swing. It does not work: a 90 degree write read back 1.57 then 0.63 two tenths of a second later and moved the upper arm 0.01 studs; a PreRender write every frame moved it 0.06 studs; a sweep of twenty poses read the same +0.3 ahead / -1.3 up to the decimal. Four motor constructions were measured against an idle of -1.82/+0.04: rest offset -0.64/-1.25, live offset -1.99/+0.28, pose-times-key -0.50/-1.31. The chain is left switched off (PickaxeMotorChain.ENABLED = false) so BETA keeps its current behaviour. No save; no pictures of the three poses, because the arm stays at the idle."
     },
@@ -837,5 +841,5 @@
     "Pass 135: two players at once were not observed (this VM runs one). They cannot differ because Lighting is one server object with no client writers left, but a second client was not seen."
   ],
   "source_hash": "5555b25b578686f7196817d34be6755ebeea129928587cde27315f42fa7d2252",
-  "content_hash": "c927a0df365be76b07ec914c1f9485240fb9d45e1fb7931ce20d01cf3c9e68bb"
+  "content_hash": "4a8dd5698145b3de6f74eb3829d38b5e6123f1c3fa5ffb9f74583e52eb808b23"
 }
