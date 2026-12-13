@@ -131,40 +131,118 @@ function MovePoseRunner.checkMixer(character)
 	return count
 end
 
--- One state, one track, rate 1.0. Anything else playing is stopped, so the screen and the read agree.
-function MovePoseRunner.playClips(character, state)
-	local tracks = MovePoseRunner.clips(character)
-	if not tracks then
+-- PASS 184: THE STATE OWNS ONE LIVE TRACK, AND THE OTHER IS DESTROYED.
+--   Lowering a weight was not enough: a track can write its own weight back, so `HG_walk_local` and `HG_run_local`
+--   both sat at 1.00 while the body stood in a column. On a state change the other track is stopped at 0 and then
+--   DESTROYED, and its stored reference is dropped. A track is built again only when its state comes back.
+function MovePoseRunner.trackFor(character, state)
+	local cached = MovePoseRunner.TRACKS[character]
+	cached = cached or {}
+	MovePoseRunner.TRACKS[character] = cached
+	local track = cached[state]
+	if track then
+		return track
+	end
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local animator = humanoid and humanoid:FindFirstChildOfClass("Animator")
+	if not animator then
 		return nil
 	end
-	-- PASS 180: ONE CLIP AT A TIME, AT FULL WEIGHT. A fade let two and three clips share the mixer (measured
-	-- 0.70 and 0.30 on HG_run and HG_walk, and three tracks once), which blends the poses and reads as a fold.
-	-- A clip that is not the wanted one goes to weight zero in this frame, then stops.
-	for name, track in pairs(tracks) do
-		if name ~= state then
-			-- zero first, so the mixer never sums two clips even for one frame
-			track:AdjustWeight(0, 0)
-			if track.IsPlaying then
-				track:Stop(0)
+	local animation
+	if state == "walk" then
+		animation = WalkClip.animation()
+	elseif state == "run" then
+		animation = WalkClip.runAnimation()
+	else
+		animation = Instance.new("Animation")
+		animation.Name = "HG_" .. state
+		animation.AnimationId = "rbxassetid://" .. tostring(LocomotionSet.IDS[state])
+	end
+	local ok, built = pcall(function()
+		return animator:LoadAnimation(animation)
+	end)
+	animation:Destroy()
+	if not ok or not built or built.Length <= 0 then
+		return nil
+	end
+	built.Priority = LocomotionSet.PRIORITY[state] or Enum.AnimationPriority.Movement
+	built.Looped = true
+	cached[state] = built
+	return built
+end
+
+-- Destroy a track completely: weight to zero, stop at zero, then destroy, and forget its reference.
+function MovePoseRunner.kill(character, name, track)
+	if not track then
+		return false
+	end
+	if track.WeightCurrent and track.WeightCurrent > 0 then
+		track:AdjustWeight(0, 0)
+	end
+	if track.IsPlaying then
+		track:Stop(0)
+	end
+	track:Destroy()
+	local cached = MovePoseRunner.TRACKS[character]
+	if cached and cached[name] == track then
+		cached[name] = nil
+	end
+	return true
+end
+
+-- The guard: whatever is above 0.01 that is not the wanted track is destroyed, until one track is left.
+function MovePoseRunner.purge(character, wantedName)
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local animator = humanoid and humanoid:FindFirstChildOfClass("Animator")
+	if not animator then
+		return 0
+	end
+	local wanted = (MovePoseRunner.TRACKS[character] or {})[wantedName]
+	local removed = 0
+	for _ = 1, 6 do
+		local stray = nil
+		for _, live in ipairs(animator:GetPlayingAnimationTracks()) do
+			if live.WeightCurrent > 0.01 and live ~= wanted then
+				stray = live
+				break
 			end
 		end
+		if not stray then
+			break
+		end
+		local name = stray.Name
+		stray:AdjustWeight(0, 0)
+		if stray.IsPlaying then
+			stray:Stop(0)
+		end
+		stray:Destroy()
+		local cached = MovePoseRunner.TRACKS[character]
+		if cached and cached[name] == stray then
+			cached[name] = nil
+		end
+		removed += 1
 	end
-	-- PASS 182: THE STATE OWNS THE MIXER, AND THE MIXER IS CHECKED. Every other track is stopped and set to
-	-- weight 0 in this same frame, then the count of tracks over 0.01 is read and a count above one is reported
-	-- loudly with the names. A blend of two clips is the one thing that reads as a fold, so it may not pass unseen.
-	local wanted = tracks[state]
+	return removed
+end
+
+-- One state, one live track, rate 1.0. Everything else is stopped and destroyed.
+function MovePoseRunner.playClips(character, state)
+	local tracks = MovePoseRunner.TRACKS[character] or {}
+	for name, track in pairs(tracks) do
+		if name ~= state then
+			MovePoseRunner.kill(character, name, track)
+		end
+	end
+	local wanted = MovePoseRunner.trackFor(character, state)
+	local removed = MovePoseRunner.purge(character, state)
 	if wanted then
-		-- PASS 179: play it once. A `Play` on every frame kept restarting the fade, so the track never reached
-		-- its full weight. The rate stays 1.0: the clip is not over-driven.
 		if not wanted.IsPlaying then
 			wanted:Play(0, 1, 1)
 		end
 		wanted:AdjustWeight(1, 0)
-		-- PASS 182: the check runs AFTER the new track is playing, so the count belongs to this frame.
-		MovePoseRunner.checkMixer(character)
-		return wanted
 	end
-	return nil
+	MovePoseRunner.checkMixer(character)
+	return wanted, removed
 end
 
 MovePoseRunner.QUIET_SPEED = 0.6 -- studs/s. Below this the character is standing, and the pose writes nothing.
