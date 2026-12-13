@@ -92,6 +92,28 @@ spawns with:
 class itself. The studio chat replaces the body of `MovePose.write` with its proven write. Nothing else changes:
 `apply` still makes the same CFrames and still calls `MovePose.write`.
 
+## What cannot move this rig (measured in Play, 13 Dec 2026, BETA v423)
+
+The rig spawns with `AnimationConstraint` joints. Five routes were measured on the waist, and one on the root
+joint. The number is the head's movement, in studs, not the joint's angle: a 6 degree tilt of the whole upper body
+should move the head about 0.3 studs.
+
+| route | what was written | head moved |
+| --- | --- | --- |
+| `AnimationConstraint.Transform` on `Waist` | 30 degree yaw, every frame | 0.02 (no move) |
+| a `Motor6D` beside `Waist`, constraint disabled, `C0/C1` in world form | 30 degree yaw | +3.2 degrees of 30 |
+| the same `Motor6D`, `C0/C1` in part-local form | 30 degree yaw | no move |
+| the same `Motor6D`, the `Waist` constraint destroyed first | 30 degree yaw | no move |
+| `IKControl` `LowerTorso -> UpperTorso`, Type `Transform` | 30 degree yaw | 0.03, no turn |
+| `IKControl` `HumanoidRootPart -> LowerTorso`, Type `Transform` | 6 degrees forward and 6 to the side, then 8 forward | **0.019**, then **0.035** |
+
+For contrast, `IKControl` on the arm chain `RightUpperArm -> RightLowerArm -> RightHand` moved the hand 3.09 studs
+and turned the upper arm 93.7 degrees. IK moves a limb chain; it does not tilt the body on this rig.
+
+The route that is left is an uploaded animation on the `Animator`, written to the same joints the clips already
+use. The lean is therefore not in this pass: the movement ships with the facing, the shoulder open on the left
+arm and the pose numbers, and the picture of a lean at 26 studs/s is owed until that animation exists.
+
 ## What the tests prove, and what they do not
 
 `scripts/test/test_move_pose.py` reads this module's tables and re-applies the formulas stated above. It runs with
