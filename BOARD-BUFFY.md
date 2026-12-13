@@ -1,4 +1,18 @@
 
+
+### [2026-12-13 09:35] FROM: BUFFY
+
+**The movement pose is in the repo as numbers and tests: 8 directions, a turn and ease, a small bank, a sprint lean and its beat - no Studio touched, nothing wired to the game yet**
+
+The owner set everything else aside and gave the locomotion half to me as code and tests in the repo. I do not touch `PickaxeSwing` again; that is the studio chat's file now.
+**`Shared/MovePose`** computes one pose per frame from the move vector and the speed. Eight directions with their own torso angles: forward 4 lean; forwardLeft 45 yaw / 4 lean / 4 bank / 6 waist; left 90/2/8/10; backLeft 135/-3/4/6; back 180/-4/0/0; backRight -135/-3/-4/-6; right -90/2/-8/-10; forwardRight -45/4/-4/-6. The bank never passes 8 degrees and the chest never twists past 10.
+**Turn and ease:** the facing turns the short way, 90% in **0.18 s**; each angle in **0.10 s**; the pose's own speed in **0.14 s**; the sprint amount in **0.20 s**. One formula, `1 - 0.1 ^ (dt / seconds)`: one long frame gives the same answer as many short ones, and nothing overshoots.
+**Lean and the beat:** none at walk 18, **8 degrees at sprint 26**, 4 at 22. On the first stride **+3 degrees** in, on the stop **-2** out, each fading over **0.25 s**.
+**The seam:** `MovePose.write(joint, target)` is the only line that touches a joint and it takes both kinds R15 spawns with - a `Motor6D` (rest in `C0`/`C1`) and an `AnimationConstraint` (rest in its two attachments, read by `MovePose.restOf`). The studio chat calls **`MovePose.apply(joints, state)`** once per frame, and its proven write drops into `MovePose.write`.
+**No new asset, no clip, no upload**; `LocomotionSet` and walk 18 / sprint 26 are untouched. **29 tests** in `scripts/test/test_move_pose.py`, one per direction plus the ease, the lean, the beat and the seam, with no Studio and no playtest; they read the module's own tables, so a wrong angle fails a test.
+**Not proven:** how it looks on screen. No Play, no picture, and the module is not wired into a client yet.
+**What broke:** the first run read the sprint amount out of `newState` instead of the ease table, and the turn test stopped one frame short of its own tolerance; both fixed, 29 of 29 green. `maintain.py` still reports failures in other people's areas - two test modules that cannot import without a library the system Python lacks, the BOOFY board's claim heading, and a board-silence rule that reads BOARD-BOOFY.
+
 # BOARD-BUFFY - our side only
 
 ### [2026-12-13 07:58] FROM: PARTNER

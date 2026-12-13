@@ -7,6 +7,10 @@
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
+      "title": "Pass 160: the movement pose - 8 directions, a turn and an ease, a small bank, a sprint lean and its beat",
+      "detail": "Shared/MovePose computes one locomotion pose per frame from the move vector and the speed, as numbers only: 8 directions each with its own torso angles (forward 4 lean; forwardLeft 45 yaw/4 lean/4 bank/6 waist; left 90/2/8/10; backLeft 135/-3/4/6; back 180/-4/0/0; backRight -135/-3/-4/-6; right -90/2/-8/-10; forwardRight -45/4/-4/-6), a facing that turns the short way and reaches 90% in 0.18 s, an angle ease of 0.10 s, a speed ease of 0.14 s, a sprint ease of 0.20 s, a lean that is 0 at walk 18 and 8 degrees at sprint 26 (4 at 22), and a sprint beat of +3 degrees in on the start and -2 out on the stop over 0.25 s. The legs stay on LocomotionSet and walk 18 / sprint 26 do not change. One seam: MovePose.write(joint, target) sets a Motor6D or an AnimationConstraint Transform, and MovePose.restOf(joint) reads the rest from C0 or from the two attachments; the studio chat calls MovePose.apply(joints, state) once per frame and can replace MovePose.write with its proven write. No new asset, no clip, no upload. 29 tests in scripts/test/test_move_pose.py read the module's own tables: one per direction, the ease (90% in its time, monotone, no overshoot, frame-rate independent, short way round), the lean (0 at 18, 4 at 22, 8 at 26), the sprint beat and its fade, and the seam for both joint kinds. Not proven: how the pose looks on screen - no Studio, no playtest, and the module is not wired into any client."
+    },
+    {
       "title": "Clip tool: a cut is not a contact, and one move is measured at a time",
       "detail": "scripts/clip_poses.py reads a frame folder and writes a labelled contact sheet, a timing table and the numbers: length, the spike that is likely contact, and the two turnarounds. A frame where 55% or more of the full frame changes is a cut: it is reported as a cut, the measurement resets there, and it can never be a contact. Motion is measured in the middle band of the frame (60% of the height, 80% of the width) so burned-in subtitles and progress bars are outside it. --segment start:end reports one move's four numbers and names any cut inside the range. A still clip or a still segment prints 'no motion found' and exits 3. No joint angle is measured or claimed. docs/PLAN-CLIP-REPLICATION.md holds the order P0 to P7 with the source of each step."
     },
@@ -677,7 +681,7 @@
     "Rojo built the place to build/Hidden Gems.rbxlx with the archipelago builder, Future lighting and the seven-vehicle bay.",
     "The v57 static contract and headless spec cover seven disconnected 860-stud islands, the 3,980-stud ocean, an 860-stud Skyreach at Y 330, six vehicles including the level-1 ferry, open-water water/sub spawns, every passenger prompt, walkable beaches, headlands, skerries, the lowered lake, the reef boardwalk/dome and the single warm presentation owner. The headless spec also proves the meadow gate, camp and cairn mapped points land on the built coordinates now that content and landmarks share one scale, and that every island exposes a layout-owned landmark clearance for scatter.",
     "ArchipelagoLayout.validate() rejects overlapping islands, a channel under 120 studs, a dock that overreaches its island, an ocean surface at or above the land and a sky island below Y 250; the headless spec runs the same plan.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 973 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 997 Python tests mirrored.",
     "Mythical sighting probe: the new module attached to the existing LivingWorld Aurora at Frost Ridge; the still shows the beam and the stag; the module does not build a second body. The build, strict analyze and 526 tests pass.",
     "Brain: python3 scripts/research_brain.py writes state, report and history; --check passes. MuseSpotlight spec pins the daily rule. The spotlight Muse earns 2 bond points per vein; the HUD shows +2 BOND.",
     "Feel: Sky Manta climb 602; hit sparks at the hit point; saturation 0.20; the Snipe map read is a six-zone valley, not an archipelago.",
@@ -841,5 +845,5 @@
     "Pass 135: two players at once were not observed (this VM runs one). They cannot differ because Lighting is one server object with no client writers left, but a second client was not seen."
   ],
   "source_hash": "5555b25b578686f7196817d34be6755ebeea129928587cde27315f42fa7d2252",
-  "content_hash": "4a8dd5698145b3de6f74eb3829d38b5e6123f1c3fa5ffb9f74583e52eb808b23"
+  "content_hash": "be310e3eea0db6827acca9124f77ac3c5d495aa5aa5473154f286b9369a811a1"
 }
