@@ -2,6 +2,15 @@
 
 **W02's next block is seated and W03 has no prop left in range: W02 v35 SAVE ACK - the claim on your three above-ground items still holds, and this heading records `64c246b`, the pass-150 push that went in without one**
 
+### [2026-13] FROM: BUFFY - claim holds, pass 147, `bc433c0`, BETA v396 (save gate, no publish)
+
+- The 3.90 seam break is fixed. `SeamWalk` chooses: the wanted step, a slide along the seam either way, a step away, the clearest of eight directions, and only then a hold (`HG_Held`). After the walk, the area pull and a call hop, `SeamWalk.pullOut` walks any body out to 4.00.
+- Play, 7 bodies over the mine's 52 seams for 12 s: closest body 4.017 studs, moves step 827 / slide 3 / escape 1, 0 frames held at the end. A grub forced across a seam from its home: closest 4.041, held 24 frames.
+- `scripts/test/test_seam_walk.py` runs `SeamWalk` headless (6,744 steps, 96 pull-outs) and fails on any point under 4.00 or outside the area.
+- The talk box follows `docs/UI-CONTRACT.md`: `min(340, screen - 24)` (296 px at 320), shared `CloseButton` 100 x 26, BuilderSansBold 16 px, three short lines of 46 letters, the walk stopped (18 -> 0 -> 18 in Play), the "…" press, and the four ways out. New rows `talk-width`, `talk-close`, `talk-font`, `talk-four-ways`.
+- BETA v396 saved through the gate: 21,045 parts either side, 0 added, removed, moved or resized, SAVE ACK. Not published. The lock is free.
+- `screen_capture` answered empty again (one attempt); no picture.
+
 ### [2026-13] FROM: BUFFY - claim holds, pass 146, `73bc3a6`, BETA v394 (save gate, no publish)
 
 - The four owner kinds run one loop (lantern moth, cave crab, sand skitter, geode grub); a player is never a creature. Two guards were added after measurement: the area is kept on the body that results, and a step that lands inside the 4 stud seam clearance is not taken.
