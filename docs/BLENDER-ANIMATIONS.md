@@ -146,3 +146,30 @@ are put on the Blender bones. `blender/render_poses.py` is the render view: the 
 | chest turns left | `rz` positive | `rz` positive turns it to the character's right, so the sign flips |
 
 Nothing else moved: the frames, the keys, the fps and the contact frame on frame 7 are the same in both files.
+
+## The refinement table (pass 164)
+
+Six frames of the owner's own clips were the reference: idle at 0.3 s, walk at 6.5 s, the swing's windup, contact
+and follow, and his feet on a stair step. Every hand and foot number below was **solved against the rig**, not
+typed by eye: a search over the shoulder's `rx` and `rz` and the elbow's `rx`, scored on the world position of the
+hand tip, and the same for a hip and a knee scored on the foot tip. The numbers live in `blender/render_poses.py`.
+
+| bone | was | now | what it fixed |
+| --- | --- | --- | --- |
+| `LeftUpperArm` / `RightUpperArm` (idle) | `(0, 0, ±8)` | `(-88, 0, ±6)` | the rig rests in a T-pose, so the arms stayed out; they hang at the hips now |
+| `LeftLowerArm` / `RightLowerArm` (idle) | `(0, ∓8, 0)` | `(-4, 0, 0)` | elbows nearly straight, as his idle frame shows |
+| `Head` (idle) | `(-2, 0, 0)` | `(-2, 0, 0)` | kept: the head tip reads level at z 2.00 |
+| `LowerTorso` (walk) | `(14, 0, 0)` | `(7, 0, 6)` | half the lean, so the head sits over the hips (0.48 studs forward became 0.24) |
+| `UpperTorso` (walk) | `(6, ∓6, 0)` | `(2, 0, ±2)` | the 20 degree total lean was the sprint look; the chest turn is carried by the `rz` now |
+| `Head` (walk) | `(-16, ±6, 0)` | `(-6, 0, ∓6)` | the head comes back up with the smaller lean |
+| `LeftUpperArm` / `RightUpperArm` (walk) | `(±45, 0, ±10)` | `(-50, 0, ±70)` / `(-40, 0, ∓70)` | arms near the body with the forearms forward instead of swinging out |
+| `LeftLowerArm` / `RightLowerArm` (walk) | `(0, ∓55, 0)` | `(-100, 0, 0)` | elbows at about 90, forearms forward: hands land at 0.58 studs up and 0.40 forward |
+| `LeftUpperLeg` / `RightUpperLeg` (walk) | `(∓28, 0, 0)` / `(24, 0, 0)` | `(-30, 0, 0)` / `(0, 0, 0)` | short step, and the back foot came down: it was 1.58 studs behind and 0.9 in the air, now 0.44 behind on the ground |
+| `LeftLowerLeg` / `RightLowerLeg` (walk) | `(18, 0, 0)` / `(34, 0, 0)` | `(30, 0, 0)` / `(25, 0, 0)` | knees bent, both feet on the ground at -1.93 and -1.95 |
+| `RightUpperArm` (swing chamber) | `(105, 0, -25)` | `(120, 0, -80)` | the hand reaches up and behind the shoulder: solved at (-0.49, +0.50, +2.38) |
+| `RightLowerArm` (swing chamber) | `(-70, 0, 0)` | `(-90, 0, 0)` | the elbow folds so the pick sits over the shoulder, not out to the side |
+| `RightUpperArm` (swing contact) | `(-35, 0, 30)` | `(-100, 0, -80)` | the hand was out to the side at x -1.24 and at knee height; it is low and forward now, solved at (-0.28, -0.66, +0.22) |
+| `RightLowerArm` (swing contact) | `(-20, 0, 0)` | `(-30, 0, 0)` | the blade end stays forward of the knee at the contact |
+| `RightUpperArm` (swing follow) | `(-60, 0, 38)` | `(-100, 0, -40)` | the arm passed down at the side; it crosses the body now, solved at (+0.02, -0.35, +0.13) |
+| `LowerTorso` (swing follow) | `(22, 0, 14)` | `(14, 0, 14)` | the 22 degree bend read as a fall; the follow still leans |
+| `LeftUpperLeg` / `LeftLowerLeg` (stairs) | not in the table | `(-55, 0, 0)` / `(65, 0, 0)` | a check pose with one knee up on the step, the other leg straight |

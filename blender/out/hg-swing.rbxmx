@@ -6,7 +6,7 @@
 		<Properties>
 			<bool name="Loop">false</bool>
 			<string name="Name">hg-swing</string>
-			<token name="Priority">2</token>
+			<token name="Priority">3</token>
 		</Properties>
 		<Item class="Keyframe" referent="RBX1">
 			<Properties>

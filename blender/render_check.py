@@ -105,11 +105,11 @@ def scene_setup(path):
     cam_data = bpy.data.cameras.new("CheckCam")
     cam_data.lens = 45
     cam = bpy.data.objects.new("CheckCam", cam_data)
-    cam.location = (3.9, -4.6, 2.3)
+    cam.location = (4.2, -5.0, 2.1)
     bpy.context.collection.objects.link(cam)
     scene.camera = cam
     target = bpy.data.objects.new("CheckTarget", None)
-    target.location = (0.0, 0.0, 0.8)
+    target.location = (0.0, 0.0, 0.55)
     bpy.context.collection.objects.link(target)
     track = cam.constraints.new("TRACK_TO")
     track.target = target
@@ -161,6 +161,8 @@ def main():
     if clip in ("walk", "all"):
         done.append(render(arm, poses.WALK_A, "walk-a"))
         done.append(render(arm, poses.WALK_B, "walk-b"))
+    if clip in ("stairs", "all"):
+        done.append(render(arm, poses.STAIRS, "stairs"))
     if clip in ("swing", "all"):
         frames = [frame] if frame is not None else sorted(poses.SWING_KEYS)
         for f in frames:

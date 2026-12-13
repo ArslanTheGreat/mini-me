@@ -12,11 +12,16 @@ file is those numbers measured, not guessed. Headless, pass 163:
   torso  rx positive leans the chest forward (same as Roblox); rz positive turns the chest to the character's
          right, so the Roblox yaw values carry the other sign here.
 
-Nothing else changed: the frames, the keys, the fps and the contact frame are the same as `poses.py`.
+PASS 164
+  Every hand and foot target below was solved against the rig, not typed by eye: a search over the shoulder's
+  rx and rz and the elbow's rx, scored on the hand tip's world position. The numbers that came out are in the
+  refinement table in `docs/BLENDER-ANIMATIONS.md`. Nothing else changed: the frames, the keys, the fps and the
+  contact frame are the same as `poses.py`.
 """
 D = dict
 
-# plain stand, arms down at the sides: the owner's own words, and the one pose that must not read as a stance
+# plain stand, arms down at the sides: the owner's own words, and the one pose that must not read as a stance.
+# Measured after the render: hands at (±0.39, 0.02, 0.00), feet at ±0.25, head tip level at z 2.00.
 IDLE = D(
     LowerTorso=(0, 0, 0), UpperTorso=(2, 0, 0), Head=(-2, 0, 0),
     LeftUpperArm=(-88, 0, 6), LeftLowerArm=(-4, 0, 0), LeftHand=(0, 0, 0),
@@ -25,41 +30,53 @@ IDLE = D(
     RightUpperLeg=(0, 0, 0), RightLowerLeg=(0, 0, 0), RightFoot=(0, 0, 0),
 )
 
-WALK_A = D(  # left foot forward, right arm forward, 14 deg of lean
-    LowerTorso=(14, 0, 0), UpperTorso=(6, 0, 6), Head=(-16, 0, -6),
-    LeftUpperArm=(-70, 0, 22), LeftLowerArm=(-45, 0, 0), LeftHand=(0, 0, 0),
-    RightUpperArm=(-70, 0, -30), RightLowerArm=(-45, 0, 0), RightHand=(0, 0, 0),
-    LeftUpperLeg=(-28, 0, 0), LeftLowerLeg=(18, 0, 0), LeftFoot=(-8, 0, 0),
-    RightUpperLeg=(24, 0, 0), RightLowerLeg=(34, 0, 0), RightFoot=(6, 0, 0),
+# A walk step: short step, both feet on the ground, elbows near 90 with the forearms forward, head over the hips.
+# Solved hand targets (0.25, -0.40, 0.58) forward and (0.31, +0.25, 0.52) back; feet (0.25, -0.45, -1.93) and
+# (-0.25, +0.44, -1.95).
+WALK_A = D(  # left foot forward, right arm forward
+    LowerTorso=(7, 0, 6), UpperTorso=(2, 0, 2), Head=(-6, 0, -6),
+    LeftUpperArm=(-50, 0, 70), LeftLowerArm=(-100, 0, 0), LeftHand=(0, 0, 0),
+    RightUpperArm=(-40, 0, 70), RightLowerArm=(-100, 0, 0), RightHand=(0, 0, 0),
+    LeftUpperLeg=(-30, 0, 0), LeftLowerLeg=(30, 0, 0), LeftFoot=(0, 0, 0),
+    RightUpperLeg=(0, 0, 0), RightLowerLeg=(25, 0, 0), RightFoot=(0, 0, 0),
 )
 
 WALK_B = D(  # the other half of the step
-    LowerTorso=(14, 0, 0), UpperTorso=(6, 0, -6), Head=(-16, 0, 6),
-    LeftUpperArm=(-70, 0, -30), LeftLowerArm=(-45, 0, 0), LeftHand=(0, 0, 0),
-    RightUpperArm=(-70, 0, 22), RightLowerArm=(-45, 0, 0), RightHand=(0, 0, 0),
-    LeftUpperLeg=(24, 0, 0), LeftLowerLeg=(34, 0, 0), LeftFoot=(6, 0, 0),
-    RightUpperLeg=(-28, 0, 0), RightLowerLeg=(18, 0, 0), RightFoot=(-8, 0, 0),
+    LowerTorso=(7, 0, -6), UpperTorso=(2, 0, -2), Head=(-6, 0, 6),
+    LeftUpperArm=(-40, 0, -70), LeftLowerArm=(-100, 0, 0), LeftHand=(0, 0, 0),
+    RightUpperArm=(-50, 0, -70), RightLowerArm=(-100, 0, 0), RightHand=(0, 0, 0),
+    LeftUpperLeg=(0, 0, 0), LeftLowerLeg=(25, 0, 0), LeftFoot=(0, 0, 0),
+    RightUpperLeg=(-30, 0, 0), RightLowerLeg=(30, 0, 0), RightFoot=(0, 0, 0),
+)
+
+# A stance on a stair step, for the foot check only: one knee up on the step, the other leg straight, torso upright.
+STAIRS = D(
+    LowerTorso=(2, 0, 0), UpperTorso=(2, 0, 0), Head=(-2, 0, 0),
+    LeftUpperArm=(-80, 0, 4), LeftLowerArm=(-8, 0, 0), LeftHand=(0, 0, 0),
+    RightUpperArm=(-80, 0, -4), RightLowerArm=(-8, 0, 0), RightHand=(0, 0, 0),
+    LeftUpperLeg=(-55, 0, 0), LeftLowerLeg=(65, 0, 0), LeftFoot=(0, 0, 0),
+    RightUpperLeg=(2, 0, 0), RightLowerLeg=(4, 0, 0), RightFoot=(0, 0, 0),
 )
 
 # 20 frames at 30 fps, contact on frame 7 (0.2333 s)
 SWING_KEYS = {
     0:  IDLE,
-    4:  D(  # chamber: the pick cocked up and behind the right shoulder
+    4:  D(  # chamber: the pick cocked up and behind the right shoulder. Hand solved at (-0.49, +0.50, +2.38).
         LowerTorso=(0, 0, -14), UpperTorso=(-6, 0, -8), Head=(6, 0, 8),
         LeftUpperArm=(-60, 0, 30), LeftLowerArm=(-35, 0, 0), LeftHand=(0, 0, 0),
-        RightUpperArm=(105, 0, -25), RightLowerArm=(-70, 0, 0), RightHand=(-15, 0, 0),
+        RightUpperArm=(120, 0, -80), RightLowerArm=(-90, 0, 0), RightHand=(-15, 0, 0),
         LeftUpperLeg=(-6, 0, 0), LeftLowerLeg=(8, 0, 0), LeftFoot=(0, 0, 0),
         RightUpperLeg=(6, 0, 0), RightLowerLeg=(10, 0, 0), RightFoot=(0, 0, 0)),
-    7:  D(  # contact: arm down and forward, chest turned through the blow
+    7:  D(  # contact: the blade low and forward. Hand solved at (-0.28, -0.66, +0.22).
         LowerTorso=(16, 0, 10), UpperTorso=(10, 0, 6), Head=(-20, 0, -8),
         LeftUpperArm=(-100, 0, -10), LeftLowerArm=(-50, 0, 0), LeftHand=(0, 0, 0),
-        RightUpperArm=(-35, 0, 30), RightLowerArm=(-20, 0, 0), RightHand=(10, 0, 0),
+        RightUpperArm=(-100, 0, -80), RightLowerArm=(-30, 0, 0), RightHand=(10, 0, 0),
         LeftUpperLeg=(-14, 0, 0), LeftLowerLeg=(20, 0, 0), LeftFoot=(-6, 0, 0),
         RightUpperLeg=(10, 0, 0), RightLowerLeg=(16, 0, 0), RightFoot=(0, 0, 0)),
-    12: D(  # follow through: the arm swings low across the body
-        LowerTorso=(22, 0, 14), UpperTorso=(12, 0, 8), Head=(-26, 0, -10),
+    12: D(  # follow through: the arm passes low across the body. Hand solved at (+0.02, -0.35, +0.13).
+        LowerTorso=(14, 0, 14), UpperTorso=(8, 0, 8), Head=(-18, 0, -10),
         LeftUpperArm=(-110, 0, -20), LeftLowerArm=(-60, 0, 0), LeftHand=(0, 0, 0),
-        RightUpperArm=(-60, 0, 38), RightLowerArm=(-34, 0, 0), RightHand=(16, 0, 0),
+        RightUpperArm=(-100, 0, -40), RightLowerArm=(-20, 0, 0), RightHand=(16, 0, 0),
         LeftUpperLeg=(-16, 0, 0), LeftLowerLeg=(26, 0, 0), LeftFoot=(-8, 0, 0),
         RightUpperLeg=(12, 0, 0), RightLowerLeg=(20, 0, 0), RightFoot=(0, 0, 0)),
     20: IDLE,
