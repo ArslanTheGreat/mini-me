@@ -213,8 +213,9 @@ function Tools.build(id, tier)
 	if id == "pickaxe" then
 		local tool = Pickaxe.build(tier)
 		if not tool then
-			-- pass 142: the pickaxe is the imported mesh or nothing. There is no modelled fallback.
-			print("[Tools] the pickaxe mesh is missing, so no pickaxe was built")
+			-- pass 154: Pickaxe.build builds the mesh tool or the part fallback, so this line means something
+			-- else went wrong; it names the fault instead of leaving the player with nothing.
+			print("[Tools] Pickaxe.build returned no tool, so no pickaxe was built")
 			return nil
 		end
 		tool:SetAttribute("ToolId", "pickaxe")

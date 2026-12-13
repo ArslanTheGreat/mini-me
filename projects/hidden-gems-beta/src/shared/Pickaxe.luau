@@ -13,8 +13,10 @@
 --   NotAccessible"), so the mesh is placed once, by hand, in `ReplicatedStorage.ToolMeshes`:
 --     ToolMeshes.starter  a MeshPart, MeshId rbxassetid://135832411190704, size 0.857 x 0.074 x 0.578 studs,
 --                         with the SurfaceAppearance the import brought (colour, normal, metal, roughness)
---   `Pickaxe.build` clones that part as the tool's `Handle`, because a clone keeps its MeshId. There is no
---   block fallback any more: a tool with no mesh is no tool, and the builder says so.
+--   `Pickaxe.build` clones that part as the tool's `Handle`, because a clone keeps its MeshId.
+--   Pass 154: the mesh being absent no longer leaves the player with no pickaxe. If the template is not
+--   there, `Pickaxe.build` makes the same tool from two Parts - a 3.30-stud shaft and a 2.20-stud head -
+--   and prints one line that names the path it took. The tool is usable either way; only the look differs.
 --
 -- THE GRIP, MEASURED
 --   A Tool is held by a weld. This one is held by a `Motor6D` instead, Part0 the right hand and Part1 the
@@ -63,14 +65,46 @@ local function meshTemplate(record)
 	return nil
 end
 
+-- Pass 154: the fallback. The same handle axis, the same length as the fitted mesh (3.30 studs), and a head
+-- that spans 2.20 studs across the swing plane, so the grip frames and the swing read the same as the mesh.
+local function fallbackHandle()
+	local handle = Instance.new("Part")
+	handle.Name = "Handle"
+	-- a Cylinder part lies along X, which is the axis the mesh's handle runs on
+	handle.Shape = Enum.PartType.Cylinder
+	handle.Size = Vector3.new(PickaxeTiers.TARGET_STUDS, 0.18, 0.18)
+	handle.Color = Color3.fromRGB(112, 84, 54)
+	handle.Material = Enum.Material.Wood
+	return handle
+end
+
+-- the head that goes with the fallback shaft: welded to the handle, at the far end, across Z
+local function fallbackHead(tool, handle)
+	local head = Instance.new("Part")
+	head.Name = "Head"
+	head.Size = Vector3.new(0.24, 0.30, 2.20)
+	head.CFrame = handle.CFrame * CFrame.new(handle.Size.X / 2 - 0.22, 0, 0)
+	head.Color = Color3.fromRGB(146, 148, 152)
+	head.Material = Enum.Material.Metal
+	head.Anchored = false
+	head.CanCollide = false
+	head.CanQuery = false
+	head.CanTouch = false
+	head.Massless = true
+	head.CastShadow = true
+	head.Parent = tool
+	local weld = Instance.new("WeldConstraint")
+	weld.Part0 = handle
+	weld.Part1 = head
+	weld.Parent = head
+	return head
+end
+
 -- One Tool per call, named for its tier. Identity is the ToolId attribute, the name is what a player reads.
 function Pickaxe.build(tier)
 	local record = PickaxeTiers.byKey(tier) or PickaxeTiers.tiers[1]
 	local template = meshTemplate(record)
-	if not template then
-		print(string.format("[Pick] no mesh template in ReplicatedStorage.ToolMeshes.%s: no %s", tostring(record.template or "starter"), record.name))
-		return nil
-	end
+	local templateName = tostring(record.template or "starter")
 
 	local tool = Instance.new("Tool")
 	tool.Name = record.name
@@ -84,9 +118,9 @@ function Pickaxe.build(tier)
 	tool:SetAttribute("Triangles", record.tris)
 	tool:SetAttribute("MeshId", record.meshPart)
 	tool:SetAttribute("MeshAsset", record.mesh)
-	tool:SetAttribute("HandleKind", "mesh")
+	tool:SetAttribute("HandleKind", template and "mesh" or "parts")
 
-	local handle = template:Clone()
+	local handle = template and template:Clone() or fallbackHandle()
 	handle.Name = "Handle"
 	handle.Anchored = false
 	handle.CanCollide = false
@@ -96,6 +130,14 @@ function Pickaxe.build(tier)
 	handle.CastShadow = true
 	handle.Parent = tool
 	handle:SetAttribute("IsHandle", true)
+	if not template then
+		fallbackHead(tool, handle)
+	end
+
+	-- one line, so the console says which path built this tool
+	print(string.format("[Pick] %s: %s", record.name, if template
+		then "mesh template ReplicatedStorage.ToolMeshes." .. templateName
+		else "no mesh in ReplicatedStorage.ToolMeshes." .. templateName .. ", part fallback stands in (shaft 3.30 x 0.18 x 0.18, head 2.20)"))
 
 	local c0, c1 = Pickaxe.gripFrames(handle)
 	tool:SetAttribute("GripC0", c0)

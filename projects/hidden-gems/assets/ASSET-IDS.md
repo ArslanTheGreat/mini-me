@@ -32,7 +32,7 @@ untouched and still pin the v1 files.
 |---|---|
 | the pickaxe mesh | `src/shared/PickaxeTiers.luau` (`PickaxeTiers.mesh`), cloned from `ReplicatedStorage.ToolMeshes.starter` by `src/shared/Pickaxe.luau` |
 | the pickaxe swing | `src/shared/PickaxeClip.luau` (`CLIP_ID`), played by `src/shared/PickaxeSwing.luau` at Action2 |
-| the five locomotion clips | `src/shared/LocomotionSet.luau` (`IDS`), played by `src/client/Locomotion.luau`, one at a time |
+| the five locomotion clips | `src/shared/LocomotionSet.luau` (`IDS`), played by `src/client/Locomotion.luau`, one at a time. Pass 153: Roblox's Ninja Animation Package (bundle 75) - idle 656117400, walk 656121766, run 656118852, jump 656117878, fall 656115606 |
 | tideferry v2 | `src/shared/PickaxeTiers.luau` (`structures.tideferry.mesh`) |
 | volcanic forge v2 | `src/shared/PickaxeTiers.luau` (`structures.volcanicforge.mesh`) |
 
