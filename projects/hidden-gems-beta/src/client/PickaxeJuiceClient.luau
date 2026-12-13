@@ -3,7 +3,7 @@
 -- Pass 160: the pickaxe's look and its hit juice. Client side only: this file never writes a gameplay value.
 --
 -- WHAT IT DRAWS
---   1. A slash trail on the pickaxe head, on for frames 0 to 12 of the 33-frame swing and off after that.
+--   1. A slash trail on the pickaxe head, on for frames 0 to 12 of the 20-frame swing and off after that.
 --   2. A tier look: the trail colour and width, the trail lifespan, and a faint aura on the handle in hand.
 --   3. On every valid node hit: a flash on the node, a burst of chips, a hit sound with a small pitch spread,
 --      and a camera shake that is bigger for the heavy slam than for the light sweep.

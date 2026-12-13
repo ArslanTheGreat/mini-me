@@ -31,15 +31,15 @@ aura, not the shape.
 
 ## The strike window
 
-`PickaxeClip` is 33 frames at 30 fps (1.10 s), contact on frame 12 (0.4000 s), follow-through from frame 20
-(0.6667 s). The trail is on from frame 0 to the clip's last follow-through frame, read in
-`PickaxeJuice.windowFrames()`, and it is switched off at `0.6667 + trailLife`, so the ribbon fades across the
-strike and the contact and is gone before the clip ends at 1.10 s. Outside that window `Trail.Enabled` is false,
+`PickaxeClip` is 20 frames at 30 fps (0.667 s), contact on frame 7 (0.2333 s), follow-through from frame 12
+(0.4000 s) - the owner's spec. The trail is on from frame 0 to the clip's last follow-through frame, read in
+`PickaxeJuice.windowFrames()`, and it is switched off at `0.4000 + trailLife`, so the ribbon fades across the
+strike and the contact and is gone before the clip ends at 0.667 s. Outside that window `Trail.Enabled` is false,
 so nothing draws while the pickaxe is idle, walking, or down.
 
-**No time here is a hard-coded second.** Pass 166 retimed the clip from 1.10 s of a 20-frame swing to 33 frames,
-and every time in this pass reads the clip: the window from `FOLLOW_FRAME`, the shot delays in
-`tools/juice_shots.py` from `CONTACT_TIME` and `LENGTH`. A retimed clip moves them with it.
+**No time here is a hard-coded second.** The clip was retimed once and put back, and every time in this pass reads
+the clip: the window from `FOLLOW_FRAME`, the shot delays in `tools/juice_shots.py` from `CONTACT_TIME` and
+`LENGTH`. A moved clip moves them with it.
 
 ## The switch
 

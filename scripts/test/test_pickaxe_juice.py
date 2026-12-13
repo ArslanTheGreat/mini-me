@@ -69,10 +69,10 @@ class StrikeWindowTest(unittest.TestCase):
         cls.client = text(CLIENT / "PickaxeJuiceClient.luau")
 
     def test_the_window_is_read_from_the_clip_not_from_a_second(self) -> None:
-        # pass 166 retimed the clip to 33 frames at 30 fps, contact on frame 12 at 0.4000 s, follow on frame 20
-        self.assertIn("PickaxeClip.LENGTH_FRAMES = 33", self.clip)
-        self.assertIn("PickaxeClip.CONTACT_FRAME = 12", self.clip)
-        self.assertIn("PickaxeClip.FOLLOW_FRAME = 20", self.clip)
+        # pass 167: 20 frames at 30 fps, contact on frame 7 at 0.2333 s, follow on frame 12 at 0.4000 s
+        self.assertIn("PickaxeClip.LENGTH_FRAMES = 20", self.clip)
+        self.assertIn("PickaxeClip.CONTACT_FRAME = 7", self.clip)
+        self.assertIn("PickaxeClip.FOLLOW_FRAME = 12", self.clip)
         self.assertIn("local endFrame = PickaxeClip.FOLLOW_FRAME", self.juice)
         self.assertIn("local fps = PickaxeClip.FPS or 30", self.juice)
         # no hard-coded frame window and no hard-coded second in the window

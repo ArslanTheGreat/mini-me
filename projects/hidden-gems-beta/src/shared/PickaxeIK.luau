@@ -1,6 +1,6 @@
 --!nonstrict
 -- ReplicatedStorage/Shared/PickaxeIK
--- Pass 166: the swing is 33 frames at 30 fps (1.10 s), contact frame 12 at 0.4000 s.
+-- Pass 167: the swing is 20 frames at 30 fps (0.667 s), contact frame 7 at 0.2333 s.
 -- Pass 160: the swing drives the arm with `IKControl`, the route Roblox documents for posing a limb toward a
 -- goal point, and the one it says "seamlessly bridges with the new joint upgrade".
 --
@@ -20,9 +20,9 @@
 --
 -- THE PATH
 --   `PATH` is the hand's own path in the root's frame, one row per clip key, and the aim is the direction the
---   blade points. Frames 0 and 33 are the pose the rig stood in when the swing started, measured at attach, so
---   the arm neither jumps when the target appears nor when it goes. Frames 6, 12 and 20 are the chamber, the
---   contact and the follow, retimed on pass 166 to the clip's 1.10 s: the contact is 35% of the swing, 0.4000 s.
+--   blade points. Frames 0 and 20 are the pose the rig stood in when the swing started, measured at attach, so
+--   the arm neither jumps when the target appears nor when it goes. Frames 4, 7 and 12 are the chamber, the
+--   contact and the follow, on the owner's spec: the contact is 35% of the swing, frame 7 at 0.2333 s.
 --
 -- NO ORPHANS
 --   `clear` destroys the target, the attachment and the control, whatever state the swing was in, and it is
@@ -36,17 +36,17 @@ PickaxeIK.TARGET_NAME = "HG_IKTarget"
 PickaxeIK.CONTROL_NAME = "HG_IKControl"
 
 -- frame, hand position in the root's frame, and the direction the blade points in the root's frame.
--- Frames 6 / 12 / 20 are the retimed chamber, contact and follow (pass 166: 33 frames, 1.10 s).
+-- Frames 4 / 7 / 12 are the chamber, contact and follow (pass 167: 20 frames, 0.667 s).
 -- -Z is forward, +Y is up, +X is the character's right.
 PickaxeIK.PATH = {
-	{ frame = 6, pos = Vector3.new(0.75, 1.55, 0.85), aim = Vector3.new(0, 1, 0.55) }, -- chamber: up and behind
-	{ frame = 12, pos = Vector3.new(0.55, -0.30, -1.55), aim = Vector3.new(0, -0.75, -1) }, -- contact: low, forward
-	{ frame = 20, pos = Vector3.new(0.45, -0.70, -1.15), aim = Vector3.new(0, -1, -0.35) }, -- follow: lower still
+	{ frame = 4, pos = Vector3.new(0.75, 1.55, 0.85), aim = Vector3.new(0, 1, 0.55) }, -- chamber: up and behind
+	{ frame = 7, pos = Vector3.new(0.55, -0.30, -1.55), aim = Vector3.new(0, -0.75, -1) }, -- contact: low, forward
+	{ frame = 12, pos = Vector3.new(0.45, -0.70, -1.15), aim = Vector3.new(0, -1, -0.35) }, -- follow: lower still
 }
 
--- The clip's own length, so the retime is written once: 33 frames at 30 fps is 1.10 s.
-PickaxeIK.CLIP_FRAMES = 33
-PickaxeIK.CLIP_SECONDS = 33 / 30
+-- The clip's own length, so the frame count is written once, in `PickaxeClip`: 20 frames at 30 fps is 0.667 s.
+PickaxeIK.CLIP_FRAMES = 20
+PickaxeIK.CLIP_SECONDS = 20 / 30
 
 local states = {}
 PickaxeIK.states = states

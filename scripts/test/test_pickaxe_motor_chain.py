@@ -37,7 +37,7 @@ class PickaxeMotorChainTest(unittest.TestCase):
         self.assertIn("humanoid.Died:Connect(function()", self.swing)
         self.assertIn("Players.PlayerRemoving:Connect(function(leaving)", self.swing)
         self.assertIn("player.CharacterRemoving:Connect(function()", self.swing)
-        self.assertIn("PickaxeMotorChain.clear(character)\nend", self.swing)
+        self.assertIn("PickaxeMotorChain.clear(character)\n\tPickaxeIK.clear(character)\nend", self.swing)
 
     def test_a_chain_cannot_outlive_its_clip(self) -> None:
         self.assertIn("state.chain.startedAt > PickaxeClip.LENGTH + 0.4", self.swing)

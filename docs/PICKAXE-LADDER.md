@@ -30,7 +30,7 @@ Three things were true of all five:
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `wood` | Wood Pickaxe | 0 | 0 | 1.00 | 228, 178, 106 | starter mesh |
 | 2 | `stone` | Stone Pickaxe | 250 | 20 | 1.05 | 168, 176, 168 | starter mesh |
-| 3 | `copper` | Copper Pickaxe | 650 | 45 | 1.10 | 214, 132, 74 | steel mesh |
+| 3 | `copper` | Copper Pickaxe | 650 | 45 | 1.07 | 214, 132, 74 | steel mesh |
 | 4 | `iron` | Iron Pickaxe | 1600 | 100 | 1.15 | 138, 206, 120 | steel mesh |
 | 5 | `gold` | Gold Pickaxe | 3800 | 220 | 1.21 | 246, 206, 96 | titanium mesh |
 | 6 | `crystal` | Crystal Pickaxe | 9000 | 480 | 1.27 | 78, 224, 230 | titanium mesh |
@@ -41,11 +41,11 @@ Three things were true of all five:
 before, so each pick is a session's work and never a wall, and Glimmer climbs faster than Shards because it comes only
 from cut seam cores - which keeps the top of the ladder tied to the loop the owner wants run.
 
-**Why the speed curve is shaped this way:** pass 166 split what the multiplier was doing. **The clip is fixed at
-1.10 s (33 frames at 30 fps) on every rung** - a better pick must not make the animation shorter, or it goes floaty
-with a new coat of paint. The multiplier now shortens the **gap between swings** instead, 0.750 s at wood to 0.528 s
-at uranium, so a better pick swings **sooner**, not faster, and the gap never drops under 0.42 s, which is past the
-contact at 0.400 s.
+**Why the speed curve is shaped this way:** pass 167 split what the multiplier was doing. **The clip is fixed at
+0.667 s (20 frames at 30 fps, the owner's spec) on every rung** - a better pick must not make the animation shorter,
+or it goes floaty with a new coat of paint. The multiplier shortens the **gap between swings** instead, 0.900 s at
+wood to 0.703 s at uranium, so a better pick swings **sooner**, not faster, and the gap never drops under 0.70 s,
+which is past the clip's own 0.667 s, so two swings never overlap.
 
 ## What replaced what in the juice profiles
 

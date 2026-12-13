@@ -7,6 +7,10 @@
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
+      "title": "The swing is 20 frames again, and one file owns that number",
+      "detail": "The owner repeated his spec after the pass-166 retime, so PickaxeClip is back to 20 frames at 30 fps, contact on frame 7 (0.2333 s), follow from frame 12, phases 4/3/5/8. PickaxeIK follows the same frames. The ladder split stays: the clip is the same on every rung and the speed column shortens only the gap, 0.900 s at wood to 0.703 s at uranium, floored at 0.70 s, past the clip's own 0.6667 s. PickaxeClip owns the frame count: tools/pose_to_rbxmx.py reads it and refuses a pose table that disagrees, and scripts/pickaxe_swing_clip.py refuses a last key that is not its length. The tests point at 20 frames and 0.2333 s, and only docs/SWING-RETIME.md keeps the old numbers as the record."
+    },
+    {
       "title": "Animations: a pose table becomes a KeyframeSequence, and a checker refuses a bad one",
       "detail": "blender/poses.py holds the owner's pose tables and blender/r15_rig.py builds the R15 rig in Blender. tools/pose_to_rbxmx.py writes any clip in that table as a .rbxmx KeyframeSequence - Action priority, Loop false, one Keyframe per key at frame / fps, a Pose per R15 part nested as Roblox nests them, CFrame from an XYZ euler. tools/check_rbxmx.py parses the file back and refuses a key past the last frame, a bone that is not R15, a missing part, a wrong Loop or Priority, a missing contact key and any angle 0.01 degrees off. docs/BLENDER-ANIMATIONS.md has the headless Blender line with LD_LIBRARY_PATH. The swing is blender/out/hg-swing.rbxmx at 53,802 bytes."
     },
@@ -717,7 +721,7 @@
     "Rojo built the place to build/Hidden Gems.rbxlx with the archipelago builder, Future lighting and the seven-vehicle bay.",
     "The v57 static contract and headless spec cover seven disconnected 860-stud islands, the 3,980-stud ocean, an 860-stud Skyreach at Y 330, six vehicles including the level-1 ferry, open-water water/sub spawns, every passenger prompt, walkable beaches, headlands, skerries, the lowered lake, the reef boardwalk/dome and the single warm presentation owner. The headless spec also proves the meadow gate, camp and cairn mapped points land on the built coordinates now that content and landmarks share one scale, and that every island exposes a layout-owned landmark clearance for scatter.",
     "ArchipelagoLayout.validate() rejects overlapping islands, a channel under 120 studs, a dock that overreaches its island, an ocean surface at or above the land and a sky island below Y 250; the headless spec runs the same plan.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 1146 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 1149 Python tests mirrored.",
     "Mythical sighting probe: the new module attached to the existing LivingWorld Aurora at Frost Ridge; the still shows the beam and the stag; the module does not build a second body. The build, strict analyze and 526 tests pass.",
     "Brain: python3 scripts/research_brain.py writes state, report and history; --check passes. MuseSpotlight spec pins the daily rule. The spotlight Muse earns 2 bond points per vein; the HUD shows +2 BOND.",
     "Feel: Sky Manta climb 602; hit sparks at the hit point; saturation 0.20; the Snipe map read is a six-zone valley, not an archipelago.",
@@ -880,8 +884,8 @@
     "Pass 135: the vault preset was not read with a player inside it. The character placed on the vault floor at (4360,-116,1140) died and respawned on the plaza in under 0.3 s, so the vault numbers are source only (clock 19.0, brightness 1.1, fog 12..90).",
     "Pass 135: two players at once were not observed (this VM runs one). They cannot differ because Lighting is one server object with no client writers left, but a second client was not seen."
   ],
-  "source_hash": "e5d442ac1fdfca7fa8f11b3d4701c71541f142a441f1b1d0fe6acb41168fa07b",
-  "content_hash": "92ac14ea6234583a219fcf0162c8022b3df6322a42f30151ac57df3c4b095718",
+  "source_hash": "d4ef2247a2a9647e45134e4c9cfdf1efe258f7bee32c7d9698a43471653fd99b",
+  "content_hash": "40e8632a690ce965b069336185431b74d14a0738960d1928502aac7ea8896464",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ]

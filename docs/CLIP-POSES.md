@@ -10,9 +10,9 @@ subtitles, a name plate, a progress bar. The tool separates both from the motion
 move at a time** on request.
 
 **A clip gives a length and an order, so a swing copied from a clip should be that length.** The owner's
-seraph swing is **1.0 to 1.2 s** (37 frames in the first range, 25 in the second, at 30 fps). Our swing
-was **0.667 s**, about half his speed; the retime puts it at **1.10 s** (33 frames at 30 fps), which is
-inside his range.
+seraph swing is **1.0 to 1.2 s** (37 frames in the first range, 25 in the second, at 30 fps). Our game swing
+is **0.667 s** (20 frames at 30 fps, contact on frame 7) because that is the owner's own spec, repeated in his
+words after a longer retime was tried and taken out. The numbers are his call, not the tool's.
 
 ## Run it
 

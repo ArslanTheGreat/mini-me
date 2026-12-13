@@ -34,7 +34,7 @@ If the code drifts, the test names the row and the two numbers.
 | spawn-freeze | no player is a creature | projects/hidden-gems-beta/src/server/CreatureLife.luau | 99 | `belongsToPlayer` is tested in `collect` and again in `prepareRig`, so a player's own rig is never frozen | locked |
 | pickaxe-model | 90558398660798 | projects/hidden-gems-beta/src/shared/PickaxeTiers.luau | 28 | `PickaxeTiers.mesh.asset`, the imported grab3d model every tier draws | locked |
 | pickaxe-grip | HGGrip | projects/hidden-gems-beta/src/shared/Pickaxe.luau | 136 | the joint that holds the tool is one `Motor6D` named `HGGrip`, RightHand to Handle | locked |
-| pickaxe-contact-frame | 12 | projects/hidden-gems-beta/src/shared/PickaxeClip.luau | 42 | `PickaxeClip.CONTACT_FRAME`: 6 wind-up plus 6 strike frames at 30 fps out of 33, so 0.4000 s (35% of the swing, retimed on pass 166) | locked |
+| pickaxe-contact-frame | 7 | projects/hidden-gems-beta/src/shared/PickaxeClip.luau | 42 | `PickaxeClip.CONTACT_FRAME`: 4 wind-up plus 3 strike frames at 30 fps out of 20, so 0.2333 s (35% of the swing, the owner's spec) | locked |
 | ore-nodes-per-map | 6 | projects/hidden-gems-beta/src/server/OreNodes.luau | 21 | `OreNodes.SIX`: the nodes adopted in each `HG_Ore_<map>` folder, one roman letter a node | locked |
 | creature-kinds | 6 | projects/hidden-gems-beta/src/server/CreatureLife.luau | 40 | the rows in `KINDS`: the owner's four kinds, plus the bat and the lion, all on one loop | locked |
 

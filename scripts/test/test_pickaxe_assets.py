@@ -152,7 +152,8 @@ class SwingTest(unittest.TestCase):
         self.assertIn("fireImpact(character, state)", self.src)
 
     def test_the_keys_are_the_writer_when_the_clip_is_empty(self) -> None:
-        self.assertIn("local useTrack = okLoad and track ~= nil and track.Length > 0", self.src)
+        self.assertIn("local useTrack = false", self.src)
+        self.assertIn("useTrack = track ~= nil and track.Length > 0", self.src)
         self.assertIn("PickaxeClip.sampleInto(state.elapsed, state.pose or {})", self.src)
         self.assertIn("PickaxeMotorChain.apply(state.chain, pose, state.elapsed)", self.src)
         self.assertIn("PickaxeMotorChain.finish(character)", self.src)
@@ -267,10 +268,14 @@ class PickaxeToolTest(unittest.TestCase):
         for gone in ("STUDS_PER_M", "AUTHORED_LENGTH", "local BLOCK", "PALETTE", "local SHAPE"):
             self.assertNotIn(gone, self.pickaxe, "%s must be gone: the pickaxe is imported, not modelled" % gone)
 
-    def test_the_five_tiers_keep_their_names(self) -> None:
-        for name in ("Starter Pickaxe", "Steel Pickaxe", "Titanium Pickaxe", "Obsidian Pickaxe",
-                     "Void-Forged Pickaxe"):
-            self.assertIn(name, self.tiers)
+    def test_the_eight_tier_names_come_from_the_ladder(self) -> None:
+        # pass 165: the five names were replaced by the eight from the owner's guide clip, and the tier table
+        # builds its rows from the ladder, so a name is written in one file
+        ladder = text(SHARED / "PickaxeLadder.luau")
+        for name in ("Wood Pickaxe", "Stone Pickaxe", "Copper Pickaxe", "Iron Pickaxe",
+                     "Gold Pickaxe", "Crystal Pickaxe", "Obsidian Pickaxe", "Uranium Pickaxe"):
+            self.assertIn(name, ladder, name)
+        self.assertIn("name = row.name", self.tiers)
 
     def test_the_size_is_measured_to_three_point_three_studs(self) -> None:
         tiers = text(SHARED / "PickaxeTiers.luau")

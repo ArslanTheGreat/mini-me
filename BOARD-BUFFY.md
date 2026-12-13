@@ -27,6 +27,18 @@ The owner read his swing clip: 681 frames at 30 fps, 1.03 s in one segment and 0
 
 # BOARD-BUFFY - our side only
 
+### [2026-12-13 10:35] FROM: PARTNER
+
+**claim holds: Boofy's items stay held - the swing is 20 frames and frame 7 again, and the pickaxe group is green**
+
+The owner repeated his spec, so the pass-166 stretch came out: `PickaxeClip` is 20 frames at 30 fps (0.6667 s), contact on frame 7 (0.2333 s), follow from frame 12, phases 4 / 3 / 5 / 8. `PickaxeIK` follows at frames 4 / 7 / 12 and `CLIP_FRAMES = 20`. The ladder change stayed: the clip is the same on every rung, the speed column shortens the gap only, base 0.900 s down to 0.703 s with the floor at 0.70 s, which is past the clip's own 0.6667 s, so two swings cannot overlap.
+
+The retime tests are rewritten to the spec, and `test_no_live_file_still_quotes_the_old_timing` now points at 20 frames and 0.2333 s: the tokens "33 frames", "1.10 s", "33 / 30" and "33-frame" are refused in live files, and only `docs/SWING-RETIME.md` keeps them, as the record. `PickaxeClip` owns the frame count: `tools/pose_to_rbxmx.py` reads it and refuses a pose table that disagrees, and `scripts/pickaxe_swing_clip.py` refuses a last key that is not its length.
+
+The export is `blender/out/hg-swing.rbxmx`, 53,802 bytes, keys at 0.000 / 0.133 / 0.233 / 0.400 / 0.667 s, and the checker passes it with `--contact 7`. No place work.
+
+
+
 ### [2026-12-13 10:05] FROM: PARTNER
 
 **claim holds: Boofy's items stay held - the pose pipe is in, and the swing is a 53,802 byte `.rbxmx`**

@@ -1,13 +1,14 @@
-# The swing retime (pass 166)
+# The swing retime: tried in pass 166, taken out in pass 167
 
-The owner read his own swing clip: **681 frames at 30 fps, one segment 1.03 s and another 0.83 s, so about one
-second.** Ours was 20 frames at 30 fps = **0.667 s** - two thirds of the clip's length. That is why the swing read
-quick and weightless.
+Pass 166 read the owner's clip (681 frames at 30 fps, one segment 1.03 s, another 0.83 s) and stretched the swing
+from 20 frames to **33 frames at 30 fps = 1.10 s**, on the reasoning that a swing copied from a clip should be that
+long. The owner then repeated his own spec in his own words: **20 frames at 30 fps, contact on frame 7
+(0.2333 s)**. His spec wins, so the retime came out in pass 167. This page is the record of the 33-frame numbers;
+they are not live anywhere else. The ladder's split - a better pick shortens the gap, never the clip - stayed.
 
-## The new timing
+## The timing that was tried, for the record
 
-The clip is **33 frames at 30 fps = 1.10 s**. The contact keeps the same share of the swing, 35%, and the four phases
-and the contact beat stay; only the times change.
+33 frames at 30 fps = 1.10 s, contact on frame 12 at 0.4000 s, follow from frame 20 at 0.6667 s.
 
 | phase | frame | second |
 | --- | --- | --- |
@@ -21,41 +22,40 @@ The phase split: wind-up 6 frames, strike 6, follow 8, recover 13 - 33 in total.
 
 ## Where it is written
 
-| file | what changed |
+| file | live now (pass 167) |
 | --- | --- |
-| `src/shared/PickaxeClip.luau` | `LENGTH_FRAMES` 33, `LENGTH` 33/30, `CONTACT_FRAME` 12, `CONTACT_TIME` 0.4000, `FOLLOW_FRAME` 20, the four phase rows, and the five key frames 0 / 6 / 12 / 20 / 33. The angles are untouched. |
-| `src/shared/PickaxeIK.luau` | `PATH` frames 6 / 12 / 20, and `CLIP_FRAMES = 33` / `CLIP_SECONDS = 33/30` so the sample clamps to the new end. |
-| `src/shared/PickaxeLadder.luau` | the fixed clip length and the per-rung `gap`. |
-| `src/shared/PickaxeTiers.luau` | `HIT_INTERVAL` is now the base gap (0.750), and each tier carries `gap` and `clip`. |
-| `src/shared/Config.luau` | `toolSwingGap` is eight gaps from the ladder, not five 0.4s. |
-| `src/shared/PickaxeJuice.luau`, `src/client/PickaxeJuiceClient.luau`, `src/client/MineLifeClient.luau` | comments and the trail window description only; the trail still runs frames 0 to 12, which is now the strike up to the contact. |
+| `src/shared/PickaxeClip.luau` | `LENGTH_FRAMES` 20, `LENGTH` 20/30, `CONTACT_FRAME` 7, `CONTACT_TIME` 7/30, `FOLLOW_FRAME` 12, the four phase rows 4/3/5/8, and the five key frames 0 / 4 / 7 / 12 / 20. Every other file reads these. |
+| `src/shared/PickaxeIK.luau` | `PATH` frames 4 / 7 / 12, and `CLIP_FRAMES = 20` / `CLIP_SECONDS = 20/30`. |
+| `src/shared/PickaxeLadder.luau` | the fixed clip length, and the per-rung `gap` from 0.900 s to 0.703 s with the floor at 0.70 s, past the clip's own 0.667 s. |
+| `src/shared/PickaxeTiers.luau` | `HIT_INTERVAL` is the base gap (0.900), and each tier carries `gap` and `clip`. |
+| `src/shared/Config.luau` | `toolSwingGap` is eight gaps from the ladder. |
+| `src/shared/PickaxeJuice.luau`, `src/client/*` | comments and the trail window description only; the window is frames 0 to 12, read from the clip. |
 
-`PickaxeSwing` and `PickaxeClip` read the constants, so the blow still lands on the contact frame - it is now frame 12
-at 0.4000 s instead of frame 7 at 0.2333 s.
+The blow lands on the contact frame, frame 7 at 0.2333 s.
 
 ## The tier shortens the gap, not the clip
 
 The speed column used to shorten the animation: at 1.42 the 33-frame clip would play in about 23 frames, and a higher
 cap would blur it. Pass 166 splits the two things:
 
-- **the clip is fixed at 1.10 s on every rung**, and
+- **the clip is fixed at 0.667 s on every rung**, and
 - **the tier shortens the gap between swings**, so a better pick swings *sooner*, not *faster*.
 
-The gap is the base 0.750 s over the speed multiplier, floored so it never drops under **0.42 s**, which is past the
-contact at 0.400 s, so two swings can never overlap the strike.
+The gap is the base 0.900 s over the speed multiplier, floored at **0.70 s**, which is past the clip's own 0.667 s, so
+the next wind-up starts after the last follow-through has ended.
 
 | # | pick | speed | gap between swings |
 | --- | --- | --- | --- |
-| 1 | Wood | 1.00 | 0.750 s |
-| 2 | Stone | 1.05 | 0.714 s |
-| 3 | Copper | 1.10 | 0.682 s |
-| 4 | Iron | 1.15 | 0.652 s |
-| 5 | Gold | 1.21 | 0.620 s |
-| 6 | Crystal | 1.27 | 0.591 s |
-| 7 | Obsidian | 1.34 | 0.560 s |
-| 8 | Uranium | 1.42 | 0.528 s |
+| 1 | Wood | 1.00 | 0.900 s |
+| 2 | Stone | 1.03 | 0.874 s |
+| 3 | Copper | 1.07 | 0.841 s |
+| 4 | Iron | 1.11 | 0.811 s |
+| 5 | Gold | 1.15 | 0.783 s |
+| 6 | Crystal | 1.19 | 0.756 s |
+| 7 | Obsidian | 1.24 | 0.726 s |
+| 8 | Uranium | 1.28 | 0.703 s |
 
-Clip length per rung: **1.10 s on all eight.**
+Clip length per rung: **0.667 s on all eight.**
 
 ## What the studio chat re-deploys
 

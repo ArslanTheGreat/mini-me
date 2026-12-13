@@ -18,10 +18,13 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import math
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# The one file that owns the frame count, the contact frame and the fps. A table that disagrees is refused.
+CLIP_FILE = ROOT / "projects" / "hidden-gems-beta" / "src" / "shared" / "PickaxeClip.luau"
 
 # The R15 parts and their parents, in the order Roblox nests them. A pose name must be one of these.
 R15_TREE: list[tuple[str, str | None]] = [
@@ -60,6 +63,34 @@ def load_clips(path: Path) -> dict:
     if not isinstance(clips, dict) or not clips:
         raise ValueError(f"{path} has no CLIPS dict")
     return clips
+
+
+def clip_timing(path: Path = CLIP_FILE) -> dict | None:
+    """The game clip's own numbers, read out of `PickaxeClip`, so a table cannot quietly disagree with it."""
+    if not path.exists():
+        return None
+    text = path.read_text(encoding="utf-8")
+
+    def whole(name: str) -> int | None:
+        found = re.search(rf"PickaxeClip\.{name} = (\d+)", text)
+        return int(found.group(1)) if found else None
+
+    timing = {"frames": whole("LENGTH_FRAMES"), "fps": whole("FPS"), "contact": whole("CONTACT_FRAME")}
+    return timing if all(v is not None for v in timing.values()) else None
+
+
+def timing_fault(frames: int, keys: dict, fps: float, timing: dict | None) -> str | None:
+    """One line saying how the table and the game clip disagree, or None when they agree."""
+    if not timing:
+        return None
+    faults = []
+    if timing.get("frames") is not None and frames != timing["frames"]:
+        faults.append(f"the table ends on frame {frames}, PickaxeClip on frame {timing['frames']}")
+    if float(fps) != float(timing["fps"]):
+        faults.append(f"the table is {fps:g} fps, PickaxeClip is {timing['fps']} fps")
+    if timing.get("contact") is not None and timing["contact"] not in keys:
+        faults.append(f"the table has no key on the contact frame {timing['contact']}")
+    return "; ".join(faults) if faults else None
 
 
 def euler_matrix(rx: float, ry: float, rz: float) -> list[list[float]]:
@@ -192,6 +223,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--priority", default="Action", choices=list(PRIORITY), help="AnimationPriority")
     ap.add_argument("--loop", action="store_true", help="set Loop = true (off by default)")
     ap.add_argument("--name", help="the asset name; defaults to the clip name")
+    ap.add_argument("--clip-file", default=str(CLIP_FILE), help="the file that owns the game clip's timing")
+    ap.add_argument("--no-clip-file", action="store_true", help="do not compare with the game clip")
+    ap.add_argument("--game-clip", default="hg-swing", help="the table clip the game plays (the timing is checked)")
     ap.add_argument("--list", action="store_true", help="print the clips in the pose file and stop")
     args = ap.parse_args(argv)
 
@@ -211,6 +245,15 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[pose_to_rbxmx] no clip {args.clip!r}; the file has {', '.join(sorted(clips))}")
         return 2
     frames, keys, fps = clips[args.clip]
+    timing = None if args.no_clip_file else clip_timing(Path(args.clip_file))
+    if timing and args.clip != args.game_clip:
+        # another clip in the table (idle, walk): the fps must match, its length is its own
+        timing = {"frames": None, "contact": None, "fps": timing["fps"]}
+    clash = timing_fault(frames, keys, fps, timing)
+    if clash:
+        print(f"[pose_to_rbxmx] refused: {clash}")
+        print(f"[pose_to_rbxmx] {args.clip_file} owns the frame count; edit the pose table to match it")
+        return 2
     try:
         text = build_rbxmx(args.name or args.clip, frames, keys, fps, args.priority, args.loop)
     except ValueError as error:

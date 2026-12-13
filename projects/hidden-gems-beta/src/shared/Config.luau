@@ -179,9 +179,9 @@ Config.economy = {
 	claimTrickleCap = 12,
 	-- claimOfflineCapHours: the offline crew banks at most this many hours. Existing 8.
 	claimOfflineCapHours = 8,
-	-- toolSwingGap: seconds between swings, per pick level, read from Shared/PickaxeLadder. Pass 166: the clip is
-	-- the same 1.10 s on every tier, so a better pick swings sooner, not faster; the gap shortens from 0.750 s at
-	-- wood to 0.528 s at uranium and never drops under GAP_MIN 0.42 s, past the contact at 0.400 s.
+	-- toolSwingGap: seconds between swings, per pick level, read from Shared/PickaxeLadder. Pass 167: the clip is
+	-- the same 0.667 s on every tier, so a better pick swings sooner, not faster; the gap shortens from 0.900 s at
+	-- wood to 0.703 s at uranium and never drops under GAP_MIN 0.70 s, past the clip's own 0.6667 s.
 	toolSwingGap = { PickaxeLadder.gapFor(1), PickaxeLadder.gapFor(2), PickaxeLadder.gapFor(3), PickaxeLadder.gapFor(4),
 		PickaxeLadder.gapFor(5), PickaxeLadder.gapFor(6), PickaxeLadder.gapFor(7), PickaxeLadder.gapFor(8) },
 

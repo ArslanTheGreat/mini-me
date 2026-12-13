@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Write the pickaxe swing as a Roblox KeyframeSequence (.rbxmx), the file the Assets API uploads.
 
-The clip is ours, authored here, at 30 fps: wind-up 6 frames, strike 6 (contact on frame 12),
-follow-through 8 (to frame 20), recover 13 (to frame 33). 33 frames = 1.1000 s - pass 166 retimed it to the
-owner's own swing, which reads about one second; the old build was 0.6667 s, two thirds of that. Contact stays at
-the same 35% share of the swing, frame 12 at 0.4000 s.
+The clip is ours, authored here, at 30 fps, on the owner's spec: wind-up 4 frames, strike 3 (contact on frame 7),
+follow-through 5 (to frame 12), recover 8 (to frame 20). 20 frames = 0.6667 s, and the contact is 35% into the
+swing, frame 7 at 0.2333 s. The frame count is not written here: it is read from `Shared/PickaxeClip`, so this
+writer and the game clip cannot drift apart.
 
 The clip is a full R15 skeleton, the way Studio writes one: every part carries a pose, the bones
 nest from `HumanoidRootPart` down through `LowerTorso` -> `UpperTorso` -> arms, and the parts we do
@@ -23,12 +23,23 @@ Example:
 from __future__ import annotations
 
 import math
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "projects" / "hidden-gems" / "assets" / "original" / "pickaxe-swing" / "pickaxe-swing.rbxmx"
 
 FPS = 30
+CLIP_FILE = ROOT / "projects" / "hidden-gems-beta" / "src" / "shared" / "PickaxeClip.luau"
+
+
+def length_frames() -> int | None:
+    """The clip length `PickaxeClip` owns, so this writer cannot outlive or overrun the game clip."""
+    if not CLIP_FILE.exists():
+        return None
+    found = re.search(r"PickaxeClip\.LENGTH_FRAMES = (\d+)", CLIP_FILE.read_text(encoding="utf-8"))
+    return int(found.group(1)) if found else None
+
 
 # frame -> { part: (axis, degrees) }; anything not listed sits at identity
 KEYS = [
@@ -36,7 +47,7 @@ KEYS = [
     (4, {"RightUpperArm": ("x", 74), "RightLowerArm": ("x", 18), "UpperTorso": ("y", -7)}),
     (7, {"RightUpperArm": ("x", -84), "RightLowerArm": ("x", -5), "UpperTorso": ("y", 9)}),
     (12, {"RightUpperArm": ("x", -92), "RightLowerArm": ("x", -5), "UpperTorso": ("y", 9)}),
-    (33, {}),
+    (20, {}),
 ]
 
 # The R15 hierarchy Studio writes: part name -> children.
@@ -150,6 +161,10 @@ def build() -> str:
 
 
 def main() -> int:
+    owned = length_frames()
+    if owned is not None and KEYS[-1][0] != owned:
+        print(f"refused: the last key is frame {KEYS[-1][0]}, PickaxeClip.LENGTH_FRAMES is {owned}")
+        return 2
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(build(), encoding="utf-8")
     frames = [frame for frame, _ in KEYS]

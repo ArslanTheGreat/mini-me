@@ -9,10 +9,10 @@
 --   owns those and this file only reads them.
 --
 -- WHY THE WINDOW COMES FROM THE CLIP
---   The swing is `Shared/PickaxeClip`: 33 frames at 30 fps (1.10 s), contact on frame 12 (0.4000 s), the
---   follow-through starting on frame 20 (0.6667 s). The trail runs from frame 0 to the last follow-through
---   frame and is off after that, so it never draws while the pickaxe is idle, walking or down. Pass 166
---   retimed this clip, and a hard-coded second went stale the moment it moved, so every time is read here.
+--   The swing is `Shared/PickaxeClip`: 20 frames at 30 fps (0.667 s), contact on frame 7 (0.2333 s), the
+--   follow-through starting on frame 12 (0.4000 s). The trail runs from frame 0 to the last follow-through
+--   frame and is off after that, so it never draws while the pickaxe is idle, walking or down. The clip was
+--   retimed once and put back, and a hard-coded second went stale the moment it moved, so every time is read here.
 --
 -- THE LADDER
 --   Pass 165: the eight rungs from the owner's guide clip - wood, stone, copper, iron, gold, crystal, obsidian,

@@ -25,12 +25,13 @@
 --   session's work each, and the last three are a goal you aim at. Glimmer climbs faster than Shards, because it
 --   comes only from cut seam cores, so the top of the ladder is gated by the loop the owner wants players to run.
 --
--- THE CLIP IS FIXED, THE GAP SHORTENS (pass 166)
---   Every pick plays the SAME clip: 1.10 s, 33 frames at 30 fps, contact on frame 12 at 0.4000 s. The speed column
---   no longer shortens the animation - a better pick must not make the swing shorter, or it goes floaty with a new
---   coat of paint. The speed column now feeds the gap between swings and nothing else: `gap` shortens as the pick
---   rises, 0.750 s at wood to 0.528 s at uranium, so a better pick swings SOONER, not faster. The gap never goes
---   under `GAP_MIN` 0.42 s, which is past the contact at 0.400 s, so two swings can never overlap the strike.
+-- THE CLIP IS FIXED, THE GAP SHORTENS (pass 167)
+--   Every pick plays the SAME clip: 0.667 s, 20 frames at 30 fps, contact on frame 7 at 0.2333 s, the owner's spec.
+--   The speed column never shortens the animation - a better pick must not make the swing shorter, or it goes
+--   floaty with a new coat of paint. The speed column feeds the gap between swings and nothing else: `gap`
+--   shortens as the pick rises, 0.900 s at wood to 0.703 s at uranium, so a better pick swings SOONER, not faster.
+--   The gap never goes under `GAP_MIN` 0.70 s, which is past the clip's own 0.6667 s, so two swings can never
+--   overlap: the next wind-up starts after the last follow-through has ended.
 
 local PickaxeLadder = {}
 
@@ -48,27 +49,27 @@ PickaxeLadder.ACTIVE_MESH = 90558398660798
 PickaxeLadder.ACTIVE_MESHPART = 135832411190704
 
 PickaxeLadder.MAX_SPEED = 1.5
--- the clip every pick plays, fixed: 33 frames at 30 fps
-PickaxeLadder.CLIP_FRAMES = 33
-PickaxeLadder.CLIP_SECONDS = 33 / 30
-PickaxeLadder.CONTACT_FRAME = 12
-PickaxeLadder.CONTACT_SECONDS = 12 / 30
--- the gap between swings: the base at wood, the floor no pick may pass
-PickaxeLadder.GAP_BASE = 0.750
-PickaxeLadder.GAP_MIN = 0.42
+-- the clip every pick plays, fixed: 20 frames at 30 fps
+PickaxeLadder.CLIP_FRAMES = 20
+PickaxeLadder.CLIP_SECONDS = 20 / 30
+PickaxeLadder.CONTACT_FRAME = 7
+PickaxeLadder.CONTACT_SECONDS = 7 / 30
+-- the gap between swings: the base at wood, the floor no pick may pass, past the clip's own length
+PickaxeLadder.GAP_BASE = 0.900
+PickaxeLadder.GAP_MIN = 0.70
 PickaxeLadder.MAX_TIER = 8
 
 -- The ladder, first row first. `pick` is the level `BETA_Pick` carries, and it is the row number.
 -- `borrow` is which of the five owned meshes this tier means until the owner's own model arrives.
 PickaxeLadder.rows = {
-	{ key = "wood", name = "Wood Pickaxe", price = 0, glimmer = 0, speed = 1.00, gap = 0.750, glow = { 228, 178, 106 }, borrow = "starter" },
-	{ key = "stone", name = "Stone Pickaxe", price = 250, glimmer = 20, speed = 1.05, gap = 0.714, glow = { 168, 176, 168 }, borrow = "starter" },
-	{ key = "copper", name = "Copper Pickaxe", price = 650, glimmer = 45, speed = 1.10, gap = 0.682, glow = { 214, 132, 74 }, borrow = "steel" },
-	{ key = "iron", name = "Iron Pickaxe", price = 1600, glimmer = 100, speed = 1.15, gap = 0.652, glow = { 138, 206, 120 }, borrow = "steel" },
-	{ key = "gold", name = "Gold Pickaxe", price = 3800, glimmer = 220, speed = 1.21, gap = 0.620, glow = { 246, 206, 96 }, borrow = "titanium" },
-	{ key = "crystal", name = "Crystal Pickaxe", price = 9000, glimmer = 480, speed = 1.27, gap = 0.591, glow = { 78, 224, 230 }, borrow = "titanium" },
-	{ key = "obsidian", name = "Obsidian Pickaxe", price = 21000, glimmer = 1000, speed = 1.34, gap = 0.560, glow = { 176, 132, 242 }, borrow = "obsidian" },
-	{ key = "uranium", name = "Uranium Pickaxe", price = 48000, glimmer = 2100, speed = 1.42, gap = 0.528, glow = { 255, 255, 255 }, borrow = "void" },
+	{ key = "wood", name = "Wood Pickaxe", price = 0, glimmer = 0, speed = 1.00, gap = 0.900, glow = { 228, 178, 106 }, borrow = "starter" },
+	{ key = "stone", name = "Stone Pickaxe", price = 250, glimmer = 20, speed = 1.03, gap = 0.874, glow = { 168, 176, 168 }, borrow = "starter" },
+	{ key = "copper", name = "Copper Pickaxe", price = 650, glimmer = 45, speed = 1.07, gap = 0.841, glow = { 214, 132, 74 }, borrow = "steel" },
+	{ key = "iron", name = "Iron Pickaxe", price = 1600, glimmer = 100, speed = 1.11, gap = 0.811, glow = { 138, 206, 120 }, borrow = "steel" },
+	{ key = "gold", name = "Gold Pickaxe", price = 3800, glimmer = 220, speed = 1.15, gap = 0.783, glow = { 246, 206, 96 }, borrow = "titanium" },
+	{ key = "crystal", name = "Crystal Pickaxe", price = 9000, glimmer = 480, speed = 1.19, gap = 0.756, glow = { 78, 224, 230 }, borrow = "titanium" },
+	{ key = "obsidian", name = "Obsidian Pickaxe", price = 21000, glimmer = 1000, speed = 1.24, gap = 0.726, glow = { 176, 132, 242 }, borrow = "obsidian" },
+	{ key = "uranium", name = "Uranium Pickaxe", price = 48000, glimmer = 2100, speed = 1.28, gap = 0.703, glow = { 255, 255, 255 }, borrow = "void" },
 }
 
 -- The keys in order, which is the order `BETA_Pick` counts in.

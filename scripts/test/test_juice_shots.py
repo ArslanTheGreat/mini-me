@@ -143,8 +143,8 @@ class GoodRunTest(unittest.TestCase):
     def test_the_waits_are_read_from_the_clip(self) -> None:
         times = juice_shots.clip_times()
         self.assertEqual(times["fps"], 30)
-        self.assertAlmostEqual(times["contact"], 0.4, places=3)
-        self.assertAlmostEqual(times["length"], 1.1, places=3)
+        self.assertAlmostEqual(times["contact"], 0.2333, places=3)
+        self.assertAlmostEqual(times["length"], 0.6667, places=3)
         wait = juice_shots.waits(times)
         self.assertEqual(set(wait), {"trail", "flash", "number", "crit", "banner"})
         self.assertGreater(wait["trail"], times["contact"])

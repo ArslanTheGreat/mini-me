@@ -38,6 +38,10 @@ Frame 4 is the chamber, frame 12 the follow-through, and frame 20 lands back on 
 the swing will be refined frame by frame against the owner's clip; each refinement is one table edit and one
 run.
 
+**The clip we export and the clip the game plays are the same 20 frames.** `PickaxeClip` owns the frame count,
+the contact frame and the fps; this table and the export follow it, and `pose_to_rbxmx.py` refuses a table whose
+length, contact frame or fps disagree with that file. One number, one place.
+
 ## Export
 
 ```
