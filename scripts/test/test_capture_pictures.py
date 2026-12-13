@@ -31,7 +31,7 @@ ANIMATION = re.compile(r"anim|walk|sprint|swing|idle|run|jump|fall", re.I)
 # faults fire again, so this cannot hide a missing clip for good. The owner and the date are asserted.
 OWED_FROM = 173
 OWED_BY = "2026-12-13"
-OWED_OWNER = "the build chat, from the 30 fps recorder it is making"
+OWED_OWNER = "the build chat (30 fps recorder)"
 
 
 def tree(folder: pathlib.Path) -> dict[str, list[str]]:
@@ -76,7 +76,7 @@ def clip_faults(captures: dict[str, list[str]], first: int = FIRST_PASS,
         if excused and number >= OWED_FROM:
             continue
         if not any(pathlib.Path(file).suffix.lower() in CLIPS for file in captures[name]):
-            owed = ("%s owed it by %s, and that window has closed" % (OWED_OWNER, OWED_BY)
+            owed = ("owed by %s until %s, and that window has closed" % (OWED_OWNER, OWED_BY)
                     if number >= OWED_FROM else "no window covers this pass")
             found.append("captures/%s changes an animation but names no clip: %s; a still is not "
                          "enough, so put the clip in the pass folder" % (name, owed))
