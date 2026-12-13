@@ -83,7 +83,7 @@ class SyntheticClipTest(unittest.TestCase):
             self.assertTrue(numbers["motion_found"])
             self.assertEqual(expected, numbers["contact"]["frame"], printed)
             self.assertAlmostEqual(expected / 10.0, numbers["contact"]["time_s"], places=2)
-            self.assertIn(f"contact: frame {expected}", printed)
+            self.assertIn(f"contact (likely): frame {expected}", printed)
 
     def test_the_two_turnarounds_are_found_and_named(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -129,7 +129,7 @@ class StillClipTest(unittest.TestCase):
             self.assertFalse(numbers["motion_found"])
             self.assertIsNone(numbers["contact"])
             self.assertIsNone(numbers["chamber"])
-            self.assertIn("no motion", (out / "still" / "timing.md").read_text())
+            self.assertIn("No motion found", (out / "still" / "timing.md").read_text())
 
 
 class TableTest(unittest.TestCase):
@@ -184,6 +184,118 @@ class HonestGapTest(unittest.TestCase):
             code, printed = run(["--mp4", str(clip), "--out", tmp])
             self.assertEqual(2, code)
             self.assertIn("frame folder", printed)
+
+
+class PhoneClipTest(unittest.TestCase):
+    """The owner's clip is a phone recording: it has cuts and burned-in text. Neither is a swing."""
+
+    def test_a_cut_is_not_a_contact(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "frames"
+            folder.mkdir()
+            xs = [4 + 2 * i for i in range(10)]          # 0..9: a small move
+            for i, x in enumerate(xs):
+                frame(x).save(folder / f"f{i:03d}.png")
+            for i in range(10, 21):                       # 10: the scene jumps, then a real move at 13
+                img = Image.new("RGB", (W, H), (210, 208, 200))
+                x = 6 + (30 if i >= 13 else 0) + 2 * max(0, i - 13)
+                ImageDraw.Draw(img).rectangle([x, 16, x + SQUARE, 16 + SQUARE], fill=(20, 22, 26))
+                img.save(folder / f"f{i:03d}.png")
+            out = Path(tmp) / "captures"
+            code, printed = run(["--frames", str(folder), "--name", "cut", "--fps", "10", "--out", str(out)])
+            self.assertEqual(0, code, printed)
+            numbers = json.loads((out / "cut" / "numbers.json").read_text())
+            self.assertEqual([10], numbers["cuts"], printed)
+            self.assertNotEqual(10, numbers["contact"]["frame"], "a cut was read as a contact")
+            self.assertEqual(13, numbers["contact"]["frame"], printed)
+            self.assertIn("cuts, not moves", printed)
+
+    def test_burned_in_text_is_outside_the_measurement(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "frames"
+            folder.mkdir()
+            for i in range(21):
+                img = Image.new("RGB", (W, H), (20, 22, 26))
+                draw = ImageDraw.Draw(img)
+                draw.rectangle([0, 0, W, 7], fill=(240, 240, 240))          # a subtitle strip, top
+                draw.rectangle([0, H - 6, W, H], fill=(30, 30, 30))          # a progress bar, bottom
+                x = 4 + 3 * min(i, 6) - 3 * max(0, i - 6) + (30 if i == 13 else 0)
+                draw.rectangle([x, 16, x + SQUARE, 16 + SQUARE], fill=(240, 236, 220))
+                img.save(folder / f"f{i:03d}.png")
+            out = Path(tmp) / "captures"
+            code, printed = run(["--frames", str(folder), "--name", "text", "--out", str(out)])
+            self.assertEqual(0, code, printed)
+            numbers = json.loads((out / "text" / "numbers.json").read_text())
+            self.assertEqual({"height": 0.6, "width": 0.8}, numbers["band"])
+            self.assertEqual(13, numbers["contact"]["frame"], printed)
+            self.assertIn("middle band", printed)
+
+
+class SegmentTest(unittest.TestCase):
+    def two_swings(self, folder: Path) -> None:
+        folder.mkdir(parents=True)
+        xs = []
+        x = 4
+        for _ in range(10):
+            xs.append(x)
+            x += 2
+        for _ in range(3):                                # 10..12: a swing back left
+            xs.append(x)
+            x -= 2
+        xs.append(x + 26)                                  # 14: spike
+        for _ in range(6):
+            x += 2
+            xs.append(x)
+        xs.append(-100)                                    # 21: cut marker handled below
+        for i, px in enumerate(xs[:21]):
+            frame(px).save(folder / f"f{i:03d}.png")
+        for i in range(21, 33):                            # 21: cut, then a second swing at 27
+            img = Image.new("RGB", (W, H), (200, 198, 190))
+            px = 4 + 3 * (i - 21) + (24 if i == 27 else 0)
+            ImageDraw.Draw(img).rectangle([px, 16, px + SQUARE, 16 + SQUARE], fill=(20, 22, 26))
+            img.save(folder / f"f{i:03d}.png")
+
+    def test_a_segment_reports_one_move_and_its_four_numbers(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "frames"
+            self.two_swings(folder)
+            out = Path(tmp) / "captures"
+            code, printed = run(["--frames", str(folder), "--fps", "10", "--name", "two",
+                                 "--segment", "1.0:2.0", "--out", str(out)])
+            self.assertEqual(0, code, printed)
+            numbers = json.loads((out / "two" / "numbers.json").read_text())
+            seg = numbers["segments"][0]
+            self.assertEqual((10, 20), (seg["first_frame"], seg["last_frame"]))
+            self.assertEqual(11, seg["frames"])
+            self.assertAlmostEqual(1.1, seg["seconds"], places=2)
+            self.assertEqual(13, seg["contact"]["frame"], printed)
+            self.assertIsNotNone(seg["chamber"])
+            self.assertIsNotNone(seg["follow_end"])
+            self.assertIn("1.00 to 2.00 s: 11 frames", printed)
+
+    def test_two_segments_report_two_moves(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "frames"
+            self.two_swings(folder)
+            out = Path(tmp) / "captures"
+            code, printed = run(["--frames", str(folder), "--fps", "10", "--name", "two",
+                                 "--segment", "1.0:2.0", "--segment", "2.2:3.0", "--out", str(out)])
+            self.assertEqual(0, code, printed)
+            numbers = json.loads((out / "two" / "numbers.json").read_text())
+            self.assertEqual(2, len(numbers["segments"]))
+            self.assertEqual(13, numbers["segments"][0]["contact"]["frame"])
+            self.assertGreaterEqual(numbers["segments"][1]["first_frame"], 22)
+            self.assertIn("2.20 to 3.00 s", printed)
+
+    def test_a_segment_with_no_motion_says_so(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "frames"
+            write_folder(folder, [10] * 12)
+            out = Path(tmp) / "captures"
+            code, printed = run(["--frames", str(folder), "--fps", "10", "--name", "still",
+                                 "--segment", "0.4:0.8", "--out", str(out)])
+            self.assertEqual(3, code)
+            self.assertIn("no motion found", printed)
 
 
 if __name__ == "__main__":

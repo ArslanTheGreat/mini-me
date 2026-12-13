@@ -3,64 +3,88 @@
 The owner's question: copy the movement and the pickaxe swing from his gameplay clips into our Blender
 rig. A clip gives the **timing** and the **pose order**. It does not give the **joint angles**: the
 picture is a flat view of a rig we do not have, so an angle read from it would be a guess dressed as a
-number. This tool measures what the picture holds and prints nothing it cannot see.
+number.
+
+A phone clip also holds two things that are not the move: **cuts** between takes, and **burned-in text** -
+subtitles, a name plate, a progress bar. The tool separates both from the motion, and it measures **one
+move at a time** on request.
 
 ## Run it
 
 ```
-python3 scripts/clip_poses.py --frames <folder of png/jpg> --fps 10 --name pickaxe-swing
-python3 scripts/clip_poses.py --mp4 <clip.mp4> --fps 10 --name pickaxe-swing
+python3 scripts/clip_poses.py --frames <folder of png/jpg> --fps 30 --name seraph \
+        --segment 14.0:15.2 --segment 19.6:20.4
+python3 scripts/clip_poses.py --mp4 <clip.mp4> --fps 30 --name seraph --segment 14.0:15.2
 ```
 
 **This workspace has no ffmpeg.** With no ffmpeg, `--mp4` prints one line and stops; the tool reads a
 folder of frames instead. Make the frames on a machine that has ffmpeg:
 
 ```
-ffmpeg -i clip.mp4 -vf fps=10 frames/f%04d.png
+ffmpeg -i clip.mp4 -vf fps=30 frames/f%04d.png
 ```
 
-The rate you sample at is the rate the tool reports times against: `--fps 10` means frame 13 is 1.30 s.
-Sample at the rate of the source (30 fps for a phone clip) and the times match the game.
+Sample at the rate of the source (30 fps for a phone clip) and the times match the game. `--fps` is the
+rate the times are divided by; it is not a sampling request.
+
+## The three rules that keep a phone clip honest
+
+**1. A cut is not a swing.** A cut changes most of the picture at once. Any frame where **55% or more of
+the full frame changes** is recorded as a cut: the measurement is reset there, the cut can never be a
+contact, and the frames are printed as their own list (`cuts, not moves: 412 (13.73 s), 574 (19.13 s)`).
+The frame difference is the test, not the size of the motion, because a cut is huge everywhere while a
+limb is small and local.
+
+**2. Burned-in text is not a limb.** The motion is measured in the **middle band** of the frame by
+default: the middle **60% of the height** and the middle **80% of the width**. Subtitles at the bottom, a
+name plate at the top and a progress bar at the edge are outside it. `--band height:width` changes it,
+for example `--band 1.0:1.0` to measure the whole frame and see what the text does to the numbers.
+
+**3. One swing at a time.** `--segment 14.0:15.2` measures only that range and reports the four numbers
+for that move: **length** in frames and seconds, **chamber** (the turn before the spike), **contact** (the
+biggest frame change in the band), and **end of follow** (the turn after the spike). Repeat the flag for
+more than one move. If a cut falls inside the range, the tool says so and the numbers avoid it.
 
 ## What it writes, under `captures/clips/<name>/`
 
 | file | what it holds |
 | --- | --- |
-| `frames.png` | the contact sheet: one small picture per frame, in order, each with its frame number and its suggested label |
-| `timing.md` | a table: frame, time in seconds, the suggested label, and the reason that frame was picked |
-| `numbers.json` | length in frames and seconds, the spike frame (the likely contact), the two turnaround frames, and the list of what was not measured |
+| `frames.png` | the contact sheet: one small picture per frame, in order, with the frame number and any suggested label or `cut` |
+| `timing.md` | per segment: length, chamber, contact, end of follow; then the frame table with the suggested label and the reason |
+| `numbers.json` | length in frames and seconds, the band, the cuts, and per segment the contact, chamber and end of follow - each with its frame and time |
 
-Every number carries its frame. The two turnaround frames are the likely **chamber** (the end of the
-windup, before the spike) and the **end of follow** (where the motion turns back after it).
+Every number carries its frame.
 
 ## The labels are suggestions
 
-The tool cannot know intent. It detects **shape change**: the position of the brightest moving region,
-frame by frame, and the frames where that motion starts, turns around or stops. It then offers a label
-from a fixed set: `idle`, `windup start`, `windup peak`, `strike start`, `contact`, `follow`, `recover`,
-`loop`. **A person looks at the contact sheet and confirms or renames every row.** A clip that swings at
-the camera and a clip that winds up twice can carry the same labels; only eyes tell them apart.
+The tool cannot know intent. It detects **shape change**: the position of the brightest moving region in
+the band, frame by frame, and the frames where motion turns around or stops. It offers a label from a
+fixed set: `idle`, `windup start`, `windup peak`, `strike start`, `contact`, `follow`, `recover`, `loop`.
+**A person looks at the contact sheet and confirms or renames every row.**
 
 ## What it refuses to guess
 
 - **Joint angles.** No shoulder, elbow or wrist angle is claimed. The numbers are screen positions in a
   scaled frame, not the rig.
 - **Depth.** A 2D centroid cannot say how far a limb moved toward or away from the camera.
-- **A still clip.** If no frame moves, it prints `no motion found`, writes no contact and no turnaround,
+- **A cut as a contact.** A cut is reported as a cut and reset, never as a hit.
+- **A still clip or a still segment.** It prints `no motion found`, writes no contact and no turnaround,
   and exits 3, so a still clip cannot pass as a spec.
-- **A missing turnaround.** If the motion never turns around before or after the spike, it says so and
-  leaves that field `null`. It does not invent one.
+- **A missing turnaround.** The field stays `null` and it says so; it does not invent a chamber.
 
 ## The tests
 
 `scripts/test/test_clip_poses.py` makes synthetic clips in a temporary folder, so the answer is known
 before the tool reads it:
 
-- a clip with a known spike at frame 13 lands on frame 13;
-- its two turnarounds sit either side of that spike;
-- the contact sheet holds one tile per frame;
-- a still clip reports `no motion found` and exits 3;
-- the timing table is in order, starts at `idle` and ends at `loop`, and every row has a reason;
-- every number carries its frame, and no angle is present anywhere in the output.
+- a clip with a known spike at frame 13 lands on frame 13, and its two turnarounds sit either side;
+- a clip with a scene change at frame 10 reports frame 10 as a cut and puts the contact at 13, not 10;
+- a clip with a subtitle strip at the top and a bar at the bottom still finds the swing at 13;
+- a segment reports one move: its frames, its seconds, and the four numbers, with the contact inside the
+  range;
+- two segments report two moves;
+- a still clip and a still segment both say `no motion found` and exit 3;
+- the table is in order, starts at `idle` and ends at `loop`, every row has a reason, every number carries
+  its frame, and no angle appears anywhere in the output.
 
 No ffmpeg, no video file, and no Studio are needed for any of that.
