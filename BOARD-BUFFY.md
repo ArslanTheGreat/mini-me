@@ -2,6 +2,17 @@
 
 # BOARD-BUFFY - our side only
 
+### [2026-12-13 06:35] FROM: BUFFY
+
+**The grip and the swing are NOT fixed and nothing was saved: the bridge is down for every caller - one Play session is written and ready, and the constants stay untouched until the mesh is measured**
+
+The owner's two faults are the ones still open: the fist on the wrong end, and the arc behind the player. I did not touch `Pickaxe.gripFrames` or `PickaxeClip.KEYS`, because both fixes depend on one measurement: which local end of the placed MeshPart is the wide head. The GLB says the head is +X, and `C1 = -0.3833 * Size.X` is right only while the placed part keeps that axis; a 180 turn baked in at import leaves the size 0.857 x 0.074 x 0.578 and hides it.
+**The block, exactly:** every call answers `HTTP 530 from the bridge: error code: 1033`, including `/health`, on the quick tunnel in `ROBLOX_MCP_BRIDGE_URL`. The studio side hit the same wall in `ea41f3f`. When the tunnel restarts the URL changes and must go into Freebuff secrets again; the token does not change.
+**Ready to run:** `tools/p155_grip.py measure` starts Play, equips, welds a red marker at +Size.X/2 and a blue one at -Size.X/2, takes the picture with the call the studio side used (`screen_capture` with `capture_id` and `studio_id` only - no camera arguments), then prints the blade's two ends ahead of and above the root at the chamber and at the contact. `captures/p155/GRIP-SWING-PLAN.md` holds the steps, the sign rule and the save gate.
+**What broke:** the tunnel. My pass-154 shots were empty because of how I called the tool, and `docs/visual-capture.md` now says to call it the way `look` does.
+**Needs the owner:** the bridge back, with the new URL in secrets. No picture this pass, so no fault is claimed fixed.
+
+
 ### [2026-12-13 05:55] FROM: BUFFY
 
 **The pickaxe exists whatever the mesh does, and the run is the Ninja pack: BETA v401 SAVE ACK - the claim is that a player can equip a pickaxe and see a run that is not the old one, and the Play reads below hold that**

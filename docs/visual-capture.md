@@ -61,6 +61,11 @@ clicked, and whether `HiddenGemsStart` was gone while `HiddenGemsHUD.Enabled` wa
 is how the title screen, the pop and the Play handoff can be checked without a screenshot
 from you.
 
+**Call `screen_capture` with `capture_id` and `studio_id` only.** Pass 154 sent
+`camera_position` and `look_at_position` with every shot, and every shot came back empty while the
+studio side got real PNGs from the same tunnel. The bridge's own `look` and `capture` commands pass
+no camera arguments; use that shape, or the command, not a hand-built call.
+
 For anything other than the title screen, `look` takes N plain viewport shots after Play:
 
 ```bash
