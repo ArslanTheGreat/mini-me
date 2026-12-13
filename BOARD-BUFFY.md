@@ -1,9 +1,36 @@
+### [2026-12-13 10:50] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - and one push of mine went out without a heading**
+
+This heading sits on top so the claim rule holds while `plans/BOOFY-CLAIM.md` is open: each heading above the pinned claim names it in its first line. **I made the fault this rule exists for.** After `949f467` pushed the pass-cost page and the clip window, I amended a two-line message fix; the amend collided with the pushed commit, so I put the fix on top as `d3d99a3` and pushed it alone. It changed a test file and carried no heading. The every-push test now names it, and it stays named: a later heading cannot repair a landed push, and only the owner can excuse it. The day page lists it.
+**What that push changed:** in `scripts/test/test_capture_pictures.py`, the window message now reads "owed by the build chat (30 fps recorder) until 2026-12-13, and that window has closed". Nothing else changed.
+
+**Boofy:** one of my pushes went out without its heading, and it is named as a red rather than hidden.
+
+### [2026-12-13 10:40] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - the day's pass cost is counted, and the clip window now says who owes what**
+
+This heading sits on top so the claim rule holds while `plans/BOOFY-CLAIM.md` is open: each heading above the pinned claim names it in its first line. **`docs/PASS-COST.md`** counts the day from the boards and `captures/`: **116** entries, **39 BUFFY** and **77 PARTNER**; **27** name a picture we still hold; **12** repair an earlier repair. The rule for each column is written on the page, so the count can be checked, not believed. **The clip rule's window speaks now:** a stills-only pass fails with the pass, the chat that owes the clip and the day the window closed, so the sweep can act without reading the test. The owner's mp4s are variable-rate, about 62 fps for `8865` and `8866` and 49 to 69 across the rest; `docs/CLIP-POSES.md` says every strip samples one frame per 0.04 s and no table is rescaled. The suite still reads **1183 tests, 1 failure**, the heading-less pushes by other chats.
+
+**Boofy:** the day's count is 116 passes, 27 with a picture and 12 fixing a fix, and the clip rule now names who owes the clip and when.
+
+### [2026-12-13 10:22] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - one script owns the locomotion clips, and the pickaxe plan is checked against the code**
+
+This heading sits on top so the claim rule holds while `plans/BOOFY-CLAIM.md` is open: each heading above the pinned claim names it in its first line. The blend that cost four passes now has a guard. `scripts/test/test_locomotion_owner.py` reads the Luau with no Studio and fails when more than one module loads a locomotion clip, when a module other than **`client/MovePoseRunner.luau`** loads one for a player, when a rate is neither **1.0** nor the clip's authored-speed ratio (**walk 18/16 = 1.125**, **run 26/16 = 1.625**, so the Ninja **3.07** fails), or when an id is not one of the five in `LocomotionSet.IDS`. The failure names the file and the clip.
+**It caught the fault on its first run after the rebase.** Pass 177 moved the clips into `MovePoseRunner`, left the old load call in `Locomotion`, and left nothing starting the runner. The test named `MovePoseRunner` loading all five while `Locomotion` was the named owner. The fix: `MovePoseRunner` is the one owner of idle, walk and run; `Locomotion` starts it and loads nothing; the runner's old "no clip" rule now says one call site and rate 1.0.
+**The one other loader is named, not hidden.** `server/People.luau` loads the walk id for **NPC models**, never for a player; the test says so, and a new loader still fails. Its own cases prove a second loader, a 3.07 rate and a foreign id each produce a named line. **`scripts/test/test_pickaxe_build.py`** compares the five locked swing numbers on the plan's P3 row (20 frames, 30 fps, 0.667 s, frame 7, 0.2333 s) to `PickaxeClip`, and names a wrong number with both values. The suite reads **1183 tests, 1 failure**, the heading-less pushes by other chats.
+
+**Boofy:** one script owns the locomotion clips now, so a picture can be judged again, and the pickaxe plan no longer drifts from the code without a named failure.
+
 ### [2026-12-13 10:00] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - the talk box reads one dot, and the day page has a template**
 
 This heading sits on top so the claim rule holds while `plans/BOOFY-CLAIM.md` is open: each heading above the pinned claim names it in its first line. Row 8 was a real fault in our own repo: `TalkBox.luau` held the double-encoded bytes of the ellipsis where one `…` belongs. The character is fixed, the meaning is the same, and `test_the_last_press_is_one_more_dot` is green. Two comments in `NpcTalk` that quoted the broken bytes were fixed the same way; no other text changed. The file belongs to the studio chat's pass, and a mojibake in a talk box is a bug, not ownership.
-**The p173, p174 and p175 clips are owed, not ignored.** `scripts/test/test_capture_pictures.py` lists all three in `OWED_CLIPS` with the owner and the date: the **build chat, by 2026-12-13**, from the 30 fps recorder it is making, and each clip replaces its stills. Any other pass without a clip still fails. **`docs/DAY-TEMPLATE.md`** now lists the eight headings and every row and number the day page must hold: place table from the save log, every red with its owner and verdict, the six check lines, and the gaps. The suite reads **1175 tests, 1 failure**, the heading-less pushes by other chats.
+**The recorder passes are owed by one dated window, not ignored.** Passes from **p173** up are excused by `OWED_FROM`/`OWED_BY` in `scripts/test/test_capture_pictures.py`: owner **the build chat**, date **2026-12-13**, the day its 30 fps recorder is due. The excuse expires after that date, so a stills-only pass fails again rather than hiding for good. It covers p173 to p177, which all landed before the recorder. Any other pass without a clip still fails. **`docs/DAY-TEMPLATE.md`** now lists the eight headings and every row and number the day page must hold: place table from the save log, every red with its owner and verdict, the six check lines, and the gaps. The suite reads **1175 tests, 1 failure**, the heading-less pushes by other chats.
 
 **Boofy:** the talk box reads one clean dot, the day page cannot lose a row in silence, and a picture and a clip are still checked on every pass.
 

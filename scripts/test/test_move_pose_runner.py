@@ -52,7 +52,7 @@ class RunnerWiringTest(unittest.TestCase):
                      "HG_PoseArmOpen", "HG_PoseStride", "HG_PoseSpeed"):
             self.assertIn(name, source, "the pose number %s is not published" % name)
 
-    def test_the_module_keeps_no_new_asset_and_no_new_speed(self) -> None:
+    def test_the_runner_is_the_one_clip_owner_and_keeps_the_speed(self) -> None:
         pose = text(POSE)
         self.assertIn("MovePose.WALK_SPEED = 18", pose, "the walk speed moved")
         self.assertIn("MovePose.SPRINT_SPEED = 26", pose, "the sprint speed moved")

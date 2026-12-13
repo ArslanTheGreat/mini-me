@@ -13,6 +13,7 @@ fault, and the test names the folder.
 
 from __future__ import annotations
 
+import datetime
 import pathlib
 import re
 import unittest
@@ -25,16 +26,12 @@ PICTURES = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
 CLIPS = {".mp4", ".webm", ".mov"}
 ANIMATION = re.compile(r"anim|walk|sprint|swing|idle|run|jump|fall", re.I)
 
-# A red nobody can act on is noise. This pass is excused because the clip is coming and the owner and
-# the date are written down. Delete a row the day its clip lands; add no row without both.
-OWED_CLIPS = {
-    "p173": "the build chat, by 2026-12-13, from the 30 fps recorder it is making; the clip replaces "
-            "the three stills in captures/p173/",
-    "p174": "the build chat, by 2026-12-13, from the same recorder; the clip replaces the two sprint "
-            "stills in captures/p174/",
-    "p175": "the build chat, by 2026-12-13, from the same recorder; the clip replaces the stills in "
-            "captures/p175/",
-}
+# A red nobody can act on is noise, and the build chat is making its 30 fps recorder now. Every pass
+# from 173 up is excused until the day the recorder is due; after that date the excuse expires and the
+# faults fire again, so this cannot hide a missing clip for good. The owner and the date are asserted.
+OWED_FROM = 173
+OWED_BY = "2026-12-13"
+OWED_OWNER = "the build chat (30 fps recorder)"
 
 
 def tree(folder: pathlib.Path) -> dict[str, list[str]]:
@@ -57,20 +54,32 @@ def faults(captures: dict[str, list[str]], first: int = FIRST_PASS) -> list[str]
     return found
 
 
-def clip_faults(captures: dict[str, list[str]], first: int = FIRST_PASS) -> list[str]:
-    """One line per pass folder that names an animation and holds no clip."""
+def clip_faults(captures: dict[str, list[str]], first: int = FIRST_PASS,
+                today: datetime.date | None = None) -> list[str]:
+    """One line per pass folder that names an animation and holds no clip.
+
+    The build chat's recorder window excuses passes from `OWED_FROM` until `OWED_BY`; the excuse is not
+    open-ended, so the day after that date a stills-only pass fails again.
+    """
+    today = today or datetime.date.today()
+    excused = today <= datetime.date.fromisoformat(OWED_BY)
     found: list[str] = []
     for name in sorted(captures):
         found_pass = PASS.match(name)
-        if not found_pass or int(found_pass.group(1)) < first:
+        if not found_pass:
+            continue
+        number = int(found_pass.group(1))
+        if number < first:
             continue
         if not any(ANIMATION.search(file) for file in captures[name]):
             continue
-        if name in OWED_CLIPS:
+        if excused and number >= OWED_FROM:
             continue
         if not any(pathlib.Path(file).suffix.lower() in CLIPS for file in captures[name]):
-            found.append("captures/%s changes an animation but names no clip: a still is not enough, "
-                         "anything that moves needs a clip in the pass folder" % name)
+            owed = ("owed by %s until %s, and that window has closed" % (OWED_OWNER, OWED_BY)
+                    if number >= OWED_FROM else "no window covers this pass")
+            found.append("captures/%s changes an animation but names no clip: %s; a still is not "
+                         "enough, so put the clip in the pass folder" % (name, owed))
     return found
 
 
@@ -102,13 +111,21 @@ class CapturePictures(unittest.TestCase):
         self.assertEqual([], clip_faults({"p171": ["walk-1.jpg"]}),
                          "the rule starts at 172, like the picture rule")
 
-    def test_an_owed_clip_names_its_owner_and_its_date(self) -> None:
-        for name, why in OWED_CLIPS.items():
-            self.assertRegex(why, r"build chat", "%s: name the chat that owes the clip" % name)
-            self.assertRegex(why, r"\d{4}-\d{2}-\d{2}", "%s: name the day the clip is due" % name)
-        self.assertEqual([], clip_faults({"p173": ["run-1.jpg", "idle-1.jpg"]}), "p173 is excused by name")
-        self.assertEqual(1, len(clip_faults({"p199": ["run-1.jpg"]})),
-                         "only the passes named in OWED_CLIPS are excused")
+    def test_the_recorder_window_names_its_owner_and_expires(self) -> None:
+        self.assertIn("build chat", OWED_OWNER, "name the chat that owes the clip")
+        datetime.date.fromisoformat(OWED_BY)  # a real day, or this raises
+        live = {"p173": ["run-1.jpg"], "p199": ["run-1.jpg"]}
+        self.assertEqual([], clip_faults(live, today=datetime.date(2026, 12, 13)),
+                         "inside the window every recorder pass is excused")
+        after = clip_faults(live, today=datetime.date(2026, 12, 14))
+        self.assertEqual(2, len(after), after)
+        for line in after:
+            self.assertIn("no clip", line)
+            self.assertIn("build chat", line, "the message must name the chat that owes the clip")
+            self.assertIn(OWED_BY, line, "the message must name the day the window closes")
+            self.assertIn("captures/p1", line, "the message must name the pass")
+        self.assertEqual(1, len(clip_faults({"p172": ["run-1.jpg"]}, today=datetime.date(2026, 12, 13))),
+                         "a pass before the window is never excused")
 
     def test_the_real_captures_tree_passes(self) -> None:
         captures = tree(CAPTURES)

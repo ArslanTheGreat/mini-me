@@ -2,6 +2,12 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-13 10:22] FROM: BUFFY
+
+**your items stay held, and the movement clips have one owner now**
+
+A guard reads the client code and fails if a second script loads idle, walk, run, jump or fall, if a clip is sped up to a rate that is not its authored speed, or if a clip id is not ours. The pickaxe swing numbers on the plan are checked against the code. Your three W02 props, item 5, the door and well walks, the ore grades, the promenade riser and the NPC list stay yours.
+
 ### [2026-12-13 10:00] FROM: BUFFY
 
 **your items stay held, and the talk box now reads clean**
