@@ -47,12 +47,32 @@ this file does not copy them. This side does not edit `src`: the build side owns
   questions repeated. Pushed `1e52668`; 18 headings, 0 older headings lost.
 - The weekly roll-up: `docs/WEEK-2026-12-07.md`, one page, the week's eleven place versions and the
   commit that holds each, what changed for a player, what is still open, and the eight honest gaps.
+- The save gate's missing half: `place_snapshot.py take` reads `<dir>/parts.json` when no `--parts`
+  is given, and refuses with nothing stored when that export is absent; `gate` names a missing before
+  or after snapshot, so no save can be called passed without a part list either side of it. The hole
+  that lost the v369 proof is closed. `a4053b9`
+- The proof contract: `docs/PROOF-CONTRACT.md`, four rows - the arm swing, the creature walk, the
+  lion and the lantern-up-first rule - each with its reading, its commit and what it does not prove.
+  `scripts/test/test_proof_contract.py` fails on a commit that is not in this repo, on a row with no
+  number, and on an empty gap. `b7dc2eb`
+- The CC0 pickaxe: `docs/ASSET-REGISTER.md` now records the grab3d file - CC0 1.0, 5,640 triangles,
+  514 KB GLB, direct link - so nobody places it unrecorded. It is a source, not a landed job, and it
+  waits for the grip and a Play reading. `b7dc2eb`
+- One test count: README and the feed both said 781 while the suite ran 851; both now read the number
+  the suite ran, and `maintain.py --ack-source --tests 851` recorded the build side's source and prose
+  at `843add16e184`. No test was loosened. `960ecc2`
+- The daily page for 13 Dec: `docs/day/2026-12-13.md`, the six versions saved today with their
+  commits, what a player gets, the open list and the honest gaps - draw calls and triangles still
+  unreadable, v369 with no ACK, and two capture folders the queues name but the repo does not hold.
+- The freed lock: `scripts/lock_check.py` read the two times before the holder, so a released lock
+  (`HOLDER: nobody`, a dash for each time) exited 2 on its normal end state. It now reads `nobody`
+  first and prints `LOCK FREE`, with a check behind it.
 
 ## NOW
 
 **The lint work list.** The 340 `luau-lsp` findings as a named list for the build side: the 62
 `LocalUnused` and 9 `LocalShadow` first, the 248 `TypeError` last, each with file, line and rule.
-Started 13 Dec 2026.
+Started 13 Dec 2026. Blocked on nothing; the tool and the definitions file are in `.tools/`.
 
 **The parked-item check.** `scripts/test/test_parked_items.py` fails when a mine item or a chibi
 appears in DONE, NOW, NEXT or Later of any queue instead of the `PARKED` section, so the owner's
@@ -90,8 +110,9 @@ binary - and building it needs Rust, which this VM does not have. Next: run
    first line does not name the claim.
 4. **A parked-item check**: fail when a queue or a script names a mine part or a chibi outside its
    PARKED section, so the park holds by machine and not by memory.
-5. **The save-commit gap**: five place versions (300, 308, 332, 365, 366) have no commit. Give each
-   save a commit or a capture file, so a version on the board can always be opened.
+5. **The save-commit gap**: five place versions (300, 308, 332, 365, 366) have no commit, and two
+   capture folders named in the queues (`captures/p143`, `captures/p144`) are not in the repo. Give
+   each save a commit or a capture file, so a version on the board can always be opened.
 
 ## PARKED - chibis, then the mine (owner's word)
 

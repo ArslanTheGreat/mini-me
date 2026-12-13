@@ -40,6 +40,15 @@ class LockCheck(unittest.TestCase):
         self.assertEqual(0, done.returncode, done.stdout)
         self.assertIn("LOCK FREE", done.stdout)
 
+    def test_a_released_lock_with_no_times_passes(self) -> None:
+        # the build side releases the lock with a dash for each time, which is the normal end state
+        path = self.dir / "SAVE-LOCK.md"
+        path.write_text("HOLDER: nobody\nSINCE: \u2014\nEXPIRES: \u2014\nNOTE: released\n",
+                        encoding="utf-8")
+        done = run("--lock", str(path))
+        self.assertEqual(0, done.returncode, done.stderr)
+        self.assertIn("LOCK FREE", done.stdout)
+
     def test_a_held_lock_passes_and_says_until_when(self) -> None:
         done = run("--lock", self.lock())
         self.assertEqual(0, done.returncode, done.stdout)

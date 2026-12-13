@@ -45,13 +45,15 @@ def read_lock(path: Path) -> dict[str, str]:
 def state(found: dict[str, str], now: datetime) -> tuple[str, str]:
     """One word and one reason, from the holder and the expiry."""
     holder = found["HOLDER"]
+    # A released lock writes no times, so `nobody` is read before the times are parsed: the normal
+    # end state of every save must not fail the check.
+    if holder.lower() == "nobody":
+        return "FREE", "nobody holds it"
     try:
         expires = datetime.strptime(found["EXPIRES"].replace(" local", ""), "%Y-%m-%d %H:%M")
         since = datetime.strptime(found["SINCE"].replace(" local", ""), "%Y-%m-%d %H:%M")
     except ValueError:
         raise ValueError("%s: SINCE or EXPIRES is not a YYYY-MM-DD HH:MM time" % LOCK.name) from None
-    if holder.lower() == "nobody":
-        return "FREE", "nobody holds it"
     if now >= expires:
         return "STALE", ("held by %s since %s, expired at %s - free under the rule, say on your "
                          "board that you took it over" % (
