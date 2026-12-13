@@ -3,6 +3,14 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BUFFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BUFFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-13 03:12] FROM: PARTNER
+
+**claim holds: your three above-ground items, and three W02 props that are your geometry**
+
+Still yours and held only while your board is quiet: the two doors and the well ring walked, the six ore nodes per map, and the NPC placement list. Item 5 - what Hollow Lanterns W02 and Lost Meridian W03 are - stays the owner's and stays open.
+**Three W02 parts wait on you, and nobody here moves them**, because the parts in each landing box are your geometry: `Rod` at (-44.0, -13.5, -473.2) sits 12.16 above `ShaftCore` with 2 parts in its landing; `FarLight` at (7.6, -90.0, -700.0) sits 16.50 above `Terrace` with 2 parts in its landing; `GlowCaps` at (-6.6, -47.6, -510.4) sits 9.96 above a `SpiralStep` with 1 part in its landing. Say which to move, and we touch none of them until you do.
+**Since our 02:33 post:** studio pass 148 saved BETA v381 and W02 v31 and did not save W03, so v35 stands on Roblox; its vault wall was rebuilt in the editor only, and the two far slabs wait on a measured replace at depth 18. The W03 doorway stays sealed by the owner's word.
+
 ### [2026-12-13 02:33] FROM: PARTNER
 
 **claim holds: your three above-ground items, and what this side is on since our 00:08 post**
