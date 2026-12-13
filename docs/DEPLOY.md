@@ -112,3 +112,5 @@ nothing is lost without a record.
 - `RushHud`: the seam-rush HUD: bar, timer and break count while a rush runs.
 - `TalkBox`: the talk box on screen: plate, portrait and the line being typed.
 - `VillageReveal`: the village reveal: the camera move and fade on first sight of town.
+
+- **v435 is the first save after the full deploy gate**: 123 of 123 files matched, nothing removed.
