@@ -40,3 +40,6 @@ research/cache/
 
 # Blender autosave duplicates
 *.blend1
+
+# Blender scratch: the rig file is rebuilt by blender/r15_rig.py
+blender/*.blend

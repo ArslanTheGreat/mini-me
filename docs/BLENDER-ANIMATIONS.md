@@ -85,3 +85,60 @@ only the standard library, so it runs on a plain Python 3 - the same as the expo
    `animator:LoadAnimation(sequence)`. No upload, no key, good for a fast look at a pose.
 
 Neither way changes game code by itself, and nothing here pushes to the place.
+
+## Set the libraries up on a machine that has none
+
+On this cloud image there is no apt and Blender links libraries the image does not ship. `tools/blender_env.py`
+does the setup without root: it fetches the Debian 12 (bookworm) packages that hold the libraries, unpacks only
+the `.so` files into `.tools/libs2` and writes the loader symlinks.
+
+```bash
+# Blender itself, about 360 MB, into the workspace (not the repo)
+curl -L -o .tools/blender.tar.xz https://download.blender.org/release/Blender4.5/blender-4.5.0-linux-x64.tar.xz
+tar -xf .tools/blender.tar.xz -C .tools
+
+# the libraries, then the run line it prints
+python3 tools/blender_env.py
+```
+
+The list in that script is eighteen packages, not the fifteen it started with: on this image `libxcb1`, `libsm6`
+and `libice6` were missing as well. To find what a fresh image still lacks:
+
+```bash
+LD_LIBRARY_PATH=$PWD/.tools/libs2 ldd .tools/blender-4.5.0-linux-x64/blender | grep "not found"
+```
+
+`.tools/` and `blender/*.blend` are in `.gitignore`; both are rebuildable.
+
+## Render a check frame
+
+```bash
+# the idle, both halves of the walk and every swing key, into captures/blender/
+LD_LIBRARY_PATH=$PWD/.tools/libs2 .tools/blender-4.5.0-linux-x64/blender -b -P blender/render_check.py -- --clip all
+
+# one clip, one swing frame
+LD_LIBRARY_PATH=$PWD/.tools/libs2 .tools/blender-4.5.0-linux-x64/blender -b -P blender/render_check.py -- --clip swing --frame 7
+```
+
+`--clip` is `idle`, `walk`, `swing` or `all`. The files are `captures/blender/idle.png`, `walk-a.png`,
+`walk-b.png` and `swing-00`, `swing-04`, `swing-07`, `swing-12`, `swing-20`. The body is one box per bone, bound
+by vertex groups and one armature modifier, so it needs no texture and no GPU. The render is Cycles on the CPU at
+**8 samples**, 640 by 640, about five seconds a frame here.
+
+How to use the loop: put the render beside the owner's clip frame at the same moment, look at the three things
+that show first — the hands, the feet and which way the chest faces — then change a table, not the render, and
+render the same frame again.
+
+## The axes, measured on the rig
+
+`blender/poses.py` stays in Roblox terms, because the exporter converts it and `scripts/test/test_pose_to_rbxmx.py`
+pins those numbers. The rig rests in a T-pose, though, so three of those numbers do not read the same when they
+are put on the Blender bones. `blender/render_poses.py` is the render view: the same keys, measured.
+
+| what | Roblox table | the Blender rig |
+| --- | --- | --- |
+| arms down | `(0, 0, ±8)` on the shoulders | about `-88` on `rx`: the rest pose is arms out |
+| foot forward | `rx` positive | `rx` negative |
+| chest turns left | `rz` positive | `rz` positive turns it to the character's right, so the sign flips |
+
+Nothing else moved: the frames, the keys, the fps and the contact frame on frame 7 are the same in both files.
