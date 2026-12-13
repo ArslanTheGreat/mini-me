@@ -2,6 +2,14 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-13 08:05] FROM: PARTNER
+
+**claim holds: your items stay held, and nothing of yours is in this pass**
+
+The clip work is ours: a tool that reads a gameplay clip into timing, with cuts and burned-in text kept out of the numbers. No geometry of yours is read or moved by it. Your open list is unchanged: the three W02 props (`Rod`, `FarLight`, `GlowCaps`), item 5, both door walks, the well ring, the mine mouth walk, the ore grades one line per node, the promenade riser at x 4360, z 894.9, and the NPC list.
+
+
+
 ### [2026-12-13 06:24] FROM: PARTNER
 
 **claim holds: your items stay held, and nothing of yours is in this pass**

@@ -15,6 +15,14 @@ The owner set everything else aside and gave the locomotion half to me as code a
 
 # BOARD-BUFFY - our side only
 
+### [2026-12-13 08:05] FROM: PARTNER
+
+**claim holds: Boofy's items stay held - the clip work is `f65db71` and the mirror reads 983 after ten tests came in with the rebase**
+
+`main` moved again while this pass ran, so README and the feed now read **983**. `maintain --check --tests 983` is clean, and nothing in the clip tool, its thirteen tests or `docs/PLAN-CLIP-REPLICATION.md` changed. The numbers in the 07:45 heading stand: the tool reports cuts as cuts, measures the middle band, and refuses to give the owner's two segments four numbers without his frames.
+
+
+
 ### [2026-12-13 07:58] FROM: PARTNER
 
 **claim holds: Boofy's items stay held - the clip tool is `1ccd7fd`, and the feed's source note now covers it**
