@@ -1,5 +1,7 @@
 # Hidden Gems — one body for every player
 
+> **The rig, in one line:** the Studio **R15** rig, all fifteen R15 parts, each body part left at asset ID `0` (the blocky set), a `Head` with a `face` decal, `StarterCharacter` in `StarterPlayer`, `LoadCharacterAppearance = false`, Avatar Settings at R15 only / Custom Build 5.1 studs / Custom Accessories blank / Consistent Gameplay collider, and `Humanoid.HipHeight = 2`.
+
 Research note, read 2026-12-13. Question from the owner: how do Roblox games that do **not** use the player's avatar give every player the same blocky body, and which way should Hidden Gems do it?
 
 Rules for this file: every claim has the game, doc page or thread next to it, with a link. A claim I could not confirm is marked **[guess]**. No game code was changed for this note.
@@ -167,9 +169,115 @@ end)
 
 ---
 
+## 6. What the fixed blocky R15 body actually is
+
+Read 2026-12-13, after the owner accepted the fixed `StarterCharacter` route and rejected R6. Everything here is about the body that gets locked in, not about a new route.
+
+### 6.1 The rig itself, and whether the limbs are cubes
+
+**The parts.** R15 is fifteen parts plus a root. The names are fixed by the engine: `Head`, `UpperTorso`, `LowerTorso`, `LeftUpperArm`, `LeftLowerArm`, `LeftHand`, `RightUpperArm`, `RightLowerArm`, `RightHand`, `LeftUpperLeg`, `LeftLowerLeg`, `LeftFoot`, `RightUpperLeg`, `RightLowerLeg`, `RightFoot`, and `HumanoidRootPart`. The enum lists every one with its index (Head 0 … RightUpperArm 14, RootPart 15).
+- https://create.roblox.com/docs/reference/engine/enums/BodyPartR15
+- https://devforum.roblox.com/t/referencing-the-body-parts-of-a-roblox-player/2217115 (the same list, written out by a forum user)
+
+**Scales at 1 do not make limbs square.** Height, width, depth, head, body type and proportion only set proportions inside whatever mesh is worn — the docs say the scales "doesn't affect R6 body types" and the body-type value only blends from standard R15 (0) to slender (1). The square shape is the part's mesh. https://create.roblox.com/docs/characters/appearance · https://create.roblox.com/docs/reference/engine/classes/HumanoidDescription
+
+**So you need the blocky parts, and the blocky parts have no catalogue ID.** The blocky body is the platform's fallback model — "the blocky rig is just a fallback model, and as far as I'm aware, doesn't really have an ID for the limbs". The switch is the body-part asset ID: setting `LeftArm = 0` "sets the whole arm to blocky style", and the same works for every part.
+- https://devforum.roblox.com/t/how-to-get-the-block-avatars-asset-ids/3888854
+- https://devforum.roblox.com/t/humanoiddescription-for-r15/837267
+
+**Yes, the blocky meshes are boxes.** Every blocky part is a box mesh with flat faces and 90° corners; none is a cylinder or a cap. The sizes below are read from the shipped R15 rig by two independent re-implementations of it, and they agree to within 0.05 studs. These are measurements of the rig data, not a Roblox spec page, so treat the last decimal as noise.
+
+| Part | Size (studs, X × Y × Z) | Note |
+|---|---|---|
+| `HumanoidRootPart` | 2 × 2 × 1 | R15 convention, and the same as our R6 NPC root |
+| `UpperTorso` | 1.94 × 1.70 × 1.00 | torso is 2.0 wide, 2.1 tall with the lower torso |
+| `LowerTorso` | 1.99 × 0.40 × 1.00 | |
+| `Head` | 1.16 × 1.18 × 1.16 | a cube, not the R6 2 × 1 × 1 |
+| `LeftUpperArm` / `RightUpperArm` | 1.00 × 1.24 × 1.00 | |
+| `LeftLowerArm` / `RightLowerArm` | 1.00 × 1.12 × 1.00 | |
+| `LeftHand` / `RightHand` | 0.98 × 0.32 × 1.03 | the tool welds here |
+| `LeftUpperLeg` / `RightUpperLeg` | 1.00 × 1.15 × 1.00 | **[est]** rounded from the same source |
+| `LeftLowerLeg` / `RightLowerLeg` | 1.00 × 1.15 × 1.00 | **[est]** |
+| `LeftFoot` / `RightFoot` | 1.00 × 0.30 × 1.00 | **[est]** |
+
+- Measured values: https://raw.githubusercontent.com/hildlabs/openrig-studio/main/src/core/rig.js (`RIG_R15.parts`, and `hipHeight: 2.1924`)
+- Rounded values that match, plus the leg figures: https://github.com/rippelz/rustudio/blob/main/docs/MECHANICS.md ("R15 parts … sizes estimated")
+
+**How tall that is.** A blocky R15 body stands about **5.1 studs**, which the avatar-settings thread gives as the height that "will keep the block rig at a correct height (equal to an R6 rig)"; the Custom Scale control defaults to 5.5 and makes it "slightly taller than it should be". Studio's own guide says classic style is "around 5 studs" and humanoid proportions 6 to 6.5.
+- https://devforum.roblox.com/t/introducing-avatar-settings-more-control-for-developers-better-expression-for-players/3828640?page=6
+- https://create.roblox.com/docs/studio/avatar-settings
+
+Our own NPC rigs for comparison: the R6 crew rig is `Torso` 2 × 2 × 1, `Head` 2 × 1 × 1, arms and legs 1 × 2 × 1, root 2 × 2 × 1 — 5.0 studs of body. projects/hidden-gems/src/server/Characters.luau
+
+### 6.2 Head and face
+
+**What has to be set.** A part named exactly `Head`, jointed to `UpperTorso` (R15; on R6 it must be jointed to `Torso`), or "the Humanoid will die immediately". https://robloxapi.github.io/ref/class/Humanoid.html
+
+**The smile is a decal, not a face asset.** `HumanoidDescription.Face` takes a **Face** asset ID and not a Decal or Image ID, and the engine draws it as a `Decal` in the Head "named `face` or `Face`". So on a fixed rig you set the decal directly: a `Decal` named `face` on `Head`, with the classic smile texture. https://create.roblox.com/docs/reference/engine/classes/HumanoidDescription
+
+**Does it survive a description applied after spawn? No.** An apply rewrites the head and can put the default face back on it — an engine bug report shows a description apply writing the "default face" over a head that had none. So never apply a description to the fixed rig; if one must be applied, re-set `Head.face.Texture` straight after, which is the accepted workaround.
+- https://devforum.roblox.com/t/humanoiddescriptions-incorrectly-apply-the-default-face-after-changing-the-head-property-from-a-head-without-a-face-decal-instance/1278917
+- https://devforum.roblox.com/t/applying-a-decal-as-a-face-through-a-humanoiddescription/3623184
+
+**And do not rely on `Face` at all in 2026.** A 2D decal face cannot be applied to a Dynamic Head, and `HumanoidDescription.Face` "will always return 0 or nil"; the supported path remaps classic faces onto Dynamic Heads instead. Keep the decal under our own control.
+- https://devforum.roblox.com/t/unable-to-apply-faceid-with-humanoiddescription-with-dynamicheads/4537488
+- https://devforum.roblox.com/t/how-to-get-a-classic-face-decal-from-dynamic-head-page/4617020
+
+The studio decor we already use is a hand-made decal on the head (add_face in Characters.luau), which is the same idea and already survives, because nothing applies a description to our NPCs.
+
+### 6.3 Hats, accessories and bundles: the paths that still work
+
+`LoadCharacterAppearance = false` means "no clothes (including hats), body colors, body packages or anything else related to the appearance of the player's avatar". https://create.roblox.com/docs/reference/engine/classes/StarterPlayer/LoadCharacterAppearance
+
+Five other paths, and what each does:
+
+1. **Our own code.** `Humanoid:ApplyDescription`, `Humanoid:AddAccessory` or `Player:LoadCharacterWithHumanoidDescriptionAsync` still add items — the docs even suggest `LoadCharacterAppearance = false` **because** that Async call supplies the items itself. Nothing the platform does, everything our scripts do. https://create.roblox.com/docs/reference/engine/classes/StarterPlayer
+2. **A `StarterCharacter`.** With a custom character the platform ignores the player's description anyway: "the humanoiddescription is ignored … it's assumed that you want your character to look like the starter character". A second lock, not a first. https://devforum.roblox.com/t/humanoiddescriptions-dont-apply-on-custom-characters/2210714
+3. **The in-experience avatar editor.** It edits the player's platform avatar, not the body in the place; with appearance loading off the accessories "never will load in", so a respawn cannot bring them back. https://devforum.roblox.com/t/how-to-load-all-player-accessories/2154044
+4. **Avatar Settings → Accessories → Custom Accessories.** Ticking a category with a blank Asset ID "will remove all player accessories of that category" — the belt-and-braces switch if anything ever turns appearance back on. https://create.roblox.com/docs/studio/avatar-settings
+5. **Custom Parts.** This is the one setting that could *put* a bundle part back; leave Body → Appearance on Player Choice, or point it at the blocky parts only. Same page.
+
+Game-pass hats are not special: they only show if our own code adds them, so the shop rule from §5 holds — cosmetics become in-game items on our rig.
+
+### 6.4 Collision and the movement numbers
+
+**Hip height.** The docs say an R15 rig gets "a suitable hip height … preset". The rig file shipped in Studio has `HipHeight = 2`; a 2018 devforum measurement of three packages at height scale 1.00 gave 1.35, and our own probe read 1.998 on an R15 creature. Three different numbers, so read it once from the real rig and write it into `Config` — expect 2.0, not 1.35.
+- https://create.roblox.com/docs/reference/engine/classes/Humanoid/HipHeight
+- https://github.com/rippelz/rustudio/blob/main/docs/MECHANICS.md ("Humanoid (HipHeight 2)", read from `characterR15DynamicHeadV2.rbxm`)
+- https://devforum.roblox.com/t/r15-anyone-know-how-to-properly-reset-hipheight-when-replacing-limbs-with-new-package-pieces/127383 (1.35 at scale 1.00)
+- plans/creature-behaviour.md (pass 141: "HipHeight 1.998")
+
+**The docs height formula gives 3.0 studs, which is wrong for a 5.1-stud body.** `Height = (0.5 × RootPart.Size.Y) + HipHeight` = 1 + 2 = 3.0. The forum has a long thread on why that does not match what you see; use it as a sizing guide, not a measurement. https://devforum.roblox.com/t/hipheight-formula-makes-no-sense/1080338
+
+**Collision extents.** Avatar Settings → Movement → Collision defaults to **Default**, which is the OuterBox method: "collisions based off the bounding boxes of avatar parts". So the box the world sees is the sum of the part boxes above: **4.0 wide at the arms** (2.0 torso plus 1.0 of arm each side), **1.0 deep**, about 5.1 tall.
+- https://create.roblox.com/docs/studio/avatar-settings
+- https://create.roblox.com/docs/reference/engine/classes/AvatarCollisionRules
+
+**Single Collider.** One box for the whole body. A forum report puts the default size at **2 × 4 × 1** and says it reaches the upper legs too, with 2 × 3 × 1 as the head-and-torso box. That is the setting to use if the owner wants one hitbox for mining and PvP; a user report, not a spec.
+- https://devforum.roblox.com/t/introducing-avatar-settings-more-control-for-developers-better-expression-for-players/3828640?page=6
+
+**Walk 18 and sprint 26 still read 18 and 26.** `WalkSpeed` is studs per second and the body does not change it. What changes is the animation: "the default animation script scales a humanoid's movement animations based on how fast it is moving relative to the default speed of 16 studs/second", so at 18 the walk cycle plays 1.125× and at 26 it plays 1.625×. Our numbers: `MovePose.SPRINT_SPEED = 26`, and `PlayerMoves` writes sprint or walk from `Config`.
+- https://create.roblox.com/docs/reference/engine/classes/Humanoid/WalkSpeed
+- projects/hidden-gems-beta/src/shared/MovePose.luau · projects/hidden-gems-beta/src/client/PlayerMoves.luau
+
+So the check is not "is 18 still 18" — it is "does the walk clip at 1.125× still put the sole on the tread" and "does the sprint at 1.625× look like a run or like a skate". Those two are art numbers, to be tuned once the rig is real.
+
+### 6.5 How the R15 fixed-body games do it, one line each
+
+- **RIVALS** — forces R15 (`MorphToR15`), then normalises the body; the built-in way to do that is the Avatar Settings **Consistent Gameplay** preset, "sets all avatars to the same height with the same box collider". **[guess]** that this is what they use; the preset is the only first-party control that does exactly it. https://devforum.roblox.com/t/introducing-avatar-settings-more-control-for-developers-better-expression-for-players/3828640 · https://www.reddit.com/r/RivalsRoblox/comments/1h4dnuy/avatar_customisations
+- **Jailbreak** — keeps the avatar and fixes the outliers: the game's own developer says they "detect small avatars. We scale avatars up when detected" and "apply a minimum hitbox to all players"; team attire is added on top. https://devforum.roblox.com/t/small-invisible-avatars-wreaking-havoc-on-games/3172363 · https://jailbreak.fandom.com/wiki/Attire
+- **Deepwoken** — R15 body, but the choice is the game's: body type Lean / Regular / Large, game faces and markings, and Roblox hair IDs dropped into four fixed slots. https://deepwoken.fandom.com/wiki/Character_Creation
+- **Bee Swarm** — keeps the player's avatar untouched and adds the game's own accessories and bees on top. https://bee-swarm-simulator.fandom.com/wiki/Category:Accessories
+
+None of the four builds a custom mesh body. Three of the four keep the platform rig and squeeze or dress it; only Deepwoken limits the shape at creation time, and it still uses the R15 rig.
+
+---
+
 ## Sources read
 
-- Roblox docs: StarterPlayer, HumanoidDescription, Humanoid.RigType, Humanoid.HipHeight, Players, GameAvatarType, Avatar Settings, character bodies specifications, character appearance, performance optimisation.
+- Roblox docs: StarterPlayer (+ LoadCharacterAppearance), HumanoidDescription (+ Face, BodyTypeScale), Humanoid.RigType, Humanoid.HipHeight, Humanoid.WalkSpeed, BodyPartR15, AvatarCollisionRules, Players, GameAvatarType, Avatar Settings, character bodies specifications, character appearance, performance optimisation.
+- Rig data readings: openrig-studio `src/core/rig.js`, rustudio `docs/MECHANICS.md` (Studio's `characterR15DynamicHeadV2.rbxm`).
+- This project, for the numbers to match: `plans/creature-behaviour.md` (HipHeight 1.998), `projects/hidden-gems/src/server/Characters.luau` (R6 NPC sizes), `projects/hidden-gems-beta/src/server/People.luau` (R15 NPCs through `CreateHumanoidModelFromDescription`), `MovePose.luau` / `PlayerMoves.luau` (sprint 26).
 - Dev forum threads: StarterCharacter announcement, custom characters guide, default animation on custom characters, removing body bundles, forcing blocky parts, descriptions ignored on custom characters, apply-description failures, tool grip attachment, description apply freeze.
 - Games: The Forge (7671049560), RIVALS (6035872082), Arsenal (111958650), Jailbreak (245662005), Deepwoken (1359573625), Bee Swarm Simulator (601130232), Evade (3647333358) — all read from the public games API on 2026-12-13.
 - Guides and wikis: BloxInformer, Beebom, Gameranx, Rock Paper Shotgun, IGN, the Forge Fandom wiki, Arsenal Miraheze, Jailbreak and Deepwoken and Evade wikis.
