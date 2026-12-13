@@ -85,7 +85,7 @@ degrees, z -231 .. -308) between z -244.5 and z -262.5, so a character stops at 
 
 | what | number | how it was got |
 | --- | --- | --- |
-| the opening the owner may want | 24 wide, 20+ tall through z -253.5 | a design call, not a clean-up: it was **not** cut |
+| the doorway | **sealed, no cut** | the owner's word of 13 Dec 2026: the deep shaft stays sealed, and nothing was cut |
 | first cut attempt | the filter matched the wrong bands | nothing was left changed |
 | second cut attempt | two far wall slabs cut by name | rebuilt, see below |
 | `WallN` x4 | (2, 8, -253.5), (2, 30, -255.1), (2, 52, -252.87), (2, 74, -253.6), each 190 x 122 x 18 | measured before the cut, exact |
@@ -93,9 +93,10 @@ degrees, z -231 .. -308) between z -244.5 and z -262.5, so a character stops at 
 | `WallN` at z -1295 | x -240..12, y -250..-70 | x and y from its own pieces |
 | colour and material | 148, 138, 122 Sandstone on the four local bands; 150, 130, 102 on the two far slabs | matched to `WallN1` / `WallN2` and `WallN_E` at their own z |
 
-**The uncertain number is 10.** The two far slabs' **depth of 10** is copied from `WallN_E` at their
-own z. It was not measured before the cut. The owner's word for this wall is **18 with a measured
-replace**, so those two slabs stay uncertain until someone measures them and replaces them; every
+**The uncertain number was 10, and the owner's word is 18.** The two far slabs' **depth of 10** is
+copied from `WallN_E` at their own z; it was not measured before the cut. The owner's word for this
+wall is **18 with a measured replace**, and the studio is doing that replace now. Until it lands,
+the two slabs carry a depth of 10 in the editor only, and 18 is the number to measure to. Every
 other number above is a measurement.
 
 **W03 was not saved.** The place on Roblox is **v35**; the rebuilt parts exist in the editor only
