@@ -28,25 +28,30 @@ class ProfileTableTest(unittest.TestCase):
         cls.tiers = text(SHARED / "PickaxeTiers.luau")
         cls.client = text(CLIENT / "PickaxeJuiceClient.luau")
 
-    def test_one_row_per_tier_we_have(self) -> None:
-        keys = re.findall(r"^\t(\w+) = \{ key = \"(\w+)\"", self.juice, re.M)
-        self.assertEqual([row[1] for row in keys], ["starter", "steel", "titanium", "obsidian", "void"])
-        for key in ("starter", "steel", "titanium", "obsidian", "void"):
-            self.assertIn(f'key = "{key}"', self.tiers, key)
+    def test_one_row_per_rung_of_the_ladder(self) -> None:
+        # pass 165: the ladder runs wood to uranium, and the profile table is built from it, not written twice
+        ladder = text(SHARED / "PickaxeLadder.luau")
+        keys = re.findall(r'\{ key = "(\w+)", name =', ladder)
+        self.assertEqual(keys[0], "wood", "the first rung is wood")
+        self.assertEqual(keys[-1], "uranium", "the last rung is uranium")
+        self.assertGreaterEqual(len(keys), 8)
+        self.assertIn("for i, row in ipairs(PickaxeLadder.rows) do", self.juice)
+        self.assertIn("PickaxeJuice.PROFILES[row.key] = {", self.juice)
+        self.assertIn("PickaxeJuice.ORDER = PickaxeLadder.order()", self.juice)
 
     def test_every_row_carries_glow_width_and_life(self) -> None:
-        rows = re.findall(r"^\t\w+ = \{ key = \"\w+\".*\},?$", self.juice, re.M)
-        self.assertEqual(len(rows), 5)
-        for row in rows:
-            self.assertRegex(row, r"glow = Color3\.fromRGB\(\d+, \d+, \d+\)")
-            self.assertRegex(row, r"trailWidth = \d\.\d+")
-            self.assertRegex(row, r"trailLife = 0\.\d+")
-            self.assertRegex(row, r"aura = 0\.\d+")
+        block = self.juice[self.juice.index("PickaxeJuice.PROFILES[row.key]"):]
+        block = block[: block.index("PickaxeJuice.ORDER")]
+        self.assertIn("glow = Color3.fromRGB(row.glow[1], row.glow[2], row.glow[3])", block)
+        self.assertIn("trailWidth = 1.00 + 0.50 * k", block)
+        self.assertIn("trailLife = 0.18 + 0.12 * k", block)
+        self.assertIn("aura = 0.25 + 0.35 * k", block)
 
-    def test_the_glow_matches_the_trail_colour_already_in_play(self) -> None:
-        mine = text(CLIENT / "MineLifeClient.luau")
-        for rgb in re.findall(r"glow = Color3\.fromRGB\((\d+, \d+, \d+)\)", self.juice):
-            self.assertIn(f"Color3.fromRGB({rgb})", mine, rgb)
+    def test_the_glow_comes_from_the_ladder_not_a_second_table(self) -> None:
+        block = self.juice[self.juice.index("PickaxeJuice.PROFILES = {}"):]
+        block = block[: block.index("PickaxeJuice.ORDER")]
+        self.assertNotIn("Color3.fromRGB(228", block, "a colour written here would drift from the ladder")
+        self.assertIn("row.glow", block)
 
     def test_the_whole_pass_has_one_switch(self) -> None:
         self.assertIn("enabled = true", self.juice)
@@ -63,13 +68,16 @@ class StrikeWindowTest(unittest.TestCase):
         cls.clip = text(SHARED / "PickaxeClip.luau")
         cls.client = text(CLIENT / "PickaxeJuiceClient.luau")
 
-    def test_the_window_is_frames_zero_to_twelve_of_twenty(self) -> None:
-        self.assertIn("trailFromFrame = 0", self.juice)
-        self.assertIn("trailToFrame = 12", self.juice)
-        self.assertIn("PickaxeClip.LENGTH_FRAMES = 20", self.clip)
-        self.assertIn("PickaxeClip.CONTACT_FRAME = 7", self.clip)
-        self.assertIn("PickaxeJuice.CONFIG.trailFromFrame / fps", self.juice)
-        self.assertIn("PickaxeJuice.CONFIG.trailToFrame / fps", self.juice)
+    def test_the_window_is_read_from_the_clip_not_from_a_second(self) -> None:
+        # pass 166 retimed the clip to 33 frames at 30 fps, contact on frame 12 at 0.4000 s, follow on frame 20
+        self.assertIn("PickaxeClip.LENGTH_FRAMES = 33", self.clip)
+        self.assertIn("PickaxeClip.CONTACT_FRAME = 12", self.clip)
+        self.assertIn("PickaxeClip.FOLLOW_FRAME = 20", self.clip)
+        self.assertIn("local endFrame = PickaxeClip.FOLLOW_FRAME", self.juice)
+        self.assertIn("local fps = PickaxeClip.FPS or 30", self.juice)
+        # no hard-coded frame window and no hard-coded second in the window
+        self.assertNotIn("trailToFrame", self.juice)
+        self.assertNotIn("0.4000", self.juice.split("CONFIG")[-1])
 
     def test_the_trail_is_off_until_a_swing_opens_it(self) -> None:
         self.assertIn("trail.Enabled = false", self.client)

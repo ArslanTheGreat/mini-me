@@ -8,9 +8,11 @@
 --   floating text uses. Nothing here touches damage, Shards, hits or any other gameplay value: the server
 --   owns those and this file only reads them.
 --
--- WHY THE WINDOW IS FRAMES
---   The swing is `Shared/PickaxeClip`: 33 frames at 30 fps (1.10 s), contact at frame 12 (0.4000 s). The trail is on for frames 0
---   to 12 (0 to 0.4000 s) and off after that, so it never draws while the pickaxe is idle, walking or down.
+-- WHY THE WINDOW COMES FROM THE CLIP
+--   The swing is `Shared/PickaxeClip`: 33 frames at 30 fps (1.10 s), contact on frame 12 (0.4000 s), the
+--   follow-through starting on frame 20 (0.6667 s). The trail runs from frame 0 to the last follow-through
+--   frame and is off after that, so it never draws while the pickaxe is idle, walking or down. Pass 166
+--   retimed this clip, and a hard-coded second went stale the moment it moved, so every time is read here.
 --
 -- THE LADDER
 --   Pass 165: the eight rungs from the owner's guide clip - wood, stone, copper, iron, gold, crystal, obsidian,
@@ -34,9 +36,7 @@ PickaxeJuice.CONFIG = {
 	numbers = true,
 	banner = true,
 
-	-- the strike window, in frames of the 33-frame clip: contact is frame 12 (0.4000 s)
-	trailFromFrame = 0,
-	trailToFrame = 12,
+	-- the strike window is the clip's own: frame 0 to the last follow-through frame, read in `windowFrames`
 
 	-- one id for every hit, already in the repo; the pitch is the variation, so nothing is uploaded
 	soundId = "rbxassetid://6895079853",
@@ -102,10 +102,20 @@ function PickaxeJuice.profile(pick): any
 	return PickaxeJuice.PROFILES[PickaxeJuice.ORDER[n]] or PickaxeJuice.PROFILES.starter
 end
 
--- the trail window in seconds, read from the clip's own frame rate
+-- The trail window in seconds, read from the clip. It starts on frame 0 and ends on the clip's last
+-- follow-through frame, so a retimed clip moves the window with it and nothing here goes stale.
+function PickaxeJuice.windowFrames(): (number, number)
+	local endFrame = PickaxeClip.FOLLOW_FRAME
+	if type(endFrame) ~= "number" then
+		endFrame = (PickaxeClip.CONTACT_FRAME or 0) + (PickaxeClip.FOLLOW_FRAMES or 0)
+	end
+	return 0, endFrame
+end
+
 function PickaxeJuice.trailWindow(): (number, number)
 	local fps = PickaxeClip.FPS or 30
-	return PickaxeJuice.CONFIG.trailFromFrame / fps, PickaxeJuice.CONFIG.trailToFrame / fps
+	local first, last = PickaxeJuice.windowFrames()
+	return first / fps, last / fps
 end
 
 -- the pitch of one hit, a small spread around 1

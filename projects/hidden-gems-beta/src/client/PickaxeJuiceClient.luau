@@ -571,7 +571,8 @@ Players.PlayerRemoving:Connect(function(leaving)
 	end
 end)
 
-print(string.format("[Juice] ready: %s, trail frames %d to %d, %d tier profiles",
-	if CONFIG.enabled then "on" else "off", CONFIG.trailFromFrame, CONFIG.trailToFrame, #Juice.ORDER))
+local firstFrame, lastFrame = Juice.windowFrames()
+print(string.format("[Juice] ready: %s, trail frames %d to %d of the clip, %d tier profiles",
+	if CONFIG.enabled then "on" else "off", firstFrame, lastFrame, #Juice.ORDER))
 
 return "PickaxeJuiceClient ready"

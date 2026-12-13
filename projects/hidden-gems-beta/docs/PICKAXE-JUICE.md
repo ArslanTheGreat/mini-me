@@ -6,33 +6,40 @@ Client-side only. No gameplay number is written from this code: the server still
 
 | File | Where it goes in the place | What it is |
 | --- | --- | --- |
-| `src/shared/PickaxeJuice.luau` | `ReplicatedStorage.Shared.PickaxeJuice` (ModuleScript) | the config table, the five tier profiles, the strike window, the hit-point rule |
+| `src/shared/PickaxeJuice.luau` | `ReplicatedStorage.Shared.PickaxeJuice` (ModuleScript) | the config table, one profile per ladder rung, the strike window, the hit-point rule |
 | `src/client/PickaxeJuiceClient.luau` | `StarterPlayer.StarterPlayerScripts.BetaClient.PickaxeJuiceClient` (LocalScript) | every effect: trail, aura, flash, chips, sound, shake, numbers, banner |
 
 ## The tier profile table
 
-One row per tier this place has. The glow colours are the five the trail already used in
-`MineLifeClient.TOOL_TRAIL`, so nothing shifts under the player.
+The table is **built from `PickaxeLadder.rows`**, one row per rung, so a glow colour or a name is written once
+in the place. The trail numbers climb from the first rung to the last: width 1.00 to 1.50, life 0.18 to 0.30 s,
+aura 0.25 to 0.60. A new rung in the ladder gets a profile with no change here.
 
 | `BETA_Pick` | key | name | glow (RGB) | trail width | trail life | aura brightness |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | starter | Starter Pickaxe | 228, 178, 106 | 1.00 | 0.18 s | 0.25 |
-| 2 | steel | Steel Pickaxe | 138, 206, 120 | 1.10 | 0.20 s | 0.32 |
-| 3 | titanium | Titanium Pickaxe | 78, 224, 230 | 1.20 | 0.22 s | 0.40 |
-| 4 | obsidian | Obsidian Pickaxe | 176, 132, 242 | 1.35 | 0.26 s | 0.50 |
-| 5 | void | Void-Forged Pickaxe | 255, 255, 255 | 1.50 | 0.30 s | 0.60 |
+| 1 | wood | Wood Pickaxe | 228, 178, 106 | 1.00 | 0.18 s | 0.25 |
+| 2 | stone | Stone Pickaxe | 168, 176, 168 | 1.07 | 0.20 s | 0.30 |
+| 3 | copper | Copper Pickaxe | 214, 132, 74 | 1.14 | 0.21 s | 0.35 |
+| 4 | iron | Iron Pickaxe | 138, 206, 120 | 1.21 | 0.23 s | 0.40 |
+| 5 | gold | Gold Pickaxe | 246, 206, 96 | 1.29 | 0.25 s | 0.45 |
+| 6 | crystal | Crystal Pickaxe | 78, 224, 230 | 1.36 | 0.26 s | 0.50 |
+| 7 | obsidian | Obsidian Pickaxe | 176, 132, 242 | 1.43 | 0.28 s | 0.55 |
+| 8 | uranium | Uranium Pickaxe | 255, 255, 255 | 1.50 | 0.30 s | 0.60 |
 
-The guide clip sells a longer ladder, wood up to uranium. This place has five tiers, and every one of them
-draws the same imported mesh (`PickaxeTiers.mesh`), so the identity is the glow, the ribbon and the aura, not
-the shape. A sixth row is one line in `PickaxeJuice.PROFILES`, one line in `PickaxeJuice.ORDER`, and one row in
-`PickaxeTiers.tiers`.
+Every rung draws the same imported mesh (`PickaxeTiers.mesh`), so the identity is the glow, the ribbon and the
+aura, not the shape.
 
 ## The strike window
 
-`PickaxeClip` is 33 frames at 30 fps (1.10 s) with contact at frame 12 (0.4000 s). The trail is on for frames 0 to 12, which is
-0.0000 s to 0.4000 s, and it is switched off at `0.4000 + trailLife`, so the ribbon fades over the
-the strike and the contact and is gone long before the clip ends at 1.1000 s. Outside that window `Trail.Enabled` is false, so
-nothing draws while the pickaxe is idle, walking, or down.
+`PickaxeClip` is 33 frames at 30 fps (1.10 s), contact on frame 12 (0.4000 s), follow-through from frame 20
+(0.6667 s). The trail is on from frame 0 to the clip's last follow-through frame, read in
+`PickaxeJuice.windowFrames()`, and it is switched off at `0.6667 + trailLife`, so the ribbon fades across the
+strike and the contact and is gone before the clip ends at 1.10 s. Outside that window `Trail.Enabled` is false,
+so nothing draws while the pickaxe is idle, walking, or down.
+
+**No time here is a hard-coded second.** Pass 166 retimed the clip from 1.10 s of a 20-frame swing to 33 frames,
+and every time in this pass reads the clip: the window from `FOLLOW_FRAME`, the shot delays in
+`tools/juice_shots.py` from `CONTACT_TIME` and `LENGTH`. A retimed clip moves them with it.
 
 ## The switch
 
