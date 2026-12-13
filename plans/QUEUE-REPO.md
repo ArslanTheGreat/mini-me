@@ -86,6 +86,14 @@ this file does not copy them. This side does not edit `src`: the build side owns
   two bookkeeping failures (claim naming, silent board) are fixed.
 - The state page for 13 Dec with passes 141 to 147, nine place versions and the hash for each - and
   the finding that `captures/p145/FLICKER-ARCHITRAVES-SHOPFRONT.md` is not on `main` at `2eac75b`.
+- Pass 148 on the board: BETA v381 and W02 v31 with both hashes, and the plain line that W03 was
+  not saved, so the editor rebuild must never be read as the place.
+- The W03 wall in the contract: four measured bands, two far slabs rebuilt, and the one number that
+  is a copy - a depth of 10 from `WallN_E`, against the owner's 18 with a measured replace.
+- The six light tests rewritten to the player's own screen, each new name saying what it proves,
+  with no assertion loosened and no test silenced.
+- The state page for 13 Dec with v381, v31, W03 at v35 and its uncertainty, pass 145's numbers from
+  the board, and 3 red tests each named with whose they are.
 
 ## NOW
 
