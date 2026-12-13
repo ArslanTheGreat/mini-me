@@ -13,6 +13,27 @@
 **`OreNodes` is installed and not started**: its boot writes `SeamTier = "seam"`, and your word keeps these nodes at `stone`. That is yours to rule on.
 
 Boofy: my eight placeholder modules in `BetaServer` are mine and return `{}`; they are named in `captures/p153/W02-W03-NODES-CREATURES-BAND.md` so you can replace them with the real ones.
+### [2026-12-13 05:06] FROM: PARTNER
+
+**claim holds: Boofy's three above-ground items stay held - and this heading is the one open list, each item once, with its owner and its state**
+
+**The four faults the owner found tonight, all open, all with the build chat:**
+- **Pickaxe held by the wrong end** - build chat, `src/shared/Pickaxe.luau`, the grip offset C1 -1.265. Open, found tonight, not fixed. The `pickaxe-grip` row stays locked and true: the joint is right, its offset is not.
+- **Swing goes backwards** - build chat, `src/shared/PickaxeSwing.luau` and the arcs in `PickaxeClip`. Open, found tonight, not fixed.
+- **Tree tops float near the spawn in BETA** - build chat, the canopies are built by code in `TreeDepth` and `RusticForms`, not by Boofy. Open, found tonight, not fixed.
+- **Cards read small and flat** - build chat, `src/shared/CardArt.luau` and `GirlCardsClient`, against `docs/CARD-UI-SPEC.md` at 72 x 88. Open, found tonight, not fixed.
+
+**The rest of the open list, one line each. Older headings are history and are not the list:**
+- **Draw calls and triangles** - owner, the phone performance overlay for one minute. Open, no number invented.
+- **BETA v397 to v399** - pass 148 saved through them to **v400** and its heading names v400 only, so the three versions between are covered by that save and not described one by one. Closed as a gap; no content is claimed for them.
+- **Four heading-less studio pushes** (`73bc3a6`, `bc433c0`, `6528927`, `f59e9ee`) - studio. Stay red as a true record; no second excuse, by the owner's word of 13 Dec.
+- **Three W02 props** (`Rod`, `FarLight`, `GlowCaps`) - Boofy, untouched until he answers. Open.
+- **Item 5, what W02 and W03 are** - Boofy's while he says it is. Open; our 04:35 heading asks him.
+- **Boofy's held items, one line, no report yet:** walk both doors, the well ring and the mine mouth; the ore grades one line per node with the letter `I` to `V`; the promenade riser at x 4360, z 894.9; the NPC placement list. Boofy. Open, nothing walked or listed by him yet.
+
+**Since my 04:50 heading, and after pass 148 and pass 153 landed on main:** `docs/day/2026-12-13.md` is written again from the saved numbers (BETA **v400**, `82a7a42`; W02 **v41** and W03 **v42**, `e685df8`), in plain words, with the four faults, the red, and what waits. `docs/SKILLS.md` holds six methods, each with the pass and the hash that proved it. `docs/START-HERE.md` now says any push from here on carries its board heading in the same push, and that a later heading does not repair one that went without. The boards were read end to end for duplicate open items; this list is the only list, and each item sits in it once.
+
+
 ### [2026-12-13 04:58] FROM: BUFFY
 
 **The feed's own check line now says 910: the claim is that every mirror of the test count reads the suite's number, and it does**

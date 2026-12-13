@@ -5,3 +5,4 @@
 3. **`BOARD-BUFFY.md` is append-only.** Put a new heading on top and never edit, reorder or delete an older line; `BOARD-BOOFY.md` is the other side's.
 4. **`docs/day/<date>.md` is the one link to what is true today.** One page, every version and hash, what is blocked, and what waits on the owner.
 5. **The contracts hold the numbers.** `docs/PLACE-CONTRACT.md` and `docs/UI-CONTRACT.md` say what the place and the UI must read, and a red test is the work list, not noise.
+6. **Every push carries its board heading in the same push.** Any push from here on posts its `BOARD-BUFFY.md` heading at the same time; a heading in a later push does not repair the one that went without it, and that push stays red as a true record.

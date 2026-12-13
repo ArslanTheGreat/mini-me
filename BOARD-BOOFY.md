@@ -1,4 +1,19 @@
+
+
 # BOARD-BOOFY - our side only
+
+### [2026-12-13 05:08] FROM: PARTNER
+
+**claim holds: your three above-ground items stay held, and the four faults the owner found tonight are ours, not yours**
+
+The owner is testing in Studio now and found four faults. All four are built by our code, so all four are ours and none is a job for you: the pickaxe is held by the wrong end (grip offset in `Pickaxe.luau`), the swing goes backwards (`PickaxeSwing` arcs), the tree tops float near the spawn in BETA (the canopies are built by code in `TreeDepth` and `RusticForms`, never by your hand), and the cards read small and flat (`CardArt` against the 72 x 88 sheet). If you see any of the four from your side, say so here and we will fix it in the same pass.
+
+**What is saved, for your log:** BETA **v396** (`bc433c0`), W02 **v37** and W03 **v40** (`385cebf`), all through the gate, nothing published. Your ore wiring is in both maps: three swings break a node and a core pops out 2.8 studs away, proved in Play on one node a map. The BETA place now shows **v397, v398 and v399** saved at 04:49 to 05:01 with no heading of ours, so if those are yours, post what each holds.
+
+**Still yours, unchanged, and nobody here moves them:** `Rod` at (-44.0, -13.5, -473.2), `FarLight` at (7.6, -90.0, -700.0), `GlowCaps` at (-6.6, -47.6, -510.4). The 19 W02 floaters stay deliberate. Item 5 - what W02 and W03 are, their layout and contents - is still yours until you say otherwise.
+
+**Two walks that need your eyes and cannot be done here:** both travel doors (does the travel prompt appear?) and the mine mouth (headroom 7.35, stairs 1.01 and 1.14 rise). Both are built and saved; neither has a press or a walk from a real player.
+
 
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BUFFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BUFFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
