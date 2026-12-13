@@ -1,8 +1,9 @@
-"""The tree-canopy source rules: a tree stands on ground, and a hidden part is not rebuilt.
+"""The tree-spot rules: a spot is not a piece of a tree, and every tree stands on its own ground.
 
-These read the two builders as text. They need no Studio, so the fault that showed as floating
-tree tops near the spawn cannot come back unseen. `docs/TREE-CANOPY-FAULT.md` holds the picture
-test the studio chat runs on one Play parts export.
+These read the data module and the two builders as text. They need no Studio, so the fault that showed
+as floating tree tops near the spawn, and the regression that deleted the crowns which used to carry
+the spots, cannot come back unseen. `docs/TREE-CANOPY-FAULT.md` holds the picture test the studio chat
+runs on one Play parts export.
 """
 from __future__ import annotations
 
@@ -14,7 +15,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SERVER = ROOT / "projects" / "hidden-gems-beta" / "src" / "server"
+BETA = ROOT / "projects" / "hidden-gems-beta"
+SERVER = BETA / "src" / "server"
+SPOTS = BETA / "src" / "shared" / "TreeSpots.luau"
 RUSTIC = SERVER / "RusticForms.luau"
 DEPTH = SERVER / "TreeDepth.luau"
 
@@ -24,86 +27,68 @@ def text(path: Path) -> str:
 
 
 def between(source: str, start: str, end: str) -> str:
-    """The text from `start` to the next `end`, so a rule reads one function at a time."""
     at = source.index(start)
     return source[at:source.index(end, at)]
 
 
-class GroundTest(unittest.TestCase):
-    def test_every_gnarled_tree_is_built_on_ground(self) -> None:
-        source = text(RUSTIC)
-        self.assertIn("workspace:Raycast", source, "RusticForms has no ground ray")
-        self.assertNotIn("canopy.Position - Vector3", source,
-                         "a tree base is still taken from the canopy's height")
-        call = between(source, "buildTree(Vector3.new", ")\n")
-        self.assertIn("floorY", call, "the tree base is not the floor the ray found")
-        block = between(source, "function Forms.trees()", "\n-- ---------")
-        self.assertIn("local floorY = groundUnder(", block, "Forms.trees does not probe the ground")
-        self.assertIn("if floorY then", block, "a tree is built whether or not there is ground")
+class SpotDataTest(unittest.TestCase):
+    def test_the_repo_holds_one_spot_for_every_tree(self) -> None:
+        rows = re.findall(r'\{ id = "(T\d+)", x = ([-\d.]+), z = ([-\d.]+), y = ([-\d.]+)', text(SPOTS))
+        self.assertEqual(39, len(rows), "the spot list must hold all 39 trees")
+        self.assertEqual(39, len({row[0] for row in rows}), "two spots share an id")
+        for _, x, z, y in rows:
+            self.assertTrue(-6000 < float(x) < 6000 and -6000 < float(z) < 6000, "a spot is off the map")
 
-    def test_a_marker_is_not_a_canopy(self) -> None:
-        source = text(RUSTIC)
-        looks = between(source, "local function looksLikeCanopy", "\nend\n")
-        self.assertIn("math.max(s.X, s.Z) < 5", looks,
-                      "a 1-stud TreeSpot marker would still become a tree 40 studs up")
+    def test_every_spot_names_the_builder_that_plants_it(self) -> None:
+        source = text(SPOTS)
+        owners = set(re.findall(r'owner = "(\w+)"', source))
+        self.assertTrue(owners, "no spot names an owner")
+        self.assertLessEqual(owners, {"RusticForms", "TreeDepth"}, "an owner is not one of the two builders")
+        self.assertIn("RusticForms", owners, "the 39 trees stand in the gnarled look the owner sees")
+        self.assertIn('p:SetAttribute("HG_TreeOwner", row.owner)', source)
+        self.assertIn("function TreeSpots.spotsFor(owner: string)", source)
+        self.assertIn("TreeSpots.seed", source)
+
+    def test_a_spot_lives_outside_the_place_geometry(self) -> None:
+        source = text(SPOTS)
+        self.assertIn('TreeSpots.FOLDER = "HG_TreeSpots"', source)
+        self.assertIn('p.Parent = f', source)
+        self.assertNotIn("HG_Town", source, "a spot must not sit inside a town folder a save can rewrite")
 
 
-class HiddenTest(unittest.TestCase):
-    def test_a_hidden_part_is_not_rebuilt(self) -> None:
+class SpotReaderTest(unittest.TestCase):
+    def test_no_builder_takes_a_spot_from_a_crown(self) -> None:
         rustic = text(RUSTIC)
-        collect = between(rustic, "local function collect", "\n-- one gnarled tree")
-        self.assertIn("Transparency < 1", collect, "collect reads a hidden canopy as a live one")
-        self.assertIn('GetAttribute("HG_HidBy")', collect, "collect ignores the hidden marker")
+        self.assertIn('TreeSpots.spotsFor("RusticForms")', rustic)
+        call = between(rustic, "buildTree(Vector3.new", "\n")
+        self.assertNotIn("canopy", call, "a gnarled tree is still placed from a crown")
         depth = text(DEPTH)
-        self.assertIn('d:GetAttribute("HG_HidBy") == nil', depth,
-                      "TreeDepth plants under a canopy another pass hid")
+        self.assertIn('TreeSpots.spotsFor("TreeDepth")', depth)
+        self.assertIn("plantAt(x, z, floor)", depth, "TreeDepth does not plant at the spot's x and z")
+        for line in depth.splitlines():
+            if "plantAt(" in line and "function" not in line:
+                self.assertNotIn("d.Position", line, "TreeDepth still takes a spot from a canopy")
 
+    def test_every_tree_stands_on_the_ground(self) -> None:
+        self.assertIn("workspace:Raycast", text(RUSTIC), "RusticForms has no ground ray")
+        self.assertIn("workspace:Raycast", text(DEPTH), "TreeDepth has no ground ray")
+        self.assertIn("Vector3.new(x, floorY - 0.6, z)", text(RUSTIC),
+                      "the gnarled tree base is not the floor the ray found")
+        self.assertIn("Vector3.new(x, floor - 0.6, z)", text(DEPTH),
+                      "the TreeDepth base is not the floor the ray found")
 
-class RadiusTest(unittest.TestCase):
-    def test_crown_and_trunk_share_one_radius(self) -> None:
-        block = between(text(RUSTIC), "function Forms.trees()", "\n-- ---------")
-        self.assertIn("local HIDE_RADIUS", text(RUSTIC), "no single radius constant")
-        radii = re.findall(r"Magnitude < ([A-Za-z0-9_]+)", block)
-        self.assertTrue(radii, "no proximity test in Forms.trees")
-        self.assertEqual({"HIDE_RADIUS"}, set(radii),
-                         "a crown and a trunk are hidden at different radii: %s" % sorted(set(radii)))
-        self.assertEqual(2, block.count("hide("), "the crown and the trunk are not hidden by one rule")
+    def test_the_old_look_is_hidden_with_one_radius(self) -> None:
+        rustic = text(RUSTIC)
+        self.assertIn("local HIDE_RADIUS", rustic)
+        block = between(rustic, "for _, c in ipairs(canopies) do", "return rebuilt")
+        self.assertEqual({"HIDE_RADIUS"}, set(re.findall(r"Magnitude < ([A-Za-z0-9_]+)", block)),
+                         "the old canopies and trunks are hidden at different radii")
 
-
-class OwnershipTest(unittest.TestCase):
-    """One spot, one tree: the second builder skips a spot the first already filled."""
-
-    def test_rusticforms_skips_a_spot_treedepth_filled(self) -> None:
-        source = text(RUSTIC)
-        self.assertIn('FindFirstChild("HG_TreeDepth")', source,
+    def test_the_two_builders_still_skip_each_others_spots(self) -> None:
+        self.assertIn('FindFirstChild("HG_TreeDepth")', text(RUSTIC),
                       "RusticForms does not look at the trees TreeDepth planted")
-        self.assertIn("local taken = occupied()", source, "RusticForms does not ask which spots are taken")
-        block = between(source, "if not done then", "table.insert(handled")
-        self.assertIn("ipairs(taken)", block, "a taken spot is still built on")
-
-    def test_treedepth_skips_a_spot_rusticforms_filled(self) -> None:
-        source = text(DEPTH)
-        self.assertIn('FindFirstChild("HG_RusticLook")', source,
+        self.assertIn('FindFirstChild("HG_RusticLook")', text(DEPTH),
                       "TreeDepth does not look at the gnarled trees")
-        self.assertIn("for _, d in ipairs(free) do", source,
-                      "TreeDepth plants on a spot a gnarled tree already holds")
-
-
-class SkipTest(unittest.TestCase):
-    def test_a_skipped_canopy_is_hidden_in_the_same_step(self) -> None:
-        source = text(DEPTH)
-        lines = source.splitlines()
-        for i, line in enumerate(lines):
-            if "table.insert(skippedList" in line:
-                near = "\n".join(lines[max(0, i - 3):i + 1])
-                self.assertIn("hideSkipped(d)", near,
-                              "a skipped canopy is left visible at line %d" % (i + 1))
-        self.assertIn('SetAttribute("HG_HidBy", "TreeDepth")', source)
-
-    def test_a_replacement_stays_near_the_skip(self) -> None:
-        source = text(DEPTH)
-        self.assertIn("ipairs({ 4, 6, 8 })", source,
-                      "a replacement may still grow 44 studs away from the skipped spot")
 
 
 class DumpTest(unittest.TestCase):

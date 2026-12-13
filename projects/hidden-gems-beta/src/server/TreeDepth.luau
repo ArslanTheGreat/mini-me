@@ -10,6 +10,7 @@
 -- three-way forks with dead stubs, and a canopy in three tones with an uneven outline and gaps.
 
 local CollectionService = game:GetService("CollectionService")
+local TreeSpots = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("TreeSpots"))
 
 local TreeDepth = {}
 
@@ -22,7 +23,6 @@ local LEAF_MID = Color3.fromRGB(88, 112, 60)
 local LEAF_LIGHT = Color3.fromRGB(126, 148, 84)
 local DEAD = Color3.fromRGB(88, 78, 64)
 
-local LIMIT = 102
 local CLUSTER = 26
 local MIN_WIDTH = 5
 local GROUPS = { "Foliage", "HG_Giant_Trees", "HG_TreeSpots" }
@@ -244,7 +244,7 @@ function TreeDepth.run()
 	treeFolder.Parent = workspace
 	local floorAt = makeProbe({ treeFolder })
 
-	local function flatAt(x, z, y)
+	local function flatAt(x, z)
 		local lo, hi = math.huge, -math.huge
 		for _, o in ipairs({ { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) do
 			local f = floorAt(x + o[1], z + o[2])
@@ -254,54 +254,13 @@ function TreeDepth.run()
 			lo = math.min(lo, f)
 			hi = math.max(hi, f)
 		end
-		local spread = hi - lo
-		return spread <= 4, spread
+		return (hi - lo) <= 4, hi - lo
 	end
 
-	local clusters = {}
-	for _, g in ipairs(groups) do
-		for _, d in ipairs(g:GetDescendants()) do
-			-- a part another pass hid is not in the picture. Do not plant a tree under it.
-			if canopyPart(d) and d.Parent ~= old and d:GetAttribute("HG_HidBy") == nil then
-				local far = true
-				for _, u in ipairs(clusters) do
-					if (u.Position - d.Position).Magnitude < CLUSTER then
-						far = false
-						break
-					end
-				end
-				if far then
-					table.insert(clusters, d)
-				end
-			end
-		end
-	end
-
-	local rebuilt, hidden, used = 0, 0, {}
-	local skipped = { noFloor = 0, notFlat = 0 }
-	local rows = {}
-	local skippedList = {}
-
-	-- A skipped canopy is not left behind. It is hidden in the same step its replacement is made,
-	-- so a spot with no ground cannot show a crown with no trunk under it.
-	local function hideSkipped(d)
-		d.Transparency = 1
-		d.CastShadow = false
-		d:SetAttribute("HG_HidBy", "TreeDepth")
-	end
-
-	local function plantAt(x, z, floor)
-		table.insert(used, Vector3.new(x, floor, z))
-		local seed = math.abs(math.floor(x * 31 + z * 17)) + 1
-		local r = rng(seed)
-		local dead = (seed % 19 == 0)
-		TreeDepth.tree(treeFolder, Vector3.new(x, floor - 0.6, z), r(0.9, 1.25), seed, dead)
-		rebuilt += 1
-		return rebuilt
-	end
-
-	-- A spot a gnarled tree already stands on is left to it, whichever builder ran first, so no
-	-- spot ever holds two trees.
+	-- The spots come from workspace.HG_TreeSpots, never from a crown. A crown can be removed,
+	-- hidden or rebuilt and the spot stays, because a spot is not a piece of a tree.
+	local made = TreeSpots.seed()
+	local spots = TreeSpots.spotsFor("TreeDepth")
 	local occupied = {}
 	local look = workspace:FindFirstChild("HG_RusticLook")
 	local shaped = look and look:FindFirstChild("Trees")
@@ -313,120 +272,73 @@ function TreeDepth.run()
 			end
 		end
 	end
-	local free = {}
-	for _, d in ipairs(clusters) do
+
+	-- the old crowns, for hiding only, around a spot this pass plants
+	local canopies = {}
+	for _, g in ipairs(groups) do
+		for _, d in ipairs(g:GetDescendants()) do
+			if canopyPart(d) and d:GetAttribute("HG_HidBy") == nil then
+				table.insert(canopies, d)
+			end
+		end
+	end
+
+	local rebuilt, hidden, held, noFloor, notFlat = 0, 0, 0, 0, 0
+	local used = {}
+	local function plantAt(x, z, floor)
+		table.insert(used, Vector3.new(x, floor, z))
+		local seedv = math.abs(math.floor(x * 31 + z * 17)) + 1
+		local r = rng(seedv)
+		TreeDepth.tree(treeFolder, Vector3.new(x, floor - 0.6, z), r(0.9, 1.25), seedv, (seedv % 19 == 0))
+		rebuilt += 1
+	end
+
+	for _, spot in ipairs(spots) do
+		local x, z = spot.Position.X, spot.Position.Z
 		local busy = false
-		for _, spot in ipairs(occupied) do
-			if (spot - d.Position).Magnitude < CLUSTER then
+		for _, s in ipairs(occupied) do
+			if (s - spot.Position).Magnitude < CLUSTER then
 				busy = true
 				break
 			end
 		end
+		local floor = nil
 		if not busy then
-			table.insert(free, d)
+			floor = floorAt(x, z)
 		end
-	end
-
-	for _, d in ipairs(free) do
-		if rebuilt >= LIMIT then
-			break
-		end
-		local x, z = d.Position.X, d.Position.Z
-		local floor, hitPart = floorAt(x, z)
-		if not floor then
-			skipped.noFloor += 1
-			hideSkipped(d)
-			table.insert(skippedList, { part = d, why = "no floor" })
-			table.insert(rows, string.format("skip no floor at %.0f,%.0f (old canopy at y %.0f)", x, z, d.Position.Y))
+		if busy then
+			held += 1
+		elseif not floor then
+			noFloor += 1
+		elseif not flatAt(x, z) then
+			notFlat += 1
 		else
-			local flat, spread = flatAt(x, z, floor)
-			if not flat then
-				skipped.notFlat += 1
-				hideSkipped(d)
-				table.insert(skippedList, { part = d, why = string.format("a %.0f stud slope", spread or 0) })
-				table.insert(rows, string.format("skip not flat at %.0f,%.0f: floor %.0f, spread %.1f", x, z, floor, spread or -1))
-			else
-				local idx = plantAt(x, z, floor)
-				table.insert(rows, string.format("%3d  base %.0f,%.0f,%.0f  floor %.0f  gap %.0f  via %s",
-					idx, x, floor - 0.6, z, floor, math.abs(d.Position.Y - floor), hitPart and hitPart.Name or "?"))
-				for _, c2 in ipairs(clusters) do
-					if (c2.Position - d.Position).Magnitude < CLUSTER and c2.Transparency < 1 then
-						c2.Transparency = 1
-						c2.CastShadow = false
-						c2:SetAttribute("HG_HidBy", "TreeDepth")
-						hidden += 1
-					end
+			plantAt(x, z, floor)
+			for _, c in ipairs(canopies) do
+				if c.Transparency < 1 and (c.Position - spot.Position).Magnitude < CLUSTER then
+					c.Transparency = 1
+					c.CastShadow = false
+					c:SetAttribute("HG_HidBy", "TreeDepth")
+					hidden += 1
 				end
 			end
 		end
 	end
 
-	-- a skipped cluster is replaced from a flat, open spot nearby, so the count stays 102
-	for _, entry in ipairs(skippedList) do
-		local d = entry.part
-		-- a replacement goes within a few studs of the skipped spot, not 44 away across the town
-		for _, radius in ipairs({ 4, 6, 8 }) do
-			if rebuilt >= LIMIT then
-				break
-			end
-			for i = 0, 7 do
-				local a = math.rad(i * 45)
-				local x, z = d.Position.X + math.cos(a) * radius, d.Position.Z + math.sin(a) * radius
-				local f = floorAt(x, z)
-				if f then
-					local flat = flatAt(x, z, f)
-					local clear = true
-					for _, u in ipairs(used) do
-						if (u - Vector3.new(x, f, z)).Magnitude < 20 then
-							clear = false
-							break
-						end
-					end
-					if flat and clear and rebuilt < LIMIT then
-						local idx = plantAt(x, z, f)
-						table.insert(rows, string.format("%3d  base %.0f,%.0f,%.0f  floor %.0f  %.0f studs from a cluster with %s",
-							idx, x, f - 0.6, z, f, radius, entry.why))
-						break
-					end
-				end
-			end
-		end
-	end
-
-	for _, row in ipairs(rows) do
-		print("[Trees] " .. row)
-	end
-	local plantedWithFloor = 0
-	for _, t in ipairs(treeFolder:GetChildren()) do
-		local trunk = nil
-		for _, p in ipairs(t:GetDescendants()) do
-			if p:IsA("BasePart") and p.Name == "Tree trunk" then
-				trunk = p
-				break
-			end
-		end
-		if trunk then
-			local f = floorAt(trunk.Position.X, trunk.Position.Z)
-			if f and math.abs(trunk.Position.Y - f) < 12 then
-				plantedWithFloor += 1
-			end
-		end
-	end
 	local parts = 0
 	for _, d in ipairs(treeFolder:GetDescendants()) do
 		if d:IsA("BasePart") then
 			parts += 1
 		end
 	end
-	print(string.format("[Trees] pass 104: %d old trees removed, %d restored, %d planted, %d canopies hidden, %d parts, %.2f s",
-		removed, restored, rebuilt, hidden, parts, os.clock() - t0))
-	print(string.format("[Trees] skipped: %d no floor, %d not flat. clusters found %d", skipped.noFloor, skipped.notFlat, #clusters))
-	print(string.format("[Trees] bases with a floor within 10 studs: %d/%d", plantedWithFloor, rebuilt))
+	print(string.format("[Trees] %d spots seeded from HG_TreeSpots, %d old trees removed, %d restored, %d planted, %d old canopies hidden, %d parts, %.2f s",
+		made, removed, restored, rebuilt, hidden, parts, os.clock() - t0))
+	print(string.format("[Trees] spots for TreeDepth: %d. skipped: %d no floor, %d not flat. held by a gnarled tree: %d",
+		#spots, noFloor, notFlat, held))
 	print(string.format("[Trees] count check: parts with Tree in the name or the tag %d -> %d, workspace parts %d -> %d (change %+d)",
 		named0, treeNameCount(), parts0, partCount(), partCount() - parts0))
-	if rebuilt ~= LIMIT then
-		print(string.format("[Trees] STOP: planted %d, not %d (%d spots held by a gnarled tree)",
-			rebuilt, LIMIT, #clusters - #free))
+	if rebuilt ~= #spots then
+		print(string.format("[Trees] STOP: planted %d, not %d", rebuilt, #spots))
 	end
 	return rebuilt, hidden, parts
 end

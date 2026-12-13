@@ -8,6 +8,8 @@
 -- Nothing the game needs is moved or deleted: an old canopy or trunk is hidden (transparency 1,
 -- shadow off) and the new form is built around it, collision untouched. Every count is printed.
 
+local TreeSpots = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("TreeSpots"))
+
 local Forms = {}
 
 local M = Enum.Material
@@ -84,24 +86,6 @@ local function looksLikeCanopy(d)
 end
 
 local groups = { "Foliage", "HG_Giant_Trees", "HG_TreeSpots" }
-
-local function collect(group)
-	local canopies, trunks, others = {}, {}, {}
-	for _, d in ipairs(group:GetDescendants()) do
-		-- a part TreeDepth or an earlier pass already hid is gone from the picture. Rebuilding on it
-		-- puts a second tree exactly where nothing can be seen.
-		if d:IsA("BasePart") and d.Transparency < 1 and not d:GetAttribute("HG_HidBy") then
-			if looksLikeCanopy(d) then
-				table.insert(canopies, d)
-			elseif d.Size.Y > d.Size.X * 2.2 and d.Size.X < 8 and isBark(d.Color) then
-				table.insert(trunks, d)
-			else
-				table.insert(others, d)
-			end
-		end
-	end
-	return canopies, trunks, others
-end
 
 -- one gnarled tree per cluster of canopies
 local function buildTree(centre, scale, dead, parent, s)
@@ -210,65 +194,73 @@ local function hide(part)
 	part:SetAttribute("HG_HidBy", "RusticForms")
 end
 
-function Forms.trees()
-	local rebuilt, hidden, treeParts, noGround = 0, 0, 0, 0
-	local treeFolder = folder("Trees")
-	local handled = {}
-	local taken = occupied()
+-- the old look, for hiding only. A builder never takes a spot from a crown.
+local function oldLook()
+	local canopies, trunks = {}, {}
 	for _, gname in ipairs(groups) do
 		local group = workspace:FindFirstChild(gname, true)
 		if group then
-			local canopies, trunks = collect(group)
-			for _, canopy in ipairs(canopies) do
-				local done = false
-				for _, c in ipairs(handled) do
-					if (c - canopy.Position).Magnitude < HIDE_RADIUS then
-						done = true
-						break
-					end
-				end
-				if not done then
-					for _, spot in ipairs(taken) do
-						if (spot - canopy.Position).Magnitude < HIDE_RADIUS then
-							done = true
-							break
-						end
-					end
-				end
-				if not done then
-					table.insert(handled, canopy.Position)
-					local s = seed(canopy.Position.X, canopy.Position.Z)
-					local big = (s % 13 == 0)
-					local dead = (s % 17 == 0)
-					-- the base is the ground under this spot, never a height taken from the old canopy
-					local floorY = groundUnder(canopy.Position.X, canopy.Position.Z, treeFolder)
-					if floorY then
-						local before = added
-						buildTree(Vector3.new(canopy.Position.X, floorY - 0.6, canopy.Position.Z), big and 1.8 or 1.0, dead, treeFolder, s)
-						treeParts += added - before
-						rebuilt += 1
-					else
-						noGround += 1
-					end
-					-- hide the lollipop and its straight trunk together, at one radius, so a crown can
-					-- never lose its trunk and stay in the picture
-					for _, c2 in ipairs(canopies) do
-						if (c2.Position - canopy.Position).Magnitude < HIDE_RADIUS then
-							hide(c2)
-							hidden += 1
-						end
-					end
-					for _, t in ipairs(trunks) do
-						if (t.Position - canopy.Position).Magnitude < HIDE_RADIUS then
-							hide(t)
-							hidden += 1
-						end
+			for _, d in ipairs(group:GetDescendants()) do
+				if d:IsA("BasePart") and d.Transparency < 1 and not d:GetAttribute("HG_HidBy") then
+					if looksLikeCanopy(d) then
+						table.insert(canopies, d)
+					elseif d.Size.Y > d.Size.X * 2.2 and d.Size.X < 8 and isBark(d.Color) then
+						table.insert(trunks, d)
 					end
 				end
 			end
 		end
 	end
-	print(string.format("[Forms] trees: %d rebuilt gnarled, %d old canopy or trunk parts hidden, %d new parts, %d spots with no ground (hidden, no tree)", rebuilt, hidden, treeParts, noGround))
+	return canopies, trunks
+end
+
+function Forms.trees()
+	local rebuilt, hidden, treeParts, noGround, held = 0, 0, 0, 0, 0
+	local treeFolder = folder("Trees")
+	local taken = occupied()
+	local made = TreeSpots.seed()
+	local spots = TreeSpots.spotsFor("RusticForms")
+	local canopies, trunks = oldLook()
+	for _, spot in ipairs(spots) do
+		local x, z = spot.Position.X, spot.Position.Z
+		local busy = false
+		for _, s in ipairs(taken) do
+			if (s - spot.Position).Magnitude < HIDE_RADIUS then
+				busy = true
+				break
+			end
+		end
+		local floorY = nil
+		if not busy then
+			floorY = groundUnder(x, z, treeFolder)
+		end
+		if busy then
+			held += 1
+		elseif not floorY then
+			noGround += 1
+		else
+			local s = seed(x, z)
+			local before = added
+			buildTree(Vector3.new(x, floorY - 0.6, z), (s % 13 == 0) and 1.8 or 1.0, (s % 17 == 0), treeFolder, s)
+			treeParts += added - before
+			rebuilt += 1
+		end
+		-- hide the old crowns and trunks around the spot, so the old look is not left beside the tree
+		for _, c in ipairs(canopies) do
+			if c.Transparency < 1 and (c.Position - spot.Position).Magnitude < HIDE_RADIUS then
+				hide(c)
+				hidden += 1
+			end
+		end
+		for _, t in ipairs(trunks) do
+			if t.Transparency < 1 and (t.Position - spot.Position).Magnitude < HIDE_RADIUS then
+				hide(t)
+				hidden += 1
+			end
+		end
+	end
+	print(string.format("[Forms] trees: %d spots seeded from HG_TreeSpots, %d gnarled built, %d old parts hidden, %d new parts, %d with no ground, %d held by TreeDepth",
+		made, rebuilt, hidden, treeParts, noGround, held))
 	return rebuilt
 end
 
