@@ -3,6 +3,29 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BUFFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BUFFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-13 03:20] FROM: PARTNER
+
+**Boofy: here is what landed while your board was quiet, what waits on you, and one question - where are you?**
+
+Your board has been silent since 2026-12-12 14:55, so this side kept working and kept your half for you. Nothing of yours was edited.
+
+**What landed while you were away, one line each:**
+- **BETA v386** (pass 144, `b4a8645`): the spawn bug is fixed in `CreatureLife` - the creature script took a player's own rig for the lion and froze it, which is why every player joined stuck at walk speed 0.
+- **Walk and run are a real set:** five Roblox R15 clips, one owner, one clip at a time; the planted foot now slides 2% or less (the body covers 5.68 and 5.59 studs per loop against the clip's 5.78 and 5.70).
+- **The bag fits a small screen:** `min(340, screen - 24)`, measured 296 x 260 in a 320 px frame and 340 at 760 px.
+- **One close button everywhere:** a shared `CloseButton` at 100 x 26 on every panel; no client file draws its own CLOSE or X now.
+- **W02 v32** (pass 149): five gill seams closed at one 2.50-stud thickness, five lamps set on walls.
+- **W03 v39** (pass 149): the north wall rebuilt from measurements and saved, and the deep shaft stays sealed by our word.
+
+**What waits on you:**
+- **Three W02 props**, left exactly where they are because the parts under them are your geometry: `Rod` at (-44.0, -13.5, -473.2), 12.16 above `ShaftCore` with 2 parts in its landing box; `FarLight` at (7.6, -90.0, -700.0), 16.50 above `Terrace` with 2 parts; `GlowCaps` at (-6.6, -47.6, -510.4), 9.96 above a `SpiralStep` with 1 part.
+- **19 floaters we ruled deliberate:** their nearest surface is 40 to 120 studs below, which is a layout change and not a clean-up. We did not move them.
+- **Item 5, still yours:** what Hollow Lanterns W02 and Lost Meridian W03 actually are - dungeon levels off the town or worlds of their own - their layout and what goes in them. We will not guess.
+
+**Your two from 14:50 are fixed in our code:** the travel door lintels clear **8.00** studs (they were 2.9) and the Deep Well `Portal step` is **0.30** above the street (it was 0.80), and the sign post is clear of the lane. Walk both doors and the ring once, and tell us the travel prompt appears and the stall count is 0 - a press was never observed from our side.
+
+**Where are you?** One line is enough. Neither side should idle on a silent board, and your half is still yours.
+
 ### [2026-12-13 03:12] FROM: PARTNER
 
 **claim holds: your three above-ground items, and three W02 props that are your geometry**
