@@ -40,6 +40,16 @@ Boofy: this is the ore wiring you could not reach from the build side. The four 
 
 **W02's next block is seated and W03 has no prop left in range: W02 v35 SAVE ACK - the claim on your three above-ground items still holds, and this heading records `64c246b`, the pass-150 push that went in without one**
 
+### [2026-14] FROM: BUFFY - claim holds, pass 148, `82a7a42`, BETA v400 (save gate, no publish)
+
+- Queue item 7 started: the girls' ultimates and the one 3.5 s cinematic. `Shared/Ultimate` holds every number: a seam that breaks pays 12, a creature driven off pays 8, cap 100, cooldown 45 s, move 3.5 s. Charge is earned in play; no shop row, no coin, no price path, and no bond bar in the way.
+- Three girls are wired end to end: Ines Marrow (Ember, Cinder Break), Wrenna Pike (Tide, Salt Sweep), Sable Vane (Umbra, Nightglass). The family decides the effect, so a new girl needs no new code. Verdant, Gale and Radiant say FINAL NOT WIRED.
+- The first charge source read the bond rise; Play showed a maxed bond stops the bar (68% after ten cuts), so charge now reads the two world events: `Spent` on a seam and `HG_Fled` on a creature, within 24 studs of a player.
+- Play, BETA v400: Ember charge 0 -> 100 after 9 seam breaks, fire left 2 seams at `MineStr` = `Hits` 3; Tide lifted the nearest core Grade 1 -> 2; Umbra set `HG_Revealed` on 3 seams. Cinematic 3.50 s (Ember), 3.50 s (Tide), 3.54 s (Umbra), `HG_CinemaEnd` done, camera Custom before and after. Bar 296 x 44, text 12. The move's own cost is 0.01 ms a frame; the whole frame read 67 ms in this loaded Studio session and 17 ms in an earlier one, which says more about the emulator than the move.
+- Saved through the gate: 21,045 parts either side, 0 added, removed, moved or resized, SAVE ACK. Not published. The lock is free. One `screen_capture` came back as an aerial of Wellmouth with no HUD (`captures/p148/bar.jpg`).
+- What broke: a bare `AncestryChanged` link cut a good move to 0.88 s, so it is gone and the reason is recorded in `HG_CinemaEnd`; the Studio tunnel dropped once (HTTP 530) and needed a stop and start; `GirlCards` and `VillageCavern` in the place are newer than the repo, so neither was pushed and `UltimateBoot` starts the carrier instead.
+- 40 girls still need wiring in effect, and the bar does not yet hide when the bag opens.
+
 ### [2026-13] FROM: BUFFY - claim holds, pass 147, `bc433c0`, BETA v396 (save gate, no publish)
 
 - The 3.90 seam break is fixed. `SeamWalk` chooses: the wanted step, a slide along the seam either way, a step away, the clearest of eight directions, and only then a hold (`HG_Held`). After the walk, the area pull and a call hop, `SeamWalk.pullOut` walks any body out to 4.00.
