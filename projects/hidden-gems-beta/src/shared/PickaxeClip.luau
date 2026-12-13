@@ -59,13 +59,20 @@ local function deg(x: number, axis: string): CFrame
 end
 
 -- One row per key: frame, and the pitch of each joint in degrees.
--- Signs measured in Play on pass 140: +74 on the shoulder lifts the hand to 2.22 studs over the torso, -84
--- drops it below the hips. The blade must rise over the shoulder at the chamber and come down at the seam.
+-- Pass 156, measured in Play with the tool in hand and the joint's rest pose as the base (ahead = dot with
+-- the root's LookVector, up = over the root):
+--   old table {74, 18, -7} / {-84, -5, 9} / {-92, -5, 9} put the blade 2.38 studs AHEAD and 2.77 up at the
+--   chamber, then 3.18 studs BEHIND at the contact: the strike travelled backwards, which is what the owner
+--   felt in his hands. Flipping the signs alone measured worse (contact 2.46 behind, 2.53 up), because the
+--   shoulder's pitch axis runs up-and-forward against down-and-back: no sign makes it reach forward and down.
+--   The table below is the one that does, read the same way: chamber 1.15 ahead and 3.88 up (the pick cocked
+--   overhead), contact 1.51 ahead and 2.24 down (the pick in front, at the ground), follow 0.83 ahead and
+--   2.58 down. The blade travels overhead -> down in front.
 PickaxeClip.KEYS = {
 	{ frame = 0, RightShoulder = 0, RightElbow = 0, Waist = 0 },
-	{ frame = 4, RightShoulder = 74, RightElbow = 18, Waist = -7 },
-	{ frame = 7, RightShoulder = -84, RightElbow = -5, Waist = 9 },
-	{ frame = 12, RightShoulder = -92, RightElbow = -5, Waist = 9 },
+	{ frame = 4, RightShoulder = 120, RightElbow = 0, Waist = -7 },
+	{ frame = 7, RightShoulder = 0, RightElbow = -5, Waist = 9 },
+	{ frame = 12, RightShoulder = -12, RightElbow = -5, Waist = 9 },
 	{ frame = 20, RightShoulder = 0, RightElbow = 0, Waist = 0 },
 }
 

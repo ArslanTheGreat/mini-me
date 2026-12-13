@@ -18,6 +18,7 @@ SHARED = "ReplicatedStorage.Shared"
 
 FILES = [
     ("shared/Pickaxe.luau", f"{SHARED}.Pickaxe"),
+    ("shared/PickaxeClip.luau", f"{SHARED}.PickaxeClip"),
     ("shared/Tools.luau", f"{SHARED}.Tools"),
     ("shared/LocomotionSet.luau", f"{SHARED}.LocomotionSet"),
     ("client/Locomotion.luau", f"{CLIENT}.Locomotion"),

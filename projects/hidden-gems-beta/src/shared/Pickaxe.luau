@@ -22,15 +22,20 @@
 --   A Tool is held by a weld. This one is held by a `Motor6D` instead, Part0 the right hand and Part1 the
 --   Handle, installed by `Pickaxe.grip` when the tool reaches the hand: the engine's `RightGrip` weld is
 --   destroyed first, so nothing fights the joint.
---     C1 - the point on the handle the fist closes on, read from the mesh: the butt end is half the length
---          back from the mesh centre, and the fist sits 0.10 m up from the butt on a 0.857 m tool, which is
---          11.67% of the length, so C1 = Vector3(-0.3833 * Size.X, 0, 0).
---     C0 - the turn from the hand's frame to the handle's. Measured in Play on this place's R15 rig, with the
---          tool in hand (13 Dec 2026): the hand's X points to the character's right, its +Y points backward and
---          its +Z points down, so world up is the hand's -Z. The mesh runs its handle along +X with the head at
---          +X and the two tips along ±Z. So the handle's +X goes to the hand's -Z (the head above the fist) and
---          its ±Z (the head's tips) to the hand's ±Y (one tip forward, one back, in the swing's plane).
---   Nothing is placed by eye: both offsets are printed when the tool is gripped.
+--     C1 - the point on the handle the fist closes on, read from the mesh: the fist sits 0.10 m up from the
+--          butt on a 0.857 m tool, which is 11.67% of the length, so C1 = Vector3(+0.3833 * Size.X, 0, 0).
+--          Pass 156: the sign is +, not -, because the placed MeshPart carries the head at -X. Measured in
+--          Play with a red ball welded at +Size.X/2 and a blue one at -Size.X/2: the blue ball sits against the
+--          wide steel head and the red ball at the narrow butt (`captures/p155/grip-zoom.png`). The GLB itself
+--          has the head at +X, so the import turned the mesh about the vertical axis; the size cannot show it.
+--     C0 - the turn from the hand's frame to the handle's. The head is at the handle's -X and the two tips run
+--          along ±Z. The head must stand along the hand's long axis, away from the wrist: the handle's -X to the
+--          hand's +Y, so its +X (the butt) to the hand's -Y, and its ±Z (the head's tips) to the hand's ±Z.
+--   Pass 156, measured in Play at the rest pose with four candidate frames, each read as the head end's offset
+--   from the fist: the old frame gave 2.91 studs AHEAD and 0 up, so the pick lay forward and level - which is
+--   what the owner was holding; the same frame with Y flipped gave 2.91 DOWN; the frame below gives 2.91 UP and
+--   0 ahead, so the head stands out of the fist. The head is always 2.91 studs from the fist, 0.10 m in from
+--   the butt, and both offsets are printed when the tool is gripped.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ContentProvider = game:GetService("ContentProvider")
@@ -47,11 +52,12 @@ Pickaxe.GRIP_FROM_CENTRE = 0.5 - (Pickaxe.GRIP_FROM_BUTT_M / Pickaxe.MESH_LENGTH
 -- The hand's frame, measured in Play with the tool in hand: X right across the palm, +Y backward, +Z down
 -- (world up dot hand Y was 0.032, arm Y 0.199, so nothing in the fist points up). World up is the hand's -Z,
 -- which is where the handle's +X goes. The columns below are the handle's X, Y and Z in the hand's frame.
-local HAND_TO_HANDLE = CFrame.fromMatrix(Vector3.zero, Vector3.new(0, 0, -1), Vector3.new(-1, 0, 0), Vector3.new(0, 1, 0))
+local HAND_TO_HANDLE = CFrame.fromMatrix(Vector3.zero, Vector3.new(0, -1, 0), Vector3.new(1, 0, 0), Vector3.new(0, 0, 1))
 
 function Pickaxe.gripFrames(handle)
 	local size = handle.Size
-	local c1 = CFrame.new(-Pickaxe.GRIP_FROM_CENTRE * size.X, 0, 0)
+	-- +X is the butt in the placed mesh, so the fist closes there and the head (-X) stands up out of it
+	local c1 = CFrame.new(Pickaxe.GRIP_FROM_CENTRE * size.X, 0, 0)
 	return HAND_TO_HANDLE, c1
 end
 

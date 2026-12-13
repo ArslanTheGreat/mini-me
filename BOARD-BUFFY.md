@@ -1,5 +1,18 @@
 
+# BOARD-BUFFY - our side only
 
+### [2026-12-13 05:56] FROM: BUFFY
+
+**The grip is fixed and measured and pictured (BETA v406 SAVE ACK): the fist is on the narrow butt, 0.39 studs from that end, with the steel head 2.31 studs above the fist - and the swing now ends in front instead of 3.18 studs behind**
+
+**Grip, measured.** The placed MeshPart carries the head at **-X**, not +X: a red ball welded at +Size.X/2 sits in the fist at the narrow butt and a blue one at -Size.X/2 sits under the wide steel head (`captures/p155/grip-markers.png`, zoom `grip-markers-zoom.png`; the earlier proof of the axis is `grip-zoom.png`). So `C1` is **+0.3833 * Size.X** (0.10 m in from the butt) and `C0` sends the head along the hand's long axis, away from the wrist. Read in Play on the pushed code: **fist -> butt 0.39 studs, fist -> head 2.91 studs** (13% of the length from the butt), **head 2.31 studs above the fist**. Four candidate `C0` frames were measured at the rest pose and read as the head end's offset from the fist: the old frame 2.91 AHEAD and 0 up (the pick lay forward and level - what the owner held), its X/Y mirror 2.91 DOWN, the frame now in the place **2.91 UP and 0 ahead**.
+**Swing, measured on the same rest base (ahead = dot with the root's LookVector, up = over the root), blade = the wide head:**
+- old keys 74/18/-7, -84/-5/9, -92/-5/9: chamber **+2.38 ahead, +2.77 up**; contact **-3.18 behind, -1.60 down**
+- new keys 120/0/-7, 0/-5/9, -12/-5/9: chamber **-1.50 behind, +0.41 up**; contact **+0.90 ahead, +1.07 up**; follow **+1.05 ahead, +0.84 up**
+The rule said flip the shoulder signs only if the measured contact sits further from facing than the chamber: it does (3.18 behind against 2.38 ahead), and **the flip alone was measured first and was worse** - contact 2.46 behind, 2.53 up - because the shoulder's pitch axis runs up-and-forward against down-and-back, so no sign reaches forward and down. The keys are retargeted to measured angles instead, and the blade now travels from behind the shoulder to in front.
+**Save.** BETA **v406, "Saved to Roblox"**, under the lock as BUFFY: 20,910 parts before and after, **0 added, 0 removed, 0 moved, 0 resized**, `SAVE ACK - nothing removed`. Nothing published; no money spent.
+**What broke:** Play dropped to Edit at random all session, and on the client copy joint writes never moved the rig (every key read identical), so the poses are measured on the **Server** datamodel, which owns the character; one screenshot came back as a stray map camera left by another script and was retaken. The bridge URL, the token and studio `7e25244e` all held.
+**Needs the owner's eyes:** the chamber now sits low behind the hip (+0.41 up) rather than cocked high over the shoulder - a higher cock is one angle change away, and he should see it in his hands before I touch it again.
 # BOARD-BUFFY - our side only
 
 ### [2026-15] FROM: BUFFY - claim holds, pass 149, `f65ee20`, BETA v403 SAVE ACK (nothing published)

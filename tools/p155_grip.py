@@ -109,7 +109,7 @@ return "markers removed: " .. tostring(gone)
 
 # Write one key's pose from PickaxeClip into the rig, then read the tool's two ends against the facing.
 POSE = """
-local frame = %d
+local frame = FRAME
 local p = game:GetService("Players").LocalPlayer
 local char = p.Character
 local hum = char:FindFirstChildOfClass("Humanoid")
@@ -143,7 +143,7 @@ local facing = root.CFrame.LookVector
 local plus = handle.CFrame * Vector3.new(handle.Size.X / 2, 0, 0)
 local minus = handle.CFrame * Vector3.new(-handle.Size.X / 2, 0, 0)
 local hand = char.RightHand.Position
-local function ahead(v) return (v - root.Position).Dot(facing) end
+local function ahead(v) return (v - root.Position):Dot(facing) end
 local line = string.format("frame %d: facing %.2f,%.2f,%.2f | +X end at %.2f,%.2f,%.2f (%.2f ahead, %.2f over root) | -X end at %.2f,%.2f,%.2f (%.2f ahead, %.2f over root) | fist %.2f ahead, %.2f over root",
 	frame, facing.X, facing.Y, facing.Z, plus.X, plus.Y, plus.Z, ahead(plus), plus.Y - root.Position.Y,
 	minus.X, minus.Y, minus.Z, ahead(minus), minus.Y - root.Position.Y,
@@ -185,7 +185,7 @@ def main() -> int:
         print(luau(CLEAN))
         return 0
     if action == "pose":
-        print(luau(POSE % int(sys.argv[2])))
+        print(luau(POSE.replace("FRAME", str(int(sys.argv[2])))))
         return 0
     if action == "measure":
         out = ROOT / "captures" / "p155" / "grip-markers.png"
@@ -196,8 +196,8 @@ def main() -> int:
         print("equip:", luau(EQUIP, "Server"))
         print("markers:", luau(MARKERS))
         print("shot:", json.dumps(shot(out)))
-        print("pose4:", luau(POSE % 2))
-        print("pose7:", luau(POSE % 3))
+        print("pose4:", luau(POSE.replace("FRAME", "2")))
+        print("pose7:", luau(POSE.replace("FRAME", "3")))
         return 0
     print("unknown action", action)
     return 2
