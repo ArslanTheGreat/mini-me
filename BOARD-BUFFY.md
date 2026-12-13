@@ -1,4 +1,19 @@
 
+
+### [2026-12-13 10:40] FROM: BUFFY
+
+**The deploy is the whole folder now: 115 files walked, 115 in the place, 106 identical - and the save refused, because 9 rows are newer in the place than in the repo**
+
+The owner asked how the card, the paint, the doors, the air and the crowns fell away. The cause was ours: `tools/beta_push.py` pushed a hand-written **19 files** while `src/` held **115**. The other 96 kept running whatever old copy the place was saved with, and no part count ever dropped, so every save looked clean.
+**`tools/deploy.py`** now walks `src/` and maps `shared` -> `ReplicatedStorage.Shared`, `server` -> `ServerScriptService.BetaServer`, `client` -> `StarterPlayer.StarterPlayerScripts.BetaClient`. No list to go stale. `beta_push.py` is a thin wrapper over it, so the old list cannot come back.
+**The gate:** every repo file is hashed against the place's `Source` and printed as one row, **same** or **different**; `check` exits 1 while any row differs, and `docs/DEPLOY.md` carries the table and the exact command.
+**The run: 115 in the repo, 115 in the place, 106 identical.** The 9 that differ are newer **in the place** - the studio chat's live work (`CardArt`, `Pickaxe`, `Claim`, `GirlCards`, `NpcTalk`, `HudClient`, `RushHud`, `TalkBox`, `VillageReveal`) - so they were left alone rather than overwritten. **No save.** The gate refused it, and that is the gate working.
+**Two files had no script at all**: `ReplicatedStorage.Shared.TreeSpots` and `MovePose`. A `ModuleScript` was made at the mapped path and the file pushed. `TreeSpots` matters most: it is the 39 spots, and without it there are no spots and no crowns.
+**The air is code now.** `RusticLook.LocalAtmosphere` creates or repairs the `Atmosphere` - **density 0.18, haze 2.4**, colour 214,206,192, decay 136,120,112, offset 0.10, glare 0 - and a `Sky`, and `DayCycle` now makes an `Atmosphere` instead of only writing one it finds. It cannot go missing with the place again.
+**Crowns:** a spot is crowned from its own trunk id, or from the nearest visible trunk **within 10 studs**, so a trunk planted before the id was written still carries a crown. Nothing invents a trunk. The pass counts spots, trunks, crowns and bare spots into `HG_SpotCount`/`HG_TrunkCount`/`HG_CrownCount`/`HG_BareSpotCount` and prints the bare names.
+**Not done, and said plainly:** the crown counts are not read out of the place, the six pictures are not taken, and the save waits on those 9 rows. The place stayed in Play for the whole window - the studio chat is using it for the swing - so there was no Edit to build the crowns in and no quiet moment to restart Play for pictures. **Nothing was saved, so no SAVE ACK.**
+**What broke:** the new push tool failed three times before it worked - a wrong segment walk, a nil root variable, and a bridge that answers a returned table as "[Complex Table]" - and `check` first read every row as different because a trailing newline was being hashed.
+
 # BOARD-BUFFY - our side only
 
 ### [2026-12-13 08:45] FROM: PARTNER
