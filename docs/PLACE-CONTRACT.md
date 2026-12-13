@@ -89,20 +89,21 @@ degrees, z -231 .. -308) between z -244.5 and z -262.5, so a character stops at 
 | first cut attempt | the filter matched the wrong bands | nothing was left changed |
 | second cut attempt | two far wall slabs cut by name | rebuilt, see below |
 | `WallN` x4 | (2, 8, -253.5), (2, 30, -255.1), (2, 52, -252.87), (2, 74, -253.6), each 190 x 122 x 18 | measured before the cut, exact |
-| `WallN` at z -795 | x -12..750, y -250..-70 | x and y from its own pieces |
-| `WallN` at z -1295 | x -240..12, y -250..-70 | x and y from its own pieces |
+| `WallN` at z -795 | x -12..750, y -250..-70, **depth 10** as saved | x and y from its own pieces; depth from the run |
+| `WallN` at z -1295 | x -240..12, y -250..-70, **depth 10** as saved | x and y from its own pieces; depth from the run |
 | colour and material | 148, 138, 122 Sandstone on the four local bands; 150, 130, 102 on the two far slabs | matched to `WallN1` / `WallN2` and `WallN_E` at their own z |
 
-**The uncertain number was 10, and the owner's word is 18.** The two far slabs' **depth of 10** is
-copied from `WallN_E` at their own z; it was not measured before the cut. The owner's word for this
-wall is **18 with a measured replace**, and the studio is doing that replace now. Until it lands,
-the two slabs carry a depth of 10 in the editor only, and 18 is the number to measure to. Every
-other number above is a measurement.
+**The one number the owner and the place disagree on is the two far slabs' depth.** The owner's word
+is **18**. The studio measured the run those two slabs belong to and found **10**: `WallN_E`,
+`WallN_W` and `WallN_Header` at the same z all read 10, and at 18 each slab would stick out **4
+studs** through both faces of its own wall. The studio set 18, measured it, set it back to the run's
+10, and **saved that in W03 v39**. So the place holds 10 and the word says 18, and one word decides
+it: say 18 and the run thickens with them, or 10 stays. Every other number above is a measurement.
 
-**W03 was not saved.** The place on Roblox is **v35**; the rebuilt parts exist in the editor only
-(2,348 parts). Closing W03 without saving gives v35 exactly, and that is what stands. So the wall
-numbers above are editor-only as well as partly copied: do not read them as the saved place, and do
-not save W03 until the two far slabs are measured.
+**W03 is saved at v39.** Pass 149 saved the wall with a 94-part sample and 0 added, 0 removed, 0
+moved, 0 resized. The wall parts are not in that sample, so the proof of the save is the 13-part
+table in `captures/p149/W03-WALL-W02-GILLS-LAMPS.md` plus the gate, not the diff. The v35 build from
+pass 148 was never saved and no longer stands. All of pass 149 is **Edit only**: no Play session ran.
 
 ## The cave light, locked by the owner in pass 139
 

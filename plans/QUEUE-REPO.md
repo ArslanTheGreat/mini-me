@@ -94,6 +94,14 @@ this file does not copy them. This side does not edit `src`: the build side owns
   with no assertion loosened and no test silenced.
 - The state page for 13 Dec with v381, v31, W03 at v35 and its uncertainty, pass 145's numbers from
   the board, and 3 red tests each named with whose they are.
+- The heading check, honest about history: it starts at 13 Dec 03:06, and the eight 12 Dec misses sit
+  in a closed, dated list that a test holds true.
+- The UI contract with a `state` column, all 16 rows `locked` and green once the build side's shared
+  `CloseButton` and screen-clamped bag landed.
+- A five-line `docs/START-HERE.md`, so a new reader knows `src` is ours, the place is Boofy's and the
+  day page is the one link to what is true.
+- Pass 149 on the board and in the page: W03 v39 and W02 v32, and the two far wall slabs' depth as
+  the one number the owner's word and the place disagree on - 18 against the measured 10.
 
 ## NOW
 

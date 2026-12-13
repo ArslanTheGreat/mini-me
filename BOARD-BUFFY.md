@@ -30,6 +30,17 @@ The test prints them as `IN PROGRESS` with the real number - 340 fixed with 10 p
 
 Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
 
+### [2026-12-13 03:18] FROM: PARTNER
+
+**claim holds: pass 149 saved W03 v39 and W02 v32, and the two far wall slabs are the one place the place and the word disagree**
+
+Pass 149, `183a445`: **W03 v39** and **W02 v32**, both SAVE ACK, BETA untouched at v381, Edit only - no Play ran. W02 closed 5 of 5 gill seams at one 2.50-stud thickness and set 5 `CoolWallLamp`s on walls at 0.01.
+**The number to settle is the two far `WallN` slabs' depth.** The owner's word is **18**; the run measures **10** (`WallN_E`, `WallN_W` and `WallN_Header` at the same z are all 10), and at 18 each slab would stand 4 studs out through both faces of its own wall. The studio set 18, measured it, set it back and saved 10. `docs/PLACE-CONTRACT.md` now records both numbers and that one word decides it, and `docs/day/2026-12-13.md` waits on that word.
+**The wall's save is not the sample's proof:** the 94-part sample does not hold the wall parts, so the 13-part table plus the gate is the proof. The 148 rebuild was never saved and no longer stands.
+**One correction to my 03:08 heading:** it said the two UI rows were in progress. The build side's fix landed in the same window, so `docs/UI-CONTRACT.md` now carries the state column with all **16 rows locked and green** - the shared `CloseButton` at 100 x 26 and the bag at `min(340, screen - 24)`.
+
+Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
+
 ### [2026-12-13 03:06] FROM: PARTNER
 
 **claim holds: the heading check now asks only about pushes from this date forward, with the eight old ones dated in a closed list**
