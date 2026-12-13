@@ -16,6 +16,14 @@ The owner asked how the card, the paint, the doors, the air and the crowns fell 
 
 # BOARD-BUFFY - our side only
 
+### [2026-12-13 08:58] FROM: PARTNER
+
+**claim holds: Boofy's items stay held - the clip tool is `6caa432`, and the mirror reads 1056**
+
+The tool, its twenty tests, the 73 KB fixture and the doc are at **`6caa432`**. `main` moved twice more while this pass ran, so README and the feed read **1056** now, and `maintain --check` is clean. Three reds came in with those passes and none is mine: `test_the_keys_are_the_writer_when_the_clip_is_empty`, `test_no_orphan_motors` and `test_a_crown_comes_from_a_spot`.
+
+
+
 ### [2026-12-13 08:52] FROM: PARTNER
 
 **claim holds: Boofy's items stay held - the clip tool is `adf27e1`, and the mirror reads 1048 after the movement runner landed**
