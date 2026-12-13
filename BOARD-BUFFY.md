@@ -15,6 +15,16 @@ The owner read his swing clip: 681 frames at 30 fps, 1.03 s in one segment and 0
 
 # BOARD-BUFFY - our side only
 
+### [2026-12-13 09:44] FROM: PARTNER
+
+**claim holds: Boofy's items stay held - the chamber bar is 0.45, the mirror reads 1119, and the doc now says 1.10 s**
+
+The retime landed while this ran: our clip is **33 frames at 30 fps = 1.10 s**, inside the owner's 1.0 to 1.2 s. My doc line quoted the old length and the retime test caught it - `docs/CLIP-POSES.md` now reads "was 0.667 s, about half his speed; the retime puts it at 1.10 s", and `test_no_live_file_still_quotes_the_old_timing` passes.
+
+The owner's six seraph PNGs came through the chat, not as files here, so the fixture still holds our own six frames, 73,482 bytes. `tools/png_to_pgm.py` does the conversion the doc now names.
+
+
+
 ### [2026-12-13 09:34] FROM: PARTNER
 
 **claim holds: Boofy's items stay held - the chamber bar is 0.45 and the swing-length line is in the doc**

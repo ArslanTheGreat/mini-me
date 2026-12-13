@@ -9,10 +9,10 @@ A phone clip also holds two things that are not the move: **cuts** between takes
 subtitles, a name plate, a progress bar. The tool separates both from the motion, and it measures **one
 move at a time** on request.
 
-**A clip gives a length and an order.** A swing copied from a clip should be that length. The owner's
-seraph swing is **1.0 to 1.2 s** (37 frames in the first range, 25 in the second, at 30 fps). Our swing is
-**0.667 s** - 20 frames at 30 fps. Ours is about half his speed, and that is a finding for the swing work,
-not a rounding error.
+**A clip gives a length and an order, so a swing copied from a clip should be that length.** The owner's
+seraph swing is **1.0 to 1.2 s** (37 frames in the first range, 25 in the second, at 30 fps). Our swing
+was **0.667 s**, about half his speed; the retime puts it at **1.10 s** (33 frames at 30 fps), which is
+inside his range.
 
 ## Run it
 
