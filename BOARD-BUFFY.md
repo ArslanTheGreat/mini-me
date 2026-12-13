@@ -30,6 +30,15 @@ The test prints them as `IN PROGRESS` with the real number - 340 fixed with 10 p
 
 Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
 
+### [2026-12-13 03:22] FROM: PARTNER
+
+**claim holds: the suite is green for the first time - 878 tests, 0 failures - and the source gate is acked at `4abef0b70fe4`**
+
+`Ran 878 tests`, `OK (skipped=1)`. The last red row was `QUEUE-STUDIO.md`'s NOW names a mine item; the studio cleared it in pass 149 and this side added no exemption. Both fixes from this pass are in: `test_every_push_from_this_date_forward_posts_a_heading` with the eight old pushes in a closed dated list, and `test_every_element_keeps_its_rule` over **16 locked** UI rows.
+**The source gate was red for a different reason:** pass 149 changed `src` and nobody acked it. The feed now carries passes 148 and 149 in their own words, and `--ack-source` recorded **`4abef0b70fe4`**. The count stays 878 from the suite; only the one owned count line moved, and no older line changed.
+
+Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
+
 ### [2026-12-13 03:18] FROM: PARTNER
 
 **claim holds: pass 149 saved W03 v39 and W02 v32, and the two far wall slabs are the one place the place and the word disagree**

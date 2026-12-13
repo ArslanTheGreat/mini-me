@@ -7,6 +7,10 @@
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
+      "title": "Pass 148 and 149: the cutting house on the street, one shared close button, and W03's wall saved",
+      "detail": "The cutting house moved 0.6 west to x 4147.4 and now sits on the street: plinth bottom 0.030 against StreetFloor 0.030, gap 0.000, 0 cuts into SideWall, BackWall, CornerPost and Foundation, bench step 1.650, and a Play walk of 163.4 studs with 0 stalls; BETA v381, SAVE ACK. The owner's UI rule is built: one shared CloseButton.luau at 100 x 26 on every panel, and the bag width is min(340, screenWidth - 24), so 296 at a 320 px screen, read through HudLayout.bagWidth at 320 and 760. Pass 149 saved W03 v39 and W02 v32, both SAVE ACK, BETA untouched: the four WallN bands are back at their measured geometry and the two far slabs at the run's measured depth of 10, while the owner's word is 18 - at 18 each slab would stand 4 studs out through both faces of its own wall, so one word decides it. W02 closed 5 of 5 gill seams at one 2.50-stud thickness and set 5 CoolWallLamps on walls at 0.01. Pass 149 is Edit only: no Play session ran, and the wall parts are not in the 94-part save sample."
+    },
+    {
       "title": "Pass 148 and pass 149: the cutting house closed on the street, W03's way up already built, and W02's gills, lamps and wall saved",
       "detail": "BETA v381, SAVE ACK: the cutting house moved 0.6 west to x 4147.4 in the place's own ServerScriptService.BetaServer.CuttingHouse copy (seat rays at 4147.4, the +2.0 deck fudge out, the Find * NPC pads excluded), plinth 4144.80..4150.00, bottom 0.030 against StreetFloor 0.030, gap 0.000, 5 of 5 probes on the street, 0 cuts where x 4148 cut 4, bench top 1.680, step 1.650, four seams unchanged; Play with the real character runs at WalkSpeed 18, 163.4 studs to the house with 0 route stalls and steps +1.61 onto the bench. W03 v39, SAVE ACK: the plaza stair is W03's way up - 31.0 studs climbed both ways, 302 studs walked, risers about 1.21, lowest headroom 4.60, 0 falls - so nothing was built there; the deep shaft behind WallN stays sealed by the owner's call, and the four WallN bands damaged by an earlier doorway attempt are rebuilt at their measured geometry while the two far slabs sit at their run's measured depth of 10. W02 v32, SAVE ACK: one gill thickness of 2.50 closed 5 of 5 seams (0 left, 25 gills clean), five CoolWallLamps moved 4.18 to 13.99 studs onto their nearest wall face at 0.01 with three turned 90 degrees, and the two architraves read clear of any roof so 0 parts were lowered. No Play session ran this pass, so every W02 and W03 number is Edit only."
     },
@@ -800,6 +804,6 @@
     "Pass 135: the vault preset was not read with a player inside it. The character placed on the vault floor at (4360,-116,1140) died and respawned on the plaza in under 0.3 s, so the vault numbers are source only (clock 19.0, brightness 1.1, fog 12..90).",
     "Pass 135: two players at once were not observed (this VM runs one). They cannot differ because Lighting is one server object with no client writers left, but a second client was not seen."
   ],
-  "source_hash": "0f1b927bb2f6ff31e2581db5420edd7593b892577e8fb135113e323f059252ba",
-  "content_hash": "1127c825ffaef2f27069049a93c1a7a093e4de5c38b06077412b1b79a27f4bbe"
+  "source_hash": "4abef0b70fe44a2d078bfa99218a17560a89540f096faba956fe29b8c75122c1",
+  "content_hash": "6fd11c39636e7e227dd837dd9192a80dbdd6a9fdfdcbb110d13595f5107c51ed"
 }
