@@ -45,6 +45,39 @@ anything.
 **No save was made.** The gate said 9 rows differ, so the save was refused, as it must be. Those nine come back into
 line when the studio chat pushes its work to `main` and this tool is run again.
 
+## The nine scripts that are newer in the place than in the repo
+
+These nine exist in the place as **later work that is not yet in the repo**. They are the reason the gate refuses the
+save. **Never push over them**: a push from the repo would put an older copy back over live work. They come into line
+when the chat that owns them pushes its work to `main`, and then the gate can pass.
+
+| file | place path | what it does |
+| --- | --- | --- |
+| `src/shared/CardArt.luau` | `ReplicatedStorage.Shared.CardArt` | the gem girl card's art: the plate, the colours and the name lettering the card shows |
+| `src/shared/Pickaxe.luau` | `ReplicatedStorage.Shared.Pickaxe` | the pickaxe tool: its parts, the grip joint that holds it in the fist, and the head-to-butt direction |
+| `src/server/Claim.luau` | `ServerScriptService.BetaServer.Claim` | the first-claim panel on the board: which claim is open, who holds it, and when it pays |
+| `src/server/GirlCards.luau` | `ServerScriptService.BetaServer.GirlCards` | the server side of the gem girl cards: what a card is worth and what a pull gives |
+| `src/server/NpcTalk.luau` | `ServerScriptService.BetaServer.NpcTalk` | the talk box's server side: what an NPC says, in which order, and what a line unlocks |
+| `src/client/HudClient.luau` | `StarterPlayer.StarterPlayerScripts.BetaClient.HudClient` | the HUD wiring on the screen: which panel is up, and what a button does |
+| `src/client/RushHud.luau` | `StarterPlayer.StarterPlayerScripts.BetaClient.RushHud` | the seam-rush HUD: the bar, the timer and the break count while a rush runs |
+| `src/client/TalkBox.luau` | `StarterPlayer.StarterPlayerScripts.BetaClient.TalkBox` | the talk box on the screen: the plate, the portrait and the line being typed |
+| `src/client/VillageReveal.luau` | `StarterPlayer.StarterPlayerScripts.BetaClient.VillageReveal` | the village reveal: the camera move and the fade the first time a player sees the town |
+
+The check prints these rows as `different`, and `tools/finish_repair.py` stops on them before it writes anything.
+
+## The finishing window
+
+One command, one pass, no judgement calls:
+
+```
+python3 tools/finish_repair.py
+```
+
+It checks every hash first and stops on any difference; then makes the air and the crowns in Edit and prints the five
+counts; then plays, stands at six fixed cameras it carries in the file, and takes six pictures; then locks, snapshots,
+saves, snapshots again, diffs and gates. It refuses to start while `SAVE-LOCK.md` names another holder, and it never
+publishes. A diff that removes, moves or resizes anything does not get the success line.
+
 ## Why the gate is a hash and not a count
 
 Part counts never dropped through any of this: the place kept its parts and lost its behaviour, because 96 files
