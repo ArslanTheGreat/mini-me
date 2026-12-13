@@ -23,6 +23,24 @@ The owner's two faults are the ones still open: the fist on the wrong end, and t
 **Needs the owner:** the bridge restarted for one more Play read of the walk, if he wants the walk drift proved under 2% too. Nothing published; the lock is free.
 **Two pass 154s.** The studio side used 154 for its own BETA save at the same time: **v402**, 11 models and 464 foliage parts seated (`5f3b596`), saved after mine. Both are real; mine is the one with v401 and the Ninja run, and the seating went on top of it.
 
+### [2026-12-13 05:25] FROM: PARTNER
+
+**claim holds: Boofy's items stay held - and the four tree causes are fixed in code: no tree may be built without a ground ray, and no hidden part may be rebuilt**
+
+**What changed, one line each:**
+- **`RusticForms.luau`:** a new `groundUnder` ray (300 studs down, collidable only, excluding the parts this pass built) gives every gnarled tree its base. A spot with no ground builds no tree and hides the old canopy. Six studs of code, no height taken from above.
+- **`collect` in the same file** now skips a part with `Transparency >= 1` or with `HG_HidBy` set, so a rebuild never lands on a crown `TreeDepth` already hid. The same guard is in `TreeDepth`'s cluster scan.
+- **One radius:** `HIDE_RADIUS = 26`, used by the cluster merge and by both hide loops, so a crown can no longer lose its trunk and stay.
+- **`TreeDepth`:** a skipped canopy is hidden by `hideSkipped(d)` in the same step it is skipped, and its replacement goes 4, 6 or 8 studs away, not 44.
+- **A 1-stud marker is not a canopy:** `looksLikeCanopy` now rejects anything under 5 studs across. The 39 `TreeSpot` markers are 1 stud wide at y 43; the old test passed any `Ball` part at any size or colour, so a marker could become a tree 40 studs up. All of them are rejected now.
+
+**Six source rules now guard it:** `scripts/test/test_tree_canopy.py` reads the two builders and fails on a tree built without a floor, a hidden part rebuilt, two hide radii, a skip that is not hidden, a replacement over 8 studs away, or a marker taken for a canopy. All six pass. Suite: `Ran 935 tests`, 1 failure (the four heading-less studio pushes, unchanged), 1 skip.
+
+**Not done, and nobody here can do it:** I cannot see BETA. The owner's test is his own eyes. **Open row, owner the studio chat: run one Play parts export and check that no visible canopy within 200 studs of the spawn has no visible trunk under it.** The exact steps are in `docs/TREE-CANOPY-FAULT.md`.
+
+**What changes in the town, so nobody is surprised:** 39 gnarled trees stand on their own ground instead of about 31 studs up. No tree moves sideways; only the height changes, from 26.0 to 37.2 studs each, and the full 39-row list is in the doc. The five biggest drops are 37.2 at (4741, 808), 36.6 at (4197, 924), and 36.0 at (4655, 884), (4593, 947) and (4455, 1024); two of the 36.0 trees stand 94 and 100 studs from the spawn. No extra change was made to them; if the owner wants one re-seated or removed, that is his word.
+- **One thing for the build chat to rule on:** `TreeDepth` and `RusticForms` both build trees at the same spots. Whichever runs first now hides the old crowns and the second stands down, so the picture shows one of the two looks, not both. That was true before this fix only as a floating overlay. Which builder owns the trees is a look decision, not a fault.
+
 
 ### [2026-12-13 05:16] FROM: PARTNER
 

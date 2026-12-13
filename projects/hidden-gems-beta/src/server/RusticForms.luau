@@ -71,10 +71,14 @@ local function looksLikeCanopy(d)
 	if not d:IsA("BasePart") then
 		return false
 	end
+	local s = d.Size
+	-- a `TreeSpot` is a 1-stud marker, not a canopy. A marker made a tree float 40 studs up.
+	if math.max(s.X, s.Z) < 5 then
+		return false
+	end
 	if d:IsA("Part") and d.Shape == Enum.PartType.Ball then
 		return true
 	end
-	local s = d.Size
 	local round = math.abs(s.X - s.Z) < s.X * 0.45
 	return round and s.X > 5 and isGreen(d.Color)
 end
@@ -84,7 +88,9 @@ local groups = { "Foliage", "HG_Giant_Trees", "HG_TreeSpots" }
 local function collect(group)
 	local canopies, trunks, others = {}, {}, {}
 	for _, d in ipairs(group:GetDescendants()) do
-		if d:IsA("BasePart") then
+		-- a part TreeDepth or an earlier pass already hid is gone from the picture. Rebuilding on it
+		-- puts a second tree exactly where nothing can be seen.
+		if d:IsA("BasePart") and d.Transparency < 1 and not d:GetAttribute("HG_HidBy") then
 			if looksLikeCanopy(d) then
 				table.insert(canopies, d)
 			elseif d.Size.Y > d.Size.X * 2.2 and d.Size.X < 8 and isBark(d.Color) then
@@ -163,8 +169,33 @@ local function buildTree(centre, scale, dead, parent, s)
 	end
 end
 
+local HIDE_RADIUS = 26
+local SKY = 300
+
+-- The ground under a spot, or nil. Collidable only, so a leaf is not a floor, and never a part this
+-- pass built, so a tree cannot stand on the tree next to it.
+local function groundUnder(x, z, treeFolder)
+	local params = RaycastParams.new()
+	params.RespectCanCollide = true
+	params.IgnoreWater = true
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { treeFolder }
+	local hit = workspace:Raycast(Vector3.new(x, SKY, z), Vector3.new(0, -SKY * 2, 0), params)
+	if hit then
+		return hit.Position.Y
+	end
+	return nil
+end
+
+-- hide a part of the old look. Collision untouched, as every pass since 60 has done it.
+local function hide(part)
+	part.Transparency = 1
+	part.CastShadow = false
+	part:SetAttribute("HG_HidBy", "RusticForms")
+end
+
 function Forms.trees()
-	local rebuilt, hidden, treeParts = 0, 0, 0
+	local rebuilt, hidden, treeParts, noGround = 0, 0, 0, 0
 	local treeFolder = folder("Trees")
 	local handled = {}
 	for _, gname in ipairs(groups) do
@@ -174,7 +205,7 @@ function Forms.trees()
 			for _, canopy in ipairs(canopies) do
 				local done = false
 				for _, c in ipairs(handled) do
-					if (c - canopy.Position).Magnitude < 26 then
+					if (c - canopy.Position).Magnitude < HIDE_RADIUS then
 						done = true
 						break
 					end
@@ -184,22 +215,27 @@ function Forms.trees()
 					local s = seed(canopy.Position.X, canopy.Position.Z)
 					local big = (s % 13 == 0)
 					local dead = (s % 17 == 0)
-					local before = added
-					buildTree(canopy.Position - Vector3.new(0, canopy.Size.Y * 0.4, 0), big and 1.8 or 1.0, dead, treeFolder, s)
-					treeParts += added - before
-					rebuilt += 1
-					-- hide the lollipop and its straight trunk, collision untouched
+					-- the base is the ground under this spot, never a height taken from the old canopy
+					local floorY = groundUnder(canopy.Position.X, canopy.Position.Z, treeFolder)
+					if floorY then
+						local before = added
+						buildTree(Vector3.new(canopy.Position.X, floorY - 0.6, canopy.Position.Z), big and 1.8 or 1.0, dead, treeFolder, s)
+						treeParts += added - before
+						rebuilt += 1
+					else
+						noGround += 1
+					end
+					-- hide the lollipop and its straight trunk together, at one radius, so a crown can
+					-- never lose its trunk and stay in the picture
 					for _, c2 in ipairs(canopies) do
-						if (c2.Position - canopy.Position).Magnitude < 26 then
-							c2.Transparency = 1
-							c2.CastShadow = false
+						if (c2.Position - canopy.Position).Magnitude < HIDE_RADIUS then
+							hide(c2)
 							hidden += 1
 						end
 					end
 					for _, t in ipairs(trunks) do
-						if (t.Position - canopy.Position).Magnitude < 30 then
-							t.Transparency = 1
-							t.CastShadow = false
+						if (t.Position - canopy.Position).Magnitude < HIDE_RADIUS then
+							hide(t)
 							hidden += 1
 						end
 					end
@@ -207,7 +243,7 @@ function Forms.trees()
 			end
 		end
 	end
-	print(string.format("[Forms] trees: %d rebuilt gnarled, %d old canopy or trunk parts hidden, %d new parts", rebuilt, hidden, treeParts))
+	print(string.format("[Forms] trees: %d rebuilt gnarled, %d old canopy or trunk parts hidden, %d new parts, %d spots with no ground (hidden, no tree)", rebuilt, hidden, treeParts, noGround))
 	return rebuilt
 end
 

@@ -261,7 +261,8 @@ function TreeDepth.run()
 	local clusters = {}
 	for _, g in ipairs(groups) do
 		for _, d in ipairs(g:GetDescendants()) do
-			if canopyPart(d) and d.Parent ~= old then
+			-- a part another pass hid is not in the picture. Do not plant a tree under it.
+			if canopyPart(d) and d.Parent ~= old and d:GetAttribute("HG_HidBy") == nil then
 				local far = true
 				for _, u in ipairs(clusters) do
 					if (u.Position - d.Position).Magnitude < CLUSTER then
@@ -281,6 +282,14 @@ function TreeDepth.run()
 	local rows = {}
 	local skippedList = {}
 
+	-- A skipped canopy is not left behind. It is hidden in the same step its replacement is made,
+	-- so a spot with no ground cannot show a crown with no trunk under it.
+	local function hideSkipped(d)
+		d.Transparency = 1
+		d.CastShadow = false
+		d:SetAttribute("HG_HidBy", "TreeDepth")
+	end
+
 	local function plantAt(x, z, floor)
 		table.insert(used, Vector3.new(x, floor, z))
 		local seed = math.abs(math.floor(x * 31 + z * 17)) + 1
@@ -299,12 +308,14 @@ function TreeDepth.run()
 		local floor, hitPart = floorAt(x, z)
 		if not floor then
 			skipped.noFloor += 1
+			hideSkipped(d)
 			table.insert(skippedList, { part = d, why = "no floor" })
 			table.insert(rows, string.format("skip no floor at %.0f,%.0f (old canopy at y %.0f)", x, z, d.Position.Y))
 		else
 			local flat, spread = flatAt(x, z, floor)
 			if not flat then
 				skipped.notFlat += 1
+				hideSkipped(d)
 				table.insert(skippedList, { part = d, why = string.format("a %.0f stud slope", spread or 0) })
 				table.insert(rows, string.format("skip not flat at %.0f,%.0f: floor %.0f, spread %.1f", x, z, floor, spread or -1))
 			else
@@ -326,7 +337,8 @@ function TreeDepth.run()
 	-- a skipped cluster is replaced from a flat, open spot nearby, so the count stays 102
 	for _, entry in ipairs(skippedList) do
 		local d = entry.part
-		for _, radius in ipairs({ 8, 14, 20, 28, 36, 44 }) do
+		-- a replacement goes within a few studs of the skipped spot, not 44 away across the town
+		for _, radius in ipairs({ 4, 6, 8 }) do
 			if rebuilt >= LIMIT then
 				break
 			end
