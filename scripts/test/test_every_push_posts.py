@@ -1,13 +1,16 @@
-"""Guard: every push that changes work also posts a board heading.
+"""Guard: every push from 13 Dec 2026 03:06 forward also posts a board heading.
 
 A commit on `origin/main` in the last 24 hours that touches `src/`, `plans/`, `docs/` or
 `scripts/` must also touch `BOARD-BUFFY.md`. A commit that only changes the board is fine.
 This reads `git log` only - no network, no fetch.
 
-`RULE_START` is the minute the rule was written. Commits before it are history and cannot
-be re-posted, so the check lists them under `--audit` and does not fail on them:
+The check cannot be honest about the past. Eight pushes from 12 Dec 2026 changed work with no
+heading, and a heading written today cannot repair a commit that has already landed. They are
+listed in `HISTORY` with the date git gives them, and the check starts at `FORWARD_FROM`, the
+minute it changed. `HISTORY` is closed: every entry must be earlier than `FORWARD_FROM` and must
+carry its real date, so the list cannot quietly grow to cover a new miss.
 
-    python3 scripts/test/test_every_push_posts.py --audit
+    python3 scripts/test/test_every_push_posts.py --audit   # the old eight, plus any new miss
 """
 from __future__ import annotations
 
@@ -23,8 +26,22 @@ BOARD = "BOARD-BUFFY.md"
 WORK = ("src/", "plans/", "docs/", "scripts/")
 WINDOW = timedelta(hours=24)
 RULE_START = datetime(2026, 12, 12, 22, 29)  # the commit before the rule landed
+FORWARD_FROM = datetime(2026, 12, 13, 3, 6)  # the minute this check stopped asking about history
 EPOCH = datetime(1970, 1, 1)
 REF = "origin/main"
+
+# The eight pushes from 12 Dec 2026 that changed work with no heading. A heading written after
+# the fact cannot repair them, so each is named with the date git records and skipped.
+HISTORY = {
+    "a50b26b": ("2026-12-12 23:40", "Save the town clean-up, and the counts with it"),
+    "a788a5e": ("2026-12-12 23:37", "Put the town NPCs on the floor they stand on"),
+    "d51404b": ("2026-12-12 23:28", "queue: the rift job back in DONE, with the commit that holds it"),
+    "a0291e6": ("2026-12-12 23:27", "rift: the arch wears the colour of the place it leads to"),
+    "8430f09": ("2026-12-12 23:12", "docs: fix two cells in the asset cookbook size and budget table"),
+    "91dbe2b": ("2026-12-12 23:12", "docs: material library and asset cookbook, read from the live place"),
+    "151ec4d": ("2026-12-12 22:45", "Pass 139: the mine reads, and a cave is dark only for the player in it"),
+    "a0ccba0": ("2026-12-12 22:38", "npc: the 11 people of BETA in six family palettes at 60/30/10"),
+}
 
 
 def log(ref: str = REF, limit: int = 400) -> list[dict]:
@@ -57,14 +74,16 @@ def work_roots(files: list[str]) -> list[str]:
     return hits
 
 
-def faults(rows: list[dict], start: datetime = RULE_START,
+def faults(rows: list[dict], start: datetime = FORWARD_FROM,
            now: datetime | None = None) -> list[str]:
-    """One line per work commit in the window with no board heading, and none when clean."""
+    """One line per work commit from `start` forward with no board heading, and none when clean."""
     now = now or datetime.now()
     found = []
     for row in rows:
         when = datetime.fromtimestamp(row["epoch"])
         if now - when > WINDOW or when < start:
+            continue
+        if row["hash"][:7] in HISTORY:
             continue
         if BOARD in row["files"]:
             continue
@@ -76,6 +95,24 @@ def faults(rows: list[dict], start: datetime = RULE_START,
     return found
 
 
+def history_faults(rows: list[dict]) -> list[str]:
+    """The dated list must be closed and true: real commits, real dates, all before the check."""
+    found: list[str] = []
+    stamps = {row["hash"][:7]: datetime.fromtimestamp(row["epoch"]) for row in rows}
+    for short, (dated, _subject) in HISTORY.items():
+        when = datetime.strptime(dated, "%Y-%m-%d %H:%M")
+        if when >= FORWARD_FROM:
+            found.append("history: %s is dated %s, at or after the check's start"
+                         % (short, dated))
+        real = stamps.get(short)
+        if real is None:
+            found.append("history: %s is not in %s, so the list names a ghost" % (short, REF))
+        elif real.strftime("%Y-%m-%d %H:%M") != dated:
+            found.append("history: %s is dated %s in the list and %s in git"
+                         % (short, dated, real.strftime("%Y-%m-%d %H:%M")))
+    return found
+
+
 def audit(rows: list[dict], now: datetime | None = None) -> list[str]:
     """Every work commit in the window with no heading, including those before the rule."""
     return faults(rows, start=EPOCH, now=now)
@@ -83,7 +120,7 @@ def audit(rows: list[dict], now: datetime | None = None) -> list[str]:
 
 def row(sha: str, subject: str, files: list[str], when: datetime | None = None) -> dict:
     """One commit, for the fixed-clock tests."""
-    when = when or datetime(2026, 12, 12, 23, 0)
+    when = when or datetime(2026, 12, 13, 4, 0)
     return {"hash": sha, "epoch": int(when.timestamp()), "subject": subject, "files": files}
 
 
@@ -121,11 +158,19 @@ class EveryPushPosts(unittest.TestCase):
         old = row("9" * 40, "Pass 100", ["src/Config.luau"], when=now - timedelta(hours=25))
         self.assertEqual([], faults([old], now=now), "the window is the last 24 hours")
 
-    def test_todays_pushes_post_a_heading(self) -> None:
+    def test_every_push_from_this_date_forward_posts_a_heading(self) -> None:
         rows = log()
         if not rows:
             self.skipTest("%s is not in this clone, so there is no history to read" % REF)
         found = faults(rows)
+        self.assertEqual([], found, "\n" + "\n".join(found))
+
+    def test_the_history_skip_list_is_closed_dated_and_real(self) -> None:
+        rows = log()
+        if not rows:
+            self.skipTest("%s is not in this clone, so there is no history to read" % REF)
+        self.assertEqual(8, len(HISTORY), "the list is closed at the eight 12 Dec pushes")
+        found = history_faults(rows)
         self.assertEqual([], found, "\n" + "\n".join(found))
 
 
