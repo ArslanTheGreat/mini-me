@@ -15,6 +15,7 @@ LOOK = BETA / "src" / "server" / "RusticLook.luau"
 AREA = BETA / "src" / "server" / "AreaLight.luau"
 UNDER = BETA / "src" / "client" / "UndergroundLight.luau"
 ZONE = BETA / "src" / "server" / "ZoneLight.luau"
+CAVE = BETA / "src" / "shared" / "CaveLight.luau"
 
 
 def text(path: Path) -> str:
@@ -157,23 +158,32 @@ class CaptureRig(unittest.TestCase):
 
 
 class UndergroundStaysDark(unittest.TestCase):
-    """Pass 135: one light for everyone. The surface is DayCycle's, the workings are ZoneLight's.
+    """The owner's rule of 13 Dec 2026: a cave is dark for the player inside it, on that player's screen.
 
-    History this class now enforces: pass 113 put the dark pass on the client and the server overwrote it;
-    pass 114 moved it to the server and one player in the pit darkened the sky for everyone; pass 123 moved
-    it back to the client, which is what made two players see two different skies. Pass 135 gives the light
-    to the server alone: one zone switch everyone sees, and no client write at all.
+    The town keeps one shared day and night: DayCycle is the only server writer of the surface, and it
+    holds its clock while any player is underground (`workspace.HG_DarkZone`, set by ZoneLight). A cave
+    look is a named box measured from the built parts, the smallest box wins, it fades over 0.4 s, and
+    exactly one client file writes Lighting - `UndergroundLight.luau` - because a client write stays on
+    that client. The six tests that held pass 135's "the server owns the light" were rewritten on
+    13 Dec, and each name below says what it now proves.
     """
 
     def setUp(self) -> None:
         self.zone = text(ZONE)
+        self.cave = text(CAVE)
+        self.client = text(UNDER)
 
-    def test_the_dark_preset_is_the_same_numbers(self) -> None:
-        src = self.zone
-        self.assertIn("clock = 19.0", src, "the mine look must not follow the surface clock")
-        self.assertIn("brightness = 0.22", src)
-        self.assertIn("ambient = { 16, 16, 22 }", src)
-        self.assertIn("outdoor = { 14, 16, 24 }", src)
+    def test_every_named_area_has_a_fixed_look_that_no_surface_hour_can_change(self) -> None:
+        """CaveLight.PRESETS holds one fixed clock, brightness and ambient row for each area."""
+        for area in ("LightZone_Mine", "LightZone_Vault", "LightZone_DeepHall"):
+            self.assertIn("%s = {" % area, self.cave, area)
+        self.assertEqual(3, self.cave.count("clock = "), "one fixed clock per area, never the hour")
+        self.assertNotIn("clock = hour", self.cave, "a cave look must not follow the surface clock")
+        self.assertIn("brightness = 0.45", self.cave, "the mine row")
+        self.assertIn("ambient = { 34, 34, 42 }", self.cave)
+        self.assertIn("outdoor = { 30, 30, 38 }", self.cave)
+        self.assertIn("brightness = 0.30", self.cave, "the vault row")
+        self.assertIn("brightness = 0.50", self.cave, "the deep hall row")
 
     def test_the_server_never_darkens_the_sky_by_height(self) -> None:
         src = code_only(text(DAY))
@@ -181,36 +191,47 @@ class UndergroundStaysDark(unittest.TestCase):
         self.assertNotIn("applyUnderground", src)
         self.assertNotIn("root.Position.Y <", src, "no player's height may drive the shared sky")
 
-    def test_the_zone_is_a_volume_not_a_height(self) -> None:
-        self.assertIn("Zones.contains(z.volume, point)", self.zone)
-        self.assertIn("buildVolumes()", self.zone)
-        zones = text(BETA / "src" / "shared" / "Zones.luau")
-        self.assertIn("volumes", zones)
-        self.assertIn("function Zones.contains", zones)
-        self.assertIn('"cavern"', zones)
-        self.assertIn('"mine"', zones)
+    def test_the_cave_area_is_a_measured_box_and_the_smallest_one_wins(self) -> None:
+        """An area is a box from CaveLight.measure, picked by volume; a height is never an area."""
+        self.assertIn("CaveLight.volume", self.cave)
+        self.assertIn("if v < bestVolume then", self.cave, "the smallest box must win")
+        self.assertIn("CaveLight.NAMES", self.cave)
+        self.assertIn("CaveLight.pick(position, areas)", self.zone, "the server picks from the same boxes")
+        self.assertIsNone(re.search(r"\.Y\s*<\s*-?\d", self.cave), "an area is a box, never a height")
 
-    def test_the_dark_pass_is_reapplied_after_a_server_write(self) -> None:
-        self.assertIn("Lighting.ClockTime = preset.clock", self.zone, "the server applies the dark preset")
-        self.assertIn("local drift =", self.zone, "another writer must be repaired")
-        self.assertIn("applyPreset(here)", self.zone)
+    def test_a_cave_player_holds_the_surface_clock_and_the_server_writes_no_cave_light(self) -> None:
+        """DayCycle yields while HG_DarkZone is set, and ZoneLight writes no Lighting property."""
+        day = text(DAY)
+        self.assertIn('if workspace:GetAttribute("HG_DarkZone") then', day)
+        self.assertIn("return false", day[day.index("function DayCycle.apply"):],
+                      "the surface clock must not write over a cave player's fade")
+        self.assertNotIn("Lighting.ClockTime =", self.zone)
+        self.assertNotIn("Lighting.Brightness =", self.zone)
+        self.assertNotIn("Lighting.Ambient =", self.zone)
+        self.assertIn('ZoneLight.DARK_ATTRIBUTE = "HG_DarkZone"', self.zone,
+                      "the server reports who is underground, nothing more")
 
     def test_the_surface_light_is_taken_back_when_the_last_player_leaves(self) -> None:
         self.assertIn("DayCycle.apply(DayCycle.hour(), true)", self.zone)
         self.assertNotIn('workspace:SetAttribute("HG_Sky"', text(DAY),
                          "the dictionary attribute threw on every tick; the surface look is not published")
 
-    def test_no_client_file_writes_the_light(self) -> None:
-        for path in sorted((BETA / "src" / "client").glob("*.luau")):
-            src = code_only(text(path))
-            for prop in ("ClockTime", "Brightness", "Ambient", "OutdoorAmbient"):
-                self.assertNotIn(f"Lighting.{prop} =", src, f"{path.name} writes the light per player")
+    def test_the_cave_light_is_the_only_client_file_that_writes_lighting(self) -> None:
+        """Every client Lighting write sits in UndergroundLight.luau, so it stays on that one screen."""
+        writers = [path.name for path in sorted((BETA / "src" / "client").glob("*.luau"))
+                   if re.search(r"\bLighting\.\w+\s*=", code_only(text(path)))]
+        self.assertEqual(["UndergroundLight.luau"], writers)
+        self.assertIn("Lighting.ClockTime =", self.client, "the cave clock is set on this screen")
+        self.assertIn("TweenInfo.new(CaveLight.FADE", self.client, "0.4 s, on this screen")
 
-    def test_the_client_keeps_the_zone_report(self) -> None:
-        src = text(UNDER)
-        self.assertIn("HG_Zone", src, "the HUD still needs the zone this player is in")
-        self.assertIn("Zones.of(position", src)
-        self.assertNotIn("SetAttribute(\"HG_Underground\"", src)
+    def test_the_client_reports_its_own_zone_and_never_darkens_the_shared_sky(self) -> None:
+        """The client paints its own screen and publishes its area; HG_DarkZone is the server's."""
+        self.assertIn("CaveLight.pick(position", self.client)
+        self.assertIn('workspace:SetAttribute("HG_CaveArea", name)', self.client)
+        self.assertIn('workspace:SetAttribute("HG_Zone"', self.client, "the HUD still reads the zone")
+        self.assertNotIn("HG_DarkZone", code_only(self.client),
+                         "the shared dark flag is the server's to set, not this client's")
+        self.assertIn('ZoneLight.DARK_ATTRIBUTE = "HG_DarkZone"', self.zone)
 
 
 class NothingDeleted(unittest.TestCase):

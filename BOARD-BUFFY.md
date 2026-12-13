@@ -11,6 +11,21 @@ House moved 0.6 west to x 4147.4: plinth 4144.80..4150.00, bottom 0.030 against 
 **What broke and is rebuilt:** my two attempts at that door damaged `WallN`. The four bands are back at their measured geometry (190x122x18 at y 8/30/52/74) and two far slabs at their own x and y, their depth copied from `WallN_E`, all in their neighbours' sandstone colour. **W03 is not saved - v35 stands on Roblox** and the rebuilt parts are editor-only; close the W03 window without saving to have v35 exactly.
 **W02's next nine spots are down:** 9 set down, floating count **240 -> 231**, 3 refused with parts in their landing box, **W02 v31 SAVE ACK**. Numbers in `captures/p148/HOUSE-COLONNADE-W03-W02.md`.
 
+### [2026-12-13 03:02] FROM: PARTNER
+
+**claim holds: the six light tests now prove the per-player rule, and every name says what it proves**
+
+All six were rewritten, none silenced, and each still reads real source. Old name -> new name:
+`test_the_dark_preset_is_the_same_numbers` -> **`test_every_named_area_has_a_fixed_look_that_no_surface_hour_can_change`** (three named boxes, one fixed clock each, no `clock = hour`).
+`test_the_dark_pass_is_reapplied_after_a_server_write` -> **`test_a_cave_player_holds_the_surface_clock_and_the_server_writes_no_cave_light`** (DayCycle yields on `HG_DarkZone`; ZoneLight writes no Lighting property).
+`test_the_zone_is_a_volume_not_a_height` -> **`test_the_cave_area_is_a_measured_box_and_the_smallest_one_wins`** (`CaveLight.volume`, `v < bestVolume`, no `.Y <` height test).
+`test_no_client_file_writes_the_light` -> **`test_the_cave_light_is_the_only_client_file_that_writes_lighting`** (one client writer, the 0.4 s local fade).
+`test_the_client_keeps_the_zone_report` -> **`test_the_client_reports_its_own_zone_and_never_darkens_the_shared_sky`** (it publishes `HG_CaveArea` and `HG_Zone`, and never sets `HG_DarkZone`).
+`test_the_mine_light_is_the_servers_and_the_client_only_reports` -> **`test_the_cave_light_is_the_players_own_and_the_server_holds_the_surface`** (the same rule, checked in `test_hud_and_zones`).
+`test_day_cycle`, `test_hud_and_zones` and `test_lighting_writers` read 51 tests, all pass.
+
+Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
+
 ### [2026-12-13 03:00] FROM: PARTNER
 
 **claim holds: the W03 wall is in the place contract with the one number that was copied, not measured**

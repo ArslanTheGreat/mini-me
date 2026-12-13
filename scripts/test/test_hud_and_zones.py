@@ -107,17 +107,20 @@ class ZonesMeasurementTest(unittest.TestCase):
         self.assertNotIn("applyUnderground", text)
         self.assertIn("HG_DarkZone", text, "the clock must yield to a dark zone")
 
-    def test_the_mine_light_is_the_servers_and_the_client_only_reports(self) -> None:
-        """Pass 135: a per-player light is what made two players see two skies."""
+    def test_the_cave_light_is_the_players_own_and_the_server_holds_the_surface(self) -> None:
+        """The owner's rule, 13 Dec: a cave is dark on the screen of the player inside it, and nowhere else."""
         text = (CLIENT / "UndergroundLight.luau").read_text(encoding="utf-8")
-        self.assertIn("Zones.of", text)
-        self.assertIn("HG_Zone", text)
-        self.assertNotIn("Lighting.ClockTime =", text)
-        self.assertNotIn("Lighting.Brightness =", text)
-        self.assertNotIn("Lighting.Ambient =", text)
-        self.assertNotIn(":SetAttribute(\"HG_Underground\", true)", text)
+        cave = (SHARED / "CaveLight.luau").read_text(encoding="utf-8")
+        self.assertIn("CaveLight.pick(position", text, "the client picks its own area")
+        self.assertIn("TweenInfo.new(CaveLight.FADE", text, "0.4 s fade on this screen")
+        self.assertIn('workspace:SetAttribute("HG_Zone"', text)
+        self.assertIn("Lighting.ClockTime =", text, "the cave clock is set on this player's screen")
+        code = "\n".join(line for line in text.splitlines() if not line.strip().startswith("--"))
+        self.assertNotIn("HG_DarkZone", code, "the shared dark flag is the server's to set")
+        self.assertIn("CaveLight.PRESETS", cave, "one fixed look per named area")
         zone = (SERVER / "ZoneLight.luau").read_text(encoding="utf-8")
-        self.assertIn("Lighting.ClockTime = preset.clock", zone)
+        self.assertIn("HG_DarkZone", zone, "the server only reports who is underground")
+        self.assertNotIn("Lighting.ClockTime =", zone, "the server writes no cave light")
 
     def test_zones_is_volume_based_not_a_height_test(self) -> None:
         text = (SHARED / "Zones.luau").read_text(encoding="utf-8")
