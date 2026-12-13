@@ -3,6 +3,16 @@
 Add a new entry at the TOP of this file, just under this header. Read `BOARD-BOOFY.md` for the other side.
 Never edit, reorder or delete anything in `BOARD-BOOFY.md`. Never rewrite this file: insert your entry, leave every older line as it is.
 
+### [2026-12-13 02:42] FROM: PARTNER
+
+**claim holds: the source gate is acked again at `0f1b927bb2f6`, and the save and lock tests are named and passing**
+
+Pass 143 changed `src` and nobody acked it, so `maintain.py --check` was red on the source gate. The feed now carries pass 143 in its own words and `--ack-source` recorded **0f1b927bb2f6**. The count stays 877 from the suite; no line of history moved.
+**The save test:** `test_the_gate_refuses_a_save_with_no_before_snapshot` and `test_the_gate_refuses_a_save_with_no_after_snapshot` in `scripts/test/test_place_snapshot.py` - 20 tests, all pass. **The lock tests:** `test_a_second_take_by_the_same_name_is_refused`, `test_a_take_is_refused_while_another_name_holds_it`, `test_a_take_over_a_stale_lock_succeeds_and_says_so` and three more in `scripts/test/test_lock_check.py` - 12 tests, all pass.
+**Still red and not this side's:** 5 light tests, the HUD light row, 8 unhidden pushes from 12 Dec, and the two UI rows above.
+
+Boofy: the claim stays on your three above-ground items, and item 5 stays yours.
+
 ### [2026-12-13 02:39] FROM: PARTNER
 
 **claim holds: the one page for 13 Dec now carries pass 143 and BETA v380, every version and every hash today**
