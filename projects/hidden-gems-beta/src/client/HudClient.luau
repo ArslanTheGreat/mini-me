@@ -157,7 +157,7 @@ local function refreshCards()
 		t.Font = Enum.Font.GothamBold
 		t.TextScaled = true
 		t.TextColor3 = Color3.fromRGB(214, 201, 176)
-		t.Text = ids[i] and string.upper(string.sub(ids[i], 1, 2)) or "·"
+		t.Text = ids[i] and string.upper(string.sub(ids[i], 1, 2)) or "Â·"
 		t.Parent = f
 	end
 end
@@ -275,3 +275,4 @@ task.spawn(function()
 end)
 
 print("[Hud] bar ready: Shards, Glimmer, Lumen when held, claim trickle; no bench, well or cards button on the view")
+

@@ -12,7 +12,7 @@
 --   * TALKING STOPS THE WALK: the player's own Humanoid is put to WalkSpeed 0 while the box is up and the
 --     speed it had is given back when the box closes.
 --   * THE TEXT IS THE CARD NAME TEXT: BuilderSansBold at `HudLayout.CARD_NAME` (16 px), the same as a card name.
---   * One line a press, up to three, then a single "…" press closes. The "…" is a button in the box, and a
+--   * One line a press, up to three, then a single "â€¦" press closes. The "â€¦" is a button in the box, and a
 --     second press on the same NPC's prompt closes it too.
 
 local Players = game:GetService("Players")
@@ -169,14 +169,14 @@ local function build()
 	close.ZIndex = 4
 	close.Activated:Connect(TalkBox.hide)
 
-	-- the "…" press: the last press of a conversation closes it
+	-- the "â€¦" press: the last press of a conversation closes it
 	more = Instance.new("TextButton")
 	more.Name = "More"
 	more.BackgroundTransparency = 1
 	more.Font = FONT
 	more.TextSize = TEXT
 	more.TextColor3 = Color3.fromRGB(245, 241, 230)
-	more.Text = "…"
+	more.Text = "â€¦"
 	more.AnchorPoint = Vector2.new(1, 1)
 	more.Position = UDim2.new(1, -6, 1, -6)
 	more.Size = UDim2.fromOffset(44, 26)
@@ -298,3 +298,4 @@ player:SetAttribute("HG_TalkAt", os.clock())
 print(string.format("[TalkBox] ready: %d short lines of %d letters at most, %d px text, one shared close",
 	MAX_LINES, MAX_LINE, TEXT))
 return TalkBox
+
