@@ -51,10 +51,12 @@ local function build(char): boolean
 	-- one writer: the character's own Animate script would play a second, different set
 	local animate = char:FindFirstChild("Animate")
 	if animate and animate:IsA("BaseScript") then
-		animate.Disabled = true
+		-- PASS 247: REMOVED. This module disabled `Animate` and stopped every track, and it ran after
+		-- `MovePoseRunner`, so the stock script was switched off again on the frame it was switched on and no clip
+		-- could play. `Animate` has one owner now, and this module keeps only speed, jump and the state attribute.
 	end
 	for _, live in ipairs(humanoid:FindFirstChildOfClass("Animator"):GetPlayingAnimationTracks()) do
-		live:Stop(0.1)
+		-- PASS 247: the track stop is gone with the disable: stopping every track is the same fault.
 	end
 	tracks = {}
 	current = nil
