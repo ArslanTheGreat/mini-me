@@ -24,11 +24,16 @@ local MoveClip = {}
 
 -- One full stride, in seconds. Walk 24 frames at 30 fps, run 18 frames at 30 fps.
 MoveClip.CYCLE = {
+	idle = 2.0, -- PASS 195: our own idle, two seconds for one breath
 	walk = 24 / 30,
 	run = 18 / 30,
 }
 
 MoveClip.NUMBERS = {
+	-- PASS 195: THE IDLE IS OURS TOO. The stock idle clip laid the rebuilt rig flat (body 116.2 degrees), so the
+	-- player's idle is written here: arms hanging and a little out, elbows slightly bent, legs straight, body
+	-- upright, and a 0.03 stud breath over the two second cycle.
+	idle = { lean = 0, hip = 0, knee = 0, ankle = 0, swing = 0, elbow = 12, drop = 58, bounce = 0.03, flight = 0, breath = true },
 	walk = { lean = 4, hip = 14, knee = 18, ankle = 6, swing = 18, elbow = 70, drop = 58, bounce = 0.10, flight = 0 },
 	run = { lean = 10, hip = 34, knee = 55, ankle = 10, swing = 32, elbow = 70, drop = 58, bounce = 0.17, flight = 0.30 },
 }
@@ -62,6 +67,10 @@ function MoveClip.pose(name: string, p: number)
 	local liftRight = math.max(0, math.sin(tau * p + math.pi / 2))
 	local r = math.rad
 	local height = n.bounce * math.abs(c) + n.flight * math.abs(c)
+	if n.breath then
+		-- one smooth rise and fall per cycle, not one per half cycle
+		height = n.bounce * (0.5 - 0.5 * c)
+	end
 
 	return {
 		Root = CFrame.new(0, height, 0) * CFrame.Angles(r(n.lean), 0, 0),

@@ -515,7 +515,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- the same standing column, and the body pitch reads 0.0. So `AnimationConstraint.Transform` is not the layer
 	-- that moves this rig from a script, and the flag stays false until a route is found that does. The numbers
 	-- and the writer stay here, ready for that route.
-	if clipState ~= "idle" and MovePoseRunner.JOINT_CLIP then
+	if MovePoseRunner.JOINT_CLIP then
 		MovePoseRunner.stopTracks(runner.character)
 		runner.phase = ((runner.phase or 0) + dt / (MoveClip.CYCLE[clipState] or 0.8)) % 1
 		runner.written = MovePoseRunner.writeClip(runner.character, clipState, runner.phase)
@@ -523,17 +523,11 @@ function MovePoseRunner.tick(runner, dt: number)
 		publish(runner.character, runner.state)
 		return runner.written
 	end
-	-- the clips own the joints again
-	MovePoseRunner.releaseJoints(runner.character)
-	MovePoseRunner.restoreAnimator(runner.character)
-	MovePoseRunner.playClips(runner.character, clipState)
+	-- PASS 195: NO CLIP FOR THE PLAYER, NOT EVEN THE IDLE. The idle is written from `MoveClip` like the walk and
+	-- the run, so the Animator is not brought back and no stock clip can lay the body down.
 	MovePoseRunner.easeFov(runner.character, runner.state)
 	publish(runner.character, runner.state)
-	if speed < MovePoseRunner.QUIET_SPEED then
-		return 0
-	end
-	runner.written = MovePose.apply(runner.joints, runner.state)
-	return runner.written
+	return 0
 end
 
 RunService.Heartbeat:Connect(function(dt)

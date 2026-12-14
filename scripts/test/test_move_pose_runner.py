@@ -23,13 +23,20 @@ class RunnerWiringTest(unittest.TestCase):
     def test_the_runner_steps_and_applies_once_a_frame(self) -> None:
         source = text(RUNNER)
         self.assertIn("MovePose.step(runner.state", source, "the runner never steps the pose")
-        self.assertIn("MovePose.apply(runner.joints, runner.state)", source, "the runner never writes the pose")
+        # PASS 195: the joints are written from `MoveClip` for the idle, the walk and the run, by one call.
+        self.assertIn("MovePoseRunner.writeClip(runner.character, clipState, runner.phase)", source,
+                      "the runner never writes the pose")
         self.assertIn("RunService.Heartbeat:Connect", source, "the runner has no frame loop")
-        self.assertEqual(source.count("MovePose.apply("), 1, "the pose is written from more than one place")
+        self.assertEqual(source.count("MovePoseRunner.writeClip("), 2,
+                         "the clip is written from more than the one call and its definition")
 
-    def test_standing_still_writes_nothing(self) -> None:
+    def test_standing_still_writes_the_idle(self) -> None:
         source = text(RUNNER)
-        self.assertIn("if speed < MovePoseRunner.QUIET_SPEED then", source, "a standing character is still written")
+        # PASS 195: standing still is a state we write, not a state we leave to a clip.
+        self.assertIn('if speed < MovePoseRunner.QUIET_SPEED then "idle"', source,
+                      "a standing character does not pick the idle state")
+        self.assertNotIn("MovePoseRunner.restoreAnimator(runner.character)", source,
+                         "the Animator is brought back for the player")
         block = source[source.index("if speed < MovePoseRunner.QUIET_SPEED"):]
         blocker = block.split("runner.written = MovePose.apply", 1)[0]
         self.assertIn("return 0", blocker, "the quiet branch does not return before the write")
