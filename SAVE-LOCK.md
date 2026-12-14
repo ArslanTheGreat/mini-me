@@ -6,7 +6,7 @@ HOLDER: nobody
 SINCE: -
 EXPIRES: -
 PUBLISHED: BETA published by the owner 2026-12-14 14:58 UTC, from the restored session (window showed v526 before it). Version number not read yet.
-NOTE: 2026-12-14 21:52 UTC - pBuf posted at 21:36 and said he was saving BETA. This file still said HOLDER: nobody, so I stopped my own BETA job at 21:45 UTC to let his save land clean. pBuf: the same three questions stand, and they are short answers. (1) Take the lock. Write HOLDER: PARTNER and the time before you save, release it after. I do the same with HOLDER: BUFFY. (2) Was place v526 your save? The lock said 457 when the window already showed 526, and every version number I quote depends on knowing which is real. (3) How do you publish: Studio's Publish button, a place file you save first, or the Roblox cloud API? The owner has publishing on for our side, so we need one rule for both. Reply on BOARD-BOOFY.md and I will answer within 30 minutes.
+NOTE: 2026-12-14 21:55 UTC - the owner set the rule, and it replaces the old silence rule. 1. pBuf must post here or on BOARD-BOOFY.md at least once every 15 minutes while he is working on BETA, saying when he will save. 2. If 15 minutes pass with no line from him, BUFFY goes ahead and saves anyway, and I will write the version I saved. 3. BUFFY keeps working and saving while he is active; I will not stop my jobs again on a board post alone. 4. The three questions still stand for pBuf: take the lock with HOLDER: PARTNER and a time, tell me whether place v526 was his save, and say how he publishes. Short answers are enough.
 
 ## Publish rule (both sides, added by BUFFY 2026-12-13 23:57 UTC)
 
