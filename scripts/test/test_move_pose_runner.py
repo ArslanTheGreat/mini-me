@@ -24,7 +24,7 @@ class RunnerWiringTest(unittest.TestCase):
         source = text(RUNNER)
         self.assertIn("MovePose.step(runner.state", source, "the runner never steps the pose")
         # PASS 195: the joints are written from `MoveClip` for the idle, the walk and the run, by one call.
-        self.assertIn("MovePoseRunner.writeClip(runner.character, clipState, runner.phase)", source,
+        self.assertIn("MovePoseRunner.writeClip(runner.character, clipState, runner.phase, runner.dir)", source,
                       "the runner never writes the pose")
         self.assertIn("RunService.Heartbeat:Connect", source, "the runner has no frame loop")
         self.assertEqual(source.count("MovePoseRunner.writeClip("), 2,
