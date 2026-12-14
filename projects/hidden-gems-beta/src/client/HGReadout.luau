@@ -22,12 +22,13 @@ gui.IgnoreGuiInset = true
 gui.Parent = player:WaitForChild("PlayerGui")
 local label = Instance.new("TextLabel")
 label.Size = UDim2.fromOffset(400, 104)
-label.Position = UDim2.new(0, 12, 0, 96)
+label.Position = UDim2.new(0, 12, 0, 132)
 label.BackgroundColor3 = Color3.new(0, 0, 0)
 label.BackgroundTransparency = 0.25
 label.TextColor3 = Color3.new(1, 1, 1)
 label.Font = Enum.Font.Code
-label.TextSize = 13
+label.TextSize = 12
+label.TextWrapped = false
 label.TextXAlignment = Enum.TextXAlignment.Left
 label.TextYAlignment = Enum.TextYAlignment.Top
 label.Text = "HG_Debug"
@@ -45,7 +46,27 @@ end
 
 -- PASS 224: THE WALKING LANE. With `HG_Lane` on, the humanoid is driven forward at 18 with no input at all, so a
 -- capture needs nobody at the keyboard. `Humanoid:Move` is re-issued every frame; a single call does not hold.
-local laneOn = (game:GetService("ReplicatedStorage"):FindFirstChild("HG_Lane") and game:GetService("ReplicatedStorage").HG_Lane.Value) or false
+-- PASS 225: THE SCRIPT MAKES ITS OWN FLAG AND ITS OWN CAMERA. Creating these in Edit mode needs the edit channel,
+-- which is broken; a BoolValue made here needs nothing. Studio starts with the lane on, a live server with it off.
+local replicated = game:GetService("ReplicatedStorage")
+local laneFlag = replicated:FindFirstChild("HG_Lane")
+if not laneFlag then
+	laneFlag = Instance.new("BoolValue")
+	laneFlag.Name = "HG_Lane"
+	laneFlag.Value = RunService:IsStudio()
+	laneFlag.Parent = replicated
+end
+local laneOn = laneFlag.Value
+local ANGLES = {
+	{ name = "side", offset = Vector3.new(-8, 2, 0) },
+	{ name = "front", offset = Vector3.new(0, 2, 8) },
+	{ name = "back", offset = Vector3.new(0, 2, -8) },
+	{ name = "three-quarter", offset = Vector3.new(-6, 2.5, 6) },
+}
+local angleIndex = 0
+local angleClock = 0
+local camera = workspace.CurrentCamera
+local wasScriptable = false
 local clock = 0
 RunService.Heartbeat:Connect(function(dt)
 	clock += dt
@@ -90,11 +111,29 @@ RunService.Heartbeat:Connect(function(dt)
 	end
 	local footL = soleHeight(leftLeg)
 	local footR = soleHeight(rightLeg)
-	if laneOn or (game:GetService("ReplicatedStorage"):FindFirstChild("HG_Lane") and game:GetService("ReplicatedStorage").HG_Lane.Value) then
-		humanoid.WalkSpeed = 18
-		humanoid:Move(Vector3.new(0, 0, -1), false)
+	angleClock += 0.25
+	if angleClock >= 1.5 then
+		angleClock = 0
+		angleIndex = (angleIndex % #ANGLES) + 1
 	end
-	local phase = character:GetAttribute("HG_Phase") or 0
+	local torsoPart = character:FindFirstChild("Torso")
+	if laneOn and torsoPart and camera then
+		if not wasScriptable then
+			camera.CameraType = Enum.CameraType.Scriptable
+			wasScriptable = true
+		end
+		local angle = ANGLES[angleIndex]
+		camera.CFrame = CFrame.lookAt(torsoPart.Position + angle.offset, torsoPart.Position)
+	elseif wasScriptable and camera then
+		camera.CameraType = Enum.CameraType.Custom
+		wasScriptable = false
+	end
+	if laneOn or laneFlag.Value then
+		humanoid.WalkSpeed = 18
+		-- PASS 226: `Humanoid:Move` does not hold against the player input module (MoveDirection read 0.00).
+		humanoid:MoveTo(torsoPart.Position - Vector3.new(0, 0, 60))
+	end
+	local phase = ANGLES[angleIndex] and angleIndex or 0
 	label.Text = string.format(
 		"speed %.1f  pitch %.1f\nhipL %.0f  hipR %.0f\narmL %.0f  armR %.0f\nfootL %.2f  footR %.2f\nslide %.2f  phase %.2f",
 		speed, pitch,
