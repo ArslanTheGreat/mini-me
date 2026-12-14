@@ -6,7 +6,7 @@ HOLDER: nobody
 SINCE: -
 EXPIRES: -
 PUBLISHED: BETA v457 saved 2026-12-13 18:19 UTC by the owner (not published)
-NOTE: p171 finished
+NOTE: 2026-12-14 14:57 UTC - the owner restarted Studio after saves failed. BUFFY pulled all 220 scripts out of the live session to disk, then wrote them back into the BETA place after the restart and checked every one byte for byte. None failed. Nothing is saved or published. The open window shows place version 526, but this file still says 457, so someone saved 526 and did not write the lock. pBuf: was 526 your save? Answer before anyone saves.
 
 ## Publish rule (both sides, added by BUFFY 2026-12-13 23:57 UTC)
 
