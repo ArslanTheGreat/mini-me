@@ -21,13 +21,13 @@ gui.ResetOnSpawn = false
 gui.IgnoreGuiInset = true
 gui.Parent = player:WaitForChild("PlayerGui")
 local label = Instance.new("TextLabel")
-label.Size = UDim2.fromOffset(430, 118)
-label.Position = UDim2.new(0, 12, 1, -138)
+label.Size = UDim2.fromOffset(400, 104)
+label.Position = UDim2.new(0, 12, 0, 96)
 label.BackgroundColor3 = Color3.new(0, 0, 0)
 label.BackgroundTransparency = 0.25
 label.TextColor3 = Color3.new(1, 1, 1)
 label.Font = Enum.Font.Code
-label.TextSize = 15
+label.TextSize = 13
 label.TextXAlignment = Enum.TextXAlignment.Left
 label.TextYAlignment = Enum.TextYAlignment.Top
 label.Text = "HG_Debug"
@@ -43,6 +43,9 @@ local function deg(cf)
 	return math.deg(math.sqrt(y * y + z * z))
 end
 
+-- PASS 224: THE WALKING LANE. With `HG_Lane` on, the humanoid is driven forward at 18 with no input at all, so a
+-- capture needs nobody at the keyboard. `Humanoid:Move` is re-issued every frame; a single call does not hold.
+local laneOn = (game:GetService("ReplicatedStorage"):FindFirstChild("HG_Lane") and game:GetService("ReplicatedStorage").HG_Lane.Value) or false
 local clock = 0
 RunService.Heartbeat:Connect(function(dt)
 	clock += dt
@@ -71,9 +74,26 @@ RunService.Heartbeat:Connect(function(dt)
 	end
 	local leftLeg = character:FindFirstChild("Left Leg")
 	local rightLeg = character:FindFirstChild("Right Leg")
-	local floor = 302
-	local footL = leftLeg and (leftLeg.Position.Y - leftLeg.Size.Y * 0.5 - floor) or 0
-	local footR = rightLeg and (rightLeg.Position.Y - rightLeg.Size.Y * 0.5 - floor) or 0
+	-- PASS 224: THE GROUND IS MEASURED, NOT ASSUMED. A fixed floor constant read -0.06 on a planted foot. Each foot
+	-- casts a ray straight down and reports its sole above the surface it hits, so on the floor it is 0.00.
+	local function soleHeight(leg)
+		if not leg then
+			return 0
+		end
+		local origin = leg.Position
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		params.FilterDescendantsInstances = { character }
+		local hit = workspace:Raycast(origin, Vector3.new(0, -12, 0), params)
+		local ground = if hit then hit.Position.Y else origin.Y - leg.Size.Y * 0.5
+		return origin.Y - leg.Size.Y * 0.5 - ground
+	end
+	local footL = soleHeight(leftLeg)
+	local footR = soleHeight(rightLeg)
+	if laneOn or (game:GetService("ReplicatedStorage"):FindFirstChild("HG_Lane") and game:GetService("ReplicatedStorage").HG_Lane.Value) then
+		humanoid.WalkSpeed = 18
+		humanoid:Move(Vector3.new(0, 0, -1), false)
+	end
 	local phase = character:GetAttribute("HG_Phase") or 0
 	label.Text = string.format(
 		"speed %.1f  pitch %.1f\nhipL %.0f  hipR %.0f\narmL %.0f  armR %.0f\nfootL %.2f  footR %.2f\nslide %.2f  phase %.2f",
