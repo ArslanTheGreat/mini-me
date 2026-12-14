@@ -317,6 +317,9 @@ local function buildTracks(character)
 	return true
 end
 
+-- PASS 253: one loader instance only. Two copies would each load a full track set and play it.
+if not _G.HG_ClipLoader then
+	_G.HG_ClipLoader = true
 RunService.Heartbeat:Connect(function()
 	local character = player.Character
 	if not (character and tracks.animator) and not buildTracks(character or {}) then
@@ -344,8 +347,12 @@ RunService.Heartbeat:Connect(function()
 		playback = rate
 	end
 	if want and want ~= current then
-		if current then
-			current:Stop(0.2)
+		-- PASS 253: ONE CLIP AT A TIME. Every other loaded track is stopped, so six walk clips cannot blend
+		-- into one average pose.
+		for _, tr in pairs(tracks) do
+			if tr ~= want and typeof(tr) == "Instance" and tr:IsA("AnimationTrack") then
+				tr:Stop(0.1)
+			end
 		end
 		want:Play(0.2)
 		current = want
@@ -354,6 +361,8 @@ RunService.Heartbeat:Connect(function()
 		current:AdjustSpeed(playback)
 	end
 end)
+
+end
 
 -- PASS 252: the white cuff and hand. The probe showed `Left Arm` carried only two Attachments and no glove part,
 -- which is why no white ever showed at the end of an arm. A cuff band and a hand block are welded to each arm.
