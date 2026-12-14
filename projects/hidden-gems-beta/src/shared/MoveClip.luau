@@ -63,7 +63,7 @@ MoveClip.NUMBERS = {
 	-- PASS 244: THE RUN READ OFF `run-strip.png`. Seventeen frames at 30 fps: lean 11 degrees, the arms swinging
 	wide with the hands carried forward, and the feet lifting clear of the ground. R6 has no elbows or knees, so
 	this is a wide swing with a forward bias and a high lift; the fold in his frames cannot be reproduced here.
-	run = { lean = 11, hip = 36, swing = 28, bias = 12, slide = 1.10, drop = 7, bounce = 0.18, flight = 0.30 },
+	run = { lean = 11, hip = 36, swing = 28, bias = 12, slide = 1.90, drop = 7, bounce = 0.18, flight = 0.30 },
 }
 
 -- The joints this module writes, by the names the rig uses.
