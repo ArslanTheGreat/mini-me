@@ -323,7 +323,7 @@ end
 -- PASS 253: one loader instance only. Two copies would each load a full track set and play it.
 -- PASS 256: FALLBACK. Our clip loader is off while the reference system is installed; it must not play or write
 -- anything. The code stays behind the flag so it can be switched back on in one line.
-local HG_OWN_CLIPS = false
+local HG_OWN_CLIPS = true -- PASS 259: our loader is the owner again; stock Animate is not asked to choose.
 if HG_OWN_CLIPS and not _G.HG_ClipLoader then
 	_G.HG_ClipLoader = true
 RunService.Heartbeat:Connect(function()
@@ -496,4 +496,54 @@ RunService.Heartbeat:Connect(function(dt)
 	end
 	local torsoGoal = CFrame.Angles(0, math.rad(-xResult * RANGE_TORSO / RANGE), 0) * CFrame.Angles(tilt + punch, 0, 0)
 	neck.C0 = neck.C0:Lerp(torsoGoal * turnBases.neck, LERP)
+end)
+
+-- PASS 259: STEP 3 AND STEP 8. `ReplicatedStorage.MovementSystem` holds the folder, the effect RemoteEvent and the
+-- Config. The movement core owns the body: AutoRotate is off and the root is turned to the camera yaw, so a side
+-- input stays a side input instead of becoming a forward one. The clip choice is our loader's job, not stock
+-- `Animate`'s, because `Animate` stays idle when the body cannot rotate.
+local MovementSystem = ReplicatedStorage:FindFirstChild("MovementSystem")
+if not MovementSystem then
+	MovementSystem = Instance.new("Folder")
+	MovementSystem.Name = "MovementSystem"
+	local remote = Instance.new("RemoteEvent")
+	remote.Name = "Effect"
+	remote.Parent = MovementSystem
+	local config = Instance.new("Folder")
+	config.Name = "Config"
+	MovementSystem.Parent = ReplicatedStorage
+	MovementSystem.Parent = ReplicatedStorage
+	config.Parent = MovementSystem
+	local values = {
+		WalkSpeed = 18, RunSpeed = 26, RangeOfMotion = 40,
+		TiltWalk = 0.020, TiltSprint = 0.007, TiltCrouch = 0.025,
+		WalkForward = 92307926610079, WalkLeft = 76537187704012, WalkRight = 125882460189284,
+		RunForward = 134323491630358, RunLeft = 110743909266744, RunRight = 133512775543647,
+	}
+	for name, v in pairs(values) do
+		local n = Instance.new(typeof(v) == "number" and "NumberValue" or "StringValue")
+		n.Name = name
+		n.Value = v
+		n.Parent = config
+	end
+end
+
+-- STEP 8: the body faces the camera, so a strafe reads as a strafe.
+RunService.Heartbeat:Connect(function()
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not (humanoid and root) then
+		return
+	end
+	humanoid.AutoRotate = false
+	local cam = workspace.CurrentCamera
+	if humanoid.MoveDirection.Magnitude > 0.1 and cam then
+		local look = cam.CFrame.LookVector
+		local flat = Vector3.new(look.X, 0, look.Z)
+		if flat.Magnitude > 0.05 then
+			local yaw = math.atan2(-flat.X, -flat.Z)
+			root.CFrame = CFrame.new(root.Position) * CFrame.Angles(0, yaw, 0)
+		end
+	end
 end)
