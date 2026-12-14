@@ -313,7 +313,7 @@ local function buildTracks(character)
 	end
 	tracks = { animator = animator }
 	for name, id in pairs(MovementClips.R6) do
-		tracks[name] = load(id, Enum.AnimationPriority.Movement)
+		tracks[name] = load(id, Enum.AnimationPriority.Action) -- PASS 262: the walk outranks the idle during a fade
 	end
 	tracks.Idle = load(IDLE, Enum.AnimationPriority.Idle)
 	tracks.Jump = load(JUMP, Enum.AnimationPriority.Action)
@@ -363,6 +363,13 @@ RunService.Heartbeat:Connect(function()
 		-- into one average pose.
 		-- PASS 254: stop by the ANIMATOR's own list, not our table. Nine tracks played at once, two of them not
 		-- ours, so iterating our own cache could not silence them.
+		-- PASS 262: stop every other track of OURS, idle included. The idle was started first and outranked
+		-- the walk, so the body slid on an idle pose.
+		for name, tr in pairs(tracks) do
+			if name ~= "animator" and tr ~= want then
+				tr:Stop(0.1)
+			end
+		end
 		for _, tr in ipairs(tracks.animator:GetPlayingAnimationTracks()) do
 			if tr ~= want and tr ~= current then
 				tr:Stop(0.1)
