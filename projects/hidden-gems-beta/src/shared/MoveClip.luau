@@ -60,7 +60,10 @@ MoveClip.NUMBERS = {
 	-- clears 1.03 studs; on our longer leg (hip 2.19 above the floor against the clip figure's 1.80) the same 108 lifted
 	-- the sole 2.11 studs, which reads as a march. 55 is the angle that clears 1.1 studs here, and the clip's own
 	-- 1.03 is the number the eye sees.
-	run = { lean = 12, hip = 36, swing = 16, bias = -10, slide = 1.10, drop = 7, bounce = 0.18, flight = 0.30 },
+	-- PASS 244: THE RUN READ OFF `run-strip.png`. Seventeen frames at 30 fps: lean 11 degrees, the arms swinging
+	wide with the hands carried forward, and the feet lifting clear of the ground. R6 has no elbows or knees, so
+	this is a wide swing with a forward bias and a high lift; the fold in his frames cannot be reproduced here.
+	run = { lean = 11, hip = 36, swing = 28, bias = 12, slide = 1.10, drop = 7, bounce = 0.18, flight = 0.30 },
 }
 
 -- The joints this module writes, by the names the rig uses.
