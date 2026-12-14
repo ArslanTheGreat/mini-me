@@ -42,11 +42,17 @@ local MovePoseRunner = {}
 --   every time, so a second loader cannot appear by accident. They play at rate 1.0: the rate is not carried by the
 --   clip any more, because a rate was over-driving a clip authored for another pose set.
 local LocomotionSet = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("LocomotionSet"))
+-- PASS 190: THE JOINTS, NOT A CLIP. An uploaded animation loads with Length 0.000, so the walk and the run are
+-- written straight to each `AnimationConstraint.Transform` from one table in `Shared/MoveClip`.
+local MoveClip = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("MoveClip"))
 -- PASS 187: THE UPLOADED ROUTE. A `KeyframeSequence` built at run time read identity on every joint of this rig
 -- (measured at 22.5 and 24 studs), while an uploaded clip moved the same joints. So the walk, the run and the idle
 -- are all uploaded R15 clips by id again, and `Shared/WalkClip` is parked, not tuned.
 
 MovePoseRunner.TRACKS = {}
+MovePoseRunner.JOINTS = {}
+-- Pass 190: false, because writing `AnimationConstraint.Transform` did not move the rig. See the note in `tick`.
+MovePoseRunner.JOINT_CLIP = false
 MovePoseRunner.LAST_TRY = {}
 MovePoseRunner.CLIP_NAMES = { "idle", "walk", "run" }
 
@@ -155,6 +161,74 @@ function MovePoseRunner.purge(character, wantedName)
 		removed += 1
 	end
 	return removed
+end
+
+-- PASS 190: THE JOINTS THE CLIP WRITES. Every `AnimationConstraint` on the character, by name, found once.
+function MovePoseRunner.constraints(character)
+	local map = MovePoseRunner.JOINTS[character]
+	if map then
+		return map
+	end
+	map = {}
+	for _, item in ipairs(character:GetDescendants()) do
+		if item:IsA("AnimationConstraint") then
+			map[item.Name] = item
+		end
+	end
+	MovePoseRunner.JOINTS[character] = map
+	return map
+end
+
+-- Write one state's numbers to the joints. `AnimationConstraint` has no `AttachToParent` in this build (the
+-- engine answers "AttachToParent is not a valid member"), so `Transform` is the whole write.
+function MovePoseRunner.writeClip(character, state, phase)
+	local pose = MoveClip.pose(state, phase)
+	if not pose then
+		return 0
+	end
+	local map = MovePoseRunner.constraints(character)
+	local written = 0
+	for name, turn in pairs(pose) do
+		local joint = map[name]
+		if joint and joint.Parent then
+			joint.Transform = turn
+			written += 1
+		end
+	end
+	return written
+end
+
+-- Hand the joints back to the clips: the identity turn, so the idle clip's own values are what show.
+function MovePoseRunner.releaseJoints(character)
+	local map = MovePoseRunner.JOINTS[character]
+	if not map then
+		return 0
+	end
+	local released = 0
+	for _, joint in pairs(map) do
+		if joint.Parent then
+			joint.Transform = CFrame.identity
+			released += 1
+		end
+	end
+	return released
+end
+
+-- No track may run while our numbers write the joints, or the two fight over the same property.
+function MovePoseRunner.stopTracks(character)
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local animator = humanoid and humanoid:FindFirstChildOfClass("Animator")
+	if not animator then
+		return 0
+	end
+	local stopped = 0
+	for _, track in ipairs(animator:GetPlayingAnimationTracks()) do
+		track:Stop(0)
+		track:Destroy()
+		stopped += 1
+	end
+	MovePoseRunner.TRACKS[character] = {}
+	return stopped
 end
 
 -- One state, one live track, rate 1.0. Everything else is stopped and destroyed.
@@ -395,7 +469,6 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- PASS 183: THE MIXER IS WRITTEN EVERY FRAME, NOT ONLY WHEN THE STATE CHANGES. A state that flickers at the
 	-- walk/run boundary used to leave the old track playing; the owner now writes both weights every frame, so
 	-- exactly one clip can be above zero no matter how the speed moves.
-	MovePoseRunner.playClips(runner.character, clipState)
 	runner.clip = clipState
 	MovePose.step(runner.state, { moveX = moveX, moveZ = moveZ, speed = speed, sprint = sprinting }, dt)
 	-- PASS 188: NO PITCH ON TOP OF A CLIP. The stock walk and run carry their own posture, and our hip pitch added
@@ -405,10 +478,27 @@ function MovePoseRunner.tick(runner, dt: number)
 		runner.state.outLean = 0
 		runner.state.outBank = 0
 	end
+	-- PASS 190: OUR WALK AND RUN ARE WRITTEN TO THE JOINTS. No track plays while they do, so nothing fights over
+	-- the same property, and the phase advances by the clip's own cycle time.
+	-- PASS 190: MEASURED, AND OFF. The writes land on the property (read back at 18 studs: hip -11.0, knee 11.1,
+	-- shoulder -58.0/0.0/14.2, elbow 70.0) but the rig does not follow: the side frames at 18 and 24 studs show
+	-- the same standing column, and the body pitch reads 0.0. So `AnimationConstraint.Transform` is not the layer
+	-- that moves this rig from a script, and the flag stays false until a route is found that does. The numbers
+	-- and the writer stay here, ready for that route.
+	if clipState ~= "idle" and MovePoseRunner.JOINT_CLIP then
+		MovePoseRunner.stopTracks(runner.character)
+		runner.phase = ((runner.phase or 0) + dt / (MoveClip.CYCLE[clipState] or 0.8)) % 1
+		runner.written = MovePoseRunner.writeClip(runner.character, clipState, runner.phase)
+		MovePoseRunner.easeFov(runner.character, runner.state)
+		publish(runner.character, runner.state)
+		return runner.written
+	end
+	-- the clips own the joints again
+	MovePoseRunner.releaseJoints(runner.character)
+	MovePoseRunner.playClips(runner.character, clipState)
 	MovePoseRunner.easeFov(runner.character, runner.state)
 	publish(runner.character, runner.state)
 	if speed < MovePoseRunner.QUIET_SPEED then
-		-- standing: the clips own the joints, and the pose is not written at all
 		return 0
 	end
 	runner.written = MovePose.apply(runner.joints, runner.state)
