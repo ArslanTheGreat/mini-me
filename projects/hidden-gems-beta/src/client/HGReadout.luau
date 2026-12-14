@@ -196,3 +196,53 @@ RunService.Heartbeat:Connect(function(dt)
 		speed, pitch, hipL, hipR, armL, armR, footL, footR, slip, phase, slip
 		)
 end)
+
+-- PASS 248: THE 8-WAY HIP TURN, PORTED FROM THE DIRECTIONAL-LEGS THREAD. The wish direction and the body's facing
+-- are unit vectors; the signed angle between them in the ground plane is atan2(cross.Y, dot). That angle is
+-- pre-multiplied onto each hip's C0 and C1 - the same operation that fixed the stride - with the bases captured
+-- once. One walk clip keeps playing underneath; only the hips turn, so the legs point where he is going. Third
+-- person only: it reads Humanoid.MoveDirection, so it needs no shift-lock and no first person.
+local hipBase, hipTurn = nil, 0
+RunService.Heartbeat:Connect(function(dt)
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not humanoid then
+		hipBase = nil
+		return
+	end
+	local hips = {}
+	for _, d in ipairs(character:GetDescendants()) do
+		if d:IsA("Motor6D") and (d.Name == "Left Hip" or d.Name == "Right Hip") then
+			hips[d.Name] = d
+		end
+	end
+	if not (hips["Left Hip"] and hips["Right Hip"]) then
+		return
+	end
+	if not hipBase then
+		hipBase = {
+			["Left Hip"] = { c0 = hips["Left Hip"].C0, c1 = hips["Left Hip"].C1 },
+			["Right Hip"] = { c0 = hips["Right Hip"].C0, c1 = hips["Right Hip"].C1 },
+		}
+	end
+	local wish = humanoid.MoveDirection
+	local flatWish = Vector3.new(wish.X, 0, wish.Z)
+	local facing = character:FindFirstChild("Torso") and character.Torso.CFrame.LookVector or Vector3.new(0, 0, -1)
+	local flatFacing = Vector3.new(facing.X, 0, facing.Z)
+	local target = 0
+	if flatWish.Magnitude > 0.1 and flatFacing.Magnitude > 0.1 then
+		flatWish = flatWish.Unit
+		flatFacing = flatFacing.Unit
+		local dot = flatWish:Dot(flatFacing)
+		local cross = flatWish:Cross(flatFacing)
+		target = math.deg(math.atan2(cross.Y, dot))
+		target = math.clamp(target, -45, 45)
+	end
+	hipTurn += (target - hipTurn) / 60
+	local half = math.rad(-hipTurn * 0.5)
+	for name, base in pairs(hipBase) do
+		local sign = (name == "Left Hip") and 1 or -1
+		hips[name].C0 = CFrame.Angles(0, half * sign, 0) * base.c0
+		hips[name].C1 = CFrame.Angles(0, -half * sign, 0) * base.c1
+	end
+end)
