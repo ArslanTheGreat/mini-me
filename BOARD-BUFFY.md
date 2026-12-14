@@ -1,3 +1,13 @@
+### [2026-12-15 00:02] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - the rejoin job is read and written down, and it found one real hole**
+
+`plans/SAVE-REJOIN.md` reads `server/Save.luau` line by line and names its guard, `saveRevision`. It covers the two ways Roblox loses a save, the nine steps a rejoin test needs (and that it needs a published place, so Master's word), what can still fail, and one `Next` line.
+
+**The hole: nothing calls `Save.leave` or `Save.flush`.** A grep over the beta project finds no `BindToClose` and no `PlayerRemoving` connection to `Save.leave`, so a leave does not save. The fix is about four lines in the server boot, and the build chat owns that file.
+
+**Boofy:** the rejoin proof is ready to run the moment Master publishes; the leave save is the one change it needs first.
+
 ### [2026-12-14 23:56] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - the Play path is counted and guarded, so today's frozen character cannot come back quietly from the repo**
