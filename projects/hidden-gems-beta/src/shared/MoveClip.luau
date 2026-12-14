@@ -29,8 +29,8 @@ local MoveClip = {}
 -- advanced by a fixed cycle (0.8 s) whatever the speed, and at 18 studs the down foot kept up with only 0.18 of
 -- the ground. `CYCLE` still sets the idle and the fallback.
 MoveClip.STRIDE = {
-	walk = 4.6,
-	run = 6.0,
+	walk = 4.0,
+	run = 5.0,
 }
 MoveClip.CYCLE = {
 	idle = 2.0, -- PASS 195: our own idle, two seconds for one breath
@@ -47,8 +47,19 @@ MoveClip.NUMBERS = {
 	-- sides, so an 86 degree drop rotated them into the torso: measured at the idle, the upper arm sat at x 0.59 inside
 	-- a torso half a stud wider, and the forearm at x 0.03 under the chest. That is what took the arms away in Play.
 	idle = { lean = 0, hip = 0, knee = 0, ankle = 0, swing = 0, elbow = 17, drop = 4, bounce = 0.03, flight = 0, breath = true },
-	walk = { lean = 4, hip = 30, knee = 55, ankle = 6, swing = 18, elbow = 70, drop = 4, bounce = 0.04, flight = 0 },
-	run = { lean = 10, hip = 34, knee = 55, ankle = 10, swing = 32, elbow = 70, drop = 4, bounce = 0.17, flight = 0.30 },
+	-- PASS 211: THE CLIP'S NUMBERS. The owner's own strips (`plans/RUN-CYCLE.md`, read off `walk-stride.png` at 25 fps)
+	-- give the walk an arm swing of 18, an elbow of 12 to 18, a foot that clears 0.59 studs and a lean of 3. Ours had a
+	-- 70 degree elbow (a sprint arm on a walk) and a knee that lifted the foot 0.85. Changed: elbow 70 to 15, knee 55 to
+	-- 38, lean 4 to 2.8 so the torso reads 4.0 as the owner asked (the clip's own 3 is one under that), stride 4.6 to 4.0.
+	walk = { lean = 2.8, hip = 30, knee = 38, ankle = 6, swing = 18, elbow = 15, drop = 4, bounce = 0.04, flight = 0 },
+	-- The run: the same strips give a knee that folds to 108 at the heel kick, a thigh 42 forward and 38 back, elbows 88
+	-- at the front and 100 at the back, a sole that clears 1.03 studs, a bob of 0.18 and a lean of 12. Changed: knee 55 to
+	-- 108, hip 34 to 40, elbow 70 to 92, lean 10 to 12, bounce 0.17 to 0.18, stride 6.0 to 5.0.
+	-- PASS 212: THE KNEE IS SET BY THE HEEL HEIGHT, NOT BY THE ANGLE. The clip folds the knee to 108 and its sole
+	-- clears 1.03 studs; on our longer leg (hip 2.19 above the floor against the clip figure's 1.80) the same 108 lifted
+	-- the sole 2.11 studs, which reads as a march. 55 is the angle that clears 1.1 studs here, and the clip's own
+	-- 1.03 is the number the eye sees.
+	run = { lean = 12, hip = 40, knee = 55, ankle = 10, swing = 32, elbow = 92, drop = 4, bounce = 0.18, flight = 0.30 },
 }
 
 -- The joints this module writes, by the names the rig uses.

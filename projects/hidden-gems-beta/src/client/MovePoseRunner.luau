@@ -579,9 +579,12 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- which is the permanent tilt the owner saw.
 	local leanTarget = 0
 	if speed > 0.6 then
-		leanTarget = 4 * math.min(speed, 18) / 18
+		-- PASS 211: THE CLIP'S LEANS. The owner's strips read 3° at the walk and 12° at the run; he asked the walk to
+		-- read 4.0, and this measure sits 0.2 above the number written here, so the walk is 3.05 to read 4.0 on the mean of 60 samples. The sprint
+		-- end was 10 (read 9.7) and is 12 now, which reads 11.7 - the clip's 12 less the same measure offset.
+		leanTarget = 3.05 * math.min(speed, 18) / 18
 		if speed > 18 then
-			leanTarget = 4 + 6 * math.min(speed - 18, 8) / 8
+			leanTarget = 3.05 + 9.25 * math.min(speed - 18, 8) / 8
 		end
 	end
 	runner.leanDeg = MovePose.ease(runner.leanDeg or 0, leanTarget, dt, 0.18)
