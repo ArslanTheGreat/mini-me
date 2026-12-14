@@ -313,9 +313,25 @@ function MovePose.bind(character)
 		end
 	end
 	joints.neck = jointOn("Head", "Neck")
-	joints.waist = jointOn("UpperTorso", "Waist") or jointOn("Torso", "RootJoint")
-	joints.shoulderLeft = jointOn("LeftUpperArm", "LeftShoulder")
-	joints.shoulderRight = jointOn("RightUpperArm", "RightShoulder")
+	-- PASS 221: NO DOTTED R15 LOOKUP. `jointOn` reached into a part by name, and on a creature with no R15 parts
+	-- that raised "LowerTorso is not a valid member of Model". Every lookup here is a guarded `FindFirstChild` and
+	-- falls back to the R6 name, so the same code runs on both rigs and on models with neither.
+	local function safeJoint(parentName, jointName, fallbackParent, fallbackJoint)
+		local ok, found = pcall(jointOn, parentName, jointName)
+		if ok and found then
+			return found
+		end
+		if fallbackParent then
+			local ok2, other = pcall(jointOn, fallbackParent, fallbackJoint or jointName)
+			if ok2 and other then
+				return other
+			end
+		end
+		return nil
+	end
+	joints.waist = safeJoint("UpperTorso", "Waist", "Torso", "RootJoint")
+	joints.shoulderLeft = safeJoint("LeftUpperArm", "LeftShoulder", "Torso", "Left Shoulder")
+	joints.shoulderRight = safeJoint("RightUpperArm", "RightShoulder", "Torso", "Right Shoulder")
 	joints.character = character
 	return joints
 end

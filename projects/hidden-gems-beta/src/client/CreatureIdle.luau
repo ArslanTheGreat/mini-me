@@ -29,7 +29,7 @@ local function collect()
 	for _, m in ipairs(workspace:GetDescendants()) do
 		if m:IsA("Model") and wanted[m.Name] then
 			seen[m.Name] = (seen[m.Name] or 0) + 1
-			local body = find(m, "Body") or find(m, "Shell") or m.PrimaryPart
+			local body = pcall(function() return m:FindFirstChild("Body") or m:FindFirstChild("Torso") end) and (m:FindFirstChild("Body") or m:FindFirstChild("Torso")) or pcall(function() return m:FindFirstChild("Shell") or m:FindFirstChild("Torso") end) and (m:FindFirstChild("Shell") or m:FindFirstChild("Torso")) or m.PrimaryPart
 			-- breathing: a small scale on the torso
 			if body then
 				table.insert(list, { model = m, name = m.Name, part = body, base = body.CFrame, baseSize = body.Size, kind = "breathe", speed = 0.8, amp = 0.03, phase = math.random() * 6 })
@@ -42,7 +42,7 @@ local function collect()
 				end
 			end
 			-- tail, wing or leg sway
-			local sway = find(m, "Wing") or find(m, "Antenna") or find(m, "Leg")
+			local sway = pcall(function() return m:FindFirstChild("Wing") or m:FindFirstChild("Torso") end) and (m:FindFirstChild("Wing") or m:FindFirstChild("Torso")) or pcall(function() return m:FindFirstChild("Antenna") or m:FindFirstChild("Torso") end) and (m:FindFirstChild("Antenna") or m:FindFirstChild("Torso")) or pcall(function() return m:FindFirstChild("Leg") or m:FindFirstChild("Torso") end) and (m:FindFirstChild("Leg") or m:FindFirstChild("Torso"))
 			if sway then
 				add(m, m.Name, sway, "sway", 1.1, math.rad(16))
 			end
@@ -51,7 +51,7 @@ local function collect()
 	-- the lion: a head turn and a leg sway on its arms
 	local lion = workspace:FindFirstChild("Mundane_Lion")
 	if lion then
-		local body = find(lion, "Torso") or find(lion, "HumanoidRootPart")
+		local body = pcall(function() return lion:FindFirstChild("Torso") or lion:FindFirstChild("Torso") end) and (lion:FindFirstChild("Torso") or lion:FindFirstChild("Torso")) or pcall(function() return lion:FindFirstChild("HumanoidRootPart") or lion:FindFirstChild("Torso") end) and (lion:FindFirstChild("HumanoidRootPart") or lion:FindFirstChild("Torso"))
 		if body then
 			table.insert(list, { model = lion, name = lion.Name, part = body, base = body.CFrame, baseSize = body.Size, kind = "breathe", speed = 0.7, amp = 0.03, phase = 1 })
 		end
@@ -61,7 +61,7 @@ local function collect()
 				break
 			end
 		end
-		add(lion, lion.Name, find(lion, "RightUpperArm"), "sway", 0.9, math.rad(10))
+		add(lion, lion.Name, pcall(function() return lion:FindFirstChild("RightUpperArm") or lion:FindFirstChild("Torso") end) and (lion:FindFirstChild("RightUpperArm") or lion:FindFirstChild("Torso")), "sway", 0.9, math.rad(10))
 	end
 	local groups = { CaveBat = 0, GlowMoth = 0, RockBeetle = 0, Mundane_Lion = 0 }
 	for _, c in ipairs(list) do
