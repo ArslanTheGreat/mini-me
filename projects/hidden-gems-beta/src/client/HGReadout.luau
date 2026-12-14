@@ -236,7 +236,7 @@ RunService.Heartbeat:Connect(function(dt)
 		local dot = flatWish:Dot(flatFacing)
 		local cross = flatWish:Cross(flatFacing)
 		target = math.deg(math.atan2(cross.Y, dot))
-		target = math.clamp(target, -45, 45)
+		target = math.clamp(target, -20, 20)
 	end
 	hipTurn += (target - hipTurn) / 60
 	local half = math.rad(-hipTurn * 0.5)
