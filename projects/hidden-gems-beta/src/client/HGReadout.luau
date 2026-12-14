@@ -42,9 +42,12 @@ end
 
 -- PASS 230: THE ANGLE IS THE PITCH THE POSE WROTE. The old function took the Euler Y and Z, which are the twist
 -- and roll; a leg swings about X, so a real stride read 0.0. The pitch is X, and it is signed: forward is positive.
+-- PASS 238: THE LABEL MUST READ THE AXIS THE POSE WRITES. The swing moved from the joint X to the joint Z in
+-- pass 236, but this function still read X, so the label printed 0.0 while the joints were at 26 degrees. Z is read
+-- now, and it is signed: one leg forward is positive, the other negative.
 local function deg(cf)
-	local x = select(1, cf:ToEulerAnglesXYZ())
-	return math.deg(x)
+	local _, _, z = cf:ToEulerAnglesXYZ()
+	return math.deg(z)
 end
 
 local function slideOf(cf)
