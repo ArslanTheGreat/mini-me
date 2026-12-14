@@ -46,7 +46,10 @@ BlockyBody.FACE = BODY.face or "rbxasset://textures/face.png"
 -- pieces below are read off `8865-big.png`, `8865-f5.png` and `8866-big.png`.
 BlockyBody.COLOURS = {
 	jacket = Color3.fromRGB(38, 40, 46), -- torso, upper and lower
-	sleeve = Color3.fromRGB(38, 40, 46), -- arms, same cloth as the jacket
+	-- PASS 242: THE SLEEVE IS NOT THE JACKET. Both were 38,40,46, so an arm seen against the torso was one flat
+	-- black shape and the swing could not be read in a still at all. The sleeve is the same cloth one shade lighter,
+	-- which is how his frames read: dark sleeve, then the white cuff.
+	sleeve = Color3.fromRGB(74, 79, 92), -- arms: the jacket cloth, lifted so an arm separates from the torso
 	trouser = Color3.fromRGB(48, 60, 88), -- legs: dark denim blue
 	glove = Color3.fromRGB(255, 255, 255), -- hands: the big white cuffs in every frame
 	shoe = Color3.fromRGB(255, 255, 255), -- feet: white trainers. Only the 0.21 stud band under the denim shows, and it
