@@ -97,7 +97,11 @@ local wasScriptable = false
 -- eight frames the mean ratio says whether the foot stays with the ground (1.0) or slips (0.0).
 local slipSamples, slipFoot, slipBody, lastFootPos, lastBodyPos = {}, 0, 0, nil, nil
 local clock = 0
+local HIP_TURN = false -- PASS 250: the real 8-way clips do this job now; the hip write stays behind the flag.
 RunService.Heartbeat:Connect(function(dt)
+	if not HIP_TURN then
+		return
+	end
 	clock += dt
 	if clock < 0.25 then
 		return
