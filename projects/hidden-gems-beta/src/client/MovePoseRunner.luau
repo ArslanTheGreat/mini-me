@@ -51,8 +51,10 @@ local MoveClip = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("
 
 MovePoseRunner.TRACKS = {}
 MovePoseRunner.JOINTS = {}
--- Pass 190: false, because writing `AnimationConstraint.Transform` did not move the rig. See the note in `tick`.
-MovePoseRunner.JOINT_CLIP = false
+-- PASS 191: ON. The character is the stock R15 rig now, whose joints are `Motor6D`, and `Motor6D.Transform` is
+-- the normal way to pose one from a script. Pass 190 measured that the same write on `AnimationConstraint` landed
+-- on the property and did not move the rig.
+MovePoseRunner.JOINT_CLIP = true
 MovePoseRunner.LAST_TRY = {}
 MovePoseRunner.CLIP_NAMES = { "idle", "walk", "run" }
 
@@ -171,7 +173,10 @@ function MovePoseRunner.constraints(character)
 	end
 	map = {}
 	for _, item in ipairs(character:GetDescendants()) do
-		if item:IsA("AnimationConstraint") then
+		-- PASS 191: a `Motor6D` on the stock R15 rig, an `AnimationConstraint` on the old imported one.
+		if item:IsA("Motor6D") then
+			map[item.Name] = item
+		elseif item:IsA("AnimationConstraint") and not map[item.Name] then
 			map[item.Name] = item
 		end
 	end

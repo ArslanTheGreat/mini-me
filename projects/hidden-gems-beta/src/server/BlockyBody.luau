@@ -12,6 +12,15 @@
 --   4. Makes sure `RightHand` carries a `RightGripAttachment`. The pickaxe welds to that part, and a rig
 --      without it leaves the tool unwelded in mid-air.
 --
+-- PASS 191: WHICH RIG. `StarterPlayer.StarterCharacter` is the stock blocky R15 rig, built with
+-- `Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R15)` and turned from
+-- `AnimationConstraint` joints into `Motor6D` (this place hands back the constraint joints, and a script cannot
+-- move those). Every joint is a `Motor6D`: Root, Waist, Neck, LeftShoulder, LeftElbow, LeftWrist, LeftHip,
+-- LeftKnee, LeftAnkle, mirrored. TO PUT THE OLD IMPORTED RIG BACK, in one line:
+--   game:GetService("StarterPlayer").StarterCharacter:Destroy()
+--   game:GetService("ServerStorage").HG_LegacyImportedRig.Parent = game:GetService("StarterPlayer")
+--   game:GetService("ServerStorage").HG_LegacyImportedRig.Name = "StarterCharacter"
+--
 -- WHAT IT LEAVES ALONE
 --   Walk 18 and sprint 26 stay in `Config.walkSpeed` and `Config.sprintSpeed`; `MovePose` owns the pose,
 --   `PickaxeIK` owns the right arm, `AvatarJointUpgrade` stays on and `PickaxeMotorChain.ENABLED` stays false.
