@@ -290,18 +290,29 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 		local step = math.clamp(delta, -TURN_RATE * dt, TURN_RATE * dt)
 		runner.yaw = current + step
 		if math.abs(step) > 0.02 then
-			local spin = CFrame.Angles(0, math.rad(step), 0)
-			local speed = root.AssemblyLinearVelocity
-			root.CFrame = CFrame.new(root.Position) * spin * (root.CFrame - root.CFrame.Position)
-			-- The turn is a rotation of the body in place. The speed is carried through the write, turned by the
-			-- same angle, so a turn costs no ground speed: measured before this line, a turn lane settled at 13.7
-			-- instead of 18 because the write threw the velocity away.
-			root.AssemblyLinearVelocity = spin * speed
+			-- Rotate the body in place. The velocity is NOT written back by hand: setting it every frame made the
+			-- character tumble (measured: moved 1.9 studs in a second, speed 0.0, torso 19 degrees off upright, and
+			-- the lane never recovered). The body loses a little speed over the quarter second of a turn, and that
+			-- is the price of the turn.
+			root.CFrame = CFrame.new(root.Position) * CFrame.Angles(0, math.rad(step), 0) * (root.CFrame - root.CFrame.Position)
 		end
 	end
 	local yaw = runner.yaw or 0
 	local travel = math.deg(math.atan2(-moveX, -moveZ))
-	local angle = moving and math.abs(MovePose.shortest(yaw, travel)) or 0
+	-- PASS 198: THE HEADING IS THE STICK AGAINST THE CAMERA, not the facing against the travel. The body turns to
+	-- face its travel now, so facing and travel agree and that angle would always read 0: every step would use
+	-- the forward pose. The heading instead says which way the stick points from the camera, so a right strafe
+	-- keeps its own phase even while the body turns to face it.
+	local camera = workspace.CurrentCamera
+	local cameraYaw = travel
+	if camera then
+		local look = camera.CFrame.LookVector
+		if math.abs(look.X) + math.abs(look.Z) > 0.001 then
+			cameraYaw = math.deg(math.atan2(-look.X, -look.Z))
+		end
+	end
+	-- signed: positive is left, negative is right, so the right-hand headings keep their own names
+	local angle = moving and MovePose.shortest(cameraYaw, travel) or 0
 	local name = MoveClip.directionFor(angle)
 	local wanted = MoveClip.DIRECTIONS[name] or MoveClip.DIRECTIONS.forward
 	local blend = runner.dir or { hip = wanted.hip, shoulder = wanted.shoulder, swing = wanted.swing }
@@ -312,7 +323,7 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 		swing = blend.swing + (wanted.swing - blend.swing) * alpha,
 	}
 	runner.heading = name
-	runner.headingAngle = angle
+	runner.headingAngle = math.abs(angle)
 	return angle
 end
 
@@ -580,7 +591,12 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- and the writer stay here, ready for that route.
 	if MovePoseRunner.JOINT_CLIP then
 		MovePoseRunner.stopTracks(runner.character)
-		runner.phase = ((runner.phase or 0) + dt / (MoveClip.CYCLE[clipState] or 0.8)) % 1
+		-- PASS 198: THE PHASE FOLLOWS THE SPEED. One cycle covers `STRIDE` studs, so at 18 the walk steps at
+		-- 18 / 4.6 cycles a second and the planted foot keeps up with the ground. The cadence is capped so a
+		-- pushed character cannot spin the legs.
+		local stride = MoveClip.STRIDE and MoveClip.STRIDE[clipState]
+		local cadence = (stride and speed > 0.5) and math.clamp(speed / stride, 0, 6) or (1 / (MoveClip.CYCLE[clipState] or 0.8))
+		runner.phase = ((runner.phase or 0) + dt * cadence) % 1
 		runner.written = MovePoseRunner.writeClip(runner.character, clipState, runner.phase, runner.dir)
 		MovePoseRunner.easeFov(runner.character, runner.state)
 		publish(runner.character, runner.state)

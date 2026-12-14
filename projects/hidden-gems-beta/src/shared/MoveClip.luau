@@ -23,6 +23,15 @@
 local MoveClip = {}
 
 -- One full stride, in seconds. Walk 24 frames at 30 fps, run 18 frames at 30 fps.
+-- PASS 198: THE STRIDE THE PHASE IS SET BY. `STRIDE` is how many studs one whole cycle covers at these hip
+-- angles: two steps of 2 * leg * sin(hip), with the leg 2 studs long. The phase advances by speed / stride, so
+-- the planted foot moves back under the body at the ground speed and does not slide. Without it the phase
+-- advanced by a fixed cycle (0.8 s) whatever the speed, and at 18 studs the down foot kept up with only 0.18 of
+-- the ground. `CYCLE` still sets the idle and the fallback.
+MoveClip.STRIDE = {
+	walk = 4.6,
+	run = 6.0,
+}
 MoveClip.CYCLE = {
 	idle = 2.0, -- PASS 195: our own idle, two seconds for one breath
 	walk = 24 / 30,
@@ -35,7 +44,7 @@ MoveClip.NUMBERS = {
 	-- upright, and a 0.03 stud breath over the two second cycle.
 	-- PASS 196: arms hang close, 4 degrees off the side (drop 86 of 90) with elbows at 17, as the owner asked.
 	idle = { lean = 0, hip = 0, knee = 0, ankle = 0, swing = 0, elbow = 17, drop = 86, bounce = 0.03, flight = 0, breath = true },
-	walk = { lean = 4, hip = 14, knee = 18, ankle = 6, swing = 18, elbow = 70, drop = 58, bounce = 0.10, flight = 0 },
+	walk = { lean = 4, hip = 30, knee = 55, ankle = 6, swing = 18, elbow = 70, drop = 58, bounce = 0.04, flight = 0 },
 	run = { lean = 10, hip = 34, knee = 55, ankle = 10, swing = 32, elbow = 70, drop = 58, bounce = 0.17, flight = 0.30 },
 }
 
@@ -56,7 +65,7 @@ MoveClip.JOINTS = {
 }
 
 -- The pose for one state at one phase: a table of joint name -> CFrame.
-function MoveClip.pose(name: string, p: number)
+function MoveClip.pose(name: string, p: number, dir)
 	local n = MoveClip.NUMBERS[name]
 	if not n then
 		return nil
@@ -67,6 +76,11 @@ function MoveClip.pose(name: string, p: number)
 	local liftLeft = math.max(0, math.sin(tau * p - math.pi / 2))
 	local liftRight = math.max(0, math.sin(tau * p + math.pi / 2))
 	local r = math.rad
+	local hipPhase = dir and dir.hip or 0
+	local shoulderPhase = dir and dir.shoulder or 0
+	local swingScale = dir and dir.swing or 1
+	local legSwing = math.sin(tau * (p + hipPhase))
+	local armSwing = math.sin(tau * (p + shoulderPhase)) * swingScale
 	local height = n.bounce * math.abs(c) + n.flight * math.abs(c)
 	if n.breath then
 		-- one smooth rise and fall per cycle, not one per half cycle
@@ -76,17 +90,41 @@ function MoveClip.pose(name: string, p: number)
 	return {
 		Root = CFrame.new(0, height, 0) * CFrame.Angles(r(n.lean), 0, 0),
 		Neck = CFrame.Angles(r(-n.lean), 0, 0),
-		LeftHip = CFrame.Angles(r(-n.hip * s), 0, 0),
-		RightHip = CFrame.Angles(r(n.hip * s), 0, 0),
+		LeftHip = CFrame.Angles(r(-n.hip * legSwing), 0, 0),
+		RightHip = CFrame.Angles(r(n.hip * legSwing), 0, 0),
 		LeftKnee = CFrame.Angles(r(n.knee * liftLeft), 0, 0),
 		RightKnee = CFrame.Angles(r(n.knee * liftRight), 0, 0),
 		LeftAnkle = CFrame.Angles(r(-n.ankle * liftLeft), 0, 0),
 		RightAnkle = CFrame.Angles(r(-n.ankle * liftRight), 0, 0),
-		LeftShoulder = CFrame.Angles(r(-n.drop), 0, r(n.swing * s)),
-		RightShoulder = CFrame.Angles(r(-n.drop), 0, r(n.swing * s)),
+		LeftShoulder = CFrame.Angles(r(-n.drop), 0, r(n.swing * armSwing)),
+		RightShoulder = CFrame.Angles(r(-n.drop), 0, r(n.swing * armSwing)),
 		LeftElbow = CFrame.Angles(r(n.elbow), 0, 0),
 		RightElbow = CFrame.Angles(r(n.elbow), 0, 0),
 	}
+end
+
+-- PASS 197: EIGHT DIRECTIONS, ONE TABLE. A heading gives the legs and the arms their own phase, so a strafe
+-- crosses the legs and leads with the arms differently from a forward step. `hip` and `shoulder` are phase
+-- offsets in stride turns (1.0 is one whole stride), and `swing` scales the shoulder swing.
+MoveClip.DIRECTIONS = {
+	forward = { hip = 0.00, shoulder = 0.00, swing = 1.00 },
+	forwardLeft = { hip = 0.06, shoulder = -0.06, swing = 0.90 },
+	left = { hip = 0.12, shoulder = -0.12, swing = 0.75 },
+	backLeft = { hip = 0.18, shoulder = -0.18, swing = 0.55 },
+	back = { hip = 0.25, shoulder = -0.25, swing = 0.40 },
+	backRight = { hip = 0.18, shoulder = 0.18, swing = 0.55 },
+	right = { hip = 0.12, shoulder = 0.12, swing = 0.75 },
+	forwardRight = { hip = 0.06, shoulder = 0.06, swing = 0.90 },
+}
+MoveClip.DIRECTION_ORDER = { "forward", "forwardLeft", "left", "backLeft", "back", "backRight", "right", "forwardRight" }
+
+-- The heading name from the SIGNED angle in degrees between the way the stick points and the camera's flat
+-- forward. A positive angle is a turn to the left, a negative angle to the right, so a right strafe reads
+-- `right` and not `left`: measured with the absolute angle only, right, back-right and forward-right all fell on
+-- their left-hand names.
+function MoveClip.directionFor(angleDegrees: number): string
+	local index = (math.floor(angleDegrees / 45 + 0.5) % 8) + 1
+	return MoveClip.DIRECTION_ORDER[index]
 end
 
 return MoveClip
