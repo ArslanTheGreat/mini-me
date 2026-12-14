@@ -47,9 +47,11 @@ BlockyBody.FACE = BODY.face or "rbxasset://textures/face.png"
 BlockyBody.COLOURS = {
 	jacket = Color3.fromRGB(38, 40, 46), -- torso, upper and lower
 	sleeve = Color3.fromRGB(38, 40, 46), -- arms, same cloth as the jacket
-	trouser = Color3.fromRGB(34, 36, 41), -- legs, a shade under the jacket
-	glove = Color3.fromRGB(240, 238, 232), -- hands: the big white cuffs in every frame
-	shoe = Color3.fromRGB(228, 226, 220), -- feet: light shoes
+	trouser = Color3.fromRGB(48, 60, 88), -- legs: dark denim blue
+	glove = Color3.fromRGB(255, 255, 255), -- hands: the big white cuffs in every frame
+	shoe = Color3.fromRGB(255, 255, 255), -- feet: white trainers. Only the 0.21 stud band under the denim shows, and it
+	-- sits in the body's own ground shadow, so it needs pure white to read as white.
+	sole = Color3.fromRGB(214, 212, 205), -- the light sole under each trainer
 	skin = Color3.fromRGB(232, 190, 150), -- head
 	collar = Color3.fromRGB(246, 244, 238), -- the white band at the neck
 	hair = Color3.fromRGB(214, 124, 51), -- orange, the boldest colour on the character
@@ -90,39 +92,103 @@ local function block(parent, name, size, colour, weldTo, offset)
 	return stuck(parent, part, weldTo, offset)
 end
 
--- The white collar band and the orange hair, both missing from the stock body.
+-- The white collar band, the trainers' soles and the ginger hair. All three are welded to a stock part, so they
+-- ride it and nothing is rebuilt.
 function BlockyBody.accessories(character)
 	local torso = character:FindFirstChild("UpperTorso")
 	local head = character:FindFirstChild("Head")
 	if not (torso and torso:IsA("BasePart") and head and head:IsA("BasePart")) then
+		warn("[BlockyBody] no torso or head to dress")
 		return 0
 	end
 	local made = 0
-	if not character:FindFirstChild("HG_Collar") then
-		block(character, "HG_Collar", Vector3.new(1.58, 0.22, 0.86), BlockyBody.COLOURS.collar, torso,
-			CFrame.new(0, torso.Size.Y * 0.5 - 0.02, 0))
-		made += 1
-	end
-	local hair = character:FindFirstChild("HG_Hair")
-	if not hair then
-		hair = Instance.new("Model")
-		hair.Name = "HG_Hair"
-		-- PASS 201: `CreatureSkin` dresses every model in the world that carries a `Kind` and a `MaxHP`, and it caught
-		-- this hair: the orange read back as the town palette grey 132,130,124 and the material as `Slate`. Its own
-		-- guard `Skinned` stops it, so the hair carries that mark from the moment it is built.
-		hair:SetAttribute("Skinned", true)
-		local C = BlockyBody.COLOURS
-		-- a cap on the crown, a swept top, a heavy back mass, a fringe and two side locks: the volume in the clip
-		block(hair, "Hair cap", Vector3.new(1.34, 0.26, 1.30), C.hair, head, CFrame.new(0, 0.63, 0))
-		block(hair, "Hair top", Vector3.new(1.10, 0.24, 1.02), C.hair, head, CFrame.new(0, 0.86, 0.06))
-		block(hair, "Hair crest", Vector3.new(0.86, 0.18, 0.30), C.hairLight, head, CFrame.new(0, 0.99, -0.16))
-		block(hair, "Hair back", Vector3.new(1.24, 0.78, 0.32), C.hair, head, CFrame.new(0, 0.10, 0.66))
-		block(hair, "Hair fringe", Vector3.new(1.34, 0.24, 0.22), C.hair, head, CFrame.new(0, 0.46, -0.64))
-		block(hair, "Hair lock L", Vector3.new(0.18, 0.56, 0.92), C.hairDark, head, CFrame.new(-0.63, 0.22, 0.10))
-		block(hair, "Hair lock R", Vector3.new(0.18, 0.56, 0.92), C.hairDark, head, CFrame.new(0.63, 0.22, 0.10))
-		made += 1
+	local ok, err = pcall(function()
+		if not character:FindFirstChild("HG_Collar") then
+			block(character, "HG_Collar", Vector3.new(1.58, 0.22, 0.86), BlockyBody.COLOURS.collar, torso,
+				CFrame.new(0, torso.Size.Y * 0.5 - 0.02, 0))
+			made += 1
+		end
+		for _, side in ipairs({ "Left", "Right" }) do
+			local foot = character:FindFirstChild(side .. "Foot")
+			local soleName = "HG_Sole" .. side
+			if foot and foot:IsA("BasePart") and not character:FindFirstChild(soleName) then
+				-- PASS 205: the first sole sat 0.03 studs UNDER the foot, so it was buried in the ground and never showed.
+				-- It is a band around the base of the shoe now: 1.02 wide, 0.10 tall, and its bottom sits on the foot's own
+				-- bottom face, so the light sole shows above the ground instead of inside it.
+				block(character, soleName, Vector3.new(foot.Size.X * 1.02, 0.10, foot.Size.Z * 1.06), BlockyBody.COLOURS.sole,
+					foot, CFrame.new(0, -foot.Size.Y * 0.5 + 0.05, -0.02))
+				made += 1
+			end
+		end
+		local hair = character:FindFirstChild("HG_Hair")
+		if not hair then
+			hair = Instance.new("Model")
+			hair.Name = "HG_Hair"
+			-- `CreatureSkin` skins every model that has a `Kind` and a `MaxHP`; its own `Skinned` mark stops it.
+			hair:SetAttribute("Skinned", true)
+			hair.Parent = head
+			local C = BlockyBody.COLOURS
+			-- PASS 203: GINGER, SPIKY, SITTING ON THE HEAD. The first build put a fringe slab and a rotated spike in
+			-- front of the face, and those drew the dark smear over the eyes; a spike also stood off the top. Every piece
+			-- here overlaps the piece under it and none crosses the front face of the head.
+			local C = BlockyBody.COLOURS
+			-- PASS 204: the cap sat low and wide and read as a hat brim over the brow. It is on top of the skull now,
+			-- the fringe is above the eyes, and the spikes are bigger and tilted outward so the shape reads as hair.
+			block(hair, "Hair cap", Vector3.new(1.18, 0.22, 1.18), C.hair, head, CFrame.new(0, 0.58, 0))
+			block(hair, "Hair top", Vector3.new(1.06, 0.20, 1.06), C.hair, head, CFrame.new(0, 0.76, 0.02))
+			block(hair, "Hair back", Vector3.new(1.14, 0.60, 0.26), C.hair, head, CFrame.new(0, 0.20, 0.56))
+			block(hair, "Hair fringe", Vector3.new(1.18, 0.22, 0.18), C.hair, head, CFrame.new(0, 0.52, -0.50))
+			block(hair, "Hair lock L", Vector3.new(0.16, 0.44, 0.72), C.hairDark, head, CFrame.new(-0.56, 0.22, 0.10))
+			block(hair, "Hair lock R", Vector3.new(0.16, 0.44, 0.72), C.hairDark, head, CFrame.new(0.56, 0.22, 0.10))
+			block(hair, "Hair spike L", Vector3.new(0.26, 0.40, 0.26), C.hairLight, head,
+				CFrame.new(-0.34, 0.90, -0.06) * CFrame.Angles(0, 0, math.rad(20)))
+			block(hair, "Hair spike R", Vector3.new(0.26, 0.36, 0.26), C.hair, head,
+				CFrame.new(0.32, 0.92, 0.08) * CFrame.Angles(0, 0, math.rad(-18)))
+			block(hair, "Hair spike mid", Vector3.new(0.24, 0.34, 0.24), C.hairLight, head,
+				CFrame.new(0.00, 0.94, -0.26) * CFrame.Angles(math.rad(16), 0, 0))
+			block(hair, "Hair spike front L", Vector3.new(0.20, 0.26, 0.22), C.hair, head,
+				CFrame.new(-0.12, 0.80, -0.40) * CFrame.Angles(math.rad(26), 0, math.rad(8)))
+			block(hair, "Hair spike front R", Vector3.new(0.20, 0.24, 0.22), C.hairDark, head,
+				CFrame.new(0.16, 0.80, -0.40) * CFrame.Angles(math.rad(24), 0, math.rad(-10)))
+			made += 1
+		end
+	end)
+	if not ok then
+		warn("[BlockyBody] dress failed: " .. tostring(err))
 	end
 	return made
+end
+
+-- The face is the plain Roblox face and nothing else: any decal or stray part over it is cleared.
+function BlockyBody.cleanFace(character)
+	local head = character:FindFirstChild("Head")
+	if not (head and head:IsA("BasePart")) then
+		return 0
+	end
+	local cleared = 0
+	local hair = head:FindFirstChild("HG_Hair")
+	for _, d in ipairs(head:GetDescendants()) do
+		-- PASS 202: KEEP OUR OWN HAIR. `dress` runs twice when a player joins (once from `CharacterAdded` and once
+		-- for the body already there), so this sweep used to delete the hair its own first pass had just built, and
+		-- the head showed bare. The hair model and everything inside it is skipped now.
+		if hair and (d == hair or d:IsDescendantOf(hair)) then
+			continue
+		end
+		if d:IsA("Decal") and d.Name ~= "face" then
+			d:Destroy()
+			cleared += 1
+		elseif d:IsA("BasePart") and string.find(string.lower(d.Name), "hair") then
+			-- a hair part left inside the head by an older build shows as a dark shape over the face
+			d:Destroy()
+			cleared += 1
+		end
+	end
+	local face = head:FindFirstChild("face")
+	if face and face:IsA("Decal") then
+		face.Texture = BlockyBody.FACE
+		face.Face = Enum.NormalId.Front
+	end
+	return cleared
 end
 
 -- Every part in the clip's colour. Sizes stay exactly as the stock rig gives them.
@@ -172,6 +238,7 @@ function BlockyBody.dress(character)
 	-- own value now and this file only paints and dresses it.
 
 	BlockyBody.paint(character)
+	BlockyBody.cleanFace(character)
 	BlockyBody.accessories(character)
 	return true
 end
