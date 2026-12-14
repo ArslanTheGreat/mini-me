@@ -35,6 +35,22 @@ label.TextYAlignment = Enum.TextYAlignment.Top
 label.Text = "HG_Debug"
 label.Parent = gui
 
+-- PASS 241: THE NUMBER COMES FROM WHERE THE POSE WRITES. The swing is pre-multiplied onto each joint's C0, so the
+-- angle is read from `C0 * base:Inverse()`: the label and the body cannot disagree again.
+local baseC0 = {}
+local function swingOf(map, name)
+	local j = map[name]
+	if not j then
+		return 0
+	end
+	if not baseC0[name] then
+		baseC0[name] = j.C0
+	end
+	local rel = j.C0 * baseC0[name]:Inverse()
+	local x = select(1, rel:ToEulerAnglesXYZ())
+	return math.deg(x)
+end
+
 local function joint(map, name)
 	local found = map[name]
 	return found and found.Transform or CFrame.identity
@@ -126,11 +142,9 @@ RunService.Heartbeat:Connect(function(dt)
 	-- floor read -0.10; the clearance is clamped at zero and only a lifted foot shows a positive number.
 	local footL = math.max(soleHeight(leftLeg), 0)
 	local footR = math.max(soleHeight(rightLeg), 0)
-	angleClock += 0.25
-	if angleClock >= 1.5 then
-		angleClock = 0
-		angleIndex = (angleIndex % #ANGLES) + 1
-	end
+	-- PASS 239: THE CAMERA STAYS ON THE SIDE. Cycling four angles every 1.5 s meant a still could land on any of
+	-- them, so a stride was rarely seen from the side. The side angle is pinned while the lane runs.
+	angleIndex = 1
 	local torsoPart = character:FindFirstChild("Torso")
 	if laneOn and torsoPart and camera then
 		if not wasScriptable then
@@ -165,10 +179,10 @@ RunService.Heartbeat:Connect(function(dt)
 	lastBodyPos = bodyPos
 	local slip = (slipBody > 0.01) and (slipFoot / slipBody) or 0
 	local clipState = character:GetAttribute("HG_ClipState")
-	local hipL = deg(joint(map, "Left Hip"))
-	local hipR = deg(joint(map, "Right Hip"))
-	local armL = deg(joint(map, "Left Shoulder"))
-	local armR = deg(joint(map, "Right Shoulder"))
+	local hipL = swingOf(map, "Left Hip")
+	local hipR = swingOf(map, "Right Hip")
+	local armL = swingOf(map, "Left Shoulder")
+	local armR = swingOf(map, "Right Shoulder")
 	local slide = math.max(math.abs(joint(map, "Left Hip").Position.Y), math.abs(joint(map, "Right Hip").Position.Y))
 	-- PASS 231: TWO COLUMNS. The HUD band at the top is about 150 px deep, so the readout sits under it at y=118 and
 	-- prints numbers in one column and their labels in the next, one row per measure, so no row can be cut.
