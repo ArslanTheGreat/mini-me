@@ -97,7 +97,7 @@ local wasScriptable = false
 -- eight frames the mean ratio says whether the foot stays with the ground (1.0) or slips (0.0).
 local slipSamples, slipFoot, slipBody, lastFootPos, lastBodyPos = {}, 0, 0, nil, nil
 local clock = 0
-local HIP_TURN = false -- PASS 250: the real 8-way clips do this job now; the hip write stays behind the flag.
+local HIP_TURN = true -- PASS 260: step 9 is on. The turn, tilt and sprint punch apply over the clip. -- PASS 250: the real 8-way clips do this job now; the hip write stays behind the flag.
 RunService.Heartbeat:Connect(function(dt)
 	if not HIP_TURN then
 		return
@@ -358,7 +358,7 @@ RunService.Heartbeat:Connect(function()
 		-- PASS 254: stop by the ANIMATOR's own list, not our table. Nine tracks played at once, two of them not
 		-- ours, so iterating our own cache could not silence them.
 		for _, tr in ipairs(tracks.animator:GetPlayingAnimationTracks()) do
-			if tr ~= want then
+			if tr ~= want and tr ~= current then
 				tr:Stop(0.1)
 			end
 		end
