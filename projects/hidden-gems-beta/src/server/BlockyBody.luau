@@ -95,7 +95,7 @@ end
 -- The white collar band, the trainers' soles and the ginger hair. All three are welded to a stock part, so they
 -- ride it and nothing is rebuilt.
 function BlockyBody.accessories(character)
-	local torso = character:FindFirstChild("UpperTorso")
+	local torso = character:FindFirstChild("Torso")
 	local head = character:FindFirstChild("Head")
 	if not (torso and torso:IsA("BasePart") and head and head:IsA("BasePart")) then
 		warn("[BlockyBody] no torso or head to dress")
@@ -107,18 +107,6 @@ function BlockyBody.accessories(character)
 			block(character, "HG_Collar", Vector3.new(1.58, 0.22, 0.86), BlockyBody.COLOURS.collar, torso,
 				CFrame.new(0, torso.Size.Y * 0.5 - 0.02, 0))
 			made += 1
-		end
-		for _, side in ipairs({ "Left", "Right" }) do
-			local foot = character:FindFirstChild(side .. "Foot")
-			local soleName = "HG_Sole" .. side
-			if foot and foot:IsA("BasePart") and not character:FindFirstChild(soleName) then
-				-- PASS 205: the first sole sat 0.03 studs UNDER the foot, so it was buried in the ground and never showed.
-				-- It is a band around the base of the shoe now: 1.02 wide, 0.10 tall, and its bottom sits on the foot's own
-				-- bottom face, so the light sole shows above the ground instead of inside it.
-				block(character, soleName, Vector3.new(foot.Size.X * 1.02, 0.10, foot.Size.Z * 1.06), BlockyBody.COLOURS.sole,
-					foot, CFrame.new(0, -foot.Size.Y * 0.5 + 0.05, -0.02))
-				made += 1
-			end
 		end
 		local hair = character:FindFirstChild("HG_Hair")
 		if not hair then
@@ -194,15 +182,11 @@ end
 -- Every part in the clip's colour. Sizes stay exactly as the stock rig gives them.
 function BlockyBody.paint(character)
 	local C = BlockyBody.COLOURS
-	paint(character, "UpperTorso", C.jacket)
-	paint(character, "LowerTorso", C.jacket)
+	-- PASS 220: R6 has one Torso, one piece per arm and per leg, and no hands or feet to colour separately.
+	paint(character, "Torso", C.jacket)
 	for _, side in ipairs({ "Left", "Right" }) do
-		paint(character, side .. "UpperArm", C.sleeve)
-		paint(character, side .. "LowerArm", C.sleeve)
-		paint(character, side .. "Hand", C.glove)
-		paint(character, side .. "UpperLeg", C.trouser)
-		paint(character, side .. "LowerLeg", C.trouser)
-		paint(character, side .. "Foot", C.shoe)
+		paint(character, side .. " Arm", C.sleeve)
+		paint(character, side .. " Leg", C.trouser)
 		-- PASS 202: STOCK SIZES ONLY. The owner's clips are the plain Roblox R15 body, so every part keeps the size
 		-- Roblox gives it: nothing here resizes a hand or a foot, and no part is rebuilt.
 	end
@@ -225,7 +209,7 @@ function BlockyBody.dress(character)
 		face.Face = Enum.NormalId.Front
 	end
 	-- The pickaxe welds here. A rig with no attachment drops the tool.
-	local hand = character:FindFirstChild("RightHand")
+	local hand = character:FindFirstChild("Right Arm")
 	if hand and hand:IsA("BasePart") then
 		if not hand:FindFirstChild("RightGripAttachment") then
 			local grip = Instance.new("Attachment")

@@ -301,7 +301,7 @@ function MovePose.bind(character)
 	-- The hip joint is `LowerTorso.Root` on an R15 rig, not a child of the HumanoidRootPart: a Play read on
 	-- 13 Dec 2026 listed 17 joints and `LowerTorso.Root` is the one that carries the pelvis. Any joint named
 	-- `Root` is accepted, so both rig kinds bind.
-	local lower = character:FindFirstChild("LowerTorso")
+	local lower = character:FindFirstChild("LowerTorso") or character:FindFirstChild("Torso")
 	joints.hip = lower and lower:FindFirstChild("Root") or nil
 	if not joints.hip then
 		for _, part in ipairs(character:GetChildren()) do
@@ -313,7 +313,7 @@ function MovePose.bind(character)
 		end
 	end
 	joints.neck = jointOn("Head", "Neck")
-	joints.waist = jointOn("UpperTorso", "Waist")
+	joints.waist = jointOn("UpperTorso", "Waist") or jointOn("Torso", "RootJoint")
 	joints.shoulderLeft = jointOn("LeftUpperArm", "LeftShoulder")
 	joints.shoulderRight = jointOn("RightUpperArm", "RightShoulder")
 	joints.character = character

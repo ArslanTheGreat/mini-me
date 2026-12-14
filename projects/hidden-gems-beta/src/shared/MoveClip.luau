@@ -29,8 +29,8 @@ local MoveClip = {}
 -- advanced by a fixed cycle (0.8 s) whatever the speed, and at 18 studs the down foot kept up with only 0.18 of
 -- the ground. `CYCLE` still sets the idle and the fallback.
 MoveClip.STRIDE = {
-	walk = 4.0,
-	run = 5.0,
+	walk = 3.96, -- the clip's own stride per cycle, 0.79 of a figure height
+	run = 5.02,
 }
 MoveClip.CYCLE = {
 	idle = 2.0, -- PASS 195: our own idle, two seconds for one breath
@@ -46,12 +46,12 @@ MoveClip.NUMBERS = {
 	-- PASS 202: `drop` IS A SMALL TILT OUT, NOT A DROP. The stock R15 rig already stands with the arms hanging at the
 	-- sides, so an 86 degree drop rotated them into the torso: measured at the idle, the upper arm sat at x 0.59 inside
 	-- a torso half a stud wider, and the forearm at x 0.03 under the chest. That is what took the arms away in Play.
-	idle = { lean = 0, hip = 0, knee = 0, ankle = 0, swing = 0, elbow = 10, elbowOut = 0, drop = 12, bounce = 0.03, flight = 0, breath = true },
+	idle = { lean = 0, hip = 0, swing = 0, bias = 0, slide = 0, drop = 7, bounce = 0.03, flight = 0, breath = true },
 	-- PASS 211: THE CLIP'S NUMBERS. The owner's own strips (`plans/RUN-CYCLE.md`, read off `walk-stride.png` at 25 fps)
 	-- give the walk an arm swing of 18, an elbow of 12 to 18, a foot that clears 0.59 studs and a lean of 3. Ours had a
 	-- 70 degree elbow (a sprint arm on a walk) and a knee that lifted the foot 0.85. Changed: elbow 70 to 15, knee 55 to
 	-- 38, lean 4 to 2.8 so the torso reads 4.0 as the owner asked (the clip's own 3 is one under that), stride 4.6 to 4.0.
-	walk = { lean = 2.8, hip = 30, knee = 38, ankle = 6, swing = 15, elbow = 12, elbowOut = 0, drop = 12, bounce = 0.04, flight = 0 },
+	walk = { lean = 2.8, hip = 26, swing = 16, bias = -3, slide = 0.60, drop = 7, bounce = 0.04, flight = 0 },
 	-- PASS 217: the arm numbers follow the owner's last read, not the strip: gap first, a low forearm, and a
 	-- narrower swing so the hand stays at hip height. The run: the same strips give a knee that folds to 108 at the heel kick, a thigh 42 forward and 38 back, elbows 88
 	-- at the front and 100 at the back, a sole that clears 1.03 studs, a bob of 0.18 and a lean of 12. Changed: knee 55 to
@@ -60,7 +60,7 @@ MoveClip.NUMBERS = {
 	-- clears 1.03 studs; on our longer leg (hip 2.19 above the floor against the clip figure's 1.80) the same 108 lifted
 	-- the sole 2.11 studs, which reads as a march. 55 is the angle that clears 1.1 studs here, and the clip's own
 	-- 1.03 is the number the eye sees.
-	run = { lean = 12, hip = 40, knee = 58, ankle = 10, swing = 18, elbow = 40, elbowOut = 0, drop = 12, bounce = 0.18, flight = 0.30 },
+	run = { lean = 12, hip = 36, swing = 16, bias = -10, slide = 1.10, drop = 7, bounce = 0.18, flight = 0.30 },
 }
 
 -- The joints this module writes, by the names the rig uses.
@@ -109,29 +109,23 @@ function MoveClip.pose(name: string, p: number, dir)
 		height = n.bounce * (0.5 - 0.5 * c)
 	end
 
+	-- PASS 220: THE RIG IS R6, ON THE OWNER'S OWN SPEC. R6 has six body parts and six joints - Head, Torso,
+	-- Left Arm, Right Arm, Left Leg, Right Leg with Neck, Left/Right Shoulder, Left/Right Hip and RootJoint - and no
+	-- elbow, wrist, knee or ankle. Every bend is a whole part turned or slid about its one joint, so the pose writes
+	-- exactly the joints that exist and nothing else.
+	--   RootJoint  the torso's pitch (the lean) and the root's bob height
+	--   Neck       minus the lean, so the head stays level
+	--   Left/Right Hip     the whole leg swings about X; the lift slides the whole leg up into the torso
+	--   Left/Right Shoulder the whole arm swings about X, with a few degrees of out-tilt about Z
+	local liftLeft = math.max(0, math.sin(tau * p - math.pi / 2))
+	local liftRight = math.max(0, math.sin(tau * p + math.pi / 2))
 	return {
-		Root = CFrame.new(0, height, 0) * CFrame.Angles(r(lean), 0, 0),
+		RootJoint = CFrame.new(0, height, 0) * CFrame.Angles(r(lean), 0, 0),
 		Neck = CFrame.Angles(r(-lean), 0, 0),
-		LeftHip = CFrame.Angles(r(-n.hip * legSwing), 0, 0),
-		RightHip = CFrame.Angles(r(n.hip * legSwing), 0, 0),
-		LeftKnee = CFrame.Angles(r(n.knee * liftLeft), 0, 0),
-		RightKnee = CFrame.Angles(r(n.knee * liftRight), 0, 0),
-		LeftAnkle = CFrame.Angles(r(-n.ankle * liftLeft), 0, 0),
-		RightAnkle = CFrame.Angles(r(-n.ankle * liftRight), 0, 0),
-		-- PASS 201: THE ARM JOINT'S AXES. The drop was written about X and the swing about Z, the wrong way round
-		-- for the stock rig: a drop about X swings the arm forward until it points at the camera and the body reads
-		-- as a T-pose with no hands. The drop is a roll about Z, mirrored per side, and the walk swing is a pitch
-		-- about X.
-		-- PASS 217: THE TILT WAS PUSHING THE ARMS IN. At 12 degrees out the closest arm-to-torso gap measured -0.35
-		-- studs, which is an overlap: the Z sign sent both arms toward the body. Mirrored the other way, the same 12
-		-- degrees opens the gap the owner asked for.
-		LeftShoulder = CFrame.Angles(r(n.swing * armSwing), 0, r(-n.drop)),
-		RightShoulder = CFrame.Angles(r(n.swing * armSwing), 0, r(n.drop)),
-		-- PASS 217: ONE AXIS AT THE ELBOW, AND MORE GAP AT THE SHOULDER. The forward yaw on the elbow is gone: the elbow
-		-- bends about X only, and less, so the forearm stays low beside the hip instead of lifting over the ribs. The
-		-- shoulder out-tilt is 12 degrees, which opens a visible gap between the arm and the torso for the whole swing.
-		LeftElbow = CFrame.Angles(r(n.elbow), r(n.elbowOut), 0),
-		RightElbow = CFrame.Angles(r(n.elbow), r(-n.elbowOut), 0),
+		["Left Hip"] = CFrame.new(0, n.slide * liftLeft, 0) * CFrame.Angles(r(-n.hip * legSwing), 0, 0),
+		["Right Hip"] = CFrame.new(0, n.slide * liftRight, 0) * CFrame.Angles(r(n.hip * legSwing), 0, 0),
+		["Left Shoulder"] = CFrame.Angles(r((n.bias or 0) + n.swing * armSwing), 0, r(-n.drop)),
+		["Right Shoulder"] = CFrame.Angles(r((n.bias or 0) + n.swing * armSwing), 0, r(n.drop)),
 	}
 end
 
