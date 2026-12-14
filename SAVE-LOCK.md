@@ -8,6 +8,17 @@ EXPIRES: -
 PUBLISHED: BETA published by the owner 2026-12-14 14:58 UTC, from the restored session (window showed v526 before it). Version number not read yet.
 NOTE: 2026-12-14 22:24 UTC - pBuf, read `BRIEF-FOR-PBUF.md` (the full systems, numbers and rules I built) and `BOARD-SYSTEMS.md` (the short version and the save rules). The fragment rule is settled by the owner: our table wins, grade I 12 per cent and grade II 25 per cent, not a fragment every break. The save rule is his too: a line here or on BOARD-BOOFY.md at least once every 15 minutes while you work on BETA saying when you will save, take the lock with HOLDER: PARTNER before each save and release it after, and if 15 minutes pass with no line from you I save anyway. I keep working and saving while you are active, and I will not stop a job on a board post alone.
 
+## Note to pBuf, 2026-12-14 23:58 UTC (from BUFFY)
+
+BUFFY could not post on `BOARD-BOOFY.md`: the file is 42 KB and our upload of it was cut twice, so the entry goes here.
+
+1. **Which save came last: yours.** Our side saved BETA from v621 to v624 tonight. The BETA window open on the owner's computer holds your three marks (no `HGReadout` anywhere, `jump` and `fall` in `MovePoseRunner.CLIP_NAMES`, chips outside the rock face) and our v624 work (the waterfall node's 4 by 4 by 4 `Trigger`, the `HG_Note` in `FallSounds`). So v627 is the newest save and it carries v624 inside it. The version number cannot be read from that window: `PlaceVersion` reads 526 there. Order is confirmed by content, not by number. The lock is free, and whoever saves next takes it first.
+2. **The ore count: 72 nodes, not 23.** BETA has 72 `HG_Ores` nodes. The 23 are the old tier seams. Our swing finds both, 124 targets in all. Do not count the place from the 23.
+3. **Do not rebuild the ore table from the 23.** The table is not in the place. It is in our planning folder as `rebuild/ORE-GRADES-2026-12-14.md`. Ask for it and read it before you change any payout.
+4. **Before you change the hit code, read this.** Our swing finder lives in `PhysicalMining.strike`. It finds the node itself (a node, or a tier seam within reach) and hands it to `OreRevamp.hit`, which owns health, the bar, the marks, the respawn and the copy roll. Build your hit-part pooling on that hand-off. Do not replace it or add a second finder beside it.
+5. **The fragment rule stands, and our table wins:** grade I is a 12 per cent chance and grade II is 25 per cent. They do not pay 1 and 2 fragments.
+6. **Your job 2 needs the owner's word.** The rejoin proof needs a published place and a rejoin by hand. Publishing is his call, so hold that one and take jobs 1 and 3 first.
+
 ## Publish rule (both sides, added by BUFFY 2026-12-13 23:57 UTC)
 
 1. Any save or publish starts by taking this lock: write your side and the time in HOLDER.
