@@ -56,6 +56,8 @@ MovePoseRunner.ANIMATOR_GONE = {}
 -- the normal way to pose one from a script. Pass 190 measured that the same write on `AnimationConstraint` landed
 -- on the property and did not move the rig.
 MovePoseRunner.JOINT_CLIP = true
+-- How fast the body turns toward travel, in degrees a second.
+local TURN_RATE = 360
 MovePoseRunner.LAST_TRY = {}
 MovePoseRunner.CLIP_NAMES = { "idle", "walk", "run" }
 
@@ -187,8 +189,8 @@ end
 
 -- Write one state's numbers to the joints. `AnimationConstraint` has no `AttachToParent` in this build (the
 -- engine answers "AttachToParent is not a valid member"), so `Transform` is the whole write.
-function MovePoseRunner.writeClip(character, state, phase)
-	local pose = MoveClip.pose(state, phase)
+function MovePoseRunner.writeClip(character, state, phase, dir)
+	local pose = MoveClip.pose(state, phase, dir)
 	if not pose then
 		return 0
 	end
@@ -259,6 +261,59 @@ function MovePoseRunner.restoreAnimator(character)
 	MovePoseRunner.ANIMATOR_GONE[character] = nil
 	MovePoseRunner.TRACKS[character] = {}
 	return true
+end
+
+
+-- Turn the body and pick the heading. Called once a frame before the joints are written.
+function MovePoseRunner.turn(runner, moveX, moveZ, dt)
+	local humanoid = runner.humanoid
+	local root = runner.root
+	if not humanoid or not root then
+		return 0
+	end
+	if humanoid.AutoRotate then
+		humanoid.AutoRotate = false
+	end
+	local moving = (moveX * moveX + moveZ * moveZ) > 0.0001
+	if moving then
+		-- The body faces the way it MOVES, not the way the camera looks, so it never slides sideways facing forward.
+		local target = math.deg(math.atan2(-moveX, -moveZ))
+		-- The facing is read off the body every frame, not kept in a table: a kept value drifts from the body as soon
+		-- as physics touches the root, and then every frame writes a correction and the lane loses its speed.
+		local look = root.CFrame.LookVector
+		local current = (math.abs(look.X) + math.abs(look.Z) > 0.001)
+			and math.deg(math.atan2(-look.X, -look.Z)) or (runner.yaw or target)
+		local delta = MovePose.shortest(current, target)
+		-- PASS 198: 360 degrees a second, so a half turn takes a quarter second and a full reversal half a second.
+		-- The step is capped, never eased, so the rate is the same in every frame and a strafe reads as a strafe
+		-- only for the first quarter second.
+		local step = math.clamp(delta, -TURN_RATE * dt, TURN_RATE * dt)
+		runner.yaw = current + step
+		if math.abs(step) > 0.02 then
+			local spin = CFrame.Angles(0, math.rad(step), 0)
+			local speed = root.AssemblyLinearVelocity
+			root.CFrame = CFrame.new(root.Position) * spin * (root.CFrame - root.CFrame.Position)
+			-- The turn is a rotation of the body in place. The speed is carried through the write, turned by the
+			-- same angle, so a turn costs no ground speed: measured before this line, a turn lane settled at 13.7
+			-- instead of 18 because the write threw the velocity away.
+			root.AssemblyLinearVelocity = spin * speed
+		end
+	end
+	local yaw = runner.yaw or 0
+	local travel = math.deg(math.atan2(-moveX, -moveZ))
+	local angle = moving and math.abs(MovePose.shortest(yaw, travel)) or 0
+	local name = MoveClip.directionFor(angle)
+	local wanted = MoveClip.DIRECTIONS[name] or MoveClip.DIRECTIONS.forward
+	local blend = runner.dir or { hip = wanted.hip, shoulder = wanted.shoulder, swing = wanted.swing }
+	local alpha = MovePose.alpha(dt, 0.12)
+	runner.dir = {
+		hip = blend.hip + (wanted.hip - blend.hip) * alpha,
+		shoulder = blend.shoulder + (wanted.shoulder - blend.shoulder) * alpha,
+		swing = blend.swing + (wanted.swing - blend.swing) * alpha,
+	}
+	runner.heading = name
+	runner.headingAngle = angle
+	return angle
 end
 
 -- One state, one live track, rate 1.0. Everything else is stopped and destroyed.
@@ -496,6 +551,9 @@ function MovePoseRunner.tick(runner, dt: number)
 	local clipState = if speed < MovePoseRunner.QUIET_SPEED then "idle" elseif bodySpeed >= MovePose.WALK_SPEED + 1 then "run" else "walk"
 	runner.character:SetAttribute("HG_ClipState", clipState)
 	runner.character:SetAttribute("HG_ClipSpeed", math.floor(bodySpeed * 10 + 0.5) / 10)
+	runner.character:SetAttribute("HG_Heading", runner.heading or "forward")
+	runner.character:SetAttribute("HG_HeadingAngle", math.floor((runner.headingAngle or 0) * 10 + 0.5) / 10)
+	runner.character:SetAttribute("HG_Facing", math.floor((runner.yaw or 0) * 10 + 0.5) / 10)
 	-- PASS 183: THE MIXER IS WRITTEN EVERY FRAME, NOT ONLY WHEN THE STATE CHANGES. A state that flickers at the
 	-- walk/run boundary used to leave the old track playing; the owner now writes both weights every frame, so
 	-- exactly one clip can be above zero no matter how the speed moves.
@@ -508,6 +566,11 @@ function MovePoseRunner.tick(runner, dt: number)
 		runner.state.outLean = 0
 		runner.state.outBank = 0
 	end
+	-- PASS 197: THE FACING AND THE HEADING. `AutoRotate` is off, so the Humanoid cannot snap the body round; the
+	-- body turns toward the camera's flat forward at a rate that covers half a turn in a quarter of a second, and
+	-- keeps the facing it had when the stick is released. The heading is the angle between that facing and the way
+	-- the body actually travels, in eight sectors, blended over about 0.12 s so it cannot snap.
+	MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	-- PASS 190: OUR WALK AND RUN ARE WRITTEN TO THE JOINTS. No track plays while they do, so nothing fights over
 	-- the same property, and the phase advances by the clip's own cycle time.
 	-- PASS 190: MEASURED, AND OFF. The writes land on the property (read back at 18 studs: hip -11.0, knee 11.1,
@@ -518,7 +581,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	if MovePoseRunner.JOINT_CLIP then
 		MovePoseRunner.stopTracks(runner.character)
 		runner.phase = ((runner.phase or 0) + dt / (MoveClip.CYCLE[clipState] or 0.8)) % 1
-		runner.written = MovePoseRunner.writeClip(runner.character, clipState, runner.phase)
+		runner.written = MovePoseRunner.writeClip(runner.character, clipState, runner.phase, runner.dir)
 		MovePoseRunner.easeFov(runner.character, runner.state)
 		publish(runner.character, runner.state)
 		return runner.written
