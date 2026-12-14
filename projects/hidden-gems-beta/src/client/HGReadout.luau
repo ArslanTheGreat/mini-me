@@ -255,7 +255,7 @@ end)
 -- this twice. Each id is loaded once at attach on a Movement-priority track; the chosen clip is played on a
 -- 0.2 s fade and its rate set with AdjustSpeed. Ids: walk/run from MovementClips, idle/jump/fall from the
 -- classic R6 set the NPCs already use.
-local MovementClips = require(game:GetService("ReplicatedStorage"):WaitForChild("HG_MovementClips", 5) or script)
+local MovementClips = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("MovementClips"))
 local IDLE = 507766666
 local JUMP = 507765000
 local FALL = 507767968
