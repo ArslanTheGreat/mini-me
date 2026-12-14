@@ -51,11 +51,16 @@ local MoveClip = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("
 
 MovePoseRunner.TRACKS = {}
 MovePoseRunner.JOINTS = {}
+MovePoseRunner.BASE = {}
 MovePoseRunner.ANIMATOR_GONE = {}
 -- PASS 191: ON. The character is the stock R15 rig now, whose joints are `Motor6D`, and `Motor6D.Transform` is
 -- the normal way to pose one from a script. Pass 190 measured that the same write on `AnimationConstraint` landed
 -- on the property and did not move the rig.
-MovePoseRunner.JOINT_CLIP = true
+-- PASS 245: ROBLOX'S OWN ANIMATION SET DRIVES THE PLAYER. The NPCs in `server/People.luau` play the stock R6
+-- assets - idle 507766666, walk 507777826, run 507767714 - and they read better than the hand-posed body. So the
+-- hand-posed writer is OFF behind this flag, and `Animate` is left alone to run the real clips. The writer and its
+-- numbers stay here, unused, ready to come back if the clips ever look worse.
+MovePoseRunner.JOINT_CLIP = false
 -- How fast the body turns toward travel, in degrees a second.
 local TURN_RATE = 360
 MovePoseRunner.LAST_TRY = {}
@@ -196,10 +201,25 @@ function MovePoseRunner.writeClip(character, state, phase, dir)
 	end
 	local map = MovePoseRunner.constraints(character)
 	local written = 0
+	local base = MovePoseRunner.BASE[character]
+	if not base then
+		base = {}
+		for name, joint in pairs(map) do
+			base[name] = joint.C0
+		end
+		MovePoseRunner.BASE[character] = base
+	end
 	for name, turn in pairs(pose) do
 		local joint = map[name]
-		if joint and joint.Parent then
-			joint.Transform = turn
+		local rest = base[name]
+		if joint and joint.Parent and rest then
+			-- PASS 240: PRE-MULTIPLY IN THE TORSO'S FRAME. Every R6 limb joint carries a 90 degree Y in its C0, so a
+			-- rotation on the joint's own X swings the limb inward. A rotation placed BEFORE the base takes the
+			-- torso's axes instead, where X is forward: the limb swings forward and back on any rig. The base C0 is
+			-- captured once and never recomputed, so nothing can drift frame to frame.
+			local pitch = select(1, turn:ToEulerAnglesXYZ())
+			joint.C0 = CFrame.Angles(pitch, 0, 0) * rest
+			joint.Transform = CFrame.new(0, turn.Position.Y, 0)
 			written += 1
 		end
 	end
@@ -429,13 +449,9 @@ function MovePoseRunner.attach(character)
 	-- enough for a script that has already started its own tracks, so the script is removed from the character
 	-- and its `mood` animations are cleared. This is the source, not a filter: nothing on this character can play
 	-- a clip except `MovePoseRunner.clips`.
+	-- PASS 245: `Animate` IS KEPT. Destroying it was right while the pose writer owned the joints; now the stock
+	-- clips are the look, so the script that plays idle, walk, run, jump, fall and climb must survive attach.
 	local animate = character:FindFirstChild("Animate")
-	if animate then
-		if animate:IsA("BaseScript") then
-			animate.Disabled = true
-		end
-		animate:Destroy()
-	end
 	-- every track already alive is stopped, whatever played it: this module is the only owner from here on
 	local animator = humanoid:FindFirstChildOfClass("Animator")
 	if animator then
