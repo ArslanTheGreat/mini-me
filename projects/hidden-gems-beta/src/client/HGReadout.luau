@@ -255,7 +255,34 @@ end)
 -- this twice. Each id is loaded once at attach on a Movement-priority track; the chosen clip is played on a
 -- 0.2 s fade and its rate set with AdjustSpeed. Ids: walk/run from MovementClips, idle/jump/fall from the
 -- classic R6 set the NPCs already use.
-local MovementClips = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("MovementClips"))
+-- PASS 252: THE IDS LIVE IN THE LOADER. No require and no WaitForChild, so nothing can hold the thread.
+local MovementClips = { R6 = {
+	WalkForward = 92307926610079, WalkLeft = 76537187704012, WalkRight = 125882460189284,
+	RunForward = 134323491630358, RunLeft = 110743909266744, RunRight = 133512775543647,
+}, WalkAnimSpeed = 18, RunAnimSpeed = 26, RunThreshold = 20 }
+function MovementClips.choose(speed, wishWorld, facing)
+	local running = speed >= MovementClips.RunThreshold
+	local prefix = running and "Run" or "Walk"
+	local reference = running and MovementClips.RunAnimSpeed or MovementClips.WalkAnimSpeed
+	local flatWish = Vector3.new(wishWorld.X, 0, wishWorld.Z)
+	if flatWish.Magnitude < 0.05 then
+		return MovementClips.R6[prefix .. "Forward"], 1
+	end
+	local flatFacing = Vector3.new(facing.X, 0, facing.Z).Unit
+	local dir = flatWish.Unit
+	local right = flatFacing:Cross(Vector3.yAxis).Unit
+	local forwardness = dir:Dot(flatFacing)
+	local rightness = dir:Dot(right)
+	local suffix, sign = "Forward", 1
+	if forwardness < -0.4 then
+		suffix, sign = "Forward", -1
+	elseif rightness > 0.4 then
+		suffix = "Right"
+	elseif rightness < -0.4 then
+		suffix = "Left"
+	end
+	return MovementClips.R6[prefix .. suffix], math.clamp(speed / reference, 0.6, 1.6) * sign
+end
 local IDLE = 507766666
 local JUMP = 507765000
 local FALL = 507767968
@@ -286,6 +313,7 @@ local function buildTracks(character)
 	tracks.Jump = load(JUMP, Enum.AnimationPriority.Action)
 	tracks.Fall = load(FALL, Enum.AnimationPriority.Action)
 	current, currentId = nil, nil
+	print("[HG] loader built tracks:", (function() local n = 0 for _ in pairs(tracks) do n += 1 end return n end)())
 	return true
 end
 
@@ -324,5 +352,55 @@ RunService.Heartbeat:Connect(function()
 	end
 	if current then
 		current:AdjustSpeed(playback)
+	end
+end)
+
+-- PASS 252: the white cuff and hand. The probe showed `Left Arm` carried only two Attachments and no glove part,
+-- which is why no white ever showed at the end of an arm. A cuff band and a hand block are welded to each arm.
+local gloved = false
+RunService.Heartbeat:Connect(function()
+	local character = player.Character
+	if gloved or not character then
+		return
+	end
+	local ok = true
+	for _, side in ipairs({ "Left Arm", "Right Arm" }) do
+		local arm = character:FindFirstChild(side)
+		if not arm then
+			ok = false
+			break
+		end
+		if not arm:FindFirstChild("HG_Cuff") then
+			local cuff = Instance.new("Part")
+			cuff.Name = "HG_Cuff"
+			cuff.Size = Vector3.new(1.04, 0.34, 1.04)
+			cuff.Color = Color3.fromRGB(255, 255, 255)
+			cuff.Material = Enum.Material.SmoothPlastic
+			cuff.CanCollide = false
+			cuff.Massless = true
+			cuff.Parent = character
+			cuff.CFrame = arm.CFrame * CFrame.new(0, -0.85, 0)
+			local weld = Instance.new("WeldConstraint")
+			weld.Part0 = arm
+			weld.Part1 = cuff
+			weld.Parent = cuff
+			local hand = Instance.new("Part")
+			hand.Name = "HG_Hand"
+			hand.Size = Vector3.new(1, 0.46, 1)
+			hand.Color = Color3.fromRGB(255, 255, 255)
+			hand.Material = Enum.Material.SmoothPlastic
+			hand.CanCollide = false
+			hand.Massless = true
+			hand.Parent = character
+			hand.CFrame = arm.CFrame * CFrame.new(0, -1.25, 0)
+			local weld2 = Instance.new("WeldConstraint")
+			weld2.Part0 = arm
+			weld2.Part1 = hand
+			weld2.Parent = hand
+		end
+	end
+	if ok then
+		gloved = true
+		print("[HG] gloves welded")
 	end
 end)
