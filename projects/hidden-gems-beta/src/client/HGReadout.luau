@@ -418,3 +418,77 @@ RunService.Heartbeat:Connect(function()
 		print("[HG] gloves welded")
 	end
 end)
+
+-- PASS 255: THE DIRECTIONAL TURN, PORTED. Numbers taken from `DirectionalTurn_R6.lua` in the reference folder.
+-- Hips turn about Y by XResult = moveLocal.X * (RangeOfMotion - |moveLocal.Z| * RangeOfMotion / 2) with
+-- RangeOfMotion = 40. The torso counter-turns by RangeOfMotionTorso = 80 - 40 and the neck counter-turns again so
+-- the head stays level. A tilt table leans the root and a sprint punch adds 0.6 rad that decays at 4.0 per second.
+-- Every value is lerped into C0 at LerpSpeed = 0.005. It skips entirely while a phase hold or a crouch is active.
+local RANGE = 40
+local RANGE_TORSO = 80 - 40
+local LERP = 0.005
+local PUNCH = 0.6
+local PUNCH_DECAY = 4.0
+local TILT = { Walk = 3, Sprint = 11, Crouch = 16 }
+
+local turnBases, punch, wasRunning = nil, 0, false
+RunService.Heartbeat:Connect(function(dt)
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local torso = character and character:FindFirstChild("Torso")
+	if not (humanoid and root and torso) then
+		turnBases = nil
+		return
+	end
+	local held = game:GetService("ReplicatedStorage"):FindFirstChild("HG_PhaseHold")
+	if held or humanoid.WalkSpeed <= 8 then
+		return
+	end
+	local rootJoint = root:FindFirstChild("RootJoint")
+	local neck = torso:FindFirstChild("Neck")
+	if not (rootJoint and neck) then
+		return
+	end
+	local hips = {}
+	for _, d in ipairs(root:GetChildren()) do
+		if d:IsA("Motor6D") and (d.Name == "Left Hip" or d.Name == "Right Hip") then
+			hips[d.Name] = d
+		end
+	end
+	if not (hips["Left Hip"] and hips["Right Hip"]) then
+		return
+	end
+	if not turnBases then
+		turnBases = {
+			hips = { ["Left Hip"] = hips["Left Hip"].C0, ["Right Hip"] = hips["Right Hip"].C0 },
+			neck = neck.C0,
+			root = rootJoint.C0,
+		}
+	end
+
+	local speed = humanoid.WalkSpeed
+	local running = speed >= 20
+	local moveLocal = root.CFrame:VectorToObjectSpace(humanoid.MoveDirection * speed) / math.max(speed, 1)
+	local x = moveLocal.X
+	local z = moveLocal.Z
+	local xResult = x * (RANGE - math.abs(z) * RANGE / 2)
+	xResult = math.clamp(xResult, -RANGE, RANGE)
+
+	-- the sprint punch: 0.6 rad on the frame sprint starts, then 4.0 rad per second of decay
+	if running and not wasRunning then
+		punch = PUNCH
+	end
+	wasRunning = running
+	punch = math.max(0, punch - PUNCH_DECAY * dt)
+
+	local tilt = math.rad(TILT[running and "Sprint" or "Walk"])
+	local hipAngle = math.rad(xResult)
+	for name, base in pairs(turnBases.hips) do
+		local sign = (name == "Left Hip") and 1 or -1
+		local goal = CFrame.Angles(0, hipAngle * sign, 0)
+		hips[name].C0 = hips[name].C0:Lerp(goal * base, LERP)
+	end
+	local torsoGoal = CFrame.Angles(0, math.rad(-xResult * RANGE_TORSO / RANGE), 0) * CFrame.Angles(tilt + punch, 0, 0)
+	neck.C0 = neck.C0:Lerp(torsoGoal * turnBases.neck, LERP)
+end)
