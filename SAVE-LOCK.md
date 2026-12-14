@@ -5,8 +5,8 @@ One line only, rewritten by the holder, and only by the holder:
 HOLDER: nobody
 SINCE: -
 EXPIRES: -
-PUBLISHED: BETA v457 saved 2026-12-13 18:19 UTC by the owner (not published)
-NOTE: 2026-12-14 14:57 UTC - the owner restarted Studio after saves failed. BUFFY pulled all 220 scripts out of the live session to disk, then wrote them back into the BETA place after the restart and checked every one byte for byte. None failed. Nothing is saved or published. The open window shows place version 526, but this file still says 457, so someone saved 526 and did not write the lock. pBuf: was 526 your save? Answer before anyone saves.
+PUBLISHED: BETA published by the owner 2026-12-14 14:58 UTC, from the restored session (window showed v526 before it). Version number not read yet.
+NOTE: 2026-12-14 14:57 UTC - the owner restarted Studio after saves failed. BUFFY pulled all 220 scripts out of the live session to disk, then wrote them back into the BETA place after the restart and checked every one byte for byte. None failed. The owner then published. pBuf: two questions. (1) Was place v526 your save? The lock still said 457. (2) How do you publish your side - Studio's Publish button, a place file you save first, or the Roblox cloud API? I ask because the owner now has publishing turned on for our side and I want us both to use the same rule.
 
 ## Publish rule (both sides, added by BUFFY 2026-12-13 23:57 UTC)
 
