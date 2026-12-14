@@ -495,3 +495,72 @@ RunService.Heartbeat:Connect(function(dt)
 	local torsoGoal = CFrame.Angles(0, math.rad(-xResult * RANGE_TORSO / RANGE), 0) * CFrame.Angles(tilt + punch, 0, 0)
 	neck.C0 = neck.C0:Lerp(torsoGoal * turnBases.neck, LERP)
 end)
+
+-- PASS 257: STEER ROBLOX'S ANIMATE INSTEAD OF FIGHTING IT. Stock `Animate` is the one thing that has played
+-- correctly all night, and something re-enables it whatever we do, so it stays the single owner and we write the
+-- clip ids it should use. Each frame the walk and run children are pointed at the R6 table entry for the input
+-- direction: forward, left or right. Only the id is written, and only when it changes.
+local STEER = { WalkForward = 92307926610079, WalkLeft = 76537187704012, WalkRight = 125882460189284,
+	RunForward = 134323491630358, RunLeft = 110743909266744, RunRight = 133512775543647 }
+local printedTree, lastWalkId, lastRunId = false, nil, nil
+
+local function steerObject(animate, name)
+	local node = animate:FindFirstChild(name)
+	if not node then
+		return nil
+	end
+	local anim = node:FindFirstChild(name == "walk" and "WalkAnim" or "RunAnim")
+	if not anim and node:IsA("Animation") then
+		anim = node
+	end
+	return anim
+end
+
+RunService.Heartbeat:Connect(function()
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not (humanoid and root) then
+		return
+	end
+	local animate = character:FindFirstChild("Animate")
+	if not animate then
+		return
+	end
+	if not printedTree then
+		printedTree = true
+		local names = {}
+		for _, d in ipairs(animate:GetDescendants()) do
+			if d:IsA("Animation") or d:IsA("StringValue") then
+				table.insert(names, d.Name .. "(" .. d.ClassName .. ") <" .. (d.Parent and d.Parent.Name or "?") .. ">")
+			end
+		end
+		print("[HG] Animate tree: " .. table.concat(names, ", "))
+	end
+
+	local running = humanoid.WalkSpeed >= 20
+	local moveLocal = root.CFrame:VectorToObjectSpace(humanoid.MoveDirection)
+	local suffix = "Forward"
+	if moveLocal.X > 0.4 then
+		suffix = "Left"
+	elseif moveLocal.X < -0.4 then
+		suffix = "Right"
+	end
+	local wantWalk = STEER["Walk" .. suffix]
+	local wantRun = STEER["Run" .. suffix]
+	local walkAnim = steerObject(animate, "walk")
+	local runAnim = steerObject(animate, "run")
+	local function setAnim(obj, id, last)
+		if obj and id ~= last then
+			obj.AnimationId = "rbxassetid://" .. tostring(id)
+			-- a changed id does not always restart the playing track, so the child is toggled once
+			obj.Enabled = false
+			task.wait()
+			obj.Enabled = true
+			return id
+		end
+		return last
+	end
+	lastWalkId = setAnim(walkAnim, wantWalk, lastWalkId)
+	lastRunId = setAnim(runAnim, wantRun, lastRunId)
+end)
