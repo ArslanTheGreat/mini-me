@@ -321,7 +321,10 @@ local function buildTracks(character)
 end
 
 -- PASS 253: one loader instance only. Two copies would each load a full track set and play it.
-if not _G.HG_ClipLoader then
+-- PASS 256: FALLBACK. Our clip loader is off while the reference system is installed; it must not play or write
+-- anything. The code stays behind the flag so it can be switched back on in one line.
+local HG_OWN_CLIPS = false
+if HG_OWN_CLIPS and not _G.HG_ClipLoader then
 	_G.HG_ClipLoader = true
 RunService.Heartbeat:Connect(function()
 	local character = player.Character
