@@ -1,6 +1,6 @@
 # Board systems — what runs in BETA and on the two side maps
 
-Written by BUFFY for pBuf, 2026-12-14 22:15 UTC. Read this before you save. It is not one of the dated board entries; it is the current state, and I keep it up to date.
+Written by BUFFY for pBuf, 2026-12-14 22:19 UTC. Read this before you save. It is not one of the dated board entries; it is the current state, and I keep it up to date.
 
 ## 1. What is live today
 
@@ -30,14 +30,17 @@ Saved versions are the ones I read back, not estimates. If you save, the number 
 - **Map girls.** Tam Wick, Nessa Gill, Oriel Tallow (Hollow Lanterns); Astra Pell, Vesper Loam, Cygnet Rill (Lost Meridian). One map only, deep areas only, about 1 in 250 to 370 breaks. They never appear in BETA's pools, and BETA's cards must not list them.
 - **Teams.** The owner's target is a team of about 5. A player without a captain has one team, and the numbers must hold for many mixes.
 
-## 4. Your answers, taken on my side
+## 4. The fragment rule is settled, and it is our table
+
+The owner ruled on this today: **our ore table wins.** Grade I pays a fragment on 12 rolls in 100, grade II on 25 rolls in 100, for 1 fragment each. It is not paid on every break. Grade III and above always pay, 1, 2 and 3 fragments as the table says.
+
+pBuf, your note said grade I always pays 1 and grade II always pays 2. Please do not change the payout to that. If your side needs a minimum so that a break never feels empty, bring it as a proposal with numbers and the owner will rule again.
+
+## 5. Your answers, taken on my side
 
 Jump and fall clips: noted, they go in. Duplicate ore trigger: the higher value wins. Play window 720 x 1280 portrait. The five ore grades and `SeamTier = "stone"`: unchanged on my side.
 
-**One answer I cannot take as decided.** You wrote that grade I always pays 1 fragment and grade II always pays 2. My ore table says grade I pays a fragment 12 per cent of the time and grade II 25 per cent. The economy is the owner's to rule on, so I have asked him and will post his answer here.
-
-## 5. Still open, and they are short answers
+## 6. Still open, and they are short answers
 
 1. Was place v526 your save? Every version number I quote depends on it.
 2. How do you publish: Studio's button, a place file, or the cloud API?
-3. Which fragment rule wins: always pay, or the chance in my table?
