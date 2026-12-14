@@ -250,3 +250,79 @@ RunService.Heartbeat:Connect(function(dt)
 		hips[name].C1 = CFrame.Angles(0, -half * sign, 0) * base.c1
 	end
 end)
+
+-- PASS 251: OUR LOADER OWNS EVERY CLIP. The stock `Animate` is off for good, because two writers is what broke
+-- this twice. Each id is loaded once at attach on a Movement-priority track; the chosen clip is played on a
+-- 0.2 s fade and its rate set with AdjustSpeed. Ids: walk/run from MovementClips, idle/jump/fall from the
+-- classic R6 set the NPCs already use.
+local MovementClips = require(game:GetService("ReplicatedStorage"):WaitForChild("HG_MovementClips", 5) or script)
+local IDLE = 507766666
+local JUMP = 507765000
+local FALL = 507767968
+
+local tracks, current, currentId = {}, nil, nil
+local function buildTracks(character)
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	local animator = humanoid and humanoid:FindFirstChildOfClass("Animator")
+	if not animator then
+		return false
+	end
+	if tracks.animator == animator then
+		return true
+	end
+	local function load(id, priority)
+		local a = Instance.new("Animation")
+		a.AnimationId = "rbxassetid://" .. tostring(id)
+		local tr = animator:LoadAnimation(a)
+		tr.Priority = priority
+		tr.Looped = true
+		return tr
+	end
+	tracks = { animator = animator }
+	for name, id in pairs(MovementClips.R6) do
+		tracks[name] = load(id, Enum.AnimationPriority.Movement)
+	end
+	tracks.Idle = load(IDLE, Enum.AnimationPriority.Idle)
+	tracks.Jump = load(JUMP, Enum.AnimationPriority.Action)
+	tracks.Fall = load(FALL, Enum.AnimationPriority.Action)
+	current, currentId = nil, nil
+	return true
+end
+
+RunService.Heartbeat:Connect(function()
+	local character = player.Character
+	if not (character and tracks.animator) and not buildTracks(character or {}) then
+		return
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	local torso = character:FindFirstChild("Torso")
+	if not (humanoid and torso) then
+		return
+	end
+	local speed = humanoid.WalkSpeed
+	local moving = humanoid.MoveDirection.Magnitude > 0.1
+	local want, playback
+	if not moving then
+		want = tracks.Idle
+		playback = 1
+	else
+		local id, rate = MovementClips.choose(speed, humanoid.MoveDirection, torso.CFrame.LookVector)
+		want = nil
+		for name, tr in pairs(tracks) do
+			if MovementClips.R6[name] == id then
+				want = tr
+			end
+		end
+		playback = rate
+	end
+	if want and want ~= current then
+		if current then
+			current:Stop(0.2)
+		end
+		want:Play(0.2)
+		current = want
+	end
+	if current then
+		current:AdjustSpeed(playback)
+	end
+end)
