@@ -452,6 +452,12 @@ function MovePoseRunner.attach(character)
 	-- PASS 245: `Animate` IS KEPT. Destroying it was right while the pose writer owned the joints; now the stock
 	-- clips are the look, so the script that plays idle, walk, run, jump, fall and climb must survive attach.
 	local animate = character:FindFirstChild("Animate")
+	-- PASS 246: `Animate` WAS DISABLED, NOT JUST DESTROYED. A live read showed `Disabled=true` on a character
+	-- whose Animate was still there, with all nine clips inside it and no track playing, so nothing moved the
+	-- limbs. Keeping the script was not enough: it has to be switched back on.
+	if animate and animate:IsA("BaseScript") then
+		animate.Disabled = false
+	end
 	-- every track already alive is stopped, whatever played it: this module is the only owner from here on
 	local animator = humanoid:FindFirstChildOfClass("Animator")
 	if animator then
