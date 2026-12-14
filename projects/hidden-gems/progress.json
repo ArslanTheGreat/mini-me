@@ -633,6 +633,18 @@
     {
       "title": "Pass 135: two faults found on the way - the missing Zones module and the HG_Sky dictionary",
       "detail": "ReplicatedStorage.Shared.Zones was not in the place, so the zone test fell back to the built-in boxes that sit at the origin and the mine volume never matched. The module is pushed. DayCycle.apply also wrote workspace:SetAttribute(\"HG_Sky\", {...}), a dictionary, which Roblox rejects with 'Dictionary is not a supported attribute type'; that write is gone and no client reads it."
+    },
+    {
+      "title": "The walk animation is back: two stale movement copies are gone, and HGReadout is retired",
+      "detail": "`MovePoseRunner` and `Locomotion` each had a stale copy in the live place, and at spawn they destroyed `Animate`, so no walk clip played. Both copies are gone. One module loads the clips (`client/MovePoseRunner.luau`), `client/Locomotion.luau` starts it and loads nothing, and `scripts/test/test_locomotion_owner.py` fails on a second loader. `HGReadout` is retired with its readout column, so nothing draws a debug overlay into a capture, and the guard reads 6 of 6. Foot dust is in with the movement set. The saves are v610 and v627, both made in the build chat, and no commit on GitHub holds them yet."
+    },
+    {
+      "title": "The pickaxe lands on real seams, and every ore grade pays something",
+      "detail": "A new `Seams` finder replaces the old `BETA_Nodes` lookups, so a hit resolves against the seams a player sees, with `PITCH_CAP_DEG = 95`, 20 frames at 30 fps and contact on frame 7 (0.2333 s). No node is a dead end: grade I pays 1 fragment and grade II pays 2, every higher grade pays at least that, and a duplicate ore trigger takes the higher of the two values, because a duplicate must never lower a reward. The Seams finder and the fragment payout are in the build chat (`927705e`); the finder's code is not in this repo yet, so its record stands on the board."
+    },
+    {
+      "title": "Chips leave the ore face outward, and the strike dust is still made per hit",
+      "detail": "A chip now leaves the face outward (`9f98579`), so it no longer appears inside the rock. A strike still makes 4 to 5 chips and 4 dust motes and destroys them within 1.5 s, which is why the next code job is one reusable pool of parts: 9 parts a hit is the cost the phone pays."
     }
   ],
   "nature": [
@@ -884,8 +896,8 @@
     "Pass 135: the vault preset was not read with a player inside it. The character placed on the vault floor at (4360,-116,1140) died and respawned on the plaza in under 0.3 s, so the vault numbers are source only (clock 19.0, brightness 1.1, fog 12..90).",
     "Pass 135: two players at once were not observed (this VM runs one). They cannot differ because Lighting is one server object with no client writers left, but a second client was not seen."
   ],
-  "source_hash": "d4ef2247a2a9647e45134e4c9cfdf1efe258f7bee32c7d9698a43471653fd99b",
-  "content_hash": "40e8632a690ce965b069336185431b74d14a0738960d1928502aac7ea8896464",
+  "source_hash": "2a174891a03bb47ed8a74383055bf7c2f9f4436fa91e5740556596587b04feac",
+  "content_hash": "bff4c8b49284ba58b614142363649707cba4760133555507e30652bc7d36b084",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ]

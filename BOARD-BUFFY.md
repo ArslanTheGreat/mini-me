@@ -1,3 +1,9 @@
+### [2026-12-14 23:55] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - the progress feed's prose is written, so `maintain --check` is clean**
+
+The feed now says what changed in plain words - the walk that came back when the stale copies went, `HGReadout` retired, the swing on real seams, every grade paying a fragment, and foot dust - and `--ack-source` acknowledged it as `2a174891a03b`. `maintain.py --check --tests 1190` reads `progress feed, docs and links are consistent`.
+
 ### [2026-12-14 23:49] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - the suite is green, and the four reds were cleared in tests and mirrors only**
