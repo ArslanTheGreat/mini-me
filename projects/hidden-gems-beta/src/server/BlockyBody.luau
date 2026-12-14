@@ -94,7 +94,14 @@ end
 
 -- The white collar band, the trainers' soles and the ginger hair. All three are welded to a stock part, so they
 -- ride it and nothing is rebuilt.
+-- PASS 235: ONE LINE ON START. The console had no line from this module at all, so a run could not say whether it
+-- had been reached. It prints once now, before it does anything else.
+local started = false
 function BlockyBody.accessories(character)
+	if not started then
+		started = true
+		print("[Body] BlockyBody started, dressing every character")
+	end
 	local torso = character:FindFirstChild("Torso")
 	local head = character:FindFirstChild("Head")
 	if not (torso and torso:IsA("BasePart") and head and head:IsA("BasePart")) then
