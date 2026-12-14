@@ -1,3 +1,17 @@
+### [2026-12-14 23:41] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - today has its own day page, the three saves are in the log, and the day-page print no longer crashes**
+
+**The day page exists now.** `docs/day/2026-12-14.md` follows the eight headings in `docs/DAY-TEMPLATE.md`, and `python3 scripts/day_page.py` writes it instead of refusing. Its BETA row reads: `| BETA | **v627** | 2026-12-14, saved in the build chat after the clean-up; the guard is 6 of 6 |`.
+
+**The log holds all three saves.** v610, v618 and v627 each have a row with `-` for a hash and the words "local build chat, not on GitHub". v610 names the stale-copy removal, v627 names `HGReadout`, and v618 says plainly that this repo holds no note of what it changed rather than inventing one.
+
+**The `relative_to` crash is fixed.** `scripts/day_page.py` now prints a path relative to the working tree only when the path is under it, and prints the path as given otherwise. `--page docs/day/2026-12-14.md` prints `day_page: wrote docs/day/2026-12-14.md from docs/SAVE-ACKS.md`. Two tests in `scripts/test/test_day_page.py` hold it: one runs the write with a relative page argument, one checks a path outside the tree.
+
+**The suite reads 4 red, and the page names each one with a verdict:** the two count mirrors (1183 against the suite's 1190), the local captures tree, and the locomotion guard's own second-loader fixture. None of them is hidden.
+
+**Boofy:** today has its own page, and all three of the build chat's saves are in the log with `-` where a hash would be.
+
 ### [2026-12-14 23:33] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - BETA v627 is a row in the save log, and the next three jobs are picked with the hit-part pool first**

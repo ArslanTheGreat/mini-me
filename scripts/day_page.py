@@ -114,6 +114,17 @@ def default_page() -> Path:
     return DAY / ("%s.md" % date.today().isoformat())
 
 
+def shown(path: Path) -> str:
+    """The path relative to the working tree when it is under it, otherwise the path as given.
+
+    `--page` takes a relative path, and `Path("docs/day/x.md").relative_to(ROOT)` raises for it.
+    """
+    try:
+        return str(path.resolve().relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="Write or check the day page's place versions.")
     parser.add_argument("--write", action="store_true", help="set the place rows from the SAVE ACK log")
@@ -131,9 +142,9 @@ def main(argv: list[str]) -> int:
         fixed = rewrite(page_text, ack_text)
         if fixed != page_text:
             page_path.write_text(fixed, encoding="utf-8")
-            print("day_page: wrote %s from %s" % (page_path.relative_to(ROOT), ACKS.relative_to(ROOT)))
+            print("day_page: wrote %s from %s" % (shown(page_path), shown(ACKS)))
         else:
-            print("day_page: %s already names the newest SAVE ACK" % page_path.relative_to(ROOT))
+            print("day_page: %s already names the newest SAVE ACK" % shown(page_path))
 
     found = faults(page_path.read_text(encoding="utf-8"), ack_text)
     for line in found:

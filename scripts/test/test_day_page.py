@@ -8,6 +8,9 @@ page in this repo passes.
 
 from __future__ import annotations
 
+import contextlib
+import io
+import os
 import pathlib
 import sys
 import unittest
@@ -55,6 +58,27 @@ class DayPage(unittest.TestCase):
         self.assertIn("| Hollow Lanterns W02 | **v41** | 2026-12-13 at `e685df8`, pass 153 | the ore |", fixed)
         self.assertEqual([], day_page.faults(fixed, ACK_TEXT))
         self.assertEqual(fixed, day_page.rewrite(fixed, ACK_TEXT), "a second write must change nothing")
+
+    def test_a_relative_page_argument_does_not_crash_the_write_print(self) -> None:
+        """`--write --page docs/day/<date>.md` is a relative path, and its print must not raise.
+
+        `Path("docs/day/x.md").relative_to(ROOT)` raised ValueError here once: the write happened,
+        then the confirmation line crashed. The page is the day page itself, and the write is
+        idempotent, so running it from the working tree changes nothing when the page is current.
+        """
+        old = os.getcwd()
+        os.chdir(ROOT)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                code = day_page.main(["--write", "--page", "docs/day/2026-12-14.md"])
+        finally:
+            os.chdir(old)
+        self.assertEqual(0, code)
+        self.assertIn("day_page:", out.getvalue())
+
+    def test_shown_keeps_a_path_outside_the_tree_as_given(self) -> None:
+        self.assertEqual("docs/day/2026-12-14.md", day_page.shown(pathlib.Path("docs/day/2026-12-14.md")))
+        self.assertEqual("/tmp/elsewhere.md", day_page.shown(pathlib.Path("/tmp/elsewhere.md")))
 
     def test_the_real_page_names_the_newest_ack(self) -> None:
         found = day_page.faults(PAGE.read_text(encoding="utf-8"), ACKS.read_text(encoding="utf-8"))

@@ -10,6 +10,8 @@ came from. Never invent a hash to fill the cell.
 | date | place | version | commit | gate | what changed |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-14 | BETA | v627 | - | saved in the build chat after the clean-up; the guard is 6 of 6 | `HGReadout` retired and its readout column is gone. **Local build chat, not on GitHub:** the save is in `5649fd3`, which this repo does not hold, so no repo hash exists and the row keeps `-` |
+| 2026-12-14 | BETA | v618 | - | not recorded | the owner's order names this save and **this repo holds no note of what it changed**, so the row does not say. **Local build chat, not on GitHub** - no repo hash exists |
+| 2026-12-14 | BETA | v610 | - | saved in the build chat after the clean-up | the two stale copies of `MovePoseRunner` and `Locomotion` are gone, so the walk animation plays again. **Local build chat, not on GitHub** - no repo hash exists |
 | 2026-12-13 | BETA | v442 | `e5e010f` | saved, nothing removed | the blocky body is in the place and proven on the spawn deck; four p171 pictures in `captures/p161` |
 | 2026-12-13 | BETA | v439 | - | 123 of 123 at v435 | the studio chat's save after the gate; the owner's word is the record and no repo hash holds this save |
 | 2026-12-13 | BETA | v435 | `a0c95b3` | 123 of 123 | the first save after the full deploy gate: the air and 37 crowns are in the place |
