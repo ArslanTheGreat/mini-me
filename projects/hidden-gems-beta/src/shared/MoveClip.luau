@@ -88,7 +88,10 @@ function MoveClip.pose(name: string, p: number, dir)
 	local tau = math.pi * 2
 	local s = math.sin(tau * p)
 	local c = math.cos(tau * p)
-	-- PASS 199: a 1.7 power on the lift was tried to raise the planted share and read WORSE (0.60 against 0.70),
+	-- PASS 236: THE AXIS IS Z, NOT X. Read off the live rig: Left Hip and Left Shoulder both carry C0rot 0/-90/0
+-- and Right Hip and Right Shoulder carry 0/90/0, so each joint X is turned 90 degrees by its own C0. A rotation
+-- about the joint X therefore swings a leg INWARD and barely moves an arm. The swing goes about Z now.
+-- PASS 199: a 1.7 power on the lift was tried to raise the planted share and read WORSE (0.60 against 0.70),
 	-- so the plain sine stays. The planted share is held down by the hip arc, not the knee: at 30 degrees of hip
 	-- the straight stance foot sits 0.27 studs above its lowest point, and the share counts a foot planted only
 	-- within 0.12 of its lowest point.
@@ -122,10 +125,10 @@ function MoveClip.pose(name: string, p: number, dir)
 	return {
 		RootJoint = CFrame.new(0, height, 0) * CFrame.Angles(r(lean), 0, 0),
 		Neck = CFrame.Angles(r(-lean), 0, 0),
-		["Left Hip"] = CFrame.new(0, n.slide * liftLeft, 0) * CFrame.Angles(r(-n.hip * legSwing), 0, 0),
-		["Right Hip"] = CFrame.new(0, n.slide * liftRight, 0) * CFrame.Angles(r(n.hip * legSwing), 0, 0),
-		["Left Shoulder"] = CFrame.Angles(r((n.bias or 0) + n.swing * armSwing), 0, r(-n.drop)),
-		["Right Shoulder"] = CFrame.Angles(r((n.bias or 0) + n.swing * armSwing), 0, r(n.drop)),
+		["Left Hip"] = CFrame.new(0, n.slide * liftLeft, 0) * CFrame.Angles(0, 0, r(-n.hip * legSwing)),
+		["Right Hip"] = CFrame.new(0, n.slide * liftRight, 0) * CFrame.Angles(0, 0, r(n.hip * legSwing)),
+		["Left Shoulder"] = CFrame.Angles(0, 0, r(-((n.bias or 0) + n.swing * armSwing))),
+		["Right Shoulder"] = CFrame.Angles(0, 0, r((n.bias or 0) + n.swing * armSwing)),
 	}
 end
 
