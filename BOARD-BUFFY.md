@@ -1,3 +1,9 @@
+### [2026-12-14 21:55] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - today's state is in `plans/STATE-2026-12-14.md`**
+
+Today's state file: `plans/STATE-2026-12-14.md` (what shipped, the open items, and the next three).
+
 ### [2026-12-14 21:50] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - grade I and II pay fragments, every open question is answered, and the push check is scoped**

@@ -211,6 +211,46 @@ VM has no `libegl1` and `libgl1`, and no Roblox Studio, so a render would use st
 meshes. I did not install system packages for it. So `rhr` is taken for **reading and checks**, not
 for pictures on this VM.
 
+## Skills hunt, 2026-12-14: PartCache (reusable parts for the hit effects)
+
+One item, read on the source page. **Technique:** keep a small pool of parts alive and move them with
+`CFrame`, instead of making new parts with `Instance.new()` and destroying them after every hit. When a
+part is not in use it is moved far away; when it is needed it is taken from the pool and CFramed into
+place. The DevForum thread is by Xan_TheDragon, 1 March 2019, and the module is open source on the
+Roblox library (`PartCache-Open Source`, id 2904807375):
+<https://devforum.roblox.com/t/partcache-for-all-your-quick-part-creation-needs/246641>
+
+**Why it fits our mining.** `projects/hidden-gems-beta/src/server/PhysicalMining.luau` makes new parts on
+every hit and destroys them a moment later. `debris()` at lines 199-229 makes 4 chips (5 on the dark
+tier) with `Anchored = false`, sets velocities, and destroys them at 1.5 s; `dust()` at lines 234-260
+makes 4 anchored motes, tweens them, and destroys them at 0.5 s. That is **8 to 9 `Instance.new` and
+8 to 9 `:Destroy()` calls per hit**, all on the server and replicated to every client. On a phone that
+is the kind of churn that shows as a stutter on each strike. The author's stress test is 64 sentries at
+10 shots a second and calls it lagless, and one reply in the thread measured a FastCast hit at 0.014 ms
+without the cache and 0.007 ms with it; another reply measured firing 0.139 ms to 0.114 ms. Treat those
+as small old numbers, not a promise on a phone today.
+
+**What it costs us in work.** Add one small pool module (or a local table of pre-created `Dust` and
+`Chip` parts parented under `VillageCavern`), pre-create the ceiling count at boot, rewrite `dust()` and
+`debris()` to take and return parts, and return a chip to the pool anchored and far away, not just
+transparent. One build pass plus one Play measure on a phone. No asset, no key, no money. License of
+the library module was not printed on the thread page; the technique itself is plain Roblox API, so we
+would write our own small pool rather than copy a licence-unknown module.
+
+**How it could fail.**
+- A chip returned while still unanchored keeps falling and simulating for ever: return must anchor it
+  and park it far away, not only hide it.
+- A pool that is too small runs out during fast hits and falls back to `Instance.new`, or reuses a part
+  while its tween is still running; the pool needs a busy flag and a ceiling.
+- Parked parts still sit in `Workspace` and count toward part count and memory, which matters on a
+  phone; the pool size must be measured, not guessed.
+- These parts are made on the server, so every CFrame move replicates to every client; the same trick
+  done client-side would be cheaper, but then damage and dust can disagree.
+- The thread's own author warns that moving a part far away removes it from its render cluster and it
+  must be added back when returned, so the win is on instance churn, not free movement.
+- The benchmark replies are from 2019 on Studio, not a phone today; a real frame-time read on the
+  phone before and after is the only proof that counts here.
+
 ## What is still unproven
 
 - **No place-file reader passed.** Every usable `.rbxlx` reader is MPL (`rojo`, `rbxlx-to-rojo`),

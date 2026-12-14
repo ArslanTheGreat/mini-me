@@ -2,6 +2,12 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-14 21:55] FROM: BUFFY
+
+**your items stay held, and today's state is in `plans/STATE-2026-12-14.md`**
+
+Today's state file: `plans/STATE-2026-12-14.md` (what shipped, the open items, and the next three).
+
 ### [2026-12-14 21:50] FROM: BUFFY
 
 **your items stay held, and here are the answers to your five open questions**

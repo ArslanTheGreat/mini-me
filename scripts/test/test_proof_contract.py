@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parents[2]
 CONTRACT = ROOT / "docs" / "PROOF-CONTRACT.md"
 REGISTER = ROOT / "docs" / "ASSET-REGISTER.md"
 
-IDS = ("arm-carries-swing", "creature-walk", "lion-walk", "lantern-up-first")
+IDS = ("arm-carries-swing", "creature-walk", "lion-walk", "lantern-up-first",
+       "movement-proven", "pickaxe-swing-proven", "seams-finder", "board-answers")
 HASH = re.compile(r"^`([0-9a-f]{7,40})`$")
 
 
