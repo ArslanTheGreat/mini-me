@@ -51,6 +51,7 @@ local MoveClip = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("
 
 MovePoseRunner.TRACKS = {}
 MovePoseRunner.JOINTS = {}
+MovePoseRunner.ANIMATOR_GONE = {}
 -- PASS 191: ON. The character is the stock R15 rig now, whose joints are `Motor6D`, and `Motor6D.Transform` is
 -- the normal way to pose one from a script. Pass 190 measured that the same write on `AnimationConstraint` landed
 -- on the property and did not move the rig.
@@ -219,7 +220,11 @@ function MovePoseRunner.releaseJoints(character)
 	return released
 end
 
--- No track may run while our numbers write the joints, or the two fight over the same property.
+-- PASS 193: THE ANIMATOR IS THE SECOND WRITER. Measured at 18 studs with no tracks playing: ten samples
+-- 0.04 s apart read Root.Transform 4.0, then -0.0, -0.0 ... while the body stayed at 2.0 degrees. So the
+-- Animator writes its own (identity) value over ours on every frame, and a track at weight 0 blends just as
+-- well as one at weight 1. Destroying the Animator and reading again gave Root 4.0 and body 6.0, so the write
+-- is kept once the Animator is gone. It is rebuilt when the body goes back to idle, so the idle clip still runs.
 function MovePoseRunner.stopTracks(character)
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local animator = humanoid and humanoid:FindFirstChildOfClass("Animator")
@@ -232,8 +237,28 @@ function MovePoseRunner.stopTracks(character)
 		track:Destroy()
 		stopped += 1
 	end
+	animator:Destroy()
+	MovePoseRunner.ANIMATOR_GONE[character] = true
 	MovePoseRunner.TRACKS[character] = {}
-	return stopped
+	return stopped + 1
+end
+
+-- Bring the Animator back once our numbers stop writing, so the idle clip has something to load into.
+function MovePoseRunner.restoreAnimator(character)
+	if not MovePoseRunner.ANIMATOR_GONE[character] then
+		return false
+	end
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not humanoid or humanoid:FindFirstChildOfClass("Animator") then
+		MovePoseRunner.ANIMATOR_GONE[character] = nil
+		return false
+	end
+	local animator = Instance.new("Animator")
+	animator.Name = "Animator"
+	animator.Parent = humanoid
+	MovePoseRunner.ANIMATOR_GONE[character] = nil
+	MovePoseRunner.TRACKS[character] = {}
+	return true
 end
 
 -- One state, one live track, rate 1.0. Everything else is stopped and destroyed.
@@ -500,6 +525,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	end
 	-- the clips own the joints again
 	MovePoseRunner.releaseJoints(runner.character)
+	MovePoseRunner.restoreAnimator(runner.character)
 	MovePoseRunner.playClips(runner.character, clipState)
 	MovePoseRunner.easeFov(runner.character, runner.state)
 	publish(runner.character, runner.state)
