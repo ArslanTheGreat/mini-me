@@ -47,10 +47,22 @@ LocomotionSet.IDS = {
 	-- the CLIP, not in the pose (the Waist read X -6.2 Y 8.1 Z 1.0 while the dive was on screen). The stock R15
 	-- clips are the upright run the stride sheet shows: body vertical, a small lean, elbows bent, arms crossing
 	-- the leg line. They are authored at 16 studs/s, so the rate is the speed over 16.
-	walk = 507777826,
+	-- PASS 189: OUR OWN WALK. `art/blender/HG_walk.rbxmx` is the Blender walk translated to a
+	-- `KeyframeSequence` (24 frames at 30 fps, 8 keys, loop closed) and uploaded through Open Cloud with
+	-- `--asset-type Animation --content-type model/x-rbxm`. The stock clip it replaces is 507777826.
+	walk = 136400383016824,
 	run = 507767714,
 	jump = 507765000,
 	fall = 507767968,
+}
+
+-- PASS 189: A CLIP THAT LOADS WITH ZERO LENGTH IS NOT A CLIP. Our own walk was uploaded through Open Cloud
+-- (`art/blender/HG_walk.rbxmx`, asset 136400383016824, Approved) and the engine loads it with Length 0.000,
+-- while the stock walk loads 0.667. The same fault hit the pickaxe swing on four uploads (see ASSET-IDS.md).
+-- So a state may name a fallback: if the uploaded clip has no length, the fallback plays and the walk still
+-- exists. Remove a row here once its own clip loads with a real length.
+LocomotionSet.FALLBACK = {
+	walk = 507777826,
 }
 
 -- the five states the owner asked for, in the order the log prints them

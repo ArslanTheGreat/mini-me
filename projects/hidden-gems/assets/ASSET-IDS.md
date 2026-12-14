@@ -54,6 +54,14 @@ clones the placed part, because a clone keeps its MeshId.
   keyframes** (four uploads, two text and two binary, 13 Dec 2026). The owner allowed one more try through
   Studio: 5 keys sent, asset **02b4da28de1c9c01cd093d0417428647**, **0 read back** on 13 Dec 2026. That route
   is closed; `PickaxeSwing` drives the same five keys itself, and the answer is in the pickaxe README.
+- Pass 189 tried the same route for the walk: `art/blender/HG_walk.rbxmx` (24 frames at 30 fps, 8 keys, loop
+  closed, 15 nested poses, every weight 1) uploaded with `--asset-type Animation --content-type model/x-rbxm`
+  as asset **136400383016824**, moderation Approved. In Play it loads with **Length 0.000** while the stock walk
+  507777826 loads 0.667, so the engine reads no keyframes from it. `model/x-rbxm` is the only content type the
+  API accepts for an animation (`application/xml`, `text/xml`, `application/octet-stream` and
+  `application/x-rbxm` are all refused with "not supported yet"). The Open Cloud animation route is closed for
+  our clips; the walk stays on the stock clip through `LocomotionSet.FALLBACK` until a clip is uploaded from
+  Studio's Animation Editor.
 
 ## Unrecorded
 

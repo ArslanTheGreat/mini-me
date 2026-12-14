@@ -77,6 +77,23 @@ function MovePoseRunner.trackFor(character, state)
 		return animator:LoadAnimation(animation)
 	end)
 	animation:Destroy()
+	-- PASS 189: A ZERO-LENGTH CLIP FALLS BACK. An animation uploaded through Open Cloud loads with Length 0.000
+	-- (measured: our walk 136400383016824 reads 0.000, the stock walk 507777826 reads 0.667), so a state with a
+	-- fallback plays that instead of leaving the character with no walk at all.
+	if ok and built and built.Length <= 0 then
+		local fallback = (LocomotionSet.FALLBACK or {})[state]
+		if fallback then
+			built:Destroy()
+			local spare = Instance.new("Animation")
+			spare.Name = "HG_" .. state .. "_fallback"
+			spare.AnimationId = "rbxassetid://" .. tostring(fallback)
+			local ok2, again = pcall(function()
+				return animator:LoadAnimation(spare)
+			end)
+			spare:Destroy()
+			ok, built = ok2, again
+		end
+	end
 	if not ok or not built or built.Length <= 0 then
 		return nil
 	end
@@ -367,10 +384,14 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- The velocity is the body's real speed and does not stumble, and the run starts above the walk's own top.
 	local bodySpeed = (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude
 	runner.bodySpeed = bodySpeed
-	-- PASS 188: the state reads a SMOOTHED speed, so it cannot flip inside one stride. It was flipping: at 23.9
-	-- studs the walk was still playing. The run is picked at 19 and above, the walk below.
+	-- PASS 189: THE STATE READS THE RAW HORIZONTAL SPEED. Pass 188 smoothed it and the result was inverted in
+	-- practice: the walk played at 20, 22 and 24 studs and the run at 11. The raw velocity does not stumble, so
+	-- the run is picked from it at 19 and above, and the walk below. The two values are published on the
+	-- character so a read can say which side of the decision was wrong.
 	runner.stateSpeed = MovePose.ease(runner.stateSpeed or bodySpeed, bodySpeed, dt, 0.15)
-	local clipState = if speed < MovePoseRunner.QUIET_SPEED then "idle" elseif runner.stateSpeed >= MovePose.WALK_SPEED + 1 then "run" else "walk"
+	local clipState = if speed < MovePoseRunner.QUIET_SPEED then "idle" elseif bodySpeed >= MovePose.WALK_SPEED + 1 then "run" else "walk"
+	runner.character:SetAttribute("HG_ClipState", clipState)
+	runner.character:SetAttribute("HG_ClipSpeed", math.floor(bodySpeed * 10 + 0.5) / 10)
 	-- PASS 183: THE MIXER IS WRITTEN EVERY FRAME, NOT ONLY WHEN THE STATE CHANGES. A state that flickers at the
 	-- walk/run boundary used to leave the old track playing; the owner now writes both weights every frame, so
 	-- exactly one clip can be above zero no matter how the speed moves.
