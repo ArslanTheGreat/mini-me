@@ -626,6 +626,13 @@ function MovePoseRunner.tick(runner, dt: number)
 		local stride = MoveClip.STRIDE and MoveClip.STRIDE[clipState]
 		local cadence = (stride and speed > 0.5) and math.clamp(speed / stride, 0, 6) or (1 / (MoveClip.CYCLE[clipState] or 0.8))
 		runner.phase = ((runner.phase or 0) + dt * cadence) % 1
+		-- PASS 237: THE PHASE HOLD. A NumberValue named HG_PhaseHold pins the phase to the value it holds, so one
+		-- still can be taken at an exact point of the stride instead of waiting for a good moment. Nothing is
+		-- pinned unless the value exists, so normal play is untouched.
+		local hold = ReplicatedStorage:FindFirstChild("HG_PhaseHold")
+		if hold then
+			runner.phase = hold.Value
+		end
 		runner.written = MovePoseRunner.writeClip(runner.character, clipState, runner.phase, runner.dir)
 		MovePoseRunner.easeFov(runner.character, runner.state)
 		publish(runner.character, runner.state)
