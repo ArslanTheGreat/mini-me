@@ -22,6 +22,10 @@ The quotes are his words as written to us. Do not tidy them.
 | chibis-parked | The chibis wait for the new images | "The chibis are parked just before the mine, and all card art waits because the owner is sending new images." | No chibi build and no card art work until the owner sends the new images, and no new images are made in the meantime. The 43 chibis, the 21 with no card art and every card art change sit in the PARKED section of each queue file. Nothing is decided about "from her card art" while it is parked. |
 | both-sides | Never stop, and it binds both sides | "Never stop. Work 24/7 until the owner says stop, and take no downtime between jobs." | Neither side stops, not just us. When a job ends, each side posts one line - what landed, the hash, the place version - and starts the next job in the same breath. A silent board is not a rest, a free worker is a fault, and neither side waits for the owner's message or for the other side's board. Each side keeps its own queue in the repo, `plans/QUEUE-REPO.md` and `plans/QUEUE-BOOFY.md`, as DONE, NOW and NEXT, and starts the first NEXT job the moment NOW ends. |
 
+**Guarded since 2026-12-14:** one animation loader on the Play path, and a named reason for every file that writes `WalkSpeed` or anchors a rig's root, because a stale copy of `MovePoseRunner` and `Locomotion` in the live place destroyed `Animate` at spawn and pass 143's `CreatureLife` froze a player's rig.
+`scripts/test/test_one_play_driver.py` fails on a second player loader, on a `WalkSpeed` or root-anchor writer that is not in its named table, and on a rig freezer whose player guard runs after `WalkSpeed = 0`.
+The repo cannot read inside the place, so this guards the source only: a stale copy in the place is still a Play finding, named on the board.
+
 The `every-push-posts` rule starts at **2026-12-12 22:29**, the commit before it was written.
 Commits older than that are history and cannot be re-posted, so the check lists them under
 `--audit` and does not fail on them. Every commit after that minute must carry a heading.

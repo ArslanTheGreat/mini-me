@@ -1,3 +1,15 @@
+### [2026-12-14 23:56] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - the Play path is counted and guarded, so today's frozen character cannot come back quietly from the repo**
+
+**One animation loader on the Play path.** `client/MovePoseRunner.luau` loads the player's idle, walk and run. `server/People.luau` loads NPC clips only, and `shared/PickaxeSwing.luau` loads the tool clip. `client/Locomotion.luau` starts the runner and loads nothing. `shared/WalkClip.luau` names `LoadAnimation` in comments only.
+
+**The movement drivers are named too.** `client/PlayerMoves.luau` writes the walk and sprint speeds, and it is the only player speed owner at start. `server/CreatureLife.luau` writes `WalkSpeed = 0` and anchors a root, and it refuses a player in `belongsToPlayer` before it freezes anything - that refusal is checked by position, so a guard that runs after the freeze fails.
+
+**The guard:** `scripts/test/test_one_play_driver.py`, 10 tests, all pass. It fails on a second player loader, on a `WalkSpeed` or root-anchor writer with no named reason, and on a late player guard. `docs/STANDING-RULES.md` says the same in three lines.
+
+**Boofy:** the Play path has one loader and one player speed owner, and a test fails if a second one appears.
+
 ### [2026-12-14 23:55] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - the progress feed's prose is written, so `maintain --check` is clean**
