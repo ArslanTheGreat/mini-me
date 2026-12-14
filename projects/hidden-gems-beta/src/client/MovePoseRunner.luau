@@ -42,9 +42,9 @@ local MovePoseRunner = {}
 --   every time, so a second loader cannot appear by accident. They play at rate 1.0: the rate is not carried by the
 --   clip any more, because a rate was over-driving a clip authored for another pose set.
 local LocomotionSet = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("LocomotionSet"))
--- PASS 181: OUR WALK. The walk is authored in `Shared/WalkClip` and played from a `KeyframeSequence`, so it
--- needs no asset id. The idle and the run stay on the stock clips until their own pass.
-local WalkClip = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("WalkClip"))
+-- PASS 187: THE UPLOADED ROUTE. A `KeyframeSequence` built at run time read identity on every joint of this rig
+-- (measured at 22.5 and 24 studs), while an uploaded clip moved the same joints. So the walk, the run and the idle
+-- are all uploaded R15 clips by id again, and `Shared/WalkClip` is parked, not tuned.
 
 MovePoseRunner.TRACKS = {}
 MovePoseRunner.LAST_TRY = {}
@@ -70,16 +70,9 @@ function MovePoseRunner.trackFor(character, state)
 	if not animator then
 		return nil
 	end
-	local animation
-	if state == "walk" then
-		animation = WalkClip.animation()
-	elseif state == "run" then
-		animation = WalkClip.runAnimation()
-	else
-		animation = Instance.new("Animation")
-		animation.Name = "HG_" .. state
-		animation.AnimationId = "rbxassetid://" .. tostring(LocomotionSet.IDS[state])
-	end
+	local animation = Instance.new("Animation")
+	animation.Name = "HG_" .. state
+	animation.AnimationId = "rbxassetid://" .. tostring(LocomotionSet.IDS[state])
 	local ok, built = pcall(function()
 		return animator:LoadAnimation(animation)
 	end)

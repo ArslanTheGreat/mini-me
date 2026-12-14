@@ -1,5 +1,12 @@
 --!nonstrict
 -- ReplicatedStorage/Shared/WalkClip
+-- PASS 187: PARKED. Do not tune this file and do not require it.
+--   Built clips were tried at run time and read identity on every joint of this rig (`LeftHip`, `LeftKnee`,
+--   `LeftShoulder`, `LeftElbow` all 0.0 at 22.5 and 24 studs), while an uploaded clip moved the same joints. The
+--   walk and the run are uploaded assets now, and this file stays only as the record of the curve numbers:
+--   walk lean 4, shoulder 18, elbow 90, arms out 12, hip 22, knee 26, bounce 0.10; run lean 10, shoulder 32,
+--   elbow 88, open 12, hip 38, knee 55, bounce 0.17, flight 0.30. The owner's Blender export replaces them.
+--
 -- Pass 181: OUR walk. Legs moving, arms swaying, nothing else.
 --
 -- WHY THIS FILE EXISTS
