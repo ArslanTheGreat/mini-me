@@ -143,7 +143,7 @@ class LocomotionOwner(unittest.TestCase):
 
     def test_a_second_loader_is_named_with_its_file_and_clip(self) -> None:
         files = {OWNER: "LoadAnimation Set.IDS",
-                 "client/Extra.luau": 'rbxassetid://507777826\nanimator:LoadAnimation(a)'}
+                 "client/Extra.luau": 'rbxassetid://%d\nanimator:LoadAnimation(a)' % self.ids["walk"]}
         found = owner_faults(files, {**self.ids})
         self.assertEqual(1, len(found), found)
         self.assertIn("client/Extra.luau", found[0])
