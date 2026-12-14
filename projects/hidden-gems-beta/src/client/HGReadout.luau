@@ -21,14 +21,14 @@ gui.ResetOnSpawn = false
 gui.IgnoreGuiInset = true
 gui.Parent = player:WaitForChild("PlayerGui")
 local label = Instance.new("TextLabel")
-label.Size = UDim2.fromOffset(400, 104)
-label.Position = UDim2.new(1, -12, 0, 12)
+label.Size = UDim2.fromOffset(250, 118)
+label.Position = UDim2.new(1, -12, 0, 118)
 label.AnchorPoint = Vector2.new(1, 0)
 label.BackgroundColor3 = Color3.new(0, 0, 0)
 label.BackgroundTransparency = 0.25
 label.TextColor3 = Color3.new(1, 1, 1)
 label.Font = Enum.Font.Code
-label.TextSize = 12
+label.TextSize = 13
 label.TextWrapped = false
 label.TextXAlignment = Enum.TextXAlignment.Right
 label.TextYAlignment = Enum.TextYAlignment.Top
@@ -40,9 +40,15 @@ local function joint(map, name)
 	return found and found.Transform or CFrame.identity
 end
 
+-- PASS 230: THE ANGLE IS THE PITCH THE POSE WROTE. The old function took the Euler Y and Z, which are the twist
+-- and roll; a leg swings about X, so a real stride read 0.0. The pitch is X, and it is signed: forward is positive.
 local function deg(cf)
-	local _, y, z = cf:ToEulerAnglesXYZ()
-	return math.deg(math.sqrt(y * y + z * z))
+	local x = select(1, cf:ToEulerAnglesXYZ())
+	return math.deg(x)
+end
+
+local function slideOf(cf)
+	return cf.Position.Y
 end
 
 -- PASS 224: THE WALKING LANE. With `HG_Lane` on, the humanoid is driven forward at 18 with no input at all, so a
@@ -110,8 +116,10 @@ RunService.Heartbeat:Connect(function(dt)
 		local ground = if hit then hit.Position.Y else origin.Y - leg.Size.Y * 0.5
 		return origin.Y - leg.Size.Y * 0.5 - ground
 	end
-	local footL = soleHeight(leftLeg)
-	local footR = soleHeight(rightLeg)
+	-- PASS 232: A PLANTED FOOT READS ZERO. The ray starts inside the leg and can hit its own top, so a foot on the
+	-- floor read -0.10; the clearance is clamped at zero and only a lifted foot shows a positive number.
+	local footL = math.max(soleHeight(leftLeg), 0)
+	local footR = math.max(soleHeight(rightLeg), 0)
 	angleClock += 0.25
 	if angleClock >= 1.5 then
 		angleClock = 0
@@ -136,13 +144,16 @@ RunService.Heartbeat:Connect(function(dt)
 	end
 	local phase = ANGLES[angleIndex] and angleIndex or 0
 	local clipState = character:GetAttribute("HG_ClipState")
+	local hipL = deg(joint(map, "Left Hip"))
+	local hipR = deg(joint(map, "Right Hip"))
+	local armL = deg(joint(map, "Left Shoulder"))
+	local armR = deg(joint(map, "Right Shoulder"))
+	local slide = math.max(math.abs(joint(map, "Left Hip").Position.Y), math.abs(joint(map, "Right Hip").Position.Y))
+	-- PASS 231: TWO COLUMNS. The HUD band at the top is about 150 px deep, so the readout sits under it at y=118 and
+	-- prints numbers in one column and their labels in the next, one row per measure, so no row can be cut.
 	label.Text = string.format(
-		"runner %s  state %s\nspeed %.1f  pitch %.1f\nhipL %.0f  hipR %.0f\narmL %.0f  armR %.0f\nfootL %.2f  footR %.2f\nslide %.2f  phase %.2f",
+		"runner   %s\nstate    %s\nspeed    %.1f\npitch    %.1f\nhipL %5.1f  hipR %5.1f\narmL %5.1f  armR %5.1f\nfootL %5.2f footR %5.2f\nslide    %.2f\nphase    %.2f",
 		(clipState and "on" or "off"), tostring(clipState or "-"),
-		speed, pitch,
-		deg(joint(map, "Left Hip")), deg(joint(map, "Right Hip")),
-		deg(joint(map, "Left Shoulder")), deg(joint(map, "Right Shoulder")),
-		footL, footR,
-		0, phase
-	)
+		speed, pitch, hipL, hipR, armL, armR, footL, footR, slide, phase
+		)
 end)
