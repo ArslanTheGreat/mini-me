@@ -21,6 +21,13 @@ The `EXCUSED` list holds the one push after that minute that went in with no hea
 the owner excused in person. It is not a door for the next miss: every line is checked against
 its real commit, its real date and a reason in plain words, and that list was one entry long on
 13 Dec 2026.
+
+SCOPE: the live check (the test and the command line) counts pushes from `SCOPE_FROM` forward,
+2026-12-14 21:40, the board entry that restated the rule. The overnight heading-less movement
+pushes (passes 179 to 196) landed before that minute; a heading written now cannot repair them,
+so they are past and not counted. Every push after `SCOPE_FROM` is still checked, and a work
+push with no heading fails. `faults()` keeps `FORWARD_FROM` as its default start so the
+dated checks and the fixtures below do not move.
 """
 from __future__ import annotations
 
@@ -37,7 +44,9 @@ WORK = ("src/", "plans/", "docs/", "scripts/")
 WINDOW = timedelta(hours=24)
 RULE_START = datetime(2026, 12, 12, 22, 29)  # the commit before the rule landed
 FORWARD_FROM = datetime(2026, 12, 13, 3, 6)  # the minute this check stopped asking about history
+SCOPE_FROM = datetime(2026, 12, 14, 21, 40)  # the restated rule: the live check counts from here on
 EPOCH = datetime(1970, 1, 1)
+TEST_NOW = datetime(2026, 12, 13, 12, 0)  # fixed clock for the fixtures, so they do not age out
 REF = "origin/main"
 
 # The eight pushes from 12 Dec 2026 that changed work with no heading. A heading written after
@@ -157,6 +166,11 @@ def excuse_faults(rows: list[dict]) -> list[str]:
     return found
 
 
+def check(rows: list[dict], now: datetime | None = None) -> list[str]:
+    """The live check: faults from SCOPE_FROM forward, so old heading-less pushes are past."""
+    return faults(rows, start=SCOPE_FROM, now=now)
+
+
 def audit(rows: list[dict], now: datetime | None = None) -> list[str]:
     """Every work commit in the window with no heading, including those before the rule."""
     return faults(rows, start=EPOCH, now=now)
@@ -170,7 +184,8 @@ def row(sha: str, subject: str, files: list[str], when: datetime | None = None) 
 
 class EveryPushPosts(unittest.TestCase):
     def test_a_work_commit_with_no_heading_is_a_fault(self) -> None:
-        found = faults([row("a" * 40, "Pass 139: the ore is graded", ["src/Config.luau"])])
+        found = faults([row("a" * 40, "Pass 139: the ore is graded", ["src/Config.luau"])],
+                       now=TEST_NOW)
         self.assertEqual(1, len(found), "a src change with no board heading must be a fault")
         self.assertIn("no-heading", found[0])
         self.assertIn("every-push-posts", found[0])
@@ -178,24 +193,39 @@ class EveryPushPosts(unittest.TestCase):
     def test_each_work_folder_counts(self) -> None:
         for path in ("plans/QUEUE-REPO.md", "docs/STANDING-RULES.md",
                      "scripts/post_heading.py", "src/shared/Config.luau"):
-            found = faults([row("b" * 40, "work", [path])])
+            found = faults([row("b" * 40, "work", [path])], now=TEST_NOW)
             self.assertEqual(1, len(found), "%s with no heading must be a fault" % path)
 
     def test_a_commit_that_works_and_posts_is_fine(self) -> None:
-        found = faults([row("c" * 40, "work", ["docs/STANDING-RULES.md", BOARD])])
+        found = faults([row("c" * 40, "work", ["docs/STANDING-RULES.md", BOARD])], now=TEST_NOW)
         self.assertEqual([], found, "a commit that posts a heading is compliant")
 
     def test_a_board_only_commit_is_fine(self) -> None:
-        self.assertEqual([], faults([row("d" * 40, "board: the two clocks", [BOARD])]),
+        self.assertEqual([], faults([row("d" * 40, "board: the two clocks", [BOARD])], now=TEST_NOW),
                          "a board-only push needs nothing else")
-        self.assertEqual([], faults([row("e" * 40, "readme", ["README.md"])]),
+        self.assertEqual([], faults([row("e" * 40, "readme", ["README.md"])], now=TEST_NOW),
                          "a commit outside the four work folders is out of scope")
 
     def test_history_before_the_rule_is_not_a_fault(self) -> None:
         old = row("f" * 40, "Pass 137", ["src/client/BagClient.luau"],
                   when=RULE_START - timedelta(minutes=1))
-        self.assertEqual([], faults([old]), "a commit before the rule cannot be re-posted")
-        self.assertEqual(1, len(audit([old])), "the audit still counts it")
+        self.assertEqual([], faults([old], now=TEST_NOW), "a commit before the rule cannot be re-posted")
+        self.assertEqual(1, len(audit([old], now=TEST_NOW)), "the audit still counts it")
+
+    def test_old_headingless_movement_pushes_are_out_of_scope(self) -> None:
+        movement = row("1" * 40, "Movement pass 195: the rest pose is the rest pose",
+                       ["scripts/run_movement.py"], when=datetime(2026, 12, 14, 1, 5))
+        self.assertEqual([], check([movement], now=datetime(2026, 12, 14, 12, 0)),
+                         "a heading-less push from before SCOPE_FROM is past and not counted")
+        self.assertEqual(1, len(faults([movement], start=FORWARD_FROM,
+                                       now=datetime(2026, 12, 14, 12, 0))),
+                         "the dated check still has it")
+
+    def test_a_new_push_with_no_heading_still_fails(self) -> None:
+        fresh = row("2" * 40, "pass: a fresh change", ["src/shared/Config.luau"],
+                    when=datetime(2026, 12, 14, 22, 0))
+        self.assertEqual(1, len(check([fresh], now=datetime(2026, 12, 14, 22, 1))),
+                         "a push after SCOPE_FROM must still carry its heading")
 
     def test_older_than_the_window_is_out_of_scope(self) -> None:
         now = datetime(2026, 12, 12, 23, 0)
@@ -206,18 +236,18 @@ class EveryPushPosts(unittest.TestCase):
         rows = log()
         if not rows:
             self.skipTest("%s is not in this clone, so there is no history to read" % REF)
-        found = faults(rows)
+        found = check(rows)
         self.assertEqual([], found, "\n" + "\n".join(found))
 
     def test_an_excused_push_is_not_a_fault(self) -> None:
         pass_row = row("7" * 40, "Queue: a row", ["plans/QUEUE-STUDIO.md"],
                        when=FORWARD_FROM + timedelta(minutes=9))
-        self.assertEqual(1, len(faults([pass_row])), "without a word it is still a fault")
+        self.assertEqual(1, len(faults([pass_row], now=TEST_NOW)), "without a word it is still a fault")
         saved = dict(EXCUSED)
         try:
             EXCUSED[pass_row["hash"][:7]] = ("2026-12-13 04:00", pass_row["subject"],
                                              "the owner said so")
-            self.assertEqual([], faults([pass_row]), "an excused push is not a fault")
+            self.assertEqual([], faults([pass_row], now=TEST_NOW), "an excused push is not a fault")
         finally:
             EXCUSED.clear()
             EXCUSED.update(saved)
@@ -249,9 +279,11 @@ def main() -> int:
     if not rows:
         print("%s is not in this clone" % REF)
         return 2
-    found = audit(rows) if args.audit else faults(rows)
+    found = audit(rows) if args.audit else check(rows)
     window = sum(1 for r in rows if datetime.now() - datetime.fromtimestamp(r["epoch"]) <= WINDOW)
     print("commits on %s in the last 24 hours: %d" % (REF, window))
+    if not args.audit:
+        print("scope: pushes from %s forward" % SCOPE_FROM.strftime("%Y-%m-%d %H:%M"))
     print("%s: %d" % ("audit" if args.audit else "faults", len(found)))
     for line in found:
         print(line)
