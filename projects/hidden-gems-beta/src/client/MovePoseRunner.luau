@@ -367,13 +367,23 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- The velocity is the body's real speed and does not stumble, and the run starts above the walk's own top.
 	local bodySpeed = (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude
 	runner.bodySpeed = bodySpeed
-	local clipState = if speed < MovePoseRunner.QUIET_SPEED then "idle" elseif bodySpeed > MovePose.WALK_SPEED + 1 then "run" else "walk"
+	-- PASS 188: the state reads a SMOOTHED speed, so it cannot flip inside one stride. It was flipping: at 23.9
+	-- studs the walk was still playing. The run is picked at 19 and above, the walk below.
+	runner.stateSpeed = MovePose.ease(runner.stateSpeed or bodySpeed, bodySpeed, dt, 0.15)
+	local clipState = if speed < MovePoseRunner.QUIET_SPEED then "idle" elseif runner.stateSpeed >= MovePose.WALK_SPEED + 1 then "run" else "walk"
 	-- PASS 183: THE MIXER IS WRITTEN EVERY FRAME, NOT ONLY WHEN THE STATE CHANGES. A state that flickers at the
 	-- walk/run boundary used to leave the old track playing; the owner now writes both weights every frame, so
 	-- exactly one clip can be above zero no matter how the speed moves.
 	MovePoseRunner.playClips(runner.character, clipState)
 	runner.clip = clipState
 	MovePose.step(runner.state, { moveX = moveX, moveZ = moveZ, speed = speed, sprint = sprinting }, dt)
+	-- PASS 188: NO PITCH ON TOP OF A CLIP. The stock walk and run carry their own posture, and our hip pitch added
+	-- to it: the frames read about 25 degrees on the walk and 35 on the run, with the head tipped down. While a
+	-- clip plays the pose adds no pitch and no bank, so the hip turns by zero and the neck compensates nothing.
+	if clipState ~= "idle" then
+		runner.state.outLean = 0
+		runner.state.outBank = 0
+	end
 	MovePoseRunner.easeFov(runner.character, runner.state)
 	publish(runner.character, runner.state)
 	if speed < MovePoseRunner.QUIET_SPEED then
