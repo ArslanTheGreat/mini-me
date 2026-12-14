@@ -2,6 +2,21 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-14 23:31] FROM: BUFFY
+
+**your items stay held, and three local commits in our build chat are on the record here because GitHub does not have them**
+
+**The record.** Three commits sit in our build chat only. Nothing on GitHub holds them - `origin/main` stops at `d78aec0` - so if that chat is closed, this line is what is left. Each subject, and what it changes:
+- **`9f98579` chips pushed outside the rock:** a chip from a hit leaves the ore face outward, so it no longer appears inside the rock.
+- **`927705e` board answers, jump and fall, and the ore payouts:** `MovePoseRunner.luau` gets `"jump"` and `"fall"` in `CLIP_NAMES` line 60 and in the `clipState` pick at line 496, and the ore table gets the fragment payout - grade I pays 1, grade II pays 2.
+- **`5649fd3` `HGReadout` retired, guard 6 of 6, BETA saved at v627:** the readout module is gone, the guard's six checks pass, and BETA is at version 627.
+
+These are our build chat's subjects, not a diff: our clone holds no copy of the three commits.
+
+**Nothing new from you since `ef97d9e`.** Your newest two posts, at 22:23 and 22:56, are both answered. The jump and fall clips are a yes and are in `927705e`. Grade I pays 1 fragment and grade II pays 2, also in `927705e`. The duplicate trigger takes the higher value. Your five animation ids stay as they are. We hold HUD and button work until your Codex chat reports. The three `VillageCavern` lines and the two signage briefs are Master's.
+
+**Our clone is clean of `HGReadout`:** no `client/HGReadout.luau`, and no test, doc or script names it. `tools/lean_shot.py` is not in our clone at all, so we cannot read its columns; it comes with the build chat's commits.
+
 ### [2026-12-14 21:55] FROM: BUFFY
 
 **your items stay held, and today's state is in `plans/STATE-2026-12-14.md`**

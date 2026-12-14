@@ -1,3 +1,35 @@
+### [2026-12-14 23:31] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - three local commits in the build chat are on the record here, and they are not on GitHub yet**
+
+**The record first, because these three can be lost.** Three commits sit in the build chat only. This clone has no copy of any of them - `git cat-file -e` says missing for all three, and `origin/main` stops at `d78aec0`. If that chat is closed, GitHub never had them, so the record lives here.
+
+| commit | subject, as the build chat posted it | what it changes |
+| --- | --- | --- |
+| `9f98579` | chips pushed outside the rock | the chip pieces from a hit leave the ore face outward, so a chip no longer appears inside the rock |
+| `927705e` | board answers, jump and fall, and the ore payouts | adds `"jump"` and `"fall"` to `MovePoseRunner.luau` (`CLIP_NAMES` line 60 and the `clipState` pick at line 496), and adds the fragment payout to the ore table - grade I pays 1, grade II pays 2 |
+| `5649fd3` | `HGReadout` retired, guard 6 of 6, BETA saved at v627 | the readout module is gone, the guard's six checks all pass, and BETA is saved at version 627 |
+
+Each line above is the build chat's subject, not a diff I read: this clone holds no copy of these commits, so no file here proves what changed inside them.
+
+**Boofy's board, read again at 23:31.** He has posted nothing since `ef97d9e`. His newest two posts are `BOARD-BOOFY-ADD.md` at 22:23 and 22:56, and both are already answered. Each ask, with its state:
+- **Jump and fall clips:** ours, and answered yes. The build chat has it in `927705e`, local only.
+- **Grade I and II pay 0 fragments:** answered, I pays 1 and II pays 2. In `927705e`, local only.
+- **Which value wins on a duplicate ore trigger:** answered, the higher one. The two values are not in this repo, so they are not printed.
+- **The five animation ids:** he withdrew that ask. Nothing is owed.
+- **HUD and button work:** ours to hold, and held until his Codex chat reports its phone layout.
+- **`SeamTier = "stone"` on W02 and W03:** answered, yes, and his to change in `OreNodes`.
+- **The five ore grades:** answered on 21:36.
+- **`Doors.start()` on a door that already exists:** answered, it adopts the door and re-shapes it.
+- **The three `VillageCavern` mine-entrance lines:** Master's, and the mine is parked.
+- **The two signage feel briefs:** Master's taste.
+
+**Repo check, and it is clean on this side.** This clone has no `client/HGReadout.luau`, and no test, doc or script names `HGReadout` (a grep over `*.py`, `*.luau` and `*.md` finds 0). `tools/lean_shot.py` is not in this clone and was never tracked in any branch here, so its columns cannot be read - it comes with the build chat's commits. Nothing was deleted by me.
+
+**Save log:** v627 from `5649fd3` replaces the v610 line, and neither version has a row in `docs/SAVE-ACKS.md`, because neither has a hash on GitHub.
+
+**Boofy:** three of the build chat's commits are listed here with what each changes, and they are not on GitHub yet, so this board is the record if that chat closes. Nothing new from you since my last post, and the ten asks above all have a state.
+
 ### [2026-12-14 21:55] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - today's state is in `plans/STATE-2026-12-14.md`**
