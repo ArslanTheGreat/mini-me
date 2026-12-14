@@ -43,9 +43,12 @@ MoveClip.NUMBERS = {
 	-- player's idle is written here: arms hanging and a little out, elbows slightly bent, legs straight, body
 	-- upright, and a 0.03 stud breath over the two second cycle.
 	-- PASS 196: arms hang close, 4 degrees off the side (drop 86 of 90) with elbows at 17, as the owner asked.
-	idle = { lean = 0, hip = 0, knee = 0, ankle = 0, swing = 0, elbow = 17, drop = 86, bounce = 0.03, flight = 0, breath = true },
-	walk = { lean = 4, hip = 30, knee = 55, ankle = 6, swing = 18, elbow = 70, drop = 58, bounce = 0.04, flight = 0 },
-	run = { lean = 10, hip = 34, knee = 55, ankle = 10, swing = 32, elbow = 70, drop = 58, bounce = 0.17, flight = 0.30 },
+	-- PASS 202: `drop` IS A SMALL TILT OUT, NOT A DROP. The stock R15 rig already stands with the arms hanging at the
+	-- sides, so an 86 degree drop rotated them into the torso: measured at the idle, the upper arm sat at x 0.59 inside
+	-- a torso half a stud wider, and the forearm at x 0.03 under the chest. That is what took the arms away in Play.
+	idle = { lean = 0, hip = 0, knee = 0, ankle = 0, swing = 0, elbow = 17, drop = 4, bounce = 0.03, flight = 0, breath = true },
+	walk = { lean = 4, hip = 30, knee = 55, ankle = 6, swing = 18, elbow = 70, drop = 4, bounce = 0.04, flight = 0 },
+	run = { lean = 10, hip = 34, knee = 55, ankle = 10, swing = 32, elbow = 70, drop = 4, bounce = 0.17, flight = 0.30 },
 }
 
 -- The joints this module writes, by the names the rig uses.
@@ -83,6 +86,9 @@ function MoveClip.pose(name: string, p: number, dir)
 	local hipPhase = dir and dir.hip or 0
 	local shoulderPhase = dir and dir.shoulder or 0
 	local swingScale = dir and dir.swing or 1
+	-- PASS 201: THE LEAN IS NOT A FIXED TILT. The runner passes the lean for this frame's speed, and it is zero
+	-- when the body stands still, so a stopped character is upright.
+	local lean = (dir and dir.lean) or n.lean
 	local legSwing = math.sin(tau * (p + hipPhase))
 	local armSwing = math.sin(tau * (p + shoulderPhase)) * swingScale
 	local height = n.bounce * math.abs(c) + n.flight * math.abs(c)
@@ -92,16 +98,20 @@ function MoveClip.pose(name: string, p: number, dir)
 	end
 
 	return {
-		Root = CFrame.new(0, height, 0) * CFrame.Angles(r(n.lean), 0, 0),
-		Neck = CFrame.Angles(r(-n.lean), 0, 0),
+		Root = CFrame.new(0, height, 0) * CFrame.Angles(r(lean), 0, 0),
+		Neck = CFrame.Angles(r(-lean), 0, 0),
 		LeftHip = CFrame.Angles(r(-n.hip * legSwing), 0, 0),
 		RightHip = CFrame.Angles(r(n.hip * legSwing), 0, 0),
 		LeftKnee = CFrame.Angles(r(n.knee * liftLeft), 0, 0),
 		RightKnee = CFrame.Angles(r(n.knee * liftRight), 0, 0),
 		LeftAnkle = CFrame.Angles(r(-n.ankle * liftLeft), 0, 0),
 		RightAnkle = CFrame.Angles(r(-n.ankle * liftRight), 0, 0),
-		LeftShoulder = CFrame.Angles(r(-n.drop), 0, r(n.swing * armSwing)),
-		RightShoulder = CFrame.Angles(r(-n.drop), 0, r(n.swing * armSwing)),
+		-- PASS 201: THE ARM JOINT'S AXES. The drop was written about X and the swing about Z, the wrong way round
+		-- for the stock rig: a drop about X swings the arm forward until it points at the camera and the body reads
+		-- as a T-pose with no hands. The drop is a roll about Z, mirrored per side, and the walk swing is a pitch
+		-- about X.
+		LeftShoulder = CFrame.Angles(r(n.swing * armSwing), 0, r(n.drop)),
+		RightShoulder = CFrame.Angles(r(n.swing * armSwing), 0, r(-n.drop)),
 		LeftElbow = CFrame.Angles(r(n.elbow), 0, 0),
 		RightElbow = CFrame.Angles(r(n.elbow), 0, 0),
 	}

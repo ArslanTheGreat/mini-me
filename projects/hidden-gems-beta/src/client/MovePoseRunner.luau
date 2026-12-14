@@ -322,6 +322,7 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 		hip = blend.hip + (wanted.hip - blend.hip) * alpha,
 		shoulder = blend.shoulder + (wanted.shoulder - blend.shoulder) * alpha,
 		swing = blend.swing + (wanted.swing - blend.swing) * alpha,
+		lean = runner.leanDeg or 0,
 	}
 	runner.heading = name
 	runner.headingAngle = math.abs(angle)
@@ -573,6 +574,17 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- the run is picked from it at 19 and above, and the walk below. The two values are published on the
 	-- character so a read can say which side of the decision was wrong.
 	runner.stateSpeed = MovePose.ease(runner.stateSpeed or bodySpeed, bodySpeed, dt, 0.15)
+	-- PASS 201: LEAN ONLY WHILE MOVING. Four degrees at a walk, ten at a sprint, in step with the speed between
+	-- them, and an eased return to zero once the body stops: measured at 10.0 degrees standing still before this,
+	-- which is the permanent tilt the owner saw.
+	local leanTarget = 0
+	if speed > 0.6 then
+		leanTarget = 4 * math.min(speed, 18) / 18
+		if speed > 18 then
+			leanTarget = 4 + 6 * math.min(speed - 18, 8) / 8
+		end
+	end
+	runner.leanDeg = MovePose.ease(runner.leanDeg or 0, leanTarget, dt, 0.18)
 	local clipState = if speed < MovePoseRunner.QUIET_SPEED then "idle" elseif bodySpeed >= MovePose.WALK_SPEED + 1 then "run" else "walk"
 	runner.character:SetAttribute("HG_ClipState", clipState)
 	runner.character:SetAttribute("HG_ClipSpeed", math.floor(bodySpeed * 10 + 0.5) / 10)

@@ -37,8 +37,112 @@ local BlockyBody = {}
 local BODY = Config.BLOCKY_BODY or {}
 
 -- Two numbers, one place: the hip height the feet are solved against and the face they look at you with.
-BlockyBody.HIP_HEIGHT = BODY.hipHeight or 2.0
+BlockyBody.HIP_HEIGHT = BODY.hipHeight or 2.19 -- read only: the stock rig's own value
 BlockyBody.FACE = BODY.face or "rbxasset://textures/face.png"
+
+-- PASS 201: THE BUILD THE CLIPS USE. The owner's own clips show a blocky kid: a near-black jacket, white gloves,
+-- light shoes, a light tan head, a white collar band at the neck and a chunky orange head of hair. This rig was the
+-- bare stock body, all one cream colour with no hair at all, so nothing matched. The colours and the two extra
+-- pieces below are read off `8865-big.png`, `8865-f5.png` and `8866-big.png`.
+BlockyBody.COLOURS = {
+	jacket = Color3.fromRGB(38, 40, 46), -- torso, upper and lower
+	sleeve = Color3.fromRGB(38, 40, 46), -- arms, same cloth as the jacket
+	trouser = Color3.fromRGB(34, 36, 41), -- legs, a shade under the jacket
+	glove = Color3.fromRGB(240, 238, 232), -- hands: the big white cuffs in every frame
+	shoe = Color3.fromRGB(228, 226, 220), -- feet: light shoes
+	skin = Color3.fromRGB(232, 190, 150), -- head
+	collar = Color3.fromRGB(246, 244, 238), -- the white band at the neck
+	hair = Color3.fromRGB(214, 124, 51), -- orange, the boldest colour on the character
+	hairDark = Color3.fromRGB(166, 86, 34),
+	hairLight = Color3.fromRGB(244, 168, 86),
+}
+
+local function paint(character, name, colour)
+	local part = character:FindFirstChild(name)
+	if part and part:IsA("BasePart") then
+		part.Color = colour
+		part.Material = Enum.Material.SmoothPlastic
+	end
+end
+
+-- A block that follows a part. `WeldConstraint` keeps it off the joint list, so the pose writer never sees it.
+local function stuck(parent, part, weldTo, offset)
+	part.Anchored = false
+	part.CanCollide = false
+	part.CanQuery = false
+	part.CanTouch = false
+	part.CastShadow = false
+	part.CFrame = weldTo.CFrame * offset
+	part.Parent = parent
+	local weld = Instance.new("WeldConstraint")
+	weld.Part0 = weldTo
+	weld.Part1 = part
+	weld.Parent = part
+	return part
+end
+
+local function block(parent, name, size, colour, weldTo, offset)
+	local part = Instance.new("Part")
+	part.Name = name
+	part.Size = size
+	part.Color = colour
+	part.Material = Enum.Material.SmoothPlastic
+	return stuck(parent, part, weldTo, offset)
+end
+
+-- The white collar band and the orange hair, both missing from the stock body.
+function BlockyBody.accessories(character)
+	local torso = character:FindFirstChild("UpperTorso")
+	local head = character:FindFirstChild("Head")
+	if not (torso and torso:IsA("BasePart") and head and head:IsA("BasePart")) then
+		return 0
+	end
+	local made = 0
+	if not character:FindFirstChild("HG_Collar") then
+		block(character, "HG_Collar", Vector3.new(1.58, 0.22, 0.86), BlockyBody.COLOURS.collar, torso,
+			CFrame.new(0, torso.Size.Y * 0.5 - 0.02, 0))
+		made += 1
+	end
+	local hair = character:FindFirstChild("HG_Hair")
+	if not hair then
+		hair = Instance.new("Model")
+		hair.Name = "HG_Hair"
+		-- PASS 201: `CreatureSkin` dresses every model in the world that carries a `Kind` and a `MaxHP`, and it caught
+		-- this hair: the orange read back as the town palette grey 132,130,124 and the material as `Slate`. Its own
+		-- guard `Skinned` stops it, so the hair carries that mark from the moment it is built.
+		hair:SetAttribute("Skinned", true)
+		local C = BlockyBody.COLOURS
+		-- a cap on the crown, a swept top, a heavy back mass, a fringe and two side locks: the volume in the clip
+		block(hair, "Hair cap", Vector3.new(1.34, 0.26, 1.30), C.hair, head, CFrame.new(0, 0.63, 0))
+		block(hair, "Hair top", Vector3.new(1.10, 0.24, 1.02), C.hair, head, CFrame.new(0, 0.86, 0.06))
+		block(hair, "Hair crest", Vector3.new(0.86, 0.18, 0.30), C.hairLight, head, CFrame.new(0, 0.99, -0.16))
+		block(hair, "Hair back", Vector3.new(1.24, 0.78, 0.32), C.hair, head, CFrame.new(0, 0.10, 0.66))
+		block(hair, "Hair fringe", Vector3.new(1.34, 0.24, 0.22), C.hair, head, CFrame.new(0, 0.46, -0.64))
+		block(hair, "Hair lock L", Vector3.new(0.18, 0.56, 0.92), C.hairDark, head, CFrame.new(-0.63, 0.22, 0.10))
+		block(hair, "Hair lock R", Vector3.new(0.18, 0.56, 0.92), C.hairDark, head, CFrame.new(0.63, 0.22, 0.10))
+		made += 1
+	end
+	return made
+end
+
+-- Every part in the clip's colour. Sizes stay exactly as the stock rig gives them.
+function BlockyBody.paint(character)
+	local C = BlockyBody.COLOURS
+	paint(character, "UpperTorso", C.jacket)
+	paint(character, "LowerTorso", C.jacket)
+	for _, side in ipairs({ "Left", "Right" }) do
+		paint(character, side .. "UpperArm", C.sleeve)
+		paint(character, side .. "LowerArm", C.sleeve)
+		paint(character, side .. "Hand", C.glove)
+		paint(character, side .. "UpperLeg", C.trouser)
+		paint(character, side .. "LowerLeg", C.trouser)
+		paint(character, side .. "Foot", C.shoe)
+		-- PASS 202: STOCK SIZES ONLY. The owner's clips are the plain Roblox R15 body, so every part keeps the size
+		-- Roblox gives it: nothing here resizes a hand or a foot, and no part is rebuilt.
+	end
+	paint(character, "Head", C.skin)
+	return true
+end
 
 -- Put the smile on the head. A decal named `face` is what a `HumanoidDescription.Face` would draw, without the
 -- description: no asset lookup, no rewrite on respawn.
@@ -63,10 +167,12 @@ function BlockyBody.dress(character)
 			grip.Parent = hand
 		end
 	end
-	local humanoid = character:FindFirstChildOfClass("Humanoid")
-	if humanoid then
-		humanoid.HipHeight = BlockyBody.HIP_HEIGHT
-	end
+	-- PASS 202: THE STOCK RIG DECIDES ITS OWN HIP HEIGHT. The rig Roblox builds stands with 2.19; our config said 2.00
+	-- and pulled the body 0.19 studs into the ground, which is one of the offsets the owner saw. The rig keeps its
+	-- own value now and this file only paints and dresses it.
+
+	BlockyBody.paint(character)
+	BlockyBody.accessories(character)
 	return true
 end
 

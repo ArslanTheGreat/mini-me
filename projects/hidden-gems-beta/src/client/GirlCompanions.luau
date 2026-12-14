@@ -75,11 +75,13 @@ local function makeCard(slot, girl)
 	return { part = part, gui = gui, slot = slot, girlId = girl and girl.id or nil }
 end
 
--- lead card: out right and a little high. Others: further out and back, fanned.
+-- PASS 201: BEHIND THE SHOULDER, NOT IN FRONT OF THE FACE. `-Z` is the way the body looks, so three offsets at
+-- `-4.4` and further out put the lead card straight over the face from any front view. They trail now: right, a
+-- little high, and behind.
 local OFFSETS = {
-	[1] = CFrame.new(3.2, 3.5, -4.4),
-	[2] = CFrame.new(4.5, 3.0, -6.8),
-	[3] = CFrame.new(5.7, 2.6, -8.4),
+	[1] = CFrame.new(3.2, 3.4, 4.4),
+	[2] = CFrame.new(4.4, 2.9, 6.6),
+	[3] = CFrame.new(5.6, 2.5, 8.2),
 }
 
 local function rebuildCards()
