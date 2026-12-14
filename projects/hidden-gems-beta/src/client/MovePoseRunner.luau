@@ -456,8 +456,8 @@ function MovePoseRunner.attach(character)
 	-- whose Animate was still there, with all nine clips inside it and no track playing, so nothing moved the
 	-- limbs. Keeping the script was not enough: it has to be switched back on.
 	if animate and animate:IsA("BaseScript") then
-		-- PASS 251: one owner. Our loader starts every clip, so the stock script stays off, as their replacement does.
-		animate.Disabled = true
+		-- PASS 258: `Animate` is left completely alone. Master's system never disables it and never swaps ids;
+		-- one script turns the joints on top of the stock clips.
 	end
 	-- every track already alive is stopped, whatever played it: this module is the only owner from here on
 	local animator = humanoid:FindFirstChildOfClass("Animator")

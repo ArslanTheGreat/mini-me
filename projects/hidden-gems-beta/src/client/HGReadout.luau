@@ -432,7 +432,9 @@ local RANGE_TORSO = 80 - 40
 local LERP = 0.005
 local PUNCH = 0.6
 local PUNCH_DECAY = 4.0
-local TILT = { Walk = 3, Sprint = 11, Crouch = 16 }
+local TILT = { Walk = 0.020, Sprint = 0.007, Crouch = 0.025 } -- TILT_CONFIG from the file
+local SMOOTH_SPEED = 5
+local ROM_XZ = 40 / 140
 
 local turnBases, punch, wasRunning = nil, 0, false
 RunService.Heartbeat:Connect(function(dt)
@@ -475,7 +477,7 @@ RunService.Heartbeat:Connect(function(dt)
 	local moveLocal = root.CFrame:VectorToObjectSpace(humanoid.MoveDirection * speed) / math.max(speed, 1)
 	local x = moveLocal.X
 	local z = moveLocal.Z
-	local xResult = x * (RANGE - math.abs(z) * RANGE / 2)
+	local xResult = x * (RANGE - math.abs(z) * ROM_XZ)
 	xResult = math.clamp(xResult, -RANGE, RANGE)
 
 	-- the sprint punch: 0.6 rad on the frame sprint starts, then 4.0 rad per second of decay
@@ -485,7 +487,7 @@ RunService.Heartbeat:Connect(function(dt)
 	wasRunning = running
 	punch = math.max(0, punch - PUNCH_DECAY * dt)
 
-	local tilt = math.rad(TILT[running and "Sprint" or "Walk"])
+	local tilt = (TILT[running and "Sprint" or "Walk"]) * SMOOTH_SPEED * dt
 	local hipAngle = math.rad(xResult)
 	for name, base in pairs(turnBases.hips) do
 		local sign = (name == "Left Hip") and 1 or -1
@@ -494,73 +496,4 @@ RunService.Heartbeat:Connect(function(dt)
 	end
 	local torsoGoal = CFrame.Angles(0, math.rad(-xResult * RANGE_TORSO / RANGE), 0) * CFrame.Angles(tilt + punch, 0, 0)
 	neck.C0 = neck.C0:Lerp(torsoGoal * turnBases.neck, LERP)
-end)
-
--- PASS 257: STEER ROBLOX'S ANIMATE INSTEAD OF FIGHTING IT. Stock `Animate` is the one thing that has played
--- correctly all night, and something re-enables it whatever we do, so it stays the single owner and we write the
--- clip ids it should use. Each frame the walk and run children are pointed at the R6 table entry for the input
--- direction: forward, left or right. Only the id is written, and only when it changes.
-local STEER = { WalkForward = 92307926610079, WalkLeft = 76537187704012, WalkRight = 125882460189284,
-	RunForward = 134323491630358, RunLeft = 110743909266744, RunRight = 133512775543647 }
-local printedTree, lastWalkId, lastRunId = false, nil, nil
-
-local function steerObject(animate, name)
-	local node = animate:FindFirstChild(name)
-	if not node then
-		return nil
-	end
-	local anim = node:FindFirstChild(name == "walk" and "WalkAnim" or "RunAnim")
-	if not anim and node:IsA("Animation") then
-		anim = node
-	end
-	return anim
-end
-
-RunService.Heartbeat:Connect(function()
-	local character = player.Character
-	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	local root = character and character:FindFirstChild("HumanoidRootPart")
-	if not (humanoid and root) then
-		return
-	end
-	local animate = character:FindFirstChild("Animate")
-	if not animate then
-		return
-	end
-	if not printedTree then
-		printedTree = true
-		local names = {}
-		for _, d in ipairs(animate:GetDescendants()) do
-			if d:IsA("Animation") or d:IsA("StringValue") then
-				table.insert(names, d.Name .. "(" .. d.ClassName .. ") <" .. (d.Parent and d.Parent.Name or "?") .. ">")
-			end
-		end
-		print("[HG] Animate tree: " .. table.concat(names, ", "))
-	end
-
-	local running = humanoid.WalkSpeed >= 20
-	local moveLocal = root.CFrame:VectorToObjectSpace(humanoid.MoveDirection)
-	local suffix = "Forward"
-	if moveLocal.X > 0.4 then
-		suffix = "Left"
-	elseif moveLocal.X < -0.4 then
-		suffix = "Right"
-	end
-	local wantWalk = STEER["Walk" .. suffix]
-	local wantRun = STEER["Run" .. suffix]
-	local walkAnim = steerObject(animate, "walk")
-	local runAnim = steerObject(animate, "run")
-	local function setAnim(obj, id, last)
-		if obj and id ~= last then
-			obj.AnimationId = "rbxassetid://" .. tostring(id)
-			-- a changed id does not always restart the playing track, so the child is toggled once
-			obj.Enabled = false
-			task.wait()
-			obj.Enabled = true
-			return id
-		end
-		return last
-	end
-	lastWalkId = setAnim(walkAnim, wantWalk, lastWalkId)
-	lastRunId = setAnim(runAnim, wantRun, lastRunId)
 end)
