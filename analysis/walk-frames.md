@@ -49,3 +49,28 @@ from the clip, and it is visible before any pose question.
 One continuous capture of a single stride, 12-16 consecutive frames at 30 fps, same facing,
 same direction — a video of two to four paces. With that the seven columns can be measured
 and `MoveClip` can take one key per frame.
+
+# stride-strip.png — 17 consecutive frames, 30 fps, forward walk
+
+Read left to right, frames 1-17 of one forward walk. Measured off the strip, not fitted.
+
+| what | read | note |
+|---|---|---|
+| hip separation at widest stride | about 20 deg between the thighs | frames 4-5 and 12-13; not 30 |
+| hip separation at the cross | 0 deg, thighs together | frames 8-9, the leg passes under the body |
+| trailing leg | folds at the knee, shin angles back | every rear leg in the strip |
+| arm hang from vertical | about 12 deg away from the trunk | arms stay LOW, beside the hips |
+| arm swing forward and back | about plus/minus 13 deg | never sideways, never at shoulder height |
+| torso lean | about 4-5 deg forward | constant through the stride |
+| head | level, chin up, no bob | the hair block stays at one height |
+| front foot lift | 0.3 to 0.4 of a shin above the floor | low, feet skim the ground |
+| rear foot lift | clears by about a heel | toe stays near the surface |
+| cycle length | 17 frames at 30 fps, about 0.57 s | two steps in that time |
+
+## The comparison picture is not our build
+
+`idle-front-196.png` shows a **bare white, untextured block figure, arms horizontal at
+shoulder height, standing on a grass map**. Our BETA build reads dark torso with a ginger
+head, navy legs, a white collar, the sky platform and the full HUD. Those are different
+scenes, so that picture is either a different place or a session where our scripts did not
+run. Before the pose is changed from it, the session it came from needs naming.
