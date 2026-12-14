@@ -22,14 +22,15 @@ gui.IgnoreGuiInset = true
 gui.Parent = player:WaitForChild("PlayerGui")
 local label = Instance.new("TextLabel")
 label.Size = UDim2.fromOffset(400, 104)
-label.Position = UDim2.new(0, 12, 0, 132)
+label.Position = UDim2.new(1, -12, 0, 12)
+label.AnchorPoint = Vector2.new(1, 0)
 label.BackgroundColor3 = Color3.new(0, 0, 0)
 label.BackgroundTransparency = 0.25
 label.TextColor3 = Color3.new(1, 1, 1)
 label.Font = Enum.Font.Code
 label.TextSize = 12
 label.TextWrapped = false
-label.TextXAlignment = Enum.TextXAlignment.Left
+label.TextXAlignment = Enum.TextXAlignment.Right
 label.TextYAlignment = Enum.TextYAlignment.Top
 label.Text = "HG_Debug"
 label.Parent = gui
@@ -134,8 +135,10 @@ RunService.Heartbeat:Connect(function(dt)
 		humanoid:MoveTo(torsoPart.Position - Vector3.new(0, 0, 60))
 	end
 	local phase = ANGLES[angleIndex] and angleIndex or 0
+	local clipState = character:GetAttribute("HG_ClipState")
 	label.Text = string.format(
-		"speed %.1f  pitch %.1f\nhipL %.0f  hipR %.0f\narmL %.0f  armR %.0f\nfootL %.2f  footR %.2f\nslide %.2f  phase %.2f",
+		"runner %s  state %s\nspeed %.1f  pitch %.1f\nhipL %.0f  hipR %.0f\narmL %.0f  armR %.0f\nfootL %.2f  footR %.2f\nslide %.2f  phase %.2f",
+		(clipState and "on" or "off"), tostring(clipState or "-"),
 		speed, pitch,
 		deg(joint(map, "Left Hip")), deg(joint(map, "Right Hip")),
 		deg(joint(map, "Left Shoulder")), deg(joint(map, "Right Shoulder")),

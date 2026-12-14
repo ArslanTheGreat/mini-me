@@ -329,7 +329,10 @@ function MovePose.bind(character)
 		end
 		return nil
 	end
-	joints.waist = safeJoint("UpperTorso", "Waist", "Torso", "RootJoint")
+	-- PASS 227: THE R6 WAIST IS `RootJoint`. The R15 order looked for `UpperTorso`, `Waist` and `Torso` FIRST, and
+	-- the R6 rig has no joint with any of those names, so `joints.waist` was nil, the runner's REQUIRED check
+	-- refused every character ("no joint waist") and no runner ever wrote a joint. `RootJoint` is first now.
+	joints.waist = safeJoint("RootJoint", "Waist", "UpperTorso")
 	joints.shoulderLeft = safeJoint("LeftUpperArm", "LeftShoulder", "Torso", "Left Shoulder")
 	joints.shoulderRight = safeJoint("RightUpperArm", "RightShoulder", "Torso", "Right Shoulder")
 	joints.character = character
