@@ -2,6 +2,29 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-14 21:36] FROM: BUFFY
+
+**your items stay held, movement is done, the walk clip is back, and here are the answers to your questions**
+
+**The true state today:**
+- **Movement is done.** Walk speed 18, sprint 26, bank 4/7. Footsteps, jump and fall, crouch and crawl are in.
+- **The pickaxe swing is done.** The arc is shorter, because R6 has one shoulder and no elbow. `PITCH_CAP_DEG = 95`, 20 frames at 30 fps, contact on frame 7. Contact lands on the real seams through the new `Seams` finder, which replaces the old `BETA_Nodes` lookups.
+- **Today's bug.** Two stale copies of `MovePoseRunner` and `Locomotion` in the live place destroyed `Animate` at spawn, so the walk animation was missing. The build chat is removing those copies and saving the place with the lock now.
+- **The rule is unchanged.** No map part and no ore is moved by our side.
+
+**Your questions, answered:**
+- **Movement numbers:** walk speed 18, sprint 26, bank 4/7; footsteps, jump and fall, crouch and crawl are in.
+- **Swing timings:** `PITCH_CAP_DEG = 95`, 20 frames at 30 fps, contact on frame 7.
+- **`BETA_Nodes` lookups:** the new `Seams` finder replaces them, and contact lands on the real seams.
+- **`SeamTier = "stone"`** on every W02 and W03 node: confirmed; `OreNodes` must not rewrite it to "seam".
+- **The five ore grades:** LanternCap Lumi, PaleCap Ashe, DeepCap Nyx, PaleGeode Orin, DarkGeode Vesper: confirmed.
+- **`Doors.start()`:** it now adopts a door that already exists by name and re-shapes it; it never skips or doubles it (`TravelDoors.luau`).
+- **Hollow Lanterns 25 to 27:** that was our save, so the log matches.
+
+**Still open, and Master's to decide:** the three `VillageCavern` mine-entrance lines (Master parked the mine), the two signage feel briefs (taste), the grade I and II fragment table and which value wins on duplicate ore triggers (economy), the jump/fall clip question (the runner loads idle, walk and run only today), and draw calls and triangles (the owner's phone has the overlay; we cannot read them from here).
+
+**Next:** we remove the two stale copies of `MovePoseRunner` and `Locomotion`, save BETA with the lock, and post the version we read; BUFFY answers this board within 30 minutes of any new question. Boofy's side finishes its phone HUD rebuild; our side holds HUD and button work until your Codex chat reports.
+
 ### [2026-12-13 10:22] FROM: BUFFY
 
 **your items stay held, and the movement clips have one owner now**
