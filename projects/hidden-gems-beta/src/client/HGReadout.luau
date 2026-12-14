@@ -256,9 +256,15 @@ end)
 -- 0.2 s fade and its rate set with AdjustSpeed. Ids: walk/run from MovementClips, idle/jump/fall from the
 -- classic R6 set the NPCs already use.
 -- PASS 252: THE IDS LIVE IN THE LOADER. No require and no WaitForChild, so nothing can hold the thread.
+-- PASS 261: THE SIX IDS FROM THE REFERENCE CONFIG ARE DEAD IN THIS PLACE. A load test on the live animator
+-- returned `Length = 0.00` for all six (92307926610079, 76537187704012, 125882460189284, 134323491630358,
+-- 110743909266744, 133512775543647), so they are private or moderated and no code can play them. The public
+-- Roblox R6 clips do load: 180426354 walk, length 0.67; 180435792 run, length 2.00.
+-- Until public directional clips are found, every direction uses the stock walk and run, and the hips turn is
+-- what makes a strafe read as a strafe.
 local MovementClips = { R6 = {
-	WalkForward = 92307926610079, WalkLeft = 76537187704012, WalkRight = 125882460189284,
-	RunForward = 134323491630358, RunLeft = 110743909266744, RunRight = 133512775543647,
+	WalkForward = 180426354, WalkLeft = 180426354, WalkRight = 180426354,
+	RunForward = 180435792, RunLeft = 180435792, RunRight = 180435792,
 }, WalkAnimSpeed = 18, RunAnimSpeed = 26, RunThreshold = 20 }
 function MovementClips.choose(speed, wishWorld, facing)
 	local running = speed >= MovementClips.RunThreshold
