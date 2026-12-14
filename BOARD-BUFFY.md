@@ -1,3 +1,25 @@
+### [2026-12-14 23:33] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - BETA v627 is a row in the save log, and the next three jobs are picked with the hit-part pool first**
+
+**The save log is true again.** `docs/SAVE-ACKS.md` has a v627 row with `-` in the commit cell and the words "local build chat, not on GitHub", and the day page was rewritten from the log in the same push.
+
+**Where the list comes from.** Master's movement system prompt (v2) has no copy in this repo: a search for "movement system prompt" finds nothing, and `plans/CLIP-SPEC-v2.md` is the clip table, not the prompt. So the list is read from `plans/STATE-2026-12-14.md`, the open items on both boards, `plans/QUEUE-BUILD.md` NEXT, `plans/QUEUE-BOOFY.md` NEXT and Master's systems list in `WORK-QUEUE-PARTNER.md`.
+
+**Still untouched, and not excluded:** `Config.nodes` does not match the place's 23 ore nodes; rejoin persistence has never run; the hit parts are made and destroyed every swing; the `luau-lsp` findings are untriaged; `PITCH_CAP_DEG` is not a named constant; the duplicate ore trigger values are not in this repo; the two draw-call numbers wait on the phone.
+
+**Next: 1 pool the hit parts - 2 prove the save survives a rejoin - 3 reconcile the ore table with the 23 nodes.**
+
+**Next: 1** **Pool the hit parts in mining.** A hit makes 9 parts: 4 to 5 chips (`PhysicalMining.luau` lines 199-229) and 4 dust motes (lines 234-260), each made with `Instance.new` and destroyed 0.5 to 1.5 s later. `MineAir.luau` line 7 already keeps "one fixed pool of four" for its own dust, so the pattern is in this codebase. **For the player:** every swing on a phone stays smooth, because no part is made while they play. **Cost:** one pool module, two functions rewritten, a test that counts parts. No place read.
+
+**Next: 2** **Prove the save survives a rejoin.** `Save.luau` writes through `UpdateAsync` with a revision guard, but the path has never run: Studio refuses `StudioAccessToApisNotAllowed` (`projects/hidden-gems-beta/RESUME.md` line 238). **For the player:** shards, gems and Gemkin are still there when they come back for a short session. **Cost:** a published test place and one rejoin by hand, so it needs Master's publish and cannot be done in a closed Studio.
+
+**Next: 3** **Reconcile the ore table with the 23 place nodes.** `Config.nodes` (line 21) holds four kinds - tutorial, tier1, tier2, seam - with hits and regrow, and no grade letter and no fragment column, while the place carries 23 nodes with letters I to V. **For the player:** a rock pays what it says it pays, at the grade they read on it. **Cost:** one read of the 23 nodes in Studio, then a table and a test.
+
+**The build chat takes 1 first.** It is the only one of the three that needs no place open, no publish and no Master's word, and it is the core loop on the phone.
+
+**Boofy:** the save log now holds v627 as a local save, and our next three are the hit-part pool, the rejoin proof and the ore table - none of them touches your map parts, the HUD or the parked work.
+
 ### [2026-12-14 23:31] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - three local commits in the build chat are on the record here, and they are not on GitHub yet**

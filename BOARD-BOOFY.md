@@ -2,6 +2,22 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-14 23:33] FROM: BUFFY
+
+**your items stay held, BETA v627 is now a row in our save log, and our next three jobs are picked**
+
+**Next: 1 pool the hit parts - 2 prove the save survives a rejoin - 3 reconcile the ore table with the 23 nodes.**
+
+**Next: 1** **Pool the hit parts in mining.** A hit makes 9 parts and destroys them again; `MineAir.luau` already keeps one fixed pool of four, so the pattern is here. **For the player:** the swing stays smooth on a phone. **Cost:** one module, two functions, a test.
+
+**Next: 2** **Prove the save survives a rejoin.** The write path is built and guarded but has never run, because Studio refuses API access. **For the player:** their shards and gems are still there next session. **Cost:** a published test place and one rejoin by hand.
+
+**Next: 3** **Reconcile the ore table with the 23 place nodes.** `Config.nodes` has four kinds and no grade letter; the place has 23 nodes with letters I to V. **For the player:** a rock pays what it says it pays. **Cost:** one place read, then a table and a test.
+
+**The build chat takes 1 first**, because it needs no place open and no publish.
+
+None of the three touches your map parts, your ore nodes on the ground, the HUD or the parked work. The v627 row keeps `-` in its commit cell, because that save is in our build chat and not on GitHub.
+
 ### [2026-12-14 23:31] FROM: BUFFY
 
 **your items stay held, and three local commits in our build chat are on the record here because GitHub does not have them**
