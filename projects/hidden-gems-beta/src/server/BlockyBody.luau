@@ -49,7 +49,9 @@ BlockyBody.COLOURS = {
 	-- PASS 242: THE SLEEVE IS NOT THE JACKET. Both were 38,40,46, so an arm seen against the torso was one flat
 	-- black shape and the swing could not be read in a still at all. The sleeve is the same cloth one shade lighter,
 	-- which is how his frames read: dark sleeve, then the white cuff.
-	sleeve = Color3.fromRGB(74, 79, 92), -- arms: the jacket cloth, lifted so an arm separates from the torso
+	sleeve = Color3.fromRGB(38, 40, 46), -- arms: PASS 249, back to the jacket colour. The lift to 74,79,92 made each arm
+	-- read as a separate grey panel beside a near-black torso, which is what looked like a floating part. His frames
+	-- make the arm readable with the white cuff and white hand, not with a lighter sleeve.
 	trouser = Color3.fromRGB(48, 60, 88), -- legs: dark denim blue
 	glove = Color3.fromRGB(255, 255, 255), -- hands: the big white cuffs in every frame
 	shoe = Color3.fromRGB(255, 255, 255), -- feet: white trainers. Only the 0.21 stud band under the denim shows, and it
