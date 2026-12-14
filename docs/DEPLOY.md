@@ -31,7 +31,7 @@ anything.
 ## The run on 13 Dec 2026, pass 161
 
 - **115 scripts in the repo, 115 in the place.** Every one has a script to land in.
-- **106 same.** Every file the owner named as missing is now identical to the repo: `GirlCompanions`, `Chibi`,
+- **106 same.** Every file the owner named as missing is now identical to the repo: `GirlCompanions`,
   `WorldPaint`, `ToyPalette`, `RusticLook`, `BibleSweep`, `TravelDoors`, `TravelDoorsClient`, `AreaLight`,
   `ZoneLight`, `UndergroundLight`, `DayCycle`, `RusticShapes`, `RusticForms`, `CardArt`, `CardArtIds`, `Roster`.
 - **9 different**, and the difference is the other way round: they are newer **in the place** than in the repo, so

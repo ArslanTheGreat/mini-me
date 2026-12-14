@@ -1,7 +1,7 @@
 """The finishing window, offline, with a fake bridge. No place, no Play, no screenshots.
 
 Four tests: a differing row stops it before any write, a held lock stops it, a clean run prints the five counts and
-the six paths in order, and a bad diff refuses the success line.
+the five paths in order, and a bad diff refuses the success line.
 """
 
 from __future__ import annotations
@@ -113,16 +113,16 @@ class WindowTest(unittest.TestCase):
         self.assertIn("studio", printed.lower())
         self.assertIn("Not my window", printed)
 
-    def test_a_clean_run_prints_the_five_counts_and_the_six_paths_in_order(self) -> None:
+    def test_a_clean_run_prints_the_five_counts_and_the_five_paths_in_order(self) -> None:
         bridge = FakeBridge()
         code, printed = run(bridge, self.root, compared=[])
         self.assertEqual(0, code, printed)
         for word in ("spots 39", "trunks 36", "crowned 36", "bare 3", "T04, T12, T27"):
             self.assertIn(word, printed)
-        order = [name for name in ("door", "wall", "sky", "card", "chibi", "crown")
+        order = [name for name in ("door", "wall", "sky", "card", "crown")
                  if f"p161-{name}.png" in printed]
-        self.assertEqual(["door", "wall", "sky", "card", "chibi", "crown"], order, "the six shots are out of order")
-        self.assertEqual(6, len(bridge.captures))
+        self.assertEqual(["door", "wall", "sky", "card", "crown"], order, "the five shots are out of order")
+        self.assertEqual(5, len(bridge.captures))
         self.assertEqual(1, bridge.saves, "one save, no more")
         self.assertEqual(["before-p161", "after-p161"], bridge.snapshots)
         self.assertIn("FINISHED", printed)
@@ -138,7 +138,7 @@ class WindowTest(unittest.TestCase):
     def test_it_never_publishes_and_the_cameras_live_in_the_file(self) -> None:
         text = Path(finish_repair.__file__).read_text(encoding="utf-8")
         self.assertNotIn("publish", text.lower().replace("never publishes", ""))
-        self.assertEqual(6, len(finish_repair.SHOTS))
+        self.assertEqual(5, len(finish_repair.SHOTS))
         for shot in finish_repair.SHOTS:
             self.assertEqual({"name", "what", "stand", "camera", "look"}, set(shot))
 

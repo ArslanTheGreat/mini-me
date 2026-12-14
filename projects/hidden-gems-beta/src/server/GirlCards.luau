@@ -1,7 +1,7 @@
 --!nonstrict
 -- ServerScriptService/BetaServer/GirlCards
 -- Pass 61: forty three girls from one table. This module owns who is met, how far her bond has run,
--- which three ride in the party, and whether she shows as a card or a chibi. Bond rises from a cut and
+-- which three ride in the party, and that she shows as a card. Bond rises from a cut and
 -- from a fight. At full bond she reveals her card once. Every girl is met in the world at her find
 -- spot. Nothing here sells a card and nothing here adds a currency.
 
@@ -23,7 +23,7 @@ local function blank()
 	local met, bond, mode, revealed = { [STARTER] = true }, {}, {}, {}
 	for _, g in ipairs(Roster.all) do
 		bond[g.id] = 0
-		mode[g.id] = "chibi"
+		mode[g.id] = "card"
 		revealed[g.id] = false
 	end
 	return { met = met, bond = bond, party = { STARTER }, mode = mode, revealed = revealed }
@@ -48,7 +48,7 @@ local function saved(player)
 	-- a new row in the table must not break an old save
 	for _, g in ipairs(Roster.all) do
 		c.bond[g.id] = c.bond[g.id] or 0
-		c.mode[g.id] = c.mode[g.id] or "chibi"
+		c.mode[g.id] = c.mode[g.id] or "card"
 		c.revealed[g.id] = c.revealed[g.id] or false
 	end
 	return c, Save
@@ -78,7 +78,7 @@ local function push(player)
 	for _, g in ipairs(Roster.all) do
 		player:SetAttribute("Cards_bond_" .. g.id, s.bond[g.id] or 0)
 		player:SetAttribute("Cards_met_" .. g.id, s.met[g.id] and true or false)
-		player:SetAttribute("Cards_mode_" .. g.id, s.mode[g.id] or "chibi")
+		player:SetAttribute("Cards_mode_" .. g.id, s.mode[g.id] or "card")
 	end
 	if changedEvent then
 		pcall(function()
@@ -112,7 +112,7 @@ function Cards.state(player)
 			bond = s.bond[g.id] or 0,
 		bondMax = g.bondMax or BOND_MAX,
 			revealed = s.revealed[g.id] and true or false,
-			mode = s.mode[g.id] or "chibi",
+			mode = s.mode[g.id] or "card",
 			seat = seat,
 		})
 	end
@@ -189,8 +189,9 @@ end
 
 function Cards.setMode(player: Player, girlId: string, mode: string)
 	local s = of(player)
-	if mode ~= "card" and mode ~= "chibi" then
-		return false, "Only a card or a chibi."
+	-- PASS 200: a girl shows as her card, and only as her card. The shoulder companion is gone.
+	if mode ~= "card" then
+		return false, "Only a card."
 	end
 	if not s.met[girlId] then
 		return false, "You have not met her yet."

@@ -9,11 +9,11 @@ It runs in under four minutes so it fits in one quiet gap in the place:
    touches nothing. That is how the nine scripts that are newer in the place than in the repo stay safe.
 2. in Edit: make the air (`RusticLook.LocalAtmosphere`), build the crowns (`RusticShapes.start`), and read back
    `HG_SpotCount`, `HG_TrunkCount`, `HG_CrownCount`, `HG_BareSpotCount` and the bare names.
-3. in Play: stand the character at six fixed cameras - the positions are in this file, so the same six pictures can
+3. in Play: stand the character at five fixed cameras - the positions are in this file, so the same five pictures can
    be taken again and compared - and take them.
 4. lock, snapshot the parts, save, snapshot again, diff, gate. If the diff is not the crowns we just built and
    nothing was removed, moved or resized, it does not print the success line.
-5. one summary: version, counts, six paths, the diff line.
+5. one summary: version, counts, five paths, the diff line.
 
 It never publishes. It refuses to run while `SAVE-LOCK.md` names another holder.
 """
@@ -45,7 +45,7 @@ PICTURES = ROOT / "captures" / "p161"
 LOCK = ROOT / "SAVE-LOCK.md"
 
 # Six fixed shots. `stand` is where the character goes, `camera` is where the lens sits, `look` is what it points at.
-# They are world coordinates, so the same six pictures can be taken again later and compared.
+# They are world coordinates, so the same five pictures can be taken again later and compared.
 SHOTS = [
     {
         "name": "door",
@@ -74,13 +74,6 @@ SHOTS = [
         "stand": (3997.0, 4.0, 817.0),
         "camera": (4004.0, 7.0, 824.0),
         "look": (3997.0, 5.2, 817.0),
-    },
-    {
-        "name": "chibi",
-        "what": "the chibi on the shoulder",
-        "stand": (3997.0, 4.0, 817.0),
-        "camera": (4002.4, 6.4, 819.6),
-        "look": (3997.4, 4.8, 817.0),
     },
     {
         "name": "crown",
@@ -278,7 +271,7 @@ def run(bridge: Bridge | None = None, root: Path = ROOT, pictures: Path = PICTUR
     print("finish: " + crowns.strip())
     counts = counts_from(crowns)
 
-    # 3. Play, six fixed cameras, six pictures
+    # 3. Play, five fixed cameras, five pictures
     state = bridge.state()
     if "Edit" in state:
         bridge.play(True)
@@ -293,7 +286,7 @@ def run(bridge: Bridge | None = None, root: Path = ROOT, pictures: Path = PICTUR
         print(f"finish: {shot['name']} - {shot['what']}: {path}")
 
     # 4. lock, snapshot, save, snapshot, diff, gate
-    take_lock(root, WHO, "finish_repair: air, crowns, six pictures")
+    take_lock(root, WHO, "finish_repair: air, crowns, five pictures")
     before = bridge.snapshot("before-p161")
     answer = bridge.save()
     after = bridge.snapshot("after-p161")
@@ -322,10 +315,10 @@ def run(bridge: Bridge | None = None, root: Path = ROOT, pictures: Path = PICTUR
     if not clean:
         print("  THE DIFF IS NOT WHAT THIS PASS MEANT TO DO. No success line.")
         return 4
-    if len([1 for _name, path in taken if path]) != 6:
-        print("  fewer than six pictures landed. No success line.")
+    if len([1 for _name, path in taken if path]) != 5:
+        print("  fewer than five pictures landed. No success line.")
         return 4
-    print(f"  FINISHED: BETA {version or 'saved'}, counts and six pictures above.")
+    print(f"  FINISHED: BETA {version or 'saved'}, counts and five pictures above.")
     return 0
 
 

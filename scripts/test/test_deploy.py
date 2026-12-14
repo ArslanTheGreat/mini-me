@@ -40,7 +40,7 @@ class WalkerTest(unittest.TestCase):
 
     def test_the_files_the_owner_named_are_all_walked(self) -> None:
         # the ones a partial deploy left behind: the card, the paint, the doors, the light, the air, the crowns
-        for name in ("GirlCompanions", "Chibi", "WorldPaint", "ToyPalette", "RusticLook", "BibleSweep",
+        for name in ("GirlCompanions", "WorldPaint", "ToyPalette", "RusticLook", "BibleSweep",
                      "TravelDoors", "TravelDoorsClient", "AreaLight", "ZoneLight", "UndergroundLight",
                      "DayCycle", "RusticShapes", "RusticForms", "CardArt", "CardArtIds", "Roster"):
             with self.subTest(name=name):
