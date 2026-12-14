@@ -51,7 +51,7 @@ MoveClip.NUMBERS = {
 	-- give the walk an arm swing of 18, an elbow of 12 to 18, a foot that clears 0.59 studs and a lean of 3. Ours had a
 	-- 70 degree elbow (a sprint arm on a walk) and a knee that lifted the foot 0.85. Changed: elbow 70 to 15, knee 55 to
 	-- 38, lean 4 to 2.8 so the torso reads 4.0 as the owner asked (the clip's own 3 is one under that), stride 4.6 to 4.0.
-	walk = { lean = 2.8, hip = 26, swing = 16, bias = -3, slide = 0.60, drop = 7, bounce = 0.04, flight = 0 },
+	walk = { lean = 2.8, hip = 30, swing = 16, bias = -3, slide = 0.60, drop = 7, bounce = 0.04, flight = 0 },
 	-- PASS 217: the arm numbers follow the owner's last read, not the strip: gap first, a low forearm, and a
 	-- narrower swing so the hand stays at hip height. The run: the same strips give a knee that folds to 108 at the heel kick, a thigh 42 forward and 38 back, elbows 88
 	-- at the front and 100 at the back, a sole that clears 1.03 studs, a bob of 0.18 and a lean of 12. Changed: knee 55 to

@@ -21,16 +21,16 @@ gui.ResetOnSpawn = false
 gui.IgnoreGuiInset = true
 gui.Parent = player:WaitForChild("PlayerGui")
 local label = Instance.new("TextLabel")
-label.Size = UDim2.fromOffset(250, 118)
-label.Position = UDim2.new(1, -12, 0, 118)
-label.AnchorPoint = Vector2.new(1, 0)
+label.Size = UDim2.fromOffset(300, 130)
+label.Position = UDim2.new(1, -260, 1, -250)
+label.AnchorPoint = Vector2.new(0, 0)
 label.BackgroundColor3 = Color3.new(0, 0, 0)
 label.BackgroundTransparency = 0.25
 label.TextColor3 = Color3.new(1, 1, 1)
 label.Font = Enum.Font.Code
 label.TextSize = 13
 label.TextWrapped = false
-label.TextXAlignment = Enum.TextXAlignment.Right
+label.TextXAlignment = Enum.TextXAlignment.Left
 label.TextYAlignment = Enum.TextYAlignment.Top
 label.Text = "HG_Debug"
 label.Parent = gui
@@ -74,6 +74,9 @@ local angleIndex = 0
 local angleClock = 0
 local camera = workspace.CurrentCamera
 local wasScriptable = false
+-- PASS 233: THE SLIDE RATIO. Each frame the planted foot's world step is compared with the body's world step; over
+-- eight frames the mean ratio says whether the foot stays with the ground (1.0) or slips (0.0).
+local slipSamples, slipFoot, slipBody, lastFootPos, lastBodyPos = {}, 0, 0, nil, nil
 local clock = 0
 RunService.Heartbeat:Connect(function(dt)
 	clock += dt
@@ -143,6 +146,21 @@ RunService.Heartbeat:Connect(function(dt)
 		humanoid:MoveTo(torsoPart.Position - Vector3.new(0, 0, 60))
 	end
 	local phase = ANGLES[angleIndex] and angleIndex or 0
+	local footPart = (footR > footL) and leftLeg or rightLeg
+	local bodyPos = root and root.Position or Vector3.zero
+	if footPart and lastFootPos and lastBodyPos then
+		local footStep = (footPart.Position - lastFootPos).Magnitude
+		local bodyStep = (bodyPos - lastBodyPos).Magnitude
+		if bodyStep > 0.01 and footStep < bodyStep * 1.5 then
+			slipFoot += footStep
+			slipBody += bodyStep
+			table.insert(slipSamples, 1)
+			if #slipSamples > 8 then table.remove(slipSamples, 1) end
+		end
+	end
+	lastFootPos = footPart and footPart.Position or nil
+	lastBodyPos = bodyPos
+	local slip = (slipBody > 0.01) and (slipFoot / slipBody) or 0
 	local clipState = character:GetAttribute("HG_ClipState")
 	local hipL = deg(joint(map, "Left Hip"))
 	local hipR = deg(joint(map, "Right Hip"))
@@ -154,6 +172,6 @@ RunService.Heartbeat:Connect(function(dt)
 	label.Text = string.format(
 		"runner   %s\nstate    %s\nspeed    %.1f\npitch    %.1f\nhipL %5.1f  hipR %5.1f\narmL %5.1f  armR %5.1f\nfootL %5.2f footR %5.2f\nslide    %.2f\nphase    %.2f",
 		(clipState and "on" or "off"), tostring(clipState or "-"),
-		speed, pitch, hipL, hipR, armL, armR, footL, footR, slide, phase
+		speed, pitch, hipL, hipR, armL, armR, footL, footR, slip, phase, slip
 		)
 end)
