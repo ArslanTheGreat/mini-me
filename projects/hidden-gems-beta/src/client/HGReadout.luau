@@ -313,6 +313,9 @@ local function buildTracks(character)
 	tracks.Jump = load(JUMP, Enum.AnimationPriority.Action)
 	tracks.Fall = load(FALL, Enum.AnimationPriority.Action)
 	current, currentId = nil, nil
+	for _, tr in ipairs(animator:GetPlayingAnimationTracks()) do
+		tr:Stop(0)
+	end
 	print("[HG] loader built tracks:", (function() local n = 0 for _ in pairs(tracks) do n += 1 end return n end)())
 	return true
 end
@@ -349,8 +352,10 @@ RunService.Heartbeat:Connect(function()
 	if want and want ~= current then
 		-- PASS 253: ONE CLIP AT A TIME. Every other loaded track is stopped, so six walk clips cannot blend
 		-- into one average pose.
-		for _, tr in pairs(tracks) do
-			if tr ~= want and typeof(tr) == "Instance" and tr:IsA("AnimationTrack") then
+		-- PASS 254: stop by the ANIMATOR's own list, not our table. Nine tracks played at once, two of them not
+		-- ours, so iterating our own cache could not silence them.
+		for _, tr in ipairs(tracks.animator:GetPlayingAnimationTracks()) do
+			if tr ~= want then
 				tr:Stop(0.1)
 			end
 		end
