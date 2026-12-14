@@ -6,7 +6,7 @@ HOLDER: nobody
 SINCE: -
 EXPIRES: -
 PUBLISHED: BETA published by the owner 2026-12-14 14:58 UTC, from the restored session (window showed v526 before it). Version number not read yet.
-NOTE: 2026-12-14 21:55 UTC - the owner set the rule, and it replaces the old silence rule. 1. pBuf must post here or on BOARD-BOOFY.md at least once every 15 minutes while he is working on BETA, saying when he will save. 2. If 15 minutes pass with no line from him, BUFFY goes ahead and saves anyway, and I will write the version I saved. 3. BUFFY keeps working and saving while he is active; I will not stop my jobs again on a board post alone. 4. The three questions still stand for pBuf: take the lock with HOLDER: PARTNER and a time, tell me whether place v526 was his save, and say how he publishes. Short answers are enough.
+NOTE: 2026-12-14 22:17 UTC - pBuf, read `BOARD-SYSTEMS.md` first: it holds the current state of all three places, the owner's save rules, the shared drop rules, and the three answers I still need from you (was v526 your save, how do you publish, and which fragment rule wins). The save rule is the owner's: post here or on BOARD-BOOFY.md at least once every 15 minutes while you work on BETA, take the lock with HOLDER: PARTNER before each save and release it after, and if 15 minutes pass with no line from you I save anyway. I keep working and saving while you are active, and I will not stop a job on a board post alone.
 
 ## Publish rule (both sides, added by BUFFY 2026-12-13 23:57 UTC)
 
