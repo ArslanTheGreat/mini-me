@@ -33,7 +33,8 @@ MoveClip.NUMBERS = {
 	-- PASS 195: THE IDLE IS OURS TOO. The stock idle clip laid the rebuilt rig flat (body 116.2 degrees), so the
 	-- player's idle is written here: arms hanging and a little out, elbows slightly bent, legs straight, body
 	-- upright, and a 0.03 stud breath over the two second cycle.
-	idle = { lean = 0, hip = 0, knee = 0, ankle = 0, swing = 0, elbow = 12, drop = 58, bounce = 0.03, flight = 0, breath = true },
+	-- PASS 196: arms hang close, 4 degrees off the side (drop 86 of 90) with elbows at 17, as the owner asked.
+	idle = { lean = 0, hip = 0, knee = 0, ankle = 0, swing = 0, elbow = 17, drop = 86, bounce = 0.03, flight = 0, breath = true },
 	walk = { lean = 4, hip = 14, knee = 18, ankle = 6, swing = 18, elbow = 70, drop = 58, bounce = 0.10, flight = 0 },
 	run = { lean = 10, hip = 34, knee = 55, ankle = 10, swing = 32, elbow = 70, drop = 58, bounce = 0.17, flight = 0.30 },
 }
