@@ -157,8 +157,12 @@ RunService.Heartbeat:Connect(function(dt)
 		camera.CameraType = Enum.CameraType.Custom
 		wasScriptable = false
 	end
+	-- PASS 243: THE SPRINT FLAG. `HG_Sprint` beside the lane: held, the lane drives 26 instead of 18, and the walk
+	-- pose still runs because the runner picks the run clip from its own speed.
+	local sprintFlag = replicated:FindFirstChild("HG_Sprint")
+	local held = sprintFlag and sprintFlag.Value
 	if laneOn or laneFlag.Value then
-		humanoid.WalkSpeed = 18
+		humanoid.WalkSpeed = (held and 26) or 18
 		-- PASS 226: `Humanoid:Move` does not hold against the player input module (MoveDirection read 0.00).
 		humanoid:MoveTo(torsoPart.Position - Vector3.new(0, 0, 60))
 	end

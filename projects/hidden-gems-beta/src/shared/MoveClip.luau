@@ -125,10 +125,10 @@ function MoveClip.pose(name: string, p: number, dir)
 	return {
 		RootJoint = CFrame.new(0, height, 0) * CFrame.Angles(r(lean), 0, 0),
 		Neck = CFrame.Angles(r(-lean), 0, 0),
-		["Left Hip"] = CFrame.new(0, n.slide * liftLeft, 0) * CFrame.Angles(0, 0, r(-n.hip * legSwing)),
-		["Right Hip"] = CFrame.new(0, n.slide * liftRight, 0) * CFrame.Angles(0, 0, r(n.hip * legSwing)),
-		["Left Shoulder"] = CFrame.Angles(0, 0, r(-((n.bias or 0) + n.swing * armSwing))),
-		["Right Shoulder"] = CFrame.Angles(0, 0, r((n.bias or 0) + n.swing * armSwing)),
+		["Left Hip"] = CFrame.new(-0.12, n.slide * liftLeft, 0) * CFrame.Angles(r(-n.hip * legSwing), 0, 0),
+		["Right Hip"] = CFrame.new(0.12, n.slide * liftRight, 0) * CFrame.Angles(r(n.hip * legSwing), 0, 0),
+		["Left Shoulder"] = CFrame.Angles(r((n.bias or 0) + n.swing * armSwing), 0, r(-n.drop)),
+		["Right Shoulder"] = CFrame.Angles(r((n.bias or 0) + n.swing * armSwing), 0, r(n.drop)),
 	}
 end
 
