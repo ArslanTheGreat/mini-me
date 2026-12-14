@@ -103,6 +103,11 @@ local function belongsToPlayer(model): boolean
 	if Players:GetPlayerFromCharacter(model) then
 		return true
 	end
+	-- PASS 229: the engine's own ownership, not a name: a Humanoid with a Player set belongs to that player.
+	local hum = model:FindFirstChildOfClass("Humanoid")
+	if hum and hum.Player then
+		return true
+	end
 	for _, player in ipairs(Players:GetPlayers()) do
 		if player.Character == model or player.Name == model.Name then
 			return true

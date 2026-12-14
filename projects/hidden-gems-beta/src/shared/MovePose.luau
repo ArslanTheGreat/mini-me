@@ -332,7 +332,10 @@ function MovePose.bind(character)
 	-- PASS 227: THE R6 WAIST IS `RootJoint`. The R15 order looked for `UpperTorso`, `Waist` and `Torso` FIRST, and
 	-- the R6 rig has no joint with any of those names, so `joints.waist` was nil, the runner's REQUIRED check
 	-- refused every character ("no joint waist") and no runner ever wrote a joint. `RootJoint` is first now.
-	joints.waist = safeJoint("RootJoint", "Waist", "UpperTorso")
+	-- PASS 228: `jointOn` takes the PART first, the JOINT second, so pass 227's (`"RootJoint"`, `"Waist"`) asked for
+	-- a part named RootJoint and still read nil. On R6 the waist the pose needs is the ROOT JOINT: the part is
+	-- `HumanoidRootPart` and the joint inside it is `RootJoint`.
+	joints.waist = safeJoint("HumanoidRootPart", "RootJoint", "Torso", "Root")
 	joints.shoulderLeft = safeJoint("LeftUpperArm", "LeftShoulder", "Torso", "Left Shoulder")
 	joints.shoulderRight = safeJoint("RightUpperArm", "RightShoulder", "Torso", "Right Shoulder")
 	joints.character = character
