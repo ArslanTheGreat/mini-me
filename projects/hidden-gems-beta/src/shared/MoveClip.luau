@@ -73,6 +73,10 @@ function MoveClip.pose(name: string, p: number, dir)
 	local tau = math.pi * 2
 	local s = math.sin(tau * p)
 	local c = math.cos(tau * p)
+	-- PASS 199: a 1.7 power on the lift was tried to raise the planted share and read WORSE (0.60 against 0.70),
+	-- so the plain sine stays. The planted share is held down by the hip arc, not the knee: at 30 degrees of hip
+	-- the straight stance foot sits 0.27 studs above its lowest point, and the share counts a foot planted only
+	-- within 0.12 of its lowest point.
 	local liftLeft = math.max(0, math.sin(tau * p - math.pi / 2))
 	local liftRight = math.max(0, math.sin(tau * p + math.pi / 2))
 	local r = math.rad

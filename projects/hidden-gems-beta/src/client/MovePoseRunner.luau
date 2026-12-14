@@ -289,12 +289,13 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 		-- only for the first quarter second.
 		local step = math.clamp(delta, -TURN_RATE * dt, TURN_RATE * dt)
 		runner.yaw = current + step
-		if math.abs(step) > 0.02 then
-			-- Rotate the body in place. The velocity is NOT written back by hand: setting it every frame made the
-			-- character tumble (measured: moved 1.9 studs in a second, speed 0.0, torso 19 degrees off upright, and
-			-- the lane never recovered). The body loses a little speed over the quarter second of a turn, and that
-			-- is the price of the turn.
-			root.CFrame = CFrame.new(root.Position) * CFrame.Angles(0, math.rad(step), 0) * (root.CFrame - root.CFrame.Position)
+		-- PASS 199: THE TURN IS A TORQUE, NOT A TELEPORT. Writing `root.CFrame` every frame held the body still: the
+		-- yaw read off the body wobbles, so the write never stopped, and each write reset the Humanoid's move and the
+		-- lane read 0.0 to 0.2 studs a second while `MoveTo` was written every frame. An `AlignOrientation` turns the
+		-- root with torque and leaves the move alone.
+		local align = runner.turnAlign
+		if align and align.Parent then
+			align.CFrame = CFrame.Angles(0, math.rad(runner.yaw), 0)
 		end
 	end
 	local yaw = runner.yaw or 0
@@ -466,6 +467,19 @@ function MovePoseRunner.attach(character)
 		written = 0,
 		connections = {},
 	}
+	-- PASS 199: one `AlignOrientation` per character, built with the runner and thrown away with it.
+	local turnAttach = Instance.new("Attachment")
+	turnAttach.Name = "HG_TurnAttach"
+	turnAttach.Parent = root
+	local turnAlign = Instance.new("AlignOrientation")
+	turnAlign.Name = "HG_Turn"
+	turnAlign.Mode = Enum.OrientationAlignmentMode.OneAttachment
+	turnAlign.Attachment0 = turnAttach
+	turnAlign.MaxTorque = 1e6
+	turnAlign.Responsiveness = 60
+	turnAlign.RigidityEnabled = false
+	turnAlign.Parent = root
+	runner.turnAlign = turnAlign
 	runners[character] = runner
 
 	local function watch(signal, handler)
