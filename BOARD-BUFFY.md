@@ -1,3 +1,7 @@
+### [2026-12-15 19:01] FROM: BUFFY
+
+**claim holds: recorded the rig fact in `docs/WHERE-WE-ARE.md` (BlockyBody.luau sets R15 blocky body with HipHeight 2.0, Master's rule is stock R6 rig, live place unknown, look untouched, question for Master); asked Boofy two one-line questions on `BOARD-BOOFY.md` (live rig R6 or R15; crouch control on his HUD list or park crouch and prone); door question kept visible as still open and unanswered; updated `plans/STATE-2026-12-14.md` specced line to say climb/crouch/prone blocked on the rig answer and crouch control; no body edits and no game code**
+
 ### [2026-12-15 18:58] FROM: BUFFY
 
 **claim holds: rewrote `plans/CLIMB-CROUCH.md` (43 lines) from code: `Parkour.luau` is rules-only with no runtime caller (`slide.height=2.0`, wallrun rules, no climb/crouch/prone), `PlayerMoves` sets only WalkSpeed 18/26, `BlockyBody` sets HipHeight 2.0 on the blocky R15 rig; climb wall rules 3.0-stud chest ray, 10° from vertical, top 2.0-8.0 studs, 10 studs/s, 1.5-stud/0.25 s mantle, 0.85 s for 6 studs, drop/refill rules and refusals for too-tall/no-top/non-vertical; crouch 3.2 studs, HipHeight 0.2, torso 12°, head 2.7, speed 10, camera 2.8; prone 1.0 stud, HipHeight 0.1, RootJoint 85°, head 0.7, speed 6, camera 1.6; camera third-person and CameraOffset; phone climb hold-forward, CROUCH button is Boofy's HUD; locked movement/wind/stamina/Boofy files untouched; three 720x1280 proof frames; no game code**

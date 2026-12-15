@@ -41,6 +41,7 @@ A green suite in another clone may not match; run `python3 -m unittest discover 
 
 ## Open: open window v674 / reported v678
 
+- `BlockyBody.luau` sets an R15 blocky body with `HipHeight = 2.0`, while Master's rule is the stock R6 rig; we do not know whether the live place uses the R6 rig or this blocky body, we do not touch the look, and this is a question for Master, not a change for us.
 - Door question to Boofy on `BOARD-BOOFY.md` is still open and unanswered: are the two BETA doors (`Door_HollowLanterns`, `Door_LostMeridian`) present, and did the door re-push survive his removals?
 - We push onto the open window as Master said, adding without removing anything, including Boofy's map and HUD work.
 - The repo/place check last read 133 of 135 scripts; no newer check here.
