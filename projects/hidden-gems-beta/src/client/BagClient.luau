@@ -8,7 +8,7 @@
 --     There is no UIScale: the owner's number is the width at 320 px;
 --   * both close buttons - one at the top, one at the bottom - are 100 x 26, 6 px inside the panel edge;
 --   * an item name is 16 px BuilderSansBold and its count 12 px BuilderSans under it;
---   * the gems line is 12 px and sits clear of both close buttons;
+--   * the bag names no gem: the GEMS panel owns the shards, the fragments and the full gems;
 --   * four ways out: a close button, a tap outside, Escape, and the bag key again;
 --   * the panel is built hidden and only the bag key shows it.
 
@@ -31,12 +31,14 @@ end
 -- corner, and every row is 52 px tall (44 px is the floor), all from the owner's word of 13 Dec 2026 and
 -- docs/CARD-UI-SPEC.md. It fits the screen: 340 px on a normal phone, 296 px at 320 px.
 
+local field = script.Parent.Parent:FindFirstChild("FieldBag")
+if field then require(field).bind(snipe) return end
+
 local PANEL_H = 260
 local PANEL_W = HudLayout.BAG_MAX
 
 local panel = nil
 local catcher = nil -- pass 138: the full-screen button behind the panel that closes it on an outside tap
-local refreshGems = nil -- set when the panel is built, called on every open so the list is never stale
 
 local function slot(parent, y, label, note, action)
 	local b = Instance.new("TextButton")
@@ -118,9 +120,6 @@ local function open()
 		if catcher then
 			catcher.Visible = true
 		end
-		if refreshGems then
-			refreshGems()
-		end
 		_G.HG_bagOpen = true
 		return
 	end
@@ -146,7 +145,7 @@ local function open()
 	panel.Size = UDim2.fromOffset(PANEL_W, PANEL_H)
 	panel.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
 	panel.Parent = snipe
-	-- Pass 138: the panel is built hidden. The boot read below fills the gem counts while it stays closed,
+	-- Pass 138: the panel is built hidden, so the bag is never on screen at load;
 	-- so the bag is never on screen at load; only a tap on the bag key shows it.
 	panel.Visible = false
 	local c = Instance.new("UICorner")
@@ -169,55 +168,6 @@ local function open()
 	title.Text = "BAG"
 	title.Parent = panel
 
-	-- Pass 127: the bag names the gems the player really holds, from the same saved list the GEMS panel reads.
-	-- 12 px, and it sits clear of the close button in the top right corner.
-	local gemsLine = Instance.new("TextLabel")
-	gemsLine.Name = "GemsLine"
-	gemsLine.BackgroundTransparency = 1
-	gemsLine.Position = UDim2.fromOffset(14, 208)
-	gemsLine.Size = UDim2.new(1, -28, 0, 16)
-	gemsLine.Font = Enum.Font.BuilderSans
-	gemsLine.TextSize = 12
-	gemsLine.TextScaled = false
-	gemsLine.TextTruncate = Enum.TextTruncate.AtEnd
-	gemsLine.TextXAlignment = Enum.TextXAlignment.Left
-	gemsLine.TextYAlignment = Enum.TextYAlignment.Center
-	gemsLine.TextColor3 = Color3.fromRGB(140, 235, 200)
-	gemsLine.Text = "Gems: reading the save..."
-	gemsLine.Parent = panel
-
-	local function readGems()
-		local fn
-		for attempt = 1, 20 do
-			local remotes = ReplicatedStorage:FindFirstChild("ShopRemotes")
-			fn = remotes and remotes:FindFirstChild("Gems")
-			if fn then
-				break
-			end
-			task.wait(0.5)
-		end
-		if not fn then
-			gemsLine.Text = "Gems: the shop service is not up"
-			return
-		end
-		local ok, result = pcall(function()
-			return fn:InvokeServer()
-		end)
-		if not ok or not result then
-			gemsLine.Text = "Gems: no answer from the save"
-			return
-		end
-		local gems = result.gems or {}
-		local parts = {}
-		for index, gem in ipairs(gems) do
-			if index > 3 then
-				break
-			end
-			table.insert(parts, string.format("T%d %s", gem.tier or 1, gem.grade or "I"))
-		end
-		gemsLine.Text = string.format("Gems: %d held, shards %d%s", #gems, result.shards or 0,
-			(#parts > 0 and ("  -  " .. table.concat(parts, ", ")) or ""))
-	end
 
 	slot(panel, 44, "CARDS", "Your girls, their bond and their pages", function()
 		local f = _G.HG_openCards
@@ -259,8 +209,6 @@ local function open()
 		end
 	end)
 
-	refreshGems = readGems
-	readGems()
 end
 
 -- the panel is built once at start and hides, so a test can show it without a synthetic click.
@@ -283,17 +231,8 @@ workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(functio
 	fitWidth()
 end)
 
-local bagButton = snipe:FindFirstChild("BAG", true)
-if bagButton and bagButton:IsA("TextButton") then
-	-- the bag key opens the bag and closes it again: the fourth way out
-	bagButton.Activated:Connect(function()
-		if panel and panel.Visible then
-			closeBag()
-		else
-			open()
-		end
-	end)
-	print(string.format("[Bag] ready: CARDS slot for everyone, BOARD slot only for %d", OWNER_ID))
-end
 
 return "BagClient ready"
+
+
+

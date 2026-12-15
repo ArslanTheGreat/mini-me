@@ -26,6 +26,8 @@ import deploy  # noqa: E402
 
 DOC = ROOT / "docs" / "SAVE-SAFETY.md"
 PLACE_ONLY = {"HudNotices", "FieldBag", "Outfitters", "FootDust", "Boot"}
+READ_ONLY_SYNCED = {"HudLayout", "Shop"}
+READ_ONLY = PLACE_ONLY | READ_ONLY_SYNCED
 
 
 class PushOnlyChangedTest(unittest.TestCase):
@@ -232,14 +234,15 @@ class PlaceOnlyGuardTest(unittest.TestCase):
     def test_doc_lists_the_known_place_only_scripts(self) -> None:
         text = DOC.read_text(encoding="utf-8")
         listed = set(re.findall(r"^\|\s*`([A-Za-z0-9_]+)`\s*\|\s*Boofy\s*\|", text, re.M))
-        self.assertEqual(PLACE_ONLY, listed, "the place-only table must name every known script")
+        self.assertEqual(READ_ONLY, listed, "the read-only tables must name every known Boofy script")
 
     def test_no_src_file_shadows_a_place_only_script(self) -> None:
         text = DOC.read_text(encoding="utf-8")
         listed = set(re.findall(r"^\|\s*`([A-Za-z0-9_]+)`\s*\|\s*Boofy\s*\|", text, re.M))
         self.assertTrue(PLACE_ONLY <= listed, "place-only table is missing a known script")
+        self.assertTrue(READ_ONLY_SYNCED <= listed, "read-only list is missing a synced script")
         src_names = {path.stem: path.relative_to(ROOT).as_posix() for path in deploy.SRC.rglob("*.luau")}
-        shadowing = sorted(src_names[name] for name in listed if name in src_names)
+        shadowing = sorted(src_names[name] for name in PLACE_ONLY if name in src_names)
         self.assertEqual([], shadowing,
                          "src gains a file that would shadow Boofy's place-only script(s): %s"
                          % ", ".join(shadowing))

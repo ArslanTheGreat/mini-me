@@ -1,3 +1,5 @@
+local H = require(game.ReplicatedStorage.Shared.HudLayout)
+local Notices = require(script.Parent.HudNotices)
 --!nonstrict
 -- StarterPlayerScripts/BetaClient/HudClient
 -- Pass 66: one HUD bar that reads on a phone, buttons that pop when pressed, and plain words on the
@@ -27,154 +29,89 @@ bar.IgnoreGuiInset = true
 bar.DisplayOrder = 5
 bar.Parent = gui
 
--- Pass 108: a currency is an icon plus a number, not a word. The four icons are drawn by
--- scripts/make_hud_atlas.py into assets/hud/currency-atlas.png (128x32, four 32x32 cells).
--- ONE LINE TO CHANGE when that atlas is uploaded: set ICON_IMAGE to "rbxassetid://<id>". The rects below
--- already match assets/hud/currency-atlas.json, so nothing else moves.
-local ICON_IMAGE = "rbxasset://textures/ui/GuiImagePlaceholder.png"
-local ICON_RECT = {
-	gem = Rect.new(0, 0, 32, 32),
-	shard = Rect.new(32, 0, 32, 32),
-	lumen = Rect.new(64, 0, 32, 32),
-	glimmer = Rect.new(96, 0, 32, 32),
+local strip=Instance.new("Frame")
+strip.Name="Bar"
+strip.BackgroundTransparency=1
+strip.Parent=bar
+local chips={}
+for _,entry in {{"Shards","◆",Color3.fromRGB(255,206,122)},{"Glimmer","✦",Color3.fromRGB(190,156,245)},{"Lumen","●",Color3.fromRGB(120,224,230)},{"ClaimTrickle","+",Color3.fromRGB(245,232,182)},{"BETA_Cores","C",Color3.fromRGB(170,226,174)}} do
+	local label=Instance.new("TextLabel")
+	label.Name=entry[1]
+	label.Font=Enum.Font.BuilderSansBold
+	label.TextSize=H.Font
+	label.TextColor3=entry[3]
+	label.BackgroundColor3=Color3.fromRGB(22,19,22)
+	label.Parent=strip
+	Instance.new("UICorner",label).CornerRadius=UDim.new(0,H.Radius)
+	table.insert(chips,{label=label,icon=entry[2]})
+end
+local CHIP_SOURCE = {
+	Shards = { "W_Shards", "BETA_Shards", "Shards" },
+	Glimmer = { "W_Glimmer", "BETA_Glimmer", "Glimmer" },
+	Lumen = { "W_Lumen", "BETA_Lumen", "Lumen" },
+	ClaimTrickle = { "ClaimTrickle" },
 }
 
-local function chip(parent, x, w, label, colour, icon)
-	local f = Instance.new("Frame")
-	f.Name = label
-	-- the currency word lives here, not in the visible text
-	f:SetAttribute("Currency", label)
-	f.Position = UDim2.new(0, x, 0, 0)
-	-- Pass 83: a quarter of the strip each, so four chips fit at any screen width
-	f.Size = UDim2.new(0.25, -5, 1, 0)
-	f.BackgroundColor3 = Color3.fromRGB(22, 19, 22)
-	f.BackgroundTransparency = 0.12
-	f.Parent = parent
-	local c = Instance.new("UICorner")
-	c.CornerRadius = UDim.new(0, 8)
-	c.Parent = f
-	local s = Instance.new("UIStroke")
-	s.Color = colour
-	s.Thickness = 1.2
-	s.Transparency = 0.25
-	s.Parent = f
-	local iconLabel = Instance.new("ImageLabel")
-	iconLabel.Name = "Icon"
-	iconLabel.BackgroundTransparency = 1
-	iconLabel.Image = ICON_IMAGE
-	iconLabel.ImageRectOffset = ICON_RECT[icon].Position
-	iconLabel.ImageRectSize = ICON_RECT[icon].Size
-	iconLabel.Size = UDim2.new(0, 18, 0, 18)
-	iconLabel.Position = UDim2.new(0, 6, 0.5, -9)
-	iconLabel.Parent = f
-	local t = Instance.new("TextLabel")
-	t.Name = "Value"
-	t.BackgroundTransparency = 1
-	t.Position = UDim2.new(0, 28, 0, 0)
-	t.Size = UDim2.new(1, -32, 1, 0)
-	t.Font = Enum.Font.GothamBold
-	t.TextScaled = true
-	t.TextXAlignment = Enum.TextXAlignment.Left
-	t.TextColor3 = Color3.fromRGB(246, 240, 230)
-	t.Text = "0"
-	t.Parent = f
-	return f, t
-end
-
--- the bar sits below the notch, with a safe margin
-local strip = Instance.new("Frame")
-strip.Name = "Bar"
-strip.Position = UDim2.new(0, 14, 0, 174)
-strip.Size = UDim2.new(1, -28, 0, 34)
-strip.BackgroundTransparency = 1
-strip.Parent = bar
-local row = Instance.new("UIListLayout")
-row.FillDirection = Enum.FillDirection.Horizontal
-row.Padding = UDim.new(0, 6)
-row.Parent = strip
-
-local _, shardText = chip(strip, 0, 108, "SHARDS", Color3.fromRGB(186, 146, 84), "shard")
-local _, glimmerText = chip(strip, 0, 104, "GLIMMER", Color3.fromRGB(120, 170, 180), "glimmer")
-local lumenChip, lumenText = chip(strip, 0, 96, "LUMEN", Color3.fromRGB(210, 190, 120), "lumen")
-local _, claimText = chip(strip, 0, 120, "CLAIM", Color3.fromRGB(150, 140, 120), "gem")
-lumenChip.Visible = false
-
 local function read(name, fallback)
-	local v = player:GetAttribute(name)
-	if v == nil then
-		local stats = player:FindFirstChild("leaderstats")
-		local s = stats and stats:FindFirstChild(name)
-		v = s and s.Value
-	end
-	return tonumber(v) or fallback
-end
-
-local function refresh()
-	-- the number only: the icon carries the currency
-	shardText.Text = tostring(read("Shards", 0))
-	glimmerText.Text = tostring(read("Glimmer", 0))
-	local lumen = read("Lumen", 0)
-	lumenChip.Visible = lumen > 0
-	lumenText.Text = tostring(lumen)
-	claimText.Text = "+" .. tostring(read("ClaimTrickle", 0))
-end
-
--- the card row: the three party cards, small, at the end of the bar
-local cardRow = Instance.new("Frame")
-cardRow.Name = "Card row"
-cardRow.Position = UDim2.new(0, 14, 0, 216)
-cardRow.Size = UDim2.new(0, 132, 0, 44)
-cardRow.BackgroundTransparency = 1
-cardRow.Parent = bar
-local cardList = Instance.new("UIListLayout")
-cardList.FillDirection = Enum.FillDirection.Horizontal
-cardList.Padding = UDim.new(0, 4)
-cardList.Parent = cardRow
-
-local function refreshCards()
-	for _, c in ipairs(cardRow:GetChildren()) do
-		if c:IsA("Frame") then
-			c:Destroy()
+	for _, key in ipairs(CHIP_SOURCE[name] or { name }) do
+		local v = player:GetAttribute(key)
+		if v == nil then
+			local stats = player:FindFirstChild("leaderstats")
+			local s = stats and stats:FindFirstChild(key)
+			v = s and s.Value
+		end
+		local number = tonumber(v)
+		if number then
+			return number
 		end
 	end
-	local party = player:GetAttribute("Cards_party")
-	local ids = {}
-	for id in string.gmatch(tostring(party or ""), "[^,]+") do
-		table.insert(ids, id)
-	end
-	for i = 1, 3 do
-		local f = Instance.new("Frame")
-		f.Size = UDim2.new(0, 40, 0, 44)
-		f.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
-		f.BackgroundTransparency = 0.15
-		f.Parent = cardRow
-		local c = Instance.new("UICorner")
-		c.CornerRadius = UDim.new(0, 6)
-		c.Parent = f
-		local t = Instance.new("TextLabel")
-		t.BackgroundTransparency = 1
-		t.Size = UDim2.fromScale(1, 1)
-		t.Font = Enum.Font.GothamBold
-		t.TextScaled = true
-		t.TextColor3 = Color3.fromRGB(214, 201, 176)
-		t.Text = ids[i] and string.upper(string.sub(ids[i], 1, 2)) or "Â·"
-		t.Parent = f
-	end
+	return fallback
 end
 
--- ---------------------------------------------------------------- button pops
+local function compact(n)
+	local i=1
+	while n>=H.Radix and i<#H.Units do n/=H.Radix i+=1 end
+	return tostring(math.floor(n*H.Precision)/H.Precision)..H.Units[i]
+end
+local function refresh()
+	local byName = {}
+	for _,chip in ipairs(chips) do
+		local t = chip.label
+		byName[t.Name] = chip
+		t.Text = chip.icon.." "..compact(read(t.Name,0))
+		t.Visible = false
+	end
+	-- Pass 200: the currency strip is four slots in the top left, read in a fixed order so the group
+	-- never jumps. Shards and Glimmer always show; the third slot shows Lumen, then the core count,
+	-- then the claim trickle. The heart and the health number hold the fourth slot.
+	local third = byName.ClaimTrickle
+	for _,name in ipairs({"Lumen","BETA_Cores"}) do
+		if read(name,0) > 0 then
+			third = byName[name]
+			break
+		end
+	end
+	local order = { byName.Shards, byName.Glimmer, third }
+	for index,chip in ipairs(order) do
+		if chip then
+			local dx,dy = H.chipSlot(index)
+			chip.label.Position = UDim2.fromOffset(dx,dy)
+			chip.label.Size = UDim2.fromOffset(H.ChipW,H.ChipH)
+			chip.label.Visible = true
+		end
+	end
+end
+local function placeStrip(p)
+	H.pinLeft(strip,p.resources)
+	refresh()
+end
+H.bind(bar,placeStrip)
 local function pop(button)
-	local base = button.Size
-	local t = TweenService:Create(button, TweenInfo.new(0.06), { Size = UDim2.new(base.X.Scale, base.X.Offset * 0.93, base.Y.Scale, base.Y.Offset * 0.93) })
-	t:Play()
-	task.delay(0.07, function()
-		TweenService:Create(button, TweenInfo.new(0.12), { Size = base }):Play()
-	end)
 	local stroke = button:FindFirstChildOfClass("UIStroke")
 	if stroke then
 		local c = stroke.Color
 		stroke.Color = Color3.fromRGB(246, 220, 170)
-		task.delay(0.1, function()
+		task.delay(H.PulseTime, function()
 			stroke.Color = c
 		end)
 	end
@@ -243,7 +180,7 @@ local function panel(title, lines)
 	body.TextColor3 = Color3.fromRGB(214, 201, 176)
 	body.Text = table.concat(lines, "\n\n")
 	body.Parent = p
-	-- Pass 144: the one close button, 100 x 26 in the top right corner, from Shared/CloseButton
+	-- Pass 144: the one close button, 100 x 26 in top right corner, from Shared/CloseButton
 	local close = CloseButton.make(p)
 	close.Activated:Connect(function()
 		p:Destroy()
@@ -254,22 +191,22 @@ end
 -- Pass 90: BENCH and DEEP WELL leave the screen. The bench and the well carry their own prompt in the world,
 -- and the left side keeps the health bar alone.
 -- The card row also leaves: the party lives in the bag now.
-cardRow.Visible = false
+
 
 _G.HG_panel = panel
 
 refresh()
-refreshCards()
+
 wirePops()
 player.AttributeChanged:Connect(function()
 	refresh()
-	refreshCards()
+	
 end)
 task.spawn(function()
 	while true do
-		task.wait(2)
+		task.wait(H.Refresh)
 		refresh()
-		refreshCards()
+		
 		wirePops()
 	end
 end)
