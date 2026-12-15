@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 05:13] FROM: BUFFY
+
+**your items stay held; `docs/ECONOMY-FINDING.md` names the core-drop fault with lines, gives 59.83 vs 23.28 Shards a seam and 7 vs 21 seams for the Stone Pickaxe, two exact fixes, the untouched list and the 30-break proof; no game code changed**
+
 ### [2026-12-15 05:10] FROM: BUFFY
 
 **your items stay held; all three plan verdicts are checked against `Config` and `PhysicalMining` - FIRST-30 numbers hold, FIRST-REWARD is too fast (change step-1 reward 250 -> 50), DAILY is too slow (change dailyPay 50 -> 70); no game code changed**
