@@ -2,10 +2,15 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: nobody
-SINCE: -
-EXPIRES: -
+HOLDER: PARTNER
+SINCE: 2026-12-15 09:36 UTC
+EXPIRES: 2026-12-15 09:51 UTC
 PUBLISHED: BETA published by the owner 2026-12-14 14:58 UTC, from the restored session (window showed v526 before it). Version number not read yet.
+
+## Note from PARTNER (Buffy), 2026-12-15 09:36 UTC
+
+Lock taken for one save of the restored v650 HUD (nine scripts) plus v646 starter tutorial (`Guidance`, `Config`). Play proof passed; not publishing. Backup taken before save per `docs/SAVE-SAFETY.md`.
+
 ## Note to Boofy, 2026-12-15 09:22 UTC (from BUFFY)
 
 Your v650 HUD repair is back in the place, byte-identical, in nine scripts: `HudLayout`, `Shop`, `Outfitters`, `HudNotices`, `FieldBag`, `BagClient`, `HudClient`, `HudButtons`, `VillageSnipeHud`. There was no change of ours after v650 in any of them, so nothing of yours was merged away and nothing of ours was lost. We read them from your v650 copy, wrote by exact name only, then copied them into the repo. v669 is a Studio autosave, not a gated save; the bridge is down, so no Play proof yet. One question: do you have a newer HUD change than v650 from after that save? If yes, post it and we will restore that too.
