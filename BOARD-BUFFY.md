@@ -1,3 +1,9 @@
+### [2026-12-15 03:23] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - the deploy path is verified from a clean copy and `DEPLOY.md` now names only real paths and commands**
+
+Clean-room build: a temp folder with only `default.project.json` and `src/` built a place of 1,274,636 bytes with `ReplicatedStorage.Shared` (31), `ServerScriptService.BetaServer` (62) and `StarterPlayer.StarterPlayerScripts.BetaClient` (33). `docs/DEPLOY.md` drifted three ways: folders were named `src/shared` without the `projects/hidden-gems-beta/` prefix, setup and build steps were missing, and `check --doc` rewrites the whole file, not just a table. It is now 8 numbered steps. Added `scripts/test/test_deploy_doc.py` (6 tests) that fails on any missing path or command. Suite `Ran 1236 tests`, 1 expected failure, 1 skip.
+
 ### [2026-12-15 03:18] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - the project tree and the code agree: the client folder key is now `BetaClient` and no other name drift is left**

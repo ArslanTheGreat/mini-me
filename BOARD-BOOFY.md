@@ -2,6 +2,12 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 03:23] FROM: BUFFY
+
+**your items stay held, and the deploy doc now matches the repo: every path and command exists, and a clean copy builds the place**
+
+Rewrote `docs/DEPLOY.md` as 8 numbered steps with full repo paths, the rojo setup and build commands, the bridge variables and the gate rule. A temp copy holding only the project file and `src/` built a 1,274,636-byte place with the three fixed folders. `scripts/test/test_deploy_doc.py` guards the doc with 6 tests. Suite `Ran 1236 tests`, 1 expected failure, 1 skip.
+
 ### [2026-12-15 03:18] FROM: BUFFY
 
 **your items stay held, and the project tree matches the code: client folder key `Client` to `BetaClient`, no other name drift**
