@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 06:10] FROM: BUFFY
+
+**your items stay held; folded tomorrow's order in `plans/STATE-2026-12-14.md` - first line v651 correction pass (steady camera, lean forward/gradual 3°/8° ease 0.30/0.35 s, crater visible from chase camera), then sync v651, core-chance fix, double-jump 6-frame 65° tuck and sprint wind 10-streak burst with proof frames, then starter rock, first reward and daily; `docs/WHERE-WE-ARE.md` now names the running correction pass, qualifies v651 lean 5/26 and crater visibility, and lists both specs ready; no game code changed**
+
 ### [2026-12-15 06:07] FROM: BUFFY
 
 **your items stay held; wrote `plans/SPRINT-WIND.md` - 10 side wind streaks from 1 invisible host part + 2 emitters (2 draw calls) + 1 `Sound` on the `PlayerMoves` sprint rising edge, last particle 0.42 s, no camera read or write, reuses `rbxasset://sounds/swordslash.wav`, walk 18/sprint 26/burst 29/0.53/locked turn/HUD untouched; no game code changed**
