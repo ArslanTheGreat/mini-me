@@ -37,11 +37,18 @@ A green suite in another clone may not match; run `python3 -m unittest discover 
 
 The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 
-- Restore v650 (`plans/RESTORE-V650.md`): Boofy's HUD, Shop and Outfitters work back in before any other save.
-- Footsteps (`plans/FOOTSTEPS.md`): clip-clop on hard ground, grass unchanged, sound on the foot-contact frames.
-- Stamina (`plans/STAMINA.md`): 4 x 48 px bar beside the player, 8.0 s sprint, 6.0 s refill, forced walk until full.
-- Pickaxe combo (`plans/PICKAXE-VFX-BUILD.md`): three strikes, slower and heavier, loop, plus the `VillageSnipeHud` label clamp.
-- First 30 seconds and first reward (`plans/FIRST-30-SECONDS.md`, `plans/FIRST-REWARD.md`): the pass that was cut short.
+1. Restore v650 (`plans/RESTORE-V650.md`) - running now; ours.
+2. Wind around the whole body (`plans/WIND-AROUND-BODY.md`) - ours now.
+3. Core chance, one in three (`plans/CORE-CHANCE.md`) - ours now.
+4. Footsteps (`plans/FOOTSTEPS.md`) - ours now.
+5. Stamina (`plans/STAMINA.md`) - ours now.
+6. Pickaxe three-hit combo and the pick label clamp (`plans/PICKAXE-VFX-BUILD.md`) - ours now.
+7. First 30 seconds and first reward (`plans/FIRST-30-SECONDS.md`, `plans/FIRST-REWARD.md`) - ours now.
+8. First minute (`plans/FIRST-MINUTE.md`) - ours now.
+9. Parkour vault (`plans/PARKOUR-WIRING.md`) - ours now.
+10. Ultimates, Verdant first (`plans/ULTIMATES.md`) - ours now.
+11. Geometry sweep, BETA only (`plans/GEOMETRY-SWEEP.md`) - Master's word first: finder list now, no deletes.
+12. The ranked list below - unchanged; items 3-5 need Master's publish for a real save test.
 
 ## Known reds and skips (expected)
 

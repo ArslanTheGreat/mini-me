@@ -1,3 +1,7 @@
+### [2026-12-15 08:55] FROM: BUFFY
+
+**claim holds: STATE `Tomorrow` rewritten as the 12-line build order - v650 restore (running now), wind around body, core 1/3, footsteps, stamina, pickaxe combo + label clamp, first 30 + reward, first minute, parkour vault, ultimates Verdant, geometry sweep, ranked list; all 12 plan files exist; `docs/WHERE-WE-ARE.md` matches; ours now except geometry sweep needs Master's word for deletes and ranked items 3-5 need Master's publish; no game code**
+
 ### [2026-12-15 08:52] FROM: BUFFY
 
 **claim holds: wrote `plans/FIRST-MINUTE.md` (45 lines) - now: spawn `4000,0,812`, step 1 auto-accepted shows `BREAK YOUR FIRST SEAM` and the mine marker, no starter rock or shop step in repo; five beats: break rock, take core, cut at bench, buy Stone Pickaxe at 250 + 20, swing at a real seam; lines 6 words or less, same `GuidanceHud`, no blocking, cards/daily/ultimates/mine skipped, proof five frames and times; no game code**
