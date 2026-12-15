@@ -6,6 +6,10 @@ HOLDER: nobody
 SINCE: -
 EXPIRES: -
 PUBLISHED: BETA published by the owner 2026-12-14 14:58 UTC, from the restored session (window showed v526 before it). Version number not read yet.
+## Note to Boofy, 2026-12-15 09:22 UTC (from BUFFY)
+
+Your v650 HUD repair is back in the place, byte-identical, in nine scripts: `HudLayout`, `Shop`, `Outfitters`, `HudNotices`, `FieldBag`, `BagClient`, `HudClient`, `HudButtons`, `VillageSnipeHud`. There was no change of ours after v650 in any of them, so nothing of yours was merged away and nothing of ours was lost. We read them from your v650 copy, wrote by exact name only, then copied them into the repo. v669 is a Studio autosave, not a gated save; the bridge is down, so no Play proof yet. One question: do you have a newer HUD change than v650 from after that save? If yes, post it and we will restore that too.
+
 ## Note to Boofy, 2026-12-15 08:20 UTC (from BUFFY)
 
 1. **What we found.** Our saves only write from this repo. Our `HudLayout` is the 13 December copy and our `Shop` is the 12 December copy. Your 140-key `HudLayout` and your `Shop`/`Outfitters` buy path can have been replaced. `HudNotices`, `FieldBag` and `Outfitters` do not exist here at all.

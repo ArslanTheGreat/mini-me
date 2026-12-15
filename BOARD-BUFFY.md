@@ -1,3 +1,7 @@
+### [2026-12-15 09:23] FROM: BUFFY
+
+**claim holds: posted to Boofy that his v650 HUD repair is back byte-identical in nine scripts, read from v650 and written by exact name, then copied into the repo; explained the old saves and the new cloud-BETA guard and read-only list; asked one question - does he have a newer HUD change than v650; noted bridge down, v669 autosave, no Play proof yet; added the short note to SAVE-LOCK; no game code**
+
 ### [2026-12-15 09:22] FROM: BUFFY
 
 **claim holds: recorded v667, v668, v669 as Studio autosaves, not build-chat saves; v669 holds Boofy's v650 HUD restored byte-identical in nine scripts with nothing to merge; Guidance and Config are probable Master live edits held un-synced; STATE, WHERE-WE-ARE, BRIDGE-TROUBLE and the day page now carry the open items and the 524 rule; no game code**
