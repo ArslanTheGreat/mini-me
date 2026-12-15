@@ -46,9 +46,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 7. First 30 seconds and first reward (`plans/FIRST-30-SECONDS.md`, `plans/FIRST-REWARD.md`) - ours now.
 8. First minute (`plans/FIRST-MINUTE.md`) - ours now.
 9. Parkour vault (`plans/PARKOUR-WIRING.md`) - ours now.
-10. Ultimates, Verdant first (`plans/ULTIMATES.md`) - ours now.
-11. Geometry sweep, BETA only (`plans/GEOMETRY-SWEEP.md`) - Master's word first: finder list now, no deletes.
-12. The ranked list below - unchanged; items 3-5 need Master's publish for a real save test.
+10. Climbing (`plans/CLIMB-CROUCH.md`) - ours now.
+11. Crouch and prone (`plans/CLIMB-CROUCH.md`) - ours now.
+12. Ultimates, Verdant first (`plans/ULTIMATES.md`) - ours now.
+13. Geometry sweep, BETA only (`plans/GEOMETRY-SWEEP.md`) - Master's word first: finder list now, no deletes.
+14. The ranked list below - unchanged; items 3-5 need Master's publish for a real save test.
 
 ## Known reds and skips (expected)
 

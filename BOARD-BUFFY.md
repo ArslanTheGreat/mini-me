@@ -1,3 +1,7 @@
+### [2026-12-15 09:04] FROM: BUFFY
+
+**claim holds: wrote `plans/CLIMB-CROUCH.md` - climb 10 studs/s, 3.0 forward / 8.0 up, 6.0 wall in 0.85 s, 1.25x stamina; crouch 3.2 studs at 10 studs/s; prone 1.0 stud at 6 studs/s; R6 poses, third-person camera, stamina pays all three, proof frames; STATE and `WHERE-WE-ARE` now 14 steps with climbing #10 and crouch/prone #11; no game code**
+
 ### [2026-12-15 09:01] FROM: BUFFY
 
 **claim holds: wrote `plans/BRIDGE-AFTER-PLAY.md` - after Play the bridge keeps one stdio child and one studio id, never re-lists; likely causes in cheap order; fixes: reload plugin only (safest), re-list sessions and re-target, keep-alive before each write; never restart Studio quietly, never fake a save, never retry a save twice; exact DOWN report line; no game code**
