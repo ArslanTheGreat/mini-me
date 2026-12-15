@@ -90,6 +90,10 @@ ran 2026-12-15 22:58 UTC; later rounds fill as they run.
 
 These are real repo records, not new findings or guesses.
 
+**Repo-desk round 1 inputs:** the static code findings with file, line, why and fix, plus the
+last-20-commit open-record check, are in `docs/MAP-AUDIT-20-ROUND-1-INPUTS.md` (2026-12-15 23:05
+UTC). The build chat owns the round 1 heading and fixes.
+
 - **Base is BETA v683, not published.** Saved 21:01 UTC, confirmed 21:38 UTC; published stays v681
   at 19:01 UTC; next save makes v684. Four `HG_Cast` townsfolk restored from v674 (Sela Rook, Bram
   Oakes, Mira Vell, Tarn Ash), each 8 parts. Runtime doors build in `Workspace.HG_TravelDoors` at

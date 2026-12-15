@@ -152,10 +152,19 @@ this file does not copy them. This side does not edit `src`: the build side owns
   what is ours, his map work and parked-work boundaries, the evidence sources and missing evidence,
   the empty round 1..20 log table, and real Round 1 starting points; `docs/MAP-AUDIT-LOOP.md`
   records the agreed split. No game code.
+- The MAP-AUDIT-20 round 1 repo-desk inputs: `docs/MAP-AUDIT-20-ROUND-1-INPUTS.md` lists 15
+  static code findings in our files (file, line, why unacceptable, concrete fix) - `G` and `Q` key
+  clashes, Quality LOW shadow/light restore bug, core toast race, skipped reveal connection leak,
+  PlayerMoves per-frame probes, ToolInput per-frame rewrites, dead HGFootIK loop and unwired FootIK,
+  duplicate world-motion loops and repeated full scans, PickaxeJuice per-hit sound/print and
+  per-core-pop full scan, RushHud per-frame rewrites, GirlCompanions double rebuild/art draw and
+  smoothed leak, fixed-width phone overflow, mojibake text, and the 11 px SprintBar label - plus the
+  known open bugs and missing proof recorded across the last 20 commits; linked from
+  `docs/MAP-AUDIT-20.md` Round 1 starting points. No game code, no Boofy files.
 
 ## NOW
 
-No repo-desk job is in progress after the MAP-AUDIT-20 evidence base closed on 2026-12-15 22:50 UTC.
+No repo-desk job is in progress after the MAP-AUDIT-20 round 1 repo-desk inputs closed on 2026-12-15 23:05 UTC.
 Start NEXT 1 in the next pass.
 
 ## NEXT
