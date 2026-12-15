@@ -1,6 +1,6 @@
 # The gem girls' ultimates (pass 148)
 
-One contract, one cinematic, three girls wired. All numbers live in `src/shared/Ultimate.luau`.
+One contract, one cinematic, four families wired. All numbers live in `src/shared/Ultimate.luau`.
 
 ## What exists
 
@@ -11,6 +11,7 @@ One contract, one cinematic, three girls wired. All numbers live in `src/shared/
 | `server/UltimateBoot.luau` | a Script that starts the carrier, so the place needs no edit to `VillageCavern` |
 | `client/UltimateCinema.luau` | ONE driver: 3.5 s, character in frame, any tap skips, death stops it, camera type put back |
 | `client/UltimateBar.luau` | ONE bar: 296 x 44, BuilderSansBold 12 px, the family's colour; tap or V to fire |
+| `client/VerdantRoots.luau` | Verdant only: 8 green root spokes, 3 bands and one light per target, max 20 parts, cleaned up on death, respawn or 5.0 s |
 
 ## Charge, and what pays it
 
@@ -30,16 +31,17 @@ moved to the two world events, so a bond at max costs nothing.
 A source is read only when a player is within 24 studs of the model that changed, so a cut pays the player who
 made it and not everyone in the mine.
 
-## The three families wired, and the three that wait
+## The four families wired, and the two that wait
 
 | family | girl | the final | what it does |
 |---|---|---|---|
 | Ember | Ines Marrow | Cinder Break | up to 3 seams inside 18 studs are left one swing from breaking (`MineStr` = `Hits`) |
 | Tide | Wrenna Pike | Salt Sweep | the nearest seam's core pays one letter higher (`Grade` I..V) |
 | Umbra | Sable Vane | Nightglass | seams inside 30 studs are shown for 20 s (`HG_Revealed`), nearest left one swing short |
-| Verdant, Gale, Radiant | - | not wired yet | the bar shows its charge percent and nothing fires |
+| Verdant | - | Root Answer | up to 3 live critters inside 18 studs and ±6 vertical held 3.0 s, 15 damage at 0/1/2 s (45 total), then 40% slow for 2.0 s; 5.0 s total |
+| Gale, Radiant | - | not wired yet | the bar shows its charge percent and nothing fires |
 
-Only seam attributes change. No part is built, moved or destroyed. That is why the save shows no part diff.
+The seam families change only seam attributes. Verdant sets `HG_RootUntil` and `HG_RootSlowUntil` on locked critters and damages them through `MineLife.playerHit`. No server geometry is built, moved or destroyed.
 
 ## The cinematic
 
@@ -66,8 +68,8 @@ more about the emulator than the move. `HG_CinemaCost` is the move's own work: *
 
 ## What is left
 
-- **40 girls** are not wired in effect. Four of six families (Verdant, Gale, Radiant) have no final; 38 girls
-  ride on those three families. The two wired-but-unnamed girls in each family work already, because the
+- **Unwired girls remain.** Two of six families (Gale, Radiant) have no final yet; their girls show the
+  charge percent and nothing fires. The two wired-but-unnamed girls in each family work already, because the
   family decides the effect: this pass wired 3 girls by naming 3 cards, and 5 more girls share those families
   and would work the same way.
 - The bar does not hide itself when the bag opens.

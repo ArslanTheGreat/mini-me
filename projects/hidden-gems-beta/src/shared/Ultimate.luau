@@ -66,7 +66,21 @@ Ultimate.FAMILIES = {
 		radius = Ultimate.REDEEM.revealRadius,
 		line = "The dark gives up its seams for twenty seconds.",
 	},
-	Verdant = { wired = false, name = "Root Answer", kind = "none", seams = 0, radius = 0, line = "Not wired yet." },
+	Verdant = {
+		wired = true,
+		name = "Root Answer",
+		kind = "roots",
+		seams = 0,
+		radius = 18,
+		targets = 3,
+		hold = 3.0,
+		damage = 15,
+		ticks = 3,
+		slow = 0.4,
+		slowSeconds = 2.0,
+		duration = 5.0,
+		line = "Roots hold three creatures, then slow them.",
+	},
 	Gale = { wired = false, name = "Long Wind", kind = "none", seams = 0, radius = 0, line = "Not wired yet." },
 	Radiant = { wired = false, name = "Dawn Hold", kind = "none", seams = 0, radius = 0, line = "Not wired yet." },
 }
@@ -139,7 +153,7 @@ function Ultimate.label(charge: number, now: number, readyAt: number, family: st
 end
 
 -- How many girls are wired today, and how many are left. The count is read by the systems board.
-Ultimate.WIRED_FAMILIES = 3
+Ultimate.WIRED_FAMILIES = 4
 Ultimate.TOTAL_FAMILIES = 6
 
 return Ultimate

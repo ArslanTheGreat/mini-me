@@ -29,7 +29,7 @@ If the code drifts, the test names the row and the two numbers.
 | ultimate-cooldown | 45 | projects/hidden-gems-beta/src/shared/Ultimate.luau | 24 | `Ultimate.COOLDOWN`, in seconds, from a fire to the next charge counting again | locked |
 | ultimate-cinematic | 3.50 | projects/hidden-gems-beta/src/shared/Ultimate.luau | 25 | `Ultimate.CINEMATIC`, in seconds; `UltimateCinema.SECONDS` must agree | locked |
 | ultimate-bar | 296 | projects/hidden-gems-beta/src/shared/Ultimate.luau | 27 | `Ultimate.SHOW.width` in px, with height 44 and text 12: the UI contract's panel width at 320 and its touch floor | locked |
-| ultimate-wired | 3 | projects/hidden-gems-beta/src/shared/Ultimate.luau | 140 | the families with `wired = true`: Ember, Tide and Umbra. Verdant, Gale and Radiant are in the contract and say "not wired yet" | locked |
+| ultimate-wired | 4 | projects/hidden-gems-beta/src/shared/Ultimate.luau | 156 | the families with `wired = true`: Ember, Tide, Umbra and Verdant. Gale and Radiant are in the contract and say "not wired yet" | locked |
 | locomotion-clips | 5 | projects/hidden-gems-beta/src/shared/LocomotionSet.luau | 44 | `LocomotionSet.ORDER`: idle, walk, run, jump and fall, five R15 clips from one pack | locked |
 | spawn-freeze | no player is a creature | projects/hidden-gems-beta/src/server/CreatureLife.luau | 99 | `belongsToPlayer` is tested in `collect` and again in `prepareRig`, so a player's own rig is never frozen | locked |
 | pickaxe-model | 90558398660798 | projects/hidden-gems-beta/src/shared/PickaxeTiers.luau | 28 | `PickaxeTiers.mesh.asset`, the imported grab3d model every tier draws | locked |

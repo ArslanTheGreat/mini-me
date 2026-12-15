@@ -267,14 +267,17 @@ function hitCreature(index: number, amount: number, player: Player?, by: string)
 			end)
 		end
 	end
-	-- a small shove away from the hitter
-	local pivot = c.model:GetPivot()
-	local away = (pivot.Position - (c.base.Position)).Unit
-	if away.Magnitude < 0.1 then
-		away = Vector3.new(0, 0, 1)
+	-- a small shove away from the hitter; rooted targets stay held in place
+	local rootedUntil = tonumber(c.model:GetAttribute("HG_RootUntil")) or 0
+	if os.clock() >= rootedUntil then
+		local pivot = c.model:GetPivot()
+		local away = (pivot.Position - (c.base.Position)).Unit
+		if away.Magnitude < 0.1 then
+			away = Vector3.new(0, 0, 1)
+		end
+		c.model:PivotTo(pivot * CFrame.new(away.X * 1.6, 0, away.Z * 1.6))
+		c.base = c.model:GetPivot()
 	end
-	c.model:PivotTo(pivot * CFrame.new(away.X * 1.6, 0, away.Z * 1.6))
-	c.base = c.model:GetPivot()
 	if c.hp <= 0 then
 		local idx = nil
 		for i, other in ipairs(alive) do
@@ -483,32 +486,40 @@ local function loopCritter(creature, points: { Vector3 }, speed: number, hover: 
 		local travelled = 0
 		local t = 0
 		while creature.model.Parent do
-			t += 1 / 30
-			travelled = (travelled + speed / 30) % total
-			-- walk the closed loop by distance
-			local run, from = 0, points[1]
-			local to = points[2]
-			for i = 1, #points do
-				local a = points[i]
-				local b = points[(i % #points) + 1]
-				local len = (b - a).Magnitude
-				if travelled >= run and travelled <= run + len then
-					from = a
-					to = b
-					break
+			local now = os.clock()
+			local rootUntil = tonumber(creature.model:GetAttribute("HG_RootUntil")) or 0
+			local slowUntil = tonumber(creature.model:GetAttribute("HG_RootSlowUntil")) or 0
+			if now < rootUntil then
+				-- held by Verdant roots: no movement while locked
+			else
+				local runSpeed = if now < slowUntil then speed * 0.6 else speed
+				t += 1 / 30
+				travelled = (travelled + runSpeed / 30) % total
+				-- walk the closed loop by distance
+				local run, from = 0, points[1]
+				local to = points[2]
+				for i = 1, #points do
+					local a = points[i]
+					local b = points[(i % #points) + 1]
+					local len = (b - a).Magnitude
+					if travelled >= run and travelled <= run + len then
+						from = a
+						to = b
+						break
+					end
+					run += len
 				end
-				run += len
+				local len = math.max(0.001, (to - from).Magnitude)
+				local k = math.clamp((travelled - run) / len, 0, 1)
+				local pos = from:Lerp(to, k)
+				local bob = math.sin(t * 3.4) * wobble
+				pos = Vector3.new(pos.X, pos.Y + hover + bob, pos.Z)
+				local look = Vector3.new(to.X, pos.Y, to.Z)
+				if (look - pos).Magnitude < 0.5 then
+					look = pos + Vector3.new(1, 0, 0)
+				end
+				creature.model:PivotTo(CFrame.lookAt(pos, look))
 			end
-			local len = math.max(0.001, (to - from).Magnitude)
-			local k = math.clamp((travelled - run) / len, 0, 1)
-			local pos = from:Lerp(to, k)
-			local bob = math.sin(t * 3.4) * wobble
-			pos = Vector3.new(pos.X, pos.Y + hover + bob, pos.Z)
-			local look = Vector3.new(to.X, pos.Y, to.Z)
-			if (look - pos).Magnitude < 0.5 then
-				look = pos + Vector3.new(1, 0, 0)
-			end
-			creature.model:PivotTo(CFrame.lookAt(pos, look))
 			task.wait(1 / 30)
 		end
 	end)
@@ -737,7 +748,9 @@ local function startBatBites()
 		while true do
 			task.wait(0.6)
 			for _, c in ipairs(alive) do
-				if c.kind == "bat" and os.clock() - c.hitAt > 2.2 then
+				local now = os.clock()
+				local rootUntil = tonumber(c.model:GetAttribute("HG_RootUntil")) or 0
+				if c.kind == "bat" and os.clock() - c.hitAt > 2.2 and now >= rootUntil then
 					for _, player in ipairs(Players:GetPlayers()) do
 						local ch = player.Character
 						local root = ch and ch:FindFirstChild("HumanoidRootPart")

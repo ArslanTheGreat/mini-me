@@ -73,20 +73,30 @@ ok, why = Ultimate.canFire(100, 1000, 1045, "Ember")
 want(not ok, "the cooldown stops it")
 ok = Ultimate.canFire(99, 1000, 0, "Ember")
 want(not ok, "a charge under the cap cannot fire")
-ok = Ultimate.canFire(100, 1000, 0, "Verdant")
+ok, why = Ultimate.canFire(100, 1000, 0, "Verdant")
+want(ok, "a full Verdant charge fires: " .. tostring(why))
+ok = Ultimate.canFire(100, 1000, 0, "Gale")
 want(not ok, "a family that is not wired cannot fire")
+ok = Ultimate.canFire(99, 1000, 0, "Verdant")
+want(not ok, "Verdant needs the full bar")
+ok = Ultimate.canFire(100, 1000, 1045, "Verdant")
+want(not ok, "Verdant waits for the cooldown")
 ok = Ultimate.canFire(100, 1000, 0, "Nonsense")
 want(not ok, "an unknown family cannot fire")
 
--- three families are wired, one from Ember, one from Tide, one from Umbra
+-- four families are wired: Ember, Tide, Umbra and Verdant
 local wired = 0
-for _, id in ipairs({ "Ember", "Tide", "Umbra" }) do
+for _, id in ipairs({ "Ember", "Tide", "Umbra", "Verdant" }) do
 	if Ultimate.FAMILIES[id] and Ultimate.FAMILIES[id].wired == true then
 		wired += 1
 	end
 end
-want(wired == 3, "Ember, Tide and Umbra are wired")
-want(Ultimate.WIRED_FAMILIES == 3, "the wired count is 3")
+want(wired == 4, "Ember, Tide, Umbra and Verdant are wired")
+want(Ultimate.WIRED_FAMILIES == 4, "the wired count is 4")
+local v = Ultimate.FAMILIES.Verdant
+want(v and v.kind == "roots" and v.radius == 18 and v.targets == 3, "Verdant reach and target count")
+want(v and v.hold == 3.0 and v.damage == 15 and v.ticks == 3, "Verdant hold and damage")
+want(v and v.slow == 0.4 and v.slowSeconds == 2.0 and v.duration == 5.0, "Verdant slow and duration")
 
 -- the label is short and never empty
 for _, charge in ipairs({ 0, 40, 99, 100 }) do

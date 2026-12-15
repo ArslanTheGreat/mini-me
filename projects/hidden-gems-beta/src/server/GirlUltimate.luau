@@ -1,16 +1,17 @@
 --!nonstrict
 -- ServerScriptService/BetaServer/GirlUltimate
--- Pass 148: the ultimate, wired end to end for three girls, one from Ember, one from Tide and one from Umbra.
+-- Pass 148 plus item 10: the ultimate, wired end to end for four families: Ember, Tide, Umbra and Verdant.
 --
 -- The contract is `Shared/Ultimate`: all the numbers live there. This module only carries them out:
 --   * charge rises on a seam that breaks and on a creature driven off. Both are read from the world, so a
 --     girl whose bond is at max still charges, and nothing is bought,
 --   * a full charge on the party's active girl can fire once, then it cools down,
---   * the effect touches SEAMS only: their own attributes, never a part. No geometry is made or moved,
---   * a fire sends one message to the client, which plays the 3.5 s cinematic.
+--   * seam families touch seam attributes only; Verdant sets two timers on live critters and hits them with
+--     MineLife.playerHit. No geometry is made or moved,
+--   * a fire sends one message to the client, which plays the 3.5 s cinematic and Verdant roots.
 --
--- The three wired girls: Ines Marrow (Ember), Wrenna Pike (Tide), Sable Vane (Umbra). Their cards already
--- carry the family, so the ultimate needs no per-girl row: the family decides the effect.
+-- The four wired families: Ember, Tide, Umbra and Verdant. Cards already carry the family, so the ultimate
+-- needs no per-girl row: the family decides the effect.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -92,6 +93,46 @@ local function seamsNear(position: Vector3, radius: number): { Model }
 	return list
 end
 
+local ROOT_KINDS = { beetle = true, moth = true, crab = true, bat = true }
+
+local function mineLife()
+	local ok, mod = pcall(function()
+		return require(script.Parent:WaitForChild("MineLife"))
+	end)
+	return if ok then mod else nil
+end
+
+-- Live critters in reach: flat distance and within the vertical band, nearest first, worms excluded.
+local function crittersNear(position: Vector3, radius: number, vertical: number, limit: number): { Model }
+	local found = {}
+	for _, thing in ipairs(workspace:GetDescendants()) do
+		if thing:IsA("Model") then
+			local kind = thing:GetAttribute("Kind")
+			local hp = tonumber(thing:GetAttribute("HP")) or 0
+			if ROOT_KINDS[kind] and hp > 0 then
+				local at = thing:GetPivot().Position
+				local dx = at.X - position.X
+				local dz = at.Z - position.Z
+				local flat = math.sqrt(dx * dx + dz * dz)
+				if flat <= radius and math.abs(at.Y - position.Y) <= vertical then
+					table.insert(found, { model = thing, gap = flat })
+				end
+			end
+		end
+	end
+	table.sort(found, function(a, b)
+		return a.gap < b.gap
+	end)
+	local list = {}
+	for index, entry in ipairs(found) do
+		if index > limit then
+			break
+		end
+		list[index] = entry.model
+	end
+	return list
+end
+
 local function letterUp(letter: string): string
 	local letters = { "I", "II", "III", "IV", "V" }
 	local at = 1
@@ -103,11 +144,56 @@ local function letterUp(letter: string): string
 	return letters[math.min(at + Ultimate.REDEEM.grade, #letters)]
 end
 
--- What the fired family does. Only seam attributes change; nothing is built, moved or destroyed.
-function GirlUltimate.apply(player: Player, family: string, origin: Vector3): string
+-- What the fired family does. Seam families change seam attributes; Verdant roots lock live critters with
+-- two time attributes and MineLife.playerHit. No geometry is made here.
+function GirlUltimate.apply(player: Player, family: string, origin: Vector3): (string, { Vector3 }?)
 	local row = Ultimate.FAMILIES[family]
 	if not row or row.wired ~= true then
 		return "not wired"
+	end
+	if row.kind == "roots" then
+		local targets = crittersNear(origin, row.radius or 18, 6, row.targets or 3)
+		if #targets == 0 then
+			return "no creature in reach"
+		end
+		local now = os.clock()
+		local hold = row.hold or 3.0
+		local slowSeconds = row.slowSeconds or 2.0
+		local duration = row.duration or (hold + slowSeconds)
+		local rootUntil = now + hold
+		local slowUntil = now + duration
+		local positions = {}
+		local MineLife = mineLife()
+		for _, model in ipairs(targets) do
+			model:SetAttribute("HG_RootUntil", rootUntil)
+			model:SetAttribute("HG_RootSlowUntil", slowUntil)
+			table.insert(positions, model:GetPivot().Position)
+			local function tick()
+				if not model.Parent then
+					return
+				end
+				local hp = tonumber(model:GetAttribute("HP")) or 0
+				if hp <= 0 then
+					return
+				end
+				if MineLife and type(MineLife.playerHit) == "function" then
+					pcall(function()
+						MineLife.playerHit(player, model, 15)
+					end)
+				end
+			end
+			tick()
+			for step = 1, (row.ticks or 3) - 1 do
+				task.delay(step * 1.0, tick)
+			end
+		end
+		local slowPct = math.floor((row.slow or 0.4) * 100 + 0.5)
+		local outcome = string.format("%d rooted", #targets)
+		workspace:SetAttribute("HG_UltLast", string.format("%s: %s, %d rooted", family, row.name, #targets))
+		print(string.format("[Ultimate] %s fired %s (%s): targets %d, rooted %d, reach %d, hold %.1f s, damage %dx%d = %d, slow %d%% for %.1f s, duration %.1f s",
+			player.Name, row.name, family, #targets, #targets, row.radius or 18, hold, 15, row.ticks or 3, 15 * (row.ticks or 3),
+			slowPct, slowSeconds, duration))
+		return outcome, positions
 	end
 	local seams = seamsNear(origin, row.radius)
 	if #seams == 0 then
@@ -176,7 +262,7 @@ function GirlUltimate.fire(player: Player): (boolean, string)
 	if not root then
 		return false, "no character"
 	end
-	local outcome = GirlUltimate.apply(player, family, root.Position)
+	local outcome, roots = GirlUltimate.apply(player, family, root.Position)
 	s.charge = 0
 	s.readyAt = os.clock() + Ultimate.COOLDOWN
 	s.fired += 1
@@ -184,13 +270,18 @@ function GirlUltimate.fire(player: Player): (boolean, string)
 	player:SetAttribute("HG_UltOutcome", outcome)
 	local remote = ReplicatedStorage:FindFirstChild(GirlUltimate.REMOTE)
 	if remote and remote:IsA("RemoteEvent") then
-		remote:FireClient(player, {
+		local payload = {
 			family = family,
 			girl = girl and girl.name or "her",
 			name = Ultimate.FAMILIES[family] and Ultimate.FAMILIES[family].name or "Final",
 			seconds = Ultimate.CINEMATIC,
 			outcome = outcome,
-		})
+		}
+		local row = Ultimate.FAMILIES[family]
+		if row and row.kind == "roots" then
+			payload.roots = roots or {}
+		end
+		remote:FireClient(player, payload)
 	end
 	return true, outcome
 end

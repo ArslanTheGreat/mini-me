@@ -15,6 +15,7 @@ local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 local Ultimate = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Ultimate"))
 local Cinema = require(script.Parent:WaitForChild("UltimateCinema"))
+local Roots = require(script.Parent:WaitForChild("VerdantRoots"))
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "HG_Ultimate"
@@ -110,6 +111,9 @@ if remote and remote:IsA("RemoteEvent") then
 	remote.OnClientEvent:Connect(function(payload)
 		if type(payload) ~= "table" then
 			return
+		end
+		if payload.family == "Verdant" then
+			Roots.play(payload)
 		end
 		Cinema.play({
 			seconds = tonumber(payload.seconds) or Ultimate.CINEMATIC,
