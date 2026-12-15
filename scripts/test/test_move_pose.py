@@ -23,7 +23,7 @@ ANGLE_ROW = re.compile(
     re.MULTILINE,
 )
 EASE_ROW = re.compile(r"^\s*(turn|speed|pose|sprint)\s*=\s*([\d.]+)", re.MULTILINE)
-EASE_BLOCK = re.compile(r"MovePose\.EASE = \{(.*?)\}", re.DOTALL)
+EASE_BLOCK = re.compile(r"MovePose\.EASE = \{(.*?)\n\}", re.DOTALL)
 
 
 class MovePose:
@@ -44,7 +44,6 @@ class MovePose:
         self.walk = self.scalar("WALK_SPEED", 18)
         self.sprint = self.scalar("SPRINT_SPEED", 26)
         self.lean_walk = self.table_value("LEAN", "walk")
-        self.lean_run = self.table_value("LEAN", "run")
         self.lean_sprint = self.table_value("LEAN", "sprint")
         self.beat_start = self.table_value("BEAT", "start")
         self.beat_stop = self.table_value("BEAT", "stop")
@@ -75,19 +74,13 @@ class MovePose:
         return (from_ + self.shortest(from_, to) * self.alpha(dt, seconds) + 180) % 360 - 180
 
     def lean_for(self, speed: float) -> float:
-        run_from = self.table_value("LEAN_SPEED", "runFrom")
-        sprint_from = self.table_value("LEAN_SPEED", "sprintFrom")
         if speed <= self.walk:
             return self.lean_walk
-        if speed <= run_from:
-            k = (speed - self.walk) / (run_from - self.walk)
-            smooth = k * k * (3 - 2 * k)
-            return self.lean_walk + (self.lean_run - self.lean_walk) * smooth
-        if speed >= sprint_from:
+        if speed >= self.sprint:
             return self.lean_sprint
-        k = (speed - run_from) / (sprint_from - run_from)
+        k = (speed - self.walk) / (self.sprint - self.walk)
         smooth = k * k * (3 - 2 * k)
-        return self.lean_run + (self.lean_sprint - self.lean_run) * smooth
+        return self.lean_walk + (self.lean_sprint - self.lean_walk) * smooth
 
 
 class DirectionTest(unittest.TestCase):
@@ -108,28 +101,31 @@ class DirectionTest(unittest.TestCase):
         self.assertEqual((self.pose.directions["forward"] + self.pose.directions["left"]) // 2, row["yaw"])
         self.assertNotEqual(self.pose.angles["forward"], row)
         self.assertNotEqual(self.pose.angles["left"], row)
-        self.assertGreater(row["bank"], 0, "a left strafe rolls toward the left")
+        self.assertEqual(0, row["bank"], "the lean table carries no fixed bank now")
         self.assertEqual(0, row["arm_open"], "CLIP-SPEC part 1: a strafe does not open the arms")
-        self.assertEqual(6, row["waist"])
+        self.assertEqual(0, row["waist"])
+        self.assertEqual(0.95, row["stride"])
 
-    def test_left_banks_the_most_and_keeps_less_stride(self) -> None:
+    def test_left_keeps_its_own_stride_and_a_straight_chest(self) -> None:
         row = self.pose.angles["left"]
         self.assertEqual(90, self.pose.directions["left"])
-        self.assertEqual(8, row["bank"])
-        self.assertEqual(10, row["waist"])
+        self.assertEqual(0, row["bank"])
+        self.assertEqual(0, row["waist"])
+        self.assertEqual(0.85, row["stride"])
         self.assertLess(row["stride"], self.pose.angles["forward"]["stride"])
 
-    def test_back_left_is_halfway_and_leans_back(self) -> None:
+    def test_back_left_is_halfway_and_keeps_its_stride(self) -> None:
         row = self.pose.angles["backLeft"]
         self.assertEqual(135, self.pose.directions["backLeft"])
         self.assertEqual((self.pose.directions["left"] + self.pose.directions["back"]) // 2, row["yaw"])
-        self.assertLess(row["lean"], 0, "walking backwards tips the body back")
-        self.assertGreater(row["bank"], 0)
+        self.assertEqual(0, row["lean"], "the speed lean is travel pitch only, not a fixed pose angle")
+        self.assertEqual(0, row["bank"])
+        self.assertEqual(0.80, row["stride"])
 
     def test_back_is_its_own_pose_and_never_spins(self) -> None:
         row = self.pose.angles["back"]
         self.assertEqual(180, self.pose.directions["back"])
-        self.assertEqual(-4, row["lean"])
+        self.assertEqual(0, row["lean"])
         self.assertEqual(0, row["waist"], "going backwards does not twist the chest")
         self.assertEqual(0.75, row["stride"])
 
@@ -149,11 +145,12 @@ class DirectionTest(unittest.TestCase):
         self.assertEqual(-left["waist"], right["waist"])
         self.assertEqual(left["arm_open"], right["arm_open"])
 
-    def test_forward_right_is_halfway_and_banks_right(self) -> None:
+    def test_forward_right_is_halfway_and_its_own_pose(self) -> None:
         row = self.pose.angles["forwardRight"]
         self.assertEqual(-45, self.pose.directions["forwardRight"])
         self.assertEqual((self.pose.directions["forward"] + self.pose.directions["right"]) // 2, row["yaw"])
-        self.assertLess(row["bank"], 0, "a right strafe rolls toward the right")
+        self.assertEqual(0, row["bank"])
+        self.assertEqual(0.95, row["stride"])
         self.assertNotIn(row, (self.pose.angles["forward"], self.pose.angles["right"]))
 
     def test_all_eight_are_present_and_distinct(self) -> None:
@@ -220,33 +217,37 @@ class LeanTest(unittest.TestCase):
     def setUp(self) -> None:
         self.pose = MovePose()
 
-    def test_no_lean_at_a_walk(self) -> None:
+    def test_lean_at_a_walk_is_three_degrees(self) -> None:
         for speed in (0.0, 10.0, 18.0):
             self.assertEqual(self.pose.lean_walk, self.pose.lean_for(speed))
-        self.assertEqual(0.0, self.pose.lean_walk)
+        self.assertEqual(3.0, self.pose.lean_walk)
+        self.assertEqual(8.0, self.pose.lean_sprint)
 
-    def test_the_run_gear_is_eight_to_ten_degrees(self) -> None:
-        self.assertGreaterEqual(self.pose.lean_run, 8.0, "a run leans less than the owner's 8 degrees")
-        self.assertLessEqual(self.pose.lean_run, 10.0, "a run leans more than the owner's 10 degrees")
-        self.assertEqual(self.pose.lean_run, self.pose.lean_for(22.0))
+    def test_the_lean_eases_between_walk_three_and_sprint_eight(self) -> None:
+        self.assertEqual(3.0, self.pose.lean_for(18.0))
+        self.assertEqual(8.0, self.pose.lean_for(26.0))
+        self.assertGreater(self.pose.lean_for(22.0), self.pose.lean_walk)
+        self.assertLess(self.pose.lean_for(22.0), self.pose.lean_sprint)
+        self.assertAlmostEqual(5.5, self.pose.lean_for(22.0), places=6)
 
-    def test_the_sprint_gear_is_thirty_to_thirty_five_degrees(self) -> None:
+    def test_the_sprint_lean_is_eight_degrees_at_sprint_speeds(self) -> None:
         for speed in (26.0, 30.0, 40.0):
             self.assertEqual(self.pose.lean_sprint, self.pose.lean_for(speed))
-        self.assertGreaterEqual(self.pose.lean_sprint, 30.0, "a sprint leans less than 30 degrees")
-        self.assertLessEqual(self.pose.lean_sprint, 35.0, "a sprint leans more than 35 degrees")
+        self.assertEqual(8.0, self.pose.lean_sprint)
 
-    def test_the_sprint_gear_only_opens_at_full_sprint_speed(self) -> None:
+    def test_the_full_sprint_lean_arrives_at_sprint_speed(self) -> None:
         gear = self.pose.scalar("SPRINT_GEAR", 25.5)
-        self.assertGreaterEqual(gear, 25.0, "the sprint gear may begin before the body is at full sprint")
-        self.assertLessEqual(gear, 26.0)
-        self.assertGreaterEqual(self.pose.lean_for(gear), 30.0,
-                                "the sprint gear opens below the owner's 30 degrees")
-        self.assertLess(self.pose.lean_for(gear - 1.0), self.pose.lean_for(gear),
+        self.assertEqual(25.5, gear)
+        self.assertLess(self.pose.lean_for(gear), self.pose.lean_for(26.0),
                         "the sprint lean does not grow through the last stud of the acceleration")
+        self.assertGreater(self.pose.lean_for(gear), self.pose.lean_for(gear - 1.0))
+        self.assertEqual(self.pose.lean_for(26.0), self.pose.lean_sprint)
 
-    def test_halfway_in_the_run_gear_is_halfway_in_its_lean(self) -> None:
-        self.assertAlmostEqual(self.pose.lean_run / 2, self.pose.lean_for(20.0), places=6)
+    def test_halfway_between_walk_and_sprint_is_halfway_in_the_lean(self) -> None:
+        midpoint = (self.pose.walk + self.pose.sprint) / 2
+        self.assertEqual(22.0, midpoint)
+        self.assertAlmostEqual((self.pose.lean_walk + self.pose.lean_sprint) / 2,
+                               self.pose.lean_for(midpoint), places=6)
 
     def test_the_lean_only_grows_with_speed(self) -> None:
         speeds = [18 + (s / 20) * 8 for s in range(21)]
@@ -261,14 +262,14 @@ class SprintBeatTest(unittest.TestCase):
         self.pose = MovePose()
 
     def test_the_beat_leans_in_on_the_start_and_settles_out_on_the_stop(self) -> None:
-        self.assertEqual(3.0, self.pose.beat_start)
+        self.assertEqual(9.0, self.pose.beat_start)
         self.assertEqual(-2.0, self.pose.beat_stop)
         self.assertEqual(0.25, self.pose.beat_seconds)
 
     def test_the_beat_fades_to_nothing(self) -> None:
         left = self.pose.beat_seconds
         first = self.pose.beat_start * (left / self.pose.beat_seconds)
-        self.assertEqual(3.0, first)
+        self.assertEqual(9.0, first)
         left = max(0.0, left - 0.25)
         self.assertEqual(0.0, self.pose.beat_start * (left / self.pose.beat_seconds))
 
@@ -298,15 +299,19 @@ class SeamTest(unittest.TestCase):
 
     def test_apply_makes_one_cframe_per_joint_and_goes_through_the_seam(self) -> None:
         self.assertIn("function MovePose.apply(joints, state)", self.text)
-        self.assertEqual(5, self.text.count("MovePose.write(joints."),
-                         "hip, waist, neck and the two shoulders are not one write each")
+        self.assertEqual(7, self.text.count("MovePose.write(joints."),
+                         "hip, waist, neck, two shoulders and the two tuck legs are not one write each")
 
     def test_the_lean_turns_the_hip_and_the_waist_only_twists(self) -> None:
         self.assertIn("joints.hip = lower and lower:FindFirstChild(\"Root\")", self.text,
                       "the lean has no hip joint to turn: it is LowerTorso.Root on an R15 rig")
-        self.assertIn("MovePose.write(joints.hip, CFrame.Angles(lean, 0, bank))", self.text)
-        self.assertIn("CFrame.Angles(0, rad(state.outWaist or 0), 0)", self.text,
-                      "the waist still pitches, so the body can fold at the spine")
+        self.assertIn("CFrame.Angles(-totalLean, 0, bank)", self.text)
+        self.assertIn("MovePose.write(joints.hip, target)", self.text)
+        self.assertIn("CFrame.Angles(0, twist, 0)", self.text,
+                      "the waist only twists, never pitches")
+        self.assertIn("if joints.waist and joints.waist ~= joints.hip then", self.text)
+        self.assertIn("CFrame.Angles(totalLean, 0, -bank * 0.5)", self.text,
+                      "the neck does not counter the lean and bank")
         self.assertIn("joints.neck", self.text, "the head has no counter angle and will tip with the body")
 
     def test_it_needs_no_new_asset(self) -> None:

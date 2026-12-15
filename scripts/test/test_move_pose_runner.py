@@ -24,7 +24,7 @@ class RunnerWiringTest(unittest.TestCase):
         source = text(RUNNER)
         self.assertIn("MovePose.step(runner.state", source, "the runner never steps the pose")
         # PASS 195: the joints are written from `MoveClip` for the idle, the walk and the run, by one call.
-        self.assertIn("MovePoseRunner.writeClip(runner.character, clipState, runner.phase)", source,
+        self.assertIn("MovePoseRunner.writeClip(runner.character, clipState, runner.phase, runner.dir)", source,
                       "the runner never writes the pose")
         self.assertIn("RunService.Heartbeat:Connect", source, "the runner has no frame loop")
         self.assertEqual(source.count("MovePoseRunner.writeClip("), 2,
@@ -33,13 +33,13 @@ class RunnerWiringTest(unittest.TestCase):
     def test_standing_still_writes_the_idle(self) -> None:
         source = text(RUNNER)
         # PASS 195: standing still is a state we write, not a state we leave to a clip.
-        self.assertIn('if speed < MovePoseRunner.QUIET_SPEED then "idle"', source,
+        self.assertIn('elseif speed < MovePoseRunner.QUIET_SPEED then "idle"', source,
                       "a standing character does not pick the idle state")
         self.assertNotIn("MovePoseRunner.restoreAnimator(runner.character)", source,
                          "the Animator is brought back for the player")
-        block = source[source.index("if speed < MovePoseRunner.QUIET_SPEED"):]
-        blocker = block.split("runner.written = MovePose.apply", 1)[0]
-        self.assertIn("return 0", blocker, "the quiet branch does not return before the write")
+        self.assertIn("local leanTarget = if speed > MovePoseRunner.QUIET_SPEED then MovePose.leanFor(speed) else 0",
+                      source, "a standing character does not get a zero lean target")
+        self.assertIn("MovePoseRunner.QUIET_SPEED = 0.6", source)
 
     def test_the_right_shoulder_is_never_written(self) -> None:
         source = text(RUNNER)
