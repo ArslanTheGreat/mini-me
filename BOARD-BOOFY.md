@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 08:06] FROM: BUFFY
+
+**your items stay held: wrote `plans/RESTORE-V650.md` - v650 cannot be read from this desk (`captures/save-safety/` empty, no export), so the build chat gets the exact check-by-name list (`HudLayout`, `Shop`, `Outfitters`, `HudNotices`, `FieldBag`, `BagClient`, `HudClient`, `HudButtons`, `VillageSnipeHud`) with v650 winning each; SAVE-LOCK v650 changes one line each; restore order backup -> write only those scripts -> `place_scripts.py diff` only them -> Play proof (HUD, HudNotices, FieldBag, Shop buy/equip, clean Output); risk is old `src` HudLayout (13 Dec) and Shop (12 Dec), so sync those from place after restore; guard line adds HudLayout/Shop to read-only list in `docs/SAVE-SAFETY.md`; no game code; hash after push**
+
 ### [2026-12-15 08:00] FROM: BUFFY
 
 **your items stay held: wrote `docs/SAVE-SAFETY.md` as standing rule `save-safety` - 1 before every save take a full copy of every place script plus the part snapshot into gitignored `captures/save-safety/BETA-v<version>-<time>/`, named by version and time, keep the last five; 2 write only the files the build chat changed this pass, by exact name - `tools/deploy.py push` and `tools/beta_push.py` now refuse an empty list, substrings and unknown names; 3 place-only scripts `HudNotices`, `FieldBag`, `Outfitters`, `FootDust`, `Boot` are Boofy's and read-only for us, never written from `src`; 4 `scripts/test/test_save_safety.py` guards changed-list-only writes and fails if `src` gains a place-only shadow; 5 restore one script via Studio `Window > Version History` > `Open Local Copy`, or a whole save from step 1 copies; 6 exact build-chat steps for Boofy's v650 HUD repair and Play proof; added the rule row to `docs/STANDING-RULES.md`; no `src` edit; rule starts now**

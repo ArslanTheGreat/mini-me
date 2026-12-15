@@ -63,9 +63,10 @@ file onto their place path.
 
 The full list is whatever
 `python3 scripts/place_scripts.py diff --place <place-export.rbxlx> --src projects/hidden-gems-beta/src`
-prints as `place only`. Add every new place-only name to this table; `HudLayout.luau` and `Shop.luau`
-are **not** place-only because old repo copies exist, so they need rule 6's explicit repair and must
-not be overwritten by those old copies.
+prints as `place only`. Add every new place-only name to this table.
+
+**Read-only until synced:** `HudLayout` and `Shop` are also read-only for us until the repo holds
+Boofy's v650 versions. Their old `src` copies must never be pushed; see `plans/RESTORE-V650.md`.
 
 ## 4. The guard test
 
