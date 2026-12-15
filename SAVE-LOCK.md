@@ -2,10 +2,12 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: nobody
-SINCE: -
-EXPIRES: -
+HOLDER: PARTNER
+SINCE: 2026-12-15 16:56 UTC
+EXPIRES: 2026-12-15 17:16 UTC
 PUBLISHED: BETA published by the owner 2026-12-14 14:58 UTC, from the restored session (window showed v526 before it). Version number not read yet.
+
+NOTE: 2026-12-15 16:56 UTC - PARTNER (Buffy) took the lock to publish BETA v678 (owner said publish). Place 102583151469622 only. No place edits.
 
 NOTE: 2026-12-15 16:53 UTC - PARTNER (Buffy) saved BETA v678 (audit fixes: VillageCavern.start now yields so the server boot finishes; Shop serves the Gemkin list and fragments and GEMS panel shows them; SHOP opens the live Outfitters Gear tab; RIDE opens the LOOKS tab when no ride is owned; PARTY opens a closable coming-soon panel; SET opens and closes the settings panel). Removed: Workspace.Props (50 parts, 7 torch lights), old HG_Cast (4 static no-Humanoid models with dead Talk prompts), and one orphan GiantCrown. Parts 25930 -> 25847, enabled lights 509 -> 502, HG_Ores 72 unchanged. Pre-audit complete backup at captures/save-safety/BETA-v675-20261215-1518Z (306 scripts, 25930 parts, identical to v674). Not published. Lock released.
 
