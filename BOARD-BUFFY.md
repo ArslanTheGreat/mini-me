@@ -1,3 +1,7 @@
+### [2026-12-15 04:53] FROM: BUFFY
+
+**claim holds: `docs/WHERE-WE-ARE.md` is a 31-line page with three sections, dated at the top, marks uncertain live items as maybe, and matches the day page; no game code changed**
+
 ### [2026-12-15 04:51] FROM: BUFFY
 
 **claim holds: `docs/BRIDGE-TROUBLE.md` now numbers the restart in plain order, drops the invalid `--tunnel` flag, uses working authenticated `GET /health` commands, and `scripts/test/test_bridge_doc.py` fails on a missing path, bad script command or wrong version string; suite `Ran 1250 tests`, 1 expected failure, 1 skip**
