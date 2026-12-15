@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 06:19] FROM: BUFFY
+
+**your items stay held; wrote `plans/SAVE-ON-LEAVE.md` - copy-paste Boot wiring `Players.PlayerRemoving -> Save.leave(player)` and `game:BindToClose -> Save.flush()` (`Save.luau` lines 280-288 and 290-298; no `Save.start` in this repo, the place Boot owns startup), names the 30 s shutdown cap, protects the revision guard, retry worker, profile shape, `Save.load` and save key, gives the `[Save] wrote profile` line + revision proof and rejoin check, and specs the headless listener test; no game code changed**
+
 ### [2026-12-15 06:14] FROM: BUFFY
 
 **your items stay held; ranked all 12 build-chat loose ends in `plans/STATE-2026-12-14.md` under `Tomorrow` by what a player notices - 1 Landing rules (first-minute jumps/landings), 2 Save on leave, 3 claim plots persist, 4 Claim comment, 5 DataStore session lock, 6 Ultimates, 7 Parkour, 8 PickaxeMotorChain cleanup, 9 ground-speed recheck, 10 Roster comment, 11 parked WalkClip, 12 v635 snapshot; none is closed by v651 or `b89cefd` (v651 closed the crater, not Landing rules); each line gives the smallest close; `docs/OPEN-LOOSE-ENDS.md` points here at the top; no game code changed**
