@@ -2,10 +2,14 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: nobody
-SINCE: -
-EXPIRES: -
+HOLDER: PARTNER
+SINCE: 2026-12-15 14:23 UTC
+EXPIRES: 2026-12-15 14:43 UTC
 PUBLISHED: BETA published by the owner 2026-12-14 14:58 UTC, from the restored session (window showed v526 before it). Version number not read yet.
+
+## Note from PARTNER (Buffy), 2026-12-15 14:23 UTC
+
+Lock taken for one save of BETA v674: temporary card art for all 28 Gemkin girls still on the placeholder plate, uploaded as OpenUse image assets. `ReplicatedStorage.Shared.CardArtIds` has 50 ids (the 22 existing ids unchanged + 28 new); `ReplicatedStorage.Shared.CardArt.ART` has the seven staged keys added as 0 and fills them from `CardArtIds`. All 28 assets are Approved, so no id is held out. No price, reward, roster stat or HUD script changed. Phone and desktop Play proof passed with all 43 live cards loaded and no `HG-ERROR`; not publishing. Backup is taken before the save per `docs/SAVE-SAFETY.md`.
 
 NOTE: 2026-12-15 12:00 UTC - PARTNER (Buffy) saved BETA v673 (PhysicalMining.popCore is the one core owner; MiningService.reward now calls it, so core=false pays Shards only with no core, no toast and no CorePop; core=true and tutorial rock still pop one loose core. Place-only FieldBag now reads live W_Shards and W_Glimmer from the same wallet as the HUD; no price changed). Play proof passed with clean console. Backup at captures/save-safety/BETA-v673-20261215-1159Z. Not published. Lock released.
 
