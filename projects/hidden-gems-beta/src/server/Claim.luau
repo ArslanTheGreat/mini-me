@@ -234,7 +234,7 @@ local function buildPlot(index: number, centre: Vector3)
 		Color3.fromRGB(150, 112, 68), Enum.Material.WoodPlanks, { CanCollide = true, CanQuery = true })
 	local sign = board(model, "Sign board", Vector3.new(9, 4.5, 0.3), signAt + Vector3.new(0, 8.2, 0),
 		{ Enum.NormalId.Front, Enum.NormalId.Back }, {
-			{ text = "PLOT " .. index .. " Â· UNCLAIMED", height = 74, color = Color3.fromRGB(255, 236, 190) },
+			{ text = "PLOT " .. index .. " - UNCLAIMED", height = 74, color = Color3.fromRGB(255, 236, 190) },
 			{ text = "step on the pad to claim", height = 46, font = Enum.Font.GothamMedium, color = Color3.fromRGB(196, 208, 220) },
 			{ text = "", height = 42, font = Enum.Font.GothamMedium, color = Color3.fromRGB(255, 214, 120) },
 			{ text = "", height = 42, font = Enum.Font.GothamMedium, color = Color3.fromRGB(180, 230, 200) },
@@ -488,7 +488,7 @@ function Claim.claim(player: Player, plot)
 	byPlayer[player] = plot
 	savedOwner[plot.index] = { owner = player.UserId, name = player.DisplayName }
 	plot.claimPrompt.Enabled = false
-	setLine(plot.sign, 1, plot.ownerName .. " Â· PLOT " .. plot.index, Color3.fromRGB(255, 236, 190))
+	setLine(plot.sign, 1, plot.ownerName .. " - PLOT " .. plot.index, Color3.fromRGB(255, 236, 190))
 	local rate = refreshShelf(plot)
 	setLine(plot.sign, 3, string.format("trickle %.1f Shards a minute", rate), Color3.fromRGB(255, 214, 120))
 	savePlot(plot)
@@ -645,7 +645,7 @@ local function onPlayerAdded(player)
 				byPlayer[player] = plot
 				plot.ownerName = player.DisplayName
 				plot.claimPrompt.Enabled = false
-				setLine(plot.sign, 1, player.DisplayName .. " Â· PLOT " .. plot.index, Color3.fromRGB(255, 236, 190))
+				setLine(plot.sign, 1, player.DisplayName .. " - PLOT " .. plot.index, Color3.fromRGB(255, 236, 190))
 				refreshShelf(plot)
 				setLine(plot.sign, 3, string.format("trickle %.1f Shards a minute", plot.rate), Color3.fromRGB(255, 214, 120))
 				local ago = math.min(Claim.OFFLINE_CAP, math.max(0, os.time() - (lastSeen[player.UserId] or os.time())))

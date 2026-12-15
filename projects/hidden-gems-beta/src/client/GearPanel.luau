@@ -1,7 +1,7 @@
 -- StarterPlayerScripts/BetaClient/GearPanel
 -- The girl gear panel: three sockets, the item in each, its grade colour and its one stat, plus
 -- two weak buttons. It never decides anything: the server fits the item and returns the state.
--- Opened from the girl card (the GEAR button) or with G, and kept small on the right so it is
+-- Opened from the girl card (the GEAR button) or with K, and kept small on the right so it is
 -- out of the way while mining.
 
 local Players = game:GetService("Players")
@@ -281,7 +281,7 @@ close.MouseButton1Click:Connect(function()
 	panel.Visible = false
 end)
 
--- opened from the girl card, or with G
+-- opened from the girl card, or with K (G belongs to QualityClient)
 local openEvent = Instance.new("BindableEvent")
 openEvent.Name = "GearOpen"
 openEvent.Parent = ReplicatedStorage
@@ -298,10 +298,10 @@ openEvent.Event:Connect(function(girlId)
 end)
 
 UserInputService.InputBegan:Connect(function(input, processed)
-	if processed then
+	if processed or UserInputService:GetFocusedTextBox() ~= nil then
 		return
 	end
-	if input.KeyCode == Enum.KeyCode.G then
+	if input.KeyCode == Enum.KeyCode.K then
 		if panel.Visible then
 			panel.Visible = false
 		else

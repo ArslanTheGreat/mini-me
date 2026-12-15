@@ -11,49 +11,125 @@ local UserInputService = game:GetService("UserInputService")
 local player = Players.LocalPlayer
 local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
 local low = false
+local savedLights = {}
+local savedShadows = {}
+local lowConns = {}
+local nextLightIndex = 0
 
 local function allLights()
 	local out = {}
 	for _, d in ipairs(workspace:GetDescendants()) do
-		local l = d:FindFirstChildWhichIsA("PointLight") or d:FindFirstChildWhichIsA("SpotLight")
-		if l then
-			table.insert(out, l)
+		if d:IsA("PointLight") or d:IsA("SpotLight") or d:IsA("SurfaceLight") then
+			table.insert(out, d)
 		end
 	end
 	return out
 end
 
-local function setLow(on)
-	low = on
-	-- Pass 135: this used to write Lighting.GlobalShadows and ShadowSoftness, which is a per-player light and
-	-- one of the three client writers. The light is the server's now; LOW only culls lights and part shadows.
-	local lights = allLights()
-	for i, l in ipairs(lights) do
-		l.Enabled = (not on) or (i % 2 == 0)
+local function lowPart(d)
+	if not d:IsA("BasePart") or not d.CastShadow then
+		return
 	end
+	savedShadows[d] = true
+	d.CastShadow = false
+end
+
+local function lowLight(l, index)
+	if savedLights[l] == nil then
+		savedLights[l] = l.Enabled
+	end
+	l.Enabled = (index % 2 == 0)
+end
+
+local function disconnectLow()
+	for _, c in ipairs(lowConns) do
+		c:Disconnect()
+	end
+	table.clear(lowConns)
+end
+
+-- Pass 168: LOW saves the exact light and shadow state it changes, restores it on HIGH and applies
+-- the same rule to parts and lights that arrive later. The old code never restored CastShadow and
+-- stopped after 4,000 parts.
+local function connectLow()
+	if #lowConns > 0 then
+		return
+	end
+	table.insert(lowConns, workspace.DescendantAdded:Connect(function(d)
+		if not low then
+			return
+		end
+		if d:IsA("BasePart") then
+			lowPart(d)
+		elseif d:IsA("PointLight") or d:IsA("SpotLight") or d:IsA("SurfaceLight") then
+			nextLightIndex += 1
+			lowLight(d, nextLightIndex)
+		end
+	end))
+	table.insert(lowConns, workspace.DescendantRemoving:Connect(function(d)
+		savedShadows[d] = nil
+		savedLights[d] = nil
+	end))
+end
+
+local function setLow(on)
+	if low == on then
+		return
+	end
+	local total = 0
 	if on then
+		low = true
+		nextLightIndex = 0
+		local lights = allLights()
+		for i, l in ipairs(lights) do
+			nextLightIndex = i
+			lowLight(l, i)
+		end
+		total = nextLightIndex
 		-- low also drops the shadow casting on the world, which is the expensive half
-		local n = 0
 		for _, d in ipairs(workspace:GetDescendants()) do
-			if d:IsA("BasePart") and d.CastShadow then
-				d.CastShadow = false
-				n += 1
-				if n > 4000 then
-					break
-				end
+			if d:IsA("BasePart") then
+				lowPart(d)
 			end
 		end
+		connectLow()
+	else
+		low = false
+		disconnectLow()
+		for _ in pairs(savedLights) do
+			total += 1
+		end
+		for part in pairs(savedShadows) do
+			if part.Parent then
+				part.CastShadow = true
+			end
+		end
+		for light, wasEnabled in pairs(savedLights) do
+			if light.Parent then
+				light.Enabled = wasEnabled
+			end
+		end
+		table.clear(savedShadows)
+		table.clear(savedLights)
 	end
+	-- Pass 135: this used to write Lighting.GlobalShadows and ShadowSoftness, which is a per-player light and
+	-- one of the three client writers. The light is the server's now; LOW only culls lights and part shadows.
 	print(string.format("[Quality] %s: %d of %d lights on, part shadows %s; the light itself is the server's",
-		on and "LOW" or "HIGH", on and math.floor(#lights / 2) or #lights, #lights, on and "off" or "on"))
+		on and "LOW" or "HIGH", on and math.floor(total / 2) or total, total, on and "off" or "on"))
 end
 
 UserInputService.InputBegan:Connect(function(input, processed)
-	if processed then
+	if processed or UserInputService:GetFocusedTextBox() ~= nil then
 		return
 	end
 	if input.KeyCode == Enum.KeyCode.G then
 		setLow(not low)
+	end
+end)
+
+Players.PlayerRemoving:Connect(function(left)
+	if left == player and low then
+		setLow(false)
 	end
 end)
 
@@ -166,4 +242,4 @@ task.spawn(function()
 	end
 end)
 
-print("[Quality] ready: G switches high and low, the row is in the settings panel. Low turns global shadows off, drops part shadows and halves the lights.")
+print("[Quality] ready: G switches high and low, the row is in the settings panel. Low halves the lights and drops part shadows; HIGH restores both.")

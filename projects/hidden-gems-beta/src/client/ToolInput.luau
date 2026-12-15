@@ -104,8 +104,9 @@ local function onAction(_name: string, state: Enum.UserInputState)
 end
 
 -- false: no touch button. This is the owner's rule, and it is the only safe value here.
+-- Pass 168: Q stays free for party/card rotation and the world TakePrompt; right click and ButtonY only.
 ContextActionService:BindAction("HG_Use", onAction, false,
-	Enum.UserInputType.MouseButton2, Enum.KeyCode.Q, Enum.KeyCode.ButtonY)
+	Enum.UserInputType.MouseButton2, Enum.KeyCode.ButtonY)
 
 -- the desktop second trigger, hooked once per tool so a re-equip does not stack connections
 local hooked: { [Tool]: boolean } = {}
@@ -241,5 +242,5 @@ RunService.Heartbeat:Connect(function()
 	end
 end)
 
-print("[Tool] input ready: HG_Use bound to right click, Q and ButtonY, no on-screen button, pickaxe left to HG_Swing")
+print("[Tool] input ready: HG_Use bound to right click and ButtonY, no on-screen button, pickaxe left to HG_Swing")
 return "ToolInput ready"

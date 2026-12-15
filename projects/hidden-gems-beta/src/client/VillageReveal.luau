@@ -141,21 +141,39 @@ running.TextTransparency = 1
 running.Parent = card
 
 local hiding = false
+local toastToken = 0
+local fades = {}
 
-local function hide()
-	if hiding then
+local function cancelFades()
+	for _, tween in ipairs(fades) do
+		tween:Cancel()
+	end
+	table.clear(fades)
+end
+
+local function fade(instance: Instance, duration: number, goals: { [string]: any })
+	local tween = TweenService:Create(instance, TweenInfo.new(duration), goals)
+	tween:Play()
+	table.insert(fades, tween)
+end
+
+local function hide(token: number)
+	if token ~= toastToken or hiding then
 		return
 	end
 	hiding = true
-	local tween = TweenService:Create(card, TweenInfo.new(0.45), { BackgroundTransparency = 1 })
-	tween:Play()
-	TweenService:Create(stroke, TweenInfo.new(0.45), { Transparency = 1 }):Play()
+	cancelFades()
+	fade(card, 0.45, { BackgroundTransparency = 1 })
+	fade(stroke, 0.45, { Transparency = 1 })
 	for _, label in ipairs({ title, grade, odds, running }) do
-		TweenService:Create(label :: TextLabel, TweenInfo.new(0.45), { TextTransparency = 1 }):Play()
+		fade(label :: TextLabel, 0.45, { TextTransparency = 1 })
 	end
-	TweenService:Create(portrait, TweenInfo.new(0.45), { BackgroundTransparency = 1 }):Play()
-	TweenService:Create(portraitStone, TweenInfo.new(0.45), { BackgroundTransparency = 1 }):Play()
+	fade(portrait, 0.45, { BackgroundTransparency = 1 })
+	fade(portraitStone, 0.45, { BackgroundTransparency = 1 })
 	task.delay(0.5, function()
+		if token ~= toastToken then
+			return
+		end
 		card.Visible = false
 		hiding = false
 	end)
@@ -181,7 +199,7 @@ local function show(text: string)
 
 	title.Text = "Tier " .. tier .. " core"
 	title.TextColor3 = Color3.fromRGB(238, 242, 250)
-	grade.Text = "Grade " .. tostring(gradeText or "I") .. " of " .. tostring(#Config.gradeNames) .. "  Â·  " .. string.format("tier %d of %d", tier, #Config.tierWeights)
+	grade.Text = "Grade " .. tostring(gradeText or "I") .. " of " .. tostring(#Config.gradeNames) .. "  -  " .. string.format("tier %d of %d", tier, #Config.tierWeights)
 	grade.TextColor3 = gradeColor
 	odds.Text = string.format("1 in %.1f cores", oneIn)
 	running.Text = "Cores " .. tostring(coreCount())
@@ -190,6 +208,10 @@ local function show(text: string)
 	portraitGradient.Color = ColorSequence.new(tierColor, Color3.fromRGB(34, 38, 46))
 	portraitStone.BackgroundColor3 = tierColor
 
+	toastToken += 1
+	local token = toastToken
+	hiding = false
+	cancelFades()
 	card.Visible = true
 	card.BackgroundTransparency = 0.12
 	stroke.Transparency = 0.1
@@ -198,9 +220,11 @@ local function show(text: string)
 	for _, label in ipairs({ title, grade, odds, running }) do
 		(label :: TextLabel).TextTransparency = 0
 	end
-	TweenService:Create(card, TweenInfo.new(0.2), { BackgroundTransparency = 0.05 }):Play()
+	fade(card, 0.2, { BackgroundTransparency = 0.05 })
 
-	task.delay(3.4, hide)
+	task.delay(3.4, function()
+		hide(token)
+	end)
 end
 
 player.AttributeChanged:Connect(function(name)

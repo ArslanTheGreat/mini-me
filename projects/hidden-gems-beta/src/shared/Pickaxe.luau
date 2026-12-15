@@ -29,8 +29,8 @@
 --          wide steel head and the red ball at the narrow butt (`captures/p155/grip-zoom.png`). The GLB itself
 --          has the head at +X, so the import turned the mesh about the vertical axis; the size cannot show it.
 --     C0 - the turn from the hand's frame to the handle's. The head is at the handle's -X and the two tips run
---          along Â±Z. The head must stand along the hand's long axis, away from the wrist: the handle's -X to the
---          hand's +Y, so its +X (the butt) to the hand's -Y, and its Â±Z (the head's tips) to the hand's Â±Z.
+--          along +/-Z. The head must stand along the hand's long axis, away from the wrist: the handle's -X to the
+--          hand's +Y, so its +X (the butt) to the hand's -Y, and its +/-Z (the head's tips) to the hand's +/-Z.
 --   Pass 156, measured in Play at the rest pose with four candidate frames, each read as the head end's offset
 --   from the fist: the old frame gave 2.91 studs AHEAD and 0 up, so the pick lay forward and level - which is
 --   what the owner was holding; the same frame with Y flipped gave 2.91 DOWN; the frame below gives 2.91 UP and
