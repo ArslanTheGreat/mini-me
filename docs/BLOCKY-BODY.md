@@ -1,20 +1,17 @@
-# The blocky body
+# The player body
 
-One body for every player: the blocky R15 character from the owner's clips. `BetaServer/BlockyBody` keeps it,
-and `Config.BLOCKY_BODY.enabled = false` gives the owner his own avatar back.
+Hidden Gems uses the **stock R6 character with the player's own Roblox avatar**. `BetaServer/BlockyBody`
+removes the old black starter rig and turns the platform appearance loader on; it does not build or dress a
+body.
 
-- **Same body for everyone.** The blocky R15 rig in `StarterPlayer.StarterCharacter`, every part at asset ID 0.
-  A player's bundle, size or body type cannot change it.
-- **No hats, no bought items.** `StarterPlayer.LoadCharacterAppearance = false` stops the platform from drawing
-  the player's own avatar, and a fixed rig ignores a `HumanoidDescription` anyway.
-- **The face is a decal.** A `Decal` named `face` on `Head`, set on every spawn and respawn. A description is
-  never applied, because an apply puts the default face back.
-- **The hip height is `Config.BLOCKY_BODY.hipHeight = 2.0`,** read off the shipped R15 rig. Confirm it on the
-  real rig: the 1.35 in an old thread is not this body.
-- **Walk 18 and sprint 26 stay.** The body changes what the character hits and where it stands, not its speed.
-- **Cosmetics must come later as in-game items on our rig.** What a player buys on Roblox will not show, so the
-  shop must say so, or players will think their items are broken.
-
-The place runs it: `BetaServer/BlockyBody.start()` is wired, and BETA **v442** proved the body on the spawn deck
-with four pictures in `captures/p161/p171-*.jpg`. The guard skips a character with no `Humanoid` or no
-`RightHand` instead of refusing it by name, which is the one part of the earlier server half that was dropped.
+- **Real avatar in R6.** `StarterPlayer.LoadCharacterAppearance = true` lets Roblox load each player's body
+  colours, shirt, pants and accessories. The universe/place stays R6 (MorphToR6), so the result is the stock
+  six-part R6 character.
+- **Black starter rig removed.** `BlockyBody.start()` destroys `StarterPlayer.StarterCharacter` at server start
+  and reloads any player already spawned from it. The old pass 171 blocky R15 body is gone.
+- **No body writes.** The guard never adds a face decal, body colours, clothes, accessories or a
+  `Humanoid.HipHeight` value. R6 uses HipHeight 0; the old R15 value 2.0 would float the avatar. The R6
+  pickaxe uses `HGGrip` on `Right Arm`; R6 has no `RightHand`.
+- **Walk 18 and sprint 26 stay.** `Config.BLOCKY_BODY.enabled = false` still switches the guard off.
+- **For Boofy / the saved place:** delete `StarterPlayer.StarterCharacter` (the all-black rig) from the place
+  when convenient. Our script already removes it at runtime, so play works without that save.

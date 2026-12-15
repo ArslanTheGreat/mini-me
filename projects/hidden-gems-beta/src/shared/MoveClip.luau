@@ -22,9 +22,9 @@
 
 local MoveClip = {}
 
--- ITEM 12 - MOVEMENT UPGRADE SWITCH. Master turns the new stride on here: change false to true.
--- With this false the locked walk uses the old numbers and the old pose path with no change.
-MoveClip.UPGRADE = false
+-- ITEM 12 - MOVEMENT UPGRADE SWITCH. Master turned the new stride on (15 Dec 2026): true.
+-- With this true the walk and run use the upgraded stride, lean, bounce, arm swing and stop settle.
+MoveClip.UPGRADE = true
 
 -- ITEM 12 - plans/MOVEMENT-UPGRADE.md numbers. Used only when MoveClip.UPGRADE is true.
 MoveClip.UPGRADE_CFG = {

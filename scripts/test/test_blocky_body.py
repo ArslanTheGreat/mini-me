@@ -1,9 +1,10 @@
-"""One blocky body for every player: the shipped guard (pass 171).
+"""Real R6 avatar guard (replaces the pass 171 blocky R15 body).
 
-Three proofs, one per rule the owner set:
-  1. a spawned body gets the smile decal and the hip height from `Config.BLOCKY_BODY`;
-  2. the right hand keeps the grip the pickaxe welds through;
-  3. the one switch changes nothing at all.
+Three proofs, one per rule:
+  1. the black `StarterCharacter` is removed and the platform's appearance loader is on;
+  2. the guard never writes face, body, clothes, accessories or `HipHeight` (R6 uses 0);
+  3. the one switch off changes nothing and `dress` leaves the stock R6 rig alone.
+
 No dummy rig: the rules are read from the module's own source, in the order the server runs it.
 """
 
@@ -23,9 +24,14 @@ def text(path: pathlib.Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+def strip_comments(source: str) -> str:
+    return "\n".join(line.split("--", 1)[0] for line in source.splitlines())
+
+
 class BlockyBodyTest(unittest.TestCase):
     def setUp(self) -> None:
         self.body = text(BODY)
+        self.code = strip_comments(self.body)
         self.config = text(CONFIG)
 
     def function(self, name: str) -> str:
@@ -34,45 +40,48 @@ class BlockyBodyTest(unittest.TestCase):
         rest = self.body.find("\nfunction BlockyBody.", start + 10)
         return self.body[start:rest if rest != -1 else len(self.body)]
 
-    def test_a_spawned_body_gets_the_smile_and_the_hip_height(self) -> None:
-        dress = self.function("dress")
-        self.assertIn('face = Instance.new("Decal")', dress, "the face is never made")
-        self.assertIn('face.Name = "face"', dress, "the head decal is not named face")
-        self.assertIn("face.Texture = BlockyBody.FACE", dress, "the smile texture is not the one the module reads")
-        self.assertIn("humanoid.HipHeight = BlockyBody.HIP_HEIGHT", dress,
-                      "the hip height is not pinned on every spawn")
-        self.assertIn("BlockyBody.HIP_HEIGHT = BODY.hipHeight or 2.0", self.body)
-        # one number, one place, and only one switch for it
+    def test_real_avatar_loads_in_r6_without_the_black_starter_rig(self) -> None:
+        start = self.function("start")
+        self.assertIn("StarterPlayer.LoadCharacterAppearance = true", start,
+                      "the platform must load the player's own avatar look")
+        self.assertNotIn("LoadCharacterAppearance = false", self.code)
+        self.assertIn('StarterPlayer:FindFirstChild("StarterCharacter")', start,
+                      "the all-black starter rig must be removed")
+        self.assertIn("blocked:Destroy()", start)
+        self.assertIn("player:LoadCharacter()", start, "a character already spawned from the template is refreshed")
+        self.assertLess(start.index("blocked:Destroy()"), start.index("Players.PlayerAdded:Connect(hook)"),
+                        "the starter rig must go before players spawn")
+
+    def test_no_face_body_colour_clothes_or_hipheight_writes(self) -> None:
+        for forbidden in ('Instance.new("Decal")', "face.Texture", "ApplyDescription", "AddAccessory",
+                          "BodyColors", ".Shirt", ".Pants", "Humanoid.HipHeight =", "RightGripAttachment"):
+            self.assertNotIn(forbidden, self.code, "real avatar guard must not write " + forbidden)
+        self.assertIn("HipHeight", self.body,
+                      "the comment must keep recording that R6 uses HipHeight 0, not the old R15 2.0")
         block = re.search(r"Config\.BLOCKY_BODY = \{(.*?)\n\}", self.config, re.S)
         self.assertIsNotNone(block, "Config has no BLOCKY_BODY table")
-        self.assertIn("hipHeight = 2.0", block.group(1))
-        self.assertIn('face = "rbxasset://textures/face.png"', block.group(1))
         self.assertIn("enabled = true", block.group(1))
-        self.assertEqual(1, self.config.count("Config.BLOCKY_BODY ="), "the switch is written twice")
-        # a description apply would put the default face back
-        self.assertNotIn("ApplyDescription", self.body)
-        self.assertIn("StarterPlayer.LoadCharacterAppearance = false", self.body,
-                      "the platform can still draw the player's own avatar")
 
-    def test_the_right_hand_keeps_the_grip_the_pickaxe_welds_through(self) -> None:
+    def test_dress_checks_r6_and_leaves_the_body_alone(self) -> None:
         dress = self.function("dress")
-        self.assertIn('character:FindFirstChild("RightHand")', dress, "the module never looks for the hand")
-        self.assertIn('hand:FindFirstChild("RightGripAttachment")', dress, "the grip is not checked")
-        self.assertIn('grip.Name = "RightGripAttachment"', dress, "a missing grip is never replaced")
-        self.assertIn("grip.Parent = hand", dress)
-        # the body is dressed, not rebuilt: no joint, Motor6D or scale write in the code
-        code = "\n".join(line for line in self.body.splitlines() if not line.strip().startswith("--"))
+        self.assertIn("humanoid.RigType ~= Enum.HumanoidRigType.R6", dress,
+                      "dress must accept only the stock R6 avatar")
+        self.assertIn("return false", dress)
+        self.assertIn("return true", dress)
         for forbidden in ("Motor6D", ".Joint", ".Size =", ".Scale ="):
-            self.assertNotIn(forbidden, code, "the guard changes the rig's %s" % forbidden)
+            self.assertNotIn(forbidden, self.code, "the guard changes the rig's %s" % forbidden)
+        self.assertIsNone(re.search(r"\.Parent\s*=(?!=)", self.code), "the guard must not reparent the rig")
+        start = self.function("start")
+        self.assertIn("BlockyBody.dress(character)", start)
+        self.assertIn("BlockyBody.dress(player.Character)", start)
 
     def test_the_switch_changes_nothing_at_all(self) -> None:
         start = self.function("start")
         guard = start.index("if BODY.enabled == false then")
-        self.assertLess(guard, start.index("StarterPlayer.LoadCharacterAppearance = false"),
-                        "the appearance is switched off before the switch is read")
+        self.assertLess(guard, start.index("StarterPlayer.LoadCharacterAppearance = true"),
+                        "the appearance is switched on before the switch is read")
         self.assertLess(guard, start.index(":Connect("), "a connection is made while the switch is off")
-        self.assertIn("return false", start[guard:], "a disabled body still starts")
-        # dress is only reached through start, so one switch covers every spawn
+        self.assertIn("return false", start[guard:], "a disabled guard still starts")
         self.assertIn("BlockyBody.dress(character)", start)
         self.assertIn("BlockyBody.dress(player.Character)", start)
 

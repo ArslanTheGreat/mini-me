@@ -1,4 +1,4 @@
-"""Item 12 movement upgrade, behind MoveClip.UPGRADE (default OFF).
+"""Item 12 movement upgrade, switched ON (15 Dec 2026).
 
 Reads the real Luau source and runs MoveClip.luau with a small CFrame shim when the luau
 binary is present. No Studio and no playtest.
@@ -6,7 +6,6 @@ binary is present. No Studio and no playtest.
 
 from __future__ import annotations
 
-import math
 import pathlib
 import re
 import shutil
@@ -47,11 +46,24 @@ class MovementUpgradeSourceTest(unittest.TestCase):
         self.runner_code = strip_comments(self.runner)
         self.pose = MOVEPOSE.read_text(encoding="utf-8")
 
-    def test_the_switch_is_one_flag_default_off(self) -> None:
-        self.assertIn("MoveClip.UPGRADE = false", self.clip_code)
+    def test_the_switch_is_one_flag_on(self) -> None:
+        self.assertIn("MoveClip.UPGRADE = true", self.clip_code)
         self.assertEqual(1, len(re.findall(r"MoveClip\.UPGRADE\s*=\s*(?:true|false)", self.clip_code)))
+        for code in (self.clip_code, self.runner_code):
+            self.assertNotIn("MoveClip.UPGRADE = false", code)
+            self.assertNotIn("MoveClip.UPGRADE == false", code)
         self.assertIn("if MoveClip.UPGRADE == true then", self.clip_code)
         self.assertIn("if MoveClip.UPGRADE then", self.runner_code)
+
+    def test_upgrade_path_runs_with_no_other_false_guard(self) -> None:
+        self.assertIn("if MoveClip.UPGRADE then\n\t\tMovePoseRunner.prepareUpgrade(runner, moveX, moveZ, speed, clipState, dt)",
+                      self.runner_code)
+        self.assertIn("if MoveClip.UPGRADE and runner.upgradePose then", self.runner_code)
+        self.assertIn("if MoveClip.UPGRADE then\n\t\tlocal wrote = MovePoseRunner.writeUpgrade(runner, dt)",
+                      self.runner_code)
+        self.assertIn("if wrote ~= nil then", self.runner_code)
+        self.assertNotIn("JOINT_CLIP", function_body(self.runner_code, "writeUpgrade"),
+                         "the upgraded writer must not depend on the old JOINT_CLIP route")
 
     def test_plan_numbers_are_present(self) -> None:
         block = self.clip_code[self.clip_code.index("MoveClip.UPGRADE_CFG"):self.clip_code.index("MoveClip.UPGRADE_NUMBERS")]
@@ -126,14 +138,8 @@ local function keys(t)
 \treturn n
 end
 
-assert(MoveClip.UPGRADE == false, "flag must default OFF")
-local oldHip = MoveClip.NUMBERS.walk.hip
-local old = MoveClip.pose("walk", 0.25, nil)
-assert(near(deg(old["Left Hip"].ax), -oldHip), "locked walk hip changed while flag is OFF")
-assert(near(deg(old.RootJoint.ax), MoveClip.NUMBERS.walk.lean), "locked walk must keep the old lean while OFF")
-assert(near(deg(old["Left Hip"].az), 0) and near(deg(old.RootJoint.ay), 0), "locked walk must not get new twist or side angle while OFF")
-
-MoveClip.UPGRADE = true
+assert(MoveClip.UPGRADE == true, "flag must be ON")
+assert(MoveClip.NUMBERS.walk.hip ~= MoveClip.UPGRADE_NUMBERS.walk.hip, "the old locked hip must not be the active one")
 assert(near(MoveClip.sideAngle(1, 26), 18), "full sideways sprint angle")
 assert(near(MoveClip.sideAngle(1, 18), 18 * 18 / 26), "sideways walk angle scales with speed")
 assert(near(MoveClip.sideAngle(-1, 26), -18), "opposite side angle")
@@ -162,6 +168,8 @@ assert(near(deg(walk["Left Hip"].ay), 8) and near(deg(walk["Right Hip"].ay), 8),
 assert(near(deg(walk["Left Shoulder"].ax), 28 * 1.05), "walk shoulder swing 28")
 assert(near(deg(walk["Right Shoulder"].ax), -28 * 1.05), "shoulders opposite")
 assert(near(deg(walk["Left Shoulder"].az), 0) and near(deg(walk["Right Shoulder"].az), 0), "shoulder Z swing drops to 0")
+local walkNoDir = MoveClip.pose("walk", 0.25, nil)
+assert(near(deg(walkNoDir["Right Hip"].ax), 30 * 1.05), "upgrade apply without dir")
 
 local leftContact = MoveClip.pose("walk", 0.75, { lat = 0, speed = 18, settleScale = 1 })
 assert(near(deg(leftContact.RootJoint.ay), 8), "left contact twist +8")
@@ -187,7 +195,7 @@ assert(near(deg(settling["Left Hip"].az), 18 * 18 / 26 * 0.5), "settle scales si
 
 local idle = MoveClip.pose("idle", 0, { lat = 1, speed = 26, settleScale = 0 })
 assert(near(deg(idle.RootJoint.ax), 0) and near(deg(idle.RootJoint.ay), 0), "idle upright")
-print("MOVEMENT UPGRADE OK")
+print("MOVEMENT UPGRADE ON OK")
 """
         spec = shim + source + "\n" + body
         with tempfile.TemporaryDirectory() as folder:
@@ -196,7 +204,7 @@ print("MOVEMENT UPGRADE OK")
             run = subprocess.run([binary, str(path)], cwd=folder, capture_output=True, text=True, timeout=30)
         out = (run.stdout + run.stderr).strip()
         self.assertEqual(0, run.returncode, out)
-        self.assertIn("MOVEMENT UPGRADE OK", out)
+        self.assertIn("MOVEMENT UPGRADE ON OK", out)
 
 
 if __name__ == "__main__":

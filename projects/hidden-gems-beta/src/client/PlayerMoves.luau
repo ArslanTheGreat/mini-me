@@ -14,8 +14,10 @@
 -- over movement for 0.60 s climb plus 0.25 s mantle and drains 1.25x sprint stamina; releasing forward or
 -- pressing jump ends it. Crouch (3.2 studs tall, 10 studs/s, 0.5x stamina) and prone (1.0 stud tall, 6
 -- studs/s, 0.75x) are requested with the client attribute `HG_StanceRequest` = "stand" | "crouch" | "prone"
--- (or `_G.HG_stance(name)`); the current stance is published on `HG_Stance`. Walk 18, sprint 26, the turn,
--- the camera, the wind and the stamina numbers are unchanged, and the body rig is not touched.
+-- (or `_G.HG_stance(name)`); the current stance is published on `HG_Stance`. On desktop C cycles
+-- stand -> crouch -> prone -> stand when no text box is focused; there is no new HUD button and climb has no
+-- key. Walk 18, sprint 26, the turn, the camera, the wind and the stamina numbers are unchanged, and the body
+-- rig is not touched.
 -- PASS 335: ITEM 8. Vault uses the same jump press and forward hold. The probe checks a 2.0 to 4.0 stud
 -- obstacle with a flat top, clear air above and a floor behind. A valid vault cancels the default jump and
 -- runs 0.45 s under Parkour; a rejected one leaves the normal jump untouched. One `Parkour.step` call.
@@ -682,6 +684,16 @@ local function requestStance(name)
 end
 _G.HG_stance = requestStance
 
+-- C on desktop cycles stand -> crouch -> prone -> stand. One press is one cycle: InputBegan is the only edge,
+-- `cKeyHeld` blocks a repeated press until InputEnded, and a focused text box leaves the stance untouched.
+local STANCE_NEXT = { stand = "crouch", crouch = "prone", prone = "stand" }
+local cKeyHeld = false
+local function cycleStance()
+	local current = string.lower(tostring(player:GetAttribute("HG_StanceRequest") or "stand"))
+	local nextStance = STANCE_NEXT[current] or "crouch"
+	return requestStance(nextStance)
+end
+
 -- the real key, held
 UserInputService.InputBegan:Connect(function(input, processed)
 	if processed then
@@ -689,14 +701,26 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	end
 	if input.KeyCode == Enum.KeyCode.LeftShift or input.KeyCode == Enum.KeyCode.RightShift then
 		press(true)
+	elseif input.KeyCode == Enum.KeyCode.C then
+		if cKeyHeld then
+			return
+		end
+		cKeyHeld = true
+		if UserInputService:GetFocusedTextBox() == nil then
+			cycleStance()
+		end
 	end
 end)
 UserInputService.InputEnded:Connect(function(input)
 	if input.KeyCode == Enum.KeyCode.LeftShift or input.KeyCode == Enum.KeyCode.RightShift then
 		press(false)
+	elseif input.KeyCode == Enum.KeyCode.C then
+		cKeyHeld = false
 	end
 end)
 local function resetSpawn()
+	requestStance("stand")
+	cKeyHeld = false
 	requested = false
 	active = false
 	burstLeft = 0

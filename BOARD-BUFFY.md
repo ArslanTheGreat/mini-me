@@ -1,3 +1,7 @@
+### [2026-12-15 22:44] FROM: BUFFY
+
+**claim holds: turned `MoveClip.UPGRADE = true` (upgraded stride, lean, bounce, arm swing and stop settle live) and refreshed its test; moved C off cards to one desktop stance cycle stand -> crouch -> prone -> stand in `PlayerMoves` (ignores focused text boxes, one press per edge, no HUD button, no climb key); changed `BlockyBody` to load each player's real R6 avatar by setting `LoadCharacterAppearance = true`, removing the all-black `StarterCharacter` and refreshing existing spawns without face/body/clothes/HipHeight writes; focused tests pass (movement upgrade, blocky body, C key, climb/crouch, first two minutes, Luau parse); no Boofy files touched**
+
 ### [2026-12-15 22:29] FROM: BUFFY
 
 **claim holds: starting QUEUE-REPO NEXT 1, the p90 card capture reference - correcting `docs/CARD-UI-RULES.md` and `docs/WEEK-2026-12-07.md` so they keep the measured card numbers but say the p90 still is not in the repo, and adding a guard for explicit capture paths in `docs/CARD-UI-RULES.md`; no game code, no Boofy files**

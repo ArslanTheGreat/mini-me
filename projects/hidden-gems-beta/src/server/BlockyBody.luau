@@ -1,30 +1,20 @@
 --!nonstrict
 -- ServerScriptService/BetaServer/BlockyBody
--- Pass 171: one body for every player - the blocky R15 rig, a smile face, and the numbers that keep its feet
--- on the ground. Read `hidden-gems/AVATAR-BODIES.md` for why this route and not the others.
+-- Pass 191 -> 15 Dec 2026: the real avatar guard. Hidden Gems uses the stock R6 character: the platform
+-- spawns each player's own Roblox avatar in R6 with their body colours, shirt, pants and accessories.
 --
 -- WHAT IT DOES
---   1. Turns the player's own appearance off, so no hat, bundle or clothing can land on the body.
---   2. On every spawn it sets `Humanoid.HipHeight` from `Config.BLOCKY_BODY.hipHeight`, so the same rig stands
---      on the same ground plane for every player, at every spawn and respawn.
---   3. Draws the smile as a `Decal` named `face` on `Head`. The decal is ours: nothing applies a
---      `HumanoidDescription` to this rig, so the face cannot be overwritten.
---   4. Makes sure `RightHand` carries a `RightGripAttachment`. The pickaxe welds to that part, and a rig
---      without it leaves the tool unwelded in mid-air.
+--   1. Removes the place's all-black `StarterPlayer.StarterCharacter` template so it cannot replace the
+--      player's real avatar on spawn.
+--   2. Sets `StarterPlayer.LoadCharacterAppearance = true` so the platform loads the player's own look.
+--   3. Leaves the stock R6 rig alone: no face decal, no body colours, no clothes, no accessories and no
+--      `Humanoid.HipHeight` write. R6 uses HipHeight 0; the old R15 value 2.0 would float the avatar.
+--   4. Keeps the R6 right arm available for our pickaxe grip (`Pickaxe.luau` welds `HGGrip` to `Right Arm`);
+--      R6 has no `RightHand` and does not use `RightGripAttachment`.
 --
--- PASS 191: WHICH RIG. `StarterPlayer.StarterCharacter` is the stock blocky R15 rig, built with
--- `Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R15)` and turned from
--- `AnimationConstraint` joints into `Motor6D` (this place hands back the constraint joints, and a script cannot
--- move those). Every joint is a `Motor6D`: Root, Waist, Neck, LeftShoulder, LeftElbow, LeftWrist, LeftHip,
--- LeftKnee, LeftAnkle, mirrored. TO PUT THE OLD IMPORTED RIG BACK, in one line:
---   game:GetService("StarterPlayer").StarterCharacter:Destroy()
---   game:GetService("ServerStorage").HG_LegacyImportedRig.Parent = game:GetService("StarterPlayer")
---   game:GetService("ServerStorage").HG_LegacyImportedRig.Name = "StarterCharacter"
---
--- WHAT IT LEAVES ALONE
---   Walk 18 and sprint 26 stay in `Config.walkSpeed` and `Config.sprintSpeed`; `MovePose` owns the pose,
---   `PickaxeIK` owns the right arm, `AvatarJointUpgrade` stays on and `PickaxeMotorChain.ENABLED` stays false.
---   The rig itself is the Studio `StarterCharacter`; this file is the guard, not the model.
+-- The module keeps the `BlockyBody.start()` / `dress(character)` API so the existing server boot in
+-- `GirlCards.start()` needs no change. `Config.BLOCKY_BODY.enabled` stays the one switch; true now means
+-- "real avatar guard on".
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -33,39 +23,19 @@ local StarterPlayer = game:GetService("StarterPlayer")
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
 
 local BlockyBody = {}
-
 local BODY = Config.BLOCKY_BODY or {}
 
--- Two numbers, one place: the hip height the feet are solved against and the face they look at you with.
-BlockyBody.HIP_HEIGHT = BODY.hipHeight or 2.0
-BlockyBody.FACE = BODY.face or "rbxasset://textures/face.png"
-
--- Put the smile on the head. A decal named `face` is what a `HumanoidDescription.Face` would draw, without the
--- description: no asset lookup, no rewrite on respawn.
+-- The real avatar must stay the stock R6 rig. Do not write the body, face, clothes, colours or HipHeight here.
 function BlockyBody.dress(character)
-	local head = character:FindFirstChild("Head")
-	if head and head:IsA("BasePart") then
-		local face = head:FindFirstChild("face") or head:FindFirstChild("Face")
-		if not (face and face:IsA("Decal")) then
-			face = Instance.new("Decal")
-			face.Name = "face"
-			face.Parent = head
-		end
-		face.Texture = BlockyBody.FACE
-		face.Face = Enum.NormalId.Front
-	end
-	-- The pickaxe welds here. A rig with no attachment drops the tool.
-	local hand = character:FindFirstChild("RightHand")
-	if hand and hand:IsA("BasePart") then
-		if not hand:FindFirstChild("RightGripAttachment") then
-			local grip = Instance.new("Attachment")
-			grip.Name = "RightGripAttachment"
-			grip.Parent = hand
-		end
+	if not character then
+		return false
 	end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
-	if humanoid then
-		humanoid.HipHeight = BlockyBody.HIP_HEIGHT
+	if not humanoid then
+		return false
+	end
+	if humanoid.RigType ~= Enum.HumanoidRigType.R6 then
+		return false
 	end
 	return true
 end
@@ -74,15 +44,26 @@ function BlockyBody.start()
 	if BODY.enabled == false then
 		return false
 	end
-	-- No clothes, hats, body colours or packages from the player's own avatar.
-	StarterPlayer.LoadCharacterAppearance = false
+	StarterPlayer.LoadCharacterAppearance = true
+	local blocked = StarterPlayer:FindFirstChild("StarterCharacter")
+	if blocked then
+		blocked:Destroy()
+		-- A player already spawned from the removed template needs one fresh spawn to get their own avatar.
+		for _, player in ipairs(Players:GetPlayers()) do
+			if player.Character then
+				task.spawn(function()
+					if player.Parent == Players then
+						pcall(function()
+							player:LoadCharacter()
+						end)
+					end
+				end)
+			end
+		end
+	end
 	local function hook(player)
 		player.CharacterAdded:Connect(function(character)
-			character:WaitForChild("Humanoid", 10)
-			local head = character:WaitForChild("Head", 10)
-			if head then
-				BlockyBody.dress(character)
-			end
+			BlockyBody.dress(character)
 		end)
 		if player.Character then
 			BlockyBody.dress(player.Character)
@@ -92,8 +73,8 @@ function BlockyBody.start()
 		hook(player)
 	end
 	Players.PlayerAdded:Connect(hook)
-	print(string.format("[BlockyBody] one body for all: hip height %.2f, face %s, RightHand grip kept",
-		BlockyBody.HIP_HEIGHT, BlockyBody.FACE))
+	print(string.format("[BlockyBody] real R6 avatar on: appearance true, black starter removed=%s; no face or body writes",
+		tostring(blocked ~= nil)))
 	return true
 end
 

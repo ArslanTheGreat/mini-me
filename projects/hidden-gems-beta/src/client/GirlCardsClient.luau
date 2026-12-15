@@ -528,16 +528,15 @@ local function togglePage(on)
 	end
 end
 
--- Pass 90: the bag and the C key both call this, and there is no button on the game view.
+-- Pass 90: the bag's CARDS slot calls this, and there is no button on the game view. C belongs to PlayerMoves
+-- (crouch/prone/stand), so this client no longer listens for C.
 _G.HG_openCards = togglePage
 
 UserInputService.InputBegan:Connect(function(input, processed)
 	if processed then
 		return
 	end
-	if input.KeyCode == Enum.KeyCode.C then
-		togglePage()
-	elseif input.KeyCode == Enum.KeyCode.Q then
+	if input.KeyCode == Enum.KeyCode.Q then
 		if #state.party > 1 then
 			local list = table.clone(state.party)
 			local first = table.remove(list, 1)
