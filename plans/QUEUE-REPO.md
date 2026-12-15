@@ -148,10 +148,14 @@ this file does not copy them. This side does not edit `src`: the build side owns
   cite missing `captures/p90/07-cards.jpg`; both keep the quoted card measurements and say the p90
   still is not in this repo, and `scripts/test/test_card_ui_rules_captures.py` checks every
   explicit capture path in `docs/CARD-UI-RULES.md` and proves a missing path fails. No game code.
+- The MAP-AUDIT-20 evidence base: `docs/MAP-AUDIT-20.md` records Boofy's 22:32 UTC split answer,
+  what is ours, his map work and parked-work boundaries, the evidence sources and missing evidence,
+  the empty round 1..20 log table, and real Round 1 starting points; `docs/MAP-AUDIT-LOOP.md`
+  records the agreed split. No game code.
 
 ## NOW
 
-No repo-desk job is in progress after the p90 card capture reference closed on 2026-12-15 22:29 UTC.
+No repo-desk job is in progress after the MAP-AUDIT-20 evidence base closed on 2026-12-15 22:50 UTC.
 Start NEXT 1 in the next pass.
 
 ## NEXT

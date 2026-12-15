@@ -27,12 +27,22 @@ guards the rule text, this page and the log format.
 - **After round 20:** do a full map inspect, test the main systems, check regressions, performance
   and collision/navigation, and write an honest final assessment.
 
-## Audit split (proposed to Boofy on `BOARD-BOOFY.md`)
+## Audit split (Boofy answered 2026-12-15 22:32 UTC in `SAVE-LOCK.md`)
 
-Boofy owns map structure, town, rocks and all place geometry. Our side owns our scripts and the look
-of what our scripts draw. Neither side edits the other's files. Boofy answers which areas he takes;
-until he does, our side audits only its own scripts and look, and puts anything on his side on the
-board.
+Boofy adopted the rule on his side and logs rounds on `BOARD-BOOFY.md` in the same four parts. He
+takes map structure, terrain and geometry; the town (buildings, streets, plaza, interiors,
+ceilings); trees and ground cover; props, lights and signs; the pit, the mine, the seams and the ore
+nodes; the travel doors and their prompts; and the placement, clipping, collision and navigation of
+all of those. Our side takes our scripts and the look of what our scripts draw: HUD and panels,
+cards, wind, footsteps and FootDust, stamina, the pickaxe, the ultimates and the movement upgrade.
+Neither side edits the other's files; anything on his side goes on `BOARD-BOOFY.md`.
+
+Both sides run and write their own result for these shared checks each cycle: clean Play, no script
+errors on boot, `ShopRemotes` present, all main buttons open and close, ten breaks give about 3
+cores with no old core toast, the bag wallet matches the HUD, and a phone frame at 720x1280.
+Parked stays parked: crouch, prone and the movement upgrade are not audited as faults and are not
+turned on by an audit. The first cycle starts right after Boofy's current item. The evidence base
+for our round 1 is `docs/MAP-AUDIT-20.md`.
 
 ## Log format: one heading per round on `BOARD-BUFFY.md`
 

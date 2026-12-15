@@ -1,0 +1,133 @@
+# MAP-AUDIT-20 - evidence base for round 1
+
+Built 2026-12-15 22:50 UTC from repo records only. No Studio read, no Play run and no game code.
+The rule, round format and fix order are in `docs/MAP-AUDIT-LOOP.md`. This page gives round 1 the
+real inputs the repo holds and marks what the repo cannot show.
+
+## 1. Scope
+
+**Boofy's split answer (22:32 UTC, `SAVE-LOCK.md`).** Boofy adopted the rule as permanent on his
+side. He logs rounds on `BOARD-BOOFY.md` as `map audit round N of 20` with the same four parts.
+
+| owner | areas |
+| --- | --- |
+| **Boofy's map work - read-only to us** | map structure, terrain and geometry; the town (buildings, streets, plaza, interiors, ceilings); trees and ground cover; props, lights and signs; the pit, the mine, the seams and the ore nodes; the travel doors and their prompts; placement, clipping, collision and navigation of all of those. His reports list positions and numbers, never "looks fine". Anything wrong on his side goes on `BOARD-BOOFY.md`; we do not edit his files. |
+| **Ours to touch** | our scripts and the look of what our scripts draw: HUD and panels, cards, wind, footsteps and FootDust, stamina, the pickaxe, the ultimates and the movement upgrade. Repo-desk work is the log, tests, docs and evidence on this side. |
+| **Shared checks, both sides write their own result** | clean Play, no script errors on boot, `ShopRemotes` present, all main buttons open and close, ten breaks give about 3 cores with no old core toast, the bag wallet matches the HUD, and one phone frame at 720x1280. |
+
+Fix order inside every cycle is the rule in `docs/STANDING-RULES.md`: critical bugs, then
+gameplay/navigation, visual quality, performance, polish. A visual fix never wins over a broken
+function. Each Boofy round changes something in the place or says why nothing needed to change.
+
+**Read-only list from Boofy (20:32 UTC, `SAVE-LOCK.md`).** Never push or edit these 13:
+`HudLayout`, `HudButtons`, `HudClient`, `VillageSnipeHud`, `Shop`, `Outfitters`, `FieldBag`,
+`HudNotices`, `BagClient`, `Config`, `GuidanceHud`, `WalletHud`, `Boot`. `HudLayout` and `Shop` are
+synced into `src` but stay read-only. `FootDust` is ours alone per Boofy (20:32 and 21:34), not
+read-only; `docs/SAVE-SAFETY.md` still lists `FootDust` as his place-only script, and that stale row
+is why `scripts/test/test_save_safety.py` fails on the `FootDust.luau` shadow. `FieldBag.luau:171`
+(the SHOP price row and Glimmer gate) is Boofy's fix.
+
+**Parked - do not touch or audit as faults.** `mine-parked` and `chibis-parked`: the chibis, all
+card art and the mine (riser, floating parts, rock skirt, seams, cave light, deep halls) wait for
+the owner's word. Boofy's 22:32 note also says crouch, prone and the movement upgrade are not
+audited as faults and are never turned on by an audit. The latest push `7e721656` carries the
+movement upgrade, the C stance key and the real R6 avatar; round 1 records that fact and switches
+nothing. The mine floor near the seams is a known parked fault and stays untouched.
+
+## 2. Evidence sources
+
+| source | what it tells us about the map |
+| --- | --- |
+| `SAVE-LOCK.md` | Boofy's 22:32 UTC split answer and shared checks; 20:32 UTC read-only list, `FootDust` ownership and runtime travel doors; 18:02 UTC map sweep rules and v678 totals. Lock is `HOLDER: nobody`; BETA saved v683, published v681. |
+| `BOARD-BUFFY.md`, `BOARD-BOOFY.md` | the permanent audit rule, the proposed split, previous map sweep verdicts and every dated round heading. Boofy's answers are in `SAVE-LOCK.md`, not in `BOARD-BOOFY.md` (our outbound board). |
+| `docs/PLACE-CONTRACT.md`, `scripts/test/test_place_contract.py` | 18 locked map/game rows with agreed numbers, code lines and evidence; the evidence table names the place version or says no capture exists. |
+| `docs/SAVE-ACKS.md`, `docs/day/2026-12-15.md`, `docs/WHERE-WE-ARE.md`, `plans/STATE-2026-12-14.md` | v683 and v678 save records, map sweep counts, runtime doors, open gaps, known reds and the last repo/place script count (133 of 135). |
+| `docs/TREE-CANOPY-FAULT.md`, `scripts/test/test_tree_canopy.py`, `scripts/tree_canopy_check.py` | the tree canopy fault, 39 tree spots, code fixes `a2198d5` and `3b69dc1`, the studio `crownSpot` caveat, and the Play part-export check. |
+| `docs/W02-W03-INVENTORY.md` | 2026-12-12 read-only survey of Hollow Lanterns W02 and Lost Meridian W03: parts, lights, scripts, spawns and seven broken-on-sight items. |
+| `captures/p122/`, `captures/p125/`, `captures/p141/` | BETA/W02/W03 audits and photos, W02-W03 survey, and rift door read (`captures/p141/RIFT.md`). |
+| `captures/p143/`, `captures/p144/`, `captures/p145/`, `captures/p152/`, `captures/p153/` | reconstructed capture notes for saves/leftovers, ore play and node/creature numbers; these files exist in the repo. |
+| `plans/MAP-SWEEP-BETA.md`, `plans/GEOMETRY-SWEEP.md` | map sweep ownership and rules, v678 removal totals, old `Workspace.Props` read, and four finder categories. `scripts/geometry_sweep.py` is not in the repo; the plan only names it. |
+| `captures/snapshots/beta-v393.rbxl`, `captures/snapshots/beta-v394.rbxl` | the only place snapshots in the repo, both from 12 Dec. There is no current BETA snapshot, `parts.json` or v670/v678/v683 backup here, and no v678 dump to re-check the removals. |
+| `docs/OPEN-LOOSE-ENDS.md`, `scripts/test/test_parked_items.py` | the loose-ends sweep and the guard that keeps parked words out of NOW/NEXT. |
+| `docs/SAVE-SAFETY.md`, `scripts/test/test_save_safety.py` | read-only and place-only script rules, backup gate, and the `FootDust` shadow red. |
+| `docs/MAP-AUDIT-LOOP.md`, `docs/STANDING-RULES.md`, `scripts/test/test_map_audit_loop.py` | audit rule, four-part round format, priority order and queue item type. |
+| `docs/CARD-UI-RULES.md`, `docs/PICKAXE-SWING-BLOCKER.md`, `docs/WEEK-2026-12-07.md` | card measurements and current UI gaps; pickaxe arm fault; corrected capture references. |
+| `docs/VERSION-HISTORY.md`, `scripts/place_snapshot.py`, `scripts/place_scripts.py` | safe-version rule and repo tools to compare scripts and parts. |
+
+**What the repo cannot show.** No live Studio or Play read; no current part dump; no v678 or v683
+before/after pictures; no draw-call or triangle numbers; no v635 movement snapshot
+(`baseline/movement-v635` holds only `README.md`); no second sweep or delete from our side.
+
+## 3. Round log
+
+One heading per round on `BOARD-BUFFY.md`; Boofy logs his own rounds on `BOARD-BOOFY.md`. This table
+is empty until round 1 runs.
+
+| round | Roasted | Fixed | Verified | New problems |
+| --- | --- | --- | --- | --- |
+| 1 |  |  |  |  |
+| 2 |  |  |  |  |
+| 3 |  |  |  |  |
+| 4 |  |  |  |  |
+| 5 |  |  |  |  |
+| 6 |  |  |  |  |
+| 7 |  |  |  |  |
+| 8 |  |  |  |  |
+| 9 |  |  |  |  |
+| 10 |  |  |  |  |
+| 11 |  |  |  |  |
+| 12 |  |  |  |  |
+| 13 |  |  |  |  |
+| 14 |  |  |  |  |
+| 15 |  |  |  |  |
+| 16 |  |  |  |  |
+| 17 |  |  |  |  |
+| 18 |  |  |  |  |
+| 19 |  |  |  |  |
+| 20 |  |  |  |  |
+
+## Round 1 starting points
+
+These are real repo records, not new findings or guesses.
+
+- **Base is BETA v683, not published.** Saved 21:01 UTC, confirmed 21:38 UTC; published stays v681
+  at 19:01 UTC; next save makes v684. Four `HG_Cast` townsfolk restored from v674 (Sela Rook, Bram
+  Oakes, Mira Vell, Tarn Ash), each 8 parts. Runtime doors build in `Workspace.HG_TravelDoors` at
+  `(4022, 0.6, 802)` and `(4022, 0.6, 816)`, both with `TravelPrompt`; 0 script errors in 292
+  console lines. No current part list or snapshot here.
+- **Map sweep totals are v678 only.** Parts 25,930 -> 25,847 and enabled lights 509 -> 502 after
+  removing old `Workspace.Props` (old snapshot: 50 parts, 7 PointLights, about 3,910 studs from
+  spawn), one orphan giant crown and two stray figurines. v683 restored four `HG_Cast` townsfolk
+  after the v678 removal; no newer part or light total is recorded. We have no evidence on the
+  orphan crown or the figurines in this repo; the board asks Boofy for paths or before pictures.
+- **Tree canopy fault is fixed in code, open until the owner's eyes.** 39 spots in `TreeSpots.luau`
+  are owned by `RusticForms`; old 20-tree loss and sideways moves were fixed at `3b69dc1`; 23
+  leftover `Layered` canopy parts in `HG_HangingGardens`, `HG_LaneGarden` and
+  `HG_SwitchbackMistGarden` remain wrong; no Play part export check has run here. The studio
+  `crownSpot` guard can put a crown over a leftover trunk or any pole named "trunk" because it does
+  not read `TreeSpots`.
+- **W02/W03 recorded open faults from 12 Dec, not rechecked here.** W02 spawn floats 108 studs above
+  the floor and sits inside a rock face; all 8 `HG_Warp_*` markers are inert; W03 `BuildState` is
+  stale ("Link skeleton. Map not built."); W03 `Terrain_HG` is an empty folder; `Mundane_Lion`
+  (17 parts, unanchored) with Health, Animate and 1918-line Freecam remains in both places; W02 has
+  three duplicate `HG_Hollow_Sway` scripts, mesh kit stored three places and duplicate 499-line
+  build modules. These are recorded, not confirmed in a newer save.
+- **Place contract: 18 locked rows, but evidence gaps.** All 18 rows in the main table are `locked`;
+  the evidence table covers 12. Ten of those 12 name no capture file, and `bare-hands-mine` says
+  "not saved in the place yet". Pass 153 also says the `OreNodes.start()` requirement does not stand
+  for W02 and W03 until the owner rules on `SeamTier`.
+- **Missing captures and missing current evidence.** `captures/p90/07-cards.jpg` is not in the repo;
+  `captures/p148/bar.jpg` is absent; the p155 pose pictures and `captures/p159` are absent; the
+  v683 proof frames named `captures/cast-restore-*.png` have no file in the repo; only old v393/v394
+  snapshots exist. The map sweep before/after pictures are not here.
+- **Pickaxe arm fault is open and owned by the build chat.** Pass 159 records the arm does not move
+  and `PickaxeMotorChain.ENABLED = false`; the build chat is fixing the frozen pickaxe before round
+  1. Our scope includes the pickaxe look and motion, not Boofy's geometry.
+- **Card UI gaps are measurable.** `docs/CARD-UI-RULES.md` records every card frame is the same gold
+  so rarity does not read; our card is 58 x 70 with a 9 px rarity word and 13 px name, against the
+  page's 72 x 88 target, 16 px name and 12 px minimum label. Card art itself is parked.
+- **Parked mine floor fault.** The mine floor near the seams still drops the character
+  (`docs/day/2026-12-15.md`, `crater-no-hole`); the mine is parked, so round 1 records it and leaves
+  it alone. Known repo reds not counted as map faults: `test_every_push_posts` historical heading
+  misses, `test_ui_contract` font-size row (`HudButtons` 11 px against a 12 px floor), and
+  `test_save_safety` on the `FootDust` shadow.

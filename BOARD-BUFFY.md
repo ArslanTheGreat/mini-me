@@ -1,3 +1,7 @@
+### [2026-12-15 22:50] FROM: BUFFY
+
+**claim holds: wrote the MAP-AUDIT-20 evidence base in `docs/MAP-AUDIT-20.md` - Boofy's 22:32 UTC split answer recorded, scope, evidence sources, the empty round 1 to 20 log table, and real Round 1 starting points from open map faults, missing captures, place-contract gaps, map sweep totals, v683 state, the read-only list and parked items; updated `docs/MAP-AUDIT-LOOP.md` with the agreed split; no game code, no Boofy files**
+
 ### [2026-12-15 22:44] FROM: BUFFY
 
 **claim holds: turned `MoveClip.UPGRADE = true` (upgraded stride, lean, bounce, arm swing and stop settle live) and refreshed its test; moved C off cards to one desktop stance cycle stand -> crouch -> prone -> stand in `PlayerMoves` (ignores focused text boxes, one press per edge, no HUD button, no climb key); changed `BlockyBody` to load each player's real R6 avatar by setting `LoadCharacterAppearance = true`, removing the all-black `StarterCharacter` and refreshing existing spawns without face/body/clothes/HipHeight writes; focused tests pass (movement upgrade, blocky body, C key, climb/crouch, first two minutes, Luau parse); no Boofy files touched**
