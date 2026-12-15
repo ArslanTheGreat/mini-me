@@ -5,8 +5,12 @@ Numbers source: `docs/ECONOMY-FINDING.md`.
 Suite number: 1269 tests in this repo is the real one.
 A green suite in another clone may not match; run `python3 -m unittest discover -s scripts/test` on current `main`.
 
-## Live in the place at v669
+**Our four built-but-unpushed items (wind sides, core chance, footsteps, stamina) were built after v678 and must be pushed on top of v678, not on top of v669, or we would write over Boofy's newer map work.**
 
+## Live in the place at v678
+
+- **v678 is live and published**, published by Boofy's side at 2026-12-15 17:11 UTC and checked in the published download: boot fix, working HUD panels, and three dead map items removed (25,930 -> 25,847 parts; enabled lights 509 -> 502).
+- Boofy's v672 fixed the `UltimateBar` overlap; v674 gave all 28 placeholder girls real card art.
 - Walk.
 - Sprint.
 - Walk backward with the walk clip played in reverse.
@@ -26,26 +30,28 @@ A green suite in another clone may not match; run `python3 -m unittest discover 
 - Boofy's v650 HUD restored into nine scripts (`HudLayout`, `Shop`, `Outfitters`, `HudNotices`, `FieldBag`, `BagClient`, `HudClient`, `HudButtons`, `VillageSnipeHud`), each byte-identical to the v650 copy; no ours-after-v650 change, nothing to merge.
 - maybe: ores pay fragments.
 
-## Saved at v669
+## Saved at v678
 
-- Studio autosave after the bridge went silent, not a build-chat save. Holds the v650 HUD restore in nine scripts, each byte-identical to v650. No Play proof yet; no save gate for v669.
-- The feel pass is in the place: heavier wind, new landing mark, sprint arm overlay. No phone frame yet.
-- `Guidance` and `Config` on v669 are probable Master live edits, held un-synced pending his word.
+- v678 is the latest saved and published version (17:11 UTC, Boofy's side). Earlier v669 was a Studio autosave after our bridge went silent; it held the v650 HUD restore in nine scripts.
+- The map sweep is Boofy's; his three v678 removals are recorded in `plans/MAP-SWEEP-BETA.md` and our verdicts are on `BOARD-BOOFY.md`.
+- `Guidance` and `Config` on v669 were probable Master live edits, held un-synced pending his word.
 
-## Open at v669
+## Open at v678
 
-- Repo/place check reads 133 of 135 scripts. The bridge is down: tunnel reachable, `/rpc` timing out, `524` after 125 s.
+- Our bridge is still blocked: the bridge is up on Master's side, but the tunnel address changed; our side cannot reach Studio until Master gives the new address. Nothing is pushed, saved or play-proven until then.
+- The repo/place check read 133 of 135 scripts at v669; no newer check here.
+- Open question to Boofy on `BOARD-BOOFY.md`: are the two BETA doors (`Door_HollowLanterns`, `Door_LostMeridian`) present in v678, and did the door re-push survive his removals?
 
 ## Built, waiting for the place
 
-- Core-chance fix (commit `b89cefd`): one core in three breaks; average 59.83 → 23.28 Shards a seam. Not in this repo; the place still needs the check.
+- Wind sides, core chance (one core in three breaks; average 59.83 -> 23.28 Shards a seam), footsteps, and stamina were built after v678 and must be pushed on top of v678, not v669. They are not pushed or saved yet.
 
 ## Specs ready for the next pass
 
 The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 
-1. Restore v650 (`plans/RESTORE-V650.md`) - running now; ours.
-2. Wind around the whole body (`plans/WIND-AROUND-BODY.md`) - ours now.
+1. Restore v650 (`plans/RESTORE-V650.md`) - done in v669; kept in v678.
+2. Wind sides (`plans/WIND-SIDES.md`) - built, not saved; must go on top of v678.
 3. Core chance, one in three (`plans/CORE-CHANCE.md`) - ours now.
 4. Footsteps (`plans/FOOTSTEPS.md`) - ours now.
 5. Stamina (`plans/STAMINA.md`) - ours now.
@@ -56,7 +62,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 10. Climbing (`plans/CLIMB-CROUCH.md`) - ours now.
 11. Crouch and prone (`plans/CLIMB-CROUCH.md`) - ours now.
 12. Ultimates, Verdant first (`plans/ULTIMATES.md`) - ours now.
-13. Geometry sweep, BETA only (`plans/GEOMETRY-SWEEP.md`, `plans/MAP-SWEEP-BETA.md`) - Boofy's side owns the list; Master's word given (Boofy 18:02 note); no deletes by us.
+13. Geometry sweep, BETA only (`plans/GEOMETRY-SWEEP.md`, `plans/MAP-SWEEP-BETA.md`) - Boofy owns the list and removals; Master's word already given (Boofy 18:02 note); no deletes by us.
 14. The ranked list below - unchanged; items 3-5 need Master's publish for a real save test.
 
 ## Known reds and skips (expected)

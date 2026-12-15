@@ -9,6 +9,7 @@ came from. Never invent a hash to fill the cell.
 
 | date | place | version | commit | gate | what changed |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-15 | BETA | v678 | - | published by Boofy's side at 17:11 UTC; checked in the published download | boot fix, working HUD panels, and three dead map items removed: old Workspace.Props, one orphan giant crown, and two stray figurines. Parts 25,930 -> 25,847; enabled lights 509 -> 502. Before/after pictures and numbers are in Boofy's audit report. Also includes v672 UltimateBar overlap fix and v674 real card art for all 28 placeholder girls. v678 is the live place; our four built-but-unpushed items (wind sides, core chance, footsteps, stamina) were built after v678 and must be pushed on top of it, not v669 |
 | 2026-12-15 | BETA | v669 | - | Studio autosave after the bridge went silent; not a build-chat save; no save gate | Boofy's v650 HUD restored into nine scripts (HudLayout, Shop, Outfitters, HudNotices, FieldBag, BagClient, HudClient, HudButtons, VillageSnipeHud), each byte-identical to the v650 copy. There was no ours-after-v650 change in those files, so there was nothing to merge. Guidance and Config were not written by the build chat: probable Master live edits, held un-synced pending his word. No Play proof for the restored HUD yet |
 | 2026-12-15 | BETA | v668 | - | Studio autosave after the bridge went silent; not a build-chat save; no save gate | Studio autosave in the restore window; no separate content note. The v650 HUD restore is recorded at v669 |
 | 2026-12-15 | BETA | v667 | - | Studio autosave after the bridge went silent; not a build-chat save; no save gate | Studio autosave in the restore window; no separate content note. The v650 HUD restore is recorded at v669 |
@@ -42,3 +43,4 @@ came from. Never invent a hash to fill the cell.
 ## Waiting, not saved
 
 - **Core-chance fix** (commit `b89cefd`): one core in three breaks; average 59.83 → 23.28 Shards a seam. Not in the place yet; needs the next save window.
+- **Four built-but-unpushed items:** wind sides, core chance, footsteps and stamina were built after v678 and must be pushed on top of v678, not v669.
