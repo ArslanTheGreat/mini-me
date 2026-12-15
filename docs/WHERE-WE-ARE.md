@@ -40,9 +40,10 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - Pickaxe combo (`plans/PICKAXE-VFX-BUILD.md`): three strikes, slower and heavier, loop, plus the `VillageSnipeHud` label clamp.
 - First 30 seconds and first reward (`plans/FIRST-30-SECONDS.md`, `plans/FIRST-REWARD.md`): the pass that was cut short.
 
-## Known reds (expected)
+## Known reds and skips (expected)
 
-- **Core-chance red** (`test_core_chance.CoreChanceGuard.test_the_real_tree_reads_core_chance_and_guaranteed_core`): needs commit `b89cefd` saved and in the repo; stays red until the core drop path reads `coreChance` and `guaranteedCore`.
+- **Backward-walk skip** (`test_backward_walk.BackwardWalk.test_the_real_code_handles_a_backward_vector`): `baseline/movement-v635` holds 0 of 6 files, so the test says the snapshot is missing and skips the v635 comparison.
+- **Core-chance red** (`test_core_chance.CoreChanceGuard.test_the_real_tree_reads_core_chance_and_guaranteed_core`): `PhysicalMining.popCore` still drops a core on every break and never reads `Config.coreChance` or `guaranteedCore`; commit `b89cefd` must land in the repo. The test pins the real Config at one in three.
 
 ## Decided
 

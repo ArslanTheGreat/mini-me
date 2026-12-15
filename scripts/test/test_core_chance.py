@@ -89,8 +89,11 @@ class CoreChanceGuard(unittest.TestCase):
         self.files = sources(SRC)
         self.assertIn(CONFIG, self.files)
         self.assertIn(DROP, self.files)
+        config = strip_comments(self.files[CONFIG])
+        self.assertRegex(config, r"\bcoreChance\s*=\s*1\s*/\s*3\b",
+                         "Config.coreChance must stay one in three")
         found = faults(self.files)
-        self.assertFalse(found, "\n".join(found))
+        self.assertFalse(found, "core drop path is not honest: " + "; ".join(found))
 
     def test_core_chance_must_be_read_by_the_core_drop_path(self) -> None:
         files = {CONFIG: config_text(guarantee=False), DROP: "local function popCore()\nend\n"}

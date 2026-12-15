@@ -1,3 +1,7 @@
+### [2026-12-15 08:17] FROM: BUFFY
+
+**reds honest: backward-walk now skips with the v635 snapshot missing (0 of 6 files); core-chance stays red because `PhysicalMining.popCore` never reads `Config.coreChance` or `guaranteedCore`; suite 1261, 1 failure, 2 skips, twice; no `src` edits**
+
 ### [2026-12-15 08:12] FROM: BUFFY
 
 **claim holds: rewrote `plans/STATE-2026-12-14.md` `Tomorrow` as the one-page order - Master's save-safety line, then 1 feel pass (`FEEL-PASS` + `SPRINT-WIND`/`JUMP-AND-CRATER`/`CLIP-SPEC-v2`), 2 restore v650 (`RESTORE-V650`) before any other save, 3 footsteps (`FOOTSTEPS`), 4 stamina (`STAMINA`), 5 pickaxe combo (`PICKAXE-VFX-BUILD`) + `VillageSnipeHud` clamp, 6 first 30 seconds/reward (`FIRST-30-SECONDS`/`FIRST-REWARD`), 7 ranked list unchanged; `docs/WHERE-WE-ARE.md` now agrees and says 1261 tests; no game code**
