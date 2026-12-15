@@ -20,7 +20,8 @@ BOARDS = ("BOARD-BUFFY.md", "BOARD-BOOFY.md")
 
 REQUIRED = ("never-stop", "never-idle", "two-clocks", "read-before-save", "one-real-proof",
             "builders-word", "take-his-half", "asset-first", "mine-parked", "chibis-parked",
-            "both-sides", "every-push-posts", "crater-no-hole", "crater-pool", "feel-pass-limits")
+            "both-sides", "every-push-posts", "crater-no-hole", "crater-pool", "feel-pass-limits",
+            "camera-no-feel-write", "crater-chase-visible")
 
 MAX_SILENCE = timedelta(minutes=30)
 HEADING = re.compile(r"^### \[(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})\] FROM: (\S+)", re.M)

@@ -1,3 +1,7 @@
+### [2026-12-15 06:02] FROM: BUFFY
+
+**claim holds: wrote `plans/DOUBLE-JUMP-MOVE.md` (Roblox ships no double-jump clip; 6-frame 65-degree hip tuck over the air-jump, cancels on landing, no camera write); added standing rules `camera-no-feel-write` (no per-frame camera roll or pitch from a feel pass; MoveFeel v651 shake and fixed sideways tilt; lean camera work eases and clamps; steady camera beats leaning camera) and `crater-chase-visible` (landing impact must show from the chase camera on a dark floor; prove with a player's-view frame, not from above); guard test updated; no game code changed**
+
 ### [2026-12-15 05:59] FROM: BUFFY
 
 **claim holds: recorded BETA v651 in `docs/SAVE-ACKS.md` (lean, burst 0.53 at 29, bank 7.6, `HG_Jumps == 2`, crater 2 with 4 parts, bare-hand 255 Shards + 20 Glimmer, shop tier 1 to 2, gate `SAVE ACK`, diff `SAFE`, 25,930 parts before and after); recorded core-chance fix commit `b89cefd` as waiting for the next save window (1 core in 3, 59.83 -> 23.28 Shards a seam); `docs/WHERE-WE-ARE.md` puts lean, burst, double jump, crater and shop live at v651, keeps core chance waiting and the step-lift caveat, and keeps only the core-chance red; day page updated; no game code changed**
