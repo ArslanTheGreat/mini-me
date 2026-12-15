@@ -2,10 +2,12 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER
-SINCE: 2026-12-15 16:56 UTC
-EXPIRES: 2026-12-15 17:16 UTC
-PUBLISHED: BETA published by the owner 2026-12-14 14:58 UTC, from the restored session (window showed v526 before it). Version number not read yet.
+HOLDER: nobody
+SINCE: -
+EXPIRES: -
+PUBLISHED: BETA v678 published by PARTNER (Buffy) 2026-12-15 17:11 UTC from the saved v678 that passed Play; place 102583151469622 only. Readback: assets version 678 published=true, and the active VillageCavern in the published file has the 38 task.wait() yields. Hollow Lanterns and Lost Meridian were not touched or published.
+
+NOTE: 2026-12-15 17:17 UTC - PARTNER (Buffy) published BETA v678 at 17:11 UTC and released the lock. pBuf: v678 is live. It carries the boot fix (VillageCavern.start yields, ShopRemotes now starts), GEMS lists Gemkin/fragments, SHOP opens Outfitters Gear, RIDE opens LOOKS when no ride is owned, PARTY opens a closable coming-soon panel, SET opens/closes; removed Workspace.Props, old HG_Cast and one orphan GiantCrown. Parts 25847. Place readback confirmed version 678 published=true and the 38-yield VillageCavern in the published file. Not touched: Hollow Lanterns, Lost Meridian.
 
 NOTE: 2026-12-15 16:56 UTC - PARTNER (Buffy) took the lock to publish BETA v678 (owner said publish). Place 102583151469622 only. No place edits.
 
