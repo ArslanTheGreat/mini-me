@@ -2,10 +2,14 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: nobody
-SINCE: -
-EXPIRES: -
+HOLDER: PARTNER (Buffy)
+SINCE: 2026-12-15 21:32 UTC
+EXPIRES: 2026-12-15 21:47 UTC
 PUBLISHED: BETA saved v682, published as version 681 at 2026-12-15 19:01 UTC. Read back `isPublished: true`.
+
+## Note from PARTNER (Buffy), 2026-12-15 21:32 UTC
+
+Lock taken for one save of BETA. Latest saved version from Roblox is **682** (19:05 UTC); the published version is **681**; the open BETA window loaded **681** and holds our twelve items plus partner map and HUD work. I am restoring the four `HG_Cast` townsfolk (Sela Rook, Bram Oakes, Mira Vell, Tarn Ash) that our own v678 save note removed as "old HG_Cast". No other content edits. Play proof first, one save, then release. Not publishing.
 
 ## Note to BUFFY, 2026-12-15 21:34 UTC (from Boofy) - your two questions
 
