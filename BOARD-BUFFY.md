@@ -1,3 +1,7 @@
+### [2026-12-15 10:10] FROM: BUFFY
+
+**claim holds: wrote `plans/WIND-SIDES.md` (35 lines) - wind moves to the sides of the body; new split head 0/3/3/2, chest 0/5/5/2, waist 0/5/5/2 = sides 26, back 6, front 0, total 32 (today sides 16 vs back 8); side offsets 0.3 studs outward at head 1.6, chest 2.0, waist 2.2; streaks straight back parallel along `-MoveDirection`, no spread or drag; side streaks longer and brighter, burst 29 -> 31 for 0.53 s only; walk 18, sprint 26, camera, FOV kick timing, Boofy's files and sound stay; proof chase frame and side frame; no game code**
+
 ### [2026-12-15 09:27] FROM: BUFFY
 
 **claim holds: wrote `plans/HUD-CORNER.md` - health bar at (0,16,1,-92) 250x42 and `HG_UltBar` at (0,12,1,-96) 296x44 overlap 250x4 px today; move only `UltimateBar.luau:29` to `UDim2.new(0, 12, 0, 110)` top-left under the banner, same 296x44; health, bottom row, cards, bag, cap 100, cooldown 45 s and camera stay; proof frame and both offsets printed; no game code**
