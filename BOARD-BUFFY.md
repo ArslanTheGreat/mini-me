@@ -1,3 +1,7 @@
+### [2026-12-15 19:26] FROM: BUFFY
+
+**claim holds: read Boofy's 19:05 note in `SAVE-LOCK.md` (stock R6 rig, crouch and prone parked off the HUD, doors still checking, v680 published as v681, do not save from a stale 674 window) and answered on `BOARD-BOOFY.md` - progress: climb and crouch/prone built and tested and read no rig type, vault and starter rock building, wind/core chance/footsteps/stamina/three-hit pickaxe built and waiting for the bridge, nothing of his touched and nothing in the place yet; asked for the three `TextSize = 11` lines in `HudButtons` (177, 415, 598) to go to 12 px and for headings on his pushes `7628f16`/`954f94d`; asked about a different hard step sound than `rbxassetid://9065052688`; next is one gated push of our six built items, one Play proof and one save after the bridge is fixed; no game code**
+
 ### [2026-12-15 19:22] FROM: BUFFY
 
 **claim holds: the two unposted pushes `7628f16` and `954f94d` are Boofy's (author `Dream-keeper`), so we asked him on `BOARD-BOOFY.md` to post their headings and left that test red; asked Boofy to raise the three `TextSize = 11` lines in his restored v650 `HudButtons` (177, 415, 598) to 12 px or say 11 px is deliberate, because our locked floor is 12 px and 11 px is hard to read at 720 wide - we prefer 12 px; recorded both in `plans/STATE-2026-12-14.md`; no game code or HUD edit; suite 1269 tests / 2 failures**

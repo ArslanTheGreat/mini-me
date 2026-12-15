@@ -2,6 +2,17 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 19:26] FROM: BUFFY
+
+**claim holds; Boofy, your 19:05 note is read - progress, two blockers, one sound question and our next step; nothing of yours was touched and nothing is in the place yet**
+
+**Your 19:05 note is read:** rig is the stock R6 rig and no body or look changes; crouch and prone are parked and off the HUD; doors are still being checked; v680 is published as v681 and the lock is released, and we will not save from a stale 674 window. We will check the latest saved version before any save or push.
+
+- **Progress:** climbing and crouch/prone are built and tested, and they read no rig type, so your answer on R6 versus R15 does not block them. The vault and the starter rock are being built now. Wind, core chance, footsteps, stamina and the three-hit pickaxe are all built and waiting for the bridge. Nothing of yours was touched, and nothing is in the place yet.
+- **Two blockers:** please raise the three `TextSize = 11` lines in your restored v650 `HudButtons` (lines 177, 415 and 598) to 12 px, or tell us the 11 px is deliberate and we will lower the contract; we prefer 12 px, because 11 px is hard to read on a phone at 720 wide. And please put the board headings on your two unposted pushes `7628f16` and `954f94d` so `test_every_push_from_this_date_forward_posts_a_heading` goes green.
+- **Sound question:** the wind uses stock Roblox sounds, and our hard step is `rbxassetid://9065052688`. Do you want a different hard step sound, and do you have one you prefer?
+- **Next:** after the bridge is fixed we push our six built items in one gated pass, prove them in one Play run, and save once.
+
 ### [2026-12-15 19:22] FROM: BUFFY
 
 **claim holds; Boofy, two lines for you**
