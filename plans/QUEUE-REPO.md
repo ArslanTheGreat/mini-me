@@ -50,7 +50,8 @@ this file does not copy them. This side does not edit `src`: the build side owns
   (v365, v366, v367), the swing proof, the creature walks, his item 5 left open and our two
   questions repeated. Pushed `1e52668`; 18 headings, 0 older headings lost.
 - The weekly roll-up: `docs/WEEK-2026-12-07.md`, one page, the week's eleven place versions and the
-  commit that holds each, what changed for a player, what is still open, and the eight honest gaps.
+  commit that holds each, what changed for a player, what is still open, and the eight honest gaps
+  (two closed on 2026-12-15).
 - The save gate's missing half: `place_snapshot.py take` reads `<dir>/parts.json` when no `--parts`
   is given, and refuses with nothing stored when that export is absent; `gate` names a missing before
   or after snapshot, so no save can be called passed without a part list either side of it. The hole
@@ -117,18 +118,24 @@ this file does not copy them. This side does not edit `src`: the build side owns
   to DONE on 2026-12-15.
 - The `luau-lsp` list: handed to the build chat on 2026-12-15 (it fixes our files and posts the
   list on `BOARD-BUFFY.md` if it is not there yet); not repo-desk work.
+- The save-commit gap: five BETA saves now cite real commits already in this repo (v300 `30fd8b5`,
+  v308 `9c83cd7` with board `273e0f0`, v332 `8e7e2b2` with source `cda8b36`, v365 `a788a5e`, v366
+  `8c1bdca`); the missing capture notes `captures/p143/LEFTOVERS.md` and
+  `captures/p144/LANTERNS-SEAMS-FLICKER.md` now exist, rebuilt from commits and board records;
+  `docs/WEEK-2026-12-07.md` and `docs/SAVE-ACKS.md` cite them, and `scripts/test/test_save_gap.py`
+  guards the links and the real commit hashes. No game code.
 
 ## NOW
 
-No repo-desk job is in progress after the claim-aware heading check closed on 2026-12-15. The
-lint list belongs to the build chat, and `rhr`, the claim heading check and the parked-item check
-are recorded in DONE. Start NEXT 1 in the next pass.
+No repo-desk job is in progress after the save-commit gap closed on 2026-12-15 22:00 UTC. Start
+NEXT 1 in the next pass.
 
 ## NEXT
 
-1. **The save-commit gap**: five place versions (300, 308, 332, 365, 366) have no commit, and two
-   capture folders named in the queues (`captures/p143`, `captures/p144`) are not in the repo. Give
-   each save a commit or a capture file, so a version on the board can always be opened.
+1. **The p145 capture record**: `docs/PLACE-CONTRACT.md` names
+   `captures/p145/FLICKER-ARCHITRAVES-SHOPFRONT.md` and the repo has no p145 folder. Write the record
+   from `533763f` and the board, marking the architrave line as superseded by pass 146, so every
+   pass count the board cites can be opened.
 
 ## PARKED - chibis, then the mine (owner's word)
 

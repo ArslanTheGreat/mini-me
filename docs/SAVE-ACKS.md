@@ -30,6 +30,11 @@ came from. Never invent a hash to fill the cell.
 | 2026-12-13 | BETA | v435 | `a0c95b3` | 123 of 123 | the first save after the full deploy gate: the air and 37 crowns are in the place |
 | 2026-12-13 | Hollow Lanterns W02 | v41 | `e685df8` | pass 153 | six ore nodes reachable, the same 4-stud creature rule |
 | 2026-12-13 | Lost Meridian W03 | v42 | `e685df8` | pass 153 | the same ore reach and the same 4-stud rule, proved in Play |
+| 2026-12-12 | BETA | v300 | `30fd8b5` | saved under lock (Pass 126); not published | the pickaxe swing on the grip weld; the same commit records `Saved BETA (TeamCreate version 300)` on `BOARD-BUFFY.md` |
+| 2026-12-12 | BETA | v308 | `9c83cd7` | saved in Studio (Pass 128); not published | HUD fixed and proved in Play: six buttons, tools swap, shop spends shards, a cut paid 18 shards; board record `273e0f0` states BETA is saved at version 308 |
+| 2026-12-12 | BETA | v332 | `8e7e2b2` | saved in Studio (Pass 132-135); not published | three of four walk blockers fixed in the place; board record gives clear height 8.00, portal step 0.30 and mouth headroom 7.35; source written back in `cda8b36` |
+| 2026-12-12 | BETA | v365 | `a788a5e` | snapshot gate passed three times (SAVE-LOCK note in `8c1bdca`); not published | NPC floor fix in the place: 6 of 9 people at gap 0.00, floors 0.03 and 6.00 measured; `People.luau` fix and `captures/p142` in `a788a5e`; board record `fc13c15` |
+| 2026-12-12 | BETA | v366 | `8c1bdca` | snapshot gate passed three times (SAVE-LOCK note); not published | 129 duplicate floor parts deleted from 43 stacks, duplicate count 0; recorded in the commit message and board record `fc13c15`; capture note `captures/p143/LEFTOVERS.md` |
 
 ## Earlier autosave: two scripts the build chat did not write
 

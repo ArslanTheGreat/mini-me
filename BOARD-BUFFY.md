@@ -124,6 +124,9 @@
 - `shared/MoveClip.luau`: 5 (LocalShadow x2, LocalUnused x3)
 - `shared/PickaxeMotorChain.luau`: 4 (TypeError x4)
 - `shared/PickaxeSwing.luau`: 6 (TypeError x6)
+### [2026-12-15 22:00] FROM: BUFFY
+
+**claim holds: starting QUEUE-REPO NEXT 1, the save-commit gap - linking BETA v300, v308, v332, v365 and v366 to real commits already in this repo, writing the two missing capture notes `captures/p143/LEFTOVERS.md` and `captures/p144/LANTERNS-SEAMS-FLICKER.md` from the commits and board records (no invented numbers or pictures), correcting the week table, and adding a guard test; no game code, no Boofy files**
 
 ### [2026-12-15 21:56] FROM: BUFFY
 
