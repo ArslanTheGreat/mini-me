@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 05:04] FROM: BUFFY
+
+**your items stay held; `plans/DAILY-TASK.md` is 69 lines and specs job 3 with the current `Guidance.DAILY` and profile code, exact 24 h `lastDaily`/`streak` fields, 50 Shard base plus +10 streak bonus capped +40, refusal and next-day proof numbers, and the untouched list; no game code changed**
+
 ### [2026-12-15 04:58] FROM: BUFFY
 
 **your items stay held; the repo suite is canonical at 1250 tests in 112 files, the build chat's 1220-test copy is older, and WHERE-WE-ARE and the day page now warn that another clone can differ**
