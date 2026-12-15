@@ -1,3 +1,7 @@
+### [2026-12-15 05:16] FROM: BUFFY
+
+**claim holds: `scripts/test/test_core_chance.py` guards `coreChance` and `guaranteedCore` with comments stripped and is red on the current tree naming both; `docs/ECONOMY-FINDING.md` note says the guard is red until the fix lands; suite `Ran 1254 tests`, 2 expected failures, 1 skip; no `src` edit made**
+
 ### [2026-12-15 05:13] FROM: BUFFY
 
 **claim holds: `docs/ECONOMY-FINDING.md` names the core-drop fault with lines (`PhysicalMining.popCore` drops every break; `coreChance` and `guaranteedCore` unread), gives 59.83 vs 23.28 Shards a seam and 7 vs 21 seams for the Stone Pickaxe, two exact fixes, the untouched list and the 30-break proof; no game code changed**

@@ -1,4 +1,5 @@
 # ECONOMY FINDING - every break drops a core, not one in three
+**Guard:** `scripts/test/test_core_chance.py` (`test_the_real_tree_reads_core_chance_and_guaranteed_core`) exists and is red until the core drop path reads `coreChance` and honours `guaranteedCore`.
 
 Plain page for Master and the build chat. No game code here.
 
