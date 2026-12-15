@@ -1,11 +1,12 @@
-# DAILY TASK - one seam task a day, 50 Shards plus a streak bonus
-**Verdict: too slow.** A week pays 50+60+70+80+90+90+90 = 530 Shards: Stone Pickaxe (250, 280 left), 120 short of Copper (650), and 0 Glimmer; 70 steady seams pay 4,188 Shards average (Gold 3,800), so dailies are behind mining. Change `dailyPay` from 50 to 70 (week 670, covers Copper's 650 Shards).
+# DAILY TASK - one seam task a day, 70 Shards plus a streak bonus
+Numbers source: `docs/ECONOMY-FINDING.md`.
+**Verdict: numbers hold at 70.** A week pays 70+80+90+100+110+110+110 = 670 Shards: Stone Pickaxe (250, 420 left), covers Copper (650, 20 left), and 0 Glimmer; 70 steady seams at the 1/3 core chance pay 1,629 Shards average (Iron 1,600), so dailies stay behind mining as a bonus.
 Spec for job 3 of `plans/NEXT-THREE.md`. No game code here; the build chat edits `src`.
 ## 1. What the player feels
 
-- One task a day: break 10 seams. It fits one short sitting and pays 50 Shards.
-- Streak is a bonus, not a punishment: day 1 pays 50; each earlier day adds +10, capped +40 (day 5+ pays 90).
-- A missed day resets only the bonus to day 1. The base 50 stays. The task never expires.
+- One task a day: break 10 seams. It fits one short sitting and pays 70 Shards.
+- Streak is a bonus, not a punishment: day 1 pays 70; each earlier day adds +10, capped +40 (day 5+ pays 110).
+- A missed day resets only the bonus to day 1. The base 70 stays. The task never expires.
 
 ## 2. What exists now
 
@@ -47,15 +48,14 @@ Spec for job 3 of `plans/NEXT-THREE.md`. No game code here; the build chat edits
 
 ## 3. Smallest ship that survives a rejoin
 
-- `src/shared/Config.luau` (`Config.economy`, near lines 188-191): add `dailyGoal = 10`, `dailyPay = 50`, `dailyPeriod = 86400`, `dailyStreakBonus = 10`, `dailyStreakCap = 4`.
+- `src/shared/Config.luau` (`Config.economy`, near lines 188-191): add `dailyGoal = 10`, `dailyPay = 70`, `dailyPeriod = 86400`, `dailyStreakBonus = 10`, `dailyStreakCap = 4`.
 - `src/server/Save.luau` (`blank()`, 75-87): add `lastDaily = 0`, `streak = 0`. Old saves get them through `hydrate` (100-101); claim sets `p.lastDaily = now` and `p.streak = prior + 1`, then calls `Save.save(player)` (215).
-- `src/server/Guidance.luau`: replace the three `DAILY` rows with `{ key = "seams", title = "BREAK 10 SEAMS TODAY", goal = 10, reward = 50, period = 86400 }`; remove `DAILY[2]`/`DAILY[3]` indexing in `creatureDown` (345-359) and `sweepCheck` (362-401). `publishDaily` (190-205) writes `Q_D1_*`, clears `Q_D2_*`/`Q_D3_*` to `""`, and changes line 226 to `One task, resets in 24 hours.` No HUD edit.
+- `src/server/Guidance.luau`: replace the three `DAILY` rows with `{ key = "seams", title = "BREAK 10 SEAMS TODAY", goal = 10, reward = 70, period = 86400 }`; remove `DAILY[2]`/`DAILY[3]` indexing in `creatureDown` (345-359) and `sweepCheck` (362-401). `publishDaily` (190-205) writes `Q_D1_*`, clears `Q_D2_*`/`Q_D3_*` to `""`, and changes line 226 to `One task, resets in 24 hours.` No HUD edit.
 - Reset is fixed 24 h (`86400` s) after `lastDaily`, not midnight UTC: window opens at `lastDaily + 86400`. Before then `publishDaily` shows `wordsLeft(lastDaily + 86400 - now)` (88-103), and breaking seams does not add progress.
 - Claim path: `seamBroke` (328-341) counts 10 seams while the window is open; `payDaily` (403-417) then calls `Guidance.claimDaily(player)`, which reads `Save.profile(player)`. If `lastDaily > 0 and now < lastDaily + 86400`: refuse, change no wallet or profile field, print `[Guide] <name> daily refused: resets in 23 h 59 min` (real `wordsLeft`).
-- If allowed: `prior = (lastDaily > 0 and now < lastDaily + 172800) and (p.streak or 0) or 0`; `bonus = 10 * math.min(prior, 4)`; pay `50 + bonus` via `Wallet.add(player, "shards", total, "guide daily")` (not `DeepWell.addDust`, so the Miner bonus cannot change the number); set `lastDaily = now`, `streak = prior + 1`; call `Save.save(player)`; mark `slot.paid = true`; print `[Guide] <name> daily paid <total> Shards (base 50 + streak <bonus>), streak <streak>, lastDaily <now>, Shards now <wallet>`.
-- Missed day: `now >= lastDaily + 172800` (48 h, one full window missed) sets `prior = 0`; the claim still pays 50 and sets `streak = 1`. No Shards are taken and the task stays open.
+- If allowed: `prior = (lastDaily > 0 and now < lastDaily + 172800) and (p.streak or 0) or 0`; `bonus = 10 * math.min(prior, 4)`; pay `70 + bonus` via `Wallet.add(player, "shards", total, "guide daily")` (not `DeepWell.addDust`, so the Miner bonus cannot change the number); set `lastDaily = now`, `streak = prior + 1`; call `Save.save(player)`; mark `slot.paid = true`; print `[Guide] <name> daily paid <total> Shards (base 70 + streak <bonus>), streak <streak>, lastDaily <now>, Shards now <wallet>`.
+- Missed day: `now >= lastDaily + 172800` (48 h, one full window missed) sets `prior = 0`; the claim still pays 70 and sets `streak = 1`. No Shards are taken and the task stays open.
 - `Claim.luau` offline trickle stays as is: `Claim.OFFLINE_CAP` 8 h at 12 Shards a minute, `Claim_Pending` (25, 567-612). No new popup or HUD.
-
 ## 4. What not to touch
 
 - Locked movement (BETA v635): `MovePose`, `MovePoseRunner`, `Locomotion`, walk 18 / sprint 26, walk clip, `turnAlign`, `walkReverse`; leave `docs/BASELINE-MOVEMENT.md` and `scripts/test/test_backward_walk.py` as they are.
@@ -65,5 +65,5 @@ Spec for job 3 of `plans/NEXT-THREE.md`. No game code here; the build chat edits
 ## 5. Proof
 
 - Same-day second claim: call `Guidance.claimDaily(player)` again 60 s after the first claim. Print: `W_Shards <B> -> <B>`, `lastDaily <T> -> <T>`, `streak <S> -> <S>`, `[Guide] <name> daily refused: resets in 23 h 59 min`.
-- Next-day claim: at `T + 86400` (set `lastDaily = T - 86400` for the test), break 10 seams and claim. Print: `W_Shards <N> -> <N + 60>`, `lastDaily <T> -> <T + 86400>`, `streak 1 -> 2`, `[Guide] <name> daily paid 60 Shards (base 50 + streak 10), streak 2, lastDaily <T + 86400>, Shards now <N + 60>`.
+- Next-day claim: at `T + 86400` (set `lastDaily = T - 86400` for the test), break 10 seams and claim. Print: `W_Shards <N> -> <N + 80>`, `lastDaily <T> -> <T + 86400>`, `streak 1 -> 2`, `[Guide] <name> daily paid 80 Shards (base 70 + streak 10), streak 2, lastDaily <T + 86400>, Shards now <N + 80>`.
 - One portrait frame on a returning test account: claim shelf collected (`Claim_Pending N -> 0`, wallet up by N), daily row `BREAK 10 SEAMS TODAY 10/10` paid with `resets in 24 h`, and console prints `lastDaily` and `streak` before and after.

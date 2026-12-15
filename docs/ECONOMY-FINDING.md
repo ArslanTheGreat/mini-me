@@ -25,7 +25,7 @@ Plain page for Master and the build chat. No game code here.
 
 - **Fix A - read the chance and the guarantee.** In `popCore` (`PhysicalMining.luau:554`), before line 572, read `local kind = seam:GetAttribute("Kind")` and `local def = kind and Config.nodes[kind] or nil`; add `if not (def and def.guaranteedCore) and math.random() >= Config.coreChance then return end` (no core, no `CorePop` event, no print). Keep `Config.coreChance = 1 / 3` and `guaranteedCore = true`. After: **23.28 Shards a seam**; a normal seam drops **1 core in 3**; the tutorial rock still drops **1 core every break**; Stone Pickaxe takes **21 seams** average.
 - **Fix B - delete the dead keys.** If Master prefers cores on every break, delete `Config.coreChance = 1 / 3` (`Config.luau:18`), delete `guaranteedCore = true` (`Config.luau:22`), and delete the unused `Mining.coreRoll` (`Mining.luau:35-37`). After: numbers stay as now, **59.83 Shards a seam**, **30 cores per 30 breaks**, Stone Pickaxe **7 seams**.
-- **Pick: Fix A.** The drop contract says a core in 1 seam in 3 (`docs/MODULE-CONTRACT.md:125-127`), and the 1/3 chance makes the Stone Pickaxe a real reward at 21 seams, not a 7-seam giveaway; the guaranteed tutorial core protects the first rock.
+- **Pick: Fix A.** Master said "do what u think" on 2026-12-15. The drop contract says a core in 1 seam in 3 (`docs/MODULE-CONTRACT.md:125-127`), and the 1/3 chance makes the Stone Pickaxe a real reward at 21 seams, not a 7-seam giveaway; the guaranteed tutorial core protects the first rock.
 
 ## 4. What it does not touch
 
@@ -40,4 +40,4 @@ Plain page for Master and the build chat. No game code here.
 
 - **Now, 30 normal seam breaks:** print `cores=30`, `base=150`, `core cut ~1,644.8`, `total ~1,794.8 Shards` (average; plus 90 Glimmer if all dark seam cores).
 - **Fix A, 30 normal seam breaks:** print actual `cores` (expect **10**) and `total` (expect **698.3 Shards**: 150 base + 548.3 core cut). Also break the tutorial rock once: print `cores=1`, `grade=I`.
-- A new player now gets a core on every break and the Stone Pickaxe in about 7 seams; with Fix A a core is a find, the pick takes about 21 seams, and the first rock still gives 10 Shards and one core.
+- A new player now gets a core on every break and the Stone Pickaxe in about 7 seams; with Fix A a core is a find, the pick takes about 21 seams, and the first step still pays 50 Shards while the rock gives one core.

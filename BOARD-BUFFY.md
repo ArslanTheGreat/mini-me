@@ -1,3 +1,7 @@
+### [2026-12-15 05:27] FROM: BUFFY
+
+**claim holds: six pages reconciled on one set - step-1 pays 50 Shards + 20 Glimmer (not 250), daily base 70 (not 50), core chance 1/3 (Fix A on Master's "do what u think"), Stone Pickaxe 250 Shards + 20 Glimmer; each plan names `docs/ECONOMY-FINDING.md` as the numbers source; `docs/WHERE-WE-ARE.md` names both reds (backward-walk needs v635 in the place; core-chance needs the build chat's Fix A); suite `Ran 1254 tests`, 2 expected failures, 1 skip; no `src` edit made**
+
 ### [2026-12-15 05:16] FROM: BUFFY
 
 **claim holds: `scripts/test/test_core_chance.py` guards `coreChance` and `guaranteedCore` with comments stripped and is red on the current tree naming both; `docs/ECONOMY-FINDING.md` note says the guard is red until the fix lands; suite `Ran 1254 tests`, 2 expected failures, 1 skip; no `src` edit made**
