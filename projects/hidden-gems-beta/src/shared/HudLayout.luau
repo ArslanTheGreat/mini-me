@@ -1,26 +1,13 @@
---!strict
--- ReplicatedStorage/Shared/HudLayout
--- Every HUD position on Hidden Gems comes from here, so a phone and a tablet lay out from the same
--- numbers. The rules this file enforces, from Master and Pyro's agreements:
---   * ONE row in the bottom bar, laid out by shares of the SHORT edge of the screen, never by a fixed
---     pixel offset. That is what stops SHOP landing on tool 3 and SET on the end of the bar.
---   * every button at least 44 px on its short side (the accessibility floor), and a UITextSizeConstraint
---     belongs on every label, so text can never grow a button past its slot.
---   * the middle of the screen stays clear: no banner, no pill, no tag in the centre.
---   * cards keep a margin from the screen edge and a gap between themselves, so two never touch or clip.
---
--- No Roblox API is used, so `scripts/measure_hud.luau` can run this exact file headless and print the
--- real numbers at three screen sizes. A rectangle is `{ x, y, w, h }` in pixels, top-left origin.
-
+--!nonstrict
 local HudLayout = {}
 
 HudLayout.MIN_TOUCH = 44 -- px, the short side of any touch target
-HudLayout.MAX_BUTTON = 92 -- px, so a tablet button does not become a slab
+HudLayout.MAX_BUTTON = 56 -- px, so a tablet button does not become a slab
 HudLayout.MARGIN = 12 -- px from any screen edge
 HudLayout.GAP_MIN = 6
 HudLayout.GAP_MAX = 12
 HudLayout.BAR_SHARE = 0.96 -- the row uses the width up to this share, margins first
-HudLayout.TOP_HEIGHT = 52
+HudLayout.TOP_HEIGHT = 28
 HudLayout.BANNER_HEIGHT = 34
 -- The card is 72 x 130 px at 320 px wide, with 6 px of inner padding and 6 px between cards
 -- (docs/CARD-UI-SPEC.md). The top 60 x 56 is her art and the footer under it is three rows: her name (two
@@ -59,8 +46,9 @@ function HudLayout.cardColumns(width: number): number
 	return 2
 end
 
--- the six bottom buttons, in the order Pyro agreed
-HudLayout.BUTTONS = { "BAG", "GEMS", "PARTY", "MAP", "SHOP", "SET" }
+-- the six bottom buttons, in the order Pyro agreed. Pass 169: MAP became RIDE, because the map is not built
+-- and a bought mount needs a button a thumb reaches. The row keeps six, so every button stays 44 px.
+HudLayout.BUTTONS = { "BAG", "GEMS", "PARTY", "RIDE", "SHOP", "SET" }
 
 type Rect = { x: number, y: number, w: number, h: number }
 
@@ -152,43 +140,251 @@ function HudLayout.displayName(instanceName: string?): string
 	return string.upper(string.sub(text, 1, 1)) .. string.sub(text, 2)
 end
 
--- One row, centred, sized by shares of the short edge. Returns the button side, the gap, the row rect
--- and one rect per button. At 320 px wide the side lands on 44 px and the row still fits; the gap gives
--- way before the button does.
+-- Pixel geometry shared by the HUD, inventory and Studio regression test.
+HudLayout.SafeTop = 40
+HudLayout.CoreTop = 64
+HudLayout.MenuWidth = 208
+HudLayout.MenuHeight = 58
+HudLayout.StripGap = 2
+HudLayout.InlineTag = 6
+HudLayout.HistoryGap = 2
+HudLayout.MineWidth = 54
+HudLayout.MineHeight = 44
+HudLayout.StickRatio = .5
+HudLayout.QuestMax = 150
+HudLayout.NoticeMin = 54
+HudLayout.Edge = 6
+HudLayout.Font = 11
+HudLayout.Line = 14
+HudLayout.NoticeSeconds = .8
+HudLayout.NoticeShrink = .3
+HudLayout.NoticeFont = 16
+HudLayout.NoticeRows = 2
+HudLayout.NoticeRowHeight = 13
+HudLayout.NoticeRise = .32
+HudLayout.NoticeLand = .88
+HudLayout.NoticeClearance = 1
+HudLayout.NoticeCrossFont = 12
+HudLayout.NoticeInset = 2
+HudLayout.NoticeLayer = 6
+HudLayout.NoticeHeight = 24
+HudLayout.QuestHeight = 54
+HudLayout.QuestShare = .44
+HudLayout.ClearShare = .60
+HudLayout.Coverage = .25
+HudLayout.MaxStrip = 378
+HudLayout.HealthWidth = 52
+HudLayout.FinalWidth = 44
+HudLayout.ChipMax = 96
+-- Pass 200: the three quiet corner groups the owner marked on his phone.
+--   Top left: the currency strip. Four slots, 52 x 24 each, 4 px apart, two short rows.
+--   Top centre: NEXT, one 28 px line, at most 55% of the width.
+--   Top right: FINAL and PICK, 44 x 44 each, 6 px apart, pinned 12 px from the right edge.
+-- CoreUISafeInsets puts our origin under the Roblox top bar, so TopPad is measured from under the
+-- bar. CoreBar is that bar's height on a phone, for a ScreenGui that still ignores it.
+HudLayout.TopPad = 8
+HudLayout.ChipW = 52
+HudLayout.ChipH = 24
+HudLayout.ChipGap = 4
+HudLayout.ChipCols = 2
+HudLayout.ChipSlots = 4
+HudLayout.ControlSize = 44
+HudLayout.ControlGap = 6
+HudLayout.ControlEdge = 12
+HudLayout.StripShare = .55
+HudLayout.StripClear = 6
+HudLayout.CoreBar = 36
+HudLayout.Icon = 14
+HudLayout.Radius = 8
+HudLayout.CrestRange = 16
+HudLayout.ScanInterval = .5
+HudLayout.Outline = 1
+HudLayout.FaceScale = .75
+HudLayout.GuideLine = 44
+HudLayout.HeadHeight = 40
+HudLayout.BagHeight = 104
+HudLayout.InventoryColumns = 2
+HudLayout.FloatingCards = false
+HudLayout.WellHeader = 55
+HudLayout.WellText = 11
+HudLayout.WellSlot = 84
+HudLayout.ButtonIcon = 26
+HudLayout.IconTop = 2
+HudLayout.BadgeTop = 5
+HudLayout.BadgeHeight = 18
+HudLayout.LabelPad = 6
+HudLayout.LabelBottom = 15
+HudLayout.KeyRadius = 12
+HudLayout.PulseTime = .1
+HudLayout.TagSize = 10
+HudLayout.TagCount = 10
+HudLayout.TagGap = 6
+HudLayout.Units = {"","K","M","B","T","Q"}
 function HudLayout.bottomBar(vp, count: number?)
-	local n = math.max(1, count or #HudLayout.BUTTONS)
-	local short = vp.short
-	local gap = math.clamp(short * 0.02, HudLayout.GAP_MIN, HudLayout.GAP_MAX)
-	local margin = math.max(HudLayout.MARGIN, short * 0.02)
-	local available = math.min(vp.w * HudLayout.BAR_SHARE, vp.w - margin * 2)
-	local side = (available - gap * (n - 1)) / n
-	side = math.min(side, HudLayout.MAX_BUTTON, short * 0.26)
-	if side < HudLayout.MIN_TOUCH then
-		-- give the gap back first: one row beats a 44 px floor broken silently
-		gap = HudLayout.GAP_MIN
-		side = (available - gap * (n - 1)) / n
-	end
-	local rowW = side * n + gap * (n - 1)
-	local rowX = (vp.w - rowW) / 2
-	local rowY = vp.h - margin - side
-	local rects: { Rect } = {}
-	for i = 1, n do
-		rects[i] = rect(rowX + (i - 1) * (side + gap), rowY, side, side)
-	end
-	return {
-		side = side,
-		gap = gap,
-		row = rect(rowX, rowY, rowW, side),
-		buttons = rects,
-		shortSide = side, -- the short side of a square button
-	}
+	local n = count or #HudLayout.BUTTONS
+	local gap, h = HudLayout.GAP_MIN, HudLayout.MIN_TOUCH
+	local w = math.clamp(math.floor((vp.w - 2*HudLayout.Edge - (n-1)*gap)/n),h,HudLayout.MAX_BUTTON)
+	local width = n*w+(n-1)*gap
+	local x,y = math.floor((vp.w-width)/2), vp.h-HudLayout.Edge-h
+	local buttons = {}
+	for i=1,n do buttons[i]=rect(x+(i-1)*(w+gap),y,w,h) end
+	return {row=rect(x,y,width,h),buttons=buttons,side=h,shortSide=h,gap=gap}
 end
 
--- The top strip: NEXT, the pick chip. Pyro: this one is fine, so nothing moves it but the safe margin.
+function HudLayout.plan(vp,topInset)
+	local H = HudLayout
+	local e,g,t = H.Edge,H.GAP_MIN,H.MIN_TOUCH
+	-- the bottom container keeps its proved width
+	local w = math.max(2*t+2*g+H.FinalWidth,math.min(vp.w-2*e,H.MaxStrip))
+	local base = (tonumber(topInset) or 0) + H.TopPad
+	-- top left: the currency strip, one tight group 12 px in and 8 px under the bar
+	local rows = math.ceil(H.ChipSlots/H.ChipCols)
+	local resources = rect(H.ControlEdge,base,
+		H.ChipCols*H.ChipW+(H.ChipCols-1)*H.ChipGap,
+		rows*H.ChipH+(rows-1)*H.ChipGap)
+	local chips = {}
+	for n = 1,H.ChipSlots do
+		local dx,dy = H.chipSlot(n)
+		chips[n] = rect(resources.x+dx,resources.y+dy,H.ChipW,H.ChipH)
+	end
+	-- top right: FINAL then PICK, one row, pinned to the right edge
+	local controlsW = H.FinalWidth+H.ControlGap+H.ControlSize
+	local final = rect(vp.w-H.ControlEdge-controlsW,base,H.FinalWidth,H.ControlSize)
+	local pick = rect(final.x+H.FinalWidth+H.ControlGap,base,H.ControlSize,H.ControlSize)
+	-- top centre: NEXT, one line, centred on the screen, never touching either group
+	local left = resources.x+resources.w+H.StripClear
+	local right = final.x-H.StripClear
+	local span = math.max(0,right-left)
+	local stripW = math.min(math.floor(vp.w*H.StripShare),span)
+	local top = rect(math.clamp(math.floor((vp.w-stripW)/2),left,math.max(left,right-stripW)),base,stripW,H.TOP_HEIGHT)
+	-- the bottom band, unchanged
+	local bar = H.bottomBar(vp)
+	local x = math.floor((vp.w-w)/2)
+	local qx = x+t+g
+	local baseY = bar.row.y-g
+	local stick=rect(x,baseY-t,t,t)
+	local quest = rect(qx,baseY-H.QuestHeight,math.min(H.QuestMax,math.floor(w*H.QuestShare),w-3*t-4*g-H.NoticeMin),H.QuestHeight)
+	local guide = rect(qx+quest.w+g,baseY-t,t,t)
+	local nx = guide.x+t+g
+	local jump=rect(x+w-t,baseY-t,t,t)
+	local notice = rect(nx,baseY-H.NoticeHeight,jump.x-g-nx,H.NoticeHeight)
+	local bag = rect(qx,vp.h-e-H.BagHeight,w-2*(t+g),H.BagHeight)
+	local mine=rect(nx,baseY-H.MineHeight,H.MineWidth,H.MineHeight)
+	local above=guide.y-H.NoticeRowHeight-H.NoticeClearance-g-H.MineHeight
+	local shared=above<vp.h*(1+H.ClearShare)/2
+	if not shared then mine.y=above end
+	local header=rect(x,base+H.TOP_HEIGHT+H.StripGap,w,H.HeadHeight)
+	return {top=top,inline=false,mine=mine,shared=shared,pick=pick,final=final,health=chips[4],
+		resources=resources,chips=chips,quest=quest,guide=guide,stick=stick,jump=jump,notice=notice,
+		bar=bar,bag=bag,header=header,menu=rect(0,0,0,0),base=base,w=vp.w,h=vp.h}
+end
+function HudLayout.tag(p,index)
+	local H=HudLayout
+	return rect(p.top.x+H.Edge+index*(H.TagSize+H.TagGap),p.top.y+p.top.h+H.TagGap,H.TagSize,H.TagSize)
+end
+
+function HudLayout.historyRow(q,index)
+	local H=HudLayout
+	return rect(q.x+H.QuestInset,q.y+(index-1)*H.NoticeRowHeight,q.w-2*H.QuestInset,H.NoticeRowHeight)
+end
+
+function HudLayout.noticeText(message,width,px)
+	local function fits(text)
+		return game.TextService:GetTextSize(text,px,Enum.Font.BuilderSansBold,Vector2.new(math.huge,math.huge)).X<=width
+	end
+	local text=message:gsub("%s+"," ")
+	local first=text:match("^(%S+)%s+.-·") or text:match("^(%S+)%s+.- %- ")
+	if first and fits(first) then return first end
+	if fits(text) then return text end
+	local short=text:gsub("^No pickaxe equipped$","No pickaxe")
+	if not fits(short) then short=short:gsub("^No pickaxe$","No pick") end
+	short=short:gsub("(%d) Shards","%1 ◆"):gsub("^Purchased ","Bought ")
+	if fits(short) then return short end
+	local amount=short:match("%+[%d,]+%s*◆") or short:match("%+[%d,]+")
+	if amount and fits(amount) then return amount end
+	if short:match("^Bought ") and fits("Bought") then return "Bought" end
+	for word in short:gmatch("%S+") do
+		if word:match("%w") and fits(word) then return word end
+	end
+	return "Info"
+end
+
+-- The guide sits between the two endpoints. Rise inside the notice lane,
+-- cross above the guide, then settle into the vacant first history row.
+function HudLayout.noticeFrame(p, progress, docked)
+	local H = HudLayout
+	local from, card = p.notice, p.quest
+	local function ease(a,b)
+		local u = math.clamp((progress-a)/(b-a),0,1)
+		return u*u*(3-2*u)
+	end
+	local up = ease(0,H.NoticeRise)
+	local across = ease(H.NoticeRise,H.NoticeLand)
+	local down = ease(H.NoticeLand,1)
+	local scale = (H.NoticeFont+(H.NoticeCrossFont-H.NoticeFont)*up+(H.Font-H.NoticeCrossFont)*across)/H.NoticeFont
+	local width = from.w*scale
+	local height = from.h+(H.NoticeRowHeight-from.h)*up
+	if docked then
+		-- The ore control owns the free slot on short phones. Use the two
+		-- history rows as one origin until the new line has shrunk to fit.
+		local cx=card.x+card.w/2
+		local x=cx+(1-across)*(card.w-2*H.QuestInset-from.w)/2
+		return rect(x-width/2,card.y,width,height),scale
+	end
+	local x = from.x+from.w/2
+	local crest = p.guide.y-H.NoticeRowHeight-H.NoticeClearance
+	local y = from.y+(crest-from.y)*up+(card.y-crest)*down
+	return rect(x+(card.x+card.w/2-x)*across-width/2,y,width,height),scale
+end
+
 function HudLayout.topBar(vp)
-	local margin = HudLayout.MARGIN
-	local height = if vp.short < 420 then 44 else HudLayout.TOP_HEIGHT
-	return rect(margin, margin, vp.w - margin * 2, height)
+	return HudLayout.plan(vp).top
+end
+function HudLayout.place(obj,r)
+	obj.AnchorPoint=Vector2.zero
+	obj.Position=UDim2.fromOffset(r.x,r.y)
+	obj.Size=UDim2.fromOffset(r.w,r.h)
+end
+
+-- Pass 200: corner groups are pinned with an AnchorPoint, so a tablet or a tall phone keeps them in
+-- their corner. The left group measures from the left edge, the right group from the right edge, and
+-- the objective strip from its own centre.
+function HudLayout.pinLeft(obj,r)
+	obj.AnchorPoint=Vector2.new(0,0)
+	obj.Position=UDim2.fromOffset(r.x,r.y)
+	obj.Size=UDim2.fromOffset(r.w,r.h)
+end
+function HudLayout.pinRight(obj,r,width)
+	obj.AnchorPoint=Vector2.new(1,0)
+	obj.Position=UDim2.new(1,-(width-(r.x+r.w)),0,r.y)
+	obj.Size=UDim2.fromOffset(r.w,r.h)
+end
+function HudLayout.pinCentre(obj,r)
+	obj.AnchorPoint=Vector2.new(.5,0)
+	obj.Position=UDim2.fromOffset(r.x+r.w/2,r.y)
+	obj.Size=UDim2.fromOffset(r.w,r.h)
+end
+
+-- The offset of one currency chip inside the top-left group, in slots of ChipW x ChipH.
+function HudLayout.chipSlot(index)
+	local H=HudLayout
+	local col=(index-1)%H.ChipCols
+	local row=math.floor((index-1)/H.ChipCols)
+	return col*(H.ChipW+H.ChipGap),row*(H.ChipH+H.ChipGap)
+end
+function HudLayout.bind(gui,draw)
+	-- Pass 200: CoreUISafeInsets, so nothing ever slides under the Roblox top bar or a notch. With
+	-- IgnoreGuiInset off, y = 0 is the first clear row under that bar.
+	gui.IgnoreGuiInset=false
+	gui.ScreenInsets=Enum.ScreenInsets.CoreUISafeInsets
+	local service=game:GetService("GuiService")
+	local function update()
+		draw(HudLayout.plan(HudLayout.viewport(gui.AbsoluteSize.X,gui.AbsoluteSize.Y)))
+	end
+	local signal=service:GetPropertyChangedSignal("TopbarInset"):Connect(update)
+	gui.Destroying:Connect(function() signal:Disconnect() end)
+	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(update)
+	update()
 end
 
 -- The red banner used to float mid-screen. It now hangs off the bottom edge of the top bar, never wider
@@ -354,4 +550,16 @@ function HudLayout.clampTag(vp, x: number, y: number, tagW: number, tagH: number
 	return r
 end
 
+HudLayout.Radix=1000
+HudLayout.Precision=10
+HudLayout.Flash=.25
+HudLayout.Refresh=2
+HudLayout.StatusWidth=48
+HudLayout.QuestInset=4
+HudLayout.QuestTitle=16
+HudLayout.QuestBody=22
+HudLayout.CardHeight=106
+HudLayout.PillY=56
+HudLayout.PanelHeight=292
+HudLayout.JumpGap=6
 return HudLayout
