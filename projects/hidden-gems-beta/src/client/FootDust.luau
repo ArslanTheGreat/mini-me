@@ -43,6 +43,12 @@ FootDust.CONFIG = {
 	walkSpeed = 18,
 	sprintSpeed = 26,
 	quietSpeed = 0.8,
+	-- A step only while really walking. Half the walk speed ignores a small drift or a creep, so nothing
+	-- fires at rest or while pushed a little; the phase also resets there so no stale contact can land.
+	minStepSpeed = 9.0,
+	-- The stock GMod step assets are long multi-step clips (about 6 s). One contact plays only this short
+	-- slice and stops it, and the next contact or standing still stops it sooner if needed.
+	soundSeconds = 0.22,
 	-- the soft step pass 276 used: grass, leafy grass and soft ground keep this sound unchanged.
 	-- One Sound is reused; the pitch cycles so it does not machine-gun.
 	soundId = "rbxassetid://9064714296",
@@ -96,6 +102,14 @@ FootDust.CONFIG = {
 
 local CONFIG = FootDust.CONFIG
 
+-- A real step only when the player is on the floor and actually moving above the walk threshold.
+local function canStep(speed: number, grounded: boolean): boolean
+	if not grounded then
+		return false
+	end
+	return (tonumber(speed) or 0) >= CONFIG.minStepSpeed
+end
+
 -- PASS 328: THE INDENTATION AND THE CHUNKS. The old big dark CrackedLava disc is gone. The pooled slot
 -- is now a small, almost-clear earth-tinted disc with a soft smoke Decal tinted dark earth, so it reads as
 -- pushed-in ground rather than a hole or a black disc. A separate fixed pool of small Slate rock chunks is
@@ -145,7 +159,7 @@ local craterFolder, craterAt, chunkAt = nil, 0, 0
 local craterSlots, craterDecals, craterTweens, craterTokens = {}, {}, {}, {}
 local chunkSlots, chunkStates = {}, {}
 local counts = { steps = 0, hardSteps = 0, softSteps = 0, landings = 0, emits = 0, craters = 0, craterActive = 0, chunks = 0, chunkActive = 0 }
-local state = { clock = 0, phase = 0, pitch = 0, airPeak = nil, airTime = 0, wasAir = false, humanoid = nil, spawnedAt = 0 }
+local state = { clock = 0, phase = 0, pitch = 0, airPeak = nil, airTime = 0, wasAir = false, humanoid = nil, spawnedAt = 0, soundToken = 0, protectUntil = 0 }
 
 local function num(min: number, max: number): NumberRange
 	return NumberRange.new(min, max)
@@ -229,6 +243,8 @@ local function build(): boolean
 	sound.SoundId = CONFIG.soundId
 	sound.Volume = CONFIG.soundVolume
 	sound.RollOffMaxDistance = CONFIG.soundRollOff
+	sound.Looped = false
+	sound.PlayOnRemove = false
 	sound.Parent = host
 
 	-- PASS 332: the second pooled Sound is the hard-ground clip-clop. No Sound is made per step.
@@ -237,6 +253,8 @@ local function build(): boolean
 	hardSound.SoundId = CONFIG.hardSoundId
 	hardSound.Volume = CONFIG.hardSoundVolume
 	hardSound.RollOffMaxDistance = CONFIG.soundRollOff
+	hardSound.Looped = false
+	hardSound.PlayOnRemove = false
 	hardSound.Parent = host
 
 	folder:SetAttribute("Slots", 1)
@@ -245,6 +263,8 @@ local function build(): boolean
 	folder:SetAttribute("Sounds", 2)
 	folder:SetAttribute("SoftSoundId", CONFIG.soundId)
 	folder:SetAttribute("HardSoundId", CONFIG.hardSoundId)
+	folder:SetAttribute("SoundSeconds", CONFIG.soundSeconds)
+	folder:SetAttribute("MinStepSpeed", CONFIG.minStepSpeed)
 	folder:SetAttribute("ContactWalk", string.format("%.4f", (CONFIG.walk.contacts[2] - CONFIG.walk.contacts[1]) / CONFIG.fps))
 	folder:SetAttribute("ContactSprint", string.format("%.4f", (CONFIG.sprint.contacts[2] - CONFIG.sprint.contacts[1]) / CONFIG.fps))
 
@@ -359,16 +379,37 @@ local function footAt(character, root, side): (Vector3, string)
 	return root.Position - Vector3.new(0, 3.0, 0), "root"
 end
 
+local function stopStepSounds(): ()
+	state.soundToken += 1
+	if sound and sound.IsPlaying then
+		sound:Stop()
+	end
+	if hardSound and hardSound.IsPlaying then
+		hardSound:Stop()
+	end
+	if folder then
+		folder:SetAttribute("SoundPlaying", false)
+	end
+end
+
 local function playStep(hard: boolean): ()
 	local chosen = if hard and hardSound then hardSound else sound
 	if not chosen then
 		return
 	end
+	-- One contact, one short sound: cut any previous slice and cut this one at the window end.
+	stopStepSounds()
+	local token = state.soundToken
 	local pitches = if chosen == hardSound then CONFIG.hardPitch else CONFIG.soundPitch
 	state.pitch = state.pitch % #pitches + 1
 	chosen.PlaybackSpeed = pitches[state.pitch]
 	chosen.TimePosition = 0
 	chosen:Play()
+	task.delay(CONFIG.soundSeconds, function()
+		if state.soundToken == token and chosen.IsPlaying then
+			chosen:Stop()
+		end
+	end)
 	if chosen == hardSound then
 		counts.hardSteps += 1
 	else
@@ -379,6 +420,7 @@ local function playStep(hard: boolean): ()
 		folder:SetAttribute("SoundPlaying", chosen.IsPlaying)
 		folder:SetAttribute("LastSound", if chosen == hardSound then "hard" else "soft")
 		folder:SetAttribute("LastPitch", chosen.PlaybackSpeed)
+		folder:SetAttribute("LastSoundSeconds", CONFIG.soundSeconds)
 		folder:SetAttribute("HardSteps", counts.hardSteps)
 		folder:SetAttribute("SoftSteps", counts.softSteps)
 	end
@@ -661,6 +703,7 @@ local function landed(fallHeight: number, position: Vector3?, normal: Vector3?, 
 	local speedMin = CONFIG.landSpeed[1]
 	local speedMax = CONFIG.landSpeed[1] + (CONFIG.landSpeed[2] - CONFIG.landSpeed[1]) * k
 	puff(at, count, sizeMin, sizeMax, lifeMin, lifeMax, speedMin, speedMax)
+	state.protectUntil = os.clock() + CONFIG.soundSeconds
 	playStep(hard)
 	counts.landings += 1
 	if folder then
@@ -711,6 +754,7 @@ local function step(dt: number): ()
 	if humanoid.Health <= 0 then
 		state.clock = 0
 		resetAir()
+		stopStepSounds()
 		return
 	end
 	local hstate = humanoid:GetState()
@@ -728,6 +772,7 @@ local function step(dt: number): ()
 		state.wasAir = true
 		state.clock = 0
 		state.phase = 0
+		stopStepSounds()
 		return
 	end
 
@@ -743,9 +788,13 @@ local function step(dt: number): ()
 
 	local velocity = root.AssemblyLinearVelocity
 	local speed = (velocity * Vector3.new(1, 0, 1)).Magnitude
-	if not grounded or speed <= CONFIG.quietSpeed then
+	if not grounded or not canStep(speed, grounded) then
 		state.clock = 0
 		state.phase = 0
+		-- Do not cut a landing sound that just started this frame; it has its own short window.
+		if os.clock() >= (state.protectUntil or 0) then
+			stopStepSounds()
+		end
 		return
 	end
 	-- PASS 332: advance the gait phase and fire only when it crosses a contact frame. Walk is 0.8 s a cycle

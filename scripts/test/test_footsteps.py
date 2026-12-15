@@ -292,6 +292,65 @@ print("FOOT CONTACT OK")
         self.assertIn("counts.hardSteps += 1", self.code)
         self.assertIn("counts.softSteps += 1", self.code)
 
+    def test_standing_still_triggers_no_step_and_each_contact_is_one_short_sound(self) -> None:
+        # Standing still or drifting below the walk threshold resets the gait and silences both sounds,
+        # so no contact can fire and no long clip keeps playing after the player stops.
+        self.assertIn("local function canStep(speed: number, grounded: boolean): boolean", self.code)
+        self.assertIn("return (tonumber(speed) or 0) >= CONFIG.minStepSpeed", self.code)
+        min_speed = number(self.config, "minStepSpeed")
+        self.assertGreater(min_speed, number(self.config, "quietSpeed"), "a small drift must not step")
+        self.assertLess(min_speed, number(self.config, "walkSpeed"), "a real walk still steps")
+        step_fn = local_function(self.code, "step")
+        gate = "if not grounded or not canStep(speed, grounded) then"
+        self.assertIn(gate, step_fn)
+        quiet = step_fn[step_fn.index(gate):]
+        quiet = quiet[:quiet.index("\n\tend")]
+        self.assertIn("state.phase = 0", quiet, "a stopped player keeps a stale contact phase")
+        self.assertIn("stopStepSounds()", quiet, "a stopped player leaves the sound running")
+
+        # One contact plays at most one short sound: the two long GMod step clips are cut to a short
+        # window, never looped, and stopped before the next contact or when movement stops.
+        window = number(self.config, "soundSeconds")
+        self.assertGreater(window, 0.0)
+        self.assertLessEqual(window, 0.28, "the window must end before the 0.300 s sprint contact")
+        self.assertIn("sound.Looped = false", self.code)
+        self.assertIn("hardSound.Looped = false", self.code)
+        on_step = local_function(self.code, "onStep")
+        self.assertEqual(1, on_step.count("playStep(hard)"), "one contact played more than one sound")
+        play = local_function(self.code, "playStep")
+        self.assertEqual(1, play.count(":Play()"), "one contact must start only one sound")
+        self.assertIn("stopStepSounds()", play, "a new contact does not stop the previous step")
+        self.assertIn("task.delay(CONFIG.soundSeconds", play,
+                      "the long stock clip is not cut to a short window")
+        self.assertIn("chosen:Stop()", play, "the long stock clip is never stopped")
+        self.assertLess(play.index("stopStepSounds()"), play.index(":Play()"),
+                        "the previous sound must stop before the new sound plays")
+        self.assertIn('folder:SetAttribute("SoundSeconds", CONFIG.soundSeconds)', self.code)
+        self.assertIn('folder:SetAttribute("MinStepSpeed", CONFIG.minStepSpeed)', self.code)
+
+        # The real canStep helper: standing still, a small drift and the air all return false.
+        binary = luau_binary()
+        if binary:
+            spec = f"""-- test_footsteps: standing still, drift and air never step.
+local CONFIG = {{ minStepSpeed = {min_speed} }}
+{local_function(self.code, "canStep")}
+
+assert(canStep(0.0, true) == false, "standing still must not step")
+assert(canStep({number(self.config, "quietSpeed")}, true) == false, "quiet drift must not step")
+assert(canStep({min_speed - 0.01}, true) == false, "below walk threshold must not step")
+assert(canStep(18.0, true) == true, "a real walk steps")
+assert(canStep(26.0, true) == true, "a real sprint steps")
+assert(canStep(18.0, false) == false, "the air must not step")
+print("FOOT SOUND GATE OK")
+"""
+            with tempfile.TemporaryDirectory() as folder:
+                path = pathlib.Path(folder) / "foot_gate.spec.luau"
+                path.write_text(spec, encoding="utf-8")
+                run = subprocess.run([binary, str(path)], cwd=folder, capture_output=True, text=True, timeout=30)
+            out = (run.stdout + run.stderr).strip()
+            self.assertEqual(0, run.returncode, out)
+            self.assertIn("FOOT SOUND GATE OK", out)
+
 
 if __name__ == "__main__":
     unittest.main()
