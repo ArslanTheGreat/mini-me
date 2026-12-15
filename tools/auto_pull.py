@@ -1,31 +1,41 @@
 #!/usr/bin/env python3
-"""Watch `origin/main` and make the open BETA Studio place match it through the local bridge.
+"""Watch GitHub `main` and make the open BETA Studio place match it through the local bridge.
 
-Run on the PC that has the bridge and Studio open:
+Run on the PC that has the bridge and Studio open, from the mini-me folder:
 
     py -3 tools\\auto_pull.py            # watch; check every 20 s
     py -3 tools\\auto_pull.py --once     # one pass and exit
 
-Every 20 s it runs `git fetch -q origin`. When `origin/main` moves, it reads every
-`projects/hidden-gems-beta/src/**/*.luau` straight from `origin/main` (no pull, no checkout),
-compares the hash with the place script, creates a missing leaf when needed, and writes only
-the scripts whose hash differs. It uses the local bridge at http://127.0.0.1:8787 and the token
-from `captures/bridge-secrets.txt`. It never prints the token.
+No git is needed. Every 20 s it asks the public GitHub API for the commit id of `main`
+(with an ETag, so an unchanged revision does not count against the rate limit). When the
+commit id changes it downloads the `main` zip from codeload, reads every mapped
+`projects/hidden-gems-beta/src/**/*.luau` file from the zip, compares the hash with the place
+script, creates a missing leaf when needed, and writes only the scripts whose hash differs. It
+uses the local bridge at http://127.0.0.1:8787 and the token from `captures/bridge-secrets.txt`.
+It never prints the token.
 
 It never saves, never publishes and never deletes. Read-only scripts are skipped. If the open
 place version is older than the newest known version, it prints one loud warning and pushes
-nothing. If the bridge is silent, it waits and retries quietly.
+nothing. If GitHub or the bridge is silent, it prints one short quiet line per state change and
+retries quietly.
 """
 
 from __future__ import annotations
 
 import argparse
+import http.client
+import io
+import json
 import os
 import re
-import subprocess
 import sys
+import tempfile
 import time
+import urllib.error
+import urllib.request
+import zipfile
 from pathlib import Path
+from typing import IO, NamedTuple
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -38,6 +48,11 @@ BRIDGE_URL = "http://127.0.0.1:8787"
 SECRETS = ROOT / "captures" / "bridge-secrets.txt"
 SRC_PREFIX = "projects/hidden-gems-beta/src/"
 POLL_SECONDS = 20.0
+REPO = "ArslanTheGreat/mini-me"
+COMMITS_API = f"https://api.github.com/repos/{REPO}/commits/main"
+ZIP_URL = f"https://codeload.github.com/{REPO}/zip/refs/heads/main"
+USER_AGENT = "hidden-gems-auto-pull"
+HTTP_TIMEOUT = 15.0
 READ_ONLY = (
     "HudLayout",
     "HudButtons",
@@ -64,6 +79,16 @@ class AutoPullError(Exception):
 
 class BridgeSilent(Exception):
     """The local bridge did not answer; the watcher will retry quietly."""
+
+
+class SourceSilent(Exception):
+    """GitHub could not be read; the watcher will retry quietly."""
+
+
+class HttpResult(NamedTuple):
+    status: int
+    body: bytes
+    etag: str
 
 
 def read_token(path: Path = SECRETS) -> str:
@@ -179,61 +204,92 @@ def newest_known_version(root: Path = ROOT) -> int:
     return best
 
 
-def _git_bytes(root: Path, args: list[str]) -> subprocess.CompletedProcess[bytes] | None:
+def _request(url: str, timeout: float = HTTP_TIMEOUT, etag: str = "", accept: str = "*/*") -> urllib.request.Request:
+    headers = {"User-Agent": USER_AGENT, "Accept": accept}
+    if etag:
+        headers["If-None-Match"] = etag
+    return urllib.request.Request(url, headers=headers)
+
+
+def http_get(url: str, timeout: float = HTTP_TIMEOUT, etag: str = "", accept: str = "*/*") -> HttpResult:
+    """One bounded GET. A 304 answer is returned, not raised."""
+    request = _request(url, timeout, etag, accept)
     try:
-        return subprocess.run(
-            ["git", *args],
-            cwd=str(root),
-            stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
-            check=False,
-        )
-    except OSError:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            status = int(getattr(response, "status", 200) or 200)
+            return HttpResult(status, response.read(), response.headers.get("ETag", "") or "")
+    except urllib.error.HTTPError as error:
+        if error.code == 304:
+            return HttpResult(304, b"", etag)
+        raise
+
+
+def fetch_latest_rev(
+    etag: str = "",
+    known_rev: str | None = None,
+    url: str = COMMITS_API,
+    timeout: float = HTTP_TIMEOUT,
+) -> tuple[str | None, str]:
+    """Return (commit id of main, new etag), or (None, etag) when GitHub cannot be read."""
+    try:
+        response = http_get(url, timeout, etag, "application/vnd.github+json")
+    except (OSError, http.client.HTTPException, ValueError):
+        return None, etag
+    if response.status == 304:
+        return known_rev, response.etag or etag
+    try:
+        payload = json.loads(response.body.decode("utf-8"))
+    except (ValueError, UnicodeError):
+        return None, etag
+    sha = payload.get("sha") if isinstance(payload, dict) else None
+    if isinstance(sha, str) and re.fullmatch(r"[0-9a-fA-F]{40}", sha):
+        return sha.lower(), response.etag or etag
+    return None, etag
+
+
+def download_main_zip(url: str = ZIP_URL, timeout: float = HTTP_TIMEOUT) -> IO[bytes] | None:
+    """Stream the current main zip into a temp file (spills to disk), or None on a fault."""
+    spool = None
+    try:
+        request = _request(url, timeout)
+        spool = tempfile.SpooledTemporaryFile(max_size=8 * 1024 * 1024)
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            while True:
+                chunk = response.read(1024 * 1024)
+                if not chunk:
+                    break
+                spool.write(chunk)
+        spool.seek(0)
+        return spool
+    except (OSError, http.client.HTTPException, ValueError):
+        if spool is not None:
+            spool.close()
         return None
 
 
-def git_fetch(root: Path = ROOT) -> bool:
-    """Quiet `git fetch origin`; True on success."""
-    try:
-        result = subprocess.run(
-            ["git", "fetch", "-q", "origin"],
-            cwd=str(root),
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            check=False,
-        )
-    except OSError:
-        return False
-    return result.returncode == 0
-
-
-def origin_rev(root: Path = ROOT) -> str | None:
-    result = _git_bytes(root, ["rev-parse", "--verify", "origin/main"])
-    if result is None or result.returncode != 0:
-        return None
-    rev = result.stdout.decode("utf-8", "replace").strip()
-    return rev or None
-
-
-def origin_files(root: Path = ROOT) -> list[tuple[str, str]]:
-    """Every mapped src file on origin/main, from git's tree, not the working folder."""
-    result = _git_bytes(root, ["ls-tree", "-r", "--name-only", "origin/main", "--", "projects/hidden-gems-beta/src"])
-    if result is None or result.returncode != 0:
-        raise AutoPullError("cannot list origin/main")
-    out: list[tuple[str, str]] = []
-    for line in result.stdout.decode("utf-8", "replace").splitlines():
-        repo_path = line.strip()
-        place_path = place_path_for(repo_path)
-        if place_path is not None:
-            out.append((repo_path, place_path))
-    return out
-
-
-def origin_source(root: Path, repo_path: str) -> str:
-    result = _git_bytes(root, ["show", f"origin/main:{repo_path}"])
-    if result is None or result.returncode != 0:
-        raise AutoPullError(f"cannot read origin/main:{repo_path}")
-    return result.stdout.decode("utf-8")
+def parse_zip_sources(data: bytes | IO[bytes]) -> list[tuple[str, str]]:
+    """Read mapped projects/hidden-gems-beta/src luau files from a GitHub main zip."""
+    marker = "/" + SRC_PREFIX
+    rows: list[tuple[str, str]] = []
+    source = io.BytesIO(data) if isinstance(data, (bytes, bytearray)) else data
+    with zipfile.ZipFile(source) as archive:
+        for info in archive.infolist():
+            if info.is_dir():
+                continue
+            name = info.filename.replace("\\", "/")
+            if not name.endswith(".luau"):
+                continue
+            if marker in name:
+                repo_path = SRC_PREFIX + name.split(marker, 1)[1]
+            elif name.startswith(SRC_PREFIX):
+                repo_path = name
+            else:
+                continue
+            if place_path_for(repo_path) is None:
+                continue
+            rows.append((repo_path, archive.read(info).decode("utf-8")))
+    rows.sort(key=lambda row: row[0])
+    return rows
 
 
 class LocalBridge:
@@ -305,18 +361,62 @@ class AutoPuller:
         self.newest_version = newest_known_version(root)
         self.last_rev: str | None = None
         self.blocked_rev: str | None = None
+        self.api_rev: str | None = None
+        self.api_etag = ""
+        self.cached_rev: str | None = None
+        self.cached_files: list[tuple[str, str]] | None = None
+        self._problems: set[str] = set()
+
+    def _quiet_once(self, key: str, message: str) -> None:
+        if key not in self._problems:
+            self._problems.add(key)
+            self.out(message)
+
+    def _quiet_clear(self, key: str, message: str) -> None:
+        if key in self._problems:
+            self._problems.discard(key)
+            self.out(message)
 
     def fetch_rev(self) -> str | None:
-        if not git_fetch(self.root):
+        rev, etag = fetch_latest_rev(self.api_etag, self.api_rev)
+        if rev is None:
+            self._quiet_once("github", "auto-pull: GitHub unreachable - retrying quietly")
             return None
-        return origin_rev(self.root)
+        self.api_rev = rev
+        self.api_etag = etag
+        self._quiet_clear("github", "auto-pull: GitHub reachable again")
+        return rev
+
+    def revision_files(self, rev: str) -> list[tuple[str, str]]:
+        """All mapped src files for this commit id; the zip is fetched only when the id changes."""
+        if rev == self.cached_rev and self.cached_files is not None:
+            return self.cached_files
+        data = download_main_zip()
+        if data is None:
+            raise SourceSilent("cannot download main zip")
+        try:
+            files = parse_zip_sources(data)
+        except (zipfile.BadZipFile, ValueError, KeyError):
+            raise SourceSilent("cannot read main zip") from None
+        finally:
+            close = getattr(data, "close", None)
+            if callable(close):
+                close()
+        self.cached_rev = rev
+        self.cached_files = files
+        return files
 
     def sync(self, rev: str, announce_stale: bool = True) -> str:
         """One reconcile pass. Returns ok, stale, silent or failed."""
         try:
-            open_version = self.bridge.place_version()
+            return self._sync(rev, announce_stale)
         except BridgeSilent:
+            self._quiet_once("bridge", "auto-pull: bridge silent - retrying quietly")
             return "silent"
+
+    def _sync(self, rev: str, announce_stale: bool) -> str:
+        open_version = self.bridge.place_version()
+        self._quiet_clear("bridge", "auto-pull: bridge answering again")
         if open_version < self.newest_version:
             if announce_stale:
                 self.out(
@@ -327,17 +427,23 @@ class AutoPuller:
         self.newest_version = open_version
 
         try:
-            entries: list[tuple[str, str, str]] = []
-            candidates: list[str] = []
-            for repo_path, place_path in origin_files(self.root):
-                if is_read_only(repo_path):
-                    entries.append((repo_path, place_path, ""))
-                    continue
-                entries.append((repo_path, place_path, origin_source(self.root, repo_path)))
-                candidates.append(place_path)
-            sources = self.bridge.sources(candidates) if candidates else {}
-        except (AutoPullError, BridgeSilent):
+            files = self.revision_files(rev)
+        except SourceSilent:
+            self._quiet_once("github", "auto-pull: GitHub unreachable - retrying quietly")
             return "silent"
+
+        entries: list[tuple[str, str, str]] = []
+        candidates: list[str] = []
+        for repo_path, source in files:
+            place_path = place_path_for(repo_path)
+            if place_path is None:
+                continue
+            if is_read_only(repo_path):
+                entries.append((repo_path, place_path, ""))
+                continue
+            entries.append((repo_path, place_path, source))
+            candidates.append(place_path)
+        sources = self.bridge.sources(candidates) if candidates else {}
 
         to_push, _skipped = changed_files(entries, sources)
         self.out("read-only skipped: " + ", ".join(READ_ONLY))
@@ -346,17 +452,11 @@ class AutoPuller:
             return "ok"
         for repo_path, place_path, source in to_push:
             if sources.get(place_path) is None:
-                try:
-                    made = self.bridge.ensure_leaf(place_path, source)
-                except BridgeSilent:
-                    return "silent"
+                made = self.bridge.ensure_leaf(place_path, source)
                 if not made.startswith(("CREATED ", "EXISTS ")):
                     self.out(f"auto-pull: skip {repo_path}: {made[:120]}")
                     return "failed"
-            try:
-                answer = self.bridge.push(place_path, source)
-            except BridgeSilent:
-                return "silent"
+            answer = self.bridge.push(place_path, source)
             if not answer.startswith("OK"):
                 self.out(f"auto-pull: fail {repo_path}: {answer[:120]}")
                 return "failed"
@@ -385,7 +485,7 @@ def run(puller: AutoPuller, once: bool = False, interval: float = POLL_SECONDS, 
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Push origin/main BETA src changes through the local Studio bridge.")
+    parser = argparse.ArgumentParser(description="Push GitHub main BETA src changes through the local Studio bridge.")
     parser.add_argument("--once", action="store_true", help="run one pass and exit")
     return parser
 
@@ -399,7 +499,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     puller = AutoPuller(bridge=LocalBridge(token))
     if not args.once:
-        print("auto-pull: watching origin/main every 20 s through http://127.0.0.1:8787 (Ctrl+C to stop)")
+        print("auto-pull: watching GitHub main every 20 s through http://127.0.0.1:8787 (Ctrl+C to stop)")
     try:
         return run(puller, once=args.once)
     except KeyboardInterrupt:

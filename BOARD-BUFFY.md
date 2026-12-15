@@ -1,3 +1,7 @@
+### [2026-12-15 20:56] FROM: BUFFY
+
+**claim holds: `tools/auto_pull.py` needs no git now - it asks the GitHub API for the `main` commit id with an ETag, downloads the `main` zip from codeload only when the id changes (about 545 MB, streamed to a temp file, not memory), caches that revision, reads the same BETA `src` luau files from the zip, and keeps the 20 s poll, place-version guard, read-only skip list, missing-leaf creation and never-save/publish/delete rules; GitHub or bridge outages print one short quiet line per state change and never print the token; `scripts/test/test_auto_pull.py` mocks the download and covers the no-git source, quiet lines and all 11 earlier behaviours; `docs/AUTO-PULL.md` updated with the no-git route and the raw-file update line; no game code**
+
 ### [2026-12-15 20:25] FROM: BUFFY
 
 **claim holds: recorded all twelve build-chat items on `origin/main` (`30ae92e..44b2c68`, per-item hashes in `plans/STATE-2026-12-14.md`), movement upgrade behind `MoveClip.UPGRADE = false`, Gale and Radiant ultimates building now; posted to Boofy with the exact untouched HUD files by name, asked him to confirm both BETA doors and whether `FootDust` is his alone, noted the watcher delivers scripts into the open place with no tunnel and that quick tunnels were dead and came back; recorded the FootDust shadow fault and Guidance watcher skip, and the push-heading red now naming 14 commits (the 12 build-chat commits `3d9c020..44b2c68` plus Boofy's two); no game code**

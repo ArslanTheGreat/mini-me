@@ -1,11 +1,13 @@
-"""The auto-pull watcher's mapping, skip list and changed-file logic, with no network."""
+"""The auto-pull watcher's mapping, skip list, zip source and quiet retries, with no network."""
 
 from __future__ import annotations
 
 import io
+import json
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from unittest import mock
 
@@ -30,6 +32,15 @@ READ_ONLY = (
     "Config",
     "Guidance",
 )
+
+
+def make_zip(files: dict[str, str], root: str = "mini-me-main") -> bytes:
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        for path, text in files.items():
+            name = f"{root}/{path}" if root else path
+            archive.writestr(name, text)
+    return buffer.getvalue()
 
 
 class MappingTest(unittest.TestCase):
@@ -158,23 +169,16 @@ class SyncTest(unittest.TestCase):
             "ReplicatedStorage.Shared.Same": "same\n",
             "StarterPlayer.StarterPlayerScripts.BetaClient.Changed": "old\n",
         }
-        records = [
-            ("projects/hidden-gems-beta/src/shared/Same.luau", "ReplicatedStorage.Shared.Same"),
-            ("projects/hidden-gems-beta/src/client/Changed.luau", "StarterPlayer.StarterPlayerScripts.BetaClient.Changed"),
-            ("projects/hidden-gems-beta/src/client/SprintBar.luau", "StarterPlayer.StarterPlayerScripts.BetaClient.SprintBar"),
-            ("projects/hidden-gems-beta/src/client/HudLayout.luau", "StarterPlayer.StarterPlayerScripts.BetaClient.HudLayout"),
-        ]
-        sources = {
+        archive = make_zip({
             "projects/hidden-gems-beta/src/shared/Same.luau": "same",
             "projects/hidden-gems-beta/src/client/Changed.luau": "new\n",
             "projects/hidden-gems-beta/src/client/SprintBar.luau": "return {}\n",
             "projects/hidden-gems-beta/src/client/HudLayout.luau": "hud\n",
-        }
+        })
         out = io.StringIO()
         puller = auto_pull.AutoPuller(root=ROOT, bridge=bridge, out=lambda line: print(line, file=out))
         puller.newest_version = 681
-        with mock.patch.object(auto_pull, "origin_files", return_value=records), \
-                mock.patch.object(auto_pull, "origin_source", side_effect=lambda _root, path: sources[path]):
+        with mock.patch.object(auto_pull, "download_main_zip", return_value=archive):
             self.assertEqual("ok", puller.sync("b" * 40))
         self.assertIn(("ensure", "StarterPlayer.StarterPlayerScripts.BetaClient.SprintBar"), bridge.actions)
         pushed = [place for action, place in bridge.actions if action == "push"]
@@ -185,6 +189,168 @@ class SyncTest(unittest.TestCase):
         self.assertIn("read-only skipped: HudLayout", out.getvalue())
         self.assertNotIn("HudLayout ->", out.getvalue())
         self.assertEqual(2, out.getvalue().count("auto-pull: pushed"))
+
+
+class NoGitSourceTest(unittest.TestCase):
+    def test_the_watcher_uses_no_git_or_subprocess(self) -> None:
+        text = Path(auto_pull.__file__).read_text(encoding="utf-8")
+        self.assertNotIn("import subprocess", text)
+        self.assertNotIn("subprocess.", text)
+        for name in ("git_fetch", "origin_rev", "origin_files", "origin_source"):
+            self.assertFalse(hasattr(auto_pull, name), name)
+        self.assertTrue(auto_pull.COMMITS_API.endswith("/repos/ArslanTheGreat/mini-me/commits/main"))
+        self.assertTrue(auto_pull.ZIP_URL.endswith("/ArslanTheGreat/mini-me/zip/refs/heads/main"))
+
+    def test_commit_id_comes_from_the_api_and_304_reuses_it(self) -> None:
+        sha = "c" * 40
+        body = json.dumps({"sha": sha}).encode("utf-8")
+        with mock.patch.object(auto_pull, "http_get", return_value=auto_pull.HttpResult(200, body, '"etag-1"')) as get:
+            self.assertEqual((sha, '"etag-1"'), auto_pull.fetch_latest_rev())
+        self.assertEqual((auto_pull.COMMITS_API, 15.0, "", "application/vnd.github+json"), get.call_args.args)
+
+        with mock.patch.object(auto_pull, "http_get", return_value=auto_pull.HttpResult(304, b"", '"etag-1"')) as get:
+            self.assertEqual((sha, '"etag-1"'), auto_pull.fetch_latest_rev('"etag-1"', sha))
+        self.assertEqual('"etag-1"', get.call_args.args[2])
+
+        with mock.patch.object(auto_pull, "http_get", side_effect=OSError("offline")):
+            self.assertEqual((None, '"etag-1"'), auto_pull.fetch_latest_rev('"etag-1"', sha))
+        with mock.patch.object(auto_pull, "http_get", return_value=auto_pull.HttpResult(200, b"not json", "")):
+            self.assertEqual((None, ""), auto_pull.fetch_latest_rev())
+
+    def test_zip_parser_reads_only_mapped_luau_under_src(self) -> None:
+        data = make_zip({
+            "projects/hidden-gems-beta/src/shared/A.luau": "local a = 1\n",
+            "projects/hidden-gems-beta/src/client/SprintBar.luau": "return {}\n",
+            "projects/hidden-gems-beta/src/shared/Sub/Girl.luau": "return 'g'\n",
+            "projects/hidden-gems-beta/src/shared/README.md": "doc\n",
+            "projects/hidden-gems-beta/src/other/Nope.luau": "return 1\n",
+            "projects/other/Thing.luau": "return 2\n",
+        })
+        self.assertEqual([
+            ("projects/hidden-gems-beta/src/client/SprintBar.luau", "return {}\n"),
+            ("projects/hidden-gems-beta/src/shared/A.luau", "local a = 1\n"),
+            ("projects/hidden-gems-beta/src/shared/Sub/Girl.luau", "return 'g'\n"),
+        ], auto_pull.parse_zip_sources(data))
+
+    def test_zip_is_downloaded_once_per_commit_id(self) -> None:
+        bridge = SyncTest.FakeBridge()
+        out = io.StringIO()
+        puller = auto_pull.AutoPuller(root=ROOT, bridge=bridge, out=lambda line: print(line, file=out))
+        first = make_zip({"projects/hidden-gems-beta/src/shared/A.luau": "one\n"})
+        second = make_zip({"projects/hidden-gems-beta/src/shared/A.luau": "two\n"})
+        rev_one, rev_two = "a" * 40, "b" * 40
+        with mock.patch.object(auto_pull, "download_main_zip", side_effect=[first, second]) as download:
+            rows_one = puller.revision_files(rev_one)
+            self.assertEqual(rows_one, puller.revision_files(rev_one))
+            self.assertEqual(1, download.call_count)
+            rows_two = puller.revision_files(rev_two)
+            self.assertEqual(2, download.call_count)
+        self.assertEqual([("projects/hidden-gems-beta/src/shared/A.luau", "one\n")], rows_one)
+        self.assertEqual([("projects/hidden-gems-beta/src/shared/A.luau", "two\n")], rows_two)
+
+    def test_zip_download_streams_chunks_into_a_temp_file(self) -> None:
+        class FakeResponse:
+            def __init__(self) -> None:
+                self.chunks = [b"ab", b"cd", b""]
+
+            def read(self, size: int = -1) -> bytes:
+                return self.chunks.pop(0)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args) -> bool:
+                return False
+
+        with mock.patch.object(auto_pull.urllib.request, "urlopen", return_value=FakeResponse()):
+            spool = auto_pull.download_main_zip()
+        self.assertIsNotNone(spool)
+        try:
+            self.assertEqual(b"abcd", spool.read())
+        finally:
+            spool.close()
+
+    def test_parse_zip_sources_accepts_a_temp_file(self) -> None:
+        data = make_zip({"projects/hidden-gems-beta/src/shared/A.luau": "local a = 1\n"})
+        with tempfile.TemporaryFile() as handle:
+            handle.write(data)
+            handle.seek(0)
+            self.assertEqual([
+                ("projects/hidden-gems-beta/src/shared/A.luau", "local a = 1\n"),
+            ], auto_pull.parse_zip_sources(handle))
+
+    def test_failed_zip_download_prints_one_quiet_line(self) -> None:
+        bridge = SyncTest.FakeBridge()
+        out = io.StringIO()
+        puller = auto_pull.AutoPuller(root=ROOT, bridge=bridge, out=lambda line: print(line, file=out))
+        puller.newest_version = 681
+        with mock.patch.object(auto_pull, "download_main_zip", return_value=None):
+            for _ in range(3):
+                self.assertEqual("silent", puller.sync("d" * 40))
+        self.assertEqual(1, out.getvalue().count("GitHub unreachable"))
+
+    def test_github_unreachable_prints_one_line_until_state_changes(self) -> None:
+        out = io.StringIO()
+        puller = auto_pull.AutoPuller(root=ROOT, bridge=SyncTest.FakeBridge(), out=lambda line: print(line, file=out))
+        with mock.patch.object(auto_pull, "fetch_latest_rev", return_value=(None, "")):
+            for _ in range(5):
+                self.assertIsNone(puller.fetch_rev())
+        self.assertEqual(1, out.getvalue().count("GitHub unreachable"))
+        with mock.patch.object(auto_pull, "fetch_latest_rev", return_value=("e" * 40, '"etag"')):
+            self.assertEqual("e" * 40, puller.fetch_rev())
+            self.assertEqual("e" * 40, puller.fetch_rev())
+        self.assertEqual(1, out.getvalue().count("GitHub reachable again"))
+        with mock.patch.object(auto_pull, "fetch_latest_rev", return_value=(None, "")):
+            self.assertIsNone(puller.fetch_rev())
+        self.assertEqual(2, out.getvalue().count("GitHub unreachable"))
+
+    def test_run_does_not_spam_when_github_is_down(self) -> None:
+        class StopLoop(Exception):
+            pass
+
+        out = io.StringIO()
+        puller = auto_pull.AutoPuller(root=ROOT, bridge=SyncTest.FakeBridge(), out=lambda line: print(line, file=out))
+        slept: list[float] = []
+
+        def fake_sleep(seconds: float) -> None:
+            slept.append(seconds)
+            if len(slept) >= 3:
+                raise StopLoop
+
+        with mock.patch.object(auto_pull, "fetch_latest_rev", return_value=(None, "")):
+            with self.assertRaises(StopLoop):
+                auto_pull.run(puller, interval=20.0, sleep=fake_sleep)
+        self.assertEqual([20.0, 20.0, 20.0], slept)
+        self.assertEqual(1, out.getvalue().count("GitHub unreachable"))
+
+    def test_bridge_silent_prints_one_line_and_never_the_token(self) -> None:
+        class DeadBridge:
+            def place_version(self) -> int:
+                raise auto_pull.BridgeSilent("ROBLOX_MCP_BRIDGE_TOKEN=secret-value")
+
+            def sources(self, place_paths):
+                raise auto_pull.BridgeSilent("secret-value")
+
+            def ensure_leaf(self, place_path, source):
+                raise auto_pull.BridgeSilent("secret-value")
+
+            def push(self, place_path, source):
+                raise auto_pull.BridgeSilent("secret-value")
+
+        out = io.StringIO()
+        puller = auto_pull.AutoPuller(root=ROOT, bridge=DeadBridge(), out=lambda line: print(line, file=out))
+        puller.newest_version = 681
+        for _ in range(4):
+            self.assertEqual("silent", puller.sync("f" * 40))
+        self.assertEqual(1, out.getvalue().count("bridge silent"))
+        self.assertNotIn("secret-value", out.getvalue())
+
+        live = SyncTest.FakeBridge()
+        live.version = 674
+        puller.bridge = live
+        self.assertEqual("stale", puller.sync("f" * 40))
+        self.assertEqual("stale", puller.sync("f" * 40))
+        self.assertEqual(1, out.getvalue().count("bridge answering again"))
 
 
 class LocalSetupTest(unittest.TestCase):
@@ -203,6 +369,9 @@ class LocalSetupTest(unittest.TestCase):
         self.assertTrue(args.once)
         self.assertEqual(20.0, auto_pull.POLL_SECONDS)
         self.assertEqual("http://127.0.0.1:8787", auto_pull.BRIDGE_URL)
+        self.assertEqual(15.0, auto_pull.HTTP_TIMEOUT)
+        self.assertIn("api.github.com", auto_pull.COMMITS_API)
+        self.assertIn("codeload.github.com", auto_pull.ZIP_URL)
 
 
 if __name__ == "__main__":
