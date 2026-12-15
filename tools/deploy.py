@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Deploy the whole `src/` folder to BETA, and prove the place holds it.
+"""List the `src/` folder, push only the named changed files to BETA, and prove the place holds them.
 
     python3 tools/deploy.py list          # every file and the place path it goes to
-    python3 tools/deploy.py push          # push every .luau file, then print what landed
+    python3 tools/deploy.py push <file>   # push only the named changed file(s), then print what landed
     python3 tools/deploy.py check         # hash each repo file against the place's Source
     python3 tools/deploy.py check --doc   # the same, and write the table to docs/DEPLOY.md
 
@@ -10,6 +10,10 @@ WHY THIS EXISTS
     `tools/beta_push.py` had a hand-written list of 19 files while `src/` holds 114. The other 95 - the floating
     card, the paint, the doors, the air, the crowns - kept running whatever old copy the place was saved with, and
     every save looked clean because no part count ever dropped. This tool has no list: it walks the folder.
+
+    `push` is safe only when it writes the files the build chat changed this pass and nothing else. An empty
+    changed list, an unknown name or a substring is refused: a whole-`src` push would write old repo copies over
+    newer place work (for example Boofy's v650 HUD repair). See `docs/SAVE-SAFETY.md`.
 
     `check` is the gate before a save. Every repo file is hashed with sha256 and the place's `Source` is hashed the
     same way; a single row that differs means the place is not the repo, and a save would freeze that difference in.
@@ -251,7 +255,7 @@ def check(write_doc: bool) -> int:
             "Run this from the repo root before any save:\n\n"
             "```\n"
             "python3 tools/deploy.py check          # prints the table, exits 1 while a row differs\n"
-            "python3 tools/deploy.py push           # pushes every .luau file under src/\n"
+            "python3 tools/deploy.py push <changed-file>  # pushes only the named changed files\n"
             "python3 tools/deploy.py check --doc    # the same check, and writes this file\n"
             "```\n\n"
             "**Refuse the save while any row says different.** A place that is not the repo is not evidence of\n"
@@ -263,20 +267,60 @@ def check(write_doc: bool) -> int:
     return 0 if different == 0 else 1
 
 
+class DeployError(Exception):
+    """A changed-list or deploy request that must be refused before any write."""
+
+
+def select_changed(files: list[tuple[Path, str]], names: list[str]) -> list[tuple[Path, str]]:
+    """The exact repo files named in the changed list, or DeployError. Never returns all files."""
+    if not names:
+        raise DeployError("push needs the changed list by name; no names means no writes")
+    selected: list[tuple[Path, str]] = []
+    seen: set[Path] = set()
+    for raw in names:
+        name = raw.strip().replace("\\", "/")
+        if name.startswith("./"):
+            name = name[2:]
+        for prefix in ("projects/hidden-gems-beta/src/", "src/"):
+            if name.startswith(prefix):
+                name = name[len(prefix):]
+        if not name:
+            raise DeployError(f"empty changed file name {raw!r}")
+        matches = []
+        for path, place_path in files:
+            rel = path.relative_to(SRC).as_posix()
+            if name == rel or name == path.as_posix() or ("/" not in name and name == path.name):
+                matches.append((path, place_path))
+        if not matches:
+            raise DeployError(f"unknown changed file {raw!r}: name an exact repo path or file under src")
+        if len(matches) > 1:
+            raise DeployError(f"ambiguous changed file {raw!r}: use the repo path")
+        path, place_path = matches[0]
+        if path not in seen:
+            seen.add(path)
+            selected.append((path, place_path))
+    return selected
+
+
 def push(names: list[str]) -> int:
     files = repo_files()
-    if names:
-        files = [row for row in files if any(name in row[0].as_posix() for name in names)]
+    try:
+        chosen = select_changed(files, names)
+    except DeployError as error:
+        print(f"refused: {error}")
+        return 2
+    for path, place_path in chosen:
+        print(f"push {path.relative_to(ROOT).as_posix()} -> {place_path}")
     pushed = 0
     failed = []
-    for path, place_path in files:
+    for path, place_path in chosen:
         answer = push_one(place_path, path.read_text(encoding="utf-8"))
         if answer.startswith("OK"):
             pushed += 1
         else:
             failed.append(f"{place_path}: {answer}")
             print(answer)
-    print(f"pushed {pushed} of {len(files)}")
+    print(f"pushed {pushed} of {len(chosen)}")
     if failed:
         print("stopped: " + "; ".join(failed))
         return 2

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Push repo Luau files into the open BETA place.
+"""Push only the named changed repo Luau files into the open BETA place.
 
 Pass 161: the hand-written list of 19 files is gone. This is now a thin wrapper over `tools/deploy.py`, which walks
 `projects/hidden-gems-beta/src` and maps each folder to its place folder:
@@ -11,9 +11,13 @@ Pass 161: the hand-written list of 19 files is gone. This is now a thin wrapper 
 Why: the list left 95 of the 114 files in `src/` running whatever old copy the place was saved with - the floating
 card, the paint, the doors, the air, the crowns - and no part count ever dropped, so every save looked clean.
 
-    python3 tools/beta_push.py                # every .luau file under src/
-    python3 tools/beta_push.py RusticShapes   # only the files whose path holds this text
-    python3 tools/deploy.py check             # hash every file against the place, and refuse a save on any row
+A whole-`src` push would now write old repo copies over newer place work (for example Boofy's v650 HUD repair).
+So the changed list is required, by exact name; an empty list or an unknown name is refused. See
+`docs/SAVE-SAFETY.md`.
+
+    python3 tools/beta_push.py shared/HudLayout.luau   # only the named changed file(s)
+    python3 tools/beta_push.py RusticShapes            # refused: a substring is not an exact name
+    python3 tools/deploy.py check                      # hash every file against the place, and refuse a save on any row
 """
 
 from __future__ import annotations
@@ -39,18 +43,22 @@ def main() -> int:
     names = sys.argv[1:]
     files = repo_files()
     print(f"deploy: {len(files)} .luau files under {deploy.SRC.relative_to(ROOT)}")
-    if names:
-        files = [row for row in files if any(name in row[0].as_posix() for name in names)]
-        print(f"deploy: {len(files)} of them match {names}")
+    try:
+        chosen = deploy.select_changed(files, names)
+    except deploy.DeployError as error:
+        print(f"refused: {error}")
+        return 2
+    print("deploy: pushing %d named file(s): %s" % (
+        len(chosen), ", ".join(path.relative_to(ROOT).as_posix() for path, _place in chosen)))
     pushed, failed = 0, []
-    for path, place_path in files:
+    for path, place_path in chosen:
         answer = push_one(place_path, path.read_text(encoding="utf-8"))
         if answer.startswith("OK"):
             pushed += 1
         else:
             failed.append(f"{place_path}: {answer}")
             print(answer)
-    print(f"pushed {pushed} of {len(files)}")
+    print(f"pushed {pushed} of {len(chosen)}")
     if failed:
         print("stopped - no script to land in: " + "; ".join(failed))
         return 2

@@ -10,8 +10,9 @@ There is no hand-written list. Each folder name matches `projects/hidden-gems-be
 | `projects/hidden-gems-beta/src/server` | `ServerScriptService.BetaServer` |
 | `projects/hidden-gems-beta/src/client` | `StarterPlayer.StarterPlayerScripts.BetaClient` |
 
-Every `.luau` file under those folders is pushed, whatever its name. A file with no script to land in is
-**named and the push stops**; nothing is invented.
+Every `.luau` file under those folders is walked by `list` and `check`. `push` writes **only the changed
+files named on the command line**; it refuses an empty list or an unknown name. A file with no script
+to land in is **named and the push stops**; nothing is invented. See `docs/SAVE-SAFETY.md`.
 
 ## Steps from a fresh clone
 
@@ -29,14 +30,18 @@ Run every command from the repo root (the folder that holds `Makefile`).
    `python3 tools/deploy.py list`
 4. Open the place in Studio, in Edit mode, and set the two bridge variables in the environment:
    `ROBLOX_MCP_BRIDGE_URL` and `ROBLOX_MCP_BRIDGE_TOKEN`.
-5. Push every file:
-   `python3 tools/deploy.py push`
+5. Push only the files the build chat changed this pass, by exact name (replace the example
+   `projects/hidden-gems-beta/src/shared/PickaxeClip.luau` with the changed list):
+   `python3 tools/deploy.py push projects/hidden-gems-beta/src/shared/PickaxeClip.luau`
+   `tools/deploy.py push` and `tools/beta_push.py` refuse an empty list and match exact names, never a
+   substring or the whole folder. Never push a file this pass did not change.
 6. Gate the save:
    `python3 tools/deploy.py check`
    It hashes each repo file and the place script's `Source` with sha256 and prints one row per file:
    **same** or **different**. It exits 1 while any row differs.
    **Refuse the save while any row says different.** A place that is not the repo is not evidence of
-   anything.
+   anything. A place-only script or a newer place copy shows as different until the build chat
+   reconciles it; never fix a difference by pushing a file this pass did not change.
 7. Optional: write the hash table into this file:
    `python3 tools/deploy.py check --doc`
    It rewrites this whole file with the table; run it only when you mean to replace these steps.

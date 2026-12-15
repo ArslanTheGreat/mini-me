@@ -1,0 +1,139 @@
+"""Save safety: a save writes only the named changed list, and src never shadows a place-only script.
+
+These tests run with no Studio. They stub `push_one`, then check that `tools/deploy.py` and
+`tools/beta_push.py` refuse an empty changed list, accept only exact names, and write exactly the
+named files. They also read the place-only table in `docs/SAVE-SAFETY.md` and fail if
+`projects/hidden-gems-beta/src` ever gains a file that would shadow one of Boofy's scripts.
+"""
+
+from __future__ import annotations
+
+import io
+import re
+import sys
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import beta_push  # noqa: E402
+import deploy  # noqa: E402
+
+DOC = ROOT / "docs" / "SAVE-SAFETY.md"
+PLACE_ONLY = {"HudNotices", "FieldBag", "Outfitters", "FootDust", "Boot"}
+
+
+class PushOnlyChangedTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.files = deploy.repo_files()
+
+    def test_select_changed_requires_exact_existing_names(self) -> None:
+        with self.assertRaises(deploy.DeployError):
+            deploy.select_changed(self.files, [])
+        with self.assertRaises(deploy.DeployError):
+            deploy.select_changed(self.files, ["Shop"])  # a substring must never select Shop.luau
+        with self.assertRaises(deploy.DeployError):
+            deploy.select_changed(self.files, ["shared/NotAFile.luau"])
+        chosen = deploy.select_changed(self.files, [
+            "projects/hidden-gems-beta/src/shared/HudLayout.luau",
+            "server/Shop.luau",
+        ])
+        self.assertEqual(
+            {deploy.SRC / "shared" / "HudLayout.luau", deploy.SRC / "server" / "Shop.luau"},
+            {path for path, _place in chosen},
+        )
+        self.assertEqual(2, len(chosen), "one changed name must select one file, never every file")
+        by_name = deploy.select_changed(self.files, ["HudLayout.luau"])
+        self.assertEqual(1, len(by_name))
+        self.assertEqual("ReplicatedStorage.Shared.HudLayout", by_name[0][1])
+
+    def test_deploy_push_refuses_empty_and_writes_only_named_files(self) -> None:
+        calls: list[tuple[str, str]] = []
+
+        def fake_push(place_path: str, source: str, datamodel: str = "Edit") -> str:
+            calls.append((place_path, source))
+            return "OK"
+
+        with mock.patch.object(deploy, "push_one", side_effect=fake_push):
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = deploy.push([])
+            self.assertEqual(2, code)
+            self.assertEqual([], calls, "an empty changed list must make zero writes")
+            self.assertIn("refused", out.getvalue())
+
+            with redirect_stdout(io.StringIO()):
+                code = deploy.push(["shared/HudLayout.luau", "projects/hidden-gems-beta/src/server/Shop.luau"])
+            self.assertEqual(0, code)
+            self.assertEqual(2, len(calls), "only the two named files may be written")
+            self.assertEqual(
+                ["ReplicatedStorage.Shared.HudLayout", "ServerScriptService.BetaServer.Shop"],
+                [place for place, _source in calls],
+            )
+            self.assertEqual((deploy.SRC / "shared" / "HudLayout.luau").read_text(encoding="utf-8"),
+                             calls[0][1])
+
+            before = len(calls)
+            with redirect_stdout(io.StringIO()):
+                code = deploy.push(["Shop"])
+            self.assertEqual(2, code)
+            self.assertEqual(before, len(calls), "an unknown substring must not write anything")
+
+    def test_beta_push_refuses_empty_and_writes_only_named_files(self) -> None:
+        calls: list[tuple[str, str]] = []
+
+        def fake_push(place_path: str, source: str, datamodel: str = "Edit") -> str:
+            calls.append((place_path, source))
+            return "OK"
+
+        with mock.patch.object(beta_push, "push_one", side_effect=fake_push):
+            with mock.patch.object(sys, "argv", ["beta_push.py"]):
+                with redirect_stdout(io.StringIO()):
+                    code = beta_push.main()
+            self.assertEqual(2, code)
+            self.assertEqual([], calls, "no names must mean no writes from beta_push")
+
+            with mock.patch.object(sys, "argv", [
+                "beta_push.py",
+                "projects/hidden-gems-beta/src/shared/PickaxeClip.luau",
+                "shared/HudLayout.luau",
+            ]):
+                with redirect_stdout(io.StringIO()):
+                    code = beta_push.main()
+            self.assertEqual(0, code)
+            self.assertEqual(
+                ["ReplicatedStorage.Shared.PickaxeClip", "ReplicatedStorage.Shared.HudLayout"],
+                [place for place, _source in calls],
+            )
+            self.assertEqual(2, len(calls), "beta_push must write only the two named files")
+
+
+class PlaceOnlyGuardTest(unittest.TestCase):
+    def test_doc_lists_the_known_place_only_scripts(self) -> None:
+        text = DOC.read_text(encoding="utf-8")
+        listed = set(re.findall(r"^\|\s*`([A-Za-z0-9_]+)`\s*\|\s*Boofy\s*\|", text, re.M))
+        self.assertEqual(PLACE_ONLY, listed, "the place-only table must name every known script")
+
+    def test_no_src_file_shadows_a_place_only_script(self) -> None:
+        text = DOC.read_text(encoding="utf-8")
+        listed = set(re.findall(r"^\|\s*`([A-Za-z0-9_]+)`\s*\|\s*Boofy\s*\|", text, re.M))
+        self.assertTrue(PLACE_ONLY <= listed, "place-only table is missing a known script")
+        src_names = {path.stem: path.relative_to(ROOT).as_posix() for path in deploy.SRC.rglob("*.luau")}
+        shadowing = sorted(src_names[name] for name in listed if name in src_names)
+        self.assertEqual([], shadowing,
+                         "src gains a file that would shadow Boofy's place-only script(s): %s"
+                         % ", ".join(shadowing))
+
+    def test_doc_names_the_backup_and_keep_five_rule(self) -> None:
+        text = DOC.read_text(encoding="utf-8")
+        for phrase in ("captures/save-safety/", "gitignored", "last five", "scripts/place_scripts.py extract",
+                       "place_snapshot.py", "Window > Version History", "Open Local Copy"):
+            self.assertIn(phrase, text, "docs/SAVE-SAFETY.md is missing: %s" % phrase)
+
+
+if __name__ == "__main__":
+    unittest.main()
