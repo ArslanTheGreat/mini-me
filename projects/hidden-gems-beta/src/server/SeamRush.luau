@@ -27,14 +27,9 @@ local lastTier = nil
 local round = 0
 local carrier = {} -- player -> { part = BasePart, speed = number }
 
+local cavernTiers: any = nil
 local function tierById(id: string)
-	local ok, Cavern = pcall(function()
-		return require(script.Parent:WaitForChild("VillageCavern"))
-	end)
-	if not ok then
-		return nil
-	end
-	for _, tier in ipairs(Cavern.TIERS) do
+	for _, tier in ipairs(cavernTiers or {}) do
 		if tier.id == id then
 			return tier
 		end
@@ -428,7 +423,10 @@ function SeamRush.report(): string
 end
 
 -- ---------------------------------------------------------------- the loops
-function SeamRush.start()
+function SeamRush.start(cavern)
+	if cavern and cavern.TIERS then
+		cavernTiers = cavern.TIERS
+	end
 	Players.PlayerRemoving:Connect(function(player)
 		dropCarryPart(player)
 		carrier[player] = nil

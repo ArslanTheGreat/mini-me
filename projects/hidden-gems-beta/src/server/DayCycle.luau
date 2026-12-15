@@ -223,7 +223,7 @@ function DayCycle.start()
 	-- Pass 135: the dark zones are watched by ZoneLight, started here so the light has one entry point.
 	local okZone, errZone = pcall(function()
 		local ZoneLight = require(script.Parent:WaitForChild("ZoneLight"))
-		ZoneLight.start()
+		ZoneLight.start(DayCycle)
 	end)
 	if not okZone then
 		print("[Day] ZoneLight did not start: " .. tostring(errZone))

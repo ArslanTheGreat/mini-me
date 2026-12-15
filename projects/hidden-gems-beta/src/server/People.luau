@@ -151,7 +151,7 @@ end
 
 -- cfg: id, name, role, skin, shirt, trousers, hair, hairStyle, hat, hatColour, accent,
 --      height (0.85..1.15), width (0.9..1.1), lines { }
-function People.build(cfg): Model
+function People.build(cfg): Model?
 	local desc = Instance.new("HumanoidDescription")
 	desc.HeadColor = cfg.skin
 	desc.TorsoColor = cfg.shirt

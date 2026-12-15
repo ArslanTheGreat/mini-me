@@ -130,7 +130,7 @@ function PickaxeMotorChain.attach(character)
 		return nil
 	end
 	PickaxeMotorChain.clear(character)
-	local chain = { motors = {}, constraints = {}, base = {}, wasEnabled = {}, startedAt = os.clock() }
+	local chain: any = { motors = {}, constraints = {}, base = {}, wasEnabled = {}, startedAt = os.clock() }
 	for _, row in ipairs(PickaxeMotorChain.JOINTS) do
 		local child = character:FindFirstChild(row.part)
 		local parent = character:FindFirstChild(row.parent)

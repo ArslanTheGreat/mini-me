@@ -149,6 +149,55 @@ local function fireImpact(character, state)
 	end
 end
 
+-- Put every joint back where it was. The Animator owns the arms again on the next frame.
+-- Pass 161: ONE release, called by every way a swing can end, so nothing survives it: the track stops, the motor
+-- chain and the IK control go, the shoulder returns to the pose it held at equip, and the humanoid is put back in
+-- the stand it started in. A leftover sit, platform stand or camera offset is the kneel and the hidden pick.
+function PickaxeSwing.release(character)
+	local state = character and active[character]
+	if state and state.track then
+		pcall(function()
+			state.track:Stop(0.05)
+		end)
+	end
+	if character then
+		if state and state.chain then
+			PickaxeMotorChain.finish(character)
+		else
+			PickaxeMotorChain.clear(character)
+		end
+		PickaxeIK.clear(character)
+		active[character] = nil
+		local hum = character:FindFirstChildOfClass("Humanoid")
+		if hum then
+			hum.CameraOffset = Vector3.zero
+			local startedSitting = state ~= nil and state.sit == true
+			local startedFrozen = state ~= nil and state.platformStand == true
+			hum.Sit = startedSitting
+			hum.PlatformStand = startedFrozen
+			if state and state.walkSpeed then
+				hum.WalkSpeed = state.walkSpeed
+			end
+			if state and state.jumpPower then
+				hum.JumpPower = state.jumpPower
+			end
+		end
+		local anchor = anchors[character] or (state and state.shoulderBase)
+		local joint = jointOf(character, "RightShoulder")
+		if joint and anchor then
+			pcall(function()
+				joint.Transform = anchor
+			end)
+		end
+		if state and state.r6 and state.rootJoint and state.rootBase then
+			pcall(function()
+				state.rootJoint.Transform = state.rootBase
+			end)
+		end
+	end
+	return true
+end
+
 -- Bind on equip: keep the joint's own pose as the base every swing returns to.
 function PickaxeSwing.attach(tool, character)
 	if not character or not tool or not tool:IsA("Tool") then
@@ -418,55 +467,6 @@ end
 
 function PickaxeSwing.length(_kind)
 	return PickaxeClip.LENGTH
-end
-
--- Put every joint back where it was. The Animator owns the arms again on the next frame.
--- Pass 161: ONE release, called by every way a swing can end, so nothing survives it: the track stops, the motor
--- chain and the IK control go, the shoulder returns to the pose it held at equip, and the humanoid is put back in
--- the stand it started in. A leftover sit, platform stand or camera offset is the kneel and the hidden pick.
-function PickaxeSwing.release(character)
-	local state = character and active[character]
-	if state and state.track then
-		pcall(function()
-			state.track:Stop(0.05)
-		end)
-	end
-	if character then
-		if state and state.chain then
-			PickaxeMotorChain.finish(character)
-		else
-			PickaxeMotorChain.clear(character)
-		end
-		PickaxeIK.clear(character)
-		active[character] = nil
-		local hum = character:FindFirstChildOfClass("Humanoid")
-		if hum then
-			hum.CameraOffset = Vector3.zero
-			local startedSitting = state ~= nil and state.sit == true
-			local startedFrozen = state ~= nil and state.platformStand == true
-			hum.Sit = startedSitting
-			hum.PlatformStand = startedFrozen
-			if state and state.walkSpeed then
-				hum.WalkSpeed = state.walkSpeed
-			end
-			if state and state.jumpPower then
-				hum.JumpPower = state.jumpPower
-			end
-		end
-		local anchor = anchors[character] or (state and state.shoulderBase)
-		local joint = jointOf(character, "RightShoulder")
-		if joint and anchor then
-			pcall(function()
-				joint.Transform = anchor
-			end)
-		end
-		if state and state.r6 and state.rootJoint and state.rootBase then
-			pcall(function()
-				state.rootJoint.Transform = state.rootBase
-			end)
-		end
-	end
-	return true
 end
 
 function PickaxeSwing.idle(character)

@@ -174,8 +174,12 @@ local function showLantern(onNow: boolean)
 		light.Parent = handle
 		lanternLight = light
 	end
-	lanternLight.Enabled = onNow
-	lanternLight.Brightness = if onNow then 1.4 else 0
+	local light = lanternLight
+	if not light then
+		return
+	end
+	light.Enabled = onNow
+	light.Brightness = if onNow then 1.4 else 0
 end
 
 local function showSpyglass(onNow: boolean)

@@ -36,7 +36,7 @@ local function zoneOf(position)
 	return CaveLight.pick(position, areas)
 end
 
-function ZoneLight.start()
+function ZoneLight.start(DayCycle)
 	if workspace:GetAttribute("HG_ZoneLight") then
 		return
 	end
@@ -92,10 +92,11 @@ function ZoneLight.start()
 			applied = nil
 			workspace:SetAttribute(ZoneLight.DARK_ATTRIBUTE, nil)
 			print("[ZoneLight] the last player left the workings; the surface clock takes the light back")
-			pcall(function()
-				local DayCycle = require(script.Parent:WaitForChild("DayCycle"))
-				DayCycle.apply(DayCycle.hour(), true)
-			end)
+							if DayCycle then
+					pcall(function()
+						DayCycle.apply(DayCycle.hour(), true)
+					end)
+				end
 		end
 	end)
 end

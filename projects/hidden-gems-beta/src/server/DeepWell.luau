@@ -9,6 +9,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local DataStoreService = game:GetService("DataStoreService")
 
 local DeepWell = {}
+DeepWell.onReady = nil :: any
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
@@ -410,7 +411,7 @@ end
 -- animations match. They keep their gem colour on the shirt and on a small gem on the chest.
 local People = require(script.Parent:WaitForChild("People"))
 
-local function buildGirl(girl): Model
+local function buildGirl(girl): Model?
 	local model = People.build({
 		id = girl.id,
 		name = girl.name,

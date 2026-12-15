@@ -160,7 +160,6 @@ function MoveClip.pose(name: string, p: number, dir)
 		return nil
 	end
 	local tau = math.pi * 2
-	local s = math.sin(tau * p)
 	local c = math.cos(tau * p)
 	-- PASS 236: THE AXIS IS Z, NOT X. Read off the live rig: Left Hip and Left Shoulder both carry C0rot 0/-90/0
 -- and Right Hip and Right Shoulder carry 0/90/0, so each joint X is turned 90 degrees by its own C0. A rotation
@@ -169,8 +168,6 @@ function MoveClip.pose(name: string, p: number, dir)
 	-- so the plain sine stays. The planted share is held down by the hip arc, not the knee: at 30 degrees of hip
 	-- the straight stance foot sits 0.27 studs above its lowest point, and the share counts a foot planted only
 	-- within 0.12 of its lowest point.
-	local liftLeft = math.max(0, math.sin(tau * p - math.pi / 2))
-	local liftRight = math.max(0, math.sin(tau * p + math.pi / 2))
 	local r = math.rad
 	local hipPhase = dir and dir.hip or 0
 	local shoulderPhase = dir and dir.shoulder or 0

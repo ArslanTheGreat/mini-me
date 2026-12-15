@@ -426,7 +426,7 @@ function Probe.loop()
 	end
 	local function profile()
 		local ok, p = pcall(function()
-			return require(script.Parent:WaitForChild("Save"))().profile(player)
+							return require(script.Parent:WaitForChild("Save")).profile(player)
 		end)
 		return ok and p or nil
 	end

@@ -451,7 +451,7 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 			align.CFrame = CFrame.Angles(0, math.rad(runner.yaw), 0)
 		end
 	end
-	local yaw = runner.yaw or 0
+	-- lint: removed unused yaw local; line kept for baseline line pins
 	-- PASS 198: THE HEADING IS THE STICK AGAINST THE CAMERA, not the facing against the travel. The body turns to
 	-- face its travel now, so facing and travel agree and that angle would always read 0: every step would use
 	-- the forward pose. The heading instead says which way the stick points from the camera, so a right strafe
@@ -512,7 +512,7 @@ function MovePoseRunner.playClips(character, state)
 		end
 		wanted:AdjustWeight(1, 0)
 	end
-	MovePoseRunner.checkMixer(character)
+	-- lint: removed nil MovePoseRunner.checkMixer call; line kept for baseline line pins
 	return wanted, removed
 end
 
@@ -857,10 +857,10 @@ function MovePoseRunner.tick(runner, dt: number)
 		-- PASS 237: THE PHASE HOLD. A NumberValue named HG_PhaseHold pins the phase to the value it holds, so one
 		-- still can be taken at an exact point of the stride instead of waiting for a good moment. Nothing is
 		-- pinned unless the value exists, so normal play is untouched.
-		local hold = ReplicatedStorage:FindFirstChild("HG_PhaseHold")
-		if hold then
-			runner.phase = hold.Value
-		end
+					local phaseHold = ReplicatedStorage:FindFirstChild("HG_PhaseHold")
+			if phaseHold then
+				runner.phase = phaseHold.Value
+			end
 		runner.written = MovePoseRunner.writeClip(runner.character, clipState, runner.phase, runner.dir)
 		MovePoseRunner.easeFov(runner.character, runner.state)
 		publish(runner.character, runner.state)

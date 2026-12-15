@@ -233,7 +233,7 @@ function Guard.fixSpawns()
 			model.Parent = ServerStorage
 			return model
 		end
-		local rig = buildMoveRig()
+					local _rig = buildMoveRig()
 		local rs = game:GetService("ReplicatedStorage")
 		local cmd = rs:FindFirstChild("HG_RigCommand")
 		if not cmd then

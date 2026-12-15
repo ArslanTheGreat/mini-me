@@ -6,14 +6,6 @@
 local RunService = game:GetService("RunService")
 
 local TICK = 0.12
-local function find(model, name)
-	for _, d in ipairs(model:GetDescendants()) do
-		if d:IsA("BasePart") and d.Name == name then
-			return d
-		end
-	end
-	return nil
-end
 
 local list = {}
 local function add(model, name, part, kind, speed, amp)
@@ -51,7 +43,7 @@ local function collect()
 	-- the lion: a head turn and a leg sway on its arms
 	local lion = workspace:FindFirstChild("Mundane_Lion")
 	if lion then
-		local body = pcall(function() return lion:FindFirstChild("Torso") or lion:FindFirstChild("Torso") end) and (lion:FindFirstChild("Torso") or lion:FindFirstChild("Torso")) or pcall(function() return lion:FindFirstChild("HumanoidRootPart") or lion:FindFirstChild("Torso") end) and (lion:FindFirstChild("HumanoidRootPart") or lion:FindFirstChild("Torso"))
+		local body = pcall(function() return lion:FindFirstChild("Torso") end) and lion:FindFirstChild("Torso") or pcall(function() return lion:FindFirstChild("HumanoidRootPart") or lion:FindFirstChild("Torso") end) and (lion:FindFirstChild("HumanoidRootPart") or lion:FindFirstChild("Torso"))
 		if body then
 			table.insert(list, { model = lion, name = lion.Name, part = body, base = body.CFrame, baseSize = body.Size, kind = "breathe", speed = 0.7, amp = 0.03, phase = 1 })
 		end

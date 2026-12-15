@@ -357,17 +357,17 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame, poc
 		local shard = Instance.new(if k % 2 == 0 then "WedgePart" else "Part")
 		local shardPart: any = shard
 		shardPart.Size = Vector3.new(rng:NextNumber(1.2, 2.4), rng:NextNumber(3.4, 6.4), rng:NextNumber(1.2, 2.4))
-		shard.Anchored = true
-		shard.Material = if k % 2 == 0 then Enum.Material.Glass else tier.rockMaterial
-		shard.Color = if k % 2 == 0 then tier.seamColor else tier.rock
-		shard.Transparency = if k % 2 == 0 then 0.2 else 0.05
-		shard.CanCollide = false
-		shard.CastShadow = true
-		shard.CFrame = cf
-			* CFrame.new(rng:NextNumber(-1.6, 1.6), rng:NextNumber(0.4, 2.6), rng:NextNumber(-1.6, 1.6))
-			* CFrame.Angles(math.rad(rng:NextNumber(-24, 24)), math.rad(rng:NextNumber(0, 360)), math.rad(rng:NextNumber(-24, 24)))
-		shard.Name = "Shard" .. k
-		shard.Parent = model
+					shardPart.Anchored = true
+			shardPart.Material = if k % 2 == 0 then Enum.Material.Glass else tier.rockMaterial
+			shardPart.Color = if k % 2 == 0 then tier.seamColor else tier.rock
+			shardPart.Transparency = if k % 2 == 0 then 0.2 else 0.05
+			shardPart.CanCollide = false
+			shardPart.CastShadow = true
+			shardPart.CFrame = cf
+				* CFrame.new(rng:NextNumber(-1.6, 1.6), rng:NextNumber(0.4, 2.6), rng:NextNumber(-1.6, 1.6))
+				* CFrame.Angles(math.rad(rng:NextNumber(-24, 24)), math.rad(rng:NextNumber(0, 360)), math.rad(rng:NextNumber(-24, 24)))
+			shardPart.Name = "Shard" .. k
+			shardPart.Parent = model
 	end
 
 	-- glow in the cracks: three thin neon strips set into the face, in the tier tint
@@ -1052,7 +1052,7 @@ function Cavern.start()
 		-- "Beam well" (turquoise, the deep well). At 0.15 transparency with a 1.2 light and a solid neon cap
 		-- they blew out to a white bar over the spawn deck in the owner's frame, so they are turned down to
 		-- read as light: 0.62 see-through, a 0.5 light, and a cap that glows instead of a slab.
-		local function beam(name, x, y, z, colour)
+					local function beam(name: string, x: number, y: number, z: number, colour: Color3)
 			local pillar = part(beacon, name, Vector3.new(4.2, 170, 4.2), CFrame.new(x, y + 80, z), colour, Enum.Material.SmoothPlastic, { Transparency = 0.62, CanCollide = false })
 			local glow = Instance.new("PointLight")
 			glow.Range = 44
@@ -1166,7 +1166,7 @@ function Cavern.start()
 	task.wait()
 	pcall(function()
 		local SeamRush = require(script.Parent:WaitForChild("SeamRush"))
-		SeamRush.start()
+					SeamRush.start(Cavern)
 	end)
 	task.wait()
 	pcall(function()
@@ -1379,7 +1379,8 @@ local function setSpent(model: Instance, spent: boolean)
 	-- The cut face is the break face: pale while the seam holds, the tier's own rock once it breaks.
 	local face = model:FindFirstChild("Cut face")
 	if face and face:IsA("BasePart") then
-		face.Color = if spent then (model:GetAttribute("BreakTint") or face.Color) else (model:GetAttribute("FaceTint") or face.Color)
+					local tint = if spent then (model:GetAttribute("BreakTint") :: Color3?) else (model:GetAttribute("FaceTint") :: Color3?)
+			face.Color = tint or face.Color
 		face.Transparency = if spent then 0.3 else 0
 	end
 	for _, child in ipairs(model:GetChildren()) do

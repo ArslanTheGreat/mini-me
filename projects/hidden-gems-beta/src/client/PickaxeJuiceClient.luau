@@ -652,8 +652,9 @@ local function watchCharacter(character)
 end
 
 -- the swing wrapper: the real play runs first, then the trail window opens
-if not PickaxeSwing.HG_JuiceWrapped then
-	PickaxeSwing.HG_JuiceWrapped = true
+local swingState: any = PickaxeSwing
+if not swingState.HG_JuiceWrapped then
+	swingState.HG_JuiceWrapped = true
 	local play = PickaxeSwing.play
 	PickaxeSwing.play = function(character, kind, onImpact)
 		local length = play(character, kind, onImpact)

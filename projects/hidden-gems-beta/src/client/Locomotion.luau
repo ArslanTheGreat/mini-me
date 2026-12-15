@@ -22,7 +22,7 @@ local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Co
 -- one clip owner, started from the module that already starts on join
 local _MovePoseRunner = require(script.Parent:WaitForChild("MovePoseRunner"))
 -- PASS 308: the camera roll starts here beside the pose runner; the camera code lives in MoveFeel.luau only.
-local MoveFeel = require(script.Parent:WaitForChild("MoveFeel"))
+local _MoveFeel = require(script.Parent:WaitForChild("MoveFeel"))
 player:SetAttribute("HG_MoveStage", 2)
 
 local Locomotion = {}
@@ -62,9 +62,9 @@ local function build(char): boolean
 	end
 	-- PASS 304: `tracks` and `cycles` were globals. Two characters shared one table and any script could
 	-- clobber them by name; they are local to this module now.
-	local tracks = {}
+	local _tracks = {}
 	current = nil
-	local cycles = { walk = 0, run = 0 }
+	local _cycles = { walk = 0, run = 0 }
 	-- PASS 179: the dead loader is gone. `MovePoseRunner.clips` is the one loader in the place, so this module
 	-- keeps no `Animation` object and no track at all.
 	local loaded = 0

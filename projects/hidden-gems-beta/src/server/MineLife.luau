@@ -360,7 +360,7 @@ local function hurt(player: Player, amount: number, from: Vector3)
 	end)
 	if not ok then
 		pcall(function()
-			(root :: BasePart).Velocity = push
+							(root :: any).Velocity = push
 		end)
 	end
 	print(string.format("[MineLife] %s hit, health %d, knocked back", player.Name, hp))

@@ -24,6 +24,7 @@ local GirlUltimate = {}
 
 GirlUltimate.REMOTE = "HG_Ultimate"
 GirlUltimate.FIRE = "HG_UltimateFire"
+GirlUltimate._started = false
 
 local state = {} -- player -> { charge, readyAt, fired, family }
 
@@ -391,7 +392,7 @@ function GirlUltimate.start()
 			if not isEvent(value) then
 				return
 			end
-			local who = nearestPlayer(model:GetPivot().Position)
+							local who = nearestPlayer((model :: Model):GetPivot().Position)
 			if who then
 				GirlUltimate.award(who, source)
 			end

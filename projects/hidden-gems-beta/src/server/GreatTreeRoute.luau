@@ -52,7 +52,7 @@ local function deck(cx, cy, cz, w, d)
 	}
 	for _, e in ipairs(edges) do
 		local len = e[3]
-		part("Handrail", CFrame.new(e[1], cy + 3.6, e[2]), Vector3.new(len, 0.22, 0.22), P.rail or P.plankDark, M.Wood, true)
+		part("Handrail", CFrame.new(e[1], cy + 3.6, e[2]), Vector3.new(len, 0.22, 0.22), P.plankDark, M.Wood, true)
 		part("Rail post", CFrame.new(e[1], cy + 1.8, e[2]), Vector3.new(0.24, 3.6, 0.24), P.beam, M.Wood, true)
 	end
 end

@@ -162,7 +162,7 @@ local function clearLook(model: Model)
 	end
 end
 
-local function weldTo(parent: BasePart, target: BasePart, name: string, size: Vector3, offset: CFrame,
+local function weldTo(parent: Instance, target: BasePart, name: string, size: Vector3, offset: CFrame,
 	colour: Color3, material: Enum.Material, shape: Enum.PartType?): Part
 	local p = Instance.new("Part")
 	p.Name = name

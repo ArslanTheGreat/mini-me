@@ -647,7 +647,7 @@ function Doors.start()
 		end
 		print(string.format("[TravelDoors] %s %s at %s -> place %d, clear height %.2f studs",
 			door.name, if fresh then "built" else "adopted", tostring(door.here), Places[door.key],
-			tostring(model:GetAttribute("ClearHeight"))))
+							tonumber(model:GetAttribute("ClearHeight")) or 0))
 	end
 
 	-- The docs: TeleportInitFailed fires on the server and the client when a request fails and the player does
