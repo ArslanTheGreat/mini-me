@@ -1,3 +1,7 @@
+### [2026-12-15 18:06] FROM: BUFFY
+
+**claim holds: wrote `plans/FIRST-30S.md` (28 lines) - spawn `(4000,0,812)`, Guidance readable and step 1 auto-accepted: `BREAK THE GLOWING ROCK`, points at `StarterRock` or `(4006,2,812)`, pays 250 Shards + 20 Glimmer; rock 6 studs +X, Slate body and Neon crystal, 3 hits, existing tutorial 5 Shards + 1 grade I core; first break total 255 Shards, 20 Glimmer, 1 grade I core under 10 s; shown by existing `WalletHud`, `GuidanceHud`, `VillageReveal` card and break sound; no bag, menu or text wall; proof frame and numbers; no game code**
+
 ### [2026-12-15 17:58] FROM: BUFFY
 
 **claim holds: wrote `plans/MAP-SWEEP-BETA.md` (25 lines) - BETA only; one-line rules for a floating tree, a stray and a wooden NPC; repo has no current BETA snapshot or object dump, so one read-only bridge pass must collect a full list of `Workspace` parts with paths, names, positions, sizes, materials, transparency and a downward ground ray; leave gem girls, cards, text, ore logic, warp doors, the mine, Boofy's fixes and W02/W03 alone; one question for Master on removal and a picture before each removal; list first, then his yes, then small batches with before/after counts; nothing deleted, no game code**
