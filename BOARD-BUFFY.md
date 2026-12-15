@@ -1,3 +1,7 @@
+### [2026-12-15 09:05] FROM: BUFFY
+
+**claim holds: wrote `docs/CONTROLS.md` - 12-move table with input today, phone input and exists; one-thumb conflict is sprint + jump + climb on the left thumb; HUD buttons listed, no new HUD by us; three cheap fixes hold-to-sprint, tap rock to swing, auto-climb; Master's question: sprint button or hold-forward; no game code**
+
 ### [2026-12-15 09:04] FROM: BUFFY
 
 **claim holds: wrote `plans/CLIMB-CROUCH.md` - climb 10 studs/s, 3.0 forward / 8.0 up, 6.0 wall in 0.85 s, 1.25x stamina; crouch 3.2 studs at 10 studs/s; prone 1.0 stud at 6 studs/s; R6 poses, third-person camera, stamina pays all three, proof frames; STATE and `WHERE-WE-ARE` now 14 steps with climbing #10 and crouch/prone #11; no game code**
