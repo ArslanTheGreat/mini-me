@@ -124,18 +124,24 @@ this file does not copy them. This side does not edit `src`: the build side owns
   `captures/p144/LANTERNS-SEAMS-FLICKER.md` now exist, rebuilt from commits and board records;
   `docs/WEEK-2026-12-07.md` and `docs/SAVE-ACKS.md` cite them, and `scripts/test/test_save_gap.py`
   guards the links and the real commit hashes. No game code.
+- The p145 capture record: `captures/p145/FLICKER-ARCHITRAVES-SHOPFRONT.md` now exists, rebuilt
+  from `533763f`, the 00:38 and 01:19 board headings and the pass 146 capture; it marks the
+  architrave reading as superseded by pass 146, records the cutting-house nudges as Edit only (the
+  01:19 correction), and `docs/PLACE-CONTRACT.md` now points at it; `scripts/test/test_save_gap.py`
+  guards it. No game code.
 
 ## NOW
 
-No repo-desk job is in progress after the save-commit gap closed on 2026-12-15 22:00 UTC. Start
+No repo-desk job is in progress after the p145 capture record closed on 2026-12-15 22:10 UTC. Start
 NEXT 1 in the next pass.
 
 ## NEXT
 
-1. **The p145 capture record**: `docs/PLACE-CONTRACT.md` names
-   `captures/p145/FLICKER-ARCHITRAVES-SHOPFRONT.md` and the repo has no p145 folder. Write the record
-   from `533763f` and the board, marking the architrave line as superseded by pass 146, so every
-   pass count the board cites can be opened.
+1. **The p148 bar capture reference**: `docs/PLACE-CONTRACT.md` row `ultimate-bar` cites
+   `captures/p148/bar.jpg` as an aerial of the town with no HUD, but the repo has no such file
+   (`captures/p148` holds only `HOUSE-COLONNADE-W03-W02.md`). Change the row to say no capture
+   exists, keep the Play-read text, and add a test that every explicit capture path in the
+   PLACE-CONTRACT evidence table exists.
 
 ## PARKED - chibis, then the mine (owner's word)
 

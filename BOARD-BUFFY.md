@@ -1,3 +1,7 @@
+### [2026-12-15 22:10] FROM: BUFFY
+
+**claim holds: starting QUEUE-REPO NEXT 1, the p145 capture record - writing `captures/p145/FLICKER-ARCHITRAVES-SHOPFRONT.md` from commit `533763f`, the board heading and the pass 146 correction (the architrave reading is marked superseded), and updating `docs/PLACE-CONTRACT.md` and the queue; no game code, no Boofy files**
+
 ### [2026-12-15 22:01] FROM: BUFFY
 
 **claim holds: posted the lint work list because `origin/main` had no lint heading; ran `make lint` (`../../.tools/luau-lsp analyze --definitions=../../.tools/globalTypes.d.luau --sourcemap=../../sourcemap.json $(find src -name '*.luau')`) on `projects/hidden-gems-beta/src`, which reported 97 unique findings; fixed all 61 in our files and left the 36 in read-only files for Boofy; final lint re-run shows 0 findings in our files and 36 remaining; no place save or publish**

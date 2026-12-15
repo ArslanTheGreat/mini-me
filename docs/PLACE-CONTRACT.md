@@ -59,13 +59,15 @@ instead of naming one.
 | ultimate-bar | pass 148 | **v400** | none - Play read: `HG_UltBar` 296 x 44, Label TextSize 12 |
 | ultimate-wired | pass 148 | **v400** | none - Play read: Ember left 2 seams at `MineStr` = `Hits` 3, Tide lifted the nearest core from Grade 1 to 2, Umbra set `HG_Revealed` on 3 seams |
 
-**One capture was never committed.** Pass 145's seam numbers have no file of their own:
-`captures/p145/FLICKER-ARCHITRAVES-SHOPFRONT.md` was never pushed - `captures/` goes from `p142`
-to `p146` - so those numbers live on `BOARD-BUFFY.md` and in `docs/day/2026-12-13.md` and nowhere
-else. Pass 145: 7 of 9 flicker pairs fixed, the 10 W03 architraves refused as 26.6 to 42.0 above
-any support, and 4 cutting-house seams nudged 0.02 in Edit only. Pass 146 then showed the architrave
-refusal was a ray fault - all 10 sit on columns with 0.018 to 0.104 contact - so the pass-145 number
-for that row is wrong and stays on the board as history, not as a reading.
+**The pass 145 capture record is in the repo.** The original note was never pushed; on
+2026-12-15 `captures/p145/FLICKER-ARCHITRAVES-SHOPFRONT.md` was rebuilt from commit `533763f`, the
+board headings at 00:38 and 01:19, and the pass 146 capture, and it says so. Pass 145: 9 flicker
+pairs lifted and the test then found 3, the shopfront parts restored to their pre-144 faces, the
+4 cutting-house seams nudged 0.02 in **Edit only** (the 00:38 board line said Play; the 01:19
+heading corrected it to Edit only), and the 10 W03 architraves refused at 26.6 to 42.0 above any
+support. Pass 146 superseded the architrave reading - all 10 sit on columns with 0.018 to 0.104
+contact - and closed the last 3 flicker pairs, so the pass-145 architrave number stays as history,
+not as a reading.
 
 ## Why these rows
 

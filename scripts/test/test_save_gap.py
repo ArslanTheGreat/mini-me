@@ -95,6 +95,15 @@ class SaveGap(unittest.TestCase):
                                  "BETA v%d names %s, which is not a commit in this repo"
                                  % (version, short))
 
+    def test_p145_capture_record_marks_the_architrave_reading_superseded(self) -> None:
+        path = ROOT / "captures/p145/FLICKER-ARCHITRAVES-SHOPFRONT.md"
+        self.assertTrue(path.is_file(), "the p145 capture record is missing")
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("`533763f`", text)
+        self.assertIn("Superseded by pass 146", text)
+        self.assertIn("Edit only", text)
+        self.assertIn("Compiled 2026-12-15", text)
+
     def test_capture_notes_name_their_saves(self) -> None:
         p143 = (ROOT / "captures/p143/LEFTOVERS.md").read_text(encoding="utf-8")
         for version in (365, 366, 367):
