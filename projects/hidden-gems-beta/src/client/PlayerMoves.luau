@@ -150,7 +150,87 @@ local function bindJump(character)
 	end)
 end
 
+-- ITEM 8: shared input and ground checks, and the vault probe. The probe returns plain numbers and two
+-- flags only: distance to the front face, height above the feet, clear air above the top, flat top and
+-- floor behind. It never reads the rig, HipHeight or any body part, and it never writes the world.
+local function forwardHeld(hum)
+	return hum.MoveDirection.Magnitude > 0.1
+		or UserInputService:IsKeyDown(Enum.KeyCode.W) or UserInputService:IsKeyDown(Enum.KeyCode.Up)
+end
+
+local function isGrounded(hum)
+	local state = hum:GetState()
+	return state ~= Enum.HumanoidStateType.Freefall and state ~= Enum.HumanoidStateType.Jumping
+		and state ~= Enum.HumanoidStateType.Dead
+end
+
+local function probeVault(hum, root, character)
+	local V = Parkour.CFG.vault
+	local move = hum.MoveDirection
+	local flat = Vector3.new(move.X, 0, move.Z)
+	local dir
+	if flat.Magnitude > 0.1 then
+		dir = flat.Unit
+	else
+		local look = root.CFrame.LookVector
+		flat = Vector3.new(look.X, 0, look.Z)
+		if flat.Magnitude < 0.01 then
+			return nil
+		end
+		dir = flat.Unit
+	end
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { character }
+	params.RespectCanCollide = true
+	local floor = workspace:Raycast(root.Position, Vector3.new(0, -30, 0), params)
+	local feetY = if floor then floor.Position.Y else root.Position.Y - 3.0
+	-- The front ray sits low enough to see a 2.0 stud obstacle and reaches the same 5.0 stud reach as the rule.
+	local frontOrigin = Vector3.new(root.Position.X, feetY + 0.8, root.Position.Z)
+	local front = workspace:Raycast(frontOrigin, dir * (V.reach + 0.1), params)
+	if not front or dir:Dot(front.Normal) > -0.05 then
+		return nil
+	end
+	local flatDelta = Vector3.new(front.Position.X - root.Position.X, 0, front.Position.Z - root.Position.Z)
+	local distance = flatDelta.Magnitude
+	if distance > V.reach then
+		return nil
+	end
+	-- Top probe just inside the hit face. A flat top has an upward normal; a slope or a stacked blocker fails.
+	local insideX = front.Position.X + dir.X * 0.2
+	local insideZ = front.Position.Z + dir.Z * 0.2
+	local topOrigin = Vector3.new(insideX, feetY + V.rise + 2.0, insideZ)
+	local topHit = workspace:Raycast(topOrigin, Vector3.new(0, -(V.rise + 4.0), 0), params)
+	if not topHit then
+		return nil
+	end
+	local topY = topHit.Position.Y
+	local height = topY - feetY
+	local flatTop = topHit.Normal.Y >= 0.95
+	-- Free air above the top, measured from just above the surface so the surface itself is not a hit.
+	local clearHit = workspace:Raycast(Vector3.new(topHit.Position.X, topY + 0.05, topHit.Position.Z),
+		Vector3.new(0, V.clear + 0.5, 0), params)
+	local clear = if clearHit then math.max(0, clearHit.Distance + 0.05) else V.clear + 1.0
+	-- Floor behind: the landing probe sits V.forward studs ahead, near the feet level. A pit hits nothing; a
+	-- taller wall behind hits its top far above the feet, so both fail and the normal jump happens instead.
+	local behindOrigin = Vector3.new(root.Position.X + dir.X * V.forward, feetY + V.rise + 1.0,
+		root.Position.Z + dir.Z * V.forward)
+	local behind = workspace:Raycast(behindOrigin, Vector3.new(0, -(V.rise + 4.0), 0), params)
+	local floorBehind = behind ~= nil and behind.Normal.Y >= 0.95
+		and math.abs(behind.Position.Y - feetY) <= 0.75
+	return {
+		distance = distance,
+		height = height,
+		clear = clear,
+		flat = flatTop,
+		floorBehind = floorBehind,
+		topY = topY,
+		dir = { x = dir.X, z = dir.Z },
+	}
+end
+
 UserInputService.JumpRequest:Connect(function()
+	parkourJump = true
 	local character = player.Character
 	local hum = character and character:FindFirstChildOfClass("Humanoid")
 	if not (character and hum) then
@@ -158,6 +238,19 @@ UserInputService.JumpRequest:Connect(function()
 	end
 	if jumpCharacter ~= character then
 		bindJump(character)
+	end
+	-- ITEM 8: a valid vault consumes this jump press and cancels the default jump. With no obstacle, a blocked
+	-- top or no floor behind the guard is false, hum.Jump is untouched and the normal jump happens.
+	if parkour.mode == "ground" and isGrounded(hum) and forwardHeld(hum) then
+		local root = character:FindFirstChild("HumanoidRootPart")
+		local obstacle = root and probeVault(hum, root, character)
+		if obstacle and Parkour.canVault(obstacle) and (parkour.cooldown.vault or 0) <= 0 then
+			hum.Jump = false
+			local state = hum:GetState()
+			if state == Enum.HumanoidStateType.Jumping or state == Enum.HumanoidStateType.Freefall then
+				hum:ChangeState(Enum.HumanoidStateType.Running)
+			end
+		end
 	end
 	if hum:GetState() ~= Enum.HumanoidStateType.Freefall then
 		usedJumpPress = jumpPressToken
