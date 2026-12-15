@@ -25,7 +25,7 @@ Spec only. No game code. Item 12. Master's words: "Angled & Dynamic Stride: the 
 ## 4. Momentum and follow-through
 
 - **Phase stays fixed:** `p = (p + dt / CYCLE[clipState]) % 1`, so walk stays 24 frames at 30 fps and run 18 frames. No frame rate change.
-- **Ease in and out:** warp the phase with `u = p + 0.029 * sin(4πp)`; this slows near full stride and speeds through contact. Use `s = sin(2πu) * (1 + 0.05 * abs(sin(2πu))^3)` for the swing, giving **5% overshoot** at full stride.
+- **NEEDS MASTER'S EYES BEFORE SHIP - ease in and out (walk risk):** warp the phase with `u = p + 0.029 * sin(4πp)`; this slows near full stride and speeds through contact. Use `s = sin(2πu) * (1 + 0.05 * abs(sin(2πu))^3)` for the swing, giving **5% overshoot** at full stride.
 - **Pace change:** ease the phase rate between walk and run over **0.15 s** when the speed crosses 19 studs/s, so the limbs do not jump.
 - **Stop settle:** freeze `p` at the stop frame and scale the swing amplitude by `(1 - t / 0.20)^2` over **0.20 s**, with one 5% overshoot past rest; idle takes over at 0.20 s. Walk and run hips, knees, shoulders and lean all use this curve.
 
@@ -34,7 +34,7 @@ Spec only. No game code. Item 12. Master's words: "Angled & Dynamic Stride: the 
 - R6 has only Root, Neck, LeftHip/RightHip and LeftShoulder/RightShoulder. `MoveClip` knee, ankle and elbow rows are skipped; there is no knee, ankle or elbow joint.
 - **Cost:** no bent knee for a high kick, no heel/ankle roll, no folded elbow. Legs stay straight from hip to foot; arms stay straight at drop 58°.
 - **Fake reach:** hip X carries the whole step (30°/44°); root Y bounce sells the knee lift (walk 0.14, sprint 0.52 studs); hip Z `A` sells outward/inward ankle reach; root lean and shoulder X swing sell the torso and arm drive. Add no joints or parts.
-- **Locked-walk risk:** the change most likely to break the locked walk is the eased walk phase curve. Do not touch `MovePoseRunner.turn`, `walkReverse`, `turnAlign.RigidityEnabled` or the walk clip id.
+- **Locked-walk risk (NEEDS MASTER'S EYES BEFORE SHIP):** the change most likely to break the locked walk is the eased walk phase curve. Do not touch `MovePoseRunner.turn`, `walkReverse`, `turnAlign.RigidityEnabled` or the walk clip id.
 
 ## 6. Proof
 

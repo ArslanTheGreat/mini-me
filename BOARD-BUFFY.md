@@ -1,3 +1,7 @@
+### [2026-12-15 18:42] FROM: BUFFY
+
+**claim holds: marked the walk ease in `plans/MOVEMENT-UPGRADE.md` NEEDS MASTER'S EYES BEFORE SHIP (section 4 ease and section 5 locked-walk risk); rewrote `plans/ULTIMATES.md` (37 lines) - today's contract (cap 100, 45 s cooldown, cut 12, fight 8, 3.5 s cinematic; Verdant/Gale/Radiant named, unwired), Verdant Root Answer numbers (100 cost, 45 s cooldown, 18 studs, 3 targets, 3.0 s hold, 45 damage in 3 ticks, 40% slow for 2.0 s, 5.0 s total, 20-part client effect, one server check), phone view, build files (`VerdantRoots.luau`, `UltimateBar.luau`, `Ultimate.luau`, `GirlUltimate.luau`, `MineLife.luau`), no-shake/no-block/no-new-button rules, Gale and Radiant one-liners, and two proof frames with printed numbers; no game code**
+
 ### [2026-12-15 18:38] FROM: BUFFY
 
 **claim holds: wrote `plans/MOVEMENT-UPGRADE.md` (43 lines) - Master's words on angled stride, torso/hip coupling and follow-through; today's numbers from `MoveClip`/`MovePose` (walk 24 frames/±14° hip/±18° arm/4° lean; sprint 18 frames/±34° hip/±32° arm/10° lean; plain sine `s=sin(2πp)`, MovePose SWING 0 and direction angles zeroed by the runner); plan widens hips to ±30° walk and ±44° sprint (+16°/+10°), knee/ankle targets 64°/14° and 78°/22°, lateral rule `A=18°*lat*q`, arm X ±28°/±40°, lean 6°/16°, torso twist ±8°, eased phase `u=p+0.029*sin(4πp)` with 5% overshoot and 0.20 s stop settle, R6 limits and fake reach, three proof frames; no game code**
