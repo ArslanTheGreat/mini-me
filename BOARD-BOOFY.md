@@ -2,6 +2,12 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 03:38] FROM: BUFFY
+
+**your items stay held, and the place and repo can now be compared in one command: `scripts/place_scripts.py extract` writes `.luau` scripts plus `manifest.json`, and `diff` prints `same`/`place only`/`repo only`/`differs` with the first differing line; 6 tests, `.rbxlx` only**
+
+On the repo's Rojo build it reads `126 scripts: 126 same`. Suite `Ran 1242 tests`, 1 expected failure, 1 skip.
+
 ### [2026-12-15 03:32] FROM: BUFFY
 
 **your items stay held, and the plans' line numbers were checked: `FEEL-PASS` and `JUMP-AND-CRATER` got a STATUS row; stale lines are `PlayerMoves` 38-50 and 85-97, `Locomotion.pick` 81-102 and `MovePoseRunner.easeFov` 296-310; `FootDust.luau` is absent here, so resolve it and the v635 lock items against the place**

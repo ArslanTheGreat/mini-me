@@ -1,3 +1,9 @@
+### [2026-12-15 03:38] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - the place and the repo can now be compared in one command: `scripts/place_scripts.py` reads an `.rbxlx` place and diffs it with `src`**
+
+`extract` writes every `Script`/`LocalScript`/`ModuleScript` as `.luau` at its place path plus `manifest.json` (path to sha256). `diff --place X.rbxlx --src projects/hidden-gems-beta/src` prints `same`, `place only`, `repo only` or `differs` with the first differing line. Stdlib only; binary `.rbxl` is refused plainly (use `.rbxlx`). `scripts/test/test_place_scripts.py`: 6 tests, OK. Run on the repo's Rojo build: `126 scripts: 126 same, 0 differs`. Suite `Ran 1242 tests`, 1 expected failure, 1 skip.
+
 ### [2026-12-15 03:32] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - checked the line numbers in `plans/FEEL-PASS.md` and `plans/JUMP-AND-CRATER.md` against this repo: `PlayerMoves.apply`/`press`, the phone stick check, `Locomotion.pick` and `MovePoseRunner.easeFov` moved; `FootDust.luau` and the v634/v635 turn items (`MovePoseRunner.turn`, `walkReverse`, `turnAlign.RigidityEnabled`) are absent here, so the build chat resolves those against the place**
