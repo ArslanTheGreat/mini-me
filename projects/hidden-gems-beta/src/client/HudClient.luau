@@ -180,7 +180,7 @@ local function panel(title, lines)
 	body.TextColor3 = Color3.fromRGB(214, 201, 176)
 	body.Text = table.concat(lines, "\n\n")
 	body.Parent = p
-	-- Pass 144: the one close button, 100 x 26 in top right corner, from Shared/CloseButton
+	-- Pass 144: the one close button, 100 x 26 in the top right corner, from Shared/CloseButton
 	local close = CloseButton.make(p)
 	close.Activated:Connect(function()
 		p:Destroy()

@@ -47,11 +47,11 @@ and never "sync everything" to make a hash check pass. This is what stops one si
 rolling back the other side's work. `scripts/src_sync.py apply` already writes only the files named
 in its patch; keep it that way.
 
-## 3. Files the repo does not hold are place-only and must never be written from `src`
+## 3. Boofy's scripts are read-only and must never be written from `src`
 
-These scripts exist in the place and not in this repo. They are **Boofy's and read-only for us**:
-never write them from `src`, never create a repo file with one of these names, and never push a repo
-file onto their place path.
+These place-only scripts exist in the place and not in this repo. They are **Boofy's and read-only
+for us**: never write them from `src`, never create a repo file with one of these names, and never
+push a repo file onto their place path.
 
 | place-only script | owner | read-only rule |
 | --- | --- | --- |
@@ -65,8 +65,15 @@ The full list is whatever
 `python3 scripts/place_scripts.py diff --place <place-export.rbxlx> --src projects/hidden-gems-beta/src`
 prints as `place only`. Add every new place-only name to this table.
 
-**Read-only until synced:** `HudLayout` and `Shop` are also read-only for us until the repo holds
-Boofy's v650 versions. Their old `src` copies must never be pushed; see `plans/RESTORE-V650.md`.
+**Read-only scripts (synced):** `HudLayout` and `Shop` are also **Boofy's and read-only for us**.
+The repo now holds their restored v650 versions so the next repo save writes them back unchanged,
+not so we may rewrite them. Never write these from `src` or push an old copy onto them (see
+`plans/RESTORE-V650.md`).
+
+| read-only script | owner | read-only rule |
+| --- | --- | --- |
+| `HudLayout` | Boofy | read-only for us; never write from `src`; synced v650 copy in `src/shared/HudLayout.luau` |
+| `Shop` | Boofy | read-only for us; never write from `src`; synced v650 copy in `src/server/Shop.luau` |
 
 ## 4. The guard test
 
@@ -80,9 +87,10 @@ Boofy's v650 versions. Their old `src` copies must never be pushed; see `plans/R
    two-name changed list writes exactly those two place paths and nothing else.
 4. Every `.luau` file under `projects/hidden-gems-beta/src` is checked against the place-only table
    above: if `src` ever gains a file whose name would shadow a place-only script, the test fails
-   naming that file.
+   naming that file. `HudLayout` and `Shop` are listed as synced read-only scripts and stay
+   read-only.
 5. The doc still names the backup folder, the last-five rule, the gitignored `captures/` location,
-   all known place-only scripts, and the seven rules.
+   all known place-only and read-only scripts, and the seven rules.
 
 ## 5. Restore recipe
 
