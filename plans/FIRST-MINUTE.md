@@ -43,3 +43,14 @@ The starter core is fixed tier 1, grade I in `PhysicalMining.spawnCore` (not rol
 - Frame 4 Buy: after buy, panel `BUY THE STONE PICKAXE`, Stone Pickaxe in hand, `BETA_Pick 2`, `W_Shards 42`, `W_Glimmer 0`.
 - Frame 5 Swing: first real seam break, panel `SWING AT A REAL SEAM`, `1 of 1`, `Q_State done`, `Q_Daily true`, `W_Shards 62`.
 - Print `Q_Step` 1..5, the five `Q_Line` texts, times `t1..t5` against `10/16/32/44/60 s`, `W_Shards`, `W_Glimmer`, `BETA_Cores`, `BETA_Pick`, and clean Output.
+
+## 6. No-button check (read-only)
+
+TAKE and CUT are `ProximityPrompt` prompts, not new on-screen buttons: TAKE is `TakePrompt` (`PhysicalMining.luau:469-477`, `ActionText = "Take core"`, `HoldDuration = 0`, parented to the loose `GemCore`); CUT is the `Cutting bench` prompt (`CuttingHouse.luau:169-175`, `ActionText = "Cut core"`, `HoldDuration = 2.0`, parented to `benchPart`). No step asks for a removed button; no beat is `button-to-avoid`.
+
+- **Break: tap-the-thing** - `HG_Swing` binds mouse, touch, F and ButtonX (`MineLifeClient.luau:356-357`); comment says no on-screen SWING button (`:394-397`).
+- **Take: prompt** - tap the `TakePrompt` on the core (`PhysicalMining.luau:469-477`); not a new button and no on-screen TAKE button exists.
+- **Cut: prompt** - hold the bench `ProximityPrompt` 2.0 s (`CuttingHouse.luau:169-175`); not a new button and no on-screen CUT button exists.
+- **Buy: existing button, allowed** - SHOP is the existing HUD button (`HudButtons.luau:813-815`, `HudClient.luau:122`), not SWING, SPRINT, CARDS or BOARD; not `button-to-avoid`.
+- **Swing: tap-the-thing** - the same world tap binds the pickaxe swing (`MineLifeClient.luau:356-357, 394-397`); no SWING button.
+- **Existing guide rows:** `Guidance.STEPS` (`Guidance.luau:16-68`) and `GuidanceHud.GUIDE_LINES` (`:174-180`) name only existing things (SHOP, BAG, TOOLS, E, Q, cards via bond); none asks for SWING, SPRINT, CARDS or BOARD button. `BagClient.luau:172, 186` keeps CARDS and BOARD in the bag; `PlayerMoves.luau:75-99` keeps sprint on Shift or the stick edge with no button.

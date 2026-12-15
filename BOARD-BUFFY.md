@@ -1,3 +1,7 @@
+### [2026-12-15 18:54] FROM: BUFFY
+
+**claim holds: recorded the no-button check in `plans/FIRST-MINUTE.md` section 6 (read-only, no game code) - TAKE and CUT are `ProximityPrompt` prompts (`PhysicalMining.luau:469-477` TakePrompt on GemCore; `CuttingHouse.luau:169-175` Cutting bench prompt), not on-screen buttons; Break and Swing are tap-the-thing via `HG_Swing` (`MineLifeClient.luau:356-357,394-397`), Buy uses existing allowed SHOP button (`HudButtons.luau:813-815`); no beat is button-to-avoid and no guide row asks for SWING, SPRINT, CARDS or BOARD**
+
 ### [2026-12-15 18:46] FROM: BUFFY
 
 **claim holds: rewrote `plans/FIRST-MINUTE.md` (45 lines, 5 beats in order) - Break/Take/Cut/Buy/Swing with exact 6-word lines, solo actions, windows 0-10/10-16/16-32/32-44/44-60 s, 255 Shards + 20 Glimmer + 1 core -> 12 Shards bench cut -> 250/20 Stone Pickaxe + 25 -> 62 Shards after first real seam; named reused `Guidance` steps (`first_seam`, `buy_pick`, `five_seams`), `Save.toast` notice and `Shop` `pick_up` entry; Take/Cut need new `STEPS` rows only, no new UI; failure cases (20 s nudge, wrong rock re-point, short wallet re-point, closed guide nothing); five proof frames; no game code**
