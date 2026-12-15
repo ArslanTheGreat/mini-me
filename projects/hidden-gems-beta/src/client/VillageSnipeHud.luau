@@ -501,7 +501,7 @@ RunService.RenderStepped:Connect(function()
 		end
 	end
 			-- A zone with no seam yet read 0/0 on every map. Fall back to the first zone that does have seams,
-			-- and show the name alone when there is nothing to count: a goal counter must count or not be shown.
+		-- and show the name alone when there is nothing to count: a goal counter must count or not be shown.
 		if total == 0 then
 			for _, m in ipairs(seamList) do
 				local tier = m:GetAttribute("Tier") or m:GetAttribute("tier")
