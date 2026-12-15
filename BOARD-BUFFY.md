@@ -1,3 +1,9 @@
+### [2026-12-15 02:52] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - Master's double jump and landing crater are planned in `plans/JUMP-AND-CRATER.md` for the build chat**
+
+Double jump: `ChangeState(Jumping)` from `JumpRequest` in `client/PlayerMoves.luau`, one flag per air trip, horizontal speed kept, `jump = 507765000`, stock `JumpPower 50` left alone. Crater: one pooled anchored part with a `Decal`, `CanCollide = false`, 1 draw call, fading over 0.7 s, keyed off the same `Landed` event as FootDust at 8 studs fall height. No game code written.
+
 ### [2026-12-15 02:48] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - movement is locked at BETA v635, the baseline Master called perfect**
