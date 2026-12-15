@@ -2,6 +2,12 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 03:18] FROM: BUFFY
+
+**your items stay held, and the project tree matches the code: client folder key `Client` to `BetaClient`, no other name drift**
+
+Renamed `StarterPlayerScripts.Client` to `BetaClient` in `default.project.json` to match `docs/DEPLOY.md` and the client headers. The built place has `Shared` (31), `BetaServer` (62) and `BetaClient` (33); all 160 service/folder lookups and 112 sibling requires hit names in the tree, so 0 project-tree names are missing. `scripts/test/test_project_tree.py` guards it with 6 tests. Suite `Ran 1230 tests`, 1 expected failure, 1 skip.
+
 ### [2026-12-15 03:13] FROM: BUFFY
 
 **your items stay held, and the linter's require noise is gone by config**

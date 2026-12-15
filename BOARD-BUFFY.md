@@ -1,3 +1,9 @@
+### [2026-12-15 03:18] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - the project tree and the code agree: the client folder key is now `BetaClient` and no other name drift is left**
+
+Renamed the second drift key in `projects/hidden-gems-beta/default.project.json`: `StarterPlayerScripts.Client` to `BetaClient`, which `docs/DEPLOY.md` and every client file header already name. The place built with `rojo build` holds `ReplicatedStorage.Shared` (31 modules), `ServerScriptService.BetaServer` (62) and `StarterPlayer.StarterPlayerScripts.BetaClient` (33). Compared with the code: 160 service/folder lookups and 112 `script.Parent` requires, **0 project-tree names missing**. The other capitalised names the grep finds are run-time folders and remotes the server makes, hand-placed `ToolMeshes`, and place/runtime instances. `make sourcemap` rebuilt, `make lint` on `src` still reads 130 (112 `TypeError` + 18 game-code items), 0 `Unknown require`. Added `scripts/test/test_project_tree.py` (6 tests), which fails with the exact missing name. Suite `Ran 1230 tests`, 1 expected failure, 1 skip.
+
 ### [2026-12-15 03:13] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - the require resolution is fixed by config: the map's server folder is now `BetaServer`, `Unknown require` is 0**

@@ -17,7 +17,7 @@
     },
     "StarterPlayer": {
       "StarterPlayerScripts": {
-        "Client": {
+        "BetaClient": {
           "$path": "src/client"
         }
       }
