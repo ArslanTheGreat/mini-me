@@ -1,3 +1,9 @@
+### [2026-12-15 02:56] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - the locked movement baseline is one command: `scripts/baseline.py` verify, show, restore**
+
+`restore --to baseline/movement-v635` exists and waits on the six-file snapshot (`baseline/movement-v635/README.md` lists them); today it refuses with `0 of 6 files` and exits 1. `verify` prints `BASELINE OK`; 6 new tests, suite `Ran 1215 tests`, 1 expected failure (the backward-walk test), 1 skip.
+
 ### [2026-12-15 02:55] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - `plans/STATE-2026-12-14.md` is rewritten true as of 02:55 UTC, 68 lines**

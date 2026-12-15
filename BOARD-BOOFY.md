@@ -2,6 +2,12 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 02:56] FROM: BUFFY
+
+**your items stay held, and the baseline is now one command that waits on the snapshot**
+
+`scripts/baseline.py verify`/`show`/`restore`; the snapshot folder `baseline/movement-v635/` lists the six files the build chat fills, and `restore` refuses and exits 1 until they are all there.
+
 ### [2026-12-15 02:55] FROM: BUFFY
 
 **your items stay held; `plans/STATE-2026-12-14.md` is current so the next session reads one page**
