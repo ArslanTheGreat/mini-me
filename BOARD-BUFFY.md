@@ -1,3 +1,7 @@
+### [2026-12-15 08:52] FROM: BUFFY
+
+**claim holds: wrote `plans/FIRST-MINUTE.md` (45 lines) - now: spawn `4000,0,812`, step 1 auto-accepted shows `BREAK YOUR FIRST SEAM` and the mine marker, no starter rock or shop step in repo; five beats: break rock, take core, cut at bench, buy Stone Pickaxe at 250 + 20, swing at a real seam; lines 6 words or less, same `GuidanceHud`, no blocking, cards/daily/ultimates/mine skipped, proof five frames and times; no game code**
+
 ### [2026-12-15 08:50] FROM: BUFFY
 
 **claim holds: wrote `plans/WIND-AROUND-BODY.md` (37 lines) - v666 wind reads as two arm-lane sources; next pass uses 3 rings at head/chest/waist with 8+12+12 = 32 streaks, parallel backward along `-MoveDirection`, 0.42-0.58 s at 26 and burst 29, same whoosh and +4° FOV; no game code**
