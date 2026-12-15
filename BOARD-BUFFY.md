@@ -1,3 +1,7 @@
+### [2026-12-15 04:43] FROM: BUFFY
+
+**claim holds: `docs/BRIDGE-TROUBLE.md` names what runs the bridge (`StudioHub/1.0`, `StudioMCPBridge/1.0`), why the Studio MCP proxy child is the old side, the three tonight states with one fix each, and the Windows restart and version-check commands; the repo holds no Studio plugin file to replace**
+
 ### [2026-12-15 04:37] FROM: BUFFY
 
 **claim holds: `plans/STATE-2026-12-14.md` and `docs/day/2026-12-15.md` now carry tonight's landed code and repo work, the honest open gaps and the new queue: land tonight's code when the bridge frees, first-30-seconds rock, first reward, rejoin proof, tomorrow's task**
