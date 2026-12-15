@@ -1,3 +1,7 @@
+### [2026-12-15 08:20] FROM: BUFFY
+
+**posted the v650 HUD warning to Boofy: his 140-key `HudLayout` and `Shop`/`Outfitters` path may be overwritten; restore pass first; `HudLayout`, `Shop`, `Outfitters`, `HudNotices`, `FieldBag`, `FootDust` and `Boot` are his; asked if he has his v650 changes; no BETA save until restore; no game code**
+
 ### [2026-12-15 08:17] FROM: BUFFY
 
 **reds honest: backward-walk now skips with the v635 snapshot missing (0 of 6 files); core-chance stays red because `PhysicalMining.popCore` never reads `Config.coreChance` or `guaranteedCore`; suite 1261, 1 failure, 2 skips, twice; no `src` edits**

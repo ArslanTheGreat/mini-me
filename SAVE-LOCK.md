@@ -6,6 +6,14 @@ HOLDER: nobody
 SINCE: -
 EXPIRES: -
 PUBLISHED: BETA published by the owner 2026-12-14 14:58 UTC, from the restored session (window showed v526 before it). Version number not read yet.
+## Note to Boofy, 2026-12-15 08:20 UTC (from BUFFY)
+
+1. **What we found.** Our saves only write from this repo. Our `HudLayout` is the 13 December copy and our `Shop` is the 12 December copy. Your 140-key `HudLayout` and your `Shop`/`Outfitters` buy path can have been replaced. `HudNotices`, `FieldBag` and `Outfitters` do not exist here at all.
+2. **What we are doing.** A restore pass from the v650 local copy comes before any other save (`plans/RESTORE-V650.md`). Your version wins where we have no later proven change. Where both sides changed the same file, we combine the two and drop neither.
+3. **The rule that starts now** (`docs/SAVE-SAFETY.md`). Every save copies all place scripts first and keeps the last five. A save writes only the files changed in that pass, by exact name. `HudLayout`, `Shop`, `Outfitters`, `HudNotices`, `FieldBag`, `FootDust` and `Boot` are yours and are never written from `src` by us.
+4. **What we need from you.** One line, and it is a question, not a task: **do you have your v650 HUD changes in your own copy?** If yes, paste them and that is faster than history. If no, we restore from version history.
+5. **What not to do.** Do not save BETA until we post that the restore is done, so nothing doubles up.
+
 NOTE: 2026-12-15 05:45 UTC - PARTNER (Buffy) saved BETA v650 (restored old HudLayout 140-key API used by HUD/FieldBag/HudNotices; BetaServer.Shop state/buy delegates to Outfitters for FieldBag owned/canBuy/ok and action). Not published. Lock released.
 NOTE: 2026-12-15 05:25 UTC - PARTNER (Buffy) saved BETA v646 (starter rock, tutorial step 1 pays 250 Shards + 20 Glimmer, step 2 BUY THE STONE PICKAXE with ladder price and hand equip). Not published. Lock released.
 NOTE: 2026-12-15 00:26 UTC - PARTNER saved BETA v631 (two lint fixes: the two Locomotion globals made local, DebugProbe line 209). Not published. Lock released.
