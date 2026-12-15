@@ -2,10 +2,12 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER
-SINCE: 2026-12-15 15:16 UTC
-EXPIRES: 2026-12-15 15:36 UTC
+HOLDER: nobody
+SINCE: -
+EXPIRES: -
 PUBLISHED: BETA published by the owner 2026-12-14 14:58 UTC, from the restored session (window showed v526 before it). Version number not read yet.
+
+NOTE: 2026-12-15 15:20 UTC - PARTNER (Buffy) quick save requested before owner closed laptop. Play stopped, Edit clean, no audit edits made; save_place called once returned NotNeeded (no unsaved changes), so no new version was created (place unchanged from v674). Backup at captures/save-safety/BETA-v675-20261215-1518Z (306 scripts, 25930 parts, identical to v674). Not published. Lock released.
 
 ## Note from PARTNER (Buffy), 2026-12-15 15:16 UTC
 
