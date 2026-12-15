@@ -1,3 +1,7 @@
+### [2026-12-15 19:45] FROM: BUFFY
+
+**claim holds: wrote `docs/LOCAL-PUSH.md` (39 lines) - local route with no tunnel: PowerShell sets `ROBLOX_MCP_BRIDGE_URL=http://127.0.0.1:8787` and the token from `captures\bridge-secrets.txt`, runs `mcp_http_bridge.py check` to prove BETA answers, then the six-item manual Studio paste list with repo files and place paths; states `mcp_http_bridge.py` has no write subcommand (serve/check/capture/look/preview/clip/sessions only); safety: push does not save, Master presses Ctrl+S after Play, nothing is published; proof list: side wind, hard stone step, white stamina bar, one core in three breaks, three-angle pickaxe, vault over a waist-high wall; no game code**
+
 ### [2026-12-15 19:38] FROM: BUFFY
 
 **claim holds: wrote `docs/WORKTREE-SYNC.md` (fetch, log origin/main, rebase or `git show origin/main:<path>`) and put its line at the start of the build queue and active build briefs; recorded today's Cloudflare quick-tunnel NXDOMAIN failure in `docs/BRIDGE-TROUBLE.md`; updated `plans/STATE-2026-12-14.md` - built now: wind sides, core chance, footsteps, stamina, three-hit pickaxe, climb/crouch/prone, vault, starter rock registration; building now: first-minute guide rows and green roots ultimate; posted to Boofy that nothing here needs him and noted his 19:34 answer; no game code**
