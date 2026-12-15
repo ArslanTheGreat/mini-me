@@ -66,6 +66,22 @@ local function jointOf(character, jointName: string)
 	return nil
 end
 
+-- PASS 317: R6 joint lookup. The R6 arm is `Right Arm`, its shoulder is the `Right Shoulder` Motor6D under
+-- the Torso, and the hip/waist is `RootJoint` on the HumanoidRootPart. `jointOf` above only knows the R15 names.
+local function r6JointOf(character, name: string)
+	for _, item in ipairs(character:GetDescendants()) do
+		if item.Name == name and (item:IsA("Motor6D") or item.ClassName == "AnimationConstraint") then
+			return item
+		end
+	end
+	return nil
+end
+
+-- Rotate a Motor6D about its joint pivot in the parent (Torso) frame without moving C0's position.
+local function poseAtJoint(baseC0: CFrame, rotation: CFrame): CFrame
+	return CFrame.new(baseC0.Position) * rotation * baseC0.Rotation
+end
+
 local function toolOf(character)
 	for _, child in ipairs(character:GetChildren()) do
 		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
@@ -189,10 +205,13 @@ function PickaxeSwing.release(character)
 				joint.Transform = anchor
 			end)
 		end
-		if state and state.r6 and state.rootJoint and state.rootBase then
-			pcall(function()
-				state.rootJoint.Transform = state.rootBase
-			end)
+		-- PASS 317: R6 writes the rest offset in C0, so put the C0 captured at swing start back on release.
+		if state and state.r6 then
+			if state.shoulder and state.shoulderBaseC0 then
+				pcall(function()
+					state.shoulder.C0 = state.shoulderBaseC0
+				end)
+			end
 		end
 	end
 	return true
@@ -241,20 +260,13 @@ end
 -- a length and no poses. The arm is driven from `PickaxeClip`'s keys on the joints R6 has: `Right Shoulder` takes
 -- the pitch (with the elbow fold added, because R6 has no elbow joint) and the roll, and `RootJoint` takes the
 -- waist as a pitch capped at 8 degrees.
+-- PASS 317: THE WRITE REACHES THE RIG. A Motor6D's `Transform` is rewritten by the Animator every frame on this
+-- R6 rig (the same fact `MovePose.write` records for the walk), so writing `Right Shoulder.Transform` here was
+-- discarded and the arm/pickaxe never moved. The write is now `C0 = pose * baseC0` (parent Torso frame), which
+-- the stock clips do not overwrite. `RootJoint` is left to `MovePoseRunner` so the two writers cannot fight.
 function PickaxeSwing.playR6(character, kind, onImpact)
 	-- Bare hands still swing on the same R6 arm; with no pickaxe there is no handle to measure.
-	-- PASS 290: on R6 the shoulder joint is a child of the Torso, not of the arm, so the joint is found by name
-	-- anywhere in the character. The same lookup finds `RootJoint` on the HumanoidRootPart.
-	local function findJoint(name: string)
-		for _, item in ipairs(character:GetDescendants()) do
-			if item.Name == name and (item:IsA("Motor6D") or item.ClassName == "AnimationConstraint") then
-				return item
-			end
-		end
-		return nil
-	end
-	local shoulder = findJoint(PickaxeClip.R6_SHOULDER)
-	local rootJoint = findJoint(PickaxeClip.R6_ROOT)
+	local shoulder = r6JointOf(character, PickaxeClip.R6_SHOULDER)
 	if not shoulder then
 		print("[Swing] no Right Shoulder on this rig: no swing")
 		return 0
@@ -285,8 +297,7 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		startedWall = startedWall,
 		shoulder = shoulder,
 		shoulderBase = shoulder.Transform,
-		rootJoint = rootJoint,
-		rootBase = rootJoint and rootJoint.Transform or nil,
+		shoulderBaseC0 = if shoulder:IsA("Motor6D") then shoulder.C0 else nil,
 	}
 	-- Pass 161: the stand the swing started in, kept so the release can put it back exactly.
 	if hum then
@@ -370,9 +381,11 @@ RunService.PreSimulation:Connect(function(dt)
 			if (state.comboStage or 1) > 1 then
 				pose = PickaxeClip.sampleStrikeR6(state.comboStage, state.elapsed)
 			end
-			state.shoulder.Transform = state.shoulderBase * CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))
-			if state.rootJoint and state.rootBase then
-				state.rootJoint.Transform = state.rootBase * CFrame.Angles(math.rad(pose.rootPitch), 0, 0)
+			local shoulderPose = CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))
+			if state.shoulderBaseC0 then
+				state.shoulder.C0 = poseAtJoint(state.shoulderBaseC0, shoulderPose)
+			else
+				state.shoulder.Transform = state.shoulderBase * shoulderPose
 			end
 			character:SetAttribute("HG_SwingFrameNow", pose.frame)
 			character:SetAttribute("HG_SwingPitch", pose.pitch)

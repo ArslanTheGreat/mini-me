@@ -58,13 +58,28 @@ local HAND_TO_HANDLE = CFrame.fromMatrix(Vector3.zero, Vector3.new(0, -1, 0), Ve
 -- on a pole. The tilt turns the handle about its own Z (the head's tips) inside the swing plane, so the shaft
 -- stays along the arm and only the head comes forward. Measured in Play; the print in `Pickaxe.grip` gives the
 -- head's ahead and up offsets and the handle's angle against the arm.
-Pickaxe.GRIP_TILT_DEG = -25
+-- PASS 317: 45 degrees forward off the shoulder, with the head clearly up and ahead. The old -25 left the
+-- shaft nearly upright beside the shoulder, which read as resting on it from behind.
+Pickaxe.GRIP_TILT_DEG = -45
 
-function Pickaxe.gripFrames(handle)
+-- PASS 317: R6 has no separate hand part. `Right Arm` is one 1 x 2 x 1 block whose pivot is the arm centre,
+-- so a grip at C0 position zero sat on the shoulder/upper arm and the pickaxe grew out of the shoulder. The
+-- fist is at the bottom of the arm, so the grip point moves down there for R6; an R15 `RightHand` already has
+-- its pivot in the fist and keeps the zero offset.
+Pickaxe.R6_HAND_OFFSET = Vector3.new(0, -0.82, 0)
+
+function Pickaxe.gripOffset(hand)
+	if hand and hand.Name == "Right Arm" then
+		return Pickaxe.R6_HAND_OFFSET
+	end
+	return Vector3.zero
+end
+
+function Pickaxe.gripFrames(handle, hand)
 	local size = handle.Size
 	-- +X is the butt in the placed mesh, so the fist closes there and the head (-X) stands up out of it
 	local c1 = CFrame.new(Pickaxe.GRIP_FROM_CENTRE * size.X, 0, 0)
-	local c0 = HAND_TO_HANDLE * CFrame.Angles(0, math.rad(Pickaxe.GRIP_TILT_DEG), 0)
+	local c0 = CFrame.new(Pickaxe.gripOffset(hand)) * HAND_TO_HANDLE * CFrame.Angles(0, math.rad(Pickaxe.GRIP_TILT_DEG), 0)
 	return c0, c1
 end
 
@@ -179,14 +194,20 @@ function Pickaxe.grip(tool, character)
 			end
 		end
 	end
+	local c0, c1 = Pickaxe.gripFrames(handle, hand)
 	local existing = hand:FindFirstChild("HGGrip")
-	if existing and existing:IsA("Motor6D") and existing.Part1 == handle and dropped == 0 then
+	if existing and existing:IsA("Motor6D") and existing.Part1 == handle then
+		-- PASS 317: always write the current rest frames. An existing joint from an older grip kept its old
+		-- C0/C1, so a re-equip or a script reload could leave the pickaxe on the previous (shoulder) offset.
+		existing.Part0 = hand
+		existing.C0 = c0
+		existing.C1 = c1
+		tool:SetAttribute("GripKind", "Motor6D")
 		return existing
 	end
 	if existing then
 		existing:Destroy()
 	end
-	local c0, c1 = Pickaxe.gripFrames(handle)
 	local joint = Instance.new("Motor6D")
 	joint.Name = "HGGrip"
 	joint.Part0 = hand
