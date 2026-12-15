@@ -33,11 +33,16 @@ local function log(line)
 end
 
 local function villageSpawn(): BasePart?
-	local town = workspace:FindFirstChild("HG_Town_G0")
-	local props = town and town:FindFirstChild("HG_Town_G9_Props")
-	local spawn = props and props:FindFirstChild("HG_Spawn")
-	if spawn and spawn:IsA("BasePart") then
-		return spawn
+	for _, names in ipairs({
+		{ "HG_Town_G0", "HG_Town_G9_Props" },
+		{ "HG_Wellmouth_G0", "HG_Wellmouth_G9_Props" },
+	}) do
+		local town = workspace:FindFirstChild(names[1])
+		local props = town and town:FindFirstChild(names[2])
+		local spawn = props and props:FindFirstChild("HG_Spawn")
+		if spawn and spawn:IsA("BasePart") then
+			return spawn
+		end
 	end
 	return nil
 end

@@ -493,13 +493,20 @@ end
 local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: number?)
 	local rank = RANK[TIER_RANK[tier] or "C"]
 	local kind = TIER_KIND[tier] or "tier1"
+	local tutorial = tier == "tutorial"
 	local row = nil
 	pcall(function()
 		local SharedMining = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Mining"))
 		row = SharedMining.makeCore(kind, math.random(), math.random())
-		-- Pass 139: a seam shows its grade on the wall, so the core it drops must carry that grade. The
-		-- numeral the player walked to is the numeral they get.
-		if row and forcedGrade then
+		if row and tutorial then
+			-- The starter core is fixed Tier 1, grade I, so the bench cut always pays 12 Shards.
+			row.tier = 1
+			row.grade = 1
+			row.gradeName = Config.gradeNames[1] or "I"
+			row.label = "Tier 1 core (" .. row.gradeName .. ")"
+		elseif row and forcedGrade then
+			-- Pass 139: a seam shows its grade on the wall, so the core it drops must carry that grade. The
+			-- numeral the player walked to is the numeral they get.
 			-- Pass 149: the letter comes from Config, not from a second helper. A missing or old
 			-- `Mining.gradeName` used to stop this block half way and leave the core wearing the random
 			-- letter it was made with.
@@ -509,7 +516,8 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 		end
 	end)
 	if not row then
-		row = { tier = if kind == "tier2" then 2 else 1, gradeName = "I", fromKind = kind, label = tier .. " core" }
+		local fallbackTier = if kind == "tier2" then 2 else 1
+		row = { tier = fallbackTier, grade = 1, gradeName = "I", fromKind = kind, label = "Tier " .. fallbackTier .. " core (I)" }
 	end
 
 	local core = Instance.new("Part")
@@ -636,6 +644,13 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 				Guidance.coreTaken(who)
 			end
 		end)
+		local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
+		local pickup = remotes and remotes:FindFirstChild("Pickup")
+		if pickup then
+			pcall(function()
+				pickup:FireClient(who, rank, tier)
+			end)
+		end
 		core:Destroy()
 	end)
 
@@ -711,13 +726,17 @@ local function popCore(seam: Model, player: Player, tier: string)
 			forced = math.clamp(math.floor(number), 1, #Config.gradeNames)
 		end
 	end
-	local core = spawnCore(pivot * CFrame.new(0, 0.5, 1.2), player, tier, forced)
+	local core, coreRow = spawnCore(pivot * CFrame.new(0, 0.5, 1.2), player, tier, forced)
 	-- The starter core keeps only the Take prompt, so the first-minute beat says TAKE.
 	if kind == "tutorial" then
 		local looseCut = core:FindFirstChild("CutPrompt")
 		if looseCut then
 			looseCut:Destroy()
 		end
+	end
+	local Save = sibling("Save")
+	if Save and type(Save.toast) == "function" and coreRow then
+		pcall(Save.toast, player, "Found a " .. tostring(coreRow.label))
 	end
 	local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
 	local pop = remotes and remotes:FindFirstChild("CorePop")
@@ -945,7 +964,8 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	local ok = false
 	if MiningService then
 		ok = pcall(function()
-			MiningService._hit(player, seam)
+			-- quiet: PhysicalMining pays the seam and owns the loose core, so the legacy prompt path must not add one.
+			MiningService._hit(player, seam, true)
 		end)
 	end
 	if not ok then

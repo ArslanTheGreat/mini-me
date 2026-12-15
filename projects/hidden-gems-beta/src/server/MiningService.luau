@@ -93,8 +93,12 @@ local function coin()
 	return math.random()
 end
 
-local function reward(player, model)
+local function reward(player, model, quiet)
 	Save.profile(player)
+	-- PhysicalMining owns the loose core and its Take prompt; its hit call must not also add a core to the bag.
+	if quiet then
+		return
+	end
 	local kind = model:GetAttribute('Kind') or 'tier1'
 	local core = Mining.makeCore(kind, coin(), coin())
 	-- Pass 88: the miner owns the list, so the payout and the bench always agree.
@@ -122,7 +126,7 @@ local function setSpent(model, spent)
 	end
 end
 
-local function onPrompt(player, model)
+local function onPrompt(player, model, quiet)
 	local s = nodeState(model)
 	if s.respawnAt > os.clock() then
 		Save.toast(player, 'This seam is spent. It regrows soon.')
@@ -153,7 +157,7 @@ local function onPrompt(player, model)
 	s.hits[player.UserId] = 0
 	local prompt = model:FindFirstChildWhichIsA('ProximityPrompt')
 	if prompt then prompt.ActionText = 'Mine' end
-	reward(player, model)
+	reward(player, model, quiet)
 	s.respawnAt = os.clock() + (model:GetAttribute('Regrow') or 45)
 	setSpent(model, true)
 end
@@ -188,8 +192,8 @@ function MiningService.regrow()
 	end
 end
 -- Test hook: lets a Studio session fire one hit without a real prompt press.
-function MiningService._hit(player, model)
-	onPrompt(player, model)
+function MiningService._hit(player, model, quiet)
+	onPrompt(player, model, quiet)
 end
 
 return MiningService

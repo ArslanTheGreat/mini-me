@@ -332,8 +332,22 @@ function ToolOwn.start()
 
 	ToolOwn.sanitizeStarterPack()
 
+	-- A character that already exists when ToolOwn starts (a player who joined during boot) never fires
+	-- CharacterAdded again. Put the free Wood Pickaxe in that hand too.
+	local function handPickaxe(player)
+		local char = player.Character
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		if not hum then
+			return
+		end
+		task.spawn(function()
+			pcall(ToolOwn.equip, player, "pickaxe")
+		end)
+	end
+
 	local function hook(player)
 		ToolOwn.sync(player)
+		handPickaxe(player)
 		task.delay(1, function()
 			ToolOwn.sanitize(player)
 		end)
@@ -347,6 +361,7 @@ function ToolOwn.start()
 		end)
 		player:GetAttributeChangedSignal("BETA_Pick"):Connect(function()
 			ToolOwn.sync(player)
+			handPickaxe(player)
 		end)
 		player:GetAttributeChangedSignal("HG_Tools"):Connect(function()
 			ToolOwn.sync(player)
