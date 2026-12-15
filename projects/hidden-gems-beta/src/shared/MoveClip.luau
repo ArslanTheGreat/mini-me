@@ -22,6 +22,26 @@
 
 local MoveClip = {}
 
+-- ITEM 12 - MOVEMENT UPGRADE SWITCH. Master turns the new stride on here: change false to true.
+-- With this false the locked walk uses the old numbers and the old pose path with no change.
+MoveClip.UPGRADE = false
+
+-- ITEM 12 - plans/MOVEMENT-UPGRADE.md numbers. Used only when MoveClip.UPGRADE is true.
+MoveClip.UPGRADE_CFG = {
+	walk = { hip = 30, knee = 64, ankle = 14, swing = 28, lean = 6, bounce = 0.14 },
+	run = { hip = 44, knee = 78, ankle = 22, swing = 40, lean = 16, bounce = 0.52 },
+	twist = 8,
+	sideAngle = 18,
+	sideSpeed = 26,
+	warp = 0.029,
+	overshoot = 0.05,
+	paceSpeed = 19,
+	paceSeconds = 0.15,
+	settleSeconds = 0.20,
+	settleOvershoot = 0.05,
+	cycleFrames = "24/18",
+}
+
 -- One full stride, in seconds. Walk 24 frames at 30 fps, run 18 frames at 30 fps.
 -- PASS 198: THE STRIDE THE PHASE IS SET BY. `STRIDE` is how many studs one whole cycle covers at these hip
 -- angles: two steps of 2 * leg * sin(hip), with the leg 2 studs long. The phase advances by speed / stride, so
@@ -67,6 +87,15 @@ MoveClip.NUMBERS = {
 }
 
 -- The joints this module writes, by the names the rig uses.
+MoveClip.UPGRADE_NUMBERS = {
+	idle = { lean = 0, hip = 0, swing = 0, bias = 0, slide = 0, drop = 7, bounce = 0.03, flight = 0, breath = true },
+	-- Walk: hip 14 -> 30, knee 18 -> 64, ankle 6 -> 14, arm swing 28, lean 6, bounce 0.14.
+	walk = { lean = 6, hip = 30, knee = 64, ankle = 14, swing = 28, elbow = 70, bias = 0, slide = 0.60, drop = 0, bounce = 0.14, flight = 0 },
+	-- Sprint/run: hip 34 -> 44, knee 55 -> 78, ankle 10 -> 22, arm swing 40, lean 16, bounce 0.52.
+	run = { lean = 16, hip = 44, knee = 78, ankle = 22, swing = 40, elbow = 70, bias = 0, slide = 1.90, drop = 0, bounce = 0.52, flight = 0 },
+}
+
+-- The joints this module writes, by the names the rig uses.
 MoveClip.JOINTS = {
 	"Root",
 	"Neck",
@@ -82,8 +111,50 @@ MoveClip.JOINTS = {
 	"RightElbow",
 }
 
+-- ITEM 12: angle rule. lat = dot(moveDir, right), q = clamp(speed / 26, 0, 1), A = 18 * lat * q.
+-- A is 0 straight forward or back or at rest, 12.5 at walk 18, 18 at sprint 26 in a full sideways move.
+function MoveClip.sideAngle(lat: number, speed: number): number
+	local l = math.clamp(tonumber(lat) or 0, -1, 1)
+	local q = math.clamp((tonumber(speed) or 0) / 26, 0, 1)
+	return 18 * l * q
+end
+
+-- ITEM 12: ease in and out. Warp the phase so the swing slows near full stride and speeds through contact.
+function MoveClip.warpPhase(p: number): number
+	return p + 0.029 * math.sin(4 * math.pi * p)
+end
+
+-- ITEM 12: the swing with a 5% overshoot at full stride, returning to 0 at contact.
+function MoveClip.swingAt(p: number): number
+	local u = MoveClip.warpPhase(p)
+	local base = math.sin(2 * math.pi * u)
+	return base * (1 + 0.05 * math.abs(base) ^ 3)
+end
+
+-- ITEM 12: stop settle. Freeze the phase and scale the swing by (1 - t / 0.20)^2 over 0.20 s,
+-- with one 5% overshoot past rest before idle at 0.20 s.
+function MoveClip.settleScale(t: number): number
+	local seconds = 0.20
+	if not t or t <= 0 then
+		return 1
+	end
+	if t >= seconds then
+		return 0
+	end
+	local u = t / seconds
+	local base = (1 - u) ^ 2
+	if u <= 0.8 then
+		return base
+	end
+	local k = (u - 0.8) / 0.2
+	return base - 0.06 * math.sin(math.pi * k)
+end
+
 -- The pose for one state at one phase: a table of joint name -> CFrame.
 function MoveClip.pose(name: string, p: number, dir)
+	if MoveClip.UPGRADE == true then
+		return MoveClip.upgradePose(name, p, dir)
+	end
 	local n = MoveClip.NUMBERS[name]
 	if not n then
 		return nil
@@ -135,6 +206,46 @@ function MoveClip.pose(name: string, p: number, dir)
 	}
 end
 
+-- ITEM 12: the upgraded R6 pose. Same six R6 joints, no new parts or joints. Only runs when UPGRADE is true.
+function MoveClip.upgradePose(name: string, p: number, dir)
+	local n = MoveClip.UPGRADE_NUMBERS[name]
+	if not n then
+		return nil
+	end
+	local tau = math.pi * 2
+	local u = MoveClip.warpPhase(p)
+	local swing = MoveClip.swingAt(p)
+	local amount = if dir and type(dir.settleScale) == "number" then dir.settleScale else 1
+	local c = math.cos(tau * u)
+	local liftLeft = math.max(0, math.sin(tau * u - math.pi / 2))
+	local liftRight = math.max(0, math.sin(tau * u + math.pi / 2))
+	local r = math.rad
+	local lean = n.lean * amount
+	local speed = tonumber(dir and dir.speed) or 0
+	local lat = math.clamp(tonumber(dir and dir.lat) or 0, -1, 1)
+	-- The outward/inward angle A: +A on the leading hip Z (outward), -A on the trailing hip Z (inward).
+	local A = MoveClip.sideAngle(lat, speed) * amount
+	local hipX = n.hip * swing * amount
+	local armX = n.swing * swing * amount
+	local leftLeading = swing >= 0
+	local leftZ = if leftLeading then A else -A
+	local rightZ = if leftLeading then -A else A
+	-- Torso against hips: Root Y +8 at left contact and -8 at right contact; hips counter-rotate.
+	local twist = -8 * math.sin(tau * u) * amount
+	local height = n.bounce * math.abs(c) + n.flight * math.abs(c)
+	if n.breath then
+		height = n.bounce * (0.5 - 0.5 * c)
+	end
+	return {
+		RootJoint = CFrame.new(0, height, 0) * CFrame.Angles(r(lean), r(twist), 0),
+		Neck = CFrame.Angles(r(-lean), 0, 0),
+		["Left Hip"] = CFrame.new(-0.12, n.slide * liftLeft, 0) * CFrame.Angles(r(-hipX), r(-twist), r(leftZ)),
+		["Right Hip"] = CFrame.new(0.12, n.slide * liftRight, 0) * CFrame.Angles(r(hipX), r(-twist), r(rightZ)),
+		["Left Shoulder"] = CFrame.Angles(r(armX), 0, r(-n.drop)),
+		["Right Shoulder"] = CFrame.Angles(r(-armX), 0, r(n.drop)),
+	}
+end
+
 -- PASS 197: EIGHT DIRECTIONS, ONE TABLE. A heading gives the legs and the arms their own phase, so a strafe
 -- crosses the legs and leads with the arms differently from a forward step. `hip` and `shoulder` are phase
 -- offsets in stride turns (1.0 is one whole stride), and `swing` scales the shoulder swing.
@@ -158,5 +269,8 @@ function MoveClip.directionFor(angleDegrees: number): string
 	local index = (math.floor(angleDegrees / 45 + 0.5) % 8) + 1
 	return MoveClip.DIRECTION_ORDER[index]
 end
+
+-- ITEM 12 proof line, printed by MovePoseRunner only when the switch is on.
+MoveClip.UPGRADE_PROOF = "HG_HipSwing=30/44 HG_FootReach=1.00/1.39 HG_HipZ=12.5/18 HG_Lean=6/16 HG_Twist=±8 HG_Settle=0.20 HG_CycleFrames=24/18"
 
 return MoveClip

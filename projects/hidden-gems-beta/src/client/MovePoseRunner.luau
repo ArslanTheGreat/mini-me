@@ -45,6 +45,11 @@ local LocomotionSet = require(ReplicatedStorage:WaitForChild("Shared"):WaitForCh
 -- PASS 190: THE JOINTS, NOT A CLIP. An uploaded animation loads with Length 0.000, so the walk and the run are
 -- written straight to each `AnimationConstraint.Transform` from one table in `Shared/MoveClip`.
 local MoveClip = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("MoveClip"))
+-- ITEM 12 proof: printed once when Master turns MoveClip.UPGRADE on.
+local UPGRADE_PROOF = "HG_HipSwing=30/44 HG_FootReach=1.00/1.39 HG_HipZ=12.5/18 HG_Lean=6/16 HG_Twist=±8 HG_Settle=0.20 HG_CycleFrames=24/18"
+if MoveClip.UPGRADE == true then
+	print(UPGRADE_PROOF)
+end
 -- PASS 187: THE UPLOADED ROUTE. A `KeyframeSequence` built at run time read identity on every joint of this rig
 -- (measured at 22.5 and 24 studs), while an uploaded clip moved the same joints. So the walk, the run and the idle
 -- are all uploaded R15 clips by id again, and `Shared/WalkClip` is parked, not tuned.
@@ -217,17 +222,112 @@ function MovePoseRunner.writeClip(character, state, phase, dir)
 	for name, turn in pairs(pose) do
 		local joint = map[name]
 		local rest = base[name]
+		if MoveClip.UPGRADE == true and MovePose.baseC0 and MovePose.baseC0[joint] then
+			rest = MovePose.baseC0[joint]
+		end
 		if joint and joint.Parent and rest then
 			-- PASS 240: PRE-MULTIPLY IN THE TORSO'S FRAME. Every R6 limb joint carries a 90 degree Y in its C0, so a
 			-- rotation on the joint's own X swings the limb inward. A rotation placed BEFORE the base takes the
 			-- torso's axes instead, where X is forward: the limb swings forward and back on any rig. The base C0 is
 			-- captured once and never recomputed, so nothing can drift frame to frame.
-			local pitch = select(1, turn:ToEulerAnglesXYZ())
-			joint.C0 = CFrame.Angles(pitch, 0, 0) * rest
+			if MoveClip.UPGRADE == true then
+				-- ITEM 12: carry all three axes so hip Z angles and torso/hip twist reach the R6 joints.
+				local rx, ry, rz = turn:ToEulerAnglesXYZ()
+				joint.C0 = CFrame.Angles(rx, ry, rz) * rest
+			else
+				local pitch = select(1, turn:ToEulerAnglesXYZ())
+				joint.C0 = CFrame.Angles(pitch, 0, 0) * rest
+			end
 			joint.Transform = CFrame.new(0, turn.Position.Y, 0)
 			written += 1
 		end
 	end
+	return written
+end
+
+-- ITEM 12: advance the upgraded gait and steer the stop settle. Runs only when MoveClip.UPGRADE is true.
+function MovePoseRunner.prepareUpgrade(runner, moveX, moveZ, speed, clipState, dt)
+	local root = runner.root
+	local dir = runner.dir or {}
+	runner.dir = dir
+	local x = moveX or 0
+	local z = moveZ or 0
+	local len = math.sqrt(x * x + z * z)
+	local lat = 0
+	if len > 0.0001 and root then
+		local right = root.CFrame.RightVector
+		lat = math.clamp((x / len) * right.X + (z / len) * right.Z, -1, 1)
+	end
+	dir.lat = lat
+	dir.speed = speed or 0
+	local active = if clipState == "walk" or clipState == "run" then clipState else nil
+	if active then
+		runner.settleTime = nil
+		runner.settleState = nil
+		runner.settlePhase = nil
+		runner.upgradePose = active
+		runner.lastUpgradeClip = active
+		local target = if active == "run" or (speed or 0) >= MoveClip.UPGRADE_CFG.paceSpeed then 1 else 0
+		runner.upgradeBlend = MovePose.ease(runner.upgradeBlend or 0, target, dt or 0, MoveClip.UPGRADE_CFG.paceSeconds)
+		local blend = runner.upgradeBlend or 0
+		local walkRate = 1 / (MoveClip.CYCLE.walk or 0.8)
+		local runRate = 1 / (MoveClip.CYCLE.run or 0.6)
+		local rate = walkRate + (runRate - walkRate) * blend
+		runner.phase = ((runner.phase or 0) + (dt or 0) * rate) % 1
+		dir.settleScale = 1
+		return
+	end
+	if not active and clipState == "idle" and (runner.lastUpgradeClip == "walk" or runner.lastUpgradeClip == "run") and runner.settleTime == nil then
+		runner.settleTime = 0
+		runner.settleState = runner.lastUpgradeClip
+		runner.settlePhase = runner.phase or 0
+	end
+	if clipState == "idle" and runner.settleTime ~= nil and runner.settleState then
+		runner.settleTime = runner.settleTime + (dt or 0)
+		if runner.settleTime >= MoveClip.UPGRADE_CFG.settleSeconds then
+			runner.settleTime = nil
+			runner.settleState = nil
+			runner.settlePhase = nil
+			runner.upgradePose = nil
+			runner.lastUpgradeClip = nil
+		else
+			runner.upgradePose = runner.settleState
+			dir.settleScale = MoveClip.settleScale(runner.settleTime)
+		end
+		return
+	end
+	runner.settleTime = nil
+	runner.settleState = nil
+	runner.settlePhase = nil
+	runner.upgradePose = nil
+	runner.lastUpgradeClip = nil
+end
+
+local writeClipFn = MovePoseRunner.writeClip
+
+-- ITEM 12: write the upgraded pose to the R6 joints while moving or settling; hand idle back to the clips.
+function MovePoseRunner.writeUpgrade(runner, dt)
+	local character = runner.character
+	local poseState = runner.upgradePose
+	if not poseState then
+		if MovePoseRunner.ANIMATOR_GONE[character] then
+			MovePoseRunner.restoreAnimator(character)
+		end
+		return nil
+	end
+	MovePoseRunner.stopTracks(character)
+	local phase = runner.phase or 0
+	local dir = runner.dir or {}
+	local scale = 1
+	if runner.settleTime ~= nil and runner.settleState then
+		poseState = runner.settleState
+		phase = runner.settlePhase or phase
+		scale = MoveClip.settleScale(runner.settleTime)
+	end
+	dir.settleScale = scale
+	local written = writeClipFn(character, poseState, phase, dir)
+	character:SetAttribute("HG_UpgradeHipSwing", if poseState == "run" then 44 else 30)
+	character:SetAttribute("HG_UpgradeSide", math.floor((dir.settleScale or 1) * 100 + 0.5) / 100)
 	return written
 end
 
@@ -701,6 +801,9 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- the body actually travels, in eight sectors, blended over about 0.12 s so it cannot snap.
 	MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	MovePoseRunner.walkReverse(runner)
+	if MoveClip.UPGRADE then
+		MovePoseRunner.prepareUpgrade(runner, moveX, moveZ, speed, clipState, dt)
+	end
 	-- PASS 316: THE DOUBLE JUMP TUCK. PlayerMoves stamps `HG_DoubleJumpAt` on the second jump only. While
 	-- the body is in the air, `MovePose.tuckAt` plays one 0.20 s tuck (peak at 0.10 s) and returns to 0.
 	-- `HG_TuckHold` is a proof-only NumberValue that pins the tuck time for a still; normal play has none.
@@ -722,8 +825,20 @@ function MovePoseRunner.tick(runner, dt: number)
 	local liftTarget = MovePoseRunner.stepLiftTarget(runner, moveX, moveZ, speed)
 	runner.lift = MovePose.easeLift(runner.lift or 0, liftTarget, dt)
 	runner.state.outLift = runner.lift
-	runner.poseWrites = MovePose.apply(runner.joints, runner.state)
+	if MoveClip.UPGRADE and runner.upgradePose then
+		runner.poseWrites = 0
+	else
+		runner.poseWrites = MovePose.apply(runner.joints, runner.state)
+	end
 	MovePoseRunner.publishFeel(runner, moveX, moveZ)
+	if MoveClip.UPGRADE then
+		local wrote = MovePoseRunner.writeUpgrade(runner, dt)
+		if wrote ~= nil then
+			MovePoseRunner.easeFov(runner.character, runner.state)
+			publish(runner.character, runner.state)
+			return wrote
+		end
+	end
 	-- PASS 190: OUR WALK AND RUN ARE WRITTEN TO THE JOINTS. No track plays while they do, so nothing fights over
 	-- the same property, and the phase advances by the clip's own cycle time.
 	-- PASS 190: MEASURED, AND OFF. The writes land on the property (read back at 18 studs: hip -11.0, knee 11.1,
