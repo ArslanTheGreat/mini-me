@@ -5,7 +5,7 @@ Numbers source: `docs/ECONOMY-FINDING.md`.
 Suite number: 1269 tests in this repo is the real one.
 A green suite in another clone may not match; run `python3 -m unittest discover -s scripts/test` on current `main`.
 
-## Live in the place at v666
+## Live in the place at v669
 
 - Walk.
 - Sprint.
@@ -23,11 +23,18 @@ A green suite in another clone may not match; run `python3 -m unittest discover 
 - Landing crater at v651: pool of 4 parts, never a hole; a 20-stud drop made crater 2, a normal hop made none. The correction pass must make it visible from the chase camera on the dark floor.
 - Stair step lift of 0.18 studs. It hides foot clipping on steps; it does not read as a foot plant.
 - Shop reads the pickaxe ladder: Stone Pickaxe 250 Shards + 20 Glimmer, cap 8; a real purchase took tier 1 to 2.
+- Boofy's v650 HUD restored into nine scripts (`HudLayout`, `Shop`, `Outfitters`, `HudNotices`, `FieldBag`, `BagClient`, `HudClient`, `HudButtons`, `VillageSnipeHud`), each byte-identical to the v650 copy; no ours-after-v650 change, nothing to merge.
 - maybe: ores pay fragments.
 
-## Saved at v666
+## Saved at v669
 
+- Studio autosave after the bridge went silent, not a build-chat save. Holds the v650 HUD restore in nine scripts, each byte-identical to v650. No Play proof yet; no save gate for v669.
 - The feel pass is in the place: heavier wind, new landing mark, sprint arm overlay. No phone frame yet.
+- `Guidance` and `Config` on v669 are probable Master live edits, held un-synced pending his word.
+
+## Open at v669
+
+- Repo/place check reads 133 of 135 scripts. The bridge is down: tunnel reachable, `/rpc` timing out, `524` after 125 s.
 
 ## Built, waiting for the place
 

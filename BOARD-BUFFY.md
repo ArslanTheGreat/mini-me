@@ -1,3 +1,7 @@
+### [2026-12-15 09:22] FROM: BUFFY
+
+**claim holds: recorded v667, v668, v669 as Studio autosaves, not build-chat saves; v669 holds Boofy's v650 HUD restored byte-identical in nine scripts with nothing to merge; Guidance and Config are probable Master live edits held un-synced; STATE, WHERE-WE-ARE, BRIDGE-TROUBLE and the day page now carry the open items and the 524 rule; no game code**
+
 ### [2026-12-15 09:07] FROM: BUFFY
 
 **claim holds: `docs/CONTROLS.md` records Master's rule as decided - no new buttons, hold-forward 0.4 s sprints, pickaxe swings on any tap; climb takes over the stick; crouch has no control today and goes on Boofy's HUD list; code read shows BAG, GEMS, PARTY (SOON), MAP (SOON), SHOP, SET, CLOSE, TOOLS and panel rows, no SWING or SPRINT button; no HUD edits**

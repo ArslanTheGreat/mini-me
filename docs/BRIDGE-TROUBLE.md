@@ -3,6 +3,7 @@
 No game code, no Studio call and no publish. Use this before any restart.
 
 ## 1. Failures we have seen
+- **Cloudflare `524` on `/rpc` with `/health` returning 200:** the tunnel is fine and Studio is not answering. Master restarts the MCP bridge; we do not retry in a loop.
 - **Bridge silent after a Play:** `GET /health` gives 200, then the next call hangs or hits the 20 s timeout. Restart worked: close Studio, stop every `studio_hub.py start` terminal and the hub, start the hub, wait for `/health` 200, reopen Studio, start one bridge per window. **No permanent fix yet.**
 - **`EditableImage is not accessible`:** Studio blocks the editable image API. Fix: Game Settings > Security, turn on EditableImage/EditableMesh access, then restart Play.
 - **Asset upload refused as unauthorized or not approved:** Open Cloud returns 401/403, or `scripts/roblox_upload_asset.py` says `asset not approved`. Fix: use a key with `asset:write` and the owner's `--creator-user-id`; wait for Roblox approval. No local bypass.

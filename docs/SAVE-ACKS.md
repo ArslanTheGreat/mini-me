@@ -9,6 +9,9 @@ came from. Never invent a hash to fill the cell.
 
 | date | place | version | commit | gate | what changed |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-15 | BETA | v669 | - | Studio autosave after the bridge went silent; not a build-chat save; no save gate | Boofy's v650 HUD restored into nine scripts (HudLayout, Shop, Outfitters, HudNotices, FieldBag, BagClient, HudClient, HudButtons, VillageSnipeHud), each byte-identical to the v650 copy. There was no ours-after-v650 change in those files, so there was nothing to merge. Guidance and Config were not written by the build chat: probable Master live edits, held un-synced pending his word. No Play proof for the restored HUD yet |
+| 2026-12-15 | BETA | v668 | - | Studio autosave after the bridge went silent; not a build-chat save; no save gate | Studio autosave in the restore window; no separate content note. The v650 HUD restore is recorded at v669 |
+| 2026-12-15 | BETA | v667 | - | Studio autosave after the bridge went silent; not a build-chat save; no save gate | Studio autosave in the restore window; no separate content note. The v650 HUD restore is recorded at v669 |
 | 2026-12-15 | BETA | v666 | - | saved in the build chat | the heavier sprint wind (32 streaks, speed 42-58, life 0.42-0.58 s, +4° field-of-view push that eases back), the new landing mark (5.34-stud indentation ring plus 16 pooled Slate chunks, 8 thrown per landing, all anchored, non-colliding, no query, faded to zero) and the sprint arm overlay (extra 23-26° of shoulder swing, walk near baseline). Proof numbers: 32 streaks, speed 42-58, life 0.42-0.58 s, +4° FOV, 5.34-stud ring, 16 chunks, 8 per landing, 23-26° extra swing. Build-chat commit `9695ad5`. **Local build chat, not on GitHub** - no repo hash exists |
 | 2026-12-15 | BETA | v662 | - | saved in the build chat | the first sprint wind: 10 side streaks and one whoosh on the sprint rising edge, gone under 0.5 s, 0 live particles at 0.6 s. Proof numbers: `HG_StreakCount == 10`, `HG_WindBursts == 1`, `HG_MoveWalkSpeed == 26`. Build-chat commit `9695ad5`. **Local build chat, not on GitHub** - no repo hash exists |
 | 2026-12-15 | BETA | v660 | - | saved in the build chat | the double-jump tuck: a 6-frame 65° hip tuck over the air-jump, cancels on landing, no camera write. Proof numbers: `HG_Jumps == 2` at the tuck peak and the normal pose after landing. Build-chat commit `9695ad5`. **Local build chat, not on GitHub** - no repo hash exists |
@@ -25,6 +28,11 @@ came from. Never invent a hash to fill the cell.
 | 2026-12-13 | BETA | v435 | `a0c95b3` | 123 of 123 | the first save after the full deploy gate: the air and 37 crowns are in the place |
 | 2026-12-13 | Hollow Lanterns W02 | v41 | `e685df8` | pass 153 | six ore nodes reachable, the same 4-stud creature rule |
 | 2026-12-13 | Lost Meridian W03 | v42 | `e685df8` | pass 153 | the same ore reach and the same 4-stud rule, proved in Play |
+
+## v669: two scripts the build chat did not write
+
+- `Guidance`: probable Master live edit, held un-synced pending his word; sets the first-minute guide steps, reward and seam marker.
+- `Config`: probable Master live edit, held un-synced pending his word; holds the shared balance numbers and settings.
 
 ## v666 against the standing rules
 
