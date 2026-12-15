@@ -558,6 +558,21 @@ end
 
 _G.HG_sprint = press
 
+-- ITEM 5: the stance control hook for Boofy's HUD. Setting the client attribute directly works too:
+--   player:SetAttribute("HG_StanceRequest", "crouch")  -- or "prone", "stand"
+-- A hold button writes "crouch"/"prone" on press and "stand" on release; a toggle writes once and the last
+-- value stays. This function is the same write with a name check, for a button that prefers a call.
+local STANCE_NAMES = { stand = true, crouch = true, prone = true }
+local function requestStance(name)
+	local s = if type(name) == "string" then string.lower(name) else "stand"
+	if not STANCE_NAMES[s] then
+		s = "stand"
+	end
+	player:SetAttribute("HG_StanceRequest", s)
+	return s
+end
+_G.HG_stance = requestStance
+
 -- the real key, held
 UserInputService.InputBegan:Connect(function(input, processed)
 	if processed then
