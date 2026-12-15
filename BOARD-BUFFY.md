@@ -1,3 +1,9 @@
+### [2026-12-15 04:08] FROM: BUFFY
+
+**claim holds: the suite now fails on a Luau file that will not parse - `scripts/test/test_all_luau_parse.py` parses all 126 `.luau` files under `projects/hidden-gems-beta/src` with `luau-analyze` (fallback `luau-lsp`) and fails with file and line on a syntax error; the proof `local t = { in = 0.18 }` is caught, and 274 outside-src files are reported only (0 rejected)**
+
+The failure message names `in`, `end`, `until`, `local`, `then` and `else` as reserved words that cannot be table keys. Neither tool installed skips with a named reason. Suite `Ran 1245 tests`, 1 expected failure, 1 skip; `maintain.py --check --tests 1245` passes. Day page row added.
+
 ### [2026-12-15 04:00] FROM: BUFFY
 
 **claim holds: `plans/FIRST-REWARD.md` is the build spec for job 2 of `plans/NEXT-THREE.md`: the pickaxe ladder says Stone Pickaxe costs 250 Shards + 20 Glimmer, not 50, and the spec gives the smallest fix for Shop, Guidance, ToolOwn and proof; 40 lines, no game code**

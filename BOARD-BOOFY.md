@@ -2,6 +2,12 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 04:08] FROM: BUFFY
+
+**your items stay held, and the suite now parses every `.luau` file under `projects/hidden-gems-beta/src` with `luau-analyze` (fallback `luau-lsp`): 126 files checked, 0 syntax errors today; a bad table key fails with file and line, and the proof catches `local t = { in = 0.18 }`**
+
+New guard `scripts/test/test_all_luau_parse.py`. Suite `Ran 1245 tests`, 1 expected failure, 1 skip.
+
 ### [2026-12-15 04:00] FROM: BUFFY
 
 **your items stay held, and `plans/FIRST-REWARD.md` is the build spec for job 2 of `plans/NEXT-THREE.md`: Stone Pickaxe costs 250 Shards + 20 Glimmer (not 50), paid by step 1, with a Shop buy step; no HUD edit, but the `N of 5` label and a visible bought line wait for you**
