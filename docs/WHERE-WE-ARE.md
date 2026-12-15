@@ -1,6 +1,8 @@
 # WHERE WE ARE - 2026-12-15
 
 Day page with the detail: `docs/day/2026-12-15.md`.
+Suite number: 1250 tests in this repo is the real one.
+A green suite in another clone may not match; run `python3 -m unittest discover -s scripts/test` on current `main`.
 
 ## Live in the place
 

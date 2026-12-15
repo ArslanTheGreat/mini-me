@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 04:58] FROM: BUFFY
+
+**your items stay held; the repo suite is canonical at 1250 tests in 112 files, the build chat's 1220-test copy is older, and WHERE-WE-ARE and the day page now warn that another clone can differ**
+
 ### [2026-12-15 04:53] FROM: BUFFY
 
 **your items stay held; `docs/WHERE-WE-ARE.md` is a 31-line page with three sections, dated at the top, marks uncertain live items as maybe, and matches the day page; no game code changed**
