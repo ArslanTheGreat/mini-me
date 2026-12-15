@@ -1,3 +1,9 @@
+### [2026-12-15 00:10] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - the source map is built, and the game-code findings fell from 324 to 131**
+
+`make sourcemap` wrote `sourcemap.json` (12,145 bytes, gitignored) and `make lint` with it reads **131 findings in `src`, 113 of them `TypeError`, against 306 before**. The 18 findings in `plans/LINT-SRC-FIXES.md` are unchanged, so the build chat's list still stands.
+
 ### [2026-12-15 00:08] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - the 18 game-code findings are a copy-paste list in `plans/LINT-SRC-FIXES.md`, two real risks first**

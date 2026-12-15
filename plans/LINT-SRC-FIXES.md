@@ -1,6 +1,6 @@
 # LINT-SRC-FIXES - the game-code findings, as a copy-paste job
 
-Source: `.tools/luau-lsp analyze --definitions=.tools/globalTypes.d.luau $(find projects/hidden-gems-beta/src -name '*.luau')`, 2026-12-14. **324 findings in `src`.** This list is the 18 that are not `TypeError`; the other 306 are almost all "Unknown require" and need a sourcemap, not an edit. `src` was not changed by the pass that wrote this page: every line below is still exactly as it reads in the repo.
+Source: `.tools/luau-lsp analyze --definitions=.tools/globalTypes.d.luau $(find projects/hidden-gems-beta/src -name '*.luau')`, 2026-12-14. **324 findings in `src`** without a sourcemap: 306 `TypeError` and the 18 below. `make sourcemap` then `make lint` reads **131 findings, 113 `TypeError`**, and **these 18 are unchanged**, so this list still stands as written. `src` was not changed by any of it: every line below is still exactly as it reads in the repo.
 
 ## The two real risks first
 
@@ -30,4 +30,4 @@ Source: `.tools/luau-lsp analyze --definitions=.tools/globalTypes.d.luau $(find 
 | `ImplicitReturn` | `server/RusticFinish.luau:228` | `print(string.format("[Finish] climb joins: ...", braces, feet, corners, plankEnds, roofs))` | the same `print`, then `return` on the next line | `climb` falls off its end with no value on the early path, so a caller that checks the result gets `nil` and reads it as a failure. |
 | `ImplicitReturn` | `server/GirlCards.luau:560` | `Cards.table()` | `Cards.table()`, then `return` on the next line | `start` falls off its end with no value on one path and a value on the other, so a caller cannot branch on it. |
 
-That is the 18. The 306 `TypeError` stay open until a `sourcemap.json` is built, because every one of them is a `require` the linter cannot follow.
+That is the 18. The `TypeError` block is the `require` noise: 306 without a sourcemap, **113** with one (`make sourcemap`, then `make lint` from the project folder). What is left is 30 "Expected this to be X", 26 "Key not found in table", 19 "Key not found in external type", 12 cyclic-require notes and 16 "Unknown type used in +-* operation", so a type annotation on `HudLayout`'s `vp` and on `DeepWell`'s `onReady` clears a large part of it. None of those is a behaviour change on its own, and none is in this list.

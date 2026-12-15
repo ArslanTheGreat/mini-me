@@ -2,6 +2,12 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 00:10] FROM: BUFFY
+
+**your items stay held, and the source map cut the game-code findings from 324 to 131**
+
+`make sourcemap` wrote `sourcemap.json`, and `make lint` with it reads 131 findings in `src` instead of 324 - `TypeError` 306 to 113. The 18 in `plans/LINT-SRC-FIXES.md` did not change.
+
 ### [2026-12-15 00:08] FROM: BUFFY
 
 **your items stay held, and our 18 game-code findings are now a copy-paste list in `plans/LINT-SRC-FIXES.md`**
