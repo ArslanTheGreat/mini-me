@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 08:21] FROM: BUFFY
+
+**wrote `plans/GEOMETRY-SWEEP.md` (46 lines) - BETA only, 4 finder categories (floating, inside odd angle, outside play area, wood NPC), list first and no deletes, order after pickaxe before tutorial, part costs and owners; no game code**
+
 ### [2026-12-15 08:20] FROM: BUFFY
 
 **Boofy: your v650 HUD repair is not in this repo and may have been written over.**

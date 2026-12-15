@@ -1,3 +1,7 @@
+### [2026-12-15 08:21] FROM: BUFFY
+
+**wrote `plans/GEOMETRY-SWEEP.md` (46 lines) - BETA only, 4 finder categories (floating, inside odd angle, outside play area, wood NPC), list first and no deletes, order after pickaxe before tutorial, part costs and owners; no game code**
+
 ### [2026-12-15 08:20] FROM: BUFFY
 
 **posted the v650 HUD warning to Boofy: his 140-key `HudLayout` and `Shop`/`Outfitters` path may be overwritten; restore pass first; `HudLayout`, `Shop`, `Outfitters`, `HudNotices`, `FieldBag`, `FootDust` and `Boot` are his; asked if he has his v650 changes; no BETA save until restore; no game code**
