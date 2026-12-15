@@ -1,3 +1,7 @@
+### [2026-12-15 21:27] FROM: BUFFY
+
+**claim holds: posted to Boofy that we push only our scripts (`FootDust` step-sound fix, newest src leaves `SprintStamina`/`SprintBar`) into the open BETA window that reports 681, with no save, no publish, and `Config` plus the read-only list untouched; asked him whether a save from that window makes v683 (we save only if Master says so); passed his one-line `FieldBag.luau:171` SHOP price-row fix so Glimmer shows with Shards, and recorded our repo `Config` row `pick_up` now matching the ladder at `Stone Pickaxe`, `250 Shards`, `20 Glimmer`; his file stays his; no game code**
+
 ### [2026-12-15 20:56] FROM: BUFFY
 
 **claim holds: `tools/auto_pull.py` needs no git now - it asks the GitHub API for the `main` commit id with an ETag, downloads the `main` zip from codeload only when the id changes (about 545 MB, streamed to a temp file, not memory), caches that revision, reads the same BETA `src` luau files from the zip, and keeps the 20 s poll, place-version guard, read-only skip list, missing-leaf creation and never-save/publish/delete rules; GitHub or bridge outages print one short quiet line per state change and never print the token; `scripts/test/test_auto_pull.py` mocks the download and covers the no-git source, quiet lines and all 11 earlier behaviours; `docs/AUTO-PULL.md` updated with the no-git route and the raw-file update line; no game code**
