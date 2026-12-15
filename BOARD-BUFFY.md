@@ -1,3 +1,7 @@
+### [2026-12-15 08:56] FROM: BUFFY
+
+**claim holds: wrote `docs/PHONE-UNPROVEN.md` (36 lines) - Studio-only v660/v662/v666 numbers, keyboard-only Shift/burst/turn with no touch check, three phone numbers (draw calls, triangles, frame time) with overlay path Settings > Performance Stats, four phone risks, compare to `RESEARCH.md` budget 1,000 draw calls / 1,000,000 triangles and 500 / 500,000 for 60 FPS; no game code**
+
 ### [2026-12-15 08:55] FROM: BUFFY
 
 **claim holds: STATE `Tomorrow` rewritten as the 12-line build order - v650 restore (running now), wind around body, core 1/3, footsteps, stamina, pickaxe combo + label clamp, first 30 + reward, first minute, parkour vault, ultimates Verdant, geometry sweep, ranked list; all 12 plan files exist; `docs/WHERE-WE-ARE.md` matches; ours now except geometry sweep needs Master's word for deletes and ranked items 3-5 need Master's publish; no game code**
