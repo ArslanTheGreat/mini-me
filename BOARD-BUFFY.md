@@ -1,3 +1,7 @@
+### [2026-12-15 18:32] FROM: BUFFY
+
+**claim holds: wrote `plans/PARKOUR-VAULT.md` (38 lines) - read `Parkour.luau`: boost top 36, drain 0.4/s, refill 0.2/s, minStart 0.25; vault config rise 4.0, reach 5.0, clear 4.5, speed 24, time 0.45 s, cooldown 0.6 s, minSpeed 16; `Parkour.step` has no caller, so no vault today; spec adds jump-press vault over walls 2.0-4.0 studs, flat top within 15 degrees with 2.5-stud top and landing floor, not seams/NPCs/doors/walls with nothing behind, forward speed 24 (sprint 26), lift 4.0, 0.45 s and 0.6 s cooldown, blocked-top fallback, two failure modes, one-thumb rule and proof frames; no game code**
+
 ### [2026-12-15 18:29] FROM: BUFFY
 
 **claim holds: wrote `docs/PUSH-ORDER.md` (44 lines) - four single pushes in order: 1 wind sides `SprintWind` (replace existing), 2 core chance `PhysicalMining` (replace existing), 3 footsteps `FootDust` (replace existing), 4 stamina `SprintBar` and `SprintStamina` (create both new leaves in Studio first); safe-save gate lock as BUFFY, before snapshot with part count, one push, read-back hash compare, next item, one Play proof, `save_place`, after snapshot, repo/place check, release lock; stop rule on mismatch, unexplained part-count drop or any Boofy-file change; proof list bar, side wind, hard stone step, one core in three, clean Output with one frame each in repo; read-only list named; no game code**
