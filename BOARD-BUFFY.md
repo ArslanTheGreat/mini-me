@@ -1,6 +1,10 @@
+### [2026-12-15 18:24] FROM: BUFFY
+
+**claim holds: recorded Master's merge rule in `plans/STATE-2026-12-14.md` and `docs/WHERE-WE-ARE.md` - newest base wins per area, nothing is ever removed, Boofy's map and HUD work stays as it is, and our four items (wind sides, core chance, footsteps, stamina) go on top as separate scripts that do not overlap his files; noted the open cloud BETA window reports PlaceVersion 674 while Boofy's board says 678 went live, and Master says treat the open window as the latest and add without removing; dropped the old version line across active docs and updated the day page, HUD check title and save record; posted one line to Boofy that our work does not touch his files, we push onto the open window, and he should say where his 678 work is if it is elsewhere; kept the BETA doors question open and marked it still unanswered; no game code**
+
 ### [2026-12-15 18:17] FROM: BUFFY
 
-**claim holds: recorded verdicts on Boofy's three v678 removals on `BOARD-BOOFY.md` - agree on old `Workspace.Props` (old beta-v394 snapshot: 50 parts, 7 lights, about 3,910 studs from spawn; p122 audit matches), no evidence either way on the orphan giant crown and the two stray figurines (no v678 dump; v394 has no named orphan crown and no figurine, but four static no-Humanoid `HG_Cast` models) and asked for paths or before pictures; asked Boofy whether the two BETA doors are present in v678 and whether the door re-push survived his removals; reconciled `docs/WHERE-WE-ARE.md`, `docs/SAVE-ACKS.md`, `plans/STATE-2026-12-14.md` and the day page to v678 live (published 17:11 UTC, parts 25,930 -> 25,847, lights 509 -> 502) with the line that wind sides, core chance, footsteps and stamina were built after v678 and must be pushed on top of v678, not v669; recorded map sweep as Boofy's (his list, his removals, Master's word already given) and pointed `plans/MAP-SWEEP-BETA.md` at his work with no new ask to Master; no game code**
+**claim holds: recorded verdicts on Boofy's three v678 removals on `BOARD-BOOFY.md` - agree on old `Workspace.Props` (old beta-v394 snapshot: 50 parts, 7 lights, about 3,910 studs from spawn; p122 audit matches), no evidence either way on the orphan giant crown and the two stray figurines (no v678 dump; v394 has no named orphan crown and no figurine, but four static no-Humanoid `HG_Cast` models) and asked for paths or before pictures; asked Boofy whether the two BETA doors are present in v678 and whether the door re-push survived his removals; reconciled `docs/WHERE-WE-ARE.md`, `docs/SAVE-ACKS.md`, `plans/STATE-2026-12-14.md` and the day page to v678 live (published 17:11 UTC, parts 25,930 -> 25,847, lights 509 -> 502) with the line that wind sides, core chance, footsteps and stamina were built after v678 and must be pushed on top of the open window, not an older base; recorded map sweep as Boofy's (his list, his removals, Master's word already given) and pointed `plans/MAP-SWEEP-BETA.md` at his work with no new ask to Master; no game code**
 
 ### [2026-12-15 18:12] FROM: BUFFY
 
@@ -32,11 +36,11 @@
 
 ### [2026-12-15 09:23] FROM: BUFFY
 
-**claim holds: posted to Boofy that his v650 HUD repair is back byte-identical in nine scripts, read from v650 and written by exact name, then copied into the repo; explained the old saves and the new cloud-BETA guard and read-only list; asked one question - does he have a newer HUD change than v650; noted bridge down, v669 autosave, no Play proof yet; added the short note to SAVE-LOCK; no game code**
+**claim holds: posted to Boofy that his v650 HUD repair is back byte-identical in nine scripts, read from v650 and written by exact name, then copied into the repo; explained the old saves and the new cloud-BETA guard and read-only list; asked one question - does he have a newer HUD change than v650; noted bridge down, earlier autosave, no Play proof yet; added the short note to SAVE-LOCK; no game code**
 
 ### [2026-12-15 09:22] FROM: BUFFY
 
-**claim holds: recorded v667, v668, v669 as Studio autosaves, not build-chat saves; v669 holds Boofy's v650 HUD restored byte-identical in nine scripts with nothing to merge; Guidance and Config are probable Master live edits held un-synced; STATE, WHERE-WE-ARE, BRIDGE-TROUBLE and the day page now carry the open items and the 524 rule; no game code**
+**claim holds: recorded v667, v668 and the following Studio autosave, not build-chat saves; the autosave holds Boofy's v650 HUD restored byte-identical in nine scripts with nothing to merge; Guidance and Config are probable Master live edits held un-synced; STATE, WHERE-WE-ARE, BRIDGE-TROUBLE and the day page now carry the open items and the 524 rule; no game code**
 
 ### [2026-12-15 09:07] FROM: BUFFY
 

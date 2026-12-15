@@ -1,4 +1,4 @@
-# HUD MOVES - read-only check at v669
+# HUD MOVES - read-only check at earlier saves
 
 Read only. No HUD edits, no game code. Checked 2026-12-15 09:25 UTC.
 

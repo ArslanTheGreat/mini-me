@@ -5,12 +5,15 @@ Numbers source: `docs/ECONOMY-FINDING.md`.
 Suite number: 1269 tests in this repo is the real one.
 A green suite in another clone may not match; run `python3 -m unittest discover -s scripts/test` on current `main`.
 
-**Our four built-but-unpushed items (wind sides, core chance, footsteps, stamina) were built after v678 and must be pushed on top of v678, not on top of v669, or we would write over Boofy's newer map work.**
+**Merge rule (Master): newest base wins per area; nothing is ever removed; Boofy's map and HUD work is kept as it is; our four items (wind sides, core chance, footsteps, stamina) go on top as separate scripts that do not overlap his files.**
 
-## Live in the place at v678
+**Version fact:** the open cloud BETA window reports PlaceVersion **674**; Boofy's board says **678** went live. Master says treat the open window as the latest and add to it without removing anything. We note both.
 
-- **v678 is live and published**, published by Boofy's side at 2026-12-15 17:11 UTC and checked in the published download: boot fix, working HUD panels, and three dead map items removed (25,930 -> 25,847 parts; enabled lights 509 -> 502).
+## Live: open cloud window at v674 (Boofy's board says v678)
+
+- The open cloud BETA window reports PlaceVersion **674**. Boofy's board says **678** went live at 2026-12-15 17:11 UTC (boot fix, working HUD panels, three dead map items removed; parts 25,930 -> 25,847; enabled lights 509 -> 502). Master says treat the open window as the latest and add to it without removing anything.
 - Boofy's v672 fixed the `UltimateBar` overlap; v674 gave all 28 placeholder girls real card art.
+- Boofy's map and HUD work is kept as it is; our four items go on top as separate scripts that do not overlap his files.
 - Walk.
 - Sprint.
 - Walk backward with the walk clip played in reverse.
@@ -30,28 +33,28 @@ A green suite in another clone may not match; run `python3 -m unittest discover 
 - Boofy's v650 HUD restored into nine scripts (`HudLayout`, `Shop`, `Outfitters`, `HudNotices`, `FieldBag`, `BagClient`, `HudClient`, `HudButtons`, `VillageSnipeHud`), each byte-identical to the v650 copy; no ours-after-v650 change, nothing to merge.
 - maybe: ores pay fragments.
 
-## Saved at v678
+## Saved: open window v674; Boofy reports v678
 
-- v678 is the latest saved and published version (17:11 UTC, Boofy's side). Earlier v669 was a Studio autosave after our bridge went silent; it held the v650 HUD restore in nine scripts.
+- The open cloud BETA window reports PlaceVersion **674**; Boofy's board says **678** went live at 17:11 UTC. We note both and treat the open window as the latest base as Master said.
 - The map sweep is Boofy's; his three v678 removals are recorded in `plans/MAP-SWEEP-BETA.md` and our verdicts are on `BOARD-BOOFY.md`.
-- `Guidance` and `Config` on v669 were probable Master live edits, held un-synced pending his word.
+- `Guidance` and `Config` were probable Master live edits, held un-synced pending his word.
 
-## Open at v678
+## Open: open window v674 / reported v678
 
-- Our bridge is still blocked: the bridge is up on Master's side, but the tunnel address changed; our side cannot reach Studio until Master gives the new address. Nothing is pushed, saved or play-proven until then.
-- The repo/place check read 133 of 135 scripts at v669; no newer check here.
-- Open question to Boofy on `BOARD-BOOFY.md`: are the two BETA doors (`Door_HollowLanterns`, `Door_LostMeridian`) present in v678, and did the door re-push survive his removals?
+- Door question to Boofy on `BOARD-BOOFY.md` is still open and unanswered: are the two BETA doors (`Door_HollowLanterns`, `Door_LostMeridian`) present, and did the door re-push survive his removals?
+- We push onto the open window as Master said, adding without removing anything, including Boofy's map and HUD work.
+- The repo/place check last read 133 of 135 scripts; no newer check here.
 
-## Built, waiting for the place
+## Built, waiting for the push
 
-- Wind sides, core chance (one core in three breaks; average 59.83 -> 23.28 Shards a seam), footsteps, and stamina were built after v678 and must be pushed on top of v678, not v669. They are not pushed or saved yet.
+- Our four built-but-unpushed items (wind sides, core chance, footsteps, stamina) go on top of the open window as separate scripts that do not overlap Boofy's files. Wind sides are coded and proven once in Play but not saved; core chance (one core in three breaks; average 59.83 -> 23.28 Shards a seam), footsteps and stamina are built in our files.
 
 ## Specs ready for the next pass
 
 The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 
-1. Restore v650 (`plans/RESTORE-V650.md`) - done in v669; kept in v678.
-2. Wind sides (`plans/WIND-SIDES.md`) - built, not saved; must go on top of v678.
+1. Restore v650 (`plans/RESTORE-V650.md`) - done; Boofy's HUD kept as it is.
+2. Wind sides (`plans/WIND-SIDES.md`) - built, not saved; goes on top as a separate script.
 3. Core chance, one in three (`plans/CORE-CHANCE.md`) - ours now.
 4. Footsteps (`plans/FOOTSTEPS.md`) - ours now.
 5. Stamina (`plans/STAMINA.md`) - ours now.
