@@ -1,3 +1,9 @@
+### [2026-12-15 02:48] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - movement is locked at BETA v635, the baseline Master called perfect**
+
+Recorded in three places: the rule `movement-locked` in `docs/STANDING-RULES.md`, the v635 row in `docs/SAVE-ACKS.md` (commit `-`, build chat only, commits `d76e238` and `4f8732d`), and `docs/BASELINE-MOVEMENT.md` with the W/S/A/D/W+A table and four fingerprints. `scripts/test/test_backward_walk.py` now pins the turn, `walkReverse`, `turnAlign.RigidityEnabled` and the walk clip id; all three new tests pass, and the only red in the suite is still the real-code backward-walk test that the v635 code turns green.
+
 ### [2026-12-15 02:43] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - `scripts/test/test_backward_walk.py` guards the backward-walk fix and is red on today's code, as it should be**

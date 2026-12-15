@@ -15,12 +15,26 @@ Reads code only; no place access.
 
 from __future__ import annotations
 
+import hashlib
 import pathlib
 import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = ROOT / "projects" / "hidden-gems-beta" / "src"
+BASELINE = ROOT / "docs" / "BASELINE-MOVEMENT.md"
+
+# The four things that would break the locked movement baseline (BETA v635). Each maps to the
+# files and the pattern that select its non-comment lines; the note holds a short hash of them.
+BASELINE_ITEMS = {
+    "turn": (("shared/MovePose.luau", "client/MovePoseRunner.luau"),
+             re.compile(r"turnToward|directionOf|atan2|EASE\.turn|\bturn\s*=|MovePoseRunner\.turn\b|MoveDirection")),
+    "walkReverse": (("client/MovePoseRunner.luau", "client/Locomotion.luau"),
+                    re.compile(r"walkReverse|AdjustSpeed|WalkAnim|1\.24")),
+    "turnAlign.RigidityEnabled": (("client/MovePoseRunner.luau", "client/Locomotion.luau"),
+                                  re.compile(r"turnAlign|RigidityEnabled|AlignOrientation")),
+    "walk clip id": (("shared/LocomotionSet.luau",), re.compile(r"^\s*walk\s*=\s*\d+\s*,")),
+}
 
 # The files that choose the turn and drive the walk.
 TURN_FILES = ("shared/MovePose.luau", "client/MovePoseRunner.luau", "client/Locomotion.luau")
@@ -74,6 +88,38 @@ def backward_faults(files: dict[str, str]) -> list[str]:
     return found
 
 
+def guarded_text(files: dict[str, str], item: str) -> str:
+    """The non-comment lines of one baseline item, or `absent` when the repo's code has none yet."""
+    names, pattern = BASELINE_ITEMS[item]
+    rows = []
+    for name in names:
+        for number, line in enumerate(code(files.get(name, "")).splitlines(), 1):
+            if pattern.search(line):
+                rows.append("%s:%d:%s" % (name, number, line.strip()))
+    return "\n".join(rows) if rows else "absent"
+
+
+def fingerprint(files: dict[str, str], item: str) -> str:
+    """The first 12 hex digits of the sha256 of one baseline item's guarded text."""
+    return hashlib.sha256(guarded_text(files, item).encode("utf-8")).hexdigest()[:12]
+
+
+def baseline_faults(files: dict[str, str], note_text: str) -> list[str]:
+    """One line per baseline item that differs from the hash written in the baseline note."""
+    recorded = dict(re.findall(r"^\|\s*([^|]+?)\s*\|\s*`([0-9a-f]{12})`\s*\|", note_text, re.M))
+    found = []
+    for item in BASELINE_ITEMS:
+        have = fingerprint(files, item)
+        want = recorded.get(item)
+        if want is None:
+            found.append("docs/BASELINE-MOVEMENT.md does not pin '%s': add its sha256-12 row" % item)
+        elif have != want:
+            found.append("movement baseline changed: '%s' differs from docs/BASELINE-MOVEMENT.md "
+                         "(note says %s, code reads %s) - edit the baseline note only when Master "
+                         "asks in his own words" % (item, want, have))
+    return found
+
+
 class BackwardWalk(unittest.TestCase):
     def setUp(self) -> None:
         self.files = sources(SRC)
@@ -124,6 +170,30 @@ class BackwardWalk(unittest.TestCase):
 
     def test_the_real_code_handles_a_backward_vector(self) -> None:
         found = backward_faults(self.files)
+        self.assertEqual([], found, "\n".join(found))
+
+    def test_the_baseline_note_pins_all_four_items(self) -> None:
+        text = BASELINE.read_text(encoding="utf-8")
+        pinned = dict(re.findall(r"^\|\s*([^|]+?)\s*\|\s*`([0-9a-f]{12})`\s*\|", text, re.M))
+        missing = [item for item in BASELINE_ITEMS if item not in pinned]
+        self.assertEqual([], missing, "docs/BASELINE-MOVEMENT.md does not pin: %s" % ", ".join(missing))
+        for needle in ("v635", "d76e238", "4f8732d", "MovePoseRunner.turn", "walkReverse",
+                       "turnAlign.RigidityEnabled", "walk clip id", "Master"):
+            self.assertIn(needle, text, "docs/BASELINE-MOVEMENT.md lost %s" % needle)
+
+    def test_a_movement_change_without_a_note_edit_fails(self) -> None:
+        note = BASELINE.read_text(encoding="utf-8")
+        files = dict(self.files)
+        files["client/MovePoseRunner.luau"] = (
+            files["client/MovePoseRunner.luau"]
+            + "\nlocal walkReverse = true\nwalkTrack:AdjustSpeed(-1.24)\n")
+        found = baseline_faults(files, note)
+        self.assertEqual(1, len(found), found)
+        self.assertIn("walkReverse", found[0])
+        self.assertIn("edit the baseline note only when Master asks", found[0])
+
+    def test_the_real_movement_matches_the_baseline_note(self) -> None:
+        found = baseline_faults(self.files, BASELINE.read_text(encoding="utf-8"))
         self.assertEqual([], found, "\n".join(found))
 
 
