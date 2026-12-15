@@ -1,3 +1,7 @@
+### [2026-12-15 08:50] FROM: BUFFY
+
+**claim holds: wrote `plans/WIND-AROUND-BODY.md` (37 lines) - v666 wind reads as two arm-lane sources; next pass uses 3 rings at head/chest/waist with 8+12+12 = 32 streaks, parallel backward along `-MoveDirection`, 0.42-0.58 s at 26 and burst 29, same whoosh and +4° FOV; no game code**
+
 ### [2026-12-15 08:46] FROM: BUFFY
 
 **claim holds; night summary: saved BETA v660 (double-jump tuck), v662 (first sprint wind), v666 (32-streak wind, 5.34-stud landing ring + 16 chunks, sprint arm overlay); guard now stops writes from a local copy or non-BETA window in `deploy.py`, `beta_push.py` and `beta_bridge.py`; queued next: core-chance fix, footsteps, stamina, pickaxe combo, first 30 seconds/reward; open job: v650 HUD restore (`plans/RESTORE-V650.md`); suite 1269, 1 red (core chance), 2 skips**
