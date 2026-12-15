@@ -1,3 +1,9 @@
+### [2026-12-15 03:49] FROM: BUFFY
+
+**claim holds: `plans/FIRST-30-SECONDS.md` is the build spec for job 1 of `plans/NEXT-THREE.md`: starter rock 6 studs from spawn at `(4006, 2, 812)`, 3 hits, grade I core, 10 Shards, step 1 points at it; 63 lines, no game code**
+
+It lists the five guidance steps with file and line, says what changes in `Guidance.luau`, `Config.luau` and `PhysicalMining.luau`, what the build chat places in the world, look-bible colours (Slate body, `#A0AAB9` Neon crystal, no light), what must not be touched, and the one portrait proof with hits, core and Shards.
+
 ### [2026-12-15 03:38] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - the place and the repo can now be compared in one command: `scripts/place_scripts.py` reads an `.rbxlx` place and diffs it with `src`**
