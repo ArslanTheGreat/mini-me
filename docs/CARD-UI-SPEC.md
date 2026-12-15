@@ -113,7 +113,7 @@ the town, so on a card it says "one of many", not "rare".
 | close buttons | **100 x 26**, one at the top right and one at the bottom right, each 6 px inside the panel edge |
 | row text | 16 px `BuilderSansBold` for an item name, 12 px `BuilderSans` for its count |
 | row height | **44** px minimum |
-| the gems line | 12 px, at least 4 px clear of both close buttons |
+| the bag content | no gems line in v650 (the GEMS panel owns gems); the bag slots stay at least 4 px clear of both close buttons |
 | ways out | a close button, tap outside, Escape, the bag key again |
 
 The owner's word of 13 Dec 2026 set the bag and the close button: the bag fits the screen, at most

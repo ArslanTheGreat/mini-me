@@ -72,11 +72,13 @@ EXCUSED = {
 }
 
 
-def log(ref: str = REF, limit: int = 400) -> list[dict]:
-    """The last `limit` commits on `ref`: hash, epoch seconds, subject and files."""
-    run = subprocess.run(["git", "log", ref, "-n", str(limit),
-                          "--format=%x1e%H%x1f%ct%x1f%s", "--name-only"],
-                         cwd=ROOT, capture_output=True, text=True)
+def log(ref: str = REF, limit: int | None = None) -> list[dict]:
+    """Commits reachable from `ref` (or the last `limit`): hash, epoch seconds, subject and files."""
+    args = ["git", "log", ref]
+    if limit is not None:
+        args += ["-n", str(limit)]
+    args += ["--format=%x1e%H%x1f%ct%x1f%s", "--name-only"]
+    run = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
     if run.returncode != 0:
         return []
     rows = []

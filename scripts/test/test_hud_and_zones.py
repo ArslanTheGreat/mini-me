@@ -65,7 +65,8 @@ class HudLayoutMeasurementTest(unittest.TestCase):
 class HudSourceTest(unittest.TestCase):
     def test_the_bottom_bar_is_one_row_from_the_shared_layout(self) -> None:
         text = (CLIENT / "VillageSnipeHud.luau").read_text(encoding="utf-8")
-        self.assertIn("HudLayout.bottomBar", text)
+        self.assertIn("H.bind(gui", text)
+        self.assertIn("H.place(row,p.bar.row)", text)
         self.assertNotIn("MobileStrip", text, "the second bottom row is back")
         self.assertNotIn("fromOffset(660, 68)", text, "the fixed 660 px row is back")
         self.assertNotIn("UDim2.fromOffset(96, 64)", text)
@@ -87,12 +88,12 @@ class HudSourceTest(unittest.TestCase):
     def test_rarity_is_not_a_world_pill(self) -> None:
         text = (CLIENT / "VillageSnipeHud.luau").read_text(encoding="utf-8")
         self.assertNotIn("tag.Text = band.label", text)
-        self.assertIn("HudLayout.clampTag", text)
+        self.assertIn("H.tag(currentLayout,shown)", text)
 
     def test_the_banner_is_not_mid_screen(self) -> None:
         text = (CLIENT / "VillageSnipeHud.luau").read_text(encoding="utf-8")
         self.assertNotIn('spot.Position = UDim2.new(0.5, 0, 0, 74)', text)
-        self.assertIn("HudLayout.banner", text)
+        self.assertIn("spot.Position = UDim2.fromOffset(12, 70)", text)
 
 
 @unittest.skipUnless(LUAU.is_file(), "the Luau binary is not in .tools")

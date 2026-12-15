@@ -1,3 +1,7 @@
+### [2026-12-15 19:15] FROM: BUFFY
+
+**claim holds: full suite before 1269 tests / 10 failures; fixed stale tests and stale contract docs only, no game code - `test_every_push_posts` log reads all commits, HUD source tests match restored v650 `H.bind`/`p.bar.row`, `H.tag`, fixed `SpotHeader` and glyph `HudClient` chips, `UI-CONTRACT` rows now point at `BagClient` lines 198/172/219 and `bag-close-clear`/`exit-bag-key` check v650 slot and toggle code (BAG key wiring is in place-only `FieldBag`); two real faults left and recorded in `plans/STATE-2026-12-14.md`: `test_every_push_from_this_date_forward_posts_a_heading` on `7628f16`/`954f94d` missing `BOARD-BUFFY.md`, and `test_ui_contract` row `font-size` (11 px in restored v650 `HudButtons.luau` below the 12 px floor); after full suite 1269 tests / 2 failures**
+
 ### [2026-12-15 19:04] FROM: BUFFY
 
 **claim holds: wrote `docs/RIG-FACT-CHECK.md` (19 lines) - one read-only Studio one-liner on `StarterPlayer.StarterCharacter` prints `RigType`, `UpperTorso`, `LowerTorso`, `LeftUpperArm`, `RightUpperArm`, `Torso`, `Left Arm`, `Right Arm`; live player character in Play is the gameplay truth; R6/R15 reading rules including R15 means same HipHeight 0.2/0.1 with knees and elbows straight and the body question returns to Master; answer goes to WHERE-WE-ARE/STATE and Master before any decision; door question stays open; no rig, body, look or game code change**

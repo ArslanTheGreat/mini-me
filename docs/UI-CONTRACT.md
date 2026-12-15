@@ -32,17 +32,17 @@ every element that breaks a rule with its real number.
 | bag-panel-scale | no UIScale: the width follows the screen | projects/hidden-gems-beta/src/client/BagClient.luau | 30 | there is no `UIScale` child in `BagClient` | locked |
 | hud-panel-width | 296 px max | projects/hidden-gems-beta/src/client/HudButtons.luau | 170 | every width in `show(name, Vector2.new(w, h))` | locked |
 | bag-close | 100 x 26 | projects/hidden-gems-beta/src/shared/CloseButton.luau | 13 | `CloseButton.W` and `CloseButton.H` | locked |
-| bag-close-bottom | 100 x 26, 6 px inside the bottom edge | projects/hidden-gems-beta/src/client/BagClient.luau | 243 | `CloseButton.make(panel, "CloseBottom", PANEL_H - CloseButton.INSET - CloseButton.H)` | locked |
+| bag-close-bottom | 100 x 26, 6 px inside the bottom edge | projects/hidden-gems-beta/src/client/BagClient.luau | 198 | `CloseButton.make(panel, "CloseBottom", PANEL_H - CloseButton.INSET - CloseButton.H)` | locked |
 | hud-close | 100 x 26 | projects/hidden-gems-beta/src/client/HudButtons.luau | 80 | `CloseButton.make(panel)`; the same check as the bag close | locked |
 | close-rule | every panel close is the shared 100 x 26 button | projects/hidden-gems-beta/src/shared/CloseButton.luau | 13 | every client panel file calls `CloseButton.make`, and no client file writes its own `CLOSE` or `X` text | locked |
 | tap-targets | 44 px min short side, except the shared close | projects/hidden-gems-beta/src/client/HudButtons.luau | 1 | every `TextButton` in `BagClient` and `HudButtons` with an offset size; the shared `Close` buttons are 100 x 26 by the owner's word | locked |
 | hud-row-height | 44 px min | projects/hidden-gems-beta/src/shared/HudLayout.luau | 60 | `HudLayout.bottomBar` computed at 320 x 568 from its own constants | locked |
 | font-size | 12 px min | projects/hidden-gems-beta/src/client/BagClient.luau | 1 | the smallest `TextSize` number in `BagClient` and `HudButtons` | locked |
-| bag-close-clear | 4 px gap | projects/hidden-gems-beta/src/client/BagClient.luau | 96 | the `GemsLine` against both close buttons, inside the 340 px panel | locked |
+| bag-close-clear | 4 px gap | projects/hidden-gems-beta/src/client/BagClient.luau | 172 | the bag slots against both close buttons, inside the 296 px panel at 320 | locked |
 | exit-close | hides the panel | projects/hidden-gems-beta/src/client/BagClient.luau | 172 | the `close.Activated` handler sets `panel.Visible = false` | locked |
 | exit-outside-tap | hides the panel | projects/hidden-gems-beta/src/client/BagClient.luau | 1 | a tap outside the panel is caught: `InputBegan` on the player, or a full-screen catcher button behind the panel | locked |
 | exit-escape | hides the panel | projects/hidden-gems-beta/src/client/BagClient.luau | 1 | `Enum.KeyCode.Escape` while the panel is visible | locked |
-| exit-bag-key | hides the panel | projects/hidden-gems-beta/src/client/BagClient.luau | 187 | the `BAG` button handler closes the panel when it is open, not only opens it | locked |
+| exit-bag-key | hides the panel | projects/hidden-gems-beta/src/client/BagClient.luau | 219 | the exported `toggle()` closes the panel when it is open; place-only `FieldBag` wires the `BAG` key | locked |
 | bag-starts-closed | closed after boot | projects/hidden-gems-beta/src/client/BagClient.luau | 96 | inside `open()`, `panel.Visible = false` comes before `readGems()`, and no `PlayerAdded`, `CharacterAdded` or frame hook shows the panel | locked |
 | talk-width | the bag's rule, `min(340, screen - 24)`: 296 px at 320 | projects/hidden-gems-beta/src/shared/HudLayout.luau | 97 | `HudLayout.talkBox` width at 320 and at 760 | locked |
 | talk-close | 100 x 26, the shared close, and no close drawn by the talk box | projects/hidden-gems-beta/src/client/TalkBox.luau | 168 | `CloseButton.make(box)` plus no `Text = "CLOSE"` in the file | locked |
@@ -54,11 +54,11 @@ every element that breaks a rule with its real number.
 
 ## What is broken today
 
-The numbers in this table are the owner's word of 13 Dec 2026. Measured in pass 144 on
+The numbers in this table are the owner's word of 13 Dec 2026. Measured on restored v650
 `BagClient`: the width is **296 px at 320 px** and **340 px on a normal phone**, the two bag close
-buttons and every panel close are **100 x 26**, the gems line sits 4 px clear of both, and the bag
-is still built hidden. The bottom HUD row is 44 px at 320 px wide, and the smallest text in these
-files is 12 px, so those two rules hold.
+buttons and every panel close are **100 x 26**, the bag slots stay at least 4 px clear of both,
+and the bag is still built hidden. The gems line is gone: the GEMS panel owns the gems.
+The bottom HUD row is 44 px at 320 px wide, and the smallest text in these files is 12 px, so those two rules hold.
 
 Measured on the commit that added `bag-starts-closed`: the bag is on screen at load. `open()`
 (line 180) builds the panel, and a new `Frame` is visible at once. `open()` then calls
@@ -82,9 +82,9 @@ in Play; where no capture file records it, the line says so.
 | bag-panel-scale | pass 143 | same | none - the `UIScale` is gone from `BagClient` |
 | bag-close | pass 143 | same | none - Play read: both close buttons measured 100 x 26 |
 | bag-close-bottom | pass 143 | same | none - Play read: the second close button sits 6 px inside the bottom edge |
-| bag-close-clear | pass 143 | same | none - the gems line is 4 px clear of both close buttons |
+| bag-close-clear | v650 sync `954f94d` | 2026-12-15 | none - restored `BagClient` slots: 12 px under the top close and 28 px above the bottom close; the old gems line is gone (GEMS panel owns gems) |
 | exit-escape | pass 143 | same | none - section 139 already had the handler; the row is green |
-| exit-bag-key | pass 143 | same | none - section 139 already had the toggle; the row is green |
+| exit-bag-key | v650 sync `954f94d` | 2026-12-15 | none - restored `BagClient` exports `toggle()` via `_G.HG_openBag`; the BAG key wiring is in place-only `FieldBag` |
 | bag-starts-closed | `b5ff4ce` (pass 138) | no place version - this is client code, so it runs in every place | none - feed pass 138 records the Play read: panel false at load, catcher false, counts already filled |
 | exit-outside-tap | `b5ff4ce` | same | none - same pass 138 read: an outside tap at 300,400 hid the panel |
 | hud-row-height | code only, `HudLayout.luau` | no place version | none - measured by running `HudLayout.bottomBar` at 320 x 568 in the test |

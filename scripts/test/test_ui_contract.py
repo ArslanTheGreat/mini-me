@@ -227,25 +227,25 @@ def check_fonts() -> tuple[bool, str]:
 
 
 def check_close_clear() -> tuple[bool, str]:
-    """The gems line sits clear of both close buttons: 4 px under the top one, 4 px above the bottom one."""
+    """The bag slots sit clear of both close buttons: at least 4 px from each one."""
     source = text(BAG)
     panel_w, panel_h = bag_width(SCREEN[0]), panel_height()
-    close_w, close_h = close_button_size()
-    line_x, line_y = numbers(r"^\tgemsLine\.Position = UDim2\.fromOffset\(([0-9.]+), ([0-9.]+)\)",
-                             source, "GemsLine position")
-    line_inset, line_h = numbers(r"^\tgemsLine\.Size = UDim2\.new\(1, (-?[0-9.]+), 0, ([0-9.]+)\)",
-                                 source, "GemsLine size")
-    line_w = panel_w + line_inset
+    _, close_h = close_button_size()
+    slot_x = numbers(r"^\tb\.Position = UDim2\.fromOffset\(([0-9.]+), y\)$", source, "slot x")[0]
+    slot_inset, slot_h = numbers(r"^\tb\.Size = UDim2\.new\(1, (-?[0-9.]+), 0, ([0-9.]+)\)$",
+                                 source, "slot size")
+    ys = [float(y) for y in re.findall(r"^\tslot\(panel, ([0-9.]+),", source, re.M)]
     top_bottom = BAG_INSET + close_h
     bottom_top = panel_h - BAG_INSET - close_h
-    top_gap = line_y - top_bottom
-    bottom_gap = bottom_top - (line_y + line_h)
+    top_gap = min(ys) - top_bottom
+    bottom_gap = bottom_top - (max(ys) + slot_h)
     right_edge = panel_w - BAG_INSET
-    ok = top_gap >= MIN_GAP and bottom_gap >= MIN_GAP and line_x + line_w <= right_edge
-    return ok, ("gems line %.0f..%.0f px, top close ends %.0f, bottom close starts %.0f, gaps %.0f and %.0f px "
+    slot_w = panel_w + slot_inset
+    ok = top_gap >= MIN_GAP and bottom_gap >= MIN_GAP and slot_x + slot_w <= right_edge
+    return ok, ("bag slots %.0f..%.0f px, top close ends %.0f, bottom close starts %.0f, gaps %.0f and %.0f px "
                 "(min %d px), right edge %.0f px inside a %.0f px panel" % (
-                    line_y, line_y + line_h, top_bottom, bottom_top, top_gap, bottom_gap, MIN_GAP,
-                    line_x + line_w, panel_w))
+                    min(ys), max(ys) + slot_h, top_bottom, bottom_top, top_gap, bottom_gap, MIN_GAP,
+                    slot_x + slot_w, panel_w))
 
 
 def check_exit_close() -> tuple[bool, str]:
@@ -328,12 +328,13 @@ def check_card_art() -> tuple[bool, str]:
 
 
 def check_exit_bag_key() -> tuple[bool, str]:
+    """The exported bag toggle closes the panel when open; FieldBag wires the BAG key in the live place."""
     source = text(BAG)
-    handler = re.search(r"bagButton\.Activated:Connect\((function\(\))?(.*?)\n?end\)", source, re.S)
-    body = handler.group(2) if handler and handler.group(1) else ""
-    shuts = ("Visible = false" in body) or ("closeBag" in body)
-    return shuts, ("the bag key closes the panel when it is open" if shuts
-                   else "the bag key only opens: no close path in its handler")
+    toggle = re.search(r"local function toggle\(\)\s*\n\tif panel and panel\.Visible then\s*\n\t\tcloseBag\(\)\s*\n\telse\s*\n\t\topen\(\)\s*\n\tend\s*\nend", source)
+    exported = "_G.HG_openBag = toggle" in source
+    ok = bool(toggle and exported)
+    return ok, ("the exported bag toggle closes the panel when it is open" if ok
+                else "no exported bag toggle with a close path")
 
 
 TALK = BETA / "client" / "TalkBox.luau"
