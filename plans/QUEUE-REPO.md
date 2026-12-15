@@ -35,7 +35,9 @@ this file does not copy them. This side does not edit `src`: the build side owns
   ones, the numbers we can defend, the type scale (16 px name, 12 px label, BuilderSansBold), a
   rarity cue that is not gold, the bottom-bar layout and every place our cards break it.
 - The claim-aware heading check: `scripts/test/test_claim_heading.py` fails while a claim is open and
-  the newest heading does not name it in its first line.
+  the newest heading does not name it in its first line; `scripts/post_heading.py` now refuses a
+  topic that ignores the open claim before it writes, inserts above the first heading on the real
+  board shape (no title block), and `scripts/test/test_post_heading.py` guards both. No game code.
 - The asset register: `docs/ASSET-REGISTER.md`, 17 rows of things we build or need, each with two
   real Creator Store candidates checked against the toolbox API on 12 Dec 2026, free or paid, and a
   judgement. 15 of 17 rows have a usable free asset. Rule row `asset-first`.
@@ -110,45 +112,21 @@ this file does not copy them. This side does not edit `src`: the build side owns
   0 name collisions, 0 class mismatches (beta-v393 the same), with the built
   `Hidden Gems.rbxlx` at 6 roots and 192 instances; exit code 2 is only "no UI to draw";
   `scripts/test/test_place_reader_pin.py` guards the pin and the snapshot record.
+- The parked-item check: `scripts/test/test_parked_items.py` fails when a mine word appears in a
+  queue's DONE, NOW, NEXT or Later outside its PARKED section; built in `75f6fe7`, moved from NOW
+  to DONE on 2026-12-15.
+- The `luau-lsp` list: handed to the build chat on 2026-12-15 (it fixes our files and posts the
+  list on `BOARD-BUFFY.md` if it is not there yet); not repo-desk work.
 
 ## NOW
 
-**The lint work list.** The 340 `luau-lsp` findings as a named list for the build side: the 62
-`LocalUnused` and 9 `LocalShadow` first, the 248 `TypeError` last, each with file, line and rule.
-Started 13 Dec 2026. Blocked on nothing; the tool and the definitions file are in `.tools/`.
-
-**The parked-item check.** `scripts/test/test_parked_items.py` fails when a mine item or a chibi
-appears in DONE, NOW, NEXT or Later of any queue instead of the `PARKED` section, so the owner's
-park holds by machine. Started 12 Dec 2026. Next: the weekly roll-up in NEXT 5. `scripts/lock_check.py` reads `SAVE-LOCK.md` and prints FREE, HELD or
-STALE; STALE exits 1, so a name left past `EXPIRES` is a fault and not a quiet block on both
-sides. Started 12 Dec 2026 at 23:24. Its first run read `LOCK STALE - held by BUFFY since 22:25,
-expired at 22:45`; the build side renewed the lock for a save window, so the run now reads `LOCK
-HELD - held by BUFFY until 23:50`. Next: have the check run in the daily page, and never free a
-lock another side is inside. The first pass is `docs/SKILLS-HUNT.md`: three tools taken
-(`luau-lsp` 1.70.1, `gltf-transform` 4.5.1, `gltfpack` 1.3) and one open gap - no place-file reader
-passed, because every usable one was MPL, archived or too old. This pass re-checks the gap with the
-bar held: CC0, MIT or Apache only; nothing paid; no account or key; last push inside two years; a
-real CLI; run on a real repo file before it is taken. Started 12 Dec 2026.
-
-`rhr` (roblox-headless-renderer 1.0.0rc1, Apache-2.0, no account) is taken for reading place files:
-`rhr layout "projects/hidden-gems/build/Hidden Gems.rbxlx"` read 6 roots and 192 instances, 0
-unreadable, 0 class mismatches, with no Studio. Pictures are not taken: the headless browser exits
-127 on this VM (no `libegl1`/`libgl1`). The version is recorded in `scripts/setup_tools.sh` and the reader is proved on the snapshots; the hunt is closed in DONE.
-
-Two results are in `docs/SKILLS-HUNT.md`. `anaminus/rbxmk` has no commit since **2023-02-14**, so it
-stays rejected on staleness. `chteau/rbx-native` (MIT, commit that day) has the right CLIs,
-`rbxdump` and `rbxlua`, but the v0.3.5 Linux release holds only the `rbxnative` editor - no dump
-binary - and building it needs Rust, which this VM does not have. `rhr` is now pinned and proved for place-file reading on the snapshots; the hunt is closed in DONE.
+No repo-desk job is in progress after the claim-aware heading check closed on 2026-12-15. The
+lint list belongs to the build chat, and `rhr`, the claim heading check and the parked-item check
+are recorded in DONE. Start NEXT 1 in the next pass.
 
 ## NEXT
 
-1. **Post the lint work list**: the 340 `luau-lsp` findings as a named list on `BOARD-BUFFY.md` for
-   the build side, so the triage in `plans/QUEUE-BUILD.md` has a work list, not a count.
-2. **The claim-aware heading check**: while `plans/BOOFY-CLAIM.md` is open, fail on a heading whose
-   first line does not name the claim.
-3. **A parked-item check**: fail when a queue or a script names a mine part or a chibi outside its
-   PARKED section, so the park holds by machine and not by memory.
-4. **The save-commit gap**: five place versions (300, 308, 332, 365, 366) have no commit, and two
+1. **The save-commit gap**: five place versions (300, 308, 332, 365, 366) have no commit, and two
    capture folders named in the queues (`captures/p143`, `captures/p144`) are not in the repo. Give
    each save a commit or a capture file, so a version on the board can always be opened.
 
