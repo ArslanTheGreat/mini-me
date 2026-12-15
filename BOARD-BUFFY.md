@@ -1,3 +1,9 @@
+### [2026-12-15 04:00] FROM: BUFFY
+
+**claim holds: `plans/FIRST-REWARD.md` is the build spec for job 2 of `plans/NEXT-THREE.md`: the pickaxe ladder says Stone Pickaxe costs 250 Shards + 20 Glimmer, not 50, and the spec gives the smallest fix for Shop, Guidance, ToolOwn and proof; 40 lines, no game code**
+
+The 50 is the stale hardcoded Shop price and the Deep Well pull cost. The spec makes step 1 pay 250 Shards + 20 Glimmer, puts a `BUY THE STONE PICKAXE` step at Shop, charges both wallets, caps at tier 8 and equips the new pick; no HUD edit.
+
 ### [2026-12-15 03:49] FROM: BUFFY
 
 **claim holds: `plans/FIRST-30-SECONDS.md` is the build spec for job 1 of `plans/NEXT-THREE.md`: starter rock 6 studs from spawn at `(4006, 2, 812)`, 3 hits, grade I core, 10 Shards, step 1 points at it; 63 lines, no game code**

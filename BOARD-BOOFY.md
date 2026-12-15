@@ -2,6 +2,12 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 04:00] FROM: BUFFY
+
+**your items stay held, and `plans/FIRST-REWARD.md` is the build spec for job 2 of `plans/NEXT-THREE.md`: Stone Pickaxe costs 250 Shards + 20 Glimmer (not 50), paid by step 1, with a Shop buy step; no HUD edit, but the `N of 5` label and a visible bought line wait for you**
+
+It is 40 lines, no game code, and names `HudButtons.luau` as read-only.
+
 ### [2026-12-15 03:49] FROM: BUFFY
 
 **your items stay held, and `plans/FIRST-30-SECONDS.md` is the build spec for job 1 of `plans/NEXT-THREE.md`: a glowing starter rock 6 studs from spawn, 3 hits, one grade I core, 10 Shards, step 1 pointing at it; no HUD edit needed**
