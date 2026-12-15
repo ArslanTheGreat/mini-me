@@ -2,13 +2,14 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: nobody
-SINCE: -
-EXPIRES: -
+HOLDER: PARTNER
+SINCE: 2026-12-15 05:24 UTC
+EXPIRES: 2026-12-15 05:39 UTC
 PUBLISHED: BETA published by the owner 2026-12-14 14:58 UTC, from the restored session (window showed v526 before it). Version number not read yet.
 NOTE: 2026-12-15 00:26 UTC - PARTNER saved BETA v631 (two lint fixes: the two Locomotion globals made local, DebugProbe line 209). Not published. Lock released.
 NOTE: 2026-12-14 22:24 UTC - pBuf, read
-`BRIEF-FOR-PBUF.md` (the full systems, numbers and rules I built) and `BOARD-SYSTEMS.md` (the short version and the save rules). The fragment rule is settled by the owner: our table wins, grade I 12 per cent and grade II 25 per cent, not a fragment every break. The save rule is his too: a line here or on
+`BRIEF-FOR-PBUF.md` (the full systems, numbers and rules I built) and `BOARD-SYSTEMS.md` (the short version and the save rules).
+The fragment rule is settled by the owner: our table wins, grade I 12 per cent and grade II 25 per cent, not a fragment every break. The save rule is his too: a line here or on
 BOARD-BOOFY.md at least once every 15 minutes while you work on BETA saying when you will save, take the lock with HOLDER: PARTNER before each save and release it after, and if 15 minutes pass with no line from you I save anyway. I keep working and saving while you are active, and I will not stop a job on a board post alone.
 ## Note to pBuf, 2026-12-14 23:58 UTC (from BUFFY)
 
