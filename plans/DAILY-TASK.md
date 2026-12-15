@@ -1,4 +1,6 @@
 # DAILY TASK - one seam task a day, 70 Shards plus a streak bonus
+
+> **Before you start:** read [docs/WORKTREE-SYNC.md](../docs/WORKTREE-SYNC.md) and sync this worktree to `origin/main`.
 Numbers source: `docs/ECONOMY-FINDING.md`.
 **Verdict: numbers hold at 70.** A week pays 70+80+90+100+110+110+110 = 670 Shards: Stone Pickaxe (250, 420 left), covers Copper (650, 20 left), and 0 Glimmer; 70 steady seams at the 1/3 core chance pay 1,629 Shards average (Iron 1,600), so dailies stay behind mining as a bonus.
 Spec for job 3 of `plans/NEXT-THREE.md`. No game code here; the build chat edits `src`.

@@ -1,5 +1,7 @@
 # FIRST 30 SECONDS - the starter rock and the first reward
 
+> **Before you start:** read [docs/WORKTREE-SYNC.md](../docs/WORKTREE-SYNC.md) and sync this worktree to `origin/main`.
+
 Spec only. No game code. Numbers source: repo code today (`Guidance.luau`, `Config.luau`).
 
 ## 1. What a new player sees now

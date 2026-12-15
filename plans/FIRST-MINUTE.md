@@ -1,5 +1,7 @@
 # FIRST-MINUTE - five beats in 60 seconds
 
+> **Before you start:** read [docs/WORKTREE-SYNC.md](../docs/WORKTREE-SYNC.md) and sync this worktree to `origin/main`.
+
 Spec only. The build chat edits `src` and the place. One job per beat, no new UI; the five beats sum to about 60 s.
 
 ## 1. The five beats in order

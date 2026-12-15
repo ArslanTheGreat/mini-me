@@ -1,5 +1,7 @@
 # FOOTSTEPS
 
+> **Before you start:** read [docs/WORKTREE-SYNC.md](../docs/WORKTREE-SYNC.md) and sync this worktree to `origin/main`.
+
 Master: "also make the walking sounds more clip clop unless ur in like grass then the ones rn work" and "make sure the movemtn sounds are on step well with the steps and not lagging behind or ahead".
 
 ## 1. What is there now

@@ -1,5 +1,7 @@
 # LANDING-RULES - wire the landing tiers without moving v635
 
+> **Before you start:** read [docs/WORKTREE-SYNC.md](../docs/WORKTREE-SYNC.md) and sync this worktree to `origin/main`.
+
 ## 1. What exists
 `projects/hidden-gems-beta/src/shared/Landing.luau` (pass 164) holds the rules in `Landing.CFG` (lines 34-45):
 - `small = 50` (line 36), `medium = 87` (line 37); `TIERS = none, small, medium, heavy` (line 47). `classify` (50-61): small under 50, medium 50-86.9, heavy 87+; `effect` (64-75); `damage` (78-88); `flash` (92-106); `heightFor` (109-111, `v^2 / (2 * 196.2)`).

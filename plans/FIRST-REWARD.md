@@ -1,4 +1,6 @@
 # FIRST REWARD - Stone Pickaxe for 250 Shards + 20 Glimmer in hand
+
+> **Before you start:** read [docs/WORKTREE-SYNC.md](../docs/WORKTREE-SYNC.md) and sync this worktree to `origin/main`.
 **Verdict: the repo code pays step 1 250 Shards + 20 Glimmer, matching the Stone Pickaxe price, and the rock pays 5 Shards plus 1 guaranteed grade I core.** The first break gives 255 Shards, 20 Glimmer and 1 core; the Stone Pickaxe costs 250 Shards + 20 Glimmer, so the player can buy it at once.
 Numbers source: `docs/ECONOMY-FINDING.md`.
 

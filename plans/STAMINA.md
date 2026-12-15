@@ -1,5 +1,7 @@
 # STAMINA
 
+> **Before you start:** read [docs/WORKTREE-SYNC.md](../docs/WORKTREE-SYNC.md) and sync this worktree to `origin/main`.
+
 Master: "a stamina bar pops up liek a really small white one veritcally beside the player that goes down whiel running and thas how long u can run until ur forced to only bbe able to walk until the bar fills again".
 
 ## 1. Where it lives

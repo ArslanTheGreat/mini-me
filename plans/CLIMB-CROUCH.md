@@ -1,5 +1,7 @@
 # CLIMB-CROUCH - climbing, crouch and prone
 
+> **Before you start:** read [docs/WORKTREE-SYNC.md](../docs/WORKTREE-SYNC.md) and sync this worktree to `origin/main`.
+
 Spec only. No game code. Master: "add climbing mechanics to that list as well" and "and a crouch and also laying on floor crouch".
 
 ## 1. What exists today (read-only)

@@ -1,5 +1,7 @@
 # PARKOUR-WIRING - one caller for Parkour.step
 
+> **Before you start:** read [docs/WORKTREE-SYNC.md](../docs/WORKTREE-SYNC.md) and sync this worktree to `origin/main`.
+
 ## 1. What exists
 
 `shared/Parkour.luau` is rules only. `Parkour.CFG` (26-44) holds slide (30), slide jump (34), roll (36), vault (38), dash (42), boost (44), wall run (46). `Parkour.new` (52) makes one state; `Parkour.clear` (79) wipes it. `Parkour.step` (129) takes `state`, `input`, `dt` and returns `mode, speed, dir, lift, height, jump, allowedJump, ended`. Input fields are `sprint, jump, dive, boost, dash, grounded, speed, fallSpeed, move, obstacle, wall` (126-128). It builds no part and writes no attribute.

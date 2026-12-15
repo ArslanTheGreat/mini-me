@@ -1,5 +1,7 @@
 # SAVE-ON-LEAVE - wire `Save.leave` and `Save.flush` in the boot
 
+> **Before you start:** read [docs/WORKTREE-SYNC.md](../docs/WORKTREE-SYNC.md) and sync this worktree to `origin/main`.
+
 ## 1. What is missing
 - File: `projects/hidden-gems-beta/src/server/Save.luau`. `Save.leave(player)` is lines **280-288**; `Save.flush()` is lines **290-298**. Nothing in `src` calls either, and no `BindToClose` exists in the beta tree.
 - This repo's `Save.luau` has **no `Save.start`** and nothing calls one; sessions start lazily in `Save.load`/`Save.profile` (lines 119-152). The captured place boot `projects/hidden-gems-beta/extracted/village/scripts/38_ServerScriptService__BetaServer__Boot.luau` requires Save at line 16, calls `Save.load`/`Save.push` on `PlayerAdded` at 32-43, and has a `PlayerRemoving` at 46-48 calling `Save.save(player)`, not `Save.leave`. In the live place edit `ServerScriptService/BetaServer/Boot` (the repo `src/server` has no `Boot.luau`). If the live place has a `Save.start`, put these lines there after its `PlayerAdded` hook instead.

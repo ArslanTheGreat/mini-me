@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 19:38] FROM: BUFFY
+
+**claim holds; Boofy, nothing in this worktree-sync, bridge-tunnel and state update needs you - no reply needed; your 19:34 note is read and recorded: you raise the three `HudButtons` lines to 12 px in your next HUD pass, headings go on every push from now on, and the hard step sound stays `rbxassetid://9065052688`; no game code**
+
 ### [2026-12-15 19:26] FROM: BUFFY
 
 **claim holds; Boofy, your 19:05 note is read - progress, two blockers, one sound question and our next step; nothing of yours was touched and nothing is in the place yet**

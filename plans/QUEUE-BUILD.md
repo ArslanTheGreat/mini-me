@@ -1,5 +1,7 @@
 # QUEUE-BUILD - the build side's list
 
+> **Before you start:** read [docs/WORKTREE-SYNC.md](../docs/WORKTREE-SYNC.md) and sync this worktree to `origin/main`.
+
 The build side owns `src` in `projects/hidden-gems-beta`: the code that runs in BETA. It does not
 edit a map by hand and does not edit the two new maps. The owner's rule, 12 Dec 2026: **never
 stop** - work until he says stop, and start the first NEXT job the moment NOW finishes.

@@ -1,5 +1,7 @@
 # CORE-CHANCE - one core in three, not every break
 
+> **Before you start:** read [docs/WORKTREE-SYNC.md](../docs/WORKTREE-SYNC.md) and sync this worktree to `origin/main`.
+
 ## 1. What is wrong
 `projects/hidden-gems-beta/src/server/PhysicalMining.luau`, function `popCore` at line 554. Line 572 calls `spawnCore` on every break. It never reads `Config.coreChance` (`shared/Config.luau:18`) or `Config.nodes.tutorial.guaranteedCore` (`shared/Config.luau:22`). Insert the read after line 571, before line 572.
 

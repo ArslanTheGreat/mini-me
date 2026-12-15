@@ -1,3 +1,7 @@
+### [2026-12-15 19:38] FROM: BUFFY
+
+**claim holds: wrote `docs/WORKTREE-SYNC.md` (fetch, log origin/main, rebase or `git show origin/main:<path>`) and put its line at the start of the build queue and active build briefs; recorded today's Cloudflare quick-tunnel NXDOMAIN failure in `docs/BRIDGE-TROUBLE.md`; updated `plans/STATE-2026-12-14.md` - built now: wind sides, core chance, footsteps, stamina, three-hit pickaxe, climb/crouch/prone, vault, starter rock registration; building now: first-minute guide rows and green roots ultimate; posted to Boofy that nothing here needs him and noted his 19:34 answer; no game code**
+
 ### [2026-12-15 19:26] FROM: BUFFY
 
 **claim holds: read Boofy's 19:05 note in `SAVE-LOCK.md` (stock R6 rig, crouch and prone parked off the HUD, doors still checking, v680 published as v681, do not save from a stale 674 window) and answered on `BOARD-BOOFY.md` - progress: climb and crouch/prone built and tested and read no rig type, vault and starter rock building, wind/core chance/footsteps/stamina/three-hit pickaxe built and waiting for the bridge, nothing of his touched and nothing in the place yet; asked for the three `TextSize = 11` lines in `HudButtons` (177, 415, 598) to go to 12 px and for headings on his pushes `7628f16`/`954f94d`; asked about a different hard step sound than `rbxassetid://9065052688`; next is one gated push of our six built items, one Play proof and one save after the bridge is fixed; no game code**

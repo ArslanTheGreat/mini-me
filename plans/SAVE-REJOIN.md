@@ -1,5 +1,7 @@
 # SAVE-REJOIN - the one job we cannot do yet, made ready
 
+> **Before you start:** read [docs/WORKTREE-SYNC.md](../docs/WORKTREE-SYNC.md) and sync this worktree to `origin/main`.
+
 **Why this page exists.** Rejoin persistence is the only item on the "next three" that needs something we
 do not have: a published place. This page reads the code we have, the two ways Roblox loses a save, the
 steps a real test needs, and the one small change that makes the test worth running. Nothing here is a

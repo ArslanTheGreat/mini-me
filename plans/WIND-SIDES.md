@@ -1,5 +1,7 @@
 # WIND SIDES
 
+> **Before you start:** read [docs/WORKTREE-SYNC.md](../docs/WORKTREE-SYNC.md) and sync this worktree to `origin/main`.
+
 Spec only. No game code. Wind moves to the sides of the body.
 
 ## 1. Today's shape

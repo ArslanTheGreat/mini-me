@@ -1,5 +1,7 @@
 # ULTIMATES - Verdant first, then Gale and Radiant
 
+> **Before you start:** read [docs/WORKTREE-SYNC.md](../docs/WORKTREE-SYNC.md) and sync this worktree to `origin/main`.
+
 ## 1. What exists now
 
 - `shared/Ultimate.luau`: charge `cut = 12`, `fight = 8`, `cap = 100` (lines 19-23), `COOLDOWN = 45` s (line 24), `CINEMATIC = 3.5` s (line 25). Six family rows in `FAMILIES` (lines 44-72); `WIRED_FAMILIES = 3`, `TOTAL_FAMILIES = 6` (lines 142-143).

@@ -1,4 +1,6 @@
 # FIRST 30 SECONDS - starter rock at spawn
+
+> **Before you start:** read [docs/WORKTREE-SYNC.md](../docs/WORKTREE-SYNC.md) and sync this worktree to `origin/main`.
 Numbers source: `docs/ECONOMY-FINDING.md`.
 **Verdict: step 1 pays 250 Shards + 20 Glimmer, and the rock pays 5 Shards.** That matches the repo code and the v646 save note; the starter rock keeps 1 guaranteed grade-I core because `guaranteedCore = true` is honoured by the core fix (normal seams drop 1 core in 3 at `coreChance = 1/3`). Cutting the tier-rolled core adds 12 to 220 Shards (32.82 average). See `plans/FIRST-30S.md` for the current pass.
 

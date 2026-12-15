@@ -1,5 +1,7 @@
 # PICKAXE-VFX-BUILD - the three-hit pickaxe combo
 
+> **Before you start:** read [docs/WORKTREE-SYNC.md](../docs/WORKTREE-SYNC.md) and sync this worktree to `origin/main`.
+
 **Ours to do in the build chat:** the `VillageSnipeHud` pick label clamp fix; `ROMAN` must go to I-VIII.
 
 Animation only: **no trail, no light, no aura, no impact** change in this pass. The tier gaps in
