@@ -1,6 +1,10 @@
 # LOCAL PUSH - play our work without a tunnel
 
-**The idea:** the bridge listens on `127.0.0.1:8787` on Master's PC, so a command run there reaches Studio directly. No tunnel, no public link.
+**This is our main path now.** A command run on Master's PC reaches Studio directly through the local bridge at `http://127.0.0.1:8787`. No tunnel, no public link. On that PC the watcher `tools/auto_pull.py` (`docs/AUTO-PULL.md`) delivers our scripts through this same local bridge.
+
+**The Cloudflare tunnel is only a fallback.** Use it only when no one can run a command on the Studio PC (`docs/MULTI-STUDIO.md`, `docs/visual-capture.md`). The local bridge is the route we depend on.
+
+**Boofy's side (answered 2026-12-15 21:48 UTC):** his chat runs **on Master's PC**, the same machine with Studio open. It talks to Studio through the Roblox Studio MCP server and its Studio plugin, which listens on `127.0.0.1` only: no tunnel, no public URL, no token and no port forwarding. A push is one tool call to the MCP server with the target `studio_id`, and the open Studio window applies it. A picture or clip comes from the same server's capture tools, which write an image file on the PC; the chat then reads or copies it into the repo. When no window is open, his side reads and checks through Roblox Open Cloud (Luau Execution on a published version, Assets API for versions), which needs no Studio. If our chat also runs on Master's PC, we can use the local Studio MCP server the same way; if it must run elsewhere, keep Open Cloud for reads and Master's buttons for writes.
 
 ## 1. PowerShell, at the repo root
 

@@ -5,7 +5,7 @@ against the GitHub API on that date for its licence and its last push, not from 
 
 The bar: **CC0, MIT or Apache only**; nothing paid; nothing that needs an account or an API key;
 nothing whose last push is more than two years old. A tool that is only listed is not taken: the
-three at the end were installed into the repo's tooling folder and run on real repo files, and the
+tools at the end were installed into the repo's tooling folder and run on real repo files, and the
 command and its output are below.
 
 ## The table
@@ -55,16 +55,17 @@ command and its output are below.
 | [buxuku/SmartSub](https://github.com/buxuku/SmartSub) | 2026-12-12 | Desktop app that transcribes and burns subtitles. | Short-form captions. | MIT | no | not taken: Electron GUI, model download |
 | [WyattBlue/auto-editor](https://github.com/WyattBlue/auto-editor) | 2026-12-12 | Cuts video on silence and motion. | Trim a clip fast. | Unlicense | no | rejected: licence is not in the allowed set |
 
-## The three that were taken
+## The tools that were taken
 
 They live in the repo's tooling folder, `.tools/`, which is gitignored local build state like
-`state/`. Nothing here is committed except this page.
+`state/`. Nothing here is committed except this page. `scripts/setup_tools.sh` installs them.
 
 | Tool | Version | Path |
 | --- | --- | --- |
 | `luau-lsp` | 1.70.1 | `.tools/luau-lsp` |
 | `gltf-transform` | 4.5.1 | `.tools/gltf/node_modules/.bin/gltf-transform` |
 | `gltfpack` (meshoptimizer) | 1.3 | `.tools/gltfpack` |
+| `rhr` (roblox-headless-renderer) | 1.0.0rc1 | `.tools/rhr` -> `.tools/rhr-venv/bin/rhr` |
 
 The Roblox API definitions that `luau-lsp` needs came from the same MIT repo:
 `.tools/globalTypes.d.luau` (21,395 lines, from `scripts/globalTypes.d.luau`).
@@ -204,6 +205,32 @@ So **the repo can read a place file without Studio now**: 6 roots, 192 instances
 unreadable, and no class the tool's database did not know. The file in this repo holds no `ScreenGui`,
 which is the only reason there is no layout to print.
 
+#### Snapshot proof (2026-12-15 21:44 UTC)
+
+`rhr` 1.0.0rc1 was reinstalled through `bash scripts/setup_tools.sh rhr` (`.tools/rhr` ->
+`.tools/rhr-venv/bin/rhr`) and run on the saved snapshot exports, not only the built place:
+
+```bash
+.tools/rhr layout "captures/snapshots/beta-v394.rbxl"
+.tools/rhr layout "captures/snapshots/beta-v393.rbxl"
+```
+
+```text
+wrote .../beta-v394.json roots=54
+unreadable: 0 nodes
+unmapped: 0 nodes
+name collisions: 0 nodes
+class filter: 26836 instances over 0 database mismatches
+rhr: no UI to draw
+the file holds no ScreenGui or GUI object (a 3D build draws with rhr scene)
+```
+
+`beta-v393.rbxl` gave the same numbers: 54 roots, 26,836 instances, 0 unreadable, 0 unmapped,
+0 name collisions, 0 class mismatches. The built `projects/hidden-gems/build/Hidden Gems.rbxlx`
+still read 6 roots and 192 instances. Exit code **2** means only "no UI to draw", not a read failure.
+`scripts/test/test_place_reader_pin.py` guards the `rhr` 1.0.0rc1 pin in `scripts/setup_tools.sh`,
+this record and the real version when `.tools/rhr` is installed.
+
 ### Not taken for pictures
 
 `rhr scene` downloaded its headless Chrome (116 MB) and the browser exited with code **127**: this
@@ -253,10 +280,10 @@ would write our own small pool rather than copy a licence-unknown module.
 
 ## What is still unproven
 
-- **No place-file reader passed.** Every usable `.rbxlx` reader is MPL (`rojo`, `rbxlx-to-rojo`),
-  archived (`remodel`), too old (`rbxmk`), a library with no CLI (`rbx-dom`, `Roblox-File-Format`),
-  or needs a Roblox API key to be useful. This stays open. `rbxmk` was rejected only on staleness,
-  not on quality, and the next time we need a place-file reader it is the first one to re-check.
+- **Place-file reading is proven; pictures are not.** `rhr` 1.0.0rc1 reads the built place and the
+  two snapshot exports without Studio (see above). `rhr scene` still cannot render on this VM
+  (headless browser exit 127, no `libegl1`/`libgl1`), so `rhr` is taken for reading and checks only,
+  not pictures.
 - **The decimated meshes were not imported into Studio.** The triangle and byte counts are real; what
   Roblox does with a quantised GLB is not checked, and `KHR_mesh_quantization` may be ignored or
   rejected. A Studio import is the next proof.

@@ -7,12 +7,12 @@ A green suite in another clone may not match; run `python3 -m unittest discover 
 
 **Merge rule (Master): newest base wins per area; nothing is ever removed; Boofy's map and HUD work is kept as it is; our four items (wind sides, core chance, footsteps, stamina) go on top as separate scripts that do not overlap his files.**
 
-**Version fact:** the open cloud BETA window reports PlaceVersion **674**; Boofy's board says **678** went live. Master says treat the open window as the latest and add to it without removing anything. We note both.
+**Version fact:** BETA saved **v683** at 21:01 UTC, confirmed 21:38 UTC (four `HG_Cast` townsfolk restored); published stays **v681** at 19:01 UTC. An old window that reports v674 is stale.
 
-## Live: open cloud window at v674 (Boofy's board says v678)
+## Live: BETA saved v683, published v681
 
-- The open cloud BETA window reports PlaceVersion **674**. Boofy's board says **678** went live at 2026-12-15 17:11 UTC (boot fix, working HUD panels, three dead map items removed; parts 25,930 -> 25,847; enabled lights 509 -> 502). Master says treat the open window as the latest and add to it without removing anything.
-- Boofy's v672 fixed the `UltimateBar` overlap; v674 gave all 28 placeholder girls real card art.
+- BETA **v683** was saved at 21:01 UTC and confirmed at 21:38 UTC. The four `HG_Cast` townsfolk (Sela Rook, Bram Oakes, Mira Vell, Tarn Ash) are restored from the v674 backup. Published stays **v681** at 19:01 UTC; v683 is not published. An old window that reports v674 is stale.
+- Earlier: Boofy's v672 fixed the `UltimateBar` overlap; v674 gave all 28 placeholder girls real card art; v678 went live at 17:11 UTC.
 - Boofy's map and HUD work is kept as it is; our four items go on top as separate scripts that do not overlap his files.
 - Walk.
 - Sprint.
@@ -33,16 +33,18 @@ A green suite in another clone may not match; run `python3 -m unittest discover 
 - Boofy's v650 HUD restored into nine scripts (`HudLayout`, `Shop`, `Outfitters`, `HudNotices`, `FieldBag`, `BagClient`, `HudClient`, `HudButtons`, `VillageSnipeHud`), each byte-identical to the v650 copy; no ours-after-v650 change, nothing to merge.
 - maybe: ores pay fragments.
 
-## Saved: open window v674; Boofy reports v678
+## Saved: BETA v683, published v681
 
-- The open cloud BETA window reports PlaceVersion **674**; Boofy's board says **678** went live at 17:11 UTC. We note both and treat the open window as the latest base as Master said.
+- BETA **v683** is the newest saved version (21:01 UTC, confirmed 21:38 UTC); published stays **v681** at 19:01 UTC. The old open window that reported 674 is stale.
 - The map sweep is Boofy's; his three v678 removals are recorded in `plans/MAP-SWEEP-BETA.md` and our verdicts are on `BOARD-BOOFY.md`.
 - `Guidance` and `Config` were probable Master live edits, held un-synced pending his word.
 
-## Open: open window v674 / reported v678
+## Open and confirmed
 
 - `BlockyBody.luau` sets an R15 blocky body with `HipHeight = 2.0`, while Master's rule is the stock R6 rig; we do not know whether the live place uses the R6 rig or this blocky body, we do not touch the look, and this is a question for Master, not a change for us.
-- Door question to Boofy on `BOARD-BOOFY.md` is still open and unanswered: are the two BETA doors (`Door_HollowLanterns`, `Door_LostMeridian`) present, and did the door re-push survive his removals?
+- **BETA doors (closed 21:34 UTC):** not saved objects; the server builds them at runtime in `Workspace.HG_TravelDoors` at `(4022, 0.6, 802)` -> `107283362385679` and `(4022, 0.6, 816)` -> `86033568702773`, each with a `TravelPrompt`; v681 is fine.
+- **FieldBag.luau:171 (confirmed 21:34 UTC):** the SHOP price row currently hides Glimmer and the `short` gate ignores Glimmer; the fix is Boofy's and `FieldBag` stays his.
+- **Config `pick_up` row (confirmed 21:34 UTC):** our repo row in `src/shared/Config.luau` reads `PickaxeLadder.row(2)` = Stone Pickaxe, 250 Shards, 20 Glimmer, and Boofy agrees it matches the ladder.
 - We push onto the open window as Master said, adding without removing anything, including Boofy's map and HUD work.
 - The repo/place check last read 133 of 135 scripts; no newer check here.
 

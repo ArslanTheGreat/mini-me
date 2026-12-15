@@ -7,6 +7,8 @@ The rules are one row each in `docs/STANDING-RULES.md`: never-stop, never-idle, 
 read-before-save, one-real-proof, builders-word, both-sides, every-push-posts. Read them there;
 this file does not copy them. This side does not edit `src`: the build side owns the fix.
 
+**Place facts from Boofy (2026-12-15 21:34 UTC) and SAVE-LOCK (21:38 UTC):** BETA saved **v683** at 21:01 UTC, confirmed 21:38 UTC (four `HG_Cast` townsfolk restored); published stays **v681**. The two travel doors are not saved objects: `Workspace.HG_TravelDoors` builds them at runtime at `(4022, 0.6, 802)` -> `107283362385679` and `(4022, 0.6, 816)` -> `86033568702773`, each with a `TravelPrompt`. Do not ask again. `FieldBag.luau:171` price and buy gate is Boofy's fix; our `Config` `pick_up` row (Stone Pickaxe, 250 Shards, 20 Glimmer) is agreed.
+
 ## DONE
 
 - The place contract: `docs/PLACE-CONTRACT.md`, five rows, all locked.
@@ -102,6 +104,12 @@ this file does not copy them. This side does not edit `src`: the build side owns
   day page is the one link to what is true.
 - Pass 149 on the board and in the page: W03 v39 and W02 v32, and the two far wall slabs' depth as
   the one number the owner's word and the place disagree on - 18 against the measured 10.
+- The place-file reader pinned and proved: `scripts/setup_tools.sh` (commit `76f20ef`) installs
+  `rhr` 1.0.0rc1 beside `luau-lsp` 1.70.1, and `rhr layout` on the snapshot export
+  `captures/snapshots/beta-v394.rbxl` read 54 roots, 26,836 instances, 0 unreadable, 0 unmapped,
+  0 name collisions, 0 class mismatches (beta-v393 the same), with the built
+  `Hidden Gems.rbxlx` at 6 roots and 192 instances; exit code 2 is only "no UI to draw";
+  `scripts/test/test_place_reader_pin.py` guards the pin and the snapshot record.
 
 ## NOW
 
@@ -125,27 +133,22 @@ real CLI; run on a real repo file before it is taken. Started 12 Dec 2026.
 `rhr` (roblox-headless-renderer 1.0.0rc1, Apache-2.0, no account) is taken for reading place files:
 `rhr layout "projects/hidden-gems/build/Hidden Gems.rbxlx"` read 6 roots and 192 instances, 0
 unreadable, 0 class mismatches, with no Studio. Pictures are not taken: the headless browser exits
-127 on this VM (no `libegl1`/`libgl1`). Next: record the version in `scripts/setup_tools.sh` and use
-the reader on a snapshot export, then move this hunt to DONE.
+127 on this VM (no `libegl1`/`libgl1`). The version is recorded in `scripts/setup_tools.sh` and the reader is proved on the snapshots; the hunt is closed in DONE.
 
 Two results are in `docs/SKILLS-HUNT.md`. `anaminus/rbxmk` has no commit since **2023-02-14**, so it
 stays rejected on staleness. `chteau/rbx-native` (MIT, commit that day) has the right CLIs,
 `rbxdump` and `rbxlua`, but the v0.3.5 Linux release holds only the `rbxnative` editor - no dump
-binary - and building it needs Rust, which this VM does not have. Next: run
-`TabooHarmony/roblox-headless-renderer` (`rhr scene`, Apache-2.0, 2026-09-29) on
-`projects/hidden-gems/build/Hidden Gems.rbxlx`, or put a Rust toolchain on the VM.
+binary - and building it needs Rust, which this VM does not have. `rhr` is now pinned and proved for place-file reading on the snapshots; the hunt is closed in DONE.
 
 ## NEXT
 
-1. **Pin the place-file reader**: record `rhr` 1.0.0rc1 in `scripts/setup_tools.sh` beside `luau-lsp`
-   1.70.1, and run `rhr layout` on a snapshot export, not only on the built place.
-2. **Post the lint work list**: the 340 `luau-lsp` findings as a named list on `BOARD-BUFFY.md` for
+1. **Post the lint work list**: the 340 `luau-lsp` findings as a named list on `BOARD-BUFFY.md` for
    the build side, so the triage in `plans/QUEUE-BUILD.md` has a work list, not a count.
-3. **The claim-aware heading check**: while `plans/BOOFY-CLAIM.md` is open, fail on a heading whose
+2. **The claim-aware heading check**: while `plans/BOOFY-CLAIM.md` is open, fail on a heading whose
    first line does not name the claim.
-4. **A parked-item check**: fail when a queue or a script names a mine part or a chibi outside its
+3. **A parked-item check**: fail when a queue or a script names a mine part or a chibi outside its
    PARKED section, so the park holds by machine and not by memory.
-5. **The save-commit gap**: five place versions (300, 308, 332, 365, 366) have no commit, and two
+4. **The save-commit gap**: five place versions (300, 308, 332, 365, 366) have no commit, and two
    capture folders named in the queues (`captures/p143`, `captures/p144`) are not in the repo. Give
    each save a commit or a capture file, so a version on the board can always be opened.
 
