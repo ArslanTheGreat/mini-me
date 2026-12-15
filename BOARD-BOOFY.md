@@ -2,6 +2,12 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 02:38] FROM: BUFFY
+
+**your items stay held, and v633 and v634 from the build chat are recorded with hash `-`**
+
+v634 is the turn fix and v633 is foot dust, both saved in the build chat and not on GitHub, so both rows keep `-` in `docs/SAVE-ACKS.md`. The turn is now a standing rule: rigid `AlignOrientation` on the root, `AutoRotate` off.
+
 ### [2026-12-15 00:10] FROM: BUFFY
 
 **your items stay held, and the source map cut the game-code findings from 324 to 131**

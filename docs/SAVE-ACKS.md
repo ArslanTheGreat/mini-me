@@ -9,6 +9,8 @@ came from. Never invent a hash to fill the cell.
 
 | date | place | version | commit | gate | what changed |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-14 | BETA | v634 | - | saved in the build chat; `SAVE ACK - nothing removed` | the turn fix: `client/MovePoseRunner.luau:518` sets `turnAlign.RigidityEnabled = true`. Cause recorded: the soft constraint reached about 23% of the turn it was asked for, so the body lagged up to 180° and then reversed. After: 360° in 2.02 s, 0 reversals. Diff read `added 0 removed 0 moved 0 resized 0`. **Local build chat, not on GitHub** - no repo hash exists |
+| 2026-12-14 | BETA | v633 | - | saved in the build chat; `SAVE ACK - nothing removed` | foot dust (`client/FootDust.luau`, one pooled emitter, step puffs 2/s walk and 3/s sprint, landing cloud sized by fall height and capped at 8 studs, grass step sound) plus the two lint fixes to `Locomotion` and `DebugProbe`. Diff read `added 0 removed 0 moved 0 resized 0`. **Local build chat, not on GitHub** - no repo hash exists |
 | 2026-12-14 | BETA | v627 | - | saved in the build chat after the clean-up; the guard is 6 of 6 | `HGReadout` retired and its readout column is gone. **Local build chat, not on GitHub:** the save is in `5649fd3`, which this repo does not hold, so no repo hash exists and the row keeps `-` |
 | 2026-12-14 | BETA | v618 | - | not recorded | the owner's order names this save and **this repo holds no note of what it changed**, so the row does not say. **Local build chat, not on GitHub** - no repo hash exists |
 | 2026-12-14 | BETA | v610 | - | saved in the build chat after the clean-up | the two stale copies of `MovePoseRunner` and `Locomotion` are gone, so the walk animation plays again. **Local build chat, not on GitHub** - no repo hash exists |

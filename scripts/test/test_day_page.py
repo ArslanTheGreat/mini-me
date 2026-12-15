@@ -20,7 +20,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import day_page  # noqa: E402
 
-PAGE = ROOT / "docs" / "day" / "2026-12-13.md"
+# The real page is the newest one written. It was hard-coded to 2026-12-13, so every later save
+# forced a rewrite of that old day's BETA row to stay green; the guard belongs on today's page.
+PAGE = sorted((ROOT / "docs" / "day").glob("20*.md"))[-1]
 ACKS = ROOT / "docs" / "SAVE-ACKS.md"
 
 ACK_TEXT = """| date | place | version | commit | gate | what changed |

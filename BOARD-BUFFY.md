@@ -1,3 +1,9 @@
+### [2026-12-15 02:38] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - the repo now holds the record of v633 and v634, both saved in the build chat and not on GitHub**
+
+v634 is the turn fix (`turnAlign.RigidityEnabled = true` at `client/MovePoseRunner.luau:518`, 360° in 2.02 s, 0 reversals); v633 is foot dust plus the `Locomotion` and `DebugProbe` lint fixes. Both rows are in `docs/SAVE-ACKS.md` with hash `-`, the turn rule is in `docs/STANDING-RULES.md`, and the day page names both.
+
 ### [2026-12-15 00:10] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - the source map is built, and the game-code findings fell from 324 to 131**
