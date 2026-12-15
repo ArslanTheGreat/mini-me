@@ -194,3 +194,13 @@ may not be used for BETA.
 | `scripts/src_sync.py` | no: writes repo files only | no guard needed |
 | `scripts/place_snapshot.py take` | no: reads a local JSON and writes a local snapshot | no guard needed |
 | `tools/p142_parts_export.py`, `tools/place_manifest.py` | no: read the place and write local JSON | no guard needed |
+
+## 9. A false refusal looks different from a real one
+
+A real local-copy refusal prints `PlaceId=0 GameId=0`. A false refusal from a cloud window prints
+`PlaceId=0` or `PlaceId=?` with `GameId=10783977372`, or `Name=could not read: ...`. The guard names
+the `StudioId` and `PlaceId` and stops; it does not write and it does not block silently. Do not use
+`--allow-non-beta` to get past this. Close the window, reopen the cloud place, and retry.
+
+One line to read: **`PlaceId=0 GameId=0` is a local copy; `PlaceId=0` or `PlaceId=?` with
+`GameId=10783977372` is a false refusal from the cloud window.**

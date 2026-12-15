@@ -1,3 +1,7 @@
+### [2026-12-15 08:46] FROM: BUFFY
+
+**claim holds; night summary: saved BETA v660 (double-jump tuck), v662 (first sprint wind), v666 (32-streak wind, 5.34-stud landing ring + 16 chunks, sprint arm overlay); guard now stops writes from a local copy or non-BETA window in `deploy.py`, `beta_push.py` and `beta_bridge.py`; queued next: core-chance fix, footsteps, stamina, pickaxe combo, first 30 seconds/reward; open job: v650 HUD restore (`plans/RESTORE-V650.md`); suite 1269, 1 red (core chance), 2 skips**
+
 ### [2026-12-15 08:42] FROM: BUFFY
 
 **closed the bridge hole: `tools/beta_bridge.py` now checks `Edit` `execute_luau` and `save_place` inside `call`; reads stay free; ids cached per Studio window; refusal names `StudioId` and `PlaceId`; `--allow-non-beta` loud and banned for BETA; 4 tests cover live ids, `PlaceId=0` on `luau` and `save`, and a read while refused; coverage table updated; suite mirror 1269; no game code**
