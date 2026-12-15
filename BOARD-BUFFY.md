@@ -1,3 +1,7 @@
+### [2026-12-15 19:54] FROM: BUFFY
+
+**claim holds: added `tools/auto_pull.py`, `scripts/test/test_auto_pull.py` (11 tests, no network) and `docs/AUTO-PULL.md` - on Master's PC `py -3 tools\auto_pull.py` fetches origin quietly every 20 s, reads changed BETA src files straight from `origin/main` without pulling, compares hashes using `deploy.py`'s folder map, creates missing leaves as LocalScript/ModuleScript, pushes only differing files through local `127.0.0.1:8787` with token from `captures\bridge-secrets.txt` and never prints it; never saves, publishes or deletes; skips and prints the read-only list; loud one-line warning and no pushes if open place version is older than newest known (681); quiet retry if bridge is silent; `--once` for one pass; focused tests 38 pass, queue and diff checks pass; no game code**
+
 ### [2026-12-15 19:45] FROM: BUFFY
 
 **claim holds: wrote `docs/LOCAL-PUSH.md` (39 lines) - local route with no tunnel: PowerShell sets `ROBLOX_MCP_BRIDGE_URL=http://127.0.0.1:8787` and the token from `captures\bridge-secrets.txt`, runs `mcp_http_bridge.py check` to prove BETA answers, then the six-item manual Studio paste list with repo files and place paths; states `mcp_http_bridge.py` has no write subcommand (serve/check/capture/look/preview/clip/sessions only); safety: push does not save, Master presses Ctrl+S after Play, nothing is published; proof list: side wind, hard stone step, white stamina bar, one core in three breaks, three-angle pickaxe, vault over a waist-high wall; no game code**
