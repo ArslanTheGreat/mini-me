@@ -1,3 +1,7 @@
+### [2026-12-15 08:59] FROM: BUFFY
+
+**claim holds: refreshed `docs/BRIDGE-TROUBLE.md` (48 lines) - six failures with fixes, decision tree studio id -> cloud place -> `get_studio_state` -> read before write -> report, never-do list, report format, no-bridge fallback, restart commands; bridge silent after a Play has no permanent fix yet; no game code**
+
 ### [2026-12-15 08:56] FROM: BUFFY
 
 **claim holds: wrote `docs/PHONE-UNPROVEN.md` (36 lines) - Studio-only v660/v662/v666 numbers, keyboard-only Shift/burst/turn with no touch check, three phone numbers (draw calls, triangles, frame time) with overlay path Settings > Performance Stats, four phone risks, compare to `RESEARCH.md` budget 1,000 draw calls / 1,000,000 triangles and 500 / 500,000 for 60 FPS; no game code**
