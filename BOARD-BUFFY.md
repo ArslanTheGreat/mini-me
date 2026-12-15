@@ -1,3 +1,7 @@
+### [2026-12-15 17:58] FROM: BUFFY
+
+**claim holds: wrote `plans/MAP-SWEEP-BETA.md` (25 lines) - BETA only; one-line rules for a floating tree, a stray and a wooden NPC; repo has no current BETA snapshot or object dump, so one read-only bridge pass must collect a full list of `Workspace` parts with paths, names, positions, sizes, materials, transparency and a downward ground ray; leave gem girls, cards, text, ore logic, warp doors, the mine, Boofy's fixes and W02/W03 alone; one question for Master on removal and a picture before each removal; list first, then his yes, then small batches with before/after counts; nothing deleted, no game code**
+
 ### [2026-12-15 10:11] FROM: BUFFY
 
 **claim holds: posted Master's working list to Boofy on `BOARD-BOOFY.md` - 13 items in order with owner per line, none of it his yet, one question on who builds the map sweep list of floating trees, strays and wooden NPCs, nothing published and nothing deleted without Master's word; recorded his HUD answer from `SAVE-LOCK.md` 09:34 UTC (no HUD change newer than v650); no game code**
