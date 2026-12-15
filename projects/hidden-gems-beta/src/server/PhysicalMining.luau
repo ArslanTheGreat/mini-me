@@ -642,12 +642,38 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 	return core, row
 end
 
+-- PASS 332: the 1-in-3 core drop rolls a seeded generator, separate from the shared math.random stream used
+-- by chips, dust and the core's own tier/grade. Park-Miller (Lehmer): one step gives the next seed and a
+-- number in [0, 1); a roll below Config.coreChance drops the core. The tutorial node still ignores the roll
+-- because Config.nodes.tutorial.guaranteedCore is true.
+local CORE_ROLL_SEED = 20261215
+local CORE_SEED_MAX = 2147483647
+-- os.time picks a fresh starting seed on each server; a headless run with no os.time keeps the base seed.
+local seedNow = if os.time then os.time() else 0
+local coreRollSeed = ((seedNow + CORE_ROLL_SEED) % (CORE_SEED_MAX - 1)) + 1
+
+local function seededRoll(seed: number): (number, number)
+	local x = math.floor(seed) % CORE_SEED_MAX
+	if x <= 0 then
+		x += CORE_SEED_MAX - 1
+	end
+	local nextSeed = (x * 16807) % CORE_SEED_MAX
+	return (nextSeed - 1) / CORE_SEED_MAX, nextSeed
+end
+
+local function nextCoreRoll(): number
+	local roll
+	roll, coreRollSeed = seededRoll(coreRollSeed)
+	return roll
+end
+
 local function popCore(seam: Model, player: Player, tier: string)
-	-- Fix A: one core in three breaks. The tutorial node is the only guaranteed core, and a break with
-	-- no core returns before the core, the CorePop event and the print, so nothing else changes.
+	-- PASS 332: one core in three breaks on a seeded roll. The tutorial node is the only guaranteed core, and
+	-- a break with no core returns before the core, the CorePop event and the print, so nothing else changes.
 	local kind = seam:GetAttribute("Kind")
 	local def = kind and Config.nodes[kind] or nil
-	if not (def and def.guaranteedCore) and math.random() >= Config.coreChance then
+	local roll = nextCoreRoll()
+	if not (def and def.guaranteedCore) and roll >= Config.coreChance then
 		return
 	end
 	local pivot = seam:GetPivot()
