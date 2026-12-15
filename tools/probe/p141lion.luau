@@ -18,7 +18,7 @@ table.insert(out, "joints: " .. table.concat(joints, " "))
 local root = lion:FindFirstChild("HumanoidRootPart") or lion.PrimaryPart
 if root then
 	local before = lion:GetPivot()
-	local d = lion:FindFirstChild("HumanoidRootPart")
+	local _d = lion:FindFirstChild("HumanoidRootPart")
 	table.insert(out, string.format("root=%s anchored=%s pos=%.2f,%.2f,%.2f", root.Name, tostring(root.Anchored), root.Position.X, root.Position.Y, root.Position.Z))
 	-- try moving the whole model
 	lion:PivotTo(before * CFrame.new(0, 0, 3))

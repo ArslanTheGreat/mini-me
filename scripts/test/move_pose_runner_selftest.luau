@@ -13,7 +13,13 @@
 --   death         a death disconnects every connection and leaves the list empty
 --   respawn       a second attach for the same character binds nothing twice
 
-local MovePoseRunner = MovePoseRunner
+-- The runner is handed in by the paste site, per the header above. It used to read
+-- `local MovePoseRunner = MovePoseRunner`, a self-assignment that left the name nil, so the first case
+-- indexed nothing and the whole self-test said nothing true. It is read once here, and a body that runs
+-- with no runner says so by name instead of failing on the first index.
+local MovePoseRunner = _G.HG_MovePoseRunner
+assert(MovePoseRunner ~= nil,
+	"move_pose_runner_selftest: set _G.HG_MovePoseRunner to the required MovePoseRunner before running this body")
 
 local function newSignal()
 	local s = { handlers = {}, count = 0 }

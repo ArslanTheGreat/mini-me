@@ -135,7 +135,9 @@ local function startSimulation()
 end
 
 local function walkCheckpoints(checkpoints: { Instance })
-    local player = Players:GetPlayers()[1]
+    -- luau-lsp types the first entry of GetPlayers() as Player, but an empty server returns nil. The
+    -- annotation says what the check below actually tests, so the guard is not called a type error.
+    local player = Players:GetPlayers()[1] :: Player?
     if player == nil then
         skip("player route", "no player: run-in-roblox runs in edit mode, so press Play for the walking pass")
         return
@@ -202,10 +204,9 @@ local function runChecks()
     end, LOAD_TIMEOUT_SECONDS)
     record("data model loaded", loaded, string.format("game:IsLoaded() within %ss", tostring(LOAD_TIMEOUT_SECONDS)))
 
+    -- Players has no RespawnLocation property: the old fallback read a key that does not exist, so it
+    -- always gave nil. A place with no SpawnLocation now reports no spawn, by name, below.
     local spawn: Instance? = workspace:FindFirstChildOfClass("SpawnLocation")
-    if spawn == nil then
-        spawn = Players.RespawnLocation
-    end
     local spawnName = "no SpawnLocation found"
     if spawn ~= nil then
         spawnName = tostring(spawn:GetFullName())
@@ -269,7 +270,7 @@ local function main()
     end
 end
 
-local ok, err = pcall(main)
+local ok, err = pcall(function() return main() end)
 if not ok then
     print("LEAD_SMOKE_ERROR: " .. tostring(err))
     if not finished then

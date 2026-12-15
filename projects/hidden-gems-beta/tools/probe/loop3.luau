@@ -16,7 +16,7 @@ local p=Players:GetPlayers()[1]
 local SS=game:GetService('ServerScriptService').BetaServer
 local W=require(SS.Wallet); local M=require(SS.PhysicalMining); local C=require(SS.CuttingHouse); local Cards=require(SS.GirlCards)
 local out={}
-local function profile() local ok,r=pcall(function() return require(SS.Save).profile(p) end) return ok and r or nil end
+local function profile() local ok,r=pcall(function() return require(SS.Save).profile(p) end); return ok and r or nil end
 local function bondText()
   local s=Cards.state(p)
   local bits={}
@@ -69,14 +69,14 @@ end
 state('start')
 for round=1,5 do
   local seam=nearestTimber()
-  if not seam then table.insert(out,'no timber seam left') break end
+  if not seam then table.insert(out,'no timber seam left'); break end
   local sp=seam:GetPivot().Position
   local ok=place(CFrame.new(sp.X-5, sp.Y+2.5, sp.Z))
   local hr0=p.Character and p.Character:FindFirstChild('HumanoidRootPart')
   table.insert(out, string.format('round %d seam %s place=%s at=%s', round, seam.Name, tostring(ok), hr0 and string.format('%.1f,%.1f,%.1f',hr0.Position.X,hr0.Position.Y,hr0.Position.Z) or 'nil'))
   for i=1,8 do
     local c=p.Character; local hr=c and c:FindFirstChild('HumanoidRootPart')
-    if not hr then table.insert(out,'no character mid swing') break end
+    if not hr then table.insert(out,'no character mid swing'); break end
     local aim=((seam:GetPivot().Position+Vector3.new(0,0.5,0))-hr.Position).Unit
     hr.CFrame=CFrame.lookAt(hr.Position, hr.Position+aim)
     local hit=M.strike(p,aim)
@@ -97,7 +97,7 @@ else
 end
 state('after cut')
 local spot=nil
-for _,f in ipairs(Cards.finds()) do if f.id=='sable' then spot=f break end end
+for _,f in ipairs(Cards.finds()) do if f.id=='sable' then spot=f; break end end
 if spot then
   place(CFrame.new(spot.pos+Vector3.new(0,4,0)))
   for i=1,10 do

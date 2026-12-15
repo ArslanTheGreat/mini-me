@@ -16,7 +16,7 @@ local p=Players:GetPlayers()[1]
 local SS=game:GetService('ServerScriptService').BetaServer
 local W=require(SS.Wallet); local M=require(SS.PhysicalMining); local Cards=require(SS.GirlCards)
 local out={}
-local function profile() local ok,r=pcall(function() return require(SS.Save).profile(p) end) return ok and r or nil end
+local function profile() local ok,r=pcall(function() return require(SS.Save).profile(p) end); return ok and r or nil end
 local function girl(id)
   local s=Cards.state(p)
   for _,g in ipairs(s.girls or {}) do if g.id==id then return g end end
@@ -62,7 +62,7 @@ for round=1,6 do
   local pr=profile()
   if pr and pr.cores and #pr.cores>=4 then break end
   local seam=nearestTimber()
-  if not seam then table.insert(out,'no timber seam left') break end
+  if not seam then table.insert(out,'no timber seam left'); break end
   local sp=seam:GetPivot().Position
   place(CFrame.new(sp.X-5, sp.Y+2.5, sp.Z))
   for i=1,8 do
@@ -85,15 +85,15 @@ if down then benchY=down.Position.Y end
 local okBench=place(CFrame.new(4148, benchY+4, 770))
 line('at bench place='..tostring(okBench)..' y='..string.format('%.0f',benchY))
 local control=game:GetService('ServerStorage'):FindFirstChild('CuttingControl')
-if not control then table.insert(out,'no CuttingControl') return table.concat(out,'\n') end
+if not control then table.insert(out,'no CuttingControl'); return table.concat(out,'\n') end
 for i=1,6 do
   local pr=profile()
-  if not pr or not pr.cores or #pr.cores==0 then table.insert(out,'no cores left') break end
+  if not pr or not pr.cores or #pr.cores==0 then table.insert(out,'no cores left'); break end
   local res=control:Invoke('Cut', p)
   task.wait(0.4)
   line('cut '..i..' -> '..tostring(res))
   local g=girl('mica')
-  if g and g.revealed then table.insert(out,'REVEALED mica at cut '..i) break end
+  if g and g.revealed then table.insert(out,'REVEALED mica at cut '..i); break end
 end
 line('end')
 return table.concat(out,'\n')

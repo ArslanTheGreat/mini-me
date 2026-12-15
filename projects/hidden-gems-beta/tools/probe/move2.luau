@@ -15,7 +15,7 @@ local p=game:GetService('Players'):GetPlayers()[1]
 local out={}
 local c=p.Character
 local hr=c:FindFirstChild('HumanoidRootPart')
-local h=c:FindFirstChildOfClass('Humanoid')
+local _h=c:FindFirstChildOfClass('Humanoid')
 local joints={}
 for _,j in ipairs(hr:GetJoints()) do
   local other=j.Part0==hr and j.Part1 or j.Part0

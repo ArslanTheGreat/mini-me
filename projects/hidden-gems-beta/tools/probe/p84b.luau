@@ -42,7 +42,7 @@ for i=1,10 do
 end
 for i=1,8 do
   local c=p.Character; local hr=c and c:FindFirstChild('HumanoidRootPart')
-  if not hr then table.insert(out,'no character') break end
+  if not hr then table.insert(out,'no character'); break end
   local aim=((seam:GetPivot().Position+Vector3.new(0,0.5,0))-hr.Position).Unit
   hr.CFrame=CFrame.lookAt(hr.Position,hr.Position+aim)
   local ok=M.strike(p,aim)
@@ -64,6 +64,6 @@ for i=1,3 do
   local g=nil
   for _,x in ipairs(Cards.state(p).girls or {}) do if x.id=='mica' then g=x end end
   table.insert(out,string.format('bench cut %d -> %s | probe cores=%d mica=%s/%s revealed=%s', i, res, #Save.profile(p).cores, g and tostring(g.bond) or '?', g and tostring(g.bondMax) or '?', g and tostring(g.revealed) or '?'))
-  if g and g.revealed then table.insert(out,'REVEALED') break end
+  if g and g.revealed then table.insert(out,'REVEALED'); break end
 end
 return table.concat(out,'\n')

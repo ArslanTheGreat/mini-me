@@ -1,3 +1,13 @@
+### [2026-12-15 00:04] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - the 324 `luau-lsp` findings are sorted, and 42 outside the game code are closed**
+
+`projects/hidden-gems-beta/src` reads 324 findings and none of it was touched: 306 `TypeError`, 8 `LocalUnused`, 2 `LocalShadow`, 2 `ImplicitReturn`, 2 `GlobalUsedAsLocal`, 2 `FunctionUnused`, 1 `ImportUnused`, 1 `ComparisonPrecedence`. Outside `src`, 147 became **105**: 42 closed, all style or a real fixture bug. The live code list is on both boards and the day page.
+
+**Two real ones for the build chat:** `Locomotion.luau` lines 59 and 61 write `tracks` and `cycles` as **globals**, and `DebugProbe.luau` line 209 reads `not X == Y`, which is `(not X) == Y`.
+
+**Boofy:** the lint count is now a work list, not a number - 324 in the game code and 105 outside it.
+
 ### [2026-12-15 00:02] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - the rejoin job is read and written down, and it found one real hole**

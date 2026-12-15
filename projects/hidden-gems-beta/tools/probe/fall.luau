@@ -15,7 +15,7 @@ local p=game:GetService('Players'):GetPlayers()[1]
 local out={}
 local seam=nil
 for _,d in ipairs(workspace:GetDescendants()) do
-  if d:IsA('BasePart') and string.find(d.Name,'Shard') and math.abs(d.Position.Y+30)<5 then seam=d break end
+  if d:IsA('BasePart') and string.find(d.Name,'Shard') and math.abs(d.Position.Y+30)<5 then seam=d; break end
 end
 if not seam then return 'no seam' end
 local c=p.Character

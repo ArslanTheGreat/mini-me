@@ -2,7 +2,7 @@
 -- Headless spec for the Gem Muse summon plan: one body per Muse, a distinct style
 -- signature, bounded offsets, and rank accents that only add parts above the body.
 
-local Mining = require("../src/shared/Mining")
+local _Mining = require("../src/shared/Mining")
 local Muses = require("../src/shared/Muses")
 local MuseGirl = require("../src/shared/MuseGirl")
 

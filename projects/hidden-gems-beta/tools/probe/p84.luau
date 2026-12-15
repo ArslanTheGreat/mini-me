@@ -18,10 +18,10 @@ local W=require(SS.Wallet); local M=require(SS.PhysicalMining); local Cards=requ
 local MineLife=require(SS.MineLife)
 local out={}
 local function girl(id)
-  for _,g in ipairs(Cards.state(p).girls or {}) do if g.id==id then return g end end
+  for _,g in ipairs(Cards.state(p).girls or {}) do if g.id==id then return g end  return end
 end
 local function metCount()
-  local n=0 for _,x in ipairs(Cards.state(p).girls or {}) do if x.met then n+=1 end end return n
+  local n=0 for _,x in ipairs(Cards.state(p).girls or {}) do if x.met then n+=1 end end; return n
 end
 local function line(tag)
   local g=girl('mica')
@@ -58,7 +58,7 @@ end
 line('start')
 for round=1,3 do
   if #Save.profile(p).cores>=3 then break end
-  local seam=nearestTimber() if not seam then break end
+  local seam=nearestTimber(); if not seam then break end
   local sp=seam:GetPivot().Position
   place(CFrame.new(sp.X-5,sp.Y+2.5,sp.Z))
   for i=1,8 do
@@ -80,18 +80,18 @@ place(CFrame.new(4148,benchY+4,770))
 local control=game:GetService('ServerStorage'):FindFirstChild('CuttingControl')
 table.insert(out, string.format('probe view: cores=%d', #Save.profile(p).cores))
 for i=1,4 do
-  if #Save.profile(p).cores==0 then table.insert(out,'no cores left') break end
+  if #Save.profile(p).cores==0 then table.insert(out,'no cores left'); break end
   local res=tostring(control:Invoke('Cut', p))
   task.wait(0.4)
   table.insert(out, string.format('bench cut %d -> %s | probe view cores=%d', i, res, #Save.profile(p).cores))
   line('after cut '..i)
   local g=girl('mica')
-  if g and g.revealed then table.insert(out,'REVEALED mica at cut '..i) break end
+  if g and g.revealed then table.insert(out,'REVEALED mica at cut '..i); break end
 end
 -- the player's own hit, through MineLife.playerHit
 local target=nil
 for _,m in ipairs(workspace:GetDescendants()) do
-  if m:IsA('Model') and m:GetAttribute('HP') then target=m break end
+  if m:IsA('Model') and m:GetAttribute('HP') then target=m; break end
 end
 if target then
   local before=girl('pippa')

@@ -21,7 +21,7 @@ for _,d in ipairs(workspace:GetDescendants()) do
 end
 local seam=nil
 for _,d in ipairs(workspace:GetDescendants()) do
-  if d:IsA('BasePart') and string.find(d.Name,'Shard') and math.abs(d.Position.Y+30)<4 then seam=d break end
+  if d:IsA('BasePart') and string.find(d.Name,'Shard') and math.abs(d.Position.Y+30)<4 then seam=d; break end
 end
 local root=p.Character:FindFirstChild('HumanoidRootPart')
 local addCount=0

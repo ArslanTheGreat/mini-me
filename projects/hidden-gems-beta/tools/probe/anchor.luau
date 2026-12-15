@@ -17,7 +17,7 @@ local function sample(tag)
   local c=p.Character
   local hr=c and c:FindFirstChild('HumanoidRootPart')
   local h=c and c:FindFirstChildOfClass('Humanoid')
-  if not hr or not h then table.insert(out, tag..' no character') return end
+  if not hr or not h then table.insert(out, tag..' no character'); return end
   table.insert(out, string.format('%s anchored=%s platformStand=%s sit=%s state=%s parts=%d pos=%.1f,%.1f,%.1f',
     tag, tostring(hr.Anchored), tostring(h.PlatformStand), tostring(h.Sit), tostring(h:GetState()), #c:GetChildren(),
     hr.Position.X, hr.Position.Y, hr.Position.Z))

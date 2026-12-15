@@ -39,6 +39,7 @@ local function waitChar()
 			return c, h, r
 		end
 		task.wait(0.25)
+	return
 	end
 end
 

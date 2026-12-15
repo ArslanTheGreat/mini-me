@@ -2,10 +2,10 @@ local Players = game:GetService("Players")
 local pl = Players.LocalPlayer
 local ch = pl.Character or pl.CharacterAdded:Wait()
 local tool = nil
-for _, t in ipairs(ch:GetChildren()) do if t:IsA("Tool") then tool = t break end end
+for _, t in ipairs(ch:GetChildren()) do if t:IsA("Tool") then tool = t; break end end
 if not tool then return "no tool in hand" end
 local out = { "tool=" .. tool.Name }
-local before = nil
+local _before = nil
 for _, n in ipairs({"HG_ArmSwings","HG_ArmDrift"}) do ch:SetAttribute(n, nil) end
 for i = 1, 10 do
 	tool:Activate()

@@ -1,6 +1,6 @@
 -- Pass 95 step 1: find real voids by casting 400 studs straight down and keeping only points that hit nothing.
 local ps = game:GetService('Players'):GetPlayers()
-local p = ps[1]
+local _p = ps[1]
 local names = {}
 for _, x in ipairs(ps) do
 	table.insert(names, x.Name .. '(' .. x.UserId .. ')')

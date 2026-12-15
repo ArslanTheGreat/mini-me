@@ -4,7 +4,7 @@ local out = {}
 ch:SetAttribute("HG_Test", 7)
 table.insert(out, "self test=" .. tostring(ch:GetAttribute("HG_Test")))
 local tool = nil
-for _, t in ipairs(ch:GetChildren()) do if t:IsA("Tool") then tool = t break end end
+for _, t in ipairs(ch:GetChildren()) do if t:IsA("Tool") then tool = t; break end end
 table.insert(out, "tool=" .. tostring(tool and tool.Name) .. " ToolId=" .. tostring(tool and tool:GetAttribute("ToolId")))
 local handle = tool and tool:FindFirstChild("Handle")
 table.insert(out, "handle=" .. tostring(handle and handle.ClassName))

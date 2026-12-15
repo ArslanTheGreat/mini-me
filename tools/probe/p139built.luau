@@ -12,7 +12,7 @@ local nodes = workspace:FindFirstChild("BETA_Nodes")
 add("BETA_Nodes=" .. tostring(nodes ~= nil))
 
 local function lightsIn(root, tag)
-	if not root then add(tag .. " MISSING") return end
+	if not root then add(tag .. " MISSING"); return end
 	local n = 0
 	local rows = {}
 	for _, d in ipairs(root:GetDescendants()) do

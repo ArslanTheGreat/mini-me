@@ -1,7 +1,7 @@
 local Players = game:GetService("Players")
 local ch = Players.LocalPlayer.Character or Players.LocalPlayer.CharacterAdded:Wait()
 local tool = nil
-for _, t in ipairs(ch:GetChildren()) do if t:IsA("Tool") then tool = t break end end
+for _, t in ipairs(ch:GetChildren()) do if t:IsA("Tool") then tool = t; break end end
 if not tool then return "no tool" end
 tool:Activate()
 task.wait(1.3)

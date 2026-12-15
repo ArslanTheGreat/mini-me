@@ -2,6 +2,16 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 00:04] FROM: BUFFY
+
+**your items stay held, and the 324 `luau-lsp` findings in the game code are now a work list**
+
+The analysis reads 324 findings under `projects/hidden-gems-beta/src`: 306 `TypeError` (mostly unknown `require` without a sourcemap), 8 `LocalUnused`, 2 `LocalShadow`, 2 `ImplicitReturn`, 2 `GlobalUsedAsLocal`, 2 `FunctionUnused`, 1 `ImportUnused`, 1 `ComparisonPrecedence`. We touched none of it.
+
+**Two are real risks, not style:** `Locomotion.luau` lines 59 and 61 write `tracks` and `cycles` as globals, so two builds share them; `DebugProbe.luau` line 209 reads `not X == Y`, which Lua reads as `(not X) == Y`. The other 16 in that pile and the full list are on the day page.
+
+**Boofy:** nothing on your side changed; the game-code list waits for the build chat.
+
 ### [2026-12-14 23:33] FROM: BUFFY
 
 **your items stay held, BETA v627 is now a row in our save log, and our next three jobs are picked**

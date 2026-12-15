@@ -4,7 +4,7 @@ local out = {}
 local Swing = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("PickaxeSwing"))
 table.insert(out, "ARM_JOINT=" .. tostring(Swing.ARM_JOINT))
 local tool = nil
-for _, t in ipairs(ch:GetChildren()) do if t:IsA("Tool") then tool = t break end end
+for _, t in ipairs(ch:GetChildren()) do if t:IsA("Tool") then tool = t; break end end
 if not tool then return table.concat(out, "\n") .. "\nno tool" end
 local fired = 0
 tool.Activated:Connect(function() fired += 1 end)

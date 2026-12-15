@@ -14,10 +14,10 @@ end
 local Players=game:GetService('Players')
 local p=Players:GetPlayers()[1]
 local SS=game:GetService('ServerScriptService').BetaServer
-local Save=require(SS.Save); local M=require(SS.PhysicalMining); local Cards=require(SS.GirlCards)
+local _Save=require(SS.Save); local M=require(SS.PhysicalMining); local Cards=require(SS.GirlCards)
 local W=require(SS.Wallet); local Mining=require(SS.MiningService)
 local out={}
-local function girl(id) for _,g in ipairs(Cards.state(p).girls or {}) do if g.id==id then return g end end end
+local function girl(id) for _,g in ipairs(Cards.state(p).girls or {}) do if g.id==id then return g end end  return end
 local function line(tag)
   local g=girl('mica')
   table.insert(out,string.format('%s %s cores=%d mica=%s/%s revealed=%s', tag, W.summary(p), #Mining.cores(p),
@@ -38,7 +38,7 @@ local function freshCharacter()
 end
 local function placeStrict(cf, tag)
   for attempt=1,2 do
-    local c,h,r=freshCharacter()
+    local c, _h, r=freshCharacter()
     if not c then
       table.insert(out, tag..' place ok=false delta=nil reason=no character after LoadCharacter')
       return false
@@ -80,31 +80,31 @@ local function nearestTimber()
 end
 local function mineOne()
   local seam=nearestTimber()
-  if not seam then table.insert(out,'no unspent timber seam') return false end
+  if not seam then table.insert(out,'no unspent timber seam'); return false end
   local sp=seam:GetPivot().Position
   if not placeStrict(CFrame.new(sp.X-5, sp.Y+2.5, sp.Z), 'seam '..seam.Name) then return false end
   for i=1,8 do
     local c=p.Character
     local r=c and c:FindFirstChild('HumanoidRootPart')
-    if not r then table.insert(out,'no root mid swing') return false end
+    if not r then table.insert(out,'no root mid swing'); return false end
     local aim=((seam:GetPivot().Position+Vector3.new(0,0.5,0))-r.Position).Unit
     r.CFrame=CFrame.lookAt(r.Position, r.Position+aim)
     local ok=M.strike(p,aim)
     task.wait(0.6)
     table.insert(out,string.format('swing %d ok=%s %s cores=%d', i, tostring(ok), W.summary(p), #Mining.cores(p)))
-    if seam:GetAttribute('Spent') then line('mined '..seam.Name) return true end
+    if seam:GetAttribute('Spent') then line('mined '..seam.Name); return true end
   end
   line('seam not broken '..seam.Name)
   return false
 end
 line('start')
 out[#out]=out[#out]
-if not mineOne() then table.insert(out,'STOP at first seam') return table.concat(out,'\n') end
-if not mineOne() then table.insert(out,'STOP at second seam') return table.concat(out,'\n') end
+if not mineOne() then table.insert(out,'STOP at first seam'); return table.concat(out,'\n') end
+if not mineOne() then table.insert(out,'STOP at second seam'); return table.concat(out,'\n') end
 local benchY=4
 local down=workspace:Raycast(Vector3.new(4148,30,764),Vector3.new(0,-40,0))
 if down then benchY=down.Position.Y end
-if not placeStrict(CFrame.new(4148,benchY+4,770),'bench') then table.insert(out,'STOP at bench') return table.concat(out,'\n') end
+if not placeStrict(CFrame.new(4148,benchY+4,770),'bench') then table.insert(out,'STOP at bench'); return table.concat(out,'\n') end
 local control=game:GetService('ServerStorage'):FindFirstChild('CuttingControl')
 for i=1,3 do
   local res=tostring(control:Invoke('Cut', p))
@@ -112,7 +112,7 @@ for i=1,3 do
   table.insert(out,'cut '..i..' -> '..res)
   line('after cut '..i)
   local g=girl('mica')
-  if g and g.revealed then table.insert(out,'REVEALED mica at cut '..i) break end
+  if g and g.revealed then table.insert(out,'REVEALED mica at cut '..i); break end
 end
 line('end')
 return table.concat(out,'\n')

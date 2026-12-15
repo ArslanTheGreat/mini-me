@@ -16,7 +16,7 @@ end
 for _, kind in ipairs({ "LanternMoth", "CaveCrab", "SandSkitter", "GeodeGrub" }) do
 	local body = nil
 	for _, m in ipairs(herd()) do
-		if m:GetAttribute("HG_Kind") == kind then body = m break end
+		if m:GetAttribute("HG_Kind") == kind then body = m; break end
 	end
 	if not body then
 		say(kind .. ": no body")
