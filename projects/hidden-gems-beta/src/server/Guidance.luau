@@ -16,13 +16,24 @@ local PULL_ATTR = "DW_Pulls"
 local STEPS = {
 	{
 		key = "first_seam",
-		title = "BREAK YOUR FIRST SEAM",
-		line = "A seam glows close to the spawn. Walk up and swing.",
+		title = "BREAK THE GLOWING ROCK",
+		line = "It glows by the spawn. Swing 3 times.",
 		goal = 1,
-		reward = 10,
-		beam = "mine",
-		where = "THE SEAM",
-		spot = "seam",
+		reward = 250,
+		glimmer = 20,
+		beam = "",
+		where = "THE GLOWING ROCK",
+		spot = "starter",
+	},
+	{
+		key = "buy_pick",
+		title = "BUY THE STONE PICKAXE",
+		line = "Tap SHOP. Buy the Stone Pickaxe.",
+		goal = 1,
+		reward = 25,
+		beam = "",
+		where = "THE SHOP",
+		spot = "shop",
 	},
 	{
 		key = "five_seams",
@@ -43,16 +54,6 @@ local STEPS = {
 		beam = "mine",
 		where = "DARK BASALT",
 		spot = "dark",
-	},
-	{
-		key = "fifty_Shards",
-		title = "EARN 50 SHARDS",
-		line = "Every seam pays Shards. The Deep Well asks 50.",
-		goal = 50,
-		reward = 25,
-		beam = "well",
-		where = "THE DEEP WELL",
-		spot = "well",
 	},
 	{
 		key = "first_girl",
@@ -119,6 +120,7 @@ local function record(player: Player)
 		accepted = true, -- the first step is already waiting at the spawn
 		awarded = {},
 		breaks = 0,
+		bought = false,
 		dark = 0,
 		earned = 0,
 		pulls = 0,
@@ -158,8 +160,21 @@ local function seamSpot(player: Player): Vector3
 	return best or SPAWN + Vector3.new(0, 0, 4)
 end
 
+local function starterSpot(): Vector3
+	local nodes = workspace:FindFirstChild("BETA_Nodes")
+	local rock = nodes and nodes:FindFirstChild("StarterRock")
+	if rock and rock:IsA("Model") then
+		return rock:GetPivot().Position
+	elseif rock and rock:IsA("BasePart") then
+		return rock.Position
+	end
+	return Vector3.new(4006, 2, 812)
+end
+
 local function spotFor(player: Player, step): Vector3
-	if step.spot == "dark" then
+	if step.spot == "starter" then
+		return starterSpot()
+	elseif step.spot == "dark" then
 		return DARK_SPOT
 	elseif step.spot == "well" then
 		return WELL_SPOT
@@ -171,10 +186,10 @@ end
 local function haveOf(s, step): number
 	if step.key == "first_seam" or step.key == "five_seams" then
 		return math.min(s.breaks, step.goal)
+	elseif step.key == "buy_pick" then
+		return math.min(if s.bought then 1 else 0, step.goal)
 	elseif step.key == "dark_tier" then
 		return math.min(s.dark, 1)
-	elseif step.key == "fifty_Shards" then
-		return math.min(s.earned, step.goal)
 	elseif step.key == "first_girl" then
 		return math.min(s.pulls, 1)
 	end
@@ -219,7 +234,11 @@ local function publish(player: Player)
 		setIf(player, "Q_Accepted", s.accepted)
 		setIf(player, "Q_Where", step.where)
 		setIf(player, "Q_Beam", if s.accepted then step.beam else "")
-		setIf(player, "Q_Target", spotFor(player, step))
+		if step.spot == "shop" then
+			setIf(player, "Q_Target", nil)
+		else
+			setIf(player, "Q_Target", spotFor(player, step))
+		end
 		setIf(player, "Q_State", if s.accepted then "step" else "offer")
 	else
 		setIf(player, "Q_Title", "FIELD WORK IS OPEN")
@@ -277,6 +296,14 @@ local function award(player: Player, s, index: number)
 		local total = well.addDust(player, step.reward)
 		s.lastDust = player:GetAttribute(DUST_ATTR) or s.lastDust
 		print(string.format("[Guide] %s step %d %s paid %d Shards, Shards now %d", player.Name, index, step.key, step.reward, total))
+	end
+	if step.glimmer then
+		local ok, Wallet = pcall(function()
+			return require(script.Parent:WaitForChild("Wallet"))
+		end)
+		if ok and Wallet then
+			Wallet.add(player, "glimmer", step.glimmer, "guide step " .. tostring(index))
+		end
 	end
 end
 
@@ -525,6 +552,10 @@ local function tick()
 		local pulls = player:GetAttribute(PULL_ATTR)
 		if type(pulls) == "number" then
 			s.pulls = pulls
+		end
+		local pick = player:GetAttribute("BETA_Pick")
+		if type(pick) == "number" and pick >= 2 then
+			s.bought = true
 		end
 		local ch = player.Character
 		local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
