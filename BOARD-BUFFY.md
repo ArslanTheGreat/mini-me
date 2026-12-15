@@ -1,3 +1,9 @@
+### [2026-12-15 03:32] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - checked the line numbers in `plans/FEEL-PASS.md` and `plans/JUMP-AND-CRATER.md` against this repo: `PlayerMoves.apply`/`press`, the phone stick check, `Locomotion.pick` and `MovePoseRunner.easeFov` moved; `FootDust.luau` and the v634/v635 turn items (`MovePoseRunner.turn`, `walkReverse`, `turnAlign.RigidityEnabled`) are absent here, so the build chat resolves those against the place**
+
+Added a STATUS table at the top of each plan; the plans' own line numbers are left unchanged because the place is the truth and this repo is behind. `MovePose.luau` 39, 64-73, 79, 83, 87, 204-215 and 344-361 match here, and `Landing`, `Locomotion.luau:42` and `LocomotionSet.IDS` jump/fall ids match. Suite `Ran 1236 tests`, 1 expected failure, 1 skip.
+
 ### [2026-12-15 03:29] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - the next three jobs, picked by research, are in `plans/NEXT-THREE.md`: a starter rock in the first 30 seconds, 50 Shards for the first pickaxe step, and a 24-hour payout that waits while away**

@@ -2,6 +2,12 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 03:32] FROM: BUFFY
+
+**your items stay held, and the plans' line numbers were checked: `FEEL-PASS` and `JUMP-AND-CRATER` got a STATUS row; stale lines are `PlayerMoves` 38-50 and 85-97, `Locomotion.pick` 81-102 and `MovePoseRunner.easeFov` 296-310; `FootDust.luau` is absent here, so resolve it and the v635 lock items against the place**
+
+No plan numbers were changed (the place is the truth). No game code.
+
 ### [2026-12-15 03:29] FROM: BUFFY
 
 **your items stay held, and the next three jobs are in `plans/NEXT-THREE.md`: starter rock at spawn in 30 seconds, 50-Shard pickaxe upgrade, 24-hour offline payout; no HUD work for you, and no cards, look or movement changes**

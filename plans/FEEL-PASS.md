@@ -1,5 +1,9 @@
 # FEEL-PASS - the three differences in Master's new clips, in one pass
 
+| STATUS | detail |
+| --- | --- |
+| **Partly buildable against this repo as it stands; resolve the gaps against the place** | Line check 2026-12-15: `MovePose.luau` 39, 64-73, 79, 83, 87, 204-215 and 344-361 match this repo; `PlayerMoves.apply` and `press` moved here to 35-41 and 43-48, the phone stick check to 81-100 (edge test 88-98), and `MovePoseRunner.easeFov` starts at 295. The build chat must resolve against the place: `MovePoseRunner.turn`, `walkReverse` and `turnAlign.RigidityEnabled` are **absent** in this repo (v634/v635 are build-chat only), and `client/MoveFeel.luau` is new. Line numbers below are left as written: the place is the truth, the repo is behind. |
+
 Master sent four movement clips and said the movement "has a completely different feel". The contact
 sheet of the sprint clip lists what his eye caught: "Leaning animation", "No backward sprinting",
 "Slight forward lean", "sprint start effect 0.25s", "Natural foot planting". Scope: these three only.

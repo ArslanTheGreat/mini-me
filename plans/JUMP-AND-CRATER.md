@@ -1,5 +1,9 @@
 # JUMP-AND-CRATER - Master's two movement asks, in one pass
 
+| STATUS | detail |
+| --- | --- |
+| **Partly buildable against this repo as it stands; resolve the gaps against the place** | Line check 2026-12-15: `Locomotion.luau` 42, `LocomotionSet.IDS` jump 507765000 and fall 507767968 (lines 55-56), `Landing.luau` 4-10 (facts at 7-9), `Landing.CFG` 34, `Landing.heightFor` 109, `Landing.start` 194 and `Landing.landed` 174 match this repo; `Locomotion.pick` moved here to 79-99, and `PlayerMoves` has `humanoid()` 30-33 and `CharacterAdded` 66. The build chat must resolve against the place: `client/FootDust.luau` and its `Landed` listener are **absent** here (v633 is build-chat only), and `MovePoseRunner.turn`, `walkReverse` and `turnAlign.RigidityEnabled` are **absent** here (v634/v635 are build-chat only). Line numbers below are left as written: the place is the truth, the repo is behind. |
+
 Master's words: "also i want to add a double jump and a crater liek floor breaking impact when u land from further up".
 
 Build-chat work only. Nothing here is in `src` yet, and the read-only facts come from this repo's copy:
