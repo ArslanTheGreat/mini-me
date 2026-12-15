@@ -569,6 +569,15 @@ local function popCore(seam: Model, player: Player, tier: string)
 			forced = math.clamp(math.floor(number), 1, #Config.gradeNames)
 		end
 	end
+	local kind = seam:GetAttribute("Kind")
+	local def = kind and Config.nodes[kind] or nil
+	local guaranteed = def and def.guaranteedCore == true
+	local roll = math.random()
+	local gotCore = guaranteed or roll < Config.coreChance
+	print(string.format("[Core] roll=%.3f chance=%.3f guaranteed=%s core=%s", roll, Config.coreChance, tostring(guaranteed), tostring(gotCore)))
+	if not gotCore then
+		return
+	end
 	local core = spawnCore(pivot * CFrame.new(0, 0.5, 1.2), player, tier, forced)
 	local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
 	local pop = remotes and remotes:FindFirstChild("CorePop")
