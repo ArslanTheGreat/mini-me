@@ -81,7 +81,18 @@ Ultimate.FAMILIES = {
 		duration = 5.0,
 		line = "Roots hold three creatures, then slow them.",
 	},
-	Gale = { wired = false, name = "Long Wind", kind = "none", seams = 0, radius = 0, line = "Not wired yet." },
+	Gale = {
+		wired = true,
+		name = "Long Wind",
+		kind = "wind",
+		seams = 0,
+		radius = 0,
+		duration = 6.0,
+		seconds = 6.0,
+		jumps = 1,
+		jump = 1,
+		line = "Six seconds of full sprint wind and one extra air jump.",
+	},
 	Radiant = { wired = false, name = "Dawn Hold", kind = "none", seams = 0, radius = 0, line = "Not wired yet." },
 }
 
@@ -153,7 +164,7 @@ function Ultimate.label(charge: number, now: number, readyAt: number, family: st
 end
 
 -- How many girls are wired today, and how many are left. The count is read by the systems board.
-Ultimate.WIRED_FAMILIES = 4
+Ultimate.WIRED_FAMILIES = 5
 Ultimate.TOTAL_FAMILIES = 6
 
 return Ultimate

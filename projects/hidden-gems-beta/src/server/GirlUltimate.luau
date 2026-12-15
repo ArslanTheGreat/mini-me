@@ -195,6 +195,31 @@ function GirlUltimate.apply(player: Player, family: string, origin: Vector3): (s
 			slowPct, slowSeconds, duration))
 		return outcome, positions
 	end
+	if row.kind == "wind" or row.kind == "gale" then
+		-- Gale - Long Wind: 6.0 s of full sprint wind and one extra air jump. Walk 18 and sprint 26 are untouched.
+		local now = os.clock()
+		local duration = row.duration or row.seconds or 6.0
+		local jumps = row.jumps or row.jump or 1
+		local untilAt = now + duration
+		player:SetAttribute("HG_GaleUntil", untilAt)
+		player:SetAttribute("HG_GaleJumps", jumps)
+		player:SetAttribute("HG_GaleWind", true)
+		player:SetAttribute("HG_GaleJumpUsed", false)
+		local character = player.Character
+		if character then
+			character:SetAttribute("HG_GaleUntil", untilAt)
+		end
+		task.delay(duration, function()
+			if (tonumber(player:GetAttribute("HG_GaleUntil")) or 0) <= os.clock() then
+				player:SetAttribute("HG_GaleWind", false)
+			end
+		end)
+		local outcome = string.format("wind %.1f s", duration)
+		workspace:SetAttribute("HG_UltLast", string.format("%s: %s, %s", family, row.name, outcome))
+		print(string.format("[Ultimate] %s fired %s (%s): wind %.1f s, air jumps %d, walk 18, sprint 26",
+			player.Name, row.name, family, duration, jumps))
+		return outcome
+	end
 	local seams = seamsNear(origin, row.radius)
 	if #seams == 0 then
 		return "no seam in reach"

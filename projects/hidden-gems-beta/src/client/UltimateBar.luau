@@ -16,6 +16,7 @@ local playerGui = player:WaitForChild("PlayerGui")
 local Ultimate = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Ultimate"))
 local Cinema = require(script.Parent:WaitForChild("UltimateCinema"))
 local Roots = require(script.Parent:WaitForChild("VerdantRoots"))
+local GaleWind = require(script.Parent:WaitForChild("GaleWind"))
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "HG_Ultimate"
@@ -114,6 +115,8 @@ if remote and remote:IsA("RemoteEvent") then
 		end
 		if payload.family == "Verdant" then
 			Roots.play(payload)
+		elseif payload.family == "Gale" then
+			GaleWind.play(payload)
 		end
 		Cinema.play({
 			seconds = tonumber(payload.seconds) or Ultimate.CINEMATIC,

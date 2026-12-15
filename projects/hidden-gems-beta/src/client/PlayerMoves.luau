@@ -98,6 +98,9 @@ local DOUBLE_JUMP = {
 local jumpsUsed = 0
 local lastAirJumpAt = -math.huge
 local jumpCharacter = nil
+-- Gale - Long Wind gives one extra air jump inside its 6.0 s window; walk 18 and sprint 26 stay unchanged.
+local galeJumpUsed = false
+local lastGaleUntil = 0
 -- PASS 314: A HELD JUMP KEY IS ONE PRESS. Classic controls send JumpRequest again while Space or the
 -- jump button stays held. Those repeats spent the double jump in mid-air, so a normal hop reached
 -- HG_Jumps 2 and fell far enough to leave a crater. A fresh press is counted once, in InputBegan;
@@ -126,6 +129,9 @@ local function bindJump(character)
 	jumpCharacter = character
 	jumpsUsed = 0
 	lastAirJumpAt = -math.huge
+	galeJumpUsed = false
+	lastGaleUntil = 0
+	player:SetAttribute("HG_GaleJumpUsed", false)
 	character:SetAttribute("HG_DoubleJumpAt", 0)
 	setJumps(character)
 	hum.StateChanged:Connect(function(_old, new)
@@ -259,15 +265,25 @@ UserInputService.JumpRequest:Connect(function()
 	if jumpPressToken == usedJumpPress then
 		return
 	end
-	if jumpsUsed >= DOUBLE_JUMP.maxJumps then
+	local now = os.clock()
+	local galeUntil = tonumber(player:GetAttribute("HG_GaleUntil")) or 0
+	if galeUntil ~= lastGaleUntil then
+		lastGaleUntil = galeUntil
+		galeJumpUsed = false
+	end
+	local galeExtra = now < galeUntil and not galeJumpUsed and jumpsUsed >= DOUBLE_JUMP.maxJumps
+	if jumpsUsed >= DOUBLE_JUMP.maxJumps and not galeExtra then
 		return
 	end
-	local now = os.clock()
 	if now - lastAirJumpAt <= DOUBLE_JUMP.airDelay then
 		return
 	end
 	lastAirJumpAt = now
 	usedJumpPress = jumpPressToken
+	if galeExtra then
+		galeJumpUsed = true
+		player:SetAttribute("HG_GaleJumpUsed", true)
+	end
 	jumpsUsed = math.max(jumpsUsed, 1) + 1
 	setJumps(character)
 	-- PASS 316: only the second jump stamps the tuck time. MovePoseRunner reads this to play the 0.20 s tuck.

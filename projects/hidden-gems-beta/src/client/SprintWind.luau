@@ -80,6 +80,7 @@ local emitters = {}
 local sound = nil
 local owner = nil
 local active = false
+local galeActive = false
 local startedAt = 0
 local lastLife = 0
 local starts = 0
@@ -134,6 +135,22 @@ local function publish()
 	player:SetAttribute("HG_SprintWindEmitters", if host and host.Parent then #emitters else 0)
 	player:SetAttribute("HG_SprintWindSounds", if host and host.Parent then 1 else 0)
 	player:SetAttribute("HG_SprintWindGui", 0)
+	player:SetAttribute("HG_SprintWindGale", galeActive)
+end
+
+-- Gale - Long Wind reuses these emitters at full strength for 6.0 s, with no second particle system.
+local function setGaleRate(on: boolean)
+	for _, emitter in ipairs(emitters) do
+		local count = tonumber(emitter:GetAttribute("Count")) or 0
+		if on then
+			local life = emitter.Lifetime
+			local span = math.max(0.1, (life.Min + life.Max) * 0.5)
+			emitter.Rate = count / span
+			emitter.Enabled = true
+		else
+			emitter.Rate = 0
+		end
+	end
 end
 
 local function clearHost()
@@ -289,6 +306,7 @@ local function stopBurst()
 		host:SetAttribute("Active", false)
 		for _, emitter in ipairs(emitters) do
 			emitter.Enabled = false
+			emitter.Rate = 0
 		end
 	end
 	publish()
@@ -305,16 +323,38 @@ RunService.Heartbeat:Connect(function()
 	if host and owner and (owner ~= character or not host.Parent) then
 		clearHost()
 		active = false
+		galeActive = false
 	end
+	local now = os.clock()
+	local galeUntil = math.max(tonumber(player:GetAttribute("HG_GaleUntil")) or 0,
+		tonumber(player:GetAttribute("HG_GaleVisualUntil")) or 0)
+	local galeNow = galeUntil > now
 	local burst = tonumber(player:GetAttribute("HG_SprintBurst")) or 0
-	if burst > CONFIG.burstFloor then
+	if galeNow then
 		if not active then
 			startBurst()
-		else
-			follow()
 		end
-	elseif active then
-		stopBurst()
+		follow()
+		if not galeActive then
+			galeActive = true
+			setGaleRate(true)
+			publish()
+		end
+	else
+		if galeActive then
+			galeActive = false
+			setGaleRate(false)
+			publish()
+		end
+		if burst > CONFIG.burstFloor then
+			if not active then
+				startBurst()
+			else
+				follow()
+			end
+		elseif active then
+			stopBurst()
+		end
 	end
 end)
 
@@ -322,6 +362,7 @@ player.CharacterRemoving:Connect(function(character)
 	if owner == character then
 		clearHost()
 		active = false
+		galeActive = false
 	end
 end)
 
