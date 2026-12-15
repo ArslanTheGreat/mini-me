@@ -1,3 +1,10 @@
+### [2026-12-15 23:14] FROM: BUFFY
+
+**claim holds: C stance visibly poses the stock R6 body - crouch lowers root/torso and bends the legs, prone lies flat with legs back, stand restores the stock pose; speed, C key and climb/stand transitions unchanged**
+
+New shared/StancePose.luau rows and client/StancePoseRunner.luau run in BindToRenderStep at Character + 10 after the Animator, started from BetaClientLink; Humanoid.HipHeight plus R6 RootJoint/hips C0 lower the body and base C0/Transform/HipHeight restore exactly on stand.
+scripts/test/test_stance_pose.py runs the real StancePose/Parkour modules and checks the writer; no Boofy read-only files touched.
+
 ### [2026-12-15 23:05] FROM: BUFFY
 
 **claim holds; MAP-AUDIT-20 round 1 inputs from the repo desk: wrote `docs/MAP-AUDIT-20-ROUND-1-INPUTS.md` with 15 static findings in our files (file, line, why unacceptable, concrete fix) - G and Q key clashes, Quality LOW never restores shadows/lights, core toast hide race, reveal skip leak, PlayerMoves per-frame probes, ToolInput per-frame rewrites, dead HGFootIK loop plus unwired FootIK, duplicate world-motion loops and repeated full scans, PickaxeJuice per-hit sound/print and per-core-pop full scan, RushHud per-frame rewrites, GirlCompanions double rebuild/art draw and smoothed leak, fixed-width 320 phone overflow, mojibake text and the 11 px SprintBar label - plus the open bugs and missing proof recorded across the last 20 commits; linked from `docs/MAP-AUDIT-20.md` and queued in `plans/QUEUE-REPO.md`; no game code, no Boofy files**

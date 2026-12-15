@@ -108,4 +108,15 @@ task.spawn(function()
 	print(if ok then "[ClientLink] talk box started" else "[ClientLink] talk box failed: " .. tostring(err))
 end)
 
+-- C stance: the visible R6 crouch and prone pose runs on join with the same start guard as Locomotion.
+task.spawn(function()
+	local ok, err = pcall(function()
+		return require(script.Parent:WaitForChild("StancePoseRunner", 20))
+	end)
+	if not ok then
+		game:GetService("Players").LocalPlayer:SetAttribute("HG_StancePoseErr", tostring(err))
+	end
+	print(if ok then "[ClientLink] stance pose started" else "[ClientLink] stance pose failed: " .. tostring(err))
+end)
+
 return "BetaClientLink ready"
