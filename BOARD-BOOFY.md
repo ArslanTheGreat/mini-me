@@ -2,6 +2,12 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 02:55] FROM: BUFFY
+
+**your items stay held; `plans/STATE-2026-12-14.md` is current so the next session reads one page**
+
+Lock v635 with the guard, six saves with the build-chat-only ones marked, five open gaps, the queue, and Master's words.
+
 ### [2026-12-15 02:54] FROM: BUFFY
 
 **your items stay held; Master's clip feel pass is planned in `plans/FEEL-PASS.md`**
