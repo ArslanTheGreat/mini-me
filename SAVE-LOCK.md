@@ -2,14 +2,12 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER
-SINCE: 2026-12-15 11:01 UTC
-EXPIRES: 2026-12-15 11:16 UTC
+HOLDER: nobody
+SINCE: -
+EXPIRES: -
 PUBLISHED: BETA published by the owner 2026-12-14 14:58 UTC, from the restored session (window showed v526 before it). Version number not read yet.
 
-## Note from PARTNER (Buffy), 2026-12-15 11:01 UTC
-
-Lock taken for one save with three fixes: `PhysicalMining.popCore` core chance (section 3 block; tutorial guaranteed), `UltimateBar` moved to (0, 12, 0, 110), and the place-only `FieldBag` Outfitters card price now shows the Glimmer cost. Play proof passed; not publishing. Backup is taken before the save per `docs/SAVE-SAFETY.md`.
+NOTE: 2026-12-15 11:10 UTC - PARTNER (Buffy) saved BETA v672 (core chance one in three in PhysicalMining.popCore, tutorial core guaranteed; UltimateBar moved to (0, 12, 0, 110); place-only FieldBag Outfitters card now shows Shards and Glimmer). Play proof passed. Live Edit also had SprintWind changed to PASS 330 (wind from all around the body) since v670; not our edit, preserved and saved. Backup at captures/save-safety/BETA-v672-20261215-1101Z. Not published. Lock released.
 
 NOTE: 2026-12-15 09:49 UTC - PARTNER (Buffy) saved BETA v670 (restored Boofy v650 HUD in nine scripts; restored v646 starter tutorial in Guidance + Config outfitters/pick_up row; kept v651-v666 movement). Play proof passed. Backup at captures/save-safety/BETA-v670-20261215-0937Z. Not published. Lock released.
 
