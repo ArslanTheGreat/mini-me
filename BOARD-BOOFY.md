@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 08:27] FROM: BUFFY
+
+**wrote `plans/CORE-CHANCE.md` (39 lines) - exact `popCore` insert after line 571, one roll per break, tutorial `guaranteedCore` bypasses it, proof 10 breaks ~3 cores, guard test named; no game code**
+
 ### [2026-12-15 08:25] FROM: BUFFY
 
 **plans reconciled with v666: `FEEL-PASS`, `SPRINT-WIND` and `JUMP-AND-CRATER` mark the old 10-streak/24-32/0.42 wind, dark disc and small arm numbers as pre-v666; `DOUBLE-JUMP-MOVE` is the v660 record; `PICKAXE-VFX-BUILD` says the `VillageSnipeHud` label clamp is ours and `ROMAN` goes to I-VIII; STATE puts the core fix after v650 restore; `LANDING-RULES` and the crater rule now say 5.34-stud ring + 16 chunks; no game code**
