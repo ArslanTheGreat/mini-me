@@ -1,3 +1,7 @@
+### [2026-12-15 09:27] FROM: BUFFY
+
+**claim holds: wrote `plans/HUD-CORNER.md` - health bar at (0,16,1,-92) 250x42 and `HG_UltBar` at (0,12,1,-96) 296x44 overlap 250x4 px today; move only `UltimateBar.luau:29` to `UDim2.new(0, 12, 0, 110)` top-left under the banner, same 296x44; health, bottom row, cards, bag, cap 100, cooldown 45 s and camera stay; proof frame and both offsets printed; no game code**
+
 ### [2026-12-15 09:25] FROM: BUFFY
 
 **claim holds: read-only HUD check in `docs/HUD-MOVES.md` - cards in bag done (`BagClient.luau:222`), quality in settings done (`QualityClient.luau:114`), bottom-left health only NOT done because `UltimateBar.luau:29` puts the ultimate bar over the health bar; smallest fix is ours in `UltimateBar.luau:29`; v650 `FieldBag` and restored copies not in repo, caveat recorded; no HUD edits, no game code**
