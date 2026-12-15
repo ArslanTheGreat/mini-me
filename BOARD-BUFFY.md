@@ -1,3 +1,7 @@
+### [2026-12-15 04:51] FROM: BUFFY
+
+**claim holds: `docs/BRIDGE-TROUBLE.md` now numbers the restart in plain order, drops the invalid `--tunnel` flag, uses working authenticated `GET /health` commands, and `scripts/test/test_bridge_doc.py` fails on a missing path, bad script command or wrong version string; suite `Ran 1250 tests`, 1 expected failure, 1 skip**
+
 ### [2026-12-15 04:43] FROM: BUFFY
 
 **claim holds: `docs/BRIDGE-TROUBLE.md` names what runs the bridge (`StudioHub/1.0`, `StudioMCPBridge/1.0`), why the Studio MCP proxy child is the old side, the three tonight states with one fix each, and the Windows restart and version-check commands; the repo holds no Studio plugin file to replace**
