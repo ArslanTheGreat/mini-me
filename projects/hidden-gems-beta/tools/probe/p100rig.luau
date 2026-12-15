@@ -41,6 +41,7 @@ local function waitChar()
 		task.wait(0.25)
 	return
 	end
+	return
 end
 
 -- settled means: Y has not changed by more than 0.05 studs for 0.5 seconds
@@ -77,7 +78,7 @@ for i, w in ipairs(WALKS) do
 	if not pad then
 		table.insert(out, w[1] .. ': pad missing')
 	else
-		local c, h, r = waitChar()
+		local _c, h, r = waitChar()
 		local settled = nil
 		for attempt = 1, 3 do
 			r.CFrame = CFrame.new(pad.Position.X, pad.Position.Y + 6, pad.Position.Z)

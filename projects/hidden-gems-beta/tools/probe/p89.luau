@@ -17,7 +17,7 @@ local SS=game:GetService('ServerScriptService').BetaServer
 local _Save=require(SS.Save); local M=require(SS.PhysicalMining); local Cards=require(SS.GirlCards)
 local W=require(SS.Wallet); local Mining=require(SS.MiningService)
 local out={}
-local function girl(id) for _,g in ipairs(Cards.state(p).girls or {}) do if g.id==id then return g end end  return end
+local function girl(id) for _,g in ipairs(Cards.state(p).girls or {}) do if g.id==id then return g end end; return end
 local function line(tag)
   local g=girl('mica')
   table.insert(out,string.format('%s %s cores=%d mica=%s/%s revealed=%s', tag, W.summary(p), #Mining.cores(p),

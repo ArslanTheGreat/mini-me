@@ -96,10 +96,11 @@ local function waitChar()
 		task.wait(0.25)
 	return
 	end
+	return
 end
 
 for i, pk in ipairs(picks) do
-	local c, h, r = waitChar()
+	local _c, _h, r = waitChar()
 	r.CFrame = CFrame.new(pk.gx, pk.gy + 5, pk.gz)
 	r.AssemblyLinearVelocity = Vector3.zero
 	task.wait(1.8)
@@ -121,7 +122,7 @@ for i, pk in ipairs(picks) do
 end
 table.insert(out, string.format('DROP TOTAL = %d', count()))
 
-local c, h, r = waitChar()
+local _c, h, r = waitChar()
 local py = (workspace:Raycast(Vector3.new(4019, 120, 800), Vector3.new(0, -200, 0)))
 local pyY = py and py.Position.Y or 4
 r.CFrame = CFrame.new(4019, pyY + 4, 800)

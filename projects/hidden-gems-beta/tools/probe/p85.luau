@@ -15,7 +15,7 @@ local p=game:GetService('Players'):GetPlayers()[1]
 local SS=game:GetService('ServerScriptService').BetaServer
 local Save=require(SS.Save); local M=require(SS.PhysicalMining); local Cards=require(SS.GirlCards); local W=require(SS.Wallet)
 local out={}
-local function girl(id) for _,g in ipairs(Cards.state(p).girls or {}) do if g.id==id then return g end end  return end
+local function girl(id) for _,g in ipairs(Cards.state(p).girls or {}) do if g.id==id then return g end end; return end
 local function line(tag)
   local g=girl('mica')
   table.insert(out,string.format('%s %s cores=%d mica=%s/%s revealed=%s', tag, W.summary(p), #Save.profile(p).cores,
@@ -48,7 +48,7 @@ end
 line('start')
 for round=1,3 do
   if #Save.profile(p).cores>=2 then break end
-  local seam=nearestTimber() if not seam then table.insert(out,'no seam'); break end
+  local seam=nearestTimber(); if not seam then table.insert(out,'no seam'); break end
   local sp=seam:GetPivot().Position
   table.insert(out,'place '..seam.Name..'='..tostring(place(CFrame.new(sp.X-5,sp.Y+2.5,sp.Z))))
   for i=1,8 do

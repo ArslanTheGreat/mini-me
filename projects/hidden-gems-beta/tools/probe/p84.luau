@@ -18,10 +18,10 @@ local W=require(SS.Wallet); local M=require(SS.PhysicalMining); local Cards=requ
 local MineLife=require(SS.MineLife)
 local out={}
 local function girl(id)
-  for _,g in ipairs(Cards.state(p).girls or {}) do if g.id==id then return g end  return end
+  for _,g in ipairs(Cards.state(p).girls or {}) do if g.id==id then return g end; return end; return
 end
 local function metCount()
-  local n=0 for _,x in ipairs(Cards.state(p).girls or {}) do if x.met then n+=1 end end; return n
+  local n=0; for _,x in ipairs(Cards.state(p).girls or {}) do if x.met then n+=1 end end; return n
 end
 local function line(tag)
   local g=girl('mica')

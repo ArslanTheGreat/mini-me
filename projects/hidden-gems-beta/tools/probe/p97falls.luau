@@ -34,6 +34,7 @@ local function waitChar()
 		task.wait(0.25)
 	return
 	end
+	return
 end
 
 -- three pairs, given as arguments by the driver: gx, gz, gy, vx, vz each
@@ -46,9 +47,9 @@ local PICKS = {
 for i, pk in ipairs(PICKS) do
 	local gx, gz, gy, vx, vz = pk[1], pk[2], pk[3], pk[4], pk[5]
 	local placed = false
-	local c, h, r = waitChar()
+	local _c, h, r = waitChar()
 	for attempt = 1, 6 do
-		c, h, r = waitChar()
+		_c, h, r = waitChar()
 		r.CFrame = CFrame.new(gx, gy + 4, gz)
 		r.AssemblyLinearVelocity = Vector3.zero
 		task.wait(1.2)

@@ -106,10 +106,11 @@ local function waitChar()
 		task.wait(0.25)
 	return
 	end
+	return
 end
 
 for i, pk in ipairs(picks) do
-	local c, h, r = waitChar()
+	local _c, h, r = waitChar()
 	r.CFrame = CFrame.new(pk.gx, pk.gy + 4, pk.gz)
 	r.AssemblyLinearVelocity = Vector3.zero
 	task.wait(2.0)
@@ -140,7 +141,7 @@ end
 table.insert(out, string.format('COUNT AFTER THREE FALLS = %d', count()))
 
 -- misfire: plaza jump
-local c, h, r = waitChar()
+local _c, h, r = waitChar()
 local py = solidColumn(4019, 800) and (standY(4019, 800) or 4) or 4
 r.CFrame = CFrame.new(4019, py + 4, 800)
 r.AssemblyLinearVelocity = Vector3.zero

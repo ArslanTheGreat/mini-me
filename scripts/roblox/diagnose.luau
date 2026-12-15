@@ -1232,7 +1232,8 @@ end
 	check("the reef boardwalk and dome are built", reefBoardwalk ~= nil and reefDome ~= nil)
 	check("seven vehicle blueprints include a four-seat water ferry", vehicleCount == 7 and ferry ~= nil and ferry.mode == "water" and ferry.seats == 4)
 		check("original Tideferry mesh loads from its registered asset and is preloaded",
-		originalAssetsOk and originalFerry ~= nil and ferryMeshOk and ferryMeshParts == 13 and garageFerryAssetId == originalFerry.assetId and garageFerryLoaded
+			originalAssetsOk and originalFerry ~= nil and ferryMeshOk and ferryMeshParts == 13
+				and garageFerryAssetId == originalFerry.assetId and garageFerryLoaded
 	)
 	check("ferry assembly probe attaches all 13 non-colliding mesh parts and hides all 10 fallback parts", ferryProbeOk)
 	check("the Manta has a high, climbable cruise lane", skyMachine ~= nil and skyMachine.cruiseY >= 390)

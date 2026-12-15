@@ -438,7 +438,7 @@ local function runClient()
 		skip("7 tap swing", "the only LocalPlayer here is a real character: not driven")
 		return
 	end
-	local plrGui = player:FindFirstChild("PlayerGui")
+	local _plrGui = player:FindFirstChild("PlayerGui")
 
 	local info = ContextActionService:GetAllBoundActionInfo()
 	local bound = {}

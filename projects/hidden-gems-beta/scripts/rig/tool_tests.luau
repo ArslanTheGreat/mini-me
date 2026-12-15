@@ -344,7 +344,7 @@ local function runTools()
 		return
 	end
 	local IDS2 = Tools.IDS or IDS
-	local dummy, hum, root = buildDummy(Vector3.new(0, 600, 0))
+	local dummy, hum, _root = buildDummy(Vector3.new(0, 600, 0))
 	local proxy, attrs = proxyFor(dummy)
 	local watch = { sack = "Haul", lantern = "LanternOn", spyglass = "SpyglassOn", shield = "Blocking", bandage = "Bandaged" }
 	for _, id in ipairs(IDS2) do

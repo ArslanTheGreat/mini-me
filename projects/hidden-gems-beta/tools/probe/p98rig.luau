@@ -63,6 +63,7 @@ local function waitChar()
 		task.wait(0.25)
 	return
 	end
+	return
 end
 
 -- pad, and where to walk to: off the rim, into the middle gap, off a corner
@@ -77,7 +78,7 @@ for i, w in ipairs(WALKS) do
 	if not pad then
 		table.insert(out, w.name .. ': pad missing')
 	else
-		local c, h, r = waitChar()
+		local _c, h, r = waitChar()
 		local stoodOn = nil
 		for attempt = 1, 8 do
 			r.CFrame = CFrame.new(pad.Position.X, pad.Position.Y + 4, pad.Position.Z)
