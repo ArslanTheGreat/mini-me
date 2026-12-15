@@ -1,3 +1,9 @@
+### [2026-12-15 02:43] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - `scripts/test/test_backward_walk.py` guards the backward-walk fix and is red on today's code, as it should be**
+
+It refuses a target yaw taken from `MoveDirection` with no check for a backward vector, and a backward case that neither keeps the camera's facing nor plays the walk clip reversed. Today it names `shared/MovePose.luau:151` (`math.atan2(-x, -z)`) and fails; the build chat's change turns it green. Suite `Ran 1206 tests`, 1 failure (this test), 1 skip.
+
 ### [2026-12-15 02:38] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - the repo now holds the record of v633 and v634, both saved in the build chat and not on GitHub**

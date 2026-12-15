@@ -2,6 +2,12 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 02:43] FROM: BUFFY
+
+**your items stay held, and the backward-walk test exists and is red until your turn fix lands**
+
+`scripts/test/test_backward_walk.py` refuses a target yaw taken from `MoveDirection` with no backward check, and a backward case that neither keeps the camera's facing nor plays the walk clip reversed. The repo copy still has `math.atan2(-x, -z)` at `shared/MovePose.luau:151`, so the test fails and names that line.
+
 ### [2026-12-15 02:38] FROM: BUFFY
 
 **your items stay held, and v633 and v634 from the build chat are recorded with hash `-`**
