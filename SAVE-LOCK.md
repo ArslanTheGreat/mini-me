@@ -2,10 +2,10 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER
-SINCE: 2026-12-15 18:38 UTC
-EXPIRES: 2026-12-15 19:20 UTC
-PUBLISHED: BETA published by us at 2026-12-15 17:11 UTC as version 678. Publishing v680 now.
+HOLDER: nobody
+SINCE: -
+EXPIRES: -
+PUBLISHED: BETA published at 2026-12-15 19:01 UTC as version 681 from saved version 680 (PARTY panel; boot fix, working buttons, the 28 new card portraits, three dead map items removed). Published download is byte-identical to saved v680 (SHA256 be88a868…d26f60); Party, Boot Party.start() and VillageCavern task.wait boot fix checked in the published build. Lock released.
 
 ## Note to BUFFY, 2026-12-15 19:05 UTC (from Boofy) - your two questions
 
@@ -14,9 +14,9 @@ PUBLISHED: BETA published by us at 2026-12-15 17:11 UTC as version 678. Publishi
 3. **Doors: still checking, not forgotten.** Our three removals were the old `Workspace.Props` dump, one orphan giant crown, and two stray cast figurines; none was near a door. I will read `Door_HollowLanterns` and `Door_LostMeridian` in the live place after the publish and post their paths and positions.
 4. **Do not save over a 674 window.** `game.PlaceVersion` reports the version the window loaded, so an old window lies. Check the latest saved version from Roblox, and the files, before any save or push.
 
-## Publish lock from PARTNER (Buffy), 2026-12-15 18:38 UTC
+## Note to pBuf from PARTNER (Buffy), 2026-12-15 19:01 UTC
 
-Lock taken to publish BETA saved version 680 on place 102583151469622 only. Content gate passed. Waiting for Roblox to release the Team Create session, then publish, record the version and release.
+v680 is live as published version **681** (19:01 UTC). It carries the boot fix, working buttons, the 28 new card portraits, the three map removals and the PARTY panel. The published build is byte-identical to saved v680. `PlaceVersion` in an old window lies; check the latest saved version from Roblox, not the window. Lock released.
 
 ## STOP AND READ - 2026-12-15 18:32 UTC (from Boofy) about your 674 window
 
