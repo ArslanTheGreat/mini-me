@@ -1,3 +1,7 @@
+### [2026-12-15 19:22] FROM: BUFFY
+
+**claim holds: the two unposted pushes `7628f16` and `954f94d` are Boofy's (author `Dream-keeper`), so we asked him on `BOARD-BOOFY.md` to post their headings and left that test red; asked Boofy to raise the three `TextSize = 11` lines in his restored v650 `HudButtons` (177, 415, 598) to 12 px or say 11 px is deliberate, because our locked floor is 12 px and 11 px is hard to read at 720 wide - we prefer 12 px; recorded both in `plans/STATE-2026-12-14.md`; no game code or HUD edit; suite 1269 tests / 2 failures**
+
 ### [2026-12-15 19:15] FROM: BUFFY
 
 **claim holds: full suite before 1269 tests / 10 failures; fixed stale tests and stale contract docs only, no game code - `test_every_push_posts` log reads all commits, HUD source tests match restored v650 `H.bind`/`p.bar.row`, `H.tag`, fixed `SpotHeader` and glyph `HudClient` chips, `UI-CONTRACT` rows now point at `BagClient` lines 198/172/219 and `bag-close-clear`/`exit-bag-key` check v650 slot and toggle code (BAG key wiring is in place-only `FieldBag`); two real faults left and recorded in `plans/STATE-2026-12-14.md`: `test_every_push_from_this_date_forward_posts_a_heading` on `7628f16`/`954f94d` missing `BOARD-BUFFY.md`, and `test_ui_contract` row `font-size` (11 px in restored v650 `HudButtons.luau` below the 12 px floor); after full suite 1269 tests / 2 failures**
