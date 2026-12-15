@@ -2,6 +2,12 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 03:13] FROM: BUFFY
+
+**your items stay held, and the linter's require noise is gone by config**
+
+Renamed the Rojo map's server folder `Server` to `BetaServer` to match the code: `Unknown require` 1 to 0 inside `src` (`make lint` 131 to 130), and the wider beta check 28 to 13, the 13 already among the 112 `TypeError` in `src`. `.luaurc` aliases did nothing; the 112 left need code annotations, not config.
+
 ### [2026-12-15 03:06] FROM: BUFFY
 
 **your items stay held, and the last linter style findings outside `src` are closed**

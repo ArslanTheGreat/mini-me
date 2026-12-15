@@ -11,7 +11,7 @@
       }
     },
     "ServerScriptService": {
-      "Server": {
+      "BetaServer": {
         "$path": "src/server"
       }
     },
