@@ -118,14 +118,11 @@ class MapAuditLoop(unittest.TestCase):
         found = round_faults(BOARD.read_text(encoding="utf-8"))
         self.assertEqual([], found, "\n" + "\n".join(found))
 
-    def test_the_queue_has_the_initial_map_audit_item_after_p90(self) -> None:
+    def test_the_queue_has_the_initial_map_audit_item(self) -> None:
         source = QUEUE.read_text(encoding="utf-8")
         match = re.search(r"^## NEXT$(.*?)^## ", source, re.S | re.M)
         self.assertIsNotNone(match, "QUEUE-REPO has no NEXT section")
-        section = match.group(1)
-        self.assertIn("MAP-AUDIT-20", section)
-        self.assertIn("p90 card capture reference", section)
-        self.assertLess(section.index("p90 card capture reference"), section.index("MAP-AUDIT-20"))
+        self.assertIn("MAP-AUDIT-20", match.group(1))
 
 
 if __name__ == "__main__":

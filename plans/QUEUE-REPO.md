@@ -144,19 +144,19 @@ this file does not copy them. This side does not edit `src`: the build side owns
   on `BOARD-BUFFY.md` with Roasted, Fixed, Verified and New problems, the queue item type is
   `MAP-AUDIT-20`, and `BOARD-BOOFY.md` carries the rule and the proposed audit split for Boofy. No
   game code.
+- The p90 card capture reference: `docs/CARD-UI-RULES.md` and `docs/WEEK-2026-12-07.md` no longer
+  cite missing `captures/p90/07-cards.jpg`; both keep the quoted card measurements and say the p90
+  still is not in this repo, and `scripts/test/test_card_ui_rules_captures.py` checks every
+  explicit capture path in `docs/CARD-UI-RULES.md` and proves a missing path fails. No game code.
 
 ## NOW
 
-No repo-desk job is in progress after the p155 and p159 swing capture references closed on
-2026-12-15 22:23 UTC. Start NEXT 1 in the next pass.
+No repo-desk job is in progress after the p90 card capture reference closed on 2026-12-15 22:29 UTC.
+Start NEXT 1 in the next pass.
 
 ## NEXT
 
-1. **The p90 card capture reference**: `docs/CARD-UI-RULES.md` and `docs/WEEK-2026-12-07.md` cite
-   `captures/p90/07-cards.jpg`, which is not in the repo (`captures/p90` is absent). Correct both
-   pages to say the picture is missing while keeping the quoted card measurements, and guard
-   explicit capture paths in `docs/CARD-UI-RULES.md`.
-2. **MAP-AUDIT-20: the initial full-map 20-round pass**: starts as soon as the build chat finishes
+1. **MAP-AUDIT-20: the initial full-map 20-round pass**: starts as soon as the build chat finishes
    its current job. Inspect the whole map every round, roast it without mercy, fix real problems in
    the order critical bugs, gameplay/navigation, visual quality, performance, polish, verify, and
    record new problems. Log rounds 1 to 20 on `BOARD-BUFFY.md` as `map audit round N of 20` with

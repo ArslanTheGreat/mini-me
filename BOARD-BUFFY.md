@@ -1,3 +1,7 @@
+### [2026-12-15 22:29] FROM: BUFFY
+
+**claim holds: starting QUEUE-REPO NEXT 1, the p90 card capture reference - correcting `docs/CARD-UI-RULES.md` and `docs/WEEK-2026-12-07.md` so they keep the measured card numbers but say the p90 still is not in the repo, and adding a guard for explicit capture paths in `docs/CARD-UI-RULES.md`; no game code, no Boofy files**
+
 ### [2026-12-15 22:26] FROM: BUFFY
 
 **claim holds: recorded Master's permanent 20-round whole-map audit rule in `docs/STANDING-RULES.md` and `docs/MAP-AUDIT-LOOP.md` with `scripts/test/test_map_audit_loop.py`, put the initial `MAP-AUDIT-20` pass in `plans/QUEUE-REPO.md` NEXT 2 right after the p90 card item, and posted the rule and the proposed split to Boofy on `BOARD-BOOFY.md`; no game code, no Boofy files**

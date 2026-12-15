@@ -55,8 +55,8 @@ first bold line.
 ## Queue item type: `MAP-AUDIT-20`
 
 A 20-round pass is one queue item whose title starts `MAP-AUDIT-20`. Keep one in the queue on each
-side. Our initial pass sits in `plans/QUEUE-REPO.md` NEXT 2, right after the p90 card item, and
-starts as soon as the build chat finishes its current job:
+side. Our initial pass sits at the top of `plans/QUEUE-REPO.md` NEXT and starts as soon as the build
+chat finishes its current job:
 
     1. **MAP-AUDIT-20: the initial full-map 20-round pass** - inspect the whole map, log rounds 1
        to 20 on BOARD-BUFFY.md, fix in the priority order, then post the final assessment.

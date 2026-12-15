@@ -10,8 +10,8 @@ Two kinds of number sit below, and they are not mixed:
 
 - **Measured.** Read from our own code, or from a still I opened and measured on 12 Dec 2026. The
   stills are in `projects/hidden-gems-beta/captures/` and `/tmp/fisch.png` (a copy of the Fisch wiki
-  image). Font size is read from the Luau where the code sets it, and from the still where the
-  caption is legible at 1:1.
+  image), except the p90 card still (`07-cards.jpg`), which is not in this repo. Font size is read
+  from the Luau where the code sets it, and from the still where the caption is legible at 1:1.
 - **Judged.** Read from a published screenshot I could see but not measure: another game does not
   give up its text size from a compressed still. Those cells say **not measurable** and the judgement
   says what reads well.
@@ -30,7 +30,7 @@ floor we keep.
 
 | game | screen | what makes it read well | body text, px | smallest label | font | padding | contrast |
 |---|---|---|---|---|---|---|---|
-| **Our cards** (`captures/p90/07-cards.jpg`, 1920 x 912) | collection page, 43 cards in rows by rarity | density is good, but every card is the same gold frame, so rarity does not read | **13 measured** (name), **14 measured** ("NOT MET") | **9 measured** (rarity word, `CardArt.luau:412`) | GothamBold / Gotham (maps to Montserrat today) | 2 to 3 px measured inside a **58 x 70** card | name on `#12100E` card: about **9:1**, fine; the 9 px tag is the problem, not the contrast |
+| **Our cards** (12 Dec 2026 still `07-cards.jpg`, 1920 x 912; not in this repo) | collection page, 43 cards in rows by rarity | density is good, but every card is the same gold frame, so rarity does not read | **13 measured** (name), **14 measured** ("NOT MET") | **9 measured** (rarity word, `CardArt.luau:412`) | GothamBold / Gotham (maps to Montserrat today) | 2 to 3 px measured inside a **58 x 70** card | name on `#12100E` card: about **9:1**, fine; the 9 px tag is the problem, not the contrast |
 | **Fisch** (wiki `Inventory_UI.png`, 927 x 467, read 12 Dec 2026) | backpack grid, 6 columns | every tile is tinted by rarity and the rarity is also a **word** under the name; the value sits bottom-left in its own line, never mixed with the name | **11 measured** (item name), 10 measured (weight) | **10 measured** | a rounded display face, not Gotham | **4 px** between tiles, **3 px** inside | light text on a dark tint, about **7:1** |
 | **Pet Simulator 99** ([screenshot post, 1 Dec 2023](https://x.com/PetSimNewsAcc/status/1730561124204962078)) | inventory grid | each pet shows how many you own on the tile; a team strip sits apart from the grid | not measurable | not measurable | Gotham family | tight, about 4 px | strong; name first, count as a corner chip |
 | **Sol's RNG** ([inventory preview, 28 Aug 2024](https://www.youtube.com/watch?v=Wgifz48sXKk); [guide, 30 Aug 2026](https://allthings.how/sol-s-rng-how-to-equip-gears-and-use-items-in-roblox)) | inventory, two tabs | the character silhouette and the R/L equip slots are the anchor; the grid is secondary | not measurable | not measurable | Gotham family | not measurable | rarity is a border colour plus a word |
@@ -127,6 +127,8 @@ corner number - fits inside that size. If only one thing ships, ship that.
 
 ## 6. What is still unmeasured
 
+- The p90 card still (`07-cards.jpg`) is not in this repo, so the card measurements above are quoted
+  from the 12 Dec 2026 reading and cannot be re-opened from a capture file here.
 - Seven of the nine Roblox screens above have no still I can measure, so their pixel sizes are marked
   **not measurable** rather than guessed. If the owner wants those numbers, the screens have to be
   opened on a phone and measured with a screenshot, the same way ours was.
