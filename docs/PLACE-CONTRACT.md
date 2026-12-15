@@ -53,7 +53,7 @@ instead of naming one.
 | rift-blades | `0506748` (pass 145) | **v390** (board, 23:10) | none - Play read: both doors have 10 visible parts, 2 blades, no swirl on screen, 36.0 degrees in 2.01 s |
 | bare-hands-mine | pass 313, 15 Dec 2026 | not saved in the place yet | none - code-only pass, waits on the bridge |
 | locomotion-clips | pass 154: the five clips are Roblox's Ninja pack, not the stock R15 defaults | **v401** (play, 13 Dec 2026) | `captures/p154/PICKAXE-RUN-PLAY.md` - Play read: `HG_MoveClips` 5, run 5.379 studs a loop against 5.30 (1.49%); the walk read counts whole loops and is not clean |
-| ultimate-cap | pass 148, `Ultimate.luau` | **v400** (board, pass 148) | `captures/p148/bar.jpg` is an aerial of the town with no HUD - Play read the bar at 100% after 9 seam breaks, 12 a break |
+| ultimate-cap | pass 148, `Ultimate.luau` | **v400** (board, pass 148) | none - no capture file exists; Play read the bar at 100% after 9 seam breaks, 12 a break |
 | ultimate-cooldown | pass 148 | **v400** | none - Play read: 24 s after an Ember fire the bar label said COOLING DOWN FOR 24 S |
 | ultimate-cinematic | pass 148 | **v400** | none - Play read: `HG_CinemaSeconds` 3.50 (Ember), 3.50 (Tide), 3.54 (Umbra), `HG_CinemaEnd` done, camera Custom before and after |
 | ultimate-bar | pass 148 | **v400** | none - Play read: `HG_UltBar` 296 x 44, Label TextSize 12 |

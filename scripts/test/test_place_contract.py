@@ -10,6 +10,7 @@ started to match fails too, so the row cannot stay open after the fix lands.
 from __future__ import annotations
 
 import re
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -28,6 +29,7 @@ ORE_NODES = BETA / "server" / "OreNodes.luau"
 CREATURE = BETA / "server" / "CreatureLife.luau"
 
 TOLERANCE = 0.005
+CAPTURE_PATH = re.compile(r"`(captures/p\d+/[^`\s]+\.(?:jpg|jpeg|png|webp|gif|md|txt|mp4|json))`")
 
 
 def text(path: Path) -> str:
@@ -39,6 +41,23 @@ def number(pattern: str, source: str, what: str) -> float:
     if not found:
         raise AssertionError("cannot read %s from the source" % what)
     return float(found.group(1))
+
+
+def evidence_section(source: str) -> str:
+    """The Evidence table section of the place contract, or an empty string."""
+    found = re.search(r"^## Evidence.*?(?=^## |\Z)", source, re.S | re.M)
+    return found.group(0) if found else ""
+
+
+def capture_paths(source: str) -> list[str]:
+    """Every explicit capture path named in the contract evidence table."""
+    return CAPTURE_PATH.findall(evidence_section(source))
+
+
+def missing_captures(source: str, root: Path = ROOT) -> list[str]:
+    """One line per explicit capture path in the evidence table that is not in the repo."""
+    return ["%s is named in the contract evidence table but is not in the repo" % path
+            for path in capture_paths(source) if not (root / path).is_file()]
 
 
 def rows() -> list[dict]:
@@ -262,6 +281,19 @@ class ContractTable(unittest.TestCase):
                 self.assertLessEqual(row["line"], len(text(path).splitlines()))
                 self.assertIn(row["id"], set(READERS) | set(SPECIAL),
                               "%s has no reader" % row["id"])
+
+    def test_the_contract_capture_paths_exist(self) -> None:
+        found = missing_captures(text(CONTRACT))
+        self.assertEqual([], found, "\n" + "\n".join(found))
+
+    def test_a_missing_capture_path_fails(self) -> None:
+        markdown = ("## Evidence\n\n| row | capture |\n| --- | --- |\n"
+                    "| x | `captures/p148/bar.jpg` - gone |\n\n## Next\n")
+        with tempfile.TemporaryDirectory() as hold:
+            found = missing_captures(markdown, Path(hold))
+        self.assertEqual(1, len(found), found)
+        self.assertIn("captures/p148/bar.jpg", found[0])
+        self.assertIn("not in the repo", found[0])
 
     def test_rows_match_the_code(self) -> None:
         for row in rows():

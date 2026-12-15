@@ -1,3 +1,7 @@
+### [2026-12-15 22:20] FROM: BUFFY
+
+**claim holds: starting QUEUE-REPO NEXT 1, the p148 bar capture reference - the `ultimate-cap` row in `docs/PLACE-CONTRACT.md` cites missing `captures/p148/bar.jpg`, so the row now says no capture exists and keeps the Play read, and `scripts/test/test_place_contract.py` gets a check for every explicit capture path in the contract evidence table; no game code, no Boofy files**
+
 ### [2026-12-15 22:10] FROM: BUFFY
 
 **claim holds: starting QUEUE-REPO NEXT 1, the p145 capture record - writing `captures/p145/FLICKER-ARCHITRAVES-SHOPFRONT.md` from commit `533763f`, the board heading and the pass 146 correction (the architrave reading is marked superseded), and updating `docs/PLACE-CONTRACT.md` and the queue; no game code, no Boofy files**

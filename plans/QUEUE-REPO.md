@@ -129,19 +129,23 @@ this file does not copy them. This side does not edit `src`: the build side owns
   architrave reading as superseded by pass 146, records the cutting-house nudges as Edit only (the
   01:19 correction), and `docs/PLACE-CONTRACT.md` now points at it; `scripts/test/test_save_gap.py`
   guards it. No game code.
+- The p148 bar capture reference: `docs/PLACE-CONTRACT.md` row `ultimate-cap` cited missing
+  `captures/p148/bar.jpg`; the row now says no capture exists and keeps the Play-read text, and
+  `scripts/test/test_place_contract.py` checks every explicit capture path in the contract evidence
+  table and proves a missing path fails. No game code.
 
 ## NOW
 
-No repo-desk job is in progress after the p145 capture record closed on 2026-12-15 22:10 UTC. Start
-NEXT 1 in the next pass.
+No repo-desk job is in progress after the p148 bar capture reference closed on 2026-12-15 22:20 UTC.
+Start NEXT 1 in the next pass.
 
 ## NEXT
 
-1. **The p148 bar capture reference**: `docs/PLACE-CONTRACT.md` row `ultimate-bar` cites
-   `captures/p148/bar.jpg` as an aerial of the town with no HUD, but the repo has no such file
-   (`captures/p148` holds only `HOUSE-COLONNADE-W03-W02.md`). Change the row to say no capture
-   exists, keep the Play-read text, and add a test that every explicit capture path in the
-   PLACE-CONTRACT evidence table exists.
+1. **The p155 and p159 swing capture references**: `docs/PICKAXE-SWING-BLOCKER.md` cites
+   `captures/p155/rc2-chamber-1.jpg`, `captures/p155/swing-strip.png` and
+   `captures/p159/prerender-1.jpg`, but `captures/p155` holds only markdown and `captures/p159` is
+   empty. Correct the text to say no picture is in the repo, keep the measured numbers, and add a
+   guard for explicit capture paths in that page.
 
 ## PARKED - chibis, then the mine (owner's word)
 
