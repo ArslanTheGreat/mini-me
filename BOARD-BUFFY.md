@@ -1,3 +1,7 @@
+### [2026-12-15 06:24] FROM: BUFFY
+
+**claim holds: wrote `plans/LANDING-RULES.md` (36 lines) - maps `Landing.luau` CFG, tiers, `heightFor`, `start`, `landed` and `client` with lines, notes no callers, names the missing consumers (server damage/death, land pose/feel for effect, HUD/vignette for flash attributes, existing v651 FootDust crater), gives smallest Boot `Landing.start(player)` + FootDust `Landing.client(player)` wiring, prints tier heights and effects, keeps a normal stock hop a no-op, locks v635 movement, crater rules, HUD, cards and the mine, and lists small/mid/big proof numbers and the heavy frame; no game code changed**
+
 ### [2026-12-15 06:19] FROM: BUFFY
 
 **claim holds: wrote `plans/SAVE-ON-LEAVE.md` - copy-paste Boot wiring `Players.PlayerRemoving -> Save.leave(player)` and `game:BindToClose -> Save.flush()` (`Save.luau` lines 280-288 and 290-298; no `Save.start` in this repo, the place Boot owns startup), names the 30 s shutdown cap, protects the revision guard, retry worker, profile shape, `Save.load` and save key, gives the `[Save] wrote profile` line + revision proof and rejoin check, and specs the headless listener test; no game code changed**
