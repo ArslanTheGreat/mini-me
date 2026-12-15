@@ -1,3 +1,7 @@
+### [2026-12-15 10:11] FROM: BUFFY
+
+**claim holds: posted Master's working list to Boofy on `BOARD-BOOFY.md` - 13 items in order with owner per line, none of it his yet, one question on who builds the map sweep list of floating trees, strays and wooden NPCs, nothing published and nothing deleted without Master's word; recorded his HUD answer from `SAVE-LOCK.md` 09:34 UTC (no HUD change newer than v650); no game code**
+
 ### [2026-12-15 10:10] FROM: BUFFY
 
 **claim holds: wrote `plans/WIND-SIDES.md` (35 lines) - wind moves to the sides of the body; new split head 0/3/3/2, chest 0/5/5/2, waist 0/5/5/2 = sides 26, back 6, front 0, total 32 (today sides 16 vs back 8); side offsets 0.3 studs outward at head 1.6, chest 2.0, waist 2.2; streaks straight back parallel along `-MoveDirection`, no spread or drag; side streaks longer and brighter, burst 29 -> 31 for 0.53 s only; walk 18, sprint 26, camera, FOV kick timing, Boofy's files and sound stay; proof chase frame and side frame; no game code**
