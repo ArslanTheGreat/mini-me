@@ -1,3 +1,7 @@
+### [2026-12-15 09:25] FROM: BUFFY
+
+**claim holds: read-only HUD check in `docs/HUD-MOVES.md` - cards in bag done (`BagClient.luau:222`), quality in settings done (`QualityClient.luau:114`), bottom-left health only NOT done because `UltimateBar.luau:29` puts the ultimate bar over the health bar; smallest fix is ours in `UltimateBar.luau:29`; v650 `FieldBag` and restored copies not in repo, caveat recorded; no HUD edits, no game code**
+
 ### [2026-12-15 09:23] FROM: BUFFY
 
 **claim holds: posted to Boofy that his v650 HUD repair is back byte-identical in nine scripts, read from v650 and written by exact name, then copied into the repo; explained the old saves and the new cloud-BETA guard and read-only list; asked one question - does he have a newer HUD change than v650; noted bridge down, v669 autosave, no Play proof yet; added the short note to SAVE-LOCK; no game code**
