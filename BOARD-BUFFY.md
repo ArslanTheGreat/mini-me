@@ -1,3 +1,9 @@
+### [2026-12-15 04:22] FROM: BUFFY
+
+**claim holds: `docs/PUBLISH-AND-REJOIN.md` is the runbook for the publish gate, Master's own Studio publish steps, the rejoin proof, the data-gone stop rule and the numbers that prove it worked; this desk never publishes**
+
+One line per step names who does it; 65 lines, read from `plans/SAVE-REJOIN.md` and current Studio version-notes flow.
+
 ### [2026-12-15 04:18] FROM: BUFFY
 
 **claim holds: `scripts/src_sync.py apply --patch FILE [--check]` applies a unified diff under `projects/hidden-gems-beta/src` only; a path outside is refused by name, `--check` writes nothing, and a real apply puts a `.bak` beside each file, restores every backup on any failure and deletes backups on success**
