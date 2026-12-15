@@ -7,6 +7,18 @@
 -- kick reads `HG_SprintBurst` over 0.25 s. Sprint will not hold when the move is backward relative to the
 -- camera: `MoveDirection:Dot(camera.CFrame.LookVector) > -0.2` is required, else walk 18 and `HG_Sprint` false.
 -- The same check runs in the phone-stick trigger and every Heartbeat.
+-- PASS 333: STAMINA. 8.0 s of sprint drains the bar; at empty the player walks 18 until the bar is
+-- full. A 0.6 s pause with no sprint starts a 6.0 s refill. Walk 18, sprint 26 and the burst are
+-- unchanged. The value lives in Shared/SprintStamina and the bar is its own client/SprintBar script.
+-- PASS 334: ITEM 5. The one caller of Shared/Parkour. Climb starts on forward into a valid wall, takes
+-- over movement for 0.60 s climb plus 0.25 s mantle and drains 1.25x sprint stamina; releasing forward or
+-- pressing jump ends it. Crouch (3.2 studs tall, 10 studs/s, 0.5x stamina) and prone (1.0 stud tall, 6
+-- studs/s, 0.75x) are requested with the client attribute `HG_StanceRequest` = "stand" | "crouch" | "prone"
+-- (or `_G.HG_stance(name)`); the current stance is published on `HG_Stance`. Walk 18, sprint 26, the turn,
+-- the camera, the wind and the stamina numbers are unchanged, and the body rig is not touched.
+-- PASS 335: ITEM 8. Vault uses the same jump press and forward hold. The probe checks a 2.0 to 4.0 stud
+-- obstacle with a flat top, clear air above and a floor behind. A valid vault cancels the default jump and
+-- runs 0.45 s under Parkour; a rejected one leaves the normal jump untouched. One `Parkour.step` call.
 
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
@@ -18,6 +30,9 @@ local gui = player:WaitForChild("PlayerGui")
 
 -- Pass 131: the numbers live in Config, not here. Walk 18, sprint 26, board 34.
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
+local SprintStamina = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("SprintStamina"))
+local Parkour = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Parkour"))
+
 local WALK_SPEED = Config.walkSpeed or 18
 local SPRINT_SPEED = Config.sprintSpeed or 26
 local BURST_SPEED = SPRINT_SPEED + 3 -- 26 -> 29
@@ -35,6 +50,30 @@ local burstLeft = 0
 local lastSpeed = WALK_SPEED
 local lastSprint = false
 local lastBurst = 0
+local stamina = SprintStamina.new()
+local lastStamina = -1
+local lastStaminaSeconds = -1
+local lastStaminaExhausted = nil
+local lastStaminaSprinting = nil
+
+-- ITEM 5: one Parkour state per character, one climb movement context, and one jump edge. Parkour.luau is
+-- rules only; this file is its only caller and the only writer of WalkSpeed and the stance attributes.
+local parkour = Parkour.new()
+local parkourClimb = nil
+local parkourVault = nil
+local parkourJump = false
+local lastVaultObstacle = nil
+local lastStance = nil
+local lastStanceHeight = nil
+local lastStanceSpeed = nil
+local lastStanceStamina = nil
+local lastClimb = nil
+local lastClimbPhase = nil
+local lastClimbTop = nil
+local lastParkourMode = nil
+local lastVault = nil
+local lastVaultHeight = nil
+local lastVaultSpeed = nil
 
 local screen = Instance.new("ScreenGui")
 screen.Name = "HG_Moves"
@@ -176,7 +215,29 @@ local function burstSpeed(left)
 	return BURST_SPEED + (SPRINT_SPEED - BURST_SPEED) * smooth
 end
 
+local function writeStamina()
+	local value = math.floor(stamina.value * 1000 + 0.5) / 1000
+	if lastStamina ~= value then
+		lastStamina = value
+		player:SetAttribute("HG_Stamina", value)
+	end
+	local seconds = math.floor(SprintStamina.seconds(stamina) * 10 + 0.5) / 10
+	if lastStaminaSeconds ~= seconds then
+		lastStaminaSeconds = seconds
+		player:SetAttribute("HG_StaminaSeconds", seconds)
+	end
+	if lastStaminaExhausted ~= stamina.exhausted then
+		lastStaminaExhausted = stamina.exhausted
+		player:SetAttribute("HG_StaminaExhausted", stamina.exhausted)
+	end
+	if lastStaminaSprinting ~= stamina.sprinting then
+		lastStaminaSprinting = stamina.sprinting
+		player:SetAttribute("HG_StaminaSprinting", stamina.sprinting)
+	end
+end
+
 local function writeAttributes(hum, speed)
+	writeStamina()
 	if lastSprint ~= active then
 		lastSprint = active
 		player:SetAttribute("HG_Sprint", active)
@@ -195,13 +256,213 @@ local function writeAttributes(hum, speed)
 	end
 end
 
+-- ITEM 5: the wall probe for climb. It returns plain numbers only, so Parkour can stay rules-only. The ray
+-- runs forward from chest height at most `reach` 3.0 studs; the top is the hit part's box top above the feet.
+local function probeClimbWall(hum, root, character)
+	local move = hum.MoveDirection
+	local flat = Vector3.new(move.X, 0, move.Z)
+	local dir
+	if flat.Magnitude > 0.1 then
+		dir = flat.Unit
+	else
+		local look = root.CFrame.LookVector
+		flat = Vector3.new(look.X, 0, look.Z)
+		if flat.Magnitude < 0.01 then
+			return nil
+		end
+		dir = flat.Unit
+	end
+	local reach = Parkour.CFG.climb.reach
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { character }
+	params.RespectCanCollide = true
+	local origin = root.Position + Vector3.new(0, 0.4, 0)
+	local hit = workspace:Raycast(origin, dir * (reach + 0.1), params)
+	if not hit then
+		return nil
+	end
+	if dir:Dot(hit.Normal) > -0.05 then
+		return nil
+	end
+	local flatDelta = Vector3.new(hit.Position.X - root.Position.X, 0, hit.Position.Z - root.Position.Z)
+	local distance = flatDelta.Magnitude
+	if distance > reach then
+		return nil
+	end
+	local topY = hit.Position.Y
+	local part = hit.Instance
+	if part and part:IsA("BasePart") then
+		local ok, boxCf, boxSize = pcall(function()
+			local cf, size = part:GetBoundingBox()
+			return cf, size
+		end)
+		if ok and boxCf and boxSize then
+			topY = boxCf.Position.Y + boxSize.Y * 0.5
+		end
+	end
+	local floor = workspace:Raycast(root.Position, Vector3.new(0, -30, 0), params)
+	-- The floor ray gives the feet height on the ground. In the air (no floor hit) use a rig-free fallback of
+	-- 3 studs below the root; nothing here reads RigType, HipHeight or any rig part.
+	local feetY = if floor then floor.Position.Y else root.Position.Y - 3.0
+	return {
+		distance = distance,
+		top = topY - feetY,
+		topY = topY,
+		feetY = feetY,
+		normal = { x = hit.Normal.X, y = hit.Normal.Y, z = hit.Normal.Z },
+		dir = { x = dir.X, z = dir.Z },
+	}
+end
+
+local function writeParkour(character, plan)
+	local stance = plan.stance or "stand"
+	if lastStance ~= stance then
+		lastStance = stance
+		player:SetAttribute("HG_Stance", stance)
+		if character then
+			character:SetAttribute("HG_Stance", stance)
+		end
+	end
+	local height = tonumber(plan.stanceHeight) or 0
+	if lastStanceHeight ~= height then
+		lastStanceHeight = height
+		player:SetAttribute("HG_StanceHeight", height)
+		if character then
+			character:SetAttribute("HG_StanceHeight", height)
+		end
+	end
+	local speed = tonumber(plan.speed) or 0
+	if lastStanceSpeed ~= speed then
+		lastStanceSpeed = speed
+		player:SetAttribute("HG_StanceSpeed", speed)
+	end
+	local staminaScale = tonumber(plan.stamina) or 0
+	if lastStanceStamina ~= staminaScale then
+		lastStanceStamina = staminaScale
+		player:SetAttribute("HG_StanceStamina", staminaScale)
+	end
+	local climbing = plan.mode == "climb" or plan.mode == "mantle"
+	if lastClimb ~= climbing then
+		lastClimb = climbing
+		player:SetAttribute("HG_Climb", climbing)
+		if character then
+			character:SetAttribute("HG_Climb", climbing)
+		end
+	end
+	local phase = plan.climbPhase or "none"
+	if lastClimbPhase ~= phase then
+		lastClimbPhase = phase
+		player:SetAttribute("HG_ClimbPhase", phase)
+	end
+	local top = tonumber(plan.climbTop) or 0
+	if lastClimbTop ~= top then
+		lastClimbTop = top
+		player:SetAttribute("HG_ClimbTop", top)
+	end
+	local vaulting = plan.mode == "vault"
+	if lastVault ~= vaulting then
+		lastVault = vaulting
+		player:SetAttribute("HG_Vault", vaulting)
+		if character then
+			character:SetAttribute("HG_Vault", vaulting)
+		end
+	end
+	local vaultHeight = if vaulting then tonumber(plan.vaultHeight) or 0 else 0
+	if lastVaultHeight ~= vaultHeight then
+		lastVaultHeight = vaultHeight
+		player:SetAttribute("HG_VaultHeight", vaultHeight)
+	end
+	local vaultSpeed = if vaulting then tonumber(plan.speed) or 0 else 0
+	if lastVaultSpeed ~= vaultSpeed then
+		lastVaultSpeed = vaultSpeed
+		player:SetAttribute("HG_VaultSpeed", vaultSpeed)
+	end
+	if lastParkourMode ~= plan.mode then
+		lastParkourMode = plan.mode
+		player:SetAttribute("HG_ParkourMode", plan.mode)
+	end
+end
+
 local function stepSprint(dt)
 	local hum = humanoid()
 	if not hum then
 		return
 	end
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local allowed = sprintAllowed(hum)
-	local want = requested and allowed
+	local wantsSprint = requested and allowed
+
+	-- ITEM 5: the one call to Parkour.step. Climb and stance are rules in Shared/Parkour; this caller reads
+	-- the real input and wall, then applies the plan once. No camera, turn, wind or sprint number changes.
+	local stanceRequest = player:GetAttribute("HG_StanceRequest")
+	if type(stanceRequest) ~= "string" then
+		stanceRequest = "stand"
+	end
+	stanceRequest = string.lower(stanceRequest)
+	if stanceRequest ~= "stand" and stanceRequest ~= "crouch" and stanceRequest ~= "prone" then
+		stanceRequest = "stand"
+	end
+	local forwardDown = forwardHeld(hum)
+	local currentlyClimbing = parkour.mode == "climb" or parkour.mode == "mantle"
+	local currentlyVaulting = parkour.mode == "vault"
+	local jumpNow = parkourJump
+	parkourJump = false
+	local vaultObstacle = nil
+	if root and not currentlyClimbing and not currentlyVaulting and forwardDown then
+		local probe = probeVault(hum, root, character)
+		if probe and Parkour.canVault(probe) then
+			vaultObstacle = probe
+			lastVaultObstacle = probe
+		end
+	end
+	-- A valid jump+forward jump is a vault, not a jump: cancel any jump state before Parkour sees grounded.
+	if jumpNow and vaultObstacle and not currentlyVaulting and parkour.mode == "ground" then
+		hum.Jump = false
+		local state = hum:GetState()
+		if state == Enum.HumanoidStateType.Jumping or state == Enum.HumanoidStateType.Freefall then
+			hum:ChangeState(Enum.HumanoidStateType.Running)
+		end
+	end
+	local wallProbe = nil
+	if root and not currentlyClimbing and not currentlyVaulting and forwardDown and not jumpNow then
+		wallProbe = probeClimbWall(hum, root, character)
+		-- Only a wall that passes the climb rule reaches Parkour here, so the old wall-run switch can never
+		-- fire from our probe while only Item 5 is wired.
+		if wallProbe and not Parkour.canClimb(wallProbe) then
+			wallProbe = nil
+		end
+	end
+	-- The stick takes over during a vault, so its captured direction is what Parkour sees until it ends.
+	local moveInput = if currentlyVaulting and parkour.dir then
+		{ x = parkour.dir.x, z = parkour.dir.z }
+	else
+		{ x = hum.MoveDirection.X, z = hum.MoveDirection.Z }
+	local plan = Parkour.step(parkour, {
+		speed = if wantsSprint then SPRINT_SPEED else WALK_SPEED,
+		sprint = false,
+		grounded = isGrounded(hum),
+		forward = forwardDown,
+		jump = jumpNow,
+		move = moveInput,
+		obstacle = vaultObstacle,
+		wall = wallProbe,
+		stance = stanceRequest,
+	}, dt or 0)
+	local climbing = plan.mode == "climb" or plan.mode == "mantle"
+	local vaulting = plan.mode == "vault"
+	local stanceActive = plan.stance == "crouch" or plan.stance == "prone"
+	local action = climbing or stanceActive
+	if action or vaulting then
+		wantsSprint = false
+	end
+	local staminaSprint = SprintStamina.step(stamina, wantsSprint, dt)
+	local want = wantsSprint and staminaSprint
+	if action then
+		SprintStamina.spend(stamina, dt or 0, plan.stamina or 0)
+		want = false
+	end
 	if want and not active then
 		active = true
 		burstLeft = BURST_TIME
@@ -220,6 +481,69 @@ local function stepSprint(dt)
 	else
 		burstLeft = 0
 	end
+	if action or vaulting then
+		speed = plan.speed
+		active = false
+		burstLeft = 0
+	end
+	if climbing and root then
+		if not parkourClimb then
+			parkourClimb = {
+				dir = plan.dir,
+				climbed = 0,
+				top = if wallProbe then wallProbe.top else (plan.climbTop or 0),
+			}
+		end
+		local moveDt = dt or 0
+		local dy = (plan.lift or 0) * moveDt
+		local remain = (parkourClimb.top or 0) - (parkourClimb.climbed or 0)
+		if remain < 0 then
+			remain = 0
+		end
+		dy = math.min(dy, remain)
+		parkourClimb.climbed = (parkourClimb.climbed or 0) + dy
+		local dir = plan.dir or parkourClimb.dir or { x = 0, z = -1 }
+		local df = (plan.climbForward or 0) * moveDt
+		root.CFrame = root.CFrame + Vector3.new(dir.x * df, dy, dir.z * df)
+		root.AssemblyLinearVelocity = Vector3.zero
+	elseif not climbing then
+		parkourClimb = nil
+	end
+	if vaulting and root then
+		if not parkourVault then
+			local obs = vaultObstacle or lastVaultObstacle
+			local dir = plan.dir or (obs and obs.dir) or { x = 0, z = -1 }
+			parkourVault = {
+				baseY = root.Position.Y,
+				height = tonumber(plan.vaultHeight) or (obs and tonumber(obs.height)) or Parkour.CFG.vault.rise,
+				dir = { x = dir.x, z = dir.z },
+				speed = tonumber(plan.speed) or Parkour.CFG.vault.speed,
+				elapsed = 0,
+				duration = math.max(Parkour.CFG.vault.time, 1e-3),
+			}
+		end
+		local dtV = dt or 0
+		local remain = math.max(0, parkourVault.duration - parkourVault.elapsed)
+		local stepDt = math.min(dtV, remain)
+		if stepDt > 0 then
+			parkourVault.elapsed = parkourVault.elapsed + stepDt
+			local u = math.clamp(parkourVault.elapsed / parkourVault.duration, 0, 1)
+			local rise = (parkourVault.height + 0.2) * math.sin(math.pi * u)
+			local target = Vector3.new(
+				root.Position.X + parkourVault.dir.x * parkourVault.speed * stepDt,
+				parkourVault.baseY + rise,
+				root.Position.Z + parkourVault.dir.z * parkourVault.speed * stepDt)
+			root.CFrame = root.CFrame + (target - root.Position)
+			root.AssemblyLinearVelocity = Vector3.zero
+		end
+	elseif parkourVault and plan.ended == "vault" and root then
+		-- The arc has already travelled its full 0.45 s; land on the starting floor level and let go.
+		root.CFrame = root.CFrame + Vector3.new(0, parkourVault.baseY - root.Position.Y, 0)
+		parkourVault = nil
+	elseif not vaulting then
+		parkourVault = nil
+	end
+	writeParkour(character, plan)
 	writeAttributes(hum, speed)
 end
 
@@ -255,14 +579,61 @@ local function resetSpawn()
 	lastSpeed = 0
 	lastSprint = not false
 	lastBurst = -1
+	SprintStamina.reset(stamina)
+	lastStamina = -1
+	lastStaminaSeconds = -1
+	lastStaminaExhausted = nil
+	lastStaminaSprinting = nil
+	Parkour.clear(parkour)
+	parkourClimb = nil
+	parkourVault = nil
+	parkourJump = false
+	lastVaultObstacle = nil
+	lastStance = nil
+	lastStanceHeight = nil
+	lastStanceSpeed = nil
+	lastStanceStamina = nil
+	lastClimb = nil
+	lastClimbPhase = nil
+	lastClimbTop = nil
+	lastParkourMode = nil
+	lastVault = nil
+	lastVaultHeight = nil
+	lastVaultSpeed = nil
+	writeStamina()
 	local hum = humanoid()
 	if hum then
+		writeParkour(player.Character, {
+			mode = "ground", stance = "stand", stanceHeight = 0, speed = WALK_SPEED, stamina = 0,
+		})
 		writeAttributes(hum, WALK_SPEED)
 	end
 end
-player.CharacterAdded:Connect(function()
+player.CharacterAdded:Connect(function(character)
+	Parkour.clear(parkour)
+	parkourClimb = nil
+	parkourVault = nil
+	parkourJump = false
+	lastVaultObstacle = nil
+	lastStance = nil
+	lastStanceHeight = nil
+	lastStanceSpeed = nil
+	lastStanceStamina = nil
+	lastClimb = nil
+	lastClimbPhase = nil
+	lastClimbTop = nil
+	lastParkourMode = nil
+	lastVault = nil
+	lastVaultHeight = nil
+	lastVaultSpeed = nil
 	task.wait(0.6)
 	resetSpawn()
+end)
+player.CharacterRemoving:Connect(function()
+	Parkour.clear(parkour)
+	parkourClimb = nil
+	parkourVault = nil
+	parkourJump = false
 end)
 if player.Character then
 	resetSpawn()
