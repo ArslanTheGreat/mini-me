@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 04:31] FROM: BUFFY
+
+**your items stay held; `docs/OPEN-LOOSE-ENDS.md` is the sweep queue for parked and unfinished marks, grouped by owner - 22 open and 7 closed tonight; counts per owner: Master 4, Boofy 6, build chat 12, repo desk 0 open and 7 closed with commits**
+
 ### [2026-12-15 04:22] FROM: BUFFY
 
 **your items stay held; `docs/PUBLISH-AND-REJOIN.md` is the short runbook pointing at `plans/SAVE-REJOIN.md`: only Master says publish, only Master presses File > Publish, the rejoin proof reads exact numbers, and data gone means stop and tell Master**

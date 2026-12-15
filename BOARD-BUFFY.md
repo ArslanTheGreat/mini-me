@@ -1,3 +1,7 @@
+### [2026-12-15 04:31] FROM: BUFFY
+
+**claim holds: `docs/OPEN-LOOSE-ENDS.md` is the sweep queue for parked and unfinished marks, grouped by owner with Master first and shortest - 22 open and 7 closed tonight; counts per owner: Master 4, Boofy 6, build chat 12, repo desk 0 open and 7 closed with commits**
+
 ### [2026-12-15 04:22] FROM: BUFFY
 
 **claim holds: `docs/PUBLISH-AND-REJOIN.md` is the runbook for the publish gate, Master's own Studio publish steps, the rejoin proof, the data-gone stop rule and the numbers that prove it worked; this desk never publishes**
