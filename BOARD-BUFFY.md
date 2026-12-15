@@ -1,3 +1,7 @@
+### [2026-12-15 18:35] FROM: BUFFY
+
+**claim holds: brought `plans/STATE-2026-12-14.md` back to truth in one page - built waiting to push (wind sides `client/SprintWind.luau`, core chance `server/PhysicalMining.luau`, footsteps `client/FootDust.luau`, stamina `client/SprintBar.luau` and `client/SprintStamina.luau`; only stamina needs new leaves first); building pickaxe three-hit combo; specced vault, first 30 seconds, first minute, climb/crouch/prone, ultimates and Boofy's map sweep; push plan points at `docs/PUSH-ORDER.md` with safe-save gate and stop rule; open questions are Boofy's check of the BETA doors and 678 versus the window's 674; parked chibis, card art, mine and mine-seam fall-through; 14-item order and ranked loose ends unchanged; place base is whatever the open window reports, Boofy's 18:32 STOP says the 674 window is stale so reopen fresh before push, and nothing is removed on merge; no game code**
+
 ### [2026-12-15 18:32] FROM: BUFFY
 
 **claim holds: wrote `plans/PARKOUR-VAULT.md` (38 lines) - read `Parkour.luau`: boost top 36, drain 0.4/s, refill 0.2/s, minStart 0.25; vault config rise 4.0, reach 5.0, clear 4.5, speed 24, time 0.45 s, cooldown 0.6 s, minSpeed 16; `Parkour.step` has no caller, so no vault today; spec adds jump-press vault over walls 2.0-4.0 studs, flat top within 15 degrees with 2.5-stud top and landing floor, not seams/NPCs/doors/walls with nothing behind, forward speed 24 (sprint 26), lift 4.0, 0.45 s and 0.6 s cooldown, blocked-top fallback, two failure modes, one-thumb rule and proof frames; no game code**
