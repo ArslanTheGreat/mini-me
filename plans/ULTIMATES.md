@@ -1,12 +1,21 @@
-# ULTIMATES - Verdant first, then Gale and Radiant
+# ULTIMATES - all six families wired
+
+## 0. Wired status (one line per family)
+
+- **Ember - Cinder Break:** wired - three seams are left one swing from breaking.
+- **Tide - Salt Sweep:** wired - the nearest core pays one grade higher.
+- **Umbra - Nightglass:** wired - seams stay shown through rock for 20 s.
+- **Verdant - Root Answer:** wired - 5.0 s green roots hold up to 3 critters for 3.0 s, 15 x 3 damage, then 60% speed for 2.0 s.
+- **Gale - Long Wind:** wired - 6.0 s full sprint wind without sprinting, one extra air jump, walk 18 and sprint 26 unchanged.
+- **Radiant - Dawn Hold:** wired - 8.0 s warm ground ring, next core cut pays one grade higher, next fall caught once with no damage.
 
 > **Before you start:** read [docs/WORKTREE-SYNC.md](../docs/WORKTREE-SYNC.md) and sync this worktree to `origin/main`.
 
 ## 1. What exists now
 
-- `shared/Ultimate.luau`: charge `cut = 12`, `fight = 8`, `cap = 100` (lines 19-23), `COOLDOWN = 45` s (line 24), `CINEMATIC = 3.5` s (line 25). Six family rows in `FAMILIES` (lines 44-72); `WIRED_FAMILIES = 3`, `TOTAL_FAMILIES = 6` (lines 142-143).
-- Wired today: Ember - Cinder Break, Tide - Salt Sweep, Umbra - Nightglass. Named but unwired: **Verdant - Root Answer**, **Gale - Long Wind**, **Radiant - Dawn Hold** (lines 69-71).
-- Each unwired row has `wired = false`, `kind = "none"`, `seams = 0`, `radius = 0`. `Ultimate.canFire` returns false, "not wired yet" (103-109); `Ultimate.label` shows `FINAL n%` (128-130); `GirlUltimate.apply` returns "not wired" (107-110). No effect, no cooldown, no charge spent.
+- `shared/Ultimate.luau`: charge `cut = 12`, `fight = 8`, `cap = 100` (lines 19-23), `COOLDOWN = 45` s (line 24), `CINEMATIC = 3.5` s (line 25). Six family rows in `FAMILIES`; `WIRED_FAMILIES = 6`, `TOTAL_FAMILIES = 6`.
+- Wired today: all six - Ember - Cinder Break, Tide - Salt Sweep, Umbra - Nightglass, Verdant - Root Answer, Gale - Long Wind and Radiant - Dawn Hold.
+- The old unwired row path (`wired = false`, `kind = "none"`, `seams = 0`, `radius = 0`) is still handled by `Ultimate.canFire`, `Ultimate.label` and `GirlUltimate.apply` for any future unwired row. No effect, no cooldown, no charge spent while unwired.
 - Files: `shared/Ultimate.luau` (contract and numbers), `client/UltimateBar.luau` (bar 296 x 44 at 12,110; press/V sends `HG_UltimateFire`), `server/GirlUltimate.luau` (charge, fire, apply), `client/UltimateCinema.luau` (3.5 s orbit), `server/UltimateBoot.luau` (starts it).
 
 ## 2. Verdant - Root Answer (build this first)
