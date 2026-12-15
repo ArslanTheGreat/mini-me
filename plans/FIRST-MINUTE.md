@@ -1,45 +1,45 @@
-# FIRST-MINUTE - the first 60 seconds, five beats
+# FIRST-MINUTE - five beats in 60 seconds
 
-Master's order: the first-minute tutorial is last on the list. This is a spec only; the build chat edits `src` and the place.
+Spec only. The build chat edits `src` and the place. One job per beat, no new UI; the five beats sum to about 60 s.
 
-## 1. What a player sees now
+## 1. The five beats in order
 
-- Spawn is `(4000, 0, 812)` (`Guidance.luau:76`). Step 1 is accepted at join (`:119`), so the panel shows at once. It draws `Q_Title`, `Q_Line`, `Q_Prog` and `Q_Reward` (`Guidance.luau:215-221`) in the panel at left 12, 214, size 566 x 96 (`GuidanceHud.luau:59-62, 334-343`).
-- Current step 1 says `BREAK YOUR FIRST SEAM` / `A seam glows close to the spawn. Walk up and swing.` (`Guidance.luau:19-20`; HUD defaults `GuidanceHud.luau:69-71`). The gold marker (`GuidanceHud.luau:358-370`) points at the nearest mine seam via `Guidance.luau:138-168`, with the `mine` beam (`:23`); with no seam it falls back to `SPAWN + (0, 0, 4)` (`:158`).
-- The `FIELD GUIDE` button sits at 12, 320 and its panel starts closed (`GuidanceHud.luau:139-156`). Its five lines (`:174-179`) mention the bench and tools. Field work stays hidden until the chain ends (`:346-347`). The idle pulse fires after 30 s (`:394`).
-- **Repo code today:** the step 1 marker points at `StarterRock` or `(4006, 2, 812)` and step 1 pays 250 Shards + 20 Glimmer (`Guidance.luau:17-27`, `:163-176`); step 2 is `BUY THE STONE PICKAXE`. The old `EARN 50 SHARDS` step and parked-mine marker are gone.
+| Beat | What the player does | Game line (12 words max) | Where it points | What it pays | Window |
+| --- | --- | --- | --- | --- | --- |
+| 1. **Break** | Swing 3 times at `StarterRock` (3 hits, 0.9 s gap) | `Swing the glowing rock three times.` | `StarterRock` at `(4006, 2, 812)`, 6 studs +X from spawn; gold marker, no beam | Rock 5 Shards + step 250 Shards + 20 Glimmer = **255 Shards, 20 Glimmer, 1 loose grade I core** | 0-10 s |
+| 2. **Take** | Tap TAKE on the loose core (Q prompt) | `Tap TAKE on the floating core.` | Loose `GemCore` at `(4006, 2.5, 813.2)`; gold marker, no beam | **1 core** in the bag; no Shards; wallet stays 255 Shards, 20 Glimmer | 10-16 s |
+| 3. **Cut** | Walk to the town bench and hold CUT 2.0 s on 1 carried core | `Hold CUT at the town bench.` | `Cutting bench` at `(4148, y + 1.4, 764)`; gold marker, no beam | **12 Shards** (tier 1 grade I core, 0 Glimmer); wallet 267 Shards, 20 Glimmer; 0 cores | 16-32 s |
+| 4. **Buy** | Tap SHOP, then tap the pickaxe row once | `Buy the Stone Pickaxe in SHOP.` | SHOP HUD button; `Q_Target = nil`; no beam | Costs 250 Shards + 20 Glimmer; Stone Pickaxe in hand, `BETA_Pick = 2`; step +25 Shards -> 42 Shards, 0 Glimmer | 32-44 s |
+| 5. **Swing** | Break 1 real seam with the Stone Pickaxe | `Break one real seam with it.` | Nearest real seam (`Guidance.seamSpot`); gold marker + `mine` beam; `THE SEAM` | Seam 5 Shards + step 15 Shards -> **62 Shards**; chain done, Field Work opens | 44-60 s |
 
-## 2. The five beats
+The starter core is fixed tier 1, grade I in `PhysicalMining.spawnCore` (not rolled), so the bench cut always pays 12 Shards.
 
-| beat | title (<= 6 words) | line (<= 6 words) | exact trigger | reward / place |
-| --- | --- | --- | --- | --- |
-| 1. Break the glowing rock | `BREAK THE GLOWING ROCK` | `It glows by the spawn.` | `StarterRock` takes 3 hits (`Hits = 3`); it breaks on hit 3. | `+250 Shards`, `+20 Glimmer`; `Q_Step` 2; `THE GLOWING ROCK` |
-| 2. Take the core and see the Shards | `TAKE THE CORE` | `See your Shards go up.` | Tap the core prompt; the core enters the bag and the wallet shows 255 Shards and 20 Glimmer. | `Shards shown`; `Q_Step` 3; `THE CORE` |
-| 3. Cut or sell it at the bench | `CUT THE CORE` | `Use the bench in town.` | Cut one carried grade I core at the town-centre bench. | `Core cut`; `Q_Step` 4; `THE BENCH` |
-| 4. Buy the Stone Pickaxe | `BUY THE STONE PICKAXE` | `Costs 250 Shards, 20 Glimmer.` | Tap SHOP, tap Stone Pickaxe; spend 250 Shards and 20 Glimmer. | `+25 Shards`; `Q_Step` 5; `BETA_Pick` 1 -> 2; tool in hand; `THE SHOP` |
-| 5. Swing at a real seam | `SWING AT A REAL SEAM` | `Break one seam with it.` | Break one real seam while `BETA_Pick` is 2 or more. | `Seam broken`; chain ends; `Q_Daily` true; `THE SEAM` |
+## 2. One line, one job
 
-- All titles, lines, rewards and places are 6 words or less.
-- `GuidanceHud` already draws title, line, progress, reward and marker. No new panel or button. The marker hides for the Shop beat: `Q_Target` nil when `spot == "shop"` (`FIRST-REWARD`).
+- Every line asks for one action only: swing, tap, hold, buy, break.
+- The bag opens in no beat. Cut may open the cards page once for 2 s (`GirlCardsClient`, `_G.HG_openCards`), then close; no beat needs a screen to finish.
 
-## 3. The rules
+## 3. What already exists (no new UI)
 
-- No new HUD beyond what `GuidanceHud` already draws. No edit to `HudLayout`, `HudButtons`, `WalletHud`, `HudClient` or `BagClient`; Boofy owns them.
-- No blocking panels and no modal pop-ups. The player can run at all times; every beat is feedback on the same panel and marker.
-- No change to movement, the wind, the crater or the pickaxe. Walk 18, sprint 26, the locked turn and the burst stay as v666.
-- No new `ScreenGui`, no fade, no cutscene, no input lock, no new sound or asset.
-- One step at a time; no skip and no stacking. `Q_Prog` is always `0 of 1` or `1 of 1`.
+- **Break:** reuse `Guidance` step `first_seam` (`STEPS[1]`, reward 250 + 20), `Guidance.starterSpot`, `Guidance.seamBroke`, `GuidanceHud` panel/marker, `PhysicalMining` `StarterRock` and `MiningService._hit` (5 Shards).
+- **Take:** reuse `TakePrompt` (`PhysicalMining.luau:469`, "Take core", Q), `Mining.addCores`, `BETA_Cores`, and `Save.toast`; no existing guide step, so add `take_core` to `STEPS` with the same `Q_*` fields. Starter core keeps only `TakePrompt` (no loose-core cut prompt).
+- **Cut:** reuse `Cutting bench` prompt (`CuttingHouse.luau:169`, hold 2.0 s), `CuttingHouse.cut` and its `Cut_Result`/`Cut_ResultAt` result; no existing guide step, so add `cut_core` to `STEPS`; change its local toast to `Save.toast`.
+- **Buy:** reuse guide step `buy_pick` (`spot = "shop"`, `where = "THE SHOP"`, reward 25), existing shop entry `pick_up` (`Shop.luau` ITEMS; `Shop.pickOffer(1)` = Stone Pickaxe, 250 Shards + 20 Glimmer) and client row in `HudButtons.luau` `drawShop`; `Guidance.tick` already watches `BETA_Pick >= 2`.
+- **Swing:** reuse `five_seams` row fields (`beam = "mine"`, `spot = "seam"`, `where = "THE SEAM"`, reward 15) as `first_real_seam` with goal 1; `Guidance.seamBroke` counts `realBreaks` only while this step is active and `tier ~= "tutorial"`.
+- **Notice function:** `Save.toast(player, text)` (`server/Save.luau:312`) sets `BETA_Toast` + `BETA_ToastAt`; `VillageReveal.luau:207` reads it. `Guidance.publish` keeps writing `Q_Title`, `Q_Line`, `Q_Prog`, `Q_Reward`, `Q_Where`, `Q_Target`, `Q_Beam`; add optional `rewardText` so Take shows `+1 core` and Cut `+12 Shards` in the existing reward chip.
 
-## 4. What is skipped and why
+## 4. Failure cases
 
-- **Cards:** parked until Master sends new images, and a Deep Well pull is not the first-minute reward.
-- **Daily:** resets in 15/20/30 minutes (`Guidance.luau:70-74`) and must not compete with the first rock.
-- **Ultimates:** not wired (`Ultimate.luau` says "Not wired yet") and too far from the first swing.
-- **Mine:** parked by Master; the first rock sits on the spawn deck, outside the mine.
+- **Ignores the rock for 20 s:** nudge: `Save.toast(player, "Swing the glowing rock three times.")`, re-point `Q_Target = starterSpot()`, and start the existing idle marker pulse at 20 s on step 1.
+- **Breaks the wrong rock:** re-point: no Break progress, no step reward, and no Swing count; toast `"That is not the glowing rock. Follow the gold marker."`; `Q_Target` returns to `StarterRock`; the wrong seam keeps its normal 5 Shards.
+- **No shards for the pickaxe:** nudge + re-point: `Shop.buy("pick_up")` refuses with its existing shortfall line; `Guidance` keeps Buy active, toasts `"You need 250 Shards and 20 Glimmer."`, and points `Q_Target` at `seamSpot` (`THE SEAM`, beam `mine`) until the wallet covers 250 Shards + 20 Glimmer; then clear `Q_Target` back to nil (`THE SHOP`).
+- **Closes the guide:** nothing: `FIELD GUIDE` stays closed, the quest panel and marker keep the current beat, and it does not reopen or nudge; no beat needs the guide open.
 
 ## 5. Proof
 
-- Fresh Play, new account, portrait phone. Run the five beats in order and print the time each took from join: beat 1 < 30 s, beat 2 < 40 s, beat 3 < 60 s, beat 4 < 120 s, beat 5 < 150 s.
-- One frame per beat at the moment the beat completes: 1 rock breaks, 2 Shards show, 3 bench cut, 4 Stone Pickaxe in hand at SHOP, 5 first seam break.
-- Print `Q_Step`, `Q_Title`, `Q_Prog`, `W_Shards`, `W_Glimmer`, `BETA_Pick` and the five times.
-- Check no panel blocks running: hold W through all five beats and read the frame times.
+- Frame 1 Break: hit 3, panel `BREAK THE GLOWING ROCK`, `1 of 1`, `+250 Shards`; `W_Shards 255`, `W_Glimmer 20`, `BETA_Cores 0`, loose core visible.
+- Frame 2 Take: after TAKE, panel `TAKE THE CORE`, `BETA_Cores 1`, `BETA_Toast` shows "Took ... core".
+- Frame 3 Cut: after bench hold, panel `CUT THE CORE`, `BETA_Toast` `Cut I: +12 Shards`, `W_Shards 267`, `BETA_Cores 0`.
+- Frame 4 Buy: after buy, panel `BUY THE STONE PICKAXE`, Stone Pickaxe in hand, `BETA_Pick 2`, `W_Shards 42`, `W_Glimmer 0`.
+- Frame 5 Swing: first real seam break, panel `SWING AT A REAL SEAM`, `1 of 1`, `Q_State done`, `Q_Daily true`, `W_Shards 62`.
+- Print `Q_Step` 1..5, the five `Q_Line` texts, times `t1..t5` against `10/16/32/44/60 s`, `W_Shards`, `W_Glimmer`, `BETA_Cores`, `BETA_Pick`, and clean Output.

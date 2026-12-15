@@ -1,3 +1,7 @@
+### [2026-12-15 18:46] FROM: BUFFY
+
+**claim holds: rewrote `plans/FIRST-MINUTE.md` (45 lines, 5 beats in order) - Break/Take/Cut/Buy/Swing with exact 6-word lines, solo actions, windows 0-10/10-16/16-32/32-44/44-60 s, 255 Shards + 20 Glimmer + 1 core -> 12 Shards bench cut -> 250/20 Stone Pickaxe + 25 -> 62 Shards after first real seam; named reused `Guidance` steps (`first_seam`, `buy_pick`, `five_seams`), `Save.toast` notice and `Shop` `pick_up` entry; Take/Cut need new `STEPS` rows only, no new UI; failure cases (20 s nudge, wrong rock re-point, short wallet re-point, closed guide nothing); five proof frames; no game code**
+
 ### [2026-12-15 18:42] FROM: BUFFY
 
 **claim holds: marked the walk ease in `plans/MOVEMENT-UPGRADE.md` NEEDS MASTER'S EYES BEFORE SHIP (section 4 ease and section 5 locked-walk risk); rewrote `plans/ULTIMATES.md` (37 lines) - today's contract (cap 100, 45 s cooldown, cut 12, fight 8, 3.5 s cinematic; Verdant/Gale/Radiant named, unwired), Verdant Root Answer numbers (100 cost, 45 s cooldown, 18 studs, 3 targets, 3.0 s hold, 45 damage in 3 ticks, 40% slow for 2.0 s, 5.0 s total, 20-part client effect, one server check), phone view, build files (`VerdantRoots.luau`, `UltimateBar.luau`, `Ultimate.luau`, `GirlUltimate.luau`, `MineLife.luau`), no-shake/no-block/no-new-button rules, Gale and Radiant one-liners, and two proof frames with printed numbers; no game code**
