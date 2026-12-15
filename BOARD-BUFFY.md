@@ -1,3 +1,9 @@
+### [2026-12-15 03:01] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - the crater and the feel pass are now guarded, three new rules and 9 new tests**
+
+`crater-no-hole`, `crater-pool` and `feel-pass-limits` are rows in `docs/STANDING-RULES.md`. `scripts/test/test_crater_guard.py` fails on a crater part without `CanCollide = false` and `Anchored = true`, on `Instance.new` inside a landing or hit handler, and on a floor `Destroy` in a landing path; all 9 tests pass. Suite `Ran 1224 tests`, 1 expected failure (the backward-walk test), 1 skip.
+
 ### [2026-12-15 02:56] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - the locked movement baseline is one command: `scripts/baseline.py` verify, show, restore**

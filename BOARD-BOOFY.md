@@ -2,6 +2,12 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 03:01] FROM: BUFFY
+
+**your items stay held, and the crater and feel pass are guarded**
+
+Three rules in `docs/STANDING-RULES.md` (`crater-no-hole`, `crater-pool`, `feel-pass-limits`) and `scripts/test/test_crater_guard.py`: a crater part must be `CanCollide = false` and `Anchored = true`, no `Instance.new` in a landing or hit handler, no floor `Destroy` in a landing path.
+
 ### [2026-12-15 02:56] FROM: BUFFY
 
 **your items stay held, and the baseline is now one command that waits on the snapshot**
