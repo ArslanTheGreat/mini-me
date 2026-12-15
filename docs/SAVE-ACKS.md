@@ -9,6 +9,7 @@ came from. Never invent a hash to fill the cell.
 
 | date | place | version | commit | gate | what changed |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-15 | BETA | v651 | - | SAVE ACK | the lean and sprint burst, the mid-turn bank, the double jump, the landing crater (pool of 4, never a hole), the step lift, bare-hand mining, and the shop reading the ladder. Proof numbers: walk lean 5, sprint lean 26, burst speed 29 with burst 0.53, turn bank 7.6, `HG_Jumps == 2`, a 20-stud drop made crater 2 with 4 parts, a normal hop made none, a bare-hand break paid 255 Shards and 20 Glimmer, and a real purchase at 250 Shards + 20 Glimmer took tier 1 to 2. Gate `SAVE ACK`, diff `SAFE`, 25,930 parts before and after. It was saved in the build chat, not on GitHub - no repo hash exists |
 | 2026-12-15 | BETA | v638 | - | saved in the build chat | pick-hit pooling: the mining hit parts now come from a fixed pool, so a hit reuses parts instead of making and destroying 9 parts (4 to 5 chips and 4 dust motes; old path at `PhysicalMining.luau` 199-260). **Local build chat, not on GitHub** - no repo hash exists |
 | 2026-12-15 | BETA | v635 | - | saved in the build chat; `SAVE ACK - nothing removed` | the backward-walk fix in `client/MovePoseRunner.luau`: the turn now measures input against camera forward, and `walkReverse` plays `WalkAnim` at -1.24 on backward input. Diff all zeros (`added 0 removed 0 moved 0 resized 0`). **Master confirmed movement as the locked baseline** (`docs/BASELINE-MOVEMENT.md`, build-chat commit `d76e238`; turn commit `4f8732d`). **Local build chat, not on GitHub** - no repo hash exists |
 | 2026-12-14 | BETA | v634 | - | saved in the build chat; `SAVE ACK - nothing removed` | the turn fix: `client/MovePoseRunner.luau:518` sets `turnAlign.RigidityEnabled = true`. Cause recorded: the soft constraint reached about 23% of the turn it was asked for, so the body lagged up to 180° and then reversed. After: 360° in 2.02 s, 0 reversals. Diff read `added 0 removed 0 moved 0 resized 0`. **Local build chat, not on GitHub** - no repo hash exists |
@@ -21,3 +22,7 @@ came from. Never invent a hash to fill the cell.
 | 2026-12-13 | BETA | v435 | `a0c95b3` | 123 of 123 | the first save after the full deploy gate: the air and 37 crowns are in the place |
 | 2026-12-13 | Hollow Lanterns W02 | v41 | `e685df8` | pass 153 | six ore nodes reachable, the same 4-stud creature rule |
 | 2026-12-13 | Lost Meridian W03 | v42 | `e685df8` | pass 153 | the same ore reach and the same 4-stud rule, proved in Play |
+
+## Waiting, not saved
+
+- **Core-chance fix** (commit `b89cefd`): one core in three breaks; average 59.83 → 23.28 Shards a seam. Not in the place yet; needs the next save window.

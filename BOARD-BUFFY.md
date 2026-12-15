@@ -1,3 +1,7 @@
+### [2026-12-15 05:59] FROM: BUFFY
+
+**claim holds: recorded BETA v651 in `docs/SAVE-ACKS.md` (lean, burst 0.53 at 29, bank 7.6, `HG_Jumps == 2`, crater 2 with 4 parts, bare-hand 255 Shards + 20 Glimmer, shop tier 1 to 2, gate `SAVE ACK`, diff `SAFE`, 25,930 parts before and after); recorded core-chance fix commit `b89cefd` as waiting for the next save window (1 core in 3, 59.83 -> 23.28 Shards a seam); `docs/WHERE-WE-ARE.md` puts lean, burst, double jump, crater and shop live at v651, keeps core chance waiting and the step-lift caveat, and keeps only the core-chance red; day page updated; no game code changed**
+
 ### [2026-12-15 05:37] FROM: BUFFY
 
 **claim holds: plans checked against Master's words - `plans/JUMP-AND-CRATER.md` is a flat non-colliding Part + Decal, never a hole; `plans/FEEL-PASS.md` 26° was our invention, now cites the clip sheet (16° ±6 at sprint start, 3-4° steady run, build target 3°/8° from CLIP-SPEC-v2) and keeps only the sheet's 0.25 s sprint start effect plus dust; removed invented 29 speed, +2° FOV and 3 -> 9 beat; no game code changed**

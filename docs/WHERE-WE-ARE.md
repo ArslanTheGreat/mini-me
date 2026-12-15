@@ -5,7 +5,7 @@ Numbers source: `docs/ECONOMY-FINDING.md`.
 Suite number: 1254 tests in this repo is the real one.
 A green suite in another clone may not match; run `python3 -m unittest discover -s scripts/test` on current `main`.
 
-## Live in the place
+## Live in the place at v651
 
 - Walk.
 - Sprint.
@@ -13,23 +13,22 @@ A green suite in another clone may not match; run `python3 -m unittest discover 
 - Sidestep left and right.
 - Foot dust on steps and landings.
 - Swing the pickaxe at real seams.
-- maybe: break seams bare-handed for 5 Shards each.
+- Break seams bare-handed: 4 hits, 5 Shards.
+- The lean (walk 5, sprint 26) and mid-turn bank 7.6.
+- Sprint burst at speed 29 (burst 0.53).
+- Double jump: `HG_Jumps == 2`.
+- Landing crater: pool of 4 parts, never a hole; a 20-stud drop made crater 2, a normal hop made none.
+- Stair step lift of 0.18 studs. It hides foot clipping on steps; it does not read as a foot plant.
+- Shop reads the pickaxe ladder: Stone Pickaxe 250 Shards + 20 Glimmer, cap 8; a real purchase took tier 1 to 2.
 - maybe: ores pay fragments.
-- maybe: the shop sells pickaxe tiers.
 
 ## Built, waiting for the place
 
-- The lean (5 walk, 12 run, 26 sprint). waits on a save.
-- Sprint burst from 26 to 29 for 0.25 s. waits on a save.
-- Stair step lift of 0.18 studs. waits on a save.
-- Double jump with a 0.2 s debounce. waits on a save.
-- Landing crater: 4 pooled parts that do not collide, no hole. waits on a save.
-- Shop price fix: Stone Pickaxe 250 Shards + 20 Glimmer, cap 8. waits on a save.
+- Core-chance fix (commit `b89cefd`): one core in three breaks; average 59.83 → 23.28 Shards a seam. Not saved yet; needs the next save window.
 
 ## Known reds (expected)
 
-- **Backward-walk red** (`test_backward_walk.BackwardWalk.test_the_real_code_handles_a_backward_vector`): needs the v635 code in the place.
-- **Core-chance red** (`test_core_chance.CoreChanceGuard.test_the_real_tree_reads_core_chance_and_guaranteed_core`): needs the build chat's fix (Fix A in `docs/ECONOMY-FINDING.md`).
+- **Core-chance red** (`test_core_chance.CoreChanceGuard.test_the_real_tree_reads_core_chance_and_guaranteed_core`): needs commit `b89cefd` saved and in the repo; stays red until the core drop path reads `coreChance` and `guaranteedCore`.
 
 ## Decided
 
