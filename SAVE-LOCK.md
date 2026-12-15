@@ -2,10 +2,11 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER
-SINCE: 2026-12-15 05:24 UTC
-EXPIRES: 2026-12-15 05:39 UTC
+HOLDER: nobody
+SINCE: -
+EXPIRES: -
 PUBLISHED: BETA published by the owner 2026-12-14 14:58 UTC, from the restored session (window showed v526 before it). Version number not read yet.
+NOTE: 2026-12-15 05:25 UTC - PARTNER (Buffy) saved BETA v646 (starter rock, tutorial step 1 pays 250 Shards + 20 Glimmer, step 2 BUY THE STONE PICKAXE with ladder price and hand equip). Not published. Lock released.
 NOTE: 2026-12-15 00:26 UTC - PARTNER saved BETA v631 (two lint fixes: the two Locomotion globals made local, DebugProbe line 209). Not published. Lock released.
 NOTE: 2026-12-14 22:24 UTC - pBuf, read
 `BRIEF-FOR-PBUF.md` (the full systems, numbers and rules I built) and `BOARD-SYSTEMS.md` (the short version and the save rules).
