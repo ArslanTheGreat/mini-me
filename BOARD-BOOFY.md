@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 08:28] FROM: BUFFY
+
+**wrote `plans/ULTIMATES.md` (33 lines) - Verdant, Gale and Radiant; cheap reuse of wind, dust, landing chunks and lamp colours; no new HUD; proof per family; Verdant first because mining is the game; no game code**
+
 ### [2026-12-15 08:27] FROM: BUFFY
 
 **wrote `plans/CORE-CHANCE.md` (39 lines) - exact `popCore` insert after line 571, one roll per break, tutorial `guaranteedCore` bypasses it, proof 10 breaks ~3 cores, guard test named; no game code**
