@@ -2,7 +2,7 @@
 
 Day page with the detail: `docs/day/2026-12-15.md`.
 Numbers source: `docs/ECONOMY-FINDING.md`.
-Suite number: 1255 tests in this repo is the real one.
+Suite number: 1261 tests in this repo is the real one.
 A green suite in another clone may not match; run `python3 -m unittest discover -s scripts/test` on current `main`.
 
 ## Live in the place at v651
@@ -24,7 +24,7 @@ A green suite in another clone may not match; run `python3 -m unittest discover 
 
 ## Running now
 
-- **v651 correction pass (Master waiting):** camera steady (no per-frame roll/pitch), lean forward and gradual at the clip's numbers (walk 3°, sprint 8°; ease in 0.30 s, out 0.35 s), crater visible from the chase camera on the dark floor. Not saved yet.
+- **Feel pass (running now; Master waiting):** heavier wind around the whole body, speed push on the burst, smaller landing mark with chunks at the sides, bigger sprint arm swing. The v651 correction (steady camera, forward lean 3°/8°, visible crater) is the gate. Not saved yet.
 
 ## Built, waiting for the place
 
@@ -32,8 +32,13 @@ A green suite in another clone may not match; run `python3 -m unittest discover 
 
 ## Specs ready for the next pass
 
-- Double-jump move (`plans/DOUBLE-JUMP-MOVE.md`): 6-frame 65° hip tuck over the air-jump, cancels on landing, no camera write; proof frame at the peak with `HG_Jumps == 2` and normal pose after landing.
-- Sprint wind (`plans/SPRINT-WIND.md`): 10 side streaks from 2 emitters (2 draw calls) + one whoosh on the sprint rising edge, gone under 0.5 s; proof frame at ~0.1 s with `HG_StreakCount == 10` and 0 live particles at 0.6 s.
+The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
+
+- Restore v650 (`plans/RESTORE-V650.md`): Boofy's HUD, Shop and Outfitters work back in before any other save.
+- Footsteps (`plans/FOOTSTEPS.md`): clip-clop on hard ground, grass unchanged, sound on the foot-contact frames.
+- Stamina (`plans/STAMINA.md`): 4 x 48 px bar beside the player, 8.0 s sprint, 6.0 s refill, forced walk until full.
+- Pickaxe combo (`plans/PICKAXE-VFX-BUILD.md`): three strikes, slower and heavier, loop, plus the `VillageSnipeHud` label clamp.
+- First 30 seconds and first reward (`plans/FIRST-30-SECONDS.md`, `plans/FIRST-REWARD.md`): the pass that was cut short.
 
 ## Known reds (expected)
 
