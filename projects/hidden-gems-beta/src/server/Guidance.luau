@@ -1,6 +1,6 @@
 --!nonstrict
 -- ServerScriptService/BetaServer/Guidance
--- The guidance and quest layer. One tracked quest at a time, the five-step opening chain, the
+-- The guidance and quest layer. One tracked quest at a time, the opening chain, the
 -- exact spot each step wants, the four quest givers and three timed field objectives.
 -- The server owns every count. The client only draws what this module publishes on the player.
 -- Nothing here gates the mine, the seams, the Deep Well or the girls.
@@ -12,12 +12,12 @@ local Guidance = {}
 local DUST_ATTR = "DW_Shards"
 local PULL_ATTR = "DW_Pulls"
 
--- The opening chain: five steps, in this order, and no way to skip one.
+-- The opening chain, in this order, and no way to skip one.
 local STEPS = {
 	{
 		key = "first_seam",
 		title = "BREAK THE GLOWING ROCK",
-		line = "It glows by the spawn. Swing 3 times.",
+		line = "Swing the glowing rock three times.",
 		goal = 1,
 		reward = 250,
 		glimmer = 20,
@@ -26,9 +26,31 @@ local STEPS = {
 		spot = "starter",
 	},
 	{
+		key = "take_core",
+		title = "TAKE THE CORE",
+		line = "Tap TAKE on the floating core.",
+		goal = 1,
+		reward = 0,
+		rewardText = "+1 core",
+		beam = "",
+		where = "THE CORE",
+		spot = "core",
+	},
+	{
+		key = "cut_core",
+		title = "CUT THE CORE",
+		line = "Hold CUT at the town bench.",
+		goal = 1,
+		reward = 0,
+		rewardText = "+12 Shards",
+		beam = "",
+		where = "THE CUTTING BENCH",
+		spot = "bench",
+	},
+	{
 		key = "buy_pick",
 		title = "BUY THE STONE PICKAXE",
-		line = "Tap SHOP. Buy the Stone Pickaxe.",
+		line = "Buy the Stone Pickaxe in SHOP.",
 		goal = 1,
 		reward = 25,
 		beam = "",
@@ -38,7 +60,7 @@ local STEPS = {
 	{
 		key = "five_seams",
 		title = "BREAK FIVE SEAMS",
-		line = "Any seam counts. Timber is the shallow tier.",
+		line = "Break one real seam with it.",
 		goal = 5,
 		reward = 15,
 		beam = "mine",
@@ -77,6 +99,8 @@ local DAILY = {
 local SPAWN = Vector3.new(4000, 0, 812)
 local DARK_SPOT = Vector3.new(4360, -73, 1010)
 local WELL_SPOT = Vector3.new(4240, 6, 800)
+local CORE_SPOT = Vector3.new(4006, 2.5, 813.2)
+local BENCH_SPOT = Vector3.new(4148, 5.4, 764)
 
 local state = {}   -- player -> one record of counts and step
 local prompts = {} -- every quest giver's prompt
@@ -120,6 +144,8 @@ local function record(player: Player)
 		accepted = true, -- the first step is already waiting at the spawn
 		awarded = {},
 		breaks = 0,
+		taken = 0,
+		cut = 0,
 		bought = false,
 		dark = 0,
 		earned = 0,
@@ -171,9 +197,34 @@ local function starterSpot(): Vector3
 	return Vector3.new(4006, 2, 812)
 end
 
+local function coreSpot(): Vector3
+	local holder = workspace:FindFirstChild("VillageCavern")
+	local core = holder and holder:FindFirstChild("GemCore")
+	if not core then
+		core = workspace:FindFirstChild("GemCore")
+	end
+	if core and core:IsA("BasePart") then
+		return core.Position
+	end
+	return CORE_SPOT
+end
+
+local function benchSpot(): Vector3
+	local house = workspace:FindFirstChild("HG_CuttingHouse")
+	local bench = house and house:FindFirstChild("Cutting bench")
+	if bench and bench:IsA("BasePart") then
+		return bench.Position
+	end
+	return BENCH_SPOT
+end
+
 local function spotFor(player: Player, step): Vector3
 	if step.spot == "starter" then
 		return starterSpot()
+	elseif step.spot == "core" then
+		return coreSpot()
+	elseif step.spot == "bench" then
+		return benchSpot()
 	elseif step.spot == "dark" then
 		return DARK_SPOT
 	elseif step.spot == "well" then
@@ -184,7 +235,11 @@ end
 
 -- ---------------------------------------------------------------- what the panel says
 local function haveOf(s, step): number
-	if step.key == "first_seam" or step.key == "five_seams" then
+	if step.key == "take_core" then
+		return math.min(s.taken, step.goal)
+	elseif step.key == "cut_core" then
+		return math.min(s.cut, step.goal)
+	elseif step.key == "first_seam" or step.key == "five_seams" then
 		return math.min(s.breaks, step.goal)
 	elseif step.key == "buy_pick" then
 		return math.min(if s.bought then 1 else 0, step.goal)
@@ -230,7 +285,7 @@ local function publish(player: Player)
 		setIf(player, "Q_Title", step.title)
 		setIf(player, "Q_Line", step.line)
 		setIf(player, "Q_Prog", haveOf(s, step) .. " of " .. step.goal)
-		setIf(player, "Q_Reward", "+" .. step.reward .. " Shards")
+		setIf(player, "Q_Reward", step.rewardText or ("+" .. step.reward .. " Shards"))
 		setIf(player, "Q_Accepted", s.accepted)
 		setIf(player, "Q_Where", step.where)
 		setIf(player, "Q_Beam", if s.accepted then step.beam else "")
@@ -243,7 +298,7 @@ local function publish(player: Player)
 	else
 		setIf(player, "Q_Title", "FIELD WORK IS OPEN")
 		setIf(player, "Q_Line", "Three tasks, each with its own timer.")
-		setIf(player, "Q_Prog", "5 of 5")
+		setIf(player, "Q_Prog", #STEPS .. " of " .. #STEPS)
 		setIf(player, "Q_Reward", "chain done")
 		setIf(player, "Q_Accepted", true)
 		setIf(player, "Q_Where", "")
@@ -267,10 +322,10 @@ local function reportLine(player: Player): string
 	local step = STEPS[s.step]
 	local head
 	if step then
-		head = string.format("step %d/5 %s %d of %d %s", s.step, step.key, haveOf(s, step), step.goal,
+		head = string.format("step %d/%d %s %d of %d %s", s.step, #STEPS, step.key, haveOf(s, step), step.goal,
 			if s.accepted then "accepted" else "offered")
 	else
-		head = "chain finished 5/5"
+		head = "chain finished " .. #STEPS .. "/" .. #STEPS
 	end
 	local bits = {}
 	for index, task in ipairs(DAILY) do
@@ -292,7 +347,7 @@ local function award(player: Player, s, index: number)
 	end
 	s.awarded[index] = true
 	local well = deepWell()
-	if well then
+	if well and (step.reward or 0) > 0 then
 		local total = well.addDust(player, step.reward)
 		s.lastDust = player:GetAttribute(DUST_ATTR) or s.lastDust
 		print(string.format("[Guide] %s step %d %s paid %d Shards, Shards now %d", player.Name, index, step.key, step.reward, total))
@@ -367,6 +422,32 @@ function Guidance.seamBroke(player: Player, tier: string)
 		slot.have += 1
 	end
 	advance(player)
+end
+
+function Guidance.coreTaken(player: Player)
+	local s = record(player)
+	local step = STEPS[s.step]
+	if not step or step.key ~= "take_core" then
+		return false
+	end
+	s.accepted = true
+	s.taken += 1
+	print(string.format("[Guide] %s took a core, %d of %d", player.Name, math.min(s.taken, step.goal), step.goal))
+	advance(player)
+	return true
+end
+
+function Guidance.coreCut(player: Player)
+	local s = record(player)
+	local step = STEPS[s.step]
+	if not step or step.key ~= "cut_core" then
+		return false
+	end
+	s.accepted = true
+	s.cut += 1
+	print(string.format("[Guide] %s cut a core, %d of %d", player.Name, math.min(s.cut, step.goal), step.goal))
+	advance(player)
+	return true
 end
 
 function Guidance.creatureDown(player: Player)

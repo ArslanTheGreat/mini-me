@@ -618,6 +618,12 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 		local line = string.format("Took %s, %d cores in the bag", tostring(row.label), held)
 		who:SetAttribute("BETA_Toast", line)
 		print(string.format("[Mining] take prompt fired by %s: %s", who.Name, line))
+		pcall(function()
+			local Guidance = sibling("Guidance")
+			if Guidance and type(Guidance.coreTaken) == "function" then
+				Guidance.coreTaken(who)
+			end
+		end)
 		core:Destroy()
 	end)
 
@@ -694,6 +700,13 @@ local function popCore(seam: Model, player: Player, tier: string)
 		end
 	end
 	local core = spawnCore(pivot * CFrame.new(0, 0.5, 1.2), player, tier, forced)
+	-- The starter core keeps only the Take prompt, so the first-minute beat says TAKE.
+	if kind == "tutorial" then
+		local looseCut = core:FindFirstChild("CutPrompt")
+		if looseCut then
+			looseCut:Destroy()
+		end
+	end
 	local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
 	local pop = remotes and remotes:FindFirstChild("CorePop")
 	if pop then

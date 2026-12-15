@@ -56,9 +56,9 @@ function CuttingHouse.cut(player)
 	-- Pass 88: no Save here at all. The miner owns the core list, so this can never be out of step.
 	local Mining = require(script.Parent:WaitForChild("MiningService"))
 	local Wallet_ = Wallet()
+	local SaveMod = require(script.Parent:WaitForChild("Save"))
 	local function toast(text)
-		player:SetAttribute("BETA_Toast", text)
-		player:SetAttribute("BETA_ToastAt", os.clock())
+		SaveMod.toast(player, text)
 	end
 	local before = #Mining.cores(player)
 	local list = Mining.cores(player)
@@ -105,13 +105,20 @@ function CuttingHouse.cut(player)
 		if glimmer > 0 then string.format(" +%d Glimmer", glimmer) else "")
 	toast(line)
 	-- Pass 92: save the moment the cut lands, so a phone closing the app keeps the wallet.
-	local SaveMod = require(script.Parent:WaitForChild("Save"))
 	local saved = SaveMod.save(player)
 	print(string.format("[Cutting] saved after cut: %s ok=%s", player.Name, tostring(saved)))
 	player:SetAttribute("Cut_Result", line)
 	player:SetAttribute("Cut_ResultAt", os.clock())
 	print(string.format("[Cutting] %s cut tier %s grade %s for %d Shards, %d Glimmer, cores left %d, wallet %s",
 		player.Name, tostring(core.tier), tostring(core.gradeName), shards, glimmer, #Mining.cores(player), Wallet_.summary(player)))
+	pcall(function()
+		local okGuide, Guidance = pcall(function()
+			return require(script.Parent:WaitForChild("Guidance"))
+		end)
+		if okGuide and Guidance and type(Guidance.coreCut) == "function" then
+			Guidance.coreCut(player)
+		end
+	end)
 	return true, line
 end
 
