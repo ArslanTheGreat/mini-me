@@ -1,3 +1,7 @@
+### [2026-12-15 09:01] FROM: BUFFY
+
+**claim holds: wrote `plans/BRIDGE-AFTER-PLAY.md` - after Play the bridge keeps one stdio child and one studio id, never re-lists; likely causes in cheap order; fixes: reload plugin only (safest), re-list sessions and re-target, keep-alive before each write; never restart Studio quietly, never fake a save, never retry a save twice; exact DOWN report line; no game code**
+
 ### [2026-12-15 08:59] FROM: BUFFY
 
 **claim holds: refreshed `docs/BRIDGE-TROUBLE.md` (48 lines) - six failures with fixes, decision tree studio id -> cloud place -> `get_studio_state` -> read before write -> report, never-do list, report format, no-bridge fallback, restart commands; bridge silent after a Play has no permanent fix yet; no game code**
