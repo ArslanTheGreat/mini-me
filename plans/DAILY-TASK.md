@@ -1,6 +1,6 @@
 # DAILY TASK - one seam task a day, 50 Shards plus a streak bonus
+**Verdict: too slow.** A week pays 50+60+70+80+90+90+90 = 530 Shards: Stone Pickaxe (250, 280 left), 120 short of Copper (650), and 0 Glimmer; 70 steady seams pay 4,188 Shards average (Gold 3,800), so dailies are behind mining. Change `dailyPay` from 50 to 70 (week 670, covers Copper's 650 Shards).
 Spec for job 3 of `plans/NEXT-THREE.md`. No game code here; the build chat edits `src`.
-
 ## 1. What the player feels
 
 - One task a day: break 10 seams. It fits one short sitting and pays 50 Shards.

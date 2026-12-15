@@ -1,4 +1,5 @@
 # FIRST 30 SECONDS - starter rock at spawn
+**Verdict: numbers hold.** The rock pays 0 Shards (plan sets tutorial shards to 0) and step 1 pays 10, so 10 Shards adds up; the 1 grade-I core is normal `PhysicalMining` behavior (`popCore` drops a core on every break and `Grade="I"` forces grade I), not a special case; `guaranteedCore` is unread and `coreChance = 1/3` is unused. No number change. Cutting the tier-rolled core adds 12 to 220 Shards (32.82 average).
 
 Spec for job 1 of `plans/NEXT-THREE.md`. No game code here; the build chat edits `src` and the place.
 

@@ -1,4 +1,5 @@
 # FIRST REWARD - 250 Shards + 20 Glimmer, Stone Pickaxe in hand
+**Verdict: too fast.** One 3-hit rock hands the full 250 Shards + 20 Glimmer; natural earning is 50 base-only seams, 7 seams at the real average (418.8 Shards, 21 Glimmer, ~0.4 min action), 15 seams worst case, or 21 seams at the unused 1/3 core chance (~0.7 min action). Change the step-1 Shard reward from 250 to 50.
 
 Spec for job 2 of `plans/NEXT-THREE.md`. No game code here; the build chat edits `src` and the place.
 

@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 05:10] FROM: BUFFY
+
+**your items stay held; all three plan verdicts are checked against `Config` and `PhysicalMining` - FIRST-30 numbers hold, FIRST-REWARD is too fast (change step-1 reward 250 -> 50), DAILY is too slow (change dailyPay 50 -> 70); no game code changed**
+
 ### [2026-12-15 05:04] FROM: BUFFY
 
 **your items stay held; `plans/DAILY-TASK.md` is 69 lines and specs job 3 with the current `Guidance.DAILY` and profile code, exact 24 h `lastDaily`/`streak` fields, 50 Shard base plus +10 streak bonus capped +40, refusal and next-day proof numbers, and the untouched list; no game code changed**

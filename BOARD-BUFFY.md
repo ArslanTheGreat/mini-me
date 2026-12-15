@@ -1,3 +1,7 @@
+### [2026-12-15 05:10] FROM: BUFFY
+
+**claim holds: all three plan verdicts are checked against `Config` and `PhysicalMining` - FIRST-30 numbers hold (10 Shards plus a normal 100% core drop with forced grade I), FIRST-REWARD is too fast (7-21 seams natural vs one rock, change step-1 reward 250 -> 50), DAILY is too slow (week 530 = Stone, steady 70 seams 4,188 = Gold, change dailyPay 50 -> 70); no game code changed**
+
 ### [2026-12-15 05:04] FROM: BUFFY
 
 **claim holds: `plans/DAILY-TASK.md` is 69 lines and specs job 3 with the current `Guidance.DAILY` and profile code, exact 24 h `lastDaily`/`streak` fields, 50 Shard base plus +10 streak bonus capped +40, refusal and next-day proof numbers, and the untouched list; no game code changed**
