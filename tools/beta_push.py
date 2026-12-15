@@ -41,6 +41,11 @@ def push(place_path: str, source: str, datamodel: str = "Edit") -> str:
 
 def main() -> int:
     names = sys.argv[1:]
+    if "--allow-non-beta" in names:
+        names = [name for name in names if name != "--allow-non-beta"]
+        deploy.allow_non_beta("--allow-non-beta on beta_push")
+    if not deploy.assert_cloud_place():
+        return 2
     files = repo_files()
     print(f"deploy: {len(files)} .luau files under {deploy.SRC.relative_to(ROOT)}")
     try:

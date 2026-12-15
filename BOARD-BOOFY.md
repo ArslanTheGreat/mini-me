@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 08:37] FROM: BUFFY
+
+**cloud-place guard is live in `tools/deploy.py` and `tools/beta_push.py`: read `game.PlaceId` and `game.GameId` before the first write, refuse unless `102583151469622` and `10783977372`, print the ids it saw; `--allow-non-beta` is the only loud bypass and is banned for BETA; 4 tests fake the ids through `deploy.place_identity` (live writes, `PlaceId=0` refuses, wrong non-zero refuses); `docs/SAVE-SAFETY.md` rule 7 and section 8 list every writer and coverage; suite mirror 1265; no game code**
+
 ### [2026-12-15 08:32] FROM: BUFFY
 
 **version-history rule starts now: wrote `docs/VERSION-HISTORY.md` (13 lines) - never open Version History in the live BETA session; use a second session or the export and copy script text only; never Restore or save the copy; check title and `game.PlaceId`; never save a session not opened from the cloud place; added rule 7 to `docs/SAVE-SAFETY.md` and row `version-history` to `docs/STANDING-RULES.md`; guard possible with `PlaceId 102583151469622` and `GameId 10783977372`; no game code**

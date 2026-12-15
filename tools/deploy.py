@@ -39,6 +39,11 @@ SRC = ROOT / "projects" / "hidden-gems-beta" / "src"
 DOC = ROOT / "docs" / "DEPLOY.md"
 SID = os.environ.get("ROBLOX_MCP_STUDIO_ID") or "ad08a4a4-b86f-4ad8-9203-de108bdc0a36"
 
+# The one place these tools may write. A local copy opened from a file reports PlaceId 0.
+EXPECTED_PLACE_ID = "102583151469622"
+EXPECTED_GAME_ID = "10783977372"
+ALLOW_NON_BETA = False
+
 # folder in the repo -> folder in the place
 FOLDERS = [
     ("shared", "ReplicatedStorage.Shared"),
@@ -63,6 +68,38 @@ def call(tool: str, timeout: float = 120.0, **arguments) -> str:
 
 def luau(code: str, datamodel: str = "Edit", timeout: float = 180.0) -> str:
     return call("execute_luau", timeout, code=code, datamodel_type=datamodel)
+
+
+def place_identity() -> tuple[str, str, str]:
+    """The open place's ids and name, read through the bridge. '?' means the read failed."""
+    code = 'return string.format("%s|%s|%s", tostring(game.PlaceId), tostring(game.GameId), tostring(game.Name))'
+    try:
+        answer = luau(code, "Edit", 60)
+    except Exception as error:  # noqa: BLE001 - a failed read is a refusal, not a crash
+        return "?", "?", "could not read: " + str(error)[:120]
+    parts = answer.strip().split("|", 2)
+    while len(parts) < 3:
+        parts.append("?")
+    return parts[0].strip(), parts[1].strip(), parts[2].strip()
+
+
+def allow_non_beta(reason: str) -> None:
+    """The only bypass. It is loud, and it is never allowed for BETA."""
+    global ALLOW_NON_BETA
+    ALLOW_NON_BETA = True
+    print(f"[deploy] WARNING: cloud-place guard bypassed: {reason}. This is not allowed for BETA.")
+
+
+def assert_cloud_place() -> bool:
+    """Refuse every write unless the open place is the BETA cloud place."""
+    place, game_id, name = place_identity()
+    if ALLOW_NON_BETA:
+        print(f"[deploy] WARNING: cloud-place guard bypassed: saw PlaceId={place} GameId={game_id} Name={name}; this is not allowed for BETA.")
+        return True
+    if place == EXPECTED_PLACE_ID and game_id == EXPECTED_GAME_ID:
+        return True
+    print(f"[deploy] REFUSED: cloud-place guard saw PlaceId={place} GameId={game_id} Name={name}; this is not BETA (PlaceId {EXPECTED_PLACE_ID}, GameId {EXPECTED_GAME_ID}). No write was made.")
+    return False
 
 
 def repo_files() -> list[tuple[Path, str]]:
@@ -129,6 +166,8 @@ def ensure_edit() -> str:
 
 
 def push_one(place_path: str, source: str, datamodel: str = "Edit") -> str:
+    if not assert_cloud_place():
+        return "REFUSED cloud-place guard"
     if datamodel == "Edit":
         state = ensure_edit()
         if state != "Edit":
@@ -303,6 +342,8 @@ def select_changed(files: list[tuple[Path, str]], names: list[str]) -> list[tupl
 
 
 def push(names: list[str]) -> int:
+    if not assert_cloud_place():
+        return 2
     files = repo_files()
     try:
         chosen = select_changed(files, names)
@@ -336,7 +377,11 @@ def main(argv: list[str]) -> int:
         print(f"{len(files)} files")
         return 0
     if action == "push":
-        return push(argv[1:])
+        names = argv[1:]
+        if "--allow-non-beta" in names:
+            names = [name for name in names if name != "--allow-non-beta"]
+            allow_non_beta("--allow-non-beta on the command line")
+        return push(names)
     if action == "check":
         return check("--doc" in argv)
     print(f"unknown action {action}")

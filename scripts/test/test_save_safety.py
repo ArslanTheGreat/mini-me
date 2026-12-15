@@ -58,7 +58,8 @@ class PushOnlyChangedTest(unittest.TestCase):
             calls.append((place_path, source))
             return "OK"
 
-        with mock.patch.object(deploy, "push_one", side_effect=fake_push):
+        with mock.patch.object(deploy, "push_one", side_effect=fake_push), \
+                mock.patch.object(deploy, "assert_cloud_place", return_value=True):
             out = io.StringIO()
             with redirect_stdout(out):
                 code = deploy.push([])
@@ -90,7 +91,8 @@ class PushOnlyChangedTest(unittest.TestCase):
             calls.append((place_path, source))
             return "OK"
 
-        with mock.patch.object(beta_push, "push_one", side_effect=fake_push):
+        with mock.patch.object(beta_push, "push_one", side_effect=fake_push), \
+                mock.patch.object(deploy, "assert_cloud_place", return_value=True):
             with mock.patch.object(sys, "argv", ["beta_push.py"]):
                 with redirect_stdout(io.StringIO()):
                     code = beta_push.main()
@@ -110,6 +112,53 @@ class PushOnlyChangedTest(unittest.TestCase):
                 [place for place, _source in calls],
             )
             self.assertEqual(2, len(calls), "beta_push must write only the two named files")
+
+        with mock.patch.object(deploy, "assert_cloud_place", return_value=False), \
+                mock.patch.object(beta_push, "push_one") as write:
+            with mock.patch.object(sys, "argv", ["beta_push.py", "shared/Config.luau"]):
+                with redirect_stdout(io.StringIO()):
+                    code = beta_push.main()
+            self.assertEqual(2, code)
+            write.assert_not_called()
+
+
+class CloudPlaceGuardTest(unittest.TestCase):
+    def test_live_ids_write(self) -> None:
+        writes: list[str] = []
+
+        def fake_luau(code: str, datamodel: str = "Edit", timeout: float = 180.0) -> str:
+            writes.append(code)
+            return "OK ReplicatedStorage.Shared.Config 1 lines"
+
+        with mock.patch.object(deploy, "place_identity",
+                               return_value=(deploy.EXPECTED_PLACE_ID, deploy.EXPECTED_GAME_ID, "BETA")), \
+                mock.patch.object(deploy, "ensure_edit", return_value="Edit"), \
+                mock.patch.object(deploy, "luau", side_effect=fake_luau):
+            answer = deploy.push_one("ReplicatedStorage.Shared.Config", "return {}")
+        self.assertTrue(answer.startswith("OK"))
+        self.assertEqual(1, len(writes), "the live ids must allow exactly one write")
+
+    def test_place_id_zero_refuses_and_writes_nothing(self) -> None:
+        with mock.patch.object(deploy, "place_identity", return_value=("0", "0", "place")), \
+                mock.patch.object(deploy, "luau") as write:
+            answer = deploy.push_one("ReplicatedStorage.Shared.Config", "return {}")
+        self.assertTrue(answer.startswith("REFUSED"))
+        write.assert_not_called()
+
+    def test_wrong_non_zero_place_id_refuses_and_writes_nothing(self) -> None:
+        with mock.patch.object(deploy, "place_identity",
+                               return_value=("123456789", deploy.EXPECTED_GAME_ID, "other")), \
+                mock.patch.object(deploy, "luau") as write:
+            answer = deploy.push_one("ReplicatedStorage.Shared.Config", "return {}")
+        self.assertTrue(answer.startswith("REFUSED"))
+        write.assert_not_called()
+
+    def test_push_refuses_before_any_file_is_selected(self) -> None:
+        with mock.patch.object(deploy, "assert_cloud_place", return_value=False), \
+                mock.patch.object(deploy, "push_one") as write:
+            code = deploy.push(["shared/Config.luau"])
+        self.assertEqual(2, code)
+        write.assert_not_called()
 
 
 class PlaceOnlyGuardTest(unittest.TestCase):

@@ -168,5 +168,25 @@ Clicking through it can put an old copy into the open place, so the session show
 next save writes it back. Open an old version in a second Studio session or read it from the place
 export, and copy script text only. Never press Restore and never save that copy. If a window looks
 old, check the title and `game.PlaceId`; close a local copy without saving and reopen the cloud
-place. Never save a session you did not open from the cloud place this session. Full rule:
-`docs/VERSION-HISTORY.md`.
+place. Never save a session you did not open from the cloud place this session. The guard cannot read the
+window title, so a copy that keeps the cloud ids still passes; the title check stays manual. Full
+rule: `docs/VERSION-HISTORY.md`.
+
+## 8. What can write the place, and what the guard covers
+
+`tools/deploy.py` and `tools/beta_push.py` read `game.PlaceId` and `game.GameId` before the first
+write and refuse unless they are `102583151469622` and `10783977372`. The only bypass is the named
+`--allow-non-beta` flag, which prints a loud line; it may not be used for BETA.
+
+| tool | can it change the place? | guard |
+| --- | --- | --- |
+| `tools/deploy.py push` | yes, writes `Source` | covered before the first file |
+| `tools/beta_push.py` | yes, writes `Source` | covered in `main` and in `push_one` |
+| `tools/p142.py`, `p139push.py`, `p140push.py`, `p141.py`, `p146.py`, `p147.py`, `p148.py`, `p154.py` | yes, through `beta_push.push`; some also create modules through the raw bridge | the `push` step is covered; the create step is not, so do not run them on a local copy |
+| `tools/p160_proof.py`, `tools/juice_shots.py` | yes, create temporary modules or parts, then push sources | the `push` step is covered; the direct `beta_bridge.text` step is not. Proof only, never save |
+| `tools/beta_bridge.py` | yes, `luau` can write and `save` can save | not covered: it is the raw bridge. Use only after the manual title and id check |
+| `tools/p146proof2.luau`, `tools/p146standin.luau`, `tools/probe/*.luau` | yes, when run through the bridge; they create or destroy parts | not covered: raw Luau. Proof only |
+| `scripts/place_scripts.py` | no: reads an export and writes local files | no guard needed |
+| `scripts/src_sync.py` | no: writes repo files only | no guard needed |
+| `scripts/place_snapshot.py take` | no: reads a local JSON and writes a local snapshot | no guard needed |
+| `tools/p142_parts_export.py`, `tools/place_manifest.py` | no: read the place and write local JSON | no guard needed |
