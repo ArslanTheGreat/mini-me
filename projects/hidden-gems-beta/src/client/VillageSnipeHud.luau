@@ -1,3 +1,5 @@
+local H = require(game.ReplicatedStorage.Shared.HudLayout)
+local Notices = require(script.Parent.HudNotices)
 -- Snipe-For-Animals HUD for the Hidden Gems mine.
 -- Reads real seams from workspace.BETA_Nodes and the real pick from BETA_Pick.
 -- Draws every icon from frames: no letters, no uploaded images. Never writes to the server.
@@ -25,7 +27,7 @@ local ROMAN = { "I", "II", "III", "IV", "V" }
 local gui = Instance.new("ScreenGui")
 gui.Name = "SnipeHud"
 gui.ResetOnSpawn = false
-gui.IgnoreGuiInset = false
+gui.IgnoreGuiInset = true
 gui.Parent = playerGui
 
 local function corner(parent, radius)
@@ -59,7 +61,7 @@ end
 local function icon(parent, kind, tint)
 	local holder = Instance.new("Frame")
 	holder.Name = "Icon"
-	holder.Size = UDim2.fromOffset(26, 26)
+	holder.Size = UDim2.fromOffset(H.ButtonIcon,H.ButtonIcon)
 	holder.BackgroundTransparency = 1
 	holder.Parent = parent
 	local black = Color3.fromRGB(10, 10, 12)
@@ -79,11 +81,11 @@ local function icon(parent, kind, tint)
 		box(holder, "Head", UDim2.fromOffset(11, 11), UDim2.fromOffset(7, 2), tint, 100, black)
 		box(holder, "Left", UDim2.fromOffset(10, 10), UDim2.fromOffset(2, 14), tint, 100, black)
 		box(holder, "Right", UDim2.fromOffset(10, 10), UDim2.fromOffset(14, 14), tint, 100, black)
-	elseif kind == "MAP" then
-		box(holder, "Sheet", UDim2.fromOffset(24, 18), UDim2.fromOffset(1, 4), tint, 2, black)
-		box(holder, "Fold A", UDim2.fromOffset(1, 18), UDim2.fromOffset(8, 4), Color3.fromRGB(20, 20, 24), nil, nil).BackgroundTransparency = 0.55
-		box(holder, "Fold B", UDim2.fromOffset(1, 18), UDim2.fromOffset(16, 4), Color3.fromRGB(20, 20, 24), nil, nil).BackgroundTransparency = 0.55
-		box(holder, "Pin", UDim2.fromOffset(5, 5), UDim2.fromOffset(10, 9), Color3.fromRGB(255, 250, 240), 100, nil)
+	elseif kind == "RIDE" then
+		box(holder, "Wheel B", UDim2.fromOffset(11, 11), UDim2.fromOffset(13, 13), tint, 100, black)
+		box(holder, "Wheel A", UDim2.fromOffset(11, 11), UDim2.fromOffset(2, 13), tint, 100, black)
+		box(holder, "Frame", UDim2.fromOffset(16, 3), UDim2.fromOffset(5, 12), tint, 1, black)
+		box(holder, "Bar", UDim2.fromOffset(9, 3), UDim2.fromOffset(14, 4), tint, 1, black)
 	elseif kind == "SHOP" then
 		box(holder, "Awning", UDim2.fromOffset(26, 7), UDim2.fromOffset(0, 3), tint, 2, black)
 		box(holder, "Body", UDim2.fromOffset(20, 14), UDim2.fromOffset(3, 10), Color3.new(
@@ -111,58 +113,39 @@ end
 -- 1. TOP BAR: NEXT: <zone> x/y and the pickaxe chip
 local top = Instance.new("Frame")
 top.Name = "TopBar"
-top.Size = UDim2.fromOffset(100, 52)
-top.Position = UDim2.fromOffset(12, 12)
 top.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
-top.BackgroundTransparency = 0.12
+top.BackgroundTransparency = 0
 top.Parent = gui
 corner(top, 12)
-stroke(top, 3, Color3.fromRGB(0, 0, 0))
+
 
 local nextLabel = Instance.new("TextLabel")
 nextLabel.Name = "Next"
 nextLabel.BackgroundTransparency = 1
-nextLabel.Position = UDim2.fromOffset(16, 0)
-nextLabel.Size = UDim2.new(1, -160, 1, 0)
+nextLabel.Position = UDim2.fromOffset(H.Edge,0)
+nextLabel.Size = UDim2.new(1,-2*H.Edge,1,0)
 nextLabel.Font = Enum.Font.BuilderSansBold
-nextLabel.TextSize = 26
-nextLabel.TextXAlignment = Enum.TextXAlignment.Left
+nextLabel.TextSize = H.Font
+-- Pass 200: the strip is the top centre item, one line, and it cuts its own text rather than
+-- running under the corner groups.
+nextLabel.TextXAlignment = Enum.TextXAlignment.Center
+nextLabel.TextWrapped = false
+nextLabel.TextTruncate = Enum.TextTruncate.AtEnd
 nextLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
 nextLabel.Text = "NEXT: TIMBER WORKINGS 0/0"
 nextLabel.Parent = top
 
-local pickChip = Instance.new("Frame")
+local pickChip = Instance.new("TextButton")
 pickChip.Name = "PickaxeChip"
-pickChip.AnchorPoint = Vector2.new(1, 0.5)
-pickChip.Position = UDim2.new(1, -10, 0.5, 0)
-pickChip.Size = UDim2.fromOffset(132, 38)
-pickChip.BackgroundColor3 = Color3.fromRGB(60, 44, 20)
-pickChip.Parent = top
-corner(pickChip, 10)
-stroke(pickChip, 3, Color3.fromRGB(255, 214, 140))
-
-local pickIcon = Instance.new("Frame")
-pickIcon.Name = "PickIcon"
-pickIcon.Size = UDim2.fromOffset(30, 30)
-pickIcon.Position = UDim2.fromOffset(8, 4)
-pickIcon.BackgroundTransparency = 1
-pickIcon.Parent = pickChip
-local pickGrip = box(pickIcon, "Grip", UDim2.fromOffset(4, 24), UDim2.fromOffset(13, 5), Color3.fromRGB(220, 170, 110), 2, Color3.fromRGB(20, 14, 8))
-pickGrip.Rotation = 22
-local pickHead = box(pickIcon, "Head", UDim2.fromOffset(22, 5), UDim2.fromOffset(5, 3), Color3.fromRGB(255, 232, 180), 2, Color3.fromRGB(20, 14, 8))
-pickHead.Rotation = -14
-
-local pickLabel = Instance.new("TextLabel")
-pickLabel.Name = "PickText"
-pickLabel.BackgroundTransparency = 1
-pickLabel.Position = UDim2.fromOffset(46, 0)
-pickLabel.Size = UDim2.new(1, -50, 1, 0)
-pickLabel.Font = Enum.Font.BuilderSansBold
-pickLabel.TextSize = 19
-pickLabel.TextXAlignment = Enum.TextXAlignment.Left
-pickLabel.TextColor3 = Color3.fromRGB(255, 232, 180)
-pickLabel.Text = "PICK I"
-pickLabel.Parent = pickChip
+pickChip.BackgroundColor3 = Color3.fromRGB(60,44,20)
+pickChip.TextColor3 = Color3.fromRGB(255,232,180)
+pickChip.Font = Enum.Font.BuilderSansBold
+pickChip.TextSize = H.Font
+pickChip.Parent = gui
+corner(pickChip,H.MIN_TOUCH/2)
+pickChip.Activated:Connect(function()
+	if _G.HG_openCards then _G.HG_openCards(true) end
+end)
 
 -- 2. BOTTOM ROW: ONE row, sized by shares of the short edge. Pass 123 replaced the fixed 660 px row and
 -- the separate mobile strip that sat on top of it: that pair is what put SHOP over tool 3 and SET over the
@@ -178,24 +161,100 @@ local CLICK = "rbxassetid://6895079853"
 local BUTTONS = HudLayout.BUTTONS
 local buttons = {}
 
-local function placeRow()
-	local vp = HudLayout.viewport(gui.AbsoluteSize.X, gui.AbsoluteSize.Y)
-	local bar = HudLayout.bottomBar(vp)
-	local layoutTop = HudLayout.topBar(vp)
-	top.Position = UDim2.fromOffset(layoutTop.x, layoutTop.y)
-	top.Size = UDim2.fromOffset(layoutTop.w, layoutTop.h)
-	row.Position = UDim2.fromOffset(bar.row.x, bar.row.y)
-	row.Size = UDim2.fromOffset(bar.row.w, bar.row.h)
-	for i, btn in ipairs(buttons) do
-		local r = bar.buttons[i]
-		btn.Size = UDim2.fromOffset(r.w, r.h)
-		btn.Position = UDim2.fromOffset(r.x - bar.row.x, 0)
-		-- the shadow sits 2 px right and 3 px down and is 4 px larger, so it reads under the plate only
-		local shadow = row:FindFirstChild("Shadow " .. btn.Name)
-		if shadow then
-			shadow.Size = UDim2.fromOffset(r.w + 6, r.h + 6)
-			shadow.Position = UDim2.fromOffset(r.x - bar.row.x - 3, 1)
+-- Only replace the visual for actual mining prompts. Roblox still decides
+-- range, visibility, ownership, key bindings and when the hold completes.
+local prompts=game:GetService("ProximityPromptService")
+local input=game:GetService("UserInputService")
+local mine=Instance.new("TextButton")
+mine.Name="MinePrompt"
+mine.Font=Enum.Font.BuilderSansBold
+mine.TextSize=H.Font
+mine.TextColor3=Color3.fromRGB(255,228,164)
+mine.BackgroundColor3=Color3.fromRGB(56,42,22)
+mine.Visible=false
+mine.Parent=gui
+corner(mine,H.Radius)
+
+local selected,changed,press,held
+local function finish()
+	local prompt=held
+	press,held=nil,nil
+	if prompt and prompt.Parent then prompt:InputHoldEnd() end
+end
+local function refreshMine()
+	local show=selected~=nil and selected.Parent~=nil and not playerGui:GetAttribute("EdgeMenu")
+	if show then
+		local object=selected.ObjectText:gsub("^Node ","")
+		local tier,index=object:match("^(T%d+)%s*(%d+)$")
+		local name=if tier then tier.."-"..index else object:match("^%S+") or ""
+		local remaining=selected.ActionText:match("%d+")
+		local action=if remaining then "Mine "..remaining else selected.ActionText
+		local key=if input.TouchEnabled then "" else selected.KeyboardKeyCode.Name.." "
+		local caption=key..action
+		local maxWidth=H.MineWidth-H.Edge
+		local function fits(t)
+			return game.TextService:GetTextSize(t,H.Font,mine.Font,Vector2.new(math.huge,math.huge)).X<=maxWidth
 		end
+		if not fits(caption) then caption=action end
+		if not fits(name) then name="Ore" end
+		mine.Text=name.."\n"..caption
+	else
+		finish()
+	end
+	mine.Visible=show
+	playerGui:SetAttribute("MineShown",show)
+end
+local function selectPrompt(prompt)
+	finish()
+	if changed then changed:Disconnect() changed=nil end
+	selected=prompt
+	if selected then changed=selected:GetPropertyChangedSignal("ActionText"):Connect(refreshMine) end
+	refreshMine()
+end
+local function isOre(v)
+	return v:IsA("ProximityPrompt") and v.Parent
+		and (v.ObjectText:match("^Node ") or v.Parent.Name:match("^Node_") or v.Parent.Name:match("^Seam_"))
+		and (v.ActionText:match("^Mine") or v.ActionText=="Spent")
+end
+local function styleOre(v)
+	if isOre(v) then v.Style=Enum.ProximityPromptStyle.Custom end
+end
+prompts.PromptShown:Connect(function(prompt)
+	if isOre(prompt) then
+		styleOre(prompt)
+		selectPrompt(prompt)
+	end
+end)
+prompts.PromptHidden:Connect(function(prompt)
+	if prompt==selected then selectPrompt(nil) end
+end)
+workspace.DescendantAdded:Connect(styleOre)
+for _,v in workspace:GetDescendants() do styleOre(v) end
+playerGui:GetAttributeChangedSignal("EdgeMenu"):Connect(refreshMine)
+mine.InputBegan:Connect(function(event)
+	if not selected or held or not mine.Visible or not selected.ClickablePrompt then return end
+	if event.UserInputType==Enum.UserInputType.Touch or event.UserInputType==Enum.UserInputType.MouseButton1 then
+		press,held=event,selected
+		held:InputHoldBegin()
+	end
+end)
+input.InputEnded:Connect(function(event)
+	if event==press or (press and event.UserInputType==Enum.UserInputType.MouseButton1 and press.UserInputType==event.UserInputType) then finish() end
+end)
+input.WindowFocusReleased:Connect(finish)
+
+local currentLayout
+local function placeRow(p)
+	currentLayout=p
+	H.place(mine,p.mine)
+	nextLabel.Size=UDim2.new(1,-2*H.Edge,1,0)
+	H.pinCentre(top,p.top)
+	H.pinRight(pickChip,p.pick,p.w)
+	H.place(row,p.bar.row)
+	for i,btn in buttons do
+		local r=p.bar.buttons[i]
+		btn.Size=UDim2.fromOffset(r.w,r.h)
+		btn.Position=UDim2.fromOffset(r.x-p.bar.row.x,0)
 	end
 end
 
@@ -204,24 +263,10 @@ for i, name in ipairs(BUTTONS) do
 		BAG = Color3.fromRGB(210, 170, 110),
 		GEMS = Color3.fromRGB(140, 235, 200),
 		PARTY = Color3.fromRGB(150, 190, 240),
-		MAP = Color3.fromRGB(220, 215, 170),
+		RIDE = Color3.fromRGB(150, 214, 190),
 		SHOP = Color3.fromRGB(240, 190, 120),
 		SET = Color3.fromRGB(200, 200, 210),
 	})[name] or Color3.fromRGB(200, 200, 210)
-	-- pass 152: a solid plate, a soft shadow under it and a light outline, so a button never melts into the
-	-- paving or the sky. The plate, the corner and the position are the row's own; the row does not move.
-	local shadow = Instance.new("Frame")
-	shadow.Name = "Shadow " .. name
-	shadow.AnchorPoint = Vector2.new(0, 0)
-	shadow.BackgroundColor3 = Color3.fromRGB(6, 7, 9)
-	-- a dark halo, not just a drop shadow: against a bright sky the light outline is only 1.1:1, and this
-	-- halo is about 15:1, so each button keeps a hard edge on bright ground and a light line on dark ground
-	shadow.BackgroundTransparency = 0.25
-	shadow.BorderSizePixel = 0
-	shadow.ZIndex = 1
-	shadow.Parent = row
-	corner(shadow, 12)
-
 	local btn = Instance.new("TextButton")
 	btn.Name = name
 	btn.LayoutOrder = i
@@ -231,24 +276,22 @@ for i, name in ipairs(BUTTONS) do
 	btn.AutoButtonColor = false
 	-- no ZIndex here: the icon frames are built at 1, and a higher button would draw over them
 	btn.Parent = row
-	corner(btn, 12)
-	-- the light outline is the one that survives a bright sky; the shadow does the work on dark ground
-	stroke(btn, 2, Color3.fromRGB(242, 231, 206))
-	local plate = Instance.new("UIGradient")
-	plate.Color = ColorSequence.new(Color3.fromRGB(30, 36, 45), Color3.fromRGB(10, 13, 17))
-	plate.Rotation = 90
-	plate.Parent = btn
+	corner(btn,H.KeyRadius)
+	btn.AutoButtonColor = true
+
 	btn:SetAttribute("Soon", false)
 
 	local holder = Instance.new("Frame")
 	holder.Name = "IconHolder"
-	holder.Size = UDim2.fromOffset(26, 26)
+	holder.Size = UDim2.fromOffset(H.ButtonIcon,H.ButtonIcon)
 	holder.AnchorPoint = Vector2.new(0.5, 0)
-	holder.Position = UDim2.new(0.5, 0, 0, 2)
+	holder.Position = UDim2.new(0.5,0,0,H.IconTop)
 	holder.BackgroundTransparency = 1
 	holder.Parent = btn
 	local drawn = icon(holder, name, tint)
-	drawn.Position = UDim2.fromOffset(0, 0)
+	Instance.new("UIScale",drawn).Scale=H.FaceScale
+	drawn.AnchorPoint=Vector2.new(.5,0)
+	drawn.Position = UDim2.fromScale(.5,0)
 
 	-- docs/CARD-UI-SPEC.md: the count or level is 14 px BuilderSansBold, one line ABOVE the label, never in
 	-- the same line. It is hidden until a button carries one.
@@ -256,10 +299,10 @@ for i, name in ipairs(BUTTONS) do
 	count.Name = "Count"
 	count.BackgroundTransparency = 1
 	count.AnchorPoint = Vector2.new(0.5, 0)
-	count.Position = UDim2.new(0.5, 0, 0, 4)
-	count.Size = UDim2.new(1, -6, 0, 18)
+	count.Position = UDim2.new(.5,0,0,H.BadgeTop)
+	count.Size = UDim2.new(1,-H.LabelPad,0,H.BadgeHeight)
 	count.Font = Enum.Font.BuilderSansExtraBold
-	count.TextSize = 14
+	count.TextSize = H.Font
 	count.TextScaled = false
 	count.TextXAlignment = Enum.TextXAlignment.Center
 	count.TextColor3 = tint
@@ -272,10 +315,10 @@ for i, name in ipairs(BUTTONS) do
 	label.Name = "Label"
 	label.BackgroundTransparency = 1
 	label.AnchorPoint = Vector2.new(0.5, 0)
-	label.Position = UDim2.new(0.5, 0, 1, -15)
-	label.Size = UDim2.new(1, -6, 0, 14)
+	label.Position = UDim2.new(.5,0,1,-H.LabelBottom)
+	label.Size = UDim2.new(1,-H.LabelPad,0,H.Line)
 	label.Font = Enum.Font.BuilderSans
-	label.TextSize = 12
+	label.TextSize = H.Font
 	label.TextScaled = false
 	label.TextTruncate = Enum.TextTruncate.AtEnd
 	-- pass 152: the label is paper, not the tint: 13:1 on the plate instead of about 5:1
@@ -289,10 +332,10 @@ for i, name in ipairs(BUTTONS) do
 	soon.Name = "Soon"
 	soon.BackgroundTransparency = 1
 	soon.AnchorPoint = Vector2.new(0.5, 0)
-	soon.Position = UDim2.new(0.5, 0, 0, 5)
-	soon.Size = UDim2.new(1, -6, 0, 18)
+	soon.Position = UDim2.new(.5,0,0,H.BadgeTop)
+	soon.Size = UDim2.new(1,-H.LabelPad,0,H.BadgeHeight)
 	soon.Font = Enum.Font.BuilderSansExtraBold
-	soon.TextSize = 14
+	soon.TextSize = H.Font
 	soon.TextScaled = false
 	soon.TextXAlignment = Enum.TextXAlignment.Center
 	soon.TextColor3 = Color3.fromRGB(201, 194, 180)
@@ -319,17 +362,6 @@ for i, name in ipairs(BUTTONS) do
 		holder.Visible = n <= 0 and btn:GetAttribute("Soon") ~= true
 	end)
 
-	local scale = Instance.new("UIScale")
-	scale.Parent = btn
-
-	local function tweenTo(target)
-		TweenService:Create(scale, TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = target }):Play()
-	end
-
-	btn.MouseEnter:Connect(function() tweenTo(1.06) end)
-	btn.MouseLeave:Connect(function() tweenTo(1) end)
-	btn.MouseButton1Down:Connect(function() tweenTo(0.94) end)
-	btn.MouseButton1Up:Connect(function() tweenTo(1.06) end)
 	btn.Activated:Connect(function()
 		local sound = Instance.new("Sound")
 		sound.SoundId = CLICK
@@ -341,7 +373,27 @@ for i, name in ipairs(BUTTONS) do
 	buttons[i] = btn
 end
 
-placeRow()
+-- Roblox draws and places its own jump button on a phone. We must not touch it.
+local function jumpLayout()
+	local plan=H.plan(H.viewport(gui.AbsoluteSize.X,gui.AbsoluteSize.Y))
+	local touch=playerGui:FindFirstChild("TouchGui")
+-- Position just the idle thumbstick artwork. Roblox still handles drag input.
+	for _,name in {"ThumbstickStart","ThumbstickEnd"} do
+		local art=touch and touch:FindFirstChild(name,true)
+		if art and art.Parent and art.Position.Y.Scale==1 then
+			local r=plan.stick
+			local origin=gui.AbsolutePosition-art.Parent.AbsolutePosition
+			local side=if name=="ThumbstickStart" then r.w else r.w*H.StickRatio
+			art.Size=UDim2.fromOffset(side,side)
+			art.Position=UDim2.new(0,origin.X+r.x+r.w/2,1,origin.Y+r.y+r.h/2-art.Parent.AbsoluteSize.Y)
+		end
+	end
+end
+H.bind(gui,function(p) placeRow(p) task.defer(jumpLayout) end)
+playerGui.DescendantAdded:Connect(function(v)
+	if v.Name=="JumpButton" or v.Name=="ThumbstickEnd" then task.defer(jumpLayout) end
+end)
+jumpLayout()
 
 -- 3. SPOT MODE: header, real seam tags, TOO FAR
 local spot = Instance.new("TextLabel")
@@ -377,7 +429,7 @@ corner(far, 10)
 stroke(far, 3, Color3.fromRGB(0, 0, 0))
 
 -- the rects the tags must dodge, rebuilt whenever the viewport changes
-local panelRects = { top = HudLayout.topBar(HudLayout.viewport(1, 1)), banner = {}, hint = {}, cards = {} }
+local panelRects = {}
 
 local tagHolder = Instance.new("Frame")
 tagHolder.Name = "Tags"
@@ -393,12 +445,12 @@ local function tagFor(index)
 	if tags[index] then return tags[index] end
 	local tag = Instance.new("Frame")
 	tag.Name = "Tag" .. index
-	tag.Size = UDim2.fromOffset(14, 14)
+	tag.Size = UDim2.fromOffset(H.TagSize,H.TagSize)
 	tag.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	tag.Visible = false
 	tag.Parent = tagHolder
 	corner(tag, 100)
-	stroke(tag, 2, Color3.fromRGB(20, 22, 28))
+	stroke(tag, H.Outline, Color3.fromRGB(20, 22, 28))
 	tags[index] = tag
 	return tag
 end
@@ -449,7 +501,7 @@ RunService.RenderStepped:Connect(function()
 		end
 	end
 			-- A zone with no seam yet read 0/0 on every map. Fall back to the first zone that does have seams,
-		-- and show the name alone when there is nothing to count: a goal counter must count or not be shown.
+			-- and show the name alone when there is nothing to count: a goal counter must count or not be shown.
 		if total == 0 then
 			for _, m in ipairs(seamList) do
 				local tier = m:GetAttribute("Tier") or m:GetAttribute("tier")
@@ -480,7 +532,7 @@ RunService.RenderStepped:Connect(function()
 
 	local pick = player:GetAttribute("BETA_Pick")
 	if type(pick) ~= "number" then pick = 1 end
-	pickLabel.Text = "PICK " .. (ROMAN[math.clamp(pick, 1, 5)] or "I")
+	pickChip.Text = "PICK " .. (ROMAN[math.clamp(pick, 1, 5)] or "I") .. "\nPARTY"
 
 	local nearestDist = math.huge
 	local shown = 0
@@ -488,18 +540,14 @@ RunService.RenderStepped:Connect(function()
 		local pos = m:GetPivot().Position
 		local d = (pos - origin).Magnitude
 		if d < nearestDist then nearestDist = d end
-		if d <= TAG_RANGE and not m:GetAttribute("Spent") and shown < 10 then
+		if d <= TAG_RANGE and not m:GetAttribute("Spent") and shown < H.TagCount then
 			local screen = camera:WorldToViewportPoint(pos + Vector3.new(0, 3, 0))
 			local tag = tagFor(shown + 1)
 			local tierId = m:GetAttribute("SeamTier") or "timber"
 			local band = BANDS[tierId] or BANDS.timber
-			local vp = HudLayout.viewport(gui.AbsoluteSize.X, gui.AbsoluteSize.Y)
-			local reserved = { panelRects.top, panelRects.banner, panelRects.hint }
-			for _, card in ipairs(panelRects.cards) do
-				table.insert(reserved, card)
-			end
-			local box = if screen.Z > 0 then HudLayout.clampTag(vp, screen.X, screen.Y, 14, 14, reserved) else nil
-			if box then
+			local box=H.tag(currentLayout,shown)
+			if screen.Z>0 and box.x+box.w<=currentLayout.top.x+currentLayout.top.w then
+				tag.Size=UDim2.fromOffset(box.w,box.h)
 				tag.BackgroundColor3 = band.color
 				local s = tag:FindFirstChildOfClass("UIStroke")
 				if s then s.Color = Color3.fromRGB(20, 22, 28) end
@@ -513,33 +561,7 @@ RunService.RenderStepped:Connect(function()
 	end
 	for i = shown + 1, #tags do tags[i].Visible = false end
 
-	spot.Visible = nearestDist <= REACH
-	far.Visible = nearestDist > REACH and nearestDist <= TAG_RANGE
+	local hint = if nearestDist<=REACH then spot.Text elseif nearestDist<=TAG_RANGE then far.Text else nil
+	if panelRects.lastHint~=hint then Notices.push(hint) panelRects.lastHint=hint end
 end)
-
--- 4. one layout at every size: no second row, no narrow-mode switch. placeRow reads the real viewport
--- from HudLayout and puts the banner under the top strip and the hint at its left end.
-local function placeBanner()
-	local vp = HudLayout.viewport(gui.AbsoluteSize.X, gui.AbsoluteSize.Y)
-	local banner = HudLayout.banner(vp)
-	local hint = HudLayout.hint(vp)
-	local topBar = HudLayout.topBar(vp)
-	spot.Position = UDim2.fromOffset(banner.x, banner.y)
-	spot.Size = UDim2.fromOffset(banner.w, banner.h)
-	spot.TextSize = if banner.h < 30 then 18 else 22
-	far.Position = UDim2.fromOffset(hint.x, hint.y)
-	far.Size = UDim2.fromOffset(hint.w, hint.h)
-	panelRects.top = topBar
-	panelRects.banner = banner
-	panelRects.hint = hint
-	nextLabel.TextSize = if topBar.h < 48 then 18 else 26
-end
-
-local function relayout()
-	placeRow()
-	placeBanner()
-end
-gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(relayout)
-relayout()
-
 return "SnipeHud built"
