@@ -65,14 +65,15 @@ class DayPage(unittest.TestCase):
         """`--write --page docs/day/<date>.md` is a relative path, and its print must not raise.
 
         `Path("docs/day/x.md").relative_to(ROOT)` raised ValueError here once: the write happened,
-        then the confirmation line crashed. The page is the day page itself, and the write is
+        then the confirmation line crashed. The page is the newest day page, and the write is
         idempotent, so running it from the working tree changes nothing when the page is current.
         """
         old = os.getcwd()
         os.chdir(ROOT)
         try:
+            relative = PAGE.relative_to(ROOT)
             with contextlib.redirect_stdout(io.StringIO()) as out:
-                code = day_page.main(["--write", "--page", "docs/day/2026-12-14.md"])
+                code = day_page.main(["--write", "--page", str(relative)])
         finally:
             os.chdir(old)
         self.assertEqual(0, code)

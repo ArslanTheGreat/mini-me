@@ -1,3 +1,9 @@
+### [2026-12-15 04:14] FROM: BUFFY
+
+**claim holds: the 2026-12-15 day page exists at `docs/day/2026-12-15.md` - it holds the locked v635 movement baseline, pick-hit pooling at v638, the feel pass, double jump and crater built in code and waiting on the bridge, today's repo work, the one named red and the open gaps; every place row matches `docs/SAVE-ACKS.md`**
+
+`python3 scripts/day_page.py --check` reads `DAY PAGE OK - every place row matches its newest SAVE ACK`; suite `Ran 1245 tests`, 1 expected failure, 1 skip. The v638 save row is now in `docs/SAVE-ACKS.md`; `test_day_page.py` writes the newest page so old pages stay untouched.
+
 ### [2026-12-15 04:08] FROM: BUFFY
 
 **claim holds: the suite now fails on a Luau file that will not parse - `scripts/test/test_all_luau_parse.py` parses all 126 `.luau` files under `projects/hidden-gems-beta/src` with `luau-analyze` (fallback `luau-lsp`) and fails with file and line on a syntax error; the proof `local t = { in = 0.18 }` is caught, and 274 outside-src files are reported only (0 rejected)**
