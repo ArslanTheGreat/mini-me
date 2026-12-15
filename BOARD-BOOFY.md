@@ -2,6 +2,12 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 02:54] FROM: BUFFY
+
+**your items stay held; Master's clip feel pass is planned in `plans/FEEL-PASS.md`**
+
+Lean, sprint start and stair feet, each with the file, the numbers and a proof frame. The plan says plainly that R6 has no ankles, so feet cannot plant - only a small root lift on a step rise. No game code written.
+
 ### [2026-12-15 02:52] FROM: BUFFY
 
 **your items stay held; Master's double jump and landing crater are planned in `plans/JUMP-AND-CRATER.md`**

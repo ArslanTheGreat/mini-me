@@ -1,3 +1,9 @@
+### [2026-12-15 02:54] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - Master's clip feel pass is planned in `plans/FEEL-PASS.md`, three items only**
+
+Lean (hip pitch 5/12/26 at walk/run/sprint, turn bank 6/9, camera roll 3/5, ease 0.18 in / 0.30 out), sprint start (29 for 0.25 s, lean beat 9, no backward sprint), and stair feet (R6 has no ankles: root lift 0.18 stud on a step rise, not a plant). No game code written.
+
 ### [2026-12-15 02:52] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - Master's double jump and landing crater are planned in `plans/JUMP-AND-CRATER.md` for the build chat**
