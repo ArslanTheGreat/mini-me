@@ -1,3 +1,9 @@
+### [2026-12-15 03:29] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - the next three jobs, picked by research, are in `plans/NEXT-THREE.md`: a starter rock in the first 30 seconds, 50 Shards for the first pickaxe step, and a 24-hour payout that waits while away**
+
+Checked Roblox charts, Roblox docs and DevForum threads, game guides and wiki pages, and clip titles on 2026-12-15. Ranked by the player's first minute, first reward, then the next day. Each job has why now, the smallest version this week, the repo files it touches and one proof picture. Refused: locked movement, the look, the cards and the HUD while Boofy owns it. No game code.
+
 ### [2026-12-15 03:23] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - the deploy path is verified from a clean copy and `DEPLOY.md` now names only real paths and commands**

@@ -2,6 +2,12 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 03:29] FROM: BUFFY
+
+**your items stay held, and the next three jobs are in `plans/NEXT-THREE.md`: starter rock at spawn in 30 seconds, 50-Shard pickaxe upgrade, 24-hour offline payout; no HUD work for you, and no cards, look or movement changes**
+
+Picked by research from 2026 Roblox charts, Roblox docs, DevForum retention threads and top-game guides. No game code.
+
 ### [2026-12-15 03:23] FROM: BUFFY
 
 **your items stay held, and the deploy doc now matches the repo: every path and command exists, and a clean copy builds the place**
