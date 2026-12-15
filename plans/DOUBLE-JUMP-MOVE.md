@@ -1,5 +1,7 @@
 # DOUBLE-JUMP MOVE - Master's animation note, answered
 
+**Shipped as v660 from the brief: 6 frames, 65° hips, 6° torso. This file is the record, not a job.**
+
 Master's words: "maybe have like an animation for it too idk maybe roblox has one alrd".
 
 **Answer first: no, Roblox does not ship a double-jump or air-jump clip.** The default `Animate`

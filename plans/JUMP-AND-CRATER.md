@@ -1,5 +1,7 @@
 # JUMP-AND-CRATER - Master's two movement asks, in one pass
 
+> **v666 replaced the crater.** The saved build uses a 5.34-stud indentation ring plus 16 pooled Slate chunks, 8 thrown per landing, all anchored, non-colliding, no query, faded to zero. The old dark disc, pool of 4 and 6-9 stud sizes are pre-v666; do not re-apply them.
+
 | STATUS | detail |
 | --- | --- |
 | **Partly buildable against this repo as it stands; resolve the gaps against the place** | Line check 2026-12-15: `Locomotion.luau` 42, `LocomotionSet.IDS` jump 507765000 and fall 507767968 (lines 55-56), `Landing.luau` 4-10 (facts at 7-9), `Landing.CFG` 34, `Landing.heightFor` 109, `Landing.start` 194 and `Landing.landed` 174 match this repo; `Locomotion.pick` moved here to 79-99, and `PlayerMoves` has `humanoid()` 30-33 and `CharacterAdded` 66. The build chat must resolve against the place: `client/FootDust.luau` and its `Landed` listener are **absent** here (v633 is build-chat only), and `MovePoseRunner.turn`, `walkReverse` and `turnAlign.RigidityEnabled` are **absent** here (v634/v635 are build-chat only). Line numbers below are left as written: the place is the truth, the repo is behind. |
@@ -40,26 +42,18 @@ Build-chat work only. Nothing here is in `src` yet, and the read-only facts come
   change it for the double jump.
 - Print `HG_Jumps` on the character/player so the proof can read the count.
 
-## 2. Landing crater
+## 2. Landing mark (v666)
 
-**Choice: one anchored flat Part with one `Decal` on its top face, non-collidable, from a fixed pool.** On
-the third-person camera a dark cracked disc under the feet reads as a floor impact; a mesh or particle ring
-is not needed at this size.
+**v666 replacement: a 5.34-stud indentation ring plus 16 pooled Slate chunks, 8 thrown per landing, all anchored, non-colliding, no query, faded to zero.** The old dark cracked disc is the pre-v666 record; do not re-apply it.
 
 - **No collision, ever:** `Anchored = true`, `CanCollide = false`, `CanQuery = false`, `CanTouch = false`,
-  `CastShadow = false`, `Massless = true`, `Transparency = 0` on the part and the image on the `Decal`.
+  `CastShadow = false`, `Massless = true`, `Transparency = 0` on the ring and the chunks.
   The mine floor's seam drop is a real hole; this adds no geometry to the physics world, so it cannot make
   that worse.
-- **Cost:** 1 part (12 tris) + 1 `Decal` (2 tris) = 1 extra draw call while visible; decals do not batch
-  ([performance docs](https://create.roblox.com/docs/performance-optimization/improve)). A flat 2-triangle
-  mesh would be cheaper in tris ([devforum](https://devforum.roblox.com/t/meshparts-beams-or-particles-to-replace-huge-quantity-of-decals/2736438))
-  but needs an uploaded mesh and a texture; a `Decal` stretches one image on a face with no upload and no
-  UV work ([textures and decals](https://create.roblox.com/docs/parts/textures-decals)). Pool of **4** parts
-  made once = 4 parts and 4 draw calls at most, ever.
-- **Size and fade:** disc about 6 studs across at 8 studs fall, up to 9 studs at 30+; fade `Decal.Transparency`
-  0 -> 1 over 0.7 s with `TweenService`, then hide the part and return it to the pool - the docs' own decal
-  fade ([Decal](https://create.roblox.com/docs/reference/engine/classes/Decal)). A 1024 px or smaller image,
-  reused by every crater.
+- **Cost (v666):** 1 ring part plus 16 pooled Slate chunks, 8 thrown per landing; 0 new parts after start-up.
+  The old 1 part + 1 `Decal` and pool of 4 are pre-v666.
+- **Size and fade (v666):** 5.34-stud indentation ring; 16 Slate chunks, 8 thrown per landing, faded to zero.
+  The old 6-9 stud disc and Decal fade are pre-v666; do not re-apply them.
 - **Why not the others:** a particle ring is a second emitter beside the dust, does not batch, and from the
   third-person camera reads as smoke, not a floor impact; an actual hole changes collision.
 
@@ -67,35 +61,35 @@ is not needed at this size.
 
 One event: the **local humanoid's `StateChanged` to `Landed`** in `client/FootDust.luau` - the listener that
 already sets the landing puff's size from fall height (capped at 8 studs) and plays the step sound. Give that
-callback a `landed(fallHeight, position, normal)` that drives dust, sound and crater together; no second
+callback a `landed(fallHeight, position, normal)` that drives dust, sound and mark together; no second
 listener. Server-side, `shared/Landing.luau` `Landing.start` watches the same `Landed` state and calls
 `Landing.landed` for tiers and damage; leave that as the authority for health.
 
 - **Threshold: fall height >= 8 studs** (downward speed >= 56 studs/s, `sqrt(2 * 196.2 * 8) = 56.03`). It is
   above the stock jump's 6.4 studs / 50 studs/s, so a normal hop never fires it, and it is exactly the 8-stud
-  cap the dust already carries, so the largest puff and the first crater are the same landing.
-- Crater size scales with height from 8 to 30 studs and stops growing there; dust keeps its own cap at 8.
+  cap the dust already carries, so the largest puff and the first mark are the same landing.
+- The mark is fixed at 5.34 studs (v666); the old 8-30 stud growth is pre-v666. Dust keeps its own cap at 8.
 
 ## 4. Proof steps for the build chat
 
 1. **Top of the second jump:** one frame (`HG_ClipState == "jump"`, `HG_Jumps == 2`) plus a print of
    `HG_Jumps`, `root.Position.Y` and the clip name; the clip is `jump` (507765000), not `idle`.
-2. **Crater landing:** drop from 20 studs (fall speed ~88.6 > heavy 87) and take one frame within 0.2 s of
-   landing: the disc is visible under the feet and `HG_ClipState` is not `jump`.
-3. **Numbers to print:** jump count, fall height (`Landing.heightFor(v)` from the landing speed), crater part
-   count in the workspace (must stay 4 with 1 active), and `Decal.Transparency` mid-fade.
-4. **Small hop:** stock 6.4-stud jump lands with no crater and no part activated.
-5. **Pool wrap:** land 6 times; part count stays 4.
+2. **Landing mark:** drop from 20 studs (fall speed ~88.6 > heavy 87) and take one frame within 0.2 s of
+   landing: the 5.34-stud ring and Slate chunks are visible under the feet and `HG_ClipState` is not `jump`.
+3. **Numbers to print:** jump count, fall height (`Landing.heightFor(v)` from the landing speed), chunk pool
+   count (16, 8 active), and the chunk fade.
+4. **Small hop:** stock 6.4-stud jump lands with no mark and no part activated.
+5. **Pool wrap:** land 6 times; chunk count stays 16, with 8 thrown each time.
 
 ## 5. Risks
 
-- **Slope or stair:** place the disc from a downward raycast hit: `CFrame.lookAt` along the hit normal, lifted
-  0.03 studs off the surface; skip the crater when the normal is more than 35 degrees off vertical (stairs and
+- **Slope or stair:** place the ring from a downward raycast hit: `CFrame.lookAt` along the hit normal, lifted
+  0.03 studs off the surface; skip the mark when the normal is more than 35 degrees off vertical (stairs and
   cliffs get dust only). Never place it at `root.Position.Y - 3` blindly - that clips into rocks and steps.
 - **Small hop:** the 8-stud threshold is the guard; also ignore a landing during the respawn window.
 - **Part pile-up:** the pool is the guard; no `Instance.new` on landing after start-up.
 - **Locked movement:** keep all of it out of `MovePoseRunner.turn`, `walkReverse`,
   `turnAlign.RigidityEnabled` and the walk clip id - `scripts/test/test_backward_walk.py` fails on any of
   those without a baseline edit. The double jump adds no loader and no `WalkSpeed` writer
-  (`test_one_play_driver.py` stays green); the crater adds no collision and no change to `Landing.CFG`.
+  (`test_one_play_driver.py` stays green); the mark adds no collision and no change to `Landing.CFG`.
 - **Mobile:** `JumpRequest` fires for the phone jump button; the 0.2 s debounce stops one tap spending both jumps.

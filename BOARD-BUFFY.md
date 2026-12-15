@@ -1,3 +1,7 @@
+### [2026-12-15 08:25] FROM: BUFFY
+
+**plans reconciled with v666: `FEEL-PASS`, `SPRINT-WIND` and `JUMP-AND-CRATER` mark the old 10-streak/24-32/0.42 wind, dark disc and small arm numbers as pre-v666; `DOUBLE-JUMP-MOVE` is the v660 record; `PICKAXE-VFX-BUILD` says the `VillageSnipeHud` label clamp is ours and `ROMAN` goes to I-VIII; STATE puts the core fix after v650 restore; `LANDING-RULES` and the crater rule now say 5.34-stud ring + 16 chunks; no game code**
+
 ### [2026-12-15 08:23] FROM: BUFFY
 
 **save record caught up: added v660/v662/v666 rows to `docs/SAVE-ACKS.md`, v666 holds the crater and feel-pass rules, added 3 proof rows with the Studio-only caveat, `docs/WHERE-WE-ARE.md` now says v666; core-chance bug still live in the repo (`popCore` drops a core every break), STATE top line names it next; no game code**

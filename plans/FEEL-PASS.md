@@ -1,5 +1,7 @@
 # FEEL-PASS - the three differences in Master's new clips, in one pass
 
+> **v666 saved the feel pass.** The saved build uses 32 wind streaks at 42-58 speed with 0.42-0.58 s life, a +4° FOV push that eases back, and a 23-26° sprint arm overlay. The old 10-streak, 24-32 speed, 0.42 s wind and the "no FOV kick" line below are pre-v666; do not re-apply them.
+
 | STATUS | detail |
 | --- | --- |
 | **Partly buildable against this repo as it stands; resolve the gaps against the place** | Line check 2026-12-15: `MovePose.luau` 39, 64-73, 79, 83, 87, 204-215 and 344-361 match this repo; `PlayerMoves.apply` and `press` moved here to 35-41 and 43-48, the phone stick check to 81-100 (edge test 88-98), and `MovePoseRunner.easeFov` starts at 295. The build chat must resolve against the place: `MovePoseRunner.turn`, `walkReverse` and `turnAlign.RigidityEnabled` are **absent** in this repo (v634/v635 are build-chat only), and `client/MoveFeel.luau` is new. Line numbers below are left as written: the place is the truth, the repo is behind. |
@@ -36,8 +38,7 @@ saved, `docs/BASELINE-MOVEMENT.md` is updated in the same push - nothing here to
   clamped to 14.
 - **Camera lean:** roll only `[est: our tuning, the sheet shows no camera roll]`, max 3 degrees at
   walk and 5 at sprint, into the same turn and a 1.5 degree travel roll, in `client/MoveFeel.luau`;
-  `workspace.CurrentCamera.CFrame * CFrame.Angles(0, 0, rad(roll))` only for the local player. Keep the
-  existing FOV block (`MovePoseRunner.easeFov`, `~296-310`) as is.
+  `workspace.CurrentCamera.CFrame * CFrame.Angles(0, 0, rad(roll))` only for the local player. **v666 replaced the FOV line:** the saved build adds a +4° FOV push that eases back; the old "keep the FOV block as is" is pre-v666.
 - **Ease:** the sheet gives the lean change across `b-8866` `f3`-`f4`; `CLIP-SPEC-v2` reads lean in
   over **0.30 s** (9 frames at 30 fps) and sets lean out over **0.35 s** `[est: our choice]`. Replace
   `EASE.pose = 0.10` (`MovePose.luau:39`) with `{ in = 0.30, out = 0.35 }`. Ease on the hip is applied
@@ -50,10 +51,7 @@ saved, `docs/BASELINE-MOVEMENT.md` is updated in the same push - nothing here to
 - **Where:** `client/PlayerMoves.luau` `apply` (`38-44`) and `press` (`46-50`); the lean beat already
   exists in `MovePose.BEAT` (`shared/MovePose.luau:87`) and `MovePose.step` (`204-215`).
 - **Burst from the clip:** the contact sheet's own text gives the length: `"sprint start effect 0.25s"`,
-  and `CLIP-SPEC-v2` records `"Sprint start effect with foot dust particles"`. Keep the existing 0.25 s
-  forward lean beat (`BEAT.start` 3°) and the foot dust; do not add a speed boost, an FOV kick or a
-  bigger beat angle. The old 26 -> 29 WalkSpeed, +2° FOV and 3 -> 9 beat were our numbers, not the
-  clip's; remove them. The 0.25 s effect leaves the settled speed at 26.
+  and `CLIP-SPEC-v2` records `"Sprint start effect with foot dust particles"`.   Keep the existing 0.25 s forward lean beat (`BEAT.start` 3°) and the foot dust; do not add a speed boost or a bigger beat angle. **v666 replaced the FOV line:** the saved build adds a +4° FOV push that eases back and a 23-26° sprint arm overlay. The old "no FOV kick", +2° FOV and 26 -> 29 WalkSpeed lines are pre-v666; do not re-apply them. The 0.25 s effect leaves the settled speed at 26.
 - **No backward sprint:** in `apply`, sprint holds only if the stick is not pointing back:
   `humanoid.MoveDirection:Dot(camera.CFrame.LookVector) > -0.2`; otherwise walk 18 and `HG_Sprint`
   false. Same check in the phone stick trigger (`85-97`). This is a sprint condition, not the turn's

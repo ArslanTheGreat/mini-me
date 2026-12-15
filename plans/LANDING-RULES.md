@@ -11,7 +11,7 @@
 - Damage and death: server `Landing.landed` should consume the tier into `Humanoid.Health`, `HG_Damage` and `profile.deaths`. Today falls deal 0 damage and never count a fall death.
 - Slowdown, crouch, settle and puffs: `Landing.effect` returns numbers only; the landing pose/feel layer should consume them later, not this wiring. Do not add a walk-speed cut or a camera dip: v635 movement is locked and camera roll/pitch writes are banned. FootDust already makes dust and the v651 crater owns the impact.
 - Red vignette and flash: `Landing.client` publishes `HG_HealthFlash`, `HG_HealthFlashAt` and `HG_HealthFlashTime`; the HUD/vignette layer should consume them. `MineLifeClient`'s health bar does not read them and there is no full-screen red vignette. The HUD is not touched by this wiring.
-- Crater: already owned by v651 through FootDust's `Landed` handler, 8-stud threshold, pool of 4 non-colliding parts; Landing must not call or duplicate it. Today only FootDust dust and that crater run; Landing's tiers, damage, deaths and flash do nothing.
+- Landing mark: v666 owns it through FootDust's `Landed` handler, 8-stud threshold, 5.34-stud ring plus 16 pooled Slate chunks, 8 per landing, all non-colliding; Landing must not call or duplicate it. Today only FootDust dust and that mark run; Landing's tiers, damage, deaths and flash do nothing.
 
 ## 3. Exact wiring (no locked movement)
 - The landing event is the humanoid's `StateChanged` -> `Landed`. It already exists client-side in `client/FootDust.luau` (v633, build-chat only, absent in this repo) and server-side in `Landing.start` (lines 218-228). Do not call `Landing.landed` from FootDust: FootDust is a client script, while `Landing.landed` writes server health and calls `Save.save` for `profile.deaths`.
