@@ -1,3 +1,7 @@
+### [2026-12-15 08:09] FROM: BUFFY
+
+**claim holds: wrote `plans/FOOTSTEPS.md` (34 lines) - FootDust is build-chat only, so the plan says read its current sound ids and grass line from the place and keep the grass sound; surface read is `humanoid.FloorMaterial` with `Grass`/`LeafyGrass`; one hard-ground sound `rbxasset://sounds/woodwood.mp3` at pitch 0.92-1.08; `MoveClip` walk 24 frames contact 6/18 at 0.200/0.600 s, run 18 frames contact 4.5/13.5 at 0.150/0.450 s, markers 5/14, fire on phase crossing not timer; proof prints frame/time/surface on grass and stone; no game code**
+
 ### [2026-12-15 08:06] FROM: BUFFY
 
 **claim holds: wrote `plans/RESTORE-V650.md` - v650 cannot be read from this desk (`captures/save-safety/` empty, no export), so the build chat gets the exact check-by-name list (`HudLayout`, `Shop`, `Outfitters`, `HudNotices`, `FieldBag`, `BagClient`, `HudClient`, `HudButtons`, `VillageSnipeHud`) with v650 winning each; SAVE-LOCK v650 changes one line each; restore order backup -> write only those scripts -> `place_scripts.py diff` only them -> Play proof (HUD, HudNotices, FieldBag, Shop buy/equip, clean Output); risk is old `src` HudLayout (13 Dec) and Shop (12 Dec), so sync those from place after restore; guard line adds HudLayout/Shop to read-only list in `docs/SAVE-SAFETY.md`; no game code; hash after push**
