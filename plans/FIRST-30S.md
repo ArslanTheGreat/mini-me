@@ -7,7 +7,7 @@ Spec only. No game code. Numbers source: repo code today (`Guidance.luau`, `Conf
 - Step 1 is accepted at join (`Guidance.luau:120`). The panel (`GuidanceHud.luau:61-62`, 566 x 96 at 12, 214) reads `BREAK THE GLOWING ROCK`, `It glows by the spawn. Swing 3 times.`, `0 of 1`, `+250 Shards` (`Guidance.luau:17-27`, `:233`).
 - The guide marker points at `workspace.BETA_Nodes.StarterRock`, or at `(4006, 2, 812)` if the model is missing (`Guidance.luau:163-176`). The repo has no builder that makes `StarterRock`; the place cannot be read here, so its presence in v678 is unproven from the repo.
 - The first reward comes from `Guidance.seamBroke` -> `advance` -> `award` (`Guidance.luau:288-306`), called when the rock breaks (`PhysicalMining.luau:821`): 250 Shards through `DeepWell.addDust` and 20 Glimmer through `Wallet.add`.
-- Old `plans/FIRST-30-SECONDS.md` says 50 Shards; the repo code and the v646 save note (`SAVE-LOCK.md:49`) say 250 Shards + 20 Glimmer. Use 250 + 20.
+- The repo code and the v646 save note (`SAVE-LOCK.md:28`) say 250 Shards + 20 Glimmer. Use 250 + 20.
 
 ## 2. The starter rock
 - Place `StarterRock` in `workspace.BETA_Nodes` at pivot `(4006, 2, 812)`: 6 studs +X from spawn, bottom on the deck at y 0, clear of the street and travel doors, outside the mine `nodeArea`. This is the same point as the guide fallback.

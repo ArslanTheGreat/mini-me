@@ -56,7 +56,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 10. Climbing (`plans/CLIMB-CROUCH.md`) - ours now.
 11. Crouch and prone (`plans/CLIMB-CROUCH.md`) - ours now.
 12. Ultimates, Verdant first (`plans/ULTIMATES.md`) - ours now.
-13. Geometry sweep, BETA only (`plans/GEOMETRY-SWEEP.md`) - Master's word first: finder list now, no deletes.
+13. Geometry sweep, BETA only (`plans/GEOMETRY-SWEEP.md`, `plans/MAP-SWEEP-BETA.md`) - Boofy's side owns the list; Master's word given (Boofy 18:02 note); no deletes by us.
 14. The ranked list below - unchanged; items 3-5 need Master's publish for a real save test.
 
 ## Known reds and skips (expected)
@@ -66,7 +66,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 
 ## Decided
 
-- Master said "do what u think" on the economy: core chance switches to 1/3 (Fix A); step 1 pays 50 Shards + 20 Glimmer; daily base is 70 Shards plus a +10/day streak bonus capped +40.
+- Master said "do what u think" on the economy: core chance switches to 1/3 (Fix A); step 1 pays 250 Shards + 20 Glimmer; daily base is 70 Shards plus a +10/day streak bonus capped +40.
 
 ## Waiting on Master
 

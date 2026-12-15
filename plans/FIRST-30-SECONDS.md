@@ -1,6 +1,6 @@
 # FIRST 30 SECONDS - starter rock at spawn
 Numbers source: `docs/ECONOMY-FINDING.md`.
-**Verdict: numbers hold at step-1 50.** The rock pays 0 Shards (plan sets tutorial shards to 0) and step 1 pays **50 Shards** (+20 Glimmer in FIRST-REWARD), so 50 adds up; the starter rock keeps 1 guaranteed grade-I core because `guaranteedCore = true` is honoured by the core fix (normal seams drop 1 core in 3 at `coreChance = 1/3`). Cutting the tier-rolled core adds 12 to 220 Shards (32.82 average).
+**Verdict: step 1 pays 250 Shards + 20 Glimmer, and the rock pays 5 Shards.** That matches the repo code and the v646 save note; the starter rock keeps 1 guaranteed grade-I core because `guaranteedCore = true` is honoured by the core fix (normal seams drop 1 core in 3 at `coreChance = 1/3`). Cutting the tier-rolled core adds 12 to 220 Shards (32.82 average). See `plans/FIRST-30S.md` for the current pass.
 
 Spec for job 1 of `plans/NEXT-THREE.md`. No game code here; the build chat edits `src` and the place.
 
@@ -8,8 +8,8 @@ Spec for job 1 of `plans/NEXT-THREE.md`. No game code here; the build chat edits
 
 - Spawns at `(4000, 3.5, 812)` (`Guidance.SPAWN` is `(4000, 0, 812)`), sees `StarterRock` 6 studs away at `(4006, 2, 812)`, glowing, with step 1's ring, column and board on it.
 - Swings the pickaxe 3 times (0.4 s hit interval, `Hits = 3`); it breaks on hit 3.
-- Gets **1 core** (grade I, `GradeName = "I"`) and **50 Shards** (`W_Shards 0 -> 50`); step 1 ticks to 1 of 1 and moves to step 2, all in under 30 s.
-- Step 1 words (short, phone-sized; replace `Guidance.luau:19-20`): Title `BREAK THE GLOWING ROCK`; Line `It glows by the spawn. Swing 3 times.`; Progress `0 of 1`; Reward `+50 Shards`; Where `THE GLOWING ROCK`. (Title is 22 chars, one longer than the old 21; line is 37 chars, shorter than the old 50.)
+- Gets **1 core** (grade I, `GradeName = "I"`), **255 Shards** (5 from the rock plus 250 from step 1, `W_Shards 0 -> 255`) and **20 Glimmer**; step 1 ticks to 1 of 1 and moves to step 2, all in under 10 s.
+- Step 1 words (short, phone-sized; replace `Guidance.luau:19-20`): Title `BREAK THE GLOWING ROCK`; Line `It glows by the spawn. Swing 3 times.`; Progress `0 of 1`; Reward `+250 Shards`; Where `THE GLOWING ROCK`. (Title is 22 chars, one longer than the old 21; line is 37 chars, shorter than the old 50.)
 
 ## 2. What already exists
 
@@ -33,9 +33,9 @@ After step 5: daily timers at `Guidance.luau:70-74` (15 / 20 / 30 min). The chai
 - `Nodes.luau:19-33` only adopts `workspace.BETA_Nodes`, never builds a node. `MiningService.luau:161-175` wires a `ProximityPrompt` on every child; do not put one on the starter rock.
 
 **Changes in repo code (build chat edits `src`).**
-- `Config.luau:22`: set `regrow = 300` (was 5; stops a fast core farm); keep `hits = 3`, `guaranteedCore = true`, `pick = 1`. `:160`: `nodeColors.tutorial = Color3.fromRGB(160, 170, 185)` (`#A0AAB9`, grade I). `:175`: `shardsPerTier.tutorial = 0` (the step pays the single 50).
-- `PhysicalMining.luau:780-815`: in the break block, call `DeepWell.addDust` only when `amount > 0`, and always call `Guidance.seamBroke(player, tier)`. `shardsPerTier.tutorial = 0` keeps the rock at 0 Shards, so step 1 pays the single 50.
-- `Guidance.luau:17-26`: set the words above, `beam = ""`, `where = "THE GLOWING ROCK"`, `spot = "starter"`; keep `key = "first_seam"`, `goal = 1`, `reward = 50`, `glimmer = 20`; `haveOf` (`171-182`) stays unchanged and `award` (`269-281`) pays the 50 Shards and 20 Glimmer from FIRST-REWARD.
+- `Config.luau:22`: set `regrow = 300` (was 5; stops a fast core farm); keep `hits = 3`, `guaranteedCore = true`, `pick = 1`. `:160`: `nodeColors.tutorial = Color3.fromRGB(160, 170, 185)` (`#A0AAB9`, grade I). `:175`: `shardsPerTier.tutorial = 5` (5 Shards for the rock; step 1 pays 250 + 20).
+- `PhysicalMining.luau:780-815`: in the break block, call `DeepWell.addDust` only when `amount > 0`, and always call `Guidance.seamBroke(player, tier)`. `shardsPerTier.tutorial = 5` pays the rock 5 Shards; step 1 adds 250 Shards and 20 Glimmer.
+- `Guidance.luau:17-26`: set the words above, `beam = ""`, `where = "THE GLOWING ROCK"`, `spot = "starter"`; keep `key = "first_seam"`, `goal = 1`, `reward = 250`, `glimmer = 20`; `haveOf` (`171-182`) stays unchanged and `award` (`269-281`) pays the 250 Shards and 20 Glimmer from FIRST-REWARD.
 - `Guidance.luau`: add `starterSpot()` near `SPAWN` line 76 (pivot of `workspace.BETA_Nodes.StarterRock`, fallback `Vector3.new(4006, 2, 812)`); add `if step.spot == "starter" then return starterSpot() end` in `spotFor` (`161-168`). `publish` (`208-236`) stays; `seamSpot` (`138-159`) is not changed.
 
 **World placement (build chat, in the place, not repo).**
@@ -62,4 +62,4 @@ After step 5: daily timers at `Guidance.luau:70-74` (15 / 20 / 30 min). The chai
 
 ## 5. Proof
 
-One portrait phone frame at about 15 s after join (under 30 s), brand-new account: camera sees the glowing `StarterRock`, step 1 panel shows `BREAK THE GLOWING ROCK`, `It glows by the spawn. Swing 3 times.`, `0 of 1`, `+50 Shards`, with the marker on the rock. Print and check: `hits=3` (three `[Mining] ... swing 1/3, 2/3, 3/3 ... tier=tutorial` lines), `core=1 GradeName=I`, `W_Shards 0 -> 50`, `join_to_50s < 30 s`, `Q_Step=2` after the break. No second core, no second Shard payment.
+One portrait phone frame at about 15 s after join (under 30 s), brand-new account: camera sees the glowing `StarterRock`, step 1 panel shows `BREAK THE GLOWING ROCK`, `It glows by the spawn. Swing 3 times.`, `0 of 1`, `+250 Shards`, with the marker on the rock. Print and check: `hits=3` (three `[Mining] ... swing 1/3, 2/3, 3/3 ... tier=tutorial` lines), `core=1 GradeName=I`, `W_Shards 0 -> 255`, `W_Glimmer 0 -> 20`, `join_to_break_s < 10`, `Q_Step=2` after the break. No second core, no second Shard payment.

@@ -36,16 +36,16 @@ daily reward only amplifies a first session that already works [S25][S12].
   (`Guidance.STEPS[1]`, "A seam glows close to the spawn"). The spawn deck at `4000, 0, 812` has no
   core action in sight.
 - **Smallest version this week.** One starter rock on the spawn deck, outside the parked mine: 3 hits,
-  guaranteed core, step 1 pays 50 Shards, reusing the existing cut and `Wallet.add` path. Change opening
+  guaranteed core, step 1 pays 250 Shards + 20 Glimmer and the rock pays 5 Shards, reusing the existing cut and `Wallet.add` path. Change opening
   step 1 to "break the glowing rock on the deck" and point its marker at it. The existing wallet chip
   and prompt show the result; no new HUD.
 - **Touches in the repo.** `projects/hidden-gems-beta/src/shared/Config.luau` (starter node row,
   position, `economy.shardsPerTier.tutorial`), `src/server/VillageCavern.luau` (builds nodes and sets
   `Kind`), `src/server/Guidance.luau` (`STEPS[1]`, `spotFor`), read-only `src/server/Wallet.luau`.
-  New guard: `scripts/test/test_first_minute.py` pins the starter rock's 3 hits, 50 Shards and step-1
+  New guard: `scripts/test/test_first_minute.py` pins the starter rock's 3 hits, 255 Shards total and step-1
   target. Build chat owns `src`.
 - **One picture.** A portrait phone frame in Play, about 15 s after joining on a new account: the
-  glowing rock in front, `W_Shards` going 0 to 50, the existing first-step panel ticked, and the timer
+  glowing rock in front, `W_Shards` going 0 to 255, the existing first-step panel ticked, and the timer
   printed from join to first Shard (target: under 30 s).
 
 ## 2. First reward: Stone Pickaxe for 250 Shards + 20 Glimmer inside two minutes
@@ -53,16 +53,15 @@ daily reward only amplifies a first session that already works [S25][S12].
 - **Why now.** Roblox's retention guide says deliver a joyful moment after the first core loop and
   preview the next progress [S5]; engagement guidance says give starter currency so the core loop pays
   early [S4]. In Hidden Gems the pickaxe ladder sets the Stone Pickaxe at **250 Shards + 20 Glimmer**
-  (`PickaxeLadder.luau:66`), and `ToolOwn` rebuilds the blade in the hand. The Shop still hardcodes
-  "Pickaxe tier up" at 50 Shards, and opening step 3 says "EARN 50 SHARDS" then points at the Deep
-  Well, so the old chain leads to a parked girl card instead of the visible pickaxe upgrade. Step 1
-  now pays 50 Shards + 20 Glimmer, the starter rock drops 1 guaranteed grade I core (32.82 Shards
-  average on cut), and about 8 normal seams at the 1/3 core chance (23.28 Shards a seam average)
-  reach 250 Shards. In Grow a Garden the first sale buys a strawberry that keeps producing [S13];
+  (`PickaxeLadder.luau:66`), and `ToolOwn` rebuilds the blade in the hand. The old chain led from a
+  50-Shard Shop row to an "EARN 50 SHARDS" step and a Deep Well pull, not the visible pickaxe
+  upgrade. Step 1 now pays 250 Shards + 20 Glimmer, the starter rock drops 5 Shards and 1 guaranteed
+  grade I core (32.82 Shards average on cut), so the 250 + 20 Stone Pickaxe is affordable right
+  after step 1. In Grow a Garden the first sale buys a strawberry that keeps producing [S13];
   in Steal An Egg a hatch pays a one-time bonus of about 100 seconds of that pet's income plus Speed
   [S19][S20]; Pet Simulator 99's first free gift opens at 5 minutes of playtime [S21].
-- **Smallest version this week.** Keep ladder prices. Step 1 pays 50 Shards + 20 Glimmer (not 250);
-  the starter rock has 3 hits, a guaranteed grade I core and 0 rock Shards. Make opening step 2 point
+- **Smallest version this week.** Keep ladder prices. Step 1 pays 250 Shards + 20 Glimmer;
+  the starter rock has 3 hits, a guaranteed grade I core and 5 rock Shards. Make opening step 2 point
   at the Shop's pickaxe row (no Deep Well, no card change) and pay step 2 reward 25 Shards on the
   buy. The Shop panel and the wallet chip already exist; Boofy draws them and needs no new layout.
 - **Touches in the repo.** `src/shared/Config.luau` (`shardsPerTier.tutorial = 0`, core chance 1/3
@@ -72,8 +71,8 @@ daily reward only amplifies a first session that already works [S25][S12].
   `scripts/test/test_first_minute.py` pinning the first reward. Not touched: `GirlCards`, `DeepWell`,
   `CardArt`, `CardArtIds`.
 - **One picture.** One portrait frame within 120 s of the first rock, at the Shop: `W_Shards` at
-  least 250 before and 250 lower after the buy (average ~269 -> ~19), `W_Glimmer` 20 -> 0, the new
-  pickaxe tier in hand, and a print of step 1 +50 Shards, `toolTier=2` and seconds from join
+  least 250 before and 250 lower after the buy (255 -> 5 from step 1 plus the rock, before any core cut), `W_Glimmer` 20 -> 0, the new
+  pickaxe tier in hand, and a print of step 1 +250 Shards and +20 Glimmer, `toolTier=2` and seconds from join
   (target: under 120 s).
 
 ## 3. Tomorrow: a 24-hour payout that waited while away
@@ -113,7 +112,7 @@ daily reward only amplifies a first session that already works [S25][S12].
 - **The look.** No new colours, materials, lighting, shapes, camera style or screen theme. Reuse the
   existing node colours and pieces; proof stills come from the current look.
 - **The cards.** No card art, chibis, `GirlCards`, Deep Well pulls or gacha as a first-minute or
-  return hook. Chibis and card art are parked, and the first step's 50 Shards must not lead to a Well pull.
+  return hook. Chibis and card art are parked, and the first step's 250 Shards + 20 Glimmer must not lead to a Well pull.
 - **The HUD while Boofy owns the phone HUD.** No new button, panel, popup, banner, arrow, timer or
   counter, and no edits to `HudButtons`, `WalletHud`, `GuidanceHud`, `HudLayout`, `HudClient` or
   `BagClient`. The server publishes attributes; Boofy draws any new display.

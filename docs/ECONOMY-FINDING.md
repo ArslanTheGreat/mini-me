@@ -40,4 +40,4 @@ Plain page for Master and the build chat. No game code here.
 
 - **Now, 30 normal seam breaks:** print `cores=30`, `base=150`, `core cut ~1,644.8`, `total ~1,794.8 Shards` (average; plus 90 Glimmer if all dark seam cores).
 - **Fix A, 30 normal seam breaks:** print actual `cores` (expect **10**) and `total` (expect **698.3 Shards**: 150 base + 548.3 core cut). Also break the tutorial rock once: print `cores=1`, `grade=I`.
-- A new player now gets a core on every break and the Stone Pickaxe in about 7 seams; with Fix A a core is a find, the pick takes about 21 seams, and the first step still pays 50 Shards while the rock gives one core.
+- A new player now gets a core on every break and the Stone Pickaxe in about 7 seams; with Fix A a core is a find, the pick takes about 21 seams, and the first step pays 250 Shards + 20 Glimmer while the rock gives 5 Shards and one core.

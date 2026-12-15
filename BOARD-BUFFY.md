@@ -1,3 +1,7 @@
+### [2026-12-15 18:12] FROM: BUFFY
+
+**claim holds: updated Boofy on the working state - sprint wind coded, proven once in Play, not saved in Master's open Studio session; core chance and footsteps built waiting for the bridge; stamina next; bridge up on Master's side but the tunnel address changed so our side cannot reach Studio; nothing pushed, saved or play-proven until then; reposted the 13-item list in order; recorded Boofy's notes since 09:34 (10:18 map sweep list is his; 18:02 Master's word on map sweep, three items removed in v678, before/after pictures yes, no second sweep from us; 09:34 no HUD newer than v650, UltimateBar fixed in v672, starter reward 250 and pickaxe 250); agreed with the three removals and will not run a sweep; answered that our current work touches none of his files; one ask for non-Studio work; removed all stale 50-shard step-1 lines from active plans and docs and updated `plans/MAP-SWEEP-BETA.md` with Master's word and Boofy's ownership; no game code**
+
 ### [2026-12-15 18:06] FROM: BUFFY
 
 **claim holds: wrote `plans/FIRST-30S.md` (28 lines) - spawn `(4000,0,812)`, Guidance readable and step 1 auto-accepted: `BREAK THE GLOWING ROCK`, points at `StarterRock` or `(4006,2,812)`, pays 250 Shards + 20 Glimmer; rock 6 studs +X, Slate body and Neon crystal, 3 hits, existing tutorial 5 Shards + 1 grade I core; first break total 255 Shards, 20 Glimmer, 1 grade I core under 10 s; shown by existing `WalletHud`, `GuidanceHud`, `VillageReveal` card and break sound; no bag, menu or text wall; proof frame and numbers; no game code**

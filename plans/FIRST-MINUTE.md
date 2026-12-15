@@ -7,14 +7,14 @@ Master's order: the first-minute tutorial is last on the list. This is a spec on
 - Spawn is `(4000, 0, 812)` (`Guidance.luau:76`). Step 1 is accepted at join (`:119`), so the panel shows at once. It draws `Q_Title`, `Q_Line`, `Q_Prog` and `Q_Reward` (`Guidance.luau:215-221`) in the panel at left 12, 214, size 566 x 96 (`GuidanceHud.luau:59-62, 334-343`).
 - Current step 1 says `BREAK YOUR FIRST SEAM` / `A seam glows close to the spawn. Walk up and swing.` (`Guidance.luau:19-20`; HUD defaults `GuidanceHud.luau:69-71`). The gold marker (`GuidanceHud.luau:358-370`) points at the nearest mine seam via `Guidance.luau:138-168`, with the `mine` beam (`:23`); with no seam it falls back to `SPAWN + (0, 0, 4)` (`:158`).
 - The `FIELD GUIDE` button sits at 12, 320 and its panel starts closed (`GuidanceHud.luau:139-156`). Its five lines (`:174-179`) mention the bench and tools. Field work stays hidden until the chain ends (`:346-347`). The idle pulse fires after 30 s (`:394`).
-- **Where a player gets lost now:** the marker sends a new player into the parked mine, not to a rock on the spawn deck. The repo has no starter rock and no shop step. Step 4 is `EARN 50 SHARDS` (`Guidance.luau:47-56`) and points at `WELL_SPOT`, so 50 Shards leads to a Deep Well pull, not the Stone Pickaxe. The starter rock and the shop step exist only in the `FIRST-30-SECONDS` and `FIRST-REWARD` specs.
+- **Repo code today:** the step 1 marker points at `StarterRock` or `(4006, 2, 812)` and step 1 pays 250 Shards + 20 Glimmer (`Guidance.luau:17-27`, `:163-176`); step 2 is `BUY THE STONE PICKAXE`. The old `EARN 50 SHARDS` step and parked-mine marker are gone.
 
 ## 2. The five beats
 
 | beat | title (<= 6 words) | line (<= 6 words) | exact trigger | reward / place |
 | --- | --- | --- | --- | --- |
-| 1. Break the glowing rock | `BREAK THE GLOWING ROCK` | `It glows by the spawn.` | `StarterRock` takes 3 hits (`Hits = 3`); it breaks on hit 3. | `+50 Shards`, `+20 Glimmer`; `Q_Step` 2; `THE GLOWING ROCK` |
-| 2. Take the core and see the Shards | `TAKE THE CORE` | `See your Shards go up.` | Tap the core prompt; the core enters the bag and the wallet shows 50 Shards. | `Shards shown`; `Q_Step` 3; `THE CORE` |
+| 1. Break the glowing rock | `BREAK THE GLOWING ROCK` | `It glows by the spawn.` | `StarterRock` takes 3 hits (`Hits = 3`); it breaks on hit 3. | `+250 Shards`, `+20 Glimmer`; `Q_Step` 2; `THE GLOWING ROCK` |
+| 2. Take the core and see the Shards | `TAKE THE CORE` | `See your Shards go up.` | Tap the core prompt; the core enters the bag and the wallet shows 255 Shards and 20 Glimmer. | `Shards shown`; `Q_Step` 3; `THE CORE` |
 | 3. Cut or sell it at the bench | `CUT THE CORE` | `Use the bench in town.` | Cut one carried grade I core at the town-centre bench. | `Core cut`; `Q_Step` 4; `THE BENCH` |
 | 4. Buy the Stone Pickaxe | `BUY THE STONE PICKAXE` | `Costs 250 Shards, 20 Glimmer.` | Tap SHOP, tap Stone Pickaxe; spend 250 Shards and 20 Glimmer. | `+25 Shards`; `Q_Step` 5; `BETA_Pick` 1 -> 2; tool in hand; `THE SHOP` |
 | 5. Swing at a real seam | `SWING AT A REAL SEAM` | `Break one seam with it.` | Break one real seam while `BETA_Pick` is 2 or more. | `Seam broken`; chain ends; `Q_Daily` true; `THE SEAM` |
