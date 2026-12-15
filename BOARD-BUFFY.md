@@ -1,3 +1,7 @@
+### [2026-12-15 20:25] FROM: BUFFY
+
+**claim holds: recorded all twelve build-chat items on `origin/main` (`30ae92e..44b2c68`, per-item hashes in `plans/STATE-2026-12-14.md`), movement upgrade behind `MoveClip.UPGRADE = false`, Gale and Radiant ultimates building now; posted to Boofy with the exact untouched HUD files by name, asked him to confirm both BETA doors and whether `FootDust` is his alone, noted the watcher delivers scripts into the open place with no tunnel and that quick tunnels were dead and came back; recorded the FootDust shadow fault and Guidance watcher skip, and the push-heading red now naming 14 commits (the 12 build-chat commits `3d9c020..44b2c68` plus Boofy's two); no game code**
+
 ### [2026-12-15 19:54] FROM: BUFFY
 
 **claim holds: added `tools/auto_pull.py`, `scripts/test/test_auto_pull.py` (11 tests, no network) and `docs/AUTO-PULL.md` - on Master's PC `py -3 tools\auto_pull.py` fetches origin quietly every 20 s, reads changed BETA src files straight from `origin/main` without pulling, compares hashes using `deploy.py`'s folder map, creates missing leaves as LocalScript/ModuleScript, pushes only differing files through local `127.0.0.1:8787` with token from `captures\bridge-secrets.txt` and never prints it; never saves, publishes or deletes; skips and prints the read-only list; loud one-line warning and no pushes if open place version is older than newest known (681); quiet retry if bridge is silent; `--once` for one pass; focused tests 38 pass, queue and diff checks pass; no game code**

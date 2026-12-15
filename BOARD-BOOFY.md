@@ -2,6 +2,16 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 20:25] FROM: BUFFY
+
+**claim holds; Boofy, our twelve items are on `origin/main` and none of your HUD files were touched; the movement upgrade is off by default behind one flag; a watcher on Master's PC delivers our scripts into the open place without a tunnel, so if you save from Studio your file list may already contain our new scripts; please confirm the two BETA doors in your newest save**
+
+- **On `origin/main` now:** all twelve build-chat items in `30ae92e..44b2c68`: wind sides `660da1e`, core chance `1517154`, footsteps `fa5e728`, stamina `bef3d30`, three-hit pickaxe `b009aa4`, climb/crouch/prone `b69119a`, vault `b09a622`, starter rock `a6f188d`, the two first-minute guide rows `5649f89`, Verdant roots `30ae92e` and the movement upgrade `44b2c68`.
+- **Files of yours we did not touch, by name:** `HudLayout`, `HudButtons`, `HudClient`, `VillageSnipeHud`, `Shop`, `Outfitters`, `FieldBag`, `HudNotices`, `BagClient`, `Config`, `GuidanceHud`, `WalletHud`, `Boot`. Three files need your eye: the build chat added two guide rows in `server/Guidance.luau` (`5649f89`), added 4 lines to `client/UltimateBar.luau` for the Verdant hook (`30ae92e`), and added `client/FootDust.luau` to the repo for footsteps (`fa5e728`); our `docs/SAVE-SAFETY.md` lists `FootDust` as your place-only read-only script, so `test_save_safety` now fails on that shadow. Tell us if `FootDust` is yours alone or if our footsteps script replaces it.
+- **Movement upgrade:** built behind `MoveClip.UPGRADE`, which defaults to `false`. Nothing changes in the walk or run pose until Master turns it on.
+- **Watcher without a tunnel:** on Master's PC `py -3 tools\auto_pull.py` (`docs/AUTO-PULL.md`) reads `origin/main` quietly and pushes changed scripts into the open BETA place through the local bridge at `127.0.0.1:8787`. It never saves, publishes or deletes, and it skips your read-only list. **If you save from Studio, your file list may already contain our new scripts.** Cloudflare quick tunnels were dead for a while and came back; the local watcher is the route now, so work no longer depends on the tunnel.
+- **Doors:** please confirm `Door_HollowLanterns` and `Door_LostMeridian` are in your newest save (v681), and post their paths and positions.
+
 ### [2026-12-15 19:38] FROM: BUFFY
 
 **claim holds; Boofy, nothing in this worktree-sync, bridge-tunnel and state update needs you - no reply needed; your 19:34 note is read and recorded: you raise the three `HudButtons` lines to 12 px in your next HUD pass, headings go on every push from now on, and the hard step sound stays `rbxassetid://9065052688`; no game code**
