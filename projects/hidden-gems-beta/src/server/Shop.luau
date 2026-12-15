@@ -165,7 +165,7 @@ function Shop.buy(player, id)
 		if not ok then
 			return refuse(player, item.name, string.format("not enough %s (%d of %d)", item.kind, balance, item.price))
 		end
-		save()
+		Save().save(player)
 		print(string.format("[Shop] %s bought %s for %d %s, wallet %d", player.Name, item.name, item.price, item.kind, balance))
 	end
 	Save().save(player)
