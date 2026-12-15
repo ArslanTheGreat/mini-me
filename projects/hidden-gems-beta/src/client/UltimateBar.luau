@@ -17,6 +17,7 @@ local Ultimate = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("
 local Cinema = require(script.Parent:WaitForChild("UltimateCinema"))
 local Roots = require(script.Parent:WaitForChild("VerdantRoots"))
 local GaleWind = require(script.Parent:WaitForChild("GaleWind"))
+local RadiantRing = require(script.Parent:WaitForChild("RadiantRing"))
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "HG_Ultimate"
@@ -117,6 +118,8 @@ if remote and remote:IsA("RemoteEvent") then
 			Roots.play(payload)
 		elseif payload.family == "Gale" then
 			GaleWind.play(payload)
+		elseif payload.family == "Radiant" then
+			RadiantRing.play(payload)
 		end
 		Cinema.play({
 			seconds = tonumber(payload.seconds) or Ultimate.CINEMATIC,

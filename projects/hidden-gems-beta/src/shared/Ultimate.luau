@@ -93,7 +93,19 @@ Ultimate.FAMILIES = {
 		jump = 1,
 		line = "Six seconds of full sprint wind and one extra air jump.",
 	},
-	Radiant = { wired = false, name = "Dawn Hold", kind = "none", seams = 0, radius = 0, line = "Not wired yet." },
+	Radiant = {
+		wired = true,
+		name = "Dawn Hold",
+		kind = "dawn",
+		seams = 0,
+		radius = 0,
+		duration = 8.0,
+		seconds = 8.0,
+		grade = 1,
+		catches = 1,
+		catch = 1,
+		line = "Eight seconds of warm ring: next core pays one grade higher, next fall is caught.",
+	},
 }
 
 -- ---------------------------------------------------------------- the rules
@@ -164,7 +176,7 @@ function Ultimate.label(charge: number, now: number, readyAt: number, family: st
 end
 
 -- How many girls are wired today, and how many are left. The count is read by the systems board.
-Ultimate.WIRED_FAMILIES = 5
+Ultimate.WIRED_FAMILIES = 6
 Ultimate.TOTAL_FAMILIES = 6
 
 return Ultimate

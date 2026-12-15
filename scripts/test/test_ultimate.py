@@ -75,8 +75,12 @@ ok = Ultimate.canFire(99, 1000, 0, "Ember")
 want(not ok, "a charge under the cap cannot fire")
 ok, why = Ultimate.canFire(100, 1000, 0, "Verdant")
 want(ok, "a full Verdant charge fires: " .. tostring(why))
-ok = Ultimate.canFire(100, 1000, 0, "Gale")
-want(not ok, "a family that is not wired cannot fire")
+ok, why = Ultimate.canFire(100, 1000, 0, "Gale")
+want(ok, "a full Gale charge fires: " .. tostring(why))
+ok, why = Ultimate.canFire(100, 1000, 0, "Radiant")
+want(ok, "a full Radiant charge fires: " .. tostring(why))
+ok = Ultimate.canFire(100, 1000, 0, "Nonsense")
+want(not ok, "a family that is not in the contract cannot fire")
 ok = Ultimate.canFire(99, 1000, 0, "Verdant")
 want(not ok, "Verdant needs the full bar")
 ok = Ultimate.canFire(100, 1000, 1045, "Verdant")
@@ -84,15 +88,19 @@ want(not ok, "Verdant waits for the cooldown")
 ok = Ultimate.canFire(100, 1000, 0, "Nonsense")
 want(not ok, "an unknown family cannot fire")
 
--- four families are wired: Ember, Tide, Umbra and Verdant
+-- six families are wired: Ember, Tide, Umbra, Verdant, Gale and Radiant
 local wired = 0
-for _, id in ipairs({ "Ember", "Tide", "Umbra", "Verdant" }) do
+for _, id in ipairs({ "Ember", "Tide", "Umbra", "Verdant", "Gale", "Radiant" }) do
 	if Ultimate.FAMILIES[id] and Ultimate.FAMILIES[id].wired == true then
 		wired += 1
 	end
 end
-want(wired == 4, "Ember, Tide, Umbra and Verdant are wired")
-want(Ultimate.WIRED_FAMILIES == 4, "the wired count is 4")
+want(wired == 6, "all six families are wired")
+want(Ultimate.WIRED_FAMILIES == 6, "the wired count is 6")
+local g = Ultimate.FAMILIES.Gale
+want(g and g.kind == "wind" and g.duration == 6.0 and g.jumps == 1, "Gale wind window and extra jump")
+local rad = Ultimate.FAMILIES.Radiant
+want(rad and rad.kind == "dawn" and rad.duration == 8.0 and rad.grade == 1 and rad.catches == 1, "Radiant ring, grade and catch")
 local v = Ultimate.FAMILIES.Verdant
 want(v and v.kind == "roots" and v.radius == 18 and v.targets == 3, "Verdant reach and target count")
 want(v and v.hold == 3.0 and v.damage == 15 and v.ticks == 3, "Verdant hold and damage")

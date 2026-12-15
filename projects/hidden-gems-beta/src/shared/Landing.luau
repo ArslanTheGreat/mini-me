@@ -179,6 +179,18 @@ function Landing.landed(player, character, speedDown)
 	local effect = Landing.effect(tier)
 	local damage = Landing.damage(speedDown)
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	local caught = false
+	if humanoid and damage > 0 then
+		local now = os.clock()
+		local dawnUntil = tonumber(player:GetAttribute("HG_DawnUntil")) or 0
+		if now < dawnUntil and player:GetAttribute("HG_DawnFallReady") == true then
+			caught = true
+			damage = 0
+			player:SetAttribute("HG_DawnFallReady", false)
+			player:SetAttribute("HG_DawnFallUsed", now)
+			print(string.format("[Landing] %s Dawn Hold caught the fall, no damage", player.Name))
+		end
+	end
 	if humanoid and damage > 0 then
 		local before = humanoid.Health
 		humanoid.Health = math.max(0, before - damage)
@@ -187,7 +199,7 @@ function Landing.landed(player, character, speedDown)
 			Landing.died(player, character)
 		end
 	end
-	return { tier = tier, effect = effect, damage = damage }
+	return { tier = tier, effect = effect, damage = damage, caught = caught }
 end
 
 -- The one call the studio chat makes for landing and damage, on the server.

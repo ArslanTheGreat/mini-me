@@ -33,14 +33,29 @@ local function makePart(name, cf, size, colour, material, parent)
 	return p
 end
 
+-- The grade a core pays: Radiant - Dawn Hold's next cut lifts it by one letter.
+function CuttingHouse.gradeNameFor(core, gradeBonus)
+	local letters = Config.gradeNames or { "I", "II", "III", "IV", "V" }
+	local name = core and core.gradeName or "I"
+	local at = 1
+	for index, value in ipairs(letters) do
+		if value == tostring(name) then
+			at = index
+			break
+		end
+	end
+	local step = math.max(0, math.floor(tonumber(gradeBonus) or 0))
+	return letters[math.min(at + step, #letters)] or tostring(name)
+end
+
 -- The rate for one core, straight from Config.
-function CuttingHouse.rateFor(core)
+function CuttingHouse.rateFor(core, gradeBonus)
 	local tier = math.clamp(math.floor(core.tier or 1), 1, #Economy.shardPerCut)
 	local row = Economy.shardPerCut[tier]
 	if not row then
 		return nil
 	end
-	local shards = row[core.gradeName or "I"]
+	local shards = row[CuttingHouse.gradeNameFor(core, gradeBonus)]
 	if not shards then
 		return nil
 	end
@@ -84,7 +99,12 @@ function CuttingHouse.cut(player)
 		toast("No cores to cut")
 		return false, "no cores"
 	end
-	local shards, glimmer = CuttingHouse.rateFor(core)
+	local cutBonus = 0
+	if (tonumber(player:GetAttribute("HG_DawnUntil")) or 0) > os.clock()
+		and player:GetAttribute("HG_DawnCutReady") == true then
+		cutBonus = 1
+	end
+	local shards, glimmer = CuttingHouse.rateFor(core, cutBonus)
 	if not shards then
 		Mining.addCores(player, core)
 		toast("This core cannot be cut yet")
@@ -98,11 +118,17 @@ function CuttingHouse.cut(player)
 		print("[Cutting] cut failed, core restored")
 		return false, "wallet refused"
 	end
-	if glimmer > 0 then
+		if glimmer > 0 then
 		Wallet_.add(player, "glimmer", glimmer, "cut seam " .. tostring(core.label))
 	end
-	local line = string.format("Cut %s: +%d Shards%s", tostring(core.gradeName), shards,
-		if glimmer > 0 then string.format(" +%d Glimmer", glimmer) else "")
+	local paidGrade = CuttingHouse.gradeNameFor(core, cutBonus)
+	if cutBonus > 0 then
+		player:SetAttribute("HG_DawnCutReady", false)
+		player:SetAttribute("HG_DawnCutUsed", os.clock())
+		print(string.format("[Cutting] %s Dawn Hold: next cut pays one grade higher (%s)", player.Name, paidGrade))
+	end
+	local line = string.format("Cut %s: +%d Shards%s", tostring(paidGrade), shards,
+		if glimmer > 0 then string.format(" +%d Glimmer", glimmer) else "" )
 	toast(line)
 	-- Pass 92: save the moment the cut lands, so a phone closing the app keeps the wallet.
 	local saved = SaveMod.save(player)

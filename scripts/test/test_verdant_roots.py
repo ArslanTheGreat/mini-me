@@ -34,19 +34,18 @@ class VerdantContractTest(unittest.TestCase):
             "slow = 0.4",
             "slowSeconds = 2.0",
             "duration = 5.0",
-            "Ultimate.WIRED_FAMILIES = 4",
+            "Ultimate.WIRED_FAMILIES = 6",
             "Ultimate.COOLDOWN = 45",
         ):
             self.assertIn(text, ultimate, text)
 
-    def test_only_the_first_unwired_family_was_wired(self) -> None:
+    def test_all_families_are_wired_now(self) -> None:
         ultimate = source(ULTIMATE)
-        gale = re.search(r"Gale = \{[^}]*\}", ultimate)
-        radiant = re.search(r"Radiant = \{[^}]*\}", ultimate)
-        self.assertIsNotNone(gale)
-        self.assertIsNotNone(radiant)
-        self.assertIn("wired = false", gale.group(0))
-        self.assertIn("wired = false", radiant.group(0))
+        self.assertIn("Ultimate.WIRED_FAMILIES = 6", ultimate)
+        for name in ("Ember", "Tide", "Umbra", "Verdant", "Gale", "Radiant"):
+            block = re.search(rf"{name} = \{{(.*?)\n\t\}}", ultimate, re.S)
+            self.assertIsNotNone(block, name)
+            self.assertIn("wired = true", block.group(1), name)
 
 
 class VerdantServerTest(unittest.TestCase):

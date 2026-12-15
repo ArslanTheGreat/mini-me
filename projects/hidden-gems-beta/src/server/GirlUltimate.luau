@@ -220,6 +220,36 @@ function GirlUltimate.apply(player: Player, family: string, origin: Vector3): (s
 			player.Name, row.name, family, duration, jumps))
 		return outcome
 	end
+	if row.kind == "dawn" or row.kind == "radiant" then
+		-- Radiant - Dawn Hold: 8.0 s warm ring, next core cut pays one grade higher, next fall is caught once.
+		local now = os.clock()
+		local duration = row.duration or row.seconds or 8.0
+		local bonus = row.grade or 1
+		local catches = row.catches or row.catch or 1
+		local untilAt = now + duration
+		player:SetAttribute("HG_DawnUntil", untilAt)
+		player:SetAttribute("HG_DawnCutReady", true)
+		player:SetAttribute("HG_DawnFallReady", true)
+		player:SetAttribute("HG_DawnGrade", bonus)
+		player:SetAttribute("HG_DawnCatches", catches)
+		player:SetAttribute("HG_DawnRing", true)
+		local character = player.Character
+		if character then
+			character:SetAttribute("HG_DawnUntil", untilAt)
+		end
+		task.delay(duration, function()
+			if (tonumber(player:GetAttribute("HG_DawnUntil")) or 0) <= os.clock() then
+				player:SetAttribute("HG_DawnRing", false)
+				player:SetAttribute("HG_DawnCutReady", false)
+				player:SetAttribute("HG_DawnFallReady", false)
+			end
+		end)
+		local outcome = string.format("dawn %.1f s", duration)
+		workspace:SetAttribute("HG_UltLast", string.format("%s: %s, %s", family, row.name, outcome))
+		print(string.format("[Ultimate] %s fired %s (%s): warm ring %.1f s, next core cut +%d grade, next fall caught %d",
+			player.Name, row.name, family, duration, bonus, catches))
+		return outcome
+	end
 	local seams = seamsNear(origin, row.radius)
 	if #seams == 0 then
 		return "no seam in reach"

@@ -29,7 +29,7 @@ If the code drifts, the test names the row and the two numbers.
 | ultimate-cooldown | 45 | projects/hidden-gems-beta/src/shared/Ultimate.luau | 24 | `Ultimate.COOLDOWN`, in seconds, from a fire to the next charge counting again | locked |
 | ultimate-cinematic | 3.50 | projects/hidden-gems-beta/src/shared/Ultimate.luau | 25 | `Ultimate.CINEMATIC`, in seconds; `UltimateCinema.SECONDS` must agree | locked |
 | ultimate-bar | 296 | projects/hidden-gems-beta/src/shared/Ultimate.luau | 27 | `Ultimate.SHOW.width` in px, with height 44 and text 12: the UI contract's panel width at 320 and its touch floor | locked |
-| ultimate-wired | 4 | projects/hidden-gems-beta/src/shared/Ultimate.luau | 156 | the families with `wired = true`: Ember, Tide, Umbra and Verdant. Gale and Radiant are in the contract and say "not wired yet" | locked |
+| ultimate-wired | 6 | projects/hidden-gems-beta/src/shared/Ultimate.luau | 156 | the families with `wired = true`: Ember, Tide, Umbra, Verdant, Gale and Radiant | locked |
 | locomotion-clips | 5 | projects/hidden-gems-beta/src/shared/LocomotionSet.luau | 44 | `LocomotionSet.ORDER`: idle, walk, run, jump and fall, five R15 clips from one pack | locked |
 | spawn-freeze | no player is a creature | projects/hidden-gems-beta/src/server/CreatureLife.luau | 99 | `belongsToPlayer` is tested in `collect` and again in `prepareRig`, so a player's own rig is never frozen | locked |
 | pickaxe-model | 90558398660798 | projects/hidden-gems-beta/src/shared/PickaxeTiers.luau | 28 | `PickaxeTiers.mesh.asset`, the imported grab3d model every tier draws | locked |
@@ -125,12 +125,13 @@ six colours of `Roster.familyColour`.
 | cap | a full charge, and the bar reads READY | **100** |
 | how it is earned | the two events above, read from the world; no shop row, no coin, no price path, and no bond bar in the way | - |
 | the moment it fires | the player taps the bar or presses V, the charge is full, and the cooldown has run out | - |
-| what it does | seam families change seam attributes; Verdant sets two timers on locked critters and calls `MineLife.playerHit`. No part is built or moved | - |
+| what it does | seam families change seam attributes; Verdant sets two timers on locked critters and calls `MineLife.playerHit`; Gale sets a wind window and jump credit; Radiant sets a ring window, cut grade bonus and fall catch. No part is built or moved on the server | - |
 | Ember (Ines Marrow) | Cinder Break: the nearest 3 seams inside 18 studs are left one swing from breaking (`MineStr` = `Hits`) | 3 seams |
 | Tide (Wrenna Pike) | Salt Sweep: the nearest seam's core pays one letter higher (`Grade` I..V) | +1 letter |
 | Umbra (Sable Vane) | Nightglass: seams inside 30 studs are shown for 20 s (`HG_Revealed`), and the nearest is left one swing short | 30 studs / 20 s |
 | Verdant (Root Answer) | up to 3 live critters inside 18 studs and ±6 studs vertical are held 3.0 s, take 15 damage at 0, 1 and 2 s, then move at 60% speed for 2.0 s; 5.0 s total | 3 targets |
-| Gale, Radiant | in the contract, `wired = false`. The bar shows its charge percent and nothing fires | - |
+| Gale (Long Wind) | 6.0 s of full sprint wind and one extra air jump; walk 18 and sprint 26 stay | 6.0 s / 1 jump |
+| Radiant (Dawn Hold) | 8.0 s warm ring; next core cut pays one grade higher and the next fall is caught once | 8.0 s / +1 grade |
 | cooldown | from the fire to the next charge counting again | **45 s** |
 | the cinematic | one shared driver, `UltimateCinema`, any girl can play | **3.5 s** |
 | the HUD | one bar, 296 x 44, BuilderSansBold 12 px, the family's colour; it reads the server's attributes only | 296 px |

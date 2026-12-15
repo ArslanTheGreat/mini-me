@@ -452,12 +452,18 @@ local TIER_KIND = { timber = "tier1", village = "tier1", dark = "seam", vault = 
 -- The Shards a loose core pays, read from the same Config table the Cutting House reads.
 local function payLooseCore(player: Player, row): (boolean, string)
 	local shards, glimmer = nil, 0
+	local now = os.clock()
+	local gradeBonus = 0
+	if (tonumber(player:GetAttribute("HG_DawnUntil")) or 0) > now
+		and player:GetAttribute("HG_DawnCutReady") == true then
+		gradeBonus = 1
+	end
 	local CuttingHouse = sibling("CuttingHouse")
 	if not CuttingHouse then
 		return false, "no Cutting House here, so no rate for this core"
 	end
 	pcall(function()
-		shards, glimmer = CuttingHouse.rateFor(row)
+		shards, glimmer = CuttingHouse.rateFor(row, gradeBonus)
 	end)
 	if not shards then
 		return false, "no Config rate for this core"
@@ -473,7 +479,13 @@ local function payLooseCore(player: Player, row): (boolean, string)
 	if glimmer > 0 then
 		Wallet.add(player, "glimmer", glimmer, "cut seam " .. tostring(row.label))
 	end
-	local line = string.format("Cut %s: +%d Shards, %d in the wallet", tostring(row.gradeName), shards, balance)
+	local paidGrade = if type(CuttingHouse.gradeNameFor) == "function" then CuttingHouse.gradeNameFor(row, gradeBonus) else tostring(row.gradeName)
+	if gradeBonus > 0 then
+		player:SetAttribute("HG_DawnCutReady", false)
+		player:SetAttribute("HG_DawnCutUsed", now)
+		print(string.format("[Mining] %s Dawn Hold: next cut pays one grade higher (%s)", player.Name, paidGrade))
+	end
+	local line = string.format("Cut %s: +%d Shards, %d in the wallet", tostring(paidGrade), shards, balance)
 	return true, line
 end
 
