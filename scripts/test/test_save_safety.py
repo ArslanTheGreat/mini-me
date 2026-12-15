@@ -25,7 +25,7 @@ import beta_bridge  # noqa: E402
 import deploy  # noqa: E402
 
 DOC = ROOT / "docs" / "SAVE-SAFETY.md"
-PLACE_ONLY = {"HudNotices", "FieldBag", "Outfitters", "FootDust", "Boot"}
+PLACE_ONLY = {"HudNotices", "FieldBag", "Outfitters", "Boot"}
 READ_ONLY_SYNCED = {"HudLayout", "Shop"}
 READ_ONLY = PLACE_ONLY | READ_ONLY_SYNCED
 

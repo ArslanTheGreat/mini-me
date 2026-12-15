@@ -1,3 +1,12 @@
+### [2026-12-15 22:58] FROM: BUFFY
+
+**claim holds; map audit round 1 of 20: pickaxe arm, FootDust ownership and repo-side whole-map pass**
+
+**Roasted:** repo-side whole-map pass from `docs/MAP-AUDIT-20.md`: the R6 pickaxe arm was frozen on screen while attributes and C0 read back moved; `docs/SAVE-SAFETY.md` wrongly listed `FootDust` as Boofy place-only, so `test_save_safety` was red even though Boofy says `FootDust` is ours alone; cards still use a 9 px rarity word and one gold frame (`CardArt` / read-only `HudLayout`, not edited this round); W02/W03 recorded faults and the parked mine floor remain unverified or untouched.
+**Fixed:** commit `1ef6947` stops `MoveFeel` resetting `Right Shoulder.C0` while idle or carrying a tool, and makes `PickaxeSwing` write the R6 shoulder `Transform` in `BindToRenderStep` at `Character + 10` after the Animator; `docs/SAVE-SAFETY.md` and `test_save_safety.py` now keep `FootDust` as our script, not a Boofy place-only shadow. No Boofy or read-only files touched.
+**Verified:** `test_save_safety` 14 pass, `test_pickaxe_grip_swing` 6 pass, `test_pickaxe_combo` 5 pass, `test_movement_upgrade` 7 pass, `test_one_play_driver` 10 pass, `test_bare_hands` 4 pass, `test_map_audit_loop` 9 pass, Luau parse 0 syntax errors; no Studio, Play clip, current part dump or capture exists in this cloud workspace, so no visual proof here.
+**New problems:** none from these two edits; the local chat still has to clip the visible chop and the R6 avatar in Play, and round 2 inspects card label size and frame colour plus the remaining missing map evidence.
+
 ### [2026-12-15 22:50] FROM: BUFFY
 
 **claim holds: wrote the MAP-AUDIT-20 evidence base in `docs/MAP-AUDIT-20.md` - Boofy's 22:32 UTC split answer recorded, scope, evidence sources, the empty round 1 to 20 log table, and real Round 1 starting points from open map faults, missing captures, place-contract gaps, map sweep totals, v683 state, the read-only list and parked items; updated `docs/MAP-AUDIT-LOOP.md` with the agreed split; no game code, no Boofy files**

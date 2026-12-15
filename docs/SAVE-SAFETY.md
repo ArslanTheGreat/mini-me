@@ -58,8 +58,11 @@ push a repo file onto their place path.
 | `HudNotices` | Boofy | read-only for us; never write from `src` |
 | `FieldBag` | Boofy | read-only for us; never write from `src` |
 | `Outfitters` | Boofy | read-only for us; never write from `src` |
-| `FootDust` | Boofy | read-only for us; never write from `src` |
 | `Boot` | Boofy | read-only for us; never write from `src` |
+
+`FootDust` is not in this table: Boofy's 20:32 and 21:34 UTC notes in `SAVE-LOCK.md` say `FootDust` is
+ours alone and read-only for him. `src/client/FootDust.luau` is our script; it is not a Boofy
+place-only shadow.
 
 The full list is whatever
 `python3 scripts/place_scripts.py diff --place <place-export.rbxlx> --src projects/hidden-gems-beta/src`

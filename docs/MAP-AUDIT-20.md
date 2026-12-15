@@ -60,12 +60,12 @@ before/after pictures; no draw-call or triangle numbers; no v635 movement snapsh
 
 ## 3. Round log
 
-One heading per round on `BOARD-BUFFY.md`; Boofy logs his own rounds on `BOARD-BOOFY.md`. This table
-is empty until round 1 runs.
+One heading per round on `BOARD-BUFFY.md`; Boofy logs his own rounds on `BOARD-BOOFY.md`. Round 1
+ran 2026-12-15 22:58 UTC; later rounds fill as they run.
 
 | round | Roasted | Fixed | Verified | New problems |
 | --- | --- | --- | --- | --- |
-| 1 |  |  |  |  |
+| 1 | R6 pickaxe arm frozen while attributes and C0 read back moved (fixed `1ef6947`); `FootDust` wrongly listed as Boofy place-only, `test_save_safety` red; cards still 9 px rarity word and one gold frame (`CardArt` / read-only `HudLayout`); W02/W03 faults and parked mine floor unchanged | `MoveFeel` no longer resets `Right Shoulder.C0` while idle or carrying a tool; `PickaxeSwing` writes R6 shoulder `Transform` in `BindToRenderStep` at `Character + 10` after the Animator; `FootDust` moved out of Boofy place-only table and guard | `test_save_safety` 14, `test_pickaxe_grip_swing` 6, `test_pickaxe_combo` 5, `test_movement_upgrade` 7, `test_one_play_driver` 10, `test_bare_hands` 4, `test_map_audit_loop` 9 pass; Luau parse 0 syntax errors; no Studio/Play proof here | none from these edits; local chat to clip visible chop and R6 avatar; round 2 inspects card label size and frame colour plus missing map evidence |
 | 2 |  |  |  |  |
 | 3 |  |  |  |  |
 | 4 |  |  |  |  |
