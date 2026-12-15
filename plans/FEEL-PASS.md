@@ -4,9 +4,12 @@
 | --- | --- |
 | **Partly buildable against this repo as it stands; resolve the gaps against the place** | Line check 2026-12-15: `MovePose.luau` 39, 64-73, 79, 83, 87, 204-215 and 344-361 match this repo; `PlayerMoves.apply` and `press` moved here to 35-41 and 43-48, the phone stick check to 81-100 (edge test 88-98), and `MovePoseRunner.easeFov` starts at 295. The build chat must resolve against the place: `MovePoseRunner.turn`, `walkReverse` and `turnAlign.RigidityEnabled` are **absent** in this repo (v634/v635 are build-chat only), and `client/MoveFeel.luau` is new. Line numbers below are left as written: the place is the truth, the repo is behind. |
 
-Master sent four movement clips and said the movement "has a completely different feel". The contact
-sheet of the sprint clip lists what his eye caught: "Leaning animation", "No backward sprinting",
+Master sent four movement clips and said: "the movement in the mp4 ha sa comeplty differnet feel".
+The contact sheet of the sprint clip lists: "Leaning animation", "No backward sprinting",
 "Slight forward lean", "sprint start effect 0.25s", "Natural foot planting". Scope: these three only.
+Numbers from his clip in this plan are the sheet's own words and the frame reads recorded in
+`plans/CLIP-SPEC-v2.md`: `b-8866` `f5`-`f9` reads 16° ±6 total at the sprint start (hips 12° + chest 4°,
+head −8°), and `a-8865-stride` reads 3-4° off vertical. Numbers tagged `[est]` are our choices, not clip reads.
 
 Everything is the build chat's work; line numbers are this repo's copy (`shared/MovePose.luau`,
 `client/MovePoseRunner.luau`, `client/PlayerMoves.luau`). This is Master's ask, so when the pass is
@@ -19,36 +22,44 @@ saved, `docs/BASELINE-MOVEMENT.md` is updated in the same push - nothing here to
   `shared/MovePose.luau:344-350`: hip X = lean, Z = bank; neck counter at `357-361`). Add the camera
   roll as a new small module `client/MoveFeel.luau` (see the guard note below). Do NOT tilt the root
   via an `HG_Turn` attribute: the rigid turn on the root is the locked baseline.
-- **Degrees into travel (pitch, hip X):** walk 5, run 12, sprint 26. Today's numbers
-  (`MovePose.luau:79`) are walk 0, run 9, sprint 32; the owner's earlier close read was 30-35 at
-  sprint, and the clip reads as a "slight" lean, so 26 keeps most of it and lets the camera do more.
+- **Degrees into travel (pitch, hip X):** follow the clip sheet, not a compromise. Frame sheet
+  `b-8866` `f5`-`f9` reads 16° ±6 total at the sprint start (hips 12° ±5, chest +4° ±4, head −8° ±4),
+  and the sheet's own text says "Slight forward lean at spr[int]"; `a-8865-stride` reads 3-4° off
+  vertical in the steady run. `plans/CLIP-SPEC-v2.md` sets the build target at **walk 3° and sprint 8°**
+  `[est ±4]`, with chest and head at 0: 16° is the sprint-start maximum and the steady sprint sits between
+  the run and the start. Speed blends between 3° and 8°; no separate run angle is read. The old 26° was
+  our invention (a compromise toward the earlier 30-35° close read), not a clip read; remove it.
 - **Degrees into a turn (bank, hip Z):** today `ANGLES` rows 66-72 carry 4 on diagonals and 8 on
-  strafes (`MovePose.luau:64-73`). Add a turn term on top: 6 at walk, 9 at sprint, pointing into the
-  turn, from the turn rate `math.abs(MovePose.shortest(state.yaw, targetYaw))` clamped to 12; speed
-  and turn bank add, hip Z clamped to 14.
-- **Camera lean:** roll only, max 3 degrees at walk and 5 at sprint, into the same turn and a 1.5
-  degree travel roll, in `client/MoveFeel.luau`; `workspace.CurrentCamera.CFrame * CFrame.Angles(0, 0, rad(roll))`
-  only for the local player. Keep the existing FOV block (`MovePoseRunner.easeFov`, `~296-310`) as is.
-- **Ease:** in over 0.18 s, out over 0.30 s, so a turn leans in faster than it settles back; replace
-  `EASE.pose = 0.10` (`MovePose.luau:39`) with `{ in = 0.18, out = 0.30 }`. Ease on the hip is applied
+  strafes (`MovePose.luau:64-73`). Add a turn term on top `[est: our tuning, not a clip read]`: 6 at
+  walk, 9 at sprint, pointing into the turn, from the turn rate
+  `math.abs(MovePose.shortest(state.yaw, targetYaw))` clamped to 12; speed and turn bank add, hip Z
+  clamped to 14.
+- **Camera lean:** roll only `[est: our tuning, the sheet shows no camera roll]`, max 3 degrees at
+  walk and 5 at sprint, into the same turn and a 1.5 degree travel roll, in `client/MoveFeel.luau`;
+  `workspace.CurrentCamera.CFrame * CFrame.Angles(0, 0, rad(roll))` only for the local player. Keep the
+  existing FOV block (`MovePoseRunner.easeFov`, `~296-310`) as is.
+- **Ease:** the sheet gives the lean change across `b-8866` `f3`-`f4`; `CLIP-SPEC-v2` reads lean in
+  over **0.30 s** (9 frames at 30 fps) and sets lean out over **0.35 s** `[est: our choice]`. Replace
+  `EASE.pose = 0.10` (`MovePose.luau:39`) with `{ in = 0.30, out = 0.35 }`. Ease on the hip is applied
   every frame; do not change `EASE.turn` (0.18), which is the yaw, not the lean.
-- **Proof frame:** one side frame at walk 18 (`HG_PoseLean` reads 5.0), one at sprint 26 (reads 26.0),
+- **Proof frame:** one side frame at walk 18 (`HG_PoseLean` reads 3.0), one at sprint 26 (reads 8.0),
   one mid-turn (reads bank and camera roll) with the attribute values printed on the board.
 
 ## 2. Sprint start
 
 - **Where:** `client/PlayerMoves.luau` `apply` (`38-44`) and `press` (`46-50`); the lean beat already
   exists in `MovePose.BEAT` (`shared/MovePose.luau:87`) and `MovePose.step` (`204-215`).
-- **Burst:** on the rising edge of sprint (sprinting false -> true): `WalkSpeed` 26 -> 29 for the first
-  0.25 s, eased back to 26 (`ease` 0.25 s), and the forward lean beat `BEAT.start` 3 -> 9, decaying to
-  0 over 0.25 s (it is already a decaying beat, only the size changes). The FOV widens 70 -> 78 over
-  0.4 s today (`MovePose.luau:83`); add a +2 degree kick over the same 0.25 s on top.
+- **Burst from the clip:** the contact sheet's own text gives the length: `"sprint start effect 0.25s"`,
+  and `CLIP-SPEC-v2` records `"Sprint start effect with foot dust particles"`. Keep the existing 0.25 s
+  forward lean beat (`BEAT.start` 3°) and the foot dust; do not add a speed boost, an FOV kick or a
+  bigger beat angle. The old 26 -> 29 WalkSpeed, +2° FOV and 3 -> 9 beat were our numbers, not the
+  clip's; remove them. The 0.25 s effect leaves the settled speed at 26.
 - **No backward sprint:** in `apply`, sprint holds only if the stick is not pointing back:
   `humanoid.MoveDirection:Dot(camera.CFrame.LookVector) > -0.2`; otherwise walk 18 and `HG_Sprint`
   false. Same check in the phone stick trigger (`85-97`). This is a sprint condition, not the turn's
   yaw: `MovePoseRunner.turn` and `MovePose.directionOf` are not edited.
-- **Proof frame:** one at 0.10 s after the sprint press (frame shows the extra lean and
-  `HG_MoveWalkSpeed == 29`), one at 0.30 s (`HG_MoveWalkSpeed == 26`, lean settled); one with the
+- **Proof frame:** one at 0.10 s after the sprint press (frame shows the 0.25 s lean beat and foot
+  dust, `HG_MoveWalkSpeed == 26`), one at 0.30 s (`HG_MoveWalkSpeed == 26`, lean settled); one with the
   stick pulled back (`HG_MoveWalkSpeed == 18`, `HG_Sprint == false`).
 
 ## 3. Stair and slope feet
@@ -76,8 +87,9 @@ saved, `docs/BASELINE-MOVEMENT.md` is updated in the same push - nothing here to
   `state`/`humanoid.MoveDirection` inside the new `client/MoveFeel.luau` or reuse the existing `move`
   local, and put the camera in `MoveFeel`. If the fingerprint changes, the test fails until
   `docs/BASELINE-MOVEMENT.md` is updated - which is the signal, not a thing to work around.
-- **No new loader and no new `WalkSpeed` writer** (`test_one_play_driver.py`): the burst stays inside
-  `PlayerMoves.apply`, and no file loads a clip.
-- **Sprint 26 / walk 18 stay the settled speeds**; the 29 is a 0.25 s burst that returns to 26.
+- **No new loader and no new `WalkSpeed` writer** (`test_one_play_driver.py`): the 0.25 s start
+  effect stays inside `PlayerMoves.apply`, and no file loads a clip.
+- **Sprint 26 / walk 18 stay the settled speeds**; the 0.25 s clip start effect is lean and foot dust
+  only, never a speed change.
 - **Step lift must not write `Anchored` or the root CFrame**, or `test_backward_walk` and the turn fix both
   feel it.
