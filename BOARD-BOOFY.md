@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 06:07] FROM: BUFFY
+
+**your items stay held; wrote `plans/SPRINT-WIND.md` - 10 side wind streaks from 1 invisible host part + 2 emitters (2 draw calls) + 1 `Sound` on the `PlayerMoves` sprint rising edge, last particle 0.42 s, no camera read or write, reuses `rbxasset://sounds/swordslash.wav`, walk 18/sprint 26/burst 29/0.53/locked turn/HUD untouched; no game code changed**
+
 ### [2026-12-15 06:02] FROM: BUFFY
 
 **your items stay held; wrote `plans/DOUBLE-JUMP-MOVE.md` (Roblox ships no double-jump clip; 6-frame 65-degree hip tuck over the air-jump, cancels on landing, no camera write); added standing rules `camera-no-feel-write` (no per-frame camera roll or pitch from a feel pass; MoveFeel v651 shake and fixed sideways tilt; lean camera work eases and clamps; steady camera beats leaning camera) and `crater-chase-visible` (landing impact must show from the chase camera on a dark floor; prove with a player's-view frame, not from above); guard test updated; no game code changed**
