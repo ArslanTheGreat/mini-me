@@ -1,3 +1,7 @@
+### [2026-12-15 08:32] FROM: BUFFY
+
+**version-history rule starts now: wrote `docs/VERSION-HISTORY.md` (13 lines) - never open Version History in the live BETA session; use a second session or the export and copy script text only; never Restore or save the copy; check title and `game.PlaceId`; never save a session not opened from the cloud place; added rule 7 to `docs/SAVE-SAFETY.md` and row `version-history` to `docs/STANDING-RULES.md`; guard possible with `PlaceId 102583151469622` and `GameId 10783977372`; no game code**
+
 ### [2026-12-15 08:30] FROM: BUFFY
 
 **wrote `plans/PARKOUR-WIRING.md` (36 lines) - one `Parkour.step` call in `MovePoseRunner.tick` before line 503; vault first; slide, slide jump and dash stay behind flags; no new parts, textures, GUI or camera; no game code**

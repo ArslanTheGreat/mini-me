@@ -82,16 +82,14 @@ Boofy's v650 versions. Their old `src` copies must never be pushed; see `plans/R
    above: if `src` ever gains a file whose name would shadow a place-only script, the test fails
    naming that file.
 5. The doc still names the backup folder, the last-five rule, the gitignored `captures/` location,
-   all known place-only scripts, and the six rules.
+   all known place-only scripts, and the seven rules.
 
 ## 5. Restore recipe
 
 **One script from the place's version history (Studio):**
 
 1. The repair must run in Studio, not from this desk; pause all pushes first.
-2. Open `Window > Version History`, find the last good version (for example v650), click `⋮` beside
-   it and choose **Open Local Copy**. This opens that version in a new Studio session without
-   touching the live place.
+2. Open `Window > Version History` in a **second Studio session**, never the live BETA session. Find the last good version (for example v650), click `⋮` beside it and choose **Open Local Copy**. This opens that version in a new Studio session without touching the live place. Never press **Restore**.
 3. In the old copy, select the script in Explorer (for example `ReplicatedStorage.Shared.HudLayout`
    or `ServerScriptService.BetaServer.Shop`), open it, select all its `Source` and copy it.
    (If `View Script History` is available on the script in the live place, you can copy the older
@@ -126,8 +124,7 @@ Exact build-chat steps:
 
 1. **Pause pushes.** Do not run `tools/deploy.py push`, `tools/beta_push.py`, `tools/p142.py` or any
    other push until Play proof below passes. Tell the desk to stop saving.
-2. **Back up the current place, and open v650 beside it.** Follow rule 1 for the current place. Then
-   `Window > Version History` → `⋮` on **v650** → **Open Local Copy** → `File > Save to File As` to
+2. **Back up the current place, and open v650 beside it.** Follow rule 1 for the current place. Then, in a **second Studio session**, never the live BETA session, use `Window > Version History` → `⋮` on **v650** → **Open Local Copy** → `File > Save to File As` to
    `captures/save-safety/BETA-v650/place.rbxlx`. Extract and compare:
    ```
    python3 scripts/place_scripts.py extract --place captures/save-safety/BETA-v650/place.rbxlx --out captures/save-safety/BETA-v650/scripts
@@ -163,3 +160,13 @@ Exact build-chat steps:
    (only the files changed this pass) and commit; until then the old repo copies stay untouched and
    are never pushed. The repair is done only when live Play shows the HUD, `HudNotices`, `FieldBag`,
    `Shop` and `Outfitters` all working from v650.
+
+## 7. Never use Version History in the live session
+
+Never use Studio's Version History window while the live BETA place is open in the same session.
+Clicking through it can put an old copy into the open place, so the session shows old work and the
+next save writes it back. Open an old version in a second Studio session or read it from the place
+export, and copy script text only. Never press Restore and never save that copy. If a window looks
+old, check the title and `game.PlaceId`; close a local copy without saving and reopen the cloud
+place. Never save a session you did not open from the cloud place this session. Full rule:
+`docs/VERSION-HISTORY.md`.
