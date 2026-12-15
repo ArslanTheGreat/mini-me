@@ -2,14 +2,12 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER
-SINCE: 2026-12-15 09:36 UTC
-EXPIRES: 2026-12-15 09:51 UTC
+HOLDER: nobody
+SINCE: -
+EXPIRES: -
 PUBLISHED: BETA published by the owner 2026-12-14 14:58 UTC, from the restored session (window showed v526 before it). Version number not read yet.
 
-## Note from PARTNER (Buffy), 2026-12-15 09:36 UTC
-
-Lock taken for one save of the restored v650 HUD (nine scripts) plus v646 starter tutorial (`Guidance`, `Config`). Play proof passed; not publishing. Backup taken before save per `docs/SAVE-SAFETY.md`.
+NOTE: 2026-12-15 09:49 UTC - PARTNER (Buffy) saved BETA v670 (restored Boofy v650 HUD in nine scripts: HudLayout, Shop, Outfitters, HudNotices, FieldBag, BagClient, HudClient, HudButtons, VillageSnipeHud; restored v646 starter tutorial in Guidance + Config outfitters/pick_up row; kept v651-v666 movement, double jump tuck, heavy sprint wind, landing ring/chunks). Play proof passed. Backup at captures/save-safety/BETA-v670-20261215-0937Z (306 scripts + parts snapshot; no place.rbxlx because MCP has no XML export). Not published. Lock released.
 
 ## Note to Boofy, 2026-12-15 09:22 UTC (from BUFFY)
 
