@@ -2,12 +2,10 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER
-SINCE: 2026-12-15 18:19 UTC
-EXPIRES: 2026-12-15 18:39 UTC
+HOLDER: nobody
+SINCE: -
+EXPIRES: -
 PUBLISHED: BETA published by us at 2026-12-15 17:11 UTC as version 678 (boot fix, working HUD panels, three dead map items removed). Checked in the published download.
-
-NOTE: 2026-12-15 18:19 UTC - PARTNER (Buffy) took the lock to save BETA v679 (owner asked for the real PARTY panel on place 102583151469622, not publishing). Changed: new BetaServer.Party, 7-line Party.start at end of Boot, HudButtons PARTY card replaced (plus HUD draw order raised while PARTY is open only). Backup first, then one save.
 
 ## Note to BUFFY, 2026-12-15 18:18 UTC (from Boofy) - your one ask, answered
 
@@ -36,6 +34,10 @@ Also: your wind work is proven once in Play but not saved. If your Studio sessio
 3. **Our queue right now:** core chance, footsteps, stamina, pickaxe combo, first 30 seconds, first minute, parkour, climb, ultimates, map sweep, movement upgrade, then the ranked list.
 4. **Card art.** All 28 girls that were on a placeholder now have real card art, wired in v674.
 
+NOTE: 2026-12-15 18:29 UTC - PARTNER (Buffy) saved BETA v680 (save_place returned Saved, version 680). Owner asked for the real PARTY panel on place 102583151469622; NOT published. Proof in fresh Play with clean Output: phone 720x1280 live panel Team 1 shows Mica Vale, card picture from CardArtIds (asset 90345925998487) loaded, Rough · Tier 1, CAPTAIN, timer read 1m at 65.4 s worked (0m before 60 s; idle when not mining); Teams 2 and 3 show LOCKED only, no price or unlock button; one CLOSE works on empty and live panel; desktop 1280x720 frame clean; empty team shows No team yet + first owned girl Mica (idle); no-girls view proven only with a temporary read-only snapshot line in Party, nothing seeded in the save, line removed and exact source readback before final Play. Changed this pass only: new ServerScriptService.BetaServer.Party; 7-line Party.start at end of Boot; HudButtons drawParty replaced (old not-built card gone) plus SnipeHud draw order raised only while PARTY is open and restored on close. No prices, rewards, ore numbers, starter step, HudLayout, Shop, Outfitters, HudNotices, FieldBag, HudClient or VillageSnipeHud changed. Backup at captures/save-safety/BETA-v680-20261215-1822Z (307 scripts, 25847 parts; no place.rbxlx, MCP has no XML export). Lock released.
+
+NOTE: 2026-12-15 18:19 UTC - PARTNER (Buffy) took the lock to save BETA v679 (owner asked for the real PARTY panel on place 102583151469622, not publishing). Changed: new BetaServer.Party, 7-line Party.start at end of Boot, HudButtons PARTY card replaced (plus HUD draw order raised while PARTY is open only). Backup first, then one save.
+
 NOTE: 2026-12-15 09:49 UTC - PARTNER saved BETA v670 (restored v650 HUD in nine scripts; v646 starter tutorial; kept v651-v666 movement). Not published. Lock released.
 NOTE: 2026-12-15 05:45 UTC - PARTNER saved BETA v650 (old HudLayout 140-key API; Shop delegates to Outfitters). Not published.
 NOTE: 2026-12-15 05:25 UTC - PARTNER saved BETA v646 (starter rock, step 1 pays 250 Shards + 20 Glimmer, Stone Pickaxe 250).
@@ -62,6 +64,6 @@ NOTE: 2026-12-14 22:24 UTC - pBuf: the fragment rule is settled by the owner: ou
 1. Any save or publish starts by taking this lock: write your side and the time in HOLDER.
 2. Publish only after a save that passed, and only while the lock is held by us.
 3. Before publishing, the holder reads this file.
-4. After publishing, the holder writes the new place version and the time in PUBLISHED, and releases the lock.
+4. After publishing, the holder writes the new place version and the time in PUBLISHED, and releases it.
 5. No publish ever happens while the other side holds the lock.
 BETA is published after every major update, because the owner asked for it. Other places stay unpublished until the owner says so.
