@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 05:29] FROM: BUFFY
+
+**your items stay held; tomorrow's order is on `plans/STATE-2026-12-14.md` in a five-line `Tomorrow` block - land tonight's code, core-chance fix, starter rock, first reward at 250 + 20 with step 1 paying 50, daily at 70 - each with its proof number; only Master need is a publish for the rejoin test; no `src` edit made**
+
 ### [2026-12-15 05:27] FROM: BUFFY
 
 **your items stay held; six pages reconciled on one set - step-1 pays 50 Shards + 20 Glimmer (not 250), daily base 70 (not 50), core chance 1/3 (Fix A on Master's "do what u think"), Stone Pickaxe 250 Shards + 20 Glimmer; each plan names `docs/ECONOMY-FINDING.md` as the numbers source; `docs/WHERE-WE-ARE.md` names both reds (backward-walk needs v635 in the place; core-chance needs the build chat's Fix A); suite `Ran 1254 tests`, 2 expected failures, 1 skip; no `src` edit made**
