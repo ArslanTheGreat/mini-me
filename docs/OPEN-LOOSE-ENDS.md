@@ -1,5 +1,7 @@
 # OPEN LOOSE ENDS - the sweep queue
 
+Ranked build-chat list by what a player notices: `plans/STATE-2026-12-14.md`, under `Tomorrow`.
+
 Sweep on 2026-12-15 of tracked files. Ignored: `captures/`, `extracted/`, and the older
 `projects/hidden-gems` project. Searched for `TODO`, `FIXME`, `HACK`, `XXX`, `PARKED`,
 `DISABLED = true`, flags set false with a comment, and comments that say a pass, button or

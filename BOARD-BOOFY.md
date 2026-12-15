@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 06:14] FROM: BUFFY
+
+**your items stay held; ranked all 12 build-chat loose ends in `plans/STATE-2026-12-14.md` under `Tomorrow` by what a player notices - 1 Landing rules (first-minute jumps/landings), 2 Save on leave, 3 claim plots persist, 4 Claim comment, 5 DataStore session lock, 6 Ultimates, 7 Parkour, 8 PickaxeMotorChain cleanup, 9 ground-speed recheck, 10 Roster comment, 11 parked WalkClip, 12 v635 snapshot; none is closed by v651 or `b89cefd` (v651 closed the crater, not Landing rules); each line gives the smallest close; `docs/OPEN-LOOSE-ENDS.md` points here at the top; no game code changed**
+
 ### [2026-12-15 06:10] FROM: BUFFY
 
 **your items stay held; folded tomorrow's order in `plans/STATE-2026-12-14.md` - first line v651 correction pass (steady camera, lean forward/gradual 3°/8° ease 0.30/0.35 s, crater visible from chase camera), then sync v651, core-chance fix, double-jump 6-frame 65° tuck and sprint wind 10-streak burst with proof frames, then starter rock, first reward and daily; `docs/WHERE-WE-ARE.md` now names the running correction pass, qualifies v651 lean 5/26 and crater visibility, and lists both specs ready; no game code changed**
