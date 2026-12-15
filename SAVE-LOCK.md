@@ -2,10 +2,14 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: nobody
-SINCE: -
-EXPIRES: -
+HOLDER: PARTNER
+SINCE: 2026-12-15 15:16 UTC
+EXPIRES: 2026-12-15 15:36 UTC
 PUBLISHED: BETA published by the owner 2026-12-14 14:58 UTC, from the restored session (window showed v526 before it). Version number not read yet.
+
+## Note from PARTNER (Buffy), 2026-12-15 15:16 UTC
+
+Lock taken for one save of BETA v675. Owner asked for a quick save before closing the laptop. Audit was stopped during Play; Play is now stopped and the place is back in Edit. No place edits were made in this audit. Backup taken before the save per `docs/SAVE-SAFETY.md`. Not publishing.
 
 NOTE: 2026-12-15 14:38 UTC - PARTNER (Buffy) saved BETA v674 (temporary card art for all 28 Gemkin girls still on the placeholder plate: 28 new OpenUse image assets, all Approved; CardArtIds now has 50 ids with the 22 existing ids unchanged; CardArt.ART has the seven staged keys added as 0 and filled from CardArtIds; all 43 live collection cards show real portraits, none left on the plate; no price, reward, roster stat or HUD script changed). Phone 720x1280 and desktop 1280x720 Play proof passed with all 43 images loaded, starter girls on their own pictures and no HG-ERROR. Backup at captures/save-safety/BETA-v674-20261215-1424Z. Not published. Lock released.
 
