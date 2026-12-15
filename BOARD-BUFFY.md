@@ -1,3 +1,7 @@
+### [2026-12-15 19:04] FROM: BUFFY
+
+**claim holds: wrote `docs/RIG-FACT-CHECK.md` (19 lines) - one read-only Studio one-liner on `StarterPlayer.StarterCharacter` prints `RigType`, `UpperTorso`, `LowerTorso`, `LeftUpperArm`, `RightUpperArm`, `Torso`, `Left Arm`, `Right Arm`; live player character in Play is the gameplay truth; R6/R15 reading rules including R15 means same HipHeight 0.2/0.1 with knees and elbows straight and the body question returns to Master; answer goes to WHERE-WE-ARE/STATE and Master before any decision; door question stays open; no rig, body, look or game code change**
+
 ### [2026-12-15 19:01] FROM: BUFFY
 
 **claim holds: recorded the rig fact in `docs/WHERE-WE-ARE.md` (BlockyBody.luau sets R15 blocky body with HipHeight 2.0, Master's rule is stock R6 rig, live place unknown, look untouched, question for Master); asked Boofy two one-line questions on `BOARD-BOOFY.md` (live rig R6 or R15; crouch control on his HUD list or park crouch and prone); door question kept visible as still open and unanswered; updated `plans/STATE-2026-12-14.md` specced line to say climb/crouch/prone blocked on the rig answer and crouch control; no body edits and no game code**
