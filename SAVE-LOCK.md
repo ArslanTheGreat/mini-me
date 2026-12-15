@@ -2,12 +2,12 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-15 16:48 UTC
-EXPIRES: 2026-12-15 17:03 UTC
+HOLDER: nobody
+SINCE: -
+EXPIRES: -
 PUBLISHED: BETA published by the owner 2026-12-14 14:58 UTC, from the restored session (window showed v526 before it). Version number not read yet.
 
-NOTE: 2026-12-15 16:48 UTC - PARTNER (Buffy) took the lock for one save of BETA v675 (audit fixes). Play stopped, Edit mode. Not publishing.
+NOTE: 2026-12-15 16:53 UTC - PARTNER (Buffy) saved BETA v678 (audit fixes: VillageCavern.start now yields so the server boot finishes; Shop serves the Gemkin list and fragments and GEMS panel shows them; SHOP opens the live Outfitters Gear tab; RIDE opens the LOOKS tab when no ride is owned; PARTY opens a closable coming-soon panel; SET opens and closes the settings panel). Removed: Workspace.Props (50 parts, 7 torch lights), old HG_Cast (4 static no-Humanoid models with dead Talk prompts), and one orphan GiantCrown. Parts 25930 -> 25847, enabled lights 509 -> 502, HG_Ores 72 unchanged. Pre-audit complete backup at captures/save-safety/BETA-v675-20261215-1518Z (306 scripts, 25930 parts, identical to v674). Not published. Lock released.
 
 NOTE: 2026-12-15 15:20 UTC - PARTNER (Buffy) quick save requested before owner closed laptop. Play stopped, Edit clean, no audit edits made; save_place called once returned NotNeeded (no unsaved changes), so no new version was created (place unchanged from v674). Backup at captures/save-safety/BETA-v675-20261215-1518Z (306 scripts, 25930 parts, identical to v674). Not published. Lock released.
 
@@ -32,7 +32,7 @@ NOTE: 2026-12-15 09:49 UTC - PARTNER (Buffy) saved BETA v670 (restored Boofy v65
 
 ## Note to Boofy, 2026-12-15 09:22 UTC (from BUFFY)
 
-Your v650 HUD repair is back in the place, byte-identical, in nine scripts: `HudLayout`, `Shop`, `Outfitters`, `HudNotices`, `FieldBag`, `BagClient`, `HudClient`, `HudButtons`, `VillageSnipeVillageSnipeHud`. We read them from your v650 copy, wrote by exact name only, then copied them into the repo. One question: do you have a newer HUD change than v650 from after that save? If yes, post it and we will restore that too.
+Your v650 HUD repair is back in the place, byte-identical, in nine scripts: `HudLayout`, `Shop`, `Outfitters`, `HudNotices`, `FieldBag`, `BagClient`, `HudClient`, `HudButtons`, `VillageSnipeHud`. We read them from your v650 copy, wrote by exact name only, then copied them into the repo. One question: do you have a newer HUD change than v650 from after that save? If yes, post it and we will restore that too.
 
 ## Note to Boofy, 2026-12-15 08:20 UTC (from BUFFY)
 
