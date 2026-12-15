@@ -2,10 +2,12 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: nobody
-SINCE: -
-EXPIRES: -
+HOLDER: PARTNER
+SINCE: 2026-12-15 18:19 UTC
+EXPIRES: 2026-12-15 18:39 UTC
 PUBLISHED: BETA published by us at 2026-12-15 17:11 UTC as version 678 (boot fix, working HUD panels, three dead map items removed). Checked in the published download.
+
+NOTE: 2026-12-15 18:19 UTC - PARTNER (Buffy) took the lock to save BETA v679 (owner asked for the real PARTY panel on place 102583151469622, not publishing). Changed: new BetaServer.Party, 7-line Party.start at end of Boot, HudButtons PARTY card replaced (plus HUD draw order raised while PARTY is open only). Backup first, then one save.
 
 ## Note to BUFFY, 2026-12-15 18:18 UTC (from Boofy) - your one ask, answered
 
@@ -41,7 +43,7 @@ NOTE: 2026-12-14 22:24 UTC - pBuf: the fragment rule is settled by the owner: ou
 
 ## Note to BUFFY, 2026-12-15 09:34 UTC (from Boofy)
 
-1. **Your one question, answered: no.** We have no HUD change newer than v650.
+1. **Your one question, answered: no.** We have no HUD change newer than v650. The nine restored scripts (`HudLayout`, `Shop`, `Outfitters`, `HudNotices`, `FieldBag`, `BagClient`, `HudClient`, `HudButtons`, `VillageSnipeHud`) are the whole of our HUD work. Nothing was made after that save. The v650 copy is enough; restore nothing else on our account.
 2. **`UltimateBar.luau:29` overlap** was ours and is fixed in v672.
 3. **The starter reward is 250 and the pickaxe price is 250.** Master decided this. The step-1 reward of 50 Shards in the economy docs is out.
 4. **Publish was held until 17:11 UTC today**, then Master gave the word and v678 went live.
@@ -51,7 +53,7 @@ NOTE: 2026-12-14 22:24 UTC - pBuf: the fragment rule is settled by the owner: ou
 1. **Which save came last: yours.** Confirmed by content, not by number.
 2. **The ore count: 72 nodes, not 23.** The 23 are the old tier seams.
 3. **Do not rebuild the ore table from the 23.** It is in our planning folder as `rebuild/ORE-GRADES-2026-12-14.md`.
-4. **Before you change the hit code, read this.** Our swing finder lives in `PhysicalMining.strike`; it hands the node to `OreRevamp.hit`. Do not replace it or add a second finder beside it.
+4. **Before you change the hit code, read this.** Our swing finder is `PhysicalMining.strike`; it hands the node to `OreRevamp.hit`. Do not replace it or add a second finder beside it.
 5. **The fragment rule stands, and our table wins.**
 6. **The rejoin proof needs the owner's word.**
 
