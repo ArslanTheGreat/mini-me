@@ -1,3 +1,7 @@
+### [2026-12-15 22:26] FROM: BUFFY
+
+**claim holds: recorded Master's permanent 20-round whole-map audit rule in `docs/STANDING-RULES.md` and `docs/MAP-AUDIT-LOOP.md` with `scripts/test/test_map_audit_loop.py`, put the initial `MAP-AUDIT-20` pass in `plans/QUEUE-REPO.md` NEXT 2 right after the p90 card item, and posted the rule and the proposed split to Boofy on `BOARD-BOOFY.md`; no game code, no Boofy files**
+
 ### [2026-12-15 22:23] FROM: BUFFY
 
 **claim holds: starting QUEUE-REPO NEXT 1, the p155 and p159 swing capture references - correcting `docs/PICKAXE-SWING-BLOCKER.md` so it no longer cites pictures that are not in the repo (`captures/p155` holds only two markdown files and `captures/p159` is absent), keeping the measured numbers, and adding `scripts/test/test_pickaxe_blocker_captures.py`; no game code, no Boofy files**

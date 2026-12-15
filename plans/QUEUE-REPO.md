@@ -138,6 +138,12 @@ this file does not copy them. This side does not edit `src`: the build side owns
   exist in `captures/p155`, says the pictures are not in the repo, keeps the measured numbers, and
   `scripts/test/test_pickaxe_blocker_captures.py` checks every explicit capture path in that page
   and proves a missing path fails. No game code.
+- The map-audit loop rule: Master's permanent 20-round whole-map audit rule is in
+  `docs/STANDING-RULES.md` (`map-audit-loop`) and `docs/MAP-AUDIT-LOOP.md`, guarded by
+  `scripts/test/test_map_audit_loop.py`; the log is one `map audit round N of 20` heading per round
+  on `BOARD-BUFFY.md` with Roasted, Fixed, Verified and New problems, the queue item type is
+  `MAP-AUDIT-20`, and `BOARD-BOOFY.md` carries the rule and the proposed audit split for Boofy. No
+  game code.
 
 ## NOW
 
@@ -150,6 +156,15 @@ No repo-desk job is in progress after the p155 and p159 swing capture references
    `captures/p90/07-cards.jpg`, which is not in the repo (`captures/p90` is absent). Correct both
    pages to say the picture is missing while keeping the quoted card measurements, and guard
    explicit capture paths in `docs/CARD-UI-RULES.md`.
+2. **MAP-AUDIT-20: the initial full-map 20-round pass**: starts as soon as the build chat finishes
+   its current job. Inspect the whole map every round, roast it without mercy, fix real problems in
+   the order critical bugs, gameplay/navigation, visual quality, performance, polish, verify, and
+   record new problems. Log rounds 1 to 20 on `BOARD-BUFFY.md` as `map audit round N of 20` with
+   what was roasted, what was fixed, how it was verified and new problems found; no fake progress,
+   no skipped rounds, never trade function for look, keep working systems, leave parked work
+   parked, never edit Boofy's read-only files, and put his side on `BOARD-BOOFY.md`. After round 20
+   post the full-map inspect, main-system tests, regressions, performance, collision/navigation and
+   honest final assessment. Full format: `docs/MAP-AUDIT-LOOP.md`.
 
 ## PARKED - chibis, then the mine (owner's word)
 
