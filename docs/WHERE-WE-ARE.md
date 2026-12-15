@@ -5,7 +5,7 @@ Numbers source: `docs/ECONOMY-FINDING.md`.
 Suite number: 1261 tests in this repo is the real one.
 A green suite in another clone may not match; run `python3 -m unittest discover -s scripts/test` on current `main`.
 
-## Live in the place at v651
+## Live in the place at v666
 
 - Walk.
 - Sprint.
@@ -16,19 +16,22 @@ A green suite in another clone may not match; run `python3 -m unittest discover 
 - Break seams bare-handed: 4 hits, 5 Shards.
 - The lean at v651 (walk 5, sprint 26) and mid-turn bank 7.6; the correction pass moves the lean to the clip's forward, gradual numbers.
 - Sprint burst at speed 29 (burst 0.53).
-- Double jump: `HG_Jumps == 2`.
+- Heavier sprint wind: 32 streaks, speed 42-58, life 0.42-0.58 s, +4° FOV push that eases back.
+- New landing mark: 5.34-stud indentation ring plus 16 pooled Slate chunks, 8 thrown per landing, all anchored, non-colliding, no query, faded to zero.
+- Sprint arm overlay: extra 23-26° of shoulder swing, walk near baseline.
+- Double jump: `HG_Jumps == 2`; v660 adds the 6-frame 65° hip tuck.
 - Landing crater at v651: pool of 4 parts, never a hole; a 20-stud drop made crater 2, a normal hop made none. The correction pass must make it visible from the chase camera on the dark floor.
 - Stair step lift of 0.18 studs. It hides foot clipping on steps; it does not read as a foot plant.
 - Shop reads the pickaxe ladder: Stone Pickaxe 250 Shards + 20 Glimmer, cap 8; a real purchase took tier 1 to 2.
 - maybe: ores pay fragments.
 
-## Running now
+## Saved at v666
 
-- **Feel pass (running now; Master waiting):** heavier wind around the whole body, speed push on the burst, smaller landing mark with chunks at the sides, bigger sprint arm swing. The v651 correction (steady camera, forward lean 3°/8°, visible crater) is the gate. Not saved yet.
+- The feel pass is in the place: heavier wind, new landing mark, sprint arm overlay. No phone frame yet.
 
 ## Built, waiting for the place
 
-- Core-chance fix (commit `b89cefd`): one core in three breaks; average 59.83 → 23.28 Shards a seam. Not saved yet; needs the next save window.
+- Core-chance fix (commit `b89cefd`): one core in three breaks; average 59.83 → 23.28 Shards a seam. Not in this repo; the place still needs the check.
 
 ## Specs ready for the next pass
 
@@ -43,7 +46,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## Known reds and skips (expected)
 
 - **Backward-walk skip** (`test_backward_walk.BackwardWalk.test_the_real_code_handles_a_backward_vector`): `baseline/movement-v635` holds 0 of 6 files, so the test says the snapshot is missing and skips the v635 comparison.
-- **Core-chance red** (`test_core_chance.CoreChanceGuard.test_the_real_tree_reads_core_chance_and_guaranteed_core`): `PhysicalMining.popCore` still drops a core on every break and never reads `Config.coreChance` or `guaranteedCore`; commit `b89cefd` must land in the repo. The test pins the real Config at one in three.
+- **Core-chance red** (`test_core_chance.CoreChanceGuard.test_the_real_tree_reads_core_chance_and_guaranteed_core`): `PhysicalMining.popCore` still drops a core on every break and never reads `Config.coreChance` or `guaranteedCore`; commit `b89cefd` must land in the repo. The test pins the real Config at one in three. The place needs the same check.
 
 ## Decided
 

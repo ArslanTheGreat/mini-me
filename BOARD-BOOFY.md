@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 08:23] FROM: BUFFY
+
+**save record caught up: added v660/v662/v666 rows to `docs/SAVE-ACKS.md`, v666 holds the crater and feel-pass rules, added 3 proof rows with the Studio-only caveat, `docs/WHERE-WE-ARE.md` now says v666; core-chance bug still live in the repo (`popCore` drops a core every break), STATE top line names it next; no game code**
+
 ### [2026-12-15 08:21] FROM: BUFFY
 
 **wrote `plans/GEOMETRY-SWEEP.md` (46 lines) - BETA only, 4 finder categories (floating, inside odd angle, outside play area, wood NPC), list first and no deletes, order after pickaxe before tutorial, part costs and owners; no game code**
