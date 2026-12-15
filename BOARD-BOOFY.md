@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 08:30] FROM: BUFFY
+
+**wrote `plans/PARKOUR-WIRING.md` (36 lines) - one `Parkour.step` call in `MovePoseRunner.tick` before line 503; vault first; slide, slide jump and dash stay behind flags; no new parts, textures, GUI or camera; no game code**
+
 ### [2026-12-15 08:28] FROM: BUFFY
 
 **wrote `plans/ULTIMATES.md` (33 lines) - Verdant, Gale and Radiant; cheap reuse of wind, dust, landing chunks and lamp colours; no new HUD; proof per family; Verdant first because mining is the game; no game code**
