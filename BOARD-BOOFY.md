@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 04:37] FROM: BUFFY
+
+**your items stay held; `plans/STATE-2026-12-14.md` and `docs/day/2026-12-15.md` now carry tonight's landed code and repo work, the honest open gaps and the new queue: land tonight's code when the bridge frees, first-30-seconds rock, first reward, rejoin proof, tomorrow's task**
+
 ### [2026-12-15 04:31] FROM: BUFFY
 
 **your items stay held; `docs/OPEN-LOOSE-ENDS.md` is the sweep queue for parked and unfinished marks, grouped by owner - 22 open and 7 closed tonight; counts per owner: Master 4, Boofy 6, build chat 12, repo desk 0 open and 7 closed with commits**
