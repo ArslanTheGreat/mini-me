@@ -39,6 +39,8 @@ local armState = {
 	baseLeft = nil,
 	baseRight = nil,
 	weight = 0,
+	wroteLeft = false,
+	wroteRight = false,
 }
 
 local function clear(character)
@@ -49,12 +51,16 @@ local function clear(character)
 end
 
 local function restoreArms()
-	if armState.left and armState.baseLeft and armState.left.Parent then
+	-- Only put back a shoulder this module actually wrote. An idle frame with no sprint and no arm write
+	-- must not rewrite Right Shoulder.C0: that was resetting the pickaxe writer's pose every frame.
+	if armState.wroteLeft and armState.left and armState.baseLeft and armState.left.Parent then
 		armState.left.C0 = armState.baseLeft
 	end
-	if armState.right and armState.baseRight and armState.right.Parent then
+	if armState.wroteRight and armState.right and armState.baseRight and armState.right.Parent then
 		armState.right.C0 = armState.baseRight
 	end
+	armState.wroteLeft = false
+	armState.wroteRight = false
 end
 
 local function forgetCharacter()
@@ -133,7 +139,8 @@ local function armFrame(dt)
 	local target = 0
 	local carriesTool = character:FindFirstChildOfClass("Tool") ~= nil
 	local ikActive = humanoid:FindFirstChild("HG_IKControl") ~= nil
-	if not carriesTool and not ikActive and player:GetAttribute("HG_Sprint") == true then
+	local rightAllowed = not carriesTool and not ikActive
+	if rightAllowed and player:GetAttribute("HG_Sprint") == true then
 		local speed = (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude
 		local state = humanoid:GetState()
 		if speed >= ARMS.minSpeed and (state == Enum.HumanoidStateType.Running or state == Enum.HumanoidStateType.Landed) then
@@ -155,7 +162,14 @@ local function armFrame(dt)
 	local extraLeft = math.clamp(ARMS.gain * armState.weight * clipLeft, -ARMS.maxExtra, ARMS.maxExtra)
 	local extraRight = math.clamp(ARMS.gain * armState.weight * clipRight, -ARMS.maxExtra, ARMS.maxExtra)
 	armState.left.C0 = CFrame.Angles(math.rad(extraLeft), 0, 0) * armState.baseLeft
-	armState.right.C0 = CFrame.Angles(math.rad(extraRight), 0, 0) * armState.baseRight
+	armState.wroteLeft = true
+	if rightAllowed then
+		armState.right.C0 = CFrame.Angles(math.rad(extraRight), 0, 0) * armState.baseRight
+		armState.wroteRight = true
+	elseif armState.wroteRight then
+		armState.right.C0 = armState.baseRight
+		armState.wroteRight = false
+	end
 	publishArms(character, armState.weight, clipLeft, clipRight, extraLeft, extraRight)
 end
 

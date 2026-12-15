@@ -42,6 +42,10 @@ PickaxeSwing.CONTACT_FRAME = PickaxeClip.CONTACT_FRAME
 PickaxeSwing.CONTACT_TIME = PickaxeClip.CONTACT_TIME
 PickaxeSwing.LENGTH = PickaxeClip.LENGTH
 PickaxeSwing.CLIP_ID = PickaxeClip.CLIP_ID
+-- PASS 329: the visible shoulder write runs after the Animator and after MoveFeel's sprint arms.
+PickaxeSwing.RENDER_NAME = "HG_PickaxeSwing_R6"
+PickaxeSwing.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 10
+PickaxeSwing.R6_WRITER = "shoulder Transform in BindToRenderStep after Animator"
 
 local active = {} -- character -> state
 local anchors = {} -- character -> the joint pose at equip, so a swing cannot build on a swing
@@ -75,11 +79,6 @@ local function r6JointOf(character, name: string)
 		end
 	end
 	return nil
-end
-
--- Rotate a Motor6D about its joint pivot in the parent (Torso) frame without moving C0's position.
-local function poseAtJoint(baseC0: CFrame, rotation: CFrame): CFrame
-	return CFrame.new(baseC0.Position) * rotation * baseC0.Rotation
 end
 
 local function toolOf(character)
@@ -207,11 +206,15 @@ function PickaxeSwing.release(character)
 		end
 		-- PASS 317: R6 writes the rest offset in C0, so put the C0 captured at swing start back on release.
 		if state and state.r6 then
-			if state.shoulder and state.shoulderBaseC0 then
+			if state.shoulder then
 				pcall(function()
-					state.shoulder.C0 = state.shoulderBaseC0
+					if state.shoulderBaseC0 then
+						state.shoulder.C0 = state.shoulderBaseC0
+					end
+					state.shoulder.Transform = state.shoulderBase or CFrame.identity
 				end)
 			end
+			state.visiblePose = nil
 		end
 	end
 	return true
@@ -260,10 +263,15 @@ end
 -- a length and no poses. The arm is driven from `PickaxeClip`'s keys on the joints R6 has: `Right Shoulder` takes
 -- the pitch (with the elbow fold added, because R6 has no elbow joint) and the roll, and `RootJoint` takes the
 -- waist as a pitch capped at 8 degrees.
--- PASS 317: THE WRITE REACHES THE RIG. A Motor6D's `Transform` is rewritten by the Animator every frame on this
--- R6 rig (the same fact `MovePose.write` records for the walk), so writing `Right Shoulder.Transform` here was
--- discarded and the arm/pickaxe never moved. The write is now `C0 = pose * baseC0` (parent Torso frame), which
--- the stock clips do not overwrite. `RootJoint` is left to `MovePoseRunner` so the two writers cannot fight.
+-- PASS 329: WHY THE ARM STILL READ FROZEN. Writing `Right Shoulder.C0` in PreSimulation changed the property
+-- and the attributes, but two later writers put the shoulder back before the screen drew: `MoveFeel` restored
+-- `Right Shoulder.C0` to its rest value every render frame while idle, and the R6 Animator writes
+-- `Transform` each frame. The writer is now the same cascade the animation system uses: PreSimulation advances the
+-- clip clock, and a `BindToRenderStep` callback at `Enum.RenderPriority.Character.Value + 10` writes
+-- `shoulder.Transform = shoulderBase * shoulderPose` after the Animator and after `MoveFeel` (Character + 1).
+-- The pickaxe follows `Right Arm` through the `HGGrip` Motor6D on `Right Arm`; the handle is never moved directly.
+local writerBound = false
+
 function PickaxeSwing.playR6(character, kind, onImpact)
 	-- Bare hands still swing on the same R6 arm; with no pickaxe there is no handle to measure.
 	local shoulder = r6JointOf(character, PickaxeClip.R6_SHOULDER)
@@ -298,6 +306,7 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		shoulder = shoulder,
 		shoulderBase = shoulder.Transform,
 		shoulderBaseC0 = if shoulder:IsA("Motor6D") then shoulder.C0 else nil,
+		visiblePose = CFrame.identity,
 	}
 	-- Pass 161: the stand the swing started in, kept so the release can put it back exactly.
 	if hum then
@@ -306,8 +315,10 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		state.walkSpeed = hum.WalkSpeed
 		state.jumpPower = hum.JumpPower
 	end
-	active[character] = state
+			active[character] = state
 	character:SetAttribute("HG_SwingSource", state.source)
+	character:SetAttribute("HG_SwingWriter", PickaxeSwing.R6_WRITER)
+	character:SetAttribute("HG_SwingWriterPriority", PickaxeSwing.RENDER_PRIORITY)
 	character:SetAttribute("HG_ComboStage", stage)
 	character:SetAttribute("HG_ComboName", strike.name)
 	character:SetAttribute("HG_ContactFrame", strike.contactFrame)
@@ -324,6 +335,21 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	character:SetAttribute("HG_ComboHold", strike.holdFrames)
 	character:SetAttribute("HG_ComboStageFrames", strike.totalFrames)
 	measure(character, state, "Rest")
+	if not writerBound and type(RunService.BindToRenderStep) == "function" then
+		writerBound = true
+		RunService:BindToRenderStep(PickaxeSwing.RENDER_NAME, PickaxeSwing.RENDER_PRIORITY, function()
+			for who, current in pairs(active) do
+				local live = current.r6 and current.shoulder
+				if live and live.Parent and current.visiblePose then
+					live.Transform = current.shoulderBase * current.visiblePose
+					if current.measureContact then
+						current.measureContact = false
+						measure(who, current, "Contact")
+					end
+				end
+			end
+		end)
+	end
 	print(string.format("[Swing] %s stage %d %s: %s", state.kind, stage, strike.name, state.source))
 	return PickaxeClip.LENGTH
 end
@@ -381,19 +407,14 @@ RunService.PreSimulation:Connect(function(dt)
 			if (state.comboStage or 1) > 1 then
 				pose = PickaxeClip.sampleStrikeR6(state.comboStage, state.elapsed)
 			end
-			local shoulderPose = CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))
-			if state.shoulderBaseC0 then
-				state.shoulder.C0 = poseAtJoint(state.shoulderBaseC0, shoulderPose)
-			else
-				state.shoulder.Transform = state.shoulderBase * shoulderPose
-			end
+			state.visiblePose = CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))
 			character:SetAttribute("HG_SwingFrameNow", pose.frame)
 			character:SetAttribute("HG_SwingPitch", pose.pitch)
 			character:SetAttribute("HG_SwingRoll", pose.roll)
 			character:SetAttribute("HG_SwingRootPitch", pose.rootPitch)
 			if state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) and not state.fired then
 				fireImpact(character, state)
-				measure(character, state, "Contact")
+				state.measureContact = true
 			end
 			if state.elapsed >= PickaxeClip.LENGTH then
 				character:SetAttribute("HG_SwingDone", state.fired)

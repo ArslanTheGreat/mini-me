@@ -93,19 +93,43 @@ class PickaxeGripSwingTest(unittest.TestCase):
         self.assertNotIn("handle.CFrame =", self.swing)
         self.assertNotIn("HGGrip", self.swing)
 
-    def test_r6_swing_writes_right_shoulder_c0_from_its_rest_offset(self) -> None:
+    def test_r6_swing_writes_right_shoulder_transform_after_the_animator(self) -> None:
         self.assertIn("local function r6JointOf(character, name: string)", self.swing)
         self.assertIn("PickaxeClip.R6_SHOULDER", self.swing)
-        self.assertIn("local shoulderPose = CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))", self.swing)
-        self.assertIn("local function poseAtJoint(baseC0: CFrame, rotation: CFrame): CFrame", self.swing)
-        self.assertIn("return CFrame.new(baseC0.Position) * rotation * baseC0.Rotation", self.swing)
+        self.assertIn("PickaxeSwing.RENDER_NAME = \"HG_PickaxeSwing_R6\"", self.swing)
+        self.assertIn("PickaxeSwing.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 10", self.swing)
+        self.assertIn("RunService:BindToRenderStep(PickaxeSwing.RENDER_NAME, PickaxeSwing.RENDER_PRIORITY", self.swing)
+        self.assertIn("state.visiblePose = CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))", self.swing)
+        self.assertIn("shoulderBase = shoulder.Transform", self.swing)
         self.assertIn("shoulderBaseC0 = if shoulder:IsA(\"Motor6D\") then shoulder.C0 else nil", self.swing)
-        self.assertIn("state.shoulder.C0 = poseAtJoint(state.shoulderBaseC0, shoulderPose)", self.swing)
+        self.assertIn("live.Transform = current.shoulderBase * current.visiblePose", self.swing)
         self.assertIn("state.shoulder.C0 = state.shoulderBaseC0", self.swing)
-        # The dead Transform write that the Animator overwrote on this R6 rig must not come back.
-        self.assertNotIn("state.shoulder.Transform = state.shoulderBase * CFrame.Angles", self.swing)
+        self.assertIn("state.shoulder.Transform = state.shoulderBase or CFrame.identity", self.swing)
+        # C0 was reset by MoveFeel and the R6 Animator every frame; the swing must not write it in the loop.
+        self.assertNotIn("poseAtJoint", self.swing)
+        self.assertNotIn("state.shoulder.C0 = poseAtJoint", self.swing)
         self.assertEqual(1, self.swing.count("RunService.PreSimulation:Connect"))
         self.assertNotIn("RunService.RenderStepped:Connect", self.swing)
+
+    def test_writer_priority_is_after_animator_and_movefeel(self) -> None:
+        match = re.search(r"PickaxeSwing\.RENDER_PRIORITY = Enum\.RenderPriority\.Character\.Value \+ (\d+)", self.swing)
+        self.assertIsNotNone(match, "R6 writer priority missing")
+        offset = int(match.group(1))
+        self.assertGreater(offset, 1, "writer must run after MoveFeel's Character + 1 render step")
+        movefeel_prefix = "Enum.RenderPriority.Character.Value + 1"
+        movefeel_path = ROOT / "projects" / "hidden-gems-beta" / "src" / "client" / "MoveFeel.luau"
+        movefeel = strip_comments(movefeel_path.read_text(encoding="utf-8"))
+        self.assertIn(movefeel_prefix, movefeel)
+        self.assertIn("local rightAllowed = not carriesTool and not ikActive", movefeel)
+        restore = movefeel[movefeel.index("local function restoreArms()"):movefeel.index("local function forgetCharacter()")]
+        self.assertIn("if armState.wroteLeft", restore)
+        self.assertIn("if armState.wroteRight", restore)
+        self.assertIn("armState.wroteLeft = true", movefeel)
+        self.assertIn("armState.wroteRight = true", movefeel)
+        # The render callback is bound once and is the only place the visible R6 shoulder turn is written.
+        self.assertIn("if not writerBound and type(RunService.BindToRenderStep) == \"function\" then", self.swing)
+        self.assertIn("live.Transform = current.shoulderBase * current.visiblePose", self.swing)
+        self.assertNotIn("state.shoulder.C0 = CFrame.Angles", self.swing)
 
     def test_swing_uses_the_r6_strike_keys_and_contact_frame_seven(self) -> None:
         self.assertIn("PickaxeClip.sampleStrikeR6(state.comboStage, state.elapsed)", self.swing)
