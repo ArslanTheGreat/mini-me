@@ -119,11 +119,11 @@ end)
 -- swings on a keyboard. The handlers at the foot of this file already cover every one of those.
 -- The swing. The hit and the damage are on the server.
 local PickaxeSwing = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeSwing"))
+local PickaxeClip = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeClip"))
 
 local remotes = ReplicatedStorage:WaitForChild("MineLifeRemotes", 30)
-local canSwing = true
 
--- tool feel: the trail takes the pickaxe tier colour, and a better pick swings faster
+-- tool feel: the trail takes the pickaxe tier colour.
 local TOOL_TRAIL = {
 	Color3.fromRGB(228, 178, 106),
 	Color3.fromRGB(138, 206, 120),
@@ -131,9 +131,8 @@ local TOOL_TRAIL = {
 	Color3.fromRGB(176, 132, 242),
 	Color3.fromRGB(255, 255, 255),
 }
--- ORE-DROPS.md: one hit every 0.4 s while the player keeps swinging. Every tier shares the rhythm; the
--- tier only changes the trail colour and the reach.
-local TOOL_GAP = { 0.4, 0.4, 0.4, 0.4, 0.4 }
+-- The combo's timing lives in PickaxeClip: 20 frames per strike at 30 fps, then holds of 28, 30 and 32
+-- frames. The tier only changes the trail colour and the reach.
 local function pickTier(): number
 	local p = player:GetAttribute("BETA_Pick")
 	if type(p) ~= "number" then
@@ -279,49 +278,82 @@ local function seamAhead(aim: Vector3): (string, string)
 	return best.Name, string.format("%.1f studs, facing %.2f", bestD, bestFacing)
 end
 
-local lastSwingAt = -1
+-- PASS 301: the three-strike combo. One tap starts strike 1; a tap during the 20-frame stroke is ignored
+-- (too fast, no queue and no skip); a tap during the hold buffers exactly one next strike, which starts when
+-- the hold ends; no tap during the hold rests the chain, so the next tap starts strike 1 again (too slow).
+-- The buffered sequence loops 1 -> 2 -> 3 -> 1. Damage and dig still land only from the contact callback.
+local combo = PickaxeClip.newCombo()
 
-local function swing()
-	if not canSwing then return end
-	local hasPickaxe = toolOnCharacter() ~= nil
+local function publishCombo(stage: number, phase: string, buffered: boolean)
+	local row = if stage > 0 then PickaxeClip.strike(stage) else nil
+	local targets = { player }
+	local ch = player.Character
+	if ch then
+		table.insert(targets, ch)
+	end
+	for _, target in ipairs(targets) do
+		target:SetAttribute("HG_ComboStage", stage)
+		target:SetAttribute("HG_ComboPhase", phase)
+		target:SetAttribute("HG_ComboBuffered", buffered)
+		target:SetAttribute("HG_ContactFrames", PickaxeClip.contactFramesText())
+		target:SetAttribute("HG_ComboTotalFrames", PickaxeClip.COMBO_TOTAL_FRAMES)
+		target:SetAttribute("HG_ComboTotalSeconds", PickaxeClip.COMBO_TOTAL_SECONDS)
+		if row then
+			target:SetAttribute("HG_ComboName", row.name)
+			target:SetAttribute("HG_ContactFrame", row.contactFrame)
+			target:SetAttribute("HG_ContactTime", row.contactTime)
+			target:SetAttribute("HG_ComboHold", row.holdFrames)
+			target:SetAttribute("HG_ComboStageFrames", row.totalFrames)
+			target:SetAttribute("HG_ComboFollowFrame", row.followFrame)
+			target:SetAttribute("HG_ComboLoop", combo.loops or 0)
+		end
+	end
+end
+
+print("[Swing] combo: " .. PickaxeClip.describeCombo())
+publishCombo(0, "idle", false)
+
+local function liveSwingRemote()
+	-- PASS 314: find the Swing remote again at contact, so a rebuilt folder cannot leave a dead reference.
+	local folder = ReplicatedStorage:FindFirstChild("MineLifeRemotes")
+	local fresh = folder and folder:FindFirstChild("Swing")
+	if fresh and fresh:IsA("RemoteEvent") then
+		return fresh
+	end
+	local saved = remotes and remotes:FindFirstChild("Swing")
+	return if saved and saved:IsA("RemoteEvent") then saved else nil
+end
+
+local function startStrike(stage: number)
 	local ch = player.Character
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
-	if not hum or hum.Health <= 0 then return end
-	local tier = pickTier()
-	local now = os.clock()
-	-- two triggers (bind action and Tool.Activated) can fire on one click, so only one may land
-	if now - lastSwingAt < TOOL_GAP[tier] * 0.9 then
+	if not hum or hum.Health <= 0 then
+		PickaxeClip.comboReset(combo)
+		publishCombo(0, "idle", false)
 		return
 	end
-	lastSwingAt = now
-	canSwing = false
+	local row = PickaxeClip.strike(stage)
+	local hasPickaxe = toolOnCharacter() ~= nil
+	local tier = pickTier()
 	local trail = TOOL_TRAIL[tier]
 	local camera = workspace.CurrentCamera
 	local aim = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
+	publishCombo(stage, "active", false)
+	print(string.format("[Swing] stage %d/3 %s: %d frames at %d fps + %d hold = %d frames (%.4f s), contact frame %d at %.4f s",
+		stage, row.name, row.frames, PickaxeClip.FPS, row.holdFrames, row.totalFrames,
+		row.totalFrames / PickaxeClip.FPS, row.contactFrame, row.contactTime))
 	-- the arc vector the server tests the seam against, on the record in the log
 	print(string.format("[Swing] arc aim %.2f,%.2f,%.2f tier %d reach %.1f", aim.X, aim.Y, aim.Z, tier, reachNow()))
-	-- Pass 136: the arm starts on the click, but the blow waits for the impact marker. The Swing remote goes
-	-- out at the contact frame (12 of 33, 0.4000 s), so the seam damage, the strike sound and the dust all land on
-	-- the contact pose.
-	local function liveSwingRemote()
-		-- PASS 314: find the Swing remote again at contact, so a rebuilt folder cannot leave a dead reference.
-		local folder = ReplicatedStorage:FindFirstChild("MineLifeRemotes")
-		local fresh = folder and folder:FindFirstChild("Swing")
-		if fresh and fresh:IsA("RemoteEvent") then
-			return fresh
-		end
-		local saved = remotes and remotes:FindFirstChild("Swing")
-		return if saved and saved:IsA("RemoteEvent") then saved else nil
-	end
 	local sent = false
+	-- Pass 136: the arm starts on the tap, but the blow waits for the contact frame recorded in the strike row.
 	swingArm(false, trail, function()
 		if sent then
 			return
 		end
 		sent = true
 		local target, where = seamAhead(aim)
-		print(string.format("[Swing] sent at %.4f s: aim %.2f,%.2f,%.2f, target %s (%s)",
-			PickaxeSwing.CONTACT_TIME, aim.X, aim.Y, aim.Z, target, where))
+		print(string.format("[Swing] sent at stage %d contact frame %d (%.4f s): aim %.2f,%.2f,%.2f, target %s (%s)",
+			stage, row.contactFrame, row.contactTime, aim.X, aim.Y, aim.Z, target, where))
 		local ev = liveSwingRemote()
 		if ev then
 			ev:FireServer(aim)
@@ -329,10 +361,39 @@ local function swing()
 			print("[Swing] no Swing remote: MineLifeRemotes is missing, so this blow cannot land")
 		end
 	end, hasPickaxe)
-	task.delay(TOOL_GAP[tier], function()
-		canSwing = true
-	end)
 end
+
+local function swing()
+	local ch = player.Character
+	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+	if not hum or hum.Health <= 0 then
+		return
+	end
+	local action, stage = PickaxeClip.comboTap(combo)
+	if action == "start" then
+		startStrike(stage)
+	elseif action == "slow" then
+		print("[Swing] hold ended with no tap: too slow, so this tap starts stage 1 again")
+		startStrike(stage)
+	elseif action == "buffer" then
+		publishCombo(stage, "hold", true)
+		print(string.format("[Swing] tap during stage %d hold: stage %d buffered for the hold end",
+			stage, PickaxeClip.nextStage(stage)))
+	else
+		print(string.format("[Swing] tap during stage %d stroke: too fast, ignored; no queue and no skipped stage", stage))
+	end
+end
+
+RunService.Heartbeat:Connect(function(dt)
+	local action, stage, fromStage = PickaxeClip.comboStep(combo, dt)
+	if action == "advance" then
+		print(string.format("[Swing] stage %d hold ended: starting stage %d", fromStage, stage))
+		startStrike(stage)
+	elseif action == "end" then
+		publishCombo(0, "idle", false)
+		print(string.format("[Swing] stage %d hold ended with no tap: combo rests, next tap starts stage 1", fromStage))
+	end
+end)
 
 if remotes then
 	local impact = remotes:WaitForChild("Impact", 20)
@@ -522,6 +583,8 @@ end
 
 watchTools()
 player.CharacterAdded:Connect(function()
+	PickaxeClip.comboReset(combo)
+	publishCombo(0, "idle", false)
 	task.wait(0.6)
 	watchTools()
 end)

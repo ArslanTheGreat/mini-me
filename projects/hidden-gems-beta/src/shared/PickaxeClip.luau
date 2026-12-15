@@ -79,6 +79,84 @@ PickaxeClip.KEYS = {
 	{ frame = 20, RightShoulder = 0, RightShoulderRoll = 0, RightElbow = 0, Waist = 0 },
 }
 
+-- PASS 301: THE THREE-STRIKE COMBO.
+-- Master's words: "three hits from three angles in a row, slower and heavier, then loop."
+-- Every strike is still a 20-frame clip at 30 fps with contact on frame 7. The weight comes from the hold
+-- after the clip (28, 30 and 32 frames) and from the follow-through key moving later (12, 13 and 14).
+--   strike 1  down-and-across  20 + 28 = 48 frames, contact 7, follow 12
+--   strike 2  wide roll        20 + 30 = 50 frames, contact 7, follow 13
+--   strike 3  short chop       20 + 32 = 52 frames, contact 7, follow 14
+-- The buffered chain runs 1 -> 2 -> 3 -> 1: 48 + 50 + 52 = 150 frames = 5.0 s at 30 fps.
+PickaxeClip.COMBO_STRIKE_COUNT = 3
+PickaxeClip.COMBO_STRIKE_FRAMES = 20
+PickaxeClip.COMBO_HOLD_FRAMES = { 28, 30, 32 }
+PickaxeClip.COMBO_STAGE_FRAMES = { 48, 50, 52 }
+PickaxeClip.COMBO_TOTAL_FRAMES = 150
+PickaxeClip.COMBO_TOTAL_SECONDS = 150 / 30 -- 5.0 s
+PickaxeClip.COMBO_CONTACT_FRAMES = { 7, 7, 7 }
+PickaxeClip.COMBO_FOLLOW_FRAMES = { 12, 13, 14 }
+PickaxeClip.COMBO_LOOP = { 2, 3, 1 }
+
+-- The pose rows for the three strikes. A helper keeps the old clip's key rows and every test's row scan
+-- reading only the base clip above; the combo rows are built here with the same four joint fields.
+local function comboKey(frame: number, shoulder: number, roll: number, elbow: number, waist: number)
+	return { frame = frame, RightShoulder = shoulder, RightShoulderRoll = roll, RightElbow = elbow, Waist = waist }
+end
+
+PickaxeClip.STRIKES = {
+	{
+		stage = 1,
+		id = "across",
+		name = "down-and-across",
+		frames = PickaxeClip.COMBO_STRIKE_FRAMES,
+		holdFrames = 28,
+		totalFrames = 48,
+		contactFrame = 7,
+		contactTime = 7 / PickaxeClip.FPS,
+		followFrame = 12,
+		followTime = 12 / PickaxeClip.FPS,
+		keys = PickaxeClip.KEYS,
+	},
+	{
+		stage = 2,
+		id = "roll",
+		name = "wide roll",
+		frames = PickaxeClip.COMBO_STRIKE_FRAMES,
+		holdFrames = 30,
+		totalFrames = 50,
+		contactFrame = 7,
+		contactTime = 7 / PickaxeClip.FPS,
+		followFrame = 13,
+		followTime = 13 / PickaxeClip.FPS,
+		keys = {
+			comboKey(0, 0, 0, 0, 0),
+			comboKey(4, 35, 75, -35, -40),
+			comboKey(7, -20, -80, -35, 45),
+			comboKey(13, -15, -60, -60, 45),
+			comboKey(20, 0, 0, 0, 0),
+		},
+	},
+	{
+		stage = 3,
+		id = "chop",
+		name = "short chop",
+		frames = PickaxeClip.COMBO_STRIKE_FRAMES,
+		holdFrames = 32,
+		totalFrames = 52,
+		contactFrame = 7,
+		contactTime = 7 / PickaxeClip.FPS,
+		followFrame = 14,
+		followTime = 14 / PickaxeClip.FPS,
+		keys = {
+			comboKey(0, 0, 0, 0, 0),
+			comboKey(4, 44, 0, -32, 6),
+			comboKey(7, -23, -5, -38, 8),
+			comboKey(14, -18, 0, -40, 8),
+			comboKey(20, 0, 0, 0, 0),
+		},
+	},
+}
+
 -- PASS 290: THE R6 ROUTE. R6 has no elbow and no waist joint. Its joints are `RootJoint`, `Neck`,
 -- `Left Shoulder`, `Right Shoulder`, `Left Hip`, `Right Hip`. So the elbow fold has no joint of its own and is
 -- added to the shoulder's pitch, and the waist goes on `RootJoint` as a small pitch, capped at 8 degrees so the
@@ -94,9 +172,8 @@ PickaxeClip.R6_ROOT = "RootJoint"
 -- The R6 pose at a moment of the clip: one pitch and one roll for the shoulder, one pitch for the root.
 -- `pitch` is the shoulder's own pitch plus the elbow fold; `shoulder` and `elbow` are kept apart so the table can
 -- show what was folded in.
-function PickaxeClip.sampleR6(time: number)
+local function sampleR6Keys(keys, time: number)
 	local t = math.clamp(time, 0, PickaxeClip.LENGTH)
-	local keys = PickaxeClip.KEYS
 	local frame = t * PickaxeClip.FPS
 	local function row(k)
 		return {
@@ -108,6 +185,7 @@ function PickaxeClip.sampleR6(time: number)
 			waist = k.Waist or 0,
 		}
 	end
+
 	local out
 	if frame <= keys[1].frame then
 		out = row(keys[1])
@@ -138,6 +216,17 @@ function PickaxeClip.sampleR6(time: number)
 	out.frame = frame
 	return out
 end
+
+function PickaxeClip.sampleR6(time: number)
+	return sampleR6Keys(PickaxeClip.KEYS, time)
+end
+
+-- The same R6 sample for one of the three combo strikes: 1 down-and-across, 2 wide roll, 3 short chop.
+function PickaxeClip.sampleStrikeR6(stage: number, time: number)
+	local row = PickaxeClip.strike(stage)
+	return sampleR6Keys(row.keys, time)
+end
+
 
 local function shoulderFrame(pitch: number, roll: number): CFrame
 	return CFrame.Angles(math.rad(pitch), 0, 0) * CFrame.Angles(0, 0, math.rad(roll))
@@ -210,6 +299,129 @@ function PickaxeClip.describe(): string
 		PickaxeClip.NAME, PickaxeClip.LENGTH_FRAMES, PickaxeClip.FPS, PickaxeClip.LENGTH,
 		PickaxeClip.WINDUP_FRAMES, PickaxeClip.STRIKE_FRAMES, PickaxeClip.CONTACT_FRAME,
 		PickaxeClip.CONTACT_TIME, PickaxeClip.FOLLOW_FRAMES, PickaxeClip.RECOVER_FRAMES)
+end
+
+-- The three stages, normalised to 1..3. Stage 0 or no stage is strike 1.
+function PickaxeClip.strike(stage: number)
+	local n = tonumber(stage) or 1
+	n = math.clamp(math.floor(n), 1, #PickaxeClip.STRIKES)
+	return PickaxeClip.STRIKES[n], n
+end
+
+function PickaxeClip.nextStage(stage: number)
+	local n = tonumber(stage) or 1
+	n = math.clamp(math.floor(n), 1, #PickaxeClip.STRIKES)
+	return (n % #PickaxeClip.STRIKES) + 1
+end
+
+function PickaxeClip.contactFramesText(): string
+	local parts = {}
+	for i, frame in ipairs(PickaxeClip.COMBO_CONTACT_FRAMES) do
+		parts[i] = tostring(frame)
+	end
+	return table.concat(parts, ",")
+end
+
+function PickaxeClip.describeCombo(): string
+	local parts = {}
+	for _, row in ipairs(PickaxeClip.STRIKES) do
+		parts[#parts + 1] = string.format("%d %s: %d+%d=%d frames, contact %d at %.4f s, follow %d",
+			row.stage, row.name, row.frames, row.holdFrames, row.totalFrames,
+			row.contactFrame, row.contactTime, row.followFrame)
+	end
+	return string.format("combo %d strikes, %d frames = %.4f s; %s; contacts %s; loop 1->2->3->1",
+		PickaxeClip.COMBO_STRIKE_COUNT, PickaxeClip.COMBO_TOTAL_FRAMES, PickaxeClip.COMBO_TOTAL_SECONDS,
+		table.concat(parts, "; "), PickaxeClip.contactFramesText())
+end
+
+-- PASS 301: THE COMBO INPUT AND TIMING.
+-- One tap starts strike 1. A tap during the 20-frame stroke is too fast: ignored, no queue and no skip.
+-- A tap during the hold after the stroke buffers exactly one next strike; it starts when the hold ends.
+-- No tap during the hold is too slow: the chain rests at 0 and the next tap starts strike 1. The buffered
+-- sequence loops 1 -> 2 -> 3 -> 1. The hold is also the pause that makes each strike read heavier.
+local COMBO_EPS = 1e-6
+
+function PickaxeClip.newCombo()
+	return { stage = 0, elapsed = 0, buffered = false, loops = 0, lastAction = "idle" }
+end
+
+function PickaxeClip.comboReset(state)
+	if not state then
+		return PickaxeClip.newCombo()
+	end
+	state.stage = 0
+	state.elapsed = 0
+	state.buffered = false
+	state.loops = 0
+	state.lastAction = "reset"
+	return state
+end
+
+function PickaxeClip.comboTap(state)
+	if not state then
+		return "ignore", 0
+	end
+	if state.stage == 0 then
+		state.stage = 1
+		state.elapsed = 0
+		state.buffered = false
+		state.lastAction = "start"
+		return "start", 1
+	end
+	local row = PickaxeClip.strike(state.stage)
+	local clipTime = PickaxeClip.COMBO_STRIKE_FRAMES / PickaxeClip.FPS
+	if state.elapsed < clipTime - COMBO_EPS then
+		state.lastAction = "fast"
+		return "ignore", state.stage
+	end
+	local totalTime = row.totalFrames / PickaxeClip.FPS
+	if state.elapsed < totalTime - COMBO_EPS then
+		if state.buffered then
+			state.lastAction = "duplicate"
+			return "ignore", state.stage
+		end
+		state.buffered = true
+		state.lastAction = "buffer"
+		return "buffer", state.stage
+	end
+	state.stage = 1
+	state.elapsed = 0
+	state.buffered = false
+	state.lastAction = "slow"
+	return "slow", 1
+end
+
+function PickaxeClip.comboStep(state, dt: number)
+	if not state or state.stage == 0 then
+		return "idle", 0, 0
+	end
+	local fromStage = state.stage
+	local row = PickaxeClip.strike(fromStage)
+	local totalTime = row.totalFrames / PickaxeClip.FPS
+	state.elapsed += math.max(dt or 0, 0)
+	if state.elapsed >= totalTime - COMBO_EPS then
+		local carry = state.elapsed - totalTime
+		if carry < COMBO_EPS then
+			carry = 0
+		end
+		if state.buffered then
+			local nextStage = PickaxeClip.nextStage(fromStage)
+			state.stage = nextStage
+			state.elapsed = carry
+			state.buffered = false
+			if nextStage == 1 then
+				state.loops = (state.loops or 0) + 1
+			end
+			state.lastAction = "advance"
+			return "advance", nextStage, fromStage
+		end
+		state.stage = 0
+		state.elapsed = 0
+		state.buffered = false
+		state.lastAction = "end"
+		return "end", 0, fromStage
+	end
+	return "run", fromStage, fromStage
 end
 
 return PickaxeClip

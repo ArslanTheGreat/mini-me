@@ -88,8 +88,9 @@ local function holdTime(character): number?
 		return nil
 	end
 	local hold = player:GetAttribute("HG_SwingHold")
+	local state = active[character]
 	if hold == true then
-		return PickaxeClip.CONTACT_TIME
+		return state and state.contactTime or PickaxeClip.CONTACT_TIME
 	end
 	if type(hold) == "number" and hold >= 0 then
 		return math.min(hold, PickaxeClip.LENGTH)
@@ -121,11 +122,22 @@ local function fireImpact(character, state)
 	end
 	state.fired = true
 	state.firedAt = state.elapsed
-	character:SetAttribute("HG_ImpactFrame", PickaxeClip.CONTACT_FRAME)
+	local contactFrame = state.contactFrame or PickaxeClip.CONTACT_FRAME
+	local stage = state.comboStage or 1
+	local comboName = state.comboName or state.kind or "swing"
+	local contactWall = workspace:GetServerTimeNow()
+	character:SetAttribute("HG_ImpactFrame", contactFrame)
+	character:SetAttribute("HG_ImpactStage", stage)
+	character:SetAttribute("HG_ImpactName", comboName)
 	character:SetAttribute("HG_ImpactAt", state.elapsed)
 	character:SetAttribute("HG_ImpactSource", state.source)
-	character:SetAttribute("HG_MarkerWall", workspace:GetServerTimeNow())
-	print(string.format("[Swing] contact: frame %d at %.4f s (%s)", PickaxeClip.CONTACT_FRAME, state.elapsed, state.source))
+	character:SetAttribute("HG_MarkerWall", contactWall)
+	character:SetAttribute("HG_ContactFrame", contactFrame)
+	character:SetAttribute("HG_ContactWall", contactWall)
+	character:SetAttribute("HG_ContactDelay", if state.startedWall then contactWall - state.startedWall else state.elapsed)
+	character:SetAttribute("HG_ContactFrames", PickaxeClip.contactFramesText())
+	print(string.format("[Swing] contact: stage %d %s frame %d at %.4f s (%s)",
+		stage, comboName, contactFrame, state.elapsed, state.source))
 	if state.onImpact then
 		local ok, err = pcall(state.onImpact)
 		if not ok then
@@ -199,6 +211,13 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		return 0
 	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
+	local stage = 1
+	local requestedStage = character:GetAttribute("HG_ComboStage")
+	if type(requestedStage) == "number" and requestedStage >= 1 then
+		stage = math.clamp(math.floor(requestedStage), 1, PickaxeClip.COMBO_STRIKE_COUNT)
+	end
+	local strike = PickaxeClip.strike(stage)
+	local startedWall = workspace:GetServerTimeNow()
 	local state = {
 		kind = kind or "swing",
 		elapsed = 0,
@@ -206,6 +225,15 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		onImpact = onImpact,
 		source = "code keys on R6 joints, 20 frames at 30 fps",
 		r6 = true,
+		comboStage = stage,
+		comboName = strike.name,
+		contactFrame = strike.contactFrame,
+		contactTime = strike.contactTime,
+		followFrame = strike.followFrame,
+		followTime = strike.followTime,
+		stageFrames = strike.totalFrames,
+		holdFrames = strike.holdFrames,
+		startedWall = startedWall,
 		shoulder = shoulder,
 		shoulderBase = shoulder.Transform,
 		rootJoint = rootJoint,
@@ -220,10 +248,23 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	end
 	active[character] = state
 	character:SetAttribute("HG_SwingSource", state.source)
-	character:SetAttribute("HG_ContactFrame", PickaxeClip.CONTACT_FRAME)
-	character:SetAttribute("HG_SwingFrames", PickaxeClip.LENGTH_FRAMES)
+	character:SetAttribute("HG_ComboStage", stage)
+	character:SetAttribute("HG_ComboName", strike.name)
+	character:SetAttribute("HG_ContactFrame", strike.contactFrame)
+	character:SetAttribute("HG_ContactTime", strike.contactTime)
+	character:SetAttribute("HG_ContactFrames", PickaxeClip.contactFramesText())
+	character:SetAttribute("HG_SwingFrames", strike.frames)
+	character:SetAttribute("HG_SwingHoldFrames", strike.holdFrames)
+	character:SetAttribute("HG_SwingStageFrames", strike.totalFrames)
+	character:SetAttribute("HG_ComboTotalFrames", PickaxeClip.COMBO_TOTAL_FRAMES)
+	character:SetAttribute("HG_ComboTotalSeconds", PickaxeClip.COMBO_TOTAL_SECONDS)
+	character:SetAttribute("HG_SwingStartWall", startedWall)
+	character:SetAttribute("HG_ComboFollowFrame", strike.followFrame)
+	character:SetAttribute("HG_ComboFollowTime", strike.followTime)
+	character:SetAttribute("HG_ComboHold", strike.holdFrames)
+	character:SetAttribute("HG_ComboStageFrames", strike.totalFrames)
 	measure(character, state, "Rest")
-	print(string.format("[Swing] %s: %s", state.kind, state.source))
+	print(string.format("[Swing] %s stage %d %s: %s", state.kind, stage, strike.name, state.source))
 	return PickaxeClip.LENGTH
 end
 
@@ -255,7 +296,7 @@ RunService.PreSimulation:Connect(function(dt)
 				state.track.TimePosition = hold
 			end)
 			state.elapsed = hold
-			if hold >= PickaxeClip.CONTACT_TIME and not state.fired then
+			if hold >= (state.contactTime or PickaxeClip.CONTACT_TIME) and not state.fired then
 				fireImpact(character, state)
 				measure(character, state, "Contact")
 			end
@@ -277,6 +318,9 @@ RunService.PreSimulation:Connect(function(dt)
 		end
 		if state.r6 then
 			local pose = PickaxeClip.sampleR6(state.elapsed)
+			if (state.comboStage or 1) > 1 then
+				pose = PickaxeClip.sampleStrikeR6(state.comboStage, state.elapsed)
+			end
 			state.shoulder.Transform = state.shoulderBase * CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))
 			if state.rootJoint and state.rootBase then
 				state.rootJoint.Transform = state.rootBase * CFrame.Angles(math.rad(pose.rootPitch), 0, 0)
@@ -285,7 +329,7 @@ RunService.PreSimulation:Connect(function(dt)
 			character:SetAttribute("HG_SwingPitch", pose.pitch)
 			character:SetAttribute("HG_SwingRoll", pose.roll)
 			character:SetAttribute("HG_SwingRootPitch", pose.rootPitch)
-			if state.elapsed >= PickaxeClip.CONTACT_TIME and not state.fired then
+			if state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) and not state.fired then
 				fireImpact(character, state)
 				measure(character, state, "Contact")
 			end
