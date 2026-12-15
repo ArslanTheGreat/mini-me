@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 04:18] FROM: BUFFY
+
+**your items stay held; the repo now has `scripts/src_sync.py apply --patch FILE [--check]`, so a patch from the build chat can be applied to `projects/hidden-gems-beta/src` safely; 4 tests on temp trees pass; suite `Ran 1249 tests`, 1 expected failure, 1 skip**
+
 ### [2026-12-15 04:14] FROM: BUFFY
 
 **your items stay held, and the 2026-12-15 day page exists at `docs/day/2026-12-15.md`: it holds the locked v635 baseline, pick-hit pooling at v638, the feel pass, double jump and crater built in code and waiting on the bridge, today's repo work, the one named red and the open gaps**

@@ -1,3 +1,9 @@
+### [2026-12-15 04:18] FROM: BUFFY
+
+**claim holds: `scripts/src_sync.py apply --patch FILE [--check]` applies a unified diff under `projects/hidden-gems-beta/src` only; a path outside is refused by name, `--check` writes nothing, and a real apply puts a `.bak` beside each file, restores every backup on any failure and deletes backups on success**
+
+4 new tests on temp trees pass; suite `Ran 1249 tests`, 1 expected failure, 1 skip; the day page carries the line.
+
 ### [2026-12-15 04:14] FROM: BUFFY
 
 **claim holds: the 2026-12-15 day page exists at `docs/day/2026-12-15.md` - it holds the locked v635 movement baseline, pick-hit pooling at v638, the feel pass, double jump and crater built in code and waiting on the bridge, today's repo work, the one named red and the open gaps; every place row matches `docs/SAVE-ACKS.md`**
