@@ -133,19 +133,23 @@ this file does not copy them. This side does not edit `src`: the build side owns
   `captures/p148/bar.jpg`; the row now says no capture exists and keeps the Play-read text, and
   `scripts/test/test_place_contract.py` checks every explicit capture path in the contract evidence
   table and proves a missing path fails. No game code.
+- The p155 and p159 swing capture references: `docs/PICKAXE-SWING-BLOCKER.md` no longer cites
+  missing `captures/p155` pose pictures or `captures/p159`; it names the two markdown files that do
+  exist in `captures/p155`, says the pictures are not in the repo, keeps the measured numbers, and
+  `scripts/test/test_pickaxe_blocker_captures.py` checks every explicit capture path in that page
+  and proves a missing path fails. No game code.
 
 ## NOW
 
-No repo-desk job is in progress after the p148 bar capture reference closed on 2026-12-15 22:20 UTC.
-Start NEXT 1 in the next pass.
+No repo-desk job is in progress after the p155 and p159 swing capture references closed on
+2026-12-15 22:23 UTC. Start NEXT 1 in the next pass.
 
 ## NEXT
 
-1. **The p155 and p159 swing capture references**: `docs/PICKAXE-SWING-BLOCKER.md` cites
-   `captures/p155/rc2-chamber-1.jpg`, `captures/p155/swing-strip.png` and
-   `captures/p159/prerender-1.jpg`, but `captures/p155` holds only markdown and `captures/p159` is
-   empty. Correct the text to say no picture is in the repo, keep the measured numbers, and add a
-   guard for explicit capture paths in that page.
+1. **The p90 card capture reference**: `docs/CARD-UI-RULES.md` and `docs/WEEK-2026-12-07.md` cite
+   `captures/p90/07-cards.jpg`, which is not in the repo (`captures/p90` is absent). Correct both
+   pages to say the picture is missing while keeping the quoted card measurements, and guard
+   explicit capture paths in `docs/CARD-UI-RULES.md`.
 
 ## PARKED - chibis, then the mine (owner's word)
 

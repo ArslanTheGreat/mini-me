@@ -99,8 +99,11 @@ Poses driven through the motors and held for the picture, measured the same way 
 | contact | -30, -40, -45, 30 | +1.43, -0.82 | -1.11, 0.00 |
 | follow | -30, 0, -90, 30 | +1.00, -1.38 | -0.75, +0.76 |
 
-Pictures: `captures/p155/rc2-chamber-1.jpg`, `rc2-contact-1.jpg`, `rc2-follow-1.jpg`, strip
-`captures/p155/swing-strip.png`. The arm is different in all three frames, which is what route C had to prove.
+The pass record named three pose pictures (`rc2-chamber-1.jpg`, `rc2-contact-1.jpg`,
+`rc2-follow-1.jpg`) and a strip (`swing-strip.png`), but they are not in this repo: `captures/p155`
+holds only `captures/p155/GRIP-SWING-PLAN.md` and `captures/p155/RESULT-156.md`. The measured table
+above is the evidence here for what route C had to prove; the arm difference was a session
+observation and cannot be re-opened from the repo.
 
 **The caveat, measured.** The motor's `C0` is taken from the pose the rig holds when the motor is made, and that
 pose drifts by up to half a stud between sessions, so the same angles read about half a stud apart in a later
@@ -154,9 +157,10 @@ sessions is the build, not the code: pass 158 posed a rig with every animation t
 one place, and this pass ran the swing with the character's own tracks alive. The likely reader of these joints is the
 animator, which writes the joint every frame after anything the script does.
 
-**What was not done.** No BETA save, so the version stays where it was. No pictures of the three poses: the frames
-taken (`captures/p159/rc3-frame*.jpg`) show the arm at the idle and are not proof of a swing, and the two attempts at a
-held chamber (`captures/p159/prerender-1.jpg`) show the pickaxe across the chest, not cocked behind the shoulder.
+**What was not done.** No BETA save, so the version stays where it was. No pictures of the three poses are in this
+repo (`captures/p159` is absent): the frames taken in pass 159 (`rc3-frame*.jpg`) show the arm at the idle and are
+not proof of a swing, and the two attempts at a held chamber (`prerender-1.jpg`) show the pickaxe across the chest,
+not cocked behind the shoulder.
 
 **What to try next, in this order.**
 1. Write the motor in the same frame the animator writes and after it: hold the three joints' `Transform` from a
