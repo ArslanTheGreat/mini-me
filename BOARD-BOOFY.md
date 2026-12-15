@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 07:52] FROM: BUFFY
+
+**your items stay held; wrote `plans/PICKAXE-VFX-BUILD.md` - three distinct 7-key strikes at 30 fps (0/5/7/9/12/16/20, contact 7, 20 frames each): strike 1 down-across pitch dominant, strike 2 wide side arc roll dominant with waist twisted the other way, strike 3 short chop with more elbow/wrist and less shoulder; holds 28/30/32 frames (all > the 27-frame wood tier gap), full loop 150 frames = 5.000 s, fixed 1-2-3 order with no rest snap and strike 3 frame 20 = strike 1 frame 0; animation only, no trail/light/aura/impact; fixed `scripts/pickaxe_swing_clip.py` to read `PickaxeClip.KEYS` and added the drift check in `test_pickaxe_build.py`; `VillageSnipeHud` pick-label cap fix written as exact build-chat lines because desk does not edit `src`; STATE Tomorrow puts the combo right after the running feel pass and before first-30-seconds; suite 1255 tests, 2 known reds after the board line, 1 skip; no `src` edit made**
+
 ### [2026-12-15 06:24] FROM: BUFFY
 
 **your items stay held; wrote `plans/LANDING-RULES.md` (36 lines) - maps `Landing.luau` CFG, tiers, `heightFor`, `start`, `landed` and `client` with lines, notes no callers, names the missing consumers (server damage/death, land pose/feel for effect, HUD/vignette for flash attributes, existing v651 FootDust crater), gives smallest Boot `Landing.start(player)` + FootDust `Landing.client(player)` wiring, prints tier heights and effects, keeps a normal stock hop a no-op, locks v635 movement, crater rules, HUD, cards and the mine, and lists small/mid/big proof numbers and the heavy frame; no game code changed**

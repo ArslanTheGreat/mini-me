@@ -1,20 +1,13 @@
 #!/usr/bin/env python3
 """Write the pickaxe swing as a Roblox KeyframeSequence (.rbxmx), the file the Assets API uploads.
 
-The clip is ours, authored here, at 30 fps, on the owner's spec: wind-up 4 frames, strike 3 (contact on frame 7),
-follow-through 5 (to frame 12), recover 8 (to frame 20). 20 frames = 0.6667 s, and the contact is 35% into the
-swing, frame 7 at 0.2333 s. The frame count is not written here: it is read from `Shared/PickaxeClip`, so this
-writer and the game clip cannot drift apart.
+The timings are ours, authored here, at 30 fps, on the owner's spec: 20 frames = 0.6667 s, with the contact at
+frame 7 = 0.2333 s. The keys and angles are NOT authored here: they are read from `Shared/PickaxeClip.KEYS`, the
+same table the game samples, so this writer cannot drift from the clip.
 
 The clip is a full R15 skeleton, the way Studio writes one: every part carries a pose, the bones
 nest from `HumanoidRootPart` down through `LowerTorso` -> `UpperTorso` -> arms, and the parts we do
-not move sit at identity. Only three poses are not identity:
-  RightUpperArm  the shoulder's pitch: the chamber over the shoulder, the arc down to the seam
-  RightLowerArm  the elbow: a small bend at the chamber, nearly straight through the contact
-  UpperTorso     the waist's short counter-turn: back at the chamber, forward at the contact
-
-Signs are the ones measured in Play on pass 140: from the idle pose a +74 pitch lifts the hand to
-2.22 studs over the torso centre and a -84 pitch drops it below the hips.
+not move sit at identity.
 
 Example:
   python3 scripts/pickaxe_swing_clip.py
@@ -41,14 +34,28 @@ def length_frames() -> int | None:
     return int(found.group(1)) if found else None
 
 
-# frame -> { part: (axis, degrees) }; anything not listed sits at identity
-KEYS = [
-    (0, {}),
-    (4, {"RightUpperArm": ("x", 74), "RightLowerArm": ("x", 18), "UpperTorso": ("y", -7)}),
-    (7, {"RightUpperArm": ("x", -84), "RightLowerArm": ("x", -5), "UpperTorso": ("y", 9)}),
-    (12, {"RightUpperArm": ("x", -92), "RightLowerArm": ("x", -5), "UpperTorso": ("y", 9)}),
-    (20, {}),
-]
+def read_keys(path: Path = CLIP_FILE) -> list[tuple[int, dict[str, float]]]:
+    """The game's own key table, one `(frame, angles)` row per key, read fresh from `PickaxeClip.KEYS`."""
+    if not path.exists():
+        raise ValueError(f"missing clip file: {path}")
+    text = path.read_text(encoding="utf-8")
+    block = re.search(r"PickaxeClip\.KEYS\s*=\s*\{(.*?)\n\}", text, re.S)
+    if not block:
+        raise ValueError(f"{path} has no PickaxeClip.KEYS table")
+    rows: list[tuple[int, dict[str, float]]] = []
+    for line in block.group(1).splitlines():
+        match = re.search(r"\{\s*frame\s*=\s*(\d+)\s*,(.*?)\}", line)
+        if not match:
+            continue
+        angles = {name: float(value) for name, value in re.findall(r"(\w+)\s*=\s*(-?[\d.]+)", match.group(2))}
+        rows.append((int(match.group(1)), angles))
+    if not rows:
+        raise ValueError(f"{path} has an empty PickaxeClip.KEYS table")
+    return rows
+
+
+# Kept as a module-level view for callers that want to inspect what the writer reads. `build()` re-reads the file.
+KEYS = read_keys()
 
 # The R15 hierarchy Studio writes: part name -> children.
 SKELETON = {
@@ -76,19 +83,44 @@ PRIORITY_ACTION2 = 3
 EASING_STYLE_CUBIC = 2
 EASING_DIRECTION_IN_OUT = 2
 
-AXIS_INDEX = {"x": 0, "y": 1, "z": 2}
 IDENTITY = [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
 
 
 def rotation(axis: str, degrees: float) -> list[float]:
     a = math.radians(degrees)
     c, s = math.cos(a), math.sin(a)
-    i = AXIS_INDEX[axis]
-    if i == 0:
+    if axis == "x":
         return [1.0, 0.0, 0.0, 0.0, c, -s, 0.0, s, c]
-    if i == 1:
+    if axis == "y":
         return [c, 0.0, s, 0.0, 1.0, 0.0, -s, 0.0, c]
     return [c, -s, 0.0, s, c, 0.0, 0.0, 0.0, 1.0]
+
+
+def multiply(a: list[float], b: list[float]) -> list[float]:
+    return [
+        sum(a[r * 3 + k] * b[k * 3 + c] for k in range(3))
+        for r in range(3)
+        for c in range(3)
+    ]
+
+
+def poses_for(angles: dict[str, float]) -> dict[str, list[float]]:
+    """Map the clip's joint angles to the R15 parts the writer poses."""
+    poses: dict[str, list[float]] = {}
+    pitch = angles.get("RightShoulder", 0.0)
+    roll = angles.get("RightShoulderRoll", 0.0)
+    if pitch or roll:
+        poses["RightUpperArm"] = multiply(rotation("x", pitch), rotation("z", roll))
+    elbow = angles.get("RightElbow", 0.0)
+    if elbow:
+        poses["RightLowerArm"] = rotation("x", elbow)
+    wrist = angles.get("RightWrist", angles.get("Wrist", 0.0))
+    if wrist:
+        poses["RightHand"] = rotation("x", wrist)
+    waist = angles.get("Waist", 0.0)
+    if waist:
+        poses["UpperTorso"] = rotation("y", waist)
+    return poses
 
 
 def cframe_xml(rotation_values: list[float], indent: str) -> str:
@@ -127,8 +159,8 @@ class Writer:
             self.pose(child, indent + "\t")
         out.append(f"{indent}</Item>\n")
 
-    def keyframe(self, frame: int, poses: dict[str, tuple[str, float]]) -> None:
-        self.current = {part: rotation(axis, degrees) for part, (axis, degrees) in poses.items()}
+    def keyframe(self, frame: int, poses: dict[str, list[float]]) -> None:
+        self.current = poses
         ref = self.next_ref()
         out = self.lines
         out.append(f'\t\t<Item class="Keyframe" referent="{ref}">\n')
@@ -140,7 +172,8 @@ class Writer:
         out.append("\t\t</Item>\n")
 
 
-def build() -> str:
+def build(rows: list[tuple[int, dict[str, float]]] | None = None) -> str:
+    rows = read_keys() if rows is None else rows
     w = Writer()
     w.current = {}
     w.lines = [
@@ -154,33 +187,25 @@ def build() -> str:
         f'\t\t\t<token name="Priority">{PRIORITY_ACTION2}</token>\n',
         "\t\t</Properties>\n",
     ]
-    for frame, poses in KEYS:
-        w.keyframe(frame, poses)
+    for frame, angles in rows:
+        w.keyframe(frame, poses_for(angles))
     w.lines.append("\t</Item>\n</roblox>\n")
     return "".join(w.lines)
 
 
 def main() -> int:
+    rows = read_keys()
     owned = length_frames()
-    if owned is not None and KEYS[-1][0] != owned:
-        print(f"refused: the last key is frame {KEYS[-1][0]}, PickaxeClip.LENGTH_FRAMES is {owned}")
+    if owned is not None and rows[-1][0] != owned:
+        print(f"refused: the last key is frame {rows[-1][0]}, PickaxeClip.LENGTH_FRAMES is {owned}")
         return 2
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(build(), encoding="utf-8")
-    frames = [frame for frame, _ in KEYS]
+    OUT.write_text(build(rows), encoding="utf-8")
+    frames = [frame for frame, _ in rows]
     print(f"wrote {OUT} ({OUT.stat().st_size} bytes)")
     print(
-        "frames %s at %d fps -> %.4f s; windup %d, strike %d (contact frame %d), follow-through %d, recover %d"
-        % (
-            frames,
-            FPS,
-            max(frames) / FPS,
-            frames[1] - frames[0],
-            frames[2] - frames[1],
-            frames[2],
-            frames[3] - frames[2],
-            frames[4] - frames[3],
-        )
+        "frames %s at %d fps -> %.4f s; %d keys read from PickaxeClip.KEYS"
+        % (frames, FPS, max(frames) / FPS, len(frames))
     )
     return 0
 

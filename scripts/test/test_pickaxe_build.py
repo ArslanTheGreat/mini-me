@@ -12,9 +12,13 @@ compared here. `scripts/test/test_clip_spec.py` already compares the key table i
 
 from __future__ import annotations
 
+import math
 import pathlib
 import re
+import sys
+import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PLAN = ROOT / "docs" / "PLAN-CLIP-REPLICATION.md"
@@ -79,6 +83,72 @@ class PickaxeBuild(unittest.TestCase):
         self.assertIn("7", found[0])
         self.assertIn("P3", found[0])
 
+    def test_the_clip_writer_reads_pickaxe_keys_and_cannot_drift(self) -> None:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import pickaxe_swing_clip as writer
+
+        source = CLIP.read_text(encoding="utf-8")
+        block = re.search(r"PickaxeClip\.KEYS = \{(.*?)\n\}", source, re.S).group(1)
+        expected = []
+        for match in re.finditer(r"\{\s*frame = (\d+),([^}]*)\}", block):
+            angles = {name: float(value) for name, value in re.findall(r"(\w+) = (-?[\d.]+)", match.group(2))}
+            expected.append((int(match.group(1)), angles))
+        self.assertEqual(expected, writer.read_keys())
+        self.assertEqual([0, 4, 7, 12, 20], [frame for frame, _ in expected])
+
+        writer_src = (ROOT / "scripts" / "pickaxe_swing_clip.py").read_text(encoding="utf-8")
+        self.assertIn("PickaxeClip.KEYS", writer_src)
+        self.assertNotIn("74", writer_src)
+        self.assertNotIn("-84", writer_src)
+        self.assertNotIn("-92", writer_src)
+
+        root = ET.fromstring(writer.build())
+        keyframes = root.findall("./Item[@class='KeyframeSequence']/Item[@class='Keyframe']")
+        times = [round(float(k.findtext("./Properties/float[@name='Time']")) * writer.FPS) for k in keyframes]
+        self.assertEqual([0, 4, 7, 12, 20], times)
+
+        def poses_of(keyframe: ET.Element) -> dict[str, list[list[float]]]:
+            found: dict[str, list[list[float]]] = {}
+
+            def walk(node: ET.Element) -> None:
+                for item in node.findall("./Item[@class='Pose']"):
+                    name = item.findtext("./Properties/string[@name='Name']", "")
+                    cf = item.find("./Properties/CoordinateFrame[@name='CFrame']")
+                    if cf is not None:
+                        found[name] = [[float(cf.findtext(f"R{r}{c}", "0")) for c in range(3)] for r in range(3)]
+                    walk(item)
+
+            walk(keyframe)
+            return found
+
+        def rx(deg: float) -> list[list[float]]:
+            a = math.radians(deg)
+            return [[1.0, 0.0, 0.0], [0.0, math.cos(a), -math.sin(a)], [0.0, math.sin(a), math.cos(a)]]
+
+        def ry(deg: float) -> list[list[float]]:
+            a = math.radians(deg)
+            return [[math.cos(a), 0.0, math.sin(a)], [0.0, 1.0, 0.0], [-math.sin(a), 0.0, math.cos(a)]]
+
+        def rz(deg: float) -> list[list[float]]:
+            a = math.radians(deg)
+            return [[math.cos(a), -math.sin(a), 0.0], [math.sin(a), math.cos(a), 0.0], [0.0, 0.0, 1.0]]
+
+        def mul(a: list[list[float]], b: list[list[float]]) -> list[list[float]]:
+            return [[sum(a[r][k] * b[k][c] for k in range(3)) for c in range(3)] for r in range(3)]
+
+        contact = poses_of(keyframes[2])
+        _, angles = expected[2]
+        wanted_arm = mul(rx(angles["RightShoulder"]), rz(angles["RightShoulderRoll"]))
+        for r in range(3):
+            for c in range(3):
+                self.assertAlmostEqual(wanted_arm[r][c], contact["RightUpperArm"][r][c], places=5)
+        self.assertAlmostEqual(rx(angles["RightElbow"])[1][1], contact["RightLowerArm"][1][1], places=5)
+        self.assertAlmostEqual(ry(angles["Waist"])[0][0], contact["UpperTorso"][0][0], places=5)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            drifted = pathlib.Path(tmp) / "PickaxeClip.luau"
+            drifted.write_text(source.replace("RightShoulder = -30", "RightShoulder = -31", 1), encoding="utf-8")
+            self.assertNotEqual(expected, writer.read_keys(drifted))
 
 if __name__ == "__main__":
     unittest.main()
