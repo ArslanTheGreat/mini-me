@@ -2,6 +2,10 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 08:42] FROM: BUFFY
+
+**closed the bridge hole: `tools/beta_bridge.py` now checks `Edit` `execute_luau` and `save_place` inside `call`; reads stay free; ids cached per Studio window; refusal names `StudioId` and `PlaceId`; `--allow-non-beta` loud and banned for BETA; 4 tests cover live ids, `PlaceId=0` on `luau` and `save`, and a read while refused; coverage table updated; suite mirror 1269; no game code**
+
 ### [2026-12-15 08:37] FROM: BUFFY
 
 **cloud-place guard is live in `tools/deploy.py` and `tools/beta_push.py`: read `game.PlaceId` and `game.GameId` before the first write, refuse unless `102583151469622` and `10783977372`, print the ids it saw; `--allow-non-beta` is the only loud bypass and is banned for BETA; 4 tests fake the ids through `deploy.place_identity` (live writes, `PlaceId=0` refuses, wrong non-zero refuses); `docs/SAVE-SAFETY.md` rule 7 and section 8 list every writer and coverage; suite mirror 1265; no game code**

@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import beta_push  # noqa: E402
+import beta_bridge  # noqa: E402
 import deploy  # noqa: E402
 
 DOC = ROOT / "docs" / "SAVE-SAFETY.md"
@@ -159,6 +160,72 @@ class CloudPlaceGuardTest(unittest.TestCase):
             code = deploy.push(["shared/Config.luau"])
         self.assertEqual(2, code)
         write.assert_not_called()
+
+
+class BridgeCloudPlaceGuardTest(unittest.TestCase):
+    def setUp(self) -> None:
+        beta_bridge.reset_identity()
+        self.addCleanup(beta_bridge.reset_identity)
+
+    def test_live_ids_allow_edit_write_and_cache_identity_per_studio(self) -> None:
+        seen: list[tuple[str, str]] = []
+
+        def fake_raw(url_: str, token_: str, timeout_: float, tool: str, **args) -> dict:
+            code = str(args.get("code") or "")
+            kind = "identity" if "game.PlaceId" in code else "write"
+            seen.append((str(args.get("studio_id") or ""), kind))
+            if kind == "identity":
+                return {"content": [{"type": "text",
+                        "text": "102583151469622|10783977372|BETA"}]}
+            return {"content": [{"type": "text", "text": "ok"}]}
+
+        with mock.patch.object(beta_bridge, "raw_call", side_effect=fake_raw), \
+                mock.patch.object(beta_bridge, "url", return_value="http://x"), \
+                mock.patch.object(beta_bridge, "token", return_value="t"):
+            result = beta_bridge.call("execute_luau", code="return 1", datamodel_type="Edit",
+                                      studio_id="sid-a")
+            beta_bridge.call("execute_luau", code="return 2", datamodel_type="Edit", studio_id="sid-a")
+            beta_bridge.call("execute_luau", code="return 3", datamodel_type="Edit", studio_id="sid-b")
+        self.assertEqual("ok", beta_bridge.result_text(result))
+        self.assertEqual([
+            ("sid-a", "identity"), ("sid-a", "write"), ("sid-a", "write"),
+            ("sid-b", "identity"), ("sid-b", "write"),
+        ], seen, "one identity read per Studio window; the cache is used")
+
+    def test_place_id_zero_refuses_edit_write(self) -> None:
+        out = io.StringIO()
+        with mock.patch.object(beta_bridge, "_identity", return_value=("0", "0", "place")), \
+                mock.patch.object(beta_bridge, "raw_call") as raw, \
+                mock.patch.object(beta_bridge, "url", return_value="http://x"), \
+                mock.patch.object(beta_bridge, "token", return_value="t"), \
+                redirect_stdout(out):
+            with self.assertRaises(beta_bridge.CloudPlaceRefused):
+                beta_bridge.call("execute_luau", code="return 1", datamodel_type="Edit")
+        raw.assert_not_called()
+        self.assertIn("StudioId=", out.getvalue())
+        self.assertIn("PlaceId=0", out.getvalue())
+
+    def test_place_id_zero_refuses_save(self) -> None:
+        with mock.patch.object(beta_bridge, "_identity", return_value=("0", "0", "place")), \
+                mock.patch.object(beta_bridge, "raw_call") as raw, \
+                mock.patch.object(beta_bridge, "url", return_value="http://x"), \
+                mock.patch.object(beta_bridge, "token", return_value="t"), \
+                redirect_stdout(io.StringIO()):
+            with self.assertRaises(beta_bridge.CloudPlaceRefused):
+                beta_bridge.call("save_place", timeout=300)
+        raw.assert_not_called()
+
+    def test_reads_do_not_call_the_guard(self) -> None:
+        with mock.patch.object(beta_bridge, "_identity",
+                               side_effect=AssertionError("a read called the guard")), \
+                mock.patch.object(beta_bridge, "raw_call",
+                                  return_value={"content": [{"type": "text", "text": "ok"}]}) as raw, \
+                mock.patch.object(beta_bridge, "url", return_value="http://x"), \
+                mock.patch.object(beta_bridge, "token", return_value="t"):
+            for tool in ("get_studio_state", "script_search", "list_place", "screen_capture",
+                         "get_version_history"):
+                self.assertEqual("ok", beta_bridge.text(tool))
+        self.assertEqual(5, raw.call_count)
 
 
 class PlaceOnlyGuardTest(unittest.TestCase):

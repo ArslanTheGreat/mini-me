@@ -174,18 +174,22 @@ rule: `docs/VERSION-HISTORY.md`.
 
 ## 8. What can write the place, and what the guard covers
 
-`tools/deploy.py` and `tools/beta_push.py` read `game.PlaceId` and `game.GameId` before the first
-write and refuse unless they are `102583151469622` and `10783977372`. The only bypass is the named
-`--allow-non-beta` flag, which prints a loud line; it may not be used for BETA.
+`tools/deploy.py`, `tools/beta_push.py` and `tools/beta_bridge.py` read `game.PlaceId` and
+`game.GameId` before the first write and refuse unless they are `102583151469622` and `10783977372`.
+`beta_bridge.py` caches the ids once per process and checks only `execute_luau` with `Edit` and
+`save_place`; reads are exempt: `get_studio_state`, `script_search`, `list_place`, `screen_capture`,
+`list_roblox_studios`, `get_console_output`, the version-history reads, and `Server` or `Client`
+`execute_luau`. The only bypass is the named `--allow-non-beta` flag, which prints a loud line; it
+may not be used for BETA.
 
 | tool | can it change the place? | guard |
 | --- | --- | --- |
 | `tools/deploy.py push` | yes, writes `Source` | covered before the first file |
 | `tools/beta_push.py` | yes, writes `Source` | covered in `main` and in `push_one` |
 | `tools/p142.py`, `p139push.py`, `p140push.py`, `p141.py`, `p146.py`, `p147.py`, `p148.py`, `p154.py` | yes, through `beta_push.push`; some also create modules through the raw bridge | the `push` step is covered; the create step is not, so do not run them on a local copy |
-| `tools/p160_proof.py`, `tools/juice_shots.py` | yes, create temporary modules or parts, then push sources | the `push` step is covered; the direct `beta_bridge.text` step is not. Proof only, never save |
-| `tools/beta_bridge.py` | yes, `luau` can write and `save` can save | not covered: it is the raw bridge. Use only after the manual title and id check |
-| `tools/p146proof2.luau`, `tools/p146standin.luau`, `tools/probe/*.luau` | yes, when run through the bridge; they create or destroy parts | not covered: raw Luau. Proof only |
+| `tools/p160_proof.py`, `tools/juice_shots.py` | yes, create temporary modules or parts, then push sources | covered through `beta_bridge.call` for `Edit` and save; `Server` and `Client` runtime calls are exempt. Proof only, never save |
+| `tools/beta_bridge.py` | yes, `luau` with `Edit` and `save` can change the place | covered in `call`: the ids are read once per process and cached; the refusal names `StudioId` and `PlaceId`; `--allow-non-beta` is loud and banned for BETA |
+| `tools/p146proof2.luau`, `tools/p146standin.luau`, `tools/probe/*.luau` | yes, when run through `beta_bridge.py` with `Edit`; they create or destroy parts | covered when run with `Edit`; `Server` and `Client` runtime runs are exempt. Proof only |
 | `scripts/place_scripts.py` | no: reads an export and writes local files | no guard needed |
 | `scripts/src_sync.py` | no: writes repo files only | no guard needed |
 | `scripts/place_snapshot.py take` | no: reads a local JSON and writes a local snapshot | no guard needed |

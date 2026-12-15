@@ -28,6 +28,16 @@ from playtest.mcp_http_bridge import call as raw_call, result_text  # noqa: E402
 
 SID = os.environ.get("ROBLOX_MCP_STUDIO_ID", "") or "ad08a4a4-b86f-4ad8-9203-de108bdc0a36"
 
+# The one place these tools may change. A local copy opened from a file reports PlaceId 0.
+EXPECTED_PLACE_ID = "102583151469622"
+EXPECTED_GAME_ID = "10783977372"
+ALLOW_NON_BETA = False
+_IDENTITY: dict[str, tuple[str, str, str]] = {}
+
+
+class CloudPlaceRefused(RuntimeError):
+    """The open Studio window is not the BETA cloud place, so the write did not run."""
+
 
 def url() -> str:
     return os.environ["ROBLOX_MCP_BRIDGE_URL"]
@@ -37,8 +47,64 @@ def token() -> str:
     return os.environ["ROBLOX_MCP_BRIDGE_TOKEN"]
 
 
+def reset_identity() -> None:
+    _IDENTITY.clear()
+
+
+def _identity(studio_id: str = "") -> tuple[str, str, str]:
+    """Read one Studio window's ids once per process and cache them by studio id."""
+    sid = studio_id or SID
+    if sid in _IDENTITY:
+        return _IDENTITY[sid]
+    code = 'return string.format("%s|%s|%s", tostring(game.PlaceId), tostring(game.GameId), tostring(game.Name))'
+    try:
+        answer = result_text(raw_call(url(), token(), 60, "execute_luau", studio_id=sid,
+                                      code=code, datamodel_type="Edit"))
+    except Exception as error:  # noqa: BLE001 - a failed read is a refusal, not a crash
+        _IDENTITY[sid] = ("?", "?", "could not read: " + str(error)[:120])
+        return _IDENTITY[sid]
+    parts = answer.strip().split("|", 2)
+    while len(parts) < 3:
+        parts.append("?")
+    _IDENTITY[sid] = (parts[0].strip(), parts[1].strip(), parts[2].strip())
+    return _IDENTITY[sid]
+
+
+def allow_non_beta(reason: str) -> None:
+    """The only bypass. It is loud, and it is never allowed for BETA."""
+    global ALLOW_NON_BETA
+    ALLOW_NON_BETA = True
+    print(f"[beta_bridge] WARNING: cloud-place guard bypassed: {reason}. This is not allowed for BETA.")
+
+
+def assert_cloud_place(studio_id: str = "") -> bool:
+    """Refuse a write unless the selected Studio window is the BETA cloud place."""
+    place, game_id, name = _identity(studio_id)
+    seen = studio_id or SID
+    if ALLOW_NON_BETA:
+        print(f"[beta_bridge] WARNING: cloud-place guard bypassed: StudioId={seen} PlaceId={place} GameId={game_id} Name={name}; this is not allowed for BETA.")
+        return True
+    if place == EXPECTED_PLACE_ID and game_id == EXPECTED_GAME_ID:
+        return True
+    print(f"[beta_bridge] REFUSED: cloud-place guard saw StudioId={seen} PlaceId={place} GameId={game_id} Name={name}; this is not BETA (PlaceId {EXPECTED_PLACE_ID}, GameId {EXPECTED_GAME_ID}). No write was made.")
+    return False
+
+
+def _is_write(tool: str, arguments: dict) -> bool:
+    """True only for the two calls that can change the saved place."""
+    if tool == "save_place":
+        return True
+    if tool == "execute_luau":
+        datamodel = str(arguments.get("datamodel_type") or "Edit").strip().lower()
+        return datamodel == "edit"
+    return False
+
+
 def call(tool: str, timeout: float = 120.0, **arguments):
     arguments.setdefault("studio_id", SID)
+    if _is_write(tool, arguments):
+        if not assert_cloud_place(str(arguments.get("studio_id") or SID)):
+            raise CloudPlaceRefused("cloud-place guard refused the write")
     return raw_call(url(), token(), timeout, tool, **arguments)
 
 
@@ -57,7 +123,11 @@ def main() -> int:
     ap.add_argument("--x", type=int, default=0)
     ap.add_argument("--y", type=int, default=0)
     ap.add_argument("--timeout", type=float, default=120.0)
+    ap.add_argument("--allow-non-beta", action="store_true",
+                    help="bypass the cloud-place guard with a loud warning; never for BETA")
     args = ap.parse_args()
+    if args.allow_non_beta:
+        allow_non_beta("--allow-non-beta on beta_bridge")
 
     if args.action == "tools":
         sys.path.insert(0, str(ROOT / "scripts" / "playtest"))
@@ -103,4 +173,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except CloudPlaceRefused:
+        raise SystemExit(2)
