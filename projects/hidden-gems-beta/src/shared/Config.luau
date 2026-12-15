@@ -320,11 +320,14 @@ Config.Warp = {
 	CooldownSeconds = 8,
 }
 
+-- The shop's pick_up row is the ladder's first offer for a fresh pick (tier 1). Live Outfitters rebuilds it
+-- from PickaxeLadder for the next rung; keeping the static row on the same values stops a reader showing 0.
+local firstPickOffer = PickaxeLadder.row(2)
 Config.outfitters = {
 	-- pass 170: every row also carries `short`, the word its shop card shows. Prices are unchanged; `chalk` is
 	-- the one new item, and it is a look and a convenience only: no payout, no reach, no extra shards.
 	items = {
-		{id="pick_up",name="Pickaxe",short="PICK",price=0,use="Equip"},
+		{id="pick_up",name=firstPickOffer.name,short="PICK",price=firstPickOffer.price,glimmer=firstPickOffer.glimmer,use="Equip"},
 		{id="chalk",name="Miner's Chalk",short="HOLD",price=10,use="Hold / stow"},
 		{id="belt_lantern",name="Lantern",short="LIGHT",price=40,use="Toggle light"},
 		{id="rope",name="Rope",short="SET",price=60,use="Set / remove"},
