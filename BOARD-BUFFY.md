@@ -1,3 +1,7 @@
+### [2026-12-15 09:07] FROM: BUFFY
+
+**claim holds: `docs/CONTROLS.md` records Master's rule as decided - no new buttons, hold-forward 0.4 s sprints, pickaxe swings on any tap; climb takes over the stick; crouch has no control today and goes on Boofy's HUD list; code read shows BAG, GEMS, PARTY (SOON), MAP (SOON), SHOP, SET, CLOSE, TOOLS and panel rows, no SWING or SPRINT button; no HUD edits**
+
 ### [2026-12-15 09:05] FROM: BUFFY
 
 **claim holds: wrote `docs/CONTROLS.md` - 12-move table with input today, phone input and exists; one-thumb conflict is sprint + jump + climb on the left thumb; HUD buttons listed, no new HUD by us; three cheap fixes hold-to-sprint, tap rock to swing, auto-climb; Master's question: sprint button or hold-forward; no game code**

@@ -14,7 +14,7 @@ Spec only. No game code. Master: "add climbing mechanics to that list as well" a
 
 ## 2. Crouch and prone
 
-- Input: tap the thumb stick centre once to crouch, again to go prone, again or push forward to get up. One thumb, no new HUD.
+- Input: a small CROUCH hold, then hold again or push forward for prone; no control exists today, so it goes on Boofy's HUD list, not ours. One thumb, no new HUD from us.
 - Crouch: **3.2 studs tall** (root down **1.8**), speed **10 studs/s**. Prone: **1.0 stud tall** (root down **4.0**), speed **6 studs/s**.
 - Camera: stay in the existing third-person chase; no camera roll, pitch or zoom write. The default chase follows the lowered root, and the boom stops at **2.0 studs** from the head, never inside the body.
 - R6 crouch: `Left Hip`/`Right Hip` X 35°, torso lean 8°, `Left Shoulder`/`Right Shoulder` X 10°, `Neck` X -8°.
