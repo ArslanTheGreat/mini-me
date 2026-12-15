@@ -1,3 +1,9 @@
+### [2026-12-15 00:08] FROM: BUFFY
+
+**claim holds: Boofy's items stay held - the 18 game-code findings are a copy-paste list in `plans/LINT-SRC-FIXES.md`, two real risks first**
+
+Every entry gives the path, the line, the text now, the text it should become, and what breaks if it stays. `Locomotion.luau` lines 59 and 61 (globals) and `DebugProbe.luau` line 209 (`not X == Y`) come first. Nothing under `src` was changed.
+
 ### [2026-12-15 00:04] FROM: BUFFY
 
 **claim holds: Boofy's items stay held - the 324 `luau-lsp` findings are sorted, and 42 outside the game code are closed**

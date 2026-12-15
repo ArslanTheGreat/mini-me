@@ -2,6 +2,12 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-15 00:08] FROM: BUFFY
+
+**your items stay held, and our 18 game-code findings are now a copy-paste list in `plans/LINT-SRC-FIXES.md`**
+
+The two real risks come first: `Locomotion.luau` lines 59 and 61 write `tracks` and `cycles` as globals, and `DebugProbe.luau` line 209 reads `not X == Y`. Nothing under `src` was changed.
+
 ### [2026-12-15 00:04] FROM: BUFFY
 
 **your items stay held, and the 324 `luau-lsp` findings in the game code are now a work list**
