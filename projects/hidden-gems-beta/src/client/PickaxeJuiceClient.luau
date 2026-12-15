@@ -50,6 +50,94 @@ local function fxFolder(): Folder
 	return folder
 end
 
+-- PASS 307: THE HIT PARTS ARE ONE POOL. Each hit used to make a flash, 12 chips and a hit-number host and
+-- then destroy them: 14 parts on the phone per swing. Now one pool is made once in the HG_Juice folder,
+-- parked out of sight below the map, and a hit only moves and colours a slot. Size: the fastest pick swings
+-- every 0.70 s (PickaxeLadder.GAP_MIN); the flash lives 0.23 s and the chips 0.55 s, so one hit's flash and
+-- 12 chips are enough; a number lives 0.75 s, so two number slots can overlap. `clearLook` destroys the whole
+-- folder on death or respawn, so the pool is built again with the new folder; it never grows otherwise.
+local PARK = CFrame.new(0, -500, 0)
+local hitPool = nil
+
+local function ensurePool()
+	local folder = fxFolder()
+	if hitPool and hitPool.folder == folder then
+		return hitPool
+	end
+	local made = { folder = folder, flash = nil, chips = {}, nextChip = 0, numbers = {}, nextNumber = 0 }
+
+	local ball = Instance.new("Part")
+	ball.Name = "HG_HitFlash"
+	ball.Shape = Enum.PartType.Ball
+	ball.Size = Vector3.new(CONFIG.flashSize, CONFIG.flashSize, CONFIG.flashSize)
+	ball.CFrame = PARK
+	ball.Material = Enum.Material.Neon
+	ball.Transparency = 1
+	ball.Anchored = true
+	ball.CanCollide = false
+	ball.CanQuery = false
+	ball.CanTouch = false
+	ball.CastShadow = false
+	ball.Parent = folder
+	made.flash = { part = ball, token = 0, tween = nil }
+
+	for _ = 1, CONFIG.chipCount do
+		local chip = Instance.new("Part")
+		chip.Name = "HG_Chip"
+		chip.Size = Vector3.new(0.16, 0.16, 0.16) * 0.7
+		chip.CFrame = PARK
+		chip.Color = Color3.new(1, 1, 1)
+		chip.Material = Enum.Material.SmoothPlastic
+		chip.Transparency = 1
+		chip.Anchored = true
+		chip.CanCollide = false
+		chip.CanQuery = false
+		chip.CanTouch = false
+		chip.CastShadow = false
+		chip.Parent = folder
+		table.insert(made.chips, { part = chip, token = 0, tween = nil })
+	end
+
+	for _ = 1, 2 do
+		local host = Instance.new("Part")
+		host.Name = "HG_HitNumber"
+		host.Size = Vector3.new(0.2, 0.2, 0.2)
+		host.Transparency = 1
+		host.Anchored = true
+		host.CanCollide = false
+		host.CanQuery = false
+		host.CanTouch = false
+		host.CastShadow = false
+		host.CFrame = PARK
+		host.Parent = folder
+
+		local billboard = Instance.new("BillboardGui")
+		billboard.Name = "HG_Number"
+		billboard.Size = UDim2.fromOffset(120, 60)
+		billboard.AlwaysOnTop = true
+		billboard.Adornee = host
+		billboard.Enabled = false
+		billboard.Parent = host
+
+		local label = Instance.new("TextLabel")
+		label.Size = UDim2.fromScale(1, 1)
+		label.BackgroundTransparency = 1
+		label.Font = Enum.Font.GothamBlack
+		label.TextSize = CONFIG.numberSize
+		label.TextColor3 = Color3.fromRGB(246, 240, 230)
+		label.TextStrokeTransparency = 1
+		label.TextTransparency = 1
+		label.Text = ""
+		label.Parent = billboard
+
+		table.insert(made.numbers, { part = host, billboard = billboard, label = label, token = 0, tween = nil, labelTween = nil })
+	end
+	hitPool = made
+	return made
+end
+
+ensurePool()
+
 local state = {
 	character = nil,
 	tool = nil,
@@ -98,9 +186,40 @@ local function clearLook()
 		state.aura:Destroy()
 		state.aura = nil
 	end
-	local folder = workspace:FindFirstChild("HG_Juice")
-	if folder then
-		folder:Destroy()
+	-- PASS 307: the hit pool stays; its slots go back out of sight, so the pool is made once per session
+	local p = hitPool
+	if p then
+		if p.flash then
+			if p.flash.tween then
+				p.flash.tween:Cancel()
+				p.flash.tween = nil
+			end
+			p.flash.token += 1
+			p.flash.part.Transparency = 1
+			p.flash.part.CFrame = PARK
+		end
+		for _, slot in ipairs(p.chips) do
+			if slot.tween then
+				slot.tween:Cancel()
+				slot.tween = nil
+			end
+			slot.token += 1
+			slot.part.Transparency = 1
+			slot.part.CFrame = PARK
+		end
+		for _, slot in ipairs(p.numbers) do
+			if slot.tween then
+				slot.tween:Cancel()
+				slot.tween = nil
+			end
+			if slot.labelTween then
+				slot.labelTween:Cancel()
+				slot.labelTween = nil
+			end
+			slot.token += 1
+			slot.part.CFrame = PARK
+			slot.billboard.Enabled = false
+		end
 	end
 end
 
@@ -219,27 +338,27 @@ local function flash(at: Vector3, colour: Color3)
 	if not Juice.on("flash") then
 		return
 	end
-	local ball = Instance.new("Part")
-	ball.Name = "HG_HitFlash"
-	ball.Shape = Enum.PartType.Ball
+	local slot = ensurePool().flash
+	local ball = slot.part
+	slot.token += 1
+	local token = slot.token
+	if slot.tween then
+		slot.tween:Cancel()
+		slot.tween = nil
+	end
 	ball.Size = Vector3.new(CONFIG.flashSize, CONFIG.flashSize, CONFIG.flashSize)
 	ball.CFrame = CFrame.new(at)
 	ball.Color = colour
-	ball.Material = Enum.Material.Neon
 	ball.Transparency = 0.15
-	ball.Anchored = true
-	ball.CanCollide = false
-	ball.CanQuery = false
-	ball.CanTouch = false
-	ball.CastShadow = false
-	ball.Parent = fxFolder()
-	TweenService:Create(ball, TweenInfo.new(CONFIG.flashSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+	slot.tween = TweenService:Create(ball, TweenInfo.new(CONFIG.flashSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 		Transparency = 1,
 		Size = Vector3.new(CONFIG.flashSize * 1.9, CONFIG.flashSize * 1.9, CONFIG.flashSize * 1.9),
-	}):Play()
+	})
+	slot.tween:Play()
 	task.delay(CONFIG.flashSeconds + 0.05, function()
-		if ball.Parent then
-			ball:Destroy()
+		if slot.token == token then
+			ball.Transparency = 1
+			ball.CFrame = PARK
 		end
 	end)
 end
@@ -248,28 +367,31 @@ local function chips(at: Vector3, colour: Color3)
 	if not Juice.on("chips") then
 		return
 	end
-	local folder = fxFolder()
+	local made = ensurePool()
 	for i = 1, CONFIG.chipCount do
-		local chip = Instance.new("Part")
-		chip.Name = "HG_Chip"
+		made.nextChip = made.nextChip % #made.chips + 1
+		local slot = made.chips[made.nextChip]
+		local chip = slot.part
+		slot.token += 1
+		local token = slot.token
+		if slot.tween then
+			slot.tween:Cancel()
+			slot.tween = nil
+		end
 		chip.Size = Vector3.new(0.16, 0.16, 0.16) * (0.7 + i * 0.1)
 		chip.CFrame = CFrame.new(at + Vector3.new(math.random(-10, 10) / 20, math.random(-10, 10) / 20, math.random(-10, 10) / 20))
 		chip.Color = colour
-		chip.Material = Enum.Material.SmoothPlastic
-		chip.Anchored = true
-		chip.CanCollide = false
-		chip.CanQuery = false
-		chip.CanTouch = false
-		chip.CastShadow = false
-		chip.Parent = folder
+		chip.Transparency = 0
 		local away = Vector3.new(math.random(-10, 10) / 10, math.random(2, 10) / 10, math.random(-10, 10) / 10)
-		TweenService:Create(chip, TweenInfo.new(CONFIG.chipSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		slot.tween = TweenService:Create(chip, TweenInfo.new(CONFIG.chipSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 			CFrame = chip.CFrame * CFrame.new(away * 1.6),
 			Transparency = 1,
-		}):Play()
+		})
+		slot.tween:Play()
 		task.delay(CONFIG.chipSeconds + 0.05, function()
-			if chip.Parent then
-				chip:Destroy()
+			if slot.token == token then
+				chip.Transparency = 1
+				chip.CFrame = PARK
 			end
 		end)
 	end
@@ -300,25 +422,16 @@ local function hitSound()
 end
 
 -- the seam a hit landed on, so the number can read the server's own hit count
+-- PASS 295: the seam comes from `Shared/Seams`, the one finder for every model with a `SeamTier` attribute.
+local Seams = require(Shared:WaitForChild("Seams"))
+
 local function seamNear(at: Vector3)
-	local folders = {}
-	local beta = workspace:FindFirstChild("BETA_Nodes")
-	if beta then
-		table.insert(folders, beta)
-	end
-	for _, child in ipairs(workspace:GetChildren()) do
-		if child:IsA("Folder") and string.sub(child.Name, 1, 7) == "HG_Ore_" then
-			table.insert(folders, child)
-		end
-	end
 	local best, bestDistance = nil, 8
-	for _, folder in ipairs(folders) do
-		for _, model in ipairs(folder:GetChildren()) do
-			if model:IsA("Model") and not model:GetAttribute("Spent") then
-				local distance = (model:GetPivot().Position - at).Magnitude
-				if distance < bestDistance then
-					best, bestDistance = model, distance
-				end
+	for _, entry in ipairs(Seams.all()) do
+		if not entry.spent then
+			local distance = (entry.point - at).Magnitude
+			if distance < bestDistance then
+				best, bestDistance = entry.model, distance
 			end
 		end
 	end
@@ -329,45 +442,40 @@ local function floatNumber(at: Vector3, points: number, critical: boolean)
 	if not Juice.on("numbers") then
 		return
 	end
-	local host = Instance.new("Part")
-	host.Name = "HG_HitNumber"
-	host.Size = Vector3.new(0.2, 0.2, 0.2)
-	host.Transparency = 1
-	host.Anchored = true
-	host.CanCollide = false
-	host.CanQuery = false
-	host.CanTouch = false
-	host.CastShadow = false
+	local made = ensurePool()
+	made.nextNumber = made.nextNumber % #made.numbers + 1
+	local slot = made.numbers[made.nextNumber]
+	local host, label = slot.part, slot.label
+	slot.token += 1
+	local token = slot.token
+	if slot.tween then
+		slot.tween:Cancel()
+		slot.tween = nil
+	end
+	if slot.labelTween then
+		slot.labelTween:Cancel()
+		slot.labelTween = nil
+	end
 	host.CFrame = CFrame.new(at)
-	host.Parent = fxFolder()
-
-	local billboard = Instance.new("BillboardGui")
-	billboard.Name = "HG_Number"
-	billboard.Size = UDim2.fromOffset(120, 60)
-	billboard.AlwaysOnTop = true
-	billboard.Adornee = host
-	billboard.Parent = host
-
-	local label = Instance.new("TextLabel")
-	label.Size = UDim2.fromScale(1, 1)
-	label.BackgroundTransparency = 1
-	label.Font = Enum.Font.GothamBlack
+	slot.billboard.Enabled = true
 	label.TextSize = if critical then CONFIG.criticalSize else CONFIG.numberSize
 	label.TextColor3 = if critical then CONFIG.criticalColour else Color3.fromRGB(246, 240, 230)
 	label.TextStrokeTransparency = 0.35
+	label.TextTransparency = 0
 	label.Text = if critical then "CRITICAL " .. tostring(points) else tostring(points)
-	label.Parent = billboard
-
-	TweenService:Create(host, TweenInfo.new(CONFIG.numberSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+	slot.tween = TweenService:Create(host, TweenInfo.new(CONFIG.numberSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 		CFrame = host.CFrame * CFrame.new(0, CONFIG.numberRise, 0),
-	}):Play()
-	TweenService:Create(label, TweenInfo.new(CONFIG.numberSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+	})
+	slot.tween:Play()
+	slot.labelTween = TweenService:Create(label, TweenInfo.new(CONFIG.numberSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
 		TextTransparency = 1,
 		TextStrokeTransparency = 1,
-	}):Play()
+	})
+	slot.labelTween:Play()
 	task.delay(CONFIG.numberSeconds + 0.1, function()
-		if host.Parent then
-			host:Destroy()
+		if slot.token == token then
+			host.CFrame = PARK
+			slot.billboard.Enabled = false
 		end
 	end)
 end
@@ -450,12 +558,27 @@ local function onImpact(at, _tier, trailColour, breaking)
 	if not CONFIG.enabled then
 		return
 	end
+	-- PASS 299: print what the event really carries and why chips() dies, instead of guessing. The hit lands,
+	-- the trail runs and the chips never appear, so the error is between these two lines.
+	print(string.format("[Juice] event type %s value %s", typeof(at), tostring(at)))
 	local colour = if typeof(trailColour) == "Color3" then trailColour else profileNow().glow
 	flash(at, colour)
-	chips(at, colour)
+	local chipsOk, chipsErr = pcall(chips, at, colour)
+	if not chipsOk then
+		print("[Juice] chips failed: " .. tostring(chipsErr))
+	end
 	hitSound()
 	shake(breaking == true)
 	local seam = seamNear(at)
+	-- PASS 293: the hit lands where the server says it does. Print the part and how far the blade is from it,
+	-- so a blow that lands at the feet shows up as a number and not as a guess.
+	local handle = state.tool and state.tool:FindFirstChild("Handle")
+	local blade = if handle and handle:IsA("BasePart")
+		then handle.CFrame:PointToWorldSpace(Vector3.new(-handle.Size.X * 0.5, 0, 0))
+		else nil
+	print(string.format("[Juice] hit %s at %.2f,%.2f,%.2f | blade %.2f studs from it",
+		if seam then seam.Name else "no seam", at.X, at.Y, at.Z,
+		if blade then (blade - at).Magnitude else -1))
 	local hits = seam and seam:GetAttribute("MineStr")
 	local points = Juice.hitPoints(player:GetAttribute("BETA_Pick"), hits)
 	floatNumber(at, points, points >= 2)

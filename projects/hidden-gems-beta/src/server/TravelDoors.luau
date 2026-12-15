@@ -128,7 +128,7 @@ local busy = {}
 local rifts = {}
 
 -- ---------------------------------------------------------------- the build
-local function corral(parent: Instance, name: string, size: Vector3, at: Vector3, colour: Color3, material: Enum.Material)
+local function _corral(parent: Instance, name: string, size: Vector3, at: Vector3, colour: Color3, material: Enum.Material)
 	local p = Instance.new("Part")
 	p.Name = name
 	p.Anchored = true

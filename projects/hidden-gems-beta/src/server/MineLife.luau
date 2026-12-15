@@ -545,34 +545,38 @@ local function swingReach(player: Player): { number }
 	return hits
 end
 
+local swingWired = nil
+
 local function startRemotes()
+	-- PASS 314: KEEP THE FOLDER THE CLIENT ALREADY FOUND. Destroying and rebuilding it left every client
+	-- holding a dead folder, so the arm swung and the Swing remote was nil. Reuse the folder, make only
+	-- missing remotes, and wire the Swing listener once for each Swing event.
 	local remotes = ReplicatedStorage:FindFirstChild("MineLifeRemotes")
-	if remotes then remotes:Destroy() end
-	remotes = Instance.new("Folder")
-	remotes.Name = "MineLifeRemotes"
-	remotes.Parent = ReplicatedStorage
-	local swing = Instance.new("RemoteEvent")
-	swing.Name = "Swing"
-	swing.Parent = remotes
-	for _, name in ipairs({ "Impact", "Pickup", "CorePop" }) do
-		local ev = Instance.new("RemoteEvent")
-		ev.Name = name
-		ev.Parent = remotes
+	if not remotes then
+		remotes = Instance.new("Folder")
+		remotes.Name = "MineLifeRemotes"
+		remotes.Parent = ReplicatedStorage
 	end
+	local swing = remotes:FindFirstChild("Swing")
+	if not swing then
+		swing = Instance.new("RemoteEvent")
+		swing.Name = "Swing"
+		swing.Parent = remotes
+	end
+	for _, name in ipairs({ "Impact", "Pickup", "CorePop" }) do
+		if not remotes:FindFirstChild(name) then
+			local ev = Instance.new("RemoteEvent")
+			ev.Name = name
+			ev.Parent = remotes
+		end
+	end
+	if swing == swingWired then
+		return
+	end
+	swingWired = swing
 
 	swing.OnServerEvent:Connect(function(player, dir)
-		-- pass 137: no pickaxe in the hand, no swing at all: no seam hit and no creature damage
-		local hand = player.Character
-		local pick = nil
-		for _, c in ipairs(hand and hand:GetChildren() or {}) do
-			if c:IsA("Tool") and c:GetAttribute("ToolId") == "pickaxe" then
-				pick = c
-			end
-		end
-		if not pick then
-			print(string.format("[MineLife] %s swung with no pickaxe in the hand: ignored", player.Name))
-			return
-		end
+		-- Bare hands swing too; the tier gate lives in PhysicalMining.strike for the seam itself.
 		player:SetAttribute("Mine_Swings", (player:GetAttribute("Mine_Swings") or 0) + 1)
 		-- Pass 161: the seam hit moved to PhysicalMining, which binds its own listener on the same Swing remote.
 		-- One swing, one strike, and a place with no MineLife still gets a hit and a reason when it is refused.
@@ -582,8 +586,8 @@ local function startRemotes()
 		swingAt[player] = now
 		local hits = swingReach(player)
 		local ch = player.Character
-		local hand = ch and (ch:FindFirstChild("RightHand") or ch:FindFirstChild("Right Arm") or ch:FindFirstChild("HumanoidRootPart"))
-		local spot = hand and (hand :: BasePart).Position or Vector3.new()
+		local handPart = ch and (ch:FindFirstChild("RightHand") or ch:FindFirstChild("Right Arm") or ch:FindFirstChild("HumanoidRootPart"))
+		local spot = handPart and (handPart :: BasePart).Position or Vector3.new()
 		local took = false
 		for _, i in ipairs(hits) do
 			hitCreature(i, SWING_DAMAGE, player, "swing")

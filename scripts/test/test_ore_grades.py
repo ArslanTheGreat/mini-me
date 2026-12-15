@@ -20,6 +20,7 @@ SRC = BETA / "src"
 GRADE = SRC / "shared" / "GradeLabel.luau"
 ORE = SRC / "server" / "OreNodes.luau"
 MINING = SRC / "server" / "PhysicalMining.luau"
+SEAMS = SRC / "shared" / "Seams.luau"
 CONFIG = SRC / "shared" / "Config.luau"
 
 
@@ -85,8 +86,12 @@ class OreNodeWiringTest(unittest.TestCase):
 
     def test_the_cut_reads_a_map_node_and_pays_its_letter(self) -> None:
         mining = text(MINING)
-        self.assertIn('string.sub(child.Name, 1, 7) == "HG_Ore_"', mining, "the strike looks in a map folder")
+        seams = text(SEAMS)
+        # Pass 295 (fac706a): one SeamTier finder replaced the fixed BETA_Nodes / HG_Ore_* folder list.
+        self.assertIn('require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Seams")).folders()', mining, "the strike uses the one SeamTier finder")
+        self.assertIn('item:GetAttribute("SeamTier") ~= nil', seams, "the finder walks every SeamTier model")
         self.assertIn('m:GetAttribute("Cavern") == true or type(m:GetAttribute("Grade")) == "string"', mining)
+        self.assertIn('m:GetAttribute("SeamTier") ~= nil', mining, "a map node with SeamTier is a seam")
         self.assertIn("forced = GradeLabel.number(shown)", mining, "the letter becomes the core's grade")
         self.assertIn("spawnCore(pivot * CFrame.new(0, 0.5, 1.2), player, tier, forced)", mining)
         # the letter path sits inside popCore, before the core is made
@@ -97,9 +102,18 @@ class OreNodeWiringTest(unittest.TestCase):
 
     def test_the_mine_folders_and_the_map_folders_are_one_list(self) -> None:
         mining = text(MINING)
-        self.assertIn('local beta = workspace:FindFirstChild("BETA_Nodes")', mining)
+        seams = text(SEAMS)
+        # Pass 295 (fac706a): Seams.folders() returns the parent of every SeamTier model, mine and map alike.
         self.assertIn("local function seamFolders(): { any }", mining)
+        self.assertIn('return require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Seams")).folders()', mining)
         self.assertIn("for _, folder in ipairs(folders) do", mining)
+        self.assertIn("for _, item in ipairs(workspace:GetDescendants()) do", seams)
+        self.assertIn('if item:IsA("Model") and item:GetAttribute("SeamTier") ~= nil then', seams)
+        self.assertIn("function Seams.folders(): { Instance }", seams)
+        self.assertIn("local parent = entry.model.Parent", seams)
+        self.assertIn("table.insert(out, parent)", seams)
+        self.assertNotIn('workspace:FindFirstChild("BETA_Nodes")', mining, "the old fixed folder list is gone")
+        self.assertNotIn('string.sub(child.Name, 1, 7) == "HG_Ore_"', mining, "the old fixed map folder list is gone")
 
     def test_a_place_that_already_says_stone_keeps_stone(self) -> None:
         """Pass 149: the boot writes a default tier only when the node has none."""

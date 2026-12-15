@@ -54,11 +54,18 @@ Pickaxe.GRIP_FROM_CENTRE = 0.5 - (Pickaxe.GRIP_FROM_BUTT_M / Pickaxe.MESH_LENGTH
 -- which is where the handle's +X goes. The columns below are the handle's X, Y and Z in the hand's frame.
 local HAND_TO_HANDLE = CFrame.fromMatrix(Vector3.zero, Vector3.new(0, -1, 0), Vector3.new(1, 0, 0), Vector3.new(0, 0, 1))
 
+-- PASS 289: the head stands up out of the fist and leans forward, so the pick reads as held and not as a flag
+-- on a pole. The tilt turns the handle about its own Z (the head's tips) inside the swing plane, so the shaft
+-- stays along the arm and only the head comes forward. Measured in Play; the print in `Pickaxe.grip` gives the
+-- head's ahead and up offsets and the handle's angle against the arm.
+Pickaxe.GRIP_TILT_DEG = -25
+
 function Pickaxe.gripFrames(handle)
 	local size = handle.Size
 	-- +X is the butt in the placed mesh, so the fist closes there and the head (-X) stands up out of it
 	local c1 = CFrame.new(Pickaxe.GRIP_FROM_CENTRE * size.X, 0, 0)
-	return HAND_TO_HANDLE, c1
+	local c0 = HAND_TO_HANDLE * CFrame.Angles(0, math.rad(Pickaxe.GRIP_TILT_DEG), 0)
+	return c0, c1
 end
 
 local function meshTemplate(record)

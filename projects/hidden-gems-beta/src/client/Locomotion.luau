@@ -20,7 +20,9 @@ local Set = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Locom
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
 
 -- one clip owner, started from the module that already starts on join
-local MovePoseRunner = require(script.Parent:WaitForChild("MovePoseRunner"))
+local _MovePoseRunner = require(script.Parent:WaitForChild("MovePoseRunner"))
+-- PASS 308: the camera roll starts here beside the pose runner; the camera code lives in MoveFeel.luau only.
+local MoveFeel = require(script.Parent:WaitForChild("MoveFeel"))
 player:SetAttribute("HG_MoveStage", 2)
 
 local Locomotion = {}
@@ -51,14 +53,18 @@ local function build(char): boolean
 	-- one writer: the character's own Animate script would play a second, different set
 	local animate = char:FindFirstChild("Animate")
 	if animate and animate:IsA("BaseScript") then
-		animate.Disabled = true
+		-- PASS 247: REMOVED. This module disabled `Animate` and stopped every track, and it ran after
+		-- `MovePoseRunner`, so the stock script was switched off again on the frame it was switched on and no clip
+		-- could play. `Animate` has one owner now, and this module keeps only speed, jump and the state attribute.
 	end
 	for _, live in ipairs(humanoid:FindFirstChildOfClass("Animator"):GetPlayingAnimationTracks()) do
-		live:Stop(0.1)
+		-- PASS 247: the track stop is gone with the disable: stopping every track is the same fault.
 	end
-	tracks = {}
+	-- PASS 304: `tracks` and `cycles` were globals. Two characters shared one table and any script could
+	-- clobber them by name; they are local to this module now.
+	local tracks = {}
 	current = nil
-	cycles = { walk = 0, run = 0 }
+	local cycles = { walk = 0, run = 0 }
 	-- PASS 179: the dead loader is gone. `MovePoseRunner.clips` is the one loader in the place, so this module
 	-- keeps no `Animation` object and no track at all.
 	local loaded = 0
@@ -68,7 +74,7 @@ local function build(char): boolean
 	return loaded > 0
 end
 
-local function play(name: string)
+local function _play(name: string)
 	-- PASS 177: nothing is played here. `MovePoseRunner` owns every locomotion track.
 	player:SetAttribute("HG_MoveWanted", name)
 	current = name

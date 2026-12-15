@@ -103,6 +103,11 @@ local function belongsToPlayer(model): boolean
 	if Players:GetPlayerFromCharacter(model) then
 		return true
 	end
+	-- PASS 229: the engine's own ownership, not a name: a Humanoid with a Player set belongs to that player.
+	local hum = model:FindFirstChildOfClass("Humanoid")
+	if hum and hum.Player then
+		return true
+	end
 	for _, player in ipairs(Players:GetPlayers()) do
 		if player.Character == model or player.Name == model.Name then
 			return true
@@ -503,7 +508,7 @@ end
 local function capsStep(now)
 	for _, cap in ipairs(caps) do
 		if cap.part.Parent then
-			local player, distance = nearestPlayer(cap.part.Position)
+							local _player, distance = nearestPlayer(cap.part.Position)
 			local shut = distance < 9
 			if shut ~= cap.shut then
 				cap.shut = shut

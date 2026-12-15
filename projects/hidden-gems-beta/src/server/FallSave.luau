@@ -132,6 +132,14 @@ end
 
 local function step()
 	local now = os.clock()
+	-- PASS 270: THE HARNESS OWNS THE BODY. While `ReplicatedStorage.HG_Drive` is true a still is being taken and
+	-- the body is moved by hand, so a rescue must not teleport it. Measured without this gate: six saves in a row,
+	-- back to (4080, 5, 700) and into the well at (4000, -37, 586). That teleport loop is the 80 studs of drift
+	-- and the body seen flat on the sand, not the bank.
+	local drive = game:GetService("ReplicatedStorage"):FindFirstChild("HG_Drive")
+	if drive and drive:IsA("BoolValue") and drive.Value then
+		return
+	end
 	for _, player in ipairs(Players:GetPlayers()) do
 		local ch = player.Character
 		local hum = ch and ch:FindFirstChildOfClass("Humanoid")

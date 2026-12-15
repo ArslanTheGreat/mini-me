@@ -45,7 +45,7 @@ PickaxeJuice.CONFIG = {
 	soundPitchHigh = 1.12,
 
 	-- a light sweep is small, the heavy slam is bigger
-	shakeLight = { amplitude = 0.06, seconds = 0.10 },
+	shakeLight = { amplitude = 0.06, seconds = 0.12 },
 	shakeHeavy = { amplitude = 0.16, seconds = 0.20 },
 
 	-- a core at this grade or above is a rare ore
@@ -64,8 +64,8 @@ PickaxeJuice.CONFIG = {
 	-- the flash and the chips
 	flashSeconds = 0.18,
 	flashSize = 1.6,
-	chipCount = 5,
-	chipSeconds = 0.35,
+	chipCount = 12,
+	chipSeconds = 0.5,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the
@@ -112,10 +112,14 @@ function PickaxeJuice.windowFrames(): (number, number)
 	return 0, endFrame
 end
 
+-- PASS 293: the trail runs from the click and fades out 0.25 s after contact, so it is gone before the arm
+-- comes back to rest. The window is read from the clip's own contact time, never a hard-coded second.
+PickaxeJuice.TRAIL_AFTER_CONTACT = 0.25
+
 function PickaxeJuice.trailWindow(): (number, number)
 	local fps = PickaxeClip.FPS or 30
-	local first, last = PickaxeJuice.windowFrames()
-	return first / fps, last / fps
+	local first = PickaxeJuice.windowFrames()
+	return first / fps, PickaxeClip.CONTACT_TIME + PickaxeJuice.TRAIL_AFTER_CONTACT
 end
 
 -- the pitch of one hit, a small spread around 1

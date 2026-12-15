@@ -226,6 +226,7 @@ function Finish.climb()
 		end
 	end
 	print(string.format("[Finish] climb joins: %d braces, %d stone feet, %d corner rails, %d plank ends, %d deck roofs, rope wraps on every post", braces, feet, corners, plankEnds, roofs))
+	return
 end
 
 function Finish.start()

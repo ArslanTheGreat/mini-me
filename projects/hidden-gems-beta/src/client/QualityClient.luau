@@ -4,7 +4,7 @@
 -- so a phone can hold its frames. G switches, and the setting is remembered for the session.
 
 local Players = game:GetService("Players")
-local Lighting = game:GetService("Lighting")
+local _Lighting = game:GetService("Lighting")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 

@@ -39,8 +39,8 @@ FootIK.FADE = 0.12
 
 -- One control per chain, left then right: upper leg -> lower leg -> foot.
 FootIK.LEGS = {
-	{ name = "Left", upper = "LeftUpperLeg", lower = "LeftLowerLeg", foot = "LeftFoot" },
-	{ name = "Right", upper = "RightUpperLeg", lower = "RightLowerLeg", foot = "RightFoot" },
+	{ name = "Left", upper = "LeftUpperLeg", lower = "LeftLowerLeg", foot = "LeftFoot", r6 = "Left Leg" },
+	{ name = "Right", upper = "RightUpperLeg", lower = "RightLowerLeg", foot = "RightFoot", r6 = "Right Leg" },
 }
 
 -- The two raises at the mine mouth, kept here because they are what the clip shows and what the tests use.

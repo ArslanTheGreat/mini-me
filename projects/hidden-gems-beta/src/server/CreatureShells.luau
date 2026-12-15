@@ -4,6 +4,28 @@
 -- Crest, eyes and antennae move onto it, so a turn carries them.
 
 local Shells = {}
+local Players = game:GetService("Players")
+
+-- PASS 229: A NAME MATCH MUST NEVER REACH A PLAYER. `start()` walks every descendant of Workspace for a model
+-- called CaveBat, GlowMoth, RockBeetle or Mundane_Lion, and `Mundane_Lion` is also the test player's username, so
+-- the player's own character was collected here and rebuilt as a creature shell - Body, neck motor, Head welded on -
+-- which is why the player joined a model with a Humanoid, Body Colors and a health script and no limbs at all.
+-- The engine's ownership check is the guard: a model that a player owns is not a creature, whatever it is called.
+local function ownedByPlayer(model): boolean
+	if Players:GetPlayerFromCharacter(model) then
+		return true
+	end
+	local hum = model:FindFirstChildOfClass("Humanoid")
+	if hum and hum.Player then
+		return true
+	end
+	for _, player in ipairs(Players:GetPlayers()) do
+		if player.Character == model or player.Name == model.Name then
+			return true
+		end
+	end
+	return false
+end
 
 local function firstPart(model, names)
 	for _, n in ipairs(names) do
@@ -63,7 +85,7 @@ function Shells.start()
 	local wanted = { CaveBat = true, GlowMoth = true, RockBeetle = true, Mundane_Lion = true }
 	local lines = {}
 	for _, m in ipairs(workspace:GetDescendants()) do
-		if m:IsA("Model") and wanted[m.Name] then
+		if m:IsA("Model") and wanted[m.Name] and not ownedByPlayer(m) then
 			local moved = build(m, Vector3.new(0.5, 0.5, 0.5))
 			if moved then
 				table.insert(lines, string.format("%s (%s): neck pivot, %d parts moved onto it", m.Name, m.Parent and m.Parent.Name or "?", moved))

@@ -1,6 +1,6 @@
 --!nonstrict
 -- ReplicatedStorage/Shared/Roster
--- Pass 61: every girl is one row. Adding a 44th is one line in ROWS. Cards, chibis, the collection,
+-- Pass 61: every girl is one row. Adding a 44th is one line in ROWS. Cards, the collection,
 -- the party and the find spots all read from here, so nothing is copied per girl.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -33,8 +33,6 @@ Roster.tierBond = {
 	Rough = { cut = 25, fight = 20 },
 }
 
--- chibi height in studs, a little by rarity
-Roster.tierSize = { Prism = 2.4, Radiant = 2.2, Lustrous = 2.1, Polished = 2.0, Rough = 1.9 }
 
 Roster.families = { "Ember", "Tide", "Verdant", "Gale", "Umbra", "Radiant" }
 
@@ -252,7 +250,6 @@ for i, row in ipairs(ROWS) do
 	g.bondMax = Roster.tierMax[g.rarity] or 100
 	g.cutBond = Roster.tierBond[g.rarity].cut
 	g.fightBond = Roster.tierBond[g.rarity].fight
-	g.chibiSize = Roster.tierSize[g.rarity]
 	g.zoneName = Roster.zones[g.zone].name
 	g.line = g.ability
 	table.insert(Roster.all, g)

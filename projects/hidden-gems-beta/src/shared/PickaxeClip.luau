@@ -75,9 +75,69 @@ PickaxeClip.KEYS = {
 	{ frame = 0, RightShoulder = 0, RightShoulderRoll = 0, RightElbow = 0, Waist = 0 },
 	{ frame = 4, RightShoulder = 60, RightShoulderRoll = 0, RightElbow = -45, Waist = 0 },
 	{ frame = 7, RightShoulder = -30, RightShoulderRoll = -40, RightElbow = -45, Waist = 30 },
-	{ frame = 12, RightShoulder = -30, RightShoulderRoll = 0, RightElbow = -90, Waist = 30 },
+	{ frame = 12, RightShoulder = -30, RightShoulderRoll = 0, RightElbow = -65, Waist = 30 },
 	{ frame = 20, RightShoulder = 0, RightShoulderRoll = 0, RightElbow = 0, Waist = 0 },
 }
+
+-- PASS 290: THE R6 ROUTE. R6 has no elbow and no waist joint. Its joints are `RootJoint`, `Neck`,
+-- `Left Shoulder`, `Right Shoulder`, `Left Hip`, `Right Hip`. So the elbow fold has no joint of its own and is
+-- added to the shoulder's pitch, and the waist goes on `RootJoint` as a small pitch, capped at 8 degrees so the
+-- body does not duck.
+PickaxeClip.ROOT_CAP_DEG = 8
+-- PASS 292: the shoulder is capped at -95 degrees. The old frame-12 key asked for -120, which the rig cannot
+-- trace: the blade came back up and the return swung past the contact. The frame-12 elbow is re-solved to -65 so
+-- the total pitch is -95, and every frame is clamped to the cap.
+PickaxeClip.PITCH_CAP_DEG = 95
+PickaxeClip.R6_SHOULDER = "Right Shoulder"
+PickaxeClip.R6_ROOT = "RootJoint"
+
+-- The R6 pose at a moment of the clip: one pitch and one roll for the shoulder, one pitch for the root.
+-- `pitch` is the shoulder's own pitch plus the elbow fold; `shoulder` and `elbow` are kept apart so the table can
+-- show what was folded in.
+function PickaxeClip.sampleR6(time: number)
+	local t = math.clamp(time, 0, PickaxeClip.LENGTH)
+	local keys = PickaxeClip.KEYS
+	local frame = t * PickaxeClip.FPS
+	local function row(k)
+		return {
+			pitch = math.clamp((k.RightShoulder or 0) + (k.RightElbow or 0), -PickaxeClip.PITCH_CAP_DEG, PickaxeClip.PITCH_CAP_DEG),
+			roll = k.RightShoulderRoll or 0,
+			rootPitch = math.clamp(k.Waist or 0, -PickaxeClip.ROOT_CAP_DEG, PickaxeClip.ROOT_CAP_DEG),
+			shoulder = k.RightShoulder or 0,
+			elbow = k.RightElbow or 0,
+			waist = k.Waist or 0,
+		}
+	end
+	local out
+	if frame <= keys[1].frame then
+		out = row(keys[1])
+	elseif frame >= keys[#keys].frame then
+		out = row(keys[#keys])
+	else
+		for i = 1, #keys - 1 do
+			local a = keys[i]
+			local b = keys[i + 1]
+			if frame >= a.frame and frame <= b.frame then
+				local span = b.frame - a.frame
+				local k = if span > 0 then (frame - a.frame) / span else 1
+				k = k * k * (3 - 2 * k)
+				local ra = row(a)
+				local rb = row(b)
+				out = {
+					pitch = ra.pitch + (rb.pitch - ra.pitch) * k,
+					roll = ra.roll + (rb.roll - ra.roll) * k,
+					rootPitch = ra.rootPitch + (rb.rootPitch - ra.rootPitch) * k,
+					shoulder = ra.shoulder + (rb.shoulder - ra.shoulder) * k,
+					elbow = ra.elbow + (rb.elbow - ra.elbow) * k,
+					waist = ra.waist + (rb.waist - ra.waist) * k,
+				}
+				break
+			end
+		end
+	end
+	out.frame = frame
+	return out
+end
 
 local function shoulderFrame(pitch: number, roll: number): CFrame
 	return CFrame.Angles(math.rad(pitch), 0, 0) * CFrame.Angles(0, 0, math.rad(roll))

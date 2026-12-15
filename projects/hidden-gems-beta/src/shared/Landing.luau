@@ -115,7 +115,7 @@ end
 -- a death on the profile the game already saves, and hands the client one pulse. Nothing here draws anything.
 
 local RunService = game:GetService("RunService")
-local Players = game:GetService("Players")
+local _Players = game:GetService("Players")
 
 local watched = {} -- player -> { lastY, falling, deaths, flashing }
 Landing.watched = watched

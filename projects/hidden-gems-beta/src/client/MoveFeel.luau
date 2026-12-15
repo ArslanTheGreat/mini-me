@@ -1,0 +1,166 @@
+--!nonstrict
+-- StarterPlayerScripts/BetaClient/MoveFeel
+-- PASS 315: THE CAMERA IS STEADY. The old module rolled the camera every frame on top of the default
+-- camera, and the roll followed the body bank and the travel side. In a fresh Play the camera roll moved
+-- 1.185 degrees in a 2 s walk-turn while the pitch stayed at -15.000. A steady camera beats a leaning one,
+-- so this module now writes no camera CFrame at all. It keeps the HG_CameraRoll attribute at 0 for a read.
+--
+-- PASS 328: THE SPRINT ARMS. The stock R6 run clip already alternates the arms, but at 26 studs/s its
+-- swing reads short. While the sprint is held and the body is running, this module adds a share of the
+-- clip's own shoulder swing back on top of both shoulders, in the same direction and phase as the clip,
+-- so the forward and back travel both get bigger. Walk does not meet the sprint gate, so its arms stay
+-- exactly where they are. The right shoulder is still skipped whenever a tool is carried or PickaxeIK is
+-- active, so the pickaxe swing keeps its own arm. The rest of the pose is untouched: no lean, tuck, turn,
+-- camera roll or camera bank is written here.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer
+local MovePose = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("MovePose"))
+
+local MoveFeel = { roll = 0 }
+
+MoveFeel.ARMS = {
+	gain = 0.42, -- extra share of the clip's own shoulder swing added per arm
+	fadeIn = 0.12, -- seconds to bring the extra swing in
+	fadeOut = 0.20, -- seconds to ease it out when the sprint stops
+	minSpeed = 19.5, -- studs/s; a walk at 18 never meets this gate
+	maxExtra = 28, -- degrees cap on the added shoulder rotation
+}
+
+local ARMS = MoveFeel.ARMS
+
+local armState = {
+	character = nil,
+	left = nil,
+	right = nil,
+	baseLeft = nil,
+	baseRight = nil,
+	weight = 0,
+}
+
+local function clear(character)
+	player:SetAttribute("HG_CameraRoll", 0)
+	if character then
+		character:SetAttribute("HG_CameraRoll", 0)
+	end
+end
+
+local function restoreArms()
+	if armState.left and armState.baseLeft and armState.left.Parent then
+		armState.left.C0 = armState.baseLeft
+	end
+	if armState.right and armState.baseRight and armState.right.Parent then
+		armState.right.C0 = armState.baseRight
+	end
+end
+
+local function forgetCharacter()
+	restoreArms()
+	armState.character = nil
+	armState.left = nil
+	armState.right = nil
+	armState.baseLeft = nil
+	armState.baseRight = nil
+	armState.weight = 0
+end
+
+clear(player.Character)
+player.CharacterAdded:Connect(clear)
+player.CharacterRemoving:Connect(function(character)
+	if armState.character == character then
+		forgetCharacter()
+	end
+end)
+
+function MoveFeel.targetRoll()
+	return 0
+end
+
+local function clipPitch(joint, sign)
+	if not joint or not joint:IsA("Motor6D") then
+		return 0
+	end
+	local tr = joint.Transform
+	local z = math.atan2(tr.XVector.Y, tr.XVector.X)
+	return sign * math.deg(z)
+end
+
+local function publishArms(character, weight, clipLeft, clipRight, extraLeft, extraRight)
+	if not character then
+		return
+	end
+	character:SetAttribute("HG_RunArmsWeight", math.floor(weight * 100 + 0.5) / 100)
+	character:SetAttribute("HG_RunArmsGain", ARMS.gain)
+	character:SetAttribute("HG_RunArmsClipLeft", math.floor(clipLeft * 10 + 0.5) / 10)
+	character:SetAttribute("HG_RunArmsClipRight", math.floor(clipRight * 10 + 0.5) / 10)
+	character:SetAttribute("HG_RunArmsExtraLeft", math.floor(extraLeft * 10 + 0.5) / 10)
+	character:SetAttribute("HG_RunArmsExtraRight", math.floor(extraRight * 10 + 0.5) / 10)
+end
+
+local function armFrame(dt)
+	local character = player.Character
+	if not character or not character.Parent then
+		if armState.character then
+			forgetCharacter()
+		end
+		return
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	local root = character:FindFirstChild("HumanoidRootPart")
+	if not humanoid or not root then
+		if armState.character then
+			forgetCharacter()
+		end
+		return
+	end
+	if armState.character ~= character then
+		forgetCharacter()
+		local joints = MovePose.bind(character)
+		armState.character = character
+		armState.left = joints.shoulderLeft
+		armState.right = joints.shoulderRight
+		local baseMap = MovePose.baseC0
+		armState.baseLeft = armState.left and ((baseMap and baseMap[armState.left]) or armState.left.C0) or nil
+		armState.baseRight = armState.right and armState.right.C0 or nil
+	end
+	if not armState.left or not armState.right or not armState.baseLeft or not armState.baseRight then
+		return
+	end
+
+	local target = 0
+	local carriesTool = character:FindFirstChildOfClass("Tool") ~= nil
+	local ikActive = humanoid:FindFirstChild("HG_IKControl") ~= nil
+	if not carriesTool and not ikActive and player:GetAttribute("HG_Sprint") == true then
+		local speed = (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude
+		local state = humanoid:GetState()
+		if speed >= ARMS.minSpeed and (state == Enum.HumanoidStateType.Running or state == Enum.HumanoidStateType.Landed) then
+			target = 1
+		end
+	end
+
+	local seconds = if target > armState.weight then ARMS.fadeIn else ARMS.fadeOut
+	armState.weight = MovePose.ease(armState.weight, target, dt, seconds)
+	if armState.weight < 0.002 and target == 0 then
+		armState.weight = 0
+		restoreArms()
+		publishArms(character, 0, 0, 0, 0, 0)
+		return
+	end
+
+	local clipLeft = clipPitch(armState.left, -1)
+	local clipRight = clipPitch(armState.right, 1)
+	local extraLeft = math.clamp(ARMS.gain * armState.weight * clipLeft, -ARMS.maxExtra, ARMS.maxExtra)
+	local extraRight = math.clamp(ARMS.gain * armState.weight * clipRight, -ARMS.maxExtra, ARMS.maxExtra)
+	armState.left.C0 = CFrame.Angles(math.rad(extraLeft), 0, 0) * armState.baseLeft
+	armState.right.C0 = CFrame.Angles(math.rad(extraRight), 0, 0) * armState.baseRight
+	publishArms(character, armState.weight, clipLeft, clipRight, extraLeft, extraRight)
+end
+
+RunService:BindToRenderStep("HG_RunArms", Enum.RenderPriority.Character.Value + 1, function(dt)
+	armFrame(dt)
+end)
+
+return MoveFeel

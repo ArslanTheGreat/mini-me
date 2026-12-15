@@ -176,112 +176,65 @@ local function measure(character, state, label: string)
 	end
 end
 
-function PickaxeSwing.play(character, kind, onImpact)
-	if not character then
-		return 0
+-- PASS 290: THE CLIP ROUTE IS DROPPED. The uploaded asset 74454413073147 loads with 0 keyframes, so a track has
+-- a length and no poses. The arm is driven from `PickaxeClip`'s keys on the joints R6 has: `Right Shoulder` takes
+-- the pitch (with the elbow fold added, because R6 has no elbow joint) and the roll, and `RootJoint` takes the
+-- waist as a pitch capped at 8 degrees.
+function PickaxeSwing.playR6(character, kind, onImpact)
+	-- Bare hands still swing on the same R6 arm; with no pickaxe there is no handle to measure.
+	-- PASS 290: on R6 the shoulder joint is a child of the Torso, not of the arm, so the joint is found by name
+	-- anywhere in the character. The same lookup finds `RootJoint` on the HumanoidRootPart.
+	local function findJoint(name: string)
+		for _, item in ipairs(character:GetDescendants()) do
+			if item.Name == name and (item:IsA("Motor6D") or item.ClassName == "AnimationConstraint") then
+				return item
+			end
+		end
+		return nil
 	end
-	local tool, handle = toolOf(character)
-	if not tool or not handle then
-		print("[Swing] no pickaxe in the hand: no swing")
+	local shoulder = findJoint(PickaxeClip.R6_SHOULDER)
+	local rootJoint = findJoint(PickaxeClip.R6_ROOT)
+	if not shoulder then
+		print("[Swing] no Right Shoulder on this rig: no swing")
 		return 0
 	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
-	local animator = hum and hum:FindFirstChildOfClass("Animator")
-	if not animator then
-		print("[Swing] no Animator on the character: no swing")
-		return 0
-	end
-
-	-- pass 160: IK first. One IKControl on the Humanoid, one target part moved along the clip's hand path.
-	-- It works on both joint kinds, so it is the route that survives the February 2027 migration.
-	local ik, why = PickaxeIK.attach(character)
-	local source
-	local useTrack = false
-	local track = nil
-	if ik then
-		source = string.format("IKControl, %d joints, frame %d", #PickaxeIK.CHAIN, PickaxeClip.CONTACT_FRAME)
-	else
-		-- the clip, played through the Animator at Action2
-		local animation = Instance.new("Animation")
-		animation.Name = PickaxeClip.NAME
-		animation.AnimationId = "rbxassetid://" .. tostring(PickaxeClip.CLIP_ID)
-		local okLoad, loaded = pcall(function()
-			return animator:LoadAnimation(animation)
-		end)
-		track = if okLoad then loaded else nil
-		useTrack = track ~= nil and track.Length > 0
-		source = "authored keys, 5 of them, frame " .. tostring(PickaxeClip.CONTACT_FRAME)
-		-- the track is used only when IK could not build: the log line below says why
-		if useTrack then
-			track.Priority = Enum.AnimationPriority.Action2
-			track.Looped = false
-			source = string.format("Animation asset %d at Action2, %.4f s", PickaxeClip.CLIP_ID, track.Length)
-			local okPlay, err = pcall(function()
-				track:Play(0)
-			end)
-			if not okPlay then
-				print("[Swing] the clip would not play: " .. tostring(err))
-				useTrack = false
-				source = "authored keys, the clip would not play"
-			end
-		end
-		if not useTrack then
-			print("[Swing] IK did not build: " .. tostring(why))
-		end
-	end
-	if useTrack then
-		track.Priority = Enum.AnimationPriority.Action2
-		track.Looped = false
-		source = string.format("Animation asset %d at Action2, %.4f s", PickaxeClip.CLIP_ID, track.Length)
-		local okPlay, err = pcall(function()
-			track:Play(0)
-		end)
-		if not okPlay then
-			print("[Swing] the clip would not play: " .. tostring(err))
-			useTrack = false
-			source = "authored keys, the clip would not play"
-		end
-	end
-
 	local state = {
 		kind = kind or "swing",
 		elapsed = 0,
 		fired = false,
 		onImpact = onImpact,
-		source = source,
-		track = if useTrack then track else nil,
-		ik = ik,
-		base = {},
-		-- Pass 161: the stand the swing started in, kept so the release can put it back exactly.
-		sit = hum.Sit,
-		platformStand = hum.PlatformStand,
-		walkSpeed = hum.WalkSpeed,
-		jumpPower = hum.JumpPower,
+		source = "code keys on R6 joints, 20 frames at 30 fps",
+		r6 = true,
+		shoulder = shoulder,
+		shoulderBase = shoulder.Transform,
+		rootJoint = rootJoint,
+		rootBase = rootJoint and rootJoint.Transform or nil,
 	}
-	if not useTrack and not ik then
-		-- pass 159: the constraint ignores a script write, so the keys go through a Motor6D chain built for this
-		-- swing and torn down at its end. The old write path stays as the last resort if the chain will not build.
-		state.chain = if PickaxeMotorChain.ENABLED then PickaxeMotorChain.attach(character) else nil
-		state.pose = {}
-		if state.chain then
-			source = string.format("motor chain, %d keys, frame %d", #PickaxeClip.KEYS, PickaxeClip.CONTACT_FRAME)
-			state.source = source
-		else
-			for _, row in ipairs(PickaxeClip.JOINTS) do
-				local joint = jointOf(character, row.joint)
-				if joint then
-					state.base[row.joint] = joint.Transform
-				end
-			end
-		end
+	-- Pass 161: the stand the swing started in, kept so the release can put it back exactly.
+	if hum then
+		state.sit = hum.Sit
+		state.platformStand = hum.PlatformStand
+		state.walkSpeed = hum.WalkSpeed
+		state.jumpPower = hum.JumpPower
 	end
 	active[character] = state
-	character:SetAttribute("HG_SwingSource", source)
+	character:SetAttribute("HG_SwingSource", state.source)
 	character:SetAttribute("HG_ContactFrame", PickaxeClip.CONTACT_FRAME)
 	character:SetAttribute("HG_SwingFrames", PickaxeClip.LENGTH_FRAMES)
 	measure(character, state, "Rest")
-	print(string.format("[Swing] %s: %s", state.kind, source))
+	print(string.format("[Swing] %s: %s", state.kind, state.source))
 	return PickaxeClip.LENGTH
+end
+
+function PickaxeSwing.play(character, kind, onImpact)
+	if not character then
+		return 0
+	end
+	-- PASS 290: one route only. The clip route (IK, the uploaded track, the motor chain) is gone from the call
+	-- path: the uploaded asset loads with 0 keyframes, `PickaxeIK` looks for R15 part names, and the motor chain
+	-- was measured not to move the arm. `playR6` writes the keys on the joints R6 has.
+	return PickaxeSwing.playR6(character, kind, onImpact)
 end
 
 -- One loop for every character, in PreSimulation: the phase where a joint write reaches the rig.
@@ -293,6 +246,26 @@ RunService.PreSimulation:Connect(function(dt)
 		end
 		state.elapsed += dt
 		local hold = holdTime(character)
+		-- PASS 289: park the pose the way a player's animation stops. The track keeps playing and its own
+		-- TimePosition is set, with the speed at 0. Stopping the track snaps the rig back to rest, which is why
+		-- frames 0, 7 and 14 all read the same pose in pass 288.
+		if hold and state.track then
+			pcall(function()
+				state.track:AdjustSpeed(0)
+				state.track.TimePosition = hold
+			end)
+			state.elapsed = hold
+			if hold >= PickaxeClip.CONTACT_TIME and not state.fired then
+				fireImpact(character, state)
+				measure(character, state, "Contact")
+			end
+			character:SetAttribute("HG_SwingHoldAt", hold)
+			local okTime, timeNow = pcall(function()
+				return state.track.TimePosition
+			end)
+			character:SetAttribute("HG_SwingTrackTime", if okTime then timeNow else -1)
+			continue
+		end
 		if hold and state.elapsed > hold then
 			state.elapsed = hold
 		end
@@ -300,6 +273,26 @@ RunService.PreSimulation:Connect(function(dt)
 		if state.chain and os.clock() - state.chain.startedAt > PickaxeClip.LENGTH + 0.4 then
 			character:SetAttribute("HG_SwingDone", state.fired)
 			PickaxeSwing.release(character)
+			continue
+		end
+		if state.r6 then
+			local pose = PickaxeClip.sampleR6(state.elapsed)
+			state.shoulder.Transform = state.shoulderBase * CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))
+			if state.rootJoint and state.rootBase then
+				state.rootJoint.Transform = state.rootBase * CFrame.Angles(math.rad(pose.rootPitch), 0, 0)
+			end
+			character:SetAttribute("HG_SwingFrameNow", pose.frame)
+			character:SetAttribute("HG_SwingPitch", pose.pitch)
+			character:SetAttribute("HG_SwingRoll", pose.roll)
+			character:SetAttribute("HG_SwingRootPitch", pose.rootPitch)
+			if state.elapsed >= PickaxeClip.CONTACT_TIME and not state.fired then
+				fireImpact(character, state)
+				measure(character, state, "Contact")
+			end
+			if state.elapsed >= PickaxeClip.LENGTH then
+				character:SetAttribute("HG_SwingDone", state.fired)
+				PickaxeSwing.release(character)
+			end
 			continue
 		end
 		if state.track then
@@ -416,11 +409,16 @@ function PickaxeSwing.release(character)
 				hum.JumpPower = state.jumpPower
 			end
 		end
-		local anchor = anchors[character]
+		local anchor = anchors[character] or (state and state.shoulderBase)
 		local joint = jointOf(character, "RightShoulder")
 		if joint and anchor then
 			pcall(function()
 				joint.Transform = anchor
+			end)
+		end
+		if state and state.r6 and state.rootJoint and state.rootBase then
+			pcall(function()
+				state.rootJoint.Transform = state.rootBase
 			end)
 		end
 	end

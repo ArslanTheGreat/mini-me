@@ -142,28 +142,83 @@ local function pickTier(): number
 	return math.clamp(math.floor(p), 1, 5)
 end
 
+-- PASS 307: THE SWING TRAIL IS ONE POOL. `swingArm` used to make a Neon part on every swing and destroy
+-- it 0.55 s later: one part per swing on the phone. Two slots cover the fastest local swing (0.4 s apart)
+-- with a trail that lives 0.55 s. The pool is made once at join, parked below the map, and a swing only
+-- reuses a slot.
+local TRAIL_SLOTS = 2
+local TRAIL_PARK = CFrame.new(0, -500, 0)
+local trailFolder = nil
+local trailSlots = {}
+local nextTrail = 0
+
+local function ensureTrailPool()
+	if trailFolder and trailFolder.Parent then
+		return
+	end
+	local stale = workspace:FindFirstChild("HG_TrailPool")
+	if stale then
+		stale:Destroy()
+	end
+	local folder = Instance.new("Folder")
+	folder.Name = "HG_TrailPool"
+	folder.Parent = workspace
+	trailFolder = folder
+	trailSlots = {}
+	for _ = 1, TRAIL_SLOTS do
+		local piece = Instance.new("Part")
+		piece.Name = "SwingTrail"
+		piece.Size = Vector3.new(0.2, 1.2, 6)
+		piece.CFrame = TRAIL_PARK
+		piece.Material = Enum.Material.Neon
+		piece.Transparency = 1
+		piece.Anchored = true
+		piece.CanCollide = false
+		piece.CanQuery = false
+		piece.Parent = folder
+		table.insert(trailSlots, { part = piece, token = 0, tween = nil })
+	end
+end
+
+ensureTrailPool()
+
 -- a real third person swing: the keyframed track in Shared/PickaxeSwing writes the Motor6D animation
 -- channel (wind-up, arc down, follow-through, snap back, recover), so the whole arm is not tweened
-local function swingArm(breaking: boolean, trail: Color3, onImpact)
+local function swingArm(breaking: boolean, trail: Color3, onImpact, hasPickaxe: boolean?)
 	local ch = player.Character
 	local kind = if breaking then "breaking" else "swing"
 	PickaxeSwing.play(ch, kind, onImpact)
+	-- bare hands swing the arm but draw no pickaxe trail or tier juice
+	if hasPickaxe == false then
+		return
+	end
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if root then
-		local trailPart = Instance.new("Part")
-		trailPart.Name = "SwingTrail"
+		ensureTrailPool()
+		nextTrail = nextTrail % #trailSlots + 1
+		local slot = trailSlots[nextTrail]
+		local trailPart = slot.part
+		slot.token += 1
+		local token = slot.token
+		if slot.tween then
+			slot.tween:Cancel()
+			slot.tween = nil
+		end
 		trailPart.Size = Vector3.new(0.2, 1.2, 6)
 		trailPart.CFrame = (root :: BasePart).CFrame * CFrame.new(0.8, 0.5, -3.4)
 		trailPart.Color = if breaking then Color3.fromRGB(255, 255, 255) else trail
-		trailPart.Material = Enum.Material.Neon
 		trailPart.Transparency = 0.18
-		trailPart.Anchored = true
-		trailPart.CanCollide = false
-		trailPart.CanQuery = false
-		trailPart.Parent = workspace
-		TweenService:Create(trailPart, TweenInfo.new(0.42), { Transparency = 1, Size = Vector3.new(0.1, 2.2, 7.4) }):Play()
+		slot.tween = TweenService:Create(trailPart, TweenInfo.new(0.42), { Transparency = 1, Size = Vector3.new(0.1, 2.2, 7.4) })
+		slot.tween:Play()
 		task.delay(0.55, function()
-			trailPart:Destroy()
+			if slot.token == token then
+				if slot.tween then
+					slot.tween:Cancel()
+					slot.tween = nil
+				end
+				trailPart.Transparency = 1
+				trailPart.CFrame = TRAIL_PARK
+			end
 		end)
 	end
 end
@@ -196,37 +251,30 @@ end
 
 -- Pass 161: one line per swing names the seam the blow is aimed at, so a swing that lands nothing is never
 -- silent. The server still picks the seam; this only says what the client saw when it sent the blow.
+-- PASS 295: the seam list comes from `Shared/Seams`, which finds every model with a `SeamTier` attribute
+-- wherever it lives. The old walk of `BETA_Nodes` and `HG_Ore_*` is gone: the mine keeps its outcrops under
+-- `VillageCavern/Tier_*`, so that walk found nothing.
+local Seams = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Seams"))
+
 local function seamAhead(aim: Vector3): (string, string)
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then
 		return "none", "no root"
 	end
-	local folders = {}
-	local beta = workspace:FindFirstChild("BETA_Nodes")
-	if beta then
-		table.insert(folders, beta)
-	end
-	for _, child in ipairs(workspace:GetChildren()) do
-		if child:IsA("Folder") and string.sub(child.Name, 1, 7) == "HG_Ore_" then
-			table.insert(folders, child)
-		end
-	end
 	local best, bestD, bestFacing = nil, math.huge, -1
-	for _, folder in ipairs(folders) do
-		for _, m in ipairs(folder:GetChildren()) do
-			if m:IsA("Model") and not m:GetAttribute("Spent") then
-				local delta = m:GetPivot().Position - root.Position
-				local d = delta.Magnitude
-				local facing = if d > 0.1 then delta.Unit:Dot(aim) else 1
-				if d < bestD then
-					best, bestD, bestFacing = m, d, facing
-				end
+	for _, entry in ipairs(Seams.all()) do
+		if not entry.spent then
+			local delta = entry.point - root.Position
+			local d = delta.Magnitude
+			local facing = if d > 0.1 then delta.Unit:Dot(aim) else 1
+			if d < bestD then
+				best, bestD, bestFacing = entry.model, d, facing
 			end
 		end
 	end
 	if not best then
-		return "none", "no seam in BETA_Nodes or an HG_Ore_* folder"
+		return "none", "no model in this place carries a SeamTier attribute"
 	end
 	return best.Name, string.format("%.1f studs, facing %.2f", bestD, bestFacing)
 end
@@ -235,11 +283,7 @@ local lastSwingAt = -1
 
 local function swing()
 	if not canSwing then return end
-	-- pass 137: a strike needs a pickaxe in the hand. No tool, no swing, no dust, no sound, no ore damage.
-	if not toolOnCharacter() then
-		print("[Swing] no pickaxe in the hand: no swing")
-		return
-	end
+	local hasPickaxe = toolOnCharacter() ~= nil
 	local ch = player.Character
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
 	if not hum or hum.Health <= 0 then return end
@@ -259,7 +303,16 @@ local function swing()
 	-- Pass 136: the arm starts on the click, but the blow waits for the impact marker. The Swing remote goes
 	-- out at the contact frame (12 of 33, 0.4000 s), so the seam damage, the strike sound and the dust all land on
 	-- the contact pose.
-	local ev = remotes and remotes:FindFirstChild("Swing")
+	local function liveSwingRemote()
+		-- PASS 314: find the Swing remote again at contact, so a rebuilt folder cannot leave a dead reference.
+		local folder = ReplicatedStorage:FindFirstChild("MineLifeRemotes")
+		local fresh = folder and folder:FindFirstChild("Swing")
+		if fresh and fresh:IsA("RemoteEvent") then
+			return fresh
+		end
+		local saved = remotes and remotes:FindFirstChild("Swing")
+		return if saved and saved:IsA("RemoteEvent") then saved else nil
+	end
 	local sent = false
 	swingArm(false, trail, function()
 		if sent then
@@ -269,12 +322,13 @@ local function swing()
 		local target, where = seamAhead(aim)
 		print(string.format("[Swing] sent at %.4f s: aim %.2f,%.2f,%.2f, target %s (%s)",
 			PickaxeSwing.CONTACT_TIME, aim.X, aim.Y, aim.Z, target, where))
+		local ev = liveSwingRemote()
 		if ev then
 			ev:FireServer(aim)
 		else
 			print("[Swing] no Swing remote: MineLifeRemotes is missing, so this blow cannot land")
 		end
-	end)
+	end, hasPickaxe)
 	task.delay(TOOL_GAP[tier], function()
 		canSwing = true
 	end)

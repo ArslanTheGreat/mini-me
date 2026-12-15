@@ -24,7 +24,7 @@ If the code drifts, the test names the row and the two numbers.
 | mouth-headroom | 7.50 | projects/hidden-gems-beta/src/server/VillageCavern.luau | 802 | top of `Landing` up to the underside of the lowest thing over the walk (`Mouth lamp`, `Chipped lintel`, `Lintel chip`) | locked |
 | door-adopt | adopted | projects/hidden-gems-beta/src/server/TravelDoors.luau | 182 | `buildDoor` must find `Door_<key>`, set `TravelPlaceId` on it, and `Doors.start` must count it as adopted | locked |
 | rift-blades | 2 | projects/hidden-gems-beta/src/server/TravelDoors.luau | 84 | `Cfg.portal.blades`: two blades 180 degrees apart, no swirl; the old three bands are set aside hidden, not deleted | locked |
-| pickaxe-required | pickaxe in hand | projects/hidden-gems-beta/src/server/PhysicalMining.luau | 412 | `PhysicalMining.strike` refuses the swing when no `Tool` with `ToolId == "pickaxe"` is in the character, before `Mine_SwingAt`, `MineStr` or `cracks` | locked |
+| bare-hands-mine | bare hands cut | projects/hidden-gems-beta/src/server/PhysicalMining.luau | 779 | `PhysicalMining.strike` lets a bare hand (no `Tool` with `ToolId == "pickaxe"`) land one point with no pickaxe juice or tier bonus; it refuses before `Mine_SwingAt`, `MineStr` or `cracks` only when the seam's `Pick` is above `BETA_Pick`, with `This seam needs a <pick>.` | locked |
 | ultimate-cap | 100 | projects/hidden-gems-beta/src/shared/Ultimate.luau | 22 | `Ultimate.CHARGE.cap`: a full charge. A cut pays 12, a fight 8, and `Ultimate.add` stops at the cap | locked |
 | ultimate-cooldown | 45 | projects/hidden-gems-beta/src/shared/Ultimate.luau | 24 | `Ultimate.COOLDOWN`, in seconds, from a fire to the next charge counting again | locked |
 | ultimate-cinematic | 3.50 | projects/hidden-gems-beta/src/shared/Ultimate.luau | 25 | `Ultimate.CINEMATIC`, in seconds; `UltimateCinema.SECONDS` must agree | locked |
@@ -51,7 +51,7 @@ instead of naming one.
 | mouth-headroom | the same commit, under the lamp that hangs over the walk | **v339** (feed, pass 136: "7.50 of headroom under the lamp") | none - no capture records the 7.50 |
 | door-adopt | the same commit | **v332 / v335** (board, 18:52 and 20:03) | none - the check reads the code, not a place |
 | rift-blades | `0506748` (pass 145) | **v390** (board, 23:10) | none - Play read: both doors have 10 visible parts, 2 blades, no swirl on screen, 36.0 degrees in 2.01 s |
-| pickaxe-required | `d0c8e13` (pass 137) | no place version recorded | none - feed pass 137 records the Play read: a bare click left the seam at 0 hits |
+| bare-hands-mine | pass 313, 15 Dec 2026 | not saved in the place yet | none - code-only pass, waits on the bridge |
 | locomotion-clips | pass 154: the five clips are Roblox's Ninja pack, not the stock R15 defaults | **v401** (play, 13 Dec 2026) | `captures/p154/PICKAXE-RUN-PLAY.md` - Play read: `HG_MoveClips` 5, run 5.379 studs a loop against 5.30 (1.49%); the walk read counts whole loops and is not clean |
 | ultimate-cap | pass 148, `Ultimate.luau` | **v400** (board, pass 148) | `captures/p148/bar.jpg` is an aerial of the town with no HUD - Play read the bar at 100% after 9 seam breaks, 12 a break |
 | ultimate-cooldown | pass 148 | **v400** | none - Play read: 24 s after an Ember fire the bar label said COOLING DOWN FOR 24 S |
@@ -78,13 +78,12 @@ the lamp that hangs over the walk - so that row holds the number the place now h
 door baked into the place was never given its travel attributes. The fix is that the existing
 door is adopted.
 
-`pickaxe-required` is the owner's second report, 12.12. He clicks a seam with bare hands and it
-breaks. `PhysicalMining.strike` reads only the `BETA_Pick` attribute for the tier and the gap,
-so a swing lands with no tool in the hand. The rule: a strike needs a pickaxe in hand, the
-swing comes from that tool, and a bare click does nothing - no dust, no sound, no ore damage.
-The row went `locked` in d0c8e13, on the commit that landed the fix: `strike` now returns at
-line 428 when `pickaxeInHand` finds no `Tool` with `ToolId == "pickaxe"`, before any hit, dust,
-sound or Shard.
+`pickaxe-required` was the owner's second report, 12.12: a bare click broke a seam, so pass 137
+locked a pickaxe-in-hand refusal. Master reversed that gate: bare hands must cut first, because
+mining has to work before any pickaxe look or upgrade work. Pass 313 replaces the row with
+`bare-hands-mine`: `PhysicalMining.strike` lands one point with no tool, no pickaxe juice and no
+tier bonus, and refuses only when the seam's `Pick` attribute is above the player's `BETA_Pick`,
+with `This seam needs a <pick>.`.
 
 ## When a row turns `locked`
 
@@ -126,11 +125,12 @@ six colours of `Roster.familyColour`.
 | cap | a full charge, and the bar reads READY | **100** |
 | how it is earned | the two events above, read from the world; no shop row, no coin, no price path, and no bond bar in the way | - |
 | the moment it fires | the player taps the bar or presses V, the charge is full, and the cooldown has run out | - |
-| what it does | only seam attributes change. No part is built, moved or deleted | - |
+| what it does | seam families change seam attributes; Verdant sets two timers on locked critters and calls `MineLife.playerHit`. No part is built or moved | - |
 | Ember (Ines Marrow) | Cinder Break: the nearest 3 seams inside 18 studs are left one swing from breaking (`MineStr` = `Hits`) | 3 seams |
 | Tide (Wrenna Pike) | Salt Sweep: the nearest seam's core pays one letter higher (`Grade` I..V) | +1 letter |
 | Umbra (Sable Vane) | Nightglass: seams inside 30 studs are shown for 20 s (`HG_Revealed`), and the nearest is left one swing short | 30 studs / 20 s |
-| Verdant, Gale, Radiant | in the contract, `wired = false`. The bar says FINAL NOT WIRED and nothing fires | - |
+| Verdant (Root Answer) | up to 3 live critters inside 18 studs and ±6 studs vertical are held 3.0 s, take 15 damage at 0, 1 and 2 s, then move at 60% speed for 2.0 s; 5.0 s total | 3 targets |
+| Gale, Radiant | in the contract, `wired = false`. The bar shows its charge percent and nothing fires | - |
 | cooldown | from the fire to the next charge counting again | **45 s** |
 | the cinematic | one shared driver, `UltimateCinema`, any girl can play | **3.5 s** |
 | the HUD | one bar, 296 x 44, BuilderSansBold 12 px, the family's colour; it reads the server's attributes only | 296 px |
@@ -226,7 +226,7 @@ saved both places.
 
 | what | where | what it is |
 |---|---|---|
-| `PhysicalMining` | `ServerScriptService.BetaServer` | a copy of `src/server/PhysicalMining.luau`, byte for byte; the swing rule is the `pickaxe-required` row |
+| `PhysicalMining` | `ServerScriptService.BetaServer` | a copy of `src/server/PhysicalMining.luau`, byte for byte; the swing rule is the `bare-hands-mine` row |
 | `Mining` | `ReplicatedStorage.Shared` | a copy of `src/shared/Mining.luau`, the core maths |
 | `GradeLabel` | `ReplicatedStorage.Shared` | a copy of `src/shared/GradeLabel.luau` |
 | the six nodes | `workspace.BETA_Nodes` | moved whole from `Workspace.HG_Ore_W0N`; names unchanged; `Cavern` set true on each |

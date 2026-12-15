@@ -206,7 +206,8 @@ local function creatureCount(player)
 		return 0, "none"
 	end
 	for _, m in ipairs(workspace:GetDescendants()) do
-		if m:IsA("Model") and m:FindFirstChildOfClass("Humanoid") and not m:FindFirstChild("HumanoidRootPart") == false then
+		-- PASS 304: `not X == false` read as `(not X) == false`, which is `X ~= nil`. It is written plainly now.
+		if m:IsA("Model") and m:FindFirstChildOfClass("Humanoid") and m:FindFirstChild("HumanoidRootPart") ~= nil then
 			-- any character model with a root part
 		end
 		if m:IsA("Model") and (m.Name == "RockBeetle" or m.Name == "GlowMoth" or m.Name == "CaveBat" or string.find(m.Name, "Minion") or string.find(m.Name, "Worm") or string.find(m.Name, "Crawler")) then

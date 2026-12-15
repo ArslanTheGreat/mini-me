@@ -28,7 +28,7 @@ local trunks = {}
 -- The ground under a point, or nil. Collidable only, so a leaf is not a floor, and never a part this
 -- pass built, so a crown cannot stand on the crown next to it. Same cast as RusticForms.groundUnder.
 local SKY = 300
-local TRUNK_RADIUS = 8
+local _TRUNK_RADIUS = 8
 
 local function groundUnder(x, z)
 	local params = RaycastParams.new()
@@ -339,7 +339,7 @@ function Shapes.start()
 		end
 	end
 
-	local crowned, uncrowned = 0, 0
+	local _crowned, _uncrowned = 0, 0
 	for _, g in ipairs(GROUPS) do
 		local list = buckets[g.name]
 		local built, hidden = 0, 0
@@ -353,7 +353,7 @@ function Shapes.start()
 			if g.name == "crowns" then
 				-- The old crown balls are hidden and nothing is built here: a crown comes from its own
 				-- spot below, never from the height of an old ball.
-				uncrowned += 1
+									_uncrowned += 1
 			elseif g.name == "clouds" then
 				cloud(d.Position, d.Size, s, mist)
 			else
@@ -368,9 +368,9 @@ function Shapes.start()
 		print(string.format("[Shapes] %s: %d balls hidden, %d new parts (%d of %d)", g.name, hidden, built, math.min(#list, g.cap), #list))
 	end
 	local cliff = guardCliffGardens()
-	local treed, bare, treedNames, bareNames = crownSpots()
+	local treed, bare, _treedNames, bareNames = crownSpots()
 	local lifted, airTrunks = removeAirTrunks()
-	print(string.format("[Shapes] crowns: %d old balls hidden, %d cliff-garden moss crowns hidden", uncrowned, cliff))
+	print(string.format("[Shapes] crowns: %d old balls hidden, %d cliff-garden moss crowns hidden", _uncrowned, cliff))
 	local spotCount = 0
 	local spotFolder = workspace:FindFirstChild("HG_TreeSpots")
 	if spotFolder then

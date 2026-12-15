@@ -6,6 +6,24 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+-- PASS 266: THE CLIENT ERROR IS READ WHERE IT HAPPENS. Client warnings do reach the Studio log this
+-- session reads, so the message and the stack go there directly. This script is the one that must still
+-- speak when another client script dies: it sets `HG_LinkAt` on the player and marks its own start, so a
+-- silent client is visible without the console at all.
+warn("[HG] link start")
+pcall(function()
+	game:GetService("ScriptContext").Error:Connect(function(message, stack)
+		warn("[HG-ERROR] " .. tostring(message) .. " || " .. tostring(stack))
+	end)
+end)
+pcall(function()
+	game:GetService("LogService").MessageOut:Connect(function(message, kind)
+		if kind == Enum.MessageType.MessageError then
+			warn("[HG-LOG-ERROR] " .. tostring(message))
+		end
+	end)
+end)
+
 -- Pass 145: one attribute says this script ran, so a fresh join can be checked without the console.
 game:GetService("Players").LocalPlayer:SetAttribute("HG_LinkAt", os.clock())
 

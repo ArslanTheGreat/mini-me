@@ -104,7 +104,7 @@ def mouth_headroom() -> float:
 
 
 def strike_gate() -> tuple[bool, str]:
-    """Does `strike` ask for a pickaxe in the hand before it touches the seam?"""
+    """Does `strike` let a bare hand cut one point, with only the seam tier gate refusing?"""
     source = text(MINING)
     start = source.index("function PhysicalMining.strike")
     effects = [index for index in (source.find('player:SetAttribute("Mine_SwingAt"', start),
@@ -113,15 +113,15 @@ def strike_gate() -> tuple[bool, str]:
     if not effects:
         raise AssertionError("cannot read the effects of PhysicalMining.strike")
     zone = source[start:min(effects)]
-    hold = re.search(r':IsA\("Tool"\)[\s\S]{0,400}?ToolId', source)
-    gate = re.search(r"if not (\w*[Pp]ick\w*)", zone)
-    ok = bool(hold) and bool(gate)
-    if gate and not hold:
-        return False, "%s is tested, but nothing reads an equipped Tool" % gate.group(1)
-    if hold and not gate:
-        return False, "an equipped Tool is read, but strike never refuses a bare swing"
-    return ok, ("strike refuses the swing on %s before the first effect" % gate.group(1) if ok
-                else "strike reads only the BETA_Pick attribute: a bare click lands")
+    if "if not pickaxeInHand" in zone or "no pickaxe in the hand" in source:
+        return False, "strike still refuses a bare-handed swing before the first effect"
+    if "if tierPick < need then" not in zone or "This seam needs a " not in zone:
+        return False, "strike has no seam tier gate before the first effect"
+    if "if hasPickaxe and pick >= 2 and hits % 3 == 0 then" not in source:
+        return False, "strike applies the pick tier bonus without a pickaxe"
+    if "local hasPickaxe = pickaxeInHand(player) ~= nil" not in source:
+        return False, "strike does not read whether a pickaxe is in the hand"
+    return True, "bare hands cut one point with no tier bonus; only the seam tier refuses"
 
 
 def adopt_branch() -> str:
@@ -195,7 +195,7 @@ def check_pickaxe_grip(row: dict) -> tuple[bool, str]:
 
 SPECIAL = {
     "door-adopt": None,
-    "pickaxe-required": None,
+    "bare-hands-mine": None,
     "spawn-freeze": check_spawn_freeze,
     "pickaxe-grip": check_pickaxe_grip,
 }
@@ -269,8 +269,8 @@ class ContractTable(unittest.TestCase):
                 if row["id"] == "door-adopt":
                     self.check_adopt(row)
                     continue
-                if row["id"] == "pickaxe-required":
-                    self.check_pickaxe(row)
+                if row["id"] == "bare-hands-mine":
+                    self.check_bare_hands(row)
                     continue
                 if SPECIAL.get(row["id"]):
                     ok, real = SPECIAL[row["id"]](row)
@@ -294,14 +294,14 @@ class ContractTable(unittest.TestCase):
                     print("DRIFT %s: agreed %.2f, code %.2f (%s line %d)"
                           % (row["id"], agreed, live, row["code"], row["line"]))
 
-    def check_pickaxe(self, row: dict) -> None:
+    def check_bare_hands(self, row: dict) -> None:
         ok, real = strike_gate()
         if row["state"] == "locked":
-            self.assertTrue(ok, "pickaxe-required: %s" % real)
+            self.assertTrue(ok, "bare-hands-mine: %s" % real)
         elif ok:
-            self.fail("pickaxe-required now holds (%s): change its state to locked" % real)
+            self.fail("bare-hands-mine now holds (%s): change its state to locked" % real)
         else:
-            print("DRIFT pickaxe-required: agreed %s, code %s (%s line %d)"
+            print("DRIFT bare-hands-mine: agreed %s, code %s (%s line %d)"
                   % (row["agreed"], real, row["code"], row["line"]))
 
     def check_adopt(self, row: dict) -> None:

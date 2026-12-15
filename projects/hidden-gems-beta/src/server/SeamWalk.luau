@@ -91,9 +91,9 @@ function SeamWalk.next(px, pz, wx, wz, hx, hz, range, seams, clear)
 			local angle = (index - 1) / SeamWalk.NEIGHBOURS * math.pi * 2
 			local ex, ez = math.cos(angle) * length, math.sin(angle) * length
 			local cx, cz = clamp(hx, hz, px + ex, pz + ez, range)
-			local gap = SeamWalk.clearance(cx, cz, seams)
-			if gap > bestGap + 1e-6 then
-				bestX, bestZ, bestGap = cx, cz, gap
+			local escapeClear = SeamWalk.clearance(cx, cz, seams)
+			if escapeClear > bestGap + 1e-6 then
+				bestX, bestZ, bestGap = cx, cz, escapeClear
 			end
 		end
 		if bestX and bestGap + 1e-6 >= need then

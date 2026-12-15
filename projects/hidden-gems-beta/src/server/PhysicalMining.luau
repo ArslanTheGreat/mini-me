@@ -153,7 +153,7 @@ local function part(parent, name, size, cf, color, material, extra)
 	return p
 end
 
--- The pickaxe in the hand, or nil. Pass 137: a strike needs a real Tool, so a bare-handed click does nothing.
+-- The pickaxe in the hand, or nil. Bare hands still strike; the pick adds tier reach and juice, not the right to hit.
 local function pickaxeInHand(player: Player): Tool?
 	local char = player.Character
 	if not char then
@@ -196,33 +196,118 @@ local function sound(parent: Instance, world: Vector3, kind: string)
 	_ = world
 end
 
-local function debris(seam: Model, tier: string, rank: Color3, count: number, at: Vector3)
+-- PASS 307: THE HIT PARTS ARE ONE POOL. A hit used to make 4 to 5 chip parts and 4 dust motes and then
+-- destroy them, so every swing churned 9 parts on the server and copied them to every phone in the mine.
+-- The pool is made once at boot, kept out of sight under the map, and a hit only moves and colours a slot.
+-- Size: the fastest pick swings every 0.70 s (PickaxeLadder.GAP_MIN). A chip lives 1.5 s, so three hits
+-- (15 chips) can be in the air at once. Dust lives 0.5 s, less than the gap, so 4 motes are enough.
+-- If more hits land than the pool holds, the oldest slot is reused: the pool never grows and never shrinks.
+local CHIP_SLOTS = 15
+local DUST_SLOTS = 4
+local PARK = CFrame.new(0, -500, 0)
+local chipSlots = {}
+local dustSlots = {}
+local nextChip, nextDust = 0, 0
+local hitPool = nil
+
+local function parkChip(piece: BasePart)
+	piece.Anchored = true
+	piece.CanCollide = false
+	piece.Transparency = 1
+	piece.CFrame = PARK
+	piece.AssemblyLinearVelocity = Vector3.zero
+	piece.AssemblyAngularVelocity = Vector3.zero
+end
+
+local function ensurePool()
+	if hitPool and hitPool.Parent then
+		return hitPool
+	end
 	local holder = workspace:FindFirstChild("VillageCavern") or workspace
+	local stale = holder:FindFirstChild("HG_HitPool")
+	if stale then
+		stale:Destroy()
+	end
+	local folder = Instance.new("Model")
+	folder.Name = "HG_HitPool"
+	-- PASS 307: persistent, so the 19 pool parts reach every phone once and never stream in on a hit
+	folder.ModelStreamingMode = Enum.ModelStreamingMode.Persistent
+	folder.Parent = holder
+	hitPool = folder
+	chipSlots = {}
+	for _ = 1, CHIP_SLOTS do
+		local piece = Instance.new("Part")
+		piece.Name = "Chip"
+		piece.Anchored = true
+		piece.CanCollide = false
+		piece.CanQuery = false
+		piece.TopSurface = Enum.SurfaceType.Smooth
+		piece.BottomSurface = Enum.SurfaceType.Smooth
+		piece.Transparency = 1
+		piece.CFrame = PARK
+		piece.Parent = folder
+		table.insert(chipSlots, { part = piece, token = 0, tween = nil })
+	end
+	dustSlots = {}
+	for _ = 1, DUST_SLOTS do
+		local mote = Instance.new("Part")
+		mote.Name = "Dust"
+		mote.Shape = Enum.PartType.Ball
+		mote.Material = Enum.Material.SmoothPlastic
+		mote.Anchored = true
+		mote.CanCollide = false
+		mote.CanQuery = false
+		mote.CanTouch = false
+		mote.CastShadow = false
+		mote.Transparency = 1
+		mote.CFrame = PARK
+		mote.Parent = folder
+		table.insert(dustSlots, { part = mote, token = 0, tween = nil })
+	end
+	print(string.format("[Mining] hit pool made once: %d chip slots, %d dust slots in %s", CHIP_SLOTS, DUST_SLOTS, folder:GetFullName()))
+	return folder
+end
+
+local function debris(seam: Model, tier: string, rank: Color3, count: number, at: Vector3)
+	ensurePool()
 	-- the chips are the broken face, so they take the tier's break tint
 	local tint = seam:GetAttribute("BreakTint")
 	local colour = if typeof(tint) == "Color3" then tint else if tier == "timber" then Color3.fromRGB(228, 178, 106) else rank
-	for i = 1, count do
-		local size = Vector3.new(math.random(2, 5) / 10, math.random(2, 5) / 10, math.random(2, 5) / 10)
-		local piece = Instance.new("Part")
-		piece.Name = "Chip"
-		piece.Size = size
+	local material = if tier == "timber" then Enum.Material.WoodPlanks else Enum.Material.SmoothPlastic
+	for _ = 1, count do
+		nextChip = nextChip % #chipSlots + 1
+		local slot = chipSlots[nextChip]
+		local piece = slot.part
+		slot.token += 1
+		local token = slot.token
+		if slot.tween then
+			slot.tween:Cancel()
+			slot.tween = nil
+		end
+		piece.Anchored = true
+		piece.CanCollide = false
+		piece.Transparency = 0
+		piece.Size = Vector3.new(math.random(2, 5) / 10, math.random(2, 5) / 10, math.random(2, 5) / 10)
 		piece.Color = colour
-		piece.Material = if tier == "timber" then Enum.Material.WoodPlanks else Enum.Material.SmoothPlastic
+		piece.Material = material
 		piece.CFrame = CFrame.new(at + Vector3.new(math.random(-8, 8) / 10, math.random(-6, 6) / 10, math.random(-8, 8) / 10))
 		piece.Anchored = false
 		piece.CanCollide = true
-		piece.CanQuery = false
-		piece.Parent = holder
 		piece.AssemblyLinearVelocity = Vector3.new(math.random(-14, 14), math.random(10, 22), math.random(-14, 14))
 		piece.AssemblyAngularVelocity = Vector3.new(math.random(-12, 12), math.random(-12, 12), math.random(-12, 12))
 		task.delay(0.9, function()
-			if piece.Parent then
-				TweenService:Create(piece, TweenInfo.new(0.5), { Transparency = 1 }):Play()
+			if slot.token == token then
+				slot.tween = TweenService:Create(piece, TweenInfo.new(0.5), { Transparency = 1 })
+				slot.tween:Play()
 			end
 		end)
 		task.delay(1.5, function()
-			if piece.Parent then
-				piece:Destroy()
+			if slot.token == token then
+				if slot.tween then
+					slot.tween:Cancel()
+					slot.tween = nil
+				end
+				parkChip(piece)
 			end
 		end)
 	end
@@ -230,32 +315,38 @@ local function debris(seam: Model, tier: string, rank: Color3, count: number, at
 end
 
 -- Pass 153: the strike a player sees. Four dust motes at the blade point, alive for half a second and gone.
--- Parts only: no decal, no texture, no asset to load.
+-- Parts only: no decal, no texture, no asset to load. Pass 307: the four motes are four pooled slots.
 local function dust(at: Vector3, colour: Color3)
-	local holder = workspace:FindFirstChild("VillageCavern") or workspace
+	ensurePool()
 	for i = 1, 4 do
-		local mote = Instance.new("Part")
-		mote.Name = "Dust"
-		mote.Shape = Enum.PartType.Ball
+		nextDust = nextDust % #dustSlots + 1
+		local slot = dustSlots[nextDust]
+		local mote = slot.part
+		slot.token += 1
+		local token = slot.token
+		if slot.tween then
+			slot.tween:Cancel()
+			slot.tween = nil
+		end
 		mote.Size = Vector3.new(0.42, 0.42, 0.42) * (0.7 + i * 0.12)
 		mote.Color = colour
-		mote.Material = Enum.Material.SmoothPlastic
 		mote.Transparency = 0.2
-		mote.Anchored = true
-		mote.CanCollide = false
-		mote.CanQuery = false
-		mote.CanTouch = false
-		mote.CastShadow = false
 		mote.CFrame = CFrame.new(at + Vector3.new(math.random(-10, 10) / 20, math.random(-8, 8) / 20, math.random(-10, 10) / 20))
-		mote.Parent = holder
-		TweenService:Create(mote, TweenInfo.new(0.42, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		slot.tween = TweenService:Create(mote, TweenInfo.new(0.42, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 			Size = mote.Size * 1.9,
 			Transparency = 1,
 			CFrame = mote.CFrame * CFrame.new(math.random(-8, 8) / 10, math.random(0, 10) / 10, math.random(-8, 8) / 10),
-		}):Play()
+		})
+		slot.tween:Play()
 		task.delay(0.5, function()
-			if mote.Parent then
-				mote:Destroy()
+			if slot.token == token then
+				if slot.tween then
+					slot.tween:Cancel()
+					slot.tween = nil
+				end
+				mote.Transparency = 1
+				mote.CFrame = PARK
+				mote.Size = Vector3.new(0.42, 0.42, 0.42)
 			end
 		end)
 	end
@@ -552,6 +643,13 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 end
 
 local function popCore(seam: Model, player: Player, tier: string)
+	-- Fix A: one core in three breaks. The tutorial node is the only guaranteed core, and a break with
+	-- no core returns before the core, the CorePop event and the print, so nothing else changes.
+	local kind = seam:GetAttribute("Kind")
+	local def = kind and Config.nodes[kind] or nil
+	if not (def and def.guaranteedCore) and math.random() >= Config.coreChance then
+		return
+	end
 	local pivot = seam:GetPivot()
 	-- Pass 146: a map node shows its grade as one roman letter (the owner's rule), the mine as a number.
 	-- Both are turned into the same 1 to 5 before the core is made, so a seam on a map pays the same as a
@@ -568,15 +666,6 @@ local function popCore(seam: Model, player: Player, tier: string)
 		if type(number) == "number" then
 			forced = math.clamp(math.floor(number), 1, #Config.gradeNames)
 		end
-	end
-	local kind = seam:GetAttribute("Kind")
-	local def = kind and Config.nodes[kind] or nil
-	local guaranteed = def and def.guaranteedCore == true
-	local roll = math.random()
-	local gotCore = guaranteed or roll < Config.coreChance
-	print(string.format("[Core] roll=%.3f chance=%.3f guaranteed=%s core=%s", roll, Config.coreChance, tostring(guaranteed), tostring(gotCore)))
-	if not gotCore then
-		return
 	end
 	local core = spawnCore(pivot * CFrame.new(0, 0.5, 1.2), player, tier, forced)
 	local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
@@ -601,18 +690,11 @@ end
 
 -- Pass 146: a seam stands in BETA_Nodes (the mine's 52 outcrops) or in a map's own `HG_Ore_<map>` folder
 -- (W02 and W03, six graded nodes each). Both are cut by the same strike and pay by the same table.
+-- PASS 295: the folders come from `Shared/Seams`, the one finder for every model with a `SeamTier` attribute.
+-- The mine keeps its outcrops under `VillageCavern/Tier_*`, so the old fixed list of `BETA_Nodes` and
+-- `HG_Ore_*` found nothing here.
 local function seamFolders(): { any }
-	local list = {}
-	local beta = workspace:FindFirstChild("BETA_Nodes")
-	if beta then
-		table.insert(list, beta)
-	end
-	for _, child in ipairs(workspace:GetChildren()) do
-		if child:IsA("Folder") and string.sub(child.Name, 1, 7) == "HG_Ore_" then
-			table.insert(list, child)
-		end
-	end
-	return list
+	return require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Seams")).folders()
 end
 
 -- The mine marks its outcrops `Cavern`; a map node carries a letter `Grade` (I to V) and no `Cavern`.
@@ -620,25 +702,52 @@ local function isSeam(m): boolean
 	if not m:IsA("Model") or m:GetAttribute("Spent") then
 		return false
 	end
-	return m:GetAttribute("Cavern") == true or type(m:GetAttribute("Grade")) == "string"
+	return m:GetAttribute("Cavern") == true or type(m:GetAttribute("Grade")) == "string" or m:GetAttribute("SeamTier") ~= nil
+end
+
+-- PASS 300: THE BOX WITHOUT THE CRACKS. `cracks` parents a `Cracks` folder to the seam at the hit point, so
+-- `GetBoundingBox()` grew toward the player on every hit and the nearest point walked in until it reached him.
+-- The box is measured from the seam's own parts, and the crack marks are left out.
+local function seamBox(m: Model): (CFrame?, Vector3?)
+	local min, max
+	for _, d in ipairs(m:GetDescendants()) do
+		if d:IsA("BasePart") and not (d.Parent and d.Parent.Name == "Cracks") then
+			local lo = d.Position - d.Size * 0.5
+			local hi = d.Position + d.Size * 0.5
+			min = if min then Vector3.new(math.min(min.X, lo.X), math.min(min.Y, lo.Y), math.min(min.Z, lo.Z)) else lo
+			max = if max then Vector3.new(math.max(max.X, hi.X), math.max(max.Y, hi.Y), math.max(max.Z, hi.Z)) else hi
+		end
+	end
+	if not min or not max then
+		return nil, nil
+	end
+	return CFrame.new((min + max) * 0.5), max - min
 end
 
 -- Returns the seam, its facing score, and why a blow was refused when it is nil. Silence is not allowed: the
 -- caller prints this reason and puts it on the player as `HG_LastRefusal`.
-local function nearestSeam(player: Player, dir: Vector3): (Model?, number, string)
+local function nearestSeam(player: Player, dir: Vector3): (Model?, number, string, Vector3?)
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
-	if not root then return nil, 0, "no character to swing from" end
+	if not root then return nil, 0, "no character to swing from", nil end
 	local folders = seamFolders()
-	if #folders == 0 then return nil, 0, "no seam folder in this place: needs BETA_Nodes or a folder named HG_Ore_*" end
+	if #folders == 0 then return nil, 0, "no seam in this place: no model carries a SeamTier attribute", nil end
+	local Seams = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("Seams"))
 	local eye = root.Position
-	local best, bestScore = nil, -1
+	local best, bestScore, bestFace = nil, -1, nil
 	local nearestName, nearestD, seen = nil, math.huge, 0
 	for _, folder in ipairs(folders) do
 		for _, m in ipairs(folder:GetChildren()) do
 			if isSeam(m) then
 				seen += 1
+				-- PASS 297: the distance is to the nearest point on the seam's surface, not to its pivot. A seam's
+				-- pivot can sit far from the face a player stands at, so the pivot test refused a blow that was
+				-- 4.55 studs from the rock.
 				local pos = m:GetPivot().Position
+				local okBox, box, size = pcall(seamBox, m)
+				if okBox and box and size then
+					pos = Seams.closestOnBox(box, size, eye)
+				end
 				local delta = pos - eye
 				local d = delta.Magnitude
 				if d < nearestD then
@@ -647,22 +756,24 @@ local function nearestSeam(player: Player, dir: Vector3): (Model?, number, strin
 				if d <= REACH then
 					local facing = if d > 0.1 then delta.Unit:Dot(dir) else 1
 					if facing > 0.1 and facing > bestScore then
-						best, bestScore = m, facing
+						-- PASS 300: the point the blow lands on comes back with the seam. It is the nearest point on the
+						-- seam's own box, so the chips, the cracks and the dust land on the face the player sees.
+						best, bestScore, bestFace = m, facing, pos
 					end
 				end
 			end
 		end
 	end
 	if best then
-		return best, bestScore, ""
+		return best, bestScore, "", bestFace
 	end
 	if seen == 0 then
-		return nil, 0, "no seam is tagged for a strike: a seam needs Cavern true or a string Grade, and must not be Spent"
+		return nil, 0, "no seam is tagged for a strike: a seam needs Cavern true or a string Grade, and must not be Spent", nil
 	end
 	if nearestD > REACH then
-		return nil, 0, string.format("nearest seam %s is %.1f studs away, reach is %d", tostring(nearestName), nearestD, REACH)
+		return nil, 0, string.format("nearest seam %s is %.1f studs away, reach is %d", tostring(nearestName), nearestD, REACH), nil
 	end
-	return nil, 0, string.format("nearest seam %s is behind the swing, %.1f studs away", tostring(nearestName), nearestD)
+	return nil, 0, string.format("nearest seam %s is behind the swing, %.1f studs away", tostring(nearestName), nearestD), nil
 end
 
 -- A refused blow says why, once, in one line, and leaves the reason on the player for a probe to read.
@@ -673,11 +784,13 @@ local function refuse(player: Player, why: string): boolean
 end
 
 function PhysicalMining.strike(player: Player, dir: Vector3?)
-	-- no pickaxe in the hand, no strike: no hit, no dust, no sound, no Shards
-	if not pickaxeInHand(player) then
-		return refuse(player, "no pickaxe in the hand")
-	end
+	-- Bare hands are a legal strike: the smallest cut, no pickaxe juice and no tier bonus.
+	local hasPickaxe = pickaxeInHand(player) ~= nil
 	local tool, pick = toolOf(player)
+	if not hasPickaxe then
+		tool = TOOL[1]
+		pick = 1
+	end
 	local now = os.clock()
 	local since = now - (lastSwing[player] or 0)
 	if since < tool.gap then
@@ -690,9 +803,22 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		aim = if root then (root :: BasePart).CFrame.LookVector else Vector3.new(0, 0, -1)
 	end
 	aim = aim.Unit
-	local seam, _score, why = nearestSeam(player, aim)
+	local seam, _score, why, seamFace = nearestSeam(player, aim)
 	if not seam then
 		return refuse(player, string.format("%s (aim %.2f,%.2f,%.2f)", why, aim.X, aim.Y, aim.Z))
+	end
+	-- The only seam refusal is the tier requirement: a seam that needs a pick level the player has not got.
+	local need = tonumber(seam:GetAttribute("Pick")) or 1
+	need = math.max(1, math.floor(need))
+	local tierPick = tonumber(player:GetAttribute("BETA_Pick")) or 1
+	tierPick = math.max(1, math.floor(tierPick))
+	if tierPick < need then
+		local line = string.format("This seam needs a %s.", Config.picks[need] or "better pick")
+		local Save = sibling("Save")
+		if Save and Save.toast then
+			pcall(Save.toast, player, line)
+		end
+		return refuse(player, line)
 	end
 	lastSwing[player] = now
 	player:SetAttribute("HG_LastRefusal", nil)
@@ -715,7 +841,7 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 		hits = 0
 	end
 	hits += 1
-	if pick >= 2 and hits % 3 == 0 then
+	if hasPickaxe and pick >= 2 and hits % 3 == 0 then
 		hits += 1
 	end
 	hits = math.min(hits, needed)
@@ -724,7 +850,17 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	seam:SetAttribute("Stage", stage)
 	seam:SetAttribute("StageName", STAGES[stage + 1])
 
-	local face = seam:GetPivot().Position + aim * 1.1
+	-- PASS 300: THE HIT POINT IS ON THE FACE, NOT INSIDE THE ROCK. This was `seam:GetPivot().Position + aim *
+	-- 1.1`, and a seam's pivot is the centre of its box: on a 4 x 4 x 4 seam the point sat 1.1 studs inside the
+	-- rock, so the chips and the cracks were drawn where nobody could see them. `nearestSeam` now returns the
+	-- nearest point on the seam's own box, and the old point stays only as a fallback.
+	local faceIn = seamFace or (seam:GetPivot().Position + aim * 1.1)
+	-- PASS 301: THE CHIPS SPAWN OUTSIDE THE ROCK. The face point sits on the seam's box and a chip is 0.13 to 0.30
+	-- studs across, so half of every chip was inside the geode. The point moves 0.4 studs out along the face
+	-- normal, which is the aim reversed: the player's side of the face.
+	local face = faceIn - aim * 0.4
+	print(string.format("[Mining] hit point %.2f,%.2f,%.2f -> %.2f,%.2f,%.2f (0.4 out along the face normal)",
+		faceIn.X, faceIn.Y, faceIn.Z, face.X, face.Y, face.Z))
 	cracks(seam, stage, face, aim)
 	-- the dust takes the seam's own break tint, so a timber hit is not stone grey
 	local tint = seam:GetAttribute("BreakTint")
@@ -749,7 +885,7 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	end
 	local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
 	local fx = remotes and remotes:FindFirstChild("Impact")
-	if fx then
+	if fx and hasPickaxe then
 		fx:FireClient(player, face, tier, tool.trail, false)
 	end
 
@@ -831,7 +967,7 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 			collapse(seam, tier, rank)
 			breakSound(seam, tier)
 			popCore(seam, player, tier)
-			if fx then
+			if fx and hasPickaxe then
 				fx:FireClient(player, face, tier, tool.trail, true)
 			end
 			print(string.format("[Mining] seam broke in %d hits, stage=%s, tier=%s", hits, STAGES[4], tier))
@@ -844,6 +980,7 @@ end
 
 -- The remotes exist from boot, and again whenever the folder is rebuilt, so the client never waits for one.
 function PhysicalMining.start()
+	ensurePool()
 	bindSwing()
 	game:GetService("ReplicatedStorage").ChildAdded:Connect(function(child)
 		if child.Name == "MineLifeRemotes" then

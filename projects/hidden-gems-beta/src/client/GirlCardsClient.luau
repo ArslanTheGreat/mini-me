@@ -1,7 +1,7 @@
 --!nonstrict
 -- StarterPlayerScripts/BetaClient/GirlCardsClient
 -- Pass 59: the card is the companion. One card floats at the right shoulder and turns to the camera
--- by itself, a chibi can ride there instead if the player picks that, the rest of the party shows as
+-- by itself, and the rest of the party shows as
 -- small cards at the right edge, and the collection is one page of cards.
 -- Phone first: large type, calm panels, nothing new at the top right.
 
@@ -64,7 +64,7 @@ end
 
 
 local function refreshCompanion()
-	-- Pass 60: the companion is GirlCompanions now: a chibi on the shoulder and her card trailing.
+	-- Pass 60: the companion is GirlCompanions now: her card trailing at the right shoulder.
 	-- This module keeps the collection, the edge stack and the reveal.
 	return
 end
