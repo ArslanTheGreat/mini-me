@@ -1004,10 +1004,72 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	return true
 end
 
+-- PASS 335: ITEM 6 - MAKE THE PREPLACED STARTER ROCK A SEAM. The rock model (BETA_Nodes.StarterRock)
+-- and the live guide step already exist; this function never builds, clones, moves or destroys a part. It
+-- fills only the seam attributes the strike needs: Cavern, Kind tutorial (guaranteed core), SeamTier when
+-- missing, Hits 3, Pick 1, Grade I when missing, and a clean unspent state. On the third strike the existing
+-- break path pays the seam Shards and calls Guidance.seamBroke, which pays the first guide reward.
+local function ensureStarterRock(): boolean
+	-- One preplaced model only: this is not the seam finder (that is Shared/Seams), so the folder name is a
+	-- named constant here and no fixed folder list is rebuilt.
+	local starterFolder = "BETA_Nodes"
+	local nodes = workspace:FindFirstChild(starterFolder)
+	local rock = nodes and nodes:FindFirstChild("StarterRock")
+	if not rock or not rock:IsA("Model") then
+		print("[Mining] starter rock: no workspace.BETA_Nodes.StarterRock, nothing to register (no rock is rebuilt here)")
+		return false
+	end
+	local changed = {}
+	local function setAttr(name: string, value: any)
+		if rock:GetAttribute(name) ~= value then
+			rock:SetAttribute(name, value)
+			table.insert(changed, name .. "=" .. tostring(value))
+		end
+	end
+	setAttr("Cavern", true)
+	if rock:GetAttribute("SeamTier") == nil then
+		setAttr("SeamTier", "tutorial")
+	end
+	setAttr("Kind", "tutorial")
+	setAttr("Hits", 3)
+	setAttr("Pick", 1)
+	local regrow = 5
+	if Config.nodes and Config.nodes.tutorial and Config.nodes.tutorial.regrow then
+		regrow = Config.nodes.tutorial.regrow
+	end
+	setAttr("Regrow", regrow)
+	if rock:GetAttribute("Grade") == nil then
+		setAttr("Grade", "I")
+	end
+	if rock:GetAttribute("GradeName") == nil then
+		setAttr("GradeName", "I")
+	end
+	setAttr("Spent", false)
+	setAttr("MineStr", 0)
+	setAttr("Stage", 0)
+	setAttr("StageName", "INTACT")
+	if rock:GetAttribute("PaidDust") ~= nil then
+		rock:SetAttribute("PaidDust", nil)
+		table.insert(changed, "PaidDust=nil")
+	end
+	if rock.PrimaryPart == nil then
+		local body = rock:FindFirstChild("Body")
+		if body and body:IsA("BasePart") then
+			rock.PrimaryPart = body
+			table.insert(changed, "PrimaryPart=Body")
+		end
+	end
+	local detail = if #changed > 0 then " (" .. table.concat(changed, ", ") .. ")" else " (already set)"
+	print("[Mining] starter rock ready" .. detail)
+	return true
+end
+PhysicalMining.ensureStarterRock = ensureStarterRock
+
 -- The remotes exist from boot, and again whenever the folder is rebuilt, so the client never waits for one.
 function PhysicalMining.start()
 	ensurePool()
 	bindSwing()
+	ensureStarterRock()
 	game:GetService("ReplicatedStorage").ChildAdded:Connect(function(child)
 		if child.Name == "MineLifeRemotes" then
 			bindSwing()
@@ -1017,6 +1079,8 @@ function PhysicalMining.start()
 end
 
 bindSwing()
+-- Run at load as well: the starter rock can be registered before anything calls start().
+ensureStarterRock()
 
 function PhysicalMining.hitsByTier()
 	local out = {}
