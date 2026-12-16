@@ -615,3 +615,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 13:45 UTC - Map pass 4 round 3: first-frame pickaxe hand-back
 
 - **Map pass 4 round 3 (13:45 UTC):** `ToolOwn` now hands the pickaxe back on the first frame the respawn character has a Humanoid and Backpack, with no 0.6 s + 0.2 s gap, and stops a stale respawn from equipping the new body. Source and tests only; needs a Studio Play frame with a death and an immediate tap. No Boofy read-only or R6 movement file touched.
+
+## 13:50 UTC - Map pass 4 round 5: FieldBag closes the talk box
+
+- **Map pass 4 round 5 (13:50 UTC):** `TalkBox` now closes when FieldBag opens (`_G.HG_bagOpen` or the enabled FieldBag ScreenGui), clears the talk prompt attributes and displayed lines, and restores WalkSpeed; the existing bag, gems and shop panel checks stay. Source and tests only; needs a Studio Play frame showing the box closes and the player can walk. No Boofy read-only or R6 movement file touched.

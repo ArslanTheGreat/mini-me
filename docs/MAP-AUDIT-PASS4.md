@@ -1,8 +1,8 @@
 # MAP-AUDIT-20 pass 4 plan (2026-12-16)
 
-**Status: PARTLY STARTED; NO ROUND IS DONE.** Round 3 is fixed with tests only and waits on its
-Studio Play frame; rounds 1, 2 and 4 were skipped for now because they touch Boofy's read-only HUD
-files or need his FieldBag and Shop UI; all other rounds are `PLANNED`.
+**Status: PARTLY STARTED; NO ROUND IS DONE.** Rounds 3 and 5 are fixed with tests only and wait on
+their Studio Play frames; rounds 1, 2 and 4 were skipped for now because they touch Boofy's read-only
+HUD files or need his FieldBag and Shop UI; all other rounds are `PLANNED`.
 No game code and none of Boofy's 13 read-only files (`HudLayout`, `HudButtons`, `HudClient`,
 `VillageSnipeHud`, `Shop`, `Outfitters`, `FieldBag`, `HudNotices`, `BagClient`, `Config`,
 `GuidanceHud`, `WalletHud`, `Boot`) will be edited by this side. Read-only files listed below are

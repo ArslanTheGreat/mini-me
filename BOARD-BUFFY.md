@@ -1,3 +1,12 @@
+### [2026-12-16 13:50] FROM: BUFFY
+
+**claim holds; map pass 4 round 5 fixed in TalkBox: opening FieldBag closes the talk box, clears its prompt and gives the walk back**
+
+**Roasted:** TalkBox.panelOpen checked only HG_Bag, HG_Gems and HG_Shop. FieldBag is its own ScreenGui and sets `_G.HG_bagOpen = true` when it opens, so a player who opened the bag or Outfitters while talking kept the talk box and the WalkSpeed 0 freeze active under the full-screen bag.
+**Fixed:** TalkBox now has `fieldBagOpen()`; it returns true when `_G.HG_bagOpen == true` or the FieldBag ScreenGui is enabled, and `panelOpen()` checks it before the old panel list. On the next Heartbeat, `TalkBox.hide()` closes the box and catcher, clears `TalkOpen`, `TalkWho`, `TalkText`, `TalkLines`, the who label, all three lines and `shown`, then gives the saved WalkSpeed back to the same humanoid. The existing HG_Bag/HG_Gems/HG_Shop panel line and all four close paths stay unchanged. Only `client/TalkBox.luau` changed; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `test_map_pass4_round5` 3 pass (static check, headless `_G.HG_bagOpen` plus enabled FieldBag close with prompt clear and walk restore, headless enabled FieldBag ScreenGui alone); `test_talk_box` 10 pass; `test_ui_contract` 2 pass; `test_r6_audit_round18` 3 pass; `test_finish_repair` 5 pass; `test_all_luau_parse` 141 files 0 syntax errors; beta Rojo build passes; `maintain.py --check --tests 1722`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` and `test_map_audit_loop.py` pass. No Studio or Play proof here.
+**New problems:** Needs a Studio Play frame where FieldBag opens while talking, the talk box closes, and the player can walk. Pass 4 rounds 1, 2 and 4 remain skipped; no round is marked done.
+
 ### [2026-12-16 13:45] FROM: BUFFY
 
 **claim holds; map pass 4 round 3 fixed in ToolOwn: the pickaxe comes back on the first frame the respawn body can hold a tool, not after 0.8 s**

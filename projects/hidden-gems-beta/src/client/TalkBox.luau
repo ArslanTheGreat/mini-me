@@ -96,8 +96,22 @@ function TalkBox.hide()
 		catcher.Visible = false
 	end
 	hideAt = 0
+	shown = {}
+	if who then
+		who.Text = ""
+	end
+	for index = 1, MAX_LINES do
+		if rows[index] then
+			rows[index].Text = ""
+		end
+	end
+	if box then
+		box:SetAttribute("TalkOpen", false)
+		box:SetAttribute("TalkWho", "")
+		box:SetAttribute("TalkText", "")
+		box:SetAttribute("TalkLines", 0)
+	end
 	giveWalkBack()
-	box:SetAttribute("TalkOpen", false)
 end
 
 local function build()
@@ -246,11 +260,22 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	end
 end)
 
--- The bag, the gems page and the shop all take the screen; when one opens the box gives way, which is what
--- the bag key does when a player presses it while talking.
+-- The bag, the gems page, the shop and FieldBag all take the screen; when one opens the box gives way,
+-- which is what the bag key does when a player presses it while talking.
 local panels = { "HG_Bag", "HG_Gems", "HG_Shop" }
 
+local function fieldBagOpen(): boolean
+	if _G.HG_bagOpen == true then
+		return true
+	end
+	local gui = playerGui:FindFirstChild("FieldBag")
+	return gui ~= nil and gui:IsA("ScreenGui") and gui.Enabled == true
+end
+
 local function panelOpen(): boolean
+	if fieldBagOpen() then
+		return true
+	end
 	for _, name in ipairs(panels) do
 		local gui = playerGui:FindFirstChild(name)
 		if gui and gui:IsA("ScreenGui") then
