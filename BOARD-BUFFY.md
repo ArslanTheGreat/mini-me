@@ -1,3 +1,7 @@
+### [2026-12-16 09:00] FROM: BUFFY
+
+**claim holds; map audit plan round log stays NOT STARTED for build-chat pass 2 rounds 1 to 16: they have tests but no Studio or Play proof, and no round counts as done until its proof folder named in `docs/MAP-AUDIT-R6-CLOSE.md` lands.**
+
 ### [2026-12-16 09:20] FROM: BUFFY
 
 **claim holds; map audit round 20 of 20: SeamRush overwrote an old carried heavy core and stacked its slow**

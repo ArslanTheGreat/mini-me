@@ -41,7 +41,10 @@ end
 function Vector3.__add(a, b) return vec(a.X + b.X, a.Y + b.Y, a.Z + b.Z) end
 Vector3.new = vec
 workspace = { FindFirstChild = function() return nil end }
-game = { GetService = function() return {} end }
+game = { GetService = function(_, name)
+  if name == "Players" then return { GetPlayers = function() return {} end } end
+  return {}
+end }
 script = { Parent = { WaitForChild = function() error("no sibling in this headless run") end } }
 """
 

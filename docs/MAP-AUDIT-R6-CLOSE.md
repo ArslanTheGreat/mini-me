@@ -1,16 +1,16 @@
 # MAP-AUDIT-R6-CLOSE - 20-round whole-map audit after the R6 milestone
 
-Status (2026-12-16 07:44 UTC): **R6 acceptance report received; build chat map pass 2 rounds 1 to 11 landed in `docs/MAP-AUDIT-R6.md`; this plan's round log stays empty.** The PC
+Status (2026-12-16 09:00 UTC): **R6 accepted from the PC-chat report; proof file gap recorded; build chat map pass 2 rounds 1 to 16 landed in `docs/MAP-AUDIT-R6.md`; this plan's round log stays NOT STARTED and empty.** The PC
 chat's final Play session report, recorded in `docs/R6-ACCEPTANCE.md` by `19bfead` at 06:40 UTC,
 marks all ten acceptance rows PASS (including rows 3, 4, 9 and 10 with the swing shown before a
-respawn, after a respawn and after a re-equip) and accepts the R6 milestone. The reported proof path
-is `captures/r6-accept/final/proof.md`; that folder is gitignored and is not present in this
-workspace or origin, and the `captures/r6-accept/final-proof.json` named in the gate below is absent
-too. Build chat's map pass 2 rounds 1 to 11 landed in `docs/MAP-AUDIT-R6.md` (`530e8b2`, `8a84028`,
-`05d90a9`, `a3691d5`, `428cc59`, `7adf87f`, `74b22f1`, `7e04648`, `6c06e10`, `7e8cc2c`, `0432c0a`),
-with tests but no Studio/Play proof and without the proof folders required here. This audit starts the moment the R6
-milestone closes; it does not wait for a new request. The round log below stays empty until the
-plan's proof contract is met; no round counts as done without a real check and its proof file.
+respawn, after a respawn and after a re-equip) and accepts the R6 milestone from that report. The
+proof file `captures/r6-accept/final/proof.md` is not in this repo or origin and must be committed by
+the PC chat; the `captures/r6-accept/final-proof.json` named in the gate below is absent too. Build
+chat's map pass 2 rounds 1 to 16 landed in `docs/MAP-AUDIT-R6.md` (`530e8b2`, `8a84028`, `05d90a9`,
+`a3691d5`, `428cc59`, `7adf87f`, `74b22f1`, `7e04648`, `6c06e10`, `7e8cc2c`, `0432c0a`, `f4797c8`,
+`5cc190c`, `73dce33`, `461162d`, `d935ab4`), with tests but no Studio or Play proof and without the
+proof folders required here. The round log stays NOT STARTED for those rounds until the PC chat's
+proof lands; no round counts as done without a real check and its proof file.
 
 This is the mandatory whole-map 20-round pass from `docs/MAP-AUDIT-LOOP.md` after the R6 milestone.
 The initial full-map pass is recorded in `docs/MAP-AUDIT-20.md`; this file is the plan and evidence
@@ -26,9 +26,10 @@ Start round 1 immediately when **all** of these are true:
 - The proof exists at `captures/r6-accept/final-proof.json`, with both clips
   (`final-before-respawn.mp4`, `final-after-respawn.mp4`), the clean still
   (`final-row03-row04-clean-still.png`), all ten frame names, the contact log and the respawn time.
-  Note at 06:45 UTC: the PC-chat closure reports `captures/r6-accept/final/proof.md` instead, and
-  neither that folder nor `final-proof.json` is present in this workspace or origin, so this bullet
-  is not verified here; confirm the capture artifacts before logging round 1.
+  Note at 09:00 UTC: the PC-chat closure reports `captures/r6-accept/final/proof.md` instead, and
+  neither that file nor `final-proof.json` is in this repo or origin. The milestone is accepted from
+  the PC-chat report; the proof file must be committed by the PC chat. This bullet is not verified
+  here; confirm the capture artifacts before logging round 1.
 - The R6 milestone closure and the proof are recorded in `docs/R6-ACCEPTANCE.md`, `BOARD-BUFFY.md`
   and `BOARD-BOOFY.md`.
 
@@ -169,11 +170,11 @@ collision or save item blocks closure.
 - [ ] Final assessment heading posted after round 20 with the honest verdict; queue item closed only when the 20 round headings plus final assessment exist.
 - [ ] Final place save and publish state recorded under `SAVE-LOCK.md`; no game code changed by repo-desk work; Boofy's 13 read-only files untouched.
 
-## 6. Round log (empty until the R6 gate closes)
+## 6. Round log (empty: no round has its proof folder yet)
 
 | round | status | owner | proof folder | notes |
 | --- | --- | --- | --- | --- |
-| 1 | NOT STARTED | both | `captures/map-audit-r6-close/round-01/` | build-chat pass 2 rounds 1 to 11 landed in `docs/MAP-AUDIT-R6.md` without this proof folder; needs the real proof under this plan |
+| 1 | NOT STARTED | both | `captures/map-audit-r6-close/round-01/` | build-chat pass 2 rounds 1 to 16 have tests but no Studio or Play proof and no proof folder; stay NOT STARTED until the PC chat's proof lands under this plan |
 | 2 | NOT STARTED | both | `captures/map-audit-r6-close/round-02/` | waits on round 1 |
 | 3 | NOT STARTED | Boofy + us | `captures/map-audit-r6-close/round-03/` | town structure is Boofy's side |
 | 4 | NOT STARTED | Boofy + us | `captures/map-audit-r6-close/round-04/` | terrain and geometry |
@@ -201,15 +202,18 @@ These are open at plan time. They are inputs for the relevant rounds, not passes
 - R6 final session proof: `19bfead` (06:40 UTC) records the PC-chat final Play session in
   `docs/R6-ACCEPTANCE.md`: all ten rows PASS, including rows 3, 4, 9 and 10 (swing shown before a
   respawn, after a respawn and after a re-equip), and the R6 milestone is accepted. The proof path is
-  `captures/r6-accept/final/proof.md` (reported by the PC chat; not present in this workspace or
-  origin), and `captures/r6-accept/final-proof.json` from the gate above is also absent; the PC report
-  is recorded but the capture artifacts are not verified here. The 20-round R6 rebuild audit is
+  `captures/r6-accept/final/proof.md` (reported by the PC chat; not in this repo or origin and must
+  be committed by the PC chat), and `captures/r6-accept/final-proof.json` from the gate above is
+  also absent; the milestone is accepted from the PC-chat report but the capture artifacts are not
+  verified here. The 20-round R6 rebuild audit is
   complete: rounds 16 to 20 (`792184c`, `c71c615`, `0dc7489`, `3398d9b`, `849d4d4`) landed and are
   verified. Round 16 fixed the two stale test files (`test_r6_audit_round3`,
-  `test_first_two_minutes_audit`, 3 stale assertions); the full suite ran 1619 tests in 82.892s with 8
-  failures (only the 8 known baseline failures) and 4 skips. This plan's round log is NOT STARTED:
-  it is empty and no round has a real check under this plan; build chat's pass 2 rounds 1 to 11 are
-  recorded separately in `docs/MAP-AUDIT-R6.md` without Studio/Play proofs or capture folders.
+  `test_first_two_minutes_audit`, 3 stale assertions); the repo desk fixed the test-only
+  `test_first_minute_guide` shim for the round 16 `Players:GetPlayers` prompt refresh; the full suite
+  ran 1634 tests in 82.285s with 8 failures (only the 8 known baseline failures) and 4 skips. This plan's round log is NOT STARTED:
+  it is empty and no round has a real check under this plan; build chat's pass 2 rounds 1 to 16 are
+  recorded separately in `docs/MAP-AUDIT-R6.md` with tests but no Studio or Play proofs or capture
+  folders, so they stay NOT STARTED until the PC chat's proof lands.
 - Saved place may still carry the old pre-`5f83ead` `BlockyBody` dressing; round 1 and round 12
   must check the current saved place, not only the repo copy.
 - W02/W03 recorded faults from 12 Dec (W02 spawn 108 studs above floor in rock, inert `HG_Warp_*`
