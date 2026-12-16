@@ -77,6 +77,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 2 round 19** - Trail window uses the clip follow frame window. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round19.py`. Proof: `captures/pickaxe-audit-pass2/round-19/`.
+
 - **Pass 2 round 18** - Derive the pickaxe swing gap from the ladder speed column. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round18.py`. Proof: `captures/pickaxe-audit-pass2/round-18/`.
 
 - **Pass 2 round 17** - Dedupe PickaxeClient character watch and disconnect old connections. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round17.py`. Proof: `captures/pickaxe-audit-pass2/round-17/`.

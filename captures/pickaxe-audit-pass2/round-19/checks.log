@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 2 ROUND 19
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass2_round19.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round19  # before fix
+F
+======================================================================
+FAIL: test_trail_window_reads_follow_frame (scripts.test.test_pickaxe_pass2_round19.PickaxePass2Round19Test.test_trail_window_reads_follow_frame)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass2_round19.py", line 14, in test_trail_window_reads_follow_frame
+    self.assertIn("local first, last = PickaxeJuice.windowFrames()", block)
+AssertionError: 'local first, last = PickaxeJuice.windowFrames()' not found in 'function PickaxeJuice.trailWindow(): (number, number)\n\tlocal fps = PickaxeClip.FPS or 30\n\tlocal first = PickaxeJuice.windowFrames()\n\treturn first / fps, PickaxeClip.CONTACT_TIME + PickaxeJuice.TRAIL_AFTER_CONTACT\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round19 scripts.test.test_pickaxe_juice scripts.test.test_pickaxe_retime  # after fix
+...............................
+----------------------------------------------------------------------
+Ran 31 tests in 0.010s
+
+OK
+EXIT=0

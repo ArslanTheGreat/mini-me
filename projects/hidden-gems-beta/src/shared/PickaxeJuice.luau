@@ -115,14 +115,12 @@ function PickaxeJuice.windowFrames(): (number, number)
 	return 0, endFrame
 end
 
--- PASS 293: the trail runs from the click and fades out 0.25 s after contact, so it is gone before the arm
--- comes back to rest. The window is read from the clip's own contact time, never a hard-coded second.
-PickaxeJuice.TRAIL_AFTER_CONTACT = 0.25
-
+-- The trail runs the clip's own strike window: frame 0 through the last follow-through frame, so a
+-- retimed clip moves this window with it and no hard-coded offset goes stale.
 function PickaxeJuice.trailWindow(): (number, number)
 	local fps = PickaxeClip.FPS or 30
-	local first = PickaxeJuice.windowFrames()
-	return first / fps, PickaxeClip.CONTACT_TIME + PickaxeJuice.TRAIL_AFTER_CONTACT
+	local first, last = PickaxeJuice.windowFrames()
+	return first / fps, last / fps
 end
 
 -- the pitch of one hit, a small spread around 1
