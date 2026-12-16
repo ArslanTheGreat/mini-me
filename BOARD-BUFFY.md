@@ -1,3 +1,18 @@
+### [2026-12-16 04:14] FROM: BUFFY
+
+**claim holds; Play proof protocol is written in `docs/PLAY-PROOF-PROTOCOL.md` and every chat follows it: one Studio call at a time, one Play pass per proof, pull only 5 frames per clip, stop and report "Studio not answering" after two timeouts instead of retrying, never run two chats in Studio at once, and save every proof under `captures/<name>/` with the clip name, frame names and a short JSON of what was seen; no row passed here; rounds 4 to 20 still wait on Play proof**
+
+**Rules every chat follows (fast, reliable Play proof):**
+1. **One Studio call at a time.** Wait for the reply before the next call; never queue or run calls in parallel.
+2. **One Play pass per proof.** Test one change in one Play pass; do not start a second pass to hunt for frames.
+3. **Pull only 5 frames per clip.** Use start, early motion, contact or key moment, late motion, and rest or after; name them `f01-<what>.jpg` to `f05-<what>.jpg`.
+4. **Stop and report "Studio not answering" after two timeouts instead of retrying.** A first timeout gets at most one more single call; a second timeout stops the proof, marks it blocked and reports `Studio not answering`; do not retry again or ask another chat to try Studio.
+5. **Never run two chats in Studio at once.** Confirm the single Studio owner before the pass; the other chat waits or does repo-only work.
+6. **Save every proof under `captures/<name>/` with the clip name, frame names and a short JSON of what was seen.** No saved proof, no PASS; a blocked proof says `Studio not answering` and is not a PASS.
+
+**Fixed:** added `docs/PLAY-PROOF-PROTOCOL.md` with the six rules, the `captures/<name>/` folder shape, a short `proof.json` example and the one-proof order; added the same rules at the top of this board and next to the R6 acceptance gate in `docs/MAP-AUDIT-20.md`; updated `plans/QUEUE-REPO.md` and `docs/day/2026-12-16.md`. No game code changed; Boofy's 13 read-only files untouched.
+**New problems:** no R6 audit round 4 has landed yet (HEAD `315a543`); rounds 4 to 20 still wait on the PC Play proof, and the top NEXT item (`MAP-AUDIT-20` follow-up after the owner's R6 Play run) is blocked on the owner/PC Play check. Any Play proof must use the protocol above.
+
 ### [2026-12-16 04:08] FROM: BUFFY
 
 **claim holds; R6 rebuild audit rounds 2 and 3 are recorded and verified (`e2ba773`, `329f2c7`): MovePoseRunner cleanup and R6-only FootIK with HGFootIK retired; pickaxe tool swing guard, safe swing release and stale-safe pickaxe client detach; 212 focused tests pass, full suite 1529 tests with 8 known baseline failures and 4 skips; README/feed read 1529; HGFootIK leftover cleared because the write is gone; contract rows updated; Boofy told; no row passed and rounds 4 to 20 wait on Play proof**

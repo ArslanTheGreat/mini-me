@@ -392,6 +392,14 @@ or re-equip still plays all three strikes (`test_pickaxe_combo`). No row is mark
 owner and PC chat must run all 10 rows in one real Play session, including one respawn and an
 unequip/re-equip.
 
+### Play proof protocol (2026-12-16 04:14 UTC)
+
+Every Play proof for this R6 acceptance gate follows `docs/PLAY-PROOF-PROTOCOL.md`: one Studio call
+at a time; one Play pass per proof; pull only 5 frames per clip; stop and report
+"Studio not answering" after two timeouts instead of retrying; never run two chats in Studio at
+once; save every proof under `captures/<name>/` with the clip name, frame names and a short JSON of
+what was seen. No acceptance row passes without that saved proof.
+
 
 ## Round 1 starting points
 

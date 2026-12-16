@@ -281,14 +281,21 @@ this file does not copy them. This side does not edit `src`: the build side owns
   `docs/R6-ACCEPTANCE.md`, `docs/CONTROLS.md`, `docs/PLACE-CONTRACT.md`,
   `docs/R6-REBUILD-AUDIT-20.md`, `BOARD-BUFFY.md`, `BOARD-BOOFY.md` and `docs/day/2026-12-16.md`.
   No row passed; no game code; Boofy's 13 read-only files untouched.
+- The Play proof protocol (2026-12-16 04:14 UTC): added `docs/PLAY-PROOF-PROTOCOL.md` with the six
+  rules and the `captures/<name>/` proof shape (one Studio call at a time, one Play pass per proof,
+  pull only 5 frames per clip, stop and report "Studio not answering" after two timeouts instead of
+  retrying, never run two chats in Studio at once, save every proof under `captures/<name>/` with
+  clip name, frame names and short JSON of what was seen); added the same rules to
+  `BOARD-BUFFY.md` and next to the R6 acceptance gate in `docs/MAP-AUDIT-20.md`; updated
+  `docs/day/2026-12-16.md`. No game code; Boofy's 13 read-only files untouched.
 
 ## NOW
 
-R6 rebuild audit rounds 1 to 3 are recorded and verified at 04:08 UTC (rounds 1 to 3 in `docs/R6-REBUILD-AUDIT-20.md`; full suite 1529 tests with 8 known baseline failures and 4 skips). Rounds 4 to 20 wait for the PC chat's Play proof of the R6 rebuild. Top NEXT is blocked on the owner/PC Play check. No Boofy read-only files touched.
+R6 rebuild audit rounds 1 to 3 are recorded and verified at 04:08 UTC (rounds 1 to 3 in `docs/R6-REBUILD-AUDIT-20.md`; full suite 1529 tests with 8 known baseline failures and 4 skips), and the Play proof protocol is written at 04:14 UTC. Rounds 4 to 20 wait for the PC Play proof of the R6 rebuild using that protocol. Top NEXT is blocked on the owner/PC Play check. No Boofy read-only files touched.
 
 ## NEXT
 
-1. **MAP-AUDIT-20 follow-up after the owner's R6 Play run (blocked on owner/PC Play check):** run the 10 rows in `docs/R6-ACCEPTANCE.md` on the saved place after the R6 rebuild audit rounds (HEAD `329f2c7`) in one real Play session including one respawn and one unequip/re-equip, record PASS or FAIL for each row on `BOARD-BUFFY.md`, confirm the saved place has the real R6 `StarterCharacter` and no mashup dressing, and update `docs/MAP-AUDIT-20.md` and `docs/R6-ACCEPTANCE.md` with the result; if any row fails, open the next build-chat fix. Also clear the remaining leftovers in `docs/R6-ACCEPTANCE.md` "Leftovers to clear" (beta `PickaxeJuice.luau` config, tools/tests, old project and non-player code; `HGFootIK` is already cleared) in a later cleanup. No game code from this desk.
+1. **MAP-AUDIT-20 follow-up after the owner's R6 Play run (blocked on owner/PC Play check):** run the 10 rows in `docs/R6-ACCEPTANCE.md` on the saved place after the R6 rebuild audit rounds (HEAD `329f2c7`) in one real Play session including one respawn and one unequip/re-equip, using `docs/PLAY-PROOF-PROTOCOL.md` (one Studio call at a time, one Play pass, 5 frames per clip, stop after two timeouts, never two chats in Studio at once, save under `captures/<name>/`), record PASS or FAIL for each row on `BOARD-BUFFY.md`, confirm the saved place has the real R6 `StarterCharacter` and no mashup dressing, and update `docs/MAP-AUDIT-20.md` and `docs/R6-ACCEPTANCE.md` with the result; if any row fails, open the next build-chat fix. Also clear the remaining leftovers in `docs/R6-ACCEPTANCE.md` "Leftovers to clear" (beta `PickaxeJuice.luau` config, tools/tests, old project and non-player code; `HGFootIK` is already cleared) in a later cleanup. No game code from this desk.
 
 ## PARKED - chibis, then the mine (owner's word)
 
