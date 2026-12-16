@@ -29,13 +29,14 @@ cli = ROOT / '.github/r6_close.py'
 s = cli.read_text(encoding='utf-8')
 a = s.index('    def fnv(b):')
 b = s.index('\n    ts = utc()', a)
-newblock = ("    rgpath = ROOT / 'projects/hidden-gems-beta/src/server/RusticShapes.luau'\n"
+newblock = ("    src_dir = ROOT / '.r6src'\n"
+            "    rgpath = ROOT / 'projects/hidden-gems-beta/src/server/RusticShapes.luau'\n"
             "    if not rgpath.exists():\n"
             "        fail('restored source missing')\n"
             "    rg = rgpath.read_text(encoding='utf-8')\n")
 s = s[:a] + newblock + s[b:]
 oldlist = "['.github/r6_probe.py', '.github/workflows/r6-probe.yml', 'r6-probe-out.txt', '.github/r6_close.py', '.github/workflows/r6-close.yml']"
-newlist = "['.github/r6_probe.py', '.github/workflows/r6-probe.yml', 'r6-probe-out.txt', '.github/r6_close.py', '.github/workflows/r6-close.yml', '.github/r6_norm.py', '.github/workflows/r6-norm.yml', '.github/r6_diag.py', '.github/workflows/r6-diag.yml', 'r6-diag.txt', '.github/r6_diag2.py', '.github/workflows/r6-diag2.yml', 'r6-diag2.txt', '.github/r6_repair.py', '.github/workflows/r6-repair.yml', 'r6-repair-diag.txt', '.github/r6_final.py', '.github/workflows/r6-final.yml', '.github/r6_final2.py', '.github/workflows/r6-final2.yml', 'r6-final-diag.txt']"
+newlist = "['.github/r6_probe.py', '.github/workflows/r6-probe.yml', 'r6-probe-out.txt', '.github/r6_close.py', '.github/workflows/r6-close.yml', '.github/r6_norm.py', '.github/workflows/r6-norm.yml', '.github/r6_diag.py', '.github/workflows/r6-diag.yml', 'r6-diag.txt', '.github/r6_diag2.py', '.github/workflows/r6-diag2.yml', 'r6-diag2.txt', '.github/r6_repair.py', '.github/workflows/r6-repair.yml', 'r6-repair-diag.txt', '.github/r6_final.py', '.github/workflows/r6-final.yml', '.github/r6_final2.py', '.github/workflows/r6-final2.yml', 'r6-final-diag.txt', 'r6-fail-diag.txt']"
 if oldlist not in s:
     diag.append('MISS cleanup list')
     stop(diag)
