@@ -116,3 +116,13 @@ Newest first. Every row is `TEST ONLY`; no real Play frame exists from this clou
 - **Pass 1 round 02** - Client swing requires a pickaxe in hand; bare hand does nothing. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round02.py`. Proof: `captures/pickaxe-audit-pass1/round-02/`.
 
 - **Pass 1 round 01** - Remove every Right Shoulder.Transform write; joint C0 only. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round01.py`. Proof: `captures/pickaxe-audit-pass1/round-01/`.
+
+## Pass 1 final check
+
+- Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim.
+- 20 rounds landed as separate commits, each with report.md, evidence.json and checks.log under
+  `captures/pickaxe-audit-pass1/round-01` to `round-20`; rounds 01 to 08 proof was force-added at `7b59791`.
+- 20 `pickaxe pass 1` rows appended to `docs/PROOF-LEDGER.md` with actual commit hashes.
+- Final check: pickaxe test discovery, core pickaxe/bare-hand/R6/contract tests, proof ledger, queue,
+  day page and truth checks all pass; proof at `captures/pickaxe-audit-pass1/final-check/`.
+- Real Studio Play side-by-side frames against Master's MP4 remain a PC-side Play gap, not claimed here.

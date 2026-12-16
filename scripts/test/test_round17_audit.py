@@ -53,7 +53,7 @@ class Round17Audit(unittest.TestCase):
         self.assertIn("local bpConn = nil", text)
         self.assertIn("if bpConn then\n\t\t\tbpConn:Disconnect()", watch)
         self.assertIn("bpConn = bp.ChildAdded:Connect(", watch)
-        added = text[text.index("player.CharacterAdded:Connect(function()"):text.index("return \"MineLifeClient ready\"")]
+        added = text[text.index("player.CharacterAdded:Connect(function(char)"):text.index("return \"MineLifeClient ready\"")]
         self.assertIn("stopPatternLoop()", added)
 
 

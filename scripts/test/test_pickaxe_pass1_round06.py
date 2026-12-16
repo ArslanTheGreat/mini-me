@@ -24,7 +24,7 @@ class PickaxePass1Round06Test(unittest.TestCase):
         self.assertIn("nextSwingAt = now + swingGap()", swing)
         self.assertLess(swing.index("if now < nextSwingAt then"), swing.index("PickaxeClip.patternTap(pattern)"))
         self.assertLess(swing.index("nextSwingAt = now + swingGap()"), swing.index("startStrike(stage)"))
-        added = code[code.index("player.CharacterAdded:Connect(function()"):]
+        added = code[code.index("player.CharacterAdded:Connect(function(char)"):]
         self.assertIn("nextSwingAt = 0", added)
 
 
