@@ -122,7 +122,11 @@ drawHealth()
 -- Pass 169: one persistent pickup hint instead of a new label per pickup, clamped to the screen width.
 local function screenWidth(): number
 	local camera = workspace.CurrentCamera
-	return camera and camera.ViewportSize.X or 1280
+	local width = camera and camera.ViewportSize.X or 0
+	if type(width) ~= "number" or width <= 0 then
+		return 320
+	end
+	return width
 end
 local pickupHint = Instance.new("TextLabel")
 pickupHint.Name = "PickupHint"
@@ -138,15 +142,21 @@ pickupHint.Visible = false
 pickupHint.TextTransparency = 1
 pickupHint.Parent = gui
 local pickupToken = 0
+local pickupTween: Tween? = nil
 
 local function showPickupHint(rank: Color3)
 	pickupToken += 1
 	local token = pickupToken
+	if pickupTween then
+		pickupTween:Cancel()
+		pickupTween = nil
+	end
 	pickupHint.TextColor3 = rank
 	pickupHint.Position = UDim2.fromScale(0.5, 0.58)
 	pickupHint.TextTransparency = 0
 	pickupHint.Visible = true
-	TweenService:Create(pickupHint, TweenInfo.new(0.9), { TextTransparency = 1, Position = UDim2.fromScale(0.5, 0.5) }):Play()
+	pickupTween = TweenService:Create(pickupHint, TweenInfo.new(0.9), { TextTransparency = 1, Position = UDim2.fromScale(0.5, 0.5) })
+	pickupTween:Play()
 	task.delay(1, function()
 		if pickupToken == token then
 			pickupHint.Visible = false
@@ -154,12 +164,29 @@ local function showPickupHint(rank: Color3)
 	end)
 end
 
-local hintCamera = workspace.CurrentCamera
-if hintCamera then
-	hintCamera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
-		pickupHint.Size = UDim2.fromOffset(math.min(360, math.max(220, screenWidth() - 24)), 44)
-	end)
+local hintCamera = nil
+local hintCameraConn = nil
+
+local function bindHintCamera()
+	local camera = workspace.CurrentCamera
+	if camera == hintCamera then
+		return
+	end
+	if hintCameraConn then
+		hintCameraConn:Disconnect()
+		hintCameraConn = nil
+	end
+	hintCamera = camera
+	if camera then
+		hintCameraConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+			pickupHint.Size = UDim2.fromOffset(math.min(360, math.max(220, screenWidth() - 24)), 44)
+		end)
+	end
+	pickupHint.Size = UDim2.fromOffset(math.min(360, math.max(220, screenWidth() - 24)), 44)
 end
+
+bindHintCamera()
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindHintCamera)
 
 -- Pass 90: no button on the game view. A tap anywhere in the world swings, a mouse click swings, and F
 -- swings on a keyboard. The handlers at the foot of this file already cover every one of those.
@@ -390,7 +417,7 @@ stopPatternLoop = function()
 end
 
 local function patternBeat(dt)
-	local action, stage, fromStage = PickaxeClip.patternStep(pattern, dt)
+	local action, _stage, fromStage = PickaxeClip.patternStep(pattern, dt)
 	if action == "end" then
 		publishPattern(0, "idle", false)
 		print(string.format("[Swing] click %d/%d ended: one hit complete, next click is stage %d",

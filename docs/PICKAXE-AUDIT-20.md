@@ -77,6 +77,32 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 2 round 11** - Creature swing reach respects the aim direction arc. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round11.py`. Proof: `captures/pickaxe-audit-pass2/round-11/`.
+
+- **Pass 2 round 10** - Creature swing throttle uses equipped pickaxe Cooldown. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round10.py`. Proof: `captures/pickaxe-audit-pass2/round-10/`.
+
+- **Pass 2 round 09** - Cancel previous pickup hint tween before showing a new hint. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round09.py`. Proof: `captures/pickaxe-audit-pass2/round-09/`.
+
+- **Pass 2 round 08** - Skip pending fit attach and idle when the tool is already fitted. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round08.py`. Proof: `captures/pickaxe-audit-pass2/round-08/`.
+
+- **Pass 2 round 07** - Pickaxe ToolUse returns the real strike result and only cools down on a hit. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round07.py`. Proof: `captures/pickaxe-audit-pass2/round-07/`.
+
+- **Pass 2 round 06** - Require a real BasePart Handle for a pickaxe in hand. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round06.py`. Proof: `captures/pickaxe-audit-pass2/round-06/`.
+
+- **Pass 2 round 05** - Profile fallback uses a real first ladder profile. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round05.py`. Proof: `captures/pickaxe-audit-pass2/round-05/`.
+
+- **Pass 2 round 04** - Cancel delayed CorePop retry on death or respawn. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round04.py`. Proof: `captures/pickaxe-audit-pass2/round-04/`.
+
+- **Pass 2 round 03** - Clear rare banner, timer and queue on death or respawn. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round03.py`. Proof: `captures/pickaxe-audit-pass2/round-03/`.
+
+- **Pass 2 round 02** - Rare banner width falls back to 320 and rebinds camera. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round02.py`. Proof: `captures/pickaxe-audit-pass2/round-02/`.
+
+- **Pass 2 round 01** - Pickup hint falls back to 320 and rebinds on camera swap. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round01.py`. Proof: `captures/pickaxe-audit-pass2/round-01/`.
+
+- **Pass 1 round 20** - Apply clip waist pitch on R6 RootJoint C0 and restore base. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round20.py`. Proof: `captures/pickaxe-audit-pass1/round-20/`.
+
+- **Pass 1 round 19** - PickaxeClient Equipped ignores stale tool no longer in character. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round19.py`. Proof: `captures/pickaxe-audit-pass1/round-19/`.
+
 - **Pass 1 round 18** - MineLifeClient dedupes character watcher and ignores stale timer. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round18.py`. Proof: `captures/pickaxe-audit-pass1/round-18/`.
 
 - **Pass 1 round 17** - PickaxeSwing.playR6 refuses a dead or missing Humanoid. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round17.py`. Proof: `captures/pickaxe-audit-pass1/round-17/`.
@@ -112,3 +138,13 @@ Newest first. Every row is `TEST ONLY`; no real Play frame exists from this clou
 - **Pass 1 round 02** - Client swing requires a pickaxe in hand; bare hand does nothing. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round02.py`. Proof: `captures/pickaxe-audit-pass1/round-02/`.
 
 - **Pass 1 round 01** - Remove every Right Shoulder.Transform write; joint C0 only. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round01.py`. Proof: `captures/pickaxe-audit-pass1/round-01/`.
+
+## Pass 1 final check
+
+- Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim.
+- 20 rounds landed as separate commits, each with report.md, evidence.json and checks.log under
+  `captures/pickaxe-audit-pass1/round-01` to `round-20`; rounds 01 to 08 proof was force-added at `7b59791`.
+- 20 `pickaxe pass 1` rows appended to `docs/PROOF-LEDGER.md` with actual commit hashes.
+- Final check: pickaxe test discovery, core pickaxe/bare-hand/R6/contract tests, proof ledger, queue,
+  day page and truth checks all pass; proof at `captures/pickaxe-audit-pass1/final-check/`.
+- Real Studio Play side-by-side frames against Master's MP4 remain a PC-side Play gap, not claimed here.

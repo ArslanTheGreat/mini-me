@@ -131,6 +131,9 @@ local function bindTool(tool)
 		if not char then
 			return
 		end
+		if tool.Parent ~= char or player.Character ~= char then
+			return
+		end
 		fit(tool)
 		equippedChar[tool] = char
 		PickaxeSwing.attach(tool, char)
@@ -176,6 +179,9 @@ local function refresh()
 			pendingFit[tool] = true
 			task.delay(0.5, function()
 				pendingFit[tool] = nil
+				if fitDone[tool] then
+					return
+				end
 				if tool.Parent == char and char.Parent and player.Character == char then
 					fit(tool)
 					PickaxeSwing.attach(tool, char)

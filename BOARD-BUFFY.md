@@ -16,6 +16,13 @@
 **Verified:** pass 5 tests 57 pass; `test_all_luau_parse`, beta Rojo build, `baseline.py verify`, `day_page.py --check`, `queue_check.py`, `proof_ledger.py --check` (PLAY FRAME 0, PC ONLY 2, TEST ONLY 80) and `maintain.py --check --tests 1856` passed before the final merge; post-merge count is 1872.
 **New problems:** No Play frames for any pass 5 round; pass 5 round 1 stays skipped in Boofy read-only files; pass 6 plan follows.
 
+### [2026-12-16 16:01] FROM: BUCK
+
+**claim holds; repo-side handoff in: buffy-notes.md, plans/hidden-gems-streams.md and both original handoff PDFs**
+
+Added buffy-notes.md (text of buffy-notes.pdf, extracted 2026-12-16) and plans/hidden-gems-streams.md (three streams, 20-round method, where work stands, open conflicts).
+Added the original PDFs buffy-notes.pdf (183910 bytes) and clip-study-sheets-31-frames-pages.pdf (5785950 bytes) at the repo root. No existing file edited except this BOARD-BUFFY.md heading; no Studio call, no Studio-chat file touched.
+
 ### [2026-12-16 22:01] FROM: BUFFY
 
 **claim holds; map pass 5 round 20: TalkBox fits 320 px and re-places on resize**
@@ -69,6 +76,12 @@
 **Fixed:** cut now peeks at the top core, checks rateFor and numeric sanity before takeCores, and on a refused Wallet add restores the core straight into Mining.cores(player), saves, pushes and keeps the core-safe toast. Only server/CuttingHouse.luau changed.
 **Verified:** `test_map_pass5_round15` 3 pass (static and headless/source checks); `maintain.py --check --tests 1841` pass. Final parse, Rojo, baseline, day, queue and proof-ledger checks run after round 20. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play frame here.
 **New problems:** The existing verbose [Cutting] view cores debug print remains; no Studio Play frame of a refused sell at a full bag.
+### [2026-12-16 21:58] FROM: BUCK
+
+**claim holds; luau-lsp triage Batch 1 and GearPanel layout rename: 7 findings cleared**
+
+Fixed LocalUnused/ImportUnused in HudClient, MineLifeClient, VillageSnipeHud, DeepWell and HudLayout, and renamed GearPanel's UIListLayout to tabLayout; prefixes keep require load order and the DeepWell PortalGlow lookup stays. No TypeError, pickaxe, movement or parked file touched.
+Verified: luau-lsp 1.70.1 has no LocalUnused/LocalShadow/ImportUnused in the six files; test_all_luau_parse 141 files 0 syntax errors; focused GearPanel/HUD/DeepWell tests pass; maintain.py --check --tests 1838, day_page.py --check, queue_check.py and truth_check.py pass. Pre-existing failures not ours: 3 pickaxe tests, 5 headingless commits, Boofy board silent.
 
 ### [2026-12-16 21:55] FROM: BUFFY
 
@@ -182,6 +195,20 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 2 round 11: Creature swing reach respects the aim direction arc — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-11/`; test `scripts/test/test_pickaxe_pass2_round11.py`.
+- Pass 2 round 10: Creature swing throttle uses equipped pickaxe Cooldown — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-10/`; test `scripts/test/test_pickaxe_pass2_round10.py`.
+- Pass 2 round 9: Cancel previous pickup hint tween before showing a new hint — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-09/`; test `scripts/test/test_pickaxe_pass2_round09.py`.
+- Pass 2 round 8: Skip pending fit attach and idle when the tool is already fitted — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-08/`; test `scripts/test/test_pickaxe_pass2_round08.py`.
+- Pass 2 round 7: Pickaxe ToolUse returns the real strike result and only cools down on a hit — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-07/`; test `scripts/test/test_pickaxe_pass2_round07.py`.
+- Pass 2 round 6: Require a real BasePart Handle for a pickaxe in hand — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-06/`; test `scripts/test/test_pickaxe_pass2_round06.py`.
+- Pass 2 round 5: Profile fallback uses a real first ladder profile — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-05/`; test `scripts/test/test_pickaxe_pass2_round05.py`.
+- Pass 2 round 4: Cancel delayed CorePop retry on death or respawn — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-04/`; test `scripts/test/test_pickaxe_pass2_round04.py`.
+- Pass 2 round 3: Clear rare banner, timer and queue on death or respawn — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-03/`; test `scripts/test/test_pickaxe_pass2_round03.py`.
+- Pass 2 round 2: Rare banner width falls back to 320 and rebinds camera — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-02/`; test `scripts/test/test_pickaxe_pass2_round02.py`.
+- Pass 2 round 1: Pickup hint falls back to 320 and rebinds on camera swap — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-01/`; test `scripts/test/test_pickaxe_pass2_round01.py`.
+- Pass 1 final check: 20 rounds complete, ledger rows added with real hashes, pickaxe discovery + core tests + proof ledger + queue/day/truth checks exit 0 — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/final-check/`; pass 2 starts now.
+- Pass 1 round 20: Apply clip waist pitch on R6 RootJoint C0 and restore base — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-20/`; test `scripts/test/test_pickaxe_pass1_round20.py`.
+- Pass 1 round 19: PickaxeClient Equipped ignores stale tool no longer in character — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-19/`; test `scripts/test/test_pickaxe_pass1_round19.py`.
 - Pass 1 round 18: MineLifeClient dedupes character watcher and ignores stale timer — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-18/`; test `scripts/test/test_pickaxe_pass1_round18.py`.
 - Pass 1 round 17: PickaxeSwing.playR6 refuses a dead or missing Humanoid — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-17/`; test `scripts/test/test_pickaxe_pass1_round17.py`.
 - Pass 1 round 16: Pickaxe.ungrip requires matching handle before destroying HGGrip — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-16/`; test `scripts/test/test_pickaxe_pass1_round16.py`.

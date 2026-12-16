@@ -170,8 +170,11 @@ local function keepRemote(connection)
 	return connection
 end
 
+local clearBanner = function() end
+
 local function clearLook()
 	-- PASS 307: the hit pool stays; its slots go back out of sight, so the pool is made once per session
+	clearBanner()
 	local p = hitPool
 	if p then
 		if p.flash then
@@ -416,7 +419,10 @@ end
 
 local function bannerWidth(): number
 	local camera = workspace.CurrentCamera
-	local screen = camera and camera.ViewportSize.X or 1280
+	local screen = camera and camera.ViewportSize.X or 0
+	if type(screen) ~= "number" or screen <= 0 then
+		screen = 320
+	end
 	return math.min(520, math.max(220, screen - 24))
 end
 
@@ -438,18 +444,49 @@ banner.Parent = gui
 local bannerCorner = Instance.new("UICorner")
 bannerCorner.CornerRadius = UDim.new(0, 10)
 bannerCorner.Parent = banner
-local bannerCamera = workspace.CurrentCamera
-if bannerCamera then
-	bannerCamera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
-		banner.Size = UDim2.fromOffset(bannerWidth(), 54)
-	end)
+local bannerCamera = nil
+local bannerCameraConn = nil
+
+local function bindBannerCamera()
+	local camera = workspace.CurrentCamera
+	if camera == bannerCamera then
+		return
+	end
+	if bannerCameraConn then
+		bannerCameraConn:Disconnect()
+		bannerCameraConn = nil
+	end
+	bannerCamera = camera
+	if camera then
+		bannerCameraConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+			banner.Size = UDim2.fromOffset(bannerWidth(), 54)
+		end)
+	end
+	banner.Size = UDim2.fromOffset(bannerWidth(), 54)
 end
+
+bindBannerCamera()
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindBannerCamera)
 
 -- Pass 4 round 18: one banner at a time, so a second rare drop waits its turn instead of being hidden early.
 local bannerQueue = {}
 local bannerBusy = false
+local bannerToken = 0
+local corePopToken = 0
+
+clearBanner = function()
+	bannerToken += 1
+	corePopToken += 1
+	banner.Visible = false
+	banner.Text = ""
+	banner.TextTransparency = 1
+	banner.BackgroundTransparency = 1
+	bannerBusy = false
+	table.clear(bannerQueue)
+end
 
 local function showBannerNow(text: string)
+	local token = bannerToken
 	bannerBusy = true
 	banner.Text = text
 	banner.Visible = true
@@ -457,8 +494,14 @@ local function showBannerNow(text: string)
 	banner.BackgroundTransparency = 1
 	TweenService:Create(banner, TweenInfo.new(0.18), { TextTransparency = 0, BackgroundTransparency = 0.12 }):Play()
 	task.delay(CONFIG.bannerSeconds, function()
+		if token ~= bannerToken then
+			return
+		end
 		TweenService:Create(banner, TweenInfo.new(0.3), { TextTransparency = 1, BackgroundTransparency = 1 }):Play()
 		task.delay(0.35, function()
+			if token ~= bannerToken then
+				return
+			end
 			banner.Visible = false
 			bannerBusy = false
 			local nextText = table.remove(bannerQueue, 1)
@@ -514,10 +557,14 @@ local function onCorePop(at, _rank)
 	if not Juice.on("banner") then
 		return
 	end
+	local token = corePopToken
 	local core = coreNear(at)
 	if not core then
 		-- the part can replicate a frame after the event; the same event is read again, nothing is rolled
 		task.delay(0.2, function()
+			if token ~= corePopToken then
+				return
+			end
 			local late = coreNear(at)
 			if late then
 				onCorePop(at, _rank)

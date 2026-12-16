@@ -80,12 +80,17 @@ local JOBS = {
 		return true
 	end,
 	pickaxe = function(player, _tool)
+		local result = false
 		local ok, err = pcall(function()
 			local PhysicalMining = require(script.Parent:WaitForChild("PhysicalMining"))
-			PhysicalMining.strike(player, nil)
+			result = PhysicalMining.strike(player, nil) == true
 		end)
 		if not ok then
 			print(string.format("[ToolUse] %s pickaxe strike failed: %s", player.Name, tostring(err)))
+			return false
+		end
+		if not result then
+			print(string.format("[ToolUse] %s pickaxe swing did not land", player.Name))
 			return false
 		end
 		print(string.format("[ToolUse] %s pickaxe strike", player.Name))

@@ -86,7 +86,6 @@ end
 -- panel is open, which `TalkBox` does.
 function HudLayout.talkBox(vp)
 	local bar = HudLayout.bottomBar(vp)
-	local margin = math.max(HudLayout.TALK_MARGIN, vp.short * 0.02)
 	local w = math.min(HudLayout.BAG_MAX, vp.w - HudLayout.TALK_MARGIN * 2)
 	local h = HudLayout.TALK_H
 	local x = (vp.w - w) / 2

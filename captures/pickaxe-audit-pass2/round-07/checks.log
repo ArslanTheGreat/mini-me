@@ -1,0 +1,33 @@
+PICKAXE AUDIT PASS 2 ROUND 07
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass2_round07.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round07  # before fix
+F
+======================================================================
+FAIL: test_pickaxe_job_returns_strike_result (scripts.test.test_pickaxe_pass2_round07.PickaxePass2Round07Test.test_pickaxe_job_returns_strike_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass2_round07.py", line 14, in test_pickaxe_job_returns_strike_result
+    self.assertIn("local result = false", job)
+AssertionError: 'local result = false' not found in 'pickaxe = function(player, _tool)\n\t\tlocal ok, err = pcall(function()\n\t\t\tlocal PhysicalMining = require(script.Parent:WaitForChild("PhysicalMining"))\n\t\t\tPhysicalMining.strike(player, nil)\n\t\tend)\n\t\tif not ok then\n\t\t\tprint(string.format("[ToolUse] %s pickaxe strike failed: %s", player.Name, tostring(err)))\n\t\t\treturn false\n\t\tend\n\t\tprint(string.format("[ToolUse] %s pickaxe strike", player.Name))\n\t\treturn true\n\tend,'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round07 scripts.test.test_tool_rig  # after fix
+--- Server phase ---
+[ToolRig] NOT TOUCHING: 1 player(s) in the server (Master); the tool rig works on RigDummy only
+--- Client phase ---
+[ToolRig] NOT TOUCHING: 1 player(s) in the server (Master); the tool rig works on RigDummy only
+
+tool rig: no PASS, FAIL or SKIP line, so nothing was tested
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.018s
+
+OK
+EXIT=0

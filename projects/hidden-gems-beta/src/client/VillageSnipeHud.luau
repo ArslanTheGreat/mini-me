@@ -5,7 +5,7 @@ local Notices = require(script.Parent.HudNotices)
 -- Draws every icon from frames: no letters, no uploaded images. Never writes to the server.
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
-local TweenService = game:GetService("TweenService")
+local _TweenService = game:GetService("TweenService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")

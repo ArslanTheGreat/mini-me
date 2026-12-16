@@ -1,0 +1,36 @@
+{
+  "pass": 2,
+  "round": 8,
+  "title": "Skip pending fit attach and idle when the tool is already fitted",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "PickaxeClient pendingFit's 0.5 s delayed callback ran fit, attach and idle even when the Equipped handler had already fitted the tool and set fitDone, re-fitting and re-attaching during an equipped swing.",
+  "test_file": "scripts/test/test_pickaxe_pass2_round08.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass2_round08 scripts.test.test_pickaxe_assets scripts.test.test_pickaxe_combo",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass2/round-08/checks.log",
+    "captures/pickaxe-audit-pass2/round-08/evidence.json",
+    "captures/pickaxe-audit-pass2/round-08/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/client/PickaxeClient.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass2_round08.py"
+  ],
+  "test_count_mirror": 1866
+}

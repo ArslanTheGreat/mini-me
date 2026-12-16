@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 2 ROUND 05
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass2_round05.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round05  # before fix
+F
+======================================================================
+FAIL: test_profile_fallback_is_first_ladder_profile (scripts.test.test_pickaxe_pass2_round05.PickaxePass2Round05Test.test_profile_fallback_is_first_ladder_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass2_round05.py", line 14, in test_profile_fallback_is_first_ladder_profile
+    self.assertNotIn("PROFILES.starter", block)
+AssertionError: 'PROFILES.starter' unexpectedly found in 'function PickaxeJuice.profile(pick): any\n\tlocal n = tonumber(pick) or 1\n\tn = math.clamp(math.floor(n), 1, #PickaxeJuice.ORDER)\n\treturn PickaxeJuice.PROFILES[PickaxeJuice.ORDER[n]] or PickaxeJuice.PROFILES.starter\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round05 scripts.test.test_pickaxe_juice  # after fix
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 0.002s
+
+OK
+EXIT=0

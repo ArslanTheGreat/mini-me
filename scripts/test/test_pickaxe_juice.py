@@ -204,7 +204,7 @@ class ClientOnlyTest(unittest.TestCase):
             "juice watchCharacter": block(client, "local function watchCharacter(character)", "local remotes = ReplicatedStorage:WaitForChild("),
             "juice CharacterAdded": block(client, "player.CharacterAdded:Connect(function(character)", "Players.PlayerRemoving:Connect"),
             "mine swingArm": block(mine, "local function swingArm(onImpact)", "local function toolOnCharacter()"),
-            "mine CharacterAdded": block(mine, "player.CharacterAdded:Connect(function()", "return \"MineLifeClient ready\""),
+            "mine CharacterAdded": block(mine, "player.CharacterAdded:Connect(function(char)", "return \"MineLifeClient ready\""),
         }
         for label, body in blocks.items():
             self.assertEqual([], trail_faults(label, body),

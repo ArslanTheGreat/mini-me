@@ -1,0 +1,36 @@
+{
+  "pass": 2,
+  "round": 4,
+  "title": "Cancel delayed CorePop retry on death or respawn",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "PickaxeJuiceClient onCorePop delayed the 0.2 s CorePop retry without a life token, so a retry from before death or respawn could still open a rare banner on the new character after clearLook.",
+  "test_file": "scripts/test/test_pickaxe_pass2_round04.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass2_round04 scripts.test.test_pickaxe_juice scripts.test.test_map_pass4_round18",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass2/round-04/checks.log",
+    "captures/pickaxe-audit-pass2/round-04/evidence.json",
+    "captures/pickaxe-audit-pass2/round-04/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass2_round04.py"
+  ],
+  "test_count_mirror": 1862
+}

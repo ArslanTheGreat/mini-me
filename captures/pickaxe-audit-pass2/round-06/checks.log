@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 2 ROUND 06
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass2_round06.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round06  # before fix
+F
+======================================================================
+FAIL: test_handle_must_be_basepart (scripts.test.test_pickaxe_pass2_round06.PickaxePass2Round06Test.test_handle_must_be_basepart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass2_round06.py", line 18, in test_handle_must_be_basepart
+    self.assertIn('local handle = child:FindFirstChild("Handle")', fn)
+AssertionError: 'local handle = child:FindFirstChild("Handle")' not found in 'local function pickaxeInHand(player: Player): Tool?\n\tlocal char = player.Character\n\tif not char then\n\t\treturn nil\n\tend\n\tfor _, child in ipairs(char:GetChildren()) do\n\t\tif child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then\n\t\t\treturn child\n\t\tend\n\tend\n\treturn nil\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round06 scripts.test.test_bare_hands scripts.test.test_pickaxe_assets scripts.test.test_pickaxe_combo  # after fix
+...................................................
+----------------------------------------------------------------------
+Ran 51 tests in 0.038s
+
+OK
+EXIT=0

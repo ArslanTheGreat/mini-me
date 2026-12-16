@@ -86,10 +86,10 @@ tabRow.BackgroundTransparency = 1
 tabRow.Position = UDim2.fromOffset(12, 38)
 	tabRow.Size = UDim2.fromOffset(innerWidth(), 44)
 tabRow.Parent = panel
-local layout = Instance.new("UIListLayout")
-layout.FillDirection = Enum.FillDirection.Horizontal
-layout.Padding = UDim.new(0, 6)
-layout.Parent = tabRow
+local tabLayout = Instance.new("UIListLayout")
+tabLayout.FillDirection = Enum.FillDirection.Horizontal
+tabLayout.Padding = UDim.new(0, 6)
+tabLayout.Parent = tabRow
 
 local function makeTab(girl)
 	local b = Instance.new("TextButton")

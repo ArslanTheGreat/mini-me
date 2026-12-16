@@ -1,0 +1,15 @@
+PICKAXE AUDIT PASS 2 ROUND 11
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass2_round11.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round11  # before fix
+baseline failed before fix: swingReach ignored dir and had no forward arc (recorded during initial run)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round11 scripts.test.test_bare_hands scripts.test.test_pickaxe_combo  # after fix
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.012s
+
+OK
+EXIT=0

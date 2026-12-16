@@ -1,0 +1,45 @@
+{
+  "pass": 1,
+  "stage": "final-check",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "rounds": 20,
+  "ledger_rows": 20,
+  "checks": [
+    {
+      "name": "pickaxe_tests",
+      "command": "python3 -m unittest discover -s scripts/test -p test_*pickaxe*.py",
+      "exit": 0
+    },
+    {
+      "name": "core_tests",
+      "command": "python3 -m unittest scripts.test.test_bare_hands scripts.test.test_r6_swing_c0 scripts.test.test_place_contract scripts.test.test_claim_heading scripts.test.test_map_pass3_round11 scripts.test.test_map_pass3_round20 scripts.test.test_round17_audit",
+      "exit": 0
+    },
+    {
+      "name": "proof_ledger",
+      "command": "python3 scripts/proof_ledger.py --check",
+      "exit": 0
+    },
+    {
+      "name": "queue_check",
+      "command": "python3 scripts/queue_check.py",
+      "exit": 0
+    },
+    {
+      "name": "day_page",
+      "command": "python3 scripts/day_page.py --check",
+      "exit": 0
+    },
+    {
+      "name": "truth_check",
+      "command": "python3 tools/truth_check.py",
+      "exit": 0
+    }
+  ],
+  "result": "pass"
+}
