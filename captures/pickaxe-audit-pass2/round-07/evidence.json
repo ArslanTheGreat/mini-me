@@ -1,0 +1,36 @@
+{
+  "pass": 2,
+  "round": 7,
+  "title": "Pickaxe ToolUse returns the real strike result and only cools down on a hit",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "ToolUse JOBS.pickaxe discarded the boolean from PhysicalMining.strike and always returned true, so a refused or missed swing still recorded the tool cooldown and blocked the next real click.",
+  "test_file": "scripts/test/test_pickaxe_pass2_round07.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass2_round07 scripts.test.test_tool_rig",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass2/round-07/checks.log",
+    "captures/pickaxe-audit-pass2/round-07/evidence.json",
+    "captures/pickaxe-audit-pass2/round-07/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/server/ToolUse.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass2_round07.py"
+  ],
+  "test_count_mirror": 1865
+}
