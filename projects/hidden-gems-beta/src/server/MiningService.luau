@@ -11,6 +11,9 @@ local MiningService = {}
 -- Pass 5 round 2: one bag cap and one refusal answer for every pickup, reward and restore path.
 MiningService.CAPACITY = 24
 
+-- Same stage names PhysicalMining publishes, so prompt and physical hits show the same face.
+local STAGES = { "INTACT", "CRACKED", "CHIPPED", "BROKEN" }
+
 -- Pass 88: one owner for cores, and it is the miner. Every module asks this list, so the bench cannot be
 -- out of step with the pick. The list is the same table the profile saves.
 _G.HG_CORES = _G.HG_CORES or {}
@@ -186,26 +189,48 @@ local function onPrompt(player, model, quiet)
 		Save.toast(player, 'This seam needs a ' .. (Config.picks[need] or 'better pick') .. '.')
 		return
 	end
-	-- ORE-DROPS.md: a hit every 0.4 s. A faster trigger is dropped, not queued, so three hits always
-	-- take three swings of the pickaxe and the third reads as the break.
+	-- ORE-DROPS.md: a hit every 0.4 s. A faster prompt trigger is dropped, not queued. PhysicalMining
+	-- already checked its own swing interval, so a quiet hit is never dropped a second time.
 	local now = os.clock()
-	local last = s.lastHit[player.UserId] or -math.huge
-	if now - last < (Config.hitInterval or 0.4) then
-		return
+	if not quiet then
+		local last = s.lastHit[player.UserId] or -math.huge
+		if now - last < (Config.hitInterval or 0.4) then
+			return
+		end
 	end
 	s.lastHit[player.UserId] = now
-	local hits = (s.hits[player.UserId] or 0) + 1
-	s.hits[player.UserId] = hits
 	local needed = model:GetAttribute('Hits') or 2
+	if type(needed) ~= 'number' or needed < 1 then
+		needed = 2
+	end
+	local hits
+	if quiet then
+		-- Pass 5 round 7: PhysicalMining owns the shared hit count and writes MineStr before this call,
+		-- so two players on one seam add to the same count and the seam always breaks and regrows.
+		hits = tonumber(model:GetAttribute('MineStr')) or 0
+	else
+		-- Pass 5 round 7 and 9: prompt-driven hits use the seam's shared count too, and publish the same
+		-- MineStr, Stage, StageName and PaidDust fields the physical path and the clients read.
+		hits = math.min((tonumber(model:GetAttribute('MineStr')) or 0) + 1, needed)
+		model:SetAttribute('MineStr', hits)
+		local stage = math.clamp(hits, 0, 3)
+		model:SetAttribute('Stage', stage)
+		model:SetAttribute('StageName', STAGES[stage + 1])
+	end
+	local prompt = model:FindFirstChildWhichIsA('ProximityPrompt')
 	if hits < needed then
-		local prompt = model:FindFirstChildWhichIsA('ProximityPrompt')
-		if prompt then prompt.ActionText = 'Mine (' .. (needed - hits) .. ')' end
+		if not quiet and prompt then
+			prompt.ActionText = 'Mine (' .. (needed - hits) .. ')'
+		end
 		return
 	end
-	s.hits[player.UserId] = 0
-	local prompt = model:FindFirstChildWhichIsA('ProximityPrompt')
+	s.hits = {}
 	if prompt then prompt.ActionText = 'Mine' end
 	reward(player, model, quiet)
+	if not quiet then
+		-- PhysicalMining sets PaidDust itself after its own break payout; never before, or it would skip pay.
+		model:SetAttribute('PaidDust', true)
+	end
 	s.respawnAt = os.clock() + (model:GetAttribute('Regrow') or 45)
 	setSpent(model, true)
 end
@@ -238,13 +263,43 @@ function MiningService.start()
 	print('[BETA] mining ready and regrowing, nodes = ' .. tostring(count))
 end
 
+-- Pass 5 round 6: every seam in the place can break and regrow, not only direct children of
+-- workspace.BETA_Nodes. The old loop skipped the mine's VillageCavern/Tier_* outcrops and W02/W03
+-- map folders, so a seam outside BETA_Nodes stayed spent forever.
+local function seamModels()
+	local seen, out = {}, {}
+	local okSeams, Seams = pcall(function()
+		return require(Shared.Seams)
+	end)
+	if okSeams and Seams and type(Seams.all) == 'function' then
+		local ok, entries = pcall(Seams.all)
+		if ok and type(entries) == 'table' then
+			for _, entry in ipairs(entries) do
+				local model = entry and entry.model
+				if model and not seen[model] then
+					seen[model] = true
+					table.insert(out, model)
+				end
+			end
+		end
+	end
+	if holder and holder.Parent then
+		for _, model in ipairs(holder:GetChildren()) do
+			if not seen[model] then
+				seen[model] = true
+				table.insert(out, model)
+			end
+		end
+	end
+	return out
+end
+
 function MiningService.regrow()
 	if not holder or not holder.Parent then
 		holder = workspace:FindFirstChild('BETA_Nodes')
 	end
-	if not holder then return end
 	local now = os.clock()
-	for _, model in ipairs(holder:GetChildren()) do
+	for _, model in ipairs(seamModels()) do
 		local s = nodeState(model)
 		if s.respawnAt > 0 and now >= s.respawnAt then
 			s.respawnAt = 0
@@ -255,6 +310,7 @@ function MiningService.regrow()
 			model:SetAttribute('Stage', 0)
 			model:SetAttribute('StageName', 'INTACT')
 			model:SetAttribute('PaidDust', nil)
+			model:SetAttribute('LastHitPoints', nil)
 			local cracks = model:FindFirstChild('Cracks')
 			if cracks then
 				cracks:Destroy()

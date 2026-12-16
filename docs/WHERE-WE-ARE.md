@@ -704,3 +704,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 21:46 UTC - Map pass 5 round 5: Landing rules confirmed wired
 
 - **Map pass 5 round 5 (21:46 UTC):** No duplicate fix and no source edit. Verified friend wiring with test_map_pass5_round5.py and the existing test_landing_wire.py; Landing.start and Landing.client are called once per player and guarded. Proof: `test_map_pass5_round5` 3 pass; no Studio Play frame yet.
+
+## 21:47 UTC - Map pass 5 round 6: seam regrow covers seams outside BETA_Nodes
+
+- **Map pass 5 round 6 (21:47 UTC):** MiningService.regrow now collects seams from Shared.Seams.all() (with the old BETA_Nodes direct-child loop kept as a fallback), and clears MineStr, Stage, StageName, PaidDust, LastHitPoints, Cracks and Spent on regrow. Only server/MiningService.luau changed. Proof: `test_map_pass5_round6` 3 pass; no Studio Play frame yet.

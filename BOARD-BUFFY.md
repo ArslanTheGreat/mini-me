@@ -1,3 +1,12 @@
+### [2026-12-16 21:47] FROM: BUFFY
+
+**claim holds; map pass 5 round 6: seam regrow covers seams outside BETA_Nodes**
+
+**Roasted:** MiningService.regrow walked only direct children of BETA_Nodes, so seams in VillageCavern Tier folders or W02/W03 elsewhere broke and stayed spent forever.
+**Fixed:** MiningService.regrow now collects seams from Shared.Seams.all() (with the old BETA_Nodes direct-child loop kept as a fallback), and clears MineStr, Stage, StageName, PaidDust, LastHitPoints, Cracks and Spent on regrow. Only server/MiningService.luau changed.
+**Verified:** `test_map_pass5_round6` 3 pass (static and headless/source checks); `maintain.py --check --tests 1814` pass. Final parse, Rojo, baseline, day, queue and proof-ledger checks run after round 20. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play frame here.
+**New problems:** Seams.seamBox still measures box extents from position +/- half size, so a rotated seam part is an axis-aligned approximation; no Studio Play frame of a map seam regrowing.
+
 ### [2026-12-16 21:46] FROM: BUFFY
 
 **claim holds; map pass 5 round 5: Landing rules confirmed wired**
