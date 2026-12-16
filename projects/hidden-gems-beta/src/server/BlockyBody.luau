@@ -222,6 +222,15 @@ function BlockyBody.swap(character)
 	destroyDescription(desc)
 	if result then
 		result:SetAttribute("HG_BodyRig", "R6")
+		-- ApplyDescription resets the limb colliders. Put the two leg colliders back after the dress so an early
+		-- ServerGuard rig repair is not undone and the body can walk on its spawn pad.
+		for _, name in ipairs({ "Left Leg", "Right Leg" }) do
+			local leg = result:FindFirstChild(name)
+			if leg and leg:IsA("BasePart") then
+				leg.CanCollide = true
+				leg.CanQuery = true
+			end
+		end
 	end
 	return result
 end

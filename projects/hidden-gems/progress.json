@@ -665,6 +665,10 @@
     {
       "title": "Map audit round 1: quest offers stay open and cavern stairs and rift doors are reachable",
       "detail": "On BETA place 102583151469622 saved as v725: Guidance.canAccept keeps an open step and the active first_seam step offered until awarded; VillageCavern adds a PassThrough PathfindingModifier Cavity, cuts rotated riser and street slabs by rotated AABB, and splits the timber ceiling around a 12-wide stairwell. Real Play on v725 reached both Rift doors, walked spawn to mine mouth and down the physical stairs to the vault floor, and respawned on stock R6. Real frames are local in captures/map-audit-r6-close/round-01 on the owner PC; repo text proof is in the repo folder. Full suite on base fb1fec4 is red baseline; gate checks pass on the rebased origin main. Not published."
+    },
+    {
+      "title": "Map audit round 2: fresh spawn, first rock and core take on the first-minute path",
+      "detail": "On BETA place 102583151469622 saved as v746: UltimateBoot starts ServerGuard early; ServerGuard start is idempotent, HG_SpawnFloor matches the 16x16 SpawnLocation, and leg colliders are watched for 10 s; BlockyBody restores both leg colliders after ApplyDescription. Real Play: fresh spawn on plate y~5 R6 healthy, legs collide; 3 real tool clicks break StarterRock (shards 255), core TakePrompt enabled and InputHold Begin/End takes the core, quest advances to CUT THE CORE; quest/Rift prompt states and pathfinding checks recorded. Status BLOCKED for the walked spawn-to-rock route: scripted Humanoid:Move with gameplay LocalScripts active stalled after 0.09-2.8 studs; with 91 client LocalScripts disabled the body walked 19.3 studs in 2 s. Real PNG frames local on owner PC only. Not published."
     }
   ],
   "nature": [
@@ -960,7 +964,7 @@
     "Map pass 5 round 2: full bag and its sell result at 320 px; tests only, no Studio Play proof, no round marked done."
   ],
   "source_hash": "2a174891a03bb47ed8a74383055bf7c2f9f4436fa91e5740556596587b04feac",
-  "content_hash": "720d5d39fffea821c77b7af3d4c4c41de5d342f3f5eec354edb320dce6926689",
+  "content_hash": "6147c7840706dd66a7cd284227aabad80db88ee0f98cfc14268e43adcad7cef4",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ]

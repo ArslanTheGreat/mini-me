@@ -1,0 +1,325 @@
+{
+  "round": 2,
+  "name": "First-minute critical path",
+  "status": "BLOCKED (walked route with normal scripts active not proven; fixes and save done)",
+  "place_id": 102583151469622,
+  "place_version_start": 725,
+  "place_version_saved": 746,
+  "save_ack": {
+    "location": "TeamCreate",
+    "status": "Saved",
+    "version": 746,
+    "message": "Saved to Roblox."
+  },
+  "save_note": "First save_place attempt returned Failed transiently; immediate retry saved version 746. No publish.",
+  "published": false,
+  "published_version": 681,
+  "repo_base": "c8232ac (origin/main at push)",
+  "lock": {
+    "holder": "PARTNER (Buffy)",
+    "since": "2026-12-16 09:36 UTC",
+    "released": true
+  },
+  "fixes": [
+    "ServerGuard.start early in UltimateBoot with idempotent started guard",
+    "ServerGuard HG_SpawnFloor plate matches 16 x 16 SpawnLocation footprint",
+    "BlockyBody restores Left/Right Leg CanCollide and CanQuery after ApplyDescription",
+    "ServerGuard watches first 10 s and restores leg colliders if cleared after dress"
+  ],
+  "real_play_proof": {
+    "captures": [
+      "saved captures\\map-audit-r6-close\\round-02\\round-02-f01.png bytes=333917",
+      "saved captures\\map-audit-r6-close\\round-02\\round-02-f02.png bytes=287636",
+      "saved captures\\map-audit-r6-close\\round-02\\round-02-f03.png bytes=313620"
+    ],
+    "early": [
+      {
+        "parts": 22,
+        "plate": [
+          4000,
+          2,
+          812
+        ],
+        "root": [
+          3998.4921875,
+          5.053068161010742,
+          808.7569580078125
+        ],
+        "t": 16976.89423199999,
+        "hp": 100,
+        "rig": "R6"
+      }
+    ],
+    "steps": {
+      "walk": {
+        "rock": [
+          4006,
+          4,
+          812
+        ],
+        "dist": 0.0864645391702652,
+        "start": [
+          3998.493408203125,
+          5.061807155609131,
+          808.7651977539062
+        ],
+        "hum": {
+          "speed": 18,
+          "platform": false,
+          "hp": 100,
+          "state": "Running"
+        },
+        "endp": [
+          3998.54833984375,
+          5.024200439453125,
+          808.7100219726562
+        ]
+      },
+      "hits": [
+        {
+          "swing": 16988.198412700003,
+          "q": {
+            "prog": "0 of 1",
+            "state": "step",
+            "title": "BREAK THE GLOWING ROCK",
+            "accepted": true
+          },
+          "shards": 0,
+          "spent": false,
+          "hits": 1,
+          "pos": [
+            3998.5078125,
+            5.0546875,
+            808.773681640625
+          ]
+        },
+        {
+          "swing": 16990.310622799996,
+          "q": {
+            "prog": "0 of 1",
+            "state": "step",
+            "title": "BREAK THE GLOWING ROCK",
+            "accepted": true
+          },
+          "shards": 0,
+          "spent": false,
+          "hits": 2,
+          "pos": [
+            3998.4921875,
+            5.0234375,
+            808.7343139648438
+          ]
+        },
+        {
+          "core": [
+            4006,
+            6.099999904632568,
+            814.6000366210938
+          ],
+          "swing": 16991.795939000003,
+          "q": {
+            "prog": "0 of 1",
+            "state": "offer",
+            "title": "TAKE THE CORE",
+            "accepted": false
+          },
+          "shards": 255,
+          "spent": true,
+          "hits": 3,
+          "pos": [
+            3998.515625,
+            5.0546875,
+            808.7734375
+          ]
+        }
+      ],
+      "core": {
+        "core": [
+          4006,
+          6.099999904632568,
+          814.6000366210938
+        ],
+        "prompts": {
+          "TakePrompt": {
+            "enabled": true,
+            "action": "Take core",
+            "maxdist": 12,
+            "key": "Q",
+            "object": "Loose core"
+          }
+        }
+      },
+      "take_call": {
+        "enabled": true,
+        "found": true,
+        "called": true
+      },
+      "after_take": {
+        "q": {
+          "state": "offer",
+          "line": "Hold CUT at the town bench.",
+          "title": "CUT THE CORE",
+          "prog": "0 of 1",
+          "accepted": false
+        },
+        "toast": "Took Tier 1 core (I), 1 cores in the bag",
+        "profileCores": 0,
+        "shards": 255,
+        "coreGone": true,
+        "firstRunDone": false,
+        "tutorialDone": false,
+        "pick": 1
+      },
+      "extra": {
+        "prompts": [
+          {
+            "enabled": true,
+            "action": "Accept quest",
+            "dist": 4.768059253692627,
+            "parent": "Workspace.VillageCavern.Wayfinding.Quest marker",
+            "key": "E",
+            "object": "Quest board"
+          },
+          {
+            "enabled": true,
+            "action": "Accept quest",
+            "dist": 361.50762939453125,
+            "parent": "Workspace.VillageCavern.Wayfinding.Quest post",
+            "key": "E",
+            "object": "Quest board"
+          },
+          {
+            "enabled": true,
+            "action": "Accept quest",
+            "dist": 234.1866455078125,
+            "parent": "Workspace.TownFolk.Person_shopkeeper.HumanoidRootPart",
+            "key": "E",
+            "object": "Marlow"
+          },
+          {
+            "enabled": true,
+            "action": "Accept quest",
+            "dist": 194.82518005371094,
+            "parent": "Workspace.TownFolk.Person_well_keeper.HumanoidRootPart",
+            "key": "E",
+            "object": "Sedge"
+          },
+          {
+            "enabled": true,
+            "action": "Accept quest",
+            "dist": 181.72389221191406,
+            "parent": "Workspace.TownFolk.Person_smith.HumanoidRootPart",
+            "key": "E",
+            "object": "Bram"
+          },
+          {
+            "enabled": false,
+            "action": "Travel",
+            "dist": 24.783838272094727,
+            "parent": "Workspace.HG_TravelDoors.Door_HollowLanterns.Handle_legacy",
+            "key": "E",
+            "object": "HOLLOW LANTERNS"
+          },
+          {
+            "enabled": true,
+            "action": "Travel",
+            "dist": 24.45352554321289,
+            "parent": "Workspace.HG_TravelDoors.Door_HollowLanterns.Rift",
+            "key": "E",
+            "object": "HOLLOW LANTERNS"
+          },
+          {
+            "enabled": false,
+            "action": "Travel",
+            "dist": 24.928464889526367,
+            "parent": "Workspace.HG_TravelDoors.Door_LostMeridian.Handle_legacy",
+            "key": "E",
+            "object": "LOST MERIDIAN"
+          },
+          {
+            "enabled": true,
+            "action": "Travel",
+            "dist": 24.600093841552734,
+            "parent": "Workspace.HG_TravelDoors.Door_LostMeridian.Rift",
+            "key": "E",
+            "object": "LOST MERIDIAN"
+          },
+          {
+            "enabled": true,
+            "action": "Accept quest",
+            "dist": 5.943717956542969,
+            "parent": "Workspace.QuestBoardTap",
+            "key": "E",
+            "object": "Quest board"
+          }
+        ],
+        "path": {
+          "status": "Enum.PathStatus.Success",
+          "count": 33,
+          "drops": [
+            {
+              "dy": -19,
+              "to": [
+                4368,
+                -18,
+                868.5
+              ],
+              "from": [
+                4363,
+                1,
+                868.5
+              ]
+            },
+            {
+              "dy": -14.25,
+              "to": [
+                4335.5,
+                -32.25,
+                897
+              ],
+              "from": [
+                4335.5,
+                -18,
+                889
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "walk": {
+    "normal_scripts_active": "stalled/reverted after 0.09 to 2.8 studs in scripted Humanoid:Move; not claimed as walked route",
+    "all_client_local_scripts_disabled": {
+      "from": [
+        3998.49,
+        5.02,
+        808.73
+      ],
+      "to": [
+        3998.36,
+        3.8,
+        828.0
+      ],
+      "studs": 19.3,
+      "seconds": 2.0,
+      "walkspeed": 18,
+      "disabled_local_scripts": 91
+    }
+  },
+  "findings_fine": {
+    "legacy_handle_prompts": "Enabled=false by design (TravelDoors hides Handle_legacy; Rift prompt Enabled=true)",
+    "accept_quest_still_bar": "prompt Enabled=true (Quest marker 4.9 studs, QuestBoardTap 6.3 studs); default prompt bar not drawn in screen_capture frames",
+    "pathfinding_shortcut": "no production PathfindingService consumer; probe drops dy=-19 to (4368,-18,868.5) onto HG_HoleGrid slabs; physical stairs walkable; no geometry change",
+    "mine_life_combo": "one click = one 20-frame swing; StarterRock needs 3 hits"
+  },
+  "captures_local_only": {
+    "folder": "C:\\Users\\Owner\\Desktop\\HiddenGems-Planning\\captures\\map-audit-r6-close\\round-02\\",
+    "files": [
+      "round-02-f01.png (353077 bytes)",
+      "round-02-f02.png (304048 bytes)",
+      "round-02-f03.png (355928 bytes)",
+      "probe frames round-02-probe-*.png"
+    ]
+  }
+}

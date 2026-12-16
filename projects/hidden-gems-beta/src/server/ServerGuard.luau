@@ -18,6 +18,7 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
 local Guard = {}
+local started = false
 
 local VILLAGE_SPAWN = Vector3.new(4000, 3.5, 812)
 local DEAD_LINE = -60          -- a character below this is out of the world
@@ -102,7 +103,9 @@ function Guard.fixSpawns()
 		if not plate then
 			plate = Instance.new("Part")
 			plate.Name = "HG_SpawnFloor"
-			plate.Size = Vector3.new(12, 1, 12)
+			-- Cover the whole SpawnLocation footprint (16 x 16 by default), not a smaller 12 x 12 pad: a fresh
+			-- spawn can land on the 16 x 16 edge and catch a leg on the pad rim.
+			plate.Size = Vector3.new(math.max(12, good.Size.X), 1, math.max(12, good.Size.Z))
 			plate.Anchored = true
 			plate.CanCollide = true
 			plate.Transparency = 1
@@ -327,6 +330,28 @@ local function fixRig(char)
 	if fixed > 0 then
 		log(string.format("%s: %d leg(s) collide again", char.Name, fixed))
 	end
+	-- Humanoid:ApplyDescription dresses the rig asynchronously and can reset the limb colliders after the first
+	-- repair. Watch the two legs for the first ten seconds and put the colliders back if they get cleared.
+	task.spawn(function()
+		local again = 0
+		for _ = 1, 100 do
+			task.wait(0.1)
+			if not char.Parent then
+				break
+			end
+			for _, name in ipairs({ "Left Leg", "Right Leg" }) do
+				local leg = char:FindFirstChild(name)
+				if leg and leg:IsA("BasePart") and (not leg.CanCollide or not leg.CanQuery) then
+					leg.CanCollide = true
+					leg.CanQuery = true
+					again += 1
+				end
+			end
+		end
+		if again > 0 then
+			log(string.format("%s: leg colliders restored %d time(s) after the dressing", char.Name, again))
+		end
+	end)
 	return h
 end
 
@@ -399,6 +424,10 @@ function Guard.state(player)
 end
 
 function Guard.start()
+	if started then
+		return
+	end
+	started = true
 	Guard.fixSpawns()
 	-- the spawns are fixed once more as each player arrives: a spawn script may have re-enabled one since boot
 	Players.PlayerAdded:Connect(function(player)

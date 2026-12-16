@@ -2,10 +2,16 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-16 07:12 UTC
+HOLDER: none
+SINCE: 2026-12-16 09:36 UTC
 EXPIRES:
 PUBLISHED: BETA saved v718, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v718.
+
+## Release from PARTNER (Buffy), 2026-12-16 10:15 UTC
+Map audit round 2 fixes saved in BETA place 102583151469622 as version **746** (save_place ACK: location TeamCreate, status Saved, version 746, message "Saved to Roblox."; first save attempt failed transiently, retry saved; Team Create may have intermediate versions). Saved once for this pass; published stays version 681, nothing published. Saved edits: UltimateBoot starts ServerGuard early; ServerGuard idempotent start, 16x16 HG_SpawnFloor matching SpawnLocation, 10 s leg-collider watcher; BlockyBody restores leg colliders after dressing. Real Play proof: fresh spawn on plate y~5 healthy R6; legs collide; 3 clicks break StarterRock, shards 255, core TakePrompt enabled, InputHoldBegin/End takes core and quest advances to CUT THE CORE; prompts and pathfinding checks recorded. Round 2 status is BLOCKED for the walked spawn-to-rock route: scripted Humanoid:Move with gameplay LocalScripts active stalled after 0.09-2.8 studs (with all 91 client LocalScripts disabled the same body walked 19.3 studs in 2 s); recorded honestly in round-02 report/evidence/checks.log. Repo text proof committed to origin after the save; local PNG frames are on the owner PC only (not in origin). Lock released.
+
+## Lock from PARTNER (Buffy), 2026-12-16 09:36 UTC
+Lock taken for map audit round 2 on BETA place 102583151469622: start ServerGuard early so the first spawn does not embed in the spawn floor, verify the first-minute route, first seam, core take/count, shop and bag with real Play on the saved place, save once through the gate, update round 2 proof/docs/board and release. Not publishing.
 
 ## Lock from PARTNER (Buffy), 2026-12-16 07:12 UTC
 Lock taken to fix quest prompt gate and Rift door/VaultFloor pathfinding on BETA place 102583151469622, finish round 1 Play proof with screenshots and walked routes, sync main commits through `f8e5442`, save once through the gate, release the lock, update round log and BOARD-BOOFY. Not publishing.

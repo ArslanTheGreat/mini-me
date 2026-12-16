@@ -12,6 +12,14 @@ pcall(function()
 		BlockyBody.start()
 	end
 end)
+-- Spawn readiness before the first character: fix the spawns, level the invisible spawn floor and
+-- start the rig repair now, not after VillageCavern's long chain of waits has finished.
+pcall(function()
+	local ServerGuard = require(folder:WaitForChild("ServerGuard", 30))
+	if type(ServerGuard) == "table" and type(ServerGuard.start) == "function" then
+		ServerGuard.start()
+	end
+end)
 local ok, GirlUltimate = pcall(function()
 	return require(folder:WaitForChild("GirlUltimate", 60))
 end)

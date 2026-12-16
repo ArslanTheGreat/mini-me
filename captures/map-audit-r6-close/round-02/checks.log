@@ -1,0 +1,16 @@
+Round 2 checks (BETA place 102583151469622, base d393dcf)
+- Focused tests on local edits (base before rebase): test_blocky_body.py Ran 7 OK; test_first_two_minutes_audit.py Ran 7 OK (skipped=4); test_map_pass2_round1.py Ran 3 OK.
+- Studio Play proof on unsaved fixed Studio datamodel:
+  - early spawn root=(3999.31,5.01,809.93) plate=[4000,2,812] hp=100 rig=R6; later roots all y~5 inside 16x16 plate.
+  - legs CanCollide true after BlockyBody.dress + ServerGuard watcher.
+  - 3 tool:Activate clicks hits=1,2,3; Spent=true; shards=255; coreGone=true; quest CUT THE CORE.
+  - TakePrompt Enabled=true action=Take core key=Q maxdist=12; InputHoldBegin/End found=true called=true.
+  - prompt states: Quest marker true 4.9, QuestBoardTap true 6.3; Hollow Rift true 24.0 / legacy false 24.8; Lost Rift true 23.5 / legacy false 24.8.
+  - pathfinding spawn->Timber Success 33 waypoints; drop dy=-19 at (4368,-18,868.5).
+  - walk test with gameplay LocalScripts active: 0.09–2.8 studs then pulled back (BLOCKED, not claimed as walked route).
+  - walk test with all 91 client LocalScripts disabled: 19.3 studs in 2 s (z 808.73 -> 828.00), WalkSpeed 18.
+- save_place: first attempt Failed transiently; retry ACK {"location":"TeamCreate","status":"Saved","version":746,"message":"Saved to Roblox."}. Published: false (stays 681).
+- Captures local disk only: C:\Users\Owner\Desktop\HiddenGems-Planning\captures\map-audit-r6-close\round-02\ (round-02-f01.png 353077, round-02-f02.png 304048, round-02-f03.png 355928).
+- Gate checks on rebased origin main recorded below after running.
+- Gate on rebased base d393dcf: maintain.py --ack-source --tests 1770 exit 0; --write --tests 1770 exit 0 (mirrored 1770 tests); --check --tests 1770 exit 0 ("1770 tests; progress feed, docs and links are consistent"); day_page.py --check exit 0 ("DAY PAGE OK - every place row matches its newest SAVE ACK"); queue_check.py exit 0 (4 queues, QUEUE OK); tools/truth_check.py exit 0 (TRUTH OK, drift 0, place-only recorded 7).
+- Final origin gate on base c8232ac: maintain.py --ack-source/--write/--check --tests 1773 exit 0; day_page.py --check exit 0; queue_check.py exit 0; tools/truth_check.py exit 0.
