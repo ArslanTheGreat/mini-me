@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 2 ROUND 08
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass2_round08.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round08  # before fix
+F
+======================================================================
+FAIL: test_pending_fit_returns_when_already_fitted (scripts.test.test_pickaxe_pass2_round08.PickaxePass2Round08Test.test_pending_fit_returns_when_already_fitted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass2_round08.py", line 15, in test_pending_fit_returns_when_already_fitted
+    self.assertIn("pendingFit[tool] = nil\n\t\t\t\tif fitDone[tool] then\n\t\t\t\t\treturn\n\t\t\t\tend", cb)
+AssertionError: 'pendingFit[tool] = nil\n\t\t\t\tif fitDone[tool] then\n\t\t\t\t\treturn\n\t\t\t\tend' not found in 'task.delay(0.5, function()\n\t\t\t\tpendingFit[tool] = nil\n\t\t\t\tif tool.Parent == char and char.Parent and player.Character == char then\n\t\t\t\t\tfit(tool)\n\t\t\t\t\tPickaxeSwing.attach(tool, char)\n\t\t\t\t\tPickaxeSwing.idle(char)\n\t\t\t\tend\n\t\t\tend)\n\t\tend\n\t\tprint(string.format("[Pick] tier %d in hand: %s, tools in character %d", tierNow(), tool.Name, tools))\n\telse\n\t\tprint(string.format("[Pick] no pickaxe tool in the character yet, tools in character %d", tools))\n\tend\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round08 scripts.test.test_pickaxe_assets scripts.test.test_pickaxe_combo  # after fix
+...............................................
+----------------------------------------------------------------------
+Ran 47 tests in 0.026s
+
+OK
+EXIT=0

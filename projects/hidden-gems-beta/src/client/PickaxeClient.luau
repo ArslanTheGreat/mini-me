@@ -179,6 +179,9 @@ local function refresh()
 			pendingFit[tool] = true
 			task.delay(0.5, function()
 				pendingFit[tool] = nil
+				if fitDone[tool] then
+					return
+				end
 				if tool.Parent == char and char.Parent and player.Character == char then
 					fit(tool)
 					PickaxeSwing.attach(tool, char)
