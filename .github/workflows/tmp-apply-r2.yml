@@ -1,0 +1,38 @@
+name: tmp-apply-r2
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-apply-r2.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply round 2 patch and clean temp files
+        run: |
+          python3 - <<'PY'
+          import base64, zlib, subprocess, pathlib
+          import glob
+          chunks = sorted(glob.glob('.github/tmp-r2-s*'))
+          data = ''.join(pathlib.Path(p).read_text().strip() for p in chunks)
+          patch = zlib.decompress(base64.b64decode(data))
+          pathlib.Path('/tmp/r2.patch').write_bytes(patch)
+          subprocess.check_call(['git', 'apply', '--index', '/tmp/r2.patch'])
+          subprocess.check_call(['git', 'config', 'user.email', 'actions@github.com'])
+          subprocess.check_call(['git', 'config', 'user.name', 'github-actions'])
+          subprocess.check_call(['git', 'add', '--', 'SAVE-LOCK.md', 'docs/MAP-AUDIT-R6-CLOSE.md', 'projects/hidden-gems/progress.json', 'projects/hidden-gems-beta/src/server/BlockyBody.luau', 'projects/hidden-gems-beta/src/server/ServerGuard.luau', 'projects/hidden-gems-beta/src/server/UltimateBoot.luau', 'captures/map-audit-r6-close/round-02/report.md', 'captures/map-audit-r6-close/round-02/evidence.json', 'captures/map-audit-r6-close/round-02/checks.log'])
+          files = ['.github/workflows/tmp-apply-r2.yml'] + sorted(glob.glob('.github/tmp-r2-s*'))
+          subprocess.check_call(['git', 'rm', '-q'] + files)
+          subprocess.check_call(['git', 'commit', '-m', 'Map audit round 2: fresh spawn, first rock and core take on v746'])
+          for attempt in range(4):
+              r = subprocess.call(['git', 'push', 'origin', 'HEAD:main'])
+              if r == 0:
+                  break
+              subprocess.call(['git', 'pull', '--rebase', 'origin', 'main'])
+          else:
+              raise SystemExit('push failed')
+          PY
