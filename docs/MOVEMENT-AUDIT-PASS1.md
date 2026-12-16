@@ -51,6 +51,8 @@ This audit follows the repo truth and does not change the locked lean numbers to
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Round 14** - MOVE-POSE eight-direction notes match the module. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_movement_pass1_round14.py`. Proof: `captures/movement-audit-pass1/round-14/`.
+
 - **Round 13** - Read direction bank in MovePose.step. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_movement_pass1_round13.py`. Proof: `captures/movement-audit-pass1/round-13/`.
 
 - **Round 12** - Walk/run clip state hysteresis. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_movement_pass1_round12.py`. Proof: `captures/movement-audit-pass1/round-12/`.

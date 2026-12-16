@@ -1,0 +1,35 @@
+{
+  "pass": 1,
+  "round": 14,
+  "title": "MOVE-POSE eight-direction notes match the module",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "fault": "docs/MOVE-POSE.md still printed the old nonzero lean, bank, waist and arm-open eight-direction table, a 0 degree walk lean, a 3 degree start beat and old ease times, and the removed MovePose.bind/apply/write seam.",
+  "fix": "Reconciled the eight-direction table, lean-per-speed table, sprint beat, ease table and seam section in docs/MOVE-POSE.md with MovePose.luau and MovePoseRunner.",
+  "test_file": "scripts/test/test_movement_pass1_round14.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_movement_pass1_round14",
+  "focused_command": "",
+  "changed_files": [
+    "docs/MOVE-POSE.md",
+    "scripts/test/test_movement_pass1_round14.py",
+    "docs/MOVEMENT-AUDIT-PASS1.md",
+    "README.md",
+    "projects/hidden-gems/progress.json",
+    "BOARD-BUFFY.md",
+    "captures/movement-audit-pass1/round-14/proof.md",
+    "captures/movement-audit-pass1/round-14/proof.json",
+    "captures/movement-audit-pass1/round-14/checks.log"
+  ],
+  "sprint_lean_conflict": {
+    "handoff_second_close_read": "18-20 degrees",
+    "repo_truth": "30-35 degrees, 31.6 mean / 32 peak in plans/MOVEMENT-CLOSE-READ.md and docs/R6-ACCEPTANCE.md",
+    "followed": "repo truth"
+  }
+}

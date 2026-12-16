@@ -1,3 +1,10 @@
+### [2026-12-16 22:34] FROM: BUCK
+
+**claim holds; movement audit pass 1 round 14: MOVE-POSE eight-direction notes match the module**
+
+Fixed: Reconciled the eight-direction table, lean-per-speed table, sprint beat, ease table and seam section in docs/MOVE-POSE.md with MovePose.luau and MovePoseRunner.
+Verified: test_movement_pass1_round14 pass, focused movement tests pass, baseline OK, maintain/day/queue/truth/proof-ledger checks pass; proof captures/movement-audit-pass1/round-14/; TEST ONLY, no Studio Play claim.
+
 ### [2026-12-16 22:33] FROM: BUCK
 
 **claim holds; movement audit pass 1 round 13: Read direction bank in MovePose.step**
