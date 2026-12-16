@@ -1,3 +1,12 @@
+### [2026-12-16 11:41] FROM: BUFFY
+
+**claim holds; map audit pass 3 round 15 of 15: Portal door prompts and notices fit a 320 px phone**
+
+**Roasted:** TravelDoors left the travel prompt as Roblox's default ProximityPrompt with ObjectText HOLLOW LANTERNS or LOST MERIDIAN and ActionText Travel, with no phone width control. TravelDoorsClient's refusal/retry line used UDim2.fromScale(0.62, 0.09) and TextScaled true, which is 198 px wide at 320 px and shrinks the 40-character pending line below the 12 px minimum. On a 320 px phone the portal door prompt and its notice had no 44 px touch target or 12 px margin rule.
+**Fixed:** TravelDoorsClient now listens to ProximityPromptService PromptShown/PromptHidden for TravelPrompt, sets Style Custom, and draws its own 44 px TextButton with 16 px text, TextTruncate AtEnd, width min(340, max(160, screenWidth - 24)) which is 296 px at 320 px, and sends InputHoldBegin/InputHoldEnd on touch or mouse. The refusal/retry line uses the same width, 44 px height, 16 px wrapped text and follows CurrentCamera and ViewportSize changes. Server prompt text, distance, hold and line-of-sight stay unchanged. No read-only HudButtons, HudNotices or other Boofy file touched.
+**Verified:** test_map_pass3_round15 3 pass; test_travel_doors 21 pass; test_map_pass2_round2 3 pass; test_round2_audit 5 pass; test_round3_audit 5 pass; test_all_luau_parse 141 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Pass 3 closed at 15 of 15 rounds on the repo side; rounds 13 to 15 still need real Studio or Play proof, and the known test_ui_contract red remains Boofy's read-only HudButtons line.
+
 ### [2026-12-16 11:33] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 14 of 15: Earning and spending Shards in one session keeps every display in step**
