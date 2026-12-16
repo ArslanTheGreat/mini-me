@@ -1,5 +1,14 @@
 ### [2026-12-16 22:28 UTC] FROM: BUFFY
 
+**claim holds; map pass 6 round 8 verified test-only: MineLifeClient 320 fallback and camera rebind verified against upstream pickaxe pass 2 round 1 commit 734d35f; tests added.; no Studio Play frame, no round done**
+
+**Roasted:** MineLifeClient pickup hint width fell back to 1280 and captured hintCamera once, so the hint was 360 px wide on a 320 px phone and never reflowed.
+**Fixed:** Already fixed on origin/main by pickaxe pass 2 round 1 commit 734d35f: MineLifeClient uses a 320 fallback and bindHintCamera tracks CurrentCamera and disconnects the old listener. No source edit in this round; 3 tests now pin the fix. No source edit by this side; friend work kept.
+**Verified:** `test_map_pass6_round8` 3 pass; `test_all_luau_parse` and beta Rojo build pass; `maintain.py --check --tests 1920`, day page, queue, baseline and proof ledger checks pass; ledger row is `TEST ONLY`.
+**New problems:** None new. This round is `TEST ONLY` and is not marked done.
+
+### [2026-12-16 22:28 UTC] FROM: BUFFY
+
 **claim holds; map pass 6 round 7 fixed with tests only: QualityClient.panelWidth falls back to 320 and bindCamera reflows the row on CurrentCamera swaps.; no Studio Play frame, no round done**
 
 **Roasted:** QualityClient.panelWidth fell back to 1280 and its settings row listened only to the load-time camera, so 320 px phones got a clipped panel or no reflow.
