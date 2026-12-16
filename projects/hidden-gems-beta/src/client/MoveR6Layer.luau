@@ -1,6 +1,6 @@
 --!nonstrict
 -- StarterPlayerScripts/BetaClient/MoveR6Layer
--- ROUND 6 of the R6 movement cycle on the confirmed R6 rig.
+-- ROUND 7 of the R6 movement cycle on the confirmed R6 rig.
 -- The stock Animate LocalScript keeps playing the stock walk clip (180426354); this module only adds
 -- C0 rotations on top of the captured rest C0. It never writes Transform and never plays or stops a clip,
 -- so the walk and run stay live the whole time. Runs at Character + 9: after MoveFeel (+1), before
@@ -29,6 +29,11 @@
 -- holds a carry pitch where the handle stands upright above the fist, swings a smaller amount with the
 -- stride (opposite phase), and opens out to the right, so the handle and head stay right of the chest,
 -- head up, the whole stride. The left arm keeps the full round 4 swing and the legs keep the clip.
+-- Round 7 fault (round 6 Play): the chest twist yawed the single R6 torso block, so the hip sockets
+-- swung fore and aft with it and the centre split fell to 1.64 (walk) / 1.56 (sprint) against the 1.70
+-- baseline. Fix: the hips carry the twist. Each hip C0 shifts its socket back toward the un-twisted
+-- position by carry * the twist shift of (+-1, -1, 0), so the legs stay on the travel line while the
+-- chest twist is kept at full round 3 strength.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -41,7 +46,7 @@ MoveR6Layer.RENDER_NAME = "HG_MoveR6Layer"
 MoveR6Layer.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 9
 MoveR6Layer.RENDER_WRITER = "R6 RootJoint/hip/shoulder C0 offsets after Animator"
 
-MoveR6Layer.ROUND = 6
+MoveR6Layer.ROUND = 7
 
 -- Angles in degrees, times in seconds. enter = 0.25 s to the lean (90% at 0.25 s), leave = 0.30 s settle.
 MoveR6Layer.LEAN = {
@@ -69,6 +74,9 @@ MoveR6Layer.ROTATE = {
 	pelvis = 0.5, -- hips counter-rotate by half the chest twist, the other way
 	bank = { max = 8.0, ref = 200.0, ease = 0.12 },
 	twistPeak = 55.0, -- clip hip swing degrees that counts as full stride
+	-- Round 7: share of the chest twist's hip-socket fore-aft shift the hip C0s give back (socket
+	-- carry), so the centre split stays at the 1.70 baseline walk number with the twist kept.
+	carry = { walk = 0.50, sprint = 0.85 },
 }
 
 local LEAN = MoveR6Layer.LEAN
@@ -222,6 +230,12 @@ end
 local function pivotAngles(base, rx: number, ry: number, rz: number)
 	local pivot = base.Position
 	return CFrame.new(pivot) * CFrame.Angles(rx, ry, rz) * CFrame.new(-pivot) * base
+end
+
+-- Rotate a captured base C0 about its own joint pivot and move the joint pivot by shift (torso frame).
+local function pivotShifted(base, shift: Vector3, rx: number, ry: number, rz: number)
+	local pivot = base.Position + shift
+	return CFrame.new(pivot) * CFrame.Angles(rx, ry, rz) * CFrame.new(-base.Position) * base
 end
 
 -- Read-only: how far a limb hangs pitched from the torso this frame, in degrees, read off the rendered R6
@@ -473,14 +487,21 @@ local function frame(dt: number)
 		restore(state, "root")
 	end
 
-	if extraLeft ~= 0 or outLeft ~= 0 or hipYaw ~= 0 then
-		hips.leftHip.C0 = pivotAngles(state.baseC0.leftHip, math.rad(extraLeft), hipYawRad, -math.rad(outLeft))
+	-- Round 7: the hips carry the twist. The root twist moves the hip sockets (+-1, -1, 0) fore-aft by
+	-- -+sin(twist); each hip C0 moves its socket back toward the un-twisted spot by carry * that shift
+	-- (turn the socket by the opposite of carry * twist), so the legs stay on the travel line.
+	local carry = ROTATE.carry.walk + (ROTATE.carry.sprint - ROTATE.carry.walk) * runBlend
+	local carryCF = CFrame.Angles(0, -twistRad * carry, 0)
+	local leftShift = (carryCF * state.baseC0.leftHip.Position) - state.baseC0.leftHip.Position
+	local rightShift = (carryCF * state.baseC0.rightHip.Position) - state.baseC0.rightHip.Position
+	if extraLeft ~= 0 or outLeft ~= 0 or hipYaw ~= 0 or state.twist ~= 0 then
+		hips.leftHip.C0 = pivotShifted(state.baseC0.leftHip, leftShift, math.rad(extraLeft), hipYawRad, -math.rad(outLeft))
 		state.wrote.leftHip = true
 	elseif state.wrote.leftHip then
 		restore(state, "leftHip")
 	end
-	if extraRight ~= 0 or outRight ~= 0 or hipYaw ~= 0 then
-		hips.rightHip.C0 = pivotAngles(state.baseC0.rightHip, math.rad(extraRight), hipYawRad, math.rad(outRight))
+	if extraRight ~= 0 or outRight ~= 0 or hipYaw ~= 0 or state.twist ~= 0 then
+		hips.rightHip.C0 = pivotShifted(state.baseC0.rightHip, rightShift, math.rad(extraRight), hipYawRad, math.rad(outRight))
 		state.wrote.rightHip = true
 	elseif state.wrote.rightHip then
 		restore(state, "rightHip")
@@ -575,8 +596,8 @@ print(string.format("[MoveR6] round %d ready: lean walk %.1f sprint %.1f, enter 
 	MoveR6Layer.ROUND, LEAN.walk, LEAN.sprint, LEAN.enter, LEAN.leave,
 	STRIDE.walk.reach, STRIDE.walk.kick, STRIDE.walk.out,
 	STRIDE.sprint.reach, STRIDE.sprint.kick, STRIDE.sprint.out, 9))
-print(string.format("[MoveR6] round %d rotate: twist walk %.1f sprint %.1f, pelvis counter %.2f, bank %.1f deg at %.0f deg/s",
-	MoveR6Layer.ROUND, ROTATE.twist.walk, ROTATE.twist.sprint, ROTATE.pelvis, ROTATE.bank.max, ROTATE.bank.ref))
+print(string.format("[MoveR6] round %d rotate: twist walk %.1f sprint %.1f, pelvis counter %.2f, hip socket carry walk %.2f sprint %.2f, bank %.1f deg at %.0f deg/s",
+	MoveR6Layer.ROUND, ROTATE.twist.walk, ROTATE.twist.sprint, ROTATE.pelvis, ROTATE.carry.walk, ROTATE.carry.sprint, ROTATE.bank.max, ROTATE.bank.ref))
 print(string.format("[MoveR6] round %d arms: gain walk %.2f sprint %.2f, out walk %.1f sprint %.1f",
 	MoveR6Layer.ROUND, ARMS.gain.walk, ARMS.gain.sprint, ARMS.out.walk, ARMS.out.sprint))
 print(string.format("[MoveR6] round %d momentum: firstStep %.2f, spring k %.0f c %.1f, settle %.2f s, runBlend %.2f s",
