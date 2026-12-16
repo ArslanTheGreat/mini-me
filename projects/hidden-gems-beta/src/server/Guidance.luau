@@ -60,7 +60,7 @@ local STEPS = {
 	{
 		key = "five_seams",
 		title = "BREAK FIVE SEAMS",
-		line = "Break one real seam with it.",
+		line = "Break five real seams with it.",
 		goal = 5,
 		reward = 15,
 		beam = "mine",
@@ -144,6 +144,7 @@ local function record(player: Player)
 		accepted = true, -- the first step is already waiting at the spawn
 		awarded = {},
 		breaks = 0,
+		stepBreaks = 0,
 		taken = 0,
 		cut = 0,
 		bought = false,
@@ -239,8 +240,10 @@ local function haveOf(s, step): number
 		return math.min(s.taken, step.goal)
 	elseif step.key == "cut_core" then
 		return math.min(s.cut, step.goal)
-	elseif step.key == "first_seam" or step.key == "five_seams" then
+	elseif step.key == "first_seam" then
 		return math.min(s.breaks, step.goal)
+	elseif step.key == "five_seams" then
+		return math.min(s.stepBreaks or 0, step.goal)
 	elseif step.key == "buy_pick" then
 		return math.min(if s.bought then 1 else 0, step.goal)
 	elseif step.key == "dark_tier" then
@@ -390,6 +393,9 @@ local function advance(player: Player)
 		award(player, s, s.step)
 		print("[Guide] " .. player.Name .. " finished step " .. s.step .. " " .. step.key .. " | " .. reportLine(player))
 		s.step += 1
+		if s.step <= #STEPS and STEPS[s.step].key == "five_seams" then
+			s.stepBreaks = 0
+		end
 		if s.step > #STEPS then
 			print("[Guide] " .. player.Name .. " finished the opening chain | " .. reportLine(player))
 			break
@@ -428,6 +434,10 @@ function Guidance.seamBroke(player: Player, tier: string)
 	end
 	if s.step > #STEPS then
 		slot.have += 1
+	end
+	local step = STEPS[s.step]
+	if step and step.key == "five_seams" then
+		s.stepBreaks = (s.stepBreaks or 0) + 1
 	end
 	advance(player)
 end

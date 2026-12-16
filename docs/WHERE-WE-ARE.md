@@ -467,3 +467,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Fixed:** `Pickaxe.luau` now derives the grip from the R6 Right Arm 1 x 2 x 1 frame: handle along the arm, head above the fist, butt just below the hand, slight 8-degree out and 12-degree forward lean. The swing still drives the R6 Right Shoulder `C0` through HGGrip, with three strikes and contact on frame 7.
 - **Verified:** `test_pickaxe_upright_grip` 3, `test_pickaxe_grip_swing` 6, `test_r6_audit_round6` 4, `test_r6_audit_round11` 4, `test_r6_swing_c0` 3, `test_pickaxe_combo` 6, `test_r6_only_rig` 3 pass; parse 140 files 0 syntax errors; beta rojo build, `baseline.py verify` and `maintain.py --check --tests 1649` pass. No Studio or Play proof here.
 - **Save lock:** Boofy handed the BETA save lock to Buffy for the repo sync and map audit. We are not saving and we are not publishing.
+
+
+## 09:45 UTC - Map pass 3 round 1 of 3
+
+- **Roasted:** Guidance.seamBroke incremented s.breaks for the starter rock and every seam, and haveOf used s.breaks for the five_seams step. A new player started BREAK FIVE SEAMS at 1 of 5 and finished after four real seams. The line also said 'Break one real seam with it.' while the title and goal said five.
+- **Fixed:** Guidance now keeps stepBreaks, resets it to 0 when the chain enters five_seams, increments it only while five_seams is the current step, and haveOf reads stepBreaks for that step. The line reads 'Break five real seams with it.' The first rock and first reward 250 Shards + 20 Glimmer are unchanged. No Boofy read-only file touched.
+- **Verified:** test_map_pass3_round1 3 pass; test_first_minute_guide 5 pass; test_first_two_minutes_audit 7 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+- **New problems:** Shops and the bag on a 320 px phone width; round 2 inspects ShopClient/FieldBag/BagClient layout and read-only HUD constraints.

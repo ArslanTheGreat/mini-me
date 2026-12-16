@@ -130,7 +130,7 @@ class GuideSourceTest(unittest.TestCase):
             "Tap TAKE on the floating core.",
             "Hold CUT at the town bench.",
             "Buy the Stone Pickaxe in SHOP.",
-            "Break one real seam with it.",
+            "Break five real seams with it.",
         ):
             self.assertIn(line, self.guidance)
         self.assertIn('title = "TAKE THE CORE"', self.guidance)

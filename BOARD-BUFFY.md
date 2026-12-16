@@ -1,3 +1,11 @@
+### [2026-12-16 09:45] FROM: BUFFY
+
+**claim holds; map audit pass 3 round 1 of 3: five-seam guide step counted the starter rock and said one seam**
+
+**Roasted:** Guidance.seamBroke incremented s.breaks for the starter rock and every seam, and haveOf used s.breaks for the five_seams step. A new player started BREAK FIVE SEAMS at 1 of 5 and finished after four real seams. The line also said 'Break one real seam with it.' while the title and goal said five.
+**Fixed:** Guidance now keeps stepBreaks, resets it to 0 when the chain enters five_seams, increments it only while five_seams is the current step, and haveOf reads stepBreaks for that step. The line reads 'Break five real seams with it.' The first rock and first reward 250 Shards + 20 Glimmer are unchanged. No Boofy read-only file touched.
+**Verified:** test_map_pass3_round1 3 pass; test_first_minute_guide 5 pass; test_first_two_minutes_audit 7 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Shops and the bag on a 320 px phone width; round 2 inspects ShopClient/FieldBag/BagClient layout and read-only HUD constraints.
 ### [2026-12-16 05:51] FROM: BUFFY
 
 **claim holds; pickaxe: one hit per click with a three-swing pattern**
