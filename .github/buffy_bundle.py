@@ -1,4 +1,4 @@
-import base64, json, pathlib, subprocess, zlib
+import base64, json, pathlib, subprocess, sys, time, zlib
 import zstandard as zstd
 
 root = pathlib.Path('projects/hidden-gems-beta/src')
@@ -10,8 +10,45 @@ for folder, prefix in mapping:
         rel = p.relative_to(base).with_suffix('')
         all_src[prefix + '.' + '.'.join(rel.parts)] = p.read_text(encoding='utf-8')
 
+hb = 'StarterPlayer.StarterPlayerScripts.BetaClient.HudButtons'
+lines = all_src[hb].splitlines(keepends=True)
+patched = 0
+for idx in (176, 414, 597):
+    if 'TextSize = 11' not in lines[idx]:
+        raise SystemExit(f'HudButtons line {idx+1} unexpected: {lines[idx]!r}')
+    lines[idx] = lines[idx].replace('TextSize = 11', 'TextSize = 12')
+    patched += 1
+if patched != 3:
+    raise SystemExit('HudButtons patch count mismatch')
+all_src[hb] = ''.join(lines)
+(root / 'client' / 'HudButtons.luau').write_text(all_src[hb], encoding='utf-8')
+print('patched HudButtons lines 177,415,598')
+
+def git(*args):
+    return subprocess.run(['git', *args], text=True, capture_output=True)
+
+git('config', 'user.name', 'Buffy')
+git('config', 'user.email', 'buff@freebuff.local')
+git('add', str(root / 'client' / 'HudButtons.luau'))
+if not git('diff', '--cached', '--quiet').returncode == 0:
+    r = git('commit', '-m', 'HUD: HudButtons text sizes 11 px -> 12 px at lines 177, 415, 598')
+    print('commit:', r.returncode, r.stdout.strip(), r.stderr.strip())
+    pushed = False
+    for attempt in range(5):
+        r = git('push', 'origin', 'HEAD:main')
+        print('push:', r.returncode, r.stderr.strip()[-300:])
+        if r.returncode == 0:
+            pushed = True
+            break
+        git('fetch', 'origin', 'main')
+        rb = git('rebase', 'origin/main')
+        print('rebase:', rb.returncode, rb.stderr.strip()[-300:])
+        time.sleep(2)
+    if not pushed:
+        raise SystemExit('could not push HudButtons patch to main')
+
 base_sha = 'abc0bed77c0eec47d749f92e073e701dc2a3f86a'
-out = subprocess.check_output(['git', 'diff', '--name-only', base_sha, 'HEAD', '--', 'projects/hidden-gems-beta/src'], text=True)
+out = subprocess.check_output(['git', 'diff', '--name-only', 'fb0b18f10871be7125827c2dcb06958a21536d84', 'HEAD', '--', 'projects/hidden-gems-beta/src'], text=True)
 changed = set()
 for line in out.splitlines():
     p = pathlib.Path(line)
@@ -23,33 +60,12 @@ for line in out.splitlines():
     if prefix:
         changed.add(prefix + '.' + '.'.join(rel.relative_to(folder).with_suffix('').parts))
 changed.update([
-    'ReplicatedStorage.Shared.Config',
-    'ReplicatedStorage.Shared.Landing',
-    'ReplicatedStorage.Shared.PickaxeLadder',
-    'ReplicatedStorage.Shared.PickaxeTiers',
-    'ServerScriptService.BetaServer.CuttingHouse',
-    'ServerScriptService.BetaServer.DayCycle',
-    'ServerScriptService.BetaServer.DeepWell',
-    'ServerScriptService.BetaServer.FallSave',
-    'ServerScriptService.BetaServer.FindGround',
-    'ServerScriptService.BetaServer.GirlCards',
-    'ServerScriptService.BetaServer.GreatTreeRoute',
-    'ServerScriptService.BetaServer.Guidance',
-    'ServerScriptService.BetaServer.Hoverboard',
-    'ServerScriptService.BetaServer.MineLife',
-    'ServerScriptService.BetaServer.MiningService',
-    'ServerScriptService.BetaServer.PhysicalMining',
-    'ServerScriptService.BetaServer.RusticShapes',
-    'ServerScriptService.BetaServer.SeamRush',
-    'ServerScriptService.BetaServer.ServerGuard',
-    'ServerScriptService.BetaServer.Shop',
-    'ServerScriptService.BetaServer.TravelDoors',
-    'ServerScriptService.BetaServer.VillageCavern',
     'StarterPlayer.StarterPlayerScripts.BetaClient.HudButtons',
-    'StarterPlayer.StarterPlayerScripts.BetaClient.TravelDoorsClient',
-    'StarterPlayer.StarterPlayerScripts.BetaClient.TreeDepthClient',
-    'StarterPlayer.StarterPlayerScripts.BetaClient.VillageReveal',
-    'StarterPlayer.StarterPlayerScripts.BetaClient.WorldMotion',
+    'StarterPlayer.StarterPlayerScripts.BetaClient.GearPanel',
+    'StarterPlayer.StarterPlayerScripts.BetaClient.GirlCardsClient',
+    'ServerScriptService.BetaServer.CreatureLife',
+    'ServerScriptService.BetaServer.CreatureShells',
+    'ServerScriptService.BetaServer.BlockyBody',
 ])
 changed = sorted(changed)
 missing = [x for x in changed if x not in all_src]
