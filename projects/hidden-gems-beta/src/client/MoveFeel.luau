@@ -74,7 +74,10 @@ local function forgetCharacter()
 end
 
 clear(player.Character)
-player.CharacterAdded:Connect(clear)
+player.CharacterAdded:Connect(function(character)
+	forgetCharacter()
+	clear(character)
+end)
 player.CharacterRemoving:Connect(function(character)
 	if armState.character == character then
 		forgetCharacter()
@@ -136,6 +139,10 @@ local function armFrame(dt)
 		if armState.character then
 			forgetCharacter()
 		end
+		return
+	end
+	if humanoid.Health <= 0 then
+		forgetCharacter()
 		return
 	end
 	if armState.character ~= character then
