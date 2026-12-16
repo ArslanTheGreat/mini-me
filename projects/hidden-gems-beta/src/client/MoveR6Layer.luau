@@ -1,6 +1,6 @@
 --!nonstrict
 -- StarterPlayerScripts/BetaClient/MoveR6Layer
--- ROUND 7 of the R6 movement cycle on the confirmed R6 rig.
+-- ROUND 8 of the R6 movement cycle on the confirmed R6 rig.
 -- The stock Animate LocalScript keeps playing the stock walk clip (180426354); this module only adds
 -- C0 rotations on top of the captured rest C0. It never writes Transform and never plays or stops a clip,
 -- so the walk and run stay live the whole time. Runs at Character + 9: after MoveFeel (+1), before
@@ -34,6 +34,10 @@
 -- baseline. Fix: the hips carry the twist. Each hip C0 shifts its socket back toward the un-twisted
 -- position by carry * the twist shift of (+-1, -1, 0), so the legs stay on the travel line while the
 -- chest twist is kept at full round 3 strength.
+-- Round 8 fault (round 7 Play): the head rode the chest, so while the chest twisted +-7 (walk) / +-13
+-- (sprint) and the body leaned 5 / 15 the head leaned with it (6.7 / 16.7 deg) and turned with the
+-- chest (twist -5.2..6.0 walk, -10.7..9.2 sprint). Fix: neck C0 counter-rotation gives back the body
+-- lean (share), the chest twist and the bank, so the head stays level and looks ahead.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -46,7 +50,7 @@ MoveR6Layer.RENDER_NAME = "HG_MoveR6Layer"
 MoveR6Layer.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 9
 MoveR6Layer.RENDER_WRITER = "R6 RootJoint/hip/shoulder C0 offsets after Animator"
 
-MoveR6Layer.ROUND = 7
+MoveR6Layer.ROUND = 8
 
 -- Angles in degrees, times in seconds. enter = 0.25 s to the lean (90% at 0.25 s), leave = 0.30 s settle.
 MoveR6Layer.LEAN = {
@@ -110,6 +114,17 @@ MoveR6Layer.TOOL = {
 }
 
 local TOOL = MoveR6Layer.TOOL
+
+-- Round 8: head counter-motion on Neck C0. lean / twist / bank = shares of the body lean, chest
+-- twist and turn bank the neck gives back (1 = fully level / looking ahead; lean 0.90 keeps a small
+-- forward nod).
+MoveR6Layer.HEAD = {
+	lean = 0.90,
+	twist = 1.00,
+	bank = 1.00,
+}
+
+local HEAD = MoveR6Layer.HEAD
 
 -- Round 5: momentum envelope. firstStep = share of full stride on the first step; spring = underdamped
 -- spring (stiffness k, damping c) that builds the power, lets the full stride extend ~4% past, then
@@ -327,6 +342,7 @@ local function frame(dt: number)
 		restore(state, "rightHip")
 		restore(state, "leftShoulder")
 		restore(state, "rightShoulder")
+		restore(state, "neck")
 		state.lean = 0
 		state.extraLeft = 0
 		state.extraRight = 0
@@ -507,6 +523,23 @@ local function frame(dt: number)
 		restore(state, "rightHip")
 	end
 
+	-- Round 8: head counter-motion. Neck C0 gives back the body lean, chest twist and bank
+	-- (torso world = Rx(-lean) * Ry(twist) * Rz(-bank), so the neck turns by its inverse): the head
+	-- stays level and looks ahead while the chest twists and the body leans.
+	if hips.neck and state.baseC0.neck then
+		local headLean = state.lean * HEAD.lean
+		local headTwist = state.twist * HEAD.twist
+		local headBank = state.bank * HEAD.bank
+		if math.abs(headLean) > 0.05 or math.abs(headTwist) > 0.05 or math.abs(headBank) > 0.05 then
+			local counter = CFrame.Angles(0, 0, math.rad(headBank)) * CFrame.Angles(0, -math.rad(headTwist), 0) * CFrame.Angles(math.rad(headLean), 0, 0)
+			local pivot = state.baseC0.neck.Position
+			hips.neck.C0 = CFrame.new(pivot) * counter * CFrame.new(-pivot) * state.baseC0.neck
+			state.wrote.neck = true
+		elseif state.wrote.neck then
+			restore(state, "neck")
+		end
+	end
+
 	-- Round 4: both arms swing together. The stock shoulder swing is read off the posed left arm; the
 	-- right arm mirrors it, and its C0 takes out the tool hold pin with a one-step closed-loop correction.
 	local armExtraLeft, armExtraRight = 0, 0
@@ -604,5 +637,7 @@ print(string.format("[MoveR6] round %d momentum: firstStep %.2f, spring k %.0f c
 	MoveR6Layer.ROUND, MOM.firstStep, MOM.spring.k, MOM.spring.c, MOM.settle, MOM.runBlend))
 print(string.format("[MoveR6] round %d tool hold (right arm): carry walk %.1f sprint %.1f, swing %.1f/%.1f, yaw %.1f/%.1f",
 	MoveR6Layer.ROUND, TOOL.carry.walk, TOOL.carry.sprint, TOOL.swing.walk, TOOL.swing.sprint, TOOL.yaw.walk, TOOL.yaw.sprint))
+print(string.format("[MoveR6] round %d head counter: lean share %.2f, twist %.2f, bank %.2f",
+	MoveR6Layer.ROUND, HEAD.lean, HEAD.twist, HEAD.bank))
 
 return MoveR6Layer
