@@ -12,6 +12,7 @@ local RunService = game:GetService("RunService")
 
 local player = Players.LocalPlayer
 local HudLayout = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("HudLayout"))
+local CloseButton = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CloseButton"))
 local CardArt = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CardArt"))
 local Roster = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Roster"))
 -- Pass 127: the server may start after this client, so wait with a timeout and keep asking. A single failed
@@ -150,7 +151,8 @@ local pageTitle = Instance.new("TextLabel")
 pageTitle.BackgroundTransparency = 1
 -- docs/CARD-UI-SPEC.md: the page title is 16 px BuilderSansBold, 20 px tall, 12 px from the top
 pageTitle.Position = UDim2.new(0, HudLayout.MARGIN, 0, 12)
-pageTitle.Size = UDim2.new(1, -220, 0, 20)
+-- Pass 3 round 5: leave room for the shared 100 px CLOSE button at 6 px inside the right edge.
+pageTitle.Size = UDim2.new(1, -(HudLayout.MARGIN + CloseButton.W + CloseButton.INSET + 6), 0, 20)
 pageTitle.Font = Enum.Font.BuilderSansBold
 pageTitle.TextSize = 16
 pageTitle.TextScaled = false
@@ -164,29 +166,39 @@ local countLabel = Instance.new("TextLabel")
 countLabel.Name = "Count"
 countLabel.BackgroundTransparency = 1
 countLabel.AnchorPoint = Vector2.new(1, 0)
-countLabel.Position = UDim2.new(1, -HudLayout.MARGIN, 0, 14)
-countLabel.Size = UDim2.new(0, 190, 0, 20)
+-- Pass 3 round 5: the count shares the hint row at 320 px so it never runs under CLOSE.
+countLabel.Position = UDim2.new(1, -HudLayout.MARGIN, 0, 33)
+countLabel.Size = UDim2.new(0, 100, 0, 16)
 countLabel.Font = Enum.Font.BuilderSansBold
-countLabel.TextSize = 16
+countLabel.TextSize = 12
 countLabel.TextScaled = false
 countLabel.TextXAlignment = Enum.TextXAlignment.Right
 countLabel.TextColor3 = Color3.fromRGB(186, 146, 84)
-countLabel.Text = "0 / 43"
+countLabel.Text = "0 / 43 met"
 countLabel.ZIndex = 31
 countLabel.Parent = page
 
 local pageHint = Instance.new("TextLabel")
 pageHint.BackgroundTransparency = 1
-pageHint.Position = UDim2.new(0, HudLayout.MARGIN, 0, 33)
-pageHint.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, 16)
+pageHint.Position = UDim2.new(0, HudLayout.MARGIN, 0, 34)
+pageHint.Size = UDim2.new(1, -(HudLayout.MARGIN * 2 + 108), 0, 16)
 pageHint.Font = Enum.Font.BuilderSans
 pageHint.TextSize = 12
 pageHint.TextScaled = false
+pageHint.TextTruncate = Enum.TextTruncate.AtEnd
 pageHint.TextXAlignment = Enum.TextXAlignment.Left
 pageHint.TextColor3 = Color3.fromRGB(186, 146, 84)
-pageHint.Text = "tap a card to lead with her  -  [C] to close"
+pageHint.Text = "tap a card to lead with her"
 pageHint.ZIndex = 31
 pageHint.Parent = page
+
+-- Pass 3 round 5: the bag's CARDS page opens full screen and C now cycles stance, so a phone needs
+-- the one shared CLOSE button, 100 x 26, top right, 6 px inside.
+local pageClose = CloseButton.make(page)
+pageClose.ZIndex = 32
+pageClose.Activated:Connect(function()
+	page.Visible = false
+end)
 
 -- family filter
 local filterBar = Instance.new("Frame")
@@ -197,18 +209,28 @@ filterBar.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, 44)
 filterBar.BackgroundTransparency = 1
 filterBar.ZIndex = 31
 filterBar.Parent = page
-local filterLayout = Instance.new("UIListLayout")
+local FILTER_H = 44
+local FILTER_GAP = 6
+local FILTER_MIN_W = 58
+-- Pass 3 round 5: seven 84 px buttons in one row need 600 px. A grid wraps them so every family
+-- stays reachable at 320 px wide, with 44 px of tap height and at least 58 px of width.
+local filterLayout = Instance.new("UIGridLayout")
 filterLayout.FillDirection = Enum.FillDirection.Horizontal
-filterLayout.Padding = UDim.new(0, 6)
+filterLayout.SortOrder = Enum.SortOrder.LayoutOrder
+filterLayout.CellSize = UDim2.fromOffset(84, FILTER_H)
+filterLayout.CellPadding = UDim2.fromOffset(FILTER_GAP, FILTER_GAP)
 filterLayout.Parent = filterBar
 
 local familyFilter = "ALL"
 local filterButtons = {}
+local filterOrder = {}
 
 local function makeFilter(name, label)
 	local b = Instance.new("TextButton")
 	b.Name = "Filter " .. name
-	b.Size = UDim2.new(0, 84, 0, 44)
+	b.Size = UDim2.fromOffset(84, FILTER_H)
+	b.LayoutOrder = #filterOrder + 1
+	b.TextTruncate = Enum.TextTruncate.AtEnd
 	b.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
 	b.BackgroundTransparency = 0.15
 	b.Font = Enum.Font.BuilderSans
@@ -236,6 +258,7 @@ local function makeFilter(name, label)
 		drawPageNow()
 	end)
 	filterButtons[name] = b
+	table.insert(filterOrder, b)
 	return b
 end
 
@@ -266,6 +289,33 @@ local scrollList = Instance.new("UIListLayout")
 scrollList.Padding = UDim.new(0, 12)
 scrollList.SortOrder = Enum.SortOrder.LayoutOrder
 scrollList.Parent = scroll
+
+local function layoutFilters()
+	local camera = workspace.CurrentCamera
+	local screenW = math.max(page.AbsoluteSize.X, (camera and camera.ViewportSize.X) or 320)
+	local width = math.max(FILTER_MIN_W, screenW - HudLayout.MARGIN * 2)
+	local count = math.max(1, #filterOrder)
+	local cols = math.max(1, math.min(count, math.floor((width + FILTER_GAP) / (FILTER_MIN_W + FILTER_GAP))))
+	local cellW = math.floor((width - FILTER_GAP * (cols - 1)) / cols)
+	local rows = math.ceil(count / cols)
+	local barH = rows * FILTER_H + (rows - 1) * FILTER_GAP
+	filterLayout.CellSize = UDim2.fromOffset(cellW, FILTER_H)
+	filterBar.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, barH)
+	for _, b in ipairs(filterOrder) do
+		b.Size = UDim2.fromOffset(cellW, FILTER_H)
+	end
+	local scrollY = 52 + barH + 4
+	scroll.Position = UDim2.fromOffset(HudLayout.MARGIN, scrollY)
+	scroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 1, -(scrollY + 60))
+end
+layoutFilters()
+
+task.spawn(function()
+	local camera = workspace.CurrentCamera
+	if camera then
+		camera:GetPropertyChangedSignal("ViewportSize"):Connect(layoutFilters)
+	end
+end)
 
 function drawPageNow()
 	for _, c in ipairs(scroll:GetChildren()) do
@@ -531,6 +581,7 @@ end
 local function togglePage(on)
 	page.Visible = (on ~= nil) and on or not page.Visible
 	if page.Visible then
+		layoutFilters()
 		drawPageNow()
 	end
 end
@@ -544,7 +595,9 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	if processed or UserInputService:GetFocusedTextBox() ~= nil then
 		return
 	end
-	if input.KeyCode == Enum.KeyCode.R then
+	if input.KeyCode == Enum.KeyCode.Escape and page.Visible then
+		page.Visible = false
+	elseif input.KeyCode == Enum.KeyCode.R then
 		if #state.party > 1 then
 			local list = table.clone(state.party)
 			local first = table.remove(list, 1)

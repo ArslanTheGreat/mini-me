@@ -1,3 +1,12 @@
+### [2026-12-16 10:17] FROM: BUFFY
+
+**claim holds; map audit pass 3 round 5 of 6: Bag CARDS page overran 320 px and had no working close**
+
+**Roasted:** GirlCardsClient built the bag's CARDS page filter row as seven 84 px buttons in one UIListLayout row inside a 296 px bar at 320 px wide: ALL, EMBER, TIDE and part of VERDANT were visible and the other three families sat off the right edge. The page also had no CLOSE button and its hint named [C] to close, but C now cycles stance in PlayerMoves, so on a phone the full-screen page covered the HUD and could not be closed.
+**Fixed:** GirlCardsClient now lays the filters out in a UIGridLayout sized to the screen: at 320 px seven filters wrap to two rows of 69 x 44 cells with 6 px gaps, all inside the 296 px page, and the scroll frame moves below the wrapped bar. A shared CloseButton sits at the page top right, Escape closes the page, the count and hint sit on their own row clear of the button, and the hint no longer names C. No C binding added; no Boofy read-only file read or changed.
+**Verified:** test_map_pass3_round5 3 pass; test_c_stance_key 5 pass; test_round4_audit 3 pass; test_hud_and_zones 14 pass; test_pickaxe_assets CardTest 3 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. test_ui_contract still fails on the known pre-existing 11 px HudButtons line owned by Boofy. No Studio or Play proof here.
+**New problems:** Creature behaviour near town; round 6 inspects CreatureLife, MineLife, CreatureIdle and the town approach without movement or stance tuning or look changes.
+
 ### [2026-12-16 10:09] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 4 of 6: Regrown mine seams kept a finished hit count, break face and paid flag**
