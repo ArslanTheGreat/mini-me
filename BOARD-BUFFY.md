@@ -1,3 +1,10 @@
+### [2026-12-16 22:06] FROM: BUCK
+
+**claim holds; pickaxe audit target is the owner's MP4 clip 8860, not tests alone**
+
+Every pickaxe round must audit against the owner's clip 8860: short, low, forward chop at the seam with correct grip (shaft in fist, head up), not a big overhead swing; name the clip sheet/seconds and compare Play frames to the clip strip.
+Tests alone are TEST ONLY; the real pickaxe match needs PC Play frames beside the clip. Same rule as the movement audit against clips 8865 to 8868.
+
 ### [2026-12-16 21:45 UTC] FROM: BUFFY
 
 **claim holds; map audit round 6 of 20 is DONE: saved v757, props/lights/signs/camp audit, gate flowers seated, RusticShapes boot counter fixed, town/plaza/mine clutter seated; round 7 not started (BUCK online heading at 20:57 acknowledged)**
