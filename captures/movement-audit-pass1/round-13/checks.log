@@ -1,0 +1,39 @@
+MOVEMENT AUDIT PASS 1 ROUND 13
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_movement_pass1_round13.py
+
+$ python3 -m unittest scripts.test.test_movement_pass1_round13  # before fix
+=== round 13 ===
+F
+======================================================================
+FAIL: test_direction_bank_is_wired_into_pose_output (scripts.test.test_movement_pass1_round13.MovementPass1Round13Test.test_direction_bank_is_wired_into_pose_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/bd087a8ff48edc6cd38c9be2/scripts/test/test_movement_pass1_round13.py", line 22, in test_direction_bank_is_wired_into_pose_output
+    self.assertIn("state.bank = MovePose.easePose(state.bank, angles.bank, dt)", step)
+AssertionError: 'state.bank = MovePose.easePose(state.bank, angles.bank, dt)' not found in 'function MovePose.step(state, input, dt: number)\n\tinput = input or {}\n\tlocal speed = input.speed or 0\n\tlocal sprint = input.sprint == true\n\tlocal moving = (input.moveX or 0) * (input.moveX or 0) + (input.moveZ or 0) * (input.moveZ or 0) > 0.0001\n\n\t\n\tlocal name, yaw = MovePose.directionOf(input.moveX, input.moveZ)\n\tif name then\n\t\tstate.direction = name\n\t\tstate.yaw = MovePose.turnToward(state.yaw, yaw, dt, MovePose.EASE.turn)\n\tend\n\n\t\n\t\n\t\n\tlocal sprintInput = input.sprintInput == true\n\tlocal wasSprint = state.sprintInput == true\n\tstate.sprintInput = sprintInput\n\tstate.sprint = MovePose.ease(state.sprint, if sprint then 1 else 0, dt, MovePose.EASE.sprint)\n\tif sprintInput and not wasSprint then\n\t\tstate.beat = MovePose.BEAT.start\n\t\tstate.beatLeft = MovePose.BEAT.seconds\n\telseif not sprintInput and wasSprint then\n\t\tstate.beat = MovePose.BEAT.stop\n\t\tstate.beatLeft = MovePose.BEAT.seconds\n\tend\n\tlocal beat = 0\n\tif state.beatLeft > 0 then\n\t\tstate.beatLeft = math.max(0, state.beatLeft - dt)\n\t\tbeat = state.beat * (state.beatLeft / state.beatSeconds)\n\tend\n\n\t\n\tstate.trueSpeed = speed\n\tstate.speed = MovePose.ease(state.speed, speed, dt, MovePose.EASE.speed)\n\tstate.leanSpeed = MovePose.easePose(state.leanSpeed, MovePose.leanFor(state.trueSpeed), dt)\n\t\n\tstate.turnBank = 0\n\n\t\n\tlocal angles = MovePose.ANGLES[state.direction] or MovePose.ANGLES.forward\n\tstate.lean = MovePose.easePose(state.lean, angles.lean, dt)\n\tstate.bank = MovePose.easePose(state.bank, 0, dt)\n\tstate.waist = MovePose.easePose(state.waist, angles.waist, dt)\n\tstate.armOpen = MovePose.easePose(state.armOpen, angles.armOpen, dt)\n\tstate.stride = MovePose.easePose(state.stride, angles.stride, dt)\n\n\t\n\tstate.outYaw = state.yaw\n\tlocal moving01 = math.clamp(state.speed / MovePose.WALK_SPEED, 0, 1)\n\tstate.outLean = (state.leanSpeed + beat) * (if moving then moving01 else 0)\n\tstate.outBank = 0\n\tstate.outWaist = state.waist * (if moving then moving01 else 0)\n\tstate.outArmOpen = state.armOpen * (if moving then moving01 else 0)\n\tstate.outStride = state.stride\n\tstate.outSprint = state.sprint\n\tstate.outDirection = state.direction\n\tstate.outSpeed = state.speed\n\t\n\tstate.swing = MovePose.SWING * (if moving then moving01 else 0) * (if sprint then 1 else 0.6)\n\treturn state\nend\n\n\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_movement_pass1_round13  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
+
+$ focused movement tests  # after fix
+..................................................s.....s.............s...............................................
+----------------------------------------------------------------------
+Ran 118 tests in 1.086s
+
+OK (skipped=3)
+
+$ python3 scripts/baseline.py verify
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md

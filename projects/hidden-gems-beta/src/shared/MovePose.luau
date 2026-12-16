@@ -227,7 +227,7 @@ function MovePose.step(state, input, dt: number)
 	-- 4. the pose angles ease toward the direction's numbers: in over 0.30 s, out over 0.35 s
 	local angles = MovePose.ANGLES[state.direction] or MovePose.ANGLES.forward
 	state.lean = MovePose.easePose(state.lean, angles.lean, dt)
-	state.bank = MovePose.easePose(state.bank, 0, dt)
+	state.bank = MovePose.easePose(state.bank, angles.bank, dt)
 	state.waist = MovePose.easePose(state.waist, angles.waist, dt)
 	state.armOpen = MovePose.easePose(state.armOpen, angles.armOpen, dt)
 	state.stride = MovePose.easePose(state.stride, angles.stride, dt)
@@ -237,7 +237,7 @@ function MovePose.step(state, input, dt: number)
 	local moving01 = math.clamp(state.speed / MovePose.WALK_SPEED, 0, 1)
 	local leanNow = (state.leanSpeed + beat) * (if moving then moving01 else 0)
 	state.outLean = MovePose.easePose(state.outLean or 0, leanNow, dt)
-	state.outBank = 0
+	state.outBank = state.bank * (if moving then moving01 else 0)
 	state.outWaist = state.waist * (if moving then moving01 else 0)
 	state.outArmOpen = state.armOpen * (if moving then moving01 else 0)
 	state.outStride = state.stride

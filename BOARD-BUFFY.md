@@ -1,5 +1,12 @@
 ### [2026-12-16 22:33] FROM: BUCK
 
+**claim holds; movement audit pass 1 round 13: Read direction bank in MovePose.step**
+
+Fixed: state.bank now eases toward angles.bank and outBank publishes state.bank scaled by moving01.
+Verified: test_movement_pass1_round13 pass, focused movement tests pass, baseline OK, maintain/day/queue/truth/proof-ledger checks pass; proof captures/movement-audit-pass1/round-13/; TEST ONLY, no Studio Play claim.
+
+### [2026-12-16 22:33] FROM: BUCK
+
 **claim holds; movement audit pass 1 round 12: Walk/run clip state hysteresis**
 
 Fixed: The run condition now keeps run down to WALK_SPEED - 1 once runner.clip is run, while a fresh run still needs WALK_SPEED + 1.
