@@ -7,7 +7,6 @@ permissions:
   contents: write
 jobs:
   apply:
-    if: hashFiles('.github/tmp-r2fix-s0') != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,6 +14,7 @@ jobs:
           fetch-depth: 0
       - name: Decode and apply patch
         run: |
+          if [ ! -f .github/tmp-r2fix-s0 ]; then echo 'already applied'; exit 0; fi
           python3 - <<'PY'
           import base64, zlib, pathlib
           data = ''.join(pathlib.Path(f'.github/tmp-r2fix-s{i}').read_text().strip() for i in range(9))
