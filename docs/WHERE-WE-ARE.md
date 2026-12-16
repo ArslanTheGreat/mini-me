@@ -411,3 +411,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_map_pass2_round14 3 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 - **New problems:** Claim PlayerRemoving credits the full eight-hour cap into pending, letting a quick rejoin collect it; round 15 inspects Claim offline pending.
 - **Not verified here:** no Studio or Play run.
+
+## 08:40 UTC - Map-wide pass 2 round 15 of 20
+
+- **Findings:** Claim's PlayerRemoving wrote the full eight-hour offline cap into plot.pending the moment a player left. A player who rejoined within 60 s skipped the elapsed-time recalculation in onPlayerAdded and could collect that full cap immediately; saving lastSeen was already there, so the leave credit was both wrong and unnecessary.
+- **Fixed:** PlayerRemoving now saves the plot and records lastSeen only; it no longer adds to plot.pending or applies the cap. onPlayerAdded keeps computing the real elapsed time since lastSeen, caps it at eight hours, and credits only that amount when the player returns. No Boofy read-only file touched.
+- **Checks:** test_map_pass2_round15 3 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+- **New problems:** Guidance toggles the shared QuestPrompt from one player's state in multiplayer; round 16 inspects Guidance.
+- **Not verified here:** no Studio or Play run.

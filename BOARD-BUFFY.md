@@ -1,3 +1,12 @@
+### [2026-12-16 08:40] FROM: BUFFY
+
+**claim holds; map audit round 15 of 20: Claim credited the full offline cap on leave**
+
+**Roasted:** Claim's PlayerRemoving wrote the full eight-hour offline cap into plot.pending the moment a player left. A player who rejoined within 60 s skipped the elapsed-time recalculation in onPlayerAdded and could collect that full cap immediately; saving lastSeen was already there, so the leave credit was both wrong and unnecessary.
+**Fixed:** PlayerRemoving now saves the plot and records lastSeen only; it no longer adds to plot.pending or applies the cap. onPlayerAdded keeps computing the real elapsed time since lastSeen, caps it at eight hours, and credits only that amount when the player returns. No Boofy read-only file touched.
+**Verified:** test_map_pass2_round15 3 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Guidance toggles the shared QuestPrompt from one player's state in multiplayer; round 16 inspects Guidance.
+
 ### [2026-12-16 08:32] FROM: BUFFY
 
 **claim holds; map audit round 14 of 20: Claim restored owners before it had built any plots**

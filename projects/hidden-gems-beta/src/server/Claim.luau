@@ -709,8 +709,8 @@ function Claim.start()
 		local plot = byPlayer[player]
 		if plot then
 			savePlot(plot)
-			plot.pending = math.min(plot.pending + plot.rate * (Claim.OFFLINE_CAP / 60), plot.rate * (Claim.OFFLINE_CAP / 60))
-			print(string.format("[Claim] %s left, plot %d holds %d Shards", player.Name, plot.index, math.floor(plot.pending)))
+			-- Credit elapsed offline time on return from lastSeen, not the full cap on leave.
+			print(string.format("[Claim] %s left, plot %d has %d Shards pending", player.Name, plot.index, math.floor(plot.pending)))
 		end
 		byPlayer[player] = nil
 	end)
