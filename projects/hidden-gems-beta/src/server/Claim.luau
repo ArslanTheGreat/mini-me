@@ -519,11 +519,18 @@ local function payTrickle(plot)
 		plot.pending = math.min(plot.pending + amount, plot.rate * (Claim.OFFLINE_CAP / 60))
 		return
 	end
+	-- Pass 6 round 18: a failed DeepWell payout must not vanish; add the unpaid trickle back to
+	-- pending so collect or the next cycle can pay it.
+	local beforeDust = tonumber(player:GetAttribute("DW_Shards")) or 0
 	local ok, total = pcall(function()
 		local DeepWell = require(script.Parent:WaitForChild("DeepWell"))
 		return DeepWell.addDust(player, amount)
 	end)
-	_ = total
+	if not (ok and type(total) == "number" and total > beforeDust) then
+		plot.pending = math.min((plot.pending or 0) + amount, plot.rate * (Claim.OFFLINE_CAP / 60))
+		print(string.format("[Claim] plot %d trickle %.2f Shards failed, kept in pending %.2f", plot.index, amount, plot.pending))
+		return false
+	end
 	-- the hoist arm rises with the payment, then settles back
 	local goal = CFrame.new(plot.armPivot) * CFrame.Angles(0, 0, math.rad(16)) * CFrame.new(3.7, 0, 0)
 	local tipBase = plot.armBase.Position.Y
@@ -552,7 +559,7 @@ local function payTrickle(plot)
 	end)
 	print(string.format("[Claim] plot %d paid %.2f Shards (%.1f a minute), hoist arm from y %.1f to y %.1f, hook y %.1f",
 		plot.index, amount, plot.rate, tipBase, tipUp, hookGoal.Position.Y))
-	_ = ok
+	return true
 end
 
 function Claim.payNow(index: number?)
@@ -602,16 +609,37 @@ function Claim.collect(player: Player, plot)
 	if not plot.pending or plot.pending < 0.5 then
 		return false
 	end
-	local amount = math.floor(plot.pending)
-	plot.pending = 0
+	local pending = plot.pending
+	local amount = math.floor(pending)
+	-- Pass 6 round 17: keep pending until the payout succeeds; a failed DeepWell add restores it and
+	-- reports false so the prompt can try again.
+	local beforeDust = tonumber(player:GetAttribute("DW_Shards")) or 0
 	local ok, total = pcall(function()
 		local DeepWell = require(script.Parent:WaitForChild("DeepWell"))
 		return DeepWell.addDust(player, amount)
 	end)
+	if ok and type(total) == "number" and total > beforeDust then
+		plot.pending = 0
+		setPendingText(plot)
+		print(string.format("[Claim] %s collected %d Shards of offline crew, Shards now %s", player.Name, amount, tostring(total)))
+		return true
+	end
+	plot.pending = pending
 	setPendingText(plot)
-	print(string.format("[Claim] %s collected %d Shards of offline crew, Shards now %s", player.Name, amount, tostring(total)))
-	_ = ok
-	return true
+	print(string.format("[Claim] %s collect failed for %d Shards, pending kept at %d", player.Name, amount, math.floor(plot.pending)))
+	return false
+end
+
+-- Test hook: register one lightweight plot for a headless payout test without building the world.
+function Claim._testAttachPlot(player: Player, plot)
+	plot.index = plot.index or 1
+	plot.owner = player.UserId
+	plot.ownerName = player.DisplayName or player.Name
+	plot.rate = plot.rate or 1
+	plot.pending = plot.pending or 0
+	table.insert(plots, plot)
+	byPlayer[player] = plot
+	return plot
 end
 
 -- Test hook: pretend the owner was away for some hours, so the eight hour cap can be printed.

@@ -1,5 +1,14 @@
 ### [2026-12-16 22:29 UTC] FROM: BUFFY
 
+**claim holds; map pass 6 round 17 fixed with tests only: Claim.collect keeps pending until DeepWell pays, restores it on failure and returns false.; no Studio Play frame, no round done**
+
+**Roasted:** Claim.collect set plot.pending = 0 before pcall DeepWell.addDust and ignored the result, so a failed dust payout silently cleared pending.
+**Fixed:** Claim.collect keeps pending until DeepWell pays, clears it on success, and restores it and returns false on failure; added a tiny headless test hook Claim._testAttachPlot. No Boofy read-only file and none of the five protected R6 files touched; no save or publish.
+**Verified:** `test_map_pass6_round17` 3 pass; `test_all_luau_parse` and beta Rojo build pass; `maintain.py --check --tests 1947`, day page, queue, baseline and proof ledger checks pass; ledger row is `TEST ONLY`.
+**New problems:** None new. This round is `TEST ONLY` and is not marked done.
+
+### [2026-12-16 22:29 UTC] FROM: BUFFY
+
 **claim holds; map pass 6 round 16 fixed with tests only: Guidance.sweepCheck reads every seam from Shared.Seams.all excluding Pocket, deduplicated, with BETA_Nodes fallback.; no Studio Play frame, no round done**
 
 **Roasted:** Guidance.sweepCheck walked only direct BETA_Nodes children, so seams under VillageCavern Tier folders or W02/W03 never counted toward CLEAR A WHOLE TIER.
