@@ -34,18 +34,34 @@ plays all three strikes; `test_pickaxe_combo` covers the chain and both resets o
 No row is marked passed here: the PC chat and owner must run all 10 rows in one real Play session,
 including one respawn and an unequip/re-equip.
 
-## Leftovers to clear (repo-wide sweep, 2026-12-16 03:20 UTC)
+The four owner-Play faults are fixed in the repo at `5f83ead` (03:16 UTC): no `BlockyBody` dressing,
+no limb joint `C0` or `Transform` writes in `MovePoseRunner`/`MovePose`, no yellow swing trail or
+auras in `MineLifeClient`/`PickaxeJuiceClient`, and the pickaxe click path now forward-declares
+`startComboLoop, stopComboLoop` before `startStrike` so a left click reaches the 3-hit R6 right-arm
+swing. `test_blocky_body.py` now guards the stock R6 body and refuses rig paint/resize in beta `src`;
+`test_pickaxe_assets.py` and `test_pickaxe_juice.py` guard the removed trail and aura objects. The
+saved place must still be cleaned in Studio by the PC chat. No row is passed here: all 10 rows need
+the owner's one real Play session, including one respawn. Rows 3, 4, 5, 7, 8, 9 and 10 have repo
+fixes but no Play proof; rows 1, 2 and 6 also need the owner's Play read on the rebuilt place.
+
+## Leftovers to clear (repo-wide sweep 03:20 UTC, updated after `5f83ead` 03:28 UTC)
 
 Swept every tracked text/code file in the repo (Luau, Lua, Python, rbxmx) with the repo search across
 `projects/hidden-gems`, `projects/hidden-gems-beta` (`src`, `scripts`, `extracted`), `toolbox`, `tools`,
 `scripts`, plus the root binaries; docs, boards and progress records are not counted as code. Hits
-below are still in the repo, whether or not they are on the player path. Only the R6-only stance C0
-writes in `StancePoseRunner.luau` are allowed and stay.
+below remain in the repo after `5f83ead`, whether or not they are on the player path. Only the
+R6-only stance C0 writes in `StancePoseRunner.luau` are allowed and stay.
+
+Cleared in the beta player path at `5f83ead` (03:16 UTC): `MineLifeClient.luau` `HG_TrailPool` /
+`SwingTrail` pool, `PickaxeJuiceClient.luau` `HG_TrailA` / `HG_TrailB` / `HG_Slash` Trail and
+`HG_Aura` PointLight builders and attachments, and `MovePose.luau:306` / `MovePoseRunner.luau:232,235`
+limb `C0` writes. `swingArm` now calls `PickaxeSwing.play(ch, "swing", onImpact)` at
+`MineLifeClient.luau:185`.
 
 ### 1. Paint or resize rig parts
 
 - `projects/hidden-gems-beta/src/world/StarterCharacter.rbxmx:22,84,286,313,340,367,394` - stock R6 part sizes only; no paint, no extra parts. Clean.
-- `projects/hidden-gems-beta/src/server/BlockyBody.luau:119` - intended `ApplyDescription` copy of the owner's own look; no fixed colours, size writes or welds. Clean.
+- `projects/hidden-gems-beta/src/server/BlockyBody.luau:119` - intended `ApplyDescription` copy of the owner's own look; no fixed colours, size writes or welds. Clean; `5f83ead` adds the guard in `scripts/test/test_blocky_body.py` that fails on any beta `src` rig-part paint/resize.
 - `projects/hidden-gems-beta/src/server/People.luau:26-27,155-167,188,194,200` - NPC R15 rigs: fixed skin/shirt/trouser colours, `HeightScale`/`WidthScale`/`BodyTypeScale`/`HeadScale`/`DepthScale`/`ProportionScale`, repainted hands, feet, legs and arms; non-player.
 - `projects/hidden-gems-beta/src/server/TownDresser.luau:143-150,157,160,163,170-171,178-179` - NPC rigs: `BodyColors` and BasePart colours overwritten, `Shirt`/`Pants`/`ShirtGraphic` removed, accent sash sized and coloured; non-player.
 - `projects/hidden-gems-beta/src/server/ServerGuard.luau:188-189` - `HG_MoveRig` test rig part Size and fixed `RigColours`; non-player.
@@ -74,9 +90,8 @@ writes in `StancePoseRunner.luau` are allowed and stay.
 
 ### 3. `Trail` / `Beam` / `SwingTrail` / `HG_Slash` / aura objects
 
-- `projects/hidden-gems-beta/src/client/MineLifeClient.luau:204,209,215,218,224,228,232,242-265,386,397,534` - `HG_TrailPool`, `SwingTrail` Neon part pool, `swingArm` moves/tweens the trail, `TOOL_TRAIL` and impact trail handoff; player path.
-- `projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau:146-147,183-189,236-284,291-303,649-656,662-669,682,698,708-716,753` - `buildTrail` (`HG_TrailA`/`B`, `Instance.new("Trail")` named `HG_Slash`), `buildAura` (`Instance.new("PointLight")` named `HG_Aura`), trail window, cleanup, logs and swing wrapper; player path.
-- `projects/hidden-gems-beta/src/shared/PickaxeJuice.luau:6,30-31,71-75,82-85,105,115,119` - trail/aura config switches, glow/width/life/aura profile values and trail window; player path.
+- `projects/hidden-gems-beta/src/client/MineLifeClient.luau` and `PickaxeJuiceClient.luau` - cleared in the repo at `5f83ead` (03:16 UTC): no `SwingTrail` pool, `HG_Slash` Trail, `HG_Aura` PointLight, trail/aura builders or attachments in these player files. `PickaxeJuiceClient` keeps only pooled hit flash/chips/numbers.
+- `projects/hidden-gems-beta/src/shared/PickaxeJuice.luau:6,30-31,71-75,82-85,105,115,119` - trail/aura config flags (`trail = true`, `aura = true`), profile `glow`/`trailWidth`/`trailLife`/`aura` values and `trailWindow` remain even though `PickaxeJuiceClient` no longer reads `Juice.on("trail")`/`"aura"` or builds anything; config-only leftover.
 - `projects/hidden-gems/src/client/PartyTrail.luau:34-35,63-64,80-81,104,116,138,159-161,177,180` - `PartyTrail_*` and `RainbowRunTrail` Trail objects on the old player root.
 - `projects/hidden-gems/src/client/PickaxeAnimator.luau:55-62,75-77,88-112,114-145,190-195,210,292` - `SwingTrail` Trail, swing sparks `ParticleEmitter`, `PickaxeGlow` `PointLight`, and `Highlight`; old player pickaxe.
 - `projects/hidden-gems/src/server/Pickaxe.luau:256-270` - `PickaxeGlow` `PointLight` and `PickaxeMotes` `ParticleEmitter` on the old pickaxe.
@@ -87,15 +102,16 @@ writes in `StancePoseRunner.luau` are allowed and stay.
 - `projects/hidden-gems-beta/src/server/VillageCavern.luau:1086-1087` - parts named `Beam mine` / `Beam well` (world beacons); `GuidanceHud.luau:282,307,322,360-361` and `Guidance.luau:291,305` read/show them through `beamFor` and `Q_Beam`; not avatar.
 - `projects/hidden-gems-beta/src/server/GirlGear.luau:224-228`, `CreatureSkin.luau:105-108`, `shared/Chibi.luau:190-193` - `PointLight` glows on non-player gear, creature crest and chibi lantern; not named trail/aura.
 - `tools/juice_shots.py:17,61,73,84,137,238,240,242,255,257,537-539` - expects `HG_Slash` and `HG_Aura` and an aura camera shot; leftover tool.
-- `scripts/test/test_pickaxe_juice.py:48,58,166,169` - expects aura formula, trail/aura flags, `state.aura:Destroy()` and `Instance.new("Trail")`.
-- `scripts/test/test_pickaxe_ladder.py:112` - expects `aura = 0.25 + 0.35 * k`.
-- `scripts/test/test_juice_shots.py:20,57` - expects aura/trail shot order and text.
+- `scripts/test/test_pickaxe_juice.py:46-48,110-111` - still expects profile `glow`/`trailWidth`/`trailLife`/`aura` values and server `tool.trail` event fields; its no-object guards (84-91, 174-180) pass.
+- `scripts/test/test_pickaxe_ladder.py:110-113` - still expects `trailWidth`, `aura` and `trailLife` values.
+- `scripts/test/test_juice_shots.py:20,57,153-154` - still expects aura/trail shot order and text.
 - `Ultimate R6 Movement System.rbxm` - only the `TrailDot` / `ui/traildot` UI texture string at byte ~180863; no Trail, Beam, SwingTrail, HG_Slash or HG_Aura object.
 
 ### 4. `.C0 =` writes
 
 - R6-only stance, allowed and stays: `projects/hidden-gems-beta/src/client/StancePoseRunner.luau:89,112,117,125`.
-- Player rig outside the stance: `projects/hidden-gems-beta/src/shared/MovePose.luau:306`; `projects/hidden-gems-beta/src/client/MovePoseRunner.luau:232,235`; `projects/hidden-gems-beta/src/client/MoveFeel.luau:57,60,164,167,170`; `projects/hidden-gems-beta/src/client/HGFootIK.luau:89`; `projects/hidden-gems-beta/src/shared/PickaxeSwing.luau:152` (`Right Shoulder` restore); `projects/hidden-gems-beta/src/shared/Pickaxe.luau:202,214` (`HGGrip` tool joint on `Right Arm`).
+- Cleared at `5f83ead` (03:16 UTC): `MovePose.luau` and `MovePoseRunner.luau` write no Hip, Shoulder or RootJoint `C0` or `Transform`; `test_move_pose.py` and `test_move_pose_runner.py` assert none remain, so the old `MovePose.luau:306` and `MovePoseRunner.luau:232,235` hits are gone.
+- Player rig outside the stance still in repo: `projects/hidden-gems-beta/src/client/MoveFeel.luau:57,60,164,167,170` (sprint arm shoulder `C0` overlay; player path, arms only); `projects/hidden-gems-beta/src/client/HGFootIK.luau:89` (hip `C0`, only while `ReplicatedStorage.HG_FootIK` or `HG_RigIK` BoolValue is true; no creator found in beta `src`/project, so off by default); `projects/hidden-gems-beta/src/shared/PickaxeSwing.luau:152` (`Right Shoulder` restore; swing also sets `Transform` at 154 and 285); `projects/hidden-gems-beta/src/shared/Pickaxe.luau:202,214` (`HGGrip` tool joint on `Right Arm`).
 - Non-player rigs, creatures and objects: `projects/hidden-gems-beta/src/server/TownDresser.luau:63,131,133,135,190`; `.../CastRigs.luau:123`; `.../CreatureLife.luau:155`; `.../CreatureShells.luau:64`; `.../CreatureSkin.luau:103,141`; `.../ServerGuard.luau:216`; `projects/hidden-gems/src/server/Characters.luau:82`; `projects/hidden-gems/src/server/RegionNPCs.luau:63`; `projects/hidden-gems-beta/extracted/village/scripts/03_Workspace__Tools__Chest_Acceleration_Coil__Reward__Acceleration_Coil__Script.luau:42`; `tools/probe/p141lion4.luau:19`.
-- Test expectations (strings, not runtime writes): `scripts/test/test_stance_pose.py:150,152,153`; `scripts/test/test_pickaxe_grip_swing.py:84,107,111,133`; `scripts/test/test_r6_only_rig.py:74,75,77`; `scripts/test/test_pickaxe_motor_chain.py:43`.
+- Test guards and expectations (strings, not runtime writes): `scripts/test/test_stance_pose.py:150-153`; `scripts/test/test_pickaxe_motor_chain.py:43-44,53`; `scripts/test/test_pickaxe_grip_swing.py:84,106-108,111,132-133,146-147`; `scripts/test/test_r6_only_rig.py:42,74-75,77`; `scripts/test/test_move_pose.py:293`; `scripts/test/test_move_pose_runner.py:31,47`.
 - `Ultimate R6 Movement System.rbxm` - binary script strings `C0 Reference` at byte ~22216, `BUILD FINAL C0s` at ~24683, `C0 writes` at ~31616 and `WeldConstraint"` at ~51442; no source lines.
