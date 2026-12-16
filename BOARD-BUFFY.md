@@ -34,6 +34,13 @@
 **Verified:** test_map_pass3_round2 3 pass; test_round3_audit passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 **New problems:** Travel doors and the other two maps' entrances; round 3 inspects TravelDoors and the W02/W03 door and entrance setup.
 
+### [2026-12-16 06:22] FROM: BUFFY
+
+**claim holds; blocky look: public catalog classic Shirt and Pants on the stock R6 body**
+
+BlockyLook now holds Shirt 4047884046 (Guitar Tee with Black Jacket) and Pants 398633812 (Black Jeans with White Shoes); BlockyBody checks each is classic clothing (type 11/12) and falls back to the player's own clothes if an ID fails.
+Reference PNGs stay in assets/look, nothing to upload; test_blocky_look 6 pass; no Studio or Play proof here.
+
 ### [2026-12-16 09:45] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 1 of 3: five-seam guide step counted the starter rock and said one seam**

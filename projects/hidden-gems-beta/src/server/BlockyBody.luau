@@ -9,7 +9,11 @@
 --      the first frame is already R6.
 --   2. On every spawn and respawn (`CharacterAdded`), copies the player's look (shirt, pants, skin,
 --      torso and accessories) from the player's HumanoidDescription onto the R6 body with
---      `Humanoid:ApplyDescription`. R6 uses HipHeight 0; this module never writes Humanoid.HipHeight.
+--      `Humanoid:ApplyDescription`. When `Shared/BlockyLook` holds the two public catalog classic
+--      clothing IDs, the applied description wears that Shirt and Pants; an ID that fails its
+--      asset check keeps the player's own clothes for that slot. The player's own head, skin tone
+--      and real accessories stay on the description. R6 uses HipHeight 0; this module never writes
+--      Humanoid.HipHeight.
 --   3. Watches for a loaded non-R6 body (for example from an old saved place) and swaps it inside the
 --      server `CharacterAdded` callback for stock R6 built from the same description:
 --      `Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)`, keeping the root
@@ -20,31 +24,81 @@
 -- called from both the early `UltimateBoot` script and `GirlCards.start()`.
 -- `Config.BLOCKY_BODY.enabled` stays the one switch.
 
+local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local StarterPlayer = game:GetService("StarterPlayer")
 
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
+local BlockyLook = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("BlockyLook"))
 
 local BlockyBody = {}
 local BODY = Config.BLOCKY_BODY or {}
 
+-- Roblox asset type ids: 11 is a classic Shirt, 12 is classic Pants. Layered clothing uses other
+-- types, so this check keeps the look on the 2D classic clothing the R6 body can wear.
+local SHIRT_ASSET_TYPE = 11
+local PANTS_ASSET_TYPE = 12
+local verifiedAssets = {}
+
+-- A catalog id is usable only when Roblox returns the matching classic clothing type. A missing
+-- asset, a deleted asset or a network failure returns false, so that slot keeps the player's own
+-- clothes. Successful checks are cached; a failed check is retried on the next spawn.
+local function classicAssetOk(assetId, assetType)
+	if type(assetId) ~= "number" or assetId <= 0 then
+		return false
+	end
+	if verifiedAssets[assetId] == true then
+		return true
+	end
+	local ok, info = pcall(function()
+		return MarketplaceService:GetProductInfo(assetId, Enum.InfoType.Asset)
+	end)
+	if ok and type(info) == "table" and tonumber(info.AssetTypeId) == assetType then
+		verifiedAssets[assetId] = true
+		return true
+	end
+	return false
+end
+
+-- Put our classic shirt and pants on the player's own description. Only Shirt, Pants and
+-- GraphicTShirt are written, so the player's own head, skin tone and real accessories stay.
+-- An id that fails its asset check leaves that slot as the player's own shirt or pants.
+local function withBlockyLook(desc)
+	local shirtId = BlockyLook.shirtAssetId
+	if classicAssetOk(shirtId, SHIRT_ASSET_TYPE) then
+		desc.Shirt = shirtId
+		desc.GraphicTShirt = 0
+	end
+	local pantsId = BlockyLook.pantsAssetId
+	if classicAssetOk(pantsId, PANTS_ASSET_TYPE) then
+		desc.Pants = pantsId
+	end
+	return desc
+end
+
 -- The player's own look. Prefer the user-id description because LoadCharacterAppearance = false
 -- does not load it automatically; fall back to the applied description, then a stock description.
-local function descriptionFor(player, humanoid)
+-- `withLook` is false for the retry that keeps the player's own clothes when our ids fail.
+local function descriptionWithLook(player, humanoid, withLook)
 	local okUser, userDesc = pcall(function()
 		return Players:GetHumanoidDescriptionFromUserIdAsync(player.UserId)
 	end)
 	if okUser and userDesc then
-		return userDesc
+		return if withLook then withBlockyLook(userDesc) else userDesc
 	end
 	local okDesc, applied = pcall(function()
 		return humanoid:GetAppliedDescription()
 	end)
 	if okDesc and applied then
-		return applied
+		return if withLook then withBlockyLook(applied) else applied
 	end
-	return Instance.new("HumanoidDescription")
+	local blank = Instance.new("HumanoidDescription")
+	return if withLook then withBlockyLook(blank) else blank
+end
+
+local function descriptionFor(player, humanoid)
+	return descriptionWithLook(player, humanoid, true)
 end
 
 local function destroyDescription(desc)
@@ -65,7 +119,7 @@ local function r6ModelFrom(desc)
 		return model
 	end
 	local okStock, stock = pcall(function()
-		local blank = Instance.new("HumanoidDescription")
+		local blank = withBlockyLook(Instance.new("HumanoidDescription"))
 		local built = Players:CreateHumanoidModelFromDescription(blank, Enum.HumanoidRigType.R6)
 		pcall(function()
 			blank:Destroy()
@@ -107,6 +161,27 @@ local function swapBody(character, player, desc)
 	return model
 end
 
+-- Our catalog ids failed to apply: put the player's own clothes back on the same R6 body. If
+-- that also fails, build stock R6 from the player's own description; the blank R6 route stays.
+local function applyOwnLook(character, player, humanoid)
+	local own = descriptionWithLook(player, humanoid, false)
+	if player.Parent ~= Players or not character.Parent or player.Character ~= character
+		or not humanoid.Parent then
+		destroyDescription(own)
+		return nil
+	end
+	local ok = pcall(function()
+		humanoid:ApplyDescription(own)
+	end)
+	if ok then
+		destroyDescription(own)
+		return character
+	end
+	local result = swapBody(character, player, own)
+	destroyDescription(own)
+	return result
+end
+
 -- Copy the player's look onto an R6 body, or swap a loaded non-R6 body for stock R6 with that look.
 function BlockyBody.swap(character)
 	if not character or not character.Parent then
@@ -137,8 +212,9 @@ function BlockyBody.swap(character)
 		if ok then
 			result = character
 		else
-			-- If the description cannot be applied to this body, build a fresh R6 model with the look.
-			result = swapBody(character, player, desc)
+			-- Our catalog ids failed to apply: keep the player's own clothes. If that also fails,
+			-- build a fresh R6 model from the player's own description.
+			result = applyOwnLook(character, player, humanoid)
 		end
 	else
 		result = swapBody(character, player, desc)
