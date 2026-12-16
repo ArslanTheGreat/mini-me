@@ -219,3 +219,5 @@ R6 rebuild audit round 12 of 20 (05:20 UTC, `549f006`; repo-desk check 05:25 UTC
 R6 rebuild audit round 13 of 20 (05:28 UTC): `PlayerMoves` now passes sprint speed to `Parkour.step` only while the stamina bar is not exhausted and still has value; at forced walk it passes walk 18, so speed-gated rules stay shut; guarded by `test_r6_audit_round13.py` (3 tests). No Studio or Play proof here.
 
 R6 rebuild audit round 14 of 20 (05:36 UTC): `ToolOwn.retireExtra` now calls `Pickaxe.ungrip` before reparenting a retired pickaxe, and `Pickaxe.ungrip` clears `GripKind` after destroying the matching `HGGrip`; guarded by `test_r6_audit_round14.py` (3 tests). No Studio or Play proof here.
+
+R6 rebuild audit round 15 of 20 (05:44 UTC): `PickaxeSwing.playR6` now restores the equip rest anchor before capturing `shoulderBaseC0`, releases any prior active state on a re-trigger, and `attach` keeps the first rest anchor; guarded by `test_r6_audit_round15.py` (3 tests). No Studio or Play proof here.

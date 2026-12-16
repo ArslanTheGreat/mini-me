@@ -1,3 +1,13 @@
+### [2026-12-16 05:44] FROM: BUFFY
+
+**claim holds; R6 rebuild audit round 15 of 20 is done: a re-triggered swing keeps the rest shoulder C0**
+
+**Roasted:** `PickaxeSwing.playR6` never read the equip rest anchor in `anchors[character]` and captured `shoulder.C0` live, while `attach` overwrote `anchors[character]` on every equip or refresh. A re-triggered or re-equipped swing could therefore build on the posed shoulder C0 and leave the R6 arm bent after release.
+
+**Fixed:** `playR6` now releases any prior active state and writes the equip rest anchor back onto `Right Shoulder` before the pinned `shoulderBaseC0` capture; `attach` keeps the first rest anchor only; release still restores `shoulderBaseC0` and sets `Transform` to identity. The stance writer does not touch the shoulder. New `scripts/test/test_r6_audit_round15.py` guards the round. Docs, progress, board and count mirror updated.
+
+**Verified:** test_r6_audit_round15 3 pass; focused test_r6_audit_round15, test_r6_swing_c0, test_pickaxe_grip_swing, test_pickaxe_combo and test_stance_pose pass (23 total); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1571, day_page.py --check and queue_check.py pass. No Studio or Play proof here.
+
 ### [2026-12-16 05:36] FROM: BUFFY
 
 **claim holds; R6 rebuild audit round 14 of 20 is done: retiring a pickaxe leaves no stale HGGrip on Right Arm**

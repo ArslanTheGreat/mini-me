@@ -168,7 +168,7 @@ function PickaxeSwing.attach(tool, character)
 		return nil
 	end
 	local joint = r6JointOf(character, PickaxeClip.R6_SHOULDER)
-	if joint then
+	if joint and anchors[character] == nil then
 		anchors[character] = joint.C0
 	end
 	return joint
@@ -218,6 +218,13 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	if not shoulder then
 		print("[Swing] no Right Shoulder on this rig: no swing")
 		return 0
+	end
+	-- R6 audit round 15: re-trigger from the equip rest C0, never from a posed shoulder.
+	if active[character] then
+		PickaxeSwing.release(character)
+	end
+	if anchors[character] and shoulder:IsA("Motor6D") then
+		shoulder.C0 = anchors[character]
 	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
 	local stage = 1

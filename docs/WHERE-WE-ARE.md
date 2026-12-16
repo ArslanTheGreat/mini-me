@@ -238,3 +238,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_r6_audit_round14 3 pass; focused 62 tests pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1568, day_page.py --check and queue_check.py pass.
 - **New problems:** a tier change while equipped still needs PC Play to see the old handle leave the hand cleanly; no trail, aura, fake block, limb C0 write or R15 path.
 - **Not verified here:** no Studio or Play run.
+
+## 05:44 UTC - R6 rebuild audit round 15 of 20
+
+- **Findings:** `PickaxeSwing.playR6` ignored the equip rest anchor and captured `shoulder.C0` live; `attach` overwrote `anchors[character]` on every equip or refresh, so a re-triggered or re-equipped swing could build on the posed shoulder C0 and leave the R6 arm bent after release.
+- **Fixed:** `playR6` releases any prior active state and writes the equip rest anchor back onto `Right Shoulder` before the pinned `shoulderBaseC0` capture; `attach` keeps the first rest anchor only; release restores `shoulderBaseC0` and sets `Transform` identity; the stance writer still never writes the shoulder; new `scripts/test/test_r6_audit_round15.py`.
+- **Checks:** test_r6_audit_round15 3 pass; focused 23 tests pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1571, day_page.py --check and queue_check.py pass.
+- **New problems:** a rapid re-trigger still needs PC Play or a held proof frame to see the arm stay straight; no trail, aura, fake block, limb C0 write or R15 path.
+- **Not verified here:** no Studio or Play run.
