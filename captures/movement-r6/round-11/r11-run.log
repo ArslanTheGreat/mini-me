@@ -1,0 +1,32 @@
+04:01:38 STATE0 - Current Studio Mode: Edit
+04:01:42 PLAY Game Started
+04:01:43 READY ready
+04:01:45 CAM cam
+04:01:45 TP tp gy=0.000 y=3.05
+04:01:46 PROBE probe
+04:01:55 VIDEO_idle clip=r11-idle-wob-21188000573.mp4 size=16709518 marker_clock=44849.8734
+04:02:04 VIDEO_idlefront clip=r11-idlefront-wob-21188000574.mp4 size=16500433 marker_clock=44858.5159
+04:02:10 VIDEO_walk clip=r11-walk-wob-21188000575.mp4 size=9550205 marker_clock=44867.2039
+04:02:10 CAM_OFF off
+04:02:10 PROBE_STOP stop
+04:02:11 PROBE_ROWS 1445
+04:02:11 TRACK @44846.955 chase IDLE Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.337
+04:02:11 TRACK @44846.955 chase IDLE ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.071
+04:02:11 TRACK @44846.955 chase idle Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.337
+04:02:11 TRACK @44846.955 chase idle ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.071
+04:02:11 TRACK @44865.430 walk walk ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.054
+04:02:11 TRACK @44865.430 walk walk Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.700
+04:02:11 TRACK @44865.529 walk idle ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.154
+04:02:11 TRACK @44865.529 walk idle Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.800
+04:02:11 TRACK @44867.763 walk walk ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.388
+04:02:11 TRACK @44867.763 walk walk Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.033
+04:02:11 TRACK @44867.763 walk walk WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=0.909|weight=0.00|len=0.000|prio=Enum.AnimationPriority.Core|time=0.000
+04:02:11 TRACK @44869.463 walk idle ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.088
+04:02:11 TRACK @44869.463 walk idle Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.150
+04:02:11 CONSOLE_ERRORS 0
+04:02:13 STOP_PLAY Game Stopped
+04:02:13 STATE_END - Current Studio Mode: Edit
+04:02:19 EXTRACT idle frames=183 marker_hits=[(4, 157), (5, 157), (6, 157)]
+04:02:24 EXTRACT idlefront frames=184 marker_hits=[(4, 132), (5, 132), (6, 132)]
+04:02:27 EXTRACT walk frames=107 marker_hits=[(5, 180), (6, 174), (7, 179)]
+04:02:27 ANGLES_WRITTEN captures\movement-r6\round-11\r11-angles.txt

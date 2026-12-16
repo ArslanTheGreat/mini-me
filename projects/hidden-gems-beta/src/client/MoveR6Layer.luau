@@ -51,6 +51,13 @@
 -- sprint 15 deg at 180 deg/s), the chest leads into the turn (lead twist), the outer leg reaches
 -- further around the turn and opens out while the inner leg cuts its back kick short, and the head
 -- looks into the corner.
+-- Round 11 fault (round 10 Play, idle): at rest the layer only restored its own joints, so the idle stayed
+-- the stock running-ready pose: the tool-none pin held the right arm up at 89 deg, the stock idle clip
+-- swung the left arm +-32 deg, the hips and knees stayed straight and the body was dead still. Fix:
+-- relaxed idle. Both arms hang down beside the body (the left-arm swing and the right-arm pin are cancelled
+-- through the shoulder C0 closed loop, arms held just clear of the hips), the knees soften, the weight
+-- drops 0.045 studs, and a 3.2 s breath sways lean, hips, arms and body height a little. The arms ease
+-- from the walk carry into the hang over ~0.2 s and hand back to the carry over 0.16 s on the first step.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -63,7 +70,7 @@ MoveR6Layer.RENDER_NAME = "HG_MoveR6Layer"
 MoveR6Layer.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 9
 MoveR6Layer.RENDER_WRITER = "R6 RootJoint/hip/shoulder C0 offsets after Animator"
 
-MoveR6Layer.ROUND = 10
+MoveR6Layer.ROUND = 11
 
 -- Angles in degrees, times in seconds. enter = 0.25 s to the lean (90% at 0.25 s), leave = 0.30 s settle.
 MoveR6Layer.LEAN = {
@@ -128,6 +135,24 @@ MoveR6Layer.TOOL = {
 }
 
 local TOOL = MoveR6Layer.TOOL
+
+-- Round 11: relaxed idle. settle = seconds to relax into the hanging stance at rest; wake = seconds for the
+-- idle to hand back to the walk/sprint carry on the first step; drop = torso C0 drop in studs (weight
+-- settled); hip = soft knee bend in degrees; lean = small forward torso pitch; arms.leftPitch / rightPitch =
+-- hanging arm pitch in degrees (0 = straight down), out = left arm opening, yaw = right shoulder turn that
+-- keeps the hanging tool clear of the hip; breath = slow sway (period s, lean/hop deg, bob studs, arm deg).
+MoveR6Layer.IDLE = {
+	settle = 0.45,
+	wake = 0.16,
+	armEase = 0.20,
+	drop = 0.045,
+	hip = 3.5,
+	lean = 1.5,
+	arms = { leftPitch = 3.0, rightPitch = 2.0, out = 4.0, yaw = 6.0 },
+	breath = { period = 3.2, lean = 0.9, hip = 0.9, bob = 0.020, arm = 1.3 },
+}
+
+local IDLE = MoveR6Layer.IDLE
 
 -- Round 8: head counter-motion on Neck C0. lean / twist / bank = shares of the body lean, chest
 -- twist and turn bank the neck gives back (1 = fully level / looking ahead; lean 0.90 keeps a small
@@ -285,6 +310,17 @@ local function capture(character)
 		toolDrop = 0,
 		dirSide = 0,
 		dirBack = 0,
+		relax = 0,
+		idleClock = 0,
+		holdLeft = nil,
+		holdRight = nil,
+		airborne = false,
+		fallSpeed = 0,
+		landAt = nil,
+		landAmp = 0,
+		crouchW = 0,
+		crouchL = nil,
+		crouchR = nil,
 		lastYaw = nil,
 		yawRate = 0,
 		wrote = {},
@@ -422,6 +458,16 @@ local function frame(dt: number)
 		state.toolDrop = 0
 		state.dirSide = 0
 		state.dirBack = 0
+		state.relax = 0
+		state.holdLeft = nil
+		state.holdRight = nil
+		state.airborne = false
+		state.fallSpeed = 0
+		state.landAt = nil
+		state.landAmp = 0
+		state.crouchW = 0
+		state.crouchL = nil
+		state.crouchR = nil
 		publish(state, 0, 0, 0, 0, 0, 0, MOM.firstStep)
 		return
 	end
@@ -443,6 +489,31 @@ local function frame(dt: number)
 		state.runBlend = 0
 	end
 	local runBlend = state.runBlend
+
+	-- Round 11: relaxed idle weight. At rest on the ground the layer relaxes into the hanging stance; on the
+	-- first step (or in the air) it hands back to the walk/sprint carry over IDLE.wake. The slow breath runs
+	-- only while relaxed. breath sways lean, hips, height and arms by a small amount.
+	local rest = not moving and onGround
+	local relaxTarget = if rest then 1 else 0
+	local relaxSeconds = if rest then IDLE.settle else IDLE.wake
+	state.relax += (relaxTarget - state.relax) * alpha(dt, relaxSeconds)
+	if relaxTarget == 0 and state.relax < 0.01 then
+		state.relax = 0
+	elseif relaxTarget == 1 and state.relax > 0.995 then
+		state.relax = 1
+	end
+	local relax = state.relax
+	if relax > 0 then
+		state.idleClock += math.clamp(dt or 0, 0, 0.05)
+	end
+	local breath = math.sin(state.idleClock * (2 * math.pi / IDLE.breath.period))
+	local idleLean = (IDLE.lean + IDLE.breath.lean * breath) * relax
+	local idleHip = (IDLE.hip + IDLE.breath.hip * breath) * relax
+	local idleDrop = (IDLE.drop + IDLE.breath.bob * breath) * relax
+	local idleArmL = (IDLE.arms.leftPitch + IDLE.breath.arm * breath) * relax
+	local idleArmR = (IDLE.arms.rightPitch + IDLE.breath.arm * breath) * relax
+	local idleOutL = IDLE.arms.out * relax
+	local idleYawR = IDLE.arms.yaw * relax
 
 	-- Round 9: travel direction against the body's flat facing. sideDot = +1 moving to the body's right,
 	-- -1 to its left; backward when the stick points opposite the facing (|angle| > 115 deg). Eased so a
@@ -665,9 +736,11 @@ local function frame(dt: number)
 
 	-- Round 9: strafe rolls the torso into the travel side (right = +roll, like the turn bank).
 	local sideRoll = DIR.strafe.roll * state.dirSide
-	local rootAngle = math.abs(state.lean) + math.abs(state.twist) + math.abs(state.bank + sideRoll)
-	if rootAngle > 0 then
-		state.joints.root.C0 = pivotAngles(state.baseC0.root, -math.rad(state.lean), twistRad, -math.rad(state.bank + sideRoll))
+	-- Round 11: the relaxed weight adds a small forward lean and a downward torso shift (weight settled, breath bob).
+	local totalLean = state.lean + idleLean
+	local rootAngle = math.abs(totalLean) + math.abs(state.twist) + math.abs(state.bank + sideRoll) + math.abs(idleDrop)
+	if rootAngle > 0.001 then
+		state.joints.root.C0 = pivotShifted(state.baseC0.root, Vector3.new(0, -idleDrop, 0), -math.rad(totalLean), twistRad, -math.rad(state.bank + sideRoll))
 		state.wrote.root = true
 	elseif state.wrote.root then
 		restore(state, "root")
@@ -680,14 +753,17 @@ local function frame(dt: number)
 	local carryCF = CFrame.Angles(0, -twistRad * carry, 0)
 	local leftShift = (carryCF * state.baseC0.leftHip.Position) - state.baseC0.leftHip.Position
 	local rightShift = (carryCF * state.baseC0.rightHip.Position) - state.baseC0.rightHip.Position
-	if extraLeft ~= 0 or outLeft ~= 0 or hipYaw ~= 0 or state.twist ~= 0 then
-		hips.leftHip.C0 = pivotShifted(state.baseC0.leftHip, leftShift, math.rad(extraLeft), hipYawRad, -math.rad(outLeft))
+	-- Round 11: at rest both hips add the small soft-knee bend (idleHip), so the weight settles instead of locking straight.
+	local hipExtraLeft = extraLeft + idleHip
+	local hipExtraRight = extraRight + idleHip
+	if hipExtraLeft ~= 0 or outLeft ~= 0 or hipYaw ~= 0 or state.twist ~= 0 then
+		hips.leftHip.C0 = pivotShifted(state.baseC0.leftHip, leftShift, math.rad(hipExtraLeft), hipYawRad, -math.rad(outLeft))
 		state.wrote.leftHip = true
 	elseif state.wrote.leftHip then
 		restore(state, "leftHip")
 	end
-	if extraRight ~= 0 or outRight ~= 0 or hipYaw ~= 0 or state.twist ~= 0 then
-		hips.rightHip.C0 = pivotShifted(state.baseC0.rightHip, rightShift, math.rad(extraRight), hipYawRad, math.rad(outRight))
+	if hipExtraRight ~= 0 or outRight ~= 0 or hipYaw ~= 0 or state.twist ~= 0 then
+		hips.rightHip.C0 = pivotShifted(state.baseC0.rightHip, rightShift, math.rad(hipExtraRight), hipYawRad, math.rad(outRight))
 		state.wrote.rightHip = true
 	elseif state.wrote.rightHip then
 		restore(state, "rightHip")
@@ -697,7 +773,7 @@ local function frame(dt: number)
 	-- (torso world = Rx(-lean) * Ry(twist) * Rz(-bank), so the neck turns by its inverse): the head
 	-- stays level and looks ahead while the chest twists and the body leans.
 	if hips.neck and state.baseC0.neck then
-		local headLean = state.lean * HEAD.lean
+		local headLean = totalLean * HEAD.lean
 		-- Round 10: the head also looks into the turn (turnLook deg at full yaw rate).
 		local headTwist = state.twist * HEAD.twist + TURN.turnLook * turnAmt
 		local headBank = (state.bank + sideRoll) * HEAD.bank
@@ -717,6 +793,8 @@ local function frame(dt: number)
 	local armOutLeft, armOutRight = 0, 0
 	local shouldersReady = hips.leftShoulder and hips.rightShoulder and state.baseC0.leftShoulder and state.baseC0.rightShoulder and state.leftArm and state.rightArm
 	if moving and hipsReady and shouldersReady then
+		state.holdLeft = nil
+		state.holdRight = nil
 		-- Round 4: left arm keeps the full swing (clip swing plus gain, opening out on the forward swing).
 		local measuredLeft = limbPitch(state.torso, state.leftArm, 0)
 		local measuredRight = limbPitch(state.torso, state.rightArm, 0)
@@ -724,42 +802,91 @@ local function frame(dt: number)
 		local gain = ARMS.gain.walk + (ARMS.gain.sprint - ARMS.gain.walk) * runBlend
 		-- Round 9: strafe and backward keep only part of the arm swing.
 		local armScale = (1 - (1 - DIR.strafe.armKeep) * wS) * (1 - (1 - DIR.back.armKeep) * wB)
-		local desiredLeft = scale * clipArm * (1 + gain) * armScale
+		-- Round 11: on the first step the hanging idle arm hands over to the walk swing through relax (no snap).
+		local walkLeft = scale * clipArm * (1 + gain) * armScale
+		local desiredLeft = walkLeft + (idleArmL - walkLeft) * relax
 		local outFull = ARMS.out.walk + (ARMS.out.sprint - ARMS.out.walk) * runBlend
 		local fwd = clipArm / ARMS.armPeak
 		armExtraLeft = math.clamp(state.armExtraLeft + (desiredLeft - measuredLeft), ARMS.clampMin, ARMS.clampMax)
-		armOutLeft = scale * outFull * math.clamp(fwd, 0, 1)
+		local walkOutLeft = scale * outFull * math.clamp(fwd, 0, 1)
+		armOutLeft = walkOutLeft + (idleOutL - walkOutLeft) * relax
 		-- Round 6: right arm carries the tool. It lowers from the stock tool hold to the carry pitch
 		-- over TOOL.drop (toolDrop), swings a smaller amount opposite the left arm, and stays open to
 		-- the right so the pickaxe stays clear of the chest, head up, the whole stride.
-		state.toolDrop += (1 - state.toolDrop) * alpha(dt, TOOL.drop)
+		-- Round 11: when the first step starts from the relaxed idle the arm is already lowered, so the
+		-- carry weight is 1 - relax; the lift from hang to carry then follows relax alone (no snap).
+		if relax > 0 then
+			state.toolDrop = 1 - relax
+		else
+			state.toolDrop += (1 - state.toolDrop) * alpha(dt, TOOL.drop)
+			if state.toolDrop > 0.999 then
+				state.toolDrop = 1
+			end
+		end
 		local carry = TOOL.carry.walk + (TOOL.carry.sprint - TOOL.carry.walk) * runBlend
 		local swing = (TOOL.swing.walk + (TOOL.swing.sprint - TOOL.swing.walk) * runBlend) * armScale
 		local toolYaw = TOOL.yaw.walk + (TOOL.yaw.sprint - TOOL.yaw.walk) * runBlend
 		local carryTarget = carry - scale * swing * math.clamp(fwd, -1, 1)
-		local desiredRight = TOOL.hold + (carryTarget - TOOL.hold) * state.toolDrop
+		-- Round 11: the hanging tool arm lifts from the idle hang to the carry target through relax (no snap to
+		-- the stock pin); after the handoff the round 6 toolDrop blend from TOOL.hold keeps the old start for
+		-- any other start (for example straight out of a jump).
+		local desiredRight
+		if relax > 0 then
+			desiredRight = carryTarget + (idleArmR - carryTarget) * relax
+		else
+			desiredRight = TOOL.hold + (carryTarget - TOOL.hold) * state.toolDrop
+		end
 		armExtraRight = math.clamp(state.armExtraRight + (desiredRight - measuredRight), ARMS.clampMin, ARMS.clampMax)
-		armOutRight = toolYaw * state.toolDrop
+		local carryYaw = toolYaw * state.toolDrop
+		armOutRight = carryYaw + (idleYawR - carryYaw) * relax
 	else
-		-- Round 5: after a stop the arm C0 extras ease back to rest (the right arm drifts up to the tool
-		-- hold instead of jumping to it in one frame).
 		state.toolDrop = 0
-		local k = alpha(dt, MOM.settle)
-		armExtraLeft = state.armExtraLeft * (1 - k)
-		armExtraRight = state.armExtraRight * (1 - k)
-		armOutLeft = state.armOutLeft * (1 - k)
-		armOutRight = state.armOutRight * (1 - k)
-		if math.abs(armExtraLeft) < 0.1 then
-			armExtraLeft = 0
-		end
-		if math.abs(armExtraRight) < 0.1 then
-			armExtraRight = 0
-		end
-		if armOutLeft < 0.05 then
-			armOutLeft = 0
-		end
-		if armOutRight < 0.05 then
-			armOutRight = 0
+		if rest and shouldersReady then
+			-- Round 11: relaxed idle. Both arms hang down beside the body. The held pitch starts from the
+			-- measured arm on the first rest frame (no snap from the carry), eases to the hanging pitch, and a
+			-- closed loop holds it there: it cancels the stock idle left-arm swing and the tool-none right-arm
+			-- pin. The slow breath sways both arms a little. out/yaw ease to the small relaxed opening.
+			local measuredLeft = limbPitch(state.torso, state.leftArm, 0)
+			local measuredRight = limbPitch(state.torso, state.rightArm, 0)
+			if state.holdLeft == nil then
+				state.holdLeft = measuredLeft
+				state.holdRight = measuredRight
+			end
+			local ease = alpha(dt, IDLE.armEase)
+			state.holdLeft += (idleArmL - state.holdLeft) * ease
+			state.holdRight += (idleArmR - state.holdRight) * ease
+			armExtraLeft = math.clamp(state.armExtraLeft + (state.holdLeft - measuredLeft), ARMS.clampMin, ARMS.clampMax)
+			armExtraRight = math.clamp(state.armExtraRight + (state.holdRight - measuredRight), ARMS.clampMin, ARMS.clampMax)
+			armOutLeft = state.armOutLeft + (idleOutL - state.armOutLeft) * ease
+			armOutRight = state.armOutRight + (idleYawR - state.armOutRight) * ease
+			if math.abs(armOutLeft) < 0.05 then
+				armOutLeft = 0
+			end
+			if math.abs(armOutRight) < 0.05 then
+				armOutRight = 0
+			end
+		else
+			-- Round 5: in the air (or without shoulders) the arm C0 extras ease back to rest so the stock jump
+			-- clip shows through.
+			state.holdLeft = nil
+			state.holdRight = nil
+			local k = alpha(dt, MOM.settle)
+			armExtraLeft = state.armExtraLeft * (1 - k)
+			armExtraRight = state.armExtraRight * (1 - k)
+			armOutLeft = state.armOutLeft * (1 - k)
+			armOutRight = state.armOutRight * (1 - k)
+			if math.abs(armExtraLeft) < 0.1 then
+				armExtraLeft = 0
+			end
+			if math.abs(armExtraRight) < 0.1 then
+				armExtraRight = 0
+			end
+			if armOutLeft < 0.05 then
+				armOutLeft = 0
+			end
+			if armOutRight < 0.05 then
+				armOutRight = 0
+			end
 		end
 	end
 	state.armExtraLeft = armExtraLeft
@@ -814,6 +941,8 @@ print(string.format("[MoveR6] round %d tool hold (right arm): carry walk %.1f sp
 	MoveR6Layer.ROUND, TOOL.carry.walk, TOOL.carry.sprint, TOOL.swing.walk, TOOL.swing.sprint, TOOL.yaw.walk, TOOL.yaw.sprint))
 print(string.format("[MoveR6] round %d head counter: lean share %.2f, twist %.2f, bank %.2f",
 	MoveR6Layer.ROUND, HEAD.lean, HEAD.twist, HEAD.bank))
+print(string.format("[MoveR6] round %d idle: settle %.2f s, wake %.2f s, drop %.3f st, hip %.1f, lean %.1f, arms hang L %.1f R %.1f out %.1f yaw %.1f, breath %.1f s",
+	MoveR6Layer.ROUND, IDLE.settle, IDLE.wake, IDLE.drop, IDLE.hip, IDLE.lean, IDLE.arms.leftPitch, IDLE.arms.rightPitch, IDLE.arms.out, IDLE.arms.yaw, IDLE.breath.period))
 print(string.format("[MoveR6] round %d directions: strafe lead %.1f cross %.1f clipScale %.2f foreKeep %.2f roll %.1f; back reach/kick/out walk %.1f/%.1f/%.1f clipScale %.2f lean %.1f",
 	MoveR6Layer.ROUND, DIR.strafe.lead, DIR.strafe.cross, DIR.strafe.clipScale, DIR.strafe.foreKeep, DIR.strafe.roll,
 	DIR.back.reach.walk, DIR.back.kick.walk, DIR.back.out.walk, DIR.back.clipScale, DIR.back.lean))

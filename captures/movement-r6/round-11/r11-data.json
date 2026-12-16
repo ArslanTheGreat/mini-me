@@ -1,0 +1,48 @@
+{
+ "passes": {
+  "idle": {
+   "clip": "C:\\Users\\tahas\\OneDrive\\Documents\\hiddengems\\mini-me\\.tmp_move\\move-clips\\r11-idle-wob-21188000573.mp4",
+   "marker_clock": 44849.873444
+  },
+  "idlefront": {
+   "clip": "C:\\Users\\tahas\\OneDrive\\Documents\\hiddengems\\mini-me\\.tmp_move\\move-clips\\r11-idlefront-wob-21188000574.mp4",
+   "marker_clock": 44858.515943
+  },
+  "walk": {
+   "clip": "C:\\Users\\tahas\\OneDrive\\Documents\\hiddengems\\mini-me\\.tmp_move\\move-clips\\r11-walk-wob-21188000575.mp4",
+   "marker_clock": 44867.203871
+  }
+ },
+ "chosen": {
+  "idle|breath-peak": {
+   "file": "r11-idle-breath-peak.jpg",
+   "fidx": 45,
+   "t": 44851.231
+  },
+  "idle|arms-down": {
+   "file": "r11-idle-arms-down.jpg",
+   "fidx": 76,
+   "t": 44852.2837
+  },
+  "idlefront|breath-peak": {
+   "file": "r11-idlefront-breath-peak.jpg",
+   "fidx": 1,
+   "t": 44857.6301
+  },
+  "idlefront|arms-down": {
+   "file": "r11-idlefront-arms-down.jpg",
+   "fidx": 77,
+   "t": 44860.9472
+  },
+  "walk|carry": {
+   "file": "r11-walk-carry.jpg",
+   "fidx": 40,
+   "t": 44868.381
+  },
+  "walk|stopped-idle": {
+   "file": "r11-walk-stopped-idle.jpg",
+   "fidx": 84,
+   "t": 44869.8473
+  }
+ }
+}
