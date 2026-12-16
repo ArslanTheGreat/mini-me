@@ -1,0 +1,15 @@
+PICKAXE AUDIT PASS 2 ROUND 02
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass2_round02.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round02  # before fix
+baseline failed before fix: banner width had 1280 fallback and no CurrentCamera rebind (recorded during initial run)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round02 scripts.test.test_pickaxe_juice scripts.test.test_map_pass4_round18  # after fix
+.....................
+----------------------------------------------------------------------
+Ran 21 tests in 0.009s
+
+OK
+EXIT=0

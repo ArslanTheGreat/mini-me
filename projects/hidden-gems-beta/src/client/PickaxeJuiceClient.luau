@@ -416,7 +416,10 @@ end
 
 local function bannerWidth(): number
 	local camera = workspace.CurrentCamera
-	local screen = camera and camera.ViewportSize.X or 1280
+	local screen = camera and camera.ViewportSize.X or 0
+	if type(screen) ~= "number" or screen <= 0 then
+		screen = 320
+	end
 	return math.min(520, math.max(220, screen - 24))
 end
 
@@ -438,12 +441,29 @@ banner.Parent = gui
 local bannerCorner = Instance.new("UICorner")
 bannerCorner.CornerRadius = UDim.new(0, 10)
 bannerCorner.Parent = banner
-local bannerCamera = workspace.CurrentCamera
-if bannerCamera then
-	bannerCamera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
-		banner.Size = UDim2.fromOffset(bannerWidth(), 54)
-	end)
+local bannerCamera = nil
+local bannerCameraConn = nil
+
+local function bindBannerCamera()
+	local camera = workspace.CurrentCamera
+	if camera == bannerCamera then
+		return
+	end
+	if bannerCameraConn then
+		bannerCameraConn:Disconnect()
+		bannerCameraConn = nil
+	end
+	bannerCamera = camera
+	if camera then
+		bannerCameraConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+			banner.Size = UDim2.fromOffset(bannerWidth(), 54)
+		end)
+	end
+	banner.Size = UDim2.fromOffset(bannerWidth(), 54)
 end
+
+bindBannerCamera()
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindBannerCamera)
 
 -- Pass 4 round 18: one banner at a time, so a second rare drop waits its turn instead of being hidden early.
 local bannerQueue = {}

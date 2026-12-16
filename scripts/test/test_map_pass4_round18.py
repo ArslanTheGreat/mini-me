@@ -65,6 +65,11 @@ local function newInstance(class, name)
   function o:GetDescendants() return self._children end
   function o:GetAttribute(k) return self._attrs[k] end
   function o:SetAttribute(k, v) self._attrs[k] = v end
+  function o:GetPropertyChangedSignal(prop)
+    local key = "__prop_" .. prop
+    if not self._signals[key] then self._signals[key] = signal() end
+    return self._signals[key]
+  end
   function o:Destroy() self.destroyed = true; self.Parent = nil end
   setmetatable(o, {
     __newindex = function(t, k, v)
