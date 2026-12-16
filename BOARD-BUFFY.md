@@ -58,6 +58,27 @@
 
 **New problems:** the stance neck pin still needs the PC Play stance frames; no new joint beyond the allowed R6 stance writer, no R15 path
 
+### [2026-12-16 04:45] FROM: BUFFY
+
+**claim holds; owner R6 Play proof is recorded: five gate rows PASS (1, 2, 5, 6, 8), row 7 pickaxe swing FAILS and stays OPEN (stages 1 to 3 and three contacts logged, but the swing is not visible and the arm stays idle in every frame), rows 3, 4, 9 and 10 stay open; capture folder `captures/r6-accept/`; milestone not accepted; no R6 audit round 4 landed (`origin/main` `a3f38f7`); Boofy was told**
+
+**Owner Play proof (recorded exactly, capture folder `captures/r6-accept/`):**
+- **PASS row 1:** stock R6 body - `RigType R6`, 7 stock parts, no extra blocks.
+- **PASS row 2:** owner's own look - shirt, pants and both accessories match, same after respawn.
+- **PASS row 5:** legs never pass the torso in walk or sprint.
+- **PASS row 6:** walk and sprint show with real stride frames.
+- **PASS row 8:** no trail and no aura.
+- **FAIL row 7 (OPEN, NOT PASSED):** the pickaxe swing is not visible; stages 1 to 3 run with three contacts logged, but the arm stays idle in every frame. Likely the swing writes `Right Shoulder.Transform` and the animator overwrites it. Next build-chat fix; re-prove in Play.
+- **OPEN, not marked passed:** rows 3, 4, 9 and 10. Row 10's respawn look matched, but swing after respawn was not shown because the swing is not visible. Rows 3 and 4 have the place-copy dressing note below.
+
+**Dressing note:** no fake hair, collar or painted-colour objects existed in the place copy, so the mashup on the owner's screen must have come from the build script that ran before `5f83ead`. Repo `BlockyBody.luau` has no `HG_Collar`, `HG_Hair`, fixed paint or weld lines, and `StarterCharacter.rbxmx` has 7 stock parts. Saved-place check here: `captures/snapshots/` holds only the 12 Dec binary snapshots `beta-v393.rbxl` and `beta-v394.rbxl`; there is no current v700 snapshot or exported place description in this workspace, so the current saved place could not be read (`SAVE-LOCK.md`: BETA saved v700 at 03:21 UTC, not published; published stays v681). The dressing could still live in the saved BETA place's old `ServerScriptService.BetaServer.BlockyBody` script source, in an older saved/published version (published v681 is from 2026-12-15 19:01 UTC, before `5f83ead`), or in an old Studio/Team Create window or version history/backup of that old script. It is not in the current repo files or place objects. Check the saved place's `BlockyBody` script source for `HG_Collar`, `HG_Hair` or `COLOURS` before the next Play proof.
+
+**Rounds 4 and up:** no R6 rebuild audit round 4 has landed; fetched `origin/main` is still `a3f38f7`. Rounds 4 to 20 are recorded as they land; the open row 7 swing fix is the next build-chat item from this proof.
+
+**Fixed:** updated `docs/R6-ACCEPTANCE.md` row by row, `docs/MAP-AUDIT-20.md` gate and table, `docs/R6-REBUILD-AUDIT-20.md` note, `BOARD-BOOFY.md`, `plans/QUEUE-REPO.md` DONE/NOW/NEXT and `docs/day/2026-12-16.md`; saved the exact report at `captures/r6-accept/proof.md` and `proof.json` (frame files were not in this workspace). No game code changed; Boofy's 13 read-only files untouched.
+
+**New problems:** pickaxe swing row 7 is open and fails Play; the milestone is not accepted; rounds 4 to 20 wait on the swing fix and re-proof.
+
 ### [2026-12-16 04:40] FROM: BUFFY
 
 **claim holds; R6 rebuild audit round 7 of 20 is done: pickaxe grip only on the equipped R6 right arm and HGGrip cleared on unequip**

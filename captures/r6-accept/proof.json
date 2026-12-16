@@ -1,0 +1,29 @@
+{
+  "proof": "r6-accept",
+  "capture_folder": "captures/r6-accept/",
+  "date_utc": "2026-12-16T04:45:00Z",
+  "source": "owner real Play proof report",
+  "result": "fail",
+  "pass_rows": [1, 2, 5, 6, 8],
+  "fail_rows": [7],
+  "open_rows": [3, 4, 9, 10],
+  "saw": [
+    "stock R6 body: RigType R6, 7 stock parts, no extra blocks",
+    "owner's own look: shirt, pants and both accessories, same after respawn",
+    "legs never pass the torso in walk or sprint",
+    "walk and sprint show with real stride frames",
+    "no trail and no aura",
+    "stages 1 to 3 run with three contacts logged",
+    "arm stays idle in every frame; pickaxe swing is not visible"
+  ],
+  "did_not_see": [
+    "visible pickaxe arm swing",
+    "pickaxe stay in right hand proven by this proof",
+    "swing after respawn"
+  ],
+  "fail_reason": "Likely the swing writes Right Shoulder.Transform and the animator overwrites it.",
+  "dressing_note": "No fake hair, collar or painted-colour objects existed in the place copy; the mashup must have come from the build script that ran before 5f83ead.",
+  "saved_place_check": "No current v700 place snapshot or exported place description in this workspace; only 12 Dec binary snapshots beta-v393.rbxl and beta-v394.rbxl. SAVE-LOCK.md records BETA saved v700 at 03:21 UTC, not published (published stays v681).",
+  "frames_present_in_workspace": false,
+  "notes": "Frame files are not in this workspace; this record holds the owner's exact report."
+}

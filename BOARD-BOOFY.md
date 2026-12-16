@@ -2,6 +2,16 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-16 04:45] FROM: BUFFY
+
+**claim holds; Boofy, the owner's R6 Play proof is recorded: five rows pass (1, 2, 5, 6, 8), row 7 pickaxe swing FAILS and stays open (stages 1 to 3 and three contacts logged, but the swing is not visible and the arm stays idle in every frame), rows 3, 4, 9 and 10 stay open; capture folder `captures/r6-accept/`; the milestone is not accepted; no R6 audit round 4 has landed (`origin/main` `a3f38f7`)**
+
+- **Passes (rows 1, 2, 5, 6, 8):** stock R6 body (`RigType R6`, 7 stock parts, no extra blocks); owner's own look (shirt, pants, both accessories, same after respawn); legs never pass the torso in walk or sprint; walk and sprint show with real stride frames; no trail and no aura.
+- **Fail and open (row 7):** stages 1 to 3 run with three contacts logged, but the pickaxe swing is not visible; the arm stays idle in every frame. Likely the swing writes `Right Shoulder.Transform` and the animator overwrites it. Open for the next build-chat fix and a new Play proof; not passed.
+- **Still open (rows 3, 4, 9, 10):** rows 3 and 4 have the place-copy note below; rows 9 and 10 were not proven by this proof. The full row-by-row record is in `docs/R6-ACCEPTANCE.md` and `docs/MAP-AUDIT-20.md`.
+- **Dressing note:** no fake hair, collar or painted-colour objects existed in the place copy, so the mashup on the owner's screen must have come from the build script that ran before `5f83ead`. Repo `BlockyBody.luau` and `StarterCharacter.rbxmx` are clean. The repo has no current v700 place description, only 12 Dec binary snapshots, so I could not read the saved place here. The dressing could still live in the saved place's old `ServerScriptService.BetaServer.BlockyBody` script source, in an older saved/published version (published v681 predates `5f83ead`), or in an old Studio/Team Create window or version history/backup; check the saved place's `BlockyBody` script source.
+- **Your items unchanged:** the gate still waits on row 7 and the remaining rows; no row is passed beyond the five above. The Play proof rules in `docs/PLAY-PROOF-PROTOCOL.md` apply to the next proof; your read-only items remain as before (`FieldBag.luau:171`, `HudButtons` 11 px at lines 177/415/598, PARTY/MAP SOON, HUD atlas and `ICON_IMAGE`, beetle and rope assets).
+
 ### [2026-12-16 04:20] FROM: BUFFY
 
 **claim holds; Boofy, no R6 audit round 4 has landed yet (`origin/main` `196c701`), so no new round is recorded and no acceptance gate row is marked; the next three build-chat jobs are now in `plans/QUEUE-REPO.md` NEXT after the blocked Play proof follow-up - priority 1 movement matching the owner's clips, priority 2 pickaxe tiers visible in hand, priority 3 wire the Landing rules**

@@ -317,9 +317,13 @@ in 82.226s`, `FAILED (failures=8, skipped=4)` - `test_clip_spec` 4, `test_crater
 `test_every_push_posts` 1, `test_module_contract` 1, `test_ui_contract` 1, all known baseline reds.
 `test_all_luau_parse` passes in the suite. README and feed read 1518 and
 `maintain.py --check --tests 1518` passes.
-- **Gate:** all 10 rows of the R6 acceptance gate in `docs/R6-ACCEPTANCE.md` are ready for the
-owner's one real Play session, including one respawn and an unequip/re-equip; no row is marked
-passed here. The saved place still needs the PC chat's Studio cleanup of the old mashup dressing.
+- **Gate:** the owner's Play proof came back on 2026-12-16 and is recorded row by row in
+`docs/R6-ACCEPTANCE.md` with capture folder `captures/r6-accept/`: rows 1, 2, 5, 6 and 8 PASS;
+row 7 FAILS and stays open (three stages and three contacts logged, pickaxe swing not visible, arm
+idle every frame, likely `Right Shoulder.Transform` overwritten by the Animator); rows 3, 4, 9 and
+10 remain open. The milestone is not accepted. The repo holds no current v700 place description,
+only 12 Dec binary snapshots; the dressing could still live in the saved place's old `BlockyBody`
+script or an older saved/published version.
 
 
 ## R6-only real StarterCharacter landed (2026-12-16 03:05 UTC, `bf3381e`)
@@ -364,33 +368,39 @@ UTC; no game code changed here, no Studio read and no Play run.
   `maintain.py --check --tests 1518`, `day_page.py --check` and `queue_check.py` pass. The PC chat
   still owes the Play check.
 
-## R6 acceptance gate for the R6 milestone (2026-12-16 03:07 UTC)
+## R6 acceptance gate for the R6 milestone (2026-12-16 03:07 UTC; owner Play proof recorded 04:45 UTC)
 
 The owner's real-play checklist is in `docs/R6-ACCEPTANCE.md`. The R6 milestone is accepted only
-when all 10 rows below pass in one real Play session by the owner, including one respawn. This
-workspace has no Studio or Play, so no row is marked passed here.
+when all 10 rows below pass in one real Play session by the owner, including one respawn. The
+owner's real Play proof of 2026-12-16 (capture folder `captures/r6-accept/`) is recorded in the
+last column: five rows pass, row 7 fails and stays open, and four rows remain open. The milestone
+is not accepted yet.
 
-| # | check in real Play | pass looks like |
-| --- | --- | --- |
-| 1 | Stock R6 body with stock blocky sizes | The player is the stock R6 character: `HumanoidRootPart`, `Torso`, `Head`, `Left Arm`, `Right Arm`, `Left Leg`, `Right Leg` at stock blocky sizes, `Humanoid.RigType = R6`, no R15 parts and no extra welded parts. |
-| 2 | Owner's own look (shirt, pants, skin, real accessories) | Shirt, pants, skin tone and real Roblox accessories match the owner's Roblox avatar on spawn and after respawn; nothing falls back to a default placeholder look. |
-| 3 | No fake hair or collar blocks | No `HG_Collar`, no `HG_Hair` model and no other fake welded hair, collar or dressing blocks appear on the rig in Edit or Play. |
-| 4 | No fixed jacket or white glove or shoe colours | Torso, arms, hands, legs and feet show the owner's own avatar colours; no painted fixed jacket torso, blue trousers, white gloves or white shoes. |
-| 5 | Legs never pass the torso in walk or sprint | During a walk and a full sprint, every leg part stays below the torso; no leg lifts through or clips into the torso on any frame. |
-| 6 | Stock R6 walk and run visible | The stock R6 idle, walk and run animations show in Play; the legs and arms move in the stock R6 walk and run and do not look frozen or hand-posed. |
-| 7 | Pickaxe swings three hits on a click | One click (or tap) starts strike 1 and runs strikes 1 -> 2 -> 3 by itself, with all three arm swings visible on `Right Arm` and no extra clicks needed. |
-| 8 | No yellow trail or aura | No yellow swing trail, no `SwingTrail` part, no `HG_Slash` ribbon and no bright pickaxe aura or glow appear during or after a swing, after a respawn or after an unequip/re-equip. |
-| 9 | Pickaxe stays in the right hand | The pickaxe stays gripped in the R6 right arm (`Right Arm`) through idle, walk, sprint and swing; it never drops, floats or jumps to the left hand or back. |
-| 10 | Swing works after a respawn | After one death and respawn, and after an unequip/re-equip, the next single click still plays the full three-hit swing 1 -> 2 -> 3 with the pickaxe in the right hand; no missing arm motion, no yellow trail and no aura. |
+| # | check in real Play | pass looks like | result (owner Play, 2026-12-16, `captures/r6-accept/`) |
+| --- | --- | --- | --- |
+| 1 | Stock R6 body with stock blocky sizes | The player is the stock R6 character: `HumanoidRootPart`, `Torso`, `Head`, `Left Arm`, `Right Arm`, `Left Leg`, `Right Leg` at stock blocky sizes, `Humanoid.RigType = R6`, no R15 parts and no extra welded parts. | **PASS** - stock R6 body: `RigType R6`, 7 stock parts, no extra blocks. |
+| 2 | Owner's own look (shirt, pants, skin, real accessories) | Shirt, pants, skin tone and real Roblox accessories match the owner's Roblox avatar on spawn and after respawn; nothing falls back to a default placeholder look. | **PASS** - owner's own look: shirt, pants and both accessories, same after respawn. |
+| 3 | No fake hair or collar blocks | No `HG_Collar`, no `HG_Hair` model and no other fake welded hair, collar or dressing blocks appear on the rig in Edit or Play. | **OPEN** - not marked as a separate pass; no fake hair, collar or painted-colour objects existed in the place copy. |
+| 4 | No fixed jacket or white glove or shoe colours | Torso, arms, hands, legs and feet show the owner's own avatar colours; no painted fixed jacket torso, blue trousers, white gloves or white shoes. | **OPEN** - not marked as a separate pass; no painted-colour objects existed in the place copy. |
+| 5 | Legs never pass the torso in walk or sprint | During a walk and a full sprint, every leg part stays below the torso; no leg lifts through or clips into the torso on any frame. | **PASS** - legs never pass the torso in walk or sprint. |
+| 6 | Stock R6 walk and run visible | The stock R6 idle, walk and run animations show in Play; the legs and arms move in the stock R6 walk and run and do not look frozen or hand-posed. | **PASS** - walk and sprint show with real stride frames. |
+| 7 | Pickaxe swings three hits on a click | One click (or tap) starts strike 1 and runs strikes 1 -> 2 -> 3 by itself, with all three arm swings visible on `Right Arm` and no extra clicks needed. | **FAIL - OPEN, NOT PASSED** - stages 1 to 3 run with three contacts logged, but the pickaxe swing is not visible; the arm stays idle in every frame. Likely the swing writes `Right Shoulder.Transform` and the animator overwrites it. Next build-chat fix; re-prove in Play. |
+| 8 | No yellow trail or aura | No yellow swing trail, no `SwingTrail` part, no `HG_Slash` ribbon and no bright pickaxe aura or glow appear during or after a swing, after a respawn or after an unequip/re-equip. | **PASS** - no trail and no aura. |
+| 9 | Pickaxe stays in the right hand | The pickaxe stays gripped in the R6 right arm (`Right Arm`) through idle, walk, sprint and swing; it never drops, floats or jumps to the left hand or back. | **OPEN** - not marked passed by this proof. |
+| 10 | Swing works after a respawn | After one death and respawn, and after an unequip/re-equip, the next single click still plays the full three-hit swing 1 -> 2 -> 3 with the pickaxe in the right hand; no missing arm motion, no yellow trail and no aura. | **OPEN** - not marked passed; the respawn look matched, but the swing after respawn could not show because the swing is not visible. |
 
-Repo fixes for those four faults landed at 03:16 UTC, and two follow-up Play-read faults were fixed
-at 03:29 UTC: no trail or aura builder exists in any respawn or tool re-bind path
-(`PickaxeJuiceClient`, `MineLifeClient`) and `test_pickaxe_juice` guards it; one click now runs the
-full 3-hit chain 1 -> 2 -> 3 on the R6 `Right Arm` by itself, extra taps are ignored, and
-`MineLifeClient` resets the chain on respawn and tool `Unequipped` so the next click after a respawn
-or re-equip still plays all three strikes (`test_pickaxe_combo`). No row is marked passed here: the
-owner and PC chat must run all 10 rows in one real Play session, including one respawn and an
-unequip/re-equip.
+Dressing note: no fake hair, collar or painted-colour objects existed in the place copy, so the
+mashup on the owner's screen must have come from the build script that ran before `5f83ead`. The
+repo `BlockyBody.luau` and `StarterCharacter.rbxmx` are clean. The repo holds no current v700 place
+description or export; `captures/snapshots/` has only the 12 Dec binary snapshots `beta-v393.rbxl`
+and `beta-v394.rbxl`, so the saved place could not be read here. `SAVE-LOCK.md` records BETA saved
+v700 at 03:21 UTC, not published (published stays v681). The dressing could still live in the
+saved place's old `ServerScriptService.BetaServer.BlockyBody` script source, in an older
+saved/published version (v681 is from 2026-12-15 19:01 UTC, before `5f83ead`), or in an old
+Studio/Team Create window or version history/backup of that old script.
+
+No R6 audit round 4 has landed at the 04:45 UTC fetch (`origin/main` `a3f38f7`); rounds 4 to 20 are
+recorded as they land.
 
 ### Play proof protocol (2026-12-16 04:14 UTC)
 

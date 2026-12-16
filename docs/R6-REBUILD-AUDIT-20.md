@@ -1,6 +1,8 @@
 # R6 rebuild audit: 20 rounds (2026-12-16)
 
-Scope: the R6 player rebuild only - `BlockyBody`, `StarterCharacter`, `MovePose` / `MovePoseRunner`, `FootIK`, `Pickaxe*`, `MineLife*`, stance code, and the client controls that touch the rig. Boofy's 13 read-only files stay untouched. No trail, aura, fake body block, limb C0 write or R15 path comes back. Every round keeps `maintain.py --check`, `day_page.py --check` and `queue_check.py` green. Rounds 4 to 20 wait for the PC chat's Play proof.
+Scope: the R6 player rebuild only - `BlockyBody`, `StarterCharacter`, `MovePose` / `MovePoseRunner`, `FootIK`, `Pickaxe*`, `MineLife*`, stance code, and the client controls that touch the rig. Boofy's 13 read-only files stay untouched. No trail, aura, fake body block, limb C0 write or R15 path comes back. Every round keeps `maintain.py --check`, `day_page.py --check` and `queue_check.py` green.
+
+**Play proof input (2026-12-16 04:45 UTC):** the owner's real Play proof came back with five R6 acceptance rows passing (1, 2, 5, 6 and 8) and row 7 failing and open - stages 1 to 3 run with three contacts logged, but the pickaxe swing is not visible and the arm stays idle in every frame, likely because `Right Shoulder.Transform` is overwritten by the Animator. Rows 3, 4, 9 and 10 remain open; the milestone is not accepted. Full row-by-row record is in `docs/R6-ACCEPTANCE.md`; capture folder `captures/r6-accept/`. No R6 audit round 4 has landed (`origin/main` `a3f38f7`); rounds 4 to 20 are recorded as they land.
 
 | round | findings | fixes | checks | new problems |
 | --- | --- | --- | --- | --- |
