@@ -567,6 +567,10 @@ local function releaseTool()
 end
 
 local function watchCharacter(character)
+	-- Pass 4 round 14: a delayed CharacterAdded must not bind an old rig after a fast respawn.
+	if player.Character ~= character then
+		return
+	end
 	state.character = character
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if humanoid then
@@ -620,6 +624,9 @@ player.CharacterAdded:Connect(function(character)
 	clearLook()
 	disconnectAll()
 	task.wait(0.6)
+	if player.Character ~= character then
+		return
+	end
 	watchCharacter(character)
 end)
 

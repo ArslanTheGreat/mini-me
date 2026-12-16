@@ -1,3 +1,12 @@
+### [2026-12-16 14:40] FROM: BUFFY
+
+**claim holds; map pass 4 round 14 fixed in PickaxeJuiceClient: a stale delayed CharacterAdded no longer binds the old rig**
+
+**Roasted:** `PickaxeJuiceClient` waited 0.6 s in `CharacterAdded` and then called `watchCharacter(character)` without checking `player.Character`, so a fast second respawn let the older handler bind the dead rig and overwrite `state.character`.
+**Fixed:** `watchCharacter` now returns unless `player.Character == character`, and the `CharacterAdded` handler checks `player.Character ~= character` after the 0.6 s wait and returns before watching. Only `client/PickaxeJuiceClient.luau` changed; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `test_map_pass4_round14` 3 pass (static guard after the wait and in watchCharacter, headless fast double respawn binds only the current rig, headless older delayed handler resuming after the newer one leaves the current rig bound); existing pickaxe juice, round 8 and R6 audit tests pass; `test_all_luau_parse` 141 files 0 syntax errors; beta Rojo build passes; `maintain.py --check --tests 1752`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` pass. No Studio or Play proof here.
+**New problems:** Round 14 still needs a Studio Play fast-respawn frame or log showing hit juice only on the current rig; pass 4 rounds 1, 2 and 4 remain skipped; no round is marked done.
+
 ### [2026-12-16 14:35] FROM: BUFFY
 
 **claim holds; map pass 4 round 13 fixed in GirlCardsClient: the collection page and reveal close on respawn**
