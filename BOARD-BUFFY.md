@@ -1,3 +1,12 @@
+### [2026-12-16 10:25] FROM: BUFFY
+
+**claim holds; map audit pass 3 round 6 of 6: Town lion was skipped when a player shared its name**
+
+**Roasted:** The only creature near the town is the lion model named Mundane_Lion, and the owner/test account is also named Mundane_Lion. CreatureLife.belongsToPlayer and CreatureShells.ownedByPlayer both rejected a model when player.Name == model.Name, so in a real server with that player the real town lion was treated as the player's rig: it got no neck pivot, walk, flee, call or HG_ attributes, while every cave creature ran.
+**Fixed:** Both guards now use ownership only: Players:GetPlayerFromCharacter, Humanoid.Player and player.Character == model. A name match can no longer reject a creature; the player's own rig is still refused in collect, prepareRig and Shells.start. The town lion keeps its KINDS row (speed 6, range 16) and the same walk/flee/call loop. No player movement or stance work, no look or HumanoidDescription changes, no Boofy read-only file touched or read.
+**Verified:** test_map_pass3_round6 3 pass; test_creature_mind 11 pass; test_one_play_driver 10 pass; test_place_contract 4 pass; test_round12_audit 3 pass; test_all_luau_parse 141 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Pass 3 complete at 6 of 6 rounds; next whole-map work should take real Studio/Play proof and check the town lion in Play with the Mundane_Lion account.
+
 ### [2026-12-16 10:17] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 5 of 6: Bag CARDS page overran 320 px and had no working close**

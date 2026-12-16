@@ -99,6 +99,8 @@ local herd = {}
 -- player's rig as a prop: EvaluateStateMachine false, WalkSpeed 0, JumpPower 0, the root anchored and the
 -- Root joint disabled. That is why BETA's player joined anchored, in FallingDown, and could not walk.
 -- A model that belongs to a player is never a creature, whatever its name.
+-- Pass 3 round 6: a name equality also refused the real town lion model `Mundane_Lion` whenever the
+-- owner/test account `Mundane_Lion` was in the server. Ownership is model identity only, never a name.
 local function belongsToPlayer(model): boolean
 	if Players:GetPlayerFromCharacter(model) then
 		return true
@@ -109,7 +111,7 @@ local function belongsToPlayer(model): boolean
 		return true
 	end
 	for _, player in ipairs(Players:GetPlayers()) do
-		if player.Character == model or player.Name == model.Name then
+		if player.Character == model then
 			return true
 		end
 	end

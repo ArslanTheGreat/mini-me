@@ -11,6 +11,8 @@ local Players = game:GetService("Players")
 -- the player's own character was collected here and rebuilt as a creature shell - Body, neck motor, Head welded on -
 -- which is why the player joined a model with a Humanoid, Body Colors and a health script and no limbs at all.
 -- The engine's ownership check is the guard: a model that a player owns is not a creature, whatever it is called.
+-- Pass 3 round 6: comparing player.Name with model.Name also skipped the real town lion model `Mundane_Lion`
+-- whenever the owner/test account `Mundane_Lion` was in the server. Ownership is model identity only.
 local function ownedByPlayer(model): boolean
 	if Players:GetPlayerFromCharacter(model) then
 		return true
@@ -20,7 +22,7 @@ local function ownedByPlayer(model): boolean
 		return true
 	end
 	for _, player in ipairs(Players:GetPlayers()) do
-		if player.Character == model or player.Name == model.Name then
+		if player.Character == model then
 			return true
 		end
 	end
