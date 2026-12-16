@@ -77,6 +77,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 2 round 17** - Dedupe PickaxeClient character watch and disconnect old connections. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round17.py`. Proof: `captures/pickaxe-audit-pass2/round-17/`.
+
 - **Pass 2 round 16** - Retry the Backpack tool hook when the Backpack appears late. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round16.py`. Proof: `captures/pickaxe-audit-pass2/round-16/`.
 
 - **Pass 2 round 15** - Reset the swing pattern only when a pickaxe tool is equipped or put away. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round15.py`. Proof: `captures/pickaxe-audit-pass2/round-15/`.

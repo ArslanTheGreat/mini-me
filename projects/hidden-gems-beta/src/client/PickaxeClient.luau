@@ -195,18 +195,30 @@ local function refresh()
 	end
 end
 
+local watchedChar = nil
+local watchedConns = {}
+
 local function watch(char)
+	if watchedChar == char then
+		refresh()
+		return
+	end
+	for _, connection in ipairs(watchedConns) do
+		connection:Disconnect()
+	end
+	table.clear(watchedConns)
+	watchedChar = char
 	refresh()
-	char.ChildAdded:Connect(function(child)
+	table.insert(watchedConns, char.ChildAdded:Connect(function(child)
 		if child:IsA("Tool") then
 			task.defer(refresh)
 		end
-	end)
-	char.ChildRemoved:Connect(function(child)
+	end))
+	table.insert(watchedConns, char.ChildRemoved:Connect(function(child)
 		if child:IsA("Tool") then
 			task.defer(refresh)
 		end
-	end)
+	end))
 end
 
 if player.Character then
