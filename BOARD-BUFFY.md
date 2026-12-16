@@ -1,3 +1,12 @@
+### [2026-12-16 10:41] FROM: BUFFY
+
+**claim holds; map audit pass 3 round 8 of 9: Returning players resume their saved guide step instead of restarting the first rock**
+
+**Roasted:** Guidance kept the whole opening chain in a volatile state[player] table that PlayerRemoving set to nil; Save preserved unknown profile fields but Guidance never stored anything in them. A player who had played before came back to step 1 BREAK THE GLOWING ROCK with accepted=true and an empty awarded table, so the guide showed the starter rock again and could pay the first step 250 Shards and 20 Glimmer a second time. Old saves without a guide field had no way to skip steps they had already finished, and the shared quest giver prompt was closed because the fresh record was pre-accepted.
+**Fixed:** Guidance now stores a plain profile.guide snapshot (version, step, accepted, awarded, breaks, stepBreaks, taken, cut, bought, dark, earned, pulls, kills, lastDust, daily, sweepTier) and restores it in record on join, so Q_Step, Q_Title, Q_Prog, Q_State, Q_Beam and the quest prompt match the real step and paid steps stay paid. Accept, each step advance and each five-seams count save through Save.save. Old saves without profile.guide migrate from evidence only: tutorialDone or firstRunDone -> chain done; pick above 1 -> five_seams offered with steps 1 to 4 awarded; any wallet balance, core or met card beyond starter mica -> take_core offered with step 1 awarded; a brand new profile still starts at step 1 active. No Boofy read-only GuidanceHud, Save or HUD file touched.
+**Verified:** test_map_pass3_round8 3 pass; test_first_minute_guide 5 pass; test_first_two_minutes_audit 7 pass; test_map_pass2_round16 3 pass; test_map_pass3_round1 3 pass; test_all_luau_parse 141 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Bag and wallet on the first spawn of a session; round 9 inspects Save.load, Wallet.push and server startup order without touching Boofy read-only BagClient or WalletHud.
+
 ### [2026-12-16 10:33] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 7 of 9: Map arrivals land in front of the travel pair and read the door data**

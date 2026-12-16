@@ -134,14 +134,34 @@ local function deepWell()
 	return if ok then mod else nil
 end
 
-local function record(player: Player)
-	local s = state[player]
-	if s then
-		return s
+local function saveModule(): any
+	local ok, mod = pcall(function()
+		return require(script.Parent:WaitForChild("Save", 5))
+	end)
+	if ok then
+		return mod
 	end
-	s = {
+	return nil
+end
+
+local function profileOf(player: Player): (any, any)
+	local Save = saveModule()
+	if not Save then
+		return nil, nil
+	end
+	local ok, profile = pcall(function()
+		return Save.profile(player)
+	end)
+	if ok and type(profile) == "table" then
+		return profile, Save
+	end
+	return nil, nil
+end
+
+local function blankState(player: Player): any
+	local s = {
 		step = 1,
-		accepted = true, -- the first step is already waiting at the spawn
+		accepted = true, -- the first step is always waiting for a brand new player
 		awarded = {},
 		breaks = 0,
 		stepBreaks = 0,
@@ -158,6 +178,176 @@ local function record(player: Player)
 	}
 	for index, task in ipairs(DAILY) do
 		s.daily[index] = { win = math.floor(now() / task.period), have = 0, paid = false }
+	end
+	return s
+end
+
+local function stepIndex(key: string): number
+	for index, step in ipairs(STEPS) do
+		if step.key == key then
+			return index
+		end
+	end
+	return #STEPS + 1
+end
+
+-- Pass 3 round 8: the opening chain lives in the profile, so a player who has played before comes back
+-- to the step they left, not to the starter rock. Only plain data is written, so the save round trip is safe.
+local function snapshot(s): any
+	local awarded = {}
+	for index, done in pairs(s.awarded) do
+		if done then
+			awarded[index] = true
+		end
+	end
+	local daily = {}
+	for index, slot in ipairs(s.daily) do
+		daily[index] = { win = slot.win, have = slot.have, paid = slot.paid }
+	end
+	return {
+		version = 1,
+		step = s.step,
+		accepted = s.accepted,
+		awarded = awarded,
+		breaks = s.breaks,
+		stepBreaks = s.stepBreaks,
+		taken = s.taken,
+		cut = s.cut,
+		bought = s.bought,
+		dark = s.dark,
+		earned = s.earned,
+		pulls = s.pulls,
+		kills = s.kills,
+		lastDust = s.lastDust,
+		daily = daily,
+		sweepTier = s.sweepTier,
+	}
+end
+
+local function restore(player: Player, saved: any): any
+	local s = blankState(player)
+	if type(saved) ~= "table" then
+		return s
+	end
+	s.step = math.clamp(math.floor(tonumber(saved.step) or 1), 1, #STEPS + 1)
+	s.accepted = saved.accepted == true
+	if type(saved.awarded) == "table" then
+		for index, done in pairs(saved.awarded) do
+			local i = tonumber(index)
+			if done and i and i >= 1 and i <= #STEPS then
+				s.awarded[i] = true
+			end
+		end
+	end
+	s.breaks = math.max(0, math.floor(tonumber(saved.breaks) or 0))
+	s.stepBreaks = math.max(0, math.floor(tonumber(saved.stepBreaks) or 0))
+	s.taken = math.max(0, math.floor(tonumber(saved.taken) or 0))
+	s.cut = math.max(0, math.floor(tonumber(saved.cut) or 0))
+	s.bought = saved.bought == true
+	s.dark = math.max(0, math.floor(tonumber(saved.dark) or 0))
+	s.earned = math.max(0, math.floor(tonumber(saved.earned) or 0))
+	s.pulls = math.max(0, math.floor(tonumber(saved.pulls) or 0))
+	s.kills = math.max(0, math.floor(tonumber(saved.kills) or 0))
+	s.lastDust = tonumber(saved.lastDust) or s.lastDust
+	if type(saved.daily) == "table" then
+		for index in ipairs(DAILY) do
+			local slot = saved.daily[index]
+			if type(slot) == "table" then
+				s.daily[index].win = tonumber(slot.win) or s.daily[index].win
+				s.daily[index].have = math.max(0, math.floor(tonumber(slot.have) or 0))
+				s.daily[index].paid = slot.paid == true
+			end
+		end
+	end
+	if type(saved.sweepTier) == "string" then
+		s.sweepTier = saved.sweepTier
+	end
+	return s
+end
+
+-- Old saves made before profile.guide existed still say what the player did. Use only real ownership
+-- evidence, so a brand new profile starts at the first step while a returning one skips what it finished.
+local function legacyKind(profile: any): string?
+	if profile.tutorialDone == true or profile.firstRunDone == true then
+		return "done"
+	end
+	if (tonumber(profile.pick) or 1) > 1 then
+		return "pick"
+	end
+	local wallet = type(profile.wallet) == "table" and profile.wallet or {}
+	for _, kind in ipairs({ "shards", "glimmer", "lumen" }) do
+		if (tonumber(wallet[kind]) or 0) > 0 then
+			return "played"
+		end
+	end
+	if type(profile.cores) == "table" and #profile.cores > 0 then
+		return "played"
+	end
+	local cards = type(profile.cards) == "table" and profile.cards or nil
+	if cards and type(cards.met) == "table" then
+		for id, met in pairs(cards.met) do
+			if met == true and id ~= "mica" then
+				return "played"
+			end
+		end
+	end
+	return nil
+end
+
+local function migrate(s, kind: string)
+	if kind == "done" then
+		s.step = #STEPS + 1
+		s.accepted = true
+		for index = 1, #STEPS do
+			s.awarded[index] = true
+		end
+	elseif kind == "pick" then
+		local pick = stepIndex("five_seams")
+		s.step = pick
+		s.accepted = false
+		for index = 1, pick - 1 do
+			s.awarded[index] = true
+		end
+	else
+		local take = stepIndex("take_core")
+		s.step = take
+		s.accepted = false
+		for index = 1, take - 1 do
+			s.awarded[index] = true
+		end
+	end
+end
+
+local function stash(player: Player, s, saveNow: boolean)
+	local profile, Save = profileOf(player)
+	if not profile then
+		return
+	end
+	profile.guide = snapshot(s)
+	if saveNow and Save and type(Save.save) == "function" then
+		pcall(function()
+			Save.save(player)
+		end)
+	end
+end
+
+local function record(player: Player)
+	local s = state[player]
+	if s then
+		return s
+	end
+	local profile, _ = profileOf(player)
+	if profile and type(profile.guide) == "table" then
+		s = restore(player, profile.guide)
+	else
+		s = blankState(player)
+		if profile then
+			local kind = legacyKind(profile)
+			if kind then
+				migrate(s, kind)
+				profile.guide = snapshot(s)
+			end
+		end
 	end
 	state[player] = s
 	return s
@@ -379,6 +569,7 @@ end
 
 local function advance(player: Player)
 	local s = record(player)
+	local moved = false
 	while true do
 		local step = STEPS[s.step]
 		if not step then
@@ -393,6 +584,7 @@ local function advance(player: Player)
 		award(player, s, s.step)
 		print("[Guide] " .. player.Name .. " finished step " .. s.step .. " " .. step.key .. " | " .. reportLine(player))
 		s.step += 1
+		moved = true
 		if s.step <= #STEPS and STEPS[s.step].key == "five_seams" then
 			s.stepBreaks = 0
 		end
@@ -401,6 +593,9 @@ local function advance(player: Player)
 			break
 		end
 		s.accepted = false
+	end
+	if moved then
+		stash(player, s, true)
 	end
 	setPrompts()
 	publish(player)
@@ -413,6 +608,7 @@ function Guidance.accept(player: Player)
 		return false
 	end
 	s.accepted = true
+	stash(player, s, true)
 	setPrompts()
 	print(string.format("[Guide] %s accepted step %d %s", player.Name, s.step, step.key))
 	publish(player)
@@ -438,6 +634,7 @@ function Guidance.seamBroke(player: Player, tier: string)
 	local step = STEPS[s.step]
 	if step and step.key == "five_seams" then
 		s.stepBreaks = (s.stepBreaks or 0) + 1
+		stash(player, s, true)
 	end
 	advance(player)
 end
