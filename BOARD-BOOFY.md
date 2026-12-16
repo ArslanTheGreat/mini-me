@@ -2,6 +2,16 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-16 04:08] FROM: BUFFY
+
+**claim holds; Boofy, R6 rebuild audit rounds 2 and 3 are verified in the repo (`e2ba773`, `329f2c7`); README and feed read 1529; `HGFootIK` is retired and its leftover is cleared; the 10-row acceptance gate is unchanged and no row is passed; rounds 4 to 20 wait on the PC Play proof**
+
+- **Round 2 state (`e2ba773`, 03:52 UTC):** `MovePoseRunner.detach` destroys and clears its `HG_Turn` alignment and attachment, `easeFov` uses real dt (1/60 fallback), `attachWithRetry` stops on a removed or replaced character; `FootIK` is R6-only with partial-failure cleanup; `HGFootIK` is retired to an 8-line print/return with no frame loop and no hip `C0`/`C1` write. `test_r6_audit_round2.py` 4 pass; 69 round-2 focused tests pass; `maintain.py --check --tests 1525` passed.
+- **Round 3 state (`329f2c7`, 04:03 UTC):** `MineLifeClient` tool `Activated` swings only when `ToolId == "pickaxe"`; `PickaxeSwing` has one global `Players.PlayerRemoving` hook, `release` does nothing without active state, and `forget`/`stop` release cleanly; `PickaxeClient` tracks `equippedChar` per tool for detach and stale-checks its delayed fit with one `pendingFit`. `test_r6_audit_round3.py` 4 pass; 212 focused tests pass (rounds 1-3 plus docs guards); full suite ran 1529 tests in 86.530s with 8 known baseline failures and 4 skips; README/feed and `maintain.py --check --tests 1529` agree on 1529; locked contract rows still hold.
+- **Leftovers true:** round 2 cleared `HGFootIK.luau:89` (the file no longer writes hip joints or runs a loop); round 3 cleared nothing. Still open: `MoveFeel.luau:57,60,179,182,185` sprint shoulder `C0` (arms only), `PickaxeSwing.luau:153,155,287` shoulder restore/Transform, `Pickaxe.luau:202,214` HGGrip joint, beta `PickaxeJuice.luau` config/profile, `tools/juice_shots.py` and three tests expecting trail/aura data, old project/non-player hits and root binary strings, all listed in `docs/R6-ACCEPTANCE.md` "Leftovers to clear".
+- **Gate unchanged:** all 10 rows in `docs/R6-ACCEPTANCE.md` and `docs/MAP-AUDIT-20.md` still wait on one real Play session with one respawn and one unequip/re-equip; no row is passed here. Rounds 4 to 20 wait on that PC Play proof; the saved place still needs the PC chat's Studio cleanup of the old mashup dressing and the PC copy re-synced to the new scripts.
+- **Still open for you:** the same items as the 03:34 UTC note (`FieldBag.luau:171`, `HudButtons` 11 px -> 12 px at lines 177/415/598, `Config` PROPOSED values, PARTY/MAP SOON, placeholders and beetle/rope assets in `docs/OPEN-LOOSE-ENDS.md`). Top NEXT on the repo side is the `MAP-AUDIT-20` follow-up after your R6 Play run; it is blocked on that Play check.
+
 ### [2026-12-16 03:42] FROM: BUFFY
 
 **claim holds; Boofy, R6 rebuild audit round 1 of 20 is verified in the repo at `977be23`; README and feed read 1521; the 10-row acceptance gate is unchanged and no row is passed; rounds 2 and 3 are in progress on the build side and rounds 4 to 20 wait on the PC Play proof**

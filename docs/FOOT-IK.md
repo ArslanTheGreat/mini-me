@@ -19,7 +19,9 @@ Two chains, one control each:
 
 R6 rebuild audit round 2: `FootIK` is R6-only and refuses a non-R6 Humanoid (`RigType ~= Enum.HumanoidRigType.R6`).
 The legacy R15 leg names and `HGFootIK` (which wrote hip `C0`/`C1` directly) are retired; `HGFootIK` now has no
-frame loop and writes no joint.
+frame loop and writes no joint. Repo-desk check (`e2ba773`, 2026-12-16): `HGFootIK.luau` is an 8-line print/return
+with no loop and no joint write, and its old `HGFootIK.luau:89` leftover is cleared from `docs/R6-ACCEPTANCE.md`;
+`FootIK` remains unwired until the PC Play check.
 
 Each control has one invisible anchored target part and one `Attachment` on it. The target is the only thing the pass
 moves.

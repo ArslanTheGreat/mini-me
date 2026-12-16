@@ -58,7 +58,7 @@ does the Play check; no Studio or Play proof exists in this workspace. The 10 re
 Ninja pack; they are animation ids, not R15 joint code, unchanged by this R6-only pass, so the row
 stays locked until a Play check shows how they read on R6.
 
-**R6 rebuild audit round 1 note (2026-12-16, `977be23`):** the stale-character guard in `BlockyBody` and the immediate `HG_Stance`/`HG_Climb` clear in `PlayerMoves.CharacterAdded` are in the repo; the locked contract rows are unchanged and no acceptance row is passed here.
+**R6 rebuild audit rounds 1-3 note (2026-12-16, `977be23`, `e2ba773`, `329f2c7`):** round 1 adds the stale-character guard in `BlockyBody` and the immediate `HG_Stance`/`HG_Climb` clear in `PlayerMoves.CharacterAdded`; round 2 cleans `MovePoseRunner` turn objects, makes `FootIK` R6-only and retires `HGFootIK` with no joint write; round 3 guards pickaxe tool activation, fixes swing release/forget/stop and makes the pickaxe client detach stale-safe. These are in the repo; the locked contract rows are unchanged and no acceptance row is passed here.
 
 ## Evidence - the place version each row was read in
 

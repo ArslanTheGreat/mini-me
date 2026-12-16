@@ -262,16 +262,33 @@ this file does not copy them. This side does not edit `src`: the build side owns
   with the round 1 note; `docs/R6-ACCEPTANCE.md` leftover `MoveFeel.luau` line refs updated to
   57,60,179,182,185 with no leftover marked cleared; `docs/R6-REBUILD-AUDIT-20.md` repo-desk
   record added; `BOARD-BUFFY.md`, `BOARD-BOOFY.md` and `docs/day/2026-12-16.md` updated. No row
-  passed; rounds 2 and 3 are in progress on the build side and rounds 4 to 20 wait on the PC Play
+  passed; rounds 2 and 3 landed at `e2ba773` and `329f2c7` and rounds 4 to 20 wait on the PC Play
   proof. No game code; Boofy's 13 read-only files untouched.
+- The R6 rebuild audit round 2 repo-desk record (2026-12-16 04:08 UTC, `e2ba773`): verified the
+  `MovePoseRunner` turn-object cleanup, real-dt FOV, stale retry stop, R6-only `FootIK` and retired
+  `HGFootIK` (no frame loop, no hip `C0`/`C1` write); `test_r6_audit_round2.py` 4 tests and 69
+  round-2 focused tests pass; README/feed 1525 and `maintain.py --check --tests 1525` pass; cleared
+  only the `HGFootIK.luau:89` leftover because the write is gone; updated `docs/FOOT-IK.md`,
+  `docs/CONTROLS.md`, `docs/PLACE-CONTRACT.md`, `docs/R6-ACCEPTANCE.md`,
+  `docs/R6-REBUILD-AUDIT-20.md`, `BOARD-BUFFY.md`, `BOARD-BOOFY.md` and `docs/day/2026-12-16.md`.
+  No row passed; no game code; Boofy's 13 read-only files untouched.
+- The R6 rebuild audit round 3 repo-desk record (2026-12-16 04:08 UTC, `329f2c7`): verified the
+  pickaxe-only tool activation guard, safe `PickaxeSwing` release/forget/stop and single global
+  `PlayerRemoving` hook, and `PickaxeClient` stale-safe detach with one `pendingFit`; added
+  `test_r6_audit_round3.py` 4 tests; 212 focused tests pass; full suite 1529 tests in 86.530s with
+  8 known baseline failures and 4 skips; README/feed 1529 and `maintain.py --check --tests 1529`
+  pass; no leftover cleared (PickaxeSwing lines updated to 153,155,287); updated
+  `docs/R6-ACCEPTANCE.md`, `docs/CONTROLS.md`, `docs/PLACE-CONTRACT.md`,
+  `docs/R6-REBUILD-AUDIT-20.md`, `BOARD-BUFFY.md`, `BOARD-BOOFY.md` and `docs/day/2026-12-16.md`.
+  No row passed; no game code; Boofy's 13 read-only files untouched.
 
 ## NOW
 
-R6 rebuild audit rounds 1 to 3 are done at 04:03 UTC (rounds 1 to 3 recorded in `docs/R6-REBUILD-AUDIT-20.md`; PC Play proof pending). Rounds 4 to 20 wait for the PC chat's Play proof of the R6 rebuild. No Boofy read-only files touched.
+R6 rebuild audit rounds 1 to 3 are recorded and verified at 04:08 UTC (rounds 1 to 3 in `docs/R6-REBUILD-AUDIT-20.md`; full suite 1529 tests with 8 known baseline failures and 4 skips). Rounds 4 to 20 wait for the PC chat's Play proof of the R6 rebuild. Top NEXT is blocked on the owner/PC Play check. No Boofy read-only files touched.
 
 ## NEXT
 
-1. **MAP-AUDIT-20 follow-up after the owner's R6 Play run (blocked on owner/PC Play check):** run the 10 rows in `docs/R6-ACCEPTANCE.md` on the saved place after `516f77c` in one real Play session including one respawn and one unequip/re-equip, record PASS or FAIL for each row on `BOARD-BUFFY.md`, confirm the saved place has the real R6 `StarterCharacter` and no mashup dressing, and update `docs/MAP-AUDIT-20.md` and `docs/R6-ACCEPTANCE.md` with the result; if any row fails, open the next build-chat fix. Also clear the remaining leftovers in `docs/R6-ACCEPTANCE.md` "Leftovers to clear" (beta `PickaxeJuice.luau` config, tools/tests, old project and non-player code) in a later cleanup. No game code from this desk.
+1. **MAP-AUDIT-20 follow-up after the owner's R6 Play run (blocked on owner/PC Play check):** run the 10 rows in `docs/R6-ACCEPTANCE.md` on the saved place after the R6 rebuild audit rounds (HEAD `329f2c7`) in one real Play session including one respawn and one unequip/re-equip, record PASS or FAIL for each row on `BOARD-BUFFY.md`, confirm the saved place has the real R6 `StarterCharacter` and no mashup dressing, and update `docs/MAP-AUDIT-20.md` and `docs/R6-ACCEPTANCE.md` with the result; if any row fails, open the next build-chat fix. Also clear the remaining leftovers in `docs/R6-ACCEPTANCE.md` "Leftovers to clear" (beta `PickaxeJuice.luau` config, tools/tests, old project and non-player code; `HGFootIK` is already cleared) in a later cleanup. No game code from this desk.
 
 ## PARKED - chibis, then the mine (owner's word)
 
