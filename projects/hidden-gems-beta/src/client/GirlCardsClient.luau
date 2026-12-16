@@ -46,6 +46,7 @@ local shoulder = nil
 -- inside those closures need the names in scope before the bodies are defined.
 local refreshAllNow
 local drawPageNow
+local applyParty
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "GirlCards"
@@ -128,8 +129,7 @@ local function drawEdge()
 			local mine = table.find(list, girl.id)
 			if mine then
 				list[1], list[mine] = list[mine], list[1]
-				state = PartyFn:InvokeServer(list) or state
-				refreshAllNow()
+				applyParty(list)
 			end
 		end)
 		table.insert(edgeCards, slot)
@@ -418,8 +418,7 @@ function drawPageNow()
 								table.insert(list, id)
 							end
 						end
-						state = PartyFn:InvokeServer(list) or state
-						refreshAllNow()
+						applyParty(list)
 					end)
 				end
 			end
@@ -577,6 +576,27 @@ function refreshAllNow()
 	drawPageNow()
 end
 
+-- Pass 5 round 3: one party change at a time. A fast double-tap must not send two SetParty
+-- calls, and a late reply must not overwrite a newer state pushed by Changed/Reveal.
+local partyBusy = false
+local partyRevision = 0
+applyParty = function(list)
+	if partyBusy then
+		return
+	end
+	partyBusy = true
+	partyRevision += 1
+	local token = partyRevision
+	local ok, fresh = pcall(function()
+		return PartyFn:InvokeServer(list)
+	end)
+	partyBusy = false
+	if ok and token == partyRevision and fresh then
+		state = fresh
+		refreshAllNow()
+	end
+end
+
 -- Pass 90: the CARDS button is gone. C still opens the page, and the bag has a CARDS slot that calls this.
 local function togglePage(on)
 	page.Visible = (on ~= nil) and on or not page.Visible
@@ -602,13 +622,13 @@ UserInputService.InputBegan:Connect(function(input, processed)
 			local list = table.clone(state.party)
 			local first = table.remove(list, 1)
 			table.insert(list, first)
-			state = PartyFn:InvokeServer(list) or state
-			refreshAllNow()
+			applyParty(list)
 		end
 	end
 end)
 
 ChangedEv.OnClientEvent:Connect(function(fresh)
+	partyRevision += 1
 	if fresh then
 		state = fresh
 	end
@@ -616,6 +636,7 @@ ChangedEv.OnClientEvent:Connect(function(fresh)
 end)
 
 RevealEv.OnClientEvent:Connect(function(fresh, girlId)
+	partyRevision += 1
 	if fresh then
 		state = fresh
 	end
