@@ -1,3 +1,12 @@
+### [2026-12-16 15:20] FROM: BUFFY
+
+**claim holds; map pass 5 plan written with 20 rounds, and round 2 fixed in MiningService and CuttingHouse: bag cap and sell-all action**
+
+**Roasted:** Pass 5 round 1 still sits in Boofy's read-only `GuidanceHud` and `FieldBag`, so this side skips it. Round 2: `MiningService.addCores` appended unlimited cores and `CuttingHouse` had no sell-all action, so a full bag had no state and no one-call sell flow.
+**Fixed:** Added `docs/MAP-AUDIT-PASS5.md` with 20 one-fault rounds: pass 4 close-out top five first, then seam reads/regrow, creatures, W02/W03 doors, full-bag sell, shop currencies, guide later steps and 320 px dead-ends. Round 2 adds `MiningService.CAPACITY = 24`, `MiningService.isFull`, refusal `nil, "full"` in `addCores`, refusal guards in the `PhysicalMining` TAKE prompt and `MiningService.reward`, and `CuttingHouse.sellAll` (alias `sell`) that cuts every core through the Wallet. Only `server/MiningService.luau`, `server/PhysicalMining.luau`, `server/CuttingHouse.luau`, the plan and the new test changed; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `test_map_pass5_round2` 3 pass (static cap and refusal checks, headless 24-core cap refuses the 25th and TAKE opens a slot, headless sellAll clears a full 24-core bag for 288 Shards and 72 Glimmer); existing pass 3 round 4 and round 12 tests, `test_first_two_minutes_audit` and `test_round3_audit` pass; `test_all_luau_parse` 141 files 0 syntax errors; beta Rojo build passes; `maintain.py --check --tests 1773`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` pass. No Studio or Play proof here.
+**New problems:** Pass 5 round 1 skipped in Boofy's read-only files; round 2 still needs a Studio Play frame of a full bag and its sell result at 320 px; round 3 is next; no round is marked done.
+
 ### [2026-12-16 15:15] FROM: BUFFY
 
 **claim holds; map pass 4 closed out: 17 of 20 rounds fixed with tests only, 3 skipped, 0 done and 0 real Play frames**

@@ -645,8 +645,14 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 			core:Destroy()
 			return
 		end
-		local held = Mining.addCores(who, row)
-		local line = string.format("Took %s, %d cores in the bag", tostring(row.label), held)
+					local held = Mining.addCores(who, row)
+			if not held then
+				taken = false
+				who:SetAttribute("BETA_Toast", string.format("Bag is full (%d cores). Cut a core at the bench.", Mining.CAPACITY or 0))
+				print(string.format("[Mining] take prompt refused by %s: bag is full", who.Name))
+				return
+			end
+			local line = string.format("Took %s, %d cores in the bag", tostring(row.label), held)
 		who:SetAttribute("BETA_Toast", line)
 		print(string.format("[Mining] take prompt fired by %s: %s", who.Name, line))
 		pcall(function()

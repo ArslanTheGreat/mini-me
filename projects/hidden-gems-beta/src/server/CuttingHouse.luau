@@ -145,8 +145,27 @@ function CuttingHouse.cut(player)
 			Guidance.coreCut(player)
 		end
 	end)
-	return true, line
+			return true, line
 end
+
+-- Pass 5 round 2: one sell action clears every core in the bag through the same cut path.
+function CuttingHouse.sellAll(player, limit)
+	local Mining = require(script.Parent:WaitForChild("MiningService"))
+	local cap = tonumber(limit) or math.huge
+	local sold = 0
+	while sold < cap and #Mining.cores(player) > 0 do
+		local ok = CuttingHouse.cut(player)
+		if not ok then
+			break
+		end
+		sold += 1
+	end
+	if sold == 0 then
+		return false, "no cores"
+	end
+	return true, string.format("Sold %d cores", sold)
+end
+CuttingHouse.sell = CuttingHouse.sellAll
 
 function CuttingHouse.build(solidGroundY)
 	holder = workspace:FindFirstChild("HG_CuttingHouse")

@@ -687,3 +687,8 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 15:15 UTC - Map pass 4 close-out
 
 - **Map pass 4 close-out (15:15 UTC):** 20 rounds planned; 17 fixed with tests only (3 and 5 to 20); 3 skipped (1 and 2 in Boofy read-only files, 4 kept on the skip list and still open); 0 done; 0 real Play frames. `docs/MAP-AUDIT-PASS4.md` now lists every round with fault, fix, commit and proof, the five worst pass 5 faults, and the Play frames the PC chat still owes for rounds 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 and 18 (19 and 20 also need frames). All 20 pass 4 rows are in `docs/PROOF-LEDGER.md` as `TEST ONLY`. No game code changed; no read-only Boofy file or R6 movement file touched.
+
+## 15:20 UTC - Map pass 5 plan and round 2: bag cap and sell-all
+
+- **Map pass 5 plan (15:20 UTC):** Wrote `docs/MAP-AUDIT-PASS5.md` with 20 rounds. Rounds 1 to 5 are the pass 4 close-out five worst faults; rounds 6 to 20 cover seam reads and regrow, creatures, W02/W03 doors, full-bag sell, shop currencies, guide later steps and 320 px phone dead-ends. Round 1 sits in Boofy's read-only `GuidanceHud` and `FieldBag`, so this side skips it.
+- **Map pass 5 round 2 (15:20 UTC):** `MiningService` now has a 24-core `CAPACITY` and `isFull`; `addCores` refuses the 25th core with `nil, "full"`; the `PhysicalMining` TAKE prompt and `MiningService.reward` keep the core and show a full-bag toast when refused; `CuttingHouse.sellAll` (alias `sell`) cuts every core through the same Wallet path. Source and tests only; needs a Studio Play frame of a full bag and its sell result at 320 px. No Boofy read-only or R6 movement file touched.

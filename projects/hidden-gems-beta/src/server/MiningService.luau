@@ -8,6 +8,9 @@ local Nodes = require(script.Parent.Nodes)
 
 local MiningService = {}
 
+-- Pass 5 round 2: one bag cap and one refusal answer for every pickup, reward and restore path.
+MiningService.CAPACITY = 24
+
 -- Pass 88: one owner for cores, and it is the miner. Every module asks this list, so the bench cannot be
 -- out of step with the pick. The list is the same table the profile saves.
 _G.HG_CORES = _G.HG_CORES or {}
@@ -45,8 +48,15 @@ function MiningService.cores(player)
 	return list
 end
 
+function MiningService.isFull(player)
+	return #MiningService.cores(player) >= MiningService.CAPACITY
+end
+
 function MiningService.addCores(player, core)
 	local list = MiningService.cores(player)
+	if #list >= MiningService.CAPACITY then
+		return nil, "full"
+	end
 	table.insert(list, core)
 	profile(player).cores = list
 	Save.push(player)
@@ -121,7 +131,11 @@ local function reward(player, model, quiet)
 	local kind = model:GetAttribute('Kind') or 'tier1'
 	local core = Mining.makeCore(kind, coin(), coin())
 	-- Pass 88: the miner owns the list, so the payout and the bench always agree.
-	MiningService.addCores(player, core)
+	local held = MiningService.addCores(player, core)
+	if not held then
+		Save.toast(player, 'Bag is full')
+		return
+	end
 	Save.push(player)
 	Save.toast(player, 'Found a ' .. core.label)
 	-- Save the moment the core is cut, not when the player leaves. A phone player who
