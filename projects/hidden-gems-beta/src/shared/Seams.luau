@@ -24,6 +24,25 @@ function Seams.closestOnBox(box: CFrame, size: Vector3, at: Vector3): Vector3
 	return box:PointToWorldSpace(clamped)
 end
 
+-- Pass 5 round 8: the box is measured from the seam's own parts, never from the `Cracks` folder that
+-- grows on every hit. The model box call included the crack marks, so the box, top point and nearest
+-- face point drifted after each hit. Same rule as PhysicalMining.seamBox.
+local function seamBox(item): (CFrame?, Vector3?)
+	local min, max = nil, nil
+	for _, d in ipairs(item:GetDescendants()) do
+		if d:IsA("BasePart") and not (d.Parent and d.Parent.Name == "Cracks") then
+			local lo = d.Position - d.Size * 0.5
+			local hi = d.Position + d.Size * 0.5
+			min = if min then Vector3.new(math.min(min.X, lo.X), math.min(min.Y, lo.Y), math.min(min.Z, lo.Z)) else lo
+			max = if max then Vector3.new(math.max(max.X, hi.X), math.max(max.Y, hi.Y), math.max(max.Z, hi.Z)) else hi
+		end
+	end
+	if not min or not max then
+		return nil, nil
+	end
+	return CFrame.new((min + max) * 0.5), max - min
+end
+
 -- Every seam in the place, with its tier, its box, and a hit point on the model's top surface.
 -- PASS 296: the hit point a blow uses is the point on the box closest to the blade, not the top centre. The top
 -- centre stays here as `point` for a caller that wants a fixed spot; `face` is filled by `Seams.nearest`.
@@ -33,9 +52,7 @@ function Seams.all(): { { model: Model, tier: string, point: Vector3, box: CFram
 		if item:IsA("Model") and item:GetAttribute("SeamTier") ~= nil then
 			local point = item:GetPivot().Position
 			local boxCF, boxSize = nil, nil
-			local ok, gotCF, gotSize = pcall(function()
-				return item:GetBoundingBox()
-			end)
+			local ok, gotCF, gotSize = pcall(seamBox, item)
 			if ok and gotCF and gotSize then
 				boxCF, boxSize = gotCF, gotSize
 				point = boxCF.Position + Vector3.new(0, gotSize.Y * 0.5, 0)
