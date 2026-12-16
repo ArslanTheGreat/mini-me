@@ -77,6 +77,26 @@ local function flight(x0, y0, x1, y1, z, width)
 	end
 end
 
+-- a flight of steps from (x0,y0) to (x1,y1) along -Z or +Z, at fixed x
+local function stairZ(x, y0, z0, y1, z1, width)
+	local dy = y1 - y0
+	local dz = z1 - z0
+	local steps = math.max(2, math.ceil(math.abs(dy) / 0.6))
+	local rise = dy / steps
+	local run = dz / steps
+	for i = 1, steps do
+		local z = z0 + run * (i - 0.5)
+		local y = y0 + rise * i
+		part("Route step", CFrame.new(x, y - 0.2, z), Vector3.new(width, 0.4, math.abs(run) + 0.2), P.plank, M.WoodPlanks, true)
+		if i % 3 == 0 then
+			for _, side in ipairs({ -width / 2, width / 2 }) do
+				part("Rail post", CFrame.new(x + side, y + 1.8, z), Vector3.new(0.22, 3.6, 0.22), P.beam, M.Wood, true)
+				part("Handrail", CFrame.new(x + side, y + 3.6, z), Vector3.new(0.2, 0.2, math.abs(run) * 3 + 0.4), P.plankDark, M.Wood, true)
+			end
+		end
+	end
+end
+
 -- a rope bridge along +X or -Z, with gaps between the planks
 local function bridge(ax, ay, az, bx, by, bz, width)
 	local from = Vector3.new(ax, ay, az)
@@ -142,7 +162,8 @@ function Route.start()
 	bridge(4160, 33.6, 781, 4160, 33.6, 774, 2.4)
 	-- the last bridge out to the lookout and the stair to the top
 	bridge(4160, 33.6, 782, 4160, 33.6, 770, 2.4)
-	flight(4160, 33.6, 4160, 40.2, 768, 3.2)
+	-- Z-axis stair from the bridge end (z=770) up to the lookout deck edge (z=765.5)
+	stairZ(4160, 33.6, 770, 40.2, 765.2, 3.2)
 	deck(4160, 40.2, 762, 7, 7)
 
 	-- the moment at the top: a lantern and a mark

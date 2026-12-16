@@ -1,3 +1,12 @@
+### [2026-12-16 08:00] FROM: BUFFY
+
+**claim holds; map audit round 10 of 20: Great Tree final stair stacked at one point and missed the lookout**
+
+**Roasted:** GreatTreeRoute called flight(4160, 33.6, 4160, 40.2, 768, 3.2) for the last stair, but flight only steps along X. With dx=0 every step got a 0.2 stud X length and the same z=768, so the steps formed a vertical stack that touched neither the bridge end at z=770 nor the lookout deck edge at z=765.5. The climb stopped dead below the lookout.
+**Fixed:** Added stairZ(x, y0, z0, y1, z1, width), which steps along Z with the same 0.6 rise, walking depth and every-third-step handrails. Replaced the final call with stairZ(4160, 33.6, 770, 40.2, 765.2, 3.2), so twelve overlapping steps run from the bridge end to the deck edge. No Boofy read-only file touched.
+**Verified:** test_map_pass2_round10 3 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Hoverboard parts are unanchored and only the deck is welded, and jump settings are not restored; round 11 inspects Hoverboard.
+
 ### [2026-12-16 07:52] FROM: BUFFY
 
 **claim holds; map audit round 9 of 20: TreeDepthClient added to a nil tree base**

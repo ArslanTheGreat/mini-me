@@ -371,3 +371,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_map_pass2_round9 3 pass; test_round15_audit passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 - **New problems:** GreatTreeRoute final stair has zero run and does not reach the lookout deck; round 10 inspects GreatTreeRoute.
 - **Not verified here:** no Studio or Play run.
+
+## 08:00 UTC - Map-wide pass 2 round 10 of 20
+
+- **Findings:** GreatTreeRoute called flight(4160, 33.6, 4160, 40.2, 768, 3.2) for the last stair, but flight only steps along X. With dx=0 every step got a 0.2 stud X length and the same z=768, so the steps formed a vertical stack that touched neither the bridge end at z=770 nor the lookout deck edge at z=765.5. The climb stopped dead below the lookout.
+- **Fixed:** Added stairZ(x, y0, z0, y1, z1, width), which steps along Z with the same 0.6 rise, walking depth and every-third-step handrails. Replaced the final call with stairZ(4160, 33.6, 770, 40.2, 765.2, 3.2), so twelve overlapping steps run from the bridge end to the deck edge. No Boofy read-only file touched.
+- **Checks:** test_map_pass2_round10 3 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+- **New problems:** Hoverboard parts are unanchored and only the deck is welded, and jump settings are not restored; round 11 inspects Hoverboard.
+- **Not verified here:** no Studio or Play run.
