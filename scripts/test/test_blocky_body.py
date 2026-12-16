@@ -1,9 +1,11 @@
-"""Real R6 avatar guard (replaces the pass 171 blocky R15 body).
+"""R6 only forced in code: the avatar guard swaps any R15 character for a stock R6 rig.
 
-Three proofs, one per rule:
+Rules checked:
   1. the black `StarterCharacter` is removed and the platform's appearance loader is on;
-  2. the guard never writes face, body, clothes, accessories or `HipHeight` (R6 uses 0);
-  3. the one switch off changes nothing and `dress` leaves the stock R6 rig alone.
+  2. an R15 character is swapped for a stock R6 rig built from the player's own HumanoidDescription
+     (body colours, shirt, pants, head, hats the R6 rig can wear), at the old root CFrame;
+  3. the guard never writes face, body, clothes or `HipHeight` (R6 uses 0);
+  4. the one switch off changes nothing and `dress` leaves a stock R6 rig alone.
 
 No dummy rig: the rules are read from the module's own source, in the order the server runs it.
 """
@@ -18,6 +20,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 SRC = ROOT / "projects" / "hidden-gems-beta" / "src"
 BODY = SRC / "server" / "BlockyBody.luau"
 CONFIG = SRC / "shared" / "Config.luau"
+STANCE_RUNNER = SRC / "client" / "StancePoseRunner.luau"
+STANCE_POSE = SRC / "shared" / "StancePose.luau"
+SWING = SRC / "shared" / "PickaxeSwing.luau"
 
 
 def text(path: pathlib.Path) -> str:
@@ -52,10 +57,23 @@ class BlockyBodyTest(unittest.TestCase):
         self.assertLess(start.index("blocked:Destroy()"), start.index("Players.PlayerAdded:Connect(hook)"),
                         "the starter rig must go before players spawn")
 
+    def test_r15_character_is_swapped_for_stock_r6_with_player_description(self) -> None:
+        self.assertIn("Players:GetHumanoidDescriptionFromUserId(player.UserId)", self.code,
+                      "the player's own HumanoidDescription is the look source")
+        self.assertIn("Players:CreateHumanoidModelFromDescription(description, Enum.HumanoidRigType.R6)", self.code,
+                      "the stock R6 rig is built from that description at rig type R6")
+        self.assertIn("player.Character = model", self.code, "the R6 rig becomes the player's character")
+        self.assertIn("oldCharacter:Destroy()", self.code, "the R15 model is removed")
+        self.assertIn("model:PivotTo(oldRoot.CFrame)", self.code, "the R6 rig takes the old root's place")
+        for call in ("BlockyBody.forceR6(player, character)", "BlockyBody.forceR6(player, player.Character)"):
+            self.assertIn(call, self.function("start"), "CharacterAdded and an existing character must be checked")
+        self.assertIn("humanoid.RigType ~= Enum.HumanoidRigType.R6", self.code,
+                      "the guard must act on a non-R6 (R15) character")
+
     def test_no_face_body_colour_clothes_or_hipheight_writes(self) -> None:
-        for forbidden in ('Instance.new("Decal")', "face.Texture", "ApplyDescription", "AddAccessory",
+        for forbidden in ('Instance.new("Decal")', "face.Texture", "AddAccessory",
                           "BodyColors", ".Shirt", ".Pants", "Humanoid.HipHeight =", "RightGripAttachment"):
-            self.assertNotIn(forbidden, self.code, "real avatar guard must not write " + forbidden)
+            self.assertNotIn(forbidden, self.code, "avatar guard must not write " + forbidden)
         self.assertIn("HipHeight", self.body,
                       "the comment must keep recording that R6 uses HipHeight 0, not the old R15 2.0")
         block = re.search(r"Config\.BLOCKY_BODY = \{(.*?)\n\}", self.config, re.S)
@@ -70,10 +88,23 @@ class BlockyBodyTest(unittest.TestCase):
         self.assertIn("return true", dress)
         for forbidden in ("Motor6D", ".Joint", ".Size =", ".Scale ="):
             self.assertNotIn(forbidden, self.code, "the guard changes the rig's %s" % forbidden)
-        self.assertIsNone(re.search(r"\.Parent\s*=(?!=)", self.code), "the guard must not reparent the rig")
         start = self.function("start")
         self.assertIn("BlockyBody.dress(character)", start)
         self.assertIn("BlockyBody.dress(player.Character)", start)
+
+    def test_stance_and_swing_are_r6_only_paths(self) -> None:
+        runner = strip_comments(text(STANCE_RUNNER))
+        self.assertIn("humanoid.RigType ~= Enum.HumanoidRigType.R6", runner)
+        self.assertNotIn("AnimationConstraint", runner)
+        self.assertNotIn("R15", runner)
+        pose = strip_comments(text(STANCE_POSE))
+        self.assertNotIn("R15", pose)
+        swing = strip_comments(text(SWING))
+        self.assertIn("local function r6JointOf(character, name: string)", swing)
+        self.assertIn('print("[Swing] no Right Shoulder on this rig: no swing")', swing)
+        self.assertNotIn("shoulderBridge", swing)
+        self.assertNotIn('rig = "R15"', swing)
+        self.assertNotIn("HG_SwingRig", swing)
 
     def test_the_switch_changes_nothing_at_all(self) -> None:
         start = self.function("start")
