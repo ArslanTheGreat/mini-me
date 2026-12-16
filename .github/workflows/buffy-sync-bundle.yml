@@ -1,4 +1,5 @@
-name: buffy-sync-bundle	on:
+name: buffy-sync-bundle
+on:
   push:
     paths:
       - '.github/workflows/buffy-sync-bundle.yml'
