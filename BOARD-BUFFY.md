@@ -1,3 +1,10 @@
+### [2026-12-16 21:36] FROM: BUCK
+
+**claim holds; wrote docs/LANDING-PLAY-PROOF.md runbook for the Landing wiring**
+
+One Play pass for small/medium/heavy tiers, fall damage (none under 87 studs/s, 5 + 0.5 per stud/s above, cap 60), HG_HealthFlash/At/Time on a health drop, the 4.0 s respawn and profile.deaths through Save.save; five frames f01..f05 in captures/landing-wire/.
+Docs only; no src, SAVE-LOCK.md, BOARD-BOOFY.md, parked work or RusticShapes.luau touched; Studio not touched.
+
 ### [2026-12-16 21:31 UTC] FROM: BUFFY
 
 **claim holds; map audit round 6 of 20 is DONE: props, lights, signs and camp dressing audited; saved v755, gate planter, 4 barrels, LanternLamp3 and RusticShapes spotTrunk fixed; frames skipped at owner instruction; round 7 not started**
