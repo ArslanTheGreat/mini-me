@@ -48,9 +48,10 @@ MoveClip.UPGRADE_CFG = {
 -- the planted foot moves back under the body at the ground speed and does not slide. Without it the phase
 -- advanced by a fixed cycle (0.8 s) whatever the speed, and at 18 studs the down foot kept up with only 0.18 of
 -- the ground. `CYCLE` still sets the idle and the fallback.
+MoveClip.LEG_LENGTH = 2
 MoveClip.STRIDE = {
-	walk = 3.96, -- the clip's own stride per cycle, 0.79 of a figure height
-	run = 5.02,
+	walk = 4.00, -- 8 * sin(30), the upgraded walk hip angle
+	run = 5.56, -- 8 * sin(44), the upgraded run hip angle
 }
 MoveClip.CYCLE = {
 	idle = 2.0, -- PASS 195: our own idle, two seconds for one breath
@@ -148,6 +149,24 @@ function MoveClip.settleScale(t: number): number
 	end
 	local k = (u - 0.8) / 0.2
 	return base - 0.06 * math.sin(math.pi * k)
+end
+
+function MoveClip.strideFor(name: string): number
+	local cfg = if MoveClip.UPGRADE == true then MoveClip.UPGRADE_CFG[name] else nil
+	local hip = cfg and cfg.hip or nil
+	if hip then
+		return 4 * MoveClip.LEG_LENGTH * math.sin(math.rad(hip))
+	end
+	return MoveClip.STRIDE[name] or MoveClip.STRIDE.walk
+end
+
+function MoveClip.phaseStep(phase: number, dt: number, speed: number, name: string): number
+	local stride = MoveClip.strideFor(name)
+	if not stride or stride <= 0 then
+		return phase
+	end
+	local step = (tonumber(speed) or 0) / stride * dt
+	return (phase + step) % 1
 end
 
 -- The pose for one state at one phase: a table of joint name -> CFrame.

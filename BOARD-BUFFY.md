@@ -1,3 +1,10 @@
+### [2026-12-16 22:32] FROM: BUCK
+
+**claim holds; movement audit pass 1 round 10: Stride and ground-lock phase from upgraded hips**
+
+Fixed: Added LEG_LENGTH 2, strideFor(name) using the active hip angle (two steps of 2 * leg * sin hip), phaseStep for ground-locked phase advance, and updated STRIDE to 4.00 walk and 5.56 run.
+Verified: test_movement_pass1_round10 pass, focused movement tests pass, baseline OK, maintain/day/queue/truth/proof-ledger checks pass; proof captures/movement-audit-pass1/round-10/; TEST ONLY, no Studio Play claim.
+
 ### [2026-12-16 22:28] FROM: BUCK
 
 **claim holds; Shop has one live Shop.buy(player, id, action)**

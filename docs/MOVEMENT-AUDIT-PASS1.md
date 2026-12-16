@@ -51,6 +51,8 @@ This audit follows the repo truth and does not change the locked lean numbers to
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Round 10** - Stride and ground-lock phase from upgraded hips. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_movement_pass1_round10.py`. Proof: `captures/movement-audit-pass1/round-10/`.
+
 - **Round 09** - Exact part name before substring in HG_SHOT. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_movement_pass1_round09.py`. Proof: `captures/movement-audit-pass1/round-09/`.
 
 - **Round 08** - Photo mode binds a late PlayerGui. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_movement_pass1_round08.py`. Proof: `captures/movement-audit-pass1/round-08/`.
