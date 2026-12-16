@@ -16,22 +16,12 @@ def read(path: Path) -> str:
 
 
 class Round10Audit(unittest.TestCase):
-    def test_hg_foot_ik_connects_only_while_a_flag_is_true(self) -> None:
-        text = read(CLIENT / "HGFootIK.luau")
-        for phrase in ("local loopConn = nil", "local function wantsIK(): boolean",
-                       'return flag("HG_RigIK") or flag("HG_FootIK")',
-                       "\t\t\tloopConn = RunService.RenderStepped:Connect(stepAll)",
-                       "\t\tloopConn:Disconnect()\n\t\tloopConn = nil",
-                       'ReplicatedStorage.DescendantAdded:Connect',
-                       'ReplicatedStorage.DescendantRemoving:Connect',
-                       'GetPropertyChangedSignal("Value"):Connect(syncLoop)'):
-            self.assertIn(phrase, text)
-        self.assertNotIn('if flag("HG_RigIK") and rig then', text,
-                         "flags must not be polled from a permanent frame loop")
-        connect_at = text.index("RunService.RenderStepped:Connect(stepAll)")
-        start_at = text.index("local function syncLoop()")
-        self.assertGreater(connect_at, start_at, "the frame loop is created inside syncLoop only")
-        self.assertEqual(1, text.count("RunService.RenderStepped:Connect"))
+    def test_hg_foot_ik_is_retired_with_no_limb_c0_writer(self) -> None:
+        raw = read(CLIENT / "HGFootIK.luau")
+        text = "\n".join(line.split("--", 1)[0] for line in raw.splitlines())
+        for gone in ("RenderStepped:Connect", "Heartbeat:Connect", ".C0 =", ".C1 =", "Motor6D", "Instance.new"):
+            self.assertNotIn(gone, text, "retired HGFootIK still has a writer or loop: " + gone)
+        self.assertIn('return "HGFootIK retired"', raw)
 
     def test_foot_ik_module_has_no_top_level_loop_and_stop_cleans_everything(self) -> None:
         text = read(CLIENT / "FootIK.luau")

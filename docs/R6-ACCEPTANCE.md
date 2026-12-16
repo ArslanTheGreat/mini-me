@@ -113,3 +113,5 @@ Trail/PointLight/instance.
 - `Ultimate R6 Movement System.rbxm` - binary script strings `C0 Reference` at byte ~22216, `BUILD FINAL C0s` at ~24683, `C0 writes` at ~31616 and `WeldConstraint"` at ~51442; no source lines.
 
 R6 rebuild audit round 1 of 20 (03:37 UTC): BlockyBody now refuses a stale character after the yielding description lookup and in swapBody, MoveFeel finds the R6 Left Shoulder and Right Shoulder Motor6D joints directly without the removed MovePose.bind, and PlayerMoves clears HG_Stance/HG_Climb to stand at the top of CharacterAdded; guarded by `scripts/test/test_r6_audit_round1.py`. No checklist row is marked passed; the PC Play proof still gates audit rounds 4 to 20.
+
+R6 rebuild audit round 2 of 20 (03:52 UTC): MovePoseRunner now destroys and clears its turn alignment and attachment on detach, passes real dt to easeFov and stops retries on removed or replaced characters; FootIK is R6-only with partial-failure cleanup, and HGFootIK is retired with no frame loop and no hip C0/C1 write; guarded by `scripts/test/test_r6_audit_round2.py`. No checklist row is marked passed; the PC Play proof still gates audit rounds 4 to 20.

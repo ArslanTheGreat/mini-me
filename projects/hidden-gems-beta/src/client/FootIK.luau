@@ -37,10 +37,10 @@ FootIK.STEP_DOWN = 0.80
 FootIK.SOLE = 0.15
 FootIK.FADE = 0.12
 
--- One control per chain, left then right: upper leg -> lower leg -> foot.
+-- One control per R6 chain, left then right: Torso -> Left Leg / Right Leg through the R6 hip Motor6D.
 FootIK.LEGS = {
-	{ name = "Left", upper = "LeftUpperLeg", lower = "LeftLowerLeg", foot = "LeftFoot", r6 = "Left Leg" },
-	{ name = "Right", upper = "RightUpperLeg", lower = "RightLowerLeg", foot = "RightFoot", r6 = "Right Leg" },
+	{ name = "Left", part = "Left Leg", joint = "Left Hip" },
+	{ name = "Right", part = "Right Leg", joint = "Right Hip" },
 }
 
 -- The two raises at the mine mouth, kept here because they are what the clip shows and what the tests use.
@@ -92,8 +92,8 @@ end
 function FootIK.step(state, leg, dt: number): boolean
 	local root = state.root
 	local foot = state[leg.name .. "Foot"]
-	local upper = state[leg.name .. "Upper"]
-	if not (root and foot and upper and foot.Parent and upper.Parent) then
+	local torso = state.torso
+	if not (root and foot and torso and foot.Parent and torso.Parent) then
 		return false
 	end
 	local control = state[leg.name .. "Control"]
@@ -154,20 +154,26 @@ function FootIK.start(character)
 	end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	local root = character:FindFirstChild("HumanoidRootPart")
-	if not (humanoid and root) then
+	local torso = character:FindFirstChild("Torso")
+	if not (humanoid and root and torso) then
 		return nil, "no rig"
+	end
+	if humanoid.RigType ~= Enum.HumanoidRigType.R6 then
+		return nil, "not R6"
 	end
 	FootIK.stop(character)
 
-	local state = { character = character, humanoid = humanoid, root = root, filter = rayFilter(character) }
+	local state = { character = character, humanoid = humanoid, root = root, torso = torso, filter = rayFilter(character) }
+	-- Register the state before building legs, so a failure part-way destroys every target and control
+	-- already made instead of leaving them in workspace and on the Humanoid.
+	states[character] = state
 	for _, leg in ipairs(FootIK.LEGS) do
-		local upper = character:FindFirstChild(leg.upper)
-		local foot = character:FindFirstChild(leg.foot)
-		if not (upper and foot) then
+		local foot = character:FindFirstChild(leg.part)
+		local joint = torso:FindFirstChild(leg.joint)
+		if not (foot and foot:IsA("BasePart") and joint and joint:IsA("Motor6D")) then
 			FootIK.stop(character)
 			return nil, "no " .. leg.name .. " leg"
 		end
-		state[leg.name .. "Upper"] = upper
 		state[leg.name .. "Foot"] = foot
 		state[leg.name .. "Sole"] = foot.Size.Y * 0.5
 
@@ -190,7 +196,7 @@ function FootIK.start(character)
 		local control = Instance.new("IKControl")
 		control.Name = "HG_FootIK" .. leg.name
 		control.Type = Enum.IKControlType.Transform
-		control.ChainRoot = upper
+		control.ChainRoot = torso
 		control.EndEffector = foot
 		control.Target = attachment
 		control.Weight = 0
@@ -204,7 +210,6 @@ function FootIK.start(character)
 		state[leg.name .. "Weight"] = 0
 	end
 
-	states[character] = state
 	state.connection = game:GetService("RunService").Heartbeat:Connect(function(dt)
 		if not state.root.Parent or not state.humanoid.Parent then
 			FootIK.stop(character)

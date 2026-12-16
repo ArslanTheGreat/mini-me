@@ -125,3 +125,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_r6_audit_round1 3 pass; focused test_blocky_body, test_move_pose, test_move_pose_runner, test_movement_upgrade, test_c_stance_key, test_stance_pose, test_pickaxe_grip_swing and test_baseline pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1521, day_page.py --check and queue_check.py pass
 - **New problems:** MoveFeel still has its existing sprint shoulder C0 write; the PC Play proof must confirm sprint arms and the respawn stance; round 2 audits MovePoseRunner, StancePoseRunner and FootIK
 - **Not verified here:** no Studio or Play run; rounds 4 to 20 wait for the PC Play proof.
+
+## 03:52 UTC - R6 rebuild audit round 2 of 20
+
+- **Findings:** MovePoseRunner.detach leaked its HG_Turn AlignOrientation and Attachment on every respawn; easeFov eased with a fixed 1/60 step instead of real dt; attachWithRetry could retry a removed or replaced character for 3 s; FootIK still named R15 legs and left partial targets and controls when start failed mid-loop; HGFootIK still wrote hip Motor6D C0/C1 from dead flags.
+- **Fixed:** MovePoseRunner detach destroys and clears the turn alignment and attachment; easeFov and its tick call take real dt with a 1/60 fallback; attachWithRetry stops when the character is unparented or player.Character changed; FootIK is R6-only (Torso + Left Leg/Right Leg + Left Hip/Right Hip), refuses a non-R6 Humanoid, registers state before the leg loop and calls FootIK.stop on partial failure; HGFootIK is retired with no frame loop and no joint write; `docs/FOOT-IK.md` updated.
+- **Checks:** test_r6_audit_round2 4 pass; focused test_move_pose_runner, test_round10_audit, test_move_pose, test_movement_upgrade, test_foot_ik and test_baseline pass; baseline.py verify OK (locked turn, walkReverse, RigidityEnabled and walk clip hashes unchanged); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1525, day_page.py --check and queue_check.py pass.
+- **New problems:** FootIK is still unwired and needs a real Play check when wired; StancePoseRunner still restores stock transforms and sprint shoulder look; round 3 audits Pickaxe* and MineLife*.
+- **Not verified here:** no Studio or Play run; rounds 4 to 20 wait for the PC Play proof.

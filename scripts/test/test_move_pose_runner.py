@@ -24,7 +24,7 @@ class RunnerWiringTest(unittest.TestCase):
         source = text(RUNNER)
         self.assertIn("MovePose.step(runner.state", source, "the runner never steps the pose")
         self.assertIn("RunService.Heartbeat:Connect", source, "the runner has no frame loop")
-        self.assertIn("MovePoseRunner.easeFov(runner.character, runner.state)", source)
+        self.assertIn("MovePoseRunner.easeFov(runner.character, runner.state, dt)", source)
         self.assertIn("publish(runner.character, runner.state)", source)
         for gone in ("MovePoseRunner.writeClip", "MovePoseRunner.writeUpgrade", "MovePoseRunner.prepareUpgrade",
                      "MovePoseRunner.stopTracks", "MovePoseRunner.releaseJoints", "MovePose.apply",

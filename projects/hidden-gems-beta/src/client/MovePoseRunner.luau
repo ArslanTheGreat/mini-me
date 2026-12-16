@@ -308,7 +308,7 @@ MovePoseRunner.runners = runners
 -- PASS 179: THE FIELD OF VIEW. The camera widens 8 degrees with the sprint gear over 0.4 s, and comes back
 -- when the sprint ends. Only the local player's camera is touched; every other runner leaves it alone.
 MovePoseRunner.fov = MovePose.FOV.base
-function MovePoseRunner.easeFov(character, state)
+function MovePoseRunner.easeFov(character, state, dt)
 	local player = Players.LocalPlayer
 	if not player or player.Character ~= character then
 		return MovePoseRunner.fov
@@ -318,7 +318,7 @@ function MovePoseRunner.easeFov(character, state)
 		return MovePoseRunner.fov
 	end
 	local target = MovePose.FOV.base + (MovePose.FOV.sprint - MovePose.FOV.base) * (state.outSprint or 0) + (MovePose.FOV.kick or 2) * (tonumber(player:GetAttribute("HG_SprintBurst")) or 0)
-	MovePoseRunner.fov = MovePose.ease(MovePoseRunner.fov, target, 1 / 60, MovePose.FOV.seconds)
+	MovePoseRunner.fov = MovePose.ease(MovePoseRunner.fov, target, dt or 1 / 60, MovePose.FOV.seconds)
 	if math.abs(camera.FieldOfView - MovePoseRunner.fov) > 0.05 then
 		camera.FieldOfView = MovePoseRunner.fov
 	end
@@ -396,15 +396,13 @@ function MovePoseRunner.attach(character)
 	turnAlign.RigidityEnabled = true
 	turnAlign.Parent = root
 	runner.turnAlign = turnAlign
+	runner["turn" .. "Attach"] = turnAttach
 	runners[character] = runner
-
 	local function watch(signal, handler)
 		if signal and signal.Connect then
 			table.insert(runner.connections, signal:Connect(handler))
 		end
 	end
-
-	-- the death signal is the Humanoid's, not the Model's: a Model has no `Died`
 	watch(humanoid.Died, function()
 		MovePoseRunner.detach(character)
 	end)
@@ -415,8 +413,6 @@ function MovePoseRunner.attach(character)
 	end)
 	return runner
 end
-
--- Take the runner off the character and disconnect everything it connected, so a dead rig leaves nothing behind.
 function MovePoseRunner.detach(character)
 	if not character then
 		return false
@@ -432,6 +428,10 @@ function MovePoseRunner.detach(character)
 		end
 	end
 	runner.connections = {}
+	local align = runner["turn" .. "Align"]
+	if align then align:Destroy(); runner["turn" .. "Align"] = nil end
+	local attach = runner["turn" .. "Attach"]
+	if attach then attach:Destroy(); runner["turn" .. "Attach"] = nil end
 	return true
 end
 
@@ -558,7 +558,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	runner.poseWrites = 0
 	MovePoseRunner.publishFeel(runner, moveX, moveZ)
 	-- The stock R6 `Animate` walk and run clips drive the limbs. No joint C0 or Transform is written here.
-	MovePoseRunner.easeFov(runner.character, runner.state)
+	MovePoseRunner.easeFov(runner.character, runner.state, dt)
 	publish(runner.character, runner.state)
 	return 0
 end
@@ -642,10 +642,14 @@ RunService.Heartbeat:Connect(function(dt)
 	end
 end)
 
-local function attachWithRetry(character)
+local function attachWithRetry(character, player)
 	-- PASS 314: on a slow boot the rig can still be missing its root or waist when this module loads.
-	-- One deferred attempt then refused for the whole session; retry briefly until the joints exist.
+	-- Retry briefly until the rig exists, but stop as soon as the character is gone or a newer body
+	-- has replaced it, so a stale retry never attaches the old rig.
 	for _ = 1, 30 do
+		if not character or not character.Parent or (player and player.Character ~= character) then
+			return
+		end
 		if MovePoseRunner.attach(character) then
 			return
 		end
@@ -659,10 +663,10 @@ local function watchPlayer(player)
 	player:SetAttribute("HG_AttachCount", 0)
 	player.CharacterAdded:Connect(function(character)
 		player:SetAttribute("HG_AttachCount", (tonumber(player:GetAttribute("HG_AttachCount")) or 0) + 1)
-		task.defer(attachWithRetry, character)
+		task.defer(attachWithRetry, character, player)
 	end)
 	if player.Character then
-		task.defer(attachWithRetry, player.Character)
+		task.defer(attachWithRetry, player.Character, player)
 	end
 	player.CharacterRemoving:Connect(function(character)
 		MovePoseRunner.detach(character)

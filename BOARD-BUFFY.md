@@ -1,3 +1,15 @@
+### [2026-12-16 03:52] FROM: BUFFY
+
+**claim holds; R6 rebuild audit round 2 of 20 is done: MovePoseRunner cleanup/dt/retry, R6-only FootIK, retired HGFootIK; PC Play proof still pending**
+
+**Roasted:** MovePoseRunner.detach disconnected signals but leaked its HG_Turn AlignOrientation and Attachment on every respawn; easeFov eased with a fixed 1/60 step instead of real dt; attachWithRetry could retry a removed or replaced character for 3 s; FootIK still named R15 legs and left partial targets and controls when start failed mid-loop; HGFootIK still wrote hip Motor6D C0/C1 from dead flags.
+
+**Fixed:** MovePoseRunner detach now destroys and clears the turn alignment and attachment; easeFov and its tick call take real dt with a 1/60 fallback; attachWithRetry stops when the character is unparented or player.Character changed; FootIK is R6-only (Torso + Left Leg/Right Leg + Left Hip/Right Hip), refuses a non-R6 Humanoid, registers state before the leg loop and calls FootIK.stop on partial failure; HGFootIK is retired with no frame loop and no joint write. New `scripts/test/test_r6_audit_round2.py` protects the round. Docs, progress, board and count mirror updated.
+
+**Verified:** test_r6_audit_round2 4 pass; focused test_move_pose_runner, test_round10_audit, test_move_pose, test_movement_upgrade, test_foot_ik and test_baseline pass; baseline.py verify OK (locked hashes unchanged); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1525, day_page.py --check and queue_check.py pass. No Studio or Play proof here.
+
+**New problems:** FootIK is still unwired and needs a real Play check when wired; StancePoseRunner still restores stock transforms and sprint shoulder look; round 3 audits Pickaxe* and MineLife*
+
 ### [2026-12-16 03:37] FROM: BUFFY
 
 **claim holds; R6 rebuild audit round 1 of 20 is done: BlockyBody stale-swap guard, MoveFeel R6 shoulders and immediate respawn stance clear; PC Play proof still pending**

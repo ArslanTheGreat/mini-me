@@ -14,8 +14,12 @@ Two chains, one control each:
 
 | leg | chain root | end effector | chain |
 | --- | --- | --- | --- |
-| left | `LeftUpperLeg` | `LeftFoot` | `LeftUpperLeg` -> `LeftLowerLeg` -> `LeftFoot` |
-| right | `RightUpperLeg` | `RightFoot` | `RightUpperLeg` -> `RightLowerLeg` -> `RightFoot` |
+| left | `Torso` | `Left Leg` | `Torso` -> `Left Leg` through the R6 `Left Hip` Motor6D |
+| right | `Torso` | `Right Leg` | `Torso` -> `Right Leg` through the R6 `Right Hip` Motor6D |
+
+R6 rebuild audit round 2: `FootIK` is R6-only and refuses a non-R6 Humanoid (`RigType ~= Enum.HumanoidRigType.R6`).
+The legacy R15 leg names and `HGFootIK` (which wrote hip `C0`/`C1` directly) are retired; `HGFootIK` now has no
+frame loop and writes no joint.
 
 Each control has one invisible anchored target part and one `Attachment` on it. The target is the only thing the pass
 moves.
@@ -58,7 +62,7 @@ character. If the ground is out of reach, the foot stays as the animation leaves
 | out of reach | 3.15 | 5.00 | none (`too high`) | nothing written |
 | no ground | 3.15 | nil | none (`no ground`) | nothing written |
 
-With the real soles the foot part measures 0.85 X, 0.30 Y, 0.90 Z on the R15 rig, so the measured sole is 0.15.
+On the R6 rig each leg part measures 1 X, 2 Y, 1 Z studs, so the measured sole is 1.0; the 0.15 fallback stays only as a default constant.
 
 ## The one call
 
