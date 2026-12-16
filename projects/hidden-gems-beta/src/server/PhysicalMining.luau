@@ -871,13 +871,12 @@ local function refuse(player: Player, why: string): boolean
 end
 
 function PhysicalMining.strike(player: Player, dir: Vector3?)
-	-- Bare hands are a legal strike: the smallest cut, no pickaxe juice and no tier bonus.
+	-- Master's rule: a bare hand does nothing without a pickaxe in hand.
 	local hasPickaxe = pickaxeInHand(player) ~= nil
-	local tool, pick = toolOf(player)
 	if not hasPickaxe then
-		tool = TOOL[1]
-		pick = 1
+		return refuse(player, "a bare hand cannot cut a seam; hold a pickaxe")
 	end
+	local tool, pick = toolOf(player)
 	local now = os.clock()
 	local since = now - (lastSwing[player] or 0)
 	if since < tool.gap then

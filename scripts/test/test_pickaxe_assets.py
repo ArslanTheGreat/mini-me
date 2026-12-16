@@ -139,7 +139,7 @@ class SwingTest(unittest.TestCase):
         self.assertIn('PickaxeSwing.RENDER_NAME = "HG_PickaxeSwing_R6"', self.src)
         self.assertIn("RunService:BindToRenderStep(PickaxeSwing.RENDER_NAME, PickaxeSwing.RENDER_PRIORITY, function()", self.src)
         self.assertIn("live.C0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0", self.src)
-        self.assertIn("live.Transform = CFrame.identity", self.src)
+        self.assertNotIn("live.Transform", self.src)
 
     def test_the_clip_is_a_real_uploaded_asset(self) -> None:
         self.assertEqual(self.number(r"PickaxeClip\.CLIP_ID = (\d+)"), 74454413073147)
@@ -159,9 +159,9 @@ class SwingTest(unittest.TestCase):
         self.assertIn("local pose = PickaxeClip.sampleStrikeR6(state.swingStage or 1, state.elapsed)", self.src)
         self.assertIn("state.visiblePose = CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))", self.src)
         self.assertIn("live.C0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0", self.src)
-        self.assertIn("live.Transform = CFrame.identity", self.src)
-        # and the rest C0 goes back on release, with Transform left at identity
-        self.assertIn("state.shoulder.Transform = CFrame.identity", self.src)
+        self.assertNotIn("live.Transform", self.src)
+        # and the rest C0 goes back on release; the swing never writes Transform
+        self.assertNotIn("state.shoulder.Transform", self.src)
         self.assertIn("state.shoulder.C0 = state.shoulderBaseC0", self.src)
 
     def test_the_pickaxe_is_held_by_a_motor6d(self) -> None:
@@ -198,14 +198,15 @@ class SwingTest(unittest.TestCase):
         self.assertIn("-- +X is the butt in the placed mesh", self.pick)
         self.assertIn("+0.3833 * Size.X", self.pick)
 
-    def test_a_bare_hand_strike_is_legal_and_the_pick_adds_tier(self) -> None:
+    def test_a_bare_hand_is_refused_and_the_pick_adds_tier(self) -> None:
         self.assertIn("local function pickaxeInHand(player: Player): Tool?", self.mining)
-        self.assertNotIn("if not pickaxeInHand(player) then", self.mining,
-                         "bare hands are a legal strike; the pick adds tier and juice, not the right to hit")
+        self.assertIn("if not hasPickaxe then", self.mining)
+        self.assertIn('return refuse(player, "a bare hand cannot cut a seam; hold a pickaxe")', self.mining)
         self.assertIn("local hasPickaxe = pickaxeInHand(player) ~= nil", self.mining)
-        self.assertIn("Bare hands are a legal strike", self.mining)
-        self.assertIn("Bare hands still swing on the same R6 arm", self.src)
-        self.assertIn("Bare hands swing too; the tier gate lives in PhysicalMining.strike for the seam itself.", self.mine)
+        self.assertNotIn("Bare hands are a legal strike", self.mining)
+        self.assertNotIn("Bare hands still swing", self.src)
+        self.assertIn("local tool = toolOf(character)", self.src)
+        self.assertIn("if not pickaxeInHand(player) then", self.mine)
 
     def test_a_break_does_not_leave_the_player_bare_handed(self) -> None:
         self.assertIn('pcall(ToolOwn.equip, player, "pickaxe")', self.own)

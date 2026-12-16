@@ -31,20 +31,17 @@ class R6SwingC0Test(unittest.TestCase):
                         self.code.index("live.C0 = CFrame.new(pivot) * current.visiblePose"),
                         "the rest C0 pivot is read before the C0 write")
 
-    def test_transform_is_only_ever_set_to_identity(self) -> None:
-        transforms = re.findall(r"([\w.]+)\.Transform\s*=\s*([^\n]+)", self.code)
-        self.assertGreaterEqual(len(transforms), 3, "start, render callback and release must leave Transform at identity")
-        for target, value in transforms:
-            self.assertEqual("CFrame.identity", value.strip(),
-                             f"{target}.Transform must stay identity, not hold the pose")
+    def test_transform_is_never_written(self) -> None:
+        transforms = re.findall(r"([\w.]+)\.Transform\s*=", self.code)
+        self.assertEqual([], transforms, "the R6 swing uses joint C0 only, never .Transform")
         self.assertNotIn("shoulderBase * current.visiblePose", self.code)
         self.assertNotIn("shoulder.Shoulder", self.code)
 
-    def test_release_restores_rest_c0_and_identity(self) -> None:
+    def test_release_restores_rest_c0(self) -> None:
         release = self.code[self.code.index("function PickaxeSwing.release(character)"):
                             self.code.index("function PickaxeSwing.attach(tool, character)")]
         self.assertIn("state.shoulder.C0 = state.shoulderBaseC0", release)
-        self.assertIn("state.shoulder.Transform = CFrame.identity", release)
+        self.assertNotIn(".Transform", release)
         self.assertIn("state.visiblePose = nil", release)
 
 

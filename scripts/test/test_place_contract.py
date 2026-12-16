@@ -123,7 +123,7 @@ def mouth_headroom() -> float:
 
 
 def strike_gate() -> tuple[bool, str]:
-    """Does `strike` let a bare hand cut one point, with only the seam tier gate refusing?"""
+    """Does `strike` refuse a bare hand before any effect and still gate on seam tier?"""
     source = text(MINING)
     start = source.index("function PhysicalMining.strike")
     effects = [index for index in (source.find('player:SetAttribute("Mine_SwingAt"', start),
@@ -132,15 +132,16 @@ def strike_gate() -> tuple[bool, str]:
     if not effects:
         raise AssertionError("cannot read the effects of PhysicalMining.strike")
     zone = source[start:min(effects)]
-    if "if not pickaxeInHand" in zone or "no pickaxe in the hand" in source:
-        return False, "strike still refuses a bare-handed swing before the first effect"
+    bare = "if not hasPickaxe then" in zone and "a bare hand cannot cut a seam; hold a pickaxe" in zone
+    if not bare:
+        return False, "strike does not refuse a bare hand before the first effect"
     if "if tierPick < need then" not in zone or "This seam needs a " not in zone:
         return False, "strike has no seam tier gate before the first effect"
     if "if hasPickaxe and pick >= 2 and hits % 3 == 0 then" not in source:
         return False, "strike applies the pick tier bonus without a pickaxe"
     if "local hasPickaxe = pickaxeInHand(player) ~= nil" not in source:
         return False, "strike does not read whether a pickaxe is in the hand"
-    return True, "bare hands cut one point with no tier bonus; only the seam tier refuses"
+    return True, "bare hand refused before any effect; a pickaxe is required and the seam tier still gates"
 
 
 def adopt_branch() -> str:

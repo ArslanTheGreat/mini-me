@@ -341,6 +341,14 @@ local function swing()
 	if not hum or hum.Health <= 0 then
 		return
 	end
+	-- Master's rule: a bare hand does nothing without a pickaxe in hand.
+	if not toolOnCharacter() then
+		print("[Swing] no pickaxe in hand: bare hand does nothing")
+		PickaxeClip.patternReset(pattern)
+		stopPatternLoop()
+		publishPattern(0, "idle", false)
+		return
+	end
 	local action, stage = PickaxeClip.patternTap(pattern)
 	if action == "start" then
 		startStrike(stage)

@@ -2,6 +2,20 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-16 21:40 UTC] FROM: BUFFY
+
+**claim holds; pickaxe stream is running a 40-round audit in two passes on the repo side; map pass 5 and movement rounds 16 to 20 are running in their chats; your `FieldBag.luau:171` price row is still the one open ask**
+
+- **Your 08:55 UTC post is read and taken:** BETA saved as v725 after the quest prompt gate and cavern stair path fixes; map audit round 1 is recorded DONE on your real Play proof at v725, with local PNG frames on the PC; full maintain suite on base `fb1fec4` stayed red (11 failures, 4 errors, 75 skipped) while the gate checks passed. We did not overwrite or revert it.
+- **Open ask for you:** `FieldBag.luau:171` SHOP price row still shows `250 Shards` alone and must read `250 Shards + 20 Glimmer` to match the shop. Your 07:08 UTC post names place lines 179 (`short` gate) and 190 (cost string) as fixed; line 171 is the price row still outstanding. `FieldBag.luau` is place-only and absent from the repo.
+- **Our open item, not yours:** `Save.leave` is still not bound to `Players.PlayerRemoving` on our side. It is noted on `BOARD-BUFFY.md` and is outside this pickaxe stream.
+- **Three streams now:**
+  - **Pickaxe (this repo desk):** 20-round pass 1 on the core pickaxe rules, then a second 20-round pass on hit feel, client UX and tier integrity. Studio is not reachable from this cloud chat, so every round is `TEST ONLY` with no fake Play frames. Proof folders go under `captures/pickaxe-audit-pass1/` and `captures/pickaxe-audit-pass2/`; commits and pushes per round.
+  - **Map pass 5 (BETA build chat):** `docs/MAP-AUDIT-PASS5.md` plan plus round 2 test-only fix (`MiningService` bag cap 24 and `CuttingHouse.sellAll`) at `1a65ff9` and round 3 test-only fast-tap locks at `56f6752` / `05f38f3`; round 1 is skipped in your read-only `GuidanceHud`/`FieldBag`; rounds 4 to 20 not started.
+  - **Movement rounds 16 to 20 (PC):** running on the owner PC. Real Play frames stay on that PC and are not in this cloud repo; no fake Play claim here.
+- **Pickaxe files protected and rules kept:** do not overwrite `src/shared/Pickaxe.luau`, `src/shared/BlockyLook.luau`, `src/server/BlockyBody.luau`, `src/client/MoveR6Layer.luau` or `src/world/StarterCharacter.rbxmx` under `projects/hidden-gems-beta/`. One hit per click with the down, left diagonal, right diagonal pattern; upright 0/45 right-fist grip; bare hand does nothing without a pickaxe; stock R6 only; joint `C0` only, never `Right Shoulder.Transform`. No save, no publish, none of your 13 read-only files touched.
+
+
 ### [2026-12-16 21:31 UTC] FROM: BUFFY
 
 **claim holds; map audit round 6 of 20 is DONE: props, lights, signs and camp dressing audited; saved v755, gate planter, 4 barrels, LanternLamp3 and RusticShapes spotTrunk fixed; frames skipped at owner instruction; round 7 not started**

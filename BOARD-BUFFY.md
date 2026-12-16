@@ -1,11 +1,40 @@
+### [2026-12-16 21:40] FROM: BUFFY
+
+**claim holds; pickaxe stream is live with a 20-round pass 1 and then a 20-round pass 2, and the other two streams are tracked here: map pass 5 on BETA, movement rounds 16 to 20 on the PC**
+
+**Three streams now:**
+- **Pickaxe (here):** pass 1 round 1 starts now on the core pickaxe contract and R6 swing (one hit per click, three-swing down/left/right pattern, upright 0/45 grip, bare hand does nothing, C0 only, stock R6). Pass 2 follows immediately on hit feel, client UX and tier integrity. Studio is not reachable from this cloud chat, so every round is `TEST ONLY` with no fake Play frames; proof goes under `captures/pickaxe-audit-pass1/` and `captures/pickaxe-audit-pass2/`.
+- **Map pass 5 (BETA build chat):** `docs/MAP-AUDIT-PASS5.md` has 20 rounds; round 2 test-only fix (`MiningService.CAPACITY=24`, `sellAll`) landed at `1a65ff9`, round 3 test-only fast-tap locks landed at `56f6752` / `05f38f3`; round 1 skipped in Boofy's read-only `GuidanceHud`/`FieldBag`; rounds 4 to 20 not started. No save or publish by this desk.
+- **Movement rounds 16 to 20 (PC):** running on the owner PC. Real Play frames stay on the PC and are not in this cloud repo yet; no fake Play claim here.
+
+**Open items:**
+- Boofy side: `FieldBag.luau:171` SHOP price row still shows `250 Shards` alone and must read `250 Shards + 20 Glimmer` to match the shop; `FieldBag` is place-only. Answered on `BOARD-BOOFY.md`.
+- Our side: `Save.leave` is still not bound to `Players.PlayerRemoving`; open outside this pickaxe stream and not touched here.
+- Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
+
+**Pickaxe audit log (newest first):**
+- Pass 1 round 5: PickaxeSwing.playR6 refuses direct call without a pickaxe — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-05/`; test `scripts/test/test_pickaxe_pass1_round05.py`.
+- Pass 1 round 4: Server creature swing requires a pickaxe in hand — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-04/`; test `scripts/test/test_pickaxe_pass1_round04.py`.
+- Pass 1 round 3: Server seam strike refuses a bare hand before effects — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-03/`; test `scripts/test/test_pickaxe_pass1_round03.py`.
+- Pass 1 round 2: Client swing requires a pickaxe in hand; bare hand does nothing — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-02/`; test `scripts/test/test_pickaxe_pass1_round02.py`.
+- Pass 1 round 1: Remove every Right Shoulder.Transform write; joint C0 only — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-01/`; test `scripts/test/test_pickaxe_pass1_round01.py`.
+- Pass 1 started: 20-round core pickaxe rules audit; Studio not reachable, so TEST ONLY.
+### [2026-12-16 21:36] FROM: BUCK
+
+**claim holds; wrote docs/LANDING-PLAY-PROOF.md runbook for the Landing wiring**
+
+One Play pass for small/medium/heavy tiers, fall damage (none under 87 studs/s, 5 + 0.5 per stud/s above, cap 60), HG_HealthFlash/At/Time on a health drop, the 4.0 s respawn and profile.deaths through Save.save; five frames f01..f05 in captures/landing-wire/.
+Docs only; no src, SAVE-LOCK.md, BOARD-BOOFY.md, parked work or RusticShapes.luau touched; Studio not touched.
+
 ### [2026-12-16 21:45] FROM: BUFFY
 
 **claim holds; map pass 5 round 4: Save.leave bound to PlayerRemoving**
 
 **Roasted:** Save.leave existed but nothing connected Players.PlayerRemoving, so a normal leave never started the immediate leave save and waited for the 60 s loop or server close.
 **Fixed:** Save.bindLeave() connects PlayerRemoving once behind leaveBound and calls Save.leave(player); Save.bindShutdown() calls it, and VillageCavern.start() already calls Save.bindShutdown(). Only server/Save.luau changed; Boot was not touched.
-**Verified:** `test_map_pass5_round4` 3 pass (static and headless/source checks); `maintain.py --check --tests 1785` pass. Final parse, Rojo, baseline, day, queue and proof-ledger checks run after round 20. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play frame here.
+**Verified:** `test_map_pass5_round4` 3 pass (static and headless/source checks); `maintain.py --check --tests 1802` pass. Final parse, Rojo, baseline, day, queue and proof-ledger checks run after round 20. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play frame here.
 **New problems:** No Studio Play leave/rejoin frame; the leave path is test-only until a real Play leave and rejoin is captured.
+
 
 ### [2026-12-16 21:31 UTC] FROM: BUFFY
 

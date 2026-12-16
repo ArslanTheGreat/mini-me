@@ -1,0 +1,88 @@
+# Pickaxe audit - two 20-round passes
+
+Owner: pickaxe stream (Buffy). Repo: `ArslanTheGreat/mini-me`, BETA project `projects/hidden-gems-beta`.
+No place save, no publish, no Studio edit. None of Boofy's 13 read-only files are touched:
+`HudLayout`, `HudButtons`, `HudClient`, `VillageSnipeHud`, `Shop`, `Outfitters`, `FieldBag`,
+`HudNotices`, `BagClient`, `Config`, `GuidanceHud`, `WalletHud`, `Boot`.
+
+## Rules from Master (do not change)
+
+- One hit per click, with a repeating three-swing pattern: down, left diagonal, right diagonal.
+- Held upright in the right fist: head above and slightly forward of the hand, butt below the hand.
+- A bare hand does nothing without a pickaxe in hand.
+- The swing is a short, low, forward chop at the seam, not a big overhead swing. Match the timing
+  and shape to his clips.
+- Rig is stock Roblox R6 only, no R15. Use joint `C0`, never `Right Shoulder.Transform`.
+
+## Studio reachability and proof rule
+
+Roblox Studio is not reachable from this cloud chat. No round can capture real Studio Play frames,
+so no round may claim Play proof and no fake frame is committed. Each round is `TEST ONLY`:
+
+- proof folder: `captures/pickaxe-audit-pass1/round-NN/` or `captures/pickaxe-audit-pass2/round-NN/`
+- files: `report.md`, `evidence.json`, `checks.log`
+- every report says the round is test-only and that no Studio Play comparison was made
+- the reference clip files in the repo (`captures/p124/swing.mp4` and `captures/p124/swing-01..04.jpg`,
+  plus the measured tables in `docs/PICKAXE-SWING-BLOCKER.md` and `docs/PICKAXE-LADDER.md`) are read
+  as reference numbers only; the PC side still owes real side-by-side Play frames.
+- a fix is proved by a focused test in `scripts/test/` that fails without the fix and passes with it.
+
+## Pass 1 - core pickaxe contract and R6 swing (20 rounds)
+
+1. Remove every `Right Shoulder.Transform` write; write only joint `C0`.
+2. Client swing requires a pickaxe in hand; a bare hand does not start the pattern or call the arm.
+3. Server seam strike refuses a bare hand; no seam hit, juice, cooldown or shard change.
+4. Server creature swing requires a pickaxe in hand; bare hands deal no creature damage.
+5. `PickaxeSwing.playR6` refuses a direct call when no pickaxe is in the character.
+6. Client next click respects the equipped pickaxe tier gap, not just the 20-frame clip.
+7. Fix the swapped left and right diagonal rolls in the three-swing pattern.
+8. `PickaxeClient` uses `Pickaxe.fit` so scaling refreshes `GripC0`, `GripC1` and existing `HGGrip`.
+9. `PickaxeClient` delayed `CharacterAdded` ignores a stale character after a fast respawn.
+10. `PickaxeClient` mutes the no-pickaxe notice on first load until the hand-back window passes.
+11. `PickaxeSwing.playR6` clears a stale `HG_SwingDone` at the start of every swing.
+12. `PickaxeSwing.release` clears stale pose attributes after restoring the rest C0.
+13. `PhysicalMining` clears `lastSwing` for a leaving player.
+14. `MineLife` clears `swingAt` for a leaving player.
+15. `Pickaxe.build` publishes the same reach the server uses (`13`).
+16. `Pickaxe.ungrip` needs a matching handle and cannot drop another pickaxe's live grip.
+17. `PickaxeSwing.playR6` refuses a dead Humanoid.
+18. `MineLifeClient` ignores a stale delayed `CharacterAdded` and does not stack character watchers.
+19. `PickaxeClient` Equipped ignores an event for a tool that is no longer in that character.
+20. `PickaxeSwing` applies the clip's capped waist pitch on the R6 `RootJoint` through `C0`, not `Transform`.
+
+## Pass 2 - next pickaxe milestone: hit feel, client UX and tier integrity (20 rounds)
+
+1. `MineLifeClient` pickup hint falls back to 320 px and rebinds on camera change.
+2. `PickaxeJuiceClient` rare banner falls back to 320 px and rebinds on camera change.
+3. `PickaxeJuiceClient` hides and clears the rare banner queue on death/respawn with a timer token.
+4. `PickaxeJuiceClient` late core-pop retry ignores a life that has already respawned.
+5. `PickaxeJuice.profile` drops the stale `starter` fallback and falls back to the first ladder row.
+6. A handleless Tool does not count as a pickaxe in hand on server seam or creature strikes.
+7. `ToolUse` pickaxe job returns the strike result and records cooldown only on a real hit.
+8. `PickaxeClient` pending fit callback skips work after the tool was already fitted.
+9. `PickaxeClient` marks `fitDone` only when `Pickaxe.fit` returns a real size.
+10. `MineLifeClient` pickup hint cancels its old tween before showing a new hint.
+11. `MineLife` creature swing throttle follows the equipped pickaxe cooldown, not a fixed 0.35 s.
+12. `MineLife` creature swing respects the player's aim direction.
+13. `PhysicalMining` takes tool tier from the equipped pickaxe's `Tier` attribute, not `BETA_Pick`.
+14. `PickaxeSwing` pre-simulation cleanup drops `anchors` for a removed character.
+15. `PickaxeSwing.attach` validates a real pickaxe Tool before capturing a shoulder anchor.
+16. `MineLifeClient` tool equip/unequip resets the pickaxe pattern only for the pickaxe Tool.
+17. `MineLifeClient` keeps retrying the Backpack hook if the Backpack arrives late.
+18. `PickaxeClient` does not stack character watchers when `watch` is called twice for one character.
+19. `PickaxeLadder.gapFor` derives the gap from the speed column so the two cannot drift.
+20. `PickaxeJuice.trailWindow` uses the clip follow window (frames 0..12), not a hard-coded offset.
+
+## Round log
+
+Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
+
+- **Pass 1 round 05** - PickaxeSwing.playR6 refuses direct call without a pickaxe. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round05.py`. Proof: `captures/pickaxe-audit-pass1/round-05/`.
+
+- **Pass 1 round 04** - Server creature swing requires a pickaxe in hand. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round04.py`. Proof: `captures/pickaxe-audit-pass1/round-04/`.
+
+- **Pass 1 round 03** - Server seam strike refuses a bare hand before effects. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round03.py`. Proof: `captures/pickaxe-audit-pass1/round-03/`.
+
+- **Pass 1 round 02** - Client swing requires a pickaxe in hand; bare hand does nothing. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round02.py`. Proof: `captures/pickaxe-audit-pass1/round-02/`.
+
+- **Pass 1 round 01** - Remove every Right Shoulder.Transform write; joint C0 only. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round01.py`. Proof: `captures/pickaxe-audit-pass1/round-01/`.
