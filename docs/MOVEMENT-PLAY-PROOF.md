@@ -23,7 +23,7 @@ two timeouts with result `blocked` and `blocked_reason` = `Studio not answering`
 | R6 rig | `Humanoid.RigType = R6`, 7 stock parts, no R15 parts, no extra blocks | `docs/R6-ACCEPTANCE.md` row 1 |
 | walk and run visible | stock R6 walk and run show real stride frames | `docs/R6-ACCEPTANCE.md` row 6 |
 | planted share / feet slide | open fault **0.70**; pass 196 foot slide ratios **walk 0.97, run 0.95**; planted foot slides 2% or less | `buffy-notes.md` section 6, `docs/PROOF-CONTRACT.md`, `BOARD-BUFFY.md` |
-| back reversal | open fault **46 degrees off travel** | `buffy-notes.md` section 6 |
+| back reversal | open fault **46 degrees off travel**; clip shows body turning to face travel, locked baseline keeps camera facing and reverses the walk clip (steady backpedal 180 by design) | `buffy-notes.md` section 6, `docs/BACK-REVERSAL-NOTE.md` |
 | lean at rest | **0 degrees**; the old 4 degree rest lean was fixed | `docs/MOVE-FIX-173.md` |
 | lean in motion | grows with speed, returns to **0** on release | `buffy-notes.md` section 6 |
 | proof camera / nameplate | open fault: nameplate card over the head hides proof; move the capture camera so the nameplate is out of frame | `buffy-notes.md` section 6 |
@@ -189,7 +189,7 @@ recorded, and all five frames are saved. Record the measured value on fail.
 
 | number | how to read | expected from repo docs |
 | --- | --- | --- |
-| reversal angle | angle between heading and travel direction at and after the reversal, degrees off travel | **0 degrees off travel**; handoff fault **46 degrees**; heading eases the short arc over **0.12 s** (`HG_HeadingAngle`, R6 audit round 19); yaw 90% in **0.18 s** |
+| reversal angle | angle between heading and travel direction at and after the reversal, degrees off travel | **no sustained 46 degrees off travel**; under the locked v635 baseline `S` keeps the camera facing and reverses the walk clip, so steady backpedal is **180 degrees by design**; heading eases the short arc over **0.12 s** (`HG_HeadingAngle`, R6 audit round 19); yaw 90% in **0.18 s**; clip shows the body turning to face travel (`docs/BACK-REVERSAL-NOTE.md`) |
 | heading / facing | body yaw against camera forward | forward **0 degrees**; `S` stays on **0 degrees**, camera facing, no 180 degree spin; `A`/`D` stays **0 degrees** sidestep; `W+A` **45 degrees**; only forward-diagonal turns the body (`docs/BASELINE-MOVEMENT.md`) |
 | back speed | `HG_MoveWalkSpeed` and real speed on `S` | walk **18**; no backward sprint (`HG_Sprint = false`); do not change 18 or 26 |
 | strafe lean / bank | sidestep hip bank and lean | lean at most **10 degrees**; bank at most **8 degrees**; waist twist at most **10 degrees** |
@@ -209,9 +209,10 @@ shows; do not change the locked baseline code.
 | `f04-strafe-left.jpg` | `A` sidestep, lean at most 10 degrees, no turn |
 | `f05-settle-stop.jpg` | after release, settled and stopped |
 
-Result rule: PASS when reversal angle is 0 degrees off travel (no 46 degree miss), the turn eases
-and settles, back speed is 18 with no backward sprint, strafe facing and bank meet the baseline,
-and all five frames are saved. Record the measured value on fail.
+Result rule: PASS when there is no sustained 46 degree off-travel residual, the heading eases the
+short arc and settles, back speed is 18 with no backward sprint, strafe facing and bank meet the
+baseline, and all five frames are saved. Steady backpedal 180 degrees facing-vs-travel is expected
+under the locked v635 baseline; see `docs/BACK-REVERSAL-NOTE.md`. Record the measured value on fail.
 
 ### Round 18 - lean at rest, lean growing with speed, return to 0 on release
 
@@ -285,7 +286,7 @@ saved. Record the measured value on fail.
 | walk | speed, stride, lean | locked 18 (recorded 17.0); stride separation recorded 3.48; lean rest 0, walk 3-5 degrees close read or 3 degrees table |
 | sprint | speed, stride, lean | locked 26 (recorded 26.1); stride separation recorded 3.83; record both sprint lean reads (repo 30-35, measured 31.6 mean / 32 peak; handoff 18-20) |
 | strafe | facing, lean, bank | body faces camera 0 degrees, no turn; lean at most 10 degrees, bank at most 8 degrees; walk 18 |
-| back | facing, speed, reversal | `S` faces 0 degrees, no 180 spin; walk 18, no backward sprint; reversal 0 degrees off travel (fault 46) |
+| back | facing, speed, reversal | `S` faces 0 degrees, no 180 spin; walk 18, no backward sprint; no sustained 46 degrees off travel (steady backpedal 180 by design, `docs/BACK-REVERSAL-NOTE.md`) |
 | crouch | `HG_Stance`, `HG_StanceSpeed`, pose height, torso tilt | `HG_Stance = crouch`; speed **10**; stance target height **3.2** studs; R6 pose height print **3.56** studs (`StancePoseRunner`); torso tilt **12 degrees** forward; neck **8 degrees**; prone height **1.0** target / **1.20** R6 pose print, speed **6**; stand restores **5.0** |
 | frames | five exact names below | all five saved |
 
@@ -327,7 +328,7 @@ crouch, with the open faults closed or recorded.
 | walk | **18** locked (recorded 17.0) | near **1.00** (fault 0.70; pass 196 ratio 0.97) | recorded **3.48** (clip strip 3.96 per cycle / 1.98 per step) | rest 0; walk 3-5 close read, 3 table; hips ±6, torso ±10 | stock R6 walk visible; full body, no nameplate |
 | sprint | **26** locked (recorded 26.1, holds 8 s) | near **1.00** (pass 196 ratio 0.95) | recorded **3.83** (clip strip 5.02 per cycle / 2.51 per step) | record both: repo 30-35 (measured 31.6 mean / 32 peak PASS) and handoff 18-20; hips ±6, torso ±10 | FOV 70 -> 78; sprint gear starts 25.5, ease 0.45 s; no backward sprint |
 | strafe | **18** | near **1.00** | record measured value (no recorded strafe separation in repo docs) | facing 0 degrees, sidestep lean at most 10, bank at most 8, stride kept 0.85 | body keeps facing, no spin; `A`/`D` |
-| back | **18**, no backward sprint | near **1.00** | record measured value | reversal **0 degrees off travel** (fault 46); facing 0 degrees, no 180 spin | WalkAnim reversed rate -1.24; heading ease 0.12 s; yaw 0.18 s |
+| back | **18**, no backward sprint | near **1.00** | record measured value | no sustained **46 degrees off travel** (steady backpedal 180 by design, `docs/BACK-REVERSAL-NOTE.md`); facing 0 degrees, no 180 spin | WalkAnim reversed rate -1.24; heading ease 0.12 s; yaw 0.18 s |
 | crouch | **10** (`HG_StanceSpeed`) | record from crouch walk | record measured value | crouch `HG_Stance = crouch`; torso tilt 12 degrees forward, neck 8; pose height print 3.56 (target 3.2); prone 1.0 target / 1.20 pose, speed 6; stand 5.0 | `C` cycles stand -> crouch -> prone -> stand; full body, nameplate out of frame |
 
 **Exact five frames** in `captures/movement-r6/round-20`:

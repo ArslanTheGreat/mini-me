@@ -115,6 +115,46 @@ should move the head about 0.3 studs.
 For contrast, `IKControl` on the arm chain `RightUpperArm -> RightLowerArm -> RightHand` moved the hand 3.09 studs
 and turned the upper arm 93.7 degrees. IK moves a limb chain; it does not tilt the body on this rig.
 
+## Ground-locked stride on the R6 rig (TEST ONLY)
+
+The real Play proof `captures/movement-r6/proof.json` failed two rows: planted share 0.205 walk / 0.194
+sprint at <=25% body speed (target 0.70; slip ratio 1.13 / 1.16) and stride separation 3.36 / 3.31 studs
+against the clip 4.08 / 5.02. The stock R6 clip's cadence did not follow the ground distance and its
+stride was short, so the stance foot slid with the body.
+
+`MovePose` now carries the clip stride and a ground-locked gait, and `client/MoveStride.luau` applies it
+to the two stock R6 hip `Motor6D` joints (`Left Hip`, `Right Hip`) only, at `Character + 12` after the
+Animator, MoveFeel, PickaxeSwing and StancePoseRunner. It pins `Transform` to identity while it writes
+`C0`, restores the captured base `C0` on stop, death, air and respawn, and steps aside for crouch/prone
+(`HG_Stance` not `stand`) and strafes. It creates no instance and loads no animation.
+
+| number | value | why |
+| --- | --- | --- |
+| `MovePose.STRIDE.walk` | **4.08 studs** | clip stride, owner strip 8865 / `plans/RUN-CYCLE.md` |
+| `MovePose.STRIDE.sprint` | **5.02 studs** | clip stride, owner strip 8866 / `plans/RUN-CYCLE.md` |
+| `MovePose.GAIT.reach` | **2.6 studs** | hip-to-sole contact reach used to turn a foot offset into a hip angle |
+| `MovePose.GAIT.stance` | **0.5** | share of the cycle one foot is on the ground |
+| `MovePose.GAIT.lift` | **12 degrees** | extra hip pitch on the swinging leg to clear the floor |
+
+- `MovePose.strideFor(speed)` eases 4.08 at walk 18 to 5.02 at sprint 26.
+- `MovePose.cycleDistance(speed)` is `2 * stride`: one cycle carries two stride lengths, so each stance
+  foot sweeps one stride.
+- `MovePose.gaitPhase(phase, distance, speed)` advances the phase by the signed ground distance the body
+  covered, not by time. During stance `MovePose.footAt(q, speed)` sweeps the foot linearly from
+  `+stride/2` ahead to `-stride/2` behind at exactly the ground speed, so its world position does not
+  move; the swing half eases it back to the front with a lift share.
+- `MovePose.separationFor(speed)` returns the along-travel foot separation at contact: 4.08 walk, 5.02
+  sprint. `MovePose.cadenceFor(speed)` is `speed / cycleDistance` (about 0.45 s walk cycle, 0.39 s
+  sprint cycle).
+- `MoveStride` publishes `HG_StrideActive`, `HG_StridePhase`, `HG_StrideSeparation`, `HG_StrideCadence`,
+  `HG_StrideSpeed` and `HG_StrideTarget` for a proof read.
+
+`scripts/test/test_move_stride.py` (10 tests) failed before this change and passes after it: the clip
+stride values, the contact separation, the cadence, the stance foot holding still in the world at walk 18
+and sprint 26, the hip angle fitting the R6 leg, and the writer's source rules. This is **TEST ONLY**: no
+Studio Play pass was run here, and the locked baseline (walk 18, sprint 26, turn, walkReverse, rigidity,
+walk clip id) is unchanged (`scripts/baseline.py verify` passes).
+
 ## What the tests prove, and what they do not
 
 `scripts/test/test_move_pose.py` reads this module's tables and re-applies the formulas stated above. It runs with
