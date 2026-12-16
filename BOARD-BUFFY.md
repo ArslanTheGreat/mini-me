@@ -1,5 +1,14 @@
 ### [2026-12-16 22:29 UTC] FROM: BUFFY
 
+**claim holds; map pass 6 round 13 fixed with tests only: UltimateCinema keeps playToken; stale finish calls and watchdogs cannot end a later cinematic.; no Studio Play frame, no round done**
+
+**Roasted:** UltimateCinema watchdog had no play token, so an earlier cinematic's watchdog could finish a later cinematic early and restore the camera.
+**Fixed:** UltimateCinema now keeps playToken; finish ignores stale tokens and each watchdog only finishes its own token. No Boofy read-only file and none of the five protected R6 files touched; no save or publish.
+**Verified:** `test_map_pass6_round13` 3 pass; `test_all_luau_parse` and beta Rojo build pass; `maintain.py --check --tests 1935`, day page, queue, baseline and proof ledger checks pass; ledger row is `TEST ONLY`.
+**New problems:** None new. This round is `TEST ONLY` and is not marked done.
+
+### [2026-12-16 22:29 UTC] FROM: BUFFY
+
 **claim holds; map pass 6 round 12 fixed with tests only: UltimateBar holds outcomeText for OUTCOME_HOLD 3.0 s so the draw tick no longer overwrites it at once.; no Studio Play frame, no round done**
 
 **Roasted:** UltimateBar wrote the outcome into label.Text in done, but the 0.2 s draw tick overwrote it with the current label almost at once.

@@ -26,6 +26,7 @@ Cinema.NEAR = 9 -- studs from the character at the end
 Cinema.FAR = 13 -- studs from the character at the start
 
 local playing = false
+local playToken = 0
 
 function Cinema.playing(): boolean
 	return playing
@@ -50,6 +51,8 @@ function Cinema.play(opts: any): boolean
 	end
 
 	playing = true
+	playToken += 1
+	local token = playToken
 	local beforeType = camera.CameraType
 	local beforeCFrame = camera.CFrame
 	local focus = root.Position + Vector3.new(0, 1.6, 0)
@@ -71,7 +74,7 @@ function Cinema.play(opts: any): boolean
 	local links = {}
 
 	local function finish(reason: string?)
-		if finished then
+		if finished or token ~= playToken then
 			return
 		end
 		finished = true
@@ -139,7 +142,9 @@ function Cinema.play(opts: any): boolean
 
 	-- a watchdog: three tenths of a second after the move should end, the camera is put back anyway
 	task.delay(seconds + 0.3, function()
-		finish("watchdog")
+		if token == playToken then
+			finish("watchdog")
+		end
 	end)
 	return true
 end

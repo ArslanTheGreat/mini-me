@@ -48,3 +48,4 @@
 | 10 | FIXED test-only: GirlCardsClient.layoutFilters now binds the filter layout to CurrentCamera through bindFilterCamera, disconnects the old ViewportSize listener, and lays out at load even with no camera; the pass 3 anchor stays. | `test_map_pass6_round10` 3 pass; no Studio Play frame. |
 | 11 | FIXED test-only: WorldMotion no longer captures the camera at load; the heartbeat reads workspace.CurrentCamera live through liveCamera() for cull distance. | `test_map_pass6_round11` 3 pass; no Studio Play frame. |
 | 12 | FIXED test-only: UltimateBar now stores outcomeText and outcomeUntil with OUTCOME_HOLD = 3.0; the draw tick keeps the outcome text until the hold window ends. | `test_map_pass6_round12` 3 pass; no Studio Play frame. |
+| 13 | FIXED test-only: UltimateCinema now keeps playToken; finish ignores stale tokens and each watchdog only finishes its own token. | `test_map_pass6_round13` 3 pass; no Studio Play frame. |
