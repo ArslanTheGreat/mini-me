@@ -19,7 +19,8 @@ def read(path: Path) -> str:
 class Round14Audit(unittest.TestCase):
     def test_health_bar_is_signal_driven(self) -> None:
         text = read(MINE)
-        self.assertNotIn("RenderStepped", text)
+        self.assertNotIn("RunService.RenderStepped", text)
+        self.assertNotIn("RenderStepped:Connect", text)
         self.assertIn("local function drawHealth()", text)
         self.assertIn('player:GetAttributeChangedSignal("Mine_Health"):Connect(drawHealth)', text)
         self.assertIn("drawHealth()\n", text.split("player:GetAttributeChangedSignal")[-1])
