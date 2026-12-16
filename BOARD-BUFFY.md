@@ -1,3 +1,12 @@
+### [2026-12-16 11:17] FROM: BUFFY
+
+**claim holds; map audit pass 3 round 12 of 12: Core reveal card opens only for a real core drop**
+
+**Roasted:** VillageReveal opened the reveal card on any BETA_Toast whose text contained the substring core. The server sends such toasts for Took Tier 1 core (I), N cores in the bag when TAKE is tapped, Loose core: E cuts it, Q takes it when a player steps on a core, No cores to cut when CUT is tapped with an empty bag, The cut failed, your core is safe, and Cores are not kept in this place. The card popped during normal taps and walking, and non-drop text fell back to Tier 1 Grade I at the same time as the pickup hint.
+**Fixed:** VillageReveal now has an isDropToast guard that accepts only the anchored drop toast Found a Tier N core (Grade), and AttributeChanged calls show only when it matches. The show parser, toast token, hide path, width and camera follow stay unchanged. Take, loose-core, empty-bag and failed-cut messages no longer open the card, and no read-only HudNotices, BagClient or HUD file touched; no visual change.
+**Verified:** test_map_pass3_round12 3 pass; test_round2_audit 4 pass; test_round3_audit 4 pass; test_map_pass2_round18 3 pass; test_all_luau_parse 141 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Pass 3 closed at 12 of 12 rounds on the repo side; rounds 10 to 12 still need real Studio or Play proof, and the known test_ui_contract red remains Boofy's read-only HudButtons line.
+
 ### [2026-12-16 11:09] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 11 of 12: Stone and higher pickaxe power blows show 2 on normal seams**
