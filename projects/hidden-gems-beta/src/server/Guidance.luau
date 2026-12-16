@@ -462,6 +462,7 @@ end
 local function publishDaily(player: Player)
 	local s = record(player)
 	local t = now()
+	local reset = false
 	for index, task in ipairs(DAILY) do
 		local slot = s.daily[index]
 		local win = math.floor(t / task.period)
@@ -469,11 +470,16 @@ local function publishDaily(player: Player)
 			slot.win = win
 			slot.have = 0
 			slot.paid = false
+			reset = true
 		end
 		local left = task.period - (t % task.period)
 		setIf(player, "Q_D" .. index .. "_Text", task.title)
 		setIf(player, "Q_D" .. index .. "_Prog", math.min(slot.have, task.goal) .. "/" .. task.goal)
 		setIf(player, "Q_D" .. index .. "_Time", wordsLeft(left))
+	end
+	-- Pass 4 round 12: a new daily window is a real state change, so save it once.
+	if reset then
+		stash(player, s, true)
 	end
 end
 
@@ -643,17 +649,23 @@ function Guidance.seamBroke(player: Player, tier: string)
 	local index, task = 1, DAILY[1]
 	local slot = s.daily[index]
 	local win = math.floor(now() / task.period)
+	local changed = false
 	if slot.win ~= win then
 		slot.win = win
 		slot.have = 0
 		slot.paid = false
+		changed = true
 	end
 	if s.step > #STEPS then
 		slot.have += 1
+		changed = true
 	end
 	local step = STEPS[s.step]
 	if step and step.key == "five_seams" then
 		s.stepBreaks = (s.stepBreaks or 0) + 1
+		changed = true
+	end
+	if changed then
 		stash(player, s, true)
 	end
 	advance(player)
@@ -691,13 +703,19 @@ function Guidance.creatureDown(player: Player)
 	local task = DAILY[2]
 	local slot = s.daily[2]
 	local win = math.floor(now() / task.period)
+	local changed = false
 	if slot.win ~= win then
 		slot.win = win
 		slot.have = 0
 		slot.paid = false
+		changed = true
 	end
 	if s.step > #STEPS then
 		slot.have += 1
+		changed = true
+	end
+	if changed then
+		stash(player, s, true)
 	end
 	publish(player)
 end
@@ -728,15 +746,21 @@ local function sweepCheck(player: Player)
 			local slot = s.daily[3]
 			local task = DAILY[3]
 			local win = math.floor(now() / task.period)
+			local changed = false
 			if slot.win ~= win then
 				slot.win = win
 				slot.have = 0
 				slot.paid = false
+				changed = true
 			end
 			if slot.have < 1 then
 				slot.have = 1
 				s.sweepTier = tier
+				changed = true
 				print(string.format("[Guide] %s cleared every seam in %s (%d seams)", player.Name, tier, count))
+			end
+			if changed then
+				stash(player, s, true)
 			end
 			return
 		end
@@ -745,10 +769,12 @@ end
 
 local function payDaily(player: Player)
 	local s = record(player)
+	local paid = false
 	for index, task in ipairs(DAILY) do
 		local slot = s.daily[index]
 		if not slot.paid and slot.have >= task.goal then
 			slot.paid = true
+			paid = true
 			local well = deepWell()
 			if well then
 				local total = well.addDust(player, task.reward)
@@ -756,6 +782,9 @@ local function payDaily(player: Player)
 				print(string.format("[Guide] %s finished field work %s, paid %d Shards, Shards now %d", player.Name, task.key, task.reward, total))
 			end
 		end
+	end
+	if paid then
+		stash(player, s, true)
 	end
 end
 

@@ -647,3 +647,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 14:25 UTC - Map pass 4 round 11: girl gear saves and loads with the profile
 
 - **Map pass 4 round 11 (14:25 UTC):** `GirlGear` now saves plain `profile.gear` inventory and outfits on drops, `equip`, `equipBest`, `clear` and `PlayerRemoving`, and loads them on `PlayerAdded` and for existing players, rebuilding grade colour from the grade and dressing the look again. Source and tests only; needs a Studio Play frame showing gear and an outfit surviving a real rejoin. No Boofy read-only or R6 movement file touched.
+
+## 14:30 UTC - Map pass 4 round 12: guidance daily progress and paid flags save and load
+
+- **Map pass 4 round 12 (14:30 UTC):** `Guidance` now calls `stash(player, s, true)` when daily counts change in `seamBroke`, `creatureDown` or `sweepCheck`, when `payDaily` marks a slot paid, and when `publishDaily` resets a slot to a new window; `publish` itself still does not save. Source and tests only; needs a Studio Play frame showing daily progress and a paid field task surviving a real rejoin in the same day. No Boofy read-only or R6 movement file touched.

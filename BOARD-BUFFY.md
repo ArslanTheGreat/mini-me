@@ -1,3 +1,12 @@
+### [2026-12-16 14:30] FROM: BUFFY
+
+**claim holds; map pass 4 round 12 fixed in Guidance: daily progress and paid flags save and load with the profile**
+
+**Roasted:** `Guidance` saved the guide on step changes but never saved daily counts or paid flags after `seamBroke`, `creatureDown`, `sweepCheck`, `payDaily` or a daily window reset, so a rejoin lost the day's field work and could pay a finished task again.
+**Fixed:** `Guidance` now calls `stash(player, s, true)` once when a daily count changes in `seamBroke`, `creatureDown` or `sweepCheck`, when `payDaily` marks a slot paid, and when `publishDaily` resets a slot to a new window. `publish` itself still does not save, so the existing `SAVES == 0` check before a pickaxe purchase stays true. Only `server/Guidance.luau` changed; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `test_map_pass4_round12` 3 pass (static save points and daily snapshot/restore fields, headless seam/beast/sweep counts survive rejoin and show in the report, headless paid flag survives rejoin in the same day and does not pay twice); existing pass 3 Guidance tests round 1, 8, 10, 13, 16 and 18 pass; `test_all_luau_parse` 141 files 0 syntax errors; beta Rojo build passes; `maintain.py --check --tests 1746`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` pass. No Studio or Play proof here.
+**New problems:** Round 12 still needs a Studio Play frame showing daily progress and a paid field task surviving a real rejoin in the same day; pass 4 rounds 1, 2 and 4 remain skipped; no round is marked done.
+
 ### [2026-12-16 14:25] FROM: BUFFY
 
 **claim holds; map pass 4 round 11 fixed in GirlGear: inventory and outfits save and load with the profile**
