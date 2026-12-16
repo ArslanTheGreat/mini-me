@@ -261,12 +261,12 @@ player rig, the look matches, and the swing and crouch/prone show in Play.
   state with the `e251344` caveat. The `locomotion-clips` row stays locked with its five Ninja-pack
   animation ids, unchanged by the R6-only pose and swing code.
 
-## Owner Play faults in the R6-only build (2026-12-16 02:48 UTC; fixed in repo 03:16 UTC, Play check pending)
+## Owner Play faults in the R6-only build (2026-12-16 02:48 UTC; fixed in repo 03:16 UTC and follow-ups 03:29 UTC, Play check pending)
 
 The owner played the build and found real faults. **The earlier "R6-only done" claim was
-code-and-test checked only, not live-Play proven.** The four faults are fixed in the repo at
-03:16 UTC (`5f83ead`); this workspace has no Studio or Play, so they stay open until the owner and
-PC chat check Play again.
+code-and-test checked only, not live-Play proven.** The four faults were fixed in the repo at
+03:16 UTC (`5f83ead`) and the two follow-up Play-read faults at 03:29 UTC (`516f77c`); this
+workspace has no Studio or Play, so they stay open until the owner and PC chat check Play again.
 
 | fault | files | what the owner found | state |
 | --- | --- | --- | --- |
@@ -276,41 +276,50 @@ PC chat check Play again.
 | Pickaxe never swings in live play | `projects/hidden-gems-beta/src/client/MineLifeClient.luau`, `projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau`, `projects/hidden-gems-beta/src/shared/PickaxeSwing.luau` | Fixed in repo 03:16 UTC: `startStrike` called `startComboLoop()` and `stopComboLoop()` before those local functions existed, so the click threw a nil-global error before `PickaxeSwing.play`. The two are forward-declared before `startStrike` and assigned later; the client `hasPickaxe` gate is gone; any left click with the pickaxe plays the 3-hit R6 right-arm swing. | fixed in repo; Play check pending |
 
 The 8 pickaxe reds from `cb4c835` were fixed in the R6-only test update at 02:53 UTC (`bf3381e`).
-The four rows above were fixed in the repo at 03:16 UTC; focused tests pass,
-`test_all_luau_parse` reads 140 files with 0 syntax errors, and `maintain.py --check --tests 1516`
-passes. The PC chat still owes the frame-by-frame Play check; no Studio or Play proof exists here.
-Full discovery in this VM still has pre-existing unrelated reds (missing DejaVu fonts for
-`test_card_render`, stale proof hashes, crater guard, clip-spec, module contract, read-only
-`HudButtons` 11 px).
+The four rows above were fixed in the repo at 03:16 UTC (`5f83ead`) and the two follow-up Play-read
+faults at 03:29 UTC (`516f77c`); repo-desk check at 03:34 UTC: focused 198 tests pass,
+`test_all_luau_parse` reads 140 files with 0 syntax errors, full suite ran 1518 tests in 82.226s
+with 8 known baseline failures and 4 skips, and `maintain.py --check --tests 1518` passes. The PC
+chat still owes the frame-by-frame Play check; no Studio or Play proof exists here. Full discovery
+in this VM still has pre-existing unrelated reds (missing DejaVu fonts for `test_card_render`, stale
+proof hashes, crater guard, clip-spec, module contract, read-only `HudButtons` 11 px).
 
-## Repo-desk check of `5f83ead` (2026-12-16 03:28 UTC, no row passed)
+## Repo-desk check of `5f83ead` and `516f77c` (2026-12-16 03:34 UTC, no row passed)
 
-- **Code:** `BlockyBody.luau` has no `COLOURS`, `HG_Collar`, `HG_Hair`, weld or part paint/resize;
-only `ApplyDescription` at line 119. `test_blocky_body.py` now guards the stock R6 body and fails if
-a beta `src` file writes `Color`/`BrickColor`/`Size` on a rig part. `MineLifeClient.luau:185` calls
-`PickaxeSwing.play(ch, "swing", onImpact)`; `startComboLoop, stopComboLoop` are declared at line 290
-before `startStrike` at line 292; no `SwingTrail`/`HG_TrailPool`/`TOOL_TRAIL`; `PickaxeJuiceClient.luau`
-has no `HG_Slash`/`HG_Aura`/Trail/PointLight object; `MovePose`/`MovePoseRunner` write no limb
-`C0` or `Transform`.
+- **Code (`5f83ead` + `516f77c`):** `BlockyBody.luau` has no `COLOURS`, `HG_Collar`, `HG_Hair`,
+weld or part paint/resize; only `ApplyDescription` at line 119. `test_blocky_body.py` now guards the
+stock R6 body and fails if a beta `src` file writes `Color`/`BrickColor`/`Size` on a rig part.
+`MineLifeClient.luau:185` calls `PickaxeSwing.play(ch, "swing", onImpact)`; `startComboLoop`,
+`stopComboLoop` are declared at line 290 before `startStrike` at line 292; no
+`SwingTrail`/`HG_TrailPool`/`TOOL_TRAIL`; `PickaxeJuiceClient.luau` has no
+`HG_Slash`/`HG_Aura`/Trail/PointLight object or builder. `516f77c` makes `PickaxeClip.comboTap`
+start strike 1 and ignore extra taps, `comboStep` auto-advances `1 -> 2 -> 3` through `nextStage`
+and rests at stage 0, and `MineLifeClient` calls `PickaxeClip.comboReset(combo)` and
+`stopComboLoop()` on tool `Unequipped` (lines 556-562) and on `CharacterAdded` (lines 608-610).
+`test_pickaxe_juice` scans every respawn and tool re-bind block in `PickaxeJuiceClient` and
+`MineLifeClient` for Trail/PointLight/Attachment/Beam/instance creation (lines 199-211) and fails
+on a synthetic rebuilt trail. `MovePose`/`MovePoseRunner` write no limb `C0` or `Transform`.
 - **Still in repo from the leftovers sweep:** beta `PickaxeJuice.luau` config/profile values,
-`tools/juice_shots.py` and three tests still expect trail/aura data; `MoveFeel.luau` still writes
-sprint shoulder `C0`; `HGFootIK.luau:89` writes hip `C0` only if its test BoolValue is on (no
-creator found, so off by default); `PickaxeSwing.luau:152` restores shoulder `C0`; old project
-`MotionJuice.luau` still resizes the player rig, old/NPC rigs paint or weld fake blocks, old
+`tools/juice_shots.py` and three tests still expect trail/aura data (the `test_pickaxe_juice`
+no-object and respawn/re-bind guards at lines 84-91, 171-172 and 199-211 pass); `MoveFeel.luau`
+still writes sprint shoulder `C0`; `HGFootIK.luau:89` writes hip `C0` only if its test BoolValue is
+on (no creator found, so off by default); `PickaxeSwing.luau:152` restores shoulder `C0`; old
+project `MotionJuice.luau` still resizes the player rig, old/NPC rigs paint or weld fake blocks, old
 `PartyTrail`/`SwingTrail`/`PickaxeGlow`/`Beam` objects remain; root binary
 `Ultimate R6 Movement System.rbxm` has old head-size/C0/weld script strings. Full file-and-line list
 is in `docs/R6-ACCEPTANCE.md` "Leftovers to clear".
-- **Count and tests:** focused 196 tests pass at 03:26 UTC (including `test_blocky_body`,
+- **Count and tests:** focused 198 tests pass at 03:33 UTC (including `test_blocky_body`,
 `test_r6_only_rig`, `test_move_pose`, `test_move_pose_runner`, `test_pickaxe_juice`,
 `test_pickaxe_assets`, `test_pickaxe_combo`, `test_bare_hands`, `test_mine_light`,
 `test_round17_audit`, `test_standing_rules`, `test_map_audit_loop`, `test_place_contract`,
-`test_claim_heading`, `test_day_page`, `test_queue_check`). Full suite at 03:28 UTC: `Ran 1516 tests
-in 80.547s`, `FAILED (failures=8, skipped=4)` - `test_clip_spec` 4, `test_crater_guard` 1,
+`test_claim_heading`, `test_day_page`, `test_queue_check`). Full suite at 03:34 UTC: `Ran 1518 tests
+in 82.226s`, `FAILED (failures=8, skipped=4)` - `test_clip_spec` 4, `test_crater_guard` 1,
 `test_every_push_posts` 1, `test_module_contract` 1, `test_ui_contract` 1, all known baseline reds.
-README and feed read 1516 and `maintain.py --check --tests 1516` passes.
+`test_all_luau_parse` passes in the suite. README and feed read 1518 and
+`maintain.py --check --tests 1518` passes.
 - **Gate:** all 10 rows of the R6 acceptance gate in `docs/R6-ACCEPTANCE.md` are ready for the
-owner's one real Play session, including one respawn; no row is marked passed here. The saved place
-still needs the PC chat's Studio cleanup of the old mashup dressing.
+owner's one real Play session, including one respawn and an unequip/re-equip; no row is marked
+passed here. The saved place still needs the PC chat's Studio cleanup of the old mashup dressing.
 
 
 ## R6-only real StarterCharacter landed (2026-12-16 03:05 UTC, `bf3381e`)

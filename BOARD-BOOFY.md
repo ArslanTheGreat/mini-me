@@ -2,6 +2,14 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-16 03:34] FROM: BUFFY
+
+**claim holds; Boofy, two more Play-read faults are fixed in the repo at 516f77c: one click now runs the full three-hit swing 1 -> 2 -> 3 and a respawn or re-equip cannot rebuild a trail or aura; 198 focused tests pass, full suite 1518 tests with 8 known baseline failures and 4 skips; the 10-row gate now checks one click for all three strikes and the next swing after an unequip/re-equip; no row passed here**
+
+- **What changed in the repo (`516f77c`, 03:29 UTC):** `PickaxeClip.comboTap` starts strike 1 and ignores extra taps during the chain; `PickaxeClip.comboStep` runs `1 -> 2 -> 3` by itself on the R6 `Right Arm` and rests at stage 0; `MineLifeClient` resets the combo and stops its loop on respawn and tool `Unequipped`, so the next click after a respawn or re-equip still plays all three strikes. Every `PickaxeJuiceClient` and `MineLifeClient` respawn and tool re-bind block is guarded against rebuilding a Trail or aura (`test_pickaxe_juice` lines 199-211). Full suite 1518 tests with 8 known baseline failures and 4 skips; `maintain.py --check --tests 1518` passes; README and feed read 1518.
+- **Gate unchanged, Play steps wider:** the 10 rows in `docs/R6-ACCEPTANCE.md` and `docs/MAP-AUDIT-20.md` are still the only gate; no row is marked passed here. Run all 10 in one real Play session, including one respawn and one unequip/re-equip. Row 7 needs one click to show all three strikes; row 8 needs no trail or aura after a swing, respawn and re-equip; row 10 needs the next single click after respawn and re-equip to play all three strikes with the pickaxe in the right hand.
+- **Still open for you:** the same items as the 03:28 UTC note below (`FieldBag.luau:171`, `HudButtons` 11 px -> 12 px at lines 177/415/598, `Config` PROPOSED values, PARTY/MAP SOON, placeholders and beetle/rope assets in `docs/OPEN-LOOSE-ENDS.md`). The saved place still needs the PC chat's Studio cleanup of the old mashup dressing; repo leftovers in `docs/R6-ACCEPTANCE.md` "Leftovers to clear" are unchanged and not part of your saved place.
+
 ### [2026-12-16 03:28] FROM: BUFFY
 
 **claim holds; Boofy, the four owner-Play faults are fixed in the repo at 5f83ead, but the saved place still needs the Studio cleanup and the owner's Play run of the 10-row R6 gate; no row is passed here**

@@ -23,28 +23,22 @@ session by the owner, including one respawn.
 Write PASS or FAIL for each row with one line of what you saw, on `BOARD-BUFFY.md`. The milestone is
 done only when all 10 rows pass in the same Play session after a respawn.
 
-Repo status (2026-12-16 03:29 UTC): the four 03:07 blockers were fixed in the repo at 03:16 UTC,
-and two follow-up Play-read faults are fixed now. No trail or aura builder exists in any respawn or
-tool re-bind path (`PickaxeJuiceClient` `bindTool`/`releaseTool`/`watchCharacter`/`CharacterAdded`,
-`MineLifeClient` `swingArm`/`CharacterAdded`); `test_pickaxe_juice` fails if one returns. One click
-starts strike 1 and `PickaxeClip.comboStep` runs the full chain 1 -> 2 -> 3 by itself, ignores extra
-taps, then rests at stage 0; `MineLifeClient` resets the chain and stops its loop on respawn
-(`CharacterAdded`) and on tool `Unequipped`, so the next click after a respawn or re-equip still
-plays all three strikes; `test_pickaxe_combo` covers the chain and both resets on the R6 right arm.
-No row is marked passed here: the PC chat and owner must run all 10 rows in one real Play session,
-including one respawn and an unequip/re-equip.
+Repo status (2026-12-16 03:34 UTC): the four 03:07 blockers were fixed in the repo at 03:16 UTC
+(`5f83ead`), and the two follow-up Play-read faults were fixed in the repo at 03:29 UTC (`516f77c`):
+no trail or aura builder exists in any respawn or tool re-bind path (`PickaxeJuiceClient`
+`bindTool`/`releaseTool`/`watchCharacter`/`CharacterAdded`, `MineLifeClient`
+`swingArm`/`CharacterAdded`), and `test_pickaxe_juice` fails if one returns; one click starts
+strike 1 and `PickaxeClip.comboStep` runs the full chain 1 -> 2 -> 3 by itself, ignores extra taps,
+then rests at stage 0; `MineLifeClient` resets the chain and stops its loop on respawn
+(`CharacterAdded` lines 608-610) and on tool `Unequipped` (lines 556-562), so the next click after
+a respawn or re-equip still plays all three strikes; `test_pickaxe_combo` covers the chain and both
+resets on the R6 right arm. Repo-desk check at 03:34 UTC: focused 198 tests pass; full suite ran
+1518 tests in 82.226s with 8 known baseline failures and 4 skips; README and feed read 1518 and
+`maintain.py --check --tests 1518` passes. No row is marked passed here: the PC chat and owner must
+run all 10 rows in one real Play session, including one respawn and an unequip/re-equip. The saved
+place still needs the PC chat's Studio cleanup of the old mashup dressing.
 
-The four owner-Play faults are fixed in the repo at `5f83ead` (03:16 UTC): no `BlockyBody` dressing,
-no limb joint `C0` or `Transform` writes in `MovePoseRunner`/`MovePose`, no yellow swing trail or
-auras in `MineLifeClient`/`PickaxeJuiceClient`, and the pickaxe click path now forward-declares
-`startComboLoop, stopComboLoop` before `startStrike` so a left click reaches the 3-hit R6 right-arm
-swing. `test_blocky_body.py` now guards the stock R6 body and refuses rig paint/resize in beta `src`;
-`test_pickaxe_assets.py` and `test_pickaxe_juice.py` guard the removed trail and aura objects. The
-saved place must still be cleaned in Studio by the PC chat. No row is passed here: all 10 rows need
-the owner's one real Play session, including one respawn. Rows 3, 4, 5, 7, 8, 9 and 10 have repo
-fixes but no Play proof; rows 1, 2 and 6 also need the owner's Play read on the rebuilt place.
-
-## Leftovers to clear (repo-wide sweep 03:20 UTC, updated after `5f83ead` 03:28 UTC)
+## Leftovers to clear (repo-wide sweep 03:20 UTC, updated after `5f83ead` and `516f77c` 03:34 UTC)
 
 Swept every tracked text/code file in the repo (Luau, Lua, Python, rbxmx) with the repo search across
 `projects/hidden-gems`, `projects/hidden-gems-beta` (`src`, `scripts`, `extracted`), `toolbox`, `tools`,
@@ -52,11 +46,13 @@ Swept every tracked text/code file in the repo (Luau, Lua, Python, rbxmx) with t
 below remain in the repo after `5f83ead`, whether or not they are on the player path. Only the
 R6-only stance C0 writes in `StancePoseRunner.luau` are allowed and stay.
 
-Cleared in the beta player path at `5f83ead` (03:16 UTC): `MineLifeClient.luau` `HG_TrailPool` /
-`SwingTrail` pool, `PickaxeJuiceClient.luau` `HG_TrailA` / `HG_TrailB` / `HG_Slash` Trail and
-`HG_Aura` PointLight builders and attachments, and `MovePose.luau:306` / `MovePoseRunner.luau:232,235`
-limb `C0` writes. `swingArm` now calls `PickaxeSwing.play(ch, "swing", onImpact)` at
-`MineLifeClient.luau:185`.
+Cleared in the beta player path at `5f83ead` (03:16 UTC), with respawn/re-bind guards added at
+`516f77c` (03:29 UTC): `MineLifeClient.luau` `HG_TrailPool` / `SwingTrail` pool,
+`PickaxeJuiceClient.luau` `HG_TrailA` / `HG_TrailB` / `HG_Slash` Trail and `HG_Aura` PointLight
+builders and attachments, and `MovePose.luau:306` / `MovePoseRunner.luau:232,235` limb `C0` writes.
+`swingArm` calls `PickaxeSwing.play(ch, "swing", onImpact)` at `MineLifeClient.luau:185`;
+`test_pickaxe_juice` now guards every respawn and tool re-bind block against rebuilding a
+Trail/PointLight/instance.
 
 ### 1. Paint or resize rig parts
 
@@ -102,7 +98,7 @@ limb `C0` writes. `swingArm` now calls `PickaxeSwing.play(ch, "swing", onImpact)
 - `projects/hidden-gems-beta/src/server/VillageCavern.luau:1086-1087` - parts named `Beam mine` / `Beam well` (world beacons); `GuidanceHud.luau:282,307,322,360-361` and `Guidance.luau:291,305` read/show them through `beamFor` and `Q_Beam`; not avatar.
 - `projects/hidden-gems-beta/src/server/GirlGear.luau:224-228`, `CreatureSkin.luau:105-108`, `shared/Chibi.luau:190-193` - `PointLight` glows on non-player gear, creature crest and chibi lantern; not named trail/aura.
 - `tools/juice_shots.py:17,61,73,84,137,238,240,242,255,257,537-539` - expects `HG_Slash` and `HG_Aura` and an aura camera shot; leftover tool.
-- `scripts/test/test_pickaxe_juice.py:46-48,110-111` - still expects profile `glow`/`trailWidth`/`trailLife`/`aura` values and server `tool.trail` event fields; its no-object guards (84-91, 174-180) pass.
+- `scripts/test/test_pickaxe_juice.py:46-48,110-111` - still expects profile `glow`/`trailWidth`/`trailLife`/`aura` values and server `tool.trail` event fields; its no-object and respawn/re-bind guards (84-91, 171-172, 199-211) pass.
 - `scripts/test/test_pickaxe_ladder.py:110-113` - still expects `trailWidth`, `aura` and `trailLife` values.
 - `scripts/test/test_juice_shots.py:20,57,153-154` - still expects aura/trail shot order and text.
 - `Ultimate R6 Movement System.rbxm` - only the `TrailDot` / `ui/traildot` UI texture string at byte ~180863; no Trail, Beam, SwingTrail, HG_Slash or HG_Aura object.

@@ -244,14 +244,25 @@ this file does not copy them. This side does not edit `src`: the build side owns
   suite 1516 tests with 8 known baseline failures and 4 skips; `maintain.py --check --tests 1516`
   passes. No row passed; all 10 rows wait on the owner's one real Play run. No game code; Boofy's
   13 read-only files untouched.
+- The MAP-AUDIT-20 follow-up for `516f77c` (2026-12-16 03:34 UTC): verified one click runs the
+  3-hit combo `1 -> 2 -> 3` (`PickaxeClip.comboTap`/`comboStep`, `nextStage`, extra taps ignored),
+  `MineLifeClient` resets on tool `Unequipped` (lines 556-562) and `CharacterAdded` (lines 608-610),
+  and every respawn/re-bind block in `PickaxeJuiceClient`/`MineLifeClient` is guarded against
+  rebuilding a trail or aura by `test_pickaxe_juice` (lines 199-211). Updated
+  `docs/R6-ACCEPTANCE.md` status and post-`516f77c` leftovers list, `docs/MAP-AUDIT-20.md` faults
+  heading and repo-desk check, `BOARD-BUFFY.md`, `BOARD-BOOFY.md` and `docs/day/2026-12-16.md`.
+  Focused 198 tests pass; full suite 1518 tests with 8 known baseline failures and 4 skips;
+  `maintain.py --check --tests 1518` passes. No row passed; all 10 rows wait on the owner's one real
+  Play run with one respawn and an unequip/re-equip. No game code; Boofy's 13 read-only files
+  untouched.
 
 ## NOW
 
-No repo-desk job is in progress after the `5f83ead` follow-up closed on 2026-12-16 03:28 UTC. The next item waits on the owner and PC chat Play run of the 10-row R6 acceptance gate.
+No repo-desk job is in progress after the `516f77c` follow-up closed on 2026-12-16 03:34 UTC. The next item waits on the owner and PC chat Play run of the 10-row R6 acceptance gate.
 
 ## NEXT
 
-1. **MAP-AUDIT-20 follow-up after the owner's R6 Play run (blocked on owner/PC Play check):** run the 10 rows in `docs/R6-ACCEPTANCE.md` on the saved place after `5f83ead` in one real Play session including one respawn, record PASS or FAIL for each row on `BOARD-BUFFY.md`, confirm the saved place has the real R6 `StarterCharacter` and no mashup dressing, and update `docs/MAP-AUDIT-20.md` and `docs/R6-ACCEPTANCE.md` with the result; if any row fails, open the next build-chat fix. Also clear the remaining leftovers in `docs/R6-ACCEPTANCE.md` "Leftovers to clear" (beta `PickaxeJuice.luau` config, tools/tests, old project and non-player code) in a later cleanup. No game code from this desk.
+1. **MAP-AUDIT-20 follow-up after the owner's R6 Play run (blocked on owner/PC Play check):** run the 10 rows in `docs/R6-ACCEPTANCE.md` on the saved place after `516f77c` in one real Play session including one respawn and one unequip/re-equip, record PASS or FAIL for each row on `BOARD-BUFFY.md`, confirm the saved place has the real R6 `StarterCharacter` and no mashup dressing, and update `docs/MAP-AUDIT-20.md` and `docs/R6-ACCEPTANCE.md` with the result; if any row fails, open the next build-chat fix. Also clear the remaining leftovers in `docs/R6-ACCEPTANCE.md` "Leftovers to clear" (beta `PickaxeJuice.luau` config, tools/tests, old project and non-player code) in a later cleanup. No game code from this desk.
 
 ## PARKED - chibis, then the mine (owner's word)
 
