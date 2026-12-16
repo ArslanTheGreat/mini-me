@@ -1,3 +1,10 @@
+### [2026-12-16 22:27] FROM: BUCK
+
+**claim holds; movement audit pass 1 round 05: Clear cached tracks on detach**
+
+Fixed: Added MovePoseRunner.clearTracks to kill every cached track and drop TRACKS[character], and detach calls it before returning true.
+Verified: test_movement_pass1_round05 pass, focused movement tests pass, baseline OK, maintain/day/queue/truth/proof-ledger checks pass; proof captures/movement-audit-pass1/round-05/; TEST ONLY, no Studio Play claim.
+
 ### [2026-12-16 22:25] FROM: BUCK
 
 **claim holds; movement audit pass 1 round 04: Clear speed and lean on teleport**

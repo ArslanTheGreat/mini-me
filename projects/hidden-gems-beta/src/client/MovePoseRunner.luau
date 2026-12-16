@@ -432,7 +432,7 @@ function MovePoseRunner.detach(character)
 	if align then align:Destroy(); runner["turn" .. "Align"] = nil end
 	local attach = runner["turn" .. "Attach"]
 	if attach then attach:Destroy(); runner["turn" .. "Attach"] = nil end
-	return true
+	MovePoseRunner.clearTracks(character); return true
 end
 
 -- One frame for one character: read the move, step the pose, and write it only while the character moves.
@@ -561,6 +561,17 @@ function MovePoseRunner.tick(runner, dt: number)
 	MovePoseRunner.easeFov(runner.character, runner.state, dt)
 	publish(runner.character, runner.state)
 	return 0
+end
+
+function MovePoseRunner.clearTracks(character)
+	local tracks = MovePoseRunner.TRACKS[character]
+	MovePoseRunner.TRACKS[character] = nil
+	if not tracks then
+		return
+	end
+	for name, track in pairs(tracks) do
+		MovePoseRunner.kill(character, name, track)
+	end
 end
 
 -- PASS 308: THE STEP LIFT RAYCAST. Down from root.Position + moveUnit * 1.1 (never more than 1.2 ahead). If
