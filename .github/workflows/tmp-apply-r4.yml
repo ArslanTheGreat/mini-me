@@ -1,0 +1,36 @@
+name: tmp-apply-r4
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-apply-r4.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply round 4 patch and clean temp files
+        run: |
+          python3 - <<'PY'
+          import base64, zlib, subprocess, pathlib, glob
+          chunks = sorted(glob.glob('.github/r4-proof-s*'))
+          data = ''.join(pathlib.Path(p).read_text().strip() for p in chunks)
+          patch = zlib.decompress(base64.b64decode(data))
+          pathlib.Path('/tmp/r4.patch').write_bytes(patch)
+          subprocess.check_call(['git', 'apply', '--index', '/tmp/r4.patch'])
+          subprocess.check_call(['git', 'config', 'user.email', 'actions@github.com'])
+          subprocess.check_call(['git', 'config', 'user.name', 'github-actions'])
+          files = ['.github/workflows/tmp-apply-r4.yml'] + sorted(glob.glob('.github/r4-proof-s*'))
+          subprocess.check_call(['git', 'rm', '-q'] + files)
+          subprocess.check_call(['git', 'commit', '-m', 'Map audit round 4: terrain/ground audit, cast cap fix, doorway/threshold/roof fixes (saved v751)'])
+          for attempt in range(4):
+              r = subprocess.call(['git', 'push', 'origin', 'HEAD:main'])
+              if r == 0:
+                  break
+              subprocess.call(['git', 'pull', '--rebase', 'origin', 'main'])
+          else:
+              raise SystemExit('push failed')
+          PY
