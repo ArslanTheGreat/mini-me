@@ -76,15 +76,35 @@ local function familyColour(family: string): Color3
 	return families[family] or Color3.fromRGB(196, 168, 108)
 end
 
+-- Pass 169: cache the last drawn values so the 0.2 s tick only writes when the share, family, text or
+-- ready colour changes.
+local lastShare = nil
+local lastFamily = nil
+local lastText = nil
+local lastReady = nil
 local function draw()
 	local charge = tonumber(player:GetAttribute("HG_UltCharge")) or 0
 	local readyAt = tonumber(player:GetAttribute("HG_UltReadyAt")) or 0
 	local family = tostring(player:GetAttribute("HG_UltFamily") or "Ember")
 	local share = Ultimate.share(charge)
-	fill.Size = UDim2.new(share, 0, 1, 0)
-	fill.BackgroundColor3 = familyColour(family)
-	label.Text = Ultimate.label(charge, os.clock(), readyAt, family)
-	label.TextColor3 = if share >= 1 then Color3.fromRGB(255, 246, 214) else Color3.fromRGB(240, 236, 226)
+	if share ~= lastShare then
+		lastShare = share
+		fill.Size = UDim2.new(share, 0, 1, 0)
+	end
+	if family ~= lastFamily then
+		lastFamily = family
+		fill.BackgroundColor3 = familyColour(family)
+	end
+	local text = Ultimate.label(charge, os.clock(), readyAt, family)
+	if text ~= lastText then
+		lastText = text
+		label.Text = text
+	end
+	local ready = share >= 1
+	if ready ~= lastReady then
+		lastReady = ready
+		label.TextColor3 = if ready then Color3.fromRGB(255, 246, 214) else Color3.fromRGB(240, 236, 226)
+	end
 end
 
 local function fire()
@@ -96,7 +116,7 @@ end
 
 press.Activated:Connect(fire)
 UserInputService.InputBegan:Connect(function(input, processed)
-	if processed then
+	if processed or UserInputService:GetFocusedTextBox() ~= nil then
 		return
 	end
 	if input.KeyCode == Enum.KeyCode.V and not Cinema.playing() then

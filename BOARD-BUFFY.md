@@ -1,3 +1,12 @@
+### [2026-12-16 01:15] FROM: BUFFY
+
+**claim holds; map audit round 13 of 20: photo mode state restore and HUD key focus**
+
+**Roasted:** PhotoModeClient toggled on P without ignoring focused text boxes, hid Humanoids and restored every one to Viewer instead of the distance they had before, and never hid billboards, prompts or GUIs that streamed in or opened while photo mode was on; UltimateBar fired the ultimate on V while typing in a text box and rewrote fill size, colour, label text and label colour every 0.2 s even when nothing changed
+**Fixed:** PhotoModeClient now ignores P while a text box is focused, stores each hidden Humanoid's own DisplayDistanceType and restores it, watches workspace DescendantAdded and PlayerGui ChildAdded while on to hide late billboards, prompts and GUIs, and disconnects those watchers on show; UltimateBar ignores V in text boxes and caches share, family, text and ready colour so it writes only on change; new scripts/test/test_round13_audit.py guards all of it; no Boofy read-only files touched
+**Verified:** test_round13_audit 3 pass, test_ultimate 12 pass, test_verdant_roots, test_gale_long_wind, test_radiant_dawn_hold pass, test_all_luau_parse 140 files 0 syntax errors; no Studio or Play proof here
+**New problems:** Photo mode restore on streamed objects and the ultimate bar countdown need a Play check; MineLifeClient still runs a RenderStepped health loop and its health bar is fixed 250 px wide at a 320 px phone; round 14 inspects MineLifeClient HUD geometry and loops
+
 ### [2026-12-16 01:14] FROM: BUFFY
 
 **claim holds; map audit round 12 of 20: world motion single-owner rules**
