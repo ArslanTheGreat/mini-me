@@ -409,11 +409,12 @@ saved place's old `ServerScriptService.BetaServer.BlockyBody` script source, in 
 saved/published version (v681 is from 2026-12-15 19:01 UTC, before `5f83ead`), or in an old
 Studio/Team Create window or version history/backup of that old script.
 
-Rounds 4 to 12 landed at 04:08 to 05:20 UTC (`0c107c6`, `4dc0e64`, `9516ca8`, `b532360`, `f52a938`,
-`ae6dc65`, `58a4cea`, `c0b5389`, `549f006`) and the PC Play swing fix `970bd20` landed at 04:32 UTC;
-all are verified in `docs/R6-REBUILD-AUDIT-20.md`. Row 7 is now PASS in the second Play proof; rows
-3, 4, 9 and 10 remain open. The two stale tests (`test_r6_audit_round3`, `test_first_two_minutes_audit`)
-are build-chat work to fix. No R6 audit round 13 has landed; rounds 13 to 20 are recorded as they land.
+Rounds 4 to 13 landed at 04:08 to 05:28 UTC (`0c107c6`, `4dc0e64`, `9516ca8`, `b532360`, `f52a938`,
+`ae6dc65`, `58a4cea`, `c0b5389`, `549f006`, `7c29585`) and the PC Play swing fix `970bd20` landed at
+04:32 UTC; all are verified in `docs/R6-REBUILD-AUDIT-20.md`. Row 7 is now PASS in the second Play
+proof; rows 3, 4, 9 and 10 remain open. The "Final session" script that proves all ten rows in one
+Play run is in `docs/R6-ACCEPTANCE.md`. The two stale tests (`test_r6_audit_round3`,
+`test_first_two_minutes_audit`) are build-chat work to fix. Rounds 14 to 20 are recorded as they land.
 
 ### Play proof protocol (2026-12-16 04:14 UTC)
 

@@ -25,6 +25,59 @@ re-measurement. Four rows remain open (3, 4, 9 and 10). The R6 milestone is acce
 Write PASS or FAIL for each row with one line of what you saw, on `BOARD-BUFFY.md`. The milestone is
 done only when all 10 rows pass in the same Play session after a respawn.
 
+## Final session
+
+One real Play run must prove all ten rows above in one session, with one death and respawn halfway
+through. Run it on the PC build with the newest saved place and the stock R6 body, under
+`docs/PLAY-PROOF-PROTOCOL.md` (one Studio call at a time; one Play pass). Save the proof in
+`captures/r6-accept/`:
+
+- `captures/r6-accept/final-before-respawn.mp4` - from spawn to just before the death.
+- `captures/r6-accept/final-after-respawn.mp4` - from the respawn through unequip/re-equip and the final swing.
+- `captures/r6-accept/final-row03-row04-clean-still.png` - clean full-body still at spawn, before any swing or movement, neutral light, no HUD; shows the owner's own look with no fake hair, no collar and no fixed jacket, glove or shoe colour.
+
+Before starting, check the Studio window is on the newest saved place (not an old window or a version
+before `5f83ead`) and check the saved place's `BlockyBody` script source has no `HG_Collar`, `HG_Hair`
+or `COLOURS` (see the dressing note below). Do not move or swing before the clean still is taken.
+
+**Before the respawn (clip `final-before-respawn.mp4`).** Stand idle with the pickaxe in the right
+hand, walk, sprint, then click once and let all three strikes run. Pull only these five frames:
+
+1. `before-f01-spawn-idle-hold` - spawn, idle, pickaxe in right hand, full body visible (rows 1, 2, 3, 4, 8, 9).
+2. `before-f02-walk-stride` - middle of a walk stride; legs stay below the torso, pickaxe in right hand (rows 5, 6, 9).
+3. `before-f03-sprint-stride` - middle of a sprint stride; legs stay below the torso, pickaxe in right hand (rows 5, 6, 9).
+4. `before-f04-swing-strike1` - contact of strike 1 from one click; arm raised, pickaxe in right hand, no trail or aura (rows 7, 8, 9, 10).
+5. `before-f05-swing-strike3` - contact of strike 3 from the same click; arm raised, pickaxe in right hand, no trail or aura (rows 7, 8, 9, 10).
+
+**Respawn halfway.** Die once, wait for the 4.0 s respawn, and start the second clip only after the
+respawn is complete. Walk, unequip and re-equip the pickaxe, then click once and let all three strikes
+run. Pull only these five frames:
+
+1. `after-f01-respawn-clean` - just after respawn, full body visible, stock R6 body and owner look same, pickaxe in right hand (rows 1, 2, 3, 4, 8, 9, 10).
+2. `after-f02-walk-hold` - middle of a walk stride after respawn; legs below the torso, pickaxe in right hand (rows 5, 6, 9).
+3. `after-f03-unequip-reequip-hold` - after unequip and re-equip, idle with pickaxe in right hand (rows 9, 10).
+4. `after-f04-swing-strike1` - contact of strike 1 from one click after respawn and re-equip; arm raised, pickaxe in right hand, no trail or aura (rows 7, 8, 10).
+5. `after-f05-swing-strike3` - contact of strike 3 from the same click; arm raised, pickaxe in right hand, no trail or aura (rows 7, 8, 10).
+
+**Exact frames per row (all from this one session):**
+
+| row | exact frames to pull | what the frame must show |
+| --- | --- | --- |
+| 1 | `before-f01-spawn-idle-hold`, `after-f01-respawn-clean` | Stock R6 body, 7 stock parts, no extra blocks, `RigType R6`. |
+| 2 | `before-f01-spawn-idle-hold`, `after-f01-respawn-clean` | Owner's own shirt, pants, skin and accessories before and after respawn. |
+| 3 | `final-row03-row04-clean-still.png`, `after-f01-respawn-clean` | Clean still: no fake hair, no collar, no `HG_Hair`/`HG_Collar` or welded dressing blocks. |
+| 4 | `final-row03-row04-clean-still.png`, `after-f01-respawn-clean` | Clean still: no fixed jacket torso, no white gloves, no white shoes; owner's colours on torso, arms, hands, legs and feet. |
+| 5 | `before-f02-walk-stride`, `before-f03-sprint-stride`, `after-f02-walk-hold` | Every leg part stays below the torso in walk and sprint. |
+| 6 | `before-f02-walk-stride`, `before-f03-sprint-stride`, `after-f02-walk-hold` | Stock R6 walk and run show real stride poses, not frozen or hand-posed. |
+| 7 | `before-f04-swing-strike1`, `before-f05-swing-strike3`, `after-f04-swing-strike1`, `after-f05-swing-strike3` | One click runs strikes 1 to 3; arm raised at each contact; pickaxe in hand; no extra clicks. |
+| 8 | `before-f01-spawn-idle-hold`, `before-f04-swing-strike1`, `before-f05-swing-strike3`, `after-f01-respawn-clean`, `after-f04-swing-strike1`, `after-f05-swing-strike3` | No yellow trail, no aura, no `SwingTrail`, no `HG_Slash` ribbon. |
+| 9 | before: `before-f01-spawn-idle-hold`, `before-f02-walk-stride`, `before-f03-sprint-stride`, `before-f04-swing-strike1`, `before-f05-swing-strike3`; after: `after-f01-respawn-clean`, `after-f02-walk-hold`, `after-f03-unequip-reequip-hold`, `after-f04-swing-strike1`, `after-f05-swing-strike3` | Pickaxe stays in the right hand through idle, walk, sprint and swing before and after respawn; never drops, floats or goes to the left hand. |
+| 10 | before: `before-f04-swing-strike1`, `before-f05-swing-strike3`; after: `after-f03-unequip-reequip-hold`, `after-f04-swing-strike1`, `after-f05-swing-strike3` | Frames before and after respawn; after respawn and after unequip/re-equip, one click runs the full 1 -> 2 -> 3 swing with the pickaxe in the right hand and no trail or aura. |
+
+Record PASS or FAIL for each row with one line of what you saw in `captures/r6-accept/final-proof.json`,
+with both clip names, all ten frame names, the clean still name, the contact log and the respawn
+time. The milestone is accepted only when all ten rows are PASS in this one session.
+
 ## Owner Play proof result (2026-12-16, `captures/r6-accept/`)
 
 Recorded exactly from the owner's real Play proof report:
@@ -78,7 +131,7 @@ It is not in the current repo `BlockyBody.luau`, `StarterCharacter.rbxmx` or pla
 saved place's `BlockyBody` script source for `HG_Collar`, `HG_Hair` or `COLOURS`, and check any open
 Studio window is on the newest saved version before the next Play proof.
 
-Repo status (2026-12-16, second Play proof): six rows pass in Play (1, 2, 5, 6, 7 and 8). Row 7 now passes after the `970bd20` C0 fix: one click ran strikes 1 to 3 with contacts logged, the arm raised at each contact, pickaxe in hand, no trail. Movement rows 5 and 6 are confirmed by the re-measure: sprint lean 31.6 mean / 32 peak, hips +-6, torso +-10, stride separation walk 3.48 and sprint 3.83, real walk speed 17.0 and sprint 26.1. Rows 3, 4, 9 and 10 remain open; the R6 milestone is not accepted because all 10 rows have not passed in one real Play session with a respawn. Capture files: frames in `captures/r6-accept/frames-fix/` and clip `swing-fix.mp4` (reported; not present in this workspace); second proof saved at `captures/r6-accept/proof-fix.md` and `proof-fix.json`. R6 audit rounds 4 to 12 landed at 04:08 to 05:20 UTC (`0c107c6`, `4dc0e64`, `9516ca8`, `b532360`, `f52a938`, `ae6dc65`, `58a4cea`, `c0b5389`, `549f006`) and are verified below; no round 13 has landed. The two stale tests `test_r6_audit_round3` and `test_first_two_minutes_audit` are build-chat work to fix, not this desk's.
+Repo status (2026-12-16, second Play proof): six rows pass in Play (1, 2, 5, 6, 7 and 8). Row 7 now passes after the `970bd20` C0 fix: one click ran strikes 1 to 3 with contacts logged, the arm raised at each contact, pickaxe in hand, no trail. Movement rows 5 and 6 are confirmed by the re-measure: sprint lean 31.6 mean / 32 peak, hips +-6, torso +-10, stride separation walk 3.48 and sprint 3.83, real walk speed 17.0 and sprint 26.1. Rows 3, 4, 9 and 10 remain open; the R6 milestone is not accepted because all 10 rows have not passed in one real Play session with a respawn. Capture files: frames in `captures/r6-accept/frames-fix/` and clip `swing-fix.mp4` (reported; not present in this workspace); second proof saved at `captures/r6-accept/proof-fix.md` and `proof-fix.json`. R6 audit rounds 4 to 12 landed at 04:08 to 05:20 UTC (`0c107c6`, `4dc0e64`, `9516ca8`, `b532360`, `f52a938`, `ae6dc65`, `58a4cea`, `c0b5389`, `549f006`) and are verified below; round 13 (`7c29585`, 05:28 UTC) landed and is verified below; rounds 14 to 20 are recorded as they land; the "Final session" script above is ready. The two stale test files `test_r6_audit_round3` and `test_first_two_minutes_audit` (now 3 stale assertions, including round 13's wiring assertion) are build-chat work to fix, not this desk's.
 
 Repo status (2026-12-16 03:34 UTC): the four 03:07 blockers were fixed in the repo at 03:16 UTC
 (`5f83ead`), and the two follow-up Play-read faults were fixed in the repo at 03:29 UTC (`516f77c`):
@@ -217,6 +270,8 @@ R6 rebuild audit round 11 of 20 (05:12 UTC, `c0b5389`; repo-desk check 05:25 UTC
 R6 rebuild audit round 12 of 20 (05:20 UTC, `549f006`; repo-desk check 05:25 UTC): `FootIK` adds `airborne()` state checks (Jumping, Freefall, Climbing, Swimming, Dead) and a `planted(weight, reason, airborne)` latch; `step` clears delta while airborne and keeps the target on ground + sole when a grounded foot reads flat with weight above 0; guarded by `scripts/test/test_r6_audit_round12.py` (3 tests). Repo-desk verification: round 12 tests 3 pass; `test_all_luau_parse` 140 files 0 syntax errors; full suite ran `1562 tests in 81.911s`, `FAILED (failures=10, skipped=4)` (same 8 baseline plus 2 stale tests); README/feed read 1562 and `maintain.py --check --tests 1562`, `day_page.py --check`, `queue_check.py` and `tools/truth_check.py` pass. Round 12 cleared no listed leftover and added no trail, aura, fake block, limb C0 write or R15 path; `FootIK` stays unwired and needs PC Play on a slope and stair. No checklist row is marked passed by this round; no game code changed by this desk; none of Boofy's 13 files touched.
 
 R6 rebuild audit round 13 of 20 (05:28 UTC): `PlayerMoves` now passes sprint speed to `Parkour.step` only while the stamina bar is not exhausted and still has value; at forced walk it passes walk 18, so speed-gated rules stay shut; guarded by `test_r6_audit_round13.py` (3 tests). No Studio or Play proof here.
+
+R6 rebuild audit round 13 of 20 (05:28 UTC, `7c29585`; repo-desk check 05:50 UTC): `PlayerMoves` computes `sprintReady = wantsSprint and not stamina.exhausted and stamina.value > 0` and passes `SPRINT_SPEED` 26 into `Parkour.step` only when `sprintReady`, otherwise `WALK_SPEED` 18, so an exhausted bar cannot unlock speed-gated Parkour rules such as wallrun; one `Parkour.step` call, one `WalkSpeed` writer and the 8.0 s drain, 0.6 s pause and 6.0 s refill stay. `test_r6_audit_round13.py` 3 pass; `test_all_luau_parse` 140 files 0 syntax errors; full suite ran `1565 tests in 82.299s`, `FAILED (failures=11, skipped=4)`: 8 known baseline plus 3 stale assertions in the two stale test files (`test_r6_audit_round3` still expects the removed Transform line; `test_first_two_minutes_audit` still expects the old `ToolOwn` wood-grip stub and its `test_step_2_move_and_sprint_wiring` expects the old `speed = if wantsSprint then SPRINT_SPEED else WALK_SPEED` line replaced by round 13's `sprintReady` check); README/feed read 1565 and `maintain.py --check --tests 1565`, `day_page.py --check`, `queue_check.py` and `tools/truth_check.py` pass. Round 13 cleared no listed leftover and added no trail, aura, fake block, limb C0 write or R15 path; no checklist row is marked passed by this round; no game code changed by this desk; none of Boofy's 13 files touched.
 
 R6 rebuild audit round 14 of 20 (05:36 UTC): `ToolOwn.retireExtra` now calls `Pickaxe.ungrip` before reparenting a retired pickaxe, and `Pickaxe.ungrip` clears `GripKind` after destroying the matching `HGGrip`; guarded by `test_r6_audit_round14.py` (3 tests). No Studio or Play proof here.
 
