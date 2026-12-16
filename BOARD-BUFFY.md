@@ -164,6 +164,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 2 round 3: Clear rare banner, timer and queue on death or respawn — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-03/`; test `scripts/test/test_pickaxe_pass2_round03.py`.
 - Pass 2 round 2: Rare banner width falls back to 320 and rebinds camera — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-02/`; test `scripts/test/test_pickaxe_pass2_round02.py`.
 - Pass 2 round 1: Pickup hint falls back to 320 and rebinds on camera swap — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-01/`; test `scripts/test/test_pickaxe_pass2_round01.py`.
 - Pass 1 final check: 20 rounds complete, ledger rows added with real hashes, pickaxe discovery + core tests + proof ledger + queue/day/truth checks exit 0 — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/final-check/`; pass 2 starts now.

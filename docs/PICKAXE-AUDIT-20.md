@@ -77,6 +77,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 2 round 03** - Clear rare banner, timer and queue on death or respawn. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round03.py`. Proof: `captures/pickaxe-audit-pass2/round-03/`.
+
 - **Pass 2 round 02** - Rare banner width falls back to 320 and rebinds camera. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round02.py`. Proof: `captures/pickaxe-audit-pass2/round-02/`.
 
 - **Pass 2 round 01** - Pickup hint falls back to 320 and rebinds on camera swap. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round01.py`. Proof: `captures/pickaxe-audit-pass2/round-01/`.

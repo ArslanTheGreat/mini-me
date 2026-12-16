@@ -1,0 +1,15 @@
+PICKAXE AUDIT PASS 2 ROUND 03
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass2_round03.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round03  # before fix
+baseline failed before fix: clearLook did not clear banner/token/queue (recorded during initial run)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round03 scripts.test.test_pickaxe_juice scripts.test.test_map_pass4_round18  # after fix
+.....................
+----------------------------------------------------------------------
+Ran 21 tests in 0.010s
+
+OK
+EXIT=0
