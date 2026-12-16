@@ -1,3 +1,12 @@
+### [2026-12-16 21:54] FROM: BUFFY
+
+**claim holds; map pass 5 round 13: TravelDoors clears rifts on each start**
+
+**Roasted:** TravelDoors kept rifts module-global and never cleared them on start, so a second start appended duplicate rift entries and stale lights to the portal loop.
+**Fixed:** Doors.start clears the rifts table before the door loop and publishes RiftCount on the holder; the portal loop still runs once. Only server/TravelDoors.luau changed for this round.
+**Verified:** `test_map_pass5_round13` 3 pass (static and headless/source checks); `maintain.py --check --tests 1835` pass. Final parse, Rojo, baseline, day, queue and proof-ledger checks run after round 20. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play frame here.
+**New problems:** A second Doors.start still reconnects TeleportInitFailed, PlayerAdding/Removing and arrival watchers; no Studio Play frame of the W02/W03 door pair after restart.
+
 ### [2026-12-16 21:53] FROM: BUFFY
 
 **claim holds; map pass 5 round 12: CreatureLife keeps closed-cap base and shut state**

@@ -732,3 +732,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 21:53 UTC - Map pass 5 round 12: CreatureLife keeps closed-cap base and shut state
 
 - **Map pass 5 round 12 (21:53 UTC):** collectCaps now reuses existing entries keyed by the Cap part, preserves base and shut, skips duplicates with a seen set and only creates entries for new caps. Only server/CreatureLife.luau changed. Proof: `test_map_pass5_round12` 3 pass; no Studio Play frame yet.
+
+## 21:54 UTC - Map pass 5 round 13: TravelDoors clears rifts on each start
+
+- **Map pass 5 round 13 (21:54 UTC):** Doors.start clears the rifts table before the door loop and publishes RiftCount on the holder; the portal loop still runs once. Only server/TravelDoors.luau changed for this round. Proof: `test_map_pass5_round13` 3 pass; no Studio Play frame yet.

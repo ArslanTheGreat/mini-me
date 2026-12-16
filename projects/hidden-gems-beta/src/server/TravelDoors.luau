@@ -123,6 +123,7 @@ local Cfg = {
 	settleDelay = 6,
 
 	message = "This route is not open yet.",
+	noSaveMessage = "This door cannot save your progress here yet. Use a door in Wellmouth.",
 
 	folder = "HG_TravelDoors",
 }
@@ -579,7 +580,7 @@ local function nextToken(player: Player): number
 	return tokens[player]
 end
 
-local function finish(player: Player, door, reason: string, token: number?)
+local function finish(player: Player, door, reason: string, token: number?, text: string?)
 	if token and tokens[player] ~= token then
 		return
 	end
@@ -587,7 +588,7 @@ local function finish(player: Player, door, reason: string, token: number?)
 	player:SetAttribute("BETA_TravelState", "refused")
 	player:SetAttribute("BETA_TravelLast", reason)
 	print(string.format("[TravelDoors] REFUSED %s -> %s (%d): %s", player.Name, door.name, Places[door.key], reason))
-	say(player, Cfg.message)
+	say(player, text or Cfg.message)
 end
 
 local attempt
@@ -655,15 +656,16 @@ local function travel(player: Player, door)
 	player:SetAttribute("BETA_TravelState", "trying")
 
 	-- Save first, then jump. The docs discard all local data at the teleport, so the profile must be written
-	-- before the call. Studio may have no DataStore; the save result is logged either way.
-	if Save then
-		local ok, saved = pcall(function()
-			return Save.save(player)
-		end)
-		print(string.format("[TravelDoors] save before travel for %s: ok=%s saved=%s", player.Name, tostring(ok), tostring(saved)))
-	else
-		print(string.format("[TravelDoors] no Save module in place %d, nothing to write for %s", game.PlaceId, player.Name))
+	-- before the call. Pass 5 round 14: when this place has no Save module, refuse the trip instead of
+	-- silently skipping the write and losing progress on the way through the door.
+	if not Save then
+		finish(player, door, "no Save module in this place, so the pre-travel save cannot run", nil, Cfg.noSaveMessage)
+		return
 	end
+	local ok, saved = pcall(function()
+		return Save.save(player)
+	end)
+	print(string.format("[TravelDoors] save before travel for %s: ok=%s saved=%s", player.Name, tostring(ok), tostring(saved)))
 
 	attempt(player, door, 1, nil)
 end
@@ -741,6 +743,12 @@ function Doors.start()
 	end
 	holder:SetAttribute("TravelMessage", Cfg.message)
 
+	-- Pass 5 round 13: the rift slots are module-global, so a second start must clear them before the
+	-- door loop adds this start's entries; otherwise old lights and blades stay in the portal loop twice.
+	for i = #rifts, 1, -1 do
+		rifts[i] = nil
+	end
+
 	local built = 0
 	local adopted = 0
 	for index, door in ipairs(layout.doors) do
@@ -796,6 +804,7 @@ function Doors.start()
 		end)
 	end
 
+	holder:SetAttribute("RiftCount", #rifts)
 	startPortalLoop(holder)
 	print(string.format("[TravelDoors] place %d: %d built, %d adopted, %d standing",
 		game.PlaceId, built, adopted, #holder:GetChildren()))
