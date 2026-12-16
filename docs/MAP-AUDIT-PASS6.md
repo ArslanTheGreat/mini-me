@@ -50,3 +50,4 @@
 | 12 | FIXED test-only: UltimateBar now stores outcomeText and outcomeUntil with OUTCOME_HOLD = 3.0; the draw tick keeps the outcome text until the hold window ends. | `test_map_pass6_round12` 3 pass; no Studio Play frame. |
 | 13 | FIXED test-only: UltimateCinema now keeps playToken; finish ignores stale tokens and each watchdog only finishes its own token. | `test_map_pass6_round13` 3 pass; no Studio Play frame. |
 | 14 | FIXED test-only: Guidance.award now pays Shards and Glimmer before marking the step awarded; a refused reward pauses advancement and retries, partial payments are remembered and saved so a retry does not pay the same part twice. | `test_map_pass6_round14` 3 pass; no Studio Play frame. |
+| 15 | FIXED test-only: Guidance.payDaily now returns while no DeepWell exists and marks a slot paid only after a successful Shards add; a failed add retries on the next tick. | `test_map_pass6_round15` 3 pass; no Studio Play frame. |

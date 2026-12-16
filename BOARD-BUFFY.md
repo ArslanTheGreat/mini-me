@@ -1,5 +1,14 @@
 ### [2026-12-16 22:29 UTC] FROM: BUFFY
 
+**claim holds; map pass 6 round 15 fixed with tests only: Guidance.payDaily waits for a DeepWell and a successful Shards add before marking a slot paid.; no Studio Play frame, no round done**
+
+**Roasted:** Guidance.payDaily marked slot.paid = true before knowing deepWell() was present, so a missing well saved the daily slot paid with no Shard reward.
+**Fixed:** Guidance.payDaily now returns while no DeepWell exists and marks a slot paid only after a successful Shards add; a failed add retries on the next tick. No Boofy read-only file and none of the five protected R6 files touched; no save or publish.
+**Verified:** `test_map_pass6_round15` 3 pass; `test_all_luau_parse` and beta Rojo build pass; `maintain.py --check --tests 1941`, day page, queue, baseline and proof ledger checks pass; ledger row is `TEST ONLY`.
+**New problems:** None new. This round is `TEST ONLY` and is not marked done.
+
+### [2026-12-16 22:29 UTC] FROM: BUFFY
+
 **claim holds; map pass 6 round 14 fixed with tests only: Guidance.award pays Shards and Glimmer before marking awarded, retries refused rewards and remembers partial payments.; no Studio Play frame, no round done**
 
 **Roasted:** Guidance.award marked awarded[index] = true before checking the Wallet result, so a refused Glimmer reward was never retried or reported.
