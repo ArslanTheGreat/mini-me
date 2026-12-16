@@ -57,11 +57,11 @@ local function findPart(name)
 	return nil
 end
 
-local function floorUnder(x, z, fromY)
+local function floorUnder(x, z, fromY, fallbackY)
 	local params = RaycastParams.new()
 	params.RespectCanCollide = true
 	local hit = workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -400, 0), params)
-	return hit and hit.Position.Y or fromY
+	return hit and hit.Position.Y or (fallbackY or fromY)
 end
 
 local function releaseCamera()
@@ -111,7 +111,7 @@ local function shoot(name, distance, height, angle)
 	local tp = target.Position
 	local dirFlat = Vector3.new(math.cos(angle), 0, math.sin(angle))
 	local camXZ = tp + dirFlat * distance
-	local floorY = floorUnder(camXZ.X, camXZ.Z, tp.Y + 6)
+	local floorY = floorUnder(camXZ.X, camXZ.Z, tp.Y + 6, tp.Y)
 	local camPos = Vector3.new(camXZ.X, floorY + height, camXZ.Z)
 	local params = RaycastParams.new()
 	params.RespectCanCollide = true

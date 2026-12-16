@@ -1,0 +1,35 @@
+{
+  "pass": 1,
+  "round": 17,
+  "title": "Proof camera floor miss falls back to target height",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "fault": "PhotoHelper.floorUnder returned its ray start (target Y + 6) on a miss, so a camera shot with no floor hit was placed at target Y + 6 + height instead of near the target.",
+  "fix": "floorUnder takes a fallback Y, shoot passes tp.Y, and a miss returns the fallback height.",
+  "test_file": "scripts/test/test_movement_pass1_round17.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_movement_pass1_round17",
+  "focused_command": "",
+  "changed_files": [
+    "projects/hidden-gems-beta/src/client/PhotoHelper.luau",
+    "scripts/test/test_movement_pass1_round17.py",
+    "docs/MOVEMENT-AUDIT-PASS1.md",
+    "README.md",
+    "projects/hidden-gems/progress.json",
+    "BOARD-BUFFY.md",
+    "captures/movement-audit-pass1/round-17/proof.md",
+    "captures/movement-audit-pass1/round-17/proof.json",
+    "captures/movement-audit-pass1/round-17/checks.log"
+  ],
+  "sprint_lean_conflict": {
+    "handoff_second_close_read": "18-20 degrees",
+    "repo_truth": "30-35 degrees, 31.6 mean / 32 peak in plans/MOVEMENT-CLOSE-READ.md and docs/R6-ACCEPTANCE.md",
+    "followed": "repo truth"
+  }
+}

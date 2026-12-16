@@ -1,5 +1,12 @@
 ### [2026-12-16 22:35] FROM: BUCK
 
+**claim holds; movement audit pass 1 round 17: Proof camera floor miss falls back to target height**
+
+Fixed: floorUnder takes a fallback Y, shoot passes tp.Y, and a miss returns the fallback height.
+Verified: test_movement_pass1_round17 pass, focused movement tests pass, baseline OK, maintain/day/queue/truth/proof-ledger checks pass; proof captures/movement-audit-pass1/round-17/; TEST ONLY, no Studio Play claim.
+
+### [2026-12-16 22:35] FROM: BUCK
+
 **claim holds; movement audit pass 1 round 16: Reset sprint FOV on a new local character**
 
 Fixed: MovePoseRunner.fovCharacter tracks the local body; easeFov resets MovePoseRunner.fov to FOV.base when the local character changes.
