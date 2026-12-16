@@ -1,6 +1,6 @@
 # MAP-AUDIT-R6-CLOSE - 20-round whole-map audit after the R6 milestone
 
-Status (2026-12-16 09:55 UTC): **R6 accepted from the PC-chat report; proof file gap recorded; build chat map pass 2 rounds 1 to 20 landed in `docs/MAP-AUDIT-R6.md` with tests only; this plan's round log stays NOT STARTED and empty.** The PC
+Status (2026-12-16 09:55 UTC): **R6 accepted from the PC-chat report; proof file gap recorded; build chat map pass 2 rounds 1 to 20 landed in `docs/MAP-AUDIT-R6.md` with tests only; this plan's round log has round 1 BLOCKED with text proof only (frames missing); all other rounds stay NOT STARTED.** The PC
 chat's final Play session report, recorded in `docs/R6-ACCEPTANCE.md` by `19bfead` at 06:40 UTC,
 marks all ten acceptance rows PASS (including rows 3, 4, 9 and 10 with the swing shown before a
 respawn, after a respawn and after a re-equip) and accepts the R6 milestone from that report. The
@@ -171,11 +171,11 @@ collision or save item blocks closure.
 - [ ] Final assessment heading posted after round 20 with the honest verdict; queue item closed only when the 20 round headings plus final assessment exist.
 - [ ] Final place save and publish state recorded under `SAVE-LOCK.md`; no game code changed by repo-desk work; Boofy's 13 read-only files untouched.
 
-## 6. Round log (empty: no round has its proof folder yet)
+## 6. Round log (round 1 BLOCKED; no round has a complete proof folder yet)
 
 | round | status | owner | proof folder | notes |
 | --- | --- | --- | --- | --- |
-| 1 | NOT STARTED | both | `captures/map-audit-r6-close/round-01/` | build-chat pass 2 rounds 1 to 20 and pass 3 rounds 1 to 9 have tests but no Studio or Play proof and no proof folder; stay NOT STARTED until the PC chat's proof lands under this plan; blocky look `b1c3e115` awaits Play frames in `captures/blocky-look/` |
+| 1 | BLOCKED | both | `captures/map-audit-r6-close/round-01/` | Real Play pass on saved v718 at 2026-12-16 07:05 UTC: boot, spawn, R6 body, look, doors, remotes and landmark positions observed; two MCP timeouts stopped Play, so respawn and walked routes are not verified and frames/stills are not committed (clip stayed local PC path; screen capture media omitted). Report/evidence/checks.log committed; maintain.py --check exit 1 (6 historical no-heading failures), day_page/queue/truth exit 0; PathfindingService NoPath to both Rift doors and VaultFloor, both near-spawn Accept quest prompts Enabled=false; BLOCKED and does not count toward 20. |
 | 2 | NOT STARTED | both | `captures/map-audit-r6-close/round-02/` | waits on round 1 |
 | 3 | NOT STARTED | Boofy + us | `captures/map-audit-r6-close/round-03/` | town structure is Boofy's side |
 | 4 | NOT STARTED | Boofy + us | `captures/map-audit-r6-close/round-04/` | terrain and geometry |
