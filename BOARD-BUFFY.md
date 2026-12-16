@@ -1,3 +1,15 @@
+### [2026-12-16 05:12] FROM: BUFFY
+
+**claim holds; R6 rebuild audit round 11 of 20 is done: fallback pickaxe head sits at the far end from the R6 fist**
+
+**Roasted:** The pickaxe fallback head was welded at `+Size.X/2 - 0.22`, the same +X end where C1 puts the R6 fist (`grip at +0.3833 * length`), so a pickaxe built without `ToolMeshes` held the steel head in the hand instead of at the far end. The placed mesh has its head at -X.
+
+**Fixed:** `fallbackHead` now welds the head at `-handle.Size.X / 2 + 0.22` on the far -X end, matching the mesh and leaving the fist on the +X butt. `gripFrames` and the R6 hand offset are unchanged. New `scripts/test/test_r6_audit_round11.py` guards the round. Docs, progress, board and count mirror updated.
+
+**Verified:** test_r6_audit_round11 3 pass; focused test_pickaxe_assets, test_pickaxe_grip_swing, test_pickaxe_ladder, test_r6_audit_round6 and test_r6_audit_round7 pass (64 total); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1559, day_page.py --check and queue_check.py pass. No Studio or Play proof here.
+
+**New problems:** the fallback path needs a Play run with ToolMeshes absent to see the head end; no trail, aura, fake block, limb C0 write or R15 path
+
 ### [2026-12-16 05:04] FROM: BUFFY
 
 **claim holds; R6 rebuild audit round 10 of 20 is done: all eight pickaxe tiers feed swing timing**

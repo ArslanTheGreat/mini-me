@@ -109,12 +109,13 @@ local function fallbackHandle()
 	return handle
 end
 
--- the head that goes with the fallback shaft: welded to the handle, at the far end, across Z
+-- the head that goes with the fallback shaft: welded to the handle at the far -X end, away from the
+-- fist at +X (C1 is positive), matching the placed mesh where the head sits at -X
 local function fallbackHead(tool, handle)
 	local head = Instance.new("Part")
 	head.Name = "Head"
 	head.Size = Vector3.new(0.24, 0.30, 2.20)
-	head.CFrame = handle.CFrame * CFrame.new(handle.Size.X / 2 - 0.22, 0, 0)
+	head.CFrame = handle.CFrame * CFrame.new(-handle.Size.X / 2 + 0.22, 0, 0)
 	head.Color = Color3.fromRGB(146, 148, 152)
 	head.Material = Enum.Material.Metal
 	head.Anchored = false

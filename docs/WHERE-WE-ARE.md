@@ -206,3 +206,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **New problems:** the eight gaps still need a Play swing to prove the server accepts each tier's cadence; no trail, aura, fake block, limb C0 write or R15 path.
 - **Not verified here:** no Studio or Play run.
 
+## 05:12 UTC - R6 rebuild audit round 11 of 20
+
+- **Findings:** `fallbackHead` welded the fallback head at `+Size.X/2 - 0.22`, the +X end where C1 puts the R6 fist, so the head sat in the hand; the placed mesh has its head at -X.
+- **Fixed:** `fallbackHead` welds at `-handle.Size.X / 2 + 0.22` on the far -X end; `gripFrames` and the R6 hand offset stay unchanged; new `scripts/test/test_r6_audit_round11.py`.
+- **Checks:** test_r6_audit_round11 3 pass; focused 64 tests pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1559, day_page.py --check and queue_check.py pass.
+- **New problems:** the fallback path needs a Play run with ToolMeshes absent to see the head end; no trail, aura, fake block, limb C0 write or R15 path.
+- **Not verified here:** no Studio or Play run.
+
