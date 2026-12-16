@@ -39,6 +39,41 @@ local function firstPart(model, names)
 	return nil
 end
 
+-- Pass 5 round 11: the same kind lookup as CreatureLife. A Kind attribute or a prefixed W02/W03
+-- name (HG_Creature_W03_02_crab) gets a NeckPivot and HeadTurn, not only the four exact BETA names.
+local WANTED = { CaveBat = true, GlowMoth = true, RockBeetle = true, CaveCrab = true, SandSkitter = true, GeodeGrub = true, Mundane_Lion = true }
+local KIND_ALIASES = {
+	bat = "CaveBat", cavebat = "CaveBat",
+	moth = "GlowMoth", glowmoth = "GlowMoth", lanternmoth = "GlowMoth",
+	beetle = "RockBeetle", rockbeetle = "RockBeetle", grub = "GeodeGrub", geodegrub = "GeodeGrub",
+	crab = "CaveCrab", cavecrab = "CaveCrab", crystalcrab = "CaveCrab",
+	skitter = "SandSkitter", sandskitter = "SandSkitter",
+	mundanelion = "Mundane_Lion",
+}
+local function slug(text): string
+	return string.gsub(string.lower(tostring(text)), "[%s_%-]", "")
+end
+local function kindOf(model): string?
+	local attr = model:GetAttribute("Kind")
+	if type(attr) == "string" then
+		local found = KIND_ALIASES[slug(attr)]
+		if found then
+			return found
+		end
+	end
+	local name = slug(model.Name)
+	if KIND_ALIASES[name] then
+		return KIND_ALIASES[name]
+	end
+	local best, longest = nil, 0
+	for alias, kind in pairs(KIND_ALIASES) do
+		if #alias > longest and string.sub(name, -#alias) == alias then
+			best, longest = kind, #alias
+		end
+	end
+	return best
+end
+
 local heads = {}
 
 local function build(model, size)
@@ -84,10 +119,10 @@ end
 
 function Shells.start()
 	heads = {}
-	local wanted = { CaveBat = true, GlowMoth = true, RockBeetle = true, Mundane_Lion = true }
+	local wanted = WANTED
 	local lines = {}
 	for _, m in ipairs(workspace:GetDescendants()) do
-		if m:IsA("Model") and wanted[m.Name] and not ownedByPlayer(m) then
+		if m:IsA("Model") and kindOf(m) and not ownedByPlayer(m) then
 			local moved = build(m, Vector3.new(0.5, 0.5, 0.5))
 			if moved then
 				table.insert(lines, string.format("%s (%s): neck pivot, %d parts moved onto it", m.Name, m.Parent and m.Parent.Name or "?", moved))

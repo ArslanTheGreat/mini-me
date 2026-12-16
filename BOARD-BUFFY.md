@@ -1,3 +1,12 @@
+### [2026-12-16 21:52] FROM: BUFFY
+
+**claim holds; map pass 5 round 11: CreatureShells builds necks for prefixed and Kind creatures**
+
+**Roasted:** CreatureShells built NeckPivot and HeadTurn only for four exact model names, so prefixed map creatures and crab/skitter/grub kinds could not turn their heads.
+**Fixed:** CreatureShells adds the same Kind attribute and name-suffix alias resolver and selects every matching model not owned by a player; the existing owner guard stays in place. Only server/CreatureShells.luau changed.
+**Verified:** `test_map_pass5_round11` 3 pass (static and headless/source checks); `maintain.py --check --tests 1829` pass. Final parse, Rojo, baseline, day, queue and proof-ledger checks run after round 20. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play frame here.
+**New problems:** A creature still needs a Body and a Head or Crest part to get a neck pivot; no Studio Play frame of a W03 creature turning.
+
 ### [2026-12-16 21:51] FROM: BUFFY
 
 **claim holds; map pass 5 round 10: CreatureIdle recognises prefixed and Kind creatures**

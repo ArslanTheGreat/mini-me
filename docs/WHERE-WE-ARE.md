@@ -724,3 +724,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 21:51 UTC - Map pass 5 round 10: CreatureIdle recognises prefixed and Kind creatures
 
 - **Map pass 5 round 10 (21:51 UTC):** CreatureIdle adds Kind attribute and longest name-suffix alias matching for bat, moth, beetle/grub, crab and skitter, keeps the exact BETA names, and uses the resolved kind for counts and DescendantAdded hook. Only client/CreatureIdle.luau changed. Proof: `test_map_pass5_round10` 3 pass; no Studio Play frame yet.
+
+## 21:52 UTC - Map pass 5 round 11: CreatureShells builds necks for prefixed and Kind creatures
+
+- **Map pass 5 round 11 (21:52 UTC):** CreatureShells adds the same Kind attribute and name-suffix alias resolver and selects every matching model not owned by a player; the existing owner guard stays in place. Only server/CreatureShells.luau changed. Proof: `test_map_pass5_round11` 3 pass; no Studio Play frame yet.
