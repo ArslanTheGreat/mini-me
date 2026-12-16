@@ -114,15 +114,57 @@ local function step(rig)
 		lower.leg, word))
 end
 
-RunService.RenderStepped:Connect(function()
-	local rig = workspace:FindFirstChild("HG_MoveRig")
-	if flag("HG_RigIK") and rig then
-		step(rig)
+-- Pass 169: no permanent RenderStepped. The loop connects only while HG_RigIK or HG_FootIK is true
+-- and disconnects as soon as both are false, so a place with neither flag pays nothing per frame.
+local loopConn = nil
+
+local function wantsIK(): boolean
+	return flag("HG_RigIK") or flag("HG_FootIK")
+end
+
+local function stepAll()
+	if flag("HG_RigIK") then
+		local rig = workspace:FindFirstChild("HG_MoveRig")
+		if rig then
+			step(rig)
+		end
 	end
-	local character = player.Character
-	if flag("HG_FootIK") and character then
-		step(character)
+	if flag("HG_FootIK") then
+		local character = player.Character
+		if character then
+			step(character)
+		end
+	end
+end
+
+local function syncLoop()
+	if wantsIK() then
+		if not loopConn then
+			loopConn = RunService.RenderStepped:Connect(stepAll)
+		end
+	elseif loopConn then
+		loopConn:Disconnect()
+		loopConn = nil
+	end
+end
+
+for _, name in ipairs({ "HG_RigIK", "HG_FootIK" }) do
+	local f = ReplicatedStorage:FindFirstChild(name)
+	if f and f:IsA("BoolValue") then
+		f:GetPropertyChangedSignal("Value"):Connect(syncLoop)
+	end
+end
+ReplicatedStorage.DescendantAdded:Connect(function(d)
+	if d:IsA("BoolValue") and (d.Name == "HG_RigIK" or d.Name == "HG_FootIK") then
+		d:GetPropertyChangedSignal("Value"):Connect(syncLoop)
+		syncLoop()
 	end
 end)
+ReplicatedStorage.DescendantRemoving:Connect(function(d)
+	if d:IsA("BoolValue") and (d.Name == "HG_RigIK" or d.Name == "HG_FootIK") then
+		task.defer(syncLoop)
+	end
+end)
+syncLoop()
 
-print("[HG] foot IK ready: planted by height within 0.4, hips only, reach 1.15")
+print("[HG] foot IK idle: loop connects only while HG_RigIK or HG_FootIK is true")

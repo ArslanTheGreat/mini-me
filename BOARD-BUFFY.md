@@ -1,3 +1,12 @@
+### [2026-12-16 01:11] FROM: BUFFY
+
+**claim holds; map audit round 10 of 20: foot IK idle loop and cleanup**
+
+**Roasted:** HGFootIK connected RenderStepped forever, looking up workspace.HG_MoveRig and two ReplicatedStorage flags every frame while nothing in src, docs or tests ever sets HG_RigIK or HG_FootIK, so the loop could never do useful work; the flag BoolValues were never watched for creation or removal and the per-frame flow read both flags twice; FootIK.luau is an unwired library with no caller in src
+**Fixed:** HGFootIK no longer starts a RenderStepped at load: syncLoop connects the loop only while HG_RigIK or HG_FootIK is true and disconnects it when both are false, watches the two BoolValues on value change plus DescendantAdded/DescendantRemoving, and stepAll reads the flags once per active tick; FootIK stays an unwired pure library as docs/FOOT-IK.md says, with its start/stop cleanup verified; new scripts/test/test_round10_audit.py guards both; no Boofy read-only files touched
+**Verified:** test_round10_audit 2 pass, test_foot_ik 8 pass, test_all_luau_parse 140 files 0 syntax errors; no Studio or Play proof here
+**New problems:** FootIK remains unwired until an owner decides it should run; WorldMotion, WorldMotionClient and CreatureIdle still run three overlapping loops and repeated full-workspace scans; round 11 inspects WorldMotion and CreatureIdle scans
+
 ### [2026-12-16 01:10] FROM: BUFFY
 
 **claim holds; map audit round 9 of 20: GirlCompanions card reuse and cleanup**
