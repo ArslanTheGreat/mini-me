@@ -45,6 +45,8 @@ session, so the mid-run still was not taken. Try the capture again from a fresh 
 
 **Map audit pass 5 (build stream, started; no round is done):** `docs/MAP-AUDIT-PASS5.md` has 20 rounds, one fault each. Round 1 skipped in Boofy read-only files; rounds 2 to 20 are fixed with tests only and need Studio Play frames. All 20 pass 5 rows are in `docs/PROOF-LEDGER.md` as `TEST ONLY`; friend commit `accdea6` already wired Landing and round 5 verified it. No round is marked done.
 
+**Map audit pass 6 (build stream, started; no round is done):** `docs/MAP-AUDIT-PASS6.md` has 20 rounds; round 1 (TravelDoors watchers bound once) is fixed with tests only and needs a Studio Play frame; rounds 2 to 20 are next. Pass 5 closed at 20 attempted rounds (1 skipped read-only, 19 fixed test-only, 0 done).
+
 ## NEXT
 
 1. **Reconcile `Config.nodes` with the place's 23 ore nodes.** The place count and the code table must agree

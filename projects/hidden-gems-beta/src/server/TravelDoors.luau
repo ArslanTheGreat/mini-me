@@ -134,6 +134,8 @@ local tokens = {}
 
 -- One fixed slot per rift. The one loop below reads this table; nothing here is made after the build.
 local rifts = {}
+local watchersBound = false
+local arrivalBound = false
 
 -- ---------------------------------------------------------------- the build
 local function _corral(parent: Instance, name: string, size: Vector3, at: Vector3, colour: Color3, material: Enum.Material)
@@ -770,32 +772,38 @@ function Doors.start()
 							tonumber(model:GetAttribute("ClearHeight")) or 0))
 	end
 
-	-- The docs: TeleportInitFailed fires on the server and the client when a request fails and the player does
-	-- not leave. It hands back options made to retry the same destination.
-	TeleportService.TeleportInitFailed:Connect(function(player, result, message, placeId, options)
-		local text = string.format("result=%s placeId=%s message=%s", tostring(result), tostring(placeId), tostring(message))
-		print("[TravelDoors] TeleportInitFailed on the server: " .. player.Name .. " " .. text)
-		player:SetAttribute("BETA_TravelLast", text)
-		local door = busy[player]
-		if options and door then
-			local token = nextToken(player)
-			player:SetAttribute("BETA_TravelState", "trying")
-			local wait = if result == Enum.TeleportResult.Flooded then Cfg.floodDelay else Cfg.retryDelay
-			task.delay(wait, function()
-				if player.Parent == Players and busy[player] == door and tokens[player] == token then
-					attempt(player, door, 2, options, token)
-				end
-			end)
-		end
-	end)
+	-- Pass 6 round 1: a second Doors.start must not connect a second set of watchers; duplicate
+	-- TeleportInitFailed and PlayerAdded handlers would retry and place arrivals twice.
+	if not watchersBound then
+		watchersBound = true
+		-- The docs: TeleportInitFailed fires on the server and the client when a request fails and the player does
+		-- not leave. It hands back options made to retry the same destination.
+		TeleportService.TeleportInitFailed:Connect(function(player, result, message, placeId, options)
+			local text = string.format("result=%s placeId=%s message=%s", tostring(result), tostring(placeId), tostring(message))
+			print("[TravelDoors] TeleportInitFailed on the server: " .. player.Name .. " " .. text)
+			player:SetAttribute("BETA_TravelLast", text)
+			local door = busy[player]
+			if options and door then
+				local token = nextToken(player)
+				player:SetAttribute("BETA_TravelState", "trying")
+				local wait = if result == Enum.TeleportResult.Flooded then Cfg.floodDelay else Cfg.retryDelay
+				task.delay(wait, function()
+					if player.Parent == Players and busy[player] == door and tokens[player] == token then
+						attempt(player, door, 2, options, token)
+					end
+				end)
+			end
+		end)
 
-	Players.PlayerRemoving:Connect(function(player)
-		lastTry[player] = nil
-		busy[player] = nil
-		tokens[player] = nil
-	end)
+		Players.PlayerRemoving:Connect(function(player)
+			lastTry[player] = nil
+			busy[player] = nil
+			tokens[player] = nil
+		end)
+	end
 
-	if layout.arrival then
+	if layout.arrival and not arrivalBound then
+		arrivalBound = true
 		for _, player in ipairs(Players:GetPlayers()) do
 			watchArrival(player, layout)
 		end

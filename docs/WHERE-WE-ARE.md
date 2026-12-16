@@ -764,3 +764,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 22:01 UTC - Map pass 5 round 20: TalkBox fits 320 px and re-places on resize
 
 - **Map pass 5 round 20 (22:01 UTC):** viewport now falls back to Vector2.new(320, 568) and a camera rebind calls place() on CurrentCamera and ViewportSize changes. Only client/TalkBox.luau changed. Proof: `test_map_pass5_round20` 3 pass; no Studio Play frame yet.
+
+## 22:03 UTC - Map pass 5 close-out
+
+- **Map pass 5 close-out (22:03 UTC):** 20 attempted; round 1 skipped in Boofy read-only `GuidanceHud`/`FieldBag`; rounds 2 to 20 fixed with tests only; 0 done; 0 real Play frames. All 20 rows are `TEST ONLY` in `docs/PROOF-LEDGER.md`; friend Pickaxe commits were merged and kept.
+
+## 22:04 UTC - Map pass 6 plan and round 1: TravelDoors watchers bound once
+
+- **Map pass 6 plan and round 1 (22:04 UTC):** `docs/MAP-AUDIT-PASS6.md` lists 20 one-fault rounds from pass 5 new problems and a beta-source scan. Round 1 adds `watchersBound`/`arrivalBound` in `server/TravelDoors.luau` so repeated `Doors.start` keeps one TeleportInitFailed, PlayerRemoving and PlayerAdded arrival watcher. `test_map_pass6_round1` 3 pass; no Studio Play frame. No Boofy read-only or R6 protected file touched.

@@ -1,3 +1,21 @@
+### [2026-12-16 22:04] FROM: BUFFY
+
+**claim holds; map pass 5 complete on the plan side (20 attempted, 1 skipped, 19 fixed with tests only, 0 done) and map pass 6 started with its 20-round plan and round 1 TravelDoors watcher guard**
+
+**Roasted:** Pass 5 round 1 stayed in Boofy's read-only `GuidanceHud`/`FieldBag`; rounds 2 to 20 were each fixed with tests only and no Studio Play frame exists, so no round is marked done. Pass 6 round 1: a second `Doors.start` reconnected `TeleportInitFailed`, `PlayerRemoving` and `PlayerAdded` arrival watchers, so retries and arrivals could run twice.
+**Fixed:** Wrote `docs/MAP-AUDIT-PASS6.md` with 20 one-fault rounds from the pass 5 close-out new problems and a beta-source scan (TravelDoors watchers, MiningService prompts outside BETA_Nodes, rotated seam boxes, CreatureShells head fallback, beetle kind mismatch, Save.load blank display, 320 px Quality/MineLife/PickaxeJuice/GirlCards camera gaps, WorldMotion camera, UltimateBar outcome, UltimateCinema watchdog, Guidance award/payDaily/sweepCheck, Claim collect/trickle, SeamRush core cap/payout). Round 1 adds `watchersBound` and `arrivalBound` in `server/TravelDoors.luau` and guards the signal connections once. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play proof here.
+**Verified:** `test_map_pass6_round1` 3 pass (static guard and headless repeated starts in Wellmouth and a map place keep one handler per signal); pass 5 rounds 2 to 20 tests 54 pass; `test_all_luau_parse` 274 files 0 rejected; beta Rojo build passes; `maintain.py --check --tests 1872`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` and `proof_ledger.py --check` pass. Pass 5 ledger rows are 20 `TEST ONLY` rows (round 1 skipped, rounds 2 to 20 fixed).
+**New problems:** Every pass 5 and pass 6 fixed round is test-only with no real Play frame; pass 5 round 1 remains skipped in Boofy read-only files; pass 6 rounds 2 to 20 are next; no round is marked done.
+
+### [2026-12-16 22:03] FROM: BUFFY
+
+**claim holds; map pass 5 closed out: 20 attempted, 1 skipped (read-only), 19 fixed with tests only, 0 done, 0 real Play frames**
+
+**Roasted:** Pass 5 had 20 rows but no close-out and no single statement of the proof debt.
+**Fixed:** Recorded all 20 pass 5 rows in `docs/PROOF-LEDGER.md` as `TEST ONLY`; `docs/MAP-AUDIT-PASS5.md` carries the full 20-round record; every played fix is marked test-only because Studio is not reachable from this cloud chat and no Play frame was taken. The friend-side Pickaxe stream and its commits were merged and kept in place.
+**Verified:** pass 5 tests 57 pass; `test_all_luau_parse`, beta Rojo build, `baseline.py verify`, `day_page.py --check`, `queue_check.py`, `proof_ledger.py --check` (PLAY FRAME 0, PC ONLY 2, TEST ONLY 80) and `maintain.py --check --tests 1856` passed before the final merge; post-merge count is 1872.
+**New problems:** No Play frames for any pass 5 round; pass 5 round 1 stays skipped in Boofy read-only files; pass 6 plan follows.
+
 ### [2026-12-16 22:01] FROM: BUFFY
 
 **claim holds; map pass 5 round 20: TalkBox fits 320 px and re-places on resize**
