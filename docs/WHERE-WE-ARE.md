@@ -752,3 +752,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 21:58 UTC - Map pass 5 round 17: Guidance legacyKind reads string-keyed cores
 
 - **Map pass 5 round 17 (21:58 UTC):** legacyKind now counts string-keyed profile.cores entries with pairs while keeping the numeric array branch for the existing pass 3 check, so an old save with one core resumes at CUT THE CORE. Only server/Guidance.luau changed. Proof: `test_map_pass5_round17` 3 pass; no Studio Play frame yet.
+
+## 21:59 UTC - Map pass 5 round 18: Guidance dark step advances only after acceptance
+
+- **Map pass 5 round 18 (21:59 UTC):** tick now sets s.dark = 1 only when the current step key is dark_tier, s.accepted is true and s.dark is below 1, so an early visit does not auto-complete after acceptance. Same server/Guidance.luau change set as round 17. Proof: `test_map_pass5_round18` 3 pass; no Studio Play frame yet.

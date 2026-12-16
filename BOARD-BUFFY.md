@@ -1,3 +1,12 @@
+### [2026-12-16 21:59] FROM: BUFFY
+
+**claim holds; map pass 5 round 18: Guidance dark step advances only after acceptance**
+
+**Roasted:** Guidance.tick set s.dark = 1 whenever the root was below -55, even before dark_tier was accepted, so accepting the step later completed it at once.
+**Fixed:** tick now sets s.dark = 1 only when the current step key is dark_tier, s.accepted is true and s.dark is below 1, so an early visit does not auto-complete after acceptance. Same server/Guidance.luau change set as round 17.
+**Verified:** `test_map_pass5_round18` 3 pass (static and headless/source checks); `maintain.py --check --tests 1850` pass. Final parse, Rojo, baseline, day, queue and proof-ledger checks run after round 20. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play frame here.
+**New problems:** Dark-tier guidance is test-only; no Studio Play frame descending after accepting.
+
 ### [2026-12-16 21:58] FROM: BUFFY
 
 **claim holds; map pass 5 round 17: Guidance legacyKind reads string-keyed cores**

@@ -1,6 +1,6 @@
 # MAP-AUDIT-20 pass 5 plan (2026-12-16)
 
-**Status: STARTED; NO ROUND IS DONE.** Round 1 skipped in Boofy read-only files; rounds 2 to 17 fixed with tests only and wait on Studio Play frames; rounds 18 to 20 are `PLANNED`.
+**Status: STARTED; NO ROUND IS DONE.** Round 1 skipped in Boofy read-only files; rounds 2 to 18 fixed with tests only and wait on Studio Play frames; rounds 19 to 20 are `PLANNED`.
 
 Rounds 1 to 5 are the five worst faults named in the pass 4 close-out (`docs/MAP-AUDIT-PASS4.md`) in its order, including pass 4 round 4 (`GirlCardsClient` fast taps, kept open). Rounds 6 to 20 were found by reading the beta source in areas pass 4 did not cover: mine seam reads and regrow states, creature behaviour, portal doors on W02 and W03, bag sell when full, the shop buy path with both currencies, the guide's later steps, and 320 px phone dead-ends. Each round names one fault only.
 
@@ -52,3 +52,4 @@ Rounds 1 to 5 are the five worst faults named in the pass 4 close-out (`docs/MAP
 | 15 | FIXED test-only: cut now peeks at the top core, checks rateFor and numeric sanity before takeCores, and on a refused Wallet add restores the core straight into Mining.cores(player), saves, pushes and keeps the core-safe toast. Only server/CuttingHouse.luau changed. | `test_map_pass5_round15` 3 pass; no Studio Play frame. |
 | 16 | FIXED test-only: spend now rejects non-number, NaN, infinite and non-positive amounts before flooring, leaving balances unchanged; valid spends still floor and refuse overdraw. Only shared/WalletLogic.luau changed. | `test_map_pass5_round16` 3 pass; no Studio Play frame. |
 | 17 | FIXED test-only: legacyKind now counts string-keyed profile.cores entries with pairs while keeping the numeric array branch for the existing pass 3 check, so an old save with one core resumes at CUT THE CORE. Only server/Guidance.luau changed. | `test_map_pass5_round17` 3 pass; no Studio Play frame. |
+| 18 | FIXED test-only: tick now sets s.dark = 1 only when the current step key is dark_tier, s.accepted is true and s.dark is below 1, so an early visit does not auto-complete after acceptance. Same server/Guidance.luau change set as round 17. | `test_map_pass5_round18` 3 pass; no Studio Play frame. |
