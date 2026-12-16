@@ -1,0 +1,26 @@
+{
+  "proof": "r6-accept-fix",
+  "capture_folder": "captures/r6-accept/",
+  "frames_folder": "captures/r6-accept/frames-fix/",
+  "clip": "swing-fix.mp4",
+  "date": "2026-12-16",
+  "source": "owner real PC Play proof report after the 970bd20 C0 swing fix",
+  "result": "partial",
+  "pass_rows": [1, 2, 5, 6, 7, 8],
+  "open_rows": [3, 4, 9, 10],
+  "row_7": "PASS - after the C0 fix, one click ran strikes 1 to 3 with contacts logged, the arm raised at each contact, pickaxe in hand, no trail",
+  "movement": {
+    "sprint_lean_mean_deg": 31.6,
+    "sprint_lean_peak_deg": 32,
+    "hips_deg": 6,
+    "torso_deg": 10,
+    "stride_separation_walk": 3.48,
+    "stride_separation_sprint": 3.83,
+    "real_speed_walk": 17.0,
+    "real_speed_sprint": 26.1
+  },
+  "milestone_accepted": false,
+  "milestone_note": "Six rows pass in Play; rows 3, 4, 9 and 10 remain open; all 10 have not passed in one real Play session with a respawn.",
+  "frames_present_in_workspace": false,
+  "notes": "The reported frame folder captures/r6-accept/frames-fix/ and clip swing-fix.mp4 are not in this workspace."
+}

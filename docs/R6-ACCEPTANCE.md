@@ -1,10 +1,11 @@
 # R6-ACCEPTANCE - owner's real-play checklist for the R6 rebuild
 
 The exact checklist the owner uses in a real Play session for this rebuild (2026-12-16). One line
-per check; the last column records the owner's real Play proof of 2026-12-16 from
-`captures/r6-accept/`. Five rows pass (1, 2, 5, 6 and 8), row 7 fails and stays open, and four rows
-remain open (3, 4, 9 and 10). The R6 milestone is accepted only when all 10 rows pass in one real
-Play session by the owner, including one respawn.
+per check; the last column records the two owner Play proofs of 2026-12-16 from
+`captures/r6-accept/`. Six rows now pass in Play (1, 2, 5, 6, 7 and 8): row 7 passes on the second
+proof after the `Right Shoulder.C0` swing fix, and movement rows 5 and 6 are confirmed by the
+re-measurement. Four rows remain open (3, 4, 9 and 10). The R6 milestone is accepted only when all
+10 rows pass in one real Play session by the owner, including one respawn.
 
 | # | check in real Play | pass looks like | result (owner Play, 2026-12-16, `captures/r6-accept/`) |
 | --- | --- | --- | --- |
@@ -12,12 +13,12 @@ Play session by the owner, including one respawn.
 | 2 | Owner's own look (shirt, pants, skin, real accessories) | Shirt, pants, skin tone and real Roblox accessories match the owner's Roblox avatar on spawn and after respawn; nothing falls back to a default placeholder look. | **PASS** - owner's own look: shirt, pants and both accessories, same after respawn. |
 | 3 | No fake hair or collar blocks | No `HG_Collar`, no `HG_Hair` model and no other fake welded hair, collar or dressing blocks appear on the rig in Edit or Play. | **OPEN** - not marked as a separate pass by this proof; no fake hair, collar or painted-colour objects existed in the place copy (see the dressing note below). |
 | 4 | No fixed jacket or white glove or shoe colours | Torso, arms, hands, legs and feet show the owner's own avatar colours; no painted fixed jacket torso, blue trousers, white gloves or white shoes. | **OPEN** - not marked as a separate pass by this proof; no painted-colour objects existed in the place copy (see the dressing note below). |
-| 5 | Legs never pass the torso in walk or sprint | During a walk and a full sprint, every leg part stays below the torso; no leg lifts through or clips into the torso on any frame. | **PASS** - legs never pass the torso in walk or sprint. |
-| 6 | Stock R6 walk and run visible | The stock R6 idle, walk and run animations show in Play; the legs and arms move in the stock R6 walk and run and do not look frozen or hand-posed. | **PASS** - walk and sprint show with real stride frames. |
-| 7 | Pickaxe swings three hits on a click | One click (or tap) starts strike 1 and runs strikes 1 -> 2 -> 3 by itself, with all three arm swings visible on `Right Arm` and no extra clicks needed. | **FAIL - OPEN, NOT PASSED** - stages 1 to 3 run with three contacts logged, but the pickaxe swing is not visible; the arm stays idle in every frame. Likely the swing writes `Right Shoulder.Transform` and the animator overwrites it. Next build-chat fix; re-prove in Play. |
-| 8 | No yellow trail or aura | No yellow swing trail, no `SwingTrail` part, no `HG_Slash` ribbon and no bright pickaxe aura or glow appear during or after a swing, after a respawn or after an unequip/re-equip. | **PASS** - no trail and no aura. |
-| 9 | Pickaxe stays in the right hand | The pickaxe stays gripped in the R6 right arm (`Right Arm`) through idle, walk, sprint and swing; it never drops, floats or jumps to the left hand or back. | **OPEN** - not marked passed by this proof. |
-| 10 | Swing works after a respawn | After one death and respawn, and after an unequip/re-equip, the next single click still plays the full three-hit swing 1 -> 2 -> 3 with the pickaxe in the right hand; no missing arm motion, no yellow trail and no aura. | **OPEN** - not marked passed by this proof; the look matched after respawn, but the swing after respawn could not show because the swing is not visible. |
+| 5 | Legs never pass the torso in walk or sprint | During a walk and a full sprint, every leg part stays below the torso; no leg lifts through or clips into the torso on any frame. | **PASS** - legs never pass the torso in walk or sprint. Movement re-measured in the second Play proof: sprint lean 31.6 mean / 32 peak, hips +-6, torso +-10, stride separation walk 3.48 and sprint 3.83. |
+| 6 | Stock R6 walk and run visible | The stock R6 idle, walk and run animations show in Play; the legs and arms move in the stock R6 walk and run and do not look frozen or hand-posed. | **PASS** - walk and sprint show with real stride frames. Second Play proof movement re-measure: real walk speed 17.0, sprint 26.1. |
+| 7 | Pickaxe swings three hits on a click | One click (or tap) starts strike 1 and runs strikes 1 -> 2 -> 3 by itself, with all three arm swings visible on `Right Arm` and no extra clicks needed. | **PASS** (second Play proof, after the `970bd20` `Right Shoulder.C0` fix) - one click ran strikes 1 to 3 with contacts logged, the arm raised at each contact, pickaxe in hand, no trail. Frames are in `captures/r6-accept/frames-fix/` and the clip is `swing-fix.mp4` (reported; not present in this workspace). |
+| 8 | No yellow trail or aura | No yellow swing trail, no `SwingTrail` part, no `HG_Slash` ribbon and no bright pickaxe aura or glow appear during or after a swing, after a respawn or after an unequip/re-equip. | **PASS** - no trail and no aura. Also no trail in the row 7 second Play proof. |
+| 9 | Pickaxe stays in the right hand | The pickaxe stays gripped in the R6 right arm (`Right Arm`) through idle, walk, sprint and swing; it never drops, floats or jumps to the left hand or back. | **OPEN** - not marked passed by this proof; the pickaxe was in hand during the row 7 second Play proof, but the full right-hand hold through idle, walk, sprint and swing was not separately proven. |
+| 10 | Swing works after a respawn | After one death and respawn, and after an unequip/re-equip, the next single click still plays the full three-hit swing 1 -> 2 -> 3 with the pickaxe in the right hand; no missing arm motion, no yellow trail and no aura. | **OPEN** - not marked passed by this proof; the look matched after respawn, but the swing after respawn and after unequip/re-equip is still not shown. |
 
 ## How to record the result
 
@@ -37,9 +38,26 @@ Recorded exactly from the owner's real Play proof report:
 - **Not marked passed (4):** rows 3, 4, 9 and 10. Rows 3 and 4 have the place-copy note below;
   rows 9 and 10 were not proven by this proof.
 
-Capture folder: `captures/r6-accept/`. The exact report is saved at
+Capture folder: `captures/r6-accept/`. The exact first report is saved at
 `captures/r6-accept/proof.md` and `captures/r6-accept/proof.json`. The frame images are not in this
 workspace.
+
+## Second Play proof result (2026-12-16, swing C0 fix and movement re-measure)
+
+Recorded exactly from the owner's second real Play proof report:
+
+- **Row 7 PASS:** after the `Right Shoulder.C0` fix (`970bd20`), one click ran strikes 1 to 3 with
+  contacts logged, the arm raised at each contact, pickaxe in hand, no trail. Frames are in
+  `captures/r6-accept/frames-fix/` and the clip is `swing-fix.mp4`.
+- **Movement re-measured PASS:** sprint lean 31.6 mean / 32 peak, hips +-6, torso +-10, stride
+  separation walk 3.48 and sprint 3.83, real walk speed 17.0 and sprint 26.1.
+- **Milestone state:** six rows are proven in Play (1, 2, 5, 6, 7 and 8). Rows 3, 4, 9 and 10 stay
+  open. The milestone is not accepted until all 10 rows pass in one real Play session by the owner,
+  including one respawn.
+
+The exact report is saved at `captures/r6-accept/proof-fix.md` and `captures/r6-accept/proof-fix.json`.
+The frame folder `captures/r6-accept/frames-fix/` and clip `swing-fix.mp4` are named by the report
+but are not present in this workspace.
 
 **Dressing note.** No fake hair, collar or painted-colour objects existed in the place copy, so the
 mashup on the owner's screen must have come from the build script that ran before `5f83ead`. The
@@ -60,7 +78,7 @@ It is not in the current repo `BlockyBody.luau`, `StarterCharacter.rbxmx` or pla
 saved place's `BlockyBody` script source for `HG_Collar`, `HG_Hair` or `COLOURS`, and check any open
 Studio window is on the newest saved version before the next Play proof.
 
-Repo status (2026-12-16 05:25 UTC): the owner's real Play proof is recorded in the table above and in `BOARD-BUFFY.md`: five rows pass (1, 2, 5, 6 and 8), row 7 fails and stays open, and rows 3, 4, 9 and 10 remain open. The R6 milestone is not accepted. R6 audit rounds 4 to 12 landed at 04:08 to 05:20 UTC (`0c107c6`, `4dc0e64`, `9516ca8`, `b532360`, `f52a938`, `ae6dc65`, `58a4cea`, `c0b5389`, `549f006`) and are verified below; the pickaxe swing fix `970bd20` landed at 04:32 UTC and still needs a new Play proof before row 7 can pass; no round 13 has landed.
+Repo status (2026-12-16, second Play proof): six rows pass in Play (1, 2, 5, 6, 7 and 8). Row 7 now passes after the `970bd20` C0 fix: one click ran strikes 1 to 3 with contacts logged, the arm raised at each contact, pickaxe in hand, no trail. Movement rows 5 and 6 are confirmed by the re-measure: sprint lean 31.6 mean / 32 peak, hips +-6, torso +-10, stride separation walk 3.48 and sprint 3.83, real walk speed 17.0 and sprint 26.1. Rows 3, 4, 9 and 10 remain open; the R6 milestone is not accepted because all 10 rows have not passed in one real Play session with a respawn. Capture files: frames in `captures/r6-accept/frames-fix/` and clip `swing-fix.mp4` (reported; not present in this workspace); second proof saved at `captures/r6-accept/proof-fix.md` and `proof-fix.json`. R6 audit rounds 4 to 12 landed at 04:08 to 05:20 UTC (`0c107c6`, `4dc0e64`, `9516ca8`, `b532360`, `f52a938`, `ae6dc65`, `58a4cea`, `c0b5389`, `549f006`) and are verified below; no round 13 has landed. The two stale tests `test_r6_audit_round3` and `test_first_two_minutes_audit` are build-chat work to fix, not this desk's.
 
 Repo status (2026-12-16 03:34 UTC): the four 03:07 blockers were fixed in the repo at 03:16 UTC
 (`5f83ead`), and the two follow-up Play-read faults were fixed in the repo at 03:29 UTC (`516f77c`):
@@ -147,7 +165,7 @@ Trail/PointLight/instance.
 - R6-only stance, allowed and stays: `projects/hidden-gems-beta/src/client/StancePoseRunner.luau:89,112,117,125`.
 - Cleared at `5f83ead` (03:16 UTC): `MovePose.luau` and `MovePoseRunner.luau` write no Hip, Shoulder or RootJoint `C0` or `Transform`; `test_move_pose.py` and `test_move_pose_runner.py` assert none remain, so the old `MovePose.luau:306` and `MovePoseRunner.luau:232,235` hits are gone.
 - Cleared at `e2ba773` (R6 rebuild audit round 2, 03:52 UTC): `HGFootIK.luau` is retired to an 8-line print/return with no frame loop and no hip `C0`/`C1` write; `FootIK.luau` is R6-only. The old `HGFootIK.luau:89` hip `C0` hit is gone and `HGFootIK` is no longer an open leftover.
-- Player rig outside the stance still in repo: `projects/hidden-gems-beta/src/client/MoveFeel.luau:57,60,179,182,185` (sprint arm shoulder `C0` overlay; player path, arms only; round 1 audit changed the R6 shoulder lookup and moved these lines, the write is still open); `projects/hidden-gems-beta/src/shared/PickaxeSwing.luau:153,155,250,286,287` (`Right Shoulder` C0 restore at 153; `Transform` stays identity at 155, 250 and 287; the swing C0 writer at 286 is the `970bd20` fix for row 7 and still needs a new Play proof); `projects/hidden-gems-beta/src/shared/Pickaxe.luau:207,221,242,275` (`HGGrip` tool joint on `Right Arm`; round 6 added `GripC0`/`GripC1` attributes and fit refresh; round 7 added `ungrip` at 236-247; round 11 shifted these lines by one, the joint remains and is cleared on unequip).
+- Player rig outside the stance still in repo: `projects/hidden-gems-beta/src/client/MoveFeel.luau:57,60,179,182,185` (sprint arm shoulder `C0` overlay; player path, arms only; round 1 audit changed the R6 shoulder lookup and moved these lines, the write is still open); `projects/hidden-gems-beta/src/shared/PickaxeSwing.luau:153,155,250,286,287` (`Right Shoulder` C0 restore at 153; `Transform` stays identity at 155, 250 and 287; the swing C0 writer at 286 is the `970bd20` fix for row 7 and is proven in Play in the second proof); `projects/hidden-gems-beta/src/shared/Pickaxe.luau:207,221,242,275` (`HGGrip` tool joint on `Right Arm`; round 6 added `GripC0`/`GripC1` attributes and fit refresh; round 7 added `ungrip` at 236-247; round 11 shifted these lines by one, the joint remains and is cleared on unequip).
 - Non-player rigs, creatures and objects: `projects/hidden-gems-beta/src/server/TownDresser.luau:63,131,133,135,190`; `.../CastRigs.luau:123`; `.../CreatureLife.luau:155`; `.../CreatureShells.luau:64`; `.../CreatureSkin.luau:103,141`; `.../ServerGuard.luau:216`; `projects/hidden-gems/src/server/Characters.luau:82`; `projects/hidden-gems/src/server/RegionNPCs.luau:63`; `projects/hidden-gems-beta/extracted/village/scripts/03_Workspace__Tools__Chest_Acceleration_Coil__Reward__Acceleration_Coil__Script.luau:42`; `tools/probe/p141lion4.luau:19`.
 - Test guards and expectations (strings, not runtime writes): `scripts/test/test_stance_pose.py:150-153`; `scripts/test/test_pickaxe_motor_chain.py:43-44,53`; `scripts/test/test_pickaxe_grip_swing.py:84,104-108,111,132-133,146-147`; `scripts/test/test_r6_only_rig.py:42,74-75,77`; `scripts/test/test_move_pose.py:293`; `scripts/test/test_move_pose_runner.py:31,47`.
 - `Ultimate R6 Movement System.rbxm` - binary script strings `C0 Reference` at byte ~22216, `BUILD FINAL C0s` at ~24683, `C0 writes` at ~31616 and `WeldConstraint"` at ~51442; no source lines.

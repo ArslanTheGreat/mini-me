@@ -1,3 +1,16 @@
+### [2026-12-16 05:35] FROM: BUFFY
+
+**claim holds; second R6 Play proof records row 7 PASS after the C0 fix and movement re-measured pass; six rows now pass in Play (1, 2, 5, 6, 7, 8), rows 3, 4, 9 and 10 stay open, milestone not accepted; capture folder `captures/r6-accept/` with frames in `captures/r6-accept/frames-fix/` and clip `swing-fix.mp4`; two stale tests (`test_r6_audit_round3`, `test_first_two_minutes_audit`) are build-chat work to fix; R6 audit rounds 4 to 12 verified, no round 13 landed; Boofy told**
+
+- **Row 7 PASS (second Play proof, after `970bd20` C0 fix):** one click ran strikes 1 to 3 with contacts logged, the arm raised at each contact, pickaxe in hand, no trail. Frames are in `captures/r6-accept/frames-fix/` and clip `swing-fix.mp4` (reported; not present in this workspace).
+- **Movement re-measured PASS:** sprint lean 31.6 mean / 32 peak, hips +-6, torso +-10, stride separation walk 3.48 and sprint 3.83, real walk speed 17.0, sprint 26.1. Rows 5 and 6 keep PASS with these measurements.
+- **Milestone state:** six rows are proven in Play (1, 2, 5, 6, 7, 8). Rows 3, 4, 9 and 10 remain open. The milestone is not accepted until all 10 rows pass in one real Play session including one respawn.
+- **Capture files:** first proof `captures/r6-accept/proof.md` and `proof.json`; second proof `captures/r6-accept/proof-fix.md` and `proof-fix.json`. Frame folder and clip are not in this workspace.
+- **Build-chat work to fix, not this desk:** `scripts/test/test_r6_audit_round3.py` still asserts the removed `Transform` restore line; `scripts/test/test_first_two_minutes_audit.py` wood-grip stub expects the old `ToolOwn.sync` grip before the tool is parented. Listed in `plans/QUEUE-REPO.md` NEXT item 5.
+- **Still open / audit:** rows 3 and 4 have the dressing note; rows 9 (right-hand hold through idle/walk/sprint/swing) and 10 (swing after respawn/re-equip) were not proven. R6 audit rounds 4 to 12 are verified; no round 13 has landed. Boofy was told on `BOARD-BOOFY.md`.
+- **Fixed:** updated `docs/R6-ACCEPTANCE.md`, `docs/MAP-AUDIT-20.md`, `docs/R6-REBUILD-AUDIT-20.md`, `BOARD-BOOFY.md`, `plans/QUEUE-REPO.md`, `docs/day/2026-12-16.md` and the proof files. No game code; Boofy's 13 read-only files untouched.
+- **New problems:** milestone not accepted; rows 3, 4, 9 and 10 open; two stale tests assigned to build chat; frame folder and clip not in this workspace.
+
 ### [2026-12-16 05:20] FROM: BUFFY
 
 **claim holds; R6 rebuild audit round 12 of 20 is done: FootIK keeps a planted foot planted instead of flickering**

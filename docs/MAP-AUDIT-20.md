@@ -368,13 +368,14 @@ UTC; no game code changed here, no Studio read and no Play run.
   `maintain.py --check --tests 1518`, `day_page.py --check` and `queue_check.py` pass. The PC chat
   still owes the Play check.
 
-## R6 acceptance gate for the R6 milestone (2026-12-16 03:07 UTC; owner Play proof recorded 04:45 UTC)
+## R6 acceptance gate for the R6 milestone (2026-12-16 03:07 UTC; owner Play proofs recorded 2026-12-16)
 
 The owner's real-play checklist is in `docs/R6-ACCEPTANCE.md`. The R6 milestone is accepted only
-when all 10 rows below pass in one real Play session by the owner, including one respawn. The
-owner's real Play proof of 2026-12-16 (capture folder `captures/r6-accept/`) is recorded in the
-last column: five rows pass, row 7 fails and stays open, and four rows remain open. The milestone
-is not accepted yet.
+when all 10 rows below pass in one real Play session by the owner, including one respawn. The two
+owner Play proofs of 2026-12-16 (capture folder `captures/r6-accept/`) are recorded in the last
+column: six rows now pass (1, 2, 5, 6, 7 and 8), row 7 passes on the second proof after the
+`Right Shoulder.C0` swing fix, movement rows 5 and 6 are confirmed by the re-measurement, and rows
+3, 4, 9 and 10 remain open. The milestone is not accepted yet.
 
 | # | check in real Play | pass looks like | result (owner Play, 2026-12-16, `captures/r6-accept/`) |
 | --- | --- | --- | --- |
@@ -382,12 +383,21 @@ is not accepted yet.
 | 2 | Owner's own look (shirt, pants, skin, real accessories) | Shirt, pants, skin tone and real Roblox accessories match the owner's Roblox avatar on spawn and after respawn; nothing falls back to a default placeholder look. | **PASS** - owner's own look: shirt, pants and both accessories, same after respawn. |
 | 3 | No fake hair or collar blocks | No `HG_Collar`, no `HG_Hair` model and no other fake welded hair, collar or dressing blocks appear on the rig in Edit or Play. | **OPEN** - not marked as a separate pass; no fake hair, collar or painted-colour objects existed in the place copy. |
 | 4 | No fixed jacket or white glove or shoe colours | Torso, arms, hands, legs and feet show the owner's own avatar colours; no painted fixed jacket torso, blue trousers, white gloves or white shoes. | **OPEN** - not marked as a separate pass; no painted-colour objects existed in the place copy. |
-| 5 | Legs never pass the torso in walk or sprint | During a walk and a full sprint, every leg part stays below the torso; no leg lifts through or clips into the torso on any frame. | **PASS** - legs never pass the torso in walk or sprint. |
-| 6 | Stock R6 walk and run visible | The stock R6 idle, walk and run animations show in Play; the legs and arms move in the stock R6 walk and run and do not look frozen or hand-posed. | **PASS** - walk and sprint show with real stride frames. |
-| 7 | Pickaxe swings three hits on a click | One click (or tap) starts strike 1 and runs strikes 1 -> 2 -> 3 by itself, with all three arm swings visible on `Right Arm` and no extra clicks needed. | **FAIL - OPEN, NOT PASSED** - stages 1 to 3 run with three contacts logged, but the pickaxe swing is not visible; the arm stays idle in every frame. Likely the swing writes `Right Shoulder.Transform` and the animator overwrites it. Next build-chat fix; re-prove in Play. |
-| 8 | No yellow trail or aura | No yellow swing trail, no `SwingTrail` part, no `HG_Slash` ribbon and no bright pickaxe aura or glow appear during or after a swing, after a respawn or after an unequip/re-equip. | **PASS** - no trail and no aura. |
-| 9 | Pickaxe stays in the right hand | The pickaxe stays gripped in the R6 right arm (`Right Arm`) through idle, walk, sprint and swing; it never drops, floats or jumps to the left hand or back. | **OPEN** - not marked passed by this proof. |
-| 10 | Swing works after a respawn | After one death and respawn, and after an unequip/re-equip, the next single click still plays the full three-hit swing 1 -> 2 -> 3 with the pickaxe in the right hand; no missing arm motion, no yellow trail and no aura. | **OPEN** - not marked passed; the respawn look matched, but the swing after respawn could not show because the swing is not visible. |
+| 5 | Legs never pass the torso in walk or sprint | During a walk and a full sprint, every leg part stays below the torso; no leg lifts through or clips into the torso on any frame. | **PASS** - legs never pass the torso in walk or sprint. Movement re-measured in the second Play proof: sprint lean 31.6 mean / 32 peak, hips +-6, torso +-10, stride separation walk 3.48 and sprint 3.83. |
+| 6 | Stock R6 walk and run visible | The stock R6 idle, walk and run animations show in Play; the legs and arms move in the stock R6 walk and run and do not look frozen or hand-posed. | **PASS** - walk and sprint show with real stride frames. Second Play proof movement re-measure: real walk speed 17.0, sprint 26.1. |
+| 7 | Pickaxe swings three hits on a click | One click (or tap) starts strike 1 and runs strikes 1 -> 2 -> 3 by itself, with all three arm swings visible on `Right Arm` and no extra clicks needed. | **PASS** (second Play proof, after the `970bd20` `Right Shoulder.C0` fix) - one click ran strikes 1 to 3 with contacts logged, the arm raised at each contact, pickaxe in hand, no trail. Frames are in `captures/r6-accept/frames-fix/` and the clip is `swing-fix.mp4` (reported; not present in this workspace). |
+| 8 | No yellow trail or aura | No yellow swing trail, no `SwingTrail` part, no `HG_Slash` ribbon and no bright pickaxe aura or glow appear during or after a swing, after a respawn or after an unequip/re-equip. | **PASS** - no trail and no aura. Also no trail in the row 7 second Play proof. |
+| 9 | Pickaxe stays in the right hand | The pickaxe stays gripped in the R6 right arm (`Right Arm`) through idle, walk, sprint and swing; it never drops, floats or jumps to the left hand or back. | **OPEN** - not marked passed by this proof; the pickaxe was in hand during the row 7 second Play proof, but the full right-hand hold through idle, walk, sprint and swing was not separately proven. |
+| 10 | Swing works after a respawn | After one death and respawn, and after an unequip/re-equip, the next single click still plays the full three-hit swing 1 -> 2 -> 3 with the pickaxe in the right hand; no missing arm motion, no yellow trail and no aura. | **OPEN** - not marked passed; the look matched after respawn, but the swing after respawn and after unequip/re-equip is still not shown. |
+
+Second Play proof (2026-12-16): row 7 PASS after the `970bd20` `Right Shoulder.C0` fix - one click ran
+strikes 1 to 3 with contacts logged, arm raised at each contact, pickaxe in hand, no trail; frames in
+`captures/r6-accept/frames-fix/` and clip `swing-fix.mp4` (reported; not present in this workspace).
+Movement re-measured PASS: sprint lean 31.6 mean / 32 peak, hips +-6, torso +-10, stride separation
+walk 3.48 and sprint 3.83, real walk speed 17.0 and sprint 26.1. Six rows pass in Play (1, 2, 5, 6, 7
+and 8); rows 3, 4, 9 and 10 remain open; milestone not accepted until all 10 pass in one real Play
+session with a respawn. Proof saved at `captures/r6-accept/proof-fix.md` and `proof-fix.json`.
+Two stale tests (`test_r6_audit_round3`, `test_first_two_minutes_audit`) are build-chat work to fix.
 
 Dressing note: no fake hair, collar or painted-colour objects existed in the place copy, so the
 mashup on the owner's screen must have come from the build script that ran before `5f83ead`. The
@@ -401,8 +411,9 @@ Studio/Team Create window or version history/backup of that old script.
 
 Rounds 4 to 12 landed at 04:08 to 05:20 UTC (`0c107c6`, `4dc0e64`, `9516ca8`, `b532360`, `f52a938`,
 `ae6dc65`, `58a4cea`, `c0b5389`, `549f006`) and the PC Play swing fix `970bd20` landed at 04:32 UTC;
-all are verified in `docs/R6-REBUILD-AUDIT-20.md`. Row 7 stays fail and open until a new Play proof.
-No R6 audit round 13 has landed; rounds 13 to 20 are recorded as they land.
+all are verified in `docs/R6-REBUILD-AUDIT-20.md`. Row 7 is now PASS in the second Play proof; rows
+3, 4, 9 and 10 remain open. The two stale tests (`test_r6_audit_round3`, `test_first_two_minutes_audit`)
+are build-chat work to fix. No R6 audit round 13 has landed; rounds 13 to 20 are recorded as they land.
 
 ### Play proof protocol (2026-12-16 04:14 UTC)
 
