@@ -6,9 +6,9 @@ Sweep on 2026-12-15 of tracked files. Ignored: `captures/`, `extracted/`, and th
 `projects/hidden-gems` project. Searched for `TODO`, `FIXME`, `HACK`, `XXX`, `PARKED`,
 `DISABLED = true`, flags set false with a comment, and comments that say a pass, button or
 module was skipped, not built or not wired. Intentional runtime skips and guard tests are not
-loose ends. Counts after the MAP-AUDIT-20 final QC (2026-12-16 01:30 UTC): **Master 4 open**,
-**Boofy 6 open**, **build chat 10 open**, **repo desk 0 open and 8 closed**. Total **20 open, 8
-closed**.
+loose ends. Counts after the R6-only follow-up (2026-12-16 02:15 UTC): **Master 4 open**,
+**Boofy 6 open**, **build chat 10 open** (2 closed by MAP-AUDIT-20), **repo desk 0 open and 9
+closed**. Total **20 open, 11 closed**.
 
 ## Master (4 open - shortest list)
 

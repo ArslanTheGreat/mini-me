@@ -174,9 +174,16 @@ crouch and prone show. R6 is the only player rig.
   own look. `test_r6_only_rig.py` guards the removal and `test_blocky_body.py` guards the swap;
   focused run 61 tests pass and `test_all_luau_parse` reads 140 files with 0 syntax errors. No
   Studio or Play proof of the swap exists here yet.
+- **Landed at `373db14` (repo-desk check, 2026-12-16 02:15 UTC):** static check confirms no R15
+  path or joint name remains in `StancePoseRunner`, `StancePose`, `PickaxeSwing` or `PickaxeClip`;
+  `BlockyBody.swap` converts a loaded R15 body to stock R6 with `GetAppliedDescription` and
+  `CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)` and never writes face, body
+  or `HipHeight`; 154 focused tests across rig, body, stance, swing, clip and movement pass;
+  `test_all_luau_parse` reads 140 files with 0 syntax errors; README and the feed read 1513 and
+  `maintain.py --check --tests 1513` passes.
 - **Contract rows:** `docs/CONTROLS.md` records R6-only crouch, prone and swing. `docs/PLACE-CONTRACT.md`
-  still names five R15 locomotion clips; that row stays locked until the build side says whether
-  those clips stay for NPCs or leave the player.
+  names the five Ninja-pack `locomotion-clips` as animation ids unchanged by this R6-only pass; that
+  row stays locked until a Play check shows how they read on R6.
 - **Count:** full suite at 01:48 UTC ran **1513 tests** (`FAILED (failures=22, skipped=4)`); README
   and the feed read 1513.
 

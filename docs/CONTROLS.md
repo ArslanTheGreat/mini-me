@@ -33,7 +33,7 @@ Spec only. No game code. Phone-first: every move works with one thumb at a time.
   and rejects any non-R6 rig.
 - **R6-only swing:** `PickaxeSwing` writes the R6 `Right Shoulder` Motor6D in the render step;
   the owner's Play report confirms the swing shows. The R15 route from `5553469` is removed;
-  `BlockyBody` swaps any loaded R15 body to stock R6 with the player's own look before play.
+  `BlockyBody` swaps any loaded R15 body to stock R6 with the player's own look before play; landed at `373db14`.
 - **Final QC (round 20, `6dc44bf3`):** no key changed after round 3. PhotoHelper now exposes
   `_G.HG_SHOT` and `_G.HG_CAM_RELEASE`; it adds no on-screen button. The only failing UI contract
   row is the read-only `HudButtons` 11 px font.

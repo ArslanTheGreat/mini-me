@@ -182,18 +182,22 @@ this file does not copy them. This side does not edit `src`: the build side owns
 - The R6-only Play proof record: the owner's Play report (rig R6, look matches, swing and
   crouch/prone show) is in `docs/MAP-AUDIT-20.md`, `docs/CONTROLS.md`, `docs/PLACE-CONTRACT.md`,
   `docs/day/2026-12-16.md` and the feed; the count mirror reads 1513 and `maintain.py --check`
-  passes; `BOARD-BOOFY.md` answers Boofy. The build chat's R6-only commit is not on `origin/main`
-  yet, so the R15 removal and `BlockyBody` swap are Play-reported, not statically verified here.
-  No game code and none of Boofy's 13 read-only files touched.
+  passes; `BOARD-BOOFY.md` answers Boofy. The build chat's R6-only commit landed at `373db14` and
+  the next entry records its static check. No game code and none of Boofy's 13 read-only files
+  touched.
+- The MAP-AUDIT-20 follow-up for the landed R6-only round `373db14`: verified no R15 path remains
+  in `StancePoseRunner`, `StancePose`, `PickaxeSwing` or `PickaxeClip`; verified `BlockyBody.swap`
+  converts a loaded R15 body to stock R6 with the player's own look; corrected the place contract,
+  controls, day page, feed and loose-ends counts; 154 focused tests pass; count mirror reads 1513
+  and `maintain.py --check --tests 1513` passes. No game code.
 
 ## NOW
 
-MAP-AUDIT-20 follow-up: the R6-only build commit is not on `origin/main` yet; check the R15 removal, `BlockyBody` swap, contract rows and count mirror when it lands. No game code.
+No repo-desk job is in progress after the MAP-AUDIT-20 follow-up for the landed R6-only round `373db14` closed on 2026-12-16 02:15 UTC. NEXT is empty; the next landed build-chat round adds its follow-up again.
 
 ## NEXT
 
-1. **MAP-AUDIT-20 follow-up**: record the next landed build-chat round and keep the final QC
-   record, count mirror, contracts and loose-ends list true. No game code.
+No item is queued. The build chat's next landed round adds its MAP-AUDIT-20 follow-up here.
 
 ## PARKED - chibis, then the mine (owner's word)
 

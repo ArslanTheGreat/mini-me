@@ -8,7 +8,7 @@
   "features": [
     {
       "title": "R6-only player body, pickaxe swing and stance pose",
-      "detail": "The local chat Play proof: the avatar loads as stock R6 with the player's own look, the left-click swing shows and C crouch/prone show. BlockyBody keeps the R6-only swap: it removes the black starter rig, leaves a stock R6 body alone, and if the place still loads an R15 body it reads the applied HumanoidDescription, builds a stock R6 model with the same player look, keeps the root CFrame and replaces the old body. The R15 routes were removed from StancePoseRunner, StancePose, PickaxeSwing and the clip sampling: the swing writes Right Shoulder on R6 in the render step with HG_SwingRig R6, the stance poses R6 RootJoint/hips and restores every C0 exactly with HG_StancePoseRig R6. test_r6_only_rig.py and test_blocky_body.py guard the R6-only route and the BlockyBody swap; focused run 61 tests pass and test_all_luau_parse reads 140 files with 0 syntax errors. No Studio or Play proof exists here: the swap is static/test proof only until the local chat reads it in Play."
+      "detail": "The local chat Play proof: the avatar loads as stock R6 with the player's own look, the left-click swing shows and C crouch/prone show. BlockyBody keeps the R6-only swap: it removes the black starter rig, leaves a stock R6 body alone, and if the place still loads an R15 body it reads the applied HumanoidDescription, builds a stock R6 model with the same player look, keeps the root CFrame and replaces the old body. The R15 routes were removed from StancePoseRunner, StancePose, PickaxeSwing and the clip sampling: the swing writes Right Shoulder on R6 in the render step with HG_SwingRig R6, the stance poses R6 RootJoint/hips and restores every C0 exactly with HG_StancePoseRig R6. test_r6_only_rig.py and test_blocky_body.py guard the R6-only route and the BlockyBody swap; focused run 61 tests pass and test_all_luau_parse reads 140 files with 0 syntax errors. The R6-only round landed at 373db14; the repo-desk static check confirms no R15 path remains in the stance, swing or clip sampling, BlockyBody swaps a loaded R15 body to stock R6 with the player's own look, and 154 focused tests pass. No Studio or Play proof exists here: the swap is static/test proof only until the local chat reads it in Play."
     },
     {
       "title": "MAP-AUDIT-20 final QC: 20 rounds closed on our scripts",
@@ -905,7 +905,7 @@
     "Pass 135: two players at once were not observed (this VM runs one). They cannot differ because Lighting is one server object with no client writers left, but a second client was not seen."
   ],
   "source_hash": "2a174891a03bb47ed8a74383055bf7c2f9f4436fa91e5740556596587b04feac",
-  "content_hash": "0d875aa99f804d80babe378f859a76497625c21ccb3c9fba2be52a9759298b38",
+  "content_hash": "19bace46a2849af5e8fa01c5f73d267a6b8e9644fc58983c2013564b4913feeb",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ]
