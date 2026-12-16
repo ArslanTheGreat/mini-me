@@ -744,3 +744,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 21:56 UTC - Map pass 5 round 15: CuttingHouse keeps cores safe on refused cuts
 
 - **Map pass 5 round 15 (21:56 UTC):** cut now peeks at the top core, checks rateFor and numeric sanity before takeCores, and on a refused Wallet add restores the core straight into Mining.cores(player), saves, pushes and keeps the core-safe toast. Only server/CuttingHouse.luau changed. Proof: `test_map_pass5_round15` 3 pass; no Studio Play frame yet.
+
+## 21:57 UTC - Map pass 5 round 16: WalletLogic.spend rejects bad costs before flooring
+
+- **Map pass 5 round 16 (21:57 UTC):** spend now rejects non-number, NaN, infinite and non-positive amounts before flooring, leaving balances unchanged; valid spends still floor and refuse overdraw. Only shared/WalletLogic.luau changed. Proof: `test_map_pass5_round16` 3 pass; no Studio Play frame yet.

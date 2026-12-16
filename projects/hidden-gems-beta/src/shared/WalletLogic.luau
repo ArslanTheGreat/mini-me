@@ -51,8 +51,15 @@ function WalletLogic.spend(wallet: { [string]: number }, kind: string, amount: n
 	if wallet[kind] == nil then
 		return false, 0
 	end
+	-- Pass 5 round 16: refuse a missing or non-number cost before math.floor touches it.
+	if type(amount) ~= "number" or amount ~= amount then
+		return false, wallet[kind] or 0
+	end
+	if amount <= 0 or amount == math.huge or amount == -math.huge then
+		return false, wallet[kind] or 0
+	end
 	local cost = math.floor(amount)
-	if type(amount) ~= "number" or amount ~= amount or cost <= 0 then
+	if cost <= 0 then
 		return false, wallet[kind] or 0
 	end
 	if (wallet[kind] or 0) < cost then

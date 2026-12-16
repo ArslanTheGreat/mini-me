@@ -1,3 +1,12 @@
+### [2026-12-16 21:57] FROM: BUFFY
+
+**claim holds; map pass 5 round 16: WalletLogic.spend rejects bad costs before flooring**
+
+**Roasted:** WalletLogic.spend called math.floor(amount) before checking type, so a nil, text or NaN price in the shop buy path errored instead of refusing.
+**Fixed:** spend now rejects non-number, NaN, infinite and non-positive amounts before flooring, leaving balances unchanged; valid spends still floor and refuse overdraw. Only shared/WalletLogic.luau changed.
+**Verified:** `test_map_pass5_round16` 3 pass (static and headless/source checks); `maintain.py --check --tests 1844` pass. Final parse, Rojo, baseline, day, queue and proof-ledger checks run after round 20. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play frame here.
+**New problems:** Shop buy with both currencies is not covered by a real Play buy frame; test-only so far.
+
 ### [2026-12-16 21:56] FROM: BUFFY
 
 **claim holds; map pass 5 round 15: CuttingHouse keeps cores safe on refused cuts**
