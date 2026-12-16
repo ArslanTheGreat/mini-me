@@ -1,0 +1,60 @@
+{
+ "proof": "blocky-look",
+ "tested_commit": "02d0d2f",
+ "date_utc": "2026-12-16T06:44:25Z",
+ "change": "Blocky look on stock R6 (catalog Shirt 4047884046 and Pants 398633812) with upright grip and one-hit-per-click three-swing pattern",
+ "frames": [
+  "01-standing-still.jpg",
+  "02-walk.jpg",
+  "03-contact-1.jpg",
+  "04-contact-2.jpg",
+  "05-contact-3.jpg"
+ ],
+ "contacts": [
+  {
+   "stage": 1,
+   "frame": 7,
+   "rel_seconds": 6.889,
+   "frame_file": "03-contact-1.jpg",
+   "swing": "straight down",
+   "video_time_s": 1.707197
+  },
+  {
+   "stage": 2,
+   "frame": 7,
+   "rel_seconds": 7.819,
+   "frame_file": "04-contact-2.jpg",
+   "swing": "left diagonal",
+   "video_time_s": 2.637082
+  },
+  {
+   "stage": 3,
+   "frame": 7,
+   "rel_seconds": 8.701,
+   "frame_file": "05-contact-3.jpg",
+   "swing": "right diagonal",
+   "video_time_s": 3.519166
+  }
+ ],
+ "saw": [
+  "Stock R6 body: RigType R6, 7 parts at 2x2x1 (head, torso, root) and 1x2x1 (both arms and legs), no extra base parts.",
+  "Applied description Shirt 4047884046 (Guitar Tee with Black Jacket) and Pants 398633812 (Black Jeans with White Shoes); own head and hair with real accessories Hat1 and light_fae.",
+  "Clothes show on the arms and legs: dark jacket sleeves on both arms, black jeans on both legs, white shoes.",
+  "Walk frame shows both legs below the torso and the pickaxe upright in the right fist.",
+  "Click 1 during the walk and clicks 2 and 3 inside the pattern window made contacts at 6.889 s, 7.819 s and 8.701 s; each contact reported frame 7 and stage 1, 2, 3.",
+  "Pickaxe stayed in the right fist (HGGrip Part0 Right Arm, Part1 Handle) in all frames.",
+  "Character stayed upright: Humanoid state Running only, health 100, PlatformStand false, root upY 1.00, body joints unchanged, 0 IKControls, RAGDOLL=false, MAXIK=0.",
+  "Play console had 0 errors. Studio returned to Edit. No save and no publish."
+ ],
+ "did_not_see": [
+  "No flailing leg.",
+  "No ragdoll or fallen character.",
+  "No IKControl or foot-planting start.",
+  "No script errors in Play.",
+  "No save or publish."
+ ],
+ "play_passes": 3,
+ "timeouts": 0,
+ "result": "pass",
+ "notes": "Three Play starts were used while fixing capture timing; the saved frames come from the final complete pass. One hit per click in origin/main: click 1 was while walking, then clicks 2 and 3 inside the pattern window. Frames 03-05 are real frames from the Play video extracted at the logged contact times using a sync marker."
+}
