@@ -174,7 +174,7 @@ local function caption(parent, y, text)
 	t.Position = UDim2.fromOffset(2, y)
 	t.Size = UDim2.new(1, -4, 0, 16)
 	t.Font = Enum.Font.BuilderSansBold
-	t.TextSize = 11
+	t.TextSize = 12
 	t.TextColor3 = Color3.fromRGB(186, 146, 84)
 	t.TextXAlignment = Enum.TextXAlignment.Left
 	t.TextYAlignment = Enum.TextYAlignment.Center
@@ -412,7 +412,7 @@ local function gemkinRow(parent, y, entry, onTap)
 	note.Position = UDim2.fromOffset(54, 26)
 	note.Size = UDim2.new(1, -62, 0, 16)
 	note.Font = Enum.Font.BuilderSans
-	note.TextSize = 11
+	note.TextSize = 12
 	note.TextXAlignment = Enum.TextXAlignment.Left
 	note.TextTruncate = Enum.TextTruncate.AtEnd
 	note.TextColor3 = Color3.fromRGB(214, 201, 176)
@@ -595,7 +595,7 @@ drawGemProfile = function(id, entry)
 		t.Position = UDim2.fromOffset(0, y)
 		t.Size = UDim2.new(1, -8, 0, 28)
 		t.Font = Enum.Font.BuilderSans
-		t.TextSize = 11
+		t.TextSize = 12
 		t.TextScaled = false
 		t.TextWrapped = true
 		t.TextXAlignment = Enum.TextXAlignment.Left
