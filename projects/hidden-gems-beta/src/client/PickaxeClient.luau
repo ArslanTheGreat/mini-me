@@ -152,6 +152,8 @@ end
 -- Do not flash "No pickaxe equipped" in the gap between spawn and that hand-back; recheck after the
 -- settle window so a pickaxe that is really missing still shows the warning.
 local noticeMutedUntil = 0
+-- Pass 1 round 10: mute the first-load warning until the server hand-back window passes.
+noticeMutedUntil = os.clock() + 1.0
 
 local function refresh()
 	local char = player.Character

@@ -77,6 +77,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 1 round 10** - Mute first-load no-pickaxe notice until hand-back window passes. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round10.py`. Proof: `captures/pickaxe-audit-pass1/round-10/`.
+
 - **Pass 1 round 09** - PickaxeClient delayed CharacterAdded ignores stale character. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round09.py`. Proof: `captures/pickaxe-audit-pass1/round-09/`.
 
 - **Pass 1 round 08** - PickaxeClient uses Pickaxe.fit to refresh grip after scaling. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round08.py`. Proof: `captures/pickaxe-audit-pass1/round-08/`.
