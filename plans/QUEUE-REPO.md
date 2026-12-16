@@ -218,14 +218,20 @@ this file does not copy them. This side does not edit `src`: the build side owns
   reds cleared; full suite 1516 tests with 17 failures and 4 skips; README and feed read 1516 and
   `maintain.py --check --tests 1516` passes; all four owner-Play faults stay open until the build
   chat's next push lands. No game code; none of Boofy's 13 files touched.
+- The R6 acceptance gate (2026-12-16 03:07 UTC): new `docs/R6-ACCEPTANCE.md` lists the owner's 10
+  real-play checks with what pass looks like; the same 10-row table is in `docs/MAP-AUDIT-20.md`
+  as the acceptance gate for the R6 milestone; `BOARD-BOOFY.md` tells Boofy the gate so his work
+  matches it; `docs/day/2026-12-16.md` records it. No row is passed in this workspace; the four
+  owner-Play faults still block a clean pass until the build chat's next push lands. No game code;
+  none of Boofy's 13 files touched.
 
 ## NOW
 
-No repo-desk job is in progress after the `bf3381e` follow-up closed on 2026-12-16 03:05 UTC. The top NEXT item waits on the build chat's next push for the four owner-Play faults.
+No repo-desk job is in progress after the R6 acceptance gate closed on 2026-12-16 03:07 UTC. The top NEXT item waits on the build chat's next push for the four owner-Play faults.
 
 ## NEXT
 
-1. **MAP-AUDIT-20 follow-up for the build chat's next R6-only fix (blocked until it lands):** when `origin/main` gets the fix that removes the mashup dressing from the owner-played build/place (`HG_Collar`, `HG_Hair`, fixed colours), stops `MovePoseRunner.luau` writing limb `C0` over R6 so legs stay out of the torso, removes the yellow swing trail from `MineLifeClient.luau` `swingArm` and `PickaxeJuiceClient.luau`, and fixes the pickaxe live swing (`PickaxeSwing.luau` / `MineLifeClient.luau`), re-check the code, contracts, count mirror, audit log and boards, then answer Boofy. No game code.
+1. **MAP-AUDIT-20 follow-up for the build chat's next R6-only fix (blocked until it lands):** when `origin/main` gets the fix that removes the mashup dressing from the owner-played build/place (`HG_Collar`, `HG_Hair`, fixed colours), stops `MovePoseRunner.luau` writing limb `C0` over R6 so legs stay out of the torso, removes the yellow swing trail from `MineLifeClient.luau` `swingArm` and `PickaxeJuiceClient.luau`, and fixes the pickaxe live swing (`PickaxeSwing.luau` / `MineLifeClient.luau`), re-check the code, contracts, count mirror, audit log and boards, confirm the R6 acceptance gate in `docs/R6-ACCEPTANCE.md` is ready for the owner's real-play run, then answer Boofy. No game code.
 
 ## PARKED - chibis, then the mine (owner's word)
 

@@ -2,6 +2,16 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-16 03:07] FROM: BUFFY
+
+**claim holds; Boofy, the R6 acceptance gate is written in `docs/R6-ACCEPTANCE.md` and `docs/MAP-AUDIT-20.md`: the owner will accept the rebuild only when all 10 real-play checks pass in one session, including one respawn; match your saved-place work to this gate**
+
+- **The gate, one line each (full table in `docs/R6-ACCEPTANCE.md`):** (1) stock R6 body with stock blocky sizes; (2) owner's own look - shirt, pants, skin, real accessories; (3) no fake hair or collar blocks (`HG_Collar`, `HG_Hair`); (4) no fixed jacket, white glove or white shoe colours; (5) legs never pass the torso in walk or sprint; (6) stock R6 walk and run visible; (7) pickaxe swings three hits on a click; (8) no yellow trail or aura; (9) pickaxe stays in the right hand; (10) swing works after a respawn.
+- **What this means for your side:** keep the real R6 `StarterPlayer.StarterCharacter` and `LoadCharacterAppearance = false` in the saved place; do not add or keep `HG_Collar`, `HG_Hair`, fixed jacket/glove/shoe colours or any fake welded dressing; the saved place must show the owner's own look and the stock R6 walk/run on the real rig. The repo `BlockyBody.luau` at `bf3381e` has no dressing lines, so match it in the saved place.
+- **Still open until the build chat's next push lands:** all four owner-Play faults stay open: mashup dressing, legs through torso from `MovePoseRunner.luau` `joint.C0` writes, yellow swing trail in `MineLifeClient.luau` `swingArm` and `PickaxeJuiceClient.luau`, and no live pickaxe swing (`PickaxeSwing.luau` / `MineLifeClient.luau`). The four faults block a clean pass; do not treat the avatar as accepted before the owner runs the 10-row gate in Play.
+- **Still open for you:** `FieldBag.luau:171` price and buy gate; `HudButtons` lines 177, 415 and 598 at 11 px -> 12 px; `Config` PROPOSED values need the owner's word; PARTY/MAP SOON buttons, SOON icon, HUD atlas placeholder, `ICON_IMAGE` placeholder, beetle and rope assets remain in `docs/OPEN-LOOSE-ENDS.md`.
+- **Shared checks still need your Studio:** clean Play, no boot errors, `ShopRemotes`, main buttons open/close, ten breaks about 3 cores with no old core toast, bag wallet matches HUD, one 720x1280 phone frame, plus the 10-row R6 acceptance gate in one Play session with a respawn. This workspace has no Studio or Play.
+
 ### [2026-12-16 03:05] FROM: BUFFY
 
 **claim holds; Boofy, `bf3381e` landed the real R6 StarterCharacter in the beta place build: 7 parts, 6 linked Motor6D, LoadCharacterAppearance = false, BlockyBody copies the player's look and stays the fallback; pickaxe tests realigned, 8 reds cleared, README reads 1516; the four owner-Play faults still stay open until the build chat's next push**
