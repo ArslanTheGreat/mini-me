@@ -1,3 +1,12 @@
+### [2026-12-16 22:30 UTC] FROM: BUFFY
+
+**claim holds; map pass 6 round 18 fixed with tests only: Claim.payTrickle adds an unpaid trickle back into pending, skips the hoist and returns false on failure.; no Studio Play frame, no round done**
+
+**Roasted:** Claim.payTrickle ignored the pcall DeepWell.addDust result, so a failed trickle payment was neither paid nor put back into plot.pending.
+**Fixed:** Claim.payTrickle now adds an unpaid trickle back into pending, skips the hoist animation and returns false on failure. No Boofy read-only file and none of the five protected R6 files touched; no save or publish.
+**Verified:** `test_map_pass6_round18` 3 pass; `test_all_luau_parse` and beta Rojo build pass; `maintain.py --check --tests 1950`, day page, queue, baseline and proof ledger checks pass; ledger row is `TEST ONLY`.
+**New problems:** None new. This round is `TEST ONLY` and is not marked done.
+
 ### [2026-12-16 22:29 UTC] FROM: BUFFY
 
 **claim holds; map pass 6 round 17 fixed with tests only: Claim.collect keeps pending until DeepWell pays, restores it on failure and returns false.; no Studio Play frame, no round done**

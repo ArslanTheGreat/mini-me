@@ -53,3 +53,4 @@
 | 15 | FIXED test-only: Guidance.payDaily now returns while no DeepWell exists and marks a slot paid only after a successful Shards add; a failed add retries on the next tick. | `test_map_pass6_round15` 3 pass; no Studio Play frame. |
 | 16 | FIXED test-only: Guidance.sweepCheck now reads every seam from Shared.Seams.all excluding Pocket, deduplicates by model and keeps the direct BETA_Nodes fallback when Seams is absent. | `test_map_pass6_round16` 3 pass; no Studio Play frame. |
 | 17 | FIXED test-only: Claim.collect keeps pending until DeepWell pays, clears it on success, and restores it and returns false on failure; added a tiny headless test hook Claim._testAttachPlot. | `test_map_pass6_round17` 3 pass; no Studio Play frame. |
+| 18 | FIXED test-only: Claim.payTrickle now adds an unpaid trickle back into pending, skips the hoist animation and returns false on failure. | `test_map_pass6_round18` 3 pass; no Studio Play frame. |
