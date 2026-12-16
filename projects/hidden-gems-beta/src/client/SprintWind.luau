@@ -76,6 +76,8 @@ SprintWind.CONFIG = {
 local CONFIG = SprintWind.CONFIG
 
 local host = nil
+local followConn = nil
+local galeTimerAt = 0
 local emitters = {}
 local sound = nil
 local owner = nil
@@ -154,6 +156,10 @@ local function setGaleRate(on: boolean)
 end
 
 local function clearHost()
+	if followConn then
+		followConn:Disconnect()
+		followConn = nil
+	end
 	if host then
 		host:Destroy()
 	end
@@ -271,6 +277,20 @@ local function follow()
 	end
 end
 
+-- Pass 170: the follow loop runs only while a burst or gale is on; nothing ticks when the wind is idle.
+local function startFollow()
+	if not followConn then
+		followConn = RunService.Heartbeat:Connect(follow)
+	end
+end
+
+local function stopFollow()
+	if followConn then
+		followConn:Disconnect()
+		followConn = nil
+	end
+end
+
 local function startBurst()
 	local character = player.Character
 	if not (host and host.Parent == character) then
@@ -296,11 +316,13 @@ local function startBurst()
 		sound:Play()
 		soundPlays += 1
 	end
+	startFollow()
 	publish()
 end
 
 local function stopBurst()
 	active = false
+	stopFollow()
 	lastLife = os.clock() - startedAt
 	if host and host.Parent then
 		host:SetAttribute("Active", false)
@@ -312,7 +334,7 @@ local function stopBurst()
 	publish()
 end
 
-RunService.Heartbeat:Connect(function()
+local function evaluate()
 	local character = player.Character
 	if not character then
 		if active then
@@ -340,7 +362,13 @@ RunService.Heartbeat:Connect(function()
 			setGaleRate(true)
 			publish()
 		end
+		-- Gale can end when the timestamp passes or when GaleWind clears its attribute; cover both.
+		if galeUntil ~= galeTimerAt then
+			galeTimerAt = galeUntil
+			task.delay(math.max(0.05, galeUntil - now + 0.05), evaluate)
+		end
 	else
+		galeTimerAt = 0
 		if galeActive then
 			galeActive = false
 			setGaleRate(false)
@@ -356,7 +384,14 @@ RunService.Heartbeat:Connect(function()
 			stopBurst()
 		end
 	end
-end)
+end
+
+-- Pass 170: no permanent Heartbeat. The wind reacts to the three player attributes PlayerMoves and GaleWind
+-- write, plus character changes, and the follow loop is connected only while the wind is on.
+player:GetAttributeChangedSignal("HG_SprintBurst"):Connect(evaluate)
+player:GetAttributeChangedSignal("HG_GaleUntil"):Connect(evaluate)
+player:GetAttributeChangedSignal("HG_GaleVisualUntil"):Connect(evaluate)
+player.CharacterAdded:Connect(evaluate)
 
 player.CharacterRemoving:Connect(function(character)
 	if owner == character then
@@ -367,6 +402,7 @@ player.CharacterRemoving:Connect(function(character)
 end)
 
 publish()
+evaluate()
 print(string.format("[SprintWind] on: 1 part, %d attachments, %d emitters, 1 sound, 0 GUI | %d rings x %d points, %d streaks (26 side : 3 front : 3 back), sides %.0f..%.0f studs/s %.2f..%.2f s bright white, front/back %.0f..%.0f studs/s %.2f..%.2f s, spread %.0f",
 	#CONFIG.rings * #CONFIG.points, #CONFIG.rings * #CONFIG.points, #CONFIG.rings, #CONFIG.points,
 	CONFIG.streaks, CONFIG.sideSpeedMin, CONFIG.sideSpeedMax, CONFIG.sideLifeMin, CONFIG.sideLifeMax,

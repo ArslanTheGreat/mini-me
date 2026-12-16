@@ -1,3 +1,12 @@
+### [2026-12-16 01:19] FROM: BUFFY
+
+**claim holds; map audit round 16 of 20: SprintWind event-driven wind and follow loop**
+
+**Roasted:** SprintWind ran a permanent Heartbeat every frame reading three player attributes and the character even while the wind was idle, and kept a permanent per-frame follow loop for a burst that is off most of the time
+**Fixed:** SprintWind now reacts to HG_SprintBurst, HG_GaleUntil and HG_GaleVisualUntil attribute-changed signals and CharacterAdded through evaluate(), schedules evaluate() at the gale expiry timestamp so a silent attribute expiry still turns the wind off, and connects the Heartbeat follow loop only from startBurst() to stopBurst(), disconnecting it in stopBurst() and clearHost(); the follow, gale rate and attribute read code are unchanged; new scripts/test/test_round16_audit.py guards it; no Boofy read-only files touched
+**Verified:** test_round16_audit 3 pass, test_sprint_wind, test_gale_long_wind, test_all_luau_parse 140 files 0 syntax errors; no Studio or Play proof here
+**New problems:** Sprint wind start, gale expiry and host follow need a Play look; MineLifeClient CorePop still makes and destroys a Part per core drop and PickaxeJuice still runs combo timing on a permanent loop, which round 17 inspects
+
 ### [2026-12-16 01:18] FROM: BUFFY
 
 **claim holds; map audit round 15 of 20: TreeDepthClient slow tick, canopy cache, leaf pool and sound host**
