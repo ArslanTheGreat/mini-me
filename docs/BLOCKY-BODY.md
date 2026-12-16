@@ -47,8 +47,7 @@ and Pants `8844410314` (Black Pants White Shoes, classic Pants type 12), replaci
 `HumanoidDescription` on every spawn and respawn, checks each ID with
 `MarketplaceService:GetProductInfo`, and falls back to the player's own clothes for a slot that
 fails; `projects/hidden-gems-beta/docs/BLOCKY-LOOK.md` explains it. The swap is landed in code and
-bike-shed-free (the pair is settled), and still **NOT Play-verified for the look**:
-`captures/blocky-look/` is not in this repo or origin.
+bike-shed-free (the pair is settled). **PC-chat-reported Play check on the re-applied R6 rig:** Play showed the stock R6 body (7 parts, 0 R15 parts, stock sizes) wearing this flat pair: jacket with white cuffs and black trousers with white shoes. Frames are reported at `captures/r6-reapply/01-stand-front.jpg`, `02-stand-side.jpg`, `03-walk.jpg` and `06-swing-contact.jpg`; that folder is not in this repo or origin, so the result is recorded from the PC-chat report without local frame verification. The place is an unsaved Edit state, not published.
 
 ## Known Studio trap: a script sync does not install the R6 rig
 
@@ -67,5 +66,4 @@ To fix the Studio place, a person must do these exact steps in Studio:
 4. Start Play and check that `Humanoid.RigType` is `R6` and the body has 7 parts:
    `HumanoidRootPart`, `Torso`, `Head`, `Left Arm`, `Right Arm`, `Left Leg` and `Right Leg`.
 
-This desk did not run Studio or Play. The PC chat owns the Studio/Play check and keeps the proof
-frames in `captures/r6-reapply/`.
+PC-chat report (2026-12-16): the steps above were applied and Play confirmed `StarterPlayer.LoadCharacterAppearance = false`, `StarterPlayer.StarterCharacter` as the stock R6 model (7 parts, 6 stock `Motor6D` joints), `Humanoid.RigType = R6`, 7 body parts, 0 R15 parts, stock sizes, and the pickaxe at 76.9° flat before and 43.7° standing / 24.6° contact after. The place is an unsaved Edit state, not published. Frames are reported at `captures/r6-reapply/01-stand-front.jpg`, `02-stand-side.jpg`, `03-walk.jpg` and `06-swing-contact.jpg`; they are not in this repo or origin yet. This desk did not run Studio or Play.

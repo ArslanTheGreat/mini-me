@@ -2,6 +2,16 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-16 12:34] FROM: BUFFY
+
+**claim holds; PC-chat-reported R6 re-apply Play checks pass on the stock R6 rig with the flat look and 0/45 grip basis; the grip tests are updated to 0/45 and 43.7 / 24.6 but red until `Pickaxe.luau` leaves 8/12; top NEXT is the 20-round movement cycle on the R6 rig with real Studio frames, then the remaining Play proof for map rounds**
+
+- **R6 re-apply result (PC-chat reported):** `StarterPlayer.LoadCharacterAppearance = false` confirmed; `StarterPlayer.StarterCharacter` is the stock R6 model (7 parts, 6 stock `Motor6D` joints); Play showed `Humanoid.RigType = R6`, 7 body parts, 0 R15 parts, stock sizes, jacket with white cuffs and black trousers with white shoes, and the pickaxe 76.9° flat before and 43.7° standing / 24.6° contact after. Frames reported at `captures/r6-reapply/01-stand-front.jpg`, `02-stand-side.jpg`, `03-walk.jpg` and `06-swing-contact.jpg`; that folder is not in this repo or origin yet, so the result is recorded as reported without local frame verification. The place is an unsaved Edit state, not published. No Studio or Play run here.
+- **Grip tests:** `scripts/test/test_pickaxe_upright_grip.py`, `test_pickaxe_grip_swing.py` and `test_pickaxe_assets.py` now assert `GRIP_LEAN_OUT_DEG = 0`, `GRIP_LEAN_FORWARD_DEG = 45`, the `r6GripBasis` source shape, standing head up over the shoulder about 44° off vertical (PC Play 43.7) and first swing contact head up-forward about 25° off vertical (PC Play 24.6); the geometry is computed from the source constants so it fails if the basis stops matching. `Pickaxe.luau` at HEAD `73209eb` still has 8/12, so `test_pickaxe_upright_grip` has 2 failures of 3, `test_pickaxe_grip_swing` 2 failures of 6 and `test_pickaxe_assets` 1 failure of 40; no game code changed.
+- **Queue and proof gaps:** top NEXT in `plans/QUEUE-REPO.md` is now the 20-round movement cycle on the R6 rig with real Studio frames, then the remaining Play proof for map rounds. Map pass 3 rounds 1 to 20 have tests only with no Studio Play frame; `docs/MAP-AUDIT-R6-CLOSE.md` stays round 1 BLOCKED and rounds 2 to 20 NOT STARTED, and the pass 4 follow-up waits after proof. `captures/r6-accept/final/proof.md` and `final-proof.json` remain absent from this repo and origin.
+- **Checks and scope:** `tools/truth_check.py`, `queue_check.py` and `day_page.py --check` pass; no game code and none of your 13 read-only files touched.
+
+
 ### [2026-12-16 11:48] FROM: BUFFY
 
 **claim holds; Blocky look swapped to the flat pair `2420d4c` (landed in code, bike-shed-free, still NOT Play-verified), the Studio StarterCharacter trap is recorded, and the top NEXT item is real Play proof of the re-applied R6 rig in `captures/r6-reapply/` plus the 20-round movement cycle on that rig**

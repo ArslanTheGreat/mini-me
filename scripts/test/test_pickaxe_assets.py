@@ -183,13 +183,14 @@ class SwingTest(unittest.TestCase):
         self.assertIn("Pickaxe.GRIP_FROM_CENTRE = 0.5 - (Pickaxe.GRIP_FROM_BUTT_M / Pickaxe.MESH_LENGTH_M)", self.pick)
         # pass 156: the placed MeshPart carries the wide head at -X, so the fist closes at +X (the butt)
         self.assertIn("CFrame.new(Pickaxe.GRIP_FROM_CENTRE * size.X, 0, 0)", self.pick)
-        # 5945e65: the grip basis is built from the R6 Right Arm frame with the measured lean.
+        # 5945e65: the grip basis is built from the R6 Right Arm frame; 0 out / 45 forward is the
+        # accepted bf3381e basis (PC Play reads the standing head at 43.7 degrees off vertical).
         self.assertIn("local function r6GripBasis(): CFrame", self.pick)
         self.assertIn("local c0 = CFrame.new(Pickaxe.gripOffset(hand)) * r6GripBasis()", self.pick)
         self.assertIn("local R6_ARM_SIZE = Vector3.new(1, 2, 1)", self.pick)
         self.assertIn("Pickaxe.R6_ARM_SIZE = R6_ARM_SIZE", self.pick)
-        self.assertIn("Pickaxe.GRIP_LEAN_OUT_DEG = 8", self.pick)
-        self.assertIn("Pickaxe.GRIP_LEAN_FORWARD_DEG = 12", self.pick)
+        self.assertIn("Pickaxe.GRIP_LEAN_OUT_DEG = 0", self.pick)
+        self.assertIn("Pickaxe.GRIP_LEAN_FORWARD_DEG = 45", self.pick)
         self.assertIn("return CFrame.fromMatrix(Vector3.zero, buttAxis, acrossAxis, tipsAxis)", self.pick)
         self.assertNotIn("HAND_TO_HANDLE", self.pick, "the old R15 hand frame must not return")
         self.assertNotIn("CFrame.new(-Pickaxe.GRIP_FROM_CENTRE * size.X, 0, 0)", self.pick,

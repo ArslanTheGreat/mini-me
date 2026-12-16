@@ -1,6 +1,7 @@
-"""Pins the upright R6 pickaxe grip: handle along the arm, head above the fist, slight out and forward lean.
+"""Pins the upright R6 pickaxe grip: handle along the arm with the accepted bf3381e basis (0 out, 45 forward).
 
-Source checks plus Python geometry only. No Studio or Play run exists in this workspace.
+Source checks plus Python geometry only. The PC Play report reads the standing head at 43.7 degrees off
+vertical; the source basis computes 45 degrees. No Studio or Play run exists in this workspace.
 """
 
 from __future__ import annotations
@@ -41,6 +42,8 @@ class UprightR6Grip(unittest.TestCase):
         self.assertEqual([1.0, 2.0, 1.0], [float(v) for v in arm.group(1).split(",")])
         self.assertIn("Pickaxe.R6_HAND_OFFSET = Vector3.new(0, -R6_ARM_SIZE.Y / 2 + Pickaxe.R6_HAND_INSET, 0)", self.code)
         self.assertIn("local function r6GripBasis(): CFrame", self.code)
+        self.assertIn("Pickaxe.GRIP_LEAN_OUT_DEG = 0", self.code)
+        self.assertIn("Pickaxe.GRIP_LEAN_FORWARD_DEG = 45", self.code)
         self.assertIn("local headAxis = Vector3.new(math.sin(out), math.cos(out) * math.cos(forward), -math.sin(forward)).Unit", self.code)
         self.assertIn("local buttAxis = -headAxis", self.code)
         self.assertIn("local tipsAxis = (Vector3.new(0, 0, 1) - headAxis * headAxis.Z).Unit", self.code)
@@ -51,19 +54,25 @@ class UprightR6Grip(unittest.TestCase):
             self.assertNotIn(old, self.code, old + " is the old R15 grip and must stay gone")
 
     def test_handle_is_upright_with_head_above_fist_and_butt_below(self) -> None:
-        out = math.radians(num(r"Pickaxe\.GRIP_LEAN_OUT_DEG = (\d+)", self.code, "out lean"))
-        fwd = math.radians(num(r"Pickaxe\.GRIP_LEAN_FORWARD_DEG = (\d+)", self.code, "forward lean"))
-        raw = (math.sin(out), math.cos(out) * math.cos(fwd), -math.sin(fwd))
+        out = num(r"Pickaxe\.GRIP_LEAN_OUT_DEG = (-?\d+)", self.code, "out lean")
+        fwd = num(r"Pickaxe\.GRIP_LEAN_FORWARD_DEG = (-?\d+)", self.code, "forward lean")
+        self.assertEqual(0.0, out, "the accepted bf3381e basis leans 0 degrees out")
+        self.assertEqual(45.0, fwd, "the accepted bf3381e basis leans 45 degrees forward")
+        out_rad = math.radians(out)
+        fwd_rad = math.radians(fwd)
+        raw = (math.sin(out_rad), math.cos(out_rad) * math.cos(fwd_rad), -math.sin(fwd_rad))
         length = math.sqrt(raw[0] ** 2 + raw[1] ** 2 + raw[2] ** 2)
         head = (raw[0] / length, raw[1] / length, raw[2] / length)
         butt = (-head[0], -head[1], -head[2])
         # The arm's local +Y is up, +X is out to the right, -Z is forward.
-        self.assertGreater(head[1], 0.95, "the head must stand above the fist along the arm's +Y")
-        self.assertLess(abs(head[0]), 0.25, "the out lean is slight")
-        self.assertGreater(head[0], 0.05, "the head leans slightly out (+X)")
-        self.assertLess(head[2], -0.05, "the head leans slightly forward (-Z)")
-        self.assertGreater(head[2], -0.35, "the forward lean is slight, not laid flat")
-        self.assertLess(butt[1], -0.95, "the butt of the handle sits below the hand")
+        off_vertical = math.degrees(math.acos(max(-1.0, min(1.0, head[1]))))
+        self.assertAlmostEqual(44.0, off_vertical, delta=2.0,
+                               msg="standing head is up over the shoulder about 44 degrees off vertical (PC Play 43.7)")
+        self.assertLess(abs(head[0]), 0.01, "the 0-degree out lean puts the head over the shoulder, not out to the side")
+        self.assertGreater(head[1], 0.65, "the head is up above the fist")
+        self.assertLess(head[2], -0.65, "the head sits forward (-Z) in front of the hand")
+        self.assertLess(butt[1], -0.65, "the butt of the handle sits below the hand")
+        self.assertGreater(butt[2], 0.65, "the butt sits back behind the grip")
         self.assertLess(abs(butt[1] + head[1]), 1e-9)
         self.assertLess(abs(butt[2] + head[2]), 1e-9)
         # Right-handed handle basis: butt x across = tips, and the tips stay horizontal fore-aft.
@@ -78,13 +87,13 @@ class UprightR6Grip(unittest.TestCase):
                  butt[0] * across[1] - butt[1] * across[0])
         for a, b in zip(cross, tips):
             self.assertAlmostEqual(b, a, places=6, msg="basis must stay right-handed and upright")
-        # Fist closes at +X near the butt; the head is ~2.9 studs up and the butt ~0.4 below.
+        # Fist closes at +X near the butt; the head is ~2.1 studs above and the butt ~0.3 below the fist.
         grip = 0.3833 * 3.3
         head_above = (grip + 1.65) * head[1]
         butt_below = (1.65 - grip) * -butt[1]
-        self.assertGreater(head_above, 2.5)
+        self.assertGreater(head_above, 1.9)
         self.assertGreater(butt_below, 0.2)
-        self.assertLess(butt_below, 0.6)
+        self.assertLess(butt_below, 0.4)
 
     def test_swing_uses_that_grip_with_three_strikes_contact_frame_7_and_no_trail(self) -> None:
         self.assertIn("PickaxeClip.sampleStrikeR6(state.swingStage or 1, state.elapsed)", self.swing)
