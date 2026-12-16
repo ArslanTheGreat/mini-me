@@ -8,8 +8,10 @@ One stock body for every player: Roblox's stock R6 blocky rig with the player's 
   parts at stock sizes (`HumanoidRootPart` 2x2x1, `Torso` 2x2x1, `Head` 2x1x1, arms and legs 1x2x1),
   with the linked R6 Motor6D joints and Humanoid RigType R6. Nothing in `src` resizes or repaints a
   player rig part.
-- **The player's own look only.** The body wears the player's `HumanoidDescription`: shirt, pants,
-  body colours and real accessories. `BlockyBody` copies that look with `Humanoid:ApplyDescription`.
+- **The player's own head, skin and accessories.** The body wears the player's
+  `HumanoidDescription`: the player's own head, skin tone and real accessories stay, while the
+  blocky look writes the shirt and pants on top. `BlockyBody` copies that look with
+  `Humanoid:ApplyDescription`.
 - **No mashup dressing.** No fixed `COLOURS` paint (jacket torso, blue trousers, white gloves or
   shoes), no `HG_Collar`, no `HG_Hair` model and no welded fake blocks. The repo copy had none; the
   guard now fails if any of that returns or if another `src` file paints or resizes a rig part.
@@ -38,11 +40,32 @@ The 10 real-play checks for the R6 milestone are in `docs/R6-ACCEPTANCE.md` and 
 parts) with `LoadCharacterAppearance = false`; the four owner-Play faults it left open are fixed in
 the repo as of 03:16 UTC.
 
-**Blocky look (2026-12-16, `b1c3e115`):** `src/shared/BlockyLook.luau` holds two public Roblox
-catalog classic clothing IDs, Shirt `4047884046` (Guitar Tee with Black Jacket, classic Shirt type
-11) and Pants `398633812` (Black Jeans with White Shoes, classic Pants type 12). `BlockyBody` now
-writes both onto the player's own `HumanoidDescription` on every spawn and respawn, checks each ID
-with `MarketplaceService:GetProductInfo`, and falls back to the player's own clothes for a slot
-that fails; `projects/hidden-gems-beta/docs/BLOCKY-LOOK.md` explains it. NOT Play-verified yet; the
-PC chat is doing a clean Studio sync and Play frames into `captures/blocky-look/` (not in this repo
-or origin yet).
+**Blocky look (2026-12-16, `2420d4c`):** `src/shared/BlockyLook.luau` now holds the flat public
+catalog pair: Shirt `122826810369690` (Basic Black Jacket with White T-Shirt, classic Shirt type 11)
+and Pants `8844410314` (Black Pants White Shoes, classic Pants type 12), replacing Shirt
+`4047884046` and Pants `398633812` (`b1c3e115`). `BlockyBody` writes both onto the player's own
+`HumanoidDescription` on every spawn and respawn, checks each ID with
+`MarketplaceService:GetProductInfo`, and falls back to the player's own clothes for a slot that
+fails; `projects/hidden-gems-beta/docs/BLOCKY-LOOK.md` explains it. The swap is landed in code and
+bike-shed-free (the pair is settled), and still **NOT Play-verified for the look**:
+`captures/blocky-look/` is not in this repo or origin.
+
+## Known Studio trap: a script sync does not install the R6 rig
+
+A script sync copies Luau scripts only. It does not install a Studio `StarterCharacter` model and
+does not set the `StarterPlayer.LoadCharacterAppearance = false` property. So the Studio place can
+keep spawning the owner's R15 avatar (Lego hands, sideways pickaxe) even though `bf3381e` shipped the
+stock R6 rig (`src/world/StarterCharacter.rbxmx`, 7 parts) and the R6 acceptance proof passed. Repo
+tests and scripts can be green while Studio still shows R15.
+
+To fix the Studio place, a person must do these exact steps in Studio:
+
+1. Put the R6 `StarterCharacter` from `projects/hidden-gems-beta/src/world/StarterCharacter.rbxmx`
+   under `StarterPlayer` (as `StarterPlayer.StarterCharacter`).
+2. Remove any old `StarterCharacter` under `StarterPlayer` first, so only the stock R6 one remains.
+3. Set `StarterPlayer.LoadCharacterAppearance = false` in the Properties window.
+4. Start Play and check that `Humanoid.RigType` is `R6` and the body has 7 parts:
+   `HumanoidRootPart`, `Torso`, `Head`, `Left Arm`, `Right Arm`, `Left Leg` and `Right Leg`.
+
+This desk did not run Studio or Play. The PC chat owns the Studio/Play check and keeps the proof
+frames in `captures/r6-reapply/`.

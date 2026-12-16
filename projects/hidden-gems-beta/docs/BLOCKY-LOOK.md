@@ -4,6 +4,14 @@ The player look is a **stock Roblox R6 blocky body** dressed with two **public R
 classic clothing** assets. No custom texture upload is needed. No fake body parts are welded on. No
 glove or shoe blocks are painted onto the body. No fake hair is added.
 
+**Status (2026-12-16, `2420d4c`):** landed in code and bike-shed-free: the flat public catalog pair
+below is the settled look, with no further asset choice open. The swap replaced the earlier pair
+Shirt `4047884046` and Pants `398633812` (`b1c3e115`) with these two IDs on the stock R6 body and
+kept the product-type check and the per-slot fallback. It is still **NOT Play-verified for the
+look**: `captures/blocky-look/` is not in this repo or origin, and the Studio place needs the R6
+`StarterCharacter` and `LoadCharacterAppearance = false` set by hand first (see the Studio trap in
+`docs/BLOCKY-BODY.md`).
+
 ## The two chosen assets
 
 | Garment | Catalog name | Asset ID | Type | What it gives the look |

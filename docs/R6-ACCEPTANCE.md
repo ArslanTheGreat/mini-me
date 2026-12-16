@@ -4,7 +4,7 @@ The exact checklist the owner uses in a real Play session for this rebuild (2026
 per check; the last column records the owner Play proofs of 2026-12-16. All ten rows now PASS in
 the final Play session. The PC chat re-pulled the frames at the exact contact times: the swing rows
 pass before a respawn, after a respawn and after a re-equip, with the arm raised at each contact.
-The R6 milestone is accepted from the PC chat's report. The proof file `captures/r6-accept/final/proof.md` is not in this repo and must be committed by the PC chat.
+The R6 milestone is accepted from the PC chat's report. The proof file `captures/r6-accept/final/proof.md` is not in this repo and must be committed by the PC chat; it is still absent from this repo and origin at the 2026-12-16 11:48 board check, so that gap stays open.
 
 **Design change after the final session (2026-12-16):** the pickaxe no longer plays a 3-hit combo on one
 click. One click plays one hit, and clicks repeat straight down, left diagonal, right diagonal, then
@@ -12,22 +12,26 @@ straight down again; the pattern resets after about 1 s with no click, on respaw
 and 10 are open for the next Play proof under this rule; the proof records below describe the older
 3-hit build.
 
-**Design change after the final session (blocky look, 2026-12-16 `b1c3e115`):** `src/shared/BlockyLook.luau`
-now holds two public Roblox catalog classic clothing items, Shirt `4047884046` (Guitar Tee with
-Black Jacket, classic Shirt type 11) and Pants `398633812` (Black Jeans with White Shoes, classic
-Pants type 12), and `src/server/BlockyBody.luau` puts them on the stock R6 body on every spawn and
-respawn, with a `MarketplaceService:GetProductInfo` product-type check and a per-slot fallback to
-the player's own clothes. `projects/hidden-gems-beta/docs/BLOCKY-LOOK.md` explains it. This look
-is NOT Play-verified yet; the PC chat is doing a clean Studio sync and Play frames into
-`captures/blocky-look/` (not in this repo or origin yet). Rows 2 and 4 describe the earlier
-owner's-own-look session and now wait on those frames; no new row is passed under the blocky look.
+**Design change after the final session (blocky look, 2026-12-16 `2420d4c`):** `src/shared/BlockyLook.luau`
+now holds the flat public Roblox catalog classic clothing pair, Shirt `122826810369690` (Basic
+Black Jacket with White T-Shirt, classic Shirt type 11) and Pants `8844410314` (Black Pants White
+Shoes, classic Pants type 12), replacing `4047884046` and `398633812` from `b1c3e115`;
+`src/server/BlockyBody.luau` puts them on the stock R6 body on every spawn and respawn, with a
+`MarketplaceService:GetProductInfo` product-type check and a per-slot fallback to the player's own
+clothes. `projects/hidden-gems-beta/docs/BLOCKY-LOOK.md` explains it. The swap is landed in code and
+bike-shed-free, and this look is still NOT Play-verified: `captures/blocky-look/` is not in this
+repo or origin yet, and a script sync does not install the Studio R6 `StarterCharacter` or set
+`StarterPlayer.LoadCharacterAppearance = false` (known Studio trap and exact steps in
+`docs/BLOCKY-BODY.md`; real Play proof of the re-applied R6 rig is kept in `captures/r6-reapply/`).
+Rows 2 and 4 describe the earlier owner's-own-look session and now wait on those frames; no new row
+is passed under the blocky look.
 
 | # | check in real Play | pass looks like | result (owner Play, 2026-12-16, `captures/r6-accept/`) |
 | --- | --- | --- | --- |
 | 1 | Stock R6 body with stock blocky sizes | The player is the stock R6 character: `HumanoidRootPart`, `Torso`, `Head`, `Left Arm`, `Right Arm`, `Left Leg`, `Right Leg` at stock blocky sizes, `Humanoid.RigType = R6`, no R15 parts and no extra welded parts. | **PASS** - stock R6 body: `RigType R6`, 7 stock parts, no extra blocks. |
-| 2 | Owner's own look (shirt, pants, skin, real accessories) | Shirt, pants, skin tone and real Roblox accessories match the owner's Roblox avatar on spawn and after respawn; nothing falls back to a default placeholder look. | **OPEN** - the earlier final session proved the owner's own look (shirt, pants and both accessories, same after respawn); the blocky look `b1c3e115` now puts catalog Shirt `4047884046` and Pants `398633812` on the stock R6 body on every spawn and needs the next PC Play frames in `captures/blocky-look/`. |
+| 2 | Owner's own look (shirt, pants, skin, real accessories) | Shirt, pants, skin tone and real Roblox accessories match the owner's Roblox avatar on spawn and after respawn; nothing falls back to a default placeholder look. | **OPEN** - the earlier final session proved the owner's own look (shirt, pants and both accessories, same after respawn); the blocky look `2420d4c` now puts the flat catalog pair Shirt `122826810369690` and Pants `8844410314` on the stock R6 body on every spawn and is still NOT Play-verified; the PC Play frames in `captures/blocky-look/` are absent. |
 | 3 | No fake hair or collar blocks | No `HG_Collar`, no `HG_Hair` model and no other fake welded hair, collar or dressing blocks appear on the rig in Edit or Play. | **PASS** - clean still and spawn/respawn frames show the stock R6 body with no fake hair, collar or welded dressing blocks. |
-| 4 | No fixed jacket or white glove or shoe colours | Torso, arms, hands, legs and feet show the owner's own avatar colours; no painted fixed jacket torso, blue trousers, white gloves or white shoes. | **OPEN** - the earlier final session showed the owner's own look with no fixed paint or white gloves or shoes; the blocky look `b1c3e115` now wears public catalog classic clothing (product-type checked, fallback to the player's own clothes) and needs the next PC Play frames in `captures/blocky-look/`. |
+| 4 | No fixed jacket or white glove or shoe colours | Torso, arms, hands, legs and feet show the owner's own avatar colours; no painted fixed jacket torso, blue trousers, white gloves or white shoes. | **OPEN** - the earlier final session showed the owner's own look with no fixed paint or white gloves or shoes; the blocky look `2420d4c` now wears the flat public catalog pair (Shirt `122826810369690`, Pants `8844410314`; product-type checked, fallback to the player's own clothes) and is still NOT Play-verified; the PC Play frames in `captures/blocky-look/` are absent. |
 | 5 | Legs never pass the torso in walk or sprint | During a walk and a full sprint, every leg part stays below the torso; no leg lifts through or clips into the torso on any frame. | **PASS** - legs never pass the torso in walk or sprint. Movement re-measured in the second Play proof: sprint lean 31.6 mean / 32 peak, hips +-6, torso +-10, stride separation walk 3.48 and sprint 3.83. |
 | 6 | Stock R6 walk and run visible | The stock R6 idle, walk and run animations show in Play; the legs and arms move in the stock R6 walk and run and do not look frozen or hand-posed. | **PASS** - walk and sprint show with real stride frames. Second Play proof movement re-measure: real walk speed 17.0, sprint 26.1. |
 | 7 | Pickaxe swings one hit per click in a three-swing pattern | One click (or tap) plays one full swing on `Right Arm`: raise, contact on frame 7, back to rest. Clicks repeat straight down, left diagonal, right diagonal, then straight down again; one click never chains into a second hit. | **OPEN** - the older PASS proved the 3-hit combo (second Play proof, after the `970bd20` `Right Shoulder.C0` fix; `captures/r6-accept/frames-fix/`, `swing-fix.mp4`); the new one-hit three-swing pattern needs the next PC Play proof. |
