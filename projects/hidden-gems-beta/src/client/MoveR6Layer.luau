@@ -81,6 +81,19 @@
 -- after contact and ramps back over 0.06 s: the stock jump clip fades the left arm down itself (a loop
 -- chasing that fade cancels the clip one frame late and swings the arm back to -31 deg), and the held
 -- pitch starts near the idle hang on landing so it does not wind up against the fading clip.
+-- Round 14 fault (round 13 Play, swing while moving): contact angles already matched standing still, but at
+-- swing end while moving the right arm whipped. PickaxeSwing (+10) writes the right shoulder C0 at its own
+-- render step while a swing is active (HG_ComboPhase == "active"), and on release the stock tool-none pin
+-- puts the arm back at 89 deg. The layer's right-arm closed loop kept integrating against the swing pose
+-- (measured from the PickaxeSwing pose, one frame late), so its delta drifted hard negative and on release
+-- the arm snapped back: swingWalk 1 frame after the last swing shFR -31.1, outR -21.3, pHeadX 2.66,
+-- pHeadFwd 1.43, pHeadUp 78.2 before recovering; swingRun shFR -28.4, outR -13.9, pHeadX 2.88, pHeadUp
+-- 64.2. Fix: read the swing flag from the character attribute. While a swing is active the layer freezes
+-- its right-shoulder values (PickaxeSwing owns that joint). On the first frame after a swing it records the
+-- measured swing end pose (arm hang, yaw 0) and blends from it to the normal carry target over 0.16 s by
+-- writing the pitch delta straight against TOOL.hold (rendered pitch = TOOL.hold + delta), so the arm
+-- lifts from the swing end back to the carry with no snap and never overshoots. In the rest branch the
+-- loop is likewise frozen during a swing and the idle delta takes over on release.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -93,7 +106,7 @@ MoveR6Layer.RENDER_NAME = "HG_MoveR6Layer"
 MoveR6Layer.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 9
 MoveR6Layer.RENDER_WRITER = "R6 RootJoint/hip/shoulder C0 offsets after Animator"
 
-MoveR6Layer.ROUND = 13
+MoveR6Layer.ROUND = 14
 
 -- Angles in degrees, times in seconds. enter = 0.25 s to the lean (90% at 0.25 s), leave = 0.30 s settle.
 MoveR6Layer.LEAN = {
@@ -214,6 +227,15 @@ MoveR6Layer.LAND = {
 }
 
 local LAND = MoveR6Layer.LAND
+
+-- Round 14: swing while moving. PickaxeSwing (+10) owns the right shoulder while HG_ComboPhase == "active";
+-- when the swing releases, the stock tool-none pin holds the arm at TOOL.hold again. blend = seconds the
+-- layer takes to bring the right arm from the measured swing end pose to the normal carry target.
+MoveR6Layer.RELEASE = {
+	blend = 0.16,
+}
+
+local RELEASE = MoveR6Layer.RELEASE
 
 -- Round 8: head counter-motion on Neck C0. lean / twist / bank = shares of the body lean, chest
 -- twist and turn bank the neck gives back (1 = fully level / looking ahead; lean 0.90 keeps a small
@@ -379,6 +401,10 @@ local function capture(character)
 		fallSpeed = 0,
 		landAt = nil,
 		landAmp = 0,
+		swinging = false,
+		swingAt = nil,
+		swingPitch = 0,
+		swingYaw = 0,
 		crouchL = nil,
 		crouchR = nil,
 		lastYaw = nil,
@@ -518,6 +544,8 @@ local function frame(dt: number)
 		state.holdRight = nil
 		state.airborne = false
 		state.fallSpeed = 0
+		state.swingAt = nil
+		state.swinging = false
 		state.landAt = nil
 		state.landAmp = 0
 		local hips = state.joints
@@ -945,6 +973,37 @@ local function frame(dt: number)
 
 	-- Round 4: both arms swing together. The stock shoulder swing is read off the posed left arm; the
 	-- right arm mirrors it, and its C0 takes out the tool hold pin with a one-step closed-loop correction.
+	-- Round 14: swing while moving. PickaxeSwing (+10) owns the right shoulder while a swing is active
+	-- (it writes the shoulder C0 at its own render step), and the stock tool-none pin holds the arm back at
+	-- TOOL.hold on the frame the swing releases. Read the swing flag; while it is on the right-arm loop is
+	-- frozen; on the first frame after a swing record the measured swing end pose and blend from it.
+	local swinging = tostring(character:GetAttribute("HG_ComboPhase")) == "active"
+	-- Round 14: HG_ComboPhase can read "active" for the last frames of a swing (swing frame 19..20). Only a
+	-- swing that starts at frame ~0 cancels a release blend; a tail flap must not restart it mid-blend.
+	local swingFrameNow = tonumber(character:GetAttribute("HG_SwingFrameNow")) or 0
+	local newSwing = swinging and swingFrameNow < 6
+	local releasing = false
+	local releaseW = 0
+	if newSwing then
+		state.swingAt = nil
+	elseif not swinging and state.swinging and state.swingAt == nil then
+		state.swingAt = os.clock()
+		state.swingPitch = limbPitch(state.torso, state.rightArm, 0)
+		state.swingYaw = 0
+	end
+	state.swinging = swinging
+	if state.swingAt then
+		local t = os.clock() - state.swingAt
+		if t < RELEASE.blend then
+			releasing = true
+			local u = t / RELEASE.blend
+			releaseW = u * u * (3 - 2 * u)
+		else
+			state.swingAt = nil
+		end
+	end
+	-- Round 14: while a release blend runs, a tail "active" flap does not hand the joint back to the swing.
+	local swingingHold = swinging and not (state.swingAt ~= nil and not newSwing)
 	local armExtraLeft, armExtraRight = 0, 0
 	local armOutLeft, armOutRight = 0, 0
 	local baseOutLeft, baseOutRight = nil, nil -- round 13: out/yaw without the landing overlay (what the layer holds)
@@ -997,11 +1056,34 @@ local function frame(dt: number)
 			baseRight = TOOL.hold + (carryTarget - TOOL.hold) * state.toolDrop
 		end
 		desiredRight = baseRight + (LAND.armRight - baseRight) * landEnv
-		armExtraRight = math.clamp(state.armExtraRight + (desiredRight - measuredRight), ARMS.clampMin, ARMS.clampMax)
 		local carryYaw = toolYaw * state.toolDrop
 		local baseCarryYaw = carryYaw + (idleYawR - carryYaw) * relax
-		baseOutRight = baseCarryYaw
-		armOutRight = baseCarryYaw + (LAND.yaw - baseCarryYaw) * landEnv
+		if swingingHold then
+			-- Round 14: PickaxeSwing owns the right shoulder while the swing is active; hold our last values.
+			armExtraRight = state.armExtraRight
+			baseOutRight = state.armOutRight
+			armOutRight = state.armOutRight
+		elseif releasing then
+			-- Round 14: the stock pin puts the arm back at TOOL.hold on release, so write the pitch delta
+			-- against it: rendered pitch = TOOL.hold + delta = blend of the swing end pose and the carry.
+			-- With yaw on, the measured pitch reads slightly lower than the joint pitch (tan p * cos yaw), so
+			-- the joint pitch is solved back from the wanted pitch: at release end the rendered pitch equals
+			-- the carry target exactly and the closed loop takes over with no step.
+			local blendPitch = state.swingPitch + (desiredRight - state.swingPitch) * releaseW
+			local yaw = state.swingYaw + (baseCarryYaw - state.swingYaw) * releaseW
+			local jointPitch = blendPitch
+			local cosYaw = math.cos(math.rad(yaw))
+			if cosYaw > 0.2 and math.abs(blendPitch) < 80 then
+				jointPitch = math.deg(math.atan(math.tan(math.rad(blendPitch)) / cosYaw))
+			end
+			armExtraRight = jointPitch - TOOL.hold
+			baseOutRight = baseCarryYaw
+			armOutRight = yaw
+		else
+			armExtraRight = math.clamp(state.armExtraRight + (desiredRight - measuredRight), ARMS.clampMin, ARMS.clampMax)
+			baseOutRight = baseCarryYaw
+			armOutRight = baseCarryYaw + (LAND.yaw - baseCarryYaw) * landEnv
+		end
 	else
 		state.toolDrop = 0
 		if rest and shouldersReady then
@@ -1031,7 +1113,12 @@ local function frame(dt: number)
 			local idleTargetL = state.holdLeft + (LAND.armLeft - state.holdLeft) * landEnv
 			local idleTargetR = state.holdRight + (LAND.armRight - state.holdRight) * landEnv
 			armExtraLeft = math.clamp(state.armExtraLeft + (idleTargetL - measuredLeft) * leftGain, ARMS.clampMin, CROUCH.clampMax)
-			armExtraRight = math.clamp(state.armExtraRight + (idleTargetR - measuredRight), ARMS.clampMin, ARMS.clampMax)
+			if swingingHold then
+				-- Round 14: PickaxeSwing owns the right shoulder during a swing; hold the idle delta.
+				armExtraRight = state.armExtraRight
+			else
+				armExtraRight = math.clamp(state.armExtraRight + (idleTargetR - measuredRight), ARMS.clampMin, ARMS.clampMax)
+			end
 			local restOutL = state.armOutLeft + (idleOutL - state.armOutLeft) * ease
 			local restYawR = state.armOutRight + (idleYawR - state.armOutRight) * ease
 			baseOutLeft = restOutL

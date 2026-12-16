@@ -1,0 +1,50 @@
+r14 extended movement probe
+========================================
+
+[swing] rows=478 frames=163 first_idx=4 marker_clock=46523.7415
+[swing] carry/rest before swing: speed 0.00..0.00, lean 0.81..1.86, shFL 1.12..1.44, shFR 0.09..0.44, outL 4.01..4.29, outR 0.10..0.24, pHeadX 1.71..1.71, pHeadFwd 1.97..1.99, pHeadY 1.28..1.32, pHeadUp 42.71..44.06, gripGap 0.00..0.00
+[swing] swing 1 (stage1) rows=41: contact t=46524.92 rootY=3.02 torsoY=2.96 lean=2.20 roll=0.00 twist=-0.00 hipFL=2.00 hipFR=2.00 shFL=1.68 shFR=14.49 outL=4.33 outR=5.66 hLean=-0.16 hRoll=0.00 pHeadX=1.42 pHeadFwd=1.75 pHeadY=1.85 pHeadUp=28.72 gripGap=0.00 speed=0.00 burst=0.00
+  swing keys: swPitch=-94.96..14.96 swRoll=0.00..0.00 swRoot=0.00..8.00 swFrame=0.40..20.00
+  highest head: t=46524.87 rootY=3.02 torsoY=2.96 lean=2.15 roll=0.00 twist=0.00 hipFL=2.00 hipFR=2.00 shFL=1.65 shFR=64.60 outL=4.34 outR=5.66 hLean=-0.21 hRoll=-0.00 pHeadX=1.42 pHeadFwd=0.09 pHeadY=2.71 pHeadUp=21.96 gripGap=0.00 speed=0.00 burst=0.00
+  frame r14-swing-swingstage1-contact.jpg (frame 39): t=46524.92 rootY=3.02 torsoY=2.96 lean=2.20 roll=0.00 twist=-0.00 hipFL=2.00 hipFR=2.00 shFL=1.68 shFR=14.49 outL=4.33 outR=5.66 hLean=-0.16 hRoll=0.00 pHeadX=1.42 pHeadFwd=1.75 pHeadY=1.85 pHeadUp=28.72 gripGap=0.00 speed=0.00 burst=0.00
+[swing] swing 2 (stage2) rows=40: contact t=46525.67 rootY=3.03 torsoY=2.97 lean=2.13 roll=0.00 twist=0.00 hipFL=2.00 hipFR=2.00 shFL=1.87 shFR=16.21 outL=4.10 outR=4.81 hLean=0.02 hRoll=-0.00 pHeadX=2.82 pHeadFwd=0.64 pHeadY=1.66 pHeadUp=31.03 gripGap=0.00 speed=0.00 burst=0.00
+  swing keys: swPitch=-95.00..15.00 swRoll=-54.95..25.00 swRoot=0.00..8.00 swFrame=0.50..20.00
+  highest head: t=46525.62 rootY=3.03 torsoY=2.97 lean=2.19 roll=0.00 twist=0.00 hipFL=2.00 hipFR=2.00 shFL=1.87 shFR=81.48 outL=4.04 outR=5.53 hLean=0.13 hRoll=0.00 pHeadX=1.27 pHeadFwd=-0.53 pHeadY=2.67 pHeadUp=38.94 gripGap=0.00 speed=0.00 burst=0.00
+  frame r14-swing-swingstage2-contact.jpg (frame 62): t=46525.67 rootY=3.03 torsoY=2.97 lean=2.13 roll=0.00 twist=0.00 hipFL=2.00 hipFR=2.00 shFL=1.87 shFR=16.21 outL=4.10 outR=4.81 hLean=0.02 hRoll=-0.00 pHeadX=2.82 pHeadFwd=0.64 pHeadY=1.66 pHeadUp=31.03 gripGap=0.00 speed=0.00 burst=0.00
+[swing] swing 3 (stage3) rows=41: contact t=46526.44 rootY=3.03 torsoY=3.00 lean=0.90 roll=0.00 twist=-0.00 hipFL=2.00 hipFR=2.00 shFL=1.37 shFR=25.88 outL=4.02 outR=2.75 hLean=0.26 hRoll=0.00 pHeadX=-0.27 pHeadFwd=1.23 pHeadY=1.88 pHeadUp=35.36 gripGap=0.00 speed=0.00 burst=0.00
+  swing keys: swPitch=-95.00..15.00 swRoll=-25.00..55.00 swRoot=0.00..8.00 swFrame=0.50..20.00
+  highest head: t=46526.80 rootY=3.03 torsoY=3.00 lean=0.61 roll=0.00 twist=0.00 hipFL=2.00 hipFR=2.00 shFL=1.16 shFR=69.24 outL=4.31 outR=5.48 hLean=-0.35 hRoll=0.00 pHeadX=1.17 pHeadFwd=0.01 pHeadY=2.74 pHeadUp=26.06 gripGap=0.00 speed=0.00 burst=0.00
+  frame r14-swing-swingstage3-contact.jpg (frame 85): t=46526.44 rootY=3.03 torsoY=3.00 lean=0.90 roll=0.00 twist=-0.00 hipFL=2.00 hipFR=2.00 shFL=1.37 shFR=25.88 outL=4.02 outR=2.75 hLean=0.26 hRoll=0.00 pHeadX=-0.27 pHeadFwd=1.23 pHeadY=1.88 pHeadUp=35.36 gripGap=0.00 speed=0.00 burst=0.00
+[swing] after last swing: speed 0.00..0.00, shFR 0.05..0.19, outR 0.08..0.13, pHeadX 1.71..1.71, pHeadUp 43.72..44.25, gripGap 0.00..0.00
+
+[swingWalk] rows=527 frames=187 first_idx=4 marker_clock=46531.7085
+[swingWalk] carry/rest before swing: speed 13.63..18.00, lean 4.63..4.84, shFL -39.50..62.81, shFR 21.04..36.76, outL -0.94..9.23, outR 21.06..24.97, pHeadX 1.93..2.18, pHeadFwd 0.43..0.77, pHeadY 2.25..2.50, pHeadUp 0.12..11.83, gripGap 0.00..0.00
+[swingWalk] swing 1 (stage1) rows=41: contact t=46533.56 rootY=3.24 torsoY=3.24 lean=4.70 roll=0.27 twist=-7.03 hipFL=-74.49 hipFR=24.82 shFL=44.15 shFR=17.66 outL=-0.62 outR=8.13 hLean=2.20 hRoll=-0.12 pHeadX=1.42 pHeadFwd=1.59 pHeadY=2.03 pHeadUp=22.34 gripGap=0.00 speed=16.39 burst=0.00
+  swing keys: swPitch=-95.00..15.00 swRoll=0.00..0.00 swRoot=0.00..8.00 swFrame=0.50..20.00
+  highest head: t=46533.92 rootY=3.25 torsoY=3.25 lean=4.70 roll=-0.30 twist=2.82 hipFL=-11.88 hipFR=5.72 shFL=6.85 shFR=64.60 outL=8.40 outR=3.14 hLean=2.20 hRoll=0.06 pHeadX=1.42 pHeadFwd=-0.00 pHeadY=2.71 pHeadUp=24.38 gripGap=0.00 speed=16.24 burst=0.00
+  frame r14-swingWalk-swingstage1-contact.jpg (frame 60): t=46533.56 rootY=3.24 torsoY=3.24 lean=4.70 roll=0.27 twist=-7.03 hipFL=-74.49 hipFR=24.82 shFL=44.15 shFR=17.66 outL=-0.62 outR=8.13 hLean=2.20 hRoll=-0.12 pHeadX=1.42 pHeadFwd=1.59 pHeadY=2.03 pHeadUp=22.34 gripGap=0.00 speed=16.39 burst=0.00
+[swingWalk] swing 2 (stage2) rows=40: contact t=46534.32 rootY=3.14 torsoY=3.14 lean=4.65 roll=-0.28 twist=0.85 hipFL=28.09 hipFR=-80.33 shFL=-32.82 shFR=13.56 outL=0.56 outR=4.59 hLean=2.19 hRoll=0.05 pHeadX=2.82 pHeadFwd=0.64 pHeadY=1.65 pHeadUp=31.30 gripGap=0.00 speed=17.21 burst=0.00
+  swing keys: swPitch=-95.00..15.00 swRoll=-55.00..25.00 swRoot=0.00..8.00 swFrame=0.50..20.00
+  highest head: t=46534.27 rootY=3.09 torsoY=3.09 lean=4.54 roll=-0.29 twist=-2.15 hipFL=-0.62 hipFR=-57.06 shFL=-15.32 shFR=78.82 outL=1.81 outR=7.72 hLean=2.18 hRoll=0.04 pHeadX=1.27 pHeadFwd=-0.52 pHeadY=2.67 pHeadUp=38.64 gripGap=0.00 speed=17.93 burst=0.00
+  frame r14-swingWalk-swingstage2-contact.jpg (frame 82): t=46534.32 rootY=3.14 torsoY=3.14 lean=4.65 roll=-0.28 twist=0.85 hipFL=28.09 hipFR=-80.33 shFL=-32.82 shFR=13.56 outL=0.56 outR=4.59 hLean=2.19 hRoll=0.05 pHeadX=2.82 pHeadFwd=0.64 pHeadY=1.65 pHeadUp=31.30 gripGap=0.00 speed=17.21 burst=0.00
+[swingWalk] swing 3 (stage3) rows=41: contact t=46535.12 rootY=3.16 torsoY=3.16 lean=4.66 roll=-0.16 twist=-1.48 hipFL=-46.02 hipFR=37.48 shFL=40.28 shFR=22.26 outL=5.75 outR=3.33 hLean=2.19 hRoll=0.03 pHeadX=-0.27 pHeadFwd=1.22 pHeadY=1.89 pHeadUp=35.13 gripGap=0.00 speed=17.94 burst=0.00
+  swing keys: swPitch=-95.00..15.00 swRoll=-25.00..55.00 swRoot=0.00..8.00 swFrame=0.50..20.00
+  highest head: t=46535.48 rootY=3.06 torsoY=3.06 lean=4.71 roll=-0.03 twist=2.82 hipFL=42.25 hipFR=-86.48 shFL=-39.19 shFR=65.38 outL=-0.51 outR=2.83 hLean=2.20 hRoll=-0.07 pHeadX=1.17 pHeadFwd=0.01 pHeadY=2.74 pHeadUp=26.22 gripGap=0.00 speed=17.97 burst=0.00
+  frame r14-swingWalk-swingstage3-contact.jpg (frame 106): t=46535.12 rootY=3.16 torsoY=3.16 lean=4.66 roll=-0.16 twist=-1.48 hipFL=-46.02 hipFR=37.48 shFL=40.28 shFR=22.26 outL=5.75 outR=3.33 hLean=2.19 hRoll=0.03 pHeadX=-0.27 pHeadFwd=1.22 pHeadY=1.89 pHeadUp=35.13 gripGap=0.00 speed=17.94 burst=0.00
+[swingWalk] after last swing: speed 14.29..17.99, shFR 21.31..36.95, outR 3.34..24.98, pHeadX 1.65..2.18, pHeadUp 0.10..11.72, gripGap 0.00..0.00
+
+[swingRun] rows=558 frames=202 first_idx=4 marker_clock=46540.5068
+[swingRun] carry/rest before swing: speed 26.00..29.00, lean 6.27..15.06, shFL -59.25..72.01, shFR 5.46..34.99, outL -1.71..11.14, outR 24.11..33.64, pHeadX 1.84..2.30, pHeadFwd 0.15..0.63, pHeadY 2.22..2.58, pHeadUp 0.11..13.11, gripGap 0.00..0.00
+[swingRun] swing 1 (stage1) rows=40: contact t=46542.91 rootY=3.03 torsoY=3.03 lean=14.94 roll=0.49 twist=-7.63 hipFL=-14.47 hipFR=-70.60 shFL=-24.01 shFR=7.06 outL=3.41 outR=8.05 hLean=3.24 hRoll=-0.53 pHeadX=1.42 pHeadFwd=1.59 pHeadY=2.03 pHeadUp=22.63 gripGap=0.00 speed=26.00 burst=0.00
+  swing keys: swPitch=-95.00..15.00 swRoll=0.00..0.00 swRoot=0.00..8.00 swFrame=0.50..20.00
+  highest head: t=46543.27 rootY=3.03 torsoY=3.03 lean=14.98 roll=0.15 twist=-6.54 hipFL=-8.41 hipFR=-77.38 shFL=-28.78 shFR=53.88 outL=3.27 outR=11.52 hLean=3.23 hRoll=0.09 pHeadX=1.42 pHeadFwd=-0.00 pHeadY=2.71 pHeadUp=24.41 gripGap=0.00 speed=26.00 burst=0.00
+  frame r14-swingRun-swingstage1-contact.jpg (frame 76): t=46542.91 rootY=3.03 torsoY=3.03 lean=14.94 roll=0.49 twist=-7.63 hipFL=-14.47 hipFR=-70.60 shFL=-24.01 shFR=7.06 outL=3.41 outR=8.05 hLean=3.24 hRoll=-0.53 pHeadX=1.42 pHeadFwd=1.59 pHeadY=2.03 pHeadUp=22.63 gripGap=0.00 speed=26.00 burst=0.00
+[swingRun] swing 2 (stage2) rows=41: contact t=46543.67 rootY=3.00 torsoY=3.00 lean=15.00 roll=0.12 twist=-0.35 hipFL=28.91 hipFR=-107.93 shFL=-54.49 shFR=3.31 outL=1.34 outR=4.82 hLean=3.23 hRoll=0.06 pHeadX=2.82 pHeadFwd=0.64 pHeadY=1.66 pHeadUp=31.02 gripGap=0.00 speed=26.00 burst=0.00
+  swing keys: swPitch=-95.00..15.00 swRoll=-55.00..25.00 swRoot=0.00..8.00 swFrame=0.50..20.00
+  highest head: t=46544.03 rootY=5.00 torsoY=5.00 lean=14.98 roll=-0.52 twist=1.72 hipFL=33.40 hipFR=-109.83 shFL=-56.93 shFR=53.85 outL=-0.53 outR=4.43 hLean=3.23 hRoll=0.20 pHeadX=1.66 pHeadFwd=-0.04 pHeadY=2.65 pHeadUp=24.15 gripGap=0.00 speed=26.00 burst=0.00
+  frame r14-swingRun-swingstage2-contact.jpg (frame 99): t=46543.67 rootY=3.00 torsoY=3.00 lean=15.00 roll=0.12 twist=-0.35 hipFL=28.91 hipFR=-107.93 shFL=-54.49 shFR=3.31 outL=1.34 outR=4.82 hLean=3.23 hRoll=0.06 pHeadX=2.82 pHeadFwd=0.64 pHeadY=1.66 pHeadUp=31.02 gripGap=0.00 speed=26.00 burst=0.00
+[swingRun] swing 3 (stage3) rows=40: contact t=46544.44 rootY=5.00 torsoY=5.00 lean=14.94 roll=-0.50 twist=7.07 hipFL=33.69 hipFR=-97.38 shFL=-53.99 shFR=11.97 outL=-1.69 outR=0.09 hLean=3.23 hRoll=0.20 pHeadX=-0.27 pHeadFwd=1.23 pHeadY=1.88 pHeadUp=35.36 gripGap=0.00 speed=26.00 burst=0.00
+  swing keys: swPitch=-95.00..15.00 swRoll=-25.00..55.00 swRoot=0.00..8.00 swFrame=0.50..20.00
+  highest head: t=46544.80 rootY=5.00 torsoY=5.00 lean=15.03 roll=0.31 twist=6.88 hipFL=31.59 hipFR=-90.56 shFL=-50.77 shFR=54.91 outL=-0.08 outR=-0.87 hLean=3.23 hRoll=-0.33 pHeadX=1.17 pHeadFwd=0.01 pHeadY=2.74 pHeadUp=26.06 gripGap=0.00 speed=26.00 burst=0.00
+  frame r14-swingRun-swingstage3-contact.jpg (frame 122): t=46544.44 rootY=5.00 torsoY=5.00 lean=14.94 roll=-0.50 twist=7.07 hipFL=33.69 hipFR=-97.38 shFL=-53.99 shFR=11.97 outL=-1.69 outR=0.09 hLean=3.23 hRoll=0.20 pHeadX=-0.27 pHeadFwd=1.23 pHeadY=1.88 pHeadUp=35.36 gripGap=0.00 speed=26.00 burst=0.00
+[swingRun] after last swing: speed 26.00..26.00, shFR -10.16..29.84, outR 0.68..33.68, pHeadX 1.67..2.31, pHeadUp 0.03..40.10, gripGap 0.00..0.00

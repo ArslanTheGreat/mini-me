@@ -1,0 +1,63 @@
+{
+ "passes": {
+  "swing": {
+   "clip": "C:\\Users\\tahas\\OneDrive\\Documents\\hiddengems\\mini-me\\.tmp_move\\move-clips\\r14-swing-wob-21188000593.mp4",
+   "marker_clock": 46523.741471
+  },
+  "swingWalk": {
+   "clip": "C:\\Users\\tahas\\OneDrive\\Documents\\hiddengems\\mini-me\\.tmp_move\\move-clips\\r14-swingWalk-wob-21188000594.mp4",
+   "marker_clock": 46531.708468
+  },
+  "swingRun": {
+   "clip": "C:\\Users\\tahas\\OneDrive\\Documents\\hiddengems\\mini-me\\.tmp_move\\move-clips\\r14-swingRun-wob-21188000595.mp4",
+   "marker_clock": 46540.506784
+  }
+ },
+ "chosen": {
+  "swing|swingstage1-contact": {
+   "file": "r14-swing-swingstage1-contact.jpg",
+   "fidx": 39,
+   "t": 46524.9238
+  },
+  "swing|swingstage2-contact": {
+   "file": "r14-swing-swingstage2-contact.jpg",
+   "fidx": 62,
+   "t": 46525.6728
+  },
+  "swing|swingstage3-contact": {
+   "file": "r14-swing-swingstage3-contact.jpg",
+   "fidx": 85,
+   "t": 46526.4396
+  },
+  "swingWalk|swingstage1-contact": {
+   "file": "r14-swingWalk-swingstage1-contact.jpg",
+   "fidx": 60,
+   "t": 46533.5605
+  },
+  "swingWalk|swingstage2-contact": {
+   "file": "r14-swingWalk-swingstage2-contact.jpg",
+   "fidx": 82,
+   "t": 46534.3226
+  },
+  "swingWalk|swingstage3-contact": {
+   "file": "r14-swingWalk-swingstage3-contact.jpg",
+   "fidx": 106,
+   "t": 46535.1225
+  },
+  "swingRun|swingstage1-contact": {
+   "file": "r14-swingRun-swingstage1-contact.jpg",
+   "fidx": 76,
+   "t": 46542.9073
+  },
+  "swingRun|swingstage2-contact": {
+   "file": "r14-swingRun-swingstage2-contact.jpg",
+   "fidx": 99,
+   "t": 46543.6716
+  },
+  "swingRun|swingstage3-contact": {
+   "file": "r14-swingRun-swingstage3-contact.jpg",
+   "fidx": 122,
+   "t": 46544.437
+  }
+ }
+}
