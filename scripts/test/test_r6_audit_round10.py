@@ -69,7 +69,7 @@ class R6Round10Audit(unittest.TestCase):
         self.assertIn("local pose = PickaxeClip.sampleStrikeR6(state.swingStage or 1, state.elapsed)", self.swing)
         self.assertIn("live.C0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0",
                       self.swing)
-        self.assertIn("live.Transform = CFrame.identity", self.swing)
+        self.assertNotIn("live.Transform", self.swing)
         self.assertIn("local tier = pickTier()", self.mine)
 
 

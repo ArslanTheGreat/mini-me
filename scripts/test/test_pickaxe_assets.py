@@ -139,7 +139,7 @@ class SwingTest(unittest.TestCase):
         self.assertIn('PickaxeSwing.RENDER_NAME = "HG_PickaxeSwing_R6"', self.src)
         self.assertIn("RunService:BindToRenderStep(PickaxeSwing.RENDER_NAME, PickaxeSwing.RENDER_PRIORITY, function()", self.src)
         self.assertIn("live.C0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0", self.src)
-        self.assertIn("live.Transform = CFrame.identity", self.src)
+        self.assertNotIn("live.Transform", self.src)
 
     def test_the_clip_is_a_real_uploaded_asset(self) -> None:
         self.assertEqual(self.number(r"PickaxeClip\.CLIP_ID = (\d+)"), 74454413073147)
@@ -159,9 +159,9 @@ class SwingTest(unittest.TestCase):
         self.assertIn("local pose = PickaxeClip.sampleStrikeR6(state.swingStage or 1, state.elapsed)", self.src)
         self.assertIn("state.visiblePose = CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))", self.src)
         self.assertIn("live.C0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0", self.src)
-        self.assertIn("live.Transform = CFrame.identity", self.src)
-        # and the rest C0 goes back on release, with Transform left at identity
-        self.assertIn("state.shoulder.Transform = CFrame.identity", self.src)
+        self.assertNotIn("live.Transform", self.src)
+        # and the rest C0 goes back on release; the swing never writes Transform
+        self.assertNotIn("state.shoulder.Transform", self.src)
         self.assertIn("state.shoulder.C0 = state.shoulderBaseC0", self.src)
 
     def test_the_pickaxe_is_held_by_a_motor6d(self) -> None:

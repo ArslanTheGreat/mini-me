@@ -153,14 +153,13 @@ function PickaxeSwing.release(character)
 					hum.JumpPower = state.jumpPower
 				end
 			end
-			-- PASS 330: restore the rest C0 and leave Transform at identity.
+			-- PASS 330: restore the rest C0. The swing uses joint C0 only, never .Transform.
 			if state.r6 then
 				if state.shoulder then
 					pcall(function()
 						if state.shoulderBaseC0 then
 							state.shoulder.C0 = state.shoulderBaseC0
 						end
-						state.shoulder.Transform = CFrame.identity
 					end)
 				end
 				state.visiblePose = nil
@@ -263,7 +262,6 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		shoulderBaseC0 = if shoulder:IsA("Motor6D") then shoulder.C0 else nil,
 		visiblePose = CFrame.identity,
 	}
-	shoulder.Transform = CFrame.identity
 	-- Pass 161: the stand the swing started in, kept so the release can put it back exactly.
 	if hum then
 		state.sit = hum.Sit
@@ -302,7 +300,6 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 				if live and live.Parent and current.shoulderBaseC0 and current.visiblePose then
 					local pivot = current.shoulderBaseC0.Position
 					live.C0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0
-					live.Transform = CFrame.identity
 					if current.measureContact then
 						current.measureContact = false
 						measure(who, current, "Contact")
