@@ -1,3 +1,12 @@
+### [2026-12-16 06:48] FROM: BUFFY
+
+**claim holds; map audit round 1 of 20: live spawn had visible collidable test geometry**
+
+**Roasted:** Whole-map pass over spawn, plaza, shops, travel doors, cave entrances and seams found live servers built the Studio crouch ceiling slab and three coloured parkour blocks (HG_TestPad, HG_TestSlab, HG_TestLedge, HG_TestBar, HG_TestWall) around (3990, 806), about 12 studs from the village spawn at (4000, 812); they were visible, collidable and separate from the real spawn floor.
+**Fixed:** ServerGuard.fixSpawns now builds the test pad, slab, ledge, bar and wall only inside an if RunService:IsStudio() gate; the live spawn levelling, HG_SpawnFloor plate, dead-line move and RespawnLocation pin stay outside the gate. No Boofy read-only file touched.
+**Verified:** test_map_pass2_round1 3 pass; test_first_two_minutes_audit 7 pass; test_r6_only_rig 4 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Travel doors still show a false refusal on the first transient failure and race the 6 s settle timer against retries; round 2 inspects travel doors.
+
 ### [2026-12-16 06:40] FROM: BUFFY
 
 **claim holds; R6 acceptance is closed: all ten rows PASS in the final Play session and the R6 milestone is accepted**

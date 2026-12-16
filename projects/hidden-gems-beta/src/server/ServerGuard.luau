@@ -114,6 +114,9 @@ function Guard.fixSpawns()
 		-- studs above that top for the ceiling test.
 		local TEST_TOP = 3.0
 		local TEST_AT = Vector3.new(3990, TEST_TOP, 806)
+		-- Map audit pass 2 round 1: the crouch, ceiling and parkour test blocks are Studio-only.
+		-- On a live server they were visible collidable parts 12 studs from the village spawn.
+		if RunService:IsStudio() then
 		local pad = workspace:FindFirstChild("HG_TestPad")
 		if not pad then
 			pad = Instance.new("Part")
@@ -160,6 +163,7 @@ function Guard.fixSpawns()
 		block("HG_TestWall", Vector3.new(4, 6, 3), Vector3.new(TEST_AT.X + 9, TEST_TOP + 3, TEST_AT.Z), Color3.fromRGB(150, 130, 100))
 		log(string.format("test pad: HG_TestPad top %.2f at %.0f,%.0f; HG_TestSlab bottom %.2f",
 			pad.Position.Y + 0.5, TEST_AT.X, TEST_AT.Z, slab.Position.Y - 0.25))
+		end
 
 		-- PASS 282: HG_MOVE_RIG, the coloured measuring rig. An R6 body in ServerStorage with every part its
 		-- own colour and its own name, no clothes, no hair, nothing anchored. Our measuring pictures come from

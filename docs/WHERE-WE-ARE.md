@@ -299,3 +299,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Final Play session:** all ten `docs/R6-ACCEPTANCE.md` rows PASS and the R6 milestone is accepted. The PC chat re-pulled the frames at the exact contact times; swing rows pass before a respawn, after a respawn and after a re-equip, with the arm raised at each contact and the pickaxe in the right hand.
 - **Proof:** `captures/r6-accept/final/proof.md` (reported by the PC chat; not in this workspace at this update).
 - **Still open outside this gate:** FootIK remains unwired; the final acceptance session does not separately image the round 19 heading blend or the round 20 mid-swing stance speed. No game code changed in this correction.
+
+## 06:48 UTC - Map-wide pass 2 round 1 of 20
+
+- **Findings:** Whole-map pass over spawn, plaza, shops, travel doors, cave entrances and seams found live servers built the Studio crouch ceiling slab and three coloured parkour blocks (HG_TestPad, HG_TestSlab, HG_TestLedge, HG_TestBar, HG_TestWall) around (3990, 806), about 12 studs from the village spawn at (4000, 812); they were visible, collidable and separate from the real spawn floor.
+- **Fixed:** ServerGuard.fixSpawns now builds the test pad, slab, ledge, bar and wall only inside an if RunService:IsStudio() gate; the live spawn levelling, HG_SpawnFloor plate, dead-line move and RespawnLocation pin stay outside the gate. No Boofy read-only file touched.
+- **Checks:** test_map_pass2_round1 3 pass; test_first_two_minutes_audit 7 pass; test_r6_only_rig 4 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+- **New problems:** Travel doors still show a false refusal on the first transient failure and race the 6 s settle timer against retries; round 2 inspects travel doors.
+- **Not verified here:** no Studio or Play run.
