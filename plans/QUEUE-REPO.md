@@ -292,7 +292,7 @@ this file does not copy them. This side does not edit `src`: the build side owns
 
 ## NOW
 
-R6 rebuild audit rounds 1 to 3 are recorded and verified at 04:08 UTC (rounds 1 to 3 in `docs/R6-REBUILD-AUDIT-20.md`; full suite 1529 tests with 8 known baseline failures and 4 skips), and the Play proof protocol is written at 04:14 UTC. Fetched `origin/main` at 04:20 UTC: no R6 audit round 4 has landed, so no new round is recorded and no acceptance gate row is passed. Rounds 4 to 20 and the top NEXT acceptance follow-up wait for the PC Play proof of the R6 rebuild using that protocol. NEXT now also carries the next three build-chat jobs after that follow-up, in the owner's order. No Boofy read-only files touched.
+R6 rebuild audit rounds 1 to 4 are done at 04:08 UTC (round 4 in `docs/R6-REBUILD-AUDIT-20.md`; full suite count 1532), and the Play proof protocol is written at 04:14 UTC. Rounds 5 to 20 continue as pure code rounds; the PC Play proof runs on its own track using that protocol. No acceptance gate row is passed here. Rounds 4 to 20 and the top NEXT acceptance follow-up wait for the PC Play proof of the R6 rebuild using that protocol. NEXT now also carries the next three build-chat jobs after that follow-up, in the owner's order. No Boofy read-only files touched.
 
 ## NEXT
 

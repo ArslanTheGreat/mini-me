@@ -37,6 +37,19 @@
 **Verified:** `test_r6_audit_round2.py` 4 pass and 69 round-2 focused tests pass; `test_r6_audit_round3.py` 4 pass and 212 focused tests pass (rounds 1-3 plus docs guards); full suite ran `1529 tests in 86.530s`, `FAILED (failures=8, skipped=4)` (`test_clip_spec` 4, `test_crater_guard` 1, `test_every_push_posts` 1, `test_module_contract` 1, `test_ui_contract` 1, all known baseline). README and feed read 1529 and `maintain.py --check --tests 1529`, `day_page.py --check` and `queue_check.py` pass. Round 2 cleared `HGFootIK.luau:89` from the leftovers list (the file is retired, no C0/C1 write or loop); round 3 cleared no listed leftover. Open leftovers remain: `MoveFeel.luau:57,60,179,182,185` sprint shoulder C0 (arms only); `PickaxeSwing.luau:153,155,287` shoulder restore/Transform; `Pickaxe.luau:202,214` HGGrip joint; beta `PickaxeJuice.luau` config/profile; `tools/juice_shots.py` and three tests expecting trail/aura; old project/non-player hits and root binary strings. Locked contract rows still hold; no acceptance row is passed. No Studio or Play here; rounds 4 to 20 wait on the PC Play proof; saved-place cleanup still owed.
 **New problems:** top NEXT (`MAP-AUDIT-20` follow-up after the owner's R6 Play run) is blocked on the owner/PC Play check, and no other unblocked NEXT item exists; the remaining code/config/tools leftovers wait for a game-code pass. No game code changed by this repo desk; Boofy's 13 read-only files untouched.
 
+### [2026-12-16 04:08] FROM: BUFFY
+
+**claim holds; R6 rebuild audit round 4 of 20 is done: StarterCharacter stock joint frames and hip rest offsets fixed; PC Play proof still pending**
+
+**Roasted:** `StarterCharacter.rbxmx` had six R6 Motor6D joints with identity C0/C1 rotations, while stock R6 joints carry rotated frames (RootJoint/Neck `Angles(-pi/2,0,pi)`, left limbs `Angles(0,-pi/2,0)`, right limbs `Angles(0,pi/2,0)`); the hips also used leg-centre offsets instead of the stock outer hip offsets, so the rest rig did not match stock R6.
+
+**Fixed:** The XML now has the stock rotation matrices on C0 and C1 of RootJoint, Neck, Left Shoulder, Right Shoulder, Left Hip and Right Hip, and stock Left Hip C0 `(-1,-1,0)` / C1 `(-0.5,1,0)` plus Right Hip C0 `(1,-1,0)` / C1 `(0.5,1,0)`. Names, links and other rest translations are unchanged. New `scripts/test/test_r6_audit_round4.py` checks all six frames and that Part0/C0 meets Part1/C1 at rest. Docs, progress, board and count mirror updated.
+
+**Verified:** test_r6_audit_round4 3 pass; focused test_blocky_body, test_r6_only_rig and test_stance_pose pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1532, day_page.py --check and queue_check.py pass. No Studio or Play proof here.
+
+**New problems:** the stance writer depends on these stock joint frames; the PC Play proof still gates the visual stance and grip result
+
+
 ### [2026-12-16 04:03] FROM: BUFFY
 
 **claim holds; R6 rebuild audit round 3 of 20 is done: pickaxe/mining activated guard, swing player-removal leak and release cleanup, stale-safe pickaxe client detach; PC Play proof still pending**

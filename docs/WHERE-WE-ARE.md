@@ -141,3 +141,12 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_r6_audit_round3 4 pass; focused 120 tests pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1529, day_page.py --check and queue_check.py pass.
 - **New problems:** PickaxeSwing release still restores its pre-existing shoulder C0 base (not re-added); no new trail, aura, fake block or R15 path; PC Play proof still gates rounds 4 to 20.
 - **Not verified here:** no Studio or Play run.
+
+## 04:08 UTC - R6 rebuild audit round 4 of 20
+
+- **Findings:** `StarterCharacter.rbxmx` had identity C0/C1 rotations on all six R6 Motor6D joints; stock R6 needs `Angles(-pi/2, 0, pi)` on RootJoint/Neck, `Angles(0, -pi/2, 0)` on left limbs and `Angles(0, pi/2, 0)` on right limbs. The hips also used leg-centre offsets instead of stock outer hip offsets.
+- **Fixed:** All six joints now carry the stock rotation matrices on C0 and C1, with Left Hip C0 `(-1,-1,0)` / C1 `(-0.5,1,0)` and Right Hip C0 `(1,-1,0)` / C1 `(0.5,1,0)`; names, links and other rest translations are unchanged; new `scripts/test/test_r6_audit_round4.py`.
+- **Checks:** test_r6_audit_round4 3 pass; focused test_blocky_body, test_r6_only_rig and test_stance_pose pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1532, day_page.py --check and queue_check.py pass.
+- **New problems:** the stance writer relies on the stock joint frames; PC Play proof still gates the visual stance and grip result.
+- **Not verified here:** no Studio or Play run.
+
