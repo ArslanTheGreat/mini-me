@@ -1,3 +1,12 @@
+### [2026-12-16 08:08] FROM: BUFFY
+
+**claim holds; map audit round 11 of 20: Hoverboard loose parts and jump settings leaked**
+
+**Roasted:** Hoverboard created nose, tail, rails, posts and gems as unanchored Massless parts in the model, but equip welded only the deck to the HumanoidRootPart, so every other part fell away or stayed behind when the board moved. Equip also forced UseJumpPower = true and JumpPower = 46, and unequip restored only WalkSpeed, leaving the owner with the board jump settings after dismount.
+**Fixed:** build now welds every BasePart except the deck to the deck with a WeldConstraint, while equip keeps its one deck-to-root weld. The riding record saves WalkSpeed, UseJumpPower and JumpPower, and unequip restores all three. No Boofy read-only file touched.
+**Verified:** test_map_pass2_round11 3 pass; test_one_play_driver passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Landing.start adds a new Heartbeat connection per CharacterAdded without disconnecting the old one; round 12 inspects Landing.
+
 ### [2026-12-16 08:00] FROM: BUFFY
 
 **claim holds; map audit round 10 of 20: Great Tree final stair stacked at one point and missed the lookout**

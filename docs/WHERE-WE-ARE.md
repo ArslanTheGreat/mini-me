@@ -379,3 +379,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_map_pass2_round10 3 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 - **New problems:** Hoverboard parts are unanchored and only the deck is welded, and jump settings are not restored; round 11 inspects Hoverboard.
 - **Not verified here:** no Studio or Play run.
+
+## 08:08 UTC - Map-wide pass 2 round 11 of 20
+
+- **Findings:** Hoverboard created nose, tail, rails, posts and gems as unanchored Massless parts in the model, but equip welded only the deck to the HumanoidRootPart, so every other part fell away or stayed behind when the board moved. Equip also forced UseJumpPower = true and JumpPower = 46, and unequip restored only WalkSpeed, leaving the owner with the board jump settings after dismount.
+- **Fixed:** build now welds every BasePart except the deck to the deck with a WeldConstraint, while equip keeps its one deck-to-root weld. The riding record saves WalkSpeed, UseJumpPower and JumpPower, and unequip restores all three. No Boofy read-only file touched.
+- **Checks:** test_map_pass2_round11 3 pass; test_one_play_driver passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+- **New problems:** Landing.start adds a new Heartbeat connection per CharacterAdded without disconnecting the old one; round 12 inspects Landing.
+- **Not verified here:** no Studio or Play run.

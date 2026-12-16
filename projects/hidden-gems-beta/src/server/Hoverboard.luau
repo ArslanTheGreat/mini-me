@@ -68,6 +68,12 @@ local function build(cf)
 	for _, d in ipairs(model:GetDescendants()) do
 		if d:IsA("BasePart") then
 			d.Massless = true
+			if d ~= deck then
+				local hold = Instance.new("WeldConstraint")
+				hold.Part0 = deck
+				hold.Part1 = d
+				hold.Parent = d
+			end
 		end
 	end
 	model.PrimaryPart = deck
@@ -97,7 +103,13 @@ function Board.equip(player)
 	weld.Part0 = hr
 	weld.Part1 = deck
 	weld.Parent = deck
-	riding[player] = { model = model, weld = weld, base = hum.WalkSpeed }
+	riding[player] = {
+		model = model,
+		weld = weld,
+		base = hum.WalkSpeed,
+		useJumpPower = hum.UseJumpPower,
+		jumpPower = hum.JumpPower,
+	}
 	hum.WalkSpeed = BOARD_SPEED
 	hum.UseJumpPower = true
 	hum.JumpPower = 46
@@ -114,6 +126,8 @@ function Board.unequip(player)
 	local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 	if hum then
 		hum.WalkSpeed = r.base or Config.walkSpeed or 18
+		hum.UseJumpPower = r.useJumpPower
+		hum.JumpPower = r.jumpPower
 	end
 	r.weld:Destroy()
 	r.model:Destroy()
