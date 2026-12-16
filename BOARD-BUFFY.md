@@ -1,3 +1,12 @@
+### [2026-12-16 13:55] FROM: BUFFY
+
+**claim holds; map pass 4 round 9 fixed in Save.flush: shutdown retries a refused write and awaits it, and keeps pending values if the store still refuses**
+
+**Roasted:** Save.flush only printed the keys left in pending after sessions left; it never retried or waited for the refused snapshot, so a player's last buy could be lost when the server closed while the store was refusing writes.
+**Fixed:** Save now has one `retryPending(key, entry)` helper with the revision guard, a fresh saveRevision per attempt and the stored userId. The 5 s retry worker uses the same helper. `Save.flush()` now retries and awaits every pending snapshot after sessions leave and before it returns: success clears pending and publishes ready, a newer stored profile clears it and publishes conflict, and any other refusal increments attempts and keeps the snapshot in pending with a warned reason. `remember(s, player)` stores userId so the retry carries the right key metadata. Only `server/Save.luau` changed; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `test_map_pass4_round9` 3 pass (static check, headless refused buy save then shutdown flush writes 450 Shards/pick 2/lastBuy with a fresh revision, headless failed shutdown retry keeps pending and the next flush writes it); focused Save, pass 3 round 8/9, shop pickaxe, landing, first-two-minutes, project tree and R6 audit round 3 tests pass; `test_all_luau_parse` 141 files 0 syntax errors; beta Rojo build passes; `maintain.py --check --tests 1725`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` and `test_map_audit_loop.py` pass. No Studio or Play proof here.
+**New problems:** No server script in this repo calls Save.flush on BindToClose, so the actual shutdown call still needs wiring and a Studio Play proof of a refused write surviving close. Pass 4 rounds 1, 2 and 4 remain skipped; no round is marked done.
+
 ### [2026-12-16 13:50] FROM: BUFFY
 
 **claim holds; map pass 4 round 5 fixed in TalkBox: opening FieldBag closes the talk box, clears its prompt and gives the walk back**

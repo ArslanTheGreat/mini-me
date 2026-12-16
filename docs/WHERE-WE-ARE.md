@@ -619,3 +619,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 13:50 UTC - Map pass 4 round 5: FieldBag closes the talk box
 
 - **Map pass 4 round 5 (13:50 UTC):** `TalkBox` now closes when FieldBag opens (`_G.HG_bagOpen` or the enabled FieldBag ScreenGui), clears the talk prompt attributes and displayed lines, and restores WalkSpeed; the existing bag, gems and shop panel checks stay. Source and tests only; needs a Studio Play frame showing the box closes and the player can walk. No Boofy read-only or R6 movement file touched.
+
+## 13:55 UTC - Map pass 4 round 9: shutdown retry for refused saves
+
+- **Map pass 4 round 9 (13:55 UTC):** `Save.flush` now retries and awaits every refused snapshot before shutdown returns, clears it on success or a newer stored profile, and keeps it in `pending` when the store still refuses; `retryPending` adds a fresh revision and userId, shared with the 5 s worker. Source and tests only; needs a Studio Play proof once a BindToClose caller is wired. No Boofy read-only or R6 movement file touched.

@@ -218,13 +218,35 @@ local function attempt(s, player): (boolean, string)
 end
 
 -- Keep a refused write. The retry worker below owns it until the store takes it.
-local function remember(s)
+local function remember(s, player)
 	pending[s.key] = {
 		key = s.key,
+		userId = player and player.UserId or nil,
 		expected = s.expected,
 		snapshot = copy(s.profile),
 		attempts = 0,
 	}
+end
+
+-- Retry one kept snapshot with the revision guard. Returns ok and a short reason.
+local function retryPending(key, entry): (boolean, string)
+	if not store then return false, "no store" end
+	local conflict = false
+	local snapshot = copy(entry.snapshot)
+	snapshot.saveRevision = HttpService:GenerateGUID(false)
+	local ok, result = pcall(function()
+		return store:UpdateAsync(key, function(previous, info)
+			if (previous ~= nil and type(previous) ~= "table") or ((previous and previous.saveRevision) ~= entry.expected) then
+				conflict = true
+				return nil
+			end
+			return snapshot, (entry.userId and { entry.userId } or nil), info and info:GetMetadata() or {}
+		end)
+	end)
+	if conflict then return false, "newer profile" end
+	if not ok then return false, tostring(result) end
+	if result == nil then return false, "no result" end
+	return true, "ok"
 end
 
 -- Serialize writers. Snapshot after acquiring the slot so later calls include all prior changes.
@@ -250,7 +272,7 @@ function Save.save(player)
 		warn(string.format("[Save] %s stays unwritten: the store holds a newer profile", player.Name))
 		return false
 	end
-	remember(s)
+	remember(s, player)
 	player:SetAttribute("HG_SaveState", "retry")
 	publish("retry")
 	warn(string.format("[Save] write refused for %s (%s), kept for retry", player.Name, why))
@@ -264,28 +286,19 @@ task.spawn(function()
 		task.wait(5)
 		if store and next(pending) ~= nil then
 			for key, entry in pairs(pending) do
-				local conflict = false
-				local ok, result = pcall(function()
-					return store:UpdateAsync(key, function(previous, info)
-						if (previous ~= nil and type(previous) ~= "table") or ((previous and previous.saveRevision) ~= entry.expected) then
-							conflict = true
-							return nil
-						end
-						return entry.snapshot, (entry.userId and { entry.userId } or nil), info and info:GetMetadata() or {}
-					end)
-				end)
-				if conflict then
-					pending[key] = nil
-					publish("conflict")
-					warn(string.format("[Save] dropped a retry for %s: the store holds a newer profile", key))
-				elseif ok and result ~= nil then
+				local ok, why = retryPending(key, entry)
+				if ok then
 					pending[key] = nil
 					publish("ready")
 					print(string.format("[Save] retry wrote %s after %d attempt(s)", key, entry.attempts + 1))
+				elseif why == "newer profile" then
+					pending[key] = nil
+					publish("conflict")
+					warn(string.format("[Save] dropped a retry for %s: the store holds a newer profile", key))
 				else
 					entry.attempts += 1
 					if entry.attempts % 6 == 1 then
-						warn(string.format("[Save] retry %d for %s failed: %s", entry.attempts, key, tostring(result)))
+						warn(string.format("[Save] retry %d for %s failed: %s", entry.attempts, key, tostring(why)))
 					end
 				end
 			end
@@ -307,9 +320,26 @@ function Save.flush()
 	closing = true
 	for player in pairs(table.clone(sessions)) do task.spawn(Save.leave, player) end
 	while next(sessions) do task.wait() end
-	-- last chance for anything the store refused earlier
-	for key in pairs(pending) do
-		print(string.format("[Save] server closing with a write still pending: %s", key))
+	-- Last chance: retry and await every refused snapshot before the server closes. A successful retry
+	-- clears pending; a store that still refuses keeps the snapshot in pending for the next flush.
+	for key, entry in pairs(table.clone(pending)) do
+		if store then
+			local ok, why = retryPending(key, entry)
+			if ok then
+				pending[key] = nil
+				publish("ready")
+				print(string.format("[Save] shutdown retry wrote %s after %d attempt(s)", key, entry.attempts + 1))
+			elseif why == "newer profile" then
+				pending[key] = nil
+				publish("conflict")
+				warn(string.format("[Save] dropped a shutdown retry for %s: the store holds a newer profile", key))
+			else
+				entry.attempts += 1
+				warn(string.format("[Save] server closing with a write still pending: %s (kept: %s)", key, tostring(why)))
+			end
+		else
+			warn(string.format("[Save] server closing with a write still pending: %s (kept: no store)", key))
+		end
 	end
 end
 
