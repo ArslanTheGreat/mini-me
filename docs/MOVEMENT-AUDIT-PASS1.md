@@ -51,6 +51,8 @@ This audit follows the repo truth and does not change the locked lean numbers to
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Round 16** - Reset sprint FOV on a new local character. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_movement_pass1_round16.py`. Proof: `captures/movement-audit-pass1/round-16/`.
+
 - **Round 15** - FootIK ground ray respects collision. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_movement_pass1_round15.py`. Proof: `captures/movement-audit-pass1/round-15/`.
 
 - **Round 14** - MOVE-POSE eight-direction notes match the module. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_movement_pass1_round14.py`. Proof: `captures/movement-audit-pass1/round-14/`.

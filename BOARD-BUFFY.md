@@ -1,5 +1,12 @@
 ### [2026-12-16 22:35] FROM: BUCK
 
+**claim holds; movement audit pass 1 round 16: Reset sprint FOV on a new local character**
+
+Fixed: MovePoseRunner.fovCharacter tracks the local body; easeFov resets MovePoseRunner.fov to FOV.base when the local character changes.
+Verified: test_movement_pass1_round16 pass, focused movement tests pass, baseline OK, maintain/day/queue/truth/proof-ledger checks pass; proof captures/movement-audit-pass1/round-16/; TEST ONLY, no Studio Play claim.
+
+### [2026-12-16 22:35] FROM: BUCK
+
 **claim holds; movement audit pass 1 round 15: FootIK ground ray respects collision**
 
 Fixed: FootIK.step now sets params.RespectCanCollide = true on its ground ray.

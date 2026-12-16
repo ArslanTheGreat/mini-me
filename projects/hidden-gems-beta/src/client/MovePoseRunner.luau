@@ -307,9 +307,9 @@ MovePoseRunner.runners = runners
 
 -- PASS 179: THE FIELD OF VIEW. The camera widens 8 degrees with the sprint gear over 0.4 s, and comes back
 -- when the sprint ends. Only the local player's camera is touched; every other runner leaves it alone.
-MovePoseRunner.fov = MovePose.FOV.base
+MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovCharacter = nil
 function MovePoseRunner.easeFov(character, state, dt)
-	local player = Players.LocalPlayer
+	if MovePoseRunner.fovCharacter ~= character then MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovCharacter = character end; local player = Players.LocalPlayer
 	if not player or player.Character ~= character then
 		return MovePoseRunner.fov
 	end
