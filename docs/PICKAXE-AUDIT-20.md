@@ -77,6 +77,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 1 round 17** - PickaxeSwing.playR6 refuses a dead or missing Humanoid. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round17.py`. Proof: `captures/pickaxe-audit-pass1/round-17/`.
+
 - **Pass 1 round 16** - Pickaxe.ungrip requires matching handle before destroying HGGrip. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round16.py`. Proof: `captures/pickaxe-audit-pass1/round-16/`.
 
 - **Pass 1 round 15** - Align pickaxe Reach attribute and client fallback with server 13. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round15.py`. Proof: `captures/pickaxe-audit-pass1/round-15/`.
