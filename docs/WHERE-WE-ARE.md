@@ -627,3 +627,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 14:00 UTC - Pass 4 loose end: Save.flush bound to BindToClose
 
 - **Pass 4 loose end (14:00 UTC):** `Save.bindShutdown()` now registers one `game:BindToClose` callback that calls `Save.flush()`, guarded by a local `shutdownBound` flag; `VillageCavern.start()` calls it once before the build and before DeepWell starts. Source and tests only; needs a Studio Play proof of a refused write surviving close, and `Save.leave` still needs its `PlayerRemoving` caller. No Boofy read-only or R6 movement file touched.
+
+## 14:05 UTC - Map pass 4 round 6: Deep Well paid pull lock and cooldown
+
+- **Map pass 4 round 6 (14:05 UTC):** `DeepWell` now has a per-player `busy` lock and a 0.5 s `PULL_COOLDOWN` shared by `DeepWell.pull` and `DeepWell.pullMany` through `paidPull`; a second call in the same frame or while the first is saving returns `{ ok = false, reason = "busy" }` or `"cooldown"`, the lock releases on every return and error path, and PlayerRemoving clears both tables. Source and tests only; needs a Studio Play proof of a fast double tap and a bulk pull overlap. No Boofy read-only or R6 movement file touched.

@@ -1,7 +1,7 @@
 # MAP-AUDIT-20 pass 4 plan (2026-12-16)
 
-**Status: PARTLY STARTED; NO ROUND IS DONE.** Rounds 3, 5 and 9 are fixed with tests only and wait
-on their Studio Play frames; the Save.flush BindToClose loose end is wired once from
+**Status: PARTLY STARTED; NO ROUND IS DONE.** Rounds 3, 5, 6 and 9 are fixed with tests only and
+wait on their Studio Play frames; the Save.flush BindToClose loose end is wired once from
 `VillageCavern.start()` through `Save.bindShutdown()` (tests only, needs Play proof); rounds 1, 2
 and 4 were skipped for now because they touch Boofy's read-only HUD files or need his FieldBag and
 Shop UI; all other rounds are `PLANNED`.

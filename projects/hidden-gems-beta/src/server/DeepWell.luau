@@ -20,6 +20,7 @@ DeepWell.COST = Economy.wellPull
 DeepWell.BULK_COST = Economy.wellPullBulk
 DeepWell.DUST_PER_SEAM = Economy.shardsPerSeam
 DeepWell.DUPLICATE_REFUND = Economy.duplicateRefund
+DeepWell.PULL_COOLDOWN = 0.5
 DeepWell.RANKS = { "C", "B", "A", "S", "SS" }
 DeepWell.RATES = { C = 60, B = 28, A = 9, S = 2.5, SS = 0.5 }
 DeepWell.GIRLS = {
@@ -45,6 +46,8 @@ DeepWell.GIRLS = {
 
 local STORE = "HiddenGemsBetaSummon1"
 local profiles = {}
+local busy = {}
+local nextPullAt = {}
 local store = nil
 
 local function blank()
@@ -215,33 +218,70 @@ local function rollOnce(player: Player)
 	}
 end
 
+-- Pass 4 round 6: one paid pull per player at a time, with a short cooldown after a paid pull.
+local function beginPaidPull(player: Player): (boolean, string?, number?)
+	if busy[player] then
+		return false, "busy", 0
+	end
+	local now = os.clock()
+	local readyAt = nextPullAt[player] or 0
+	if now < readyAt then
+		return false, "cooldown", readyAt - now
+	end
+	busy[player] = true
+	return true, nil, 0
+end
+
+local function endPaidPull(player: Player, charged: boolean)
+	busy[player] = nil
+	if charged then
+		nextPullAt[player] = os.clock() + DeepWell.PULL_COOLDOWN
+	end
+end
+
+local function paidPull(player: Player, cost: number, run: () -> any)
+	local allowed, why, wait = beginPaidPull(player)
+	if not allowed then
+		return { ok = false, reason = why, wait = wait, dust = walletShards(player), cost = cost }
+	end
+	local ok, result = pcall(run)
+	endPaidPull(player, ok and type(result) == "table" and result.ok == true)
+	if not ok then
+		warn("[DeepWell] pull failed: " .. tostring(result))
+		return { ok = false, reason = "pull failed", dust = walletShards(player), cost = cost }
+	end
+	return result
+end
+
 -- Server-authoritative single pull. Returns the whole result, pity before and after included.
 function DeepWell.pull(player: Player)
 	local p = profiles[player]
 	if not p then
 		return { ok = false, reason = "no profile" }
 	end
-	local balance = walletShards(player)
-	if balance < DeepWell.COST then
-		return { ok = false, reason = "not enough shards", dust = balance, cost = DeepWell.COST }
-	end
-	local spent = pcall(function()
-		return WalletModule().spend(player, "shards", DeepWell.COST, "deepwell pull")
+	return paidPull(player, DeepWell.COST, function()
+		local balance = walletShards(player)
+		if balance < DeepWell.COST then
+			return { ok = false, reason = "not enough shards", dust = balance, cost = DeepWell.COST }
+		end
+		local spent = pcall(function()
+			return WalletModule().spend(player, "shards", DeepWell.COST, "deepwell pull")
+		end)
+		if not spent then
+			return { ok = false, reason = "wallet refused", dust = balance, cost = DeepWell.COST }
+		end
+		-- a pull pays Lumen at the Config price
+		pcall(function()
+			WalletModule().add(player, "lumen", Config.economy.lumen.perPull, "deepwell pull")
+		end)
+		p.dust = walletShards(player)
+		local r = rollOnce(player)
+		push(player)
+		saveProfile(player)
+		r.ok = true
+		r.dust = p.dust
+		return r
 	end)
-	if not spent then
-		return { ok = false, reason = "wallet refused", dust = balance, cost = DeepWell.COST }
-	end
-	-- a pull pays Lumen at the Config price
-	pcall(function()
-		WalletModule().add(player, "lumen", Config.economy.lumen.perPull, "deepwell pull")
-	end)
-	p.dust = walletShards(player)
-	local r = rollOnce(player)
-	push(player)
-	saveProfile(player)
-	r.ok = true
-	r.dust = p.dust
-	return r
 end
 
 -- Ten pulls for 450: ten for the price of nine. Same rolls, same pity, same refunds.
@@ -250,31 +290,33 @@ function DeepWell.pullMany(player: Player, count: number)
 	if not p then
 		return { ok = false, reason = "no profile" }
 	end
-	local cost = DeepWell.BULK_COST
 	if count ~= 10 then
 		return { ok = false, reason = "bulk size is ten" }
 	end
-	local balance = walletShards(player)
-	if balance < cost then
-		return { ok = false, reason = "not enough shards", dust = balance, cost = cost }
-	end
-	local spent = pcall(function()
-		return WalletModule().spend(player, "shards", cost, "deepwell ten pull")
+	return paidPull(player, DeepWell.BULK_COST, function()
+		local cost = DeepWell.BULK_COST
+		local balance = walletShards(player)
+		if balance < cost then
+			return { ok = false, reason = "not enough shards", dust = balance, cost = cost }
+		end
+		local spent = pcall(function()
+			return WalletModule().spend(player, "shards", cost, "deepwell ten pull")
+		end)
+		if not spent then
+			return { ok = false, reason = "wallet refused", dust = balance, cost = cost }
+		end
+		pcall(function()
+			WalletModule().add(player, "lumen", Config.economy.lumen.perPull * count, "deepwell ten pull")
+		end)
+		p.dust = walletShards(player)
+		local results = {}
+		for i = 1, count do
+			table.insert(results, rollOnce(player))
+		end
+		push(player)
+		saveProfile(player)
+		return { ok = true, bulk = true, results = results, dust = p.dust, cost = cost, pityAfter = { A = p.pityA, S = p.pityS } }
 	end)
-	if not spent then
-		return { ok = false, reason = "wallet refused", dust = balance, cost = cost }
-	end
-	pcall(function()
-		WalletModule().add(player, "lumen", Config.economy.lumen.perPull * count, "deepwell ten pull")
-	end)
-	p.dust = walletShards(player)
-	local results = {}
-	for i = 1, count do
-		table.insert(results, rollOnce(player))
-	end
-	push(player)
-	saveProfile(player)
-	return { ok = true, bulk = true, results = results, dust = p.dust, cost = cost, pityAfter = { A = p.pityA, S = p.pityS } }
 end
 
 -- ---------------------------------------------------------------- the portal
@@ -659,6 +701,8 @@ function DeepWell.start()
 	Players.PlayerRemoving:Connect(function(player)
 		saveProfile(player)
 		profiles[player] = nil
+		busy[player] = nil
+		nextPullAt[player] = nil
 	end)
 
 	spawnGirls()

@@ -1,3 +1,12 @@
+### [2026-12-16 14:05] FROM: BUFFY
+
+**claim holds; map pass 4 round 6 fixed in DeepWell: paid pulls hold a per-player busy lock and 0.5 s cooldown**
+
+**Roasted:** DeepWell.pull and pullMany had no server-side per-player lock or cooldown, so two calls in the same frame or overlapping during the save could both spend Shards.
+**Fixed:** DeepWell now has `PULL_COOLDOWN = 0.5`, per-player `busy` and `nextPullAt` tables, `beginPaidPull`/`endPaidPull`, and one `paidPull` wrapper used by both `DeepWell.pull` and `DeepWell.pullMany`. A second call while the first is in flight returns `{ ok = false, reason = "busy" }`; a call inside the cooldown returns `{ ok = false, reason = "cooldown" }`; the lock is released on every return and error path, cooldown starts only after a paid pull, and PlayerRemoving clears both tables. Only `server/DeepWell.luau` changed; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `test_map_pass4_round6` 3 pass (static lock/cooldown check, headless two same-frame pulls charge once with balance 500 -> 450 and one pull, headless overlapping bulk pull holds the busy lock and spends once); focused DeepWell and map audit tests pass; `test_all_luau_parse` 141 files 0 syntax errors; beta Rojo build passes; `maintain.py --check --tests 1731`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` pass. No Studio or Play proof here.
+**New problems:** Round 6 still needs a Studio Play proof of a fast double tap and a bulk pull overlap; pass 4 rounds 1, 2 and 4 remain skipped; no round is marked done.
+
 ### [2026-12-16 14:00] FROM: BUFFY
 
 **claim holds; pass 4 loose end fixed: Save.flush is bound once to BindToClose from the server boot path**
