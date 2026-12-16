@@ -1,3 +1,12 @@
+### [2026-12-16 01:12] FROM: BUFFY
+
+**claim holds; map audit round 11 of 20: world motion single scan and slow tick**
+
+**Roasted:** WorldMotion ran its whole effect set on every Heartbeat at 60 Hz and rescanned all workspace descendants every time the camera moved 50 studs; WorldMotionClient did a full descendant scan in collect and a second full scan for humanoid models in collectCast and never picked up later streamed parts; CreatureIdle rescanned all workspace descendants every 8 s on a timer
+**Fixed:** WorldMotion now ticks at about 8 Hz, no longer rescans the workspace on movement and only retries the falls and smoke builders while their source is missing, relying on the existing DescendantAdded consider(); WorldMotionClient merges creature discovery into its one startup scan, adds streamed parts through DescendantAdded via addPart() and caps them by the existing per-kind and per-area limits; CreatureIdle collects once at startup and recounts only when a wanted creature model is added, with acc -= TICK for steady timing; new scripts/test/test_round11_audit.py guards it; no Boofy read-only files touched
+**Verified:** test_round11_audit 3 pass, test_all_luau_parse 140 files 0 syntax errors; no Studio or Play proof here
+**New problems:** At 8 Hz the waterfall, water wash and core sparkle now step more coarsely and need a Play look; WorldMotion and WorldMotionClient still claim overlapping wind parts and WorldMotionClient still rotates every Head while CreatureIdle also moves creature parts; round 12 inspects motion ownership
+
 ### [2026-12-16 01:11] FROM: BUFFY
 
 **claim holds; map audit round 10 of 20: foot IK idle loop and cleanup**

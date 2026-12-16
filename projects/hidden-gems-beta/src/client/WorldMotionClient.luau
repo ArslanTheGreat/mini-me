@@ -9,6 +9,8 @@ local RunService = game:GetService("RunService")
 local TICK = 0.12 -- about eight updates a second
 local moving = {} -- { part, base, kind, phase, amp }
 local counts = {}
+local cast = {}
+local creatures = {}
 
 local function add(part, kind, amp)
 	table.insert(moving, {
@@ -61,28 +63,47 @@ local function want(kind, pos)
 	return true
 end
 
+-- Pass 169: one pass for parts and creatures, and streaming parts are added one at a time by
+-- DescendantAdded instead of a repeat full scan.
+local function addPart(d)
+	if not d:IsA("BasePart") then
+		return
+	end
+	local n = string.lower(d.Name)
+	if (string.find(n, "fall") or string.find(n, "cascade") or string.find(n, "water")) and want("water", d.Position) then
+		add(d, "water", 0.6)
+		note(d.Position)
+	elseif (string.find(n, "crown plate") or string.find(n, "canopy layer") or string.find(n, "hanging moss")
+		or string.find(n, "banner") or string.find(n, "rope")) and want("wind", d.Position) then
+		add(d, "wind", 1)
+		note(d.Position)
+	elseif (string.find(n, "flame") or string.find(n, "brazier") or string.find(n, "cage lamp")) and want("fire", d.Position) then
+		add(d, "fire", 1)
+		note(d.Position)
+	elseif (d.Name == "Head" or d.Name == "Head ") and d.Parent and d.Parent:IsA("Model")
+		and want("cast", d.Position) then
+		add(d, "cast", 1)
+		note(d.Position)
+	end
+end
+
 local function collect()
 	for _, d in ipairs(workspace:GetDescendants()) do
 		if d:IsA("BasePart") then
-			local n = string.lower(d.Name)
-			if (string.find(n, "fall") or string.find(n, "cascade") or string.find(n, "water")) and want("water", d.Position) then
-				add(d, "water", 0.6)
-				note(d.Position)
-			elseif (string.find(n, "crown plate") or string.find(n, "canopy layer") or string.find(n, "hanging moss")
-				or string.find(n, "banner") or string.find(n, "rope")) and want("wind", d.Position) then
-				add(d, "wind", 1)
-				note(d.Position)
-			elseif (string.find(n, "flame") or string.find(n, "brazier") or string.find(n, "cage lamp")) and want("fire", d.Position) then
-				add(d, "fire", 1)
-				note(d.Position)
-			elseif (d:IsA("BasePart") and (d.Name == "Head" or d.Name == "Head ") and d.Parent and d.Parent:IsA("Model")
-				and want("cast", d.Position)) then
-				add(d, "cast", 1)
-				note(d.Position)
+			addPart(d)
+		elseif d:IsA("Model") and d:FindFirstChildOfClass("Humanoid") and not string.find(d.Name, "Person_") then
+			local root = d:FindFirstChild("HumanoidRootPart") or d:FindFirstChild("Head") or d.PrimaryPart
+			if root and root:IsA("BasePart") and root.Anchored then
+				table.insert(creatures, { part = root, base = root.CFrame, phase = math.random() * 6 })
 			end
 		end
 	end
 end
+workspace.DescendantAdded:Connect(function(d)
+	if d:IsA("BasePart") then
+		addPart(d)
+	end
+end)
 
 local function tick(t)
 	for _, m in ipairs(moving) do
@@ -112,8 +133,6 @@ end
 -- ---------------------------------------------------------------- the cast
 -- Nine townsfolk, each with a work loop on the same slow tick. The arms are driven through their
 -- Motor6D transforms, so nothing fights the rig and nothing is sent over the network.
-local cast = {}
-local creatures = {}
 
 local ROLE = {
 	smith = { joint = "Right Shoulder", amp = 0.55, speed = 3.2 },
@@ -168,14 +187,6 @@ local function collectCast()
 						end
 					end
 				end
-			end
-		end
-	end
-	for _, m in ipairs(workspace:GetDescendants()) do
-		if m:IsA("Model") and m:FindFirstChildOfClass("Humanoid") and not string.find(m.Name, "Person_") then
-			local root = m:FindFirstChild("HumanoidRootPart") or m:FindFirstChild("Head") or m.PrimaryPart
-			if root and root:IsA("BasePart") and root.Anchored then
-				table.insert(creatures, { part = root, base = root.CFrame, phase = math.random() * 6 })
 			end
 		end
 	end

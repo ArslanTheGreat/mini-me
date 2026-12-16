@@ -342,30 +342,39 @@ local lanternCursor = 1
 local seamCursor = 1
 local crystalCursor = 1
 local slow = 0
-local lastScanAt: Vector3? = nil
 local PLANT_BUDGET = 10
 local LANTERN_BUDGET = 10
 local FOAM_SPEED = 0.42
+-- Pass 169: one slow tick at about 8 Hz instead of running the whole effect set every frame.
+local TICK = 0.12
+local tickAcc = 0
 
 fullScan()
 buildFalls()
 buildSmoke()
 
 RunService.Heartbeat:Connect(function(dt: number)
-	clock += dt
+	tickAcc += dt
+	if tickAcc < TICK then
+		return
+	end
+	local step = tickAcc
+	tickAcc = 0
+	clock += step
 	local camPos = if camera then camera.CFrame.Position else Vector3.new(0, 0, 0)
 
-	-- discovery: only when the player has moved, never per frame
+	-- Pass 169: no whole-workspace rescan on movement. DescendantAdded feeds consider() one part at a time;
+	-- only the one-time falls and smoke builders retry until their source parts exist.
 	if slow > 1 then
 		slow = 0
-		if not lastScanAt or (camPos - lastScanAt).Magnitude > 50 then
-			lastScanAt = camPos
-			fullScan()
+		if not face then
 			buildFalls()
+		end
+		if #smokeAnchors == 0 then
 			buildSmoke()
 		end
 	end
-	slow += dt
+	slow += step
 
 	if face then
 		local near = (camPos - face.centre).Magnitude < FALL_RANGE

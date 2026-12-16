@@ -81,7 +81,7 @@ RunService.Heartbeat:Connect(function(dt)
 	if acc < TICK then
 		return
 	end
-	acc = 0
+	acc -= TICK
 	for _, c in ipairs(list) do
 		if c.part and c.part.Parent then
 			local s = math.sin(os.clock() * c.speed + c.phase)
@@ -102,13 +102,30 @@ RunService.Heartbeat:Connect(function(dt)
 	end
 end)
 
+-- Pass 169: collect once at startup, then only when a wanted creature model arrives. The old 8 s full
+-- rescan walked all workspace descendants over and over for no change.
+local pendingCollect = false
+local wantedModels = { CaveBat = true, GlowMoth = true, RockBeetle = true, Mundane_Lion = true }
+local function recollectSoon()
+	if pendingCollect then
+		return
+	end
+	pendingCollect = true
+	task.defer(function()
+		task.wait(0.2)
+		pendingCollect = false
+		collect()
+	end)
+end
+workspace.DescendantAdded:Connect(function(d)
+	if d:IsA("Model") and wantedModels[d.Name] then
+		recollectSoon()
+	end
+end)
+
 task.spawn(function()
 	task.wait(4)
 	collect()
-	while true do
-		task.wait(8)
-		collect()
-	end
 end)
 
 _G.HG_CREATURE_RECOLL = collect
