@@ -562,6 +562,20 @@ local function swingReach(player: Player): { number }
 	return hits
 end
 
+-- Master's rule: a bare hand does nothing without a pickaxe in hand.
+local function pickaxeInHand(player: Player): boolean
+	local ch = player.Character
+	if not ch then
+		return false
+	end
+	for _, child in ipairs(ch:GetChildren()) do
+		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+			return true
+		end
+	end
+	return false
+end
+
 local swingWired = nil
 
 local function startRemotes()
@@ -593,7 +607,11 @@ local function startRemotes()
 	swingWired = swing
 
 	swing.OnServerEvent:Connect(function(player, dir)
-		-- Bare hands swing too; the tier gate lives in PhysicalMining.strike for the seam itself.
+		-- Master's rule: a bare hand does nothing without a pickaxe in hand.
+		if not pickaxeInHand(player) then
+			print("[MineLife] bare hand swing refused: no pickaxe in hand")
+			return
+		end
 		player:SetAttribute("Mine_Swings", (player:GetAttribute("Mine_Swings") or 0) + 1)
 		-- Pass 161: the seam hit moved to PhysicalMining, which binds its own listener on the same Swing remote.
 		-- One swing, one strike, and a place with no MineLife still gets a hit and a reason when it is refused.

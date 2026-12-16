@@ -13,6 +13,7 @@
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 1 round 4: Server creature swing requires a pickaxe in hand — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-04/`; test `scripts/test/test_pickaxe_pass1_round04.py`.
 - Pass 1 round 3: Server seam strike refuses a bare hand before effects — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-03/`; test `scripts/test/test_pickaxe_pass1_round03.py`.
 - Pass 1 round 2: Client swing requires a pickaxe in hand; bare hand does nothing — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-02/`; test `scripts/test/test_pickaxe_pass1_round02.py`.
 - Pass 1 round 1: Remove every Right Shoulder.Transform write; joint C0 only — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-01/`; test `scripts/test/test_pickaxe_pass1_round01.py`.

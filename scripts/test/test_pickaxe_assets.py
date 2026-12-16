@@ -205,7 +205,7 @@ class SwingTest(unittest.TestCase):
         self.assertIn("local hasPickaxe = pickaxeInHand(player) ~= nil", self.mining)
         self.assertNotIn("Bare hands are a legal strike", self.mining)
         self.assertIn("Bare hands still swing on the same R6 arm", self.src)
-        self.assertIn("Bare hands swing too; the tier gate lives in PhysicalMining.strike for the seam itself.", self.mine)
+        self.assertIn("if not pickaxeInHand(player) then", self.mine)
 
     def test_a_break_does_not_leave_the_player_bare_handed(self) -> None:
         self.assertIn('pcall(ToolOwn.equip, player, "pickaxe")', self.own)
