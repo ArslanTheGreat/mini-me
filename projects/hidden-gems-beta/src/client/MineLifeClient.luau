@@ -615,6 +615,9 @@ local function hookTool(tool: Instance)
 		end
 	end)
 	asTool.Equipped:Connect(function()
+		if tool:GetAttribute("ToolId") ~= "pickaxe" then
+			return
+		end
 		-- A fresh equip always starts the pattern at straight down (click 1).
 		PickaxeClip.patternReset(pattern)
 		stopPatternLoop()
@@ -625,6 +628,9 @@ local function hookTool(tool: Instance)
 			if mark and mark:IsA("StringValue") then mark.Value else "none, the Animator clip swings the arm"))
 	end)
 	asTool.Unequipped:Connect(function()
+		if tool:GetAttribute("ToolId") ~= "pickaxe" then
+			return
+		end
 		-- keep the hook: the connection still exists after a re-equip, so clearing it here would connect
 		-- Activated twice and fire two swings on one click. Reset the pattern so the first click after the
 		-- re-equip starts at straight down again.

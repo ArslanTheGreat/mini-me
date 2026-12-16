@@ -1,0 +1,15 @@
+PICKAXE AUDIT PASS 2 ROUND 12
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass2_round12.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round12  # before fix
+baseline failed before fix: PhysicalMining read only BETA_Pick (recorded during initial run)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round12 scripts.test.test_bare_hands scripts.test.test_place_contract scripts.test.test_first_two_minutes_audit  # after fix
+................
+----------------------------------------------------------------------
+Ran 16 tests in 0.031s
+
+OK
+EXIT=0

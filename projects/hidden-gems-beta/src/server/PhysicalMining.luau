@@ -178,8 +178,29 @@ local function pickaxeInHand(player: Player): Tool?
 	return nil
 end
 
+local function ladderModule()
+	local ok, mod = pcall(function()
+		return require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("PickaxeLadder"))
+	end)
+	return if ok then mod else nil
+end
+
 local function toolOf(player: Player)
-	local pick = player:GetAttribute("BETA_Pick")
+	local pick = nil
+	local tool = pickaxeInHand(player)
+	if tool then
+		local key = tool:GetAttribute("Tier")
+		local L = ladderModule()
+		if type(key) == "string" and L and L.byKey then
+			local _, keyPick = L.byKey(key)
+			if type(keyPick) == "number" then
+				pick = keyPick
+			end
+		end
+	end
+	if type(pick) ~= "number" then
+		pick = player:GetAttribute("BETA_Pick")
+	end
 	if type(pick) ~= "number" then
 		pick = 1
 	end
@@ -899,8 +920,7 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	-- The only seam refusal is the tier requirement: a seam that needs a pick level the player has not got.
 	local need = tonumber(seam:GetAttribute("Pick")) or 1
 	need = math.max(1, math.floor(need))
-	local tierPick = tonumber(player:GetAttribute("BETA_Pick")) or 1
-	tierPick = math.max(1, math.floor(tierPick))
+	local tierPick = math.max(1, math.floor(pick))
 	if tierPick < need then
 		local line = string.format("This seam needs a %s.", Config.picks[need] or "better pick")
 		local Save = sibling("Save")
