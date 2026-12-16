@@ -137,6 +137,12 @@ local function clearBedrock(): number
 			local c = d.Position
 			if math.abs(c.X - Cavern.ENTRY.X) < 420 and math.abs(c.Z - 1020) < 420 then
 				d.CollisionGroup = "CavernSolid"
+				if not d:FindFirstChildOfClass("PathfindingModifier") then
+					local nav = Instance.new("PathfindingModifier")
+					nav.Label = "Cavern"
+					nav.PassThrough = true
+					nav.Parent = d
+				end
 				count += 1
 			end
 		end
@@ -246,19 +252,83 @@ end
 -- x 4354..4366 from z 866 to 905, and the rest of the street is left exactly as it stands.
 local function openMouth(): number
 	local laneMinX, laneMaxX = Cavern.ENTRY.X - 6, Cavern.ENTRY.X + 6
-	local laneMinZ, laneMaxZ = Cavern.ENTRY.Z - 6, Cavern.TIERS[1].z0 + 5
+	local laneMinZ, laneMaxZ = Cavern.ENTRY.Z - 6, Cavern.TIERS[1].z0 + 18
 	local cut = 0
-	for _, d in ipairs(workspace:GetChildren()) do
+	local targets = {}
+	for _, d in ipairs(workspace:GetDescendants()) do
 		if d:IsA("BasePart") and d.CanCollide then
-			local pos, half = d.Position, d.Size / 2
-			local minX, maxX = pos.X - half.X, pos.X + half.X
-			local minZ, maxZ = pos.Z - half.Z, pos.Z + half.Z
-			-- the street slab (top 0.00) and the low solid riser of the place's PromenadeRamp crossing
-			-- (top 0.07, measured at z 894.86, where it stood straight in the stair). Neither the treads nor
-			-- the step nose above 0.40 are touched, so the ramp the town walks on keeps its surface.
-			local cuttable = pos.Y + half.Y <= 0.2 or (pos.Y - half.Y < 0.5 and pos.Y + half.Y > -3)
-			if cuttable and d.CollisionGroup ~= "CavernSolid" and maxX > laneMinX and minX < laneMaxX and maxZ > laneMinZ and minZ < laneMaxZ then
-				local parent, name = d.Parent, d.Name
+			table.insert(targets, d)
+		end
+	end
+	for _, d in ipairs(targets) do
+		local pos, half, cf = d.Position, d.Size / 2, d.CFrame
+		-- Rotated PromenadeRamp crossing risers need their real world extents; the old size-only test
+		-- missed the diagonal slabs and left them standing in the entry stair.
+		local ex = math.abs(cf.XVector.X) * half.X + math.abs(cf.YVector.X) * half.Y + math.abs(cf.ZVector.X) * half.Z
+		local ez = math.abs(cf.XVector.Z) * half.X + math.abs(cf.YVector.Z) * half.Y + math.abs(cf.ZVector.Z) * half.Z
+		local minX, maxX = pos.X - ex, pos.X + ex
+		local minZ, maxZ = pos.Z - ez, pos.Z + ez
+		-- the street slab (top 0.00) and the low solid riser of the place's PromenadeRamp crossing
+		-- (top 0.07 at z 894.86, plus the diagonal slabs that cut the stair down to y -12). Neither the
+		-- treads nor the step nose above 0.40 are touched, so the ramp the town walks on keeps its surface.
+		local cuttable = pos.Y + half.Y <= 0.2 or (pos.Y - half.Y < 0.5 and pos.Y + half.Y > -3)
+		if cuttable and d.CollisionGroup ~= "CavernSolid" and maxX > laneMinX and minX < laneMaxX and maxZ > laneMinZ and minZ < laneMaxZ then
+			local parent, name = d.Parent, d.Name
+			local rotatedRiser = name == "Solid riser" and (math.abs(cf.XVector.Y) > 0.001 or math.abs(cf.ZVector.Y) > 0.001 or math.abs(cf.XVector.X) < 0.999)
+			if rotatedRiser then
+				-- Cut the riser in its own frame across the 12-stud lane, so the diagonal slab outside the
+				-- stair keeps its shape, rotation, colour and material.
+				local hx = half.X
+				local sMin, sMax = -hx, hx
+				local function span(origin: number, dir: number, lo: number, hi: number)
+					if math.abs(dir) < 0.000001 then
+						if origin < lo or origin > hi then
+							sMin, sMax = 1, -1
+						end
+						return
+					end
+					local a, b = (lo - origin) / dir, (hi - origin) / dir
+					if a > b then
+						a, b = b, a
+					end
+					sMin = math.max(sMin, a)
+					sMax = math.min(sMax, b)
+				end
+				span(pos.X, cf.XVector.X, laneMinX, laneMaxX)
+				span(pos.Z, cf.XVector.Z, laneMinZ, laneMaxZ)
+				local cutMin, cutMax = 1, 0
+				if sMin <= sMax then
+					cutMin = math.max(-hx, sMin - 2.2)
+					cutMax = math.min(hx, sMax + 2.2)
+				end
+				if cutMax - cutMin > 0.05 then
+					local pieces = {
+						{ name, -hx, cutMin },
+						{ name .. "_2", cutMax, hx },
+					}
+					for index, piece in ipairs(pieces) do
+						local width = piece[3] - piece[2]
+						if width > 0.05 then
+							local p = Instance.new("Part")
+							p.Name = piece[1]
+							p.Anchored = true
+							p.Size = Vector3.new(width, d.Size.Y, d.Size.Z)
+							p.CFrame = cf * CFrame.new((piece[2] + piece[3]) / 2, 0, 0)
+							p.Color = d.Color
+							p.Material = d.Material
+							p.Transparency = d.Transparency
+							p.CanCollide = true
+							p.CanQuery = d.CanQuery
+							p.CanTouch = d.CanTouch
+							p.CastShadow = d.CastShadow
+							p.CollisionGroup = d.CollisionGroup
+							p.Parent = parent
+						end
+					end
+					d:Destroy()
+					cut += 1
+				end
+			elseif math.abs(cf.XVector.Y) < 0.001 and math.abs(cf.ZVector.Y) < 0.001 and math.abs(cf.XVector.X) > 0.999 then
 				local boxes = {
 					{ minX, math.min(laneMinX, maxX), minZ, maxZ },
 					{ math.max(laneMaxX, minX), maxX, minZ, maxZ },
@@ -547,7 +617,19 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 	-- Pass 139: one slab across the whole width. Two half slabs at x +-9.5 left an 8-stud slot down the
 	-- middle of every tier, and the sun came through it: the tunnel read as pale daylight, the cut faces
 	-- washed out, and the lamps had nothing to do.
-	part(model, "Ceiling", Vector3.new(w + 2.4, 3, length), CFrame.new(x, y + h, zc), tier.rock, tier.rockMaterial)
+	if tier.id == "timber" then
+		-- The entry stair crosses this ceiling at z 900..936. Leave a 12-wide stairwell opening so the
+		-- ceiling does not seal the stair at head height; the rest of the timber ceiling stays solid.
+		local openHalf = 6
+		local openEnd = tier.z0 + 36
+		local sideWidth = (w + 2.4 - openHalf * 2) / 2
+		local rockMat = tier.rockMaterial
+		part(model, "Ceiling", Vector3.new(sideWidth, 3, length), CFrame.new(x - openHalf - sideWidth / 2, y + h, zc), tier.rock, rockMat)
+		part(model, "Ceiling_2", Vector3.new(sideWidth, 3, length), CFrame.new(x + openHalf + sideWidth / 2, y + h, zc), tier.rock, rockMat)
+		part(model, "Ceiling_3", Vector3.new(openHalf * 2, 3, tier.z1 - openEnd), CFrame.new(x, y + h, (openEnd + tier.z1) / 2), tier.rock, rockMat)
+	else
+		part(model, "Ceiling", Vector3.new(w + 2.4, 3, length), CFrame.new(x, y + h, zc), tier.rock, tier.rockMaterial)
+	end
 	for _, side in ipairs({ -1, 1 }) do
 		part(model, "Wall", Vector3.new(2.4, h, length), CFrame.new(x + side * (w / 2 + 1.2), y + h / 2, zc), tier.rock, tier.rockMaterial)
 	end

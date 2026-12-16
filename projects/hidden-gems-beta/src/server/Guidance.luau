@@ -517,7 +517,14 @@ local function canAccept(player: Player): boolean
 		return false
 	end
 	local step = STEPS[s.step]
-	return step ~= nil and not s.accepted
+	if step == nil then
+		return false
+	end
+	if not s.accepted then
+		return true
+	end
+	-- The starter step is active from the first spawn, not offered, so its quest givers stay open until the first rock is paid.
+	return step.key == "first_seam" and not (s.awarded[1] == true)
 end
 
 local function setPrompts()

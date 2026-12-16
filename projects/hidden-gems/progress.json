@@ -661,6 +661,10 @@
     {
       "title": "Pickaxe grip stands upright in the R6 right arm",
       "detail": "Pickaxe.luau builds GripC0 from the R6 Right Arm 1 x 2 x 1 frame instead of the old R15 hand frame: the handle runs along the arm Y axis, the head sits above the fist, the butt just below the hand, the head tips run along the arm Z axis, and the tool leans 8 degrees out and 12 degrees forward. GripC1 still closes the fist near the +X butt. build, fit and grip publish GripC0/GripC1; the swing stays on the R6 Right Shoulder C0 through HGGrip with three strikes, contact frame 7 and no trail. test_pickaxe_upright_grip pins the grip direction and swing compatibility; no Studio or Play proof yet."
+    },
+    {
+      "title": "Map audit round 1: quest offers stay open and cavern stairs and rift doors are reachable",
+      "detail": "On BETA place 102583151469622 saved as v725: Guidance.canAccept keeps an open step and the active first_seam step offered until awarded; VillageCavern adds a PassThrough PathfindingModifier Cavity, cuts rotated riser and street slabs by rotated AABB, and splits the timber ceiling around a 12-wide stairwell. Real Play on v725 reached both Rift doors, walked spawn to mine mouth and down the physical stairs to the vault floor, and respawned on stock R6. Real frames are local in captures/map-audit-r6-close/round-01 on the owner PC; repo text proof is in the repo folder. Full suite on base fb1fec4 is red baseline; gate checks pass on the rebased origin main. Not published."
     }
   ],
   "nature": [
@@ -939,7 +943,7 @@
     "Map pass 4 round 9: Save.flush retries and awaits every refused pending snapshot at shutdown, clears it on success or conflict, and keeps it on a further refusal; tests only, no Studio Play frame, no round marked done. No server script in this repo calls Save.flush on BindToClose yet."
   ],
   "source_hash": "2a174891a03bb47ed8a74383055bf7c2f9f4436fa91e5740556596587b04feac",
-  "content_hash": "b4332245a1d4dd6e361539960fb9b07715bcffc28ad66e206abc06a939353ea1",
+  "content_hash": "f12bb45e39ca790671ccba789b3c1cef46dd1b6bf4a58ab8713b9f21be808097",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ]

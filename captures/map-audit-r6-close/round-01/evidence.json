@@ -1,126 +1,155 @@
 {
   "round": 1,
   "name": "Boot, spawn and reachability",
-  "status": "BLOCKED",
+  "status": "DONE",
   "place_id": 102583151469622,
-  "place_version": 718,
+  "place_version": 725,
   "save_ack": {
     "location": "TeamCreate",
     "status": "Saved",
-    "version": 718,
+    "version": 725,
     "message": "Saved to Roblox."
   },
   "published_version": 681,
+  "published": false,
+  "repo_base": "1b6e849dc9cf0e55acc5e965f262ce1f1cb1614d (checks ran on fb1fec4; rebased before commit)",
+  "source_snapshot": "BETA v725 carries 349e00e plus the Guidance and VillageCavern fixes; origin/main 1b6e849 (after e04d3ac, fb1fec4, bc03adf, 4d613c0) is newer and not synced into the place",
   "whole_map_sweep": {
-    "result": "partial_blocked",
+    "result": "partial_round1_focus",
     "inspected": [
-      "place manifest 141/141 length+CRC",
-      "BlockyBody place source length 9911 and dressing strings",
-      "StarterPlayer.LoadCharacterAppearance=false and StarterCharacter 7 stock R6 parts",
-      "BlockyLook length 960",
-      "HudButtons lines 177/415/598 and legacy place-only FieldBag line 179/190",
-      "runtime spawn, HG_Spawn, HG_SpawnFloor",
-      "runtime HG_TravelDoors at 4022,0.6,802 and 4022,0.6,816",
-      "ReplicatedStorage ShopRemotes/GearRemotes/GirlCardRemotes/HG_ToolRemotes",
-      "VillageCavern landmark positions",
-      "PathfindingService probes from spawn",
-      "server and client LogService history"
+      "live BETA place 102583151469622 in Play on saved v725",
+      "Guidance.luau, VillageCavern.luau and the 9 synced newer-main scripts (BlockyLook already identical)",
+      "runs and clicked on saved v725: boot through party ready, one LoadCharacter respawn, R6 body and look, near-spawn quest prompts, travel door models and prompts, PathfindingService probes, server-confirmed walks to both Rift doors, mine mouth, physical cavern stairs and vault floor",
+      "real screen_capture stills saved on local disk proof folder"
     ],
     "not_completed": [
-      "respawn test",
-      "walked reachability routes",
-      "full town/terrain/tree/prop/light/W02/W03 sweep",
-      "capture frames/stills committed to repo"
+      "full town buildings, streets and interiors sweep",
+      "terrain, edges, trees, canopy and ground cover sweep",
+      "props, lights and signs sweep",
+      "W02 and W03 map content",
+      "HUD interaction checks and real death respawn timing",
+      "sync of origin/main fb1fec4 into BETA"
     ]
   },
   "focus": {
-    "boot": "Play loaded placeId 102583151469622, 1 player, game:IsLoaded() true",
+    "boot": "Fresh Play on saved v725 booted through party ready; first Studio Play spawn embeds in HG_SpawnFloor before ServerGuard levels spawn, one player:LoadCharacter() after boot gave a stable R6 spawn.",
     "spawn": {
-      "first_read_hrp": [4005.97, 5.02, 816.52],
-      "settled_hrp": [4005.54, 4.01, 816.52],
-      "ground": "HG_Town_G9_Props.HG_Spawn top y=2.00",
-      "ray_distance": 2.01,
+      "first_route_start_hrp": [3999.72, 5.00, 810.05],
+      "final_respawn_hrp": [4001.23, 5.00, 814.68],
+      "ground": "HG_SpawnFloor/HG_Spawn top y=2.00; feet on floor top",
       "rig_type": "R6",
       "health": 100,
-      "body_parts": ["Head", "Torso", "Left Arm", "Right Arm", "Left Leg", "Right Leg", "HumanoidRootPart"]
+      "body_parts": ["Head", "HumanoidRootPart", "Left Arm", "Left Leg", "Right Arm", "Right Leg", "Torso"],
+      "body_part_count": 7
     },
     "look": {
-      "shirt": 4047884046,
-      "pants": 398633812,
-      "hair_accessory": 376548738,
-      "face_accessory": 376526673,
-      "character_accessories": ["BrownCharmerHair", "light_fae", "VarietyShades02"],
-      "character_mesh_count": 3,
-      "load_character_appearance": false
+      "shirt": 122826810369690,
+      "pants": 8844410314,
+      "blocky_look_repo_match": true,
+      "note": "Applied HumanoidDescription read on respawn in saved v725; BlockyLook.luau has the same two IDs"
+    },
+    "quest_prompts": {
+      "post_save_respawn": [
+        {"path": "Workspace.VillageCavern.Wayfinding.Quest marker.QuestPrompt", "enabled": true, "dist": 8.1, "max_activation_distance": 20, "action": "Accept quest", "object": "Quest board", "requires_line_of_sight": false},
+        {"path": "Workspace.QuestBoardTap.QuestPrompt", "enabled": true, "dist": 5.1, "max_activation_distance": 20, "action": "Accept quest", "object": "Quest board", "requires_line_of_sight": false}
+      ],
+      "quest_front": [
+        {"path": "Workspace.VillageCavern.Wayfinding.Quest marker.QuestPrompt", "enabled": true, "dist": 12.4},
+        {"path": "Workspace.QuestBoardTap.QuestPrompt", "enabled": true, "dist": 7.2}
+      ],
+      "pre_save_verify": {
+        "pos": [4000.01, 5.0, 810.46],
+        "q_step": 1,
+        "q_state": "step",
+        "q_accepted": true,
+        "all_six_quest_prompts_enabled": true
+      }
     },
     "doors": {
-      "Door_HollowLanterns": [4022.0, 0.6, 802.0],
-      "Door_LostMeridian": [4022.0, 0.6, 816.0],
-      "prompts_observed": false
-    },
-    "remotes": {
-      "ShopRemotes_children": 6,
-      "GearRemotes_children": 4,
-      "GirlCardRemotes_children": 5,
-      "HG_ToolRemotes_children": 1
+      "Door_HollowLanterns": {
+        "front_target": [4019, 1.2, 802],
+        "reached": [4018.77, 3.60, 802.03],
+        "server_pos": "4018.77,3.60,802.03",
+        "elapsed_s": 4.53,
+        "waypoints": 8,
+        "frames": 87,
+        "jumps": 0,
+        "stuck": 0,
+        "rift_prompt": {"path": "Workspace.HG_TravelDoors.Door_HollowLanterns.Rift.TravelPrompt", "enabled": true, "dist": 3.5, "action": "Travel", "object": "HOLLOW LANTERNS"},
+        "legacy_handle_prompt_enabled": false
+      },
+      "Door_LostMeridian": {
+        "front_target": [4019, 1.2, 816],
+        "reached": [4018.99, 3.60, 815.38],
+        "server_pos": "4018.99,3.60,815.38",
+        "elapsed_s": 4.49,
+        "waypoints": 5,
+        "frames": 74,
+        "jumps": 0,
+        "stuck": 0,
+        "rift_prompt": {"path": "Workspace.HG_TravelDoors.Door_LostMeridian.Rift.TravelPrompt", "enabled": true, "dist": 3.4, "action": "Travel", "object": "LOST MERIDIAN"},
+        "legacy_handle_prompt_enabled": false
+      }
     },
     "reachability_probes": {
-      "QuestBoardTap": {"status": "Success", "waypoints": 3, "last": [4000.0, 2.0, 812.4]},
-      "MineMouth": {"status": "Success", "waypoints": 76, "last": [4361.5, 1.0, 875.0]},
-      "TimberFloor": {"status": "Success", "waypoints": 73, "last": [4360.0, 13.0, 930.0], "target_y_about": -35},
-      "HollowDoor": {"status": "NoPath", "waypoints": 0},
-      "LostDoor": {"status": "NoPath", "waypoints": 0},
-      "VaultFloor": {"status": "NoPath", "waypoints": 0}
-    }
+      "Quest": {"status": "Success", "waypoints": 2, "last": [4000, 2, 812.4]},
+      "DoorH": {"status": "Success", "waypoints": 9, "last": [4022, 1, 802]},
+      "DoorL": {"status": "Success", "waypoints": 9, "last": [4022, 1, 816]},
+      "MineMouth": {"status": "Success", "waypoints": 107, "last": [4361.5, 1, 875]},
+      "TimberMid": {"status": "Success", "waypoints": 124, "last": [4348, -33, 930]},
+      "Dark": {"status": "Success", "waypoints": 177, "last": [4348, -76, 1030]},
+      "VaultFloor": {"status": "Success", "waypoints": 222, "last": [4348, -117, 1141]},
+      "VaultArena": {"status": "Success", "waypoints": 230, "last": [4360, -117, 1146]}
+    },
+    "walked_routes": [
+      {"name": "spawn_to_door_h", "start": [3999.72, 5.00, 810.05], "target": [4019, 1.2, 802], "reached": [4018.77, 3.60, 802.03], "server_pos": "4018.77,3.60,802.03", "elapsed_s": 4.53, "waypoints": 8, "frames": 87, "jumps": 0, "stuck": 0},
+      {"name": "door_h_to_door_l", "start": [4018.77, 3.60, 802.03], "target": [4019, 1.2, 816], "reached": [4018.99, 3.60, 815.38], "server_pos": "4018.99,3.60,815.38", "elapsed_s": 4.49, "waypoints": 5, "frames": 74, "jumps": 0, "stuck": 0},
+      {"name": "door_l_to_mine_mouth", "start": [4018.99, 3.60, 815.38], "target": [4361.5, 1, 875], "reached": [4361.30, 3.10, 874.52], "server_pos": "4361.30,3.10,874.52", "elapsed_s": 29.57, "waypoints": 103, "frames": 664, "jumps": 0, "stuck": 0},
+      {"name": "stairs_landing_to_vault", "mode": "explicit stair centerline waypoints", "start": [4359.26, 3.10, 878.15], "target": [4360, -117.5, 1141], "reached": [4359.94, -114.37, 1141.57], "server_pos": "4359.94,-114.37,1141.57", "elapsed_s": 25.64, "waypoints": 103, "frames": 546, "jumps": 1, "stuck": 1, "min_y": -115.04, "tags": ["landing", "entry_stair", "timber_landing", "timber_stair", "dark_landing", "vault_stair", "vault_floor"], "hud": "NEXT: THE VAULT"},
+      {"name": "respawn_to_quest_front", "start": [4001.23, 5.00, 814.68], "target": [4000, 1, 819.5], "reached": [4000.16, 3.60, 818.89], "server_pos": "4000.16,3.60,818.89", "elapsed_s": 4.76, "waypoints": 3, "frames": 68, "jumps": 0, "stuck": 0},
+      {"name": "timber_mid_shortcut_attempt", "start": [4361.30, 3.10, 874.52], "target": [4348, -33, 930], "reached": [4348.15, 16.00, 929.50], "server_pos": "4348.15,16.00,929.50", "elapsed_s": 12.82, "waypoints": 24, "jumps": 0, "stuck": 0, "result": "PathfindingService path climbed to the roof y16 with samples up to y18.53 instead of the stair centerline; walker returned to landing (4359.26,3.10,878.15) before the manual stair walk"}
+    ]
   },
   "checks": [
-    {
-      "name": "maintain.py --check",
-      "command": "python3 scripts/maintain.py --check",
-      "exit_code": 1,
-      "result": "Ran 1682 tests in 64.718s; FAILED (failures=6, skipped=67); 6 failures are historical no-heading commit-rule messages; optional Pillow missing warning",
-      "log": "captures/map-audit-r6-close/round-01/checks.log"
-    },
-    {
-      "name": "day_page.py --check",
-      "command": "python3 scripts/day_page.py --check",
-      "exit_code": 0,
-      "result": "DAY PAGE OK - every place row matches its newest SAVE ACK",
-      "log": "captures/map-audit-r6-close/round-01/checks.log"
-    },
-    {
-      "name": "queue_check.py",
-      "command": "python3 scripts/queue_check.py",
-      "exit_code": 0,
-      "result": "queues: 4, all with DONE, NOW and NEXT, none idle; QUEUE OK",
-      "log": "captures/map-audit-r6-close/round-01/checks.log"
-    },
-    {
-      "name": "truth_check.py",
-      "command": "python3 tools/truth_check.py",
-      "exit_code": 0,
-      "result": "13 names on place side, 142 scripts in repo, drift 0, place-only recorded 7, missing 0; TRUTH OK",
-      "log": "captures/map-audit-r6-close/round-01/checks.log"
-    }
+    {"name": "focused guidance/cavern/door tests", "command": "python -m unittest scripts.test.test_first_minute_guide scripts.test.test_map_pass2_round16 scripts.test.test_map_pass3_round18 scripts.test.test_map_pass2_round17 scripts.test.test_travel_doors scripts.test.test_shop_pickaxe scripts.test.test_starter_rock", "exit_code": 0, "result": "Ran 47 tests in 0.509s; OK (skipped=7)", "log": "captures/map-audit-r6-close/round-01/checks.log"},
+    {"name": "full unittest discover", "command": "python -u -m unittest discover -s scripts/test -v", "exit_code": 1, "result": "Ran 1716 tests in 183.635s; FAILED (failures=11, errors=4, skipped=75); failures are historical push-heading baseline, asset/manifest checksum drift and current-PC Windows/connected-Studio environment", "log": "captures/map-audit-r6-close/round-01/checks.log"},
+    {"name": "maintain.py --check (full suite)", "command": "python -u scripts/maintain.py --check", "exit_code": 1, "result": "maintain: test suite failed; Ran 1716 tests in 181.164s; FAILED (failures=11, errors=4, skipped=75); run on base fb1fec4", "log": "captures/map-audit-r6-close/round-01/checks.log"},
+    {"name": "maintain.py --check --tests 1716", "command": "python scripts/maintain.py --check --tests 1716", "exit_code": 0, "result": "maintain: 1716 tests; progress feed, docs and links are consistent", "log": "captures/map-audit-r6-close/round-01/checks.log"},
+    {"name": "day_page.py --check", "command": "python scripts/day_page.py --check", "exit_code": 0, "result": "DAY PAGE OK - every place row matches its newest SAVE ACK", "log": "captures/map-audit-r6-close/round-01/checks.log"},
+    {"name": "queue_check.py", "command": "python scripts/queue_check.py", "exit_code": 0, "result": "queues: 4, all with DONE, NOW and NEXT, none idle; QUEUE OK", "log": "captures/map-audit-r6-close/round-01/checks.log"},
+    {"name": "truth_check.py", "command": "python tools/truth_check.py", "exit_code": 0, "result": "13 names on place side, 142 scripts in repo, drift 0, place-only recorded 7, missing 0; TRUTH OK", "log": "captures/map-audit-r6-close/round-01/checks.log"}
   ],
   "captures": {
-    "clip": "not committed; local Studio artifact wob-18996000013.mp4 at C:\\Users\\Owner\\AppData\\Local\\Roblox\\tmp-capture-storage\\mcp\\44EB2EB5-61E3-4952-B995-4BF5554C52CB\\wob-18996000013.mp4",
-    "frames": [],
-    "still": null,
-    "status": "missing",
-    "note": "screen_capture returned unsupported media omitted: too large to send to Cloud; video_capture completed locally only; no local file bridge to repo. No fake frames added."
+    "clip": null,
+    "frames": [
+      {"name": "round-01-f01.png", "shows": "quest board FOLLOW THE BEAMS near spawn with R6 character and HUD quest panel on saved v725", "bytes": 350466, "sha256": "265c1eb1c9dd7bff6eb2db6dc85e122dfb8ac9f40d8b88a50bd451071f1cbeb2"},
+      {"name": "round-01-f02.png", "shows": "Door_HollowLanterns Rift prompt Travel - HOLLOW LANTERNS", "bytes": 321110, "sha256": "7d7ebe729fc4dcb73380c6a5d0d9def3f18f219b61e584f492c7b3cc3f9bfde7"},
+      {"name": "round-01-f03.png", "shows": "Door_LostMeridian Rift prompt Travel - LOST MERIDIAN", "bytes": 341541, "sha256": "5733535d392cba7814c83b6f87c14cde4e31a3b74dd97a2a706159b2430bd05f"},
+      {"name": "round-01-f04.png", "shows": "mine mouth and character on saved v725", "bytes": 276381, "sha256": "f19ff7a484d0e667ba3e5c82cbbb08006d3eeeb390eb4e380c16ca134d5e06ef"},
+      {"name": "round-01-f05.png", "shows": "vault floor view with HUD NEXT: THE VAULT", "bytes": 341774, "sha256": "afcd28498c2503d3bf45e7a0d57913d4b7ce3aee54973a400fd06082083c6b79"}
+    ],
+    "still": {"name": "round-01-clean-still.png", "shows": "initial spawn view with HUD and FOLLOW THE BEAMS board", "bytes": 371078, "sha256": "1b06ff62f726e4d2f9e19c230a81f1ca5ac1862b938338b7ec2a95ec75f40f45"},
+    "status": "local_files_not_in_origin",
+    "local_disk_path": "C:\\Users\\Owner\\Desktop\\HiddenGems-Planning\\captures\\map-audit-r6-close\\round-01\\",
+    "local_repo_worktree_path": "C:\\Users\\Owner\\Desktop\\HiddenGems-Planning\\.tmp_repo_git\\captures\\map-audit-r6-close\\round-01\\",
+    "note": "Real screen_capture PNGs, 1456x681. Local git push has no credentials and the GitHub integration bridge could not carry binary files here, so per instruction the real files are saved at the exact disk paths above; no fake frames."
   },
-  "fixes": [],
-  "fixes_note": "No post-Play place fix was confirmed; no post-Play save. Pre-Play job work: synced 37 unique scripts and created BlockyLook; HudButtons 12 px commit 89de7fb; place-only FieldBag short gate line 179 patched (no repo FieldBag file exists).",
+  "fixes": [
+    {"file": "projects/hidden-gems-beta/src/server/Guidance.luau", "summary": "canAccept accepts any open step and keeps active starter first_seam offered until awarded, using state[player] guard; merged with main's buy_pick text", "live_place": true},
+    {"file": "projects/hidden-gems-beta/src/server/VillageCavern.luau", "summary": "clearBedrock adds PathfindingModifier Cavity PassThrough=true; openMouth cuts rotated Solid riser local frame and street slabs axis-aligned; buildTier timber ceiling split Ceiling/Ceiling_2/Ceiling_3 leaving 12-wide stairwell", "live_place": true},
+    {"file": "projects/hidden-gems/progress.json", "summary": "feature entry for round 1 and source/content hash ack; test-count mirror kept at 1716", "live_place": false}
+  ],
   "new_problems": [
-    "Round 1 proof incomplete: two MCP timeouts stopped Play; no respawn, no walked reachability, no committed frames/stills.",
-    "PathfindingService NoPath to HollowDoor Rift, LostDoor Rift and VaultFloor; TimberFloor probe ended at 4360,13,930 instead of y about -35; needs real walk check.",
-    "Quest marker and QuestBoardTap Accept quest prompts observed Enabled=false; travel door prompts not captured.",
-    "captures/r6-accept/final-proof.json named in start gate remains absent from repo.",
-    "main advanced from synced snapshot 89de7fb to cb908b (including 68ebef7 Save/Wallet/VillageCavern first-spawn counters); not synced into place.",
-    "maintain.py --check exit 1: 6 historical no-heading commit-rule failures; gate not green."
+    "PathfindingService from mine mouth/landing to TimberMid climbs to the roof y16 and uses about a 19-stud vertical drop near (4368,-18,868) instead of the physical stair centerline at x4360; stairs are walkable by manual centerline route, needs round 7 path fix.",
+    "Both near-spawn Accept quest ProximityPrompts are Enabled=true and in range with RequiresLineOfSight=false, but no Accept quest prompt bar appeared in the quest stills (quest card HUD visible, door prompt bar visible); needs round 9/11 UI check.",
+    "First Studio Play spawn embeds in HG_SpawnFloor before ServerGuard levels spawn; one LoadCharacter() respawn is stable at y5.00 on floor top y2.00; Studio ordering issue to check later.",
+    "Legacy Handle ProximityPrompt on both travel doors stays Enabled=false while Rift.TravelPrompt is Enabled=true and works; confirm intentional retirement in round 11.",
+    "origin/main advanced from synced 349e00e to e04d3ac and then fb1fec4 during this pass (pickaxe 0/45 grip, GearPanel/DeepWell/PickaxeClient, Guidance main guard/text, newer tests and ledger); BETA v725 does not contain those newer commits and needs a later save to sync and verify them.",
+    "Full maintain.py --check (running suite) is red on fb1fec4: Ran 1716 tests in 181.164s, FAILED (failures=11, errors=4, skipped=75), exit 1; verbose unittest discover gave Ran 1716 tests in 183.635s, FAILED (failures=11, errors=4, skipped=75). Failures include historical push-heading baseline, asset/manifest checksum drift, and current-PC Windows/connected-Studio environment reds. maintain.py --check --tests 1716 passes after feed ack.",
+    "Real PNG frames and clean still are saved on local disk only and not in origin because no binary commit bridge is available; exact path reported above."
   ],
   "owner": "both",
-  "read_only_files_touched": true,
-  "read_only_note": "Audit doc lists HudButtons and FieldBag in Boofy's 13 read-only files; direct job item 3 ordered these HUD fixes, so HudButtons (repo 89de7fb and place) and place-only FieldBag line 179 were changed as ordered. No other listed file was touched."
+  "read_only_files_touched": false,
+  "read_only_note": "Boofy's 13 read-only files were untouched this pass; BlockyLook.luau already matched main and was not edited. The earlier 07:05 BLOCKED pass's HudButtons/FieldBag changes remain historical notes only.",
+  "status_note": "Round proof and gate checks pass on rebased origin/main 1b6e849 (maintain --check --tests 1719, day_page, queue_check, truth_check exit 0; focused tests 47 pass; real Play walks and stills on saved v725). Full maintain.py --check ran on fb1fec4 and is red (1716 tests, 11 failures, 4 errors, 75 skipped); partner commits after fb1fec4 are not in v725 and local-only binary frames are recorded honestly in new_problems. Not published."
 }

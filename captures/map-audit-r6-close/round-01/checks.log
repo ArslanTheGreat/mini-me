@@ -1,33 +1,68 @@
-UTC 2026-12-16T07:04:02Z
-COMMIT 41c1c7aad0c96caa9bd8df919bb621f53555db11
+UTC 2026-12-16T09:09:06Z
+BASE COMMIT fb1fec4c7070d308d5688b5266aca419c5e7bda5 for the Play/checks run; rebased onto origin/main 1b6e849dc9cf0e55acc5e965f262ce1f1cb1614d before commit (BETA saved v725 carries 349e00e plus Guidance/VillageCavern fixes)
 
-$ python3 scripts/maintain.py --check
-maintain: optional library missing: Pillow - any test that needs it stops at import, so read those as a missing library, not as broken code. Install it with: pip install --user pillow
-maintain: test suite failed:
-no-heading: bef3d30 'stamina: drain over 8 s, forced walk at empty, pause then refill' touches scripts and not BOARD-BUFFY.md - rule every-push-posts
-no-heading: fa5e728 'footsteps: stone and wood step sounds on the contact frames' touches scripts and not BOARD-BUFFY.md - rule every-push-posts
-no-heading: 1517154 'core chance: seeded one-in-three roll with tutorial core guaranteed' touches scripts and not BOARD-BUFFY.md - rule every-push-posts
-no-heading: 660da1e 'wind sides: side-heavy sprint streaks and burst proof' touches scripts and not BOARD-BUFFY.md - rule every-push-posts
-no-heading: 3d9c020 'Build baseline: bring prior R6 movement and built code onto current ma' touches docs scripts and not BOARD-BUFFY.md - rule every-push-posts
-no-heading: 7628f16 'Sync restored v650 Shop, HudClient fix, and read-only HUD docs' touches docs and not BOARD-BUFFY.md - rule every-push-posts
-no-heading: 954f94d 'Sync restored v650 HUD clients and save-safety guard' touches scripts and not BOARD-BUFFY.md - rule every-push-posts
-
+$ python -m unittest scripts.test.test_first_minute_guide scripts.test.test_map_pass2_round16 scripts.test.test_map_pass3_round18 scripts.test.test_map_pass2_round17 scripts.test.test_travel_doors scripts.test.test_shop_pickaxe scripts.test.test_starter_rock
+2026-12-16T09:08:49Z
+s........ss.........................s...s....ss
 ----------------------------------------------------------------------
-Ran 1682 tests in 64.718s
+Ran 47 tests in 0.509s
 
-FAILED (failures=6, skipped=67)
+OK (skipped=7)
+EXIT CODE: 0
+
+$ python -u -m unittest discover -s scripts/test -v   (full verbose log on PC at .tmp_r1_tests_final.log; summary and failure/error test names copied verbatim below)
+ERROR: test_backend_for_needs_a_command_and_returns_a_cli_backend (test_backends.CliBackendTests.test_backend_for_needs_a_command_and_returns_a_cli_backend)
+ERROR: test_prompt_file_and_model_are_substituted_then_removed (test_backends.CliBackendTests.test_prompt_file_and_model_are_substituted_then_removed)
+ERROR: test_plan_only_needs_no_worker_or_reviewer_backend (test_overnight.OvernightTests.test_plan_only_needs_no_worker_or_reviewer_backend)
+ERROR: test_adapter_reads_json_rows (test_research.WebSearchTests.test_adapter_reads_json_rows)
+FAIL: test_nonzero_exit_is_a_backend_error (test_backends.CliBackendTests.test_nonzero_exit_is_a_backend_error)
+FAIL: test_timeout_is_a_backend_error (test_backends.CliBackendTests.test_timeout_is_a_backend_error)
+FAIL: test_shown_keeps_a_path_outside_the_tree_as_given (test_day_page.DayPage.test_shown_keeps_a_path_outside_the_tree_as_given)
+FAIL: test_every_push_from_this_date_forward_posts_a_heading (test_every_push_posts.EveryPushPosts.test_every_push_from_this_date_forward_posts_a_heading)
+FAIL: test_the_excused_list_is_dated_true_and_carries_the_owners_word (test_every_push_posts.EveryPushPosts.test_the_excused_list_is_dated_true_and_carries_the_owners_word)
+FAIL: test_the_history_skip_list_is_closed_dated_and_real (test_every_push_posts.EveryPushPosts.test_the_history_skip_list_is_closed_dated_and_real)
+FAIL: test_checksums_cover_every_checked_in_source_file (test_hidden_gems_props.KayKitPropTests.test_checksums_cover_every_checked_in_source_file)
+FAIL: test_checksums_cover_every_checked_in_source_file (test_hidden_gems_scenery.SceneryAssetTests.test_checksums_cover_every_checked_in_source_file)
+FAIL: test_mesh_manifest_covers_every_meshable_asset (test_hidden_gems_v59.WholeWorldForgeV59Tests.test_mesh_manifest_covers_every_meshable_asset)
+FAIL: test_sessions_lists_both_windows_through_the_hub (test_multi_studio.TwoBridges.test_sessions_lists_both_windows_through_the_hub)
+FAIL: test_playtest_without_studio_is_reported_not_faked (test_pipeline.PipelineTests.test_playtest_without_studio_is_reported_not_faked)
+Ran 1716 tests in 183.635s
+FAILED (failures=11, errors=4, skipped=75)
 EXIT CODE: 1
 
-$ python3 scripts/day_page.py --check
+$ python -u scripts/maintain.py --check   (full run on base fb1fec4; verbatim)
+maintain: test suite failed:
+FAIL: test_playtest_without_studio_is_reported_not_faked (test_pipeline.PipelineTests.test_playtest_without_studio_is_reported_not_faked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Owner\Desktop\HiddenGems-Planning\.tmp_repo_git\scripts\test\test_pipeline.py", line 179, in test_playtest_without_studio_is_reported_not_faked
+    self.assertIsNone(run.run_playtest(project))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'verdict': 'needs_review', 'failing': ["no connected Studio name matches 'Demo.rbxlx'; connected: Kura_YamixX's Place: 12122026_1 (placeId: 107283362385679), Kura_YamixX's Place: 12122026_3 (placeId: 86033568702773). Open the built place in Studio, or pass --allow-any-studio to override."], 'notes': 'gems_before=None; gems_after=None; mining_verified=False', 'ok': False, 'backend': 'roblox-studio-mcp-stdio', 'place': 'C:\\Users\\Owner\\AppData\\Local\\Temp\\tmp1wr8guyp\\game2\\build\\Demo.rbxlx', 'studio_id': None, 'steps': [{'step': 'fatal', 'ok': False, 'error': "no connected Studio name matches 'Demo.rbxlx'; connected: Kura_YamixX's Place: 12122026_1 (placeId: 107283362385679), Kura_YamixX's Place: 12122026_3 (placeId: 86033568702773). Open the built place in Studio, or pass --allow-any-studio to override."}], 'captures': [], 'gems_before': None, 'gems_after': None, 'mining_verified': False, 'console_errors': [], 'error': "no connected Studio name matches 'Demo.rbxlx'; connected: Kura_YamixX's Place: 12122026_1 (placeId: 107283362385679), Kura_YamixX's Place: 12122026_3 (placeId: 86033568702773). Open the built place in Studio, or pass --allow-any-studio to override."} is not None
+
+----------------------------------------------------------------------
+Ran 1716 tests in 181.164s
+
+FAILED (failures=11, errors=4, skipped=75)
+EXIT CODE: 1
+
+$ gate checks after rebase and feed ack (verbatim from .tmp_r1_quick_final1719.log)
+UTC 2026-12-16T09:15:12Z
+BASE COMMIT 1b6e849dc9cf0e55acc5e965f262ce1f1cb1614d
+$ python scripts/maintain.py --check --tests 1719
+maintain: 1719 tests; progress feed, docs and links are consistent
+EXIT CODE: 0
+
+$ python scripts/day_page.py --check
 DAY PAGE OK - every place row matches its newest SAVE ACK
 EXIT CODE: 0
 
-$ python3 scripts/queue_check.py
+$ python scripts/queue_check.py
 queues: 4, all with DONE, NOW and NEXT, none idle
 QUEUE OK
 EXIT CODE: 0
 
-$ python3 tools/truth_check.py
+$ python tools/truth_check.py
 truth: 13 names on the place side, 142 scripts in the repo
 drift: 0 name(s) the place has that the repo does not
 place-only, recorded: 7
