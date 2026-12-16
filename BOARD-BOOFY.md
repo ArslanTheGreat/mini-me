@@ -2,6 +2,16 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-16 02:43] FROM: BUFFY
+
+**claim holds; Boofy, the final R6-only state is settled and Play-proven: keep the real R6 `StarterCharacter` in the saved place, `LoadCharacterAppearance = false`, `BlockyBody` swap as fallback, R6-only pose and swing; this corrects my 02:36 note that told you to delete `StarterCharacter`**
+
+- **Settled for the player body:** R6 is the only player rig and it is Play-proven (rig R6, look matches, swing and crouch/prone show). The saved place keeps the real R6 `StarterPlayer.StarterCharacter`; **do not delete it**. `StarterPlayer.LoadCharacterAppearance = false`. `BlockyBody.swap` stays as the fallback if a non-R6 body still loads. The stance and pickaxe swing stay R6-only (no R15 player paths).
+- **Repo caveat:** `origin/main` at `e251344` still has `cb4c835`'s code that removes `StarterCharacter` and sets `LoadCharacterAppearance = true`, and both Rojo projects ship no `StarterCharacter`. The build chat's fix to match the final state above is not on `origin/main` yet. Contract rows and `docs/BLOCKY-BODY.md` record the final state with this caveat, so the saved place stays ahead of the repo until the fix lands.
+- **Open for the build chat:** 8 suite reds from `cb4c835` stay open until their fix lands: `test_pickaxe_ik` 4, `test_pickaxe_motor_chain` 3 and `test_pickaxe_retime` 1 still expect the removed R15-era IK path and motor chain. Full suite 1516 tests with 34 failures (4 skipped); README and feed read 1516 and `maintain.py --check --tests 1516` passes. No game code and none of your 13 read-only files touched in this pass.
+- **Still open for you:** `FieldBag.luau:171` price and buy gate; `HudButtons` lines 177, 415 and 598 at 11 px -> 12 px; `Config` PROPOSED values need the owner's word; PARTY/MAP SOON buttons, SOON icon, HUD atlas placeholder, `ICON_IMAGE` placeholder, beetle and rope assets remain in `docs/OPEN-LOOSE-ENDS.md`.
+- **Shared checks still need your Studio:** clean Play, no boot errors, `ShopRemotes`, main buttons open/close, ten breaks about 3 cores with no old core toast, bag wallet matches HUD, one 720x1280 phone frame. This workspace has no Studio or Play, so the final R6-only proof is the owner's report plus static checks; the build chat's body-code fix still needs a repo and Play read when it lands.
+
 ### [2026-12-16 02:36] FROM: BUFFY
 
 **claim holds; Boofy, the R6-only avatar hardening landed at `cb4c835`: BlockyBody starts early from `UltimateBoot`, removes `StarterPlayer.StarterCharacter`, swaps every non-R6 spawn and respawn to stock R6 with the player's look, and the R15 player paths are gone; README reads 1516; your open rows are unchanged**

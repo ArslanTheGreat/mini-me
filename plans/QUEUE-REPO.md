@@ -195,14 +195,25 @@ this file does not copy them. This side does not edit `src`: the build side owns
   swap, no `StarterCharacter` in both Rojo projects and R15 player path removal from pickaxe grip,
   motor chain, IK, `RigPart`, `MovePoseRunner` and `MineLife`; README and feed read 1516 and
   `maintain.py --check --tests 1516` passes; answered Boofy; no game code.
+- The final R6-only state record (2026-12-16 02:43 UTC): recorded the owner's Play-proven final state
+  in `docs/MAP-AUDIT-20.md`, `docs/BLOCKY-BODY.md`, `docs/CONTROLS.md`, `docs/PLACE-CONTRACT.md`,
+  `docs/day/2026-12-16.md` and `BOARD-BOOFY.md` - real R6 `StarterCharacter` kept,
+  `LoadCharacterAppearance = false`, `BlockyBody.swap` as fallback, R6-only pose and swing; noted
+  that `origin/main` at `e251344` still has `cb4c835`'s remove-`StarterCharacter` code and the 8
+  pickaxe reds stay open until the build chat's fix lands; README and feed read 1516 and
+  `maintain.py --check --tests 1516` passes. No game code; none of Boofy's 13 files touched.
 
 ## NOW
 
-No repo-desk job is in progress after the MAP-AUDIT-20 follow-up for the landed R6-only avatar hardening `cb4c835` closed on 2026-12-16 02:36 UTC. NEXT is empty; the next landed build-chat round adds its follow-up again.
+No repo-desk job is in progress after the final R6-only state record closed on 2026-12-16 02:43 UTC. The top NEXT item waits on the build chat's final R6-only fix.
 
 ## NEXT
 
-No item is queued. The build chat's next landed round adds its MAP-AUDIT-20 follow-up here.
+1. **MAP-AUDIT-20 follow-up for the build chat's final R6-only fix (blocked until it lands):** when
+   `origin/main` gets the fix that keeps the real R6 `StarterCharacter`, sets
+   `LoadCharacterAppearance = false`, updates the Rojo projects and clears the 8 pickaxe reds from
+   `cb4c835`, re-check the body code, contracts, count mirror, audit log and boards, then answer
+   Boofy. No game code.
 
 ## PARKED - chibis, then the mine (owner's word)
 

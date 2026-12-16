@@ -224,6 +224,39 @@ changed here, no Studio read and no Play run.
   `CastRigs`, `TownDresser`, `GirlGear` and `CreatureLife` and the parked `WalkClip`/`FootIK`/
   `MovePose` R15-era helpers were left alone because they are not player stance, swing or swap code.
 
+## Final R6-only state (2026-12-16 02:43 UTC)
+
+The owner's final Play-proven R6-only state: the saved place keeps the real R6 `StarterCharacter`,
+`StarterPlayer.LoadCharacterAppearance = false`, `BlockyBody.swap` stays as the fallback for any
+loaded non-R6 body, and the stance and pickaxe swing stay R6-only. The owner reports R6 is the only
+player rig, the look matches, and the swing and crouch/prone show in Play.
+
+- **Final body decision:** keep the real R6 `StarterCharacter`; do not delete it from the saved
+  place. `LoadCharacterAppearance = false` switches off the Roblox avatar appearance loader;
+  `BlockyBody.swap` remains the fallback if a non-R6 body still loads.
+- **Repo check at `e251344` (2026-12-16 02:43 UTC):** `origin/main` still carries `cb4c835`'s body
+  code: `BlockyBody.start()` removes `StarterPlayer.StarterCharacter`, sets
+  `StarterPlayer.LoadCharacterAppearance = true`, and both Rojo projects ship no `StarterCharacter`.
+  The build chat's fix that keeps the real R6 `StarterCharacter` and sets
+  `LoadCharacterAppearance = false` is not on `origin/main` yet. This page records the owner's final
+  state and the gap; the body code lines are not statically verified as final. `docs/BLOCKY-BODY.md`,
+  `docs/CONTROLS.md` and `docs/PLACE-CONTRACT.md` carry the same caveat.
+- **R6-only pose and swing code stays:** static scan at `e251344` finds no `R15`, `RightHand`,
+  `LowerTorso`, `UpperTorso` or `AnimationConstraint` player path in `Pickaxe`, `PickaxeMotorChain`,
+  `PickaxeIK`, `RigPart`, `MovePoseRunner`, `MineLife`, `PickaxeSwing`, `PickaxeClip`,
+  `StancePoseRunner` or `StancePose`; `PickaxeSwing` writes the R6 `Right Shoulder` Motor6D,
+  `StancePoseRunner` poses the R6 `RootJoint`/hips and restores every C0, and `UltimateBoot` starts
+  `BlockyBody` early.
+- **Eight reds open until the build chat's fix lands:** `test_pickaxe_ik` 4,
+  `test_pickaxe_motor_chain` 3 and `test_pickaxe_retime` 1 still expect the removed R15-era
+  `PickaxeIK.PATH` and chain writers. They stay open until the build chat's fix lands (or the guards
+  move to the R6-only stubs). Full suite at 02:33 UTC ran **1516 tests**
+  (`FAILED (failures=34, skipped=4)`); README and feed read 1516; `maintain.py --check --tests 1516`
+  passes; the remaining reds are the known baseline named in the final QC section.
+- **Contracts:** `docs/CONTROLS.md` and `docs/PLACE-CONTRACT.md` record the owner's final R6-only
+  state with the `e251344` caveat. The `locomotion-clips` row stays locked with its five Ninja-pack
+  animation ids, unchanged by the R6-only pose and swing code.
+
 
 ## Round 1 starting points
 

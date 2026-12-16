@@ -39,6 +39,11 @@ Spec only. No game code. Phone-first: every move works with one thumb at a time.
   `PickaxeMotorChain` and `PickaxeIK` (disabled R6-only stubs), `RigPart`, `MovePoseRunner` (`Motor6D`
   only) and `MineLife` (`Right Arm`); both Rojo projects ship no `StarterCharacter`.
   `test_r6_only_rig.py` and `test_blocky_body.py` guard it.
+- **Final R6-only state (owner, 2026-12-16 02:43 UTC, Play-proven):** the saved place keeps the real
+  R6 `StarterCharacter`, `StarterPlayer.LoadCharacterAppearance = false`, and `BlockyBody.swap`
+  stays as the fallback for any loaded non-R6 body. The stance and pickaxe swing stay R6-only.
+  Repo caveat: `origin/main` at `e251344` still carries `cb4c835`'s remove-`StarterCharacter` and
+  `LoadCharacterAppearance = true` code; the build chat's fix is not on `origin/main` yet.
 - **Final QC (round 20, `6dc44bf3`):** no key changed after round 3. PhotoHelper now exposes
   `_G.HG_SHOT` and `_G.HG_CAM_RELEASE`; it adds no on-screen button. The only failing UI contract
   row is the read-only `HudButtons` 11 px font.
