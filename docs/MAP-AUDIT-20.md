@@ -1,5 +1,9 @@
 # MAP-AUDIT-20 - evidence base for rounds 1 to 20
 
+**R6-close pass:** the mandatory 20-round whole-map audit that starts after the R6 milestone closes
+is planned in `docs/MAP-AUDIT-R6-CLOSE.md`. It is NOT STARTED until all 10 final-session rows pass;
+this file stays the evidence base for the initial pass.
+
 Built 2026-12-15 22:50 UTC from repo records only; updated 2026-12-16 01:05 UTC with the repo-desk
 check after round 2. No Studio read, no Play run and no game code. The rule, round format and fix
 order are in `docs/MAP-AUDIT-LOOP.md`. This page gives the rounds the real inputs the repo holds and
@@ -371,11 +375,12 @@ UTC; no game code changed here, no Studio read and no Play run.
 ## R6 acceptance gate for the R6 milestone (2026-12-16 03:07 UTC; owner Play proofs recorded 2026-12-16)
 
 The owner's real-play checklist is in `docs/R6-ACCEPTANCE.md`. The R6 milestone is accepted only
-when all 10 rows below pass in one real Play session by the owner, including one respawn. The two
-owner Play proofs of 2026-12-16 (capture folder `captures/r6-accept/`) are recorded in the last
-column: six rows now pass (1, 2, 5, 6, 7 and 8), row 7 passes on the second proof after the
-`Right Shoulder.C0` swing fix, movement rows 5 and 6 are confirmed by the re-measurement, and rows
-3, 4, 9 and 10 remain open. The milestone is not accepted yet.
+when all 10 rows below pass in one real Play session by the owner, including one respawn. The
+owner Play proofs of 2026-12-16 are recorded in the last column: the final Play session report,
+recorded by `19bfead` at 06:40 UTC with proof `captures/r6-accept/final/proof.md` reported by the PC
+chat, marks all ten rows PASS and accepts the R6 milestone. The capture folder is not present in
+this workspace; row 7 passed on the second proof after the `Right Shoulder.C0` swing fix and rows 5
+and 6 were confirmed by the re-measurement.
 
 | # | check in real Play | pass looks like | result (owner Play, 2026-12-16, `captures/r6-accept/`) |
 | --- | --- | --- | --- |
@@ -399,7 +404,7 @@ Movement re-measured PASS: sprint lean 31.6 mean / 32 peak, hips +-6, torso +-10
 walk 3.48 and sprint 3.83, real walk speed 17.0 and sprint 26.1. Six rows pass in Play (1, 2, 5, 6, 7
 and 8); rows 3, 4, 9 and 10 remain open; milestone not accepted until all 10 pass in one real Play
 session with a respawn. Proof saved at `captures/r6-accept/proof-fix.md` and `proof-fix.json`.
-Two stale tests (`test_r6_audit_round3`, `test_first_two_minutes_audit`) are build-chat work to fix.
+Two stale tests (`test_r6_audit_round3`, `test_first_two_minutes_audit`) are fixed in round 16 (3 stale assertions gone).
 
 Dressing note: no fake hair, collar or painted-colour objects existed in the place copy, so the
 mashup on the owner's screen must have come from the build script that ran before `5f83ead`. The
@@ -411,13 +416,18 @@ saved place's old `ServerScriptService.BetaServer.BlockyBody` script source, in 
 saved/published version (v681 is from 2026-12-15 19:01 UTC, before `5f83ead`), or in an old
 Studio/Team Create window or version history/backup of that old script.
 
-Rounds 4 to 15 landed at 04:08 to 05:44 UTC (`0c107c6`, `4dc0e64`, `9516ca8`, `b532360`, `f52a938`,
-`ae6dc65`, `58a4cea`, `c0b5389`, `549f006`, `7c29585`, `0e00785`, `accd749`) and the PC Play swing fix
-`970bd20` landed at 04:32 UTC; all are verified in `docs/R6-REBUILD-AUDIT-20.md`. Row 7 is now PASS in
-the second Play proof; rows 3, 4, 9 and 10 remain open. The "Final session" script that proves all ten
-rows in one Play run is in `docs/R6-ACCEPTANCE.md`. The two stale test files (`test_r6_audit_round3`,
-`test_first_two_minutes_audit`, 3 stale assertions) are build-chat work to fix. Rounds 16 to 20 are
-recorded as they land.
+Rounds 4 to 20 landed at 04:08 to 06:24 UTC (`0c107c6`, `4dc0e64`, `9516ca8`, `b532360`, `f52a938`,
+`ae6dc65`, `58a4cea`, `c0b5389`, `549f006`, `7c29585`, `0e00785`, `accd749`, `792184c`, `c71c615`, `0dc7489`, `3398d9b`, `849d4d4`) and the
+PC Play swing fix `970bd20` landed at 04:32 UTC; all are verified in `docs/R6-REBUILD-AUDIT-20.md`. Row 7
+is now PASS in the second Play proof. The final Play session report (`19bfead`, 06:40 UTC) records
+all ten rows PASS, including rows 3, 4, 9 and 10, and accepts the R6 milestone; the reported proof
+path is `captures/r6-accept/final/proof.md` (not present in this workspace or origin). Round 16 fixed
+the two stale test files (`test_r6_audit_round3`, `test_first_two_minutes_audit`); the full suite runs
+1619 tests with only the 8 known baseline failures and 4 skips. The 20-round R6 rebuild audit is
+complete; the map-wide 20-round plan is in `docs/MAP-AUDIT-R6-CLOSE.md` and its round log is NOT
+STARTED (empty; proof artifacts confirm before round 1). Build chat's map pass 2 rounds 1 to 11 landed
+in `docs/MAP-AUDIT-R6.md` (`530e8b2`, `8a84028`, `05d90a9`, `a3691d5`, `428cc59`, `7adf87f`, `74b22f1`,
+`7e04648`, `6c06e10`, `7e8cc2c`, `0432c0a`) with tests but no Studio/Play proofs or capture folders.
 
 ### Play proof protocol (2026-12-16 04:14 UTC)
 

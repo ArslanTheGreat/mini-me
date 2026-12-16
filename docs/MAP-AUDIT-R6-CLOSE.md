@@ -1,0 +1,228 @@
+# MAP-AUDIT-R6-CLOSE - 20-round whole-map audit after the R6 milestone
+
+Status (2026-12-16 07:44 UTC): **R6 acceptance report received; build chat map pass 2 rounds 1 to 11 landed in `docs/MAP-AUDIT-R6.md`; this plan's round log stays empty.** The PC
+chat's final Play session report, recorded in `docs/R6-ACCEPTANCE.md` by `19bfead` at 06:40 UTC,
+marks all ten acceptance rows PASS (including rows 3, 4, 9 and 10 with the swing shown before a
+respawn, after a respawn and after a re-equip) and accepts the R6 milestone. The reported proof path
+is `captures/r6-accept/final/proof.md`; that folder is gitignored and is not present in this
+workspace or origin, and the `captures/r6-accept/final-proof.json` named in the gate below is absent
+too. Build chat's map pass 2 rounds 1 to 11 landed in `docs/MAP-AUDIT-R6.md` (`530e8b2`, `8a84028`,
+`05d90a9`, `a3691d5`, `428cc59`, `7adf87f`, `74b22f1`, `7e04648`, `6c06e10`, `7e8cc2c`, `0432c0a`),
+with tests but no Studio/Play proof and without the proof folders required here. This audit starts the moment the R6
+milestone closes; it does not wait for a new request. The round log below stays empty until the
+plan's proof contract is met; no round counts as done without a real check and its proof file.
+
+This is the mandatory whole-map 20-round pass from `docs/MAP-AUDIT-LOOP.md` after the R6 milestone.
+The initial full-map pass is recorded in `docs/MAP-AUDIT-20.md`; this file is the plan and evidence
+index for the next pass. Keep `docs/MAP-AUDIT-20.md` as the evidence base from the first pass.
+
+## 1. Start gate: when this audit starts
+
+Start round 1 immediately when **all** of these are true:
+
+- All 10 rows in `docs/R6-ACCEPTANCE.md` have **PASS** from one real Play run by the owner, done
+  with the **Final session** script in that file: one death and respawn halfway, one unequip and
+  re-equip, and frames before and after the respawn for rows 9 and 10.
+- The proof exists at `captures/r6-accept/final-proof.json`, with both clips
+  (`final-before-respawn.mp4`, `final-after-respawn.mp4`), the clean still
+  (`final-row03-row04-clean-still.png`), all ten frame names, the contact log and the respawn time.
+  Note at 06:45 UTC: the PC-chat closure reports `captures/r6-accept/final/proof.md` instead, and
+  neither that folder nor `final-proof.json` is present in this workspace or origin, so this bullet
+  is not verified here; confirm the capture artifacts before logging round 1.
+- The R6 milestone closure and the proof are recorded in `docs/R6-ACCEPTANCE.md`, `BOARD-BUFFY.md`
+  and `BOARD-BOOFY.md`.
+
+If the gate is not met, the map audit stays **NOT STARTED**. It is not "in progress" and no round
+may be logged. If the final proof fails a row, the failing row is fixed and re-proved first; the
+map audit still does not start on a partial milestone.
+
+## 2. Rules and boundaries
+
+- The permanent rule is `docs/MAP-AUDIT-LOOP.md` and the `map-audit-loop` row in
+  `docs/STANDING-RULES.md`: every completed milestone starts a 20-round criticism, audit and repair
+  cycle on the **entire map**, without waiting to be asked.
+- **Whole map every round:** each round starts with the whole-map sweep (boot, town, terrain and
+  edges, trees and ground cover, props, lights and signs, travel doors, W02, W03, HUD, controls,
+  save, scripts), then goes deep on that round's focus. A fault found outside the focus is logged
+  and fixed at its priority; it is not deferred silently.
+- **Fix order:** 1. critical bugs, 2. gameplay/navigation, 3. visual quality, 4. performance,
+  5. polish. Never trade function for look. Every fix is verified, and the round records any new
+  problem the fix created.
+- **Scope split:** Boofy owns map structure, terrain, geometry, town, trees, props, lights, signs,
+  the pit and mine, seams, ore nodes and travel doors. His 13 read-only files stay untouched:
+  `HudLayout`, `HudButtons`, `HudClient`, `VillageSnipeHud`, `Shop`, `Outfitters`, `FieldBag`,
+  `HudNotices`, `BagClient`, `Config`, `GuidanceHud`, `WalletHud`, `Boot`. We own our scripts, HUD
+  and panels drawn by our scripts, cards, wind, footsteps, FootDust, stamina, pickaxe, ultimates and
+  movement. Anything wrong on Boofy's side goes on `BOARD-BOOFY.md`; we do not edit it.
+- **Parked stays parked:** the chibis, all card art and the mine (riser, floating parts, rock skirt,
+  seams, cave light, deep halls) are not audited as faults and are never turned on by an audit.
+  Crouch, prone and the movement upgrade are not audited as faults. Record parked matters and move
+  on. The known mine floor drop near the seams is parked.
+- **Protected checks:** keep R6-only player paths; do not bring back R15 player paths, trail, aura,
+  fake body blocks or limb C0 writes. Run `docs/PLAY-PROOF-PROTOCOL.md` for every Play capture:
+  one Studio call at a time, one Play pass per proof, at most 5 frames per clip, stop after two
+  timeouts and report "Studio not answering", save every proof under `captures/<name>/`.
+- **Honesty:** no fake progress, no skipped rounds, no round marked done from a code change alone.
+  If a round cannot be checked (no Studio/Play, no current saved place, missing capture, blocked by
+  a parked or read-only area), it is marked `BLOCKED` or `NOT DONE` with the exact reason and the
+  missing evidence. A written reason is not a pass. No round counts as done without a real check.
+
+## 3. Proof each round must produce
+
+Every round uses the same proof folder and file contract:
+
+`captures/map-audit-r6-close/round-NN/` (for example `round-01`, `round-20`)
+
+| file | required content |
+| --- | --- |
+| `report.md` | Round number and name; areas and files inspected across the whole map; place version and save ACK read; the four required parts: **Roasted**, **Fixed**, **Verified**, **New problems**; positions, counts and measured numbers for each finding; what is parked/read-only and untouched; status `DONE`, `BLOCKED` or `NOT DONE`. |
+| `evidence.json` | `round`, `status`, `place_version`, `save_ack`, `whole_map_sweep` items and result, `focus`, `checks` (real commands/tests and results, or Play/snapshot reads), `captures` (clip and exact frame names or still names), `fixes` (files/commits) or written reason for none, `new_problems`, `owner`, `read_only_files_touched: false`. |
+| `checks.log` | Real command output for the round: test names and pass/fail counts, `maintain.py --check`, `day_page.py --check`, `queue_check.py`, `tools/truth_check.py` where relevant; exact exit codes. Never a hand-written summary instead of real output. |
+| `frames/` or clips | For Play/visual rounds: clip `round-NN.mp4` (or one clip per map if the round covers W02 and W03, named clearly) with at most 5 frames per clip, named `round-NN-f01.png` through `round-NN-f05.png`. For a clean still, use `round-NN-clean-still.png`. Name the exact frame that shows each finding. A round that needs no clip must state why and give the real source/place/test evidence instead. |
+
+A round is **DONE** only when all of this is true:
+
+1. A real check ran (Play in Studio on the newest saved place, or a read of the actual place or
+   snapshot, plus real tests/commands for the code side). Repo-only inspection cannot pass a visual
+   or map row.
+2. `report.md` and `evidence.json` exist in the round folder, with real numbers and the exact frame
+   names or test output.
+3. Every fix in the round is verified by a rerun or a new capture; any unfixed fault has the exact
+   reason and owner written down.
+4. The round heading is posted at the top of `BOARD-BUFFY.md` as
+   `**claim holds; map audit round N of 20: <short name>**` with non-empty **Roasted**, **Fixed**,
+   **Verified** and **New problems** lines, matching the four-part log format in
+   `docs/MAP-AUDIT-LOOP.md`.
+5. `maintain.py --check --tests <count>`, `day_page.py --check`, `queue_check.py` and
+   `tools/truth_check.py` pass for the recorded change.
+
+If any item is missing, the round stays `NOT DONE` or `BLOCKED`. It does not count toward the 20.
+
+## 4. The 20-round plan, in order
+
+Each round inspects the whole map. The "focus" is where it goes deep and where it must leave exact
+proof. Round N+1 starts from the fixes and new problems left by round N.
+
+| round | whole-map sweep and focus | what it inspects |
+| --- | --- | --- |
+| 1 | **Boot, spawn and reachability** (critical bugs) | Clean boot on the newest saved place; server and client output; stock R6 body at spawn and after one respawn; stock R6 look; hub/town spawn; travel doors; every reachable region from spawn; missing modules, remotes or infinite yield; soft-locks and blocked routes anywhere on the map. |
+| 2 | **First-minute critical path** (critical bugs) | First seam and tutorial read; free wood pickaxe in hand; three hits from one click; core pop, take prompt and core count; first upgrade/buy; bag and shop access; saved progress before/after; any blocker on the first minute anywhere along the route. |
+| 3 | **Town structure and collision** | Every building, street, plaza, doorway, wall, floor, roof, ceiling and interior in BETA/town; clipping, overlapping or floating parts, holes, stuck corners, bad collisions, doors that block or open the wrong way, empty or unreadable interiors. |
+| 4 | **Terrain, ground and geometry** | Whole-map terrain and ground: slopes, cliffs, steps, seams, gaps, z-fighting, buried or floating geometry, bad part seating, invisible floors/walls, terrain holes, overlap counts, and the known ground/edge faults at named positions. |
+| 5 | **Trees, canopy and ground cover** | All 39 tree spots and RusticForms ownership; canopy/trunk fit; the leftover `Layered` canopies in `HG_HangingGardens`, `HG_LaneGarden` and `HG_SwitchbackMistGarden`; the studio `crownSpot` guard risk; grass, rocks, ground cover, floating or sunken plants, repeated or empty planting areas. |
+| 6 | **Props, lights, signs and camp dressing** | Every prop, sign, lantern, fire, light and camp/outfitter dressing across town and both mines; floating or sunken props; unlit, overbright, wrong-range or wrong-colour lights; unreadable signs; repetition and clutter; day and night readability; light counts and values at named positions. |
+| 7 | **Navigation and wayfinding** | Routes from spawn to town, seams, ore nodes, travel doors and back; paths, stairs, turns, gaps, dead ends, invisible walls, misleading signs or prompts; W02/W03 arrival and return paths; route times and positions at each decision point; no stuck spots. |
+| 8 | **Edges, falls, respawn and out-of-bounds** | Whole-map edges, pits, cliffs, water, boundaries and kill planes; out-of-bounds escapes; fall damage and landing rules if wired; one real death and respawn; 4.0 s respawn timing; respawn inside bounds; `profile.deaths` saved; tools/look intact after respawn; no lost or stuck state. |
+| 9 | **Interactables, prompts and remote requests** | Every seam, ore node, take/cut prompt, travel door, shop/outfitter/bag control and button; wrong, duplicate, hidden or unreachable prompts; prompt behind walls; dead remotes; `ShopRemotes` and request/response logs; every interactable has a position, prompt and working response. |
+| 10 | **Mining, nodes, ore and creatures** | All W02 and W03 seams and ore nodes; six nodes in each map; grade/letter label, hits, seam tier, node reach from a 4-stud stand; `OreNodes` condition; creature placement, support distance and `Mundane_Lion` duplicates; take/core flow and old core toast; parked mine interior left alone and recorded. |
+| 11 | **Travel doors, W02 Hollow Lanterns and W03 Lost Meridian** | Runtime `HG_TravelDoors` at `(4022, 0.6, 802)` and `(4022, 0.6, 816)` and both prompts; W02 spawn float/rock face, inert `HG_Warp_*` markers, duplicate scripts and mesh kit copies; W03 stale `BuildState`, empty `Terrain_HG`, duplicate build modules; door round trip and both map states. Check current saved place, not old notes only. |
+| 12 | **HUD, menus, bag, shop and wallet** | All HUD elements, panels, cards, buttons, bag, shop, outfitter and wallet; every main button opens and closes; nothing overlaps or clips; desktop and phone frame 720x1280; wallet matches the HUD and bag; ten breaks give about 3 cores; read-only Boofy items (`HudButtons` 11 px at lines 177/415/598, `FieldBag.luau:171`, `Config` PROPOSED values, PARTY/MAP SOON) reported, not edited. |
+| 13 | **Controls, movement, pickaxe and abilities** | Keyboard, mouse, phone stick and tool click; walk 18, sprint 26, sprint burst, stamina drain/pause/refill, forced walk 18; movement measures (sprint lean, hips, torso, stride separation, real speed); pickaxe grip, tiers, swing 1 -> 2 -> 3 on one click, cooldown, ultimates; no trail, aura, fake block or R15 path; crouch/prone/movement upgrade not audited as faults and not turned on. |
+| 14 | **Visual style, lighting and readability** | Whole-map look in day, dusk and night at fixed named positions; contrast, fog, darkness, blown-out light, repeated or flat areas, missing detail or placeholders; card frame/rarity/name readability and HUD contrast; colour and material accuracy; parked card art untouched and recorded. |
+| 15 | **Performance** | Real Play micro-profile across town, W02 and W03 and at dense spots: client frame time, server step time, memory, part count, light count, script count, anchored/unanchored counts, duplicate scripts, streaming/loading hitches; before/after numbers for every fix; no speed claim without a measurement. |
+| 16 | **Save, load, death and persistence** | New-player and existing-player save/load; wallet, inventory, tools, pickaxe tier, ore, cores and deaths through `Save.save`; respawn after death; unequip/re-equip; rejoin/reload; save lock and newest save ACK; no lost items or duplicated grants; `test_save_safety` and `test_place_contract` evidence. |
+| 17 | **Scripts, errors and contract drift** | Whole repo and place script list: `docs/PLACE-CONTRACT.md` locked rows, `tools/truth_check.py` name diff, `scripts/test_all_luau_parse` 0 syntax errors, remotes, no R15 player paths, no removed features brought back, no duplicate/stale scripts, no place-only script drift without a written entry. |
+| 18 | **Regression and full test suite** | Full suite, focused tests for every fix in rounds 1 to 17, `maintain.py --check`, `day_page.py --check`, `queue_check.py`, `tools/truth_check.py`; separate known baseline failures from new failures; every fix from earlier rounds is rechecked; new regressions fixed or given an exact reason. |
+| 19 | **Fresh-eyes repeat pass and false-pass check** | Cold-start Play on the newest saved place after all fixes; re-walk every map area and every route; re-read all 18 round reports and evidence against the honesty rule; look for faults introduced by fixes, stale saved place vs repo, missing captures, rounds marked done without real checks; fix and re-verify what is found. |
+| 20 | **Final map QC and honest closure** | Full map inspection, all main-system tests, regressions, performance, collision and navigation, plus the final QC checklist in section 5. Record every residual fault with reason and owner. Update the round log below, `docs/MAP-AUDIT-20.md` or this file, boards and queue. Only a complete checklist closes the cycle. |
+
+## 5. Final QC checklist (after round 20)
+
+Every line needs `PASS`, `FAIL` or `BLOCKED` with a link to the proof (round file, frame, log or
+command output). A blank line is not a PASS. Any FAIL on a critical bug, gameplay/navigation,
+collision or save item blocks closure.
+
+### Gate and honesty
+
+- [ ] R6 milestone closed by one real Play run with all 10 rows PASS, one respawn halfway, one unequip/re-equip and `captures/r6-accept/final-proof.json` on disk.
+- [ ] Rounds 1 to 20 each have `captures/map-audit-r6-close/round-NN/report.md` and `evidence.json`.
+- [ ] Every round heading is on `BOARD-BUFFY.md` as `map audit round N of 20` with non-empty Roasted, Fixed, Verified and New problems.
+- [ ] Every DONE round has a real check (Play, place/snapshot read, or real test/command), not only a code change or a note.
+- [ ] No round skipped; any BLOCKED round says exactly what is missing and does not count as done.
+- [ ] Fixes followed the order critical bugs -> gameplay/navigation -> visual quality -> performance -> polish; no function traded for look.
+- [ ] Parked chibis, card art and mine interiors are untouched and recorded; Boofy's 13 read-only files untouched.
+
+### Whole map and play
+
+- [ ] Clean Play on the newest saved place; zero script errors on server and client boot.
+- [ ] Spawn, respawn, look and stock R6 body correct; no fallback look or wrong body.
+- [ ] Town buildings, streets, plaza, interiors, ceilings and doors inspected; no holes, clipping, floating or stuck spots.
+- [ ] Terrain, slopes, steps, cliffs, seams, edges and out-of-bounds inspected; no hole, invisible wall or escape.
+- [ ] Tree spots, canopies, leftover `Layered` canopies, ground cover and `crownSpot` risk checked with counts.
+- [ ] Props, signs, lights and camp dressing checked day and night; no floating/sunken props or unreadable signs.
+- [ ] Spawn-to-town, seams, nodes and travel doors routes walked; no soft-lock or dead end; W02 and W03 entered and left.
+- [ ] All interactables (seams, nodes, take/cut prompts, doors, shop, outfitter, bag, buttons) respond with correct prompts.
+- [ ] Six ore nodes in W02 and W03 checked: labels, hits, seam tier, reach, `OreNodes`, creatures; parked mine interior untouched.
+- [ ] Travel doors at `(4022, 0.6, 802)` and `(4022, 0.6, 816)` and both prompts checked; W02/W03 recorded faults rechecked in the current place.
+- [ ] HUD, panels, bag, shop, wallet and buttons all open and close; desktop and 720x1280 phone frame show no overlap or clipping; wallet/bag/shop numbers match.
+- [ ] Controls and movement checked: walk 18, sprint 26, stamina burst/drain/pause/refill/forced walk, movement measures, pickaxe grip/tiers/swing 1 -> 2 -> 3/cooldown, ultimates; no trail, aura, fake block or R15 path.
+- [ ] Day, dusk and night visual pass at fixed positions; contrast, lighting, fog, signs and card/HUD readability acceptable or fault recorded.
+- [ ] Performance measured in town, W02 and W03; frame time, memory, parts, lights and scripts recorded with before/after numbers.
+- [ ] Save/load, wallet, inventory, tools, pickaxe tier, ore, cores, deaths, respawn and rejoin checked; no lost or duplicated state.
+
+### Systems, checks and closure
+
+- [ ] `tools/truth_check.py`, `test_all_luau_parse` (0 syntax errors), `test_save_safety`, `test_place_contract` and locked rows verified.
+- [ ] Full suite result recorded with exact test count, failures and skips; known baseline failures separated from new failures; no new regression left open without written reason.
+- [ ] `maintain.py --check --tests <count>`, `day_page.py --check`, `queue_check.py` and `tools/truth_check.py` all pass at final count.
+- [ ] Every residual fault has an owner, exact reason and evidence; none is hidden as "looks fine".
+- [ ] Final assessment heading posted after round 20 with the honest verdict; queue item closed only when the 20 round headings plus final assessment exist.
+- [ ] Final place save and publish state recorded under `SAVE-LOCK.md`; no game code changed by repo-desk work; Boofy's 13 read-only files untouched.
+
+## 6. Round log (empty until the R6 gate closes)
+
+| round | status | owner | proof folder | notes |
+| --- | --- | --- | --- | --- |
+| 1 | NOT STARTED | both | `captures/map-audit-r6-close/round-01/` | build-chat pass 2 rounds 1 to 11 landed in `docs/MAP-AUDIT-R6.md` without this proof folder; needs the real proof under this plan |
+| 2 | NOT STARTED | both | `captures/map-audit-r6-close/round-02/` | waits on round 1 |
+| 3 | NOT STARTED | Boofy + us | `captures/map-audit-r6-close/round-03/` | town structure is Boofy's side |
+| 4 | NOT STARTED | Boofy + us | `captures/map-audit-r6-close/round-04/` | terrain and geometry |
+| 5 | NOT STARTED | Boofy + us | `captures/map-audit-r6-close/round-05/` | trees and ground cover |
+| 6 | NOT STARTED | Boofy + us | `captures/map-audit-r6-close/round-06/` | props, lights and signs |
+| 7 | NOT STARTED | both | `captures/map-audit-r6-close/round-07/` | navigation and wayfinding |
+| 8 | NOT STARTED | both | `captures/map-audit-r6-close/round-08/` | edges, falls, respawn |
+| 9 | NOT STARTED | both | `captures/map-audit-r6-close/round-09/` | interactables and prompts |
+| 10 | NOT STARTED | Boofy + us | `captures/map-audit-r6-close/round-10/` | mining, nodes, ore, creatures |
+| 11 | NOT STARTED | Boofy + us | `captures/map-audit-r6-close/round-11/` | travel doors and W02/W03 |
+| 12 | NOT STARTED | both | `captures/map-audit-r6-close/round-12/` | HUD, bag, shop, wallet |
+| 13 | NOT STARTED | both | `captures/map-audit-r6-close/round-13/` | controls, movement, pickaxe |
+| 14 | NOT STARTED | both | `captures/map-audit-r6-close/round-14/` | visual style and readability |
+| 15 | NOT STARTED | both | `captures/map-audit-r6-close/round-15/` | performance |
+| 16 | NOT STARTED | both | `captures/map-audit-r6-close/round-16/` | save, load, persistence |
+| 17 | NOT STARTED | both | `captures/map-audit-r6-close/round-17/` | scripts and contract drift |
+| 18 | NOT STARTED | both | `captures/map-audit-r6-close/round-18/` | regressions and full suite |
+| 19 | NOT STARTED | both | `captures/map-audit-r6-close/round-19/` | fresh-eyes repeat pass |
+| 20 | NOT STARTED | both | `captures/map-audit-r6-close/round-20/` | final map QC and closure |
+
+## 7. Known open items to verify, not assume
+
+These are open at plan time. They are inputs for the relevant rounds, not passes:
+
+- R6 final session proof: `19bfead` (06:40 UTC) records the PC-chat final Play session in
+  `docs/R6-ACCEPTANCE.md`: all ten rows PASS, including rows 3, 4, 9 and 10 (swing shown before a
+  respawn, after a respawn and after a re-equip), and the R6 milestone is accepted. The proof path is
+  `captures/r6-accept/final/proof.md` (reported by the PC chat; not present in this workspace or
+  origin), and `captures/r6-accept/final-proof.json` from the gate above is also absent; the PC report
+  is recorded but the capture artifacts are not verified here. The 20-round R6 rebuild audit is
+  complete: rounds 16 to 20 (`792184c`, `c71c615`, `0dc7489`, `3398d9b`, `849d4d4`) landed and are
+  verified. Round 16 fixed the two stale test files (`test_r6_audit_round3`,
+  `test_first_two_minutes_audit`, 3 stale assertions); the full suite ran 1619 tests in 82.892s with 8
+  failures (only the 8 known baseline failures) and 4 skips. This plan's round log is NOT STARTED:
+  it is empty and no round has a real check under this plan; build chat's pass 2 rounds 1 to 11 are
+  recorded separately in `docs/MAP-AUDIT-R6.md` without Studio/Play proofs or capture folders.
+- Saved place may still carry the old pre-`5f83ead` `BlockyBody` dressing; round 1 and round 12
+  must check the current saved place, not only the repo copy.
+- W02/W03 recorded faults from 12 Dec (W02 spawn 108 studs above floor in rock, inert `HG_Warp_*`
+  markers, duplicate scripts and mesh kits; W03 stale `BuildState`, empty `Terrain_HG`,
+  `Mundane_Lion` duplicate) must be rechecked in round 10 and round 11 on the current place.
+- Tree canopy leftovers in `HG_HangingGardens`, `HG_LaneGarden` and `HG_SwitchbackMistGarden`, the
+  `crownSpot` guard risk and Play part export are still open for round 5.
+- Boofy-side read-only items: `FieldBag.luau:171` price row/Glimmer gate; `HudButtons` 11 px font
+  at lines 177/415/598 against the 12 px minimum; `Config` PROPOSED values; PARTY/MAP SOON;
+  placeholders and beetle/rope assets in `docs/OPEN-LOOSE-ENDS.md`. Report on `BOARD-BOOFY.md`;
+  never edit.
+- Owned placement rows in `docs/OPEN-LOOSE-ENDS.md` and `plans/QUEUE-REPO.md` NEXT items (pickaxe
+  tier meshes in hand, Landing wiring) stay open until fixed and proved; the stale tests are fixed
+  in round 16.
+- Parked: chibis, card art, mine interiors (including the mine floor drop near the seams), crouch,
+  prone and movement upgrade. Record, do not audit as faults, do not turn on.
