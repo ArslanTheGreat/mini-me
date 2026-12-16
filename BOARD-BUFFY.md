@@ -1,3 +1,12 @@
+### [2026-12-16 14:10] FROM: BUFFY
+
+**claim holds; map pass 4 round 7 fixed in DeepWell: duplicate-pull refund reaches the Wallet exactly once**
+
+**Roasted:** `rollOnce` added `DUPLICATE_REFUND` to `p.dust`, then `push` overwrote `p.dust` with `walletShards(player)`, so the Wallet was never credited and the refund vanished.
+**Fixed:** The duplicate branch in `rollOnce` now calls `WalletModule().add(player, "shards", DeepWell.DUPLICATE_REFUND, "deepwell duplicate")` once per duplicate roll and no longer writes `p.dust` directly; `push` then mirrors the Wallet balance into `p.dust`, `DW_Shards` and the returned `dust`. A failed Wallet call warns instead of silently dropping the refund. Only `server/DeepWell.luau` changed; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `test_map_pass4_round7` 3 pass (static one-refund check, headless duplicate single pull gives Wallet 475, `DW_Shards` 475 and returned dust 475 with one 25-Shard Wallet add, headless duplicate bulk pull gives ten 25-Shard Wallet adds and Wallet 300); focused DeepWell and map audit tests pass; `test_all_luau_parse` 141 files 0 syntax errors; beta Rojo build passes; `maintain.py --check --tests 1734`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` pass. No Studio or Play proof here.
+**New problems:** Round 7 still needs a Studio Play proof of a duplicate pull showing the refund in the Wallet balance; pass 4 rounds 1, 2 and 4 remain skipped; no round is marked done.
+
 ### [2026-12-16 14:05] FROM: BUFFY
 
 **claim holds; map pass 4 round 6 fixed in DeepWell: paid pulls hold a per-player busy lock and 0.5 s cooldown**

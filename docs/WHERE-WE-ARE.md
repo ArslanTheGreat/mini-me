@@ -631,3 +631,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 14:05 UTC - Map pass 4 round 6: Deep Well paid pull lock and cooldown
 
 - **Map pass 4 round 6 (14:05 UTC):** `DeepWell` now has a per-player `busy` lock and a 0.5 s `PULL_COOLDOWN` shared by `DeepWell.pull` and `DeepWell.pullMany` through `paidPull`; a second call in the same frame or while the first is saving returns `{ ok = false, reason = "busy" }` or `"cooldown"`, the lock releases on every return and error path, and PlayerRemoving clears both tables. Source and tests only; needs a Studio Play proof of a fast double tap and a bulk pull overlap. No Boofy read-only or R6 movement file touched.
+
+## 14:10 UTC - Map pass 4 round 7: duplicate refund reaches the Wallet
+
+- **Map pass 4 round 7 (14:10 UTC):** `DeepWell.rollOnce` now sends each duplicate refund through `WalletModule().add(player, "shards", DeepWell.DUPLICATE_REFUND, "deepwell duplicate")` once instead of adding to `p.dust` before `push` overwrote it; the Wallet balance, `DW_Shards` and returned `dust` all include the refund, and a failed Wallet call warns. Source and tests only; needs a Studio Play proof of a duplicate pull showing the refund in the Wallet balance. No Boofy read-only or R6 movement file touched.

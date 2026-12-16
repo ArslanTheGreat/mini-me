@@ -203,7 +203,13 @@ local function rollOnce(player: Player)
 	local duplicate = owned > 0
 	p.collection[girl.id] = owned + 1
 	if duplicate then
-		p.dust += DeepWell.DUPLICATE_REFUND
+		-- Pass 4 round 7: the refund goes through the Wallet once; push() then mirrors the new balance.
+		local called, added = pcall(function()
+			return WalletModule().add(player, "shards", DeepWell.DUPLICATE_REFUND, "deepwell duplicate")
+		end)
+		if not called or added == false then
+			warn("[DeepWell] duplicate refund failed: " .. tostring(added))
+		end
 	end
 
 	return {
