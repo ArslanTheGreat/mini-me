@@ -198,3 +198,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **New problems:** FootIK is still unwired and needs PC Play on a slope and stair; no C0 write or R15 path.
 - **Not verified here:** no Studio or Play run.
 
+## 05:04 UTC - R6 rebuild audit round 10 of 20
+
+- **Findings:** `Pickaxe.build` and `Pickaxe.cooldown` returned the 0.900 s base gap, `PhysicalMining` built only five `TOOL` rows and clamped `BETA_Pick` to 5, and `MineLifeClient` clamped to 5, so tiers 6 to 8 never used their shorter gaps.
+- **Fixed:** `Pickaxe.build` publishes `record.gap`, `Pickaxe.cooldown` reads the tier record, `PhysicalMining` builds `TOOL` from all eight `Config.economy.toolSwingGap` entries and clamps to `#TOOL`, `MineLifeClient` clamps to `PickaxeTiers.MAX_TIER`; new `scripts/test/test_r6_audit_round10.py`.
+- **Checks:** test_r6_audit_round10 3 pass; focused 70 tests pass (4 skips); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1556, day_page.py --check and queue_check.py pass.
+- **New problems:** the eight gaps still need a Play swing to prove the server accepts each tier's cadence; no trail, aura, fake block, limb C0 write or R15 path.
+- **Not verified here:** no Studio or Play run.
+

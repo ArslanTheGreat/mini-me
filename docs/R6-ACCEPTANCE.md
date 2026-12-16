@@ -132,3 +132,5 @@ R6 rebuild audit round 7 of 20 (04:40 UTC): `Pickaxe.grip` requires `tool.Parent
 R6 rebuild audit round 8 of 20 (04:48 UTC): `StancePoseRunner.applyPose` pins `Neck.C0` and identity `Transform` on every stance, including prone; guarded by `test_r6_audit_round8.py` (3 tests). No Studio or Play proof here.
 
 R6 rebuild audit round 9 of 20 (04:56 UTC): `FootIK.step` now casts straight down under the foot from hip height instead of through the hip-to-foot angle, so slopes and stairs sample the foot's own X/Z; guarded by `test_r6_audit_round9.py` (3 tests). No Studio or Play proof here.
+
+R6 rebuild audit round 10 of 20 (05:04 UTC): all eight PickaxeLadder gaps now feed Pickaxe.cooldown, the tool Cooldown attribute and PhysicalMining.TOOL; guarded by `test_r6_audit_round10.py` (3 tests). No Studio or Play proof here.

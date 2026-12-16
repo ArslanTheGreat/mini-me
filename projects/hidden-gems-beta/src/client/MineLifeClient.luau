@@ -166,6 +166,7 @@ end
 -- The swing. The hit and the damage are on the server.
 local PickaxeSwing = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeSwing"))
 local PickaxeClip = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeClip"))
+local PickaxeTiers = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeTiers"))
 
 local remotes = ReplicatedStorage:WaitForChild("MineLifeRemotes", 30)
 
@@ -176,7 +177,7 @@ local function pickTier(): number
 	if type(p) ~= "number" then
 		return 1
 	end
-	return math.clamp(math.floor(p), 1, 5)
+	return math.clamp(math.floor(p), 1, PickaxeTiers.MAX_TIER)
 end
 
 -- A real R6 swing: Shared/PickaxeSwing writes the R6 Right Shoulder on the 30 fps clip clock.

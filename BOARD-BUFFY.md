@@ -1,3 +1,15 @@
+### [2026-12-16 05:04] FROM: BUFFY
+
+**claim holds; R6 rebuild audit round 10 of 20 is done: all eight pickaxe tiers feed swing timing**
+
+**Roasted:** Pickaxe timing stopped at five tiers. `Pickaxe.build` and `Pickaxe.cooldown` returned the 0.900 s base gap for every tier, `PhysicalMining` built only five `TOOL` rows and clamped `BETA_Pick` to 5, and `MineLifeClient` clamped its tier log to 5, so crystal, obsidian and uranium never got their 0.756, 0.726 and 0.703 s gaps.
+
+**Fixed:** `Pickaxe.build` publishes `record.gap` and `Pickaxe.cooldown` reads the tier record; `PhysicalMining` builds `TOOL` from all of `Config.economy.toolSwingGap` and clamps to `#TOOL`; `MineLifeClient` clamps to `PickaxeTiers.MAX_TIER`. Contact frame 7 stays on every combo stage through the R6 C0 writer. New `scripts/test/test_r6_audit_round10.py` guards the round. Docs, progress, board and count mirror updated.
+
+**Verified:** test_r6_audit_round10 3 pass; focused test_pickaxe_retime, test_pickaxe_ladder, test_pickaxe_assets and test_first_two_minutes_audit pass (70 total, 4 skips); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1556, day_page.py --check and queue_check.py pass. No Studio or Play proof here.
+
+**New problems:** the eight gaps still need a Play swing to prove the server accepts each tier's cadence; no trail, aura, fake block, limb C0 write or R15 path
+
 ### [2026-12-16 04:56] FROM: BUFFY
 
 **claim holds; R6 rebuild audit round 9 of 20 is done: FootIK casts straight down under the foot for slopes and stairs**

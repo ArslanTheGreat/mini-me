@@ -145,7 +145,7 @@ function Pickaxe.build(tier)
 	tool.ToolTip = record.name
 	tool:SetAttribute("Tier", record.key)
 	tool:SetAttribute("Reach", 10)
-	tool:SetAttribute("Cooldown", PickaxeTiers.HIT_INTERVAL)
+	tool:SetAttribute("Cooldown", record.gap or PickaxeTiers.HIT_INTERVAL)
 	tool:SetAttribute("Triangles", record.tris)
 	tool:SetAttribute("MeshId", record.meshPart)
 	tool:SetAttribute("MeshAsset", record.mesh)
@@ -284,7 +284,7 @@ function Pickaxe.fit(tool)
 	return after
 end
 
--- a number from the game (BETA_Pick) reads as a tier key from the five-tier table
+-- a number from the game (BETA_Pick) reads as a tier key from the eight-tier ladder
 function Pickaxe.tierFor(pick)
 	local n = tonumber(pick)
 	if not n or n < 1 then
@@ -293,9 +293,14 @@ function Pickaxe.tierFor(pick)
 	return PickaxeTiers.forPick(n).key
 end
 
--- the swing gap is the break rhythm in ORE-DROPS.md, the same for every tier
-function Pickaxe.cooldown(_tier)
-	return PickaxeTiers.HIT_INTERVAL
+-- the tier shortens the gap between swings; the clip itself stays the same 20 frames
+function Pickaxe.cooldown(tier)
+	local record = PickaxeTiers.byKey(tier)
+	if not record and type(tier) == "number" then
+		record = PickaxeTiers.forPick(tier)
+	end
+	record = record or PickaxeTiers.tiers[1]
+	return record.gap or PickaxeTiers.HIT_INTERVAL
 end
 
 function Pickaxe.triangles(tier)

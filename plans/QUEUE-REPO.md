@@ -292,7 +292,7 @@ this file does not copy them. This side does not edit `src`: the build side owns
 
 ## NOW
 
-PC Play pickaxe swing fix landed at 04:32 UTC and R6 audit rounds 1 to 9 are done at 04:56 UTC (round 9 FootIK slope/stairs ray; full suite count 1553). The Play proof protocol is written at 04:14 UTC; the PC Play proof follows that protocol on its own track. Audit rounds 10 to 20 wait for a later code pass. No acceptance gate row is passed here. Rounds 4 to 20 and the top NEXT acceptance follow-up wait for the PC Play proof of the R6 rebuild using that protocol. NEXT now also carries the next three build-chat jobs after that follow-up, in the owner's order. No Boofy read-only files touched.
+PC Play pickaxe swing fix landed at 04:32 UTC, R6 audit rounds 1 to 10 are done at 05:04 UTC (round 10 eight-tier pickaxe timing; full suite count 1556), and the Play proof protocol is written at 04:14 UTC. Audit rounds 11 and 12 continue as pure code rounds; the PC Play proof follows that protocol on its own track. No acceptance gate row is passed here. Rounds 4 to 20 and the top NEXT acceptance follow-up wait for the PC Play proof of the R6 rebuild using that protocol. NEXT now also carries the next three build-chat jobs after that follow-up, in the owner's order. No Boofy read-only files touched.
 
 ## NEXT
 

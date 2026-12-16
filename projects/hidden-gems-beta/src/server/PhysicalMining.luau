@@ -85,14 +85,21 @@ local function mineAir()
 	return MineAir or nil
 end
 
--- tool feel: a better pick swings faster and lands a power blow every third hit
-local TOOL = {
-	[1] = { gap = GAP[1], power = 0, trail = Color3.fromRGB(228, 178, 106) },
-	[2] = { gap = GAP[2], power = 1, trail = Color3.fromRGB(138, 206, 120) },
-	[3] = { gap = GAP[3], power = 1, trail = Color3.fromRGB(78, 224, 230) },
-	[4] = { gap = GAP[4], power = 1, trail = Color3.fromRGB(176, 132, 242) },
-	[5] = { gap = GAP[5], power = 1, trail = Color3.fromRGB(255, 255, 255) },
+-- tool feel: a better pick swings sooner and lands a power blow every third hit
+local TRAIL_COLOURS = {
+	Color3.fromRGB(228, 178, 106),
+	Color3.fromRGB(138, 206, 120),
+	Color3.fromRGB(78, 224, 230),
+	Color3.fromRGB(176, 132, 242),
+	Color3.fromRGB(255, 255, 255),
+	Color3.fromRGB(78, 224, 230),
+	Color3.fromRGB(176, 132, 242),
+	Color3.fromRGB(255, 255, 255),
 }
+local TOOL = {}
+for i = 1, #GAP do
+	TOOL[i] = { gap = GAP[i], power = if i == 1 then 0 else 1, trail = TRAIL_COLOURS[i] or TRAIL_COLOURS[#TRAIL_COLOURS] }
+end
 
 -- Pass 149: a map place may not have these siblings at all. A `WaitForChild` with no timeout waited for
 -- ever on the first breaking swing, and the place answered HTTP 524. Every wait now has a timeout, and a
@@ -173,7 +180,8 @@ local function toolOf(player: Player)
 	if type(pick) ~= "number" then
 		pick = 1
 	end
-	return TOOL[math.clamp(math.floor(pick), 1, 5)] or TOOL[1], math.clamp(math.floor(pick), 1, 5)
+	local index = math.clamp(math.floor(pick), 1, #TOOL)
+	return TOOL[index] or TOOL[1], index
 end
 
 -- one click sample, pitched by material, because uploads are not allowed
