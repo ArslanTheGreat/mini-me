@@ -417,7 +417,7 @@ stopPatternLoop = function()
 end
 
 local function patternBeat(dt)
-	local action, stage, fromStage = PickaxeClip.patternStep(pattern, dt)
+	local action, _stage, fromStage = PickaxeClip.patternStep(pattern, dt)
 	if action == "end" then
 		publishPattern(0, "idle", false)
 		print(string.format("[Swing] click %d/%d ended: one hit complete, next click is stage %d",

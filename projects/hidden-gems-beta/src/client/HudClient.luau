@@ -1,5 +1,5 @@
 local H = require(game.ReplicatedStorage.Shared.HudLayout)
-local Notices = require(script.Parent.HudNotices)
+local _Notices = require(script.Parent.HudNotices)
 --!nonstrict
 -- StarterPlayerScripts/BetaClient/HudClient
 -- Pass 66: one HUD bar that reads on a phone, buttons that pop when pressed, and plain words on the
@@ -7,7 +7,7 @@ local Notices = require(script.Parent.HudNotices)
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local TweenService = game:GetService("TweenService")
+local _TweenService = game:GetService("TweenService")
 
 local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui")

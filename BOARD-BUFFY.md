@@ -58,6 +58,12 @@ Added the original PDFs buffy-notes.pdf (183910 bytes) and clip-study-sheets-31-
 **Fixed:** cut now peeks at the top core, checks rateFor and numeric sanity before takeCores, and on a refused Wallet add restores the core straight into Mining.cores(player), saves, pushes and keeps the core-safe toast. Only server/CuttingHouse.luau changed.
 **Verified:** `test_map_pass5_round15` 3 pass (static and headless/source checks); `maintain.py --check --tests 1841` pass. Final parse, Rojo, baseline, day, queue and proof-ledger checks run after round 20. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play frame here.
 **New problems:** The existing verbose [Cutting] view cores debug print remains; no Studio Play frame of a refused sell at a full bag.
+### [2026-12-16 21:58] FROM: BUCK
+
+**claim holds; luau-lsp triage Batch 1 and GearPanel layout rename: 7 findings cleared**
+
+Fixed LocalUnused/ImportUnused in HudClient, MineLifeClient, VillageSnipeHud, DeepWell and HudLayout, and renamed GearPanel's UIListLayout to tabLayout; prefixes keep require load order and the DeepWell PortalGlow lookup stays. No TypeError, pickaxe, movement or parked file touched.
+Verified: luau-lsp 1.70.1 has no LocalUnused/LocalShadow/ImportUnused in the six files; test_all_luau_parse 141 files 0 syntax errors; focused GearPanel/HUD/DeepWell tests pass; maintain.py --check --tests 1838, day_page.py --check, queue_check.py and truth_check.py pass. Pre-existing failures not ours: 3 pickaxe tests, 5 headingless commits, Boofy board silent.
 
 ### [2026-12-16 21:55] FROM: BUFFY
 

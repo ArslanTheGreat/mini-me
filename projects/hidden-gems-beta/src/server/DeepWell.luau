@@ -540,7 +540,7 @@ function DeepWell.pulse()
 	if not portal then return end
 	local face = portal:FindFirstChild("Portal face")
 	local beam = portal:FindFirstChild("Portal beam")
-	local light = face and face:FindFirstChild("PortalGlow")
+	local _light = face and face:FindFirstChild("PortalGlow")
 	local rings = {}
 	for _, child in ipairs(portal:GetChildren()) do
 		if child.Name == "Ring stone" and child:IsA("BasePart") then
