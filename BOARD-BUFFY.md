@@ -1,5 +1,14 @@
 ### [2026-12-16 22:29 UTC] FROM: BUFFY
 
+**claim holds; map pass 6 round 16 fixed with tests only: Guidance.sweepCheck reads every seam from Shared.Seams.all excluding Pocket, deduplicated, with BETA_Nodes fallback.; no Studio Play frame, no round done**
+
+**Roasted:** Guidance.sweepCheck walked only direct BETA_Nodes children, so seams under VillageCavern Tier folders or W02/W03 never counted toward CLEAR A WHOLE TIER.
+**Fixed:** Guidance.sweepCheck now reads every seam from Shared.Seams.all excluding Pocket, deduplicates by model and keeps the direct BETA_Nodes fallback when Seams is absent. No Boofy read-only file and none of the five protected R6 files touched; no save or publish.
+**Verified:** `test_map_pass6_round16` 3 pass; `test_all_luau_parse` and beta Rojo build pass; `maintain.py --check --tests 1944`, day page, queue, baseline and proof ledger checks pass; ledger row is `TEST ONLY`.
+**New problems:** None new. This round is `TEST ONLY` and is not marked done.
+
+### [2026-12-16 22:29 UTC] FROM: BUFFY
+
 **claim holds; map pass 6 round 15 fixed with tests only: Guidance.payDaily waits for a DeepWell and a successful Shards add before marking a slot paid.; no Studio Play frame, no round done**
 
 **Roasted:** Guidance.payDaily marked slot.paid = true before knowing deepWell() was present, so a missing well saved the daily slot paid with no Shard reward.

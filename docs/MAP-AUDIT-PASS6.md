@@ -51,3 +51,4 @@
 | 13 | FIXED test-only: UltimateCinema now keeps playToken; finish ignores stale tokens and each watchdog only finishes its own token. | `test_map_pass6_round13` 3 pass; no Studio Play frame. |
 | 14 | FIXED test-only: Guidance.award now pays Shards and Glimmer before marking the step awarded; a refused reward pauses advancement and retries, partial payments are remembered and saved so a retry does not pay the same part twice. | `test_map_pass6_round14` 3 pass; no Studio Play frame. |
 | 15 | FIXED test-only: Guidance.payDaily now returns while no DeepWell exists and marks a slot paid only after a successful Shards add; a failed add retries on the next tick. | `test_map_pass6_round15` 3 pass; no Studio Play frame. |
+| 16 | FIXED test-only: Guidance.sweepCheck now reads every seam from Shared.Seams.all excluding Pocket, deduplicates by model and keeps the direct BETA_Nodes fallback when Seams is absent. | `test_map_pass6_round16` 3 pass; no Studio Play frame. |
