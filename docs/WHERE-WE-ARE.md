@@ -323,3 +323,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_map_pass2_round3 3 pass; test_place_contract passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 - **New problems:** SeamRush carried ore can overwrite WalkSpeed and survive a respawn; round 4 inspects SeamRush.
 - **Not verified here:** no Studio or Play run.
+
+## 07:12 UTC - Map-wide pass 2 round 4 of 20
+
+- **Findings:** SeamRush snapshotted WalkSpeed when the heavy core was picked up and rewrote held.speed * 0.8 every 0.5 s, so crouch, stance and other WalkSpeed writers were overwritten; bank restored the stale pickup speed even if another system had changed it. carrier[player] stored no character, so after a respawn the loop kept slowing the new body and could bank the old core.
+- **Fixed:** The carry record now stores character and the applied speed. bankCore restores base speed only when current speed still equals the applied carry speed and drops the core without reward if the character changed or the part is gone. The half-second loop clears the carry on a character change, missing root or missing part and no longer writes WalkSpeed. No Boofy read-only file touched.
+- **Checks:** test_map_pass2_round4 3 pass; test_seam_walk passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+- **New problems:** MineLife health and last-hit state are not reset on respawn; round 5 inspects MineLife.
+- **Not verified here:** no Studio or Play run.

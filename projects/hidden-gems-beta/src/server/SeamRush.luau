@@ -25,7 +25,7 @@ SeamRush.SLOW = 0.8 -- the heavy core takes twenty percent of the walk speed
 local active = nil
 local lastTier = nil
 local round = 0
-local carrier = {} -- player -> { part = BasePart, speed = number }
+local carrier = {} -- player -> { part = BasePart, speed = number, applied = number, character = Model, tier = string }
 
 local cavernTiers: any = nil
 local function tierById(id: string)
@@ -247,8 +247,9 @@ local function giveHeavyCore(player: Player, tierId: string)
 	weld.Part1 = part
 	weld.Parent = part
 	local base = if humanoid.WalkSpeed > 1 then humanoid.WalkSpeed else 18
-	carrier[player] = { part = part, speed = base, tier = tierId }
-	humanoid.WalkSpeed = base * SeamRush.SLOW
+	local applied = base * SeamRush.SLOW
+	carrier[player] = { part = part, speed = base, applied = applied, character = ch, tier = tierId }
+	humanoid.WalkSpeed = applied
 	publishCarry(player, true)
 	print(string.format("[Rush] %s carries the heavy core, walk speed %.1f (was %.1f, -20%%)", player.Name,
 		humanoid.WalkSpeed, base))
@@ -260,11 +261,19 @@ local function bankCore(player: Player)
 		return
 	end
 	local ch = player.Character
+	if held.character ~= ch or not held.part or not held.part.Parent then
+		if held.part and held.part.Parent then
+			held.part:Destroy()
+		end
+		carrier[player] = nil
+		publishCarry(player, false)
+		return
+	end
 	local humanoid = ch and ch:FindFirstChildOfClass("Humanoid")
 	if held.part and held.part.Parent then
 		held.part:Destroy()
 	end
-	if humanoid then
+	if humanoid and math.abs(humanoid.WalkSpeed - held.applied) <= 0.05 then
 		humanoid.WalkSpeed = held.speed
 	end
 	carrier[player] = nil
@@ -273,7 +282,8 @@ local function bankCore(player: Player)
 	pcall(function()
 		require(script.Parent:WaitForChild("GirlGear")).dropFromBank(player, held.tier)
 	end)
-	print(string.format("[Rush] %s banked the heavy core at the shop, walk speed back to %.1f", player.Name, held.speed))
+	print(string.format("[Rush] %s banked the heavy core at the shop, walk speed %.1f (carry %.1f, base %.1f)",
+		player.Name, if humanoid then humanoid.WalkSpeed else -1, held.applied, held.speed))
 end
 
 local function dropCarryPart(player: Player)
@@ -475,17 +485,14 @@ function SeamRush.start(cavern)
 			for player, held in pairs(carrier) do
 				local ch = player.Character
 				local root = ch and ch:FindFirstChild("HumanoidRootPart")
-				local humanoid = ch and ch:FindFirstChildOfClass("Humanoid")
-				if not root or not ch then
+				if not root or not ch or ch ~= held.character or not held.part or not held.part.Parent then
 					if held.part and held.part.Parent then
 						held.part:Destroy()
 					end
 					carrier[player] = nil
 					publishCarry(player, false)
 				else
-					if humanoid and math.abs(humanoid.WalkSpeed - held.speed * SeamRush.SLOW) > 0.05 then
-						humanoid.WalkSpeed = held.speed * SeamRush.SLOW
-					end
+					-- Do not rewrite WalkSpeed here: crouch and other systems may own it now.
 					if ((root :: BasePart).Position - SeamRush.CLAIM).Magnitude <= SeamRush.CLAIM_RADIUS then
 						bankCore(player)
 					end
