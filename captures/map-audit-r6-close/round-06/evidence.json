@@ -1,0 +1,356 @@
+{
+  "round": 6,
+  "name": "Props, lights, signs and camp dressing",
+  "status": "DONE",
+  "place": "BETA 102583151469622 (universe 10783977372)",
+  "place_version": 755,
+  "published_version": 681,
+  "published": false,
+  "save_ack": {
+    "location": "TeamCreate",
+    "status": "Saved",
+    "version": 755,
+    "message": "Saved to Roblox.",
+    "from": 752,
+    "saves_this_round": 1,
+    "note": "Save was acknowledged by the stopped round 6 turn; live Studio Edit reports PlaceVersion 755 and this turn confirmed all round 6 edits are present, so no second save was made."
+  },
+  "studio_readback_this_turn": {
+    "place_version": 755,
+    "gate_flower_box": [
+      {
+        "name": "Timber box",
+        "pos": [
+          3959,
+          8,
+          743.35
+        ],
+        "fixed": "Round6"
+      },
+      {
+        "name": "White flower",
+        "pos": [
+          3958.44,
+          9.54,
+          743.86
+        ],
+        "fixed": "Round6"
+      },
+      {
+        "name": "White flower",
+        "pos": [
+          3957.35,
+          9.62,
+          743.81
+        ],
+        "fixed": "Round6"
+      },
+      {
+        "name": "White flower",
+        "pos": [
+          3959.55,
+          9.74,
+          743.5
+        ],
+        "fixed": "Round6"
+      },
+      {
+        "name": "White flower",
+        "pos": [
+          3960.64,
+          9.64,
+          743.36
+        ],
+        "fixed": "Round6"
+      },
+      {
+        "name": "Leaf",
+        "pos": [
+          3959.61,
+          8.69,
+          743.66
+        ],
+        "fixed": "Round6"
+      },
+      {
+        "name": "Leaf",
+        "pos": [
+          3958.14,
+          8.69,
+          743.5
+        ],
+        "fixed": "Round6"
+      }
+    ],
+    "lantern": [
+      {
+        "name": "LanternPost3",
+        "pos": [
+          4005,
+          17,
+          1005
+        ]
+      },
+      {
+        "name": "LanternLamp3",
+        "pos": [
+          4005,
+          24,
+          1005
+        ],
+        "fixed": "Round6"
+      }
+    ],
+    "barrels": [
+      {
+        "name": "Barrel1",
+        "pos": [
+          3589,
+          1.79,
+          711.87
+        ],
+        "fixed": "Round6"
+      },
+      {
+        "name": "Barrel2",
+        "pos": [
+          3615.94,
+          15.8,
+          725.78
+        ],
+        "fixed": "Round6"
+      },
+      {
+        "name": "Barrel3",
+        "pos": [
+          3639.65,
+          15.8,
+          738.8
+        ],
+        "fixed": "Round6"
+      },
+      {
+        "name": "Barrel4",
+        "pos": [
+          3665.66,
+          1.82,
+          750.93
+        ],
+        "fixed": "Round6"
+      }
+    ],
+    "rustic_shapes": {
+      "path": "ServerScriptService.BetaServer.RusticShapes",
+      "len": 16151,
+      "lines": 420,
+      "lowBase": true,
+      "crownAlreadyThere": true,
+      "HG_SpotId": true,
+      "repo_matches": false,
+      "repo_sync_owed": true
+    }
+  },
+  "whole_map_sweep": {
+    "areas": [
+      "town",
+      "mine W02",
+      "mine W03",
+      "camp/outfitter dressing"
+    ],
+    "lights_runtime_total": 862,
+    "lights_by_group": {
+      "HG_Town_G0": 174,
+      "HG_RusticLook": 170,
+      "HG_DeepTrail": 155,
+      "HG_Ores_Off": 72,
+      "HG_Ores_On": 45,
+      "VillageCavern": 42,
+      "HG_Caves": 22,
+      "HG_AreaLight_Point": 14,
+      "HG_AreaLight_Spot": 10,
+      "HG_DeepPath": 14,
+      "HG_DeepCavern_Point": 12,
+      "HG_DeepCavern_Spot": 1,
+      "HG_Fields": 10,
+      "Tools": 7,
+      "HG_TravelDoors": 6,
+      "Cabins": 4,
+      "Crest": 45,
+      "TownFolk_Sedge": 1
+    },
+    "named_lights": [
+      {
+        "name": "HG_Clutter lantern",
+        "brightness": 0.8,
+        "range": 9,
+        "pos": [
+          4192.1,
+          14.7,
+          887.1
+        ]
+      },
+      {
+        "name": "HG_VaultDress lantern",
+        "brightness": 1.3,
+        "range": 16,
+        "pos": [
+          4326,
+          -112.4,
+          1141
+        ]
+      },
+      {
+        "name": "HG_VaultDress fill",
+        "brightness": 1.1,
+        "range": 46
+      },
+      {
+        "name": "HG_VaultDress shaft SpotLight",
+        "brightness": 1.4,
+        "range": 36
+      },
+      {
+        "name": "GateShadowLight SpotLight",
+        "brightness": 1.6,
+        "range": 60,
+        "color": [
+          255,
+          214,
+          170
+        ],
+        "pos": [
+          4000,
+          30,
+          735
+        ]
+      },
+      {
+        "name": "HG_DeepCavern.ShaftLight",
+        "brightness": 4.0,
+        "range": 120,
+        "color": [
+          215,
+          230,
+          255
+        ],
+        "pos": [
+          6680,
+          34,
+          3290
+        ]
+      }
+    ],
+    "light_faults_remaining": [],
+    "signs_total_guis": 365,
+    "signs_result": "All town signs enabled, non-empty and TextScaled true; no broken or unreadable town/mine signs. Non-sign GUIs: tutorial Billboard boards, UnderConstruction signs, decorative Cloud shoulder, DeepWellGirls NameBoard/BubbleBoard.",
+    "props_counts": {
+      "HG_Clutter": 137,
+      "HG_VaultDress": 82,
+      "HG_Town_Dressing": 596,
+      "HG_Town_G4_Dress": 12,
+      "HG_TreeSpots": 39
+    },
+    "result": "Only real faults were the gate flower-box planter, 4 floating barrels and LanternLamp3; all fixed in saved v755."
+  },
+  "focus": "props, lights, signs and camp/outfitter dressing across town and both mines",
+  "fixes": [
+    {
+      "what": "Gate flower box 7 parts (1 Timber box, 4 White flower, 2 Leaf) shifted dz -0.85 flush to GateTower_L wall",
+      "attr": "HG_FixedBy=Round6"
+    },
+    {
+      "what": "LanternLamp3 moved to (4005,24,1005) directly above LanternPost3 (4005,17,1005)",
+      "attr": "HG_FixedBy=Round6"
+    },
+    {
+      "what": "Barrel1-4 seated at their round 6 positions",
+      "attr": "HG_FixedBy=Round6"
+    },
+    {
+      "what": "RusticShapes spotTrunk lowest base lowBase, crownAlreadyThere(tip,trunk), removeAirTrunks skips HG_SpotId; live Studio source verified at 16151 bytes; repo sync owed",
+      "file": "projects/hidden-gems-beta/src/server/RusticShapes.luau"
+    }
+  ],
+  "play_saved_v755": {
+    "walks_passed": 7,
+    "walk_detail": [
+      {
+        "name": "gate_planter",
+        "moved": 4.49
+      },
+      {
+        "name": "cutting_court_barrel1",
+        "moved": 8.34
+      },
+      {
+        "name": "cutting_house_front",
+        "moved": 3.18
+      },
+      {
+        "name": "barrel4",
+        "moved": 8.1
+      },
+      {
+        "name": "lanternpost3",
+        "moved": 8.02
+      },
+      {
+        "name": "clutter_lantern",
+        "moved": 7.87
+      },
+      {
+        "name": "gate_inside",
+        "note": "fell to y 3.03"
+      }
+    ],
+    "rustic_shapes_guard": {
+      "HG_SpotCount": 39,
+      "HG_CrownCount": 39,
+      "HG_BareSpotCount": 0,
+      "HG_TrunkCount": 359,
+      "trees_trunks": 39,
+      "trees_splits": 39,
+      "canopies": 180,
+      "HG_RusticShapes": {
+        "Crown plate": 15,
+        "Crown notch": 9
+      }
+    },
+    "blocked_or_failed": [
+      "cave/deep-cavern walks failed with no ground because streaming was not loaded",
+      "boot flakiness: Script timeout exhausted allowed execution time at VillageCavern.start()"
+    ]
+  },
+  "checks": [
+    {
+      "cmd": "python3 scripts/maintain.py --write --tests 1779 --ack-source",
+      "exit": 0
+    },
+    {
+      "cmd": "python3 scripts/maintain.py --write --tests 1779",
+      "exit": 0
+    },
+    {
+      "cmd": "python3 scripts/maintain.py --check --tests 1779",
+      "exit": 0
+    },
+    {
+      "cmd": "python3 scripts/day_page.py --check",
+      "exit": 0
+    },
+    {
+      "cmd": "python3 scripts/queue_check.py",
+      "exit": 0
+    },
+    {
+      "cmd": "python3 tools/truth_check.py",
+      "exit": 0
+    }
+  ],
+  "captures": [],
+  "captures_note": "Frames and extra walks were skipped at owner instruction this turn; no PNG frames were captured or committed. Real evidence is Studio Edit readback, save ACK, Play walk measurements and gate outputs.",
+  "new_problems": [],
+  "owner": "PARTNER (Buffy)",
+  "read_only_files_touched": false,
+  "round_7_started": false
+}

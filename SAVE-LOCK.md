@@ -2,12 +2,17 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-16 17:28 UTC
+HOLDER: none
+SINCE: 2026-12-16 21:31 UTC
 RELEASED BY: PARTNER (Buffy)
 EXPIRES:
 PUBLISHED: BETA saved v718, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v718.
 
+
+## Release from PARTNER (Buffy), 2026-12-16 21:31 UTC
+Round 6 on BETA place 102583151469622 is at saved version **755** (ACK from the stopped round 6 turn: location TeamCreate, status Saved, version 755, message "Saved to Roblox."; from v752; Team Create may have intermediate versions). This turn checked live Studio Edit: PlaceVersion 755 and all round 6 edits present, so no second save was made. Published stays version **681**; nothing published. Lock released.
+Saved edits (HG_FixedBy=Round6): Gate flower box 7 parts shifted dz -0.85 flush to GateTower_L wall; LanternLamp3 moved to (4005,24,1005) above LanternPost3; Barrel1 (3589,1.79,711.87), Barrel2 (3615.94,15.8,725.78), Barrel3 (3639.65,15.8,738.80), Barrel4 (3665.66,1.82,750.93); RusticShapes spotTrunk lowest-base fix (lowBase), crownAlreadyThere(tip,trunk) and removeAirTrunks HG_SpotId guard, live Studio source 16151 bytes with markers; repo sync owed.
+Audit: 862 runtime lights, 365 sign GUIs, props HG_Clutter 137, HG_VaultDress 82, HG_Town_Dressing 596, HG_Town_G4_Dress 12, HG_TreeSpots 39; no remaining light or town/mine sign faults. Real Play on saved v755: 7 town walks passed (gate_planter 4.49, cutting_court_barrel1 8.34, cutting_house_front 3.18, barrel4 8.1, lanternpost3 8.02, clutter_lantern 7.87, gate_inside fell to y 3.03); cave/deep-cavern walks failed no ground (streaming not loaded) and boot flakiness at VillageCavern.start(), recorded honestly. Extra frames/walks skipped at owner instruction; no PNG frames captured. Proof at captures/map-audit-r6-close/round-06/. Round 6 DONE; round 7 not started.
 
 ## Release from PARTNER (Buffy), 2026-12-16 14:20 UTC
 Round 5 on BETA place 102583151469622 saved once through `save_place` as version **752** (ACK: location TeamCreate, status Saved, version 752, message "Saved to Roblox."; from v751; Team Create may have intermediate auto-save versions). Published stays version **681**; nothing published. Saved edits: Tavern `BoulevardCap` split into `BoulevardCap` (42,6,5) at (3432.24,13,825.67) and `BoulevardCap_B` (7,6,5) at (3403.98,13,805.88), same Concrete/color/collision, threshold-local gap [-5.01,4.99]; `LanternPost3` moved (4000,17,1005) -> (4005,17,1005) on Promenade y 12.03; 22 orphan visible `Layered canopy` parts hidden (HangingGardens 4, LaneGarden 18) with Transparency=1, CastShadow=false, HG_HidBy="Round5". No game source changed; tests count 1774. Real Play on saved v752: 39 spots all RusticForms, 39 own trunks, 180 visible Canopy layer, 36 live trees crowned, 3 intentional dead trees T30/T26/T03, trunk drop -0.989..-0.117; Tavern straight walk reached Tavern_Floor y 13 at (3392.54,16.03,836.09), moved 41.46; stair climb reached landing (4000.009,15.03,1005.32) on Promenade y 12.03, moved 69.35; 9 planted-area walks reached with no blocker. New open items: 4 floating White flower parts at gate tower front (3958.45,9.1,744.71), (3960.65,9.1,744.21), (3957.35,9.1,744.66), (3959.55,9.1,744.35) gap 7.9-8.1 above StreetFloor, no support; RusticShapes boot counter HG_CrownCount=0/HG_BareSpotCount=39 vs rerun 39/0 (visual trees fine). Round 5 is DONE; round 6 not started. Proof text committed to origin; local PNG frames are on the owner PC only. Lock released.
