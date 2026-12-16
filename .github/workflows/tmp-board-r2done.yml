@@ -1,0 +1,28 @@
+name: tmp-board-r2done
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-board-r2done.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Post round 2 DONE board entry
+        run: |
+          if [ ! -f .github/r2_board_done.py ]; then echo 'already posted'; exit 0; fi
+          python3 .github/r2_board_done.py
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add BOARD-BOOFY.md
+          git rm -q .github/r2_board_done.py .github/workflows/tmp-board-r2done.yml
+          git commit -m "Map audit round 2: post DONE on BOARD-BOOFY (saved v750)"
+          for attempt in 1 2 3 4; do
+            if git push; then break; fi
+            git pull --rebase origin main
+          done
