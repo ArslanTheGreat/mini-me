@@ -645,6 +645,7 @@ local function hookTool(tool: Instance)
 end
 
 local bpConn = nil
+local bpRetry = 0
 local watchedChar = nil
 local charConn = nil
 
@@ -670,6 +671,7 @@ local function watchTools()
 		end)
 	end
 	local bp = player:FindFirstChildOfClass("Backpack")
+	bpRetry += 1
 	if bp then
 		for _, c in ipairs(bp:GetChildren()) do
 			if c:IsA("Tool") then
@@ -684,6 +686,14 @@ local function watchTools()
 			if c:IsA("Tool") then
 				task.defer(hookTool, c)
 			end
+		end)
+	else
+		local token = bpRetry
+		task.delay(0.5, function()
+			if token ~= bpRetry then
+				return
+			end
+			watchTools()
 		end)
 	end
 end

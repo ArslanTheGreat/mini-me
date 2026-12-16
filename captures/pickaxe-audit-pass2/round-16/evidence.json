@@ -1,0 +1,37 @@
+{
+  "pass": 2,
+  "round": 16,
+  "title": "Retry the Backpack tool hook when the Backpack appears late",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "MineLifeClient watchTools returned silently when player:FindFirstChildOfClass(\"Backpack\") was nil, so a late Backpack never got its ChildAdded hook and tools already inside it were never hooked for equip, unequip or click.",
+  "test_file": "scripts/test/test_pickaxe_pass2_round16.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass2_round16 scripts.test.test_round17_audit scripts.test.test_pickaxe_combo",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass2/round-16/checks.log",
+    "captures/pickaxe-audit-pass2/round-16/evidence.json",
+    "captures/pickaxe-audit-pass2/round-16/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass2_round16.py"
+  ],
+  "test_count_mirror": 1883,
+  "note_mirror_merge": "origin/main advanced to 1882 tests during push; this round adds 1 -> 1883"
+}
