@@ -75,6 +75,72 @@ local function findR15Joints(character)
 	return found
 end
 
+-- R15 joints are AnimationConstraint instances whose Transform writes do not move the rig in this
+-- build. For an active stance each needed joint gets a temporary Motor6D beside it (the same Part0,
+-- Part1 and attachment C0/C1), the constraint is switched off, and the pose is written to C0. Stand
+-- destroys each Motor6D and switches the constraint back on.
+local function bridgeFor(entry, key)
+	local bridge = entry.bridges[key]
+	if bridge then
+		return bridge
+	end
+	local joint = entry.joints[key]
+	if not joint or not joint.Parent then
+		return nil
+	end
+	if joint.ClassName == "AnimationConstraint" then
+		local a0 = joint.Attachment0
+		local a1 = joint.Attachment1
+		if not a0 or not a1 or not a0.Parent or not a1.Parent then
+			return nil
+		end
+		local motor = Instance.new("Motor6D")
+		motor.Name = "HGStance" .. key .. "Motor"
+		motor.Part0 = a0.Parent
+		motor.Part1 = a1.Parent
+		motor.C0 = a0.CFrame
+		motor.C1 = a1.CFrame
+		motor.Parent = a1.Parent
+		bridge = { motor = motor, joint = joint, baseC0 = motor.C0, wasEnabled = joint.Enabled }
+		joint.Enabled = false
+	elseif joint:IsA("Motor6D") then
+		bridge = { native = joint, baseC0 = joint.C0 }
+	else
+		return nil
+	end
+	entry.bridges[key] = bridge
+	return bridge
+end
+
+local function releaseBridges(entry)
+	for key, bridge in pairs(entry.bridges) do
+		if bridge.motor then
+			if bridge.motor.Parent then
+				bridge.motor:Destroy()
+			end
+			if bridge.joint and bridge.joint.Parent then
+				bridge.joint.Enabled = bridge.wasEnabled
+			end
+		elseif bridge.native and bridge.native.Parent then
+			bridge.native.C0 = bridge.baseC0
+		end
+	end
+	entry.bridges = {}
+end
+
+local function writeR15Joint(entry, key, delta)
+	local bridge = bridgeFor(entry, key)
+	if not bridge then
+		return false
+	end
+	if bridge.motor then
+		bridge.motor.C0 = bridge.baseC0 * delta
+	else
+		bridge.native.C0 = bridge.baseC0 * delta
+	end
+	return true
+end
+
 local function capture(character)
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then
@@ -108,6 +174,7 @@ local function capture(character)
 		active = false,
 		stance = "stand",
 		wrote = {},
+		bridges = {},
 		published = nil,
 	}
 end
@@ -117,13 +184,7 @@ local function restorePose(entry)
 		return
 	end
 	if entry.isR15 then
-		for key in pairs(entry.wrote) do
-			local joint = entry.joints[key]
-			local base = entry.baseTransform[key]
-			if joint and joint.Parent then
-				joint.Transform = base or CFrame.identity
-			end
-		end
+		releaseBridges(entry)
 	else
 		for key in pairs(entry.wrote) do
 			local joint = entry.joints[key]
@@ -151,28 +212,30 @@ end
 local function applyR15Pose(entry, key, row)
 	local joints = entry.joints
 	if joints.root then
-		joints.root.Transform = CFrame.Angles(-math.rad(row.torsoPitch), 0, 0)
-		entry.wrote.root = true
+		if writeR15Joint(entry, "root", CFrame.Angles(-math.rad(row.torsoPitch), 0, 0)) then
+			entry.wrote.root = true
+		end
 	end
 	if joints.neck and (row.neckPitch ~= 0 or entry.wrote.neck) then
-		joints.neck.Transform = CFrame.Angles(math.rad(row.neckPitch), 0, 0)
-		entry.wrote.neck = row.neckPitch ~= 0
+		if writeR15Joint(entry, "neck", CFrame.Angles(math.rad(row.neckPitch), 0, 0)) then
+			entry.wrote.neck = row.neckPitch ~= 0
+		end
 	end
 	local hipAngle = math.rad(row.hipBend)
 	for _, side in ipairs({ "leftHip", "rightHip" }) do
-		local joint = joints[side]
-		if joint and joint.Parent then
-			joint.Transform = CFrame.Angles(hipAngle, 0, 0)
-			entry.wrote[side] = true
+		if joints[side] and joints[side].Parent then
+			if writeR15Joint(entry, side, CFrame.Angles(hipAngle, 0, 0)) then
+				entry.wrote[side] = true
+			end
 		end
 	end
 	local r15 = StancePose.getR15(key)
 	local kneeAngle = -math.rad(if r15 then r15.kneeBend else 0)
 	for _, side in ipairs({ "leftKnee", "rightKnee" }) do
-		local joint = joints[side]
-		if joint and joint.Parent then
-			joint.Transform = CFrame.Angles(kneeAngle, 0, 0)
-			entry.wrote[side] = true
+		if joints[side] and joints[side].Parent then
+			if writeR15Joint(entry, side, CFrame.Angles(kneeAngle, 0, 0)) then
+				entry.wrote[side] = true
+			end
 		end
 	end
 end

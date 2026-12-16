@@ -90,6 +90,30 @@ local function toolOf(character)
 	return nil
 end
 
+-- R15 fallback: an AnimationConstraint ignores Transform writes in this build. Give the R15 shoulder a
+-- temporary Motor6D with the same Part0/Part1 and attachment C0/C1, switch the constraint off, write
+-- the pose to the Motor6D C0, and on release destroy the motor and switch the constraint back on.
+local function shoulderBridge(shoulder)
+	if not shoulder or shoulder:IsA("Motor6D") or shoulder.ClassName ~= "AnimationConstraint" then
+		return nil
+	end
+	local a0 = shoulder.Attachment0
+	local a1 = shoulder.Attachment1
+	if not a0 or not a1 or not a0.Parent or not a1.Parent then
+		return nil
+	end
+	local wasEnabled = shoulder.Enabled
+	local motor = Instance.new("Motor6D")
+	motor.Name = "HGRightShoulderSwingMotor"
+	motor.Part0 = a0.Parent
+	motor.Part1 = a1.Parent
+	motor.C0 = a0.CFrame
+	motor.C1 = a1.CFrame
+	motor.Parent = a1.Parent
+	shoulder.Enabled = false
+	return { motor = motor, joint = shoulder, baseC0 = motor.C0, wasEnabled = wasEnabled }
+end
+
 local function shakeOn(character): boolean
 	local player = Players:GetPlayerFromCharacter(character)
 	return player ~= nil and player:GetAttribute("HG_CamShake") == true
@@ -206,7 +230,16 @@ function PickaxeSwing.release(character)
 		end
 		-- PASS 317: R6 writes the rest offset in C0, so put the C0 captured at swing start back on release.
 		if state and state.r6 then
-			if state.shoulder then
+			if state.bridge then
+				local bridge = state.bridge
+				if bridge.motor and bridge.motor.Parent then
+					bridge.motor:Destroy()
+				end
+				if bridge.joint and bridge.joint.Parent then
+					bridge.joint.Enabled = bridge.wasEnabled
+				end
+				state.bridge = nil
+			elseif state.shoulder then
 				pcall(function()
 					if state.shoulderBaseC0 then
 						state.shoulder.C0 = state.shoulderBaseC0
@@ -316,6 +349,7 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		shoulder = shoulder,
 		shoulderBase = shoulder.Transform,
 		shoulderBaseC0 = if shoulder:IsA("Motor6D") then shoulder.C0 else nil,
+		bridge = if rig == "R15" then shoulderBridge(shoulder) else nil,
 		visiblePose = CFrame.identity,
 	}
 	-- Pass 161: the stand the swing started in, kept so the release can put it back exactly.
@@ -352,7 +386,11 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 			for who, current in pairs(active) do
 				local live = current.r6 and current.shoulder
 				if live and live.Parent and current.visiblePose then
-					live.Transform = current.shoulderBase * current.visiblePose
+					if current.bridge and current.bridge.motor and current.bridge.motor.Parent then
+						current.bridge.motor.C0 = current.bridge.baseC0 * current.visiblePose
+					else
+						live.Transform = current.shoulderBase * current.visiblePose
+					end
 					if current.measureContact then
 						current.measureContact = false
 						measure(who, current, "Contact")
