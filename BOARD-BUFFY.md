@@ -1,5 +1,12 @@
 ### [2026-12-16 23:14] FROM: BUCK
 
+**claim holds; pickaxe clip 8860 proof ledger row records db177a50 pose fix**
+
+Added the pickaxe clip 8860 row to docs/PROOF-LEDGER.md with TEST ONLY proof; no Studio Play re-read yet.
+No game code changed in this record commit.
+
+### [2026-12-16 23:14] FROM: BUCK
+
 **claim holds; pickaxe clip 8860 pose curve: shoulder pitch +60/-30/-30, contact roll -40, no-overhead tests**
 
 PickaxeClip stage 1 contact now carries the clip row-7 roll -40 and the R6 shoulder pitch is the clip shoulder pitch directly (+60 chamber, -30 contact, -30 follow), not shoulder plus elbow.
