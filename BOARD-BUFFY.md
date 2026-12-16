@@ -20,6 +20,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 1 round 16: Pickaxe.ungrip requires matching handle before destroying HGGrip — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-16/`; test `scripts/test/test_pickaxe_pass1_round16.py`.
 - Pass 1 round 15: Align pickaxe Reach attribute and client fallback with server 13 — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-15/`; test `scripts/test/test_pickaxe_pass1_round15.py`.
 - Pass 1 round 14: Clear MineLife swingAt entry on PlayerRemoving — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-14/`; test `scripts/test/test_pickaxe_pass1_round14.py`.
 - Pass 1 round 13: Clear PhysicalMining lastSwing entry on PlayerRemoving — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-13/`; test `scripts/test/test_pickaxe_pass1_round13.py`.
