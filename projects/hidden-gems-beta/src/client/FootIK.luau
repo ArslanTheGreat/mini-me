@@ -140,6 +140,7 @@ function FootIK.step(state, leg, dt: number): boolean
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = state.filter
 	params.IgnoreWater = true
+	params.RespectCanCollide = true
 	local hit = workspace:Raycast(origin, dir * length, params)
 
 	local sole = state[leg.name .. "Sole"]
