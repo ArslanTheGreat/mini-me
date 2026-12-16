@@ -286,3 +286,10 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_r6_audit_round20 3 pass; test_pickaxe_assets 40, test_pickaxe_grip_swing 6, test_r6_swing_c0 3, test_r6_audit_round3 4, test_r6_audit_round15 3 and test_stance_pose 5 pass; focused 64 tests pass; `test_all_luau_parse` 140 files 0 syntax errors; beta rojo build passes; `baseline.py verify` OK; maintain.py --check --tests 1586, day_page.py --check and queue_check.py pass.
 - **New problems:** a stance change during a swing needs PC Play to see the held speed after release; the R6 hand offset is arm-local and stays at the hand in stance; final QC follows; no trail, aura, fake block, limb C0 write or R15 path.
 - **Not verified here:** no Studio or Play run.
+
+## 06:32 UTC - R6 rebuild audit final QC
+
+- **Player path in one pass:** 356 tests across 50 files, 0 failures, 1 skipped.
+- **Whole suite:** `Ran 1584 tests in 79.286s`, `FAILED (failures=18, errors=1, skipped=8)` in this VM; missing DejaVu fonts makes `test_card_render` 1 import error instead of 3 tests and causes the 2 count-mirror failures (1584 read vs 1586 mirror); all other reds are pre-existing and unrelated (clip_spec 4, crater_guard 1, module_contract 1, proof_contract 8 hash subtests, save_gap 1, read-only HudButtons 11 px). No player-path failure.
+- **Checks:** `maintain.py --check --tests 1586`, `day_page.py --check`, `queue_check.py`, `tools/truth_check.py`, `baseline.py verify`, parse 140 files 0 syntax errors and beta rojo build pass.
+- **Assessment:** the R6 rebuild is complete in source and tests (stock R6 body/joints, stock limb clips, eased heading, pickaxe HGGrip/swing/release cleanup, crouch/prone stance, respawn and TalkBox guards, no trail/aura/fake block/limb C0 write/R15 path, Boofy's 13 read-only files untouched) but not accepted in Play: six of ten acceptance rows pass, rows 3, 4, 9 and 10 wait on one real Play session with a respawn, FootIK is still unwired, and rounds 16/18/19/20 need Play looks. Full text in `docs/R6-REBUILD-AUDIT-20.md`.
