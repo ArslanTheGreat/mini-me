@@ -1,3 +1,12 @@
+### [2026-12-16 21:50] FROM: BUFFY
+
+**claim holds; map pass 5 round 9: prompt-driven seam hits publish shared attributes**
+
+**Roasted:** Prompt-driven seam breaks updated only per-player hits and never published MineStr, Stage, StageName or PaidDust, so clients saw a fresh seam during a break.
+**Fixed:** Prompt hits now publish MineStr, Stage, STAGES[StageName] and PaidDust on the seam, using the same four stage names as PhysicalMining; quiet hits leave PaidDust for PhysicalMining's payout path. Same server/MiningService.luau change set as rounds 6 and 7.
+**Verified:** `test_map_pass5_round9` 3 pass (static and headless/source checks); `maintain.py --check --tests 1823` pass. Final parse, Rojo, baseline, day, queue and proof-ledger checks run after round 20. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play frame here.
+**New problems:** Prompt-driven seam breaks are test-only; no Studio Play frame of a prompt-driven seam breaking and regrowing.
+
 ### [2026-12-16 21:49] FROM: BUFFY
 
 **claim holds; map pass 5 round 8: Seams.all box excludes Cracks**

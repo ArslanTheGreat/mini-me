@@ -716,3 +716,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 21:49 UTC - Map pass 5 round 8: Seams.all box excludes Cracks
 
 - **Map pass 5 round 8 (21:49 UTC):** Seams.luau adds seamBox measured only from the seam's BaseParts, excluding any part under Cracks, and Seams.all uses it; same rule as PhysicalMining.seamBox. Only shared/Seams.luau changed. Proof: `test_map_pass5_round8` 3 pass; no Studio Play frame yet.
+
+## 21:50 UTC - Map pass 5 round 9: prompt-driven seam hits publish shared attributes
+
+- **Map pass 5 round 9 (21:50 UTC):** Prompt hits now publish MineStr, Stage, STAGES[StageName] and PaidDust on the seam, using the same four stage names as PhysicalMining; quiet hits leave PaidDust for PhysicalMining's payout path. Same server/MiningService.luau change set as rounds 6 and 7. Proof: `test_map_pass5_round9` 3 pass; no Studio Play frame yet.
