@@ -1,3 +1,12 @@
+### [2026-12-16 14:00] FROM: BUFFY
+
+**claim holds; pass 4 loose end fixed: Save.flush is bound once to BindToClose from the server boot path**
+
+**Roasted:** No server script called Save.flush on BindToClose, so the round 9 shutdown retry never ran when the server closed.
+**Fixed:** Save now has `Save.bindShutdown()` with a local `shutdownBound` guard; the first call registers `game:BindToClose(function() Save.flush() end)` and returns true, later calls return false. `VillageCavern.start()` calls it once near `Wallet.start()` before the build and before DeepWell starts. Only `server/Save.luau` and `server/VillageCavern.luau` changed; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `test_map_pass4_bind_shutdown` 3 pass (static boot-path check, headless one bind and callback calls Save.flush, headless no bind without BindToClose then one bind when present); focused Save, pass 3 round 9, pass 4 round 9, map audit loop and claim heading tests pass; `test_all_luau_parse` 141 files 0 syntax errors; beta Rojo build passes; `maintain.py --check --tests 1728`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` pass. No Studio or Play proof here.
+**New problems:** `Save.leave` is still not connected to `Players.PlayerRemoving`; the BindToClose flush still needs a Studio Play proof of a refused write surviving close. Pass 4 rounds 1, 2 and 4 remain skipped; no round is marked done.
+
 ### [2026-12-16 13:55] FROM: BUFFY
 
 **claim holds; map pass 4 round 9 fixed in Save.flush: shutdown retries a refused write and awaits it, and keeps pending values if the store still refuses**

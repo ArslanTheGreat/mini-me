@@ -352,4 +352,21 @@ function Save.toast(player, text)
 	player:SetAttribute('BETA_ToastAt', os.clock())
 end
 
+-- Pass 4 loose end: the server boot path binds shutdown once, so Save.flush runs on a real close.
+local shutdownBound = false
+
+function Save.bindShutdown()
+	if shutdownBound then
+		return false
+	end
+	if type(game.BindToClose) ~= "function" then
+		return false
+	end
+	shutdownBound = true
+	game:BindToClose(function()
+		Save.flush()
+	end)
+	return true
+end
+
 return Save

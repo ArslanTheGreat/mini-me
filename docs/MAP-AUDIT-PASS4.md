@@ -1,8 +1,10 @@
 # MAP-AUDIT-20 pass 4 plan (2026-12-16)
 
 **Status: PARTLY STARTED; NO ROUND IS DONE.** Rounds 3, 5 and 9 are fixed with tests only and wait
-on their Studio Play frames; rounds 1, 2 and 4 were skipped for now because they touch Boofy's
-read-only HUD files or need his FieldBag and Shop UI; all other rounds are `PLANNED`.
+on their Studio Play frames; the Save.flush BindToClose loose end is wired once from
+`VillageCavern.start()` through `Save.bindShutdown()` (tests only, needs Play proof); rounds 1, 2
+and 4 were skipped for now because they touch Boofy's read-only HUD files or need his FieldBag and
+Shop UI; all other rounds are `PLANNED`.
 No game code and none of Boofy's 13 read-only files (`HudLayout`, `HudButtons`, `HudClient`,
 `VillageSnipeHud`, `Shop`, `Outfitters`, `FieldBag`, `HudNotices`, `BagClient`, `Config`,
 `GuidanceHud`, `WalletHud`, `Boot`) will be edited by this side. Read-only files listed below are
@@ -12,6 +14,10 @@ Rounds 1 to 5 take the top five open faults from `docs/MAP-AUDIT-PASS3.md` in it
 to 20 are real faults found by reading the beta source at commit `fb1fec4`. Each round names one
 fault only. Every round is marked `NEEDS PLAY` only if no real fault can be named; no round below
 needs that mark.
+
+**Loose end wired (2026-12-16 14:00 UTC):** `Save.bindShutdown()` registers one `game:BindToClose`
+callback that calls `Save.flush()`, and `VillageCavern.start()` calls it once. Test only; needs a
+Studio Play proof of a refused write surviving close.
 
 | round | fault to fix | owner file | how it gets proven |
 | --- | --- | --- | --- |

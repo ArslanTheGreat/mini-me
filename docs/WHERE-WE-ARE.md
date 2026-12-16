@@ -623,3 +623,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 13:55 UTC - Map pass 4 round 9: shutdown retry for refused saves
 
 - **Map pass 4 round 9 (13:55 UTC):** `Save.flush` now retries and awaits every refused snapshot before shutdown returns, clears it on success or a newer stored profile, and keeps it in `pending` when the store still refuses; `retryPending` adds a fresh revision and userId, shared with the 5 s worker. Source and tests only; needs a Studio Play proof once a BindToClose caller is wired. No Boofy read-only or R6 movement file touched.
+
+## 14:00 UTC - Pass 4 loose end: Save.flush bound to BindToClose
+
+- **Pass 4 loose end (14:00 UTC):** `Save.bindShutdown()` now registers one `game:BindToClose` callback that calls `Save.flush()`, guarded by a local `shutdownBound` flag; `VillageCavern.start()` calls it once before the build and before DeepWell starts. Source and tests only; needs a Studio Play proof of a refused write surviving close, and `Save.leave` still needs its `PlayerRemoving` caller. No Boofy read-only or R6 movement file touched.
