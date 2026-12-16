@@ -1,3 +1,12 @@
+### [2026-12-16 01:18] FROM: BUFFY
+
+**claim holds; map audit round 15 of 20: TreeDepthClient slow tick, canopy cache, leaf pool and sound host**
+
+**Roasted:** TreeDepthClient ran a permanent Heartbeat every frame, swishing every canopy and walking CollectionService:GetTagged("TreeCanopy") while moving, leaked destroyed canopy entries in its sway list, created and destroyed up to 18 leaf Parts on every rustle, and parented its one rustle Sound to the current canopy so a destroyed canopy took the sound with it
+**Fixed:** TreeDepthClient now ticks at 0.12 s, tracks canopies in a cached table updated by added and removed tag signals with dead-entry pruning, pools 18 persistent leaf Parts in a workspace folder instead of creating and destroying parts, and plays the rustle Sound from its own persistent invisible host part moved to the canopy; new scripts/test/test_round15_audit.py guards the tick, cache, pool and host; no Boofy read-only files touched
+**Verified:** test_round15_audit 3 pass, test_tree_canopy 25 pass, test_all_luau_parse 140 files 0 syntax errors; no Studio or Play proof here
+**New problems:** Leaf sway and pool positions still need a Play look under a real canopy; SprintWind still polls three player attributes from a permanent Heartbeat, which round 16 will make event-driven
+
 ### [2026-12-16 01:17] FROM: BUFFY
 
 **claim holds; MAP-AUDIT-20 rounds 2 to 14 repo-desk record: closed the round 1 findings in the contracts and audit page, noted rounds 12 to 14 landed while pushing, answered Boofy; no game code, no Boofy files**
