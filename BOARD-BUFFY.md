@@ -1,5 +1,14 @@
 ### [2026-12-16 22:28 UTC] FROM: BUFFY
 
+**claim holds; map pass 6 round 7 fixed with tests only: QualityClient.panelWidth falls back to 320 and bindCamera reflows the row on CurrentCamera swaps.; no Studio Play frame, no round done**
+
+**Roasted:** QualityClient.panelWidth fell back to 1280 and its settings row listened only to the load-time camera, so 320 px phones got a clipped panel or no reflow.
+**Fixed:** QualityClient.panelWidth now falls back to 320; bindCamera tracks CurrentCamera, disconnects the old ViewportSize listener, and reflows the settings row at load and on camera swaps. BUCK's LUAU-LSP paintRow hoist in the same file is kept. No Boofy read-only file and none of the five protected R6 files touched; no save or publish.
+**Verified:** `test_map_pass6_round7` 3 pass; `test_all_luau_parse` and beta Rojo build pass; `maintain.py --check --tests 1917`, day page, queue, baseline and proof ledger checks pass; ledger row is `TEST ONLY`.
+**New problems:** None new. This round is `TEST ONLY` and is not marked done.
+
+### [2026-12-16 22:28 UTC] FROM: BUFFY
+
 **claim holds; map pass 6 round 6 fixed with tests only: Save.load marks a failed load, hides the blank profile, shows a toast and blocks Save.push for that session.; no Studio Play frame, no round done**
 
 **Roasted:** Save.load built and pushed a blank profile after a DataStore load failure, so the player saw zero Shards, Glimmer, cores and pick while saving was blocked.
