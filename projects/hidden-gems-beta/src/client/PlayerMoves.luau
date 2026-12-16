@@ -172,6 +172,25 @@ local function isGrounded(hum)
 		and state ~= Enum.HumanoidStateType.Dead
 end
 
+-- Pass 169: one cached RaycastParams per character for the vault and climb probes.
+local probeParams: RaycastParams? = nil
+local probeParamsChar: Model? = nil
+local wallProbeCache = nil
+local wallProbeAt = 0
+
+local function paramsFor(character: Model): RaycastParams
+	if probeParams and probeParamsChar == character then
+		return probeParams
+	end
+	probeParamsChar = character
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { character }
+	params.RespectCanCollide = true
+	probeParams = params
+	return params
+end
+
 local function probeVault(hum, root, character)
 	local V = Parkour.CFG.vault
 	local move = hum.MoveDirection
@@ -187,10 +206,7 @@ local function probeVault(hum, root, character)
 		end
 		dir = flat.Unit
 	end
-	local params = RaycastParams.new()
-	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = { character }
-	params.RespectCanCollide = true
+	local params = paramsFor(character)
 	local floor = workspace:Raycast(root.Position, Vector3.new(0, -30, 0), params)
 	local feetY = if floor then floor.Position.Y else root.Position.Y - 3.0
 	-- The front ray sits low enough to see a 2.0 stud obstacle and reaches the same 5.0 stud reach as the rule.
@@ -384,10 +400,7 @@ local function probeClimbWall(hum, root, character)
 		dir = flat.Unit
 	end
 	local reach = Parkour.CFG.climb.reach
-	local params = RaycastParams.new()
-	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = { character }
-	params.RespectCanCollide = true
+	local params = paramsFor(character)
 	local origin = root.Position + Vector3.new(0, 0.4, 0)
 	local hit = workspace:Raycast(origin, dir * (reach + 0.1), params)
 	if not hit then
@@ -521,7 +534,8 @@ local function stepSprint(dt)
 	local jumpNow = parkourJump
 	parkourJump = false
 	local vaultObstacle = nil
-	if root and not currentlyClimbing and not currentlyVaulting and forwardDown then
+	-- Pass 169: probe a vault only on jump intent while grounded and moving forward, not every frame.
+	if root and jumpNow and isGrounded(hum) and not currentlyClimbing and not currentlyVaulting and forwardDown then
 		local probe = probeVault(hum, root, character)
 		if probe and Parkour.canVault(probe) then
 			vaultObstacle = probe
@@ -538,12 +552,33 @@ local function stepSprint(dt)
 	end
 	local wallProbe = nil
 	if root and not currentlyClimbing and not currentlyVaulting and forwardDown and not jumpNow then
-		wallProbe = probeClimbWall(hum, root, character)
+		-- Pass 169: probe a wall at most 10 times a second, and only again when the facing direction changed.
+		local now = os.clock()
+		local dirX, dirZ = hum.MoveDirection.X, hum.MoveDirection.Z
+		local flatMag = math.sqrt(dirX * dirX + dirZ * dirZ)
+		if flatMag <= 0.1 then
+			local look = root.CFrame.LookVector
+			dirX, dirZ = look.X, look.Z
+			flatMag = math.sqrt(dirX * dirX + dirZ * dirZ)
+		end
+		if flatMag > 0.01 then
+			dirX, dirZ = dirX / flatMag, dirZ / flatMag
+		end
+		if wallProbeCache and (math.abs(wallProbeCache.dir.x - dirX) > 0.05 or math.abs(wallProbeCache.dir.z - dirZ) > 0.05) then
+			wallProbeCache = nil
+		end
+		if not wallProbeCache and now - wallProbeAt >= 0.1 then
+			wallProbeAt = now
+			wallProbeCache = probeClimbWall(hum, root, character)
+		end
+		wallProbe = wallProbeCache
 		-- Only a wall that passes the climb rule reaches Parkour here, so the old wall-run switch can never
 		-- fire from our probe while only Item 5 is wired.
 		if wallProbe and not Parkour.canClimb(wallProbe) then
 			wallProbe = nil
 		end
+	else
+		wallProbeCache = nil
 	end
 	-- The stick takes over during a vault, so its captured direction is what Parkour sees until it ends.
 	local moveInput = if currentlyVaulting and parkour.dir then
@@ -774,6 +809,10 @@ player.CharacterAdded:Connect(function(character)
 	lastVault = nil
 	lastVaultHeight = nil
 	lastVaultSpeed = nil
+	probeParams = nil
+	probeParamsChar = nil
+	wallProbeCache = nil
+	wallProbeAt = 0
 	task.wait(0.6)
 	resetSpawn()
 end)
@@ -782,6 +821,10 @@ player.CharacterRemoving:Connect(function()
 	parkourClimb = nil
 	parkourVault = nil
 	parkourJump = false
+	probeParams = nil
+	probeParamsChar = nil
+	wallProbeCache = nil
+	wallProbeAt = 0
 end)
 if player.Character then
 	resetSpawn()

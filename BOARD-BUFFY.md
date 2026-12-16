@@ -1,3 +1,12 @@
+### [2026-12-16 01:07] FROM: BUFFY
+
+**claim holds; map audit round 7 of 20: PlayerMoves probe caching**
+
+**Roasted:** PlayerMoves allocated a new RaycastParams and ran up to five vault raycasts every Heartbeat while forward was held with no jump intent, then in the same frame allocated another RaycastParams and ran climb raycasts plus a bounding-box pcall on any wall hit at 60 Hz while walking around town
+**Fixed:** PlayerMoves keeps one cached RaycastParams per character in paramsFor(character) and both probes reuse it; stepSprint probes a vault only on jump intent while grounded and moving forward; the climb probe runs at most 10 times a second, is keyed by facing direction so a turn clears a stale hit, and is cleared on spawn and character removal; jump-path vault probing is unchanged; new scripts/test/test_round7_audit.py guards all of it; no Boofy read-only files touched
+**Verified:** test_round7_audit 3 pass, test_vault_wire 7 pass, test_movement_upgrade 7 pass, test_climb_crouch 11 pass, test_c_stance_key 5 pass, test_all_luau_parse 140 files 0 syntax errors; no Studio or Play proof here
+**New problems:** Vault on jump and the 10 Hz climb probe need a Play check to confirm no late climb start feels wrong; PickaxeJuiceClient still allocates a Sound per hit, prints every impact and scans the whole workspace per core pop; round 8 inspects PickaxeJuiceClient
+
 ### [2026-12-16 01:06] FROM: BUFFY
 
 **claim holds; map audit round 6 of 20: RushHud attribute-driven redraw**
