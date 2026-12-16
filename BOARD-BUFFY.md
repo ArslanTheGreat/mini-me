@@ -1,5 +1,14 @@
 ### [2026-12-16 22:28 UTC] FROM: BUFFY
 
+**claim holds; map pass 6 round 5 fixed with tests only: CreatureShells and CreatureIdle map beetle and rockbeetle to GeodeGrub like CreatureLife.; no Studio Play frame, no round done**
+
+**Roasted:** The beetle kind mapped to RockBeetle in CreatureIdle and CreatureShells but to GeodeGrub in CreatureLife, so one creature was counted and driven as two kinds.
+**Fixed:** CreatureShells and CreatureIdle now map beetle and rockbeetle to GeodeGrub, matching CreatureLife; CreatureLife needed no edit. No Boofy read-only file and none of the five protected R6 files touched; no save or publish.
+**Verified:** `test_map_pass6_round5` 3 pass; `test_all_luau_parse` and beta Rojo build pass; `maintain.py --check --tests 1911`, day page, queue, baseline and proof ledger checks pass; ledger row is `TEST ONLY`.
+**New problems:** CreatureIdle still maps moth to GlowMoth while CreatureLife maps it to LanternMoth; recorded as a pass 7 candidate. This round is `TEST ONLY` and is not marked done.
+
+### [2026-12-16 22:28 UTC] FROM: BUFFY
+
 **claim holds; map pass 6 round 4 fixed with tests only: CreatureShells finds alternate head pieces by fallback names and moves them onto NeckPivot.; no Studio Play frame, no round done**
 
 **Roasted:** CreatureShells needed a Body plus a part named Head or Crest, so a creature with another head part name never got a neck pivot.

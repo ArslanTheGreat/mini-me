@@ -12,7 +12,9 @@ local TICK = 0.12
 local KIND_ALIASES = {
 	bat = "CaveBat", cavebat = "CaveBat",
 	moth = "GlowMoth", glowmoth = "GlowMoth", lanternmoth = "GlowMoth",
-	beetle = "RockBeetle", rockbeetle = "RockBeetle", grub = "GeodeGrub", geodegrub = "GeodeGrub",
+	-- Pass 6 round 5: beetle and grub use the same GeodeGrub kind as CreatureLife. RockBeetle is
+	-- the BETA model name for this creature, not a second kind.
+	beetle = "GeodeGrub", rockbeetle = "GeodeGrub", grub = "GeodeGrub", geodegrub = "GeodeGrub",
 	crab = "CaveCrab", cavecrab = "CaveCrab", crystalcrab = "CaveCrab",
 	skitter = "SandSkitter", sandskitter = "SandSkitter",
 }
@@ -88,7 +90,7 @@ local function collect()
 		end
 		add(lion, lion.Name, pcall(function() return lion:FindFirstChild("RightUpperArm") or lion:FindFirstChild("Torso") end) and (lion:FindFirstChild("RightUpperArm") or lion:FindFirstChild("Torso")), "sway", 0.9, math.rad(10))
 	end
-	local names = { "CaveBat", "GlowMoth", "RockBeetle", "CaveCrab", "SandSkitter", "GeodeGrub", "Mundane_Lion" }
+	local names = { "CaveBat", "GlowMoth", "CaveCrab", "SandSkitter", "GeodeGrub", "Mundane_Lion" }
 	local groups = {}
 	for _, name in ipairs(names) do
 		groups[name] = 0
