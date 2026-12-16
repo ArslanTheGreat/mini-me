@@ -679,3 +679,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 15:05 UTC - Map pass 4 round 19: RushHud fits 320 px without or after a camera
 
 - **Map pass 4 round 19 (15:05 UTC):** `RushHud` now falls back to 320 px when the camera is nil and rebinds on `CurrentCamera` changes, so both lines stay inside a 320 px screen with no camera or a replaced camera. Source and tests only; needs a Studio Play frame of the Rush line and Carry line at 320 px. No Boofy read-only or R6 movement file touched.
+
+## 15:10 UTC - Map pass 4 round 20: GearPanel status clears the bottom buttons at 320 px
+
+- **Map pass 4 round 20 (15:10 UTC):** `GearPanel` now gives the wrapped status a 54 px tall, top-aligned, truncated box and moves the bottom buttons down to y 392 in a 456 px panel so the status never covers them at 320 px. Source and tests only; needs a Studio Play frame of GearPanel at 320 px showing the status clear of the bottom buttons. No Boofy read-only or R6 movement file touched.

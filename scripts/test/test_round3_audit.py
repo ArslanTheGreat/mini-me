@@ -39,7 +39,7 @@ class Round3Audit(unittest.TestCase):
     def test_gear_panel_clamps_and_meets_tap_floor(self) -> None:
         text = read(CLIENT / "GearPanel.luau")
         for phrase in ("math.min(352,", "ViewportSize.X", "screenWidth() - 24",
-                       "panel.Size = UDim2.fromOffset(panelWidth(), 410)",
+                       "panel.Size = UDim2.fromOffset(panelWidth(), 456)",
                        "b.Size = UDim2.fromOffset(math.floor((innerWidth() - 12) / 3), 44)",
                        "button.Size = UDim2.fromOffset(74, 44)",
                        "b.Size = UDim2.fromOffset(width, 44)",

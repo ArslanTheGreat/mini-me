@@ -64,7 +64,7 @@ local panel = Instance.new("Frame")
 panel.Name = "GearPanel"
 panel.AnchorPoint = Vector2.new(1, 0.5)
 panel.Position = UDim2.new(1, -rightOffset(), 0.52, 0)
-panel.Size = UDim2.fromOffset(panelWidth(), 410)
+panel.Size = UDim2.fromOffset(panelWidth(), 456)
 panel.BackgroundColor3 = Color3.fromRGB(20, 18, 30)
 panel.BackgroundTransparency = 0.04
 panel.Visible = false
@@ -160,14 +160,17 @@ end
 
 local status = text(panel, "", 13, Color3.fromRGB(255, 214, 120), Enum.Font.GothamMedium)
 status.Position = UDim2.fromOffset(14, 330)
-status.Size = UDim2.fromOffset(panelWidth() - 28, 18)
+-- Pass 4 round 20: a taller status box holds three wrapped lines at 320 px, above the moved button row.
+status.Size = UDim2.fromOffset(panelWidth() - 28, 54)
 status.TextWrapped = true
+status.TextTruncate = Enum.TextTruncate.AtEnd
+status.TextYAlignment = Enum.TextYAlignment.Top
 
 local function makeButton(value, slot, color)
 	local width = math.floor((innerWidth() - 6) / 2)
 	local b = Instance.new("TextButton")
 	b.Size = UDim2.fromOffset(width, 44)
-	b.Position = UDim2.fromOffset(12 + slot * (width + 6), 354)
+	b.Position = UDim2.fromOffset(12 + slot * (width + 6), 392)
 	b.BackgroundColor3 = color
 	b.Text = value
 	b.Font = Enum.Font.GothamBlack
@@ -186,7 +189,7 @@ local takeOff = makeButton("TAKE ALL OFF", 1, Color3.fromRGB(90, 84, 104))
 local function layout()
 	local w = panelWidth()
 	local inner = w - 24
-	panel.Size = UDim2.fromOffset(w, 410)
+	panel.Size = UDim2.fromOffset(w, 456)
 	panel.Position = UDim2.new(1, -rightOffset(), 0.52, 0)
 	-- The 100 px close button sits 6 px inside the right edge; keep a 6 px gap so the header never runs under it.
 	header.Size = UDim2.fromOffset(math.max(80, w - 126), 26)
@@ -202,12 +205,12 @@ local function layout()
 		end
 	end
 	status.Position = UDim2.fromOffset(14, 330)
-	status.Size = UDim2.fromOffset(w - 28, 18)
+	status.Size = UDim2.fromOffset(w - 28, 54)
 	local bw = math.floor((inner - 6) / 2)
 	fitBest.Size = UDim2.fromOffset(bw, 44)
-	fitBest.Position = UDim2.fromOffset(12, 354)
+	fitBest.Position = UDim2.fromOffset(12, 392)
 	takeOff.Size = UDim2.fromOffset(bw, 44)
-	takeOff.Position = UDim2.fromOffset(12 + bw + 6, 354)
+	takeOff.Position = UDim2.fromOffset(12 + bw + 6, 392)
 end
 local boundCamera = nil
 local hasBound = false

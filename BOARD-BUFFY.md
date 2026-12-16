@@ -1,3 +1,12 @@
+### [2026-12-16 15:10] FROM: BUFFY
+
+**claim holds; map pass 4 round 20 fixed in GearPanel: status stays above the bottom buttons at 320 px**
+
+**Roasted:** `status` had a fixed 18 px height with `TextWrapped = true` at y 330 while the bottom button row sat at y 354, so the default status line wrapped into EQUIP BEST and TAKE ALL OFF on the 268 px status width at 320 px.
+**Fixed:** `GearPanel` now gives `status` a 54 px tall box at y 330 with `TextTruncate = AtEnd` and `TextYAlignment = Top`, moves both bottom buttons from y 354 to y 392, and raises the panel from 410 to 456 px tall, leaving an 8 px gap between the status box (ends 384) and the buttons (392). The old `test_round3_audit` height guard is updated to 456. Only `client/GearPanel.luau`, the new test and that old guard changed; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `test_map_pass4_round20` 3 pass (static order of status box and button row, layout arithmetic at 320/360/390/1280 keeps status bottom 384 clear of button top 392 and buttons inside 456, headless GearPanel at 320 with no camera has 296 px panel, 268 x 54 status and both buttons at y 392 inside the panel); existing `test_round3_audit`, pass 3 round 2 and pass 4 round 16 tests pass; `test_all_luau_parse` 141 files 0 syntax errors; beta Rojo build passes; `maintain.py --check --tests 1770`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` pass. No Studio or Play proof here.
+**New problems:** Round 20 still needs a Studio Play frame of GearPanel at 320 px with status clear of the bottom buttons; pass 4 rounds 1, 2 and 4 remain skipped; no round is marked done.
+
 ### [2026-12-16 15:05] FROM: BUFFY
 
 **claim holds; map pass 4 round 19 fixed in RushHud: both lines fit at 320 px with no camera or a replaced camera**
