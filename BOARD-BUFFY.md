@@ -1,5 +1,12 @@
 ### [2026-12-16 22:37] FROM: BUCK
 
+**claim holds; sprint lean clips support 18-20 degrees, not 30-35, and the sheets cannot settle it further (docs/SPRINT-LEAN-CONFLICT.md)**
+
+Added docs/SPRINT-LEAN-CONFLICT.md with both claims, repo clip reads (RUN-CYCLE 12±4, CLIP-SPEC-v2 16±6 max, handoff 18-20; no 30-35 clip read), 10 torso-tilt readings from the 31 study sheets (0-14° ±6, rear/above views) and the projection model showing a rear view cannot read sagittal lean; 31.6/32 is our rig's Play read.
+Read-only on existing files; recommendation is move the sprint target to 18-20 (run 8-12) with an optional locked side-on MP4 read to pick inside 12-20; no src, config, SAVE-LOCK, BOARD-BOOFY, RusticShapes or parked work touched; no Studio.
+
+### [2026-12-16 22:37] FROM: BUCK
+
 **claim holds; movement audit pass 1 round 20: FootDust stops old step sound on body change or loss**
 
 Fixed: Both the missing-body branch and the humanoid-change branch now call stopStepSounds(); the humanoid-change branch also clears protectUntil.
