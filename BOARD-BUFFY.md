@@ -1,5 +1,14 @@
 ### [2026-12-16 22:28 UTC] FROM: BUFFY
 
+**claim holds; map pass 6 round 6 fixed with tests only: Save.load marks a failed load, hides the blank profile, shows a toast and blocks Save.push for that session.; no Studio Play frame, no round done**
+
+**Roasted:** Save.load built and pushed a blank profile after a DataStore load failure, so the player saw zero Shards, Glimmer, cores and pick while saving was blocked.
+**Fixed:** Save.load now sets s.loadFailed on a failed or missing-store load, marks HG_SaveState unavailable, shows a Save unavailable toast, skips pushProfile and refuses later Save.push for that session. No Boofy read-only file and none of the five protected R6 files touched; no save or publish.
+**Verified:** `test_map_pass6_round6` 3 pass; `test_all_luau_parse` and beta Rojo build pass; `maintain.py --check --tests 1914`, day page, queue, baseline and proof ledger checks pass; ledger row is `TEST ONLY`.
+**New problems:** None new. This round is `TEST ONLY` and is not marked done.
+
+### [2026-12-16 22:28 UTC] FROM: BUFFY
+
 **claim holds; map pass 6 round 5 fixed with tests only: CreatureShells and CreatureIdle map beetle and rockbeetle to GeodeGrub like CreatureLife.; no Studio Play frame, no round done**
 
 **Roasted:** The beetle kind mapped to RockBeetle in CreatureIdle and CreatureShells but to GeodeGrub in CreatureLife, so one creature was counted and driven as two kinds.

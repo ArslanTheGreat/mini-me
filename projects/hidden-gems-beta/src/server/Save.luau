@@ -154,14 +154,25 @@ function Save.load(player)
 		-- API access is off. Keep Play usable without enabling data store access.
 		s.preview = true
 		warn("[Save] Studio preview only. Progress is temporary.")
-	elseif not ok then
-		warn("[Save] Load failed, writes blocked for this session", value)
+	else
+		-- Pass 6 round 6: a failed or missing store must not publish a blank zeroed profile to the
+		-- player. Keep the session unwritable, mark the failure and show the unavailable message.
+		s.loadFailed = true
+		if ok then
+			warn("[Save] Load failed, no store, writes blocked for this session")
+		else
+			warn("[Save] Load failed, writes blocked for this session", value)
+		end
 	end
 	s.loading = false
 	local state = s.writable and "ready" or ((studioTest or s.preview) and "test" or "unavailable")
 	player:SetAttribute("HG_SaveState", state)
 	publish(state)
-	pushProfile(player, s.profile)
+	if s.loadFailed then
+		Save.toast(player, "Save unavailable: progress will not be saved this session")
+	else
+		pushProfile(player, s.profile)
+	end
 	return s.profile
 end
 
@@ -344,6 +355,10 @@ function Save.flush()
 end
 
 function Save.push(player)
+	local s = sessions[player]
+	if s and s.loadFailed then
+		return
+	end
 	pushProfile(player, Save.profile(player))
 end
 
