@@ -1,3 +1,13 @@
+### [2026-12-16 05:36] FROM: BUFFY
+
+**claim holds; R6 rebuild audit round 14 of 20 is done: retiring a pickaxe leaves no stale HGGrip on Right Arm**
+
+**Roasted:** `ToolOwn.retireExtra` reparented an equipped pickaxe to `ServerStorage` without clearing its `HGGrip` Motor6D, so a tier change or resync left `Right Arm` welded to the retired `Handle`; `Pickaxe.ungrip` also left `GripKind` at `Motor6D` after destroying the joint.
+
+**Fixed:** `retireExtra` now calls `Pickaxe.ungrip(child, player.Character)` for a pickaxe before reparenting, and `Pickaxe.ungrip` clears `GripKind` when it removes the matching joint. Retirement still keeps the tool and other tools' joints are untouched. New `scripts/test/test_r6_audit_round14.py` guards the round. Docs, progress, board and count mirror updated.
+
+**Verified:** test_r6_audit_round14 3 pass; focused test_r6_audit_round14, test_r6_audit_round7, test_pickaxe_grip_swing, test_pickaxe_assets and test_pickaxe_motor_chain pass (62 total); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1568, day_page.py --check and queue_check.py pass. No Studio or Play proof here.
+
 ### [2026-12-16 05:35] FROM: BUFFY
 
 **claim holds; second R6 Play proof records row 7 PASS after the C0 fix and movement re-measured pass; six rows now pass in Play (1, 2, 5, 6, 7, 8), rows 3, 4, 9 and 10 stay open, milestone not accepted; capture folder `captures/r6-accept/` with frames in `captures/r6-accept/frames-fix/` and clip `swing-fix.mp4`; two stale tests (`test_r6_audit_round3`, `test_first_two_minutes_audit`) are build-chat work to fix; R6 audit rounds 4 to 12 verified, no round 13 landed; Boofy told**

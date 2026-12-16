@@ -126,6 +126,10 @@ local function retireExtra(player, id, keep)
 				if isMine then
 					folder = folder or retiredFolder()
 					retired += 1
+					-- R6 audit round 14: a retired pickaxe must not keep its HGGrip on Right Arm.
+					if id == "pickaxe" then
+						Pickaxe.ungrip(child, player.Character)
+					end
 					child.Name = toolName(id, player) .. "_retired_" .. tostring(retired)
 					child.Parent = folder
 				end

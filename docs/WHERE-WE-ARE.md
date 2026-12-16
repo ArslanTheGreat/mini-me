@@ -230,3 +230,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **New problems:** the forced walk still needs PC Play to see the speed change at the empty bar; no trail, aura, fake block, limb C0 write or R15 path.
 - **Not verified here:** no Studio or Play run.
 
+
+## 05:36 UTC - R6 rebuild audit round 14 of 20
+
+- **Findings:** `ToolOwn.retireExtra` reparented an equipped pickaxe to `ServerStorage` without clearing its `HGGrip` Motor6D, so a tier change or resync left `Right Arm` welded to the retired `Handle`; `Pickaxe.ungrip` also left `GripKind` set after destroying the joint.
+- **Fixed:** `retireExtra` calls `Pickaxe.ungrip(child, player.Character)` for a pickaxe before reparenting; `Pickaxe.ungrip` clears `GripKind` on the matching joint; retirement still keeps the tool and other tools' joints stay alone; new `scripts/test/test_r6_audit_round14.py`.
+- **Checks:** test_r6_audit_round14 3 pass; focused 62 tests pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1568, day_page.py --check and queue_check.py pass.
+- **New problems:** a tier change while equipped still needs PC Play to see the old handle leave the hand cleanly; no trail, aura, fake block, limb C0 write or R15 path.
+- **Not verified here:** no Studio or Play run.

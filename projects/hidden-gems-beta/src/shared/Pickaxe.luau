@@ -242,6 +242,7 @@ function Pickaxe.ungrip(tool, character)
 	local joint = hand and hand:FindFirstChild("HGGrip")
 	if joint and joint:IsA("Motor6D") and (not handle or joint.Part1 == handle) then
 		joint:Destroy()
+		tool:SetAttribute("GripKind", nil)
 		return true
 	end
 	return false
