@@ -21,9 +21,11 @@ end
 -- The profile is the owner. Wallet.ensure repairs a missing or broken table.
 function Wallet.ensure(player)
 	local p = Save().profile(player)
+	local hadWallet = type(p.wallet) == "table"
 	p.wallet = Logic.normalise(p.wallet)
-	-- old saves: a plain shard count becomes the shard wallet
-	if (p.wallet.shards or 0) == 0 then
+	-- Pass 3 round 14: only an old profile with no wallet table migrates a plain shard count. A real
+	-- wallet that just spent down to 0 must stay at 0 instead of reading the old p.shards mirror back.
+	if not hadWallet and (p.wallet.shards or 0) == 0 then
 		local legacy = p.shards or p.dust or 0
 		if type(legacy) == "number" and legacy > 0 then
 			p.wallet.shards = math.floor(legacy)
@@ -71,6 +73,9 @@ function Wallet.push(player)
 		player:SetAttribute(ATTR[kind], wallet[kind])
 	end
 	player:SetAttribute("BETA_Shards", wallet.shards)
+	-- Pass 3 round 14: the Deep Well Shards chip reads DW_Shards. A cut or a shop spend goes through
+	-- Wallet.add/spend, so publish the same balance there too instead of leaving the chip stale.
+	player:SetAttribute("DW_Shards", wallet.shards)
 end
 
 -- Pass 3 round 9: push the saved wallet, core count and pick tier as soon as a player joins or
