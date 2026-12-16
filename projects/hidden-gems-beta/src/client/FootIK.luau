@@ -22,7 +22,7 @@
 --   no weight change once it is already 0. The town is flat, so the cost there is nothing.
 --
 -- THE NUMBERS (the doc carries them too: docs/FOOT-IK.md)
---   RAY 6.0 studs - from the hip, through the foot, so it reaches past the sole on a stair
+--   RAY 6.0 studs - straight down under the foot from the hip's height, so it reaches the tread on a stair
 --   TOLERANCE 0.05 studs - inside this the ground counts as flat and nothing is written
 --   STEP_UP 1.20 studs - the highest rise a foot will take; the mine mouth's two rises are 1.00 and 1.14
 --   STEP_DOWN 0.80 studs - the deepest drop a foot will follow down; past it the foot waits for the body
@@ -49,6 +49,25 @@ FootIK.STAIR_RISES = { 1.00, 1.14 }
 
 local states = {}
 FootIK.states = states
+
+-- Humanoid states where the foot must let go of the ground instead of staying planted.
+local AIR_STATES = {
+	Jumping = true,
+	Freefall = true,
+	Climbing = true,
+	Swimming = true,
+	Dead = true,
+}
+
+function FootIK.airborne(stateName: any): boolean
+	return AIR_STATES[tostring(stateName)] == true
+end
+
+-- A planted foot already sits at its target when the next frame reads it, so plan sees "flat". That
+-- means stay planted, not let go, unless the body is airborne or the bar is empty.
+function FootIK.planted(weight: number, reason: string?, airborne: boolean): boolean
+	return weight > 0 and reason == "flat" and not airborne
+end
 
 -- Pure maths, no instances: what the foot should do over ground at `groundY`.
 --   restY   - where the foot's centre is now
@@ -119,7 +138,17 @@ function FootIK.step(state, leg, dt: number): boolean
 	local hit = workspace:Raycast(origin, dir * length, params)
 
 	local sole = state[leg.name .. "Sole"]
-	local delta, _reason = FootIK.plan(to.Y, hit and hit.Position.Y or nil, sole)
+	local groundY = hit and hit.Position.Y or nil
+	local delta, reason = FootIK.plan(to.Y, groundY, sole)
+	local weightNow = state[leg.name .. "Weight"] or 0
+	local airborne = state.humanoid ~= nil and FootIK.airborne(state.humanoid:GetState())
+	if airborne then
+		-- Jumping, falling, climbing, swimming or dead: do not plant a foot on the ground.
+		delta = nil
+	elseif delta == nil and groundY ~= nil and FootIK.planted(weightNow, reason, airborne) then
+		-- Stay planted: keep the target on the ground under the foot instead of flicking off for a frame.
+		delta = (groundY + (sole or FootIK.SOLE)) - to.Y
+	end
 
 	local wanted = if delta then 1 else 0
 	if wanted == 1 then

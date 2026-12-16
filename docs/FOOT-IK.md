@@ -84,3 +84,6 @@ ground, a 1.00 rise, a 1.14 rise, a step down, ground out of reach, and the flat
 
 Round 5 audit (2026-12-16 04:16 UTC): `FootIK.start` refuses a dead Humanoid, the heartbeat calls `FootIK.stop` on `Health <= 0` before stepping, and fade-out follows the animated foot instead of holding the old step target. No Studio or Play proof here.
 Round 9 audit (2026-12-16 04:56 UTC): the ray now goes straight down under the foot, not from the hip through the foot, so slopes and stair treads are sampled at the foot's own X/Z. No Studio or Play proof here.
+
+Round 12 audit (2026-12-16 05:20 UTC): a planted foot stays planted when the next frame reads the IK-adjusted foot and plan calls it flat; the latch releases when the body is airborne, dead, or the ground is out of reach. No Studio or Play proof here.
+

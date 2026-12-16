@@ -136,3 +136,5 @@ R6 rebuild audit round 9 of 20 (04:56 UTC): `FootIK.step` now casts straight dow
 R6 rebuild audit round 10 of 20 (05:04 UTC): all eight PickaxeLadder gaps now feed Pickaxe.cooldown, the tool Cooldown attribute and PhysicalMining.TOOL; guarded by `test_r6_audit_round10.py` (3 tests). No Studio or Play proof here.
 
 R6 rebuild audit round 11 of 20 (05:12 UTC): `fallbackHead` welds the head at the far -X end of the fallback shaft, away from the R6 fist at +X; guarded by `test_r6_audit_round11.py` (3 tests). No Studio or Play proof here.
+
+R6 rebuild audit round 12 of 20 (05:20 UTC): `FootIK` now latches a grounded planted foot when plan reads flat on the IK-adjusted foot, and never plants while airborne or dead; guarded by `test_r6_audit_round12.py` (3 tests). No Studio or Play proof here.

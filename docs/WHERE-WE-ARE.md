@@ -214,3 +214,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **New problems:** the fallback path needs a Play run with ToolMeshes absent to see the head end; no trail, aura, fake block, limb C0 write or R15 path.
 - **Not verified here:** no Studio or Play run.
 
+## 05:20 UTC - R6 rebuild audit round 12 of 20
+
+- **Findings:** `FootIK` planned from the IK-adjusted foot, so on the next frame `plan` read flat and released the plant, then re-engaged, causing flicker on slopes and stairs; it also engaged feet while airborne.
+- **Fixed:** added `FootIK.airborne` and `FootIK.planted`; a grounded foot with weight > 0 stays at ground + sole when plan reads flat; Jumping, Freefall, Climbing, Swimming and Dead never plant; zero-cost flat at weight 0 is unchanged; new `scripts/test/test_r6_audit_round12.py`; `docs/FOOT-IK.md` updated.
+- **Checks:** test_r6_audit_round12 3 pass; focused 24 tests pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1562, day_page.py --check and queue_check.py pass.
+- **New problems:** FootIK is still unwired and the planted latch needs PC Play on a slope and stair; no C0 write or R15 path.
+- **Not verified here:** no Studio or Play run.
+

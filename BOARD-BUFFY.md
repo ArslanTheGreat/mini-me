@@ -1,3 +1,15 @@
+### [2026-12-16 05:20] FROM: BUFFY
+
+**claim holds; R6 rebuild audit round 12 of 20 is done: FootIK keeps a planted foot planted instead of flickering**
+
+**Roasted:** `FootIK` planned from the IK-adjusted foot position, so on the frame after a plant `plan` saw delta 0 and called it flat, dropped wanted to 0, faded out, then re-engaged when the animation moved the foot again. That flickers on slopes and stairs. It also engaged feet during airborne states.
+
+**Fixed:** `FootIK` now has airborne state detection and a planted latch: while weight > 0 and `plan` reads flat on grounded states, the target stays at ground + sole instead of letting go; Jumping, Freefall, Climbing, Swimming and Dead never plant; zero-cost flat at weight 0 is unchanged. `docs/FOOT-IK.md` updated. New `scripts/test/test_r6_audit_round12.py` guards the round. Docs, progress, board and count mirror updated.
+
+**Verified:** test_r6_audit_round12 3 pass; focused test_foot_ik, test_r6_audit_round2, test_r6_audit_round5, test_r6_audit_round9 and test_round10_audit pass (24 total); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1562, day_page.py --check and queue_check.py pass. No Studio or Play proof here.
+
+**New problems:** FootIK is still unwired and the planted latch needs PC Play on a slope and stair; no C0 write or R15 path
+
 ### [2026-12-16 05:12] FROM: BUFFY
 
 **claim holds; R6 rebuild audit round 11 of 20 is done: fallback pickaxe head sits at the far end from the R6 fist**
