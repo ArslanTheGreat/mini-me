@@ -1,6 +1,6 @@
 # MAP-AUDIT-20 pass 5 plan (2026-12-16)
 
-**Status: STARTED; NO ROUND IS DONE.** Round 1 skipped in Boofy read-only files; rounds 2 to 11 fixed with tests only and wait on Studio Play frames; rounds 12 to 20 are `PLANNED`.
+**Status: STARTED; NO ROUND IS DONE.** Round 1 skipped in Boofy read-only files; rounds 2 to 12 fixed with tests only and wait on Studio Play frames; rounds 13 to 20 are `PLANNED`.
 
 Rounds 1 to 5 are the five worst faults named in the pass 4 close-out (`docs/MAP-AUDIT-PASS4.md`) in its order, including pass 4 round 4 (`GirlCardsClient` fast taps, kept open). Rounds 6 to 20 were found by reading the beta source in areas pass 4 did not cover: mine seam reads and regrow states, creature behaviour, portal doors on W02 and W03, bag sell when full, the shop buy path with both currencies, the guide's later steps, and 320 px phone dead-ends. Each round names one fault only.
 
@@ -46,3 +46,4 @@ Rounds 1 to 5 are the five worst faults named in the pass 4 close-out (`docs/MAP
 | 9 | FIXED test-only: Prompt hits now publish MineStr, Stage, STAGES[StageName] and PaidDust on the seam, using the same four stage names as PhysicalMining; quiet hits leave PaidDust for PhysicalMining's payout path. Same server/MiningService.luau change set as rounds 6 and 7. | `test_map_pass5_round9` 3 pass; no Studio Play frame. |
 | 10 | FIXED test-only: CreatureIdle adds Kind attribute and longest name-suffix alias matching for bat, moth, beetle/grub, crab and skitter, keeps the exact BETA names, and uses the resolved kind for counts and DescendantAdded hook. Only client/CreatureIdle.luau changed. | `test_map_pass5_round10` 3 pass; no Studio Play frame. |
 | 11 | FIXED test-only: CreatureShells adds the same Kind attribute and name-suffix alias resolver and selects every matching model not owned by a player; the existing owner guard stays in place. Only server/CreatureShells.luau changed. | `test_map_pass5_round11` 3 pass; no Studio Play frame. |
+| 12 | FIXED test-only: collectCaps now reuses existing entries keyed by the Cap part, preserves base and shut, skips duplicates with a seen set and only creates entries for new caps. Only server/CreatureLife.luau changed. | `test_map_pass5_round12` 3 pass; no Studio Play frame. |

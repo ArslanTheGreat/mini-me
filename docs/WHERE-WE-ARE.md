@@ -728,3 +728,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 21:52 UTC - Map pass 5 round 11: CreatureShells builds necks for prefixed and Kind creatures
 
 - **Map pass 5 round 11 (21:52 UTC):** CreatureShells adds the same Kind attribute and name-suffix alias resolver and selects every matching model not owned by a player; the existing owner guard stays in place. Only server/CreatureShells.luau changed. Proof: `test_map_pass5_round11` 3 pass; no Studio Play frame yet.
+
+## 21:53 UTC - Map pass 5 round 12: CreatureLife keeps closed-cap base and shut state
+
+- **Map pass 5 round 12 (21:53 UTC):** collectCaps now reuses existing entries keyed by the Cap part, preserves base and shut, skips duplicates with a seen set and only creates entries for new caps. Only server/CreatureLife.luau changed. Proof: `test_map_pass5_round12` 3 pass; no Studio Play frame yet.

@@ -493,15 +493,31 @@ end
 local caps = {}
 
 local function collectCaps()
-	caps = {}
+	-- Pass 5 round 12: keep the base and shut state of every cap already tracked. Rebuilding from the
+	-- current CFrame made a shut cap its own closed base and closed it again to 150 degrees.
+	local previous = {}
+	for _, entry in ipairs(caps) do
+		if entry.part and entry.part.Parent then
+			previous[entry.part] = entry
+		end
+	end
+	local nextCaps = {}
+	local seen = {}
 	for _, model in ipairs(workspace:GetDescendants()) do
 		if model:IsA("Model") and (model.Name:find("Fungus") or model.Name:find("LanternCap")) then
 			local cap = model:FindFirstChild("Cap", true)
-			if cap and cap:IsA("BasePart") then
-				table.insert(caps, { part = cap, base = cap.CFrame, shut = false })
+			if cap and cap:IsA("BasePart") and not seen[cap] then
+				seen[cap] = true
+				local old = previous[cap]
+				if old then
+					table.insert(nextCaps, old)
+				else
+					table.insert(nextCaps, { part = cap, base = cap.CFrame, shut = false })
+				end
 			end
 		end
 	end
+	caps = nextCaps
 	if #caps > 0 then
 		print(string.format("[CreatureLife] %d lantern caps to shut", #caps))
 	end

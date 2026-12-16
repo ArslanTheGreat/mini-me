@@ -1,3 +1,12 @@
+### [2026-12-16 21:53] FROM: BUFFY
+
+**claim holds; map pass 5 round 12: CreatureLife keeps closed-cap base and shut state**
+
+**Roasted:** CreatureLife.collectCaps rebuilt every cap from its current CFrame with shut = false every 20 s, so a closed cap became its own base and closed again to 150 degrees.
+**Fixed:** collectCaps now reuses existing entries keyed by the Cap part, preserves base and shut, skips duplicates with a seen set and only creates entries for new caps. Only server/CreatureLife.luau changed.
+**Verified:** `test_map_pass5_round12` 3 pass (static and headless/source checks); `maintain.py --check --tests 1832` pass. Final parse, Rojo, baseline, day, queue and proof-ledger checks run after round 20. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play frame here.
+**New problems:** Cap motion is test-only; no Studio Play frame of a cap closing and reopening.
+
 ### [2026-12-16 21:52] FROM: BUFFY
 
 **claim holds; map pass 5 round 11: CreatureShells builds necks for prefixed and Kind creatures**
