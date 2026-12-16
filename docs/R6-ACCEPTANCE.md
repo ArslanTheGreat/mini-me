@@ -288,3 +288,5 @@ R6 rebuild audit round 17 of 20 (06:00 UTC): `FootIK.step` now starts the foot r
 R6 rebuild audit round 18 of 20 (06:08 UTC): `TalkBox` now tracks the saved humanoid with its saved walk speed, restores only onto the same parented humanoid, closes instead of freezing a new body, and clears the saved speed on `CharacterRemoving`; guarded by `test_r6_audit_round18.py` (3 tests). No Studio or Play proof here.
 
 R6 rebuild audit round 19 of 20 (06:16 UTC): `MovePoseRunner.turn` now eases a signed heading over 0.12 s along the short arc and publishes `runner.heading` and `HG_HeadingAngle` from the blend, so a sharp direction reversal cannot snap the heading; guarded by `test_r6_audit_round19.py` (3 tests). No Studio or Play proof here.
+
+R6 rebuild audit round 20 of 20 (06:24 UTC): `PickaxeSwing.release` now re-reads the live humanoid `WalkSpeed`, `JumpPower`, `Sit` and `PlatformStand` before restoring them, so a stance change made during a swing keeps its current speed instead of the swing-start snapshot; guarded by `test_r6_audit_round20.py` (3 tests). No Studio or Play proof here.

@@ -1,3 +1,13 @@
+### [2026-12-16 06:24] FROM: BUFFY
+
+**claim holds; R6 rebuild audit round 20 of 20 is done: swing release keeps a stance WalkSpeed change made during the swing**
+
+**Roasted:** `PickaxeSwing.release` restored `WalkSpeed`, `JumpPower`, `Sit` and `PlatformStand` captured at swing start, but the swing never writes any of those fields. A crouch or stand during the swing changes `WalkSpeed` through PlayerMoves, and release then overwrote it with the stale standing or crouch snapshot until the next stance change.
+
+**Fixed:** `release` now re-reads all four fields from the live humanoid before restoring them, so a stance change made during the swing keeps its current speed and state. The restore lines, `CameraOffset` reset, shoulder restore and the single guarded WalkSpeed write stay, and the swing still writes no new speed. The stance writer still never writes WalkSpeed or the swing shoulder. New `scripts/test/test_r6_audit_round20.py` guards the round.
+
+**Verified:** test_r6_audit_round20 3 pass; focused test_r6_audit_round20, test_pickaxe_assets, test_pickaxe_grip_swing, test_r6_swing_c0, test_r6_audit_round3, test_r6_audit_round15 and test_stance_pose pass (64 total); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes; maintain.py --check --tests 1586, day_page.py --check and queue_check.py pass. No Studio or Play proof here.
+
 ### [2026-12-16 06:16] FROM: BUFFY
 
 **claim holds; R6 rebuild audit round 19 of 20 is done: a sharp direction change eases the published heading instead of snapping**

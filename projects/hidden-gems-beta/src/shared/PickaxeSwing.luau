@@ -134,6 +134,12 @@ function PickaxeSwing.release(character)
 			local hum = character:FindFirstChildOfClass("Humanoid")
 			if hum then
 				hum.CameraOffset = Vector3.zero
+				-- R6 audit round 20: the swing writes none of these fields, so re-read them live. A stance change
+				-- during the swing keeps its WalkSpeed instead of being overwritten by the start snapshot.
+				state.sit = hum.Sit == true
+				state.platformStand = hum.PlatformStand == true
+				state.walkSpeed = hum.WalkSpeed
+				state.jumpPower = hum.JumpPower
 				local startedSitting = state.sit == true
 				local startedFrozen = state.platformStand == true
 				hum.Sit = startedSitting

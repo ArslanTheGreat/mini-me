@@ -278,3 +278,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_r6_audit_round19 3 pass; test_move_pose_runner 11, test_backward_walk 9 and test_move_pose 31 pass; focused 54 tests pass; `test_all_luau_parse` 140 files 0 syntax errors; beta rojo build passes; `baseline.py verify` OK; maintain.py --check --tests 1583, day_page.py --check and queue_check.py pass.
 - **New problems:** the eased heading on a sharp reversal needs PC Play to see; stance and swing interaction remains for round 20; no trail, aura, fake block, limb C0 write or R15 path.
 - **Not verified here:** no Studio or Play run.
+
+## 06:24 UTC - R6 rebuild audit round 20 of 20
+
+- **Findings:** `PickaxeSwing.release` restored `WalkSpeed`, `JumpPower`, `Sit` and `PlatformStand` captured at swing start, but the swing writes none of those fields; a crouch or stand during the swing changes `WalkSpeed` through PlayerMoves, and release overwrote it with the stale snapshot.
+- **Fixed:** `release` now re-reads all four fields from the live humanoid before restoring them, so a stance change during the swing keeps its speed and state; the restore lines, `CameraOffset` reset, shoulder restore and single guarded WalkSpeed write stay, and the swing still writes no new speed. New `scripts/test/test_r6_audit_round20.py`.
+- **Checks:** test_r6_audit_round20 3 pass; test_pickaxe_assets 40, test_pickaxe_grip_swing 6, test_r6_swing_c0 3, test_r6_audit_round3 4, test_r6_audit_round15 3 and test_stance_pose 5 pass; focused 64 tests pass; `test_all_luau_parse` 140 files 0 syntax errors; beta rojo build passes; `baseline.py verify` OK; maintain.py --check --tests 1586, day_page.py --check and queue_check.py pass.
+- **New problems:** a stance change during a swing needs PC Play to see the held speed after release; the R6 hand offset is arm-local and stays at the hand in stance; final QC follows; no trail, aura, fake block, limb C0 write or R15 path.
+- **Not verified here:** no Studio or Play run.
