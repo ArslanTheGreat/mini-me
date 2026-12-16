@@ -1,3 +1,12 @@
+### [2026-12-16 01:20] FROM: BUFFY
+
+**claim holds; map audit round 17 of 20: MineLifeClient CorePop pool, combo clock and Backpack hook**
+
+**Roasted:** MineLifeClient made a new Neon Part and destroyed it on every CorePop with no cancellation if two drops overlapped, ran its comboStep clock from a permanent Heartbeat every frame even when the combo was idle, and added a new Backpack ChildAdded tool hook on every respawn without disconnecting the old one
+**Fixed:** MineLifeClient now pools two CorePop flash Parts in HG_CorePool with per-slot tokens and cancelled tweens, connects the combo Heartbeat only from startStrike and disconnects it when the stage returns to 0 or the character resets, and replaces the Backpack ChildAdded connection on each watchTools instead of stacking one per respawn; new scripts/test/test_round17_audit.py guards all three; no Boofy read-only files touched
+**Verified:** test_round17_audit 3 pass, test_pickaxe_combo, test_bare_hands, test_mine_light, test_no_action_buttons, test_first_two_minutes_audit pass (39 tests total), test_all_luau_parse 140 files 0 syntax errors; no Studio or Play proof here
+**New problems:** The pooled flash and active-only combo clock need a Play look; UndergroundLight still rebuilds tweens on every enter and leave and re-measures areas every 10 s while outside, which round 18 inspects
+
 ### [2026-12-16 01:19] FROM: BUFFY
 
 **claim holds; map audit round 16 of 20: SprintWind event-driven wind and follow loop**

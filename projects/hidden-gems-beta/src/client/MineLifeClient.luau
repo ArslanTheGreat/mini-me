@@ -375,9 +375,11 @@ local function startStrike(stage: number)
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
 	if not hum or hum.Health <= 0 then
 		PickaxeClip.comboReset(combo)
+		stopComboLoop()
 		publishCombo(0, "idle", false)
 		return
 	end
+	startComboLoop()
 	local row = PickaxeClip.strike(stage)
 	local hasPickaxe = toolOnCharacter() ~= nil
 	local tier = pickTier()
@@ -430,7 +432,18 @@ local function swing()
 	end
 end
 
-RunService.Heartbeat:Connect(function(dt)
+-- Pass 171: the combo clock is connected only while a strike is running. comboStep already answers idle
+-- when stage is 0, so a permanent Heartbeat only burned a call per frame between swings.
+local comboConn = nil
+
+local function stopComboLoop()
+	if comboConn then
+		comboConn:Disconnect()
+		comboConn = nil
+	end
+end
+
+local function comboBeat(dt)
 	local action, stage, fromStage = PickaxeClip.comboStep(combo, dt)
 	if action == "advance" then
 		print(string.format("[Swing] stage %d hold ended: starting stage %d", fromStage, stage))
@@ -439,7 +452,81 @@ RunService.Heartbeat:Connect(function(dt)
 		publishCombo(0, "idle", false)
 		print(string.format("[Swing] stage %d hold ended with no tap: combo rests, next tap starts stage 1", fromStage))
 	end
-end)
+	if combo.stage == 0 then
+		stopComboLoop()
+	end
+end
+
+local function startComboLoop()
+	if not comboConn then
+		comboConn = RunService.Heartbeat:Connect(comboBeat)
+	end
+end
+
+-- Pass 171: CorePop flashes are two pooled Neon balls in one folder; a drop moves a free slot instead of
+-- creating and destroying a Part, and a token keeps an older hide from closing a newer flash.
+local CORE_SLOTS = 2
+local CORE_PARK = CFrame.new(0, -500, 0)
+local corePool = nil
+local nextCore = 0
+
+local function ensureCorePool()
+	local folder = workspace:FindFirstChild("HG_CorePool")
+	if corePool and folder == corePool.folder then
+		return corePool
+	end
+	if not folder then
+		folder = Instance.new("Folder")
+		folder.Name = "HG_CorePool"
+		folder.Parent = workspace
+	end
+	local made = { folder = folder, slots = {} }
+	for _ = 1, CORE_SLOTS do
+		local flash = Instance.new("Part")
+		flash.Name = "HG_CoreFlash"
+		flash.Shape = Enum.PartType.Ball
+		flash.Size = Vector3.new(2, 2, 2)
+		flash.CFrame = CORE_PARK
+		flash.Material = Enum.Material.Neon
+		flash.Transparency = 1
+		flash.Anchored = true
+		flash.CanCollide = false
+		flash.CanQuery = false
+		flash.CanTouch = false
+		flash.CastShadow = false
+		flash.Parent = folder
+		table.insert(made.slots, { part = flash, token = 0, tween = nil })
+	end
+	corePool = made
+	return made
+end
+
+local function popFlash(at, rank)
+	local made = ensureCorePool()
+	nextCore = nextCore % #made.slots + 1
+	local slot = made.slots[nextCore]
+	local flash = slot.part
+	slot.token += 1
+	local token = slot.token
+	if slot.tween then
+		slot.tween:Cancel()
+		slot.tween = nil
+	end
+	flash.Size = Vector3.new(2, 2, 2)
+	flash.CFrame = CFrame.new(at)
+	flash.Color = rank
+	flash.Transparency = 0.2
+	slot.tween = TweenService:Create(flash, TweenInfo.new(0.5), { Transparency = 1, Size = Vector3.new(7, 7, 7) })
+	slot.tween:Play()
+	task.delay(0.6, function()
+		if slot.token == token then
+			flash.Transparency = 1
+			flash.CFrame = CORE_PARK
+		end
+	end)
+end
+
+ensureCorePool()
 
 if remotes then
 	local impact = remotes:WaitForChild("Impact", 20)
@@ -458,23 +545,7 @@ if remotes then
 	end
 	local pop = remotes:WaitForChild("CorePop", 20)
 	if pop then
-		pop.OnClientEvent:Connect(function(at, rank)
-			local flash = Instance.new("Part")
-			flash.Shape = Enum.PartType.Ball
-			flash.Size = Vector3.new(2, 2, 2)
-			flash.CFrame = CFrame.new(at)
-			flash.Color = rank
-			flash.Material = Enum.Material.Neon
-			flash.Transparency = 0.2
-			flash.Anchored = true
-			flash.CanCollide = false
-			flash.CanQuery = false
-			flash.Parent = workspace
-			TweenService:Create(flash, TweenInfo.new(0.5), { Transparency = 1, Size = Vector3.new(7, 7, 7) }):Play()
-			task.delay(0.6, function()
-				flash:Destroy()
-			end)
-		end)
+		pop.OnClientEvent:Connect(popFlash)
 	end
 	local pickup = remotes:WaitForChild("Pickup", 20)
 	if pickup then
@@ -583,6 +654,8 @@ local function hookTool(tool: Instance)
 		tostring(tool:FindFirstChild("Handle") ~= nil), tostring(asTool.RequiresHandle)))
 end
 
+local bpConn = nil
+
 local function watchTools()
 	local ch = player.Character
 	if not ch then
@@ -605,7 +678,11 @@ local function watchTools()
 				hookTool(c)
 			end
 		end
-		bp.ChildAdded:Connect(function(c)
+		-- Pass 171: Backpack outlives the character, so replace its old connection instead of adding one per respawn.
+		if bpConn then
+			bpConn:Disconnect()
+		end
+		bpConn = bp.ChildAdded:Connect(function(c)
 			if c:IsA("Tool") then
 				task.defer(hookTool, c)
 			end
@@ -616,6 +693,7 @@ end
 watchTools()
 player.CharacterAdded:Connect(function()
 	PickaxeClip.comboReset(combo)
+	stopComboLoop()
 	publishCombo(0, "idle", false)
 	task.wait(0.6)
 	watchTools()
