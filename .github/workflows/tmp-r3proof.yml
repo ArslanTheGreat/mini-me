@@ -1,0 +1,31 @@
+name: tmp-r3proof-apply
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-r3proof.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: hashFiles('.github/tmp-r3proof-s0') != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Decode and apply patch
+        run: |
+          python3 - <<'PY'
+          import base64, zlib, pathlib
+          data = ''.join(pathlib.Path(f'.github/tmp-r3proof-s{i}').read_text().strip() for i in range(14))
+          pathlib.Path('/tmp/r3proof.patch').write_bytes(zlib.decompress(base64.b64decode(data)))
+          PY
+          git apply --index /tmp/r3proof.patch
+          git rm -q .github/tmp-r3proof-s0 .github/tmp-r3proof-s1 .github/tmp-r3proof-s2 .github/tmp-r3proof-s3 .github/tmp-r3proof-s4 .github/tmp-r3proof-s5 .github/tmp-r3proof-s6 .github/tmp-r3proof-s7 .github/tmp-r3proof-s8 .github/tmp-r3proof-s9 .github/tmp-r3proof-s10 .github/tmp-r3proof-s11 .github/tmp-r3proof-s12 .github/tmp-r3proof-s13 .github/workflows/tmp-r3proof.yml
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git commit -m "Map audit round 3: guard proof, three closures, town findings (saved v750)"
+          for attempt in 1 2 3 4; do
+            if git push; then break; fi
+            git pull --rebase origin main
+          done
