@@ -1,3 +1,12 @@
+### [2026-12-16 11:25] FROM: BUFFY
+
+**claim holds; map audit pass 3 round 13 of 15: Old saves with a core in the bag resume at CUT THE CORE**
+
+**Roasted:** Guidance.legacyKind checked tutorialDone/firstRunDone, then pick above 1, then wallet balances, and only then cores. The starter rock pays 255 Shards, so an old save with a core in the bag and that balance returned played from the wallet check before the cores check ran. migrate sent it to step 2 TAKE THE CORE with step 1 awarded. The player already had a core, but coreTaken only counts a new take and coreCut is ignored while the step is take_core, so the guide sent them back to take another core before they could cut the one they had.
+**Fixed:** Guidance.legacyKind now checks cores before wallet balances and returns took when the bag has a core. migrate handles took by setting the step to cut_core (step 3), accepted false, and awarding steps 1 and 2. A bought pick still wins and resumes at five_seams, tutorialDone/firstRunDone still finish the chain, a wallet-only old save still resumes at take_core, and a profile with profile.guide still restores that saved step unchanged. No read-only GuidanceHud or other Boofy file touched.
+**Verified:** test_map_pass3_round13 3 pass; test_first_minute_guide 5 pass; test_first_two_minutes_audit 7 pass; test_map_pass3_round8 3 pass; test_map_pass3_round10 3 pass; test_all_luau_parse 141 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Wallet and Shards display after earning and spending in one session; round 14 inspects Wallet.ensure/push and DeepWellClient without touching read-only WalletHud or Shop.
+
 ### [2026-12-16 11:17] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 12 of 12: Core reveal card opens only for a real core drop**

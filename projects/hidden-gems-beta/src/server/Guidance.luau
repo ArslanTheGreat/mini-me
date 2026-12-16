@@ -274,14 +274,16 @@ local function legacyKind(profile: any): string?
 	if (tonumber(profile.pick) or 1) > 1 then
 		return "pick"
 	end
+	-- Pass 3 round 13: a core in the bag is proof the player already took a core, so an old save
+	-- resumes at CUT THE CORE instead of sending them back to TAKE THE CORE.
+	if type(profile.cores) == "table" and #profile.cores > 0 then
+		return "took"
+	end
 	local wallet = type(profile.wallet) == "table" and profile.wallet or {}
 	for _, kind in ipairs({ "shards", "glimmer", "lumen" }) do
 		if (tonumber(wallet[kind]) or 0) > 0 then
 			return "played"
 		end
-	end
-	if type(profile.cores) == "table" and #profile.cores > 0 then
-		return "played"
 	end
 	local cards = type(profile.cards) == "table" and profile.cards or nil
 	if cards and type(cards.met) == "table" then
@@ -306,6 +308,13 @@ local function migrate(s, kind: string)
 		s.step = pick
 		s.accepted = false
 		for index = 1, pick - 1 do
+			s.awarded[index] = true
+		end
+	elseif kind == "took" then
+		local cut = stepIndex("cut_core")
+		s.step = cut
+		s.accepted = false
+		for index = 1, cut - 1 do
 			s.awarded[index] = true
 		end
 	else
