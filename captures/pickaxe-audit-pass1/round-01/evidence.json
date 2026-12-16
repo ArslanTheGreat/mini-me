@@ -1,0 +1,42 @@
+{
+  "pass": 1,
+  "round": 1,
+  "title": "Remove every Right Shoulder.Transform write; joint C0 only",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "PickaxeSwing wrote Right Shoulder.Transform = CFrame.identity at swing start, in the render callback and on release. Master's rule allows joint C0 only, never Right Shoulder.Transform.",
+  "test_file": "scripts/test/test_pickaxe_pass1_round01.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass1_round01 scripts.test.test_r6_swing_c0 scripts.test.test_pickaxe_assets scripts.test.test_pickaxe_grip_swing scripts.test.test_pickaxe_motor_chain scripts.test.test_r6_audit_round10 scripts.test.test_r6_audit_round3",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass1/round-01/checks.log",
+    "captures/pickaxe-audit-pass1/round-01/evidence.json",
+    "captures/pickaxe-audit-pass1/round-01/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/shared/PickaxeSwing.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_assets.py",
+    "scripts/test/test_pickaxe_grip_swing.py",
+    "scripts/test/test_pickaxe_motor_chain.py",
+    "scripts/test/test_pickaxe_pass1_round01.py",
+    "scripts/test/test_r6_audit_round10.py",
+    "scripts/test/test_r6_audit_round3.py",
+    "scripts/test/test_r6_swing_c0.py"
+  ],
+  "test_count_mirror": 1783
+}

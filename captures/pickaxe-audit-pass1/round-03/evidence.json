@@ -1,0 +1,40 @@
+{
+  "pass": 1,
+  "round": 3,
+  "title": "Server seam strike refuses a bare hand before effects",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "PhysicalMining.strike treated a bare hand as a legal one-point cut (no juice/tier bonus). Master's rule says a bare hand does nothing without a pickaxe in hand, so the strike must refuse before cooldown, seam damage, cracks, dust or shard changes.",
+  "test_file": "scripts/test/test_pickaxe_pass1_round03.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass1_round03 scripts.test.test_bare_hands scripts.test.test_pickaxe_assets scripts.test.test_place_contract scripts.test.test_pickaxe_combo",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass1/round-03/checks.log",
+    "captures/pickaxe-audit-pass1/round-03/evidence.json",
+    "captures/pickaxe-audit-pass1/round-03/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "docs/PLACE-CONTRACT.md",
+    "projects/hidden-gems-beta/src/server/PhysicalMining.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_bare_hands.py",
+    "scripts/test/test_pickaxe_assets.py",
+    "scripts/test/test_pickaxe_pass1_round03.py",
+    "scripts/test/test_place_contract.py"
+  ],
+  "test_count_mirror": 1785
+}

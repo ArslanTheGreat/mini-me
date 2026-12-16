@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 1 ROUND 04
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass1_round04.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass1_round04  # before fix
+F
+======================================================================
+FAIL: test_creature_swing_refuses_bare_hand_before_counter_damage (scripts.test.test_pickaxe_pass1_round04.PickaxePass1Round04Test.test_creature_swing_refuses_bare_hand_before_counter_damage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass1_round04.py", line 18, in test_creature_swing_refuses_bare_hand_before_counter_damage
+    self.assertIn("if not pickaxeInHand(player) then", listener)
+AssertionError: 'if not pickaxeInHand(player) then' not found in 'swing.OnServerEvent:Connect(function(player, dir)\n\t\t\n\t\tplayer:SetAttribute("Mine_Swings", (player:GetAttribute("Mine_Swings") or 0) + 1)\n\t\t\n\t\t\n\t\t_ = dir\n\t\tlocal now = os.clock()\n\t\tif now - (swingAt[player] or -1) < 0.35 then return end\n\t\tswingAt[player] = now\n\t\tlocal hits = swingReach(player)\n\t\tlocal ch = player.Character\n\t\tlocal handPart = ch and (ch:FindFirstChild("Right Arm") or ch:FindFirstChild("HumanoidRootPart"))\n\t\tlocal spot = handPart and (handPart :: BasePart).Position or Vector3.new()\n\t\tlocal took = false\n\t\tfor _, i in ipairs(hits) do\n\t\t\thitCreature(i, SWING_DAMAGE, player, "swing")\n\t\t\ttook = true\n\t\tend\n\t\tif took then\n\t\t\tfor _, other in ipairs(Players:GetPlayers()) do\n\t\t\t\tif other ~= player then\n\t\t\t\t\t\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\t\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass1_round04 scripts.test.test_pickaxe_assets scripts.test.test_bare_hands  # after fix
+.............................................
+----------------------------------------------------------------------
+Ran 45 tests in 0.027s
+
+OK
+EXIT=0
