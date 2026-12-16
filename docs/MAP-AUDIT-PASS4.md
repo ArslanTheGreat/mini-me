@@ -1,10 +1,12 @@
 # MAP-AUDIT-20 pass 4 plan (2026-12-16)
 
-**Status: PARTLY STARTED; NO ROUND IS DONE.** Rounds 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 and 20 are fixed with tests
-only and wait on their Studio Play frames; the Save.flush BindToClose loose end is wired once from
-`VillageCavern.start()` through `Save.bindShutdown()` (tests only, needs Play proof); rounds 1, 2
-and 4 were skipped for now because they touch Boofy's read-only HUD files or need his FieldBag and
-Shop UI; all other rounds are `PLANNED`.
+**Status: CLOSED OUT; NO ROUND IS DONE.** 17 of 20 rounds (3, 5 to 20) are fixed with tests only
+and wait on their Studio Play frames; the Save.flush BindToClose loose end is wired once from
+`VillageCavern.start()` through `Save.bindShutdown()` (tests only, needs Play proof). Rounds 1 and
+2 were skipped because they still sit in Boofy's read-only files (`GuidanceHud`, `FieldBag`,
+`Shop` UI); round 4 was also kept on the earlier pass 4 skip list even though its files are not on
+the read-only list, so it stays open for pass 5. Proof is `TEST ONLY` for all 17 fixed rounds, with
+no real Play frame in this repo, and no round is marked done.
 No game code and none of Boofy's 13 read-only files (`HudLayout`, `HudButtons`, `HudClient`,
 `VillageSnipeHud`, `Shop`, `Outfitters`, `FieldBag`, `HudNotices`, `BagClient`, `Config`,
 `GuidanceHud`, `WalletHud`, `Boot`) will be edited by this side. Read-only files listed below are
@@ -51,3 +53,43 @@ Studio Play proof of a refused write surviving close.
   Play finding.
 - No round counts as done from a source read alone. Each round uses the proof named above; UI,
   timing and respawn rounds need the Studio Play frame as well as the code test.
+
+
+## Pass 4 close-out (2026-12-16 15:15 UTC)
+
+**Counts:** 20 rounds planned; 17 fixed (3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20); 3 skipped (1, 2, 4); 0 marked done; 17 `TEST ONLY`; 0 real Play frames. The loose end `Save.bindShutdown` is wired and also `TEST ONLY` (commit `eda7d5e`).
+
+**Skipped rounds:** Round 1 still sits in Boofy's read-only `GuidanceHud` and `FieldBag`. Round 2 still needs Boofy's read-only `FieldBag` and `Shop` UI. Round 4 was kept skipped by the earlier pass 4 skip list; `GearPanel` and `GirlCardsClient` are not on Boofy's read-only list, so this is an open fault for pass 5, not a fixed round.
+
+**PC chat Play frames still owed:** the PC chat still owes Play frames for rounds 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 and 18. Rounds 19 and 20 are also `TEST ONLY` with no frame in this repo and need Play frames too. No frame is invented here.
+
+| round | fault | fix | commit | proof |
+| --- | --- | --- | --- | --- |
+| 1 | 320 px guide prompts and FieldBag overlap; `GuidanceHud` builds 566 px panels off the right edge, FieldPanel/QuestPanel overlap by 78 px and none closes when FieldBag opens. | SKIPPED: still in Boofy's read-only `GuidanceHud` and `FieldBag`. | none | SKIPPED |
+| 2 | Bag full and sell flow absent: `MiningService.addCores` has no capacity cap and `CuttingHouse.cut` has no sell action. | SKIPPED: still needs Boofy's read-only `FieldBag` and `Shop` UI. | none | SKIPPED |
+| 3 | Respawn pickaxe hand-back waited 0.6 s then 0.2 s before equipping. | `ToolOwn.handBack` waits only a frame for the humanoid and Backpack, then syncs and equips at once, and stops if the character changes. | `1b6e849` | TEST ONLY |
+| 4 | Panel double-tap races outside Deep Well: GearPanel row FIT/EQUIP BEST/TAKE ALL OFF and GirlCards party swaps had no in-flight lock or revision guard. | SKIPPED: kept on the earlier pass 4 skip list; files are not in Boofy's read-only list, so still open for pass 5. | none | SKIPPED |
+| 5 | Opening FieldBag while talking left the talk box and its saved-WalkSpeed freeze active under the bag. | `TalkBox` checks `_G.HG_bagOpen` and the FieldBag ScreenGui, closes the box and catcher, clears prompt text and gives the saved walk speed back. | `361186b` | TEST ONLY |
+| 6 | Deep Well paid pulls had no server-side per-player busy lock or cooldown. | `DeepWell` adds `PULL_COOLDOWN = 0.5`, busy and nextPullAt tables, and one `paidPull` wrapper for pull and pullMany. | `6c222d5` | TEST ONLY |
+| 7 | Duplicate-pull refund was overwritten by `push` and never reached the Wallet. | The duplicate branch credits `Wallet.add` once and stops writing `p.dust` directly; `push` mirrors the Wallet balance. | `c67beab` | TEST ONLY |
+| 8 | Failed Deep Well load left `blank()` in profiles and saved blank data over the record. | `DeepWell` marks the player unsafe on a failed or non-table load, skips saves while unsafe, and clears the mark on PlayerRemoving. | `72e7ead` | TEST ONLY |
+| 9 | Shutdown flush only printed pending keys and never retried refused saves before close. | `Save.flush` retries and awaits every pending snapshot through one revision-guarded helper and keeps pending values if the store still refuses. | `0d4d833` | TEST ONLY |
+| 10 | Carried heavy core vanished on death or respawn without reward or drop. | `SeamRush` banks the core once through `bankHeld` on Humanoid.Died, on a character change in the carry loop, or at the shop. | `6c8b834` | TEST ONLY |
+| 11 | Girl gear was never saved; inventory and outfits lived only in module tables and cleared on leave. | `GirlGear` writes plain `profile.gear` inventory and outfits on changes and PlayerRemoving and loads them on join. | `f0830e7` | TEST ONLY |
+| 12 | Daily task counts and paid flags were lost on rejoin. | `Guidance` stashes the profile when daily counts change, when payDaily marks a slot paid, and when publishDaily resets a window. | `66228cc` | TEST ONLY |
+| 13 | Full-screen collection page and reveal stayed open on respawn. | `GirlCardsClient` hides the collection page and calls `endReveal()` at the top of CharacterAdded before the 0.6 s wait. | `63ac412` | TEST ONLY |
+| 14 | A delayed CharacterAdded bound the old dead rig after a fast respawn. | `PickaxeJuiceClient` checks `player.Character == character` in watchCharacter and in the delayed CharacterAdded handler. | `0c3cd18` | TEST ONLY |
+| 15 | Reveal card and bulk summary overlapped during a quick PULL x1 then PULL x10. | `DeepWellClient` hides the summary and old reveal when a pull starts, closes the summary before a single reveal, and closes the reveal before a bulk summary through `hideReveal()`. | `2254572` | TEST ONLY |
+| 16 | GearPanel and Deep Well could stay open together. | GearPanel listens to `DeepWellOpen`, the K key opens through `GearOpen`, and DeepWellClient closes itself on `GearOpen` and fires `DeepWellOpen` before showing. | `2b44112` | TEST ONLY |
+| 17 | A second Ready event had its toast faded and hidden early by the first event's 4 s fade loop. | `DeepWellClient` gives each Ready event a `readyToken` and checks it before the delayed fade, on each fade step and before hiding. | `4e98968` | TEST ONLY |
+| 18 | A second rare-drop banner arrived inside the first window and was hidden early. | `PickaxeJuiceClient` queues banners with `bannerQueue` and `bannerBusy`; the next banner starts only after the first hides. | `b03dcea` | TEST ONLY |
+| 19 | 320 px RushHud lines clipped after a missing or replaced camera because width fell back to 1280 and only the load-time camera was tracked. | `RushHud` falls back to 320 px and rebinds its ViewportSize listener on CurrentCamera changes, running layout at load and on each change. | `d5b3f4f` | TEST ONLY |
+| 20 | GearPanel status wrapped into its bottom buttons at 320 px. | `GearPanel` gives status a 54 px top-aligned truncated box at y 330 and moves both bottom buttons to y 392 in a 456 px panel. | `d393dcf` | TEST ONLY |
+
+### Five worst faults for pass 5
+
+1. **Round 1 guide prompts and FieldBag overlap at 320 px** (`GuidanceHud`, `FieldBag`; Boofy read-only): 566 px panels run off the edge, FieldPanel and QuestPanel overlap, and none closes when FieldBag opens.
+2. **Round 2 bag full and sell flow absent** (`MiningService`, `CuttingHouse`; Boofy read-only `FieldBag` and `Shop` UI): `addCores` has no capacity cap and `cut` has no sell action.
+3. **Round 4 panel double-tap races outside Deep Well** (`GearPanel`, `GirlCardsClient`): row FIT/EQUIP BEST/TAKE ALL OFF and party swaps have no in-flight lock or revision guard, so a late reply can overwrite newer state or spend twice.
+4. **`Save.leave` is never connected to `Players.PlayerRemoving`**: a normal player leave never triggers the immediate save path; `Save.leave` exists but no server script calls it outside `Save.flush`.
+5. **Landing rules are not wired**: `Landing.start` and `Landing.client` exist in `shared/Landing.luau` but no server or client script calls them, so landing tiers, fall damage and health flash never run.

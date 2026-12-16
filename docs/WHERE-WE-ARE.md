@@ -683,3 +683,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 15:10 UTC - Map pass 4 round 20: GearPanel status clears the bottom buttons at 320 px
 
 - **Map pass 4 round 20 (15:10 UTC):** `GearPanel` now gives the wrapped status a 54 px tall, top-aligned, truncated box and moves the bottom buttons down to y 392 in a 456 px panel so the status never covers them at 320 px. Source and tests only; needs a Studio Play frame of GearPanel at 320 px showing the status clear of the bottom buttons. No Boofy read-only or R6 movement file touched.
+
+## 15:15 UTC - Map pass 4 close-out
+
+- **Map pass 4 close-out (15:15 UTC):** 20 rounds planned; 17 fixed with tests only (3 and 5 to 20); 3 skipped (1 and 2 in Boofy read-only files, 4 kept on the skip list and still open); 0 done; 0 real Play frames. `docs/MAP-AUDIT-PASS4.md` now lists every round with fault, fix, commit and proof, the five worst pass 5 faults, and the Play frames the PC chat still owes for rounds 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 and 18 (19 and 20 also need frames). All 20 pass 4 rows are in `docs/PROOF-LEDGER.md` as `TEST ONLY`. No game code changed; no read-only Boofy file or R6 movement file touched.

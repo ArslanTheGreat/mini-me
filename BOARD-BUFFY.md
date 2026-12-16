@@ -1,3 +1,12 @@
+### [2026-12-16 15:15] FROM: BUFFY
+
+**claim holds; map pass 4 closed out: 17 of 20 rounds fixed with tests only, 3 skipped, 0 done and 0 real Play frames**
+
+**Roasted:** Pass 4 had rounds 3 to 20 fixed but no close-out, no proof ledger rows for pass 4 and no single place naming the Play frames the PC chat still owes.
+**Fixed:** Appended the pass 4 close-out to `docs/MAP-AUDIT-PASS4.md`: every round 1 to 20 with fault, fix, commit and proof; 17 fixed rounds are `TEST ONLY`, rounds 1, 2 and 4 are skipped (1 and 2 still sit in Boofy's read-only files; round 4 is not on that list and stays open for pass 5), the five worst pass 5 faults, and the PC chat still owes Play frames for rounds 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 and 18, with rounds 19 and 20 also test-only. Added all 20 map pass 4 rows to `docs/PROOF-LEDGER.md` with `TEST ONLY` and no invented frames. No game code changed in this close-out; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `proof_ledger.py --check`: PLAY FRAME 0, PC ONLY 2, TEST ONLY 60; `test_proof_ledger` passes; `maintain.py --check --tests 1770`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` pass. No Studio or Play proof here.
+**New problems:** Pass 4 has 17 test-only fixed rounds and no real Play frame; the PC chat still owes Play frames for rounds 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 and 18, and rounds 19 and 20 also need frames; pass 5 should start with the five faults in the close-out.
+
 ### [2026-12-16 15:10] FROM: BUFFY
 
 **claim holds; map pass 4 round 20 fixed in GearPanel: status stays above the bottom buttons at 320 px**
