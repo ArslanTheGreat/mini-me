@@ -29,6 +29,7 @@ player.CameraMaxZoomDistance = 12
 
 local PickaxeSwing = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeSwing"))
 local PickaxeTiers = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("PickaxeTiers"))
+local Pickaxe = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Pickaxe"))
 
 local TARGET_STUDS = PickaxeTiers.TARGET_STUDS
 
@@ -69,28 +70,19 @@ local function studs(size: Vector3): string
 	return string.format("%.2f x %.2f x %.2f", size.X, size.Y, size.Z)
 end
 
--- 1. Size by measurement, never by a guess: read the loaded Handle, then set Size so the longest axis is
--- TARGET_STUDS. Every axis takes the same factor, so the mesh is scaled evenly. (Pass 142: MeshPart has no
--- ScaleTo in this engine version - it answered "ScaleTo is not a valid member of MeshPart" - so Size does it.)
+-- 1. Size by measurement, never by a guess: Shared/Pickaxe.fit reads the loaded Handle, scales it so the
+-- longest axis is TARGET_STUDS, and refreshes GripC0/GripC1 and any live HGGrip. This client only logs it once.
 local fitDone = setmetatable({}, { __mode = "k" })
 
 local function fit(tool)
-	local handle = tool and tool:FindFirstChild("Handle")
-	if not handle or not handle:IsA("BasePart") then
+	local after = Pickaxe.fit(tool)
+	if not after then
 		return nil
 	end
-	local before = handle.Size
-	local longest = math.max(before.X, before.Y, before.Z)
-	local factor = 1
-	if longest > 0 and math.abs(longest - TARGET_STUDS) > 0.05 then
-		factor = TARGET_STUDS / longest
-		handle.Size = before * factor
-	end
-	local after = handle.Size
 	if not fitDone[tool] then
 		fitDone[tool] = true
-		print(string.format("[Pick] %s measured %s studs, longest %.2f, scale x%.2f -> %s studs (target %.2f)",
-			tool.Name, studs(before), longest, factor, studs(after), TARGET_STUDS))
+		print(string.format("[Pick] %s fitted %s studs, longest %.2f (target %.2f)",
+			tool.Name, studs(after), math.max(after.X, after.Y, after.Z), TARGET_STUDS))
 	end
 	return math.max(after.X, after.Y, after.Z)
 end
