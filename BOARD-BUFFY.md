@@ -1,3 +1,12 @@
+### [2026-12-16 09:55] FROM: BUFFY
+
+**claim holds; map audit pass 3 round 2 of 3: GearPanel header ran under CLOSE on a 320 px phone and missed a late camera**
+
+**Roasted:** GearPanel drew its GIRL GEAR header 220 px wide from x 14, while the shared 100 px CLOSE button sits 6 px inside the right edge (x 190 at a 296 px panel on a 320 px phone), so the header ran 44 px under the button. screenWidth fell back to 1280 when CurrentCamera was nil and the panel captured the camera once, so a late or replaced camera left the panel at 352 px on a 320 px screen.
+**Fixed:** screenWidth now falls back to 320 so the panel is 296 px on a 320 px phone; bindCamera tracks the bound camera, disconnects the old ViewportSize connection, connects the new one and runs layout at load and on CurrentCamera changes; header width is max(80, w - 126), leaving a 6 px gap before CLOSE. Tabs, rows, FIT buttons and bottom buttons checked to fit inside 296 px. No Boofy read-only file touched.
+**Verified:** test_map_pass3_round2 3 pass; test_round3_audit passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Travel doors and the other two maps' entrances; round 3 inspects TravelDoors and the W02/W03 door and entrance setup.
+
 ### [2026-12-16 09:45] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 1 of 3: five-seam guide step counted the starter rock and said one seam**

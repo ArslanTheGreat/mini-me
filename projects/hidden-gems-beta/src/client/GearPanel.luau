@@ -47,7 +47,8 @@ end
 
 local function screenWidth(): number
 	local camera = workspace.CurrentCamera
-	return camera and camera.ViewportSize.X or 1280
+	-- A missing camera early in load must not assume a 1280 screen: a 320 phone then gets a 296 px panel.
+	return camera and camera.ViewportSize.X or 320
 end
 local function panelWidth(): number
 	return math.min(352, math.max(240, screenWidth() - 24))
@@ -187,6 +188,8 @@ local function layout()
 	local inner = w - 24
 	panel.Size = UDim2.fromOffset(w, 410)
 	panel.Position = UDim2.new(1, -rightOffset(), 0.52, 0)
+	-- The 100 px close button sits 6 px inside the right edge; keep a 6 px gap so the header never runs under it.
+	header.Size = UDim2.fromOffset(math.max(80, w - 126), 26)
 	tabRow.Size = UDim2.fromOffset(inner, 44)
 	for _, b in pairs(tabs) do
 		b.Size = UDim2.fromOffset(math.floor((inner - 12) / 3), 44)
@@ -206,11 +209,27 @@ local function layout()
 	takeOff.Size = UDim2.fromOffset(bw, 44)
 	takeOff.Position = UDim2.fromOffset(12 + bw + 6, 354)
 end
-layout()
-local camera = workspace.CurrentCamera
-if camera then
-	camera:GetPropertyChangedSignal("ViewportSize"):Connect(layout)
+local boundCamera = nil
+local hasBound = false
+local viewportConnection = nil
+local function bindCamera()
+	local camera = workspace.CurrentCamera
+	if hasBound and camera == boundCamera then
+		return
+	end
+	hasBound = true
+	if viewportConnection then
+		viewportConnection:Disconnect()
+		viewportConnection = nil
+	end
+	boundCamera = camera
+	if camera then
+		viewportConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(layout)
+	end
+	layout()
 end
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
+bindCamera()
 
 local function rowFor(girl, index)
 	return girl and girl.sockets and girl.sockets[index]

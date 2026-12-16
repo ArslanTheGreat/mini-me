@@ -475,3 +475,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Fixed:** Guidance now keeps stepBreaks, resets it to 0 when the chain enters five_seams, increments it only while five_seams is the current step, and haveOf reads stepBreaks for that step. The line reads 'Break five real seams with it.' The first rock and first reward 250 Shards + 20 Glimmer are unchanged. No Boofy read-only file touched.
 - **Verified:** test_map_pass3_round1 3 pass; test_first_minute_guide 5 pass; test_first_two_minutes_audit 7 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 - **New problems:** Shops and the bag on a 320 px phone width; round 2 inspects ShopClient/FieldBag/BagClient layout and read-only HUD constraints.
+
+
+## 09:55 UTC - Map pass 3 round 2 of 3
+
+- **Roasted:** GearPanel drew its GIRL GEAR header 220 px wide from x 14, while the shared 100 px CLOSE button sits 6 px inside the right edge (x 190 at a 296 px panel on a 320 px phone), so the header ran 44 px under the button. screenWidth fell back to 1280 when CurrentCamera was nil and the panel captured the camera once, so a late or replaced camera left the panel at 352 px on a 320 px screen.
+- **Fixed:** screenWidth now falls back to 320 so the panel is 296 px on a 320 px phone; bindCamera tracks the bound camera, disconnects the old ViewportSize connection, connects the new one and runs layout at load and on CurrentCamera changes; header width is max(80, w - 126), leaving a 6 px gap before CLOSE. Tabs, rows, FIT buttons and bottom buttons checked to fit inside 296 px. No Boofy read-only file touched.
+- **Verified:** test_map_pass3_round2 3 pass; test_round3_audit passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+- **New problems:** Travel doors and the other two maps' entrances; round 3 inspects TravelDoors and the W02/W03 door and entrance setup.
