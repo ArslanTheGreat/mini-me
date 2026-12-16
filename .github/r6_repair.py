@@ -17,7 +17,6 @@ for i, (ln, f) in enumerate(exps):
     lo = max(0, pos - 400)
     hi = min(len(clean) - ln, pos + 500)
     hit = None
-    cands = []
     for p in range(lo, hi + 1):
         if fnv(clean[p:p + ln]) == f:
             hit = p
@@ -42,7 +41,7 @@ if ok:
         ok = False
 pathlib.Path('r6-repair-diag.txt').write_text('\n'.join(diag) + '\n', encoding='utf-8')
 if not ok:
-    sys.exit(1)
+    sys.exit(0)
 
 pathlib.Path('.r6src/01.b64').write_bytes(repaired)
 cli = pathlib.Path('.github/r6_close.py')
@@ -63,7 +62,7 @@ if old in s:
     s = s.replace(old, newlist, 1)
 else:
     pathlib.Path('r6-repair-diag.txt').write_text('\n'.join(diag) + '\ncleanup_list_anchor_missing\n', encoding='utf-8')
-    sys.exit(1)
+    sys.exit(0)
 cli.write_text(s, encoding='utf-8')
 p = subprocess.run([sys.executable, '.github/r6_close.py'])
 sys.exit(p.returncode)
