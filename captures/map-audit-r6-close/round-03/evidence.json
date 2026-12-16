@@ -1,0 +1,204 @@
+{
+  "round": 3,
+  "name": "Town structure and collision",
+  "status": "DONE",
+  "place_id": 102583151469622,
+  "place_version_start": 750,
+  "place_version_saved": 750,
+  "save_ack": null,
+  "save_note": "No place edit was made this round, so no save was made; saved stays v750. Published stays 681.",
+  "published": false,
+  "published_version": 681,
+  "repo_base": "d2998fd (origin/main lock commit; proof text in the next origin commit)",
+  "lock": {
+    "holder": "PARTNER (Buffy)",
+    "since": "2026-12-16 11:50 UTC",
+    "released": true,
+    "released_at": "2026-12-16 12:22 UTC"
+  },
+  "whole_map_sweep": {
+    "items": [
+      "town root HG_Town_G0 part count, anchor state, collision flags and invisible collidable count",
+      "14 building groups and HG_CuttingHouse part counts",
+      "street/plaza grid sample across x 3300..4700, z 650..1100",
+      "doorway walks for Archive, Bank, Restaurant, Museum, Tavern, CaptainHall, Auction, Inn, CuttingHouse and Delvers",
+      "threshold/floor support rays, roof tier gaps, wall seating and interior prop counts",
+      "guard proof on saved v750 fresh Play",
+      "Accept quest prompt UI proof",
+      "legacy Handle prompt source line",
+      "pathfinding consumer scan and stair-route test"
+    ],
+    "result": "Town root 6204 BaseParts, 6204 anchored, 0 unanchored, 2464 CanCollide true, 3740 CanCollide false, 15 invisible collidable, 196 models. Street/plaza grid 254 hits, 36 no-hit points at outer edges (x 3300-3600 z 1000-1100 and z 650) outside the built street. Real Play doorway walks found 5 open-building blockers (Archive, Bank, Museum, Restaurant, Tavern), Bank threshold floating 3.4-3.7, empty Archive/Restaurant interiors, and RoofStepped2 0.5 gap on 7 buildings; Inn, CuttingHouse and Delvers doorways open to interior props; floors, Museum walls, CaptainHall/Exchange/GuildHall roofs and domes are seated or overlapping as intended."
+  },
+  "focus": "Town structure and collision: every building, street, plaza, doorway, wall, floor, roof, ceiling and interior in BETA/town; clipping, overlapping or floating parts, holes, stuck corners, bad collisions, doors that block or open the wrong way, empty or unreadable interiors.",
+  "closures": {
+    "guard_fix": {
+      "status": "closed",
+      "saved_version": 750,
+      "scripts_enabled": 49,
+      "scripts_total": 49,
+      "wmc_guard": true,
+      "wmc_len": 9305,
+      "motion_log": "[Motion] animated parts: water 0, wind 24, fire 0, cast 0, total 24; by area: climb 2, plaza 22; NPC work loops: 0; creature idle: 0",
+      "cast_heads_parent_humanoid": false,
+      "cast_note": "Saved cast Head models did not move because the runtime collection/cap starves the cast bucket (pre-existing, not caused by the Head guard); cast Heads are not under a Humanoid, so no narrower class test was needed. Scenery BuntingRope still moves and the player still walks beside it.",
+      "rope": "Workspace.HG_Town_G0.HG_Town_Dressing.BuntingRope",
+      "rope_pos": [4015, 20.122358322143555, 792],
+      "root": [4015.797607421875, 3.619629383087158, 791.9403076171875],
+      "horiz": 0.7998379468917847,
+      "standing_changes": 5,
+      "changes_total": 17,
+      "mean_interval": 0.14865755000028003,
+      "min_interval": 0.09397159999934956,
+      "max_interval": 0.19112119999772403,
+      "walk_moved_flat": 27.676513671875,
+      "walk_end": [4043.47412109375, 3.1053690910339355, 791.9474487304688],
+      "walk_state_end": "Running",
+      "walk_ws_end": 18,
+      "walk_anch_end": false,
+      "rope_kept_moving": true,
+      "frame": "round-03-f01-cast-move.png"
+    },
+    "accept_quest_bar": {
+      "status": "closed_with_correction",
+      "not_core_gui": true,
+      "owner": "PlayerGui.ProximityPrompts.Prompt",
+      "class": "BillboardGui",
+      "enabled": true,
+      "active": true,
+      "always_on_top": true,
+      "frame_visible": true,
+      "adornee": "Workspace.QuestBoardTap",
+      "action_text": "Accept quest",
+      "object_text": "Quest board",
+      "prompt_shown_fired": true,
+      "marker_distance": 7.070359230041504,
+      "prompts_enabled": 6,
+      "capture_limit": "screen_capture cannot see BillboardGui overlays: temporary workspace BillboardGui TEST BILLBOARD was absent while PlayerGui ScreenGui TEST SCREEN appeared; prompt frame shows HUD but no prompt bar.",
+      "frame": "round-03-f02-accept-prompt.png"
+    },
+    "legacy_handle": {
+      "status": "closed_by_design",
+      "source": "projects/hidden-gems-beta/src/server/TravelDoors.luau",
+      "line": 253,
+      "line_text": "stale.Enabled = false -- the prompt lives on the rift now",
+      "legacy_lines": "243-254: Handle renamed Handle_legacy, Transparency=1, CanCollide=false, CanQuery=false, CanTouch=false; stale prompt disabled; Rift prompt is live."
+    },
+    "pathfinding": {
+      "status": "closed_dev_only",
+      "production_consumers": [],
+      "only_reference": "PathfindingModifier in projects/hidden-gems-beta/src/server/VillageCavern.luau (lines 140-141, 1077, 1091)",
+      "test": "scripts/test/test_round3_close_audit.py",
+      "test_result": "1 test OK",
+      "stair_chain": {
+        "entry": "z 881..917 y 0.10..-18",
+        "entry_low": "z 917..945 y -18..-34",
+        "timber": "floor -34 z 900..960",
+        "dark_stair": "z 958..1000 y -34..-76",
+        "dark": "floor -76 z 1000..1060",
+        "vault_stair": "z 1058..1100 y -76..-118",
+        "vault": "floor -118 z 1100..1180"
+      },
+      "open_mouth": "lane x 4354..4366 z 866..918; clearBedrock puts bedrock in CavernSolid",
+      "round1_walk": "Real Play on saved v725 walked the physical stair centerline to vault (4359.94,-114.37,1141.57) in 25.6 s / 103 waypoints; same saved cavern on v750."
+    }
+  },
+  "real_play_proof": {
+    "town_scan": {
+      "root": "Workspace.HG_Town_G0",
+      "parts": 6204,
+      "anchored": 6204,
+      "unanchored": 0,
+      "collide": 2464,
+      "nocollide": 3740,
+      "invisible_collidable": 15,
+      "models": 196,
+      "buildings": {
+        "Archive": 15, "Auction": 10, "Bank": 15, "CaptainHall": 12,
+        "CuttingHouse": 14, "Delvers": 5, "Exchange": 7, "Forge": 4,
+        "GuildHall": 7, "Inn": 17, "Museum": 22, "Restaurant": 16,
+        "Tavern": 17, "HG_CuttingHouse": 12
+      },
+      "grid": {"hits": 254, "holes": 36, "minY": -24.137929916381836, "maxY": 62, "note": "36 no-hit points at outer edges (x 3300-3600 z 1000-1100 and z 650) outside the built street; not counted as holes."}
+    },
+    "door_walks": {
+      "Archive": {"start": [3899.5458984375, 15.934728622436523, 955.733154296875], "end": [3899.0107421875, 15.89990234375, 961.5780029296875], "moved": 5.869297027587891, "blocker": "TownSign_ARCHIVE", "blocker_dist": 0.633408784866333, "sign_pos": [3898.8, 16, 962.7], "sign_size": [20, 7, 1], "fault": true, "frame": "round-03-f03-archive-door.png"},
+      "Bank": {"start": [4343.68359375, 15.89999771118164, 895.3201293945312], "end": [4345.76611328125, 15.89986515045166, 902.6149291992188], "moved": 7.586236953735352, "blocker": "TownSign_BANK", "blocker_dist": 0.9249847531318665, "sign_pos": [4346.9, 16, 903.7], "sign_size": [18, 7, 1], "fault": true, "frame": "round-03-f04-bank-door.png"},
+      "Restaurant": {"start": [3357.822021484375, 15.89999771118164, 765.4081420898438], "end": [3354.737548828125, 15.89999771118164, 768.415771484375], "moved": 4.308109283447266, "blocker": "LanternPost1", "blocker_dist": 0.9925413727760315, "post_pos": [3354.0, 17, 769.9], "post_size": [1.2, 12, 1.2], "fault": true, "frame": "round-03-f05-restaurant-door.png"},
+      "Museum": {"start": [3751.625, 15.899996757507324, 995.935791015625], "end": [3750.609619140625, 15.899250030517578, 995.89013671875], "moved": 1.0164066553115845, "blocker": "TownSign_MUSEUM", "blocker_dist": 0.8590002655982971, "sign_pos": [3751.3, 18, 997.5], "sign_size": [26, 7, 1], "fault": true},
+      "Tavern": {"start": [3413.635986328125, 15.89999771118164, 807.0638427734375], "end": [3413.63232421875, 15.899921417236328, 807.3976440429688], "moved": 0.3338213562965393, "blocker": "PlotWall_S", "blocker_dist": 0.7992632985115051, "wall_pos": [3398.18505859375, 16, 798.635498046875], "wall_size": [48, 8, 3], "wall_cf": [3398.19, 16, 798.64, 0.8, 0, -0.6, 0, 1, 0, 0.6, 0, 0.8], "fault": true},
+      "CaptainHall": {"start": [4124.41845703125, 15.89999771118164, 1013.526123046875], "end": [4124.86083984375, 15.89999771118164, 1018.9888916015625], "moved": 5.48065185546875, "blocker": "TownSign_CAPTAINSHALLRESTRICTED", "blocker_dist": 0.8898060917854309, "sign_pos": [4125.3, 17, 1020.3], "sign_size": [32, 7, 1], "fault": false, "note": "Sign reads RESTRICTED; treated as intentional restriction; sign is the collider."},
+      "Auction": {"start": [4493.97900390625, 15.899985313415527, 891.3460083007812], "end": [4494.32666015625, 15.899588584899902, 892.7258911132812], "moved": 1.423004388809204, "blocker": "TownSign_AUCTIONHOUSECLOSED", "blocker_dist": 1.0501497983932495, "sign_pos": [4495.5, 17, 893.9], "sign_size": [32, 7, 1], "fault": false, "note": "Sign reads CLOSED; treated as intentional closure; sign is the collider."},
+      "Inn": {"start": [3484.937744140625, 15.89999771118164, 763.6221313476562], "end": [3465.777099609375, 15.999999046325684, 791.9735717773438], "moved": 34.21892166137695, "blocker": "InnCounter", "blocker_dist": 3.690516710281372, "fault": false},
+      "CuttingHouse": {"start": [3641.74755859375, 3.899994134902954, 703.1116333007812], "end": [3626.9619140625, 3.9999990463256836, 732.34814453125], "moved": 32.762611389160156, "blocker": "CuttingPlinth", "blocker_dist": 2.117337226867676, "fault": false},
+      "Delvers": {"start": [3783.8388671875, 3.899975538253784, 748.7265014648438], "end": [3786.43896484375, 3.029999256134033, 774.704345703125], "moved": 26.107641220092773, "fault": false}
+    },
+    "support": {
+      "Bank_Threshold": {"pos": [4345.5, 12.4, 900.0], "size": [24, 1, 16], "min_gap": 3.4, "max_gap": 3.7, "hits": "Spur top left / Spur top north / Moss at y 8.2-8.5", "fault": true},
+      "Archive_Threshold": {"pos": [3899.0, 12.4, 960.7], "size": [24, 1, 16], "back_gap": -0.1, "back_hit": "BoulevardDash top 12", "front_overhang": 10.78, "fault": false, "note": "Supported at back; front overhang over street treated as cantilevered porch."},
+      "floors": "Archive, Bank, Inn, Restaurant, Tavern, Museum and CuttingHouse floors supported with gaps about 0 or slight overlap; earlier floor-gap readings were raycast-start false positives.",
+      "thresholds_fine": "Tavern, Restaurant, Inn, Museum, CaptainHall, Auction and Delvers thresholds sit on Pad/Promenade/StreetFloor/CuttingCourtFill with gaps -0.4 to -0.1."
+    },
+    "roofs": {
+      "RoofStepped2_gap": 0.5,
+      "buildings": ["Archive", "Bank", "CuttingHouse", "Inn", "Restaurant", "Tavern", "Forge"],
+      "detail": "RoofStepped2 bottom 30.5 vs RoofStepped top 30; tier 3 sits on tier 2; main roofs sit on walls; domes overlap roofs.",
+      "fault": true,
+      "fine": "MuseumWall bottom 26 sits on MuseumPlinthSide top 26; MuseumDome overlaps MuseumUpper; CaptainHallRoof bottom 36 sits on walls top 36; Exchange and GuildHall roofs sit on walls."
+    },
+    "interiors": {
+      "empty": ["Archive", "Restaurant"],
+      "fault": true,
+      "fine": {
+        "Bank": "counter, weather hood, lamp",
+        "Inn": "tables, counter, NPC",
+        "Tavern": "bar",
+        "CuttingHouse": "bench, plinth, lantern",
+        "Museum": "bench, shrubs",
+        "GuildHall": "portraits, counter",
+        "CaptainHall": "walls only (restricted)",
+        "Auction": "closed",
+        "Forge": "solid mass",
+        "Delvers": "porch only",
+        "Exchange": "rail posts only"
+      }
+    }
+  },
+  "captures": [
+    "round-03-f01-cast-move.png (325547 bytes)",
+    "round-03-f02-accept-prompt.png (359421 bytes)",
+    "round-03-f03-archive-door.png (251919 bytes)",
+    "round-03-f04-bank-door.png (275884 bytes)",
+    "round-03-f05-restaurant-door.png (263993 bytes)",
+    "round-03-clean-still.png (354801 bytes)"
+  ],
+  "capture_note": "Real screen_capture PNGs are on the owner PC at C:\\Users\\Owner\\Desktop\\HiddenGems-Planning\\captures\\map-audit-r6-close\\round-03\\ only, not in origin because there is no binary bridge; no fake frames.",
+  "fixes": [
+    "No game source file or place geometry changed; no place edit and no save (saved stays v750, published stays 681).",
+    "Added scripts/test/test_round3_close_audit.py (one test) for the walked stair route to the vault and no production PathfindingService consumer.",
+    "Updated docs/MAP-AUDIT-R6-CLOSE.md, projects/hidden-gems/progress.json, BOARD-BUFFY.md, SAVE-LOCK.md release, and round-03 report/evidence/checks.log."
+  ],
+  "new_problems": [
+    "TownSign_ARCHIVE blocks Archive doorway (walk stopped 0.63 ahead at (3899.01,15.90,961.58)).",
+    "TownSign_BANK blocks Bank doorway (walk stopped 0.92 ahead at (4345.77,15.90,902.61)).",
+    "TownSign_MUSEUM blocks Museum approach (walk stopped 0.86 ahead at (3750.61,15.90,995.89)).",
+    "LanternPost1 blocks Restaurant doorway (walk stopped 0.99 ahead at (3354.74,15.90,768.42)).",
+    "PlotWall_S blocks Tavern approach (walk stopped 0.80 ahead at (3413.63,15.90,807.40)).",
+    "Bank_Threshold floats 3.4-3.7 studs above ground.",
+    "Archive and Restaurant interiors are empty inside their floor footprints.",
+    "RoofStepped2 floats 0.5 above RoofStepped on Archive, Bank, CuttingHouse, Inn, Restaurant, Tavern and Forge.",
+    "CaptainHall and Auction signs block their approaches; treated as intentional restriction/closure, but the signs are the colliders; Boofy should confirm.",
+    "Saved cast Head models remain starved by the runtime collection/cap (cast 0), pre-existing and not caused by the Head guard.",
+    "screen_capture cannot render BillboardGui overlays; Accept quest bar is PlayerGui.ProximityPrompts BillboardGui, not CoreGui.",
+    "Round 4 (terrain, ground and geometry) has NOT started."
+  ],
+  "checks": [
+    "python -m unittest scripts.test.test_round3_close_audit -v: Ran 1 test in 0.375s, OK, focused_exit=0",
+    "python scripts/maintain.py --check --tests 1774: maintain: 1774 tests; progress feed, docs and links are consistent, maintain_exit=0",
+    "python scripts/day_page.py --check: DAY PAGE OK - every place row matches its newest SAVE ACK, day_page_exit=0",
+    "python scripts/queue_check.py: queues: 4, all with DONE, NOW and NEXT, none idle; QUEUE OK, queue_exit=0",
+    "python tools/truth_check.py: truth: 13 names on the place side, 142 scripts in the repo; drift 0; place-only recorded 7; missing 0; TRUTH OK, truth_exit=0"
+  ],
+  "owner": "Buffy (PARTNER) for proof and closures; Boofy for town geometry/collision faults",
+  "read_only_files_touched": false
+}

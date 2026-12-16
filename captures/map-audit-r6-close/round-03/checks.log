@@ -1,0 +1,36 @@
+Round 3 checks (BETA place 102583151469622, base d2998fd)
+- Place: BETA 102583151469622, saved v750 start, saved v750 end (no place edit, no save), published stays 681. Lock PARTNER (Buffy) 11:50 UTC, released 12:22 UTC.
+- Real Play on saved v750 fresh Play (49/49 runtime LocalScripts enabled; WorldMotionClient guard true, source length 9305):
+  - Guard proof: cast Heads not under Humanoid (parentHumanoid=false); live log [Motion] animated parts: water 0, wind 24, fire 0, cast 0, total 24; by area: climb 2, plaza 22; NPC work loops: 0; creature idle: 0 (cast bucket starved by pre-existing collection/cap). Scenery BuntingRope at (4015,20.122,792) changed 17 times; standing 0.8 s had 5 changes, mean interval 0.1487 s (min 0.094, max 0.191); player root (4015.798,3.620,791.940), horizontal distance 0.800; walked flat 27.6765 studs to (4043.474,3.105,791.947), end Running/WalkSpeed 18/unanchored; rope kept moving during walk. Frame round-03-f01-cast-move.png (325547 bytes).
+  - Accept quest prompt: marker distance 7.07; six Accept quest prompts Enabled=true; PlayerGui.ProximityPrompts.Prompt is a BillboardGui (AlwaysOnTop=true, Enabled=true, Active=true, Frame.Visible=true, Adornee=Workspace.QuestBoardTap, ActionText="Accept quest", ObjectText="Quest board"); ProximityPromptService.PromptShown fired. screen_capture cannot see BillboardGui overlays: temporary workspace BillboardGui TEST BILLBOARD absent while PlayerGui ScreenGui TEST SCREEN appeared. Frame round-03-f02-accept-prompt.png (359421 bytes) shows HUD, no prompt bar.
+  - Legacy Handle: TravelDoors.luau:253 stale.Enabled = false -- the prompt lives on the rift now; Handle_legacy invisible/non-colliding lines 243-254.
+  - Pathfinding: no PathfindingService/ComputeAsync/CreatePath in src; only PathfindingModifier in VillageCavern.luau (lines 140-141, 1077, 1091).
+  - Town scan: HG_Town_G0 6204 BaseParts, 6204 anchored, 0 unanchored, 2464 CanCollide true, 3740 false, 15 invisible collidable, 196 models. Street/plaza grid 254 hits, 36 no-hit at outer edges (x 3300-3600 z 1000-1100 and z 650).
+  - Doorway walks: Archive start (3899.55,15.93,955.73) -> end (3899.01,15.90,961.58), moved 5.87, blocker TownSign_ARCHIVE 0.63 ahead (frame round-03-f03-archive-door.png 251919 bytes); Bank start (4343.68,15.90,895.32) -> end (4345.77,15.90,902.61), moved 7.59, blocker TownSign_BANK 0.92 ahead (frame round-03-f04-bank-door.png 275884 bytes); Restaurant start (3357.82,15.90,765.41) -> end (3354.74,15.90,768.42), moved 4.31, blocker LanternPost1 0.99 ahead (frame round-03-f05-restaurant-door.png 263993 bytes); Museum start (3751.63,15.90,995.94) -> end (3750.61,15.90,995.89), moved 1.02, blocker TownSign_MUSEUM 0.86 ahead; Tavern start (3413.64,15.90,807.06) -> end (3413.63,15.90,807.40), moved 0.33, blocker PlotWall_S 0.80 ahead; CaptainHall moved 5.48, blocker TownSign_CAPTAINSHALLRESTRICTED 0.89 ahead (RESTRICTED, treated intentional); Auction moved 1.42, blocker TownSign_AUCTIONHOUSECLOSED 1.05 ahead (CLOSED, treated intentional); Inn moved 34.22 to InnCounter; CuttingHouse moved 32.76 to CuttingPlinth; Delvers moved 26.11.
+  - Support/roofs/interiors: Bank_Threshold (4345.5,12.4,900.0) floats 3.4-3.7 above ground (hits Spur top left/north, Moss y 8.2-8.5); Archive_Threshold back supported by BoulevardDash top 12 (gap -0.1), front overhang 10.78; floors supported; RoofStepped2 floats 0.5 above RoofStepped on Archive, Bank, CuttingHouse, Inn, Restaurant, Tavern, Forge; MuseumWall sits on MuseumPlinthSide top 26; Archive/Restaurant interiors empty; other interiors have props.
+  - Clean still: round-03-clean-still.png (354801 bytes) from player at (4000,6,790) shows town/plaza and HUD.
+- Focused test on edit (real output):
+test_walked_stair_route_to_vault_and_no_pathfinding_consumer (scripts.test.test_round3_close_audit.Round3CloseAudit.test_walked_stair_route_to_vault_and_no_pathfinding_consumer) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.375s
+
+OK
+focused_exit=0
+- Gate maintain:
+maintain: 1774 tests; progress feed, docs and links are consistent
+maintain_exit=0
+- Gate day_page:
+DAY PAGE OK - every place row matches its newest SAVE ACK
+day_page_exit=0
+- Gate queue_check:
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+queue_exit=0
+- Gate truth_check:
+truth: 13 names on the place side, 142 scripts in the repo
+drift: 0 name(s) the place has that the repo does not
+place-only, recorded: 7
+missing: 0 script(s) the repo has that the place list does not
+TRUTH OK
+truth_exit=0

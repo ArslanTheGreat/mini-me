@@ -673,6 +673,10 @@
     {
       "title": "Map audit round 2: WorldMotionClient movement stall fixed, spawn-to-StarterRock route walked on v750",
       "detail": "On BETA place 102583151469622 saved as v750: WorldMotionClient.addPart no longer collects Head parts on Humanoid rigs, so the client world-motion tick stops writing the player Head.CFrame back to spawn every 0.12 s and dragging the R6 rig back. Root cause proven by measurement (WalkSpeed 18, root not anchored, velocity 16-17 kept, root and Head pinned to spawn) and by client LocalScript bisection and a single-script disable of WorldMotionClient; one file changed. Saved v750 fresh Play with 49/49 normal runtime LocalScripts enabled walked spawn (3999.363,5.013,815.531) -> StarterRock front (4001.667,5.029,814.340), server endpoint (4001.664,5.031,814.344), moved flat 2.593 studs in 0.458 s, 0 backward snaps, R6 hp100; earlier v746 first-minute proof (StarterRock 3 hits, core take, quest CUT THE CORE) stands. Real PNG frame round-02-f04-saved-walk.png local on owner PC only. Round 2 DONE; round 3 not started; not published (published 681)."
+    },
+    {
+      "title": "Map audit round 3: guard proof, three closures and town structure/collision findings on v750",
+      "detail": "On BETA place 102583151469622 saved as v750, no place edit and no save (saved stays v750, published stays 681). Guard proof: 49/49 runtime LocalScripts enabled, WorldMotionClient guard true (9305 bytes); cast Heads are not under a Humanoid (parentHumanoid=false) but the runtime collection/cap starves the cast bucket (cast 0, pre-existing); scenery BuntingRope at (4015,20.122,792) changed 17 times, standing 0.8 s had 5 changes, mean interval 0.1487 s (min 0.094, max 0.191); player root (4015.798,3.620,791.940) 0.800 studs away, walked flat 27.6765 studs to (4043.474,3.105,791.947), Running/WalkSpeed 18/unanchored; rope kept moving. Accept quest bar closed with correction: not CoreGui; engine PlayerGui.ProximityPrompts.Prompt BillboardGui (AlwaysOnTop=true, Enabled=true, Active=true, Adornee=Workspace.QuestBoardTap, Frame.Visible=true, ActionText=Accept quest, ObjectText=Quest board), PromptShown fired at marker distance 7.07; screen_capture cannot see BillboardGui overlays. Legacy Handle closed by design at TravelDoors.luau:253. Pathfinding closed dev-only: no production PathfindingService consumer in src; only PathfindingModifier in VillageCavern.luau; new scripts/test/test_round3_close_audit.py 1 OK asserts the physical stair chain mouth->vault and no consumer. Town scan: HG_Town_G0 6204 BaseParts, 6204 anchored, 2464 collide, 3740 nocollide, 15 invisible collidable, 196 models; 14 building groups inspected. Real Play doorway walks found Boofy-side faults reported on BOARD-BOOFY.md: TownSign_ARCHIVE, TownSign_BANK, TownSign_MUSEUM, LanternPost1 at Restaurant and rotated PlotWall_S at Tavern block doorways; Bank_Threshold floats 3.4-3.7; Archive and Restaurant interiors empty; RoofStepped2 0.5 gap on 7 buildings. Inn/CuttingHouse/Delvers doorways open; floors, Museum walls, CaptainHall/Exchange/GuildHall roofs and domes fine. Real PNG frames round-03-f01..f05 and round-03-clean-still.png local on owner PC only. Round 3 DONE for inspection/proof; round 4 not started."
     }
   ],
   "nature": [
@@ -761,7 +765,7 @@
     "Rojo built the place to build/Hidden Gems.rbxlx with the archipelago builder, Future lighting and the seven-vehicle bay.",
     "The v57 static contract and headless spec cover seven disconnected 860-stud islands, the 3,980-stud ocean, an 860-stud Skyreach at Y 330, six vehicles including the level-1 ferry, open-water water/sub spawns, every passenger prompt, walkable beaches, headlands, skerries, the lowered lake, the reef boardwalk/dome and the single warm presentation owner. The headless spec also proves the meadow gate, camp and cairn mapped points land on the built coordinates now that content and landmarks share one scale, and that every island exposes a layout-owned landmark clearance for scatter.",
     "ArchipelagoLayout.validate() rejects overlapping islands, a channel under 120 studs, a dock that overreaches its island, an ocean surface at or above the land and a sky island below Y 250; the headless spec runs the same plan.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 1773 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 1774 Python tests mirrored.",
     "Mythical sighting probe: the new module attached to the existing LivingWorld Aurora at Frost Ridge; the still shows the beam and the stag; the module does not build a second body. The build, strict analyze and 526 tests pass.",
     "Brain: python3 scripts/research_brain.py writes state, report and history; --check passes. MuseSpotlight spec pins the daily rule. The spotlight Muse earns 2 bond points per vein; the HUD shows +2 BOND.",
     "Feel: Sky Manta climb 602; hit sparks at the hit point; saturation 0.20; the Snipe map read is a six-zone valley, not an archipelago.",
@@ -968,7 +972,7 @@
     "Map pass 5 round 2: full bag and its sell result at 320 px; tests only, no Studio Play proof, no round marked done."
   ],
   "source_hash": "b1fbe55bbcca2828967305a28d0fa990b4435b0c1ccc8bd29bb5c29032211b31",
-  "content_hash": "938d0e197651ecc87120827e5c68cba81d2645bb8ac99b8dad7fca2f72267860",
+  "content_hash": "5f6adbd99de34d9fb10dca71857c4cbe3208b5b40747a80d136ac76b75aca479",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ]

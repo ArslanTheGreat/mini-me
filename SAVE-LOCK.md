@@ -2,13 +2,16 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER (Buffy)
+HOLDER: none
 SINCE: 2026-12-16 11:50 UTC
 EXPIRES:
 PUBLISHED: BETA saved v718, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v718.
 
 ## Lock from PARTNER (Buffy), 2026-12-16 11:50 UTC
 Lock taken for map audit round 3 on BETA place 102583151469622: guard the WorldMotionClient Head fix on saved v750 (show a cast/scenery part still moves and the player walks beside it), close the three open round 1-2 items (mine-mouth pathfinding dev-only closure + walked stair test, Accept quest bar screenshot or CoreGui proof, legacy Handle prompt by-design line), then run round 3 town structure and collision inspection with real Play, frames and evidence on the saved place. Save once through the gate, keep the lock honest, release, push proof to origin before BOARD-BOOFY. Not publishing.
+
+## Release from PARTNER (Buffy), 2026-12-16 12:22 UTC
+Round 3 on BETA place 102583151469622 made no place edit and no save; saved stays version **750** and published stays version **681**; nothing published. Lock released. Guard proof on saved v750 fresh Play: 49/49 runtime LocalScripts enabled, `WorldMotionClient` guard true (9305 bytes); cast Heads are not under a Humanoid (`parentHumanoid=false`) but the runtime collection/cap starves the cast bucket (`cast 0`, pre-existing); scenery `BuntingRope` at `(4015,20.122,792)` changed 17 times, standing 0.8 s had 5 changes, mean interval `0.1487 s` (min `0.094`, max `0.191`); player root `(4015.798,3.620,791.940)` 0.800 studs away, walked flat `27.6765` studs to `(4043.474,3.105,791.947)`, Running/WalkSpeed 18/unanchored; rope kept moving during the walk. Accept quest bar closed with correction: not CoreGui; engine `PlayerGui.ProximityPrompts.Prompt` BillboardGui (`AlwaysOnTop=true`, `Enabled=true`, `Active=true`, `Adornee=Workspace.QuestBoardTap`, `Frame.Visible=true`, `ActionText="Accept quest"`, `ObjectText="Quest board"`); `PromptShown` fired at marker distance `7.07`; `screen_capture` cannot see BillboardGui overlays (test BillboardGui absent while ScreenGui visible). Legacy Handle closed by design at `TravelDoors.luau:253` `stale.Enabled = false -- the prompt lives on the rift now`. Pathfinding closed dev-only: no production `PathfindingService` consumer in `src`; only `PathfindingModifier` in `VillageCavern.luau`; new `scripts/test/test_round3_close_audit.py` 1 OK asserts the physical stair chain mouth->vault and no consumer. Town inspection on saved v750 found Boofy-side faults reported on `BOARD-BOOFY.md`: Archive/Bank/Museum signs, `LanternPost1` at Restaurant and rotated `PlotWall_S` at Tavern block doorways; `Bank_Threshold` floats 3.4-3.7; Archive/Restaurant interiors empty; `RoofStepped2` 0.5 gap on 7 buildings. Inn/CuttingHouse/Delvers doorways open; floors, Museum walls, CaptainHall/Exchange/GuildHall roofs and domes fine. Round 3 is DONE for inspection/proof; round 4 not started. Repo text proof committed to origin before the BOARD-BOOFY post; local PNG frames are on the owner PC only. Lock released.
 
 ## Lock from PARTNER (Buffy), 2026-12-16 11:25 UTC
 Lock taken to isolate the movement stall in BETA place 102583151469622 on saved v746: measure Humanoid:Move/MoveTo inputs and state, bisect the client LocalScripts with normal gameplay scripts on, fix only the file that owns the stall if one does, prove the spawn-to-StarterRock route under normal gameplay scripts, close round 2 if it proves, save once through the gate, and release. Not publishing.
