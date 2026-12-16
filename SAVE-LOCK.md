@@ -2,10 +2,13 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: none
-SINCE: 2026-12-16 11:25 UTC
+HOLDER: PARTNER (Buffy)
+SINCE: 2026-12-16 11:50 UTC
 EXPIRES:
 PUBLISHED: BETA saved v718, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v718.
+
+## Lock from PARTNER (Buffy), 2026-12-16 11:50 UTC
+Lock taken for map audit round 3 on BETA place 102583151469622: guard the WorldMotionClient Head fix on saved v750 (show a cast/scenery part still moves and the player walks beside it), close the three open round 1-2 items (mine-mouth pathfinding dev-only closure + walked stair test, Accept quest bar screenshot or CoreGui proof, legacy Handle prompt by-design line), then run round 3 town structure and collision inspection with real Play, frames and evidence on the saved place. Save once through the gate, keep the lock honest, release, push proof to origin before BOARD-BOOFY. Not publishing.
 
 ## Lock from PARTNER (Buffy), 2026-12-16 11:25 UTC
 Lock taken to isolate the movement stall in BETA place 102583151469622 on saved v746: measure Humanoid:Move/MoveTo inputs and state, bisect the client LocalScripts with normal gameplay scripts on, fix only the file that owns the stall if one does, prove the spawn-to-StarterRock route under normal gameplay scripts, close round 2 if it proves, save once through the gate, and release. Not publishing.
