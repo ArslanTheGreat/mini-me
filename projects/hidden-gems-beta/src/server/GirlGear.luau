@@ -55,6 +55,16 @@ local function Deep()
 	return nil
 end
 
+local function SaveModule()
+	local ok, Save = pcall(function()
+		return require(script.Parent:WaitForChild("Save"))
+	end)
+	if ok then
+		return Save
+	end
+	return nil
+end
+
 local function bagOf(player: Player)
 	local bag = inventory[player]
 	if not bag then
@@ -101,8 +111,146 @@ local function makeItem(socket: string, grade: string, source: string)
 	}
 end
 
+-- Pass 4 round 11: gear lives in profile.gear as plain data. Colour is rebuilt from the grade on load,
+-- so the save round trip never carries a Color3.
+local function itemSnapshot(item)
+	if type(item) ~= "table" then
+		return nil
+	end
+	return {
+		socket = item.socket,
+		grade = item.grade,
+		source = item.source,
+		value = item.value,
+		effective = item.effective,
+		half = item.half == true,
+	}
+end
+
+local function itemFromSnapshot(raw)
+	if type(raw) ~= "table" then
+		return nil
+	end
+	local socket = tostring(raw.socket or "")
+	local grade = tostring(raw.grade or "C")
+	if not GirlGear.VALUE[socket] or not GirlGear.VALUE[socket][grade] then
+		return nil
+	end
+	return makeItem(socket, grade, tostring(raw.source or "seam"))
+end
+
+local function gearSnapshot(player: Player)
+	local bag = bagOf(player)
+	local set = outfitOf(player)
+	local data = { version = 1, inventory = {}, outfits = {} }
+	for _, socket in ipairs(GirlGear.SOCKETS) do
+		local list = {}
+		for _, item in ipairs(bag[socket] or {}) do
+			local raw = itemSnapshot(item)
+			if raw then
+				table.insert(list, raw)
+			end
+		end
+		data.inventory[socket] = list
+	end
+	for girlId, equipped in pairs(set) do
+		local sockets = {}
+		for _, socket in ipairs(GirlGear.SOCKETS) do
+			local raw = itemSnapshot(equipped[socket])
+			if raw then
+				sockets[socket] = raw
+			end
+		end
+		data.outfits[girlId] = sockets
+	end
+	return data
+end
+
+local function restoreGear(player: Player, saved)
+	local bag = bagOf(player)
+	local set = outfitOf(player)
+	for _, socket in ipairs(GirlGear.SOCKETS) do
+		bag[socket] = {}
+	end
+	for girlId in pairs(set) do
+		set[girlId] = {}
+	end
+	if type(saved) ~= "table" then
+		return
+	end
+	if type(saved.inventory) == "table" then
+		for _, socket in ipairs(GirlGear.SOCKETS) do
+			local list = saved.inventory[socket]
+			if type(list) == "table" then
+				for _, raw in ipairs(list) do
+					local item = itemFromSnapshot(raw)
+					if item and item.socket == socket then
+						table.insert(bag[socket], item)
+					end
+				end
+			end
+		end
+	end
+	if type(saved.outfits) == "table" then
+		for girlId, sockets in pairs(saved.outfits) do
+			if type(sockets) == "table" and GIRL_SOCKETS[girlId] then
+				local equipped = {}
+				for _, socket in ipairs(GIRL_SOCKETS[girlId]) do
+					local item = itemFromSnapshot(sockets[socket])
+					if item and item.socket == socket then
+						local mult = (GIRL_BONUS[girlId] or {})[socket] or 0.5
+						equipped[socket] = {
+							socket = item.socket,
+							grade = item.grade,
+							value = item.value,
+							effective = math.max(1, math.floor(item.value * mult)),
+							stat = item.stat,
+							label = item.label,
+							colour = item.colour,
+							half = mult < 1,
+						}
+					end
+				end
+				set[girlId] = equipped
+			end
+		end
+	end
+end
+
+local function saveGear(player: Player)
+	local Save = SaveModule()
+	if not Save or type(Save.profile) ~= "function" then
+		return
+	end
+	local ok, profile = pcall(Save.profile, player)
+	if not ok or type(profile) ~= "table" then
+		return
+	end
+	profile.gear = gearSnapshot(player)
+	if type(Save.save) == "function" then
+		pcall(Save.save, player)
+	end
+end
+
+local function loadGear(player: Player)
+	local Save = SaveModule()
+	if not Save or type(Save.profile) ~= "function" then
+		return
+	end
+	local ok, profile = pcall(Save.profile, player)
+	if not ok or type(profile) ~= "table" then
+		return
+	end
+	if type(profile.gear) == "table" then
+		restoreGear(player, profile.gear)
+	else
+		profile.gear = gearSnapshot(player)
+	end
+end
+
 local function push(player: Player, item)
 	table.insert(bagOf(player)[item.socket], item)
+	saveGear(player)
 	print(string.format("[Gear] %s found a %s, +%d %s", player.Name, item.label, item.value, item.stat))
 end
 
@@ -375,6 +523,7 @@ function GirlGear.equip(player: Player, girlId: string, socket: string)
 			girl and girl.name or girlId, GirlGear.BASE_CHARGE, charge))
 	end
 	_ = model
+	saveGear(player)
 	return true, line
 end
 
@@ -400,6 +549,7 @@ function GirlGear.equipBest(player: Player, girlId: string)
 			table.insert(bits, string.format("%s +%d %s", GirlGear.PART_NAME[socket], equipped[socket].value, equipped[socket].stat))
 		end
 	end
+	saveGear(player)
 	print(string.format("[Gear] %s fitted the best gear on %s: %s", player.Name, girl and girl.name or girlId,
 		table.concat(bits, ", ")))
 	return true, table.concat(bits, ", ")
@@ -413,6 +563,7 @@ function GirlGear.clear(player: Player, girlId: string)
 		clearLook(model)
 	end
 	applyStats(girlId, {})
+	saveGear(player)
 	local girl = girlById(girlId)
 	print(string.format("[Gear] %s took every item off %s", player.Name, girl and girl.name or girlId))
 	return true, "Every item off."
@@ -513,14 +664,19 @@ function GirlGear.start()
 	Players.PlayerAdded:Connect(function(player)
 		bagOf(player)
 		outfitOf(player)
+		loadGear(player)
+		GirlGear.dressAll(player)
 	end)
 	Players.PlayerRemoving:Connect(function(player)
+		saveGear(player)
 		inventory[player] = nil
 		outfits[player] = nil
 	end)
 	for _, player in ipairs(Players:GetPlayers()) do
 		bagOf(player)
 		outfitOf(player)
+		loadGear(player)
+		GirlGear.dressAll(player)
 	end
 
 	-- a small hook so a Studio session can drive the real gear

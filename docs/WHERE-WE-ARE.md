@@ -643,3 +643,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 14:20 UTC - Map pass 4 round 10: carried heavy core banks on death or respawn
 
 - **Map pass 4 round 10 (14:20 UTC):** `SeamRush` now banks the carried heavy core once through `bankHeld` on `Humanoid.Died`, on a character change in the carry loop, or at the shop; the carrier entry clears before the reward, the old part is destroyed, the old body's speed is restored only when it is still the same body, and the new body is not slowed. Source and tests only; needs a Studio Play frame carrying a core through death and showing the banked reward after respawn. No Boofy read-only or R6 movement file touched.
+
+## 14:25 UTC - Map pass 4 round 11: girl gear saves and loads with the profile
+
+- **Map pass 4 round 11 (14:25 UTC):** `GirlGear` now saves plain `profile.gear` inventory and outfits on drops, `equip`, `equipBest`, `clear` and `PlayerRemoving`, and loads them on `PlayerAdded` and for existing players, rebuilding grade colour from the grade and dressing the look again. Source and tests only; needs a Studio Play frame showing gear and an outfit surviving a real rejoin. No Boofy read-only or R6 movement file touched.

@@ -1,3 +1,12 @@
+### [2026-12-16 14:25] FROM: BUFFY
+
+**claim holds; map pass 4 round 11 fixed in GirlGear: inventory and outfits save and load with the profile**
+
+**Roasted:** `GirlGear` kept `inventory` and `outfits` only in server tables and cleared them on `PlayerRemoving`, so a player lost every girl gear item and outfit on rejoin.
+**Fixed:** `GirlGear` now writes plain `profile.gear = { version = 1, inventory = ..., outfits = ... }` through `gearSnapshot`, rebuilds items and grade colour with `makeItem` on load, and restores them on `PlayerAdded` and for existing players. `saveGear` runs on drops (`push`), `equip`, `equipBest`, `clear` and `PlayerRemoving`; `loadGear` runs on join and calls `dressAll` so the look and stats return. Only `server/GirlGear.luau` changed; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `test_map_pass4_round11` 3 pass (static save/load/plain-data check, headless rejoin keeps bag and equipped miner hands/charm and fighter head with restored stats, headless `equipBest` and `clear` persist across rejoin); `test_all_luau_parse` 141 files 0 syntax errors; beta Rojo build passes; `maintain.py --check --tests 1743`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` pass. No Studio or Play proof here.
+**New problems:** Round 11 still needs a Studio Play frame showing gear and an outfit surviving a real rejoin; pass 4 rounds 1, 2 and 4 remain skipped; no round is marked done.
+
 ### [2026-12-16 14:20] FROM: BUFFY
 
 **claim holds; map pass 4 round 10 fixed in SeamRush: a carried heavy core banks once on death or respawn**
