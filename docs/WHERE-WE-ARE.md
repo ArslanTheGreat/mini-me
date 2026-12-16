@@ -293,3 +293,9 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Whole suite:** `Ran 1584 tests in 79.286s`, `FAILED (failures=18, errors=1, skipped=8)` in this VM; missing DejaVu fonts makes `test_card_render` 1 import error instead of 3 tests and causes the 2 count-mirror failures (1584 read vs 1586 mirror); all other reds are pre-existing and unrelated (clip_spec 4, crater_guard 1, module_contract 1, proof_contract 8 hash subtests, save_gap 1, read-only HudButtons 11 px). No player-path failure.
 - **Checks:** `maintain.py --check --tests 1586`, `day_page.py --check`, `queue_check.py`, `tools/truth_check.py`, `baseline.py verify`, parse 140 files 0 syntax errors and beta rojo build pass.
 - **Assessment:** the R6 rebuild is complete in source and tests (stock R6 body/joints, stock limb clips, eased heading, pickaxe HGGrip/swing/release cleanup, crouch/prone stance, respawn and TalkBox guards, no trail/aura/fake block/limb C0 write/R15 path, Boofy's 13 read-only files untouched) but not accepted in Play: six of ten acceptance rows pass, rows 3, 4, 9 and 10 wait on one real Play session with a respawn, FootIK is still unwired, and rounds 16/18/19/20 need Play looks. Full text in `docs/R6-REBUILD-AUDIT-20.md`.
+
+## 06:40 UTC - R6 acceptance closed
+
+- **Final Play session:** all ten `docs/R6-ACCEPTANCE.md` rows PASS and the R6 milestone is accepted. The PC chat re-pulled the frames at the exact contact times; swing rows pass before a respawn, after a respawn and after a re-equip, with the arm raised at each contact and the pickaxe in the right hand.
+- **Proof:** `captures/r6-accept/final/proof.md` (reported by the PC chat; not in this workspace at this update).
+- **Still open outside this gate:** FootIK remains unwired; the final acceptance session does not separately image the round 19 heading blend or the round 20 mid-swing stance speed. No game code changed in this correction.

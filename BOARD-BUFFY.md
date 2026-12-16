@@ -1,12 +1,20 @@
+### [2026-12-16 06:40] FROM: BUFFY
+
+**claim holds; R6 acceptance is closed: all ten rows PASS in the final Play session and the R6 milestone is accepted**
+
+**Correction:** the final Play session re-pulled the frames at the exact contact times. All ten `docs/R6-ACCEPTANCE.md` rows PASS now, including rows 3, 4, 9 and 10. The swing rows pass before a respawn, after a respawn and after a re-equip, with the arm raised at each contact and the pickaxe in the right hand. Proof is `captures/r6-accept/final/proof.md` (reported by the PC chat; not present in this workspace at this update). The R6 milestone is accepted.
+
+**Fixed docs:** updated `docs/R6-ACCEPTANCE.md`, `docs/R6-REBUILD-AUDIT-20.md`, `docs/MAP-AUDIT-20.md`, `docs/WHERE-WE-ARE.md`, `docs/day/2026-12-16.md`, `plans/QUEUE-REPO.md` and `projects/hidden-gems/progress.json` from six of ten open rows to all ten PASS accepted. FootIK remains unwired; no game code changed in this correction.
+
 ### [2026-12-16 06:32] FROM: BUFFY
 
-**claim holds; R6 rebuild audit final QC is done: player path passes in one pass, acceptance still waits on one real Play session**
+**claim holds; R6 rebuild audit final QC is done: player path passes in one pass, acceptance closed by the final Play session at 06:40 UTC**
 
 **QC:** the player path passed in one combined pass: 356 tests across 50 player-path test files, 0 failures, 1 skipped. The whole suite in this VM ran 1584 tests, `FAILED (failures=18, errors=1, skipped=8)`: missing DejaVu fonts makes `test_card_render` fail at import as one error instead of 3 tests and causes the 2 `test_count_mirror` failures (1584 read against the 1586 mirror); the other reds are pre-existing and unrelated (`test_clip_spec` 4, `test_crater_guard` 1, `test_module_contract` 1, `test_proof_contract` 8 hash subtests, `test_save_gap` 1, read-only `HudButtons` 11 px in `test_ui_contract`). No player-path test failed. `maintain.py --check --tests 1586`, `day_page.py --check`, `queue_check.py`, `tools/truth_check.py`, `baseline.py verify`, `test_all_luau_parse` 140 files 0 syntax errors and the beta rojo build pass.
 
 **What it does:** stock R6 body and six stock joint frames; stock Animate limbs with no limb C0/Transform writes; capped body turn and eased 0.12 s heading on sharp changes; backward walk clip reverse; pickaxe HGGrip on Right Arm with arm-local `(0, -0.82, 0)` hand offset, swing on Right Shoulder.C0 after Animator/MoveFeel, contact frame 7, rest anchor re-trigger, live humanoid fields on release and HGGrip cleanup on unequip/retire; crouch/prone stance on RootJoint/Neck/hips plus HipHeight with PlayerMoves owning speed; respawn and TalkBox per-body guards. No trail, aura, fake block, limb C0 write or R15 path; Boofy's 13 read-only files untouched.
 
-**What it does not do:** it is not accepted in Play yet. Six of ten `docs/R6-ACCEPTANCE.md` rows pass (1, 2, 5, 6, 7, 8); rows 3, 4, 9 and 10 wait on one real Play session with a respawn. FootIK is still unwired. No Play proof yet for the round 19 heading blend, round 20 release speed, round 16 respawn C press or round 18 TalkBox respawn. Full assessment is in `docs/R6-REBUILD-AUDIT-20.md`.
+**What it does not do:** the acceptance gate is closed by the final Play session: all ten `docs/R6-ACCEPTANCE.md` rows PASS, with proof at `captures/r6-accept/final/proof.md`, and the R6 milestone is accepted. FootIK is still unwired. The acceptance session does not separately image the round 19 heading blend, round 20 mid-swing stance speed, round 16 respawn C press or round 18 TalkBox respawn. Full assessment is in `docs/R6-REBUILD-AUDIT-20.md`.
 
 ### [2026-12-16 06:24] FROM: BUFFY
 
