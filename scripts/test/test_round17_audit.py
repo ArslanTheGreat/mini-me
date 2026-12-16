@@ -35,8 +35,12 @@ class Round17Audit(unittest.TestCase):
         self.assertIn("local function comboBeat(dt)", text)
         self.assertIn("PickaxeClip.comboStep(combo, dt)", text)
         self.assertIn("comboConn = RunService.Heartbeat:Connect(comboBeat)", text)
-        self.assertIn("local function startComboLoop()", text)
-        self.assertIn("local function stopComboLoop()", text)
+        self.assertIn("local startComboLoop, stopComboLoop", text)
+        self.assertIn("startComboLoop = function()", text)
+        self.assertIn("stopComboLoop = function()", text)
+        self.assertLess(text.index("local startComboLoop, stopComboLoop"),
+                        text.index("local function startStrike(stage: number)"),
+                        "the combo clock must be declared before startStrike calls it")
         self.assertIn("if combo.stage == 0 then\n\t\tstopComboLoop()", text)
         self.assertNotIn("RunService.Heartbeat:Connect(function(dt)", text)
         start = text[text.index("local function startStrike(stage: number)"):text.index("local function swing()")]

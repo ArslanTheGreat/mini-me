@@ -38,7 +38,7 @@ If the code drifts, the test names the row and the two numbers.
 | ore-nodes-per-map | 6 | projects/hidden-gems-beta/src/server/OreNodes.luau | 21 | `OreNodes.SIX`: the nodes adopted in each `HG_Ore_<map>` folder, one roman letter a node | locked |
 | creature-kinds | 6 | projects/hidden-gems-beta/src/server/CreatureLife.luau | 40 | the rows in `KINDS`: the owner's four kinds, plus the bat and the lion, all on one loop | locked |
 
-**R6-only player note (2026-12-16 03:05 UTC, `bf3381e`):** the owner's Play proof on the
+**R6-only player note (2026-12-16 02:53 UTC):** the owner's Play proof on the
 PC copy reads R6 on spawn and two respawns, seven parts, no R15 model in a 20 ms monitor, look
 matched each time and zero errors. The beta place build ships a real stock R6 `StarterCharacter`
 (`src/world/StarterCharacter.rbxmx`, seven parts, linked R6 `Motor6D` joints, Humanoid RigType R6)
@@ -49,10 +49,12 @@ player's look (shirt, pants, skin, torso, accessories) onto the R6 body with
 `CreateHumanoidModelFromDescription`; no branch leaves a non-R6 body in place. The mashup dressing
 (`HG_Collar`, `HG_Hair`, fixed colours) is not in this repo copy. The R15 player paths in the
 pickaxe grip, `PickaxeMotorChain`, `PickaxeIK`, `RigPart`, `MovePoseRunner`, `MineLife`,
-`PickaxeSwing`, `PickaxeClip`, `StancePoseRunner` and `StancePose` are removed. All four owner-Play
-faults stay open until the build chat's next push lands: mashup dressing in the build/place
-(`HG_Collar`, `HG_Hair`, fixed colours; not in this repo copy), legs through torso from `MovePoseRunner`
-`C0` writes, yellow swing trail, and the live pickaxe swing; recorded in `docs/MAP-AUDIT-20.md`. The `locomotion-clips` row still names five clips from the
+`PickaxeSwing`, `PickaxeClip`, `StancePoseRunner` and `StancePose` are removed. The four owner-Play
+faults recorded at 02:48 UTC are fixed in the repo as of 03:16 UTC: no BlockyBody dressing,
+`MovePoseRunner`/`MovePose` write no limb joint, no yellow trail or aura, and the combo clock is
+declared before `startStrike` so every left click plays the 3-hit R6 right-arm swing. The PC chat
+does the Play check; no Studio or Play proof exists in this workspace. The 10 real-play checks for the R6 milestone are in `docs/R6-ACCEPTANCE.md` and
+`docs/MAP-AUDIT-20.md`; no row is marked passed here. The `locomotion-clips` row still names five clips from the
 Ninja pack; they are animation ids, not R15 joint code, unchanged by this R6-only pass, so the row
 stays locked until a Play check shows how they read on R6.
 

@@ -133,33 +133,35 @@ class SwingTest(unittest.TestCase):
         frames = [int(f) for f in re.findall(r"\{ frame = (\d+)", self.clip)]
         self.assertEqual(frames, [0, 4, 7, 12, 20])
 
-    def test_the_track_plays_at_action_two(self) -> None:
+    def test_the_r6_swing_plays_through_the_shoulder_render_step(self) -> None:
         self.assertIn("PickaxeClip.PRIORITY = Enum.AnimationPriority.Action2", self.clip)
-        self.assertIn("track.Priority = Enum.AnimationPriority.Action2", self.src)
-        self.assertIn("animator:LoadAnimation(animation)", self.src)
+        self.assertNotIn("animator:LoadAnimation", self.src, "the R6 swing writes the shoulder, it loads no track")
+        self.assertIn('PickaxeSwing.RENDER_NAME = "HG_PickaxeSwing_R6"', self.src)
+        self.assertIn("RunService:BindToRenderStep(PickaxeSwing.RENDER_NAME, PickaxeSwing.RENDER_PRIORITY, function()", self.src)
+        self.assertIn("live.Transform = current.shoulderBase * current.visiblePose", self.src)
 
     def test_the_clip_is_a_real_uploaded_asset(self) -> None:
         self.assertEqual(self.number(r"PickaxeClip\.CLIP_ID = (\d+)"), 74454413073147)
-        self.assertIn("rbxassetid://", self.src)
+        self.assertNotIn("rbxassetid://", self.src,
+                         "the R6 swing plays code keys on the shoulder and loads no animation asset")
         record = json.loads(text(ASSETS / "original" / "pickaxe-swing" / "upload-v4.json"))
         self.assertEqual(record["asset_id"], 74454413073147)
         self.assertEqual(record["asset_type"], "Animation")
         self.assertEqual(record["moderation_state"], "Approved")
 
     def test_the_blow_lands_once_on_the_contact_frame(self) -> None:
-        self.assertIn("clock >= PickaxeClip.CONTACT_TIME", self.src)
+        self.assertIn("state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) and not state.fired", self.src)
         self.assertIn("if state.fired then", self.src)
         self.assertIn("fireImpact(character, state)", self.src)
 
-    def test_the_keys_are_the_writer_when_the_clip_is_empty(self) -> None:
-        self.assertIn("local useTrack = false", self.src)
-        self.assertIn("useTrack = track ~= nil and track.Length > 0", self.src)
-        self.assertIn("PickaxeClip.sampleInto(state.elapsed, state.pose or {})", self.src)
-        self.assertIn("PickaxeMotorChain.apply(state.chain, pose, state.elapsed)", self.src)
-        self.assertIn("PickaxeMotorChain.finish(character)", self.src)
-        self.assertIn("joint.Transform = base * target", self.src)
-        # and the base pose goes back on the last frame, so a swing cannot build on a swing
-        self.assertIn("joint.Transform = base", self.src)
+    def test_the_keys_are_the_r6_writer_on_that_arm(self) -> None:
+        self.assertIn("local pose = PickaxeClip.sampleR6(state.elapsed)", self.src)
+        self.assertIn("pose = PickaxeClip.sampleStrikeR6(state.comboStage, state.elapsed)", self.src)
+        self.assertIn("state.visiblePose = CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))", self.src)
+        self.assertIn("live.Transform = current.shoulderBase * current.visiblePose", self.src)
+        # and the base pose goes back on release, so a swing cannot build on a swing
+        self.assertIn("state.shoulder.Transform = state.shoulderBase or CFrame.identity", self.src)
+        self.assertIn("state.shoulder.C0 = state.shoulderBaseC0", self.src)
 
     def test_the_pickaxe_is_held_by_a_motor6d(self) -> None:
         self.assertIn('joint.Name = "HGGrip"', self.pick)
@@ -189,13 +191,14 @@ class SwingTest(unittest.TestCase):
         self.assertIn("-- +X is the butt in the placed mesh", self.pick)
         self.assertIn("+0.3833 * Size.X", self.pick)
 
-    def test_a_strike_needs_a_pickaxe_in_the_hand(self) -> None:
+    def test_a_bare_hand_strike_is_legal_and_the_pick_adds_tier(self) -> None:
         self.assertIn("local function pickaxeInHand(player: Player): Tool?", self.mining)
-        self.assertIn("if not pickaxeInHand(player) then", self.mining)
-        # The studio chat shortened the message to the refusal itself; the guard and its place did not move.
-        self.assertIn('refuse(player, "no pickaxe in the hand")', self.mining)
-        self.assertIn("no pickaxe in the hand: no swing", self.src)
-        self.assertIn("no pickaxe in the hand: ignored", self.mine)
+        self.assertNotIn("if not pickaxeInHand(player) then", self.mining,
+                         "bare hands are a legal strike; the pick adds tier and juice, not the right to hit")
+        self.assertIn("local hasPickaxe = pickaxeInHand(player) ~= nil", self.mining)
+        self.assertIn("Bare hands are a legal strike", self.mining)
+        self.assertIn("Bare hands still swing on the same R6 arm", self.src)
+        self.assertIn("Bare hands swing too; the tier gate lives in PhysicalMining.strike for the seam itself.", self.mine)
 
     def test_a_break_does_not_leave_the_player_bare_handed(self) -> None:
         self.assertIn('pcall(ToolOwn.equip, player, "pickaxe")', self.own)
@@ -309,7 +312,9 @@ class PickaxeToolTest(unittest.TestCase):
     def test_the_client_swing_is_played_in_one_place(self) -> None:
         self.assertNotIn("tool.Activated:Connect", self.client)
         self.assertNotIn("PickaxeSwing.play", self.client)
-        self.assertIn("swingArm(false, trail, function()", self.mine)
+        self.assertIn("swingArm(function()", self.mine)
+        for gone in ("SwingTrail", "HG_TrailPool", "TOOL_TRAIL", "trailSlots"):
+            self.assertNotIn(gone, self.mine, "yellow swing trail is still in MineLifeClient: " + gone)
 
     def test_the_client_swing_is_bound_on_equip_and_released_on_unequip(self) -> None:
         self.assertIn("tool.Equipped:Connect", self.client)

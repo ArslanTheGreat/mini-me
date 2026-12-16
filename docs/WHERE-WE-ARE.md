@@ -85,3 +85,30 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - Unpark chibis, card art or the mine, or send the new card images.
 - Send the draw-call and triangle numbers from one minute with the phone performance overlay.
 - Say publish, publish a test place, then say go for the rejoin save proof.
+
+
+## 03:16 UTC - four owner-Play faults fixed in repo
+
+- **BlockyBody:** stock R6 at stock Roblox sizes with only the player's `HumanoidDescription` look.
+  The repo copy already had no `COLOURS` paint, `HG_Collar`, `HG_Hair` or welded fake blocks; the
+  tests now refuse any dressing and any other `src` file that paints or resizes a rig part. The swap
+  fallback and the `[BlockyBody]` log lines stay.
+- **Yellow trail:** `SwingTrail` and its pool are gone from `MineLifeClient.swingArm`; `HG_TrailA`,
+  `HG_TrailB`, `HG_Slash`, the aura and their builders/cleanup are gone from `PickaxeJuiceClient`.
+- **Legs through torso:** `MovePoseRunner` and `MovePose` write no Hip, Shoulder or RootJoint C0 or
+  Transform. The stock R6 `Animate` walk and run clips drive the limbs; turn, step lift, walk
+  reverse, FOV and attributes remain.
+- **Pickaxe never swings:** `startStrike` called `startComboLoop()`/`stopComboLoop()` before those
+  local functions existed, so the click threw a nil-global error before `PickaxeSwing.play`. They
+  are now forward-declared before `startStrike`; the client `hasPickaxe` gate is gone; any left click
+  with the pickaxe plays the 3-hit R6 right-arm swing.
+- **Checks here:** focused suite passes (`test_blocky_body`, `test_pickaxe_juice`,
+  `test_pickaxe_combo`, `test_pickaxe_assets`, `test_pickaxe_grip_swing`, `test_pickaxe_ik`,
+  `test_pickaxe_motor_chain`, `test_pickaxe_retime`, `test_move_pose`, `test_move_pose_runner`,
+  `test_movement_upgrade`, `test_round17_audit`, `test_backward_walk`, `test_baseline`,
+  `test_locomotion_owner`, `test_mine_light`, `test_bare_hands`, `test_r6_only_rig`,
+  `test_all_luau_parse`, `test_project_tree`, `test_place_contract`); beta `rojo build` passes;
+  `maintain.py --check --tests 1516`, `day_page.py --check` and `queue_check.py` pass. Full discovery
+  here still has pre-existing unrelated reds (missing DejaVu fonts for `test_card_render`, stale
+  proof hashes, crater guard, clip-spec, module contract, read-only `HudButtons` 11 px).
+- **Not verified here:** no Studio and no Play run. The PC chat does the frame-by-frame Play check.

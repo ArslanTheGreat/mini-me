@@ -88,7 +88,8 @@ class R6OnlyRigTest(unittest.TestCase):
             shared / "PickaxeMotorChain.luau": ("PickaxeMotorChain.ENABLED = false", "Right Shoulder"),
             shared / "PickaxeIK.luau": ("PickaxeIK.ENABLED = false", "Right Arm"),
             shared / "RigPart.luau": ("Right Shoulder", "Motor6D"),
-            client / "MovePoseRunner.luau": ('if item:IsA("Motor6D") then', "constraints("),
+            client / "MovePoseRunner.luau": ('local _animate = character:FindFirstChild("Animate")',
+                                              "turnAlign.RigidityEnabled = true"),
         }
         forbidden = ("R15", "r15", "RightHand", "RightUpperArm", "RightLowerArm",
                      "LeftUpperArm", "LowerTorso", "UpperTorso", "AnimationConstraint")

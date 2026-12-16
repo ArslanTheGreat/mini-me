@@ -3,20 +3,15 @@
 -- Pass 160: the pickaxe's look and its hit juice. Client side only: this file never writes a gameplay value.
 --
 -- WHAT IT DRAWS
---   1. A slash trail on the pickaxe head, on for frames 0 to 12 of the 20-frame swing and off after that.
---   2. A tier look: the trail colour and width, the trail lifespan, and a faint aura on the handle in hand.
---   3. On every valid node hit: a flash on the node, a burst of chips, a hit sound with a small pitch spread,
+--   1. On every valid node hit: a flash on the node, a burst of chips, a hit sound with a small pitch spread,
 --      and a camera shake that is bigger for the heavy slam than for the light sweep.
---   4. A floating hit number at the node, a critical callout when the blow takes two points, and a banner when
+--   2. A floating hit number at the node, a critical callout when the blow takes two points, and a banner when
 --      a rare core drops. The banner reads the core the drop event already made; it never rolls again.
 --
 -- WHAT IT DOES NOT DO
---   No damage, no Shards, no hits, no seam attribute. The server owns all of that. Every effect is behind
---   `PickaxeJuice.CONFIG`, so `enabled = false` stops the whole pass with no other edit.
---
--- THE SWING IS NOT TOUCHED
---   `PickaxeSwing.play` is wrapped, not edited: the wrapper calls the real function and then opens the trail
---   window. If the studio chat changes that function's signature, this wrapper still calls through.
+--   No trail, no aura, no parts or attachments on the pickaxe. No damage, no Shards, no hits, no seam attribute.
+--   The server owns gameplay. Every effect is behind `PickaxeJuice.CONFIG`, so `enabled = false` stops the
+--   whole pass with no other edit. The swing is not wrapped or edited here.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -29,7 +24,6 @@ local playerGui = player:WaitForChild("PlayerGui")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Juice = require(Shared:WaitForChild("PickaxeJuice"))
-local PickaxeSwing = require(Shared:WaitForChild("PickaxeSwing"))
 
 local CONFIG = Juice.CONFIG
 local DEBUG = false
@@ -143,14 +137,11 @@ ensurePool()
 local state = {
 	character = nil,
 	tool = nil,
-	trail = nil,
-	aura = nil,
 	-- two lists on purpose: the character's own connections close on unequip and on death, and the two
 	-- remote connections live as long as the player does. One list closed both, and a respawn then left the
 	-- hit event unplugged.
 	characterConnections = {},
 	remoteConnections = {},
-	swingToken = 0,
 	shakeToken = 0,
 }
 
@@ -180,14 +171,6 @@ local function keepRemote(connection)
 end
 
 local function clearLook()
-	if state.trail then
-		state.trail:Destroy()
-		state.trail = nil
-	end
-	if state.aura then
-		state.aura:Destroy()
-		state.aura = nil
-	end
 	-- PASS 307: the hit pool stays; its slots go back out of sight, so the pool is made once per session
 	local p = hitPool
 	if p then
@@ -229,80 +212,6 @@ end
 
 local function profileNow()
 	return Juice.profile(player:GetAttribute("BETA_Pick"))
-end
-
--- The trail is a ribbon between two attachments on the head end of the handle. The head is at the handle's
--- -X (measured in Pickaxe.luau), and the head span runs along Z, so the two points sit across Z.
-local function buildTrail(tool, profile)
-	local handle = tool:FindFirstChild("Handle")
-	if not handle or not handle:IsA("BasePart") then
-		return nil
-	end
-	local size = handle.Size
-	-- the two points sit just outside the head's tips, so the ribbon is not buried inside the mesh
-	local a0 = Instance.new("Attachment")
-	a0.Name = "HG_TrailA"
-	a0.Position = Vector3.new(-0.52 * size.X, 0, 0.56 * size.Z)
-	a0.Parent = handle
-	local a1 = Instance.new("Attachment")
-	a1.Name = "HG_TrailB"
-	a1.Position = Vector3.new(-0.52 * size.X, 0, -0.56 * size.Z)
-	a1.Parent = handle
-
-	local trail = Instance.new("Trail")
-	trail.Name = "HG_Slash"
-	trail.Attachment0 = a0
-	trail.Attachment1 = a1
-	trail.Texture = ""
-	trail.Color = ColorSequence.new(profile.glow)
-	trail.LightEmission = 1
-	trail.FaceCamera = true
-	trail.Lifetime = profile.trailLife
-	trail.MinLength = 0.1
-	trail.WidthScale = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, profile.trailWidth),
-		NumberSequenceKeypoint.new(1, 0.15),
-	})
-	trail.Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 0.1),
-		NumberSequenceKeypoint.new(1, 1),
-	})
-	trail.Enabled = false
-	trail.Parent = handle
-	return trail
-end
-
--- a faint aura in hand: one light, no mesh, no part
-local function buildAura(tool, profile)
-	local handle = tool:FindFirstChild("Handle")
-	if not handle or not handle:IsA("BasePart") then
-		return nil
-	end
-	local light = Instance.new("PointLight")
-	light.Name = "HG_Aura"
-	light.Color = profile.glow
-	light.Brightness = profile.aura
-	light.Range = 6
-	light.Shadows = false
-	light.Parent = handle
-	return light
-end
-
-local function openTrailWindow()
-	local trail = state.trail
-	if not trail or not Juice.on("trail") then
-		return
-	end
-	local _, toSeconds = Juice.trailWindow()
-	state.swingToken += 1
-	local token = state.swingToken
-	trail.Enabled = true
-	-- the ribbon keeps drawing for its own lifespan after the window, which is the fade over the follow-through
-	task.delay(toSeconds + trail.Lifetime, function()
-		if state.swingToken == token and trail.Parent then
-			trail.Enabled = false
-		end
-	end)
 end
 
 -- ---------------------------------------------------------------- the hit
@@ -608,14 +517,14 @@ end
 
 -- ---------------------------------------------------------------- the hit event
 
-local function onImpact(at, _tier, trailColour, breaking)
+local function onImpact(at, _tier, hitColour, breaking)
 	if not CONFIG.enabled then
 		return
 	end
 	if DEBUG then
 		print(string.format("[Juice] event type %s value %s", typeof(at), tostring(at)))
 	end
-	local colour = if typeof(trailColour) == "Color3" then trailColour else profileNow().glow
+	local colour = if typeof(hitColour) == "Color3" then hitColour else profileNow().glow
 	flash(at, colour)
 	local chipsOk, chipsErr = pcall(chips, at, colour)
 	if not chipsOk then
@@ -645,29 +554,11 @@ local function bindTool(tool)
 		return
 	end
 	state.tool = tool
-	local profile = profileNow()
-	state.trail = buildTrail(tool, profile)
-	state.aura = if Juice.on("aura") then buildAura(tool, profile) else nil
-	print(string.format("[Juice] %s in hand: trail %s, aura %s, glow %d,%d,%d, width %.2f, life %.2f",
-		tool.Name,
-		if state.trail then "on" else "none",
-		if state.aura then string.format("%.2f", state.aura.Brightness) else "none",
-		math.floor(profile.glow.R * 255), math.floor(profile.glow.G * 255), math.floor(profile.glow.B * 255),
-		profile.trailWidth, profile.trailLife))
+	print(string.format("[Juice] %s in hand: hit juice on", tool.Name))
 end
 
 local function releaseTool()
-	state.swingToken += 1
 	state.shakeToken += 1
-	if state.trail then
-		state.trail.Enabled = false
-		state.trail:Destroy()
-		state.trail = nil
-	end
-	if state.aura then
-		state.aura:Destroy()
-		state.aura = nil
-	end
 	state.tool = nil
 end
 
@@ -679,7 +570,7 @@ local function watchCharacter(character)
 			releaseTool()
 			disconnectAll()
 			clearLook()
-			print("[Juice] died: every connection closed, trail and aura gone")
+			print("[Juice] died: every connection closed, hit juice cleared")
 		end))
 	end
 	keep(character.ChildAdded:Connect(function(child)
@@ -695,27 +586,13 @@ local function watchCharacter(character)
 	keep(character.ChildRemoved:Connect(function(child)
 		if child == state.tool then
 			releaseTool()
-			print("[Juice] pickaxe put away: trail and aura gone")
+			print("[Juice] pickaxe put away: hit juice cleared")
 		end
 	end))
 	for _, child in ipairs(character:GetChildren()) do
 		if child:IsA("Tool") then
 			bindTool(child)
 		end
-	end
-end
-
--- the swing wrapper: the real play runs first, then the trail window opens
-local swingState: any = PickaxeSwing
-if not swingState.HG_JuiceWrapped then
-	swingState.HG_JuiceWrapped = true
-	local play = PickaxeSwing.play
-	PickaxeSwing.play = function(character, kind, onImpact)
-		local length = play(character, kind, onImpact)
-		if type(length) == "number" and length > 0 and state.character == character then
-			openTrailWindow()
-		end
-		return length
 	end
 end
 
@@ -749,8 +626,7 @@ Players.PlayerRemoving:Connect(function(leaving)
 	end
 end)
 
-local firstFrame, lastFrame = Juice.windowFrames()
-print(string.format("[Juice] ready: %s, trail frames %d to %d of the clip, %d tier profiles",
-	if CONFIG.enabled then "on" else "off", firstFrame, lastFrame, #Juice.ORDER))
+print(string.format("[Juice] ready: %s, hit juice only, %d tier profiles",
+	if CONFIG.enabled then "on" else "off", #Juice.ORDER))
 
 return "PickaxeJuiceClient ready"

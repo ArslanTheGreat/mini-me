@@ -142,8 +142,11 @@ class PickaxeGripSwingTest(unittest.TestCase):
         self.assertIn("PickaxeClip.COMBO_TOTAL_FRAMES = 150", self.clip)
 
     def test_no_second_writer_drives_the_swinging_shoulder(self) -> None:
-        # MovePoseRunner drops the right shoulder so the swing is its only writer.
-        self.assertIn("joints.shoulderRight = nil", self.runner)
+        # MovePoseRunner writes no limb joint at all; the stock R6 clips and the swing own them.
+        self.assertNotIn(".C0 =", self.runner)
+        self.assertNotIn(".Transform =", self.runner)
+        self.assertNotIn("joints.shoulderRight", self.runner)
+        self.assertIn("turnAlign.RigidityEnabled = true", self.runner)
 
 
 if __name__ == "__main__":

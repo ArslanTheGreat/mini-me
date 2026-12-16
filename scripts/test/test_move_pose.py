@@ -284,35 +284,26 @@ class SprintBeatTest(unittest.TestCase):
         self.assertLess(down, 0.01)
 
 
-class SeamTest(unittest.TestCase):
+class NoJointWriteTest(unittest.TestCase):
     def setUp(self) -> None:
         self.text = SOURCE.read_text(encoding="utf-8")
+        self.code = "\n".join(line.split("--", 1)[0] for line in self.text.splitlines())
 
-    def test_the_seam_handles_both_joint_kinds(self) -> None:
-        self.assertIn('joint:IsA("Motor6D") or joint:IsA("AnimationConstraint")', self.text)
-        self.assertIn("function MovePose.write(joint, target)", self.text)
+    def test_movepose_never_writes_a_joint(self) -> None:
+        for gone in ("joint.C0 =", ".Transform =", "MovePose.write", "MovePose.apply",
+                     "MovePose.bind", "AnimationConstraint", "baseC0", "restOf"):
+            self.assertNotIn(gone, self.code, "MovePose still writes a joint: " + gone)
 
-    def test_the_rest_offset_reads_c0_or_the_two_attachments(self) -> None:
-        self.assertIn("return joint.C0", self.text)
-        self.assertIn("a0.CFrame * a1.CFrame:Inverse()", self.text)
-        self.assertIn("joint.Attachment0", self.text)
+    def test_it_documents_stock_r6_clip_ownership(self) -> None:
+        self.assertIn("NO JOINT WRITES", self.text)
+        self.assertIn("stock R6", self.text)
+        self.assertIn("Hip, Shoulder and RootJoint", self.text)
 
-    def test_apply_makes_one_cframe_per_joint_and_goes_through_the_seam(self) -> None:
-        self.assertIn("function MovePose.apply(joints, state)", self.text)
-        self.assertEqual(7, self.text.count("MovePose.write(joints."),
-                         "hip, waist, neck, two shoulders and the two tuck legs are not one write each")
-
-    def test_the_lean_turns_the_hip_and_the_waist_only_twists(self) -> None:
-        self.assertIn("joints.hip = lower and lower:FindFirstChild(\"Root\")", self.text,
-                      "the lean has no hip joint to turn: it is LowerTorso.Root on an R15 rig")
-        self.assertIn("CFrame.Angles(-totalLean, 0, bank)", self.text)
-        self.assertIn("MovePose.write(joints.hip, target)", self.text)
-        self.assertIn("CFrame.Angles(0, twist, 0)", self.text,
-                      "the waist only twists, never pitches")
-        self.assertIn("if joints.waist and joints.waist ~= joints.hip then", self.text)
-        self.assertIn("CFrame.Angles(totalLean, 0, -bank * 0.5)", self.text,
-                      "the neck does not counter the lean and bank")
-        self.assertIn("joints.neck", self.text, "the head has no counter angle and will tip with the body")
+    def test_it_keeps_only_pure_direction_and_ease_math(self) -> None:
+        self.assertIn("MovePose.DIRECTIONS", self.text)
+        self.assertIn("function MovePose.ease(", self.text)
+        self.assertIn("function MovePose.step(", self.text)
+        self.assertNotIn("Camera", self.code)
 
     def test_it_needs_no_new_asset(self) -> None:
         self.assertNotIn("rbxassetid", self.text)

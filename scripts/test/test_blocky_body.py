@@ -79,6 +79,18 @@ class BlockyBodyTest(unittest.TestCase):
         kids = {name_of(child): child for child in model.findall("Item")}
         parts = {name for name, child in kids.items() if child.get("class") == "Part"}
         self.assertEqual(R6_PARTS, parts)
+        self.assertEqual(R6_PARTS | {"Humanoid"}, set(kids),
+                         "StarterCharacter must hold only the seven R6 parts and the Humanoid")
+        stock_sizes = {
+            "HumanoidRootPart": ("2", "2", "1"), "Torso": ("2", "2", "1"), "Head": ("2", "1", "1"),
+            "Left Arm": ("1", "2", "1"), "Right Arm": ("1", "2", "1"),
+            "Left Leg": ("1", "2", "1"), "Right Leg": ("1", "2", "1"),
+        }
+        for name, wanted in stock_sizes.items():
+            p = props(kids[name])
+            self.assertIn("size", p, name + " has no size")
+            got = tuple(p["size"].find(axis).text for axis in ("X", "Y", "Z"))
+            self.assertEqual(wanted, got, name + " is not at stock R6 size")
         self.assertIn("Humanoid", kids)
         self.assertEqual("Humanoid", kids["Humanoid"].get("class"))
         # HumanoidRigType.R6 is token 0; R15 is token 1.
@@ -145,6 +157,24 @@ class BlockyBodyTest(unittest.TestCase):
         block = re.search(r"Config\.BLOCKY_BODY = \{(.*?)\n\}", self.config, re.S)
         self.assertIsNotNone(block, "Config has no BLOCKY_BODY table")
         self.assertIn("enabled = true", block.group(1))
+
+    def test_no_mashup_dressing_paint_or_fake_blocks(self) -> None:
+        for forbidden in ("COLOURS", "HG_Collar", "HG_Hair", "WeldConstraint", "Weld",
+                          'Instance.new("Part")', ".Color =", ".Size =", "BrickColor",
+                          "Size =", "jacket", "trousers", "gloves", "shoes"):
+            self.assertNotIn(forbidden, self.code, "BlockyBody must not add dressing: " + forbidden)
+        self.assertIn("humanoid:ApplyDescription(desc)", self.code)
+        # Nobody else in the place paints or resizes a player rig part.
+        rig = re.compile(r"\b(Torso|Head|Left Arm|Right Arm|Left Leg|Right Leg|HumanoidRootPart)\b")
+        write = re.compile(r"\.(Color|BrickColor|Size)\s*=")
+        for path in SRC.rglob("*.luau"):
+            for line in strip_comments(text(path)).splitlines():
+                if rig.search(line) and write.search(line):
+                    self.fail("%s writes a player rig part: %s" % (path.name, line.strip()))
+        for path in (SRC / "server" / "BlockyBody.luau", SRC / "server" / "UltimateBoot.luau",
+                     SRC / "server" / "GirlCards.luau"):
+            self.assertNotIn('Humanoid:ApplyDescription', strip_comments(text(path)).replace(
+                "humanoid:ApplyDescription(desc)", ""), path.name)
 
     def test_the_switch_changes_nothing_at_all(self) -> None:
         start = self.function("start")

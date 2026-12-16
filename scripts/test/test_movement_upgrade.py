@@ -1,7 +1,10 @@
-"""Item 12 movement upgrade, switched ON (15 Dec 2026).
+"""Item 12 movement upgrade numbers and the no-write runner guard.
 
-Reads the real Luau source and runs MoveClip.luau with a small CFrame shim when the luau
-binary is present. No Studio and no playtest.
+The MoveClip table and its pure pose maths stay tested with a small CFrame shim. MovePoseRunner must
+never apply them to a player rig: the stock R6 walk and run clips own every limb joint now, and
+writing Hip, Shoulder or RootJoint C0 is what folded the legs through the torso in Play.
+
+No Studio and no playtest.
 """
 
 from __future__ import annotations
@@ -46,24 +49,22 @@ class MovementUpgradeSourceTest(unittest.TestCase):
         self.runner_code = strip_comments(self.runner)
         self.pose = MOVEPOSE.read_text(encoding="utf-8")
 
-    def test_the_switch_is_one_flag_on(self) -> None:
+    def test_the_moveclip_math_flag_stays_on_but_the_runner_never_applies_it(self) -> None:
         self.assertIn("MoveClip.UPGRADE = true", self.clip_code)
         self.assertEqual(1, len(re.findall(r"MoveClip\.UPGRADE\s*=\s*(?:true|false)", self.clip_code)))
-        for code in (self.clip_code, self.runner_code):
-            self.assertNotIn("MoveClip.UPGRADE = false", code)
-            self.assertNotIn("MoveClip.UPGRADE == false", code)
+        self.assertNotIn("MoveClip.UPGRADE = false", self.clip_code)
+        self.assertNotIn("MoveClip.UPGRADE == false", self.clip_code)
         self.assertIn("if MoveClip.UPGRADE == true then", self.clip_code)
-        self.assertIn("if MoveClip.UPGRADE then", self.runner_code)
+        self.assertNotIn("MoveClip.UPGRADE", self.runner_code,
+                         "the runner must not route the MoveClip pose onto the player rig")
 
-    def test_upgrade_path_runs_with_no_other_false_guard(self) -> None:
-        self.assertIn("if MoveClip.UPGRADE then\n\t\tMovePoseRunner.prepareUpgrade(runner, moveX, moveZ, speed, clipState, dt)",
-                      self.runner_code)
-        self.assertIn("if MoveClip.UPGRADE and runner.upgradePose then", self.runner_code)
-        self.assertIn("if MoveClip.UPGRADE then\n\t\tlocal wrote = MovePoseRunner.writeUpgrade(runner, dt)",
-                      self.runner_code)
-        self.assertIn("if wrote ~= nil then", self.runner_code)
-        self.assertNotIn("JOINT_CLIP", function_body(self.runner_code, "writeUpgrade"),
-                         "the upgraded writer must not depend on the old JOINT_CLIP route")
+    def test_runner_never_writes_a_limb_joint(self) -> None:
+        for gone in ("MovePoseRunner.writeClip", "MovePoseRunner.writeUpgrade", "MovePoseRunner.prepareUpgrade",
+                     "MovePoseRunner.stopTracks", "MovePoseRunner.releaseJoints", "MovePoseRunner.constraints",
+                     "MovePoseRunner.JOINTS", "MovePoseRunner.BASE", "MovePoseRunner.ANIMATOR_GONE",
+                     "MovePose.apply", "MovePose.bind", ".C0 =", ".Transform =", "MovePoseRunner.JOINT_CLIP"):
+            self.assertNotIn(gone, self.runner_code, "the runner still writes the player rig: " + gone)
+        self.assertIn('local _animate = character:FindFirstChild("Animate")', self.runner_code)
 
     def test_plan_numbers_are_present(self) -> None:
         block = self.clip_code[self.clip_code.index("MoveClip.UPGRADE_CFG"):self.clip_code.index("MoveClip.UPGRADE_NUMBERS")]
@@ -83,10 +84,11 @@ class MovementUpgradeSourceTest(unittest.TestCase):
         self.assertIn("MovePose.FOV = { base = 70, sprint = 78, seconds = 0.4, kick = 4, kickSeconds = 0.25 }", self.pose)
         self.assertNotIn("CurrentCamera", self.clip_code)
         self.assertNotIn("FOV", self.clip_code)
-        for body in (function_body(self.runner_code, "prepareUpgrade"), function_body(self.runner_code, "writeUpgrade")):
-            self.assertNotIn("Camera", body)
-            self.assertNotIn("MoveDirection", body)
-            self.assertNotIn("walkReverse", body)
+        tick = function_body(self.runner_code, "tick")
+        self.assertNotIn(".C0", tick)
+        self.assertNotIn(".Transform", tick)
+        self.assertIn("MovePoseRunner.turn(runner, moveX, moveZ, dt)", tick)
+        self.assertIn("MovePoseRunner.walkReverse(runner)", tick)
 
     def test_r6_only_no_new_parts_or_joints(self) -> None:
         self.assertNotIn("Instance.new", self.clip_code)
@@ -99,11 +101,11 @@ class MovementUpgradeSourceTest(unittest.TestCase):
             self.assertNotIn('["' + bad, body)
             self.assertNotIn(bad + '"] =', body)
 
-    def test_proof_string_is_printed_only_when_on(self) -> None:
+    def test_upgrade_proof_is_not_printed_or_applied_by_the_runner(self) -> None:
         for token in ("HG_HipSwing=30/44", "HG_FootReach=1.00/1.39", "HG_HipZ=12.5/18",
-                      "HG_Lean=6/16", "HG_Twist=±8", "HG_Settle=0.20", "HG_CycleFrames=24/18"):
-            self.assertIn(token, self.runner)
-        self.assertIn("if MoveClip.UPGRADE == true then\n\tprint(UPGRADE_PROOF)", self.runner)
+                      "HG_Lean=6/16", "HG_Twist=±8", "HG_Settle=0.20", "HG_CycleFrames=24/18",
+                      "UPGRADE_PROOF"):
+            self.assertNotIn(token, self.runner, "the runner still advertises the removed rig writer: " + token)
 
     def test_running_helpers_and_poses_when_present(self) -> None:
         binary = luau_binary()

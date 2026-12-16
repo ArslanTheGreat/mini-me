@@ -32,9 +32,9 @@ hash below, saying which one changed and that the note changes only when Master 
 
 | guarded item | sha256-12 of the guarded text |
 | --- | --- |
-| turn | `f9fd27569f48` |
-| walkReverse | `5ad38304b535` |
-| turnAlign.RigidityEnabled | `5ad38304b535` |
+| turn | `d37b8814caf6` |
+| walkReverse | `c1915e379040` |
+| turnAlign.RigidityEnabled | `17ab552d0fdd` |
 | walk clip id | `5681e6583765` |
 
 The repo's `MovePoseRunner.luau` is older than v635: it has no `walkReverse` and no `turnAlign`

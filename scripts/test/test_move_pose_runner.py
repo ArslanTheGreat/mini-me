@@ -20,15 +20,16 @@ def text(path: pathlib.Path) -> str:
 
 
 class RunnerWiringTest(unittest.TestCase):
-    def test_the_runner_steps_and_applies_once_a_frame(self) -> None:
+    def test_the_runner_steps_and_publishes_without_joint_writes(self) -> None:
         source = text(RUNNER)
         self.assertIn("MovePose.step(runner.state", source, "the runner never steps the pose")
-        # PASS 195: the joints are written from `MoveClip` for the idle, the walk and the run, by one call.
-        self.assertIn("MovePoseRunner.writeClip(runner.character, clipState, runner.phase, runner.dir)", source,
-                      "the runner never writes the pose")
         self.assertIn("RunService.Heartbeat:Connect", source, "the runner has no frame loop")
-        self.assertEqual(source.count("MovePoseRunner.writeClip("), 2,
-                         "the clip is written from more than the one call and its definition")
+        self.assertIn("MovePoseRunner.easeFov(runner.character, runner.state)", source)
+        self.assertIn("publish(runner.character, runner.state)", source)
+        for gone in ("MovePoseRunner.writeClip", "MovePoseRunner.writeUpgrade", "MovePoseRunner.prepareUpgrade",
+                     "MovePoseRunner.stopTracks", "MovePoseRunner.releaseJoints", "MovePose.apply",
+                     "MovePose.bind", ".C0 =", ".Transform ="):
+            self.assertNotIn(gone, source, "the runner still writes a limb joint: " + gone)
 
     def test_standing_still_writes_the_idle(self) -> None:
         source = text(RUNNER)
@@ -41,10 +42,12 @@ class RunnerWiringTest(unittest.TestCase):
                       source, "a standing character does not get a zero lean target")
         self.assertIn("MovePoseRunner.QUIET_SPEED = 0.6", source)
 
-    def test_the_right_shoulder_is_never_written(self) -> None:
+    def test_no_limb_joint_is_written_and_animate_is_left_alone(self) -> None:
         source = text(RUNNER)
-        self.assertIn("joints.shoulderRight = nil", source, "the runner still takes the right shoulder")
-        self.assertNotIn('jointOn("RightUpperArm"', source, "the runner binds the right shoulder itself")
+        for gone in ("joint.C0", ".C0 =", ".Transform =", "joints.shoulderRight", "MovePoseRunner.JOINTS"):
+            self.assertNotIn(gone, source, "the runner still touches a limb joint: " + gone)
+        self.assertIn("local _animate = character:FindFirstChild(\"Animate\") -- left alone on purpose", source)
+        self.assertIn("turnAlign.RigidityEnabled = true", source)
 
     def test_it_stops_on_death_respawn_and_leave(self) -> None:
         source = text(RUNNER)
@@ -90,8 +93,8 @@ class BindAndDeathTest(unittest.TestCase):
         source = text(RUNNER)
         self.assertIn("local function refuse(character, reason)", source, "a missing part returns silently")
         self.assertIn("warn(string.format(\"[Move] no runner for %s: %s\"", source, "the refusal is not printed")
-        self.assertIn("MovePoseRunner.REQUIRED", source, "the runner does not name the joints it cannot work without")
-        for reason in ("no Humanoid", "no HumanoidRootPart", "no joint "):
+        self.assertNotIn("MovePoseRunner.REQUIRED", source, "the runner must not require limb joints any more")
+        for reason in ("no Humanoid", "no HumanoidRootPart"):
             self.assertIn(reason, source, "the refusal for %r is missing" % reason)
 
     def test_a_second_attach_binds_nothing_twice(self) -> None:

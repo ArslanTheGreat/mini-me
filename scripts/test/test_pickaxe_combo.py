@@ -285,14 +285,35 @@ class PickaxeComboTest(unittest.TestCase):
         self.assertIn('target:SetAttribute("HG_ComboTotalFrames", PickaxeClip.COMBO_TOTAL_FRAMES)', mine)
         self.assertIn('target:SetAttribute("HG_ComboTotalSeconds", PickaxeClip.COMBO_TOTAL_SECONDS)', mine)
         # One tap path: the old fixed 0.4 s gate is gone; the action and tool hooks still call swing().
-        for gone in ("canSwing", "TOOL_GAP", "lastSwingAt"):
+        for gone in ("canSwing", "TOOL_GAP", "lastSwingAt", "hasPickaxe", "TOOL_TRAIL", "SwingTrail", "HG_TrailPool"):
             self.assertNotIn(gone, mine)
         self.assertIn('ContextActionService:BindAction("HG_Swing"', mine)
         self.assertIn("asTool.Activated:Connect", mine)
+        self.assertIn("asTool.Activated:Connect(function()\n\t\tswing()", mine)
+        self.assertIn("local function swing()", mine)
+        self.assertIn("local action, stage = PickaxeClip.comboTap(combo)", mine)
+        self.assertIn("startStrike(stage)", mine)
+        # The combo clock must exist before startStrike calls it, or the first tap throws and never swings.
+        forward_at = mine.index("local startComboLoop, stopComboLoop")
+        strike_at = mine.index("local function startStrike(stage: number)")
+        self.assertLess(forward_at, strike_at, "startStrike still calls combo functions declared after it")
+        start_block = mine[strike_at:mine.index("local function swing()", strike_at)]
+        self.assertIn("startComboLoop()", start_block)
+        self.assertIn("publishCombo(stage, \"active\", false)", start_block)
+        self.assertIn("swingArm(function()", start_block)
+        self.assertIn("stopComboLoop = function()", mine)
+        self.assertIn("startComboLoop = function()", mine)
+        self.assertIn("comboConn = RunService.Heartbeat:Connect(comboBeat)", mine)
+        # The R6 arm plays on every click with no pickaxe/R6-attribute gate that can be false on the swapped body.
+        self.assertIn('PickaxeSwing.play(ch, "swing", onImpact)', mine)
+        swing = self.swing
+        self.assertIn('character:GetAttribute("HG_ComboStage")', swing)
+        self.assertIn("return PickaxeSwing.playR6(character, kind, onImpact)", swing)
+        for gate in ("HG_BodyRig", "HumanoidRigType", "Enum.HumanoidRigType.R15"):
+            self.assertNotIn(gate, swing, "the R6 swing must not gate on " + gate)
         # The remote is sent in the swingArm impact callback, not on the tap.
-        self.assertIn("swingArm(false, trail, function()", mine)
         fire_at = mine.index("ev:FireServer(aim)")
-        arm_at = mine.index("swingArm(false, trail, function()")
+        arm_at = mine.index("swingArm(function()")
         self.assertLess(arm_at, fire_at)
         self.assertNotIn("ev:FireServer(aim)\n\ttask.delay", mine)
         # No movement speeds, wind, stamina or HUD files are touched here.

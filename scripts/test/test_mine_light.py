@@ -108,7 +108,9 @@ class MineLightTest(unittest.TestCase):
     def test_dust_and_sound_ride_the_contact_frame_only(self) -> None:
         client = CLIENT.read_text()
         # the swing remote is fired from the pose clock's impact callback, not on the click
-        self.assertIn("swingArm(false, trail, function()", client)
+        self.assertIn("swingArm(function()", client)
+        for gone in ("SwingTrail", "HG_TrailPool", "TOOL_TRAIL"):
+            self.assertNotIn(gone, client, "removed swing trail is back: " + gone)
         self.assertIn("ev:FireServer(aim)", client)
         self.assertNotIn("ev:FireServer(aim)\n\ttask.delay", client)
         # and the server makes the dust and the sound in the same call as the hit

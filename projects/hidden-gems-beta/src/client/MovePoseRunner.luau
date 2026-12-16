@@ -3,17 +3,18 @@
 -- Pass 162: the movement pose, wired to the character, one runner per player.
 --
 -- WHAT IT DOES
---   Every frame it reads the move vector the Humanoid is walking on, the real speed and the sprint state, calls
---   `Shared/MovePose.step`, then `MovePose.apply` once. That is the whole wiring: no clip, no new asset, walk 18
---   and sprint 26 unchanged, `Shared/LocomotionSet` still owns idle, walk, run, jump and fall.
+--   Every frame it reads the move vector, the real speed and the sprint state, calls `Shared/MovePose.step`, turns
+--   the root with one `AlignOrientation`, reverses the stock walk clip for backward input, widens the sprint FOV
+--   and publishes the `HG_Pose*` attributes. Walk 18 and sprint 26 are unchanged.
 --
 -- WHAT IT LEAVES ALONE
---   The right arm. `Shared/PickaxeSwing.playR6` owns the `Right Shoulder` Motor6D on the R6 rig while a swing
---   runs with the `Right Arm` block. This runner never writes the right shoulder. `PickaxeMotorChain` stays off.
+--   Every limb joint. The stock R6 `Animate` walk and run clips own the hips, shoulders and RootJoint. This runner
+--   never writes a joint C0 or Transform, so it cannot fold the legs through the torso. `PickaxeSwing.playR6` is
+--   the only writer of the `Right Shoulder` during a swing. `PickaxeMotorChain` stays off.
 --
 -- WHEN IT IS QUIET
---   Standing still, the pose is not written at all: the clips own the joints and nothing here fights them. The
---   runner starts on every spawn and stops on death, respawn and leave, so a dead rig is never written.
+--   Standing still, the runner publishes attributes only; the stock clips own the joints. The runner starts on
+--   every spawn and stops on death, respawn and leave, so a dead rig is never touched.
 --
 -- FAIL LOUDLY (pass 162)
 --   `Died` is not an event on a Model: connecting to it threw, and the throw killed `attach` after the
@@ -44,27 +45,13 @@ local LocomotionSet = require(ReplicatedStorage:WaitForChild("Shared"):WaitForCh
 -- PASS 190: THE JOINTS, NOT A CLIP. An uploaded animation loads with Length 0.000, so the walk and the run are
 -- written straight to each R6 `Motor6D` from one table in `Shared/MoveClip`.
 local MoveClip = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("MoveClip"))
--- ITEM 12 proof: printed once when Master turns MoveClip.UPGRADE on.
-local UPGRADE_PROOF = "HG_HipSwing=30/44 HG_FootReach=1.00/1.39 HG_HipZ=12.5/18 HG_Lean=6/16 HG_Twist=±8 HG_Settle=0.20 HG_CycleFrames=24/18"
-if MoveClip.UPGRADE == true then
-	print(UPGRADE_PROOF)
-end
 -- PASS 187: THE UPLOADED ROUTE. A `KeyframeSequence` built at run time read identity on every joint of this rig
 -- (measured at 22.5 and 24 studs), while an uploaded clip moved the same joints. So the walk, the run and the idle
 -- are all uploaded R6 clips by id again, and `Shared/WalkClip` is parked, not tuned.
 
 MovePoseRunner.TRACKS = {}
-MovePoseRunner.JOINTS = {}
-MovePoseRunner.BASE = {}
-MovePoseRunner.ANIMATOR_GONE = {}
--- PASS 191: ON. The character is the stock R6 rig, whose joints are `Motor6D`, and the C0 write is the way
--- to pose one from a script.
--- on the property and did not move the rig.
--- PASS 245: ROBLOX'S OWN ANIMATION SET DRIVES THE PLAYER. The NPCs in `server/People.luau` play the stock R6
--- assets - idle 507766666, walk 507777826, run 507767714 - and they read better than the hand-posed body. So the
--- hand-posed writer is OFF behind this flag, and `Animate` is left alone to run the real clips. The writer and its
--- numbers stay here, unused, ready to come back if the clips ever look worse.
-MovePoseRunner.JOINT_CLIP = false
+-- ROBLOX'S OWN R6 ANIMATION SET DRIVES THE PLAYER. `Animate` is left alone to run the stock R6 walk and run
+-- clips. This runner never writes a limb joint C0 or Transform.
 -- How fast the body turns toward travel, in degrees a second.
 local TURN_RATE = 360
 -- PASS 306: the most a strafe leans the body off the camera's facing, in degrees. A sideways walk does not
@@ -182,208 +169,9 @@ function MovePoseRunner.purge(character, wantedName)
 	return removed
 end
 
--- PASS 190: THE JOINTS THE CLIP WRITES. Every R6 `Motor6D` on the character, by name, found once.
-function MovePoseRunner.constraints(character)
-	local map = MovePoseRunner.JOINTS[character]
-	if map then
-		return map
-	end
-	map = {}
-	for _, item in ipairs(character:GetDescendants()) do
-		-- The player rig is stock R6: every joint is a `Motor6D`, written through its C0.
-		if item:IsA("Motor6D") then
-			map[item.Name] = item
-		end
-	end
-	MovePoseRunner.JOINTS[character] = map
-	return map
-end
-
--- Write one state's numbers to the R6 `Motor6D` joints.
-function MovePoseRunner.writeClip(character, state, phase, dir)
-	local pose = MoveClip.pose(state, phase, dir)
-	if not pose then
-		return 0
-	end
-	local map = MovePoseRunner.constraints(character)
-	local written = 0
-	local base = MovePoseRunner.BASE[character]
-	if not base then
-		base = {}
-		for name, joint in pairs(map) do
-			base[name] = joint.C0
-		end
-		MovePoseRunner.BASE[character] = base
-	end
-	for name, turn in pairs(pose) do
-		local joint = map[name]
-		local rest = base[name]
-		if MoveClip.UPGRADE == true and MovePose.baseC0 and MovePose.baseC0[joint] then
-			rest = MovePose.baseC0[joint]
-		end
-		if joint and joint.Parent and rest then
-			-- PASS 240: PRE-MULTIPLY IN THE TORSO'S FRAME. Every R6 limb joint carries a 90 degree Y in its C0, so a
-			-- rotation on the joint's own X swings the limb inward. A rotation placed BEFORE the base takes the
-			-- torso's axes instead, where X is forward: the limb swings forward and back on any rig. The base C0 is
-			-- captured once and never recomputed, so nothing can drift frame to frame.
-			if MoveClip.UPGRADE == true then
-				-- ITEM 12: carry all three axes so hip Z angles and torso/hip twist reach the R6 joints.
-				local rx, ry, rz = turn:ToEulerAnglesXYZ()
-				joint.C0 = CFrame.Angles(rx, ry, rz) * rest
-			else
-				local pitch = select(1, turn:ToEulerAnglesXYZ())
-				joint.C0 = CFrame.Angles(pitch, 0, 0) * rest
-			end
-			joint.Transform = CFrame.new(0, turn.Position.Y, 0)
-			written += 1
-		end
-	end
-	return written
-end
-
--- ITEM 12: advance the upgraded gait and steer the stop settle. Runs only when MoveClip.UPGRADE is true.
-function MovePoseRunner.prepareUpgrade(runner, moveX, moveZ, speed, clipState, dt)
-	local root = runner.root
-	local dir = runner.dir or {}
-	runner.dir = dir
-	local x = moveX or 0
-	local z = moveZ or 0
-	local len = math.sqrt(x * x + z * z)
-	local lat = 0
-	if len > 0.0001 and root then
-		local right = root.CFrame.RightVector
-		lat = math.clamp((x / len) * right.X + (z / len) * right.Z, -1, 1)
-	end
-	dir.lat = lat
-	dir.speed = speed or 0
-	local active = if clipState == "walk" or clipState == "run" then clipState else nil
-	if active then
-		runner.settleTime = nil
-		runner.settleState = nil
-		runner.settlePhase = nil
-		runner.upgradePose = active
-		runner.lastUpgradeClip = active
-		local target = if active == "run" or (speed or 0) >= MoveClip.UPGRADE_CFG.paceSpeed then 1 else 0
-		runner.upgradeBlend = MovePose.ease(runner.upgradeBlend or 0, target, dt or 0, MoveClip.UPGRADE_CFG.paceSeconds)
-		local blend = runner.upgradeBlend or 0
-		local walkRate = 1 / (MoveClip.CYCLE.walk or 0.8)
-		local runRate = 1 / (MoveClip.CYCLE.run or 0.6)
-		local rate = walkRate + (runRate - walkRate) * blend
-		runner.phase = ((runner.phase or 0) + (dt or 0) * rate) % 1
-		dir.settleScale = 1
-		return
-	end
-	if not active and clipState == "idle" and (runner.lastUpgradeClip == "walk" or runner.lastUpgradeClip == "run") and runner.settleTime == nil then
-		runner.settleTime = 0
-		runner.settleState = runner.lastUpgradeClip
-		runner.settlePhase = runner.phase or 0
-	end
-	if clipState == "idle" and runner.settleTime ~= nil and runner.settleState then
-		runner.settleTime = runner.settleTime + (dt or 0)
-		if runner.settleTime >= MoveClip.UPGRADE_CFG.settleSeconds then
-			runner.settleTime = nil
-			runner.settleState = nil
-			runner.settlePhase = nil
-			runner.upgradePose = nil
-			runner.lastUpgradeClip = nil
-		else
-			runner.upgradePose = runner.settleState
-			dir.settleScale = MoveClip.settleScale(runner.settleTime)
-		end
-		return
-	end
-	runner.settleTime = nil
-	runner.settleState = nil
-	runner.settlePhase = nil
-	runner.upgradePose = nil
-	runner.lastUpgradeClip = nil
-end
-
-local writeClipFn = MovePoseRunner.writeClip
-
--- ITEM 12: write the upgraded pose to the R6 joints while moving or settling; hand idle back to the clips.
-function MovePoseRunner.writeUpgrade(runner, dt)
-	local character = runner.character
-	local poseState = runner.upgradePose
-	if not poseState then
-		if MovePoseRunner.ANIMATOR_GONE[character] then
-			MovePoseRunner.restoreAnimator(character)
-		end
-		return nil
-	end
-	MovePoseRunner.stopTracks(character)
-	local phase = runner.phase or 0
-	local dir = runner.dir or {}
-	local scale = 1
-	if runner.settleTime ~= nil and runner.settleState then
-		poseState = runner.settleState
-		phase = runner.settlePhase or phase
-		scale = MoveClip.settleScale(runner.settleTime)
-	end
-	dir.settleScale = scale
-	local written = writeClipFn(character, poseState, phase, dir)
-	character:SetAttribute("HG_UpgradeHipSwing", if poseState == "run" then 44 else 30)
-	character:SetAttribute("HG_UpgradeSide", math.floor((dir.settleScale or 1) * 100 + 0.5) / 100)
-	return written
-end
-
--- Hand the joints back to the clips: the identity turn, so the idle clip's own values are what show.
-function MovePoseRunner.releaseJoints(character)
-	local map = MovePoseRunner.JOINTS[character]
-	if not map then
-		return 0
-	end
-	local released = 0
-	for _, joint in pairs(map) do
-		if joint.Parent then
-			joint.Transform = CFrame.identity
-			released += 1
-		end
-	end
-	return released
-end
-
--- PASS 193: THE ANIMATOR IS THE SECOND WRITER. Measured at 18 studs with no tracks playing: ten samples
--- 0.04 s apart read Root.Transform 4.0, then -0.0, -0.0 ... while the body stayed at 2.0 degrees. So the
--- Animator writes its own (identity) value over ours on every frame, and a track at weight 0 blends just as
--- well as one at weight 1. Destroying the Animator and reading again gave Root 4.0 and body 6.0, so the write
--- is kept once the Animator is gone. It is rebuilt when the body goes back to idle, so the idle clip still runs.
-function MovePoseRunner.stopTracks(character)
-	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	local animator = humanoid and humanoid:FindFirstChildOfClass("Animator")
-	if not animator then
-		return 0
-	end
-	local stopped = 0
-	for _, track in ipairs(animator:GetPlayingAnimationTracks()) do
-		track:Stop(0)
-		track:Destroy()
-		stopped += 1
-	end
-	animator:Destroy()
-	MovePoseRunner.ANIMATOR_GONE[character] = true
-	MovePoseRunner.TRACKS[character] = {}
-	return stopped + 1
-end
-
--- Bring the Animator back once our numbers stop writing, so the idle clip has something to load into.
-function MovePoseRunner.restoreAnimator(character)
-	if not MovePoseRunner.ANIMATOR_GONE[character] then
-		return false
-	end
-	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	if not humanoid or humanoid:FindFirstChildOfClass("Animator") then
-		MovePoseRunner.ANIMATOR_GONE[character] = nil
-		return false
-	end
-	local animator = Instance.new("Animator")
-	animator.Name = "Animator"
-	animator.Parent = humanoid
-	MovePoseRunner.ANIMATOR_GONE[character] = nil
-	MovePoseRunner.TRACKS[character] = {}
-	return true
-end
-
+-- NO JOINT WRITES. The old `writeClip`, `prepareUpgrade`, `writeUpgrade`, `releaseJoints` and `stopTracks`
+-- helpers were removed: they wrote R6 Hip, Shoulder and RootJoint C0 and destroyed the Animator, which folded
+-- the legs into the torso. The stock R6 walk and run clips own every limb joint now.
 
 -- Turn the body and pick the heading. Called once a frame before the joints are written.
 function MovePoseRunner.turn(runner, moveX, moveZ, dt)
@@ -513,10 +301,7 @@ function MovePoseRunner.playClips(character, state)
 end
 
 MovePoseRunner.QUIET_SPEED = 0.6 -- studs/s. Below this the character is standing, and the pose writes nothing.
--- The joints the pose cannot work without. The waist carries the turn, the lean and the bank; a character with
--- no waist joint gets no runner, rather than a runner that writes half a pose every frame.
-MovePoseRunner.REQUIRED = { "waist" }
-
+-- The runner needs no joints: the stock R6 clips own every limb, and the root turn uses AlignOrientation.
 local runners = {}
 MovePoseRunner.runners = runners
 
@@ -580,61 +365,13 @@ function MovePoseRunner.attach(character)
 	if not root then
 		return refuse(character, "no HumanoidRootPart")
 	end
-	local joints = MovePose.bind(character)
-	-- PASS 175: ONE CLIP STACK. Roblox's own `Animate` script was playing its idle, walk and run beside our
-	-- `HG_idle`, `HG_walk` and `HG_run` at the same priorities, and two clips blended together do not make a
-	-- run: the torso folds and the arms trail. Measured in Play: with `Animate` disabled the only track left is
-	-- `HG_run w=1.00` and the body reads upright. So the stock script is switched off here, once per character.
-	-- PASS 178: THE FOREIGN CLIP, FOUND. Asset 14366558676 was never ours and was never in the repo: it is
-	-- `Workspace.<npc>.Animate.mood.Animation1`, an NPC mood animation built by `ServerScriptService.BetaServer.
-	-- People`. The player's character carries that same `Animate` script, and it re-parses its `mood` folder and
-	-- plays at weight 1.00 over our run, which is why our run never reached the screen. `Disabled = true` is not
-	-- enough for a script that has already started its own tracks, so the script is removed from the character
-	-- and its `mood` animations are cleared. This is the source, not a filter: nothing on this character can play
-	-- a clip except `MovePoseRunner.clips`.
-	-- PASS 245: `Animate` IS KEPT. Destroying it was right while the pose writer owned the joints; now the stock
-	-- clips are the look, so the script that plays idle, walk, run, jump, fall and climb must survive attach.
-	local animate = character:FindFirstChild("Animate")
-	-- PASS 246: `Animate` WAS DISABLED, NOT JUST DESTROYED. A live read showed `Disabled=true` on a character
-	-- whose Animate was still there, with all nine clips inside it and no track playing, so nothing moved the
-	-- limbs. Keeping the script was not enough: it has to be switched back on.
-	if animate and animate:IsA("BaseScript") then
-		-- PASS 258: `Animate` is left completely alone. Master's system never disables it and never swaps ids;
-		-- one script turns the joints on top of the stock clips.
-	end
-	-- PASS 289: THE STOP IS THE POSE WRITER'S, NOT THE PLAYER'S. This block ran on every attach whatever the flag
-	-- said, and on this R6 rig the runner then refuses (no `waist` joint), so the only thing it ever did was stop
-	-- the stock clips: the character walked with the Animator empty and the legs still. A stopped track is part of
-	-- owning the joints, so it now runs only while `JOINT_CLIP` is on and the writes are the look.
-	if MovePoseRunner.JOINT_CLIP then
-		local animator = humanoid:FindFirstChildOfClass("Animator")
-		if animator then
-			for _, live in ipairs(animator:GetPlayingAnimationTracks()) do
-				live:Stop(0)
-			end
-		end
-	end
-	-- PASS 180: the tracks are NOT dropped on attach. Dropping them here is what let a reload stop a clip in the
-	-- middle of a stride, so every attach made a new set and the mixer saw two clips at once.
-	-- The right shoulder is never this runner's: `PickaxeIK` puts one IKControl on that chain for the length of
-	-- a swing, and a second writer on the same chain makes the arm jitter. Dropping the row here is the whole
-	-- guard, and `MovePose.apply` skips a joint it does not have.
-	joints.shoulderRight = nil
-	local missing = {}
-	for _, name in ipairs(MovePoseRunner.REQUIRED) do
-		if not joints[name] then
-			table.insert(missing, name)
-		end
-	end
-	if #missing > 0 then
-		return refuse(character, "no joint " .. table.concat(missing, ", "))
-	end
+	-- Stock R6 `Animate` clips own every joint; this runner never writes a joint.
+	local _animate = character:FindFirstChild("Animate") -- left alone on purpose
 
 	local runner = {
 		character = character,
 		humanoid = humanoid,
 		root = root,
-		joints = joints,
 		state = MovePose.newState(),
 		written = 0,
 		connections = {},
@@ -784,8 +521,8 @@ function MovePoseRunner.tick(runner, dt: number)
 	runner.clip = clipState
 	MovePose.step(runner.state, { moveX = moveX, moveZ = moveZ, speed = speed, sprint = sprinting, sprintInput = sprinting or (Players.LocalPlayer ~= nil and Players.LocalPlayer:GetAttribute("HG_Sprint") == true) }, dt)
 	-- PASS 308: the PASS 188 zeroing of outLean and outBank while a clip plays is removed for FEEL-PASS; the
-	-- lean and bank are written through MovePose.apply below and published. These seven lines keep the baseline
-	-- line anchors for MovePoseRunner.turn and walkReverse exactly where docs/BASELINE-MOVEMENT.md pins them.
+	-- lean and bank are published as attributes; no joint is written. These seven lines keep the baseline
+	-- line anchors for MovePoseRunner.turn and walkReverse where docs/BASELINE-MOVEMENT.md pins them.
 	--
 	--
 	--
@@ -797,9 +534,6 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- the body actually travels, in eight sectors, blended over about 0.12 s so it cannot snap.
 	MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	MovePoseRunner.walkReverse(runner)
-	if MoveClip.UPGRADE then
-		MovePoseRunner.prepareUpgrade(runner, moveX, moveZ, speed, clipState, dt)
-	end
 	-- PASS 316: THE DOUBLE JUMP TUCK. PlayerMoves stamps `HG_DoubleJumpAt` on the second jump only. While
 	-- the body is in the air, `MovePose.tuckAt` plays one 0.20 s tuck (peak at 0.10 s) and returns to 0.
 	-- `HG_TuckHold` is a proof-only NumberValue that pins the tuck time for a still; normal play has none.
@@ -821,49 +555,9 @@ function MovePoseRunner.tick(runner, dt: number)
 	local liftTarget = MovePoseRunner.stepLiftTarget(runner, moveX, moveZ, speed)
 	runner.lift = MovePose.easeLift(runner.lift or 0, liftTarget, dt)
 	runner.state.outLift = runner.lift
-	if MoveClip.UPGRADE and runner.upgradePose then
-		runner.poseWrites = 0
-	else
-		runner.poseWrites = MovePose.apply(runner.joints, runner.state)
-	end
+	runner.poseWrites = 0
 	MovePoseRunner.publishFeel(runner, moveX, moveZ)
-	if MoveClip.UPGRADE then
-		local wrote = MovePoseRunner.writeUpgrade(runner, dt)
-		if wrote ~= nil then
-			MovePoseRunner.easeFov(runner.character, runner.state)
-			publish(runner.character, runner.state)
-			return wrote
-		end
-	end
-	-- PASS 190: OUR WALK AND RUN ARE WRITTEN TO THE JOINTS. No track plays while they do, so nothing fights over
-	-- the same property, and the phase advances by the clip's own cycle time.
-	-- PASS 190: MEASURED, AND OFF. The writes land on the property (read back at 18 studs: hip -11.0, knee 11.1,
-	-- shoulder -58.0/0.0/14.2, elbow 70.0) but the rig does not follow: the side frames at 18 and 24 studs show
-	-- the same standing column, and the body pitch reads 0.0. So a raw joint write is not the layer
-	-- that moves this rig from a script, and the flag stays false until a route is found that does. The numbers
-	-- and the writer stay here, ready for that route.
-	if MovePoseRunner.JOINT_CLIP then
-		MovePoseRunner.stopTracks(runner.character)
-		-- PASS 198: THE PHASE FOLLOWS THE SPEED. One cycle covers `STRIDE` studs, so at 18 the walk steps at
-		-- 18 / 4.6 cycles a second and the planted foot keeps up with the ground. The cadence is capped so a
-		-- pushed character cannot spin the legs.
-		local stride = MoveClip.STRIDE and MoveClip.STRIDE[clipState]
-		local cadence = (stride and speed > 0.5) and math.clamp(speed / stride, 0, 6) or (1 / (MoveClip.CYCLE[clipState] or 0.8))
-		runner.phase = ((runner.phase or 0) + dt * cadence) % 1
-		-- PASS 237: THE PHASE HOLD. A NumberValue named HG_PhaseHold pins the phase to the value it holds, so one
-		-- still can be taken at an exact point of the stride instead of waiting for a good moment. Nothing is
-		-- pinned unless the value exists, so normal play is untouched.
-					local phaseHold = ReplicatedStorage:FindFirstChild("HG_PhaseHold")
-			if phaseHold then
-				runner.phase = phaseHold.Value
-			end
-		runner.written = MovePoseRunner.writeClip(runner.character, clipState, runner.phase, runner.dir)
-		MovePoseRunner.easeFov(runner.character, runner.state)
-		publish(runner.character, runner.state)
-		return runner.written
-	end
-	-- PASS 195: NO CLIP FOR THE PLAYER, NOT EVEN THE IDLE. The idle is written from `MoveClip` like the walk and
-	-- the run, so the Animator is not brought back and no stock clip can lay the body down.
+	-- The stock R6 `Animate` walk and run clips drive the limbs. No joint C0 or Transform is written here.
 	MovePoseRunner.easeFov(runner.character, runner.state)
 	publish(runner.character, runner.state)
 	return 0

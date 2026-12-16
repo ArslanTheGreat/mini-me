@@ -1,8 +1,8 @@
 """Pass 160 gates: the pickaxe's look and its hit juice.
 
-The profile table, the strike window and the hit-point rule are read from `Shared/PickaxeJuice.luau`, and the
-effects are read from `Client/PickaxeJuiceClient.luau`. The swing itself is not this pass's file, so the test
-also pins that the juice is wired by a wrapper and that no gameplay value is written from the client.
+The profile table and the hit-point rule are read from `Shared/PickaxeJuice.luau`, and the effects are read
+from `Client/PickaxeJuiceClient.luau`. The swing trail and aura are gone, the swing is not wrapped here, and no
+gameplay value is written from the client.
 """
 
 from __future__ import annotations
@@ -55,9 +55,11 @@ class ProfileTableTest(unittest.TestCase):
 
     def test_the_whole_pass_has_one_switch(self) -> None:
         self.assertIn("enabled = true", self.juice)
-        for flag in ("trail", "aura", "flash", "chips", "sound", "shake", "numbers", "banner"):
+        for flag in ("flash", "chips", "sound", "shake", "numbers", "banner"):
             self.assertIn(f"\t{flag} = true", self.juice, flag)
             self.assertIn(f'Juice.on("{flag}")', self.client, flag)
+        for gone in ("trail", "aura"):
+            self.assertNotIn(f'Juice.on("{gone}")', self.client, gone)
         self.assertIn("if not CONFIG.enabled then", self.client)
 
 
@@ -79,18 +81,22 @@ class StrikeWindowTest(unittest.TestCase):
         self.assertNotIn("trailToFrame", self.juice)
         self.assertNotIn("0.4000", self.juice.split("CONFIG")[-1])
 
-    def test_the_trail_is_off_until_a_swing_opens_it(self) -> None:
-        self.assertIn("trail.Enabled = false", self.client)
-        self.assertIn("trail.Enabled = true", self.client)
-        # the window closes on its own timer, so a swing that is cut short cannot leave it on
-        self.assertIn("toSeconds + trail.Lifetime", self.client)
+    def test_no_trail_or_aura_parts_or_attachments_remain(self) -> None:
+        for gone in ("HG_TrailA", "HG_TrailB", "HG_Slash", "HG_Aura",
+                     'Instance.new("Trail")', 'Instance.new("Attachment")', 'Instance.new("PointLight")',
+                     "buildTrail", "buildAura", "openTrailWindow", "state.trail", "state.aura"):
+            self.assertNotIn(gone, self.client, "pickaxe trail/aura is still in PickaxeJuiceClient: " + gone)
+        mine = text(CLIENT / "MineLifeClient.luau")
+        for gone in ("SwingTrail", "HG_TrailPool", "TOOL_TRAIL", "ensureTrailPool", "trailSlots"):
+            self.assertNotIn(gone, mine, "yellow swing trail is still in MineLifeClient: " + gone)
+        self.assertIn("PickaxeSwing.play(ch, \"swing\", onImpact)", mine)
 
-    def test_the_swing_is_wrapped_not_edited(self) -> None:
+    def test_the_swing_is_not_wrapped_or_edited(self) -> None:
         swing = text(SHARED / "PickaxeSwing.luau")
         self.assertNotIn("Juice", swing)
-        self.assertIn("local play = PickaxeSwing.play", self.client)
-        self.assertIn("PickaxeSwing.play = function(character, kind, onImpact)", self.client)
-        self.assertIn("local length = play(character, kind, onImpact)", self.client)
+        self.assertNotIn("PickaxeSwing", self.client)
+        self.assertNotIn("HG_JuiceWrapped", self.client)
+        self.assertNotIn("PickaxeSwing.play", self.client)
 
 
 class HitFeedbackTest(unittest.TestCase):
@@ -162,14 +168,16 @@ class ClientOnlyTest(unittest.TestCase):
         self.assertIn("disconnectAll()", self.client.split("humanoid.Died:Connect")[1].split("end))")[0])
         self.assertIn("child == state.tool", self.client)
         self.assertIn("releaseTool()", self.client)
-        self.assertIn("state.trail:Destroy()", self.client)
-        self.assertIn("state.aura:Destroy()", self.client)
+        self.assertNotIn("state.trail", self.client)
+        self.assertNotIn("state.aura", self.client)
 
-    def test_the_trail_and_aura_are_parts_of_the_handle_not_new_meshes(self) -> None:
-        self.assertIn('Instance.new("Trail")', self.client)
-        self.assertIn('Instance.new("PointLight")', self.client)
+    def test_pickaxe_has_no_trail_aura_or_new_mesh(self) -> None:
+        code = "\n".join(line.split("--", 1)[0] for line in self.client.splitlines())
+        for gone in ('Instance.new("Trail")', 'Instance.new("PointLight")', 'Instance.new("Attachment")'):
+            self.assertNotIn(gone, code)
         self.assertNotIn("MeshId", self.client)
         self.assertNotIn("MeshPart", self.client)
+        self.assertIn('Instance.new("Part")', self.client)  # only the pooled hit flash/chips/numbers
 
 
 if __name__ == "__main__":

@@ -1,3 +1,15 @@
+### [2026-12-16 03:16] FROM: BUFFY
+
+**claim holds; the four owner-Play faults are fixed in the repo: no BlockyBody dressing, no yellow trail, no MovePoseRunner limb joint writes, and every pickaxe click reaches the 3-hit R6 right-arm swing; PC chat does the Play check**
+
+**Roasted:** the owner played the build and found the avatar dressing, the yellow trail, legs through the torso and a pickaxe that never swung. The repo copy of `BlockyBody` had no dressing, but that did not help the saved place; the yellow trail makers were still in both client files; `MovePoseRunner` wrote limb `C0` over stock R6 `Animate`; and `MineLifeClient.startStrike` called `startComboLoop()`/`stopComboLoop()` before those local functions existed, so the click threw a nil-global error before `PickaxeSwing.play`. No Studio or Play proof here, so none of this is Play-verified yet.
+
+**Fixed:** `BlockyBody.luau` is stock R6 at stock Roblox sizes with only the player's own `HumanoidDescription` look, no `COLOURS` paint, no `HG_Collar`, no `HG_Hair` and no welded fake blocks; the swap fallback and `[BlockyBody]` log lines stay. `test_blocky_body.py` now refuses any dressing and any other `src` file that paints or resizes a rig part. `MineLifeClient.swingArm` has no `SwingTrail` pool; `PickaxeJuiceClient` has no `HG_TrailA`, `HG_TrailB`, `HG_Slash`, aura, trail/aura builders, parts or attachments. `MovePoseRunner` and `MovePose` write no Hip, Shoulder or RootJoint `C0` or `Transform`; turn, step lift, walk reverse, FOV and attributes remain and stock R6 `Animate` clips drive the limbs. `MineLifeClient` forward-declares `local startComboLoop, stopComboLoop` before `startStrike`, assigns them later, has no client `hasPickaxe` gate, and calls `PickaxeSwing.play(ch, "swing", onImpact)` so any left click plays the 3-hit R6 right-arm swing. Tests updated to match; `docs/BASELINE-MOVEMENT.md` hashes refreshed; docs, day page and feed updated.
+
+**Verified:** focused suite passes (209 tests, 1 skipped in `test_all_luau_parse` proof); `test_all_luau_parse` reads 140 files with 0 syntax errors; beta `rojo build` builds. `maintain.py --check --tests 1516`, `day_page.py --check` and `queue_check.py` pass. Full discovery in this VM has pre-existing unrelated reds (missing DejaVu fonts for `test_card_render`, stale proof hashes, crater guard, clip-spec, module contract, read-only `HudButtons` 11 px); no regression from this pass in the focused guards. No Studio or Play proof here.
+
+**New problems:** the PC chat still owes the frame-by-frame Play check of these four fixes in the saved place (and the Studio copy must remove the mashup dressing the owner saw there). Nothing here can confirm the trail is visually gone, the legs stay in the torso, or the swing shows on screen until that Play run.
+
 ### [2026-12-16 03:07] FROM: BUFFY
 
 **claim holds; the R6 acceptance gate is written in docs/R6-ACCEPTANCE.md and docs/MAP-AUDIT-20.md: 10 real-play checks the owner will use for this rebuild; Boofy told; no row passed here; no game code**

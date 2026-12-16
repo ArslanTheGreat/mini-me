@@ -269,21 +269,19 @@ faults stay open until the build chat's fix lands and the owner checks Play agai
 
 | fault | files | what the owner found | state |
 | --- | --- | --- | --- |
-| Avatar is a mashup, not a pure stock R6 blocky body | `projects/hidden-gems-beta/src/server/BlockyBody.luau` | `BlockyBody.luau` paints fixed colours (jacket torso, blue trousers, white gloves, white shoes) and welds fake blocks onto the rig (`HG_Collar`, an `HG_Hair` model of about nine blocks). The dressing must go. **Repo caveat:** the `BlockyBody.luau` in `origin/main` at `53d40da` has no `HG_Collar`, `HG_Hair`, fixed-colour paint or weld lines; the dressing is in the build/place the owner played, not in this repo copy. | open |
-| Legs lift up through the torso when running | `projects/hidden-gems-beta/src/client/MovePoseRunner.luau` | `writeClip` writes `joint.C0` (and `joint.Transform`) on R6 `Motor6D` limb joints; the legs lift into the torso during a live run. | open |
-| Yellow swing trail still present | `projects/hidden-gems-beta/src/client/MineLifeClient.luau` (`swingArm`, `ensureTrailPool`, `SwingTrail`, `TOOL_TRAIL`), `projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau` (`buildTrail`, `HG_Slash`, `openTrailWindow`) | the owner asked for the yellow swing trail to be removed; `swingArm` still moves a Neon `SwingTrail` part in tier colours and `PickaxeJuiceClient` still builds an `HG_Slash` Trail ribbon from the tier glow colour. | open |
-| Pickaxe never swings in live play | `projects/hidden-gems-beta/src/shared/PickaxeSwing.luau` (`playR6`, `BindToRenderStep` writer), `projects/hidden-gems-beta/src/client/MineLifeClient.luau` (`swingArm` calls `PickaxeSwing.play`), `projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau` (wraps `PickaxeSwing.play`) | the owner reports the pickaxe never swings in live play. The code has only the R6 `Right Shoulder` writer; no live Play proof exists here. | open |
+| Avatar is a mashup, not a pure stock R6 blocky body | `projects/hidden-gems-beta/src/server/BlockyBody.luau` | Fixed in repo 03:16 UTC: the repo `BlockyBody.luau` has no fixed `COLOURS` paint, no `HG_Collar`, no `HG_Hair` and no welded fake blocks; the owner-played build must be cleaned in Studio by the PC chat. Tests now refuse any dressing or rig repaint/resize and verify stock R6 part sizes. | fixed in repo; Play check pending |
+| Legs lift up through the torso when running | `projects/hidden-gems-beta/src/client/MovePoseRunner.luau` | Fixed in repo 03:16 UTC: `MovePoseRunner` and `MovePose` write no Hip, Shoulder or RootJoint C0 or Transform; stock R6 `Animate` walk and run clips drive the limbs. Only turn, step lift, walk reverse, FOV and attributes remain. | fixed in repo; Play check pending |
+| Yellow swing trail still present | `projects/hidden-gems-beta/src/client/MineLifeClient.luau`, `projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau` | Fixed in repo 03:16 UTC: the `SwingTrail` pool is gone from `swingArm`; `HG_TrailA`, `HG_TrailB`, `HG_Slash`, the aura and all trail/aura builders and cleanup are gone from `PickaxeJuiceClient`. No leftover parts or attachments. | fixed in repo; Play check pending |
+| Pickaxe never swings in live play | `projects/hidden-gems-beta/src/client/MineLifeClient.luau`, `projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau`, `projects/hidden-gems-beta/src/shared/PickaxeSwing.luau` | Fixed in repo 03:16 UTC: `startStrike` called `startComboLoop()` and `stopComboLoop()` before those local functions existed, so the click threw a nil-global error before `PickaxeSwing.play`. The two are forward-declared before `startStrike` and assigned later; the client `hasPickaxe` gate is gone; any left click with the pickaxe plays the 3-hit R6 right-arm swing. | fixed in repo; Play check pending |
 
-**Status after `bf3381e` (2026-12-16 03:05 UTC):** all four owner-Play faults stay open until the
-build chat's next push lands. `bf3381e` ships a real R6 `StarterCharacter.rbxmx` and makes
-`BlockyBody` copy the player's look and act as the fallback; the repo `BlockyBody.luau` has no
-`HG_Collar`, `HG_Hair`, fixed-colour paint or weld lines, so the dressing the owner saw is in the
-build/place, not this repo copy. `MovePoseRunner.luau` still writes limb `joint.C0`;
-`MineLifeClient.luau` `swingArm` and `PickaxeJuiceClient.luau` still build the yellow trail;
-`PickaxeSwing.luau` still has only the R6 `Right Shoulder` writer with no live Play proof. The 8
-pickaxe reds from `cb4c835` are now cleared by `bf3381e`. The full suite runs **1516 tests**
-(`FAILED (failures=17, skipped=4)`); README and feed read 1516 and `maintain.py --check --tests 1516`
-passes.
+The 8 pickaxe reds from `cb4c835` were fixed in the R6-only test update at 02:53 UTC (`bf3381e`).
+The four rows above were fixed in the repo at 03:16 UTC; focused tests pass,
+`test_all_luau_parse` reads 140 files with 0 syntax errors, and `maintain.py --check --tests 1516`
+passes. The PC chat still owes the frame-by-frame Play check; no Studio or Play proof exists here.
+Full discovery in this VM still has pre-existing unrelated reds (missing DejaVu fonts for
+`test_card_render`, stale proof hashes, crater guard, clip-spec, module contract, read-only
+`HudButtons` 11 px).
+
 
 ## R6-only real StarterCharacter landed (2026-12-16 03:05 UTC, `bf3381e`)
 
@@ -311,11 +309,11 @@ UTC; no game code changed here, no Studio read and no Play run.
   reds are the known baseline (movement baseline, clip spec, crater guard, heading history, module
   contract, pickaxe assets and UI contract `HudButtons` 11 px). README and feed read 1516 and
   `maintain.py --check --tests 1516` passes.
-- **Four owner-Play faults stay open:** mashup dressing (not in this repo copy; must not be added
-  or left in the saved place), legs through torso from `MovePoseRunner.luau` `joint.C0` writes,
-  yellow swing trail in `MineLifeClient.luau` `swingArm` and `PickaxeJuiceClient.luau`, and no live
-  pickaxe swing (`PickaxeSwing.luau` / `MineLifeClient.luau`). They stay open until the build chat's
-  next push lands and the owner checks Play.
+- **Four owner-Play faults fixed in repo 03:16 UTC:** no mashup dressing in `BlockyBody` (the
+  saved place must still be cleaned in Studio by the PC chat), no limb joint writes in
+  `MovePoseRunner`/`MovePose`, no yellow trail or aura, and the combo clock is declared before
+  `startStrike` so every pickaxe click reaches the 3-hit R6 right-arm swing. The PC chat still owes
+  the Play check.
 
 ## R6 acceptance gate for the R6 milestone (2026-12-16 03:07 UTC)
 
@@ -336,11 +334,10 @@ workspace has no Studio or Play, so no row is marked passed here.
 | 9 | Pickaxe stays in the right hand | The pickaxe stays gripped in the R6 right arm (`Right Arm`) through idle, walk, sprint and swing; it never drops, floats or jumps to the left hand or back. |
 | 10 | Swing works after a respawn | After one death and respawn, the next click still plays the full three-hit swing with the pickaxe in the right hand; no missing arm motion, no yellow trail and no aura. |
 
-Open faults that block a clean pass until the build chat's next push lands: mashup dressing in the
-owner-played build/place (rows 3 and 4), legs through torso from `MovePoseRunner.luau` `joint.C0`
-writes (row 5), no live pickaxe swing (`PickaxeSwing.luau` / `MineLifeClient.luau`; rows 7, 9 and
-10), and the yellow swing trail in `MineLifeClient.luau` `swingArm` and `PickaxeJuiceClient.luau`
-(row 8). Rows 1, 2 and 6 also need the owner's own Play check on the rebuilt place.
+Repo fixes for those four faults landed at 03:16 UTC: no BlockyBody dressing (the saved place must
+still be cleaned in Studio by the PC chat), no limb joint writes in `MovePoseRunner`/`MovePose`, no
+yellow trail or aura, and the pickaxe click path reaches the 3-hit R6 swing. No row is marked passed
+here: the owner and PC chat must run all 10 rows in one real Play session, including one respawn.
 
 
 ## Round 1 starting points
