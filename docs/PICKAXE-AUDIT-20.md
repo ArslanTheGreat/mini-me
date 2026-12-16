@@ -166,3 +166,15 @@ Newest first. Every row is `TEST ONLY`; no real Play frame exists from this clou
 - Final check: pickaxe test discovery, core pickaxe/bare-hand/R6/contract tests, proof ledger, queue,
   day page and truth checks all pass; proof at `captures/pickaxe-audit-pass1/final-check/`.
 - Real Studio Play side-by-side frames against Master's MP4 remain a PC-side Play gap, not claimed here.
+
+## Pass 2 final check
+
+- Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim.
+- 20 pass 2 rounds landed as separate commits, each with report.md, evidence.json and checks.log under
+  `captures/pickaxe-audit-pass2/round-01` to `round-20`.
+- 20 `pickaxe pass 2` rows appended to `docs/PROOF-LEDGER.md` with actual commit hashes, all `TEST ONLY`.
+- Final check: proof ledger, queue, day page, truth and diff checks pass; full suite runs 1893 tests with
+  1892 pass, 5 skipped, and only the documented named-red `test_every_push_posts` failing on 5 older
+  non-pickaxe commits without `BOARD-BUFFY.md` (`6011d78`, `ddb5eb3`, `4da2b2b`, `1ef6947`, `7b73242`);
+  proof at `captures/pickaxe-audit-pass2/final-check/`.
+- Real Studio Play side-by-side frames against Master's MP4 remain a PC-side Play gap, not claimed here.

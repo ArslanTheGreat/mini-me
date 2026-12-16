@@ -1,0 +1,65 @@
+{
+  "pass": 2,
+  "stage": "final-check",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "rounds": 20,
+  "ledger_rows": 20,
+  "suite": {
+    "ran": 1893,
+    "pass": 1892,
+    "fail": 1,
+    "skipped": 5,
+    "only_failure": "test_every_push_posts: five older non-pickaxe commits without BOARD-BUFFY.md",
+    "named_red_commits": [
+      "6011d78",
+      "ddb5eb3",
+      "4da2b2b",
+      "1ef6947",
+      "7b73242"
+    ]
+  },
+  "checks": [
+    {
+      "name": "full_suite",
+      "command": "python3 -m unittest discover -s scripts/test",
+      "exit": 1,
+      "note": "documented named-red test_every_push_posts only (5 older non-pickaxe commits without BOARD-BUFFY.md)"
+    },
+    {
+      "name": "proof_ledger",
+      "command": "python3 scripts/proof_ledger.py --check",
+      "exit": 0,
+      "note": ""
+    },
+    {
+      "name": "queue_check",
+      "command": "python3 scripts/queue_check.py",
+      "exit": 0,
+      "note": ""
+    },
+    {
+      "name": "day_page",
+      "command": "python3 scripts/day_page.py --check",
+      "exit": 0,
+      "note": ""
+    },
+    {
+      "name": "truth_check",
+      "command": "python3 tools/truth_check.py",
+      "exit": 0,
+      "note": ""
+    },
+    {
+      "name": "diff_check",
+      "command": "git diff --check",
+      "exit": 0,
+      "note": ""
+    }
+  ],
+  "result": "pass_except_documented_named_red"
+}

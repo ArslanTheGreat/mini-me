@@ -1,0 +1,59 @@
+PICKAXE PASS 2 FINAL CHECK
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+
+$ python3 -m unittest discover -s scripts/test
+$(python3 -m unittest discover -s scripts/test)
+Ran 1893 tests in 134.708s
+
+FAILED (failures=1, skipped=5)
+
+======================================================================
+FAIL: test_every_push_from_this_date_forward_posts_a_heading (test_every_push_posts.EveryPushPosts.test_every_push_from_this_date_forward_posts_a_heading)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_every_push_posts.py", line 242, in test_every_push_from_this_date_forward_posts_a_heading
+    self.assertEqual([], found, "\n" + "\n".join(found))
+AssertionError: Lists differ: [] != ["no-heading: 6011d78 'Map audit round 2: [705 chars]sts"]
+
+Second list contains 5 additional elements.
+First extra element 0:
+"no-heading: 6011d78 'Map audit round 2: fresh spawn, first rock and core take on v746' touches docs and not BOARD-BUFFY.md - rule every-push-posts"
+
+Diff is 802 characters long. Set self.maxDiff to None to see it. :
+no-heading: 6011d78 'Map audit round 2: fresh spawn, first rock and core take on v746' touches docs and not BOARD-BUFFY.md - rule every-push-posts
+no-heading: ddb5eb3 'Map audit round 1: quest offers, cavern stair path and rift doors with' touches docs and not BOARD-BUFFY.md - rule every-push-posts
+no-heading: 4da2b2b 'Map audit R6 close round 1: mark BLOCKED in round log, post BOARD-BOOF' touches docs and not BOARD-BUFFY.md - rule every-push-posts
+no-heading: 1ef6947 'Make the R6 pickaxe swing visible after the Animator' touches scripts and not BOARD-BUFFY.md - rule every-push-posts
+no-heading: 7b73242 'Fix R6 pickaxe rest grip and drive swing through shoulder C0' touches scripts and not BOARD-BUFFY.md - rule every-push-posts
+
+no-heading: 6011d78 'Map audit round 2: fresh spawn, first rock and core take on v746' touches docs and not BOARD-BUFFY.md - rule every-push-posts
+no-heading: ddb5eb3 'Map audit round 1: quest offers, cavern stair path and rift doors with' touches docs and not BOARD-BUFFY.md - rule every-push-posts
+no-heading: 4da2b2b 'Map audit R6 close round 1: mark BLOCKED in round log, post BOARD-BOOF' touches docs and not BOARD-BUFFY.md - rule every-push-posts
+no-heading: 1ef6947 'Make the R6 pickaxe swing visible after the Animator' touches scripts and not BOARD-BUFFY.md - rule every-push-posts
+no-heading: 7b73242 'Fix R6 pickaxe rest grip and drive swing through shoulder C0' touches scripts and not BOARD-BUFFY.md - rule every-push-posts
+EXIT=1
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 2 rows; TEST ONLY: 121 rows
+EXIT=0
+
+$ python3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+EXIT=0
+
+$ python3 scripts/day_page.py --check
+DAY PAGE OK - every place row matches its newest SAVE ACK
+EXIT=0
+
+$ python3 tools/truth_check.py
+truth: 13 names on the place side, 142 scripts in the repo
+drift: 0 name(s) the place has that the repo does not
+place-only, recorded: 7
+missing: 0 script(s) the repo has that the place list does not
+TRUTH OK
+EXIT=0
+
+$ git diff --check
+
+EXIT=0
