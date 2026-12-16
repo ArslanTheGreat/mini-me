@@ -7,8 +7,8 @@ Sweep on 2026-12-15 of tracked files. Ignored: `captures/`, `extracted/`, and th
 `DISABLED = true`, flags set false with a comment, and comments that say a pass, button or
 module was skipped, not built or not wired. Intentional runtime skips and guard tests are not
 loose ends. Counts after the R6-only follow-up (2026-12-16 02:15 UTC): **Master 4 open**,
-**Boofy 6 open**, **build chat 10 open** (2 closed by MAP-AUDIT-20), **repo desk 0 open and 9
-closed**. Total **20 open, 11 closed**.
+**Boofy 6 open**, **build chat 9 open** (2 closed by MAP-AUDIT-20, 1 closed by the Landing wiring),
+**repo desk 0 open and 9 closed**. Total **19 open, 12 closed**.
 
 ## Master (4 open - shortest list)
 
@@ -30,7 +30,7 @@ closed**. Total **20 open, 11 closed**.
 | `docs/ASSET-REGISTER.md:74` (row at `25`) | No free beetle body was found; the row says look again next pass for beetle, stag beetle and insect. | open | Run that toolbox search and record the result, or keep the 11-part shell. |
 | `docs/ASSET-REGISTER.md:76` (row at `34`) | No free rope was found; the row says build our own or reshape the 36-triangle bridge. | open | Search rope coil and rope railing, then record a pick or build our own rope. |
 
-## Build chat (10 open, 2 closed by MAP-AUDIT-20)
+## Build chat (9 open, 3 closed)
 
 | file:line | what it says | status | the one step that closes it |
 | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ closed**. Total **20 open, 11 closed**.
 | `projects/hidden-gems-beta/src/shared/Ultimate.luau:69-71` | Verdant, Gale and Radiant have `wired = false` and say "Not wired yet." | closed `6dc44bf` | All six families are `wired = true`; `Ultimate.WIRED_FAMILIES = 6`; `test_ultimate` and `test_verdant_roots` guard it. |
 | `plans/SAVE-REJOIN.md:45` (functions at `src/server/Save.luau:280,290`) | No file calls `Save.leave`; `Save.flush` is now bound once to `game:BindToClose` from `VillageCavern.start()` through `Save.bindShutdown()`, so a player who leaves without an action write still keeps only the old save until PlayerRemoving is wired. | open | Connect `Players.PlayerRemoving:Connect(Save.leave)`, then prove the no-action leave and the shutdown flush in Studio Play. |
 | `plans/SAVE-REJOIN.md:70` | The DataStore key has no session lock; two servers can load the same revision before either writes. | open | After Master's word, add a metadata lock inside `UpdateAsync` with an expiry, then test the second-server rejoin. |
-| `docs/LANDING.md:85` | Landing rules are not wired into a client and never ran in the engine. | open | Call `Landing.start(player)` on the server and `Landing.client(player)` on the client, then land once in Play. |
+| `docs/LANDING.md:85` | Landing rules were not wired into a client and never ran in the engine. | closed | `VillageCavern.start()` calls `Landing.start(player)` for every player and on join; `BetaClientLink` calls `Landing.client(player)` on join; `test_landing_wire.py` guards both. Real Play proof is still owed: small/medium/heavy tiers, fall damage, `HG_HealthFlash` attributes, 4.0 s respawn, `profile.deaths`. |
 | `docs/PARKOUR.md:110` | Parkour is not wired into a client and never ran in the engine; no pose or picture. | closed `6dc44bf` | `PlayerMoves` requires `Parkour`, makes one `Parkour.new()` state and calls `Parkour.step` once; `test_vault_wire`, `test_climb_crouch` and `test_stance_pose` guard the call site. Play proof is still owed. |
 | `projects/hidden-gems-beta/src/shared/Roster.luau:156` | A comment calls the colours placeholders until the operator's table lands, but the table below says it is already copied from `research/cards/palettes.json`. | open | Delete or update the stale sentence after one check that the palette table is final. |
 | `projects/hidden-gems-beta/src/shared/LocomotionSet.luau:80` | A comment says a later pass can recheck the measured ground-speed rates. | open | Re-measure walk and run ground speed in Play, then update the table or remove the note. |

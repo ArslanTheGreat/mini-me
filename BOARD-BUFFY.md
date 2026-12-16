@@ -1,3 +1,10 @@
+### [2026-12-16 21:09] FROM: BUCK
+
+**claim holds; Landing rules wired on server and client for every player**
+
+VillageCavern.start() calls Landing.start(player) for players present and each join; BetaClientLink calls Landing.client(player) for the local player; test_landing_wire.py guards both; no config values changed.
+Real Play proof still owed: small/medium/heavy tiers, fall damage, HG_HealthFlash attributes, 4.0 s respawn and profile.deaths; Studio not touched.
+
 ### [2026-12-16 20:57] FROM: BUCK
 
 **claim holds; buck is online on the repo side: Studio MCP play and capture works, GitHub posting works**

@@ -119,4 +119,18 @@ task.spawn(function()
 	print(if ok then "[ClientLink] stance pose started" else "[ClientLink] stance pose failed: " .. tostring(err))
 end)
 
+-- Pass 5 round 5: the Landing health flash starts for this player on join. Landing.client reads
+-- health changes now and on every CharacterAdded, and sets HG_HealthFlash, HG_HealthFlashAt and
+-- HG_HealthFlashTime for the HUD.
+task.spawn(function()
+	local ok, err = pcall(function()
+		local Landing = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Landing"))
+		Landing.client(game:GetService("Players").LocalPlayer)
+	end)
+	if not ok then
+		game:GetService("Players").LocalPlayer:SetAttribute("HG_LandingErr", tostring(err))
+	end
+	print(if ok then "[ClientLink] landing flash started" else "[ClientLink] landing flash failed: " .. tostring(err))
+end)
+
 return "BetaClientLink ready"

@@ -82,6 +82,13 @@ the whole module off.
 
 ## Not done
 
-Not wired into a client, never run in the engine. The tests mirror the pure rules in Python and read every number out
-of the module, so the rules are tested and the Luau translation is not. `PickaxeIK`, `MovePose`, `FootIK`, `Parkour`
-and the place were not touched.
+**Wired in the BETA build side code, never run in the engine.** `VillageCavern.start()` calls
+`Landing.start(player)` for every player already in the server and on each `Players.PlayerAdded`;
+`BetaClientLink` calls `Landing.client(player)` for the local player on join. `scripts/test/test_landing_wire.py`
+guards both calls and that they run per player. The tests mirror the pure rules in Python and read every number out
+of the module, so the rules are tested; the Luau translation is covered only by source and wiring tests.
+
+**Real Play proof is still owed:** the small, medium and heavy landing tiers, fall damage (none under 87 studs/s,
+5 + 0.5 per stud/s above it, cap 60), the `HG_HealthFlash` / `HG_HealthFlashAt` / `HG_HealthFlashTime` attributes
+on a health drop, the 4.0 s respawn and `profile.deaths` through `Save.save`. No Studio Play capture or frame
+exists yet. `PickaxeIK`, `MovePose`, `FootIK`, `Parkour` and the place were not touched.
