@@ -1,3 +1,4 @@
+# retry 2
 name: tmp-apply-r5
 on:
   push:
