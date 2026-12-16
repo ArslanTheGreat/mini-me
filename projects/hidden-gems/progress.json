@@ -7,12 +7,8 @@
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
-      "title": "R6-only Play proof: rig R6, look matches, swing and crouch/prone show",
-      "detail": "The owner's Play report on 2026-12-16 says the player loads as R6, the look matches, the pickaxe swing shows, and crouch and prone show. R6 is the only player rig; the build chat's R6-only commit removes the R15 swing and stance paths and swaps the player avatar to BlockyBody. This repo at c2216cc still carries the R6/R15 fallback from 5553469, so the removal is Play-reported, not statically verified here. Full suite at 01:48 UTC ran 1513 tests with 22 pre-existing failures and 4 skips; README and the feed now read 1513."
-    },
-    {
-      "title": "Pickaxe swing and stance pose work on both R6 and R15",
-      "detail": "The local chat Play reading showed the place still loads R15 avatars while our swing and stance were R6-only. 5553469 adds one shared R15 route beside R6: PickaxeClip shares one key sampler and sampleStrikeInto for combo strikes; PickaxeSwing.playR15 drives RightShoulder, RightElbow and Waist Transforms in the BindToRenderStep writer after the Animator, publishes HG_SwingRig and restores base Transforms on release, while playR6 stays unchanged; StancePoseRunner maps R15 Root/RootJoint, Neck and LeftHip/RightHip beside the R6 names, accepts both rigs, publishes HG_StancePoseRig and restores every C0 exactly on stand. The local chat is bringing the R15 fallback; repo keeps one shared fallback and does not duplicate it. test_r15_rig_support.py guards both routes; focused run 32 tests pass and test_all_luau_parse reads 140 files with 0 syntax errors. No Studio or Play proof exists here: R15 look, contact timing, stance heights and AnimationConstraint joints still need a Play read."
+      "title": "R6-only player body, pickaxe swing and stance pose",
+      "detail": "The local chat Play proof: the avatar loads as stock R6 with the player's own look, the left-click swing shows and C crouch/prone show. BlockyBody keeps the R6-only swap: it removes the black starter rig, leaves a stock R6 body alone, and if the place still loads an R15 body it reads the applied HumanoidDescription, builds a stock R6 model with the same player look, keeps the root CFrame and replaces the old body. The R15 routes were removed from StancePoseRunner, StancePose, PickaxeSwing and the clip sampling: the swing writes Right Shoulder on R6 in the render step with HG_SwingRig R6, the stance poses R6 RootJoint/hips and restores every C0 exactly with HG_StancePoseRig R6. test_r6_only_rig.py and test_blocky_body.py guard the R6-only route and the BlockyBody swap; focused run 61 tests pass and test_all_luau_parse reads 140 files with 0 syntax errors. No Studio or Play proof exists here: the swap is static/test proof only until the local chat reads it in Play."
     },
     {
       "title": "MAP-AUDIT-20 final QC: 20 rounds closed on our scripts",
@@ -909,7 +905,7 @@
     "Pass 135: two players at once were not observed (this VM runs one). They cannot differ because Lighting is one server object with no client writers left, but a second client was not seen."
   ],
   "source_hash": "2a174891a03bb47ed8a74383055bf7c2f9f4436fa91e5740556596587b04feac",
-  "content_hash": "ba843f6e11ed1f20cafdc248edaff2598943883fcb1ab38fb264da74c8d5bd00",
+  "content_hash": "0d875aa99f804d80babe378f859a76497625c21ccb3c9fba2be52a9759298b38",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ]

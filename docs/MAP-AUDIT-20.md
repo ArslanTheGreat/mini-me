@@ -160,21 +160,26 @@ chat; the local chat's own R15 fallback stays the one fallback to keep in sync r
 ## R6-only Play proof (2026-12-16 01:45 UTC)
 
 The owner's Play report: the avatar loads as R6, the look matches, the pickaxe swing shows, and
-crouch and prone show. R6 is the only player rig. The build chat's R6-only commit removes the R15
-swing and stance paths added in `5553469` and swaps the player avatar to `BlockyBody`.
+crouch and prone show. R6 is the only player rig.
 
-- `BlockyBody` is the server guard that sets `Humanoid.RigType = R6`, turns the player's own
-  appearance off and keeps the R6 hip height; `ServerGuard` already sets R6.
-- The R6 swing and stance paths are the ones proven in Play; the R15 paths in `PickaxeSwing` and
-  `StancePoseRunner` are the ones the R6-only commit removes.
-- **Repo check at `c2216cc`:** the R6-only commit is not on `origin/main` yet, so this repo still
-  carries the R6/R15 fallback from `5553469`. The R15 removal and the `BlockyBody` swap are
-  Play-reported, not statically verified here.
+- `BlockyBody` keeps the R6-only body guard: it removes the black starter rig, leaves a stock R6
+  body alone, and swaps any loaded R15 body to stock R6 with the player's own look. `ServerGuard`
+  already sets R6.
+- The R6 swing and stance paths are the ones proven in Play; the R15 paths in `PickaxeSwing`,
+  `StancePoseRunner`, `StancePose` and the clip sampling are removed by the R6-only follow-up.
+- **R6-only follow-up (2026-12-16 02:05 UTC):** `PickaxeSwing` writes only the R6 `Right Shoulder`
+  Motor6D on `Right Arm` and sets `HG_SwingRig` R6; `StancePoseRunner` accepts only R6
+  `RootJoint`/hips, restores every C0 exactly and sets `HG_StancePoseRig` R6; `PickaxeClip` keeps
+  only the R6 samplers; `BlockyBody.swap` converts a loaded R15 body to stock R6 with the player's
+  own look. `test_r6_only_rig.py` guards the removal and `test_blocky_body.py` guards the swap;
+  focused run 61 tests pass and `test_all_luau_parse` reads 140 files with 0 syntax errors. No
+  Studio or Play proof of the swap exists here yet.
 - **Contract rows:** `docs/CONTROLS.md` records R6-only crouch, prone and swing. `docs/PLACE-CONTRACT.md`
-  still names five R15 locomotion clips; the R6-only commit must say whether those clips stay for
-  NPCs or leave the player. That row stays locked until the answer lands.
+  still names five R15 locomotion clips; that row stays locked until the build side says whether
+  those clips stay for NPCs or leave the player.
 - **Count:** full suite at 01:48 UTC ran **1513 tests** (`FAILED (failures=22, skipped=4)`); README
-  and the feed now read 1513.
+  and the feed read 1513.
+
 
 ## Round 1 starting points
 

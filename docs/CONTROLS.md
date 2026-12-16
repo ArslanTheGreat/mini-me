@@ -12,8 +12,8 @@ Spec only. No game code. Phone-first: every move works with one thumb at a time.
 | Jump tuck | same as double jump | same | yes (v660) |
 | Pickaxe swing | click, F, pad X, tap world | tap rock or world (decided) | yes |
 | Climb | none | hold stick into wall; takes over from sprint | no (plan #10) |
-| Crouch | C cycles stand -> crouch -> prone -> stand | small hold; none exists, Boofy HUD list | yes desktop (C; pose `60af8a8`, R6 and R15 from `5553469`) |
-| Prone | same C cycle | same small hold; waits on crouch | yes desktop (C; pose `60af8a8`, R6 and R15 from `5553469`) |
+| Crouch | C cycles stand -> crouch -> prone -> stand | small hold; none exists, Boofy HUD list | yes desktop (C; stock R6 pose `60af8a8`; R6 only) |
+| Prone | same C cycle | same small hold; waits on crouch | yes desktop (C; stock R6 pose `60af8a8`; R6 only) |
 | Parkour vault | none | run into low wall | no (plan #9) |
 | Ultimates | tap UltimateBar / V | tap the bar | 3 of 6; Verdant first (plan #12) |
 ## 1a. Keys landed in rounds 2 and 3 (2026-12-15 23:18 to 2026-12-16 01:03 UTC)
@@ -29,10 +29,11 @@ Spec only. No game code. Phone-first: every move works with one thumb at a time.
   `HG_Use` in round 2.
 - **C** cycles stand -> crouch -> prone -> stand in `PlayerMoves`; `60af8a8` makes the stock R6
   body visibly pose for crouch and prone. The owner's Play report on 2026-12-16 confirms R6 crouch
-  and prone show; R6 is the only player rig.
-- **Swing on R6:** `PickaxeSwing` writes the R6 `Right Shoulder` `Transform` after the Animator; the
-  owner's Play report confirms the swing shows. The R15 route added in `5553469` is removed by the
-  build chat's R6-only commit; this repo at `c2216cc` still carries it until that commit lands.
+  and prone show; R6 is the only player rig. The R6-only guard keeps the R6 `RootJoint`/hips route
+  and rejects any non-R6 rig.
+- **R6-only swing:** `PickaxeSwing` writes the R6 `Right Shoulder` Motor6D in the render step;
+  the owner's Play report confirms the swing shows. The R15 route from `5553469` is removed;
+  `BlockyBody` swaps any loaded R15 body to stock R6 with the player's own look before play.
 - **Final QC (round 20, `6dc44bf3`):** no key changed after round 3. PhotoHelper now exposes
   `_G.HG_SHOT` and `_G.HG_CAM_RELEASE`; it adds no on-screen button. The only failing UI contract
   row is the read-only `HudButtons` 11 px font.

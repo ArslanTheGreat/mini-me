@@ -1,20 +1,18 @@
 --!nonstrict
 -- ServerScriptService/BetaServer/BlockyBody
--- Pass 191 -> 15 Dec 2026: the real avatar guard. Hidden Gems uses the stock R6 character: the platform
--- spawns each player's own Roblox avatar in R6 with their body colours, shirt, pants and accessories.
+-- R6-only player body. Hidden Gems uses the stock R6 character with the player's own Roblox look.
 --
 -- WHAT IT DOES
 --   1. Removes the place's all-black `StarterPlayer.StarterCharacter` template so it cannot replace the
---      player's real avatar on spawn.
---   2. Sets `StarterPlayer.LoadCharacterAppearance = true` so the platform loads the player's own look.
---   3. Leaves the stock R6 rig alone: no face decal, no body colours, no clothes, no accessories and no
---      `Humanoid.HipHeight` write. R6 uses HipHeight 0; the old R15 value 2.0 would float the avatar.
---   4. Keeps the R6 right arm available for our pickaxe grip (`Pickaxe.luau` welds `HGGrip` to `Right Arm`);
---      R6 has no `RightHand` and does not use `RightGripAttachment`.
+--      player's real avatar on spawn, and sets StarterPlayer.LoadCharacterAppearance = true.
+--   2. Leaves a loaded stock R6 character alone: no face decal, no body colours, no clothes, no
+--      accessories and no Humanoid.HipHeight write. R6 uses HipHeight 0.
+--   3. Swaps a loaded R15 body for a stock R6 model with the same player look: the applied
+--      HumanoidDescription is read from the loaded body, Players:CreateHumanoidModelFromDescription
+--      builds an R6 model with that look, the root CFrame is kept, and the old body is destroyed.
 --
 -- The module keeps the `BlockyBody.start()` / `dress(character)` API so the existing server boot in
--- `GirlCards.start()` needs no change. `Config.BLOCKY_BODY.enabled` stays the one switch; true now means
--- "real avatar guard on".
+-- `GirlCards.start()` needs no change. `Config.BLOCKY_BODY.enabled` stays the one switch.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -25,19 +23,65 @@ local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Co
 local BlockyBody = {}
 local BODY = Config.BLOCKY_BODY or {}
 
--- The real avatar must stay the stock R6 rig. Do not write the body, face, clothes, colours or HipHeight here.
-function BlockyBody.dress(character)
-	if not character then
-		return false
+-- Convert a loaded non-R6 body to stock R6 with the player's look. A stock R6 body is left alone.
+function BlockyBody.swap(character)
+	if not character or not character.Parent then
+		return nil
 	end
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not humanoid then
-		return false
+		return nil
 	end
-	if humanoid.RigType ~= Enum.HumanoidRigType.R6 then
-		return false
+	if humanoid.RigType == Enum.HumanoidRigType.R6 then
+		return character
 	end
-	return true
+	local player = Players:GetPlayerFromCharacter(character)
+	if not player then
+		return nil
+	end
+	local okDesc, desc = pcall(function()
+		return humanoid:GetAppliedDescription()
+	end)
+	if not okDesc or not desc then
+		local okUser, userDesc = pcall(function()
+			return Players:GetHumanoidDescriptionFromUserIdAsync(player.UserId)
+		end)
+		if okUser and userDesc then
+			desc = userDesc
+		else
+			desc = nil
+		end
+	end
+	if not desc then
+		warn("[BlockyBody] no description for " .. tostring(player.Name) .. ": body stays as loaded")
+		return nil
+	end
+	local okModel, model = pcall(function()
+		return Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)
+	end)
+	pcall(function()
+		desc:Destroy()
+	end)
+	if not okModel or not model then
+		warn("[BlockyBody] R6 swap failed for " .. tostring(player.Name) .. ": " .. tostring(model))
+		return nil
+	end
+	local oldRoot = character:FindFirstChild("HumanoidRootPart")
+	local newRoot = model:FindFirstChild("HumanoidRootPart")
+	if oldRoot and oldRoot:IsA("BasePart") and newRoot and newRoot:IsA("BasePart") then
+		newRoot.CFrame = oldRoot.CFrame
+	end
+	model.Name = character.Name
+	model.Parent = character.Parent or workspace
+	player.Character = model
+	character:Destroy()
+	print(string.format("[BlockyBody] swapped loaded R15 body for stock R6 with the player's look: %s",
+		tostring(player.Name)))
+	return model
+end
+
+function BlockyBody.dress(character)
+	return BlockyBody.swap(character) ~= nil
 end
 
 function BlockyBody.start()
@@ -73,7 +117,7 @@ function BlockyBody.start()
 		hook(player)
 	end
 	Players.PlayerAdded:Connect(hook)
-	print(string.format("[BlockyBody] real R6 avatar on: appearance true, black starter removed=%s; no face or body writes",
+	print(string.format("[BlockyBody] R6-only body on: appearance true, black starter removed=%s; loaded R15 bodies swap to stock R6",
 		tostring(blocked ~= nil)))
 	return true
 end

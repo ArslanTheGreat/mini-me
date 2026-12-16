@@ -53,13 +53,6 @@ PickaxeClip.FOLLOW_TIME = 12 / 30
 PickaxeClip.LENGTH_FRAMES = 20
 PickaxeClip.LENGTH = 20 / 30 -- 0.6667 s
 
--- The joints the clip moves, by the name they carry in this place's R15 rigs, and the part each one parents.
-PickaxeClip.JOINTS = {
-	{ joint = "RightShoulder", part = "RightUpperArm" },
-	{ joint = "RightElbow", part = "RightLowerArm" },
-	{ joint = "Waist", part = "UpperTorso" },
-}
-
 -- One row per key: frame, and the angle of each joint in degrees.
 -- `RightShoulder` is pitch (forward and back), `RightShoulderRoll` is roll (the arm's line across the body),
 -- `RightElbow` is the fold, and `Waist` is the twist about the vertical.
@@ -227,80 +220,6 @@ function PickaxeClip.sampleStrikeR6(stage: number, time: number)
 	return sampleR6Keys(row.keys, time)
 end
 
-
-local function shoulderFrame(pitch: number, roll: number): CFrame
-	return CFrame.Angles(math.rad(pitch), 0, 0) * CFrame.Angles(0, 0, math.rad(roll))
-end
-
-local function elbowFrame(fold: number): CFrame
-	return CFrame.Angles(math.rad(fold), 0, 0)
-end
-
-local function waistFrame(twist: number): CFrame
-	return CFrame.Angles(0, math.rad(twist), 0)
-end
-
--- The pose of one key, as a table of joint -> CFrame.
-function PickaxeClip.poseAt(index: number)
-	local key = PickaxeClip.KEYS[index]
-	local out = {}
-	out.RightShoulder = shoulderFrame(key.RightShoulder or 0, key.RightShoulderRoll or 0)
-	out.RightElbow = elbowFrame(key.RightElbow or 0)
-	out.Waist = waistFrame(key.Waist or 0)
-	return out
-end
-
--- The pose at a moment of the clip, written into `out` so the swing loop allocates nothing per frame.
-local function sampleKeysInto(keys, time: number, out)
-	local t = math.clamp(time, 0, PickaxeClip.LENGTH)
-	if t <= keys[1].frame / PickaxeClip.FPS then
-		local first = keys[1]
-		out.RightShoulder = shoulderFrame(first.RightShoulder or 0, first.RightShoulderRoll or 0)
-		out.RightElbow = elbowFrame(first.RightElbow or 0)
-		out.Waist = waistFrame(first.Waist or 0)
-		return out
-	end
-	for i = 1, #keys - 1 do
-		local a = keys[i]
-		local b = keys[i + 1]
-		local ta = a.frame / PickaxeClip.FPS
-		local tb = b.frame / PickaxeClip.FPS
-		if t >= ta and t <= tb then
-			local span = tb - ta
-			local k = if span > 0 then (t - ta) / span else 1
-			k = k * k * (3 - 2 * k) -- smoothstep, the easing the clip's keys carry
-			local function blend(field: string): number
-				local from = a[field] or 0
-				local to = b[field] or 0
-				return from + (to - from) * k
-			end
-			out.RightShoulder = shoulderFrame(blend("RightShoulder"), blend("RightShoulderRoll"))
-			out.RightElbow = elbowFrame(blend("RightElbow"))
-			out.Waist = waistFrame(blend("Waist"))
-			return out
-		end
-	end
-	local last = keys[#keys]
-	out.RightShoulder = shoulderFrame(last.RightShoulder or 0, last.RightShoulderRoll or 0)
-	out.RightElbow = elbowFrame(last.RightElbow or 0)
-	out.Waist = waistFrame(last.Waist or 0)
-	return out
-end
-
-function PickaxeClip.sampleInto(time: number, out)
-	return sampleKeysInto(PickaxeClip.KEYS, time, out)
-end
-
--- The R15 pose for one of the three combo strikes: 1 down-and-across, 2 wide roll, 3 short chop.
-function PickaxeClip.sampleStrikeInto(stage: number, time: number, out)
-	local row = PickaxeClip.strike(stage)
-	return sampleKeysInto(row.keys, time, out)
-end
-
--- The pose at a moment of the clip. Pure: no instances, so a test and the log read the same numbers.
-function PickaxeClip.sample(time: number)
-	return PickaxeClip.sampleInto(time, {})
-end
 
 -- The frame table in one line, for the board and the log.
 function PickaxeClip.describe(): string
