@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 1 ROUND 12
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass1_round12.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass1_round12  # before fix
+F
+======================================================================
+FAIL: test_release_clears_pose_attributes (scripts.test.test_pickaxe_pass1_round12.PickaxePass1Round12Test.test_release_clears_pose_attributes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass1_round12.py", line 19, in test_release_clears_pose_attributes
+    self.assertIn(f'character:SetAttribute("{attr}", nil)', release)
+AssertionError: 'character:SetAttribute("HG_SwingFrameNow", nil)' not found in 'function PickaxeSwing.release(character)\n\tlocal state = character and active[character]\n\tif character then\n\t\tactive[character] = nil\n\t\tif state then\n\t\t\tlocal hum = character:FindFirstChildOfClass("Humanoid")\n\t\t\tif hum then\n\t\t\t\thum.CameraOffset = Vector3.zero\n\t\t\t\t\n\t\t\t\t\n\t\t\t\tstate.sit = hum.Sit == true\n\t\t\t\tstate.platformStand = hum.PlatformStand == true\n\t\t\t\tstate.walkSpeed = hum.WalkSpeed\n\t\t\t\tstate.jumpPower = hum.JumpPower\n\t\t\t\tlocal startedSitting = state.sit == true\n\t\t\t\tlocal startedFrozen = state.platformStand == true\n\t\t\t\thum.Sit = startedSitting\n\t\t\t\thum.PlatformStand = startedFrozen\n\t\t\t\tif state.walkSpeed then\n\t\t\t\t\thum.WalkSpeed = state.walkSpeed\n\t\t\t\tend\n\t\t\t\tif state.jumpPower then\n\t\t\t\t\thum.JumpPower = state.jumpPower\n\t\t\t\tend\n\t\t\tend\n\t\t\t\n\t\t\tif state.r6 then\n\t\t\t\tif state.shoulder then\n\t\t\t\t\tpcall(function()\n\t\t\t\t\t\tif state.shoulderBaseC0 then\n\t\t\t\t\t\t\tstate.shoulder.C0 = state.shoulderBaseC0\n\t\t\t\t\t\tend\n\t\t\t\t\tend)\n\t\t\t\tend\n\t\t\t\tstate.visiblePose = nil\n\t\t\tend\n\t\tend\n\tend\n\treturn true\nend\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass1_round12 scripts.test.test_pickaxe_combo scripts.test.test_pickaxe_grip_swing scripts.test.test_r6_audit_round3  # after fix
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.009s
+
+OK
+EXIT=0

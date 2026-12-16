@@ -132,6 +132,10 @@ function PickaxeSwing.release(character)
 	local state = character and active[character]
 	if character then
 		active[character] = nil
+		character:SetAttribute("HG_SwingFrameNow", nil)
+		character:SetAttribute("HG_SwingPitch", nil)
+		character:SetAttribute("HG_SwingRoll", nil)
+		character:SetAttribute("HG_SwingRootPitch", nil)
 		if state then
 			local hum = character:FindFirstChildOfClass("Humanoid")
 			if hum then
@@ -226,6 +230,11 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		print("[Swing] no pickaxe in hand: swing refused")
 		return 0
 	end
+	local hum = character:FindFirstChildOfClass("Humanoid")
+	if not hum or hum.Health <= 0 then
+		print("[Swing] no living Humanoid: no swing")
+		return 0
+	end
 	local shoulder = r6JointOf(character, PickaxeClip.R6_SHOULDER)
 	if not shoulder then
 		print("[Swing] no Right Shoulder on this rig: no swing")
@@ -238,7 +247,7 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	if anchors[character] and shoulder:IsA("Motor6D") then
 		shoulder.C0 = anchors[character]
 	end
-	local hum = character:FindFirstChildOfClass("Humanoid")
+	character:SetAttribute("HG_SwingDone", false)
 	local stage = 1
 	local requestedStage = character:GetAttribute("HG_ComboStage")
 	if type(requestedStage) == "number" and requestedStage >= 1 then

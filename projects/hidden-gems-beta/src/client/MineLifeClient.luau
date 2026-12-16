@@ -209,7 +209,7 @@ local function reachNow(): number
 	if type(r) == "number" and r > 0 then
 		return r
 	end
-	return 10
+	return 13
 end
 
 -- Pass 161: one line per swing names the seam the blow is aimed at, so a swing that lands nothing is never
@@ -248,6 +248,7 @@ end
 -- ignored. The pattern resets to straight down after the third click, after a 1.0 s pause with no click,
 -- and on respawn or re-equip. Damage and dig still land only from the contact callback.
 local pattern = PickaxeClip.newPattern()
+local nextSwingAt = 0
 
 local function publishPattern(stage: number, phase: string, buffered: boolean)
 	local row = if stage > 0 then PickaxeClip.strike(stage) else nil
@@ -335,6 +336,20 @@ local function startStrike(stage: number)
 	end)
 end
 
+local function swingGap(): number
+	local tool = toolOnCharacter()
+	local fromTool = tool and tool:GetAttribute("Cooldown")
+	if type(fromTool) == "number" and fromTool > 0 then
+		return fromTool
+	end
+	local record = PickaxeTiers.forPick(pickTier())
+	local gap = record and record.gap
+	if type(gap) == "number" and gap > 0 then
+		return gap
+	end
+	return PickaxeTiers.HIT_INTERVAL or 0.66
+end
+
 local function swing()
 	local ch = player.Character
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
@@ -349,8 +364,14 @@ local function swing()
 		publishPattern(0, "idle", false)
 		return
 	end
+	local now = os.clock()
+	if now < nextSwingAt then
+		print(string.format("[Swing] click ignored: pick cooldown %.2f s left", nextSwingAt - now))
+		return
+	end
 	local action, stage = PickaxeClip.patternTap(pattern)
 	if action == "start" then
+		nextSwingAt = now + swingGap()
 		startStrike(stage)
 	else
 		print(string.format("[Swing] tap during swing stage %d: ignored; one click plays one hit", stage))
@@ -571,6 +592,7 @@ local function hookTool(tool: Instance)
 		PickaxeClip.patternReset(pattern)
 		stopPatternLoop()
 		publishPattern(0, "idle", false)
+		nextSwingAt = 0
 		local mark = tool:FindFirstChild("toolanim")
 		print(string.format("[Swing] %s equipped, pattern reset to straight down, swing mark %s", tool.Name,
 			if mark and mark:IsA("StringValue") then mark.Value else "none, the Animator clip swings the arm"))
@@ -582,6 +604,7 @@ local function hookTool(tool: Instance)
 		PickaxeClip.patternReset(pattern)
 		stopPatternLoop()
 		publishPattern(0, "idle", false)
+		nextSwingAt = 0
 		print(string.format("[Swing] %s put away", tool.Name))
 	end)
 	print(string.format("[Swing] tool hooked: %s, Handle %s, RequiresHandle %s", tool.Name,
@@ -589,6 +612,8 @@ local function hookTool(tool: Instance)
 end
 
 local bpConn = nil
+local watchedChar = nil
+local charConn = nil
 
 local function watchTools()
 	local ch = player.Character
@@ -600,11 +625,17 @@ local function watchTools()
 			hookTool(c)
 		end
 	end
-	ch.ChildAdded:Connect(function(c)
-		if c:IsA("Tool") then
-			task.defer(hookTool, c)
+	if watchedChar ~= ch then
+		watchedChar = ch
+		if charConn then
+			charConn:Disconnect()
 		end
-	end)
+		charConn = ch.ChildAdded:Connect(function(c)
+			if c:IsA("Tool") then
+				task.defer(hookTool, c)
+			end
+		end)
+	end
 	local bp = player:FindFirstChildOfClass("Backpack")
 	if bp then
 		for _, c in ipairs(bp:GetChildren()) do
@@ -625,11 +656,15 @@ local function watchTools()
 end
 
 watchTools()
-player.CharacterAdded:Connect(function()
+player.CharacterAdded:Connect(function(char)
 	PickaxeClip.patternReset(pattern)
 	stopPatternLoop()
 	publishPattern(0, "idle", false)
+	nextSwingAt = 0
 	task.wait(0.6)
+	if player.Character ~= char then
+		return
+	end
 	watchTools()
 end)
 

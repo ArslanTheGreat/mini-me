@@ -84,6 +84,15 @@ local RS = {
             }
           end
           if inner == "PickaxeTiers" then return { TARGET_STUDS = 3.3 } end
+          if inner == "Pickaxe" then
+            return {
+              fit = function(tool)
+                local h = tool and tool:FindFirstChild("Handle")
+                if not h then return nil end
+                return h.Size
+              end,
+            }
+          end
           error("no shared " .. tostring(inner))
         end,
       }

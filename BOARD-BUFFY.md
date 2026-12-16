@@ -1,3 +1,10 @@
+### [2026-12-16 21:49] FROM: BUCK
+
+**claim holds; wrote docs/LUAU-LSP-TRIAGE.md from a fresh luau-lsp run on hidden-gems-beta src**
+
+Fresh run on synced origin/main: 352 findings in 69 files (333 TypeError, 5 LocalUnused, 4 LocalShadow, 6 SameLineStatement, 2 DuplicateFunction, 1 ImportUnused, 1 CommentDirective); recorded 62/9/248 not reproduced.
+Docs only; no src, tests, other docs or board files edited; LocalUnused and LocalShadow lists come first with exact file and line.
+
 ### [2026-12-16 21:40] FROM: BUFFY
 
 **claim holds; pickaxe stream is live with a 20-round pass 1 and then a 20-round pass 2, and the other two streams are tracked here: map pass 5 on BETA, movement rounds 16 to 20 on the PC**
@@ -13,12 +20,32 @@
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 1 round 18: MineLifeClient dedupes character watcher and ignores stale timer — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-18/`; test `scripts/test/test_pickaxe_pass1_round18.py`.
+- Pass 1 round 17: PickaxeSwing.playR6 refuses a dead or missing Humanoid — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-17/`; test `scripts/test/test_pickaxe_pass1_round17.py`.
+- Pass 1 round 16: Pickaxe.ungrip requires matching handle before destroying HGGrip — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-16/`; test `scripts/test/test_pickaxe_pass1_round16.py`.
+- Pass 1 round 15: Align pickaxe Reach attribute and client fallback with server 13 — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-15/`; test `scripts/test/test_pickaxe_pass1_round15.py`.
+- Pass 1 round 14: Clear MineLife swingAt entry on PlayerRemoving — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-14/`; test `scripts/test/test_pickaxe_pass1_round14.py`.
+- Pass 1 round 13: Clear PhysicalMining lastSwing entry on PlayerRemoving — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-13/`; test `scripts/test/test_pickaxe_pass1_round13.py`.
+- Pass 1 round 12: Clear stale R6 swing pose attributes on release — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-12/`; test `scripts/test/test_pickaxe_pass1_round12.py`.
+- Pass 1 round 11: Clear stale HG_SwingDone at the start of every swing — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-11/`; test `scripts/test/test_pickaxe_pass1_round11.py`.
+- Pass 1 round 10: Mute first-load no-pickaxe notice until hand-back window passes — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-10/`; test `scripts/test/test_pickaxe_pass1_round10.py`.
+- Proof catch-up: pass 1 rounds 01 to 08 report.md, evidence.json and checks.log were force-added after the `captures/` ignore was found; round 09 already carries its proof. Every later round force-adds its proof.
+- Pass 1 round 9: PickaxeClient delayed CharacterAdded ignores stale character — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-09/`; test `scripts/test/test_pickaxe_pass1_round09.py`.
+- Pass 1 round 8: PickaxeClient uses Pickaxe.fit to refresh grip after scaling — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-08/`; test `scripts/test/test_pickaxe_pass1_round08.py`.
+- Pass 1 round 7: Fix swapped left and right diagonal rolls in the three-swing pattern — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-07/`; test `scripts/test/test_pickaxe_pass1_round07.py`.
+- Pass 1 round 6: Client next click respects equipped pickaxe Cooldown gap — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-06/`; test `scripts/test/test_pickaxe_pass1_round06.py`.
 - Pass 1 round 5: PickaxeSwing.playR6 refuses direct call without a pickaxe — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-05/`; test `scripts/test/test_pickaxe_pass1_round05.py`.
 - Pass 1 round 4: Server creature swing requires a pickaxe in hand — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-04/`; test `scripts/test/test_pickaxe_pass1_round04.py`.
 - Pass 1 round 3: Server seam strike refuses a bare hand before effects — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-03/`; test `scripts/test/test_pickaxe_pass1_round03.py`.
 - Pass 1 round 2: Client swing requires a pickaxe in hand; bare hand does nothing — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-02/`; test `scripts/test/test_pickaxe_pass1_round02.py`.
 - Pass 1 round 1: Remove every Right Shoulder.Transform write; joint C0 only — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-01/`; test `scripts/test/test_pickaxe_pass1_round01.py`.
 - Pass 1 started: 20-round core pickaxe rules audit; Studio not reachable, so TEST ONLY.
+### [2026-12-16 21:39] FROM: BUCK
+
+**claim holds; pickaxe tier templates read the ladder and swap in hand**
+
+PickaxeTiers.tiers[i].template now reads PickaxeLadder row.borrow with matching OWNED_META (mesh, meshPart, tris, glb); Pickaxe.build stamps MeshTemplate and ToolOwn.sync + equip rebuild the pick in hand on a buy or BETA_Pick change; 5 new focused tests, no new upload.
+Studio work still owed: place the five owned Blender pick MeshParts under ReplicatedStorage.ToolMeshes.starter/.steel/.titanium/.obsidian/.void (ids 86947868246397, 140627048036560, 90872020148274, 118844165238489, 112812882707286) and run one real Play proof of tier 2 and a later borrowed rung; 97 focused tests and maintain --check --tests 1795 --ack-source pass; full suite has 1 unrelated board-silent red on BOARD-BOOFY.md.
 ### [2026-12-16 21:36] FROM: BUCK
 
 **claim holds; wrote docs/LANDING-PLAY-PROOF.md runbook for the Landing wiring**

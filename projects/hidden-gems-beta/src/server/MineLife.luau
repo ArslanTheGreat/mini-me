@@ -815,6 +815,7 @@ function MineLife.start(Cavern, nodes)
 	Players.PlayerAdded:Connect(watchPlayer)
 	Players.PlayerRemoving:Connect(function(player)
 		lastHit[player] = nil
+		swingAt[player] = nil
 	end)
 	print("[MineLife] started | " .. MineLife.report())
 end

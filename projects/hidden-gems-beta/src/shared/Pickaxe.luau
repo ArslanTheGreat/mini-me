@@ -153,11 +153,12 @@ function Pickaxe.build(tier)
 	tool.CanBeDropped = false
 	tool.ToolTip = record.name
 	tool:SetAttribute("Tier", record.key)
-	tool:SetAttribute("Reach", 10)
+	tool:SetAttribute("Reach", 13)
 	tool:SetAttribute("Cooldown", record.gap or PickaxeTiers.HIT_INTERVAL)
 	tool:SetAttribute("Triangles", record.tris)
 	tool:SetAttribute("MeshId", record.meshPart)
 	tool:SetAttribute("MeshAsset", record.mesh)
+	tool:SetAttribute("MeshTemplate", templateName)
 	tool:SetAttribute("HandleKind", template and "mesh" or "parts")
 
 	local handle = template and template:Clone() or fallbackHandle()
@@ -248,7 +249,7 @@ function Pickaxe.ungrip(tool, character)
 	local hand = character:FindFirstChild("Right Arm")
 	local handle = tool:FindFirstChild("Handle")
 	local joint = hand and hand:FindFirstChild("HGGrip")
-	if joint and joint:IsA("Motor6D") and (not handle or joint.Part1 == handle) then
+	if joint and joint:IsA("Motor6D") and handle and joint.Part1 == handle then
 		joint:Destroy()
 		tool:SetAttribute("GripKind", nil)
 		return true
@@ -320,8 +321,8 @@ end
 
 function Pickaxe.describe(tier)
 	local record = PickaxeTiers.byKey(tier) or PickaxeTiers.tiers[1]
-	return string.format("%s: the imported mesh (asset %d, mesh %d), %d triangles, gripped by a Motor6D",
-		record.name, record.mesh, record.meshPart, record.tris)
+	return string.format("%s: mesh template ReplicatedStorage.ToolMeshes.%s (asset %d), %d triangles, gripped by a Motor6D",
+		record.name, tostring(record.template or "starter"), record.mesh, record.tris)
 end
 
 return Pickaxe

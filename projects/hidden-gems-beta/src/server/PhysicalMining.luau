@@ -1154,6 +1154,13 @@ bindSwing()
 -- Run at load as well: the starter rock can be registered before anything calls start().
 ensureStarterRock()
 
+-- Pass 1 round 13: drop the per-player swing clock when a player leaves so the map cannot grow.
+if Players then
+	Players.PlayerRemoving:Connect(function(leaving)
+		lastSwing[leaving] = nil
+	end)
+end
+
 function PhysicalMining.hitsByTier()
 	local out = {}
 	for k, v in pairs(hitsByTier) do

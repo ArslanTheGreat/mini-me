@@ -77,6 +77,32 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 1 round 18** - MineLifeClient dedupes character watcher and ignores stale timer. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round18.py`. Proof: `captures/pickaxe-audit-pass1/round-18/`.
+
+- **Pass 1 round 17** - PickaxeSwing.playR6 refuses a dead or missing Humanoid. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round17.py`. Proof: `captures/pickaxe-audit-pass1/round-17/`.
+
+- **Pass 1 round 16** - Pickaxe.ungrip requires matching handle before destroying HGGrip. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round16.py`. Proof: `captures/pickaxe-audit-pass1/round-16/`.
+
+- **Pass 1 round 15** - Align pickaxe Reach attribute and client fallback with server 13. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round15.py`. Proof: `captures/pickaxe-audit-pass1/round-15/`.
+
+- **Pass 1 round 14** - Clear MineLife swingAt entry on PlayerRemoving. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round14.py`. Proof: `captures/pickaxe-audit-pass1/round-14/`.
+
+- **Pass 1 round 13** - Clear PhysicalMining lastSwing entry on PlayerRemoving. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round13.py`. Proof: `captures/pickaxe-audit-pass1/round-13/`.
+
+- **Pass 1 round 12** - Clear stale R6 swing pose attributes on release. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round12.py`. Proof: `captures/pickaxe-audit-pass1/round-12/`.
+
+- **Pass 1 round 11** - Clear stale HG_SwingDone at the start of every swing. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round11.py`. Proof: `captures/pickaxe-audit-pass1/round-11/`.
+
+- **Pass 1 round 10** - Mute first-load no-pickaxe notice until hand-back window passes. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round10.py`. Proof: `captures/pickaxe-audit-pass1/round-10/`.
+
+- **Pass 1 round 09** - PickaxeClient delayed CharacterAdded ignores stale character. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round09.py`. Proof: `captures/pickaxe-audit-pass1/round-09/`.
+
+- **Pass 1 round 08** - PickaxeClient uses Pickaxe.fit to refresh grip after scaling. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round08.py`. Proof: `captures/pickaxe-audit-pass1/round-08/`.
+
+- **Pass 1 round 07** - Fix swapped left and right diagonal rolls in the three-swing pattern. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round07.py`. Proof: `captures/pickaxe-audit-pass1/round-07/`.
+
+- **Pass 1 round 06** - Client next click respects equipped pickaxe Cooldown gap. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round06.py`. Proof: `captures/pickaxe-audit-pass1/round-06/`.
+
 - **Pass 1 round 05** - PickaxeSwing.playR6 refuses direct call without a pickaxe. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round05.py`. Proof: `captures/pickaxe-audit-pass1/round-05/`.
 
 - **Pass 1 round 04** - Server creature swing requires a pickaxe in hand. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round04.py`. Proof: `captures/pickaxe-audit-pass1/round-04/`.
