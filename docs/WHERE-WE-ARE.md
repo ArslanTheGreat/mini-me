@@ -635,3 +635,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 14:10 UTC - Map pass 4 round 7: duplicate refund reaches the Wallet
 
 - **Map pass 4 round 7 (14:10 UTC):** `DeepWell.rollOnce` now sends each duplicate refund through `WalletModule().add(player, "shards", DeepWell.DUPLICATE_REFUND, "deepwell duplicate")` once instead of adding to `p.dust` before `push` overwrote it; the Wallet balance, `DW_Shards` and returned `dust` all include the refund, and a failed Wallet call warns. Source and tests only; needs a Studio Play proof of a duplicate pull showing the refund in the Wallet balance. No Boofy read-only or R6 movement file touched.
+
+## 14:15 UTC - Map pass 4 round 8: failed Deep Well load never overwrites saved data
+
+- **Map pass 4 round 8 (14:15 UTC):** `DeepWell` now marks a player `unsafe` when `GetAsync` fails or returns a non-table value; `saveProfile` returns early for unsafe players so the 60 s loop and `PlayerRemoving` never write blank collection or pity over the stored record, and a successful load clears the mark. Source and tests only; needs a Studio Play proof of a failed load followed by a save keeping the old values. No Boofy read-only or R6 movement file touched.

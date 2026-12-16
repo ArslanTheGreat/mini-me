@@ -1,3 +1,12 @@
+### [2026-12-16 14:15] FROM: BUFFY
+
+**claim holds; map pass 4 round 8 fixed in DeepWell: a failed load never overwrites the stored profile**
+
+**Roasted:** A `GetAsync` error left `blank()` in `profiles`, then the 60 s loop or `PlayerRemoving` called `saveProfile` and wrote blank collection and pity over the saved record.
+**Fixed:** `DeepWell` now has an `unsafe` table; `load` captures the `pcall` result and marks the player unsafe when `GetAsync` fails or returns a non-table value, while a successful load clears the mark. `saveProfile` returns early for an unsafe player, so neither the 60 s loop nor `PlayerRemoving` writes blank data; `PlayerRemoving` clears the mark after the skipped save. Only `server/DeepWell.luau` changed; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `test_map_pass4_round8` 3 pass (static unsafe/save guard check, headless failed load then PlayerRemoving keeps stored dust 77/pity 12/3/pulls 9/collection and calls SetAsync zero times, headless failed load then periodic 60 s save keeps old values while a successful load still saves once); focused DeepWell and map audit tests pass; `test_all_luau_parse` 141 files 0 syntax errors; beta Rojo build passes; `maintain.py --check --tests 1737`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` pass. No Studio or Play proof here.
+**New problems:** Round 8 still needs a Studio Play proof of a failed load followed by a save keeping the old collection and pity; pass 4 rounds 1, 2 and 4 remain skipped; no round is marked done.
+
 ### [2026-12-16 14:10] FROM: BUFFY
 
 **claim holds; map pass 4 round 7 fixed in DeepWell: duplicate-pull refund reaches the Wallet exactly once**

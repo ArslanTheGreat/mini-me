@@ -46,6 +46,7 @@ DeepWell.GIRLS = {
 
 local STORE = "HiddenGemsBetaSummon1"
 local profiles = {}
+local unsafe = {}
 local busy = {}
 local nextPullAt = {}
 local store = nil
@@ -60,7 +61,7 @@ end
 
 local function saveProfile(player: Player)
 	local p = profiles[player]
-	if not p then return end
+	if not p or unsafe[player] then return end
 	local data = {
 		dust = p.dust,
 		pityA = p.pityA,
@@ -679,11 +680,19 @@ function DeepWell.start()
 	end
 
 	local function load(player: Player)
-		local data = nil
+		local ok, data = true, nil
 		if store then
-			pcall(function()
-				data = store:GetAsync(keyOf(player))
+			ok, data = pcall(function()
+				return store:GetAsync(keyOf(player))
 			end)
+		end
+		-- Pass 4 round 8: a failed load keeps the session in memory but never writes blank data over
+		-- the stored collection and pity; saveProfile skips unsafe players for the whole session.
+		if not ok or (data ~= nil and type(data) ~= "table") then
+			unsafe[player] = true
+			warn("[DeepWell] load failed for " .. player.Name .. "; saving is off for this session")
+		else
+			unsafe[player] = nil
 		end
 		local p = blank()
 		if type(data) == "table" then
@@ -707,6 +716,7 @@ function DeepWell.start()
 	Players.PlayerRemoving:Connect(function(player)
 		saveProfile(player)
 		profiles[player] = nil
+		unsafe[player] = nil
 		busy[player] = nil
 		nextPullAt[player] = nil
 	end)
