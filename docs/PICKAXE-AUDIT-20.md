@@ -77,6 +77,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 2 round 01** - Pickup hint falls back to 320 and rebinds on camera swap. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round01.py`. Proof: `captures/pickaxe-audit-pass2/round-01/`.
+
 - **Pass 1 round 20** - Apply clip waist pitch on R6 RootJoint C0 and restore base. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round20.py`. Proof: `captures/pickaxe-audit-pass1/round-20/`.
 
 - **Pass 1 round 19** - PickaxeClient Equipped ignores stale tool no longer in character. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round19.py`. Proof: `captures/pickaxe-audit-pass1/round-19/`.

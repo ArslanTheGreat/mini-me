@@ -1,0 +1,36 @@
+{
+  "pass": 2,
+  "round": 1,
+  "title": "Pickup hint falls back to 320 and rebinds on camera swap",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "MineLifeClient screenWidth fell back to 1280 when CurrentCamera was nil and bound ViewportSize once at load, so a missing or replaced camera left the pickup hint sized for 1280 px on a 320 px phone.",
+  "test_file": "scripts/test/test_pickaxe_pass2_round01.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass2_round01 scripts.test.test_round14_audit scripts.test.test_pickaxe_juice",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass2/round-01/checks.log",
+    "captures/pickaxe-audit-pass2/round-01/evidence.json",
+    "captures/pickaxe-audit-pass2/round-01/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass2_round01.py"
+  ],
+  "test_count_mirror": 1859
+}
