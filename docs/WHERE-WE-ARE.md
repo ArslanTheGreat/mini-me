@@ -756,3 +756,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 21:59 UTC - Map pass 5 round 18: Guidance dark step advances only after acceptance
 
 - **Map pass 5 round 18 (21:59 UTC):** tick now sets s.dark = 1 only when the current step key is dark_tier, s.accepted is true and s.dark is below 1, so an early visit does not auto-complete after acceptance. Same server/Guidance.luau change set as round 17. Proof: `test_map_pass5_round18` 3 pass; no Studio Play frame yet.
+
+## 22:00 UTC - Map pass 5 round 19: DeepWellClient fits 320 px and follows camera
+
+- **Map pass 5 round 19 (22:00 UTC):** viewportW now falls back to 320 px and a bindCamera helper follows CurrentCamera, disconnects the old ViewportSize connection and lays out on each change. Only client/DeepWellClient.luau changed. Proof: `test_map_pass5_round19` 3 pass; no Studio Play frame yet.

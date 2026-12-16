@@ -26,7 +26,8 @@ local PULL_TIME = 3.5
 
 local function viewportW(): number
 	local camera = workspace.CurrentCamera
-	return camera and camera.ViewportSize.X or 1280
+	-- Pass 5 round 19: a missing camera must fall back to a 320 px phone, never a 1280 desktop.
+	return camera and camera.ViewportSize.X or 320
 end
 local function fit(cap: number): number
 	return math.min(cap, math.max(280, viewportW() - 24))
@@ -683,10 +684,28 @@ local function layoutAll()
 		readyToast.Size = UDim2.fromOffset(fit(560), 56)
 	end
 end
-layoutAll()
-local camera = workspace.CurrentCamera
-if camera then
-	camera:GetPropertyChangedSignal("ViewportSize"):Connect(layoutAll)
+local boundCamera = nil
+local hasBound = false
+local viewportConnection = nil
+local function bindCamera()
+	local camera = workspace.CurrentCamera
+	if hasBound and camera == boundCamera then
+		return
+	end
+	hasBound = true
+	if viewportConnection then
+		viewportConnection:Disconnect()
+		viewportConnection = nil
+	end
+	boundCamera = camera
+	if camera and camera.GetPropertyChangedSignal then
+		viewportConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(layoutAll)
+	end
+	layoutAll()
 end
+if workspace.GetPropertyChangedSignal then
+	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
+end
+bindCamera()
 
 return "DeepWellClient ready"

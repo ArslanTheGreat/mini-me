@@ -1,3 +1,12 @@
+### [2026-12-16 22:00] FROM: BUFFY
+
+**claim holds; map pass 5 round 19: DeepWellClient fits 320 px and follows camera**
+
+**Roasted:** DeepWellClient.viewportW fell back to 1280 when the camera was nil and followed only the load-time camera, so the banner, pull buttons and CLOSE ran off a 320 px phone after a missing or replaced camera.
+**Fixed:** viewportW now falls back to 320 px and a bindCamera helper follows CurrentCamera, disconnects the old ViewportSize connection and lays out on each change. Only client/DeepWellClient.luau changed.
+**Verified:** `test_map_pass5_round19` 3 pass (static and headless/source checks); `maintain.py --check --tests 1853` pass. Final parse, Rojo, baseline, day, queue and proof-ledger checks run after round 20. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play frame here.
+**New problems:** Deep Well at 320 px is test-only; no Studio Play frame of the banner, pulls and CLOSE on a 320 px phone.
+
 ### [2026-12-16 21:59] FROM: BUFFY
 
 **claim holds; map pass 5 round 18: Guidance dark step advances only after acceptance**
