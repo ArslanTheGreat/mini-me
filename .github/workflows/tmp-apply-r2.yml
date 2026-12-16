@@ -19,7 +19,7 @@ jobs:
           import base64, zlib, subprocess, pathlib
           import glob
           chunks = sorted(glob.glob('.github/tmp-r2-s*'))
-          data = ''.join(pathlib.Path(p).read_text().strip() for p in chunks)
+          data = ''.join(base64.b64encode(pathlib.Path(p).read_bytes()).decode() for p in chunks)
           patch = zlib.decompress(base64.b64decode(data))
           pathlib.Path('/tmp/r2.patch').write_bytes(patch)
           subprocess.check_call(['git', 'apply', '--index', '/tmp/r2.patch'])
@@ -37,4 +37,4 @@ jobs:
           else:
               raise SystemExit('push failed')
           PY
-# trigger
+# trigger3
