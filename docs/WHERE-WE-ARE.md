@@ -639,3 +639,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 14:15 UTC - Map pass 4 round 8: failed Deep Well load never overwrites saved data
 
 - **Map pass 4 round 8 (14:15 UTC):** `DeepWell` now marks a player `unsafe` when `GetAsync` fails or returns a non-table value; `saveProfile` returns early for unsafe players so the 60 s loop and `PlayerRemoving` never write blank collection or pity over the stored record, and a successful load clears the mark. Source and tests only; needs a Studio Play proof of a failed load followed by a save keeping the old values. No Boofy read-only or R6 movement file touched.
+
+## 14:20 UTC - Map pass 4 round 10: carried heavy core banks on death or respawn
+
+- **Map pass 4 round 10 (14:20 UTC):** `SeamRush` now banks the carried heavy core once through `bankHeld` on `Humanoid.Died`, on a character change in the carry loop, or at the shop; the carrier entry clears before the reward, the old part is destroyed, the old body's speed is restored only when it is still the same body, and the new body is not slowed. Source and tests only; needs a Studio Play frame carrying a core through death and showing the banked reward after respawn. No Boofy read-only or R6 movement file touched.

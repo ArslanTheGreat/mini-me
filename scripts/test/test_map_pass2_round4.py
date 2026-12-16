@@ -19,12 +19,14 @@ class MapPass2Round4(unittest.TestCase):
             "local applied = base * SeamRush.SLOW",
             "carrier[player] = { part = part, speed = base, applied = applied, character = ch, tier = tierId }",
             "humanoid.WalkSpeed = applied",
-            "if held.character ~= ch or not held.part or not held.part.Parent then",
-            "if humanoid and math.abs(humanoid.WalkSpeed - held.applied) <= 0.05 then",
+            "if not held or carrier[player] ~= held then",
+            "if held.character == ch and humanoid and math.abs(humanoid.WalkSpeed - held.applied) <= 0.05 then",
             "humanoid.WalkSpeed = held.speed",
+            "bankCore(player)",
         ):
             self.assertIn(phrase, self.code)
         loop = self.code[self.code.index("if not root or not ch or ch ~= held.character"):]
+        self.assertIn("bankCore(player)", loop, "a respawn banks the carried core")
         self.assertNotIn("humanoid.WalkSpeed = held.speed * SeamRush.SLOW", loop,
                          "the half-second loop must not overwrite a speed set by another system")
         self.assertNotIn("held.speed * SeamRush.SLOW", loop)
@@ -40,18 +42,21 @@ class MapPass2Round4(unittest.TestCase):
         self.assertEqual(16.0, bank(12.8), "normal carry restores the base speed")
         self.assertEqual(8.0, bank(8.0), "a crouch speed set by another system is left alone")
 
-    def test_respawn_clears_carry_without_slowing_new_body(self) -> None:
-        held = {"part_parent": "old_character", "character": "old_character"}
+    def test_respawn_banks_carry_once_without_slowing_new_body(self) -> None:
+        held = {"part_parent": "old_character", "character": "old_character", "tier": "vault"}
         new_character = "new_character"
         new_humanoid_speed = 16.0
         carrier = True
         published = None
+        banked = []
         if new_character != held["character"] or held["part_parent"] is None:
             held["part_parent"] = None
             carrier = False
             published = False
+            banked.append(held["tier"])
         self.assertFalse(carrier, "a respawn must clear the old carry")
         self.assertFalse(published)
+        self.assertEqual(["vault"], banked, "the carried core is banked once on respawn")
         self.assertEqual(16.0, new_humanoid_speed, "the respawned body is not slowed or restored")
         self.assertIsNone(held["part_parent"], "old core is destroyed")
 

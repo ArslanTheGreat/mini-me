@@ -226,6 +226,30 @@ end
 
 local bankCore: (Player) -> ()
 
+-- Pass 4 round 10: one bank path for the shop, death and respawn. The carrier entry is cleared
+-- before the reward so a second caller cannot pay the same heavy core twice.
+local function bankHeld(player: Player, held, reason: string)
+	if not held or carrier[player] ~= held then
+		return
+	end
+	carrier[player] = nil
+	if held.part and held.part.Parent then
+		held.part:Destroy()
+	end
+	local ch = player.Character
+	local humanoid = ch and ch:FindFirstChildOfClass("Humanoid")
+	if held.character == ch and humanoid and math.abs(humanoid.WalkSpeed - held.applied) <= 0.05 then
+		humanoid.WalkSpeed = held.speed
+	end
+	publishCarry(player, false)
+	CoreReward(player, held.tier)
+	pcall(function()
+		require(script.Parent:WaitForChild("GirlGear")).dropFromBank(player, held.tier)
+	end)
+	print(string.format("[Rush] %s banked the heavy core (%s), walk speed %.1f (carry %.1f, base %.1f)",
+		player.Name, reason, if humanoid then humanoid.WalkSpeed else -1, held.applied, held.speed))
+end
+
 local function giveHeavyCore(player: Player, tierId: string)
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
@@ -255,40 +279,19 @@ local function giveHeavyCore(player: Player, tierId: string)
 	local applied = base * SeamRush.SLOW
 	carrier[player] = { part = part, speed = base, applied = applied, character = ch, tier = tierId }
 	humanoid.WalkSpeed = applied
+	humanoid.Died:Connect(function()
+		local held = carrier[player]
+		if held and held.character == ch then
+			bankCore(player)
+		end
+	end)
 	publishCarry(player, true)
 	print(string.format("[Rush] %s carries the heavy core, walk speed %.1f (was %.1f, -20%%)", player.Name,
 		humanoid.WalkSpeed, base))
 end
 
 bankCore = function(player: Player)
-	local held = carrier[player]
-	if not held then
-		return
-	end
-	local ch = player.Character
-	if held.character ~= ch or not held.part or not held.part.Parent then
-		if held.part and held.part.Parent then
-			held.part:Destroy()
-		end
-		carrier[player] = nil
-		publishCarry(player, false)
-		return
-	end
-	local humanoid = ch and ch:FindFirstChildOfClass("Humanoid")
-	if held.part and held.part.Parent then
-		held.part:Destroy()
-	end
-	if humanoid and math.abs(humanoid.WalkSpeed - held.applied) <= 0.05 then
-		humanoid.WalkSpeed = held.speed
-	end
-	carrier[player] = nil
-	publishCarry(player, false)
-	CoreReward(player, held.tier)
-	pcall(function()
-		require(script.Parent:WaitForChild("GirlGear")).dropFromBank(player, held.tier)
-	end)
-	print(string.format("[Rush] %s banked the heavy core at the shop, walk speed %.1f (carry %.1f, base %.1f)",
-		player.Name, if humanoid then humanoid.WalkSpeed else -1, held.applied, held.speed))
+	bankHeld(player, carrier[player], "banked")
 end
 
 local function dropCarryPart(player: Player)
@@ -490,13 +493,10 @@ function SeamRush.start(cavern)
 			for player, held in pairs(carrier) do
 				local ch = player.Character
 				local root = ch and ch:FindFirstChild("HumanoidRootPart")
-				if not root or not ch or ch ~= held.character or not held.part or not held.part.Parent then
-					if held.part and held.part.Parent then
-						held.part:Destroy()
-					end
-					carrier[player] = nil
-					publishCarry(player, false)
-				else
+									if not root or not ch or ch ~= held.character or not held.part or not held.part.Parent then
+						-- Pass 4 round 10: a respawn or lost part banks the core once instead of dropping it.
+						bankCore(player)
+					else
 					-- Do not rewrite WalkSpeed here: crouch and other systems may own it now.
 					if ((root :: BasePart).Position - SeamRush.CLAIM).Magnitude <= SeamRush.CLAIM_RADIUS then
 						bankCore(player)

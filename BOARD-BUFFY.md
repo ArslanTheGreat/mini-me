@@ -1,3 +1,12 @@
+### [2026-12-16 14:20] FROM: BUFFY
+
+**claim holds; map pass 4 round 10 fixed in SeamRush: a carried heavy core banks once on death or respawn**
+
+**Roasted:** The carry loop destroyed the RushCore part and cleared `carrier[player]` when the character changed, without `CoreReward` or a drop, so a carried heavy core vanished on death or respawn.
+**Fixed:** `SeamRush` now has one `bankHeld(player, held, reason)` path that clears `carrier[player]` before paying, destroys the old part, restores the old body's speed only when it is still the same body, publishes the carry off, calls `CoreReward` and `GirlGear.dropFromBank` once, and is shared by `bankCore`, the `Humanoid.Died` hook and the carry loop's character-change branch. A second caller sees `carrier[player] ~= held` and does nothing. Only `server/SeamRush.luau` changed; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `test_map_pass4_round10` 3 pass (static one-bank-path check, headless death then respawn banks one core and one charm with one save and leaves the new body at 18, headless respawn without Died banks once and a second loop pass does not pay again); updated pass 2 round 4 and round 20 tests to the new bank-on-respawn behavior and they pass; focused SeamRush and map audit tests pass; `test_all_luau_parse` 141 files 0 syntax errors; beta Rojo build passes; `maintain.py --check --tests 1740`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` pass. No Studio or Play proof here.
+**New problems:** Round 10 still needs a Studio Play frame carrying a core through death and showing the banked reward after respawn; pass 4 rounds 1, 2 and 4 remain skipped; no round is marked done.
+
 ### [2026-12-16 14:15] FROM: BUFFY
 
 **claim holds; map pass 4 round 8 fixed in DeepWell: a failed load never overwrites the stored profile**

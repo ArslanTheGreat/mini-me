@@ -70,7 +70,7 @@ class MapPass2Round20(unittest.TestCase):
         self.assertEqual("dark", carrier["owner"]["tier"])
         self.assertIsNotNone(new_part.Parent)
 
-    def test_stale_carry_is_cleared_without_reward_then_new_core_fits(self) -> None:
+    def test_stale_carry_is_banked_once_then_new_core_fits(self) -> None:
         humanoid = {"WalkSpeed": 18.0}
         old_part = Part("old_character")
         carrier = {"owner": {"part": old_part, "speed": 18.0, "applied": 14.4, "character": "old_character", "tier": "vault"}}
@@ -81,16 +81,14 @@ class MapPass2Round20(unittest.TestCase):
             held = carrier.pop("owner", None)
             if not held:
                 return
-            if held["character"] != ch or not held["part"] or not held["part"].Parent:
-                if held["part"] and held["part"].Parent:
-                    held["part"].Destroy()
-                return
+            if held["part"] and held["part"].Parent:
+                held["part"].Destroy()
             banked.append(held["tier"])
 
         if carrier.get("owner"):
             bank()
         self.assertTrue(old_part.destroyed)
-        self.assertEqual([], banked, "stale carry from an old body is not banked")
+        self.assertEqual(["vault"], banked, "stale carry from an old body is banked once")
         self.assertNotIn("owner", carrier)
         new_part = Part()
         base = humanoid["WalkSpeed"] if humanoid["WalkSpeed"] > 1 else 18
