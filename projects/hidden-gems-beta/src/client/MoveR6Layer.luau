@@ -1,6 +1,6 @@
 --!nonstrict
 -- StarterPlayerScripts/BetaClient/MoveR6Layer
--- ROUND 8 of the R6 movement cycle on the confirmed R6 rig.
+-- ROUND 9 of the R6 movement cycle on the confirmed R6 rig.
 -- The stock Animate LocalScript keeps playing the stock walk clip (180426354); this module only adds
 -- C0 rotations on top of the captured rest C0. It never writes Transform and never plays or stops a clip,
 -- so the walk and run stay live the whole time. Runs at Character + 9: after MoveFeel (+1), before
@@ -38,6 +38,12 @@
 -- (sprint) and the body leaned 5 / 15 the head leaned with it (6.7 / 16.7 deg) and turned with the
 -- chest (twist -5.2..6.0 walk, -10.7..9.2 sprint). Fix: neck C0 counter-rotation gives back the body
 -- lean (share), the chest twist and the bank, so the head stays level and looks ahead.
+-- Round 9 fault (round 8 Play): strafe and backward movement still ran the forward stride rows (same
+-- reach/kick/out, same lean, twist and arm swing) because the layer never read the travel direction.
+-- Fix: read MoveDirection against the body's flat facing and blend per-direction rows. Strafe: lead
+-- leg opens into the travel side, trail leg crosses toward it, fore-aft reach mostly cut, torso rolls
+-- into the travel side, less lean, twist and arm swing. Backward: shorter steps (reversed clip swing
+-- scaled down), small reach and kick, torso sits back, less twist and arm swing.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -50,7 +56,7 @@ MoveR6Layer.RENDER_NAME = "HG_MoveR6Layer"
 MoveR6Layer.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 9
 MoveR6Layer.RENDER_WRITER = "R6 RootJoint/hip/shoulder C0 offsets after Animator"
 
-MoveR6Layer.ROUND = 8
+MoveR6Layer.ROUND = 9
 
 -- Angles in degrees, times in seconds. enter = 0.25 s to the lean (90% at 0.25 s), leave = 0.30 s settle.
 MoveR6Layer.LEAN = {
@@ -125,6 +131,40 @@ MoveR6Layer.HEAD = {
 }
 
 local HEAD = MoveR6Layer.HEAD
+
+-- Round 9: per-direction stride rows, read against the body's flat facing. forward keeps rounds 2/5.
+-- strafe: lead = lead leg opening into the travel side at full clip stride (deg); cross = trail leg
+-- crossing toward the travel side (deg); clipScale = share of the clip's fore-aft swing kept;
+-- foreKeep = share of forward reach/kick kept; out = small
+-- symmetric opening; roll = torso roll into the travel side; leanKeep / twistKeep / armKeep = shares
+-- of forward lean, chest twist and arm swing kept. back: reach/kick/out = its own smaller stride;
+-- clipScale = share of the reversed clip swing kept (short steps); lean = torso pitch (negative =
+-- sits back); twistKeep / armKeep = shares kept.
+MoveR6Layer.DIRECTIONS = {
+	blend = 0.15,
+	strafe = {
+		lead = 26.0,
+		cross = 12.0,
+		clipScale = 0.55, -- the clip's own fore-aft swing is held to this share so the steps go sideways
+		foreKeep = 0.25,
+		out = 2.0,
+		roll = 5.0,
+		leanKeep = 0.45,
+		twistKeep = 0.55,
+		armKeep = 0.60,
+	},
+	back = {
+		reach = { walk = 3.0, sprint = 5.0 },
+		kick = { walk = 6.0, sprint = 9.0 },
+		out = { walk = 4.0, sprint = 6.0 },
+		clipScale = 0.75,
+		lean = -2.0,
+		twistKeep = 0.45,
+		armKeep = 0.45,
+	},
+}
+
+local DIR = MoveR6Layer.DIRECTIONS
 
 -- Round 5: momentum envelope. firstStep = share of full stride on the first step; spring = underdamped
 -- spring (stiffness k, damping c) that builds the power, lets the full stride extend ~4% past, then
@@ -224,6 +264,8 @@ local function capture(character)
 		powerVel = 0,
 		runBlend = 0,
 		toolDrop = 0,
+		dirSide = 0,
+		dirBack = 0,
 		lastYaw = nil,
 		yawRate = 0,
 		wrote = {},
@@ -359,6 +401,8 @@ local function frame(dt: number)
 		state.powerVel = 0
 		state.runBlend = 0
 		state.toolDrop = 0
+		state.dirSide = 0
+		state.dirBack = 0
 		publish(state, 0, 0, 0, 0, 0, 0, MOM.firstStep)
 		return
 	end
@@ -380,6 +424,42 @@ local function frame(dt: number)
 		state.runBlend = 0
 	end
 	local runBlend = state.runBlend
+
+	-- Round 9: travel direction against the body's flat facing. sideDot = +1 moving to the body's right,
+	-- -1 to its left; backward when the stick points opposite the facing (|angle| > 115 deg). Eased so a
+	-- direction change never snaps. wS / wB / wF = side, backward and forward shares (sum 1).
+	local sideTarget, backTarget = 0, 0
+	if moving then
+		local md = humanoid.MoveDirection
+		local lk = rootPart.CFrame.LookVector
+		local lf = Vector3.new(lk.X, 0, lk.Z)
+		if lf.Magnitude > 0.01 and md.Magnitude > 0.01 then
+			lf = lf.Unit
+			local rt = lf:Cross(Vector3.new(0, 1, 0))
+			local fwdDot = md:Dot(lf)
+			local sideDot = md:Dot(rt)
+			local ang = math.deg(math.atan2(sideDot, fwdDot))
+			backTarget = math.clamp((math.abs(ang) - 115) / 45, 0, 1)
+			if math.abs(sideDot) > 0.82 then
+				sideTarget = (if sideDot < 0 then -1 else 1) * math.clamp((math.abs(sideDot) - 0.82) / 0.12, 0, 1) * (1 - backTarget)
+			end
+		end
+	end
+	local dirEase = if moving then DIR.blend else MOM.settle
+	state.dirSide += (sideTarget - state.dirSide) * alpha(dt, dirEase)
+	state.dirBack += (backTarget - state.dirBack) * alpha(dt, dirEase)
+	if sideTarget == 0 and math.abs(state.dirSide) < 0.01 then
+		state.dirSide = 0
+	end
+	if backTarget == 0 and state.dirBack < 0.01 then
+		state.dirBack = 0
+	end
+	local sideAmt = math.abs(state.dirSide)
+	local backAmt = state.dirBack
+	local dirSum = math.max(1, sideAmt + backAmt)
+	local wS = sideAmt / dirSum
+	local wB = backAmt / dirSum
+	local wF = math.max(0, 1 - wS - wB)
 
 	-- Round 5: momentum power spring. Target 1 while moving, 0 at rest. Underdamped, so the full stride
 	-- extends slightly past full before settling at 1; at rest it falls to 0 over about 0.3 s.
@@ -405,7 +485,9 @@ local function frame(dt: number)
 	local target = 0
 	if moving then
 		local walkShare = math.clamp(speed / 18, 0, 1)
-		target = LEAN.walk * walkShare + (LEAN.sprint - LEAN.walk) * runBlend
+		local fwdLean = LEAN.walk * walkShare + (LEAN.sprint - LEAN.walk) * runBlend
+		-- Round 9: strafe keeps part of the forward lean; backward sits the torso back a little.
+		target = fwdLean * (1 - (1 - DIR.strafe.leanKeep) * wS) * (1 - wB) + DIR.back.lean * wB
 	end
 	local seconds = if target > state.lean then LEAN.enter else LEAN.leave
 	state.lean += (target - state.lean) * alpha(dt, seconds)
@@ -450,14 +532,59 @@ local function frame(dt: number)
 		local reachR, openR = strideExtra(clipRight, row, runBlend)
 		-- Round 5: the power scale grows the clip's own swing and the add-on together; under 1 it is the
 		-- short first step (the clip swing is held back by (scale - 1) * clip).
-		extraLeft = (scale - 1) * clipLeft + scale * reachL
-		extraRight = (scale - 1) * clipRight + scale * reachR
-		outLeft = scale * openL
-		outRight = scale * openR
+		local fwdExL = (scale - 1) * clipLeft + scale * reachL
+		local fwdExR = (scale - 1) * clipRight + scale * reachR
+		local nL = math.clamp(clipLeft / STRIDE.peak, -1, 1)
+		local nR = math.clamp(clipRight / STRIDE.peak, -1, 1)
+		local mL = math.abs(nL) ^ STRIDE.shape
+		local mR = math.abs(nR) ^ STRIDE.shape
+		local exL, exR = fwdExL * wF, fwdExR * wF
+		local ouL, ouR = scale * openL * wF, scale * openR * wF
+		-- Round 9 backward: shorter, lower steps (the reversed clip swing scaled down), own small
+		-- reach and kick.
+		if wB > 0 then
+			local b = DIR.back
+			local bReach = b.reach.walk + (b.reach.sprint - b.reach.walk) * runBlend
+			local bKick = b.kick.walk + (b.kick.sprint - b.kick.walk) * runBlend
+			local bOut = b.out.walk + (b.out.sprint - b.out.walk) * runBlend
+			local bScale = scale * (1 + (b.clipScale - 1) * wB)
+			local bxL = (bScale - 1) * clipLeft + bScale * (if nL >= 0 then bReach * mL else -bKick * mL)
+			local bxR = (bScale - 1) * clipRight + bScale * (if nR >= 0 then bReach * mR else -bKick * mR)
+			exL += bxL * wB
+			exR += bxR * wB
+			ouL += scale * bOut * math.min(1, mL + 0.15) * wB
+			ouR += scale * bOut * math.min(1, mR + 0.15) * wB
+		end
+		-- Round 9 strafe: small fore-aft step kept; the lead leg opens into the travel side on its half
+		-- of the stride, the trail leg crosses toward the travel side on the other half.
+		if wS > 0 and state.dirSide ~= 0 then
+			local sRow = DIR.strafe
+			local aL = math.max(nL, 0) ^ STRIDE.shape
+			local aR = math.max(nR, 0) ^ STRIDE.shape
+			local sScale = scale * (1 + (sRow.clipScale - 1) * wS)
+			exL += ((sScale - 1) * clipLeft + sScale * reachL * sRow.foreKeep) * wS
+			exR += ((sScale - 1) * clipRight + sScale * reachR * sRow.foreKeep) * wS
+			ouL += scale * sRow.out * wS
+			ouR += scale * sRow.out * wS
+			if state.dirSide < 0 then
+				-- strafing left: left leg leads out to the left, right leg crosses toward the left
+				ouL += scale * sRow.lead * aL * wS
+				ouR -= scale * sRow.cross * aR * wS
+			else
+				-- strafing right: right leg leads out to the right, left leg crosses toward the right
+				ouR += scale * sRow.lead * aR * wS
+				ouL -= scale * sRow.cross * aL * wS
+			end
+		end
+		extraLeft = exL
+		extraRight = exR
+		outLeft = ouL
+		outRight = ouR
 		state.phase = math.clamp((clipLeft + 66) / 110, 0, 1)
 		local s = math.clamp(clipLeft / ROTATE.twistPeak, -1, 1)
 		local twistFull = ROTATE.twist.walk + (ROTATE.twist.sprint - ROTATE.twist.walk) * runBlend
-		twistTarget = twistFull * s * math.min(1, scale)
+		local twistKeep = (1 - (1 - DIR.strafe.twistKeep) * wS) * (1 - (1 - DIR.back.twistKeep) * wB)
+		twistTarget = twistFull * s * math.min(1, scale) * twistKeep
 	else
 		-- Round 5: after a stop the leftover hip extra and opening ease out instead of snapping.
 		local k = alpha(dt, MOM.settle)
@@ -495,9 +622,11 @@ local function frame(dt: number)
 	local hipYaw = -(state.twist * (1 + ROTATE.pelvis)) -- hip C0 counter-rotation against the chest twist
 	local hipYawRad = math.rad(hipYaw)
 
-	local rootAngle = math.abs(state.lean) + math.abs(state.twist) + math.abs(state.bank)
+	-- Round 9: strafe rolls the torso into the travel side (right = +roll, like the turn bank).
+	local sideRoll = DIR.strafe.roll * state.dirSide
+	local rootAngle = math.abs(state.lean) + math.abs(state.twist) + math.abs(state.bank + sideRoll)
 	if rootAngle > 0 then
-		state.joints.root.C0 = pivotAngles(state.baseC0.root, -math.rad(state.lean), twistRad, -math.rad(state.bank))
+		state.joints.root.C0 = pivotAngles(state.baseC0.root, -math.rad(state.lean), twistRad, -math.rad(state.bank + sideRoll))
 		state.wrote.root = true
 	elseif state.wrote.root then
 		restore(state, "root")
@@ -529,7 +658,7 @@ local function frame(dt: number)
 	if hips.neck and state.baseC0.neck then
 		local headLean = state.lean * HEAD.lean
 		local headTwist = state.twist * HEAD.twist
-		local headBank = state.bank * HEAD.bank
+		local headBank = (state.bank + sideRoll) * HEAD.bank
 		if math.abs(headLean) > 0.05 or math.abs(headTwist) > 0.05 or math.abs(headBank) > 0.05 then
 			local counter = CFrame.Angles(0, 0, math.rad(headBank)) * CFrame.Angles(0, -math.rad(headTwist), 0) * CFrame.Angles(math.rad(headLean), 0, 0)
 			local pivot = state.baseC0.neck.Position
@@ -551,7 +680,9 @@ local function frame(dt: number)
 		local measuredRight = limbPitch(state.torso, state.rightArm, 0)
 		local clipArm = measuredLeft - state.armExtraLeft
 		local gain = ARMS.gain.walk + (ARMS.gain.sprint - ARMS.gain.walk) * runBlend
-		local desiredLeft = scale * clipArm * (1 + gain)
+		-- Round 9: strafe and backward keep only part of the arm swing.
+		local armScale = (1 - (1 - DIR.strafe.armKeep) * wS) * (1 - (1 - DIR.back.armKeep) * wB)
+		local desiredLeft = scale * clipArm * (1 + gain) * armScale
 		local outFull = ARMS.out.walk + (ARMS.out.sprint - ARMS.out.walk) * runBlend
 		local fwd = clipArm / ARMS.armPeak
 		armExtraLeft = math.clamp(state.armExtraLeft + (desiredLeft - measuredLeft), ARMS.clampMin, ARMS.clampMax)
@@ -561,7 +692,7 @@ local function frame(dt: number)
 		-- the right so the pickaxe stays clear of the chest, head up, the whole stride.
 		state.toolDrop += (1 - state.toolDrop) * alpha(dt, TOOL.drop)
 		local carry = TOOL.carry.walk + (TOOL.carry.sprint - TOOL.carry.walk) * runBlend
-		local swing = TOOL.swing.walk + (TOOL.swing.sprint - TOOL.swing.walk) * runBlend
+		local swing = (TOOL.swing.walk + (TOOL.swing.sprint - TOOL.swing.walk) * runBlend) * armScale
 		local toolYaw = TOOL.yaw.walk + (TOOL.yaw.sprint - TOOL.yaw.walk) * runBlend
 		local carryTarget = carry - scale * swing * math.clamp(fwd, -1, 1)
 		local desiredRight = TOOL.hold + (carryTarget - TOOL.hold) * state.toolDrop
@@ -639,5 +770,8 @@ print(string.format("[MoveR6] round %d tool hold (right arm): carry walk %.1f sp
 	MoveR6Layer.ROUND, TOOL.carry.walk, TOOL.carry.sprint, TOOL.swing.walk, TOOL.swing.sprint, TOOL.yaw.walk, TOOL.yaw.sprint))
 print(string.format("[MoveR6] round %d head counter: lean share %.2f, twist %.2f, bank %.2f",
 	MoveR6Layer.ROUND, HEAD.lean, HEAD.twist, HEAD.bank))
+print(string.format("[MoveR6] round %d directions: strafe lead %.1f cross %.1f clipScale %.2f foreKeep %.2f roll %.1f; back reach/kick/out walk %.1f/%.1f/%.1f clipScale %.2f lean %.1f",
+	MoveR6Layer.ROUND, DIR.strafe.lead, DIR.strafe.cross, DIR.strafe.clipScale, DIR.strafe.foreKeep, DIR.strafe.roll,
+	DIR.back.reach.walk, DIR.back.kick.walk, DIR.back.out.walk, DIR.back.clipScale, DIR.back.lean))
 
 return MoveR6Layer

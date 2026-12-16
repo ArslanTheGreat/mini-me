@@ -1,0 +1,60 @@
+03:18:41 STATE0 - Current Studio Mode: Edit
+03:18:45 PLAY Game Started
+03:18:46 READY ready
+03:18:48 CAM cam
+03:18:48 TP tp gy=0.000 y=3.05
+03:18:49 PROBE probe
+03:18:50 TP strafeL tp gy=0.000 y=3.05
+03:18:51 VIDEO_START_strafeL Success
+03:18:55 VIDEO_strafeL clip=r9-strafeL-wob-21188000527.mp4 size=9731853 marker_clock=42272.6363
+03:18:56 TP strafeR tp gy=0.000 y=3.05
+03:18:57 VIDEO_START_strafeR Success
+03:19:01 VIDEO_strafeR clip=r9-strafeR-wob-21188000528.mp4 size=10657884 marker_clock=42278.6357
+03:19:02 TP back tp gy=0.000 y=3.05
+03:19:03 VIDEO_START_back Success
+03:19:07 VIDEO_back clip=r9-back-wob-21188000529.mp4 size=10007583 marker_clock=42284.6014
+03:19:08 TP quarter tp gy=0.000 y=3.05
+03:19:09 VIDEO_START_quarter Success
+03:19:17 VIDEO_quarter clip=r9-quarter-wob-21188000530.mp4 size=19668235 marker_clock=42290.5529
+03:19:17 PROBE_STOP stop
+03:19:18 PROBE_ROWS 1693
+03:19:18 TRACK @42269.937 chase IDLE Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.175
+03:19:18 TRACK @42269.937 chase IDLE ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.408
+03:19:18 TRACK @42269.937 chase idle Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.175
+03:19:18 TRACK @42269.937 chase idle ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.408
+03:19:18 TRACK @42273.180 strafeL walk ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.158
+03:19:18 TRACK @42273.180 strafeL walk Animation2|id=http://www.roblox.com/asset/?id=180435792|speed=1.000|weight=1.00|len=2.000|prio=Enum.AnimationPriority.Core|time=0.317
+03:19:18 TRACK @42273.180 strafeL walk WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=0.942|weight=0.00|len=0.000|prio=Enum.AnimationPriority.Core|time=0.000
+03:19:18 TRACK @42275.364 strafeL idle ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.342
+03:19:18 TRACK @42275.364 strafeL idle WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=0.366|weight=0.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.064
+03:19:18 TRACK @42275.364 strafeL idle Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.100
+03:19:18 TRACK @42279.182 strafeR walk ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.158
+03:19:18 TRACK @42279.182 strafeR walk Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.917
+03:19:18 TRACK @42279.182 strafeR walk WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=1.013|weight=0.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.000
+03:19:18 TRACK @42281.348 strafeR idle ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.325
+03:19:18 TRACK @42281.348 strafeR idle WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=1.237|weight=0.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.440
+03:19:18 TRACK @42281.348 strafeR idle Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.117
+03:19:18 TRACK @42285.148 back walk ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.125
+03:19:18 TRACK @42285.148 back walk Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.917
+03:19:18 TRACK @42285.148 back walk WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=1.010|weight=0.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.000
+03:19:18 TRACK @42287.315 back idle ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.292
+03:19:18 TRACK @42287.315 back idle WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=0.143|weight=0.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.337
+03:19:18 TRACK @42287.315 back idle Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.100
+03:19:18 TRACK @42291.099 quarter walk ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.075
+03:19:18 TRACK @42291.099 quarter walk Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.883
+03:19:18 TRACK @42291.099 quarter walk WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=0.982|weight=0.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.000
+03:19:18 TRACK @42293.864 quarter run ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.342
+03:19:18 TRACK @42293.864 quarter run WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=1.947|weight=1.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.587
+03:19:18 TRACK @42296.629 quarter walk ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.108
+03:19:18 TRACK @42296.629 quarter walk WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=0.520|weight=1.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.365
+03:19:18 TRACK @42296.763 quarter idle ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.242
+03:19:18 TRACK @42296.763 quarter idle WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=0.520|weight=0.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.434
+03:19:18 TRACK @42296.763 quarter idle Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.117
+03:19:18 CONSOLE_ERRORS 0
+03:19:19 STOP_PLAY Game Stopped
+03:19:20 STATE_END - Current Studio Mode: Edit
+03:19:24 EXTRACT strafeL frames=113 marker_hits=[(5, 87), (6, 87), (7, 87), (8, 87)]
+03:19:27 EXTRACT strafeR frames=112 marker_hits=[(4, 84), (5, 83), (6, 83), (7, 83)]
+03:19:31 EXTRACT back frames=112 marker_hits=[(5, 197), (6, 198), (7, 198), (8, 197)]
+03:19:37 EXTRACT quarter frames=216 marker_hits=[(5, 171), (6, 171), (7, 171), (8, 171)]
+03:19:37 ANGLES_WRITTEN captures\movement-r6\round-09\r9-angles.txt
