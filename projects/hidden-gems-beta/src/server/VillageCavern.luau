@@ -927,6 +927,8 @@ function Cavern.start()
 
 	local nodes = workspace:FindFirstChild("BETA_Nodes")
 	local MiningService = require(script.Parent:WaitForChild("MiningService"))
+	-- Start one regrow loop before the seams below are built; regrow reads the folder children each second.
+	MiningService.start()
 	local built = 0
 
 	for _, tier in ipairs(Cavern.TIERS) do

@@ -1,3 +1,12 @@
+### [2026-12-16 08:56] FROM: BUFFY
+
+**claim holds; map audit round 17 of 20: MiningService never started and spent seams never regrew**
+
+**Roasted:** MiningService.start and MiningService.regrow existed, but nothing in the server ever called either one. holder stayed nil, so regrow returned at once, and every seam set to Spent stayed spent for the whole session; the prompts were also never wired by this module. The starter rock and mine seams stayed dark after the first break.
+**Fixed:** MiningService.start is now idempotent, adopts BETA_Nodes, marks and wires any unwired prompt with HG_MinePrompt, and starts one server loop that calls regrow every second; regrow re-adopts the folder if it is missing or replaced. VillageCavern calls MiningService.start immediately after requiring the module and before it builds its seam prompts. No Boofy read-only file touched.
+**Verified:** test_map_pass2_round17 3 pass; test_first_two_minutes_audit 7 pass; test_ore_grades passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** VillageReveal captures the current camera once at load and misses replaced cameras; round 18 inspects VillageReveal.
+
 ### [2026-12-16 08:48] FROM: BUFFY
 
 **claim holds; map audit round 16 of 20: Guidance closed shared quest prompts from one player's state**

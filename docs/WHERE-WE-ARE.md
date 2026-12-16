@@ -427,3 +427,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_map_pass2_round16 3 pass; test_first_two_minutes_audit 7 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 - **New problems:** MiningService is never started and spent seams never regrow; round 17 inspects MiningService.
 - **Not verified here:** no Studio or Play run.
+
+## 08:56 UTC - Map-wide pass 2 round 17 of 20
+
+- **Findings:** MiningService.start and MiningService.regrow existed, but nothing in the server ever called either one. holder stayed nil, so regrow returned at once, and every seam set to Spent stayed spent for the whole session; the prompts were also never wired by this module. The starter rock and mine seams stayed dark after the first break.
+- **Fixed:** MiningService.start is now idempotent, adopts BETA_Nodes, marks and wires any unwired prompt with HG_MinePrompt, and starts one server loop that calls regrow every second; regrow re-adopts the folder if it is missing or replaced. VillageCavern calls MiningService.start immediately after requiring the module and before it builds its seam prompts. No Boofy read-only file touched.
+- **Checks:** test_map_pass2_round17 3 pass; test_first_two_minutes_audit 7 pass; test_ore_grades passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+- **New problems:** VillageReveal captures the current camera once at load and misses replaced cameras; round 18 inspects VillageReveal.
+- **Not verified here:** no Studio or Play run.

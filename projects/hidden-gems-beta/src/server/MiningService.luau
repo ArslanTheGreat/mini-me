@@ -162,24 +162,38 @@ local function onPrompt(player, model, quiet)
 	setSpent(model, true)
 end
 
+local started = false
+
 function MiningService.start()
+	if started then return end
+	started = true
 	-- Nodes adopts the folder the mine already fills; it returns the children first, the count second.
 	local _, count = Nodes.build()
 	holder = workspace:FindFirstChild('BETA_Nodes')
 	if holder then
 		for _, model in ipairs(holder:GetChildren()) do
 			local prompt = model:FindFirstChildWhichIsA('ProximityPrompt')
-			if prompt then
+			if prompt and not prompt:GetAttribute('HG_MinePrompt') then
+				prompt:SetAttribute('HG_MinePrompt', true)
 				prompt.Triggered:Connect(function(player)
 					onPrompt(player, model)
 				end)
 			end
 		end
 	end
-	print('[BETA] mining ready, nodes = ' .. tostring(count))
+	task.spawn(function()
+		while true do
+			task.wait(1)
+			MiningService.regrow()
+		end
+	end)
+	print('[BETA] mining ready and regrowing, nodes = ' .. tostring(count))
 end
 
 function MiningService.regrow()
+	if not holder or not holder.Parent then
+		holder = workspace:FindFirstChild('BETA_Nodes')
+	end
 	if not holder then return end
 	local now = os.clock()
 	for _, model in ipairs(holder:GetChildren()) do
