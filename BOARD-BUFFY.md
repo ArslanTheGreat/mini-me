@@ -177,6 +177,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 2 round 15: Reset the swing pattern only when a pickaxe tool is equipped or put away — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-15/`; test `scripts/test/test_pickaxe_pass2_round15.py`.
 - Pass 2 round 14: Attach a swing only to a real pickaxe Tool with a BasePart Handle — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-14/`; test `scripts/test/test_pickaxe_pass2_round14.py`.
 - Pass 2 round 13: Release pose and clear anchors when an active character is removed — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-13/`; test `scripts/test/test_pickaxe_pass2_round13.py`.
 - Pass 2 round 12: PhysicalMining reads equipped pickaxe Tier before BETA_Pick — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-12/`; test `scripts/test/test_pickaxe_pass2_round12.py`.

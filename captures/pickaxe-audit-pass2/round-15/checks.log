@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 2 ROUND 15
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass2_round15.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round15  # before fix
+F
+======================================================================
+FAIL: test_equip_reset_gated_to_pickaxe (scripts.test.test_pickaxe_pass2_round15.PickaxePass2Round15Test.test_equip_reset_gated_to_pickaxe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass2_round15.py", line 17, in test_equip_reset_gated_to_pickaxe
+    self.assertIn(guard, equip)
+AssertionError: 'if tool:GetAttribute("ToolId") ~= "pickaxe" then\n\t\t\treturn\n\t\tend' not found in 'asTool.Equipped:Connect(function()\n\t\t-- A fresh equip always starts the pattern at straight down (click 1).\n\t\tPickaxeClip.patternReset(pattern)\n\t\tstopPatternLoop()\n\t\tpublishPattern(0, "idle", false)\n\t\tnextSwingAt = 0\n\t\tlocal mark = tool:FindFirstChild("toolanim")\n\t\tprint(string.format("[Swing] %s equipped, pattern reset to straight down, swing mark %s", tool.Name,\n\t\t\tif mark and mark:IsA("StringValue") then mark.Value else "none, the Animator clip swings the arm"))\n\tend)\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round15 scripts.test.test_pickaxe_combo scripts.test.test_pickaxe_assets  # after fix
+...............................................
+----------------------------------------------------------------------
+Ran 47 tests in 0.034s
+
+OK
+EXIT=0
