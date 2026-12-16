@@ -700,3 +700,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 21:45 UTC - Map pass 5 round 4: Save.leave bound to PlayerRemoving
 
 - **Map pass 5 round 4 (21:45 UTC):** Save.bindLeave() connects PlayerRemoving once behind leaveBound and calls Save.leave(player); Save.bindShutdown() calls it, and VillageCavern.start() already calls Save.bindShutdown(). Only server/Save.luau changed; Boot was not touched. Proof: `test_map_pass5_round4` 3 pass; no Studio Play frame yet.
+
+## 21:46 UTC - Map pass 5 round 5: Landing rules confirmed wired
+
+- **Map pass 5 round 5 (21:46 UTC):** No duplicate fix and no source edit. Verified friend wiring with test_map_pass5_round5.py and the existing test_landing_wire.py; Landing.start and Landing.client are called once per player and guarded. Proof: `test_map_pass5_round5` 3 pass; no Studio Play frame yet.

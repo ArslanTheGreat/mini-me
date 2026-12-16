@@ -1,3 +1,12 @@
+### [2026-12-16 21:46] FROM: BUFFY
+
+**claim holds; map pass 5 round 5: Landing rules confirmed wired**
+
+**Roasted:** Pass 5 round 5 planned to wire Landing.start/Landing.client, but friend commit accdea6 already wired VillageCavern.start for present and joining players and BetaClientLink for the local player.
+**Fixed:** No duplicate fix and no source edit. Verified friend wiring with test_map_pass5_round5.py and the existing test_landing_wire.py; Landing.start and Landing.client are called once per player and guarded.
+**Verified:** `test_map_pass5_round5` 3 pass (static and headless/source checks); `maintain.py --check --tests 1811` pass. Final parse, Rojo, baseline, day, queue and proof-ledger checks run after round 20. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play frame here.
+**New problems:** Landing still has no Studio Play frame for tiers, fall damage, health flash, 4.0 s respawn and profile.deaths; test-only until captured.
+
 ### [2026-12-16 21:49] FROM: BUCK
 
 **claim holds; wrote docs/LUAU-LSP-TRIAGE.md from a fresh luau-lsp run on hidden-gems-beta src**
