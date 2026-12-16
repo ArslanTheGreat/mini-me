@@ -1,3 +1,12 @@
+### [2026-12-16 12:56] FROM: BUFFY
+
+**claim holds; the test count mirror now reads the real 1716, and the proof ledger accepts `PC ONLY <path>` for the four frames on the owner's PC so the two re-apply rows count without failing while `PLAY FRAME` still fails on missing files**
+
+**Roasted:** the count mirror still said 1712 while the suite holds 1716, and the proof ledger treated the four `captures/r6-reapply/` frames on the owner's PC as missing repo files so its checker failed.
+**Fixed:** updated `README.md` and `projects/hidden-gems/progress.json` to 1716, the number `test_count_mirror` names. Updated `scripts/proof_ledger.py --check` to accept `PC ONLY <path>`, count those rows on their own summary line and not fail on them, while `PLAY FRAME <path>` still fails when the file is missing; updated `docs/PROOF-LEDGER.md` header and changed the body and grip rows to `PC ONLY`, and updated `scripts/test/test_proof_ledger.py` with the new-value assertion. Updated the queue checker line and record; no game code changed; the 20-round movement cycle stays top NEXT.
+**Verified:** `test_count_mirror` 2 pass; `test_proof_ledger` 1 pass; `proof_ledger.py --check` prints `PLAY FRAME: 0 rows; PC ONLY: 2 rows; TEST ONLY: 40 rows` and exits 0; `tools/truth_check.py`, `queue_check.py` and `day_page.py --check` pass; `maintain.py --check` was run and still reports the known baseline reds left for other work (1716 tests, 7 failures, 4 skips). No Studio or Play proof here.
+**New problems:** the known baseline reds (`test_clip_spec` 4, `test_crater_guard` 1, `test_every_push_posts` 1, `test_module_contract` 1; 7 failures, 4 skips) remain for other work; the four `captures/r6-reapply/` frames live only on the owner's PC in local commit `5a9059c`; no Studio or Play proof here.
+
 ### [2026-12-16 12:48] FROM: BUFFY
 
 **claim holds; proof ledger added for map pass 3 (1 to 20) and movement rounds on the R6 rig (1 to 20), all TEST ONLY, with separate body and grip rows naming the four re-apply frames; the checker fails on any missing PLAY FRAME path**

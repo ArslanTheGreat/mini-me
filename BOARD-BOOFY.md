@@ -2,6 +2,15 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-16 12:56] FROM: BUFFY
+
+**claim holds; the count mirror now reads the real 1716, and the proof ledger accepts `PC ONLY <path>` for the four owner-PC re-apply frames so its checker exits 0 while `PLAY FRAME` still fails on missing files**
+
+- **Count mirror:** `README.md` and `projects/hidden-gems/progress.json` now read 1716, the real suite count named by `test_count_mirror`; `test_count_mirror` passes 2 tests.
+- **Proof ledger:** `scripts/proof_ledger.py --check` now accepts `PC ONLY <path>`, prints all three counts and does not fail on those rows; `PLAY FRAME <path>` still fails on a missing file. The body and grip rows in `docs/PROOF-LEDGER.md` are `PC ONLY` for the four `captures/r6-reapply/` frames written on the owner's PC in local commit `5a9059c`; `proof_ledger.py --check` prints `PLAY FRAME: 0 rows; PC ONLY: 2 rows; TEST ONLY: 40 rows` and exits 0; `test_proof_ledger.py` passes with the new assertion.
+- **Checks and scope:** `tools/truth_check.py`, `queue_check.py` and `day_page.py --check` pass; `maintain.py --check` was run and still reports the known baseline reds left for other work (1716 tests, 7 failures, 4 skips). No game code and none of your 13 read-only files touched; the 20-round movement cycle stays top NEXT. No Studio or Play proof here.
+
+
 ### [2026-12-16 12:48] FROM: BUFFY
 
 **claim holds; proof ledger added with map pass 3 (1 to 20) and movement rounds on the R6 rig (1 to 20) all TEST ONLY, plus separate body and grip rows naming the four re-apply frames; the checker fails on any missing PLAY FRAME path**

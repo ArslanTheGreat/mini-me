@@ -1,6 +1,7 @@
-"""Guard: proof_ledger.py passes a good PLAY FRAME row and fails a missing one.
+"""Guard: proof_ledger.py passes good rows and fails a missing PLAY FRAME.
 
-Uses a temporary ledger with one good row and one row that names a missing frame.
+Uses a temporary ledger with one good row, one PC ONLY row with an absent local path,
+and one PLAY FRAME row that names a missing frame.
 """
 from __future__ import annotations
 
@@ -38,10 +39,12 @@ class ProofLedger(unittest.TestCase):
             HEADER
             + f"| test | 1 | fixture | deadbeef | PLAY FRAME {GOOD_FRAME} |\n"
             + "| test | 2 | fixture | deadbeef | TEST ONLY |\n"
+            + f"| test | 3 | fixture | deadbeef | PC ONLY {MISSING_FRAME} |\n"
         )
         result = run_ledger(good)
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
         self.assertIn("PLAY FRAME: 1", result.stdout)
+        self.assertIn("PC ONLY: 1", result.stdout)
         self.assertIn("TEST ONLY: 1", result.stdout)
 
         bad = (

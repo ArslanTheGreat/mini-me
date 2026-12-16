@@ -37,6 +37,7 @@ def check_ledger(path: Path) -> int:
         return 1
 
     play_rows = 0
+    pc_rows = 0
     test_rows = 0
     failures: list[str] = []
 
@@ -51,26 +52,33 @@ def check_ledger(path: Path) -> int:
         if proof == "TEST ONLY":
             test_rows += 1
             continue
-        if not proof.startswith("PLAY FRAME "):
-            failures.append(f"line {lineno}: proof must be PLAY FRAME <path> or TEST ONLY, got {proof!r}")
+        if proof.startswith("PC ONLY "):
+            pc_rows += 1
+            raw_paths = proof[len("PC ONLY "):].strip()
+            paths = raw_paths.replace(",", " ").split()
+            if not paths:
+                failures.append(f"line {lineno}: PC ONLY has no path")
             continue
-        play_rows += 1
-        raw_paths = proof[len("PLAY FRAME "):].strip()
-        paths = raw_paths.replace(",", " ").split()
-        if not paths:
-            failures.append(f"line {lineno}: PLAY FRAME has no path")
-            continue
-        for raw_path in paths:
-            full = (ROOT / raw_path).resolve()
-            try:
-                full.relative_to(ROOT.resolve())
-            except ValueError:
-                failures.append(f"line {lineno}: frame path leaves the repo: {raw_path}")
+        if proof.startswith("PLAY FRAME "):
+            play_rows += 1
+            raw_paths = proof[len("PLAY FRAME "):].strip()
+            paths = raw_paths.replace(",", " ").split()
+            if not paths:
+                failures.append(f"line {lineno}: PLAY FRAME has no path")
                 continue
-            if not full.is_file():
-                failures.append(f"line {lineno}: missing frame: {raw_path}")
+            for raw_path in paths:
+                full = (ROOT / raw_path).resolve()
+                try:
+                    full.relative_to(ROOT.resolve())
+                except ValueError:
+                    failures.append(f"line {lineno}: frame path leaves the repo: {raw_path}")
+                    continue
+                if not full.is_file():
+                    failures.append(f"line {lineno}: missing frame: {raw_path}")
+            continue
+        failures.append(f"line {lineno}: proof must be PLAY FRAME <path>, PC ONLY <path> or TEST ONLY, got {proof!r}")
 
-    print(f"PLAY FRAME: {play_rows} rows; TEST ONLY: {test_rows} rows")
+    print(f"PLAY FRAME: {play_rows} rows; PC ONLY: {pc_rows} rows; TEST ONLY: {test_rows} rows")
     for failure in failures:
         print(f"proof ledger: {failure}", file=sys.stderr)
     return 1 if failures else 0
