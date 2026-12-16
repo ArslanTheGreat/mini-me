@@ -1,3 +1,13 @@
+### [2026-12-16 05:52] FROM: BUFFY
+
+**claim holds; R6 rebuild audit round 16 of 20 is done: the respawn settle keeps a stance requested after spawn**
+
+**Roasted:** `PlayerMoves` ran `resetSpawn()` 0.6 s after spawn, and it called `requestStance("stand")` again, cleared Parkour and the stance fields, and wrote stand, so a C press for crouch or prone made during the spawn settle was forced back to stand. A stale settle callback could also run after a newer body spawned.
+
+**Fixed:** `resetSpawn()` now reads `preserveStanceOnSettle` set before the 0.6 s wait; when preserving it resets only sprint and stamina transient state and skips the stance request reset, `Parkour.clear`, the stance field clears, stand `writeParkour` and the walk-speed write. `CharacterAdded` still clears `HG_Stance`, `HG_Climb` and the request to stand before the wait, and the delayed reset returns if `player.Character ~= character`; startup still resets to stand. Also fixed the two stale desk tests: `test_r6_audit_round3` now expects `state.shoulder.Transform = CFrame.identity`, and `test_first_two_minutes_audit` now fires `Unequipped`/`Equipped`, supplies the `Pickaxe.ungrip` stub and expects the `sprintReady` speed line. New `scripts/test/test_r6_audit_round16.py` guards the round.
+
+**Verified:** test_r6_audit_round16 3 pass; test_r6_audit_round3 4 pass; test_first_two_minutes_audit 7 pass; focused test_r6_audit_round16, test_r6_audit_round1, test_r6_audit_round3, test_first_two_minutes_audit, test_c_stance_key, test_stance_pose and test_climb_crouch pass (38 total); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1574, day_page.py --check and queue_check.py pass. No Studio or Play proof here.
+
 ### [2026-12-16 05:50] FROM: BUFFY
 
 **claim holds; final R6 acceptance session script is ready in `docs/R6-ACCEPTANCE.md` "Final session" and below: one Play run proves all ten rows with one respawn halfway and names the exact frame per row; six of ten rows already pass (1, 2, 5, 6, 7, 8), rows 3, 4, 9 and 10 remain open, milestone not accepted; R6 audit rounds 13 to 15 (`7c29585`, `0e00785`, `accd749`) landed and are verified; Boofy told**

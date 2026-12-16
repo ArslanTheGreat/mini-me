@@ -173,11 +173,17 @@ function InstanceMethods:WaitForChild(name, timeout)
 end
 function InstanceMethods:UnequipTools()
     for _, child in ipairs(self._children) do
-        if child:IsA("Tool") then child.Parent = self.Parent._bag end
+        if child:IsA("Tool") then
+            child.Parent = self.Parent._bag
+            if child.Unequipped then child.Unequipped:Fire() end
+        end
     end
 end
 function InstanceMethods:EquipTool(tool)
-    if tool then tool.Parent = self.Parent end
+    if tool then
+        tool.Parent = self.Parent
+        if tool.Equipped then tool.Equipped:Fire() end
+    end
 end
 
 local function newInstance(className)
@@ -856,6 +862,10 @@ HG.MODULES.Pickaxe = {
         HG.GRIPS += 1
         if tool then tool:SetAttribute("Gripped", true) end
     end,
+    ungrip = function(tool, character)
+        HG.UNGRIPS = (HG.UNGRIPS or 0) + 1
+        if tool then tool:SetAttribute("Gripped", false) end
+    end,
     fit = function(tool) end,
 }
 local function toolIn(holder, name)
@@ -1081,7 +1091,8 @@ class SpawnAndMoveAuditTest(unittest.TestCase):
         self.assertIn("if input.KeyCode == Enum.KeyCode.LeftShift or input.KeyCode == Enum.KeyCode.RightShift then",
                       self.moves)
         self.assertIn("local function stepSprint(dt)", self.moves)
-        self.assertIn("speed = if wantsSprint then SPRINT_SPEED else WALK_SPEED", self.moves)
+        self.assertIn("local sprintReady = wantsSprint and not stamina.exhausted and stamina.value > 0", self.moves)
+        self.assertIn("speed = if sprintReady then SPRINT_SPEED else WALK_SPEED", self.moves)
         self.assertIn("hum.WalkSpeed = speed", self.moves)
         self.assertIn("HG_Sprint", self.moves)
         self.assertIn("sprintAllowed(hum)", self.moves)

@@ -58,7 +58,7 @@ class R6Round3Audit(unittest.TestCase):
         stop = block(code, "function PickaxeSwing.stop(character)", "\nfunction PickaxeSwing.length")
         self.assertIn("PickaxeSwing.release(character)", stop)
         self.assertIn("state.shoulder.C0 = state.shoulderBaseC0", raw)
-        self.assertIn("state.shoulder.Transform = state.shoulderBase or CFrame.identity", raw)
+        self.assertIn("state.shoulder.Transform = CFrame.identity", raw)
 
     def test_pickaxe_client_unequip_detaches_old_character_and_delayed_fit_is_stale_safe(self) -> None:
         code = strip_comments(text(PICK))

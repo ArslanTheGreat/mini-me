@@ -246,3 +246,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_r6_audit_round15 3 pass; focused 23 tests pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1571, day_page.py --check and queue_check.py pass.
 - **New problems:** a rapid re-trigger still needs PC Play or a held proof frame to see the arm stay straight; no trail, aura, fake block, limb C0 write or R15 path.
 - **Not verified here:** no Studio or Play run.
+
+## 05:52 UTC - R6 rebuild audit round 16 of 20
+
+- **Findings:** `PlayerMoves` called `requestStance("stand")` in `resetSpawn()` 0.6 s after spawn and cleared Parkour and the stance fields, so a C press for crouch or prone during the spawn settle was forced back to stand; a stale settle callback could also run against a newer character.
+- **Fixed:** `resetSpawn()` now reads `preserveStanceOnSettle` set before the 0.6 s wait; preserving settles reset sprint and stamina transient state only and skip the stance request reset, `Parkour.clear`, the stance field clears, stand `writeParkour` and the walk-speed write; the delayed reset returns if `player.Character ~= character`; immediate spawn clear and startup stand reset stay. The stale desk tests `test_r6_audit_round3` and `test_first_two_minutes_audit` are fixed in the same round; new `scripts/test/test_r6_audit_round16.py`.
+- **Checks:** test_r6_audit_round16 3 pass; test_r6_audit_round3 4 pass; test_first_two_minutes_audit 7 pass; focused 38 tests pass; `test_all_luau_parse` 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1574, day_page.py --check and queue_check.py pass.
+- **New problems:** the respawn C press and stance pose still need PC Play with one respawn; movement pose on sharp direction changes remains for a later round; no trail, aura, fake block, limb C0 write or R15 path.
+- **Not verified here:** no Studio or Play run.

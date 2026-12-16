@@ -755,8 +755,13 @@ UserInputService.InputEnded:Connect(function(input)
 		cKeyHeld = false
 	end
 end)
+local preserveStanceOnSettle = false
 local function resetSpawn()
-	requestStance("stand")
+	local preserveStance = preserveStanceOnSettle
+	preserveStanceOnSettle = false
+	if not preserveStance then
+		requestStance("stand")
+	end
 	cKeyHeld = false
 	requested = false
 	active = false
@@ -769,25 +774,27 @@ local function resetSpawn()
 	lastStaminaSeconds = -1
 	lastStaminaExhausted = nil
 	lastStaminaSprinting = nil
-	Parkour.clear(parkour)
-	parkourClimb = nil
-	parkourVault = nil
-	parkourJump = false
-	lastVaultObstacle = nil
-	lastStance = nil
-	lastStanceHeight = nil
-	lastStanceSpeed = nil
-	lastStanceStamina = nil
-	lastClimb = nil
-	lastClimbPhase = nil
-	lastClimbTop = nil
-	lastParkourMode = nil
-	lastVault = nil
-	lastVaultHeight = nil
-	lastVaultSpeed = nil
 	writeStamina()
+	if not preserveStance then
+		Parkour.clear(parkour)
+		parkourClimb = nil
+		parkourVault = nil
+		parkourJump = false
+		lastVaultObstacle = nil
+		lastStance = nil
+		lastStanceHeight = nil
+		lastStanceSpeed = nil
+		lastStanceStamina = nil
+		lastClimb = nil
+		lastClimbPhase = nil
+		lastClimbTop = nil
+		lastParkourMode = nil
+		lastVault = nil
+		lastVaultHeight = nil
+		lastVaultSpeed = nil
+	end
 	local hum = humanoid()
-	if hum then
+	if hum and not preserveStance then
 		writeParkour(player.Character, {
 			mode = "ground", stance = "stand", stanceHeight = 0, speed = WALK_SPEED, stamina = 0,
 		})
@@ -825,7 +832,11 @@ player.CharacterAdded:Connect(function(character)
 	probeParamsChar = nil
 	wallProbeCache = nil
 	wallProbeAt = 0
+	preserveStanceOnSettle = true
 	task.wait(0.6)
+	if player.Character ~= character then
+		return
+	end
 	resetSpawn()
 end)
 player.CharacterRemoving:Connect(function()
