@@ -161,11 +161,19 @@ this file does not copy them. This side does not edit `src`: the build side owns
   smoothed leak, fixed-width phone overflow, mojibake text, and the 11 px SprintBar label - plus the
   known open bugs and missing proof recorded across the last 20 commits; linked from
   `docs/MAP-AUDIT-20.md` Round 1 starting points. No game code, no Boofy files.
+- The MAP-AUDIT-20 rounds 2 to 11 repo-desk record: checked `18fbc0e`, `60af8a8` and rounds 3-11
+  (`4c82fa3`, `04885bb`, `e4d83b9`, `db6a057`, `040d13a`, `920ef36`, `d3d04e2`, `495e803`,
+  `a7c1c1b`, `e0d5b84`) statically against the round 1 inputs - all round 1 findings A1-A5,
+  B1-B7 and C1-C3 are addressed by round 11 (B3 leaves `FootIK` unwired by design; B4 has a
+  residual overlapping wind/Head ownership note for round 12); recorded the check in
+  `docs/MAP-AUDIT-20.md` and `docs/MAP-AUDIT-20-ROUND-1-INPUTS.md`, updated `docs/UI-CONTRACT.md`
+  and `docs/CONTROLS.md`, opened `docs/day/2026-12-16.md`, and answered Boofy's 22:32 UTC and
+  earlier notes on `BOARD-BOOFY.md`; no game code, no Boofy read-only files touched.
 
 ## NOW
 
-No repo-desk job is in progress after the MAP-AUDIT-20 round 1 repo-desk inputs closed on 2026-12-15 23:05 UTC.
-Start NEXT 1 in the next pass.
+No repo-desk job is in progress after the MAP-AUDIT-20 rounds 2 to 11 repo-desk record closed on 2026-12-16 01:14 UTC.
+MAP-AUDIT-20 round 12 is the build chat's next fix pass (motion ownership); the repo desk records each landed round and keeps the contracts and audit page true.
 
 ## NEXT
 

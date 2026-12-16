@@ -1,8 +1,9 @@
-# MAP-AUDIT-20 - evidence base for round 1
+# MAP-AUDIT-20 - evidence base for rounds 1 to 20
 
-Built 2026-12-15 22:50 UTC from repo records only. No Studio read, no Play run and no game code.
-The rule, round format and fix order are in `docs/MAP-AUDIT-LOOP.md`. This page gives round 1 the
-real inputs the repo holds and marks what the repo cannot show.
+Built 2026-12-15 22:50 UTC from repo records only; updated 2026-12-16 01:05 UTC with the repo-desk
+check after round 2. No Studio read, no Play run and no game code. The rule, round format and fix
+order are in `docs/MAP-AUDIT-LOOP.md`. This page gives the rounds the real inputs the repo holds and
+marks what the repo cannot show.
 
 ## 1. Scope
 
@@ -23,8 +24,8 @@ function. Each Boofy round changes something in the place or says why nothing ne
 `HudLayout`, `HudButtons`, `HudClient`, `VillageSnipeHud`, `Shop`, `Outfitters`, `FieldBag`,
 `HudNotices`, `BagClient`, `Config`, `GuidanceHud`, `WalletHud`, `Boot`. `HudLayout` and `Shop` are
 synced into `src` but stay read-only. `FootDust` is ours alone per Boofy (20:32 and 21:34), not
-read-only; `docs/SAVE-SAFETY.md` still lists `FootDust` as his place-only script, and that stale row
-is why `scripts/test/test_save_safety.py` fails on the `FootDust.luau` shadow. `FieldBag.luau:171`
+read-only; `c5469fa` moved it out of the place-only table in `docs/SAVE-SAFETY.md` and
+`scripts/test/test_save_safety.py`, and that guard passes. `FieldBag.luau:171`
 (the SHOP price row and Glimmer gate) is Boofy's fix.
 
 **Parked - do not touch or audit as faults.** `mine-parked` and `chibis-parked`: the chibis, all
@@ -49,7 +50,7 @@ nothing. The mine floor near the seams is a known parked fault and stays untouch
 | `plans/MAP-SWEEP-BETA.md`, `plans/GEOMETRY-SWEEP.md` | map sweep ownership and rules, v678 removal totals, old `Workspace.Props` read, and four finder categories. `scripts/geometry_sweep.py` is not in the repo; the plan only names it. |
 | `captures/snapshots/beta-v393.rbxl`, `captures/snapshots/beta-v394.rbxl` | the only place snapshots in the repo, both from 12 Dec. There is no current BETA snapshot, `parts.json` or v670/v678/v683 backup here, and no v678 dump to re-check the removals. |
 | `docs/OPEN-LOOSE-ENDS.md`, `scripts/test/test_parked_items.py` | the loose-ends sweep and the guard that keeps parked words out of NOW/NEXT. |
-| `docs/SAVE-SAFETY.md`, `scripts/test/test_save_safety.py` | read-only and place-only script rules, backup gate, and the `FootDust` shadow red. |
+| `docs/SAVE-SAFETY.md`, `scripts/test/test_save_safety.py` | read-only and place-only script rules, backup gate, and the `FootDust` ownership fix from `c5469fa`. |
 | `docs/MAP-AUDIT-LOOP.md`, `docs/STANDING-RULES.md`, `scripts/test/test_map_audit_loop.py` | audit rule, four-part round format, priority order and queue item type. |
 | `docs/CARD-UI-RULES.md`, `docs/PICKAXE-SWING-BLOCKER.md`, `docs/WEEK-2026-12-07.md` | card measurements and current UI gaps; pickaxe arm fault; corrected capture references. |
 | `docs/VERSION-HISTORY.md`, `scripts/place_snapshot.py`, `scripts/place_scripts.py` | safe-version rule and repo tools to compare scripts and parts. |
@@ -85,6 +86,45 @@ ran 2026-12-15 22:58 UTC; later rounds fill as they run.
 | 18 |  |  |  |  |
 | 19 |  |  |  |  |
 | 20 |  |  |  |  |
+
+## Repo-desk check after rounds 2 to 11 (2026-12-16 01:14 UTC)
+
+Static repo check of rounds 2 to 11 (`18fbc0e`, `60af8a8`, `4c82fa3`, `04885bb`, `e4d83b9`, `db6a057`,
+`040d13a`, `920ef36`, `d3d04e2`, `495e803`, `a7c1c1b`, `e0d5b84`) on `origin/main`. No game code
+changed, no Studio read and no Play run.
+
+| round 1 finding | state after round 7 | evidence |
+| --- | --- | --- |
+| A1 G key double-owned | fixed in round 2 | `client/QualityClient.luau:125` owns G; `client/GearPanel.luau:304` now owns K; both handlers return on `UserInputService:GetFocusedTextBox() ~= nil`; `test_round2_audit` checks G/K owners and focus guards |
+| A2 Q key three owners | fixed in rounds 2-3 | round 2 removed Q from `ToolInput`; round 3 moved party rotation from Q to R in `client/GirlCardsClient.luau:547` with a focused-textbox guard, leaving Q to `server/PhysicalMining.luau:584` TakePrompt; `test_round3_audit` checks key ownership |
+| A3 LOW quality restore | fixed in round 2 | `client/QualityClient.luau`: saved shadow/light tables, exact `Enabled` restore, late part/light tracking, no 4,000-part cutoff, restore on HIGH and player removal; `test_round2_audit` checks saved tables, restore and `DescendantAdded`; round 3 also clamps the settings panel to `min(320, screen - 24)` |
+| A4 toast hide race | fixed in round 2 | `client/VillageReveal.luau`: `toastToken`, tokenized `hide(token)`, `cancelFades`, token check in the delayed hide; no engine timing test exists yet; round 3 clamps the toast to `min(320, screen - 24)` |
+| A5 reveal skip leak | fixed in round 4 | `client/GirlCardsClient.luau`: `skipConn` sits beside `cinemaConn`, disconnects and clears in `endReveal` and before a new reveal, and skip input ignores a focused text box; `test_round4_audit` guards it |
+| B1 PlayerMoves per-frame probes | fixed in round 7 | `client/PlayerMoves.luau`: one cached `RaycastParams` per character, vault probed only on jump intent while grounded and moving forward, climb probe at most 10 Hz keyed by facing direction and cleared on spawn/removal; `test_round7_audit` guards it |
+| B2 ToolInput per-frame rewrites | fixed in round 5 | `client/ToolInput.luau`: event-driven `sync()` with no Heartbeat, hooks added tools, restores spyglass FOV on off/unequip/removal, writes shield colour only on change; `test_round5_audit` guards the wiring |
+| B3 dead HGFootIK loop and unwired FootIK | fixed in round 10 | `client/HGFootIK.luau` connects its loop only while `HG_RigIK` or `HG_FootIK` is true, watches those BoolValues and reads them once per active tick; `FootIK.luau` stays an unwired pure library per `docs/FOOT-IK.md` with start/stop cleanup; `test_round10_audit` guards both |
+| B4 three world-motion loops and scans | fixed in round 11 | `client/WorldMotion.luau` ticks about 8 Hz and no longer rescans on movement; `client/WorldMotionClient.luau` merges creature discovery into one startup scan and adds streamed parts through `DescendantAdded`; `client/CreatureIdle.luau` collects once at startup and recounts on an added wanted creature; `test_round11_audit` guards it; round 12 inspects residual overlapping wind/Head writers |
+| B5 PickaxeJuice hot path | fixed in round 8 | `client/PickaxeJuiceClient.luau` pools two Sounds on the character root, gates impact prints behind `DEBUG = false`, and reads CollectionService-tagged GemCores through a short table; `server/PhysicalMining.luau` tags spawned cores; `test_round8_audit` guards it |
+| B6 RushHud per-frame rewrites | fixed in round 6 | `client/RushHud.luau`: RenderStepped replaced by attribute-driven `refresh()`, cached change checks, bounded 0.25 s tick only while open; `test_round6_audit` guards it |
+| B7 GirlCompanions rebuild and leak | fixed in round 9 | `client/GirlCompanions.luau` reuses cards by party key, draws art only when the signature changes, keys `smoothed` by slot and clears it on rebuild, returns early from RenderStepped when cards are off and guards B while a text box is focused; `test_round9_audit` guards it |
+| C1 fixed-width phone panels | fixed in round 3 | `GearPanel` clamps to `min(352, screen - 24)` with 44 px targets; `QualityClient`, `VillageReveal`, `RushHud`, `PickaxeJuiceClient` and `DeepWellClient` reflow to the viewport; `test_round3_audit` checks clamps |
+| C2 mojibake text | fixed in round 2 | no U+00C2 or U+FFFD in `projects/hidden-gems-beta/src/**/*.luau`; ASCII dashes in `RushHud`, `VillageReveal`, `CardArt`, `Claim`, `GirlCards` and `Pickaxe`; `test_round2_audit` guards |
+| C3 SprintBar 11 px | fixed in round 4 | `client/SprintBar.luau:34` is 14 px, label 44 x 18 px; `scripts/test/test_ui_contract.py` font check now includes SprintBar; `test_round4_audit` guards both; the read-only `HudButtons` 11 px row is still the only UI contract red |
+
+Also landed before round 2: `60af8a8` at 23:14 UTC adds `shared/StancePose.luau` and
+`client/StancePoseRunner.luau` so C stance visibly poses the stock R6 body; `test_stance_pose.py`
+passes, and there is no Play proof in this workspace.
+
+Full suite on `origin/main` at 01:11 UTC (through round 7, `python3 -m unittest discover -s
+scripts/test`): **Ran 1471 tests in 83.269s, FAILED (failures=21, skipped=4)**. Rounds 8 to 11
+landed after that and their focused guards pass (`test_round8_audit` 3, `test_round9_audit` 4,
+`test_round10_audit` 2, `test_round11_audit` 3); the full suite was not rerun after round 11 in
+this pass. The 21 failures at 01:11 are movement baseline note drift (`test_backward_walk`,
+`test_baseline`), clip-spec numbers (`test_clip_spec`), count mirror (`test_count_mirror`: README
+says 1269, suite ran 1471), heading history (`test_every_push_posts`: 23 earlier commits),
+`test_module_contract` (Mining differs from the recovered file), pickaxe tests
+(`test_pickaxe_assets`, `test_pickaxe_ik`, `test_pickaxe_motor_chain`), `test_project_tree`, and
+`test_ui_contract` (read-only `HudButtons` 11 px). They are recorded here, not fixed in this pass.
 
 ## Round 1 starting points
 
@@ -124,14 +164,16 @@ UTC). The build chat owns the round 1 heading and fixes.
   `captures/p148/bar.jpg` is absent; the p155 pose pictures and `captures/p159` are absent; the
   v683 proof frames named `captures/cast-restore-*.png` have no file in the repo; only old v393/v394
   snapshots exist. The map sweep before/after pictures are not here.
-- **Pickaxe arm fault is open and owned by the build chat.** Pass 159 records the arm does not move
-  and `PickaxeMotorChain.ENABLED = false`; the build chat is fixing the frozen pickaxe before round
-  1. Our scope includes the pickaxe look and motion, not Boofy's geometry.
+- **Pickaxe arm fault is fixed in code but has no Play clip here.** `1ef6947` makes the R6 shoulder
+  swing visible after the Animator; `PickaxeMotorChain.ENABLED = false` at
+  `shared/PickaxeMotorChain.luau:55` and pass 159's motor-chain reading remain history. Our scope
+  includes the pickaxe look and motion, not Boofy's geometry.
 - **Card UI gaps are measurable.** `docs/CARD-UI-RULES.md` records every card frame is the same gold
   so rarity does not read; our card is 58 x 70 with a 9 px rarity word and 13 px name, against the
   page's 72 x 88 target, 16 px name and 12 px minimum label. Card art itself is parked.
 - **Parked mine floor fault.** The mine floor near the seams still drops the character
   (`docs/day/2026-12-15.md`, `crater-no-hole`); the mine is parked, so round 1 records it and leaves
   it alone. Known repo reds not counted as map faults: `test_every_push_posts` historical heading
-  misses, `test_ui_contract` font-size row (`HudButtons` 11 px against a 12 px floor), and
-  `test_save_safety` on the `FootDust` shadow.
+  misses, `test_ui_contract` font-size row (`HudButtons` 11 px against a 12 px floor), and the
+  round 2 baseline reds named above (`test_module_contract`, movement baseline, clip-spec and
+  pickaxe tests). The `test_save_safety` FootDust shadow red is closed by `c5469fa`.

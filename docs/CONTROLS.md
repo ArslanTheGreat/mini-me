@@ -12,10 +12,24 @@ Spec only. No game code. Phone-first: every move works with one thumb at a time.
 | Jump tuck | same as double jump | same | yes (v660) |
 | Pickaxe swing | click, F, pad X, tap world | tap rock or world (decided) | yes |
 | Climb | none | hold stick into wall; takes over from sprint | no (plan #10) |
-| Crouch | none | small hold; none exists, Boofy HUD list | no (plan #11) |
-| Prone | none | same small hold; waits on crouch | no (plan #11) |
+| Crouch | C cycles stand -> crouch -> prone -> stand | small hold; none exists, Boofy HUD list | yes desktop (C; pose `60af8a8`) |
+| Prone | same C cycle | same small hold; waits on crouch | yes desktop (C; pose `60af8a8`) |
 | Parkour vault | none | run into low wall | no (plan #9) |
 | Ultimates | tap UltimateBar / V | tap the bar | 3 of 6; Verdant first (plan #12) |
+## 1a. Keys landed in rounds 2 and 3 (2026-12-15 23:18 to 2026-12-16 01:03 UTC)
+
+- **G** switches quality HIGH/LOW in `QualityClient`; it is the only G owner in `src`, and the
+  handler ignores keys while a text box is focused.
+- **K** opens and closes the girl gear panel in `GearPanel` (moved off G in round 2); the handler
+  also ignores a focused text box.
+- **R** rotates the party in `GirlCardsClient` (moved off Q in round 3), with a focused-text-box
+  guard.
+- **Q** is the loose-core `TakePrompt` key in `PhysicalMining` only.
+- **Right click and gamepad Y** are the only `HG_Use` bindings in `ToolInput`; Q was removed from
+  `HG_Use` in round 2.
+- **C** cycles stand -> crouch -> prone -> stand in `PlayerMoves`; `60af8a8` makes the stock R6
+  body visibly pose for crouch and prone.
+
 ## 2. The one-thumb rule
 - No move may need two touches at once. One move is one hold, one tap or one auto trigger.
 - **Conflict:** sprint + jump + climb on one thumb. Sprint is hold-forward, climb is hold-forward into a wall, and jump is the other thumb; climb takes over the stick, never asks for a second touch.

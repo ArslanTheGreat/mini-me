@@ -71,6 +71,21 @@ calls `readGems()`, and the boot read fills the counts while the panel stays clo
 `HG_BagCatcher` behind the panel closes it on a tap outside, and the CLOSE button hides both. The
 row reads green; the width, the close button, Escape and the bag-key toggle are still open.
 
+**Rounds 2 to 11 landed (2026-12-15 23:18 to 2026-12-16 01:12 UTC; repo-desk static check 2026-12-16 01:14 UTC):**
+round 2 (`18fbc0e`) removed the corrupted middle-dot text from `projects/hidden-gems-beta/src`,
+made `QualityClient` save and restore part shadows and light state with late-part tracking, gave
+`VillageReveal` hides a toast token, moved `GearPanel` from G to K, gave G to `QualityClient` only
+with a focused-text guard on both, and removed Q from `ToolInput`. Round 3 (`4c82fa3`) moved party
+rotation from Q to R, leaving Q to the world TakePrompt, and clamped the six fixed-width panels
+(`GearPanel`, `DeepWellClient`, `RushHud`, `PickaxeJuiceClient`, `QualityClient`, `VillageReveal`)
+to the screen with 44 px tap targets; round 4 (`04885bb`) closed the reveal skip connection leak,
+raised `SprintBar` to 14 px with a 44 x 18 label, and extended this test's font check to include
+`SprintBar`. `test_round2_audit` through `test_round4_audit` guard these fixes. The only UI
+contract row still red is the `font-size` row on the read-only `HudButtons` 11 px lines 177, 415
+and 598; Boofy said 12 px in his next HUD pass. Rounds 5 to 11 fixed per-frame work, hit sound
+pooling, card reuse, foot IK and world-motion scans without changing a UI contract row. No Studio
+or Play visual proof exists here.
+
 ## Evidence - the green rows
 
 One line per row that a finished job closed. **version** is the place version the number was read

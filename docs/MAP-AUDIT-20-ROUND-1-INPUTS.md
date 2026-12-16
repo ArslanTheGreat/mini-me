@@ -8,6 +8,58 @@ The build chat owns the round 1 heading and fixes; its round 1 heading was poste
 `c5469fa`. Every finding below gives file and line, why it is unacceptable in a live game, and a
 concrete fix.
 
+## Status after rounds 2 to 11 (2026-12-15 23:18 to 2026-12-16 01:12 UTC)
+
+Checked statically from the repo at 2026-12-16 01:14 UTC. No Studio or Play proof exists here.
+
+- **A1 fixed (round 2, `18fbc0e`):** GearPanel moved from G to K, G belongs to QualityClient only,
+  and both handlers ignore a focused text box. `test_round2_audit` guards all of it.
+- **A2 fixed (rounds 2-3, `18fbc0e`, `4c82fa3`):** ToolInput no longer binds Q; round 3 moved party
+  rotation from Q to R with a focused-textbox guard, so Q belongs to the loose-core TakePrompt
+  only. `test_round3_audit` guards key ownership.
+- **A3 fixed (round 2, `18fbc0e`):** QualityClient saves and restores exact `CastShadow` and light
+  `Enabled` state, tracks parts and lights added while LOW, removes the 4,000-part cutoff, and
+  restores on HIGH and player removal. `test_round2_audit` guards it; round 3 clamps the settings
+  panel to the screen.
+- **A4 fixed (round 2, `18fbc0e`):** VillageReveal uses `toastToken` and a tokenized `hide(token)`
+  with `cancelFades`, so an old delayed hide cannot close a newer toast. `test_round2_audit`
+  guards the code; no engine timing test exists yet; round 3 clamps the toast to the screen.
+- **A5 fixed (round 4, `04885bb`):** `skipConn` sits beside `cinemaConn`, is disconnected and
+  cleared in `endReveal` and before a new reveal, and skip input ignores a focused text box.
+  `test_round4_audit` guards it.
+- **B1 fixed (round 7, `040d13a`):** one cached `RaycastParams` per character, vault probed only on
+  jump intent while grounded and moving forward, climb probe at most 10 Hz keyed by facing
+  direction. `test_round7_audit` guards it.
+- **B2 fixed (round 5, `e4d83b9`):** ToolInput is event driven with no Heartbeat, hooks added tools,
+  restores spyglass FOV and writes shield colour only on change. `test_round5_audit` guards it.
+- **B6 fixed (round 6, `db6a057`):** RushHud uses attribute-driven `refresh()` with cached change
+  checks and a bounded 0.25 s tick only while open. `test_round6_audit` guards it.
+- **C1 fixed (round 3, `4c82fa3`):** the six panels clamp or reflow to the screen at 320 px with
+  44 px tap targets; `test_round3_audit` guards the clamps.
+- **C2 fixed (round 2, `18fbc0e`):** no U+00C2 or U+FFFD remains in
+  `projects/hidden-gems-beta/src/**/*.luau`; the six files use ASCII dashes. `test_round2_audit`
+  guards the whole source tree.
+- **C3 fixed (round 4, `04885bb`):** `SprintBar.luau:34` is 14 px with a 44 x 18 label, and the UI
+  contract font check now includes SprintBar. `test_round4_audit` guards both; the read-only
+  `HudButtons` 11 px row is still the only UI contract red.
+- **B3 fixed (round 10, `495e803`):** `HGFootIK` connects its loop only while `HG_RigIK` or
+  `HG_FootIK` is true, watches those BoolValues and reads them once per active tick; `FootIK`
+  stays an unwired pure library per `docs/FOOT-IK.md` with start/stop cleanup verified.
+  `test_round10_audit` guards both.
+- **B4 fixed (round 11, `a7c1c1b`, `e0d5b84`):** `WorldMotion` ticks about 8 Hz and no longer
+  rescans on movement; `WorldMotionClient` merges creature discovery into one startup scan and adds
+  streamed parts through `DescendantAdded`; `CreatureIdle` collects once at startup and recounts on
+  an added wanted creature. `test_round11_audit` guards it. New problem for round 12: overlapping
+  wind parts and `Head` writers remain between `WorldMotion`, `WorldMotionClient` and `CreatureIdle`.
+- **B5 fixed (round 8, `920ef36`):** `PickaxeJuiceClient` pools two Sounds on the character root
+  with no per-hit allocation, gates impact prints behind `DEBUG = false`, and reads
+  CollectionService-tagged GemCores through a short table; `PhysicalMining` tags spawned cores.
+  `test_round8_audit` guards it.
+- **B7 fixed (round 9, `d3d04e2`):** `GirlCompanions` reuses cards by party key, draws art only on a
+  signature change, keys `smoothed` by slot and clears it on rebuild, returns early from
+  RenderStepped when cards are off and guards B while text is focused. `test_round9_audit` guards
+  it.
+
 ## A. Input, controls and state faults
 
 ### A1. The G key does two actions at once
