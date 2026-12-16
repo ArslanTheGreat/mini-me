@@ -53,16 +53,17 @@ Pickaxe.GRIP_FROM_CENTRE = 0.5 - (Pickaxe.GRIP_FROM_BUTT_M / Pickaxe.MESH_LENGTH
 --   The stock R6 `Right Arm` is a 1 x 2 x 1 block. Its own axes at rest are:
 --     +X out to the character's right, +Y up the arm toward the shoulder,
 --     +Z back (character forward is -Z).
---   The handle runs along the arm's Y axis: the butt (+X on the handle) points down the arm
---   from the fist, and the head (-X on the handle) points up above the fist. The head tips run
---   along the arm's Z axis. The tool leans a little out (+X) and forward (-Z), so the head
---   sits up and slightly ahead of the hand, and the butt sits just below it.
+--   The head (-X on the handle) stands up out of the fist and the butt (+X on the handle) points
+--   down the arm. Stock R6 `toolnone` raises the right arm forward to hold a tool, so in Play the
+--   arm's +Y points back and +Z points down: a head along +Y alone lay flat behind the shoulder.
+--   The accepted R6 grip (bf3381e) tilted the handle 45 degrees forward off the arm, so the head
+--   sits up and back over the shoulder standing still and up and ahead at the swing contact.
 local R6_ARM_SIZE = Vector3.new(1, 2, 1)
 Pickaxe.R6_ARM_SIZE = R6_ARM_SIZE
 Pickaxe.R6_HAND_INSET = 0.18 -- fingers close 0.18 studs above the bottom face of the 2-stud arm
 Pickaxe.R6_HAND_OFFSET = Vector3.new(0, -R6_ARM_SIZE.Y / 2 + Pickaxe.R6_HAND_INSET, 0)
-Pickaxe.GRIP_LEAN_OUT_DEG = 8
-Pickaxe.GRIP_LEAN_FORWARD_DEG = 12
+Pickaxe.GRIP_LEAN_OUT_DEG = 0
+Pickaxe.GRIP_LEAN_FORWARD_DEG = 45
 
 function Pickaxe.gripOffset(hand)
 	if hand and hand.Name == "Right Arm" then
@@ -185,6 +186,31 @@ function Pickaxe.build(tier)
 	return tool
 end
 
+-- The engine's own `RightGrip` weld can arrive after `Tool.Equipped`. While HGGrip is on the R6
+-- Right Arm it must be the only joint on the Handle, or RightGrip pins the Handle sideways at the arm
+-- bottom (arm-local (0, -1, 0), identity rotation). Keep one ChildAdded guard per Right Arm and drop
+-- any RightGrip that arrives while HGGrip still joins the arm to the equipped tool's Handle.
+local rightGripGuards = setmetatable({}, { __mode = "k" })
+local function guardRightGrip(hand, tool, handle)
+	local entry = rightGripGuards[hand]
+	if entry then
+		entry.tool = tool
+		entry.handle = handle
+		return
+	end
+	entry = { tool = tool, handle = handle }
+	entry.connection = hand.ChildAdded:Connect(function(child)
+		if child.Name ~= "RightGrip" or not (child:IsA("Weld") or child:IsA("Motor6D")) then
+			return
+		end
+		local joint = hand:FindFirstChild("HGGrip")
+		if joint and joint:IsA("Motor6D") and joint.Part1 == entry.handle and entry.tool.Parent == hand.Parent then
+			child:Destroy()
+		end
+	end)
+	rightGripGuards[hand] = entry
+end
+
 -- The tool's own grip: a Motor6D from the hand to the Handle, in place of the engine's weld.
 function Pickaxe.grip(tool, character)
 	if not tool or not character then
@@ -220,6 +246,7 @@ function Pickaxe.grip(tool, character)
 		existing.C0 = c0
 		existing.C1 = c1
 		tool:SetAttribute("GripKind", "Motor6D")
+		guardRightGrip(hand, tool, handle)
 		return existing
 	end
 	if existing then
@@ -233,6 +260,7 @@ function Pickaxe.grip(tool, character)
 	joint.C1 = c1
 	joint.Parent = hand
 	tool:SetAttribute("GripKind", "Motor6D")
+	guardRightGrip(hand, tool, handle)
 	print(string.format("[Pick] gripped %s: Motor6D %s -> %s, C0 %s, C1 %.3f,%.3f,%.3f, handle %.2f x %.2f x %.2f studs, %d RightGrip weld(s) removed",
 		tool.Name, hand.Name, handle.Name, tostring(c0), c1.Position.X, c1.Position.Y, c1.Position.Z,
 		handle.Size.X, handle.Size.Y, handle.Size.Z, dropped))
@@ -250,6 +278,13 @@ function Pickaxe.ungrip(tool, character)
 	local joint = hand and hand:FindFirstChild("HGGrip")
 	if joint and joint:IsA("Motor6D") and (not handle or joint.Part1 == handle) then
 		joint:Destroy()
+		local guard = rightGripGuards[hand]
+		if guard then
+			if guard.connection then
+				guard.connection:Disconnect()
+			end
+			rightGripGuards[hand] = nil
+		end
 		tool:SetAttribute("GripKind", nil)
 		return true
 	end
