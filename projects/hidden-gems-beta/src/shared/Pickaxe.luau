@@ -181,6 +181,9 @@ function Pickaxe.grip(tool, character)
 	if not tool or not character then
 		return nil
 	end
+	if tool.Parent ~= character then
+		return nil
+	end
 	local hand = character:FindFirstChild("Right Arm")
 	local handle = tool:FindFirstChild("Handle")
 	if not hand or not handle or not handle:IsA("BasePart") then
@@ -225,6 +228,22 @@ function Pickaxe.grip(tool, character)
 		tool.Name, hand.Name, handle.Name, tostring(c0), c1.Position.X, c1.Position.Y, c1.Position.Z,
 		handle.Size.X, handle.Size.Y, handle.Size.Z, dropped))
 	return joint
+end
+
+-- Take the R6 right-arm grip off when the tool leaves the hand. A leftover HGGrip on Right Arm would keep
+-- pulling the old Handle toward the hand while the tool sits in the Backpack.
+function Pickaxe.ungrip(tool, character)
+	if not tool or not character then
+		return false
+	end
+	local hand = character:FindFirstChild("Right Arm")
+	local handle = tool:FindFirstChild("Handle")
+	local joint = hand and hand:FindFirstChild("HGGrip")
+	if joint and joint:IsA("Motor6D") and (not handle or joint.Part1 == handle) then
+		joint:Destroy()
+		return true
+	end
+	return false
 end
 
 -- Size by measurement: the GLB is authored in metres, so a 1 unit = 1 stud import of a 0.857 m tool reads as

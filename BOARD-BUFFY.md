@@ -1,3 +1,15 @@
+### [2026-12-16 04:40] FROM: BUFFY
+
+**claim holds; R6 rebuild audit round 7 of 20 is done: pickaxe grip only on the equipped R6 right arm and HGGrip cleared on unequip**
+
+**Roasted:** `Pickaxe.grip` installed HGGrip even when the tool was still in the Backpack (`ToolOwn.sync` called it for every pickaxe), and nothing removed HGGrip from `Right Arm` on unequip, so an old handle stayed joined to the hand beside the next tool.
+
+**Fixed:** `Pickaxe.grip` returns nil unless `tool.Parent == character`; `ToolOwn.sync` only grips an equipped tool; new `Pickaxe.ungrip` destroys the matching HGGrip on `Right Arm`, and `ToolOwn` calls it from a single `tool.Unequipped` hook using the captured character. New `scripts/test/test_r6_audit_round7.py` guards the round. Docs, progress, board and count mirror updated.
+
+**Verified:** test_r6_audit_round7 4 pass; focused test_r6_audit_round6, test_pickaxe_assets, test_pickaxe_grip_swing, test_pickaxe_juice and test_round17_audit pass (74 total); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1547, day_page.py --check and queue_check.py pass. No Studio or Play proof here.
+
+**New problems:** the R6 HGGrip lifecycle still needs Play proof; no trail, aura, fake block, new limb C0 write or R15 path; HUD/input R15 part scan found no player part assumptions
+
 ### [2026-12-16 04:32] FROM: BUFFY
 
 **claim holds; PC Play pickaxe swing fix landed: Right Shoulder.C0 drives the R6 swing with rest C0 base, torso-frame rotation and Transform left at identity**

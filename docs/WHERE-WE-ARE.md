@@ -174,3 +174,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **New problems:** the pump needs the PC Play frames rechecked; audit rounds 7 to 9 continue.
 - **Not verified here:** no Studio or Play run.
 
+## 04:40 UTC - R6 rebuild audit round 7 of 20
+
+- **Findings:** `Pickaxe.grip` installed HGGrip while the tool was still in the Backpack (`ToolOwn.sync` called it for every pickaxe), and HGGrip stayed on `Right Arm` after unequip.
+- **Fixed:** `Pickaxe.grip` requires `tool.Parent == character`; `ToolOwn.sync` only grips an equipped tool; new `Pickaxe.ungrip` destroys the matching HGGrip and `ToolOwn` calls it from one `Unequipped` hook with the captured character; new `scripts/test/test_r6_audit_round7.py`.
+- **Checks:** test_r6_audit_round7 4 pass; focused 74 tests pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1547, day_page.py --check and queue_check.py pass.
+- **New problems:** the R6 HGGrip lifecycle still needs Play proof; no trail, aura, fake block, new limb C0 write or R15 path; HUD/input R15 part scan found no player part assumptions.
+- **Not verified here:** no Studio or Play run.
+

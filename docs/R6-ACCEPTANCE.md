@@ -126,3 +126,5 @@ R6 rebuild audit round 5 of 20 (04:16 UTC): `FootIK` now refuses dead start, sto
 R6 rebuild audit round 6 of 20 (04:24 UTC): `Pickaxe` build/fit/grip now publish the R6 right-arm grip offset and fit refreshes an equipped HGGrip; `ToolOwn` delayed grip is stale-respawn safe; `Locomotion` removes the dead Animator loop and returns true when ready; player client and read-only HUD files checked for R15 part names (none); guarded by `test_r6_audit_round6.py` (4 tests). No Studio or Play proof here.
 
 PC Play swing fix (04:32 UTC): `PickaxeSwing.playR6` now drives `Right Shoulder.C0` with the rest C0 base and torso-frame rotation, keeping `Transform` at identity; guarded by `scripts/test/test_r6_swing_c0.py` (3 tests). No Studio or Play proof here.
+
+R6 rebuild audit round 7 of 20 (04:40 UTC): `Pickaxe.grip` requires `tool.Parent == character`, `ToolOwn.sync` only grips an equipped tool, and `Pickaxe.ungrip` clears HGGrip from `Right Arm` on unequip; guarded by `test_r6_audit_round7.py` (4 tests). No Studio or Play proof here.

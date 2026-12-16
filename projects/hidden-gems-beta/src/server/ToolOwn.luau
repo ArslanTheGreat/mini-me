@@ -80,8 +80,10 @@ local function gripOnEquip(tool, player)
 		return
 	end
 	gripped[tool] = true
+	local lastChar = nil
 	tool.Equipped:Connect(function()
 		local char = player.Character
+		lastChar = char
 		Pickaxe.grip(tool, char)
 		-- the engine's RightGrip weld can arrive a frame after this signal, so grip once more after it
 		task.delay(0.3, function()
@@ -89,6 +91,13 @@ local function gripOnEquip(tool, player)
 				Pickaxe.grip(tool, char)
 			end
 		end)
+	end)
+	tool.Unequipped:Connect(function()
+		local char = lastChar or player.Character
+		if char then
+			Pickaxe.ungrip(tool, char)
+		end
+		lastChar = nil
 	end)
 end
 
@@ -250,7 +259,9 @@ function ToolOwn.sync(player): string
 			table.insert(lines, string.format("%s(FAILED)", id))
 		elseif id == "pickaxe" then
 			gripOnEquip(tool, player)
-			Pickaxe.grip(tool, player.Character)
+			if tool.Parent == player.Character then
+				Pickaxe.grip(tool, player.Character)
+			end
 		end
 	end
 
