@@ -198,12 +198,12 @@ class SwingTest(unittest.TestCase):
         self.assertIn("-- +X is the butt in the placed mesh", self.pick)
         self.assertIn("+0.3833 * Size.X", self.pick)
 
-    def test_a_bare_hand_strike_is_legal_and_the_pick_adds_tier(self) -> None:
+    def test_a_bare_hand_is_refused_and_the_pick_adds_tier(self) -> None:
         self.assertIn("local function pickaxeInHand(player: Player): Tool?", self.mining)
-        self.assertNotIn("if not pickaxeInHand(player) then", self.mining,
-                         "bare hands are a legal strike; the pick adds tier and juice, not the right to hit")
+        self.assertIn("if not hasPickaxe then", self.mining)
+        self.assertIn('return refuse(player, "a bare hand cannot cut a seam; hold a pickaxe")', self.mining)
         self.assertIn("local hasPickaxe = pickaxeInHand(player) ~= nil", self.mining)
-        self.assertIn("Bare hands are a legal strike", self.mining)
+        self.assertNotIn("Bare hands are a legal strike", self.mining)
         self.assertIn("Bare hands still swing on the same R6 arm", self.src)
         self.assertIn("Bare hands swing too; the tier gate lives in PhysicalMining.strike for the seam itself.", self.mine)
 

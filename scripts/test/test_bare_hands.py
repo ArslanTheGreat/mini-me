@@ -1,15 +1,12 @@
 """Bare-hand mining gates.
 
-Master's rule: mining must work with bare hands before any pickaxe look or upgrade work.
+Master's rule now: a bare hand does nothing without a pickaxe in hand.
 The real `PhysicalMining.strike` is loaded headless with a small Roblox shim, the real
 `Config` and `PickaxeLadder` are loaded, and the seams are plain fake models.
 
 What this checks:
-- no old "no pickaxe in the hand" refusal remains in the tapped swing path;
-- a bare hand on a 4-hit seam takes one point per hit (no tier bonus even when BETA_Pick is 2),
-  breaks on the 4th hit and pays the seam's 5 Shards;
-- a bare hand gets no pickaxe juice event;
-- the only refusal is the seam tier requirement, with its exact text.
+- a bare hand strike is refused before any effect, seam/counter/shards/impact stay untouched;
+- a player with a pickaxe still only refuses a seam whose tier is above BETA_Pick, with exact text.
 """
 from __future__ import annotations
 
@@ -278,7 +275,7 @@ script = {
 }
 
 local shards = 0
-local function makePlayer(name, pick)
+local function makePlayer(name, pick, withTool)
     local root = newInstance("Part")
     root.Name = "HumanoidRootPart"
     root.Position = Vector3.new(0, 0, 8)
@@ -287,6 +284,15 @@ local function makePlayer(name, pick)
     local character = newInstance("Model")
     character.Name = "Character"
     root.Parent = character
+    if withTool then
+        local tool = newInstance("Tool")
+        tool.Name = "Starter Pickaxe"
+        tool:SetAttribute("ToolId", "pickaxe")
+        local handle = newInstance("Part")
+        handle.Name = "Handle"
+        handle.Parent = tool
+        tool.Parent = character
+    end
     local p = {
         Name = name,
         UserId = 1,
@@ -343,30 +349,27 @@ local function want(ok, what)
     if not ok then bad += 1; print("BAD " .. what) end
 end
 
--- Bare hand with BETA_Pick 2 (unlocked but not in hand) on a 4-hit seam: no tier bonus, one point a hit.
+-- Bare hand with BETA_Pick 2 (unlocked but not in hand) on a 4-hit seam: refused, seam untouched.
 local seam = makeSeam("Seam_bare", 4, 1)
 HG.FOLDERS = { makeFolder(seam) }
 local player = makePlayer("BareTester", 2)
-for i = 1, 3 do
+for i = 1, 4 do
     HG.CLOCK = i * 2
     local ok = Mining.strike(player, aim)
-    want(ok == true, "bare strike " .. i .. " landed")
+    want(ok == false, "bare strike " .. i .. " refused")
 end
-local after3 = seam:GetAttribute("MineStr")
-want(after3 == 3, "bare hand takes one point a hit, got " .. tostring(after3))
-want(shards == 0, "no pay before the seam breaks, got " .. tostring(shards))
-HG.CLOCK = 8
-local ok4 = Mining.strike(player, aim)
-want(ok4 == true, "bare fourth strike landed")
-want(seam:GetAttribute("MineStr") == 4, "bare seam broken on 4")
-want(shards == 5, "bare seam pays 5 Shards, got " .. tostring(shards))
+local afterBare = seam:GetAttribute("MineStr")
+want(afterBare == nil, "bare hand leaves seam untouched, got " .. tostring(afterBare))
+want(shards == 0, "bare hand pays no Shards, got " .. tostring(shards))
 want((HG.IMPACT or 0) == 0, "bare hand sends no pickaxe juice event, got " .. tostring(HG.IMPACT or 0))
-print(string.format("BARE_EARN after3=%s shards=%d impact=%d", tostring(after3), shards, HG.IMPACT or 0))
+want(player:GetAttribute("HG_LastRefusal") == "a bare hand cannot cut a seam; hold a pickaxe",
+    "bare refusal names the pickaxe rule: " .. tostring(player:GetAttribute("HG_LastRefusal")))
+print(string.format("BARE_BLOCK mineStr=%s shards=%d impact=%d", tostring(afterBare), shards, HG.IMPACT or 0))
 
--- Seam tier 2 with BETA_Pick 1: the only refusal is the tier requirement.
+-- Seam tier 2 with BETA_Pick 1 and a pickaxe in hand: the only refusal is the tier requirement.
 local seam2 = makeSeam("Seam_need2", 4, 2)
 HG.FOLDERS = { makeFolder(seam2) }
-local player2 = makePlayer("TierTester", 1)
+local player2 = makePlayer("TierTester", 1, true)
 HG.CLOCK = 20
 local r = Mining.strike(player2, aim)
 want(r == false, "tier 2 seam refuses a tier 1 player")
@@ -461,19 +464,20 @@ class BareHandSourceTest(unittest.TestCase):
         self.assertIn("if hasPickaxe and pick >= 2 and hits % 3 == 0 then", self.mining)
         self.assertIn("if fx and hasPickaxe then", self.mining)
 
-    def test_refusal_only_names_a_tier_requirement(self) -> None:
+    def test_refusal_names_bare_hand_and_tier(self) -> None:
         self.assertIn("if tierPick < need then", self.mining)
         self.assertIn('local line = string.format("This seam needs a %s.", Config.picks[need] or "better pick")', self.mining)
         self.assertIn("pcall(Save.toast, player, line)", self.mining)
-        self.assertNotIn("if not pickaxeInHand(player) then", self.mining)
+        self.assertIn("if not hasPickaxe then", self.mining)
+        self.assertIn('return refuse(player, "a bare hand cannot cut a seam; hold a pickaxe")', self.mining)
         self.assertNotIn("if not pick then", self.mine)
         self.assertNotIn("if not tool or not handle then", self.swing)
 
 
 class BareHandHeadlessTest(unittest.TestCase):
-    def test_bare_hands_earn_and_refusal_is_only_tier(self) -> None:
+    def test_bare_hands_are_refused_and_pick_refusal_is_only_tier(self) -> None:
         output = _run_spec()
-        self.assertIn("BARE_EARN after3=3 shards=5 impact=0", output)
+        self.assertIn("BARE_BLOCK mineStr=nil shards=0 impact=0", output)
         self.assertIn("REFUSAL=This seam needs a Guild pick.", output)
         self.assertIn("BAD=0", output)
 
