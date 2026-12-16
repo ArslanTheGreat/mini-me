@@ -77,6 +77,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 1 round 19** - PickaxeClient Equipped ignores stale tool no longer in character. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round19.py`. Proof: `captures/pickaxe-audit-pass1/round-19/`.
+
 - **Pass 1 round 18** - MineLifeClient dedupes character watcher and ignores stale timer. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round18.py`. Proof: `captures/pickaxe-audit-pass1/round-18/`.
 
 - **Pass 1 round 17** - PickaxeSwing.playR6 refuses a dead or missing Humanoid. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round17.py`. Proof: `captures/pickaxe-audit-pass1/round-17/`.

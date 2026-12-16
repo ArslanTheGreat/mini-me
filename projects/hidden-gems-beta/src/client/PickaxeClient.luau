@@ -131,6 +131,9 @@ local function bindTool(tool)
 		if not char then
 			return
 		end
+		if tool.Parent ~= char or player.Character ~= char then
+			return
+		end
 		fit(tool)
 		equippedChar[tool] = char
 		PickaxeSwing.attach(tool, char)
