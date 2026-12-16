@@ -134,11 +134,11 @@ class StancePoseWriterTest(unittest.TestCase):
 
     def test_writer_runs_after_the_animator_and_movefeel(self) -> None:
         self.assertIn('StancePoseRunner.RENDER_NAME = "HG_StancePose_R6"', self.runner)
-        self.assertIn("StancePoseRunner.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 10", self.runner)
+        self.assertIn("StancePoseRunner.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 11", self.runner)
         self.assertIn("RunService:BindToRenderStep(StancePoseRunner.RENDER_NAME, StancePoseRunner.RENDER_PRIORITY", self.runner)
         match = re.search(r"StancePoseRunner\.RENDER_PRIORITY = Enum\.RenderPriority\.Character\.Value \+ (\d+)", self.runner)
         self.assertIsNotNone(match)
-        self.assertGreaterEqual(int(match.group(1)), 10, "must run after MoveFeel's Character + 1 and Pickaxe's + 10")
+        self.assertGreater(int(match.group(1)), 10, "must run after MoveFeel's Character + 1 and Pickaxe's + 10")
         self.assertIn('Enum.RenderPriority.Character.Value + 1', strip_comments((SRC / "client" / "MoveFeel.luau").read_text(encoding="utf-8")))
 
     def test_r6_joints_hipheight_and_exact_stand_restore(self) -> None:

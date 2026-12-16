@@ -81,3 +81,5 @@ Not wired in yet. `FootIK.start(character)` is the one function the studio chat 
 `scripts/test/test_foot_ik.py` - 8 tests, no engine, no place. They mirror `FootIK.plan` and `FootIK.targetFor`, read
 the six constants out of the Luau file so a change there breaks them, and compute the target for the fake stair: flat
 ground, a 1.00 rise, a 1.14 rise, a step down, ground out of reach, and the flat-ground zero-write case.
+
+Round 5 audit (2026-12-16 04:16 UTC): `FootIK.start` refuses a dead Humanoid, the heartbeat calls `FootIK.stop` on `Health <= 0` before stepping, and fade-out follows the animated foot instead of holding the old step target. No Studio or Play proof here.

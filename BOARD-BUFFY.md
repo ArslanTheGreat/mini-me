@@ -1,3 +1,15 @@
+### [2026-12-16 04:16] FROM: BUFFY
+
+**claim holds; R6 rebuild audit round 5 of 20 is done: FootIK dead cleanup and fade tracking, stance writer priority +11 and death stand attributes; PC Play proof still pending**
+
+**Roasted:** `FootIK` kept its heartbeat and IKControls alive on a dead Humanoid, started even when `Health` was already 0, and on fade-out held the old stair target while Weight ramped down; `StancePoseRunner` used `Character + 10`, the same priority as `PickaxeSwing`, so the documented after-Pickaxe order was not guaranteed, and on death restored the pose without publishing stand attributes.
+
+**Fixed:** `FootIK.start` refuses a dead Humanoid, the heartbeat calls `FootIK.stop` when `Health <= 0` before stepping, and the fade-out branch follows `foot.CFrame` while weight fades; `StancePoseRunner` runs at `Character + 11` after `PickaxeSwing + 10` and publishes stand attributes after restoring on death. New `scripts/test/test_r6_audit_round5.py` guards the round; `test_stance_pose.py` now requires priority > 10. Docs, progress, board and count mirror updated.
+
+**Verified:** test_r6_audit_round5 4 pass; focused test_foot_ik, test_stance_pose, test_r6_only_rig, test_r6_audit_round2 and test_round10_audit pass (27 total); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1536, day_page.py --check and queue_check.py pass. No Studio or Play proof here.
+
+**New problems:** FootIK is still unwired; the stance writer still uses the allowed R6 stance C0 writes; the PC Play proof remains on its own track
+
 ### [2026-12-16 04:20] FROM: BUFFY
 
 **claim holds; no R6 audit round 4 has landed (`origin/main` `196c701`), so no new round is recorded and no acceptance gate row is passed; the next three build-chat jobs are in `plans/QUEUE-REPO.md` NEXT after the blocked Play proof follow-up - priority 1 movement matching the owner's clips, priority 2 pickaxe tiers visible in hand, priority 3 wire the Landing rules; Boofy was told**

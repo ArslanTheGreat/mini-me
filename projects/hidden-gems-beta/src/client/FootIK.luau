@@ -129,6 +129,9 @@ function FootIK.step(state, leg, dt: number): boolean
 	elseif wanted == state[leg.name .. "Weight"] and state[leg.name .. "Weight"] == 0 then
 		-- flat ground and already asleep: write nothing at all
 		return false
+	else
+		-- fading out: follow the animated foot instead of holding the old step target
+		target.CFrame = foot.CFrame
 	end
 
 	-- the fade, so a step eases in and out instead of snapping
@@ -160,6 +163,9 @@ function FootIK.start(character)
 	end
 	if humanoid.RigType ~= Enum.HumanoidRigType.R6 then
 		return nil, "not R6"
+	end
+	if humanoid.Health <= 0 then
+		return nil, "dead"
 	end
 	FootIK.stop(character)
 
@@ -211,7 +217,7 @@ function FootIK.start(character)
 	end
 
 	state.connection = game:GetService("RunService").Heartbeat:Connect(function(dt)
-		if not state.root.Parent or not state.humanoid.Parent then
+		if not state.root.Parent or not state.humanoid.Parent or state.humanoid.Health <= 0 then
 			FootIK.stop(character)
 			return
 		end

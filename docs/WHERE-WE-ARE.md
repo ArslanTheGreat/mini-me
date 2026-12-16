@@ -150,3 +150,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **New problems:** the stance writer relies on the stock joint frames; PC Play proof still gates the visual stance and grip result.
 - **Not verified here:** no Studio or Play run.
 
+## 04:16 UTC - R6 rebuild audit round 5 of 20
+
+- **Findings:** `FootIK` kept its heartbeat and IKControls alive on a dead Humanoid, started on `Health <= 0`, and on fade-out held the old stair target instead of following the foot; `StancePoseRunner` used `Character + 10`, the same priority as `PickaxeSwing` (+10), and restored the pose on death without publishing stand attributes.
+- **Fixed:** `FootIK.start` refuses dead, the heartbeat stops before stepping on `Health <= 0`, and the fade-out branch tracks `foot.CFrame`; `StancePoseRunner` runs at `Character + 11` and publishes stand after restoring on death; new `scripts/test/test_r6_audit_round5.py`; `test_stance_pose.py` now requires priority > 10.
+- **Checks:** test_r6_audit_round5 4 pass; focused test_foot_ik, test_stance_pose, test_r6_only_rig, test_r6_audit_round2 and test_round10_audit pass (27 total); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1536, day_page.py --check and queue_check.py pass.
+- **New problems:** FootIK is still unwired; the stance writer still uses the allowed R6 stance C0 writes; the PC Play proof remains separate.
+- **Not verified here:** no Studio or Play run.
+

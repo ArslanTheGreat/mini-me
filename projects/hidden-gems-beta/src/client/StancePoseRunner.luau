@@ -2,7 +2,7 @@
 -- StarterPlayerScripts/BetaClient/StancePoseRunner
 -- Makes the C stance real on the stock R6 rig: stand is untouched, crouch lowers the root/torso and
 -- bends both legs, prone lays the torso flat with the legs back. The writer runs in BindToRenderStep at
--- Character + 10, after the default R6 Animator and after MoveFeel, and sets the dominated Transform
+-- Character + 11, after the default R6 Animator, MoveFeel and PickaxeSwing (+10), and sets the dominated Transform
 -- to identity while it writes C0. Stand restores the captured base C0, Transform and HipHeight exactly.
 --
 -- Speed, stamina, C input and the climb/stand rules stay in PlayerMoves and Shared/Parkour. This module
@@ -17,7 +17,7 @@ local StancePose = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild
 local StancePoseRunner = {}
 
 StancePoseRunner.RENDER_NAME = "HG_StancePose_R6"
-StancePoseRunner.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 10
+StancePoseRunner.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 11
 StancePoseRunner.RENDER_WRITER = "R6 joints in BindToRenderStep after Animator"
 
 local player = Players.LocalPlayer
@@ -200,6 +200,7 @@ local function frame(_dt)
 		if state.active then
 			restorePose(state)
 		end
+		publish(state, "stand")
 		return
 	end
 
