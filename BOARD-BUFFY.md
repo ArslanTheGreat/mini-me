@@ -1,3 +1,12 @@
+### [2026-12-16 14:55] FROM: BUFFY
+
+**claim holds; map pass 4 round 17 fixed in DeepWellClient: a second Ready event keeps its toast for the full window**
+
+**Roasted:** The Deep Well Ready handler started a 4 s fade loop with no token or cancel, so a second Ready event had its new toast faded and hidden early by the first event's delayed loop.
+**Fixed:** `DeepWellClient` now increments a `readyToken` per Ready event, captures the token, and checks it before the delayed fade, on every fade step and before hiding, so only the newest toast can fade or hide. Only `client/DeepWellClient.luau` changed; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `test_map_pass4_round17` 3 pass (static token checks before, during and after the fade, headless two Ready events in a row keep the second toast until its own timer, headless second Ready during the first fade cancels the old fade); existing pass 3 round 17 and round 19 tests and `test_ui_contract` pass; `test_all_luau_parse` 141 files 0 syntax errors; beta Rojo build passes; `maintain.py --check --tests 1761`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` pass. No Studio or Play proof here.
+**New problems:** Round 17 still needs a Studio Play frame or harness with two Ready events showing the second toast stays for its full window; pass 4 rounds 1, 2 and 4 remain skipped; no round is marked done.
+
 ### [2026-12-16 14:50] FROM: BUFFY
 
 **claim holds; map pass 4 round 16 fixed in GearPanel and DeepWellClient: opening one closes the other**

@@ -667,3 +667,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 14:50 UTC - Map pass 4 round 16: GearPanel and Deep Well close each other
 
 - **Map pass 4 round 16 (14:50 UTC):** `GearPanel` now listens to `DeepWellOpen` to hide itself and sends `GearOpen` from the K path; `DeepWellClient` hides its screen when GEAR is pressed, closes its screen, summary and reveal when `GearOpen` fires, and sends `DeepWellOpen` before showing its screen. Source and tests only; needs a Studio Play frame showing only GearPanel after pressing GEAR inside Deep Well and both opening orders. No Boofy read-only or R6 movement file touched.
+
+## 14:55 UTC - Map pass 4 round 17: second Ready event keeps its toast
+
+- **Map pass 4 round 17 (14:55 UTC):** `DeepWellClient` now gives each Ready event a token and checks it before the delayed fade, on each fade step and before hiding, so an older delayed loop cannot fade or hide a newer toast. Source and tests only; needs a Studio Play frame or harness with two Ready events showing the second toast stays for its full window. No Boofy read-only or R6 movement file touched.

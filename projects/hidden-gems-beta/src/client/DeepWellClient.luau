@@ -624,6 +624,7 @@ end
 
 -- The well calls out when the balance first covers a pull.
 local readyToast = nil
+local readyToken = 0
 local readyFolder = game:GetService("ReplicatedStorage"):WaitForChild("DeepWellRemotes", 20)
 if readyFolder then
 	local readyEvent = readyFolder:WaitForChild("Ready", 20)
@@ -647,13 +648,25 @@ if readyFolder then
 	stroke(toast, 3, Color3.fromRGB(176, 132, 242))
 	if readyEvent then
 		readyEvent.OnClientEvent:Connect(function(dust)
+			-- Pass 4 round 17: each ready event gets its own token, so an older fade cannot hide a newer toast.
+			readyToken += 1
+			local token = readyToken
 			toast.Text = "THE DEEP WELL IS READY - " .. tostring(dust) .. " SHARDS"
 			toast.Visible = true
 			toast.TextTransparency = 0
 			task.delay(4, function()
+				if token ~= readyToken then
+					return
+				end
 				for i = 1, 10 do
+					if token ~= readyToken then
+						return
+					end
 					toast.TextTransparency = i / 10
 					task.wait(0.08)
+				end
+				if token ~= readyToken then
+					return
 				end
 				toast.Visible = false
 				toast.TextTransparency = 0
