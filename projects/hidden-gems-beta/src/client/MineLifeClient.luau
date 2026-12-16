@@ -612,6 +612,8 @@ local function hookTool(tool: Instance)
 end
 
 local bpConn = nil
+local watchedChar = nil
+local charConn = nil
 
 local function watchTools()
 	local ch = player.Character
@@ -623,11 +625,17 @@ local function watchTools()
 			hookTool(c)
 		end
 	end
-	ch.ChildAdded:Connect(function(c)
-		if c:IsA("Tool") then
-			task.defer(hookTool, c)
+	if watchedChar ~= ch then
+		watchedChar = ch
+		if charConn then
+			charConn:Disconnect()
 		end
-	end)
+		charConn = ch.ChildAdded:Connect(function(c)
+			if c:IsA("Tool") then
+				task.defer(hookTool, c)
+			end
+		end)
+	end
 	local bp = player:FindFirstChildOfClass("Backpack")
 	if bp then
 		for _, c in ipairs(bp:GetChildren()) do
@@ -648,12 +656,15 @@ local function watchTools()
 end
 
 watchTools()
-player.CharacterAdded:Connect(function()
+player.CharacterAdded:Connect(function(char)
 	PickaxeClip.patternReset(pattern)
 	stopPatternLoop()
 	publishPattern(0, "idle", false)
 	nextSwingAt = 0
 	task.wait(0.6)
+	if player.Character ~= char then
+		return
+	end
 	watchTools()
 end)
 

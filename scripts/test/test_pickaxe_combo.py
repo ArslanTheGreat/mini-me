@@ -354,9 +354,9 @@ class PickaxePatternTest(unittest.TestCase):
         self.assertNotIn('return "buffer"', clip)
         self.assertNotIn("state.buffered = true", clip)
         # Respawn resets the pattern and re-hooks the tool; re-equip resets the pattern too.
-        added = mine[mine.index("player.CharacterAdded:Connect(function()"):mine.index('return "MineLifeClient ready"')]
+        added = mine[mine.index("player.CharacterAdded:Connect(function(char)"):mine.index('return "MineLifeClient ready"')]
         self.assertIn("PickaxeClip.patternReset(pattern)\n\tstopPatternLoop()\n\tpublishPattern(0, \"idle\", false)", added)
-        self.assertIn("task.wait(0.6)\n\twatchTools()", added)
+        self.assertIn("if player.Character ~= char then\n\t\treturn\n\tend\n\twatchTools()", added)
         self.assertIn("asTool.Equipped:Connect", mine)
         self.assertIn("asTool.Unequipped:Connect", mine)
         equip = mine[mine.index("asTool.Equipped:Connect(function()"):mine.index("asTool.Unequipped:Connect(function()")]
