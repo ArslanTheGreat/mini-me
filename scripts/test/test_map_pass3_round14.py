@@ -134,9 +134,10 @@ class MapPass3Round14(unittest.TestCase):
         self.assertIn('player:SetAttribute(ATTR[kind], wallet[kind])', push)
         self.assertIn('player:GetAttributeChangedSignal("DW_Shards"):Connect', self.deepwell_client)
         self.assertIn('balanceLabel.Text = string.format("SHARDS %d", d)', self.deepwell_client)
-        # The cut and the shop spend both go through Wallet, so the one push covers both.
+        # The cut goes through Wallet; the live shop reads WalletMod balances and delegates the buy to Outfitters.
         self.assertIn('Wallet.add(player, "shards", shards, "cut "', self.mining)
-        self.assertIn('Wallet().spend(player, "shards", price, "shop pick_up")', self.shop)
+        self.assertIn('WalletMod.balance(player, "shards")', self.shop)
+        self.assertIn('Outfitters.request(player, tostring(id), action or "buy")', self.shop)
 
     def test_earn_then_spend_updates_every_shards_display(self) -> None:
         self.run_headless(SPEC, "WALLET SHARDS DISPLAY OK add=38 topup=50 spend=0 glimmer=20")

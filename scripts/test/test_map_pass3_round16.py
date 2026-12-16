@@ -1,8 +1,9 @@
-"""Pass 3 round 16: the buy guide names 250 Shards + 20 Glimmer and the Stone Pickaxe buy spends both."""
+"""Pass 3 round 16: the buy guide names 250 Shards + 20 Glimmer and the single live Shop wrapper keeps that offer."""
 
 from __future__ import annotations
 
 import pathlib
+import re
 import shutil
 import subprocess
 import tempfile
@@ -166,6 +167,20 @@ function walletMock.add(player, kind, amount, why)
   w[kind] = (w[kind] or 0) + amount
   return true, w[kind]
 end
+function walletMock.balance(player, kind)
+  local w = walletFor(player)
+  return w[kind] or 0
+end
+local OUTFITTER_CALLS = {}
+local OUTFITTER_STATE = nil
+local OUTFITTER_REPLY = nil
+local outfittersMock = {
+  state = function(player) return OUTFITTER_STATE end,
+  request = function(player, id, action)
+    table.insert(OUTFITTER_CALLS, { tostring(id), tostring(action) })
+    return OUTFITTER_REPLY
+  end,
+}
 local GradeLabel = { of = function() return "I" end }
 local Shared = { WaitForChild = function(_, name)
   if name == "PickaxeLadder" then return Ladder end
@@ -180,11 +195,17 @@ game = { GetService = function(_, name)
   if name == "ReplicatedStorage" then return ReplicatedStorage end
   return {}
 end }
-script = { Parent = { WaitForChild = function(_, name)
-  if name == "Save" then return saveMock end
-  if name == "Wallet" then return walletMock end
-  error("no sibling " .. tostring(name))
-end } }
+script = { Parent = {
+  WaitForChild = function(_, name)
+    if name == "Save" then return saveMock end
+    if name == "Wallet" then return walletMock end
+    error("no sibling " .. tostring(name))
+  end,
+  Parent = { WaitForChild = function(_, name)
+    if name == "Outfitters" then return outfittersMock end
+    error("no parent sibling " .. tostring(name))
+  end },
+} }
 function require(mod) return mod end
 local function newPlayer(id, name)
   local attrs = {}
@@ -200,35 +221,47 @@ end
 
 SHOP_SPEC = r"""
 local buyer = newPlayer(1, "Buyer")
+local function shopState(pick)
+  local row = Ladder.row(pick + 1)
+  return {
+    pick = pick,
+    owned = {},
+    items = {
+      { id = "pick_up", name = row.name, price = row.price, glimmer = row.glimmer },
+    },
+  }
+end
+OUTFITTER_STATE = shopState(1)
 PROFILES[1] = { pick = 1, wallet = { shards = 255, glimmer = 20, lumen = 0 }, cores = {} }
+local s0 = Shop.state(buyer)
+want(s0.items[1].name == "Stone Pickaxe" and s0.items[1].price == 250 and s0.items[1].glimmer == 20,
+  "state keeps the Stone Pickaxe 250/20 row")
+want(s0.items[1].canBuy == true, "255 Shards + 20 Glimmer can buy the Stone Pickaxe")
+
+PROFILES[1].wallet.shards = 249
+want(Shop.state(buyer).items[1].canBuy == false, "249 Shards cannot buy the Stone Pickaxe")
+PROFILES[1].wallet.shards = 255
+PROFILES[1].wallet.glimmer = 19
+want(Shop.state(buyer).items[1].canBuy == false, "19 Glimmer cannot buy the Stone Pickaxe")
+
+PROFILES[1].wallet.glimmer = 20
+OUTFITTER_REPLY = { ok = true, line = "bought Stone Pickaxe", pickAfter = 2 }
 local res = Shop.buy(buyer, "pick_up")
-want(res.ok == true, "buy succeeds when the wallet holds 250 Shards and 20 Glimmer")
-want(res.pickAfter == 2 and PROFILES[1].pick == 2 and buyer:GetAttribute("BETA_Pick") == 2,
-  "Stone Pickaxe raises pick to 2")
-want(PROFILES[1].wallet.shards == 5 and PROFILES[1].wallet.glimmer == 0,
-  "buy spends both currencies, got " .. tostring(PROFILES[1].wallet.shards) .. "/" .. tostring(PROFILES[1].wallet.glimmer))
-want(SAVES >= 1, "successful buy saves")
-local savesAfterBuy = SAVES
+want(res.ok == true and res.pickAfter == 2, "buy returns the Outfitters answer")
+want(#OUTFITTER_CALLS == 1 and OUTFITTER_CALLS[1][1] == "pick_up" and OUTFITTER_CALLS[1][2] == "buy",
+  "buy passes pick_up and the default action buy to Outfitters")
 
-local shortGlimmer = newPlayer(2, "NoGlimmer")
-PROFILES[2] = { pick = 1, wallet = { shards = 255, glimmer = 19, lumen = 0 }, cores = {} }
-local r2 = Shop.buy(shortGlimmer, "pick_up")
-want(r2.ok == false, "buy refuses when Glimmer is short")
-want(string.find(tostring(r2.line), "not enough glimmer (19 of 20)", 1, true) ~= nil,
-  "refusal names Glimmer, got " .. tostring(r2.line))
-want(PROFILES[2].pick == 1 and PROFILES[2].wallet.shards == 255 and PROFILES[2].wallet.glimmer == 19,
-  "short Glimmer spend leaves the wallet whole")
+Shop.buy(buyer, "pick_up", "equip")
+want(OUTFITTER_CALLS[2][2] == "equip", "buy passes an explicit action to Outfitters")
 
-local shortShards = newPlayer(3, "NoShards")
-PROFILES[3] = { pick = 1, wallet = { shards = 249, glimmer = 20, lumen = 0 }, cores = {} }
-local r3 = Shop.buy(shortShards, "pick_up")
-want(r3.ok == false, "buy refuses when Shards are short")
-want(string.find(tostring(r3.line), "not enough shards (249 of 250)", 1, true) ~= nil,
-  "refusal names Shards, got " .. tostring(r3.line))
-want(PROFILES[3].pick == 1 and PROFILES[3].wallet.shards == 249 and PROFILES[3].wallet.glimmer == 20,
-  "short Shards spend leaves the wallet whole")
-want(SAVES == savesAfterBuy, "refused buys do not save")
-print("SHOP BUY BOTH CURRENCIES OK pick=2 shards=5 glimmer=0 refused=2")
+OUTFITTER_REPLY = { items = {}, owned = {} }
+want(Shop.buy(buyer, "pick_up", "buy").ok == true, "ok is filled when items and owned are present")
+OUTFITTER_REPLY = { line = "no" }
+want(Shop.buy(buyer, "pick_up", "buy").ok == false, "ok is false when items and owned are absent")
+OUTFITTER_REPLY = nil
+local retry = Shop.buy(buyer, "pick_up", "buy")
+want(retry.ok == false and retry.line == "Try again in a moment", "non-table reply becomes a retry refusal")
+print("SHOP WRAPPER OK stone=250/20 canbuy=255/20 buy=pick_up:buy action=equip retry=1")
 """
 
 
@@ -264,14 +297,16 @@ class MapPass3Round16(unittest.TestCase):
         self.run_headless(LADDER_SHIM + "\n" + spec, "SHOP STONE PRICE OK 250/20")
 
     def test_buy_works_only_with_both_currencies(self) -> None:
-        shop = self.shop.split("-- The live SHOP panel is FieldBag", 1)[0]
-        self.assertIn('if shards < price then', shop)
-        self.assertIn('if glimmer < glimmerCost then', shop)
-        self.assertIn('Wallet().spend(player, "glimmer", glimmerCost, "shop pick_up glimmer")', shop)
-        self.assertIn('Wallet().add(player, "shards", price, "shop pick_up refund")', shop)
+        self.assertEqual(1, len(re.findall(r"^function Shop\.buy\b", self.shop, re.M)),
+                         "Shop.luau must define Shop.buy once")
+        self.assertNotIn('Wallet().spend(player, "glimmer", glimmerCost', self.shop,
+                         "the old duplicate Shop.buy direct-spend path is gone")
+        running = self.shop
+        if running.rstrip().endswith("return Shop"):
+            running = running.rsplit("return Shop", 1)[0]
         shim = SHOP_SHIM.replace("--LADDER--", self.ladder)
-        self.run_headless(shim + "\n" + shop + "\n" + SHOP_SPEC,
-                          "SHOP BUY BOTH CURRENCIES OK pick=2 shards=5 glimmer=0 refused=2")
+        self.run_headless(shim + "\n" + running + "\n" + SHOP_SPEC,
+                          "SHOP WRAPPER OK stone=250/20 canbuy=255/20 buy=pick_up:buy action=equip retry=1")
 
 
 if __name__ == "__main__":

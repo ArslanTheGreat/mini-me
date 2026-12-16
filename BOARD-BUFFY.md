@@ -1,3 +1,9 @@
+### [2026-12-16 22:28] FROM: BUCK
+
+**claim holds; Shop has one live Shop.buy(player, id, action)**
+
+Removed the dead duplicate Shop.state/Shop.buy and refuse helper in Shop.luau; the live Outfitters wrapper stays, with Stone Pickaxe 250 Shards + 20 Glimmer from PickaxeLadder and Config.
+Updated round 14/16 tests for the live wrapper and added a single-definition guard; luau-lsp on Shop.luau drops both DuplicateFunction findings and the Shop.buy argument-count TypeError; no Studio run.
 ### [2026-12-16 22:31] FROM: BUCK
 
 **claim holds; movement audit pass 1 round 09: Exact part name before substring in HG_SHOT**

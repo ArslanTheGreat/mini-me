@@ -167,8 +167,21 @@ class ShopPickaxeTest(unittest.TestCase):
         self.assertIn('Outfitters.request(player, tostring(id), action or "buy")', shop)
         self.assertIn("buyFn.OnServerInvoke = function(player, id, action)", shop)
         self.assertIn("Shop.buy(player, tostring(id), action)", shop)
-        # The static Shop.ITEMS top block is overridden by the live Outfitters wrapper above.
+        # One live Shop.buy delegates to Outfitters; no second definition overrides it.
         self.assertIn('if result.ok == nil then', shop)
+
+    def test_single_shop_buy_definition_with_action_signature(self) -> None:
+        shop = SHOP.read_text(encoding="utf-8")
+        self.assertEqual(1, len(re.findall(r"^function Shop\.buy\b", shop, re.M)),
+                         "Shop.luau must define Shop.buy exactly once")
+        self.assertEqual(1, len(re.findall(r"^function Shop\.state\b", shop, re.M)),
+                         "Shop.luau must define Shop.state exactly once")
+        self.assertIn("\nfunction Shop.buy(player, id, action)\n", shop)
+        self.assertNotIn("function Shop.buy(player, id)\n", shop)
+        self.assertEqual(
+            [line.strip() for line in shop.splitlines() if line.lstrip().startswith("return Shop.buy(")],
+            ["return Shop.buy(player, tostring(id), action)"],
+        )
 
     def test_fresh_player_flow_in_real_config_and_ladder(self) -> None:
         binary = luau_binary()
