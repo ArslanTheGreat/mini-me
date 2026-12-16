@@ -132,6 +132,10 @@ function PickaxeSwing.release(character)
 	local state = character and active[character]
 	if character then
 		active[character] = nil
+		character:SetAttribute("HG_SwingFrameNow", nil)
+		character:SetAttribute("HG_SwingPitch", nil)
+		character:SetAttribute("HG_SwingRoll", nil)
+		character:SetAttribute("HG_SwingRootPitch", nil)
 		if state then
 			local hum = character:FindFirstChildOfClass("Humanoid")
 			if hum then
