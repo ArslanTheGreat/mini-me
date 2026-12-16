@@ -1,0 +1,112 @@
+{
+  "commit": "6011ff69ab11dd888e82d877419b642d5f5f3068",
+  "synced_in_edit": true,
+  "saved_version_unchanged": true,
+  "saved_version": "v757 (SAVE-LOCK.md untouched; PlaceVersion stayed 755; published v681)",
+  "round_7_lock": "21:37 UTC lock left untouched; no round 7 Play session; SAVE-LOCK.md holder none since 22:14 UTC",
+  "play_passes": 1,
+  "timeouts": 0,
+  "test_play": "REAL PLAY",
+  "clip_source": "owner clips 8865-8868 study sheets in clip-study-sheets-31-frames-pages.pdf and buffy-notes.md; local reference sheets .tmp_move/clip_sheets/",
+  "proof": "movement-r6-round-18",
+  "date_utc": "2026-12-16T22:35:00Z",
+  "round": 18,
+  "title": "Lean at rest vs lean returning to 0 on release",
+  "change": "Read-only Play capture on synced HEAD 6011ff69 (27 owned modules readback same=True in Edit; no save, no publish).",
+  "clip": "movement rounds 16-20 / owner clips 8865-8868 (round 18)",
+  "clip_target": "Lean 0 at rest (upright idle), lean only while moving, and return to 0 on release. Sprint lean conflict recorded, both reads kept and not picked for the owner: repo truth 30-35 degrees (31.6 mean / 32 peak in prior Play proof) vs handoff second close read 18-20 degrees (run 8-12).",
+  "frames": [
+    "f01-idle-rest.jpg",
+    "f02-walk-lean.jpg",
+    "f03-sprint-lean.jpg",
+    "f04-release-return.jpg",
+    "f05-rest-after-release.jpg"
+  ],
+  "frame_paths": [
+    "C:/Users/tahas/OneDrive/Documents/hiddengems/mini-me/captures/movement-r6/round-18/f01-idle-rest.jpg",
+    "C:/Users/tahas/OneDrive/Documents/hiddengems/mini-me/captures/movement-r6/round-18/f02-walk-lean.jpg",
+    "C:/Users/tahas/OneDrive/Documents/hiddengems/mini-me/captures/movement-r6/round-18/f03-sprint-lean.jpg",
+    "C:/Users/tahas/OneDrive/Documents/hiddengems/mini-me/captures/movement-r6/round-18/f04-release-return.jpg",
+    "C:/Users/tahas/OneDrive/Documents/hiddengems/mini-me/captures/movement-r6/round-18/f05-rest-after-release.jpg"
+  ],
+  "saw": [
+    "idle rest frame upright with no lean",
+    "walk and sprint frames showing forward lean while moving",
+    "release-return and rest-after-release frames showing the body come back upright",
+    "camera is rear-right 3/4; HUD left panel overlaps part of some frames"
+  ],
+  "did_not_see": [
+    "no side-on clip-angle lean measurement frame",
+    "no 30-35 degree or 18-20 degree sprint lean in the measured frames"
+  ],
+  "measured": {
+    "rest": {
+      "poseLean_mean": 0.0,
+      "torso_lean_idle_range": [
+        -0.0,
+        2.38
+      ],
+      "note": "poseLean 0.0 at idle_rest and l18_rest; torso breathing only"
+    },
+    "walk": {
+      "poseLean_mean": 3.08,
+      "poseLean_max": 3.4,
+      "torso_lean_mean": 4.73,
+      "torso_lean_max": 5.0
+    },
+    "sprint": {
+      "poseLean_mean": 7.68,
+      "poseLean_max": 8.0,
+      "torso_lean_mean": 14.38,
+      "torso_lean_max": 15.0
+    },
+    "release_sequence": {
+      "+0.0s": {
+        "poseLean": 7.9,
+        "torso_lean": 15.0
+      },
+      "+0.166s": {
+        "poseLean": 5.9,
+        "torso_lean": 9.48
+      },
+      "+0.267s": {
+        "poseLean": 3.1,
+        "torso_lean": 6.33
+      },
+      "+0.367s": {
+        "poseLean": 1.6,
+        "torso_lean": 3.5
+      },
+      "+0.467s": {
+        "poseLean": 0.8,
+        "torso_lean": 2.92
+      },
+      "+0.567s": {
+        "poseLean": 0.4,
+        "torso_lean": 2.47
+      },
+      "+0.968s": {
+        "poseLean": 0.0,
+        "torso_lean": 2.37
+      },
+      "+1.167s": {
+        "poseLean": 0.0,
+        "torso_lean": 2.35
+      }
+    },
+    "sprint_lean_conflict": {
+      "repo_truth": "30-35 degrees (31.6 mean / 32 peak in captures/r6-accept/proof-fix.md and plans/MOVEMENT-CLOSE-READ.md)",
+      "handoff_second_read": "18-20 degrees (run 8-12) in buffy-notes.md section 4",
+      "owned_measured": "authored poseLean mean 7.68 / max 8.0; measured torso lean mean 14.38 / max 15.0",
+      "picked": false,
+      "note": "Both ranges recorded; no pick made for the owner. Repo doc docs/SPRINT-LEAN-CONFLICT.md also records the conflict."
+    }
+  },
+  "mismatches": [
+    "Sprint lean does not match either recorded clip range: authored poseLean max 8.0 / torso lean max 15.0 vs repo truth 30-35 and handoff 18-20",
+    "Torso idle breathing still varies 0.0-2.38 degrees at rest; poseLean itself is 0.0",
+    "Walk torso lean mean 4.73 max 5.0 vs repo run 8-12 / handoff run 8-12"
+  ],
+  "result": "pass",
+  "notes": "One movement Play pass for rounds 16-20; 5 frames per round; frame names follow docs/PLAY-PROOF-PROTOCOL.md, not the separate shot list in docs/MOVEMENT-PLAY-PROOF.md; no second pass to re-shoot. Five frames pulled from the one movement Play pass: idle rest, walk lean, sprint lean, release return, rest after release. Rest lean is 0 and the lean eases back to 0 by +0.968 s; sprint lean value mismatch is recorded with both conflict ranges."
+}

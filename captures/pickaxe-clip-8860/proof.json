@@ -1,0 +1,316 @@
+{
+  "proof": "pickaxe-clip-8860",
+  "date_utc": "2026-12-16T22:50:00Z",
+  "commit": "6011ff69ab11dd888e82d877419b642d5f5f3068",
+  "synced_in_edit": true,
+  "saved_version_unchanged": true,
+  "saved_version": "v757 (SAVE-LOCK.md untouched; PlaceVersion stayed 755; published v681)",
+  "round_7_lock": "21:37 UTC lock left untouched; no round 7 Play session; SAVE-LOCK.md holder none since 22:14 UTC",
+  "play_passes": 1,
+  "timeouts": 0,
+  "test_play": "REAL PLAY",
+  "clip_source": "plans/CLIP-SPEC-v2.md section 4, buffy-notes.md section 8, local pickaxe sheet .tmp_move/move_r6_sheets/pickaxe-8860.jpg; clip study PDF covers movement clips 8865-8868 only",
+  "change": "Read-only Studio Play capture on synced HEAD 6011ff69 (27 owned modules readback same=True in Edit; no save, no publish).",
+  "clip": "owner Pickaxe clip 8860",
+  "clip_target": "One real click chop at a seam: correct grip (shaft in fist, head up) and a short, low, forward chop toward the seam, not a big overhead swing. Clip table row 4/7/12 shoulder pitch +60 / -30 / -30, roll 0 / -40 / 0; contact frame 7 = 0.2333 s; contact pick head +0.64 studs above planted sole and +2.87 studs ahead of hip line; g-8860 f9-f12 burst low and in front, pick still down at f13.",
+  "frames": [
+    "f01-start.jpg",
+    "f02-raise.jpg",
+    "f03-contact.jpg",
+    "f04-follow.jpg",
+    "f05-rest.jpg"
+  ],
+  "frame_paths": [
+    "captures/pickaxe-clip-8860/f01-start.jpg",
+    "captures/pickaxe-clip-8860/f02-raise.jpg",
+    "captures/pickaxe-clip-8860/f03-contact.jpg",
+    "captures/pickaxe-clip-8860/f04-follow.jpg",
+    "captures/pickaxe-clip-8860/f05-rest.jpg"
+  ],
+  "saw": [
+    "character faces the StarterRock seam at 0.93 facing dot; camera over-the-shoulder from the rear right",
+    "pickaxe equipped in right hand, grip attaches Right Arm to Handle; white pickaxe head stays above the hand in all five frames",
+    "f01 start and f02 raise show the pickaxe held upright on the right side, no overhead arc",
+    "f03 contact shows a dark crack appear on the pale StarterRock seam face; pickaxe is still high beside the character's right shoulder/head height and at the character's side, not low at the seam face",
+    "f04 follow lowers the pickaxe slightly at the side, still well above ground and short of the seam face",
+    "f05 rest returns to the start-like hold with the crack still on the seam",
+    "one real left click: contact frame 7 at 0.2333 s; MineStr 0 -> 1, Stage 0 -> 1 INTACT -> CRACKED, last refusal empty"
+  ],
+  "did_not_see": [
+    "no big overhead swing",
+    "no low forward chop landing near the seam face; head at contact is 4.98 studs above the sole vs clip 0.64 and 1.78 studs ahead of hip line vs clip 2.87, 5.40 studs from the hit point",
+    "no full 3-hit break: this was one click / one hit, Hits stays 3 with MineStr 1 and stage CRACKED",
+    "no side-on clip camera; character body partly covers the seam block in the rear-right view"
+  ],
+  "mismatches": [
+    "Contact pick head is far too high: +4.98 studs above planted sole vs clip +0.64 (4.34 studs high)",
+    "Contact pick head is short of the forward target: +1.78 studs ahead of hip line vs clip +2.87 (1.09 studs short)",
+    "Pickaxe stays on the character's right side (handle right ~1.54 studs all swing) and its head at contact is 5.40 studs from the seam hit point; it reads lateral/high, not a low forward chop into the seam",
+    "Shoulder C0 pitch measured 0 / +15 / -75 / -95 / 0 vs clip table +60 raise / -30 contact / -30 follow / -30; follow is clamped near -95",
+    "Shoulder C0 roll is 1.45 degrees through the swing vs clip roll -40 at contact; no -40 roll/torso twist seen in measured C0 values",
+    "No big overhead swing (raise +15 shoulder pitch, head stays up): that part matches",
+    "Grip passes: Right Arm to Handle, fist-to-handle 1.398 studs constant, head above hand in all five samples",
+    "Timing and hit pass: frame 7 at 0.2333 s, one real click, MineStr 0 -> 1, Stage CRACKED, LastRefusal empty"
+  ],
+  "measured": {
+    "grip": {
+      "gripOk_all_samples": true,
+      "part0": "Right Arm",
+      "part1": "Handle",
+      "tool": "Wood Pickaxe",
+      "fist_to_handle_studs_all": 1.398,
+      "head_above_hand_studs": {
+        "start": 2.1245,
+        "raise": 1.5049,
+        "contact": 2.8231,
+        "follow": 2.2731,
+        "rest": 2.2649
+      },
+      "head_up_pass": true
+    },
+    "shoulder_C0_pitch_deg": {
+      "start": 0.0,
+      "raise_frame4": 15.0,
+      "contact_frame7": -75.0,
+      "follow_frame12": -95.0,
+      "rest": 0.0
+    },
+    "shoulder_C0_roll_deg": {
+      "start": 1.45,
+      "raise_frame4": 1.45,
+      "contact_frame7": 1.45,
+      "follow_frame12": 1.45,
+      "rest": -85.968,
+      "note": "roll is near 0 in swing vs clip table shoulder roll -40 at contact; rest roll value is arm rest C0 euler Z"
+    },
+    "root_pitch_C0_rx_deg": {
+      "start": -92.116,
+      "raise": -92.116,
+      "contact": -84.116,
+      "follow": -84.116,
+      "rest": -92.156
+    },
+    "handle_position_world": {
+      "start": [
+        4004.9956,
+        6.4262,
+        803.9199
+      ],
+      "raise": [
+        4005.0813,
+        6.4272,
+        803.6985
+      ],
+      "contact": [
+        4004.813,
+        5.4767,
+        804.3871
+      ],
+      "follow": [
+        4004.8372,
+        5.1478,
+        804.326
+      ],
+      "rest": [
+        4004.7856,
+        5.0628,
+        804.316
+      ]
+    },
+    "head_position_world": {
+      "start": [
+        4005.5193,
+        7.6259,
+        802.9153
+      ],
+      "raise": [
+        4005.7014,
+        7.3019,
+        802.4445
+      ],
+      "contact": [
+        4004.6843,
+        6.9802,
+        805.0545
+      ],
+      "follow": [
+        4004.5369,
+        6.3332,
+        805.4338
+      ],
+      "rest": [
+        4004.261,
+        6.243,
+        805.3428
+      ]
+    },
+    "handle_position_relative_torso_fwd_up_right": {
+      "start": {
+        "fwd": 0.3638,
+        "up": 1.3979,
+        "right": 1.5411,
+        "world": {
+          "x": 4004.9956,
+          "y": 6.4262,
+          "z": 803.9199
+        }
+      },
+      "raise": {
+        "fwd": 0.1242,
+        "up": 1.4605,
+        "right": 1.5416,
+        "world": {
+          "x": 4005.0813,
+          "y": 6.4272,
+          "z": 803.6985
+        }
+      },
+      "contact": {
+        "fwd": 0.9609,
+        "up": 0.3783,
+        "right": 1.5414,
+        "world": {
+          "x": 4004.813,
+          "y": 5.4767,
+          "z": 804.3871
+        }
+      },
+      "follow": {
+        "fwd": 0.8618,
+        "up": 0.0579,
+        "right": 1.5411,
+        "world": {
+          "x": 4004.8372,
+          "y": 5.1478,
+          "z": 804.326
+        }
+      },
+      "rest": {
+        "fwd": 0.8569,
+        "up": 0.1188,
+        "right": 1.5927,
+        "world": {
+          "x": 4004.7856,
+          "y": 5.0628,
+          "z": 804.316
+        }
+      }
+    },
+    "head_position_relative_torso_fwd_up_right": {
+      "start": {
+        "fwd": -0.8059,
+        "up": 2.5551,
+        "right": 1.4182,
+        "world": {
+          "x": 4005.5193,
+          "y": 7.6259,
+          "z": 802.9153
+        }
+      },
+      "raise": {
+        "fwd": -1.3008,
+        "up": 2.2832,
+        "right": 1.4194,
+        "world": {
+          "x": 4005.7014,
+          "y": 7.3019,
+          "z": 802.4445
+        }
+      },
+      "contact": {
+        "fwd": 1.78,
+        "up": 1.8054,
+        "right": 1.4189,
+        "world": {
+          "x": 4004.6843,
+          "y": 6.9802,
+          "z": 805.0545
+        }
+      },
+      "follow": {
+        "fwd": 2.1185,
+        "up": 1.12,
+        "right": 1.4185,
+        "world": {
+          "x": 4004.5369,
+          "y": 6.3332,
+          "z": 805.4338
+        }
+      },
+      "rest": {
+        "fwd": 1.959,
+        "up": 1.3413,
+        "right": 1.7086,
+        "world": {
+          "x": 4004.261,
+          "y": 6.243,
+          "z": 805.3428
+        }
+      }
+    },
+    "handle_axis_up_angle_deg": {
+      "start": 43.36,
+      "raise": 57.98,
+      "contact": 24.32,
+      "follow": 44.08,
+      "rest": 44.34
+    },
+    "root_and_ground": {
+      "root_position": [
+        4006.58,
+        5.05,
+        804.09
+      ],
+      "ground_y": 2.0,
+      "seam": "StarterRock",
+      "seam_hit_point": [
+        4006.67,
+        5.09,
+        809.71
+      ],
+      "character_facing_dot_seam": 0.93
+    },
+    "pick_head_height_above_planted_sole_studs": {
+      "start": 5.63,
+      "raise": 5.3,
+      "contact": 4.98,
+      "follow": 4.33,
+      "rest": 4.24,
+      "clip_target_contact": 0.64
+    },
+    "pick_head_forward_of_hip_line_studs": {
+      "contact_rel_fwd": 1.78,
+      "follow_rel_fwd": 2.1185,
+      "clip_target_contact": 2.87,
+      "clip_target_follow": 1.7
+    },
+    "contact_head_distance_from_seam_hit_point_studs": 5.4,
+    "impact": {
+      "frame": 7,
+      "time_s": 0.2333,
+      "frames_total": 20,
+      "fps": 30,
+      "one_real_click": "user_mouse_input mouseButtonClick left",
+      "seam_before": {
+        "name": "StarterRock",
+        "MineStr": 0.0,
+        "Hits": 3.0,
+        "Stage": 0.0,
+        "StageName": "INTACT",
+        "Spent": false
+      },
+      "seam_at_contact": {
+        "name": "StarterRock",
+        "MineStr": 1.0,
+        "Hits": 3.0,
+        "Stage": 1.0,
+        "StageName": "CRACKED",
+        "Spent": false
+      },
+      "last_refusal": "",
+      "swing_log": "one hit landed; duplicate click ignored by cooldown; click 1/3"
+    }
+  },
+  "result": "fail",
+  "notes": "Only the final valid one-click Play pass is used for proof (5 frames, 5 hold samples). Earlier setup/diagnostic passes on the same synced code produced a refused/no hit or wrong teleport facing and are not used as proof. One click made one real hit; no save and no publish."
+}
