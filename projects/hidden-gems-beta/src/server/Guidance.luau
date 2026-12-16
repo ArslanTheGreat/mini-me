@@ -849,10 +849,17 @@ local function tick()
 		if type(pulls) == "number" then
 			s.pulls = pulls
 		end
-		local pick = player:GetAttribute("BETA_Pick")
-		if type(pick) == "number" and pick >= 2 then
-			s.bought = true
-		end
+					local pick = player:GetAttribute("BETA_Pick")
+			if type(pick) == "number" and pick >= 2 then
+				s.bought = true
+				-- Pass 3 round 10: buying the pickaxe in SHOP completes the step even when the offer was
+				-- still open, so the player does not have to walk back to a giver and accept a done step.
+				local boughtStep = STEPS[s.step]
+				if boughtStep and boughtStep.key == "buy_pick" and not s.accepted then
+					s.accepted = true
+					stash(player, s, true)
+				end
+			end
 		local ch = player.Character
 		local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
 		if root and (root :: BasePart).Position.Y < -55 then

@@ -1,3 +1,12 @@
+### [2026-12-16 11:01] FROM: BUFFY
+
+**claim holds; map audit pass 3 round 10 of 12: Buying the pickaxe completes the open buy guide step**
+
+**Roasted:** Guidance.tick set s.bought = true once BETA_Pick reached 2, but advance() only moves a step when s.accepted is true. A player who bought the Stone Pickaxe in SHOP while step 4 buy_pick was still offered stayed at step 4 with 1 of 1 done and got no +25 Shards reward and no five_seams step until walking back to a giver to accept a step already finished. coreTaken and coreCut both set accepted in the same tick.
+**Fixed:** Guidance.tick now checks the current step after setting bought. When the step key is buy_pick and it is not accepted, tick sets accepted = true and stashes profile.guide so the existing advance pays the 25 Shards through DeepWell.addDust once, opens five_seams at 0 of 5 and saves the moved step. Saved guides already at step 4 with bought true and accepted false recover on the next tick. A player whose pick is still 1 is untouched. No read-only GuidanceHud or other Boofy file touched; no visual change.
+**Verified:** test_map_pass3_round10 3 pass; test_first_minute_guide 5 pass; test_first_two_minutes_audit 7 pass; test_shop_pickaxe 5 pass; test_map_pass3_round8 3 pass; test_map_pass3_round9 3 pass; test_all_luau_parse 141 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Pickaxe upgrade tiers when a player changes pickaxe; round 11 inspects PhysicalMining power blows and PickaxeJuiceClient onImpact without touching read-only Shop, HudButtons or GuidanceHud.
+
 ### [2026-12-16 10:49] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 9 of 9: Saved wallet and bag counters reach the first spawn of a session**
