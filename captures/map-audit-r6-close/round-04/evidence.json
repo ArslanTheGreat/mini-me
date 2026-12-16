@@ -1,0 +1,815 @@
+{
+  "round": 4,
+  "name": "Terrain, ground and geometry",
+  "status": "DONE",
+  "place_id": 102583151469622,
+  "place_version_start": 750,
+  "place_version_saved": 751,
+  "save_ack": {
+    "location": "TeamCreate",
+    "status": "Saved",
+    "version": 751,
+    "message": "Saved to Roblox."
+  },
+  "save_note": "One save through save_place on BETA; from v750 to v751; published stays v681; not published.",
+  "published": false,
+  "published_version": 681,
+  "repo_base": "0b2ba2f (origin/main lock commit; proof text in the next origin commit)",
+  "lock": {
+    "holder": "PARTNER (Buffy)",
+    "since": "2026-12-16 12:34 UTC",
+    "released": true,
+    "released_at": "2026-12-16 13:24 UTC"
+  },
+  "whole_map_sweep": {
+    "items": [
+      "fresh Play boot on saved v751: spawn, body health and state",
+      "terrain voxel sample in town and mine (ReadVoxels, 16x16x16 regions at resolution 4)",
+      "ground seating: intentional floor patches, Dais, spawn floor, promenade fill, seam floor, rim terrace, stairs/ramps, PlazaInlay, bench prop",
+      "real Play walks: spawn -> plaza -> north corridor -> stair base -> stair climb/top landing -> Archive boulevard",
+      "real Play Promenade crossing stair descent east",
+      "real Play mine approach -> mouth -> landing -> entry stair -> first timber stretch",
+      "WorldMotionClient cast cap line and saved v751 cast Head movement proof",
+      "listed doorway fixes and real Play walks for Archive, Bank, Museum, Restaurant, Tavern",
+      "Bank_Threshold support seating and RoofStepped2/3 gaps on 7 buildings",
+      "source sync check: live Studio Edit WorldMotionClient equals repo file"
+    ],
+    "result": "Fresh Play on saved v751 spawned grounded at (3997.52,5.00,815.33) on HG_Spawn top 2, health 100, Running. Town walks reached plaza east, north corridor, stair base, top landing (stopped 2.57 short by LanternPost3), Archive boulevard and Promenade east crossing; all grounded Running with no fall-through or stuck spot. Mine walk reached mouth (4360.02,3.10,872.05), landing (4360.03,3.09,880.30), entry stair low (4360.00,-22.31,929.12), all grounded Running. Terrain voxel samples returned 0 solid cells in both 16x16x16 regions; walkable ground is part geometry. Cast cap fixed at WorldMotionClient.luau:58 and 4 cast Heads changed CFrame 12 times each in 1.81 s. Listed doorway blockers moved clear; Archive/Bank/Museum/Restaurant walked through with no blocker; Tavern PlotWall_S moved 30.00 from threshold, but a non-listed BoulevardCap crosses the front threshold (open new fault) and a side/porch route reaches Tavern_Floor. Bank_Threshold seated at bottom 8.2; RoofStepped2 and RoofStepped3 gaps 0 on all 7 roofs. No publish."
+  },
+  "focus": "Terrain, ground and geometry: slopes, cliffs, steps, seams, gaps, z-fighting, buried or floating geometry, bad part seating, invisible floors/walls, terrain holes, overlap counts, known edge/ground faults; plus the starved cast bucket cap in WorldMotionClient and the listed town doorway/threshold/roof geometry fixes.",
+  "fixes": {
+    "save": {
+      "version": 751,
+      "from_version": 750,
+      "ack": "TeamCreate Saved 'Saved to Roblox.' version 751",
+      "edits": 20,
+      "published": false
+    },
+    "game_source": {
+      "file": "projects/hidden-gems-beta/src/client/WorldMotionClient.luau",
+      "line": 58,
+      "old": "if (areaUsed[a] or 0) >= AREA_CAP then",
+      "new": "if kind ~= \"cast\" and (areaUsed[a] or 0) >= AREA_CAP then",
+      "cap_line": 47,
+      "caps": {
+        "water": 26,
+        "wind": 70,
+        "fire": 40,
+        "cast": 24
+      },
+      "area_cap_line": 50,
+      "area_cap": 22,
+      "live_source_bytes": 9324,
+      "repo_source_equal": true,
+      "real_fault": true,
+      "why": "22 plaza wind parts filled areaUsed[plaza]=22 before the four non-Humanoid cast Heads were reached; want('cast',...) was refused by the area check, leaving cast animation off. Bypass applies only to cast; cast cap 24 remains."
+    },
+    "geometry": {
+      "TownSign_ARCHIVE": {
+        "old": [
+          3898.82,
+          16,
+          962.7
+        ],
+        "new": [
+          3899.44,
+          27,
+          956.73
+        ],
+        "size": [
+          20,
+          7,
+          1
+        ],
+        "support": "Archive_Awning top 23.5, gap 0",
+        "clear_above_threshold": 10.6
+      },
+      "TownSign_BANK": {
+        "old": [
+          4346.9,
+          16,
+          903.71
+        ],
+        "new": [
+          4344.03,
+          27,
+          896.24
+        ],
+        "size": [
+          18,
+          7,
+          1
+        ],
+        "support": "Bank_Awning top 23.5, gap 0",
+        "clear_above_threshold": 14.3
+      },
+      "TownSign_MUSEUM": {
+        "old": [
+          3751.3,
+          18,
+          997.46
+        ],
+        "new": [
+          3751.3,
+          27,
+          997.46
+        ],
+        "size": [
+          26,
+          7,
+          1
+        ],
+        "support": "Museum_Awning top 23.5, gap 0",
+        "clear_above_threshold": 10.6
+      },
+      "LanternPost1": {
+        "old": [
+          3354.0,
+          17,
+          769.87
+        ],
+        "new": [
+          3366.26,
+          17,
+          780.16
+        ],
+        "size": [
+          1.2,
+          12,
+          1.2
+        ],
+        "support": "Promenade top 12.03, post bottom 11, embed 1.03",
+        "distance_to_threshold": 16.03
+      },
+      "PlotWall_S_Tavern": {
+        "old": [
+          3398.19,
+          16,
+          798.64
+        ],
+        "new": [
+          3410.52,
+          16,
+          782.26
+        ],
+        "size": [
+          48,
+          8,
+          3
+        ],
+        "yaw": -37,
+        "pad_local": [
+          -0.0002,
+          4.7,
+          -20.5
+        ],
+        "distance_to_threshold": 30.0,
+        "support": "Pad top 12.3 / Promenade top 12.0-12.03; bottom 12"
+      },
+      "Bank_Threshold": {
+        "old": [
+          4345.47,
+          12.4,
+          899.97
+        ],
+        "new": [
+          4345.47,
+          8.7,
+          899.97
+        ],
+        "drop": 3.7,
+        "size": [
+          24,
+          1,
+          16
+        ],
+        "old_top": 12.9,
+        "new_top": 9.2,
+        "new_bottom": 8.2,
+        "supports": "Spur top left / Spur top north top 8.2 (gap 0.0); Moss top 8.5 (overlap 0.3)",
+        "note": "Pad top 12.3 and Bank_Floor top 13 remain above"
+      },
+      "RoofStepped2_RoofStepped3": {
+        "buildings": [
+          "Archive",
+          "Bank",
+          "CuttingHouse",
+          "Inn",
+          "Restaurant",
+          "Tavern",
+          "Forge"
+        ],
+        "roof2_old_y": {
+          "Archive": 32.5,
+          "Bank": 30.5,
+          "CuttingHouse": 16.5,
+          "Inn": 30.5,
+          "Restaurant": 30.5,
+          "Tavern": 30.5,
+          "Forge": 26.5
+        },
+        "roof2_new_y": {
+          "Archive": 32.0,
+          "Bank": 30.0,
+          "CuttingHouse": 16.0,
+          "Inn": 30.0,
+          "Restaurant": 30.0,
+          "Tavern": 30.0,
+          "Forge": 26.0
+        },
+        "roof3_new_y": {
+          "Archive": 36.0,
+          "Bank": 34.0,
+          "CuttingHouse": 20.0,
+          "Inn": 34.0,
+          "Restaurant": 34.0,
+          "Tavern": 34.0,
+          "Forge": 30.0
+        },
+        "gap_roof1_to_roof2": 0.0,
+        "gap_roof2_to_roof3": 0.0,
+        "note": "RoofStepped3 moved 0.5 with RoofStepped2 so tier 3 stays seated on tier 2"
+      }
+    }
+  },
+  "real_play_proof": {
+    "spawn": {
+      "root": [
+        3997.5224609375,
+        4.999998092651367,
+        815.3318481445312
+      ],
+      "ground": "Workspace.HG_Town_G0.HG_Town_G9_Props.HG_Spawn y 2",
+      "health": 100,
+      "state": "Running"
+    },
+    "town_walks": {
+      "spawn_to_plaza_east": {
+        "start": [
+          3997.52,
+          5.0,
+          815.33
+        ],
+        "end": [
+          4017.29,
+          3.6,
+          819.84
+        ],
+        "moved": 20.28,
+        "remaining": 0.73,
+        "reached": true,
+        "maxStep": 0.82,
+        "air": 0,
+        "grounded": true
+      },
+      "plaza_north_corridor": {
+        "start": [
+          4017.29,
+          3.6,
+          819.84
+        ],
+        "end": [
+          4018.03,
+          3.0,
+          930.04
+        ],
+        "moved": 110.2,
+        "remaining": 0.05,
+        "reached": true,
+        "maxStep": 0.6,
+        "air": 0,
+        "grounded": true
+      },
+      "stair_base": {
+        "start": [
+          4018.03,
+          3.0,
+          930.04
+        ],
+        "end": [
+          4000.69,
+          3.03,
+          935.77
+        ],
+        "moved": 18.26,
+        "remaining": 0.72,
+        "reached": true,
+        "maxStep": 0.02,
+        "air": 0,
+        "grounded": true
+      },
+      "stair_climb": {
+        "start": [
+          4000.69,
+          3.03,
+          935.77
+        ],
+        "end": [
+          3999.95,
+          15.02,
+          1003.43
+        ],
+        "moved": 67.66,
+        "remaining": 2.57,
+        "reached": false,
+        "maxStep": 2.12,
+        "air": 18,
+        "grounded": true,
+        "blocker": "LanternPost3",
+        "note": "climbed root y 3.03 to 15.02 (12 studs); top landing blocked by normal prop LanternPost3, not a hole"
+      },
+      "promenade_to_archive_boulevard": {
+        "start": [
+          3999.95,
+          15.02,
+          1003.43
+        ],
+        "end": [
+          3901.07,
+          15.3,
+          972.33
+        ],
+        "moved": 103.65,
+        "remaining": 1.12,
+        "reached": true,
+        "maxStep": 0.26,
+        "air": 0,
+        "grounded": true
+      }
+    },
+    "promenade_crossing": {
+      "label": "promenade_crossing_stairs_east",
+      "start": [
+        3902.86,
+        15.3,
+        972.22
+      ],
+      "end": [
+        4065.0,
+        4.12,
+        962.06
+      ],
+      "reached": true,
+      "steps": 1,
+      "maxDrop": 5.83,
+      "maxStep": 5.83,
+      "dropAt": [
+        3944.82,
+        6.77,
+        969.24
+      ],
+      "airFrames": 8,
+      "nSamples": 77,
+      "ground": "Workspace.HG_Town_G0.HG_WellmouthWalkways.PromenadeRamp crossing.Tread y 1.12",
+      "state": "Running",
+      "grounded": true,
+      "note": "intended built stair/ramp crossing cut; no fall-through; frame f11"
+    },
+    "mine_walks": {
+      "approach": {
+        "start": [
+          4360.04,
+          3.0,
+          848.07
+        ],
+        "end": [
+          4360.02,
+          3.1,
+          872.05
+        ],
+        "moved": 23.98,
+        "remaining": 0.95,
+        "reached": true,
+        "maxStep": 0.17,
+        "air": 0,
+        "grounded": true
+      },
+      "through_mouth_landing": {
+        "start": [
+          4360.02,
+          3.1,
+          872.05
+        ],
+        "end": [
+          4360.03,
+          3.09,
+          880.3
+        ],
+        "moved": 8.24,
+        "remaining": 0.7,
+        "reached": true,
+        "maxStep": 0.22,
+        "air": 0,
+        "grounded": true
+      },
+      "entry_stair_down": {
+        "start": [
+          4360.03,
+          3.09,
+          880.3
+        ],
+        "end": [
+          4360.0,
+          -8.77,
+          904.07
+        ],
+        "moved": 23.77,
+        "remaining": 0.93,
+        "reached": true,
+        "maxStep": 1.73,
+        "air": 0,
+        "grounded": true
+      },
+      "entry_stair_low": {
+        "start": [
+          4360.0,
+          -8.77,
+          904.07
+        ],
+        "end": [
+          4360.0,
+          -22.31,
+          929.12
+        ],
+        "moved": 25.05,
+        "remaining": 0.88,
+        "reached": true,
+        "maxStep": 1.82,
+        "air": 0,
+        "grounded": true
+      }
+    },
+    "terrain_voxels": {
+      "town": {
+        "min": [
+          3992,
+          -8,
+          792
+        ],
+        "max": [
+          4008,
+          8,
+          808
+        ],
+        "resolution": 4,
+        "solid": 0,
+        "total": 64
+      },
+      "mine": {
+        "min": [
+          4352,
+          -18,
+          892
+        ],
+        "max": [
+          4368,
+          -2,
+          908
+        ],
+        "resolution": 4,
+        "solid": 0,
+        "total": 64
+      },
+      "note": "workspace.Terrain exists; walkable ground is part geometry; HG_HoleGrid runtime 744 tier floor parts not saved geometry"
+    },
+    "cast": {
+      "cast_heads": 4,
+      "window_seconds": 1.81,
+      "heads": [
+        {
+          "model": "Bram Oakes",
+          "pos": [
+            4128,
+            6.9,
+            748
+          ],
+          "start_yaw": -6.97516932665638,
+          "end_yaw": 1.3372598991517592,
+          "changes": 12
+        },
+        {
+          "model": "Tarn Ash",
+          "pos": [
+            4097,
+            6.93,
+            786
+          ],
+          "start_yaw": 173.29833267836653,
+          "end_yaw": -177.2678200579245,
+          "changes": 12
+        },
+        {
+          "model": "Mira Vell",
+          "pos": [
+            3735,
+            7.9,
+            798.5
+          ],
+          "start_yaw": -173.00609620453838,
+          "end_yaw": 179.53686354171612,
+          "changes": 12
+        },
+        {
+          "model": "Sela Rook",
+          "pos": [
+            3463,
+            19.9,
+            791
+          ],
+          "start_yaw": -173.74401618208822,
+          "end_yaw": 176.20367658523654,
+          "changes": 12
+        }
+      ],
+      "player": [
+        4131.89990234375,
+        3.075425148010254,
+        753.0
+      ],
+      "player_ground": "Workspace.HG_Town_G0.HG_Town_G2_Street.StreetFloor y 0",
+      "player_head_distance": 6.341075420379639,
+      "frame": "round-04-f05-cast-move.png"
+    },
+    "door_walks": {
+      "Archive": {
+        "start": [
+          3899.59,
+          15.94,
+          955.77
+        ],
+        "end": [
+          3896.16,
+          16.11,
+          988.02
+        ],
+        "moved": 32.43,
+        "blocker": null,
+        "frame": "round-04-f06-archive-door.png"
+      },
+      "Bank": {
+        "start": [
+          4350.37,
+          15.33,
+          913.09
+        ],
+        "end": [
+          4354.72,
+          16.03,
+          924.22
+        ],
+        "moved": 11.94,
+        "blocker": null,
+        "frame": "round-04-f07-bank-door.png"
+      },
+      "Museum": {
+        "start": [
+          3751.48,
+          15.95,
+          996.61
+        ],
+        "end": [
+          3741.74,
+          16.05,
+          1036.03
+        ],
+        "moved": 40.6,
+        "blocker": null,
+        "frame": "round-04-f08-museum-door.png"
+      },
+      "Restaurant": {
+        "start": [
+          3357.73,
+          15.95,
+          765.58
+        ],
+        "end": [
+          3342.12,
+          15.22,
+          784.05
+        ],
+        "moved": 24.18,
+        "blocker": null,
+        "frame": "round-04-f09-restaurant-door.png"
+      },
+      "Tavern_straight": {
+        "start": [
+          3412.98,
+          15.91,
+          807.83
+        ],
+        "end": [
+          3412.65,
+          15.96,
+          808.06
+        ],
+        "moved": 0.41,
+        "blocker": "Workspace.HG_Town_G0.HG_Town_G1_Terrace.BoulevardCap",
+        "blocker_dist": 0.68,
+        "fault": true,
+        "frame": "round-04-f10-tavern-door.png"
+      },
+      "Tavern_side_porch": {
+        "start": [
+          3400.53,
+          15.3,
+          796.39
+        ],
+        "end": [
+          3394.72,
+          16.0,
+          832.52
+        ],
+        "steps": 4,
+        "reached": true,
+        "ground": "Tavern_Floor top 13",
+        "maxDrop": 0.326,
+        "maxStep": 0.932,
+        "airFrames": 0,
+        "state": "Running",
+        "frame": "round-04-f12-tavern-side-entry.png"
+      }
+    },
+    "saved_readback": {
+      "signs": {
+        "Archive": {
+          "pos": [
+            3899.44,
+            27,
+            956.73
+          ],
+          "awning_gap": 0,
+          "clear_above_threshold": 10.6
+        },
+        "Bank": {
+          "pos": [
+            4344.03,
+            27,
+            896.24
+          ],
+          "awning_gap": 0,
+          "clear_above_threshold": 14.3
+        },
+        "Museum": {
+          "pos": [
+            3751.3,
+            27,
+            997.46
+          ],
+          "awning_gap": 0,
+          "clear_above_threshold": 10.6
+        }
+      },
+      "lantern": {
+        "pos": [
+          3366.26,
+          17,
+          780.16
+        ],
+        "threshold_distance": 16.03
+      },
+      "wall": {
+        "pos": [
+          3410.52,
+          16,
+          782.26
+        ],
+        "pad_local": [
+          -0.0007,
+          4.7,
+          -20.4999
+        ],
+        "threshold_distance": 30.0
+      },
+      "roofs": {
+        "Archive": {
+          "gap12": 0,
+          "gap23": 0
+        },
+        "Bank": {
+          "gap12": 0,
+          "gap23": 0
+        },
+        "CuttingHouse": {
+          "gap12": 0,
+          "gap23": 0
+        },
+        "Inn": {
+          "gap12": 0,
+          "gap23": 0
+        },
+        "Restaurant": {
+          "gap12": 0,
+          "gap23": 0
+        },
+        "Tavern": {
+          "gap12": 0,
+          "gap23": 0
+        },
+        "Forge": {
+          "gap12": 0,
+          "gap23": 0
+        }
+      },
+      "wmc": {
+        "enabled": true,
+        "bytes": 9324,
+        "bypass": true
+      }
+    }
+  },
+  "new_problems": [
+    {
+      "id": "tavern_boulevardcap",
+      "status": "open",
+      "part": "Workspace.HG_Town_G0.HG_Town_G1_Terrace.BoulevardCap",
+      "pos": [
+        3425.28,
+        13,
+        820.79
+      ],
+      "size": [
+        59,
+        6,
+        5
+      ],
+      "yaw": -35,
+      "top": 16,
+      "bottom": 10,
+      "threshold_local": {
+        "center": [
+          17.5,
+          0.6,
+          -2.15
+        ],
+        "x_range": [
+          -12,
+          47
+        ],
+        "z_range": [
+          -4.65,
+          0.35
+        ]
+      },
+      "effect": "blocks straight front threshold approach (walk moved 0.41, stopped 0.68 ahead); Tavern still enterable via side/porch route",
+      "source": "build/hg_town_g1_terrace.luau:129",
+      "reason_not_fixed": "One save budget for round 4 was already used for v751; fix needs next save (cut door gap or move cap segment).",
+      "frame": "round-04-f10-tavern-door.png"
+    },
+    {
+      "id": "roofstepped3_followon",
+      "status": "note",
+      "text": "RoofStepped3 dropped 0.5 with RoofStepped2 on 7 buildings so tier 3 stays seated on tier 2."
+    },
+    {
+      "id": "bank_threshold_height_note",
+      "status": "note",
+      "text": "Bank_Threshold top 9.2 now sits 3.1 below Bank_Floor top 13 and 3.1 below Pad top 12.3; approach from Pad passes."
+    },
+    {
+      "id": "promenade_crossing_drop_note",
+      "status": "note",
+      "text": "PromenadeRamp crossing stair descent had max 0.12 s sample drop 5.83; reached east end Running/grounded; intended stair cut, note for rounds 7/8."
+    },
+    {
+      "id": "left_as_instructed",
+      "status": "open_polish",
+      "text": "Archive and Restaurant interiors remain empty for polish rounds; CaptainHall RESTRICTED and Auction CLOSED signs left untouched as intended until Pyro 71 says otherwise."
+    }
+  ],
+  "parked_untouched": [
+    "chibis",
+    "card art",
+    "mine interior (including known mine floor drop near seams)",
+    "crouch",
+    "prone",
+    "movement upgrade",
+    "all 13 Boofy read-only files"
+  ],
+  "captures": [
+    "round-04-f01-spawn.png (237859 bytes)",
+    "round-04-f05-cast-move.png (289207 bytes)",
+    "round-04-f06-archive-door.png (254360 bytes)",
+    "round-04-f07-bank-door.png (195109 bytes)",
+    "round-04-f08-museum-door.png (254980 bytes)",
+    "round-04-f09-restaurant-door.png (278047 bytes)",
+    "round-04-f10-tavern-door.png (254421 bytes)",
+    "round-04-f02-town-terrace.png (205647 bytes)",
+    "round-04-f03-mine-mouth.png (204256 bytes)",
+    "round-04-f04-mine-inside.png (220172 bytes)",
+    "round-04-f11-promenade-stairs.png (211779 bytes)",
+    "round-04-f12-tavern-side-entry.png (220583 bytes)"
+  ],
+  "capture_note": "Real screen_capture PNGs are on the owner PC at C:\\\\Users\\\\Owner\\\\Desktop\\\\HiddenGems-Planning\\\\captures\\\\map-audit-r6-close\\\\round-04\\\\ only, not in origin because there is no binary bridge; no fake frames.",
+  "checks": {
+    "focused": "scripts.test.test_round12_audit scripts.test.test_round11_audit",
+    "gate": [
+      "maintain.py --check --tests 1774",
+      "day_page.py --check",
+      "queue_check.py",
+      "tools/truth_check.py"
+    ],
+    "log": "captures/map-audit-r6-close/round-04/checks.log"
+  },
+  "owner": "Boofy + us (geometry place edits and owned WorldMotionClient source)",
+  "read_only_files_touched": false
+}

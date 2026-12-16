@@ -1,0 +1,40 @@
+Round 4 checks (BETA place 102583151469622, base 0b2ba2f, saved v751)
+- Focused existing WorldMotion/round 11-12 audit tests (python -m unittest scripts.test.test_round12_audit scripts.test.test_round11_audit -v):
+test_world_motion_client_leaves_creature_heads_to_creature_idle (scripts.test.test_round12_audit.Round12Audit.test_world_motion_client_leaves_creature_heads_to_creature_idle) ... ok
+test_world_motion_client_skips_its_own_fx_and_plant_models (scripts.test.test_round12_audit.Round12Audit.test_world_motion_client_skips_its_own_fx_and_plant_models) ... ok
+test_world_motion_keeps_plant_ownership (scripts.test.test_round12_audit.Round12Audit.test_world_motion_keeps_plant_ownership) ... ok
+test_creature_idle_has_no_timed_full_rescan (scripts.test.test_round11_audit.Round11Audit.test_creature_idle_has_no_timed_full_rescan) ... ok
+test_world_motion_client_single_scan_and_incremental_parts (scripts.test.test_round11_audit.Round11Audit.test_world_motion_client_single_scan_and_incremental_parts) ... ok
+test_world_motion_does_not_rescan_on_movement (scripts.test.test_round11_audit.Round11Audit.test_world_motion_does_not_rescan_on_movement) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.006s
+
+OK
+focused_exit=0
+- Source ack and count mirror (python scripts/maintain.py --write --tests 1774 --ack-source):
+acknowledged source b1fbe55bbcca
+mirrored 1774 tests
+maintain: 1774 tests; progress feed, docs and links are consistent
+ack_write_exit=0
+- Count mirror write (python scripts/maintain.py --write --tests 1774):
+mirrored 1774 tests
+maintain: 1774 tests; progress feed, docs and links are consistent
+write_exit=0
+- Gate maintain (python scripts/maintain.py --check --tests 1774):
+maintain: 1774 tests; progress feed, docs and links are consistent
+maintain_exit=0
+- Gate day_page (python scripts/day_page.py --check):
+DAY PAGE OK - every place row matches its newest SAVE ACK
+day_page_exit=0
+- Gate queue_check (python scripts/queue_check.py):
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+queue_exit=0
+- Gate truth_check (python tools/truth_check.py):
+truth: 13 names on the place side, 142 scripts in the repo
+drift: 0 name(s) the place has that the repo does not
+place-only, recorded: 7
+missing: 0 script(s) the repo has that the place list does not
+TRUTH OK
+truth_exit=0

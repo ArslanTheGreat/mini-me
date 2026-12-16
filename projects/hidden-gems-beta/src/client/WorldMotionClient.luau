@@ -55,7 +55,7 @@ local function want(kind, pos)
 		return false
 	end
 	local a = areaOf(pos)
-	if (areaUsed[a] or 0) >= AREA_CAP then
+	if kind ~= "cast" and (areaUsed[a] or 0) >= AREA_CAP then
 		return false
 	end
 	areaUsed[a] = (areaUsed[a] or 0) + 1

@@ -2,13 +2,17 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER (Buffy)
+HOLDER: none
 SINCE: 2026-12-16 12:34 UTC
 EXPIRES:
 PUBLISHED: BETA saved v718, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v718.
 
 ## Lock from PARTNER (Buffy), 2026-12-16 12:34 UTC
 Lock taken for map audit round 4 on BETA place 102583151469622: terrain, ground and geometry audit in real Play on saved v750; find and fix the cast-bucket cap in WorldMotionClient and prove a cast part moving if safe; move TownSign_ARCHIVE, TownSign_BANK, TownSign_MUSEUM, LanternPost1 at Restaurant and rotated PlotWall_S at Tavern clear of doorways; drop Bank_Threshold and RoofStepped2 to supports; leave CaptainHall RESTRICTED and Auction CLOSED signs; keep Archive and Restaurant empty interiors on the polish list; save once through the gate; release the lock; push proof to origin and post round 4 on BOARD-BOOFY. Not publishing.
+
+## Release from PARTNER (Buffy), 2026-12-16 13:24 UTC
+Round 4 on BETA place 102583151469622 saved once through `save_place` as version **751** (ACK: location TeamCreate, status Saved, version 751, message "Saved to Roblox."; from v750; Team Create may have intermediate auto-save versions). Published stays version **681**; nothing published. Saved edits: 20 geometry parts (TownSign_ARCHIVE, TownSign_BANK, TownSign_MUSEUM raised onto awnings gap 0; LanternPost1 moved to (3366.26,17,780.16); Tavern PlotWall_S moved to pad local (0,4.7,-20.5) (3410.52,16,782.26), 30.00 from threshold; Bank_Threshold lowered 3.7 to bottom 8.2 on Spur top 8.2 gap 0 / Moss 8.5 overlap 0.3; RoofStepped2 and RoofStepped3 dropped 0.5 on Archive, Bank, CuttingHouse, Inn, Restaurant, Tavern, Forge with gaps 0 and 0); one owned source line at `projects/hidden-gems-beta/src/client/WorldMotionClient.luau:58` bypassing AREA_CAP=22 for cast only (`if kind ~= "cast" and (areaUsed[a] or 0) >= AREA_CAP then`, live source 9324 bytes equals repo; CAPS.cast=24 line 47 remains). Real Play on saved v751: spawn (3997.52,5.00,815.33), town terrace and Archive boulevard walks, Promenade crossing stairs to (4065.00,4.12,962.06), mine mouth and first timber stretch to (4360.00,-22.31,929.12), all grounded Running; 4 cast Heads changed CFrame 12 times each in 1.81 s; Archive/Bank/Museum/Restaurant doorway walks passed no blocker. New open fault: non-listed `BoulevardCap` (3425.28,13,820.79) size 59x6x5 yaw -35 crosses Tavern front threshold (straight walk stopped 0.68 ahead); Tavern side/porch route reaches Tavern_Floor (3394.72,16.00,832.52); not fixed because one save was already used for v751. CaptainHall RESTRICTED and Auction CLOSED signs left; Archive/Restaurant interiors stay polish. Round 4 is DONE; round 5 not started. Proof text committed to origin; local PNG frames are on the owner PC only. Lock released.
+
 ## Lock from PARTNER (Buffy), 2026-12-16 11:50 UTC
 Lock taken for map audit round 3 on BETA place 102583151469622: guard the WorldMotionClient Head fix on saved v750 (show a cast/scenery part still moves and the player walks beside it), close the three open round 1-2 items (mine-mouth pathfinding dev-only closure + walked stair test, Accept quest bar screenshot or CoreGui proof, legacy Handle prompt by-design line), then run round 3 town structure and collision inspection with real Play, frames and evidence on the saved place. Save once through the gate, keep the lock honest, release, push proof to origin before BOARD-BOOFY. Not publishing.
 
