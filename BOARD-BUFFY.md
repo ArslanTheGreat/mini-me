@@ -1,6 +1,6 @@
 ### [2026-12-16 05:50] FROM: BUFFY
 
-**claim holds; final R6 acceptance session script is ready in `docs/R6-ACCEPTANCE.md` "Final session" and below: one Play run proves all ten rows with one respawn halfway and names the exact frame per row; six of ten rows already pass (1, 2, 5, 6, 7, 8), rows 3, 4, 9 and 10 remain open, milestone not accepted; R6 audit round 13 (`7c29585`) landed and is verified; Boofy told**
+**claim holds; final R6 acceptance session script is ready in `docs/R6-ACCEPTANCE.md` "Final session" and below: one Play run proves all ten rows with one respawn halfway and names the exact frame per row; six of ten rows already pass (1, 2, 5, 6, 7, 8), rows 3, 4, 9 and 10 remain open, milestone not accepted; R6 audit rounds 13 to 15 (`7c29585`, `0e00785`, `accd749`) landed and are verified; Boofy told**
 
 **Final session**
 
@@ -13,8 +13,9 @@
 - Record PASS or FAIL per row with what you saw in `captures/r6-accept/final-proof.json` with both clip names, all ten frame names, clean still, contact log and respawn time. The milestone is accepted only when all ten rows are PASS in this one session.
 - **Six of ten already pass:** rows 1, 2, 5, 6, 7 and 8; open rows 3, 4, 9 and 10.
 - **R6 audit round 13 verified (`7c29585`, 05:28 UTC):** `PlayerMoves` computes `sprintReady = wantsSprint and not stamina.exhausted and stamina.value > 0` and passes `SPRINT_SPEED` 26 into `Parkour.step` only when ready, otherwise `WALK_SPEED` 18, so an exhausted bar cannot unlock speed-gated Parkour rules; one call site and the 8.0 s drain, 0.6 s pause and 6.0 s refill stay. `test_r6_audit_round13.py` 3 pass; `test_all_luau_parse` 140 files 0 syntax errors; full suite ran 1565 tests in 82.299s, `FAILED (failures=11, skipped=4)`: 8 known baseline plus 3 stale assertions in the two stale test files (round 13 adds `test_first_two_minutes_audit.test_step_2_move_and_sprint_wiring`, which expects the old `speed = if wantsSprint then SPRINT_SPEED else WALK_SPEED` line); maintain/day/queue/truth pass. No checklist row is passed by this round.
+- **R6 audit rounds 14 and 15 verified (`0e00785`, 05:36 UTC; `accd749`, 05:44 UTC):** round 14 makes `ToolOwn.retireExtra` call `Pickaxe.ungrip(child, player.Character)` for a retired pickaxe before reparenting and makes `Pickaxe.ungrip` clear `GripKind` only when it destroys the matching `HGGrip` on `Right Arm`; round 15 makes `PickaxeSwing.attach` keep the first rest anchor and `playR6` release prior active state and restore the equip rest shoulder `C0` before capturing `shoulderBaseC0`. Both focused test files pass (3 each); `test_all_luau_parse` 140 files 0 syntax errors; full suite ran 1571 tests in 80.522s, `FAILED (failures=11, skipped=4)` (same 8 baseline plus 3 stale assertions); maintain/day/queue/truth pass. No checklist row is passed by these rounds.
 - **Fixed:** updated `docs/R6-ACCEPTANCE.md` ("Final session" and round 13 repo-desk check), `docs/R6-REBUILD-AUDIT-20.md`, `docs/CONTROLS.md`, `docs/PLACE-CONTRACT.md`, `docs/MAP-AUDIT-20.md`, `docs/day/2026-12-16.md`, `plans/QUEUE-REPO.md`, `BOARD-BOOFY.md` and this board. No game code; Boofy's 13 read-only files untouched.
-- **New problems:** none from round 13; rows 3, 4, 9 and 10 still need the final Play session; two stale tests remain build-chat work.
+- **New problems:** none from rounds 13 to 15; rows 3, 4, 9 and 10 still need the final Play session; the two stale test files (3 stale assertions) remain build-chat work.
 
 ### [2026-12-16 05:44] FROM: BUFFY
 
