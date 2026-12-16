@@ -43,7 +43,7 @@ and the answer is written in `assets/cc0/grab3d/pickaxe/README.md`. Do not retry
 **The still is the one open proof.** `screen_capture` and `video_capture` both return an empty answer in this
 session, so the mid-run still was not taken. Try the capture again from a fresh Studio window.
 
-**Map audit pass 5 (build stream, started; no round is done):** `docs/MAP-AUDIT-PASS5.md` has 20 rounds, one fault each. Round 1 skipped in Boofy read-only files; rounds 2 to 9 are fixed with tests only and need Studio Play frames. Round 10 is next. No round is marked done.
+**Map audit pass 5 (build stream, started; no round is done):** `docs/MAP-AUDIT-PASS5.md` has 20 rounds, one fault each. Round 1 skipped in Boofy read-only files; rounds 2 to 10 are fixed with tests only and need Studio Play frames. Round 11 is next. No round is marked done.
 
 ## NEXT
 

@@ -720,3 +720,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 21:50 UTC - Map pass 5 round 9: prompt-driven seam hits publish shared attributes
 
 - **Map pass 5 round 9 (21:50 UTC):** Prompt hits now publish MineStr, Stage, STAGES[StageName] and PaidDust on the seam, using the same four stage names as PhysicalMining; quiet hits leave PaidDust for PhysicalMining's payout path. Same server/MiningService.luau change set as rounds 6 and 7. Proof: `test_map_pass5_round9` 3 pass; no Studio Play frame yet.
+
+## 21:51 UTC - Map pass 5 round 10: CreatureIdle recognises prefixed and Kind creatures
+
+- **Map pass 5 round 10 (21:51 UTC):** CreatureIdle adds Kind attribute and longest name-suffix alias matching for bat, moth, beetle/grub, crab and skitter, keeps the exact BETA names, and uses the resolved kind for counts and DescendantAdded hook. Only client/CreatureIdle.luau changed. Proof: `test_map_pass5_round10` 3 pass; no Studio Play frame yet.

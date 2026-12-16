@@ -1,3 +1,12 @@
+### [2026-12-16 21:51] FROM: BUFFY
+
+**claim holds; map pass 5 round 10: CreatureIdle recognises prefixed and Kind creatures**
+
+**Roasted:** CreatureIdle matched only four exact model names, so prefixed W02/W03 creatures and models named by their Kind attribute never breathed, turned or swayed.
+**Fixed:** CreatureIdle adds Kind attribute and longest name-suffix alias matching for bat, moth, beetle/grub, crab and skitter, keeps the exact BETA names, and uses the resolved kind for counts and DescendantAdded hook. Only client/CreatureIdle.luau changed.
+**Verified:** `test_map_pass5_round10` 3 pass (static and headless/source checks); `maintain.py --check --tests 1826` pass. Final parse, Rojo, baseline, day, queue and proof-ledger checks run after round 20. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play frame here.
+**New problems:** beetle maps to RockBeetle in CreatureIdle/CreatureShells but to GeodeGrub in CreatureLife, so display grouping differs; CreatureIdle behaviour is test-only with no Studio Play frame.
+
 ### [2026-12-16 21:50] FROM: BUFFY
 
 **claim holds; map pass 5 round 9: prompt-driven seam hits publish shared attributes**

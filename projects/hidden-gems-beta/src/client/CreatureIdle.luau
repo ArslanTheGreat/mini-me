@@ -7,6 +7,39 @@ local RunService = game:GetService("RunService")
 
 local TICK = 0.12
 
+-- Pass 5 round 10: find a creature by its Kind attribute or by a suffix of its name, so prefixed
+-- W02/W03 models (HG_Creature_W02_02_moth) and Kind models (Kind = "crab") idle like BETA's four.
+local KIND_ALIASES = {
+	bat = "CaveBat", cavebat = "CaveBat",
+	moth = "GlowMoth", glowmoth = "GlowMoth", lanternmoth = "GlowMoth",
+	beetle = "RockBeetle", rockbeetle = "RockBeetle", grub = "GeodeGrub", geodegrub = "GeodeGrub",
+	crab = "CaveCrab", cavecrab = "CaveCrab", crystalcrab = "CaveCrab",
+	skitter = "SandSkitter", sandskitter = "SandSkitter",
+}
+local function slug(text): string
+	return string.gsub(string.lower(tostring(text)), "[%s_%-]", "")
+end
+local function creatureKind(model): string?
+	local attr = model:GetAttribute("Kind")
+	if type(attr) == "string" then
+		local found = KIND_ALIASES[slug(attr)]
+		if found then
+			return found
+		end
+	end
+	local name = slug(model.Name)
+	if KIND_ALIASES[name] then
+		return KIND_ALIASES[name]
+	end
+	local best, longest = nil, 0
+	for alias, kind in pairs(KIND_ALIASES) do
+		if #alias > longest and string.sub(name, -#alias) == alias then
+			best, longest = kind, #alias
+		end
+	end
+	return best
+end
+
 local list = {}
 local function add(model, name, part, kind, speed, amp)
 	if part and part.Anchored then
@@ -16,27 +49,27 @@ end
 
 local function collect()
 	list = {}
-	local wanted = { CaveBat = 2, GlowMoth = 3, RockBeetle = 1 }
-	local seen = {}
 	for _, m in ipairs(workspace:GetDescendants()) do
-		if m:IsA("Model") and wanted[m.Name] then
-			seen[m.Name] = (seen[m.Name] or 0) + 1
-			local body = pcall(function() return m:FindFirstChild("Body") or m:FindFirstChild("Torso") end) and (m:FindFirstChild("Body") or m:FindFirstChild("Torso")) or pcall(function() return m:FindFirstChild("Shell") or m:FindFirstChild("Torso") end) and (m:FindFirstChild("Shell") or m:FindFirstChild("Torso")) or m.PrimaryPart
-			-- breathing: a small scale on the torso
-			if body then
-				table.insert(list, { model = m, name = m.Name, part = body, base = body.CFrame, baseSize = body.Size, kind = "breathe", speed = 0.8, amp = 0.03, phase = math.random() * 6 })
-			end
-			-- head or crest turn
-			for _, d in ipairs(m:GetDescendants()) do
-				if d:IsA("Motor6D") and d.Name == "HeadTurn" then
-					table.insert(list, { model = m, name = m.Name, joint = d, base = d.Transform, kind = "neckt", speed = 0.35, amp = math.rad(14), phase = math.random() * 6 })
-					break
+		if m:IsA("Model") and m.Name ~= "Mundane_Lion" then
+			local kind = creatureKind(m)
+			if kind then
+				local body = pcall(function() return m:FindFirstChild("Body") or m:FindFirstChild("Torso") end) and (m:FindFirstChild("Body") or m:FindFirstChild("Torso")) or pcall(function() return m:FindFirstChild("Shell") or m:FindFirstChild("Torso") end) and (m:FindFirstChild("Shell") or m:FindFirstChild("Torso")) or m.PrimaryPart
+				-- breathing: a small scale on the torso
+				if body then
+					table.insert(list, { model = m, name = kind, part = body, base = body.CFrame, baseSize = body.Size, kind = "breathe", speed = 0.8, amp = 0.03, phase = math.random() * 6 })
 				end
-			end
-			-- tail, wing or leg sway
-			local sway = pcall(function() return m:FindFirstChild("Wing") or m:FindFirstChild("Torso") end) and (m:FindFirstChild("Wing") or m:FindFirstChild("Torso")) or pcall(function() return m:FindFirstChild("Antenna") or m:FindFirstChild("Torso") end) and (m:FindFirstChild("Antenna") or m:FindFirstChild("Torso")) or pcall(function() return m:FindFirstChild("Leg") or m:FindFirstChild("Torso") end) and (m:FindFirstChild("Leg") or m:FindFirstChild("Torso"))
-			if sway then
-				add(m, m.Name, sway, "sway", 1.1, math.rad(16))
+				-- head or crest turn
+				for _, d in ipairs(m:GetDescendants()) do
+					if d:IsA("Motor6D") and d.Name == "HeadTurn" then
+						table.insert(list, { model = m, name = kind, joint = d, base = d.Transform, kind = "neckt", speed = 0.35, amp = math.rad(14), phase = math.random() * 6 })
+						break
+					end
+				end
+				-- tail, wing or leg sway
+				local sway = pcall(function() return m:FindFirstChild("Wing") or m:FindFirstChild("Torso") end) and (m:FindFirstChild("Wing") or m:FindFirstChild("Torso")) or pcall(function() return m:FindFirstChild("Antenna") or m:FindFirstChild("Torso") end) and (m:FindFirstChild("Antenna") or m:FindFirstChild("Torso")) or pcall(function() return m:FindFirstChild("Leg") or m:FindFirstChild("Torso") end) and (m:FindFirstChild("Leg") or m:FindFirstChild("Torso"))
+				if sway then
+					add(m, kind, sway, "sway", 1.1, math.rad(16))
+				end
 			end
 		end
 	end
@@ -55,11 +88,15 @@ local function collect()
 		end
 		add(lion, lion.Name, pcall(function() return lion:FindFirstChild("RightUpperArm") or lion:FindFirstChild("Torso") end) and (lion:FindFirstChild("RightUpperArm") or lion:FindFirstChild("Torso")), "sway", 0.9, math.rad(10))
 	end
-	local groups = { CaveBat = 0, GlowMoth = 0, RockBeetle = 0, Mundane_Lion = 0 }
+	local names = { "CaveBat", "GlowMoth", "RockBeetle", "CaveCrab", "SandSkitter", "GeodeGrub", "Mundane_Lion" }
+	local groups = {}
+	for _, name in ipairs(names) do
+		groups[name] = 0
+	end
 	for _, c in ipairs(list) do
 		groups[c.name] = (groups[c.name] or 0) + 1
 	end
-	for _, name in ipairs({ "CaveBat", "GlowMoth", "RockBeetle", "Mundane_Lion" }) do
+	for _, name in ipairs(names) do
 		print(string.format("[Creatures] %s in %s: %s", name, "VillageCavern", groups[name] and (groups[name] .. " motions") or "none"))
 	end
 	local kinds = {}
@@ -67,12 +104,20 @@ local function collect()
 		kinds[c.name] = kinds[c.name] or {}
 		table.insert(kinds[c.name], c.kind)
 	end
-	for _, name in ipairs({ "CaveBat", "GlowMoth", "RockBeetle", "Mundane_Lion" }) do
+	for _, name in ipairs(names) do
 		if kinds[name] then
 			print(string.format("[Creatures] %s: %s", name, table.concat(kinds[name], ", ")))
 		end
 	end
-	print(string.format("[Creatures] idle motions: %d on %d models", #list, 7))
+	local modelCount = 0
+	local modelSet = {}
+	for _, c in ipairs(list) do
+		if not modelSet[c.model] then
+			modelSet[c.model] = true
+			modelCount += 1
+		end
+	end
+	print(string.format("[Creatures] idle motions: %d on %d models", #list, modelCount))
 end
 
 local acc = 0
@@ -105,7 +150,6 @@ end)
 -- Pass 169: collect once at startup, then only when a wanted creature model arrives. The old 8 s full
 -- rescan walked all workspace descendants over and over for no change.
 local pendingCollect = false
-local wantedModels = { CaveBat = true, GlowMoth = true, RockBeetle = true, Mundane_Lion = true }
 local function recollectSoon()
 	if pendingCollect then
 		return
@@ -118,7 +162,7 @@ local function recollectSoon()
 	end)
 end
 workspace.DescendantAdded:Connect(function(d)
-	if d:IsA("Model") and wantedModels[d.Name] then
+	if d:IsA("Model") and (d.Name == "Mundane_Lion" or creatureKind(d)) then
 		recollectSoon()
 	end
 end)

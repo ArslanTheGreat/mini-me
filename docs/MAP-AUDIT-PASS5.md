@@ -1,6 +1,6 @@
 # MAP-AUDIT-20 pass 5 plan (2026-12-16)
 
-**Status: STARTED; NO ROUND IS DONE.** Round 1 skipped in Boofy read-only files; rounds 2 to 9 fixed with tests only and wait on Studio Play frames; rounds 10 to 20 are `PLANNED`.
+**Status: STARTED; NO ROUND IS DONE.** Round 1 skipped in Boofy read-only files; rounds 2 to 10 fixed with tests only and wait on Studio Play frames; rounds 11 to 20 are `PLANNED`.
 
 Rounds 1 to 5 are the five worst faults named in the pass 4 close-out (`docs/MAP-AUDIT-PASS4.md`) in its order, including pass 4 round 4 (`GirlCardsClient` fast taps, kept open). Rounds 6 to 20 were found by reading the beta source in areas pass 4 did not cover: mine seam reads and regrow states, creature behaviour, portal doors on W02 and W03, bag sell when full, the shop buy path with both currencies, the guide's later steps, and 320 px phone dead-ends. Each round names one fault only.
 
@@ -44,3 +44,4 @@ Rounds 1 to 5 are the five worst faults named in the pass 4 close-out (`docs/MAP
 | 7 | FIXED test-only: Removed per-player s.hits counting. Prompt and quiet hits both advance and read the shared MineStr attribute on the seam, break when it reaches Hits, set respawnAt and Spent, and quiet hits skip the second hit-interval drop because PhysicalMining already checked its swing interval. Same server/MiningService.luau change set as round 6. | `test_map_pass5_round7` 3 pass; no Studio Play frame. |
 | 8 | FIXED test-only: Seams.luau adds seamBox measured only from the seam's BaseParts, excluding any part under Cracks, and Seams.all uses it; same rule as PhysicalMining.seamBox. Only shared/Seams.luau changed. | `test_map_pass5_round8` 3 pass; no Studio Play frame. |
 | 9 | FIXED test-only: Prompt hits now publish MineStr, Stage, STAGES[StageName] and PaidDust on the seam, using the same four stage names as PhysicalMining; quiet hits leave PaidDust for PhysicalMining's payout path. Same server/MiningService.luau change set as rounds 6 and 7. | `test_map_pass5_round9` 3 pass; no Studio Play frame. |
+| 10 | FIXED test-only: CreatureIdle adds Kind attribute and longest name-suffix alias matching for bat, moth, beetle/grub, crab and skitter, keeps the exact BETA names, and uses the resolved kind for counts and DescendantAdded hook. Only client/CreatureIdle.luau changed. | `test_map_pass5_round10` 3 pass; no Studio Play frame. |
