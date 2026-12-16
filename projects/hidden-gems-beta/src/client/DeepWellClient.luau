@@ -357,6 +357,12 @@ local state = { dust = 0, cost = 50, pityA = 0, pityS = 0, collection = {} }
 local shownDust = 0
 local revealToken = 0
 
+local function hideReveal()
+	revealToken += 1
+	reveal.Visible = false
+	flash.Visible = false
+end
+
 local function tickDust(from, to)
 	local n = 0
 	task.spawn(function()
@@ -417,6 +423,7 @@ end)
 -- Pass 3 round 19: one paid pull at a time. A fast second tap waits for the first answer instead of
 -- sending a second paid InvokeServer and spending Shards twice while the first reveal is still in flight.
 local pulling = false
+local summary
 
 local function beginPull(): boolean
 	if pulling then
@@ -425,6 +432,11 @@ local function beginPull(): boolean
 	pulling = true
 	pull1.Text = "..."
 	pull10.Text = "..."
+	-- Pass 4 round 15: a new pull closes any old overlay before the next result opens.
+	if summary then
+		summary.Visible = false
+	end
+	hideReveal()
 	return true
 end
 
@@ -475,8 +487,10 @@ pull1.Activated:Connect(function()
 		lineLabel.Text = result.girl.line
 		skipLabel.Text = string.format("rank %s   |   pity %d/40   |   %d/200   |   click to skip", result.rank, result.pityAfter.A, result.pityAfter.S)
 
-		reveal.Visible = true
-		flash.Visible = true
+					summary.Visible = false
+			hideReveal()
+			reveal.Visible = true
+			flash.Visible = true
 		flash.BackgroundTransparency = 0.05
 		TweenService:Create(flash, TweenInfo.new(0.45), { BackgroundTransparency = 1 }):Play()
 		card.Position = UDim2.fromScale(0.5, 0.62)
@@ -494,9 +508,7 @@ pull1.Activated:Connect(function()
 end)
 
 reveal.Activated:Connect(function()
-	revealToken += 1
-	reveal.Visible = false
-	flash.Visible = false
+	hideReveal()
 end)
 
 player:GetAttributeChangedSignal("DW_Shards"):Connect(function()
@@ -511,7 +523,7 @@ end)
 
 
 -- PULL x10: ten rolls in one server call, then a ten-card summary
-local summary = Instance.new("TextButton")
+summary = Instance.new("TextButton")
 summary.Name = "Bulk"
 summary.Size = UDim2.fromScale(1, 1)
 summary.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
@@ -570,8 +582,9 @@ pull10.Activated:Connect(function()
 		table.insert(lines, "")
 		table.insert(lines, string.format("cost 450   Shards %d   pity %d/40   %d/200", result.dust, result.pityAfter.A, result.pityAfter.S))
 		table.insert(lines, "best rank " .. best)
-		summaryBody.Text = table.concat(lines, "\n")
-		summary.Visible = true
+					summaryBody.Text = table.concat(lines, "\n")
+			hideReveal()
+			summary.Visible = true
 		stroke(summaryCard, 4, RANK_COLORS[best] or RANK_COLORS.C)
 		local okState, fresh = pcall(function()
 			return getState:InvokeServer()

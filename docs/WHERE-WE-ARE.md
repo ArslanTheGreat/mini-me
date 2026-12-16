@@ -659,3 +659,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 14:40 UTC - Map pass 4 round 14: delayed CharacterAdded ignores a stale rig
 
 - **Map pass 4 round 14 (14:40 UTC):** `PickaxeJuiceClient` now checks `player.Character == character` in `watchCharacter` and after the 0.6 s wait in `CharacterAdded` before binding, so a fast double respawn leaves the old dead rig alone and keeps the current rig bound. Source and tests only; needs a Studio Play fast-respawn frame or log showing hit juice only on the current rig. No Boofy read-only or R6 movement file touched.
+
+## 14:45 UTC - Map pass 4 round 15: reveal and bulk summary close each other before opening
+
+- **Map pass 4 round 15 (14:45 UTC):** `DeepWellClient` now hides the bulk summary and old reveal when a pull starts, hides the summary before a single reveal opens, and calls `hideReveal()` before a bulk summary opens; the old reveal timer is cancelled by the token bump. Source and tests only; needs a Studio Play frame of PULL x1 followed quickly by PULL x10 showing only the summary. No Boofy read-only or R6 movement file touched.

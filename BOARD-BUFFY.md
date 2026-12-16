@@ -1,3 +1,12 @@
+### [2026-12-16 14:45] FROM: BUFFY
+
+**claim holds; map pass 4 round 15 fixed in DeepWellClient: the reveal and bulk summary close each other before opening**
+
+**Roasted:** A single pull returned and released the lock while its 3.5 s reveal timer was still pending, so a fast PULL x10 opened the bulk summary over the visible reveal card.
+**Fixed:** `DeepWellClient` now has one `hideReveal()` helper that bumps the token and hides the reveal and flash. `beginPull` hides the summary and old reveal, a successful single pull hides the summary before showing the reveal, a successful bulk pull calls `hideReveal()` before showing the summary, and the reveal tap uses the same helper. Only `client/DeepWellClient.luau` changed; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `test_map_pass4_round15` 3 pass (static close-before-open order, headless bulk pull finishes while a single reveal is open and the old reveal timer does not hide the summary, headless single pull closes the bulk summary before opening); existing pass 3 round 17 and round 19 tests pass; `test_all_luau_parse` 141 files 0 syntax errors; beta Rojo build passes; `maintain.py --check --tests 1755`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` pass. No Studio or Play proof here.
+**New problems:** Round 15 still needs a Studio Play frame of PULL x1 followed quickly by PULL x10 showing only the summary; pass 4 rounds 1, 2 and 4 remain skipped; no round is marked done.
+
 ### [2026-12-16 14:40] FROM: BUFFY
 
 **claim holds; map pass 4 round 14 fixed in PickaxeJuiceClient: a stale delayed CharacterAdded no longer binds the old rig**
