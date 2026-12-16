@@ -27,10 +27,10 @@ jobs:
           done
           echo "" >> "$LOG"
           echo "END OF CHECK RUN" >> "$LOG"
-          wc -l "$LOG"
+          cat "$LOG"
           git config user.name 'Buffy'
           git config user.email 'buff@freebuff.local'
-          git add "$LOG"
+          git add -f "$LOG"
           if ! git diff --cached --quiet; then
             git commit -m 'Map audit R6 close round 1: record real check output'
             git pull --rebase origin main
