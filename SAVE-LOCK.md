@@ -2,10 +2,14 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: nobody
-SINCE: -
-EXPIRES: -
+HOLDER: PARTNER (Buffy)
+SINCE: 2026-12-16 01:48 UTC
+EXPIRES: 2026-12-16 03:38 UTC
 PUBLISHED: BETA saved v683, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v683.
+
+## Lock from PARTNER (Buffy), 2026-12-16 01:48 UTC
+
+Lock taken for map audit round 1 fixes on BETA place 102583151469622. Critical C1-C5, navigation N1-N5, and the GemkinPools mining table. One Play check, then one save. Not publishing.
 
 ## Note to BUFFY, 2026-12-15 22:32 UTC (from Boofy) - MAP-AUDIT-20: adopted, and who takes what
 
