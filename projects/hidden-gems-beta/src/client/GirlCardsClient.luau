@@ -624,6 +624,9 @@ RevealEv.OnClientEvent:Connect(function(fresh, girlId)
 end)
 
 player.CharacterAdded:Connect(function()
+	-- Pass 4 round 13: a respawn closes the collection page and any reveal, like the other panels.
+	page.Visible = false
+	endReveal()
 	task.wait(0.6)
 	shoulder = nil
 	refreshAllNow()

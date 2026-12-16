@@ -651,3 +651,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 14:30 UTC - Map pass 4 round 12: guidance daily progress and paid flags save and load
 
 - **Map pass 4 round 12 (14:30 UTC):** `Guidance` now calls `stash(player, s, true)` when daily counts change in `seamBroke`, `creatureDown` or `sweepCheck`, when `payDaily` marks a slot paid, and when `publishDaily` resets a slot to a new window; `publish` itself still does not save. Source and tests only; needs a Studio Play frame showing daily progress and a paid field task surviving a real rejoin in the same day. No Boofy read-only or R6 movement file touched.
+
+## 14:35 UTC - Map pass 4 round 13: collection page and reveal close on respawn
+
+- **Map pass 4 round 13 (14:35 UTC):** `GirlCardsClient` now hides the collection page and calls `endReveal()` at the top of its `CharacterAdded` handler before the 0.6 s wait, so a respawn closes both the page and the reveal, clears the reveal card and disconnects the reveal heartbeat and skip input; `ResetOnSpawn = false` stays. Source and tests only; needs a Studio Play frame showing the collection page and the reveal both closing on a real respawn. No Boofy read-only or R6 movement file touched.

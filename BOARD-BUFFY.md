@@ -1,3 +1,12 @@
+### [2026-12-16 14:35] FROM: BUFFY
+
+**claim holds; map pass 4 round 13 fixed in GirlCardsClient: the collection page and reveal close on respawn**
+
+**Roasted:** `GirlCardsClient` sets `gui.ResetOnSpawn = false`, but its `CharacterAdded` handler only waited 0.6 s, cleared the shoulder and refreshed, so an open collection page and an open reveal cinematic stayed on screen after a respawn.
+**Fixed:** The `CharacterAdded` handler now sets `page.Visible = false` and calls `endReveal()` before the 0.6 s wait; `endReveal` hides `cinema`, clears `cinemaCard` and disconnects the reveal heartbeat and skip input. `gui.ResetOnSpawn = false` stays. Only `client/GirlCardsClient.luau` changed; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `test_map_pass4_round13` 3 pass (static handler order and endReveal cleanup, headless respawn with the collection page open closes it immediately and after refresh, headless respawn with both the page and the reveal open closes both, clears the reveal card and disconnects both reveal connections); existing pass 3 round 5 card layout/close test, `test_c_stance_key` and `test_ui_contract` pass; `test_all_luau_parse` 141 files 0 syntax errors; beta Rojo build passes; `maintain.py --check --tests 1749`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` pass. No Studio or Play proof here.
+**New problems:** Round 13 still needs a Studio Play frame showing the collection page and the reveal both closing on a real respawn; pass 4 rounds 1, 2 and 4 remain skipped; no round is marked done.
+
 ### [2026-12-16 14:30] FROM: BUFFY
 
 **claim holds; map pass 4 round 12 fixed in Guidance: daily progress and paid flags save and load with the profile**
