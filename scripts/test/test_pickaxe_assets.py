@@ -204,7 +204,8 @@ class SwingTest(unittest.TestCase):
         self.assertIn('return refuse(player, "a bare hand cannot cut a seam; hold a pickaxe")', self.mining)
         self.assertIn("local hasPickaxe = pickaxeInHand(player) ~= nil", self.mining)
         self.assertNotIn("Bare hands are a legal strike", self.mining)
-        self.assertIn("Bare hands still swing on the same R6 arm", self.src)
+        self.assertNotIn("Bare hands still swing", self.src)
+        self.assertIn("local tool = toolOf(character)", self.src)
         self.assertIn("if not pickaxeInHand(player) then", self.mine)
 
     def test_a_break_does_not_leave_the_player_bare_handed(self) -> None:

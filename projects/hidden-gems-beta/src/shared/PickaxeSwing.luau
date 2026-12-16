@@ -220,7 +220,12 @@ end
 local writerBound = false
 
 function PickaxeSwing.playR6(character, kind, onImpact)
-	-- Bare hands still swing on the same R6 arm; with no pickaxe there is no handle to measure.
+	-- Master's rule: a bare hand does nothing without a pickaxe in hand.
+	local tool = toolOf(character)
+	if not tool then
+		print("[Swing] no pickaxe in hand: swing refused")
+		return 0
+	end
 	local shoulder = r6JointOf(character, PickaxeClip.R6_SHOULDER)
 	if not shoulder then
 		print("[Swing] no Right Shoulder on this rig: no swing")

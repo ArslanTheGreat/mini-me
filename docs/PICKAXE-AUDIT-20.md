@@ -77,6 +77,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 1 round 05** - PickaxeSwing.playR6 refuses direct call without a pickaxe. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round05.py`. Proof: `captures/pickaxe-audit-pass1/round-05/`.
+
 - **Pass 1 round 04** - Server creature swing requires a pickaxe in hand. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round04.py`. Proof: `captures/pickaxe-audit-pass1/round-04/`.
 
 - **Pass 1 round 03** - Server seam strike refuses a bare hand before effects. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round03.py`. Proof: `captures/pickaxe-audit-pass1/round-03/`.
