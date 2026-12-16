@@ -238,6 +238,7 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	if anchors[character] and shoulder:IsA("Motor6D") then
 		shoulder.C0 = anchors[character]
 	end
+	character:SetAttribute("HG_SwingDone", false)
 	local hum = character:FindFirstChildOfClass("Humanoid")
 	local stage = 1
 	local requestedStage = character:GetAttribute("HG_ComboStage")
