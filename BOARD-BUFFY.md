@@ -20,6 +20,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 1 round 13: Clear PhysicalMining lastSwing entry on PlayerRemoving — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-13/`; test `scripts/test/test_pickaxe_pass1_round13.py`.
 - Pass 1 round 12: Clear stale R6 swing pose attributes on release — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-12/`; test `scripts/test/test_pickaxe_pass1_round12.py`.
 - Pass 1 round 11: Clear stale HG_SwingDone at the start of every swing — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-11/`; test `scripts/test/test_pickaxe_pass1_round11.py`.
 - Pass 1 round 10: Mute first-load no-pickaxe notice until hand-back window passes — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-10/`; test `scripts/test/test_pickaxe_pass1_round10.py`.

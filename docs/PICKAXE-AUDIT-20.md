@@ -77,6 +77,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 1 round 13** - Clear PhysicalMining lastSwing entry on PlayerRemoving. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round13.py`. Proof: `captures/pickaxe-audit-pass1/round-13/`.
+
 - **Pass 1 round 12** - Clear stale R6 swing pose attributes on release. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round12.py`. Proof: `captures/pickaxe-audit-pass1/round-12/`.
 
 - **Pass 1 round 11** - Clear stale HG_SwingDone at the start of every swing. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass1_round11.py`. Proof: `captures/pickaxe-audit-pass1/round-11/`.
