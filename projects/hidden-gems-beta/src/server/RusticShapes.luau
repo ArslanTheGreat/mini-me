@@ -201,12 +201,16 @@ local function crownSpots()
 			local trunk = spotTrunk(spot.Name, spot.Position)
 			local ground = trunk and groundUnder(trunk.Position.X, trunk.Position.Z) or nil
 			local base = trunk and (trunk.Position.Y - trunk.Size.Y / 2) or nil
-			if trunk and ground and base - ground <= 2 and not crownAlreadyThere(Vector3.new(trunk.Position.X, trunk.Position.Y + trunk.Size.Y / 2, trunk.Position.Z)) then
-				-- the crown is sized to its own trunk: a thin pole gets a small crown, a wide trunk a wide one
-				local tip = Vector3.new(trunk.Position.X, trunk.Position.Y + trunk.Size.Y / 2, trunk.Position.Z)
-				local w = math.clamp(math.max(trunk.Size.X, trunk.Size.Z) * 4, 3, 16)
-				local h = math.min(trunk.Size.Y * 0.5, 6)
-				crown(tip, Vector3.new(w, h, w), seed(trunk.Position))
+			local tip = trunk and Vector3.new(trunk.Position.X, trunk.Position.Y + trunk.Size.Y / 2, trunk.Position.Z) or nil
+			if trunk and tip and ground and base - ground <= 2 then
+				-- RusticForms already puts a Canopy layer on its trees. That is a crown, not a bare
+				-- spot: count it and do not build a second crown over it.
+				if not crownAlreadyThere(tip) then
+					-- the crown is sized to its own trunk: a thin pole gets a small crown, a wide trunk a wide one
+					local w = math.clamp(math.max(trunk.Size.X, trunk.Size.Z) * 4, 3, 16)
+					local h = math.min(trunk.Size.Y * 0.5, 6)
+					crown(tip, Vector3.new(w, h, w), seed(trunk.Position))
+				end
 				crowned += 1
 				table.insert(crownedNames, spot.Name)
 			else

@@ -339,3 +339,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_map_pass2_round5 3 pass; test_r6_only_rig 4 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 - **New problems:** RusticShapes crown count treats pre-existing RusticForms canopy as bare; round 6 inspects RusticShapes.
 - **Not verified here:** no Studio or Play run.
+
+## 07:28 UTC - Map-wide pass 2 round 6 of 20
+
+- **Findings:** RusticShapes runs after RusticForms, whose trees carry Canopy layer plates. crownSpots tested not crownAlreadyThere(...) together with the trunk and ground checks in one condition, so every spot whose tree already had a canopy fell into the else branch: HG_CrownCount stayed 0 and all covered trees were reported as bare spots, while the 'bare spots' log claimed they had no trunk or stood off the ground.
+- **Fixed:** crownSpots now checks trunk, tip and ground first; when the tree is valid it builds a new crown only if crownAlreadyThere is false, then always counts the spot as crowned. Only a missing trunk or a trunk off the ground increments bare. No Boofy read-only file touched.
+- **Checks:** test_map_pass2_round6 3 pass; test_tree_canopy passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+- **New problems:** DayCycle signature and drift omit several fields it writes; round 7 inspects DayCycle.
+- **Not verified here:** no Studio or Play run.
