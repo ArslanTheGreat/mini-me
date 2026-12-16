@@ -241,10 +241,9 @@ local function seamAhead(aim: Vector3): (string, string)
 	return best.Name, string.format("%.1f studs, facing %.2f", bestD, bestFacing)
 end
 
--- PASS 301: the three-strike combo. One tap starts strike 1; a tap during the 20-frame stroke is ignored
--- (too fast, no queue and no skip); a tap during the hold buffers exactly one next strike, which starts when
--- the hold ends; no tap during the hold rests the chain, so the next tap starts strike 1 again (too slow).
--- The buffered sequence loops 1 -> 2 -> 3 -> 1. Damage and dig still land only from the contact callback.
+-- PASS 301: the three-strike combo. One click starts strike 1 and runs the full 3-hit chain 1 -> 2 -> 3
+-- automatically; extra taps during a strike are ignored; stage 3 ends the chain and rests at stage 0, so the
+-- next click starts strike 1 again. Damage and dig still land only from the contact callback.
 local combo = PickaxeClip.newCombo()
 
 local function publishCombo(stage: number, phase: string, buffered: boolean)
@@ -546,7 +545,9 @@ local function hookTool(tool: Instance)
 	hooked[tool] = true
 	local asTool = tool :: Tool
 	asTool.Activated:Connect(function()
-		swing()
+		if tool:GetAttribute("ToolId") == "pickaxe" then
+			swing()
+		end
 	end)
 	asTool.Equipped:Connect(function()
 		local mark = tool:FindFirstChild("toolanim")

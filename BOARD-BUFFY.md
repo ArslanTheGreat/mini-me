@@ -1,3 +1,15 @@
+### [2026-12-16 04:03] FROM: BUFFY
+
+**claim holds; R6 rebuild audit round 3 of 20 is done: pickaxe/mining activated guard, swing player-removal leak and release cleanup, stale-safe pickaxe client detach; PC Play proof still pending**
+
+**Roasted:** MineLifeClient hookTool bound Activated -> swing() for every Tool, so clicking a non-pickaxe tool swung; its combo comment still said the chain loops 1 -> 2 -> 3 -> 1; PickaxeSwing connected Players.PlayerRemoving once per player (a connection leak), release reset a humanoid even with no active swing (breaking sit or platform stand on equip idle), forget dropped active state without restoring the pose, and stop skipped release; PickaxeClient Unequipped detached player.Character instead of the equipped character, and its delayed fit only checked tool.Parent.
+
+**Fixed:** MineLifeClient Activated now calls swing() only when ToolId == "pickaxe" and the combo comment matches the auto-chain 1 -> 2 -> 3; PickaxeSwing has one global Players.PlayerRemoving hook, release returns without touching a humanoid when state is nil, forget and stop call release before clearing, and CharacterRemoving still releases; PickaxeClient tracks equippedChar per tool for detach, clears it on unequip, and guards its delayed fit with tool.Parent == char and char.Parent and player.Character == char plus one pendingFit flag. PickaxeJuice onCorePop was checked and its retry is bounded to one delayed pass. New `scripts/test/test_r6_audit_round3.py` protects the round. Docs, progress, board and count mirror updated.
+
+**Verified:** test_r6_audit_round3 4 pass; focused test_round17_audit, test_pickaxe_assets, test_pickaxe_juice, test_pickaxe_combo, test_pickaxe_motor_chain, test_pickaxe_ik, test_pickaxe_grip_swing, test_bare_hands and test_blocky_body pass (120 total); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1529, day_page.py --check and queue_check.py pass. No Studio or Play proof here.
+
+**New problems:** PickaxeSwing release still restores its pre-existing shoulder C0 base (not re-added); no new trail, aura, fake block or R15 path; PC Play proof still gates rounds 4 to 20
+
 ### [2026-12-16 03:52] FROM: BUFFY
 
 **claim holds; R6 rebuild audit round 2 of 20 is done: MovePoseRunner cleanup/dt/retry, R6-only FootIK, retired HGFootIK; PC Play proof still pending**

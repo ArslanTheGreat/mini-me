@@ -130,31 +130,33 @@ function PickaxeSwing.release(character)
 	local state = character and active[character]
 	if character then
 		active[character] = nil
-		local hum = character:FindFirstChildOfClass("Humanoid")
-		if hum then
-			hum.CameraOffset = Vector3.zero
-			local startedSitting = state ~= nil and state.sit == true
-			local startedFrozen = state ~= nil and state.platformStand == true
-			hum.Sit = startedSitting
-			hum.PlatformStand = startedFrozen
-			if state and state.walkSpeed then
-				hum.WalkSpeed = state.walkSpeed
+		if state then
+			local hum = character:FindFirstChildOfClass("Humanoid")
+			if hum then
+				hum.CameraOffset = Vector3.zero
+				local startedSitting = state.sit == true
+				local startedFrozen = state.platformStand == true
+				hum.Sit = startedSitting
+				hum.PlatformStand = startedFrozen
+				if state.walkSpeed then
+					hum.WalkSpeed = state.walkSpeed
+				end
+				if state.jumpPower then
+					hum.JumpPower = state.jumpPower
+				end
 			end
-			if state and state.jumpPower then
-				hum.JumpPower = state.jumpPower
+			-- PASS 317: R6 writes the rest offset in C0, so put the C0 captured at swing start back on release.
+			if state.r6 then
+				if state.shoulder then
+					pcall(function()
+						if state.shoulderBaseC0 then
+							state.shoulder.C0 = state.shoulderBaseC0
+						end
+						state.shoulder.Transform = state.shoulderBase or CFrame.identity
+					end)
+				end
+				state.visiblePose = nil
 			end
-		end
-		-- PASS 317: R6 writes the rest offset in C0, so put the C0 captured at swing start back on release.
-		if state and state.r6 then
-			if state.shoulder then
-				pcall(function()
-					if state.shoulderBaseC0 then
-						state.shoulder.C0 = state.shoulderBaseC0
-					end
-					state.shoulder.Transform = state.shoulderBase or CFrame.identity
-				end)
-			end
-			state.visiblePose = nil
 		end
 	end
 	return true
@@ -337,6 +339,7 @@ end)
 
 function PickaxeSwing.stop(character)
 	if character then
+		PickaxeSwing.release(character)
 		active[character] = nil
 	end
 end
@@ -353,7 +356,7 @@ local function forget(character)
 	if not character then
 		return
 	end
-	active[character] = nil
+	PickaxeSwing.release(character)
 	anchors[character] = nil
 end
 
@@ -383,16 +386,14 @@ local function watchPlayer(player)
 	player.CharacterRemoving:Connect(function()
 		forget(player.Character)
 	end)
-	Players.PlayerRemoving:Connect(function(leaving)
-		if leaving == player then
-			forget(player.Character)
-		end
-	end)
 end
 for _, player in ipairs(Players:GetPlayers()) do
 	watchPlayer(player)
 end
 Players.PlayerAdded:Connect(watchPlayer)
+Players.PlayerRemoving:Connect(function(leaving)
+	forget(leaving.Character)
+end)
 
 PickaxeSwing.Players = Players
 

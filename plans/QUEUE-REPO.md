@@ -258,7 +258,7 @@ this file does not copy them. This side does not edit `src`: the build side owns
 
 ## NOW
 
-R6 rebuild audit rounds 1 to 3 are in progress at 03:52 UTC (rounds 1 and 2 recorded in `docs/R6-REBUILD-AUDIT-20.md`; round 3 audits Pickaxe* and MineLife*). Rounds 4 to 20 wait for the PC chat's Play proof of the R6 rebuild. No Boofy read-only files touched.
+R6 rebuild audit rounds 1 to 3 are done at 04:03 UTC (rounds 1 to 3 recorded in `docs/R6-REBUILD-AUDIT-20.md`; PC Play proof pending). Rounds 4 to 20 wait for the PC chat's Play proof of the R6 rebuild. No Boofy read-only files touched.
 
 ## NEXT
 

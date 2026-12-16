@@ -256,7 +256,7 @@ class PickaxeComboTest(unittest.TestCase):
             self.assertNotIn(gone, mine)
         self.assertIn('ContextActionService:BindAction("HG_Swing"', mine)
         self.assertIn("asTool.Activated:Connect", mine)
-        self.assertIn("asTool.Activated:Connect(function()\n\t\tswing()", mine)
+        self.assertIn('if tool:GetAttribute("ToolId") == "pickaxe" then\n\t\t\tswing()', mine)
         self.assertIn("local function swing()", mine)
         self.assertIn("local action, stage = PickaxeClip.comboTap(combo)", mine)
         self.assertIn("startStrike(stage)", mine)
@@ -309,7 +309,7 @@ class PickaxeComboTest(unittest.TestCase):
         self.assertIn("PickaxeClip.comboReset(combo)\n\tstopComboLoop()\n\tpublishCombo(0, \"idle\", false)", mine)
         self.assertIn("task.wait(0.6)\n\twatchTools()", mine)
         self.assertIn("if combo.stage ~= 0 then", mine)
-        self.assertIn("asTool.Activated:Connect(function()\n\t\tswing()", mine)
+        self.assertIn('if tool:GetAttribute("ToolId") == "pickaxe" then\n\t\t\tswing()', mine)
         self.assertIn("asTool.Equipped:Connect", mine)
         # comboBeat starts the next strike automatically and rests only after stage 3.
         beat = mine[mine.index("local function comboBeat(dt)"):mine.index("startComboLoop = function()")]

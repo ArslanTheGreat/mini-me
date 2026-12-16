@@ -122,6 +122,8 @@ local function pickaxeIn(char)
 end
 
 local bound = setmetatable({}, { __mode = "k" })
+local equippedChar = setmetatable({}, { __mode = "k" })
+local pendingFit = setmetatable({}, { __mode = "k" })
 
 local function bindTool(tool)
 	if not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" or bound[tool] then
@@ -138,6 +140,7 @@ local function bindTool(tool)
 			return
 		end
 		fit(tool)
+		equippedChar[tool] = char
 		PickaxeSwing.attach(tool, char)
 		PickaxeSwing.idle(char)
 		local handle = tool:FindFirstChild("Handle")
@@ -146,7 +149,9 @@ local function bindTool(tool)
 	end)
 
 	tool.Unequipped:Connect(function()
-		PickaxeSwing.detach(tool, player.Character)
+		local char = equippedChar[tool] or player.Character
+		equippedChar[tool] = nil
+		PickaxeSwing.detach(tool, char)
 		print(string.format("[Pick] %s put away: joint released, frame loop stopped", tool.Name))
 	end)
 end
@@ -168,9 +173,11 @@ local function refresh()
 	notice.Visible = tool == nil and tierNow() > 0
 	if tool then
 		bindTool(tool)
-		if not fitDone[tool] then
+		if not fitDone[tool] and not pendingFit[tool] then
+			pendingFit[tool] = true
 			task.delay(0.5, function()
-				if tool.Parent then
+				pendingFit[tool] = nil
+				if tool.Parent == char and char.Parent and player.Character == char then
 					fit(tool)
 					PickaxeSwing.attach(tool, char)
 					PickaxeSwing.idle(char)
