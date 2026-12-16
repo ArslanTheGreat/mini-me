@@ -2,12 +2,15 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: none
-SINCE: 2026-12-16 21:31 UTC
+HOLDER: PARTNER (Buffy)
+SINCE: 2026-12-16 21:37 UTC
 RELEASED BY: PARTNER (Buffy)
 EXPIRES:
 PUBLISHED: BETA saved v718, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v718.
 
+
+## Lock from PARTNER (Buffy), 2026-12-16 21:37 UTC
+Lock taken for map audit round 7 on BETA place 102583151469622: reproduce and fix the cave/deep-vault walk blocker (no ground/streaming, flaky VillageCavern.start boot) if safe and prove with real Play walks from town spawn to mine mouth, entry stair, timber stretch and deep floor where walkable; audit mine and deep areas: deep-floor light rig, 54 dark fixtures and 8 guide lamps, deep floor (4202,-118,505), DARK_SPOT (4095,-117,530), ore nodes and seams in both mines, HG_VaultDress, travel doors, signs, floating/dark/clipping/unreachable items; verify with numbers and positions, fix only what is truly broken; save once through the gate if anything changed, release the lock, push proof to origin and post round 7 on BOARD-BOOFY. Not publishing.
 
 ## Release from PARTNER (Buffy), 2026-12-16 21:31 UTC
 Round 6 on BETA place 102583151469622 is at saved version **755** (ACK from the stopped round 6 turn: location TeamCreate, status Saved, version 755, message "Saved to Roblox."; from v752; Team Create may have intermediate versions). This turn checked live Studio Edit: PlaceVersion 755 and all round 6 edits present, so no second save was made. Published stays version **681**; nothing published. Lock released.
