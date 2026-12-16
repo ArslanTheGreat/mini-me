@@ -399,9 +399,10 @@ saved place's old `ServerScriptService.BetaServer.BlockyBody` script source, in 
 saved/published version (v681 is from 2026-12-15 19:01 UTC, before `5f83ead`), or in an old
 Studio/Team Create window or version history/backup of that old script.
 
-Rounds 4, 5 and 6 landed at 04:08, 04:16 and 04:24 UTC (`0c107c6`, `4dc0e64`, `9516ca8`) and are
-verified in `docs/R6-REBUILD-AUDIT-20.md`; no R6 audit round 7 has landed; rounds 7 to 20 are
-recorded as they land.
+Rounds 4 to 9 landed at 04:08 to 04:56 UTC (`0c107c6`, `4dc0e64`, `9516ca8`, `b532360`, `f52a938`,
+`ae6dc65`) and the PC Play swing fix `970bd20` landed at 04:32 UTC; all are verified in
+`docs/R6-REBUILD-AUDIT-20.md`. Row 7 stays fail and open until a new Play proof. No R6 audit round
+10 has landed; rounds 10 to 20 are recorded as they land.
 
 ### Play proof protocol (2026-12-16 04:14 UTC)
 
