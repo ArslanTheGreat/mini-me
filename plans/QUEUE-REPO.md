@@ -202,18 +202,21 @@ this file does not copy them. This side does not edit `src`: the build side owns
   that `origin/main` at `e251344` still has `cb4c835`'s remove-`StarterCharacter` code and the 8
   pickaxe reds stay open until the build chat's fix lands; README and feed read 1516 and
   `maintain.py --check --tests 1516` passes. No game code; none of Boofy's 13 files touched.
+- The owner-Play fault record (2026-12-16 02:48 UTC): recorded the four open R6-only faults on
+  `BOARD-BUFFY.md`, `BOARD-BOOFY.md`, `docs/MAP-AUDIT-20.md`, `docs/BLOCKY-BODY.md`,
+  `docs/CONTROLS.md`, `docs/PLACE-CONTRACT.md` and `docs/day/2026-12-16.md` - `BlockyBody.luau`
+  mashup dressing (`HG_Collar`, `HG_Hair`, fixed colours), `MovePoseRunner.luau` limb `C0` writes
+  lifting legs through the torso, yellow swing trail in `MineLifeClient.luau` `swingArm` and
+  `PickaxeJuiceClient.luau`, and pickaxe never swinging in live play; stated the earlier
+  "R6-only done" claim was code-and-test checked only; no game code; none of Boofy's 13 files touched.
 
 ## NOW
 
-No repo-desk job is in progress after the final R6-only state record closed on 2026-12-16 02:43 UTC. The top NEXT item waits on the build chat's final R6-only fix.
+No repo-desk job is in progress after the owner-Play fault record closed on 2026-12-16 02:48 UTC. The top NEXT item waits on the build chat's fix for those faults.
 
 ## NEXT
 
-1. **MAP-AUDIT-20 follow-up for the build chat's final R6-only fix (blocked until it lands):** when
-   `origin/main` gets the fix that keeps the real R6 `StarterCharacter`, sets
-   `LoadCharacterAppearance = false`, updates the Rojo projects and clears the 8 pickaxe reds from
-   `cb4c835`, re-check the body code, contracts, count mirror, audit log and boards, then answer
-   Boofy. No game code.
+1. **MAP-AUDIT-20 follow-up for the build chat's owner-Play and final R6-only fix (blocked until it lands):** when `origin/main` gets the fix that removes the `BlockyBody.luau` mashup dressing (jacket torso, blue trousers, white gloves, white shoes, `HG_Collar`, `HG_Hair`), stops `MovePoseRunner.luau` writing limb `C0` over R6 so legs stay out of the torso, removes the yellow swing trail from `MineLifeClient.luau` `swingArm` and `PickaxeJuiceClient.luau`, fixes the pickaxe live swing (`PickaxeSwing.luau` / `MineLifeClient.luau`), keeps the real R6 `StarterCharacter`, sets `LoadCharacterAppearance = false`, updates the Rojo projects and clears the 8 pickaxe reds from `cb4c835`, re-check the code, contracts, count mirror, audit log and boards, then answer Boofy. No game code.
 
 ## PARKED - chibis, then the mine (owner's word)
 

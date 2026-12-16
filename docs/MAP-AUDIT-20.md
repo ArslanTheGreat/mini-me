@@ -224,9 +224,13 @@ changed here, no Studio read and no Play run.
   `CastRigs`, `TownDresser`, `GirlGear` and `CreatureLife` and the parked `WalkClip`/`FootIK`/
   `MovePose` R15-era helpers were left alone because they are not player stance, swing or swap code.
 
-## Final R6-only state (2026-12-16 02:43 UTC)
+## Final R6-only state (2026-12-16 02:43 UTC; corrected 02:48 UTC)
 
-The owner's final Play-proven R6-only state: the saved place keeps the real R6 `StarterCharacter`,
+**Corrected 2026-12-16 02:48 UTC:** the owner played the build and found real faults (see the open
+faults section below). The earlier "R6-only done" claim was code-and-test checked only, not live-Play
+proven. The body decision below stays the agreed target; the build is not finished.
+
+The owner's agreed target R6-only state: the saved place keeps the real R6 `StarterCharacter`,
 `StarterPlayer.LoadCharacterAppearance = false`, `BlockyBody.swap` stays as the fallback for any
 loaded non-R6 body, and the stance and pickaxe swing stay R6-only. The owner reports R6 is the only
 player rig, the look matches, and the swing and crouch/prone show in Play.
@@ -256,6 +260,24 @@ player rig, the look matches, and the swing and crouch/prone show in Play.
 - **Contracts:** `docs/CONTROLS.md` and `docs/PLACE-CONTRACT.md` record the owner's final R6-only
   state with the `e251344` caveat. The `locomotion-clips` row stays locked with its five Ninja-pack
   animation ids, unchanged by the R6-only pose and swing code.
+
+## Owner Play faults in the R6-only build (2026-12-16 02:48 UTC, open)
+
+The owner played the build and found real faults. **The earlier "R6-only done" claim was
+code-and-test checked only, not live-Play proven.** This workspace has no Studio or Play, so these
+faults stay open until the build chat's fix lands and the owner checks Play again.
+
+| fault | files | what the owner found | state |
+| --- | --- | --- | --- |
+| Avatar is a mashup, not a pure stock R6 blocky body | `projects/hidden-gems-beta/src/server/BlockyBody.luau` | `BlockyBody.luau` paints fixed colours (jacket torso, blue trousers, white gloves, white shoes) and welds fake blocks onto the rig (`HG_Collar`, an `HG_Hair` model of about nine blocks). The dressing must go. **Repo caveat:** the `BlockyBody.luau` in `origin/main` at `53d40da` has no `HG_Collar`, `HG_Hair`, fixed-colour paint or weld lines; the dressing is in the build/place the owner played, not in this repo copy. | open |
+| Legs lift up through the torso when running | `projects/hidden-gems-beta/src/client/MovePoseRunner.luau` | `writeClip` writes `joint.C0` (and `joint.Transform`) on R6 `Motor6D` limb joints; the legs lift into the torso during a live run. | open |
+| Yellow swing trail still present | `projects/hidden-gems-beta/src/client/MineLifeClient.luau` (`swingArm`, `ensureTrailPool`, `SwingTrail`, `TOOL_TRAIL`), `projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau` (`buildTrail`, `HG_Slash`, `openTrailWindow`) | the owner asked for the yellow swing trail to be removed; `swingArm` still moves a Neon `SwingTrail` part in tier colours and `PickaxeJuiceClient` still builds an `HG_Slash` Trail ribbon from the tier glow colour. | open |
+| Pickaxe never swings in live play | `projects/hidden-gems-beta/src/shared/PickaxeSwing.luau` (`playR6`, `BindToRenderStep` writer), `projects/hidden-gems-beta/src/client/MineLifeClient.luau` (`swingArm` calls `PickaxeSwing.play`), `projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau` (wraps `PickaxeSwing.play`) | the owner reports the pickaxe never swings in live play. The code has only the R6 `Right Shoulder` writer; no live Play proof exists here. | open |
+
+The 8 pickaxe reds from `cb4c835` (`test_pickaxe_ik` 4, `test_pickaxe_motor_chain` 3,
+`test_pickaxe_retime` 1) stay open too. The full suite still runs **1516 tests**
+(`FAILED (failures=34, skipped=4)`), README and feed read 1516, and `maintain.py --check --tests 1516`
+passes. No fault is fixed in this repo-desk pass and no game code was touched.
 
 
 ## Round 1 starting points
