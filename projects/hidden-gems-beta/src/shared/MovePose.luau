@@ -219,7 +219,8 @@ function MovePose.step(state, input, dt: number)
 	-- 3. THE TRUE SPEED AND THE LEAN IT BRINGS.
 	state.trueSpeed = speed
 	state.speed = MovePose.ease(state.speed, speed, dt, MovePose.EASE.speed)
-	state.leanSpeed = MovePose.easePose(state.leanSpeed, MovePose.leanFor(state.trueSpeed), dt)
+	local leanTarget = if state.trueSpeed > 0.6 then MovePose.leanFor(state.trueSpeed) else 0
+	state.leanSpeed = MovePose.easePose(state.leanSpeed, leanTarget, dt)
 	-- The body has no sideways bank. A turn keeps the body upright; the lean is travel pitch only.
 	state.turnBank = 0
 
@@ -234,7 +235,8 @@ function MovePose.step(state, input, dt: number)
 	-- 5. the pose the joints get. The speed lean and the sprint beat count while moving.
 	state.outYaw = state.yaw
 	local moving01 = math.clamp(state.speed / MovePose.WALK_SPEED, 0, 1)
-	state.outLean = (state.leanSpeed + beat) * (if moving then moving01 else 0)
+	local leanNow = (state.leanSpeed + beat) * (if moving then moving01 else 0)
+	state.outLean = MovePose.easePose(state.outLean or 0, leanNow, dt)
 	state.outBank = 0
 	state.outWaist = state.waist * (if moving then moving01 else 0)
 	state.outArmOpen = state.armOpen * (if moving then moving01 else 0)

@@ -1,3 +1,10 @@
+### [2026-12-16 22:24] FROM: BUCK
+
+**claim holds; movement audit pass 1 round 02: No permanent lean at rest and ease out on release**
+
+Fixed: leanSpeed now targets 0 when trueSpeed is at or below the 0.6 quiet speed, and outLean eases toward the moving lean with MovePose.easePose so it comes back to 0 over the leave time.
+Verified: test_movement_pass1_round02 pass, focused movement tests pass, baseline OK, maintain/day/queue/truth/proof-ledger checks pass; proof captures/movement-audit-pass1/round-02/; TEST ONLY, no Studio Play claim.
+
 ### [2026-12-16 22:22] FROM: BUCK
 
 **claim holds; movement audit pass 1 round 01: Play clips at LocomotionSet.RATE**
