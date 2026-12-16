@@ -414,54 +414,83 @@ collectionTab.Activated:Connect(function()
 	collectionList.Visible = not collectionList.Visible
 end)
 
-pull1.Activated:Connect(function()
+-- Pass 3 round 19: one paid pull at a time. A fast second tap waits for the first answer instead of
+-- sending a second paid InvokeServer and spending Shards twice while the first reveal is still in flight.
+local pulling = false
+
+local function beginPull(): boolean
+	if pulling then
+		return false
+	end
+	pulling = true
 	pull1.Text = "..."
+	pull10.Text = "..."
+	return true
+end
+
+local function endPull()
+	pull1.Text = "PULL x1"
+	pull10.Text = "PULL x10   450"
+	pulling = false
+end
+
+pull1.Activated:Connect(function()
+	if not beginPull() then
+		return
+	end
 	local ok, result = pcall(function()
 		return pullRemote:InvokeServer(1)
 	end)
-	pull1.Text = "PULL x1"
-	if not ok or type(result) ~= "table" then return end
-	if not result.ok then
-		applyState(getState:InvokeServer())
-		costLabel.Text = "NEED " .. tostring(state.cost or 50) .. " SHARDS  (" .. tostring(result.dust or 0) .. ")"
-		return
-	end
-	-- the server decided; this only draws it
-	local before = state.dust or 0
-	local okState, fresh = pcall(function()
-		return getState:InvokeServer()
-	end)
-	if okState then
-		applyState(fresh)
-	else
-		applyState({ dust = result.dust, cost = 50, pityA = result.pityAfter.A, pityS = result.pityAfter.S, collection = state.collection })
-	end
-	tickDust(before, result.dust)
-	local color = RANK_COLORS[result.rank] or RANK_COLORS.C
-	band.BackgroundColor3 = color
-	stroke(card, 4, color)
-	rankLabel.Text = result.rank
-	dupLabel.Text = result.duplicate and ("DUPLICATE  +" .. tostring(result.refund) .. " SHARDS") or "NEW"
-	nameLabel.Text = result.girl.name
-	shownGirl = result.girl.id
-	roleLabel.Text = result.girl.role
-	lineLabel.Text = result.girl.line
-	skipLabel.Text = string.format("rank %s   |   pity %d/40   |   %d/200   |   click to skip", result.rank, result.pityAfter.A, result.pityAfter.S)
-
-	reveal.Visible = true
-	flash.Visible = true
-	flash.BackgroundTransparency = 0.05
-	TweenService:Create(flash, TweenInfo.new(0.45), { BackgroundTransparency = 1 }):Play()
-	card.Position = UDim2.fromScale(0.5, 0.62)
-	TweenService:Create(card, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = UDim2.fromScale(0.5, 0.5) }):Play()
-	revealToken += 1
-	local token = revealToken
-	task.delay(PULL_TIME, function()
-		if token == revealToken then
-			reveal.Visible = false
-			flash.Visible = false
+	pcall(function()
+		if not ok or type(result) ~= "table" then return end
+		if not result.ok then
+			local okState, fresh = pcall(function()
+				return getState:InvokeServer()
+			end)
+			if okState then
+				applyState(fresh)
+			end
+			costLabel.Text = "NEED " .. tostring(state.cost or 50) .. " SHARDS  (" .. tostring(result.dust or 0) .. ")"
+			return
 		end
+		-- the server decided; this only draws it
+		local before = state.dust or 0
+		local okState, fresh = pcall(function()
+			return getState:InvokeServer()
+		end)
+		if okState then
+			applyState(fresh)
+		else
+			applyState({ dust = result.dust, cost = 50, pityA = result.pityAfter.A, pityS = result.pityAfter.S, collection = state.collection })
+		end
+		tickDust(before, result.dust)
+		local color = RANK_COLORS[result.rank] or RANK_COLORS.C
+		band.BackgroundColor3 = color
+		stroke(card, 4, color)
+		rankLabel.Text = result.rank
+		dupLabel.Text = result.duplicate and ("DUPLICATE  +" .. tostring(result.refund) .. " SHARDS") or "NEW"
+		nameLabel.Text = result.girl.name
+		shownGirl = result.girl.id
+		roleLabel.Text = result.girl.role
+		lineLabel.Text = result.girl.line
+		skipLabel.Text = string.format("rank %s   |   pity %d/40   |   %d/200   |   click to skip", result.rank, result.pityAfter.A, result.pityAfter.S)
+
+		reveal.Visible = true
+		flash.Visible = true
+		flash.BackgroundTransparency = 0.05
+		TweenService:Create(flash, TweenInfo.new(0.45), { BackgroundTransparency = 1 }):Play()
+		card.Position = UDim2.fromScale(0.5, 0.62)
+		TweenService:Create(card, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = UDim2.fromScale(0.5, 0.5) }):Play()
+		revealToken += 1
+		local token = revealToken
+		task.delay(PULL_TIME, function()
+			if token == revealToken then
+				reveal.Visible = false
+				flash.Visible = false
+			end
+		end)
 	end)
+	endPull()
 end)
 
 reveal.Activated:Connect(function()
@@ -514,41 +543,45 @@ summaryFoot.Size = UDim2.new(1, 0, 0, 18)
 summaryFoot.TextXAlignment = Enum.TextXAlignment.Center
 
 pull10.Activated:Connect(function()
-	pull10.Text = "..."
+	if not beginPull() then
+		return
+	end
 	local ok, result = pcall(function()
 		return pullRemote:InvokeServer(10)
 	end)
-	pull10.Text = "PULL x10   450"
-	if not ok or type(result) ~= "table" then
-		return
-	end
-	if not result.ok then
-		costLabel.Text = "NEED " .. tostring(result.cost or 450) .. " SHARDS  (" .. tostring(result.dust or 0) .. ")"
-		return
-	end
-	local before = state.dust or 0
-	local order = { C = 1, B = 2, A = 3, S = 4, SS = 5 }
-	local lines = {}
-	local best = "C"
-	for i, r in ipairs(result.results) do
-		table.insert(lines, string.format("%2d.  %s   %s   %s", i, r.rank, r.girl.name, r.duplicate and "DUPLICATE" or "NEW"))
-		if order[r.rank] > order[best] then
-			best = r.rank
+	pcall(function()
+		if not ok or type(result) ~= "table" then
+			return
 		end
-	end
-	table.insert(lines, "")
-	table.insert(lines, string.format("cost 450   Shards %d   pity %d/40   %d/200", result.dust, result.pityAfter.A, result.pityAfter.S))
-	table.insert(lines, "best rank " .. best)
-	summaryBody.Text = table.concat(lines, "\n")
-	summary.Visible = true
-	stroke(summaryCard, 4, RANK_COLORS[best] or RANK_COLORS.C)
-	local okState, fresh = pcall(function()
-		return getState:InvokeServer()
+		if not result.ok then
+			costLabel.Text = "NEED " .. tostring(result.cost or 450) .. " SHARDS  (" .. tostring(result.dust or 0) .. ")"
+			return
+		end
+		local before = state.dust or 0
+		local order = { C = 1, B = 2, A = 3, S = 4, SS = 5 }
+		local lines = {}
+		local best = "C"
+		for i, r in ipairs(result.results) do
+			table.insert(lines, string.format("%2d.  %s   %s   %s", i, r.rank, r.girl.name, r.duplicate and "DUPLICATE" or "NEW"))
+			if order[r.rank] > order[best] then
+				best = r.rank
+			end
+		end
+		table.insert(lines, "")
+		table.insert(lines, string.format("cost 450   Shards %d   pity %d/40   %d/200", result.dust, result.pityAfter.A, result.pityAfter.S))
+		table.insert(lines, "best rank " .. best)
+		summaryBody.Text = table.concat(lines, "\n")
+		summary.Visible = true
+		stroke(summaryCard, 4, RANK_COLORS[best] or RANK_COLORS.C)
+		local okState, fresh = pcall(function()
+			return getState:InvokeServer()
+		end)
+		if okState then
+			applyState(fresh)
+		end
+		tickDust(before, result.dust)
 	end)
-	if okState then
-		applyState(fresh)
-	end
-	tickDust(before, result.dust)
+	endPull()
 end)
 
 summary.Activated:Connect(function()

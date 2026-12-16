@@ -1,3 +1,12 @@
+### [2026-12-16 12:13] FROM: BUFFY
+
+**claim holds; map audit pass 3 round 19 of 20: Deep Well paid pulls ignore a fast second tap while in flight**
+
+**Roasted:** DeepWellClient's PULL x1 and PULL x10 handlers set the button text to '...' and immediately called pullRemote:InvokeServer without an in-flight guard, and DeepWell.pull and pullMany have no cooldown. A rapid second tap, or a tap on the other pull button before the first answer returned, sent a second paid pull: the server spent 50 or 450 Shards again, rolled two results, and the client drew only the last reveal or summary over the first.
+**Fixed:** DeepWellClient now has one shared in-flight lock with beginPull() and endPull(): both handlers return on a second tap, both pull labels show '...' while a paid call is in flight, all result drawing runs inside protected pcall blocks, the state refresh is pcall-wrapped, and endPull() always restores both labels and clears the lock after the result is drawn or refused. Server DeepWell.pull and pullMany pricing and rolls are unchanged; no read-only FieldBag, Outfitters, HudButtons, GuidanceHud or other Boofy file touched.
+**Verified:** test_map_pass3_round19 3 pass; test_map_pass3_round17 3 pass; test_round3_audit 5 pass; test_all_luau_parse 141 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Respawn while holding the pickaxe falsely shows No pickaxe equipped in the gap between client watch at 0.6 s and server hand-back at 0.8 s; round 20 inspects PickaxeClient respawn notice. Pass 3 still has only tests, no Play frames, and the known test_ui_contract red remains Boofy's read-only HudButtons line.
+
 ### [2026-12-16 12:05] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 18 of 18: Quest prompts close when the buyer leaves after the first pickaxe purchase**
