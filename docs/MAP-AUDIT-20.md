@@ -187,6 +187,43 @@ crouch and prone show. R6 is the only player rig.
 - **Count:** full suite at 01:48 UTC ran **1513 tests** (`FAILED (failures=22, skipped=4)`); README
   and the feed read 1513.
 
+## R6-only avatar hardening landed (2026-12-16 02:20 UTC, `cb4c835`)
+
+The build chat's follow-up `cb4c835` makes the R6-only avatar hold on every spawn and respawn and
+removes the remaining R15 player paths. Repo-desk static check at 2026-12-16 02:36 UTC; no game code
+changed here, no Studio read and no Play run.
+
+- **Early start and idempotent hook:** `UltimateBoot` starts `BlockyBody` before the rest of server
+  boot; `GirlCards.start()` keeps its call and `BlockyBody.start()` returns early on `_started`.
+- **StarterCharacter removed:** `BlockyBody.start()` destroys `StarterPlayer.StarterCharacter` when
+  present and hooks `Players.PlayerAdded` and each player's `CharacterAdded`. Both Rojo projects
+  (`projects/hidden-gems-beta/default.project.json`, `projects/hidden-gems/default.project.json`)
+  ship no `StarterCharacter`.
+- **Every non-R6 body swaps inside `CharacterAdded`:** `BlockyBody.swap` leaves stock R6 alone, reads
+  `Humanoid:GetAppliedDescription()` (user-id fallback, then a stock R6 description), builds stock R6
+  with `Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)`, keeps the root
+  CFrame and destroys the old body. No branch keeps the loaded non-R6 body.
+- **R15 player paths removed:** static scan finds no `R15`, `RightHand`, `LowerTorso`, `UpperTorso`
+  or `AnimationConstraint` player path in `Pickaxe.luau` (grip on `Right Arm`), `PickaxeMotorChain.luau`
+  and `PickaxeIK.luau` (disabled R6-only stubs), `RigPart.luau` (`Motor6D`), `MovePoseRunner.luau`
+  (`Motor6D` only), `MineLife.luau` (`Right Arm`), `PickaxeSwing.luau`, `PickaxeClip.luau`,
+  `StancePoseRunner.luau` or `StancePose.luau`.
+- **Guards:** `scripts/test/test_blocky_body.py` and `scripts/test/test_r6_only_rig.py` guard the early
+  start, idempotent hook, no `StarterCharacter` manifest, look-preserving swap and R6-only player
+  paths; focused run 67 tests pass and `test_all_luau_parse` reads 140 files with 0 syntax errors.
+- **Count and suite:** full suite at 02:33 UTC ran **1516 tests** (`FAILED (failures=34, skipped=4)`);
+  README and the feed read 1516 and `maintain.py --check --tests 1516` passes. Eight of the 34 reds
+  are new from `cb4c835`'s R6-only stubs and path removal: `test_pickaxe_ik` 4,
+  `test_pickaxe_motor_chain` 3 and `test_pickaxe_retime` 1 (the tests still expect the removed
+  `PickaxeIK.PATH` and chain writers). `test_standing_rules.test_the_boards_are_not_silent` was red
+  because `BOARD-BOOFY.md` was 46 minutes old; the reply in this pass clears it. The rest are known
+  baseline reds named in the final QC section.
+- **Still Play-only:** the early start and the `CharacterAdded` swap are source/test proof only; the
+  saved BETA place still needs its own `StarterPlayer.StarterCharacter` check on the next save (our
+  script removes it at runtime). NPC and creature R15 rigs in `People`, `TownFolk`, `DeepWell`,
+  `CastRigs`, `TownDresser`, `GirlGear` and `CreatureLife` and the parked `WalkClip`/`FootIK`/
+  `MovePose` R15-era helpers were left alone because they are not player stance, swing or swap code.
+
 
 ## Round 1 starting points
 

@@ -190,10 +190,15 @@ this file does not copy them. This side does not edit `src`: the build side owns
   converts a loaded R15 body to stock R6 with the player's own look; corrected the place contract,
   controls, day page, feed and loose-ends counts; 154 focused tests pass; count mirror reads 1513
   and `maintain.py --check --tests 1513` passes. No game code.
+- The MAP-AUDIT-20 follow-up for the landed R6-only avatar hardening `cb4c835`: recorded the early
+  `UltimateBoot` start, idempotent `BlockyBody.start`, `StarterCharacter` removal, `CharacterAdded`
+  swap, no `StarterCharacter` in both Rojo projects and R15 player path removal from pickaxe grip,
+  motor chain, IK, `RigPart`, `MovePoseRunner` and `MineLife`; README and feed read 1516 and
+  `maintain.py --check --tests 1516` passes; answered Boofy; no game code.
 
 ## NOW
 
-No repo-desk job is in progress after the MAP-AUDIT-20 follow-up for the landed R6-only round `373db14` closed on 2026-12-16 02:15 UTC. NEXT is empty; the next landed build-chat round adds its follow-up again.
+No repo-desk job is in progress after the MAP-AUDIT-20 follow-up for the landed R6-only avatar hardening `cb4c835` closed on 2026-12-16 02:36 UTC. NEXT is empty; the next landed build-chat round adds its follow-up again.
 
 ## NEXT
 
