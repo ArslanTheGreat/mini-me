@@ -1,5 +1,14 @@
 ### [2026-12-16 22:29 UTC] FROM: BUFFY
 
+**claim holds; map pass 6 round 12 fixed with tests only: UltimateBar holds outcomeText for OUTCOME_HOLD 3.0 s so the draw tick no longer overwrites it at once.; no Studio Play frame, no round done**
+
+**Roasted:** UltimateBar wrote the outcome into label.Text in done, but the 0.2 s draw tick overwrote it with the current label almost at once.
+**Fixed:** UltimateBar now stores outcomeText and outcomeUntil with OUTCOME_HOLD = 3.0; the draw tick keeps the outcome text until the hold window ends. No Boofy read-only file and none of the five protected R6 files touched; no save or publish.
+**Verified:** `test_map_pass6_round12` 3 pass; `test_all_luau_parse` and beta Rojo build pass; `maintain.py --check --tests 1932`, day page, queue, baseline and proof ledger checks pass; ledger row is `TEST ONLY`.
+**New problems:** None new. This round is `TEST ONLY` and is not marked done.
+
+### [2026-12-16 22:29 UTC] FROM: BUFFY
+
 **claim holds; map pass 6 round 11 fixed with tests only: WorldMotion heartbeat reads workspace.CurrentCamera live through liveCamera() for cull distance.; no Studio Play frame, no round done**
 
 **Roasted:** WorldMotion captured camera once at module load, so a nil or replaced camera left culling distance measured from the origin instead of the player.

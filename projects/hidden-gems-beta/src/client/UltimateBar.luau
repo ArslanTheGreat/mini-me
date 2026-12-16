@@ -82,6 +82,11 @@ local lastShare = nil
 local lastFamily = nil
 local lastText = nil
 local lastReady = nil
+-- Pass 6 round 12: the finished outcome stays on the bar for a short window instead of being
+-- overwritten by the next 0.2 s label tick.
+local OUTCOME_HOLD = 3.0
+local outcomeText = nil
+local outcomeUntil = 0
 local function draw()
 	local charge = tonumber(player:GetAttribute("HG_UltCharge")) or 0
 	local readyAt = tonumber(player:GetAttribute("HG_UltReadyAt")) or 0
@@ -95,10 +100,19 @@ local function draw()
 		lastFamily = family
 		fill.BackgroundColor3 = familyColour(family)
 	end
-	local text = Ultimate.label(charge, os.clock(), readyAt, family)
-	if text ~= lastText then
-		lastText = text
-		label.Text = text
+	local now = os.clock()
+	local text = Ultimate.label(charge, now, readyAt, family)
+	if outcomeText and now < outcomeUntil then
+		if outcomeText ~= lastText then
+			lastText = outcomeText
+			label.Text = outcomeText
+		end
+	else
+		outcomeText = nil
+		if text ~= lastText then
+			lastText = text
+			label.Text = text
+		end
 	end
 	local ready = share >= 1
 	if ready ~= lastReady then
@@ -147,7 +161,10 @@ if remote and remote:IsA("RemoteEvent") then
 			family = payload.family,
 			done = function()
 				-- the box that says what the final did, one short line, the same font as the talk box
-				label.Text = tostring(payload.outcome or payload.name or "")
+				outcomeText = tostring(payload.outcome or payload.name or "")
+				outcomeUntil = os.clock() + OUTCOME_HOLD
+				lastText = outcomeText
+				label.Text = outcomeText
 			end,
 		})
 	end)
