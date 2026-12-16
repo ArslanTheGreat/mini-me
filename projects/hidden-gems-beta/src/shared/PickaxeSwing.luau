@@ -20,7 +20,7 @@ PickaxeSwing.CLIP_ID = PickaxeClip.CLIP_ID
 -- PASS 329: the visible shoulder write runs after the Animator and after MoveFeel's sprint arms.
 PickaxeSwing.RENDER_NAME = "HG_PickaxeSwing_R6"
 PickaxeSwing.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 10
-PickaxeSwing.R6_WRITER = "shoulder Transform in BindToRenderStep after Animator"
+PickaxeSwing.R6_WRITER = "shoulder C0 in BindToRenderStep after Animator"
 
 local active = {} -- character -> state
 local anchors = {} -- character -> the joint pose at equip, so a swing cannot build on a swing
@@ -145,14 +145,14 @@ function PickaxeSwing.release(character)
 					hum.JumpPower = state.jumpPower
 				end
 			end
-			-- PASS 317: R6 writes the rest offset in C0, so put the C0 captured at swing start back on release.
+			-- PASS 330: restore the rest C0 and leave Transform at identity.
 			if state.r6 then
 				if state.shoulder then
 					pcall(function()
 						if state.shoulderBaseC0 then
 							state.shoulder.C0 = state.shoulderBaseC0
 						end
-						state.shoulder.Transform = state.shoulderBase or CFrame.identity
+						state.shoulder.Transform = CFrame.identity
 					end)
 				end
 				state.visiblePose = nil
@@ -169,7 +169,7 @@ function PickaxeSwing.attach(tool, character)
 	end
 	local joint = r6JointOf(character, PickaxeClip.R6_SHOULDER)
 	if joint then
-		anchors[character] = joint.Transform
+		anchors[character] = joint.C0
 	end
 	return joint
 end
@@ -205,12 +205,10 @@ end
 -- a length and no poses. The arm is driven from `PickaxeClip`'s keys on the joints R6 has: `Right Shoulder` takes
 -- the pitch (with the elbow fold added, because R6 has no elbow joint) and the roll, and `RootJoint` takes the
 -- waist as a pitch capped at 8 degrees.
--- PASS 329: WHY THE ARM STILL READ FROZEN. Writing `Right Shoulder.C0` in PreSimulation changed the property
--- and the attributes, but two later writers put the shoulder back before the screen drew: `MoveFeel` restored
--- `Right Shoulder.C0` to its rest value every render frame while idle, and the R6 Animator writes
--- `Transform` each frame. The writer is now the same cascade the animation system uses: PreSimulation advances the
--- clip clock, and a `BindToRenderStep` callback at `Enum.RenderPriority.Character.Value + 10` writes
--- `shoulder.Transform = shoulderBase * shoulderPose` after the Animator and after `MoveFeel` (Character + 1).
+-- PASS 330: WHY THE ARM WAS INVISIBLE IN PLAY. The swing wrote `Right Shoulder.Transform`, and the R6
+-- Animator overwrote it before the screen drew. The writer now drives `Right Shoulder.C0` in the render step
+-- after the Animator and after `MoveFeel` (Character + 1): the rest C0 captured at swing start is the base,
+-- the pose rotation is in the torso frame around the shoulder pivot, and `Transform` is left at identity.
 -- The pickaxe follows `Right Arm` through the `HGGrip` Motor6D on `Right Arm`; the handle is never moved directly.
 local writerBound = false
 
@@ -246,10 +244,10 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		holdFrames = strike.holdFrames,
 		startedWall = startedWall,
 		shoulder = shoulder,
-		shoulderBase = shoulder.Transform,
 		shoulderBaseC0 = if shoulder:IsA("Motor6D") then shoulder.C0 else nil,
 		visiblePose = CFrame.identity,
 	}
+	shoulder.Transform = CFrame.identity
 	-- Pass 161: the stand the swing started in, kept so the release can put it back exactly.
 	if hum then
 		state.sit = hum.Sit
@@ -283,8 +281,10 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		RunService:BindToRenderStep(PickaxeSwing.RENDER_NAME, PickaxeSwing.RENDER_PRIORITY, function()
 			for who, current in pairs(active) do
 				local live = current.r6 and current.shoulder
-				if live and live.Parent and current.visiblePose then
-					live.Transform = current.shoulderBase * current.visiblePose
+				if live and live.Parent and current.shoulderBaseC0 and current.visiblePose then
+					local pivot = current.shoulderBaseC0.Position
+					live.C0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0
+					live.Transform = CFrame.identity
 					if current.measureContact then
 						current.measureContact = false
 						measure(who, current, "Contact")

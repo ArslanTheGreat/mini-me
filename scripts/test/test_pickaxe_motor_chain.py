@@ -41,7 +41,7 @@ class PickaxeMotorChainTest(unittest.TestCase):
         self.assertIn("Players.PlayerRemoving:Connect(function(leaving)", self.swing)
         self.assertIn("player.CharacterRemoving:Connect(function()", self.swing)
         self.assertIn("state.shoulder.C0 = state.shoulderBaseC0", self.swing)
-        self.assertIn("state.shoulder.Transform = state.shoulderBase or CFrame.identity", self.swing)
+        self.assertIn("state.shoulder.Transform = CFrame.identity", self.swing)
         self.assertIn("active[character] = nil", self.swing)
         self.assertIn("anchors[character] = nil", self.swing)
 
@@ -50,7 +50,8 @@ class PickaxeMotorChainTest(unittest.TestCase):
         self.assertIn("PickaxeSwing.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 10", self.swing)
         self.assertIn("RunService:BindToRenderStep(PickaxeSwing.RENDER_NAME, PickaxeSwing.RENDER_PRIORITY",
                       self.swing)
-        self.assertIn("live.Transform = current.shoulderBase * current.visiblePose", self.swing)
+        self.assertIn("live.C0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0", self.swing)
+        self.assertIn("live.Transform = CFrame.identity", self.swing)
         self.assertIn("state.visiblePose = CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))",
                       self.swing)
         self.assertEqual(1, self.swing.count("RunService.PreSimulation:Connect"))

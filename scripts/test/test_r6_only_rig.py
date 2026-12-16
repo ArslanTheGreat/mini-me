@@ -39,7 +39,7 @@ class R6OnlyRigTest(unittest.TestCase):
             "PickaxeClip.sampleR6(state.elapsed)",
             'character:SetAttribute("HG_SwingRig", "R6")',
             "if not writerBound and type(RunService.BindToRenderStep) == \"function\" then",
-            "live.Transform = current.shoulderBase * current.visiblePose",
+            "live.C0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0",
             "return PickaxeSwing.playR6(character, kind, onImpact)",
         ):
             self.assertIn(phrase, swing, phrase)

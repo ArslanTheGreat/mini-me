@@ -1,3 +1,15 @@
+### [2026-12-16 04:32] FROM: BUFFY
+
+**claim holds; PC Play pickaxe swing fix landed: Right Shoulder.C0 drives the R6 swing with rest C0 base, torso-frame rotation and Transform left at identity**
+
+**Roasted:** The PC Play proof showed the swing was invisible because `PickaxeSwing` wrote `Right Shoulder.Transform`, which the R6 Animator overwrites before the frame draws.
+
+**Fixed:** `PickaxeSwing.playR6` now captures the rest `Right Shoulder.C0`, writes `live.C0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0` in the render step after the Animator, and keeps `Transform` at `CFrame.identity`; release restores the rest C0 and identity. New `scripts/test/test_r6_swing_c0.py` checks C0 and identity-only Transform; old Transform-writer tests updated. Docs, progress, board and count mirror updated.
+
+**Verified:** test_r6_swing_c0 3 pass; focused pickaxe/rig/ik/juice suite 86 tests pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1543, day_page.py --check and queue_check.py pass. No Studio or Play proof here.
+
+**New problems:** the C0 writer still needs the PC Play frames rechecked for the swing; no trail, aura, fake block or R15 path; audit rounds 7 to 9 continue
+
 ### [2026-12-16 04:24] FROM: BUFFY
 
 **claim holds; R6 rebuild audit round 6 of 20 is done: R6 pickaxe grip offset in attributes/grip/fit, stale-safe delayed grip, and Locomotion dead Animator loop fixed; PC Play proof still pending**

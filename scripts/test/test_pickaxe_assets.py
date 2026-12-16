@@ -138,7 +138,8 @@ class SwingTest(unittest.TestCase):
         self.assertNotIn("animator:LoadAnimation", self.src, "the R6 swing writes the shoulder, it loads no track")
         self.assertIn('PickaxeSwing.RENDER_NAME = "HG_PickaxeSwing_R6"', self.src)
         self.assertIn("RunService:BindToRenderStep(PickaxeSwing.RENDER_NAME, PickaxeSwing.RENDER_PRIORITY, function()", self.src)
-        self.assertIn("live.Transform = current.shoulderBase * current.visiblePose", self.src)
+        self.assertIn("live.C0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0", self.src)
+        self.assertIn("live.Transform = CFrame.identity", self.src)
 
     def test_the_clip_is_a_real_uploaded_asset(self) -> None:
         self.assertEqual(self.number(r"PickaxeClip\.CLIP_ID = (\d+)"), 74454413073147)
@@ -158,9 +159,10 @@ class SwingTest(unittest.TestCase):
         self.assertIn("local pose = PickaxeClip.sampleR6(state.elapsed)", self.src)
         self.assertIn("pose = PickaxeClip.sampleStrikeR6(state.comboStage, state.elapsed)", self.src)
         self.assertIn("state.visiblePose = CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))", self.src)
-        self.assertIn("live.Transform = current.shoulderBase * current.visiblePose", self.src)
-        # and the base pose goes back on release, so a swing cannot build on a swing
-        self.assertIn("state.shoulder.Transform = state.shoulderBase or CFrame.identity", self.src)
+        self.assertIn("live.C0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0", self.src)
+        self.assertIn("live.Transform = CFrame.identity", self.src)
+        # and the rest C0 goes back on release, with Transform left at identity
+        self.assertIn("state.shoulder.Transform = CFrame.identity", self.src)
         self.assertIn("state.shoulder.C0 = state.shoulderBaseC0", self.src)
 
     def test_the_pickaxe_is_held_by_a_motor6d(self) -> None:

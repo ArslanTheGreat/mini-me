@@ -166,3 +166,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **New problems:** non-player creatures/NPC still use their own R15 rigs (out of scope); no trail, aura, fake block, new limb C0 write or R15 player path; the PC Play proof remains separate.
 - **Not verified here:** no Studio or Play run.
 
+## 04:32 UTC - PC Play pickaxe swing fix
+
+- **Findings:** PC Play showed the swing was invisible because `PickaxeSwing` wrote `Right Shoulder.Transform`, which the R6 Animator overwrites.
+- **Fixed:** `PickaxeSwing.playR6` writes `Right Shoulder.C0` with the rest C0 as the pivot base and rotation in the torso frame; `Transform` stays `CFrame.identity` in the render callback and on release; new `scripts/test/test_r6_swing_c0.py` and updated old writer tests.
+- **Checks:** test_r6_swing_c0 3 pass; focused pickaxe/rig/ik/juice suite 86 tests pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1543, day_page.py --check and queue_check.py pass.
+- **New problems:** the pump needs the PC Play frames rechecked; audit rounds 7 to 9 continue.
+- **Not verified here:** no Studio or Play run.
+

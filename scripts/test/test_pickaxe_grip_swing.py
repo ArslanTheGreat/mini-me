@@ -94,19 +94,22 @@ class PickaxeGripSwingTest(unittest.TestCase):
         self.assertNotIn("handle.CFrame =", self.swing)
         self.assertNotIn("HGGrip", self.swing)
 
-    def test_r6_swing_writes_right_shoulder_transform_after_the_animator(self) -> None:
+    def test_r6_swing_writes_right_shoulder_c0_after_the_animator(self) -> None:
         self.assertIn("local function r6JointOf(character, name: string)", self.swing)
         self.assertIn("PickaxeClip.R6_SHOULDER", self.swing)
         self.assertIn("PickaxeSwing.RENDER_NAME = \"HG_PickaxeSwing_R6\"", self.swing)
         self.assertIn("PickaxeSwing.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 10", self.swing)
         self.assertIn("RunService:BindToRenderStep(PickaxeSwing.RENDER_NAME, PickaxeSwing.RENDER_PRIORITY", self.swing)
         self.assertIn("state.visiblePose = CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))", self.swing)
-        self.assertIn("shoulderBase = shoulder.Transform", self.swing)
+        self.assertNotIn("shoulderBase = shoulder.Transform", self.swing)
         self.assertIn("shoulderBaseC0 = if shoulder:IsA(\"Motor6D\") then shoulder.C0 else nil", self.swing)
-        self.assertIn("live.Transform = current.shoulderBase * current.visiblePose", self.swing)
+        self.assertIn("local pivot = current.shoulderBaseC0.Position", self.swing)
+        self.assertIn("live.C0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0", self.swing)
+        self.assertIn("live.Transform = CFrame.identity", self.swing)
+        self.assertIn("shoulder.Transform = CFrame.identity", self.swing)
         self.assertIn("state.shoulder.C0 = state.shoulderBaseC0", self.swing)
-        self.assertIn("state.shoulder.Transform = state.shoulderBase or CFrame.identity", self.swing)
-        # C0 was reset by MoveFeel and the R6 Animator every frame; the swing must not write it in the loop.
+        self.assertIn("state.shoulder.Transform = CFrame.identity", self.swing)
+        self.assertNotIn("live.Transform = current.shoulderBase * current.visiblePose", self.swing)
         self.assertNotIn("poseAtJoint", self.swing)
         self.assertNotIn("state.shoulder.C0 = poseAtJoint", self.swing)
         self.assertEqual(1, self.swing.count("RunService.PreSimulation:Connect"))
@@ -129,8 +132,9 @@ class PickaxeGripSwingTest(unittest.TestCase):
         self.assertIn("armState.wroteRight = true", movefeel)
         # The render callback is bound once and is the only place the visible R6 shoulder turn is written.
         self.assertIn("if not writerBound and type(RunService.BindToRenderStep) == \"function\" then", self.swing)
-        self.assertIn("live.Transform = current.shoulderBase * current.visiblePose", self.swing)
-        self.assertNotIn("state.shoulder.C0 = CFrame.Angles", self.swing)
+        self.assertIn("live.C0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0", self.swing)
+        self.assertIn("live.Transform = CFrame.identity", self.swing)
+        self.assertNotIn("live.Transform = current.shoulderBase * current.visiblePose", self.swing)
 
     def test_swing_uses_the_r6_strike_keys_and_contact_frame_seven(self) -> None:
         self.assertIn("PickaxeClip.sampleStrikeR6(state.comboStage, state.elapsed)", self.swing)
