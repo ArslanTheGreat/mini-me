@@ -115,27 +115,31 @@ MoveClip.JOINTS = {
 -- ITEM 12: angle rule. lat = dot(moveDir, right), q = clamp(speed / 26, 0, 1), A = 18 * lat * q.
 -- A is 0 straight forward or back or at rest, 12.5 at walk 18, 18 at sprint 26 in a full sideways move.
 function MoveClip.sideAngle(lat: number, speed: number): number
+	local cfg = MoveClip.UPGRADE_CFG
 	local l = math.clamp(tonumber(lat) or 0, -1, 1)
-	local q = math.clamp((tonumber(speed) or 0) / 26, 0, 1)
-	return 18 * l * q
+	local q = math.clamp((tonumber(speed) or 0) / cfg.sideSpeed, 0, 1)
+	return cfg.sideAngle * l * q
 end
 
 -- ITEM 12: ease in and out. Warp the phase so the swing slows near full stride and speeds through contact.
 function MoveClip.warpPhase(p: number): number
-	return p + 0.029 * math.sin(4 * math.pi * p)
+	local cfg = MoveClip.UPGRADE_CFG
+	return p + cfg.warp * math.sin(4 * math.pi * p)
 end
 
 -- ITEM 12: the swing with a 5% overshoot at full stride, returning to 0 at contact.
 function MoveClip.swingAt(p: number): number
+	local cfg = MoveClip.UPGRADE_CFG
 	local u = MoveClip.warpPhase(p)
 	local base = math.sin(2 * math.pi * u)
-	return base * (1 + 0.05 * math.abs(base) ^ 3)
+	return base * (1 + cfg.overshoot * math.abs(base) ^ 3)
 end
 
 -- ITEM 12: stop settle. Freeze the phase and scale the swing by (1 - t / 0.20)^2 over 0.20 s,
 -- with one 5% overshoot past rest before idle at 0.20 s.
 function MoveClip.settleScale(t: number): number
-	local seconds = 0.20
+	local cfg = MoveClip.UPGRADE_CFG
+	local seconds = cfg.settleSeconds
 	if not t or t <= 0 then
 		return 1
 	end
@@ -148,7 +152,7 @@ function MoveClip.settleScale(t: number): number
 		return base
 	end
 	local k = (u - 0.8) / 0.2
-	return base - 0.06 * math.sin(math.pi * k)
+	return base - cfg.settleOvershoot * math.sin(math.pi * k)
 end
 
 function MoveClip.strideFor(name: string): number
@@ -247,7 +251,7 @@ function MoveClip.upgradePose(name: string, p: number, dir)
 	local leftZ = if leftLeading then A else -A
 	local rightZ = if leftLeading then -A else A
 	-- Torso against hips: Root Y +8 at left contact and -8 at right contact; hips counter-rotate.
-	local twist = -8 * math.sin(tau * u) * amount
+	local twist = -(MoveClip.UPGRADE_CFG.twist or 8) * math.sin(tau * u) * amount
 	local height = n.bounce * math.abs(c) + n.flight * math.abs(c)
 	if n.breath then
 		height = n.bounce * (0.5 - 0.5 * c)

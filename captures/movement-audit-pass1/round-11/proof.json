@@ -1,0 +1,35 @@
+{
+  "pass": 1,
+  "round": 11,
+  "title": "Wire UPGRADE_CFG into pose helpers",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "fault": "MoveClip declared sideAngle 18, sideSpeed 26, warp 0.029, overshoot 0.05, settleSeconds 0.20, settleOvershoot 0.05 and twist 8 in UPGRADE_CFG, but the helper functions hardcoded the same numbers and ignored the table.",
+  "fix": "sideAngle, warpPhase, swingAt, settleScale and upgradePose twist now read their numbers from MoveClip.UPGRADE_CFG.",
+  "test_file": "scripts/test/test_movement_pass1_round11.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_movement_pass1_round11",
+  "focused_command": "",
+  "changed_files": [
+    "projects/hidden-gems-beta/src/shared/MoveClip.luau",
+    "scripts/test/test_movement_pass1_round11.py",
+    "docs/MOVEMENT-AUDIT-PASS1.md",
+    "README.md",
+    "projects/hidden-gems/progress.json",
+    "BOARD-BUFFY.md",
+    "captures/movement-audit-pass1/round-11/proof.md",
+    "captures/movement-audit-pass1/round-11/proof.json",
+    "captures/movement-audit-pass1/round-11/checks.log"
+  ],
+  "sprint_lean_conflict": {
+    "handoff_second_close_read": "18-20 degrees",
+    "repo_truth": "30-35 degrees, 31.6 mean / 32 peak in plans/MOVEMENT-CLOSE-READ.md and docs/R6-ACCEPTANCE.md",
+    "followed": "repo truth"
+  }
+}
