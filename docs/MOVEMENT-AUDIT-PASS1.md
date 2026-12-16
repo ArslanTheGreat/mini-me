@@ -47,6 +47,63 @@ This audit follows the repo truth and does not change the locked lean numbers to
 19. Check the no-backward-sprint dot against the flat camera forward.
 20. Stop old-body footstep sound and clear landing protection on body change or loss.
 
+## Close-out
+
+All 20 rounds are fixed in the repo with one focused test per round, one proof folder per round
+(`captures/movement-audit-pass1/round-01` to `round-20`), and one board heading per push. Every round is
+`TEST ONLY`: Studio is not reachable from this cloud chat, no Play frame was captured, no side-by-side Play
+comparison was made, and no fake Play frame or Play claim is stored.
+
+| round | commit | test | proof |
+| --- | --- | --- | --- |
+| 01 | `b6f6de62` | `scripts/test/test_movement_pass1_round01.py` | `captures/movement-audit-pass1/round-01/` |
+| 02 | `287cf47a` | `scripts/test/test_movement_pass1_round02.py` | `captures/movement-audit-pass1/round-02/` |
+| 03 | `de73a8ee` | `scripts/test/test_movement_pass1_round03.py` | `captures/movement-audit-pass1/round-03/` |
+| 04 | `0701ebb4` | `scripts/test/test_movement_pass1_round04.py` | `captures/movement-audit-pass1/round-04/` |
+| 05 | `0eb102a2` | `scripts/test/test_movement_pass1_round05.py` | `captures/movement-audit-pass1/round-05/` |
+| 06 | `ba64272a` | `scripts/test/test_movement_pass1_round06.py` | `captures/movement-audit-pass1/round-06/` |
+| 07 | `9ee51ab7` | `scripts/test/test_movement_pass1_round07.py` | `captures/movement-audit-pass1/round-07/` |
+| 08 | `e314647b` | `scripts/test/test_movement_pass1_round08.py` | `captures/movement-audit-pass1/round-08/` |
+| 09 | `07ae381d` | `scripts/test/test_movement_pass1_round09.py` | `captures/movement-audit-pass1/round-09/` |
+| 10 | `1d96f864` | `scripts/test/test_movement_pass1_round10.py` | `captures/movement-audit-pass1/round-10/` |
+| 11 | `84819a3d` | `scripts/test/test_movement_pass1_round11.py` | `captures/movement-audit-pass1/round-11/` |
+| 12 | `6011ff69` | `scripts/test/test_movement_pass1_round12.py` | `captures/movement-audit-pass1/round-12/` |
+| 13 | `314b3c72` | `scripts/test/test_movement_pass1_round13.py` | `captures/movement-audit-pass1/round-13/` |
+| 14 | `a71786ce` | `scripts/test/test_movement_pass1_round14.py` | `captures/movement-audit-pass1/round-14/` |
+| 15 | `f28fcd56` | `scripts/test/test_movement_pass1_round15.py` | `captures/movement-audit-pass1/round-15/` |
+| 16 | `019d596b` | `scripts/test/test_movement_pass1_round16.py` | `captures/movement-audit-pass1/round-16/` |
+| 17 | `06989e12` | `scripts/test/test_movement_pass1_round17.py` | `captures/movement-audit-pass1/round-17/` |
+| 18 | `fc7bc58e` | `scripts/test/test_movement_pass1_round18.py` | `captures/movement-audit-pass1/round-18/` |
+| 19 | `48aa3fd7` | `scripts/test/test_movement_pass1_round19.py` | `captures/movement-audit-pass1/round-19/` |
+| 20 | `ae325c91` | `scripts/test/test_movement_pass1_round20.py` | `captures/movement-audit-pass1/round-20/` |
+
+Every round's proof folder carries `proof.md`, `proof.json` and `checks.log`; each focused test failed on the
+pre-fix tree and passed after its fix; the locked baseline check (`python3 scripts/baseline.py verify`) stayed
+green on every round. `docs/PROOF-LEDGER.md` carries the 20 `movement pass 1` `TEST ONLY` rows.
+
+### Real PC Play proof still owed for movement rounds 16 to 20
+
+The runbook `docs/MOVEMENT-PLAY-PROOF.md` names the real PC/laptop Play proof still owed for movement rounds 16
+to 20 against the owner's MP4 clips 8865 to 8868; none of it was taken from this cloud chat. Each round needs one
+Play pass and five frames under `captures/movement-r6/round-16` to `round-20`:
+
+- **Round 16 - planted share / feet slide at 0.70:** stride vs speed and ground lock; walk 18 and sprint 26 real
+  speed over 8 s, planted share near 1.00, stride separation, hip/torso, stop without slide.
+- **Round 17 - back reversal 46 degrees off travel:** heading vs travel at the S reversal, 0 degrees off travel,
+  back walk 18 with no backward sprint, A/D sidestep and W+A diagonal.
+- **Round 18 - lean at rest, growth with speed, return to 0 on release:** lean 0 at rest, walk/sprint lean growth,
+  return to 0 after release, FOV 70 to 78, strafe/back lean; record both sprint lean reads (repo truth 30-35
+  degrees, measured 31.6 mean / 32 peak; handoff second close read 18-20 degrees).
+- **Round 19 - proof camera / nameplate out of frame:** walk, sprint, strafe, back and crouch frames with the full
+  body visible and no nameplate card over the head or torso.
+- **Round 20 - final check for walk, sprint, strafe, back and crouch:** all five modes in one Play pass with real
+  speed, planted share, stride separation, lean/hip/torso, reversal and `nameplate_in_frame` recorded.
+
+The known sprint lean conflict stays recorded and unresolved here: the handoff's second close read says 18-20
+degrees; `plans/MOVEMENT-CLOSE-READ.md` and the repo Play PASS record say 30-35 degrees with 31.6 mean / 32 peak.
+This audit followed the repo truth and changed no locked baseline number (walk 18, sprint 26, turn, walkReverse,
+rigidity, walk clip id).
+
 ## Round log
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.

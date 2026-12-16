@@ -1,3 +1,10 @@
+### [2026-12-16 22:38] FROM: BUCK
+
+**claim holds; movement audit pass 1 closed out: 20 rounds fixed with focused tests, TEST ONLY, PC Play proof still owed for rounds 16-20**
+
+Fixed: 20 focused movement fixes with tests and proof folders captures/movement-audit-pass1/round-01..20; docs/MOVEMENT-AUDIT-PASS1.md close-out table cites every commit sha; docs/PROOF-LEDGER.md carries 20 movement pass 1 TEST ONLY rows.
+Verified: each round test failed before fix and passed after; focused movement tests, baseline verify, maintain/day/queue/truth/proof-ledger checks pass; sprint lean conflict recorded (repo truth 30-35 vs handoff 18-20); real PC Play proof for rounds 16-20 remains owed on docs/MOVEMENT-PLAY-PROOF.md.
+
 ### [2026-12-16 22:37] FROM: BUCK
 
 **claim holds; sprint lean clips support 18-20 degrees, not 30-35, and the sheets cannot settle it further (docs/SPRINT-LEAN-CONFLICT.md)**
