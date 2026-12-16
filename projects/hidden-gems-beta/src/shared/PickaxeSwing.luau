@@ -46,6 +46,8 @@ PickaxeSwing.CLIP_ID = PickaxeClip.CLIP_ID
 PickaxeSwing.RENDER_NAME = "HG_PickaxeSwing_R6"
 PickaxeSwing.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 10
 PickaxeSwing.R6_WRITER = "shoulder Transform in BindToRenderStep after Animator"
+PickaxeSwing.R15_WRITER = "R15 RightShoulder, RightElbow and Waist Transforms in BindToRenderStep after Animator"
+PickaxeSwing.R15_JOINTS = { "RightShoulder", "RightElbow", "Waist" }
 
 local active = {} -- character -> state
 local anchors = {} -- character -> the joint pose at equip, so a swing cannot build on a swing
@@ -79,6 +81,19 @@ local function r6JointOf(character, name: string)
 		end
 	end
 	return nil
+end
+
+-- Pass 174: an R15 avatar has RightShoulder, RightElbow and Waist, so the same five keys drive those three
+-- joints by name. The grip is already shared through Pickaxe.grip (RightHand on R15, Right Arm on R6).
+local function r15JointsOf(character)
+	local found = {}
+	for _, name in ipairs(PickaxeSwing.R15_JOINTS) do
+		local joint = jointOf(character, name)
+		if joint then
+			found[name] = joint
+		end
+	end
+	return found
 end
 
 local function toolOf(character)
@@ -216,6 +231,17 @@ function PickaxeSwing.release(character)
 			end
 			state.visiblePose = nil
 		end
+		if state and state.r15 then
+			for name, base in pairs(state.r15Base or {}) do
+				local joint = state.r15Joints and state.r15Joints[name]
+				if joint and joint.Parent then
+					pcall(function()
+						joint.Transform = base
+					end)
+				end
+			end
+			state.visiblePose = nil
+		end
 	end
 	return true
 end
@@ -272,6 +298,38 @@ end
 -- The pickaxe follows `Right Arm` through the `HGGrip` Motor6D on `Right Arm`; the handle is never moved directly.
 local writerBound = false
 
+local function ensureWriter()
+	if not writerBound and type(RunService.BindToRenderStep) == "function" then
+		writerBound = true
+		RunService:BindToRenderStep(PickaxeSwing.RENDER_NAME, PickaxeSwing.RENDER_PRIORITY, function()
+			for who, current in pairs(active) do
+				if current.r6 then
+					local live = current.shoulder
+					if live and live.Parent and current.visiblePose then
+						live.Transform = current.shoulderBase * current.visiblePose
+						if current.measureContact then
+							current.measureContact = false
+							measure(who, current, "Contact")
+						end
+					end
+				elseif current.r15 and current.visiblePose then
+					local pose = current.visiblePose
+					for name, base in pairs(current.r15Base or {}) do
+						local joint = current.r15Joints and current.r15Joints[name]
+						if joint and joint.Parent then
+							joint.Transform = base * (pose[name] or CFrame.identity)
+						end
+					end
+					if current.measureContact then
+						current.measureContact = false
+						measure(who, current, "Contact")
+					end
+				end
+			end
+		end)
+	end
+end
+
 function PickaxeSwing.playR6(character, kind, onImpact)
 	-- Bare hands still swing on the same R6 arm; with no pickaxe there is no handle to measure.
 	local shoulder = r6JointOf(character, PickaxeClip.R6_SHOULDER)
@@ -317,6 +375,7 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	end
 			active[character] = state
 	character:SetAttribute("HG_SwingSource", state.source)
+	character:SetAttribute("HG_SwingRig", "R6")
 	character:SetAttribute("HG_SwingWriter", PickaxeSwing.R6_WRITER)
 	character:SetAttribute("HG_SwingWriterPriority", PickaxeSwing.RENDER_PRIORITY)
 	character:SetAttribute("HG_ComboStage", stage)
@@ -335,21 +394,81 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	character:SetAttribute("HG_ComboHold", strike.holdFrames)
 	character:SetAttribute("HG_ComboStageFrames", strike.totalFrames)
 	measure(character, state, "Rest")
-	if not writerBound and type(RunService.BindToRenderStep) == "function" then
-		writerBound = true
-		RunService:BindToRenderStep(PickaxeSwing.RENDER_NAME, PickaxeSwing.RENDER_PRIORITY, function()
-			for who, current in pairs(active) do
-				local live = current.r6 and current.shoulder
-				if live and live.Parent and current.visiblePose then
-					live.Transform = current.shoulderBase * current.visiblePose
-					if current.measureContact then
-						current.measureContact = false
-						measure(who, current, "Contact")
-					end
-				end
-			end
-		end)
+	ensureWriter()
+	print(string.format("[Swing] %s stage %d %s: %s", state.kind, stage, strike.name, state.source))
+	return PickaxeClip.LENGTH
+end
+
+-- Pass 174: the R15 route. The place loads some players on R15, so the same five keys and combo rows play on
+-- RightShoulder, RightElbow and Waist. Base Transforms are captured at swing start and written after the Animator.
+function PickaxeSwing.playR15(character, kind, onImpact)
+	local joints = r15JointsOf(character)
+	if not joints.RightShoulder then
+		print("[Swing] no R15 RightShoulder on this rig: no swing")
+		return 0
 	end
+	local hum = character:FindFirstChildOfClass("Humanoid")
+	local stage = 1
+	local requestedStage = character:GetAttribute("HG_ComboStage")
+	if type(requestedStage) == "number" and requestedStage >= 1 then
+		stage = math.clamp(math.floor(requestedStage), 1, PickaxeClip.COMBO_STRIKE_COUNT)
+	end
+	local strike = PickaxeClip.strike(stage)
+	local startedWall = workspace:GetServerTimeNow()
+	local base = {}
+	for name, joint in pairs(joints) do
+		base[name] = joint.Transform
+	end
+	local state = {
+		kind = kind or "swing",
+		elapsed = 0,
+		fired = false,
+		onImpact = onImpact,
+		source = "code keys on R15 joints, 20 frames at 30 fps",
+		r6 = false,
+		r15 = true,
+		comboStage = stage,
+		comboName = strike.name,
+		contactFrame = strike.contactFrame,
+		contactTime = strike.contactTime,
+		followFrame = strike.followFrame,
+		followTime = strike.followTime,
+		stageFrames = strike.totalFrames,
+		holdFrames = strike.holdFrames,
+		startedWall = startedWall,
+		r15Joints = joints,
+		r15Base = base,
+		pose = {},
+		visiblePose = nil,
+	}
+	if hum then
+		state.sit = hum.Sit
+		state.platformStand = hum.PlatformStand
+		state.walkSpeed = hum.WalkSpeed
+		state.jumpPower = hum.JumpPower
+	end
+	active[character] = state
+	character:SetAttribute("HG_SwingSource", state.source)
+	character:SetAttribute("HG_SwingRig", "R15")
+	character:SetAttribute("HG_SwingWriter", PickaxeSwing.R15_WRITER)
+	character:SetAttribute("HG_SwingWriterPriority", PickaxeSwing.RENDER_PRIORITY)
+	character:SetAttribute("HG_ComboStage", stage)
+	character:SetAttribute("HG_ComboName", strike.name)
+	character:SetAttribute("HG_ContactFrame", strike.contactFrame)
+	character:SetAttribute("HG_ContactTime", strike.contactTime)
+	character:SetAttribute("HG_ContactFrames", PickaxeClip.contactFramesText())
+	character:SetAttribute("HG_SwingFrames", strike.frames)
+	character:SetAttribute("HG_SwingHoldFrames", strike.holdFrames)
+	character:SetAttribute("HG_SwingStageFrames", strike.totalFrames)
+	character:SetAttribute("HG_ComboTotalFrames", PickaxeClip.COMBO_TOTAL_FRAMES)
+	character:SetAttribute("HG_ComboTotalSeconds", PickaxeClip.COMBO_TOTAL_SECONDS)
+	character:SetAttribute("HG_SwingStartWall", startedWall)
+	character:SetAttribute("HG_ComboFollowFrame", strike.followFrame)
+	character:SetAttribute("HG_ComboFollowTime", strike.followTime)
+	character:SetAttribute("HG_ComboHold", strike.holdFrames)
+	character:SetAttribute("HG_ComboStageFrames", strike.totalFrames)
+	measure(character, state, "Rest")
+	ensureWriter()
 	print(string.format("[Swing] %s stage %d %s: %s", state.kind, stage, strike.name, state.source))
 	return PickaxeClip.LENGTH
 end
@@ -358,9 +477,16 @@ function PickaxeSwing.play(character, kind, onImpact)
 	if not character then
 		return 0
 	end
-	-- PASS 290: one route only. The clip route (IK, the uploaded track, the motor chain) is gone from the call
-	-- path: the uploaded asset loads with 0 keyframes, `PickaxeIK` looks for R15 part names, and the motor chain
-	-- was measured not to move the arm. `playR6` writes the keys on the joints R6 has.
+	-- PASS 290: the clip route (IK, the uploaded track, the motor chain) is gone from the call path: the uploaded
+	-- asset loads with 0 keyframes and the motor chain was measured not to move the arm. Pass 174 adds the R15
+	-- route beside the R6 route: R6 writes the shoulder, R15 writes RightShoulder, RightElbow and Waist.
+	local hum = character:FindFirstChildOfClass("Humanoid")
+	local r6Shoulder = r6JointOf(character, PickaxeClip.R6_SHOULDER)
+	local r15 = (hum ~= nil and hum.RigType == Enum.HumanoidRigType.R15)
+		or (not r6Shoulder and jointOf(character, "RightShoulder") ~= nil)
+	if r15 then
+		return PickaxeSwing.playR15(character, kind, onImpact)
+	end
 	return PickaxeSwing.playR6(character, kind, onImpact)
 end
 
@@ -412,6 +538,27 @@ RunService.PreSimulation:Connect(function(dt)
 			character:SetAttribute("HG_SwingPitch", pose.pitch)
 			character:SetAttribute("HG_SwingRoll", pose.roll)
 			character:SetAttribute("HG_SwingRootPitch", pose.rootPitch)
+			if state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) and not state.fired then
+				fireImpact(character, state)
+				state.measureContact = true
+			end
+			if state.elapsed >= PickaxeClip.LENGTH then
+				character:SetAttribute("HG_SwingDone", state.fired)
+				PickaxeSwing.release(character)
+			end
+			continue
+		end
+		if state.r15 then
+			local pose = state.pose or {}
+			state.pose = pose
+			if (state.comboStage or 1) > 1 then
+				PickaxeClip.sampleStrikeInto(state.comboStage, state.elapsed, pose)
+			else
+				PickaxeClip.sampleInto(state.elapsed, pose)
+			end
+			state.visiblePose = pose
+			local frameNow = math.clamp(state.elapsed * PickaxeClip.FPS, 0, PickaxeClip.LENGTH_FRAMES)
+			character:SetAttribute("HG_SwingFrameNow", frameNow)
 			if state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) and not state.fired then
 				fireImpact(character, state)
 				state.measureContact = true

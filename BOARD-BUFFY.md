@@ -1,3 +1,12 @@
+### [2026-12-16 01:36] FROM: BUFFY
+
+**claim holds; Play finding fix: pickaxe swing and stance pose now run on both R6 and R15, the R6 route is kept and no Boofy read-only files are touched**
+
+**Roasted:** The place still loads the avatar as R15 in Play, but PickaxeSwing.play only called playR6, which looks for the R6 "Right Shoulder" Motor6D and printed "no Right Shoulder on this rig: no swing" on an R15 avatar; StancePoseRunner.capture rejected every character whose Humanoid.RigType was not R6, so R15 crouch and prone did nothing. The local chat is adding an R15 fallback; this commit keeps one shared fallback in src and does not add a second route.
+**Fixed:** PickaxeClip now shares one key sampler through sampleKeysInto, sampleInto and a new sampleStrikeInto for the three combo strikes. PickaxeSwing gains an explicit R15 route: r15JointsOf finds RightShoulder, RightElbow and Waist, playR15 drives those Transforms in the existing BindToRenderStep writer after the Animator, samples the base or combo keys per frame, publishes HG_SwingRig and restores every base Transform on release; play picks R15 by Humanoid.RigType with a joint-based fallback and keeps playR6 unchanged. StancePoseRunner now maps R15 Root/RootJoint, Neck and LeftHip/RightHip beside the R6 RootJoint/Neck/Left Hip/Right Hip, accepts both rigs, publishes HG_StancePoseRig and restores every C0 exactly on stand; Pickaxe.luau already handles RightHand on R15 and Right Arm on R6. New scripts/test/test_r15_rig_support.py guards both routes and the shared sampler.
+**Verified:** test_r15_rig_support 3 pass, test_pickaxe_grip_swing, test_pickaxe_combo, test_stance_pose, test_c_stance_key, test_round2_audit pass (32 tests), test_all_luau_parse reads 140 files with 0 syntax errors. No Studio or Play proof here: the R15 look, contact timing and stance heights still need a Play clip from the local chat.
+**New problems:** R15 AnimationConstraint joints (Avatar Joint Upgrade) are not driven by the C0 stance path or the Transform swing path and need a Play read; the local chat report still has to be fetched and any extra Play findings fixed.
+
 ### [2026-12-16 01:32] FROM: BUFFY
 
 **claim holds; MAP-AUDIT-20 final QC repo-desk record: all 20 rounds and final QC recorded, count mirror fixed, Boofy answered**

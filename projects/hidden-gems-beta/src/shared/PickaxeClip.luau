@@ -251,9 +251,8 @@ function PickaxeClip.poseAt(index: number)
 end
 
 -- The pose at a moment of the clip, written into `out` so the swing loop allocates nothing per frame.
-function PickaxeClip.sampleInto(time: number, out)
+local function sampleKeysInto(keys, time: number, out)
 	local t = math.clamp(time, 0, PickaxeClip.LENGTH)
-	local keys = PickaxeClip.KEYS
 	if t <= keys[1].frame / PickaxeClip.FPS then
 		local first = keys[1]
 		out.RightShoulder = shoulderFrame(first.RightShoulder or 0, first.RightShoulderRoll or 0)
@@ -286,6 +285,16 @@ function PickaxeClip.sampleInto(time: number, out)
 	out.RightElbow = elbowFrame(last.RightElbow or 0)
 	out.Waist = waistFrame(last.Waist or 0)
 	return out
+end
+
+function PickaxeClip.sampleInto(time: number, out)
+	return sampleKeysInto(PickaxeClip.KEYS, time, out)
+end
+
+-- The R15 pose for one of the three combo strikes: 1 down-and-across, 2 wide roll, 3 short chop.
+function PickaxeClip.sampleStrikeInto(stage: number, time: number, out)
+	local row = PickaxeClip.strike(stage)
+	return sampleKeysInto(row.keys, time, out)
 end
 
 -- The pose at a moment of the clip. Pure: no instances, so a test and the log read the same numbers.

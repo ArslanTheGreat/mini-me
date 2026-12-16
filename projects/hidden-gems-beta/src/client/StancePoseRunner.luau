@@ -31,15 +31,26 @@ local JOINT_KEYS = {
 	["Right Hip"] = "rightHip",
 }
 
+-- Pass 174: R15 avatars use Root/Waist, Neck and LeftHip/RightHip instead of the R6 names. The same
+-- crouch and prone rows apply to both rigs; the writer runs after the Animator and restores every C0.
+local JOINT_KEYS_R15 = {
+	Root = "root",
+	RootJoint = "root",
+	Waist = "waist",
+	Neck = "neck",
+	LeftHip = "leftHip",
+	RightHip = "rightHip",
+}
+
 local function round2(value: number): number
 	return math.floor(value * 100 + 0.5) / 100
 end
 
-local function findJoints(character)
+local function findJoints(character, keys)
 	local found = {}
 	for _, item in ipairs(character:GetDescendants()) do
 		if item:IsA("Motor6D") then
-			local key = JOINT_KEYS[item.Name]
+			local key = keys[item.Name]
 			if key and not found[key] then
 				found[key] = item
 			end
@@ -48,16 +59,24 @@ local function findJoints(character)
 	return found
 end
 
+local function rigOf(humanoid): string
+	if humanoid.RigType ~= Enum.HumanoidRigType.R6 then
+		return "R15"
+	end
+	return "R6"
+end
+
 local function capture(character)
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
-	if not humanoid or humanoid.RigType ~= Enum.HumanoidRigType.R6 then
+	if not humanoid then
 		return nil
 	end
-	local joints = findJoints(character)
+	local rig = rigOf(humanoid)
+	local joints = findJoints(character, if rig == "R15" then JOINT_KEYS_R15 else JOINT_KEYS)
 	if not (joints.root and joints.leftHip and joints.rightHip) then
 		if warnedCharacter ~= character then
 			warnedCharacter = character
-			warn(string.format("[Stance] no R6 RootJoint/hips on %s: no stance pose", tostring(character.Name)))
+			warn(string.format("[Stance] no %s RootJoint/hips on %s: no stance pose", rig, tostring(character.Name)))
 		end
 		return nil
 	end
@@ -68,6 +87,7 @@ local function capture(character)
 	return {
 		character = character,
 		humanoid = humanoid,
+		rig = rig,
 		joints = joints,
 		baseC0 = baseC0,
 		baseHipHeight = humanoid.HipHeight,
@@ -159,12 +179,13 @@ local function publish(entry, key)
 	local character = entry.character
 	local metrics = StancePose.metrics(key)
 	local currentHip = if entry.humanoid and entry.humanoid.Parent then entry.humanoid.HipHeight else entry.baseHipHeight
-	local signature = string.format("%s|%.3f", key, currentHip)
+	local signature = string.format("%s|%s|%.3f", entry.rig or "R6", key, currentHip)
 	if entry.published == signature then
 		return
 	end
 	entry.published = signature
 	character:SetAttribute("HG_StancePose", key)
+	character:SetAttribute("HG_StancePoseRig", entry.rig or "R6")
 	character:SetAttribute("HG_StancePoseWriter", StancePoseRunner.RENDER_WRITER)
 	character:SetAttribute("HG_StancePosePriority", StancePoseRunner.RENDER_PRIORITY)
 	character:SetAttribute("HG_StancePoseRootY", round2(metrics.rootY))
@@ -226,6 +247,6 @@ end)
 
 RunService:BindToRenderStep(StancePoseRunner.RENDER_NAME, StancePoseRunner.RENDER_PRIORITY, frame)
 
-print("[Stance] R6 pose ready: stand 5.0, crouch 3.56, prone 1.20; C input and speed stay in PlayerMoves")
+print("[Stance] R6 and R15 pose ready: stand 5.0, crouch 3.56, prone 1.20; C input and speed stay in PlayerMoves")
 
 return StancePoseRunner
