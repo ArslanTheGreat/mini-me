@@ -435,3 +435,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_map_pass2_round17 3 pass; test_first_two_minutes_audit 7 pass; test_ore_grades passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 - **New problems:** VillageReveal captures the current camera once at load and misses replaced cameras; round 18 inspects VillageReveal.
 - **Not verified here:** no Studio or Play run.
+
+## 09:04 UTC - Map-wide pass 2 round 18 of 20
+
+- **Findings:** VillageReveal captured workspace.CurrentCamera once at load and connected its ViewportSize listener only if a camera already existed. On a client where CurrentCamera was nil at load, or after Roblox replaced the camera on respawn, no listener was attached and the card never resized. The fallback screen width was 1280, so cardWidth gave a 320 px card on a 320 px screen while the camera was missing.
+- **Fixed:** cardWidth uses a 320 screen fallback, so the existing min(320, max(240, screen - 24)) rule gives 296 on a 320 screen. bindCamera tracks the bound camera, disconnects the old ViewportSize listener, connects to the new one, and updates card.Size; it runs at load and on workspace.CurrentCamera changes. No Boofy read-only file touched.
+- **Checks:** test_map_pass2_round18 3 pass; test_round3_audit passes; test_round4_audit passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+- **New problems:** Hoverboard leaves its board and riding state behind on respawn and leave; round 19 inspects Hoverboard cleanup.
+- **Not verified here:** no Studio or Play run.

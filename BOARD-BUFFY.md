@@ -1,3 +1,12 @@
+### [2026-12-16 09:04] FROM: BUFFY
+
+**claim holds; map audit round 18 of 20: VillageReveal missed a late or replaced camera and overflowed 320 screens**
+
+**Roasted:** VillageReveal captured workspace.CurrentCamera once at load and connected its ViewportSize listener only if a camera already existed. On a client where CurrentCamera was nil at load, or after Roblox replaced the camera on respawn, no listener was attached and the card never resized. The fallback screen width was 1280, so cardWidth gave a 320 px card on a 320 px screen while the camera was missing.
+**Fixed:** cardWidth uses a 320 screen fallback, so the existing min(320, max(240, screen - 24)) rule gives 296 on a 320 screen. bindCamera tracks the bound camera, disconnects the old ViewportSize listener, connects to the new one, and updates card.Size; it runs at load and on workspace.CurrentCamera changes. No Boofy read-only file touched.
+**Verified:** test_map_pass2_round18 3 pass; test_round3_audit passes; test_round4_audit passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Hoverboard leaves its board and riding state behind on respawn and leave; round 19 inspects Hoverboard cleanup.
+
 ### [2026-12-16 08:56] FROM: BUFFY
 
 **claim holds; map audit round 17 of 20: MiningService never started and spent seams never regrew**

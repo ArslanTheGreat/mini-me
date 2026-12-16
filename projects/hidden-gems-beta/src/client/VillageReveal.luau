@@ -36,7 +36,7 @@ gui.Parent = playerGui
 
 local function cardWidth(): number
 	local camera = workspace.CurrentCamera
-	local screen = camera and camera.ViewportSize.X or 1280
+	local screen = camera and camera.ViewportSize.X or 320
 	return math.min(320, math.max(240, screen - 24))
 end
 
@@ -147,12 +147,27 @@ running.Text = "Cores 0"
 running.TextTransparency = 1
 running.Parent = card
 
-local camera = workspace.CurrentCamera
-if camera then
-	camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
-		card.Size = UDim2.fromOffset(cardWidth(), 132)
-	end)
+local boundCamera = nil
+local viewportConnection = nil
+local function bindCamera()
+	local camera = workspace.CurrentCamera
+	if camera == boundCamera then
+		return
+	end
+	if viewportConnection then
+		viewportConnection:Disconnect()
+		viewportConnection = nil
+	end
+	boundCamera = camera
+	if camera then
+		viewportConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+			card.Size = UDim2.fromOffset(cardWidth(), 132)
+		end)
+	end
+	card.Size = UDim2.fromOffset(cardWidth(), 132)
 end
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
+bindCamera()
 
 local hiding = false
 local toastToken = 0
