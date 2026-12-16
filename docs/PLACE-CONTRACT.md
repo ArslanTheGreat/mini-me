@@ -38,6 +38,11 @@ If the code drifts, the test names the row and the two numbers.
 | ore-nodes-per-map | 6 | projects/hidden-gems-beta/src/server/OreNodes.luau | 21 | `OreNodes.SIX`: the nodes adopted in each `HG_Ore_<map>` folder, one roman letter a node | locked |
 | creature-kinds | 6 | projects/hidden-gems-beta/src/server/CreatureLife.luau | 40 | the rows in `KINDS`: the owner's four kinds, plus the bat and the lion, all on one loop | locked |
 
+**R6-only player note (2026-12-16 01:45 UTC):** the owner's Play report says the player rig is R6,
+the look matches, and the swing and crouch/prone show. `BlockyBody` sets R6 and the R6 hip height.
+The `locomotion-clips` row still names five R15 clips; the build chat's R6-only commit must say
+whether those clips stay for NPCs or leave the player. That row stays locked until the answer lands.
+
 ## Evidence - the place version each row was read in
 
 One line per row that a finished job closed. **version** is the place version the number was read

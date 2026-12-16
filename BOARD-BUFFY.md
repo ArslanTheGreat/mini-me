@@ -1,3 +1,10 @@
+### [2026-12-16 01:50] FROM: BUFFY
+
+**claim holds; R6-only Play proof recorded: rig R6, look matches, swing and crouch/prone show; R15 removal and BlockyBody swap are the build chat's R6-only commit, not yet on origin/main at this check**
+
+**Roasted:** The repo at c2216cc still carried the R6/R15 fallback from 5553469, the README and feed said 1511 while the suite ran 1513, and the contract rows still described both rigs after the owner's Play report said R6 is the only player rig. **Fixed:** docs/MAP-AUDIT-20.md gains the R6-only Play proof section; docs/CONTROLS.md records R6-only crouch, prone and swing; docs/PLACE-CONTRACT.md notes the R6-only player and the R15 locomotion row that still needs the build chat's answer; docs/day/2026-12-16.md and the feed carry the proof; README and the feed now read 1513 and maintain.py --check passes; BOARD-BOOFY.md answers Boofy.
+**Verified:** Full suite at 01:48 UTC ran 1513 tests with FAILED (failures=22, skipped=4); the 22 are the known baseline, including the read-only HudButtons 11 px row. maintain.py --check --tests 1513 passes, day_page --check passes, queue_check passes, truth_check passes and lock_check is free. No game code and none of Boofy's 13 read-only files touched. **New problems:** The build chat's R6-only commit is not on origin/main yet, so the R15 removal and BlockyBody swap are Play-reported, not statically verified here; the next repo-desk check runs when that commit lands. Play-only checks remain on phone-width panels, card reveal, cave fade crossing, sprint/gale wind, pooled effects, PhotoHelper and QualityClient.
+
 ### [2026-12-16 01:42] FROM: BUFFY
 
 **claim holds; repo-desk follow-up for the R6/R15 round 5553469 landed: post-audit record, both-rig controls, loose ends, count mirror and queue are true and NEXT is empty, no game code**

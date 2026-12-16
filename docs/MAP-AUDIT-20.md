@@ -153,9 +153,28 @@ stance pose did nothing on an R15 rig. `5553469` adds one shared R15 route besid
   --ack-source --tests 1511`). Focused run 32 tests pass; `test_all_luau_parse` reads 140 files with 0
   syntax errors.
 
-**No Studio or Play proof here.** The R15 pose look, contact timing, stance heights and the
-`AnimationConstraint` (Avatar Joint Upgrade) joint kind still need a Play read from the local chat;
-the local chat's own R15 fallback stays the one fallback to keep in sync rather than duplicate.
+**No Studio or Play proof here for `5553469`.** The R15 pose look, contact timing, stance heights and
+the `AnimationConstraint` (Avatar Joint Upgrade) joint kind still need a Play read from the local
+chat; the local chat's own R15 fallback stays the one fallback to keep in sync rather than duplicate.
+
+## R6-only Play proof (2026-12-16 01:45 UTC)
+
+The owner's Play report: the avatar loads as R6, the look matches, the pickaxe swing shows, and
+crouch and prone show. R6 is the only player rig. The build chat's R6-only commit removes the R15
+swing and stance paths added in `5553469` and swaps the player avatar to `BlockyBody`.
+
+- `BlockyBody` is the server guard that sets `Humanoid.RigType = R6`, turns the player's own
+  appearance off and keeps the R6 hip height; `ServerGuard` already sets R6.
+- The R6 swing and stance paths are the ones proven in Play; the R15 paths in `PickaxeSwing` and
+  `StancePoseRunner` are the ones the R6-only commit removes.
+- **Repo check at `c2216cc`:** the R6-only commit is not on `origin/main` yet, so this repo still
+  carries the R6/R15 fallback from `5553469`. The R15 removal and the `BlockyBody` swap are
+  Play-reported, not statically verified here.
+- **Contract rows:** `docs/CONTROLS.md` records R6-only crouch, prone and swing. `docs/PLACE-CONTRACT.md`
+  still names five R15 locomotion clips; the R6-only commit must say whether those clips stay for
+  NPCs or leave the player. That row stays locked until the answer lands.
+- **Count:** full suite at 01:48 UTC ran **1513 tests** (`FAILED (failures=22, skipped=4)`); README
+  and the feed now read 1513.
 
 ## Round 1 starting points
 

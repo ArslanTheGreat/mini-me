@@ -28,11 +28,11 @@ Spec only. No game code. Phone-first: every move works with one thumb at a time.
 - **Right click and gamepad Y** are the only `HG_Use` bindings in `ToolInput`; Q was removed from
   `HG_Use` in round 2.
 - **C** cycles stand -> crouch -> prone -> stand in `PlayerMoves`; `60af8a8` makes the stock R6
-  body visibly pose for crouch and prone; `5553469` adds the R15 `Root`/`LeftHip`/`RightHip` route
-  beside it, so crouch and prone work on both rigs.
-- **Swing on both rigs (`5553469`):** `PickaxeSwing` keeps the R6 `Right Shoulder` writer and adds the
-  R15 `RightShoulder`, `RightElbow` and `Waist` writer; no second fallback is added while the local
-  chat brings its R15 fallback into the place.
+  body visibly pose for crouch and prone. The owner's Play report on 2026-12-16 confirms R6 crouch
+  and prone show; R6 is the only player rig.
+- **Swing on R6:** `PickaxeSwing` writes the R6 `Right Shoulder` `Transform` after the Animator; the
+  owner's Play report confirms the swing shows. The R15 route added in `5553469` is removed by the
+  build chat's R6-only commit; this repo at `c2216cc` still carries it until that commit lands.
 - **Final QC (round 20, `6dc44bf3`):** no key changed after round 3. PhotoHelper now exposes
   `_G.HG_SHOT` and `_G.HG_CAM_RELEASE`; it adds no on-screen button. The only failing UI contract
   row is the read-only `HudButtons` 11 px font.

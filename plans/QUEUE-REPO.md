@@ -179,14 +179,21 @@ this file does not copy them. This side does not edit `src`: the build side owns
   now read 20 open and 8 closed. No game code.
 
 - The MAP-AUDIT-20 follow-up for the R6/R15 Play finding round `5553469`: recorded the post-audit round in docs/MAP-AUDIT-20.md, updated docs/CONTROLS.md and docs/day/2026-12-16.md, refreshed the test count mirror with maintain.py and left no game code in this repo-desk pass.
+- The R6-only Play proof record: the owner's Play report (rig R6, look matches, swing and
+  crouch/prone show) is in `docs/MAP-AUDIT-20.md`, `docs/CONTROLS.md`, `docs/PLACE-CONTRACT.md`,
+  `docs/day/2026-12-16.md` and the feed; the count mirror reads 1513 and `maintain.py --check`
+  passes; `BOARD-BOOFY.md` answers Boofy. The build chat's R6-only commit is not on `origin/main`
+  yet, so the R15 removal and `BlockyBody` swap are Play-reported, not statically verified here.
+  No game code and none of Boofy's 13 read-only files touched.
 
 ## NOW
 
-No repo-desk job is in progress after the MAP-AUDIT-20 follow-up for the landed build round `5553469` closed on 2026-12-16 01:42 UTC. The NEXT list is empty; the next landed build-chat round adds its follow-up here.
+MAP-AUDIT-20 follow-up: the R6-only build commit is not on `origin/main` yet; check the R15 removal, `BlockyBody` swap, contract rows and count mirror when it lands. No game code.
 
 ## NEXT
 
-No item is queued. The build chat's next landed round adds its MAP-AUDIT-20 follow-up here.
+1. **MAP-AUDIT-20 follow-up**: record the next landed build-chat round and keep the final QC
+   record, count mirror, contracts and loose-ends list true. No game code.
 
 ## PARKED - chibis, then the mine (owner's word)
 
