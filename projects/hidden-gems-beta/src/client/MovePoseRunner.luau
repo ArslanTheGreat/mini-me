@@ -478,7 +478,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- no move vector reads its own velocity: the direction the body is really going is the direction to pose.
 	local moveX, moveZ = move.X, move.Z
 	if moveX == 0 and moveZ == 0 and speed > 0.1 then
-		local unit = flat.Unit
+		local unit = if flat.Magnitude > 0.001 then flat.Unit else Vector3.zero
 		moveX, moveZ = unit.X, unit.Z
 	end
 	-- the clip that plays is chosen from the same speed this pose reads, so the two never disagree
