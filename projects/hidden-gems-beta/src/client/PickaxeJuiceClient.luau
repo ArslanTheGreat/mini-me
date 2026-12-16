@@ -472,9 +472,11 @@ workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindBannerCamera)
 local bannerQueue = {}
 local bannerBusy = false
 local bannerToken = 0
+local corePopToken = 0
 
 clearBanner = function()
 	bannerToken += 1
+	corePopToken += 1
 	banner.Visible = false
 	banner.Text = ""
 	banner.TextTransparency = 1
@@ -555,10 +557,14 @@ local function onCorePop(at, _rank)
 	if not Juice.on("banner") then
 		return
 	end
+	local token = corePopToken
 	local core = coreNear(at)
 	if not core then
 		-- the part can replicate a frame after the event; the same event is read again, nothing is rolled
 		task.delay(0.2, function()
+			if token ~= corePopToken then
+				return
+			end
 			local late = coreNear(at)
 			if late then
 				onCorePop(at, _rank)
