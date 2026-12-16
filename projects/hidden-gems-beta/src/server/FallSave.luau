@@ -80,6 +80,7 @@ function FallSave.forget(player)
 	last[player] = nil
 	cool[player] = nil
 	saves[player] = 0
+	stuck[player] = nil
 end
 
 local rigPoint = Vector3.new(6000, 400, 6000)
@@ -194,17 +195,23 @@ end
 function FallSave.start()
 	fixStraySpawns()
 	RunService.Heartbeat:Connect(step)
-	Players.PlayerAdded:Connect(function(player)
+	local function watchPlayer(player: Player)
 		player.CharacterAdded:Connect(function()
 			task.wait(1)
 			last[player] = nil
 			cool[player] = nil
+			stuck[player] = nil
 		end)
-	end)
+	end
+	for _, player in ipairs(Players:GetPlayers()) do
+		watchPlayer(player)
+	end
+	Players.PlayerAdded:Connect(watchPlayer)
 	Players.PlayerRemoving:Connect(function(player)
 		last[player] = nil
 		cool[player] = nil
 		saves[player] = nil
+		stuck[player] = nil
 	end)
 	local control = game:GetService("ServerStorage"):FindFirstChild("FallControl")
 	if not control then

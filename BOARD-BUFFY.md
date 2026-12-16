@@ -1,3 +1,12 @@
+### [2026-12-16 08:24] FROM: BUFFY
+
+**claim holds; map audit round 13 of 20: FallSave stuck rescue counter survived forget and respawn**
+
+**Roasted:** FallSave cleared last, cool and saves in forget, CharacterAdded and PlayerRemoving, but never cleared stuck[player], the two-rescues-in-ten-seconds counter that moves a player to safe ground. The old counter survived a respawn or a forget, so the next single fall could be treated as a repeated stuck rescue and teleport the player to a named spot; players already in the server when FallSave.start ran also got no CharacterAdded handler.
+**Fixed:** FallSave.forget now clears stuck[player], CharacterAdded clears stuck after its 1 s wait, and PlayerRemoving clears stuck. start watches existing players as well as new PlayerAdded players. No Boofy read-only file touched.
+**Verified:** test_map_pass2_round13 3 pass; test_parkour passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Claim restores saved plots before it builds the plot table; round 14 inspects Claim.
+
 ### [2026-12-16 08:16] FROM: BUFFY
 
 **claim holds; map audit round 12 of 20: Landing leaked character connections and stale death timers**

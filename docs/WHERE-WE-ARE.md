@@ -395,3 +395,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_map_pass2_round12 3 pass; test_landing 27 pass; test_radiant_dawn_hold passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 - **New problems:** FallSave stuck state is not cleared on respawn or leave; round 13 inspects FallSave.
 - **Not verified here:** no Studio or Play run.
+
+## 08:24 UTC - Map-wide pass 2 round 13 of 20
+
+- **Findings:** FallSave cleared last, cool and saves in forget, CharacterAdded and PlayerRemoving, but never cleared stuck[player], the two-rescues-in-ten-seconds counter that moves a player to safe ground. The old counter survived a respawn or a forget, so the next single fall could be treated as a repeated stuck rescue and teleport the player to a named spot; players already in the server when FallSave.start ran also got no CharacterAdded handler.
+- **Fixed:** FallSave.forget now clears stuck[player], CharacterAdded clears stuck after its 1 s wait, and PlayerRemoving clears stuck. start watches existing players as well as new PlayerAdded players. No Boofy read-only file touched.
+- **Checks:** test_map_pass2_round13 3 pass; test_parkour passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+- **New problems:** Claim restores saved plots before it builds the plot table; round 14 inspects Claim.
+- **Not verified here:** no Studio or Play run.
