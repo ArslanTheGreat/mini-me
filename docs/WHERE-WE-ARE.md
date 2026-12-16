@@ -190,3 +190,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **New problems:** the stance neck pin still needs PC Play stance frames; no new joint beyond the allowed R6 stance writer, no R15 path.
 - **Not verified here:** no Studio or Play run.
 
+## 04:56 UTC - R6 rebuild audit round 9 of 20
+
+- **Findings:** `FootIK` cast its ray from `HumanoidRootPart` through the foot and past it; with R6 legs offset 0.5 studs, the ray hit ground ahead of the foot, so slope and stair samples were wrong by more than the flat tolerance.
+- **Fixed:** `FootIK.step` casts straight down from `Vector3.new(to.X, from.Y, to.Z)` with `Vector3.new(0, -1, 0) * length`; new `scripts/test/test_r6_audit_round9.py` guards the source and slope/stair geometry; `docs/FOOT-IK.md` updated.
+- **Checks:** test_r6_audit_round9 3 pass; focused 21 tests pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1553, day_page.py --check and queue_check.py pass.
+- **New problems:** FootIK is still unwired and needs PC Play on a slope and stair; no C0 write or R15 path.
+- **Not verified here:** no Studio or Play run.
+

@@ -10,8 +10,9 @@
 --   `Attachment`, one `IKControl` per leg - because the same measurements apply to the legs.
 --
 -- WHAT IT DOES
---   For each leg it casts a ray down from the hip through the foot. Where the ray hits within reach, the target
---   moves to that point plus the sole's thickness, so the sole sits ON the tread: not through it, not above it.
+--   For each leg it casts a ray straight down under the foot from the hip's height. Where the ray hits within
+--   reach, the target moves to that point plus the sole's thickness, so the sole sits ON the tread: not
+--   through it, not above it.
 --   The hips are never moved, so the humanoid keeps the height it chose and only the feet move. Where the ground
 --   is too far up or too far down, or there is no ground, the foot stays where the animation left it - no
 --   stretched leg.
@@ -105,19 +106,17 @@ function FootIK.step(state, leg, dt: number): boolean
 
 	local from = root.Position
 	local to = foot.Position
-	local dir = to - from
 	local length = FootIK.RAY
-	if dir.Magnitude > 0.01 then
-		dir = dir.Unit
-	else
-		dir = Vector3.new(0, -1, 0)
-	end
+	-- Straight down under the foot, not with the hip-to-foot angle: the old ray passed the foot and sampled
+	-- the slope or the next stair tread, so the lift came from a different tread.
+	local origin = Vector3.new(to.X, from.Y, to.Z)
+	local dir = Vector3.new(0, -1, 0)
 
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = state.filter
 	params.IgnoreWater = true
-	local hit = workspace:Raycast(from, dir * length, params)
+	local hit = workspace:Raycast(origin, dir * length, params)
 
 	local sole = state[leg.name .. "Sole"]
 	local delta, _reason = FootIK.plan(to.Y, hit and hit.Position.Y or nil, sole)

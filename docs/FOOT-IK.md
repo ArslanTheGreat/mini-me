@@ -42,7 +42,7 @@ Two stair rises tested: **1.00** and **1.14** studs (the mine mouth's two rises)
 
 ## What one frame does
 
-1. Cast a ray from the hip through the foot, 6.0 studs, with the character's own parts excluded.
+1. Cast a ray straight down under the foot from the hip's height, 6.0 studs, with the character's own parts excluded.
 2. `FootIK.plan(restY, groundY, sole)` returns `delta`, or `nil` with a reason (`no ground`, `flat`, `too high`,
    `too low`).
 3. Where there is a delta, the target goes to `Vector3.new(foot.X, foot.Y + delta, foot.Z)`: **only the height
@@ -83,3 +83,4 @@ the six constants out of the Luau file so a change there breaks them, and comput
 ground, a 1.00 rise, a 1.14 rise, a step down, ground out of reach, and the flat-ground zero-write case.
 
 Round 5 audit (2026-12-16 04:16 UTC): `FootIK.start` refuses a dead Humanoid, the heartbeat calls `FootIK.stop` on `Health <= 0` before stepping, and fade-out follows the animated foot instead of holding the old step target. No Studio or Play proof here.
+Round 9 audit (2026-12-16 04:56 UTC): the ray now goes straight down under the foot, not from the hip through the foot, so slopes and stair treads are sampled at the foot's own X/Z. No Studio or Play proof here.

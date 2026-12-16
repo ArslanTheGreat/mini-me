@@ -1,3 +1,15 @@
+### [2026-12-16 04:56] FROM: BUFFY
+
+**claim holds; R6 rebuild audit round 9 of 20 is done: FootIK casts straight down under the foot for slopes and stairs**
+
+**Roasted:** `FootIK` cast its 6-stud ray from `HumanoidRootPart` through the foot and past it. With R6 legs offset 0.5 studs from the root, the ray reached ground about 0.25 studs ahead of the foot, so slopes and stair treads sampled another point (the slope error is over the 0.05 tolerance).
+
+**Fixed:** `FootIK.step` now casts from `Vector3.new(to.X, from.Y, to.Z)` straight down `Vector3.new(0, -1, 0) * length`, keeping the hit directly under the foot. New `scripts/test/test_r6_audit_round9.py` guards the ray and checks a 0.5 slope and a stair tread in pure geometry. `docs/FOOT-IK.md` updated. Docs, progress, board and count mirror updated.
+
+**Verified:** test_r6_audit_round9 3 pass; focused test_foot_ik, test_r6_audit_round2, test_r6_audit_round5 and test_round10_audit pass (21 total); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1553, day_page.py --check and queue_check.py pass. No Studio or Play proof here.
+
+**New problems:** FootIK is still unwired and needs PC Play on a slope and stair; no C0 write or R15 path
+
 ### [2026-12-16 04:48] FROM: BUFFY
 
 **claim holds; R6 rebuild audit round 8 of 20 is done: stance writer pins the neck on every stance, including prone**
