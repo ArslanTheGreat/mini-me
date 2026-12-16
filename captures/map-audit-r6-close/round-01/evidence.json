@@ -1,0 +1,126 @@
+{
+  "round": 1,
+  "name": "Boot, spawn and reachability",
+  "status": "BLOCKED",
+  "place_id": 102583151469622,
+  "place_version": 718,
+  "save_ack": {
+    "location": "TeamCreate",
+    "status": "Saved",
+    "version": 718,
+    "message": "Saved to Roblox."
+  },
+  "published_version": 681,
+  "whole_map_sweep": {
+    "result": "partial_blocked",
+    "inspected": [
+      "place manifest 141/141 length+CRC",
+      "BlockyBody place source length 9911 and dressing strings",
+      "StarterPlayer.LoadCharacterAppearance=false and StarterCharacter 7 stock R6 parts",
+      "BlockyLook length 960",
+      "HudButtons lines 177/415/598 and legacy place-only FieldBag line 179/190",
+      "runtime spawn, HG_Spawn, HG_SpawnFloor",
+      "runtime HG_TravelDoors at 4022,0.6,802 and 4022,0.6,816",
+      "ReplicatedStorage ShopRemotes/GearRemotes/GirlCardRemotes/HG_ToolRemotes",
+      "VillageCavern landmark positions",
+      "PathfindingService probes from spawn",
+      "server and client LogService history"
+    ],
+    "not_completed": [
+      "respawn test",
+      "walked reachability routes",
+      "full town/terrain/tree/prop/light/W02/W03 sweep",
+      "capture frames/stills committed to repo"
+    ]
+  },
+  "focus": {
+    "boot": "Play loaded placeId 102583151469622, 1 player, game:IsLoaded() true",
+    "spawn": {
+      "first_read_hrp": [4005.97, 5.02, 816.52],
+      "settled_hrp": [4005.54, 4.01, 816.52],
+      "ground": "HG_Town_G9_Props.HG_Spawn top y=2.00",
+      "ray_distance": 2.01,
+      "rig_type": "R6",
+      "health": 100,
+      "body_parts": ["Head", "Torso", "Left Arm", "Right Arm", "Left Leg", "Right Leg", "HumanoidRootPart"]
+    },
+    "look": {
+      "shirt": 4047884046,
+      "pants": 398633812,
+      "hair_accessory": 376548738,
+      "face_accessory": 376526673,
+      "character_accessories": ["BrownCharmerHair", "light_fae", "VarietyShades02"],
+      "character_mesh_count": 3,
+      "load_character_appearance": false
+    },
+    "doors": {
+      "Door_HollowLanterns": [4022.0, 0.6, 802.0],
+      "Door_LostMeridian": [4022.0, 0.6, 816.0],
+      "prompts_observed": false
+    },
+    "remotes": {
+      "ShopRemotes_children": 6,
+      "GearRemotes_children": 4,
+      "GirlCardRemotes_children": 5,
+      "HG_ToolRemotes_children": 1
+    },
+    "reachability_probes": {
+      "QuestBoardTap": {"status": "Success", "waypoints": 3, "last": [4000.0, 2.0, 812.4]},
+      "MineMouth": {"status": "Success", "waypoints": 76, "last": [4361.5, 1.0, 875.0]},
+      "TimberFloor": {"status": "Success", "waypoints": 73, "last": [4360.0, 13.0, 930.0], "target_y_about": -35},
+      "HollowDoor": {"status": "NoPath", "waypoints": 0},
+      "LostDoor": {"status": "NoPath", "waypoints": 0},
+      "VaultFloor": {"status": "NoPath", "waypoints": 0}
+    }
+  },
+  "checks": [
+    {
+      "name": "maintain.py --check",
+      "command": "python3 scripts/maintain.py --check",
+      "exit_code": 1,
+      "result": "Ran 1682 tests in 64.718s; FAILED (failures=6, skipped=67); 6 failures are historical no-heading commit-rule messages; optional Pillow missing warning",
+      "log": "captures/map-audit-r6-close/round-01/checks.log"
+    },
+    {
+      "name": "day_page.py --check",
+      "command": "python3 scripts/day_page.py --check",
+      "exit_code": 0,
+      "result": "DAY PAGE OK - every place row matches its newest SAVE ACK",
+      "log": "captures/map-audit-r6-close/round-01/checks.log"
+    },
+    {
+      "name": "queue_check.py",
+      "command": "python3 scripts/queue_check.py",
+      "exit_code": 0,
+      "result": "queues: 4, all with DONE, NOW and NEXT, none idle; QUEUE OK",
+      "log": "captures/map-audit-r6-close/round-01/checks.log"
+    },
+    {
+      "name": "truth_check.py",
+      "command": "python3 tools/truth_check.py",
+      "exit_code": 0,
+      "result": "13 names on place side, 142 scripts in repo, drift 0, place-only recorded 7, missing 0; TRUTH OK",
+      "log": "captures/map-audit-r6-close/round-01/checks.log"
+    }
+  ],
+  "captures": {
+    "clip": "not committed; local Studio artifact wob-18996000013.mp4 at C:\\Users\\Owner\\AppData\\Local\\Roblox\\tmp-capture-storage\\mcp\\44EB2EB5-61E3-4952-B995-4BF5554C52CB\\wob-18996000013.mp4",
+    "frames": [],
+    "still": null,
+    "status": "missing",
+    "note": "screen_capture returned unsupported media omitted: too large to send to Cloud; video_capture completed locally only; no local file bridge to repo. No fake frames added."
+  },
+  "fixes": [],
+  "fixes_note": "No post-Play place fix was confirmed; no post-Play save. Pre-Play job work: synced 37 unique scripts and created BlockyLook; HudButtons 12 px commit 89de7fb; place-only FieldBag short gate line 179 patched (no repo FieldBag file exists).",
+  "new_problems": [
+    "Round 1 proof incomplete: two MCP timeouts stopped Play; no respawn, no walked reachability, no committed frames/stills.",
+    "PathfindingService NoPath to HollowDoor Rift, LostDoor Rift and VaultFloor; TimberFloor probe ended at 4360,13,930 instead of y about -35; needs real walk check.",
+    "Quest marker and QuestBoardTap Accept quest prompts observed Enabled=false; travel door prompts not captured.",
+    "captures/r6-accept/final-proof.json named in start gate remains absent from repo.",
+    "main advanced from synced snapshot 89de7fb to cb908b (including 68ebef7 Save/Wallet/VillageCavern first-spawn counters); not synced into place.",
+    "maintain.py --check exit 1: 6 historical no-heading commit-rule failures; gate not green."
+  ],
+  "owner": "both",
+  "read_only_files_touched": true,
+  "read_only_note": "Audit doc lists HudButtons and FieldBag in Boofy's 13 read-only files; direct job item 3 ordered these HUD fixes, so HudButtons (repo 89de7fb and place) and place-only FieldBag line 179 were changed as ordered. No other listed file was touched."
+}

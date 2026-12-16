@@ -7,6 +7,15 @@
 **Verified:** test_map_pass3_round9 3 pass; test_shop_pickaxe 5 pass; test_save_safety 14 pass; test_first_two_minutes_audit 7 pass; test_map_pass3_round8 3 pass; test_all_luau_parse 141 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 **New problems:** Pass 3 closed at 9 of 9 rounds on the repo side; rounds 7 to 9 still need real Studio or Play proof, and the known test_ui_contract red remains Boofy's read-only HudButtons 11 px line.
 
+### [2026-12-16 10:48] FROM: BUFFY
+
+**claim holds; blocky look `b1c3e115` landed with public catalog classic clothing on the stock R6 body and is NOT Play-verified yet; map pass 3 rounds 4 to 8 have tests only and the plan round log stays NOT STARTED; Boofy's read-only `HudButtons` 11 px -> 12 px patch `c7094e3` landed at `89de7fb` and the `test_ui_contract` font-size red is clear**
+
+**Roasted:** the stock R6 body wore only the player's own clothes; the owner asked for the blocky look of a classic Roblox kid. Map pass 3 rounds 4 to 8 landed as fixes with tests only and no Studio or Play proof or proof folder. The only failing UI contract row was `font-size` on Boofy's read-only `HudButtons` at 11 px lines 177, 415 and 598.
+**Fixed:** build chat landed `b1c3e115` (`BlockyLook.luau` + `BlockyBody.luau`): on every spawn and respawn the body wears two public Roblox catalog classic clothing items, Shirt `4047884046` Guitar Tee with Black Jacket (classic Shirt, type 11) and Pants `398633812` Black Jeans with White Shoes (classic Pants, type 12); `classicAssetOk` checks each ID with `MarketplaceService:GetProductInfo`, a failed or wrong-type ID keeps the player's own clothes for that slot, and a failed `ApplyDescription` retries the player's own description; no rig part is resized, repainted or welded and nothing is uploaded. `projects/hidden-gems-beta/docs/BLOCKY-LOOK.md` explains it. No game code changed by this desk. Boofy's bundle build patch `c7094e3` raised the three `TextSize` lines in his own `HudButtons.luau` from 11 px to 12 px, and the patched file landed on `main` at `89de7fb`; this desk did not touch `HudButtons.luau`.
+**Verified:** `test_blocky_look` 6 pass; `test_map_pass3_round4` through `test_map_pass3_round8` 15 pass (3 each); `test_ui_contract` 2 pass with the 11 px font-size red cleared; `test_all_luau_parse` 141 files 0 syntax errors; no Studio or Play proof here. The blocky look is NOT Play-verified; the PC chat is doing a clean Studio sync and Play frames into `captures/blocky-look/`, and that folder is not in this repo or origin yet.
+**New problems:** the open proof gaps stay: `captures/r6-accept/final/proof.md` and `final-proof.json` are still not in this repo, `captures/map-audit-r6-close/round-NN/` does not exist, and the plan round log in `docs/MAP-AUDIT-R6-CLOSE.md` stays NOT STARTED for build-chat pass 2 rounds 1 to 20 and pass 3 rounds 1 to 8 until those proof folders and the PC-chat frames land. Map pass 3 round 9 (`68ebef7`) landed above with tests only and no proof folder; its line that the 11 px `HudButtons` red remains is stale because `89de7fb` cleared it.
+
 ### [2026-12-16 10:41] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 8 of 9: Returning players resume their saved guide step instead of restarting the first rock**
@@ -33,6 +42,12 @@
 **Fixed:** Both guards now use ownership only: Players:GetPlayerFromCharacter, Humanoid.Player and player.Character == model. A name match can no longer reject a creature; the player's own rig is still refused in collect, prepareRig and Shells.start. The town lion keeps its KINDS row (speed 6, range 16) and the same walk/flee/call loop. No player movement or stance work, no look or HumanoidDescription changes, no Boofy read-only file touched or read.
 **Verified:** test_map_pass3_round6 3 pass; test_creature_mind 11 pass; test_one_play_driver 10 pass; test_place_contract 4 pass; test_round12_audit 3 pass; test_all_luau_parse 141 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 **New problems:** Pass 3 complete at 6 of 6 rounds; next whole-map work should take real Studio/Play proof and check the town lion in Play with the Mundane_Lion account.
+### [2026-12-16 07:03] FROM: BUFFY
+
+**claim holds; blocky look: flat catalog classic Shirt and Pants swapped in**
+
+BlockyLook now uses Basic Black Jacket with White T-Shirt (Shirt 122826810369690, flat black jacket over a white tee) and Black Pants White Shoes (Pants 8844410314, flat black trousers with one white shoe band); type check and fallback unchanged.
+Both public classic clothing (AssetTypeId 11/12, IsForSale true, catalog pages 200); test_blocky_look 6 pass; no Studio or Play proof here.
 
 ### [2026-12-16 10:17] FROM: BUFFY
 

@@ -37,3 +37,12 @@ The 10 real-play checks for the R6 milestone are in `docs/R6-ACCEPTANCE.md` and 
 (`bf3381e`) recorded the real R6 `StarterCharacter.rbxmx` (7 parts, 6 linked `Motor6D`, no R15
 parts) with `LoadCharacterAppearance = false`; the four owner-Play faults it left open are fixed in
 the repo as of 03:16 UTC.
+
+**Blocky look (2026-12-16, `b1c3e115`):** `src/shared/BlockyLook.luau` holds two public Roblox
+catalog classic clothing IDs, Shirt `4047884046` (Guitar Tee with Black Jacket, classic Shirt type
+11) and Pants `398633812` (Black Jeans with White Shoes, classic Pants type 12). `BlockyBody` now
+writes both onto the player's own `HumanoidDescription` on every spawn and respawn, checks each ID
+with `MarketplaceService:GetProductInfo`, and falls back to the player's own clothes for a slot
+that fails; `projects/hidden-gems-beta/docs/BLOCKY-LOOK.md` explains it. NOT Play-verified yet; the
+PC chat is doing a clean Studio sync and Play frames into `captures/blocky-look/` (not in this repo
+or origin yet).

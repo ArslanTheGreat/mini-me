@@ -27,10 +27,10 @@ DOC = BETA / "docs" / "BLOCKY-LOOK.md"
 SHIRT = ASSETS / "shirt-blocky-kid.png"
 PANTS = ASSETS / "pants-blocky-kid.png"
 
-SHIRT_ID = 4047884046
-PANTS_ID = 398633812
-SHIRT_NAME = "Guitar Tee with Black Jacket"
-PANTS_NAME = "Black Jeans with White Shoes"
+SHIRT_ID = 122826810369690
+PANTS_ID = 8844410314
+SHIRT_NAME = "Basic Black Jacket with White T-Shirt"
+PANTS_NAME = "Black Pants White Shoes"
 
 TEMPLATE_W, TEMPLATE_H = 585, 559
 MASTER_W, MASTER_H = 1024, 512
@@ -283,7 +283,7 @@ class BlockyLookTest(unittest.TestCase):
                        "Classic **Shirt**", "Classic **Pants**", "AssetTypeId 11",
                        "AssetTypeId 12", "IsForSale", "public catalog", "HumanoidDescription",
                        "R6", "shirtAssetId", "pantsAssetId", "shirt-blocky-kid.png",
-                       "pants-blocky-kid.png", "Nothing to upload"):
+                       "pants-blocky-kid.png", "Nothing to upload", "flat", "layered"):
             self.assertIn(phrase, doc, "BLOCKY-LOOK.md is missing %r" % phrase)
         self.assertIn("fallback", doc.lower())
         self.assertIn("GetProductInfo", doc)
