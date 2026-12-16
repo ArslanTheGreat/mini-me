@@ -16,20 +16,43 @@ jobs:
       - name: Apply round 2 patch and clean temp files
         run: |
           python3 - <<'PY'
-          import base64, zlib, subprocess, pathlib
-          import glob
+          import base64, zlib, subprocess, pathlib, glob, json, re
           chunks = sorted(glob.glob('.github/tmp-r2-s*'))
           data = ''.join(base64.b64encode(pathlib.Path(p).read_bytes()).decode() for p in chunks)
           patch = zlib.decompress(base64.b64decode(data))
           pathlib.Path('/tmp/r2.patch').write_bytes(patch)
-          subprocess.check_call(['git', 'apply', '--index', '/tmp/r2.patch'])
-          subprocess.check_call(['git', 'config', 'user.email', 'actions@github.com'])
-          subprocess.check_call(['git', 'config', 'user.name', 'github-actions'])
+          subprocess.check_call(['git', 'apply', '--index', '--exclude=projects/hidden-gems/progress.json', '/tmp/r2.patch'])
+          p = 'projects/hidden-gems/progress.json'
+          d = json.loads(pathlib.Path(p).read_text(encoding='utf-8'))
+          d['features'].append({'title': 'Map audit round 2: fresh spawn, first rock and core take on the first-minute path', 'detail': 'On BETA place 102583151469622 saved as v746: UltimateBoot starts ServerGuard early; ServerGuard start is idempotent, HG_SpawnFloor matches the 16x16 SpawnLocation, and leg colliders are watched for 10 s; BlockyBody restores both leg colliders after ApplyDescription. Real Play: fresh spawn on plate y~5 R6 healthy, legs collide; 3 real tool clicks break StarterRock (shards 255), core TakePrompt enabled and InputHold Begin/End takes the core, quest advances to CUT THE CORE; quest/Rift prompt states and pathfinding checks recorded. Status BLOCKED for the walked spawn-to-rock route: scripted Humanoid:Move with gameplay LocalScripts active stalled after 0.09-2.8 studs; with 91 client LocalScripts disabled the body walked 19.3 studs in 2 s. Real PNG frames local on owner PC only. Not published.'})
+          pathlib.Path(p).write_text(json.dumps(d, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+          readme = pathlib.Path('README.md').read_text(encoding='utf-8')
+          m = re.search(r'^# (\d+) tests, stdlib only', readme, re.M)
+          n = m.group(1)
+          base = subprocess.check_output(['git', 'rev-parse', '--short', 'HEAD'], text=True).strip()
+          evp = 'captures/map-audit-r6-close/round-02/evidence.json'
+          ev = json.loads(pathlib.Path(evp).read_text(encoding='utf-8'))
+          ev['repo_base'] = base + ' (origin/main at push)'
+          pathlib.Path(evp).write_text(json.dumps(ev, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+          def run(*a):
+              print('+', *a)
+              subprocess.check_call(list(a))
+          run('python3', 'scripts/maintain.py', '--ack-source', '--tests', n)
+          run('python3', 'scripts/maintain.py', '--write', '--tests', n)
+          run('python3', 'scripts/maintain.py', '--check', '--tests', n)
+          run('python3', 'scripts/day_page.py', '--check')
+          run('python3', 'scripts/queue_check.py')
+          run('python3', 'tools/truth_check.py')
+          with open('captures/map-audit-r6-close/round-02/checks.log', 'a', encoding='utf-8') as f:
+              f.write(f'- Final origin gate on base {base}: maintain.py --ack-source/--write/--check --tests {n} exit 0; day_page.py --check exit 0; queue_check.py exit 0; tools/truth_check.py exit 0.\n')
           subprocess.check_call(['git', 'add', '--', 'SAVE-LOCK.md', 'docs/MAP-AUDIT-R6-CLOSE.md', 'projects/hidden-gems/progress.json', 'projects/hidden-gems-beta/src/server/BlockyBody.luau', 'projects/hidden-gems-beta/src/server/ServerGuard.luau', 'projects/hidden-gems-beta/src/server/UltimateBoot.luau', 'captures/map-audit-r6-close/round-02/report.md', 'captures/map-audit-r6-close/round-02/evidence.json', 'captures/map-audit-r6-close/round-02/checks.log'])
+          subprocess.call(['git', 'add', '--', 'README.md'])
           files = ['.github/workflows/tmp-apply-r2.yml'] + sorted(glob.glob('.github/tmp-r2-s*'))
           subprocess.check_call(['git', 'rm', '-q'] + files)
+          subprocess.check_call(['git', 'config', 'user.email', 'actions@github.com'])
+          subprocess.check_call(['git', 'config', 'user.name', 'github-actions'])
           subprocess.check_call(['git', 'commit', '-m', 'Map audit round 2: fresh spawn, first rock and core take on v746'])
-          for attempt in range(4):
+          for attempt in range(5):
               r = subprocess.call(['git', 'push', 'origin', 'HEAD:main'])
               if r == 0:
                   break
@@ -37,4 +60,4 @@ jobs:
           else:
               raise SystemExit('push failed')
           PY
-# trigger3
+# trigger4
