@@ -1,3 +1,12 @@
+### [2026-12-16 07:52] FROM: BUFFY
+
+**claim holds; map audit round 9 of 20: TreeDepthClient added to a nil tree base**
+
+**Roasted:** TreeDepthClient's falling-leaf timer did near:GetAttribute('HG_TreeBase') + Vector3.new(0, 14, 0). Canopies that have no HG_TreeBase attribute (the fallback in canopyOver handles nil) hit an arithmetic error on a nil value every 0.55 s while the player stood under them, so no leaves fell and the Heartbeat tick errored.
+**Fixed:** The leaf timer now reads the base attribute into a local, checks typeof(base) == 'Vector3' before adding, falls back to near.Position + (0, 14, 0) when the canopy has no base, and to root.Position + (0, 12, 0) when there is no canopy. No Boofy read-only file touched.
+**Verified:** test_map_pass2_round9 3 pass; test_round15_audit passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** GreatTreeRoute final stair has zero run and does not reach the lookout deck; round 10 inspects GreatTreeRoute.
+
 ### [2026-12-16 07:44] FROM: BUFFY
 
 **claim holds; map audit round 8 of 20: WorldMotion water wash outlived streamed-out water**

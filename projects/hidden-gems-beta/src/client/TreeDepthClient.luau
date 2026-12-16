@@ -220,7 +220,10 @@ local function tick(dt)
 	if clock - lastLeaf > 0.55 then
 		lastLeaf = clock
 		local near = canopyOver(root)
-		local at = (near and (near:GetAttribute("HG_TreeBase") + Vector3.new(0, 14, 0))) or (root.Position + Vector3.new(0, 12, 0))
+		local base = near and near:GetAttribute("HG_TreeBase")
+		local at = if typeof(base) == "Vector3" then base + Vector3.new(0, 14, 0)
+			elseif near then near.Position + Vector3.new(0, 14, 0)
+			else root.Position + Vector3.new(0, 12, 0)
 		if (at - root.Position).Magnitude < 34 then
 			burst(at, 1)
 		end
