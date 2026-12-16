@@ -1,3 +1,12 @@
+### [2026-12-16 08:32] FROM: BUFFY
+
+**claim holds; map audit round 14 of 20: Claim restored owners before it had built any plots**
+
+**Roasted:** Claim.start called Claim.restorePlots() before scanSpots and buildPlot filled the plots table. restorePlots loops over plots, so it saw an empty table every boot, read no plot keys from the store and restored 0 plots: saved owners never came back on a real server. A restart also left the old plots table in place, so plots could accumulate duplicates.
+**Fixed:** Claim.start now resets plots and byPlayer, builds every plot from scanSpots, then calls Claim.restorePlots() so saved owners, names and lastSeen values land on the built plots before players are handled. No Boofy read-only file touched.
+**Verified:** test_map_pass2_round14 3 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Claim PlayerRemoving credits the full eight-hour cap into pending, letting a quick rejoin collect it; round 15 inspects Claim offline pending.
+
 ### [2026-12-16 08:24] FROM: BUFFY
 
 **claim holds; map audit round 13 of 20: FallSave stuck rescue counter survived forget and respawn**

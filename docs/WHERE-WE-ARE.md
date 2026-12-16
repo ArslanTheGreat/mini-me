@@ -403,3 +403,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_map_pass2_round13 3 pass; test_parkour passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 - **New problems:** Claim restores saved plots before it builds the plot table; round 14 inspects Claim.
 - **Not verified here:** no Studio or Play run.
+
+## 08:32 UTC - Map-wide pass 2 round 14 of 20
+
+- **Findings:** Claim.start called Claim.restorePlots() before scanSpots and buildPlot filled the plots table. restorePlots loops over plots, so it saw an empty table every boot, read no plot keys from the store and restored 0 plots: saved owners never came back on a real server. A restart also left the old plots table in place, so plots could accumulate duplicates.
+- **Fixed:** Claim.start now resets plots and byPlayer, builds every plot from scanSpots, then calls Claim.restorePlots() so saved owners, names and lastSeen values land on the built plots before players are handled. No Boofy read-only file touched.
+- **Checks:** test_map_pass2_round14 3 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+- **New problems:** Claim PlayerRemoving credits the full eight-hour cap into pending, letting a quick rejoin collect it; round 15 inspects Claim offline pending.
+- **Not verified here:** no Studio or Play run.

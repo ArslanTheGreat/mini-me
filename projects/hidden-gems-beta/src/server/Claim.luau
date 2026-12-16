@@ -673,12 +673,13 @@ function Claim.start()
 	holder.Name = "ClaimPlots"
 	holder.Parent = workspace
 
-	Claim.restorePlots()
-
+	plots = {}
+	byPlayer = {}
 	local spots = scanSpots()
 	for index, spot in ipairs(spots) do
 		buildPlot(index, spot)
 	end
+	Claim.restorePlots()
 	local doors = {}
 	for _, d in ipairs(workspace:GetDescendants()) do
 		if d:IsA("BasePart") and (d.Name:find("Door") or d.Name:find("doorway")) then
