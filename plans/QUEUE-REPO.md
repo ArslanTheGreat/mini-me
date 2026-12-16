@@ -255,6 +255,15 @@ this file does not copy them. This side does not edit `src`: the build side owns
   `maintain.py --check --tests 1518` passes. No row passed; all 10 rows wait on the owner's one real
   Play run with one respawn and an unequip/re-equip. No game code; Boofy's 13 read-only files
   untouched.
+- The R6 rebuild audit round 1 repo-desk record (2026-12-16 03:42 UTC, `977be23`): verified the
+  BlockyBody stale-character guards, direct R6 shoulders in `MoveFeel` and immediate `HG_Stance`
+  clear in `PlayerMoves`; `test_r6_audit_round1.py` 3 tests and 81 focused tests pass; README and
+  feed read 1521 and `maintain.py --check --tests 1521` passes; contract rows checked and updated
+  with the round 1 note; `docs/R6-ACCEPTANCE.md` leftover `MoveFeel.luau` line refs updated to
+  57,60,179,182,185 with no leftover marked cleared; `docs/R6-REBUILD-AUDIT-20.md` repo-desk
+  record added; `BOARD-BUFFY.md`, `BOARD-BOOFY.md` and `docs/day/2026-12-16.md` updated. No row
+  passed; rounds 2 and 3 are in progress on the build side and rounds 4 to 20 wait on the PC Play
+  proof. No game code; Boofy's 13 read-only files untouched.
 
 ## NOW
 

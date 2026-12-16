@@ -58,6 +58,8 @@ does the Play check; no Studio or Play proof exists in this workspace. The 10 re
 Ninja pack; they are animation ids, not R15 joint code, unchanged by this R6-only pass, so the row
 stays locked until a Play check shows how they read on R6.
 
+**R6 rebuild audit round 1 note (2026-12-16, `977be23`):** the stale-character guard in `BlockyBody` and the immediate `HG_Stance`/`HG_Climb` clear in `PlayerMoves.CharacterAdded` are in the repo; the locked contract rows are unchanged and no acceptance row is passed here.
+
 ## Evidence - the place version each row was read in
 
 One line per row that a finished job closed. **version** is the place version the number was read

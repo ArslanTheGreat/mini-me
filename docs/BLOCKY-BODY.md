@@ -19,7 +19,11 @@ One stock body for every player: Roblox's stock R6 blocky rig with the player's 
   player's description, builds stock R6 with
   `Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)`, keeps the root CFrame
   and replaces the old body. The swap prints
-  `[BlockyBody] swapped loaded non-R6 body for stock R6 with the player's look: <name>`.
+  `[BlockyBody] swapped loaded non-R6 body for stock R6 with the player's look: <name>`. Round 1 of
+  the R6 rebuild audit (`977be23`, 03:37 UTC) adds stale-character guards: `swap` checks
+  `player.Parent`, `character.Parent` and `player.Character` after the yielding description lookup
+  and destroys a stale description; `swapBody` checks again after the model build and destroys a
+  stale model instead of replacing a newer body.
 - **Start log kept.** `BlockyBody.start()` prints `[BlockyBody] R6-only body on: ...`.
 - **HipHeight stays 0.** The module never writes `Humanoid.HipHeight`.
 - **Walk 18 and sprint 26 stay.** Stock R6 `Animate` walk and run clips drive the limbs;

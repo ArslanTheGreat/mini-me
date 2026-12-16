@@ -62,6 +62,7 @@ Spec only. No game code. Phone-first: every move works with one thumb at a time.
 - **Final QC (round 20, `6dc44bf3`):** no key changed after round 3. PhotoHelper now exposes
   `_G.HG_SHOT` and `_G.HG_CAM_RELEASE`; it adds no on-screen button. The only failing UI contract
   row is the read-only `HudButtons` 11 px font.
+- **R6 rebuild audit round 1 (03:37 UTC, `977be23`):** `BlockyBody.swap`/`swapBody` refuse a stale character before and after the yielding description lookup and model build; `MoveFeel.r6Shoulders` reads the R6 `Left Shoulder`/`Right Shoulder` `Motor6D` joints directly and drops `MovePose.bind`/`MovePose.baseC0`; `PlayerMoves` clears `HG_Stance` to stand and `HG_Climb` to false at the top of `CharacterAdded` before the 0.6 s settle, so a fresh R6 body is not posed crouched. `MoveFeel` still writes the sprint shoulder `C0` at lines 57,60,179,182,185 (arms only); the PC chat still does the Play check of sprint arms and respawn stance.
 - **Respawn/re-equip guard and one-click combo (03:29 UTC):** `PickaxeJuiceClient` and
   `MineLifeClient` have no trail or aura builder in any respawn or tool re-bind path;
   `test_pickaxe_juice` fails if one returns. One click starts strike 1 and `PickaxeClip`
