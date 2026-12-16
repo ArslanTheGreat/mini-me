@@ -275,6 +275,15 @@ local writerBound = false
 function PickaxeSwing.playR6(character, kind, onImpact)
 	-- Bare hands still swing on the same R6 arm; with no pickaxe there is no handle to measure.
 	local shoulder = r6JointOf(character, PickaxeClip.R6_SHOULDER)
+	local rig = "R6"
+	if not shoulder then
+		-- R15 fallback: the shoulder is the RightShoulder AnimationConstraint (or Motor6D) on RightUpperArm.
+		-- The R6 lookup above is unchanged; this accepts whichever joint type the rig has.
+		shoulder = jointOf(character, "RightShoulder") or r6JointOf(character, "RightShoulder")
+		if shoulder then
+			rig = "R15"
+		end
+	end
 	if not shoulder then
 		print("[Swing] no Right Shoulder on this rig: no swing")
 		return 0
@@ -292,8 +301,9 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		elapsed = 0,
 		fired = false,
 		onImpact = onImpact,
-		source = "code keys on R6 joints, 20 frames at 30 fps",
+		source = if rig == "R15" then "code keys on R15 RightShoulder, 20 frames at 30 fps" else "code keys on R6 joints, 20 frames at 30 fps",
 		r6 = true,
+		rig = rig,
 		comboStage = stage,
 		comboName = strike.name,
 		contactFrame = strike.contactFrame,
@@ -317,6 +327,7 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	end
 			active[character] = state
 	character:SetAttribute("HG_SwingSource", state.source)
+	character:SetAttribute("HG_SwingRig", rig)
 	character:SetAttribute("HG_SwingWriter", PickaxeSwing.R6_WRITER)
 	character:SetAttribute("HG_SwingWriterPriority", PickaxeSwing.RENDER_PRIORITY)
 	character:SetAttribute("HG_ComboStage", stage)

@@ -1,12 +1,16 @@
 --!nonstrict
 -- ReplicatedStorage/Shared/StancePose
--- Plain numbers for the stock R6 crouch and prone poses. No Roblox globals here: the client runner
--- applies these rows to the R6 joints and to Humanoid.HipHeight, and the tests read the same rows.
+-- Plain numbers for the stock R6 and R15 crouch and prone poses. No Roblox globals here: the client
+-- runner applies these rows to the rig joints and to Humanoid.HipHeight, and the tests read the same rows.
 --
 -- The R6 body has rigid 2-stud legs, so lowering it alone would bury the legs in the floor. Crouch
 -- lowers the root with HipHeight and pulls both hips forward/up so the feet stay clear; prone lays the
 -- whole torso flat at 90 degrees with the legs trailing back. Every row is zero for stand, so stand
 -- restores the exact stock rest pose.
+--
+-- R15 uses the same stance numbers on its AnimationConstraint joints (Root, Neck, LeftHip, RightHip,
+-- LeftKnee, RightKnee). Its two-part legs also bend the knees back in a crouch so the feet stay near
+-- the floor; R6 never reads the R15 rows.
 
 local StancePose = {}
 
@@ -26,15 +30,22 @@ StancePose.R6 = {
 }
 StancePose.REST_HEIGHT = 5.0
 
--- hipOffset: added to the captured R6 HipHeight when this stance is active (stand restores the
---             captured value, normally 0).
--- torsoPitch: degrees the torso tips forward around RootJoint.
--- hipBend: degrees both hips pull the legs forward/up in the torso frame.
+-- hipOffset: added to the captured HipHeight when this stance is active (stand restores the
+--             captured value).
+-- torsoPitch: degrees the torso tips forward around RootJoint (R6) or Root (R15).
+-- hipBend: degrees both hips pull the legs forward/up.
 -- neckPitch: degrees the head counters the torso pitch so a crouched head stays readable.
 StancePose.STANCES = {
 	stand = { hipOffset = 0, torsoPitch = 0, hipBend = 0, neckPitch = 0 },
 	crouch = { hipOffset = -1.45, torsoPitch = 12, hipBend = 105, neckPitch = 8 },
 	prone = { hipOffset = -2.30, torsoPitch = 90, hipBend = 0, neckPitch = 0 },
+}
+
+-- R15 rows. kneeBend is degrees each knee folds backward so a lowered body keeps its feet near the floor.
+StancePose.R15_STANCES = {
+	stand = { kneeBend = 0 },
+	crouch = { kneeBend = 140 },
+	prone = { kneeBend = 0 },
 }
 
 StancePose.ORDER = { "stand", "crouch", "prone" }
@@ -53,6 +64,11 @@ end
 function StancePose.get(name)
 	local key = StancePose.normalize(name)
 	return StancePose.STANCES[key]
+end
+
+function StancePose.getR15(name)
+	local key = StancePose.normalize(name)
+	return StancePose.R15_STANCES[key]
 end
 
 -- The visible height of one stance in studs, from the floor to the top of the head, plus the root,
