@@ -542,9 +542,13 @@ local function onImpact(at, _tier, hitColour, breaking)
 			if seam then seam.Name else "no seam", at.X, at.Y, at.Z,
 			if blade then (blade - at).Magnitude else -1))
 	end
-	local hits = seam and seam:GetAttribute("MineStr")
-	local points = Juice.hitPoints(player:GetAttribute("BETA_Pick"), hits)
-	floatNumber(at, points, points >= 2)
+			local hits = seam and seam:GetAttribute("MineStr")
+		local points = Juice.hitPoints(player:GetAttribute("BETA_Pick"), hits)
+		local dealt = seam and seam:GetAttribute("LastHitPoints")
+		if type(dealt) == "number" and dealt > 0 then
+			points = math.clamp(math.floor(dealt), 1, 2)
+		end
+		floatNumber(at, points, points >= 2)
 end
 
 -- ---------------------------------------------------------------- equip, unequip, death

@@ -921,12 +921,17 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if type(hits) ~= "number" then
 		hits = 0
 	end
-	hits += 1
-	if hasPickaxe and pick >= 2 and hits % 3 == 0 then
+			local points = 1
 		hits += 1
-	end
-	hits = math.min(hits, needed)
-	seam:SetAttribute("MineStr", hits)
+		if hasPickaxe and pick >= 2 and hits % 3 == 0 then
+			hits += 1
+			points = 2
+		end
+		hits = math.min(hits, needed)
+		seam:SetAttribute("MineStr", hits)
+		-- Pass 3 round 11: record what this strike took. On a 4-hit seam the power blow clamps MineStr to 4,
+		-- so a client reading only MineStr cannot tell it was the third-hit power blow.
+		seam:SetAttribute("LastHitPoints", points)
 	local stage = math.clamp(hits, 0, 3)
 	seam:SetAttribute("Stage", stage)
 	seam:SetAttribute("StageName", STAGES[stage + 1])

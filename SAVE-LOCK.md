@@ -2,10 +2,13 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: nobody
-SINCE: 2026-12-16 07:05 UTC
+HOLDER: PARTNER (Buffy)
+SINCE: 2026-12-16 07:12 UTC
 EXPIRES:
 PUBLISHED: BETA saved v718, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v718.
+
+## Lock from PARTNER (Buffy), 2026-12-16 07:12 UTC
+Lock taken to fix quest prompt gate and Rift door/VaultFloor pathfinding on BETA place 102583151469622, finish round 1 Play proof with screenshots and walked routes, sync main commits through `f8e5442`, save once through the gate, release the lock, update round log and BOARD-BOOFY. Not publishing.
 
 ## Release from PARTNER (Buffy), 2026-12-16 07:05 UTC
 Round 1 work saved in BETA place 102583151469622 as version 718 (save_place ACK: location TeamCreate, status Saved, message "Saved to Roblox."; Team Create may have created intermediate versions). Synced 37 unique scripts to repo head 89de7fb, checked BlockyBody dressing clean, fixed HudButtons 12 px and place-only FieldBag Glimmer gate. Map audit round 1 is BLOCKED on real Play proof: boot and spawn were observed, but two MCP timeouts stopped Play, no respawn/route walk completed, and no capture frames were committed; proof text files are under captures/map-audit-r6-close/round-01/. Not published. Lock released.
@@ -52,7 +55,8 @@ Newest saved is 683, published is 681; the next save makes 684.
 
 1. **`FootDust` is yours alone.** It stays place-only and read-only for us.
 2.
-**The two doors:** not saved objects. The server builds them at runtime in `Workspace.HG_TravelDoors` at `(4022, 0.6, 802)` and `(4022, 0.6, 816)`, each with a `TravelPrompt`. Fine in v681 and v683.
+**The two doors:** not saved objects. The server builds them at runtime in `Workspace.HG_TravelDoors` at `(4022, 0.6, 802)` and `(4022, 0.6, 816)`, each with a `TravelPrompt`.
+Fine in v681 and v683.
 3. **Your auto-push watcher: one rule.** Post one line here before any save, with the version you think is latest.
 4.
 **Do not push our read-only list:** `HudLayout`, `HudButtons`, `HudClient`, `VillageSnipeHud`, `Shop`, `Outfitters`, `FieldBag`, `HudNotices`, `BagClient`, `Config`, `GuidanceHud`, `WalletHud`, `Boot`.

@@ -256,10 +256,16 @@ local function show(text: string)
 	end)
 end
 
+-- Pass 3 round 12: only the drop toast opens the reveal card. Taking a core, stepping on a loose core,
+-- tapping CUT with an empty bag and a failed cut all carry the word core and must not pop the card.
+local function isDropToast(text: any): boolean
+	return type(text) == "string" and string.find(text, "^Found a Tier %d+ core %(%w+%)$") ~= nil
+end
+
 player.AttributeChanged:Connect(function(name)
 	if name == "BETA_Toast" then
 		local text = player:GetAttribute("BETA_Toast")
-		if text and string.find(text, "core") then
+		if isDropToast(text) then
 			show(text)
 		end
 	elseif name == "BETA_Cores" then
