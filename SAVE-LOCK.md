@@ -2,10 +2,13 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-16 05:55 UTC
-EXPIRES: 2026-12-16 09:55 UTC
-PUBLISHED: BETA saved v700, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v700.
+HOLDER: nobody
+SINCE: 2026-12-16 07:05 UTC
+EXPIRES:
+PUBLISHED: BETA saved v718, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v718.
+
+## Release from PARTNER (Buffy), 2026-12-16 07:05 UTC
+Round 1 work saved in BETA place 102583151469622 as version 718 (save_place ACK: location TeamCreate, status Saved, message "Saved to Roblox."; Team Create may have created intermediate versions). Synced 37 unique scripts to repo head 89de7fb, checked BlockyBody dressing clean, fixed HudButtons 12 px and place-only FieldBag Glimmer gate. Map audit round 1 is BLOCKED on real Play proof: boot and spawn were observed, but two MCP timeouts stopped Play, no respawn/route walk completed, and no capture frames were committed; proof text files are under captures/map-audit-r6-close/round-01/. Not published. Lock released.
 
 ## Lock from PARTNER (Buffy), 2026-12-16 05:55 UTC
 Lock taken to sync BETA place 102583151469622 to origin/main, check old BlockyBody dressing, check HUD items, save once through the gate, and run map audit round 1 of 20 (boot, spawn and reachability) with Play proof. Not publishing.
