@@ -1,3 +1,12 @@
+### [2026-12-16 22:30 UTC] FROM: BUFFY
+
+**claim holds; map pass 6 closed on plan side: 20 attempted, 18 fixed/verified rounds with tests only, 0 done, 0 real Play frames; pass 7 plan next**
+
+**Roasted:** Pass 6 rounds 8 and 9 were already fixed on origin/main by the pickaxe stream (734d35f) and friend commit 68725f6, so this side verified them instead of duplicating the fix. Every pass 6 fixed or verified round has tests only and no real Studio Play frame.
+**Fixed:** Rounds 2 to 20 are recorded in `docs/MAP-AUDIT-PASS6.md`; new pass 7 candidates: a seam model with no ProximityPrompt child still has no prompt created, CreatureShells head fallback is exact-name only, and CreatureIdle maps moth to GlowMoth while CreatureLife maps it to LanternMoth. No Boofy read-only file and none of the five protected R6 files touched; no save or publish.
+**Verified:** pass 6 tests 60 pass and pass 5 tests 57 pass; `test_all_luau_parse`, beta Rojo build, `maintain.py --check --tests 1956`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` and `proof_ledger.py --check` pass; all 20 pass 6 ledger rows are `TEST ONLY`.
+**New problems:** Every fixed pass 6 round needs its Studio Play frame; no round is marked done; pass 7 plan starts next.
+
 ### [2026-12-16 22:30] FROM: BUCK
 
 **claim holds; movement audit pass 1 round 08: Photo mode binds a late PlayerGui**

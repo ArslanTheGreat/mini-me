@@ -1,6 +1,6 @@
 # MAP-AUDIT-20 pass 6 plan (2026-12-16)
 
-**Status: STARTED; NO ROUND IS DONE.** Pass 5 closed at 20 attempted rounds: round 1 skipped in Boofy's read-only `GuidanceHud` and `FieldBag`, rounds 2 to 20 fixed with tests only, 0 done, 0 real Play frames. Pass 6 round 1 (TravelDoors watcher guard) is fixed with tests only; rounds 2 to 20 are `PLANNED`.
+**Status: CLOSED ON PLAN SIDE; NO ROUND IS DONE.** 20 attempted rounds: rounds 1 to 7 and 10 to 20 fixed with tests only; rounds 8 and 9 verified against upstream fixes with tests only; 0 done; 0 real Play frames. No round is marked done until its Studio Play proof lands.
 
 | round | one-line fault | owner file | how it is proven |
 | --- | --- | --- | --- |
@@ -56,3 +56,10 @@
 | 18 | FIXED test-only: Claim.payTrickle now adds an unpaid trickle back into pending, skips the hoist animation and returns false on failure. | `test_map_pass6_round18` 3 pass; no Studio Play frame. |
 | 19 | FIXED test-only: SeamRush.CoreReward now uses MiningService.addCores with a 24-core cap fallback, normalizes string-keyed saves instead of inserting a 25th core, and refuses with a toast when the bag is full. | `test_map_pass6_round19` 3 pass; no Studio Play frame. |
 | 20 | FIXED test-only: SeamRush.paid now marks RushPaid only after the DeepWell payout succeeds; a failed payout leaves the seam open for retry and success returns true. | `test_map_pass6_round20` 3 pass; no Studio Play frame. |
+
+## Pass 6 closeout
+
+- 20 rounds attempted: 1 to 7 and 10 to 20 fixed by this side with tests only; 8 and 9 verified against upstream fixes (pickaxe pass 2 round 1 commit 734d35f for MineLifeClient, friend commit 68725f6 for PickaxeJuiceClient) with tests only.
+- 18 source fixes or verifications plus 60 new tests (20 rounds x 3); every fixed round has its `TEST ONLY` row in `docs/PROOF-LEDGER.md`.
+- New problems carried to pass 7: a seam model with no ProximityPrompt child still gets no prompt created (round 2); CreatureShells head fallback is exact-name only so Head_01/Muzzle_Left would be skipped (round 4); CreatureIdle maps moth to GlowMoth while CreatureLife maps it to LanternMoth (round 5).
+- No Boofy read-only file and none of the five protected R6 files were touched. No place was saved or published. No Studio Play frame exists from this cloud chat.
