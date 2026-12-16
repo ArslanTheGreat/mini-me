@@ -16,9 +16,9 @@ class MapPass2Round6(unittest.TestCase):
         self.block = self.block[:self.block.index("\nend\n") + 5]
 
     def test_existing_canopy_is_counted_as_crowned(self) -> None:
-        self.assertIn("if not crownAlreadyThere(tip) then", self.block)
+        self.assertIn("if not crownAlreadyThere(tip, trunk) then", self.block)
         self.assertIn("crown(tip, Vector3.new(w, h, w), seed(trunk.Position))", self.block)
-        self.assertLess(self.block.index("if not crownAlreadyThere(tip) then"),
+        self.assertLess(self.block.index("if not crownAlreadyThere(tip, trunk) then"),
                         self.block.index("crowned += 1"))
         self.assertIn("bare += 1", self.block)
         self.assertIn("HG_CrownCount", self.raw)
@@ -36,10 +36,10 @@ class MapPass2Round6(unittest.TestCase):
         self.assertEqual("bare", classify(False, False), "a spot with no trunk is bare")
 
     def test_no_second_crown_is_built_over_a_canopy(self) -> None:
-        self.assertIn("if not crownAlreadyThere(tip) then", self.block)
+        self.assertIn("if not crownAlreadyThere(tip, trunk) then", self.block)
         # crown call must sit inside the not-already-there branch, before crowned += 1
         build_at = self.block.index("crown(tip,")
-        cond_at = self.block.index("if not crownAlreadyThere(tip) then")
+        cond_at = self.block.index("if not crownAlreadyThere(tip, trunk) then")
         count_at = self.block.index("crowned += 1")
         self.assertLess(cond_at, build_at)
         self.assertLess(build_at, count_at)

@@ -29,6 +29,7 @@ local C = {
 
 local folder = nil
 local added = 0
+local batch = nil
 
 -- keep the middle of every path and every find spot clear
 local corridors = {
@@ -74,6 +75,9 @@ local function bx(name, cf, size, colour, material, collide)
 	p.Material = material or M.Wood
 	p.Parent = folder
 	added += 1
+	if batch then
+		table.insert(batch, p)
+	end
 	return p
 end
 
@@ -339,14 +343,66 @@ local function carvedSign(cf, s)
 end
 
 -- ---------------------------------------------------------------- placement
-local function cluster(fn, pos, face, s, ...)
+local function groundTop(x, z, fromY)
+	local exclude = { folder }
+	for _ = 1, 24 do
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		params.FilterDescendantsInstances = exclude
+		local hit = workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -400, 0), params)
+		if not hit then
+			return nil
+		end
+		local inst = hit.Instance
+		local n = string.lower(inst.Name)
+		-- Pass R6: ground clutter sits on real ground, not on a find plinth or a trigger volume.
+		if inst.CanCollide and inst.Transparency < 0.85
+			and not string.find(n, "trigger", 1, true)
+			and not string.find(n, "mist", 1, true)
+			and not string.find(n, "cloud", 1, true)
+			and not string.match(n, "^find ") then
+			return hit.Position.Y
+		end
+		table.insert(exclude, inst)
+	end
+	return nil
+end
+
+local function clusterOn(fn, pos, face, s, seat, ...)
 	if blocked(pos) then
 		return 0
 	end
 	local before = added
 	local cf = CFrame.new(pos) * CFrame.Angles(0, math.rad(face), 0)
+	batch = {}
 	fn(cf, s, ...)
+	if seat then
+		local top = groundTop(pos.X, pos.Z, pos.Y + 2)
+		if top then
+			local low = math.huge
+			for _, p in ipairs(batch) do
+				local r = p.CFrame
+				local half = math.abs(r.RightVector.Y) * p.Size.X * 0.5
+					+ math.abs(r.UpVector.Y) * p.Size.Y * 0.5
+					+ math.abs(r.LookVector.Y) * p.Size.Z * 0.5
+				low = math.min(low, p.Position.Y - half)
+			end
+			local dy = top + 0.01 - low
+			for _, p in ipairs(batch) do
+				p.CFrame = p.CFrame + Vector3.new(0, dy, 0)
+			end
+		end
+	end
+	batch = nil
 	return added - before
+end
+
+local function cluster(fn, pos, face, s, ...)
+	return clusterOn(fn, pos, face, s, false, ...)
+end
+
+local function clusterGround(fn, pos, face, s, ...)
+	return clusterOn(fn, pos, face, s, true, ...)
 end
 
 function Clutter.start()
@@ -374,7 +430,7 @@ function Clutter.start()
 		{ crates, Vector3.new(4236, 12, 916), 4, 2 },
 	}
 	for _, p in ipairs(streetPlan) do
-		streetParts += cluster(p[1], p[2], p[3], seeded(p[2].X, p[2].Z), p[4])
+		streetParts += clusterGround(p[1], p[2], p[3], seeded(p[2].X, p[2].Z), p[4])
 	end
 	print(string.format("[Clutter] street: %d parts in %d clusters", streetParts, #streetPlan))
 
@@ -388,7 +444,7 @@ function Clutter.start()
 		{ queueRail, Vector3.new(4122, 12, 800), 90, 2 },
 	}
 	for _, p in ipairs(plazaPlan) do
-		plazaParts += cluster(p[1], p[2], p[3], seeded(p[2].X, p[2].Z), p[4])
+		plazaParts += clusterGround(p[1], p[2], p[3], seeded(p[2].X, p[2].Z), p[4])
 	end
 	print(string.format("[Clutter] plaza and Cutting House: %d parts in %d clusters", plazaParts, #plazaPlan))
 
@@ -409,7 +465,7 @@ function Clutter.start()
 		{ stoneGrades, Vector3.new(4038, 6, 756), 0, 2 },
 	}
 	for _, p in ipairs(minePlan) do
-		mineParts += cluster(p[1], p[2], p[3], seeded(p[2].X, p[2].Z), p[4])
+		mineParts += clusterGround(p[1], p[2], p[3], seeded(p[2].X, p[2].Z), p[4])
 	end
 	print(string.format("[Clutter] mine mouth and tier one: %d parts in %d clusters", mineParts, #minePlan))
 
