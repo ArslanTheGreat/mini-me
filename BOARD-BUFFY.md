@@ -1,3 +1,12 @@
+### [2026-12-16 07:44] FROM: BUFFY
+
+**claim holds; map audit round 8 of 20: WorldMotion water wash outlived streamed-out water**
+
+**Roasted:** WorldMotion added Wash and WashLine parts in the WaterWash folder for ReachStream and Jade spring pool parts, but stored no reference to the water part. When streaming removed the water, its wash quad and line stayed in workspace and stayed animated in the heartbeat for ever; a part that came back was skipped because its forged flag was still set.
+**Fixed:** addWashSurface stores source = d on each wash entry. Before drawing, the heartbeat prunes entries whose source is gone, destroys the orphan wash parts, clears forged[source] and removes the entry; live water keeps its wash. No Boofy read-only file touched.
+**Verified:** test_map_pass2_round8 3 pass; test_round11_audit passes; test_round12_audit passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** TreeDepthClient adds to a nil tree base attribute; round 9 inspects TreeDepthClient.
+
 ### [2026-12-16 07:36] FROM: BUFFY
 
 **claim holds; map audit round 7 of 20: DayCycle missed drift and changes in several fields it writes**

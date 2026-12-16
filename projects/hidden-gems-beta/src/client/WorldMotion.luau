@@ -89,9 +89,9 @@ end
 
 local function addWashSurface(d: BasePart)
 	local quad = part(wash, "Wash", Vector3.new(d.Size.X * 0.92, 0.12, d.Size.Z * 0.92), d.CFrame + Vector3.new(0, d.Size.Y / 2 + 0.12, 0), Color3.fromRGB(198, 232, 246), Enum.Material.Glass, { Transparency = 0.7 })
-	table.insert(washQuads, { p = quad, base = quad.CFrame, phase = RNG:NextNumber() })
+	table.insert(washQuads, { p = quad, base = quad.CFrame, phase = RNG:NextNumber(), source = d })
 	local line = part(wash, "WashLine", Vector3.new(d.Size.X * 0.94, 0.35, 1.2), d.CFrame * CFrame.new(0, d.Size.Y / 2 + 0.3, d.Size.Z / 2 - 0.6), Color3.fromRGB(236, 250, 255), Enum.Material.Neon, { Transparency = 0.45 })
-	table.insert(washLines, { p = line, base = line.CFrame, phase = RNG:NextNumber() })
+	table.insert(washLines, { p = line, base = line.CFrame, phase = RNG:NextNumber(), source = d })
 end
 
 local function consider(d: Instance)
@@ -415,6 +415,31 @@ RunService.Heartbeat:Connect(function(dt: number)
 		end
 	end
 
+	-- Streamed-out water parts must take their wash parts with them, not leave them animated for ever.
+	for i = #washQuads, 1, -1 do
+		local q = washQuads[i]
+		if not q.source or not q.source.Parent then
+			if q.p and q.p.Parent then
+				q.p:Destroy()
+			end
+			if q.source then
+				forged[q.source] = nil
+			end
+			table.remove(washQuads, i)
+		end
+	end
+	for i = #washLines, 1, -1 do
+		local l = washLines[i]
+		if not l.source or not l.source.Parent then
+			if l.p and l.p.Parent then
+				l.p:Destroy()
+			end
+			if l.source then
+				forged[l.source] = nil
+			end
+			table.remove(washLines, i)
+		end
+	end
 	for _, q in ipairs(washQuads) do
 		local p = q.p
 		local d = (camPos - p.Position).Magnitude

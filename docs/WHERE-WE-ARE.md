@@ -355,3 +355,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_map_pass2_round7 3 pass; test_day_cycle passes; test_lighting_writers passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 - **New problems:** WorldMotion water-wash parts outlive a streamed-out source part; round 8 inspects WorldMotion.
 - **Not verified here:** no Studio or Play run.
+
+## 07:44 UTC - Map-wide pass 2 round 8 of 20
+
+- **Findings:** WorldMotion added Wash and WashLine parts in the WaterWash folder for ReachStream and Jade spring pool parts, but stored no reference to the water part. When streaming removed the water, its wash quad and line stayed in workspace and stayed animated in the heartbeat for ever; a part that came back was skipped because its forged flag was still set.
+- **Fixed:** addWashSurface stores source = d on each wash entry. Before drawing, the heartbeat prunes entries whose source is gone, destroys the orphan wash parts, clears forged[source] and removes the entry; live water keeps its wash. No Boofy read-only file touched.
+- **Checks:** test_map_pass2_round8 3 pass; test_round11_audit passes; test_round12_audit passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+- **New problems:** TreeDepthClient adds to a nil tree base attribute; round 9 inspects TreeDepthClient.
+- **Not verified here:** no Studio or Play run.
