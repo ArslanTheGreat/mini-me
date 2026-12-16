@@ -116,6 +116,21 @@ local function hydrate(data)
 	return p
 end
 
+-- Pass 3 round 9: a loaded profile publishes every counter the wallet HUD and the bag read at spawn,
+-- so the first frame of a session shows the saved wallet, core count and pick tier instead of zero.
+local function pushProfile(player: Player, p: any)
+	p.wallet = p.wallet or { shards = 0, glimmer = 0, lumen = 0 }
+	p.shards = p.wallet.shards or 0
+	p.dust = p.wallet.shards or 0
+	p.pick = p.pick or 1
+	player:SetAttribute("BETA_Cores", #p.cores)
+	player:SetAttribute("BETA_Shards", p.wallet.shards or 0)
+	player:SetAttribute("W_Shards", p.wallet.shards or 0)
+	player:SetAttribute("W_Glimmer", p.wallet.glimmer or 0)
+	player:SetAttribute("W_Lumen", p.wallet.lumen or 0)
+	player:SetAttribute("BETA_Pick", p.pick)
+end
+
 function Save.load(player)
 	local s = sessions[player]
 	if s then
@@ -146,6 +161,7 @@ function Save.load(player)
 	local state = s.writable and "ready" or ((studioTest or s.preview) and "test" or "unavailable")
 	player:SetAttribute("HG_SaveState", state)
 	publish(state)
+	pushProfile(player, s.profile)
 	return s.profile
 end
 
@@ -298,15 +314,7 @@ function Save.flush()
 end
 
 function Save.push(player)
-	local p = Save.profile(player)
-	p.wallet = p.wallet or { shards = 0, glimmer = 0, lumen = 0 }
-	p.shards = p.wallet.shards
-	player:SetAttribute('BETA_Cores', #p.cores)
-	player:SetAttribute('BETA_Shards', p.wallet.shards)
-	player:SetAttribute('W_Shards', p.wallet.shards)
-	player:SetAttribute('W_Glimmer', p.wallet.glimmer)
-	player:SetAttribute('W_Lumen', p.wallet.lumen)
-	player:SetAttribute('BETA_Pick', p.pick)
+	pushProfile(player, Save.profile(player))
 end
 
 function Save.toast(player, text)

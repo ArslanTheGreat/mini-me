@@ -5,10 +5,12 @@
 --   [Wallet] add shards +38 -> 38 src=cut Tier 2 core (I) player=Mundane_Lion
 --   [Wallet] spend shards -50 -> 0 src=deepwell pull player=Mundane_Lion
 
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Logic = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("WalletLogic"))
 
 local Wallet = {}
+local started = false
 
 local ATTR = { shards = "W_Shards", glimmer = "W_Glimmer", lumen = "W_Lumen" }
 
@@ -54,16 +56,57 @@ function Wallet.spend(player, kind, amount, source)
 	return ok, balance
 end
 
--- Publishes the wallet to the client HUD and keeps the old fields in step.
+-- Publishes the wallet to the client HUD and keeps the old fields in step. Save.push also carries
+-- BETA_Cores and BETA_Pick for the bag, so one push keeps both read-only HUDs whole.
 function Wallet.push(player)
 	local wallet = Wallet.ensure(player)
+	local SaveMod = Save()
+	local p = SaveMod.profile(player)
+	p.shards = wallet.shards
+	p.dust = wallet.shards
+	if type(SaveMod.push) == "function" then
+		SaveMod.push(player)
+	end
 	for _, kind in ipairs(Logic.KINDS) do
 		player:SetAttribute(ATTR[kind], wallet[kind])
 	end
-	local p = Save().profile(player)
-	p.shards = wallet.shards
-	p.dust = wallet.shards
 	player:SetAttribute("BETA_Shards", wallet.shards)
+end
+
+-- Pass 3 round 9: push the saved wallet, core count and pick tier as soon as a player joins or
+-- spawns, and for anyone already in the server when this starts. Nothing waits for a first add or spend.
+function Wallet.start()
+	if started then
+		return
+	end
+	started = true
+	local seen = setmetatable({}, { __mode = "k" })
+	local function publish(player: Player)
+		local ok, err = pcall(function()
+			Wallet.push(player)
+		end)
+		if not ok then
+			warn("[Wallet] initial push failed for " .. player.Name .. ": " .. tostring(err))
+		end
+	end
+	local function watch(player: Player)
+		if seen[player] then
+			return
+		end
+		seen[player] = true
+		task.spawn(publish, player)
+		player.CharacterAdded:Connect(function()
+			task.spawn(publish, player)
+		end)
+	end
+	Players.PlayerAdded:Connect(watch)
+	Players.PlayerRemoving:Connect(function(player)
+		seen[player] = nil
+	end)
+	for _, player in ipairs(Players:GetPlayers()) do
+		watch(player)
+	end
+	print("[Wallet] initial wallet push ready")
 end
 
 function Wallet.summary(player)

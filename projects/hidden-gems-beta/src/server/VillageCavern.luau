@@ -840,6 +840,12 @@ end
 function Cavern.start()
 	local existing = workspace:FindFirstChild("VillageCavern")
 	if existing then existing:Destroy() end
+	-- Pass 3 round 9: saved wallet and bag counters reach the player before the first spawn and every
+	-- spawn after it, not only after the first add or spend.
+	pcall(function()
+		local Wallet = require(script.Parent:WaitForChild("Wallet"))
+		Wallet.start()
+	end)
 	applyPalette()
 
 	local ledgeY = ledgeHeight()

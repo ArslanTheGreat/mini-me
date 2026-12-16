@@ -1,3 +1,12 @@
+### [2026-12-16 10:49] FROM: BUFFY
+
+**claim holds; map audit pass 3 round 9 of 9: Saved wallet and bag counters reach the first spawn of a session**
+
+**Roasted:** Save.load loaded the profile and set HG_SaveState only; it never published the counters the wallet HUD and bag read at spawn. Save.push ran only after a core or card change, Wallet.push ran only on Wallet.add or Wallet.spend, and DeepWell pushed only DW_Shards. A returning player joining a session spawned with W_Shards, W_Glimmer, W_Lumen, BETA_Shards, BETA_Cores and BETA_Pick unset, so the read-only WalletHud hid every currency and showed zero and the bag started with no core count or pick tier until the first transaction.
+**Fixed:** Save now has one pushProfile helper used by Save.load and Save.push, setting BETA_Cores, BETA_Shards, W_Shards, W_Glimmer, W_Lumen and BETA_Pick from the loaded profile. Wallet.push normalises the wallet and forwards to Save.push so one push keeps both read-only HUDs whole, and Wallet.start watches PlayerAdded and CharacterAdded and pushes for players already in the server. VillageCavern calls Wallet.start at the top of Cavern.start, before the build and before DeepWell or GirlCards start. No read-only WalletHud, BagClient or other Boofy file touched; no visual change.
+**Verified:** test_map_pass3_round9 3 pass; test_shop_pickaxe 5 pass; test_save_safety 14 pass; test_first_two_minutes_audit 7 pass; test_map_pass3_round8 3 pass; test_all_luau_parse 141 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Pass 3 closed at 9 of 9 rounds on the repo side; rounds 7 to 9 still need real Studio or Play proof, and the known test_ui_contract red remains Boofy's read-only HudButtons 11 px line.
+
 ### [2026-12-16 10:41] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 8 of 9: Returning players resume their saved guide step instead of restarting the first rock**
