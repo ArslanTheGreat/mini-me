@@ -419,3 +419,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_map_pass2_round15 3 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 - **New problems:** Guidance toggles the shared QuestPrompt from one player's state in multiplayer; round 16 inspects Guidance.
 - **Not verified here:** no Studio or Play run.
+
+## 08:48 UTC - Map-wide pass 2 round 16 of 20
+
+- **Findings:** Guidance attached one shared set of Prompt parts and setPrompts(open) enabled or disabled all of them from one player's accepted flag. In multiplayer, when one player accepted a step the giver prompts closed for everyone still on an offer, and when one player finished a step the prompts were reopened even if another player had already accepted. Server PlayerRemoving also never refreshed them.
+- **Fixed:** Guidance now computes prompt state from all connected players: canAccept(player) is true when that player has a step and has not accepted it, and setPrompts() enables the givers if any connected player can accept. advance, Guidance.accept, PlayerAdded, PlayerRemoving and the giver-build task all call setPrompts() with no single-player argument. No Boofy read-only file touched.
+- **Checks:** test_map_pass2_round16 3 pass; test_first_two_minutes_audit 7 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+- **New problems:** MiningService is never started and spent seams never regrow; round 17 inspects MiningService.
+- **Not verified here:** no Studio or Play run.

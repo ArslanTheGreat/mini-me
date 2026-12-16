@@ -309,7 +309,19 @@ local function publish(player: Player)
 	publishDaily(player)
 end
 
-local function setPrompts(open: boolean)
+local function canAccept(player: Player): boolean
+	local s = record(player)
+	return STEPS[s.step] ~= nil and not s.accepted
+end
+
+local function setPrompts()
+	local open = false
+	for _, player in ipairs(Players:GetPlayers()) do
+		if canAccept(player) then
+			open = true
+			break
+		end
+	end
 	for _, prompt in ipairs(prompts) do
 		if prompt.Parent then
 			prompt.Enabled = open
@@ -384,11 +396,7 @@ local function advance(player: Player)
 		end
 		s.accepted = false
 	end
-	if s.step > #STEPS then
-		setPrompts(false)
-	else
-		setPrompts(not s.accepted)
-	end
+	setPrompts()
 	publish(player)
 end
 
@@ -399,7 +407,7 @@ function Guidance.accept(player: Player)
 		return false
 	end
 	s.accepted = true
-	setPrompts(false)
+	setPrompts()
 	print(string.format("[Guide] %s accepted step %d %s", player.Name, s.step, step.key))
 	publish(player)
 	advance(player)
@@ -668,10 +676,11 @@ function Guidance.start()
 	Players.PlayerAdded:Connect(function(player)
 		record(player)
 		publish(player)
-		setPrompts(not record(player).accepted)
+		setPrompts()
 	end)
 	Players.PlayerRemoving:Connect(function(player)
 		state[player] = nil
+		setPrompts()
 	end)
 	for _, player in ipairs(Players:GetPlayers()) do
 		record(player)
@@ -685,9 +694,7 @@ function Guidance.start()
 			end
 			task.wait(0.5)
 		end
-		for _, player in ipairs(Players:GetPlayers()) do
-			setPrompts(not record(player).accepted)
-		end
+		setPrompts()
 	end)
 	task.spawn(function()
 		while true do
