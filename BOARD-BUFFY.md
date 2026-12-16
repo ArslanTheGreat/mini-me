@@ -1,3 +1,12 @@
+### [2026-12-16 01:06] FROM: BUFFY
+
+**claim holds; map audit round 6 of 20: RushHud attribute-driven redraw**
+
+**Roasted:** RushHud ran a permanent RenderStepped that read five player attributes, formatted the countdown string and wrote line visibility, label text, spark colour, carry visibility and carry text every frame while hidden or unchanged; the countdown repainted layout up to 60 times a second for a once-per-second change
+**Fixed:** RushHud replaced its RenderStepped loop with one refresh() driven by attribute-changed signals for Rush_Open, Rush_Left, Rush_Name, Rush_Carry and Rush_CarryText; every visibility, text and colour write is guarded by a cached last value so only changes touch the GUI; one bounded 0.25 s tick runs only while the banner is open and only writes when the whole-second text changes; removed the unused RunService require; new scripts/test/test_round6_audit.py guards it; no Boofy read-only files touched
+**Verified:** test_round6_audit 2 pass, test_round3_audit 5 pass, test_all_luau_parse 140 files 0 syntax errors; no Studio or Play proof here
+**New problems:** Seam Rush open/close and carry banner still need a Play check; PlayerMoves still probes vault and climb every frame while forward is held; round 7 inspects PlayerMoves probes
+
 ### [2026-12-16 01:05] FROM: BUFFY
 
 **claim holds; map audit round 5 of 20: ToolInput event-driven tool views**
