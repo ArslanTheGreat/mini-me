@@ -1,3 +1,12 @@
+### [2026-12-16 12:05] FROM: BUFFY
+
+**claim holds; map audit pass 3 round 18 of 18: Quest prompts close when the buyer leaves after the first pickaxe purchase**
+
+**Roasted:** Guidance.setPrompts called canAccept for every player, and canAccept called record(player). During PlayerRemoving, the handler cleared state[player] and called setPrompts(), which immediately recreated the leaving player's state from their profile. After the first pickaxe purchase auto-accepted buy_pick and left five_seams offered, a buyer who left kept the shared quest giver prompts open for the remaining players.
+**Fixed:** canAccept now reads the cached state[player] and returns false when the player has no state, so setPrompts no longer recreates a leaving player; PlayerRemoving still clears state and refreshes prompts. After the first pickaxe purchase the prompt still opens for the offered five_seams step, closes when the buyer leaves and reopens for the next offered player. No read-only GuidanceHud or other Boofy file touched.
+**Verified:** test_map_pass3_round18 3 pass; test_map_pass3_round10 3 pass; test_map_pass2_round16 3 pass; test_first_minute_guide 5 pass; test_all_luau_parse 141 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Pass 3 closed at 18 of 18 rounds on the repo side; rounds 16 to 18 still need real Studio or Play proof, and the known test_ui_contract red remains Boofy's read-only HudButtons line.
+
 ### [2026-12-16 11:57] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 17 of 18: GearPanel and Deep Well close and reopen use phone taps**

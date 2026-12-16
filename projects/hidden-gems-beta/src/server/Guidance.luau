@@ -516,7 +516,8 @@ local function canAccept(player: Player): boolean
 	if not s then
 		return false
 	end
-	return STEPS[s.step] ~= nil and not s.accepted
+	local step = STEPS[s.step]
+	return step ~= nil and not s.accepted
 end
 
 local function setPrompts()

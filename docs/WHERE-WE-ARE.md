@@ -590,3 +590,5 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Map pass 3 round 16 of 18 (11:49 UTC):** The buy guide now names 250 Shards + 20 Glimmer, and the Stone Pickaxe offer and buy spend both currencies. No Studio or Play proof here.
 
 - **Map pass 3 round 17 of 18 (11:57 UTC):** GearPanel and Deep Well close and reopen now use Activated taps, and no beta client file uses MouseButton1Click. No Studio or Play proof here.
+
+- **Map pass 3 round 18 of 18 (12:05 UTC):** Quest prompts after the first pickaxe purchase now close when the buyer leaves and reopen for the next offered player, without recreating a leaving player's guide state. No Studio or Play proof here.
