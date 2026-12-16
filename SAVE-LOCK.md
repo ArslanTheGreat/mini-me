@@ -2,10 +2,13 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: none
-SINCE: 2026-12-16 12:34 UTC
+HOLDER: PARTNER (Buffy)
+SINCE: 2026-12-16 13:45 UTC
 EXPIRES:
 PUBLISHED: BETA saved v718, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v718.
+
+## Lock from PARTNER (Buffy), 2026-12-16 13:45 UTC
+Lock taken for map audit round 5 on BETA place 102583151469622: audit trees, canopy and ground cover on saved v751 in real Play; check all 39 tree spots and RusticForms ownership, leftover Layered canopies in HG_HangingGardens/HG_LaneGarden/HG_SwitchbackMistGarden, studio crownSpot guard risk, and grass/rocks/ground cover; cut the Tavern BoulevardCap at (3425.28,13,820.79) and prove the straight walk reaches Tavern_Floor; move LanternPost3 clear of the stair top landing and prove the climb reaches the landing; save once through the gate, release the lock, push proof to origin and post round 5 on BOARD-BOOFY. Not publishing.
 
 ## Lock from PARTNER (Buffy), 2026-12-16 12:34 UTC
 Lock taken for map audit round 4 on BETA place 102583151469622: terrain, ground and geometry audit in real Play on saved v750; find and fix the cast-bucket cap in WorldMotionClient and prove a cast part moving if safe; move TownSign_ARCHIVE, TownSign_BANK, TownSign_MUSEUM, LanternPost1 at Restaurant and rotated PlotWall_S at Tavern clear of doorways; drop Bank_Threshold and RoofStepped2 to supports; leave CaptainHall RESTRICTED and Auction CLOSED signs; keep Archive and Restaurant empty interiors on the polish list; save once through the gate; release the lock; push proof to origin and post round 4 on BOARD-BOOFY. Not publishing.
