@@ -8,7 +8,7 @@
   "features": [
     {
       "title": "Map audit round 6 of 20: props, lights, signs and camp dressing",
-      "detail": "Map audit round 6 of 20 (props, lights, signs and camp dressing) on BETA place 102583151469622 saved v755: 862 runtime lights, 365 sign GUIs and props HG_Clutter 137, HG_VaultDress 82, HG_Town_Dressing 596, HG_Town_G4_Dress 12, HG_TreeSpots 39 audited; gate flower box 7 parts seated flush to GateTower_L, LanternLamp3 to (4005,24,1005), Barrel1-4 seated, RusticShapes spotTrunk lowest-base fix with crownAlreadyThere and HG_SpotId guard applied and checked live in Studio (16151 bytes); repo sync owed; 7 real Play town walks passed, cave walks blocked by boot; frames skipped at owner instruction; published stays 681; round 6 DONE, round 7 not started."
+      "detail": "Map audit round 6 of 20 (props, lights, signs and camp dressing) on BETA place 102583151469622 saved v755: 862 runtime lights, 365 sign GUIs and props HG_Clutter 137, HG_VaultDress 82, HG_Town_Dressing 596, HG_Town_G4_Dress 12, HG_TreeSpots 39 audited; gate flower box 7 parts seated flush to GateTower_L, LanternLamp3 to (4005,24,1005), Barrel1-4 seated, RusticShapes spotTrunk lowest-base fix with crownAlreadyThere and HG_SpotId guard applied and checked live in Studio (16151 bytes); repo sync owed; 7 real Play town walks passed, cave walks blocked by boot; frames skipped at owner instruction; published stays 681; round 6 DONE, round 7 not started. Map pass 5 round 4: Save.leave bound to PlayerRemoving; tests only, no Studio Play proof, no round marked done."
     },
     {
       "title": "R6-only player body, pickaxe swing and stance pose",
@@ -777,7 +777,7 @@
     "Rojo built the place to build/Hidden Gems.rbxlx with the archipelago builder, Future lighting and the seven-vehicle bay.",
     "The v57 static contract and headless spec cover seven disconnected 860-stud islands, the 3,980-stud ocean, an 860-stud Skyreach at Y 330, six vehicles including the level-1 ferry, open-water water/sub spawns, every passenger prompt, walkable beaches, headlands, skerries, the lowered lake, the reef boardwalk/dome and the single warm presentation owner. The headless spec also proves the meadow gate, camp and cairn mapped points land on the built coordinates now that content and landmarks share one scale, and that every island exposes a layout-owned landmark clearance for scatter.",
     "ArchipelagoLayout.validate() rejects overlapping islands, a channel under 120 studs, a dock that overreaches its island, an ocean surface at or above the land and a sky island below Y 250; the headless spec runs the same plan.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 1782 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 1785 Python tests mirrored.",
     "Mythical sighting probe: the new module attached to the existing LivingWorld Aurora at Frost Ridge; the still shows the beam and the stag; the module does not build a second body. The build, strict analyze and 526 tests pass.",
     "Brain: python3 scripts/research_brain.py writes state, report and history; --check passes. MuseSpotlight spec pins the daily rule. The spotlight Muse earns 2 bond points per vein; the HUD shows +2 BOND.",
     "Feel: Sky Manta climb 602; hit sparks at the hit point; saturation 0.20; the Snipe map read is a six-zone valley, not an archipelago.",
@@ -982,10 +982,11 @@
     "Map pass 4 round 20: GearPanel status stays clear of its bottom buttons at 320 px; tests only, no Studio Play proof, no round marked done.",
     "Map pass 4 close-out: 17 test-only fixed rounds have no real Play frame; PC chat still owes Play frames for rounds 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 and 18, and rounds 19 and 20 also need frames; no round marked done.",
     "Map pass 5 round 2: full bag and its sell result at 320 px; tests only, no Studio Play proof, no round marked done.",
-    "Map pass 5 round 3: GearPanel and GirlCards rapid double-tap frames; tests only, no Studio Play proof, no round marked done."
+    "Map pass 5 round 3: GearPanel and GirlCards rapid double-tap frames; tests only, no Studio Play proof, no round marked done.",
+    "Map pass 5 round 4: No Studio Play leave/rejoin frame; the leave path is test-only until a real Play leave and rejoin is captured."
   ],
   "source_hash": "2a174891a03bb47ed8a74383055bf7c2f9f4436fa91e5740556596587b04feac",
-  "content_hash": "2e97e9f87bf6c18875b2cab569d94d98e03aabf250c848f4b8398922a4e85ad2",
+  "content_hash": "2e7fa731f44801d67b4f68dcbf9713307276a0154338a10a04b47ccf8dd84b8a",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ]

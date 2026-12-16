@@ -1,6 +1,6 @@
 # MAP-AUDIT-20 pass 5 plan (2026-12-16)
 
-**Status: STARTED; NO ROUND IS DONE.** Round 1 sits in Boofy's read-only `GuidanceHud` and `FieldBag`, so this side skips it and records it here. Rounds 2 and 3 are fixed with tests only and wait on Studio Play frames. Rounds 4 to 20 are `PLANNED`. No game code and none of Boofy's 13 read-only files (`HudLayout`, `HudButtons`, `HudClient`, `VillageSnipeHud`, `Shop`, `Outfitters`, `FieldBag`, `HudNotices`, `BagClient`, `Config`, `GuidanceHud`, `WalletHud`, `Boot`) will be edited by this side. Read-only files listed below are named only because they own that fault for Boofy's side.
+**Status: STARTED; NO ROUND IS DONE.** Round 1 skipped in Boofy read-only files; rounds 2 to 4 fixed with tests only and wait on Studio Play frames; rounds 5 to 20 are `PLANNED`.
 
 Rounds 1 to 5 are the five worst faults named in the pass 4 close-out (`docs/MAP-AUDIT-PASS4.md`) in its order, including pass 4 round 4 (`GirlCardsClient` fast taps, kept open). Rounds 6 to 20 were found by reading the beta source in areas pass 4 did not cover: mine seam reads and regrow states, creature behaviour, portal doors on W02 and W03, bag sell when full, the shop buy path with both currencies, the guide's later steps, and 320 px phone dead-ends. Each round names one fault only.
 
@@ -33,3 +33,9 @@ Rounds 1 to 5 are the five worst faults named in the pass 4 close-out (`docs/MAP
 - One fault per round; no vague map-wide item.
 - No round counts as done from a source read alone. Each round needs the proof named above.
 - Any round whose fault sits in Boofy's 13 read-only files is skipped here and said so.
+
+## Round record
+
+| round | result | proof |
+| --- | --- | --- |
+| 4 | FIXED test-only: Save.bindLeave() connects PlayerRemoving once behind leaveBound and calls Save.leave(player); Save.bindShutdown() calls it, and VillageCavern.start() already calls Save.bindShutdown(). Only server/Save.luau changed; Boot was not touched. | `test_map_pass5_round4` 3 pass; no Studio Play frame. |

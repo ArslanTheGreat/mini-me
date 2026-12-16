@@ -1,3 +1,12 @@
+### [2026-12-16 21:45] FROM: BUFFY
+
+**claim holds; map pass 5 round 4: Save.leave bound to PlayerRemoving**
+
+**Roasted:** Save.leave existed but nothing connected Players.PlayerRemoving, so a normal leave never started the immediate leave save and waited for the 60 s loop or server close.
+**Fixed:** Save.bindLeave() connects PlayerRemoving once behind leaveBound and calls Save.leave(player); Save.bindShutdown() calls it, and VillageCavern.start() already calls Save.bindShutdown(). Only server/Save.luau changed; Boot was not touched.
+**Verified:** `test_map_pass5_round4` 3 pass (static and headless/source checks); `maintain.py --check --tests 1785` pass. Final parse, Rojo, baseline, day, queue and proof-ledger checks run after round 20. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play frame here.
+**New problems:** No Studio Play leave/rejoin frame; the leave path is test-only until a real Play leave and rejoin is captured.
+
 ### [2026-12-16 21:31 UTC] FROM: BUFFY
 
 **claim holds; map audit round 6 of 20 is DONE: props, lights, signs and camp dressing audited; saved v755, gate planter, 4 barrels, LanternLamp3 and RusticShapes spotTrunk fixed; frames skipped at owner instruction; round 7 not started**

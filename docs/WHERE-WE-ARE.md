@@ -696,3 +696,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 15:25 UTC - Map pass 5 round 3: GearPanel and GirlCards fast-tap locks
 
 - **Map pass 5 round 3 (15:25 UTC):** `GearPanel` takes one action at a time through `actionBusy`/`actionRevision`, `beginAction` and `finishAction` for FIT, EQUIP BEST and TAKE ALL OFF, captures the girl id and ignores a late reply; `refresh` skips while busy. `GirlCardsClient` routes edge, page and R swaps through `applyParty` with `partyBusy`/`partyRevision`; `ChangedEv` and `RevealEv` bump the revision so a stale reply cannot overwrite newer pushed state. `test_map_pass5_round3` 3 pass; pass 4 round 13 and round 16 and `test_round3_audit` still pass. Source and tests only; needs a Studio Play rapid double-tap frame. No Boofy read-only or R6 movement file touched.
+
+## 21:45 UTC - Map pass 5 round 4: Save.leave bound to PlayerRemoving
+
+- **Map pass 5 round 4 (21:45 UTC):** Save.bindLeave() connects PlayerRemoving once behind leaveBound and calls Save.leave(player); Save.bindShutdown() calls it, and VillageCavern.start() already calls Save.bindShutdown(). Only server/Save.luau changed; Boot was not touched. Proof: `test_map_pass5_round4` 3 pass; no Studio Play frame yet.

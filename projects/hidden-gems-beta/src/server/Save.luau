@@ -353,9 +353,35 @@ function Save.toast(player, text)
 end
 
 -- Pass 4 loose end: the server boot path binds shutdown once, so Save.flush runs on a real close.
+-- Pass 5 round 4: the same boot path binds PlayerRemoving once, so a normal leave runs Save.leave
+-- and starts its immediate save instead of waiting for the 60 s loop or server close.
 local shutdownBound = false
+local leaveBound = false
+
+function Save.bindLeave()
+	if leaveBound then
+		return false
+	end
+	local ok, Players = pcall(function()
+		return game:GetService("Players")
+	end)
+	if not ok or not Players or not Players.PlayerRemoving then
+		return false
+	end
+	local connected = pcall(function()
+		Players.PlayerRemoving:Connect(function(player)
+			Save.leave(player)
+		end)
+	end)
+	if not connected then
+		return false
+	end
+	leaveBound = true
+	return true
+end
 
 function Save.bindShutdown()
+	Save.bindLeave()
 	if shutdownBound then
 		return false
 	end
