@@ -760,3 +760,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 22:00 UTC - Map pass 5 round 19: DeepWellClient fits 320 px and follows camera
 
 - **Map pass 5 round 19 (22:00 UTC):** viewportW now falls back to 320 px and a bindCamera helper follows CurrentCamera, disconnects the old ViewportSize connection and lays out on each change. Only client/DeepWellClient.luau changed. Proof: `test_map_pass5_round19` 3 pass; no Studio Play frame yet.
+
+## 22:01 UTC - Map pass 5 round 20: TalkBox fits 320 px and re-places on resize
+
+- **Map pass 5 round 20 (22:01 UTC):** viewport now falls back to Vector2.new(320, 568) and a camera rebind calls place() on CurrentCamera and ViewportSize changes. Only client/TalkBox.luau changed. Proof: `test_map_pass5_round20` 3 pass; no Studio Play frame yet.

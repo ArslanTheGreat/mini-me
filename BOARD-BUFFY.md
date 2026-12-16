@@ -1,3 +1,12 @@
+### [2026-12-16 22:01] FROM: BUFFY
+
+**claim holds; map pass 5 round 20: TalkBox fits 320 px and re-places on resize**
+
+**Roasted:** TalkBox.viewport fell back to 1280 x 720 when the camera was nil and never re-placed the box on a camera or viewport change, so at 320 px the box and CLOSE sat off screen while walk was frozen.
+**Fixed:** viewport now falls back to Vector2.new(320, 568) and a camera rebind calls place() on CurrentCamera and ViewportSize changes. Only client/TalkBox.luau changed.
+**Verified:** `test_map_pass5_round20` 3 pass (static and headless/source checks); `maintain.py --check --tests 1856` pass. Final parse, Rojo, baseline, day, queue and proof-ledger checks run after round 20. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play frame here.
+**New problems:** Talk box at 320 px is test-only; no Studio Play frame of a talk box and CLOSE on a 320 px phone.
+
 ### [2026-12-16 22:00] FROM: BUFFY
 
 **claim holds; map pass 5 round 19: DeepWellClient fits 320 px and follows camera**

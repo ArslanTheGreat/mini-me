@@ -51,7 +51,8 @@ end
 
 local function viewport()
 	local camera = workspace.CurrentCamera
-	local size = camera and camera.ViewportSize or Vector2.new(1280, 720)
+	-- Pass 5 round 20: a missing camera must fall back to a 320 x 568 phone, never 1280 x 720.
+	local size = camera and camera.ViewportSize or Vector2.new(320, 568)
 	return HudLayout.viewport(size.X, size.Y)
 end
 
@@ -250,6 +251,30 @@ end
 
 build()
 place()
+
+local boundCamera = nil
+local hasBound = false
+local viewportConnection = nil
+local function bindCamera()
+	local camera = workspace.CurrentCamera
+	if hasBound and camera == boundCamera then
+		return
+	end
+	hasBound = true
+	if viewportConnection then
+		viewportConnection:Disconnect()
+		viewportConnection = nil
+	end
+	boundCamera = camera
+	if camera and camera.GetPropertyChangedSignal then
+		viewportConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(place)
+	end
+	place()
+end
+if workspace.GetPropertyChangedSignal then
+	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
+end
+bindCamera()
 
 UserInputService.InputBegan:Connect(function(input, processed)
 	if processed then
