@@ -5,8 +5,8 @@
 --   * 4 x 48 px white bar at 720 x 1280, 2.2 studs right of the player and 0.4 studs up, so it
 --     floats beside the character and not in a corner.
 --   * No fill animation: the fill height is set straight from the stamina value every frame.
---   * One small seconds label beside the bar uses the existing HUD text style: BuilderSansBold,
---     HudLayout.Font (11 px), white text on the HUD chip dark colour (22, 19, 22) and HudLayout.Radius.
+--   * One small seconds label beside the bar uses the HUD text style: BuilderSansBold at 14 px (the
+--     12 px floor in docs/UI-CONTRACT.md), white text on the HUD chip dark colour (22, 19, 22) and HudLayout.Radius.
 --   * The bar reads HG_Stamina, HG_StaminaSeconds and the lock attributes from PlayerMoves.
 
 local Players = game:GetService("Players")
@@ -31,14 +31,14 @@ SprintBar.CONFIG = {
 	trackTransparency = 0.65,
 	-- the label follows the existing HUD chip text style, not a new one
 	font = Enum.Font.BuilderSansBold,
-	textSize = HudLayout.Font,
+	textSize = 14,
 	textColour = Color3.fromRGB(255, 255, 255),
 	textBackground = Color3.fromRGB(22, 19, 22),
 	textBackgroundTransparency = 0.15,
 	textCorner = HudLayout.Radius,
 	textGap = 4,
-	labelWidth = 34,
-	labelHeight = 16,
+	labelWidth = 44,
+	labelHeight = 18,
 	secondsFormat = "%.1fs",
 }
 

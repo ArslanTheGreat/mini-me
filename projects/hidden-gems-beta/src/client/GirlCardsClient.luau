@@ -451,6 +451,7 @@ end
 
 local cinemaToken = 0
 local cinemaConn = nil
+local skipConn = nil
 
 local function endReveal()
 	cinemaToken += 1
@@ -459,6 +460,10 @@ local function endReveal()
 	if cinemaConn then
 		cinemaConn:Disconnect()
 		cinemaConn = nil
+	end
+	if skipConn then
+		skipConn:Disconnect()
+		skipConn = nil
 	end
 end
 
@@ -469,6 +474,10 @@ playReveal = function(girlId)
 	end
 	cinemaToken += 1
 	local token = cinemaToken
+	if skipConn then
+		skipConn:Disconnect()
+		skipConn = nil
+	end
 	cinemaCard:ClearAllChildren()
 	CardArt.draw(cinemaCard, CardArt.byId[girl.id] or girl, { met = true, bond = 1 })
 	cinemaName.Text = string.upper(girl.name)
@@ -488,14 +497,12 @@ playReveal = function(girlId)
 			endReveal()
 		end
 	end)
-	local skip
-	skip = UserInputService.InputBegan:Connect(function(input, processed)
-		if processed then
+	skipConn = UserInputService.InputBegan:Connect(function(input, processed)
+		if processed or UserInputService:GetFocusedTextBox() ~= nil then
 			return
 		end
 		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch
 			or input.KeyCode == Enum.KeyCode.Space then
-			skip:Disconnect()
 			if token == cinemaToken then
 				endReveal()
 			end

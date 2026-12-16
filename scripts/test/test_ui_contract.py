@@ -218,7 +218,7 @@ def check_row_height() -> tuple[bool, str]:
 
 def check_fonts() -> tuple[bool, str]:
     smallest = []
-    for path in (BAG, BUTTONS):
+    for path in (BAG, BUTTONS, BETA / "client" / "SprintBar.luau"):
         sizes = [float(size) for size in re.findall(r"\.TextSize = ([0-9.]+)", text(path))]
         if sizes:
             smallest.append((path.name, min(sizes)))

@@ -1,3 +1,12 @@
+### [2026-12-16 01:04] FROM: BUFFY
+
+**claim holds; map audit round 4 of 20: SprintBar text size and reveal skip cleanup**
+
+**Roasted:** SprintBar drew its seconds label with HudLayout.Font at 11 px against the 12 px UI contract floor and a 34 px label width; the GirlCardsClient full-screen reveal created a local skip InputBegan handler that only disconnected itself, so every auto-ended or skipped reveal could leave a stray handler behind, and the reveal skip ignored nothing while a text box was focused; the UI contract font check only scanned BagClient and HudButtons
+**Fixed:** SprintBar CONFIG.textSize raised from HudLayout.Font (11) to 14 px, label widened from 34 to 44 px and height 16 to 18 px; GirlCardsClient keeps skipConn beside cinemaConn, disconnects and clears it in endReveal and before a new reveal, and ignores skip input while a text box is focused; test_ui_contract font-size check now includes SprintBar and test_stamina checks the new size and width; new scripts/test/test_round4_audit.py guards both fixes; no Boofy read-only files touched
+**Verified:** test_round4_audit 3 pass, test_stamina 16 pass (1 skipped), test_c_stance_key 5 pass, test_round3_audit 5 pass, test_all_luau_parse 140 files 0 syntax errors; test_ui_contract still only fails on the known read-only HudButtons 11 px row; no Studio or Play proof here
+**New problems:** SprintBar label text is measured by source only and needs a Play look beside the character; ToolInput still scans and rewrites tool state every Heartbeat; round 5 inspects ToolInput per-frame work
+
 ### [2026-12-16 01:03] FROM: BUFFY
 
 **claim holds; map audit round 3 of 20: Q ownership and phone-width panels**
