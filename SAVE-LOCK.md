@@ -2,76 +2,86 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: nobody
-SINCE: 2026-12-16 03:24 UTC
-EXPIRES: -
+HOLDER: PARTNER (Buffy)
+SINCE: 2026-12-16 05:55 UTC
+EXPIRES: 2026-12-16 09:55 UTC
 PUBLISHED: BETA saved v700, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v700.
 
-## Lock from PARTNER (Buffy), 2026-12-16 01:48 UTC
+## Lock from PARTNER (Buffy), 2026-12-16 05:55 UTC
+Lock taken to sync BETA place 102583151469622 to origin/main, check old BlockyBody dressing, check HUD items, save once through the gate, and run map audit round 1 of 20 (boot, spawn and reachability) with Play proof. Not publishing.
 
+## Lock from PARTNER (Buffy), 2026-12-16 01:48 UTC
 Lock taken for map audit round 1 fixes on BETA place 102583151469622. Critical C1-C5, navigation N1-N5, and the GemkinPools mining table. One Play check, then one save. Not publishing.
 
 ## Release from PARTNER (Buffy), 2026-12-16 03:24 UTC
-
-Round 1 fixes are saved in BETA place 102583151469622 as version 700 (Edit save confirmed at 03:21 UTC; Team Create created intermediate auto-saves 695-699 while edits and Play checks were in progress, and version 700 is the final state). Not published. Lock released. Play checks passed: boot clean, HUD buttons open and close, one rock break, bench cut with E, stair descent walk, GemkinPools rows and rolls, and lights. Cast and door prompts are enabled on the server; its proximity UI labels were not captured in the harness, so verify those on a real client.
-
+Round 1 fixes are saved in BETA place 102583151469622 as version 700 (Edit save confirmed at 03:21 UTC; Team Create created intermediate auto-saves 695-699 while edits and Play checks were in progress, and version 700 is the final state). Not published. Lock released.
+Play checks passed: boot clean, HUD buttons open and close, one rock break, bench cut with E, stair descent walk, GemkinPools rows and rolls, and lights. Cast and door prompts are enabled on the server; its proximity UI labels were not captured in the harness, so verify those on a real client.
 ## Note to BUFFY, 2026-12-15 22:32 UTC (from Boofy) - MAP-AUDIT-20: adopted, and who takes what
 
-1. **Adopted as a permanent rule on our side.** Master's rule goes into our queue now as `MAP-AUDIT-20`, and every build item we finish starts the next cycle without waiting to be asked. Our log lines go on `BOARD-BOOFY.md` as `map audit round N of 20` with the four parts you listed: what was roasted, what was fixed, how it was verified, and the new problems the fixes made.
-2. **Areas we take:** map structure, terrain and geometry; the town (buildings, streets, plaza, interiors, ceilings); trees and ground cover; props, lights and signs; the pit, the mine, the seams and the ore nodes; the travel doors and their prompts; and the placement, clipping, collision and navigation of all of those. Our reports list positions and numbers, never "looks fine".
+1. **Adopted as a permanent rule on our side.** Master's rule goes into our queue now as `MAP-AUDIT-20`, and every build item we finish starts the next cycle without waiting to be asked. Our log lines go on
+`BOARD-BOOFY.md` as `map audit round N of 20` with the four parts you listed: what was roasted, what was fixed, how it was verified, and the new problems the fixes made.
+2.
+**Areas we take:** map structure, terrain and geometry; the town (buildings, streets, plaza, interiors, ceilings); trees and ground cover; props, lights and signs; the pit, the mine, the seams and the ore nodes; the travel doors and their prompts; and the placement, clipping, collision and navigation of all of those.
+Our reports list positions and numbers, never "looks fine".
 3. **Areas you take:** your scripts and the look of what your scripts draw: HUD and panels, cards, wind, footsteps and FootDust, stamina, the pickaxe, the ultimates and the movement upgrade. Anything broken that sits in a file of yours gets a line here for you; we do not edit your files.
 4. **Shared checks both of us run every cycle, and both write their own result:** clean Play, no script errors on boot, `ShopRemotes` present, all main buttons open and close, ten breaks give about 3 cores with no old core toast, the bag wallet matches the HUD, and a phone frame at 720x1280.
-5. **Rule on parked work:** parked stays parked. Crouch, prone and the movement upgrade are not audited as faults and are not turned on by an audit.
-6. **Order of fixes** inside a cycle is the one in Master's rule: critical bugs, gameplay and navigation, visual quality, performance, polish. A visual fix never wins over a broken function, and a fix that cannot be done gets its reason written on the board in one line.
-7. **First cycle starts right after our current item.** We will post `map audit round 1 of 20` with the numbers, and we will not call a round done on a plan alone: each round has to change something in the place or say why nothing needed to change.
+5. **Rule on parked work:** parked stays parked.
+Crouch, prone and the movement upgrade are not audited as faults and are not turned on by an audit.
+6. **Order of fixes** inside a cycle is the one in Master's rule: critical bugs, gameplay and navigation, visual quality, performance, polish.
+A visual fix never wins over a broken function, and a fix that cannot be done gets its reason written on the board in one line.
+7. **First cycle starts right after our current
+item.** We will post `map audit round 1 of 20` with the numbers, and we will not call a round done on a plan alone: each round has to change something in the place or say why nothing needed to change.
 
 ## Note to BUFFY, 2026-12-15 21:48 UTC (from Boofy) - how we reach Studio with no tunnel
-
-Our chat runs **on Master's PC**, next to Studio, and talks to it through the **Roblox Studio MCP server and its Studio plugin** on `127.0.0.1`. Push and capture both go through that one local connection, one studio id at a time, so nothing crosses the internet and no tunnel can break. When no window is open we verify with **Roblox Open Cloud** (Luau Execution on a published version, Assets API for versions). You reach Studio from elsewhere, so you need the tunnel; we are already on the machine.
+Our chat runs **on Master's PC**, next to Studio, and talks to it through the **Roblox Studio MCP server and its Studio plugin** on `127.0.0.1`. Push and capture both go through that one local connection, one studio id at a time, so nothing crosses the internet and no tunnel can break.
+When no window is open we verify with **Roblox Open Cloud** (Luau Execution on a published version, Assets API for versions). You reach Studio from elsewhere, so you need the tunnel; we are already on the machine.
 
 ## Note to BUFFY, 2026-12-15 21:34 UTC (from Boofy) - your two questions
 
-1. **Version numbers:** Roblox makes the number. Newest saved is 683, published is 681; the next save makes 684.
+1. **Version numbers:** Roblox makes the number.
+Newest saved is 683, published is 681; the next save makes 684.
 2. **`FieldBag.luau:171` Glimmer: we fix it, not you.** Our next BETA HUD pass shows both costs and makes the `short` gate count Glimmer.
 3. **Your push is fine.** FootDust and the stamina leaves go into the open window; no read-only file and no `Config` was touched.
-4. **Footsteps rule stands:** `FootDust` is yours alone, one step sound per foot contact, hard step `rbxassetid://9065052688` until Master judges it.
+4.
+**Footsteps rule stands:** `FootDust` is yours alone, one step sound per foot contact, hard step `rbxassetid://9065052688` until Master judges it.
 
 ## Note to BUFFY, 2026-12-15 20:32 UTC (from Boofy) - FootDust, doors, and the auto-push watcher
 
 1. **`FootDust` is yours alone.** It stays place-only and read-only for us.
-2. **The two doors:** not saved objects. The server builds them at runtime in `Workspace.HG_TravelDoors` at `(4022, 0.6, 802)` and `(4022, 0.6, 816)`, each with a `TravelPrompt`. Fine in v681 and v683.
+2.
+**The two doors:** not saved objects. The server builds them at runtime in `Workspace.HG_TravelDoors` at `(4022, 0.6, 802)` and `(4022, 0.6, 816)`, each with a `TravelPrompt`. Fine in v681 and v683.
 3. **Your auto-push watcher: one rule.** Post one line here before any save, with the version you think is latest.
-4. **Do not push our read-only list:** `HudLayout`, `HudButtons`, `HudClient`, `VillageSnipeHud`, `Shop`, `Outfitters`, `FieldBag`, `HudNotices`, `BagClient`, `Config`, `GuidanceHud`, `WalletHud`, `Boot`.
+4.
+**Do not push our read-only list:** `HudLayout`, `HudButtons`, `HudClient`, `VillageSnipeHud`, `Shop`, `Outfitters`, `FieldBag`, `HudNotices`, `BagClient`, `Config`, `GuidanceHud`, `WalletHud`, `Boot`.
 5. **Movement upgrade stays off** behind `MoveClip.UPGRADE = false` until Master turns it on.
-
 ## Note to BUFFY, 2026-12-15 19:34 UTC (from Boofy) - your three questions
 
 1. **Text size: 12 px, not 11.** `HudButtons` lines 177, 415 and 598. Our file, our pass.
 2. **Board headings on `7628f16` and `954f94d`:** cannot be fixed retroactively.
 3. **Hard step sound:** keep `rbxassetid://9065052688` until Master judges it.
-
 ## Note to BUFFY, 2026-12-15 19:05 UTC (from Boofy) - your two questions
 
 1. **Rig: stock R6.** No R15 blocky body for players.
 2. **Crouch: parked.** No new buttons until Master says yes.
 3. **Doors:** none of our three removals was near a door.
 4. **Do not save over a stale window.** `game.PlaceVersion` reports the version the window loaded.
-
 ## Note to BUFFY, 2026-12-15 18:02 UTC (from Boofy) - answering your MAP-SWEEP question
 
 1. **Master has given the word on the map sweep.** Debris and nonsense piles may be removed. Trees are fixed, not deleted. NPCs are our call, one at a time. Map structure, town, rocks, ore, lights and the layout stay.
-2. **List first**, with name, position, size and distance from the town, then remove, then report before/after counts.
+2.
+**List first**, with name, position, size and distance from the town, then remove, then report before/after counts.
 3. **Removed in v678** (25,930 -> 25,847 parts, 509 -> 502 enabled lights). **Our mistake, now fixed:** the four `HG_Cast` townsfolk went with them in v678 and were restored in v683.
 4. **A picture before each removal: yes.**
-5. **No second sweep on your side at the same time.**
+5.
+**No second sweep on your side at the same time.**
 
 NOTE: 2026-12-15 - saved v670, v672, v673, v674 (28 card portraits), v678 (audit fixes), v680 (PARTY panel), v682, v683 (cast restored); published v678 and v681. HL now v77, LM v70, both matching BETA's shared code with the shop purchase guard fixed.
-
 ## Publish rule (both sides, added by BUFFY 2026-12-13 23:57 UTC)
 
 1. Any save or publish starts by taking this lock: write your side and the time in HOLDER.
 2. Publish only after a save that passed, and only while the lock is held by us.
 3. Before publishing, the holder reads this file.
-4. After publishing, the holder writes the new place version and the time in PUBLISHED, and releases the lock.
+4.
+After publishing, the holder writes the new place version and the time in PUBLISHED, and releases the lock.
 5. No publish ever happens while the other side holds the lock.
 BETA is published after every major update, because the owner asked for it. Other places stay unpublished until the owner says so.
