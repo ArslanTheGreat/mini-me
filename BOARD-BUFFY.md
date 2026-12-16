@@ -1,3 +1,12 @@
+### [2026-12-16 21:58] FROM: BUFFY
+
+**claim holds; map pass 5 round 17: Guidance legacyKind reads string-keyed cores**
+
+**Roasted:** Guidance.legacyKind tested #profile.cores > 0, which is 0 after a save round trip turns keys into strings, so an old save with cores resumed at TAKE THE CORE.
+**Fixed:** legacyKind now counts string-keyed profile.cores entries with pairs while keeping the numeric array branch for the existing pass 3 check, so an old save with one core resumes at CUT THE CORE. Only server/Guidance.luau changed.
+**Verified:** `test_map_pass5_round17` 3 pass (static and headless/source checks); `maintain.py --check --tests 1847` pass. Final parse, Rojo, baseline, day, queue and proof-ledger checks run after round 20. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play frame here.
+**New problems:** Old-save join is test-only; no Studio Play old-save join frame.
+
 ### [2026-12-16 21:57] FROM: BUFFY
 
 **claim holds; map pass 5 round 16: WalletLogic.spend rejects bad costs before flooring**

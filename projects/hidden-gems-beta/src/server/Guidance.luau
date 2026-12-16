@@ -279,6 +279,12 @@ local function legacyKind(profile: any): string?
 	if type(profile.cores) == "table" and #profile.cores > 0 then
 		return "took"
 	end
+	-- Pass 5 round 17: a save round trip can turn core keys into strings, where #cores is 0.
+	if type(profile.cores) == "table" then
+		for _ in pairs(profile.cores) do
+			return "took"
+		end
+	end
 	local wallet = type(profile.wallet) == "table" and profile.wallet or {}
 	for _, kind in ipairs({ "shards", "glimmer", "lumen" }) do
 		if (tonumber(wallet[kind]) or 0) > 0 then
@@ -912,7 +918,10 @@ local function tick()
 		local ch = player.Character
 		local root = ch and (ch:FindFirstChild("HumanoidRootPart") or ch.PrimaryPart)
 		if root and (root :: BasePart).Position.Y < -55 then
-			if s.dark < 1 then
+			-- Pass 5 round 18: only count the dark tier while its step is accepted, so a player who
+			-- went down early does not finish the step the moment they accept it.
+			local step = STEPS[s.step]
+			if step and step.key == "dark_tier" and s.accepted and s.dark < 1 then
 				s.dark = 1
 				print("[Guide] " .. player.Name .. " reached the dark basalt tier")
 			end

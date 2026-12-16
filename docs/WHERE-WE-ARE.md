@@ -748,3 +748,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 21:57 UTC - Map pass 5 round 16: WalletLogic.spend rejects bad costs before flooring
 
 - **Map pass 5 round 16 (21:57 UTC):** spend now rejects non-number, NaN, infinite and non-positive amounts before flooring, leaving balances unchanged; valid spends still floor and refuse overdraw. Only shared/WalletLogic.luau changed. Proof: `test_map_pass5_round16` 3 pass; no Studio Play frame yet.
+
+## 21:58 UTC - Map pass 5 round 17: Guidance legacyKind reads string-keyed cores
+
+- **Map pass 5 round 17 (21:58 UTC):** legacyKind now counts string-keyed profile.cores entries with pairs while keeping the numeric array branch for the existing pass 3 check, so an old save with one core resumes at CUT THE CORE. Only server/Guidance.luau changed. Proof: `test_map_pass5_round17` 3 pass; no Studio Play frame yet.
