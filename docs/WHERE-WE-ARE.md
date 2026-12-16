@@ -736,3 +736,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 21:54 UTC - Map pass 5 round 13: TravelDoors clears rifts on each start
 
 - **Map pass 5 round 13 (21:54 UTC):** Doors.start clears the rifts table before the door loop and publishes RiftCount on the holder; the portal loop still runs once. Only server/TravelDoors.luau changed for this round. Proof: `test_map_pass5_round13` 3 pass; no Studio Play frame yet.
+
+## 21:55 UTC - Map pass 5 round 14: TravelDoors refuses travel when Save is missing
+
+- **Map pass 5 round 14 (21:55 UTC):** travel now refuses with Cfg.noSaveMessage and a refused state when Save is nil, and finish accepts that message; a present Save still runs before the teleport attempt. Same server/TravelDoors.luau change set as round 13. Proof: `test_map_pass5_round14` 3 pass; no Studio Play frame yet.

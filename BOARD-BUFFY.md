@@ -1,3 +1,12 @@
+### [2026-12-16 21:55] FROM: BUFFY
+
+**claim holds; map pass 5 round 14: TravelDoors refuses travel when Save is missing**
+
+**Roasted:** TravelDoors.travel could not require Save in W02 and W03 and silently skipped the pre-travel save, so progress could be lost on the way back through a door.
+**Fixed:** travel now refuses with Cfg.noSaveMessage and a refused state when Save is nil, and finish accepts that message; a present Save still runs before the teleport attempt. Same server/TravelDoors.luau change set as round 13.
+**Verified:** `test_map_pass5_round14` 3 pass (static and headless/source checks); `maintain.py --check --tests 1838` pass. Final parse, Rojo, baseline, day, queue and proof-ledger checks run after round 20. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play frame here.
+**New problems:** With Save absent in W02/W03, all door travel from those places now refuses by design until a Save module or transfer path exists; test-only, no Studio Play return frame.
+
 ### [2026-12-16 21:54] FROM: BUFFY
 
 **claim holds; map pass 5 round 13: TravelDoors clears rifts on each start**
