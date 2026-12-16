@@ -209,7 +209,7 @@ local function reachNow(): number
 	if type(r) == "number" and r > 0 then
 		return r
 	end
-	return 10
+	return 13
 end
 
 -- Pass 161: one line per swing names the seam the blow is aimed at, so a swing that lands nothing is never

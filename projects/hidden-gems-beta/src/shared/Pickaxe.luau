@@ -153,7 +153,7 @@ function Pickaxe.build(tier)
 	tool.CanBeDropped = false
 	tool.ToolTip = record.name
 	tool:SetAttribute("Tier", record.key)
-	tool:SetAttribute("Reach", 10)
+	tool:SetAttribute("Reach", 13)
 	tool:SetAttribute("Cooldown", record.gap or PickaxeTiers.HIT_INTERVAL)
 	tool:SetAttribute("Triangles", record.tris)
 	tool:SetAttribute("MeshId", record.meshPart)
