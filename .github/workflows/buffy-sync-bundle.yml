@@ -1,0 +1,88 @@
+name: buffy-sync-bundle	on:
+  push:
+    paths:
+      - '.github/workflows/buffy-sync-bundle.yml'
+permissions:
+  contents: write
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build bundle
+        run: |
+          python3 -m pip install --quiet zstandard
+          python3 - <<'PY'
+          import base64, json, zlib, pathlib
+          import zstandard as zstd
+          root = pathlib.Path('projects/hidden-gems-beta/src')
+          mapping = (('shared', 'ReplicatedStorage.Shared'), ('server', 'ServerScriptService.BetaServer'), ('client', 'StarterPlayer.StarterPlayerScripts.BetaClient'))
+          all_src = {}
+          for folder, prefix in mapping:
+              base = root / folder
+              for p in sorted(base.rglob('*.luau')):
+                  rel = p.relative_to(base).with_suffix('')
+                  all_src[prefix + '.' + '.'.join(rel.parts)] = p.read_text(encoding='utf-8')
+          changed = [
+              'ReplicatedStorage.Shared.Config',
+              'ReplicatedStorage.Shared.Landing',
+              'ReplicatedStorage.Shared.PickaxeLadder',
+              'ReplicatedStorage.Shared.PickaxeTiers',
+              'ServerScriptService.BetaServer.CuttingHouse',
+              'ServerScriptService.BetaServer.DayCycle',
+              'ServerScriptService.BetaServer.DeepWell',
+              'ServerScriptService.BetaServer.FallSave',
+              'ServerScriptService.BetaServer.FindGround',
+              'ServerScriptService.BetaServer.GirlCards',
+              'ServerScriptService.BetaServer.GreatTreeRoute',
+              'ServerScriptService.BetaServer.Guidance',
+              'ServerScriptService.BetaServer.Hoverboard',
+              'ServerScriptService.BetaServer.MineLife',
+              'ServerScriptService.BetaServer.MiningService',
+              'ServerScriptService.BetaServer.PhysicalMining',
+              'ServerScriptService.BetaServer.RusticShapes',
+              'ServerScriptService.BetaServer.SeamRush',
+              'ServerScriptService.BetaServer.ServerGuard',
+              'ServerScriptService.BetaServer.Shop',
+              'ServerScriptService.BetaServer.TravelDoors',
+              'ServerScriptService.BetaServer.VillageCavern',
+              'StarterPlayer.StarterPlayerScripts.BetaClient.HudButtons',
+              'StarterPlayer.StarterPlayerScripts.BetaClient.TravelDoorsClient',
+              'StarterPlayer.StarterPlayerScripts.BetaClient.TreeDepthClient',
+              'StarterPlayer.StarterPlayerScripts.BetaClient.VillageReveal',
+              'StarterPlayer.StarterPlayerScripts.BetaClient.WorldMotion',
+          ]
+          missing = [x for x in changed if x not in all_src]
+          if missing:
+              raise SystemExit('missing changed paths: ' + repr(missing))
+          manifest = {p: [len(t.encode('utf-8')), zlib.crc32(t.encode('utf-8')) & 0xffffffff] for p, t in all_src.items()}
+          bundle = {'version': 1, 'manifest': manifest, 'files': {p: all_src[p] for p in changed}}
+          raw = json.dumps(bundle, separators=(',', ':')).encode('utf-8')
+          comp = zstd.ZstdCompressor(level=19).compress(raw)
+          b64 = base64.b64encode(comp).decode('ascii')
+          out = pathlib.Path('bundle')
+          out.mkdir(exist_ok=True)
+          chunks = []
+          for i in range(0, len(b64), 11400):
+              c = b64[i:i+11400]
+              name = f'chunk-{len(chunks):02d}.txt'
+              (out / name).write_text('\n'.join(c[j:j+76] for j in range(0, len(c), 76)) + '\n', encoding='utf-8')
+              chunks.append(name)
+          meta = {'chunks': len(chunks), 'compressed_bytes': len(comp), 'raw_bytes': len(raw), 'files': len(changed), 'manifest_entries': len(manifest), 'chunk_names': chunks}
+          (out / 'meta.json').write_text(json.dumps(meta, indent=1), encoding='utf-8')
+          print(meta)
+          PY
+      - name: Push bundle branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/pushbundle
+          cp -r bundle /tmp/pushbundle/bundle
+          cd /tmp/pushbundle
+          git init -b buffy-sync-bundle
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add bundle
+          git commit -m 'temp: BETA script sync bundle for Studio push'
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git"
+          git push --force origin buffy-sync-bundle
