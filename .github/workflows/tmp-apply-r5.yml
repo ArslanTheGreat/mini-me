@@ -1,0 +1,36 @@
+name: tmp-apply-r5
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-apply-r5.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply round 5 patch and clean temp files
+        run: |
+          python3 - <<'PY'
+          import base64, zlib, subprocess, pathlib, glob
+          chunks = sorted(glob.glob('.github/r5-proof-s*'))
+          data = ''.join(''.join(pathlib.Path(p).read_text().split()) for p in chunks)
+          patch = zlib.decompress(base64.b64decode(data))
+          pathlib.Path('/tmp/r5.patch').write_bytes(patch)
+          subprocess.check_call(['git', 'apply', '--index', '/tmp/r5.patch'])
+          subprocess.check_call(['git', 'config', 'user.email', 'actions@github.com'])
+          subprocess.check_call(['git', 'config', 'user.name', 'github-actions'])
+          files = ['.github/workflows/tmp-apply-r5.yml'] + sorted(glob.glob('.github/r5-proof-s*'))
+          subprocess.check_call(['git', 'rm', '-q'] + files)
+          subprocess.check_call(['git', 'commit', '-m', 'Map audit round 5: trees/canopy/ground cover audit, orphan canopies hidden, Tavern cap split and LanternPost3 moved (saved v752)'])
+          for attempt in range(4):
+              r = subprocess.call(['git', 'push', 'origin', 'HEAD:main'])
+              if r == 0:
+                  break
+              subprocess.call(['git', 'pull', '--rebase', 'origin', 'main'])
+          else:
+              raise SystemExit('push failed')
+          PY
