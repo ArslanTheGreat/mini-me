@@ -1,6 +1,6 @@
 # MAP-AUDIT-20 pass 5 plan (2026-12-16)
 
-**Status: STARTED; NO ROUND IS DONE.** Round 1 skipped in Boofy read-only files; rounds 2 to 14 fixed with tests only and wait on Studio Play frames; rounds 15 to 20 are `PLANNED`.
+**Status: STARTED; NO ROUND IS DONE.** Round 1 skipped in Boofy read-only files; rounds 2 to 15 fixed with tests only and wait on Studio Play frames; rounds 16 to 20 are `PLANNED`.
 
 Rounds 1 to 5 are the five worst faults named in the pass 4 close-out (`docs/MAP-AUDIT-PASS4.md`) in its order, including pass 4 round 4 (`GirlCardsClient` fast taps, kept open). Rounds 6 to 20 were found by reading the beta source in areas pass 4 did not cover: mine seam reads and regrow states, creature behaviour, portal doors on W02 and W03, bag sell when full, the shop buy path with both currencies, the guide's later steps, and 320 px phone dead-ends. Each round names one fault only.
 
@@ -49,3 +49,4 @@ Rounds 1 to 5 are the five worst faults named in the pass 4 close-out (`docs/MAP
 | 12 | FIXED test-only: collectCaps now reuses existing entries keyed by the Cap part, preserves base and shut, skips duplicates with a seen set and only creates entries for new caps. Only server/CreatureLife.luau changed. | `test_map_pass5_round12` 3 pass; no Studio Play frame. |
 | 13 | FIXED test-only: Doors.start clears the rifts table before the door loop and publishes RiftCount on the holder; the portal loop still runs once. Only server/TravelDoors.luau changed for this round. | `test_map_pass5_round13` 3 pass; no Studio Play frame. |
 | 14 | FIXED test-only: travel now refuses with Cfg.noSaveMessage and a refused state when Save is nil, and finish accepts that message; a present Save still runs before the teleport attempt. Same server/TravelDoors.luau change set as round 13. | `test_map_pass5_round14` 3 pass; no Studio Play frame. |
+| 15 | FIXED test-only: cut now peeks at the top core, checks rateFor and numeric sanity before takeCores, and on a refused Wallet add restores the core straight into Mining.cores(player), saves, pushes and keeps the core-safe toast. Only server/CuttingHouse.luau changed. | `test_map_pass5_round15` 3 pass; no Studio Play frame. |

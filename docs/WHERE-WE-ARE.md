@@ -740,3 +740,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 21:55 UTC - Map pass 5 round 14: TravelDoors refuses travel when Save is missing
 
 - **Map pass 5 round 14 (21:55 UTC):** travel now refuses with Cfg.noSaveMessage and a refused state when Save is nil, and finish accepts that message; a present Save still runs before the teleport attempt. Same server/TravelDoors.luau change set as round 13. Proof: `test_map_pass5_round14` 3 pass; no Studio Play frame yet.
+
+## 21:56 UTC - Map pass 5 round 15: CuttingHouse keeps cores safe on refused cuts
+
+- **Map pass 5 round 15 (21:56 UTC):** cut now peeks at the top core, checks rateFor and numeric sanity before takeCores, and on a refused Wallet add restores the core straight into Mining.cores(player), saves, pushes and keeps the core-safe toast. Only server/CuttingHouse.luau changed. Proof: `test_map_pass5_round15` 3 pass; no Studio Play frame yet.

@@ -94,7 +94,9 @@ function CuttingHouse.cut(player)
 		print(string.format("[Cutting] %s has no cores", player.Name))
 		return false, "no cores"
 	end
-	local core = Mining.takeCores(player, 1)
+	-- Pass 5 round 15: peek at the core that takeCores would remove and price it before touching the
+	-- bag. A core with no Config rate stays in the bag and is never removed and restored.
+	local core = list[#list]
 	if not core then
 		toast("No cores to cut")
 		return false, "no cores"
@@ -105,15 +107,28 @@ function CuttingHouse.cut(player)
 		cutBonus = 1
 	end
 	local shards, glimmer = CuttingHouse.rateFor(core, cutBonus)
-	if not shards then
-		Mining.addCores(player, core)
+	if not shards or type(shards) ~= "number" or shards ~= shards or shards <= 0 then
 		toast("This core cannot be cut yet")
 		print("[Cutting] no Config rate for this core")
 		return false, "no rate"
 	end
+	local taken = Mining.takeCores(player, 1)
+	if not taken then
+		toast("No cores to cut")
+		return false, "no cores"
+	end
+	core = taken
 	local ok = Wallet_.add(player, "shards", shards, "cut " .. tostring(core.label))
 	if not ok then
-		Mining.addCores(player, core)
+		-- Restore straight into the owned list, not through the capped addCores path, so a refused
+		-- Wallet add can never lose the core when the bag was full.
+		local restoreList = Mining.cores(player)
+		table.insert(restoreList, core)
+		SaveMod.profile(player).cores = restoreList
+		pcall(function()
+			SaveMod.save(player)
+		end)
+		SaveMod.push(player)
 		toast("The cut failed, your core is safe")
 		print("[Cutting] cut failed, core restored")
 		return false, "wallet refused"

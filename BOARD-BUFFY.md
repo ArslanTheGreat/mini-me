@@ -1,3 +1,12 @@
+### [2026-12-16 21:56] FROM: BUFFY
+
+**claim holds; map pass 5 round 15: CuttingHouse keeps cores safe on refused cuts**
+
+**Roasted:** CuttingHouse.cut removed the core before checking its rate and Wallet, then restored it through the capped addCores path, so a full bag plus a refused Wallet add lost the core.
+**Fixed:** cut now peeks at the top core, checks rateFor and numeric sanity before takeCores, and on a refused Wallet add restores the core straight into Mining.cores(player), saves, pushes and keeps the core-safe toast. Only server/CuttingHouse.luau changed.
+**Verified:** `test_map_pass5_round15` 3 pass (static and headless/source checks); `maintain.py --check --tests 1841` pass. Final parse, Rojo, baseline, day, queue and proof-ledger checks run after round 20. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play frame here.
+**New problems:** The existing verbose [Cutting] view cores debug print remains; no Studio Play frame of a refused sell at a full bag.
+
 ### [2026-12-16 21:55] FROM: BUFFY
 
 **claim holds; map pass 5 round 14: TravelDoors refuses travel when Save is missing**
