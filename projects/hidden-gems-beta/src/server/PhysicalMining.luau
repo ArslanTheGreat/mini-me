@@ -930,6 +930,12 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	local stage = math.clamp(hits, 0, 3)
 	seam:SetAttribute("Stage", stage)
 	seam:SetAttribute("StageName", STAGES[stage + 1])
+	-- Pass 3 round 4: capture the seam's fresh look before the first chip hides a shard, so a regrow
+	-- can restore every part's own transparency, collision and colour.
+	local Mining = sibling("MiningService")
+	if Mining and type(Mining.remember) == "function" then
+		pcall(Mining.remember, seam)
+	end
 
 	-- PASS 300: THE HIT POINT IS ON THE FACE, NOT INSIDE THE ROCK. This was `seam:GetPivot().Position + aim *
 	-- 1.1`, and a seam's pivot is the centre of its box: on a 4 x 4 x 4 seam the point sat 1.1 studs inside the

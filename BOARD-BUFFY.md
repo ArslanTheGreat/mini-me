@@ -1,3 +1,12 @@
+### [2026-12-16 10:09] FROM: BUFFY
+
+**claim holds; map audit pass 3 round 4 of 6: Regrown mine seams kept a finished hit count, break face and paid flag**
+
+**Roasted:** MiningService.regrow reset only its own per-player hit table and turned every part to 0.25 transparency, but PhysicalMining had left MineStr at 3, Stage BROKEN, a Cracks folder on the rock and PaidDust true. A regrown seam broke in one swing and paid no Shards, and its own pale face, glow, core and six shards were flattened. The fresh look was also not captured before the first chip hid a shard.
+**Fixed:** MiningService now remembers each seam's original part transparency, collision and colour before the first physical chip, via MiningService.remember called from PhysicalMining.strike before loseShard. Regrow clears MineStr, Stage, StageName and PaidDust, removes the old Cracks folder, then restores the remembered look. A regrown seam takes the full three hits and pays its Shards, guide count and drops again; timer remains each seam's Regrow value (timber 45, dark 75, vault 60, starter rock 5). No Boofy read-only file read or changed.
+**Verified:** test_map_pass3_round4 3 pass; test_map_pass2_round17 3 pass; test_starter_rock 7 pass; test_ore_grades 12 pass; test_first_two_minutes_audit 7 pass; test_bare_hands 4 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Shops and bag on a 320 px phone width; round 5 inspects the shop and bag layout paths outside Boofy's read-only files.
+
 ### [2026-12-16 10:01] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 3 of 3: Travel door blades snapped from the rim to the middle because PivotTo pivoted on Blade1**

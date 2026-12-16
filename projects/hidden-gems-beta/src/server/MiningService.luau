@@ -80,13 +80,32 @@ local function nodeState(model)
 	local s = state[model]
 	if not s then
 		-- lastHit is the ORE-DROPS rhythm: one hit a player every 0.4 s on this seam
-		s = { hits = {}, respawnAt = 0, lastHit = {} }
+		s = { hits = {}, respawnAt = 0, lastHit = {}, look = nil }
 		state[model] = s
 	end
 	if not s.lastHit then
 		s.lastHit = {}
 	end
 	return s
+end
+
+-- Remember the fresh look of every part once, before the first hit hides a shard or breaks the face. A
+-- regrow puts those exact values back, so a starter rock stays solid and a mine seam keeps its own
+-- pale face, glow and shards instead of turning into one uniform ghost.
+local function rememberLook(model, s)
+	if s.look then
+		return
+	end
+	s.look = {}
+	for _, part in ipairs(model:GetDescendants()) do
+		if part:IsA('BasePart') and not (part.Parent and part.Parent.Name == 'Cracks') then
+			s.look[part] = {
+				Transparency = part.Transparency,
+				CanCollide = part.CanCollide,
+				Color = part.Color,
+			}
+		end
+	end
 end
 
 local function coin()
@@ -112,11 +131,25 @@ local function reward(player, model, quiet)
 end
 
 local function setSpent(model, spent)
+	local s = nodeState(model)
+	rememberLook(model, s)
 	model:SetAttribute('Spent', spent)
 	for _, part in ipairs(model:GetDescendants()) do
-		if part:IsA('BasePart') then
-			part.Transparency = if spent then 0.8 else 0.25
-			part.CanCollide = not spent
+		if part:IsA('BasePart') and not (part.Parent and part.Parent.Name == 'Cracks') then
+			if spent then
+				part.Transparency = 0.8
+				part.CanCollide = false
+			else
+				local fresh = s.look[part]
+				if fresh then
+					part.Transparency = fresh.Transparency
+					part.CanCollide = fresh.CanCollide
+					part.Color = fresh.Color
+				else
+					part.Transparency = 0.25
+					part.CanCollide = true
+				end
+			end
 		end
 	end
 	local prompt = model:FindFirstChildWhichIsA('ProximityPrompt')
@@ -128,6 +161,7 @@ end
 
 local function onPrompt(player, model, quiet)
 	local s = nodeState(model)
+	rememberLook(model, s)
 	if s.respawnAt > os.clock() then
 		Save.toast(player, 'This seam is spent. It regrows soon.')
 		return
@@ -201,10 +235,26 @@ function MiningService.regrow()
 		if s.respawnAt > 0 and now >= s.respawnAt then
 			s.respawnAt = 0
 			s.hits = {}
+			-- Back to a fresh seam: the strike counter, the stage, the break face and the paid flag all reset,
+			-- so the next break takes the full hits again and pays its Shards and guide count again.
+			model:SetAttribute('MineStr', 0)
+			model:SetAttribute('Stage', 0)
+			model:SetAttribute('StageName', 'INTACT')
+			model:SetAttribute('PaidDust', nil)
+			local cracks = model:FindFirstChild('Cracks')
+			if cracks then
+				cracks:Destroy()
+			end
 			setSpent(model, false)
 		end
 	end
 end
+-- Called by the physical strike before the first chip hides a shard, so the fresh look is captured.
+function MiningService.remember(model)
+	local s = nodeState(model)
+	rememberLook(model, s)
+end
+
 -- Test hook: lets a Studio session fire one hit without a real prompt press.
 function MiningService._hit(player, model, quiet)
 	onPrompt(player, model, quiet)

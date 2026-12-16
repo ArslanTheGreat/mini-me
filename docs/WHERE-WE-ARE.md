@@ -492,3 +492,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Fixed:** TravelDoors now clears PrimaryPart and sets turn.WorldPivot = bandCentre, so PivotTo turns both blades around the middle of the oval and keeps them 180 degrees apart at 2.6 studs from the centre. Same builder serves all three places: two doors each in Wellmouth, Hollow Lanterns and Lost Meridian, and each map place still starts its own Script. No Boofy read-only file touched.
 - **Verified:** test_map_pass3_round3 3 pass; test_travel_doors 21 pass; test_creature_mind 11 pass; test_place_contract 4 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 - **New problems:** Deferred area: mine seams and regrow timing; inspect Seams, MiningService regrow loop and SeamRush for the next pass.
+
+
+## 10:09 UTC - Map pass 3 round 4 of 6
+
+- **Roasted:** MiningService.regrow reset only its own per-player hit table and turned every part to 0.25 transparency, but PhysicalMining had left MineStr at 3, Stage BROKEN, a Cracks folder on the rock and PaidDust true. A regrown seam broke in one swing and paid no Shards, and its own pale face, glow, core and six shards were flattened. The fresh look was also not captured before the first chip hid a shard.
+- **Fixed:** MiningService now remembers each seam's original part transparency, collision and colour before the first physical chip, via MiningService.remember called from PhysicalMining.strike before loseShard. Regrow clears MineStr, Stage, StageName and PaidDust, removes the old Cracks folder, then restores the remembered look. A regrown seam takes the full three hits and pays its Shards, guide count and drops again; timer remains each seam's Regrow value (timber 45, dark 75, vault 60, starter rock 5). No Boofy read-only file read or changed.
+- **Verified:** test_map_pass3_round4 3 pass; test_map_pass2_round17 3 pass; test_starter_rock 7 pass; test_ore_grades 12 pass; test_first_two_minutes_audit 7 pass; test_bare_hands 4 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+- **New problems:** Shops and bag on a 320 px phone width; round 5 inspects the shop and bag layout paths outside Boofy's read-only files.
