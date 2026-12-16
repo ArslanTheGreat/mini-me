@@ -455,7 +455,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	local raw = flat.Magnitude / math.max(dt, 1 / 240)
 	local teleported = raw > 60
 	if teleported then
-		raw = 0 -- a teleport, not movement
+		raw = 0; runner.speedRaw = 0; runner.stateSpeed = 0; runner.leanDeg = 0; runner.state.leanSpeed = 0; runner.state.outLean = 0 -- a teleport, not movement
 	end
 	-- A single frame over a physics step is noisy on this rig (reads of 19.5, 15.0, 1.3 and 25.5 inside half a
 	-- second while the body was moving). The measurement stays the real distance covered; it is averaged over

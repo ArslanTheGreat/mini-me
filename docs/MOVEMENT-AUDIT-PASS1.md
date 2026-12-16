@@ -51,6 +51,8 @@ This audit follows the repo truth and does not change the locked lean numbers to
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Round 04** - Clear speed and lean on teleport. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_movement_pass1_round04.py`. Proof: `captures/movement-audit-pass1/round-04/`.
+
 - **Round 03** - Guard zero-flat Unit in move fallback. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_movement_pass1_round03.py`. Proof: `captures/movement-audit-pass1/round-03/`.
 
 - **Round 02** - No permanent lean at rest and ease out on release. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_movement_pass1_round02.py`. Proof: `captures/movement-audit-pass1/round-02/`.
