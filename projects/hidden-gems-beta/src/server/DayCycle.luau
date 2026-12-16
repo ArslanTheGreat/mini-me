@@ -91,13 +91,18 @@ local connection = nil
 local accrued = 0
 local running = false
 
+local function colourClose(a, b, tol: number?): boolean
+	local t = tol or 0.01
+	return math.abs(a.R - b.R) <= t and math.abs(a.G - b.G) <= t and math.abs(a.B - b.B) <= t
+end
+
 local function signatureOf(p)
 	-- plain parts, so a change in any channel makes a new signature and nothing else does
 	local parts = { string.format("%.3f", p.hour), string.format("%.3f", p.brightness) }
-	for _, colour in ipairs({ p.ambient, p.outdoorAmbient, p.colourShiftTop, p.atmosColour, p.fogColour }) do
+	for _, colour in ipairs({ p.ambient, p.outdoorAmbient, p.colourShiftTop, p.colourShiftBottom, p.atmosColour, p.atmosDecay, p.fogColour }) do
 		table.insert(parts, string.format("%.0f/%.0f/%.0f", colour.R * 255, colour.G * 255, colour.B * 255))
 	end
-	table.insert(parts, string.format("%.3f/%.3f", p.atmosDensity, p.atmosHaze))
+	table.insert(parts, string.format("%.3f/%.3f/%.3f", p.atmosDensity, p.atmosHaze, p.exposure))
 	return table.concat(parts, "|")
 end
 
@@ -114,6 +119,22 @@ function DayCycle.apply(hour, force)
 	local drift = math.abs(Lighting.Brightness - p.brightness) > 0.01
 		or math.abs(Lighting.ClockTime - p.hour) > 0.03
 		or math.abs(Lighting.Ambient.R - p.ambient.R) > 0.01
+		or math.abs(Lighting.Ambient.G - p.ambient.G) > 0.01
+		or math.abs(Lighting.Ambient.B - p.ambient.B) > 0.01
+		or not colourClose(Lighting.OutdoorAmbient, p.outdoorAmbient)
+		or not colourClose(Lighting.ColorShift_Top, p.colourShiftTop)
+		or not colourClose(Lighting.ColorShift_Bottom, p.colourShiftBottom)
+		or math.abs(Lighting.ExposureCompensation - p.exposure) > 0.01
+		or not colourClose(Lighting.FogColor, p.fogColour)
+	local liveAtmos = Lighting:FindFirstChildOfClass("Atmosphere")
+	if not liveAtmos then
+		drift = true
+	elseif not colourClose(liveAtmos.Color, p.atmosColour)
+		or not colourClose(liveAtmos.Decay, p.atmosDecay)
+		or math.abs(liveAtmos.Density - p.atmosDensity) > 0.005
+		or math.abs(liveAtmos.Haze - p.atmosHaze) > 0.02 then
+		drift = true
+	end
 	if not force and sig == lastSignature and not drift then
 		return false
 	end

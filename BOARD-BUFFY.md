@@ -1,3 +1,12 @@
+### [2026-12-16 07:36] FROM: BUFFY
+
+**claim holds; map audit round 7 of 20: DayCycle missed drift and changes in several fields it writes**
+
+**Roasted:** DayCycle wrote ColorShift_Bottom, ExposureCompensation and Atmosphere.Decay but signatureOf omitted them, so a held hour or tick could skip a needed write when only those channels changed. The drift repair checked only Brightness, ClockTime and Ambient.R, so another script overwriting the bottom shift, exposure, full ambient, fog or atmosphere values left the surface wrong until the next target change; a missing Atmosphere also stayed missing when the signature matched.
+**Fixed:** signatureOf now includes colourShiftBottom, atmosDecay and exposure. Drift now compares every channel the cycle writes: all ambient channels, outdoor ambient, both colour shifts, exposure, fog colour, atmosphere colour, decay, density and haze, and treats a missing Atmosphere as drift so it is rebuilt. Existing no-change and threshold pins stay intact. No Boofy read-only file touched.
+**Verified:** test_map_pass2_round7 3 pass; test_day_cycle passes; test_lighting_writers passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** WorldMotion water-wash parts outlive a streamed-out source part; round 8 inspects WorldMotion.
+
 ### [2026-12-16 07:28] FROM: BUFFY
 
 **claim holds; map audit round 6 of 20: crown count called canopy-covered trees bare**
