@@ -370,6 +370,38 @@ local function liveSwingRemote()
 	return if saved and saved:IsA("RemoteEvent") then saved else nil
 end
 
+-- Pass 171: the combo clock is connected only while a strike is running. comboStep already answers idle
+-- when stage is 0, so a permanent Heartbeat only burned a call per frame between swings.
+local comboConn = nil
+local startStrikeRef
+
+local function stopComboLoop()
+	if comboConn then
+		comboConn:Disconnect()
+		comboConn = nil
+	end
+end
+
+local function comboBeat(dt)
+	local action, stage, fromStage = PickaxeClip.comboStep(combo, dt)
+	if action == "advance" then
+		print(string.format("[Swing] stage %d hold ended: starting stage %d", fromStage, stage))
+		startStrikeRef(stage)
+	elseif action == "end" then
+		publishCombo(0, "idle", false)
+		print(string.format("[Swing] stage %d hold ended with no tap: combo rests, next tap starts stage 1", fromStage))
+	end
+	if combo.stage == 0 then
+		stopComboLoop()
+	end
+end
+
+local function startComboLoop()
+	if not comboConn then
+		comboConn = RunService.Heartbeat:Connect(comboBeat)
+	end
+end
+
 local function startStrike(stage: number)
 	local ch = player.Character
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
@@ -408,8 +440,9 @@ local function startStrike(stage: number)
 		else
 			print("[Swing] no Swing remote: MineLifeRemotes is missing, so this blow cannot land")
 		end
-	end, hasPickaxe)
+			end, hasPickaxe)
 end
+startStrikeRef = startStrike
 
 local function swing()
 	local ch = player.Character
@@ -429,37 +462,6 @@ local function swing()
 			stage, PickaxeClip.nextStage(stage)))
 	else
 		print(string.format("[Swing] tap during stage %d stroke: too fast, ignored; no queue and no skipped stage", stage))
-	end
-end
-
--- Pass 171: the combo clock is connected only while a strike is running. comboStep already answers idle
--- when stage is 0, so a permanent Heartbeat only burned a call per frame between swings.
-local comboConn = nil
-
-local function stopComboLoop()
-	if comboConn then
-		comboConn:Disconnect()
-		comboConn = nil
-	end
-end
-
-local function comboBeat(dt)
-	local action, stage, fromStage = PickaxeClip.comboStep(combo, dt)
-	if action == "advance" then
-		print(string.format("[Swing] stage %d hold ended: starting stage %d", fromStage, stage))
-		startStrike(stage)
-	elseif action == "end" then
-		publishCombo(0, "idle", false)
-		print(string.format("[Swing] stage %d hold ended with no tap: combo rests, next tap starts stage 1", fromStage))
-	end
-	if combo.stage == 0 then
-		stopComboLoop()
-	end
-end
-
-local function startComboLoop()
-	if not comboConn then
-		comboConn = RunService.Heartbeat:Connect(comboBeat)
 	end
 end
 
