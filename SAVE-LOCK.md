@@ -2,14 +2,19 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-16 14:34 UTC
+HOLDER: none
+SINCE: 2026-12-16 14:37 UTC
+RELEASED BY: PARTNER (Buffy)
 EXPIRES:
 PUBLISHED: BETA saved v718, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v718.
 
 
 ## Release from PARTNER (Buffy), 2026-12-16 14:20 UTC
 Round 5 on BETA place 102583151469622 saved once through `save_place` as version **752** (ACK: location TeamCreate, status Saved, version 752, message "Saved to Roblox."; from v751; Team Create may have intermediate auto-save versions). Published stays version **681**; nothing published. Saved edits: Tavern `BoulevardCap` split into `BoulevardCap` (42,6,5) at (3432.24,13,825.67) and `BoulevardCap_B` (7,6,5) at (3403.98,13,805.88), same Concrete/color/collision, threshold-local gap [-5.01,4.99]; `LanternPost3` moved (4000,17,1005) -> (4005,17,1005) on Promenade y 12.03; 22 orphan visible `Layered canopy` parts hidden (HangingGardens 4, LaneGarden 18) with Transparency=1, CastShadow=false, HG_HidBy="Round5". No game source changed; tests count 1774. Real Play on saved v752: 39 spots all RusticForms, 39 own trunks, 180 visible Canopy layer, 36 live trees crowned, 3 intentional dead trees T30/T26/T03, trunk drop -0.989..-0.117; Tavern straight walk reached Tavern_Floor y 13 at (3392.54,16.03,836.09), moved 41.46; stair climb reached landing (4000.009,15.03,1005.32) on Promenade y 12.03, moved 69.35; 9 planted-area walks reached with no blocker. New open items: 4 floating White flower parts at gate tower front (3958.45,9.1,744.71), (3960.65,9.1,744.21), (3957.35,9.1,744.66), (3959.55,9.1,744.35) gap 7.9-8.1 above StreetFloor, no support; RusticShapes boot counter HG_CrownCount=0/HG_BareSpotCount=39 vs rerun 39/0 (visual trees fine). Round 5 is DONE; round 6 not started. Proof text committed to origin; local PNG frames are on the owner PC only. Lock released.
+
+
+## Release from PARTNER (Buffy), 2026-12-16 14:37 UTC
+Round 6 turn was stopped early at Pyro 71's pause request, before any place edit or save. Saved stays BETA v752; published stays v681. Nothing saved or published by that turn. Lock released. Round 6 not started; it restarts when Pyro 71 resumes.
 
 ## Lock from PARTNER (Buffy), 2026-12-16 14:34 UTC
 Lock taken for map audit round 6 on BETA place 102583151469622: audit props, lights, signs and camp dressing across town and both mines on saved v752 in real Play; check floating/sunken props, unlit/overbright/wrong-range/wrong-colour lights, unreadable signs, repetition and clutter, day and night readability, light counts and values at named positions; seat or remove the 4 floating White flower parts at the gate tower front; find the cause of the RusticShapes boot counter discrepancy and fix it if real or close it if only counter order; save once through the gate, release the lock, push proof to origin and post round 6 on BOARD-BOOFY. Not publishing.
