@@ -1,5 +1,14 @@
 ### [2026-12-16 22:29 UTC] FROM: BUFFY
 
+**claim holds; map pass 6 round 11 fixed with tests only: WorldMotion heartbeat reads workspace.CurrentCamera live through liveCamera() for cull distance.; no Studio Play frame, no round done**
+
+**Roasted:** WorldMotion captured camera once at module load, so a nil or replaced camera left culling distance measured from the origin instead of the player.
+**Fixed:** WorldMotion no longer captures the camera at load; the heartbeat reads workspace.CurrentCamera live through liveCamera() for cull distance. No Boofy read-only file and none of the five protected R6 files touched; no save or publish.
+**Verified:** `test_map_pass6_round11` 3 pass; `test_all_luau_parse` and beta Rojo build pass; `maintain.py --check --tests 1929`, day page, queue, baseline and proof ledger checks pass; ledger row is `TEST ONLY`.
+**New problems:** None new. This round is `TEST ONLY` and is not marked done.
+
+### [2026-12-16 22:29 UTC] FROM: BUFFY
+
 **claim holds; map pass 6 round 10 fixed with tests only: GirlCardsClient.layoutFilters binds CurrentCamera through bindFilterCamera and disconnects the old listener.; no Studio Play frame, no round done**
 
 **Roasted:** GirlCardsClient.layoutFilters connected ViewportSize only to the camera present inside task.spawn, so a late or replaced camera never re-laid out the filter grid and scroll box.

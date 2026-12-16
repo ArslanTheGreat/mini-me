@@ -7,7 +7,11 @@
 
 local RunService = game:GetService("RunService")
 
-local camera = workspace.CurrentCamera
+-- Pass 6 round 11: read the live camera each tick, so a late or replaced camera moves culling
+-- from the origin to the player's real view.
+local function liveCamera()
+	return workspace.CurrentCamera
+end
 
 local FX = workspace:FindFirstChild("WorldFX")
 if not FX then
@@ -361,6 +365,7 @@ RunService.Heartbeat:Connect(function(dt: number)
 	local step = tickAcc
 	tickAcc = 0
 	clock += step
+	local camera = liveCamera()
 	local camPos = if camera then camera.CFrame.Position else Vector3.new(0, 0, 0)
 
 	-- Pass 169: no whole-workspace rescan on movement. DescendantAdded feeds consider() one part at a time;
