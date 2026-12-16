@@ -45,7 +45,8 @@ jobs:
           run('python3', 'tools/truth_check.py')
           with open('captures/map-audit-r6-close/round-02/checks.log', 'a', encoding='utf-8') as f:
               f.write(f'- Final origin gate on base {base}: maintain.py --ack-source/--write/--check --tests {n} exit 0; day_page.py --check exit 0; queue_check.py exit 0; tools/truth_check.py exit 0.\n')
-          subprocess.check_call(['git', 'add', '--', 'SAVE-LOCK.md', 'docs/MAP-AUDIT-R6-CLOSE.md', 'projects/hidden-gems/progress.json', 'projects/hidden-gems-beta/src/server/BlockyBody.luau', 'projects/hidden-gems-beta/src/server/ServerGuard.luau', 'projects/hidden-gems-beta/src/server/UltimateBoot.luau', 'captures/map-audit-r6-close/round-02/report.md', 'captures/map-audit-r6-close/round-02/evidence.json', 'captures/map-audit-r6-close/round-02/checks.log'])
+          subprocess.check_call(['git', 'add', '--', 'SAVE-LOCK.md', 'docs/MAP-AUDIT-R6-CLOSE.md', 'projects/hidden-gems/progress.json', 'projects/hidden-gems-beta/src/server/BlockyBody.luau', 'projects/hidden-gems-beta/src/server/ServerGuard.luau', 'projects/hidden-gems-beta/src/server/UltimateBoot.luau'])
+          subprocess.check_call(['git', 'add', '-f', '--', 'captures/map-audit-r6-close/round-02/report.md', 'captures/map-audit-r6-close/round-02/evidence.json', 'captures/map-audit-r6-close/round-02/checks.log'])
           subprocess.call(['git', 'add', '--', 'README.md'])
           files = ['.github/workflows/tmp-apply-r2.yml'] + sorted(glob.glob('.github/tmp-r2-s*'))
           subprocess.check_call(['git', 'rm', '-q'] + files)
@@ -60,4 +61,4 @@ jobs:
           else:
               raise SystemExit('push failed')
           PY
-# trigger4
+# trigger5
