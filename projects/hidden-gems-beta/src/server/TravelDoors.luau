@@ -53,6 +53,10 @@ local Cfg = {
 		[Places.HollowLanterns] = {
 			colour = Color3.fromRGB(64, 214, 176),
 			yaw = 0, -- faces south, at the player who walks up from the spawn
+			-- Pass 3 round 7: every arrival stands in front of the door faces, never behind them or
+			-- on the return pad. The ground raycast sets the exact floor height.
+			arrival = Vector3.new(0, 0.6, 0),
+			lookAt = Vector3.new(0, 0.6, 4),
 			doors = {
 				{ key = "Wellmouth", name = "WELLMOUTH", here = Vector3.new(-7, 1.9, 4) },
 				{ key = "LostMeridian", name = "LOST MERIDIAN", here = Vector3.new(7, 1.9, 4) },
@@ -61,6 +65,8 @@ local Cfg = {
 		[Places.LostMeridian] = {
 			colour = Color3.fromRGB(126, 112, 255),
 			yaw = 0,
+			arrival = Vector3.new(0, 0.6, 0),
+			lookAt = Vector3.new(0, 0.6, 4),
 			doors = {
 				{ key = "Wellmouth", name = "WELLMOUTH", here = Vector3.new(-7, 1.1, 4) },
 				{ key = "HollowLanterns", name = "HOLLOW LANTERNS", here = Vector3.new(7, 1.1, 4) },
@@ -143,10 +149,14 @@ local function _corral(parent: Instance, name: string, size: Vector3, at: Vector
 	return p
 end
 
-local function groundAt(x: number, z: number, fallback: number): number
+local function groundAt(x: number, z: number, fallback: number, ignore: Instance?): number
 	local ray = RaycastParams.new()
 	ray.FilterType = Enum.RaycastFilterType.Exclude
-	ray.FilterDescendantsInstances = { workspace:FindFirstChild(Cfg.folder) }
+	local skip = { workspace:FindFirstChild(Cfg.folder) }
+	if ignore then
+		table.insert(skip, ignore)
+	end
+	ray.FilterDescendantsInstances = skip
 	local hit = workspace:Raycast(Vector3.new(x, fallback + 40, z), Vector3.new(0, -80, 0), ray)
 	if hit then
 		return hit.Position.Y
@@ -464,6 +474,82 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 	return model, fresh
 end
 
+-- ---------------------------------------------------------------- arrival
+-- Pass 3 round 7: the door sends { from, door } as teleport data, so each map reads it on join and puts
+-- the character at its own arrival point in front of the pair. This does not depend on a SpawnLocation that
+-- can drift behind the doors or over a void, and a respawn in a map comes back to the same front spot.
+local function joinSource(player: Player): (number, string)
+	local from, doorKey = 0, ""
+	local ok, data = pcall(function()
+		return player:GetJoinData()
+	end)
+	if not ok or type(data) ~= "table" then
+		return from, doorKey
+	end
+	local tele = data.TeleportData
+	if type(tele) == "table" then
+		from = tonumber(tele.from) or 0
+		if type(tele.door) == "string" then
+			doorKey = tele.door
+		end
+	end
+	if from == 0 then
+		from = tonumber(data.SourcePlaceId) or 0
+	end
+	return from, doorKey
+end
+
+local function placeOnArrival(player: Player, char: Model, layout): boolean
+	local root = char:FindFirstChild("HumanoidRootPart")
+	if not (root and root:IsA("BasePart")) then
+		return false
+	end
+	local p = layout.arrival
+	if not p then
+		return false
+	end
+	local ground = groundAt(p.X, p.Z, p.Y, char)
+	local at = Vector3.new(p.X, ground + 3, p.Z)
+	local look = Vector3.new(layout.lookAt.X, at.Y, layout.lookAt.Z)
+	if (look - at).Magnitude < 0.1 then
+		return false
+	end
+	root.AssemblyLinearVelocity = Vector3.zero
+	root.CFrame = CFrame.lookAt(at, look)
+	print(string.format("[TravelDoors] arrival %s at %.1f,%.1f,%.1f facing the door pair",
+		player.Name, at.X, at.Y, at.Z))
+	return true
+end
+
+local function watchArrival(player: Player, layout)
+	local from, doorKey = joinSource(player)
+	player:SetAttribute("BETA_ArrivalFrom", from)
+	player:SetAttribute("BETA_ArrivalDoor", doorKey)
+	local function arrived(char: Model)
+		if player.Parent ~= Players then
+			return
+		end
+		local root = char:FindFirstChild("HumanoidRootPart")
+		if root and root:IsA("BasePart") then
+			placeOnArrival(player, char, layout)
+			return
+		end
+		task.defer(function()
+			if player.Parent ~= Players then
+				return
+			end
+			local late = char:WaitForChild("HumanoidRootPart", 5)
+			if late and char.Parent == player then
+				placeOnArrival(player, char, layout)
+			end
+		end)
+	end
+	player.CharacterAdded:Connect(arrived)
+	if player.Character then
+		arrived(player.Character)
+	end
+end
+
 -- ---------------------------------------------------------------- the jump
 local function refusalOf(err: any): string
 	local text = tostring(err)
@@ -700,6 +786,15 @@ function Doors.start()
 		busy[player] = nil
 		tokens[player] = nil
 	end)
+
+	if layout.arrival then
+		for _, player in ipairs(Players:GetPlayers()) do
+			watchArrival(player, layout)
+		end
+		Players.PlayerAdded:Connect(function(player)
+			watchArrival(player, layout)
+		end)
+	end
 
 	startPortalLoop(holder)
 	print(string.format("[TravelDoors] place %d: %d built, %d adopted, %d standing",

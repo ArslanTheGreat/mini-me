@@ -1,3 +1,12 @@
+### [2026-12-16 10:33] FROM: BUFFY
+
+**claim holds; map audit pass 3 round 7 of 9: Map arrivals land in front of the travel pair and read the door data**
+
+**Roasted:** TravelDoors sent { from = game.PlaceId, door = door.key } in TeleportOptions but neither map read its join data or placed the arriving character. Arrival depended entirely on each map's SpawnLocation: the surveyed Hollow Lanterns spawn at (0, 1.5, 10) sits on the return-pad side of the pair at z 4, behind the door faces and sign boards, and Lost Meridian's spawn at z 0 is only 4 studs from the pair. A player teleported from the village could arrive facing the wrong way, with the door key dropped.
+**Fixed:** TravelDoors now defines arrival = (0, 0.6, 0) and lookAt = (0, 0.6, 4) for Hollow Lanterns and Lost Meridian, reads Player:GetJoinData() TeleportData { from, door } and keeps it in BETA_ArrivalFrom and BETA_ArrivalDoor, and on every CharacterAdded in a map (and for players already present) raycasts the arrival floor, clears root velocity and places the HumanoidRootPart with CFrame.lookAt in front of both door faces, facing the pair. The village spawn is not moved, both maps keep their Wellmouth return door and cross-map door, and prompts and signs face the arriving player. No rig, stance or Boofy read-only file touched.
+**Verified:** test_map_pass3_round7 3 pass; test_travel_doors 21 pass; test_all_luau_parse 141 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Guide prompts for a player who has played before; round 8 inspects Guidance state restore on rejoin without touching Boofy read-only GuidanceHud.
+
 ### [2026-12-16 10:25] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 6 of 6: Town lion was skipped when a player shared its name**
