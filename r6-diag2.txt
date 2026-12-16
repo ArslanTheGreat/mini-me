@@ -1,0 +1,11 @@
+raw=21618 clean=21612 clean_fnv=28384914 bad_count=23
+span 2523-2527 len=5 ctx=b'ZSB0aGF0IHRydW5rLCBpbiB0aGlzIG9yZGVyOg=="},{"path":".r6src/02.b64","encoding":"utf-8"'
+span 2532-2535 len=4 ctx=b'HRydW5rLCBpbiB0aGlzIG9yZGVyOg=="},{"path":".r6src/02.b64","encoding":"utf-8","conten'
+span 2544-2544 len=1 ctx=b'iB0aGlzIG9yZGVyOg=="},{"path":".r6src/02.b64","encoding":"utf-8","content":"LS0gI'
+span 2548-2550 len=3 ctx=b'GlzIG9yZGVyOg=="},{"path":".r6src/02.b64","encoding":"utf-8","content":"LS0gICAxLiB'
+span 2559-2561 len=3 ctx=b'Og=="},{"path":".r6src/02.b64","encoding":"utf-8","content":"LS0gICAxLiBpdCBjYXJyaW'
+span 2565-2565 len=1 ctx=b',{"path":".r6src/02.b64","encoding":"utf-8","content":"LS0gICAxLiBpdCBjYXJyaWVzIH'
+span 2567-2569 len=3 ctx=b'"path":".r6src/02.b64","encoding":"utf-8","content":"LS0gICAxLiBpdCBjYXJyaWVzIHRoZS'
+span 2577-2579 len=3 ctx=b'6src/02.b64","encoding":"utf-8","content":"LS0gICAxLiBpdCBjYXJyaWVzIHRoZSBzcG90J3Mg'
+head=b'LS0hbm9uc3RyaWN0Ci0tIFNlcnZlclNjcmlwdFNlcnZpY2UvQmV0YVNlcnZl'
+tail=b'IGRvbmU6ICVkIG5ldyBwYXJ0cyB0aGlzIHBhc3MiLCBhZGRlZCkpCmVuZAoKcmV0dXJuIFNoYXBlcwo='
