@@ -597,7 +597,7 @@ local function startRemotes()
 		swingAt[player] = now
 		local hits = swingReach(player)
 		local ch = player.Character
-		local handPart = ch and (ch:FindFirstChild("RightHand") or ch:FindFirstChild("Right Arm") or ch:FindFirstChild("HumanoidRootPart"))
+		local handPart = ch and (ch:FindFirstChild("Right Arm") or ch:FindFirstChild("HumanoidRootPart"))
 		local spot = handPart and (handPart :: BasePart).Position or Vector3.new()
 		local took = false
 		for _, i in ipairs(hits) do

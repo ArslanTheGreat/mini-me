@@ -1,11 +1,12 @@
-"""R6 only forced in code: the avatar guard swaps any R15 character for a stock R6 rig.
+"""R6 only: the place's real R6 StarterCharacter is kept, so no R15 player model is ever created.
 
 Rules checked:
-  1. the black `StarterCharacter` is removed and the platform's appearance loader is on;
-  2. an R15 character is swapped for a stock R6 rig built from the player's own HumanoidDescription
-     (body colours, shirt, pants, head, hats the R6 rig can wear), at the old root CFrame;
+  1. the real R6 `StarterCharacter` is kept (never destroyed) and `LoadCharacterAppearance = false`;
+  2. the player's own look is applied to the R6 rig in `CharacterAdded` on the server with
+     `Humanoid:ApplyDescription`, with a stock R6 rebuild from the same HumanoidDescription as fallback;
   3. the guard never writes face, body, clothes or `HipHeight` (R6 uses 0);
-  4. the one switch off changes nothing and `dress` leaves a stock R6 rig alone.
+  4. every character is logged with its rig type and part names, and an R15 player character is logged;
+  5. the one switch off changes nothing and `dress` leaves a stock R6 rig alone.
 
 No dummy rig: the rules are read from the module's own source, in the order the server runs it.
 """
@@ -45,37 +46,52 @@ class BlockyBodyTest(unittest.TestCase):
         rest = self.body.find("\nfunction BlockyBody.", start + 10)
         return self.body[start:rest if rest != -1 else len(self.body)]
 
-    def test_real_avatar_loads_in_r6_without_the_black_starter_rig(self) -> None:
+    def test_real_r6_starter_is_kept_and_appearance_is_off(self) -> None:
         start = self.function("start")
-        self.assertIn("StarterPlayer.LoadCharacterAppearance = true", start,
-                      "the platform must load the player's own avatar look")
-        self.assertNotIn("LoadCharacterAppearance = false", self.code)
+        self.assertIn("StarterPlayer.LoadCharacterAppearance = false", start,
+                      "the platform must not write its own appearance over the R6 rig")
+        self.assertNotIn("LoadCharacterAppearance = true", self.code)
         self.assertIn('StarterPlayer:FindFirstChild("StarterCharacter")', start,
-                      "the all-black starter rig must be removed")
-        self.assertIn("blocked:Destroy()", start)
-        self.assertIn("player:LoadCharacter()", start, "a character already spawned from the template is refreshed")
-        self.assertLess(start.index("blocked:Destroy()"), start.index("Players.PlayerAdded:Connect(hook)"),
-                        "the starter rig must go before players spawn")
+                      "the real R6 StarterCharacter is read and kept")
+        self.assertIn("StarterCharacter kept=", start)
+        for forbidden in ("blocked:Destroy()", "player:LoadCharacter()", "StarterCharacter\\\":Destroy"):
+            self.assertNotIn(forbidden, self.code,
+                             "the R6 StarterCharacter must stay and no spawn is forced through LoadCharacter")
+        self.assertLess(start.index("StarterPlayer.LoadCharacterAppearance = false"),
+                        start.index("Players.PlayerAdded:Connect(hook)"),
+                        "the settings are set before players are hooked")
 
-    def test_r15_character_is_swapped_for_stock_r6_with_player_description(self) -> None:
+    def test_look_is_applied_to_the_r6_rig_in_character_added(self) -> None:
         self.assertIn("Players:GetHumanoidDescriptionFromUserId(player.UserId)", self.code,
                       "the player's own HumanoidDescription is the look source")
+        self.assertIn("humanoid:ApplyDescription(description)", self.code,
+                      "the look is applied to the existing R6 rig in CharacterAdded")
         self.assertIn("Players:CreateHumanoidModelFromDescription(description, Enum.HumanoidRigType.R6)", self.code,
-                      "the stock R6 rig is built from that description at rig type R6")
-        self.assertIn("player.Character = model", self.code, "the R6 rig becomes the player's character")
-        self.assertIn("oldCharacter:Destroy()", self.code, "the R15 model is removed")
-        self.assertIn("model:PivotTo(oldRoot.CFrame)", self.code, "the R6 rig takes the old root's place")
-        for call in ("BlockyBody.forceR6(player, character)", "BlockyBody.forceR6(player, player.Character)"):
-            self.assertIn(call, self.function("start"), "CharacterAdded and an existing character must be checked")
+                      "the stock R6 fallback is built from that description at rig type R6")
+        self.assertIn("player.Character = model", self.code, "the rebuilt R6 rig becomes the player's character")
+        self.assertIn("oldCharacter:Destroy()", self.code, "the old model is removed")
+        self.assertIn("model:PivotTo(oldRoot.CFrame)", self.code, "the rebuilt R6 rig takes the old root's place")
+        hook = self.body[self.body.index("local function onCharacter("):self.body.index("\tlocal function hook(player)")]
+        self.assertIn("BlockyBody.forceR6(player, character)", hook,
+                      "CharacterAdded checks the rig type on the server")
+        self.assertIn("applyLook(player, character)", hook,
+                      "CharacterAdded applies the player's look to the R6 rig")
+        self.assertIn("player.CharacterAdded:Connect(function(character)", self.function("start"))
         self.assertIn("humanoid.RigType ~= Enum.HumanoidRigType.R6", self.code,
                       "the guard must act on a non-R6 (R15) character")
+
+    def test_every_character_and_any_r15_is_logged(self) -> None:
+        self.assertIn("rig=%s parts=%d[%s] r15parts=%s", self.code)
+        self.assertIn("R15 player character seen in Workspace", self.code)
+        self.assertIn("logCharacter(player, character)", self.code)
+        self.assertIn("logCharacter(player, model)", self.code)
 
     def test_no_face_body_colour_clothes_or_hipheight_writes(self) -> None:
         for forbidden in ('Instance.new("Decal")', "face.Texture", "AddAccessory",
                           "BodyColors", ".Shirt", ".Pants", "Humanoid.HipHeight =", "RightGripAttachment"):
             self.assertNotIn(forbidden, self.code, "avatar guard must not write " + forbidden)
         self.assertIn("HipHeight", self.body,
-                      "the comment must keep recording that R6 uses HipHeight 0, not the old R15 2.0")
+                      "the comment must keep recording that R6 uses HipHeight 0")
         block = re.search(r"Config\.BLOCKY_BODY = \{(.*?)\n\}", self.config, re.S)
         self.assertIsNotNone(block, "Config has no BLOCKY_BODY table")
         self.assertIn("enabled = true", block.group(1))
@@ -90,9 +106,9 @@ class BlockyBodyTest(unittest.TestCase):
             self.assertNotIn(forbidden, self.code, "the guard changes the rig's %s" % forbidden)
         start = self.function("start")
         self.assertIn("BlockyBody.dress(character)", start)
-        self.assertIn("BlockyBody.dress(player.Character)", start)
+        self.assertIn("onCharacter(player, player.Character)", start)
 
-    def test_stance_and_swing_are_r6_only_paths(self) -> None:
+    def test_stance_swing_and_move_are_r6_only_paths(self) -> None:
         runner = strip_comments(text(STANCE_RUNNER))
         self.assertIn("humanoid.RigType ~= Enum.HumanoidRigType.R6", runner)
         self.assertNotIn("AnimationConstraint", runner)
@@ -105,16 +121,18 @@ class BlockyBodyTest(unittest.TestCase):
         self.assertNotIn("shoulderBridge", swing)
         self.assertNotIn('rig = "R15"', swing)
         self.assertNotIn("HG_SwingRig", swing)
+        self.assertNotIn("AnimationConstraint", swing)
+        self.assertNotIn("RightHand", swing)
+        self.assertNotIn("RightUpperArm", swing)
 
     def test_the_switch_changes_nothing_at_all(self) -> None:
         start = self.function("start")
         guard = start.index("if BODY.enabled == false then")
-        self.assertLess(guard, start.index("StarterPlayer.LoadCharacterAppearance = true"),
-                        "the appearance is switched on before the switch is read")
+        self.assertLess(guard, start.index("StarterPlayer.LoadCharacterAppearance = false"),
+                        "the appearance is switched off before the switch is read")
         self.assertLess(guard, start.index(":Connect("), "a connection is made while the switch is off")
         self.assertIn("return false", start[guard:], "a disabled guard still starts")
         self.assertIn("BlockyBody.dress(character)", start)
-        self.assertIn("BlockyBody.dress(player.Character)", start)
 
 
 if __name__ == "__main__":

@@ -13,10 +13,9 @@
 --   on the waist and the two shoulders on top of what those clips make. A joint it cannot find is skipped.
 --
 -- THE SEAM
---   `MovePose.write(joint, target)` is the only place a joint is touched, and it handles both kinds an R15
---   character spawns with: a `Motor6D` carries its rest offset in `C0` and `C1`, an `AnimationConstraint`
---   carries it in `Attachment0` and `Attachment1`. `MovePose.restOf(joint)` reads whichever it has. The
---   studio chat replaces `MovePose.write` with its proven write and nothing else here changes.
+--   `MovePose.write(joint, target)` is the only place a joint is touched. R6 only: the rig's joints are
+--   `Motor6D` and the rest offset is `C0`. The studio chat replaces `MovePose.write` with its proven write
+--   and nothing else here changes.
 --
 -- THE NUMBERS
 --   Every angle is in `MovePose.ANGLES`, one row per direction, and the doc `docs/MOVE-POSE.md` prints the
@@ -268,8 +267,7 @@ function MovePose.easeLift(current: number, target: number, dt: number): number
 	return MovePose.ease(current, target, dt, seconds)
 end
 
--- The rest offset of either joint kind: a Motor6D keeps it in C0 and C1, an AnimationConstraint in its two
--- attachments. This is the one place that knows the difference.
+-- R6 only: the rest offset is a Motor6D's C0.
 function MovePose.restOf(joint)
 	if not joint then
 		return nil
@@ -277,42 +275,30 @@ function MovePose.restOf(joint)
 	if joint:IsA("Motor6D") then
 		return joint.C0
 	end
-	if joint:IsA("AnimationConstraint") then
-		local a0 = joint.Attachment0
-		local a1 = joint.Attachment1
-		if a0 and a1 then
-			return a0.CFrame * a1.CFrame:Inverse()
-		end
-	end
 	return nil
 end
 
--- THE SEAM. One function, both joint kinds. The studio chat replaces this with its proven write.
--- PASS 308: on a Motor6D the rotation goes into C0 relative to the joint's captured rest C0. The Animator
--- rewrites `Transform` every frame, so a Transform write on this R6 rig never reached the screen; C0 is the
--- rest offset the stock clips do not overwrite.
+-- THE SEAM. R6 only: the rotation goes into a Motor6D's C0 relative to the joint's captured rest C0.
+-- The Animator rewrites `Transform` every frame, so a Transform write on this R6 rig never reached the screen;
+-- C0 is the rest offset the stock clips do not overwrite.
 MovePose.baseC0 = setmetatable({}, { __mode = "k" })
 function MovePose.write(joint, target): boolean
 	if not joint or not target then
 		return false
 	end
-	if joint:IsA("Motor6D") or joint:IsA("AnimationConstraint") then
-		if joint:IsA("Motor6D") then
-			local base = MovePose.baseC0[joint]
-			if not base then
-				base = joint.C0
-				MovePose.baseC0[joint] = base
-			end
-			joint.C0 = target * base
-		else
-			joint.Transform = target
+	if joint:IsA("Motor6D") then
+		local base = MovePose.baseC0[joint]
+		if not base then
+			base = joint.C0
+			MovePose.baseC0[joint] = base
 		end
+		joint.C0 = target * base
 		return true
 	end
 	return false
 end
 
--- The joints this pose moves, found once for a character. A missing joint is nil and is skipped.
+-- The R6 joints this pose moves, found once for a character. A missing joint is nil and is skipped.
 function MovePose.bind(character)
 	local joints = {}
 	if not character then
@@ -320,61 +306,25 @@ function MovePose.bind(character)
 	end
 	local function jointOn(partName: string, jointName: string)
 		local part = character:FindFirstChild(partName)
-		return part and part:FindFirstChild(jointName) or nil
-	end
-	-- PASS 179: THE LEAN IS THE WHOLE BODY, TURNED AT THE HIP.
-	--   The lean used to be written on the Waist, which is the spine: a 9 degree lean plus the clip's own
-	--   torso pitch plus the sprint beat bent the chest over the hips and the owner read that as "folds over".
-	--   The lean now turns the character at the hip joint (`Root`, inside the HumanoidRootPart), so the body
-	--   stays one straight line from the head to the feet, and the Neck carries the opposite angle so the
-	--   head stays level. The Waist only twists, never pitches.
-	-- The hip joint is `LowerTorso.Root` on an R15 rig, not a child of the HumanoidRootPart: a Play read on
-	-- 13 Dec 2026 listed 17 joints and `LowerTorso.Root` is the one that carries the pelvis. Any joint named
-	-- `Root` is accepted, so both rig kinds bind.
-	local lower = character:FindFirstChild("LowerTorso") or character:FindFirstChild("Torso")
-	joints.hip = lower and lower:FindFirstChild("Root") or nil
-	if not joints.hip then
-		for _, part in ipairs(character:GetChildren()) do
-			local joint = part:FindFirstChild("Root")
-			if joint and (joint:IsA("Motor6D") or joint:IsA("AnimationConstraint")) then
-				joints.hip = joint
-				break
-			end
-		end
-	end
-	joints.neck = jointOn("Head", "Neck")
-	-- PASS 221: NO DOTTED R15 LOOKUP. `jointOn` reached into a part by name, and on a creature with no R15 parts
-	-- that raised "LowerTorso is not a valid member of Model". Every lookup here is a guarded `FindFirstChild` and
-	-- falls back to the R6 name, so the same code runs on both rigs and on models with neither.
-	local function safeJoint(parentName, jointName, fallbackParent, fallbackJoint)
-		local ok, found = pcall(jointOn, parentName, jointName)
-		if ok and found then
-			return found
-		end
-		if fallbackParent then
-			local ok2, other = pcall(jointOn, fallbackParent, fallbackJoint or jointName)
-			if ok2 and other then
-				return other
-			end
+		local joint = part and part:FindFirstChild(jointName) or nil
+		if joint and joint:IsA("Motor6D") then
+			return joint
 		end
 		return nil
 	end
-	-- PASS 227: THE R6 WAIST IS `RootJoint`. The R15 order looked for `UpperTorso`, `Waist` and `Torso` FIRST, and
-	-- the R6 rig has no joint with any of those names, so `joints.waist` was nil, the runner's REQUIRED check
-	-- refused every character ("no joint waist") and no runner ever wrote a joint. `RootJoint` is first now.
-	-- PASS 228: `jointOn` takes the PART first, the JOINT second, so pass 227's (`"RootJoint"`, `"Waist"`) asked for
-	-- a part named RootJoint and still read nil. On R6 the waist the pose needs is the ROOT JOINT: the part is
-	-- `HumanoidRootPart` and the joint inside it is `RootJoint`.
-	joints.waist = safeJoint("HumanoidRootPart", "RootJoint", "Torso", "Root")
-	if not joints.hip and joints.waist then
-		-- PASS 308: R6 has no hip joint under Torso; RootJoint is the hip. Apply writes lean, bank and twist together there.
-		joints.hip = joints.waist
-	end
-	joints.shoulderLeft = safeJoint("LeftUpperArm", "LeftShoulder", "Torso", "Left Shoulder")
-	joints.shoulderRight = safeJoint("RightUpperArm", "RightShoulder", "Torso", "Right Shoulder")
+	-- PASS 179: THE LEAN IS THE WHOLE BODY, TURNED AT THE HIP.
+	--   The lean now turns the character at the R6 hip joint (`RootJoint`, inside the HumanoidRootPart), so the
+	--   body stays one straight line from the head to the feet, and the Neck carries the opposite angle so the
+	--   head stays level. The Waist (RootJoint) only twists, never pitches.
+	-- PASS 227/228: on R6 the waist and the hip are the ROOT JOINT: part `HumanoidRootPart`, joint `RootJoint`.
+	joints.waist = jointOn("HumanoidRootPart", "RootJoint")
+	joints.hip = joints.waist
+	joints.neck = jointOn("Head", "Neck")
+	joints.shoulderLeft = jointOn("Torso", "Left Shoulder")
+	joints.shoulderRight = jointOn("Torso", "Right Shoulder")
 	-- PASS 316: the stock R6 hip joints for the double jump tuck. Both are children of Torso on R6.
-	joints.legLeft = safeJoint("LeftUpperLeg", "LeftHip", "Torso", "Left Hip")
-	joints.legRight = safeJoint("RightUpperLeg", "RightHip", "Torso", "Right Hip")
+	joints.legLeft = jointOn("Torso", "Left Hip")
+	joints.legRight = jointOn("Torso", "Right Hip")
 	joints.character = character
 	return joints
 end

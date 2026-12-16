@@ -8,9 +8,8 @@
 --   and sprint 26 unchanged, `Shared/LocomotionSet` still owns idle, walk, run, jump and fall.
 --
 -- WHAT IT LEAVES ALONE
---   The right arm. `Shared/PickaxeIK` owns it while a swing runs, with one `IKControl` on the chain
---   RightUpperArm -> RightLowerArm -> RightHand. This runner never writes the right shoulder and never builds a
---   second control on that chain. `PickaxeMotorChain.ENABLED` stays false and `AvatarJointUpgrade` stays on.
+--   The right arm. `Shared/PickaxeSwing` owns the R6 `Right Shoulder` while a swing runs. This runner never
+--   writes the right shoulder.
 --
 -- WHEN IT IS QUIET
 --   Standing still, the pose is not written at all: the clips own the joints and nothing here fights them. The
@@ -42,25 +41,21 @@ local MovePoseRunner = {}
 --   every time, so a second loader cannot appear by accident. They play at rate 1.0: the rate is not carried by the
 --   clip any more, because a rate was over-driving a clip authored for another pose set.
 local LocomotionSet = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("LocomotionSet"))
--- PASS 190: THE JOINTS, NOT A CLIP. An uploaded animation loads with Length 0.000, so the walk and the run are
--- written straight to each `AnimationConstraint.Transform` from one table in `Shared/MoveClip`.
+-- PASS 190: THE JOINTS, NOT A CLIP. The walk and the run can be written straight to the R6 Motor6D joints
+-- from one table in `Shared/MoveClip` (parked while the stock R6 Animate clips run).
 local MoveClip = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("MoveClip"))
 -- ITEM 12 proof: printed once when Master turns MoveClip.UPGRADE on.
 local UPGRADE_PROOF = "HG_HipSwing=30/44 HG_FootReach=1.00/1.39 HG_HipZ=12.5/18 HG_Lean=6/16 HG_Twist=±8 HG_Settle=0.20 HG_CycleFrames=24/18"
 if MoveClip.UPGRADE == true then
 	print(UPGRADE_PROOF)
 end
--- PASS 187: THE UPLOADED ROUTE. A `KeyframeSequence` built at run time read identity on every joint of this rig
--- (measured at 22.5 and 24 studs), while an uploaded clip moved the same joints. So the walk, the run and the idle
--- are all uploaded R15 clips by id again, and `Shared/WalkClip` is parked, not tuned.
+-- PASS 187: the uploaded clip route stays parked on R6; the stock R6 Animate clips own idle, walk and run.
 
 MovePoseRunner.TRACKS = {}
 MovePoseRunner.JOINTS = {}
 MovePoseRunner.BASE = {}
 MovePoseRunner.ANIMATOR_GONE = {}
--- PASS 191: ON. The character is the stock R15 rig now, whose joints are `Motor6D`, and `Motor6D.Transform` is
--- the normal way to pose one from a script. Pass 190 measured that the same write on `AnimationConstraint` landed
--- on the property and did not move the rig.
+-- PASS 191: the R6 rig's joints are `Motor6D`, and `Motor6D.C0`/`Transform` are what this writer uses.
 -- PASS 245: ROBLOX'S OWN ANIMATION SET DRIVES THE PLAYER. The NPCs in `server/People.luau` play the stock R6
 -- assets - idle 507766666, walk 507777826, run 507767714 - and they read better than the hand-posed body. So the
 -- hand-posed writer is OFF behind this flag, and `Animate` is left alone to run the real clips. The writer and its
@@ -183,7 +178,7 @@ function MovePoseRunner.purge(character, wantedName)
 	return removed
 end
 
--- PASS 190: THE JOINTS THE CLIP WRITES. Every `AnimationConstraint` on the character, by name, found once.
+-- PASS 190: THE JOINTS THE CLIP WRITES. Every R6 `Motor6D` on the character, by name, found once.
 function MovePoseRunner.constraints(character)
 	local map = MovePoseRunner.JOINTS[character]
 	if map then
@@ -191,10 +186,7 @@ function MovePoseRunner.constraints(character)
 	end
 	map = {}
 	for _, item in ipairs(character:GetDescendants()) do
-		-- PASS 191: a `Motor6D` on the stock R15 rig, an `AnimationConstraint` on the old imported one.
 		if item:IsA("Motor6D") then
-			map[item.Name] = item
-		elseif item:IsA("AnimationConstraint") and not map[item.Name] then
 			map[item.Name] = item
 		end
 	end
@@ -202,8 +194,7 @@ function MovePoseRunner.constraints(character)
 	return map
 end
 
--- Write one state's numbers to the joints. `AnimationConstraint` has no `AttachToParent` in this build (the
--- engine answers "AttachToParent is not a valid member"), so `Transform` is the whole write.
+-- Write one state's numbers to the R6 Motor6D joints.
 function MovePoseRunner.writeClip(character, state, phase, dir)
 	local pose = MoveClip.pose(state, phase, dir)
 	if not pose then
@@ -841,11 +832,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	end
 	-- PASS 190: OUR WALK AND RUN ARE WRITTEN TO THE JOINTS. No track plays while they do, so nothing fights over
 	-- the same property, and the phase advances by the clip's own cycle time.
-	-- PASS 190: MEASURED, AND OFF. The writes land on the property (read back at 18 studs: hip -11.0, knee 11.1,
-	-- shoulder -58.0/0.0/14.2, elbow 70.0) but the rig does not follow: the side frames at 18 and 24 studs show
-	-- the same standing column, and the body pitch reads 0.0. So `AnimationConstraint.Transform` is not the layer
-	-- that moves this rig from a script, and the flag stays false until a route is found that does. The numbers
-	-- and the writer stay here, ready for that route.
+	-- PASS 190: the hand-posed joint clip stays off; the numbers and writer stay parked until they are needed.
 	if MovePoseRunner.JOINT_CLIP then
 		MovePoseRunner.stopTracks(runner.character)
 		-- PASS 198: THE PHASE FOLLOWS THE SPEED. One cycle covers `STRIDE` studs, so at 18 the walk steps at

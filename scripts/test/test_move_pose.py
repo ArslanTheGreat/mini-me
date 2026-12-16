@@ -288,14 +288,16 @@ class SeamTest(unittest.TestCase):
     def setUp(self) -> None:
         self.text = SOURCE.read_text(encoding="utf-8")
 
-    def test_the_seam_handles_both_joint_kinds(self) -> None:
-        self.assertIn('joint:IsA("Motor6D") or joint:IsA("AnimationConstraint")', self.text)
+    def test_the_seam_is_r6_motor6d_only(self) -> None:
+        self.assertIn('if joint:IsA("Motor6D") then', self.text)
         self.assertIn("function MovePose.write(joint, target)", self.text)
+        self.assertNotIn("AnimationConstraint", self.text)
+        self.assertNotIn("R15", self.text)
 
-    def test_the_rest_offset_reads_c0_or_the_two_attachments(self) -> None:
+    def test_the_rest_offset_reads_c0(self) -> None:
         self.assertIn("return joint.C0", self.text)
-        self.assertIn("a0.CFrame * a1.CFrame:Inverse()", self.text)
-        self.assertIn("joint.Attachment0", self.text)
+        self.assertNotIn("Attachment0", self.text)
+        self.assertNotIn("a0.CFrame * a1.CFrame:Inverse()", self.text)
 
     def test_apply_makes_one_cframe_per_joint_and_goes_through_the_seam(self) -> None:
         self.assertIn("function MovePose.apply(joints, state)", self.text)
@@ -303,8 +305,9 @@ class SeamTest(unittest.TestCase):
                          "hip, waist, neck, two shoulders and the two tuck legs are not one write each")
 
     def test_the_lean_turns_the_hip_and_the_waist_only_twists(self) -> None:
-        self.assertIn("joints.hip = lower and lower:FindFirstChild(\"Root\")", self.text,
-                      "the lean has no hip joint to turn: it is LowerTorso.Root on an R15 rig")
+        self.assertIn('joints.waist = jointOn("HumanoidRootPart", "RootJoint")', self.text,
+                      "the lean has no hip joint to turn on the R6 rig")
+        self.assertIn("joints.hip = joints.waist", self.text)
         self.assertIn("CFrame.Angles(-totalLean, 0, bank)", self.text)
         self.assertIn("MovePose.write(joints.hip, target)", self.text)
         self.assertIn("CFrame.Angles(0, twist, 0)", self.text,

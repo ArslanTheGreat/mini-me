@@ -63,9 +63,8 @@ local HAND_TO_HANDLE = CFrame.fromMatrix(Vector3.zero, Vector3.new(0, -1, 0), Ve
 Pickaxe.GRIP_TILT_DEG = -45
 
 -- PASS 317: R6 has no separate hand part. `Right Arm` is one 1 x 2 x 1 block whose pivot is the arm centre,
--- so a grip at C0 position zero sat on the shoulder/upper arm and the pickaxe grew out of the shoulder. The
--- fist is at the bottom of the arm, so the grip point moves down there for R6; an R15 `RightHand` already has
--- its pivot in the fist and keeps the zero offset.
+-- so a grip at C0 position zero sits on the shoulder/upper arm. The fist is at the bottom of the arm, so the
+-- grip point moves down there on the R6 rig.
 Pickaxe.R6_HAND_OFFSET = Vector3.new(0, -0.82, 0)
 
 function Pickaxe.gripOffset(hand)
@@ -178,7 +177,7 @@ function Pickaxe.grip(tool, character)
 	if not tool or not character then
 		return nil
 	end
-	local hand = character:FindFirstChild("RightHand") or character:FindFirstChild("Right Arm")
+	local hand = character:FindFirstChild("Right Arm")
 	local handle = tool:FindFirstChild("Handle")
 	if not hand or not handle or not handle:IsA("BasePart") then
 		return nil

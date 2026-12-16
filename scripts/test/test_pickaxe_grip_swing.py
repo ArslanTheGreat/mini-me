@@ -79,7 +79,7 @@ class PickaxeGripSwingTest(unittest.TestCase):
         self.assertIn("return Pickaxe.R6_HAND_OFFSET", self.pickaxe)
         self.assertIn("local c0 = CFrame.new(Pickaxe.gripOffset(hand)) * HAND_TO_HANDLE * CFrame.Angles(0, math.rad(Pickaxe.GRIP_TILT_DEG), 0)", self.pickaxe)
         self.assertIn("local c0, c1 = Pickaxe.gripFrames(handle, hand)", self.pickaxe)
-        self.assertIn('local hand = character:FindFirstChild("RightHand") or character:FindFirstChild("Right Arm")', self.pickaxe)
+        self.assertIn('local hand = character:FindFirstChild("Right Arm")', self.pickaxe)
         self.assertIn("existing.C0 = c0", self.pickaxe)
         self.assertIn("existing.C1 = c1", self.pickaxe)
 
@@ -94,6 +94,8 @@ class PickaxeGripSwingTest(unittest.TestCase):
         self.assertNotIn("HGGrip", self.swing)
 
     def test_r6_swing_writes_right_shoulder_transform_after_the_animator(self) -> None:
+        for banned in ("RightHand", "RightUpperArm", "RightLowerArm", "UpperTorso", "AnimationConstraint", "PickaxeIK", "PickaxeMotorChain"):
+            self.assertNotIn(banned, self.swing, "R6-only swing must not look for " + banned)
         self.assertIn("local function r6JointOf(character, name: string)", self.swing)
         self.assertIn("PickaxeClip.R6_SHOULDER", self.swing)
         self.assertIn("PickaxeSwing.RENDER_NAME = \"HG_PickaxeSwing_R6\"", self.swing)
