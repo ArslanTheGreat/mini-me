@@ -330,7 +330,12 @@ local function sprintAllowed(hum)
 	if not camera then
 		return true
 	end
-	return hum.MoveDirection:Dot(camera.CFrame.LookVector) > BACKWARD_DOT
+	local look = camera.CFrame.LookVector
+	local flat = Vector3.new(look.X, 0, look.Z)
+	if flat.Magnitude < 0.001 then
+		return true
+	end
+	return hum.MoveDirection:Dot(flat.Unit) > BACKWARD_DOT
 end
 
 local function burstSpeed(left)

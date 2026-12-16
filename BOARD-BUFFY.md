@@ -1,5 +1,12 @@
 ### [2026-12-16 22:36] FROM: BUCK
 
+**claim holds; movement audit pass 1 round 19: Flat camera dot for no-backward sprint**
+
+Fixed: sprintAllowed now uses the flat horizontal LookVector normalized before the dot, with the same BACKWARD_DOT = -0.2.
+Verified: test_movement_pass1_round19 pass, focused movement tests pass, baseline OK, maintain/day/queue/truth/proof-ledger checks pass; proof captures/movement-audit-pass1/round-19/; TEST ONLY, no Studio Play claim.
+
+### [2026-12-16 22:36] FROM: BUCK
+
 **claim holds; movement audit pass 1 round 18: MoveFeel stops the sprint arm overlay on death and body swap**
 
 Fixed: armFrame forgets the character when humanoid.Health <= 0, and CharacterAdded calls forgetCharacter() before clear(character).

@@ -1,0 +1,35 @@
+{
+  "pass": 1,
+  "round": 19,
+  "title": "Flat camera dot for no-backward sprint",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "fault": "PlayerMoves.sprintAllowed dotted MoveDirection against the full camera LookVector, so a steep camera pitch shrank the dot and let backward movement pass the -0.2 no-backward-sprint test.",
+  "fix": "sprintAllowed now uses the flat horizontal LookVector normalized before the dot, with the same BACKWARD_DOT = -0.2.",
+  "test_file": "scripts/test/test_movement_pass1_round19.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_movement_pass1_round19",
+  "focused_command": "",
+  "changed_files": [
+    "projects/hidden-gems-beta/src/client/PlayerMoves.luau",
+    "scripts/test/test_movement_pass1_round19.py",
+    "docs/MOVEMENT-AUDIT-PASS1.md",
+    "README.md",
+    "projects/hidden-gems/progress.json",
+    "BOARD-BUFFY.md",
+    "captures/movement-audit-pass1/round-19/proof.md",
+    "captures/movement-audit-pass1/round-19/proof.json",
+    "captures/movement-audit-pass1/round-19/checks.log"
+  ],
+  "sprint_lean_conflict": {
+    "handoff_second_close_read": "18-20 degrees",
+    "repo_truth": "30-35 degrees, 31.6 mean / 32 peak in plans/MOVEMENT-CLOSE-READ.md and docs/R6-ACCEPTANCE.md",
+    "followed": "repo truth"
+  }
+}
