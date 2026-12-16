@@ -4,13 +4,17 @@ The player look is a **stock Roblox R6 blocky body** dressed with two **public R
 classic clothing** assets. No custom texture upload is needed. No fake body parts are welded on. No
 glove or shoe blocks are painted onto the body. No fake hair is added.
 
-**Status (2026-12-16, `2420d4c`):** landed in code and bike-shed-free: the flat public catalog pair
-below is the settled look, with no further asset choice open. The swap replaced the earlier pair
-Shirt `4047884046` and Pants `398633812` (`b1c3e115`) with these two IDs on the stock R6 body and
-kept the product-type check and the per-slot fallback. It is still **NOT Play-verified for the
-look**: `captures/blocky-look/` is not in this repo or origin, and the Studio place needs the R6
+**Status (2026-12-16):** landed in code and bike-shed-free: the flat public catalog pair below is
+the settled look, with no further asset choice open. The swap replaced the earlier pair Shirt
+`4047884046` and Pants `398633812` (`b1c3e115`) with these two IDs on the stock R6 body and kept
+the product-type check and the per-slot fallback. The R6-only reblock fix now stops `BlockyBody`
+from reading or applying the player's own avatar description (which carried scale and accessories
+and made the body look like a scaled R15 with lego hands); every spawn applies a clean stock R6
+description with only these two clothes ids. It is still **NOT Play-verified for the look**:
+`captures/blocky-look/` is not in this repo or origin, and the Studio place needs the R6
 `StarterCharacter` and `LoadCharacterAppearance = false` set by hand first (see the Studio trap in
-`docs/BLOCKY-BODY.md`).
+`docs/BLOCKY-BODY.md`). Real Studio Play proof is still owed: one Play screenshot of the classic
+7-part R6 blocky body with this flat look on spawn and after one respawn.
 
 ## The two chosen assets
 
@@ -52,30 +56,33 @@ I checked each asset with Roblox's public web APIs and the public catalog page:
 1. The place ships a real stock R6 `StarterCharacter` (`src/world/StarterCharacter.rbxmx`, seven
    parts, six stock `Motor6D` joints, `Humanoid.RigType = R6`) and
    `StarterPlayer.LoadCharacterAppearance = false`.
-2. On every spawn and respawn (`CharacterAdded`), `src/server/BlockyBody.luau` reads the player's
-   own `HumanoidDescription` with `Players:GetHumanoidDescriptionFromUserIdAsync(player.UserId)`.
-   The player's own head, skin tone and real accessories stay on that description.
-3. `withBlockyLook` writes the two catalog IDs onto that description: `Shirt` (torso and arms) and
-   `Pants` (torso and legs). It clears the player's T-shirt graphic when the shirt ID is used, so
+2. On every spawn and respawn (`CharacterAdded`), `src/server/BlockyBody.luau` never reads the
+   player's own avatar description, head, accessories or scale. It builds a fresh clean
+   `HumanoidDescription` with stock R6 blocky scale (`HeightScale`, `WidthScale`, `DepthScale`,
+   `HeadScale` = 1; `BodyTypeScale`, `ProportionScale` = 0), no accessories and no head mesh
+   override.
+3. `withBlockyLook` writes the two catalog IDs onto that clean description: `Shirt` (torso and
+   arms) and `Pants` (torso and legs). It clears the T-shirt graphic when the shirt ID is used, so
    the white tee shows. It writes no other field.
 4. `Humanoid:ApplyDescription(desc)` dresses the stock R6 body. If a loaded body is not R6,
    `Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)` builds stock R6 from
-   the same description and swaps it in. The module never writes a part size, colour, weld or joint
-   (`Motor6D`), so the stock R6 sizes and joints stay.
+   the same clean description and swaps it in, at stock R6 sizes. The module never writes a part
+   size, colour, weld or joint (`Motor6D`), so the stock R6 sizes and joints stay.
 
 ## Fallback to the player's own clothes
 
 Each catalog ID is checked before it is used. `classicAssetOk` calls
 `MarketplaceService:GetProductInfo(assetId, Enum.InfoType.Asset)` and accepts the ID only when
 Roblox returns the matching classic clothing type (`11` for Shirt, `12` for Pants). If the call
-fails, the asset is missing or deleted, or the type is wrong, that slot is not written and the
-player keeps their own shirt or pants. A successful check is cached; a failed check is retried on
-the next spawn.
+fails, the asset is missing or deleted, or the type is wrong, that slot stays blank on the clean
+description so the rig stays stock R6 blocky. It never falls back to the player's own avatar clothes,
+because that was the path that could bring back the player's own scale and accessories. A
+successful check is cached; a failed check is retried on the next spawn.
 
-If `Humanoid:ApplyDescription` still fails with our IDs, `BlockyBody` retries with the player's own
-description (`descriptionWithLook(..., false)`), so the player's own clothes come back. If that also
-fails, it builds stock R6 from the player's own description. The two slots are independent: a
-failed shirt does not remove a working pants asset.
+If `Humanoid:ApplyDescription` fails with our IDs, `BlockyBody` builds a fresh stock R6 model from
+the same clean description (`r6ModelFrom` / `swapBody`). The two slots are independent: a failed
+shirt does not remove a working pants asset. The player's own `HumanoidDescription` is never read or
+applied.
 
 ## Config keys
 

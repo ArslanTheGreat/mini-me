@@ -1,27 +1,30 @@
 # The blocky body
 
-One stock body for every player: Roblox's stock R6 blocky rig with the player's own look.
-`BetaServer/BlockyBody` watches every spawn and respawn and keeps that body;
-`Config.BLOCKY_BODY.enabled = false` gives the owner his own avatar back.
+One stock body for every player: Roblox's stock R6 blocky rig with the flat black jacket and black
+pants look from `Shared/BlockyLook`. `BetaServer/BlockyBody` watches every spawn and respawn and keeps
+that body; `Config.BLOCKY_BODY.enabled = false` gives the owner his own avatar back.
 
 - **Stock R6 at stock Roblox sizes.** `src/world/StarterCharacter.rbxmx` holds the seven stock R6
   parts at stock sizes (`HumanoidRootPart` 2x2x1, `Torso` 2x2x1, `Head` 2x1x1, arms and legs 1x2x1),
   with the linked R6 Motor6D joints and Humanoid RigType R6. Nothing in `src` resizes or repaints a
   player rig part.
-- **The player's own head, skin and accessories.** The body wears the player's
-  `HumanoidDescription`: the player's own head, skin tone and real accessories stay, while the
-  blocky look writes the shirt and pants on top. `BlockyBody` copies that look with
-  `Humanoid:ApplyDescription`.
+- **Clean stock R6 look only.** `BlockyBody` never reads or applies the player's
+  `HumanoidDescription`. It builds a fresh `HumanoidDescription` with stock blocky scale
+  (`HeightScale`, `WidthScale`, `DepthScale`, `HeadScale` = 1; `BodyTypeScale`, `ProportionScale` = 0),
+  no accessories and no head mesh override, writes only the `BlockyLook` Shirt and Pants ids (each
+  checked with `MarketplaceService:GetProductInfo`), and applies that with
+  `Humanoid:ApplyDescription`. The player's own avatar, accessories, head and scale cannot reach
+  the R6 body. A failed id leaves that slot blank; it never falls back to the player's clothes.
 - **No mashup dressing.** No fixed `COLOURS` paint (jacket torso, blue trousers, white gloves or
   shoes), no `HG_Collar`, no `HG_Hair` model and no welded fake blocks. The repo copy had none; the
   guard now fails if any of that returns or if another `src` file paints or resizes a rig part.
 - **First frame already R6.** `StarterPlayer.LoadCharacterAppearance = false` keeps the platform from
   adding a second body, and the beta build ships a real R6 `StarterCharacter`.
-- **Swap fallback kept.** If an old saved place loads a non-R6 body, `BlockyBody.swap` reads the
-  player's description, builds stock R6 with
+- **Swap fallback kept.** If an old saved place loads a non-R6 body, `BlockyBody.swap` builds stock
+  R6 from the same clean stock description with
   `Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)`, keeps the root CFrame
   and replaces the old body. The swap prints
-  `[BlockyBody] swapped loaded non-R6 body for stock R6 with the player's look: <name>`. Round 1 of
+  `[BlockyBody] swapped loaded non-R6 body for stock R6 with the flat BlockyLook clothes: <name>`. Round 1 of
   the R6 rebuild audit (`977be23`, 03:37 UTC) adds stale-character guards: `swap` checks
   `player.Parent`, `character.Parent` and `player.Character` after the yielding description lookup
   and destroys a stale description; `swapBody` checks again after the model build and destroys a
@@ -67,5 +70,29 @@ To fix the Studio place, a person must do these exact steps in Studio:
 3. Set `StarterPlayer.LoadCharacterAppearance = false` in the Properties window.
 4. Start Play and check that `Humanoid.RigType` is `R6` and the body has 7 parts:
    `HumanoidRootPart`, `Torso`, `Head`, `Left Arm`, `Right Arm`, `Left Leg` and `Right Leg`.
+
+## R6-only reblock fix (2026-12-16)
+
+The owner reported that the player still looked like a scaled R15 with separate lego hands instead of
+the classic 7-part R6 blocky rig. The build already shipped a stock R6 `StarterCharacter.rbxmx`
+(7 parts, 6 stock `Motor6D`, no R15 parts, stock sizes) and `LoadCharacterAppearance = false`, so the
+fault was in `BlockyBody`: on every spawn it fetched the player's full avatar description with
+`Players:GetHumanoidDescriptionFromUserIdAsync(player.UserId)` and applied it with
+`Humanoid:ApplyDescription`, and the swap path built R6 from that same description. That
+description carries the player's avatar scale fields and accessories, so it could scale the body
+and add R15-style extra parts (hands/accessories) onto the R6 rig.
+
+The fix removes all reads of the player's avatar description (`GetHumanoidDescriptionFromUserIdAsync`,
+`GetHumanoidDescription`, `GetAppliedDescription`) and all fallback to the player's own clothes.
+Every spawn and respawn now applies a clean stock description: stock R6 scale, no accessories, no
+head mesh override, only `BlockyLook.shirtAssetId` and `BlockyLook.pantsAssetId` (each type-checked)
+via `Humanoid:ApplyDescription`. A non-R6 body is still swapped for stock R6 built from that same
+clean description, at stock R6 sizes. Source-level tests `test_blocky_body` and `test_blocky_look`
+pin the clean description, the stock scale values, the no-accessory rule and the swap path.
+
+**Real Studio Play proof is still owed.** No Studio Play run was made by this repo desk. One Play
+screenshot is needed showing the classic 7-part R6 blocky body (no lego hands, no scaled/mini R15)
+wearing the flat black jacket and black pants on spawn and after one respawn, with the R6
+`StarterCharacter` installed in Studio as in the trap steps below.
 
 PC-chat report (2026-12-16): the steps above were applied and Play confirmed `StarterPlayer.LoadCharacterAppearance = false`, `StarterPlayer.StarterCharacter` as the stock R6 model (7 parts, 6 stock `Motor6D` joints), `Humanoid.RigType = R6`, 7 body parts, 0 R15 parts, stock sizes, and the pickaxe at 76.9° flat before and 43.7° standing / 24.6° contact after. The place is an unsaved Edit state, not published. Frames are reported at `captures/r6-reapply/01-stand-front.jpg`, `02-stand-side.jpg`, `03-walk.jpg` and `06-swing-contact.jpg`; they are not in this repo or origin yet. This desk did not run Studio or Play.

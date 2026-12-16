@@ -221,6 +221,7 @@ class BlockyLookTest(unittest.TestCase):
         self.assertIn("local SHIRT_ASSET_TYPE = 11", self.code)
         self.assertIn("local PANTS_ASSET_TYPE = 12", self.code)
         self.assertIn("MarketplaceService:GetProductInfo(assetId, Enum.InfoType.Asset)", self.code)
+        self.assertIn("local function stockDescription()", self.code)
         self.assertIn("local function withBlockyLook(desc)", self.code)
         self.assertIn("local shirtId = BlockyLook.shirtAssetId", self.code)
         self.assertIn("local pantsId = BlockyLook.pantsAssetId", self.code)
@@ -228,8 +229,11 @@ class BlockyLookTest(unittest.TestCase):
         self.assertIn("desc.Pants = pantsId", self.code)
         self.assertIn("desc.GraphicTShirt = 0", self.code)
         self.assertIn("humanoid:ApplyDescription(desc)", self.code)
-        # The player's own head, skin tone, accessories and the stock R6 rig stay untouched.
-        self.assertIn("Players:GetHumanoidDescriptionFromUserIdAsync(player.UserId)", self.code)
+        # The player's own avatar description, accessories and scale are never read or applied.
+        for forbidden_avatar in ("GetHumanoidDescriptionFromUserIdAsync", "GetHumanoidDescriptionFromUserId",
+                                 "GetAppliedDescription", "player.UserId", "applyOwnLook"):
+            self.assertNotIn(forbidden_avatar, self.code,
+                             "BlockyBody must not copy the player avatar: " + forbidden_avatar)
         for forbidden in ("desc.Head =", "desc.HeadColor", "desc.TorsoColor", "desc.LeftArmColor",
                           "desc.RightArmColor", "desc.LeftLegColor", "desc.RightLegColor",
                           "SetAccessories", "Accessories", 'Instance.new("Accessory")',
@@ -242,7 +246,7 @@ class BlockyLookTest(unittest.TestCase):
         self.assertIn("BlockyBody.dress(player.Character)", self.code)
         self.assertIn("StarterPlayer.LoadCharacterAppearance = false", self.code)
 
-    def test_fallback_keeps_the_players_own_clothes_when_an_id_fails(self) -> None:
+    def test_missing_asset_leaves_the_slot_blank_and_keeps_stock_r6(self) -> None:
         start = self.code.index("local function withBlockyLook(desc)")
         end = self.code.index("\nend", start)
         helper = self.code[start:end]
@@ -256,8 +260,11 @@ class BlockyLookTest(unittest.TestCase):
         self.assertEqual(1, self.code.count("desc.Pants ="), "only the guarded Pants write exists")
         self.assertIn("return desc", helper)
         self.assertNotRegex(helper, r"desc\.(Shirt|Pants)\s*=\s*0\b",
-                            "a failed ID must not clear the player's own clothing")
-        self.assertNotIn("else", helper, "no else branch may overwrite the player's own clothing")
+                            "a failed ID leaves the blank clean description slot")
+        self.assertNotIn("else", helper, "no else branch may restore the player's own clothing")
+        # A failed slot never puts the player's own clothes back on the rig.
+        self.assertNotIn("GetHumanoidDescriptionFromUserId", self.code)
+        self.assertNotIn("GetAppliedDescription", self.code)
         # The asset check refuses a missing, deleted or wrong-type asset.
         check_start = self.code.index("local function classicAssetOk(assetId, assetType)")
         check_end = self.code.index("\nend", check_start)
@@ -266,15 +273,15 @@ class BlockyLookTest(unittest.TestCase):
         self.assertIn("pcall(function()", check)
         self.assertIn("tonumber(info.AssetTypeId) == assetType", check)
         self.assertIn("return false", check)
-        # A failed ApplyDescription retries with the player's own description, then stock R6.
-        self.assertIn("local function applyOwnLook(character, player, humanoid)", self.code)
-        self.assertIn("descriptionWithLook(player, humanoid, false)", self.code)
-        self.assertIn("humanoid:ApplyDescription(own)", self.code)
-        self.assertIn("result = applyOwnLook(character, player, humanoid)", self.code)
-        self.assertIn("result = swapBody(character, player, own)", self.code)
+        # A failed ApplyDescription rebuilds stock R6 from the same clean description.
+        self.assertIn("local function swapBody(character, player, desc)", self.code)
+        self.assertIn("result = swapBody(character, player, desc)", self.code)
+        self.assertIn("local function r6ModelFrom(desc)", self.code)
+        self.assertIn("return Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)",
+                      self.code)
         self.assertLess(self.code.index("local desc = descriptionFor(player, humanoid)"),
                         self.code.index("humanoid:ApplyDescription(desc)"),
-                        "the dressed description is applied to the R6 body")
+                        "the clean description is applied to the R6 body")
 
     def test_doc_names_the_assets_ids_process_and_fallback(self) -> None:
         self.assertTrue(DOC.is_file(), "docs/BLOCKY-LOOK.md is missing")

@@ -1,24 +1,24 @@
 --!nonstrict
 -- ServerScriptService/BetaServer/BlockyBody
--- R6-only player body. Hidden Gems uses a real stock R6 `StarterCharacter` with the player's own
--- Roblox look copied onto it.
+-- R6-only player body. Hidden Gems uses a real stock R6 `StarterCharacter` with the flat black
+-- jacket and black pants look from Shared/BlockyLook.
 --
 -- WHAT IT DOES
 --   1. Sets `StarterPlayer.LoadCharacterAppearance = false` so the platform does not add a second
 --      body or replace the R6 template; the place build ships a real stock R6 StarterCharacter, so
 --      the first frame is already R6.
---   2. On every spawn and respawn (`CharacterAdded`), copies the player's look (shirt, pants, skin,
---      torso and accessories) from the player's HumanoidDescription onto the R6 body with
---      `Humanoid:ApplyDescription`. When `Shared/BlockyLook` holds the two public catalog classic
---      clothing IDs, the applied description wears that Shirt and Pants; an ID that fails its
---      asset check keeps the player's own clothes for that slot. The player's own head, skin tone
---      and real accessories stay on the description. R6 uses HipHeight 0; this module never writes
---      Humanoid.HipHeight.
+--   2. On every spawn and respawn (`CharacterAdded`), applies a clean stock R6 description to the
+--      R6 body with `Humanoid:ApplyDescription`. The description is a fresh `HumanoidDescription`
+--      with stock blocky scale (all 1, body type and proportion 0), no accessories, no head mesh
+--      override and no player avatar fields. Only the classic Shirt and Pants IDs from
+--      `Shared/BlockyLook` are written, and each ID must pass its asset-type check. The player's
+--      own avatar description is never read and never applied, so it cannot scale the body or add
+--      extra hand or accessory parts. R6 uses HipHeight 0; this module never writes Humanoid.HipHeight.
 --   3. Watches for a loaded non-R6 body (for example from an old saved place) and swaps it inside the
---      server `CharacterAdded` callback for stock R6 built from the same description:
+--      server `CharacterAdded` callback for stock R6 built from the same clean description:
 --      `Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)`, keeping the root
 --      CFrame, setting `player.Character` and destroying the old body. There is no path that leaves
---      a non-R6 body as the player body.
+--      a non-R6 body as the player body, and both routes land on a stock R6 rig at stock sizes.
 --
 -- The module keeps `BlockyBody.start()` / `dress(character)` API. `start()` is idempotent and is
 -- called from both the early `UltimateBoot` script and `GirlCards.start()`.
@@ -42,8 +42,8 @@ local PANTS_ASSET_TYPE = 12
 local verifiedAssets = {}
 
 -- A catalog id is usable only when Roblox returns the matching classic clothing type. A missing
--- asset, a deleted asset or a network failure returns false, so that slot keeps the player's own
--- clothes. Successful checks are cached; a failed check is retried on the next spawn.
+-- asset, a deleted asset or a network failure returns false, so that slot stays blank and the rig
+-- stays stock R6. Successful checks are cached; a failed check is retried on the next spawn.
 local function classicAssetOk(assetId, assetType)
 	if type(assetId) ~= "number" or assetId <= 0 then
 		return false
@@ -61,14 +61,26 @@ local function classicAssetOk(assetId, assetType)
 	return false
 end
 
--- Put our classic shirt and pants on the player's own description. Only Shirt, Pants and
--- GraphicTShirt are written, so the player's own head, skin tone and real accessories stay.
--- An id that fails its asset check leaves that slot as the player's own shirt or pants.
+-- A fresh stock R6 description: stock blocky scale values, no accessories and no head mesh
+-- override. The tables default to empty, so nothing from a player's avatar can arrive this way.
+local function stockDescription()
+	local desc = Instance.new("HumanoidDescription")
+	desc.HeightScale = 1
+	desc.WidthScale = 1
+	desc.DepthScale = 1
+	desc.HeadScale = 1
+	desc.BodyTypeScale = 0
+	desc.ProportionScale = 0
+	desc.GraphicTShirt = 0
+	return desc
+end
+
+-- Write only our classic shirt and pants ids onto the clean description. An id that fails its
+-- asset check leaves that slot blank; it never falls back to the player's own clothes.
 local function withBlockyLook(desc)
 	local shirtId = BlockyLook.shirtAssetId
 	if classicAssetOk(shirtId, SHIRT_ASSET_TYPE) then
 		desc.Shirt = shirtId
-		desc.GraphicTShirt = 0
 	end
 	local pantsId = BlockyLook.pantsAssetId
 	if classicAssetOk(pantsId, PANTS_ASSET_TYPE) then
@@ -77,28 +89,10 @@ local function withBlockyLook(desc)
 	return desc
 end
 
--- The player's own look. Prefer the user-id description because LoadCharacterAppearance = false
--- does not load it automatically; fall back to the applied description, then a stock description.
--- `withLook` is false for the retry that keeps the player's own clothes when our ids fail.
-local function descriptionWithLook(player, humanoid, withLook)
-	local okUser, userDesc = pcall(function()
-		return Players:GetHumanoidDescriptionFromUserIdAsync(player.UserId)
-	end)
-	if okUser and userDesc then
-		return if withLook then withBlockyLook(userDesc) else userDesc
-	end
-	local okDesc, applied = pcall(function()
-		return humanoid:GetAppliedDescription()
-	end)
-	if okDesc and applied then
-		return if withLook then withBlockyLook(applied) else applied
-	end
-	local blank = Instance.new("HumanoidDescription")
-	return if withLook then withBlockyLook(blank) else blank
-end
-
-local function descriptionFor(player, humanoid)
-	return descriptionWithLook(player, humanoid, true)
+-- The clean look for this spawn: stock R6 body plus the flat classic clothes. The player's own
+-- avatar description is not read, so its scale, head and extra parts cannot reach the rig.
+local function descriptionFor(_player, _humanoid)
+	return withBlockyLook(stockDescription())
 end
 
 local function destroyDescription(desc)
@@ -109,8 +103,8 @@ local function destroyDescription(desc)
 	end
 end
 
--- Build a stock R6 model from the description. A blank description is the last R6 route, so a
--- loaded non-R6 body is never left as the player body.
+-- Build a stock R6 model from the clean description. A blank stock R6 description is the last
+-- route, so a loaded non-R6 body is never left as the player body.
 local function r6ModelFrom(desc)
 	local okModel, model = pcall(function()
 		return Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)
@@ -119,7 +113,7 @@ local function r6ModelFrom(desc)
 		return model
 	end
 	local okStock, stock = pcall(function()
-		local blank = withBlockyLook(Instance.new("HumanoidDescription"))
+		local blank = withBlockyLook(stockDescription())
 		local built = Players:CreateHumanoidModelFromDescription(blank, Enum.HumanoidRigType.R6)
 		pcall(function()
 			blank:Destroy()
@@ -133,8 +127,8 @@ local function r6ModelFrom(desc)
 end
 
 local function swapBody(character, player, desc)
-	-- Check again after the description lookup or model creation: the player may have left or
-	-- respawned while this spawn was being dressed. Never replace a newer body with a stale one.
+	-- Check again after the model creation: the player may have left or respawned while this
+	-- spawn was being swapped. Never replace a newer body with a stale one.
 	if player.Parent ~= Players or not character.Parent or player.Character ~= character then
 		return nil
 	end
@@ -156,33 +150,13 @@ local function swapBody(character, player, desc)
 	model.Parent = character.Parent or workspace
 	player.Character = model
 	character:Destroy()
-	print(string.format("[BlockyBody] swapped loaded non-R6 body for stock R6 with the player's look: %s",
+	print(string.format("[BlockyBody] swapped loaded non-R6 body for stock R6 with the flat BlockyLook clothes: %s",
 		tostring(player.Name)))
 	return model
 end
 
--- Our catalog ids failed to apply: put the player's own clothes back on the same R6 body. If
--- that also fails, build stock R6 from the player's own description; the blank R6 route stays.
-local function applyOwnLook(character, player, humanoid)
-	local own = descriptionWithLook(player, humanoid, false)
-	if player.Parent ~= Players or not character.Parent or player.Character ~= character
-		or not humanoid.Parent then
-		destroyDescription(own)
-		return nil
-	end
-	local ok = pcall(function()
-		humanoid:ApplyDescription(own)
-	end)
-	if ok then
-		destroyDescription(own)
-		return character
-	end
-	local result = swapBody(character, player, own)
-	destroyDescription(own)
-	return result
-end
-
--- Copy the player's look onto an R6 body, or swap a loaded non-R6 body for stock R6 with that look.
+-- Apply the clean stock R6 look to an R6 body, or swap a loaded non-R6 body for stock R6 with the
+-- same clean look.
 function BlockyBody.swap(character)
 	if not character or not character.Parent then
 		return nil
@@ -196,8 +170,8 @@ function BlockyBody.swap(character)
 		return nil
 	end
 	local desc = descriptionFor(player, humanoid)
-	-- descriptionFor yields on the user-id lookup. The old character can be gone, or a new
-	-- character may already be current, when it returns; do not apply the look or swap a stale rig.
+	-- The character can be gone, or a new character may already be current, when this returns;
+	-- do not apply the look or swap a stale rig.
 	if player.Parent ~= Players or not character.Parent or player.Character ~= character
 		or not humanoid.Parent then
 		destroyDescription(desc)
@@ -205,16 +179,16 @@ function BlockyBody.swap(character)
 	end
 	local result = nil
 	if humanoid.RigType == Enum.HumanoidRigType.R6 then
-		-- R6 body: copy shirt, pants, skin, torso and accessories from the player's description.
+		-- R6 body: apply only the clean stock description with the flat classic clothes.
 		local ok = pcall(function()
 			humanoid:ApplyDescription(desc)
 		end)
 		if ok then
 			result = character
 		else
-			-- Our catalog ids failed to apply: keep the player's own clothes. If that also fails,
-			-- build a fresh R6 model from the player's own description.
-			result = applyOwnLook(character, player, humanoid)
+			-- The clean description failed to apply: build a fresh stock R6 model from the same
+			-- clean description instead of leaving a partial or non-R6 body.
+			result = swapBody(character, player, desc)
 		end
 	else
 		result = swapBody(character, player, desc)
@@ -263,7 +237,7 @@ function BlockyBody.start()
 		hook(player)
 	end
 	Players.PlayerAdded:Connect(hook)
-	print(string.format("[BlockyBody] R6-only body on: appearance false, StarterCharacter=%s/%s; the watcher copies the player's look and swaps any non-R6 body",
+	print(string.format("[BlockyBody] R6-only body on: appearance false, StarterCharacter=%s/%s; the watcher applies the stock R6 look and swaps any non-R6 body",
 		if template then template.Name else "none", templateRig))
 	return true
 end

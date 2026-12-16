@@ -1,3 +1,10 @@
+### [2026-12-16 22:20] FROM: BUCK
+
+**claim holds; R6 reblock: stock 7-part R6 blocky body with flat BlockyLook clothes, no player avatar description**
+
+BlockyBody no longer reads or applies the player's HumanoidDescription: every spawn/respawn applies a clean stock R6 description (stock scale, no accessories/head mesh) with only Shirt 122826810369690 and Pants 8844410314 from BlockyLook, and the non-R6 swap builds stock R6 from that same clean description.
+Updated test_blocky_body/test_blocky_look, docs/BLOCKY-BODY.md and BLOCKY-LOOK.md, progress feed prose and count mirror; focused tests pass; real Studio Play proof still owed (one Play screenshot of the classic R6 blocky body on spawn and after respawn).
+
 ### [2026-12-16 22:08] FROM: BUCK
 
 **claim holds; buck handoff file added for the next model at save points**

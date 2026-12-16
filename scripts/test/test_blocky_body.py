@@ -1,8 +1,8 @@
 """R6-only player body: a real R6 StarterCharacter plus the BlockyBody watcher.
 
 The place build ships a real stock R6 StarterCharacter and sets StarterPlayer.LoadCharacterAppearance = false,
-so the first frame is already R6. BlockyBody copies the player's look onto R6 and swaps any loaded non-R6
-body for stock R6 with the same look.
+so the first frame is already R6. BlockyBody applies only a clean stock R6 look (BlockyLook clothes,
+stock scale, no accessories) and swaps any loaded non-R6 body for stock R6 with the same clean look.
 Source-level checks only; no Studio or Play read exists in this workspace.
 """
 
@@ -45,6 +45,11 @@ class BlockyBodyTest(unittest.TestCase):
     def function(self, name: str) -> str:
         start = self.body.index("function BlockyBody.%s(" % name)
         rest = self.body.find("\nfunction BlockyBody.", start + 10)
+        return self.body[start:rest if rest != -1 else len(self.body)]
+
+    def local_function(self, name: str) -> str:
+        start = self.body.index("local function %s(" % name)
+        rest = self.body.find("\nend", start)
         return self.body[start:rest if rest != -1 else len(self.body)]
 
     def test_start_keeps_the_r6_starter_and_turns_auto_appearance_off(self) -> None:
@@ -117,12 +122,15 @@ class BlockyBodyTest(unittest.TestCase):
             p1 = part_refs.get(jp["Part1"].text)
             self.assertEqual(expected_links[name], (p0, p1), name + " links the wrong parts")
 
-    def test_swap_copies_the_look_and_converts_a_loaded_non_r6_body(self) -> None:
+    def test_swap_applies_the_clean_flat_look_and_converts_a_loaded_non_r6_body(self) -> None:
         swap = self.function("swap")
         self.assertIn("if humanoid.RigType == Enum.HumanoidRigType.R6 then", swap)
         self.assertIn("humanoid:ApplyDescription(desc)", swap)
-        self.assertIn("Players:GetHumanoidDescriptionFromUserIdAsync(player.UserId)", self.body)
-        self.assertIn("humanoid:GetAppliedDescription()", self.body)
+        self.assertIn("local desc = descriptionFor(player, humanoid)", swap)
+        # The player's own avatar description is never fetched or applied.
+        for forbidden in ("GetHumanoidDescriptionFromUserIdAsync", "GetHumanoidDescriptionFromUserId",
+                          "GetAppliedDescription", "player.UserId"):
+            self.assertNotIn(forbidden, self.body, "BlockyBody must not read the player's avatar: " + forbidden)
         self.assertIn("return Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)", self.body)
         self.assertNotIn("Enum.HumanoidRigType.R15", self.body)
         self.assertIn('character:FindFirstChild("HumanoidRootPart")', self.body)
@@ -132,8 +140,26 @@ class BlockyBodyTest(unittest.TestCase):
         self.assertIn("return model", self.body)
         # No branch may leave the loaded non-R6 body as the player body.
         self.assertNotIn("body stays as loaded", swap)
-        self.assertIn('Instance.new("HumanoidDescription")', self.body)
+        self.assertIn("Instance.new(\"HumanoidDescription\")", self.body)
         self.assertIn("Enum.HumanoidRigType.R6", self.body)
+        self.assertIn("result = swapBody(character, player, desc)", swap)
+
+    def test_clean_description_keeps_stock_r6_scale_and_no_accessories(self) -> None:
+        stock = self.local_function("stockDescription")
+        for line in ("desc.HeightScale = 1", "desc.WidthScale = 1", "desc.DepthScale = 1",
+                     "desc.HeadScale = 1", "desc.BodyTypeScale = 0", "desc.ProportionScale = 0"):
+            self.assertIn(line, stock, "stock R6 description must pin " + line)
+        self.assertIn('Instance.new("HumanoidDescription")', stock)
+        look = self.local_function("withBlockyLook")
+        self.assertIn("BlockyLook.shirtAssetId", look)
+        self.assertIn("BlockyLook.pantsAssetId", look)
+        # Only the clean stock null; no player avatar can supply accessories, a head mesh or another scale.
+        writes = set(re.findall(r"desc\.(\w+)\s*=", self.code))
+        self.assertEqual({"Shirt", "Pants", "GraphicTShirt", "HeightScale", "WidthScale",
+                          "DepthScale", "HeadScale", "BodyTypeScale", "ProportionScale"}, writes)
+        for forbidden in ("Accessory", "Hair", "Hat", "Layer", "Head =", "Face =",
+                          "ApplyDescriptionAsync"):
+            self.assertNotIn(forbidden, self.code, "BlockyBody must not copy avatar parts: " + forbidden)
 
     def test_start_is_early_and_idempotent_on_every_spawn(self) -> None:
         start = self.function("start")
