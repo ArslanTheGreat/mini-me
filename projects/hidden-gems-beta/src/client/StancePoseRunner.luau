@@ -113,10 +113,12 @@ local function applyPose(entry, key, row)
 		joints.root.Transform = CFrame.identity
 		entry.wrote.root = true
 	end
-	if joints.neck and (row.neckPitch ~= 0 or entry.wrote.neck) then
-		joints.neck.C0 = pivotRotate(joints.neck, base.neck, math.rad(row.neckPitch))
+	if joints.neck and base.neck then
+		-- Every stance pins the neck; prone has neckPitch 0 and must still stop the Animator head nod.
+		local neckPitch = if row.neckPitch ~= 0 then math.rad(row.neckPitch) else 0
+		joints.neck.C0 = pivotRotate(joints.neck, base.neck, neckPitch)
 		joints.neck.Transform = CFrame.identity
-		entry.wrote.neck = row.neckPitch ~= 0
+		entry.wrote.neck = true
 	end
 	for _, side in ipairs({ "leftHip", "rightHip" }) do
 		local joint = joints[side]

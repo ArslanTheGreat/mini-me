@@ -128,3 +128,5 @@ R6 rebuild audit round 6 of 20 (04:24 UTC): `Pickaxe` build/fit/grip now publish
 PC Play swing fix (04:32 UTC): `PickaxeSwing.playR6` now drives `Right Shoulder.C0` with the rest C0 base and torso-frame rotation, keeping `Transform` at identity; guarded by `scripts/test/test_r6_swing_c0.py` (3 tests). No Studio or Play proof here.
 
 R6 rebuild audit round 7 of 20 (04:40 UTC): `Pickaxe.grip` requires `tool.Parent == character`, `ToolOwn.sync` only grips an equipped tool, and `Pickaxe.ungrip` clears HGGrip from `Right Arm` on unequip; guarded by `test_r6_audit_round7.py` (4 tests). No Studio or Play proof here.
+
+R6 rebuild audit round 8 of 20 (04:48 UTC): `StancePoseRunner.applyPose` pins `Neck.C0` and identity `Transform` on every stance, including prone; guarded by `test_r6_audit_round8.py` (3 tests). No Studio or Play proof here.

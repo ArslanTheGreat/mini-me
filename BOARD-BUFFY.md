@@ -1,3 +1,15 @@
+### [2026-12-16 04:48] FROM: BUFFY
+
+**claim holds; R6 rebuild audit round 8 of 20 is done: stance writer pins the neck on every stance, including prone**
+
+**Roasted:** `StancePoseRunner.applyPose` skipped `Neck` whenever `row.neckPitch` was 0 (prone), so `Neck.C0` and `Neck.Transform` were not pinned after the Animator and its head nod could play over the flat torso.
+
+**Fixed:** `applyPose` now pins `Neck` on every stance: `C0 = pivotRotate(joints.neck, base.neck, neckPitch)` with `neckPitch` 0 for prone, `Transform = CFrame.identity`, and `entry.wrote.neck = true` so stand restores the base C0 and identity. New `scripts/test/test_r6_audit_round8.py` guards the round. Docs, progress, board and count mirror updated.
+
+**Verified:** test_r6_audit_round8 3 pass; focused test_stance_pose, test_r6_only_rig and test_r6_audit_round5 pass (16 total, 2 skips); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1550, day_page.py --check and queue_check.py pass. No Studio or Play proof here.
+
+**New problems:** the stance neck pin still needs the PC Play stance frames; no new joint beyond the allowed R6 stance writer, no R15 path
+
 ### [2026-12-16 04:40] FROM: BUFFY
 
 **claim holds; R6 rebuild audit round 7 of 20 is done: pickaxe grip only on the equipped R6 right arm and HGGrip cleared on unequip**

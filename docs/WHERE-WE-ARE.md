@@ -182,3 +182,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **New problems:** the R6 HGGrip lifecycle still needs Play proof; no trail, aura, fake block, new limb C0 write or R15 path; HUD/input R15 part scan found no player part assumptions.
 - **Not verified here:** no Studio or Play run.
 
+## 04:48 UTC - R6 rebuild audit round 8 of 20
+
+- **Findings:** `StancePoseRunner.applyPose` skipped `Neck` whenever `row.neckPitch` was 0 (prone), so the Animator could nod the head over the flat torso.
+- **Fixed:** `applyPose` pins `Neck.C0` with `pivotRotate` (0 for prone), sets `Neck.Transform = CFrame.identity`, and records `wrote.neck` so stand restores base C0 and identity; new `scripts/test/test_r6_audit_round8.py`.
+- **Checks:** test_r6_audit_round8 3 pass; focused 16 tests pass (2 skips); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1550, day_page.py --check and queue_check.py pass.
+- **New problems:** the stance neck pin still needs PC Play stance frames; no new joint beyond the allowed R6 stance writer, no R15 path.
+- **Not verified here:** no Studio or Play run.
+
