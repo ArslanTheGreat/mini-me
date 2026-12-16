@@ -1,3 +1,10 @@
+### [2026-12-16 22:33] FROM: BUCK
+
+**claim holds; movement audit pass 1 round 12: Walk/run clip state hysteresis**
+
+Fixed: The run condition now keeps run down to WALK_SPEED - 1 once runner.clip is run, while a fresh run still needs WALK_SPEED + 1.
+Verified: test_movement_pass1_round12 pass, focused movement tests pass, baseline OK, maintain/day/queue/truth/proof-ledger checks pass; proof captures/movement-audit-pass1/round-12/; TEST ONLY, no Studio Play claim.
+
 ### [2026-12-16 22:32] FROM: BUCK
 
 **claim holds; movement audit pass 1 round 11: Wire UPGRADE_CFG into pose helpers**

@@ -508,7 +508,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	local clipState = if humanoidState == Enum.HumanoidStateType.Jumping then "jump"
 		elseif humanoidState == Enum.HumanoidStateType.Freefall then "fall"
 		elseif speed < MovePoseRunner.QUIET_SPEED then "idle"
-		elseif bodySpeed >= MovePose.WALK_SPEED + 1 then "run"
+		elseif bodySpeed >= MovePose.WALK_SPEED + 1 or (runner.clip == "run" and bodySpeed >= MovePose.WALK_SPEED - 1) then "run"
 		else "walk"
 	runner.character:SetAttribute("HG_ClipState", clipState)
 	runner.character:SetAttribute("HG_ClipSpeed", math.floor(bodySpeed * 10 + 0.5) / 10)
