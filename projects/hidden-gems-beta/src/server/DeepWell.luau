@@ -489,10 +489,15 @@ end
 function DeepWell.pulse()
 	local portal = workspace:FindFirstChild("DeepWellPortal")
 	if not portal then return end
-	local step = portal:FindFirstChild("Portal step")
-	local face = step and step:FindFirstChild("Face")
-	local ring = portal:FindFirstChild("Ring")
-	local light = portal:FindFirstChild("Well light")
+	local face = portal:FindFirstChild("Portal face")
+	local beam = portal:FindFirstChild("Portal beam")
+	local light = face and face:FindFirstChild("PortalGlow")
+	local rings = {}
+	for _, child in ipairs(portal:GetChildren()) do
+		if child.Name == "Ring stone" and child:IsA("BasePart") then
+			table.insert(rings, child)
+		end
+	end
 	local function bump(part, from, to)
 		if part and part:IsA("BasePart") then
 			part:SetAttribute("PulseFrom", from)
@@ -500,16 +505,23 @@ function DeepWell.pulse()
 		end
 	end
 	bump(face, 1, 1.6)
-	if light and light:IsA("PointLight") then
-		local was = light.Brightness
-		light.Brightness = was + 2.5
+	if beam and beam:IsA("BasePart") then
+		bump(beam, 0.86, 0.7)
+	end
+	local function bumpLight(parent, add: number)
+		local item = parent and parent:FindFirstChildOfClass("PointLight")
+		if not item then return end
+		local was = item.Brightness
+		item.Brightness = was + add
 		task.delay(1.4, function()
-			if light.Parent then
-				light.Brightness = was
+			if item.Parent then
+				item.Brightness = was
 			end
 		end)
 	end
-	if ring and ring:IsA("BasePart") then
+	bumpLight(face, 2.5)
+	bumpLight(beam, 1.4)
+	for _, ring in ipairs(rings) do
 		local was = ring.Color
 		ring.Color = Color3.fromRGB(255, 236, 200)
 		task.delay(0.7, function()
