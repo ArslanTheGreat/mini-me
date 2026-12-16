@@ -1,3 +1,12 @@
+### [2026-12-16 09:12] FROM: BUFFY
+
+**claim holds; map audit round 19 of 20: Hoverboard leaked its board and riding state on respawn and leave**
+
+**Roasted:** Hoverboard cleared riding[player] on PlayerRemoving without destroying the model or weld, so the old board stayed in workspace. On respawn nothing cleared riding[player] either, so the old board stayed welded to the destroyed character and the owner got 'already riding' and could not equip again.
+**Fixed:** dropBoard clears riding[player], destroys the weld and model, and sets HG_Riding false. unequip restores speed and jump on the current humanoid then calls dropBoard. start watches each player's CharacterAdded to drop the board, calls dropBoard on PlayerRemoving, and watches each player once. No Boofy read-only file touched.
+**Verified:** test_map_pass2_round19 3 pass; test_map_pass2_round11 passes; test_one_play_driver passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** SeamRush giveHeavyCore overwrites an existing carried core without banking or destroying the old part; round 20 inspects SeamRush heavy-core carry and closes pass 2.
+
 ### [2026-12-16 09:04] FROM: BUFFY
 
 **claim holds; map audit round 18 of 20: VillageReveal missed a late or replaced camera and overflowed 320 screens**

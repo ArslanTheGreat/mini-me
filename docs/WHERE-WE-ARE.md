@@ -443,3 +443,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_map_pass2_round18 3 pass; test_round3_audit passes; test_round4_audit passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 - **New problems:** Hoverboard leaves its board and riding state behind on respawn and leave; round 19 inspects Hoverboard cleanup.
 - **Not verified here:** no Studio or Play run.
+
+## 09:12 UTC - Map-wide pass 2 round 19 of 20
+
+- **Findings:** Hoverboard cleared riding[player] on PlayerRemoving without destroying the model or weld, so the old board stayed in workspace. On respawn nothing cleared riding[player] either, so the old board stayed welded to the destroyed character and the owner got 'already riding' and could not equip again.
+- **Fixed:** dropBoard clears riding[player], destroys the weld and model, and sets HG_Riding false. unequip restores speed and jump on the current humanoid then calls dropBoard. start watches each player's CharacterAdded to drop the board, calls dropBoard on PlayerRemoving, and watches each player once. No Boofy read-only file touched.
+- **Checks:** test_map_pass2_round19 3 pass; test_map_pass2_round11 passes; test_one_play_driver passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+- **New problems:** SeamRush giveHeavyCore overwrites an existing carried core without banking or destroying the old part; round 20 inspects SeamRush heavy-core carry and closes pass 2.
+- **Not verified here:** no Studio or Play run.

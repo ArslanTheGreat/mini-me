@@ -84,6 +84,21 @@ function Board.has(player)
 	return Board.isOwner(player)
 end
 
+local function dropBoard(player)
+	local r = riding[player]
+	if not r then
+		return
+	end
+	riding[player] = nil
+	if r.weld then
+		r.weld:Destroy()
+	end
+	if r.model then
+		r.model:Destroy()
+	end
+	player:SetAttribute("HG_Riding", false)
+end
+
 function Board.equip(player)
 	if not Board.isOwner(player) then
 		return false, "not yours"
@@ -129,10 +144,7 @@ function Board.unequip(player)
 		hum.UseJumpPower = r.useJumpPower
 		hum.JumpPower = r.jumpPower
 	end
-	r.weld:Destroy()
-	r.model:Destroy()
-	riding[player] = nil
-	player:SetAttribute("HG_Riding", false)
+	dropBoard(player)
 	print("[Board] dismounted")
 	return true, "dismounted"
 end
@@ -159,9 +171,17 @@ function Board.start()
 			player:SetAttribute("HG_Riding", riding[player] ~= nil)
 		end
 	end)
+	local watched = {}
 	local function apply(player)
+		dropBoard(player)
 		player:SetAttribute("HG_HasBoard", Board.isOwner(player))
 		player:SetAttribute("HG_Riding", false)
+		if not watched[player] then
+			watched[player] = true
+			player.CharacterAdded:Connect(function()
+				dropBoard(player)
+			end)
+		end
 		print(string.format("[Board] %s hasBoard=%s", player.Name, tostring(Board.isOwner(player))))
 	end
 	for _, player in ipairs(Players:GetPlayers()) do
@@ -169,9 +189,8 @@ function Board.start()
 	end
 	Players.PlayerAdded:Connect(apply)
 	Players.PlayerRemoving:Connect(function(player)
-		if riding[player] then
-			riding[player] = nil
-		end
+		watched[player] = nil
+		dropBoard(player)
 	end)
 end
 
