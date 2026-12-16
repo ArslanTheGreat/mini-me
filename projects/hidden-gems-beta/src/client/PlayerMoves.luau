@@ -793,6 +793,16 @@ local function resetSpawn()
 	end
 end
 player.CharacterAdded:Connect(function(character)
+	-- Clear the stance immediately on the new body. Waiting for the 0.6 s spawn settle left
+	-- HG_Stance = "crouch" or "prone" from the old life, so StancePoseRunner could pose the
+	-- fresh R6 rig crouched before resetSpawn ran.
+	requestStance("stand")
+	player:SetAttribute("HG_Stance", "stand")
+	player:SetAttribute("HG_Climb", false)
+	if character then
+		character:SetAttribute("HG_Stance", "stand")
+		character:SetAttribute("HG_Climb", false)
+	end
 	Parkour.clear(parkour)
 	parkourClimb = nil
 	parkourVault = nil

@@ -117,3 +117,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
   here still has pre-existing unrelated reds (missing DejaVu fonts for `test_card_render`, stale
   proof hashes, crater guard, clip-spec, module contract, read-only `HudButtons` 11 px).
 - **Not verified here:** no Studio and no Play run. The PC chat does the frame-by-frame Play check.
+
+## 03:37 UTC - R6 rebuild audit round 1 of 20
+
+- **Findings:** BlockyBody could apply the look or swap a stale character after the yielding user-description lookup; MoveFeel called the removed MovePose.bind and MovePose.baseC0 on every bind; PlayerMoves left the old HG_Stance crouch or prone on the new body for 0.6 s after respawn.
+- **Fixed:** BlockyBody.swap and swapBody now check player.Parent, character.Parent and player.Character before and after the yielding lookup and model build, destroy a stale description or model and never replace a newer body; MoveFeel finds the R6 Left Shoulder and Right Shoulder Motor6D joints directly and captures their C0 bases with no R15 or MovePose.bind path; PlayerMoves clears HG_Stance to stand and HG_Climb to false at the top of CharacterAdded before the 0.6 s settle
+- **Checks:** test_r6_audit_round1 3 pass; focused test_blocky_body, test_move_pose, test_move_pose_runner, test_movement_upgrade, test_c_stance_key, test_stance_pose, test_pickaxe_grip_swing and test_baseline pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1521, day_page.py --check and queue_check.py pass
+- **New problems:** MoveFeel still has its existing sprint shoulder C0 write; the PC Play proof must confirm sprint arms and the respawn stance; round 2 audits MovePoseRunner, StancePoseRunner and FootIK
+- **Not verified here:** no Studio or Play run; rounds 4 to 20 wait for the PC Play proof.

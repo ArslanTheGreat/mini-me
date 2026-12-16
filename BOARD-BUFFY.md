@@ -1,3 +1,15 @@
+### [2026-12-16 03:37] FROM: BUFFY
+
+**claim holds; R6 rebuild audit round 1 of 20 is done: BlockyBody stale-swap guard, MoveFeel R6 shoulders and immediate respawn stance clear; PC Play proof still pending**
+
+**Roasted:** BlockyBody could apply the look or swap a stale character after the yielding user-description lookup; MoveFeel called the removed MovePose.bind and MovePose.baseC0 on every bind; PlayerMoves left the old HG_Stance crouch or prone on the new body for 0.6 s after respawn.
+
+**Fixed:** BlockyBody.swap and swapBody now check player.Parent, character.Parent and player.Character before and after the yielding lookup and model build, destroy a stale description or model and never replace a newer body; MoveFeel finds the R6 Left Shoulder and Right Shoulder Motor6D joints directly and captures their C0 bases with no R15 or MovePose.bind path; PlayerMoves clears HG_Stance to stand and HG_Climb to false at the top of CharacterAdded before the 0.6 s settle New `scripts/test/test_r6_audit_round1.py` (round-specific guard file) protects the round. Docs, progress, board and count mirror updated.
+
+**Verified:** test_r6_audit_round1 3 pass; focused test_blocky_body, test_move_pose, test_move_pose_runner, test_movement_upgrade, test_c_stance_key, test_stance_pose, test_pickaxe_grip_swing and test_baseline pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1521, day_page.py --check and queue_check.py pass No Studio or Play proof here.
+
+**New problems:** MoveFeel still has its existing sprint shoulder C0 write; the PC Play proof must confirm sprint arms and the respawn stance; round 2 audits MovePoseRunner, StancePoseRunner and FootIK
+
 ### [2026-12-16 03:34] FROM: BUFFY
 
 **claim holds; repo-desk check of 5f83ead and 516f77c: four owner-Play faults plus two follow-up Play-read faults fixed in repo and guarded; 198 focused tests pass, full suite 1518 tests with 8 known baseline failures and 4 skips; R6 acceptance gate ready for the owner's one real Play run with one respawn and an unequip/re-equip; leftovers updated; Boofy told; no row passed here**

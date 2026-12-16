@@ -258,7 +258,7 @@ this file does not copy them. This side does not edit `src`: the build side owns
 
 ## NOW
 
-No repo-desk job is in progress after the `516f77c` follow-up closed on 2026-12-16 03:34 UTC. The next item waits on the owner and PC chat Play run of the 10-row R6 acceptance gate.
+R6 rebuild audit rounds 1 to 3 are in progress at 03:37 UTC (round 1 recorded in `docs/R6-REBUILD-AUDIT-20.md`). Rounds 4 to 20 wait for the PC chat's Play proof of the R6 rebuild. No Boofy read-only files touched.
 
 ## NEXT
 

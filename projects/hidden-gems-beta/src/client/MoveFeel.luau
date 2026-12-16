@@ -94,6 +94,22 @@ local function clipPitch(joint, sign)
 	return sign * math.deg(z)
 end
 
+-- R6 shoulders only: the stock Motor6D joints under the Torso. There is no R15 or MovePose
+-- joint binder here; the old MovePose.bind call was removed with the limb-write seam.
+local function r6Shoulders(character)
+	local left, right = nil, nil
+	for _, item in ipairs(character:GetDescendants()) do
+		if item:IsA("Motor6D") then
+			if item.Name == "Left Shoulder" then
+				left = item
+			elseif item.Name == "Right Shoulder" then
+				right = item
+			end
+		end
+	end
+	return left, right
+end
+
 local function publishArms(character, weight, clipLeft, clipRight, extraLeft, extraRight)
 	if not character then
 		return
@@ -124,13 +140,12 @@ local function armFrame(dt)
 	end
 	if armState.character ~= character then
 		forgetCharacter()
-		local joints = MovePose.bind(character)
+		local left, right = r6Shoulders(character)
 		armState.character = character
-		armState.left = joints.shoulderLeft
-		armState.right = joints.shoulderRight
-		local baseMap = MovePose.baseC0
-		armState.baseLeft = armState.left and ((baseMap and baseMap[armState.left]) or armState.left.C0) or nil
-		armState.baseRight = armState.right and armState.right.C0 or nil
+		armState.left = left
+		armState.right = right
+		armState.baseLeft = if left then left.C0 else nil
+		armState.baseRight = if right then right.C0 else nil
 	end
 	if not armState.left or not armState.right or not armState.baseLeft or not armState.baseRight then
 		return

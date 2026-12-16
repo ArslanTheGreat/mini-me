@@ -79,9 +79,18 @@ local function r6ModelFrom(desc)
 end
 
 local function swapBody(character, player, desc)
+	-- Check again after the description lookup or model creation: the player may have left or
+	-- respawned while this spawn was being dressed. Never replace a newer body with a stale one.
+	if player.Parent ~= Players or not character.Parent or player.Character ~= character then
+		return nil
+	end
 	local model = r6ModelFrom(desc)
 	if not model then
 		warn("[BlockyBody] R6 swap failed for " .. tostring(player.Name))
+		return nil
+	end
+	if player.Parent ~= Players or not character.Parent or player.Character ~= character then
+		model:Destroy()
 		return nil
 	end
 	local oldRoot = character:FindFirstChild("HumanoidRootPart")
@@ -112,6 +121,13 @@ function BlockyBody.swap(character)
 		return nil
 	end
 	local desc = descriptionFor(player, humanoid)
+	-- descriptionFor yields on the user-id lookup. The old character can be gone, or a new
+	-- character may already be current, when it returns; do not apply the look or swap a stale rig.
+	if player.Parent ~= Players or not character.Parent or player.Character ~= character
+		or not humanoid.Parent then
+		destroyDescription(desc)
+		return nil
+	end
 	local result = nil
 	if humanoid.RigType == Enum.HumanoidRigType.R6 then
 		-- R6 body: copy shirt, pants, skin, torso and accessories from the player's description.
