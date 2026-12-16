@@ -1,30 +1,31 @@
 {
   "round": 2,
   "name": "First-minute critical path",
-  "status": "BLOCKED (walked route with normal scripts active not proven; fixes and save done)",
+  "status": "DONE",
   "place_id": 102583151469622,
-  "place_version_start": 725,
-  "place_version_saved": 746,
+  "place_version_start": 746,
+  "place_version_saved": 750,
   "save_ack": {
     "location": "TeamCreate",
     "status": "Saved",
-    "version": 746,
+    "version": 750,
     "message": "Saved to Roblox."
   },
-  "save_note": "First save_place attempt returned Failed transiently; immediate retry saved version 746. No publish.",
+  "save_note": "Saved once via save_place from Studio Edit after live WorldMotionClient source read-back matched the fixed repo file (9305 bytes); version 750 (from v746, Team Create may have intermediate auto-save versions). No publish.",
   "published": false,
   "published_version": 681,
-  "repo_base": "c8232ac (origin/main at push)",
+  "repo_base": "485307a (origin/main lock commit; fix and proof text in the next origin commit)",
   "lock": {
     "holder": "PARTNER (Buffy)",
-    "since": "2026-12-16 09:36 UTC",
+    "since": "2026-12-16 11:25 UTC",
     "released": true
   },
   "fixes": [
     "ServerGuard.start early in UltimateBoot with idempotent started guard",
     "ServerGuard HG_SpawnFloor plate matches 16 x 16 SpawnLocation footprint",
     "BlockyBody restores Left/Right Leg CanCollide and CanQuery after ApplyDescription",
-    "ServerGuard watches first 10 s and restores leg colliders if cleared after dress"
+    "ServerGuard watches first 10 s and restores leg colliders if cleared after dress",
+    "client/WorldMotionClient.luau addPart: skip Head parts whose parent Model has a Humanoid, so the player and NPC rigs are not collected as 'cast' moving parts; non-Humanoid Head models still nod"
   ],
   "real_play_proof": {
     "captures": [
@@ -289,23 +290,62 @@
     }
   },
   "walk": {
-    "normal_scripts_active": "stalled/reverted after 0.09 to 2.8 studs in scripted Humanoid:Move; not claimed as walked route",
-    "all_client_local_scripts_disabled": {
-      "from": [
-        3998.49,
-        5.02,
-        808.73
+    "mode": "saved v750 fresh Play, 49/49 runtime LocalScripts enabled, WorldMotionClient guard present",
+    "start": [
+      3999.36328125,
+      5.013221263885498,
+      815.5310668945312
+    ],
+    "end": [
+      4001.6669921875,
+      5.028924942016602,
+      814.3403930664062
+    ],
+    "rock_center": [
+      4006,
+      4,
+      812
+    ],
+    "stop_point": [
+      4001.93896484375,
+      4,
+      814.16064453125
+    ],
+    "server_end": [
+      4001.6640625,
+      5.03125,
+      814.34375
+    ],
+    "server_rig": "R6",
+    "server_hp": 100,
+    "studs_flat": 2.5932196683927438,
+    "studs_path": 3.552756190299988,
+    "max_displacement": 3.1587917804718018,
+    "seconds_reach": 0.458366599996225,
+    "flat_to_rock_after": 4.9246722133019665,
+    "backward_snaps": 0,
+    "reached": true,
+    "end_WalkSpeed": 18,
+    "end_Anchored": false,
+    "end_AutoRotate": false,
+    "end_state": "Running",
+    "initial_fields": {
+      "WalkSpeed": 18,
+      "MoveDirection": [
+        0,
+        0,
+        0
       ],
-      "to": [
-        3998.36,
-        3.8,
-        828.0
-      ],
-      "studs": 19.3,
-      "seconds": 2.0,
-      "walkspeed": 18,
-      "disabled_local_scripts": 91
-    }
+      "Anchored": false,
+      "AutoRotate": false,
+      "seated": false,
+      "PlatformStand": false,
+      "state": "Running",
+      "tool": "Wood Pickaxe",
+      "grip": true,
+      "handle": true
+    },
+    "note": "Studio-only HG_Test* probe blocks were set CanCollide false in Play only (not saved), as in the earlier play proof; normal gameplay LocalScripts all remained enabled."
   },
   "findings_fine": {
     "legacy_handle_prompts": "Enabled=false by design (TravelDoors hides Handle_legacy; Rift prompt Enabled=true)",
@@ -319,7 +359,250 @@
       "round-02-f01.png (353077 bytes)",
       "round-02-f02.png (304048 bytes)",
       "round-02-f03.png (355928 bytes)",
+      "round-02-f04-saved-walk.png (375451 bytes)",
       "probe frames round-02-probe-*.png"
     ]
-  }
+  },
+  "stall_measurement_v746": {
+    "before_move": {
+      "WalkSpeed": 18,
+      "MoveDirection": [
+        0,
+        0,
+        0
+      ],
+      "root_Anchored": false,
+      "AssemblyLinearVelocity": [
+        0,
+        0,
+        0
+      ],
+      "AutoRotate_client": false,
+      "seated": false,
+      "PlatformStand": false,
+      "state": "Running",
+      "tool": "Wood Pickaxe",
+      "grip": true,
+      "handle": true,
+      "root_mass": 12.6,
+      "anchored_body_parts": [],
+      "joint_weld_entries": 11,
+      "PlayerModule_present": false
+    },
+    "move_once": {
+      "moved_studs_2s": 0.087,
+      "MoveDirection_end": [
+        0,
+        0,
+        0
+      ],
+      "WalkSpeed": 18,
+      "Anchored": false,
+      "velocity_end": [
+        0,
+        0,
+        0
+      ]
+    },
+    "move_every_RenderStepped_2s": {
+      "moved_studs_end": 2.034,
+      "MoveDirection_end": [
+        0.996,
+        0,
+        0.0928
+      ],
+      "velocity_range": "16-17",
+      "WalkSpeed": 18,
+      "Anchored": false,
+      "root_position_oscillation": "3996.3 to 3999.1, snapped back to spawn repeatedly"
+    },
+    "MoveTo": {
+      "moved_studs_2s": 0.031,
+      "MoveDirection_end": [
+        0,
+        0,
+        0
+      ],
+      "WalkSpeed": 18,
+      "Anchored": false,
+      "velocity_end": [
+        0,
+        0,
+        0
+      ]
+    },
+    "frame_trace": {
+      "frames": 28,
+      "seconds": 1.6,
+      "root_snap_target": [
+        3996.27,
+        5.01,
+        817.11
+      ],
+      "velocity_during_snap": "16-17 positive",
+      "MoveDirection": [
+        1,
+        0,
+        0.1
+      ]
+    },
+    "answer": "Not speed 0, not root anchored, not velocity zeroed. Root and Head were pinned to the spawn CFrame every 0.12 s by WorldMotionClient Head.CFrame write; one-shot Move/MoveTo cleared MoveDirection as the rig was dragged back, continuous Move kept velocity/MoveDirection but position snapped back."
+  },
+  "client_bisection": {
+    "pool_runtime_local_scripts": 44,
+    "all_off": {
+      "pin": "off",
+      "walk_studs": 7.67,
+      "snaps": 0
+    },
+    "steps": [
+      {
+        "disabled": "0-21",
+        "pin": "still pinned",
+        "culprit_in": "22-43"
+      },
+      {
+        "disabled": "22-32",
+        "pin": "still pinned",
+        "culprit_in": "33-43"
+      },
+      {
+        "disabled": "33-37",
+        "pin": "still pinned",
+        "culprit_in": "38-43"
+      },
+      {
+        "disabled": "38-40",
+        "pin": "off",
+        "afterB": [
+          3990.0,
+          6.04,
+          800.03
+        ],
+        "culprit_in": [
+          "WorldMotion",
+          "WorldMotionClient",
+          "OreTeamInput"
+        ]
+      }
+    ],
+    "confirm": {
+      "all_on": {
+        "root_flat_from_target": 18.16,
+        "head_flat_from_spawn": 0.02
+      },
+      "only_WorldMotionClient_off": {
+        "root_flat_from_target": 0.42,
+        "head_flat_from_spawn": 15.9
+      },
+      "culprit": "Players.Kura_YamixX.PlayerScripts.BetaClient.WorldMotionClient"
+    }
+  },
+  "root_cause": {
+    "file": "projects/hidden-gems-beta/src/client/WorldMotionClient.luau",
+    "collector": "addPart / collect: Head branch accepted any Model Head not matching creature words; player model Kura_YamixX matched",
+    "tick": "Heartbeat every TICK = 0.12 s: p.CFrame = m.base * CFrame.Angles(0, math.rad(s * 7 * m.amp), 0) with base = part.CFrame captured at collect (spawn)",
+    "mechanism": "Writing the player Head CFrame every 0.12 s dragged the R6 assembly back to spawn through Neck Motor6D/RootJoint; root position snapped, Head stayed at spawn (headFlat 0.02)",
+    "other_writers": "PlayerMoves root CFrame only in parkour climb/vault (inactive at rest: HG_Climb=false, HG_ParkourMode=ground); MovePoseRunner AlignOrientation only; no other client script writes root CFrame/Position/Anchored/WalkSpeed; server ServerGuard/BlockyBody do not write root per frame"
+  },
+  "clean_walk_v750": {
+    "mode": "saved v750 fresh Play, 49/49 runtime LocalScripts enabled, WorldMotionClient guard present",
+    "start": [
+      3999.36328125,
+      5.013221263885498,
+      815.5310668945312
+    ],
+    "end": [
+      4001.6669921875,
+      5.028924942016602,
+      814.3403930664062
+    ],
+    "rock_center": [
+      4006,
+      4,
+      812
+    ],
+    "stop_point": [
+      4001.93896484375,
+      4,
+      814.16064453125
+    ],
+    "server_end": [
+      4001.6640625,
+      5.03125,
+      814.34375
+    ],
+    "server_rig": "R6",
+    "server_hp": 100,
+    "studs_flat": 2.5932196683927438,
+    "studs_path": 3.552756190299988,
+    "max_displacement": 3.1587917804718018,
+    "seconds_reach": 0.458366599996225,
+    "flat_to_rock_after": 4.9246722133019665,
+    "backward_snaps": 0,
+    "reached": true,
+    "end_WalkSpeed": 18,
+    "end_Anchored": false,
+    "end_AutoRotate": false,
+    "end_state": "Running",
+    "initial_fields": {
+      "WalkSpeed": 18,
+      "MoveDirection": [
+        0,
+        0,
+        0
+      ],
+      "Anchored": false,
+      "AutoRotate": false,
+      "seated": false,
+      "PlatformStand": false,
+      "state": "Running",
+      "tool": "Wood Pickaxe",
+      "grip": true,
+      "handle": true
+    },
+    "note": "Studio-only HG_Test* probe blocks were set CanCollide false in Play only (not saved), as in the earlier play proof; normal gameplay LocalScripts all remained enabled."
+  },
+  "supporting_fixed_runs": [
+    {
+      "mode": "unsaved fixed Studio",
+      "start": [
+        3999.114,
+        5.016,
+        808.254
+      ],
+      "end": [
+        4002.07,
+        5.033,
+        809.864
+      ],
+      "studs_flat": 3.37,
+      "seconds_reach": 0.254,
+      "snaps": 0
+    },
+    {
+      "mode": "unsaved fixed Studio toward rock",
+      "start": [
+        3995.065,
+        5.011,
+        818.294
+      ],
+      "end": [
+        4004.486,
+        9.025,
+        813.355
+      ],
+      "studs_flat": 10.637,
+      "seconds_reach": 2.11,
+      "note": "normal parkour climb onto StarterRock top; end on ground"
+    }
+  ],
+  "new_problems": [
+    "Round 3 has NOT started.",
+    "Studio-only HG_TestWall/HG_TestBar/HG_TestPad/HG_TestSlab/HG_TestLedge remain; harness sets CanCollide false in Play only for the route proof, live servers do not create them.",
+    "Mine-mouth Pathfinding probe roof/dy=-19 shortcut noted; no production Pathfinding consumer.",
+    "Accept quest CoreGui bar not drawn in headless screen_capture stills though prompts are Enabled=true; legacy door Handle prompts disabled by design while Rift prompts true.",
+    "PlayerScripts has no PlayerModule in Studio Play; route harness uses scripted Humanoid:Move under all 49 normal runtime LocalScripts; no real WASD PlayerModule test was run.",
+    "Real PNG frames remain local on owner PC only (no binary commit bridge)."
+  ]
 }

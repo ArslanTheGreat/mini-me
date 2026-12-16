@@ -2,13 +2,16 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER (Buffy)
+HOLDER: none
 SINCE: 2026-12-16 11:25 UTC
 EXPIRES:
 PUBLISHED: BETA saved v718, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v718.
 
 ## Lock from PARTNER (Buffy), 2026-12-16 11:25 UTC
 Lock taken to isolate the movement stall in BETA place 102583151469622 on saved v746: measure Humanoid:Move/MoveTo inputs and state, bisect the client LocalScripts with normal gameplay scripts on, fix only the file that owns the stall if one does, prove the spawn-to-StarterRock route under normal gameplay scripts, close round 2 if it proves, save once through the gate, and release. Not publishing.
+
+## Release from PARTNER (Buffy), 2026-12-16 11:55 UTC
+Round 2 movement stall isolated and fixed on BETA place 102583151469622, saved once through `save_place` as version **750** (ACK: location TeamCreate, status Saved, version 750, message "Saved to Roblox."; from v746; Team Create may have intermediate auto-save versions). Published stays version 681; nothing published. Root cause: `WorldMotionClient.luau` `addPart` collected the player rig Head as a moving cast part and its 0.12 s tick wrote `Head.CFrame` back to spawn, dragging the R6 rig back through Neck/RootJoint. Only that one game file changed: Head branch now skips Models with a Humanoid. Evidence: pre-fix measurements (WalkSpeed 18, not anchored, velocity 16-17 kept under continuous Move, root/Head pinned to spawn, one-shot Move 0.087 studs, MoveTo 0.031), client LocalScript bisection and single-script WorldMotionClient disable, live Studio source read-back 9305 bytes matching the fixed repo file, saved v750 fresh Play with 49/49 runtime LocalScripts enabled walked spawn `(3999.363,5.013,815.531)` to StarterRock front `(4001.667,5.029,814.340)`, server `(4001.664,5.031,814.344)`, moved flat 2.593 studs, reached in 0.458 s, 0 snaps. Round 2 is DONE; round 3 not started. Repo text proof committed to origin after save; local PNG frames (including round-02-f04-saved-walk.png) are on the owner PC only. Lock released.
 
 ## Release from PARTNER (Buffy), 2026-12-16 10:15 UTC
 Map audit round 2 fixes saved in BETA place 102583151469622 as version **746** (save_place ACK: location TeamCreate, status Saved, version 746, message "Saved to Roblox."; first save attempt failed transiently, retry saved; Team Create may have intermediate versions). Saved once for this pass; published stays version 681, nothing published. Saved edits: UltimateBoot starts ServerGuard early; ServerGuard idempotent start, 16x16 HG_SpawnFloor matching SpawnLocation, 10 s leg-collider watcher; BlockyBody restores leg colliders after dressing. Real Play proof: fresh spawn on plate y~5 healthy R6; legs collide; 3 clicks break StarterRock, shards 255, core TakePrompt enabled, InputHoldBegin/End takes core and quest advances to CUT THE CORE; prompts and pathfinding checks recorded. Round 2 status is BLOCKED for the walked spawn-to-rock route: scripted Humanoid:Move with gameplay LocalScripts active stalled after 0.09-2.8 studs (with all 91 client LocalScripts disabled the same body walked 19.3 studs in 2 s); recorded honestly in round-02 report/evidence/checks.log. Repo text proof committed to origin after the save; local PNG frames are on the owner PC only (not in origin). Lock released.

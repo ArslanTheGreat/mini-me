@@ -121,6 +121,9 @@ local function addPart(d)
 		add(d, "fire", 1)
 		note(d.Position)
 	elseif (d.Name == "Head" or d.Name == "Head ") and d.Parent and d.Parent:IsA("Model")
+		-- Humanoid rigs own their parts. Writing Head.CFrame on a player or NPC rig pins the Head
+		-- to the CFrame saved at collect time and drags the whole character back to spawn.
+		and not d.Parent:FindFirstChildOfClass("Humanoid")
 		and not isCreatureModel(d.Parent) and want("cast", d.Position) then
 		add(d, "cast", 1)
 		note(d.Position)

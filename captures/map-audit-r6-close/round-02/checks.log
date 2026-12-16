@@ -14,3 +14,42 @@ Round 2 checks (BETA place 102583151469622, base d393dcf)
 - Gate checks on rebased origin main recorded below after running.
 - Gate on rebased base d393dcf: maintain.py --ack-source --tests 1770 exit 0; --write --tests 1770 exit 0 (mirrored 1770 tests); --check --tests 1770 exit 0 ("1770 tests; progress feed, docs and links are consistent"); day_page.py --check exit 0 ("DAY PAGE OK - every place row matches its newest SAVE ACK"); queue_check.py exit 0 (4 queues, QUEUE OK); tools/truth_check.py exit 0 (TRUTH OK, drift 0, place-only recorded 7).
 - Final origin gate on base c8232ac: maintain.py --ack-source/--write/--check --tests 1773 exit 0; day_page.py --check exit 0; queue_check.py exit 0; tools/truth_check.py exit 0.
+
+Round 2 follow-up: movement stall isolated, fixed in WorldMotionClient, saved v750, walked route proven (status DONE)
+- Focused tests on edit (real output):
+  ...
+  ----------------------------------------------------------------------
+  Ran 3 tests in 0.006s
+  
+  OK
+  ...
+  ----------------------------------------------------------------------
+  Ran 3 tests in 0.006s
+  
+  OK
+  sss
+  ----------------------------------------------------------------------
+  Ran 3 tests in 0.001s
+  
+  OK (skipped=3)
+- Save on Studio Edit after read-back match (real MCP response): {"content": [{"type": "text", "text": "Saved: Saved to Roblox."}, {"type": "text", "text": "{\"location\":\"TeamCreate\",\"status\":\"Saved\",\"version\":750,\"message\":\"Saved to Roblox.\"}"}], "isError": false}
+- Saved v750 fresh Play walk (real numbers): start=[3999.363, 5.013, 815.531] end=[4001.667, 5.029, 814.34] server_end=[4001.664, 5.031, 814.344] moved_flat=2.593 pathlen=3.553 reach_t=0.458 snaps=0 reached=True flat_to_rock=4.925 init={"md": [0, 0, 0], "ws": 18, "anch": false, "wmcGuard": true, "state": "Running", "ps": false, "scripts": {"enabled": 49, "total": 49}, "tools": [{"handle": true, "name": "Wood Pickaxe", "grip": true}], "ar": false, "seat": false, "vel": [-9.64218852459453e-05, -0.0004059078055433929, 0.00016756608965806663]}
+- Gate checks on local origin base 485307a + fix/docs (real output; all commands chained, exit 0):
+  sss
+  ----------------------------------------------------------------------
+  Ran 3 tests in 0.000s
+  
+  OK (skipped=3)
+  acknowledged source b1fbe55bbcca
+  maintain: 1773 tests; progress feed, docs and links are consistent
+  mirrored 1773 tests
+  maintain: 1773 tests; progress feed, docs and links are consistent
+  maintain: 1773 tests; progress feed, docs and links are consistent
+  DAY PAGE OK - every place row matches its newest SAVE ACK
+  queues: 4, all with DONE, NOW and NEXT, none idle
+  QUEUE OK
+  truth: 13 names on the place side, 142 scripts in the repo
+  drift: 0 name(s) the place has that the repo does not
+  place-only, recorded: 7
+  missing: 0 script(s) the repo has that the place list does not
+  TRUTH OK
