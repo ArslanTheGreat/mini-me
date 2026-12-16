@@ -13,6 +13,7 @@
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 1 round 6: Client next click respects equipped pickaxe Cooldown gap — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-06/`; test `scripts/test/test_pickaxe_pass1_round06.py`.
 - Pass 1 round 5: PickaxeSwing.playR6 refuses direct call without a pickaxe — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-05/`; test `scripts/test/test_pickaxe_pass1_round05.py`.
 - Pass 1 round 4: Server creature swing requires a pickaxe in hand — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-04/`; test `scripts/test/test_pickaxe_pass1_round04.py`.
 - Pass 1 round 3: Server seam strike refuses a bare hand before effects — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-03/`; test `scripts/test/test_pickaxe_pass1_round03.py`.
