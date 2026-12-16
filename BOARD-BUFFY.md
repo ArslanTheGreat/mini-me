@@ -164,6 +164,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 2 round 10: Creature swing throttle uses equipped pickaxe Cooldown — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-10/`; test `scripts/test/test_pickaxe_pass2_round10.py`.
 - Pass 2 round 9: Cancel previous pickup hint tween before showing a new hint — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-09/`; test `scripts/test/test_pickaxe_pass2_round09.py`.
 - Pass 2 round 8: Skip pending fit attach and idle when the tool is already fitted — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-08/`; test `scripts/test/test_pickaxe_pass2_round08.py`.
 - Pass 2 round 7: Pickaxe ToolUse returns the real strike result and only cools down on a hit — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-07/`; test `scripts/test/test_pickaxe_pass2_round07.py`.

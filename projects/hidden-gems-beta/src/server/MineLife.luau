@@ -579,6 +579,24 @@ local function pickaxeInHand(player: Player): boolean
 	return false
 end
 
+local function swingGap(player: Player): number
+	local ch = player.Character
+	if ch then
+		for _, child in ipairs(ch:GetChildren()) do
+			if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
+				local handle = child:FindFirstChild("Handle")
+				if handle and handle:IsA("BasePart") then
+					local cooldown = tonumber(child:GetAttribute("Cooldown"))
+					if cooldown and cooldown > 0 then
+						return cooldown
+					end
+				end
+			end
+		end
+	end
+	return 0.35
+end
+
 local swingWired = nil
 
 local function startRemotes()
@@ -620,7 +638,7 @@ local function startRemotes()
 		-- One swing, one strike, and a place with no MineLife still gets a hit and a reason when it is refused.
 		_ = dir
 		local now = os.clock()
-		if now - (swingAt[player] or -1) < 0.35 then return end
+		if now - (swingAt[player] or -1) < swingGap(player) then return end
 		swingAt[player] = now
 		local hits = swingReach(player)
 		local ch = player.Character
