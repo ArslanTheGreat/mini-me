@@ -65,8 +65,48 @@ end
 
 -- Pass 169: one pass for parts and creatures, and streaming parts are added one at a time by
 -- DescendantAdded instead of a repeat full scan.
+-- Pass 169: one owner per moving part. WorldMotion owns whole plant models and its WorldFX parts, so
+-- wind parts inside a plant model and any WorldFX part are skipped here; creature models belong to
+-- CreatureIdle, so their Head parts are not turned here either.
+local CREATURE_WORDS = { "bat", "moth", "beetle", "lion" }
+local PLANT_WORDS = { "tree", "bush", "vine", "grass", "fern", "hedge", "bloom", "shrub", "flower" }
+
+local function underPlantModel(part: Instance): boolean
+	local p = part.Parent
+	while p and p ~= workspace do
+		if p:IsA("Model") then
+			local lower = string.lower(p.Name)
+			for _, w in ipairs(PLANT_WORDS) do
+				if string.find(lower, w, 1, true) then
+					return true
+				end
+			end
+		end
+		p = p.Parent
+	end
+	return false
+end
+
+local function isCreatureModel(model: Instance): boolean
+	local lower = string.lower(model.Name)
+	for _, word in ipairs(CREATURE_WORDS) do
+		if string.find(lower, word, 1, true) then
+			return true
+		end
+	end
+	return false
+end
+
+local function inOwnFX(part: Instance): boolean
+	local fx = workspace:FindFirstChild("WorldFX")
+	return fx ~= nil and part:IsDescendantOf(fx)
+end
+
 local function addPart(d)
 	if not d:IsA("BasePart") then
+		return
+	end
+	if inOwnFX(d) then
 		return
 	end
 	local n = string.lower(d.Name)
@@ -74,14 +114,14 @@ local function addPart(d)
 		add(d, "water", 0.6)
 		note(d.Position)
 	elseif (string.find(n, "crown plate") or string.find(n, "canopy layer") or string.find(n, "hanging moss")
-		or string.find(n, "banner") or string.find(n, "rope")) and want("wind", d.Position) then
+		or string.find(n, "banner") or string.find(n, "rope")) and not underPlantModel(d) and want("wind", d.Position) then
 		add(d, "wind", 1)
 		note(d.Position)
 	elseif (string.find(n, "flame") or string.find(n, "brazier") or string.find(n, "cage lamp")) and want("fire", d.Position) then
 		add(d, "fire", 1)
 		note(d.Position)
 	elseif (d.Name == "Head" or d.Name == "Head ") and d.Parent and d.Parent:IsA("Model")
-		and want("cast", d.Position) then
+		and not isCreatureModel(d.Parent) and want("cast", d.Position) then
 		add(d, "cast", 1)
 		note(d.Position)
 	end

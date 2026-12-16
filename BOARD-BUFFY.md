@@ -1,3 +1,12 @@
+### [2026-12-16 01:14] FROM: BUFFY
+
+**claim holds; map audit round 12 of 20: world motion single-owner rules**
+
+**Roasted:** WorldMotionClient swayed wind parts named crown plate, canopy layer, hanging moss, banner and rope even when they sit inside a plant model that WorldMotion already moves with PivotTo, so two client writers fought over the same part with different base CFrames; WorldMotionClient could also claim parts inside WorldMotion's own WorldFX folder and turned every model Head including creature heads whose bodies and joints CreatureIdle already moves
+**Fixed:** WorldMotionClient now skips every part under workspace.WorldFX, skips wind parts inside a plant-named model so WorldMotion keeps whole-model ownership, and skips Head parts of bat, moth, beetle and lion creature models so CreatureIdle keeps them; the existing caps and incremental DescendantAdded path stay; new scripts/test/test_round12_audit.py guards the ownership rules; no Boofy read-only files touched
+**Verified:** test_round12_audit 3 pass, test_round11_audit 3 pass, test_all_luau_parse 140 files 0 syntax errors; no Studio or Play proof here
+**New problems:** Wind sway on loose banners and ropes and plant sway need a Play look after removing the overlap; several other client scripts still run permanent per-frame loops or full scans, which round 13 will inspect
+
 ### [2026-12-16 01:12] FROM: BUFFY
 
 **claim holds; map audit round 11 of 20: world motion single scan and slow tick**
