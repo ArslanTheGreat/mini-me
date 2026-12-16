@@ -57,12 +57,13 @@ end
 -- Pass 161: rule 1 alone left a bare tree wherever the id did not match, which is why trees stood bare after a
 -- partial deploy. Nothing here invents a trunk: a spot with no trunk within 10 studs stays bare and is named.
 local function spotTrunk(spotName, spotPosition)
-	local best, top = nil, nil
+	local best, lowBase = nil, nil
 	for _, t in ipairs(trunks) do
 		if t.Parent and t.Transparency < 1 and t:GetAttribute("HG_SpotId") == spotName then
-			local tip = t.Position.Y + t.Size.Y / 2
-			if top == nil or tip > top then
-				best, top = t, tip
+			-- Pass R6: the spot's own ground-standing trunk, not the higher split section.
+			local base = t.Position.Y - t.Size.Y / 2
+			if lowBase == nil or base < lowBase then
+				best, lowBase = t, base
 			end
 		end
 	end
@@ -172,16 +173,35 @@ local function isolated(t)
 end
 
 -- A trunk that already carries a crown keeps it, so a juniper is not crowned twice.
-local function crownAlreadyThere(tip)
+local function crownAlreadyThere(tip, trunk)
+	local function nearby(d)
+		if d and d:IsA("BasePart") and d.Transparency < 1 and d ~= trunk then
+			local n = string.lower(d.Name)
+			if string.find(n, "crown", 1, true) or string.find(n, "canopy", 1, true) then
+				local dx, dz = d.Position.X - tip.X, d.Position.Z - tip.Z
+				local dy = d.Position.Y - tip.Y
+				if dx * dx + dz * dz <= 196 and dy >= -6 and dy <= 14 then
+					return true
+				end
+			end
+		end
+		return false
+	end
+	-- Pass R6: RusticForms builds its Canopy layer with CanQuery off, so a bounds query skips it.
+	-- Read the trunk's own tree folder directly: that is the tree this spot owns.
+	if trunk and trunk.Parent then
+		for _, d in ipairs(trunk.Parent:GetChildren()) do
+			if nearby(d) then
+				return true
+			end
+		end
+	end
 	local params = OverlapParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = { folder }
 	for _, d in ipairs(workspace:GetPartBoundsInBox(CFrame.new(tip + Vector3.new(0, 3, 0)), Vector3.new(14, 12, 14), params)) do
-		if d:IsA("BasePart") and d.Transparency < 1 then
-			local n = string.lower(d.Name)
-			if string.find(n, "crown", 1, true) or string.find(n, "canopy", 1, true) then
-				return true
-			end
+		if nearby(d) then
+			return true
 		end
 	end
 	return false
@@ -205,7 +225,7 @@ local function crownSpots()
 			if trunk and tip and ground and base - ground <= 2 then
 				-- RusticForms already puts a Canopy layer on its trees. That is a crown, not a bare
 				-- spot: count it and do not build a second crown over it.
-				if not crownAlreadyThere(tip) then
+				if not crownAlreadyThere(tip, trunk) then
 					-- the crown is sized to its own trunk: a thin pole gets a small crown, a wide trunk a wide one
 					local w = math.clamp(math.max(trunk.Size.X, trunk.Size.Z) * 4, 3, 16)
 					local h = math.min(trunk.Size.Y * 0.5, 6)
@@ -230,7 +250,8 @@ local function removeAirTrunks()
 		if t.Parent and t.Transparency < 1 then
 			local base = t.Position.Y - t.Size.Y / 2
 			local ground = groundUnder(t.Position.X, t.Position.Z)
-			if (not ground or base - ground > 2) and isolated(t) then
+			-- Pass R6: a split section that carries a spot id is part of that spot's tree, not a leftover.
+			if not t:GetAttribute("HG_SpotId") and (not ground or base - ground > 2) and isolated(t) then
 				t:Destroy()
 				removed += 1
 				names[t.Name] = (names[t.Name] or 0) + 1

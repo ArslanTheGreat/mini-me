@@ -1,0 +1,18 @@
+Map audit round 6 checks - 2026-12-16 21:45 UTC
+--- py -3 scripts/maintain.py --check --tests 1780
+maintain: 1780 tests; progress feed, docs and links are consistent
+EXIT=0
+--- py -3 scripts/day_page.py --check
+DAY PAGE OK - every place row matches its newest SAVE ACK
+EXIT=0
+--- py -3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+EXIT=0
+--- py -3 tools/truth_check.py
+truth: 13 names on the place side, 142 scripts in the repo
+drift: 0 name(s) the place has that the repo does not
+place-only, recorded: 7
+missing: 0 script(s) the repo has that the place list does not
+TRUTH OK
+EXIT=0

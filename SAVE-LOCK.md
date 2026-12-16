@@ -2,11 +2,14 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER (Buffy)
+HOLDER: none
 SINCE: 2026-12-16 17:28 UTC
 RELEASED BY: PARTNER (Buffy)
 EXPIRES:
 PUBLISHED: BETA saved v718, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v718.
+
+## Release from PARTNER (Buffy), 2026-12-16 21:45 UTC
+Round 6 on BETA place 102583151469622 saved once through `save_place` as version **757** (ACK: location TeamCreate, status Saved, version 757, message "Saved to Roblox."; live Studio started on v755 while lock text said v752; Team Create may have intermediate versions). Published stays version **681**; nothing published. Saved edit: live `ServerScriptService.BetaServer.Clutter` patched in Studio Edit after Play stopped (`before=18821 after=20446 same=true`, readback len 20446) with `clusterGround` + `groundTop` ground seating for street/plaza/mine clusters (excludes `^find `, triggers, mist, cloud); tested in the single Play pass by cloning updated repo source into a temporary ModuleScript and calling `mod.start()` (destroyed/rebuilt `HG_Clutter`, 137 parts; all 38 remaining gap>1 parts climb-only). No other place edit this pass; gate-flower seating and RusticShapes boot fix were already live in v755 and are synced to repo (RusticShapes live readback 16151 chars equals repo LF). Real Play on saved v755/v757: fresh boot attrs `HG_SpotCount=39`, `HG_TrunkCount=359`, `HG_CrownCount=39`, `HG_BareSpotCount=0`, `HG_DayCycle=true`, `HG_LightZone=true`; 4 gate `White flower` parts bottom 8.60 = `Timber box` top 8.60; 862 lights place-wide (252 heuristic flags), 223 GUI/sign entries, 0 sign text faults. New open items: `HG_Clutter` climb clusters float 23.5-39.0 studs; Gloaming camp `CampTable` gap 1.7, `DeepBrazier` gap 1.7, `Pot` gap 2.56, `DeepFlame` x4 B3.00/R60 overbright; `HG_VaultDress.Ore sack` x4 gap 1.15 and off floor; `HG_Town_Dressing` market cluster floats above Tread; RusticFinish stall goods overhang; `HG_Gloaming_Reach.Sleeper` leftover at (0,-1000000,0); Sunlit area only 8 lights for 1624 parts; DeepField `HG_DeepCavern.ShaftLight` B4.00/R120; 9 unanchored reward/cart lights. Backup local `captures/save-safety/BETA-v757-20261216-2135Z/` (25,596 parts, 206 scripts; snapshot diff SAFE); no place.rbxlx export; `place_snapshot.py gate` not run because EXPIRES blank. Round 6 DONE; round 7 not started. Proof text committed to origin; local PNG/JPG frames on owner PC only. Lock released.
 
 
 ## Release from PARTNER (Buffy), 2026-12-16 14:20 UTC

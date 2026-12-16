@@ -1,0 +1,142 @@
+{
+  "round": 6,
+  "of": 20,
+  "date_utc": "2026-12-16 21:45 UTC",
+  "place": "102583151469622",
+  "place_name": "BETA",
+  "lock_holder": "PARTNER (Buffy)",
+  "start_saved_version_reported": 752,
+  "start_live_version": 755,
+  "saved_version": 757,
+  "save_ack": {
+    "location": "TeamCreate",
+    "status": "Saved",
+    "version": 757,
+    "message": "Saved to Roblox.",
+    "calls": 1,
+    "from_version": 755,
+    "published_version_stays": 681,
+    "published": false
+  },
+  "fixes": [
+    {
+      "name": "White flower gate tower front",
+      "status": "verified_seated_in_live_v755_v757",
+      "detail": "4 White flower parts bottom 8.60 = Timber box top 8.60; old round-5 y 9.1 positions gone",
+      "parts": [
+        {"pos": [3958.45, 9.55, 743.87], "size": 1.90},
+        {"pos": [3957.35, 9.63, 743.81], "size": 2.06},
+        {"pos": [3959.55, 9.75, 743.50], "size": 2.29},
+        {"pos": [3960.65, 9.64, 743.36], "size": 2.09}
+      ],
+      "timber_box": {"pos": [3959, 8, 743.35], "size": [6, 1.2, 2], "top": 8.60}
+    },
+    {
+      "name": "RusticShapes boot counters",
+      "status": "fixed_in_live_and_repo_synced",
+      "detail": "spotTrunk lowBase; crownAlreadyThere(tip,trunk) folder+bounds check; removeAirTrunks HG_SpotId guard",
+      "repo_file": "projects/hidden-gems-beta/src/server/RusticShapes.luau",
+      "live_readback_len": 16151,
+      "repo_lf_len": 16151,
+      "fresh_boot_attrs": {
+        "HG_SpotCount": 39,
+        "HG_TrunkCount": 359,
+        "HG_CrownCount": 39,
+        "HG_BareSpotCount": 0,
+        "HG_DayCycle": true,
+        "HG_LightZone": true
+      }
+    },
+    {
+      "name": "HG_Clutter ground seating",
+      "status": "fixed_saved_v757_not_boot_tested_on_v757",
+      "detail": "clusterGround + groundTop lowest-extent shift; excludes ^find , triggers, mist, cloud",
+      "live_patch": {"before": 18821, "after": 20446, "same": true, "readback_len": 20446},
+      "repo_file": "projects/hidden-gems-beta/src/server/Clutter.luau",
+      "play_module_test": "[Clutter] street: 48 parts in 12 clusters; plaza and Cutting House: 28 parts in 6 clusters; mine mouth and tier one: 40 parts in 12 clusters; climb: 21 parts in 6 clusters; done: 137 parts"
+    }
+  ],
+  "lights": {
+    "total": 862,
+    "flags_total": 252,
+    "flag_counts": {
+      "RANGE_HI": 83,
+      "INVIS_HOST": 73,
+      "OFF,INVIS_HOST": 72,
+      "UNANCHORED": 9,
+      "RANGE_HI,INVIS_HOST": 5,
+      "DIM,UNANCHORED": 5,
+      "BRIGHT,RANGE_HI,INVIS_HOST": 1,
+      "DIM,RANGE_LO": 1,
+      "DIM": 1,
+      "DIM,RANGE_HI": 1,
+      "DIM,RANGE_HI,INVIS_HOST": 1
+    },
+    "named_positions": [
+      {"name": "GateArch Spot", "pos": [4000, 30, 735], "brightness": 1.60, "range": 60, "rgb": [255, 214, 170]},
+      {"name": "Town_Dressing LanternGlow x4", "brightness": 1.20, "range": 20, "rgb": [255, 190, 120]},
+      {"name": "StatueLamp", "pos": [4120, 14.4, 880], "brightness": 1.20, "range": 26},
+      {"name": "Lantern string", "brightness": 1.20, "range": 14, "rgb": [246, 190, 120]},
+      {"name": "Mine mouth lamp", "pos": [4360, 8.3, 875.5], "brightness": 1.50, "range": 34, "rgb": [255, 198, 140]},
+      {"name": "Tier_timber Lanterns x8", "pos": [4346.6, -21.4, 910], "brightness": 2.20, "range": 26, "rgb": [255, 196, 132]},
+      {"name": "Vault lantern", "pos": [4326, -112.4, 1141], "brightness": 1.30, "range": 16},
+      {"name": "Shaft of light", "pos": [4348, -104, 1140], "brightness": 1.40, "range": 36, "type": "SpotLight"},
+      {"name": "Mine fill x3", "brightness": [0.6, 0.9, 1.0], "range": [94, 74, 74]},
+      {"name": "SunlitQuarter Ore yard Lantern x4", "pos": [3995, -108.93, 400], "brightness": 0.65, "range": 19, "rgb": [255, 206, 125]},
+      {"name": "Guide lamp x8 SwitchbackWorks", "brightness": 1.25, "range": 18, "rgb": [255, 196, 128]},
+      {"name": "Gloaming DeepFlame x4", "pos": [[3825, -986, -196], [3965, -986, -541], [3995, -986, -406], [4235, -986, -286]], "brightness": 3.00, "range": 60, "rgb": [255, 170, 90]},
+      {"name": "DeepLampGlow x20", "brightness": 2.60, "range": 60},
+      {"name": "DeepLampGlow x8", "brightness": 2.00, "range": 52},
+      {"name": "BrazierFlame x2", "pos": [[3984, -985.6, -4.6], [4006, -985.6, -4.6]], "brightness": 1.80, "range": 26, "rgb": [255, 160, 80]},
+      {"name": "Heartstone", "pos": [3995, -966, -346], "brightness": 2.40, "range": 90, "rgb": [150, 220, 230]}
+    ],
+    "regions": {
+      "TownSurface": {"parts": 14119, "visible": 12917, "lights": 444, "off": 0, "brightness": [0.12, 3.00], "range": [7, 90]},
+      "WellmouthMine": {"parts": 1257, "lights": 44, "off": 0, "brightness": [0.30, 2.60], "range": [6, 94]},
+      "SunlitLedge": {"parts": 1624, "visible": 1458, "lights": 8, "off": 0, "brightness": [0.65, 1.73], "range": [18, 22]},
+      "GloamingCamp": {"parts": 615, "lights": 36, "off": 0, "brightness": [1.80, 3.00], "range": [26, 90]},
+      "DeepField": {"parts": 2918, "lights": 280, "off": 72, "brightness": [1.20, 4.00], "range": [8, 120]}
+    }
+  },
+  "signs": {"entries": 223, "text_faults": 0, "mojibake": 0},
+  "new_problems": [
+    "HG_Clutter climb clusters float 23.5-39.0 studs off-route (38 parts >1 gap)",
+    "Gloaming camp CampTable gap 1.7, DeepBrazier gap 1.7, Pot gap 2.56, Bedroll gap 0.3; DeepFlame x4 B3/R60 overbright yellow blocks",
+    "HG_VaultDress Ore sack x4 bottom -116.85 gap 1.15 above floor top -118 and outside floor x range",
+    "HG_Town_Dressing market barrels/crates/hoops at (4298/4302,14,901/899) float above Tread",
+    "HG_RusticFinish stall goods boxes overhang counter edge and overlap counter top by 0.62",
+    "HG_Gloaming_Reach.Sleeper leftover at (0,-1000000,0)",
+    "Sunlit area 8 lights for 1624 parts; DeepField HG_DeepCavern.ShaftLight B4/R120; Tier_vault.Arena floor B0.30/R34; Chest_Cyclotron handle B0/R0",
+    "9 unanchored reward/cart lights"
+  ],
+  "proof": {
+    "report": "captures/map-audit-r6-close/round-06/report.md",
+    "evidence": "captures/map-audit-r6-close/round-06/evidence.json",
+    "checks": "captures/map-audit-r6-close/round-06/checks.log",
+    "probes": [
+      "play_start.log", "probe_lights.txt", "probe_zone_props.txt", "probe_light_positions.txt",
+      "probe_signs_camp.txt", "probe_gate_flowers.txt", "probe_gatetower_guide.txt",
+      "clutter_fix_test.txt", "snapshot_diff.txt", "focused_tests.log", "save.log", "save_run.log",
+      "saved_readback.txt"
+    ],
+    "frames_local_only": {
+      "round-06-f01-town-day.jpg": 571843,
+      "round-06-f02-clutter-before.jpg": 421154,
+      "round-06-f03-clutter-after-day.jpg": 457983,
+      "round-06-f04-gate-flower-box.jpg": 379531,
+      "round-06-f05-sunlit-camp-day.jpg": 430582,
+      "round-06-f06-gloaming-camp.jpg": 349664,
+      "round-06-f07-mine-timber.jpg": 455559,
+      "round-06-f08-town-night.jpg": 453999,
+      "round-06-f09-plaza-night.jpg": 376681
+    }
+  },
+  "backup": {
+    "local_path": "captures/save-safety/BETA-v757-20261216-2135Z/",
+    "parts": 25596,
+    "scripts": 206,
+    "place_rbxlx": null,
+    "snapshot_diff": "25596 / 25596; added 0 removed 0 moved 0 resized 0; verdict SAFE",
+    "gate": "not run: EXPIRES blank requires non-empty EXPIRES"
+  }
+}
