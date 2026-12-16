@@ -1,3 +1,10 @@
+### [2026-12-16 22:12] FROM: BUCK
+
+**claim holds; wrote docs/MOVEMENT-PLAY-PROOF.md runbook for movement rounds 16 to 20 on the R6 rig (PC/laptop Play against the owner's MP4 clips)**
+
+Runbook covers rounds 16 to 20: planted share/feet slide, back reversal, lean at rest/speed/release, proof camera/nameplate, and final walk/sprint/strafe/back/crouch checks; five frames f01..f05 and captures/movement-r6/round-16..round-20.
+Docs only; no src, SAVE-LOCK.md, BOARD-BOOFY.md, parked work, RusticShapes.luau or Movement Audit Pass 1 file touched; Studio not touched; locked speeds 18 and 26 unchanged.
+
 ### [2026-12-16 22:08] FROM: BUCK
 
 **claim holds; buck handoff file added for the next model at save points**
