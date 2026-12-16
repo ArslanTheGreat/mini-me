@@ -1,0 +1,39 @@
+MOVEMENT AUDIT PASS 1 ROUND 09
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_movement_pass1_round09.py
+
+$ python3 -m unittest scripts.test.test_movement_pass1_round09  # before fix
+=== round 09 ===
+F
+======================================================================
+FAIL: test_exact_part_name_is_found_before_substring (scripts.test.test_movement_pass1_round09.MovementPass1Round09Test.test_exact_part_name_is_found_before_substring)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/bd087a8ff48edc6cd38c9be2/scripts/test/test_movement_pass1_round09.py", line 22, in test_exact_part_name_is_found_before_substring
+    self.assertIn("if string.lower(d.Name) == wanted then", find)
+AssertionError: 'if string.lower(d.Name) == wanted then' not found in 'local function findPart(name)\n\tlocal wanted = string.lower(name)\n\tlocal cached = partCache[wanted]\n\tif cached and cached.Parent then\n\t\treturn cached\n\tend\n\tpartCache[wanted] = nil\n\tfor _, d in ipairs(workspace:GetDescendants()) do\n\t\tif string.find(string.lower(d.Name), wanted, 1, true) then\n\t\t\tif d:IsA("Model") then\n\t\t\t\tlocal p = d.PrimaryPart\n\t\t\t\tif not p or not p:IsA("BasePart") then\n\t\t\t\t\tp = d:FindFirstChildWhichIsA("BasePart", true)\n\t\t\t\tend\n\t\t\t\tif p then\n\t\t\t\t\tpartCache[wanted] = p\n\t\t\t\t\treturn p\n\t\t\t\tend\n\t\t\telseif d:IsA("BasePart") then\n\t\t\t\tpartCache[wanted] = d\n\t\t\t\treturn d\n\t\t\tend\n\t\tend\n\tend\n\treturn nil\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_movement_pass1_round09  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
+
+$ focused movement tests  # after fix
+..................................................s.....s.............s...............................................
+----------------------------------------------------------------------
+Ran 118 tests in 0.927s
+
+OK (skipped=3)
+
+$ python3 scripts/baseline.py verify
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md

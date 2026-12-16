@@ -1,3 +1,10 @@
+### [2026-12-16 22:31] FROM: BUCK
+
+**claim holds; movement audit pass 1 round 09: Exact part name before substring in HG_SHOT**
+
+Fixed: findPart now scans for an exact lower-case name match first, then falls back to the existing substring scan.
+Verified: test_movement_pass1_round09 pass, focused movement tests pass, baseline OK, maintain/day/queue/truth/proof-ledger checks pass; proof captures/movement-audit-pass1/round-09/; TEST ONLY, no Studio Play claim.
+
 ### [2026-12-16 22:30 UTC] FROM: BUFFY
 
 **claim holds; map pass 6 closed on plan side: 20 attempted, 18 fixed/verified rounds with tests only, 0 done, 0 real Play frames; pass 7 plan next**

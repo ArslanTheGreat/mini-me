@@ -19,7 +19,25 @@ local function findPart(name)
 		return cached
 	end
 	partCache[wanted] = nil
-	for _, d in ipairs(workspace:GetDescendants()) do
+	local all = workspace:GetDescendants()
+	for _, d in ipairs(all) do
+		if string.lower(d.Name) == wanted then
+			local p
+			if d:IsA("Model") then
+				p = d.PrimaryPart
+				if not p or not p:IsA("BasePart") then
+					p = d:FindFirstChildWhichIsA("BasePart", true)
+				end
+			elseif d:IsA("BasePart") then
+				p = d
+			end
+			if p then
+				partCache[wanted] = p
+				return p
+			end
+		end
+	end
+	for _, d in ipairs(all) do
 		if string.find(string.lower(d.Name), wanted, 1, true) then
 			if d:IsA("Model") then
 				local p = d.PrimaryPart
