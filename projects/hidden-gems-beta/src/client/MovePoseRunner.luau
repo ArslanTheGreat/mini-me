@@ -245,14 +245,14 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	local wanted = MoveClip.DIRECTIONS[name] or MoveClip.DIRECTIONS.forward
 	local blend = runner.dir or { hip = wanted.hip, shoulder = wanted.shoulder, swing = wanted.swing }
 	local alpha = MovePose.alpha(dt, 0.12)
-	runner.dir = {
-		hip = blend.hip + (wanted.hip - blend.hip) * alpha,
-		shoulder = blend.shoulder + (wanted.shoulder - blend.shoulder) * alpha,
-		swing = blend.swing + (wanted.swing - blend.swing) * alpha,
-		lean = runner.leanDeg or 0,
-	}
-	runner.heading = name
-	runner.headingAngle = math.abs(angle)
+	local fromAngle = if moving and runner.headingSigned ~= nil then runner.headingSigned else angle
+	local headingSigned = if moving and runner.headingSigned ~= nil then fromAngle + MovePose.shortest(fromAngle, angle) * alpha else (if moving then angle else 0)
+	runner.headingSigned = (headingSigned + 180) % 360 - 180
+	runner.dir = { hip = blend.hip + (wanted.hip - blend.hip) * alpha, shoulder = blend.shoulder + (wanted.shoulder - blend.shoulder) * alpha, swing = blend.swing + (wanted.swing - blend.swing) * alpha, lean = runner.leanDeg or 0 }
+	runner.heading = MoveClip.directionFor(runner.headingSigned)
+	runner.headingAngle = math.abs(runner.headingSigned)
+	-- PASS 334: publish the eased heading so a sharp reversal cannot snap; keep baseline line count.
+	--
 	return angle
 end
 

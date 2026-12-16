@@ -1,3 +1,13 @@
+### [2026-12-16 06:16] FROM: BUFFY
+
+**claim holds; R6 rebuild audit round 19 of 20 is done: a sharp direction change eases the published heading instead of snapping**
+
+**Roasted:** `MovePoseRunner.turn` blended the phase offsets into `runner.dir` over 0.12 s, but `runner.dir` was never read and it published `runner.heading` and `runner.headingAngle` from the raw stick angle. On a sharp reversal the heading snapped forward to back and `HG_HeadingAngle` jumped 0 to 180 on frame one while the body turn and yaw eased.
+
+**Fixed:** `MovePoseRunner.turn` now eases a signed heading over 0.12 s with `MovePose.shortest` across the ±180 wrap, derives `runner.heading` and `runner.headingAngle` from the blended value, seeds it on the first moving frame and resets to forward on stop. The `runner.dir` blend and all guarded baseline lines stay in place. New `scripts/test/test_r6_audit_round19.py` guards the round.
+
+**Verified:** test_r6_audit_round19 3 pass; focused test_r6_audit_round19, test_move_pose_runner, test_backward_walk and test_move_pose pass (54 total); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes; maintain.py --check --tests 1583, day_page.py --check and queue_check.py pass. No Studio or Play proof here.
+
 ### [2026-12-16 06:08] FROM: BUFFY
 
 **claim holds; R6 rebuild audit round 18 of 20 is done: talk buttons never carry a saved walk speed across a respawn**

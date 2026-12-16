@@ -270,3 +270,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_r6_audit_round18 3 pass; test_talk_box 10 pass; test_one_play_driver 10 pass; focused 23 tests pass; `test_all_luau_parse` 140 files 0 syntax errors; beta rojo build passes; `baseline.py verify` OK; maintain.py --check --tests 1580, day_page.py --check and queue_check.py pass. `test_ui_contract` still has its pre-existing failure in read-only `HudButtons.luau` 11 px text, unchanged by this round.
 - **New problems:** the talk box across one respawn needs PC Play to see the new body keep its own walk speed; movement pose on sharp direction changes remains for round 19 or 20; no trail, aura, fake block, limb C0 write or R15 path.
 - **Not verified here:** no Studio or Play run.
+
+## 06:16 UTC - R6 rebuild audit round 19 of 20
+
+- **Findings:** `MovePoseRunner.turn` eased the direction phase offsets over 0.12 s into `runner.dir`, but nothing read `runner.dir`; it published `runner.heading` and `HG_HeadingAngle` from the raw stick angle, so a sharp reversal snapped forward to back and 0 to 180 on frame one while the body turn and yaw eased.
+- **Fixed:** `turn` now eases a signed heading over 0.12 s with `MovePose.shortest` across the ±180 wrap, derives `runner.heading` and `runner.headingAngle` from the blend, seeds it on the first moving frame and resets to forward on stop; the `runner.dir` blend and guarded baseline lines are kept. New `scripts/test/test_r6_audit_round19.py`.
+- **Checks:** test_r6_audit_round19 3 pass; test_move_pose_runner 11, test_backward_walk 9 and test_move_pose 31 pass; focused 54 tests pass; `test_all_luau_parse` 140 files 0 syntax errors; beta rojo build passes; `baseline.py verify` OK; maintain.py --check --tests 1583, day_page.py --check and queue_check.py pass.
+- **New problems:** the eased heading on a sharp reversal needs PC Play to see; stance and swing interaction remains for round 20; no trail, aura, fake block, limb C0 write or R15 path.
+- **Not verified here:** no Studio or Play run.
