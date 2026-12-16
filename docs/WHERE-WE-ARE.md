@@ -671,3 +671,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 14:55 UTC - Map pass 4 round 17: second Ready event keeps its toast
 
 - **Map pass 4 round 17 (14:55 UTC):** `DeepWellClient` now gives each Ready event a token and checks it before the delayed fade, on each fade step and before hiding, so an older delayed loop cannot fade or hide a newer toast. Source and tests only; needs a Studio Play frame or harness with two Ready events showing the second toast stays for its full window. No Boofy read-only or R6 movement file touched.
+
+## 15:00 UTC - Map pass 4 round 18: rare-drop banner queue
+
+- **Map pass 4 round 18 (15:00 UTC):** `PickaxeJuiceClient` now queues a second rare-drop banner with `bannerQueue` and `bannerBusy`; the queued banner starts only after the first banner hides. Source and tests only; needs a Studio Play frame of two rare drops in quick succession. No Boofy read-only or R6 movement file touched.

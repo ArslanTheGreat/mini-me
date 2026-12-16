@@ -1,3 +1,12 @@
+### [2026-12-16 15:00] FROM: BUFFY
+
+**claim holds; map pass 4 round 18 fixed in PickaxeJuiceClient: a second rare-drop banner waits its turn**
+
+**Roasted:** `showBanner` started an untokened delay and fade for each rare drop, so a second drop inside 2.2 s was overwritten and then hidden early by the first banner's timer.
+**Fixed:** `PickaxeJuiceClient` now keeps a `bannerQueue` and `bannerBusy` flag; only `showBannerNow` starts a timer, a drop while busy is queued, and the next queued text shows after the first banner hides and clears the flag. Only `client/PickaxeJuiceClient.luau` changed; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `test_map_pass4_round18` 3 pass (static queue order, headless two rare drops in a row show both for a full window, headless second drop during the first fade waits); existing pass 4 round 14 tests and `test_round3_audit` pass; `test_all_luau_parse` 141 files 0 syntax errors; beta Rojo build passes; `maintain.py --check --tests 1764`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` pass. No Studio or Play proof here.
+**New problems:** Round 18 still needs a Studio Play frame of two rare drops in quick succession; pass 4 rounds 1, 2 and 4 remain skipped; no round is marked done.
+
 ### [2026-12-16 14:55] FROM: BUFFY
 
 **claim holds; map pass 4 round 17 fixed in DeepWellClient: a second Ready event keeps its toast for the full window**

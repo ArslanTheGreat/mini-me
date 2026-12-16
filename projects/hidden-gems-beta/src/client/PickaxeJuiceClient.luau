@@ -445,7 +445,12 @@ if bannerCamera then
 	end)
 end
 
-local function showBanner(text: string)
+-- Pass 4 round 18: one banner at a time, so a second rare drop waits its turn instead of being hidden early.
+local bannerQueue = {}
+local bannerBusy = false
+
+local function showBannerNow(text: string)
+	bannerBusy = true
 	banner.Text = text
 	banner.Visible = true
 	banner.TextTransparency = 1
@@ -455,8 +460,21 @@ local function showBanner(text: string)
 		TweenService:Create(banner, TweenInfo.new(0.3), { TextTransparency = 1, BackgroundTransparency = 1 }):Play()
 		task.delay(0.35, function()
 			banner.Visible = false
+			bannerBusy = false
+			local nextText = table.remove(bannerQueue, 1)
+			if nextText then
+				showBannerNow(nextText)
+			end
 		end)
 	end)
+end
+
+local function showBanner(text: string)
+	if bannerBusy then
+		table.insert(bannerQueue, text)
+		return
+	end
+	showBannerNow(text)
 end
 
 -- Pass 169: GemCore parts carry the GemCore CollectionService tag, so the nearby-core lookup walks
