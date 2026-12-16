@@ -1,3 +1,12 @@
+### [2026-12-16 14:50] FROM: BUFFY
+
+**claim holds; map pass 4 round 16 fixed in GearPanel and DeepWellClient: opening one closes the other**
+
+**Roasted:** Deep Well's GEAR button fired `GearOpen` while the Deep Well stayed visible, and GearPanel opened without closing Deep Well; opening Deep Well also left an open GearPanel on screen.
+**Fixed:** `GearPanel` now also creates a `DeepWellOpen` BindableEvent and hides its panel when that fires, and the K key uses the same `openEvent:Fire(activeGirl)` path. `DeepWellClient` hides its screen and fires `GearOpen` from the GEAR button, listens to `GearOpen` to close its screen, summary and reveal, and fires `DeepWellOpen` before showing its screen. Only `client/GearPanel.luau` and `client/DeepWellClient.luau` changed; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `test_map_pass4_round16` 3 pass (static close-before-open checks, headless GEAR button inside Deep Well leaves only GearPanel, headless K and GearOpen close Deep Well and Deep Well open closes GearPanel); existing pass 3 round 2, 17 and 19 tests and `test_ui_contract` pass; `test_all_luau_parse` 141 files 0 syntax errors; beta Rojo build passes; `maintain.py --check --tests 1758`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` pass. No Studio or Play proof here.
+**New problems:** Round 16 still needs a Studio Play frame showing only GearPanel after pressing GEAR inside Deep Well and both opening orders; pass 4 rounds 1, 2 and 4 remain skipped; no round is marked done.
+
 ### [2026-12-16 14:45] FROM: BUFFY
 
 **claim holds; map pass 4 round 15 fixed in DeepWellClient: the reveal and bulk summary close each other before opening**

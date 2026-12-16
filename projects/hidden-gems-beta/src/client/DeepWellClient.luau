@@ -322,7 +322,10 @@ local gearCorner = Instance.new("UICorner")
 gearCorner.CornerRadius = UDim.new(0, 10)
 gearCorner.Parent = gearBtn
 local gearOpen = ReplicatedStorage:WaitForChild("GearOpen", 20)
+local deepWellOpen = ReplicatedStorage:WaitForChild("DeepWellOpen", 20)
 gearBtn.Activated:Connect(function()
+	-- Pass 4 round 16: the gear panel opens, so the Deep Well closes first.
+	screen.Visible = false
 	if gearOpen then
 		gearOpen:Fire(shownGirl)
 	end
@@ -405,6 +408,10 @@ task.spawn(function()
 end)
 
 openRemote.OnClientEvent:Connect(function(s)
+	-- Pass 4 round 16: opening the Deep Well closes the gear panel before it shows.
+	if deepWellOpen then
+		deepWellOpen:Fire()
+	end
 	applyState(s)
 	screen.Visible = true
 	art.Position = UDim2.fromOffset(-60, 14)
@@ -601,6 +608,19 @@ summary.Activated:Connect(function()
 	summary.Visible = false
 end)
 
+-- Pass 4 round 16: opening the gear panel closes every Deep Well overlay.
+local function closeDeepWell()
+	screen.Visible = false
+	if summary then
+		summary.Visible = false
+	end
+	hideReveal()
+end
+if gearOpen then
+	gearOpen.Event:Connect(function()
+		closeDeepWell()
+	end)
+end
 
 -- The well calls out when the balance first covers a pull.
 local readyToast = nil

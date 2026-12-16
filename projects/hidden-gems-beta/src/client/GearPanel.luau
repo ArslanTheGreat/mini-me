@@ -351,6 +351,13 @@ end)
 local openEvent = Instance.new("BindableEvent")
 openEvent.Name = "GearOpen"
 openEvent.Parent = ReplicatedStorage
+local deepOpenEvent = Instance.new("BindableEvent")
+deepOpenEvent.Name = "DeepWellOpen"
+deepOpenEvent.Parent = ReplicatedStorage
+-- Pass 4 round 16: opening the Deep Well closes the gear panel before it shows.
+deepOpenEvent.Event:Connect(function()
+	panel.Visible = false
+end)
 openEvent.Event:Connect(function(girlId)
 	if girlId then
 		activeGirl = tostring(girlId)
@@ -371,8 +378,8 @@ UserInputService.InputBegan:Connect(function(input, processed)
 		if panel.Visible then
 			panel.Visible = false
 		else
-			refresh()
-			panel.Visible = true
+			-- Pass 4 round 16: the same open path closes the Deep Well through GearOpen.
+			openEvent:Fire(activeGirl)
 		end
 	end
 	if input.KeyCode == Enum.KeyCode.Escape and panel.Visible then

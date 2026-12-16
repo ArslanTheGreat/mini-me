@@ -663,3 +663,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 14:45 UTC - Map pass 4 round 15: reveal and bulk summary close each other before opening
 
 - **Map pass 4 round 15 (14:45 UTC):** `DeepWellClient` now hides the bulk summary and old reveal when a pull starts, hides the summary before a single reveal opens, and calls `hideReveal()` before a bulk summary opens; the old reveal timer is cancelled by the token bump. Source and tests only; needs a Studio Play frame of PULL x1 followed quickly by PULL x10 showing only the summary. No Boofy read-only or R6 movement file touched.
+
+## 14:50 UTC - Map pass 4 round 16: GearPanel and Deep Well close each other
+
+- **Map pass 4 round 16 (14:50 UTC):** `GearPanel` now listens to `DeepWellOpen` to hide itself and sends `GearOpen` from the K path; `DeepWellClient` hides its screen when GEAR is pressed, closes its screen, summary and reveal when `GearOpen` fires, and sends `DeepWellOpen` before showing its screen. Source and tests only; needs a Studio Play frame showing only GearPanel after pressing GEAR inside Deep Well and both opening orders. No Boofy read-only or R6 movement file touched.
