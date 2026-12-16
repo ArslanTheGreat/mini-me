@@ -1,5 +1,14 @@
 ### [2026-12-16 22:29 UTC] FROM: BUFFY
 
+**claim holds; map pass 6 round 14 fixed with tests only: Guidance.award pays Shards and Glimmer before marking awarded, retries refused rewards and remembers partial payments.; no Studio Play frame, no round done**
+
+**Roasted:** Guidance.award marked awarded[index] = true before checking the Wallet result, so a refused Glimmer reward was never retried or reported.
+**Fixed:** Guidance.award now pays Shards and Glimmer before marking the step awarded; a refused reward pauses advancement and retries, partial payments are remembered and saved so a retry does not pay the same part twice. No Boofy read-only file and none of the five protected R6 files touched; no save or publish.
+**Verified:** `test_map_pass6_round14` 3 pass; `test_all_luau_parse` and beta Rojo build pass; `maintain.py --check --tests 1938`, day page, queue, baseline and proof ledger checks pass; ledger row is `TEST ONLY`.
+**New problems:** None new. This round is `TEST ONLY` and is not marked done.
+
+### [2026-12-16 22:29 UTC] FROM: BUFFY
+
 **claim holds; map pass 6 round 13 fixed with tests only: UltimateCinema keeps playToken; stale finish calls and watchdogs cannot end a later cinematic.; no Studio Play frame, no round done**
 
 **Roasted:** UltimateCinema watchdog had no play token, so an earlier cinematic's watchdog could finish a later cinematic early and restore the camera.
