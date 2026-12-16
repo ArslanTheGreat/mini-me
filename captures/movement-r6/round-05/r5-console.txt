@@ -1,0 +1,285 @@
+[TRUNCATED DUE TO LENGTH LIMIT]
+[Surface] before: brightest non-core part is Step at value 250; pink-ish parts 0 (e.g. )
+[Surface] recoloured 316 parts, dimmed 25 extra lantern glasses; seams, the vault lantern and the shaft stay bright
+[Surface] after: 403 parts in 14 colour+material groups
+[Surface]   74,56,40 | Enum.Material.Wood | 136 parts
+[Surface]   66,62,58 | Enum.Material.Slate | 108 parts
+[Surface]   58,56,54 | Enum.Material.Slate | 34 parts
+[Surface]   80,76,70 | Enum.Material.Slate | 32 parts
+[Surface]   196,156,110 | Enum.Material.Slate | 24 parts
+[Surface]   176,132,242 | Enum.Material.Neon | 19 parts
+[Surface]   72,68,64 | Enum.Material.Slate | 16 parts
+[Surface]   78,76,74 | Enum.Material.Slate | 10 parts
+[Surface]   70,62,54 | Enum.Material.SmoothPlastic | 8 parts
+[Surface]   70,54,40 | Enum.Material.Wood | 8 parts
+[Surface]   122,110,92 | Enum.Material.Fabric | 4 parts
+[Surface]   58,58,62 | Enum.Material.Slate | 2 parts
+[Surface]   196,156,110 | Enum.Material.Metal | 1 parts
+[Surface]   150,220,210 | Enum.Material.Neon | 1 parts
+[Surface] after: brightest non-core part is Lantern at value 196; pink-ish parts 0 (e.g. )
+[Fix] before: ten brightest in Tier_vault
+[Fix]   196 | Workspace.VillageCavern.Tier_vault.Lantern | 196,156,110 | Enum.Material.Slate
+[Fix]   196 | Workspace.VillageCavern.Tier_vault.Lantern cage | 196,156,110 | Enum.Material.Slate
+[Fix]   196 | Workspace.VillageCavern.Tier_vault.Lantern | 196,156,110 | Enum.Material.Slate
+[Fix]   196 | Workspace.VillageCavern.Tier_vault.Lantern | 196,156,110 | Enum.Material.Slate
+[Fix]   196 | Workspace.VillageCavern.Tier_vault.Lantern cage | 196,156,110 | Enum.Material.Slate
+[Fix]   196 | Workspace.VillageCavern.Tier_vault.Lantern cage | 196,156,110 | Enum.Material.Slate
+[Fix]   196 | Workspace.VillageCavern.Tier_vault.Lantern cage | 196,156,110 | Enum.Material.Slate
+[Fix]   196 | Workspace.VillageCavern.Tier_vault.Lantern cage | 196,156,110 | Enum.Material.Slate
+[Fix]   196 | Workspace.VillageCavern.Tier_vault.Lantern | 196,156,110 | Enum.Material.Slate
+[Fix]   196 | Workspace.VillageCavern.Tier_vault.Lantern | 196,156,110 | Enum.Material.Slate
+[Fix] recoloured ceiling 2, wall 8, floor 3, lantern 24, other 0
+[Fix] after: ten brightest in Tier_vault
+[Fix]   210 | Workspace.VillageCavern.Tier_vault.Lantern | 210,170,120 | Enum.Material.Slate
+[Fix]   210 | Workspace.VillageCavern.Tier_vault.Lantern | 210,170,120 | Enum.Material.Slate
+[Fix]   210 | Workspace.VillageCavern.Tier_vault.Lantern cage | 210,170,120 | Enum.Material.Slate
+[Fix]   210 | Workspace.VillageCavern.Tier_vault.Lantern | 210,170,120 | Enum.Material.Slate
+[Fix]   210 | Workspace.VillageCavern.Tier_vault.Lantern | 210,170,120 | Enum.Material.Slate
+[Fix]   210 | Workspace.VillageCavern.Tier_vault.Lantern | 210,170,120 | Enum.Material.Slate
+[Fix]   210 | Workspace.VillageCavern.Tier_vault.Lantern cage | 210,170,120 | Enum.Material.Slate
+[Fix]   210 | Workspace.VillageCavern.Tier_vault.Lantern cage | 210,170,120 | Enum.Material.Slate
+[Fix]   210 | Workspace.VillageCavern.Tier_vault.Lantern | 210,170,120 | Enum.Material.Slate
+[Fix]   210 | Workspace.VillageCavern.Tier_vault.Lantern cage | 210,170,120 | Enum.Material.Slate
+[Fix] narrowed the room: 32 parts, about 30 wide and 50 long
+[Fix] shaft of light: 4.5 studs wide, spot 26 degrees, 1.4, range 36
+[Ground] 86 find plinths, 258 parts added, 86 of 86 have ground within one stud
+[Ground] under the timber seam (4347, -30, 909) the floor is Floor at y -34.0
+[Mine] tier y 30: 8 floor points, x 3960..4220, z 740..780
+[Mine] tier y 20: 5 floor points, x 4040..4220, z 680..700
+[Mine] tier y 10: 7 floor points, x 4040..4280, z 660..800
+[Mine] tier y 0: 105 floor points, x 3960..4300, z 620..800
+[Mine] tier y -110: 3 floor points, x 3960..4100, z 480..540
+[Mine] tier y -120: 98 floor points, x 3960..4240, z 460..620
+[Mine] lift: 25 parts, lowest at (6680, -2, 3296)
+[Mine] deep well: no part carries that name
+[Mine] mouth at (4000, 12, 745), deep tier at (0, 0, 0), drop 12 studs
+[Mine] stair, ramp or lift parts between the mouth and the deep tier: 5
+[Mine] link 1: RampDescent3 at (4095, -100, 555)
+[Mine] link 2: RampRimStair at (4000, -9, 689)
+[Mine] link 3: RampDescent1 at (4000, -20, 660)
+[Mine] link 4: RampDescent2 at (4045, -60, 600)
+[Mine] link 5: RampPromenadeA footing at (4000, -7, 970)
+[Clutter] street: 48 parts in 12 clusters
+[Clutter] plaza and Cutting House: 28 parts in 6 clusters
+[Clutter] mine mouth and tier one: 40 parts in 12 clusters
+[Clutter] climb: 21 parts in 6 clusters
+[Clutter] done: 137 parts, walking line clear on the street, plaza, mine mouth and bridge
+[Light] no day/night cycle in this place, so this pass leaves the light alone
+[Light] street: 26 lantern pools at 1.2 brightness, range 14, warm 0.964706, 0.745098, 0.470588; 2 dark gaps; sky fill 0.12
+[Light] plaza: bench spot 3.0 at range 30, warm 1, 0.784314, 0.509804; 4 edge lights at 0.5, range 16, cool 0.588235, 0.627451, 0.745098; one warm core 1.4
+[Light] mine mouth: mouth 2.4 range 26; tier one 1.2 range 18; tier two 0.7 range 14
+[Light] bottom tier: rig moved to the real seams at (4348, -114, 1143), floor y -117; 4 lanterns at 0.6, range 12; seam core 2.6, range 16, 0.588235, 0.862745, 0.823529
+[Light] climb: 8 dapple spots at 0.9, range 20; lookout lantern 2.0, range 24
+[Light] haze: 7 pit mist slabs, street and plaza clear, fog end 1200, ambient 24,24,32
+[Light] total lights: 50, all shadows off, all warm point lights under 3.1 brightness
+[Light] rig check: 24 lights, 0 more than 20 studs from a floor
+[TravelDoors] HOLLOW LANTERNS built at 4022, 0.6000000238418579, 802 -> place 107283362385679, clear height 8.00 studs
+[TravelDoors] LOST MERIDIAN built at 4022, 0.6000000238418579, 816 -> place 86033568702773, clear height 8.00 studs
+[TravelDoors] portal loop: 2 rifts, bands turn 18 deg/s, step at 12 studs
+[TravelDoors] place 102583151469622: 2 built, 0 adopted, 2 standing
+[Seam] floor at y -34.2, stand point ray hits Seam landing at 2.8
+[Grid] route y=-18 holes=744 filled=744
+[Grid] hole route 4020,-18,780
+[Grid] hole route 4020,-18,788
+[Grid] hole route 4020,-18,796
+[Grid] hole route 4020,-18,804
+[Grid] hole route 4020,-18,812
+[Grid] hole route 4020,-18,820
+[Grid] hole route 4020,-18,828
+[Grid] hole route 4020,-18,836
+[Grid] hole route 4020,-18,844
+[Grid] hole route 4020,-18,852
+[Grid] hole route 4020,-18,860
+[Grid] hole route 4020,-18,868
+[Grid] hole route 4020,-18,876
+[Grid] hole route 4020,-18,884
+[Grid] hole route 4020,-18,892
+[Grid] hole route 4020,-18,900
+[Grid] hole route 4028,-18,780
+[Grid] hole route 4028,-18,788
+[Grid] hole route 4028,-18,796
+[Grid] hole route 4028,-18,804
+[Grid] hole route 4028,-18,812
+[Grid] hole route 4028,-18,820
+[Grid] hole route 4028,-18,828
+[Grid] hole route 4028,-18,836
+[Grid] hole route 4028,-18,844
+[Grid] hole route 4028,-18,852
+[Grid] hole route 4028,-18,860
+[Grid] hole route 4028,-18,868
+[Grid] hole route 4028,-18,876
+[Grid] hole route 4028,-18,884
+[Grid] hole route 4028,-18,892
+[Grid] hole route 4028,-18,900
+[Grid] hole route 4036,-18,780
+[Grid] hole route 4036,-18,788
+[Grid] hole route 4036,-18,796
+[Grid] hole route 4036,-18,804
+[Grid] hole route 4036,-18,812
+[Grid] hole route 4036,-18,820
+[Grid] hole route 4036,-18,828
+[Grid] hole route 4036,-18,836
+[Grid] and 704 more holes
+[Grid] 744 holes found, 744 filled with slate
+[Board] Mundane_Lion hasBoard=true
+[Spawn] stray spawns under the map: 0 disabled
+[FallSave] ready: drop of 40 studs, fade of 1 s, cooldown 2 s, 9 spot names
+[Rig] fall rig at 6000,400,6000: 6 parts, tagged HG_Rig, gap 8 studs wide in the middle
+[Guard] spawn levelled: top was 1.00, floor is 2.00, top is now 2.00 (Dais)
+[Guard] test pad: HG_TestPad top 3.00 at 3990,806; HG_TestSlab bottom 6.20
+[Guard] spawn floor: HG_SpawnFloor top at 2.00, spawn top at 2.00
+[Guard] the village spawn is the only one on: Workspace.HG_Town_G0.HG_Town_G9_Props.HG_Spawn at 4000.0,1.5,812.0
+[Guard] ready: 1 player(s) watched, dead line -60, grace 6 s, respawn of a player who dies at spawn on
+[Guard] Studio: TestHarness still runs as well and turns RequiresNeck off for test characters
+[Harness] test characters get RequiresNeck off, so health stays up
+[Trees] stands down for trees: RusticForms owns all of them. 0 old trees removed, no spot read, 0.00 s
+[Cards] finds: 43 placed in the world, 0 waiting on a route
+[Cards] 2 modelled companions hidden, cards on, party of 3, bond 0..100
+[Cards] roster: 43 girls, Prism=2 Radiant=4 Lustrous=7 Polished=12 Rough=18
+[Cards] row sable|Sable Vane|Prism|Umbra
+[Cards] row orla|Orla Quill|Prism|Radiant
+[Cards] row ines|Ines Marrow|Radiant|Ember
+[Cards] row brannoc|Brannoc Wisp|Radiant|Gale
+[Cards] row ysolde|Ysolde Fen|Radiant|Verdant
+[Cards] row corin|Corin Slate|Radiant|Tide
+[Cards] row wrenna|Wrenna Pike|Lustrous|Tide
+[Cards] row cass|Cass Loom|Lustrous|Ember
+[Cards] row nell|Nell Farrow|Lustrous|Verdant
+[Cards] row ode|Ode Ashby|Lustrous|Gale
+[Cards] row tamsin|Tamsin Vell|Lustrous|Umbra
+[Cards] row rook|Rook Halloway|Lustrous|Radiant
+[Cards] row mira|Mira Sedge|Lustrous|Tide
+[Cards] row pippa|Pippa Posy|Polished|Radiant
+[Cards] row bess|Bess Crag|Polished|Ember
+[Cards] row ivo|Ivo Penn|Polished|Tide
+[Cards] row lune|Lune Mock|Polished|Verdant
+[Cards] row sera|Sera Thistle|Polished|Gale
+[Cards] row odile|Odile Nett|Polished|Umbra
+[Cards] row fen|Fen Marlowe|Polished|Radiant
+[Cards] row greta|Greta Sorrel|Polished|Ember
+[Cards] row pip|Pip Wexley|Polished|Tide
+[Cards] row anwe|Anwe Hatch|Polished|Verdant
+[Cards] row dora|Dora Penry|Polished|Gale
+[Cards] row tove|Tove Sandry|Polished|Radiant
+[Cards] row mica|Mica Vale|Rough|Verdant
+[Cards] row tavi|Tavi Flint|Rough|Ember
+[Cards] row hild|Hild Fenwick|Rough|Ember
+[Cards] row mara|Mara Copp|Rough|Tide
+[Cards] row nan|Nan Sill|Rough|Verdant
+[Cards] row tobit|Tobit Rye|Rough|Gale
+[Cards] row elska|Elska Dimm|Rough|Umbra
+[Cards] row wren|Wren Stub|Rough|Radiant
+[Cards] row kit|Kit Tolley|Rough|Ember
+[Cards] row sook|Sook Fern|Rough|Tide
+[Cards] row bree|Bree Odam|Rough|Verdant
+[Cards] row coby|Coby Hobb|Rough|Gale
+[Cards] row lyn|Lyn Sallow|Rough|Umbra
+[Cards] row peg|Peg Doss|Rough|Radiant
+[Cards] row letty|Letty Brim|Rough|Ember
+[Cards] row ria|Ria Tull|Rough|Tide
+[Cards] row june|June Moss|Rough|Verdant
+[Cards] row ede|Ede Prowse|Rough|Gale
+[Guard] Mundane_Lion: 2 leg(s) collide again
+[Harness] Mundane_Lion: RequiresNeck off, joints 105, hp 100 state Enum.HumanoidStateType.Running
+[Paint] pass 58: four batches
+[Paint] batch 1: 6275 parts painted, 0 already in the palette, 13 groups, 268 Neon parts left as lights
+[Paint] batch 2: 7025 parts painted, 0 already in the palette, 5 groups, 122 Neon parts left as lights
+[Paint] batch 3: 2189 parts painted, 53 already in the palette, 10 groups, 77 Neon parts left as lights | not found: Foliage
+[Paint] seam pieces added: 0
+[Paint] batch 4 sweep: 9800 parts painted that no batch had reached
+[Paint] batch 4 audit: 30920 parts in the world, 253 dressed characters skipped, 0 still plain
+[Paint] total painted 25289, matched 53, Neon kept 467, plain left 0
+[Creatures] CaveBat in VillageCavern: 4 motions
+[Creatures] GlowMoth in VillageCavern: 6 motions
+[Creatures] RockBeetle in VillageCavern: 3 motions
+[Creatures] Mundane_Lion in VillageCavern: 1 motions
+[Creatures] CaveBat: breathe, sway, breathe, sway
+[Creatures] GlowMoth: breathe, sway, breathe, sway, breathe, sway
+[Creatures] RockBeetle: breathe, neckt, sway
+[Creatures] Mundane_Lion: breathe
+[Creatures] idle motions: 14 on 7 models
+[World] effect parts 30 emitters 8 plants 95 lanterns 233 seams 0 crystals 79 cores 0 smoke 8
+[Folk] Marlow dressed: skin 0.588235, 0.454902, 0.360784, cloth 0.376471, 0.27451, 0.188235, accent 0.729412, 0.572549, 0.329412, prop ledger, loops idle+wipe
+[Folk] Ida dressed: skin 0.698039, 0.556863, 0.439216, cloth 0.494118, 0.368627, 0.25098, accent 0.627451, 0.407843, 0.258824, prop basket, loops idle+sort
+[Folk] Nell dressed: skin 0.439216, 0.321569, 0.25098, cloth 0.619608, 0.54902, 0.454902, accent 1, 0.768627, 0.470588, prop fish, loops idle+mend
+[Folk] Sedge dressed: skin 0.588235, 0.454902, 0.360784, cloth 0.376471, 0.27451, 0.188235, accent 0.729412, 0.572549, 0.329412, prop lantern, loops idle+swing
+[Folk] Bram dressed: skin 0.439216, 0.321569, 0.25098, cloth 0.14902, 0.133333, 0.156863, accent 0.486275, 0.329412, 0.227451, prop hammer, loops idle+hammer
+[Folk] Toby dressed: skin 0.588235, 0.454902, 0.360784, cloth 0.494118, 0.368627, 0.25098, accent 0.619608, 0.54902, 0.454902, prop rope, loops idle+coil
+[Folk] Rowe dressed: skin 0.698039, 0.556863, 0.439216, cloth 0.517647, 0.509804, 0.486275, accent 0.729412, 0.572549, 0.329412, prop keys, loops idle+jangle
+[Folk] Pip dressed: skin 0.588235, 0.454902, 0.360784, cloth 0.376471, 0.27451, 0.188235, accent 0.376471, 0.486275, 0.305882, prop broom, loops idle+sweep
+[Folk] Ottilie dressed: skin 0.439216, 0.321569, 0.25098, cloth 0.839216, 0.788235, 0.690196, accent 0.627451, 0.407843, 0.258824, prop pot, loops idle+stir
+[Folk] 9 of 9 dressed in the palette, 9 props moving, facing loop on
+[Companions] 1 floating cards, cards on
+[Creature] beetle skinned: body 0.517647, 0.509804, 0.486275, trim 0.486275, 0.329412, 0.227451, eyes 1, 0.690196, 0.376471 (2 eye parts), lives timber workings, floor, second motion crest+eye pulse
+[Creature] moth skinned: body 0.619608, 0.54902, 0.454902, trim 0.729412, 0.572549, 0.329412, eyes 1, 0.690196, 0.376471 (2 eye parts), lives timber workings, in the air, second motion crest+eye pulse
+[Creature] moth skinned: body 0.619608, 0.54902, 0.454902, trim 0.729412, 0.572549, 0.329412, eyes 1, 0.690196, 0.376471 (2 eye parts), lives timber workings, in the air, second motion crest+eye pulse
+[Creature] moth skinned: body 0.619608, 0.54902, 0.454902, trim 0.729412, 0.572549, 0.329412, eyes 1, 0.690196, 0.376471 (2 eye parts), lives timber workings, in the air, second motion crest+eye pulse
+[Creature] crab skinned: body 0.486275, 0.329412, 0.227451, trim 0.517647, 0.509804, 0.486275, eyes 0.470588, 0.878431, 0.901961 (4 eye parts), lives dark workings, floor, second motion crest+eye pulse
+[Creature] bat skinned: body 0.14902, 0.133333, 0.156863, trim 0.627451, 0.407843, 0.258824, eyes 0.470588, 0.878431, 0.901961 (2 eye parts), lives vault workings, ceiling, second motion crest+eye pulse
+[Creature] bat skinned: body 0.14902, 0.133333, 0.156863, trim 0.627451, 0.407843, 0.258824, eyes 0.470588, 0.878431, 0.901961 (2 eye parts), lives vault workings, ceiling, second motion crest+eye pulse
+[Creature] 7 crests moving, 5 kinds in the palette
+[Look] air: HG_Atmosphere density 0.18, haze 2.40, sky HG_Sky, 0 made
+[Look] stage 1: repaint
+[Look] repaint: 302 parts repainted, 9327 already matched, 13 groups left natural, 86 pale fence-line parts repainted
+[Look] stage 2: light
+[Look] air: HG_Atmosphere density 0.18, haze 2.40, sky HG_Sky, 0 made
+[Day] cycle started: 45 minutes a day, 112 seconds an hour, 0.0 hour steps at 4 Hz, 1 write(s)
+[ZoneLight] 3 named areas: LightZone_Mine (69 x 244 x 198 studs), LightZone_Vault (67 x 34 x 86 studs), LightZone_DeepHall (142 x 72 x 125 studs); the look is the client's, this module only holds the clock
+[ZoneLight] LightZone_Mine: brightness 0.45, ambient 34/34/42, outdoor 30/30/38, fog 58/60/70 0..260, exposure 0.08, clock 14.0
+[ZoneLight] LightZone_Vault: brightness 0.30, ambient 26/22/36, outdoor 22/20/32, fog 20/20/28 6..120, exposure 0.12, clock 15.0
+[ZoneLight] LightZone_DeepHall: brightness 0.50, ambient 40/34/30, outdoor 34/30/28, fog 48/44/40 0..200, exposure 0.06, clock 14.5
+[ZoneLight] fade 0.4 s, smallest area wins, no height rule
+[Look] surface light is on the slow day/night cycle; the mine keeps its own dark look
+[Look] lanterns: 85 placed in the plaza and along the street, 85 total lights so far
+[Look] brazier at 4300,985 found no clear air in 8 tries, skipped
+[Look] brazier at 4300,1085 found no clear air in 8 tries, skipped
+[Look] braziers: 4 in the workings, 89 lights total so far
+[Look] stage 3: heights
+[Look] heights: 2 decks and bridges on HG_WellmouthWalkways, street y 0.4, top deck y 9.4
+[Look] stage 4: props
+[Look] props: 10 built (windlass, scaffolds, bell, strings, cart, shrine, hoist goods, 24 moss patches)
+[Look] stage 5: clutter
+[Look] clutter: 14 clusters (barrels, rope, sacks, herbs) clear of the walk lines and pads
+[Look] done: repainted 302, matched 9327, lanterns 166, braziers 4, props 28, clutter 11, lights 170
+[Light] the day/night cycle owns the surface light; this dark baseline is kept for the workings
+[Light] street: 26 lantern pools at 1.2 brightness, range 14, warm 0.964706, 0.745098, 0.470588; 2 dark gaps; sky fill 0.12
+[Light] plaza: bench spot 3.0 at range 30, warm 1, 0.784314, 0.509804; 4 edge lights at 0.5, range 16, cool 0.588235, 0.627451, 0.745098; one warm core 1.4
+[Light] mine mouth: mouth 2.4 range 26; tier one 1.2 range 18; tier two 0.7 range 14
+[Light] bottom tier: rig moved to the real seams at (4348, -114, 1143), floor y -117; 4 lanterns at 0.6, range 12; seam core 2.6, range 16, 0.588235, 0.862745, 0.823529
+[Light] climb: 8 dapple spots at 0.9, range 20; lookout lantern 2.0, range 24
+[Light] haze: 7 pit mist slabs, street and plaza clear, fog end 1200, ambient 24,24,32
+[Light] total lights: 100, all shadows off, all warm point lights under 3.1 brightness
+[Light] rig check: 24 lights, 0 more than 20 studs from a floor
+[Light] reapplied after the look pass, the rig owns the baseline
+[Cavern] seam lamps: 52 set by the tier rule, 3 extra lights off, 2 buried lanterns taken out
+[MineAir] 4 slots, one loop at 4 looks a second, dust and sound pooled
+[VillageCavern] tiers=3 seams=52 ledgeY=0.1
+[ToolUse] ready: HG_ToolRemotes.HG_ToolUse guards pickaxe, sack, lantern, spyglass, shield, bandage
+[Shop] ready: 2 items, wallet in shards
+[Ride] ready: skates 26, bike 34, reli-bike 42, walk 18
+[Cards] remotes already in place, start skipped
+[Guide] Mundane_Lion got her first Gemkin mica free, once
+[Guide] ready: guidebook remote and the free first girl
+[Party] ready: 3 slots, team 1 live from the mining team, teams 2 and 3 locked
+[Ride] client ready: RIDE button in the bottom row, camera hold on a buy
+[Cards] remotes found on attempt 5
+[Cards] client ready: 43 girls, party mica
+[TravelDoors] HOLLOW LANTERNS at 4022, 0.6000000238418579, 802 -> place 107283362385679
+[TravelDoors] LOST MERIDIAN at 4022, 0.6000000238418579, 816 -> place 86033568702773
+[TravelDoors] place 102583151469622: 0 door(s) built, 2 standing
+[Roblox][sabuiltin_Assistant.rbxm.Assistant.Packages._Index.AssistantUI.AssistantUI.Actions.ExecuteLuauActions] The execute_luau changed camera type. Resetting from Enum.CameraType.Scriptable back to Enum.CameraType.Custom
+[People] Toby reached waypoint 2 at 4140,3,800
+HG_ClearBlockers: walkway to the timber workings stair clear, parts removed = 4
+[FallSave] forgot ground after a move of 119.2 studs
+[People] Toby reached waypoint 3 at 4140,3,770
+[CreatureLife] 7 creatures awake, 1 seams kept clear, flee at 8 studs, 1 tick of 0.10 s
+[CreatureLife] lantern moths: 3 of a hard max of 6 (0 hidden)
+[CreatureLife] LanternMoth: 3
+[CreatureLife] CaveCrab: 1
+[CreatureLife] SandSkitter: 0
+[CreatureLife] GeodeGrub: 1
+[CreatureLife] CaveBat: 2
+[CreatureLife] Mundane_Lion: 0
+[People] Rowe reached waypoint 2 at 4060,3,806
+[People] Toby reached waypoint 4 at 4100,3,770
+[FallSave] forgot ground after a move of 122.2 studs

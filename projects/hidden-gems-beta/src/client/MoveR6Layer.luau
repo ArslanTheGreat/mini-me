@@ -1,6 +1,6 @@
 --!nonstrict
 -- StarterPlayerScripts/BetaClient/MoveR6Layer
--- ROUND 4 of the R6 movement cycle on the confirmed R6 rig.
+-- ROUND 5 of the R6 movement cycle on the confirmed R6 rig.
 -- The stock Animate LocalScript keeps playing the stock walk clip (180426354); this module only adds
 -- C0 rotations on top of the captured rest C0. It never writes Transform and never plays or stops a clip,
 -- so the walk and run stay live the whole time. Runs at Character + 9: after MoveFeel (+1), before
@@ -13,11 +13,15 @@
 -- sprint row.
 -- Round 3 (kept): chest twist with the stride on RootJoint, hips counter-rotate against it through the hip
 -- C0 yaw, and the body banks into a turn by the measured yaw rate (8 deg at 200 deg/s).
--- Round 4 fault (round 3 Play): the arms do not swing together. The right arm stays pinned up at 84/74 deg
--- by the tool hold (pickaxe), the left arm is only the stock swing, so the body reads lopsided next to the
--- owner's clips. Fix: both shoulders are driven through their C0 (the stock shoulder swing is read off the
--- posed arm parts, the pin on the right arm is countered by a small closed-loop correction), arms swing
--- opposite each other, wider at sprint speed and opening a little outward on the forward swing.
+-- Round 4 (kept): both shoulders driven through C0, opposite phase, wider at sprint, opening outward on
+-- the forward swing, tool-hold pin on the right arm cancelled.
+-- Round 5 fault (round 4 Play): everything snapped. The first stride started at full amplitude (hipFL
+-- -65.2 at 0.20 s after the start), on stop the hip and arm C0 extras dropped to 0.0 in one frame and the
+-- right arm jumped back up to the tool hold, and walk<->sprint numbers jumped with the raw speed.
+-- Fix: a momentum envelope. An underdamped power spring scales the whole stride and arm swing (first step
+-- 40% of full, builds over ~0.35 s, 4% overshoot at full stride, settles back to 1); after a stop the
+-- leftover hip/arm extras and twist/bank ease out over ~0.3 s instead of snapping; walk<->sprint numbers
+-- blend over 0.16 s.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -30,7 +34,7 @@ MoveR6Layer.RENDER_NAME = "HG_MoveR6Layer"
 MoveR6Layer.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 9
 MoveR6Layer.RENDER_WRITER = "R6 RootJoint/hip/shoulder C0 offsets after Animator"
 
-MoveR6Layer.ROUND = 4
+MoveR6Layer.ROUND = 5
 
 -- Angles in degrees, times in seconds. enter = 0.25 s to the lean (90% at 0.25 s), leave = 0.30 s settle.
 MoveR6Layer.LEAN = {
@@ -75,6 +79,21 @@ MoveR6Layer.ARMS = {
 }
 
 local ARMS = MoveR6Layer.ARMS
+
+-- Round 5: momentum envelope. firstStep = share of full stride on the first step; spring = underdamped
+-- spring (stiffness k, damping c) that builds the power, lets the full stride extend ~4% past, then
+-- settles at 1; settle = seconds for the leftover hip/arm extras to fade after a stop; runBlend = seconds
+-- to blend the walk<->sprint numbers; twistLeave / bankLeave = settle times for twist and bank on stop.
+MoveR6Layer.MOMENTUM = {
+	firstStep = 0.40,
+	spring = { k = 55.0, c = 9.5 },
+	settle = 0.30,
+	runBlend = 0.16,
+	twistLeave = 0.22,
+	bankLeave = 0.25,
+}
+
+local MOM = MoveR6Layer.MOMENTUM
 
 local JOINT_KEYS = {
 	RootJoint = "root",
@@ -151,6 +170,13 @@ local function capture(character)
 		bank = 0,
 		armExtraLeft = 0,
 		armExtraRight = 0,
+		outLeft = 0,
+		outRight = 0,
+		armOutLeft = 0,
+		armOutRight = 0,
+		power = 0,
+		powerVel = 0,
+		runBlend = 0,
 		lastYaw = nil,
 		yawRate = 0,
 		wrote = {},
@@ -271,7 +297,14 @@ local function frame(dt: number)
 		state.bank = 0
 		state.armExtraLeft = 0
 		state.armExtraRight = 0
-		publish(state, 0, 0, 0, 0, 0, 0, 1)
+		state.outLeft = 0
+		state.outRight = 0
+		state.armOutLeft = 0
+		state.armOutRight = 0
+		state.power = 0
+		state.powerVel = 0
+		state.runBlend = 0
+		publish(state, 0, 0, 0, 0, 0, 0, MOM.firstStep)
 		return
 	end
 
@@ -282,12 +315,41 @@ local function frame(dt: number)
 	local onGround = humanoidState == Enum.HumanoidStateType.Running or humanoidState == Enum.HumanoidStateType.Landed
 	local moving = onGround and (clip == "walk" or clip == "run") and speed > LEAN.quiet
 
+	-- Round 5: walk<->sprint numbers blend over 0.16 s instead of following the raw speed in one step.
+	local rawRunBlend = 0
+	if moving then
+		rawRunBlend = math.clamp((speed - 18) / 8, 0, 1)
+	end
+	state.runBlend += (rawRunBlend - state.runBlend) * alpha(dt, MOM.runBlend)
+	if rawRunBlend == 0 and state.runBlend < 0.01 then
+		state.runBlend = 0
+	end
+	local runBlend = state.runBlend
+
+	-- Round 5: momentum power spring. Target 1 while moving, 0 at rest. Underdamped, so the full stride
+	-- extends slightly past full before settling at 1; at rest it falls to 0 over about 0.3 s.
+	local step = math.clamp(dt or 0, 0, 0.05)
+	local powerTarget = if moving then 1 else 0
+	state.powerVel += ((powerTarget - state.power) * MOM.spring.k - state.powerVel * MOM.spring.c) * step
+	state.power += state.powerVel * step
+	if not moving then
+		if state.power < 0 then
+			state.power = 0
+			if state.powerVel < 0 then
+				state.powerVel = 0
+			end
+		end
+		if state.power < 0.004 and math.abs(state.powerVel) < 0.02 then
+			state.power = 0
+			state.powerVel = 0
+		end
+	end
+	local scale = MOM.firstStep + (1 - MOM.firstStep) * state.power
+
 	-- Lean target follows the real ground speed: 0 at rest, 5 at a walk (18), 15 at a sprint (26).
 	local target = 0
-	local runBlend = 0
 	if moving then
 		local walkShare = math.clamp(speed / 18, 0, 1)
-		runBlend = math.clamp((speed - 18) / 8, 0, 1)
 		target = LEAN.walk * walkShare + (LEAN.sprint - LEAN.walk) * runBlend
 	end
 	local seconds = if target > state.lean then LEAN.enter else LEAN.leave
@@ -303,17 +365,18 @@ local function frame(dt: number)
 	if state.lastYaw ~= nil and dt and dt > 0.0001 and moving then
 		yawRateNow = shortest(state.lastYaw, yawNow) / dt
 	end
+	local bankEase = if moving then ROTATE.bank.ease else MOM.bankLeave
 	state.lastYaw = yawNow
-	state.yawRate += (yawRateNow - state.yawRate) * alpha(dt, ROTATE.bank.ease)
+	state.yawRate += (yawRateNow - state.yawRate) * alpha(dt, bankEase)
 	if not moving then
-		state.yawRate *= (1 - alpha(dt, ROTATE.bank.ease))
+		state.yawRate *= (1 - alpha(dt, bankEase))
 	end
 	local bankTarget = 0
 	if moving then
 		-- Turning right (negative yaw rate) banks the top to the right (probe roll positive).
 		bankTarget = ROTATE.bank.max * math.clamp(-state.yawRate / ROTATE.bank.ref, -1, 1)
 	end
-	state.bank += (bankTarget - state.bank) * alpha(dt, ROTATE.bank.ease)
+	state.bank += (bankTarget - state.bank) * alpha(dt, bankEase)
 	if math.abs(state.bank) < 0.05 and bankTarget == 0 then
 		state.bank = 0
 	end
@@ -323,20 +386,53 @@ local function frame(dt: number)
 	local extraLeft, outLeft, extraRight, outRight = 0, 0, 0, 0
 	local clipLeft = 0
 	local twistTarget = 0
-	if moving and hips.leftHip and hips.rightHip and state.baseC0.leftHip and state.baseC0.rightHip then
+	local hipsReady = hips.leftHip and hips.rightHip and state.baseC0.leftHip and state.baseC0.rightHip
+	if moving and hipsReady then
 		local row = { walk = STRIDE.walk, sprint = STRIDE.sprint }
 		clipLeft = limbPitch(state.torso, state.leftLeg, state.extraLeft)
 		local clipRight = limbPitch(state.torso, state.rightLeg, state.extraRight)
-		extraLeft, outLeft = strideExtra(clipLeft, row, runBlend)
-		extraRight, outRight = strideExtra(clipRight, row, runBlend)
+		local reachL, openL = strideExtra(clipLeft, row, runBlend)
+		local reachR, openR = strideExtra(clipRight, row, runBlend)
+		-- Round 5: the power scale grows the clip's own swing and the add-on together; under 1 it is the
+		-- short first step (the clip swing is held back by (scale - 1) * clip).
+		extraLeft = (scale - 1) * clipLeft + scale * reachL
+		extraRight = (scale - 1) * clipRight + scale * reachR
+		outLeft = scale * openL
+		outRight = scale * openR
 		state.phase = math.clamp((clipLeft + 66) / 110, 0, 1)
 		local s = math.clamp(clipLeft / ROTATE.twistPeak, -1, 1)
 		local twistFull = ROTATE.twist.walk + (ROTATE.twist.sprint - ROTATE.twist.walk) * runBlend
-		twistTarget = twistFull * s
+		twistTarget = twistFull * s * math.min(1, scale)
+	else
+		-- Round 5: after a stop the leftover hip extra and opening ease out instead of snapping.
+		local k = alpha(dt, MOM.settle)
+		extraLeft = state.extraLeft * (1 - k)
+		extraRight = state.extraRight * (1 - k)
+		outLeft = state.outLeft * (1 - k)
+		outRight = state.outRight * (1 - k)
+		if math.abs(extraLeft) < 0.05 then
+			extraLeft = 0
+		end
+		if math.abs(extraRight) < 0.05 then
+			extraRight = 0
+		end
+		if outLeft < 0.05 then
+			outLeft = 0
+		end
+		if outRight < 0.05 then
+			outRight = 0
+		end
+		state.phase += (0 - state.phase) * k
+		if state.phase < 0.01 then
+			state.phase = 0
+		end
 	end
 	state.extraLeft = extraLeft
 	state.extraRight = extraRight
-	state.twist += (twistTarget - state.twist) * alpha(dt, 0.10)
+	state.outLeft = outLeft
+	state.outRight = outRight
+	local twistSeconds = if moving then 0.10 else MOM.twistLeave
+	state.twist += (twistTarget - state.twist) * alpha(dt, twistSeconds)
 	if twistTarget == 0 and math.abs(state.twist) < 0.05 then
 		state.twist = 0
 	end
@@ -369,22 +465,45 @@ local function frame(dt: number)
 	-- right arm mirrors it, and its C0 takes out the tool hold pin with a one-step closed-loop correction.
 	local armExtraLeft, armExtraRight = 0, 0
 	local armOutLeft, armOutRight = 0, 0
-	if moving and hips.leftShoulder and hips.rightShoulder and state.baseC0.leftShoulder and state.baseC0.rightShoulder and state.leftArm and state.rightArm then
+	local shouldersReady = hips.leftShoulder and hips.rightShoulder and state.baseC0.leftShoulder and state.baseC0.rightShoulder and state.leftArm and state.rightArm
+	if moving and hipsReady and shouldersReady then
 		local measuredLeft = limbPitch(state.torso, state.leftArm, 0)
 		local measuredRight = limbPitch(state.torso, state.rightArm, 0)
 		local clipArm = measuredLeft - state.armExtraLeft
 		local gain = ARMS.gain.walk + (ARMS.gain.sprint - ARMS.gain.walk) * runBlend
-		local desiredLeft = clipArm * (1 + gain)
-		local desiredRight = -clipArm * (1 + gain)
+		local desiredLeft = scale * clipArm * (1 + gain)
+		local desiredRight = -scale * clipArm * (1 + gain)
 		local outFull = ARMS.out.walk + (ARMS.out.sprint - ARMS.out.walk) * runBlend
 		local fwd = clipArm / ARMS.armPeak
 		armExtraLeft = math.clamp(state.armExtraLeft + (desiredLeft - measuredLeft), ARMS.clampMin, ARMS.clampMax)
 		armExtraRight = math.clamp(state.armExtraRight + (desiredRight - measuredRight), ARMS.clampMin, ARMS.clampMax)
-		armOutLeft = outFull * math.clamp(fwd, 0, 1)
-		armOutRight = outFull * math.clamp(-fwd, 0, 1)
+		armOutLeft = scale * outFull * math.clamp(fwd, 0, 1)
+		armOutRight = scale * outFull * math.clamp(-fwd, 0, 1)
+	else
+		-- Round 5: after a stop the arm C0 extras ease back to rest (the right arm drifts up to the tool
+		-- hold instead of jumping to it in one frame).
+		local k = alpha(dt, MOM.settle)
+		armExtraLeft = state.armExtraLeft * (1 - k)
+		armExtraRight = state.armExtraRight * (1 - k)
+		armOutLeft = state.armOutLeft * (1 - k)
+		armOutRight = state.armOutRight * (1 - k)
+		if math.abs(armExtraLeft) < 0.1 then
+			armExtraLeft = 0
+		end
+		if math.abs(armExtraRight) < 0.1 then
+			armExtraRight = 0
+		end
+		if armOutLeft < 0.05 then
+			armOutLeft = 0
+		end
+		if armOutRight < 0.05 then
+			armOutRight = 0
+		end
 	end
 	state.armExtraLeft = armExtraLeft
 	state.armExtraRight = armExtraRight
+	state.armOutLeft = armOutLeft
+	state.armOutRight = armOutRight
 	if armExtraLeft ~= 0 or armOutLeft ~= 0 then
 		hips.leftShoulder.C0 = pivotAngles(state.baseC0.leftShoulder, math.rad(armExtraLeft), 0, -math.rad(armOutLeft))
 		state.wrote.leftShoulder = true
@@ -398,7 +517,7 @@ local function frame(dt: number)
 		restore(state, "rightShoulder")
 	end
 
-	publish(state, state.lean, state.twist, extraLeft, armExtraLeft, state.bank, state.phase, 1)
+	publish(state, state.lean, state.twist, extraLeft, armExtraLeft, state.bank, state.phase, scale)
 end
 
 player.CharacterRemoving:Connect(function(character)
@@ -420,5 +539,7 @@ print(string.format("[MoveR6] round %d rotate: twist walk %.1f sprint %.1f, pelv
 	MoveR6Layer.ROUND, ROTATE.twist.walk, ROTATE.twist.sprint, ROTATE.pelvis, ROTATE.bank.max, ROTATE.bank.ref))
 print(string.format("[MoveR6] round %d arms: gain walk %.2f sprint %.2f, out walk %.1f sprint %.1f",
 	MoveR6Layer.ROUND, ARMS.gain.walk, ARMS.gain.sprint, ARMS.out.walk, ARMS.out.sprint))
+print(string.format("[MoveR6] round %d momentum: firstStep %.2f, spring k %.0f c %.1f, settle %.2f s, runBlend %.2f s",
+	MoveR6Layer.ROUND, MOM.firstStep, MOM.spring.k, MOM.spring.c, MOM.settle, MOM.runBlend))
 
 return MoveR6Layer
