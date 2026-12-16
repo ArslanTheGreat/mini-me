@@ -160,6 +160,15 @@ newly passed by this change.
 The frame folder `captures/r6-accept/frames-fix/` and clip `swing-fix.mp4` are named by the report
 but are not present in this workspace.
 
+**Post-acceptance pickaxe pose fix (clip 8860, `captures/pickaxe-clip-8860/`).** The real Studio
+Play proof on `321abb99` measured the grip and timing pass, but the shoulder C0 pitch read
+0 / +15 / -75 / -95 / 0 against clip 8860's +60 / -30 / -30, contact roll read 1.45 against -40,
+and the contact pick head sat +4.98 above the sole / +1.78 ahead of the hip against the clip's
++0.64 / +2.87. The repo fix makes the R6 shoulder pitch the clip's `RightShoulder` value directly
+and gives stage 1 contact the row-7 roll -40; `scripts/test/test_pickaxe_pose_8860.py` guards the
+numbers and the no-overhead band. It is not Play-verified yet: row 7 and row 10 stay OPEN until the
+next PC Play pass, and the contact head position needs a real Studio re-read.
+
 **Dressing note.** No fake hair, collar or painted-colour objects existed in the place copy, so the
 mashup on the owner's screen must have come from the build script that ran before `5f83ead`. The
 repo copy is clean: `BlockyBody.luau` has no `HG_Collar`, `HG_Hair`, fixed paint or welds, and

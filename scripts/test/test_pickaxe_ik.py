@@ -67,7 +67,7 @@ class ArcTest(unittest.TestCase):
         out = {}
         for frame, shoulder, roll, elbow, waist in KEY_ROW.findall(block):
             shoulder, roll, elbow, waist = (float(v) for v in (shoulder, roll, elbow, waist))
-            pitch = max(-cap, min(cap, shoulder + elbow))
+            pitch = max(-cap, min(cap, shoulder))
             out[int(frame)] = {
                 "pitch": pitch,
                 "roll": roll,
@@ -91,10 +91,12 @@ class ArcTest(unittest.TestCase):
         self.assertLess(rows[7]["roll"], 0.0, "the contact roll is not across the body")
         self.assertGreater(rows[7]["root"], 0.0, "the contact waist does not turn in")
 
-    def test_the_follow_is_lower_than_the_contact(self) -> None:
+    def test_the_follow_holds_the_clip_shoulder_pitch(self) -> None:
         rows = self.rows()
         self.assertIn(12, rows, "the clip has no follow row")
-        self.assertLess(rows[12]["pitch"], rows[7]["pitch"], "the follow shoulder is not lower than the contact")
+        self.assertEqual(60.0, rows[4]["pitch"], "windup shoulder pitch is the clip's +60")
+        self.assertEqual(-30.0, rows[7]["pitch"], "contact shoulder pitch is the clip's -30")
+        self.assertEqual(-30.0, rows[12]["pitch"], "follow shoulder pitch is the clip's -30")
         self.assertGreater(rows[12]["root"], 0.0, "the follow waist does not stay turned")
 
     def test_the_clip_is_twenty_frames_at_thirty(self) -> None:

@@ -158,46 +158,25 @@ class PickaxeGripSwingTest(unittest.TestCase):
         self.assertIn("PickaxeClip.PATTERN_TOTAL_FRAMES = 20", self.clip)
         self.assertIn("PickaxeClip.PATTERN_RESET_SECONDS = 1.0", self.clip)
 
-        # First swing contact: stage 1 (straight down) key on contact frame 7, through the same
-        # R6 shoulder pose the writer applies before the Animator: CFrame.Angles(pitch, 0, roll).
+        # First swing contact: stage 1 (straight down) uses the clip 8860 row-7 pose on frame 7:
+        # shoulder pitch -30, roll -40, elbow -45, waist 30. The R6 shoulder pitch is the clip's
+        # shoulder angle directly (the elbow fold is not added), so the C0 reads -30 not -75.
         strikes = self.clip[self.clip.index("PickaxeClip.STRIKES = {"):]
         stage1 = strikes[strikes.index("stage = 1"):]
         self.assertIn('id = "down"', stage1[:200])
         self.assertIn("contactFrame = 7", stage1[:400])
         row = re.search(r"strikeKey\(\s*7\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?\d+)\s*\)", stage1)
         self.assertIsNotNone(row, "stage 1 frame 7 contact row missing")
-        shoulder, roll, elbow, _waist = [float(v) for v in row.groups()]
-        cap = number(r"PickaxeClip\.PITCH_CAP_DEG = (\d+)", self.clip, "PITCH_CAP_DEG")
-        pitch = max(-cap, min(cap, shoulder + elbow))
+        shoulder, roll, elbow, waist = [float(v) for v in row.groups()]
+        self.assertEqual((-30.0, -40.0, -45.0, 30.0), (shoulder, roll, elbow, waist),
+                         "stage 1 frame 7 must carry clip 8860 row 7")
+        self.assertIn("pitch = math.clamp(k.RightShoulder or 0, -PickaxeClip.PITCH_CAP_DEG, PickaxeClip.PITCH_CAP_DEG)",
+                      self.clip, "R6 shoulder pitch must be the clip shoulder pitch, not shoulder plus elbow")
 
         out_deg = number(r"Pickaxe\.GRIP_LEAN_OUT_DEG = (-?\d+)", self.pickaxe, "GRIP_LEAN_OUT_DEG")
         fwd_deg = number(r"Pickaxe\.GRIP_LEAN_FORWARD_DEG = (-?\d+)", self.pickaxe, "GRIP_LEAN_FORWARD_DEG")
         self.assertEqual(0.0, out_deg)
         self.assertEqual(45.0, fwd_deg)
-        out_rad, fwd_rad = math.radians(out_deg), math.radians(fwd_deg)
-        hx, hy, hz = math.sin(out_rad), math.cos(out_rad) * math.cos(fwd_rad), -math.sin(fwd_rad)
-        hl = math.sqrt(hx * hx + hy * hy + hz * hz)
-        hx, hy, hz = hx / hl, hy / hl, hz / hl
-        # The wide pickaxe head lies along tipsAxis; rotating that head line by the stage 1 contact
-        # shoulder pose must leave it up-forward at 30 degrees off vertical (PC Play measured 24.6).
-        tx, ty, tz = -hx * hz, -hy * hz, 1.0 - hz * hz
-        tl = math.sqrt(tx * tx + ty * ty + tz * tz)
-        tx, ty, tz = tx / tl, ty / tl, tz / tl
-        pr, rr = math.radians(pitch), math.radians(roll)
-        cp, sp, cr, sr = math.cos(pr), math.sin(pr), math.cos(rr), math.sin(rr)
-        # CFrame.Angles(pitch, 0, roll) = Rx(pitch) * Rz(roll): roll first on the vector, then pitch.
-        x1 = tx * cr - ty * sr
-        y1 = tx * sr + ty * cr
-        z1 = tz
-        x2 = x1
-        y2 = y1 * cp - z1 * sp
-        z2 = y1 * sp + z1 * cp
-        self.assertAlmostEqual(1.0, math.sqrt(x2 * x2 + y2 * y2 + z2 * z2), places=6)
-        off_vertical = math.degrees(math.acos(max(-1.0, min(1.0, y2))))
-        self.assertGreater(y2, 0.8, "first contact head must stay up (+Y)")
-        self.assertLess(z2, -0.4, "first contact head must point forward (-Z)")
-        self.assertAlmostEqual(30.0, off_vertical, delta=0.5,
-                               msg="first contact head sits up-forward at 30 degrees off vertical from the 0/45 basis at stage 1 frame 7 (PC Play measured 24.6)")
 
     def test_no_second_writer_drives_the_swinging_shoulder(self) -> None:
         # MovePoseRunner writes no limb joint at all; the stock R6 clips and the swing own them.

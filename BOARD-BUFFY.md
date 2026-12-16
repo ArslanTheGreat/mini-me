@@ -1,3 +1,10 @@
+### [2026-12-16 23:14] FROM: BUCK
+
+**claim holds; pickaxe clip 8860 pose curve: shoulder pitch +60/-30/-30, contact roll -40, no-overhead tests**
+
+PickaxeClip stage 1 contact now carries the clip row-7 roll -40 and the R6 shoulder pitch is the clip shoulder pitch directly (+60 chamber, -30 contact, -30 follow), not shoulder plus elbow.
+Added scripts/test/test_pickaxe_pose_8860.py (3 tests) and updated pickaxe pose tests; no Studio Play re-read yet, R6-ACCEPTANCE rows 7 and 10 stay open.
+
 ### [2026-12-16 22:58 UTC] FROM: BUCK
 
 **claim holds; real Studio Play proof captured for movement rounds 16-20 (R6, owner clips 8865-8868) and pickaxe clip 8860 on synced 6011ff69; no save, no publish**

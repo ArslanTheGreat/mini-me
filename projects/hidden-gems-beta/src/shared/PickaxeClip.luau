@@ -25,6 +25,13 @@
 --   The stock R6 rig has `Right Arm` on the `Right Shoulder` Motor6D under the Torso, and `RootJoint`
 --   on the HumanoidRootPart. `Shared/PickaxeSwing.playR6` drives these keys on those R6 joints; this file
 --   stays pure numbers, so a test and the log read the same values.
+--
+-- CLIP 8860: SHORT, LOW, FORWARD CHOP (pass 330)
+--   The owner's clip 8860 and `plans/CLIP-SPEC-v2.md` section 4 want shoulder pitch +60 at the chamber
+--   (frame 4), -30 at contact (frame 7) and -30 at the follow-through (frame 12), with roll -40 at
+--   contact. The R6 shoulder now takes `RightShoulder` as its pitch directly: the old sampler added the
+--   elbow fold, so the same clip keys read +15 / -75 / -95 on the shoulder C0. The elbow stays in the
+--   keys because the Blender table and the clip spec carry it; R6 has no elbow joint.
 
 local PickaxeClip = {}
 
@@ -75,7 +82,7 @@ PickaxeClip.KEYS = {
 -- One click plays one complete 20-frame swing at 30 fps with contact on frame 7: the chamber, the contact, the
 -- follow-through, then back to rest. Nothing chains from one click into a second hit.
 -- Clicks repeat three angles in order, then start again at straight down:
---   click 1  straight down   a forward pitch chop, no roll
+--   click 1  straight down   a forward chop with the clip 8860 contact roll -40
 --   click 2  left diagonal   the same chop with a roll to the character's left
 --   click 3  right diagonal  the same chop with the opposite roll to the right
 --   click 4  straight down   the pattern wraps back to stage 1
@@ -116,7 +123,7 @@ PickaxeClip.STRIKES = {
 		keys = {
 			strikeKey(0, 0, 0, 0, 0),
 			strikeKey(4, 60, 0, -45, 0),
-			strikeKey(7, -30, 0, -45, 30),
+			strikeKey(7, -30, -40, -45, 30),
 			strikeKey(12, -30, 0, -65, 30),
 			strikeKey(20, 0, 0, 0, 0),
 		},
@@ -162,26 +169,27 @@ PickaxeClip.STRIKES = {
 }
 
 -- PASS 290: THE R6 ROUTE. R6 has no elbow and no waist joint. Its joints are `RootJoint`, `Neck`,
--- `Left Shoulder`, `Right Shoulder`, `Left Hip`, `Right Hip`. So the elbow fold has no joint of its own and is
--- added to the shoulder's pitch, and the waist goes on `RootJoint` as a small pitch, capped at 8 degrees so the
--- body does not duck.
+-- `Left Shoulder`, `Right Shoulder`, `Left Hip`, `Right Hip`. The shoulder C0 takes the clip's shoulder
+-- pitch (+60 chamber, -30 contact, -30 follow) and roll, and the waist goes on `RootJoint` as a small
+-- pitch, capped at 8 degrees so the body does not duck.
 PickaxeClip.ROOT_CAP_DEG = 8
--- PASS 292: the shoulder is capped at -95 degrees. The old frame-12 key asked for -120, which the rig cannot
--- trace: the blade came back up and the return swung past the contact. The frame-12 elbow is re-solved to -65 so
--- the total pitch is -95, and every frame is clamped to the cap.
+-- PASS 292: the shoulder is capped at 95 degrees. The old frame-12 key asked for -120, which the rig cannot
+-- trace: the blade came back up and the return swung past the contact. PASS 330: the R6 shoulder pitch is the
+-- clip's own `RightShoulder` angle (+60 / -30 / -30) and is clamped to the cap.
 PickaxeClip.PITCH_CAP_DEG = 95
 PickaxeClip.R6_SHOULDER = "Right Shoulder"
 PickaxeClip.R6_ROOT = "RootJoint"
 
 -- The R6 pose at a moment of the clip: one pitch and one roll for the shoulder, one pitch for the root.
--- `pitch` is the shoulder's own pitch plus the elbow fold; `shoulder` and `elbow` are kept apart so the table can
--- show what was folded in.
+-- `pitch` is the clip's shoulder pitch itself, clamped to the cap; the elbow fold is not added on R6, because
+-- the Studio Play proof read that sum as +15 / -75 / -95 on the shoulder C0 where clip 8860 wants +60 / -30 / -30.
+-- `shoulder` and `elbow` stay in the row so the table and log still show the clip values.
 local function sampleR6Keys(keys, time: number)
 	local t = math.clamp(time, 0, PickaxeClip.LENGTH)
 	local frame = t * PickaxeClip.FPS
 	local function row(k)
 		return {
-			pitch = math.clamp((k.RightShoulder or 0) + (k.RightElbow or 0), -PickaxeClip.PITCH_CAP_DEG, PickaxeClip.PITCH_CAP_DEG),
+			pitch = math.clamp(k.RightShoulder or 0, -PickaxeClip.PITCH_CAP_DEG, PickaxeClip.PITCH_CAP_DEG),
 			roll = k.RightShoulderRoll or 0,
 			rootPitch = math.clamp(k.Waist or 0, -PickaxeClip.ROOT_CAP_DEG, PickaxeClip.ROOT_CAP_DEG),
 			shoulder = k.RightShoulder or 0,

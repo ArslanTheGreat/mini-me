@@ -228,8 +228,8 @@ end
 
 -- PASS 290: THE CLIP ROUTE IS DROPPED. The uploaded asset 74454413073147 loads with 0 keyframes, so a track has
 -- a length and no poses. The arm is driven from `PickaxeClip`'s keys on the joints R6 has: `Right Shoulder` takes
--- the pitch (with the elbow fold added, because R6 has no elbow joint) and the roll, and `RootJoint` takes the
--- waist as a pitch capped at 8 degrees.
+-- the clip's shoulder pitch and roll, and `RootJoint` takes the waist as a pitch capped at 8 degrees. PASS 330:
+-- the shoulder pitch is the clip's own +60 / -30 / -30 (no elbow fold added), matching clip 8860.
 -- PASS 330: WHY THE ARM WAS INVISIBLE IN PLAY. The swing wrote `Right Shoulder.Transform`, and the R6
 -- Animator overwrote it before the screen drew. The writer now drives `Right Shoulder.C0` in the render step
 -- after the Animator and after `MoveFeel` (Character + 1): the rest C0 captured at swing start is the base,

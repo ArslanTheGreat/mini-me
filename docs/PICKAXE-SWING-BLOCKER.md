@@ -170,3 +170,33 @@ not cocked behind the shoulder.
    keep its legs, then see whether the motor's pose survives.
 3. If neither holds, the honest answer is Studio's Animation Editor: one real animation asset, which route B shows
    this Studio will not create for us by script.
+
+## Pass 330: the R6 pose curve follows clip 8860
+
+The real Studio Play proof in `captures/pickaxe-clip-8860/` (commit `321abb99`, synced source
+`6011ff69`) measured one click chop on the stock R6 rig at StarterRock. Grip passed (`Right Arm` ->
+`Handle`, fist-to-handle 1.398 studs, head above the hand in all five samples). Timing and hit
+passed (one click, contact frame 7 at 0.2333 s, `MineStr` 0 -> 1, Stage INTACT -> CRACKED). The
+pose failed the clip:
+
+| reading | Play proof (before) | clip 8860 | after this pass |
+| --- | --- | --- | --- |
+| shoulder C0 pitch at windup frame 4 | +15 deg | +60 deg | +60 deg |
+| shoulder C0 pitch at contact frame 7 | -75 deg | -30 deg | -30 deg |
+| shoulder C0 pitch at follow frame 12 | -95 deg | -30 deg | -30 deg |
+| shoulder C0 roll at contact | 1.45 deg | -40 deg | -40 deg |
+| pick head above sole at contact | +4.98 studs | +0.64 studs (row 7) | clip row 7 pose; Studio re-read owed |
+| pick head ahead of hip at contact | +1.78 studs | +2.87 studs (row 7) | clip row 7 pose; Studio re-read owed |
+
+Why it read +15 / -75 / -95: `PickaxeClip.sampleR6Keys` added `RightElbow` to `RightShoulder` for
+the R6 shoulder pitch, and the stage 1 contact key carried roll 0 instead of the clip's -40.
+The fix keeps the clip table's elbow in the keys (the Blender table and the spec carry it) but
+the R6 shoulder C0 takes `RightShoulder` directly, and stage 1 frame 7 now carries the row-7
+roll -40. The timing, hit, grip and the 20-frame clip are unchanged.
+
+**Not proven yet:** this is a repo-side pose change with tests only (`scripts/test/test_pickaxe_pose_8860.py`
+plus the updated pickaxe tests). No Studio Play pass was run in this chat, so rows 7 and 10 of
+`docs/R6-ACCEPTANCE.md` stay OPEN until the next PC Play frame read. The clip's +0.64 above sole /
++2.87 ahead of hip is the clip-table row-7 target on the reference rig; on the stock R6 rig the
+fixed grip puts the pick head on a shorter reach sphere around the shoulder pivot, so the exact
+contact position still needs the real Play measurement before it can be called matched.
