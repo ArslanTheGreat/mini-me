@@ -187,19 +187,18 @@ and each direction adds these five numbers to it.
 | direction | yaw | bank | waist twist | shoulder Z | stride kept | tag |
 | --- | --- | --- | --- | --- | --- | --- |
 | forward | 0° | 0° | 0° | **0°** | 1.00 | yaw [read ±10°] at `a-8865` `f3` |
-| forwardLeft | +45° | +4° | +6° | **0°** | 0.95 | yaw [read ±12°] at `f5`-`f8` |
-| left | +90° | +8° | +10° | **0°** | 0.85 | yaw [read ±10°] at `f11`-`f12` |
-| backLeft | +135° | +4° | +6° | **0°** | 0.80 | [est], midpoint |
+| forwardLeft | +45° | 0° | 0° | **0°** | 0.95 | yaw [read ±12°] at `f5`-`f8` |
+| left | +90° | 0° | 0° | **0°** | 0.85 | yaw [read ±10°] at `f11`-`f12` |
+| backLeft | +135° | 0° | 0° | **0°** | 0.80 | [est], midpoint |
 | back | 180° | 0° | 0° | **0°** | 0.75 | yaw [read ±10°] at `f15`-`f16` |
-| backRight | −135° | −4° | −6° | **0°** | 0.80 | [est], midpoint |
-| right | −90° | −8° | −10° | **0°** | 0.85 | [read ±10°] at `f11`-`f12`, mirrored |
-| forwardRight | −45° | −4° | −6° | **0°** | 0.95 | [read ±12°], mirrored |
+| backRight | −135° | 0° | 0° | **0°** | 0.80 | [est], midpoint |
+| right | −90° | 0° | 0° | **0°** | 0.85 | [read ±10°] at `f11`-`f12`, mirrored |
+| forwardRight | −45° | 0° | 0° | **0°** | 0.95 | [read ±12°], mirrored |
 
-These are the numbers `MovePose` already holds, with **one change: the shoulder's Z is 0 in every direction**, where
-the old table opened it 4-12°. That was the fold. The clip's strafe does not open the arms at all (section 1: no
-roll of the shoulders in the strafe frames), so the fold had no source. **The yaw stands**; the **bank is ours** and
-must not grow. The stride scale is what a diagonal keeps: `0.95` at 45°, `0.85` across, `0.75` at the back, so the
-feet do not skate further than forward.
+These are the numbers `MovePose` holds today: yaw and stride as read above, and bank, waist twist and shoulder Z all
+0° in every direction. The clip's strafe does not roll the torso, twist the chest or open the arms; the body stays
+upright and the lean is travel pitch only. The stride scale is what a diagonal keeps: `0.95` at 45°, `0.85` across,
+`0.75` at the back, so the feet do not skate further than forward.
 
 ### Walk 18: one stride, 20 rows, 30 fps
 
@@ -518,29 +517,30 @@ head is the hand plus **1.65 studs** (half the 3.3-stud handle) along the blade'
 | 1 | +9 | 0 | −7 | −2 | 0 | 1.94 | +0.47 | −0.48 |
 | 2 | +30 | 0 | −22 | −8 | 0 | 1.93 | +2.66 | −2.10 |
 | 3 | +51 | 0 | −38 | −13 | 0 | 1.93 | +4.58 | −1.66 |
-| **4** | **+60** | **0** | **−45** | **−15** | **0** | **1.92** | **+4.93** | **−1.65** |
+| **4** | **+60** | **0** | −45 | **−15** | **0** | **1.92** | **+4.93** | **−1.65** |
 | 5 | +37 | −10 | −45 | −9 | +8 | 1.90 | +4.59 | −0.66 |
 | 6 | −7 | −30 | −45 | +4 | +22 | 1.86 | +1.38 | +2.41 |
-| **7** | **−30** | **−40** | **−45** | **+10** | **+30** | **1.83** | **+0.64** | **+2.87** |
-| 8 | −30 | −36 | −50 | +11 | +30 | 1.83 | +0.53 | +2.78 |
-| 9 | −30 | −26 | −61 | +12 | +30 | 1.82 | +0.28 | +2.53 |
-| 10 | −30 | −14 | −74 | +14 | +30 | 1.80 | −0.02 | +2.17 |
-| 11 | −30 | −4 | −85 | +15 | +30 | 1.79 | −0.24 | +1.84 |
-| **12** | **−30** | **0** | **−90** | **+16** | **+30** | **1.78** | **−0.33** | **+1.70** |
-| 13 | −29 | 0 | −86 | +15 | +29 | 1.79 | −0.31 | +1.62 |
-| 14 | −25 | 0 | −76 | +14 | +25 | 1.83 | −0.26 | +1.42 |
-| 15 | −21 | 0 | −62 | +11 | +21 | 1.86 | −0.19 | +1.13 |
-| 16 | −15 | 0 | −45 | +8 | +15 | 1.90 | −0.10 | +0.79 |
-| 17 | −9 | 0 | −28 | +5 | +9 | 1.92 | −0.01 | +0.46 |
-| 18 | −5 | 0 | −14 | +2 | +5 | 1.94 | +0.09 | +0.16 |
-| 19 | −1 | 0 | −4 | +1 | +1 | 1.94 | +0.16 | −0.05 |
+| **7** | **−30** | **−40** | −45 | **+10** | **+30** | **1.83** | **+0.64** | **+2.87** |
+| 8 | −30 | −36 | −47 | +11 | +30 | 1.83 | +0.53 | +2.78 |
+| 9 | −30 | −26 | −52 | +12 | +30 | 1.82 | +0.28 | +2.53 |
+| 10 | −30 | −14 | −58 | +14 | +30 | 1.80 | −0.02 | +2.17 |
+| 11 | −30 | −4 | −63 | +15 | +30 | 1.79 | −0.24 | +1.84 |
+| **12** | **−30** | **0** | −65 | **+16** | **+30** | **1.78** | **−0.33** | **+1.70** |
+| 13 | −29 | 0 | −62 | +15 | +29 | 1.79 | −0.31 | +1.62 |
+| 14 | −25 | 0 | −55 | +14 | +25 | 1.83 | −0.26 | +1.42 |
+| 15 | −21 | 0 | −44 | +11 | +21 | 1.86 | −0.19 | +1.13 |
+| 16 | −15 | 0 | −33 | +8 | +15 | 1.90 | −0.10 | +0.79 |
+| 17 | −9 | 0 | −21 | +5 | +9 | 1.92 | −0.01 | +0.46 |
+| 18 | −5 | 0 | −10 | +2 | +5 | 1.94 | +0.09 | +0.16 |
+| 19 | −1 | 0 | −3 | +1 | +1 | 1.94 | +0.16 | −0.05 |
 
 **Tags on this table.** Rows **0, 4, 7, 12 and 20 are [text]**: they are the live clip's own keys
 (`PickaxeClip.KEYS`, `blender/poses.py`), measured in Play on pass 158 and solved against the rig on pass 164. The
 rows between are the clip's own smoothstep between those keys (the same function `sampleInto` runs), so they are
 **[est] ±3°**. The **pick head** is **[read ±0.15 studs]** on rows 4, 7 and 12, where the blade was measured in Play
 (ahead +0.34 / +1.43 / +1.00, up +2.55 / −0.82 / −1.38 from the root), and **[est] ±0.25** between them. The **hip
-height** is the walk's **[est]** formula.
+height** is the walk's **[est]** formula. PASS 292 re-solved the row 12 elbow from −90 to −65 so the R6 shoulder
+plus elbow total is capped at −95; the elbow column in rows 8 to 19 is recomputed from that key and remains [est].
 
 **Row 7, the row the build times to.** Shoulder −30 pitch and −40 roll, elbow folded 45°, wrist +10, chest turned
 30°, hips **0.10 studs** below idle, and the pick head **0.64 studs above the sole, 2.87 studs ahead of the hip

@@ -4,7 +4,8 @@ The mine floor already drops the character near the seams, so a crater that coll
 geometry would make that worse. These checks read the source only, with comments stripped first:
 
 * every crater or landing-impact Part in `src` is created with `CanCollide = false` and `Anchored = true`;
-* no landing or hit handler calls `Instance.new` - a crater and its dust come from a fixed pool;
+* no landing or hit handler creates a Part with `Instance.new` - a crater and its dust come from a fixed pool
+  (a pooled Sound setup is not a crater or dust Part);
 * no landing path destroys floor geometry.
 """
 
@@ -101,8 +102,8 @@ def pool_faults(files: dict[str, str]) -> list[str]:
         for fn, line, body in functions(text):
             if not handler_match(fn) and not landing_file:
                 continue
-            if "Instance.new(" in body:
-                found.append("%s:%d %s calls Instance.new in a landing or hit path - a crater and its "
+            if PART_NEW.search(body):
+                found.append("%s:%d %s creates a Part with Instance.new in a landing or hit path - a crater and its "
                              "dust must come from a fixed pool" % (name, line, fn))
     return found
 

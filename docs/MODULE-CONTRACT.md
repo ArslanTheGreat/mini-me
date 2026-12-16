@@ -96,6 +96,10 @@ it builds a harness with a stub Config and the same file with only that one requ
 | `coreRoll` | `roll: number` in `[0, 1)` | boolean, `roll < Config.coreChance` |
 | `nodeKind` | `kind: string` | the `Config.nodes[kind]` table; asserts on an unknown kind |
 
+**Later addition (2026-12-15, PASS 301):** `src/shared/Mining.luau` keeps the recovered module unchanged and adds
+`Mining.FRAGMENTS` (`I = 1, II = 2, III = 2, IV = 2, V = 2`) and `Mining.fragments(gradeName)`. The byte-for-byte
+test allows this one documented block and checks the rest matches the recovered file exactly.
+
 `rollTier`, `rollGrade`, `gradeName`, `coreRoll` and `nodeKind` have **no caller in `src` today**.
 They are part of the recovered module and are safe to keep, but a module that only restores
 `makeCore` and `oddsOneIn` would satisfy every call site in the repo.

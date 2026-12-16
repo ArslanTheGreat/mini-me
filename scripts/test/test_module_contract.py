@@ -1,10 +1,11 @@
 """The restored modules and the grade rule, checked against `docs/MODULE-CONTRACT.md`.
 
-`Mining` is the recovered file byte for byte, and it loads its Config with `script.Parent.Config`.
+`Mining` is the recovered file byte for byte plus the documented PASS 301 fragment rule (`Mining.FRAGMENTS`
+and `Mining.fragments`), and it loads its Config with `script.Parent.Config`.
 The Luau CLI has no `script` and sandboxes every module, so the module cannot be required headless.
 This test therefore builds a harness directory: a stub `Config.luau`, a copy of the shipped
 `Mining.luau` whose single require path is rewritten to `./Config`, and a spec. Nothing else differs,
-and a separate test pins the shipped file to the recovered file byte for byte.
+and a separate test pins the shipped file to the recovered file byte for byte plus that one documented block.
 
 `Nodes` and `GradeLabel` are required directly: `Nodes.build(root)` takes the root, and `GradeLabel`
 is pure.
@@ -96,7 +97,23 @@ class ModuleContract(unittest.TestCase):
 
     def test_mining_is_the_recovered_file(self) -> None:
         shipped = (BETA / "src" / "shared" / "Mining.luau").read_bytes()
-        self.assertEqual(shipped, RECOVERED_MINING.read_bytes(), "src/shared/Mining.luau must be the recovered file, byte for byte")
+        recovered = RECOVERED_MINING.read_bytes()
+        fragment_rule = (
+            b"-- PASS 301: WHAT A CORE PAYS IN FRAGMENTS, BY GRADE. Grade I pays 1 and grade II pays 2; a grade never pays\n"
+            b"-- less than the grade below it, so III, IV and V hold at 2 until the board sets them. One row per grade name.\n"
+            b"Mining.FRAGMENTS = { I = 1, II = 2, III = 2, IV = 2, V = 2 }\n"
+            b"\n"
+            b"function Mining.fragments(gradeName: string): number\n"
+            b"\treturn Mining.FRAGMENTS[gradeName] or 1\n"
+            b"end\n"
+            b"\n"
+        )
+        self.assertIn(fragment_rule, shipped, "src/shared/Mining.luau must keep the PASS 301 fragment rule")
+        self.assertEqual(
+            recovered,
+            shipped.replace(fragment_rule, b"", 1),
+            "src/shared/Mining.luau must be the recovered file byte for byte apart from the PASS 301 fragment rule",
+        )
 
     def test_make_core_grade_is_a_number_and_the_name_matches(self) -> None:
         source = (BETA / "src" / "shared" / "Mining.luau").read_text(encoding="utf-8")
