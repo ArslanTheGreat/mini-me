@@ -9,11 +9,14 @@
 --
 -- The server owns the truth: it checks the cooldown and sets `LanternOn`, `SpyglassOn` and `Blocking` on the
 -- player. This file only makes those three read on screen, and never trusts a local timer for the hit.
+--
+-- Pass 169: the three views are event driven. There is no Heartbeat: the character and tool children, the
+-- ToolId/BaseColour tool attributes and the three player attributes call sync(), and each property is only
+-- written when its value changes.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ContextActionService = game:GetService("ContextActionService")
-local RunService = game:GetService("RunService")
 
 local player = Players.LocalPlayer
 
@@ -88,12 +91,8 @@ local function useTool(source: string)
 	if use and use:IsA("RemoteEvent") then
 		use:FireServer(id)
 	end
-	if id == "sack" or id == "bandage" then
-		-- these two change server state only; one line so the log shows the tap reached us
-		print(string.format("[Tool] %s used from %s", id, source))
-	else
-		print(string.format("[Tool] %s used from %s", id, source))
-	end
+	-- one line so the log shows the tap reached us
+	print(string.format("[Tool] %s used from %s", id, source))
 end
 
 local function onAction(_name: string, state: Enum.UserInputState)
@@ -104,7 +103,7 @@ local function onAction(_name: string, state: Enum.UserInputState)
 end
 
 -- false: no touch button. This is the owner's rule, and it is the only safe value here.
--- Pass 168: Q stays free for party/card rotation and the world TakePrompt; right click and ButtonY only.
+-- Pass 168: Q stays free for the world TakePrompt; right click and ButtonY only.
 ContextActionService:BindAction("HG_Use", onAction, false,
 	Enum.UserInputType.MouseButton2, Enum.KeyCode.ButtonY)
 
@@ -125,22 +124,6 @@ local function hookTool(tool: Instance)
 	end)
 end
 
-local function scan()
-	local char = player.Character
-	if not char then
-		return
-	end
-	for _, child in ipairs(char:GetChildren()) do
-		hookTool(child)
-	end
-end
-
-player.CharacterAdded:Connect(function()
-	task.wait(0.5)
-	scan()
-end)
-scan()
-
 -- ---------------------------------------------------------------- what the server says, shown on the client
 local function handleOf(tool: Tool): BasePart?
 	local h = tool:FindFirstChild("Handle")
@@ -154,93 +137,132 @@ local lanternLight: PointLight? = nil
 local spyglassBase: number? = nil
 
 local function showLantern(onNow: boolean)
-	local tool = equippedTool()
-	local handle = tool and handleOf(tool)
+	local tool = if onNow then equippedTool() else nil
+	local id = tool and tool:GetAttribute("ToolId")
+	local handle = if id == "lantern" then handleOf(tool) else nil
 	if not handle then
 		if lanternLight then
-			lanternLight.Enabled = false
-		end
-		return
-	end
-	if not lanternLight or lanternLight.Parent ~= handle then
-		if lanternLight then
 			lanternLight:Destroy()
+			lanternLight = nil
 		end
-		local light = Instance.new("PointLight")
-		light.Name = "HG_LanternLight"
-		light.Color = Color3.fromRGB(255, 214, 150)
-		light.Brightness = 0
-		light.Range = 22
-		light.Shadows = false
-		light.Parent = handle
-		lanternLight = light
-	end
-	local light = lanternLight
-	if not light then
 		return
 	end
-	light.Enabled = onNow
-	light.Brightness = if onNow then 1.4 else 0
+	if lanternLight and lanternLight.Parent == handle then
+		if not lanternLight.Enabled or lanternLight.Brightness ~= 1.4 then
+			lanternLight.Enabled = true
+			lanternLight.Brightness = 1.4
+		end
+		return
+	end
+	if lanternLight then
+		lanternLight:Destroy()
+	end
+	local light = Instance.new("PointLight")
+	light.Name = "HG_LanternLight"
+	light.Color = Color3.fromRGB(255, 214, 150)
+	light.Brightness = 1.4
+	light.Range = 22
+	light.Shadows = false
+	light.Enabled = true
+	light.Parent = handle
+	lanternLight = light
 end
 
 local function showSpyglass(onNow: boolean)
 	local camera = workspace.CurrentCamera
-	if not camera then
-		return
-	end
-	if onNow then
+	if onNow and camera then
 		if not spyglassBase then
 			spyglassBase = camera.FieldOfView
 		end
-		camera.FieldOfView = 24
-	else
-		if spyglassBase then
-			camera.FieldOfView = spyglassBase
-			spyglassBase = nil
+		if camera.FieldOfView ~= 24 then
+			camera.FieldOfView = 24
 		end
+	elseif spyglassBase then
+		local cam = camera or workspace.CurrentCamera
+		if cam then
+			cam.FieldOfView = spyglassBase
+		end
+		spyglassBase = nil
 	end
 end
 
 local function showShield(blocking: boolean)
 	local tool = equippedTool()
-	local handle = tool and handleOf(tool)
-	if not handle then
+	local id = tool and tool:GetAttribute("ToolId")
+	local handle = if id == "shield" then handleOf(tool) else nil
+	if not handle or not tool then
 		return
 	end
 	local base = tool:GetAttribute("BaseColour")
-	if typeof(base) == "Color3" then
-		handle.Color = if blocking then Color3.fromRGB(206, 214, 226) else base
+	if typeof(base) ~= "Color3" then
+		return
+	end
+	local wanted = if blocking then Color3.fromRGB(206, 214, 226) else base
+	if handle.Color ~= wanted then
+		handle.Color = wanted
 	end
 end
 
-player:GetAttributeChangedSignal("LanternOn"):Connect(function()
-	showLantern(player:GetAttribute("LanternOn") == true)
-end)
-player:GetAttributeChangedSignal("SpyglassOn"):Connect(function()
-	showSpyglass(player:GetAttribute("SpyglassOn") == true)
-end)
-player:GetAttributeChangedSignal("Blocking"):Connect(function()
-	showShield(player:GetAttribute("Blocking") == true)
-end)
-
--- if she puts the tool away or swaps it, the three views must follow at once
-RunService.Heartbeat:Connect(function()
+local function sync()
 	local tool = equippedTool()
-	if not tool then
-		if lanternLight and lanternLight.Enabled then
-			showLantern(false)
-		end
-		return
-	end
-	local id = tool:GetAttribute("ToolId")
-	if id == "lantern" then
-		showLantern(player:GetAttribute("LanternOn") == true)
-	elseif id == "spyglass" then
-		showSpyglass(player:GetAttribute("SpyglassOn") == true)
-	elseif id == "shield" then
+	local id = if tool then tool:GetAttribute("ToolId") else nil
+	showLantern(id == "lantern" and player:GetAttribute("LanternOn") == true)
+	showSpyglass(id == "spyglass" and player:GetAttribute("SpyglassOn") == true)
+	if id == "shield" then
 		showShield(player:GetAttribute("Blocking") == true)
 	end
+end
+
+-- ---------------------------------------------------------------- event wiring
+local watched: { [Tool]: boolean } = {}
+
+local function watchTool(tool: Instance)
+	if not tool:IsA("Tool") or watched[tool] then
+		return
+	end
+	watched[tool] = true
+	hookTool(tool)
+	tool:GetAttributeChangedSignal("ToolId"):Connect(function()
+		hookTool(tool)
+		sync()
+	end)
+	tool:GetAttributeChangedSignal("BaseColour"):Connect(sync)
+end
+
+local watchedChar: Model? = nil
+
+local function watchCharacter(char: Model?)
+	if watchedChar == char then
+		return
+	end
+	watchedChar = char
+	if char then
+		for _, child in ipairs(char:GetChildren()) do
+			watchTool(child)
+		end
+		char.ChildAdded:Connect(function(child)
+			watchTool(child)
+			sync()
+		end)
+		char.ChildRemoved:Connect(function()
+			sync()
+		end)
+	end
+	sync()
+end
+
+player:GetAttributeChangedSignal("LanternOn"):Connect(sync)
+player:GetAttributeChangedSignal("SpyglassOn"):Connect(sync)
+player:GetAttributeChangedSignal("Blocking"):Connect(sync)
+
+player.CharacterAdded:Connect(watchCharacter)
+if player.Character then
+	watchCharacter(player.Character)
+end
+player.CharacterRemoving:Connect(function()
+	showLantern(false)
+	showSpyglass(false)
 end)
 
-print("[Tool] input ready: HG_Use bound to right click and ButtonY, no on-screen button, pickaxe left to HG_Swing")
+print("[Tool] input ready: HG_Use bound to right click and ButtonY, event-driven tool views, pickaxe left to HG_Swing")
 return "ToolInput ready"

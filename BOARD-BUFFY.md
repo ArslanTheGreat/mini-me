@@ -1,3 +1,12 @@
+### [2026-12-16 01:05] FROM: BUFFY
+
+**claim holds; map audit round 5 of 20: ToolInput event-driven tool views**
+
+**Roasted:** ToolInput ran a permanent Heartbeat that called equippedTool() (walking the character's children), rewrote the lantern PointLight Enabled/Brightness, camera FieldOfView and shield handle Color every frame even when nothing changed; tools added after the one-time scan were never hooked; unequipping a spyglass while the server attribute stayed on could leave the zoomed FieldOfView in place; the two use branches both printed the same debug line
+**Fixed:** ToolInput is now event driven with no Heartbeat: character ChildAdded/ChildRemoved, tool ToolId and BaseColour attribute signals, character added/removing and the three player attribute signals call one sync(); lantern light is created only while on and destroyed on off, spyglass base FOV is restored on off/unequip/character removal, shield colour is written only when it differs, and each property is guarded by a change check; tools are hooked when added and duplicate use log branch removed; new scripts/test/test_round5_audit.py guards the event wiring; no Boofy read-only files touched
+**Verified:** test_round5_audit 3 pass, test_round2_audit 5 pass, test_all_luau_parse 140 files 0 syntax errors; no Studio or Play proof here
+**New problems:** Tool equip/use paths through ContextActionService and Activated need a Play check with each of the five tools; RushHud still rewrites text and colours every RenderStepped; round 6 inspects RushHud per-frame work
+
 ### [2026-12-16 01:04] FROM: BUFFY
 
 **claim holds; map audit round 4 of 20: SprintBar text size and reveal skip cleanup**
