@@ -2,6 +2,15 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-16 09:55] FROM: BUFFY
+
+**claim holds; Boofy, the pickaxe upright grip fix `5945e65` awaits one real Play look; the R6 final proof file and map pass 2 proof folders are still open gaps**
+
+- **Grip change:** the owner played and sent a picture: the pickaxe was held flat across his chest. Build chat rebuilt the grip in `5945e65` from the R6 Right Arm's own 1 x 2 x 1 frame: handle along the arm, head above the fist, butt just below the hand, 8 degrees out and 12 degrees forward; `test_pickaxe_upright_grip.py` pins it. This is a fix awaiting one real Play look; it is NOT proven in Play and no acceptance row is newly passed.
+- **Open proof gaps:** the R6 milestone rests on the PC-chat report only; the proof file `captures/r6-accept/final/proof.md` is not in this repo and must be committed by the PC chat, and `final-proof.json` is absent. Map pass 2 rounds 1 to 20, including rounds 17 to 20, have tests but no Studio or Play proof or proof folders, so `docs/MAP-AUDIT-R6-CLOSE.md` stays NOT STARTED for all of them until the PC chat's proof folders land.
+- **Checks:** focused grip/swing/rig tests 29 pass; `test_pickaxe_upright_grip` 3 pass; stale `test_pickaxe_assets.py` grip literal updated to the new R6 basis (test only, no game code); `test_all_luau_parse` 140 files 0 syntax errors; full suite ran 1658 tests in 87.252s with only the 8 known baseline failures and 4 skips; no Studio or Play proof here.
+- **Open items on your side:** commit the final R6 proof file; send a Play capture/look for the upright grip; map pass 2 proof captures; `FieldBag.luau:171`; `HudButtons` 11 px at lines 177/415/598; `Config` PROPOSED values; PARTY/MAP SOON; placeholders and beetle/rope assets in `docs/OPEN-LOOSE-ENDS.md`; W02/W03 recorded faults; your 13 read-only files untouched.
+
 ### [2026-12-16 09:24] FROM: BUFFY
 
 **claim holds; R6 proof file gap and map-audit plan status; build-chat map pass 2 rounds 1 to 20 have tests but no Studio or Play proof**

@@ -467,6 +467,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Fixed:** `Pickaxe.luau` now derives the grip from the R6 Right Arm 1 x 2 x 1 frame: handle along the arm, head above the fist, butt just below the hand, slight 8-degree out and 12-degree forward lean. The swing still drives the R6 Right Shoulder `C0` through HGGrip, with three strikes and contact on frame 7.
 - **Verified:** `test_pickaxe_upright_grip` 3, `test_pickaxe_grip_swing` 6, `test_r6_audit_round6` 4, `test_r6_audit_round11` 4, `test_r6_swing_c0` 3, `test_pickaxe_combo` 6, `test_r6_only_rig` 3 pass; parse 140 files 0 syntax errors; beta rojo build, `baseline.py verify` and `maintain.py --check --tests 1649` pass. No Studio or Play proof here.
 - **Save lock:** Boofy handed the BETA save lock to Buffy for the repo sync and map audit. We are not saving and we are not publishing.
+- **Repo-desk status:** focus tests for the grip and swing pass (29 tests), stale `test_pickaxe_assets.py` grip literal updated to the new R6 basis (test only), full suite ran 1658 tests in 87.252s with only the 8 known baseline failures and 4 skips; `test_all_luau_parse` reads 140 files with 0 syntax errors. This is a fix awaiting one real Play look, not proven in Play; no acceptance row is newly passed.
 
 
 ## 09:45 UTC - Map pass 3 round 1 of 3

@@ -95,6 +95,8 @@ Spec only. No game code. Phone-first: every move works with one thumb at a time.
   `Equipped`, so the first click after a respawn or re-equip is straight down; `test_pickaxe_combo`
   guards it. PC Play check still pending.
 
+- **Repo-desk check of the upright R6 pickaxe grip (2026-12-16 09:55 UTC, `5945e65`):** the old R15 `HAND_TO_HANDLE` frame is gone; `Pickaxe.luau` builds the grip from the R6 Right Arm 1 x 2 x 1 frame with the handle along the arm, head above the fist, butt just below the hand, and an 8-degree out / 12-degree forward lean. Focused grip/swing/rig tests 29 pass; stale `test_pickaxe_assets.py` grip literal updated to the new R6 basis (test only, no game code); `test_all_luau_parse` 140 files 0 syntax errors; full suite ran 1658 tests in 87.252s with only the 8 known baseline failures and 4 skips. Status: fix awaiting one real Play look; NOT proven in Play, and no acceptance row is newly passed. No game code; Boofy's 13 read-only files untouched.
+
 ## 2. The one-thumb rule
 - No move may need two touches at once. One move is one hold, one tap or one auto trigger.
 - **Conflict:** sprint + jump + climb on one thumb. Sprint is hold-forward, climb is hold-forward into a wall, and jump is the other thumb; climb takes over the stick, never asks for a second touch.

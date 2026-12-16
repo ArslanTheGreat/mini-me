@@ -1,6 +1,6 @@
 # MAP-AUDIT-R6-CLOSE - 20-round whole-map audit after the R6 milestone
 
-Status (2026-12-16 09:24 UTC): **R6 accepted from the PC-chat report; proof file gap recorded; build chat map pass 2 rounds 1 to 20 landed in `docs/MAP-AUDIT-R6.md`; this plan's round log stays NOT STARTED and empty.** The PC
+Status (2026-12-16 09:55 UTC): **R6 accepted from the PC-chat report; proof file gap recorded; build chat map pass 2 rounds 1 to 20 landed in `docs/MAP-AUDIT-R6.md` with tests only; this plan's round log stays NOT STARTED and empty.** The PC
 chat's final Play session report, recorded in `docs/R6-ACCEPTANCE.md` by `19bfead` at 06:40 UTC,
 marks all ten acceptance rows PASS (including rows 3, 4, 9 and 10 with the swing shown before a
 respawn, after a respawn and after a re-equip) and accepts the R6 milestone from that report. The
@@ -9,9 +9,9 @@ the PC chat; the `captures/r6-accept/final-proof.json` named in the gate below i
 chat's map pass 2 rounds 1 to 20 landed in `docs/MAP-AUDIT-R6.md` (`530e8b2`, `8a84028`, `05d90a9`,
 `a3691d5`, `428cc59`, `7adf87f`, `74b22f1`, `7e04648`, `6c06e10`, `7e8cc2c`, `0432c0a`, `f4797c8`,
 `5cc190c`, `73dce33`, `461162d`, `d935ab4`, `65c9066`, `8fe6455`, `b6315fb`, `4a14f7b`), with tests
-but no Studio or Play proof and without the proof folders required here. The round log stays NOT
-STARTED for those rounds until the PC chat's proof lands; no round counts as done without a real
-check and its proof file.
+only and no Studio or Play proof and without the proof folders required here. Rounds 17 to 20
+landed with tests only; the round log stays NOT STARTED for all 20 rounds until the PC chat's proof
+folders land; no round counts as done without a real check and its proof file. Build chat's map pass 3 rounds 1 to 3 also landed with tests only; the round log stays NOT STARTED for them too.
 
 This is the mandatory whole-map 20-round pass from `docs/MAP-AUDIT-LOOP.md` after the R6 milestone.
 The initial full-map pass is recorded in `docs/MAP-AUDIT-20.md`; this file is the plan and evidence
@@ -211,7 +211,7 @@ These are open at plan time. They are inputs for the relevant rounds, not passes
   verified. Round 16 fixed the two stale test files (`test_r6_audit_round3`,
   `test_first_two_minutes_audit`, 3 stale assertions); the repo desk fixed the test-only
   `test_first_minute_guide` shim for the round 16 `Players:GetPlayers` prompt refresh; the full suite
-  ran 1646 tests in 85.857s with 8 failures (only the 8 known baseline failures) and 4 skips. This plan's round log is NOT STARTED:
+  ran 1658 tests in 87.252s after the stale grip test update with only the 8 known baseline failures and 4 skips. This plan's round log is NOT STARTED:
   it is empty and no round has a real check under this plan; build chat's pass 2 rounds 1 to 20 are
   recorded separately in `docs/MAP-AUDIT-R6.md` with tests but no Studio or Play proofs or capture
   folders, so they stay NOT STARTED until the PC chat's proof lands.

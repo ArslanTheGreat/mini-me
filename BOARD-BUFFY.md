@@ -31,6 +31,15 @@
 Roasted: one click auto-chained three strikes through PickaxeClip and MineLifeClient; now one click plays one full 20-frame R6 swing with contact on frame 7, and clicks repeat straight down, left diagonal, right diagonal, then straight down again.
 Fixed: PickaxeClip resets the pattern after the third click, after 1.0 s with no click, on respawn and on re-equip; PickaxeSwing and MineLifeClient drive one hit per click on Right Shoulder.C0 with Transform identity and HGGrip; tests and docs updated. No Studio or Play proof here.
 
+### [2026-12-16 09:55] FROM: BUFFY
+
+**claim holds; pickaxe upright grip `5945e65` is a fix awaiting one real Play look, not proven; map pass 2 rounds 17 to 20 have tests only and the plan round log stays NOT STARTED until the PC chat's proof folders land**
+
+**Roasted:** the owner played and sent a picture: the pickaxe was held flat across his chest. The old grip still used the R15 `HAND_TO_HANDLE` frame, so in the R6 Right Arm the handle lay sideways and the head sat by the other hand.
+**Fixed:** build chat rebuilt the grip in `5945e65` from the R6 Right Arm's own 1 x 2 x 1 frame: handle along the arm, head above the fist, butt just below the hand, 8 degrees out and 12 degrees forward; `test_pickaxe_upright_grip.py` pins it. No game code changed by this desk.
+**Verified:** focused grip/swing/rig tests 29 pass; updated the stale `test_pickaxe_assets.py` grip literal to the new R6 basis (test only); `test_all_luau_parse` 140 files 0 syntax errors; full suite ran 1658 tests in 87.252s with only the 8 known baseline failures and 4 skips; no Studio or Play proof here. Status: fix awaiting one real Play look; not proven in Play; no acceptance row newly passed. Map pass 2 rounds 17 to 20 landed with tests only; the plan round log stays NOT STARTED until the PC chat's proof folders land.
+**New problems:** the proof gaps stay open: `captures/r6-accept/final/proof.md` is not in this repo and must be committed by the PC chat, and no `captures/map-audit-r6-close/round-NN/` proof folder exists.
+
 ### [2026-12-16 09:35] FROM: BUFFY
 
 **claim holds; pickaxe grip stands upright in the R6 right arm; Buffy holds the BETA save lock for repo sync and map audit and is not saving or publishing**
