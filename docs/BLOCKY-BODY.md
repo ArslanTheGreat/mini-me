@@ -49,6 +49,8 @@ and Pants `8844410314` (Black Pants White Shoes, classic Pants type 12), replaci
 fails; `projects/hidden-gems-beta/docs/BLOCKY-LOOK.md` explains it. The swap is landed in code and
 bike-shed-free (the pair is settled). **PC-chat-reported Play check on the re-applied R6 rig:** Play showed the stock R6 body (7 parts, 0 R15 parts, stock sizes) wearing this flat pair: jacket with white cuffs and black trousers with white shoes. Frames are reported at `captures/r6-reapply/01-stand-front.jpg`, `02-stand-side.jpg`, `03-walk.jpg` and `06-swing-contact.jpg`; that folder is not in this repo or origin, so the result is recorded from the PC-chat report without local frame verification. The place is an unsaved Edit state, not published.
 
+**Pickaxe grip basis (2026-12-16):** `projects/hidden-gems-beta/src/shared/Pickaxe.luau` on `origin/main` now has `Pickaxe.GRIP_LEAN_OUT_DEG = 0` and `Pickaxe.GRIP_LEAN_FORWARD_DEG = 45`, matching the Play-proven grip: standing 43.7° off vertical, head up over the shoulder, first contact 24.6°. The PC-chat local commit `5a9059c` was not reachable here, so the two constants were set directly with the existing `r6GripBasis()` shape and right-grip guard unchanged; nothing else in that file or game changed. The 0/45 basis computes 45° standing and 30° at the stage 1 frame 7 contact pose. Do not copy 8/12 again. No Studio or Play run by this desk.
+
 ## Known Studio trap: a script sync does not install the R6 rig
 
 A script sync copies Luau scripts only. It does not install a Studio `StarterCharacter` model and

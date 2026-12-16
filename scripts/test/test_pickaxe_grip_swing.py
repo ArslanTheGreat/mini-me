@@ -7,8 +7,7 @@ This test records the facts that must stay fixed:
   up over the shoulder about 44 degrees off vertical in Play (43.7 measured; 45 from
   the basis), with the head forward and the butt back below the fist;
 - the first swing contact (stage 1, frame 7) carries the wide pickaxe head up-forward
-  about 25 degrees off vertical (24.6 measured in Play; the 0/45 basis at the contact
-  pose is about 30 degrees);
+  30 degrees off vertical from the 0/45 basis at the contact pose (24.6 measured in Play);
 - the swing drives the R6 `Right Shoulder` Motor6D through C0 every frame in
   PreSimulation, with contact on frame 7, and the whole pickaxe follows the hand
   through the HGGrip joint.
@@ -182,7 +181,7 @@ class PickaxeGripSwingTest(unittest.TestCase):
         hl = math.sqrt(hx * hx + hy * hy + hz * hz)
         hx, hy, hz = hx / hl, hy / hl, hz / hl
         # The wide pickaxe head lies along tipsAxis; rotating that head line by the stage 1 contact
-        # shoulder pose must leave it up-forward and about 25 degrees off vertical (PC Play 24.6).
+        # shoulder pose must leave it up-forward at 30 degrees off vertical (PC Play measured 24.6).
         tx, ty, tz = -hx * hz, -hy * hz, 1.0 - hz * hz
         tl = math.sqrt(tx * tx + ty * ty + tz * tz)
         tx, ty, tz = tx / tl, ty / tl, tz / tl
@@ -199,8 +198,8 @@ class PickaxeGripSwingTest(unittest.TestCase):
         off_vertical = math.degrees(math.acos(max(-1.0, min(1.0, y2))))
         self.assertGreater(y2, 0.8, "first contact head must stay up (+Y)")
         self.assertLess(z2, -0.4, "first contact head must point forward (-Z)")
-        self.assertAlmostEqual(25.0, off_vertical, delta=6.0,
-                               msg="first contact head sits up-forward about 25 degrees off vertical (PC Play 24.6; 0/45 geometry about 30)")
+        self.assertAlmostEqual(30.0, off_vertical, delta=0.5,
+                               msg="first contact head sits up-forward at 30 degrees off vertical from the 0/45 basis at stage 1 frame 7 (PC Play measured 24.6)")
 
     def test_no_second_writer_drives_the_swinging_shoulder(self) -> None:
         # MovePoseRunner writes no limb joint at all; the stock R6 clips and the swing own them.

@@ -61,8 +61,8 @@ local R6_ARM_SIZE = Vector3.new(1, 2, 1)
 Pickaxe.R6_ARM_SIZE = R6_ARM_SIZE
 Pickaxe.R6_HAND_INSET = 0.18 -- fingers close 0.18 studs above the bottom face of the 2-stud arm
 Pickaxe.R6_HAND_OFFSET = Vector3.new(0, -R6_ARM_SIZE.Y / 2 + Pickaxe.R6_HAND_INSET, 0)
-Pickaxe.GRIP_LEAN_OUT_DEG = 8
-Pickaxe.GRIP_LEAN_FORWARD_DEG = 12
+Pickaxe.GRIP_LEAN_OUT_DEG = 0
+Pickaxe.GRIP_LEAN_FORWARD_DEG = 45
 
 function Pickaxe.gripOffset(hand)
 	if hand and hand.Name == "Right Arm" then
