@@ -260,7 +260,7 @@ local function applyState(s)
 		tab.BackgroundColor3 = if chosen then Color3.fromRGB(120, 70, 200) else Color3.fromRGB(44, 40, 58)
 		if not tab:GetAttribute("Wired") then
 			tab:SetAttribute("Wired", true)
-			tab.MouseButton1Click:Connect(function()
+			tab.Activated:Connect(function()
 				activeGirl = girl.id
 				if api.refresh then
 					api.refresh()
@@ -283,7 +283,7 @@ local function applyState(s)
 		if not row then
 			local accent = data and data.colour or Color3.fromRGB(70, 68, 80)
 			row = makeRow(i, data and string.upper(data.part) or "SOCKET", accent)
-			row.button.MouseButton1Click:Connect(function()
+			row.button.Activated:Connect(function()
 				local socket = (rowFor(liveGirl(), i) or {}).id
 				if not socket then
 					return
@@ -323,7 +323,7 @@ local function refresh()
 end
 api.refresh = refresh
 
-fitBest.MouseButton1Click:Connect(function()
+fitBest.Activated:Connect(function()
 	local ok, fresh = pcall(function()
 		return remotes.Best:InvokeServer(activeGirl)
 	end)
@@ -333,7 +333,7 @@ fitBest.MouseButton1Click:Connect(function()
 	end
 end)
 
-takeOff.MouseButton1Click:Connect(function()
+takeOff.Activated:Connect(function()
 	local ok, fresh = pcall(function()
 		return remotes.Clear:InvokeServer(activeGirl)
 	end)
@@ -343,7 +343,7 @@ takeOff.MouseButton1Click:Connect(function()
 	end
 end)
 
-close.MouseButton1Click:Connect(function()
+close.Activated:Connect(function()
 	panel.Visible = false
 end)
 

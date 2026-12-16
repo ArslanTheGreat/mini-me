@@ -322,7 +322,7 @@ local gearCorner = Instance.new("UICorner")
 gearCorner.CornerRadius = UDim.new(0, 10)
 gearCorner.Parent = gearBtn
 local gearOpen = ReplicatedStorage:WaitForChild("GearOpen", 20)
-gearBtn.MouseButton1Click:Connect(function()
+gearBtn.Activated:Connect(function()
 	if gearOpen then
 		gearOpen:Fire(shownGirl)
 	end
@@ -406,15 +406,15 @@ openRemote.OnClientEvent:Connect(function(s)
 	TweenService:Create(art, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = UDim2.fromOffset(14, 14), BackgroundTransparency = 0 }):Play()
 end)
 
-closeBtn.MouseButton1Click:Connect(function()
+closeBtn.Activated:Connect(function()
 	screen.Visible = false
 end)
 
-collectionTab.MouseButton1Click:Connect(function()
+collectionTab.Activated:Connect(function()
 	collectionList.Visible = not collectionList.Visible
 end)
 
-pull1.MouseButton1Click:Connect(function()
+pull1.Activated:Connect(function()
 	pull1.Text = "..."
 	local ok, result = pcall(function()
 		return pullRemote:InvokeServer(1)
@@ -464,7 +464,7 @@ pull1.MouseButton1Click:Connect(function()
 	end)
 end)
 
-reveal.MouseButton1Click:Connect(function()
+reveal.Activated:Connect(function()
 	revealToken += 1
 	reveal.Visible = false
 	flash.Visible = false
@@ -513,7 +513,7 @@ local summaryFoot = label(summaryCard, "click to close", 18, UDim2.new(0, 0, 1, 
 summaryFoot.Size = UDim2.new(1, 0, 0, 18)
 summaryFoot.TextXAlignment = Enum.TextXAlignment.Center
 
-pull10.MouseButton1Click:Connect(function()
+pull10.Activated:Connect(function()
 	pull10.Text = "..."
 	local ok, result = pcall(function()
 		return pullRemote:InvokeServer(10)
@@ -551,7 +551,7 @@ pull10.MouseButton1Click:Connect(function()
 	tickDust(before, result.dust)
 end)
 
-summary.MouseButton1Click:Connect(function()
+summary.Activated:Connect(function()
 	summary.Visible = false
 end)
 

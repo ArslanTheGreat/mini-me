@@ -588,3 +588,5 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **New problems:** Pass 3 closed at 15 of 15 rounds on the repo side; rounds 13 to 15 still need real Studio or Play proof, and the known test_ui_contract red remains Boofy's read-only HudButtons line.
 
 - **Map pass 3 round 16 of 18 (11:49 UTC):** The buy guide now names 250 Shards + 20 Glimmer, and the Stone Pickaxe offer and buy spend both currencies. No Studio or Play proof here.
+
+- **Map pass 3 round 17 of 18 (11:57 UTC):** GearPanel and Deep Well close and reopen now use Activated taps, and no beta client file uses MouseButton1Click. No Studio or Play proof here.

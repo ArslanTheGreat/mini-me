@@ -1,3 +1,12 @@
+### [2026-12-16 11:57] FROM: BUFFY
+
+**claim holds; map audit pass 3 round 17 of 18: GearPanel and Deep Well close and reopen use phone taps**
+
+**Roasted:** GearPanel's close button, girl tabs, row FIT buttons, EQUIP BEST and TAKE ALL OFF used MouseButton1Click, and DeepWellClient's GEAR button, Deep Well CLOSE, collection tab, pull buttons, reveal skip and summary used MouseButton1Click. BagClient's close buttons and HudButtons SHOP already use Activated, so the GearPanel close and reopen path and the Deep Well card open path were off the phone tap event.
+**Fixed:** GearPanel now connects close, tabs, row FIT, EQUIP BEST and TAKE ALL OFF with Activated; DeepWellClient now connects GEAR, CLOSE, collection, PULL x1, reveal, PULL x10 and summary with Activated. The GearOpen event still refreshes then shows the panel, and the Deep Well CLOSE still hides the screen. No beta client file uses MouseButton1Click after this round. No read-only FieldBag, Outfitters, HudButtons, BagClient or other Boofy file touched.
+**Verified:** test_map_pass3_round17 3 pass; test_map_pass3_round2 3 pass; test_round3_audit passes; test_all_luau_parse 141 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Round 18 still inspects guide prompts after the first pickaxe purchase; rounds 16 to 18 need real Studio or Play proof, and the known test_ui_contract red remains Boofy's read-only HudButtons line.
+
 ### [2026-12-16 11:49] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 16 of 18: The buy guide names 250 Shards + 20 Glimmer**
