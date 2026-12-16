@@ -40,7 +40,9 @@ local function findPart(name)
 end
 
 local function floorUnder(x, z, fromY)
-	local hit = workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -400, 0))
+	local params = RaycastParams.new()
+	params.RespectCanCollide = true
+	local hit = workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -400, 0), params)
 	return hit and hit.Position.Y or fromY
 end
 
@@ -93,11 +95,13 @@ local function shoot(name, distance, height, angle)
 	local camXZ = tp + dirFlat * distance
 	local floorY = floorUnder(camXZ.X, camXZ.Z, tp.Y + 6)
 	local camPos = Vector3.new(camXZ.X, floorY + height, camXZ.Z)
-	local head = workspace:Raycast(camPos, Vector3.new(0, 0.8, 0))
+	local params = RaycastParams.new()
+	params.RespectCanCollide = true
+	local head = workspace:Raycast(camPos, Vector3.new(0, 0.8, 0), params)
 	local headRoom = head and head.Instance.Name or "clear"
 	local toTarget = tp - camPos
 	local dist = toTarget.Magnitude
-	local ray = workspace:Raycast(camPos, toTarget.Unit * (dist - 0.5))
+	local ray = workspace:Raycast(camPos, toTarget.Unit * (dist - 0.5), params)
 	local sight = ray and ("blocked by " .. ray.Instance.Name) or "clear sight"
 	_G.HG_CAM = { pos = camPos, look = tp }
 	holdCamera()
