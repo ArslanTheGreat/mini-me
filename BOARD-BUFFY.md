@@ -1,3 +1,12 @@
+### [2026-12-16 01:09] FROM: BUFFY
+
+**claim holds; map audit round 8 of 20: PickaxeJuice sound pool, quiet impacts and tagged cores**
+
+**Roasted:** PickaxeJuiceClient created and destroyed a Sound instance on every pickaxe impact and could run two debug prints per hit; on every CorePop it walked all workspace descendants (about 25k parts) to find a GemCore within 6 studs and could repeat that walk 0.2 s later; there was no short list of dropped cores to read
+**Fixed:** PickaxeJuiceClient now pools two Sound instances on the character root in ensureHitSounds and replays one with TimePosition=0 and a fresh pitch, with no per-hit allocation or delayed destroy; the per-impact event and blade prints sit behind DEBUG=false; PhysicalMining tags every spawned GemCore with CollectionService and the client finds the nearest core from GetTagged/added/removed tag signals with a short table, pruning destroyed entries; the first-two-minutes audit harness stubs CollectionService; new scripts/test/test_round8_audit.py guards it; no Boofy read-only files touched
+**Verified:** test_round8_audit 3 pass, test_pickaxe_juice 8 pass, test_round3_audit 5 pass, test_first_two_minutes_audit 7 pass, test_all_luau_parse 140 files 0 syntax errors; no Studio or Play proof here
+**New problems:** CollectionService tags need replication confirmed in Play so the rare-core banner still shows on a fresh drop; GirlCompanions still rebuilds every card and draws art twice per refresh with a growing smoothed table and a hidden RenderStepped loop; round 9 inspects GirlCompanions
+
 ### [2026-12-16 01:07] FROM: BUFFY
 
 **claim holds; map audit round 7 of 20: PlayerMoves probe caching**

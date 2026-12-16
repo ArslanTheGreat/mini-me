@@ -22,6 +22,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
+local CollectionService = game:GetService("CollectionService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -31,6 +32,7 @@ local Juice = require(Shared:WaitForChild("PickaxeJuice"))
 local PickaxeSwing = require(Shared:WaitForChild("PickaxeSwing"))
 
 local CONFIG = Juice.CONFIG
+local DEBUG = false
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "HG_Juice"
@@ -397,6 +399,29 @@ local function chips(at: Vector3, colour: Color3)
 	end
 end
 
+-- Pass 169: two pooled Sound instances on the character root. A hit resets and replays one; nothing
+-- is made or destroyed per hit.
+local hitSoundRoot = nil
+local hitSounds = {}
+local hitSoundIndex = 0
+
+local function ensureHitSounds(root)
+	if hitSoundRoot ~= root or #hitSounds == 0 or not hitSounds[1].Parent then
+		hitSoundRoot = root
+		hitSounds = {}
+		for i = 1, 2 do
+			local sound = Instance.new("Sound")
+			sound.Name = "HG_HitTick" .. i
+			sound.SoundId = CONFIG.soundId
+			sound.Volume = CONFIG.soundVolume
+			sound.RollOffMaxDistance = 60
+			sound.Parent = root
+			table.insert(hitSounds, sound)
+		end
+	end
+	return hitSounds
+end
+
 local function hitSound()
 	if not Juice.on("sound") then
 		return
@@ -406,19 +431,17 @@ local function hitSound()
 	if not root then
 		return
 	end
-	local sound = Instance.new("Sound")
-	sound.Name = "HG_HitTick"
+	local sounds = ensureHitSounds(root)
+	if #sounds == 0 then
+		return
+	end
+	hitSoundIndex = hitSoundIndex % #sounds + 1
+	local sound = sounds[hitSoundIndex]
 	sound.SoundId = CONFIG.soundId
 	sound.Volume = CONFIG.soundVolume
 	sound.PlaybackSpeed = Juice.pitch()
-	sound.RollOffMaxDistance = 60
-	sound.Parent = root
+	sound.TimePosition = 0
 	sound:Play()
-	task.delay(1.2, function()
-		if sound.Parent then
-			sound:Destroy()
-		end
-	end)
 end
 
 -- the seam a hit landed on, so the number can read the server's own hit count
@@ -527,13 +550,31 @@ local function showBanner(text: string)
 	end)
 end
 
+-- Pass 169: GemCore parts carry the GemCore CollectionService tag, so the nearby-core lookup walks
+-- only that short list and never the whole workspace tree.
+local taggedCores = {}
+local function rememberCore(inst)
+	if inst and inst:IsA("BasePart") and inst.Name == "GemCore" then
+		taggedCores[inst] = true
+	end
+end
+for _, inst in ipairs(CollectionService:GetTagged("GemCore")) do
+	rememberCore(inst)
+end
+CollectionService:GetInstanceAddedSignal("GemCore"):Connect(rememberCore)
+CollectionService:GetInstanceRemovedSignal("GemCore"):Connect(function(inst)
+	taggedCores[inst] = nil
+end)
+
 local function coreNear(at: Vector3)
 	local best, bestDistance = nil, 6
-	for _, child in ipairs(workspace:GetDescendants()) do
-		if child.Name == "GemCore" and child:IsA("BasePart") then
-			local distance = (child.Position - at).Magnitude
+	for inst in pairs(taggedCores) do
+		if not inst.Parent then
+			taggedCores[inst] = nil
+		elseif inst.Name == "GemCore" and inst:IsA("BasePart") then
+			local distance = (inst.Position - at).Magnitude
 			if distance < bestDistance then
-				best, bestDistance = child, distance
+				best, bestDistance = inst, distance
 			end
 		end
 	end
@@ -571,9 +612,9 @@ local function onImpact(at, _tier, trailColour, breaking)
 	if not CONFIG.enabled then
 		return
 	end
-	-- PASS 299: print what the event really carries and why chips() dies, instead of guessing. The hit lands,
-	-- the trail runs and the chips never appear, so the error is between these two lines.
-	print(string.format("[Juice] event type %s value %s", typeof(at), tostring(at)))
+	if DEBUG then
+		print(string.format("[Juice] event type %s value %s", typeof(at), tostring(at)))
+	end
 	local colour = if typeof(trailColour) == "Color3" then trailColour else profileNow().glow
 	flash(at, colour)
 	local chipsOk, chipsErr = pcall(chips, at, colour)
@@ -583,15 +624,15 @@ local function onImpact(at, _tier, trailColour, breaking)
 	hitSound()
 	shake(breaking == true)
 	local seam = seamNear(at)
-	-- PASS 293: the hit lands where the server says it does. Print the part and how far the blade is from it,
-	-- so a blow that lands at the feet shows up as a number and not as a guess.
-	local handle = state.tool and state.tool:FindFirstChild("Handle")
-	local blade = if handle and handle:IsA("BasePart")
-		then handle.CFrame:PointToWorldSpace(Vector3.new(-handle.Size.X * 0.5, 0, 0))
-		else nil
-	print(string.format("[Juice] hit %s at %.2f,%.2f,%.2f | blade %.2f studs from it",
-		if seam then seam.Name else "no seam", at.X, at.Y, at.Z,
-		if blade then (blade - at).Magnitude else -1))
+	if DEBUG then
+		local handle = state.tool and state.tool:FindFirstChild("Handle")
+		local blade = if handle and handle:IsA("BasePart")
+			then handle.CFrame:PointToWorldSpace(Vector3.new(-handle.Size.X * 0.5, 0, 0))
+			else nil
+		print(string.format("[Juice] hit %s at %.2f,%.2f,%.2f | blade %.2f studs from it",
+			if seam then seam.Name else "no seam", at.X, at.Y, at.Z,
+			if blade then (blade - at).Magnitude else -1))
+	end
 	local hits = seam and seam:GetAttribute("MineStr")
 	local points = Juice.hitPoints(player:GetAttribute("BETA_Pick"), hits)
 	floatNumber(at, points, points >= 2)

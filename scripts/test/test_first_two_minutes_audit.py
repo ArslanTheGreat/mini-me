@@ -372,6 +372,25 @@ HG.SERVICES = {
     TweenService = TweenService,
     Players = Players,
     ServerStorage = newInstance("ServerStorage"),
+    CollectionService = {
+        AddTag = function(_, inst, tag)
+            inst._tags = inst._tags or {}
+            inst._tags[tag] = true
+        end,
+        GetTagged = function(_, tag)
+            local out = {}
+            if HG.CORES then
+                for _, core in ipairs(HG.CORES) do
+                    if core.Name == "GemCore" then
+                        table.insert(out, core)
+                    end
+                end
+            end
+            return out
+        end,
+        GetInstanceAddedSignal = function() return { Connect = function() end } end,
+        GetInstanceRemovedSignal = function() return { Connect = function() end } end,
+    },
 }
 game = { GetService = function(_, name) return HG.SERVICES[name] end }
 script = {

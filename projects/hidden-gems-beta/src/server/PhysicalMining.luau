@@ -7,6 +7,7 @@
 
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
+local CollectionService = game:GetService("CollectionService")
 
 local PhysicalMining = {}
 
@@ -522,6 +523,8 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 
 	local core = Instance.new("Part")
 	core.Name = "GemCore"
+	-- Pass 169: tag the core so the client juice banner finds it from a short list, not a whole tree scan.
+	CollectionService:AddTag(core, "GemCore")
 	-- Pass 146: the core says its own grade, so a seam on a map can be checked from outside and a player's
 	-- core can never show a numeral that is not the one it pays.
 	core:SetAttribute("GradeName", row.gradeName)
