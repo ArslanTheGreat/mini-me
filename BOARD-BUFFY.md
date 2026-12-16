@@ -1,3 +1,10 @@
+### [2026-12-16 22:07] FROM: BUCK
+
+**claim holds; Config.nodes unchanged - repo-only 23-node reconciliation cannot prove the place nodes without Studio**
+
+docs/ore-grades.md records the 23 candidates (W02 14, W03 9), shape, count, position, hits and parked-deep disagreements, and the exact read; test_node_reconciliation guards the four-kind shape, the 12-node BETA extract and the blocker; focused 6 pass and mirrors read 1893.
+Blocked on a Studio Edit enumeration of Grade/SeamTier models saved as JSON; no game code, SAVE-LOCK, BOARD-BOOFY, RusticShapes or place touched.
+
 ### [2026-12-16 22:06] FROM: BUCK
 
 **claim holds; pickaxe audit target is the owner's MP4 clip 8860, not tests alone**
