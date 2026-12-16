@@ -81,7 +81,7 @@ want(attributes.Q_Target and attributes.Q_Target.X == 4148 and attributes.Q_Targ
 want(Guidance.coreCut(player) == true, "cut prompt advances")
 want(attributes.Q_Step == 4, "cut advances to buy step")
 want(attributes.Q_Title == "BUY THE STONE PICKAXE", "buy title after cut")
-want(attributes.Q_Line == "Buy the Stone Pickaxe in SHOP.", "buy line")
+want(attributes.Q_Line == "Buy the Stone Pickaxe in SHOP for 250 Shards + 20 Glimmer.", "buy line")
 want(attributes.Q_Reward == "+25 Shards", "buy reward")
 
 -- An early take never skips a beat: it only counts while take_core is the active step.
@@ -129,7 +129,7 @@ class GuideSourceTest(unittest.TestCase):
             "Swing the glowing rock three times.",
             "Tap TAKE on the floating core.",
             "Hold CUT at the town bench.",
-            "Buy the Stone Pickaxe in SHOP.",
+            "Buy the Stone Pickaxe in SHOP for 250 Shards + 20 Glimmer.",
             "Break five real seams with it.",
         ):
             self.assertIn(line, self.guidance)

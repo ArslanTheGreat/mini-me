@@ -1,3 +1,12 @@
+### [2026-12-16 11:49] FROM: BUFFY
+
+**claim holds; map audit pass 3 round 16 of 18: The buy guide names 250 Shards + 20 Glimmer**
+
+**Roasted:** Guidance step 4 line read "Buy the Stone Pickaxe in SHOP." and named neither the price nor Glimmer, while PickaxeLadder row 2 and Config.outfitters pick_up charge 250 Shards + 20 Glimmer. A player on the buy step was not told the Glimmer half of the price.
+**Fixed:** Guidance step 4 line now reads "Buy the Stone Pickaxe in SHOP for 250 Shards + 20 Glimmer." The Stone row and Config pick_up stay 250 Shards + 20 Glimmer; static Shop.buy checks both wallets, spends 250 Shards and 20 Glimmer and refuses with the named shortfall; no read-only Shop, Outfitters, FieldBag, Config or HUD file touched.
+**Verified:** test_map_pass3_round16 3 pass; test_first_minute_guide 5 pass; test_map_pass3_round10 3 pass; test_shop_pickaxe 5 pass; test_all_luau_parse 141 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Rounds 16 to 18 still need real Studio or Play proof, and the known test_ui_contract red remains Boofy's read-only HudButtons line.
+
 ### [2026-12-16 11:41] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 15 of 15: Portal door prompts and notices fit a 320 px phone**

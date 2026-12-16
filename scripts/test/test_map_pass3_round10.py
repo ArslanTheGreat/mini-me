@@ -173,7 +173,7 @@ class MapPass3Round10(unittest.TestCase):
             self.assertIn(phrase, tick, phrase)
         self.assertLess(tick.index("s.accepted = true"), tick.index("advance(player)"))
         self.assertIn('key = "buy_pick"', self.code)
-        self.assertIn('line = "Buy the Stone Pickaxe in SHOP."', self.code)
+        self.assertIn('line = "Buy the Stone Pickaxe in SHOP for 250 Shards + 20 Glimmer."', self.code)
 
     def test_bought_pickaxe_completes_open_offer_and_pays_once(self) -> None:
         self.run_headless(SPEC_BUY, "GUIDE BUY TICK OK step=5 paid=true")

@@ -50,7 +50,7 @@ local STEPS = {
 	{
 		key = "buy_pick",
 		title = "BUY THE STONE PICKAXE",
-		line = "Buy the Stone Pickaxe in SHOP.",
+		line = "Buy the Stone Pickaxe in SHOP for 250 Shards + 20 Glimmer.",
 		goal = 1,
 		reward = 25,
 		beam = "",
@@ -512,7 +512,10 @@ local function publish(player: Player)
 end
 
 local function canAccept(player: Player): boolean
-	local s = record(player)
+	local s = state[player]
+	if not s then
+		return false
+	end
 	return STEPS[s.step] ~= nil and not s.accepted
 end
 
