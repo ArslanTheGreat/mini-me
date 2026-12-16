@@ -1,0 +1,16 @@
+r15 extended movement probe
+========================================
+
+[wind] rows=407 frames=125 first_idx=4 marker_clock=46733.5687
+[wind] burst rows=15 window 0.23 s  speed 26.82..29.00  lean 4.73..12.47
+[wind] wind active rows=16
+  frame r15-wind-burst.jpg (frame 46): t=46734.96 rootY=3.00 torsoY=3.00 lean=8.91 roll=0.71 twist=0.69 hipFL=39.76 hipFR=-98.94 shFL=-49.00 shFR=31.85 outL=1.06 outR=29.84 hLean=2.63 hRoll=-0.37 pHeadX=1.89 pHeadFwd=0.24 pHeadY=2.55 pHeadUp=4.39 gripGap=0.00 speed=29.00 burst=0.55
+  frame r15-wind-burst-tail.jpg (frame 49): t=46735.08 rootY=3.00 torsoY=3.00 lean=12.47 roll=-0.26 twist=1.66 hipFL=-46.51 hipFR=25.56 shFL=25.90 shFR=20.71 outL=10.77 outR=26.48 hLean=2.98 hRoll=0.21 pHeadX=2.09 pHeadFwd=0.42 pHeadY=2.42 pHeadUp=3.69 gripGap=0.00 speed=26.82 burst=0.07
+[wind] run rows=104 speed 26.00..29.00 lean 4.73..15.10
+
+[windside] rows=404 frames=125 first_idx=4 marker_clock=46740.3274
+[windside] burst rows=15 window 0.23 s  speed 26.58..29.00  lean 2.18..7.11
+[windside] wind active rows=15
+  frame r15-windside-burst.jpg (frame 46): t=46741.74 rootY=3.03 torsoY=3.03 lean=2.46 roll=-15.83 twist=9.59 hipFL=10.29 hipFR=-18.32 shFL=-9.97 shFR=45.77 outL=-10.72 outR=34.43 hLean=2.28 hRoll=0.46 pHeadX=1.95 pHeadFwd=0.30 pHeadY=2.51 pHeadUp=1.93 gripGap=0.00 speed=29.00 burst=0.52
+  frame r15-windside-burst-tail.jpg (frame 50): t=46741.86 rootY=3.03 torsoY=3.03 lean=7.11 roll=-18.42 twist=-0.22 hipFL=-61.58 hipFR=26.02 shFL=46.72 shFR=26.70 outL=-1.18 outR=40.02 hLean=2.49 hRoll=0.75 pHeadX=2.21 pHeadFwd=0.54 pHeadY=2.32 pHeadUp=8.70 gripGap=0.00 speed=26.58 burst=0.06
+[windside] run rows=104 speed 25.99..29.00 lean 2.18..9.25

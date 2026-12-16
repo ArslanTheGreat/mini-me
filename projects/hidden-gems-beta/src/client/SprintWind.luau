@@ -14,6 +14,13 @@
 -- 0.52..0.68 s) and a little brighter (#FFFFFF, LightEmission 1.0, more opaque); the front and back
 -- points keep 42..58 studs/s over 0.42..0.58 s, #EEF8FF, LightEmission 0.95. Squash -8 and the one 0.25 s
 -- burst sound at 0.25 volume and 0.82 pitch stay. FOV stays in MovePoseRunner; this file touches no camera.
+-- ROUND 15: WIND ALONG THE SIDES. Every emitter was hardcoded to Back with SpreadAngle 0, so all 32 streaks ran
+-- straight behind the body, parallel (Play rows: dirLocal Back, spread (0,0), angleToTravel 180 for all 32).
+-- Now each point emits its own way: left points emit Left, right points emit Right (outward from the body),
+-- each with a backward sweep (sideSweep 20 deg, attachment yawed so the stream runs along the side and back),
+-- front points sweep out to a side and back (frontSweep 25 deg, Head/Waist left, Chest right), and only the
+-- three back points keep Back. Sweep + spread 26 deg keeps the side streams in the side band. Still 32
+-- streaks, 12 points (1/4/4/1, 1/4/4/1, 1/5/5/1), 3 rings, 1 part, 1 sound, 0 GUI, gale reuses the emitters.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -28,9 +35,9 @@ SprintWind.CONFIG = {
 	points = { "Front", "Left", "Right", "Back" },
 	sidePoints = { Left = true, Right = true },
 	rings = {
-		{ name = "Head", height = 1.45, front = 0.42, back = 0.42, side = 0.56, emit = { Front = 1, Left = 4, Right = 4, Back = 1 } },
-		{ name = "Chest", height = 0.55, front = 0.50, back = 0.50, side = 0.78, emit = { Front = 1, Left = 4, Right = 4, Back = 1 } },
-		{ name = "Waist", height = -0.20, front = 0.48, back = 0.48, side = 0.72, emit = { Front = 1, Left = 5, Right = 5, Back = 1 } },
+		{ name = "Head", height = 1.45, front = 0.42, back = 0.42, side = 0.56, frontEmit = "Left", emit = { Front = 1, Left = 4, Right = 4, Back = 1 } },
+		{ name = "Chest", height = 0.55, front = 0.50, back = 0.50, side = 0.78, frontEmit = "Right", emit = { Front = 1, Left = 4, Right = 4, Back = 1 } },
+		{ name = "Waist", height = -0.20, front = 0.48, back = 0.48, side = 0.72, frontEmit = "Left", emit = { Front = 1, Left = 5, Right = 5, Back = 1 } },
 	},
 	-- The front and back points keep the base look.
 	speedMin = 42,
@@ -66,7 +73,13 @@ SprintWind.CONFIG = {
 		NumberSequenceKeypoint.new(0.70, 1.20),
 		NumberSequenceKeypoint.new(1.00, 0.55),
 	}),
-	spread = 0, -- zero spread: every streak travels parallel to the others
+	-- Round 15: per-point emission. The host LookVector follows travel, so Back is straight behind the body.
+	-- sideSweep turns the side streams from straight out toward the back (deg); frontSweep does the same for
+	-- the front point, which leaves to one side (ring.frontEmit); the back points keep Back with backSpread.
+	spread = 26, -- cone half-angle (deg) for the side and front streams
+	backSpread = 24, -- cone half-angle (deg) for the three back streams
+	sideSweep = 20,
+	frontSweep = 25,
 	soundId = "rbxasset://sounds/swordslash.wav",
 	soundVolume = 0.25,
 	soundSpeed = 0.82,
@@ -103,6 +116,24 @@ end
 
 local function isSidePoint(point)
 	return CONFIG.sidePoints[point] == true
+end
+
+-- Round 15: which way each point emits in the host frame (LookVector = travel, so Back = straight behind,
+-- Left = out to the body's left, Right = out to the body's right) plus the attachment yaw that sweeps the
+-- stream back, and the cone spread. Left: Left + sweep; Right: Right + sweep; Front: out to ring.frontEmit
+-- and back; Back: Back.
+local function pointEmission(ring, point)
+	if point == "Left" then
+		return Enum.NormalId.Left, CONFIG.sideSweep, CONFIG.spread
+	elseif point == "Right" then
+		return Enum.NormalId.Right, -CONFIG.sideSweep, CONFIG.spread
+	elseif point == "Front" then
+		if ring.frontEmit == "Right" then
+			return Enum.NormalId.Right, -CONFIG.frontSweep, CONFIG.spread
+		end
+		return Enum.NormalId.Left, CONFIG.frontSweep, CONFIG.spread
+	end
+	return Enum.NormalId.Back, 0, CONFIG.backSpread
 end
 
 local function pointStyle(point)
@@ -201,9 +232,12 @@ local function buildHost(character)
 			local label = ring.name .. point
 			local count = ring.emit[point] or 0
 			local style = pointStyle(point)
+			local direction, yaw, spread = pointEmission(ring, point)
 			local attachment = Instance.new("Attachment")
 			attachment.Name = "Wind" .. label
-			attachment.CFrame = CFrame.new(pointOffset(ring, point))
+			attachment.CFrame = CFrame.new(pointOffset(ring, point)) * CFrame.Angles(0, math.rad(yaw), 0)
+			attachment:SetAttribute("Yaw", yaw)
+			attachment:SetAttribute("Spread", spread)
 			attachment:SetAttribute("Ring", ring.name)
 			attachment:SetAttribute("Point", point)
 			attachment.Parent = host
@@ -218,10 +252,10 @@ local function buildHost(character)
 			emitter.Transparency = style.transparency
 			emitter.Squash = NumberSequence.new(CONFIG.squash)
 			emitter.Orientation = Enum.ParticleOrientation.VelocityParallel
-			emitter.EmissionDirection = Enum.NormalId.Back
+			emitter.EmissionDirection = direction
 			emitter.Lifetime = style.life
 			emitter.Speed = style.speed
-			emitter.SpreadAngle = Vector2.new(CONFIG.spread, CONFIG.spread)
+			emitter.SpreadAngle = Vector2.new(spread, spread)
 			emitter.Rotation = NumberRange.new(0)
 			emitter.Acceleration = Vector3.zero
 			emitter.Drag = 0
@@ -403,9 +437,9 @@ end)
 
 publish()
 evaluate()
-print(string.format("[SprintWind] on: 1 part, %d attachments, %d emitters, 1 sound, 0 GUI | %d rings x %d points, %d streaks (26 side : 3 front : 3 back), sides %.0f..%.0f studs/s %.2f..%.2f s bright white, front/back %.0f..%.0f studs/s %.2f..%.2f s, spread %.0f",
+print(string.format("[SprintWind] on: 1 part, %d attachments, %d emitters, 1 sound, 0 GUI | %d rings x %d points, %d streaks (26 side : 3 front : 3 back), sides %.0f..%.0f studs/s %.2f..%.2f s bright white, front/back %.0f..%.0f studs/s %.2f..%.2f s, emit side sweep %.0f deg, front sweep %.0f deg, spread %.0f deg (back %.0f deg)",
 	#CONFIG.rings * #CONFIG.points, #CONFIG.rings * #CONFIG.points, #CONFIG.rings, #CONFIG.points,
 	CONFIG.streaks, CONFIG.sideSpeedMin, CONFIG.sideSpeedMax, CONFIG.sideLifeMin, CONFIG.sideLifeMax,
-	CONFIG.speedMin, CONFIG.speedMax, CONFIG.lifeMin, CONFIG.lifeMax, CONFIG.spread))
+	CONFIG.speedMin, CONFIG.speedMax, CONFIG.lifeMin, CONFIG.lifeMax, CONFIG.sideSweep, CONFIG.frontSweep, CONFIG.spread, CONFIG.backSpread))
 
 return SprintWind

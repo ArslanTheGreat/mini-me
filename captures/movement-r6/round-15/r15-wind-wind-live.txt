@@ -1,0 +1,14 @@
+host HG_SprintWind pos 3964.489501953125, 2.9998347759246826, 847.7869262695312 travelLookDot 1.000
+emit WindHeadFrontStreaks pt=Front count=1 dirLocal=Enum.NormalId.Left dirWorld=(0.25,0.00,-0.97) angleToTravel=115 sideDot=-0.91 spread=(26,26) speed=42..58 life=0.42..0.58 relRoot=(-0.03,1.45,-0.42) rate=0.0 enabled=true
+emit WindHeadLeftStreaks pt=Left count=4 dirLocal=Enum.NormalId.Left dirWorld=(0.33,0.00,-0.94) angleToTravel=110 sideDot=-0.94 spread=(26,26) speed=52..68 life=0.52..0.68 relRoot=(-0.56,1.45,0.04) rate=0.0 enabled=true
+emit WindHeadRightStreaks pt=Right count=4 dirLocal=Enum.NormalId.Right dirWorld=(-0.86,0.00,0.51) angleToTravel=110 sideDot=0.94 spread=(26,26) speed=52..68 life=0.52..0.68 relRoot=(0.56,1.45,-0.04) rate=0.0 enabled=true
+emit WindHeadBackStreaks pt=Back count=1 dirLocal=Enum.NormalId.Back dirWorld=(-0.77,0.00,-0.63) angleToTravel=180 sideDot=0.00 spread=(24,24) speed=42..58 life=0.42..0.58 relRoot=(0.03,1.45,0.42) rate=0.0 enabled=true
+emit WindChestFrontStreaks pt=Front count=1 dirLocal=Enum.NormalId.Right dirWorld=(-0.90,0.00,0.43) angleToTravel=115 sideDot=0.91 spread=(26,26) speed=42..58 life=0.42..0.58 relRoot=(-0.03,0.55,-0.50) rate=0.0 enabled=true
+emit WindChestLeftStreaks pt=Left count=4 dirLocal=Enum.NormalId.Left dirWorld=(0.33,0.00,-0.94) angleToTravel=110 sideDot=-0.94 spread=(26,26) speed=52..68 life=0.52..0.68 relRoot=(-0.78,0.55,0.05) rate=0.0 enabled=true
+emit WindChestRightStreaks pt=Right count=4 dirLocal=Enum.NormalId.Right dirWorld=(-0.86,0.00,0.51) angleToTravel=110 sideDot=0.94 spread=(26,26) speed=52..68 life=0.52..0.68 relRoot=(0.78,0.55,-0.05) rate=0.0 enabled=true
+emit WindChestBackStreaks pt=Back count=1 dirLocal=Enum.NormalId.Back dirWorld=(-0.77,0.00,-0.63) angleToTravel=180 sideDot=0.00 spread=(24,24) speed=42..58 life=0.42..0.58 relRoot=(0.03,0.55,0.50) rate=0.0 enabled=true
+emit WindWaistFrontStreaks pt=Front count=1 dirLocal=Enum.NormalId.Left dirWorld=(0.25,0.00,-0.97) angleToTravel=115 sideDot=-0.91 spread=(26,26) speed=42..58 life=0.42..0.58 relRoot=(-0.03,-0.20,-0.48) rate=0.0 enabled=true
+emit WindWaistLeftStreaks pt=Left count=5 dirLocal=Enum.NormalId.Left dirWorld=(0.33,0.00,-0.94) angleToTravel=110 sideDot=-0.94 spread=(26,26) speed=52..68 life=0.52..0.68 relRoot=(-0.72,-0.20,0.05) rate=0.0 enabled=true
+emit WindWaistRightStreaks pt=Right count=5 dirLocal=Enum.NormalId.Right dirWorld=(-0.86,0.00,0.51) angleToTravel=110 sideDot=0.94 spread=(26,26) speed=52..68 life=0.52..0.68 relRoot=(0.72,-0.20,-0.05) rate=0.0 enabled=true
+emit WindWaistBackStreaks pt=Back count=1 dirLocal=Enum.NormalId.Back dirWorld=(-0.77,0.00,-0.63) angleToTravel=180 sideDot=0.00 spread=(24,24) speed=42..58 life=0.42..0.58 relRoot=(0.03,-0.20,0.48) rate=0.0 enabled=true
+total=32  alongTravel(<50 deg)=0  side(50..130)=29  straightBack(>130)=3

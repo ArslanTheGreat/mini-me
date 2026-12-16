@@ -1,0 +1,43 @@
+04:33:02 STATE0 - Current Studio Mode: Edit
+04:33:06 PLAY Game Started
+04:33:07 READY ready
+04:33:09 CAM cam
+04:33:09 TP tp gy=0.000 y=3.05
+04:33:10 PROBE probe
+04:33:14 WINDLIVE host HG_SprintWind pos 3964.489501953125, 2.9998347759246826, 847.7869262695312 travelLookDot 1.000
+04:33:17 VIDEO_wind clip=r15-wind-wob-21188000597.mp4 size=11283122 marker_clock=46733.5687
+04:33:17 WINDSETUP host HG_SprintWind pos 3965.522705078125, 2.9999730587005615, 848.671142578125 travelLookDot -0.247
+04:33:21 WINDLIVE host HG_SprintWind pos 3948.2919921875, 3.0299994945526123, 834.71484375 travelLookDot 1.000
+04:33:23 VIDEO_windside clip=r15-windside-wob-21188000598.mp4 size=11768898 marker_clock=46740.3274
+04:33:24 WINDSETUP host HG_SprintWind pos 3947.5576171875, 3.0299994945526123, 835.2869262695312 travelLookDot -0.870
+04:33:24 CAM_OFF off
+04:33:24 PROBE_STOP stop
+04:33:25 PROBE_ROWS 853
+04:33:25 TRACK @46730.650 chase IDLE Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.158
+04:33:25 TRACK @46730.650 chase IDLE ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.196
+04:33:25 TRACK @46730.650 chase idle Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.158
+04:33:25 TRACK @46730.650 chase idle ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.196
+04:33:25 TRACK @46734.108 wind walk ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.163
+04:33:25 TRACK @46734.108 wind walk Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.533
+04:33:25 TRACK @46734.108 wind walk WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=0.899|weight=0.00|len=0.000|prio=Enum.AnimationPriority.Core|time=0.000
+04:33:25 TRACK @46734.859 wind run ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.413
+04:33:25 TRACK @46734.859 wind run WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=1.941|weight=1.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.155
+04:33:25 TRACK @46736.593 wind walk ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.146
+04:33:25 TRACK @46736.593 wind walk WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=1.039|weight=1.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.635
+04:33:25 TRACK @46736.793 wind idle ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.346
+04:33:25 TRACK @46736.793 wind idle Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.167
+04:33:25 TRACK @46740.876 windside walk ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.429
+04:33:25 TRACK @46740.876 windside walk Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.250
+04:33:25 TRACK @46740.876 windside walk WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=1.008|weight=0.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.000
+04:33:25 TRACK @46741.642 windside run ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.196
+04:33:25 TRACK @46741.642 windside run WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=1.986|weight=1.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.278
+04:33:25 TRACK @46743.375 windside walk ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.429
+04:33:25 TRACK @46743.375 windside walk WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=0.808|weight=1.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.157
+04:33:25 TRACK @46743.575 windside idle ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.129
+04:33:25 TRACK @46743.575 windside idle Animation2|id=http://www.roblox.com/asset/?id=180435792|speed=1.000|weight=1.00|len=2.000|prio=Enum.AnimationPriority.Core|time=0.167
+04:33:25 CONSOLE_ERRORS 0
+04:33:26 STOP_PLAY Game Stopped
+04:33:26 STATE_END - Current Studio Mode: Edit
+04:33:30 EXTRACT wind frames=125 marker_hits=[(4, 81), (5, 76), (6, 74)]
+04:33:33 EXTRACT windside frames=125 marker_hits=[(4, 133), (5, 138), (6, 131)]
+04:33:33 ANGLES_WRITTEN captures\movement-r6\round-15\r15-angles.txt
