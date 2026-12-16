@@ -1,0 +1,15 @@
+PICKAXE AUDIT PASS 2 ROUND 20
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass2_round20.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round20  # before fix
+baseline failed before fix: measure read the positive-X butt as the head (recorded during initial run)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round20 scripts.test.test_pickaxe_assets scripts.test.test_pickaxe_combo  # after fix
+...............................................
+----------------------------------------------------------------------
+Ran 47 tests in 0.026s
+
+OK
+EXIT=0

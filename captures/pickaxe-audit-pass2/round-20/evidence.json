@@ -1,0 +1,36 @@
+{
+  "pass": 2,
+  "round": 20,
+  "title": "Measure the pickaxe head at the mesh -X end",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "PickaxeSwing.measure computed HG_Head at handle +X, which is the butt end of the placed pickaxe mesh (head is at -X), so its proof attributes reported the handle-to-head and hand-to-head shape backwards.",
+  "test_file": "scripts/test/test_pickaxe_pass2_round20.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass2_round20 scripts.test.test_pickaxe_assets scripts.test.test_pickaxe_combo",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass2/round-20/checks.log",
+    "captures/pickaxe-audit-pass2/round-20/evidence.json",
+    "captures/pickaxe-audit-pass2/round-20/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/shared/PickaxeSwing.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass2_round20.py"
+  ],
+  "test_count_mirror": 1887
+}

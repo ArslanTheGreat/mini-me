@@ -215,7 +215,8 @@ local function measure(character, state, label: string)
 	if not handle or not hand or not handle:IsA("BasePart") then
 		return
 	end
-	local headEnd = (handle :: BasePart).CFrame * Vector3.new((handle :: BasePart).Size.X * 0.5, 0, 0)
+	-- Pass 156 measured the mesh: head at -X, butt at +X. The proof reads the head end at -X.
+	local headEnd = (handle :: BasePart).CFrame * Vector3.new(-(handle :: BasePart).Size.X * 0.5, 0, 0)
 	character:SetAttribute("HG_Handle" .. label, (handle :: BasePart).CFrame.Position)
 	character:SetAttribute("HG_Head" .. label, headEnd)
 	character:SetAttribute("HG_Hand" .. label, (hand :: BasePart).CFrame.Position)

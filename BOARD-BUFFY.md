@@ -206,6 +206,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 2 round 20: Measure the pickaxe head at the mesh -X end — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-20/`; test `scripts/test/test_pickaxe_pass2_round20.py`.
 - Pass 2 round 19: Trail window uses the clip follow frame window — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-19/`; test `scripts/test/test_pickaxe_pass2_round19.py`.
 - Pass 2 round 18: Derive the pickaxe swing gap from the ladder speed column — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-18/`; test `scripts/test/test_pickaxe_pass2_round18.py`.
 - Pass 2 round 17: Dedupe PickaxeClient character watch and disconnect old connections — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-17/`; test `scripts/test/test_pickaxe_pass2_round17.py`.
