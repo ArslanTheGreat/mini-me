@@ -36,7 +36,7 @@ class Round11Audit(unittest.TestCase):
         self.assertIn("local function recollectSoon()", text)
         self.assertIn("acc -= TICK", text)
         self.assertIn("_G.HG_CREATURE_RECOLL = collect", text)
-        self.assertEqual(2, text.count("workspace:GetDescendants()"),
+        self.assertEqual(1, text.count("workspace:GetDescendants()"),
                          "one collect scan; the lion lookup uses FindFirstChild")
 
     def test_world_motion_client_single_scan_and_incremental_parts(self) -> None:
@@ -45,8 +45,10 @@ class Round11Audit(unittest.TestCase):
                          "one startup scan covering parts and creatures together")
         cast_start = text.index("local function collectCast()")
         cast_end = text.index("local function tickCast")
-        self.assertNotIn("GetDescendants()", text[cast_start:cast_end],
+        self.assertNotIn("workspace:GetDescendants()", text[cast_start:cast_end],
                          "collectCast no longer walks the whole workspace")
+        self.assertEqual(1, text[cast_start:cast_end].count("m:GetDescendants()"),
+                         "one pass per townsperson model finds both joints")
         self.assertIn("local function addPart(d)", text)
         self.assertIn("workspace.DescendantAdded:Connect(function(d)\n\tif d:IsA(\"BasePart\") then\n\t\taddPart(d)\n\tend\nend)",
                       text)

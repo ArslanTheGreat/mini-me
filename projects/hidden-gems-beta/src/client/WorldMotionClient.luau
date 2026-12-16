@@ -162,17 +162,14 @@ local function collectCast()
 					end
 					cfg = cfg or { joint = "Right Shoulder", amp = 0.2, speed = 1.0 }
 					local joint = nil
-					for _, d in ipairs(m:GetDescendants()) do
-						if d:IsA("Motor6D") and d.Name == cfg.joint then
-							joint = d
-							break
-						end
-					end
 					local work = nil
 					for _, d in ipairs(m:GetDescendants()) do
-						if d:IsA("Motor6D") and d.Name == "WorkShoulder" then
-							work = d
-							break
+						if d:IsA("Motor6D") then
+							if d.Name == "WorkShoulder" then
+								work = d
+							elseif d.Name == cfg.joint then
+								joint = d
+							end
 						end
 					end
 					if work then
