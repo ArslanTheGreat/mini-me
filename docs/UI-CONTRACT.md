@@ -81,12 +81,15 @@ rotation from Q to R, leaving Q to the world TakePrompt, and clamped the six fix
 to the screen with 44 px tap targets; round 4 (`04885bb`) closed the reveal skip connection leak,
 raised `SprintBar` to 14 px with a 44 x 18 label, and extended this test's font check to include
 `SprintBar`. `test_round2_audit` through `test_round4_audit` guard these fixes. The only UI
-contract row still red is the `font-size` row on the read-only `HudButtons` 11 px lines 177, 415
-and 598; Boofy said 12 px in his next HUD pass. Rounds 5 to 20 fixed per-frame work, hit sound
+contract row still red was the `font-size` row on the read-only `HudButtons` lines 177, 415 and
+598 at 11 px; Boofy raised the three lines to 12 px in his own file through the bundle build patch
+`c7094e3`, landed on `main` at `89de7fb`, and `test_ui_contract` now passes (2 tests) with no
+HudButtons edit from our desk. Rounds 5 to 20 fixed per-frame work, hit sound
 pooling, card reuse, foot IK, world-motion scans, photo mode, cave fades, tree depth, sprint wind,
 MineLife and QualityClient without adding a UI contract break; round 20 made the QualityClient
-button 120 x 44 and removed its polling loop. `test_ui_contract` now fails only on the read-only
-`HudButtons` 11 px row. No Studio or Play visual proof exists here.
+button 120 x 44 and removed its polling loop. No Studio or Play visual proof exists here for the
+blocky look (`b1c3e115`), which now dresses the stock R6 body with two public catalog classic
+clothing items and waits on the PC-chat Play frames in `captures/blocky-look/`.
 
 ## Evidence - the green rows
 

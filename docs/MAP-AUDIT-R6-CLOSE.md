@@ -11,7 +11,7 @@ chat's map pass 2 rounds 1 to 20 landed in `docs/MAP-AUDIT-R6.md` (`530e8b2`, `8
 `5cc190c`, `73dce33`, `461162d`, `d935ab4`, `65c9066`, `8fe6455`, `b6315fb`, `4a14f7b`), with tests
 only and no Studio or Play proof and without the proof folders required here. Rounds 17 to 20
 landed with tests only; the round log stays NOT STARTED for all 20 rounds until the PC chat's proof
-folders land; no round counts as done without a real check and its proof file. Build chat's map pass 3 rounds 1 to 3 also landed with tests only; the round log stays NOT STARTED for them too.
+folders land; no round counts as done without a real check and its proof file. Build chat's map pass 3 rounds 1 to 9 also landed with tests only (rounds 4 to 6 `53d8829`, `6ced9b9`, `02d0d2f`, rounds 7 and 8 `1f106dd`, `5c62e07`, round 9 `68ebef7`); the round log stays NOT STARTED for them too. The blocky look landed in `b1c3e115` (`BlockyLook.luau` + `BlockyBody.luau`, doc `projects/hidden-gems-beta/docs/BLOCKY-LOOK.md`) and is NOT Play-verified yet: the PC chat is doing a clean Studio sync and Play frames into `captures/blocky-look/`, and that folder is not in this repo or origin. Boofy's read-only `HudButtons.luau` 12 px patch (`c7094e3`, landed `89de7fb`) cleared the `test_ui_contract` font-size red; our desk did not touch the file.
 
 This is the mandatory whole-map 20-round pass from `docs/MAP-AUDIT-LOOP.md` after the R6 milestone.
 The initial full-map pass is recorded in `docs/MAP-AUDIT-20.md`; this file is the plan and evidence
@@ -175,7 +175,7 @@ collision or save item blocks closure.
 
 | round | status | owner | proof folder | notes |
 | --- | --- | --- | --- | --- |
-| 1 | NOT STARTED | both | `captures/map-audit-r6-close/round-01/` | build-chat pass 2 rounds 1 to 20 have tests but no Studio or Play proof and no proof folder; stay NOT STARTED until the PC chat's proof lands under this plan |
+| 1 | NOT STARTED | both | `captures/map-audit-r6-close/round-01/` | build-chat pass 2 rounds 1 to 20 and pass 3 rounds 1 to 9 have tests but no Studio or Play proof and no proof folder; stay NOT STARTED until the PC chat's proof lands under this plan; blocky look `b1c3e115` awaits Play frames in `captures/blocky-look/` |
 | 2 | NOT STARTED | both | `captures/map-audit-r6-close/round-02/` | waits on round 1 |
 | 3 | NOT STARTED | Boofy + us | `captures/map-audit-r6-close/round-03/` | town structure is Boofy's side |
 | 4 | NOT STARTED | Boofy + us | `captures/map-audit-r6-close/round-04/` | terrain and geometry |
@@ -222,8 +222,13 @@ These are open at plan time. They are inputs for the relevant rounds, not passes
   `Mundane_Lion` duplicate) must be rechecked in round 10 and round 11 on the current place.
 - Tree canopy leftovers in `HG_HangingGardens`, `HG_LaneGarden` and `HG_SwitchbackMistGarden`, the
   `crownSpot` guard risk and Play part export are still open for round 5.
-- Boofy-side read-only items: `FieldBag.luau:171` price row/Glimmer gate; `HudButtons` 11 px font
-  at lines 177/415/598 against the 12 px minimum; `Config` PROPOSED values; PARTY/MAP SOON;
+- Blocky look `b1c3e115` (two public catalog classic clothing items on the stock R6 body on every
+  spawn, product-type check and own-clothes fallback, doc `projects/hidden-gems-beta/docs/BLOCKY-LOOK.md`)
+  is NOT Play-verified yet; `captures/blocky-look/` is not in this repo or origin. It waits on the
+  PC-chat clean Studio sync and Play frames; rows 2 and 4 in `docs/R6-ACCEPTANCE.md` wait on them.
+- Boofy-side read-only items: `FieldBag.luau:171` price row/Glimmer gate; `HudButtons` 12 px is
+  now done on his side (`c7094e3`, landed `89de7fb`, `test_ui_contract` 2 pass; our desk did not
+  touch the file; the pass 3 round 9 board line's note that the 11 px red remains is stale); `Config` PROPOSED values; PARTY/MAP SOON;
   placeholders and beetle/rope assets in `docs/OPEN-LOOSE-ENDS.md`. Report on `BOARD-BOOFY.md`;
   never edit.
 - Owned placement rows in `docs/OPEN-LOOSE-ENDS.md` and `plans/QUEUE-REPO.md` NEXT items (pickaxe
