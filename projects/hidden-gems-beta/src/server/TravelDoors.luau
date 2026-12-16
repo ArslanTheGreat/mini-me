@@ -123,6 +123,7 @@ local Cfg = {
 
 local lastTry = {}
 local busy = {}
+local tokens = {}
 
 -- One fixed slot per rift. The one loop below reads this table; nothing here is made after the build.
 local rifts = {}
@@ -483,7 +484,15 @@ local function optionsFor(door): TeleportOptions
 	return options
 end
 
-local function finish(player: Player, door, reason: string)
+local function nextToken(player: Player): number
+	tokens[player] = (tokens[player] or 0) + 1
+	return tokens[player]
+end
+
+local function finish(player: Player, door, reason: string, token: number?)
+	if token and tokens[player] ~= token then
+		return
+	end
 	busy[player] = nil
 	player:SetAttribute("BETA_TravelState", "refused")
 	player:SetAttribute("BETA_TravelLast", reason)
@@ -493,24 +502,33 @@ end
 
 local attempt
 
-local function succeed(player: Player, door)
+local function succeed(player: Player, door, token: number?)
+	local myToken = token or tokens[player]
+	if not myToken or tokens[player] ~= myToken then
+		return
+	end
 	player:SetAttribute("BETA_TravelState", "asked")
 	print(string.format("[TravelDoors] asked Roblox to move %s to %s (%d)", player.Name, door.name, Places[door.key]))
 	-- The docs say a call can be accepted and still fail without an error. If the player is still here after
-	-- the settle delay, treat it as a refusal and say so.
+	-- the settle delay and no retry has taken over this attempt, treat it as a refusal.
 	task.delay(Cfg.settleDelay, function()
-		if player.Parent == Players then
-			finish(player, door, "the player is still in this server after the call, so the jump did not happen")
+		if player.Parent == Players and tokens[player] == myToken and busy[player] == door
+			and player:GetAttribute("BETA_TravelState") == "asked" then
+			finish(player, door, "the player is still in this server after the call, so the jump did not happen", myToken)
 		end
 	end)
 end
 
-function attempt(player: Player, door, count: number, options: TeleportOptions?)
+function attempt(player: Player, door, count: number, options: TeleportOptions?, token: number?)
+	local myToken = token or tokens[player]
+	if not myToken or tokens[player] ~= myToken then
+		return
+	end
 	if player.Parent ~= Players then
 		return
 	end
 	if count > Cfg.attempts then
-		finish(player, door, string.format("stopped after %d attempts, the docs' cap", Cfg.attempts))
+		finish(player, door, string.format("stopped after %d attempts, the docs' cap", Cfg.attempts), myToken)
 		return
 	end
 	local opts = options or optionsFor(door)
@@ -518,15 +536,18 @@ function attempt(player: Player, door, count: number, options: TeleportOptions?)
 		return TeleportService:TeleportAsync(Places[door.key], { player }, opts)
 	end)
 	if ok then
-		succeed(player, door)
+		succeed(player, door, myToken)
 		return
 	end
 	local reason = refusalOf(err)
 	player:SetAttribute("BETA_TravelLast", reason)
+	player:SetAttribute("BETA_TravelState", "trying")
 	print(string.format("[TravelDoors] attempt %d/%d refused %s -> %s (%d): %s",
 		count, Cfg.attempts, player.Name, door.name, Places[door.key], reason))
 	task.delay(Cfg.retryDelay, function()
-		attempt(player, door, count + 1, opts)
+		if tokens[player] == myToken then
+			attempt(player, door, count + 1, opts, myToken)
+		end
 	end)
 end
 
@@ -539,6 +560,7 @@ local function travel(player: Player, door)
 		return
 	end
 	lastTry[player] = now
+	nextToken(player)
 	busy[player] = door
 	player:SetAttribute("BETA_TravelState", "trying")
 
@@ -658,9 +680,13 @@ function Doors.start()
 		player:SetAttribute("BETA_TravelLast", text)
 		local door = busy[player]
 		if options and door then
+			local token = nextToken(player)
+			player:SetAttribute("BETA_TravelState", "trying")
 			local wait = if result == Enum.TeleportResult.Flooded then Cfg.floodDelay else Cfg.retryDelay
 			task.delay(wait, function()
-				attempt(player, door, 2, options)
+				if player.Parent == Players and busy[player] == door and tokens[player] == token then
+					attempt(player, door, 2, options, token)
+				end
 			end)
 		end
 	end)
@@ -668,6 +694,7 @@ function Doors.start()
 	Players.PlayerRemoving:Connect(function(player)
 		lastTry[player] = nil
 		busy[player] = nil
+		tokens[player] = nil
 	end)
 
 	startPortalLoop(holder)

@@ -1,3 +1,12 @@
+### [2026-12-16 06:56] FROM: BUFFY
+
+**claim holds; map audit round 2 of 20: travel doors had a retry race and early false refusal**
+
+**Roasted:** TravelDoors scheduled a 6 s settle refusal from succeed() with no attempt token, so a TeleportInitFailed retry (1 s, or 15 s when Flooded) left the old timer to mark the route refused and clear busy while the retry was still pending; TravelDoorsClient showed the final 'This route is not open yet.' line on the first transient failure even though the server was still retrying up to five times.
+**Fixed:** TravelDoors now keeps a per-player attempt token: succeed and finish ignore a stale token, TeleportInitFailed bumps the token and sets BETA_TravelState to trying before its delayed retry, and PlayerRemoving clears the token. TravelDoorsClient shows a pending retrying line while the state is not refused and shows the final wording only when BETA_TravelState becomes refused. No Boofy read-only file touched.
+**Verified:** test_map_pass2_round2 3 pass; test_travel_doors 21 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Cave entrances and DeepWell: the portal pulse looks for parts that do not exist; round 3 inspects DeepWell.
+
 ### [2026-12-16 06:48] FROM: BUFFY
 
 **claim holds; map audit round 1 of 20: live spawn had visible collidable test geometry**

@@ -307,3 +307,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_map_pass2_round1 3 pass; test_first_two_minutes_audit 7 pass; test_r6_only_rig 4 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 - **New problems:** Travel doors still show a false refusal on the first transient failure and race the 6 s settle timer against retries; round 2 inspects travel doors.
 - **Not verified here:** no Studio or Play run.
+
+## 06:56 UTC - Map-wide pass 2 round 2 of 20
+
+- **Findings:** TravelDoors scheduled a 6 s settle refusal from succeed() with no attempt token, so a TeleportInitFailed retry (1 s, or 15 s when Flooded) left the old timer to mark the route refused and clear busy while the retry was still pending; TravelDoorsClient showed the final 'This route is not open yet.' line on the first transient failure even though the server was still retrying up to five times.
+- **Fixed:** TravelDoors now keeps a per-player attempt token: succeed and finish ignore a stale token, TeleportInitFailed bumps the token and sets BETA_TravelState to trying before its delayed retry, and PlayerRemoving clears the token. TravelDoorsClient shows a pending retrying line while the state is not refused and shows the final wording only when BETA_TravelState becomes refused. No Boofy read-only file touched.
+- **Checks:** test_map_pass2_round2 3 pass; test_travel_doors 21 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+- **New problems:** Cave entrances and DeepWell: the portal pulse looks for parts that do not exist; round 3 inspects DeepWell.
+- **Not verified here:** no Studio or Play run.

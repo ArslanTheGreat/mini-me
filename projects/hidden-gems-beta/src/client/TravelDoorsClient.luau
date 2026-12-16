@@ -11,6 +11,7 @@ local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 
 local FALLBACK = "This route is not open yet."
+local PENDING = "The route is still opening. Trying again."
 
 local function wording(): string
 	local holder = workspace:FindFirstChild("HG_TravelDoors")
@@ -58,6 +59,16 @@ TeleportService.TeleportInitFailed:Connect(function(who, result, message, placeI
 	print(string.format("[TravelDoors] client saw TeleportInitFailed: player=%s result=%s placeId=%s message=%s",
 		tostring(who and who.Name), tostring(result), tostring(placeId), tostring(message)))
 	if who == player then
+		if player:GetAttribute("BETA_TravelState") == "refused" then
+			showLine(wording())
+		else
+			showLine(PENDING)
+		end
+	end
+end)
+
+player:GetAttributeChangedSignal("BETA_TravelState"):Connect(function()
+	if player:GetAttribute("BETA_TravelState") == "refused" then
 		showLine(wording())
 	end
 end)
