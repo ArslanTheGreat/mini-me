@@ -274,10 +274,48 @@ faults stay open until the build chat's fix lands and the owner checks Play agai
 | Yellow swing trail still present | `projects/hidden-gems-beta/src/client/MineLifeClient.luau` (`swingArm`, `ensureTrailPool`, `SwingTrail`, `TOOL_TRAIL`), `projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau` (`buildTrail`, `HG_Slash`, `openTrailWindow`) | the owner asked for the yellow swing trail to be removed; `swingArm` still moves a Neon `SwingTrail` part in tier colours and `PickaxeJuiceClient` still builds an `HG_Slash` Trail ribbon from the tier glow colour. | open |
 | Pickaxe never swings in live play | `projects/hidden-gems-beta/src/shared/PickaxeSwing.luau` (`playR6`, `BindToRenderStep` writer), `projects/hidden-gems-beta/src/client/MineLifeClient.luau` (`swingArm` calls `PickaxeSwing.play`), `projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau` (wraps `PickaxeSwing.play`) | the owner reports the pickaxe never swings in live play. The code has only the R6 `Right Shoulder` writer; no live Play proof exists here. | open |
 
-The 8 pickaxe reds from `cb4c835` (`test_pickaxe_ik` 4, `test_pickaxe_motor_chain` 3,
-`test_pickaxe_retime` 1) stay open too. The full suite still runs **1516 tests**
-(`FAILED (failures=34, skipped=4)`), README and feed read 1516, and `maintain.py --check --tests 1516`
-passes. No fault is fixed in this repo-desk pass and no game code was touched.
+**Status after `bf3381e` (2026-12-16 03:05 UTC):** all four owner-Play faults stay open until the
+build chat's next push lands. `bf3381e` ships a real R6 `StarterCharacter.rbxmx` and makes
+`BlockyBody` copy the player's look and act as the fallback; the repo `BlockyBody.luau` has no
+`HG_Collar`, `HG_Hair`, fixed-colour paint or weld lines, so the dressing the owner saw is in the
+build/place, not this repo copy. `MovePoseRunner.luau` still writes limb `joint.C0`;
+`MineLifeClient.luau` `swingArm` and `PickaxeJuiceClient.luau` still build the yellow trail;
+`PickaxeSwing.luau` still has only the R6 `Right Shoulder` writer with no live Play proof. The 8
+pickaxe reds from `cb4c835` are now cleared by `bf3381e`. The full suite runs **1516 tests**
+(`FAILED (failures=17, skipped=4)`); README and feed read 1516 and `maintain.py --check --tests 1516`
+passes.
+
+## R6-only real StarterCharacter landed (2026-12-16 03:05 UTC, `bf3381e`)
+
+The build chat's `bf3381e` replaces `cb4c835`'s remove-`StarterCharacter` /
+`LoadCharacterAppearance = true` body with the Play-proven R6 copy. Repo-desk static check at 03:05
+UTC; no game code changed here, no Studio read and no Play run.
+
+- **Real R6 StarterCharacter:** `projects/hidden-gems-beta/default.project.json` builds
+  `StarterPlayer.StarterCharacter` from `projects/hidden-gems-beta/src/world/StarterCharacter.rbxmx`
+  (stock R6 model: 7 parts, 6 linked `Motor6D` joints, Humanoid RigType 0, HipHeight 0, no R15 parts)
+  and sets `StarterPlayer.LoadCharacterAppearance = false`. The older
+  `projects/hidden-gems/default.project.json` is not changed.
+- **BlockyBody watcher/fallback:** `BlockyBody` no longer destroys the starter; it sets appearance
+  false, hooks `PlayerAdded` and `CharacterAdded`, copies the player's look (shirt, pants, skin,
+  torso, accessories) onto the R6 body with `Humanoid:ApplyDescription` from the user-id
+  `HumanoidDescription` (applied and stock description fallbacks), and swaps any loaded non-R6 body
+  for stock R6 with `CreateHumanoidModelFromDescription` while keeping the root CFrame. The repo
+  `BlockyBody.luau` has no `HG_Collar`, `HG_Hair`, fixed-colour paint or weld lines.
+- **Pickaxe tests realigned:** `test_pickaxe_ik.py`, `test_pickaxe_motor_chain.py` and
+  `test_pickaxe_retime.py` now guard the R6-only disabled stubs and R6 clip keys; `test_project_tree.py`
+  declares the three hand-placed proof values. Focused run 61 tests pass and `test_all_luau_parse`
+  reads 140 files with 0 syntax errors.
+- **Count and suite:** full suite at 03:02 UTC ran **1516 tests** (`FAILED (failures=17, skipped=4)`).
+  The 8 pickaxe reds from `cb4c835` and the `test_project_tree` red are cleared; the 17 remaining
+  reds are the known baseline (movement baseline, clip spec, crater guard, heading history, module
+  contract, pickaxe assets and UI contract `HudButtons` 11 px). README and feed read 1516 and
+  `maintain.py --check --tests 1516` passes.
+- **Four owner-Play faults stay open:** mashup dressing (not in this repo copy; must not be added
+  or left in the saved place), legs through torso from `MovePoseRunner.luau` `joint.C0` writes,
+  yellow swing trail in `MineLifeClient.luau` `swingArm` and `PickaxeJuiceClient.luau`, and no live
+  pickaxe swing (`PickaxeSwing.luau` / `MineLifeClient.luau`). They stay open until the build chat's
+  next push lands and the owner checks Play.
 
 
 ## Round 1 starting points

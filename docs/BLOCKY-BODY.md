@@ -7,6 +7,10 @@ copies the player's look onto R6 and swaps any loaded non-R6 body for stock R6. 
 copy carried `cb4c835`'s remove-`StarterCharacter` / `LoadCharacterAppearance = true` code; that is
 replaced. The mashup dressing (`HG_Collar`, `HG_Hair`, fixed colours) the owner saw in the build is
 not in this repo copy, and the new `BlockyBody` does not paint or weld anything onto the rig.
+**Repo-desk check at 03:05 UTC (`bf3381e`):** the beta project builds `StarterPlayer.StarterCharacter`
+from `src/world/StarterCharacter.rbxmx` (7 parts, 6 linked `Motor6D`, no R15 parts) with
+`LoadCharacterAppearance = false`; `BlockyBody` copies the look and swaps non-R6 as fallback; the
+four owner-Play faults stay open until the build chat's next push lands and the owner checks Play.
 
 Hidden Gems uses a **real stock R6 `StarterCharacter` with the player's own Roblox look copied onto it**.
 `BetaServer/BlockyBody` is the watcher and fallback around that rig.
@@ -40,7 +44,9 @@ Hidden Gems uses a **real stock R6 `StarterCharacter` with the player's own Robl
 - **For Boofy / the saved place:** keep `StarterPlayer.StarterCharacter` as the real R6 rig and
   `LoadCharacterAppearance = false`; do not delete the template. Do not build on the mashup dressing
   (`HG_Collar`, `HG_Hair`, fixed colours) if it still exists in the saved place.
-- **Other open owner-Play faults (not part of this avatar pass):** `MovePoseRunner.luau` writes R6
-  limb `joint.C0` so legs lift into the torso when running; the yellow swing trail remains in
-  `MineLifeClient.luau` (`swingArm`) and `PickaxeJuiceClient.luau`; the pickaxe never swings in live
-  play (`PickaxeSwing.luau` / `MineLifeClient.luau`). See `docs/MAP-AUDIT-20.md`.
+- **Open owner-Play faults (all four stay open until the build chat's next push lands):** the mashup
+  dressing the owner saw in the build/place (`HG_Collar`, `HG_Hair`, fixed colours; not in this repo
+  copy, must not be added); legs lifting into the torso from `MovePoseRunner.luau` `joint.C0` writes;
+  the yellow swing trail in `MineLifeClient.luau` `swingArm` and `PickaxeJuiceClient.luau`; and the
+  pickaxe not swinging in live play (`PickaxeSwing.luau` / `MineLifeClient.luau`). See
+  `docs/MAP-AUDIT-20.md`.

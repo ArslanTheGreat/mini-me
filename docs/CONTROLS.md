@@ -42,13 +42,15 @@ Spec only. No game code. Phone-first: every move works with one thumb at a time.
   and `PickaxeIK` (disabled R6-only stubs), `RigPart`, `MovePoseRunner` (`Motor6D` only) and
   `MineLife` (`Right Arm`). `test_r6_only_rig.py`, `test_blocky_body.py`, `test_pickaxe_ik.py`,
   `test_pickaxe_motor_chain.py` and `test_pickaxe_retime.py` guard it.
-- **R6-only body state (2026-12-16 02:53 UTC):** the real R6 `StarterCharacter`,
-  `StarterPlayer.LoadCharacterAppearance = false`, `BlockyBody` watcher/fallback and R6-only stance
-  and pickaxe swing are now in the repo. The mashup dressing (`HG_Collar`, `HG_Hair`, fixed colours)
-  is not in this repo copy and must not be added. **Other open owner-Play faults:** legs lifting into
-  the torso from `MovePoseRunner.luau` `C0` writes, the yellow swing trail in `MineLifeClient.luau`
-  `swingArm` and `PickaxeJuiceClient.luau`, and the pickaxe not swinging in live play
-  (`PickaxeSwing.luau` / `MineLifeClient.luau`). See `docs/MAP-AUDIT-20.md`.
+- **R6-only body state (2026-12-16 03:05 UTC, `bf3381e`):** the beta place build ships the real R6
+  `StarterCharacter` (`src/world/StarterCharacter.rbxmx`, 7 parts, 6 linked `Motor6D`, no R15 parts)
+  and sets `StarterPlayer.LoadCharacterAppearance = false`; `BlockyBody` is the watcher/fallback
+  that copies the player's look and swaps any loaded non-R6 body; R6-only stance and pickaxe swing
+  stay. **All four owner-Play faults stay open until the build chat's next push lands:** mashup
+  dressing in the build/place (`HG_Collar`, `HG_Hair`, fixed colours; not in this repo copy and must
+  not be added), legs lifting into the torso from `MovePoseRunner.luau` `C0` writes, the yellow
+  swing trail in `MineLifeClient.luau` `swingArm` and `PickaxeJuiceClient.luau`, and the pickaxe not
+  swinging in live play (`PickaxeSwing.luau` / `MineLifeClient.luau`). See `docs/MAP-AUDIT-20.md`.
 - **Final QC (round 20, `6dc44bf3`):** no key changed after round 3. PhotoHelper now exposes
   `_G.HG_SHOT` and `_G.HG_CAM_RELEASE`; it adds no on-screen button. The only failing UI contract
   row is the read-only `HudButtons` 11 px font.
