@@ -1,0 +1,37 @@
+{
+  "pass": 2,
+  "round": 18,
+  "title": "Derive the pickaxe swing gap from the ladder speed column",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "PickaxeLadder.gapFor returned the stored row.gap copy instead of computing from row.speed, so the speed and gap columns could drift apart and a speed edit would not change the real cooldown.",
+  "test_file": "scripts/test/test_pickaxe_pass2_round18.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass2_round18 scripts.test.test_pickaxe_retime scripts.test.test_pickaxe_ladder",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass2/round-18/checks.log",
+    "captures/pickaxe-audit-pass2/round-18/evidence.json",
+    "captures/pickaxe-audit-pass2/round-18/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/shared/PickaxeLadder.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass2_round18.py",
+    "scripts/test/test_pickaxe_retime.py"
+  ],
+  "test_count_mirror": 1885
+}

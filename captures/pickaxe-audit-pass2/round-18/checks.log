@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 2 ROUND 18
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass2_round18.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round18  # before fix
+F
+======================================================================
+FAIL: test_gap_derived_from_speed_with_floor_and_ceiling (scripts.test.test_pickaxe_pass2_round18.PickaxePass2Round18Test.test_gap_derived_from_speed_with_floor_and_ceiling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass2_round18.py", line 14, in test_gap_derived_from_speed_with_floor_and_ceiling
+    self.assertIn("PickaxeLadder.GAP_BASE / math.max(0.01, row.speed)", fn)
+AssertionError: 'PickaxeLadder.GAP_BASE / math.max(0.01, row.speed)' not found in 'function PickaxeLadder.gapFor(pick: number): number\n\tlocal row = PickaxeLadder.row(pick)\n\treturn math.max(PickaxeLadder.GAP_MIN, math.min(PickaxeLadder.GAP_BASE, row.gap))\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round18 scripts.test.test_pickaxe_retime scripts.test.test_pickaxe_ladder  # after fix
+.....................
+----------------------------------------------------------------------
+Ran 21 tests in 0.009s
+
+OK
+EXIT=0

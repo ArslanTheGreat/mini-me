@@ -126,7 +126,9 @@ end
 -- Seconds between two swings for a pick level, never under the floor, so the strikes never overlap.
 function PickaxeLadder.gapFor(pick: number): number
 	local row = PickaxeLadder.row(pick)
-	return math.max(PickaxeLadder.GAP_MIN, math.min(PickaxeLadder.GAP_BASE, row.gap))
+	local raw = PickaxeLadder.GAP_BASE / math.max(0.01, row.speed)
+	local gap = math.floor(raw * 1000 + 0.5) / 1000
+	return math.max(PickaxeLadder.GAP_MIN, math.min(PickaxeLadder.GAP_BASE, gap))
 end
 
 -- The clip length for every rung: the same number, whatever the pick.

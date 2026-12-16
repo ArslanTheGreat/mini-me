@@ -133,7 +133,7 @@ class GapTest(unittest.TestCase):
             self.assertAlmostEqual(GAP_BASE / row["speed"], row["gap"], delta=0.002,
                                    msg=f"{row['key']}: the gap should be the base over the speed")
         self.assertIn("function PickaxeLadder.gapFor(pick: number): number", LADDER)
-        self.assertIn("return math.max(PickaxeLadder.GAP_MIN, math.min(PickaxeLadder.GAP_BASE, row.gap))", LADDER)
+        self.assertIn("return math.max(PickaxeLadder.GAP_MIN, math.min(PickaxeLadder.GAP_BASE, gap))", LADDER)
 
     def test_the_speed_column_feeds_the_gap_and_nothing_else(self) -> None:
         self.assertIn("gap = Ladder.gapFor(i)", TIERS)
