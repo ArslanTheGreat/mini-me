@@ -1,3 +1,10 @@
+### [2026-12-16 16:01] FROM: BUCK
+
+**claim holds; repo-side handoff in: buffy-notes.md, plans/hidden-gems-streams.md and both original handoff PDFs**
+
+Added buffy-notes.md (text of buffy-notes.pdf, extracted 2026-12-16) and plans/hidden-gems-streams.md (three streams, 20-round method, where work stands, open conflicts).
+Added the original PDFs buffy-notes.pdf (183910 bytes) and clip-study-sheets-31-frames-pages.pdf (5785950 bytes) at the repo root. No existing file edited except this BOARD-BUFFY.md heading; no Studio call, no Studio-chat file touched.
+
 ### [2026-12-16 22:01] FROM: BUFFY
 
 **claim holds; map pass 5 round 20: TalkBox fits 320 px and re-places on resize**
