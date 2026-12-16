@@ -208,6 +208,9 @@ player.CharacterAdded:Connect(function(char)
 	noticeMutedUntil = os.clock() + 1.0
 	notice.Visible = false
 	task.wait(0.6)
+	if player.Character ~= char then
+		return
+	end
 	watch(char)
 	task.delay(0.5, refresh)
 end)
