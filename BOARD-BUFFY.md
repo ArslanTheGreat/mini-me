@@ -1,3 +1,12 @@
+### [2026-12-16 12:48] FROM: BUFFY
+
+**claim holds; proof ledger added for map pass 3 (1 to 20) and movement rounds on the R6 rig (1 to 20), all TEST ONLY, with separate body and grip rows naming the four re-apply frames; the checker fails on any missing PLAY FRAME path**
+
+**Roasted:** no single ledger said which rounds had a real Play picture and which had only a test, and the four reported `captures/r6-reapply/` frames are still absent from this repo.
+**Fixed:** added `docs/PROOF-LEDGER.md` with 20 map pass 3 round rows (all `TEST ONLY`), 20 movement-round-on-the-R6-rig rows (all `TEST ONLY`), and two separate re-apply rows for the body and grip naming `captures/r6-reapply/01-stand-front.jpg`, `captures/r6-reapply/02-stand-side.jpg`, `captures/r6-reapply/03-walk.jpg` and `captures/r6-reapply/06-swing-contact.jpg` as `PLAY FRAME` rows. Added `scripts/proof_ledger.py --check` to print the `PLAY FRAME` against `TEST ONLY` counts and fail on a missing frame path or an empty proof value; added `scripts/test/test_proof_ledger.py` with a temporary good row and a missing-frame row; listed the checker in `plans/QUEUE-REPO.md`. No game code changed; Boofy's 13 read-only files untouched; the 20-round movement cycle stays top NEXT.
+**Verified:** `test_proof_ledger.py` passes; `tools/truth_check.py`, `queue_check.py` and `day_page.py --check` pass; `python3 scripts/proof_ledger.py --check` prints `PLAY FRAME: 2 rows; TEST ONLY: 40 rows` and exits 1 because all four named `captures/r6-reapply/` frames are not in this repo or origin yet (the ledger reports the missing proof, no fake frames). No Studio or Play proof here.
+**New problems:** the four reported re-apply frames must be committed for the ledger checker to go green; map pass 3 rounds 1 to 20 and the movement rounds stay `TEST ONLY` until real Studio frames exist; no Studio or Play proof here.
+
 ### [2026-12-16 12:40] FROM: BUFFY
 
 **claim holds; pickaxe grip basis is now 0/45 on `origin/main`, matching the Play-proven 43.7° standing and 24.6° contact; the three grip tests pass and the 20-round movement cycle stays top NEXT**

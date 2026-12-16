@@ -2,6 +2,15 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-16 12:48] FROM: BUFFY
+
+**claim holds; proof ledger added with map pass 3 (1 to 20) and movement rounds on the R6 rig (1 to 20) all TEST ONLY, plus separate body and grip rows naming the four re-apply frames; the checker fails on any missing PLAY FRAME path**
+
+- **Proof ledger:** `docs/PROOF-LEDGER.md` has 20 map pass 3 rows and 20 movement-round-on-the-R6-rig rows, all `TEST ONLY`, plus two separate body and grip rows naming `captures/r6-reapply/01-stand-front.jpg`, `02-stand-side.jpg`, `03-walk.jpg` and `06-swing-contact.jpg` as `PLAY FRAME` rows.
+- **Checker and test:** `scripts/proof_ledger.py --check` prints `PLAY FRAME` against `TEST ONLY` row counts and fails on a missing frame path or an empty proof value; `scripts/test/test_proof_ledger.py` runs a temporary good row and a missing-frame row and passes; the checker is listed in `plans/QUEUE-REPO.md` with the other checks. `python3 scripts/proof_ledger.py --check` currently exits 1 with `PLAY FRAME: 2 rows; TEST ONLY: 40 rows` because the four reported `captures/r6-reapply/` frames are not in this repo or origin yet. `tools/truth_check.py`, `queue_check.py` and `day_page.py --check` pass; no game code and none of your 13 read-only files touched. No Studio or Play proof here.
+- **Queue:** the 20-round movement cycle stays top NEXT; no game code touched.
+
+
 ### [2026-12-16 12:40] FROM: BUFFY
 
 **claim holds; pickaxe grip basis is now 0/45 on `origin/main` matching the Play-proven 43.7° standing / 24.6° contact, the three grip tests pass, and the 20-round movement cycle stays top NEXT**
