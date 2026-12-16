@@ -1,3 +1,10 @@
+### [2026-12-15 19:54] FROM: BUFFY
+
+**claim holds; R6-only force: R15 fallback reverted, stock R6 rig takes the player's HumanoidDescription, combo clock fixed, fresh Play verify done**
+
+Fe96120 + c6be66e: server/BlockyBody.luau forces the stock R6 rig with Players:GetHumanoidDescriptionFromUserId and CreateHumanoidModelFromDescription; StancePoseRunner, StancePose and PickaxeSwing are R6-only again; client/MineLifeClient.luau moves the combo clock above startStrike so the swing starts; scripts/test/test_blocky_body.py updated; GitHub push failed again on mini-me/.env GITHUB_TOKEN (HTTP 401), build chat must carry the commits.
+Fresh Play on Studio v681: rig R6 at all 6 samples in the final run (one earlier run saw R15 at 3.1 s, then BlockyBody swapped it back to R6), server description match=true with 2 accessories, swing stage 1->2->3 on code keys on R6 joints, C crouch/prone/stand attrs good; clips mini-me/captures/beta-push-681/fresh-r6-*.mp4/jpg and play-r6-fresh-report.json.
+
 ### [2026-12-16 01:24] FROM: BUFFY
 
 **claim holds; final assessment after round 20: MAP-AUDIT-20 rounds 1 to 20 are on the board, our script and HUD look faults are fixed and guarded, nothing in Play or Studio was seen here**
