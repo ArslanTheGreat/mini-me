@@ -1,0 +1,707 @@
+{
+  "round": 5,
+  "name": "Trees, canopy and ground cover",
+  "status": "DONE",
+  "place_id": 102583151469622,
+  "place_version_start": 751,
+  "place_version_saved": 752,
+  "save_ack": {
+    "location": "TeamCreate",
+    "status": "Saved",
+    "version": 752,
+    "message": "Saved to Roblox."
+  },
+  "save_note": "One save through save_place on BETA; from v751 to v752; published stays v681; not published.",
+  "published": false,
+  "published_version": 681,
+  "repo_base": "e36a5af (origin/main lock commit; proof text in the next origin commit)",
+  "lock": {
+    "holder": "PARTNER (Buffy)",
+    "since": "2026-12-16 13:45 UTC",
+    "released": true,
+    "released_at": "2026-12-16 14:20 UTC"
+  },
+  "whole_map_sweep": {
+    "items": [
+      "fresh Play boot on saved v752: 39 tree spots, owners, own trunks, canopy layers, dead trees, trunk drop",
+      "live source checks: RusticShapes, RusticForms, TreeSpots, TreeDepth; crownSpot guard and VillageCavern order",
+      "leftover Layered canopies in HG_HangingGardens, HG_LaneGarden, HG_SwitchbackMistGarden; orphan analysis and hiding",
+      "ground cover near spawn: floating/sunken scan; gate tower White flower support check",
+      "real Play planted-area walks: T36, T18, T17, T34, T09, T10, T02, T14, T06",
+      "real Play Tavern straight walk from Pad local z -12 to local z 30 on saved v752",
+      "real Play stair climb from exact round 4 start to landing on saved v752",
+      "saved v752 read-back: cap split, gap, lantern, orphan counts, tree counts",
+      "RusticShapes.start() re-run in same Play to check guard/counter",
+      "gate checks: maintain.py --check --tests 1774, day_page.py --check, queue_check.py, tools/truth_check.py"
+    ],
+    "result": "Fresh Play on saved v752: 39 spots all RusticForms; 39 own Tree trunk parts with HG_SpotId; 180 visible Canopy layer; 36 live trees crowned within 30 of tip; 3 intentional dead trees (T30, T26, T03) with bare broken limbs; trunk drop -0.989..-0.117. 22 orphan visible Layered canopy parts hidden (HangingGardens 4, LaneGarden 18); visible counts 276/48, SwitchbackMist 0 visible Layered canopy with 47 Layered green crown + 8 Moss crown already hidden. Tavern straight walk reached Tavern_Floor y 13 at world (3392.54,16.03,836.09), moved 41.46. Stair climb reached landing (4000.009,15.03,1005.32) on Promenade y 12.03, moved 69.35. 9 planted-area walks reached with no blocker. 4 floating White flower parts at gate tower front and RusticShapes boot counter 0/39 vs rerun 39/0 recorded open. No publish."
+  },
+  "focus": "Trees, canopy and ground cover: all 39 tree spots and RusticForms ownership, canopy/trunk fit, leftover Layered canopies in HG_HangingGardens/HG_LaneGarden/HG_SwitchbackMistGarden, studio crownSpot guard risk, grass/rocks/ground cover, floating or sunken plants, repeated or empty planting areas; plus the round 4 Tavern BoulevardCap and LanternPost3 blockers.",
+  "fixes": {
+    "save": {
+      "version": 752,
+      "from_version": 751,
+      "ack": "TeamCreate Saved 'Saved to Roblox.' version 752",
+      "published": false
+    },
+    "game_source": {
+      "changed": false,
+      "files": {
+        "RusticShapes": 15307,
+        "RusticForms": 14184,
+        "TreeSpots": 7707,
+        "TreeDepth": 2084
+      },
+      "live_equals_repo_modulo_crlf": true
+    },
+    "geometry": {
+      "BoulevardCap_Tavern": {
+        "old": {
+          "pos": [
+            3425.28,
+            13,
+            820.79
+          ],
+          "size": [
+            59,
+            6,
+            5
+          ],
+          "yaw": -35
+        },
+        "new": [
+          {
+            "name": "BoulevardCap",
+            "pos": [
+              3432.24,
+              13,
+              825.67
+            ],
+            "size": [
+              42,
+              6,
+              5
+            ],
+            "threshold_local": [
+              25.99,
+              0.6,
+              -2.3
+            ]
+          },
+          {
+            "name": "BoulevardCap_B",
+            "pos": [
+              3403.98,
+              13,
+              805.88
+            ],
+            "size": [
+              7,
+              6,
+              5
+            ],
+            "threshold_local": [
+              -8.51,
+              0.6,
+              -1.7
+            ]
+          }
+        ],
+        "material": "Concrete",
+        "gap_threshold_local_x": [
+          -5.01,
+          4.99
+        ]
+      },
+      "LanternPost3": {
+        "old": [
+          4000,
+          17,
+          1005
+        ],
+        "new": [
+          4005,
+          17,
+          1005
+        ],
+        "size": [
+          1.2,
+          12,
+          1.2
+        ],
+        "ground": "Promenade y 12.03",
+        "embed": 1.03
+      },
+      "orphan_canopies": {
+        "hidden": 22,
+        "method": "Transparency=1, CastShadow=false, attribute HG_HidBy=\"Round5\"",
+        "HangingGardens": {
+          "visible": 276,
+          "hidden": 4,
+          "positions": [
+            [
+              3877.8,
+              145.3,
+              -1052.8
+            ],
+            [
+              3881.6,
+              154.5,
+              -1035.9
+            ],
+            [
+              4050.2,
+              -155.1,
+              -861.2
+            ],
+            [
+              4052.2,
+              -166.2,
+              -840.3
+            ]
+          ]
+        },
+        "LaneGarden": {
+          "visible": 48,
+          "hidden": 18,
+          "positions": [
+            [
+              4020.1,
+              -168,
+              -884.3
+            ],
+            [
+              4008.3,
+              -161.6,
+              -919.4
+            ],
+            [
+              4045,
+              157,
+              -1060.1
+            ],
+            [
+              3918.3,
+              -162.2,
+              -856.5
+            ],
+            [
+              4016.9,
+              160.1,
+              -1078
+            ],
+            [
+              4007.7,
+              -162.3,
+              -913.6
+            ],
+            [
+              4017.2,
+              -165.8,
+              -863.5
+            ],
+            [
+              4035.5,
+              162.7,
+              -1043.6
+            ],
+            [
+              4037.5,
+              157.7,
+              -1044.3
+            ],
+            [
+              4036.5,
+              156.9,
+              -1096.3
+            ],
+            [
+              3955.8,
+              -158.2,
+              -920.4
+            ],
+            [
+              4018.7,
+              168.1,
+              -1085.9
+            ],
+            [
+              4017.2,
+              -157.8,
+              -870.2
+            ],
+            [
+              4030.8,
+              -158.2,
+              -924.9
+            ],
+            [
+              4041.2,
+              165.7,
+              -1038
+            ],
+            [
+              4037.5,
+              161,
+              -1061.1
+            ],
+            [
+              4005.4,
+              -154.3,
+              -919.8
+            ],
+            [
+              4026.4,
+              -176,
+              -885.1
+            ]
+          ]
+        },
+        "SwitchbackMistGarden": {
+          "visible_layered_canopy": 0,
+          "layered_green_crown_hidden": 47,
+          "moss_crown_hidden": 8
+        }
+      }
+    }
+  },
+  "real_play_proof": {
+    "trees": {
+      "spots": 39,
+      "owners": {
+        "RusticForms": 39
+      },
+      "own_trunks": 39,
+      "visible_canopy_layers": 180,
+      "crowned_within_30": 36,
+      "bare": [
+        "TreeSpot_T30",
+        "TreeSpot_T26",
+        "TreeSpot_T03"
+      ],
+      "dead": [
+        "TreeSpot_T26",
+        "TreeSpot_T03"
+      ],
+      "dead_note": "T30, T26, T03 are intentional dead trees (seed % 17 == 0) with Dead branch limbs only; T30 has 4 neighbor canopies within 40, T26/T03 have 0.",
+      "drop_range": {
+        "min": -0.9890031814575195,
+        "max": -0.11670207977294922
+      },
+      "tree_depth_console": "[Trees] stands down for trees: RusticForms owns all of them. 0 old trees removed, no spot read, 0.00 s"
+    },
+    "shapes_guard": {
+      "live_source": {
+        "RusticShapes": 15307,
+        "RusticForms": 14184,
+        "TreeSpots": 7707,
+        "TreeDepth": 2084
+      },
+      "old_crownSpot_absent": true,
+      "has_spotTrunk": true,
+      "has_crownSpots": true,
+      "has_crownAlreadyThere": true,
+      "village_cavern_order": "RusticForms.start() then RusticShapes.start()",
+      "boot_attrs": {
+        "HG_SpotCount": 39,
+        "HG_TrunkCount": 359,
+        "HG_CrownCount": 0,
+        "HG_BareSpotCount": 39
+      },
+      "rerun_attrs": {
+        "HG_SpotCount": 39,
+        "HG_TrunkCount": 321,
+        "HG_CrownCount": 39,
+        "HG_BareSpotCount": 0
+      },
+      "rerun_parts": {
+        "Crown plate": 195,
+        "Crown notch": 117
+      },
+      "note": "Boot counter/order discrepancy; visual trees have RusticForms canopies; re-run crowns all 39 spots."
+    },
+    "tavern_straight": {
+      "start_local": [
+        0,
+        0,
+        -12
+      ],
+      "target_local": [
+        0,
+        0,
+        30
+      ],
+      "start_ground": "Pad y 12.3",
+      "start": [
+        3416.917236328125,
+        15.334239959716797,
+        802.5556640625
+      ],
+      "end": [
+        3392.540283203125,
+        16.029577255249023,
+        836.0880126953125
+      ],
+      "end_local": [
+        -0.00390625,
+        3.62957763671875,
+        29.46533203125
+      ],
+      "moved": 41.45665740966797,
+      "remaining": 0.5347079634666443,
+      "reached": true,
+      "ground": "Workspace.HG_Town_G0.HG_Town_G6_Interiors.Tavern_Floor",
+      "groundY": 13,
+      "floorTop": 13,
+      "thrTop": 12.9,
+      "frame": "round-05-f04-tavern-straight.png"
+    },
+    "stair_climb": {
+      "start": [
+        4000.148193359375,
+        3.0299997329711914,
+        935.9700927734375
+      ],
+      "end": [
+        4000.0087890625,
+        15.029998779296875,
+        1005.3178100585938
+      ],
+      "moved": 69.34786224365234,
+      "remaining": 0.6822465658187866,
+      "reached": true,
+      "ground": "Workspace.HG_Town_G0.HG_Town_G3_Landmarks.Promenade",
+      "groundY": 12.029999732971191,
+      "minY": 3.0299997329711914,
+      "maxY": 15.029998779296875,
+      "frame": "round-05-f05-stair-landing.png"
+    },
+    "planted_walks": [
+      {
+        "name": "T36",
+        "end": [
+          3928.81,
+          3.03,
+          790.0
+        ],
+        "moved": 7.32,
+        "reached": true,
+        "ground": "Workspace.HG_Town_G0.HG_Town_G2_Street.StreetFloor",
+        "blocker": null
+      },
+      {
+        "name": "T18",
+        "end": [
+          4072.8,
+          3.0,
+          789.43
+        ],
+        "moved": 7.91,
+        "reached": true,
+        "ground": "Workspace.HG_Town_G0.HG_Town_G2_Street.StreetFloor",
+        "blocker": null
+      },
+      {
+        "name": "T17",
+        "end": [
+          4090.8,
+          3.03,
+          858.3
+        ],
+        "moved": 7.17,
+        "reached": true,
+        "ground": "Workspace.HG_Town_G0.HG_Town_G2_Street.StreetFloor",
+        "blocker": null
+      },
+      {
+        "name": "T34",
+        "end": [
+          4062.8,
+          3.03,
+          884.1
+        ],
+        "moved": 7.22,
+        "reached": true,
+        "ground": "Workspace.HG_Town_G0.HG_Town_G2_Street.StreetFloor",
+        "blocker": null
+      },
+      {
+        "name": "T09",
+        "end": [
+          3938.8,
+          3.03,
+          884.55
+        ],
+        "moved": 6.79,
+        "reached": true,
+        "ground": "Workspace.HG_Town_G0.HG_Town_G2_Street.StreetFloor",
+        "blocker": null
+      },
+      {
+        "name": "T10",
+        "end": [
+          3910.8,
+          3.03,
+          857.4
+        ],
+        "moved": 7.95,
+        "reached": true,
+        "ground": "Workspace.HG_Town_G0.HG_Town_G2_Street.StreetFloor",
+        "blocker": null
+      },
+      {
+        "name": "T02",
+        "end": [
+          4197.1,
+          11.18,
+          924.9
+        ],
+        "moved": 6.74,
+        "reached": true,
+        "ground": "Workspace.HG_Town_G0.HG_WellmouthWalkways.BoulevardRamp crossing.Tread",
+        "blocker": null
+      },
+      {
+        "name": "T14",
+        "end": [
+          3804.3,
+          11.18,
+          924.8
+        ],
+        "moved": 6.94,
+        "reached": true,
+        "ground": "Workspace.HG_Town_G0.HG_WellmouthWalkways.BoulevardRamp crossing.Tread",
+        "blocker": null
+      },
+      {
+        "name": "T06",
+        "end": [
+          4324.0,
+          11.2,
+          888.67
+        ],
+        "moved": 6.77,
+        "reached": true,
+        "ground": "Workspace.VillageCavern.RockSpur.Spur top left",
+        "blocker": null
+      }
+    ],
+    "ground_cover": {
+      "near_spawn_count": 17,
+      "float_count": 4,
+      "sunk_count": 0,
+      "floating": [
+        {
+          "name": "White flower",
+          "pos": [
+            3958.45,
+            9.1,
+            744.71
+          ],
+          "gap": 8.1,
+          "ground": "StreetFloor"
+        },
+        {
+          "name": "White flower",
+          "pos": [
+            3960.65,
+            9.1,
+            744.21
+          ],
+          "gap": 8.0,
+          "ground": "StreetFloor"
+        },
+        {
+          "name": "White flower",
+          "pos": [
+            3957.35,
+            9.1,
+            744.66
+          ],
+          "gap": 8.0,
+          "ground": "StreetFloor"
+        },
+        {
+          "name": "White flower",
+          "pos": [
+            3959.55,
+            9.1,
+            744.35
+          ],
+          "gap": 7.9,
+          "ground": "StreetFloor"
+        }
+      ],
+      "broad_scan_note": "Intentional Hanging moss, wall Ivy and MossStrip at (4170,25.2,763.6) gap 23.2 (roof) excluded from near-spawn ground cover."
+    },
+    "saved_readback": {
+      "caps": [
+        {
+          "name": "BoulevardCap",
+          "pos": [
+            3432.24,
+            13,
+            825.67
+          ],
+          "size": [
+            42,
+            6,
+            5
+          ],
+          "localPos": [
+            25.99,
+            0.6,
+            -2.3
+          ]
+        },
+        {
+          "name": "BoulevardCap_B",
+          "pos": [
+            3403.98,
+            13,
+            805.88
+          ],
+          "size": [
+            7,
+            6,
+            5
+          ],
+          "localPos": [
+            -8.51,
+            0.6,
+            -1.7
+          ]
+        }
+      ],
+      "gap_threshold_x": [
+        -5.01,
+        4.99
+      ],
+      "lantern": {
+        "pos": [
+          4005,
+          17,
+          1005
+        ],
+        "size": [
+          1.2,
+          12,
+          1.2
+        ]
+      },
+      "counts": {
+        "HG_HangingGardens": {
+          "Layered canopy|0": 276,
+          "Layered canopy|1": 4
+        },
+        "HG_LaneGarden": {
+          "Layered canopy|0": 48,
+          "Layered canopy|1": 18
+        },
+        "HG_SwitchbackMistGarden": {
+          "Layered green crown|1": 47,
+          "Moss crown|1": 8
+        }
+      }
+    }
+  },
+  "new_problems": [
+    {
+      "id": "gate_tower_white_flower_float",
+      "status": "open",
+      "parts": [
+        [
+          3958.45,
+          9.1,
+          744.71
+        ],
+        [
+          3960.65,
+          9.1,
+          744.21
+        ],
+        [
+          3957.35,
+          9.1,
+          744.66
+        ],
+        [
+          3959.55,
+          9.1,
+          744.35
+        ]
+      ],
+      "gap": [
+        7.9,
+        8.1
+      ],
+      "ground": "StreetFloor",
+      "support_check": "16x16x16 box around gate tower front found only GateTower_L, Parapet, LumenTrigger, GateApronLip; no support under flowers",
+      "reason_not_fixed": "One save budget for round 5 was already used for v752; owner Boofy; next save seat or remove.",
+      "frame": "round-05-f03-ground-cover.png"
+    },
+    {
+      "id": "rusticshapes_boot_counter",
+      "status": "open",
+      "boot_attrs": {
+        "HG_CrownCount": 0,
+        "HG_BareSpotCount": 39,
+        "HG_TrunkCount": 359
+      },
+      "rerun_attrs": {
+        "HG_CrownCount": 39,
+        "HG_BareSpotCount": 0,
+        "HG_TrunkCount": 321
+      },
+      "rerun_parts": {
+        "Crown plate": 195,
+        "Crown notch": 117
+      },
+      "note": "Visual trees have RusticForms canopies; boot attributes/order wrong; owner Boofy/us; next save/guard fix."
+    },
+    {
+      "id": "dead_trees_note",
+      "status": "note",
+      "text": "TreeSpot_T30, TreeSpot_T26, TreeSpot_T03 are intentional dead trees (seed % 17 == 0) with Dead branch limbs only; T30 has 4 neighbor canopies within 40, T26/T03 have 0."
+    },
+    {
+      "id": "orphan_canopies_note",
+      "status": "note",
+      "text": "22 orphan visible Layered canopy parts hidden (HangingGardens 4, LaneGarden 18); visible 276/48 attached to trunks; SwitchbackMist 0 visible Layered canopy, 47 Layered green crown + 8 Moss crown already hidden."
+    },
+    {
+      "id": "carried",
+      "status": "open_polish",
+      "text": "Round 4 BoulevardCap and LanternPost3 blockers fixed in v752; Archive/Restaurant empty interiors stay polish; CaptainHall RESTRICTED and Auction CLOSED signs left as intended pending Pyro 71; published stays 681."
+    }
+  ],
+  "parked_untouched": [
+    "chibis",
+    "card art",
+    "mine interior",
+    "crouch",
+    "prone",
+    "movement upgrade",
+    "all 13 Boofy read-only files"
+  ],
+  "captures": [
+    "round-05-f01-trees-plaza.png (357287 bytes)",
+    "round-05-f02-trees-east.png (325399 bytes)",
+    "round-05-f03-ground-cover.png (353705 bytes)",
+    "round-05-f04-tavern-straight.png (241526 bytes)",
+    "round-05-f05-stair-landing.png (274969 bytes)",
+    "round-05-f06-canopy.png (333819 bytes)"
+  ],
+  "capture_note": "Real screen_capture PNGs are on the owner PC at C:\\\\Users\\\\Owner\\\\Desktop\\\\HiddenGems-Planning\\\\captures\\\\map-audit-r6-close\\\\round-05\\\\ only, not in origin because there is no binary bridge; no fake frames.",
+  "checks": {
+    "gate": [
+      "maintain.py --check --tests 1774",
+      "day_page.py --check",
+      "queue_check.py",
+      "tools/truth_check.py"
+    ],
+    "log": "captures/map-audit-r6-close/round-05/checks.log"
+  },
+  "owner": "Boofy + us (geometry place edits; no game source change)",
+  "read_only_files_touched": false
+}
