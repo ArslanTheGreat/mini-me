@@ -72,6 +72,7 @@ Spec only. No game code. Phone-first: every move works with one thumb at a time.
 - **R6 rebuild audit round 7 (04:40 UTC, `b532360`):** `Pickaxe.grip` requires `tool.Parent == character`, `ToolOwn.sync` only grips an equipped tool, and `Pickaxe.ungrip` clears `HGGrip` on `Right Arm` from the single `Unequipped` hook. `test_first_two_minutes_audit` still expects the old sync grip and fails in the full suite. No R6 acceptance row is passed here.
 - **R6 rebuild audit round 8 (04:48 UTC, `f52a938`):** `StancePoseRunner.applyPose` pins `Neck.C0` with `pivotRotate` and sets `Neck.Transform = CFrame.identity` on every stance, including prone with `neckPitch` 0; stand restores the base. No R6 acceptance row is passed here.
 - **R6 rebuild audit round 9 (04:56 UTC, `ae6dc65`):** `FootIK.step` casts from the foot's X/Z at hip height straight down `Vector3.new(0, -1, 0) * FootIK.RAY`; `FootIK` stays unwired. No R6 acceptance row is passed here.
+- **R6 rebuild audit round 10 (05:04 UTC, `58a4cea`):** `Pickaxe.build` publishes `record.gap` and `Pickaxe.cooldown` reads the tier record; `PhysicalMining.TOOL` covers all eight `Config.economy.toolSwingGap` rows and `MineLifeClient` clamps to `PickaxeTiers.MAX_TIER`; contact stays frame 7 through the R6 C0 writer. No R6 acceptance row is passed here.
 - **Respawn/re-equip guard and one-click combo (03:29 UTC):** `PickaxeJuiceClient` and
   `MineLifeClient` have no trail or aura builder in any respawn or tool re-bind path;
   `test_pickaxe_juice` fails if one returns. One click starts strike 1 and `PickaxeClip`
