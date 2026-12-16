@@ -166,7 +166,13 @@ function PickaxeSwing.release(character)
 						end
 					end)
 				end
+				if state.rootJoint and state.rootBaseC0 then
+					pcall(function()
+						state.rootJoint.C0 = state.rootBaseC0
+					end)
+				end
 				state.visiblePose = nil
+				state.rootPose = nil
 			end
 		end
 	end
@@ -240,6 +246,7 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		print("[Swing] no Right Shoulder on this rig: no swing")
 		return 0
 	end
+	local rootJoint = r6JointOf(character, PickaxeClip.R6_ROOT)
 	-- R6 audit round 15: re-trigger from the equip rest C0, never from a posed shoulder.
 	if active[character] then
 		PickaxeSwing.release(character)
@@ -275,6 +282,9 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		shoulder = shoulder,
 		shoulderBaseC0 = if shoulder:IsA("Motor6D") then shoulder.C0 else nil,
 		visiblePose = CFrame.identity,
+		rootJoint = rootJoint,
+		rootBaseC0 = if rootJoint and rootJoint:IsA("Motor6D") then rootJoint.C0 else nil,
+		rootPose = CFrame.identity,
 	}
 	-- Pass 161: the stand the swing started in, kept so the release can put it back exactly.
 	if hum then
@@ -319,6 +329,11 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 						measure(who, current, "Contact")
 					end
 				end
+				local rootJoint = current.r6 and current.rootJoint
+				if rootJoint and rootJoint.Parent and current.rootBaseC0 and current.rootPose then
+					local rootPivot = current.rootBaseC0.Position
+					rootJoint.C0 = CFrame.new(rootPivot) * current.rootPose * CFrame.new(-rootPivot) * current.rootBaseC0
+				end
 			end
 		end)
 	end
@@ -348,6 +363,7 @@ RunService.PreSimulation:Connect(function(dt)
 		end
 		local pose = PickaxeClip.sampleStrikeR6(state.swingStage or 1, state.elapsed)
 		state.visiblePose = CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))
+		state.rootPose = CFrame.Angles(math.rad(pose.rootPitch), 0, 0)
 		character:SetAttribute("HG_SwingFrameNow", pose.frame)
 		character:SetAttribute("HG_SwingPitch", pose.pitch)
 		character:SetAttribute("HG_SwingRoll", pose.roll)
