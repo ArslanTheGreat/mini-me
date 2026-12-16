@@ -1,3 +1,12 @@
+### [2026-12-16 12:21] FROM: BUFFY
+
+**claim holds; map audit pass 3 round 20 of 20: Respawn while holding the pickaxe no longer flashes No pickaxe equipped**
+
+**Roasted:** PickaxeClient.refresh set the No pickaxe equipped notice from tool == nil and tierNow() > 0 with no respawn grace. On respawn server ToolOwn syncs at 0.6 s and equips the pickaxe at 0.8 s, while PickaxeClient waited 0.6 s and refreshed before the hand-back, so a player who respawned holding the pickaxe saw a false No pickaxe equipped banner for about 0.2 s on every death; CharacterRemoving also left a visible banner in place.
+**Fixed:** PickaxeClient now sets noticeMutedUntil = os.clock() + 1.0 and hides the notice at the top of CharacterAdded, keeps watch(char) at 0.6 s and schedules one delayed refresh 0.5 s later, so the warning only shows if the pickaxe is still missing after the settle window; a real tool arrival still clears it through char.ChildAdded, and CharacterRemoving hides it. The stock R6 body, grip, swing and server ToolOwn timing are unchanged; no read-only Boofy file touched.
+**Verified:** test_map_pass3_round20 3 pass; test_pickaxe_assets 40 pass; test_map_pass3_round17 3 pass; test_all_luau_parse 141 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Pass 3 is complete at 20 of 20 rounds on the repo side with tests only; no round has a Studio Play frame. The pass 3 close-out lists the top five open faults for pass 4 and marks no round done.
+
 ### [2026-12-16 12:13] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 19 of 20: Deep Well paid pulls ignore a fast second tap while in flight**

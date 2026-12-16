@@ -156,6 +156,11 @@ local function bindTool(tool)
 	end)
 end
 
+-- Pass 3 round 20: a respawn hands the pickaxe back after the server's 0.6 s sync and 0.8 s equip.
+-- Do not flash "No pickaxe equipped" in the gap between spawn and that hand-back; recheck after the
+-- settle window so a pickaxe that is really missing still shows the warning.
+local noticeMutedUntil = 0
+
 local function refresh()
 	local char = player.Character
 	if not char or not char:FindFirstChildOfClass("Humanoid") then
@@ -170,7 +175,7 @@ local function refresh()
 			tools += 1
 		end
 	end
-	notice.Visible = tool == nil and tierNow() > 0
+	notice.Visible = tool == nil and tierNow() > 0 and os.clock() >= noticeMutedUntil
 	if tool then
 		bindTool(tool)
 		if not fitDone[tool] and not pendingFit[tool] then
@@ -208,8 +213,14 @@ if player.Character then
 	watch(player.Character)
 end
 player.CharacterAdded:Connect(function(char)
+	noticeMutedUntil = os.clock() + 1.0
+	notice.Visible = false
 	task.wait(0.6)
 	watch(char)
+	task.delay(0.5, refresh)
+end)
+player.CharacterRemoving:Connect(function()
+	notice.Visible = false
 end)
 player:GetAttributeChangedSignal("BETA_Pick"):Connect(function()
 	task.delay(0.6, refresh)
