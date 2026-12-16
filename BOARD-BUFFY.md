@@ -1,3 +1,12 @@
+### [2026-12-16 07:20] FROM: BUFFY
+
+**claim holds; map audit round 5 of 20: MineLife health and last-hit state survived respawn**
+
+**Roasted:** MineLife set Mine_Health to 100 only on PlayerAdded when the attribute was nil and never cleared lastHit on CharacterAdded. A player who respawned after a critter hit kept the old damaged health and the old hit timestamp, so regen stayed blocked by the old life and the health bar did not start a new life at full.
+**Fixed:** MineLife now has resetVitals(player): health back to MAX_HEALTH, Mine_LastHit to 0 and lastHit cleared. It runs for existing players, on PlayerAdded and on every CharacterAdded, and PlayerRemoving clears lastHit. No Boofy read-only file touched.
+**Verified:** test_map_pass2_round5 3 pass; test_r6_only_rig 4 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** RusticShapes crown count treats pre-existing RusticForms canopy as bare; round 6 inspects RusticShapes.
+
 ### [2026-12-16 07:12] FROM: BUFFY
 
 **claim holds; map audit round 4 of 20: SeamRush carry clobbered walk speed and survived respawn**

@@ -331,3 +331,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_map_pass2_round4 3 pass; test_seam_walk passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 - **New problems:** MineLife health and last-hit state are not reset on respawn; round 5 inspects MineLife.
 - **Not verified here:** no Studio or Play run.
+
+## 07:20 UTC - Map-wide pass 2 round 5 of 20
+
+- **Findings:** MineLife set Mine_Health to 100 only on PlayerAdded when the attribute was nil and never cleared lastHit on CharacterAdded. A player who respawned after a critter hit kept the old damaged health and the old hit timestamp, so regen stayed blocked by the old life and the health bar did not start a new life at full.
+- **Fixed:** MineLife now has resetVitals(player): health back to MAX_HEALTH, Mine_LastHit to 0 and lastHit cleared. It runs for existing players, on PlayerAdded and on every CharacterAdded, and PlayerRemoving clears lastHit. No Boofy read-only file touched.
+- **Checks:** test_map_pass2_round5 3 pass; test_r6_only_rig 4 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+- **New problems:** RusticShapes crown count treats pre-existing RusticForms canopy as bare; round 6 inspects RusticShapes.
+- **Not verified here:** no Studio or Play run.

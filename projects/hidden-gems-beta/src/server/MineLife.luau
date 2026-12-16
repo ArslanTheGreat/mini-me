@@ -366,6 +366,12 @@ local function hurt(player: Player, amount: number, from: Vector3)
 	print(string.format("[MineLife] %s hit, health %d, knocked back", player.Name, hp))
 end
 
+local function resetVitals(player: Player)
+	player:SetAttribute("Mine_Health", MAX_HEALTH)
+	player:SetAttribute("Mine_LastHit", 0)
+	lastHit[player] = nil
+end
+
 local function startHealthLoop()
 	task.spawn(function()
 		while true do
@@ -779,13 +785,18 @@ function MineLife.start(Cavern, nodes)
 		startWorm(nodes, Cavern)
 	end)
 	startBatBites()
-	for _, player in ipairs(Players:GetPlayers()) do
-		if player:GetAttribute("Mine_Health") == nil then
-			player:SetAttribute("Mine_Health", MAX_HEALTH)
-		end
+	local function watchPlayer(player: Player)
+		resetVitals(player)
+		player.CharacterAdded:Connect(function()
+			resetVitals(player)
+		end)
 	end
-	Players.PlayerAdded:Connect(function(player)
-		player:SetAttribute("Mine_Health", MAX_HEALTH)
+	for _, player in ipairs(Players:GetPlayers()) do
+		watchPlayer(player)
+	end
+	Players.PlayerAdded:Connect(watchPlayer)
+	Players.PlayerRemoving:Connect(function(player)
+		lastHit[player] = nil
 	end)
 	print("[MineLife] started | " .. MineLife.report())
 end
