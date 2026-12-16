@@ -26,7 +26,9 @@ folder.Name = "GirlCompanions"
 folder.Parent = workspace
 
 -- floating cards live on their own parts, so they can trail and turn
-local cards = {} -- { part, gui, girlId, offset (CFrame), slot }
+local cards = {} -- { part, gui, girlId, offset (CFrame), slot, sig }
+local smoothed = {} -- trail CFrame per card slot, cleared when cards rebuild
+local lastParty = ""
 
 
 local function girlById(id)
@@ -69,10 +71,7 @@ local function makeCard(slot, girl)
 	holder.Size = UDim2.fromScale(1, 1)
 	holder.BackgroundTransparency = 1
 	holder.Parent = gui
-	if girl then
-		CardArt.draw(holder, CardArt.byId[girl.id] or girl, { met = girl.met, bond = (girl.bond or 0) / 100 })
-	end
-	return { part = part, gui = gui, slot = slot, girlId = girl and girl.id or nil }
+	return { part = part, gui = gui, slot = slot, girlId = girl and girl.id or nil, sig = nil }
 end
 
 -- PASS 201: BEHIND THE SHOULDER, NOT IN FRONT OF THE FACE. `-Z` is the way the body looks, so three offsets at
@@ -89,6 +88,8 @@ local function rebuildCards()
 		c.part:Destroy()
 	end
 	cards = {}
+	table.clear(smoothed)
+	lastParty = table.concat(state.party or {}, ",")
 	for i, id in ipairs(state.party) do
 		local girl = girlById(id)
 		if girl and i <= 3 then
@@ -97,13 +98,18 @@ local function rebuildCards()
 	end
 end
 
+-- Pass 169: cards are built once per party change and art is drawn once, only when the girl's state changes.
 local function refreshCardArt()
 	for _, c in ipairs(cards) do
 		local girl = girlById(c.girlId)
 		local holder = c.gui:FindFirstChild("Card holder")
 		if girl and holder then
-			holder:ClearAllChildren()
-			CardArt.draw(holder, CardArt.byId[girl.id] or girl, { met = girl.met, bond = (girl.bond or 0) / 100 })
+			local sig = tostring(girl.met) .. "|" .. tostring(girl.bond or 0)
+			if sig ~= c.sig then
+				c.sig = sig
+				holder:ClearAllChildren()
+				CardArt.draw(holder, CardArt.byId[girl.id] or girl, { met = girl.met, bond = (girl.bond or 0) / 100 })
+			end
 		end
 	end
 end
@@ -111,7 +117,10 @@ end
 -- ---------------------------------------------------------------- refresh
 local function refresh()
 	state = StateFn:InvokeServer() or state
-	rebuildCards()
+	local key = table.concat(state.party or {}, ",")
+	if key ~= lastParty or #cards == 0 then
+		rebuildCards()
+	end
 	refreshCardArt()
 	for _, c in ipairs(cards) do
 		c.gui.Enabled = cardsOn
@@ -120,7 +129,7 @@ end
 
 -- ---------------------------------------------------------------- keys
 UserInputService.InputBegan:Connect(function(input, processed)
-	if processed then
+	if processed or UserInputService:GetFocusedTextBox() ~= nil then
 		return
 	end
 	if input.KeyCode == Enum.KeyCode.B then
@@ -146,11 +155,13 @@ end)
 
 -- ---------------------------------------------------------------- the trail
 task.spawn(function()
-	state = StateFn:InvokeServer() or state
-	rebuildCards()
-	local smoothed = {}
+	lastParty = ""
+	refresh()
 	local t0 = os.clock()
 	RunService.RenderStepped:Connect(function(dt)
+		if not cardsOn then
+			return
+		end
 		local r = root()
 		if not r then
 			return
@@ -168,14 +179,14 @@ task.spawn(function()
 			local target = r.CFrame * (OFFSETS[i] or OFFSETS[1])
 			local bob = CFrame.new(0, math.sin(t * 1.5 + i) * 0.12, 0)
 			target = target * bob
-			local now = smoothed[c]
+			local now = smoothed[c.slot]
 			if not now then
 				now = target
 			else
 				-- a slow lerp gives the card its lag and its turn as the player runs
 				now = now:Lerp(target, math.clamp(dt * 9, 0, 1))
 			end
-			smoothed[c] = now
+			smoothed[c.slot] = now
 			c.part.CFrame = now
 		end
 	end)

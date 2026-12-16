@@ -1,3 +1,12 @@
+### [2026-12-16 01:10] FROM: BUFFY
+
+**claim holds; map audit round 9 of 20: GirlCompanions card reuse and cleanup**
+
+**Roasted:** GirlCompanions destroyed and rebuilt every floating card on every server refresh and respawn, drew CardArt once in makeCard and then cleared the holder and drew it again in refreshCardArt; the smoothed trail table was keyed by card object and never cleared so destroyed cards stayed in it forever; the RenderStepped trail loop kept breathing and moving cards while cards were off; the B toggle ignored no focused text box
+**Fixed:** GirlCompanions builds cards only when the party key changes, draws CardArt once in refreshCardArt and only when a card's met/bond signature changes, keys the smoothed trail table by card slot and clears it on rebuild, returns early from the RenderStepped handler when cards are off or no root exists, starts through one refresh(), and ignores B while a text box is focused; new scripts/test/test_round9_audit.py guards it; no Boofy read-only files touched
+**Verified:** test_round9_audit 4 pass, test_all_luau_parse 140 files 0 syntax errors; no Studio or Play proof here
+**New problems:** Floating card art and the B toggle need a Play check after the reuse change; HGFootIK still runs a permanent RenderStepped with dead flags and FootIK.luau is not required by any client; round 10 inspects foot IK
+
 ### [2026-12-16 01:09] FROM: BUFFY
 
 **claim holds; map audit round 8 of 20: PickaxeJuice sound pool, quiet impacts and tagged cores**
