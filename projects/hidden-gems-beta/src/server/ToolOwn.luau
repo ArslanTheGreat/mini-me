@@ -42,6 +42,61 @@ local function toolName(id, player)
 	return "HG_Tool_" .. id
 end
 
+local function pickaxeRecord(tier)
+	if type(PickaxeTiers.byKey) == "function" then
+		return PickaxeTiers.byKey(tier)
+	end
+	return nil
+end
+
+-- which handle the borrowed template gives: the placed MeshPart when it is there, else the part fallback
+local function templateKind(name)
+	if type(name) ~= "string" then
+		return nil
+	end
+	local folder = ReplicatedStorage:FindFirstChild("ToolMeshes")
+	local part = folder and folder:FindFirstChild(name)
+	if part and part:IsA("MeshPart") then
+		return "mesh"
+	end
+	return "parts"
+end
+
+-- a pickaxe is current only when its tier, name, borrowed template and handle kind all match the ladder
+local function pickaxeCurrent(player, id, tool)
+	if not tool or id ~= "pickaxe" then
+		return tool ~= nil
+	end
+	if tool.Name:find("_retired_") then
+		return false
+	end
+	local tier = Pickaxe.tierFor(player:GetAttribute("BETA_Pick")) or "wood"
+	if tool:GetAttribute("Tier") ~= tier or tool.Name ~= toolName(id, player) then
+		return false
+	end
+	local record = pickaxeRecord(tier)
+	local wanted = record and record.template
+	if not wanted then
+		return true
+	end
+	local have = tool:GetAttribute("MeshTemplate")
+	if have ~= nil and have ~= wanted then
+		return false
+	end
+	local kind = tool:GetAttribute("HandleKind")
+	-- an old real pickaxe from before MeshTemplate existed has HandleKind and no template: rebuild it once
+	if have == nil and kind ~= nil then
+		return false
+	end
+	if kind ~= nil then
+		local expect = templateKind(wanted)
+		if expect and kind ~= expect then
+			return false
+		end
+	end
+	return true
+end
+
 local function wantedIds(player): ({ [string]: boolean }, { string })
 	local want = {}
 	local order = {}
@@ -235,11 +290,15 @@ function ToolOwn.sync(player): string
 	for _, id in ipairs(order) do
 		local tier = "timber"
 		if id == "pickaxe" then
-			tier = Pickaxe.tierFor(player:GetAttribute("BETA_Pick")) or "timber"
+			tier = Pickaxe.tierFor(player:GetAttribute("BETA_Pick")) or "wood"
 		end
 		local existing = findOne(player, id)
 		local tool = nil
-		if existing and existing:GetAttribute("Tier") == tier and existing.Name == toolName(id, player) then
+		local current = existing and existing:GetAttribute("Tier") == tier and existing.Name == toolName(id, player)
+		if current and id == "pickaxe" then
+			current = pickaxeCurrent(player, id, existing)
+		end
+		if current then
 			tool = existing
 			table.insert(lines, string.format("%s(%s)", id, tier))
 		else
@@ -304,6 +363,10 @@ function ToolOwn.equip(player, id): string
 		return "no humanoid"
 	end
 	local tool = findOne(player, id)
+	if tool and id == "pickaxe" and not pickaxeCurrent(player, id, tool) then
+		-- BETA_Pick changed or the borrowed template changed: rebuild before putting it in hand
+		tool = nil
+	end
 	if not tool then
 		ToolOwn.sync(player)
 		tool = findOne(player, id)

@@ -26,7 +26,7 @@ aura 0.25 to 0.60. A new rung in the ladder gets a profile with no change here.
 | 7 | obsidian | Obsidian Pickaxe | 176, 132, 242 | 1.43 | 0.28 s | 0.55 |
 | 8 | uranium | Uranium Pickaxe | 255, 255, 255 | 1.50 | 0.30 s | 0.60 |
 
-Every rung draws the same imported mesh (`PickaxeTiers.mesh`), so the identity is the glow, the ribbon and the
+Every rung draws its borrowed template (`ReplicatedStorage.ToolMeshes.<row.borrow>`), so the identity is the blade, the glow, the ribbon and the
 aura, not the shape.
 
 ## The strike window

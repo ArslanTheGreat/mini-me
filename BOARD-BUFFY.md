@@ -22,6 +22,12 @@
 - Pass 1 round 2: Client swing requires a pickaxe in hand; bare hand does nothing — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-02/`; test `scripts/test/test_pickaxe_pass1_round02.py`.
 - Pass 1 round 1: Remove every Right Shoulder.Transform write; joint C0 only — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-01/`; test `scripts/test/test_pickaxe_pass1_round01.py`.
 - Pass 1 started: 20-round core pickaxe rules audit; Studio not reachable, so TEST ONLY.
+### [2026-12-16 21:39] FROM: BUCK
+
+**claim holds; pickaxe tier templates read the ladder and swap in hand**
+
+PickaxeTiers.tiers[i].template now reads PickaxeLadder row.borrow with matching OWNED_META (mesh, meshPart, tris, glb); Pickaxe.build stamps MeshTemplate and ToolOwn.sync + equip rebuild the pick in hand on a buy or BETA_Pick change; 5 new focused tests, no new upload.
+Studio work still owed: place the five owned Blender pick MeshParts under ReplicatedStorage.ToolMeshes.starter/.steel/.titanium/.obsidian/.void (ids 86947868246397, 140627048036560, 90872020148274, 118844165238489, 112812882707286) and run one real Play proof of tier 2 and a later borrowed rung; 97 focused tests and maintain --check --tests 1795 --ack-source pass; full suite has 1 unrelated board-silent red on BOARD-BOOFY.md.
 ### [2026-12-16 21:36] FROM: BUCK
 
 **claim holds; wrote docs/LANDING-PLAY-PROOF.md runbook for the Landing wiring**

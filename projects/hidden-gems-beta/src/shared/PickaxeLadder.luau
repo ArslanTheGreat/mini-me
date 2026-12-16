@@ -15,9 +15,9 @@
 --   Five Blender picks were uploaded on 12 Dec 2026 and their ids are recorded in
 --   `projects/hidden-gems/assets/ASSET-IDS.md`. The ladder borrows them, in order, two tiers to a mesh, until the
 --   owner sends the real models: wood and stone take the starter mesh, copper and iron the steel, gold and crystal
---   the titanium, obsidian the obsidian, uranium the void. Every pick placed today still draws the imported CC0
---   mesh in `ToolMeshes.starter`, because a script cannot write a MeshPart's id; `borrow` is the record of which
---   owned mesh a tier means.
+--   the titanium, obsidian the obsidian, uranium the void. Each rung's `borrow` is its template name under
+--   `ReplicatedStorage.ToolMeshes`, and `OWNED_META` carries the mesh's own triangles and GLB path. A script cannot
+--   write a MeshPart's id, so the owner places the five MeshParts once; `Pickaxe.build` clones the borrowed one.
 --
 -- THE PRICE CURVE
 --   Wood is free, then each tier is about 2.3 to 2.7 times the one before: 0, 250, 650, 1600, 3800, 9000, 21000,
@@ -42,6 +42,17 @@ PickaxeLadder.OWNED_MESHES = {
 	titanium = 90872020148274,
 	obsidian = 118844165238489,
 	void = 112812882707286,
+}
+
+-- The metadata of the five owned meshes, keyed like OWNED_MESHES. One MeshPart per key lives at
+-- ReplicatedStorage.ToolMeshes.<key>; its triangles and GLB come from ASSET-IDS.md, written once here so the tiers
+-- never copy a second table.
+PickaxeLadder.OWNED_META = {
+	starter = { tris = 5192, glb = "projects/hidden-gems/assets/original/pickaxes/starter.glb" },
+	steel = { tris = 8000, glb = "projects/hidden-gems/assets/original/pickaxes/steel.glb" },
+	titanium = { tris = 8000, glb = "projects/hidden-gems/assets/original/pickaxes/titanium.glb" },
+	obsidian = { tris = 7998, glb = "projects/hidden-gems/assets/original/pickaxes/obsidian.glb" },
+	void = { tris = 8000, glb = "projects/hidden-gems/assets/original/pickaxes/void.glb" },
 }
 
 -- The CC0 mesh every placed pick draws today, and the MeshPart it lives in.
@@ -99,6 +110,11 @@ end
 function PickaxeLadder.meshFor(key: string): number?
 	local row = PickaxeLadder.byKey(key)
 	return row and PickaxeLadder.OWNED_MESHES[row.borrow] or nil
+end
+
+-- The metadata for one owned mesh key (`starter`, `steel`, `titanium`, `obsidian`, `void`).
+function PickaxeLadder.metaFor(borrow: string)
+	return PickaxeLadder.OWNED_META[borrow]
 end
 
 -- The speed multiplier for a pick level. It is a gap factor: the clip length never changes.

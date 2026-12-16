@@ -24,7 +24,8 @@ PickaxeTiers.animations = {
 }
 
 -- The imported CC0 pickaxe (grab3d.com, CC0 1.0) and the mesh asset Roblox made out of it. The uploaded Model
--- id is the record; the mesh id is what the placed MeshPart in ReplicatedStorage.ToolMeshes.starter carries.
+-- id is the record; the mesh id is what the placed MeshPart in ReplicatedStorage.ToolMeshes.starter carries. It
+-- stays here as the record of the pass-142 mesh; each tier row now points at its own borrowed template.
 PickaxeTiers.mesh = {
 	asset = 90558398660798,
 	meshPart = 135832411190704,
@@ -33,14 +34,10 @@ PickaxeTiers.mesh = {
 	glb = "projects/hidden-gems/assets/cc0/grab3d/pickaxe/pickaxe.glb",
 }
 
--- Pass 142: one imported asset, so every tier draws the same mesh and differs by its name, its reach and its
--- swing gap. The five Blender meshes of pass 122 are still in ASSET-IDS.md, unused, and their upload records
--- stay where they are.
-local MESH = PickaxeTiers.mesh
-
--- Pass 165: the tiers are the ladder, row for row. Eight rows now (wood to uranium), because the owner's guide
--- clip sells eight; the five old names are gone. Every row still draws the one imported mesh until the owner sends
--- the new models, and `borrow` records which of the five owned meshes a tier means.
+-- Pass 165: the tiers are the ladder, row for row. Eight rows (wood to uranium), because the owner's guide clip
+-- sells eight. Pass 170: each row's `template` is the ladder's `borrow`, and its mesh metadata comes from that
+-- borrowed mesh, so wood/stone use starter, copper/iron steel, gold/crystal titanium, obsidian obsidian and
+-- uranium void. No rung copies a template name or a triangle count of its own.
 local Ladder = require(script.Parent:WaitForChild("PickaxeLadder"))
 
 PickaxeTiers.ladder = Ladder
@@ -48,15 +45,18 @@ PickaxeTiers.MAX_TIER = Ladder.MAX_TIER
 
 PickaxeTiers.tiers = {}
 for i, row in ipairs(Ladder.rows) do
+	local borrow = row.borrow
+	local ownedMesh = Ladder.OWNED_MESHES[borrow]
+	local meta = Ladder.OWNED_META[borrow]
 	PickaxeTiers.tiers[i] = {
 		key = row.key,
 		pick = i,
 		name = row.name,
-		mesh = MESH.asset,
-		meshPart = MESH.meshPart,
-		template = MESH.template,
-		tris = MESH.triangles,
-		glb = MESH.glb,
+		mesh = ownedMesh,
+		meshPart = ownedMesh,
+		template = borrow,
+		tris = meta.tris,
+		glb = meta.glb,
 		-- the ladder's own numbers, so nothing writes a price or a glow twice
 		price = row.price,
 		glimmer = row.glimmer,
@@ -65,8 +65,9 @@ for i, row in ipairs(Ladder.rows) do
 		gap = Ladder.gapFor(i),
 		clip = Ladder.CLIP_SECONDS,
 		glow = row.glow,
-		borrow = row.borrow,
-		borrowMesh = Ladder.OWNED_MESHES[row.borrow],
+		borrow = borrow,
+		borrowMesh = ownedMesh,
+		borrowTris = meta.tris,
 	}
 end
 

@@ -30,7 +30,7 @@ untouched and still pin the v1 files.
 
 | asset | code |
 |---|---|
-| the pickaxe mesh | `src/shared/PickaxeTiers.luau` (`PickaxeTiers.mesh`), cloned from `ReplicatedStorage.ToolMeshes.starter` by `src/shared/Pickaxe.luau` |
+| the pickaxe meshes | `src/shared/PickaxeLadder.luau` (`OWNED_MESHES`, `OWNED_META`), read by `src/shared/PickaxeTiers.luau`; `src/shared/Pickaxe.luau` clones `ReplicatedStorage.ToolMeshes.<template>` where `template` is the rung's `borrow` (`starter`, `steel`, `titanium`, `obsidian`, `void`) |
 | the pickaxe swing | `src/shared/PickaxeClip.luau` (`CLIP_ID`), played by `src/shared/PickaxeSwing.luau` at Action2 |
 | the five locomotion clips | `src/shared/LocomotionSet.luau` (`IDS`), played by `src/client/Locomotion.luau`, one at a time. Pass 153: Roblox's Ninja Animation Package (bundle 75) - idle 656117400, walk 656121766, run 656118852, jump 656117878, fall 656115606 |
 | tideferry v2 | `src/shared/PickaxeTiers.luau` (`structures.tideferry.mesh`) |
@@ -46,8 +46,13 @@ clones the placed part, because a clone keeps its MeshId.
 - Pass 142 used that: `ReplicatedStorage.ToolMeshes.starter` is a MeshPart with MeshId
   `rbxassetid://135832411190704`, the mesh Roblox made from the grab3d GLB (Model asset `90558398660798`), with
   the SurfaceAppearance the import brought (colour, normal, metal and roughness at 2K). `Pickaxe.build` clones
-  it as the tool's `Handle` and scales it to 3.3 studs on its longest axis. The five tier names share it.
-- The five Blender pickaxes of pass 122 stay on record above, unused.
+  it as the tool's `Handle` and scales it to 3.3 studs on its longest axis.
+- Pass 170 points each tier rung at its borrowed template: wood/stone `starter`, copper/iron `steel`,
+  gold/crystal `titanium`, obsidian `obsidian`, uranium `void`. **Studio work still owed:** the owner must place
+  the five already-owned Blender pick meshes as MeshParts under `ReplicatedStorage.ToolMeshes.starter`,
+  `.steel`, `.titanium`, `.obsidian` and `.void` (ids above and in `PickaxeLadder.OWNED_MESHES`), replacing
+  the CC0 `starter` part and creating the other four. Until then a missing template falls back to the part
+  handle. No mesh was uploaded again.
 - The ferry and the forge v2 meshes are placed the same way: by hand in the place, id on record here.
 - The swing animation is a different route: `scripts/roblox_upload_asset.py --asset-type Animation` takes the
   `.rbxm` from `scripts/pickaxe_swing_clip.py`. The asset is Approved but the engine loads it with **0

@@ -158,6 +158,7 @@ function Pickaxe.build(tier)
 	tool:SetAttribute("Triangles", record.tris)
 	tool:SetAttribute("MeshId", record.meshPart)
 	tool:SetAttribute("MeshAsset", record.mesh)
+	tool:SetAttribute("MeshTemplate", templateName)
 	tool:SetAttribute("HandleKind", template and "mesh" or "parts")
 
 	local handle = template and template:Clone() or fallbackHandle()
@@ -320,8 +321,8 @@ end
 
 function Pickaxe.describe(tier)
 	local record = PickaxeTiers.byKey(tier) or PickaxeTiers.tiers[1]
-	return string.format("%s: the imported mesh (asset %d, mesh %d), %d triangles, gripped by a Motor6D",
-		record.name, record.mesh, record.meshPart, record.tris)
+	return string.format("%s: mesh template ReplicatedStorage.ToolMeshes.%s (asset %d), %d triangles, gripped by a Motor6D",
+		record.name, tostring(record.template or "starter"), record.mesh, record.tris)
 end
 
 return Pickaxe

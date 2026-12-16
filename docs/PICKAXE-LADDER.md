@@ -77,9 +77,32 @@ curve, the speed rising and capped so the clip never blurs, every borrow inside 
 used, every glow inside 0..255, and the drift test that the juice, the tiers and the price all read the ladder with no
 copy of their own left behind.
 
-## Not done
+## Templates in hand (pass 170)
 
-Nothing was run in the engine, and no mesh was uploaded. Every placed pick still draws the imported CC0 mesh; the
-`borrow` field only records which owned mesh a rung means until the owner sends the real models. A player on pick 6
-through 8 now sees the Crystal, Obsidian and Uranium names; the saved `profile.pick` values 1 to 5 still work, and
-level 6 to 8 is new.
+`PickaxeLadder` is still the one truth. Each rung's `borrow` names the template folder entry it clones:
+wood and stone `starter`, copper and iron `steel`, gold and crystal `titanium`, obsidian `obsidian`, uranium
+`void`. `PickaxeLadder.OWNED_MESHES` holds the five asset ids and `PickaxeLadder.OWNED_META` holds each mesh's
+triangles and GLB path from `projects/hidden-gems/assets/ASSET-IDS.md`.
+
+`PickaxeTiers.tiers[i].template` now reads `row.borrow`, and its `mesh`, `meshPart`, `tris` and `glb` come from
+that borrowed mesh. `Pickaxe.build` clones `ReplicatedStorage.ToolMeshes.<template>` and stamps `MeshTemplate`
+and `HandleKind` on the tool, and prints `[Pick] <name>: mesh template ReplicatedStorage.ToolMeshes.<template>`.
+`ToolOwn.sync` and `ToolOwn.equip` rebuild a pickaxe whose tier, name, template or handle kind is stale, so a
+buy or a `BETA_Pick` change puts the new borrowed pick into the hand. No new asset was uploaded.
+
+## Studio work still owed by the owner
+
+1. Place the five already-owned Blender pick meshes as `MeshPart`s under `ReplicatedStorage.ToolMeshes` with the
+exact names `.starter`, `.steel`, `.titanium`, `.obsidian` and `.void`, using the ids in
+`projects/hidden-gems/assets/ASSET-IDS.md` / `PickaxeLadder.OWNED_MESHES`:
+`86947868246397` (starter), `140627048036560` (steel), `90872020148274` (titanium), `118844165238489` (obsidian)
+and `112812882707286` (void). The current `ToolMeshes.starter` is still the imported CC0 mesh, so it must be
+replaced by the Blender starter MeshPart; the other four do not exist yet. Until they are placed, a missing
+template falls back to the two-part handle and prints the missing-template line.
+2. Run one real Play proof: buy or grant tier 2 (Stone Pickaxe) and a later borrowed rung (for example Copper at
+tier 3), and confirm the new blade is visible in the hand with
+`[Pick] <name>: mesh template ReplicatedStorage.ToolMeshes.<borrow>` in the console, captured as five frames
+under `docs/PLAY-PROOF-PROTOCOL.md`.
+
+Nothing was run in the engine for pass 170. A player on pick 6 through 8 sees the Crystal, Obsidian and Uranium
+names; the saved `profile.pick` values 1 to 5 still work, and level 6 to 8 is new.
