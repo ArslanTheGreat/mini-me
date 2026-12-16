@@ -119,4 +119,15 @@ task.spawn(function()
 	print(if ok then "[ClientLink] stance pose started" else "[ClientLink] stance pose failed: " .. tostring(err))
 end)
 
+-- R6 movement cycle: the stride, lean and momentum layer on top of the stock clips. Same start guard.
+task.spawn(function()
+	local ok, err = pcall(function()
+		return require(script.Parent:WaitForChild("MoveR6Layer", 20))
+	end)
+	if not ok then
+		game:GetService("Players").LocalPlayer:SetAttribute("HG_MoveR6Err", tostring(err))
+	end
+	print(if ok then "[ClientLink] move R6 layer started" else "[ClientLink] move R6 layer failed: " .. tostring(err))
+end)
+
 return "BetaClientLink ready"
