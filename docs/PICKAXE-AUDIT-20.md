@@ -77,6 +77,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 2 round 13** - Release pose and clear anchors when an active character is removed. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round13.py`. Proof: `captures/pickaxe-audit-pass2/round-13/`.
+
 - **Pass 2 round 12** - PhysicalMining reads equipped pickaxe Tier before BETA_Pick. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round12.py`. Proof: `captures/pickaxe-audit-pass2/round-12/`.
 
 - **Pass 2 round 11** - Creature swing reach respects the aim direction arc. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round11.py`. Proof: `captures/pickaxe-audit-pass2/round-11/`.

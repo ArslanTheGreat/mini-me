@@ -1,0 +1,15 @@
+PICKAXE AUDIT PASS 2 ROUND 13
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass2_round13.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round13  # before fix
+baseline failed before fix: removed-character branch skipped release and anchors cleanup (recorded during initial run)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round13 scripts.test.test_pickaxe_assets scripts.test.test_pickaxe_combo  # after fix
+...............................................
+----------------------------------------------------------------------
+Ran 47 tests in 0.033s
+
+OK
+EXIT=0

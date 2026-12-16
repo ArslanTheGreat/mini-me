@@ -356,7 +356,9 @@ end
 RunService.PreSimulation:Connect(function(dt)
 	for character, state in pairs(active) do
 		if not character.Parent then
+			PickaxeSwing.release(character)
 			active[character] = nil
+			anchors[character] = nil
 			continue
 		end
 		state.elapsed += dt

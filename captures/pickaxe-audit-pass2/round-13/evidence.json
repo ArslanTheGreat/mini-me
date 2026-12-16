@@ -1,0 +1,36 @@
+{
+  "pass": 2,
+  "round": 13,
+  "title": "Release pose and clear anchors when an active character is removed",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "PickaxeSwing's PreSimulation loop cleared active for a character with no Parent but skipped release and left anchors[character], so the restored C0, pose attributes and anchor table were left behind after the rig was removed.",
+  "test_file": "scripts/test/test_pickaxe_pass2_round13.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass2_round13 scripts.test.test_pickaxe_assets scripts.test.test_pickaxe_combo",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass2/round-13/checks.log",
+    "captures/pickaxe-audit-pass2/round-13/evidence.json",
+    "captures/pickaxe-audit-pass2/round-13/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/shared/PickaxeSwing.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass2_round13.py"
+  ],
+  "test_count_mirror": 1871
+}
