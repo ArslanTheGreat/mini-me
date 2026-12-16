@@ -1,0 +1,62 @@
+03:33:13 STATE0 - Current Studio Mode: Edit
+03:33:17 PLAY Game Started
+03:33:18 READY ready
+03:33:19 CAM cam
+03:33:19 TP tp gy=0.000 y=3.05
+03:33:20 PROBE probe
+03:33:21 TPX ok
+03:33:21 TP turn tp gy=0.030 y=3.08
+03:33:22 FACE turn face yaw=90 look=-1.00,0.00
+03:33:23 VIDEO_START_turn Success
+03:33:27 VIDEO_turn clip=r10-turn-wob-21188000545.mp4 size=10937611 marker_clock=43144.2566
+03:33:28 TPX ok
+03:33:28 TP turnL tp gy=0.030 y=3.08
+03:33:28 FACE turnL face yaw=90 look=-1.00,0.00
+03:33:30 VIDEO_START_turnL Success
+03:33:34 VIDEO_turnL clip=r10-turnL-wob-21188000546.mp4 size=11196506 marker_clock=43150.8873
+03:33:35 TPX ok
+03:33:35 TP quarter tp gy=0.000 y=3.05
+03:33:35 FACE quarter face yaw=-90 look=1.00,0.00
+03:33:36 VIDEO_START_quarter Success
+03:33:44 VIDEO_quarter clip=r10-quarter-wob-21188000547.mp4 size=19278372 marker_clock=43157.5030
+03:33:44 PROBE_STOP stop
+03:33:45 PROBE_ROWS 1426
+03:33:45 TRACK @43141.322 chase IDLE ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.442
+03:33:45 TRACK @43141.322 chase IDLE Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.196
+03:33:45 TRACK @43141.322 chase idle ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.442
+03:33:45 TRACK @43141.322 chase idle Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.196
+03:33:45 TRACK @43144.799 turncam walk ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.425
+03:33:45 TRACK @43144.799 turncam walk Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.679
+03:33:45 TRACK @43144.799 turncam walk WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=0.999|weight=0.00|len=0.000|prio=Enum.AnimationPriority.Core|time=0.000
+03:33:45 TRACK @43145.349 turncam run ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.475
+03:33:45 TRACK @43145.349 turncam run WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=1.857|weight=1.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.536
+03:33:45 TRACK @43147.231 turncam walk ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.358
+03:33:45 TRACK @43147.231 turncam walk WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=0.505|weight=1.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.653
+03:33:45 TRACK @43147.398 turncam idle ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.025
+03:33:45 TRACK @43147.398 turncam idle Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.133
+03:33:45 TRACK @43151.447 turncamL walk ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.075
+03:33:45 TRACK @43151.447 turncamL walk Animation2|id=http://www.roblox.com/asset/?id=180435792|speed=1.000|weight=1.00|len=2.000|prio=Enum.AnimationPriority.Core|time=1.167
+03:33:45 TRACK @43151.447 turncamL walk WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=1.005|weight=0.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.000
+03:33:45 TRACK @43152.015 turncamL run ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.142
+03:33:45 TRACK @43152.015 turncamL run WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=1.964|weight=1.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.030
+03:33:45 TRACK @43153.864 turncamL walk ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.492
+03:33:45 TRACK @43153.864 turncamL walk WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=0.794|weight=1.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.078
+03:33:45 TRACK @43154.030 turncamL idle ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.158
+03:33:45 TRACK @43154.030 turncamL idle Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.133
+03:33:45 TRACK @43158.047 quarter walk ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.175
+03:33:45 TRACK @43158.047 quarter walk Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.150
+03:33:45 TRACK @43158.047 quarter walk WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=1.036|weight=0.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.000
+03:33:45 TRACK @43160.799 quarter run ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.425
+03:33:45 TRACK @43160.799 quarter run WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=1.964|weight=1.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.066
+03:33:45 TRACK @43163.564 quarter walk ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.192
+03:33:45 TRACK @43163.564 quarter walk WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=0.786|weight=1.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.562
+03:33:45 TRACK @43163.696 quarter idle ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.325
+03:33:45 TRACK @43163.696 quarter idle WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=0.040|weight=0.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.580
+03:33:45 TRACK @43163.696 quarter idle Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.100
+03:33:45 CONSOLE_ERRORS 0
+03:33:46 STOP_PLAY Game Stopped
+03:33:47 STATE_END - Current Studio Mode: Edit
+03:33:50 EXTRACT turn frames=124 marker_hits=[(4, 62), (5, 62), (6, 62), (7, 62)]
+03:33:54 EXTRACT turnL frames=123 marker_hits=[(4, 63), (5, 63), (6, 63), (7, 63)]
+03:34:01 EXTRACT quarter frames=217 marker_hits=[(5, 168), (6, 168), (7, 168), (8, 168)]
+03:34:01 ANGLES_WRITTEN captures\movement-r6\round-10\r10-angles.txt

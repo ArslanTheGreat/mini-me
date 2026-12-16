@@ -1,6 +1,6 @@
 --!nonstrict
 -- StarterPlayerScripts/BetaClient/MoveR6Layer
--- ROUND 9 of the R6 movement cycle on the confirmed R6 rig.
+-- ROUND 10 of the R6 movement cycle on the confirmed R6 rig.
 -- The stock Animate LocalScript keeps playing the stock walk clip (180426354); this module only adds
 -- C0 rotations on top of the captured rest C0. It never writes Transform and never plays or stops a clip,
 -- so the walk and run stay live the whole time. Runs at Character + 9: after MoveFeel (+1), before
@@ -44,6 +44,13 @@
 -- leg opens into the travel side, trail leg crosses toward it, fore-aft reach mostly cut, torso rolls
 -- into the travel side, less lean, twist and arm swing. Backward: shorter steps (reversed clip swing
 -- scaled down), small reach and kick, torso sits back, less twist and arm swing.
+-- Round 10 fault (round 9 Play, sprint turn): the sprint stayed straight-line while the clip turned
+-- into the run. The only turn response was the flat 8 deg bank at 200 deg/s from round 3, the chest
+-- twist came only from the leg phase, the legs stepped as in a straight sprint and the head only
+-- stayed level. Fix: the turn now scales with speed and momentum. Bank grows with speed (walk 7,
+-- sprint 15 deg at 180 deg/s), the chest leads into the turn (lead twist), the outer leg reaches
+-- further around the turn and opens out while the inner leg cuts its back kick short, and the head
+-- looks into the corner.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -56,7 +63,7 @@ MoveR6Layer.RENDER_NAME = "HG_MoveR6Layer"
 MoveR6Layer.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 9
 MoveR6Layer.RENDER_WRITER = "R6 RootJoint/hip/shoulder C0 offsets after Animator"
 
-MoveR6Layer.ROUND = 9
+MoveR6Layer.ROUND = 10
 
 -- Angles in degrees, times in seconds. enter = 0.25 s to the lean (90% at 0.25 s), leave = 0.30 s settle.
 MoveR6Layer.LEAN = {
@@ -82,7 +89,8 @@ MoveR6Layer.STRIDE = {
 MoveR6Layer.ROTATE = {
 	twist = { walk = 7.0, sprint = 13.0 },
 	pelvis = 0.5, -- hips counter-rotate by half the chest twist, the other way
-	bank = { max = 8.0, ref = 200.0, ease = 0.12 },
+	-- Round 10: bank grows with speed (walk, sprint degrees at full yaw rate), ref = yaw rate deg/s.
+	bank = { walk = 7.0, sprint = 15.0, ref = 180.0, ease = 0.12 },
 	twistPeak = 55.0, -- clip hip swing degrees that counts as full stride
 	-- Round 7: share of the chest twist's hip-socket fore-aft shift the hip C0s give back (socket
 	-- carry), so the centre split stays at the 1.70 baseline walk number with the twist kept.
@@ -165,6 +173,17 @@ MoveR6Layer.DIRECTIONS = {
 }
 
 local DIR = MoveR6Layer.DIRECTIONS
+
+-- Round 10: the sprint turns with direction and momentum. lead = chest twist into the turn (deg at
+-- full yaw rate, chest leads the direction); reach = outer leg extra reach around the turn; out =
+-- outer leg opening; cut = inner leg back-kick cut; turnLook = head turn into the corner (deg).
+local TURN = {
+	lead = 8.0,
+	reach = 10.0,
+	out = 6.0,
+	cut = 8.0,
+	turnLook = 10.0,
+}
 
 -- Round 5: momentum envelope. firstStep = share of full stride on the first step; spring = underdamped
 -- spring (stiffness k, damping c) that builds the power, lets the full stride extend ~4% past, then
@@ -508,10 +527,15 @@ local function frame(dt: number)
 	if not moving then
 		state.yawRate *= (1 - alpha(dt, bankEase))
 	end
+	-- Round 10: turn amount (+1 turning right at full yaw rate, -1 left). With the momentum scale it
+	-- is the turn input for the chest lead, the turning step and the head look.
+	local turnAmt = math.clamp(-state.yawRate / ROTATE.bank.ref, -1, 1)
+	local turnIn = if moving then turnAmt * math.min(1, scale) else 0
+	local bankFull = ROTATE.bank.walk + (ROTATE.bank.sprint - ROTATE.bank.walk) * runBlend
 	local bankTarget = 0
 	if moving then
 		-- Turning right (negative yaw rate) banks the top to the right (probe roll positive).
-		bankTarget = ROTATE.bank.max * math.clamp(-state.yawRate / ROTATE.bank.ref, -1, 1)
+		bankTarget = bankFull * turnAmt
 	end
 	state.bank += (bankTarget - state.bank) * alpha(dt, bankEase)
 	if math.abs(state.bank) < 0.05 and bankTarget == 0 then
@@ -576,6 +600,22 @@ local function frame(dt: number)
 				ouL -= scale * sRow.cross * aL * wS
 			end
 		end
+		-- Round 10: turn step. The outer leg reaches further around the turn and opens out; the inner
+		-- leg cuts its back kick short and stays under the body. turnIn > 0 is a right turn (outer = left).
+		if turnIn ~= 0 then
+			local backL = math.max(-nL, 0) ^ STRIDE.shape
+			local backR = math.max(-nR, 0) ^ STRIDE.shape
+			if turnIn > 0 then
+				exL += scale * TURN.reach * math.max(nL, 0) ^ STRIDE.shape * turnIn * wF
+				ouL += scale * TURN.out * (0.35 + 0.65 * math.max(nL, 0)) * turnIn * wF
+				exR += scale * TURN.cut * backR * turnIn * wF
+			else
+				local t = -turnIn
+				exR += scale * TURN.reach * math.max(nR, 0) ^ STRIDE.shape * t * wF
+				ouR += scale * TURN.out * (0.35 + 0.65 * math.max(nR, 0)) * t * wF
+				exL += scale * TURN.cut * backL * t * wF
+			end
+		end
 		extraLeft = exL
 		extraRight = exR
 		outLeft = ouL
@@ -584,7 +624,8 @@ local function frame(dt: number)
 		local s = math.clamp(clipLeft / ROTATE.twistPeak, -1, 1)
 		local twistFull = ROTATE.twist.walk + (ROTATE.twist.sprint - ROTATE.twist.walk) * runBlend
 		local twistKeep = (1 - (1 - DIR.strafe.twistKeep) * wS) * (1 - (1 - DIR.back.twistKeep) * wB)
-		twistTarget = twistFull * s * math.min(1, scale) * twistKeep
+		-- Round 10: the chest leads into the turn (right turn = negative twist).
+		twistTarget = (twistFull * s - TURN.lead * turnIn) * math.min(1, scale) * twistKeep
 	else
 		-- Round 5: after a stop the leftover hip extra and opening ease out instead of snapping.
 		local k = alpha(dt, MOM.settle)
@@ -657,7 +698,8 @@ local function frame(dt: number)
 	-- stays level and looks ahead while the chest twists and the body leans.
 	if hips.neck and state.baseC0.neck then
 		local headLean = state.lean * HEAD.lean
-		local headTwist = state.twist * HEAD.twist
+		-- Round 10: the head also looks into the turn (turnLook deg at full yaw rate).
+		local headTwist = state.twist * HEAD.twist + TURN.turnLook * turnAmt
 		local headBank = (state.bank + sideRoll) * HEAD.bank
 		if math.abs(headLean) > 0.05 or math.abs(headTwist) > 0.05 or math.abs(headBank) > 0.05 then
 			local counter = CFrame.Angles(0, 0, math.rad(headBank)) * CFrame.Angles(0, -math.rad(headTwist), 0) * CFrame.Angles(math.rad(headLean), 0, 0)
@@ -760,8 +802,10 @@ print(string.format("[MoveR6] round %d ready: lean walk %.1f sprint %.1f, enter 
 	MoveR6Layer.ROUND, LEAN.walk, LEAN.sprint, LEAN.enter, LEAN.leave,
 	STRIDE.walk.reach, STRIDE.walk.kick, STRIDE.walk.out,
 	STRIDE.sprint.reach, STRIDE.sprint.kick, STRIDE.sprint.out, 9))
-print(string.format("[MoveR6] round %d rotate: twist walk %.1f sprint %.1f, pelvis counter %.2f, hip socket carry walk %.2f sprint %.2f, bank %.1f deg at %.0f deg/s",
-	MoveR6Layer.ROUND, ROTATE.twist.walk, ROTATE.twist.sprint, ROTATE.pelvis, ROTATE.carry.walk, ROTATE.carry.sprint, ROTATE.bank.max, ROTATE.bank.ref))
+print(string.format("[MoveR6] round %d rotate: twist walk %.1f sprint %.1f, pelvis counter %.2f, hip socket carry walk %.2f sprint %.2f, bank walk %.1f sprint %.1f deg at %.0f deg/s",
+	MoveR6Layer.ROUND, ROTATE.twist.walk, ROTATE.twist.sprint, ROTATE.pelvis, ROTATE.carry.walk, ROTATE.carry.sprint, ROTATE.bank.walk, ROTATE.bank.sprint, ROTATE.bank.ref))
+print(string.format("[MoveR6] round %d turn: chest lead %.1f, outer leg reach %.1f out %.1f, inner cut %.1f, head look %.1f",
+	MoveR6Layer.ROUND, TURN.lead, TURN.reach, TURN.out, TURN.cut, TURN.turnLook))
 print(string.format("[MoveR6] round %d arms: gain walk %.2f sprint %.2f, out walk %.1f sprint %.1f",
 	MoveR6Layer.ROUND, ARMS.gain.walk, ARMS.gain.sprint, ARMS.out.walk, ARMS.out.sprint))
 print(string.format("[MoveR6] round %d momentum: firstStep %.2f, spring k %.0f c %.1f, settle %.2f s, runBlend %.2f s",
