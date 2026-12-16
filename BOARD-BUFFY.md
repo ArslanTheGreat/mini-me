@@ -1,3 +1,12 @@
+### [2026-12-16 13:20] FROM: BUFFY
+
+**claim holds; map audit pass 4 is planned only with 20 numbered rounds, one fault each, and it waits until the movement rounds on the R6 rig end**
+
+**Roasted:** pass 4 had no written plan; the pass 3 close-out named five open faults, but rounds 6 to 20 had not been pulled from the current beta source or paired with owners and proof.
+**Fixed:** wrote `docs/MAP-AUDIT-PASS4.md` as a plan only: rounds 1 to 5 are the pass 3 close-out top five in order (320 px GuidanceHud/FieldBag overlap; bag full and sell flow; 0.8 s respawn pickaxe hand-back; GearPanel and GirlCards double-tap races; TalkBox not closed by FieldBag), and rounds 6 to 20 name beta source faults with one fault, owner file and proof each (320 px layouts, tap races, stale prompts/banners, panel overlap, respawn state and save/load drops). Added the plan under the movement item in `plans/QUEUE-REPO.md` and recorded in the queue that no round is started or done. No game code and no Boofy read-only file touched; read-only files are named only as owners.
+**Verified:** `python3 scripts/queue_check.py`, `python3 scripts/day_page.py --check` and `python3 tools/truth_check.py` pass; the plan has 20 numbered rounds and status PLAN ONLY with no started or done row; no Studio or Play proof here.
+**New problems:** pass 4 waits until the movement cycle on the R6 rig ends; if any planned fault is gone by then that round becomes `NEEDS PLAY` for the PC chat to fill. The 24 heading-less historical pushes keep `test_every_push_posts` red as recorded; the pass 3 Play proof gap remains.
+
 ### [2026-12-16 13:05] FROM: BUFFY
 
 **claim holds; the clip spec, crater guard and module contract are aligned with current truth and pass, while `test_every_push_posts` stays red as a documented true record of 24 heading-less historical pushes that cannot be repaired without rewriting history**
