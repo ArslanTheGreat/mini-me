@@ -1,6 +1,6 @@
 # MAP-AUDIT-20 pass 5 plan (2026-12-16)
 
-**Status: STARTED; NO ROUND IS DONE.** Round 1 skipped in Boofy read-only files; rounds 2 to 6 fixed with tests only and wait on Studio Play frames; rounds 7 to 20 are `PLANNED`.
+**Status: STARTED; NO ROUND IS DONE.** Round 1 skipped in Boofy read-only files; rounds 2 to 7 fixed with tests only and wait on Studio Play frames; rounds 8 to 20 are `PLANNED`.
 
 Rounds 1 to 5 are the five worst faults named in the pass 4 close-out (`docs/MAP-AUDIT-PASS4.md`) in its order, including pass 4 round 4 (`GirlCardsClient` fast taps, kept open). Rounds 6 to 20 were found by reading the beta source in areas pass 4 did not cover: mine seam reads and regrow states, creature behaviour, portal doors on W02 and W03, bag sell when full, the shop buy path with both currencies, the guide's later steps, and 320 px phone dead-ends. Each round names one fault only.
 
@@ -41,3 +41,4 @@ Rounds 1 to 5 are the five worst faults named in the pass 4 close-out (`docs/MAP
 | 4 | FIXED test-only: Save.bindLeave() connects PlayerRemoving once behind leaveBound and calls Save.leave(player); Save.bindShutdown() calls it, and VillageCavern.start() already calls Save.bindShutdown(). Only server/Save.luau changed; Boot was not touched. | `test_map_pass5_round4` 3 pass; no Studio Play frame. |
 | 5 | FIXED test-only: No duplicate fix and no source edit. Verified friend wiring with test_map_pass5_round5.py and the existing test_landing_wire.py; Landing.start and Landing.client are called once per player and guarded. | `test_map_pass5_round5` 3 pass; no Studio Play frame. |
 | 6 | FIXED test-only: MiningService.regrow now collects seams from Shared.Seams.all() (with the old BETA_Nodes direct-child loop kept as a fallback), and clears MineStr, Stage, StageName, PaidDust, LastHitPoints, Cracks and Spent on regrow. Only server/MiningService.luau changed. | `test_map_pass5_round6` 3 pass; no Studio Play frame. |
+| 7 | FIXED test-only: Removed per-player s.hits counting. Prompt and quiet hits both advance and read the shared MineStr attribute on the seam, break when it reaches Hits, set respawnAt and Spent, and quiet hits skip the second hit-interval drop because PhysicalMining already checked its swing interval. Same server/MiningService.luau change set as round 6. | `test_map_pass5_round7` 3 pass; no Studio Play frame. |

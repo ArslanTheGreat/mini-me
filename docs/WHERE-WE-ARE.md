@@ -708,3 +708,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 21:47 UTC - Map pass 5 round 6: seam regrow covers seams outside BETA_Nodes
 
 - **Map pass 5 round 6 (21:47 UTC):** MiningService.regrow now collects seams from Shared.Seams.all() (with the old BETA_Nodes direct-child loop kept as a fallback), and clears MineStr, Stage, StageName, PaidDust, LastHitPoints, Cracks and Spent on regrow. Only server/MiningService.luau changed. Proof: `test_map_pass5_round6` 3 pass; no Studio Play frame yet.
+
+## 21:48 UTC - Map pass 5 round 7: mixed-player seam hits use one shared count
+
+- **Map pass 5 round 7 (21:48 UTC):** Removed per-player s.hits counting. Prompt and quiet hits both advance and read the shared MineStr attribute on the seam, break when it reaches Hits, set respawnAt and Spent, and quiet hits skip the second hit-interval drop because PhysicalMining already checked its swing interval. Same server/MiningService.luau change set as round 6. Proof: `test_map_pass5_round7` 3 pass; no Studio Play frame yet.

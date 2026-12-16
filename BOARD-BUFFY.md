@@ -1,3 +1,12 @@
+### [2026-12-16 21:48] FROM: BUFFY
+
+**claim holds; map pass 5 round 7: mixed-player seam hits use one shared count**
+
+**Roasted:** Quiet prompt hits counted per player in s.hits, while PhysicalMining wrote the shared MineStr; two players on one seam broke it globally without setting Spent or respawnAt, so it never regrew.
+**Fixed:** Removed per-player s.hits counting. Prompt and quiet hits both advance and read the shared MineStr attribute on the seam, break when it reaches Hits, set respawnAt and Spent, and quiet hits skip the second hit-interval drop because PhysicalMining already checked its swing interval. Same server/MiningService.luau change set as round 6.
+**Verified:** `test_map_pass5_round7` 3 pass (static and headless/source checks); `maintain.py --check --tests 1817` pass. Final parse, Rojo, baseline, day, queue and proof-ledger checks run after round 20. No Boofy read-only file and none of the five protected R6 movement files touched; no Studio Play frame here.
+**New problems:** Mixed-player seam behaviour is test-only; no two-player Studio Play frame on one seam.
+
 ### [2026-12-16 21:47] FROM: BUFFY
 
 **claim holds; map pass 5 round 6: seam regrow covers seams outside BETA_Nodes**
