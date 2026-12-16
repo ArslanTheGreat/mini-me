@@ -16,16 +16,6 @@ local savedShadows = {}
 local lowConns = {}
 local nextLightIndex = 0
 
-local function allLights()
-	local out = {}
-	for _, d in ipairs(workspace:GetDescendants()) do
-		if d:IsA("PointLight") or d:IsA("SpotLight") or d:IsA("SurfaceLight") then
-			table.insert(out, d)
-		end
-	end
-	return out
-end
-
 local function lowPart(d)
 	if not d:IsA("BasePart") or not d.CastShadow then
 		return
@@ -80,18 +70,20 @@ local function setLow(on)
 	if on then
 		low = true
 		nextLightIndex = 0
-		local lights = allLights()
+		-- Pass 174: one workspace walk collects the lights and drops part shadows instead of two full scans.
+		local lights = {}
+		for _, d in ipairs(workspace:GetDescendants()) do
+			if d:IsA("PointLight") or d:IsA("SpotLight") or d:IsA("SurfaceLight") then
+				table.insert(lights, d)
+			elseif d:IsA("BasePart") then
+				lowPart(d)
+			end
+		end
 		for i, l in ipairs(lights) do
 			nextLightIndex = i
 			lowLight(l, i)
 		end
 		total = nextLightIndex
-		-- low also drops the shadow casting on the world, which is the expensive half
-		for _, d in ipairs(workspace:GetDescendants()) do
-			if d:IsA("BasePart") then
-				lowPart(d)
-			end
-		end
 		connectLow()
 	else
 		low = false
@@ -114,6 +106,9 @@ local function setLow(on)
 	end
 	-- Pass 135: this used to write Lighting.GlobalShadows and ShadowSoftness, which is a per-player light and
 	-- one of the three client writers. The light is the server's now; LOW only culls lights and part shadows.
+	if ROW and ROW.root and ROW.root.Visible then
+		paintRow()
+	end
 	print(string.format("[Quality] %s: %d of %d lights on, part shadows %s; the light itself is the server's",
 		on and "LOW" or "HIGH", on and math.floor(total / 2) or total, total, on and "off" or "on"))
 end
@@ -188,7 +183,7 @@ local function openSettings()
 	local label = Instance.new("TextLabel")
 	label.BackgroundTransparency = 1
 	label.Position = UDim2.fromOffset(14, 44)
-	label.Size = UDim2.new(0, 130, 0, 40)
+	label.Size = UDim2.new(1, -176, 0, 44)
 	label.Font = Enum.Font.Gotham
 	label.TextSize = 15
 	label.TextXAlignment = Enum.TextXAlignment.Left
@@ -199,7 +194,7 @@ local function openSettings()
 	value.Name = "Quality"
 	value.AnchorPoint = Vector2.new(1, 0)
 	value.Position = UDim2.new(1, -14, 0, 44)
-	value.Size = UDim2.fromOffset(120, 40)
+	value.Size = UDim2.fromOffset(120, 44)
 	value.Font = Enum.Font.GothamBold
 	value.TextSize = 15
 	value.TextColor3 = Color3.fromRGB(246, 240, 230)
@@ -247,13 +242,6 @@ task.spawn(function()
 	end
 end)
 
-task.spawn(function()
-	while true do
-		task.wait(0.5)
-		if ROW and ROW.root.Visible then
-			paintRow()
-		end
-	end
-end)
+-- Pass 174: no 0.5 s forever polling loop; the row repaints on open, on its own tap and whenever setLow runs.
 
 print("[Quality] ready: G switches high and low, the row is in the settings panel. Low halves the lights and drops part shadows; HIGH restores both.")

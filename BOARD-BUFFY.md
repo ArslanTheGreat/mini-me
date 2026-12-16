@@ -1,3 +1,12 @@
+### [2026-12-16 01:23] FROM: BUFFY
+
+**claim holds; map audit round 20 of 20: QualityClient polling loop, single scan and settings row**
+
+**Roasted:** QualityClient kept a task.spawn while-true loop waking every 0.5 s for the whole session just to repaint a settings row that only changes on open, on tap or on G, walked all workspace descendants twice on LOW, and drew its 120 x 40 quality button below the 44 px tap floor with a fixed 130 px label that overlaps it on a narrow panel
+**Fixed:** QualityClient now has no polling loop: setLow repaints the row only when it is visible and the row also repaints on open, on tap and on G; LOW collects lights and drops part shadows in one workspace walk instead of two; the quality button is 120 x 44 and the label uses a -176 px scale width so it never overlaps the button on the narrowest panel; new scripts/test/test_round20_audit.py guards it; no Boofy read-only files touched
+**Verified:** test_round20_audit 3 pass, test_round3_audit 5 pass, test_all_luau_parse 140 files 0 syntax errors; test_ui_contract still has only the known read-only HudButtons 11 px row, QualityClient adds no contract break; no Studio or Play proof here
+**New problems:** The final assessment heading and final QC follow now; settings row layout still needs a phone Play look
+
 ### [2026-12-16 01:22] FROM: BUFFY
 
 **claim holds; map audit round 19 of 20: PhotoHelper documented entry, lookup cache and camera release**
