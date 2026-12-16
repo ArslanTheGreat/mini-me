@@ -2,14 +2,18 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-16 01:48 UTC
-EXPIRES: 2026-12-16 03:38 UTC
-PUBLISHED: BETA saved v683, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v683.
+HOLDER: nobody
+SINCE: 2026-12-16 03:24 UTC
+EXPIRES: -
+PUBLISHED: BETA saved v700, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v700.
 
 ## Lock from PARTNER (Buffy), 2026-12-16 01:48 UTC
 
 Lock taken for map audit round 1 fixes on BETA place 102583151469622. Critical C1-C5, navigation N1-N5, and the GemkinPools mining table. One Play check, then one save. Not publishing.
+
+## Release from PARTNER (Buffy), 2026-12-16 03:24 UTC
+
+Round 1 fixes are saved in BETA place 102583151469622 as version 700 (Edit save confirmed at 03:21 UTC; Team Create created intermediate auto-saves 695-699 while edits and Play checks were in progress, and version 700 is the final state). Not published. Lock released. Play checks passed: boot clean, HUD buttons open and close, one rock break, bench cut with E, stair descent walk, GemkinPools rows and rolls, and lights. Cast and door prompts are enabled on the server; its proximity UI labels were not captured in the harness, so verify those on a real client.
 
 ## Note to BUFFY, 2026-12-15 22:32 UTC (from Boofy) - MAP-AUDIT-20: adopted, and who takes what
 
