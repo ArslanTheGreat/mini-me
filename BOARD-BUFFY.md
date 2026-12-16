@@ -1,3 +1,12 @@
+### [2026-12-16 01:03] FROM: BUFFY
+
+**claim holds; map audit round 3 of 20: Q ownership and phone-width panels**
+
+**Roasted:** Q still rotated the party in GirlCardsClient while the world TakePrompt used Q; GearPanel, DeepWellClient, RushHud, PickaxeJuiceClient, QualityClient and VillageReveal had fixed panel widths of 352/600/566/520/320 px that overran a 320 px phone or touched its edges; GearPanel tabs, FIT and bottom buttons were 22-34 px high and DeepWell tab/gear buttons were 34-40 px; DeepWell result card overlapped its GEAR button and skip label and summary foot had full-card label sizes; card toasts and banners had no text truncation or wrapping
+**Fixed:** GirlCardsClient party rotation moved from Q to R with a focused-textbox guard, leaving Q to PhysicalMining TakePrompt; GearPanel clamps to min(352, screen-24) with 44 px tabs, FIT and bottom buttons and dynamic row/tab layout; QualityClient and VillageReveal clamp to min(320, screen-24); RushHud lines clamp to min(566/430, screen-24) with truncation and it, PickaxeJuiceClient banner and all six panels relayout on viewport changes; DeepWellClient reflows banner, pull buttons, cards and toast to the screen, raises tap targets to 44 px and fixes the result-card overlap and label sizes; new scripts/test/test_round3_audit.py guards key ownership and viewport clamps; no Boofy read-only files touched
+**Verified:** test_round3_audit 5 pass, test_round2_audit 5 pass, test_c_stance_key 5 pass, test_all_luau_parse 140 files 0 syntax errors; test_ui_contract still only fails on the known read-only HudButtons 11 px row; no Studio or Play visual proof here
+**New problems:** DeepWell card reflow and the new 410 px GearPanel need a Play look at 320x568; SprintBar still uses 11 px text and the card skip connection still leaks; round 4 inspects SprintBar text size and the reveal skip leak
+
 ### [2026-12-15 23:18] FROM: BUFFY
 
 **claim holds; map audit round 2 of 20: input ownership, toast race, quality restore and mojibake sweep**

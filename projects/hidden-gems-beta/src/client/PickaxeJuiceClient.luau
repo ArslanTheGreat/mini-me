@@ -482,16 +482,23 @@ end
 
 -- ---------------------------------------------------------------- the rare banner
 
+local function bannerWidth(): number
+	local camera = workspace.CurrentCamera
+	local screen = camera and camera.ViewportSize.X or 1280
+	return math.min(520, math.max(220, screen - 24))
+end
+
 local banner = Instance.new("TextLabel")
 banner.Name = "HG_RareBanner"
 banner.AnchorPoint = Vector2.new(0.5, 0)
 banner.Position = UDim2.new(0.5, 0, 0, 96)
-banner.Size = UDim2.fromOffset(520, 54)
+banner.Size = UDim2.fromOffset(bannerWidth(), 54)
 banner.BackgroundColor3 = Color3.fromRGB(24, 20, 26)
 banner.BackgroundTransparency = 0.12
 banner.BorderSizePixel = 0
 banner.Font = Enum.Font.GothamBlack
-banner.TextSize = 22
+banner.TextSize = 18
+banner.TextTruncate = Enum.TextTruncate.AtEnd
 banner.TextColor3 = CONFIG.criticalColour
 banner.Text = ""
 banner.Visible = false
@@ -499,6 +506,12 @@ banner.Parent = gui
 local bannerCorner = Instance.new("UICorner")
 bannerCorner.CornerRadius = UDim.new(0, 10)
 bannerCorner.Parent = banner
+local bannerCamera = workspace.CurrentCamera
+if bannerCamera then
+	bannerCamera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+		banner.Size = UDim2.fromOffset(bannerWidth(), 54)
+	end)
+end
 
 local function showBanner(text: string)
 	banner.Text = text

@@ -45,11 +45,25 @@ local function text(parent, value, size, color, font)
 	return l
 end
 
+local function screenWidth(): number
+	local camera = workspace.CurrentCamera
+	return camera and camera.ViewportSize.X or 1280
+end
+local function panelWidth(): number
+	return math.min(352, math.max(240, screenWidth() - 24))
+end
+local function innerWidth(): number
+	return panelWidth() - 24
+end
+local function rightOffset(): number
+	return if screenWidth() - panelWidth() <= 24 then 12 else 16
+end
+
 local panel = Instance.new("Frame")
 panel.Name = "GearPanel"
 panel.AnchorPoint = Vector2.new(1, 0.5)
-panel.Position = UDim2.new(1, -16, 0.52, 0)
-panel.Size = UDim2.fromOffset(352, 336)
+panel.Position = UDim2.new(1, -rightOffset(), 0.52, 0)
+panel.Size = UDim2.fromOffset(panelWidth(), 410)
 panel.BackgroundColor3 = Color3.fromRGB(20, 18, 30)
 panel.BackgroundTransparency = 0.04
 panel.Visible = false
@@ -69,7 +83,7 @@ local tabs = {}
 local tabRow = Instance.new("Frame")
 tabRow.BackgroundTransparency = 1
 tabRow.Position = UDim2.fromOffset(12, 38)
-tabRow.Size = UDim2.fromOffset(328, 32)
+	tabRow.Size = UDim2.fromOffset(innerWidth(), 44)
 tabRow.Parent = panel
 local layout = Instance.new("UIListLayout")
 layout.FillDirection = Enum.FillDirection.Horizontal
@@ -78,12 +92,13 @@ layout.Parent = tabRow
 
 local function makeTab(girl)
 	local b = Instance.new("TextButton")
-	b.Size = UDim2.fromOffset(96, 30)
+	b.Size = UDim2.fromOffset(math.floor((innerWidth() - 12) / 3), 44)
 	b.BackgroundColor3 = Color3.fromRGB(44, 40, 58)
 	b.Text = girl.name
 	b.Font = Enum.Font.GothamBlack
 	b.TextSize = 16
 	b.TextColor3 = Color3.fromRGB(220, 215, 235)
+	b.TextTruncate = Enum.TextTruncate.AtEnd
 	b.AutoButtonColor = false
 	b.Parent = tabRow
 	corner(b, 8)
@@ -99,13 +114,13 @@ local api = {}
 local function makeRow(index, label, accent)
 	local row = Instance.new("Frame")
 	row.BackgroundColor3 = Color3.fromRGB(32, 29, 44)
-	row.Position = UDim2.fromOffset(12, 80 + (index - 1) * 62)
-	row.Size = UDim2.fromOffset(328, 56)
+	row.Position = UDim2.fromOffset(12, 88 + (index - 1) * 80)
+	row.Size = UDim2.fromOffset(innerWidth(), 76)
 	row.Parent = panel
 	corner(row, 10)
 
 	local chip = Instance.new("Frame")
-	chip.Position = UDim2.fromOffset(8, 8)
+	chip.Position = UDim2.fromOffset(8, 18)
 	chip.Size = UDim2.fromOffset(40, 40)
 	chip.BackgroundColor3 = accent
 	chip.Parent = row
@@ -114,20 +129,21 @@ local function makeRow(index, label, accent)
 	grade.TextXAlignment = Enum.TextXAlignment.Center
 
 	local part = text(row, label, 15, Color3.fromRGB(180, 172, 200), Enum.Font.GothamBold)
-	part.Position = UDim2.fromOffset(56, 5)
+	part.Position = UDim2.fromOffset(56, 8)
 	part.Size = UDim2.fromOffset(120, 18)
 
 	local item = text(row, "empty", 16, Color3.fromRGB(255, 248, 236), Enum.Font.GothamBold)
-	item.Position = UDim2.fromOffset(56, 23)
-	item.Size = UDim2.fromOffset(260, 20)
+	item.Position = UDim2.fromOffset(56, 26)
+	item.Size = UDim2.new(1, -150, 0, 20)
+	item.TextTruncate = Enum.TextTruncate.AtEnd
 
 	local stat = text(row, "", 13, Color3.fromRGB(150, 220, 200), Enum.Font.GothamMedium)
-	stat.Position = UDim2.fromOffset(56, 41)
-	stat.Size = UDim2.fromOffset(260, 16)
+	stat.Position = UDim2.fromOffset(56, 46)
+	stat.Size = UDim2.new(1, -150, 0, 18)
 
 	local button = Instance.new("TextButton")
-	button.Size = UDim2.fromOffset(74, 22)
-	button.Position = UDim2.new(1, -82, 0, 17)
+	button.Size = UDim2.fromOffset(74, 44)
+	button.Position = UDim2.new(1, -82, 0, 16)
 	button.BackgroundColor3 = Color3.fromRGB(58, 52, 78)
 	button.Text = "FIT"
 	button.Font = Enum.Font.GothamBold
@@ -142,14 +158,15 @@ local function makeRow(index, label, accent)
 end
 
 local status = text(panel, "", 13, Color3.fromRGB(255, 214, 120), Enum.Font.GothamMedium)
-status.Position = UDim2.fromOffset(14, 268)
-status.Size = UDim2.fromOffset(324, 16)
+status.Position = UDim2.fromOffset(14, 330)
+status.Size = UDim2.fromOffset(panelWidth() - 28, 18)
 status.TextWrapped = true
 
-local function makeButton(value, x, color, width)
+local function makeButton(value, slot, color)
+	local width = math.floor((innerWidth() - 6) / 2)
 	local b = Instance.new("TextButton")
-	b.Size = UDim2.fromOffset(width, 34)
-	b.Position = UDim2.fromOffset(x, 292)
+	b.Size = UDim2.fromOffset(width, 44)
+	b.Position = UDim2.fromOffset(12 + slot * (width + 6), 354)
 	b.BackgroundColor3 = color
 	b.Text = value
 	b.Font = Enum.Font.GothamBlack
@@ -162,8 +179,38 @@ local function makeButton(value, x, color, width)
 	return b
 end
 
-local fitBest = makeButton("EQUIP BEST", 12, Color3.fromRGB(120, 70, 200), 162)
-local takeOff = makeButton("TAKE ALL OFF", 180, Color3.fromRGB(90, 84, 104), 160)
+local fitBest = makeButton("EQUIP BEST", 0, Color3.fromRGB(120, 70, 200))
+local takeOff = makeButton("TAKE ALL OFF", 1, Color3.fromRGB(90, 84, 104))
+
+local function layout()
+	local w = panelWidth()
+	local inner = w - 24
+	panel.Size = UDim2.fromOffset(w, 410)
+	panel.Position = UDim2.new(1, -rightOffset(), 0.52, 0)
+	tabRow.Size = UDim2.fromOffset(inner, 44)
+	for _, b in pairs(tabs) do
+		b.Size = UDim2.fromOffset(math.floor((inner - 12) / 3), 44)
+	end
+	for i = 1, 3 do
+		local row = rows[i]
+		if row then
+			row.frame.Position = UDim2.fromOffset(12, 88 + (i - 1) * 80)
+			row.frame.Size = UDim2.fromOffset(inner, 76)
+		end
+	end
+	status.Position = UDim2.fromOffset(14, 330)
+	status.Size = UDim2.fromOffset(w - 28, 18)
+	local bw = math.floor((inner - 6) / 2)
+	fitBest.Size = UDim2.fromOffset(bw, 44)
+	fitBest.Position = UDim2.fromOffset(12, 354)
+	takeOff.Size = UDim2.fromOffset(bw, 44)
+	takeOff.Position = UDim2.fromOffset(12 + bw + 6, 354)
+end
+layout()
+local camera = workspace.CurrentCamera
+if camera then
+	camera:GetPropertyChangedSignal("ViewportSize"):Connect(layout)
+end
 
 local function rowFor(girl, index)
 	return girl and girl.sockets and girl.sockets[index]
@@ -293,7 +340,7 @@ openEvent.Event:Connect(function(girlId)
 	panel.Visible = true
 	panel.Position = UDim2.new(1, 24, 0.52, 0)
 	TweenService:Create(panel, TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
-		Position = UDim2.new(1, -16, 0.52, 0),
+		Position = UDim2.new(1, -rightOffset(), 0.52, 0),
 	}):Play()
 end)
 

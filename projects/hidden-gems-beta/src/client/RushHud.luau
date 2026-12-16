@@ -20,6 +20,12 @@ gui.ResetOnSpawn = false
 gui.IgnoreGuiInset = false
 gui.Parent = playerGui
 
+local function clampedWidth(cap: number): number
+	local camera = workspace.CurrentCamera
+	local screen = camera and camera.ViewportSize.X or 1280
+	return math.min(cap, math.max(220, screen - 24))
+end
+
 local function corner(parent, radius)
 	local c = Instance.new("UICorner")
 	c.CornerRadius = UDim.new(0, radius)
@@ -38,7 +44,7 @@ end
 local line = Instance.new("Frame")
 line.Name = "RushLine"
 line.Position = UDim2.fromOffset(12, 302)
-line.Size = UDim2.fromOffset(566, 42)
+line.Size = UDim2.fromOffset(clampedWidth(566), 42)
 line.BackgroundColor3 = Color3.fromRGB(46, 32, 14)
 line.BackgroundTransparency = 0.08
 line.Visible = false
@@ -54,6 +60,7 @@ lineText.Font = Enum.Font.GothamBlack
 lineText.TextSize = 20
 lineText.TextXAlignment = Enum.TextXAlignment.Left
 lineText.TextColor3 = CREAM
+lineText.TextTruncate = Enum.TextTruncate.AtEnd
 lineText.Text = ""
 lineText.Parent = line
 
@@ -76,7 +83,7 @@ _ = labelLike
 local carry = Instance.new("Frame")
 carry.Name = "CarryLine"
 carry.Position = UDim2.fromOffset(12, 350)
-carry.Size = UDim2.fromOffset(430, 38)
+carry.Size = UDim2.fromOffset(clampedWidth(430), 38)
 carry.BackgroundColor3 = GOLD
 carry.BackgroundTransparency = 0.05
 carry.Visible = false
@@ -92,8 +99,18 @@ carryText.Font = Enum.Font.GothamBlack
 carryText.TextSize = 18
 carryText.TextXAlignment = Enum.TextXAlignment.Left
 carryText.TextColor3 = INK
+carryText.TextTruncate = Enum.TextTruncate.AtEnd
 carryText.Text = ""
 carryText.Parent = carry
+
+local function layout()
+	line.Size = UDim2.fromOffset(clampedWidth(566), 42)
+	carry.Size = UDim2.fromOffset(clampedWidth(430), 38)
+end
+local camera = workspace.CurrentCamera
+if camera then
+	camera:GetPropertyChangedSignal("ViewportSize"):Connect(layout)
+end
 
 
 RunService.RenderStepped:Connect(function()

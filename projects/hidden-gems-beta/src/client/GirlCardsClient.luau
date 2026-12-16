@@ -532,11 +532,12 @@ end
 -- (crouch/prone/stand), so this client no longer listens for C.
 _G.HG_openCards = togglePage
 
+-- Pass 169: R rotates the party. Q belongs to the world TakePrompt alone.
 UserInputService.InputBegan:Connect(function(input, processed)
-	if processed then
+	if processed or UserInputService:GetFocusedTextBox() ~= nil then
 		return
 	end
-	if input.KeyCode == Enum.KeyCode.Q then
+	if input.KeyCode == Enum.KeyCode.R then
 		if #state.party > 1 then
 			local list = table.clone(state.party)
 			local first = table.remove(list, 1)

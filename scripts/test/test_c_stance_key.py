@@ -33,7 +33,8 @@ class CKeyStanceTest(unittest.TestCase):
         self.assertNotIn("Enum.KeyCode.C", self.cards, "C must be removed from the cards page")
         self.assertIn("local function togglePage(on)", self.cards)
         self.assertIn("_G.HG_openCards = togglePage", self.cards)
-        self.assertIn("Enum.KeyCode.Q", self.cards, "Q party swap stays unchanged")
+        self.assertIn("Enum.KeyCode.R", self.cards, "R party rotation stays unchanged")
+        self.assertNotIn("Enum.KeyCode.Q", self.cards, "Q belongs to the world TakePrompt only")
         bag = strip_comments(BAG.read_text(encoding="utf-8"))
         self.assertIn("_G.HG_openCards", bag, "bag CARDS slot still opens the page")
 

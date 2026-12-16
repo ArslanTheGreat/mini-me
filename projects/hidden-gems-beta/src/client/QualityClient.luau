@@ -138,6 +138,12 @@ end)
 local gui = player:WaitForChild("PlayerGui")
 local ROW = nil
 
+local function panelWidth(): number
+	local camera = workspace.CurrentCamera
+	local screen = camera and camera.ViewportSize.X or 1280
+	return math.min(320, math.max(240, screen - 24))
+end
+
 local function paintRow()
 	if not ROW then
 		return
@@ -160,7 +166,7 @@ local function openSettings()
 	panel.Name = "HG_Settings"
 	panel.AnchorPoint = Vector2.new(0.5, 0.5)
 	panel.Position = UDim2.fromScale(0.5, 0.5)
-	panel.Size = UDim2.fromOffset(320, 132)
+	panel.Size = UDim2.fromOffset(panelWidth(), 132)
 	panel.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
 	panel.Parent = parent
 	local c = Instance.new("UICorner")
@@ -213,6 +219,14 @@ local function openSettings()
 	end)
 	ROW = { root = panel, label = label, value = value }
 	paintRow()
+	local camera = workspace.CurrentCamera
+	if camera then
+		camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+			if ROW and ROW.root then
+				ROW.root.Size = UDim2.fromOffset(panelWidth(), 132)
+			end
+		end)
+	end
 	print("[Quality] row lives in the settings panel: one row, two states, G still switches")
 end
 

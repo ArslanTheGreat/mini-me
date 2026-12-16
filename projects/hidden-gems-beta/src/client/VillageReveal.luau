@@ -34,11 +34,17 @@ gui.ResetOnSpawn = false
 gui.IgnoreGuiInset = true
 gui.Parent = playerGui
 
+local function cardWidth(): number
+	local camera = workspace.CurrentCamera
+	local screen = camera and camera.ViewportSize.X or 1280
+	return math.min(320, math.max(240, screen - 24))
+end
+
 local card = Instance.new("Frame")
 card.Name = "Card"
 card.AnchorPoint = Vector2.new(0.5, 0.5)
 card.Position = UDim2.fromScale(0.5, 0.38)
-card.Size = UDim2.fromOffset(320, 132)
+card.Size = UDim2.fromOffset(cardWidth(), 132)
 card.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
 card.BackgroundTransparency = 1
 card.BorderSizePixel = 0
@@ -107,7 +113,8 @@ grade.BackgroundTransparency = 1
 grade.Position = UDim2.fromOffset(132, 42)
 grade.Size = UDim2.new(1, -146, 0, 20)
 grade.Font = Enum.Font.GothamMedium
-grade.TextSize = 18
+grade.TextSize = 14
+grade.TextTruncate = Enum.TextTruncate.AtEnd
 grade.TextXAlignment = Enum.TextXAlignment.Left
 grade.TextColor3 = Color3.fromRGB(198, 206, 214)
 grade.Text = ""
@@ -139,6 +146,13 @@ running.TextColor3 = Color3.fromRGB(120, 220, 210)
 running.Text = "Cores 0"
 running.TextTransparency = 1
 running.Parent = card
+
+local camera = workspace.CurrentCamera
+if camera then
+	camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+		card.Size = UDim2.fromOffset(cardWidth(), 132)
+	end)
+end
 
 local hiding = false
 local toastToken = 0

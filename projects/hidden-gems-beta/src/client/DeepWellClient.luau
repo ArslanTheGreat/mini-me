@@ -24,6 +24,14 @@ local RANK_COLORS = {
 }
 local PULL_TIME = 3.5
 
+local function viewportW(): number
+	local camera = workspace.CurrentCamera
+	return camera and camera.ViewportSize.X or 1280
+end
+local function fit(cap: number): number
+	return math.min(cap, math.max(280, viewportW() - 24))
+end
+
 local gui = Instance.new("ScreenGui")
 gui.Name = "DeepWellGui"
 gui.ResetOnSpawn = false
@@ -84,7 +92,7 @@ local screen = Instance.new("Frame")
 screen.Name = "Banner"
 screen.AnchorPoint = Vector2.new(0.5, 0.5)
 screen.Position = UDim2.fromScale(0.5, 0.5)
-screen.Size = UDim2.fromOffset(600, 440)
+screen.Size = UDim2.fromOffset(fit(600), 440)
 screen.BackgroundColor3 = Color3.fromRGB(20, 18, 30)
 screen.BackgroundTransparency = 0.04
 screen.Visible = false
@@ -202,6 +210,37 @@ collectionList.TextColor3 = Color3.fromRGB(210, 205, 225)
 collectionList.Text = "Collection: empty"
 collectionList.Parent = screen
 
+local function layoutBanner()
+	local w = fit(600)
+	local inner = w - 40
+	local stacked = w < 580
+	screen.Size = UDim2.fromOffset(w, if stacked then 506 else 452)
+	art.Size = UDim2.fromOffset(w - 28, 132)
+	artTitle.Size = UDim2.new(1, -44, 0, 40)
+	artTitle.TextSize = if stacked then 28 else 34
+	artSub.Size = UDim2.new(1, -44, 0, 20)
+	artSub.TextSize = if stacked then 14 else 18
+	if stacked then
+		pull1.Position = UDim2.fromOffset(20, 268)
+		pull1.Size = UDim2.fromOffset(inner, 56)
+		pull10.Position = UDim2.fromOffset(20, 332)
+		pull10.Size = UDim2.fromOffset(inner, 56)
+		collectionTab.Position = UDim2.fromOffset(20, 398)
+		collectionTab.Size = UDim2.fromOffset(inner, 44)
+		collectionList.Position = UDim2.fromOffset(20, 448)
+		collectionList.Size = UDim2.new(1, -40, 0, 44)
+	else
+		pull1.Position = UDim2.fromOffset(24, 268)
+		pull1.Size = UDim2.fromOffset(264, 62)
+		pull10.Position = UDim2.fromOffset(312, 268)
+		pull10.Size = UDim2.fromOffset(264, 62)
+		collectionTab.Position = UDim2.fromOffset(24, 344)
+		collectionTab.Size = UDim2.fromOffset(200, 44)
+		collectionList.Position = UDim2.fromOffset(24, 392)
+		collectionList.Size = UDim2.new(1, -48, 0, 44)
+	end
+end
+
 -- 3. Reveal card
 local reveal = Instance.new("TextButton")
 reveal.Text = ""
@@ -216,7 +255,7 @@ reveal.Parent = gui
 local card = Instance.new("Frame")
 card.AnchorPoint = Vector2.new(0.5, 0.5)
 card.Position = UDim2.fromScale(0.5, 0.5)
-card.Size = UDim2.fromOffset(380, 470)
+card.Size = UDim2.fromOffset(fit(380), 500)
 card.BackgroundColor3 = Color3.fromRGB(22, 20, 32)
 card.Parent = reveal
 corner(card, 18)
@@ -224,7 +263,7 @@ stroke(card, 4, Color3.fromRGB(255, 255, 255))
 
 local band = Instance.new("Frame")
 band.Position = UDim2.fromOffset(0, 0)
-band.Size = UDim2.fromOffset(380, 86)
+band.Size = UDim2.fromOffset(fit(380), 86)
 band.BackgroundColor3 = Color3.fromRGB(200, 200, 200)
 band.Parent = card
 corner(band, 18)
@@ -234,19 +273,19 @@ rankLabel.Size = UDim2.fromOffset(120, 54)
 local dupLabel = label(band, "DUPLICATE +25 SHARDS", 18, UDim2.fromOffset(20, 56), Enum.Font.GothamBold, Color3.fromRGB(40, 40, 50))
 dupLabel.Size = UDim2.new(1, -40, 0, 20)
 
-local nameLabel = label(card, "Mica Vale", 36, UDim2.fromOffset(20, 104), Enum.Font.GothamBlack, Color3.fromRGB(255, 240, 210))
+local nameLabel = label(card, "Mica Vale", 36, UDim2.fromOffset(20, 98), Enum.Font.GothamBlack, Color3.fromRGB(255, 240, 210))
 nameLabel.Size = UDim2.new(1, -40, 0, 44)
-local roleLabel = label(card, "MINER", 18, UDim2.fromOffset(22, 150), Enum.Font.GothamBold, Color3.fromRGB(190, 180, 220))
+local roleLabel = label(card, "MINER", 18, UDim2.fromOffset(22, 144), Enum.Font.GothamBold, Color3.fromRGB(190, 180, 220))
 roleLabel.Size = UDim2.new(1, -44, 0, 24)
-local lineLabel = label(card, "", 16, UDim2.fromOffset(22, 186), Enum.Font.GothamMedium, Color3.fromRGB(220, 215, 235))
+local lineLabel = label(card, "", 16, UDim2.fromOffset(22, 176), Enum.Font.GothamMedium, Color3.fromRGB(220, 215, 235))
 lineLabel.Size = UDim2.new(1, -44, 0, 80)
 lineLabel.TextWrapped = true
 lineLabel.TextYAlignment = Enum.TextYAlignment.Top
 
 local figure = Instance.new("Frame")
 figure.AnchorPoint = Vector2.new(0.5, 0)
-figure.Position = UDim2.fromScale(0.5, 0.58)
-figure.Size = UDim2.fromOffset(180, 180)
+figure.Position = UDim2.fromScale(0.5, 0.52)
+figure.Size = UDim2.fromOffset(math.min(150, fit(380) - 80), math.min(150, fit(380) - 80))
 figure.BackgroundColor3 = Color3.fromRGB(40, 36, 56)
 figure.Parent = card
 corner(figure, 90)
@@ -270,8 +309,8 @@ corner(figureBody, 8)
 local shownGirl = "miner"
 local gearBtn = Instance.new("TextButton")
 gearBtn.Name = "Gear"
-gearBtn.Position = UDim2.fromOffset(22, 378)
-gearBtn.Size = UDim2.fromOffset(336, 34)
+gearBtn.Position = UDim2.fromOffset(16, 420)
+gearBtn.Size = UDim2.fromOffset(fit(380) - 32, 44)
 gearBtn.BackgroundColor3 = Color3.fromRGB(64, 56, 92)
 gearBtn.Text = "GEAR"
 gearBtn.Font = Enum.Font.GothamBlack
@@ -289,8 +328,23 @@ gearBtn.MouseButton1Click:Connect(function()
 	end
 end)
 
-local skipLabel = label(card, "click to skip", 18, UDim2.new(0, 0, 1, -34), Enum.Font.GothamMedium, Color3.fromRGB(160, 155, 175))
+local skipLabel = label(card, "click to skip", 18, UDim2.new(0, 0, 1, -24), Enum.Font.GothamMedium, Color3.fromRGB(160, 155, 175))
+skipLabel.Size = UDim2.new(1, 0, 0, 18)
 skipLabel.TextXAlignment = Enum.TextXAlignment.Center
+
+local function layoutCard()
+	local w = fit(380)
+	card.Size = UDim2.fromOffset(w, 500)
+	band.Size = UDim2.fromOffset(w, 86)
+	nameLabel.Position = UDim2.fromOffset(20, 98)
+	roleLabel.Position = UDim2.fromOffset(22, 144)
+	lineLabel.Position = UDim2.fromOffset(22, 176)
+	local fig = math.min(150, w - 80)
+	figure.Size = UDim2.fromOffset(fig, fig)
+	figure.Position = UDim2.fromScale(0.5, 0.52)
+	gearBtn.Position = UDim2.fromOffset(16, 420)
+	gearBtn.Size = UDim2.fromOffset(w - 32, 44)
+end
 
 local flash = Instance.new("Frame")
 flash.Size = UDim2.fromScale(1, 1)
@@ -441,7 +495,7 @@ summary.Parent = gui
 local summaryCard = Instance.new("Frame")
 summaryCard.AnchorPoint = Vector2.new(0.5, 0.5)
 summaryCard.Position = UDim2.fromScale(0.5, 0.5)
-summaryCard.Size = UDim2.fromOffset(470, 480)
+summaryCard.Size = UDim2.fromOffset(fit(470), 480)
 summaryCard.BackgroundColor3 = Color3.fromRGB(22, 20, 32)
 summaryCard.Parent = summary
 corner(summaryCard, 18)
@@ -455,7 +509,8 @@ summaryBody.Size = UDim2.new(1, -40, 0, 370)
 summaryBody.TextYAlignment = Enum.TextYAlignment.Top
 summaryBody.TextWrapped = true
 
-local summaryFoot = label(summaryCard, "click to close", 18, UDim2.new(0, 0, 1, -30), Enum.Font.GothamMedium, Color3.fromRGB(160, 155, 175))
+local summaryFoot = label(summaryCard, "click to close", 18, UDim2.new(0, 0, 1, -26), Enum.Font.GothamMedium, Color3.fromRGB(160, 155, 175))
+summaryFoot.Size = UDim2.new(1, 0, 0, 18)
 summaryFoot.TextXAlignment = Enum.TextXAlignment.Center
 
 pull10.MouseButton1Click:Connect(function()
@@ -502,6 +557,7 @@ end)
 
 
 -- The well calls out when the balance first covers a pull.
+local readyToast = nil
 local readyFolder = game:GetService("ReplicatedStorage"):WaitForChild("DeepWellRemotes", 20)
 if readyFolder then
 	local readyEvent = readyFolder:WaitForChild("Ready", 20)
@@ -509,15 +565,18 @@ if readyFolder then
 	toast.Name = "Ready"
 	toast.AnchorPoint = Vector2.new(0.5, 0)
 	toast.Position = UDim2.new(0.5, 0, 0, 134)
-	toast.Size = UDim2.fromOffset(560, 44)
+	toast.Size = UDim2.fromOffset(fit(560), 56)
 	toast.BackgroundColor3 = Color3.fromRGB(28, 20, 46)
 	toast.BackgroundTransparency = 0.08
 	toast.Font = Enum.Font.GothamBlack
-	toast.TextSize = 20
+	toast.TextSize = 16
+	toast.TextWrapped = true
+	toast.TextYAlignment = Enum.TextYAlignment.Center
 	toast.TextColor3 = Color3.fromRGB(255, 240, 210)
 	toast.Text = "THE DEEP WELL IS READY"
 	toast.Visible = false
 	toast.Parent = gui
+	readyToast = toast
 	corner(toast, 12)
 	stroke(toast, 3, Color3.fromRGB(176, 132, 242))
 	if readyEvent then
@@ -535,6 +594,20 @@ if readyFolder then
 			end)
 		end)
 	end
+end
+
+local function layoutAll()
+	layoutBanner()
+	layoutCard()
+	summaryCard.Size = UDim2.fromOffset(fit(470), 480)
+	if readyToast then
+		readyToast.Size = UDim2.fromOffset(fit(560), 56)
+	end
+end
+layoutAll()
+local camera = workspace.CurrentCamera
+if camera then
+	camera:GetPropertyChangedSignal("ViewportSize"):Connect(layoutAll)
 end
 
 return "DeepWellClient ready"
