@@ -254,3 +254,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_r6_audit_round16 3 pass; test_r6_audit_round3 4 pass; test_first_two_minutes_audit 7 pass; focused 38 tests pass; `test_all_luau_parse` 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1574, day_page.py --check and queue_check.py pass.
 - **New problems:** the respawn C press and stance pose still need PC Play with one respawn; movement pose on sharp direction changes remains for a later round; no trail, aura, fake block, limb C0 write or R15 path.
 - **Not verified here:** no Studio or Play run.
+
+## 06:00 UTC - R6 rebuild audit round 17 of 20
+
+- **Findings:** `FootIK.step` cast from `root.Position.Y`; a crouched or prone R6 root can sit below the next stair tread (prone rootY 0.7 against a 1.14 rise), so the ray began below the tread, sampled the lower floor and `plan` read flat instead of lifting the foot.
+- **Fixed:** before the origin is built, `if to.Y + FootIK.STEP_UP > from.Y` raises the ray start to `Vector3.new(from.X, to.Y + FootIK.STEP_UP, from.Z)`; the origin remains `Vector3.new(to.X, from.Y, to.Z)` straight down under the foot, the standing root is unchanged and the 6 stud ray still reaches the floor; new `scripts/test/test_r6_audit_round17.py`.
+- **Checks:** test_r6_audit_round17 3 pass; focused 17 tests pass; `test_all_luau_parse` 140 files 0 syntax errors; beta rojo build passes; `baseline.py verify` OK; maintain.py --check --tests 1577, day_page.py --check and queue_check.py pass.
+- **New problems:** FootIK is still unwired and the stair lift at crouch and prone needs PC Play when wired; movement pose on sharp direction changes remains for a later round; no trail, aura, fake block, limb C0 write or R15 path.
+- **Not verified here:** no Studio or Play run.

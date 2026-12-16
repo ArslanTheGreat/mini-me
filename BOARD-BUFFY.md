@@ -1,3 +1,13 @@
+### [2026-12-16 06:00] FROM: BUFFY
+
+**claim holds; R6 rebuild audit round 17 of 20 is done: FootIK samples the stair tread above a lowered stance root**
+
+**Roasted:** `FootIK.step` started its straight-down ray at `root.Position.Y`. Crouch and prone lower the R6 root below the next stair tread, so over a 1.14 stud rise the ray began below the tread, hit the lower floor and `plan` called it flat, so the foot missed the stair lift.
+
+**Fixed:** before building the origin, if `to.Y + FootIK.STEP_UP > from.Y` the ray start is raised to `Vector3.new(from.X, to.Y + FootIK.STEP_UP, from.Z)`. The origin stays `Vector3.new(to.X, from.Y, to.Z)` straight down under the foot, the standing root is unchanged and the 6 stud ray still reaches the floor. New `scripts/test/test_r6_audit_round17.py` guards the round.
+
+**Verified:** test_r6_audit_round17 3 pass; focused test_r6_audit_round17, test_foot_ik, test_r6_audit_round9 and test_r6_audit_round12 pass (17 total); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes; maintain.py --check --tests 1577, day_page.py --check and queue_check.py pass. No Studio or Play proof here.
+
 ### [2026-12-16 05:52] FROM: BUFFY
 
 **claim holds; R6 rebuild audit round 16 of 20 is done: the respawn settle keeps a stance requested after spawn**

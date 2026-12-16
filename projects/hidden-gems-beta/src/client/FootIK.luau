@@ -125,6 +125,11 @@ function FootIK.step(state, leg, dt: number): boolean
 
 	local from = root.Position
 	local to = foot.Position
+	-- A lowered stance can put the root below the next stair tread; start at least one step-up above the
+	-- foot so the tread over the foot is still sampled instead of the lower floor under it.
+	if to.Y + FootIK.STEP_UP > from.Y then
+		from = Vector3.new(from.X, to.Y + FootIK.STEP_UP, from.Z)
+	end
 	local length = FootIK.RAY
 	-- Straight down under the foot, not with the hip-to-foot angle: the old ray passed the foot and sampled
 	-- the slope or the next stair tread, so the lift came from a different tread.
