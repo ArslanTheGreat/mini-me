@@ -73,6 +73,8 @@ Spec only. No game code. Phone-first: every move works with one thumb at a time.
 - **R6 rebuild audit round 8 (04:48 UTC, `f52a938`):** `StancePoseRunner.applyPose` pins `Neck.C0` with `pivotRotate` and sets `Neck.Transform = CFrame.identity` on every stance, including prone with `neckPitch` 0; stand restores the base. No R6 acceptance row is passed here.
 - **R6 rebuild audit round 9 (04:56 UTC, `ae6dc65`):** `FootIK.step` casts from the foot's X/Z at hip height straight down `Vector3.new(0, -1, 0) * FootIK.RAY`; `FootIK` stays unwired. No R6 acceptance row is passed here.
 - **R6 rebuild audit round 10 (05:04 UTC, `58a4cea`):** `Pickaxe.build` publishes `record.gap` and `Pickaxe.cooldown` reads the tier record; `PhysicalMining.TOOL` covers all eight `Config.economy.toolSwingGap` rows and `MineLifeClient` clamps to `PickaxeTiers.MAX_TIER`; contact stays frame 7 through the R6 C0 writer. No R6 acceptance row is passed here.
+- **R6 rebuild audit round 11 (05:12 UTC, `c0b5389`):** `Pickaxe` fallback head welds at the far -X end of the shaft away from the R6 fist at +X, matching the placed mesh. No R6 acceptance row is passed here.
+- **R6 rebuild audit round 12 (05:20 UTC, `549f006`):** `FootIK` latches a planted foot on flat ground while weight > 0 and never plants while airborne or in a non-grounded state; `FootIK` stays unwired. No R6 acceptance row is passed here.
 - **Respawn/re-equip guard and one-click combo (03:29 UTC):** `PickaxeJuiceClient` and
   `MineLifeClient` have no trail or aura builder in any respawn or tool re-bind path;
   `test_pickaxe_juice` fails if one returns. One click starts strike 1 and `PickaxeClip`
