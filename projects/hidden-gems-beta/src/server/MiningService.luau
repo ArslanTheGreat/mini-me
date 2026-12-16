@@ -235,37 +235,6 @@ local function onPrompt(player, model, quiet)
 	setSpent(model, true)
 end
 
-local started = false
-
-function MiningService.start()
-	if started then return end
-	started = true
-	-- Nodes adopts the folder the mine already fills; it returns the children first, the count second.
-	local _, count = Nodes.build()
-	holder = workspace:FindFirstChild('BETA_Nodes')
-	if holder then
-		for _, model in ipairs(holder:GetChildren()) do
-			local prompt = model:FindFirstChildWhichIsA('ProximityPrompt')
-			if prompt and not prompt:GetAttribute('HG_MinePrompt') then
-				prompt:SetAttribute('HG_MinePrompt', true)
-				prompt.Triggered:Connect(function(player)
-					onPrompt(player, model)
-				end)
-			end
-		end
-	end
-	task.spawn(function()
-		while true do
-			task.wait(1)
-			MiningService.regrow()
-		end
-	end)
-	print('[BETA] mining ready and regrowing, nodes = ' .. tostring(count))
-end
-
--- Pass 5 round 6: every seam in the place can break and regrow, not only direct children of
--- workspace.BETA_Nodes. The old loop skipped the mine's VillageCavern/Tier_* outcrops and W02/W03
--- map folders, so a seam outside BETA_Nodes stayed spent forever.
 local function seamModels()
 	local seen, out = {}, {}
 	local okSeams, Seams = pcall(function()
@@ -294,6 +263,39 @@ local function seamModels()
 	return out
 end
 
+local started = false
+
+function MiningService.start()
+	if started then return end
+	started = true
+	-- Nodes adopts the folder the mine already fills; it returns the children first, the count second.
+	local _, count = Nodes.build()
+	holder = workspace:FindFirstChild('BETA_Nodes')
+	-- Pass 6 round 2: wire every seam model from Seams.all plus the BETA_Nodes fallback, not only direct
+	-- BETA_Nodes children. The HG_MinePrompt attribute is the duplicate guard.
+	local wired = 0
+	for _, model in ipairs(seamModels()) do
+		local prompt = model:FindFirstChildWhichIsA('ProximityPrompt')
+		if prompt and not prompt:GetAttribute('HG_MinePrompt') then
+			prompt:SetAttribute('HG_MinePrompt', true)
+			prompt.Triggered:Connect(function(player)
+				onPrompt(player, model)
+			end)
+			wired += 1
+		end
+	end
+	task.spawn(function()
+		while true do
+			task.wait(1)
+			MiningService.regrow()
+		end
+	end)
+	print('[BETA] mining ready and regrowing, nodes = ' .. tostring(count) .. ', prompts = ' .. tostring(wired))
+end
+
+-- Pass 5 round 6: every seam in the place can break and regrow, not only direct children of
+-- workspace.BETA_Nodes. The old loop skipped the mine's VillageCavern/Tier_* outcrops and W02/W03
+-- map folders, so a seam outside BETA_Nodes stayed spent forever.
 function MiningService.regrow()
 	if not holder or not holder.Parent then
 		holder = workspace:FindFirstChild('BETA_Nodes')

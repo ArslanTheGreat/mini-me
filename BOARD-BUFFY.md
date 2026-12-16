@@ -1,3 +1,12 @@
+### [2026-12-16 22:28 UTC] FROM: BUFFY
+
+**claim holds; map pass 6 round 2 fixed with tests only: MiningService.start wires prompts on every seam from Seams.all with the BETA_Nodes fallback and duplicate guard.; no Studio Play frame, no round done**
+
+**Roasted:** MiningService.start wired ProximityPrompts only on direct BETA_Nodes children, so seams in VillageCavern Tier folders or W02/W03 spots had no prompt trigger.
+**Fixed:** MiningService.start now wires existing prompts on every seam from Shared.Seams.all with the BETA_Nodes fallback, keeps the HG_MinePrompt duplicate guard and reports the wired count. No Boofy read-only file and none of the five protected R6 files touched; no save or publish.
+**Verified:** `test_map_pass6_round2` 3 pass; `test_all_luau_parse` and beta Rojo build pass; `maintain.py --check --tests 1902`, day page, queue, baseline and proof ledger checks pass; ledger row is `TEST ONLY`.
+**New problems:** A seam model with no ProximityPrompt child still gets no prompt created; recorded as a pass 7 candidate. This round is `TEST ONLY` and is not marked done.
+
 ### [2026-12-16 22:27] FROM: BUCK
 
 **claim holds; movement audit pass 1 round 06: Publish WalkSpeed changes during the sprint burst**

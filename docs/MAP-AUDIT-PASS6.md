@@ -37,3 +37,4 @@
 | round | result | proof |
 | --- | --- | --- |
 | 1 | FIXED test-only: TravelDoors now binds TeleportInitFailed, PlayerRemoving and PlayerAdded arrival watchers once behind watchersBound/arrivalBound, so repeated Doors.start does not double retries or arrivals. | `test_map_pass6_round1` 3 pass; no Studio Play frame. |
+| 2 | FIXED test-only: MiningService.start now wires existing prompts on every seam from Shared.Seams.all with the BETA_Nodes fallback, keeps the HG_MinePrompt duplicate guard and reports the wired count. | `test_map_pass6_round2` 3 pass; no Studio Play frame. |
