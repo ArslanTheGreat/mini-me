@@ -1,7 +1,8 @@
 # MAP-AUDIT-20 pass 4 plan (2026-12-16)
 
-**Status: PLAN ONLY. No round is started or done.** Pass 4 waits until the 20-round movement
-cycle on the R6 rig ends. All rounds below are `PLANNED`; none has a fix, a test or a commit yet.
+**Status: PARTLY STARTED; NO ROUND IS DONE.** Round 3 is fixed with tests only and waits on its
+Studio Play frame; rounds 1, 2 and 4 were skipped for now because they touch Boofy's read-only HUD
+files or need his FieldBag and Shop UI; all other rounds are `PLANNED`.
 No game code and none of Boofy's 13 read-only files (`HudLayout`, `HudButtons`, `HudClient`,
 `VillageSnipeHud`, `Shop`, `Outfitters`, `FieldBag`, `HudNotices`, `BagClient`, `Config`,
 `GuidanceHud`, `WalletHud`, `Boot`) will be edited by this side. Read-only files listed below are
@@ -37,7 +38,7 @@ needs that mark.
 
 ## Pass 4 rules
 
-- Plan only: rounds 1 to 20 are all `PLANNED`; no round is started or done in this turn.
+- Status: no round is done; a fixed round stays test-only until the Studio Play proof named for it lands.
 - One fault per round; no vague map-wide item.
 - Start after the movement cycle on the R6 rig ends (queue NEXT item 1). If any round's source
   fault is gone by then, mark that round `NEEDS PLAY` and let the PC chat fill it with a real

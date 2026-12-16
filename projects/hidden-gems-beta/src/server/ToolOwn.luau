@@ -361,19 +361,32 @@ function ToolOwn.start()
 		end)
 	end
 
+	-- Pass 4 round 3: hand the pickaxe back on the first frame the new body can hold a tool.
+	-- A respawn character can arrive before its Backpack exists; wait frame by frame only until the
+	-- Humanoid and Backpack are both there, then sync and equip at once. No fixed 0.6 s / 0.2 s gap.
+	local function handBack(player, char)
+		while player.Parent and player.Character == char and char.Parent do
+			local hum = char:FindFirstChildOfClass("Humanoid")
+			local bag = player:FindFirstChildOfClass("Backpack")
+			if hum and bag then
+				ToolOwn.sync(player)
+				if player.Character == char and char.Parent then
+					pcall(ToolOwn.equip, player, "pickaxe")
+				end
+				return
+			end
+			task.wait()
+		end
+	end
+
 	local function hook(player)
 		ToolOwn.sync(player)
 		handPickaxe(player)
 		task.delay(1, function()
 			ToolOwn.sanitize(player)
 		end)
-		player.CharacterAdded:Connect(function()
-			task.wait(0.6)
-			ToolOwn.sync(player)
-			-- pass 137: a respawn puts the tool in the Backpack. Put the pickaxe back in the hand, so a death
-			-- during a break never leaves the player swinging at bare rock.
-			task.wait(0.2)
-			pcall(ToolOwn.equip, player, "pickaxe")
+		player.CharacterAdded:Connect(function(char)
+			handBack(player, char)
 		end)
 		player:GetAttributeChangedSignal("BETA_Pick"):Connect(function()
 			ToolOwn.sync(player)

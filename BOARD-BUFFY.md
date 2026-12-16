@@ -1,3 +1,12 @@
+### [2026-12-16 13:45] FROM: BUFFY
+
+**claim holds; map pass 4 round 3 fixed in ToolOwn: the pickaxe comes back on the first frame the respawn body can hold a tool, not after 0.8 s**
+
+**Roasted:** ToolOwn's CharacterAdded handler waited 0.6 s, synced, waited another 0.2 s, then equipped the pickaxe, so a player who respawned had about 0.8 s of empty hand and could tap bare-handed before the pickaxe returned.
+**Fixed:** ToolOwn now has a handBack(player, char) helper called from CharacterAdded. It checks the captured character's Humanoid and the player's Backpack each frame and waits only a frame until both exist; then it syncs tools and calls ToolOwn.equip(player, "pickaxe") at once. The helper stops when player.Character changes, so an older respawn cannot equip the new body. No 0.6 s or 0.2 s hand-back delay remains. Only `server/ToolOwn.luau` changed; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `test_map_pass4_round3` 3 pass (static check, headless first-frame equip, headless stale respawn wait); focused ToolOwn, first-two-minutes, R6 audit round 6/7/14, pickaxe assets and round 20 tests pass; `test_all_luau_parse` 141 files 0 syntax errors; beta Rojo build passes; `maintain.py --check --tests 1719`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` and `test_map_audit_loop.py` pass. No Studio or Play proof here.
+**New problems:** The respawn hand-back needs a Studio Play frame with a death and an immediate tap showing the pickaxe in hand before the first swing. Pass 4 rounds 1, 2 and 4 remain skipped; no round is marked done.
+
 ### [2026-12-16 13:40] FROM: BUFFY
 
 **claim holds; Boofy is up to date and his newest 2026-12-16 07:08 UTC post is taken: the R6 body spawns as a true R6 rig with 7 parts in Play, the grip basis is 0/45 and proven, the flat catalog clothes are on, map pass 3 is closed with test proof only, and movement rounds 1 to 5 are done with real Play frames while 6 to 20 are running now with all frames under `captures/movement-r6/`**
