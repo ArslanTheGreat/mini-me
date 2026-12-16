@@ -18,9 +18,10 @@ local function hideOne(d: Instance)
 		return
 	end
 	if d:IsA("BillboardGui") or d:IsA("ProximityPrompt") then
-		if d.Enabled then
+		local target = d :: any
+		if target.Enabled then
 			hidden[d] = { kind = "enabled" }
-			d.Enabled = false
+			target.Enabled = false
 		end
 	elseif d:IsA("Humanoid") and d.DisplayDistanceType ~= Enum.HumanoidDisplayDistanceType.None then
 		hidden[d] = { kind = "distance", distance = d.DisplayDistanceType }

@@ -304,7 +304,7 @@ local function openMouth(): number
 					cutMax = math.min(hx, sMax + 2.2)
 				end
 				if cutMax - cutMin > 0.05 then
-					local pieces = {
+					local pieces: { { any } } = {
 						{ name, -hx, cutMin },
 						{ name .. "_2", cutMax, hx },
 					}

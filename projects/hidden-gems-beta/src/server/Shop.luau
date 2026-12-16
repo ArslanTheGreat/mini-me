@@ -225,12 +225,12 @@ Shop.ITEMS = ITEMS
 
 -- The live SHOP panel is FieldBag (Gear tab); its state and buy calls come from Outfitters.
 local Outfitters = require(script.Parent.Parent:WaitForChild("Outfitters"))
-local Wallet = require(script.Parent:WaitForChild("Wallet"))
+local WalletMod = require(script.Parent:WaitForChild("Wallet"))
 function Shop.state(player)
 	local data = Outfitters.state(player)
 	if type(data) == "table" then
-		local shards = Wallet.balance(player, "shards")
-		local glimmer = Wallet.balance(player, "glimmer")
+		local shards = WalletMod.balance(player, "shards")
+		local glimmer = WalletMod.balance(player, "glimmer")
 		local pick = tonumber(data.pick) or 1
 		for _, item in ipairs(data.items or {}) do
 			local owned = data.owned and data.owned[item.id] == true

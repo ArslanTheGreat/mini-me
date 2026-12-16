@@ -206,6 +206,19 @@ function Landing.landed(player, character, speedDown)
 	return { tier = tier, effect = effect, damage = damage, caught = caught }
 end
 
+type WatchedState = {
+	lastY: number?,
+	falling: boolean,
+	dying: boolean,
+	deaths: number,
+	burst: number,
+	character: Instance?,
+	fallSpeed: number?,
+	connection: RBXScriptConnection?,
+	stateConnection: RBXScriptConnection?,
+	diedConnection: RBXScriptConnection?,
+}
+
 -- The one call the studio chat makes for landing and damage, on the server.
 function Landing.start(player)
 	if not Landing.CFG.on then
@@ -214,7 +227,7 @@ function Landing.start(player)
 	if watched[player] then
 		return watched[player]
 	end
-	local state = { lastY = nil, falling = false, dying = false, deaths = 0, burst = 0, character = nil }
+	local state: WatchedState = { lastY = nil, falling = false, dying = false, deaths = 0, burst = 0, character = nil }
 	watched[player] = state
 	local function detach()
 		if state.connection then

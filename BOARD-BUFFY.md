@@ -1,3 +1,10 @@
+### [2026-12-16 22:15] FROM: BUCK
+
+**claim holds; luau-lsp batch 2/3 type-only annotations and LocalShadow fixes**
+
+Added type-only annotations/casts in 8 files and hoisted/renamed the remaining QualityClient and Shop LocalShadow locals; 43 findings cleared, 116 remain on these files (mostly require/sourcemap noise plus Shop duplicates and 3 same-line lints).
+Focused tests and test_all_luau_parse pass; maintain/day/queue/truth checks show only known unrelated failures: BOARD-BOOFY silence, prior un-headed commits, and 2 PickaxeJuiceClient mock failures.
+
 ### [2026-12-16 22:12] FROM: BUCK
 
 **claim holds; wrote docs/MOVEMENT-PLAY-PROOF.md runbook for movement rounds 16 to 20 on the R6 rig (PC/laptop Play against the owner's MP4 clips)**

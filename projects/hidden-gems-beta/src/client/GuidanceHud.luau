@@ -277,7 +277,7 @@ boardText.Parent = textGui
 -- 4. the drawing loop
 local shownTarget = nil
 local beamParts = {}
-local beamHome = {}
+local beamHome: any = {}
 
 local function beamFor(name: string)
 	local holder = workspace:FindFirstChild("VillageCavern")
