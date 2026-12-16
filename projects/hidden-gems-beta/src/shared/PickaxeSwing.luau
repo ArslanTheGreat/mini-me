@@ -184,7 +184,11 @@ end
 
 -- Bind on equip: keep the joint's own pose as the base every swing returns to.
 function PickaxeSwing.attach(tool, character)
-	if not character or not tool or not tool:IsA("Tool") then
+	if not character or not tool or not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then
+		return nil
+	end
+	local handle = tool:FindFirstChild("Handle")
+	if not handle or not handle:IsA("BasePart") then
 		return nil
 	end
 	local joint = r6JointOf(character, PickaxeClip.R6_SHOULDER)

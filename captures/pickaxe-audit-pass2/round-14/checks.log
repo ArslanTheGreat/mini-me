@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 2 ROUND 14
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass2_round14.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round14  # before fix
+F
+======================================================================
+FAIL: test_attach_validates_pickaxe_tool_and_handle (scripts.test.test_pickaxe_pass2_round14.PickaxePass2Round14Test.test_attach_validates_pickaxe_tool_and_handle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass2_round14.py", line 14, in test_attach_validates_pickaxe_tool_and_handle
+    self.assertIn('tool:GetAttribute("ToolId") ~= "pickaxe"', fn)
+AssertionError: 'tool:GetAttribute("ToolId") ~= "pickaxe"' not found in 'function PickaxeSwing.attach(tool, character)\n\tif not character or not tool or not tool:IsA("Tool") then\n\t\treturn nil\n\tend\n\tlocal joint = r6JointOf(character, PickaxeClip.R6_SHOULDER)\n\tif joint and anchors[character] == nil then\n\t\tanchors[character] = joint.C0\n\tend\n\treturn joint\nend\n\n-- Pass 161: an unequip in the middle of a swing used to leave the IK control on the Humanoid: the arm stayed\n-- where the target was and the pick was held in a pose that never ended. Detach now releases everything.\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass2_round14 scripts.test.test_pickaxe_assets scripts.test.test_pickaxe_combo  # after fix
+...............................................
+----------------------------------------------------------------------
+Ran 47 tests in 0.036s
+
+OK
+EXIT=0
