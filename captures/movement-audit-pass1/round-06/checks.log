@@ -1,0 +1,39 @@
+MOVEMENT AUDIT PASS 1 ROUND 06
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_movement_pass1_round06.py
+
+$ python3 -m unittest scripts.test.test_movement_pass1_round06  # before fix
+=== round 06 ===
+F
+======================================================================
+FAIL: test_walk_speed_attribute_refreshes_during_burst (scripts.test.test_movement_pass1_round06.MovementPass1Round06Test.test_walk_speed_attribute_refreshes_during_burst)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/bd087a8ff48edc6cd38c9be2/scripts/test/test_movement_pass1_round06.py", line 21, in test_walk_speed_attribute_refreshes_during_burst
+    self.assertIn("local lastWalkSpeed = nil", code)
+AssertionError: 'local lastWalkSpeed = nil' not found in '\n\n\n\n\n\n\n\n\n\nlocal Players = game:GetService("Players")\nlocal ReplicatedStorage = game:GetService("ReplicatedStorage")\nlocal RunService = game:GetService("RunService")\n\nlocal player = Players.LocalPlayer\nplayer:SetAttribute("HG_MoveStarted", os.clock())\nprint("[Move] start")\nplayer:SetAttribute("HG_MoveStage", 1)\nlocal Set = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("LocomotionSet"))\nlocal Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))\n\n\nlocal _MovePoseRunner = require(script.Parent:WaitForChild("MovePoseRunner"))\n\nlocal _MoveFeel = require(script.Parent:WaitForChild("MoveFeel"))\nplayer:SetAttribute("HG_MoveStage", 2)\n\nlocal Locomotion = {}\n\nlocal FADE = 0.12\nlocal MOVE_SPEED = 1.5 \nlocal humanoid = nil\nlocal root = nil\nlocal wanted = "idle"\nlocal current = "idle"\n\nlocal function report()\n\tif not humanoid then\n\t\treturn\n\tend\n\tplayer:SetAttribute("HG_MoveState", current)\n\tplayer:SetAttribute("HG_MoveWanted", wanted)\n\tplayer:SetAttribute("HG_MoveWalkSpeed", humanoid.WalkSpeed)\n\tplayer:SetAttribute("HG_MoveJump", humanoid.UseJumpPower and humanoid.JumpPower or humanoid.JumpHeight)\nend\n\nlocal function build(char): boolean\n\thumanoid = char:FindFirstChildOfClass("Humanoid")\n\troot = char:FindFirstChild("HumanoidRootPart")\n\tif not humanoid or not root then\n\t\treturn false\n\tend\n\t\n\t\n\t\n\tlocal _tracks = {}\n\tcurrent = nil\n\tlocal _cycles = { walk = 0, run = 0 }\n\t\n\t\n\tlocal loaded = 0\n\tplayer:SetAttribute("HG_MoveClips", loaded)\n\tprint(string.format("[Move] state ready for %s; MovePoseRunner owns %d clips, walk %d, sprint %d", Set.NAME,\n\t\t#Set.ORDER, Config.walkSpeed or 18, Config.sprintSpeed or 26))\n\treturn true\nend\n\nlocal function _play(name: string)\n\t\n\tplayer:SetAttribute("HG_MoveWanted", name)\n\tcurrent = name\n\treport()\n\treturn true\nend\n\nlocal function pick(): string\n\tif not humanoid then\n\t\treturn "idle"\n\tend\n\tlocal state = humanoid:GetState()\n\tif state == Enum.HumanoidStateType.Dead then\n\t\treturn "idle"\n\tend\n\tif state == Enum.HumanoidStateType.Jumping then\n\t\treturn "jump"\n\tend\n\tif state == Enum.HumanoidStateType.Freefall then\n\t\treturn "fall"\n\tend\n\tif humanoid.MoveDirection.Magnitude > 0.1 or root.AssemblyLinearVelocity.Magnitude > MOVE_SPEED then\n\t\tlocal sprint = player:GetAttribute("HG_Sprint") == true\n\t\t\tor humanoid.WalkSpeed >= ((Config.sprintSpeed or 26) - 1)\n\t\treturn sprint and "run" or "walk"\n\tend\n\treturn "idle"\nend\n\nlocal function watch(char)\n\tplayer:SetAttribute("HG_MoveStage", 3)\n\tchar:WaitForChild("Humanoid", 15)\n\tchar:WaitForChild("HumanoidRootPart", 15)\n\tplayer:SetAttribute("HG_MoveStage", 4)\n\tlocal ready = false\n\tfor attempt = 1, 5 do\n\t\tready = build(char)\n\t\tif ready then\n\t\t\tbreak\n\t\tend\n\t\tplayer:SetAttribute("HG_MoveStage", 4 + attempt)\n\t\ttask.wait(0.5)\n\tend\n\tprint("[Move] watching " .. char.Name .. (if ready then "" else " with no clips yet"))\nend\n\nlocal function runWatch(char)\n\tlocal ok, err = pcall(watch, char)\n\tif not ok then\n\t\tplayer:SetAttribute("HG_MoveErr", tostring(err))\n\t\tprint("[Move] failed: " .. tostring(err))\n\tend\nend\n\nif player.Character then\n\trunWatch(player.Character)\nend\nplayer.CharacterAdded:Connect(function(char)\n\ttask.wait(0.3)\n\trunWatch(char)\nend)\n\n\nRunService.Heartbeat:Connect(function()\n\tif not humanoid or not humanoid.Parent or not root or not root.Parent then\n\t\treturn\n\tend\n\twanted = pick()\n\tif wanted ~= current then\n\t\tcurrent = wanted\n\t\treport()\n\tend\nend)\n\nLocomotion.state = function()\n\treturn current\nend\nLocomotion.wanted = function()\n\treturn wanted\nend\nLocomotion.FADE = FADE\n\nreturn Locomotion'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_movement_pass1_round06  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
+
+$ focused movement tests  # after fix
+..................................................s.....s.............s...............................................
+----------------------------------------------------------------------
+Ran 118 tests in 0.687s
+
+OK (skipped=3)
+
+$ python3 scripts/baseline.py verify
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md

@@ -1,5 +1,12 @@
 ### [2026-12-16 22:27] FROM: BUCK
 
+**claim holds; movement audit pass 1 round 06: Publish WalkSpeed changes during the sprint burst**
+
+Fixed: Locomotion tracks lastWalkSpeed, report writes it, and the Heartbeat calls report again whenever humanoid.WalkSpeed differs.
+Verified: test_movement_pass1_round06 pass, focused movement tests pass, baseline OK, maintain/day/queue/truth/proof-ledger checks pass; proof captures/movement-audit-pass1/round-06/; TEST ONLY, no Studio Play claim.
+
+### [2026-12-16 22:27] FROM: BUCK
+
 **claim holds; movement audit pass 1 round 05: Clear cached tracks on detach**
 
 Fixed: Added MovePoseRunner.clearTracks to kill every cached track and drop TRACKS[character], and detach calls it before returning true.

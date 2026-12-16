@@ -700,7 +700,7 @@
     },
     {
       "title": "Movement audit pass 1: repo-side R6 movement fixes (TEST ONLY)",
-      "detail": "TEST ONLY, no Studio Play claim; Studio is owned by the map audit chat. Round 01 (Play clips at LocomotionSet.RATE): playClips now calls wanted:Play(0, 1, LocomotionSet.RATE[state] or 1) so each state uses its declared playback rate. Test-only proof, no Studio Play claim. Round 02 (No permanent lean at rest and ease out on release): leanSpeed now targets 0 when trueSpeed is at or below the 0.6 quiet speed, and outLean eases toward the moving lean with MovePose.easePose so it comes back to 0 over the leave time. Test-only proof, no Studio Play claim. Round 03 (Guard zero-flat Unit in move fallback): The fallback uses flat.Unit only when flat.Magnitude is greater than 0.001 and otherwise uses Vector3.zero. Test-only proof, no Studio Play claim. Round 04 (Clear speed and lean on teleport): The teleported line now clears speedRaw, stateSpeed, leanDeg, state.leanSpeed and state.outLean together with raw. Test-only proof, no Studio Play claim. Round 05 (Clear cached tracks on detach): Added MovePoseRunner.clearTracks to kill every cached track and drop TRACKS[character], and detach calls it before returning true. Test-only proof, no Studio Play claim."
+      "detail": "TEST ONLY, no Studio Play claim; Studio is owned by the map audit chat. Round 01 (Play clips at LocomotionSet.RATE): playClips now calls wanted:Play(0, 1, LocomotionSet.RATE[state] or 1) so each state uses its declared playback rate. Test-only proof, no Studio Play claim. Round 02 (No permanent lean at rest and ease out on release): leanSpeed now targets 0 when trueSpeed is at or below the 0.6 quiet speed, and outLean eases toward the moving lean with MovePose.easePose so it comes back to 0 over the leave time. Test-only proof, no Studio Play claim. Round 03 (Guard zero-flat Unit in move fallback): The fallback uses flat.Unit only when flat.Magnitude is greater than 0.001 and otherwise uses Vector3.zero. Test-only proof, no Studio Play claim. Round 04 (Clear speed and lean on teleport): The teleported line now clears speedRaw, stateSpeed, leanDeg, state.leanSpeed and state.outLean together with raw. Test-only proof, no Studio Play claim. Round 05 (Clear cached tracks on detach): Added MovePoseRunner.clearTracks to kill every cached track and drop TRACKS[character], and detach calls it before returning true. Test-only proof, no Studio Play claim. Round 06 (Publish WalkSpeed changes during the sprint burst): Locomotion tracks lastWalkSpeed, report writes it, and the Heartbeat calls report again whenever humanoid.WalkSpeed differs. Test-only proof, no Studio Play claim."
     }
   ],
   "nature": [
@@ -789,7 +789,7 @@
     "Rojo built the place to build/Hidden Gems.rbxlx with the archipelago builder, Future lighting and the seven-vehicle bay.",
     "The v57 static contract and headless spec cover seven disconnected 860-stud islands, the 3,980-stud ocean, an 860-stud Skyreach at Y 330, six vehicles including the level-1 ferry, open-water water/sub spawns, every passenger prompt, walkable beaches, headlands, skerries, the lowered lake, the reef boardwalk/dome and the single warm presentation owner. The headless spec also proves the meadow gate, camp and cairn mapped points land on the built coordinates now that content and landmarks share one scale, and that every island exposes a layout-owned landmark clearance for scatter.",
     "ArchipelagoLayout.validate() rejects overlapping islands, a channel under 120 studs, a dock that overreaches its island, an ocean surface at or above the land and a sky island below Y 250; the headless spec runs the same plan.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 1898 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 1899 Python tests mirrored.",
     "Mythical sighting probe: the new module attached to the existing LivingWorld Aurora at Frost Ridge; the still shows the beam and the stag; the module does not build a second body. The build, strict analyze and 526 tests pass.",
     "Brain: python3 scripts/research_brain.py writes state, report and history; --check passes. MuseSpotlight spec pins the daily rule. The spotlight Muse earns 2 bond points per vein; the HUD shows +2 BOND.",
     "Feel: Sky Manta climb 602; hit sparks at the hit point; saturation 0.20; the Snipe map read is a six-zone valley, not an archipelago.",
@@ -1015,7 +1015,7 @@
     "Map pass 6 round 1: TravelDoors repeated start and retry/arrival watchers; tests only, no Studio Play proof, no round marked done."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "54da720a285b4fd50289a9a8b5015a0efd4710a739e4a9c1834b931ed412c6fe",
+  "content_hash": "1dc76c48c40e82c386ee837491da65f17b2c0a60cc6fca590328b61aacbefad5",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ]

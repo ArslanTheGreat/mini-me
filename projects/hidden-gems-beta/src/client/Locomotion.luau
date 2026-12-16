@@ -33,6 +33,7 @@ local humanoid = nil
 local root = nil
 local wanted = "idle"
 local current = "idle"
+local lastWalkSpeed = nil
 
 local function report()
 	if not humanoid then
@@ -41,6 +42,7 @@ local function report()
 	player:SetAttribute("HG_MoveState", current)
 	player:SetAttribute("HG_MoveWanted", wanted)
 	player:SetAttribute("HG_MoveWalkSpeed", humanoid.WalkSpeed)
+	lastWalkSpeed = humanoid.WalkSpeed
 	player:SetAttribute("HG_MoveJump", humanoid.UseJumpPower and humanoid.JumpPower or humanoid.JumpHeight)
 end
 
@@ -136,6 +138,8 @@ RunService.Heartbeat:Connect(function()
 	wanted = pick()
 	if wanted ~= current then
 		current = wanted
+		report()
+	elseif humanoid.WalkSpeed ~= lastWalkSpeed then
 		report()
 	end
 end)
