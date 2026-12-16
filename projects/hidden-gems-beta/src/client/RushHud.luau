@@ -21,7 +21,8 @@ gui.Parent = playerGui
 
 local function clampedWidth(cap: number): number
 	local camera = workspace.CurrentCamera
-	local screen = camera and camera.ViewportSize.X or 1280
+	-- A missing camera early in load must not assume a 1280 screen: a 320 phone then gets 296 px lines.
+	local screen = camera and camera.ViewportSize.X or 320
 	return math.min(cap, math.max(220, screen - 24))
 end
 
@@ -106,10 +107,27 @@ local function layout()
 	line.Size = UDim2.fromOffset(clampedWidth(566), 42)
 	carry.Size = UDim2.fromOffset(clampedWidth(430), 38)
 end
-local camera = workspace.CurrentCamera
-if camera then
-	camera:GetPropertyChangedSignal("ViewportSize"):Connect(layout)
+local boundCamera = nil
+local hasBound = false
+local viewportConnection = nil
+local function bindCamera()
+	local camera = workspace.CurrentCamera
+	if hasBound and camera == boundCamera then
+		return
+	end
+	hasBound = true
+	if viewportConnection then
+		viewportConnection:Disconnect()
+		viewportConnection = nil
+	end
+	boundCamera = camera
+	if camera then
+		viewportConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(layout)
+	end
+	layout()
 end
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindCamera)
+bindCamera()
 
 
 -- Pass 169: event driven. The attributes call refresh(); one 4 Hz tick only runs while the

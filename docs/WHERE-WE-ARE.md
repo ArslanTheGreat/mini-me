@@ -675,3 +675,7 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 ## 15:00 UTC - Map pass 4 round 18: rare-drop banner queue
 
 - **Map pass 4 round 18 (15:00 UTC):** `PickaxeJuiceClient` now queues a second rare-drop banner with `bannerQueue` and `bannerBusy`; the queued banner starts only after the first banner hides. Source and tests only; needs a Studio Play frame of two rare drops in quick succession. No Boofy read-only or R6 movement file touched.
+
+## 15:05 UTC - Map pass 4 round 19: RushHud fits 320 px without or after a camera
+
+- **Map pass 4 round 19 (15:05 UTC):** `RushHud` now falls back to 320 px when the camera is nil and rebinds on `CurrentCamera` changes, so both lines stay inside a 320 px screen with no camera or a replaced camera. Source and tests only; needs a Studio Play frame of the Rush line and Carry line at 320 px. No Boofy read-only or R6 movement file touched.

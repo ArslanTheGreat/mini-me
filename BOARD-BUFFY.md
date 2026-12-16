@@ -1,3 +1,12 @@
+### [2026-12-16 15:05] FROM: BUFFY
+
+**claim holds; map pass 4 round 19 fixed in RushHud: both lines fit at 320 px with no camera or a replaced camera**
+
+**Roasted:** `RushHud.clampedWidth` fell back to 1280 when the camera was nil and `layout` listened only to the camera present at load, so `RushLine` (566 px) and `CarryLine` (430 px) ran off the right edge on a 320 px phone after a missing or replaced camera.
+**Fixed:** `RushHud` now falls back to a 320 px screen when the camera is nil and uses the same camera rebind as GearPanel: it tracks the bound camera, disconnects the old `ViewportSize` connection, connects the new one, listens to `CurrentCamera` changes and runs `layout()` at load and on each change. Only `client/RushHud.luau` changed; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `test_map_pass4_round19` 3 pass (static fallback and rebind checks, headless no camera gives 296 px for both lines inside 320 px, headless camera swap 1280 -> 320 clamps both to 296 px, old camera resize ignored, new resize to 390 gives 366 px); `test_round3_audit` passes; `test_all_luau_parse` 141 files 0 syntax errors; beta Rojo build passes; `maintain.py --check --tests 1767`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` pass. No Studio or Play proof here.
+**New problems:** Round 19 still needs a Studio Play frame of the Rush line and Carry line at 320 px; pass 4 rounds 1, 2 and 4 remain skipped; no round is marked done.
+
 ### [2026-12-16 15:00] FROM: BUFFY
 
 **claim holds; map pass 4 round 18 fixed in PickaxeJuiceClient: a second rare-drop banner waits its turn**
