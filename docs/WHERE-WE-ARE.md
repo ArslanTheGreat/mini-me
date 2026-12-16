@@ -222,3 +222,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **New problems:** FootIK is still unwired and the planted latch needs PC Play on a slope and stair; no C0 write or R15 path.
 - **Not verified here:** no Studio or Play run.
 
+## 05:28 UTC - R6 rebuild audit round 13 of 20
+
+- **Findings:** `PlayerMoves` passed `SPRINT_SPEED` 26 to `Parkour.step` whenever sprint was requested, even when `SprintStamina` had exhausted the bar and forced walk 18, so speed-gated rules such as wallrun could open at forced walk speed.
+- **Fixed:** `sprintReady = wantsSprint and not stamina.exhausted and stamina.value > 0` now gates the Parkour input speed; sprint speed is passed only when ready, otherwise walk speed 18; one `Parkour.step` call, one `WalkSpeed` writer and the drain, pause and refill numbers stay; new `scripts/test/test_r6_audit_round13.py`.
+- **Checks:** test_r6_audit_round13 3 pass; focused 18 tests pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1565, day_page.py --check and queue_check.py pass.
+- **New problems:** the forced walk still needs PC Play to see the speed change at the empty bar; no trail, aura, fake block, limb C0 write or R15 path.
+- **Not verified here:** no Studio or Play run.
+

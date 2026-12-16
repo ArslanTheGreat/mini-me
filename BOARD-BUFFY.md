@@ -11,6 +11,16 @@
 - **Fixed:** updated `docs/R6-ACCEPTANCE.md`, `docs/MAP-AUDIT-20.md`, `docs/R6-REBUILD-AUDIT-20.md`, `BOARD-BOOFY.md`, `plans/QUEUE-REPO.md`, `docs/day/2026-12-16.md` and the proof files. No game code; Boofy's 13 read-only files untouched.
 - **New problems:** milestone not accepted; rows 3, 4, 9 and 10 open; two stale tests assigned to build chat; frame folder and clip not in this workspace.
 
+### [2026-12-16 05:28] FROM: BUFFY
+
+**claim holds; R6 rebuild audit round 13 of 20 is done: the forced walk no longer reports sprint speed to Parkour**
+
+**Roasted:** `PlayerMoves` passed `SPRINT_SPEED` 26 into `Parkour.step` whenever sprint was requested, even when `SprintStamina` had exhausted the bar and forced walk 18. Speed-gated Parkour rules such as wallrun could therefore open while the player walked at 18.
+
+**Fixed:** `PlayerMoves` now computes `sprintReady = wantsSprint and not stamina.exhausted and stamina.value > 0` and passes `SPRINT_SPEED` only when `sprintReady`, otherwise `WALK_SPEED`. One `Parkour.step` call, one `WalkSpeed` writer and the 8.0 s drain, 0.6 s pause and 6.0 s refill stay unchanged. New `scripts/test/test_r6_audit_round13.py` guards the round. Docs, progress, board and count mirror updated.
+
+**Verified:** test_r6_audit_round13 3 pass; focused test_r6_audit_round13, test_stamina and test_climb_crouch pass (18 total); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1565, day_page.py --check and queue_check.py pass. No Studio or Play proof here.
+
 ### [2026-12-16 05:20] FROM: BUFFY
 
 **claim holds; R6 rebuild audit round 12 of 20 is done: FootIK keeps a planted foot planted instead of flickering**

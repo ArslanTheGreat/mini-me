@@ -585,8 +585,10 @@ local function stepSprint(dt)
 		{ x = parkour.dir.x, z = parkour.dir.z }
 	else
 		{ x = hum.MoveDirection.X, z = hum.MoveDirection.Z }
+	-- R6 audit round 13: an exhausted bar forces walk 18, so Parkour must not see sprint 26.
+	local sprintReady = wantsSprint and not stamina.exhausted and stamina.value > 0
 	local plan = Parkour.step(parkour, {
-		speed = if wantsSprint then SPRINT_SPEED else WALK_SPEED,
+		speed = if sprintReady then SPRINT_SPEED else WALK_SPEED,
 		sprint = false,
 		grounded = isGrounded(hum),
 		forward = forwardDown,
