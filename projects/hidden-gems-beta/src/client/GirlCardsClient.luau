@@ -308,13 +308,35 @@ local function layoutFilters()
 	scroll.Position = UDim2.fromOffset(HudLayout.MARGIN, scrollY)
 	scroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 1, -(scrollY + 60))
 end
+-- Pass 6 round 10: the filter grid and scroll box follow the live camera, so a late or replaced
+-- camera re-layouts at 320 px instead of keeping the load-time screen size.
+local filterCamera = nil
+local filterCameraConn = nil
+local hasFilterCamera = false
+local function bindFilterCamera()
+	local camera = workspace.CurrentCamera
+	if hasFilterCamera and camera == filterCamera then
+		return
+	end
+	hasFilterCamera = true
+	if filterCameraConn then
+		filterCameraConn:Disconnect()
+		filterCameraConn = nil
+	end
+	filterCamera = camera
+	if camera then
+		filterCameraConn = camera:GetPropertyChangedSignal("ViewportSize"):Connect(layoutFilters)
+	end
+	layoutFilters()
+end
+if workspace.GetPropertyChangedSignal then
+	workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(bindFilterCamera)
+end
+bindFilterCamera()
 layoutFilters()
 
 task.spawn(function()
-	local camera = workspace.CurrentCamera
-	if camera then
-		camera:GetPropertyChangedSignal("ViewportSize"):Connect(layoutFilters)
-	end
+	bindFilterCamera()
 end)
 
 function drawPageNow()

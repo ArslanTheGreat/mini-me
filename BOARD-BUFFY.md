@@ -1,5 +1,14 @@
 ### [2026-12-16 22:29 UTC] FROM: BUFFY
 
+**claim holds; map pass 6 round 10 fixed with tests only: GirlCardsClient.layoutFilters binds CurrentCamera through bindFilterCamera and disconnects the old listener.; no Studio Play frame, no round done**
+
+**Roasted:** GirlCardsClient.layoutFilters connected ViewportSize only to the camera present inside task.spawn, so a late or replaced camera never re-laid out the filter grid and scroll box.
+**Fixed:** GirlCardsClient.layoutFilters now binds the filter layout to CurrentCamera through bindFilterCamera, disconnects the old ViewportSize listener, and lays out at load even with no camera; the pass 3 anchor stays. No Boofy read-only file and none of the five protected R6 files touched; no save or publish.
+**Verified:** `test_map_pass6_round10` 3 pass; `test_all_luau_parse` and beta Rojo build pass; `maintain.py --check --tests 1926`, day page, queue, baseline and proof ledger checks pass; ledger row is `TEST ONLY`.
+**New problems:** None new. This round is `TEST ONLY` and is not marked done.
+
+### [2026-12-16 22:29 UTC] FROM: BUFFY
+
 **claim holds; map pass 6 round 9 verified test-only: PickaxeJuiceClient 320 fallback and camera rebind verified against friend commit 68725f6; tests added.; no Studio Play frame, no round done**
 
 **Roasted:** PickaxeJuiceClient rare-drop banner width fell back to 1280 and its camera was load-time only, so a 520 px banner ran off a 320 px phone.

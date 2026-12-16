@@ -45,7 +45,7 @@ session, so the mid-run still was not taken. Try the capture again from a fresh 
 
 **Map audit pass 5 (build stream, started; no round is done):** `docs/MAP-AUDIT-PASS5.md` has 20 rounds, one fault each. Round 1 skipped in Boofy read-only files; rounds 2 to 20 are fixed with tests only and need Studio Play frames. All 20 pass 5 rows are in `docs/PROOF-LEDGER.md` as `TEST ONLY`; friend commit `accdea6` already wired Landing and round 5 verified it. No round is marked done.
 
-**Map audit pass 6 (build stream, started; no round is done):** `docs/MAP-AUDIT-PASS6.md` has 20 rounds; round 1 and pass 6 rounds 2 to 9 are recorded test-only (fixed: 1, 2, 3, 4, 5, 6, 7; verified upstream: 8, 9); next rounds: 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20. All recorded rows are `TEST ONLY` in `docs/PROOF-LEDGER.md`; no round is marked done and no Studio Play frame exists.
+**Map audit pass 6 (build stream, started; no round is done):** `docs/MAP-AUDIT-PASS6.md` has 20 rounds; round 1 and pass 6 rounds 2 to 10 are recorded test-only (fixed: 1, 2, 3, 4, 5, 6, 7, 10; verified upstream: 8, 9); next rounds: 11, 12, 13, 14, 15, 16, 17, 18, 19, 20. All recorded rows are `TEST ONLY` in `docs/PROOF-LEDGER.md`; no round is marked done and no Studio Play frame exists.
 
 ## NEXT
 
