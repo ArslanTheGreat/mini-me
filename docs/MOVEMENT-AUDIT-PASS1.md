@@ -1,0 +1,54 @@
+# Movement audit pass 1 - 20 rounds on the R6 rig
+
+Owner: movement stream (Buffy). Repo: `ArslanTheGreat/mini-me`, BETA project `projects/hidden-gems-beta`.
+No place save, no publish, no Studio edit. The locked movement baseline in `docs/BASELINE-MOVEMENT.md`
+(walk 18, sprint 26, turn, walkReverse, rigidity, walk clip id) is unchanged; `scripts/baseline.py verify`
+runs on every round.
+
+## Studio reachability and proof rule
+
+Roblox Studio is not reachable from this cloud chat. No round captures real Studio Play frames, so no
+round claims Play proof and no fake frame is committed. Each round is `TEST ONLY`:
+
+- proof folder: `captures/movement-audit-pass1/round-NN/`
+- files: `proof.md`, `proof.json`, `checks.log`
+- every proof says the round is test-only and that no Studio Play comparison was made
+- a fix is proved by a focused test `scripts/test/test_movement_pass1_roundNN.py` that failed before the
+  fix and passed after it
+- PC Play proof still owed for movement pass 1 rounds 16 to 20 and their open focus faults (planted
+  share 0.70, reversal off travel, proof camera/nameplate, eight-direction notes)
+
+## Known conflict recorded, not guessed
+
+The handoff's second close read says sprint lean should be 18 to 20 degrees. `plans/MOVEMENT-CLOSE-READ.md`
+and the repo Play PASS record in `docs/R6-ACCEPTANCE.md` say 30 to 35 degrees with 31.6 mean / 32 peak.
+This audit follows the repo truth and does not change the locked lean numbers to 18 to 20.
+
+## Pass 1 - the 20 rounds
+
+1. Route clip playback through `LocomotionSet.RATE` so walk and run cadence matches speed (feet slide).
+2. Gate the pose lean at quiet speed and ease the published lean out on release (permanent lean).
+3. Guard the move fallback against a zero-flat `Unit` (NaN direction).
+4. Clear stale speed and lean state on teleport.
+5. Clear cached locomotion tracks on detach.
+6. Publish `HG_MoveWalkSpeed` when walk speed changes during the burst.
+7. Make proof camera floor, head and sight rays respect collision.
+8. Bind a late `PlayerGui` and its new ScreenGuis while photo mode is on (nameplate/HUD proof).
+9. Prefer an exact part name before a substring in the proof camera lookup.
+10. Match `MoveClip.STRIDE` to the upgraded hip angles and add the ground-lock phase helper.
+11. Wire `MoveClip.UPGRADE_CFG` into side angle, warp, overshoot, settle and twist.
+12. Add walk/run hysteresis to the clip state at the boundary.
+13. Read the direction `bank` in `MovePose.step` and publish the eased `outBank`.
+14. Reconcile `docs/MOVE-POSE.md` eight-direction, lean, beat, ease and seam notes with the module.
+15. Make the FootIK ground ray respect collision.
+16. Reset the sprint FOV when the local character changes.
+17. Fall back to target height when the proof camera floor ray misses.
+18. Stop the MoveFeel sprint arm overlay on death and a new character.
+19. Check the no-backward-sprint dot against the flat camera forward.
+20. Stop old-body footstep sound and clear landing protection on body change or loss.
+
+## Round log
+
+Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
+
+- **Round 01** - Play clips at LocomotionSet.RATE. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_movement_pass1_round01.py`. Proof: `captures/movement-audit-pass1/round-01/`.

@@ -292,7 +292,7 @@ function MovePoseRunner.playClips(character, state)
 	local removed = MovePoseRunner.purge(character, state)
 	if wanted then
 		if not wanted.IsPlaying then
-			wanted:Play(0, 1, 1)
+			wanted:Play(0, 1, LocomotionSet.RATE[state] or 1)
 		end
 		wanted:AdjustWeight(1, 0)
 	end
