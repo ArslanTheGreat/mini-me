@@ -248,6 +248,24 @@ local function liveGirl()
 	return nil
 end
 
+-- Pass 5 round 3: one gear action at a time, so a fast double-tap never sends two remote calls
+-- from the same stale state and a late reply cannot overwrite a newer one.
+local actionBusy = false
+local actionRevision = 0
+local function beginAction()
+	if actionBusy then
+		return nil
+	end
+	actionBusy = true
+	actionRevision += 1
+	return actionRevision
+end
+local function finishAction(token)
+	if token == actionRevision then
+		actionBusy = false
+	end
+end
+
 local function applyState(s)
 	if type(s) ~= "table" or not s.girls then
 		return
@@ -291,10 +309,16 @@ local function applyState(s)
 				if not socket then
 					return
 				end
+				local token = beginAction()
+				if not token then
+					return
+				end
+				local girlId = activeGirl
 				local ok, fresh = pcall(function()
-					return remotes.Equip:InvokeServer(activeGirl, socket)
+					return remotes.Equip:InvokeServer(girlId, socket)
 				end)
-				if ok then
+				finishAction(token)
+				if ok and fresh and token == actionRevision then
 					applyState(fresh)
 					status.Text = tostring(fresh.line or "")
 				end
@@ -317,6 +341,9 @@ local function applyState(s)
 end
 
 local function refresh()
+	if actionBusy then
+		return
+	end
 	local ok, s = pcall(function()
 		return remotes.State:InvokeServer()
 	end)
@@ -327,22 +354,34 @@ end
 api.refresh = refresh
 
 fitBest.Activated:Connect(function()
+	local token = beginAction()
+	if not token then
+		return
+	end
+	local girlId = activeGirl
 	local ok, fresh = pcall(function()
-		return remotes.Best:InvokeServer(activeGirl)
+		return remotes.Best:InvokeServer(girlId)
 	end)
-	if ok then
+	finishAction(token)
+	if ok and fresh and token == actionRevision then
 		applyState(fresh)
-		status.Text = string.format("%s: %s", string.upper(activeGirl), tostring(fresh.line or ""))
+		status.Text = string.format("%s: %s", string.upper(girlId), tostring(fresh.line or ""))
 	end
 end)
 
 takeOff.Activated:Connect(function()
+	local token = beginAction()
+	if not token then
+		return
+	end
+	local girlId = activeGirl
 	local ok, fresh = pcall(function()
-		return remotes.Clear:InvokeServer(activeGirl)
+		return remotes.Clear:InvokeServer(girlId)
 	end)
-	if ok then
+	finishAction(token)
+	if ok and fresh and token == actionRevision then
 		applyState(fresh)
-		status.Text = string.format("%s: every item off", string.upper(activeGirl))
+		status.Text = string.format("%s: every item off", string.upper(girlId))
 	end
 end)
 

@@ -1,0 +1,56 @@
+Round 6 gate checks (CI ubuntu runner, real command output)
+CMD: python3 scripts/maintain.py --write --tests 1779 --ack-source
+EXIT: 0
+STDOUT:
+acknowledged source 2a174891a03b
+mirrored 1779 tests
+maintain: 1779 tests; progress feed, docs and links are consistent
+
+STDERR:
+
+
+CMD: python3 scripts/maintain.py --write --tests 1779
+EXIT: 0
+STDOUT:
+mirrored 1779 tests
+maintain: 1779 tests; progress feed, docs and links are consistent
+
+STDERR:
+
+
+CMD: python3 scripts/maintain.py --check --tests 1779
+EXIT: 0
+STDOUT:
+maintain: 1779 tests; progress feed, docs and links are consistent
+
+STDERR:
+
+
+CMD: python3 scripts/day_page.py --check
+EXIT: 0
+STDOUT:
+DAY PAGE OK - every place row matches its newest SAVE ACK
+
+STDERR:
+
+
+CMD: python3 scripts/queue_check.py
+EXIT: 0
+STDOUT:
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+
+STDERR:
+
+
+CMD: python3 tools/truth_check.py
+EXIT: 0
+STDOUT:
+truth: 13 names on the place side, 142 scripts in the repo
+drift: 0 name(s) the place has that the repo does not
+place-only, recorded: 7
+missing: 0 script(s) the repo has that the place list does not
+TRUTH OK
+
+STDERR:
+

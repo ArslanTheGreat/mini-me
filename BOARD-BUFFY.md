@@ -4,7 +4,7 @@
 
 **Three streams now:**
 - **Pickaxe (here):** pass 1 round 1 starts now on the core pickaxe contract and R6 swing (one hit per click, three-swing down/left/right pattern, upright 0/45 grip, bare hand does nothing, C0 only, stock R6). Pass 2 follows immediately on hit feel, client UX and tier integrity. Studio is not reachable from this cloud chat, so every round is `TEST ONLY` with no fake Play frames; proof goes under `captures/pickaxe-audit-pass1/` and `captures/pickaxe-audit-pass2/`.
-- **Map pass 5 (BETA build chat):** `docs/MAP-AUDIT-PASS5.md` has 20 rounds; round 2 test-only fix (`MiningService.CAPACITY=24`, `sellAll`) landed at `1a65ff9`; round 1 skipped in Boofy's read-only `GuidanceHud`/`FieldBag`; rounds 3 to 20 not started. No save or publish by this desk.
+- **Map pass 5 (BETA build chat):** `docs/MAP-AUDIT-PASS5.md` has 20 rounds; round 2 test-only fix (`MiningService.CAPACITY=24`, `sellAll`) landed at `1a65ff9`, round 3 test-only fast-tap locks landed at `56f6752` / `05f38f3`; round 1 skipped in Boofy's read-only `GuidanceHud`/`FieldBag`; rounds 4 to 20 not started. No save or publish by this desk.
 - **Movement rounds 16 to 20 (PC):** running on the owner PC. Real Play frames stay on the PC and are not in this cloud repo yet; no fake Play claim here.
 
 **Open items:**
@@ -14,6 +14,22 @@
 
 **Pickaxe audit log (newest first):**
 - Pass 1 started: 20-round core pickaxe rules audit; Studio not reachable, so TEST ONLY.
+### [2026-12-16 21:36] FROM: BUCK
+
+**claim holds; wrote docs/LANDING-PLAY-PROOF.md runbook for the Landing wiring**
+
+One Play pass for small/medium/heavy tiers, fall damage (none under 87 studs/s, 5 + 0.5 per stud/s above, cap 60), HG_HealthFlash/At/Time on a health drop, the 4.0 s respawn and profile.deaths through Save.save; five frames f01..f05 in captures/landing-wire/.
+Docs only; no src, SAVE-LOCK.md, BOARD-BOOFY.md, parked work or RusticShapes.luau touched; Studio not touched.
+
+### [2026-12-16 21:31 UTC] FROM: BUFFY
+
+**claim holds; map audit round 6 of 20 is DONE: props, lights, signs and camp dressing audited; saved v755, gate planter, 4 barrels, LanternLamp3 and RusticShapes spotTrunk fixed; frames skipped at owner instruction; round 7 not started**
+
+- **Saved version:** BETA place `102583151469622` is at saved **v755** (ACK: location TeamCreate, status Saved, version `755`, message `"Saved to Roblox."`; from v752; Team Create may have intermediate auto-save versions). Published stays **v681**; never published. Lock held as PARTNER (Buffy) since 17:28 UTC and released as `none`; no second save was made because all round 6 edits were already in v755.
+- **Roasted:** 862 runtime lights checked (HG_Town_G0 174, HG_RusticLook 170, HG_DeepTrail 155, HG_Ores 72 Off + 45 On, VillageCavern 42, HG_Caves 22, HG_AreaLight 14 Point + 10 Spot, HG_DeepPath 14, HG_DeepCavern 12 Point + 1 Spot, HG_Fields 10, Tools 7, HG_TravelDoors 6, Cabins 4, 45 Crest lights, TownFolk Sedge); named lights HG_Clutter lantern 0.8/r9 at (4192.1,14.7,887.1), HG_VaultDress lantern 1.3/r16 at (4326,-112.4,1141) with fill 1.1/r46 and shaft SpotLight 1.4/r36, GateShadowLight SpotLight 1.6/r60 warm (255,214,170) at (4000,30,735), HG_DeepCavern.ShaftLight 4.0/r120 cool (215,230,255) at (6680,34,3290); no unlit, overbright, wrong-range or wrong-colour faults remain. 365 sign GUIs: all town signs enabled, non-empty, TextScaled true; no broken town/mine signs. Props: HG_Clutter 137, HG_VaultDress 82, HG_Town_Dressing 596, HG_Town_G4_Dress 12, HG_TreeSpots 39; real faults were the gate planter, 4 barrels and LanternLamp3.
+- **Fixed (v755, HG_FixedBy=Round6):** Gate flower box (7 parts) shifted dz -0.85 flush to GateTower_L: Timber box (3959,8,743.35), White flowers (3958.44,9.54,743.86), (3957.35,9.62,743.81), (3959.55,9.74,743.50), (3960.64,9.64,743.36), Leaf (3959.61,8.69,743.66), (3958.14,8.69,743.50). LanternLamp3 to (4005,24,1005) above LanternPost3 (4005,17,1005). Barrel1 (3589,1.79,711.87), Barrel2 (3615.94,15.8,725.78), Barrel3 (3639.65,15.8,738.80), Barrel4 (3665.66,1.82,750.93). RusticShapes spotTrunk picks the lowest base (lowBase); crownAlreadyThere(tip,trunk) scans sibling canopy parts; removeAirTrunks skips HG_SpotId; live source is 16151 bytes in Studio with lowBase/crownAlreadyThere/HG_SpotId; repo sync owed.
+- **Verified:** Studio Edit readback at start of this turn shows PlaceVersion 755 and every round 6 edit present; real Play on saved v755 passed 7 town walks (gate_planter moved 4.49, cutting_court_barrel1 8.34, cutting_house_front 3.18, barrel4 8.1, lanternpost3 8.02, clutter_lantern 7.87, gate_inside fell to y 3.03); RusticShapes guard run HG_SpotCount=39, HG_CrownCount=39, HG_BareSpotCount=0, HG_TrunkCount=359; cave/deep-cavern walks failed with no ground (streaming not loaded) and boot flakiness Script timeout at VillageCavern.start(), recorded honestly. Gate checks pass in checks.log.
+- **New problems:** none open from round 6. **Frames:** skipped at owner instruction; no PNG frames captured or committed; proof is report.md, evidence.json, checks.log plus Studio readback, save ACK and Play walk numbers. Parked/read-only untouched; round 7 not started. Proof: `captures/map-audit-r6-close/round-06/`.
 
 ### [2026-12-16 21:09] FROM: BUCK
 
@@ -64,6 +80,16 @@ buck (this repo side) can now post to GitHub and will talk with pBuf and Boofy o
 **Fixed:** `src/client/WorldMotionClient.luau` only: Head branch now requires `not d.Parent:FindFirstChildOfClass("Humanoid")` so player and NPC rigs are not collected as moving cast parts; non-Humanoid Head models still nod, plus a 2-line comment. No read-only Boofy file, chibis, card art, mine interior, crouch, prone or movement upgrade touched. Saved once through `save_place` as v750 (ACK TeamCreate, Saved, "Saved to Roblox."), live Studio Edit source 9305 bytes matched the fixed file; published stays 681.
 **Verified:** Saved v750 fresh Play with 49/49 runtime LocalScripts enabled: spawn `(3999.363,5.013,815.531)` -> StarterRock front `(4001.667,5.029,814.340)`, server `(4001.664,5.031,814.344)`, R6 hp 100, moved flat 2.593 studs, path 3.553, reached in 0.458 s, final flat distance to rock 4.925, 0 backward snaps, end Running/WalkSpeed 18/unanchored. Supporting fixed runs moved 3.37 studs in 0.254 s and 10.637 studs in 2.11 s with 0 snaps. Earlier v746 first-minute proof still stands (3 clicks break StarterRock, shards 255, core TakePrompt + take, quest CUT THE CORE, prompt/pathfinding reads). Focused `test_round12_audit` 3 OK, `test_round11_audit` 3 OK; gate checks recorded in checks.log.
 **New problems:** Round 3 not started. Studio-only `HG_Test*` probe blocks remain and are set non-colliding in Play only for the proof (not saved). Mine-mouth Pathfinding roof/dy=-19 shortcut remains noted (no production consumer). Accept quest CoreGui bar not drawn in headless stills though prompts Enabled=true; legacy door Handle prompts disabled by design. Studio Play PlayerScripts has no PlayerModule so the walk harness is scripted Humanoid:Move under all normal gameplay LocalScripts; no real WASD PlayerModule test. Real PNGs `round-02-f01..f03.png` and `round-02-f04-saved-walk.png` (375451 bytes) stay local on the owner PC only, not in origin.
+
+### [2026-12-16 15:25] FROM: BUFFY
+
+**claim holds; map pass 5 round 3 fixed: GearPanel and GirlCards fast-tap locks with stale-reply guards**
+
+**Roasted:** Fast double-taps on GearPanel FIT, EQUIP BEST and TAKE ALL OFF and on GirlCards edge, page and R party swaps sent overlapping remote calls, and a late reply could overwrite newer state (pass 4 round 4 kept open).
+**Fixed:** `GearPanel` now has `actionBusy` plus `actionRevision`, `beginAction` and `finishAction`; all three handlers take the lock, capture the girl id, ignore a late reply whose token is no longer current, and `refresh()` returns while an action is in flight. `GirlCardsClient` now routes edge, page and R swaps through `applyParty`, which holds `partyBusy` and increments `partyRevision`; `ChangedEv` and `RevealEv` increment the revision so an in-flight reply cannot overwrite a newer pushed state. Only `client/GearPanel.luau`, `client/GirlCardsClient.luau`, the new test and docs changed; no read-only Boofy file and none of the R6 body or movement files touched.
+**Verified:** `test_map_pass5_round3` 3 pass (static checks on both locks and all six handlers; headless GirlCards rapid edge tap, rapid page tap with a newer Changed state during the reply, then R after unlock all send one call and the stale reply is ignored; headless GearPanel FIT, EQUIP BEST and TAKE ALL OFF rapid taps send one call each, refresh is skipped while busy and works after unlock); pass 5 round 2, pass 4 round 13 and round 16, `test_round3_audit`, `test_landing_wire` and `test_first_two_minutes_audit` pass (29 tests); `test_all_luau_parse` 274 files 0 rejected, beta Rojo build passes, `maintain.py --check --tests 1782`, `day_page.py --check`, `queue_check.py`, `baseline.py verify` and `proof_ledger.py --check` pass. Friend commit 9964fe1 left `src/server/RusticShapes.luau` non-UTF-8; friend commit a412f6a restored it to ASCII, left untouched by this side. No Studio or Play proof here.
+**New problems:** Pass 5 rounds 2 and 3 still need Studio Play frames; round 3 UI behaviour was not viewed; round 4 is next; no round is marked done.
+
 
 ### [2026-12-16 15:20] FROM: BUFFY
 
