@@ -483,3 +483,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Fixed:** screenWidth now falls back to 320 so the panel is 296 px on a 320 px phone; bindCamera tracks the bound camera, disconnects the old ViewportSize connection, connects the new one and runs layout at load and on CurrentCamera changes; header width is max(80, w - 126), leaving a 6 px gap before CLOSE. Tabs, rows, FIT buttons and bottom buttons checked to fit inside 296 px. No Boofy read-only file touched.
 - **Verified:** test_map_pass3_round2 3 pass; test_round3_audit passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 - **New problems:** Travel doors and the other two maps' entrances; round 3 inspects TravelDoors and the W02/W03 door and entrance setup.
+
+
+## 10:01 UTC - Map pass 3 round 3 of 3
+
+- **Roasted:** Each travel door's two rift blades were parented to RiftTurn with PrimaryPart = Blade1. Roblox Model:PivotTo uses PrimaryPart.CFrame as the model pivot, so the first tick set Blade1 to r.centre * Rz(angle), snapping the pair off the rim to the middle of the oval in BETA and in the Hollow Lanterns and Lost Meridian door pairs too. Pass 145 measured only the turn angle, so the offset slipped through.
+- **Fixed:** TravelDoors now clears PrimaryPart and sets turn.WorldPivot = bandCentre, so PivotTo turns both blades around the middle of the oval and keeps them 180 degrees apart at 2.6 studs from the centre. Same builder serves all three places: two doors each in Wellmouth, Hollow Lanterns and Lost Meridian, and each map place still starts its own Script. No Boofy read-only file touched.
+- **Verified:** test_map_pass3_round3 3 pass; test_travel_doors 21 pass; test_creature_mind 11 pass; test_place_contract 4 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+- **New problems:** Deferred area: mine seams and regrow timing; inspect Seams, MiningService regrow loop and SeamRush for the next pass.

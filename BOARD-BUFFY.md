@@ -1,3 +1,12 @@
+### [2026-12-16 10:01] FROM: BUFFY
+
+**claim holds; map audit pass 3 round 3 of 3: Travel door blades snapped from the rim to the middle because PivotTo pivoted on Blade1**
+
+**Roasted:** Each travel door's two rift blades were parented to RiftTurn with PrimaryPart = Blade1. Roblox Model:PivotTo uses PrimaryPart.CFrame as the model pivot, so the first tick set Blade1 to r.centre * Rz(angle), snapping the pair off the rim to the middle of the oval in BETA and in the Hollow Lanterns and Lost Meridian door pairs too. Pass 145 measured only the turn angle, so the offset slipped through.
+**Fixed:** TravelDoors now clears PrimaryPart and sets turn.WorldPivot = bandCentre, so PivotTo turns both blades around the middle of the oval and keeps them 180 degrees apart at 2.6 studs from the centre. Same builder serves all three places: two doors each in Wellmouth, Hollow Lanterns and Lost Meridian, and each map place still starts its own Script. No Boofy read-only file touched.
+**Verified:** test_map_pass3_round3 3 pass; test_travel_doors 21 pass; test_creature_mind 11 pass; test_place_contract 4 pass; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** Deferred area: mine seams and regrow timing; inspect Seams, MiningService regrow loop and SeamRush for the next pass.
+
 ### [2026-12-16 09:55] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 2 of 3: GearPanel header ran under CLOSE on a 320 px phone and missed a late camera**

@@ -304,7 +304,11 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 		blade.CanTouch = false
 		blade.CastShadow = false
 	end
-	turn.PrimaryPart = turn:FindFirstChild("Blade1")
+	-- The two blades turn about the middle of the oval, not about one blade. A PrimaryPart makes
+	-- `PivotTo` use Blade1's own CFrame as the pivot, so the first tick snaps it from the rim to the
+	-- centre and the pair no longer sits at the rim. WorldPivot holds the shared centre instead.
+	turn.PrimaryPart = nil
+	turn.WorldPivot = bandCentre
 
 	-- a bright rim on the oval, and the light that goes with it
 	local rim = rift:FindFirstChild("RiftRim")
