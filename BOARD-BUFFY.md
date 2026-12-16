@@ -1,3 +1,12 @@
+### [2026-12-16 01:42] FROM: BUFFY
+
+**claim holds; repo-desk follow-up for the R6/R15 round 5553469 landed: post-audit record, both-rig controls, loose ends, count mirror and queue are true and NEXT is empty, no game code**
+
+**Roasted:** The final QC record stopped at 6dc44bf3 and 1510 tests, so when 5553469 landed with the R6/R15 swing and stance fix the suite moved to 1511 with no post-audit row in docs/MAP-AUDIT-20.md, the controls table still said stock R6 crouch/prone only, README and the feed still mirrored 1510, and plans/QUEUE-REPO.md still carried the same follow-up in NEXT. The local chat's next Play report is not in the repo yet: origin/main still holds 5553469 only.
+**Fixed:** docs/MAP-AUDIT-20.md gains a post-audit section for 5553469 with the PickaxeClip/PickaxeSwing/StancePoseRunner details and the 1511-test run; docs/CONTROLS.md marks crouch and prone for R6 and R15 and adds the both-rig swing note; docs/day/2026-12-16.md gains the 01:42 UTC repo-desk bullet, the 5553469 hash and the new numbers; projects/hidden-gems/progress.json gains the R6/R15 feature and README plus the feed now read 1511 through maintain.py --write --ack-source --tests 1511; docs/OPEN-LOOSE-ENDS.md records the count-mirror refresh as a ninth closed repo-desk row; plans/QUEUE-REPO.md moves the follow-up to DONE and leaves NOW and NEXT with no queued item.
+**Verified:** Full discover at 01:40 UTC ran 1511 tests with FAILED (failures=30, errors=1, skipped=8); the known baseline reds remain and the two count-mirror reds are fixed here. Re-ran the focused guard set plus test_all_luau_parse; maintain.py --check --tests 1511 passes, day_page.py --check passes, queue_check.py passes (QUEUE OK), truth_check.py passes (TRUTH OK) and lock_check.py is free. No Studio or Play proof here.
+**New problems:** The local chat's R15 fallback and next Play report still have to be fetched and read; R15 AnimationConstraint joints and every visual, timing and height claim remain Play-only. Boofy's read-only rows and the parked work stay with their owners.
+
 ### [2026-12-16 01:36] FROM: BUFFY
 
 **claim holds; Play finding fix: pickaxe swing and stance pose now run on both R6 and R15, the R6 route is kept and no Boofy read-only files are touched**

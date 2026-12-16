@@ -12,8 +12,8 @@ Spec only. No game code. Phone-first: every move works with one thumb at a time.
 | Jump tuck | same as double jump | same | yes (v660) |
 | Pickaxe swing | click, F, pad X, tap world | tap rock or world (decided) | yes |
 | Climb | none | hold stick into wall; takes over from sprint | no (plan #10) |
-| Crouch | C cycles stand -> crouch -> prone -> stand | small hold; none exists, Boofy HUD list | yes desktop (C; pose `60af8a8`) |
-| Prone | same C cycle | same small hold; waits on crouch | yes desktop (C; pose `60af8a8`) |
+| Crouch | C cycles stand -> crouch -> prone -> stand | small hold; none exists, Boofy HUD list | yes desktop (C; pose `60af8a8`, R6 and R15 from `5553469`) |
+| Prone | same C cycle | same small hold; waits on crouch | yes desktop (C; pose `60af8a8`, R6 and R15 from `5553469`) |
 | Parkour vault | none | run into low wall | no (plan #9) |
 | Ultimates | tap UltimateBar / V | tap the bar | 3 of 6; Verdant first (plan #12) |
 ## 1a. Keys landed in rounds 2 and 3 (2026-12-15 23:18 to 2026-12-16 01:03 UTC)
@@ -28,7 +28,11 @@ Spec only. No game code. Phone-first: every move works with one thumb at a time.
 - **Right click and gamepad Y** are the only `HG_Use` bindings in `ToolInput`; Q was removed from
   `HG_Use` in round 2.
 - **C** cycles stand -> crouch -> prone -> stand in `PlayerMoves`; `60af8a8` makes the stock R6
-  body visibly pose for crouch and prone.
+  body visibly pose for crouch and prone; `5553469` adds the R15 `Root`/`LeftHip`/`RightHip` route
+  beside it, so crouch and prone work on both rigs.
+- **Swing on both rigs (`5553469`):** `PickaxeSwing` keeps the R6 `Right Shoulder` writer and adds the
+  R15 `RightShoulder`, `RightElbow` and `Waist` writer; no second fallback is added while the local
+  chat brings its R15 fallback into the place.
 - **Final QC (round 20, `6dc44bf3`):** no key changed after round 3. PhotoHelper now exposes
   `_G.HG_SHOT` and `_G.HG_CAM_RELEASE`; it adds no on-screen button. The only failing UI contract
   row is the read-only `HudButtons` 11 px font.

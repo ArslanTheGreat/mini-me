@@ -47,12 +47,13 @@ closed**.
 | `projects/hidden-gems-beta/src/shared/LocomotionSet.luau:80` | A comment says a later pass can recheck the measured ground-speed rates. | open | Re-measure walk and run ground speed in Play, then update the table or remove the note. |
 | `plans/STATE-2026-12-14.md:46` | The v635 movement source snapshot is still owed; the repo file is older than the place. | open | Build chat exports the six v635 files into `baseline/movement-v635`; `baseline.py restore` and the backward-walk test then pass. |
 
-## Repo desk (0 open, 8 closed)
+## Repo desk (0 open, 9 closed)
 
 These rows are kept as the record; the fixes landed today and none was deleted.
 
 | file:line | what it said | status | what closed it |
 | --- | --- | --- | --- |
+| `README.md:86` and `projects/hidden-gems/progress.json` | The count mirror still read 1510 after `test_r15_rig_support.py` made the suite 1511. | closed 2026-12-16 01:42 | `maintain.py --write --ack-source --tests 1511`; README and the feed read 1511 and `maintain.py --check --tests 1511` passes. |
 | `README.md:86` and `projects/hidden-gems/progress.json` | README and the feed said 1269 tests while the suite ran 1510. | closed 2026-12-16 01:30 | `maintain.py --write --ack-source --tests 1510`; README and the feed read 1510 and `maintain.py --check` passes. |
 | `docs/DEPLOY.md:1` | The deploy doc named bare folders and lacked setup and build steps; old lines called nine place scripts later work not yet in the repo. | closed `2cff9a4` | Rewritten as 8 numbered steps with full paths and `test_deploy_doc.py`. |
 | `projects/hidden-gems-beta/default.project.json:20` | The client folder key was `Client`, while the place and guards name `BetaClient`. | closed `f2306e4` | Renamed to `BetaClient`; `test_project_tree.py` now guards the tree. |

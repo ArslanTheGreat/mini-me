@@ -178,15 +178,15 @@ this file does not copy them. This side does not edit `src`: the build side owns
   Parkour rows, keeps Landing and the v635 snapshot open, and records the count-mirror fix; counts
   now read 20 open and 8 closed. No game code.
 
+- The MAP-AUDIT-20 follow-up for the R6/R15 Play finding round `5553469`: recorded the post-audit round in docs/MAP-AUDIT-20.md, updated docs/CONTROLS.md and docs/day/2026-12-16.md, refreshed the test count mirror with maintain.py and left no game code in this repo-desk pass.
+
 ## NOW
 
-MAP-AUDIT-20 follow-up is the standing repo-desk job: keep the final QC record, count mirror, contracts and loose-ends list true after each landed round. No game code.
-The build chat's 20 rounds and final assessment are pushed at `6dc44bf3`.
+No repo-desk job is in progress after the MAP-AUDIT-20 follow-up for the landed build round `5553469` closed on 2026-12-16 01:42 UTC. The NEXT list is empty; the next landed build-chat round adds its follow-up here.
 
 ## NEXT
 
-1. **MAP-AUDIT-20 follow-up**: record the next landed build-chat round and keep the final QC
-   record, count mirror, contracts and loose-ends list true. No game code.
+No item is queued. The build chat's next landed round adds its MAP-AUDIT-20 follow-up here.
 
 ## PARKED - chibis, then the mine (owner's word)
 

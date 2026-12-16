@@ -131,6 +131,32 @@ the QualityClient settings row. The parked mine floor fault, missing captures, c
 the read-only `HudButtons` 11 px font stay with their owners. No Studio and no Play run happened
 here, so no visual, audio, touch or frame-rate claim is verified.
 
+## Post-audit build round after round 20 (2026-12-16 01:36 UTC, `5553469`)
+
+The local chat's Play finding: the place still loads the avatar as R15, so the R6-only pickaxe swing and
+stance pose did nothing on an R15 rig. `5553469` adds one shared R15 route beside the R6 route and keeps
+`playR6` and the R6 stance mapping unchanged:
+
+- `shared/PickaxeClip.luau`: one `sampleKeysInto` sampler behind `sampleInto` and the new `sampleStrikeInto`
+  for the three combo strikes; the base R6 sampler and five keys are unchanged.
+- `shared/PickaxeSwing.luau`: `r15JointsOf` finds `RightShoulder`, `RightElbow` and `Waist`; `playR15`
+  drives their `Transform` values in the existing `BindToRenderStep` writer after the Animator, samples
+  the base or combo keys each frame, publishes `HG_SwingRig`, and restores every base Transform on
+  release; `play` selects R15 by `Humanoid.RigType` with a joint fallback; `playR6` is unchanged.
+- `client/StancePoseRunner.luau`: `JOINT_KEYS_R15` maps `Root`/`RootJoint`, `Waist`, `Neck`,
+  `LeftHip` and `RightHip`; both rigs are accepted, `HG_StancePoseRig` is published and every captured
+  C0 is restored exactly on stand; the R6 mapping and lines stay.
+- Guard: `scripts/test/test_r15_rig_support.py` (3 tests) guards both routes, the shared sampler and
+  the R6 lines. Focused run 32 tests pass; `test_all_luau_parse` reads 140 files with 0 syntax errors.
+- Suite: full discover at 01:40 UTC ran **1511 tests** (`FAILED (failures=30, errors=1, skipped=8)`;
+  known baseline reds plus the count mirror, which this repo-desk pass fixes with `maintain.py --write
+  --ack-source --tests 1511`). Focused run 32 tests pass; `test_all_luau_parse` reads 140 files with 0
+  syntax errors.
+
+**No Studio or Play proof here.** The R15 pose look, contact timing, stance heights and the
+`AnimationConstraint` (Avatar Joint Upgrade) joint kind still need a Play read from the local chat;
+the local chat's own R15 fallback stays the one fallback to keep in sync rather than duplicate.
+
 ## Round 1 starting points
 
 These are real repo records, not new findings or guesses.
