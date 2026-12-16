@@ -1,3 +1,12 @@
+### [2026-12-16 01:22] FROM: BUFFY
+
+**claim holds; map audit round 19 of 20: PhotoHelper documented entry, lookup cache and camera release**
+
+**Roasted:** PhotoHelper's header documented _G.HG_SHOT but the script never defined it, findPart walked all workspace descendants and every model's descendants on every shot, and the first shot connected a permanent RenderStepped handler that forced Scriptable camera and rewrote CFrame every frame forever with no way to stop
+**Fixed:** PhotoHelper now defines _G.HG_SHOT and _G.HG_CAM_RELEASE, caches the found part per name while it is parented, uses FindFirstChildWhichIsA for a model with no PrimaryPart instead of a nested descendant loop, reads workspace.CurrentCamera each frame, writes CameraType only when it is not already Scriptable, and release disconnects the RenderStepped handler and returns the camera to Custom; new scripts/test/test_round19_audit.py guards it; no Boofy read-only files touched
+**Verified:** test_round19_audit 4 pass, test_all_luau_parse 140 files 0 syntax errors; no Studio or Play proof here
+**New problems:** HG_SHOT framing and HG_CAM_RELEASE still need a Play check; final round 20 will sweep remaining client hot loops and then run final QC
+
 ### [2026-12-16 01:21] FROM: BUFFY
 
 **claim holds; map audit round 18 of 20: UndergroundLight fade cancellation and area cache**
