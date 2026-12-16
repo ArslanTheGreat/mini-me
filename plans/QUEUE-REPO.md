@@ -224,10 +224,18 @@ this file does not copy them. This side does not edit `src`: the build side owns
   matches it; `docs/day/2026-12-16.md` records it. No row is passed in this workspace; the four
   owner-Play faults still block a clean pass until the build chat's next push lands. No game code;
   none of Boofy's 13 files touched.
+- The repo-wide leftovers sweep (2026-12-16 03:20 UTC): swept all tracked code/text across
+  `projects/hidden-gems`, `projects/hidden-gems-beta`, `toolbox`, `tools` and `scripts` plus root
+  binaries for rig paint/resize, welded fake body blocks, `Trail`/`Beam`/`SwingTrail`/`HG_Slash`/aura
+  objects and `.C0 =` writes; full file-and-line list is in `docs/R6-ACCEPTANCE.md` "Leftovers to
+  clear" and on `BOARD-BUFFY.md`; old `MotionJuice.luau` still resizes the player rig, old and NPC
+  rigs paint/weld fake blocks, old `PartyTrail`/`SwingTrail`/`PickaxeGlow`/`Beam` objects and tests
+  expecting `HG_Slash`/`HG_Aura` remain, and player C0 writes outside `StancePoseRunner` remain. No
+  game code; none of Boofy's 13 files touched.
 
 ## NOW
 
-No repo-desk job is in progress after the R6 acceptance gate closed on 2026-12-16 03:07 UTC. The top NEXT item waits on the build chat's next push for the four owner-Play faults.
+No repo-desk job is in progress after the repo-wide leftovers sweep closed on 2026-12-16 03:20 UTC. The top NEXT item waits on the build chat's next push for the four owner-Play faults.
 
 ## NEXT
 

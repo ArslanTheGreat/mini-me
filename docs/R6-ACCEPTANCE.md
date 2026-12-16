@@ -33,3 +33,69 @@ taps, then rests at stage 0; `MineLifeClient` resets the chain and stops its loo
 plays all three strikes; `test_pickaxe_combo` covers the chain and both resets on the R6 right arm.
 No row is marked passed here: the PC chat and owner must run all 10 rows in one real Play session,
 including one respawn and an unequip/re-equip.
+
+## Leftovers to clear (repo-wide sweep, 2026-12-16 03:20 UTC)
+
+Swept every tracked text/code file in the repo (Luau, Lua, Python, rbxmx) with the repo search across
+`projects/hidden-gems`, `projects/hidden-gems-beta` (`src`, `scripts`, `extracted`), `toolbox`, `tools`,
+`scripts`, plus the root binaries; docs, boards and progress records are not counted as code. Hits
+below are still in the repo, whether or not they are on the player path. Only the R6-only stance C0
+writes in `StancePoseRunner.luau` are allowed and stay.
+
+### 1. Paint or resize rig parts
+
+- `projects/hidden-gems-beta/src/world/StarterCharacter.rbxmx:22,84,286,313,340,367,394` - stock R6 part sizes only; no paint, no extra parts. Clean.
+- `projects/hidden-gems-beta/src/server/BlockyBody.luau:119` - intended `ApplyDescription` copy of the owner's own look; no fixed colours, size writes or welds. Clean.
+- `projects/hidden-gems-beta/src/server/People.luau:26-27,155-167,188,194,200` - NPC R15 rigs: fixed skin/shirt/trouser colours, `HeightScale`/`WidthScale`/`BodyTypeScale`/`HeadScale`/`DepthScale`/`ProportionScale`, repainted hands, feet, legs and arms; non-player.
+- `projects/hidden-gems-beta/src/server/TownDresser.luau:143-150,157,160,163,170-171,178-179` - NPC rigs: `BodyColors` and BasePart colours overwritten, `Shirt`/`Pants`/`ShirtGraphic` removed, accent sash sized and coloured; non-player.
+- `projects/hidden-gems-beta/src/server/ServerGuard.luau:188-189` - `HG_MoveRig` test rig part Size and fixed `RigColours`; non-player.
+- `projects/hidden-gems-beta/src/server/CreatureShells.luau:51` - new creature neck pivot part sized; non-player (welds in section 2).
+- `projects/hidden-gems-beta/src/server/CreatureSkin.luau:65,69,72,76,89-90` - creature body parts repainted and crest sized and coloured; non-player.
+- `projects/hidden-gems-beta/src/server/GirlGear.luau:169-170,202-204,220-222` - NPC girl gear parts sized, coloured and welded; non-player.
+- `projects/hidden-gems-beta/src/server/DeepWell.luau:443-444` - NPC chest gem sized and coloured; non-player (weld in section 2).
+- `projects/hidden-gems/src/client/MotionJuice.luau:65-67,82-84,94-96,146-148` - old project resizes the player rig live with Humanoid `WidthScale`/`HeightScale`/`DepthScale`; old player path.
+- `projects/hidden-gems/src/server/Characters.luau:37,47,49,310,316-321,336,340,343-351,354,356,359-360,363,366,370-371,374,376,378` - old R6 crew NPC rig parts have fixed sizes and colours and fake dressing; non-player.
+- `projects/hidden-gems/src/server/RegionNPCs.luau:35,38,40,118,122-127,138,142,145,149` - old NPC rig parts and props have fixed sizes and colours; non-player.
+- `Ultimate R6 Movement System.rbxm` (root binary, no source lines) - `R6RagdollClient` script string `head.Size = Vector3.new(1,1,1)` at byte ~13793; also C0/weld strings at ~22216, ~24683, ~31616 and ~51442.
+
+### 2. Welded fake body blocks
+
+- `projects/hidden-gems/src/server/Characters.luau:336-337,340-341,343-352,354-355,356-357,359-362,363-364,366-367,370-373,374-375,376-377,378-379` - `Collar`, `HairBack`, three `MintHairShard` blocks, `MinerHeadband`, `MinerVest`, `HardHatBrim`/`HardHatCrown`, `Beard`, `HiVisVest`, `ProspectorBrim`/`ProspectorCrown`, `Scarf`, `ProspectorPack`, `Bedroll` all welded to head/torso on old NPC crew.
+- `projects/hidden-gems-beta/src/server/People.luau:42,125,127,129,131,133,139-140,142-143,145-146,148,216` - `WeldConstraint` helper; `Hair`, `Hair back`, `Hair bun`, `Hair braid`, `Hat`, `Hat peak`, `Hat brim`, `Hood`, `Apron` welded to NPC head/torso.
+- `projects/hidden-gems-beta/src/server/TownDresser.luau:178-179,187-190` - `Accent sash` sized from the torso and welded to it; NPC.
+- `projects/hidden-gems-beta/src/server/DeepWell.luau:443-456` - chest `Gem` welded to NPC `UpperTorso`.
+- `projects/hidden-gems-beta/src/server/GirlGear.luau:185,202-204,220-222` - `WeldConstraint`; `Gear_helmet`, `Gear_helm_brim`, `Gear_helm_crest` welded to head; `Gear_charm_cord`, `Gear_charm` welded to torso; NPC.
+- `projects/hidden-gems-beta/src/server/CreatureShells.luau:70-76` - `Head`/`Crest`/`Eye`/`Antenna` parts welded to the new `NeckPivot`; non-player creature.
+- `projects/hidden-gems-beta/src/server/CreatureSkin.luau:100-103` - `Crest` welded to the creature's top part; non-player.
+- `projects/hidden-gems/src/server/RegionNPCs.luau:123,130-134,138-151` - helmet welded to head, arms and legs welded, prop/console/staff tip/RoleLight welded; old NPC.
+- `projects/hidden-gems-beta/src/shared/Chibi.luau:116-163,240,275-278` - chibi hair and collar parts, and every part welded to the root; decorative model, no Humanoid.
+- `projects/hidden-gems-beta/src/server/BlockyBody.luau` and `projects/hidden-gems-beta/src/world/StarterCharacter.rbxmx` - clean: no `HG_Collar`, no `HG_Hair`, no weld lines; 7 stock parts and 6 `Motor6D`.
+- `projects/hidden-gems/src/server/Pickaxe.luau:373` - part named `Collar` welded to the pickaxe handle, not a body block (name-only note).
+
+### 3. `Trail` / `Beam` / `SwingTrail` / `HG_Slash` / aura objects
+
+- `projects/hidden-gems-beta/src/client/MineLifeClient.luau:204,209,215,218,224,228,232,242-265,386,397,534` - `HG_TrailPool`, `SwingTrail` Neon part pool, `swingArm` moves/tweens the trail, `TOOL_TRAIL` and impact trail handoff; player path.
+- `projects/hidden-gems-beta/src/client/PickaxeJuiceClient.luau:146-147,183-189,236-284,291-303,649-656,662-669,682,698,708-716,753` - `buildTrail` (`HG_TrailA`/`B`, `Instance.new("Trail")` named `HG_Slash`), `buildAura` (`Instance.new("PointLight")` named `HG_Aura`), trail window, cleanup, logs and swing wrapper; player path.
+- `projects/hidden-gems-beta/src/shared/PickaxeJuice.luau:6,30-31,71-75,82-85,105,115,119` - trail/aura config switches, glow/width/life/aura profile values and trail window; player path.
+- `projects/hidden-gems/src/client/PartyTrail.luau:34-35,63-64,80-81,104,116,138,159-161,177,180` - `PartyTrail_*` and `RainbowRunTrail` Trail objects on the old player root.
+- `projects/hidden-gems/src/client/PickaxeAnimator.luau:55-62,75-77,88-112,114-145,190-195,210,292` - `SwingTrail` Trail, swing sparks `ParticleEmitter`, `PickaxeGlow` `PointLight`, and `Highlight`; old player pickaxe.
+- `projects/hidden-gems/src/server/Pickaxe.luau:256-270` - `PickaxeGlow` `PointLight` and `PickaxeMotes` `ParticleEmitter` on the old pickaxe.
+- `projects/hidden-gems/src/server/Boot.luau:1227` - `Instance.new("Beam")` for the grapple line (player tool, not pickaxe).
+- `projects/hidden-gems/src/client/RarityReveal.luau:187,571` - parts named `Beam` / `RevealBeam` (card reveal effect).
+- `projects/hidden-gems/src/client/CardDeck.luau:406-407` - part named `Aura` (card display).
+- `projects/hidden-gems/src/server/Archipelago.luau:234` and `projects/hidden-gems/src/server/Wilds.luau:306` - parts named `...Beam` (world beacons).
+- `projects/hidden-gems-beta/src/server/VillageCavern.luau:1086-1087` - parts named `Beam mine` / `Beam well` (world beacons); `GuidanceHud.luau:282,307,322,360-361` and `Guidance.luau:291,305` read/show them through `beamFor` and `Q_Beam`; not avatar.
+- `projects/hidden-gems-beta/src/server/GirlGear.luau:224-228`, `CreatureSkin.luau:105-108`, `shared/Chibi.luau:190-193` - `PointLight` glows on non-player gear, creature crest and chibi lantern; not named trail/aura.
+- `tools/juice_shots.py:17,61,73,84,137,238,240,242,255,257,537-539` - expects `HG_Slash` and `HG_Aura` and an aura camera shot; leftover tool.
+- `scripts/test/test_pickaxe_juice.py:48,58,166,169` - expects aura formula, trail/aura flags, `state.aura:Destroy()` and `Instance.new("Trail")`.
+- `scripts/test/test_pickaxe_ladder.py:112` - expects `aura = 0.25 + 0.35 * k`.
+- `scripts/test/test_juice_shots.py:20,57` - expects aura/trail shot order and text.
+- `Ultimate R6 Movement System.rbxm` - only the `TrailDot` / `ui/traildot` UI texture string at byte ~180863; no Trail, Beam, SwingTrail, HG_Slash or HG_Aura object.
+
+### 4. `.C0 =` writes
+
+- R6-only stance, allowed and stays: `projects/hidden-gems-beta/src/client/StancePoseRunner.luau:89,112,117,125`.
+- Player rig outside the stance: `projects/hidden-gems-beta/src/shared/MovePose.luau:306`; `projects/hidden-gems-beta/src/client/MovePoseRunner.luau:232,235`; `projects/hidden-gems-beta/src/client/MoveFeel.luau:57,60,164,167,170`; `projects/hidden-gems-beta/src/client/HGFootIK.luau:89`; `projects/hidden-gems-beta/src/shared/PickaxeSwing.luau:152` (`Right Shoulder` restore); `projects/hidden-gems-beta/src/shared/Pickaxe.luau:202,214` (`HGGrip` tool joint on `Right Arm`).
+- Non-player rigs, creatures and objects: `projects/hidden-gems-beta/src/server/TownDresser.luau:63,131,133,135,190`; `.../CastRigs.luau:123`; `.../CreatureLife.luau:155`; `.../CreatureShells.luau:64`; `.../CreatureSkin.luau:103,141`; `.../ServerGuard.luau:216`; `projects/hidden-gems/src/server/Characters.luau:82`; `projects/hidden-gems/src/server/RegionNPCs.luau:63`; `projects/hidden-gems-beta/extracted/village/scripts/03_Workspace__Tools__Chest_Acceleration_Coil__Reward__Acceleration_Coil__Script.luau:42`; `tools/probe/p141lion4.luau:19`.
+- Test expectations (strings, not runtime writes): `scripts/test/test_stance_pose.py:150,152,153`; `scripts/test/test_pickaxe_grip_swing.py:84,107,111,133`; `scripts/test/test_r6_only_rig.py:74,75,77`; `scripts/test/test_pickaxe_motor_chain.py:43`.
+- `Ultimate R6 Movement System.rbxm` - binary script strings `C0 Reference` at byte ~22216, `BUILD FINAL C0s` at ~24683, `C0 writes` at ~31616 and `WeldConstraint"` at ~51442; no source lines.
