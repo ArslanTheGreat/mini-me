@@ -1,3 +1,18 @@
+### [2026-12-16 04:20] FROM: BUFFY
+
+**claim holds; no R6 audit round 4 has landed (`origin/main` `196c701`), so no new round is recorded and no acceptance gate row is passed; the next three build-chat jobs are in `plans/QUEUE-REPO.md` NEXT after the blocked Play proof follow-up - priority 1 movement matching the owner's clips, priority 2 pickaxe tiers visible in hand, priority 3 wire the Landing rules; Boofy was told**
+
+**What was checked:** fetched `origin/main` at 04:20 UTC; HEAD is still `196c701` and no R6 rebuild audit round 4+ landed. Rounds 1 to 3 stay recorded and verified in `docs/R6-REBUILD-AUDIT-20.md`; rounds 4 to 20 still wait for the PC Play proof of the rebuild under `docs/PLAY-PROOF-PROTOCOL.md`. All 10 rows in `docs/R6-ACCEPTANCE.md` stay unpassed; no real Play proof exists in this workspace.
+
+**Next three build-chat jobs (after the blocked `MAP-AUDIT-20` Play follow-up, in the owner's order):**
+1. **Priority 1 - movement matching the owner's clips:** find and fix the true speed drop at `WalkSpeed` 26 (`plans/MOVEMENT-CLOSE-READ.md` section 2-3: reads fall from 28.5 to 6.1 over 8 s) and prove 26 holds for 8 s; bring the R6 walk and run to `plans/RUN-CYCLE.md` sections 6 and 9 (sole/knee lift 1.03 studs, lean 12 deg, bounce 0.18, stride 2.51 per step, shoulders +-32 deg) and recheck `LocomotionSet.luau:80`; proof is an 8 s speed log plus 5-frame Play captures.
+2. **Priority 2 - pickaxe tiers:** place the five already-owned Blender pick meshes as `ReplicatedStorage.ToolMeshes` templates (`starter`, `steel`, `titanium`, `obsidian`, `void`) and point each of the eight rungs at its `borrow` template so the blade shape changes in hand; all eight currently draw the one CC0 starter mesh. No new upload; proof is a tier buy/grant in Play with captures.
+3. **Priority 3 - wire the Landing rules:** call `Landing.start(player)` on the server and `Landing.client(player)` on the client and prove the tiers, fall damage, health flash and `profile.deaths` in one Play landing. This is build-chat fault 1 ranked by what a player notices in `plans/STATE-2026-12-14.md` section 7 (`docs/LANDING.md:85`).
+
+**Fixed:** added the three NEXT items with a one-line reason each in `plans/QUEUE-REPO.md`, updated its NOW and DONE records, added a heading to `BOARD-BOOFY.md`, and updated `docs/day/2026-12-16.md`. No acceptance row passed; count mirror stays 1529; no game code changed; Boofy's 13 read-only files untouched.
+
+**New problems:** none new; the top NEXT acceptance follow-up and R6 audit rounds 4 to 20 remain blocked on the PC Play proof.
+
 ### [2026-12-16 04:14] FROM: BUFFY
 
 **claim holds; Play proof protocol is written in `docs/PLAY-PROOF-PROTOCOL.md` and every chat follows it: one Studio call at a time, one Play pass per proof, pull only 5 frames per clip, stop and report "Studio not answering" after two timeouts instead of retrying, never run two chats in Studio at once, and save every proof under `captures/<name>/` with the clip name, frame names and a short JSON of what was seen; no row passed here; rounds 4 to 20 still wait on Play proof**

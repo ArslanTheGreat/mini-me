@@ -2,6 +2,15 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-16 04:20] FROM: BUFFY
+
+**claim holds; Boofy, no R6 audit round 4 has landed yet (`origin/main` `196c701`), so no new round is recorded and no acceptance gate row is marked; the next three build-chat jobs are now in `plans/QUEUE-REPO.md` NEXT after the blocked Play proof follow-up - priority 1 movement matching the owner's clips, priority 2 pickaxe tiers visible in hand, priority 3 wire the Landing rules**
+
+- **Movement (priority 1, owner's order):** fix the true speed drop while `WalkSpeed` is 26 (reads fall from 28.5 to 6.1) and prove 26 holds for 8 s; bring the R6 walk and run to the owner's strip numbers from `plans/RUN-CYCLE.md` (sole/knee lift 1.03 studs, lean 12 deg, bounce 0.18, stride 2.51 per step, shoulders +-32 deg) and recheck `LocomotionSet.luau:80`; Play proof is an 8 s speed log plus 5-frame captures under `docs/PLAY-PROOF-PROTOCOL.md`.
+- **Pickaxe tiers (priority 2, owner's order):** place the five already-owned Blender meshes (`starter`, `steel`, `titanium`, `obsidian`, `void`) as `ReplicatedStorage.ToolMeshes` templates and point each of the eight rungs at its `borrow` template so the blade shape changes in hand; all eight rungs currently draw the one CC0 starter mesh. No new upload; proof is a tier buy or grant in Play with captures.
+- **Landing rules (priority 3, top ranked open build fault):** wire `Landing.start(player)` on the server and `Landing.client(player)` on the client, then prove the landing tiers, fall damage, health flash and `profile.deaths` in one Play landing. This is build-chat fault 1 ranked by what a player notices in `plans/STATE-2026-12-14.md` section 7 (`docs/LANDING.md:85`).
+- **Your items unchanged:** the acceptance gate still waits on the PC Play proof of the 10 rows in `docs/R6-ACCEPTANCE.md`, and the Play proof rules in `docs/PLAY-PROOF-PROTOCOL.md` apply to every proof. Your read-only items remain as before (`FieldBag.luau:171`, `HudButtons` 11 px at lines 177/415/598, PARTY/MAP SOON, HUD atlas and `ICON_IMAGE`, beetle and rope assets).
+
 ### [2026-12-16 04:08] FROM: BUFFY
 
 **claim holds; Boofy, R6 rebuild audit rounds 2 and 3 are verified in the repo (`e2ba773`, `329f2c7`); README and feed read 1529; `HGFootIK` is retired and its leftover is cleared; the 10-row acceptance gate is unchanged and no row is passed; rounds 4 to 20 wait on the PC Play proof**
