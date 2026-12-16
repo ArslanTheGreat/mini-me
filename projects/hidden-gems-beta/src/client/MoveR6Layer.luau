@@ -58,6 +58,15 @@
 -- through the shoulder C0 closed loop, arms held just clear of the hips), the knees soften, the weight
 -- drops 0.045 studs, and a 3.2 s breath sways lean, hips, arms and body height a little. The arms ease
 -- from the walk carry into the hang over ~0.2 s and hand back to the carry over 0.16 s on the first step.
+-- Round 12 fault (round 11 Play, crouch): StancePoseRunner (+11) already lowers the hips (rootY 1.55, hip
+-- bend 93..97 deg, torso pitch 12 deg, head level), but nothing posed the arms or the pickaxe in crouch. The
+-- stock idle clip kept swinging the left arm (-40.8..23.5) and the tool-none pin held the right arm at 77 deg
+-- with the pickaxe standing in front of the face (pHeadX 1.50, pHeadFwd -0.70, pHeadUp 43.8). Fix: crouch
+-- shoulder pose in this layer (StancePoseRunner does not touch the shoulders). Right arm lifts the tool arm
+-- out to the right (pitch 78, yaw 40): the pickaxe stands clear at the right side, head up, handle off the
+-- floor. Left arm goes forward for balance (pitch 55, out 12). Both ease from the measured arm on the first
+-- crouch frame over 0.22 s (no snap in) and hold through the closed loop. Root, hips and neck stay with
+-- StancePoseRunner; stand again lowers both arms back to the relaxed idle over 0.20 s.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -70,7 +79,7 @@ MoveR6Layer.RENDER_NAME = "HG_MoveR6Layer"
 MoveR6Layer.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 9
 MoveR6Layer.RENDER_WRITER = "R6 RootJoint/hip/shoulder C0 offsets after Animator"
 
-MoveR6Layer.ROUND = 11
+MoveR6Layer.ROUND = 12
 
 -- Angles in degrees, times in seconds. enter = 0.25 s to the lean (90% at 0.25 s), leave = 0.30 s settle.
 MoveR6Layer.LEAN = {
@@ -153,6 +162,21 @@ MoveR6Layer.IDLE = {
 }
 
 local IDLE = MoveR6Layer.IDLE
+
+-- Round 12: crouch arms (shoulders only; StancePoseRunner +11 owns root/neck/hips in crouch). ease = seconds
+-- to the crouch arm pose on entering; armLeft / outLeft = left arm forward balance pitch and opening;
+-- armRight / yawRight = right arm pitch and shoulder turn to the right so the pickaxe stands clear at the
+-- right side, head up, handle off the floor.
+MoveR6Layer.CROUCH = {
+	ease = 0.22,
+	armLeft = 55.0,
+	outLeft = 12.0,
+	armRight = 78.0,
+	yawRight = 40.0,
+	clampMax = 160.0, -- left-arm closed-loop clamp in crouch (cancels the stock idle clip swing)
+}
+
+local CROUCH = MoveR6Layer.CROUCH
 
 -- Round 8: head counter-motion on Neck C0. lean / twist / bank = shares of the body lean, chest
 -- twist and turn bank the neck gives back (1 = fully level / looking ahead; lean 0.90 keeps a small
@@ -318,7 +342,6 @@ local function capture(character)
 		fallSpeed = 0,
 		landAt = nil,
 		landAmp = 0,
-		crouchW = 0,
 		crouchL = nil,
 		crouchR = nil,
 		lastYaw = nil,
@@ -433,12 +456,11 @@ local function frame(dt: number)
 	if not humanoid or not humanoid.Parent or humanoid.Health <= 0 or not rootPart or not rootPart.Parent then
 		return
 	end
-	if readStance(character) ~= "stand" then
+	local stance = readStance(character)
+	if stance ~= "stand" then
 		restore(state, "root")
 		restore(state, "leftHip")
 		restore(state, "rightHip")
-		restore(state, "leftShoulder")
-		restore(state, "rightShoulder")
 		restore(state, "neck")
 		state.lean = 0
 		state.extraLeft = 0
@@ -446,12 +468,8 @@ local function frame(dt: number)
 		state.phase = 0
 		state.twist = 0
 		state.bank = 0
-		state.armExtraLeft = 0
-		state.armExtraRight = 0
 		state.outLeft = 0
 		state.outRight = 0
-		state.armOutLeft = 0
-		state.armOutRight = 0
 		state.power = 0
 		state.powerVel = 0
 		state.runBlend = 0
@@ -465,12 +483,57 @@ local function frame(dt: number)
 		state.fallSpeed = 0
 		state.landAt = nil
 		state.landAmp = 0
-		state.crouchW = 0
+		local hips = state.joints
+		local shouldersReady = hips.leftShoulder and hips.rightShoulder and state.baseC0.leftShoulder and state.baseC0.rightShoulder and state.leftArm and state.rightArm
+		if stance == "crouch" and shouldersReady then
+			-- Round 12: crouch shoulders. Root, neck and hips stay with StancePoseRunner (+11); the shoulders are
+			-- free, so this layer poses both arms and holds the pickaxe clear. Left arm forward for balance;
+			-- right arm raised out to the right so the pickaxe stands at the right side, head up. Both ease
+			-- from the measured arm on the first crouch frame to the crouch pose over CROUCH.ease.
+			local measuredLeft = limbPitch(state.torso, state.leftArm, 0)
+			local measuredRight = limbPitch(state.torso, state.rightArm, 0)
+			if state.crouchL == nil then
+				state.crouchL = measuredLeft
+				state.crouchR = measuredRight
+			end
+			local ease = alpha(dt, CROUCH.ease)
+			state.crouchL += (CROUCH.armLeft - state.crouchL) * ease
+			state.crouchR += (CROUCH.armRight - state.crouchR) * ease
+			-- Wide clamp: in crouch the stock idle clip keeps swinging the left arm (up to -41 deg), so the
+			-- closed loop needs more than the walk clamp (60) to hold the left arm steady at 55 deg.
+			local extraL = math.clamp(state.armExtraLeft + (state.crouchL - measuredLeft), ARMS.clampMin, CROUCH.clampMax)
+			local extraR = math.clamp(state.armExtraRight + (state.crouchR - measuredRight), ARMS.clampMin, ARMS.clampMax)
+			local outL = state.armOutLeft + (CROUCH.outLeft - state.armOutLeft) * ease
+			local yawR = state.armOutRight + (CROUCH.yawRight - state.armOutRight) * ease
+			if math.abs(outL) < 0.05 then
+				outL = 0
+			end
+			state.armExtraLeft = extraL
+			state.armExtraRight = extraR
+			state.armOutLeft = outL
+			state.armOutRight = yawR
+			hips.leftShoulder.C0 = pivotAngles(state.baseC0.leftShoulder, math.rad(extraL), 0, -math.rad(outL))
+			state.wrote.leftShoulder = true
+			local deltaRight = CFrame.Angles(0, -math.rad(yawR), 0) * CFrame.Angles(math.rad(extraR), 0, 0)
+			local pivot = state.baseC0.rightShoulder.Position
+			hips.rightShoulder.C0 = CFrame.new(pivot) * deltaRight * CFrame.new(-pivot) * state.baseC0.rightShoulder
+			state.wrote.rightShoulder = true
+			publish(state, 0, 0, 0, extraL, 0, 0, MOM.firstStep)
+			return
+		end
+		restore(state, "leftShoulder")
+		restore(state, "rightShoulder")
+		state.armExtraLeft = 0
+		state.armExtraRight = 0
+		state.armOutLeft = 0
+		state.armOutRight = 0
 		state.crouchL = nil
 		state.crouchR = nil
 		publish(state, 0, 0, 0, 0, 0, 0, MOM.firstStep)
 		return
 	end
+	state.crouchL = nil
+	state.crouchR = nil
 
 	local velocity = rootPart.AssemblyLinearVelocity
 	local speed = Vector3.new(velocity.X, 0, velocity.Z).Magnitude
@@ -941,6 +1004,8 @@ print(string.format("[MoveR6] round %d tool hold (right arm): carry walk %.1f sp
 	MoveR6Layer.ROUND, TOOL.carry.walk, TOOL.carry.sprint, TOOL.swing.walk, TOOL.swing.sprint, TOOL.yaw.walk, TOOL.yaw.sprint))
 print(string.format("[MoveR6] round %d head counter: lean share %.2f, twist %.2f, bank %.2f",
 	MoveR6Layer.ROUND, HEAD.lean, HEAD.twist, HEAD.bank))
+print(string.format("[MoveR6] round %d crouch: ease %.2f s, armLeft %.1f outLeft %.1f, armRight %.1f yawRight %.1f (shoulders only; StancePoseRunner +11 owns root/neck/hips)",
+	MoveR6Layer.ROUND, CROUCH.ease, CROUCH.armLeft, CROUCH.outLeft, CROUCH.armRight, CROUCH.yawRight))
 print(string.format("[MoveR6] round %d idle: settle %.2f s, wake %.2f s, drop %.3f st, hip %.1f, lean %.1f, arms hang L %.1f R %.1f out %.1f yaw %.1f, breath %.1f s",
 	MoveR6Layer.ROUND, IDLE.settle, IDLE.wake, IDLE.drop, IDLE.hip, IDLE.lean, IDLE.arms.leftPitch, IDLE.arms.rightPitch, IDLE.arms.out, IDLE.arms.yaw, IDLE.breath.period))
 print(string.format("[MoveR6] round %d directions: strafe lead %.1f cross %.1f clipScale %.2f foreKeep %.2f roll %.1f; back reach/kick/out walk %.1f/%.1f/%.1f clipScale %.2f lean %.1f",

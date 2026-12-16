@@ -1,0 +1,30 @@
+{
+ "passes": {
+  "crouch": {
+   "clip": "C:\\Users\\tahas\\OneDrive\\Documents\\hiddengems\\mini-me\\.tmp_move\\move-clips\\r12-crouch-wob-21188000579.mp4",
+   "marker_clock": 45167.410258
+  }
+ },
+ "chosen": {
+  "crouch|enter-start": {
+   "file": "r12-crouch-enter-start.jpg",
+   "fidx": 20,
+   "t": 45167.9527
+  },
+  "crouch|entering": {
+   "file": "r12-crouch-entering.jpg",
+   "fidx": 23,
+   "t": 45168.0355
+  },
+  "crouch|holding": {
+   "file": "r12-crouch-holding.jpg",
+   "fidx": 71,
+   "t": 45169.6528
+  },
+  "crouch|stood-idle": {
+   "file": "r12-crouch-stood-idle.jpg",
+   "fidx": 144,
+   "t": 45172.0852
+  }
+ }
+}

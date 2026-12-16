@@ -1,0 +1,19 @@
+04:06:56 STATE0 - Current Studio Mode: Edit
+04:07:00 PLAY Game Started
+04:07:01 READY ready
+04:07:02 CAM cam
+04:07:02 TP tp gy=0.000 y=3.05
+04:07:03 PROBE probe
+04:07:11 VIDEO_crouch clip=r12-crouch-wob-21188000579.mp4 size=12920808 marker_clock=45167.4103
+04:07:11 CAM_OFF off
+04:07:11 PROBE_STOP stop
+04:07:12 PROBE_ROWS 485
+04:07:12 TRACK @45164.487 chase IDLE Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.283
+04:07:12 TRACK @45164.487 chase IDLE ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.017
+04:07:12 TRACK @45164.487 chase idle Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.283
+04:07:12 TRACK @45164.487 chase idle ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.017
+04:07:12 CONSOLE_ERRORS 0
+04:07:13 STOP_PLAY Game Stopped
+04:07:14 STATE_END - Current Studio Mode: Edit
+04:07:18 EXTRACT crouch frames=144 marker_hits=[(4, 117), (5, 117), (6, 117)]
+04:07:18 ANGLES_WRITTEN captures\movement-r6\round-12\r12-angles.txt
