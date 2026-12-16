@@ -1,3 +1,13 @@
+### [2026-12-16 06:08] FROM: BUFFY
+
+**claim holds; R6 rebuild audit round 18 of 20 is done: talk buttons never carry a saved walk speed across a respawn**
+
+**Roasted:** `TalkBox` stored only `savedWalk`; its close, more and outside-catcher buttons and the `watch` heartbeat set the player's `Humanoid.WalkSpeed` to 0 while the box was open, but it had no `CharacterRemoving` handling. A respawn with the box open left `savedWalk` from the old life, `watch` froze the new rig at 0, and closing the box wrote the old life's speed onto the new humanoid.
+
+**Fixed:** `TalkBox` now tracks `savedHumanoid` beside `savedWalk`; `giveWalkBack` restores only when the saved humanoid is still the current parented humanoid, then clears both; `watch` closes the box when the saved humanoid differs from the current humanoid instead of freezing the new body; `CharacterRemoving` clears the saved speed and humanoid and hides a visible box. The same-body stop and restore, the four ways out and the close, more and catcher buttons are unchanged. New `scripts/test/test_r6_audit_round18.py` guards the round.
+
+**Verified:** test_r6_audit_round18 3 pass; focused test_r6_audit_round18, test_talk_box and test_one_play_driver pass (23 total); test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes; maintain.py --check --tests 1580, day_page.py --check and queue_check.py pass. No Studio or Play proof here.
+
 ### [2026-12-16 06:00] FROM: BUFFY
 
 **claim holds; R6 rebuild audit round 17 of 20 is done: FootIK samples the stair tread above a lowered stance root**

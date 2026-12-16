@@ -284,3 +284,5 @@ R6 rebuild audit round 15 of 20 (05:44 UTC, `accd749`; repo-desk check 05:50 UTC
 R6 rebuild audit round 16 of 20 (05:52 UTC): `PlayerMoves.resetSpawn` now preserves a stance and Parkour request made during the 0.6 s spawn settle and ignores a stale character callback; the two stale desk tests `test_r6_audit_round3` and `test_first_two_minutes_audit` are fixed in this round; guarded by `test_r6_audit_round16.py` (3 tests). No Studio or Play proof here.
 
 R6 rebuild audit round 17 of 20 (06:00 UTC): `FootIK.step` now starts the foot ray at least `FootIK.STEP_UP` above the foot when the root is below that height, so crouch and prone sample the next stair tread instead of the floor under it; guarded by `test_r6_audit_round17.py` (3 tests). No Studio or Play proof here.
+
+R6 rebuild audit round 18 of 20 (06:08 UTC): `TalkBox` now tracks the saved humanoid with its saved walk speed, restores only onto the same parented humanoid, closes instead of freezing a new body, and clears the saved speed on `CharacterRemoving`; guarded by `test_r6_audit_round18.py` (3 tests). No Studio or Play proof here.

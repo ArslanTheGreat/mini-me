@@ -262,3 +262,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_r6_audit_round17 3 pass; focused 17 tests pass; `test_all_luau_parse` 140 files 0 syntax errors; beta rojo build passes; `baseline.py verify` OK; maintain.py --check --tests 1577, day_page.py --check and queue_check.py pass.
 - **New problems:** FootIK is still unwired and the stair lift at crouch and prone needs PC Play when wired; movement pose on sharp direction changes remains for a later round; no trail, aura, fake block, limb C0 write or R15 path.
 - **Not verified here:** no Studio or Play run.
+
+## 06:08 UTC - R6 rebuild audit round 18 of 20
+
+- **Findings:** `TalkBox` close, more and catcher buttons and `watch` touch the player `Humanoid.WalkSpeed` at 0 while the box is open; `savedWalk` was not tied to a humanoid and there was no `CharacterRemoving` cleanup, so a respawn with the box open left `watch` freezing the new rig and closing restored the old life's speed to the new humanoid.
+- **Fixed:** `TalkBox` tracks `savedHumanoid` beside `savedWalk`; `giveWalkBack` restores only when the saved humanoid is the current parented humanoid and clears both; `watch` closes the box when the humanoid changed instead of freezing the new rig; `CharacterRemoving` clears saved walk/humanoid and hides a visible box; same-body stop and restore and the four button exits stay; new `scripts/test/test_r6_audit_round18.py`.
+- **Checks:** test_r6_audit_round18 3 pass; test_talk_box 10 pass; test_one_play_driver 10 pass; focused 23 tests pass; `test_all_luau_parse` 140 files 0 syntax errors; beta rojo build passes; `baseline.py verify` OK; maintain.py --check --tests 1580, day_page.py --check and queue_check.py pass. `test_ui_contract` still has its pre-existing failure in read-only `HudButtons.luau` 11 px text, unchanged by this round.
+- **New problems:** the talk box across one respawn needs PC Play to see the new body keep its own walk speed; movement pose on sharp direction changes remains for round 19 or 20; no trail, aura, fake block, limb C0 write or R15 path.
+- **Not verified here:** no Studio or Play run.

@@ -42,6 +42,7 @@ local more = nil
 local shown = {}
 local hideAt = 0
 local savedWalk = nil
+local savedHumanoid = nil
 
 local function humanoid()
 	local character = player.Character
@@ -68,6 +69,7 @@ local function stopWalk()
 	local hum = humanoid()
 	if hum and hum.WalkSpeed > 0 then
 		savedWalk = hum.WalkSpeed
+		savedHumanoid = hum
 		hum.WalkSpeed = 0
 		box:SetAttribute("TalkWalk", 0)
 	end
@@ -75,10 +77,11 @@ end
 
 local function giveWalkBack()
 	local hum = humanoid()
-	if savedWalk and hum then
+	if savedWalk and savedHumanoid and savedHumanoid == hum and hum.Parent then
 		hum.WalkSpeed = savedWalk
 	end
 	savedWalk = nil
+	savedHumanoid = nil
 	if box then
 		box:SetAttribute("TalkWalk", hum and hum.WalkSpeed or -1)
 	end
@@ -275,6 +278,11 @@ local function watch()
 	end
 	-- the walk stays stopped while the box is up, even if something else writes the humanoid
 	local hum = humanoid()
+	if savedHumanoid and savedHumanoid ~= hum then
+		-- A new body owns its own walk speed; close the old life's talk instead of freezing the new rig.
+		TalkBox.hide()
+		return
+	end
 	if hum and hum.WalkSpeed ~= 0 then
 		hum.WalkSpeed = 0
 	end
@@ -291,6 +299,15 @@ local remote = ReplicatedStorage:WaitForChild("HG_Talk", 30)
 if remote and remote:IsA("RemoteEvent") then
 	remote.OnClientEvent:Connect(TalkBox.say)
 end
+
+player.CharacterRemoving:Connect(function()
+	-- The saved speed belongs to the old body; never carry it across a respawn.
+	savedWalk = nil
+	savedHumanoid = nil
+	if box and box.Visible then
+		TalkBox.hide()
+	end
+end)
 
 game:GetService("RunService").Heartbeat:Connect(watch)
 
