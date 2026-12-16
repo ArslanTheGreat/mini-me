@@ -45,7 +45,7 @@ local WANTED = { CaveBat = true, GlowMoth = true, RockBeetle = true, CaveCrab = 
 local KIND_ALIASES = {
 	bat = "CaveBat", cavebat = "CaveBat",
 	moth = "GlowMoth", glowmoth = "GlowMoth", lanternmoth = "GlowMoth",
-	beetle = "RockBeetle", rockbeetle = "RockBeetle", grub = "GeodeGrub", geodegrub = "GeodeGrub",
+	beetle = "GeodeGrub", rockbeetle = "GeodeGrub", grub = "GeodeGrub", geodegrub = "GeodeGrub",
 	crab = "CaveCrab", cavecrab = "CaveCrab", crystalcrab = "CaveCrab",
 	skitter = "SandSkitter", sandskitter = "SandSkitter",
 	mundanelion = "Mundane_Lion",
@@ -76,9 +76,27 @@ end
 
 local heads = {}
 
+-- Pass 6 round 4: not every creature names its head part `Head` or `Crest`; W02/W03 models use
+-- skull, muzzle, snout, beak, jaw, face or horn pieces, and some insects only have eyes. Try the clear
+-- head names first, then an eye as the neck anchor, so these creatures still get a NeckPivot and HeadTurn.
+local HEAD_NAMES = { "Head", "Crest", "Skull", "Muzzle", "Snout", "Beak", "Face", "Jaw", "Mouth", "Horn", "Tusk", "Mandible", "Frill", "Eye" }
+local HEAD_PIECES = {}
+for _, n in ipairs(HEAD_NAMES) do
+	HEAD_PIECES[n] = true
+end
+HEAD_PIECES.Antenna = true
+
+local function headPart(model)
+	local exact = firstPart(model, HEAD_NAMES)
+	if exact then
+		return exact
+	end
+	return nil
+end
+
 local function build(model, size)
 	local body = firstPart(model, { "Body", "Shell", "Torso", "HumanoidRootPart" })
-	local oldHead = firstPart(model, { "Head", "Crest" })
+	local oldHead = headPart(model)
 	if not body or not oldHead then
 		return nil
 	end
@@ -104,7 +122,7 @@ local function build(model, size)
 	local moved = 0
 	for _, d in ipairs(model:GetDescendants()) do
 		if d:IsA("BasePart") and d ~= neck and d ~= body then
-			if d.Name == "Head" or d.Name == "Crest" or d.Name == "Eye" or d.Name == "Antenna" then
+			if HEAD_PIECES[d.Name] then
 				local weld = Instance.new("WeldConstraint")
 				weld.Part0 = neck
 				weld.Part1 = d

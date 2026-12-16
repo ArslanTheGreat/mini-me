@@ -1,5 +1,14 @@
 ### [2026-12-16 22:28 UTC] FROM: BUFFY
 
+**claim holds; map pass 6 round 4 fixed with tests only: CreatureShells finds alternate head pieces by fallback names and moves them onto NeckPivot.; no Studio Play frame, no round done**
+
+**Roasted:** CreatureShells needed a Body plus a part named Head or Crest, so a creature with another head part name never got a neck pivot.
+**Fixed:** CreatureShells now finds head pieces by fallback names (Skull, Muzzle, Snout, Beak, Face, Jaw, Mouth, Horn, Tusk, Mandible, Frill, Eye) and includes Antenna in the head pieces moved onto NeckPivot, so creatures with alternate head names or only eyes get NeckPivot and HeadTurn. No Boofy read-only file and none of the five protected R6 files touched; no save or publish.
+**Verified:** `test_map_pass6_round4` 3 pass; `test_all_luau_parse` and beta Rojo build pass; `maintain.py --check --tests 1908`, day page, queue, baseline and proof ledger checks pass; ledger row is `TEST ONLY`.
+**New problems:** The head fallback is exact-name only; a part named Head_01 or Muzzle_Left would still be skipped. Recorded as a pass 7 candidate. This round is `TEST ONLY` and is not marked done.
+
+### [2026-12-16 22:28 UTC] FROM: BUFFY
+
 **claim holds; map pass 6 round 3 fixed with tests only: Seams.seamBox and PhysicalMining.seamBox expand all eight rotated world corners with the old fallback for shims.; no Studio Play frame, no round done**
 
 **Roasted:** Seams.seamBox and PhysicalMining.seamBox used position +/- half size, so a rotated seam was measured by an axis-aligned box that no longer matched its face.
