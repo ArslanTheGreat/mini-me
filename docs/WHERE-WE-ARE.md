@@ -158,3 +158,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **New problems:** FootIK is still unwired; the stance writer still uses the allowed R6 stance C0 writes; the PC Play proof remains separate.
 - **Not verified here:** no Studio or Play run.
 
+## 04:24 UTC - R6 rebuild audit round 6 of 20
+
+- **Findings:** Pickaxe build/fit used `gripFrames(handle)` without a hand, so `GripC0`/`GripC1` had the arm-centre zero offset instead of the R6 `-0.82` hand offset; `Pickaxe.grip` did not refresh attributes and fit did not update an existing HGGrip after scaling; ToolOwn delayed grip only checked `tool.Parent` and could grip a new respawn arm; Locomotion called `Animator:GetPlayingAnimationTracks()` unguarded and always returned false.
+- **Fixed:** `Pickaxe.gripOffset` defaults to `R6_HAND_OFFSET` when no arm is passed; build/fit/grip publish the grip attributes; fit uses the equipped `Right Arm` and updates an existing HGGrip; ToolOwn delayed grip checks the captured char and player.Character after 0.3 s; Locomotion removes the dead Animator block and returns true when ready; player client and read-only HUD files have no R15 part names.
+- **Checks:** test_r6_audit_round6 4 pass; focused 107 tests pass (1 skip); baseline.py verify OK; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1540, day_page.py --check and queue_check.py pass.
+- **New problems:** non-player creatures/NPC still use their own R15 rigs (out of scope); no trail, aura, fake block, new limb C0 write or R15 player path; the PC Play proof remains separate.
+- **Not verified here:** no Studio or Play run.
+

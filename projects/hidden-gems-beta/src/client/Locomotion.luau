@@ -50,28 +50,19 @@ local function build(char): boolean
 	if not humanoid or not root then
 		return false
 	end
-	-- one writer: the character's own Animate script would play a second, different set
-	local animate = char:FindFirstChild("Animate")
-	if animate and animate:IsA("BaseScript") then
-		-- PASS 247: REMOVED. This module disabled `Animate` and stopped every track, and it ran after
-		-- `MovePoseRunner`, so the stock script was switched off again on the frame it was switched on and no clip
-		-- could play. `Animate` has one owner now, and this module keeps only speed, jump and the state attribute.
-	end
-	for _, live in ipairs(humanoid:FindFirstChildOfClass("Animator"):GetPlayingAnimationTracks()) do
-		-- PASS 247: the track stop is gone with the disable: stopping every track is the same fault.
-	end
+	-- `MovePoseRunner` owns every locomotion track; this module only watches state and speed.
 	-- PASS 304: `tracks` and `cycles` were globals. Two characters shared one table and any script could
 	-- clobber them by name; they are local to this module now.
 	local _tracks = {}
 	current = nil
 	local _cycles = { walk = 0, run = 0 }
-	-- PASS 179: the dead loader is gone. `MovePoseRunner.clips` is the one loader in the place, so this module
+	-- PASS 179: the dead loader is gone. `MovePoseRunner` is the one loader in the place, so this module
 	-- keeps no `Animation` object and no track at all.
 	local loaded = 0
 	player:SetAttribute("HG_MoveClips", loaded)
-	print(string.format("[Move] %s: %d of %d clips, walk %d, sprint %d", Set.NAME, loaded, #Set.ORDER,
-		Config.walkSpeed or 18, Config.sprintSpeed or 26))
-	return loaded > 0
+	print(string.format("[Move] state ready for %s; MovePoseRunner owns %d clips, walk %d, sprint %d", Set.NAME,
+		#Set.ORDER, Config.walkSpeed or 18, Config.sprintSpeed or 26))
+	return true
 end
 
 local function _play(name: string)

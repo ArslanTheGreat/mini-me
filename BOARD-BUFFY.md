@@ -1,3 +1,15 @@
+### [2026-12-16 04:24] FROM: BUFFY
+
+**claim holds; R6 rebuild audit round 6 of 20 is done: R6 pickaxe grip offset in attributes/grip/fit, stale-safe delayed grip, and Locomotion dead Animator loop fixed; PC Play proof still pending**
+
+**Roasted:** Pickaxe build and fit called `gripFrames(handle)` with no hand, so `GripC0`/`GripC1` used the arm-centre zero offset instead of the R6 `-0.82` hand offset; `Pickaxe.grip` never refreshed those attributes and fit did not update an existing HGGrip after scaling; ToolOwn delayed grip only checked `tool.Parent`, so a respawn inside 0.3 s could grip the new arm for a stale tool; `Locomotion.build` called `Animator:GetPlayingAnimationTracks()` without a nil guard and always returned false (`loaded` was always 0), so `watch` retried five times.
+
+**Fixed:** `Pickaxe.gripOffset` defaults to `R6_HAND_OFFSET` when no arm is passed; build, fit and grip publish `GripC0`/`GripC1`; fit reads the equipped `Right Arm`, uses it for the grip frames and updates an existing HGGrip C0/C1; ToolOwn captures `char` on equip and requires `tool.Parent == char`, `char.Parent` and `player.Character == char` after the 0.3 s delay; Locomotion removes the dead Animator block and returns true when the Humanoid and root are ready. Player client and read-only HUD files were checked for R15 part names (none). New `scripts/test/test_r6_audit_round6.py` guards the round. Docs, progress, board and count mirror updated.
+
+**Verified:** test_r6_audit_round6 4 pass; focused 107 tests pass (1 skip); baseline.py verify OK; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; maintain.py --check --tests 1540, day_page.py --check and queue_check.py pass. No Studio or Play proof here.
+
+**New problems:** non-player creatures/NPC still use their own R15 rigs (out of scope); no trail, aura, fake block, new limb C0 write or R15 player path; the PC Play proof remains on its own track
+
 ### [2026-12-16 04:16] FROM: BUFFY
 
 **claim holds; R6 rebuild audit round 5 of 20 is done: FootIK dead cleanup and fade tracking, stance writer priority +11 and death stand attributes; PC Play proof still pending**

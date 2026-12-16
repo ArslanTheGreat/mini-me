@@ -122,3 +122,5 @@ R6 rebuild audit round 3 of 20 (04:03 UTC, `329f2c7`; repo-desk check 04:08 UTC)
 R6 rebuild audit round 4 of 20 (04:08 UTC): `StarterCharacter.rbxmx` now has stock R6 C0/C1 rotations on all six Motor6D joints and stock outer hip offsets; `test_r6_audit_round4.py` guards the frames and rest joint meeting. No Studio or Play proof here.
 
 R6 rebuild audit round 5 of 20 (04:16 UTC): `FootIK` now refuses dead start, stops and cleans on `Health <= 0`, and follows the animated foot during fade-out; `StancePoseRunner` runs at Character + 11 after PickaxeSwing + 10 and publishes stand after restoring on death; guarded by `test_r6_audit_round5.py` (4 tests). No Studio or Play proof here.
+
+R6 rebuild audit round 6 of 20 (04:24 UTC): `Pickaxe` build/fit/grip now publish the R6 right-arm grip offset and fit refreshes an equipped HGGrip; `ToolOwn` delayed grip is stale-respawn safe; `Locomotion` removes the dead Animator loop and returns true when ready; player client and read-only HUD files checked for R15 part names (none); guarded by `test_r6_audit_round6.py` (4 tests). No Studio or Play proof here.

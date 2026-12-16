@@ -71,6 +71,10 @@ function Pickaxe.gripOffset(hand)
 	if hand and hand.Name == "Right Arm" then
 		return Pickaxe.R6_HAND_OFFSET
 	end
+	if not hand then
+		-- R6 is the only supported rig: build and fit publish attributes before an arm exists.
+		return Pickaxe.R6_HAND_OFFSET
+	end
 	return Vector3.zero
 end
 
@@ -194,6 +198,8 @@ function Pickaxe.grip(tool, character)
 		end
 	end
 	local c0, c1 = Pickaxe.gripFrames(handle, hand)
+	tool:SetAttribute("GripC0", c0)
+	tool:SetAttribute("GripC1", c1)
 	local existing = hand:FindFirstChild("HGGrip")
 	if existing and existing:IsA("Motor6D") and existing.Part1 == handle then
 		-- PASS 317: always write the current rest frames. An existing joint from an older grip kept its old
@@ -241,9 +247,16 @@ function Pickaxe.fit(tool)
 		handle.Size = before * factor
 	end
 	local after = handle.Size
-	local c0, c1 = Pickaxe.gripFrames(handle)
+	local owner = tool.Parent
+	local hand = if owner and owner:IsA("Model") then owner:FindFirstChild("Right Arm") else nil
+	local c0, c1 = Pickaxe.gripFrames(handle, hand)
 	tool:SetAttribute("GripC0", c0)
 	tool:SetAttribute("GripC1", c1)
+	local joint = hand and hand:FindFirstChild("HGGrip")
+	if joint and joint:IsA("Motor6D") and joint.Part1 == handle then
+		joint.C0 = c0
+		joint.C1 = c1
+	end
 	tool:SetAttribute("StudsSize", after)
 	tool:SetAttribute("StudsLongest", math.max(after.X, after.Y, after.Z))
 	tool:SetAttribute("HeadSpanStuds", after.Z)
