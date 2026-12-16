@@ -77,6 +77,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 2 round 11** - Creature swing reach respects the aim direction arc. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round11.py`. Proof: `captures/pickaxe-audit-pass2/round-11/`.
+
 - **Pass 2 round 10** - Creature swing throttle uses equipped pickaxe Cooldown. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round10.py`. Proof: `captures/pickaxe-audit-pass2/round-10/`.
 
 - **Pass 2 round 09** - Cancel previous pickup hint tween before showing a new hint. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round09.py`. Proof: `captures/pickaxe-audit-pass2/round-09/`.

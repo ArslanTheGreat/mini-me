@@ -547,16 +547,27 @@ local function tierPoints(tier, inset: number): { Vector3 }
 end
 
 -- ---------------------------------------------------------------- combat hooks
-local function swingReach(player: Player): { number }
+local function swingReach(player: Player, dir: Vector3?): { number }
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then return {} end
 	local origin = root.Position
+	local aim = dir
+	if not aim or aim.Magnitude < 0.1 then
+		aim = (root :: BasePart).CFrame.LookVector
+	end
+	aim = Vector3.new(aim.X, 0, aim.Z)
+	if aim.Magnitude < 0.1 then return {} end
+	aim = aim.Unit
 	local hits = {}
 	for i, c in ipairs(alive) do
 		local pos = c.model:GetPivot().Position
-		if (pos - origin).Magnitude <= SWING_REACH then
-			table.insert(hits, i)
+		local offset = pos - origin
+		if offset.Magnitude <= SWING_REACH then
+			local flat = Vector3.new(offset.X, 0, offset.Z)
+			if flat.Magnitude < 0.1 or flat.Unit:Dot(aim) >= 0.1 then
+				table.insert(hits, i)
+			end
 		end
 	end
 	return hits
@@ -636,11 +647,10 @@ local function startRemotes()
 		player:SetAttribute("Mine_Swings", (player:GetAttribute("Mine_Swings") or 0) + 1)
 		-- Pass 161: the seam hit moved to PhysicalMining, which binds its own listener on the same Swing remote.
 		-- One swing, one strike, and a place with no MineLife still gets a hit and a reason when it is refused.
-		_ = dir
 		local now = os.clock()
 		if now - (swingAt[player] or -1) < swingGap(player) then return end
 		swingAt[player] = now
-		local hits = swingReach(player)
+		local hits = swingReach(player, dir)
 		local ch = player.Character
 		local handPart = ch and (ch:FindFirstChild("Right Arm") or ch:FindFirstChild("HumanoidRootPart"))
 		local spot = handPart and (handPart :: BasePart).Position or Vector3.new()
