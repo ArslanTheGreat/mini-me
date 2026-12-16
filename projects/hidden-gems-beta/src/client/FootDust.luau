@@ -742,6 +742,7 @@ local function step(dt: number): ()
 		state.clock = 0
 		resetAir()
 		state.humanoid = nil
+		stopStepSounds()
 		return
 	end
 	if humanoid ~= state.humanoid then
@@ -749,7 +750,9 @@ local function step(dt: number): ()
 		state.clock = 0
 		state.phase = 0
 		state.spawnedAt = os.clock()
+		state.protectUntil = 0
 		resetAir()
+		stopStepSounds()
 	end
 	if humanoid.Health <= 0 then
 		state.clock = 0

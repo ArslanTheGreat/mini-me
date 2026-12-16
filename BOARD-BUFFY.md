@@ -1,3 +1,10 @@
+### [2026-12-16 22:37] FROM: BUCK
+
+**claim holds; movement audit pass 1 round 20: FootDust stops old step sound on body change or loss**
+
+Fixed: Both the missing-body branch and the humanoid-change branch now call stopStepSounds(); the humanoid-change branch also clears protectUntil.
+Verified: test_movement_pass1_round20 pass, focused movement tests pass, baseline OK, maintain/day/queue/truth/proof-ledger checks pass; proof captures/movement-audit-pass1/round-20/; TEST ONLY, no Studio Play claim.
+
 ### [2026-12-16 22:37 UTC] FROM: BUFFY
 
 **claim holds; map pass 7 started: 20-round plan written and round 1 DeepWell refused spend fixed with tests only; no round done, no Studio Play frame**

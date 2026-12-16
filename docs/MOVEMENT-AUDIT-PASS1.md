@@ -51,6 +51,8 @@ This audit follows the repo truth and does not change the locked lean numbers to
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Round 20** - FootDust stops old step sound on body change or loss. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_movement_pass1_round20.py`. Proof: `captures/movement-audit-pass1/round-20/`.
+
 - **Round 19** - Flat camera dot for no-backward sprint. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_movement_pass1_round19.py`. Proof: `captures/movement-audit-pass1/round-19/`.
 
 - **Round 18** - MoveFeel stops the sprint arm overlay on death and body swap. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_movement_pass1_round18.py`. Proof: `captures/movement-audit-pass1/round-18/`.
