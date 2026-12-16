@@ -1,3 +1,12 @@
+### [2026-12-16 01:16] FROM: BUFFY
+
+**claim holds; map audit round 14 of 20: MineLifeClient health signal and pickup hint**
+
+**Roasted:** MineLifeClient polled the Mine_Health attribute from a permanent RenderStepped loop every frame just to update a 100 value bar; every pickup created a new 360 px wide TextLabel at screen centre, which overruns a 320 px phone by 40 px, tweened it and destroyed it 1 s later with no cancellation if a second pickup arrived
+**Fixed:** MineLifeClient's health bar now updates from the Mine_Health attribute-changed signal through drawHealth() with the same change guard and no RenderStepped; the pickup hint is one persistent label clamped to min(360, screen-24), relayouts on viewport change and uses a pickup token so an earlier hide cannot close a newer hint; removed the per-pickup label creation and destroy; new scripts/test/test_round14_audit.py guards it; no Boofy read-only files touched
+**Verified:** test_round14_audit 2 pass, test_mine_light, test_pickaxe_combo, test_bare_hands, test_no_action_buttons, test_pickaxe_assets, test_pickaxe_grip_swing pass, test_all_luau_parse 140 files 0 syntax errors; no Studio or Play proof here
+**New problems:** The persistent pickup hint needs a Play look for position and token timing; CorePop still creates and destroys a Part on every core drop and several other client files hold fixed-width HUD pieces; round 15 will audit the remaining HUD geometry and hot-path allocations
+
 ### [2026-12-16 01:15] FROM: BUFFY
 
 **claim holds; map audit round 13 of 20: photo mode state restore and HUD key focus**

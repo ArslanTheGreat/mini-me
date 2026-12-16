@@ -102,8 +102,10 @@ local function healthColor(h: number): Color3
 	return Color3.fromRGB(242, 126, 110)
 end
 
+-- Pass 169: the health bar follows the Mine_Health attribute signal instead of a RenderStepped poll, and
+-- only writes when the value changes.
 local lastShown = 100
-RunService.RenderStepped:Connect(function()
+local function drawHealth()
 	local h = player:GetAttribute("Mine_Health")
 	if type(h) ~= "number" then h = 100 end
 	h = math.clamp(h, 0, 100)
@@ -113,7 +115,51 @@ RunService.RenderStepped:Connect(function()
 		fill.BackgroundColor3 = healthColor(h)
 		hpText.Text = tostring(math.floor(h + 0.5))
 	end
-end)
+end
+player:GetAttributeChangedSignal("Mine_Health"):Connect(drawHealth)
+drawHealth()
+
+-- Pass 169: one persistent pickup hint instead of a new label per pickup, clamped to the screen width.
+local function screenWidth(): number
+	local camera = workspace.CurrentCamera
+	return camera and camera.ViewportSize.X or 1280
+end
+local pickupHint = Instance.new("TextLabel")
+pickupHint.Name = "PickupHint"
+pickupHint.AnchorPoint = Vector2.new(0.5, 0.5)
+pickupHint.Position = UDim2.fromScale(0.5, 0.58)
+pickupHint.Size = UDim2.fromOffset(math.min(360, math.max(220, screenWidth() - 24)), 44)
+pickupHint.BackgroundTransparency = 1
+pickupHint.Font = Enum.Font.GothamBlack
+pickupHint.TextSize = 20
+pickupHint.TextColor3 = Color3.fromRGB(255, 255, 255)
+pickupHint.Text = "CORE COLLECTED"
+pickupHint.Visible = false
+pickupHint.TextTransparency = 1
+pickupHint.Parent = gui
+local pickupToken = 0
+
+local function showPickupHint(rank: Color3)
+	pickupToken += 1
+	local token = pickupToken
+	pickupHint.TextColor3 = rank
+	pickupHint.Position = UDim2.fromScale(0.5, 0.58)
+	pickupHint.TextTransparency = 0
+	pickupHint.Visible = true
+	TweenService:Create(pickupHint, TweenInfo.new(0.9), { TextTransparency = 1, Position = UDim2.fromScale(0.5, 0.5) }):Play()
+	task.delay(1, function()
+		if pickupToken == token then
+			pickupHint.Visible = false
+		end
+	end)
+end
+
+local hintCamera = workspace.CurrentCamera
+if hintCamera then
+	hintCamera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+		pickupHint.Size = UDim2.fromOffset(math.min(360, math.max(220, screenWidth() - 24)), 44)
+	end)
+end
 
 -- Pass 90: no button on the game view. A tap anywhere in the world swings, a mouse click swings, and F
 -- swings on a keyboard. The handlers at the foot of this file already cover every one of those.
@@ -434,21 +480,7 @@ if remotes then
 	if pickup then
 		pickup.OnClientEvent:Connect(function(rank, tier)
 			print("[Mining] picked up the " .. tostring(tier) .. " core")
-			local hint = Instance.new("TextLabel")
-			hint.AnchorPoint = Vector2.new(0.5, 0.5)
-			hint.Position = UDim2.fromScale(0.5, 0.58)
-			hint.Size = UDim2.fromOffset(360, 44)
-			hint.BackgroundTransparency = 1
-			hint.Font = Enum.Font.GothamBlack
-			hint.TextSize = 20
-			hint.TextColor3 = rank
-			hint.Text = "CORE COLLECTED"
-			hint.Parent = gui
-			hint.TextTransparency = 0
-			TweenService:Create(hint, TweenInfo.new(0.9), { TextTransparency = 1, Position = UDim2.fromScale(0.5, 0.5) }):Play()
-			task.delay(1, function()
-				hint:Destroy()
-			end)
+			showPickupHint(rank)
 		end)
 	end
 end
