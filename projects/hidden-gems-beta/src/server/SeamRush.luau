@@ -211,17 +211,44 @@ end
 
 -- ---------------------------------------------------------------- the heavy core
 local function CoreReward(player: Player, tierId: string)
-	local ok = pcall(function()
+	local ok, paid = pcall(function()
 		local Save = require(script.Parent:WaitForChild("Save"))
 		local Mining = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Mining"))
 		local kind = if tierId == "vault" then "tier2" elseif tierId == "dark" then "seam" else "tier1"
 		local core = Mining.makeCore(kind, math.random(), math.random())
-		table.insert(Save.profile(player).cores, core)
+		-- Pass 6 round 19: use MiningService.addCores so the bag normalises string-keyed saves and
+		-- enforces the 24-core cap instead of inserting a 25th core straight into the profile.
+		local okMining, MiningService = pcall(function()
+			return require(script.Parent:WaitForChild("MiningService"))
+		end)
+		if okMining and MiningService and type(MiningService.addCores) == "function" then
+			local held = MiningService.addCores(player, core)
+			if not held then
+				Save.toast(player, "Bag is full")
+				return false
+			end
+			Save.toast(player, "Banked a " .. tostring(core.label or "core"))
+			return true
+		end
+		-- Fallback for a headless shim without MiningService: same normalise and cap rule.
+		local profile = Save.profile(player)
+		local list = type(profile.cores) == "table" and profile.cores or {}
+		local arr = {}
+		for _, v in pairs(list) do
+			table.insert(arr, v)
+		end
+		if #arr >= 24 then
+			Save.toast(player, "Bag is full")
+			return false
+		end
+		table.insert(arr, core)
+		profile.cores = arr
 		Save.push(player)
-		Save.toast(player, "Banked a " .. core.label)
+		Save.toast(player, "Banked a " .. tostring(core.label or "core"))
 		Save.save(player)
+		return true
 	end)
-	return ok
+	return ok and paid == true
 end
 
 local bankCore: (Player) -> ()
@@ -323,15 +350,22 @@ end
 
 function SeamRush.paid(player: Player, seam: Model)
 	if not seam:GetAttribute("Rush") or seam:GetAttribute("RushPaid") then
-		return
+		return false
 	end
-	seam:SetAttribute("RushPaid", true)
 	local tierId = seam:GetAttribute("SeamTier") or "timber"
 	local pay = SeamRush.PAY[tierId] or 30
-	local _, total = pcall(function()
+	-- Pass 6 round 20: only mark RushPaid after the DeepWell payout succeeds; a failed payout leaves
+	-- the seam open for a retry instead of losing the triple Shards forever.
+	local beforeDust = tonumber(player:GetAttribute("DW_Shards")) or 0
+	local ok, total = pcall(function()
 		local DeepWell = require(script.Parent:WaitForChild("DeepWell"))
 		return DeepWell.addDust(player, pay)
 	end)
+	if not (ok and type(total) == "number" and total > beforeDust) then
+		print(string.format("[Rush] triple Shards payout failed for %s on %s; seam left open", player.Name, tierId))
+		return false
+	end
+	seam:SetAttribute("RushPaid", true)
 	print(string.format("[Rush] triple Shards paid: %d for %s (3 x %d), Shards now %s", pay, player.Name, math.floor(pay / 3),
 		tostring(total)))
 	-- a rush is a seam, so it also pays Glimmer at the Config seam price
@@ -344,6 +378,7 @@ function SeamRush.paid(player: Player, seam: Model)
 		local Guidance = require(script.Parent:WaitForChild("Guidance"))
 		Guidance.seamBroke(player, tierId)
 	end)
+	return true
 end
 
 function SeamRush.openNow(forcedTier: string?)
