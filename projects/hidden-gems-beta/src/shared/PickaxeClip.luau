@@ -72,13 +72,14 @@ PickaxeClip.KEYS = {
 }
 
 -- PASS 301: THE THREE-STRIKE COMBO.
--- Master's words: "three hits from three angles in a row, slower and heavier, then loop."
+-- Master's words: "three hits from three angles in a row, slower and heavier."
 -- Every strike is still a 20-frame clip at 30 fps with contact on frame 7. The weight comes from the hold
 -- after the clip (28, 30 and 32 frames) and from the follow-through key moving later (12, 13 and 14).
 --   strike 1  down-and-across  20 + 28 = 48 frames, contact 7, follow 12
 --   strike 2  wide roll        20 + 30 = 50 frames, contact 7, follow 13
 --   strike 3  short chop       20 + 32 = 52 frames, contact 7, follow 14
--- The buffered chain runs 1 -> 2 -> 3 -> 1: 48 + 50 + 52 = 150 frames = 5.0 s at 30 fps.
+-- ONE CLICK runs the whole chain 1 -> 2 -> 3 by itself, then rests at stage 0:
+--   48 + 50 + 52 = 150 frames = 5.0 s at 30 fps. The next click starts strike 1 again.
 PickaxeClip.COMBO_STRIKE_COUNT = 3
 PickaxeClip.COMBO_STRIKE_FRAMES = 20
 PickaxeClip.COMBO_HOLD_FRAMES = { 28, 30, 32 }
@@ -87,7 +88,7 @@ PickaxeClip.COMBO_TOTAL_FRAMES = 150
 PickaxeClip.COMBO_TOTAL_SECONDS = 150 / 30 -- 5.0 s
 PickaxeClip.COMBO_CONTACT_FRAMES = { 7, 7, 7 }
 PickaxeClip.COMBO_FOLLOW_FRAMES = { 12, 13, 14 }
-PickaxeClip.COMBO_LOOP = { 2, 3, 1 }
+PickaxeClip.COMBO_LOOP = { 2, 3, 0 } -- next stage after 1, 2, 3; 0 rests after the third strike
 
 -- The pose rows for the three strikes. A helper keeps the old clip's key rows and every test's row scan
 -- reading only the base clip above; the combo rows are built here with the same four joint fields.
@@ -238,7 +239,10 @@ end
 function PickaxeClip.nextStage(stage: number)
 	local n = tonumber(stage) or 1
 	n = math.clamp(math.floor(n), 1, #PickaxeClip.STRIKES)
-	return (n % #PickaxeClip.STRIKES) + 1
+	if n >= #PickaxeClip.STRIKES then
+		return 0 -- the third strike ends the chain; the next click starts strike 1
+	end
+	return n + 1
 end
 
 function PickaxeClip.contactFramesText(): string
@@ -256,16 +260,16 @@ function PickaxeClip.describeCombo(): string
 			row.stage, row.name, row.frames, row.holdFrames, row.totalFrames,
 			row.contactFrame, row.contactTime, row.followFrame)
 	end
-	return string.format("combo %d strikes, %d frames = %.4f s; %s; contacts %s; loop 1->2->3->1",
+	return string.format("combo %d strikes, %d frames = %.4f s; %s; contacts %s; one click chains 1->2->3",
 		PickaxeClip.COMBO_STRIKE_COUNT, PickaxeClip.COMBO_TOTAL_FRAMES, PickaxeClip.COMBO_TOTAL_SECONDS,
 		table.concat(parts, "; "), PickaxeClip.contactFramesText())
 end
 
 -- PASS 301: THE COMBO INPUT AND TIMING.
--- One tap starts strike 1. A tap during the 20-frame stroke is too fast: ignored, no queue and no skip.
--- A tap during the hold after the stroke buffers exactly one next strike; it starts when the hold ends.
--- No tap during the hold is too slow: the chain rests at 0 and the next tap starts strike 1. The buffered
--- sequence loops 1 -> 2 -> 3 -> 1. The hold is also the pause that makes each strike read heavier.
+-- One tap starts strike 1 and runs the whole chain 1 -> 2 -> 3 by itself, then rests at 0.
+-- An extra tap during the chain is ignored: no queue, no restart and no skip.
+-- The holds after the strokes (28, 30, 32 frames) are the pauses that make each strike read heavier.
+-- The chain is fresh after a comboReset (a respawn or a re-equip): the next tap starts strike 1 again.
 local COMBO_EPS = 1e-6
 
 function PickaxeClip.newCombo()
@@ -295,27 +299,9 @@ function PickaxeClip.comboTap(state)
 		state.lastAction = "start"
 		return "start", 1
 	end
-	local row = PickaxeClip.strike(state.stage)
-	local clipTime = PickaxeClip.COMBO_STRIKE_FRAMES / PickaxeClip.FPS
-	if state.elapsed < clipTime - COMBO_EPS then
-		state.lastAction = "fast"
-		return "ignore", state.stage
-	end
-	local totalTime = row.totalFrames / PickaxeClip.FPS
-	if state.elapsed < totalTime - COMBO_EPS then
-		if state.buffered then
-			state.lastAction = "duplicate"
-			return "ignore", state.stage
-		end
-		state.buffered = true
-		state.lastAction = "buffer"
-		return "buffer", state.stage
-	end
-	state.stage = 1
-	state.elapsed = 0
-	state.buffered = false
-	state.lastAction = "slow"
-	return "slow", 1
+	-- One click owns the whole 3-hit chain; another click during it cannot restart, queue or skip.
+	state.lastAction = "busy"
+	return "ignore", state.stage
 end
 
 function PickaxeClip.comboStep(state, dt: number)
@@ -331,20 +317,18 @@ function PickaxeClip.comboStep(state, dt: number)
 		if carry < COMBO_EPS then
 			carry = 0
 		end
-		if state.buffered then
-			local nextStage = PickaxeClip.nextStage(fromStage)
+		local nextStage = PickaxeClip.nextStage(fromStage)
+		if nextStage > 0 then
 			state.stage = nextStage
 			state.elapsed = carry
 			state.buffered = false
-			if nextStage == 1 then
-				state.loops = (state.loops or 0) + 1
-			end
 			state.lastAction = "advance"
 			return "advance", nextStage, fromStage
 		end
 		state.stage = 0
 		state.elapsed = 0
 		state.buffered = false
+		state.loops = (state.loops or 0) + 1
 		state.lastAction = "end"
 		return "end", 0, fromStage
 	end

@@ -13,19 +13,23 @@ session by the owner, including one respawn.
 | 4 | No fixed jacket or white glove or shoe colours | Torso, arms, hands, legs and feet show the owner's own avatar colours; no painted fixed jacket torso, blue trousers, white gloves or white shoes. |
 | 5 | Legs never pass the torso in walk or sprint | During a walk and a full sprint, every leg part stays below the torso; no leg lifts through or clips into the torso on any frame. |
 | 6 | Stock R6 walk and run visible | The stock R6 idle, walk and run animations show in Play; the legs and arms move in the stock R6 walk and run and do not look frozen or hand-posed. |
-| 7 | Pickaxe swings three hits on a click | One click (or tap) makes the pickaxe play the three-hit swing in order, with all three arm swings visible. |
-| 8 | No yellow trail or aura | No yellow swing trail, no `SwingTrail` part, no `HG_Slash` ribbon and no bright pickaxe aura or glow appear during or after a swing. |
+| 7 | Pickaxe swings three hits on a click | One click (or tap) starts strike 1 and runs strikes 1 -> 2 -> 3 by itself, with all three arm swings visible on `Right Arm` and no extra clicks needed. |
+| 8 | No yellow trail or aura | No yellow swing trail, no `SwingTrail` part, no `HG_Slash` ribbon and no bright pickaxe aura or glow appear during or after a swing, after a respawn or after an unequip/re-equip. |
 | 9 | Pickaxe stays in the right hand | The pickaxe stays gripped in the R6 right arm (`Right Arm`) through idle, walk, sprint and swing; it never drops, floats or jumps to the left hand or back. |
-| 10 | Swing works after a respawn | After one death and respawn, the next click still plays the full three-hit swing with the pickaxe in the right hand; no missing arm motion, no yellow trail and no aura. |
+| 10 | Swing works after a respawn | After one death and respawn, and after an unequip/re-equip, the next single click still plays the full three-hit swing 1 -> 2 -> 3 with the pickaxe in the right hand; no missing arm motion, no yellow trail and no aura. |
 
 ## How to record the result
 
 Write PASS or FAIL for each row with one line of what you saw, on `BOARD-BUFFY.md`. The milestone is
 done only when all 10 rows pass in the same Play session after a respawn.
 
-Open faults today (2026-12-16 03:07 UTC) that block a clean pass until the build chat's next push
-lands: mashup dressing in the owner-played build/place (`HG_Collar`, `HG_Hair`, fixed colours;
-rows 3 and 4), legs through torso from `MovePoseRunner.luau` `joint.C0` writes (row 5), no live
-pickaxe swing (`PickaxeSwing.luau` / `MineLifeClient.luau`; rows 7, 9 and 10), and the yellow swing
-trail in `MineLifeClient.luau` `swingArm` and `PickaxeJuiceClient.luau` (row 8). Row 1 and row 2
-also need the owner's own Play check on the rebuilt place; row 6 is unverified in this workspace.
+Repo status (2026-12-16 03:29 UTC): the four 03:07 blockers were fixed in the repo at 03:16 UTC,
+and two follow-up Play-read faults are fixed now. No trail or aura builder exists in any respawn or
+tool re-bind path (`PickaxeJuiceClient` `bindTool`/`releaseTool`/`watchCharacter`/`CharacterAdded`,
+`MineLifeClient` `swingArm`/`CharacterAdded`); `test_pickaxe_juice` fails if one returns. One click
+starts strike 1 and `PickaxeClip.comboStep` runs the full chain 1 -> 2 -> 3 by itself, ignores extra
+taps, then rests at stage 0; `MineLifeClient` resets the chain and stops its loop on respawn
+(`CharacterAdded`) and on tool `Unequipped`, so the next click after a respawn or re-equip still
+plays all three strikes; `test_pickaxe_combo` covers the chain and both resets on the R6 right arm.
+No row is marked passed here: the PC chat and owner must run all 10 rows in one real Play session,
+including one respawn and an unequip/re-equip.

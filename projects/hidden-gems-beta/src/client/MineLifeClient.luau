@@ -337,15 +337,8 @@ local function swing()
 	local action, stage = PickaxeClip.comboTap(combo)
 	if action == "start" then
 		startStrike(stage)
-	elseif action == "slow" then
-		print("[Swing] hold ended with no tap: too slow, so this tap starts stage 1 again")
-		startStrike(stage)
-	elseif action == "buffer" then
-		publishCombo(stage, "hold", true)
-		print(string.format("[Swing] tap during stage %d hold: stage %d buffered for the hold end",
-			stage, PickaxeClip.nextStage(stage)))
 	else
-		print(string.format("[Swing] tap during stage %d stroke: too fast, ignored; no queue and no skipped stage", stage))
+		print(string.format("[Swing] tap during combo stage %d: ignored; one click runs strikes 1 to 3", stage))
 	end
 end
 
@@ -363,11 +356,11 @@ end
 local function comboBeat(dt)
 	local action, stage, fromStage = PickaxeClip.comboStep(combo, dt)
 	if action == "advance" then
-		print(string.format("[Swing] stage %d hold ended: starting stage %d", fromStage, stage))
+		print(string.format("[Swing] stage %d ended: auto-chaining stage %d", fromStage, stage))
 		startStrike(stage)
 	elseif action == "end" then
 		publishCombo(0, "idle", false)
-		print(string.format("[Swing] stage %d hold ended with no tap: combo rests, next tap starts stage 1", fromStage))
+		print(string.format("[Swing] stage %d ended: 3-hit combo complete, next tap starts stage 1", fromStage))
 	end
 	if combo.stage == 0 then
 		stopComboLoop()
@@ -562,7 +555,13 @@ local function hookTool(tool: Instance)
 	end)
 	asTool.Unequipped:Connect(function()
 		-- keep the hook: the connection still exists after a re-equip, so clearing it here would connect
-		-- Activated twice and fire two swings on one click
+		-- Activated twice and fire two swings on one click. Clear a running chain so the first click after
+		-- the re-equip runs the full three-hit combo again.
+		if combo.stage ~= 0 then
+			PickaxeClip.comboReset(combo)
+			stopComboLoop()
+			publishCombo(0, "idle", false)
+		end
 		print(string.format("[Swing] %s put away", tool.Name))
 	end)
 	print(string.format("[Swing] tool hooked: %s, Handle %s, RequiresHandle %s", tool.Name,

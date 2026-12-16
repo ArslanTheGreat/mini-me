@@ -62,6 +62,13 @@ Spec only. No game code. Phone-first: every move works with one thumb at a time.
 - **Final QC (round 20, `6dc44bf3`):** no key changed after round 3. PhotoHelper now exposes
   `_G.HG_SHOT` and `_G.HG_CAM_RELEASE`; it adds no on-screen button. The only failing UI contract
   row is the read-only `HudButtons` 11 px font.
+- **Respawn/re-equip guard and one-click combo (03:29 UTC):** `PickaxeJuiceClient` and
+  `MineLifeClient` have no trail or aura builder in any respawn or tool re-bind path;
+  `test_pickaxe_juice` fails if one returns. One click starts strike 1 and `PickaxeClip`
+  auto-chains strikes 1 -> 2 -> 3, ignores extra taps, then rests at stage 0. `MineLifeClient`
+  resets the chain and stops its loop on respawn (`CharacterAdded`) and on tool `Unequipped`, so the
+  next click after a respawn or re-equip still plays all three strikes; `test_pickaxe_combo` guards
+  it. PC Play check still pending.
 
 ## 2. The one-thumb rule
 - No move may need two touches at once. One move is one hold, one tap or one auto trigger.

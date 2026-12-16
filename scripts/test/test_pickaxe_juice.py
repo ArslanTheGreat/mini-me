@@ -179,6 +179,41 @@ class ClientOnlyTest(unittest.TestCase):
         self.assertNotIn("MeshPart", self.client)
         self.assertIn('Instance.new("Part")', self.client)  # only the pooled hit flash/chips/numbers
 
+    def test_respawn_and_tool_rebind_cannot_rebuild_trail_or_aura(self) -> None:
+        client = self.client
+        mine = text(CLIENT / "MineLifeClient.luau")
+
+        def block(source: str, start: str, end: str) -> str:
+            at = source.index(start)
+            return source[at:source.index(end, at)]
+
+        def clean(body: str) -> str:
+            return "\n".join(line.split("--", 1)[0] for line in body.splitlines()).lower()
+
+        def trail_faults(label: str, body: str) -> list[str]:
+            found = []
+            code = clean(body)
+            for gone in ("instance.new", "trail", "aura", "hg_slash", "pointlight", "attachment", "beam"):
+                if gone in code:
+                    found.append(f"{label}: {gone}")
+            return found
+
+        blocks = {
+            "juice bindTool": block(client, "local function bindTool(tool)", "local function releaseTool()"),
+            "juice releaseTool": block(client, "local function releaseTool()", "local function watchCharacter(character)"),
+            "juice watchCharacter": block(client, "local function watchCharacter(character)", "local remotes = ReplicatedStorage:WaitForChild("),
+            "juice CharacterAdded": block(client, "player.CharacterAdded:Connect(function(character)", "Players.PlayerRemoving:Connect"),
+            "mine swingArm": block(mine, "local function swingArm(onImpact)", "local function toolOnCharacter()"),
+            "mine CharacterAdded": block(mine, "player.CharacterAdded:Connect(function()", "return \"MineLifeClient ready\""),
+        }
+        for label, body in blocks.items():
+            self.assertEqual([], trail_faults(label, body),
+                             "respawn or tool rebind can bring the trail/aura back: " + label)
+        # The guard catches the old respawn/rebind pattern: creating a trail or aura in a rebind path.
+        bad = 'local function watchCharacter(character)\n\tlocal trail = Instance.new("Trail")\nend\n'
+        self.assertTrue(trail_faults("regressed respawn", bad),
+                        "the respawn trail guard must fail when a rebind builds a trail or aura")
+
 
 if __name__ == "__main__":
     unittest.main()

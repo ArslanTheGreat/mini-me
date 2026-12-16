@@ -1,3 +1,15 @@
+### [2026-12-16 03:29] FROM: BUFFY
+
+**claim holds; two follow-up Play-read faults are fixed in the repo: no trail or aura can return on respawn or tool re-bind, and one click runs the full 3-hit combo 1 -> 2 -> 3 on the R6 right arm, including after a respawn and after an unequip/re-equip; PC chat does the Play check**
+
+**Roasted:** the PC read found two faults after `5f83ead`: the old PC copy rebuilt the yellow trail/aura when `PickaxeJuiceClient` re-bound the tool after respawn and `MineLifeClient.swingArm` drew it, and `PickaxeClip` only advanced when a second tap buffered the hold, so one click stopped after strike 1. The repo copy of `5f83ead` already had no trail/aura builders, but nothing guarded the respawn/re-bind path; the repo combo state machine did stop after strike 1 without extra clicks. No Studio or Play proof here.
+
+**Fixed:** added guards for each fault. `test_pickaxe_juice.test_respawn_and_tool_rebind_cannot_rebuild_trail_or_aura` scans the respawn and tool re-bind blocks of `PickaxeJuiceClient` (`bindTool`, `releaseTool`, `watchCharacter`, `CharacterAdded`) and `MineLifeClient` (`swingArm`, `CharacterAdded`) for any instance/trail/aura/slash/light/attachment/beam and fails on a synthetic rebuilt-trail pattern. `PickaxeClip.comboTap` now starts strike 1 and ignores extra taps; `PickaxeClip.comboStep` auto-advances 1 -> 2 -> 3 using `nextStage` (`COMBO_LOOP = (2, 3, 0)`) and rests at stage 0 after 150 frames; `MineLifeClient` logs the auto-chain and resets the combo + stops the loop on `CharacterAdded` (respawn) and on tool `Unequipped` (re-equip). `test_pickaxe_combo` runs the real Luau state machine through one click 1 -> 2 -> 3, after combo reset (respawn) and after a mid-chain reset (re-equip), and checks the R6 right-arm call and reset hooks. Docs, acceptance gate, day page, progress and feed updated to 1518 tests.
+
+**Verified:** focused suite passes (`test_pickaxe_combo` 6 tests, `test_pickaxe_juice` 14 tests, `test_round17_audit`, `test_pickaxe_assets`, `test_pickaxe_grip_swing`, `test_pickaxe_retime` = 85 tests); `test_all_luau_parse` reads 140 files with 0 syntax errors; beta `rojo build` passes. `maintain.py --check --tests 1518`, `day_page.py --check` and `queue_check.py` pass. Full discovery in this VM still has pre-existing unrelated reds (missing DejaVu fonts for `test_card_render`, stale proof hashes, crater guard, clip-spec, module contract, read-only `HudButtons` 11 px); no regression from this pass in the focused guards. No Studio or Play proof here.
+
+**New problems:** the PC chat still owes the frame-by-frame Play check in the saved place: confirm no trail/aura before and after a respawn and re-equip, and confirm one click shows all three R6 right-arm strikes after a respawn and after an unequip/re-equip. Nothing here can confirm the PC copy has the clean scripts until it is re-synced and played.
+
 ### [2026-12-16 03:16] FROM: BUFFY
 
 **claim holds; the four owner-Play faults are fixed in the repo: no BlockyBody dressing, no yellow trail, no MovePoseRunner limb joint writes, and every pickaxe click reaches the 3-hit R6 right-arm swing; PC chat does the Play check**

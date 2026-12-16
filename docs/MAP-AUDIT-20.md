@@ -314,6 +314,16 @@ UTC; no game code changed here, no Studio read and no Play run.
   `MovePoseRunner`/`MovePose`, no yellow trail or aura, and the combo clock is declared before
   `startStrike` so every pickaxe click reaches the 3-hit R6 right-arm swing. The PC chat still owes
   the Play check.
+- **Two follow-up Play-read faults fixed in repo 03:29 UTC:** no trail or aura builder exists in
+  the respawn or tool re-bind paths of `PickaxeJuiceClient` or `MineLifeClient`, and
+  `test_pickaxe_juice` fails if one returns. `PickaxeClip.comboTap` starts strike 1 and
+  `PickaxeClip.comboStep` auto-advances 2 -> 3 then rests at stage 0 (extra taps during the chain
+  are ignored); `MineLifeClient` resets the chain and stops its loop on `CharacterAdded` and on tool
+  `Unequipped`, so one click still runs all three strikes after a respawn or re-equip.
+  `test_pickaxe_combo` covers the full chain and both resets on the R6 right arm. Focused tests pass,
+  `test_all_luau_parse` reads 140 files with 0 syntax errors, beta `rojo build` passes, and
+  `maintain.py --check --tests 1518`, `day_page.py --check` and `queue_check.py` pass. The PC chat
+  still owes the Play check.
 
 ## R6 acceptance gate for the R6 milestone (2026-12-16 03:07 UTC)
 
@@ -329,15 +339,19 @@ workspace has no Studio or Play, so no row is marked passed here.
 | 4 | No fixed jacket or white glove or shoe colours | Torso, arms, hands, legs and feet show the owner's own avatar colours; no painted fixed jacket torso, blue trousers, white gloves or white shoes. |
 | 5 | Legs never pass the torso in walk or sprint | During a walk and a full sprint, every leg part stays below the torso; no leg lifts through or clips into the torso on any frame. |
 | 6 | Stock R6 walk and run visible | The stock R6 idle, walk and run animations show in Play; the legs and arms move in the stock R6 walk and run and do not look frozen or hand-posed. |
-| 7 | Pickaxe swings three hits on a click | One click (or tap) makes the pickaxe play the three-hit swing in order, with all three arm swings visible. |
-| 8 | No yellow trail or aura | No yellow swing trail, no `SwingTrail` part, no `HG_Slash` ribbon and no bright pickaxe aura or glow appear during or after a swing. |
+| 7 | Pickaxe swings three hits on a click | One click (or tap) starts strike 1 and runs strikes 1 -> 2 -> 3 by itself, with all three arm swings visible on `Right Arm` and no extra clicks needed. |
+| 8 | No yellow trail or aura | No yellow swing trail, no `SwingTrail` part, no `HG_Slash` ribbon and no bright pickaxe aura or glow appear during or after a swing, after a respawn or after an unequip/re-equip. |
 | 9 | Pickaxe stays in the right hand | The pickaxe stays gripped in the R6 right arm (`Right Arm`) through idle, walk, sprint and swing; it never drops, floats or jumps to the left hand or back. |
-| 10 | Swing works after a respawn | After one death and respawn, the next click still plays the full three-hit swing with the pickaxe in the right hand; no missing arm motion, no yellow trail and no aura. |
+| 10 | Swing works after a respawn | After one death and respawn, and after an unequip/re-equip, the next single click still plays the full three-hit swing 1 -> 2 -> 3 with the pickaxe in the right hand; no missing arm motion, no yellow trail and no aura. |
 
-Repo fixes for those four faults landed at 03:16 UTC: no BlockyBody dressing (the saved place must
-still be cleaned in Studio by the PC chat), no limb joint writes in `MovePoseRunner`/`MovePose`, no
-yellow trail or aura, and the pickaxe click path reaches the 3-hit R6 swing. No row is marked passed
-here: the owner and PC chat must run all 10 rows in one real Play session, including one respawn.
+Repo fixes for those four faults landed at 03:16 UTC, and two follow-up Play-read faults were fixed
+at 03:29 UTC: no trail or aura builder exists in any respawn or tool re-bind path
+(`PickaxeJuiceClient`, `MineLifeClient`) and `test_pickaxe_juice` guards it; one click now runs the
+full 3-hit chain 1 -> 2 -> 3 on the R6 `Right Arm` by itself, extra taps are ignored, and
+`MineLifeClient` resets the chain on respawn and tool `Unequipped` so the next click after a respawn
+or re-equip still plays all three strikes (`test_pickaxe_combo`). No row is marked passed here: the
+owner and PC chat must run all 10 rows in one real Play session, including one respawn and an
+unequip/re-equip.
 
 
 ## Round 1 starting points

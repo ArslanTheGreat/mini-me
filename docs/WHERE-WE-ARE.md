@@ -102,13 +102,18 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
   local functions existed, so the click threw a nil-global error before `PickaxeSwing.play`. They
   are now forward-declared before `startStrike`; the client `hasPickaxe` gate is gone; any left click
   with the pickaxe plays the 3-hit R6 right-arm swing.
+- **Follow-up faults fixed (03:29 UTC):** no trail or aura can return on respawn or tool re-bind;
+  `test_pickaxe_juice` guards every respawn/re-bind block in `PickaxeJuiceClient` and
+  `MineLifeClient`. One click now runs strikes 1 -> 2 -> 3 on its own on the R6 right arm, extra taps
+  are ignored, and the chain resets on respawn and on tool `Unequipped` so the next click after a
+  respawn or re-equip still plays all three strikes; `test_pickaxe_combo` covers it.
 - **Checks here:** focused suite passes (`test_blocky_body`, `test_pickaxe_juice`,
   `test_pickaxe_combo`, `test_pickaxe_assets`, `test_pickaxe_grip_swing`, `test_pickaxe_ik`,
   `test_pickaxe_motor_chain`, `test_pickaxe_retime`, `test_move_pose`, `test_move_pose_runner`,
   `test_movement_upgrade`, `test_round17_audit`, `test_backward_walk`, `test_baseline`,
   `test_locomotion_owner`, `test_mine_light`, `test_bare_hands`, `test_r6_only_rig`,
   `test_all_luau_parse`, `test_project_tree`, `test_place_contract`); beta `rojo build` passes;
-  `maintain.py --check --tests 1516`, `day_page.py --check` and `queue_check.py` pass. Full discovery
+  `maintain.py --check --tests 1518`, `day_page.py --check` and `queue_check.py` pass. Full discovery
   here still has pre-existing unrelated reds (missing DejaVu fonts for `test_card_render`, stale
   proof hashes, crater guard, clip-spec, module contract, read-only `HudButtons` 11 px).
 - **Not verified here:** no Studio and no Play run. The PC chat does the frame-by-frame Play check.

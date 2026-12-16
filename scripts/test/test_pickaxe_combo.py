@@ -1,6 +1,7 @@
 """Item 4: the three-strike pickaxe combo.
 
-Master's words: "three hits from three angles in a row, slower and heavier, then loop."
+Master's words: "three hits from three angles in a row, slower and heavier."
+One click runs the full 3-hit chain on the R6 right arm; the chain also starts fresh after a respawn or re-equip.
 
 Reads and runs the real `Shared/PickaxeClip` combo data and state machine with the luau
 binary when present, then guards the `PickaxeSwing` contact-frame proof and the
@@ -42,7 +43,8 @@ assert(PickaxeClip.COMBO_STRIKE_FRAMES == 20)
 assert(PickaxeClip.COMBO_TOTAL_FRAMES == 150)
 assert(math.abs(PickaxeClip.COMBO_TOTAL_SECONDS - 5.0) < 1e-9, "full combo is 5.0 s")
 assert(PickaxeClip.contactFramesText() == "7,7,7", "contact frames recorded")
-assert(PickaxeClip.COMBO_LOOP[1] == 2 and PickaxeClip.COMBO_LOOP[2] == 3 and PickaxeClip.COMBO_LOOP[3] == 1)
+assert(PickaxeClip.COMBO_LOOP[1] == 2 and PickaxeClip.COMBO_LOOP[2] == 3 and PickaxeClip.COMBO_LOOP[3] == 0,
+	"one click runs 1 -> 2 -> 3, then rests")
 
 local names = { "down-and-across", "wide roll", "short chop" }
 local holds = { 28, 30, 32 }
@@ -96,105 +98,70 @@ assert(s1.rootPitch <= 8 and s2.rootPitch <= 8 and s3.rootPitch <= 8, "root cap 
 assert(follows[1] - 7 < follows[2] - 7 and follows[2] - 7 < follows[3] - 7)
 assert(holds[1] < holds[2] and holds[2] < holds[3])
 
--- ---- state machine at 30 fps ----
+-- ---- state machine at 30 fps: ONE click runs strikes 1 -> 2 -> 3 ----
 local dt = 1 / 30
 local state = PickaxeClip.newCombo()
-assert(state.stage == 0 and state.elapsed == 0 and state.buffered == false, "new combo is idle")
+assert(state.stage == 0 and state.elapsed == 0 and state.lastAction == "idle", "new combo is idle")
+
+local function runChain(comboState, label)
+	local seen = {}
+	local ends = 0
+	local endFrame = 0
+	for frame = 1, 150 do
+		local stepAction, stepStage, fromStage = PickaxeClip.comboStep(comboState, dt)
+		if stepAction == "advance" then
+			assert(stepStage == fromStage + 1, label .. ": advance goes to the next strike")
+			seen[#seen + 1] = stepStage
+		elseif stepAction == "end" then
+			assert(frame == 150, label .. ": third strike ends on frame 150, got " .. tostring(frame))
+			assert(fromStage == 3 and stepStage == 0, label .. ": stage 3 ends the chain")
+			ends += 1
+			endFrame = frame
+		else
+			assert(stepAction == "run", label .. ": unexpected action " .. tostring(stepAction))
+		end
+	end
+	assert(#seen == 2 and seen[1] == 2 and seen[2] == 3, label .. ": one click must chain 1 -> 2 -> 3")
+	assert(ends == 1 and endFrame == 150, label .. ": exactly one end after 150 frames")
+	assert(comboState.stage == 0 and comboState.elapsed == 0, label .. ": chain rests after strike 3")
+	assert(comboState.loops == 1, label .. ": one complete combo counted")
+end
 
 local action, stage = PickaxeClip.comboTap(state)
 assert(action == "start" and stage == 1 and state.stage == 1, "one tap starts strike 1")
+local extraAction, extraStage = PickaxeClip.comboTap(state)
+assert(extraAction == "ignore" and extraStage == 1, "extra click during the chain is ignored")
+runChain(state, "first click")
 
--- Too fast: a tap during the 20-frame stroke is ignored; no queue, no skip.
-action, stage = PickaxeClip.comboTap(state)
-assert(action == "ignore" and stage == 1 and state.buffered == false, "tap at 0 is too fast")
-for _ = 1, 10 do
-	local runAction = PickaxeClip.comboStep(state, dt)
-	assert(runAction == "run" and state.stage == 1, "still in strike 1 stroke")
+-- After a respawn or re-equip the combo is reset; the next single click still runs all three strikes.
+local function resetAndRun(label)
+	PickaxeClip.comboReset(state)
+	assert(state.stage == 0 and state.elapsed == 0 and state.loops == 0 and state.buffered == false,
+		label .. ": reset is idle")
+	local startAction, startStage = PickaxeClip.comboTap(state)
+	assert(startAction == "start" and startStage == 1, label .. ": one click starts stage 1")
+	runChain(state, label)
 end
-action, stage = PickaxeClip.comboTap(state)
-assert(action == "ignore" and stage == 1 and state.buffered == false, "tap at frame 10 is too fast")
-for _ = 1, 10 do
-	assert(PickaxeClip.comboStep(state, dt) == "run")
-end
-assert(math.abs(state.elapsed - 20 / 30) < 1e-9, "stroke ended at frame 20")
-assert(state.stage == 1, "holding at the end of strike 1")
+resetAndRun("after respawn")
 
--- Hold buffer: one tap buffers next stage; a duplicate tap is ignored.
-action, stage = PickaxeClip.comboTap(state)
-assert(action == "buffer" and stage == 1 and state.buffered == true, "tap during hold buffers")
-action, stage = PickaxeClip.comboTap(state)
-assert(action == "ignore" and stage == 1 and state.buffered == true, "duplicate buffered tap ignored")
-local lastAction = "run"
-for _ = 1, 28 do
-	lastAction = PickaxeClip.comboStep(state, dt)
-end
-assert(lastAction == "advance", "hold of 28 frames ended and buffered stage 2 starts, got " .. tostring(lastAction))
-assert(state.stage == 2 and state.buffered == false and state.elapsed == 0, "stage 2 starts at hold end")
+-- Interrupt the next chain mid-strike, as a re-equip does, then reset and run the full chain again.
+assert(select(1, PickaxeClip.comboTap(state)) == "start")
+for _ = 1, 10 do PickaxeClip.comboStep(state, dt) end
+assert(state.stage == 1, "chain is mid-strike before the re-equip")
+PickaxeClip.comboReset(state)
+assert(state.stage == 0 and state.elapsed == 0, "re-equip reset clears a chain in progress")
+assert(select(1, PickaxeClip.comboTap(state)) == "start")
+runChain(state, "after re-equip")
 
--- Stage 2: same rule, hold of 30 frames.
-for _ = 1, 20 do
-	assert(PickaxeClip.comboStep(state, dt) == "run")
-end
-action, stage = PickaxeClip.comboTap(state)
-assert(action == "buffer" and stage == 2 and state.buffered == true, "buffer stage 3 during stage 2 hold")
-for _ = 1, 30 do
-	lastAction = PickaxeClip.comboStep(state, dt)
-end
-assert(lastAction == "advance" and state.stage == 3 and state.elapsed == 0, "stage 3 starts after 50 frames")
+-- A second click after the chain ends starts a fresh three-hit combo at stage 1.
+local againAction, againStage = PickaxeClip.comboTap(state)
+assert(againAction == "start" and againStage == 1, "next click after a finished combo starts strike 1")
 
--- Stage 3: hold of 32 frames, buffered next is stage 1 (loop 1 -> 2 -> 3 -> 1).
-for _ = 1, 20 do
-	assert(PickaxeClip.comboStep(state, dt) == "run")
-end
-action, stage = PickaxeClip.comboTap(state)
-assert(action == "buffer" and stage == 3 and state.buffered == true, "buffer loop stage 1 during stage 3 hold")
-for _ = 1, 32 do
-	lastAction = PickaxeClip.comboStep(state, dt)
-end
-assert(lastAction == "advance" and state.stage == 1 and state.elapsed == 0, "loop wraps to stage 1")
-assert(state.loops == 1, "one full loop counted")
-assert(state.buffered == false, "buffer cleared on advance")
-
--- Full fastest buffered combo = 48 + 50 + 52 = 150 frames = 5.0 s.
 local totalFrames = totals[1] + totals[2] + totals[3]
 assert(totalFrames == 150)
 assert(math.abs(totalFrames * dt - 5.0) < 1e-9)
 
--- ---- too slow: no tap during hold ends the chain and the next tap starts strike 1 ----
-local slow = PickaxeClip.newCombo()
-assert(select(1, PickaxeClip.comboTap(slow)) == "start")
-local ended = false
-for _ = 1, 48 do
-	local stepAction = PickaxeClip.comboStep(slow, dt)
-	if stepAction == "end" then
-		ended = true
-	end
-end
-assert(ended == true, "no tap during hold ends stage 1")
-assert(slow.stage == 0 and slow.elapsed == 0 and slow.buffered == false)
-action, stage = PickaxeClip.comboTap(slow)
-assert(action == "start" and stage == 1, "too slow resets to strike 1, never skips")
-
--- No skip from stage 2 either: slow is at stage 1 just started.
-for _ = 1, 20 do PickaxeClip.comboStep(slow, dt) end
-assert(select(1, PickaxeClip.comboTap(slow)) == "buffer")
-for _ = 1, 28 do PickaxeClip.comboStep(slow, dt) end
-assert(slow.stage == 2, "stage 2 started from buffered stage 1")
-for _ = 1, 50 do PickaxeClip.comboStep(slow, dt) end
-assert(slow.stage == 0, "stage 2 with no buffered tap ends the chain")
-action, stage = PickaxeClip.comboTap(slow)
-assert(action == "start" and stage == 1, "stage 2 too slow resets to strike 1")
-
--- A tap in stage 2 stroke is ignored as well.
-for _ = 1, 20 do PickaxeClip.comboStep(slow, dt) end
-assert(select(1, PickaxeClip.comboTap(slow)) == "buffer")
-for _ = 1, 28 do PickaxeClip.comboStep(slow, dt) end
-assert(slow.stage == 2 and slow.buffered == false)
-for _ = 1, 10 do PickaxeClip.comboStep(slow, dt) end
-action, stage = PickaxeClip.comboTap(slow)
-assert(action == "ignore" and stage == 2 and slow.buffered == false, "tap during stage 2 stroke ignored")
-
-print(string.format("COMBO OK totalFrames=%d totalSeconds=%.4f contacts=%s stages=%d,%d,%d loop=1->2->3->1 loops=%d",
+print(string.format("COMBO OK totalFrames=%d totalSeconds=%.4f contacts=%s stages=%d,%d,%d chain=1->2->3 loops=%d",
 	PickaxeClip.COMBO_TOTAL_FRAMES, PickaxeClip.COMBO_TOTAL_SECONDS, PickaxeClip.contactFramesText(),
 	totals[1], totals[2], totals[3], state.loops))
 '''
@@ -227,7 +194,7 @@ class PickaxeComboTest(unittest.TestCase):
             run = subprocess.run([binary, str(path)], cwd=folder, capture_output=True, text=True, timeout=30)
         out = (run.stdout + run.stderr).strip()
         self.assertEqual(0, run.returncode, out)
-        self.assertIn("COMBO OK totalFrames=150 totalSeconds=5.0000 contacts=7,7,7 stages=48,50,52 loop=1->2->3->1", out)
+        self.assertIn("COMBO OK totalFrames=150 totalSeconds=5.0000 contacts=7,7,7 stages=48,50,52 chain=1->2->3", out)
 
     def test_the_frame_table_is_recorded_in_the_shared_clip(self) -> None:
         for line in (
@@ -239,7 +206,7 @@ class PickaxeComboTest(unittest.TestCase):
             "PickaxeClip.COMBO_TOTAL_SECONDS = 150 / 30",
             "PickaxeClip.COMBO_CONTACT_FRAMES = { 7, 7, 7 }",
             "PickaxeClip.COMBO_FOLLOW_FRAMES = { 12, 13, 14 }",
-            "PickaxeClip.COMBO_LOOP = { 2, 3, 1 }",
+            "PickaxeClip.COMBO_LOOP = { 2, 3, 0 }",
         ):
             self.assertIn(line, self.clip)
         for name in ('name = "down-and-across"', 'name = "wide roll"', 'name = "short chop"'):
@@ -320,13 +287,38 @@ class PickaxeComboTest(unittest.TestCase):
         for forbidden in ("WalkSpeed", "SprintStamina", "SprintWind", "SprintBar", "CameraOffset"):
             self.assertNotIn(forbidden, mine)
 
-    def test_the_contact_frames_and_slow_rule_are_reported_in_the_client_log(self) -> None:
+    def test_the_contact_frames_and_chain_are_reported_in_the_client_log(self) -> None:
         mine = self.mine
         self.assertIn('print("[Swing] combo: " .. PickaxeClip.describeCombo())', mine)
         self.assertIn('print(string.format("[Swing] stage %d/3 %s: %d frames at %d fps + %d hold = %d frames', mine)
-        self.assertIn('print(string.format("[Swing] tap during stage %d hold: stage %d buffered for the hold end"', mine)
-        self.assertIn('print(string.format("[Swing] tap during stage %d stroke: too fast, ignored; no queue and no skipped stage"', mine)
-        self.assertIn('print("[Swing] hold ended with no tap: too slow, so this tap starts stage 1 again")', mine)
+        self.assertIn('print(string.format("[Swing] tap during combo stage %d: ignored; one click runs strikes 1 to 3", stage))', mine)
+        self.assertIn('print(string.format("[Swing] stage %d ended: auto-chaining stage %d", fromStage, stage))', mine)
+        self.assertIn('print(string.format("[Swing] stage %d ended: 3-hit combo complete, next tap starts stage 1", fromStage))', mine)
+
+    def test_one_click_chains_three_strikes_on_r6_and_survives_respawn_and_reequip(self) -> None:
+        clip = self.clip
+        mine = self.mine
+        # The state machine owns the chain: no buffered tap and no slow reset are needed.
+        self.assertNotIn('return "buffer"', clip)
+        self.assertNotIn('return "slow"', clip)
+        self.assertNotIn("state.buffered = true", clip)
+        self.assertIn("local nextStage = PickaxeClip.nextStage(fromStage)", clip)
+        self.assertIn('return "advance", nextStage, fromStage', clip)
+        self.assertIn("state.loops = (state.loops or 0) + 1", clip)
+        # Respawn resets the clock and re-hooks the tool; re-equip clears a running chain.
+        self.assertIn("PickaxeClip.comboReset(combo)\n\tstopComboLoop()\n\tpublishCombo(0, \"idle\", false)", mine)
+        self.assertIn("task.wait(0.6)\n\twatchTools()", mine)
+        self.assertIn("if combo.stage ~= 0 then", mine)
+        self.assertIn("asTool.Activated:Connect(function()\n\t\tswing()", mine)
+        self.assertIn("asTool.Equipped:Connect", mine)
+        # comboBeat starts the next strike automatically and rests only after stage 3.
+        beat = mine[mine.index("local function comboBeat(dt)"):mine.index("startComboLoop = function()")]
+        self.assertIn('if action == "advance" then', beat)
+        self.assertIn("startStrike(stage)", beat)
+        self.assertIn('elseif action == "end" then', beat)
+        self.assertIn('publishCombo(0, "idle", false)', beat)
+        self.assertNotIn("buffered", beat)
+        self.assertIn('PickaxeSwing.play(ch, "swing", onImpact)', mine)
 
 
 if __name__ == "__main__":
