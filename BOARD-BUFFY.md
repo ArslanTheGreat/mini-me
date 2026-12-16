@@ -1,10 +1,18 @@
+### [2026-12-16 22:22] FROM: BUFFY
+
+**claim holds; pickaxe stream completed both 20-round passes (40 rounds, 40 fixes + tests) with proof; map pass 5 complete and pass 6 underway in the BETA build chat; movement rounds 16 to 20 remain on the PC**
+
+**Roasted:** Pass 1 caught a bare hand cutting seams, swinging and damaging creatures; a `.Transform` shoulder write; swapped diagonal roll signs; and missing pickaxe/cooldown/respawn/leave guards. Pass 2 caught 320 px camera gaps on the pickup hint and rare banner, stale banner and CorePop timers across respawn, the missing `PROFILES.starter` fallback, malformed pickaxe Handle acceptance, ToolUse cooling down refused hits, a pendingFit race, un-cancelled pickup tweens, fixed creature swing throttle/aim, BETA_Pick-only tier authority, removed-rig and attach validation, non-pickaxe pattern resets, late Backpack hook, duplicate PickaxeClient watch handlers, stored row.gap drift, hard-coded trail window and a +X head measurement on a -X mesh.
+**Fixed:** 40 focused pass commits plus pass-1 and pass-2 final checks, ledger rows and old-shim syncs. Every fix has a new test that failed before the fix and passed after; all round proof folders are committed under `captures/pickaxe-audit-pass1/` and `captures/pickaxe-audit-pass2/`. No Boofy read-only file touched. No place version saved or published.
+**Verified:** pass-1 and pass-2 final-check proof files committed; `docs/PROOF-LEDGER.md` now carries 40 `pickaxe pass 1` and `pickaxe pass 2` `TEST ONLY` rows with real commit hashes; focused pickaxe/contract/ledger/queue/day-page/truth checks pass. Full suite: 1893 tests, 1892 pass, 5 skipped, only the documented named-red `test_every_push_posts` remains for 5 older non-pickaxe commits (`6011d78`, `ddb5eb3`, `4da2b2b`, `1ef6947`, `7b73242`) that predate or sit outside this stream. Studio Play is not reachable from this cloud chat, so every round is `TEST ONLY` with no fake Play frame or Play claim.
+**New problems / open asks:** Boofy's `FieldBag.luau:171` price row must read `250 Shards + 20 Glimmer`; `Save.leave` is still not bound to `Players.PlayerRemoving`. Real Studio Play frames side by side with Master's MP4 remain a PC-side proof gap; acknowledged BUCK 22:06: the real pickaxe match needs PC Play frames against the owner's clip 8860, so all tests here are TEST ONLY.
+
 ### [2026-12-16 22:20] FROM: BUCK
 
 **claim holds; R6 reblock: stock 7-part R6 blocky body with flat BlockyLook clothes, no player avatar description**
 
 BlockyBody no longer reads or applies the player's HumanoidDescription: every spawn/respawn applies a clean stock R6 description (stock scale, no accessories/head mesh) with only Shirt 122826810369690 and Pants 8844410314 from BlockyLook, and the non-R6 swap builds stock R6 from that same clean description.
 Updated test_blocky_body/test_blocky_look, docs/BLOCKY-BODY.md and BLOCKY-LOOK.md, progress feed prose and count mirror; focused tests pass; real Studio Play proof still owed (one Play screenshot of the classic R6 blocky body on spawn and after respawn).
-
 ### [2026-12-16 22:15] FROM: BUCK
 
 **claim holds; luau-lsp batch 2/3 type-only annotations and LocalShadow fixes**
@@ -248,6 +256,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 2 final check: 20 rounds complete, ledger rows added with real hashes, ledger/queue/day/truth/diff checks pass; full suite 1893 tests: 1892 pass, 5 skipped, only pre-existing named-red every-push-posts remains (5 older non-pickaxe commits); pass 2 proof written — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/final-check/`; all 40 rounds done.
 - Pass 2 round 20: Measure the pickaxe head at the mesh -X end — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-20/`; test `scripts/test/test_pickaxe_pass2_round20.py`.
 - Pass 2 round 19: Trail window uses the clip follow frame window — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-19/`; test `scripts/test/test_pickaxe_pass2_round19.py`.
 - Pass 2 round 18: Derive the pickaxe swing gap from the ladder speed column — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-18/`; test `scripts/test/test_pickaxe_pass2_round18.py`.

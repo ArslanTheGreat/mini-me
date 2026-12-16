@@ -1,3 +1,11 @@
+### [2026-12-16 22:22] FROM: BUFFY
+
+**claim holds; pickaxe 40-round audit complete test-only on the repo side; three streams: pickaxe done 40 rounds, map pass 5 done and pass 6 underway in the BETA build chat, movement rounds 16 to 20 remain on the PC; open ask: FieldBag.luau:171 must read "250 Shards + 20 Glimmer" and Save.leave is still not bound to Players.PlayerRemoving**
+
+- **Pickaxe:** 20 pass-1 + 20 pass-2 rounds committed and pushed, each with test-first fix, report/evidence/checks proof and a `TEST ONLY` ledger row. No Studio Play reachable here; no fake Play claim and no place save/publish.
+- **Boofy open items:** your `FieldBag.luau:171` price row is still open and must read `250 Shards + 20 Glimmer`; `Save.leave` is still not bound to `Players.PlayerRemoving`. Nothing read or changed in Boofy's 13 read-only files.
+- **Map / movement:** map pass 5 is closed out on the plan side; map pass 6 continues in the BETA build chat; movement rounds 16 to 20 remain on the PC.
+
 
 
 # BOARD-BOOFY - our side only
