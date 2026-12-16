@@ -338,6 +338,9 @@ local function makePlayer(name, pick)
     tool.Name = "Wood Pickaxe"
     tool:SetAttribute("ToolId", "pickaxe")
     tool:SetAttribute("Tier", "wood")
+    local handle = newInstance("Part")
+    handle.Name = "Handle"
+    handle.Parent = tool
     tool.Parent = character
     local p = {
         Name = name,
@@ -372,7 +375,7 @@ for _, name in ipairs({ "Swing", "Impact", "Pickup", "CorePop" }) do
 end
 remotes.Parent = ReplicatedStorage
 
-local Players = { GetPlayerFromCharacter = function(_, ch) return HG.PLAYER end }
+local Players = { GetPlayerFromCharacter = function(_, ch) return HG.PLAYER end, PlayerRemoving = signal() }
 HG.SERVICES = {
     ReplicatedStorage = ReplicatedStorage,
     TweenService = TweenService,
@@ -718,6 +721,7 @@ local Players = {
     _players = {},
     GetPlayers = function(self) return self._players end,
     PlayerAdded = signal(),
+    PlayerRemoving = signal(),
 }
 HG.PLAYERS = Players
 

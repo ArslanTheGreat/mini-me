@@ -177,6 +177,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 2 round 12: PhysicalMining reads equipped pickaxe Tier before BETA_Pick — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-12/`; test `scripts/test/test_pickaxe_pass2_round12.py`.
 - Pass 2 round 11: Creature swing reach respects the aim direction arc — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-11/`; test `scripts/test/test_pickaxe_pass2_round11.py`.
 - Pass 2 round 10: Creature swing throttle uses equipped pickaxe Cooldown — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-10/`; test `scripts/test/test_pickaxe_pass2_round10.py`.
 - Pass 2 round 9: Cancel previous pickup hint tween before showing a new hint — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-09/`; test `scripts/test/test_pickaxe_pass2_round09.py`.
