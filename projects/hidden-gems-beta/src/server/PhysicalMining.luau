@@ -823,10 +823,29 @@ local function seamBox(m: Model): (CFrame?, Vector3?)
 	local min, max
 	for _, d in ipairs(m:GetDescendants()) do
 		if d:IsA("BasePart") and not (d.Parent and d.Parent.Name == "Cracks") then
-			local lo = d.Position - d.Size * 0.5
-			local hi = d.Position + d.Size * 0.5
-			min = if min then Vector3.new(math.min(min.X, lo.X), math.min(min.Y, lo.Y), math.min(min.Z, lo.Z)) else lo
-			max = if max then Vector3.new(math.max(max.X, hi.X), math.max(max.Y, hi.Y), math.max(max.Z, hi.Z)) else hi
+			local function grow(p)
+				if not min then
+					min, max = p, p
+				else
+					min = Vector3.new(math.min(min.X, p.X), math.min(min.Y, p.Y), math.min(min.Z, p.Z))
+					max = Vector3.new(math.max(max.X, p.X), math.max(max.Y, p.Y), math.max(max.Z, p.Z))
+				end
+			end
+			-- Pass 6 round 3: same rotated-corner rule as Shared/Seams.seamBox.
+			local cf = d.CFrame
+			local half = d.Size * 0.5
+			if cf and type(cf.PointToWorldSpace) == "function" then
+				for sx = -1, 1, 2 do
+					for sy = -1, 1, 2 do
+						for sz = -1, 1, 2 do
+							grow(cf:PointToWorldSpace(Vector3.new(half.X * sx, half.Y * sy, half.Z * sz)))
+						end
+					end
+				end
+			else
+				grow(d.Position - half)
+				grow(d.Position + half)
+			end
 		end
 	end
 	if not min or not max then

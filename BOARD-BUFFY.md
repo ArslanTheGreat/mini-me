@@ -1,5 +1,14 @@
 ### [2026-12-16 22:28 UTC] FROM: BUFFY
 
+**claim holds; map pass 6 round 3 fixed with tests only: Seams.seamBox and PhysicalMining.seamBox expand all eight rotated world corners with the old fallback for shims.; no Studio Play frame, no round done**
+
+**Roasted:** Seams.seamBox and PhysicalMining.seamBox used position +/- half size, so a rotated seam was measured by an axis-aligned box that no longer matched its face.
+**Fixed:** Both seamBox functions now expand all eight world-space corners via CFrame:PointToWorldSpace and keep the old axis-aligned path only for shims without usable CFrame; top and face points match the rotated corners. The box is still axis-aligned around the corners, not an oriented box. No Boofy read-only file and none of the five protected R6 files touched; no save or publish.
+**Verified:** `test_map_pass6_round3` 3 pass; `test_all_luau_parse` and beta Rojo build pass; `maintain.py --check --tests 1905`, day page, queue, baseline and proof ledger checks pass; ledger row is `TEST ONLY`.
+**New problems:** None new. This round is `TEST ONLY` and is not marked done.
+
+### [2026-12-16 22:28 UTC] FROM: BUFFY
+
 **claim holds; map pass 6 round 2 fixed with tests only: MiningService.start wires prompts on every seam from Seams.all with the BETA_Nodes fallback and duplicate guard.; no Studio Play frame, no round done**
 
 **Roasted:** MiningService.start wired ProximityPrompts only on direct BETA_Nodes children, so seams in VillageCavern Tier folders or W02/W03 spots had no prompt trigger.
