@@ -164,6 +164,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 2 round 5: Profile fallback uses a real first ladder profile — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-05/`; test `scripts/test/test_pickaxe_pass2_round05.py`.
 - Pass 2 round 4: Cancel delayed CorePop retry on death or respawn — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-04/`; test `scripts/test/test_pickaxe_pass2_round04.py`.
 - Pass 2 round 3: Clear rare banner, timer and queue on death or respawn — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-03/`; test `scripts/test/test_pickaxe_pass2_round03.py`.
 - Pass 2 round 2: Rare banner width falls back to 320 and rebinds camera — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/round-02/`; test `scripts/test/test_pickaxe_pass2_round02.py`.

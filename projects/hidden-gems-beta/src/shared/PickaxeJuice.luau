@@ -99,7 +99,10 @@ end
 function PickaxeJuice.profile(pick): any
 	local n = tonumber(pick) or 1
 	n = math.clamp(math.floor(n), 1, #PickaxeJuice.ORDER)
-	return PickaxeJuice.PROFILES[PickaxeJuice.ORDER[n]] or PickaxeJuice.PROFILES.starter
+	local first = PickaxeJuice.ORDER[1]
+	return PickaxeJuice.PROFILES[PickaxeJuice.ORDER[n]]
+		or (first and PickaxeJuice.PROFILES[first])
+		or PickaxeJuice.PROFILES.wood
 end
 
 -- The trail window in seconds, read from the clip. It starts on frame 0 and ends on the clip's last
