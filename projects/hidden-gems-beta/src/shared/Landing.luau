@@ -151,19 +151,23 @@ function Landing.died(player, character)
 		return
 	end
 	local state = watched[player]
-	if not state or state.dying then
+	if not state or state.dying or state.character ~= character then
 		return
 	end
 	state.dying = true
 	local deaths = Landing.countDeath(player)
 	state.burst = Landing.CFG.death.burst
 	character:SetAttribute("HG_RespawnAt", os.clock() + Landing.CFG.death.respawn)
+	local myChar = character
 	task.delay(Landing.CFG.death.respawn, function()
+		if watched[player] ~= state or state.character ~= myChar then
+			return
+		end
 		state.dying = false
 		state.lastY = nil
 		state.falling = false
-		if character.Parent then
-			character:SetAttribute("HG_Burst", state.burst)
+		if myChar.Parent then
+			myChar:SetAttribute("HG_Burst", state.burst)
 		end
 	end)
 	print(string.format("[Landing] %s died, death %d, respawn in %.1f s", player.Name, deaths,
@@ -210,16 +214,39 @@ function Landing.start(player)
 	if watched[player] then
 		return watched[player]
 	end
-	local state = { lastY = nil, falling = false, dying = false, deaths = 0, burst = 0 }
+	local state = { lastY = nil, falling = false, dying = false, deaths = 0, burst = 0, character = nil }
 	watched[player] = state
+	local function detach()
+		if state.connection then
+			state.connection:Disconnect()
+			state.connection = nil
+		end
+		if state.stateConnection then
+			state.stateConnection:Disconnect()
+			state.stateConnection = nil
+		end
+		if state.diedConnection then
+			state.diedConnection:Disconnect()
+			state.diedConnection = nil
+		end
+	end
 	local character = player.Character or player.CharacterAdded:Wait()
 	local function watch(char)
+		detach()
+		state.character = char
+		state.lastY = nil
+		state.falling = false
+		state.fallSpeed = 0
+		state.dying = false
+		state.burst = 0
 		local humanoid = char:WaitForChild("Humanoid")
 		local root = char:WaitForChild("HumanoidRootPart")
-		character = char
+		if state.character ~= char then
+			return
+		end
 		state.lastY = root.Position.Y
 		state.connection = RunService.Heartbeat:Connect(function()
-			if not root.Parent then
+			if not root.Parent or state.character ~= char then
 				return
 			end
 			local vy = root.AssemblyLinearVelocity.Y
@@ -227,7 +254,10 @@ function Landing.start(player)
 				state.fallSpeed = math.max(state.fallSpeed or 0, -vy)
 			end
 		end)
-		humanoid.StateChanged:Connect(function(_, new)
+		state.stateConnection = humanoid.StateChanged:Connect(function(_, new)
+			if state.character ~= char then
+				return
+			end
 			if new == Enum.HumanoidStateType.Freefall then
 				state.falling = true
 				state.fallSpeed = 0
@@ -238,7 +268,10 @@ function Landing.start(player)
 				Landing.landed(player, char, v)
 			end
 		end)
-		humanoid.Died:Connect(function()
+		state.diedConnection = humanoid.Died:Connect(function()
+			if state.character ~= char then
+				return
+			end
 			Landing.died(player, char)
 		end)
 	end

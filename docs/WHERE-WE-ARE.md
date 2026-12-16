@@ -387,3 +387,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_map_pass2_round11 3 pass; test_one_play_driver passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 - **New problems:** Landing.start adds a new Heartbeat connection per CharacterAdded without disconnecting the old one; round 12 inspects Landing.
 - **Not verified here:** no Studio or Play run.
+
+## 08:16 UTC - Map-wide pass 2 round 12 of 20
+
+- **Findings:** Landing.start set state.connection to a new Heartbeat on every CharacterAdded without disconnecting the old Heartbeat, StateChanged or Died signals, so each respawn added another set of live listeners on old parts and states. The old death timer also reset state.dying and state.lastY by reference, so a 4 s timer from the previous life could clear the new life's death guard and the new life's falling state.
+- **Fixed:** Landing now has detach() to disconnect the previous Heartbeat, StateChanged and Died connections before each new character watch, resets per-life state (character, lastY, falling, fallSpeed, dying, burst), sets state.character before WaitForChild and returns if the character changed while waiting. Each callback checks state.character == char, and Landing.died checks state.character == character and its delayed timer checks watched[player] == state and state.character == myChar. No Boofy read-only file touched.
+- **Checks:** test_map_pass2_round12 3 pass; test_landing 27 pass; test_radiant_dawn_hold passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+- **New problems:** FallSave stuck state is not cleared on respawn or leave; round 13 inspects FallSave.
+- **Not verified here:** no Studio or Play run.

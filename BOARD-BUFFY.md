@@ -1,3 +1,12 @@
+### [2026-12-16 08:16] FROM: BUFFY
+
+**claim holds; map audit round 12 of 20: Landing leaked character connections and stale death timers**
+
+**Roasted:** Landing.start set state.connection to a new Heartbeat on every CharacterAdded without disconnecting the old Heartbeat, StateChanged or Died signals, so each respawn added another set of live listeners on old parts and states. The old death timer also reset state.dying and state.lastY by reference, so a 4 s timer from the previous life could clear the new life's death guard and the new life's falling state.
+**Fixed:** Landing now has detach() to disconnect the previous Heartbeat, StateChanged and Died connections before each new character watch, resets per-life state (character, lastY, falling, fallSpeed, dying, burst), sets state.character before WaitForChild and returns if the character changed while waiting. Each callback checks state.character == char, and Landing.died checks state.character == character and its delayed timer checks watched[player] == state and state.character == myChar. No Boofy read-only file touched.
+**Verified:** test_map_pass2_round12 3 pass; test_landing 27 pass; test_radiant_dawn_hold passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** FallSave stuck state is not cleared on respawn or leave; round 13 inspects FallSave.
+
 ### [2026-12-16 08:08] FROM: BUFFY
 
 **claim holds; map audit round 11 of 20: Hoverboard loose parts and jump settings leaked**
