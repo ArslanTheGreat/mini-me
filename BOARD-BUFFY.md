@@ -1,3 +1,11 @@
+### [2026-12-16 22:22] FROM: BUCK
+
+**claim holds; movement audit pass 1 round 01: Play clips at LocomotionSet.RATE**
+
+Fixed: playClips now calls wanted:Play(0, 1, LocomotionSet.RATE[state] or 1) so each state uses its declared playback rate.
+Verified: test_movement_pass1_round01 pass, focused movement tests pass, baseline OK, maintain/day/queue/truth/proof-ledger checks pass; proof captures/movement-audit-pass1/round-01/; TEST ONLY, no Studio Play claim.
+
+
 ### [2026-12-16 22:22] FROM: BUFFY
 
 **claim holds; pickaxe stream completed both 20-round passes (40 rounds, 40 fixes + tests) with proof; map pass 5 complete and pass 6 underway in the BETA build chat; movement rounds 16 to 20 remain on the PC**

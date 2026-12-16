@@ -697,6 +697,10 @@
     {
       "title": "Map audit round 6: props, lights, signs and camp dressing on v757",
       "detail": "On BETA place 102583151469622 saved once as v757 (ACK TeamCreate/Saved/version 757/Saved to Roblox.; live Studio started on v755 while lock said v752; published stays 681; not published). Fixed/proved: 4 live gate tower White flower parts bottom 8.60 = Timber box top 8.60 at (3958.45,9.55,743.87), (3957.35,9.63,743.81), (3959.55,9.75,743.50), (3960.65,9.64,743.36), old y9.1 gone; RusticShapes boot counter cause fixed in live and synced repo (spotTrunk lowBase, crownAlreadyThere folder+bounds dx2+dz2<=196 dy -6..14, removeAirTrunks HG_SpotId skip), fresh Play boot HG_SpotCount=39 HG_TrunkCount=359 HG_CrownCount=39 HG_BareSpotCount=0; live Clutter patched in Edit with clusterGround+groundTop ground seating (before 18821/after 20446 chars) and tested in single Play via cloned repo module (137 parts rebuilt; street 48/12, plaza+CuttingHouse 28/6, mine mouth+tier one 40/12, climb 21/6; 38 remaining gap>1 parts climb-only; not boot-tested on saved v757). Audit: 862 lights place-wide, 252 heuristic flags; regions TownSurface 14119 parts/12917 visible/444 lights B0.12..3.00 R7..90, WellmouthMine 1257/44 B0.30..2.60 R6..94, SunlitLedge 1624/1458 visible/8 B0.65..1.73 R18..22, GloamingCamp 615/36 B1.80..3.00 R26..90, DeepField 2918/280 off72 B1.20..4.00 R8..120; named values in report; 223 GUI/sign entries, 0 text faults, day/night readable. New open: climb clutter 38 parts 23.5-39.0 studs; Gloaming CampTable/DeepBrazier gap 1.7, Pot 2.56, Bedroll 0.3, DeepFlame x4 B3/R60 overbright; VaultDress Ore sack x4 gap 1.15 off floor; Town_Dressing market cluster floats; RusticFinish stall goods overhang/overlap 0.62; Gloaming Reach Sleeper at (0,-1000000,0); Sunlit 8 lights for 1624 parts; DeepField ShaftLight B4/R120; 9 unanchored reward/cart lights. Focused tests 36 OK (3 skipped), new test_round6_props 6 tests, count 1882; backup local BETA-v757-20261216-2135Z diff SAFE, no place.rbxlx; proof text round-06 committed, frames f01..f09 local only. Round 6 DONE."
+    },
+    {
+      "title": "Movement audit pass 1: repo-side R6 movement fixes (TEST ONLY)",
+      "detail": "TEST ONLY, no Studio Play claim; Studio is owned by the map audit chat. Round 01 (Play clips at LocomotionSet.RATE): playClips now calls wanted:Play(0, 1, LocomotionSet.RATE[state] or 1) so each state uses its declared playback rate. Test-only proof, no Studio Play claim."
     }
   ],
   "nature": [
@@ -785,7 +789,7 @@
     "Rojo built the place to build/Hidden Gems.rbxlx with the archipelago builder, Future lighting and the seven-vehicle bay.",
     "The v57 static contract and headless spec cover seven disconnected 860-stud islands, the 3,980-stud ocean, an 860-stud Skyreach at Y 330, six vehicles including the level-1 ferry, open-water water/sub spawns, every passenger prompt, walkable beaches, headlands, skerries, the lowered lake, the reef boardwalk/dome and the single warm presentation owner. The headless spec also proves the meadow gate, camp and cairn mapped points land on the built coordinates now that content and landmarks share one scale, and that every island exposes a layout-owned landmark clearance for scatter.",
     "ArchipelagoLayout.validate() rejects overlapping islands, a channel under 120 studs, a dock that overreaches its island, an ocean surface at or above the land and a sky island below Y 250; the headless spec runs the same plan.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 1894 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 1895 Python tests mirrored.",
     "Mythical sighting probe: the new module attached to the existing LivingWorld Aurora at Frost Ridge; the still shows the beam and the stag; the module does not build a second body. The build, strict analyze and 526 tests pass.",
     "Brain: python3 scripts/research_brain.py writes state, report and history; --check passes. MuseSpotlight spec pins the daily rule. The spotlight Muse earns 2 bond points per vein; the HUD shows +2 BOND.",
     "Feel: Sky Manta climb 602; hit sparks at the hit point; saturation 0.20; the Snipe map read is a six-zone valley, not an archipelago.",
@@ -1011,7 +1015,7 @@
     "Map pass 6 round 1: TravelDoors repeated start and retry/arrival watchers; tests only, no Studio Play proof, no round marked done."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "665fcbced8f8e444a28fbee5fcfd18ed9273990deb767eaeeebe61e4eb6bc021",
+  "content_hash": "9f8836838bc935cc1ae629e67899e0188d88a62d34c7c55ffcdf9854ec6ab7fc",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ]
