@@ -451,3 +451,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_map_pass2_round19 3 pass; test_map_pass2_round11 passes; test_one_play_driver passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 - **New problems:** SeamRush giveHeavyCore overwrites an existing carried core without banking or destroying the old part; round 20 inspects SeamRush heavy-core carry and closes pass 2.
 - **Not verified here:** no Studio or Play run.
+
+## 09:20 UTC - Map-wide pass 2 round 20 of 20
+
+- **Findings:** SeamRush giveHeavyCore created a new RushCore and replaced carrier[player] without handling the old one. A second heavy core left the old part welded to the character with no bank and no destroy, captured the already-slowed WalkSpeed as its base, and slowed the player twice; banking then restored the slowed value.
+- **Fixed:** giveHeavyCore now calls bankCore(player) when carrier[player] exists before creating the new core. bankCore is declared before giveHeavyCore. A valid old core is banked and its base walk speed restored, so the new core is 80% of the true base; a stale old core is destroyed without reward. No Boofy read-only file touched.
+- **Checks:** test_map_pass2_round20 3 pass; test_map_pass2_round4 passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here. Pass 2 rounds 1 to 20 all have a fix, a test, docs and a push; final QC: all pass-2 round tests, 140-file parse, beta rojo build, baseline verify, maintain 1646, day_page, queue_check and map_audit_loop pass.
+- **New problems:** Pass 2 is complete at 20 of 20. No further pass-2 round; Studio or Play proof for any pass-2 round stays open.
+- **Not verified here:** no Studio or Play run.

@@ -224,12 +224,17 @@ local function CoreReward(player: Player, tierId: string)
 	return ok
 end
 
+local bankCore: (Player) -> ()
+
 local function giveHeavyCore(player: Player, tierId: string)
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	local humanoid = ch and ch:FindFirstChildOfClass("Humanoid")
 	if not root or not humanoid then
 		return
+	end
+	if carrier[player] then
+		bankCore(player)
 	end
 	local part = Instance.new("Part")
 	part.Name = "RushCore"
@@ -255,7 +260,7 @@ local function giveHeavyCore(player: Player, tierId: string)
 		humanoid.WalkSpeed, base))
 end
 
-local function bankCore(player: Player)
+bankCore = function(player: Player)
 	local held = carrier[player]
 	if not held then
 		return

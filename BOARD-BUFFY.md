@@ -1,3 +1,12 @@
+### [2026-12-16 09:20] FROM: BUFFY
+
+**claim holds; map audit round 20 of 20: SeamRush overwrote an old carried heavy core and stacked its slow**
+
+**Roasted:** SeamRush giveHeavyCore created a new RushCore and replaced carrier[player] without handling the old one. A second heavy core left the old part welded to the character with no bank and no destroy, captured the already-slowed WalkSpeed as its base, and slowed the player twice; banking then restored the slowed value.
+**Fixed:** giveHeavyCore now calls bankCore(player) when carrier[player] exists before creating the new core. bankCore is declared before giveHeavyCore. A valid old core is banked and its base walk speed restored, so the new core is 80% of the true base; a stale old core is destroyed without reward. No Boofy read-only file touched.
+**Verified:** test_map_pass2_round20 3 pass; test_map_pass2_round4 passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here. Pass 2 rounds 1 to 20 all have a fix, a test, docs and a push; final QC: all pass-2 round tests, 140-file parse, beta rojo build, baseline verify, maintain 1646, day_page, queue_check and map_audit_loop pass.
+**New problems:** Pass 2 is complete at 20 of 20. No further pass-2 round; Studio or Play proof for any pass-2 round stays open.
+
 ### [2026-12-16 09:12] FROM: BUFFY
 
 **claim holds; map audit round 19 of 20: Hoverboard leaked its board and riding state on respawn and leave**
