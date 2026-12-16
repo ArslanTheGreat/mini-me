@@ -55,3 +55,4 @@
 | 17 | FIXED test-only: Claim.collect keeps pending until DeepWell pays, clears it on success, and restores it and returns false on failure; added a tiny headless test hook Claim._testAttachPlot. | `test_map_pass6_round17` 3 pass; no Studio Play frame. |
 | 18 | FIXED test-only: Claim.payTrickle now adds an unpaid trickle back into pending, skips the hoist animation and returns false on failure. | `test_map_pass6_round18` 3 pass; no Studio Play frame. |
 | 19 | FIXED test-only: SeamRush.CoreReward now uses MiningService.addCores with a 24-core cap fallback, normalizes string-keyed saves instead of inserting a 25th core, and refuses with a toast when the bag is full. | `test_map_pass6_round19` 3 pass; no Studio Play frame. |
+| 20 | FIXED test-only: SeamRush.paid now marks RushPaid only after the DeepWell payout succeeds; a failed payout leaves the seam open for retry and success returns true. | `test_map_pass6_round20` 3 pass; no Studio Play frame. |

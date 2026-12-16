@@ -1,5 +1,14 @@
 ### [2026-12-16 22:30 UTC] FROM: BUFFY
 
+**claim holds; map pass 6 round 20 fixed with tests only: SeamRush.paid marks RushPaid only after a successful DeepWell payout, allowing retry on failure.; no Studio Play frame, no round done**
+
+**Roasted:** SeamRush.paid set RushPaid = true before pcall DeepWell.addDust and ignored the result, so a failed payout blocked the triple Shards forever.
+**Fixed:** SeamRush.paid now marks RushPaid only after the DeepWell payout succeeds; a failed payout leaves the seam open for retry and success returns true. No Boofy read-only file and none of the five protected R6 files touched; no save or publish.
+**Verified:** `test_map_pass6_round20` 3 pass; `test_all_luau_parse` and beta Rojo build pass; `maintain.py --check --tests 1956`, day page, queue, baseline and proof ledger checks pass; ledger row is `TEST ONLY`.
+**New problems:** None new. This round is `TEST ONLY` and is not marked done.
+
+### [2026-12-16 22:30 UTC] FROM: BUFFY
+
 **claim holds; map pass 6 round 19 fixed with tests only: SeamRush.CoreReward uses MiningService.addCores with a 24-core cap fallback and refuses a full bag with a toast.; no Studio Play frame, no round done**
 
 **Roasted:** SeamRush.CoreReward inserted the heavy core straight into Save.profile(player).cores, bypassing MiningService.cores normalization and the 24-core cap, so a full bag could get a 25th core.
