@@ -1,3 +1,10 @@
+### [2026-12-16 22:08] FROM: BUCK
+
+**claim holds; buck handoff file added for the next model at save points**
+
+Added docs/BUCK-HANDOFF.md with the standing rules, the three streams (map round 6 done at v757 / round 7 lock, pickaxe pass 2 round 20, movement audit pass 1 + captures), open items and the R6 blocky body fix.
+State is also kept in buck's local plans/mini-me.md; credentials, clip targets and open conflicts recorded.
+
 ### [2026-12-16 22:07] FROM: BUCK
 
 **claim holds; Config.nodes unchanged - repo-only 23-node reconciliation cannot prove the place nodes without Studio**
