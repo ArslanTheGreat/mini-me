@@ -479,9 +479,11 @@ function Cards.start()
 		require(script.Parent:WaitForChild("TestHarness")).start()
 	end)
 	-- Pass 101: the forest, rebuilt from one path. Old tree parts are hidden, never deleted.
+		pcall(function()
+		require(script.Parent:WaitForChild("BlockyBody")).start()
+	end)
 	pcall(function()
 		require(script.Parent:WaitForChild("TreeDepth")).start()
-	require(script.Parent:WaitForChild("BlockyBody")).start()
 	end)
 
 	local hid = hideGirlModels()

@@ -80,6 +80,33 @@ class R6OnlyRigTest(unittest.TestCase):
             self.assertIn(phrase, stance, phrase)
         self.assertNotIn("JOINT_KEYS_R15", stance)
 
+    def test_grip_legacy_swing_and_movement_have_no_r15_path(self) -> None:
+        shared = SRC / "shared"
+        client = SRC / "client"
+        files = {
+            shared / "Pickaxe.luau": ("Right Arm", "Pickaxe.R6_HAND_OFFSET"),
+            shared / "PickaxeMotorChain.luau": ("PickaxeMotorChain.ENABLED = false", "Right Shoulder"),
+            shared / "PickaxeIK.luau": ("PickaxeIK.ENABLED = false", "Right Arm"),
+            shared / "RigPart.luau": ("Right Shoulder", "Motor6D"),
+            client / "MovePoseRunner.luau": ('if item:IsA("Motor6D") then', "constraints("),
+        }
+        forbidden = ("R15", "r15", "RightHand", "RightUpperArm", "RightLowerArm",
+                     "LeftUpperArm", "LowerTorso", "UpperTorso", "AnimationConstraint")
+        for path, phrases in files.items():
+            text = read(path)
+            for phrase in phrases:
+                self.assertIn(phrase, text, f"{path.name}: {phrase}")
+            for bad in forbidden:
+                self.assertNotIn(bad, text, f"{path.name}: {bad}")
+        pickaxe = read(shared / "Pickaxe.luau")
+        self.assertIn('local hand = character:FindFirstChild("Right Arm")', pickaxe)
+        self.assertIn('if hand and hand.Name == "Right Arm" then', pickaxe)
+        runner = read(client / "MovePoseRunner.luau")
+        self.assertNotIn('elseif item:IsA("AnimationConstraint")', runner)
+        mine_life = read(SRC / "server" / "MineLife.luau")
+        self.assertIn('ch:FindFirstChild("Right Arm")', mine_life)
+        self.assertNotIn('FindFirstChild("RightHand")', mine_life)
+
 
 if __name__ == "__main__":
     unittest.main()

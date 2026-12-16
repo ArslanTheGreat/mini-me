@@ -21,11 +21,10 @@
 --   drives the shoulder on two axes - pitch and roll - and adds elbow fold and waist twist on top, which is what a
 --   person's arm does. All four are measured numbers, not guessed (pass 158, see docs/PICKAXE-SWING-BLOCKER.md).
 --
--- WHO PLAYS IT (pass 159)
---   The rig's limb joints are `AnimationConstraint`s with `IsKinematic = true`, so a script write to their
---   `Transform` is thrown away and a keyframe sequence loads at 0 seconds. `Shared/PickaxeMotorChain` adds a
---   `Motor6D` beside each constraint for the length of a swing and drives these keys through it; the constraint
---   keeps the walk and the idle. This file stays pure numbers, so a test and the log read the same values.
+-- WHO PLAYS IT
+--   The stock R6 rig has `Right Arm` on the `Right Shoulder` Motor6D under the Torso, and `RootJoint`
+--   on the HumanoidRootPart. `Shared/PickaxeSwing.playR6` drives these keys on those R6 joints; this file
+--   stays pure numbers, so a test and the log read the same values.
 
 local PickaxeClip = {}
 

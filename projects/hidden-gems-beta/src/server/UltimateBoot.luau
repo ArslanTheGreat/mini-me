@@ -5,6 +5,13 @@
 -- holds a guard, so a second caller (VillageCavern, on the next studio push) does nothing.
 
 local folder = script.Parent
+-- R6-only avatar first: hook PlayerAdded/CharacterAdded before any player can auto-spawn.
+pcall(function()
+	local BlockyBody = require(folder:WaitForChild("BlockyBody", 30))
+	if type(BlockyBody) == "table" and type(BlockyBody.start) == "function" then
+		BlockyBody.start()
+	end
+end)
 local ok, GirlUltimate = pcall(function()
 	return require(folder:WaitForChild("GirlUltimate", 60))
 end)

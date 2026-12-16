@@ -71,7 +71,7 @@ local function wantedIds(player): ({ [string]: boolean }, { string })
 	return want, order
 end
 
--- Pass 142: the imported pickaxe is held by a Motor6D (Part0 = RightHand, Part1 = Handle) in place of the
+-- Pass 142: the imported pickaxe is held by a Motor6D (Part0 = Right Arm on R6, Part1 = Handle) in place of the
 -- engine's RightGrip weld. It is installed here, on the server, the moment the tool reaches the hand, so every
 -- client sees the same grip. `gripped` keeps it to one hook per tool.
 local gripped = setmetatable({}, { __mode = "k" })

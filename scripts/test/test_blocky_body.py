@@ -59,6 +59,31 @@ class BlockyBodyTest(unittest.TestCase):
         self.assertIn("player.Character = model", swap)
         self.assertIn("character:Destroy()", swap)
         self.assertIn("return model", swap)
+        # No branch may leave the loaded non-R6 body as the player body.
+        self.assertNotIn("body stays as loaded", swap)
+        self.assertIn("Instance.new(\"HumanoidDescription\")", swap)
+        self.assertIn("Enum.HumanoidRigType.R6", swap)
+
+    def test_start_is_early_and_idempotent_on_every_spawn(self) -> None:
+        start = self.function("start")
+        self.assertIn("if BlockyBody._started then", start)
+        self.assertIn("BlockyBody._started = true", start)
+        self.assertIn("player.CharacterAdded:Connect(function(character)", start)
+        self.assertIn("BlockyBody.dress(character)", start)
+        boot = text(SRC / "server" / "UltimateBoot.luau")
+        self.assertLess(boot.index("BlockyBody.start()"), boot.index("GirlUltimate.start()"),
+                        "BlockyBody must start before the rest of server boot")
+        cards = text(SRC / "server" / "GirlCards.luau")
+        self.assertIn('require(script.Parent:WaitForChild("BlockyBody")).start()', cards)
+        self.assertLess(cards.index('require(script.Parent:WaitForChild("BlockyBody")).start()'),
+                        cards.index('require(script.Parent:WaitForChild("TreeDepth")).start()'))
+
+    def test_projects_have_no_starter_character_rig(self) -> None:
+        import json
+        for name in ("hidden-gems", "hidden-gems-beta"):
+            manifest = json.loads(text(ROOT / "projects" / name / "default.project.json"))
+            starter = manifest.get("tree", {}).get("StarterPlayer", {})
+            self.assertNotIn("StarterCharacter", starter, name + " must not ship a StarterCharacter rig")
 
     def test_swap_never_writes_face_body_or_hipheight(self) -> None:
         for forbidden in ('Instance.new("Decal")', "face.Texture", "AddAccessory",

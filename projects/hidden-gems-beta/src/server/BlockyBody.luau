@@ -7,12 +7,15 @@
 --      player's real avatar on spawn, and sets StarterPlayer.LoadCharacterAppearance = true.
 --   2. Leaves a loaded stock R6 character alone: no face decal, no body colours, no clothes, no
 --      accessories and no Humanoid.HipHeight write. R6 uses HipHeight 0.
---   3. Swaps a loaded R15 body for a stock R6 model with the same player look: the applied
---      HumanoidDescription is read from the loaded body, Players:CreateHumanoidModelFromDescription
---      builds an R6 model with that look, the root CFrame is kept, and the old body is destroyed.
+--   3. Swaps a loaded non-R6 body for a stock R6 model with the same player look inside the server
+--      `CharacterAdded` callback: the applied HumanoidDescription is read from the loaded body (with
+--      the user-id description as fallback), Players:CreateHumanoidModelFromDescription builds an R6
+--      model with that look, the root CFrame is kept, and the old body is destroyed. There is no
+--      path that leaves a non-R6 body in place.
 --
--- The module keeps the `BlockyBody.start()` / `dress(character)` API so the existing server boot in
--- `GirlCards.start()` needs no change. `Config.BLOCKY_BODY.enabled` stays the one switch.
+-- The module keeps the `BlockyBody.start()` / `dress(character)` API. `start()` is idempotent and is
+-- called from both the early `UltimateBoot` script and `GirlCards.start()`.
+-- `Config.BLOCKY_BODY.enabled` stays the one switch.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -48,22 +51,35 @@ function BlockyBody.swap(character)
 		end)
 		if okUser and userDesc then
 			desc = userDesc
-		else
-			desc = nil
 		end
 	end
 	if not desc then
-		warn("[BlockyBody] no description for " .. tostring(player.Name) .. ": body stays as loaded")
-		return nil
+		-- Never leave the loaded non-R6 body in place: fall back to a stock R6 description.
+		warn("[BlockyBody] no description for " .. tostring(player.Name) .. ": using stock R6 look")
+		desc = Instance.new("HumanoidDescription")
 	end
 	local okModel, model = pcall(function()
 		return Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)
 	end)
+	if not okModel or not model then
+		-- A fresh description is the last R6 route; the old body must never stay as the player body.
+		local okStock, stock = pcall(function()
+			local blank = Instance.new("HumanoidDescription")
+			local built = Players:CreateHumanoidModelFromDescription(blank, Enum.HumanoidRigType.R6)
+			pcall(function()
+				blank:Destroy()
+			end)
+			return built
+		end)
+		if okStock and stock then
+			model = stock
+		end
+	end
 	pcall(function()
 		desc:Destroy()
 	end)
-	if not okModel or not model then
-		warn("[BlockyBody] R6 swap failed for " .. tostring(player.Name) .. ": " .. tostring(model))
+	if not model then
+		warn("[BlockyBody] R6 swap failed for " .. tostring(player.Name))
 		return nil
 	end
 	local oldRoot = character:FindFirstChild("HumanoidRootPart")
@@ -75,7 +91,7 @@ function BlockyBody.swap(character)
 	model.Parent = character.Parent or workspace
 	player.Character = model
 	character:Destroy()
-	print(string.format("[BlockyBody] swapped loaded R15 body for stock R6 with the player's look: %s",
+	print(string.format("[BlockyBody] swapped loaded non-R6 body for stock R6 with the player's look: %s",
 		tostring(player.Name)))
 	return model
 end
@@ -88,6 +104,10 @@ function BlockyBody.start()
 	if BODY.enabled == false then
 		return false
 	end
+	if BlockyBody._started then
+		return true
+	end
+	BlockyBody._started = true
 	StarterPlayer.LoadCharacterAppearance = true
 	local blocked = StarterPlayer:FindFirstChild("StarterCharacter")
 	if blocked then
@@ -117,7 +137,7 @@ function BlockyBody.start()
 		hook(player)
 	end
 	Players.PlayerAdded:Connect(hook)
-	print(string.format("[BlockyBody] R6-only body on: appearance true, black starter removed=%s; loaded R15 bodies swap to stock R6",
+	print(string.format("[BlockyBody] R6-only body on: appearance true, black starter removed=%s; loaded non-R6 bodies swap to stock R6 inside CharacterAdded",
 		tostring(blocked ~= nil)))
 	return true
 end

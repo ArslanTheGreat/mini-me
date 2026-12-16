@@ -653,6 +653,10 @@
     {
       "title": "Chips leave the ore face outward, and the strike dust is still made per hit",
       "detail": "A chip now leaves the face outward (`9f98579`), so it no longer appears inside the rock. A strike still makes 4 to 5 chips and 4 dust motes and destroys them within 1.5 s, which is why the next code job is one reusable pool of parts: 9 parts a hit is the cost the phone pays."
+    },
+    {
+      "title": "R6-only player avatar and rig path",
+      "detail": "The player is always stock R6 with the player's own Roblox look. server/BlockyBody.luau now starts early from UltimateBoot (and stays idempotent for GirlCards), hooks PlayerAdded and CharacterAdded on every spawn and respawn, removes StarterPlayer.StarterCharacter at runtime, leaves stock R6 untouched, and swaps any loaded non-R6 body for R6 with Humanoid:GetAppliedDescription (user-id fallback, then stock R6 description) and Players:CreateHumanoidModelFromDescription; no branch leaves the non-R6 body in place. Both Rojo projects ship no StarterCharacter rig. The pickaxe grip uses Right Arm only; PickaxeMotorChain and PickaxeIK are R6-only disabled stubs; RigPart, MovePoseRunner and MineLife no longer carry R15 joint or hand lookups. New source guards in test_blocky_body.py and test_r6_only_rig.py cover the early start, idempotent hook, no StarterCharacter manifest, look-preserving swap and R6-only player paths."
     }
   ],
   "nature": [
@@ -741,7 +745,7 @@
     "Rojo built the place to build/Hidden Gems.rbxlx with the archipelago builder, Future lighting and the seven-vehicle bay.",
     "The v57 static contract and headless spec cover seven disconnected 860-stud islands, the 3,980-stud ocean, an 860-stud Skyreach at Y 330, six vehicles including the level-1 ferry, open-water water/sub spawns, every passenger prompt, walkable beaches, headlands, skerries, the lowered lake, the reef boardwalk/dome and the single warm presentation owner. The headless spec also proves the meadow gate, camp and cairn mapped points land on the built coordinates now that content and landmarks share one scale, and that every island exposes a layout-owned landmark clearance for scatter.",
     "ArchipelagoLayout.validate() rejects overlapping islands, a channel under 120 studs, a dock that overreaches its island, an ocean surface at or above the land and a sky island below Y 250; the headless spec runs the same plan.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 1513 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 1516 Python tests mirrored.",
     "Mythical sighting probe: the new module attached to the existing LivingWorld Aurora at Frost Ridge; the still shows the beam and the stag; the module does not build a second body. The build, strict analyze and 526 tests pass.",
     "Brain: python3 scripts/research_brain.py writes state, report and history; --check passes. MuseSpotlight spec pins the daily rule. The spotlight Muse earns 2 bond points per vein; the HUD shows +2 BOND.",
     "Feel: Sky Manta climb 602; hit sparks at the hit point; saturation 0.20; the Snipe map read is a six-zone valley, not an archipelago.",
@@ -905,7 +909,7 @@
     "Pass 135: two players at once were not observed (this VM runs one). They cannot differ because Lighting is one server object with no client writers left, but a second client was not seen."
   ],
   "source_hash": "2a174891a03bb47ed8a74383055bf7c2f9f4436fa91e5740556596587b04feac",
-  "content_hash": "19bace46a2849af5e8fa01c5f73d267a6b8e9644fc58983c2013564b4913feeb",
+  "content_hash": "b65a1596d94e6f43d2f948341fc11e2b9bb1a723e611dd9872aac8a6605abfab",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ]
