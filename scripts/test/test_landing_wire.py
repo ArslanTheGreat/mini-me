@@ -171,9 +171,10 @@ class LandingWireTest(unittest.TestCase):
         self.assertIn("landingHooked", start, "a second boot must not add a duplicate hook")
         # The server start call is the only one in src/server.
         for path in sorted((SRC / "server").glob("*.luau")):
-            body = "\n".join(line.split("--", 1)[0] for line in text(path).splitlines())
+            raw = path.read_bytes()
+            body = b"\n".join(line.split(b"--", 1)[0] for line in raw.splitlines())
             if path.name != "VillageCavern.luau":
-                self.assertNotIn("Landing.start(", body, path.name)
+                self.assertNotIn(b"Landing.start(", body, path.name)
 
     def test_client_boot_wires_landing_for_the_local_player(self) -> None:
         link = text(LINK)
@@ -184,9 +185,10 @@ class LandingWireTest(unittest.TestCase):
         self.assertIn("task.spawn(function()", clean)
         # The client start call is the only one in src/client.
         for path in sorted((SRC / "client").glob("*.luau")):
-            body = code(path)
+            raw = path.read_bytes()
+            body = b"\n".join(line.split(b"--", 1)[0] for line in raw.splitlines())
             if path.name != "BetaClientLink.luau":
-                self.assertNotIn("Landing.client(", body, path.name)
+                self.assertNotIn(b"Landing.client(", body, path.name)
         self.assertIn("HG_LandingErr", link, "a failed client start must be visible on the player")
 
     def test_server_wiring_runs_for_each_player_in_luau(self) -> None:
