@@ -13,6 +13,7 @@
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 1 round 2: Client swing requires a pickaxe in hand; bare hand does nothing — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-02/`; test `scripts/test/test_pickaxe_pass1_round02.py`.
 - Pass 1 round 1: Remove every Right Shoulder.Transform write; joint C0 only — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass1/round-01/`; test `scripts/test/test_pickaxe_pass1_round01.py`.
 - Pass 1 started: 20-round core pickaxe rules audit; Studio not reachable, so TEST ONLY.
 ### [2026-12-16 21:36] FROM: BUCK

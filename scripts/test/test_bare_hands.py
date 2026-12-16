@@ -452,11 +452,12 @@ class BareHandSourceTest(unittest.TestCase):
             self.assertNotIn("no pickaxe in the hand", source, name)
 
     def test_bare_hand_swing_reaches_the_server(self) -> None:
-        self.assertNotIn("hasPickaxe", self.client, "the client must not gate the R6 arm swing on a pickaxe")
+        self.assertIn("if not toolOnCharacter() then", self.client,
+                      "the client must gate the R6 arm swing on a pickaxe in hand")
+        self.assertIn("bare hand does nothing", self.client)
         self.assertIn("swingArm(function()", self.client)
         self.assertIn('PickaxeSwing.play(ch, "swing", onImpact)', self.client)
         self.assertIn("ev:FireServer(aim)", self.client)
-        self.assertIn("Bare hands still swing on the same R6 arm", self.swing)
         self.assertIn("if hasPickaxe and pick >= 2 and hits % 3 == 0 then", self.mining)
         self.assertIn("if fx and hasPickaxe then", self.mining)
 
