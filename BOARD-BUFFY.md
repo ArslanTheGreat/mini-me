@@ -76,6 +76,13 @@ test_pickaxe_pose_8860 now checks the real Lua sampler and locked values; pass 3
 Added docs/GIRLS-LIVE-AUDIT.md from the read-only Studio scan: 50 girls and 100 abilities in live-only GemkinMining, 7 live-only girls, 4 first-ability name differences, live Roster missing .mining so GemkinMine sees zero girls, one Boofy mention (PlayerMoves line 709), unknown items listed.
 No game code or config changed; existing docs untouched; laptop raw file girls-live-read.md not yet in repo.
 
+### [2026-12-16 23:15] FROM: BUCK
+
+**claim holds; R6 foot planting and stride fixed in MovePose gait and MoveStride hip writer; reversal check note added; TEST ONLY**
+
+MovePose.STRIDE walk 4.08 / sprint 5.02 with ground-distance gait phase so the stance foot holds still; new client/MoveStride.luau writes only the two R6 hip Motor6D joints after the Animator and restores on stop, air, death and stance; Locomotion starts it; scripts/test/test_move_stride.py 10 tests failed before and pass after; baseline.py verify OK.
+docs/BACK-REVERSAL-NOTE.md records the clip read (body turns to face travel), the locked v635 backpedal (180 by design) and that only the round 17 check needed fixing; docs/MOVE-POSE.md and docs/MOVEMENT-PLAY-PROOF.md updated; no Studio Play run here, no baseline number changed, sprint lean conflict kept.
+
 ### [2026-12-16 23:14] FROM: BUCK
 
 **claim holds; pickaxe clip 8860 proof ledger row records db177a50 pose fix**

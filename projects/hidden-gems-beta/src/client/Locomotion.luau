@@ -23,6 +23,8 @@ local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Co
 local _MovePoseRunner = require(script.Parent:WaitForChild("MovePoseRunner"))
 -- PASS 308: the camera roll starts here beside the pose runner; the camera code lives in MoveFeel.luau only.
 local _MoveFeel = require(script.Parent:WaitForChild("MoveFeel"))
+-- Ground-locked stride writer: feet plant and the stride reaches the clip values (MovePose.STRIDE).
+local _MoveStride = require(script.Parent:WaitForChild("MoveStride"))
 player:SetAttribute("HG_MoveStage", 2)
 
 local Locomotion = {}

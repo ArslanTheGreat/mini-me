@@ -1,0 +1,246 @@
+--!nonstrict
+-- StarterPlayerScripts/BetaClient/MoveStride
+-- Ground-locks the R6 walk and sprint legs to the clip stride in Shared/MovePose.
+--
+-- WHY THIS EXISTS
+--   The real Play proof (captures/movement-r6/proof.json) measured the stock R6 clip's stance foot at
+--   1.13 / 1.16 times the body speed (planted share 0.205 / 0.194, target 0.70) and stride separation
+--   3.36 / 3.31 studs against the clip 4.08 / 5.02. The clip cadence did not follow the ground distance
+--   and the stride was short, so the feet slid with the body.
+--
+-- WHAT IT DOES
+--   Every render frame, after the Animator, MoveFeel, PickaxeSwing and StancePoseRunner, it reads the ground
+--   distance the root covered since the last frame and advances the MovePose gait phase by that distance.
+--   During stance a foot's offset sweeps back under the body at exactly the ground speed, so the foot holds
+--   still in the world; the contact separation is MovePose.STRIDE (4.08 walk, 5.02 sprint). It writes only
+--   the two stock R6 hip Motor6D joints (Left Hip and Right Hip), pinning Transform to identity, and
+--   restores the captured base C0 on stop, death, air and respawn.
+--
+-- WHAT IT LEAVES ALONE
+--   Stance (crouch and prone) belongs to StancePoseRunner: this writer steps aside while HG_Stance is not
+--   stand. Strafes keep the stock clip. Walk 18, sprint 26, turn, walkReverse, rigidity, the walk clip id,
+--   FOV and the published pose numbers are untouched. It creates no instance and loads no animation.
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local MovePose = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("MovePose"))
+
+local player = Players.LocalPlayer
+
+local MoveStride = {}
+MoveStride.RENDER_NAME = "HG_StridePose_R6"
+MoveStride.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 12
+MoveStride.QUIET_SPEED = 0.6
+MoveStride.ALONG_SHARE = 0.5
+
+local AIR_STATES = {
+	Jumping = true,
+	Freefall = true,
+	Climbing = true,
+	Swimming = true,
+	Dead = true,
+}
+
+local state = nil
+local warned = nil
+
+local function pivotRotate(base, angle: number)
+	local pivot = base.Position
+	return CFrame.new(pivot) * CFrame.Angles(angle, 0, 0) * CFrame.new(-pivot) * base
+end
+
+local function capture(character)
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if not humanoid or humanoid.RigType ~= Enum.HumanoidRigType.R6 then
+		return nil
+	end
+	local root = character:FindFirstChild("HumanoidRootPart")
+	local torso = character:FindFirstChild("Torso")
+	if not (root and torso) then
+		return nil
+	end
+	local joints = {}
+	for _, item in ipairs(character:GetDescendants()) do
+		if item:IsA("Motor6D") then
+			if item.Name == "Left Hip" then
+				joints.left = item
+			elseif item.Name == "Right Hip" then
+				joints.right = item
+			end
+		end
+	end
+	if not (joints.left and joints.right) then
+		if warned ~= character then
+			warned = character
+			warn(string.format("[Stride] no R6 hip joints on %s: no stride writer", tostring(character.Name)))
+		end
+		return nil
+	end
+	return {
+		character = character,
+		humanoid = humanoid,
+		root = root,
+		joints = joints,
+		baseC0 = { left = joints.left.C0, right = joints.right.C0 },
+		wrote = {},
+		active = false,
+		phase = 0,
+		lastPos = root.Position,
+	}
+end
+
+local function publish(character, active: boolean, phase: number?, separation: number?, cadence: number?, speed: number?)
+	if not character or not character.Parent then
+		return
+	end
+	character:SetAttribute("HG_StrideActive", active)
+	if active then
+		character:SetAttribute("HG_StridePhase", math.floor((phase or 0) * 1000 + 0.5) / 1000)
+		character:SetAttribute("HG_StrideSeparation", math.floor((separation or 0) * 100 + 0.5) / 100)
+		character:SetAttribute("HG_StrideCadence", math.floor((cadence or 0) * 100 + 0.5) / 100)
+		character:SetAttribute("HG_StrideSpeed", math.floor((speed or 0) * 10 + 0.5) / 10)
+	end
+end
+
+-- Put the stock pose back. `writeBase` is false when a stance writer is taking the hips over this frame.
+local function restore(entry, writeBase: boolean)
+	if not entry then
+		return
+	end
+	if writeBase then
+		for _, key in ipairs({ "left", "right" }) do
+			local joint = entry.joints[key]
+			local base = entry.baseC0[key]
+			if entry.wrote[key] and joint and joint.Parent and base then
+				joint.C0 = base
+				joint.Transform = CFrame.identity
+			end
+		end
+	end
+	entry.wrote = {}
+	entry.active = false
+	entry.phase = 0
+	publish(entry.character, false)
+end
+
+local function stanceAllows(character): boolean
+	local raw = player:GetAttribute("HG_Stance")
+	if type(raw) ~= "string" then
+		raw = character:GetAttribute("HG_Stance")
+	end
+	if type(raw) == "string" and string.lower(raw) ~= "stand" then
+		return false
+	end
+	if player:GetAttribute("HG_Climb") == true or character:GetAttribute("HG_Climb") == true then
+		return false
+	end
+	return true
+end
+
+local function writeLeg(entry, key: string, offset: number, lifted: number)
+	local joint = entry.joints[key]
+	local base = entry.baseC0[key]
+	if not (joint and joint.Parent and base) then
+		return
+	end
+	local angle = MovePose.hipFor(offset) + MovePose.GAIT.lift * lifted
+	joint.C0 = pivotRotate(base, math.rad(angle))
+	joint.Transform = CFrame.identity
+	entry.wrote[key] = true
+end
+
+local function frame(dt)
+	local character = player.Character
+	if not character or not character.Parent then
+		if state and state.active then
+			restore(state, true)
+		end
+		state = nil
+		return
+	end
+	if not state or state.character ~= character then
+		if state and state.active then
+			restore(state, true)
+		end
+		warned = nil
+		state = capture(character)
+		if not state then
+			return
+		end
+	end
+	local humanoid = state.humanoid
+	if not humanoid or not humanoid.Parent or humanoid.Health <= 0 then
+		restore(state, true)
+		return
+	end
+	local posture = humanoid:GetState()
+	if AIR_STATES[posture.Name] then
+		restore(state, true)
+		return
+	end
+	if not stanceAllows(character) then
+		if state.active or next(state.wrote) ~= nil then
+			restore(state, false)
+		end
+		return
+	end
+
+	local root = state.root
+	if not root or not root.Parent then
+		restore(state, true)
+		return
+	end
+	local here = root.Position
+	local last = state.lastPos or here
+	state.lastPos = here
+	local delta = here - last
+	local flat = Vector3.new(delta.X, 0, delta.Z)
+	local magnitude = flat.Magnitude
+	local step = math.max(dt or 1 / 60, 1 / 240)
+	local speed = magnitude / step
+	if speed > 60 then
+		-- a teleport, not movement
+		restore(state, true)
+		state.lastPos = here
+		return
+	end
+	local look = root.CFrame.LookVector
+	local flatLook = Vector3.new(look.X, 0, look.Z)
+	if flatLook.Magnitude < 0.001 then
+		restore(state, true)
+		return
+	end
+	flatLook = flatLook.Unit
+	local signed = flat:Dot(flatLook)
+	if speed < MoveStride.QUIET_SPEED or magnitude < 0.0001 or math.abs(signed) < magnitude * MoveStride.ALONG_SHARE then
+		-- standing, or a strafe that keeps the stock clip
+		restore(state, true)
+		return
+	end
+
+	local stride = MovePose.strideFor(speed)
+	local phase = MovePose.gaitPhase(state.phase, signed, speed)
+	state.phase = phase
+	local leftOffset, leftLift = MovePose.footAt(phase, speed)
+	local rightOffset, rightLift = MovePose.footAt((phase + 0.5) % 1, speed)
+	writeLeg(state, "left", leftOffset, leftLift)
+	writeLeg(state, "right", rightOffset, rightLift)
+	state.active = true
+	publish(character, true, phase, MovePose.separationFor(speed), MovePose.cadenceFor(speed), speed)
+	character:SetAttribute("HG_StrideTarget", math.floor(stride * 100 + 0.5) / 100)
+end
+
+player.CharacterRemoving:Connect(function(character)
+	if state and state.character == character then
+		restore(state, true)
+		state = nil
+	end
+end)
+
+RunService:BindToRenderStep(MoveStride.RENDER_NAME, MoveStride.RENDER_PRIORITY, frame)
+
+print("[Stride] R6 ground-locked stride ready: walk 4.08, sprint 5.02, hips only, stance left to StancePoseRunner")
+
+return MoveStride

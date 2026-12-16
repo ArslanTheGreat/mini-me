@@ -300,4 +300,91 @@ function MovePose.tuckAt(elapsed: number): number
 	return k * k * (3 - 2 * k)
 end
 
+-- THE GROUND-LOCKED STRIDE GAIT. The Play proof at captures/movement-r6/proof.json measured the stock R6
+-- clip's stance foot sliding at 1.13 / 1.16 times the body speed (planted share 0.205 / 0.194, target 0.70)
+-- and its stride separation at 3.36 / 3.31 studs against the clip 4.08 / 5.02. The clip stride below is the
+-- owner's strip value (plans/RUN-CYCLE.md, captures/movement-r6/round-19). The gait advances its phase by the
+-- ground distance the body covers, so the stance foot sweeps back under the body at exactly the ground speed
+-- and holds still in the world while the body passes over it.
+MovePose.STRIDE = { walk = 4.08, sprint = 5.02 }
+
+-- GAIT: one full cycle carries the body two stride lengths, each foot is on the ground for `stance` of the
+-- cycle, and `reach` is the hip-to-sole contact reach in studs used to turn a foot offset into a hip angle.
+-- `lift` is the extra hip pitch in degrees on the swinging leg so its foot clears the floor.
+MovePose.GAIT = { reach = 2.6, stance = 0.5, lift = 12 }
+
+-- The clip stride at a speed: 4.08 at a walk and 5.02 at a sprint, smooth between them.
+function MovePose.strideFor(speed: number): number
+	local walk = MovePose.WALK_SPEED
+	local sprint = MovePose.SPRINT_SPEED
+	local s = tonumber(speed) or 0
+	if s <= walk then
+		return MovePose.STRIDE.walk
+	end
+	if s >= sprint then
+		return MovePose.STRIDE.sprint
+	end
+	local k = (s - walk) / (sprint - walk)
+	local smooth = k * k * (3 - 2 * k)
+	return MovePose.STRIDE.walk + (MovePose.STRIDE.sprint - MovePose.STRIDE.walk) * smooth
+end
+
+-- The ground distance one full gait cycle covers: two stride lengths, so each stance foot sweeps one stride.
+function MovePose.cycleDistance(speed: number): number
+	return MovePose.strideFor(speed) * 2
+end
+
+-- Cycles a second the gait must run at to keep the stance foot still on the ground at this speed.
+function MovePose.cadenceFor(speed: number): number
+	local s = tonumber(speed) or 0
+	local cycle = MovePose.cycleDistance(s)
+	if cycle <= 0 then
+		return 0
+	end
+	return s / cycle
+end
+
+-- Advance the gait phase by ground distance, not by time: the stance foot then holds at the same world
+-- point whatever the speed does. `distance` is the signed forward distance the body covered this frame.
+function MovePose.gaitPhase(phase: number, distance: number, speed: number): number
+	local cycle = MovePose.cycleDistance(speed)
+	if cycle <= 0 then
+		return (tonumber(phase) or 0) % 1
+	end
+	return ((tonumber(phase) or 0) + (tonumber(distance) or 0) / cycle) % 1
+end
+
+-- One leg's fore-aft foot offset from the hip line, in studs, at gait phase `q` in [0, 1).
+-- Stance q in [0, 0.5): the foot sweeps linearly from +stride/2 ahead to -stride/2 behind at exactly the
+-- ground speed, so its world position does not move. Swing q in [0.5, 1): it eases back to the front.
+-- Returns offset (studs, positive ahead) and swing 0..1 lift share.
+function MovePose.footAt(q: number, speed: number)
+	local stride = MovePose.strideFor(speed)
+	local p = (tonumber(q) or 0) % 1
+	local stance = MovePose.GAIT.stance
+	local half = stride * 0.5
+	if p < stance then
+		local k = p / stance
+		return half - stride * k, 0
+	end
+	local k = (p - stance) / (1 - stance)
+	local smooth = k * k * (3 - 2 * k)
+	local lifted = math.sin(math.pi * k)
+	return -half + stride * smooth, lifted
+end
+
+-- A foot offset (studs, positive ahead) as the hip pitch in degrees on the R6 rig.
+function MovePose.hipFor(offset: number): number
+	local reach = MovePose.GAIT.reach
+	local k = math.clamp((tonumber(offset) or 0) / reach, -1, 1)
+	return math.deg(math.asin(k))
+end
+
+-- The along-travel foot separation at contact, in studs: the front foot at +stride/2 and the other at -stride/2.
+function MovePose.separationFor(speed: number): number
+	local ahead = MovePose.footAt(0, speed)
+	local behind = MovePose.footAt(MovePose.GAIT.stance, speed)
+	return ahead - behind
+end
+
 return MovePose
