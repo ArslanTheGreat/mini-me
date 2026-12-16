@@ -10,7 +10,7 @@ Spec only. No game code. Phone-first: every move works with one thumb at a time.
 | Jump | Space / jump button | tap jump | yes |
 | Double jump | tap jump again in air | tap jump again | yes (v651) |
 | Jump tuck | same as double jump | same | yes (v660) |
-| Pickaxe swing | click, F, pad X, tap world | tap rock or world (decided) | yes |
+| Pickaxe swing | click, F, pad X, tap world | tap rock or world (decided) | yes (one hit per click; 3-swing pattern) |
 | Climb | none | hold stick into wall; takes over from sprint | no (plan #10) |
 | Crouch | C cycles stand -> crouch -> prone -> stand | small hold; none exists, Boofy HUD list | yes desktop (C; stock R6 pose `60af8a8`; R6 only) |
 | Prone | same C cycle | same small hold; waits on crouch | yes desktop (C; stock R6 pose `60af8a8`; R6 only) |
@@ -56,9 +56,11 @@ Spec only. No game code. Phone-first: every move works with one thumb at a time.
   no leftover attachments). `MovePoseRunner` and `MovePose` write no Hip, Shoulder or RootJoint C0 or
   Transform; the stock R6 `Animate` walk and run clips drive the limbs, and only turn, step lift,
   walk reverse, FOV and attributes remain. The pickaxe click path now forward-declares
-  `startComboLoop, stopComboLoop` before `startStrike` (the old order threw a nil-global error before
-  `PickaxeSwing.play`), and any left click with the pickaxe plays the 3-hit R6 right-arm swing. No
-  Studio here; the PC chat does the frame-by-frame Play check.
+  `startPatternLoop, stopPatternLoop` before `startStrike` (the old order threw a nil-global error before
+  `PickaxeSwing.play`), and any left click with the pickaxe plays one R6 right-arm swing. Clicks repeat
+  straight down, left diagonal, right diagonal, then straight down again; the pattern resets after about
+  1 s with no click, on respawn and on re-equip. No Studio here; the PC chat does the frame-by-frame Play
+  check.
 - **Final QC (round 20, `6dc44bf3`):** no key changed after round 3. PhotoHelper now exposes
   `_G.HG_SHOT` and `_G.HG_CAM_RELEASE`; it adds no on-screen button. The only failing UI contract
   row is the read-only `HudButtons` 11 px font.
@@ -83,14 +85,15 @@ Spec only. No game code. Phone-first: every move works with one thumb at a time.
 - **R6 rebuild audit round 18 (06:08 UTC, `0dc7489`):** `TalkBox` ties the saved walk speed to its `savedHumanoid`, closes on a body change instead of freezing the new rig, and clears the saved speed on `CharacterRemoving` so a respawn never restores the old life's walk speed. `test_r6_audit_round18.py` 3 pass. No R6 acceptance row is passed here.
 - **R6 rebuild audit round 19 (06:16 UTC, `3398d9b`):** `MovePoseRunner.turn` eases the published heading and `HG_HeadingAngle` over 0.12 s along the short arc across the ±180 wrap, so a sharp direction change does not snap to the raw stick sector. `test_r6_audit_round19.py` 3 pass. No R6 acceptance row is passed here.
 - **R6 rebuild audit round 20 (06:24 UTC, `849d4d4`):** `PickaxeSwing.release` re-reads the live humanoid `Sit`, `PlatformStand`, `WalkSpeed` and `JumpPower` before restoring them, so a stance change made during a swing keeps its walk speed. `test_r6_audit_round20.py` 3 pass. No R6 acceptance row is passed here.
-- **Upright R6 pickaxe grip (2026-12-16 09:35 UTC):** `Pickaxe.luau` no longer uses the old R15 `HAND_TO_HANDLE` frame or the 45-degree `GRIP_TILT_DEG`. The grip now comes from the R6 `Right Arm` 1 x 2 x 1 frame: offset -0.82 from the arm centre (`-R6_ARM_SIZE.Y / 2 + R6_HAND_INSET`), handle along the arm's Y axis, head above the fist, butt below the hand, head tips along the arm's Z axis, and an 8-degree out / 12-degree forward lean. `GripC0`/`GripC1` stay published by build, fit and grip; `test_pickaxe_upright_grip` pins the direction and the three-strike swing compatibility (contact frame 7, no trail). No Studio or Play proof yet.
-- **Respawn/re-equip guard and one-click combo (03:29 UTC):** `PickaxeJuiceClient` and
+- **Upright R6 pickaxe grip (2026-12-16 09:35 UTC):** `Pickaxe.luau` no longer uses the old R15 `HAND_TO_HANDLE` frame or the 45-degree `GRIP_TILT_DEG`. The grip now comes from the R6 `Right Arm` 1 x 2 x 1 frame: offset -0.82 from the arm centre (`-R6_ARM_SIZE.Y / 2 + R6_HAND_INSET`), handle along the arm's Y axis, head above the fist, butt below the hand, head tips along the arm's Z axis, and an 8-degree out / 12-degree forward lean. `GripC0`/`GripC1` stay published by build, fit and grip; `test_pickaxe_upright_grip` pins the direction and the three-swing pattern compatibility (one hit per click; contact frame 7, no trail). No Studio or Play proof yet.
+- **Respawn/re-equip guard and one hit per click (03:29 UTC; pattern rule):** `PickaxeJuiceClient` and
   `MineLifeClient` have no trail or aura builder in any respawn or tool re-bind path;
-  `test_pickaxe_juice` fails if one returns. One click starts strike 1 and `PickaxeClip`
-  auto-chains strikes 1 -> 2 -> 3, ignores extra taps, then rests at stage 0. `MineLifeClient`
-  resets the chain and stops its loop on respawn (`CharacterAdded`) and on tool `Unequipped`, so the
-  next click after a respawn or re-equip still plays all three strikes; `test_pickaxe_combo` guards
-  it. PC Play check still pending.
+  `test_pickaxe_juice` fails if one returns. One click plays one full R6 swing and never chains into a
+  second hit; `PickaxeClip` picks straight down, left diagonal, right diagonal, then straight down
+  again, ignores extra taps during a swing, and resets after about 1 s with no click. `MineLifeClient`
+  resets the pattern and stops its loop on respawn (`CharacterAdded`) and on tool `Unequipped` and
+  `Equipped`, so the first click after a respawn or re-equip is straight down; `test_pickaxe_combo`
+  guards it. PC Play check still pending.
 
 ## 2. The one-thumb rule
 - No move may need two touches at once. One move is one hold, one tap or one auto trigger.

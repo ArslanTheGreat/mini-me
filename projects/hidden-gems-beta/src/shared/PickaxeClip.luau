@@ -71,81 +71,92 @@ PickaxeClip.KEYS = {
 	{ frame = 20, RightShoulder = 0, RightShoulderRoll = 0, RightElbow = 0, Waist = 0 },
 }
 
--- PASS 301: THE THREE-STRIKE COMBO.
--- Master's words: "three hits from three angles in a row, slower and heavier."
--- Every strike is still a 20-frame clip at 30 fps with contact on frame 7. The weight comes from the hold
--- after the clip (28, 30 and 32 frames) and from the follow-through key moving later (12, 13 and 14).
---   strike 1  down-and-across  20 + 28 = 48 frames, contact 7, follow 12
---   strike 2  wide roll        20 + 30 = 50 frames, contact 7, follow 13
---   strike 3  short chop       20 + 32 = 52 frames, contact 7, follow 14
--- ONE CLICK runs the whole chain 1 -> 2 -> 3 by itself, then rests at stage 0:
---   48 + 50 + 52 = 150 frames = 5.0 s at 30 fps. The next click starts strike 1 again.
-PickaxeClip.COMBO_STRIKE_COUNT = 3
-PickaxeClip.COMBO_STRIKE_FRAMES = 20
-PickaxeClip.COMBO_HOLD_FRAMES = { 28, 30, 32 }
-PickaxeClip.COMBO_STAGE_FRAMES = { 48, 50, 52 }
-PickaxeClip.COMBO_TOTAL_FRAMES = 150
-PickaxeClip.COMBO_TOTAL_SECONDS = 150 / 30 -- 5.0 s
-PickaxeClip.COMBO_CONTACT_FRAMES = { 7, 7, 7 }
-PickaxeClip.COMBO_FOLLOW_FRAMES = { 12, 13, 14 }
-PickaxeClip.COMBO_LOOP = { 2, 3, 0 } -- next stage after 1, 2, 3; 0 rests after the third strike
+-- ONE HIT PER CLICK: THE THREE-SWING PATTERN.
+-- One click plays one complete 20-frame swing at 30 fps with contact on frame 7: the chamber, the contact, the
+-- follow-through, then back to rest. Nothing chains from one click into a second hit.
+-- Clicks repeat three angles in order, then start again at straight down:
+--   click 1  straight down   a forward pitch chop, no roll
+--   click 2  left diagonal   the same chop with a roll to the character's left
+--   click 3  right diagonal  the same chop with the opposite roll to the right
+--   click 4  straight down   the pattern wraps back to stage 1
+-- Every swing has the same weight and timing: 20 frames, contact 7, follow 12, no hold after the clip.
+-- The pattern advances once per click and resets to straight down after the third click, after
+-- PATTERN_RESET_SECONDS (1.0 s) with no click, and on respawn or re-equip (`patternReset`).
+-- The tier gap from the cadence work stays in PickaxeLadder and the server cooldown; the clip itself stays
+-- 20 frames with contact on frame 7.
+PickaxeClip.PATTERN_COUNT = 3
+PickaxeClip.PATTERN_SWING_FRAMES = 20
+PickaxeClip.PATTERN_HOLD_FRAMES = { 0, 0, 0 }
+PickaxeClip.PATTERN_TOTAL_FRAMES = 20
+PickaxeClip.PATTERN_TOTAL_SECONDS = 20 / 30
+PickaxeClip.PATTERN_CONTACT_FRAMES = { 7, 7, 7 }
+PickaxeClip.PATTERN_FOLLOW_FRAMES = { 12, 12, 12 }
+PickaxeClip.PATTERN_NEXT = { 2, 3, 1 } -- next stage after click 1, 2, 3; click 4 is straight down again
+PickaxeClip.PATTERN_RESET_SECONDS = 1.0
 
--- The pose rows for the three strikes. A helper keeps the old clip's key rows and every test's row scan
--- reading only the base clip above; the combo rows are built here with the same four joint fields.
-local function comboKey(frame: number, shoulder: number, roll: number, elbow: number, waist: number)
+-- The pose rows for the three pattern swings. A helper keeps the base `KEYS` block above as the spec clip
+-- (and the row scan in the clip-spec tests reading only the base clip); the pattern rows carry the same
+-- four joint fields.
+local function strikeKey(frame: number, shoulder: number, roll: number, elbow: number, waist: number)
 	return { frame = frame, RightShoulder = shoulder, RightShoulderRoll = roll, RightElbow = elbow, Waist = waist }
 end
 
 PickaxeClip.STRIKES = {
 	{
 		stage = 1,
-		id = "across",
-		name = "down-and-across",
-		frames = PickaxeClip.COMBO_STRIKE_FRAMES,
-		holdFrames = 28,
-		totalFrames = 48,
+		id = "down",
+		name = "straight down",
+		frames = PickaxeClip.PATTERN_SWING_FRAMES,
+		holdFrames = 0,
+		totalFrames = PickaxeClip.PATTERN_TOTAL_FRAMES,
 		contactFrame = 7,
 		contactTime = 7 / PickaxeClip.FPS,
 		followFrame = 12,
 		followTime = 12 / PickaxeClip.FPS,
-		keys = PickaxeClip.KEYS,
+		keys = {
+			strikeKey(0, 0, 0, 0, 0),
+			strikeKey(4, 60, 0, -45, 0),
+			strikeKey(7, -30, 0, -45, 30),
+			strikeKey(12, -30, 0, -65, 30),
+			strikeKey(20, 0, 0, 0, 0),
+		},
 	},
 	{
 		stage = 2,
-		id = "roll",
-		name = "wide roll",
-		frames = PickaxeClip.COMBO_STRIKE_FRAMES,
-		holdFrames = 30,
-		totalFrames = 50,
+		id = "left",
+		name = "left diagonal",
+		frames = PickaxeClip.PATTERN_SWING_FRAMES,
+		holdFrames = 0,
+		totalFrames = PickaxeClip.PATTERN_TOTAL_FRAMES,
 		contactFrame = 7,
 		contactTime = 7 / PickaxeClip.FPS,
-		followFrame = 13,
-		followTime = 13 / PickaxeClip.FPS,
+		followFrame = 12,
+		followTime = 12 / PickaxeClip.FPS,
 		keys = {
-			comboKey(0, 0, 0, 0, 0),
-			comboKey(4, 35, 75, -35, -40),
-			comboKey(7, -20, -80, -35, 45),
-			comboKey(13, -15, -60, -60, 45),
-			comboKey(20, 0, 0, 0, 0),
+			strikeKey(0, 0, 0, 0, 0),
+			strikeKey(4, 60, 25, -45, 0),
+			strikeKey(7, -30, -55, -45, 30),
+			strikeKey(12, -30, -30, -65, 30),
+			strikeKey(20, 0, 0, 0, 0),
 		},
 	},
 	{
 		stage = 3,
-		id = "chop",
-		name = "short chop",
-		frames = PickaxeClip.COMBO_STRIKE_FRAMES,
-		holdFrames = 32,
-		totalFrames = 52,
+		id = "right",
+		name = "right diagonal",
+		frames = PickaxeClip.PATTERN_SWING_FRAMES,
+		holdFrames = 0,
+		totalFrames = PickaxeClip.PATTERN_TOTAL_FRAMES,
 		contactFrame = 7,
 		contactTime = 7 / PickaxeClip.FPS,
-		followFrame = 14,
-		followTime = 14 / PickaxeClip.FPS,
+		followFrame = 12,
+		followTime = 12 / PickaxeClip.FPS,
 		keys = {
-			comboKey(0, 0, 0, 0, 0),
-			comboKey(4, 44, 0, -32, 6),
-			comboKey(7, -23, -5, -38, 8),
-			comboKey(14, -18, 0, -40, 8),
-			comboKey(20, 0, 0, 0, 0),
+			strikeKey(0, 0, 0, 0, 0),
+			strikeKey(4, 60, -25, -45, 0),
+			strikeKey(7, -30, 55, -45, 30),
+			strikeKey(12, -30, 30, -65, 30),
+			strikeKey(20, 0, 0, 0, 0),
 		},
 	},
 }
@@ -214,7 +225,7 @@ function PickaxeClip.sampleR6(time: number)
 	return sampleR6Keys(PickaxeClip.KEYS, time)
 end
 
--- The same R6 sample for one of the three combo strikes: 1 down-and-across, 2 wide roll, 3 short chop.
+-- The same R6 sample for one of the three pattern swings: 1 straight down, 2 left diagonal, 3 right diagonal.
 function PickaxeClip.sampleStrikeR6(stage: number, time: number)
 	local row = PickaxeClip.strike(stage)
 	return sampleR6Keys(row.keys, time)
@@ -229,110 +240,109 @@ function PickaxeClip.describe(): string
 		PickaxeClip.CONTACT_TIME, PickaxeClip.FOLLOW_FRAMES, PickaxeClip.RECOVER_FRAMES)
 end
 
--- The three stages, normalised to 1..3. Stage 0 or no stage is strike 1.
+-- The three pattern swings, normalised to 1..3. Stage 0 or no stage is straight down.
 function PickaxeClip.strike(stage: number)
 	local n = tonumber(stage) or 1
 	n = math.clamp(math.floor(n), 1, #PickaxeClip.STRIKES)
 	return PickaxeClip.STRIKES[n], n
 end
 
+-- The next stage after `stage`: 1 -> 2 -> 3 -> 1, so the fourth click is straight down again.
 function PickaxeClip.nextStage(stage: number)
-	local n = tonumber(stage) or 1
-	n = math.clamp(math.floor(n), 1, #PickaxeClip.STRIKES)
-	if n >= #PickaxeClip.STRIKES then
-		return 0 -- the third strike ends the chain; the next click starts strike 1
-	end
-	return n + 1
+	local n = math.clamp(math.floor(tonumber(stage) or 1), 1, #PickaxeClip.STRIKES)
+	return PickaxeClip.PATTERN_NEXT[n]
 end
 
 function PickaxeClip.contactFramesText(): string
 	local parts = {}
-	for i, frame in ipairs(PickaxeClip.COMBO_CONTACT_FRAMES) do
+	for i, frame in ipairs(PickaxeClip.PATTERN_CONTACT_FRAMES) do
 		parts[i] = tostring(frame)
 	end
 	return table.concat(parts, ",")
 end
 
-function PickaxeClip.describeCombo(): string
+function PickaxeClip.describePattern(): string
 	local parts = {}
 	for _, row in ipairs(PickaxeClip.STRIKES) do
-		parts[#parts + 1] = string.format("%d %s: %d+%d=%d frames, contact %d at %.4f s, follow %d",
-			row.stage, row.name, row.frames, row.holdFrames, row.totalFrames,
-			row.contactFrame, row.contactTime, row.followFrame)
+		parts[#parts + 1] = string.format("%d %s: %d frames, contact %d at %.4f s, follow %d, hold %d",
+			row.stage, row.name, row.frames, row.contactFrame, row.contactTime, row.followFrame, row.holdFrames)
 	end
-	return string.format("combo %d strikes, %d frames = %.4f s; %s; contacts %s; one click chains 1->2->3",
-		PickaxeClip.COMBO_STRIKE_COUNT, PickaxeClip.COMBO_TOTAL_FRAMES, PickaxeClip.COMBO_TOTAL_SECONDS,
-		table.concat(parts, "; "), PickaxeClip.contactFramesText())
+	return string.format("pattern %d swings, one hit per click, %d frames = %.4f s per swing; %s; contacts %s; order 1->2->3->1; pause reset %.1f s",
+		PickaxeClip.PATTERN_COUNT, PickaxeClip.PATTERN_TOTAL_FRAMES, PickaxeClip.PATTERN_TOTAL_SECONDS,
+		table.concat(parts, "; "), PickaxeClip.contactFramesText(), PickaxeClip.PATTERN_RESET_SECONDS)
 end
 
--- PASS 301: THE COMBO INPUT AND TIMING.
--- One tap starts strike 1 and runs the whole chain 1 -> 2 -> 3 by itself, then rests at 0.
--- An extra tap during the chain is ignored: no queue, no restart and no skip.
--- The holds after the strokes (28, 30, 32 frames) are the pauses that make each strike read heavier.
--- The chain is fresh after a comboReset (a respawn or a re-equip): the next tap starts strike 1 again.
-local COMBO_EPS = 1e-6
+-- THE PATTERN INPUT AND TIMING.
+-- One tap plays the next swing in the pattern and nothing else: `patternTap` answers "start" with stage 1, 2 or
+-- 3, or "ignore" while that swing is still running (no queue, no restart, no second hit).
+-- `patternStep` ends the active swing after its 20 frames, counts the completed click, and resets the pattern to
+-- straight down after PATTERN_RESET_SECONDS with no click. `patternReset` is the respawn and re-equip reset.
+local PATTERN_EPS = 1e-6
 
-function PickaxeClip.newCombo()
-	return { stage = 0, elapsed = 0, buffered = false, loops = 0, lastAction = "idle" }
+function PickaxeClip.newPattern()
+	return { nextStage = 1, activeStage = 0, elapsed = 0, idle = 0, loops = 0, resets = 0, lastAction = "idle" }
 end
 
-function PickaxeClip.comboReset(state)
+function PickaxeClip.patternReset(state)
 	if not state then
-		return PickaxeClip.newCombo()
+		return PickaxeClip.newPattern()
 	end
-	state.stage = 0
+	state.nextStage = 1
+	state.activeStage = 0
 	state.elapsed = 0
-	state.buffered = false
+	state.idle = 0
 	state.loops = 0
+	state.resets = 0
 	state.lastAction = "reset"
 	return state
 end
 
-function PickaxeClip.comboTap(state)
+function PickaxeClip.patternTap(state)
 	if not state then
 		return "ignore", 0
 	end
-	if state.stage == 0 then
-		state.stage = 1
-		state.elapsed = 0
-		state.buffered = false
-		state.lastAction = "start"
-		return "start", 1
+	if state.activeStage ~= 0 then
+		-- One click owns one full swing; another tap during it cannot chain, queue or restart a hit.
+		state.lastAction = "busy"
+		return "ignore", state.activeStage
 	end
-	-- One click owns the whole 3-hit chain; another click during it cannot restart, queue or skip.
-	state.lastAction = "busy"
-	return "ignore", state.stage
+	local stage = state.nextStage
+	state.activeStage = stage
+	state.elapsed = 0
+	state.idle = 0
+	state.nextStage = PickaxeClip.nextStage(stage)
+	state.lastAction = "start"
+	return "start", stage
 end
 
-function PickaxeClip.comboStep(state, dt: number)
-	if not state or state.stage == 0 then
+function PickaxeClip.patternStep(state, dt: number)
+	if not state then
 		return "idle", 0, 0
 	end
-	local fromStage = state.stage
-	local row = PickaxeClip.strike(fromStage)
-	local totalTime = row.totalFrames / PickaxeClip.FPS
-	state.elapsed += math.max(dt or 0, 0)
-	if state.elapsed >= totalTime - COMBO_EPS then
-		local carry = state.elapsed - totalTime
-		if carry < COMBO_EPS then
-			carry = 0
+	local step = math.max(dt or 0, 0)
+	state.idle += step
+	if state.activeStage ~= 0 then
+		local fromStage = state.activeStage
+		local row = PickaxeClip.strike(fromStage)
+		local totalTime = row.totalFrames / PickaxeClip.FPS
+		state.elapsed += step
+		if state.elapsed >= totalTime - PATTERN_EPS then
+			state.activeStage = 0
+			state.elapsed = 0
+			state.loops = (state.loops or 0) + 1
+			state.lastAction = "end"
+			return "end", 0, fromStage
 		end
-		local nextStage = PickaxeClip.nextStage(fromStage)
-		if nextStage > 0 then
-			state.stage = nextStage
-			state.elapsed = carry
-			state.buffered = false
-			state.lastAction = "advance"
-			return "advance", nextStage, fromStage
-		end
-		state.stage = 0
-		state.elapsed = 0
-		state.buffered = false
-		state.loops = (state.loops or 0) + 1
-		state.lastAction = "end"
-		return "end", 0, fromStage
+		return "run", fromStage, fromStage
 	end
-	return "run", fromStage, fromStage
+	if state.nextStage ~= 1 and state.idle >= PickaxeClip.PATTERN_RESET_SECONDS - PATTERN_EPS then
+		state.nextStage = 1
+		state.resets = (state.resets or 0) + 1
+		state.lastAction = "reset"
+		return "reset", 1, 0
+	end
+	state.lastAction = "idle"
+	return "idle", 0, 0
 end
 
 return PickaxeClip

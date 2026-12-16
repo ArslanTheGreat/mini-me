@@ -30,7 +30,7 @@ def block(source: str, start: str, end: str) -> str:
 
 
 class R6Round3Audit(unittest.TestCase):
-    def test_mine_tool_activated_only_swings_for_pickaxe_and_combo_text_is_true(self) -> None:
+    def test_mine_tool_activated_only_swings_for_pickaxe_and_pattern_text_is_true(self) -> None:
         code = strip_comments(text(MINE))
         hook = block(code, "local function hookTool(tool: Instance)", "\nlocal bpConn")
         self.assertIn('if tool:GetAttribute("ToolId") == "pickaxe" then', hook)
@@ -38,7 +38,9 @@ class R6Round3Audit(unittest.TestCase):
         raw = text(MINE)
         self.assertNotIn("The buffered sequence loops 1 -> 2 -> 3 -> 1", raw)
         self.assertNotIn("loops 1 -> 2 -> 3 -> 1", raw)
-        self.assertIn("runs the full 3-hit chain 1 -> 2 -> 3", raw)
+        self.assertNotIn("runs the full 3-hit chain 1 -> 2 -> 3", raw)
+        self.assertIn("one hit per click", raw)
+        self.assertIn("click 1 straight down, click 2 left diagonal, click 3 right diagonal, click 4 straight down again", raw)
 
     def test_pickaxe_swing_has_one_global_player_removing_and_clean_release(self) -> None:
         raw = text(SWING)

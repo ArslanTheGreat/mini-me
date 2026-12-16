@@ -6,6 +6,12 @@ the final Play session. The PC chat re-pulled the frames at the exact contact ti
 pass before a respawn, after a respawn and after a re-equip, with the arm raised at each contact.
 The R6 milestone is accepted from the PC chat's report. The proof file `captures/r6-accept/final/proof.md` is not in this repo and must be committed by the PC chat.
 
+**Design change after the final session (2026-12-16):** the pickaxe no longer plays a 3-hit combo on one
+click. One click plays one hit, and clicks repeat straight down, left diagonal, right diagonal, then
+straight down again; the pattern resets after about 1 s with no click, on respawn and on re-equip. Rows 7
+and 10 are open for the next Play proof under this rule; the proof records below describe the older
+3-hit build.
+
 | # | check in real Play | pass looks like | result (owner Play, 2026-12-16, `captures/r6-accept/`) |
 | --- | --- | --- | --- |
 | 1 | Stock R6 body with stock blocky sizes | The player is the stock R6 character: `HumanoidRootPart`, `Torso`, `Head`, `Left Arm`, `Right Arm`, `Left Leg`, `Right Leg` at stock blocky sizes, `Humanoid.RigType = R6`, no R15 parts and no extra welded parts. | **PASS** - stock R6 body: `RigType R6`, 7 stock parts, no extra blocks. |
@@ -14,10 +20,10 @@ The R6 milestone is accepted from the PC chat's report. The proof file `captures
 | 4 | No fixed jacket or white glove or shoe colours | Torso, arms, hands, legs and feet show the owner's own avatar colours; no painted fixed jacket torso, blue trousers, white gloves or white shoes. | **PASS** - clean still and spawn/respawn frames show the owner's own shirt, pants, skin and accessories with no fixed paint or white gloves or shoes. |
 | 5 | Legs never pass the torso in walk or sprint | During a walk and a full sprint, every leg part stays below the torso; no leg lifts through or clips into the torso on any frame. | **PASS** - legs never pass the torso in walk or sprint. Movement re-measured in the second Play proof: sprint lean 31.6 mean / 32 peak, hips +-6, torso +-10, stride separation walk 3.48 and sprint 3.83. |
 | 6 | Stock R6 walk and run visible | The stock R6 idle, walk and run animations show in Play; the legs and arms move in the stock R6 walk and run and do not look frozen or hand-posed. | **PASS** - walk and sprint show with real stride frames. Second Play proof movement re-measure: real walk speed 17.0, sprint 26.1. |
-| 7 | Pickaxe swings three hits on a click | One click (or tap) starts strike 1 and runs strikes 1 -> 2 -> 3 by itself, with all three arm swings visible on `Right Arm` and no extra clicks needed. | **PASS** (second Play proof, after the `970bd20` `Right Shoulder.C0` fix) - one click ran strikes 1 to 3 with contacts logged, the arm raised at each contact, pickaxe in hand, no trail. Frames are in `captures/r6-accept/frames-fix/` and the clip is `swing-fix.mp4` (reported; not present in this workspace). |
+| 7 | Pickaxe swings one hit per click in a three-swing pattern | One click (or tap) plays one full swing on `Right Arm`: raise, contact on frame 7, back to rest. Clicks repeat straight down, left diagonal, right diagonal, then straight down again; one click never chains into a second hit. | **OPEN** - the older PASS proved the 3-hit combo (second Play proof, after the `970bd20` `Right Shoulder.C0` fix; `captures/r6-accept/frames-fix/`, `swing-fix.mp4`); the new one-hit three-swing pattern needs the next PC Play proof. |
 | 8 | No yellow trail or aura | No yellow swing trail, no `SwingTrail` part, no `HG_Slash` ribbon and no bright pickaxe aura or glow appear during or after a swing, after a respawn or after an unequip/re-equip. | **PASS** - no trail and no aura. Also no trail in the row 7 second Play proof. |
 | 9 | Pickaxe stays in the right hand | The pickaxe stays gripped in the R6 right arm (`Right Arm`) through idle, walk, sprint and swing; it never drops, floats or jumps to the left hand or back. | **PASS** - pickaxe stays in the right hand through idle, walk, sprint and swing before and after a respawn and after a re-equip; no drop, float or left-hand jump. |
-| 10 | Swing works after a respawn | After one death and respawn, and after an unequip/re-equip, the next single click still plays the full three-hit swing 1 -> 2 -> 3 with the pickaxe in the right hand; no missing arm motion, no yellow trail and no aura. | **PASS** - after a respawn and after a re-equip, one click runs the full 1 -> 2 -> 3 swing with the pickaxe in the right hand, the arm raised at each contact and no trail or aura. |
+| 10 | Swing works after a respawn | After one death and respawn, and after an unequip/re-equip, the next single click plays the straight-down swing (one hit) with the pickaxe in the right hand; the pattern resets to straight down on respawn and re-equip; no missing arm motion, no yellow trail and no aura. | **OPEN** - the older PASS proved the 3-hit combo after respawn and re-equip; the new one-hit pattern reset needs the next PC Play proof. |
 
 ## How to record the result
 
@@ -40,23 +46,26 @@ before `5f83ead`) and check the saved place's `BlockyBody` script source has no 
 or `COLOURS` (see the dressing note below). Do not move or swing before the clean still is taken.
 
 **Before the respawn (clip `final-before-respawn.mp4`).** Stand idle with the pickaxe in the right
-hand, walk, sprint, then click once and let all three strikes run. Pull only these five frames:
+hand, walk, sprint, then click three times, one full swing per click, and let each swing finish before
+the next click. Pull only these six frames:
 
 1. `before-f01-spawn-idle-hold` - spawn, idle, pickaxe in right hand, full body visible (rows 1, 2, 3, 4, 8, 9).
 2. `before-f02-walk-stride` - middle of a walk stride; legs stay below the torso, pickaxe in right hand (rows 5, 6, 9).
 3. `before-f03-sprint-stride` - middle of a sprint stride; legs stay below the torso, pickaxe in right hand (rows 5, 6, 9).
-4. `before-f04-swing-strike1` - contact of strike 1 from one click; arm raised, pickaxe in right hand, no trail or aura (rows 7, 8, 9, 10).
-5. `before-f05-swing-strike3` - contact of strike 3 from the same click; arm raised, pickaxe in right hand, no trail or aura (rows 7, 8, 9, 10).
+4. `before-f04-swing-click1-down` - contact of click 1 (straight down); arm chopping forward, pickaxe in right hand, no trail or aura (rows 7, 8, 9, 10).
+5. `before-f05-swing-click2-left` - contact of click 2 (left diagonal); arm rolled to the left, pickaxe in right hand, no trail or aura (rows 7, 8, 9, 10).
+6. `before-f06-swing-click3-right` - contact of click 3 (right diagonal); arm rolled to the right, pickaxe in right hand, no trail or aura (rows 7, 8, 9, 10).
 
 **Respawn halfway.** Die once, wait for the 4.0 s respawn, and start the second clip only after the
-respawn is complete. Walk, unequip and re-equip the pickaxe, then click once and let all three strikes
-run. Pull only these five frames:
+respawn is complete. Walk, unequip and re-equip the pickaxe, then click three times, one full swing per
+click, and let each swing finish before the next click. Pull only these six frames:
 
 1. `after-f01-respawn-clean` - just after respawn, full body visible, stock R6 body and owner look same, pickaxe in right hand (rows 1, 2, 3, 4, 8, 9, 10).
 2. `after-f02-walk-hold` - middle of a walk stride after respawn; legs below the torso, pickaxe in right hand (rows 5, 6, 9).
 3. `after-f03-unequip-reequip-hold` - after unequip and re-equip, idle with pickaxe in right hand (rows 9, 10).
-4. `after-f04-swing-strike1` - contact of strike 1 from one click after respawn and re-equip; arm raised, pickaxe in right hand, no trail or aura (rows 7, 8, 10).
-5. `after-f05-swing-strike3` - contact of strike 3 from the same click; arm raised, pickaxe in right hand, no trail or aura (rows 7, 8, 10).
+4. `after-f04-swing-click1-down` - contact of click 1 (straight down) after respawn and re-equip, showing the reset; arm chopping forward, pickaxe in right hand, no trail or aura (rows 7, 8, 10).
+5. `after-f05-swing-click2-left` - contact of click 2 (left diagonal); arm rolled to the left, pickaxe in right hand, no trail or aura (rows 7, 8, 10).
+6. `after-f06-swing-click3-right` - contact of click 3 (right diagonal); arm rolled to the right, pickaxe in right hand, no trail or aura (rows 7, 8, 10).
 
 **Exact frames per row (all from this one session):**
 
@@ -68,13 +77,13 @@ run. Pull only these five frames:
 | 4 | `final-row03-row04-clean-still.png`, `after-f01-respawn-clean` | Clean still: no fixed jacket torso, no white gloves, no white shoes; owner's colours on torso, arms, hands, legs and feet. |
 | 5 | `before-f02-walk-stride`, `before-f03-sprint-stride`, `after-f02-walk-hold` | Every leg part stays below the torso in walk and sprint. |
 | 6 | `before-f02-walk-stride`, `before-f03-sprint-stride`, `after-f02-walk-hold` | Stock R6 walk and run show real stride poses, not frozen or hand-posed. |
-| 7 | `before-f04-swing-strike1`, `before-f05-swing-strike3`, `after-f04-swing-strike1`, `after-f05-swing-strike3` | One click runs strikes 1 to 3; arm raised at each contact; pickaxe in hand; no extra clicks. |
-| 8 | `before-f01-spawn-idle-hold`, `before-f04-swing-strike1`, `before-f05-swing-strike3`, `after-f01-respawn-clean`, `after-f04-swing-strike1`, `after-f05-swing-strike3` | No yellow trail, no aura, no `SwingTrail`, no `HG_Slash` ribbon. |
-| 9 | before: `before-f01-spawn-idle-hold`, `before-f02-walk-stride`, `before-f03-sprint-stride`, `before-f04-swing-strike1`, `before-f05-swing-strike3`; after: `after-f01-respawn-clean`, `after-f02-walk-hold`, `after-f03-unequip-reequip-hold`, `after-f04-swing-strike1`, `after-f05-swing-strike3` | Pickaxe stays in the right hand through idle, walk, sprint and swing before and after respawn; never drops, floats or goes to the left hand. |
-| 10 | before: `before-f04-swing-strike1`, `before-f05-swing-strike3`; after: `after-f03-unequip-reequip-hold`, `after-f04-swing-strike1`, `after-f05-swing-strike3` | Frames before and after respawn; after respawn and after unequip/re-equip, one click runs the full 1 -> 2 -> 3 swing with the pickaxe in the right hand and no trail or aura. |
+| 7 | `before-f04-swing-click1-down`, `before-f05-swing-click2-left`, `before-f06-swing-click3-right`, `after-f04-swing-click1-down`, `after-f05-swing-click2-left`, `after-f06-swing-click3-right` | One click plays one full swing (raise, contact on frame 7, back to rest) and never chains a second hit; three clicks give straight down, left diagonal, right diagonal; pickaxe in hand. |
+| 8 | `before-f01-spawn-idle-hold`, `before-f04-swing-click1-down`, `before-f05-swing-click2-left`, `before-f06-swing-click3-right`, `after-f01-respawn-clean`, `after-f04-swing-click1-down`, `after-f05-swing-click2-left`, `after-f06-swing-click3-right` | No yellow trail, no aura, no `SwingTrail`, no `HG_Slash` ribbon. |
+| 9 | before: `before-f01-spawn-idle-hold`, `before-f02-walk-stride`, `before-f03-sprint-stride`, `before-f04-swing-click1-down`, `before-f05-swing-click2-left`, `before-f06-swing-click3-right`; after: `after-f01-respawn-clean`, `after-f02-walk-hold`, `after-f03-unequip-reequip-hold`, `after-f04-swing-click1-down`, `after-f05-swing-click2-left`, `after-f06-swing-click3-right` | Pickaxe stays in the right hand through idle, walk, sprint and swing before and after respawn; never drops, floats or goes to the left hand. |
+| 10 | before: `before-f04-swing-click1-down`, `before-f05-swing-click2-left`, `before-f06-swing-click3-right`; after: `after-f03-unequip-reequip-hold`, `after-f04-swing-click1-down`, `after-f05-swing-click2-left`, `after-f06-swing-click3-right` | Frames before and after respawn; after respawn and after unequip/re-equip, the next click is straight down again (one hit), then left diagonal and right diagonal; pattern resets on respawn and re-equip; pickaxe in the right hand and no trail or aura. |
 
 Record PASS or FAIL for each row with one line of what you saw in `captures/r6-accept/final-proof.json`,
-with both clip names, all ten frame names, the clean still name, the contact log and the respawn
+with both clip names, all frame names, the clean still name, the contact log and the respawn
 time. All ten rows are PASS in the final session; the R6 milestone is accepted.
 When the milestone closes, start the mandatory 20-round whole-map audit in `docs/MAP-AUDIT-R6-CLOSE.md` immediately; do not wait to be asked.
 

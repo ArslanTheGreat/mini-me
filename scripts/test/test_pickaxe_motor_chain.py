@@ -57,8 +57,8 @@ class PickaxeMotorChainTest(unittest.TestCase):
         self.assertEqual(1, self.swing.count("RunService.PreSimulation:Connect"))
 
     def test_the_swing_loop_samples_the_r6_clip(self) -> None:
-        self.assertIn("PickaxeClip.sampleR6(state.elapsed)", self.swing)
-        self.assertIn("PickaxeClip.sampleStrikeR6(state.comboStage, state.elapsed)", self.swing)
+        self.assertIn("PickaxeClip.sampleStrikeR6(state.swingStage or 1, state.elapsed)", self.swing)
+        self.assertNotIn("PickaxeClip.sampleR6(state.elapsed)", self.swing)
         self.assertNotIn("sampleInto", self.swing)
         self.assertNotIn("sampleStrikeInto", self.swing)
         self.assertIn("function PickaxeClip.sampleR6(time: number)", self.clip)

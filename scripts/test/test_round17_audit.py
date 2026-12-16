@@ -30,22 +30,22 @@ class Round17Audit(unittest.TestCase):
         self.assertIn("slot.tween:Cancel()", pop)
         self.assertNotIn('flash.CanQuery = false\n\t\t\tflash.Parent = workspace', text)
 
-    def test_combo_clock_runs_only_while_striking(self) -> None:
+    def test_pattern_clock_runs_while_swinging_and_until_reset(self) -> None:
         text = read(MINE)
-        self.assertIn("local function comboBeat(dt)", text)
-        self.assertIn("PickaxeClip.comboStep(combo, dt)", text)
-        self.assertIn("comboConn = RunService.Heartbeat:Connect(comboBeat)", text)
-        self.assertIn("local startComboLoop, stopComboLoop", text)
-        self.assertIn("startComboLoop = function()", text)
-        self.assertIn("stopComboLoop = function()", text)
-        self.assertLess(text.index("local startComboLoop, stopComboLoop"),
+        self.assertIn("local function patternBeat(dt)", text)
+        self.assertIn("PickaxeClip.patternStep(pattern, dt)", text)
+        self.assertIn("patternConn = RunService.Heartbeat:Connect(patternBeat)", text)
+        self.assertIn("local startPatternLoop, stopPatternLoop", text)
+        self.assertIn("startPatternLoop = function()", text)
+        self.assertIn("stopPatternLoop = function()", text)
+        self.assertLess(text.index("local startPatternLoop, stopPatternLoop"),
                         text.index("local function startStrike(stage: number)"),
-                        "the combo clock must be declared before startStrike calls it")
-        self.assertIn("if combo.stage == 0 then\n\t\tstopComboLoop()", text)
+                        "the pattern clock must be declared before startStrike calls it")
+        self.assertIn("if pattern.activeStage == 0 and pattern.nextStage == 1 then\n\t\tstopPatternLoop()", text)
         self.assertNotIn("RunService.Heartbeat:Connect(function(dt)", text)
         start = text[text.index("local function startStrike(stage: number)"):text.index("local function swing()")]
-        self.assertIn("startComboLoop()", start)
-        self.assertIn("stopComboLoop()", start)
+        self.assertIn("startPatternLoop()", start)
+        self.assertIn("stopPatternLoop()", start)
 
     def test_backpack_tool_hook_is_replaced_not_stacked(self) -> None:
         text = read(MINE)
@@ -54,7 +54,7 @@ class Round17Audit(unittest.TestCase):
         self.assertIn("if bpConn then\n\t\t\tbpConn:Disconnect()", watch)
         self.assertIn("bpConn = bp.ChildAdded:Connect(", watch)
         added = text[text.index("player.CharacterAdded:Connect(function()"):text.index("return \"MineLifeClient ready\"")]
-        self.assertIn("stopComboLoop()", added)
+        self.assertIn("stopPatternLoop()", added)
 
 
 if __name__ == "__main__":

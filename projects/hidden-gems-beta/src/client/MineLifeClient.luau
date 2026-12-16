@@ -170,8 +170,8 @@ local PickaxeTiers = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChi
 
 local remotes = ReplicatedStorage:WaitForChild("MineLifeRemotes", 30)
 
--- The combo's timing lives in PickaxeClip: 20 frames per strike at 30 fps, then holds of 28, 30 and 32
--- frames.
+-- The pattern's timing lives in PickaxeClip: every click plays one 20-frame swing at 30 fps with contact
+-- on frame 7. The clicks repeat straight down, left diagonal, right diagonal, then straight down again.
 local function pickTier(): number
 	local p = player:GetAttribute("BETA_Pick")
 	if type(p) ~= "number" then
@@ -242,12 +242,14 @@ local function seamAhead(aim: Vector3): (string, string)
 	return best.Name, string.format("%.1f studs, facing %.2f", bestD, bestFacing)
 end
 
--- PASS 301: the three-strike combo. One click starts strike 1 and runs the full 3-hit chain 1 -> 2 -> 3
--- automatically; extra taps during a strike are ignored; stage 3 ends the chain and rests at stage 0, so the
--- next click starts strike 1 again. Damage and dig still land only from the contact callback.
-local combo = PickaxeClip.newCombo()
+-- The swing rule is one hit per click: the swing type follows a repeating three-swing pattern in PickaxeClip:
+-- click 1 straight down, click 2 left diagonal, click 3 right diagonal, click 4 straight down again.
+-- Each click plays one full swing and never chains into a second hit. Extra taps during a swing are
+-- ignored. The pattern resets to straight down after the third click, after a 1.0 s pause with no click,
+-- and on respawn or re-equip. Damage and dig still land only from the contact callback.
+local pattern = PickaxeClip.newPattern()
 
-local function publishCombo(stage: number, phase: string, buffered: boolean)
+local function publishPattern(stage: number, phase: string, buffered: boolean)
 	local row = if stage > 0 then PickaxeClip.strike(stage) else nil
 	local targets = { player }
 	local ch = player.Character
@@ -259,22 +261,27 @@ local function publishCombo(stage: number, phase: string, buffered: boolean)
 		target:SetAttribute("HG_ComboPhase", phase)
 		target:SetAttribute("HG_ComboBuffered", buffered)
 		target:SetAttribute("HG_ContactFrames", PickaxeClip.contactFramesText())
-		target:SetAttribute("HG_ComboTotalFrames", PickaxeClip.COMBO_TOTAL_FRAMES)
-		target:SetAttribute("HG_ComboTotalSeconds", PickaxeClip.COMBO_TOTAL_SECONDS)
+		target:SetAttribute("HG_ComboTotalFrames", PickaxeClip.PATTERN_TOTAL_FRAMES)
+		target:SetAttribute("HG_ComboTotalSeconds", PickaxeClip.PATTERN_TOTAL_SECONDS)
+		target:SetAttribute("HG_PatternNextStage", pattern.nextStage or 1)
+		target:SetAttribute("HG_PatternResetSeconds", PickaxeClip.PATTERN_RESET_SECONDS)
+		target:SetAttribute("HG_PatternCount", PickaxeClip.PATTERN_COUNT)
+		target:SetAttribute("HG_PatternResets", pattern.resets or 0)
 		if row then
 			target:SetAttribute("HG_ComboName", row.name)
+			target:SetAttribute("HG_SwingId", row.id)
 			target:SetAttribute("HG_ContactFrame", row.contactFrame)
 			target:SetAttribute("HG_ContactTime", row.contactTime)
 			target:SetAttribute("HG_ComboHold", row.holdFrames)
 			target:SetAttribute("HG_ComboStageFrames", row.totalFrames)
 			target:SetAttribute("HG_ComboFollowFrame", row.followFrame)
-			target:SetAttribute("HG_ComboLoop", combo.loops or 0)
+			target:SetAttribute("HG_ComboLoop", pattern.loops or 0)
 		end
 	end
 end
 
-print("[Swing] combo: " .. PickaxeClip.describeCombo())
-publishCombo(0, "idle", false)
+print("[Swing] pattern: " .. PickaxeClip.describePattern())
+publishPattern(0, "idle", false)
 
 local function liveSwingRemote()
 	-- PASS 314: find the Swing remote again at contact, so a rebuilt folder cannot leave a dead reference.
@@ -287,26 +294,26 @@ local function liveSwingRemote()
 	return if saved and saved:IsA("RemoteEvent") then saved else nil
 end
 
-local startComboLoop, stopComboLoop
+local startPatternLoop, stopPatternLoop
 
 local function startStrike(stage: number)
 	local ch = player.Character
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
 	if not hum or hum.Health <= 0 then
-		PickaxeClip.comboReset(combo)
-		stopComboLoop()
-		publishCombo(0, "idle", false)
+		PickaxeClip.patternReset(pattern)
+		stopPatternLoop()
+		publishPattern(0, "idle", false)
 		return
 	end
-	startComboLoop()
+	startPatternLoop()
 	local row = PickaxeClip.strike(stage)
 	local tier = pickTier()
 	local camera = workspace.CurrentCamera
 	local aim = if camera then camera.CFrame.LookVector else Vector3.new(0, 0, -1)
-	publishCombo(stage, "active", false)
-	print(string.format("[Swing] stage %d/3 %s: %d frames at %d fps + %d hold = %d frames (%.4f s), contact frame %d at %.4f s",
-		stage, row.name, row.frames, PickaxeClip.FPS, row.holdFrames, row.totalFrames,
-		row.totalFrames / PickaxeClip.FPS, row.contactFrame, row.contactTime))
+	publishPattern(stage, "active", false)
+	print(string.format("[Swing] click %d/%d %s (%s): %d frames at %d fps, contact frame %d at %.4f s (one hit)",
+		stage, PickaxeClip.PATTERN_COUNT, row.name, row.id, row.frames, PickaxeClip.FPS,
+		row.contactFrame, row.contactTime))
 	-- the arc vector the server tests the seam against, on the record in the log
 	print(string.format("[Swing] arc aim %.2f,%.2f,%.2f tier %d reach %.1f", aim.X, aim.Y, aim.Z, tier, reachNow()))
 	local sent = false
@@ -334,42 +341,43 @@ local function swing()
 	if not hum or hum.Health <= 0 then
 		return
 	end
-	local action, stage = PickaxeClip.comboTap(combo)
+	local action, stage = PickaxeClip.patternTap(pattern)
 	if action == "start" then
 		startStrike(stage)
 	else
-		print(string.format("[Swing] tap during combo stage %d: ignored; one click runs strikes 1 to 3", stage))
+		print(string.format("[Swing] tap during swing stage %d: ignored; one click plays one hit", stage))
 	end
 end
 
--- Pass 171: the combo clock is connected only while a strike is running. comboStep already answers idle
--- when stage is 0, so a permanent Heartbeat only burned a call per frame between swings.
-local comboConn = nil
+-- Pass 171: the pattern clock is connected only while a swing is running and until the pattern is back at
+-- straight down or reset by the 1.0 s pause. patternStep already answers idle when there is nothing to do.
+local patternConn = nil
 
-stopComboLoop = function()
-	if comboConn then
-		comboConn:Disconnect()
-		comboConn = nil
+stopPatternLoop = function()
+	if patternConn then
+		patternConn:Disconnect()
+		patternConn = nil
 	end
 end
 
-local function comboBeat(dt)
-	local action, stage, fromStage = PickaxeClip.comboStep(combo, dt)
-	if action == "advance" then
-		print(string.format("[Swing] stage %d ended: auto-chaining stage %d", fromStage, stage))
-		startStrike(stage)
-	elseif action == "end" then
-		publishCombo(0, "idle", false)
-		print(string.format("[Swing] stage %d ended: 3-hit combo complete, next tap starts stage 1", fromStage))
+local function patternBeat(dt)
+	local action, stage, fromStage = PickaxeClip.patternStep(pattern, dt)
+	if action == "end" then
+		publishPattern(0, "idle", false)
+		print(string.format("[Swing] click %d/%d ended: one hit complete, next click is stage %d",
+			fromStage, PickaxeClip.PATTERN_COUNT, pattern.nextStage))
+	elseif action == "reset" then
+		publishPattern(0, "idle", false)
+		print("[Swing] pattern reset to straight down after a pause")
 	end
-	if combo.stage == 0 then
-		stopComboLoop()
+	if pattern.activeStage == 0 and pattern.nextStage == 1 then
+		stopPatternLoop()
 	end
 end
 
-startComboLoop = function()
-	if not comboConn then
-		comboConn = RunService.Heartbeat:Connect(comboBeat)
+startPatternLoop = function()
+	if not patternConn then
+		patternConn = RunService.Heartbeat:Connect(patternBeat)
 	end
 end
 
@@ -551,19 +559,21 @@ local function hookTool(tool: Instance)
 		end
 	end)
 	asTool.Equipped:Connect(function()
+		-- A fresh equip always starts the pattern at straight down (click 1).
+		PickaxeClip.patternReset(pattern)
+		stopPatternLoop()
+		publishPattern(0, "idle", false)
 		local mark = tool:FindFirstChild("toolanim")
-		print(string.format("[Swing] %s equipped, swing mark %s", tool.Name,
+		print(string.format("[Swing] %s equipped, pattern reset to straight down, swing mark %s", tool.Name,
 			if mark and mark:IsA("StringValue") then mark.Value else "none, the Animator clip swings the arm"))
 	end)
 	asTool.Unequipped:Connect(function()
 		-- keep the hook: the connection still exists after a re-equip, so clearing it here would connect
-		-- Activated twice and fire two swings on one click. Clear a running chain so the first click after
-		-- the re-equip runs the full three-hit combo again.
-		if combo.stage ~= 0 then
-			PickaxeClip.comboReset(combo)
-			stopComboLoop()
-			publishCombo(0, "idle", false)
-		end
+		-- Activated twice and fire two swings on one click. Reset the pattern so the first click after the
+		-- re-equip starts at straight down again.
+		PickaxeClip.patternReset(pattern)
+		stopPatternLoop()
+		publishPattern(0, "idle", false)
 		print(string.format("[Swing] %s put away", tool.Name))
 	end)
 	print(string.format("[Swing] tool hooked: %s, Handle %s, RequiresHandle %s", tool.Name,
@@ -608,9 +618,9 @@ end
 
 watchTools()
 player.CharacterAdded:Connect(function()
-	PickaxeClip.comboReset(combo)
-	stopComboLoop()
-	publishCombo(0, "idle", false)
+	PickaxeClip.patternReset(pattern)
+	stopPatternLoop()
+	publishPattern(0, "idle", false)
 	task.wait(0.6)
 	watchTools()
 end)

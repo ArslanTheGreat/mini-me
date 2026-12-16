@@ -57,14 +57,16 @@ class R6Round10Audit(unittest.TestCase):
                            "the uranium gap stays past the clip and the floor")
         self.assertNotIn("math.clamp(math.floor(pick), 1, 5)", self.mining)
 
-    def test_every_combo_stage_keeps_contact_frame_seven_on_the_r6_arm(self) -> None:
-        self.assertIn("PickaxeClip.COMBO_CONTACT_FRAMES = { 7, 7, 7 }", self.clip)
+    def test_every_pattern_swing_keeps_contact_frame_seven_on_the_r6_arm(self) -> None:
+        self.assertIn("PickaxeClip.PATTERN_CONTACT_FRAMES = { 7, 7, 7 }", self.clip)
         self.assertEqual(3, len(re.findall(r"contactFrame = 7,", self.clip)))
-        for value in re.findall(r"contactTime = 7 / PickaxeClip\.FPS,", self.clip):
+        times = re.findall(r"contactTime = 7 / PickaxeClip\.FPS,", self.clip)
+        self.assertEqual(3, len(times))
+        for value in times:
             self.assertEqual("contactTime = 7 / PickaxeClip.FPS,", value)
         self.assertIn("state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) and not state.fired",
                       self.swing)
-        self.assertIn("pose = PickaxeClip.sampleStrikeR6(state.comboStage, state.elapsed)", self.swing)
+        self.assertIn("local pose = PickaxeClip.sampleStrikeR6(state.swingStage or 1, state.elapsed)", self.swing)
         self.assertIn("live.C0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0",
                       self.swing)
         self.assertIn("live.Transform = CFrame.identity", self.swing)

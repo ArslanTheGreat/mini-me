@@ -156,8 +156,7 @@ class SwingTest(unittest.TestCase):
         self.assertIn("fireImpact(character, state)", self.src)
 
     def test_the_keys_are_the_r6_writer_on_that_arm(self) -> None:
-        self.assertIn("local pose = PickaxeClip.sampleR6(state.elapsed)", self.src)
-        self.assertIn("pose = PickaxeClip.sampleStrikeR6(state.comboStage, state.elapsed)", self.src)
+        self.assertIn("local pose = PickaxeClip.sampleStrikeR6(state.swingStage or 1, state.elapsed)", self.src)
         self.assertIn("state.visiblePose = CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))", self.src)
         self.assertIn("live.C0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0", self.src)
         self.assertIn("live.Transform = CFrame.identity", self.src)
@@ -184,10 +183,10 @@ class SwingTest(unittest.TestCase):
         self.assertIn("Pickaxe.GRIP_FROM_CENTRE = 0.5 - (Pickaxe.GRIP_FROM_BUTT_M / Pickaxe.MESH_LENGTH_M)", self.pick)
         # pass 156: the placed MeshPart carries the wide head at -X, so the fist closes at +X (the butt)
         self.assertIn("CFrame.new(Pickaxe.GRIP_FROM_CENTRE * size.X, 0, 0)", self.pick)
-        self.assertIn(
-            "CFrame.fromMatrix(Vector3.zero, Vector3.new(0, -1, 0), Vector3.new(1, 0, 0), Vector3.new(0, 0, 1))",
-            self.pick,
-        )
+        self.assertIn("local function r6GripBasis(): CFrame", self.pick)
+        self.assertIn("local c0 = CFrame.new(Pickaxe.gripOffset(hand)) * r6GripBasis()", self.pick)
+        self.assertIn("Pickaxe.GRIP_LEAN_OUT_DEG = 8", self.pick)
+        self.assertIn("Pickaxe.GRIP_LEAN_FORWARD_DEG = 12", self.pick)
         self.assertNotIn("CFrame.new(-Pickaxe.GRIP_FROM_CENTRE * size.X, 0, 0)", self.pick,
                          "the minus sign put the fist on the wide head; the mesh has the head at -X")
         self.assertIn("-- +X is the butt in the placed mesh", self.pick)

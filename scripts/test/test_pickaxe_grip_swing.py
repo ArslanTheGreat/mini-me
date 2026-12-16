@@ -137,13 +137,14 @@ class PickaxeGripSwingTest(unittest.TestCase):
         self.assertNotIn("live.Transform = current.shoulderBase * current.visiblePose", self.swing)
 
     def test_swing_uses_the_r6_strike_keys_and_contact_frame_seven(self) -> None:
-        self.assertIn("PickaxeClip.sampleStrikeR6(state.comboStage, state.elapsed)", self.swing)
+        self.assertIn("PickaxeClip.sampleStrikeR6(state.swingStage or 1, state.elapsed)", self.swing)
         self.assertIn("if state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) and not state.fired then", self.swing)
         self.assertIn("fireImpact(character, state)", self.swing)
         self.assertIn("PickaxeClip.CONTACT_FRAME = 7", self.clip)
         self.assertIn("PickaxeClip.CONTACT_TIME = 7 / 30", self.clip)
-        self.assertIn("PickaxeClip.COMBO_HOLD_FRAMES = { 28, 30, 32 }", self.clip)
-        self.assertIn("PickaxeClip.COMBO_TOTAL_FRAMES = 150", self.clip)
+        self.assertIn("PickaxeClip.PATTERN_HOLD_FRAMES = { 0, 0, 0 }", self.clip)
+        self.assertIn("PickaxeClip.PATTERN_TOTAL_FRAMES = 20", self.clip)
+        self.assertIn("PickaxeClip.PATTERN_RESET_SECONDS = 1.0", self.clip)
 
     def test_no_second_writer_drives_the_swinging_shoulder(self) -> None:
         # MovePoseRunner writes no limb joint at all; the stock R6 clips and the swing own them.

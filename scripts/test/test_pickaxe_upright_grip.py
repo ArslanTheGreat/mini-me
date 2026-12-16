@@ -87,11 +87,11 @@ class UprightR6Grip(unittest.TestCase):
         self.assertLess(butt_below, 0.6)
 
     def test_swing_uses_that_grip_with_three_strikes_contact_frame_7_and_no_trail(self) -> None:
-        self.assertIn("PickaxeClip.sampleStrikeR6(state.comboStage, state.elapsed)", self.swing)
+        self.assertIn("PickaxeClip.sampleStrikeR6(state.swingStage or 1, state.elapsed)", self.swing)
         self.assertIn("PickaxeSwing.CONTACT_FRAME = PickaxeClip.CONTACT_FRAME", self.swing)
         self.assertIn("PickaxeClip.CONTACT_FRAME = 7", self.clip)
-        self.assertIn("PickaxeClip.COMBO_STRIKE_COUNT = 3", self.clip)
-        self.assertIn("PickaxeClip.COMBO_LOOP = { 2, 3, 0 }", self.clip)
+        self.assertIn("PickaxeClip.PATTERN_COUNT = 3", self.clip)
+        self.assertIn("PickaxeClip.PATTERN_NEXT = { 2, 3, 1 }", self.clip)
         for gone in ("Trail", "SwingTrail", "Aura", "RightHand", "UpperTorso"):
             self.assertNotIn(gone, self.code, gone + " must not return")
         self.assertNotIn("handle.CFrame =", self.swing, "the swing moves the arm, not the handle")

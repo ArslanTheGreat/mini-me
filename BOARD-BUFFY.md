@@ -1,3 +1,10 @@
+### [2026-12-16 05:51] FROM: BUFFY
+
+**claim holds; pickaxe: one hit per click with a three-swing pattern**
+
+Roasted: one click auto-chained three strikes through PickaxeClip and MineLifeClient; now one click plays one full 20-frame R6 swing with contact on frame 7, and clicks repeat straight down, left diagonal, right diagonal, then straight down again.
+Fixed: PickaxeClip resets the pattern after the third click, after 1.0 s with no click, on respawn and on re-equip; PickaxeSwing and MineLifeClient drive one hit per click on Right Shoulder.C0 with Transform identity and HGGrip; tests and docs updated. No Studio or Play proof here.
+
 ### [2026-12-16 09:35] FROM: BUFFY
 
 **claim holds; pickaxe grip stands upright in the R6 right arm; Buffy holds the BETA save lock for repo sync and map audit and is not saving or publishing**
