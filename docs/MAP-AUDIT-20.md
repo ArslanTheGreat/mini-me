@@ -399,9 +399,9 @@ saved place's old `ServerScriptService.BetaServer.BlockyBody` script source, in 
 saved/published version (v681 is from 2026-12-15 19:01 UTC, before `5f83ead`), or in an old
 Studio/Team Create window or version history/backup of that old script.
 
-Rounds 4 and 5 landed at 04:08 and 04:16 UTC (`0c107c6`, `4dc0e64`) and are verified in
-`docs/R6-REBUILD-AUDIT-20.md`; no R6 audit round 6 has landed; rounds 6 to 20 are recorded as they
-land.
+Rounds 4, 5 and 6 landed at 04:08, 04:16 and 04:24 UTC (`0c107c6`, `4dc0e64`, `9516ca8`) and are
+verified in `docs/R6-REBUILD-AUDIT-20.md`; no R6 audit round 7 has landed; rounds 7 to 20 are
+recorded as they land.
 
 ### Play proof protocol (2026-12-16 04:14 UTC)
 
