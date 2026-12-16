@@ -1,0 +1,43 @@
+04:19:25 STATE0 - Current Studio Mode: Edit
+04:19:29 PLAY Game Started
+04:19:30 READY ready
+04:19:31 CAM cam
+04:19:32 TP tp gy=0.000 y=3.05
+04:19:32 PROBE probe
+04:19:41 VIDEO_land clip=r13-land-wob-21188000588.mp4 size=14871960 marker_clock=45916.4969
+04:19:41 CAM_OFF off
+04:19:41 PROBE_STOP stop
+04:19:42 PROBE_ROWS 521
+04:19:42 TRACK @45913.565 chase IDLE ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.017
+04:19:42 TRACK @45913.565 chase IDLE Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.946
+04:19:42 TRACK @45913.565 chase idle ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.017
+04:19:42 TRACK @45913.565 chase idle Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.946
+04:19:42 TRACK @45917.458 land jump ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.421
+04:19:42 TRACK @45917.458 land jump Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=0.79|len=1.000|prio=Enum.AnimationPriority.Core|time=0.767
+04:19:42 TRACK @45917.458 land jump JumpAnim|id=http://www.roblox.com/asset/?id=125750702|speed=1.000|weight=0.00|len=0.000|prio=Enum.AnimationPriority.Core|time=0.000
+04:19:42 TRACK @45917.474 land fall ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.438
+04:19:42 TRACK @45917.474 land fall Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=0.62|len=1.000|prio=Enum.AnimationPriority.Core|time=0.783
+04:19:42 TRACK @45917.474 land fall JumpAnim|id=http://www.roblox.com/asset/?id=125750702|speed=1.000|weight=0.00|len=0.000|prio=Enum.AnimationPriority.Core|time=0.000
+04:19:42 TRACK @45918.007 land idle ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.467
+04:19:42 TRACK @45918.007 land idle JumpAnim|id=http://www.roblox.com/asset/?id=125750702|speed=1.000|weight=0.00|len=0.625|prio=Enum.AnimationPriority.Core|time=0.467
+04:19:42 TRACK @45918.007 land idle FallAnim|id=http://www.roblox.com/asset/?id=180436148|speed=1.000|weight=0.67|len=0.650|prio=Enum.AnimationPriority.Core|time=0.200
+04:19:42 TRACK @45919.259 land walk ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.221
+04:19:42 TRACK @45919.259 land walk Animation2|id=http://www.roblox.com/asset/?id=180435792|speed=1.000|weight=1.00|len=2.000|prio=Enum.AnimationPriority.Core|time=1.238
+04:19:42 TRACK @45919.259 land walk WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=0.674|weight=0.00|len=0.000|prio=Enum.AnimationPriority.Core|time=0.000
+04:19:42 TRACK @45919.807 land jump ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.267
+04:19:42 TRACK @45919.807 land jump WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=1.235|weight=0.83|len=0.667|prio=Enum.AnimationPriority.Core|time=0.536
+04:19:42 TRACK @45919.807 land jump JumpAnim|id=http://www.roblox.com/asset/?id=125750702|speed=1.000|weight=0.17|len=0.625|prio=Enum.AnimationPriority.Core|time=0.017
+04:19:42 TRACK @45919.825 land fall ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.283
+04:19:42 TRACK @45919.825 land fall WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=1.235|weight=0.67|len=0.667|prio=Enum.AnimationPriority.Core|time=0.556
+04:19:42 TRACK @45919.825 land fall JumpAnim|id=http://www.roblox.com/asset/?id=125750702|speed=1.000|weight=0.33|len=0.625|prio=Enum.AnimationPriority.Core|time=0.033
+04:19:42 TRACK @45920.340 land walk ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.300
+04:19:42 TRACK @45920.340 land walk FallAnim|id=http://www.roblox.com/asset/?id=180436148|speed=1.000|weight=0.83|len=0.650|prio=Enum.AnimationPriority.Core|time=0.317
+04:19:42 TRACK @45920.340 land walk WalkAnim|id=http://www.roblox.com/asset/?id=180426354|speed=1.240|weight=0.00|len=0.667|prio=Enum.AnimationPriority.Core|time=0.021
+04:19:42 TRACK @45920.340 land walk FallAnim|id=http://www.roblox.com/asset/?id=180436148|speed=1.000|weight=0.06|len=0.650|prio=Enum.AnimationPriority.Core|time=0.017
+04:19:42 TRACK @45920.708 land idle ToolNoneAnim|id=http://www.roblox.com/asset/?id=182393478|speed=1.000|weight=1.00|len=0.500|prio=Enum.AnimationPriority.Idle|time=0.167
+04:19:42 TRACK @45920.708 land idle Animation1|id=http://www.roblox.com/asset/?id=180435571|speed=1.000|weight=1.00|len=1.000|prio=Enum.AnimationPriority.Core|time=0.133
+04:19:42 CONSOLE_ERRORS 0
+04:19:43 STOP_PLAY Game Stopped
+04:19:44 STATE_END - Current Studio Mode: Edit
+04:19:49 EXTRACT land frames=161 marker_hits=[(4, 154), (5, 154), (6, 154)]
+04:19:49 ANGLES_WRITTEN captures\movement-r6\round-13\r13-angles.txt

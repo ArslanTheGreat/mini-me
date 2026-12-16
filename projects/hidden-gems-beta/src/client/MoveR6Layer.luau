@@ -67,6 +67,20 @@
 -- floor. Left arm goes forward for balance (pitch 55, out 12). Both ease from the measured arm on the first
 -- crouch frame over 0.22 s (no snap in) and hold through the closed loop. Root, hips and neck stay with
 -- StancePoseRunner; stand again lowers both arms back to the relaxed idle over 0.20 s.
+-- Round 13 fault (round 12 Play, land pass; baseline with rounds 11-12 code): nothing in the layer reacted to
+-- landing. On contact from a jump the torso and hips stayed straight (lean 0.00, hipFL -1.1..1.4, torsoY equal
+-- to rootY), the left arm stayed in the stock jump swing (shFL 131 -> 17 in 0.11 s) and the right arm stayed
+-- pinned at 89 deg: no dip, no arms out, no settle. Only the root part dipped 0.24 studs from physics and
+-- snapped back in 0.1 s. Fix: landing absorb. The layer watches Jumping/Freefall -> Landed/Running, records the
+-- fall speed, and runs a 0.28 s envelope: smooth dip to full at 0.06 s, then squared ease back to the idle pose
+-- by 0.28 s. At the peak: torso drops 0.15 studs (plus the round-11 idle drop), 12 deg forward lean, 18 deg
+-- soft knees, both arms go out for balance: left arm opens 38 deg out and 12 deg forward, right arm lifts
+-- the pickaxe to the carry-out pose (pitch 36, yaw 40: head up, out to the right, clear of the body). The
+-- arms blend back to the idle hang as the envelope falls. Amplitude scales with impact speed (0.45..1.0).
+-- The neck counter keeps the head level. The left pitch loop is held at zero gain for the first 0.16 s
+-- after contact and ramps back over 0.06 s: the stock jump clip fades the left arm down itself (a loop
+-- chasing that fade cancels the clip one frame late and swings the arm back to -31 deg), and the held
+-- pitch starts near the idle hang on landing so it does not wind up against the fading clip.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -79,7 +93,7 @@ MoveR6Layer.RENDER_NAME = "HG_MoveR6Layer"
 MoveR6Layer.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 9
 MoveR6Layer.RENDER_WRITER = "R6 RootJoint/hip/shoulder C0 offsets after Animator"
 
-MoveR6Layer.ROUND = 12
+MoveR6Layer.ROUND = 13
 
 -- Angles in degrees, times in seconds. enter = 0.25 s to the lean (90% at 0.25 s), leave = 0.30 s settle.
 MoveR6Layer.LEAN = {
@@ -177,6 +191,29 @@ MoveR6Layer.CROUCH = {
 }
 
 local CROUCH = MoveR6Layer.CROUCH
+
+-- Round 13: landing absorb envelope. peakAt = seconds to the full dip; total = seconds back to the idle pose
+-- (~a quarter second settle); drop = torso C0 drop in studs; lean = forward torso pitch; hip = soft knee fold;
+-- armLeft / armOut = left arm forward lift and side opening (arms out for balance); armRight / yaw = right arm
+-- lift and shoulder turn (pickaxe up and out, clear of the body); refFall = impact speed that gives full
+-- weight; amp = clamp(minAmp + fallSpeed / refFall, minAmp, 1).
+MoveR6Layer.LAND = {
+	peakAt = 0.06,
+	total = 0.28,
+	drop = 0.15,
+	lean = 12.0,
+	hip = 18.0,
+	armLeft = 12.0, -- left arm forward pitch at the dip peak
+	armOut = 38.0, -- left arm side opening (arms out for balance)
+	armRight = 36.0, -- right arm pitch at the dip peak (carry-out pose: pickaxe upright)
+	yaw = 40.0, -- right shoulder turn to the right (pickaxe clear of the body)
+	refFall = 55.0,
+	minAmp = 0.45,
+	fade = 0.16, -- seconds the left pitch loop stays fully off after contact while the stock jump clip fades
+	fadeBack = 0.06, -- seconds the left pitch loop takes to ramp back to full gain after fade
+}
+
+local LAND = MoveR6Layer.LAND
 
 -- Round 8: head counter-motion on Neck C0. lean / twist / bank = shares of the body lean, chest
 -- twist and turn bank the neck gives back (1 = fully level / looking ahead; lean 0.90 keeps a small
@@ -542,6 +579,59 @@ local function frame(dt: number)
 	local onGround = humanoidState == Enum.HumanoidStateType.Running or humanoidState == Enum.HumanoidStateType.Landed
 	local moving = onGround and (clip == "walk" or clip == "run") and speed > LEAN.quiet
 
+	-- Round 13: landing absorb. Track the air state and the peak fall speed; on the first ground frame after
+	-- air (Landed or Running) start the absorb envelope: dip to full at LAND.peakAt, then settle back to the
+	-- idle pose over the rest of LAND.total. Amplitude scales with impact speed. landEnv stays 0 if grounded.
+	local airNow = humanoidState == Enum.HumanoidStateType.Jumping or humanoidState == Enum.HumanoidStateType.Freefall
+	local fallNow = -rootPart.AssemblyLinearVelocity.Y
+	if airNow then
+		if not state.airborne then
+			state.fallSpeed = 0
+		end
+		state.airborne = true
+		if fallNow > state.fallSpeed then
+			state.fallSpeed = fallNow
+		end
+	elseif state.airborne then
+		state.airborne = false
+		if humanoidState == Enum.HumanoidStateType.Landed or humanoidState == Enum.HumanoidStateType.Running then
+			state.landAt = os.clock()
+			state.landAmp = math.clamp(LAND.minAmp + state.fallSpeed / LAND.refFall, LAND.minAmp, 1)
+		end
+	end
+	local landEnv = 0
+	local landWindow = 0
+	if state.landAt then
+		local t = os.clock() - state.landAt
+		if t >= 0 and t < LAND.total then
+			if t < LAND.peakAt then
+				local u = t / LAND.peakAt
+				landEnv = u * u * (3 - 2 * u)
+			else
+				local v = (t - LAND.peakAt) / (LAND.total - LAND.peakAt)
+				landEnv = (1 - v) * (1 - v)
+			end
+			landEnv *= state.landAmp
+			if t < LAND.fade then
+				landWindow = 1
+			else
+				landWindow = 1 - math.clamp((t - LAND.fade) / LAND.fadeBack, 0, 1)
+			end
+		else
+			state.landAt = nil
+		end
+	end
+	local landLean = LAND.lean * landEnv
+	local landDrop = LAND.drop * landEnv
+	local landHip = LAND.hip * landEnv
+	-- Round 13: the stock jump clip fades the left arm down from ~115 deg to idle in ~0.1 s. A pitch loop
+	-- chasing that fade cancels the clip one frame late, so the clip's own 40 deg/frame fall turns into a
+	-- backward swing past the target (measured -31 deg at the dip). For the first 0.16 s after contact the
+	-- left pitch loop gain is exactly 0 (leftGain = 1 - landWindow): the stock clip brings the arm down
+	-- smoothly and the layer only adds the side opening. Over the next 0.06 s the loop ramps back to full
+	-- gain and holds the arm at the idle hang.
+	local leftGain = 1 - landWindow
+
 	-- Round 5: walk<->sprint numbers blend over 0.16 s instead of following the raw speed in one step.
 	local rawRunBlend = 0
 	if moving then
@@ -800,10 +890,12 @@ local function frame(dt: number)
 	-- Round 9: strafe rolls the torso into the travel side (right = +roll, like the turn bank).
 	local sideRoll = DIR.strafe.roll * state.dirSide
 	-- Round 11: the relaxed weight adds a small forward lean and a downward torso shift (weight settled, breath bob).
-	local totalLean = state.lean + idleLean
-	local rootAngle = math.abs(totalLean) + math.abs(state.twist) + math.abs(state.bank + sideRoll) + math.abs(idleDrop)
+	-- Round 13: the landing absorb adds its forward lean and dip on top.
+	local totalLean = state.lean + idleLean + landLean
+	local totalDrop = idleDrop + landDrop
+	local rootAngle = math.abs(totalLean) + math.abs(state.twist) + math.abs(state.bank + sideRoll) + math.abs(totalDrop)
 	if rootAngle > 0.001 then
-		state.joints.root.C0 = pivotShifted(state.baseC0.root, Vector3.new(0, -idleDrop, 0), -math.rad(totalLean), twistRad, -math.rad(state.bank + sideRoll))
+		state.joints.root.C0 = pivotShifted(state.baseC0.root, Vector3.new(0, -totalDrop, 0), -math.rad(totalLean), twistRad, -math.rad(state.bank + sideRoll))
 		state.wrote.root = true
 	elseif state.wrote.root then
 		restore(state, "root")
@@ -817,8 +909,9 @@ local function frame(dt: number)
 	local leftShift = (carryCF * state.baseC0.leftHip.Position) - state.baseC0.leftHip.Position
 	local rightShift = (carryCF * state.baseC0.rightHip.Position) - state.baseC0.rightHip.Position
 	-- Round 11: at rest both hips add the small soft-knee bend (idleHip), so the weight settles instead of locking straight.
-	local hipExtraLeft = extraLeft + idleHip
-	local hipExtraRight = extraRight + idleHip
+	-- Round 13: the landing absorb folds both knees further (landHip).
+	local hipExtraLeft = extraLeft + idleHip + landHip
+	local hipExtraRight = extraRight + idleHip + landHip
 	if hipExtraLeft ~= 0 or outLeft ~= 0 or hipYaw ~= 0 or state.twist ~= 0 then
 		hips.leftHip.C0 = pivotShifted(state.baseC0.leftHip, leftShift, math.rad(hipExtraLeft), hipYawRad, -math.rad(outLeft))
 		state.wrote.leftHip = true
@@ -854,6 +947,7 @@ local function frame(dt: number)
 	-- right arm mirrors it, and its C0 takes out the tool hold pin with a one-step closed-loop correction.
 	local armExtraLeft, armExtraRight = 0, 0
 	local armOutLeft, armOutRight = 0, 0
+	local baseOutLeft, baseOutRight = nil, nil -- round 13: out/yaw without the landing overlay (what the layer holds)
 	local shouldersReady = hips.leftShoulder and hips.rightShoulder and state.baseC0.leftShoulder and state.baseC0.rightShoulder and state.leftArm and state.rightArm
 	if moving and hipsReady and shouldersReady then
 		state.holdLeft = nil
@@ -867,12 +961,15 @@ local function frame(dt: number)
 		local armScale = (1 - (1 - DIR.strafe.armKeep) * wS) * (1 - (1 - DIR.back.armKeep) * wB)
 		-- Round 11: on the first step the hanging idle arm hands over to the walk swing through relax (no snap).
 		local walkLeft = scale * clipArm * (1 + gain) * armScale
-		local desiredLeft = walkLeft + (idleArmL - walkLeft) * relax
+		local baseLeft = walkLeft + (idleArmL - walkLeft) * relax
+		local desiredLeft = baseLeft + (LAND.armLeft - baseLeft) * landEnv
 		local outFull = ARMS.out.walk + (ARMS.out.sprint - ARMS.out.walk) * runBlend
 		local fwd = clipArm / ARMS.armPeak
-		armExtraLeft = math.clamp(state.armExtraLeft + (desiredLeft - measuredLeft), ARMS.clampMin, ARMS.clampMax)
+		armExtraLeft = math.clamp(state.armExtraLeft + (desiredLeft - measuredLeft) * leftGain, ARMS.clampMin, ARMS.clampMax)
 		local walkOutLeft = scale * outFull * math.clamp(fwd, 0, 1)
-		armOutLeft = walkOutLeft + (idleOutL - walkOutLeft) * relax
+		local baseWalkOutLeft = walkOutLeft + (idleOutL - walkOutLeft) * relax
+		baseOutLeft = baseWalkOutLeft
+		armOutLeft = baseWalkOutLeft + (LAND.armOut - baseWalkOutLeft) * landEnv
 		-- Round 6: right arm carries the tool. It lowers from the stock tool hold to the carry pitch
 		-- over TOOL.drop (toolDrop), swings a smaller amount opposite the left arm, and stays open to
 		-- the right so the pickaxe stays clear of the chest, head up, the whole stride.
@@ -893,15 +990,18 @@ local function frame(dt: number)
 		-- Round 11: the hanging tool arm lifts from the idle hang to the carry target through relax (no snap to
 		-- the stock pin); after the handoff the round 6 toolDrop blend from TOOL.hold keeps the old start for
 		-- any other start (for example straight out of a jump).
-		local desiredRight
+		local baseRight
 		if relax > 0 then
-			desiredRight = carryTarget + (idleArmR - carryTarget) * relax
+			baseRight = carryTarget + (idleArmR - carryTarget) * relax
 		else
-			desiredRight = TOOL.hold + (carryTarget - TOOL.hold) * state.toolDrop
+			baseRight = TOOL.hold + (carryTarget - TOOL.hold) * state.toolDrop
 		end
+		desiredRight = baseRight + (LAND.armRight - baseRight) * landEnv
 		armExtraRight = math.clamp(state.armExtraRight + (desiredRight - measuredRight), ARMS.clampMin, ARMS.clampMax)
 		local carryYaw = toolYaw * state.toolDrop
-		armOutRight = carryYaw + (idleYawR - carryYaw) * relax
+		local baseCarryYaw = carryYaw + (idleYawR - carryYaw) * relax
+		baseOutRight = baseCarryYaw
+		armOutRight = baseCarryYaw + (LAND.yaw - baseCarryYaw) * landEnv
 	else
 		state.toolDrop = 0
 		if rest and shouldersReady then
@@ -912,16 +1012,32 @@ local function frame(dt: number)
 			local measuredLeft = limbPitch(state.torso, state.leftArm, 0)
 			local measuredRight = limbPitch(state.torso, state.rightArm, 0)
 			if state.holdLeft == nil then
-				state.holdLeft = measuredLeft
+				if state.landAt then
+					-- Round 13: right after a landing the stock jump clip still holds the left arm high; start the
+					-- held pitch near the idle hang so the loop does not wind up against the fading clip.
+					state.holdLeft = math.clamp(measuredLeft, -10, IDLE.arms.leftPitch + 12)
+				else
+					state.holdLeft = measuredLeft
+				end
 				state.holdRight = measuredRight
 			end
 			local ease = alpha(dt, IDLE.armEase)
 			state.holdLeft += (idleArmL - state.holdLeft) * ease
 			state.holdRight += (idleArmR - state.holdRight) * ease
-			armExtraLeft = math.clamp(state.armExtraLeft + (state.holdLeft - measuredLeft), ARMS.clampMin, ARMS.clampMax)
-			armExtraRight = math.clamp(state.armExtraRight + (state.holdRight - measuredRight), ARMS.clampMin, ARMS.clampMax)
-			armOutLeft = state.armOutLeft + (idleOutL - state.armOutLeft) * ease
-			armOutRight = state.armOutRight + (idleYawR - state.armOutRight) * ease
+			-- Round 13: the landing absorb blends both arms from the held idle pitch to the balance pose through
+			-- landEnv: left arm out 38 and slightly forward, right arm out at pitch 36 / yaw 40 with the pickaxe
+			-- upright, clear of the body. As landEnv falls both ease back to the idle hang. The out/yaw bases are
+			-- stored without the landing overlay so the blend cannot feed back on itself.
+			local idleTargetL = state.holdLeft + (LAND.armLeft - state.holdLeft) * landEnv
+			local idleTargetR = state.holdRight + (LAND.armRight - state.holdRight) * landEnv
+			armExtraLeft = math.clamp(state.armExtraLeft + (idleTargetL - measuredLeft) * leftGain, ARMS.clampMin, CROUCH.clampMax)
+			armExtraRight = math.clamp(state.armExtraRight + (idleTargetR - measuredRight), ARMS.clampMin, ARMS.clampMax)
+			local restOutL = state.armOutLeft + (idleOutL - state.armOutLeft) * ease
+			local restYawR = state.armOutRight + (idleYawR - state.armOutRight) * ease
+			baseOutLeft = restOutL
+			baseOutRight = restYawR
+			armOutLeft = restOutL + (LAND.armOut - restOutL) * landEnv
+			armOutRight = restYawR + (LAND.yaw - restYawR) * landEnv
 			if math.abs(armOutLeft) < 0.05 then
 				armOutLeft = 0
 			end
@@ -952,10 +1068,12 @@ local function frame(dt: number)
 			end
 		end
 	end
+	local heldOutLeft = if baseOutLeft ~= nil then baseOutLeft else armOutLeft
+	local heldYawRight = if baseOutRight ~= nil then baseOutRight else armOutRight
 	state.armExtraLeft = armExtraLeft
 	state.armExtraRight = armExtraRight
-	state.armOutLeft = armOutLeft
-	state.armOutRight = armOutRight
+	state.armOutLeft = heldOutLeft
+	state.armOutRight = heldYawRight
 	if armExtraLeft ~= 0 or armOutLeft ~= 0 then
 		hips.leftShoulder.C0 = pivotAngles(state.baseC0.leftShoulder, math.rad(armExtraLeft), 0, -math.rad(armOutLeft))
 		state.wrote.leftShoulder = true
@@ -1004,6 +1122,8 @@ print(string.format("[MoveR6] round %d tool hold (right arm): carry walk %.1f sp
 	MoveR6Layer.ROUND, TOOL.carry.walk, TOOL.carry.sprint, TOOL.swing.walk, TOOL.swing.sprint, TOOL.yaw.walk, TOOL.yaw.sprint))
 print(string.format("[MoveR6] round %d head counter: lean share %.2f, twist %.2f, bank %.2f",
 	MoveR6Layer.ROUND, HEAD.lean, HEAD.twist, HEAD.bank))
+print(string.format("[MoveR6] round %d land: peak %.2f s, total %.2f s, drop %.3f st, lean %.1f, hip %.1f, arms out L %.1f/pitch %.1f R pitch %.1f/yaw %.1f, refFall %.0f",
+	MoveR6Layer.ROUND, LAND.peakAt, LAND.total, LAND.drop, LAND.lean, LAND.hip, LAND.armOut, LAND.armLeft, LAND.armRight, LAND.yaw, LAND.refFall))
 print(string.format("[MoveR6] round %d crouch: ease %.2f s, armLeft %.1f outLeft %.1f, armRight %.1f yawRight %.1f (shoulders only; StancePoseRunner +11 owns root/neck/hips)",
 	MoveR6Layer.ROUND, CROUCH.ease, CROUCH.armLeft, CROUCH.outLeft, CROUCH.armRight, CROUCH.yawRight))
 print(string.format("[MoveR6] round %d idle: settle %.2f s, wake %.2f s, drop %.3f st, hip %.1f, lean %.1f, arms hang L %.1f R %.1f out %.1f yaw %.1f, breath %.1f s",

@@ -1,0 +1,50 @@
+{
+ "passes": {
+  "land": {
+   "clip": "C:\\Users\\tahas\\OneDrive\\Documents\\hiddengems\\mini-me\\.tmp_move\\move-clips\\r13-land-wob-21188000588.mp4",
+   "marker_clock": 45916.496925
+  }
+ },
+ "chosen": {
+  "land|air-1": {
+   "file": "r13-land-air-1.jpg",
+   "fidx": 40,
+   "t": 45917.7076
+  },
+  "land|contact-dip-1": {
+   "file": "r13-land-contact-dip-1.jpg",
+   "fidx": 51,
+   "t": 45918.0739
+  },
+  "land|settling-1": {
+   "file": "r13-land-settling-1.jpg",
+   "fidx": 54,
+   "t": 45918.1583
+  },
+  "land|settle-1": {
+   "file": "r13-land-settle-1.jpg",
+   "fidx": 58,
+   "t": 45918.307
+  },
+  "land|air-2": {
+   "file": "r13-land-air-2.jpg",
+   "fidx": 110,
+   "t": 45920.0407
+  },
+  "land|contact-dip-2": {
+   "file": "r13-land-contact-dip-2.jpg",
+   "fidx": 121,
+   "t": 45920.4075
+  },
+  "land|settling-2": {
+   "file": "r13-land-settling-2.jpg",
+   "fidx": 124,
+   "t": 45920.493
+  },
+  "land|settle-2": {
+   "file": "r13-land-settle-2.jpg",
+   "fidx": 128,
+   "t": 45920.6409
+  }
+ }
+}
