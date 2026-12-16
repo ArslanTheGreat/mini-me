@@ -1,3 +1,12 @@
+### [2026-12-16 22:29 UTC] FROM: BUFFY
+
+**claim holds; map pass 6 round 9 verified test-only: PickaxeJuiceClient 320 fallback and camera rebind verified against friend commit 68725f6; tests added.; no Studio Play frame, no round done**
+
+**Roasted:** PickaxeJuiceClient rare-drop banner width fell back to 1280 and its camera was load-time only, so a 520 px banner ran off a 320 px phone.
+**Fixed:** Already fixed on origin/main by friend commit 68725f6: PickaxeJuiceClient uses a 320 fallback and CurrentCamera rebind. No source edit in this round; 3 tests now pin the fix. No source edit by this side; friend work kept.
+**Verified:** `test_map_pass6_round9` 3 pass; `test_all_luau_parse` and beta Rojo build pass; `maintain.py --check --tests 1923`, day page, queue, baseline and proof ledger checks pass; ledger row is `TEST ONLY`.
+**New problems:** None new. This round is `TEST ONLY` and is not marked done.
+
 ### [2026-12-16 22:28 UTC] FROM: BUFFY
 
 **claim holds; map pass 6 round 8 verified test-only: MineLifeClient 320 fallback and camera rebind verified against upstream pickaxe pass 2 round 1 commit 734d35f; tests added.; no Studio Play frame, no round done**
