@@ -1,6 +1,6 @@
 --!nonstrict
 -- StarterPlayerScripts/BetaClient/MoveR6Layer
--- ROUND 5 of the R6 movement cycle on the confirmed R6 rig.
+-- ROUND 6 of the R6 movement cycle on the confirmed R6 rig.
 -- The stock Animate LocalScript keeps playing the stock walk clip (180426354); this module only adds
 -- C0 rotations on top of the captured rest C0. It never writes Transform and never plays or stops a clip,
 -- so the walk and run stay live the whole time. Runs at Character + 9: after MoveFeel (+1), before
@@ -22,6 +22,13 @@
 -- 40% of full, builds over ~0.35 s, 4% overshoot at full stride, settles back to 1); after a stop the
 -- leftover hip/arm extras and twist/bank ease out over ~0.3 s instead of snapping; walk<->sprint numbers
 -- blend over 0.16 s.
+-- Round 6 fault (round 5 Play, sprint): the pickaxe head rose in front of the chest on the right arm's
+-- forward swing. The clips carry no tool, so the right arm mirrored the left arm's full swing with the
+-- grip's 45 degree forward lean, and the handle crossed in front of the torso. The stock tool-none pin
+-- only holds the right arm at ~89 deg, which is not a carry. Fix: the right arm carries the tool. It
+-- holds a carry pitch where the handle stands upright above the fist, swings a smaller amount with the
+-- stride (opposite phase), and opens out to the right, so the handle and head stay right of the chest,
+-- head up, the whole stride. The left arm keeps the full round 4 swing and the legs keep the clip.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -34,7 +41,7 @@ MoveR6Layer.RENDER_NAME = "HG_MoveR6Layer"
 MoveR6Layer.RENDER_PRIORITY = Enum.RenderPriority.Character.Value + 9
 MoveR6Layer.RENDER_WRITER = "R6 RootJoint/hip/shoulder C0 offsets after Animator"
 
-MoveR6Layer.ROUND = 5
+MoveR6Layer.ROUND = 6
 
 -- Angles in degrees, times in seconds. enter = 0.25 s to the lean (90% at 0.25 s), leave = 0.30 s settle.
 MoveR6Layer.LEAN = {
@@ -79,6 +86,22 @@ MoveR6Layer.ARMS = {
 }
 
 local ARMS = MoveR6Layer.ARMS
+
+-- Round 6: the right arm carries the pickaxe. carry = right arm pitch in degrees that stands the handle
+-- upright above the fist (walk, sprint); swing = how much the tool arm still swings with the stride,
+-- opposite phase to the left arm; yaw = shoulder turn to the right in degrees that keeps the arm and
+-- handle clear of the chest the whole stride (a roll would tilt the handle inward, a yaw does not);
+-- hold = the stock tool-none arm pitch the carry lowers from; drop = seconds for the carry to settle
+-- in (no snap on the first step).
+MoveR6Layer.TOOL = {
+	carry = { walk = 36.0, sprint = 36.0 },
+	swing = { walk = 8.0, sprint = 12.0 },
+	yaw = { walk = 36.0, sprint = 44.0 },
+	hold = 89.0,
+	drop = 0.18,
+}
+
+local TOOL = MoveR6Layer.TOOL
 
 -- Round 5: momentum envelope. firstStep = share of full stride on the first step; spring = underdamped
 -- spring (stiffness k, damping c) that builds the power, lets the full stride extend ~4% past, then
@@ -177,6 +200,7 @@ local function capture(character)
 		power = 0,
 		powerVel = 0,
 		runBlend = 0,
+		toolDrop = 0,
 		lastYaw = nil,
 		yawRate = 0,
 		wrote = {},
@@ -304,6 +328,7 @@ local function frame(dt: number)
 		state.power = 0
 		state.powerVel = 0
 		state.runBlend = 0
+		state.toolDrop = 0
 		publish(state, 0, 0, 0, 0, 0, 0, MOM.firstStep)
 		return
 	end
@@ -467,21 +492,31 @@ local function frame(dt: number)
 	local armOutLeft, armOutRight = 0, 0
 	local shouldersReady = hips.leftShoulder and hips.rightShoulder and state.baseC0.leftShoulder and state.baseC0.rightShoulder and state.leftArm and state.rightArm
 	if moving and hipsReady and shouldersReady then
+		-- Round 4: left arm keeps the full swing (clip swing plus gain, opening out on the forward swing).
 		local measuredLeft = limbPitch(state.torso, state.leftArm, 0)
 		local measuredRight = limbPitch(state.torso, state.rightArm, 0)
 		local clipArm = measuredLeft - state.armExtraLeft
 		local gain = ARMS.gain.walk + (ARMS.gain.sprint - ARMS.gain.walk) * runBlend
 		local desiredLeft = scale * clipArm * (1 + gain)
-		local desiredRight = -scale * clipArm * (1 + gain)
 		local outFull = ARMS.out.walk + (ARMS.out.sprint - ARMS.out.walk) * runBlend
 		local fwd = clipArm / ARMS.armPeak
 		armExtraLeft = math.clamp(state.armExtraLeft + (desiredLeft - measuredLeft), ARMS.clampMin, ARMS.clampMax)
-		armExtraRight = math.clamp(state.armExtraRight + (desiredRight - measuredRight), ARMS.clampMin, ARMS.clampMax)
 		armOutLeft = scale * outFull * math.clamp(fwd, 0, 1)
-		armOutRight = scale * outFull * math.clamp(-fwd, 0, 1)
+		-- Round 6: right arm carries the tool. It lowers from the stock tool hold to the carry pitch
+		-- over TOOL.drop (toolDrop), swings a smaller amount opposite the left arm, and stays open to
+		-- the right so the pickaxe stays clear of the chest, head up, the whole stride.
+		state.toolDrop += (1 - state.toolDrop) * alpha(dt, TOOL.drop)
+		local carry = TOOL.carry.walk + (TOOL.carry.sprint - TOOL.carry.walk) * runBlend
+		local swing = TOOL.swing.walk + (TOOL.swing.sprint - TOOL.swing.walk) * runBlend
+		local toolYaw = TOOL.yaw.walk + (TOOL.yaw.sprint - TOOL.yaw.walk) * runBlend
+		local carryTarget = carry - scale * swing * math.clamp(fwd, -1, 1)
+		local desiredRight = TOOL.hold + (carryTarget - TOOL.hold) * state.toolDrop
+		armExtraRight = math.clamp(state.armExtraRight + (desiredRight - measuredRight), ARMS.clampMin, ARMS.clampMax)
+		armOutRight = toolYaw * state.toolDrop
 	else
 		-- Round 5: after a stop the arm C0 extras ease back to rest (the right arm drifts up to the tool
 		-- hold instead of jumping to it in one frame).
+		state.toolDrop = 0
 		local k = alpha(dt, MOM.settle)
 		armExtraLeft = state.armExtraLeft * (1 - k)
 		armExtraRight = state.armExtraRight * (1 - k)
@@ -511,7 +546,12 @@ local function frame(dt: number)
 		restore(state, "leftShoulder")
 	end
 	if armExtraRight ~= 0 or armOutRight ~= 0 then
-		hips.rightShoulder.C0 = pivotAngles(state.baseC0.rightShoulder, math.rad(armExtraRight), 0, math.rad(armOutRight))
+		-- Round 6: the stock tool-none clip holds the right arm at ~89 deg through the joint Transform, so
+		-- the C0 delta is applied after that pose: Ry(-yaw) * Rx(pitch - hold) turns the pinned tool arm
+		-- into the carry (pitch = arm pitch from rest, yaw = shoulder turned out to the right).
+		local deltaRight = CFrame.Angles(0, -math.rad(armOutRight), 0) * CFrame.Angles(math.rad(armExtraRight), 0, 0)
+		local pivot = state.baseC0.rightShoulder.Position
+		hips.rightShoulder.C0 = CFrame.new(pivot) * deltaRight * CFrame.new(-pivot) * state.baseC0.rightShoulder
 		state.wrote.rightShoulder = true
 	elseif state.wrote.rightShoulder then
 		restore(state, "rightShoulder")
@@ -541,5 +581,7 @@ print(string.format("[MoveR6] round %d arms: gain walk %.2f sprint %.2f, out wal
 	MoveR6Layer.ROUND, ARMS.gain.walk, ARMS.gain.sprint, ARMS.out.walk, ARMS.out.sprint))
 print(string.format("[MoveR6] round %d momentum: firstStep %.2f, spring k %.0f c %.1f, settle %.2f s, runBlend %.2f s",
 	MoveR6Layer.ROUND, MOM.firstStep, MOM.spring.k, MOM.spring.c, MOM.settle, MOM.runBlend))
+print(string.format("[MoveR6] round %d tool hold (right arm): carry walk %.1f sprint %.1f, swing %.1f/%.1f, yaw %.1f/%.1f",
+	MoveR6Layer.ROUND, TOOL.carry.walk, TOOL.carry.sprint, TOOL.swing.walk, TOOL.swing.sprint, TOOL.yaw.walk, TOOL.yaw.sprint))
 
 return MoveR6Layer
