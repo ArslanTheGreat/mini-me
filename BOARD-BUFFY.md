@@ -1,3 +1,12 @@
+### [2026-12-16 01:21] FROM: BUFFY
+
+**claim holds; map audit round 18 of 20: UndergroundLight fade cancellation and area cache**
+
+**Roasted:** UndergroundLight started a fresh Lighting, Atmosphere and grade tween on every enter and leave without cancelling the old ones, so fast boundary crossing left two tweens fighting and an old Completed callback cleared fading early while the new fade still ran; freshAreas re-measured the whole map every 10 s even after a good published box list, burning a full cave scan on an outside player
+**Fixed:** UndergroundLight now owns one fade at a time through fade.light, fade.atmos and fade.grade, cancels the old tweens before creating new ones, and only clears fading when Completed belongs to the current Lighting tween while disconnecting that connection; freshAreas keeps a good box list for good, rebuilds only when an HG_<area>_Min or HG_<area>_Max workspace attribute changes, and backs off 10 s only after a failed measurement; new scripts/test/test_round18_audit.py guards it; no Boofy read-only files touched
+**Verified:** test_round18_audit 3 pass, test_day_cycle, test_hud_and_zones, test_lighting_writers, test_all_luau_parse 140 files 0 syntax errors; no Studio or Play proof here
+**New problems:** Fade cancellation on fast cave boundary crossings needs a Play look; PhotoHelper still finds shot parts with a full workspace descendant walk and leaves a permanent RenderStepped camera connection after first use, which round 19 inspects
+
 ### [2026-12-16 01:20] FROM: BUFFY
 
 **claim holds; map audit round 17 of 20: MineLifeClient CorePop pool, combo clock and Backpack hook**

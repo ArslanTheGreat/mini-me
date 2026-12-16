@@ -30,10 +30,24 @@ local player = Players.LocalPlayer
 local areas = nil
 local areasAt = 0
 
+-- Pass 172: a good box list is kept for good; it is rebuilt only when the server republishes an attribute,
+-- or on a 10 s backoff after a failed measurement, so an outside player no longer re-measures the map forever.
+local function invalidateAreas()
+	areas = nil
+	areasAt = 0
+end
+for _, name in ipairs(CaveLight.NAMES) do
+	workspace:GetAttributeChangedSignal(string.format("HG_%s_Min", name)):Connect(invalidateAreas)
+	workspace:GetAttributeChangedSignal(string.format("HG_%s_Max", name)):Connect(invalidateAreas)
+end
+
 local function freshAreas()
-	local now = os.clock()
-	if areas and now - areasAt < 10 then
+	if areas then
 		return areas
+	end
+	local now = os.clock()
+	if areasAt > 0 and now - areasAt < 10 then
+		return nil
 	end
 	-- the server measured the boxes once and published them; both sides then use the same geometry
 	local published = {}
@@ -96,8 +110,23 @@ end
 
 local area = nil
 local fading = false
+local fade = { light = nil, atmos = nil, grade = nil, token = 0 }
+
+local function cancelTween(field: string)
+	local old = fade[field]
+	fade[field] = nil
+	if old then
+		old:Cancel()
+	end
+end
 
 local function fadeTo(target, preset)
+	-- Pass 172: one fade owns Lighting at a time. Cancelling the old tween and keying Completed to the
+-- current tween stops an earlier Completed from clearing `fading` while the new fade is still running.
+	cancelTween("light")
+	cancelTween("atmos")
+	cancelTween("grade")
+	fade.token += 1
 	local goal = {
 		Brightness = target.brightness,
 		Ambient = target.ambient,
@@ -111,24 +140,36 @@ local function fadeTo(target, preset)
 	Lighting.ClockTime = if preset then preset.clock else Lighting.ClockTime
 	fading = true
 	local tween = TweenService:Create(Lighting, TweenInfo.new(CaveLight.FADE, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), goal)
-	tween:Play()
-	tween.Completed:Connect(function()
-		fading = false
+	fade.light = tween
+	local completed = nil
+	completed = tween.Completed:Connect(function()
+		if completed then
+			completed:Disconnect()
+		end
+		if fade.light == tween then
+			fade.light = nil
+			fading = false
+		end
 	end)
+	tween:Play()
 	pcall(function()
 		local atmos = Lighting:FindFirstChildOfClass("Atmosphere")
 		if atmos then
-			TweenService:Create(atmos, TweenInfo.new(CaveLight.FADE), {
+			local atmosTween = TweenService:Create(atmos, TweenInfo.new(CaveLight.FADE), {
 				Density = if preset then preset.atmosDensity else atmos.Density,
 				Haze = if preset then preset.atmosHaze else atmos.Haze,
 				Color = if preset then CaveLight.colour(preset.atmosColour) else atmos.Color,
-			}):Play()
+			})
+			fade.atmos = atmosTween
+			atmosTween:Play()
 		end
-		TweenService:Create(grade, TweenInfo.new(CaveLight.FADE), {
+		local gradeTween = TweenService:Create(grade, TweenInfo.new(CaveLight.FADE), {
 			Enabled = true,
 			Contrast = if preset then 0.10 else 0,
 			Saturation = if preset then 0.06 else 0,
-		}):Play()
+		})
+		fade.grade = gradeTween
+		gradeTween:Play()
 	end)
 end
 
