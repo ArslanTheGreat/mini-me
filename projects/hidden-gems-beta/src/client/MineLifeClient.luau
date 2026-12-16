@@ -142,15 +142,21 @@ pickupHint.Visible = false
 pickupHint.TextTransparency = 1
 pickupHint.Parent = gui
 local pickupToken = 0
+local pickupTween: Tween? = nil
 
 local function showPickupHint(rank: Color3)
 	pickupToken += 1
 	local token = pickupToken
+	if pickupTween then
+		pickupTween:Cancel()
+		pickupTween = nil
+	end
 	pickupHint.TextColor3 = rank
 	pickupHint.Position = UDim2.fromScale(0.5, 0.58)
 	pickupHint.TextTransparency = 0
 	pickupHint.Visible = true
-	TweenService:Create(pickupHint, TweenInfo.new(0.9), { TextTransparency = 1, Position = UDim2.fromScale(0.5, 0.5) }):Play()
+	pickupTween = TweenService:Create(pickupHint, TweenInfo.new(0.9), { TextTransparency = 1, Position = UDim2.fromScale(0.5, 0.5) })
+	pickupTween:Play()
 	task.delay(1, function()
 		if pickupToken == token then
 			pickupHint.Visible = false

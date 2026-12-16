@@ -77,6 +77,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 2 round 09** - Cancel previous pickup hint tween before showing a new hint. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round09.py`. Proof: `captures/pickaxe-audit-pass2/round-09/`.
+
 - **Pass 2 round 08** - Skip pending fit attach and idle when the tool is already fitted. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round08.py`. Proof: `captures/pickaxe-audit-pass2/round-08/`.
 
 - **Pass 2 round 07** - Pickaxe ToolUse returns the real strike result and only cools down on a hit. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass2_round07.py`. Proof: `captures/pickaxe-audit-pass2/round-07/`.
