@@ -1,3 +1,13 @@
+### [2026-12-16 09:35] FROM: BUFFY
+
+**claim holds; pickaxe grip stands upright in the R6 right arm; Buffy holds the BETA save lock for repo sync and map audit and is not saving or publishing**
+
+**Save lock:** Boofy handed the BETA save lock to us for the repo sync and map audit. We are not saving and we are not publishing.
+**Roasted:** The pickaxe grip used `HAND_TO_HANDLE`, a hand frame measured for the old R15 hand, with a 45-degree forward tilt. In the R6 Right Arm it did not read as a normal hold: the owner's picture showed the handle flat across the chest pointing sideways, with the head down by the other hand.
+**Fixed:** `Pickaxe.luau` now builds the grip from the R6 Right Arm's own 1 x 2 x 1 frame. The handle runs along the arm's Y axis, the head (-X on the handle) points up above the fist, the butt (+X) points down and sits just below the hand, the head tips run along the arm's Z axis, and the whole tool leans 8 degrees out (+X) and 12 degrees forward (-Z). The fist offset is derived from the arm height (`-R6_ARM_SIZE.Y / 2 + R6_HAND_INSET` = -0.82). `GripC0` is published by build, fit and grip; the swing stays on the R6 Right Shoulder `C0` and the HGGrip joint follows the arm. No trail, aura, fake body block or R15 path. No Boofy read-only file touched.
+**Verified:** `test_pickaxe_upright_grip` 3 pass (pins handle up, head above the fist, slight out and forward lean, and compatibility with the three-strike swing and contact frame 7); `test_pickaxe_grip_swing` 6 pass; `test_r6_audit_round6` 4 pass; `test_r6_audit_round11` 4 pass; `test_r6_swing_c0` 3 pass; `test_pickaxe_combo` 6 pass; `test_r6_only_rig` 3 pass; `test_all_luau_parse` 140 files 0 syntax errors; beta rojo build passes; `baseline.py verify` passes; `maintain.py --check --tests 1649` passes. No Studio or Play proof here; the new hold needs one real Play look.
+**New problems:** None in code. The owner should check the new upright hold in Play; the down / left diagonal / right diagonal strike change is landing from another chat and this grip does not depend on those angles.
+
 ### [2026-12-16 09:00] FROM: BUFFY
 
 **claim holds; map audit plan round log stays NOT STARTED for build-chat pass 2 rounds 1 to 16 (now with rounds 17 to 20 also landed): they all have tests but no Studio or Play proof, and no round counts as done until its proof folder named in `docs/MAP-AUDIT-R6-CLOSE.md` lands.**

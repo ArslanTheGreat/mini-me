@@ -459,3 +459,11 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Checks:** test_map_pass2_round20 3 pass; test_map_pass2_round4 passes; test_all_luau_parse 140 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here. Pass 2 rounds 1 to 20 all have a fix, a test, docs and a push; final QC: all pass-2 round tests, 140-file parse, beta rojo build, baseline verify, maintain 1646, day_page, queue_check and map_audit_loop pass.
 - **New problems:** Pass 2 is complete at 20 of 20. No further pass-2 round; Studio or Play proof for any pass-2 round stays open.
 - **Not verified here:** no Studio or Play run.
+
+
+## Upright R6 pickaxe grip (2026-12-16 09:35 UTC)
+
+- **Roasted:** the pickaxe used the old R15 `HAND_TO_HANDLE` frame with a 45-degree tilt, so in the R6 Right Arm the handle lay across the chest and the head sat by the other hand.
+- **Fixed:** `Pickaxe.luau` now derives the grip from the R6 Right Arm 1 x 2 x 1 frame: handle along the arm, head above the fist, butt just below the hand, slight 8-degree out and 12-degree forward lean. The swing still drives the R6 Right Shoulder `C0` through HGGrip, with three strikes and contact on frame 7.
+- **Verified:** `test_pickaxe_upright_grip` 3, `test_pickaxe_grip_swing` 6, `test_r6_audit_round6` 4, `test_r6_audit_round11` 4, `test_r6_swing_c0` 3, `test_pickaxe_combo` 6, `test_r6_only_rig` 3 pass; parse 140 files 0 syntax errors; beta rojo build, `baseline.py verify` and `maintain.py --check --tests 1649` pass. No Studio or Play proof here.
+- **Save lock:** Boofy handed the BETA save lock to Buffy for the repo sync and map audit. We are not saving and we are not publishing.

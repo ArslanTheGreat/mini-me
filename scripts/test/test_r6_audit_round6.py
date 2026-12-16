@@ -39,9 +39,12 @@ class R6Round6Audit(unittest.TestCase):
         self.loco = LOCOMOTION.read_text(encoding="utf-8")
 
     def test_pickaxe_grip_offset_defaults_to_the_r6_hand_when_no_arm_is_passed(self) -> None:
-        offset = re.search(r"Pickaxe\.R6_HAND_OFFSET = Vector3\.new\(([^)]+)\)", self.pickaxe)
-        self.assertIsNotNone(offset)
-        self.assertEqual([0.0, -0.82, 0.0], [float(v) for v in offset.group(1).split(",")])
+        arm = re.search(r"local R6_ARM_SIZE = Vector3\.new\(([^)]+)\)", self.pickaxe)
+        self.assertIsNotNone(arm)
+        arm_y = float(arm.group(1).split(",")[1])
+        inset = float(re.search(r"Pickaxe\.R6_HAND_INSET = ([\d.]+)", self.pickaxe).group(1))
+        self.assertIn("Pickaxe.R6_HAND_OFFSET = Vector3.new(0, -R6_ARM_SIZE.Y / 2 + Pickaxe.R6_HAND_INSET, 0)", self.pickaxe)
+        self.assertAlmostEqual(-0.82, -arm_y / 2 + inset)
         fn = self.pickaxe[self.pickaxe.index("function Pickaxe.gripOffset(hand)"):
                           self.pickaxe.index("function Pickaxe.gripFrames(handle, hand)")]
         self.assertIn('if hand and hand.Name == "Right Arm" then', fn)

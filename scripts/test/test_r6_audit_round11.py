@@ -46,11 +46,9 @@ class R6Round11Audit(unittest.TestCase):
 
     def test_grip_frames_still_put_the_r6_hand_at_the_butt_end(self) -> None:
         self.assertIn("local c1 = CFrame.new(Pickaxe.GRIP_FROM_CENTRE * size.X, 0, 0)", self.pickaxe)
-        self.assertIn("Pickaxe.R6_HAND_OFFSET = Vector3.new(0, -0.82, 0)", self.pickaxe)
-        self.assertIn("local c0 = CFrame.new(Pickaxe.gripOffset(hand)) * HAND_TO_HANDLE * CFrame.Angles(0, math.rad(Pickaxe.GRIP_TILT_DEG), 0)",
-                      self.pickaxe)
-        self.assertIn("CFrame.fromMatrix(Vector3.zero, Vector3.new(0, -1, 0), Vector3.new(1, 0, 0), Vector3.new(0, 0, 1))",
-                      self.pickaxe)
+        self.assertIn("Pickaxe.R6_HAND_OFFSET = Vector3.new(0, -R6_ARM_SIZE.Y / 2 + Pickaxe.R6_HAND_INSET, 0)", self.pickaxe)
+        self.assertIn("local c0 = CFrame.new(Pickaxe.gripOffset(hand)) * r6GripBasis()", self.pickaxe)
+        self.assertIn("CFrame.fromMatrix(Vector3.zero, buttAxis, acrossAxis, tipsAxis)", self.pickaxe)
         for gone in ("RightHand", "LeftHand", "UpperTorso", "LowerTorso", "LeftUpperLeg", "RightUpperLeg"):
             self.assertNotIn(gone, self.pickaxe)
         self.assertNotIn("SwingTrail", self.pickaxe)

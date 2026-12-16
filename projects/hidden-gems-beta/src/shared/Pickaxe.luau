@@ -49,23 +49,20 @@ Pickaxe.MESH_LENGTH_M = 0.857 -- handle butt to the far side of the head, in met
 Pickaxe.GRIP_FROM_BUTT_M = 0.10 -- the fist closes 10 cm up from the butt end
 Pickaxe.GRIP_FROM_CENTRE = 0.5 - (Pickaxe.GRIP_FROM_BUTT_M / Pickaxe.MESH_LENGTH_M) -- 0.3833 of the length
 
--- The hand's frame, measured in Play with the tool in hand: X right across the palm, +Y backward, +Z down
--- (world up dot hand Y was 0.032, arm Y 0.199, so nothing in the fist points up). World up is the hand's -Z,
--- which is where the handle's +X goes. The columns below are the handle's X, Y and Z in the hand's frame.
-local HAND_TO_HANDLE = CFrame.fromMatrix(Vector3.zero, Vector3.new(0, -1, 0), Vector3.new(1, 0, 0), Vector3.new(0, 0, 1))
-
--- PASS 289: the head stands up out of the fist and leans forward, so the pick reads as held and not as a flag
--- on a pole. The tilt turns the handle about its own Z (the head's tips) inside the swing plane, so the shaft
--- stays along the arm and only the head comes forward. Measured in Play; the print in `Pickaxe.grip` gives the
--- head's ahead and up offsets and the handle's angle against the arm.
--- PASS 317: 45 degrees forward off the shoulder, with the head clearly up and ahead. The old -25 left the
--- shaft nearly upright beside the shoulder, which read as resting on it from behind.
-Pickaxe.GRIP_TILT_DEG = -45
-
--- PASS 317: R6 has no separate hand part. `Right Arm` is one 1 x 2 x 1 block whose pivot is the arm centre,
--- so a grip at C0 position zero sat on the shoulder/upper arm and the pickaxe grew out of the shoulder. The
--- fist is at the bottom of the arm, so the grip point moves down there for R6. R6 is the only supported rig.
-Pickaxe.R6_HAND_OFFSET = Vector3.new(0, -0.82, 0)
+-- R6 RIGHT ARM FRAME
+--   The stock R6 `Right Arm` is a 1 x 2 x 1 block. Its own axes at rest are:
+--     +X out to the character's right, +Y up the arm toward the shoulder,
+--     +Z back (character forward is -Z).
+--   The handle runs along the arm's Y axis: the butt (+X on the handle) points down the arm
+--   from the fist, and the head (-X on the handle) points up above the fist. The head tips run
+--   along the arm's Z axis. The tool leans a little out (+X) and forward (-Z), so the head
+--   sits up and slightly ahead of the hand, and the butt sits just below it.
+local R6_ARM_SIZE = Vector3.new(1, 2, 1)
+Pickaxe.R6_ARM_SIZE = R6_ARM_SIZE
+Pickaxe.R6_HAND_INSET = 0.18 -- fingers close 0.18 studs above the bottom face of the 2-stud arm
+Pickaxe.R6_HAND_OFFSET = Vector3.new(0, -R6_ARM_SIZE.Y / 2 + Pickaxe.R6_HAND_INSET, 0)
+Pickaxe.GRIP_LEAN_OUT_DEG = 8
+Pickaxe.GRIP_LEAN_FORWARD_DEG = 12
 
 function Pickaxe.gripOffset(hand)
 	if hand and hand.Name == "Right Arm" then
@@ -78,11 +75,22 @@ function Pickaxe.gripOffset(hand)
 	return Vector3.zero
 end
 
+-- Columns are the handle's +X (butt), +Y and +Z (head tips) in the R6 arm's frame.
+local function r6GripBasis(): CFrame
+	local out = math.rad(Pickaxe.GRIP_LEAN_OUT_DEG)
+	local forward = math.rad(Pickaxe.GRIP_LEAN_FORWARD_DEG)
+	local headAxis = Vector3.new(math.sin(out), math.cos(out) * math.cos(forward), -math.sin(forward)).Unit
+	local buttAxis = -headAxis
+	local tipsAxis = (Vector3.new(0, 0, 1) - headAxis * headAxis.Z).Unit
+	local acrossAxis = tipsAxis:Cross(buttAxis)
+	return CFrame.fromMatrix(Vector3.zero, buttAxis, acrossAxis, tipsAxis)
+end
+
 function Pickaxe.gripFrames(handle, hand)
 	local size = handle.Size
 	-- +X is the butt in the placed mesh, so the fist closes there and the head (-X) stands up out of it
 	local c1 = CFrame.new(Pickaxe.GRIP_FROM_CENTRE * size.X, 0, 0)
-	local c0 = CFrame.new(Pickaxe.gripOffset(hand)) * HAND_TO_HANDLE * CFrame.Angles(0, math.rad(Pickaxe.GRIP_TILT_DEG), 0)
+	local c0 = CFrame.new(Pickaxe.gripOffset(hand)) * r6GripBasis()
 	return c0, c1
 end
 

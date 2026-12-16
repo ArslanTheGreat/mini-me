@@ -52,32 +52,32 @@ class PickaxeGripSwingTest(unittest.TestCase):
         self.runner = strip_comments(text(MOVE_RUNNER))
 
     def test_r6_rest_grip_sits_in_the_hand_and_angles_forward_and_up(self) -> None:
-        tilt = number(r"Pickaxe\.GRIP_TILT_DEG = (-?\d+)", self.pickaxe, "GRIP_TILT_DEG")
-        offset_match = re.search(r"Pickaxe\.R6_HAND_OFFSET = Vector3\.new\(([^)]+)\)", self.pickaxe)
-        self.assertIsNotNone(offset_match, "R6_HAND_OFFSET missing")
-        offset = [float(part) for part in offset_match.group(1).split(",")]
-        self.assertEqual([0.0, -0.82, 0.0], offset,
-                         "R6 grip must sit at the hand at the bottom of Right Arm, not the shoulder/arm centre")
-        self.assertEqual(-45.0, tilt, "rest grip must lean 45 degrees forward off the shoulder")
-
-        # HAND_TO_HANDLE maps the handle's +X (butt) to the arm's -Y and +Z to the arm's +Z.
-        # The tilt rotates about the handle's Y (arm X), so the head (-X) points up (+Y)
-        # and forward (local -Z).  Character forward is local -Z in Roblox.
-        theta = math.radians(tilt)
-        head = (0.0, math.cos(theta), math.sin(theta))
-        butt = (0.0, -math.cos(theta), -math.sin(theta))
-        self.assertGreater(head[1], 0.6, "head must point up")
-        self.assertLess(head[2], -0.6, "head must point forward (-Z), off the shoulder")
-        self.assertLess(butt[1], -0.6, "butt must sit down in the fist")
-        self.assertGreater(butt[2], 0.6, "butt must sit back behind the grip")
-        self.assertAlmostEqual(1.0, math.sqrt(head[1] ** 2 + head[2] ** 2), places=6)
+        arm = re.search(r"local R6_ARM_SIZE = Vector3\.new\(([^)]+)\)", self.pickaxe)
+        self.assertIsNotNone(arm, "R6_ARM_SIZE missing")
+        arm_y = float(arm.group(1).split(",")[1])
+        inset = number(r"Pickaxe\.R6_HAND_INSET = ([\d.]+)", self.pickaxe, "R6_HAND_INSET")
+        self.assertAlmostEqual(-0.82, -arm_y / 2 + inset, places=6,
+                               msg="R6 grip must sit at the hand near the bottom of the 1 x 2 x 1 Right Arm")
+        out = math.radians(number(r"Pickaxe\.GRIP_LEAN_OUT_DEG = (\d+)", self.pickaxe, "GRIP_LEAN_OUT_DEG"))
+        fwd = math.radians(number(r"Pickaxe\.GRIP_LEAN_FORWARD_DEG = (\d+)", self.pickaxe, "GRIP_LEAN_FORWARD_DEG"))
+        raw = (math.sin(out), math.cos(out) * math.cos(fwd), -math.sin(fwd))
+        length = math.sqrt(raw[0] ** 2 + raw[1] ** 2 + raw[2] ** 2)
+        head = (raw[0] / length, raw[1] / length, raw[2] / length)
+        butt = (-head[0], -head[1], -head[2])
+        self.assertGreater(head[1], 0.95, "head must point up along the R6 arm")
+        self.assertGreater(head[0], 0.05, "head leans slightly out to the character's right (+X)")
+        self.assertLess(head[2], -0.05, "head leans slightly forward (-Z)")
+        self.assertLess(head[1], -butt[1] + 0.001)
+        self.assertLess(butt[1], -0.95, "butt must sit down below the fist")
+        self.assertGreater(butt[2], 0.05, "butt sits back behind the grip")
+        self.assertAlmostEqual(1.0, math.sqrt(head[0] ** 2 + head[1] ** 2 + head[2] ** 2), places=6)
 
         # The mesh head is at -X, the fist closes at +X (C1 positive), and the R6 offset is applied in C0.
         self.assertIn("local c1 = CFrame.new(Pickaxe.GRIP_FROM_CENTRE * size.X, 0, 0)", self.pickaxe)
         self.assertIn("function Pickaxe.gripOffset(hand)", self.pickaxe)
         self.assertIn('if hand and hand.Name == "Right Arm" then', self.pickaxe)
         self.assertIn("return Pickaxe.R6_HAND_OFFSET", self.pickaxe)
-        self.assertIn("local c0 = CFrame.new(Pickaxe.gripOffset(hand)) * HAND_TO_HANDLE * CFrame.Angles(0, math.rad(Pickaxe.GRIP_TILT_DEG), 0)", self.pickaxe)
+        self.assertIn("local c0 = CFrame.new(Pickaxe.gripOffset(hand)) * r6GripBasis()", self.pickaxe)
         self.assertIn("local c0, c1 = Pickaxe.gripFrames(handle, hand)", self.pickaxe)
         self.assertIn('local hand = character:FindFirstChild("Right Arm")', self.pickaxe)
         self.assertNotIn('"RightHand"', self.pickaxe, "R6 is the only supported rig; no R15 hand fallback")
