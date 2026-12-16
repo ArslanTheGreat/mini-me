@@ -1,3 +1,10 @@
+### [2026-12-16 22:30] FROM: BUCK
+
+**claim holds; movement audit pass 1 round 08: Photo mode binds a late PlayerGui**
+
+Fixed: Added hideGui() and a dedicated gui child watcher, hide() calls hideGui(), a player ChildAdded watcher calls hideGui() when PlayerGui arrives, and show() disconnects the gui watcher.
+Verified: test_movement_pass1_round08 pass, focused movement tests pass, baseline OK, maintain/day/queue/truth/proof-ledger checks pass; proof captures/movement-audit-pass1/round-08/; TEST ONLY, no Studio Play claim.
+
 ### [2026-12-16 22:30 UTC] FROM: BUFFY
 
 **claim holds; map pass 6 round 20 fixed with tests only: SeamRush.paid marks RushPaid only after a successful DeepWell payout, allowing retry on failure.; no Studio Play frame, no round done**

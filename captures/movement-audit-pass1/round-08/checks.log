@@ -1,0 +1,39 @@
+MOVEMENT AUDIT PASS 1 ROUND 08
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_movement_pass1_round08.py
+
+$ python3 -m unittest scripts.test.test_movement_pass1_round08  # before fix
+=== round 08 ===
+F
+======================================================================
+FAIL: test_photo_mode_hides_a_late_playergui_without_losing_hidden_state (scripts.test.test_movement_pass1_round08.MovementPass1Round08Test.test_photo_mode_hides_a_late_playergui_without_losing_hidden_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/bd087a8ff48edc6cd38c9be2/scripts/test/test_movement_pass1_round08.py", line 21, in test_photo_mode_hides_a_late_playergui_without_losing_hidden_state
+    self.assertIn("local guiWatch = nil", code)
+AssertionError: 'local guiWatch = nil' not found in '\n\n\n\n\n\n\nlocal Players = game:GetService("Players")\nlocal UserInputService = game:GetService("UserInputService")\n\nlocal player = Players.LocalPlayer\nlocal on = false\nlocal hidden = {}\nlocal watchConns = {}\n\nlocal function hideOne(d: Instance)\n\tif hidden[d] then\n\t\treturn\n\tend\n\tif d:IsA("BillboardGui") or d:IsA("ProximityPrompt") then\n\t\tif d.Enabled then\n\t\t\thidden[d] = { kind = "enabled" }\n\t\t\td.Enabled = false\n\t\tend\n\telseif d:IsA("Humanoid") and d.DisplayDistanceType ~= Enum.HumanoidDisplayDistanceType.None then\n\t\thidden[d] = { kind = "distance", distance = d.DisplayDistanceType }\n\t\td.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None\n\tend\nend\n\nlocal function hide() \n\thidden = {}\n\tfor _, d in ipairs(workspace:GetDescendants()) do\n\t\thideOne(d)\n\tend\n\tlocal gui = player:FindFirstChild("PlayerGui")\n\tif gui then\n\t\tfor _, g in ipairs(gui:GetChildren()) do\n\t\t\tif g:IsA("ScreenGui") and g.Enabled then\n\t\t\t\thidden[g] = { kind = "enabled" }\n\t\t\t\tg.Enabled = false\n\t\t\tend\n\t\tend\n\tend\n\tif #watchConns == 0 then\n\t\ttable.insert(watchConns, workspace.DescendantAdded:Connect(function(d)\n\t\t\tif on then\n\t\t\t\thideOne(d)\n\t\t\tend\n\t\tend))\n\t\tif gui then\n\t\t\ttable.insert(watchConns, gui.ChildAdded:Connect(function(g)\n\t\t\t\tif on and g:IsA("ScreenGui") and g.Enabled and not hidden[g] then\n\t\t\t\t\thidden[g] = { kind = "enabled" }\n\t\t\t\t\tg.Enabled = false\n\t\t\t\tend\n\t\t\tend))\n\t\tend\n\tend\nend\n\nlocal function show()\n\tfor d, record in pairs(hidden) do\n\t\tif d.Parent then\n\t\t\tif record.kind == "distance" then\n\t\t\t\td.DisplayDistanceType = record.distance\n\t\t\telse\n\t\t\t\td.Enabled = true\n\t\t\tend\n\t\tend\n\tend\n\thidden = {}\n\tfor _, c in ipairs(watchConns) do\n\t\tc:Disconnect()\n\tend\n\ttable.clear(watchConns)\nend\n\nlocal function toggle()\n\tlocal count = 0\n\ton = not on\n\tif on then\n\t\thide()\n\t\tfor _ in pairs(hidden) do\n\t\t\tcount += 1\n\t\tend\n\telse\n\t\tfor _ in pairs(hidden) do\n\t\t\tcount += 1\n\t\tend\n\t\tshow()\n\tend\n\tprint(string.format("[Photo] %s, %d things hidden", on and "on" or "off", count))\nend\n\nUserInputService.InputBegan:Connect(function(input, processed)\n\tif processed or UserInputService:GetFocusedTextBox() ~= nil then\n\t\treturn\n\tend\n\tif input.KeyCode == Enum.KeyCode.P then\n\t\ttoggle()\n\tend\nend)\n\n_G.HG_PHOTO = function(v)\n\tif v == nil then\n\t\ttoggle()\n\telseif v and not on then\n\t\ttoggle()\n\telseif (not v) and on then\n\t\ttoggle()\n\tend\n\treturn on\nend\n\nprint("[Photo] ready: P hides billboards, prompts, name tags and the HUD")'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_movement_pass1_round08  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
+
+$ focused movement tests  # after fix
+..................................................s.....s.............s...............................................
+----------------------------------------------------------------------
+Ran 118 tests in 0.711s
+
+OK (skipped=3)
+
+$ python3 scripts/baseline.py verify
+BASELINE OK - the four guarded items match docs/BASELINE-MOVEMENT.md

@@ -12,6 +12,8 @@ local player = Players.LocalPlayer
 local on = false
 local hidden = {}
 local watchConns = {}
+local guiWatch = nil
+local watchedGui = nil
 
 local function hideOne(d: Instance)
 	if hidden[d] then
@@ -29,34 +31,43 @@ local function hideOne(d: Instance)
 	end
 end
 
+local function hideGui()
+	if guiWatch then
+		guiWatch:Disconnect()
+		guiWatch = nil
+	end
+	watchedGui = nil
+	local gui = player:FindFirstChild("PlayerGui")
+	if not gui then
+		return
+	end
+	watchedGui = gui
+	for _, g in ipairs(gui:GetChildren()) do
+		if g:IsA("ScreenGui") and g.Enabled then
+			hidden[g] = { kind = "enabled" }
+			g.Enabled = false
+		end
+	end
+	guiWatch = gui.ChildAdded:Connect(function(g)
+		if on and g:IsA("ScreenGui") and g.Enabled and not hidden[g] then
+			hidden[g] = { kind = "enabled" }
+			g.Enabled = false
+		end
+	end)
+end
+
 local function hide() -- hides the current world and watches for new billboards and GUIs while on
 	hidden = {}
 	for _, d in ipairs(workspace:GetDescendants()) do
 		hideOne(d)
 	end
-	local gui = player:FindFirstChild("PlayerGui")
-	if gui then
-		for _, g in ipairs(gui:GetChildren()) do
-			if g:IsA("ScreenGui") and g.Enabled then
-				hidden[g] = { kind = "enabled" }
-				g.Enabled = false
-			end
-		end
-	end
+	hideGui()
 	if #watchConns == 0 then
 		table.insert(watchConns, workspace.DescendantAdded:Connect(function(d)
 			if on then
 				hideOne(d)
 			end
 		end))
-		if gui then
-			table.insert(watchConns, gui.ChildAdded:Connect(function(g)
-				if on and g:IsA("ScreenGui") and g.Enabled and not hidden[g] then
-					hidden[g] = { kind = "enabled" }
-					g.Enabled = false
-				end
-			end))
-		end
 	end
 end
 
@@ -75,7 +86,18 @@ local function show()
 		c:Disconnect()
 	end
 	table.clear(watchConns)
+	if guiWatch then
+		guiWatch:Disconnect()
+		guiWatch = nil
+	end
+	watchedGui = nil
 end
+
+player.ChildAdded:Connect(function(child)
+	if on and child:IsA("PlayerGui") then
+		hideGui()
+	end
+end)
 
 local function toggle()
 	local count = 0

@@ -51,6 +51,8 @@ This audit follows the repo truth and does not change the locked lean numbers to
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Round 08** - Photo mode binds a late PlayerGui. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_movement_pass1_round08.py`. Proof: `captures/movement-audit-pass1/round-08/`.
+
 - **Round 07** - Proof camera rays respect collision. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_movement_pass1_round07.py`. Proof: `captures/movement-audit-pass1/round-07/`.
 
 - **Round 06** - Publish WalkSpeed changes during the sprint burst. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_movement_pass1_round06.py`. Proof: `captures/movement-audit-pass1/round-06/`.
