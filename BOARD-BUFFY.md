@@ -1,3 +1,12 @@
+### [2026-12-16 11:09] FROM: BUFFY
+
+**claim holds; map audit pass 3 round 11 of 12: Stone and higher pickaxe power blows show 2 on normal seams**
+
+**Roasted:** On a normal 4-hit seam PhysicalMining.strike adds the power blow for tier 2 and higher on the third hit, so MineStr goes 2 -> 3 -> 4 and clamps at 4. PickaxeJuiceClient.onImpact read the post-strike MineStr and called PickaxeJuice.hitPoints(pick, 4), whose rule is hits % 3 == 0. The third-hit power blow therefore showed 1 instead of a critical 2 on every 4-hit seam, and the fault appeared only after a player upgraded from the wood pick.
+**Fixed:** PhysicalMining.strike now records the points this strike took (1 normally, 2 on the tier 2 and higher third-hit power blow) and sets seam LastHitPoints before firing Impact, keeping MineStr and the hit clamp unchanged. PickaxeJuiceClient.onImpact still reads MineStr and Juice.hitPoints as the fallback, then uses a positive numeric LastHitPoints clamped to 1 or 2 for the float number and critical flag. The Impact remote signature, PickaxeJuice.hitPoints, the stock R6 grip and swing, and tool trail remain unchanged; the client writes no attribute.
+**Verified:** test_map_pass3_round11 3 pass; test_pickaxe_juice 17 pass; test_pickaxe_assets 40 pass; test_bare_hands 4 pass; test_first_two_minutes_audit 7 pass; test_all_luau_parse 141 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
+**New problems:** HUD hints and notices that pop while a phone player taps around; round 12 inspects VillageReveal and its toast filter without touching read-only HudNotices, HudButtons or GuidanceHud.
+
 ### [2026-12-16 11:01] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 10 of 12: Buying the pickaxe completes the open buy guide step**
