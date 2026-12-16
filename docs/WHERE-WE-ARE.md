@@ -602,3 +602,5 @@ The order is in `plans/STATE-2026-12-14.md` under `Tomorrow`.
 - **Map pass 3 round 19 of 20 (12:13 UTC):** Deep Well paid pull buttons now share an in-flight lock, so a fast second tap cannot send a second paid pull and spend Shards twice while the first reveal or summary is pending. No Studio or Play proof here.
 
 - **Map pass 3 round 20 of 20 (12:21 UTC):** A player who respawns holding the pickaxe no longer sees a false No pickaxe equipped banner between the 0.6 s client watch and the 0.8 s server hand-back; the warning still appears after a 1.0 s settle window if the pickaxe is really missing. No Studio or Play proof here.
+
+- **Map pass 3 close-out (12:24 UTC):** `docs/MAP-AUDIT-PASS3.md` now lists what all 20 rounds fixed, states that every round has test proof only with no Studio Play frame and no round is marked done, and lists the top five open faults for pass 4. `docs/MAP-AUDIT-R6-CLOSE.md`, queue and progress now say 20 of 20 on the repo side with tests only, not 18 of 18. No Studio or Play proof here.

@@ -1,3 +1,12 @@
+### [2026-12-16 12:24] FROM: BUFFY
+
+**claim holds; map audit pass 3 close-out: 20 rounds fixed on the repo side with tests only, no round done, five open faults for pass 4**
+
+**Roasted:** Pass 3 had 20 fixed rows but no close-out: no single place said what each round fixed, which rounds have a Studio Play picture, or what pass 4 should pick up first.
+**Fixed:** Appended the pass 3 close-out to `docs/MAP-AUDIT-PASS3.md`: all 20 round fixes, explicit proof status that all 20 rounds have test proof only with no Studio Play frame or picture and none is marked done, and the top five open faults for pass 4 (320 px GuidanceHud and FieldBag overlap; bag full and sell flow absent; 0.8 s respawn pickaxe hand-back; GearPanel and GirlCards double-tap races; TalkBox not closed by FieldBag). Also updated `docs/MAP-AUDIT-R6-CLOSE.md`, `plans/QUEUE-REPO.md`, `docs/WHERE-WE-ARE.md`, `docs/day/2026-12-16.md` and `projects/hidden-gems/progress.json` so they no longer say pass 3 closed at 18 of 18.
+**Verified:** maintain.py --check --tests 1712; day_page.py --check; queue_check.py; baseline.py verify; test_map_audit_loop.py; test_all_luau_parse 141 files 0 syntax errors; beta rojo build passes. No Studio or Play proof here.
+**New problems:** No round has a real Play frame, so the round log stays round 1 BLOCKED and rounds 2 to 20 NOT STARTED; pass 4 needs real Play proof first, then the five open faults listed in the close-out.
+
 ### [2026-12-16 12:21] FROM: BUFFY
 
 **claim holds; map audit pass 3 round 20 of 20: Respawn while holding the pickaxe no longer flashes No pickaxe equipped**
