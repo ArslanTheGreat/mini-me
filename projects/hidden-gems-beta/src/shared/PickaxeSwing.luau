@@ -44,7 +44,10 @@ end
 local function toolOf(character)
 	for _, child in ipairs(character:GetChildren()) do
 		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
-			return child, child:FindFirstChild("Handle")
+			local handle = child:FindFirstChild("Handle")
+			if handle and handle:IsA("BasePart") then
+				return child, handle
+			end
 		end
 	end
 	return nil

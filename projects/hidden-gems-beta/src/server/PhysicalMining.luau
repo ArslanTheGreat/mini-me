@@ -169,7 +169,10 @@ local function pickaxeInHand(player: Player): Tool?
 	end
 	for _, child in ipairs(char:GetChildren()) do
 		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
-			return child
+			local handle = child:FindFirstChild("Handle")
+			if handle and handle:IsA("BasePart") then
+				return child
+			end
 		end
 	end
 	return nil
