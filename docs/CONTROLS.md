@@ -29,6 +29,9 @@ Spec only. No game code. Phone-first: every move works with one thumb at a time.
   `HG_Use` in round 2.
 - **C** cycles stand -> crouch -> prone -> stand in `PlayerMoves`; `60af8a8` makes the stock R6
   body visibly pose for crouch and prone.
+- **Final QC (round 20, `6dc44bf3`):** no key changed after round 3. PhotoHelper now exposes
+  `_G.HG_SHOT` and `_G.HG_CAM_RELEASE`; it adds no on-screen button. The only failing UI contract
+  row is the read-only `HudButtons` 11 px font.
 
 ## 2. The one-thumb rule
 - No move may need two touches at once. One move is one hold, one tap or one auto trigger.

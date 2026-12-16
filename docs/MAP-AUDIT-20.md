@@ -87,13 +87,13 @@ ran 2026-12-15 22:58 UTC; later rounds fill as they run.
 | 19 | PhotoHelper's header documented _G.HG_SHOT but the script never defined it, findPart walked all workspace descendants and every model's descendants on every shot, and the first shot connected a permanent RenderStepped handler that forced Scriptable camera and rewrote CFrame every frame forever with no way to stop | PhotoHelper now defines _G.HG_SHOT and _G.HG_CAM_RELEASE, caches the found part per name while it is parented, uses FindFirstChildWhichIsA for a model with no PrimaryPart instead of a nested descendant loop, reads workspace.CurrentCamera each frame, writes CameraType only when it is not already Scriptable, and release disconnects the RenderStepped handler and returns the camera to Custom; new scripts/test/test_round19_audit.py guards it; no Boofy read-only files touched | test_round19_audit 4 pass, test_all_luau_parse 140 files 0 syntax errors; no Studio or Play proof here | HG_SHOT framing and HG_CAM_RELEASE still need a Play check; final round 20 will sweep remaining client hot loops and then run final QC |
 | 20 | QualityClient kept a task.spawn while-true loop waking every 0.5 s for the whole session just to repaint a settings row that only changes on open, on tap or on G, walked all workspace descendants twice on LOW, and drew its 120 x 40 quality button below the 44 px tap floor with a fixed 130 px label that overlaps it on a narrow panel | QualityClient now has no polling loop: setLow repaints the row only when it is visible and the row also repaints on open, on tap and on G; LOW collects lights and drops part shadows in one workspace walk instead of two; the quality button is 120 x 44 and the label uses a -176 px scale width so it never overlaps the button on the narrowest panel; new scripts/test/test_round20_audit.py guards it; no Boofy read-only files touched | test_round20_audit 3 pass, test_round3_audit 5 pass, test_all_luau_parse 140 files 0 syntax errors; test_ui_contract still has only the known read-only HudButtons 11 px row, QualityClient adds no contract break; no Studio or Play proof here | The final assessment heading and final QC follow now; settings row layout still needs a phone Play look |
 
-## Repo-desk check after rounds 2 to 11 (2026-12-16 01:14 UTC)
+## Repo-desk final check after rounds 2 to 20 and final QC (2026-12-16 01:30 UTC)
 
-Static repo check of rounds 2 to 11 (`18fbc0e`, `60af8a8`, `4c82fa3`, `04885bb`, `e4d83b9`, `db6a057`,
-`040d13a`, `920ef36`, `d3d04e2`, `495e803`, `a7c1c1b`, `e0d5b84`) on `origin/main`. No game code
-changed, no Studio read and no Play run.
+Static repo check of rounds 2 to 20 and the final assessment (`18fbc0e` through `6dc44bf3`) on
+`origin/main`. No game code changed, no Studio read and no Play run. The round log above has all 20
+rows filled; the board has 20 round headings plus the final assessment.
 
-| round 1 finding | state after round 7 | evidence |
+| round 1 finding | final state | evidence |
 | --- | --- | --- |
 | A1 G key double-owned | fixed in round 2 | `client/QualityClient.luau:125` owns G; `client/GearPanel.luau:304` now owns K; both handlers return on `UserInputService:GetFocusedTextBox() ~= nil`; `test_round2_audit` checks G/K owners and focus guards |
 | A2 Q key three owners | fixed in rounds 2-3 | round 2 removed Q from `ToolInput`; round 3 moved party rotation from Q to R in `client/GirlCardsClient.luau:547` with a focused-textbox guard, leaving Q to `server/PhysicalMining.luau:584` TakePrompt; `test_round3_audit` checks key ownership |
@@ -103,7 +103,7 @@ changed, no Studio read and no Play run.
 | B1 PlayerMoves per-frame probes | fixed in round 7 | `client/PlayerMoves.luau`: one cached `RaycastParams` per character, vault probed only on jump intent while grounded and moving forward, climb probe at most 10 Hz keyed by facing direction and cleared on spawn/removal; `test_round7_audit` guards it |
 | B2 ToolInput per-frame rewrites | fixed in round 5 | `client/ToolInput.luau`: event-driven `sync()` with no Heartbeat, hooks added tools, restores spyglass FOV on off/unequip/removal, writes shield colour only on change; `test_round5_audit` guards the wiring |
 | B3 dead HGFootIK loop and unwired FootIK | fixed in round 10 | `client/HGFootIK.luau` connects its loop only while `HG_RigIK` or `HG_FootIK` is true, watches those BoolValues and reads them once per active tick; `FootIK.luau` stays an unwired pure library per `docs/FOOT-IK.md` with start/stop cleanup; `test_round10_audit` guards both |
-| B4 three world-motion loops and scans | fixed in round 11 | `client/WorldMotion.luau` ticks about 8 Hz and no longer rescans on movement; `client/WorldMotionClient.luau` merges creature discovery into one startup scan and adds streamed parts through `DescendantAdded`; `client/CreatureIdle.luau` collects once at startup and recounts on an added wanted creature; `test_round11_audit` guards it; round 12 inspects residual overlapping wind/Head writers |
+| B4 three world-motion loops and scans | fixed in rounds 11-12 | `client/WorldMotion.luau` ticks about 8 Hz and no longer rescans on movement; `client/WorldMotionClient.luau` merges creature discovery into one startup scan, adds streamed parts through `DescendantAdded` and skips `WorldFX`, plant wind parts and creature `Head` parts; `client/CreatureIdle.luau` collects once at startup and recounts on an added wanted creature; `test_round11_audit` and `test_round12_audit` guard it |
 | B5 PickaxeJuice hot path | fixed in round 8 | `client/PickaxeJuiceClient.luau` pools two Sounds on the character root, gates impact prints behind `DEBUG = false`, and reads CollectionService-tagged GemCores through a short table; `server/PhysicalMining.luau` tags spawned cores; `test_round8_audit` guards it |
 | B6 RushHud per-frame rewrites | fixed in round 6 | `client/RushHud.luau`: RenderStepped replaced by attribute-driven `refresh()`, cached change checks, bounded 0.25 s tick only while open; `test_round6_audit` guards it |
 | B7 GirlCompanions rebuild and leak | fixed in round 9 | `client/GirlCompanions.luau` reuses cards by party key, draws art only when the signature changes, keys `smoothed` by slot and clears it on rebuild, returns early from RenderStepped when cards are off and guards B while a text box is focused; `test_round9_audit` guards it |
@@ -115,16 +115,21 @@ Also landed before round 2: `60af8a8` at 23:14 UTC adds `shared/StancePose.luau`
 `client/StancePoseRunner.luau` so C stance visibly poses the stock R6 body; `test_stance_pose.py`
 passes, and there is no Play proof in this workspace.
 
-Full suite on `origin/main` at 01:11 UTC (through round 7, `python3 -m unittest discover -s
-scripts/test`): **Ran 1471 tests in 83.269s, FAILED (failures=21, skipped=4)**. Rounds 8 to 11
-landed after that and their focused guards pass (`test_round8_audit` 3, `test_round9_audit` 4,
-`test_round10_audit` 2, `test_round11_audit` 3); the full suite was not rerun after round 11 in
-this pass. The 21 failures at 01:11 are movement baseline note drift (`test_backward_walk`,
-`test_baseline`), clip-spec numbers (`test_clip_spec`), count mirror (`test_count_mirror`: README
-says 1269, suite ran 1471), heading history (`test_every_push_posts`: 23 earlier commits),
+**Final QC (round 20, `6dc44bf3`).** Full suite at 01:30 UTC (`python3 -m unittest discover -s
+scripts/test`): **Ran 1510 tests in 81.185s, FAILED (failures=22, skipped=4)**. The 22 failures are
+the known baseline: movement baseline note drift (`test_backward_walk`, `test_baseline`), clip-spec
+numbers (`test_clip_spec`), count mirror (`test_count_mirror`; fixed in this repo-desk pass),
+crater guard (`test_crater_guard`), heading history (`test_every_push_posts`: 23 earlier commits),
 `test_module_contract` (Mining differs from the recovered file), pickaxe tests
 (`test_pickaxe_assets`, `test_pickaxe_ik`, `test_pickaxe_motor_chain`), `test_project_tree`, and
-`test_ui_contract` (read-only `HudButtons` 11 px). They are recorded here, not fixed in this pass.
+`test_ui_contract` (read-only `HudButtons` 11 px). No import error in this run; 4 skips. The count
+mirror now reads 1510 in README and the feed, and `maintain.py --check` passes.
+
+**Still Play-only, not verified here:** phone-width panels, card reveal, cave fade crossing,
+sprint/gale wind start and stop, pooled flashes and leaves, PhotoHelper framing and release, and
+the QualityClient settings row. The parked mine floor fault, missing captures, card UI sizes and
+the read-only `HudButtons` 11 px font stay with their owners. No Studio and no Play run happened
+here, so no visual, audio, touch or frame-rate claim is verified.
 
 ## Round 1 starting points
 
@@ -175,5 +180,6 @@ UTC). The build chat owns the round 1 heading and fixes.
   (`docs/day/2026-12-15.md`, `crater-no-hole`); the mine is parked, so round 1 records it and leaves
   it alone. Known repo reds not counted as map faults: `test_every_push_posts` historical heading
   misses, `test_ui_contract` font-size row (`HudButtons` 11 px against a 12 px floor), and the
-  round 2 baseline reds named above (`test_module_contract`, movement baseline, clip-spec and
-  pickaxe tests). The `test_save_safety` FootDust shadow red is closed by `c5469fa`.
+  final QC baseline reds named above (`test_module_contract`, movement baseline, clip-spec,
+  crater guard, project tree and pickaxe tests). The `test_save_safety` FootDust shadow red is
+  closed by `c5469fa`, and the count mirror is fixed in this pass.

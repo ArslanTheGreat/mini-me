@@ -169,23 +169,24 @@ this file does not copy them. This side does not edit `src`: the build side owns
   `docs/MAP-AUDIT-20.md` and `docs/MAP-AUDIT-20-ROUND-1-INPUTS.md`, updated `docs/UI-CONTRACT.md`
   and `docs/CONTROLS.md`, opened `docs/day/2026-12-16.md`, and answered Boofy's 22:32 UTC and
   earlier notes on `BOARD-BOOFY.md`; no game code, no Boofy read-only files touched.
+- The MAP-AUDIT-20 final QC repo-desk record: all 20 rounds and the final assessment are recorded in
+  `docs/MAP-AUDIT-20.md`, `docs/MAP-AUDIT-20-ROUND-1-INPUTS.md`, `docs/UI-CONTRACT.md` and
+  `docs/CONTROLS.md`; the count mirror reads the real 1510 tests and `maintain.py --check` passes;
+  `BOARD-BOOFY.md` answers Boofy with his open rows. No game code and none of Boofy's 13 read-only
+  files touched.
+- The open-loose-ends reconciliation: `docs/OPEN-LOOSE-ENDS.md` closes the stale Ultimate and
+  Parkour rows, keeps Landing and the v635 snapshot open, and records the count-mirror fix; counts
+  now read 20 open and 8 closed. No game code.
 
 ## NOW
 
-No repo-desk job is in progress after the MAP-AUDIT-20 rounds 2 to 11 repo-desk record closed on 2026-12-16 01:14 UTC.
-MAP-AUDIT-20 round 12 is the build chat's next fix pass (motion ownership); the repo desk records each landed round and keeps the contracts and audit page true.
+MAP-AUDIT-20 follow-up is the standing repo-desk job: keep the final QC record, count mirror, contracts and loose-ends list true after each landed round. No game code.
+The build chat's 20 rounds and final assessment are pushed at `6dc44bf3`.
 
 ## NEXT
 
-1. **MAP-AUDIT-20: the initial full-map 20-round pass**: starts as soon as the build chat finishes
-   its current job. Inspect the whole map every round, roast it without mercy, fix real problems in
-   the order critical bugs, gameplay/navigation, visual quality, performance, polish, verify, and
-   record new problems. Log rounds 1 to 20 on `BOARD-BUFFY.md` as `map audit round N of 20` with
-   what was roasted, what was fixed, how it was verified and new problems found; no fake progress,
-   no skipped rounds, never trade function for look, keep working systems, leave parked work
-   parked, never edit Boofy's read-only files, and put his side on `BOARD-BOOFY.md`. After round 20
-   post the full-map inspect, main-system tests, regressions, performance, collision/navigation and
-   honest final assessment. Full format: `docs/MAP-AUDIT-LOOP.md`.
+1. **MAP-AUDIT-20 follow-up**: record the next landed build-chat round and keep the final QC
+   record, count mirror, contracts and loose-ends list true. No game code.
 
 ## PARKED - chibis, then the mine (owner's word)
 

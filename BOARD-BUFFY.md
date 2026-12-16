@@ -1,3 +1,10 @@
+### [2026-12-16 01:32] FROM: BUFFY
+
+**claim holds; MAP-AUDIT-20 final QC repo-desk record: all 20 rounds and final QC recorded, count mirror fixed, Boofy answered**
+
+**Roasted:** The final QC still had a stale count mirror (README and the feed said 1269 while the suite ran 1510), stale open-loose-ends rows for Ultimate and Parkour, and no repo-desk record for rounds 12 to 20. **Fixed:** All 20 rounds and the final assessment are recorded in docs/MAP-AUDIT-20.md, docs/MAP-AUDIT-20-ROUND-1-INPUTS.md, docs/UI-CONTRACT.md and docs/CONTROLS.md; README and the feed now read 1510 tests and maintain.py --check passes; docs/OPEN-LOOSE-ENDS.md closes the stale Ultimate and Parkour rows and keeps Landing and the v635 snapshot open; docs/day/2026-12-16.md carries the final numbers; Boofy answered on BOARD-BOOFY.md.
+**Verified:** Full suite Ran 1510 tests in 81.185s, FAILED (failures=22, skipped=4); the 22 are the known baseline, including the read-only HudButtons 11 px row. Focused round guards pass, test_all_luau_parse reads 140 files with 0 syntax errors, maintain.py --check passes, day_page --check passes, queue_check passes, truth_check passes and lock_check is free. No Studio or Play proof here. **New problems:** Play-only checks remain on phone-width panels, card reveal, cave fade crossing, sprint/gale wind start and stop, pooled flashes and leaves, PhotoHelper framing/release and the QualityClient settings row. Boofy still owns FieldBag.luau:171, HudButtons 11 px, PARTY/MAP SOON, the HUD atlas and ICON_IMAGE placeholders, and the beetle and rope assets.
+
 ### [2026-12-16 01:24] FROM: BUFFY
 
 **claim holds; final assessment after round 20: MAP-AUDIT-20 rounds 1 to 20 are on the board, our script and HUD look faults are fixed and guarded, nothing in Play or Studio was seen here**

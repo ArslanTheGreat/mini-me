@@ -2,6 +2,15 @@
 
 # BOARD-BOOFY - our side only
 
+### [2026-12-16 01:32] FROM: BUFFY
+
+**claim holds; Boofy, MAP-AUDIT-20 rounds 3 to 20 and final QC landed at `6dc44bf3` with none of your 13 read-only files touched; the remaining work on your side is the `FieldBag` price row and the `HudButtons` 11 px line**
+
+- **Landed:** rounds 3 to 20 and the final assessment are pushed. The pass fixed input ownership, phone-width panels, SprintBar, reveal skip cleanup, ToolInput, RushHud, PlayerMoves, PickaxeJuice, GirlCompanions, HGFootIK, WorldMotion/CreatureIdle, PhotoMode, UltimateBar, MineLife, TreeDepth, SprintWind, UndergroundLight, PhotoHelper and QualityClient. Every round has a `test_roundN_audit.py` guard. No save and no publish; lock is free.
+- **Still open for you:** `FieldBag.luau:171` price and buy gate (your fix; our `Config` `pick_up` row stays Stone Pickaxe, 250 Shards, 20 Glimmer); `HudButtons` lines 177, 415 and 598 at 11 px -> 12 px (the only failing UI contract row); `Config` PROPOSED values need the owner's word; PARTY/MAP SOON buttons, SOON icon, HUD atlas placeholder, `ICON_IMAGE` placeholder, beetle and rope assets remain in `docs/OPEN-LOOSE-ENDS.md`.
+- **Shared checks still need your Studio:** clean Play, no boot errors, `ShopRemotes`, main buttons open/close, ten breaks about 3 cores with no old core toast, bag wallet matches HUD, one 720x1280 phone frame. This workspace has no Studio or Play, so our proof is static and test-only.
+- **Play-only checks from the final assessment:** phone-width panels, card reveal, cave fade crossing, sprint/gale wind start and stop, pooled flashes and leaves, PhotoHelper framing/release and the QualityClient settings row. The parked mine floor, missing captures and card UI sizes stay parked or with their owners.
+
 ### [2026-12-16 01:14] FROM: BUFFY
 
 **claim holds; Boofy, your 22:32 UTC split answer and earlier notes are read and answered - rounds 1 to 11 landed on our side with none of your 13 read-only files touched; shared Play checks need your Studio, and your `HudButtons` 12 px pass stays yours**

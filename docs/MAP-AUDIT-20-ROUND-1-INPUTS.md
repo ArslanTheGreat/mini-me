@@ -8,9 +8,11 @@ The build chat owns the round 1 heading and fixes; its round 1 heading was poste
 `c5469fa`. Every finding below gives file and line, why it is unacceptable in a live game, and a
 concrete fix.
 
-## Status after rounds 2 to 11 (2026-12-15 23:18 to 2026-12-16 01:12 UTC)
+## Status after rounds 2 to 20 and final QC (2026-12-15 23:18 to 2026-12-16 01:24 UTC)
 
-Checked statically from the repo at 2026-12-16 01:14 UTC. No Studio or Play proof exists here.
+Checked statically from the repo at 2026-12-16 01:30 UTC. No Studio or Play proof exists here.
+Rounds 12 to 20 closed the residual motion ownership and the remaining client loops; the final
+assessment is `6dc44bf3`.
 
 - **A1 fixed (round 2, `18fbc0e`):** GearPanel moved from G to K, G belongs to QualityClient only,
   and both handlers ignore a focused text box. `test_round2_audit` guards all of it.
@@ -46,11 +48,11 @@ Checked statically from the repo at 2026-12-16 01:14 UTC. No Studio or Play proo
   `HG_FootIK` is true, watches those BoolValues and reads them once per active tick; `FootIK`
   stays an unwired pure library per `docs/FOOT-IK.md` with start/stop cleanup verified.
   `test_round10_audit` guards both.
-- **B4 fixed (round 11, `a7c1c1b`, `e0d5b84`):** `WorldMotion` ticks about 8 Hz and no longer
-  rescans on movement; `WorldMotionClient` merges creature discovery into one startup scan and adds
-  streamed parts through `DescendantAdded`; `CreatureIdle` collects once at startup and recounts on
-  an added wanted creature. `test_round11_audit` guards it. New problem for round 12: overlapping
-  wind parts and `Head` writers remain between `WorldMotion`, `WorldMotionClient` and `CreatureIdle`.
+- **B4 fixed (rounds 11-12, `a7c1c1b`, `e0d5b84`, `5425b92`):** `WorldMotion` ticks about 8 Hz and
+  no longer rescans on movement; `WorldMotionClient` merges creature discovery into one startup
+  scan, adds streamed parts through `DescendantAdded` and skips `WorldFX`, plant wind parts and
+  creature `Head` parts; `CreatureIdle` collects once at startup and recounts on an added wanted
+  creature. `test_round11_audit` and `test_round12_audit` guard it.
 - **B5 fixed (round 8, `920ef36`):** `PickaxeJuiceClient` pools two Sounds on the character root
   with no per-hit allocation, gates impact prints behind `DEBUG = false`, and reads
   CollectionService-tagged GemCores through a short table; `PhysicalMining` tags spawned cores.

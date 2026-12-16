@@ -6,8 +6,9 @@ Sweep on 2026-12-15 of tracked files. Ignored: `captures/`, `extracted/`, and th
 `projects/hidden-gems` project. Searched for `TODO`, `FIXME`, `HACK`, `XXX`, `PARKED`,
 `DISABLED = true`, flags set false with a comment, and comments that say a pass, button or
 module was skipped, not built or not wired. Intentional runtime skips and guard tests are not
-loose ends. Counts: **Master 4 open**, **Boofy 6 open**, **build chat 12 open**, **repo desk 0
-open and 7 closed tonight**. Total **22 open, 7 closed**.
+loose ends. Counts after the MAP-AUDIT-20 final QC (2026-12-16 01:30 UTC): **Master 4 open**,
+**Boofy 6 open**, **build chat 10 open**, **repo desk 0 open and 8 closed**. Total **20 open, 8
+closed**.
 
 ## Master (4 open - shortest list)
 
@@ -29,7 +30,7 @@ open and 7 closed tonight**. Total **22 open, 7 closed**.
 | `docs/ASSET-REGISTER.md:74` (row at `25`) | No free beetle body was found; the row says look again next pass for beetle, stag beetle and insect. | open | Run that toolbox search and record the result, or keep the 11-part shell. |
 | `docs/ASSET-REGISTER.md:76` (row at `34`) | No free rope was found; the row says build our own or reshape the 36-triangle bridge. | open | Search rope coil and rope railing, then record a pick or build our own rope. |
 
-## Build chat (12 open)
+## Build chat (10 open, 2 closed by MAP-AUDIT-20)
 
 | file:line | what it says | status | the one step that closes it |
 | --- | --- | --- | --- |
@@ -37,21 +38,22 @@ open and 7 closed tonight**. Total **22 open, 7 closed**.
 | `projects/hidden-gems-beta/src/shared/PickaxeMotorChain.luau:55` | `PickaxeMotorChain.ENABLED = false`; the motors did not move the arm in this build. | open | Find a build where the motor moves the arm, set `ENABLED = true` with Play proof, or delete the chain and its docs. |
 | `projects/hidden-gems-beta/src/shared/Config.luau:234` | `Config.savePlots = false`; claim plots live in session memory only. | open | With DataStore on for a published place, set `true` and prove plot save and restore once. |
 | `projects/hidden-gems-beta/src/server/Claim.luau:452` | Plot persistence is behind `Config.savePlots`; it is false for now so Studio works without DataStore. | open | Same step: flip `Config.savePlots` after publish, prove restore, and update this comment. |
-| `projects/hidden-gems-beta/src/shared/Ultimate.luau:69-71` | Verdant, Gale and Radiant have `wired = false` and say "Not wired yet." | open | Wire one family's effect, set `wired = true` with Play proof, update `WIRED_FAMILIES`; repeat for all three. |
+| `projects/hidden-gems-beta/src/shared/Ultimate.luau:69-71` | Verdant, Gale and Radiant have `wired = false` and say "Not wired yet." | closed `6dc44bf` | All six families are `wired = true`; `Ultimate.WIRED_FAMILIES = 6`; `test_ultimate` and `test_verdant_roots` guard it. |
 | `plans/SAVE-REJOIN.md:45` (functions at `src/server/Save.luau:280,290`) | No file calls `Save.leave` or `Save.flush`; a player who leaves without an action write keeps only the old save. | open | Connect `Players.PlayerRemoving:Connect(Save.leave)` and `game:BindToClose(function() Save.flush() end)`, then prove the no-action leave. |
 | `plans/SAVE-REJOIN.md:70` | The DataStore key has no session lock; two servers can load the same revision before either writes. | open | After Master's word, add a metadata lock inside `UpdateAsync` with an expiry, then test the second-server rejoin. |
 | `docs/LANDING.md:85` | Landing rules are not wired into a client and never ran in the engine. | open | Call `Landing.start(player)` on the server and `Landing.client(player)` on the client, then land once in Play. |
-| `docs/PARKOUR.md:110` | Parkour is not wired into a client and never ran in the engine; no pose or picture. | open | Wire `Parkour.step` into the player input loop for the approved moves, then prove one move in Play. |
+| `docs/PARKOUR.md:110` | Parkour is not wired into a client and never ran in the engine; no pose or picture. | closed `6dc44bf` | `PlayerMoves` requires `Parkour`, makes one `Parkour.new()` state and calls `Parkour.step` once; `test_vault_wire`, `test_climb_crouch` and `test_stance_pose` guard the call site. Play proof is still owed. |
 | `projects/hidden-gems-beta/src/shared/Roster.luau:156` | A comment calls the colours placeholders until the operator's table lands, but the table below says it is already copied from `research/cards/palettes.json`. | open | Delete or update the stale sentence after one check that the palette table is final. |
 | `projects/hidden-gems-beta/src/shared/LocomotionSet.luau:80` | A comment says a later pass can recheck the measured ground-speed rates. | open | Re-measure walk and run ground speed in Play, then update the table or remove the note. |
 | `plans/STATE-2026-12-14.md:46` | The v635 movement source snapshot is still owed; the repo file is older than the place. | open | Build chat exports the six v635 files into `baseline/movement-v635`; `baseline.py restore` and the backward-walk test then pass. |
 
-## Repo desk (0 open, 7 closed tonight)
+## Repo desk (0 open, 8 closed)
 
 These rows are kept as the record; the fixes landed today and none was deleted.
 
 | file:line | what it said | status | what closed it |
 | --- | --- | --- | --- |
+| `README.md:86` and `projects/hidden-gems/progress.json` | README and the feed said 1269 tests while the suite ran 1510. | closed 2026-12-16 01:30 | `maintain.py --write --ack-source --tests 1510`; README and the feed read 1510 and `maintain.py --check` passes. |
 | `docs/DEPLOY.md:1` | The deploy doc named bare folders and lacked setup and build steps; old lines called nine place scripts later work not yet in the repo. | closed `2cff9a4` | Rewritten as 8 numbered steps with full paths and `test_deploy_doc.py`. |
 | `projects/hidden-gems-beta/default.project.json:20` | The client folder key was `Client`, while the place and guards name `BetaClient`. | closed `f2306e4` | Renamed to `BetaClient`; `test_project_tree.py` now guards the tree. |
 | `scripts/place_scripts.py:1` | There was no tool to read scripts out of an `.rbxlx` place and compare them with `src`. | closed `4e7dffd` | Added the comparison tool and 6 tests; repo build reads `126 scripts: 126 same`. |
