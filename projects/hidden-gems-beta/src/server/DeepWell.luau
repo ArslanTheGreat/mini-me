@@ -271,10 +271,12 @@ function DeepWell.pull(player: Player)
 		if balance < DeepWell.COST then
 			return { ok = false, reason = "not enough shards", dust = balance, cost = DeepWell.COST }
 		end
-		local spent = pcall(function()
+		-- Pass 7 round 1: check both the pcall and Wallet.spend's own result; a refused spend must
+		-- never grant a free pull.
+		local spendOk, spent = pcall(function()
 			return WalletModule().spend(player, "shards", DeepWell.COST, "deepwell pull")
 		end)
-		if not spent then
+		if not spendOk or spent == false then
 			return { ok = false, reason = "wallet refused", dust = balance, cost = DeepWell.COST }
 		end
 		-- a pull pays Lumen at the Config price
@@ -306,10 +308,12 @@ function DeepWell.pullMany(player: Player, count: number)
 		if balance < cost then
 			return { ok = false, reason = "not enough shards", dust = balance, cost = cost }
 		end
-		local spent = pcall(function()
+		-- Pass 7 round 1: check both the pcall and Wallet.spend's own result; a refused spend must
+		-- never grant a free ten pull.
+		local spendOk, spent = pcall(function()
 			return WalletModule().spend(player, "shards", cost, "deepwell ten pull")
 		end)
-		if not spent then
+		if not spendOk or spent == false then
 			return { ok = false, reason = "wallet refused", dust = balance, cost = cost }
 		end
 		pcall(function()

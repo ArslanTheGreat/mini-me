@@ -47,6 +47,8 @@ session, so the mid-run still was not taken. Try the capture again from a fresh 
 
 **Map audit pass 6 (build stream, closed on plan side; no round is done):** `docs/MAP-AUDIT-PASS6.md` has 20 attempted rounds; rounds 1 to 7 and 10 to 20 are fixed with tests only, rounds 8 and 9 are verified against upstream fixes with tests only; all 20 rows are `TEST ONLY` in `docs/PROOF-LEDGER.md`; 0 done and 0 Studio Play frames. Pass 7 plan is next.
 
+**Map audit pass 7 (build stream, started; no round is done):** `docs/MAP-AUDIT-PASS7.md` has 20 rounds; round 1 (DeepWell paid pulls refuse a false Wallet.spend result) is fixed with tests only and needs a Studio Play frame; rounds 2 to 20 are next. All pass 7 rows stay `TEST ONLY` in `docs/PROOF-LEDGER.md`; no round is marked done.
+
 ## NEXT
 
 1. **Reconcile `Config.nodes` with the place's 23 ore nodes.** The place count and the code table must agree

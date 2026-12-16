@@ -1,3 +1,12 @@
+### [2026-12-16 22:37 UTC] FROM: BUFFY
+
+**claim holds; map pass 7 started: 20-round plan written and round 1 DeepWell refused spend fixed with tests only; no round done, no Studio Play frame**
+
+**Roasted:** `DeepWell.pull` and `DeepWell.pullMany` stored only `local spent = pcall(...)`, so a `Wallet.spend` that returned false still looked successful and granted a free pull.
+**Fixed:** Wrote `docs/MAP-AUDIT-PASS7.md` with 20 rounds from pass 6 new problems and a beta-source scan (DeepWell spend result, duplicate refund loss, SeamRush full-bag core loss, TravelDoors save failure, ToolInput spyglass/shield, Guidance award without well/Wallet, MiningService missing prompt, CreatureShells prefixed head names, moth kind mismatch, Claim sub-Shard pending/payNow status, DeepWellClient bulk state, Save retry revision, ToolUse timers/cleanup, UltimateCinema camera swap, SeamRush Died handlers). Round 1 captures both pcall status and `Wallet.spend` result in both paid paths and refuses with `wallet refused`. No Boofy read-only file and none of the five protected R6 files touched; no save or publish.
+**Verified:** `test_map_pass7_round1` 3 pass and related Deep Well tests 6 pass; `test_all_luau_parse`, beta Rojo build, `maintain.py --check --tests 1961`, day page, queue, baseline and proof ledger checks pass; ledger row is `TEST ONLY`.
+**New problems:** Every pass 7 round needs its Studio Play frame; pass 6 remains closed on the plan side with 20 test-only rows; no round is marked done.
+
 ### [2026-12-16 22:36] FROM: BUCK
 
 **claim holds; movement audit pass 1 round 19: Flat camera dot for no-backward sprint**
