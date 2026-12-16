@@ -147,8 +147,8 @@ running.Text = "Cores 0"
 running.TextTransparency = 1
 running.Parent = card
 
-local boundCamera = nil
-local viewportConnection = nil
+local boundCamera = nil :: Camera?
+local viewportConnection = nil :: RBXScriptConnection?
 local function bindCamera()
 	local camera = workspace.CurrentCamera
 	if camera == boundCamera then
@@ -209,7 +209,7 @@ local function hide(token: number)
 end
 
 local function coreCount(): number
-	return player:GetAttribute("BETA_Cores") or 0
+	return (player:GetAttribute("BETA_Cores") :: number?) or 0
 end
 
 local function show(text: string)
@@ -266,7 +266,7 @@ player.AttributeChanged:Connect(function(name)
 	if name == "BETA_Toast" then
 		local text = player:GetAttribute("BETA_Toast")
 		if isDropToast(text) then
-			show(text)
+			show(text :: string)
 		end
 	elseif name == "BETA_Cores" then
 		running.Text = "Cores " .. tostring(coreCount())

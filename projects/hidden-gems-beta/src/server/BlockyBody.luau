@@ -32,7 +32,7 @@ local StarterPlayer = game:GetService("StarterPlayer")
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
 local BlockyLook = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("BlockyLook"))
 
-local BlockyBody = {}
+local BlockyBody: any = {}
 local BODY = Config.BLOCKY_BODY or {}
 
 -- Roblox asset type ids: 11 is a classic Shirt, 12 is classic Pants. Layered clothing uses other

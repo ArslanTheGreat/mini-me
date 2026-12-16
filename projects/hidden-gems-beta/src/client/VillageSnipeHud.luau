@@ -429,7 +429,7 @@ corner(far, 10)
 stroke(far, 3, Color3.fromRGB(0, 0, 0))
 
 -- the rects the tags must dodge, rebuilt whenever the viewport changes
-local panelRects = {}
+local panelRects: any = {}
 
 local tagHolder = Instance.new("Frame")
 tagHolder.Name = "Tags"

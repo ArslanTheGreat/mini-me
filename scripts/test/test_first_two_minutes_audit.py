@@ -1025,8 +1025,8 @@ def _shop_spec() -> str:
         'local Outfitters = require(script.Parent.Parent:WaitForChild("Outfitters"))',
         "local Outfitters = HG.OUTFITTERS")
     shop = shop.replace(
-        'local Wallet = require(script.Parent:WaitForChild("Wallet"))',
-        "local Wallet = HG.WALLET")
+        'local WalletMod = require(script.Parent:WaitForChild("Wallet"))',
+        "local WalletMod = HG.WALLET")
     ladder = text(SHARED / "PickaxeLadder.luau")
     modules = '''
 local PickaxeLadderMod = (function()

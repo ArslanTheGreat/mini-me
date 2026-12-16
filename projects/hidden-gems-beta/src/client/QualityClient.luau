@@ -62,6 +62,9 @@ local function connectLow()
 	end))
 end
 
+local ROW = nil
+local paintRow
+
 local function setLow(on)
 	if low == on then
 		return
@@ -131,7 +134,6 @@ end)
 -- Pass 90: no QUALITY button on the game view. It is one row in the settings panel with two states, and
 -- G still switches it from anywhere.
 local gui = player:WaitForChild("PlayerGui")
-local ROW = nil
 
 local function panelWidth(): number
 	local camera = workspace.CurrentCamera
@@ -139,7 +141,7 @@ local function panelWidth(): number
 	return math.min(320, math.max(240, screen - 24))
 end
 
-local function paintRow()
+function paintRow()
 	if not ROW then
 		return
 	end
