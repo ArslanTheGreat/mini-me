@@ -41,7 +41,7 @@ A green suite in another clone may not match; run `python3 -m unittest discover 
 
 ## Open and confirmed
 
-- `BlockyBody.luau` sets an R15 blocky body with `HipHeight = 2.0`, while Master's rule is the stock R6 rig; we do not know whether the live place uses the R6 rig or this blocky body, we do not touch the look, and this is a question for Master, not a change for us.
+- `BlockyBody.luau` and the beta place build now follow Master's stock R6 rule: `StarterPlayer` ships a real R6 `StarterCharacter` (`src/world/StarterCharacter.rbxmx`) with `LoadCharacterAppearance = false`, and `BlockyBody` is the watcher/fallback that copies the player's look and swaps any loaded non-R6 body for stock R6. Resolved 2026-12-16 02:53 UTC.
 - **BETA doors (closed 21:34 UTC):** not saved objects; the server builds them at runtime in `Workspace.HG_TravelDoors` at `(4022, 0.6, 802)` -> `107283362385679` and `(4022, 0.6, 816)` -> `86033568702773`, each with a `TravelPrompt`; v681 is fine.
 - **FieldBag.luau:171 (confirmed 21:34 UTC):** the SHOP price row currently hides Glimmer and the `short` gate ignores Glimmer; the fix is Boofy's and `FieldBag` stays his.
 - **Config `pick_up` row (confirmed 21:34 UTC):** our repo row in `src/shared/Config.luau` reads `PickaxeLadder.row(2)` = Stone Pickaxe, 250 Shards, 20 Glimmer, and Boofy agrees it matches the ladder.

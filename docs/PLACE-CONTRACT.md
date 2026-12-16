@@ -38,21 +38,22 @@ If the code drifts, the test names the row and the two numbers.
 | ore-nodes-per-map | 6 | projects/hidden-gems-beta/src/server/OreNodes.luau | 21 | `OreNodes.SIX`: the nodes adopted in each `HG_Ore_<map>` folder, one roman letter a node | locked |
 | creature-kinds | 6 | projects/hidden-gems-beta/src/server/CreatureLife.luau | 40 | the rows in `KINDS`: the owner's four kinds, plus the bat and the lion, all on one loop | locked |
 
-**R6-only player note (2026-12-16 02:43 UTC; corrected 02:48 UTC):** the agreed target state keeps
-the real R6 `StarterCharacter`, `StarterPlayer.LoadCharacterAppearance = false`, and `BlockyBody.swap`
-as the fallback for any loaded non-R6 body; the stance and pickaxe swing stay R6-only. **The earlier
-"R6-only done" claim was code-and-test checked only; the owner played the build and found open
-faults:** mashup dressing in `BlockyBody.luau` (owner reports fixed colours, `HG_Collar` and
-`HG_Hair`; the dressing must go; `origin/main` at `53d40da` has no such lines in `BlockyBody.luau`),
-legs lifting into the torso from `MovePoseRunner.luau` `C0` writes, the yellow swing trail still in
-`MineLifeClient.luau` `swingArm` and `PickaxeJuiceClient.luau`, and the pickaxe not swinging in live
-play (`PickaxeSwing.luau` / `MineLifeClient.luau`). `origin/main` at `53d40da` still carries
-`cb4c835`'s remove-`StarterCharacter` / `LoadCharacterAppearance = true` code; the build chat's fix
-is not on `origin/main` yet. The R15 player paths in the pickaxe grip, `PickaxeMotorChain`,
-`PickaxeIK`, `RigPart`, `MovePoseRunner`, `MineLife`, `PickaxeSwing`, `PickaxeClip`, `StancePoseRunner`
-and `StancePose` are removed at `373db14` and `cb4c835`. The `locomotion-clips` row still names five
-clips from the Ninja pack; they are animation ids, not R15 joint code, unchanged by this R6-only
-pass, so the row stays locked until a Play check shows how they read on R6.
+**R6-only player note (2026-12-16 02:53 UTC):** the owner's Play proof on the
+PC copy reads R6 on spawn and two respawns, seven parts, no R15 model in a 20 ms monitor, look
+matched each time and zero errors. The beta place build ships a real stock R6 `StarterCharacter`
+(`src/world/StarterCharacter.rbxmx`, seven parts, linked R6 `Motor6D` joints, Humanoid RigType R6)
+and sets `StarterPlayer.LoadCharacterAppearance = false`, so the first frame is already R6.
+`BlockyBody` is the watcher/fallback: it starts early, hooks every spawn and respawn, copies the
+player's look (shirt, pants, skin, torso, accessories) onto the R6 body with
+`Humanoid:ApplyDescription`, and swaps any loaded non-R6 body for stock R6 with
+`CreateHumanoidModelFromDescription`; no branch leaves a non-R6 body in place. The mashup dressing
+(`HG_Collar`, `HG_Hair`, fixed colours) is not in this repo copy. The R15 player paths in the
+pickaxe grip, `PickaxeMotorChain`, `PickaxeIK`, `RigPart`, `MovePoseRunner`, `MineLife`,
+`PickaxeSwing`, `PickaxeClip`, `StancePoseRunner` and `StancePose` are removed. Other open owner-Play
+faults (legs through torso from `MovePoseRunner` `C0` writes, yellow swing trail, live pickaxe swing)
+are recorded in `docs/MAP-AUDIT-20.md`. The `locomotion-clips` row still names five clips from the
+Ninja pack; they are animation ids, not R15 joint code, unchanged by this R6-only pass, so the row
+stays locked until a Play check shows how they read on R6.
 
 ## Evidence - the place version each row was read in
 

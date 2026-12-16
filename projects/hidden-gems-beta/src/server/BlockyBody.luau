@@ -1,19 +1,22 @@
 --!nonstrict
 -- ServerScriptService/BetaServer/BlockyBody
--- R6-only player body. Hidden Gems uses the stock R6 character with the player's own Roblox look.
+-- R6-only player body. Hidden Gems uses a real stock R6 `StarterCharacter` with the player's own
+-- Roblox look copied onto it.
 --
 -- WHAT IT DOES
---   1. Removes the place's all-black `StarterPlayer.StarterCharacter` template so it cannot replace the
---      player's real avatar on spawn, and sets StarterPlayer.LoadCharacterAppearance = true.
---   2. Leaves a loaded stock R6 character alone: no face decal, no body colours, no clothes, no
---      accessories and no Humanoid.HipHeight write. R6 uses HipHeight 0.
---   3. Swaps a loaded non-R6 body for a stock R6 model with the same player look inside the server
---      `CharacterAdded` callback: the applied HumanoidDescription is read from the loaded body (with
---      the user-id description as fallback), Players:CreateHumanoidModelFromDescription builds an R6
---      model with that look, the root CFrame is kept, and the old body is destroyed. There is no
---      path that leaves a non-R6 body in place.
+--   1. Sets `StarterPlayer.LoadCharacterAppearance = false` so the platform does not add a second
+--      body or replace the R6 template; the place build ships a real stock R6 StarterCharacter, so
+--      the first frame is already R6.
+--   2. On every spawn and respawn (`CharacterAdded`), copies the player's look (shirt, pants, skin,
+--      torso and accessories) from the player's HumanoidDescription onto the R6 body with
+--      `Humanoid:ApplyDescription`. R6 uses HipHeight 0; this module never writes Humanoid.HipHeight.
+--   3. Watches for a loaded non-R6 body (for example from an old saved place) and swaps it inside the
+--      server `CharacterAdded` callback for stock R6 built from the same description:
+--      `Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)`, keeping the root
+--      CFrame, setting `player.Character` and destroying the old body. There is no path that leaves
+--      a non-R6 body as the player body.
 --
--- The module keeps the `BlockyBody.start()` / `dress(character)` API. `start()` is idempotent and is
+-- The module keeps `BlockyBody.start()` / `dress(character)` API. `start()` is idempotent and is
 -- called from both the early `UltimateBoot` script and `GirlCards.start()`.
 -- `Config.BLOCKY_BODY.enabled` stays the one switch.
 
@@ -26,58 +29,57 @@ local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Co
 local BlockyBody = {}
 local BODY = Config.BLOCKY_BODY or {}
 
--- Convert a loaded non-R6 body to stock R6 with the player's look. A stock R6 body is left alone.
-function BlockyBody.swap(character)
-	if not character or not character.Parent then
-		return nil
+-- The player's own look. Prefer the user-id description because LoadCharacterAppearance = false
+-- does not load it automatically; fall back to the applied description, then a stock description.
+local function descriptionFor(player, humanoid)
+	local okUser, userDesc = pcall(function()
+		return Players:GetHumanoidDescriptionFromUserIdAsync(player.UserId)
+	end)
+	if okUser and userDesc then
+		return userDesc
 	end
-	local humanoid = character:FindFirstChildOfClass("Humanoid")
-	if not humanoid then
-		return nil
-	end
-	if humanoid.RigType == Enum.HumanoidRigType.R6 then
-		return character
-	end
-	local player = Players:GetPlayerFromCharacter(character)
-	if not player then
-		return nil
-	end
-	local okDesc, desc = pcall(function()
+	local okDesc, applied = pcall(function()
 		return humanoid:GetAppliedDescription()
 	end)
-	if not okDesc or not desc then
-		local okUser, userDesc = pcall(function()
-			return Players:GetHumanoidDescriptionFromUserIdAsync(player.UserId)
+	if okDesc and applied then
+		return applied
+	end
+	return Instance.new("HumanoidDescription")
+end
+
+local function destroyDescription(desc)
+	if desc then
+		pcall(function()
+			desc:Destroy()
 		end)
-		if okUser and userDesc then
-			desc = userDesc
-		end
 	end
-	if not desc then
-		-- Never leave the loaded non-R6 body in place: fall back to a stock R6 description.
-		warn("[BlockyBody] no description for " .. tostring(player.Name) .. ": using stock R6 look")
-		desc = Instance.new("HumanoidDescription")
-	end
+end
+
+-- Build a stock R6 model from the description. A blank description is the last R6 route, so a
+-- loaded non-R6 body is never left as the player body.
+local function r6ModelFrom(desc)
 	local okModel, model = pcall(function()
 		return Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)
 	end)
-	if not okModel or not model then
-		-- A fresh description is the last R6 route; the old body must never stay as the player body.
-		local okStock, stock = pcall(function()
-			local blank = Instance.new("HumanoidDescription")
-			local built = Players:CreateHumanoidModelFromDescription(blank, Enum.HumanoidRigType.R6)
-			pcall(function()
-				blank:Destroy()
-			end)
-			return built
-		end)
-		if okStock and stock then
-			model = stock
-		end
+	if okModel and model then
+		return model
 	end
-	pcall(function()
-		desc:Destroy()
+	local okStock, stock = pcall(function()
+		local blank = Instance.new("HumanoidDescription")
+		local built = Players:CreateHumanoidModelFromDescription(blank, Enum.HumanoidRigType.R6)
+		pcall(function()
+			blank:Destroy()
+		end)
+		return built
 	end)
+	if okStock and stock then
+		return stock
+	end
+	return nil
+end
+
+local function swapBody(character, player, desc)
+	local model = r6ModelFrom(desc)
 	if not model then
 		warn("[BlockyBody] R6 swap failed for " .. tostring(player.Name))
 		return nil
@@ -96,6 +98,42 @@ function BlockyBody.swap(character)
 	return model
 end
 
+-- Copy the player's look onto an R6 body, or swap a loaded non-R6 body for stock R6 with that look.
+function BlockyBody.swap(character)
+	if not character or not character.Parent then
+		return nil
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if not humanoid then
+		return nil
+	end
+	local player = Players:GetPlayerFromCharacter(character)
+	if not player then
+		return nil
+	end
+	local desc = descriptionFor(player, humanoid)
+	local result = nil
+	if humanoid.RigType == Enum.HumanoidRigType.R6 then
+		-- R6 body: copy shirt, pants, skin, torso and accessories from the player's description.
+		local ok = pcall(function()
+			humanoid:ApplyDescription(desc)
+		end)
+		if ok then
+			result = character
+		else
+			-- If the description cannot be applied to this body, build a fresh R6 model with the look.
+			result = swapBody(character, player, desc)
+		end
+	else
+		result = swapBody(character, player, desc)
+	end
+	destroyDescription(desc)
+	if result then
+		result:SetAttribute("HG_BodyRig", "R6")
+	end
+	return result
+end
+
 function BlockyBody.dress(character)
 	return BlockyBody.swap(character) ~= nil
 end
@@ -108,23 +146,10 @@ function BlockyBody.start()
 		return true
 	end
 	BlockyBody._started = true
-	StarterPlayer.LoadCharacterAppearance = true
-	local blocked = StarterPlayer:FindFirstChild("StarterCharacter")
-	if blocked then
-		blocked:Destroy()
-		-- A player already spawned from the removed template needs one fresh spawn to get their own avatar.
-		for _, player in ipairs(Players:GetPlayers()) do
-			if player.Character then
-				task.spawn(function()
-					if player.Parent == Players then
-						pcall(function()
-							player:LoadCharacter()
-						end)
-					end
-				end)
-			end
-		end
-	end
+	StarterPlayer.LoadCharacterAppearance = false
+	local template = StarterPlayer:FindFirstChild("StarterCharacter")
+	local templateHumanoid = template and template:FindFirstChildOfClass("Humanoid")
+	local templateRig = if templateHumanoid then tostring(templateHumanoid.RigType) else "none"
 	local function hook(player)
 		player.CharacterAdded:Connect(function(character)
 			BlockyBody.dress(character)
@@ -137,8 +162,8 @@ function BlockyBody.start()
 		hook(player)
 	end
 	Players.PlayerAdded:Connect(hook)
-	print(string.format("[BlockyBody] R6-only body on: appearance true, black starter removed=%s; loaded non-R6 bodies swap to stock R6 inside CharacterAdded",
-		tostring(blocked ~= nil)))
+	print(string.format("[BlockyBody] R6-only body on: appearance false, StarterCharacter=%s/%s; the watcher copies the player's look and swaps any non-R6 body",
+		if template then template.Name else "none", templateRig))
 	return true
 end
 

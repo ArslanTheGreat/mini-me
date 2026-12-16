@@ -90,10 +90,14 @@ class TimingTest(unittest.TestCase):
         self.assertEqual([0, 4, 7, 12, 20], frames)
 
     def test_the_ik_path_uses_the_same_frames_and_the_clip_length(self) -> None:
-        path = [int(f) for f in re.findall(r"\{ frame = (\d+), pos =", IK)]
-        self.assertEqual([4, 7, 12], path)
+        # R6-only: the swing plays the clip keys on the shoulder, and the old IK module is a disabled
+        # stub that keeps only the clip length. No separate IK arc table remains to drift out of time.
+        path = [int(f) for f in re.findall(r"\{ frame = (\d+), RightShoulder", CLIP)]
+        self.assertEqual([0, 4, 7, 12, 20], path)
+        self.assertIn("PickaxeIK.ENABLED = false", IK)
         self.assertIn("PickaxeIK.CLIP_FRAMES = 20", IK)
         self.assertIn("PickaxeIK.CLIP_SECONDS = 20 / 30", IK)
+        self.assertNotIn("pos = Vector3.new", IK)
 
     def test_the_clip_is_the_same_on_every_rung(self) -> None:
         self.assertIn("PickaxeLadder.CLIP_SECONDS = 20 / 30", LADDER)

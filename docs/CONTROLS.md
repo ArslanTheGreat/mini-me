@@ -31,24 +31,24 @@ Spec only. No game code. Phone-first: every move works with one thumb at a time.
   body visibly pose for crouch and prone. The owner's Play report on 2026-12-16 confirms R6 crouch
   and prone show; R6 is the only player rig. The R6-only guard keeps the R6 `RootJoint`/hips route
   and rejects any non-R6 rig.
-- **R6-only swing and body (`373db14`, `cb4c835`):** `PickaxeSwing` writes the R6 `Right Shoulder`
-  Motor6D in the render step; the owner's Play report confirms the swing shows. `BlockyBody` starts
-  early from `UltimateBoot`, removes `StarterPlayer.StarterCharacter`, leaves stock R6 alone and
-  swaps every loaded non-R6 body to stock R6 with the player's look inside `CharacterAdded` on
-  every spawn and respawn. The R15 player paths are removed from the pickaxe grip (`Right Arm`),
-  `PickaxeMotorChain` and `PickaxeIK` (disabled R6-only stubs), `RigPart`, `MovePoseRunner` (`Motor6D`
-  only) and `MineLife` (`Right Arm`); both Rojo projects ship no `StarterCharacter`.
-  `test_r6_only_rig.py` and `test_blocky_body.py` guard it.
-- **Final R6-only state (target, 2026-12-16 02:43 UTC; corrected 02:48 UTC):** the saved place keeps
-  the real R6 `StarterCharacter`, `StarterPlayer.LoadCharacterAppearance = false`, and
-  `BlockyBody.swap` stays as the fallback for any loaded non-R6 body. The stance and pickaxe swing
-  stay R6-only. **Open owner-Play faults:** the earlier "R6-only done" claim was code-and-test
-  checked only; the owner found mashup dressing in `BlockyBody.luau` (`HG_Collar`, `HG_Hair`, fixed
-  colours), legs lifting into the torso from `MovePoseRunner.luau` `C0` writes, the yellow swing
-  trail still in `MineLifeClient.luau` `swingArm` and `PickaxeJuiceClient.luau`, and the pickaxe not
-  swinging in live play (`PickaxeSwing.luau` / `MineLifeClient.luau`). See `docs/MAP-AUDIT-20.md`.
-  Repo caveat: `origin/main` at `53d40da` still carries `cb4c835`'s remove-`StarterCharacter` and
-  `LoadCharacterAppearance = true` code; the build chat's fix is not on `origin/main` yet.
+- **R6-only avatar and swing (`373db14`, `cb4c835`):** the beta place build ships a
+  real R6 `StarterCharacter` (`src/world/StarterCharacter.rbxmx`, seven parts, linked R6 `Motor6D`
+  joints) and sets `StarterPlayer.LoadCharacterAppearance = false`, so the first frame is already
+  R6. `BlockyBody` starts early from `UltimateBoot`, hooks every spawn and respawn, copies the
+  player's shirt, pants, skin, torso and accessories onto the R6 body with `Humanoid:ApplyDescription`,
+  and swaps any loaded non-R6 body for stock R6 with `CreateHumanoidModelFromDescription(...,
+  Enum.HumanoidRigType.R6)`. `PickaxeSwing` writes the R6 `Right Shoulder` Motor6D in the render
+  step; the R15 player paths are removed from the pickaxe grip (`Right Arm`), `PickaxeMotorChain`
+  and `PickaxeIK` (disabled R6-only stubs), `RigPart`, `MovePoseRunner` (`Motor6D` only) and
+  `MineLife` (`Right Arm`). `test_r6_only_rig.py`, `test_blocky_body.py`, `test_pickaxe_ik.py`,
+  `test_pickaxe_motor_chain.py` and `test_pickaxe_retime.py` guard it.
+- **R6-only body state (2026-12-16 02:53 UTC):** the real R6 `StarterCharacter`,
+  `StarterPlayer.LoadCharacterAppearance = false`, `BlockyBody` watcher/fallback and R6-only stance
+  and pickaxe swing are now in the repo. The mashup dressing (`HG_Collar`, `HG_Hair`, fixed colours)
+  is not in this repo copy and must not be added. **Other open owner-Play faults:** legs lifting into
+  the torso from `MovePoseRunner.luau` `C0` writes, the yellow swing trail in `MineLifeClient.luau`
+  `swingArm` and `PickaxeJuiceClient.luau`, and the pickaxe not swinging in live play
+  (`PickaxeSwing.luau` / `MineLifeClient.luau`). See `docs/MAP-AUDIT-20.md`.
 - **Final QC (round 20, `6dc44bf3`):** no key changed after round 3. PhotoHelper now exposes
   `_G.HG_SHOT` and `_G.HG_CAM_RELEASE`; it adds no on-screen button. The only failing UI contract
   row is the read-only `HudButtons` 11 px font.

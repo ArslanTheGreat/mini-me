@@ -16,6 +16,13 @@
       }
     },
     "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "$properties": {
+        "LoadCharacterAppearance": false
+      },
+      "StarterCharacter": {
+        "$path": "src/world/StarterCharacter.rbxmx"
+      },
       "StarterPlayerScripts": {
         "BetaClient": {
           "$path": "src/client"

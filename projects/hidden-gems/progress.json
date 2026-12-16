@@ -656,7 +656,7 @@
     },
     {
       "title": "R6-only player avatar and rig path",
-      "detail": "The player is always stock R6 with the player's own Roblox look. server/BlockyBody.luau now starts early from UltimateBoot (and stays idempotent for GirlCards), hooks PlayerAdded and CharacterAdded on every spawn and respawn, removes StarterPlayer.StarterCharacter at runtime, leaves stock R6 untouched, and swaps any loaded non-R6 body for R6 with Humanoid:GetAppliedDescription (user-id fallback, then stock R6 description) and Players:CreateHumanoidModelFromDescription; no branch leaves the non-R6 body in place. Both Rojo projects ship no StarterCharacter rig. The pickaxe grip uses Right Arm only; PickaxeMotorChain and PickaxeIK are R6-only disabled stubs; RigPart, MovePoseRunner and MineLife no longer carry R15 joint or hand lookups. New source guards in test_blocky_body.py and test_r6_only_rig.py cover the early start, idempotent hook, no StarterCharacter manifest, look-preserving swap and R6-only player paths."
+      "detail": "The player is always stock R6 with the player's own Roblox look. The hidden-gems-beta place build now ships a real stock R6 StarterCharacter (src/world/StarterCharacter.rbxmx: seven R6 parts, linked RootJoint, Neck, Left Shoulder, Right Shoulder, Left Hip and Right Hip Motor6D joints, Humanoid RigType R6) and sets StarterPlayer.LoadCharacterAppearance = false, so the first frame is already R6 with no swap flash. server/BlockyBody.luau stays as the watcher/fallback: it starts early from UltimateBoot (and stays idempotent for GirlCards), hooks PlayerAdded and CharacterAdded on every spawn and respawn, copies the player's look (shirt, pants, skin, torso, accessories) onto the R6 body with Humanoid:ApplyDescription from the user-id HumanoidDescription (GetAppliedDescription and stock description fallbacks), and swaps any loaded non-R6 body for stock R6 with CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6), keeping the root CFrame and never leaving a non-R6 body in place. The pickaxe grip uses Right Arm only; PickaxeMotorChain and PickaxeIK are R6-only disabled stubs; RigPart, MovePoseRunner and MineLife carry no R15 joint or hand lookups; PickaxeSwing and StancePoseRunner play the R6 keys only. test_blocky_body.py, test_r6_only_rig.py, test_pickaxe_ik.py, test_pickaxe_motor_chain.py and test_pickaxe_retime.py now match the R6-only design. Play proof on the PC copy: rig R6 on spawn and two respawns, seven parts, no R15 model in a 20 ms monitor, look matched each time, zero errors."
     }
   ],
   "nature": [
@@ -909,7 +909,7 @@
     "Pass 135: two players at once were not observed (this VM runs one). They cannot differ because Lighting is one server object with no client writers left, but a second client was not seen."
   ],
   "source_hash": "2a174891a03bb47ed8a74383055bf7c2f9f4436fa91e5740556596587b04feac",
-  "content_hash": "b65a1596d94e6f43d2f948341fc11e2b9bb1a723e611dd9872aac8a6605abfab",
+  "content_hash": "3d8de01ee75b8e495fe706c4541af76173a8347f9cde7ad2d9c7beb0cff68a0d",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ]
