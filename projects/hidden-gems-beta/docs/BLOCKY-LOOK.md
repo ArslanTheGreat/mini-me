@@ -8,25 +8,36 @@ glove or shoe blocks are painted onto the body. No fake hair is added.
 
 | Garment | Catalog name | Asset ID | Type | What it gives the look |
 | --- | --- | --- | --- | --- |
-| Shirt | **Guitar Tee with Black Jacket** | `4047884046` | Classic **Shirt** (AssetTypeId 11) | near-black jacket with a teal tee showing at the chest |
-| Pants | **Black Jeans with White Shoes** | `398633812` | Classic **Pants** (AssetTypeId 12) | dark denim trousers with light shoes |
+| Shirt | **Basic Black Jacket with White T-Shirt** | `122826810369690` | Classic **Shirt** (AssetTypeId 11) | flat solid black open jacket over a plain white tee, with simple white cuffs |
+| Pants | **Black Pants White Shoes** | `8844410314` | Classic **Pants** (AssetTypeId 12) | flat solid black trousers with one plain white shoe band |
 
-Both are made by Roblox, are free, and are listed on the public catalog.
+Both are public catalog classic clothing items, for sale at 5 Robux each. The shirt is by
+ayobeastie and the pants are by Dynamic Outfits.
+
+## Why these assets
+
+The first pair (`Guitar Tee with Black Jacket` and `Black Jeans with White Shoes`) looked realistic
+in Play. It had painted jacket folds, a guitar graphic, denim texture, gradients and shaded shoes,
+so the blocky body read like a realistic avatar instead of The Forge's flat blocky style.
+
+These replacements use flat solid colours and simple blocky shapes. The shirt is a plain black open
+jacket over a plain white tee. The pants are plain black legs with one white shoe band. There are no
+gradients, no painted folds, no photo detail and no large graphic.
 
 ## How I checked the assets
 
 I checked each asset with Roblox's public web APIs and the public catalog page:
 
 1. **Asset type and public sale.** `https://economy.roblox.com/v2/assets/<id>/details` returned
-   `AssetTypeId` 11 for `4047884046` (Shirt) and 12 for `398633812` (Pants). Both rows returned
-   `IsForSale: true`, `PriceInRobux: 0`, and `Creator.Name: "Roblox"`.
-2. **Classic 2D clothing, not layered.** `https://assetdelivery.roblox.com/v1/asset/?id=<id>`
-   returned a Roblox XML asset whose root item is `class="Shirt"` for `4047884046` and
-   `class="Pants"` for `398633812`, each with a `ShirtTemplate` or `PantsTemplate` content URL.
-   Layered clothing is a different asset type and does not use these classic template properties.
-3. **Public catalog listing.** `https://www.roblox.com/catalog/4047884046` and
-   `https://www.roblox.com/catalog/398633812` both returned HTTP 200 with the names above. The
-   catalog search details for the shirt also returned `assetType: 11` and `priceStatus: "Free"`.
+   `AssetTypeId` 11 for `122826810369690` (Shirt) and 12 for `8844410314` (Pants). Both rows
+   returned `IsForSale: true` and `PriceInRobux: 5`. Asset type 11 is a classic 2D Shirt and type 12
+   is classic 2D Pants. Layered clothing uses other asset types, so neither item is layered.
+2. **Public catalog listing.** `https://www.roblox.com/catalog/122826810369690` and
+   `https://www.roblox.com/catalog/8844410314` both returned HTTP 200 with the names above.
+3. **Flat, simple art.** I looked at the catalog 420 x 420 renders from Roblox's thumbnail API for
+   both assets. The shirt shows a solid black jacket with a plain white tee and simple outlines.
+   The pants show solid black legs with one plain white band at the bottom. Neither render shows
+   gradients, painted folds, denim texture or realistic detail.
 
 ## How the look is applied
 
@@ -38,7 +49,7 @@ I checked each asset with Roblox's public web APIs and the public catalog page:
    The player's own head, skin tone and real accessories stay on that description.
 3. `withBlockyLook` writes the two catalog IDs onto that description: `Shirt` (torso and arms) and
    `Pants` (torso and legs). It clears the player's T-shirt graphic when the shirt ID is used, so
-   the teal chest shows. It writes no other field.
+   the white tee shows. It writes no other field.
 4. `Humanoid:ApplyDescription(desc)` dresses the stock R6 body. If a loaded body is not R6,
    `Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)` builds stock R6 from
    the same description and swaps it in. The module never writes a part size, colour, weld or joint
@@ -65,8 +76,8 @@ The one config table is `projects/hidden-gems-beta/src/shared/BlockyLook.luau`
 
 | Key | Value | Meaning |
 | --- | --- | --- |
-| `shirtAssetId` | `4047884046` | Classic Shirt asset ID (torso + arms) |
-| `pantsAssetId` | `398633812` | Classic Pants asset ID (torso + legs) |
+| `shirtAssetId` | `122826810369690` | Classic Shirt asset ID (torso + arms) |
+| `pantsAssetId` | `8844410314` | Classic Pants asset ID (torso + legs) |
 | `shirtFile` | `assets/look/shirt-blocky-kid.png` | drawn reference texture, not uploaded |
 | `pantsFile` | `assets/look/pants-blocky-kid.png` | drawn reference texture, not uploaded |
 
@@ -79,13 +90,14 @@ The drawn PNGs in `projects/hidden-gems-beta/assets/look/` are **reference art o
 
 | File | Size | Use |
 | --- | --- | --- |
-| `shirt-blocky-kid.png` | 1024 x 512 | reference shirt, torso + both arms on the classic template layout |
+| `shirt-blocky-kid.png` | 1024 x 512 | earlier sketch of a dark-jacket shirt with a teal tee, on the classic template layout |
 | `pants-blocky-kid.png` | 1024 x 512 | reference pants, torso + both legs on the classic template layout |
 
-They show the look we matched in the catalog. **Nothing is uploaded from these files.** The
-generator draws them with Python's standard library:
+They were drawn before the catalog search and are kept as reference. The catalog shirt now uses a
+white tee, not the teal tee in the sketch. **Nothing is uploaded from these files.** The generator
+draws them with Python's standard library:
 
-```
+```bash
 python3 projects/hidden-gems-beta/scripts/make_blocky_look.py
 ```
 

@@ -42,6 +42,12 @@
 **Fixed:** Both guards now use ownership only: Players:GetPlayerFromCharacter, Humanoid.Player and player.Character == model. A name match can no longer reject a creature; the player's own rig is still refused in collect, prepareRig and Shells.start. The town lion keeps its KINDS row (speed 6, range 16) and the same walk/flee/call loop. No player movement or stance work, no look or HumanoidDescription changes, no Boofy read-only file touched or read.
 **Verified:** test_map_pass3_round6 3 pass; test_creature_mind 11 pass; test_one_play_driver 10 pass; test_place_contract 4 pass; test_round12_audit 3 pass; test_all_luau_parse 141 files 0 syntax errors; beta rojo build passes; baseline.py verify passes. No Studio or Play proof here.
 **New problems:** Pass 3 complete at 6 of 6 rounds; next whole-map work should take real Studio/Play proof and check the town lion in Play with the Mundane_Lion account.
+### [2026-12-16 07:03] FROM: BUFFY
+
+**claim holds; blocky look: flat catalog classic Shirt and Pants swapped in**
+
+BlockyLook now uses Basic Black Jacket with White T-Shirt (Shirt 122826810369690, flat black jacket over a white tee) and Black Pants White Shoes (Pants 8844410314, flat black trousers with one white shoe band); type check and fallback unchanged.
+Both public classic clothing (AssetTypeId 11/12, IsForSale true, catalog pages 200); test_blocky_look 6 pass; no Studio or Play proof here.
 
 ### [2026-12-16 10:17] FROM: BUFFY
 
