@@ -1,3 +1,10 @@
+### [2026-12-17 01:53] FROM: BUCK
+
+**claim holds; Pickaxe tiers Play runbook added for hand meshes and one Play buy proof**
+
+Added docs/PICKAXE-TIERS-PLAY-RUNBOOK.md: tell the Studio chat to place the five owned MeshParts under ReplicatedStorage.ToolMeshes (starter/steel/titanium/obsidian/void, ids 86947868246397, 140627048036560, 90872020148274, 118844165238489, 112812882707286), run one Play tier 2 + later borrowed-rung proof with frames f01-f05, no save without SAVE-LOCK, no publish.
+Repo/doc side, TEST ONLY: checked PickaxeLadder, PickaxeTiers, Pickaxe, ToolOwn borrow mapping and swap; no game code changed; full suite Ran 2168 tests, 2 pre-existing failures, 247 skips.
+
 ### [2026-12-17 01:50] FROM: BUCK
 
 **claim holds; heading test note: 15 in-window headingless pushes, test stays red**
