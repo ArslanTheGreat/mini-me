@@ -289,7 +289,7 @@ end
 
 function HudLayout.noticeText(message,width,px)
 	local function fits(text)
-		return game.TextService:GetTextSize(text,px,Enum.Font.BuilderSansBold,Vector2.new(math.huge,math.huge)).X<=width
+		return game:GetService("TextService"):GetTextSize(text,px,Enum.Font.BuilderSansBold,Vector2.new(math.huge,math.huge)).X<=width
 	end
 	local text=message:gsub("%s+"," ")
 	local first=text:match("^(%S+)%s+.-·") or text:match("^(%S+)%s+.- %- ")

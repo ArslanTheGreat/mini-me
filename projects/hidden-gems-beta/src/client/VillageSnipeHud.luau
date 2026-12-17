@@ -193,7 +193,7 @@ local function refreshMine()
 		local caption=key..action
 		local maxWidth=H.MineWidth-H.Edge
 		local function fits(t)
-			return game.TextService:GetTextSize(t,H.Font,mine.Font,Vector2.new(math.huge,math.huge)).X<=maxWidth
+			return game:GetService("TextService"):GetTextSize(t,H.Font,mine.Font,Vector2.new(math.huge,math.huge)).X<=maxWidth
 		end
 		if not fits(caption) then caption=action end
 		if not fits(name) then name="Ore" end

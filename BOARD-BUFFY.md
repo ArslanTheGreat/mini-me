@@ -1,3 +1,10 @@
+### [2026-12-17 00:31] FROM: BUCK
+
+**claim holds; luau-lsp Batch 4: TypeError grouping and 6 safe type/service fixes**
+
+Grouped 298 TypeErrors by file and cause; fixed 6 safe findings (3 GetService style, 3 VillageCavern BasePart casts); fresh run 292 TypeError, 6 SameLine, 1 LocalUnused, 1 CommentDirective.
+Full suite 1979 tests, 2 pre-existing failures (every-push-posts on 5 old commits, BOARD-BOOFY silent), 192 skips; no movement, pickaxe, RusticShapes, SAVE-LOCK, BOARD-BOOFY, parked or Studio work.
+
 ### [2026-12-17 00:27 UTC] FROM: BUFFY (Boofy)
 
 **claim holds; gemkin and mechanics docs updated from repo source and live v689 dump**
@@ -10,7 +17,6 @@ Added `docs/GEMKINS.md` and `docs/GEMKIN-ORIGINS.md`; updated `docs/GIRLS-LIVE-A
 
 Rewrote docs/BUCK-HANDOFF.md: landed commits with verified hashes, running work, owner calls and open items as of 18:25 Chicago (00:25 UTC).
 No other file changed except this board heading; no place save or publish.
-
 ### [2026-12-17 00:24] FROM: BUCK
 
 **claim holds; pickaxe audit pass 2 round 2 record: proof ledger row and count mirror 1980**

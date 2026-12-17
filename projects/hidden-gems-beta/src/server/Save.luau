@@ -16,7 +16,7 @@ local Save = {}
 -- One profile per connection. The saved revision protects a newer session from stale writes.
 local sessions = setmetatable({}, { __mode = "k" })
 local closing = false
-local studioTest = game:GetService("RunService"):IsStudio() and game.ServerStorage:GetAttribute("HG_IsolatedReview") == true
+local studioTest = game:GetService("RunService"):IsStudio() and game:GetService("ServerStorage"):GetAttribute("HG_IsolatedReview") == true
 local store
 if not studioTest then
 	local ok, result = pcall(function() return DataStoreService:GetDataStore(Config.save.storeName) end)

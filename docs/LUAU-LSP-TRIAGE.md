@@ -220,3 +220,166 @@ Left untouched on purpose: `client/PhotoModeClient.luau:16:7` `watchedGui` is a 
 Pass 1 file (round 08) and `scripts/test/test_movement_pass1_round08.py` checks that line.
 The remaining 6 `SameLineStatement` and 1 `CommentDirective` findings are left for another
 batch. No `TypeError` finding was touched.
+
+## Batch 4 - TypeError grouping and safe type/service fixes (2026-12-17)
+
+Fresh `luau-lsp` **1.70.1** run on the synced tree after Batch 3 (`922c7708`), with the same
+command as above (no sourcemap): exit 1, **306 findings** in **141 `.luau` files**: **298
+`TypeError`**, 6 `SameLineStatement`, 1 `LocalUnused` (`PhotoModeClient` `watchedGui`, left
+alone because it is pinned by the movement test) and 1 `CommentDirective`. `LocalShadow`,
+`ImportUnused`, `FunctionUnused` and `DuplicateFunction` stay at 0.
+
+The 298 `TypeError` findings group by root cause as follows.
+
+| Root cause | Count | Notes |
+| --- | ---: | --- |
+| Require/sourcemap resolution noise | **274** | 134 `Unknown require` (43 `unsupported path`; 91 named paths, led by `Config` 17, `CloseButton` 9, `HudLayout` 7, `Seams` 6) plus 140 `Value of type 'Instance?' could be nil` on `require(...)` lines (131 have `WaitForChild` nearby, 9 use direct child access). No source edits; enable a sourcemap/baseline or leave as analyzer noise. |
+| `script.Parent` nilability outside `require` | **4** | `client/BagClient.luau:34:15` (two findings on one line) and `server/PhysicalMining.luau:116:15,119:11`. Runtime assumes a running script has a parent; `BagClient` guards `field` after the lookup and `PhysicalMining` wraps its wait in `pcall`. |
+| Roblox external-type key gap / direct child access | **15** | 12 left after Batch 4. 6 `game.Service` direct-property uses, 8 `script.Parent` or `ReplicatedStorage` child keys, 1 `ReplicatedStorage` key. Fix style only if the runtime load path stays the same. |
+| Missing `BasePart` annotation on `FindFirstChild` result | **3** | `server/VillageCavern.luau:1218-1220` (`sp.Position` where `sp` is an `Instance?`). Fixed with type-only casts; no runtime guard was added. |
+| Optional-type narrowing false positive | **1** | `client/MineLifeClient.luau:159:2` (`Tween?` local assigned on the previous line, then `:Play()`). File left untouched because it is in the pickaxe stream. |
+| Table-shape declaration-order false positive | **1** | `server/Save.luau:172:3` `Key 'toast' not found in table 'Save'`; `Save.toast` is declared after `Save.load` but exists before `Save.load` is called. File left otherwise unchanged. |
+
+### Grouped list by file and cause (all 298 pre-fix findings)
+
+Counts are `TypeError` findings only. `External key / Instance property` includes the 3
+`VillageCavern` `Position` findings. `Other type/shape` is the `Tween?` and `Save.toast` pair.
+
+| File | Unknown require | Nil on require | `script.Parent` nil | External key / Instance property | Other type/shape | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `client/BagClient.luau` | 2 | 0 | 2 | 0 | 0 | 4 |
+| `client/BetaClientLink.luau` | 1 | 3 | 0 | 0 | 0 | 4 |
+| `client/DeepWellClient.luau` | 1 | 0 | 0 | 0 | 0 | 1 |
+| `client/GearPanel.luau` | 1 | 0 | 0 | 0 | 0 | 1 |
+| `client/GirlCardsClient.luau` | 4 | 0 | 0 | 0 | 0 | 4 |
+| `client/GirlCompanions.luau` | 1 | 0 | 0 | 0 | 0 | 1 |
+| `client/GuidanceHud.luau` | 1 | 0 | 0 | 0 | 0 | 1 |
+| `client/HudButtons.luau` | 1 | 2 | 0 | 1 | 0 | 4 |
+| `client/HudClient.luau` | 2 | 1 | 0 | 2 | 0 | 5 |
+| `client/Locomotion.luau` | 2 | 2 | 0 | 0 | 0 | 4 |
+| `client/MineLifeClient.luau` | 4 | 0 | 0 | 0 | 1 | 5 |
+| `client/MoveFeel.luau` | 1 | 0 | 0 | 0 | 0 | 1 |
+| `client/MovePoseRunner.luau` | 3 | 0 | 0 | 0 | 0 | 3 |
+| `client/PickaxeClient.luau` | 3 | 0 | 0 | 0 | 0 | 3 |
+| `client/PickaxeJuiceClient.luau` | 2 | 0 | 0 | 0 | 0 | 2 |
+| `client/PlayerMoves.luau` | 3 | 0 | 0 | 0 | 0 | 3 |
+| `client/QualityClient.luau` | 1 | 0 | 0 | 0 | 0 | 1 |
+| `client/SprintBar.luau` | 2 | 0 | 0 | 0 | 0 | 2 |
+| `client/StancePoseRunner.luau` | 1 | 0 | 0 | 0 | 0 | 1 |
+| `client/TalkBox.luau` | 2 | 0 | 0 | 0 | 0 | 2 |
+| `client/UltimateBar.luau` | 1 | 4 | 0 | 0 | 0 | 5 |
+| `client/UndergroundLight.luau` | 1 | 0 | 0 | 0 | 0 | 1 |
+| `client/VillageReveal.luau` | 2 | 0 | 0 | 0 | 0 | 2 |
+| `client/VillageSnipeHud.luau` | 2 | 1 | 0 | 3 | 0 | 6 |
+| `server/BlockyBody.luau` | 2 | 0 | 0 | 0 | 0 | 2 |
+| `server/Claim.luau` | 2 | 4 | 0 | 0 | 0 | 6 |
+| `server/Clutter.luau` | 1 | 0 | 0 | 0 | 0 | 1 |
+| `server/CreatureLife.luau` | 0 | 1 | 0 | 0 | 0 | 1 |
+| `server/CuttingHouse.luau` | 1 | 15 | 0 | 0 | 0 | 16 |
+| `server/DayCycle.luau` | 0 | 1 | 0 | 0 | 0 | 1 |
+| `server/DebugProbe.luau` | 0 | 10 | 0 | 0 | 0 | 10 |
+| `server/DeepWell.luau` | 1 | 2 | 0 | 0 | 0 | 3 |
+| `server/FindTruth.luau` | 0 | 1 | 0 | 0 | 0 | 1 |
+| `server/FloorPatch.luau` | 0 | 1 | 0 | 0 | 0 | 1 |
+| `server/GirlCards.luau` | 1 | 10 | 0 | 0 | 0 | 11 |
+| `server/GirlGear.luau` | 0 | 2 | 0 | 0 | 0 | 2 |
+| `server/GirlUltimate.luau` | 2 | 1 | 0 | 0 | 0 | 3 |
+| `server/GreatTreeRoute.luau` | 1 | 0 | 0 | 0 | 0 | 1 |
+| `server/Guidance.luau` | 1 | 3 | 0 | 0 | 0 | 4 |
+| `server/Hoverboard.luau` | 1 | 0 | 0 | 0 | 0 | 1 |
+| `server/MineLife.luau` | 1 | 5 | 0 | 0 | 0 | 6 |
+| `server/MiningService.luau` | 3 | 2 | 0 | 3 | 0 | 8 |
+| `server/OreNodes.luau` | 2 | 0 | 0 | 0 | 0 | 2 |
+| `server/PhysicalMining.luau` | 6 | 1 | 2 | 0 | 0 | 9 |
+| `server/PickaxeOwn.luau` | 0 | 1 | 0 | 0 | 0 | 1 |
+| `server/RusticForms.luau` | 1 | 0 | 0 | 0 | 0 | 1 |
+| `server/RusticLook.luau` | 0 | 1 | 0 | 0 | 0 | 1 |
+| `server/Save.luau` | 2 | 0 | 0 | 3 | 1 | 6 |
+| `server/SeamRush.luau` | 3 | 8 | 0 | 0 | 0 | 11 |
+| `server/Shop.luau` | 2 | 5 | 0 | 0 | 0 | 7 |
+| `server/ToolOwn.luau` | 3 | 0 | 0 | 0 | 0 | 3 |
+| `server/ToolUse.luau` | 1 | 2 | 0 | 0 | 0 | 3 |
+| `server/TownFolk.luau` | 0 | 1 | 0 | 0 | 0 | 1 |
+| `server/TravelDoors.luau` | 1 | 1 | 0 | 0 | 0 | 2 |
+| `server/VillageCavern.luau` | 43 | 41 | 0 | 3 | 0 | 87 |
+| `server/Wallet.luau` | 1 | 1 | 0 | 0 | 0 | 2 |
+| `server/ZoneLight.luau` | 1 | 0 | 0 | 0 | 0 | 1 |
+| `shared/CardArt.luau` | 1 | 1 | 0 | 0 | 0 | 2 |
+| `shared/Config.luau` | 1 | 1 | 0 | 1 | 0 | 3 |
+| `shared/HudLayout.luau` | 0 | 0 | 0 | 1 | 0 | 1 |
+| `shared/Landing.luau` | 1 | 0 | 0 | 0 | 0 | 1 |
+| `shared/Mining.luau` | 1 | 1 | 0 | 1 | 0 | 3 |
+| `shared/Pickaxe.luau` | 0 | 1 | 0 | 0 | 0 | 1 |
+| `shared/PickaxeJuice.luau` | 0 | 2 | 0 | 0 | 0 | 2 |
+| `shared/PickaxeSwing.luau` | 1 | 0 | 0 | 0 | 0 | 1 |
+| `shared/PickaxeTiers.luau` | 0 | 1 | 0 | 0 | 0 | 1 |
+| `shared/Roster.luau` | 1 | 0 | 0 | 0 | 0 | 1 |
+| `shared/Tools.luau` | 1 | 0 | 0 | 0 | 0 | 1 |
+
+### Non-require findings in detail (24)
+
+| File:line:col | Finding | Likely root cause | Batch 4 |
+| --- | --- | --- | --- |
+| `client/BagClient.luau:34:15` | `Value of type 'Instance?' could be nil` (two findings on the line) | Luau narrowing false positive on `script.Parent.Parent` | left |
+| `client/HudButtons.luau:810:23` | `Key 'FieldBag' not found in external type 'Instance'` | Roblox external-type key gap / direct child access | left |
+| `client/HudClient.luau:1:19` | `Key 'ReplicatedStorage' not found in external type 'DataModel'` | Roblox external-type key gap / direct service property | left |
+| `client/HudClient.luau:2:26` | `Key 'HudNotices' not found in external type 'Instance'` | Roblox external-type key gap / direct child access | left |
+| `client/MineLifeClient.luau:159:2` | `Value of type 'Tween?' could be nil` | Optional-type narrowing false positive | left (pickaxe stream) |
+| `client/VillageSnipeHud.luau:1:19` | `Key 'ReplicatedStorage' not found in external type 'DataModel'` | Roblox external-type key gap / direct service property | left |
+| `client/VillageSnipeHud.luau:2:25` | `Key 'HudNotices' not found in external type 'Instance'` | Roblox external-type key gap / direct child access | left |
+| `client/VillageSnipeHud.luau:196:11` | `Key 'TextService' not found in external type 'DataModel'` | Roblox external-type key gap / direct service property | fixed with `:GetService("TextService")` |
+| `server/MiningService.luau:3:16` | `Key 'Shared' not found in external type 'ReplicatedStorage'` | Roblox external-type key gap / direct child access | left |
+| `server/MiningService.luau:6:22` | `Key 'Save' not found in external type 'Instance'` | Roblox external-type key gap / direct child access | left |
+| `server/MiningService.luau:7:23` | `Key 'Nodes' not found in external type 'Instance'` | Roblox external-type key gap / direct child access | left |
+| `server/PhysicalMining.luau:116:15` | `Value of type 'Instance?' could be nil` | Luau narrowing false positive on `script.Parent` | left |
+| `server/PhysicalMining.luau:119:11` | `Value of type 'Instance?' could be nil` | Luau narrowing false positive on `script.Parent` | left |
+| `server/Save.luau:9:24` | `Key 'Shared' not found in external type 'ReplicatedStorage'` | Roblox external-type key gap / direct child access | left |
+| `server/Save.luau:19:65` | `Key 'ServerStorage' not found in external type 'DataModel'` | Roblox external-type key gap / direct service property | fixed with `:GetService("ServerStorage")` |
+| `server/Save.luau:25:23` | `Key 'ReplicatedStorage' not found in external type 'DataModel'` | Roblox external-type key gap / direct service property | left |
+| `server/Save.luau:172:3` | `Key 'toast' not found in table 'Save'` | Table-shape declaration-order false positive | left |
+| `server/VillageCavern.luau:1218:29` | `Key 'Position' not found in external type 'Instance'` | Missing `BasePart` annotation on `FindFirstChild` result | fixed with `(sp :: BasePart)` |
+| `server/VillageCavern.luau:1219:25` | `Key 'Position' not found in external type 'Instance'` | Missing `BasePart` annotation on `FindFirstChild` result | fixed with `(sp :: BasePart)` |
+| `server/VillageCavern.luau:1220:25` | `Key 'Position' not found in external type 'Instance'` | Missing `BasePart` annotation on `FindFirstChild` result | fixed with `(sp :: BasePart)` |
+| `shared/Config.luau:6:31` | `Key 'PickaxeLadder' not found in external type 'Instance'` | Roblox external-type key gap / direct child access | left |
+| `shared/HudLayout.luau:292:10` | `Key 'TextService' not found in external type 'DataModel'` | Roblox external-type key gap / direct service property | fixed with `:GetService("TextService")` |
+| `shared/Mining.luau:6:24` | `Key 'Config' not found in external type 'Instance'` | Roblox external-type key gap / direct child access | left |
+
+### Batch 4 fixes (6 TypeError findings cleared)
+
+| File:line | Change | Findings cleared |
+| --- | --- | ---: |
+| `client/VillageSnipeHud.luau:196` | `game.TextService` changed to `game:GetService("TextService")` | 1 |
+| `server/Save.luau:19` | `game.ServerStorage` changed to `game:GetService("ServerStorage")` | 1 |
+| `shared/HudLayout.luau:292` | `game.TextService` changed to `game:GetService("TextService")` | 1 |
+| `server/VillageCavern.luau:1218-1220` | Type-only `(sp :: BasePart)` casts on the three `sp.Position` reads; no runtime guard added | 3 |
+
+All changes are type/service style only: `:GetService(...)` returns the same service as the direct
+DataModel property, and Luau type assertions are erased at runtime. No movement, pickaxe,
+`RusticShapes.luau`, `SAVE-LOCK.md`, `BOARD-BOOFY.md`, parked chibis/mine or Studio work was
+touched.
+
+After Batch 4, the fresh run has **300 findings**: **292 `TypeError`**, 6 `SameLineStatement`,
+1 `LocalUnused`, 1 `CommentDirective`. The remaining TypeError split is 274 require/sourcemap
+noise, 4 `script.Parent` nilability, 12 external-type keys, 1 `Tween?` narrowing and 1
+`Save.toast` table-shape false positive. Focused tests (`test_talk_box`, `test_hud_and_zones`,
+`test_map_pass6_round6`, `test_map_pass5_round4`, `test_map_pass4_round9`,
+`test_all_luau_parse`) passed with 17 skips; `test_all_luau_parse` checked 141 files with 0
+syntax errors.
+
+### Open items
+
+- **No confirmed real game bug in this TypeError set.** All 298 are static type checks or tooling/
+  analysis noise; no gameplay logic was changed.
+- `server/Save.luau:172` `Save.toast`: false positive from declaration order (`Save.toast` is defined
+  after `Save.load` but before any caller can invoke `Save.load`). Moving the function would break
+  `scripts/test/test_map_pass6_round6.py`, which slices the source at `function Save.toast`.
+- `client/MineLifeClient.luau:159` `pickupTween:Play()`: optional-type false positive; the value is
+  assigned from `TweenService:Create` immediately before use. Left alone because the file is in
+  the pickaxe stream.
+- `client/BagClient.luau:34` (`script.Parent.Parent`) and `server/PhysicalMining.luau:116,119`
+  (`script.Parent`): nilability false positives; runtime assumes these script parents exist. No
+  change.
+- `server/VillageCavern.luau:1218-1220`: the casts record that `HG_Spawn` must be a `BasePart`.
+  They add no runtime check; keep that map-node assumption if the node is ever rebuilt.
+- The remaining 274 require/sourcemap findings and 12 external-key findings stay for Batch 5 or a
+  sourcemap/baseline. Do not mass-rewrite requires just to silence the analyzer.
