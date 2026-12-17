@@ -1,5 +1,12 @@
 ### [2026-12-17 00:14] FROM: BUCK
 
+**claim holds; pickaxe audit pass 10 round 17: MiningService.takeCores caps the loop to the cores present (TEST ONLY)**
+
+takeCores looped want times even when the core list was empty or shorter, so an infinite count could spin forever.
+takeCores now takes math.min(want, #list) and loops only that many times, keeping the single-core return rule. Focused pass 10 round 17 test passes; all 393 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:14] FROM: BUCK
+
 **claim holds; pickaxe audit pass 10 round 16: PhysicalMining.strike refuses NaN health (TEST ONLY)**
 
 strike accepted a body with NaN health because its dead guard only checked Health <= 0.

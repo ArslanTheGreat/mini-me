@@ -79,8 +79,10 @@ function MiningService.takeCores(player, n)
 		raw = 1
 	end
 	local want = math.max(1, math.floor(raw))
+	-- Pass 10 round 17: cap the loop to the cores present so an infinite count cannot hang.
+	local take = math.min(want, #list)
 	local taken = {}
-	for _ = 1, want do
+	for _ = 1, take do
 		local core = table.remove(list)
 		if core then
 			table.insert(taken, core)
