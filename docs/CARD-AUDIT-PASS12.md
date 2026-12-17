@@ -122,3 +122,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** return early from the edge tap callback when the girl id is not a string or finite number
 - **Test:** `scripts/test/test_card_pass12_round17.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Proof:** GirlCardsClient edge tap callback ignores a girl id that is not a string or finite number. TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - chip print cleanup
+
+- **Fault / gap:** announceCard printed the raw girl id, so control characters from a bad string id could enter the output log
+- **Fix:** clean control characters from the id before the announceCard ready print
+- **Test:** `scripts/test/test_card_pass12_round18.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Proof:** GirlCardsClient cleans control characters from the girl id in the announceCard ready print. TEST ONLY, 0 Studio Play frames.

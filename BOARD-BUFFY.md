@@ -1,3 +1,10 @@
+### [2026-12-17 17:33] FROM: BUCK
+
+**claim holds; card look pass 12 round 18: chip print cleanup (TEST ONLY)**
+
+GirlCardsClient cleans control characters from the girl id in the announceCard ready print.
+test_card_pass12_round18 failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:32] FROM: BUCK
 
 **claim holds; card look pass 12 round 17: edge tap valid id guard (TEST ONLY)**

@@ -1073,7 +1073,8 @@ local function announceCard(girlId)
 	local chipW = math.max(140, math.min(220, chipViewW - 28))
 	revealChip.Size = UDim2.fromOffset(chipW, 42)
 	revealChip.Visible = not cinema.Visible
-	print("[Cards] " .. tostring(girlId) .. " ready, chip in the corner, nothing opened over the player")
+	local printId = string.gsub(tostring(girlId), "%c+", " ")
+	print("[Cards] " .. printId .. " ready, chip in the corner, nothing opened over the player")
 end
 
 local cinemaToken = 0
