@@ -108,3 +108,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a quiet neutral stone Back drop base line inside the back drop at 0.5, 0.94
 - **Test:** `scripts/test/test_card_pass11_round15.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
 - **Proof:** GirlCompanions adds a neutral Back drop base line inside the back drop before the card back. TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - grid tap valid id guard
+
+- **Fault / gap:** a met grid card with a nil, NaN or infinite id still attached a tap button and sent that bad id to the party call
+- **Fix:** attach the grid tap button only when girl.met and the girl id is a non-nil finite string or number
+- **Test:** `scripts/test/test_card_pass11_round16.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient guards the grid tap button against nil, NaN and infinite ids. TEST ONLY, 0 Studio Play frames.

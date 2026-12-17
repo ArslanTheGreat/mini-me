@@ -878,7 +878,7 @@ function drawPageNow()
 				inner.BackgroundTransparency = 1
 				inner.Parent = slot
 				CardArt.draw(inner, CardArt.byId[girl.id] or girl, { met = girl.met, bond = CardArt.bondFraction(girl.bond) })
-				if girl.met then
+				if girl.met and girl.id ~= nil and not (type(girl.id) == "number" and (girl.id ~= girl.id or girl.id == math.huge or girl.id == -math.huge)) then
 					local button = Instance.new("TextButton")
 					button.Size = UDim2.fromScale(1, 1)
 					button.BackgroundTransparency = 1
