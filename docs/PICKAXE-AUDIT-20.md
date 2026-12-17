@@ -77,6 +77,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 3 round 03** - Ignore late Impact events after death or respawn. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass3_round03.py`. Proof: `captures/pickaxe-audit-pass3/round-03/`.
+
 - **Pass 3 round 02** - Dedupe the second Impact event on a break hit. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass3_round02.py`. Proof: `captures/pickaxe-audit-pass3/round-02/`.
 
 - **Pass 3 round 01** - Gate juice hit shake behind the opt-in /shake attribute. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass3_round01.py`. Proof: `captures/pickaxe-audit-pass3/round-01/`.

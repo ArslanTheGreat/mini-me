@@ -594,6 +594,11 @@ local function onImpact(at, _tier, hitColour, breaking)
 	if not CONFIG.enabled then
 		return
 	end
+	local character = state.character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not character or player.Character ~= character or not humanoid or humanoid.Health <= 0 then
+		return
+	end
 	local now = os.clock()
 	local duplicate = lastImpactAt == at and lastImpactTier == _tier and lastImpactColour == hitColour
 		and lastImpactClock ~= nil and (now - lastImpactClock) < 0.05
@@ -659,6 +664,7 @@ local function watchCharacter(character)
 	if humanoid then
 		keep(humanoid.Died:Connect(function()
 			releaseTool()
+			state.character = nil
 			disconnectAll()
 			clearLook()
 			print("[Juice] died: every connection closed, hit juice cleared")

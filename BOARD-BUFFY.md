@@ -801,6 +801,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 3 round 3: Ignore late Impact events after death or respawn — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/round-03/`; test `scripts/test/test_pickaxe_pass3_round03.py`.
 - Pass 3 round 2: Dedupe the second Impact event on a break hit — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/round-02/`; test `scripts/test/test_pickaxe_pass3_round02.py`.
 - Pass 3 round 1: Gate juice hit shake behind the opt-in /shake attribute — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/round-01/`; test `scripts/test/test_pickaxe_pass3_round01.py`.
 - Pass 2 final check: 20 rounds complete, ledger rows added with real hashes, ledger/queue/day/truth/diff checks pass; full suite 1893 tests: 1892 pass, 5 skipped, only pre-existing named-red every-push-posts remains (5 older non-pickaxe commits); pass 2 proof written — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass2/final-check/`; all 40 rounds done.
