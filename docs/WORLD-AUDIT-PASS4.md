@@ -167,7 +167,7 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
   daily reset save, finite dust/pulls and finite pick guard); glare cuts (`RusticLook` brazier and
   hanging lantern brightness/flicker 1.15, `DeepWell` sign light 1.15, `VillageCavern` crest light
   1.15).
-- **Full suite on merged main:** On `cd44905b` at 4321 tests ran in 64.687s with FAILED
+- **Full suite on merged main:** On `c885a8d9` at 4326 tests ran in 63.974s with FAILED
   (errors=3, skipped=1838). The only remaining errors are outside-lane on remote main:
   `test_map_pass3_round5.MapPass3Round5` (three card-page tests) stops in setUp because the
   floating-card lane's `GirlCardsClient.luau` no longer holds the old `layoutFilters()\n\ntask.spawn`

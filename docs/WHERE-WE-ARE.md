@@ -1,6 +1,6 @@
 ## Update 2026-12-17 15:06 Central - world audit pass 4 close-out (TEST ONLY)
 
-- World pass 4 close-out: 20 of 20 rounds fixed and pushed (R1 `07afbcea` through R20 `cd44905b`), proof and ledger rows filled, 4321 tests with 3 outside-lane card-page errors and 1838 skipped, stale DeepWellClient pin updated, Studio Play checklist owed on TahaLaptop, 0 Play frames.
+- World pass 4 close-out: 20 of 20 rounds fixed and pushed (R1 `07afbcea` through R20 `cd44905b`), proof and ledger rows filled, 4326 tests with 3 outside-lane card-page errors and 1838 skipped, stale DeepWellClient pin updated, Studio Play checklist owed on TahaLaptop, 0 Play frames.
 
 ## Update 2026-12-17 15:01 Central - world audit pass 4 round 20 (TEST ONLY)
 
