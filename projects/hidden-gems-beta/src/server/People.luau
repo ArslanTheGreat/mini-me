@@ -31,8 +31,8 @@ local function finite(value: any): boolean
 end
 
 local function safeWalkSpeed(speed: any): number
-	if finite(speed) and speed > 0 and speed <= 24 then
-		return speed
+	if finite(speed) and speed > 0 then
+		return math.min(speed, 24)
 	end
 	return 5
 end

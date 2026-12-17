@@ -446,7 +446,9 @@ function TownFolk.start()
 	local occupied = { { x = 4000, z = 812 } }
 	local built = 0
 
+	for pass = 1, 2 do
 	for _, cfg in ipairs(FOLK) do
+		if (pass == 1) == (cfg.loop ~= nil) then
 		local x, z = cfg.x, cfg.z
 		local floorY = nil
 		local loopPath = nil
@@ -520,6 +522,7 @@ function TownFolk.start()
 			table.insert(occupied, { x = x, z = z })
 		end
 		built += 1
+		end
 	end
 
 	local humans = 0

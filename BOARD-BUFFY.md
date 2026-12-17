@@ -4,6 +4,34 @@
 
 Both generated Find lip parts and the Seam ledge now set CanTouch=false in BETA and map FindGround. Focused test fails first then passes; TEST ONLY, 0 Play frames; no save or publish.
 
+### [2026-12-17 17:13] FROM: BUCK
+
+**claim holds; NPC pass 7 v794 round 20: TalkBox server-ended talk skips the extra closed handshake (TEST ONLY)**
+
+When the server ended a conversation by sending no lines, TalkBox.say called TalkBox.hide, which sent a closed remote back even though the server already knew. Fix: a quietClose flag suppresses that redundant closed while manual closes and other exits still notify the server.
+test_npc_pass7_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:13] FROM: BUCK
+
+**claim holds; NPC pass 7 v794 round 19: walker speed above the limit clamps to 24 (TEST ONLY)**
+
+safeWalkSpeed dropped a speed above 24 all the way to 5, so a faster walker config became slower than a normal one. Fix: clamp any positive finite speed above 24 down to 24, keeping the default 5 for zero, negative and non-finite values.
+test_npc_pass7_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:13] FROM: BUCK
+
+**claim holds; NPC pass 7 v794 round 18: TownFolk reserves walker loops before stander fallback spots (TEST ONLY)**
+
+TownFolk built people in FOLK order, so standers ran findSpot before walker loops reserved their points and a fallback spot could land on a path. Fix: build in two passes, walkers first, then standers, with the same loop reserved before any stander fallback.
+test_npc_pass7_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:13] FROM: BUCK
+
+**claim holds; NPC pass 7 v794 round 17: TalkBox long speaker name is shortened cleanly (TEST ONLY)**
+
+TalkBox used the line shortener for the speaker name, so a name up to 46 letters stayed long and a clipped name could end in a full stop. Fix: shortName limits the speaker label to 18 letters plus three dots.
+test_npc_pass7_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:12] FROM: BUCK
 
 **claim holds; world pass 7 round 1: BETA VillageCavern starts MoodLight after RusticLook (TEST ONLY)**
