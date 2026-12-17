@@ -115,3 +115,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** reopen detail on refresh only when detailGirlId is a string or finite number
 - **Test:** `scripts/test/test_card_pass12_round16.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Proof:** GirlCardsClient refreshAllNow checks detailGirlId is a string or finite number before reopening detail. TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - edge tap valid id guard
+
+- **Fault / gap:** an edge card with a bad table or non-finite id could clone the party list and call SetParty with that bad id
+- **Fix:** return early from the edge tap callback when the girl id is not a string or finite number
+- **Test:** `scripts/test/test_card_pass12_round17.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Proof:** GirlCardsClient edge tap callback ignores a girl id that is not a string or finite number. TEST ONLY, 0 Studio Play frames.

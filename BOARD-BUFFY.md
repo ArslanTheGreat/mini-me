@@ -1,3 +1,10 @@
+### [2026-12-17 17:32] FROM: BUCK
+
+**claim holds; card look pass 12 round 17: edge tap valid id guard (TEST ONLY)**
+
+GirlCardsClient edge tap callback ignores a girl id that is not a string or finite number.
+test_card_pass12_round17 failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:31] FROM: BUCK
 
 **claim holds; card look pass 12 round 16: detail refresh valid id (TEST ONLY)**

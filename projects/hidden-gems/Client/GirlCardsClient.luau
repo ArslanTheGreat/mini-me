@@ -192,6 +192,9 @@ local function drawEdge()
 		button.AutoButtonColor = false
 		button.Parent = slot
 		button.Activated:Connect(function()
+			if not (type(girl.id) == "string" or (type(girl.id) == "number" and girl.id == girl.id and girl.id ~= math.huge and girl.id ~= -math.huge)) then
+				return
+			end
 			local list = table.clone(type(state.party) == "table" and state.party or {})
 			local mine = table.find(list, girl.id)
 			if mine then
