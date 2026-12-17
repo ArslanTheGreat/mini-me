@@ -936,6 +936,12 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	if not hasPickaxe then
 		return refuse(player, "a bare hand cannot cut a seam; hold a pickaxe")
 	end
+	-- Pass 4 round 1: a dead body cannot cut a seam.
+	local body = player.Character
+	local bodyHum = body and body:FindFirstChildOfClass("Humanoid")
+	if bodyHum and type(bodyHum.Health) == "number" and bodyHum.Health <= 0 then
+		return refuse(player, "a dead hand cannot cut a seam")
+	end
 	local tool, pick = toolOf(player)
 	local now = os.clock()
 	local since = now - (lastSwing[player] or 0)

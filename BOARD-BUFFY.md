@@ -1035,6 +1035,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 4 round 1: Refuse a dead Humanoid in PhysicalMining.strike — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass4/round-01/`; test `scripts/test/test_pickaxe_pass4_round01.py`.
 - Pass 3 final check: 20 rounds complete, 20 ledger rows added with real hashes, 20 pass 3 tests plus ledger/queue/day/truth/diff checks pass — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/final-check/`; pass 3 closed on the repo side, real Play frames owed on Master's PC.
 - Pass 3 round 20: Make ToolUse.start idempotent — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/round-20/`; test `scripts/test/test_pickaxe_pass3_round20.py`.
 - Pass 3 round 19: Parent server hit and break sounds to a seam BasePart — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass3/round-19/`; test `scripts/test/test_pickaxe_pass3_round19.py`.
