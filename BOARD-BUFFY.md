@@ -1,5 +1,12 @@
 ### [2026-12-17 16:41] FROM: BUCK
 
+**claim holds; card pass 10 round 06: hide filters on overlap (TEST ONLY)**
+
+GirlCardsClient layoutFilters hides the filter bar only when the scroll starts above the bar bottom.
+test_card_pass10_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:41] FROM: BUCK
+
 **claim holds; card pass 10 round 05: description foot (TEST ONLY)**
 
 CardArt Description foot line sits inside the description box below the top line and above the sentence.
