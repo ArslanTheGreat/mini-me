@@ -199,10 +199,19 @@ function NpcTalk.start()
 	for _, model in ipairs(workspace:GetDescendants()) do
 		if isPerson(model) then
 			model:SetAttribute("HG_TalkDressed", true)
-			local prompt = model:FindFirstChild("HG_TalkPrompt")
-			if prompt and not prompt:IsA("ProximityPrompt") then
-				prompt:Destroy()
-				prompt = nil
+			local prompt = nil
+			local children = {}
+			for _, child in ipairs(model:GetChildren()) do
+				table.insert(children, child)
+			end
+			for _, child in ipairs(children) do
+				if child.Name == "HG_TalkPrompt" then
+					if prompt == nil and child:IsA("ProximityPrompt") then
+						prompt = child
+					else
+						child:Destroy()
+					end
+				end
 			end
 			if not prompt then
 				prompt = Instance.new("ProximityPrompt")
@@ -237,7 +246,7 @@ function NpcTalk.start()
 				end
 				local previous = last[player]
 				local now = os.clock()
-				if previous and previous.who == model.Name and now - previous.at < NpcTalk.SECOND_PRESS then
+				if previous and previous.who == model and now - previous.at < NpcTalk.SECOND_PRESS then
 					last[player] = nil
 					remote:FireClient(player, displayName, {})
 					model:SetAttribute("HG_TalkClosed", (model:GetAttribute("HG_TalkClosed") or 0) + 1)
@@ -245,7 +254,7 @@ function NpcTalk.start()
 					workspace:SetAttribute("HG_TalkClosed", closed)
 					return
 				end
-				last[player] = { who = model.Name, at = now }
+				last[player] = { who = model, at = now }
 				local lines = NpcTalk.linesFor(model.Name, model)
 				said.Value = table.concat(lines, " / ")
 				model:SetAttribute("HG_TalkCount", (model:GetAttribute("HG_TalkCount") or 0) + 1)

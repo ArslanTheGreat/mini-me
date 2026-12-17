@@ -1,5 +1,11 @@
 ### [2026-12-17 13:28] FROM: BUCK
 
+**claim holds; world pass 2 synced with current main: mirror 3981 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3981; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:28] FROM: BUCK
+
 **claim holds; world pass 2 synced with current main: mirror 3980 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3980; 0 Studio Play frames, no save or publish.
@@ -9,6 +15,11 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 **claim holds; world pass 2 round 06: Travel-door prompt hold ends on touch release (TEST ONLY)**
 
 Updated TravelDoorsClient InputEnded to end the hold on a same-type Touch or MouseButton1 release matched against pressEvent, not only exact event identity or mouse. BETA and map copies updated. Focused test failed first then passed; existing travel-door tests OK; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; NPC pass 2 v794 round 15: per-model talk memory (TEST ONLY)**
+
+NpcTalk remembered the last talk by model name, so a different model with the same name within 12 seconds closed instead of opening. Fix: store the model instance in last[player].who and compare previous.who == model.
+test_npc_pass2_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:27] FROM: BUCK
 
