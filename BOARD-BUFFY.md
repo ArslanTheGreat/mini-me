@@ -1,5 +1,12 @@
 ### [2026-12-17 02:45] FROM: BUCK
 
+**claim holds; movement audit pass 20 round 09: MoveFeel rejects non-finite shoulder base C0 (TEST ONLY)**
+
+Fault: MoveFeel captured armState.baseLeft and baseRight from the live R6 shoulder C0 without checking finiteness. A NaN or infinite base C0 then poisoned every arm C0 write on both shoulders and the published arm attributes. Fix: Added finiteCFrame and cleared baseLeft/baseRight when either captured shoulder C0 is not finite, so the existing guard returns before any joint write. Only C0 is read and written, never Right Shoulder.Transform; map copy synced.
+Focused pass 20 round test failed first then passed; map copy synced; TEST ONLY, no Studio Play, no save or publish; SAVE-LOCK.md untouched.
+
+### [2026-12-17 02:45] FROM: BUCK
+
 **claim holds; movement audit pass 20 round 08: writeParkour validates mode, stance and phase (TEST ONLY)**
 
 Fault: writeParkour trusted plan.stance, plan.mode and plan.climbPhase. An invalid or non-string stance was published as-is to HG_Stance, an invalid mode was published to HG_ParkourMode while every state flag read false, and an invalid climb phase could mislabel the climb HUD. Fix: writeParkour now accepts only Parkour.MODES with a ground fallback, maps unknown stances to stand, accepts only climb/mantle/none phases, and uses the sanitized mode for every parkour state flag and HG_ParkourMode; map copy synced.

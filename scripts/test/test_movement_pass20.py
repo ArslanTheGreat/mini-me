@@ -256,6 +256,24 @@ class MovementPass20Test(unittest.TestCase):
         self.assertEqual("ground", clean_mode(None))
         self.same_map_copy(MOVES, MAP_MOVES)
 
+    def test_round09_movefeel_shoulder_base_finite(self) -> None:
+        f = self.feel
+        self.assertEqual(1, f.count("local function finiteCFrame(cf)"))
+        self.assertLess(f.index("local function finiteCFrame(cf)"), f.index("local function armFrame(dt)"))
+        block = f[f.index("local function armFrame(dt)"):f.index("RunService:BindToRenderStep")]
+        self.assertIn("armState.baseLeft = if left then left.C0 else nil", block)
+        self.assertIn("if armState.baseLeft and not finiteCFrame(armState.baseLeft) then armState.baseLeft = nil end", block)
+        self.assertIn("if armState.baseRight and not finiteCFrame(armState.baseRight) then armState.baseRight = nil end", block)
+        self.assertLess(block.index("armState.baseLeft = if left then left.C0 else nil"), block.index("if armState.baseLeft and not finiteCFrame(armState.baseLeft) then armState.baseLeft = nil end"))
+        self.assertLess(block.index("if armState.baseRight and not finiteCFrame(armState.baseRight) then armState.baseRight = nil end"), block.index("if not armState.left or not armState.right or not armState.baseLeft or not armState.baseRight then"))
+        def finite(v):
+            return isinstance(v, (int, float)) and v == v and abs(v) != math.inf
+        self.assertFalse(finite(float("nan")))
+        self.assertFalse(finite(math.inf))
+        self.assertTrue(finite(1.0))
+        self.same_map_copy(FEEL, MAP_FEEL)
+        self.baseline_ok()
+
 
 if __name__ == "__main__":
     unittest.main()

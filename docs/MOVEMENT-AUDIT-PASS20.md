@@ -61,3 +61,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 08 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** request invalid stance/mode/phase; HG_Stance is stand, HG_ParkourMode is a valid Parkour mode and exactly the matching state flag is true.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 09 - MoveFeel refuses a non-finite shoulder base C0 before writing arms (fix)
+**Roasted:** MoveFeel captured armState.baseLeft and baseRight from the live R6 shoulder C0 without checking finiteness. A NaN or infinite base C0 then poisoned every arm C0 write on both shoulders and the published arm attributes.
+**Fixed:** Added finiteCFrame and cleared baseLeft/baseRight when either captured shoulder C0 is not finite, so the existing guard returns before any joint write. Only C0 is read and written, never Right Shoulder.Transform; map copy synced.
+**Verified:** TEST ONLY. Round 09 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** sprint R6 arms: both shoulder C0 animate and restore to rest; Right Shoulder.Transform is never written.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
