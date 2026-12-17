@@ -24,3 +24,10 @@
 - Fix: Add TURN_EXIT 0.018 and TURN_EXIT_BLEND 0.10, detect the turn dropping below 0.1 from above 0.25 into decaying st.turnExit with last turn sign, add counter-sway to side, expose turnExit in the pose and HG_PickCarryTurnExit, and reset the fields in attach.
 - Test: `scripts/test/test_pickaxe_feel_pass6_round03.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 04: Strafe stop settle
+
+- Fault: Stopping a strafe let the side sway end without a settle beat.
+- Fix: Add STRAFE_STOP 0.015 and STRAFE_STOP_BLEND 0.11, detect strafe magnitude dropping below 0.1 from above 0.2 into decaying st.strafeSettle, add the settle sway with the last strafe sign, expose strafeSettle in the pose and HG_PickCarryStrafeSettle, and reset the fields in attach.
+- Test: `scripts/test/test_pickaxe_feel_pass6_round04.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

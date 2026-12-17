@@ -12495,5 +12495,5 @@ Pickaxe feel pass 5 round 20/20: Pass 5 close-out. Set FEEL_PASS 5 in PickaxeCar
 <!-- pickaxe-feel-pass5:end -->
 
 <!-- pickaxe-feel-pass6:start -->
-Pickaxe feel pass 6 round 03/20: Turn exit counter-sway. Add TURN_EXIT 0.018 and TURN_EXIT_BLEND 0.10, detect the turn dropping below 0.1 from above 0.25 into decaying st.turnExit with last turn sign, add counter-sway to side, expose turnExit in the pose and HG_PickCarryTurnExit, and reset the fields in attach. Focused test test_pickaxe_feel_pass6_round03.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 6 round 04/20: Strafe stop settle. Add STRAFE_STOP 0.015 and STRAFE_STOP_BLEND 0.11, detect strafe magnitude dropping below 0.1 from above 0.2 into decaying st.strafeSettle, add the settle sway with the last strafe sign, expose strafeSettle in the pose and HG_PickCarryStrafeSettle, and reset the fields in attach. Focused test test_pickaxe_feel_pass6_round04.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass6:end -->
