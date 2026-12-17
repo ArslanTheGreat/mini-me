@@ -1,0 +1,43 @@
+name: tmp-gemkin-docs-fix
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-gemkin-docs-fix.yml
+permissions:
+  contents: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply gemkin docs and push
+        run: |
+          cat > /tmp/extract_docs.py <<'EX'
+          from pathlib import Path
+          lines = Path('.github/workflows/tmp-gemkin-docs.yml').read_text(encoding='utf-8').splitlines()
+          start = next(i for i, l in enumerate(lines) if 'cat > /tmp/apply_gemkin_docs.py' in l)
+          end = next(i for i, l in enumerate(lines[start+1:], start+1) if l.strip() == 'PY')
+          body = [l[10:] if l.startswith('          ') else l for l in lines[start+1:end]]
+          src = '\n'.join(body)
+          src = src.replace('Oracles and guidebook', 'Origins and guidebook')
+          Path('/tmp/apply_gemkin_docs.py').write_text(src, encoding='utf-8')
+          print('extracted', len(src))
+          EX
+          python3 /tmp/extract_docs.py
+          git config user.name "Buffy"
+          git config user.email "buffy@freebuff.local"
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin main -q
+            git reset --hard origin/main -q
+            python3 /tmp/apply_gemkin_docs.py
+            git rm -q --ignore-unmatch .github/workflows/tmp-gemkin-docs.yml .github/workflows/tmp-gemkin-docs-fix.yml
+            git add BOARD-BUFFY.md docs/GEMKINS.md docs/GEMKIN-ORIGINS.md docs/GIRLS-LIVE-AUDIT.md docs/ultimate.md
+            if git diff --cached --quiet; then echo "no staged change"; exit 0; fi
+            git commit -q -m "docs: update gemkin roster and mechanics info (GEMKINS, GEMKIN-ORIGINS, live audit, ultimates)"
+            if git push; then echo "pushed $(git rev-parse HEAD)"; exit 0; fi
+            sleep 3
+          done
+          echo "push failed after retries"
+          exit 1
