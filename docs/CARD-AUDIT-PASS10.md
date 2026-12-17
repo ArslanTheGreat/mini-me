@@ -115,3 +115,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a 1 px neutral stone Rarity start line at 6, 92 inside the left end of the rarity strip
 - **Test:** `scripts/test/test_card_pass10_round16.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** CardArt adds a Rarity start line at the left end of the rarity strip. TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - chip control cleanup
+
+- **Fault / gap:** the reveal chip could keep control characters from a bad string id in its final text
+- **Fix:** after the safe id fallback, replace any control characters left in the reveal chip text by spaces
+- **Test:** `scripts/test/test_card_pass10_round17.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** GirlCardsClient announceCard cleans control characters from the final chip text. TEST ONLY, 0 Studio Play frames.

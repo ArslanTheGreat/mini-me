@@ -690,6 +690,9 @@ local function announceCard(girlId)
 		end
 		revealChip.Text = "New card: " .. chipId .. "  -  tap"
 	end
+	if string.find(revealChip.Text, "%c") then
+		revealChip.Text = string.gsub(revealChip.Text, "%c+", " ")
+	end
 	local chipViewW = (workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize.X) or 320
 	if chipViewW ~= chipViewW or chipViewW < 1 then
 		chipViewW = 320

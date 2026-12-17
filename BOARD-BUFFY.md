@@ -1,3 +1,10 @@
+### [2026-12-17 16:46] FROM: BUCK
+
+**claim holds; card pass 10 round 17: chip control cleanup (TEST ONLY)**
+
+GirlCardsClient announceCard cleans control characters from the final chip text.
+test_card_pass10_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 16:45] FROM: BUCK
 
 **claim holds; card pass 10 round 16: rarity start cap (TEST ONLY)**
