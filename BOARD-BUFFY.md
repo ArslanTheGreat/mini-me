@@ -1,3 +1,10 @@
+### [2026-12-17 14:04] FROM: BUCK
+
+**claim holds; card pass 4 round 18: bad art id guard (TEST ONLY)**
+
+CardArt.artId rejects nil, NaN, infinity and odd id types before indexing the art table.
+test_card_pass4_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:03] FROM: BUCK
 
 **claim holds; card pass 4 round 17: level cap 999 (TEST ONLY)**

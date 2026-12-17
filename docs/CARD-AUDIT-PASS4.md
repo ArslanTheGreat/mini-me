@@ -131,4 +131,11 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round17.py` failed first, then passed; pass 1 round 18 and pass 3 round 18 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 18 - bad art id guard
+
+- **Fault / gap:** `CardArt.ART[g.id]` indexed the art table with `nil` or a NaN key, which errors in Luau, and accepted non-string/non-number ids.
+- **Fix:** inside `CardArt.artId`, read `local id = g.id`, reject `nil`, reject number NaN, infinity and negative infinity, and reject any type other than string or number, returning 0. The pinned `return cleanArtId(CardArt.ART[g.id])` and `cleanArtId` stay.
+- **Test:** `scripts/test/test_card_pass4_round18.py` failed first, then passed; pass 1 round 19 and pass 3 round 18 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -74,6 +74,16 @@ function CardArt.artId(g)
 	if type(g) ~= "table" then
 		return 0
 	end
+	local id = g.id
+	if id == nil then
+		return 0
+	end
+	if type(id) == "number" and (id ~= id or id == math.huge or id == -math.huge) then
+		return 0
+	end
+	if type(id) ~= "string" and type(id) ~= "number" then
+		return 0
+	end
 	return cleanArtId(CardArt.ART[g.id])
 end
 
