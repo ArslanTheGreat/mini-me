@@ -1,0 +1,33 @@
+name: tmp-hl-r12-board
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tmp-hl-r12-board.yml']
+permissions:
+  contents: write
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Post board entry and remove helper
+        run: |
+          git config user.name "Buffy"
+          git config user.email "buffy@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            curl -fsSL --connect-timeout 10 --max-time 30 https://dpaste.com/BTNENJANL.txt -o /tmp/raw
+            tr -d '\r' < /tmp/raw > /tmp/entry
+            { printf '\xef\xbb\xbf'; cat /tmp/entry; printf '\n'; tail -c +4 BOARD-BOOFY.md; } > /tmp/board
+            cp /tmp/board BOARD-BOOFY.md
+            git add BOARD-BOOFY.md
+            git rm -q --ignore-unmatch .github/workflows/tmp-hl-r12-board.yml
+            git commit -q -m "Post Hollow Lanterns round 12 board entry; remove temp helper"
+            git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
