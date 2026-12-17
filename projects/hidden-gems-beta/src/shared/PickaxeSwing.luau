@@ -258,6 +258,11 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		print("[Swing] no living Humanoid: no swing")
 		return 0
 	end
+	-- Pass 6 round 4: a seated or ragdolled body cannot swing the pickaxe.
+	if hum.Sit == true or hum.PlatformStand == true then
+		print("[Swing] seated or ragdolled: no swing")
+		return 0
+	end
 	local shoulder = r6JointOf(character, PickaxeClip.R6_SHOULDER)
 	if not shoulder then
 		print("[Swing] no Right Shoulder on this rig: no swing")

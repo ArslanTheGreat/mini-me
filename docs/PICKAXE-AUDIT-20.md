@@ -146,6 +146,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 6 round 04** - PickaxeSwing.playR6 refuses a seated or ragdolled Humanoid. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass6_round04.py`. Proof: `captures/pickaxe-audit-pass6/round-04/`.
+
 - **Pass 6 round 03** - PhysicalMining.strike refuses a seated or ragdolled Humanoid. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass6_round03.py`. Proof: `captures/pickaxe-audit-pass6/round-03/`.
 
 - **Pass 6 round 02** - MineLife Swing listener refuses a seated or ragdolled Humanoid. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass6_round02.py`. Proof: `captures/pickaxe-audit-pass6/round-02/`.

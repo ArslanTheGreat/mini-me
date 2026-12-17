@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 6 ROUND 04
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass6_round04.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round04  # before fix
+F
+======================================================================
+FAIL: test_play_r6_refuses_seated_or_ragdolled (scripts.test.test_pickaxe_pass6_round04.PickaxePass6Round04Test.test_play_r6_refuses_seated_or_ragdolled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass6_round04.py", line 18, in test_play_r6_refuses_seated_or_ragdolled
+    self.assertIn("if hum.Sit == true or hum.PlatformStand == true then", play)
+AssertionError: 'if hum.Sit == true or hum.PlatformStand == true then' not found in 'function PickaxeSwing.playR6(character, kind, onImpact)\n\t\n\tlocal tool = toolOf(character)\n\tif not tool then\n\t\tprint("[Swing] no pickaxe in hand: swing refused")\n\t\treturn 0\n\tend\n\tlocal hum = character:FindFirstChildOfClass("Humanoid")\n\tif not hum or hum.Health <= 0 then\n\t\tprint("[Swing] no living Humanoid: no swing")\n\t\treturn 0\n\tend\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round04  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
