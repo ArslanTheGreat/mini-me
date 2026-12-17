@@ -1,3 +1,10 @@
+### [2026-12-17 14:07] FROM: BUCK
+
+**claim holds; card pass 4 round 20: clean ability text and pass 4 guard (TEST ONLY)**
+
+CardArt.abilityParts uses a string-only ability with control cleanup before the colon split; pass 4 guard test added.
+test_card_pass4_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:04] FROM: BUCK
 
 **claim holds; card pass 4 round 19: whitespace name floor (TEST ONLY)**

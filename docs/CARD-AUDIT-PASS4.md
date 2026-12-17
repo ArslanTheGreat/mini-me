@@ -145,4 +145,9 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round19.py` failed first, then passed; pass 1 round 18 and pass 3 round 18 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
-<!-- NEXT-ROUND -->
+## Round 20 - clean ability text and pass 4 guard
+
+- **Fault / gap:** `abilityParts` used `tostring(g.ability or "")`, so a non-string ability became `table: 0x...` text and control characters passed into the ability line. The lane had no single guard over its static rules.
+- **Fix:** `abilityParts` now takes only a string ability (else empty), turns control runs into spaces, then splits on the first colon as before. Added `scripts/test/test_card_pass4_round20.py`, which checks the clean ability text plus BETA/map parity for CardArt, GirlCardsClient and GirlCompanions, no lowercase banned words, no tweens, no `UITextSizeConstraint`, BuilderSans fonts only, one `TextScaled = true` in CardArt, all eight pass 4 static element names, and all 20 pass 4 round tests present.
+- **Test:** `scripts/test/test_card_pass4_round20.py` failed first, then passed; pass 1 round 8 and pass 2 round 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
