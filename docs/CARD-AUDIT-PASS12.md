@@ -24,3 +24,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a 1 px dark Text box base line inside the card text box at 6, 133
 - **Test:** `scripts/test/test_card_pass12_round03.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Proof:** CardArt adds a Text box base line inside the card text box under the stat row. TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - page title start cap
+
+- **Fault / gap:** the tap page title bar had a top highlight and base but no left start cap to match the stone rule
+- **Fix:** add a 1 px neutral stone Page title start cap at the left edge of the tap page title bar
+- **Test:** `scripts/test/test_card_pass12_round04.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Proof:** CardArt adds a Page title start cap at the left of the tap page title bar. TEST ONLY, 0 Studio Play frames.

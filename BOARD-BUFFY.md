@@ -1,5 +1,12 @@
 ### [2026-12-17 17:29] FROM: BUCK
 
+**claim holds; card look pass 12 round 04: page title start cap (TEST ONLY)**
+
+CardArt adds a Page title start cap at the left of the tap page title bar.
+test_card_pass12_round04 failed first then passed; focused card suite OK (skipped=34); count mirror 2 OK; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:29] FROM: BUCK
+
 **claim holds; card look pass 12 round 03: text box base line (TEST ONLY)**
 
 CardArt adds a Text box base line inside the card text box under the stat row.
