@@ -1,5 +1,12 @@
 ### [2026-12-17 00:24] FROM: BUCK
 
+**claim holds; pickaxe audit pass 2 round 2 record: proof ledger row and count mirror 1980**
+
+Added pickaxe clip 8860 round 3 proof ledger row for fbddf08a as TEST ONLY; pass 332 stays TEST ONLY with R6-ACCEPTANCE rows 7 and 10 OPEN.
+Synced README and progress feed to 1980 tests; full suite ran 1980 tests with 3 failures (2 count mirror fixed here, 1 BOARD-BOOFY silent) and 198 skips.
+
+### [2026-12-17 00:24] FROM: BUCK
+
 **claim holds; pickaxe audit pass 2 round 2: clip 8860 elbow, wrist and torso twist on the R6 route (TEST ONLY)**
 
 PickaxeClip R6 route now carries clip 8860 elbow -45, wrist +10 and torso twist +30; RootJoint applies the twist as yaw beside capped pitch 8.
