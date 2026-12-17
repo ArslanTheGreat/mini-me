@@ -989,14 +989,14 @@ local function tick()
 	for _, player in ipairs(Players:GetPlayers()) do
 		local s = record(player)
 		local dust = player:GetAttribute(DUST_ATTR)
-		if type(dust) == "number" then
+		if type(dust) == "number" and dust == dust and dust ~= math.huge and dust ~= -math.huge then
 			if dust > s.lastDust then
 				s.earned += dust - s.lastDust
 			end
 			s.lastDust = dust
 		end
 		local pulls = player:GetAttribute(PULL_ATTR)
-		if type(pulls) == "number" then
+		if type(pulls) == "number" and pulls == pulls and pulls ~= math.huge and pulls ~= -math.huge then
 			s.pulls = pulls
 		end
 					local pick = player:GetAttribute("BETA_Pick")
