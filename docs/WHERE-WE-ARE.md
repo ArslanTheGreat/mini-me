@@ -1,3 +1,7 @@
+## Update 2026-12-17 13:49 Central (Thursday) - pickaxe feel pass 3 round 05 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 05 (TEST ONLY): strafe steps add side sway and bob; focused test OK; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:48 Central (Thursday) - pickaxe feel pass 3 round 04 (TEST ONLY)
 
 - Pickaxe feel pass 3 round 04 (TEST ONLY): sharp pivot dips the carry; focused test OK; 0 Studio Play frames.

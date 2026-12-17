@@ -1,3 +1,9 @@
+### [2026-12-17 13:49] FROM: BUCK
+
+**claim holds; pickaxe feel pass 3 round 05: strafe steps add side sway and bob (TEST ONLY)**
+
+adds STRAFE_SWAY 0.024, STRAFE_RATE 11.5 and STRAFE_BOB 0.018; feelPose adds a lateral step wave weighted by strafe magnitude and carry weight into side sway and lift bob. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:48] FROM: BUCK
 
 **claim holds; pickaxe feel pass 3 round 04: sharp pivot dips the carry (TEST ONLY)**
