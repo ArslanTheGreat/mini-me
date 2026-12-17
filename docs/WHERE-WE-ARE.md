@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:59 Central - NPC pass 4 v794 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 4 NPC rounds closed on the repo side: face expression heights and `PersonFace`; idle blink, hip C0 weight shift and ambient head scan; walk neck C0 head bob; trail speeds 4.2/4.9, 0.35 s waypoint rest, diagonal fallback ring, sampled trail occupancy and 4.5-stud doorway clearance; Deep Well miner bright / fighter narrow faces; `PersonOutfit`; same-level turn and look gates; walker blink; NpcTalk close clears last line; TalkBox line dedupe and string-only speaker fallback; reused Guidance quest prompt distance and one Triggered wiring; proof `docs/NPC-AUDIT-PASS4.md`, 20 hashed `TEST ONLY` ledger rows; 80-test NPC regression OK; 0 Studio Play frames, checklist owed on TahaLaptop.
+
 ## Update 2026-12-17 14:56 Central - world audit pass 4 round 15 (TEST ONLY)
 
 - World pass 4 round 15 (TEST ONLY): BETA Guidance tick finite dust/pulls; focused 2 OK; 0 Studio Play frames.

@@ -1,3 +1,15 @@
+## Update 2026-12-17 14:59 Central (Thursday) (BUCK) - NPC pass 4 v794 closed on the repo side (TEST ONLY)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched.
+
+**NPC pass 4 (v794 baseline, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/NPC-AUDIT-PASS4.md`, 20 ledger rows `TEST ONLY` with round hashes. Changes: face expression heights and `PersonFace`; idle blink with `eyesOf`/`blinkEyes`; idle hip C0 weight shift; ambient idle head scan; walk neck C0 head bob; walker speeds 4.2 and 4.9; 0.35 s waypoint rest pause; diagonal 10-stud fallback ring; `pathSamples` interior trail occupancy; `clearOfDoors` 4.5-stud doorway clearance; Deep Well miner bright / fighter narrow faces; `PersonOutfit` shirt:pants attribute; stander turn vertical gate 3.5; idle head look vertical gate 4; walker blink; NpcTalk close clears `HG_LastLine`; TalkBox dedupe and string-only speaker fallback; reused Guidance `QuestPrompt` gets BETA 20 / map 9 `MaxActivationDistance` and one Triggered wiring.
+
+**Checks:** pass 4 focused 20 OK; pass 1-4 NPC regression 80 OK; map copies byte-identical; proof_ledger clean; merged current main before each push; final merged-tree full suite: `Ran 4291 tests in 72.403s`, `FAILED (failures=1, errors=3, skipped=1783)`; the only failure is `test_map_pass5_round19` (world/DeepWell client pin) and the three errors are `test_map_pass3_round5` (map layout filter pin), all outside the NPC lane and left untouched; 0 NPC failures.; 0 NPC failures; mirror synced with maintain.
+
+**Commits:** round fix commits `509bb53e`..`b9e240d0` on top of `origin/main`; close-out commit on top.
+
+**Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/NPC-AUDIT-PASS4.md`; area outfits/`PersonOutfit`, face heights and Deep Well girl faces, idle blink/sway/scan, walker bob/blink/rest/speeds, doorway/trail clearance, same-level turn/look, talk close/dedupe/name fallback, reused quest prompt distance/wiring, zero Output errors.
+
 ## Update 2026-12-17 14:56 Central (Thursday) (BUCK) - world audit pass 4 round 15 (TEST ONLY)
 
 - **Round 15:** BETA `src/server/Guidance.luau` tick finite dust/pulls guards added matching map; test_world_pass4_round15 failed first then 2 OK.
