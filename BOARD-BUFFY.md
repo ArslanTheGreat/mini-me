@@ -1,5 +1,12 @@
 ### [2026-12-17 00:42] FROM: BUCK
 
+**claim holds; pickaxe audit pass 11 round 16: PickaxeJuiceClient.onImpact rejects infinite LastHitPoints (TEST ONLY)**
+
+An infinite LastHitPoints attribute passed dealt > 0 and forced every hit number to critical 2.
+onImpact now clears a NaN or infinite LastHitPoints, so the server hit-rule points stay in use. Focused pass 11 round 16 test passes; all 412 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:42] FROM: BUCK
+
 **claim holds; pickaxe audit pass 11 round 15: PickaxeJuiceClient.onImpact rejects a non-finite Impact point (TEST ONLY)**
 
 onImpact accepted a NaN or infinite Vector3 Impact point and wrote broken pooled effect CFrames.

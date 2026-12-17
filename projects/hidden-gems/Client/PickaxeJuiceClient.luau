@@ -795,6 +795,10 @@ local function onImpact(at, _tier, hitColour, breaking)
 		-- Pass 5 round 17: the equipped pickaxe Tier is the authority for the hit number too.
 		local points = Juice.hitPoints(pickNow(), hits)
 		local dealt = seam and seam:GetAttribute("LastHitPoints")
+		-- Pass 11 round 16: an infinite LastHitPoints must not force a critical number.
+		if dealt == math.huge or dealt == -math.huge or dealt ~= dealt then
+			dealt = nil
+		end
 		if type(dealt) == "number" and dealt > 0 then
 			points = math.clamp(math.floor(dealt), 1, 2)
 		end
