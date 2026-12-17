@@ -1,5 +1,11 @@
 ### [2026-12-17 15:23] FROM: BUCK
 
+**claim holds; world pass 5 round 12: accept toast feedback (TEST ONLY)**
+
+Ported the map accept feedback into BETA: accepted toast and already-active first_seam toast with BETA_ToastAt.
+
+### [2026-12-17 15:23] FROM: BUCK
+
 **claim holds; world pass 5 round 11: seam nodes nil guard (TEST ONLY)**
 
 Added the map nil guard around old seam marking and the seam stash block in BETA.

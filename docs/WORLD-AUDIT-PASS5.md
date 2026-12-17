@@ -86,4 +86,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round11.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - BETA Guidance accept toasts
+
+- **Fault / gap:** BETA Guidance.accept returned silently when a step was active or accepted; the map copy set BETA_Toast for accepted quests and the already-active starter step.
+- **Fix:** Ported the map accept feedback into BETA: accepted toast and already-active first_seam toast with BETA_ToastAt.
+- **Test:** `scripts/test/test_world_pass5_round12.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

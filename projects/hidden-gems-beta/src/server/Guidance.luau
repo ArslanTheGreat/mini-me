@@ -721,12 +721,21 @@ end
 function Guidance.accept(player: Player)
 	local s = record(player)
 	local step = STEPS[s.step]
-	if not step or s.accepted then
+	if not step then
+		return false
+	end
+	if s.accepted then
+		if step.key == "first_seam" and not (s.awarded[1] == true) then
+			player:SetAttribute("BETA_Toast", "Quest already active: " .. tostring(step.title))
+			player:SetAttribute("BETA_ToastAt", os.clock())
+		end
 		return false
 	end
 	s.accepted = true
 	stash(player, s, true)
 	setPrompts()
+	player:SetAttribute("BETA_Toast", "Quest accepted: " .. step.title)
+	player:SetAttribute("BETA_ToastAt", os.clock())
 	print(string.format("[Guide] %s accepted step %d %s", player.Name, s.step, step.key))
 	publish(player)
 	advance(player)

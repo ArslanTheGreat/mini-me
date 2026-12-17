@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:23 Central (Thursday) (BUCK) - world audit pass 5 round 12 (TEST ONLY)
+
+- Fault: BETA accept had no toast feedback. Fix: BETA sets accepted and already-active starter toasts like map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:23 Central (Thursday) (BUCK) - world audit pass 5 round 11 (TEST ONLY)
 
 - Fault: BETA errored or skipped setup if nodes folder was missing. Fix: guard oldNodes and stash with if nodes like map.
