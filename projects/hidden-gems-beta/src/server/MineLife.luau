@@ -402,6 +402,9 @@ local function resetVitals(player: Player)
 	swingAt[player] = nil
 	-- Pass 7 round 20: a refusal from the old life must not stick on the respawned player.
 	player:SetAttribute("HG_LastRefusal", nil)
+	-- Pass 8 round 20: old swing timing attributes must not stick on the respawned player.
+	player:SetAttribute("Mine_SwingAt", nil)
+	player:SetAttribute("Mine_HitWall", nil)
 end
 
 local function startHealthLoop()

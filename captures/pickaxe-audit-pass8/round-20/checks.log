@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 8 ROUND 20
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass8_round20.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round20  # before fix
+F
+======================================================================
+FAIL: test_reset_vitals_clears_swing_attrs (scripts.test.test_pickaxe_pass8_round20.PickaxePass8Round20Test.test_reset_vitals_clears_swing_attrs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass8_round20.py", line 18, in test_reset_vitals_clears_swing_attrs
+    self.assertIn("player:SetAttribute(\"Mine_SwingAt\", nil)", reset)
+AssertionError: 'player:SetAttribute("Mine_SwingAt", nil)' not found in 'local function resetVitals(player: Player)\n\tplayer:SetAttribute("Mine_Health", MAX_HEALTH)\n\tplayer:SetAttribute("Mine_LastHit", 0)\n\tlastHit[player] = nil\n\t\n\t\n\tswingAt[player] = nil\n\t\n\tplayer:SetAttribute("HG_LastRefusal", nil)\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round20  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
