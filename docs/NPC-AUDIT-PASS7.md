@@ -19,4 +19,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass7_round02.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - hair colour alone keeps area mouth accent
+
+- **Fault / gap:** When a person had hair colour but no accent, faceOn used the hair colour for the mouth as well, so a forge brow and mouth shared one dark tone. Fix: when accent is absent but hair is valid, the mouth takes AREA_ACCENT while the brow keeps the hair colour.
+- **Test:** `scripts/test/test_npc_pass7_round03.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

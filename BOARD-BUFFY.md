@@ -1,5 +1,12 @@
 ### [2026-12-17 17:09] FROM: BUCK
 
+**claim holds; NPC pass 7 v794 round 03: hair colour alone keeps area mouth accent (TEST ONLY)**
+
+When a person had hair colour but no accent, faceOn used the hair colour for the mouth as well, so a forge brow and mouth shared one dark tone. Fix: when accent is absent but hair is valid, the mouth takes AREA_ACCENT while the brow keeps the hair colour.
+test_npc_pass7_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:09] FROM: BUCK
+
 **claim holds; NPC pass 7 v794 round 02: Deep Well area palette (TEST ONLY)**
 
 People.build had palettes for shop, plaza, well, forge and street but none for area deepwell, so a Deep Well person without explicit colours fell back to town tones. Fix: add deepwell entries to AREA_SKIN, AREA_ACCENT, AREA_SHIRT and AREA_TROUSERS while explicit colours still win.

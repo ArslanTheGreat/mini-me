@@ -243,6 +243,9 @@ function People.build(cfg): Model?
 	if cfg.accent == nil and cfg.hair == nil then
 		cfg.accent = AREA_ACCENT[areaName] or shirt
 	end
+	if cfg.accent == nil and cfg.hair ~= nil then
+		cfg.accent = AREA_ACCENT[areaName] or shirt
+	end
 
 	local desc = Instance.new("HumanoidDescription")
 	desc.HeadColor = skin
