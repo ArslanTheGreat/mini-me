@@ -128,4 +128,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round17.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 18 - Deep Well SHARDS chip parented
+
+- **Fault / gap:** BETA DeepWellClient created the DustChip frame and children but never parented the chip to gui, so the SHARDS readout could not show.
+- **Fix:** Added the map dustChip.Parent = gui line to BETA DeepWellClient.
+- **Test:** `scripts/test/test_world_pass5_round18.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

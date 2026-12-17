@@ -1505,4 +1505,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 5 | 14 | Fault: BETA sweepCheck skipped Seams.all and did not stash changes. Fix: BETA ports map Seams.all sweep and stash. | 3384bf12 | TEST ONLY |
 | world pass 5 | 15 | Fault: BETA counted early descent before dark_tier accept. Fix: BETA requires accepted dark_tier step like map. | 62ef04e3 | TEST ONLY |
 | world pass 5 | 16 | Fault: BETA FallSave leaked CharacterAdded connections and old callbacks could clear new state. Fix: BETA ports map watchConns guard and cleanup. | a4e203ae | TEST ONLY |
-| world pass 5 | 17 | Fault: BETA FallSave lacked one-frame jump teleport guard. Fix: BETA ports map prevPos jump guard and resets. | pending | TEST ONLY |
+| world pass 5 | 17 | Fault: BETA FallSave lacked one-frame jump teleport guard. Fix: BETA ports map prevPos jump guard and resets. | a04db776 | TEST ONLY |
+| world pass 5 | 18 | Fault: BETA DustChip had no gui parent. Fix: BETA sets dustChip.Parent = gui before styling like map. | pending | TEST ONLY |

@@ -1,5 +1,11 @@
 ### [2026-12-17 15:27] FROM: BUCK
 
+**claim holds; world pass 5 round 18: Deep Well SHARDS chip parented (TEST ONLY)**
+
+Added the map dustChip.Parent = gui line to BETA DeepWellClient.
+
+### [2026-12-17 15:27] FROM: BUCK
+
 **claim holds; world pass 5 round 17: FallSave teleport jump guard (TEST ONLY)**
 
 Ported map prevPos tracking: measure one-frame jump, treat jump > 45 as teleport to forget old ground, and clear prevPos on forget, respawn, and leave.

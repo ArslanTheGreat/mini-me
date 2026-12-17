@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:27 Central - world audit pass 5 round 18 (TEST ONLY)
+
+- Fault: BETA DustChip had no gui parent. Fix: BETA sets dustChip.Parent = gui before styling like map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:27 Central - world audit pass 5 round 17 (TEST ONLY)
 
 - Fault: BETA FallSave lacked one-frame jump teleport guard. Fix: BETA ports map prevPos jump guard and resets.
