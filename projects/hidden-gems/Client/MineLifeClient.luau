@@ -911,6 +911,11 @@ local function hookTool(tool: Instance)
 	local asTool = tool :: Tool
 	-- Pass 15 round 15: a ToolId swap or late ToolId must reset the pattern to straight down at once.
 	tool:GetAttributeChangedSignal("ToolId"):Connect(function()
+		-- Pass 16 round 17: stop a live R6 swing arm when the ToolId changes.
+		local liveChar = player.Character
+		if liveChar then
+			PickaxeSwing.stop(liveChar)
+		end
 		PickaxeClip.patternReset(pattern)
 		stopPatternLoop()
 		publishPattern(0, "idle", false)

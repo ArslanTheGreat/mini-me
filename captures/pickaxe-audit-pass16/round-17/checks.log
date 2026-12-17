@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 16 ROUND 17
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass16_round17.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round17  # before fix
+F
+======================================================================
+FAIL: test_tool_id_watcher_stops_live_swing (scripts.test.test_pickaxe_pass16_round17.PickaxePass16Round17Test.test_tool_id_watcher_stops_live_swing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass16_round17.py", line 20, in test_tool_id_watcher_stops_live_swing
+    self.assertIn("local liveChar = player.Character", callback)
+AssertionError: 'local liveChar = player.Character' not found in 'tool:GetAttributeChangedSignal("ToolId"):Connect(function()\n\t\tPickaxeClip.patternReset(pattern)\n\t\tstopPatternLoop()\n\t\tpublishPattern(0, "idle", false)\n\t\tnextSwingAt = 0\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round17  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p16_pickaxe.py 17  # after fix
+----------------------------------------------------------------------
+Ran 520 tests in 0.637s
+
+OK

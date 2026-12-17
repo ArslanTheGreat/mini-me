@@ -1,0 +1,38 @@
+{
+  "pass": 16,
+  "round": 17,
+  "title": "MineLifeClient ToolId watcher stops a live swing arm on the character",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "The ToolId watcher reset the pattern and cooldown but left a live PickaxeSwing arm on the character, so a tool swap could keep the old swing pose running.",
+  "fix": "The ToolId watcher now stops PickaxeSwing on the current character before resetting the pattern.",
+  "test_file": "scripts/test/test_pickaxe_pass16_round17.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass16_round17",
+  "pickaxe_tests": 520,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 520 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass16/round-17/checks.log",
+    "captures/pickaxe-audit-pass16/round-17/evidence.json",
+    "captures/pickaxe-audit-pass16/round-17/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems/Client/MineLifeClient.luau",
+    "scripts/test/test_pickaxe_pass16_round17.py"
+  ]
+}

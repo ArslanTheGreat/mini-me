@@ -1,5 +1,12 @@
 ### [2026-12-17 03:36] FROM: BUCK
 
+**claim holds; pickaxe audit pass 16 round 17: MineLifeClient ToolId watcher stops a live swing arm on the character (TEST ONLY)**
+
+The ToolId watcher reset the pattern and cooldown but left a live PickaxeSwing arm on the character, so a tool swap could keep the old swing pose running.
+The ToolId watcher now stops PickaxeSwing on the current character before resetting the pattern. Focused pass 16 round 17 test passes; all 520 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:36] FROM: BUCK
+
 **claim holds; pickaxe audit pass 16 round 16: MineLifeClient.startStrike early refusal clears the click cooldown (TEST ONLY)**
 
 When startStrike refused a dead or seated body it reset the pattern but left nextSwingAt set by the caller, so later clicks stayed blocked by a cooldown for a swing that never started.
