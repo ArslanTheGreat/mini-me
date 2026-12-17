@@ -63,6 +63,9 @@ end
 -- 0 for every girl means every card is drawn, not photographed. This is the one switch the art changes.
 -- pass 231: only a finite, whole, positive id counts; anything else is 0, so a bad upload falls back
 local function cleanArtId(value)
+	if type(value) ~= "string" and type(value) ~= "number" then
+		return 0
+	end
 	local id = tonumber(value)
 	if not id or id ~= id or id == math.huge or id == -math.huge or id <= 0 or math.floor(id) ~= id then
 		return 0
@@ -106,6 +109,9 @@ end
 
 -- true when her painted card is finished but the image is not uploaded yet: the plate draws alone, never empty
 function CardArt.awaitsPicture(g)
+	if type(g) ~= "table" then
+		return false
+	end
 	if g == nil or CardArt.artId(g) ~= 0 then
 		return false
 	end
@@ -399,6 +405,33 @@ local function safeText(value)
 	return ""
 end
 
+-- pass 8: copy a row before draw or page when a colour field is not a Color3, so bad colour data falls back to stone
+function CardArt.safeRow(g)
+	if type(g) ~= "table" then
+		return g
+	end
+	local fields = { "clothColour", "cloth", "familyColour", "trimColour", "skinColour", "skin", "hairColour", "hair", "eyeColour" }
+	local needsCopy = false
+	for _, field in ipairs(fields) do
+		if g[field] ~= nil and typeof(g[field]) ~= "Color3" then
+			needsCopy = true
+		end
+	end
+	if not needsCopy then
+		return g
+	end
+	local copy = {}
+	for key, value in pairs(g) do
+		copy[key] = value
+	end
+	for _, field in ipairs(fields) do
+		if copy[field] ~= nil and typeof(copy[field]) ~= "Color3" then
+			copy[field] = nil
+		end
+	end
+	return copy
+end
+
 -- the page under a tapped card keeps its fraction layout; the card face is the one drawn in pixels
 local function text(parent, name, box, font, colour, value)
 	local t = Instance.new("TextLabel")
@@ -559,6 +592,7 @@ function CardArt.draw(parent, g, opts)
 	if typeof(parent) ~= "Instance" then
 		return nil
 	end
+	g = CardArt.safeRow(g)
 	for _, c in ipairs(parent:GetChildren()) do
 		if c:IsA("Frame") or c:IsA("TextLabel") then
 			c:Destroy()
@@ -745,6 +779,9 @@ function CardArt.draw(parent, g, opts)
 	local rarityEdge = frame(root, "Rarity edge", UDim2.fromOffset(CardArt.RARITY_EDGE.x, CardArt.RARITY_EDGE.y),
 		UDim2.fromOffset(CardArt.RARITY_EDGE.w, CardArt.RARITY_EDGE.h), FRAME_INK)
 	rarityEdge.ZIndex = 2
+	local rarityLip = frame(root, "Rarity lip", UDim2.fromOffset(6, 103), UDim2.fromOffset(84, 1), FRAME_RIM)
+	rarityLip.BackgroundTransparency = 0.6
+	rarityLip.ZIndex = 4
 
 	-- 2c. the framed text box: 84 x 28 at 6, 106, 1 px border, down to the inner bottom pad
 	local textBox = frame(root, "Text box", UDim2.fromOffset(CardArt.TEXT_BOX.x, CardArt.TEXT_BOX.y),
@@ -762,6 +799,9 @@ function CardArt.draw(parent, g, opts)
 	local frameFoot = frame(root, "Frame foot", UDim2.fromOffset(CardArt.FRAME_FOOT.x, CardArt.FRAME_FOOT.y),
 		UDim2.fromOffset(CardArt.FRAME_FOOT.w, CardArt.FRAME_FOOT.h), FRAME_INK)
 	frameFoot.ZIndex = 2
+	local frameBase = frame(root, "Frame base", UDim2.fromOffset(6, 136), UDim2.fromOffset(84, 1), FRAME_RIM)
+	frameBase.BackgroundTransparency = 0.65
+	frameBase.ZIndex = 2
 	local frameSide = frame(root, "Frame side", UDim2.fromOffset(93, 6), UDim2.fromOffset(1, 128), FRAME_RIM)
 	frameSide.BackgroundTransparency = 0.65
 	frameSide.ZIndex = 2
@@ -845,6 +885,9 @@ function CardArt.draw(parent, g, opts)
 	local rankBadgeCorner = Instance.new("UICorner")
 	rankBadgeCorner.CornerRadius = UDim.new(0, 2)
 	rankBadgeCorner.Parent = rankBadge
+	local badgeTop = frame(rankBadge, "Badge top", UDim2.fromOffset(1, 1), UDim2.fromOffset(12, 1), TITLE_HIGHLIGHT_INK)
+	badgeTop.BackgroundTransparency = 0.35
+	badgeTop.ZIndex = 6
 	if #rank.rank > 1 then
 		rankBadge.TextSize = 10
 	end
@@ -907,6 +950,7 @@ function CardArt.page(parent, g, opts)
 	if typeof(parent) ~= "Instance" then
 		return nil
 	end
+	g = CardArt.safeRow(g)
 	for _, c in ipairs(parent:GetChildren()) do
 		if c:IsA("Frame") or c:IsA("TextLabel") then
 			c:Destroy()
@@ -978,6 +1022,9 @@ function CardArt.page(parent, g, opts)
 	heading.Text = string.gsub(type(g.name) == "string" and g.name or tostring(g.name or ""), "%c+", " ")
 	if not (type(g.name) == "string") then heading.Text = "" end
 	heading.TextTruncate = Enum.TextTruncate.AtEnd
+	if type(g.name) == "string" and not string.find(heading.Text, "%S") then
+		heading.Text = (type(g.id) == "string" or (type(g.id) == "number" and g.id == g.id and g.id ~= math.huge and g.id ~= -math.huge)) and tostring(g.id) or ""
+	end
 
 	local abilityName = abilityParts(g)
 	local pill = frame(page, "Ability pill", UDim2.fromScale(0.07, 0.21), UDim2.fromScale(0.62, 0.09),
@@ -1010,6 +1057,9 @@ function CardArt.page(parent, g, opts)
 	pageRankText.TextStrokeColor3 = RARITY_BAR_INK
 	pageRankText.TextStrokeTransparency = 0.55
 	pageRankText.ZIndex = 5
+	local pageRankTop = frame(pageRank, "Page rank top", UDim2.fromScale(0.08, 0.08), UDim2.fromScale(0.84, 0.12), TITLE_HIGHLIGHT_INK)
+	pageRankTop.BackgroundTransparency = 0.35
+	pageRankTop.ZIndex = 6
 
 	local sentenceBox = frame(page, "Description box", UDim2.fromScale(0.06, 0.34), UDim2.fromScale(0.88, 0.38), TEXT_BOX_INK)
 	sentenceBox.ZIndex = 1

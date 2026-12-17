@@ -417,7 +417,7 @@ local function buildPortal(): Model
 	local signLight = Instance.new("SurfaceLight")
 	signLight.Face = Enum.NormalId.Front
 	signLight.Range = 18
-	signLight.Brightness = 1.2
+	signLight.Brightness = 1.15
 	signLight.Color = Color3.fromRGB(255, 214, 150)
 	signLight.Parent = board
 

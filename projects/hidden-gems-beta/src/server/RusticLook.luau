@@ -341,12 +341,12 @@ end
 -- nothing could bring it back, because this stub did nothing and DayCycle only wrote an Atmosphere it found. The
 -- values below are the warm, hazy air the look wants, and they live here now.
 Look.AIR = {
-	colour = Color3.fromRGB(170, 162, 150), -- warm daylight haze, the colour the town reads at noon
-	decay = Color3.fromRGB(136, 120, 112), -- a warm decay, never blue
-	density = 0.18, -- low: the town stands in haze, not in fog
+	colour = Color3.fromRGB(150, 142, 130), -- dim warm haze: the town reads in shade, never white
+	decay = Color3.fromRGB(96, 84, 78), -- a warm decay, never blue
+	density = 0.26, -- thick enough to hold the haze, not a white-out
 	offset = 0.10,
 	glare = 0,
-	haze = 2.4, -- high: this is the Abyss air
+	haze = 2.6, -- high: this is the Abyss air
 }
 
 -- Create the Atmosphere and the Sky if the place has lost them, and put the warm values on both. Returns the
@@ -718,11 +718,11 @@ local function lanternString(x1, x2, z, y, parent)
 		local pane = part("Hanging lantern", CFrame.new(px, y + 4.9, z), Vector3.new(0.6, 0.8, 0.6), P.glass, M.Glass, g)
 		local light = Instance.new("PointLight")
 		light.Color = P.flame
-		light.Brightness = 1.2
+		light.Brightness = 1.15
 		light.Range = 12
 		light.Shadows = false
 		light.Parent = pane
-		flicker(pane, light, 1.2, 2.3, i)
+		flicker(pane, light, 1.15, 2.3, i)
 		stats.lanterns += 1
 	end
 	stats.props += 1

@@ -91,6 +91,19 @@ local function makeCard(slot, girl)
 	gui.MaxDistance = 120
 	gui.Adornee = part
 	gui.Parent = part
+	local backShadow = Instance.new("Frame")
+	backShadow.Name = "Back shadow"
+	backShadow.AnchorPoint = Vector2.new(0.5, 0.5)
+	backShadow.Position = UDim2.fromScale(0.5, 0.5)
+	backShadow.Size = UDim2.fromScale(1.14, 1.12)
+	backShadow.BackgroundColor3 = Color3.fromRGB(8, 7, 9)
+	backShadow.BackgroundTransparency = 0.72
+	backShadow.BorderSizePixel = 0
+	backShadow.ZIndex = 0
+	backShadow.Parent = gui
+	local backShadowCorner = Instance.new("UICorner")
+	backShadowCorner.CornerRadius = UDim.new(0.1, 0)
+	backShadowCorner.Parent = backShadow
 	local backDrop = Instance.new("Frame")
 	backDrop.Name = "Back drop"
 	backDrop.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -225,6 +238,40 @@ local function refreshCardArt()
 	end
 end
 
+-- Pass 15 round 15: a floating card never sits over a reveal card, the cinema, the Deep Well
+-- reveal or an open edge panel. Those overlays own the HUD while they are visible.
+local function overlayOpen(): boolean
+	local pg = player:FindFirstChild("PlayerGui")
+	if not pg then
+		return false
+	end
+	local edge = pg:GetAttribute("EdgeMenu")
+	if type(edge) == "string" and edge ~= "" then
+		return true
+	end
+	if pg:GetAttribute("HG_RevealCardOpen") == true then
+		return true
+	end
+	local function shown(guiName: string, childName: string): boolean
+		local parent = pg:FindFirstChild(guiName)
+		if not parent or not parent:IsA("ScreenGui") or parent.Enabled == false then
+			return false
+		end
+		local child = parent:FindFirstChild(childName)
+		return child ~= nil and child:IsA("GuiObject") and child.Visible == true
+	end
+	if shown("VillageReveal", "Card") then
+		return true
+	end
+	if shown("GirlCards", "Reveal") then
+		return true
+	end
+	if shown("DeepWellGui", "Reveal") then
+		return true
+	end
+	return false
+end
+
 -- ---------------------------------------------------------------- refresh
 local function refresh()
 	local fresh = StateFn:InvokeServer()
@@ -236,8 +283,9 @@ local function refresh()
 		rebuildCards()
 	end
 	refreshCardArt()
+	local show = cardsOn and not overlayOpen()
 	for _, c in ipairs(cards) do
-		c.gui.Enabled = cardsOn
+		c.gui.Enabled = show
 	end
 end
 
@@ -248,8 +296,9 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	end
 	if input.KeyCode == Enum.KeyCode.B then
 		cardsOn = not cardsOn
+		local show = cardsOn and not overlayOpen()
 		for _, c in ipairs(cards) do
-			c.gui.Enabled = cardsOn
+			c.gui.Enabled = show
 		end
 		print(string.format("[Companions] floating cards %s", cardsOn and "on" or "off"))
 	end
@@ -273,7 +322,13 @@ task.spawn(function()
 	refresh()
 	local t0 = os.clock()
 	RunService.RenderStepped:Connect(function(dt)
-		if not cardsOn then
+		local show = cardsOn and not overlayOpen()
+		for _, c in ipairs(cards) do
+			if c.gui.Enabled ~= show then
+				c.gui.Enabled = show
+			end
+		end
+		if not show then
 			return
 		end
 		local r = root()

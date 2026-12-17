@@ -1,3 +1,37 @@
+## Update 2026-12-17 15:08 Central (Thursday) (BUFFY) - guardian sweep 5: shared docs repaired, NPC pass 4 unpushed work backed up and merged (TEST ONLY)
+
+- Swept `b1bca128` -> `89c565c4`: pickaxe feel pass 5 close-out `c6fd2a21` and card pass 7 close-out `55ad4b76` are in main; world pass 4 rounds 18-20, NPC pass 4 and card pass 8 rounds are on main.
+- `.tmp_npc/pass4-wt` had 2 unpushed commits (`d95b71fe`, `c2f5542b`); backed up to `backup/guardian-npc-pass4-2026-12-17` and merged into main. All worktrees clean.
+- Restored 25 missing `BOARD-BUFFY.md` blocks and sorted entries; restored 91 missing ledger keys (card pass 3/4/6/7, NPC pass 4), deduped repeated rows and fixed world pass 4 order; restored 14 handoff and 1 where-we-are missing sections.
+- `proof_ledger.py --check` clean; `maintain.py --check --tests 4322` only source/feed digest gate red; backups present; no save, no publish.
+
+## Update 2026-12-17 15:01 Central (Thursday) (BUCK) - world audit pass 4 round 20 (TEST ONLY)
+
+- **Round 20:** BETA/map `VillageCavern.luau` crestLight Brightness 1.15 (was 1.2), Range 28/colour kept; test_world_pass4_round20 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:00 Central (Thursday) (BUCK) - world audit pass 4 round 19 (TEST ONLY)
+
+- **Round 19:** BETA/map `DeepWell.luau` signLight Brightness 1.15 (was 1.2), Range 18/colour kept; test_world_pass4_round19 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:00 Central (Thursday) (BUCK) - world audit pass 4 round 18 (TEST ONLY)
+
+- **Round 18:** BETA/map `RusticLook.luau` hanging lantern Brightness and flicker base 1.15 (was 1.2); test_world_pass4_round18 failed first then 2 OK plus pass1 round9 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 14:59 Central (Thursday) (BUCK) - NPC pass 4 v794 closed on the repo side (TEST ONLY)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched.
+
+**NPC pass 4 (v794 baseline, TEST ONLY):** 20 fresh rounds from current main, each focused test failed first then fixed and passed; proof in `docs/NPC-AUDIT-PASS4.md`, 20 ledger rows `TEST ONLY` with round hashes. Changes: face expression heights and `PersonFace`; idle blink with `eyesOf`/`blinkEyes`; idle hip C0 weight shift; ambient idle head scan; walk neck C0 head bob; walker speeds 4.2 and 4.9; 0.35 s waypoint rest pause; diagonal 10-stud fallback ring; `pathSamples` interior trail occupancy; `clearOfDoors` 4.5-stud doorway clearance; Deep Well miner bright / fighter narrow faces; `PersonOutfit` shirt:pants attribute; stander turn vertical gate 3.5; idle head look vertical gate 4; walker blink; NpcTalk close clears `HG_LastLine`; TalkBox dedupe and string-only speaker fallback; reused Guidance `QuestPrompt` gets BETA 20 / map 9 `MaxActivationDistance` and one Triggered wiring.
+
+**Checks:** pass 4 focused 20 OK; pass 1-4 NPC regression 80 OK; map copies byte-identical; proof_ledger clean; merged current main before each push; Final merged-tree full suite on the 4322-test tree: `Ran 4322 tests in 72.486s`, `FAILED (failures=3, errors=3, skipped=1783)`; two failures were stale count mirrors (fixed by syncing) and the remaining failure `test_map_pass5_round19` (world/DeepWell client pin) plus the three errors `test_map_pass3_round5` (map layout filter pin) are outside the NPC lane and left untouched; 0 NPC failures. After later other-lane merges the mirror was synced to 4336 and the 80-test NPC regression stayed green.; mirror synced with maintain.
+
+**Commits:** round fix commits `509bb53e`..`b9e240d0` on top of `origin/main`; close-out commit on top.
+
+**Owed Studio Play (TahaLaptop, no frames):** full checklist in `docs/NPC-AUDIT-PASS4.md`; area outfits/`PersonOutfit`, face heights and Deep Well girl faces, idle blink/sway/scan, walker bob/blink/rest/speeds, doorway/trail clearance, same-level turn/look, talk close/dedupe/name fallback, reused quest prompt distance/wiring, zero Output errors.
+
 ## Update 2026-12-17 14:58 Central (Thursday) (BUCK) - world audit pass 4 round 17 (TEST ONLY)
 
 - **Round 17:** BETA/map `RusticLook.luau` brazier Brightness and flicker base 1.15 (was 1.25); test_world_pass4_round17 failed first then 2 OK plus pass1 round9 OK.

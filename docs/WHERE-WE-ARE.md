@@ -1,3 +1,26 @@
+## Update 2026-12-17 15:08 Central (Thursday) - guardian sweep 5: shared docs repaired, NPC pass 4 unpushed work backed up and merged (TEST ONLY)
+
+- Swept `b1bca128` -> `89c565c4`: pickaxe feel pass 5 close-out `c6fd2a21` and card pass 7 close-out `55ad4b76` are in main; world pass 4 rounds 18-20, NPC pass 4 and card pass 8 rounds are on main.
+- `.tmp_npc/pass4-wt` had 2 unpushed commits (`d95b71fe`, `c2f5542b`); backed up to `backup/guardian-npc-pass4-2026-12-17` and merged into main. All worktrees clean.
+- Restored 25 missing `BOARD-BUFFY.md` blocks and sorted entries; restored 91 missing ledger keys (card pass 3/4/6/7, NPC pass 4), deduped repeated rows and fixed world pass 4 order; restored 14 handoff and 1 where-we-are missing sections.
+- `proof_ledger.py --check` clean; `maintain.py --check --tests 4322` only source/feed digest gate red; backups present; no save, no publish.
+
+## Update 2026-12-17 15:01 Central - world audit pass 4 round 20 (TEST ONLY)
+
+- World pass 4 round 20 (TEST ONLY): VillageCavern crest light lower; focused 2 OK; 0 Studio Play frames.
+
+## Update 2026-12-17 15:00 Central - world audit pass 4 round 19 (TEST ONLY)
+
+- World pass 4 round 19 (TEST ONLY): DeepWell sign light lower; focused 2 OK; 0 Studio Play frames.
+
+## Update 2026-12-17 15:00 Central - world audit pass 4 round 18 (TEST ONLY)
+
+- World pass 4 round 18 (TEST ONLY): RusticLook hanging lantern lower; focused 2 OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:59 Central - NPC pass 4 v794 closed on the repo side (TEST ONLY)
+
+- 20 fresh pass 4 NPC rounds closed on the repo side: face expression heights and `PersonFace`; idle blink, hip C0 weight shift and ambient head scan; walk neck C0 head bob; trail speeds 4.2/4.9, 0.35 s waypoint rest, diagonal fallback ring, sampled trail occupancy and 4.5-stud doorway clearance; Deep Well miner bright / fighter narrow faces; `PersonOutfit`; same-level turn and look gates; walker blink; NpcTalk close clears last line; TalkBox line dedupe and string-only speaker fallback; reused Guidance quest prompt distance and one Triggered wiring; proof `docs/NPC-AUDIT-PASS4.md`, 20 hashed `TEST ONLY` ledger rows; 80-test NPC regression OK; 0 Studio Play frames, checklist owed on TahaLaptop.
+
 ## Update 2026-12-17 14:58 Central - world audit pass 4 round 17 (TEST ONLY)
 
 - World pass 4 round 17 (TEST ONLY): RusticLook brazier lower; focused 2 OK; 0 Studio Play frames.

@@ -30,9 +30,13 @@ local function measure(size)
 	local banner = HudLayout.banner(vp)
 	local hint = HudLayout.hint(vp)
 	local cards = HudLayout.edgeCards(vp, 3)
+	local resources = HudLayout.plan(vp).resources
+	local guide = HudLayout.guidePanel(vp)
+	local guideButton = { x = guide.x, y = guide.y + guide.h + 8, w = 150, h = 32 }
 
-	local rects = { top, banner, hint }
-	local named = { { "TopBar", top }, { "Banner", banner }, { "Hint", hint } }
+	local rects = { top, banner, hint, resources, guide, guideButton }
+	local named = { { "TopBar", top }, { "Banner", banner }, { "Hint", hint },
+		{ "Resources", resources }, { "GuideHud", guide }, { "GuideButton", guideButton } }
 	for i, r in ipairs(bar.buttons) do
 		table.insert(rects, r)
 		table.insert(named, { "Button " .. (HudLayout.BUTTONS[i] or tostring(i)), r })
@@ -43,7 +47,7 @@ local function measure(size)
 	end
 	local tagsShown = 0
 	for i, spot in ipairs(TAG_SPOTS) do
-		local reserved = { top, banner, hint }
+		local reserved = { top, banner, hint, resources, guide, guideButton }
 		for _, card in ipairs(cards) do
 			table.insert(reserved, card)
 		end
