@@ -1,5 +1,11 @@
 ### [2026-12-17 14:05] FROM: BUCK
 
+**claim holds; world pass 3 synced with current main: mirror 4108 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4108; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:05] FROM: BUCK
+
 **claim holds; world pass 3 round 08: Guidance BETA preserves partial quest awards (TEST ONLY)**
 
 Ported Guidance awardPartial snapshot/restore and retry-safe award/advance from map to BETA so failed Shards or Glimmer payouts are remembered and retried without double pay. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
@@ -40,6 +46,27 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 
 Added BETA ServerGuard PlayerRemoving cleanup setting deaths[player] and fixes[player] to nil like map; start guard and spawn fix kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+
+### [2026-12-17 14:04] FROM: BUCK
+
+**claim holds; card pass 4 round 19: whitespace name floor (TEST ONLY)**
+
+CardArt.getNameSize returns NAME_MIN for whitespace-only names after the pinned empty guard.
+test_card_pass4_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:04] FROM: BUCK
+
+**claim holds; card pass 4 round 18: bad art id guard (TEST ONLY)**
+
+CardArt.artId rejects nil, NaN, infinity and odd id types before indexing the art table.
+test_card_pass4_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:03] FROM: BUCK
+
+**claim holds; card pass 4 round 17: level cap 999 (TEST ONLY)**
+
+CardArt caps huge finite levels at 999 on the card face and tap page; existing guards kept.
+test_card_pass4_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 14:02] FROM: BUCK
 

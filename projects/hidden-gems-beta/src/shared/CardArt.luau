@@ -74,6 +74,16 @@ function CardArt.artId(g)
 	if type(g) ~= "table" then
 		return 0
 	end
+	local id = g.id
+	if id == nil then
+		return 0
+	end
+	if type(id) == "number" and (id ~= id or id == math.huge or id == -math.huge) then
+		return 0
+	end
+	if type(id) ~= "string" and type(id) ~= "number" then
+		return 0
+	end
 	return cleanArtId(CardArt.ART[g.id])
 end
 
@@ -396,6 +406,9 @@ getNameSize = function(name: string): number
 	if safe == "" then
 		return CardArt.NAME_MIN
 	end
+	if not string.find(safe, "%S") then
+		return CardArt.NAME_MIN
+	end
 	local ok, size = pcall(function()
 		local TextService = game:GetService("TextService")
 		for _, candidate in ipairs(CardArt.NAME_SIZES) do
@@ -526,6 +539,7 @@ function CardArt.draw(parent, g, opts)
 		rawCount = 0
 	end
 	local level = math.max(1, math.floor(rawCount))
+	if level > 999 then level = 999 end
 	local rawBond = tonumber(opts.bond) or 0
 	if rawBond ~= rawBond or rawBond == math.huge or rawBond == -math.huge then
 		rawBond = 0
@@ -834,6 +848,7 @@ function CardArt.page(parent, g, opts)
 		rawCount = 0
 	end
 	local level = math.max(1, math.floor(rawCount))
+	if level > 999 then level = 999 end
 	local rawBond = tonumber(opts.bond) or 0
 	if rawBond ~= rawBond or rawBond == math.huge or rawBond == -math.huge then
 		rawBond = 0

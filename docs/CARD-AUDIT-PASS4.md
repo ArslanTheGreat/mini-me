@@ -124,4 +124,25 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round16.py` failed first, then passed; pass 1 round 18 and pass 3 round 18 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 17 - level cap at 999
+
+- **Fault / gap:** a huge but finite level (for example a corrupted count near 1e12) passed the NaN and infinity guards, then could overflow the stat line width or draw `LV` with a very long number.
+- **Fix:** after `local level = math.max(1, math.floor(rawCount))` on both `CardArt.draw` and `CardArt.page`, added `if level > 999 then level = 999 end`. The pinned level line, NaN and infinity guards and short stat form stay.
+- **Test:** `scripts/test/test_card_pass4_round17.py` failed first, then passed; pass 1 round 18 and pass 3 round 18 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - bad art id guard
+
+- **Fault / gap:** `CardArt.ART[g.id]` indexed the art table with `nil` or a NaN key, which errors in Luau, and accepted non-string/non-number ids.
+- **Fix:** inside `CardArt.artId`, read `local id = g.id`, reject `nil`, reject number NaN, infinity and negative infinity, and reject any type other than string or number, returning 0. The pinned `return cleanArtId(CardArt.ART[g.id])` and `cleanArtId` stay.
+- **Test:** `scripts/test/test_card_pass4_round18.py` failed first, then passed; pass 1 round 19 and pass 3 round 18 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - whitespace-only name floor
+
+- **Fault / gap:** a name of only spaces or tabs is not empty after control cleanup, so `getNameSize` measured blank text through every size instead of returning the floor.
+- **Fix:** after the pinned empty-name guard in `getNameSize`, added `if not string.find(safe, "%S") then return CardArt.NAME_MIN end`. Size list, pcall, widest-word check and fallback stay.
+- **Test:** `scripts/test/test_card_pass4_round19.py` failed first, then passed; pass 1 round 18 and pass 3 round 18 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
