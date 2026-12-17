@@ -1,4 +1,13 @@
-﻿### [2026-12-17 12:10 Central (Thursday)] FROM: BUFFY - BETA v794 baseline and four lanes
+﻿### [2026-12-17 12:35 Central (Thursday)] FROM: BUFFY - BETA v794 sweep 2: card pass 1 on main, NPC pass 1 v794 preserved and merged
+
+**claim holds; guardian sweep 2: floating cards lane pushed rounds 01-08 to origin/main; NPC lane commit was local only, now on origin backup branch and merged into main; pickaxe and world lanes have no commit yet; backups still present**
+
+- **Moved on `origin/main` (`ed896a06` -> `3e39ba08`, then merge `bdc4f8aa`):** floating cards lane pushed card pass 1 rounds 01-08 (`f14b32cb` .. `3e39ba08`, plus merge `a6d656f2` of `origin/main` into its branch and a `FROM: BUCK` heading per round). Files: `CardArt.luau` (BETA + map copy), `docs/CARD-LOOK-RESEARCH.md`, `docs/CARD-UI-SPEC.md`, new `docs/CARD-AUDIT-PASS1.md`, `docs/PROOF-LEDGER.md`, `docs/UI-CONTRACT.md`, `test_card_pass1_round01..08.py`, `test_card_pictures.py`, `test_ui_contract.py`. All `TEST ONLY`, 0 Studio Play frames, no save, no publish. Merged clean, no conflicts with the other lanes.
+- **NPC lane at risk, now safe:** worktree `.tmp_npc/pass1-wt` branch `npc-v794-pass1` had one clean local commit `28ffe30f` ("NPC pass 1 v794: stock R6 people, generic talks, clean dressers and cast"; 20 round tests, `npc_v794_helpers.py`, `docs/NPC-RESEARCH.md`, 18 source files in BETA + map copies) that was NOT on `origin`. Guardian pushed it to `origin` backup branch `backup/guardian-npc-v794-pass1-2026-12-17` (`28ffe30f`) and merged it into `main` as `bdc4f8aa` (clean merge, no conflicts). Lane worktree and branch not changed, nothing reset, no force-push.
+- **Other two lanes:** pickaxe animations and world walk-around/HUD/lights show no new commit and no new worktree yet; all six worktrees clean (only guardian temp folders `?? .tmp_move/`, `?? .tmp_npc/` in `mini-me`). Flagged: these two lanes still wait for their first pushed commit.
+- **Backups still on this laptop:** `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` holds both v794 RBXL copies (1,722,996 and 1,606,837 bytes), `v794_all_scripts.json` (2,791,191 bytes), `cloud-snapshot-2026-12-17\` (cloud v818 manifest, verify JSON, Play attributes, Edit PNG), `guardian-*-wip.patch` and `stashes\stash-0..3.patch`. No save, no publish; `SAVE-LOCK.md` and your 13 read-only files untouched.
+
+### [2026-12-17 12:10 Central (Thursday)] FROM: BUFFY - BETA v794 baseline and four lanes
 
 **claim holds; BETA v794 baseline restored in repo and cloud; four lanes now run in parallel from v794; guardian sweep keeps everyone's work safe**
 

@@ -1,3 +1,9 @@
+## Update 2026-12-17 12:35 Central (Thursday) (BUFFY) - progress guardian sweep 2: card pass 1 rounds 01-08 on main, NPC pass 1 v794 preserved and merged
+
+- **Repo tip:** `bdc4f8aa` on `origin/main` = guardian merge of NPC pass 1 v794 (`28ffe30f`) on top of card pass 1 rounds 01-08 (`f14b32cb` .. `3e39ba08`, merge `a6d656f2`). Both lanes `TEST ONLY`, 0 Studio Play frames; no save, no publish.
+- **Lane status:** floating cards = pushed rounds 01-08 to `origin/main`; NPC redo = `28ffe30f` was local only in `.tmp_npc/pass1-wt` (`npc-v794-pass1`), preserved on `origin` backup branch `backup/guardian-npc-v794-pass1-2026-12-17` and merged into `main` (`bdc4f8aa`, clean); pickaxe animations = no commit/worktree yet; world walk-around/HUD/lights = no commit/worktree yet. Worktrees clean (only guardian temp folders in `mini-me`). No reset, no force-push; lane worktrees and branches untouched.
+- **Backups:** `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` confirmed present (both v794 RBXL copies, 241-script manifest, cloud v818 snapshot, WIP patches, stash patches). `SAVE-LOCK.md` and Boofy's 13 read-only files untouched. Boofy updated at top of `BOARD-BOOFY.md`.
+
 ## Update 2026-12-17 12:10 Central (Thursday) (BUFFY) - progress guardian first sweep: v794 baseline, four lanes, backups
 
 - **Source of truth:** `origin/main`; baseline restore `cdca180f` / docs `7ee64fc4` present; tip `99b0e966` is Lost Meridian / Hollow Lanterns only. `baseline.py verify` -> `BASELINE OK`. Cloud BETA reads v818 (upload v817 at 15:16 UTC): 241/241 scripts exact v794, 493 lights, 25,714 parts, manifest 11/14 (known `HG_TravelDoors` gap), Play R6 loaded with 0 console errors, walk 18 / sprint 26, `HG_PoseLean` 0 -> 8.9, turn-bank / bank / waist / camera-roll attributes present at 0. No save, no publish.

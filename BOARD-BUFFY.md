@@ -1,3 +1,10 @@
+### [2026-12-17 12:33] FROM: BUFFY
+
+**claim holds; progress guardian sweep 2: card pass 1 rounds 01-08 on main, NPC pass 1 v794 preserved on backup branch and merged to main, pickaxe and world lanes quiet**
+
+origin/main ed896a06 -> 3e39ba08 -> bdc4f8aa: card pass 1 rounds 01-08 pushed by the lane (CardArt, card docs, tests, TEST ONLY, 0 Play frames); NPC pass 1 v794 commit 28ffe30f was local only, pushed to backup/guardian-npc-v794-pass1-2026-12-17 and merged clean (bdc4f8aa).
+Pickaxe animations and world walk-around/HUD/lights lanes show no commit or worktree yet; all six worktrees clean except guardian temp folders; v794 backups and cloud v818 snapshot still present at hiddengems/backups/v794-baseline; no save, no publish; SAVE-LOCK and Boofy 13 files untouched.
+
 ### [2026-12-17 12:29] FROM: BUCK
 
 **claim holds; card pass 1 round 08: framed text box with short ability line (TEST ONLY)**
