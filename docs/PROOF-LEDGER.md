@@ -1261,6 +1261,11 @@ One row per world audit pass 1 round (1 to 20). One row per map pass 3 round (1 
 
 
 | world pass 2 | 13 | Fault: SeamRush beacon light was Range 60 / Brightness 1.6 with a near-white Neon cap. Fix: lowered light to Range 40 / Brightness 1.15 and changed cap to muted 224,204,164 Glass in BETA and map copies. | pending | TEST ONLY |
+| world pass 2 | 13 | Fault: SeamRush beacon light was Range 60 / Brightness 1.6 with a near-white Neon cap. Fix: lowered light to Range 40 / Brightness 1.15 and changed cap to muted 224,204,164 Glass in BETA and map copies. | d44c02cf | TEST ONLY |
+| world pass 2 | 14 | Fault: GreatTreeRoute Lookout lantern was Brightness 1.6 / Range 22 and glared at the tree top. Fix: lowered light to Brightness 1.15 / Range 18 with colour and geometry kept in BETA and map copies. | 2590a6c2 | TEST ONLY |
+
+
+| world pass 2 | 15 | Fault: ServerGuard spawn ray could hit non-colliding decor or water, and BETA HG_SpawnFloor lacked CanQuery/CanTouch. Fix: added RespectCanCollide and IgnoreWater to both spawn rays and CanQuery/CanTouch=false to the BETA plate, preserving map patches. | pending | TEST ONLY |
 | card pass 3 | 3 | Fault/gap: floating card had no backing against bright or dark world. Fix: Card back plate centred at 1.04 x 1.03, #12100E at 0.35 transparency, soft 0.08 corner, ZIndex 0; one draw path kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 1 | Fault/gap: billboard redraw signature covered met/bond only. Fix: include name, rarity, zoneName and artId in refreshCardArt signature; one draw path kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 2 | Fault/gap: unmet billboard kept last breathing scale. Fix: else branch resets gui.Size to CARD_W_SCALE, CARD_H_SCALE; met breathe and loop guard kept. No Boofy read-only file touched. | pending | TEST ONLY |
@@ -1268,11 +1273,12 @@ One row per world audit pass 1 round (1 to 20). One row per map pass 3 round (1 
 | card pass 3 | 5 | Fault/gap: last card row sat tight against scroll bottom. Fix: scrollPad.PaddingBottom 12 px beside 6 px right pad; grid and layout filters kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 6 | Fault/gap: PARTY edge title had no divider. Fix: 1 px Title rule at y 16 in #6E675C at 0.35 transparency, ZIndex 1; slots, swap tap and edge draw kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 7 | Fault/gap: PARTY edge stayed visible with no other cards. Fix: initial edge.Visible false and drawEdge sets edge.Visible = #others > 0; swap tap and layout kept. No Boofy read-only file touched. | pending | TEST ONLY |
-| world pass 2 | 13 | Fault: SeamRush beacon light was Range 60 / Brightness 1.6 with a near-white Neon cap. Fix: lowered light to Range 40 / Brightness 1.15 and changed cap to muted 224,204,164 Glass in BETA and map copies. | d44c02cf | TEST ONLY |
-| world pass 2 | 14 | Fault: GreatTreeRoute Lookout lantern was Brightness 1.6 / Range 22 and glared at the tree top. Fix: lowered light to Brightness 1.15 / Range 18 with colour and geometry kept in BETA and map copies. | 2590a6c2 | TEST ONLY |
-
 | card pass 3 | 8 | Fault/gap: linear reveal grow ended abruptly. Fix: ease-out grow = 1 - (1 - grow) * (1 - grow) after 0.45 s base; 150 -> 264 width, aspect, 3 s close and skip keys kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 9 | Fault/gap: reveal long names clipped on one line and chip truncated at 196 px. Fix: wrapped centred name block y -112..-44 with 20 px chip gap; chip 220 px with end truncation. Timing, keys and aspect kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 10 | Fault/gap: reveal chip outline vanished on dark backdrop. Fix: UIStroke #6E675C, thickness 1, transparency 0.25 on revealChip; size, label, tap and corner kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | world pass 2 | 15 | Fault: ServerGuard spawn ray could hit non-colliding decor or water, and BETA HG_SpawnFloor lacked CanQuery/CanTouch. Fix: added RespectCanCollide and IgnoreWater to both spawn rays and CanQuery/CanTouch=false to the BETA plate, preserving map patches. | bcae2784 | TEST ONLY |
 | world pass 2 | 16 | Fault: BETA SeamFloor made decorative landing/steps/lips colliding and the floor non-queryable, causing stuck ledges and ray misses. Fix: added collide flag to part, only Seam floor collides/queries, trim is non-colliding in BETA (map already matched). | pending | TEST ONLY |
+
+| card pass 3 | 11 | Fault/gap: tap page bond bar had square ends. Fix: UICorner radius UDim.new(1, 0) on Bond track and Bond fill; 0.86 position, rank colour, 0.82 width, Bond line and 0.94 heritage kept. No Boofy read-only file touched. | pending | TEST ONLY |
+| card pass 3 | 12 | Fault/gap: tap page title bar was flat. Fix: static Page title bevel UIGradient, neutral #3A322C to #26211D, rotation 90, parent titleBar; no tween, title highlight and name kept. No Boofy read-only file touched. | pending | TEST ONLY |
+| card pass 3 | 13 | Fault/gap: heritage row sat tight under bond readout. Fix: Heritage rule at (0.09, 0.934) size (0.82, 0.004) in FRAME_RIM, ZIndex 3, inside heritage guard; 0.94 line kept. No Boofy read-only file touched. | pending | TEST ONLY |

@@ -819,6 +819,11 @@ function CardArt.page(parent, g, opts)
 	band.ZIndex = 3
 	local titleBar = frame(page, "Page title bar", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.88, 0.13), TITLE_BAR_INK)
 	titleBar.ZIndex = 1
+	local pageTitleGrad = Instance.new("UIGradient")
+	pageTitleGrad.Name = "Page title bevel"
+	pageTitleGrad.Color = ColorSequence.new(Color3.fromRGB(58, 50, 44), Color3.fromRGB(38, 33, 29))
+	pageTitleGrad.Rotation = 90
+	pageTitleGrad.Parent = titleBar
 	local pageTitleTop = frame(page, "Page title highlight", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.88, 0.005), TITLE_HIGHLIGHT_INK)
 	pageTitleTop.ZIndex = 2
 	local heading = text(page, "Name", { x = 0.09, y = 0.045, w = 0.82, h = 0.12 }, DISPLAY, PAGE_INK, g.name)
@@ -869,14 +874,22 @@ function CardArt.page(parent, g, opts)
 	facts.ZIndex = 5
 	local bondTrack = frame(page, "Bond track", UDim2.fromScale(0.09, 0.86), UDim2.fromScale(0.82, 0.022), RARITY_BAR_INK)
 	bondTrack.ZIndex = 2
+	local bondTrackCorner = Instance.new("UICorner")
+	bondTrackCorner.CornerRadius = UDim.new(1, 0)
+	bondTrackCorner.Parent = bondTrack
 	local bondFill = frame(bondTrack, "Bond fill", UDim2.fromScale(0, 0), UDim2.fromScale(math.clamp(rawBond, 0, 1), 1), rank.colour)
 	bondFill.ZIndex = 3
+	local bondFillCorner = Instance.new("UICorner")
+	bondFillCorner.CornerRadius = UDim.new(1, 0)
+	bondFillCorner.Parent = bondFill
 	local bondLine = text(page, "Bond line", { x = 0.09, y = 0.888, w = 0.82, h = 0.045 }, Enum.Font.BuilderSansBold, PAPER,
 		string.format("LV %d - BOND %d%%", level, bondPercent))
 	bondLine.TextXAlignment = Enum.TextXAlignment.Left
 	bondLine.ZIndex = 5
 	-- Pass 108: heritage is a plain label on the tap page only. It never shows on the card face.
 	if g.heritage and g.heritage ~= "" then
+		local heritageRule = frame(page, "Heritage rule", UDim2.fromScale(0.09, 0.934), UDim2.fromScale(0.82, 0.004), FRAME_RIM)
+		heritageRule.ZIndex = 3
 		local heritageLine = text(page, "Heritage", { x = 0.09, y = 0.94, w = 0.82, h = 0.05 }, Enum.Font.BuilderSans,
 			trimOf(g), g.heritage)
 		heritageLine.TextXAlignment = Enum.TextXAlignment.Left

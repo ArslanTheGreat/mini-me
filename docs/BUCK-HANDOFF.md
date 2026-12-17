@@ -1,3 +1,7 @@
+## Update 2026-12-17 13:40 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4040 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
 ## Update 2026-12-17 13:40 Central (Thursday) (BUCK) - world audit pass 2 round 16 (TEST ONLY)
 
 - **Round 16:** SeamFloor BETA now uses the shared map collider contract (single colliding/queryable Seam floor, non-colliding landing/steps/lips) while map copy keeps its extra guards; test_world_pass2_round16 failed first then 2 OK.

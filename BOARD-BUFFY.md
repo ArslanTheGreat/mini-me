@@ -1,8 +1,33 @@
 ### [2026-12-17 13:40] FROM: BUCK
 
+**claim holds; world pass 2 synced with current main: mirror 4040 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4040; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:40] FROM: BUCK
+
 **claim holds; world pass 2 round 16: Seam floor trim no longer collides and floor is queryable (TEST ONLY)**
 
 Ported the map SeamFloor collider contract to BETA: part takes collide, CanCollide/CanQuery follow collide ~= false; Seam floor slab is solid/queryable while landing, 3 steps and 2 lips are non-colliding trim. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; card pass 3 round 13: tap page heritage divider rule (TEST ONLY)**
+
+CardArt adds a thin FRAME_RIM Heritage rule above heritage on the tap page inside the heritage guard.
+test_card_pass3_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:39] FROM: BUCK
+
+**claim holds; card pass 3 round 12: tap page title bevel gradient (TEST ONLY)**
+
+CardArt adds a static neutral Page title bevel UIGradient to Page title bar; no tween, title highlight and name kept.
+test_card_pass3_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:38] FROM: BUCK
+
+**claim holds; card pass 3 round 11: tap page rounded bond bar caps (TEST ONLY)**
+
+CardArt adds full UICorner radius to Bond track and Bond fill; positions, rank colour, Bond line and heritage kept.
+test_card_pass3_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:38] FROM: BUCK
 
