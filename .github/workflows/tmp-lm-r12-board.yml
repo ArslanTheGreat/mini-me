@@ -1,0 +1,69 @@
+name: tmp-lm-r12-board
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/entries/lm_board_r12.md'
+permissions:
+  contents: write
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update board, lock header and remove temp helpers
+        run: |
+          git config user.name "Buffy"
+          git config user.email "buffy@users.noreply.github.com"
+          python3 - <<'PY'
+          import subprocess, time
+          from pathlib import Path
+
+          def git(*args, check=True):
+              return subprocess.run(["git", *args], check=check)
+
+          entry = Path(".github/entries/lm_board_r12.md").read_text(encoding="utf-8").strip("\n")
+
+          bp = Path("BOARD-BOOFY.md")
+          s = bp.read_text(encoding="utf-8")
+          start = s.find("### [2026-12-17 22:10 UTC] FROM: BUFFY - LOST MERIDIAN")
+          if start >= 0:
+              nxt = s.find("\n### [", start + 5)
+              if nxt < 0:
+                  nxt = len(s)
+              s = s[:start] + entry + "\n" + s[nxt:]
+          else:
+              s = entry + "\n\n" + s
+          bp.write_text(s, encoding="utf-8", newline="")
+
+          lp = Path("SAVE-LOCK.md")
+          raw = lp.read_bytes()
+          bom = raw.startswith(b"\xef\xbb\xbf")
+          out = []
+          for l in raw.decode("utf-8-sig").replace("\r\n", "\n").split("\n"):
+              if l.startswith("HOLDER:"):
+                  out.append("HOLDER: PARTNER (Buffy)")
+              elif l.startswith("SINCE:"):
+                  out.append("SINCE: 2026-12-17 22:14 UTC")
+              elif l.startswith("RELEASED BY:"):
+                  out.append("RELEASED BY: PARTNER (Buffy) 2026-12-17 23:55 UTC")
+              else:
+                  out.append(l)
+          lp.write_bytes((b"\xef\xbb\xbf" if bom else b"") + "\n".join(out).encode("utf-8"))
+
+          git("add", "BOARD-BOOFY.md", "SAVE-LOCK.md")
+          for f in [".github/entries/lm_board_r12.md", ".github/workflows/tmp-lm-r12-board.yml", ".github/workflows/tmp-lm-r12b-lock.yml", ".github/entries/lm_r12_lock.txt"]:
+              subprocess.run(["git", "rm", "-q", "--ignore-unmatch", f])
+          git("commit", "-q", "-m", "Round 12 Lost Meridian: board entry, lock release, helper cleanup")
+          for attempt in range(10):
+              subprocess.run(["git", "fetch", "-q", "origin", "main"])
+              subprocess.run(["git", "rebase", "-q", "origin/main"])
+              if subprocess.run(["git", "push", "-q", "origin", "HEAD:main"]).returncode == 0:
+                  print("BOARD_UPDATED")
+                  break
+              time.sleep(5)
+          else:
+              raise SystemExit(1)
+          PY
