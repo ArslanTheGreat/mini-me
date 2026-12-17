@@ -79,4 +79,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass4_round12.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - standers turn only to same-level players
+
+- **Fault / gap:** turnBody only checked flat distance, so a stander could swing around to face a player on a roof or ledge above. Fix: turnBody only turns to a player within 3.5 studs in height, otherwise it looks home.
+- **Test:** `scripts/test/test_npc_pass4_round13.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

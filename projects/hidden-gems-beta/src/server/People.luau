@@ -476,7 +476,7 @@ local function turnBody(entry, dt: number, nearest: Vector3?, best: number)
 		return
 	end
 	local target = nil
-	if nearest and best < 7 then
+	if nearest and best < 7 and math.abs(nearest.Y - root.Position.Y) <= 3.5 then
 		local dx, dz = nearest.X - root.Position.X, nearest.Z - root.Position.Z
 		if dx * dx + dz * dz > 0.04 then
 			target = CFrame.lookAt(root.Position, Vector3.new(nearest.X, root.Position.Y, nearest.Z))
