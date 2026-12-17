@@ -10,3 +10,24 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a neutral outer Back shadow frame at 1.14 x 1.12 behind Back drop with corner 0.1 and 0.72 transparency; back size, edge and inset kept.
 - **Test:** `scripts/test/test_card_pass8_round01.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 13-line back shadow block present. TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - card face bottom base lip
+
+- **Fault / gap:** the 2 px rim and inner hairline had no bottom lip, so the lower card edge lost depth against a bright background at billboard size.
+- **Fix:** add a neutral Frame base 84 x 1 line at 6, 136 with 0.65 transparency and ZIndex 2 after Frame foot and before Frame side; all pinned frame lines kept.
+- **Test:** `scripts/test/test_card_pass8_round02.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Frame base block present. TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - rank badge top highlight
+
+- **Fault / gap:** the solid rank plate read flat and its letter merged with the top edge at a small billboard size.
+- **Fix:** add a static neutral Badge top 12 x 1 line inside rankBadge at 1, 1 with 0.35 transparency and ZIndex 6 after the 2 px corner; rank text and edge kept.
+- **Test:** `scripts/test/test_card_pass8_round03.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Badge top block present. TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - rarity plate lower lip
+
+- **Fault / gap:** the rarity word plate ended in a dark edge only, so its strip blurred into the text box below at distance.
+- **Fix:** add a neutral Rarity lip 84 x 1 line at 6, 103 with 0.6 transparency and ZIndex 4 after Rarity edge and before the text box; rarity strip, shine, sheen and rank badge kept.
+- **Test:** `scripts/test/test_card_pass8_round04.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Rarity lip block present. TEST ONLY, 0 Studio Play frames.
