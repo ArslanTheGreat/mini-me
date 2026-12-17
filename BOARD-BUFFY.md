@@ -1,3 +1,10 @@
+### [2026-12-17 13:21] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 round 02: named mouth and brows from hair and accent (TEST ONLY)**
+
+Faces had one unnamed mouth and no brows, so every person looked the same. Fix: faceOn takes accent and browColour, names the mouth, eyes and two brows, and People.build passes cfg.accent or cfg.hair for the mouth with cfg.hair or cfg.accent for the brows.
+test_npc_pass2_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:20] FROM: BUCK
 
 **claim holds; NPC pass 2 v794 round 01: varied height and width scale (TEST ONLY)**
