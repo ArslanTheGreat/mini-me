@@ -31,4 +31,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass5_round04.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - area fallback outfit colours
+
+- **Fault / gap:** People.build used the same blue shirt and grey trousers when cfg.shirt or cfg.trousers was missing, so area outfits did not vary. Fix: AREA_SHIRT and AREA_TROUSERS palettes fill missing colours while explicit colours still win.
+- **Test:** `scripts/test/test_npc_pass5_round05.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

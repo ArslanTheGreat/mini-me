@@ -65,6 +65,22 @@ local AREA_FACE = {
 
 local FACE_STYLES = { round = true, narrow = true, bright = true }
 
+local AREA_SHIRT = {
+	shop = Color3.fromRGB(148, 96, 72),
+	plaza = Color3.fromRGB(96, 148, 116),
+	well = Color3.fromRGB(64, 112, 128),
+	forge = Color3.fromRGB(104, 84, 78),
+	street = Color3.fromRGB(132, 104, 72),
+}
+
+local AREA_TROUSERS = {
+	shop = Color3.fromRGB(70, 60, 54),
+	plaza = Color3.fromRGB(60, 68, 80),
+	well = Color3.fromRGB(48, 56, 70),
+	forge = Color3.fromRGB(54, 50, 48),
+	street = Color3.fromRGB(72, 64, 52),
+}
+
 local MAX_CLOTHING_ID = 1e15
 
 local function clothingId(value: any): number?
@@ -160,13 +176,13 @@ function People.build(cfg): Model?
 		warn("[People] refused a missing or malformed person cfg")
 		return nil
 	end
-	local skin = cfg.skin or Color3.fromRGB(232, 196, 168)
-	local shirt = cfg.shirt or Color3.fromRGB(72, 104, 148)
-	local trousers = cfg.trousers or Color3.fromRGB(58, 62, 74)
 	local areaName = if type(cfg.area) == "string" then trimmed(cfg.area) else nil
 	if not areaName or areaName == "" then
 		areaName = "town"
 	end
+	local skin = cfg.skin or Color3.fromRGB(232, 196, 168)
+	local shirt = cfg.shirt or AREA_SHIRT[areaName] or Color3.fromRGB(72, 104, 148)
+	local trousers = cfg.trousers or AREA_TROUSERS[areaName] or Color3.fromRGB(58, 62, 74)
 	local areaFace = AREA_FACE[areaName] or "round"
 	if not FACE_STYLES[areaFace] then
 		areaFace = "round"

@@ -5,6 +5,11 @@
 Clean 4-line Bond fill top block present between the fill corner and bond line.
 test_card_pass9_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+**claim holds; NPC pass 5 v794 round 05: area fallback outfit colours (TEST ONLY)**
+
+People.build used the same blue shirt and grey trousers when cfg.shirt or cfg.trousers was missing, so area outfits did not vary. Fix: AREA_SHIRT and AREA_TROUSERS palettes fill missing colours while explicit colours still win.
+test_npc_pass5_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:29] FROM: BUCK
 
 **claim holds; NPC pass 5 v794 round 04: Deep Well girl area tag (TEST ONLY)**
