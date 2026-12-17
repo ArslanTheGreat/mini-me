@@ -140,6 +140,12 @@ test_npc_pass4_round11 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 ### [2026-12-17 14:52] FROM: BUCK
 
+**claim holds; world pass 4 round 13: BETA Guidance detects string-keyed cores in old saves (TEST ONLY)**
+
+BETA Guidance.luau legacyKind adds pairs(profile.cores) fallback returning took before wallet, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:52] FROM: BUCK
+
 **claim holds; NPC pass 4 v794 round 10: doorways stay clear of people and trails (TEST ONLY)**
 
 folk could be placed or walked within 4.5 studs of a doorway and block it. Fix: clearOfDoors rejects doorway spots and path samples inside 4.5 studs.

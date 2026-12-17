@@ -305,6 +305,12 @@ local function legacyKind(profile: any): string?
 	if type(profile.cores) == "table" and #profile.cores > 0 then
 		return "took"
 	end
+	-- Pass 5 round 17: a save round trip can turn core keys into strings, where #cores is 0.
+	if type(profile.cores) == "table" then
+		for _ in pairs(profile.cores) do
+			return "took"
+		end
+	end
 	local wallet = type(profile.wallet) == "table" and profile.wallet or {}
 	for _, kind in ipairs({ "shards", "glimmer", "lumen" }) do
 		if (tonumber(wallet[kind]) or 0) > 0 then

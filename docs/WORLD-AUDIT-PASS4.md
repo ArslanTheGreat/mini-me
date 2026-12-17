@@ -93,4 +93,11 @@ Pass 4 of the world / walk-around lane, starting from current main after the pas
 - **Test:** `scripts/test/test_world_pass4_round12.py` failed first (2 tests, 2 failures), then passed (2 tests OK; map floor/light mood tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - BETA Guidance legacyKind detects string-keyed cores
+
+- **Fault / gap:** BETA `Guidance.luau` legacyKind only checked `#profile.cores > 0`, so an old save whose core keys became strings after a round trip looked empty and restarted the player at TAKE THE CORE.
+- **Fix:** Added the map's `pairs(profile.cores)` fallback returning `took` for any non-empty core table before the wallet check, keeping existing tutorial/pick/#cores evidence.
+- **Test:** `scripts/test/test_world_pass4_round13.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
