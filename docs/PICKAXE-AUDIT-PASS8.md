@@ -87,3 +87,10 @@
 - Fix: Add RETURN_HOLD_BACK_CUT 0.25 and shorten hold by clamp(1 - back * holdBackCut, 0.5, 1) after the strafe hold cut, keeping the pass 7 round 12 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass8_round12.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 13: Streak slash core
+
+- Fault: Hit streak left the slash core at the base stage value, so the streak arc did not deepen its mid heat.
+- Fix: Add PickaxeJuice.hitStreakCore(streak) clamped to 0..0.24 and 1.0..1.12, scale the slash core by it before the hot colour mix, and keep the pass 7 round 13 pins.
+- Test: `scripts/test/test_pickaxe_feel_pass8_round13.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
