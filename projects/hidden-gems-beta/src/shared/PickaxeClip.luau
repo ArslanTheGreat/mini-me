@@ -391,6 +391,27 @@ function PickaxeClip.patternStep(state, dt: number)
 		activeStage = 0
 	end
 	state.activeStage = math.floor(activeStage)
+	-- Pass 11 round 3: corrupted counters must not stall or crash the pattern clock.
+	local elapsed = tonumber(state.elapsed)
+	if not elapsed or not (elapsed >= 0) or elapsed == math.huge then
+		elapsed = 0
+	end
+	state.elapsed = elapsed
+	local idle = tonumber(state.idle)
+	if not idle or not (idle >= 0) or idle == math.huge then
+		idle = 0
+	end
+	state.idle = idle
+	local loops = tonumber(state.loops)
+	if not loops or not (loops >= 0) or loops == math.huge then
+		loops = 0
+	end
+	state.loops = math.floor(loops)
+	local resets = tonumber(state.resets)
+	if not resets or not (resets >= 0) or resets == math.huge then
+		resets = 0
+	end
+	state.resets = math.floor(resets)
 	state.idle += step
 	if state.activeStage ~= 0 then
 		local fromStage = state.activeStage

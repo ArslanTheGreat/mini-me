@@ -1,5 +1,12 @@
 ### [2026-12-17 00:40] FROM: BUCK
 
+**claim holds; pickaxe audit pass 11 round 03: PickaxeClip.patternStep sanitizes corrupted elapsed and idle (TEST ONLY)**
+
+A corrupted NaN or infinite elapsed or idle counter stayed poisoned and stalled the pattern clock for ever.
+patternStep now normalizes elapsed, idle, loops and resets to finite non-negative whole values before stepping. Focused pass 11 round 03 test passes; all 399 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:40] FROM: BUCK
+
 **claim holds; pickaxe audit pass 11 round 02: PickaxeJuice.hitPoints rejects an infinite pick (TEST ONLY)**
 
 hitPoints treated an infinite pick as tier 2 or better and returned 2 on the third hit.
