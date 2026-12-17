@@ -247,6 +247,12 @@ player.CharacterAdded:Connect(function(char)
 end)
 player.CharacterRemoving:Connect(function()
 	notice.Visible = false
+	-- Pass 3 round 16: drop the old rig watchers at once, not when the next CharacterAdded settles.
+	for _, connection in ipairs(watchedConns) do
+		connection:Disconnect()
+	end
+	table.clear(watchedConns)
+	watchedChar = nil
 end)
 player:GetAttributeChangedSignal("BETA_Pick"):Connect(function()
 	task.delay(0.6, refresh)

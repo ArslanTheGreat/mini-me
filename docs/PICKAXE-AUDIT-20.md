@@ -77,6 +77,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 3 round 16** - Disconnect old character watchers on CharacterRemoving. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass3_round16.py`. Proof: `captures/pickaxe-audit-pass3/round-16/`.
+
 - **Pass 3 round 15** - Bind PickaxeClient when ToolId replicates late. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass3_round15.py`. Proof: `captures/pickaxe-audit-pass3/round-15/`.
 
 - **Pass 3 round 14** - Do not swing on a mobile camera drag. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass3_round14.py`. Proof: `captures/pickaxe-audit-pass3/round-14/`.
