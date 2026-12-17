@@ -1,5 +1,12 @@
 ### [2026-12-17 14:51] FROM: BUCK
 
+**claim holds; card pass 7 round 17: reveal chip id type guard (TEST ONLY)**
+
+Fault/gap: announceCard accepted any girlId, so a table id could print a table address in the chip and pendingGirl. Fix: return early when girlId is not a string or number before girl lookup; chip clean, width clamp and visible flag kept. No Boofy read-only file touched.
+test_card_pass7_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
+
 **claim holds; card pass 7 round 16: billboard card back rim line (TEST ONLY)**
 
 Fault/gap: the card back had a drop edge and a hidden inset but no visible inner rim in the narrow margin around the face, so the back read flat at billboard size. Fix: add Back rim line frame at 0.985 x 0.99 of back with neutral 1 px stroke at 0.55 transparency, after Back edge and before Back inset; back size, edge and inset kept. No Boofy read-only file touched.

@@ -604,6 +604,9 @@ local pendingGirl = nil
 local playReveal -- defined below, after the reveal UI
 
 local function announceCard(girlId)
+	if type(girlId) ~= "string" and type(girlId) ~= "number" then
+		return
+	end
 	local girl = girlById(girlId)
 	pendingGirl = girlId
 	-- pass 130: ASCII only. The middle dot rendered as two broken characters in the place (`-`).

@@ -116,4 +116,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass7_round16.py` failed first, then passed; test_card_pass4_round07, test_card_pass6_round01 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 17 - reveal chip id type guard
+
+- **Fault / gap:** `announceCard` accepted any `girlId`, so a table id could print a table address in the chip and be stored as `pendingGirl`.
+- **Fix:** added an early return in `announceCard` when `girlId` is not a string or number, before the girl lookup.
+- **Test:** `scripts/test/test_card_pass7_round17.py` failed first, then passed; test_card_pass5_round14, test_card_pass6_round12 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
