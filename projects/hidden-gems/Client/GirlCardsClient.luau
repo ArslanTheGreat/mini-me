@@ -286,6 +286,7 @@ pageClose.Activated:Connect(function()
 	page.Visible = false
 end)
 pageClose.Activated:Connect(function()
+	detailGirlId = nil
 	if detail then
 		detail.Visible = false
 	end
@@ -482,6 +483,7 @@ detail.ZIndex = 36
 detail.Parent = page
 detail.Activated:Connect(function()
 	detail.Visible = false
+	detailGirlId = nil
 end)
 
 detailPanel = Instance.new("TextButton")
@@ -567,6 +569,7 @@ detailClose.Name = "Detail close"
 detailClose.ZIndex = 39
 detailClose.Activated:Connect(function()
 	detail.Visible = false
+	detailGirlId = nil
 end)
 
 detailScroll = Instance.new("ScrollingFrame")
@@ -1175,6 +1178,7 @@ local function togglePage(on)
 		drawPageNow()
 	elseif detail then
 		detail.Visible = false
+		detailGirlId = nil
 	end
 end
 
@@ -1191,6 +1195,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
 		detail.Visible = false
 	elseif input.KeyCode == Enum.KeyCode.Escape and page.Visible then
 		page.Visible = false
+		detailGirlId = nil
 		if detail then
 			detail.Visible = false
 		end

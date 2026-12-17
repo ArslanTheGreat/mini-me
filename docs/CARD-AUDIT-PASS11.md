@@ -115,3 +115,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** attach the grid tap button only when girl.met and the girl id is a non-nil finite string or number
 - **Test:** `scripts/test/test_card_pass11_round16.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
 - **Proof:** GirlCardsClient guards the grid tap button against nil, NaN and infinite ids. TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - detail id cleanup
+
+- **Fault / gap:** closing the card detail left detailGirlId set, so a later refresh could reopen a closed detail panel
+- **Fix:** clear detailGirlId on detail tap, detail close, page toggle and Escape close paths while keeping the quiet detail hide block
+- **Test:** `scripts/test/test_card_pass11_round17.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient clears detailGirlId when the detail panel closes so refresh does not reopen it. TEST ONLY, 0 Studio Play frames.

@@ -1,3 +1,10 @@
+### [2026-12-17 17:07] FROM: BUCK
+
+**claim holds; card look pass 11 round 17: detail id cleanup (TEST ONLY)**
+
+GirlCardsClient clears detailGirlId when the detail panel closes so refresh does not reopen it.
+test_card_pass11_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:06] FROM: BUCK
 
 **claim holds; card look pass 11 round 16: grid tap valid id guard (TEST ONLY)**
