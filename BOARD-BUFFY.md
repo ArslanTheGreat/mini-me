@@ -1,3 +1,9 @@
+### [2026-12-17 14:44] FROM: BUCK
+
+**claim holds; world pass 4 round 4: BETA FallRig double-start guard added (TEST ONLY)**
+
+BETA FallRig.luau adds started flag and early return before FallRig.build(); map-only HG_Beta_PlaceInfo guard remains map-only. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:42] FROM: BUCK
 
 **claim holds; world pass 4 round 3: DeepWellClient viewport reads reject non-finite values (TEST ONLY)**

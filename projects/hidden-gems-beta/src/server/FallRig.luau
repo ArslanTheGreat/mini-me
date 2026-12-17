@@ -60,7 +60,13 @@ function FallRig.build(): (Folder, number)
 	return folder, n
 end
 
+local started = false
+
 function FallRig.start()
+	if started then
+		return
+	end
+	started = true
 	FallRig.build()
 end
 
