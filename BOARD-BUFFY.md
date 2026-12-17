@@ -12007,5 +12007,5 @@ is already in place.
 
 
 <!-- pickaxe-feel-pass5:start -->
-Pickaxe feel pass 5 round 13/20: Streak spark stagger. Add PickaxeJuice.hitStreakStagger(streak) clamped to 0..0.24 and 0.6..1.0, scale the spark stagger by it in PickaxeJuiceClient, and update the pass 3 round 16 pin. Focused test test_pickaxe_feel_pass5_round13.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
+Pickaxe feel pass 5 round 14/20: Streak impact glow. Add PickaxeJuice.hitStreakGlow(streak) clamped to 0..0.24 and 0..1, raise impact frame opacity by glow * 0.08 in PickaxeJuiceClient, and update the pass 1 round 12 pin. Focused test test_pickaxe_feel_pass5_round14.py failed first then passed; TEST ONLY, 0 Studio Play frames; Studio Play checklist owed on TahaLaptop.
 <!-- pickaxe-feel-pass5:end -->

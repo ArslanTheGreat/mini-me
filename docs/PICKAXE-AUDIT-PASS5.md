@@ -94,3 +94,10 @@
 - Fix: Add PickaxeJuice.hitStreakStagger(streak) clamped to 0..0.24 and 0.6..1.0, scale the spark stagger by it in PickaxeJuiceClient, and update the pass 3 round 16 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass5_round13.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 14: Streak impact glow
+
+- Fault: Streak heat kept the same impact frame opacity, so the frame did not read brighter on follow-up hits.
+- Fix: Add PickaxeJuice.hitStreakGlow(streak) clamped to 0..0.24 and 0..1, raise impact frame opacity by glow * 0.08 in PickaxeJuiceClient, and update the pass 1 round 12 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass5_round14.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
