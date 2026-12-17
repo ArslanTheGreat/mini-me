@@ -403,6 +403,14 @@ function ToolOwn.equip(player, id): string
 			humanoid:EquipTool(tool)
 		end
 		task.wait(0.05)
+		-- Pass 7 round 5: the body can die or respawn during the 0.05 s wait.
+		if player.Character ~= char or not char.Parent then
+			return "body changed"
+		end
+		local liveHum = char:FindFirstChildOfClass("Humanoid")
+		if not liveHum or (type(liveHum.Health) == "number" and liveHum.Health <= 0) then
+			return "dead humanoid"
+		end
 		local hand = ToolOwn.equipped(player, id)
 		local line = if hand then ("in hand " .. hand.Name) else "not in the hand"
 		print(string.format("[ToolOwn] %s equip %s -> %s", player.Name, tostring(id), line))
