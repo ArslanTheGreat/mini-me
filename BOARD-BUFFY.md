@@ -1,135 +1,3 @@
-### [2026-12-17 17:07] FROM: BUCK
-
-**claim holds; card look pass 11 round 17: detail id cleanup (TEST ONLY)**
-
-GirlCardsClient clears detailGirlId when the detail panel closes so refresh does not reopen it.
-test_card_pass11_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 17:06] FROM: BUCK
-
-**claim holds; card look pass 11 round 16: grid tap valid id guard (TEST ONLY)**
-
-GirlCardsClient guards the grid tap button against nil, NaN and infinite ids.
-test_card_pass11_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 17:05] FROM: BUCK
-
-**claim holds; card look pass 11 round 15: back drop base line (TEST ONLY)**
-
-GirlCompanions adds a neutral Back drop base line inside the back drop before the card back.
-test_card_pass11_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 17:05] FROM: BUCK
-
-**claim holds; card look pass 11 round 14: description sentence truncate guard (TEST ONLY)**
-
-CardArt sets TextTruncate AtEnd on the ability sentence so long text stays inside its box.
-test_card_pass11_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 17:05] FROM: BUCK
-
-**claim holds; card look pass 11 round 13: detail id guard (TEST ONLY)**
-
-GirlCardsClient openDetail requires a valid string or finite number id and closes the detail otherwise.
-test_card_pass11_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 17:05] FROM: BUCK
-
-**claim holds; card look pass 11 round 12: detail title dark stroke (TEST ONLY)**
-
-GirlCardsClient detailTitle gets a dark text stroke for contrast on the stone panel.
-test_card_pass11_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 17:05] FROM: BUCK
-
-**claim holds; card look pass 11 round 11: detail scroll reset (TEST ONLY)**
-
-GirlCardsClient resets the detail scroll to the top when a card detail opens.
-test_card_pass11_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 17:04] FROM: BUCK
-
-**claim holds; card look pass 11 round 10: detail title shows safe girl name (TEST ONLY)**
-
-GirlCardsClient openDetail sets a safe name in the detail title with fallback.
-test_card_pass11_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 17:04] FROM: BUCK
-
-**claim holds; card look pass 11 round 09: escape closes detail first (TEST ONLY)**
-
-GirlCardsClient Escape handling closes detail before page so one Escape backs out of the card detail.
-test_card_pass11_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 17:04] FROM: BUCK
-
-**claim holds; card look pass 11 round 08: detail card mount sleeve (TEST ONLY)**
-
-GirlCardsClient adds a Detail mount sleeve behind the detail card and lays it out with the card.
-test_card_pass11_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 17:03] FROM: BUCK
-
-**claim holds; card look pass 11 round 07: detail panel foot line (TEST ONLY)**
-
-GirlCardsClient adds a Detail foot line inside the card detail panel before the close button.
-test_card_pass11_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 17:03] FROM: BUCK
-
-**claim holds; card look pass 11 round 06: detail header rule (TEST ONLY)**
-
-GirlCardsClient adds a Detail rule inside the card detail panel under the header title.
-test_card_pass11_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 17:03] FROM: BUCK
-
-**claim holds; card look pass 11 round 05: detail panel top line (TEST ONLY)**
-
-GirlCardsClient adds a Detail top line inside the card detail panel before the title.
-test_card_pass11_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 17:02] FROM: BUCK
-
-**claim holds; card look pass 11 round 04: mount top highlight (TEST ONLY)**
-
-GirlCardsClient adds a Mount top highlight inside the Card mount before the lead rim check.
-test_card_pass11_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 17:02] FROM: BUCK
-
-**claim holds; card look pass 11 round 03: mount base line (TEST ONLY)**
-
-GirlCardsClient adds a Mount base line inside the Card mount before the lead rim check.
-test_card_pass11_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 17:02] FROM: BUCK
-
-**claim holds; card look pass 11 round 02: binder header rule (TEST ONLY)**
-
-GirlCardsClient adds a Binder rule across the collection page above the filters.
-test_card_pass11_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 17:01] FROM: BUCK
-
-**claim holds; card look pass 11 round 01: back inset top line (TEST ONLY)**
-
-GirlCompanions adds a Back inset top line inside the back inset before the holder.
-test_card_pass11_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 16:47] FROM: BUCK
-
-**claim holds; world pass 6 close-out: 20 of 20 rounds fixed, mirror 4515 (TEST ONLY)**
-
-Closed pass 6 after 20 fail-first rounds on copy realignment, Guidance readouts/prompts/state, VillageCavern Landing/matte/post/shadow/shutdown, FallSave gate/stuck rescue, ServerGuard spawn reference and TravelDoors prompt guard. Close-out repairs: removed invalid BETA MoodLight require (v794 has no module), R6 covers strict spawn/cut types, R10 keeps Guidance prompt distance 9 plus ServerGuard deep-cave limit, R20 keeps direct destination guard. Focused R1-R20 and current main lane pins pass; full suite 4515 tests with only mirror-count lines before maintain sync. Studio Play checklist owed on TahaLaptop; 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy's read-only files untouched; R6/C0 only; no Right Shoulder.Transform; no R15.
-
-### [2026-12-17 16:53] FROM: BUCK
-
-**claim holds; card pass 10 closed on the repo side (TEST ONLY)**
-
-20 fresh rounds for plate caps, page feet, short-screen filter hide, billboard base, reveal hint stroke and odd-data safety; 20 hashed ledger rows.
-Focused card suite OK (skipped=31); 4562 tests mirrored; Studio Play checklist owed on TahaLaptop; 0 Studio Play frames; no save, no publish.
-
 ### [2026-12-17 22:50] FROM: BUCK
 
 **claim holds; pickaxe audit pass 19 round 20: MiningService.onPrompt sanitizes the Regrow attribute (TEST ONLY)**
@@ -291,12 +159,47 @@ Full suite 4487 tests, 2 real MoodLight failures left; mirror 4483 vs 4487 left 
 docs/WHERE-WE-ARE.md, docs/CURRENT-STATE.md and docs/BUCK-HANDOFF.md carry the 15:31 Central snapshot on main c33db269: newest completed passes per lane, BETA saved v794, published v681, SAVE-LOCK held by PARTNER (Buffy) for Lost Meridian round 12, blocked third Play pass, and the open owner calls unchanged.
 No game source, no test edit, no SAVE-LOCK edit, no save or publish. queue_check and proof_ledger clean; maintain.py --check is red on pre-existing main test failures (11 failures, 4 errors) and count mirror 4393 vs 4401, reported.
 
+### [2026-12-17 17:07] FROM: BUCK
+
+**claim holds; card look pass 11 round 18: detail title reset on bad open (TEST ONLY)**
+
+GirlCardsClient resets the detail title to CARD on a rejected detail target.
+test_card_pass11_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:07] FROM: BUCK
+
+**claim holds; card look pass 11 round 17: detail id cleanup (TEST ONLY)**
+
+GirlCardsClient clears detailGirlId when the detail panel closes so refresh does not reopen it.
+test_card_pass11_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:06] FROM: BUCK
 
 **claim holds; card look pass 11 round 16: grid tap valid id guard (TEST ONLY)**
 
 GirlCardsClient guards the grid tap button against nil, NaN and infinite ids.
 test_card_pass11_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:05] FROM: BUCK
+
+**claim holds; card look pass 11 round 15: back drop base line (TEST ONLY)**
+
+GirlCompanions adds a neutral Back drop base line inside the back drop before the card back.
+test_card_pass11_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:05] FROM: BUCK
+
+**claim holds; card look pass 11 round 14: description sentence truncate guard (TEST ONLY)**
+
+CardArt sets TextTruncate AtEnd on the ability sentence so long text stays inside its box.
+test_card_pass11_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:05] FROM: BUCK
+
+**claim holds; card look pass 11 round 13: detail id guard (TEST ONLY)**
+
+GirlCardsClient openDetail requires a valid string or finite number id and closes the detail otherwise.
+test_card_pass11_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 17:05] FROM: BUCK
 
@@ -321,27 +224,6 @@ test_card_pass11_round11 failed first then passed; TEST ONLY, 0 Studio Play fram
 - **Merge damage fixed:** `BOARD-BUFFY.md` had a missing heading before NPC pass 6 round 08 and an unheaded duplicate world pass 6 round 4 claim under card pass 9 round 15; both fixed, 0 exact duplicates. `docs/PROOF-LEDGER.md` had 11 pending duplicate `npc pass 6 v794` rows 01-11 alongside hashed rows; pending copies dropped, both distinct `pickaxe clip 8860` row 8 rows kept. Handoff and where-we-are complete.
 - **Incomplete lanes:** pickaxe pass 19 rows 01-20 are still `pending` and no close-out is on main yet; NPC pass 7 just started; card pass 10 and world pass 6 closed. `pickaxe feel pass 9` not seen on main.
 - **Checks and safety:** mirror 4577; backups still in `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\`; TEST ONLY, no save, no publish, `SAVE-LOCK.md` read only.
-
-### [2026-12-17 17:05] FROM: BUCK
-
-**claim holds; card look pass 11 round 13: detail id guard (TEST ONLY)**
-
-GirlCardsClient openDetail requires a valid string or finite number id and closes the detail otherwise.
-test_card_pass11_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 17:05] FROM: BUCK
-
-**claim holds; card look pass 11 round 14: description sentence truncate guard (TEST ONLY)**
-
-CardArt sets TextTruncate AtEnd on the ability sentence so long text stays inside its box.
-test_card_pass11_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
-
-### [2026-12-17 17:05] FROM: BUCK
-
-**claim holds; card look pass 11 round 15: back drop base line (TEST ONLY)**
-
-GirlCompanions adds a neutral Back drop base line inside the back drop before the card back.
-test_card_pass11_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 17:04] FROM: BUCK
 
