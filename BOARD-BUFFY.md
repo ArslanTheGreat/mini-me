@@ -1161,6 +1161,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 7 round 8: PhysicalMining cutPrompt recovers when payLooseCore errors — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-08/`; test `scripts/test/test_pickaxe_pass7_round08.py`.
 - Pass 7 round 7: PhysicalMining.strike clears lastSwing when the body changes — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-07/`; test `scripts/test/test_pickaxe_pass7_round07.py`.
 - Pass 7 round 6: ToolUse.onUse sanitizes a NaN or non-positive Cooldown — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-06/`; test `scripts/test/test_pickaxe_pass7_round06.py`.
 - Pass 7 round 5: ToolOwn.equip rechecks the body after the 0.05 s wait — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass7/round-05/`; test `scripts/test/test_pickaxe_pass7_round05.py`.

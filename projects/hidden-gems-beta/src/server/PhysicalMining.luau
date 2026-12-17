@@ -679,9 +679,14 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 	cutPrompt.Triggered:Connect(function(who)
 		if taken then return end
 		taken = true
-		local okCut, line = payLooseCore(who, row)
-		if not okCut then
-			print(string.format("[Mining] cut prompt refused for %s: %s", who.Name, line))
+		-- Pass 7 round 8: a wallet error in payLooseCore must release the prompt instead of sticking it taken.
+		local okCall, cutOk, line = pcall(payLooseCore, who, row)
+		if not okCall then
+			line = tostring(cutOk)
+			cutOk = false
+		end
+		if not cutOk then
+			print(string.format("[Mining] cut prompt refused for %s: %s", who.Name, tostring(line)))
 			taken = false
 			return
 		end

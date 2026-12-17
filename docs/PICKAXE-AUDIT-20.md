@@ -169,6 +169,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 7 round 08** - PhysicalMining cutPrompt recovers when payLooseCore errors. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass7_round08.py`. Proof: `captures/pickaxe-audit-pass7/round-08/`.
+
 - **Pass 7 round 07** - PhysicalMining.strike clears lastSwing when the body changes. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass7_round07.py`. Proof: `captures/pickaxe-audit-pass7/round-07/`.
 
 - **Pass 7 round 06** - ToolUse.onUse sanitizes a NaN or non-positive Cooldown. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass7_round06.py`. Proof: `captures/pickaxe-audit-pass7/round-06/`.

@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 7 ROUND 08
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass7_round08.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round08  # before fix
+F
+======================================================================
+FAIL: test_cut_prompt_pcalls_pay_loose_core (scripts.test.test_pickaxe_pass7_round08.PickaxePass7Round08Test.test_cut_prompt_pcalls_pay_loose_core)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass7_round08.py", line 18, in test_cut_prompt_pcalls_pay_loose_core
+    self.assertIn("local okCall, cutOk, line = pcall(payLooseCore, who, row)", fn)
+AssertionError: 'local okCall, cutOk, line = pcall(payLooseCore, who, row)' not found in 'cutPrompt.Triggered:Connect(function(who)\n\t\tif taken then return end\n\t\ttaken = true\n\t\tlocal okCut, line = payLooseCore(who, row)\n\t\tif not okCut then\n\t\t\tprint(string.format("[Mining] cut prompt refused for %s: %s", who.Name, line))\n\t\t\ttaken = false\n\t\t\treturn\n\t\tend\n\t\twho:SetAttribute("BETA_Toast", line)\n\t\tprint(string.format("[Mining] cut prompt fired by %s: %s", who.Name, line))\n\t\t\n\t\tlocal glowSeconds = Config.revealSeconds or 6\n\t\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round08  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
