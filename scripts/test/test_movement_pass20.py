@@ -322,6 +322,25 @@ class MovementPass20Test(unittest.TestCase):
         self.same_map_copy(STANCE, MAP_STANCE)
         self.baseline_ok()
 
+    def test_round14_landing_dawn_until_finite(self) -> None:
+        l = self.landing
+        old = 'local dawnUntil = tonumber(player:GetAttribute("HG_DawnUntil")) or 0'
+        new = 'if dawnUntil ~= dawnUntil or math.abs(dawnUntil) == math.huge then dawnUntil = 0 end'
+        self.assertIn(old, l)
+        self.assertIn(new, l)
+        self.assertLess(l.index(old), l.index(new))
+        self.assertLess(l.index(new), l.index('if now < dawnUntil and player:GetAttribute("HG_DawnFallReady") == true then'))
+        def catch(now, until_at, ready):
+            d = until_at if isinstance(until_at, (int, float)) else 0
+            if d != d or abs(d) == math.inf:
+                d = 0
+            return now < d and ready is True
+        self.assertFalse(catch(10, math.inf, True))
+        self.assertFalse(catch(10, float("nan"), True))
+        self.assertTrue(catch(10, 20, True))
+        self.same_map_copy(LANDING, MAP_LANDING)
+        self.baseline_ok()
+
 
 if __name__ == "__main__":
     unittest.main()

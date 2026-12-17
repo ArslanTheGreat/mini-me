@@ -191,6 +191,7 @@ function Landing.landed(player, character, speedDown)
 	if humanoid and damage > 0 then
 		local now = os.clock()
 		local dawnUntil = tonumber(player:GetAttribute("HG_DawnUntil")) or 0
+		if dawnUntil ~= dawnUntil or math.abs(dawnUntil) == math.huge then dawnUntil = 0 end
 		if now < dawnUntil and player:GetAttribute("HG_DawnFallReady") == true then
 			caught = true
 			damage = 0

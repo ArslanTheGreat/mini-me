@@ -1,5 +1,12 @@
 ### [2026-12-17 02:45] FROM: BUCK
 
+**claim holds; movement audit pass 20 round 14: Landing dawn catch rejects infinite HG_DawnUntil (TEST ONLY)**
+
+Fault: Landing.landed read HG_DawnUntil into dawnUntil and compared now < dawnUntil with no finiteness check. An infinite timestamp made the dawn fall catch stay true forever and silently cancelled heavy fall damage. Fix: Kept the pinned dawnUntil read line and added a finite check that resets NaN or infinite dawnUntil to 0 before the catch test; map copy synced.
+Focused pass 20 round test failed first then passed; map copy synced; TEST ONLY, no Studio Play, no save or publish; SAVE-LOCK.md untouched.
+
+### [2026-12-17 02:45] FROM: BUCK
+
 **claim holds; movement audit pass 20 round 13: StancePoseRunner refuses non-finite joint C0 (TEST ONLY)**
 
 Fault: StancePoseRunner capture saved every R6 joint C0 raw into baseC0. A NaN or infinite joint C0 then made pivotRotate write non-finite C0 every frame and restore the bad base later. Fix: Added finiteVector/finiteCFrame before capture and return nil when any tracked R6 joint C0 is not finite, before baseC0 is stored; map copy synced.

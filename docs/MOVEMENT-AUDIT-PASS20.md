@@ -96,3 +96,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 13 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** crouch/prone with a corrupt joint C0; StancePoseRunner refuses capture and writes no NaN C0.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 14 - Landing landed sanitizes infinite HG_DawnUntil before the dawn catch (fix)
+**Roasted:** Landing.landed read HG_DawnUntil into dawnUntil and compared now < dawnUntil with no finiteness check. An infinite timestamp made the dawn fall catch stay true forever and silently cancelled heavy fall damage.
+**Fixed:** Kept the pinned dawnUntil read line and added a finite check that resets NaN or infinite dawnUntil to 0 before the catch test; map copy synced.
+**Verified:** TEST ONLY. Round 14 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** heavy fall with HG_DawnUntil = inf; dawn catch does not trigger, damage applies and HG_Damage is set.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
