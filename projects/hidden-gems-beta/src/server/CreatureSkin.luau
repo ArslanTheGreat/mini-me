@@ -143,10 +143,13 @@ function Skin.start()
 	local t0 = os.clock()
 	RunService.Heartbeat:Connect(function()
 		local t = os.clock() - t0
-		for _, c in ipairs(crests) do
-			if c.weld.Parent then
+		for index = #crests, 1, -1 do
+			local c = crests[index]
+			if c.weld and c.weld.Parent then
 				c.weld.C0 = c.base * CFrame.Angles(math.sin(t * 1.7 + c.phase) * 0.35, 0, math.sin(t * 1.1 + c.phase) * 0.2)
 				c.light.Brightness = 0.55 + 0.25 * math.sin(t * 2.3 + c.phase)
+			else
+				table.remove(crests, index)
 			end
 		end
 	end)

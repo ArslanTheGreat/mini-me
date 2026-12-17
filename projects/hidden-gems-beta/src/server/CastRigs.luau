@@ -52,19 +52,20 @@ end
 
 local function buildTool(kind, handCF)
 	local tool = nil
+	local extras = {}
 	if kind == "hammer" then
 		tool = part("Hammer head", Vector3.new(0.5, 0.35, 0.35), C.iron, M.Metal)
-		part("Hammer haft", Vector3.new(0.12, 1.1, 0.12), C.timber, M.Wood)
+		table.insert(extras, { part("Hammer haft", Vector3.new(0.12, 1.1, 0.12), C.timber, M.Wood), CFrame.new(0, -0.55, 0) })
 	elseif kind == "net" then
 		tool = part("Net hoop", Vector3.new(1.1, 1.1, 0.12), C.net, M.Fabric)
-		part("Net pole", Vector3.new(0.1, 1.6, 0.1), C.timber, M.Wood)
+		table.insert(extras, { part("Net pole", Vector3.new(0.1, 1.6, 0.1), C.timber, M.Wood), CFrame.new(0, -0.8, 0) })
 	elseif kind == "cloth" then
 		tool = part("Cloth", Vector3.new(0.7, 0.5, 0.1), C.cloth, M.Fabric)
 	elseif kind == "ledger" then
 		tool = part("Ledger", Vector3.new(0.6, 0.08, 0.45), C.paper, M.SmoothPlastic)
 	elseif kind == "broom" then
 		tool = part("Broom head", Vector3.new(0.5, 0.2, 0.7), C.cloth, M.Fabric)
-		part("Broom stick", Vector3.new(0.1, 1.5, 0.1), C.timber, M.Wood)
+		table.insert(extras, { part("Broom stick", Vector3.new(0.1, 1.5, 0.1), C.timber, M.Wood), CFrame.new(0, -0.75, 0) })
 	elseif kind == "basket" then
 		tool = part("Basket", Vector3.new(0.8, 0.6, 0.8), C.timber, M.WoodPlanks)
 	elseif kind == "spoon" then
@@ -78,6 +79,14 @@ local function buildTool(kind, handCF)
 	end
 	if tool then
 		tool.CFrame = handCF
+		for _, extra in ipairs(extras) do
+			local p, offset = extra[1], extra[2]
+			p.CFrame = handCF * offset
+			local weld = Instance.new("WeldConstraint")
+			weld.Part0 = tool
+			weld.Part1 = p
+			weld.Parent = p
+		end
 	end
 	return tool
 end

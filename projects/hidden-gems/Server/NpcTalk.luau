@@ -108,6 +108,10 @@ function NpcTalk.start()
 			displayName = string.gsub(displayName, "_", " ")
 		end
 		local prompt = model:FindFirstChild("HG_TalkPrompt")
+		if prompt and not prompt:IsA("ProximityPrompt") then
+			prompt:Destroy()
+			prompt = nil
+		end
 		if not prompt then
 			prompt = Instance.new("ProximityPrompt")
 			prompt.Name = "HG_TalkPrompt"

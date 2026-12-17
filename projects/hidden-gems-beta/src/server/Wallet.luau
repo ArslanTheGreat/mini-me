@@ -27,7 +27,7 @@ function Wallet.ensure(player)
 	-- wallet that just spent down to 0 must stay at 0 instead of reading the old p.shards mirror back.
 	if not hadWallet and (p.wallet.shards or 0) == 0 then
 		local legacy = p.shards or p.dust or 0
-		if type(legacy) == "number" and legacy > 0 then
+		if type(legacy) == "number" and legacy == legacy and legacy ~= math.huge and legacy ~= -math.huge and legacy > 0 then
 			p.wallet.shards = math.floor(legacy)
 		end
 	end

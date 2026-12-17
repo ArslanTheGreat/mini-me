@@ -161,8 +161,10 @@ function Shells.start()
 	for _, m in ipairs(workspace:GetDescendants()) do
 		if m:IsA("Model") and kindOf(m) and not ownedByPlayer(m) then
 			if not m:FindFirstChild("NeckPivot") then
-				local moved = build(m, Vector3.new(0.5, 0.5, 0.5))
-				if moved then
+				local ok, moved = pcall(build, m, Vector3.new(0.5, 0.5, 0.5))
+				if not ok then
+					table.insert(lines, string.format("%s (%s): build failed: %s", m.Name, m.Parent and m.Parent.Name or "?", tostring(moved)))
+				elseif moved then
 					table.insert(lines, string.format("%s (%s): neck pivot, %d parts moved onto it", m.Name, m.Parent and m.Parent.Name or "?", moved))
 				else
 					table.insert(lines, string.format("%s (%s): no body or head found; children %d, body %s, crest %s",
