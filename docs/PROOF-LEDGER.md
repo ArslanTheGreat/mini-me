@@ -1226,3 +1226,5 @@ One row per world audit pass 1 round (1 to 20). One row per map pass 3 round (1 
 | card pass 3 | 1 | Fault/gap: billboard redraw signature covered met/bond only. Fix: include name, rarity, zoneName and artId in refreshCardArt signature; one draw path kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 2 | Fault/gap: unmet billboard kept last breathing scale. Fix: else branch resets gui.Size to CARD_W_SCALE, CARD_H_SCALE; met breathe and loop guard kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | world pass 2 | 10 | Fault: VillageReveal coreCount printed NaN/infinite or negative fractional BETA_Cores. Fix: coreCount rejects non-number/non-finite values with 0 and floors/clamps the rest with math.max(0, ...) in BETA and map copies. | pending | TEST ONLY |
+
+| card pass 3 | 3 | Fault/gap: floating card had no backing against bright or dark world. Fix: Card back plate centred at 1.04 x 1.03, #12100E at 0.35 transparency, soft 0.08 corner, ZIndex 0; one draw path kept. No Boofy read-only file touched. | pending | TEST ONLY |
