@@ -881,6 +881,8 @@ function CardArt.page(parent, g, opts)
 	local heading = text(page, "Name", { x = 0.09, y = 0.045, w = 0.82, h = 0.12 }, DISPLAY, PAGE_INK, g.name)
 	heading.TextXAlignment = Enum.TextXAlignment.Left
 	heading.ZIndex = 5
+	heading.Text = string.gsub(type(g.name) == "string" and g.name or tostring(g.name or ""), "%c+", " ")
+	heading.TextTruncate = Enum.TextTruncate.AtEnd
 
 	local abilityName = abilityParts(g)
 	local pill = frame(page, "Ability pill", UDim2.fromScale(0.07, 0.21), UDim2.fromScale(0.62, 0.09),
@@ -924,6 +926,8 @@ function CardArt.page(parent, g, opts)
 		string.format("%s gem   -   %s trade   -   %s", g.family or "", g.role or "", g.rarity or ""))
 	facts.TextXAlignment = Enum.TextXAlignment.Left
 	facts.ZIndex = 5
+	facts.TextStrokeColor3 = RARITY_BAR_INK
+	facts.TextStrokeTransparency = 0.5
 	local bondTrack = frame(page, "Bond track", UDim2.fromScale(0.09, 0.86), UDim2.fromScale(0.82, 0.022), RARITY_BAR_INK)
 	bondTrack.ZIndex = 2
 	local bondTrackCorner = Instance.new("UICorner")

@@ -103,4 +103,18 @@ Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass4_round13.py` failed first, then passed; pass 3 rounds 12 and 20 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 14 - tap page facts stroke
+
+- **Fault / gap:** the facts line on the tap page used flat rank colour on the dark strip, so bright rank words could thin out at small sizes.
+- **Fix:** added a `RARITY_BAR_INK` stroke on `facts` at 0.5 transparency after its ZIndex. Facts text, size, font, strip edge and layout stay.
+- **Test:** `scripts/test/test_card_pass4_round14.py` failed first, then passed; pass 2 round 8 and pass 3 round 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - tap page heading clean name
+
+- **Fault / gap:** a name with control characters or a non-string value went straight into the page heading label, so odd names could draw boxes or error.
+- **Fix:** after the existing heading block, set `heading.Text` from a type-checked name with control runs turned into spaces, and set `Enum.TextTruncate.AtEnd`. The pinned heading creation line stays.
+- **Test:** `scripts/test/test_card_pass4_round15.py` failed first, then passed; pass 1 round 12, pass 3 round 18 and pass 4 round 13 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
