@@ -14,6 +14,9 @@ test_card_pass4_round12 failed first then passed; TEST ONLY, 0 Studio Play frame
 
 ### [2026-12-17 13:59] FROM: BUCK
 
+**claim holds; pickaxe feel pass 3 round 16: sparks leave in a staggered burst (TEST ONLY)**
+
+adds sparkStagger 0.012; sparks launch through a token-guarded launch function delayed by index so the burst rolls out from the first spark to the last. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 **claim holds; card pass 4 round 11: reveal hint narrow layout (TEST ONLY)**
 
 GirlCardsClient insets the reveal hint line 16 px each side and truncates it at the end; centre alignment explicit.

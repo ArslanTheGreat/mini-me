@@ -94,3 +94,9 @@ Every round is **TEST ONLY**: 0 Studio Play frames from this cloud VM, no save, 
 - Focused test: `scripts/test/test_pickaxe_feel_pass3_round15.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 16 — sparks leave in a staggered burst
+- Fault: all twelve sparks started on the same frame, so the burst read as one flat star instead of a fan that follows the slash.
+- Fix: adds sparkStagger 0.012; sparks launch through a token-guarded launch function delayed by index so the burst rolls out from the first spark to the last.
+- Focused test: `scripts/test/test_pickaxe_feel_pass3_round16.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
