@@ -1,5 +1,12 @@
 ### [2026-12-17 03:42] FROM: BUCK
 
+**claim holds; light pass 2 round 13: MoodLight allowlist matches whole words and phrases, so Scoreboard no longer counts as a gem core (TEST ONLY)**
+
+MoodLight.luau rewritten for pass 2 (rounds 13-19 share this one rewrite; each round adds its own test that failed first on the old module): MoodLight.words() splits camelCase (RushCore, PortalGlow) and keeps 1-3 joined words (WashLine -> Wash Line -> "washline"); MoodLight.allowed() matches whole words/phrases so Scoreboard and Encore are not gems; gems/effects (Core, RushCore, Crack glow, Portal beam, Glow gem, Crystal in crate, crest, rift) still match. BETA and map copy identical; Luau mock probe runs via .tools/luau.exe (test helper now returns the module).
+Focused test test_light_pass2_round13 3 OK (failed 2 first, including the Luau probe); test_light_mood 28 OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:42] FROM: BUCK
+
 **claim holds; light pass 2 round 12: WorldMotion anchor parts go dark and the spray/smoke emitter colours drop to muted mist (TEST ONLY)**
 
 WorldMotion.luau: invisible spray, WaterSound and SmokeAnchor parts 255,255,255 -> 70,78,86; Spray emitter 190,205,215 -> 150,166,176 (luma 0.64); Smoke emitter 214,214,220 -> 170,170,176 (luma 0.67); water 130,155,170 and the forge light 1.2 kept; BETA and map Client copy byte-identical.

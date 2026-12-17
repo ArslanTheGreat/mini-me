@@ -124,3 +124,13 @@ repeats the closed light mood pass (`c8c914e6`). No save and no publish.
 - **Focused test:** `python -m unittest scripts.test.test_light_pass2_round12 -v` — passing: Ran 4 tests in 0.022s — OK; failing-first: Ran 4 tests in 0.003s — FAILED (failures=2).
 - **Map copies:** BETA `client/WorldMotion.luau` and map `Client/WorldMotion.luau` byte-identical.
 - **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
+
+
+## Round 13 — MoodLight allowlist matches whole words (Scoreboard is not a core)
+
+- **Topic:** 5 (gems and effects never dimmed; allowlist edge case)
+- **Fault (failing test first):** MoodLight.allowed(name) used string.find on the raw lower-case name, so any part whose name merely contained core, beam, glow or flash (Scoreboard, Encore) was treated as a gem or effect and never toned.
+- **Fix:** MoodLight.luau rewrite: MoodLight.words() camel-case/word split, matches() whole-word and whole-phrase runs, MoodLight.allowed()/always() public; raw substring matcher removed; BETA and map copy byte-identical.
+- **Focused test:** `python -m unittest scripts.test.test_light_pass2_round13 -v` — passing: Ran 3 tests in 0.045s — OK; failing-first: Ran 3 tests in 0.094s — FAILED (failures=2).
+- **Map copies:** BETA `server/MoodLight.luau` and `projects/hidden-gems/Server/MoodLight.luau` byte-identical; `scripts/test/light2_helpers.py` Luau spec wrapper returns the module.
+- **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
