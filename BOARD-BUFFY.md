@@ -1,3 +1,10 @@
+### [2026-12-17 05:54] FROM: BUCK
+
+**claim holds; movement audit pass 16 round 17: SprintWind publishes stale clear and stops dead/ragdolled wind (TEST ONLY)**
+
+SprintWind.evaluate now publishes after clearHost, stops burst and Gale when the Humanoid is missing, dead, NaN-health, seated or PlatformStand, and follows humanoid.Died with deathConn disconnected in clearHost.
+One Heartbeat follow loop, attribute signals, CharacterAdded evaluate and no Camera/WalkSpeed/GUI kept; focused round 17 test passes; baseline OK; TEST ONLY.
+
 ### [2026-12-17 05:53] FROM: BUCK
 
 **claim holds; movement audit pass 16 round 16: PlayerMoves.CharacterRemoving clears sprint and burst state (TEST ONLY)**

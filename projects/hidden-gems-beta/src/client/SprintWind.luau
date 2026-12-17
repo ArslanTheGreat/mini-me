@@ -77,6 +77,7 @@ local CONFIG = SprintWind.CONFIG
 
 local host = nil
 local followConn = nil
+local deathConn = nil
 local galeTimerAt = 0
 local emitters = {}
 local sound = nil
@@ -159,6 +160,10 @@ local function clearHost()
 	if followConn then
 		followConn:Disconnect()
 		followConn = nil
+	end
+	if deathConn then
+		deathConn:Disconnect()
+		deathConn = nil
 	end
 	if host then
 		host:Destroy()
@@ -346,6 +351,19 @@ local function evaluate()
 		clearHost()
 		active = false
 		galeActive = false
+		publish()
+	end
+	local hum = character:FindFirstChildOfClass("Humanoid")
+	if not hum or not hum.Parent or not (type(hum.Health) == "number" and hum.Health > 0) or hum.Sit == true or hum.PlatformStand == true then
+		if active then
+			stopBurst()
+		end
+		if galeActive then
+			galeActive = false
+			setGaleRate(false)
+			publish()
+		end
+		return
 	end
 	local now = os.clock()
 	local galeUntil = math.max(tonumber(player:GetAttribute("HG_GaleUntil")) or 0,
@@ -392,6 +410,15 @@ player:GetAttributeChangedSignal("HG_SprintBurst"):Connect(evaluate)
 player:GetAttributeChangedSignal("HG_GaleUntil"):Connect(evaluate)
 player:GetAttributeChangedSignal("HG_GaleVisualUntil"):Connect(evaluate)
 player.CharacterAdded:Connect(evaluate)
+local function watchDeath(character)
+	if deathConn then
+		deathConn:Disconnect()
+	end
+	local hum = character and character:FindFirstChildOfClass("Humanoid")
+	deathConn = if hum and hum.Died then hum.Died:Connect(evaluate) else nil
+end
+watchDeath(player.Character)
+player.CharacterAdded:Connect(watchDeath)
 
 player.CharacterRemoving:Connect(function(character)
 	if owner == character then
