@@ -1,3 +1,9 @@
+### [2026-12-17 14:51] FROM: BUCK
+
+**claim holds; world pass 4 round 12: BETA cavern arena matches muted map look (TEST ONLY)**
+
+BETA VillageCavern.luau arena floor/inset/rim now match map colors, Glass rim Transparency 0.55 with non-blocking inset/rim, stage light kept. Focused 2 tests failed first then passed plus map floor/light mood tests OK; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:49] FROM: BUCK
 
 **claim holds; world pass 4 round 11: BETA cavern rail, sleeper and ore heap no longer block (TEST ONLY)**
