@@ -117,3 +117,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** crouch and prone with a probe setting Humanoid.HipHeight to NaN or math.huge and read HG_StancePoseHipHeight: it reads the target crouch/prone height, the body settles to the stance height, and Stand restores the base HipHeight as before.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 16 - FootIK step sanitizes a non-table or non-finite foot sole before stay-planted (fix)
+**Roasted:** FootIK.step passed the raw state Sole value into the stay-planted line groundY + (sole or FootIK.SOLE); a string or table sole raised on arithmetic and a NaN sole made the planted foot delta NaN.
+**Fixed:** The step sole is now accepted only when it is a number, not NaN, finite and not negative; otherwise it becomes nil and the existing (sole or FootIK.SOLE) fallback line stays exactly as pinned. FootIK.plan still sanitizes its own argument.
+**Verified:** TEST ONLY. Round 16 test failed first on old source, then passed after the fix; map copies synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** stand on a stair or slope with a probe setting the leg Sole to NaN or a string: the stay-planted foot stays on the tread at ground + 0.15, no NaN target or error occurs; a valid sole value still plants at ground + sole.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

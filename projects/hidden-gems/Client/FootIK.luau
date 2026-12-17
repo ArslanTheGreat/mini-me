@@ -148,7 +148,7 @@ function FootIK.step(state, leg, dt: number): boolean
 	params.RespectCanCollide = true
 	local hit = workspace:Raycast(origin, dir * length, params)
 
-	local sole = state[leg.name .. "Sole"]
+	local sole = state[leg.name .. "Sole"]; if type(sole) ~= "number" or sole ~= sole or math.abs(sole) == math.huge or sole < 0 then sole = nil end
 	local groundY = hit and hit.Position.Y or nil
 	local delta, reason = FootIK.plan(to.Y, groundY, sole)
 	local weightNow = state[leg.name .. "Weight"] or 0

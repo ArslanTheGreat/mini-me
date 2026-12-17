@@ -1,3 +1,11 @@
+### [2026-12-17 05:03] FROM: BUCK
+
+**claim holds; movement audit pass 22 round 16: FootIK step sanitizes a non-table or non-finite foot sole before stay-planted (TEST ONLY)**
+
+Fault: FootIK.step passed the raw state Sole value into the stay-planted line groundY + (sole or FootIK.SOLE); a string or table sole raised on arithmetic and a NaN sole made the planted foot delta NaN.
+Fix: The step sole is now accepted only when it is a number, not NaN, finite and not negative; otherwise it becomes nil and the existing (sole or FootIK.SOLE) fallback line stays exactly as pinned. FootIK.plan still sanitizes its own argument.
+Checks: focused `test_movement_pass22` round 16 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 05:02] FROM: BUCK
 
 **claim holds; movement audit pass 22 round 15: StancePoseRunner.applyPose writes target HipHeight when live value is non-finite (TEST ONLY)**
