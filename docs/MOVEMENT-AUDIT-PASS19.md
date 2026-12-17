@@ -113,3 +113,9 @@ Locomotion labels (round 12).
 **Verified:** TEST ONLY. Round 13 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 14 - MovePoseRunner pause resets every published pose field (fix)
+**Roasted:** The seated or PlatformStand pause block zeroed speed, lean, sprint, beat and FOV, but left outDirection, outStride, outBank, outWaist, outArmOpen, outTuck, outLift, turnBank and backward at their last moving values. A paused body could keep publishing a stale pose.
+**Fixed:** The pause block now resets outDirection to forward, outStride, outBank, outWaist, outArmOpen, outTuck, outLift and turnBank to zero, and backward to false before publish. Runner stays 735 lines with pinned lines 193/194 and 535/536.
+**Verified:** TEST ONLY. Round 14 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

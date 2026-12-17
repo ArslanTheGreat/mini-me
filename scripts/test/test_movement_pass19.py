@@ -177,3 +177,10 @@ class MovementPass19Test(unittest.TestCase):
         for state in ("Climbing", "Swimming", "Seated", "PlatformStanding", "Physics", "FallingDown"):
             self.assertIn("Enum.HumanoidStateType." + state, block)
         self.same_map_copy(MOVES, MAP_MOVES)
+
+    def test_round14_pause_resets_all_published_pose_fields(self) -> None:
+        line = self.runner_lines[444]
+        for needle in ('runner.state.outDirection = "forward"', "runner.state.outStride = 0", "runner.state.outBank = 0", "runner.state.outWaist = 0", "runner.state.outArmOpen = 0", "runner.state.outTuck = 0", "runner.state.outLift = 0", "runner.state.turnBank = 0", "runner.backward = false"):
+            self.assertIn(needle, line)
+        self.assertEqual(735, len(self.runner_lines))
+        self.baseline_ok()

@@ -1,5 +1,11 @@
 ### [2026-12-17 01:49] FROM: BUCK
 
+**claim holds; movement audit pass 19 round 14: MovePoseRunner pause resets every published pose field (TEST ONLY)**
+
+The pause block now resets outDirection to forward, outStride, outBank, outWaist, outArmOpen, outTuck, outLift and turnBank to zero, and backward to false before publish. Runner stays 735 lines with pinned lines 193/194 and 535/536.
+
+### [2026-12-17 01:49] FROM: BUCK
+
 **claim holds; movement audit pass 19 round 13: PlayerMoves.isGrounded excludes non-ground humanoid states (TEST ONLY)**
 
 isGrounded now also rejects Climbing, Swimming, Seated, PlatformStanding, Physics and FallingDown.
