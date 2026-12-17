@@ -1,5 +1,12 @@
 ### [2026-12-17 05:31] FROM: BUCK
 
+**claim holds; pickaxe audit pass 18 round 02: PickaxeClient.bindTool rejects a non-finite Handle transparency in Equipped and pending fit (TEST ONLY)**
+
+Fault: The Equipped hook and delayed pendingFit check compared (Transparency or 0) >= 1 only, so a NaN or non-number transparency skipped the hidden Handle refusal and let fit and attach bind an invisible or corrupt pickaxe. Fix: Both the Equipped hook and pendingFit now require numeric, non-NaN Transparency and LocalTransparencyModifier after the existing hidden Handle guard and return before fit or attach.
+Focused pass 18 round 02 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:31] FROM: BUCK
+
 **claim holds; pickaxe audit pass 18 round 01: PickaxeCarry refuses a Handle with a non-finite Transparency (TEST ONLY)**
 
 Fault: PickaxeCarry.targetFor and attach only checked Transparency and LocalTransparencyModifier >= 1, so a NaN or non-number transparency skipped the hidden-handle guard and let an invisible or corrupt Handle claim the shoulder carry and death listener. Fix: targetFor and attach now read both transparency properties and require numbers with no NaN after the existing hidden-handle guard, returning 0 from targetFor and nil from attach.
