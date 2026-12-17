@@ -263,7 +263,7 @@ local function overlayOpen(): boolean
 		return false
 	end
 	local edge = pg:GetAttribute("EdgeMenu")
-	if type(edge) == "string" and edge ~= "" then
+	if type(edge) == "string" and string.find(edge, "%S") then
 		return true
 	end
 	if pg:GetAttribute("HG_RevealCardOpen") == true then

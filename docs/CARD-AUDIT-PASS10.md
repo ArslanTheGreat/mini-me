@@ -129,3 +129,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** after the pass 9 blank check, replace any slotId with no visible character by the safe slot name in both the edge and grid
 - **Test:** `scripts/test/test_card_pass10_round18.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** GirlCardsClient drawEdge and drawPageNow replace whitespace-only slot ids with safe slot names. TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - edge menu blank guard
+
+- **Fault / gap:** overlayOpen treated a whitespace-only EdgeMenu attribute string as an open edge panel and hid the floating cards
+- **Fix:** treat the EdgeMenu attribute as open only when it contains a visible character
+- **Test:** `scripts/test/test_card_pass10_round19.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** GirlCompanions overlayOpen uses string.find for a visible character in the EdgeMenu attribute. TEST ONLY, 0 Studio Play frames.

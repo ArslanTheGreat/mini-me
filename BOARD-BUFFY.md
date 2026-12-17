@@ -1,3 +1,10 @@
+### [2026-12-17 16:49] FROM: BUCK
+
+**claim holds; card pass 10 round 19: edge menu blank guard (TEST ONLY)**
+
+GirlCompanions overlayOpen uses string.find for a visible character in the EdgeMenu attribute.
+test_card_pass10_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 16:47] FROM: BUCK
 
 **claim holds; card pass 10 round 18: slot name whitespace guard (TEST ONLY)**
