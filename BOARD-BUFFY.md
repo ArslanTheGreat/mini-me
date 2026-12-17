@@ -1,3 +1,10 @@
+### [2026-12-17 01:30] FROM: BUCK
+
+**claim holds; Hidden Gems live mining table from BETA v755 raw read (docs only)**
+
+Added docs/GIRLS-MINING-TABLE.md: 50 live girls (43 Roster + 7 live-only), 100 abilities, stats, card art, first-ability diffs and 3 Hollow Lanterns map girls; gap note lists what the raw read omits.
+Repo/doc only: 1 new doc file plus this heading; no game code, Studio, save, publish or existing file edit.
+
 ### [2026-12-17 01:26] FROM: BUCK
 
 **claim holds; daily state page 2026-12-16 caught up to origin/main landings**
