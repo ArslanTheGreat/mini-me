@@ -591,6 +591,11 @@ function PickaxeSwing.faceAim(character, aim): boolean
 	if not root or not root:IsA("BasePart") then
 		return false
 	end
+	-- Pass 21 round 5: a non-finite root position must not be written into a NaN CFrame.
+	local pos = root.Position
+	if pos.X ~= pos.X or pos.Y ~= pos.Y or pos.Z ~= pos.Z or math.abs(pos.X) == math.huge or math.abs(pos.Y) == math.huge or math.abs(pos.Z) == math.huge then
+		return false
+	end
 	local deg = PickaxeSwing.flatAimYaw(aim)
 	if deg == nil then
 		return false
@@ -600,7 +605,7 @@ function PickaxeSwing.faceAim(character, aim): boolean
 	if align and align:IsA("AlignOrientation") then
 		align.CFrame = CFrame.Angles(0, rad, 0)
 	end
-	root.CFrame = CFrame.new(root.Position) * CFrame.Angles(0, rad, 0)
+	root.CFrame = CFrame.new(pos) * CFrame.Angles(0, rad, 0)
 	character:SetAttribute("HG_SwingFaceYaw", deg)
 	return true
 end
