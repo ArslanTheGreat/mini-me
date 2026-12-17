@@ -1,3 +1,177 @@
+### [2026-12-17 03:23] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 20: Locomotion pick rejects infinite WalkSpeed and closes pass 21 (TEST ONLY)**
+
+Fault: Locomotion.pick compared raw humanoid.WalkSpeed for the run label; infinite WalkSpeed labeled run without HG_Sprint and NaN failed the comparison.
+Fix: pick now sanitizes WalkSpeed into walkSpeed (nil, NaN, infinite, negative to 0) and compares walkSpeed in the sprint gate; pass 21 closes with all docs and mirrors updated.
+Focused pass 21 round 20 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:23] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 19: FootDust showCrater rejects non-finite landing normal, position and fall height (TEST ONLY)**
+
+Fault: FootDust showCrater did not validate landing position, normal or fallHeight finite values; NaN normal skipped the tilt check and could reach CFrame and chunk math.
+Fix: showCrater now rejects non-finite position and normal components and non-finite or non-number fallHeight before the tilt check.
+Focused pass 21 round 19 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:23] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 18: Landing landed falls back to root velocity when state.fallSpeed is zero or invalid (TEST ONLY)**
+
+Fault: Landing Landed used state.fallSpeed or root velocity, but 0 is truthy in Luau and NaN was not cleaned, so zero or NaN fall speed was passed instead of root velocity.
+Fix: Landed now sanitizes root velocity Y and falls back to math.abs(vy) whenever state.fallSpeed is not a finite positive number.
+Focused pass 21 round 18 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 17: MoveClip.phaseStep guards huge finite speed and dt overflow (TEST ONLY)**
+
+Fault: MoveClip.phaseStep let a huge finite speed times dt overflow step to infinity and returned NaN from modulo 1.
+Fix: phaseStep now returns p0 when step or the wrapped next phase is NaN or infinite before writing the new phase.
+Focused pass 21 round 17 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 16: MoveStride capture and frame reject non-finite root and last position (TEST ONLY)**
+
+Fault: MoveStride capture did not validate root.Position for lastPos, and frame used a non-finite state.lastPos without sanitizing it before delta.
+Fix: capture now returns nil when finiteVector(root.Position) fails; frame resets a non-finite state.lastPos to the current finite here position.
+Focused pass 21 round 16 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 15: MovePoseRunner.tick rejects infinite Health (TEST ONLY)**
+
+Fault: MovePoseRunner.tick accepted positive infinite Health because the dead check only tested Health > 0.
+Fix: MovePoseRunner.tick line guard now also rejects numeric Health with math.abs(Health) == math.huge, keeping line count 735 and pins intact.
+Focused pass 21 round 15 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 14: MovePoseRunner.turn rejects infinite dt (TEST ONLY)**
+
+Fault: MovePoseRunner.turn normalized NaN and negative dt but let infinite dt snap the turn and deferred rows.
+Fix: MovePoseRunner.turn dt guard now rejects math.abs(dt) == math.huge and uses dt = 0 in place with line count 735 preserved.
+Focused pass 21 round 14 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 13: MoveFeel sprint arms keep the left arm swing when a tool or IK occupies the right arm (TEST ONLY)**
+
+Fault: MoveFeel gated the whole sprint arm target on rightAllowed, so carrying a tool or IK active dropped the left arm extra swing.
+Fix: armFrame now computes the sprint target on HG_Sprint alone; rightAllowed still gates only the right shoulder write.
+Focused pass 21 round 13 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 12: PlayerMoves stepSprint rejects infinite Health (TEST ONLY)**
+
+Fault: PlayerMoves stepSprint accepted positive infinite Health because the dead check only tested Health > 0.
+Fix: stepSprint now has an infinite Health guard after the pinned existing guard that stops and clears HG_Sprint and HG_SprintBurst before speed or Parkour work.
+Focused pass 21 round 12 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 11: PlayerMoves CharacterAdded clears stale stance and climb fields at once (TEST ONLY)**
+
+Fault: PlayerMoves CharacterAdded reset only HG_Stance and HG_Climb immediately, leaving stale stance heights, speed, stamina, climb phase, climb top and parkour mode on the new body until the 0.6 s settle.
+Fix: CharacterAdded now resets HG_StanceHeight, HG_StanceSpeed, HG_StanceStamina, HG_ClimbPhase, HG_ClimbTop and HG_ParkourMode on the player plus stance height, climb phase and climb top on the character before task.wait(0.6).
+Focused pass 21 round 11 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 10: PlayerMoves JumpRequest consumes a fresh press before max and air-delay returns (TEST ONLY)**
+
+Fault: JumpRequest consumed usedJumpPress only after the max-jump and airDelay gates, so a blocked fresh press could be reused by a held repeat.
+Fix: usedJumpPress = jumpPressToken now runs right after the duplicate token check and before the max-jump and air-delay returns.
+Focused pass 21 round 10 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 09: PlayerMoves wall run velocity copy rejects non-finite components (TEST ONLY)**
+
+Fault: PlayerMoves wall run block copied raw velocity X and Z into Vector3.new(v.X, 0, v.Z); a NaN or infinite component stayed in the velocity.
+Fix: wall run branch now replaces a non-finite velocity vector with Vector3.zero before the existing Vector3.new(v.X, 0, v.Z) assignment.
+Focused pass 21 round 09 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 08: MovePose travelAxis and axisStep normalize huge finite inputs (TEST ONLY)**
+
+Fault: MovePose.travelAxis and axisStep overflowed magnitude on huge finite components and returned (0, 0) instead of a normalized axis.
+Fix: travelAxis and axisStep now normalize by scale = math.max(abs(...)) before magnitude and division.
+Focused pass 21 round 08 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 07: MovePose alpha and step reject infinite dt (TEST ONLY)**
+
+Fault: MovePose.alpha and MovePose.step rejected NaN and negative dt but accepted infinite dt, snapping eases and poisoning beat timing.
+Fix: alpha guard now rejects math.abs(dt) == math.huge and returns 0; step dt guard normalizes infinite dt to 0 in place.
+Focused pass 21 round 07 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:21] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 06: Parkour unit normalizes huge finite move directions (TEST ONLY)**
+
+Fault: Parkour unit squared finite components before normalizing; huge finite x/z overflowed magnitude to inf and returned {0, 0} instead of a unit direction.
+Fix: unit now scales x and z by math.max(math.abs(x), math.abs(z)) before computing magnitude and dividing.
+Focused pass 21 round 06 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:21] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 05: Parkour dash, slide, roll and wall run starts clear boosting (TEST ONLY)**
+
+Fault: Parkour dash, slide, roll and wall run starts did not clear state.boosting, so boost top speed could stay active into those moves.
+Fix: dash, slide, dive roll, landing roll and wall run start branches now each set state.boosting = false.
+Focused pass 21 round 05 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:21] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 04: Parkour vault switch off or expiry no longer raises speed (TEST ONLY)**
+
+Fault: Parkour vault branch applied V.speed and vaultDir steering before checking V.on and state.t, so switch off or expiry still changed speed and direction.
+Fix: vault now exits first on not V.on or state.t <= 1e-6; speed floor and sanitized vaultDir steering run only in the active else branch.
+Focused pass 21 round 04 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:21] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 03: Parkour dash switch off or expiry no longer raises speed (TEST ONLY)**
+
+Fault: Parkour dash branch applied the D.speed floor before checking D.on and state.t, so switch off or expiry still changed speed.
+Fix: dash now checks not D.on or state.t <= 0 first and applies D.speed only in the active else branch.
+Focused pass 21 round 03 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:21] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 02: Parkour roll switch off or expiry no longer raises speed (TEST ONLY)**
+
+Fault: Parkour roll branch applied the R.speed floor before checking R.on and state.t, so switch off or expiry still changed speed.
+Fix: roll now checks not R.on or state.t <= 0 first and applies R.speed only in the active else branch.
+Focused pass 21 round 02 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:20] FROM: BUCK
+
+**claim holds; movement audit pass 21 round 01: Parkour slide switch off no longer decays speed (TEST ONLY)**
+
+Fault: Parkour slide branch decayed speed before checking CFG.slide.on; with the switch off mid-slide the plan speed still changed.
+Fix: slide decay is now inside if S.on, so switch off leaves speed untouched while the exit cooldown and ended marker still run.
+Focused pass 21 round 01 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+
+### [2026-12-17 03:05] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 closed with carry and pickaxe audit (TEST ONLY)**
+
+20 fresh rounds fixed PickaxeCarry sling offset and head envelopes, finite carry C0 and carrying flag, hidden Handle swing attach, finite joint C0 and detached character playR6 guards, infinite Health PreSimulation and camShake guards, replacement Humanoid shake clear, finite live stance release, non-table pattern state, sprint-wind shoulder anchor skip, overflowed aim magnitude, ToolId watcher pattern reset and refresh, CharacterAdded health guard, HIT_INTERVAL fallback, already-equipped bind attach and pendingFit ToolId/Enabled/hidden Handle recheck; map copies byte-identical; 503 pickaxe/carry tests pass.
+Full suite on rebased closure tree 3457 tests in 204.287s: 3 failures remain: 2 named/board (test_every_push_posts, test_the_boards_are_not_silent) and 1 lighting/tool lane stale pin (test_tool_views_write_only_when_changed); movement pass 20 close-out doc case fixed and verified; carry and swing Play frames still owed; R6 rows 7 and 10 OPEN; TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK and Boofy files untouched.
+
+### [2026-12-17 03:03] FROM: BUCK
+
+**claim holds; movement audit pass 20 close-out: current-main 3457 full-suite note and mirror sync (TEST ONLY)**
+
+Current main after concurrent pickaxe pass 15 and lane test additions: `Ran 3457 tests in 128.815s`, `FAILED (failures=3, skipped=309)`; movement tests 0 failures; count mirror 3457 consistent. Report, handoff and WHERE updated.
+Remaining: test_every_push_posts (21 old headingless commits, owner call), test_tool_views_write_only_when_changed (lighting/tool lane), test_standing_rules (BOARD-BOOFY silence and old BUFFY heading from another lane). TEST ONLY, no Studio Play, no save or publish, SAVE-LOCK.md untouched.
 ### [2026-12-17 03:24 Central (Thursday)] FROM: BUCK
 
 **claim holds; map walk-around pass 17: all 20 rounds run in real Studio Play on the fixed dim/hazy lighting; 3 real map faults found and fixed in Play (mine-mouth walkway rail, vault landing spot, ore node swing error); Mica Vale card is by design; 320 px device emulation not reachable**
@@ -134,6 +308,12 @@ playR6 now returns 0 after the nil-character guard and before tool lookup or the
 
 playR6 read shoulder.C0 and rootJoint.C0 straight into the writer base and restore frame without checking them for non-finite components.
 playR6 now rejects a non-Motor6D or non-finite shoulder C0 and root C0 before anchoring or writing, using the existing finiteCFrame helper. Focused pass 15 round 06 test passes; all 489 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+### [2026-12-17 03:00] FROM: BUCK
+
+**claim holds; movement audit pass 20 close-out: current-main full-suite note and mirror 3414 (TEST ONLY)**
+
+Current main full suite after concurrent pickaxe pass 15 rounds 1-5: `Ran 3414 tests in 132.533s`, `FAILED (failures=2, skipped=309)`; movement side 0 failures; count mirror 3414 consistent. Report, handoff and WHERE updated.
+Remaining: test_every_push_posts (21 old headingless commits, owner call) and test_standing_rules (BOARD-BUFFY old 07:45 heading from another lane plus BOARD-BOOFY silence). TEST ONLY, no Studio Play, no save or publish, SAVE-LOCK.md untouched.
 
 ### [2026-12-17 02:56] FROM: BUCK
 

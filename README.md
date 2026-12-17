@@ -1,8 +1,8 @@
-# mini-me — an autonomous venture studio
+# mini-me â€” an autonomous venture studio
 
 A minimal input goes in; a researched, built, playtested and published product comes out.
 
-You hand it a one-page idea — a PDF of rough notes is enough. Overnight it extracts the
+You hand it a one-page idea â€” a PDF of rough notes is enough. Overnight it extracts the
 brief, collects cited market evidence, writes a build plan, builds the thing, runs it,
 judges the result, fixes what failed, and publishes. It reports into Discord as it goes, and
 every decision, spend entry and action lands in an append-only audit log.
@@ -15,7 +15,7 @@ operator panel runs on localhost.
 
 **Default to done.** You give the intent; the system owns routine upkeep. Tests, progress
 feed/report, docs and mirrored counts, local link checks and listener health are part of the
-change — not a separate chore you have to ask for. The system asks only for an irreversible
+change â€” not a separate chore you have to ask for. The system asks only for an irreversible
 action, a missing credential, or a real ambiguity.
 
 Check the current truth with `python3 scripts/maintain.py --check`; add `--listener` when the
@@ -26,23 +26,23 @@ in [`AGENTS.md`](AGENTS.md) and [`CLAUDE.md`](CLAUDE.md), and the evaluated GitH
 is in [`docs/tooling.md`](docs/tooling.md).
 
 ```
-document ─► initiative ─► evidence brief ─► plan queue ─► build ─► verify ─► playtest
-                                                              ▲                   │
-                                                              └──── fix brief ◄───┘
-                                                                                  │
-                                                                     publish ◄────┘
+document â”€â–º initiative â”€â–º evidence brief â”€â–º plan queue â”€â–º build â”€â–º verify â”€â–º playtest
+                                                              â–²                   â”‚
+                                                              â””â”€â”€â”€â”€ fix brief â—„â”€â”€â”€â”˜
+                                                                                  â”‚
+                                                                     publish â—„â”€â”€â”€â”€â”˜
 ```
 
 ## What it actually does
 
 | Stage | Script | Output |
 |---|---|---|
-| Intake | `scripts/intake.py` | `.pdf`/`.docx`/`.txt`/`.md` → `initiatives/<slug>.md` with front matter |
+| Intake | `scripts/intake.py` | `.pdf`/`.docx`/`.txt`/`.md` â†’ `initiatives/<slug>.md` with front matter |
 | Research | `scripts/research.py` | Cited market brief plus per-feature evidence from Roblox search, GitHub and YouTube (`features`); config lives in `research/features/` |
 | Plan | `scripts/overnight.py` | Task queue per model tier, each task scoped to one playbook section |
-| Build | `scripts/roblox_build.py` | Rojo project materialised from `-- file: src/....luau` blocks, `rojo build` → `.rbxlx` |
+| Build | `scripts/roblox_build.py` | Rojo project materialised from `-- file: src/....luau` blocks, `rojo build` â†’ `.rbxlx` |
 | Verify | `scripts/lib/roblox.py` | `luau-analyze --!strict`, `luau` specs, `selene` lint |
-| Playtest | `scripts/playtest/` | Direct Studio MCP Play-mode client → PNGs + `playtest-report.json`; see [visual capture](docs/visual-capture.md) |
+| Playtest | `scripts/playtest/` | Direct Studio MCP Play-mode client â†’ PNGs + `playtest-report.json`; see [visual capture](docs/visual-capture.md) |
 | Publish | `scripts/lib/actions.py` | Roblox Open Cloud publish, gated by Shield |
 | Inspect | `scripts/roblox_inspect.py` | Luau Execution task inside the published place: static world, boot error, veins and spawn (needs the Luau scopes) |
 | Report | `scripts/pipeline.py` | `digests/pipeline-<stamp>-<slug>.md`, posted into the run's thread in its department channel |
@@ -54,8 +54,8 @@ One command chains those: `python3 scripts/pipeline.py run proposal.pdf --depart
 
 `initiatives/hidden-gems.md` is generated from a real 40-page proposal (a gem-girl mining,
 collection and idle-progression Roblox concept). The pipeline has taken it end to end in
-dry-run mode: intake → evidence brief of 30 currently trending Roblox games with URLs →
-plan queue → Rojo build producing `projects/hidden-gems/build/Hidden Gems.rbxlx` → report at
+dry-run mode: intake â†’ evidence brief of 30 currently trending Roblox games with URLs â†’
+plan queue â†’ Rojo build producing `projects/hidden-gems/build/Hidden Gems.rbxlx` â†’ report at
 `digests/pipeline-20261207T010421Z-hidden-gems.md`. Publishing needs the operator's Open Cloud
 key; playtesting and real screenshots need their Windows Studio machine.
 
@@ -83,7 +83,7 @@ Requires Python 3.10+ and nothing else for the core loop; the Roblox toolchain i
 cp .env.example .env          # fill in only what you have; everything is optional
 python3 scripts/lead.py init  # create the ledger
 python3 scripts/pipeline.py run initiatives/hidden-gems.md --dry-run
-# 3455 tests, stdlib only; this gate also runs the suite
+# 3521 tests, stdlib only; this gate also runs the suite
 python3 scripts/maintain.py --check
 python3 scripts/discord.py progress --post       # build/nature report into #roblox
 python3 scripts/discord.py listen --post-changes # answer !progress and announce changes
@@ -102,7 +102,7 @@ required. The setup script verifies yt-dlp against a pinned SHA-256 before runni
 
 A live run needs one model-client command template per tier (`LEAD_ORCHESTRATOR_CMD`,
 `LEAD_TIER1_CMD`, `LEAD_TIER2_CMD`). Without them the pipeline still builds, verifies and
-reports — it just has no model to write or fix code.
+reports â€” it just has no model to write or fix code.
 
 ## Safety model
 
@@ -113,7 +113,7 @@ reports — it just has no model to write or fix code.
 - **Spend is priced per call** from each route's price table and booked against the
   department cap; the call that crosses the cap is booked *and* halts the department, so an
   overshoot is visible instead of hidden. The shipped rates are `0` because the planned
-  tiers are flat-rate or local — set real prices for metered models.
+  tiers are flat-rate or local â€” set real prices for metered models.
 - **No fabricated proof.** A missing tool, key or playtest backend is recorded as skipped,
   never as passed. The pipeline's report has separate "proven" and "not proven" sections.
 - **Secrets stay in `.env`** (gitignored); each CLI loads it at startup without overriding
@@ -128,8 +128,8 @@ model pricing and the over-cap halt; the unattended queue with resume; document 
 the live research brief; the per-feature research collector; the Rojo/Luau/Selene toolchain and
 a real `.rbxlx`; the full pipeline dry run; the dashboard's per-run spend view; the Discord
 bot against the live guild (threads, progress edits and alerts); and real Roblox Open Cloud
-publishes — this repo published Hidden Gems place versions 7, 10–34 and 36–38 on 2026-12-07; v56 was place version 64 (v52 was place version 63); the current published place is version 125.
-Versions 10–12 were the save-safety, discovery, persistence and HUD passes; 13–34 add the safety
+publishes â€” this repo published Hidden Gems place versions 7, 10â€“34 and 36â€“38 on 2026-12-07; v56 was place version 64 (v52 was place version 63); the current published place is version 125.
+Versions 10â€“12 were the save-safety, discovery, persistence and HUD passes; 13â€“34 add the safety
 floor, spawn, edit-view map, explicit character auto-load, an equipped pickaxe, original vector
 portrait cards and a first-discovery reveal, a walking/mining NPC (Mica), and the headless
 inspector. Version 35 appeared between v34 and v36; this repo's next published pass was v36.
@@ -140,7 +140,7 @@ appeared, and v37 fixed it; v38 adds the layout-key warning and revalidates. The
 The v38 published place was booted successfully by the Open Cloud Luau inspector: the static
 edit-view map, floor, spawn, six-vein world, vein, pickaxe pad, shared modules and the pickaxe
 Tool factory (Handle, Head, weld and grip) all asserted `ok`; Mica exists with a Humanoid and
-root and moved 2.69–5.08 studs across inspector runs while striking a vein. All **nine cave props**
+root and moved 2.69â€“5.08 studs across inspector runs while striking a vein. All **nine cave props**
 were present as anchored, non-collidable, textured MeshParts, tagged with **all five uploaded
 KayKit asset IDs**, sitting on the floor at nine distinct positions with 5.79 studs of minimum
 centre clearance from the veins; 19 positional sound instances across four cue types were present on the veins and
@@ -158,14 +158,14 @@ possible on this Linux host. The new direct client and exact PC command are in
 
 ## Where things live
 
-- [`docs/visual-capture.md`](docs/visual-capture.md) — the two supported ways to give the agent real screenshots and clips from a Windows Studio machine.
-- [`CLAUDE.md`](CLAUDE.md) — the root spec: roles, loop, safety rules, commands.
-- [`AGENTS.md`](AGENTS.md) — sub-agent contracts and routing.
-- [`playbooks/`](playbooks) — one SOP per department, with a `Done Means` rubric.
-- [`docs/plan.md`](docs/plan.md) — the plan so far: phases, gates, milestones.
-- [`docs/notes.md`](docs/notes.md) — operator notes: decisions, gotchas, first-night checklist.
-- [`docs/roblox-setup.md`](docs/roblox-setup.md) — publishing credentials, Studio MCP playtests, toolchain.
-- [`docs/free-assets.md`](docs/free-assets.md) — free-asset research, the integrated CC0 KayKit props, and the Roblox-provided sounds wired into the mining loop.
-- [`docs/tooling.md`](docs/tooling.md) — evaluated GitHub tools, what is built in, and what is deliberately not adopted.
+- [`docs/visual-capture.md`](docs/visual-capture.md) â€” the two supported ways to give the agent real screenshots and clips from a Windows Studio machine.
+- [`CLAUDE.md`](CLAUDE.md) â€” the root spec: roles, loop, safety rules, commands.
+- [`AGENTS.md`](AGENTS.md) â€” sub-agent contracts and routing.
+- [`playbooks/`](playbooks) â€” one SOP per department, with a `Done Means` rubric.
+- [`docs/plan.md`](docs/plan.md) â€” the plan so far: phases, gates, milestones.
+- [`docs/notes.md`](docs/notes.md) â€” operator notes: decisions, gotchas, first-night checklist.
+- [`docs/roblox-setup.md`](docs/roblox-setup.md) â€” publishing credentials, Studio MCP playtests, toolchain.
+- [`docs/free-assets.md`](docs/free-assets.md) â€” free-asset research, the integrated CC0 KayKit props, and the Roblox-provided sounds wired into the mining loop.
+- [`docs/tooling.md`](docs/tooling.md) â€” evaluated GitHub tools, what is built in, and what is deliberately not adopted.
 
 No credentials are in this repository.

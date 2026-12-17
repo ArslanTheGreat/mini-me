@@ -14,6 +14,13 @@ local Pools = require(Shared.GemkinPools)
 local GemkinMine = require(script.Parent.GemkinMine)
 local Ore = {}
 local states, index, sessions = {}, {}, {}
+local function respawnSeconds(m)
+	local n = tonumber(m and m:GetAttribute("RespawnSeconds")) or 60
+	if n ~= n or n == math.huge or n == -math.huge or n <= 0 then
+		return 60
+	end
+	return n
+end
 local function near(player, t)
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
@@ -224,7 +231,7 @@ local function core(s, lander)
 		leaving:Disconnect()
 		s.core = nil
 	end)
-	task.delay(s.m:GetAttribute("RespawnSeconds"), function()
+	task.delay(respawnSeconds(s.m), function()
 		if prompt.Parent then prompt:Destroy() end
 		if lander and lander.Parent ~= Players then s.core = nil end
 	end)
@@ -358,7 +365,7 @@ function Ore.hit(player,m)
 		setBar(s, if last then 0 else 1, true)
 		if last then
 			showBar(s, false)
-			task.delay(m:GetAttribute("RespawnSeconds"),respawn,s)
+			task.delay(respawnSeconds(m),respawn,s)
 		else
 			task.delay(E.oreResetDelay,function() if s.hits == 0 then stage(s,0) end end)
 		end
@@ -455,7 +462,7 @@ local function tickTeam(player,session,dt)
 		Wallet.add(player,"shards",amount,"idle ore")
 	end
 	if earned>=remaining then
-copy.refill=workspace:GetServerTimeNow()+s.m:GetAttribute("RespawnSeconds")*Growth.refill(p)
+copy.refill=workspace:GetServerTimeNow()+respawnSeconds(s.m)*Growth.refill(p)
 		session.active=nil
 	end
 end

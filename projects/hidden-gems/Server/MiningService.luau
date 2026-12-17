@@ -285,7 +285,11 @@ local function onPrompt(player, model, quiet)
 		-- PhysicalMining sets PaidDust itself after its own break payout; never before, or it would skip pay.
 		model:SetAttribute('PaidDust', true)
 	end
-	s.respawnAt = os.clock() + (model:GetAttribute('Regrow') or 45)
+	local regrow = tonumber(model:GetAttribute('Regrow')) or 45
+	if regrow ~= regrow or regrow == math.huge or regrow == -math.huge or regrow < 0 then
+		regrow = 45
+	end
+	s.respawnAt = os.clock() + regrow
 	setSpent(model, true)
 end
 

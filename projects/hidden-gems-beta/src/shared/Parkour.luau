@@ -135,11 +135,13 @@ end
 local function unit(move)
 	local x = tonumber(move and move.x) or 0; if x ~= x or math.abs(x) == math.huge then x = 0 end
 	local z = tonumber(move and move.z) or 0; if z ~= z or math.abs(z) == math.huge then z = 0 end
-	local m = math.sqrt(x * x + z * z)
-	if m < 0.01 then
+	local scale = math.max(math.abs(x), math.abs(z))
+	if scale < 0.01 then
 		return nil
 	end
-	return { x = x / m, z = z / m }
+	local nx, nz = x / scale, z / scale
+	local m = math.sqrt(nx * nx + nz * nz)
+	return { x = nx / m, z = nz / m }
 end
 
 local function clampSpeed(v)
@@ -337,7 +339,9 @@ function Parkour.step(state, input, dt)
 		end
 	elseif state.mode == "slide" then
 		local S = CFG.slide
-		state.speed = math.max(state.speed - S.decay * dt, S.floor)
+		if S.on then
+			state.speed = math.max(state.speed - S.decay * dt, S.floor)
+		end
 		if not S.on or not grounded then
 			state.mode = if grounded then "ground" else "air"
 			state.height = 0
@@ -367,35 +371,38 @@ function Parkour.step(state, input, dt)
 		end
 	elseif state.mode == "roll" then
 		local R = CFG.roll
-		state.speed = math.max(state.speed, R.speed)
 		if not R.on or state.t <= 0 then
 			state.mode = if grounded then "ground" else "air"
 			state.height = 0
 			state.ended = "roll"
+		else
+			state.speed = math.max(state.speed, R.speed)
 		end
 	elseif state.mode == "vault" then
 		local V = CFG.vault
-		state.speed = math.max(state.speed, V.speed)
-		if state.vaultDir then
-			-- The stick took over at the start: steering during the vault cannot turn the arc.
-			local vx = tonumber(state.vaultDir.x) or 0; if vx ~= vx or math.abs(vx) == math.huge then vx = 0 end
-			local vz = tonumber(state.vaultDir.z) or 0; if vz ~= vz or math.abs(vz) == math.huge then vz = 0 end
-			if vx == 0 and vz == 0 then vx, vz = 0, -1 end
-			state.dir = { x = vx, z = vz }
-		end
 		if not V.on or state.t <= 1e-6 then
 			state.mode = if grounded then "ground" else "air"
 			state.height = 0
 			state.vaultHeight = nil
 			state.vaultDir = nil
 			state.ended = "vault"
+		else
+			state.speed = math.max(state.speed, V.speed)
+			if state.vaultDir then
+				-- The stick took over at the start: steering during the vault cannot turn the arc.
+				local vx = tonumber(state.vaultDir.x) or 0; if vx ~= vx or math.abs(vx) == math.huge then vx = 0 end
+				local vz = tonumber(state.vaultDir.z) or 0; if vz ~= vz or math.abs(vz) == math.huge then vz = 0 end
+				if vx == 0 and vz == 0 then vx, vz = 0, -1 end
+				state.dir = { x = vx, z = vz }
+			end
 		end
 	elseif state.mode == "dash" then
 		local D = CFG.dash
-		state.speed = math.max(state.speed, D.speed)
 		if not D.on or state.t <= 0 then
 			state.mode = if grounded then "ground" else "air"
 			state.ended = "dash"
+		else
+			state.speed = math.max(state.speed, D.speed)
 		end
 	elseif state.mode == "wallrun" then
 		local W = CFG.wallRun
@@ -512,29 +519,34 @@ function Parkour.step(state, input, dt)
 			state.uses = state.uses - 1
 			state.cooldown.dash = CFG.dash.cooldown
 			state.speed = math.max(state.speed, CFG.dash.speed)
+			state.boosting = false
 		elseif CFG.slide.on and state.mode == "ground" and grounded and (input.slide == true or input.sprint == true)
 			and state.speed >= CFG.slide.minSpeed and state.cooldown.slide <= 0 then
 			state.mode = "slide"
 			state.t = CFG.slide.time
 			state.speed = math.max(state.speed, CFG.slide.speed)
 			state.height = CFG.slide.height
+			state.boosting = false
 		elseif CFG.roll.on and state.mode == "ground" and grounded and input.dive and state.cooldown.roll <= 0
 			and state.speed >= CFG.roll.minSpeed then
 			state.mode = "roll"
 			state.t = CFG.roll.time
 			state.cooldown.roll = CFG.roll.cooldown
 			state.height = 0
+			state.boosting = false
 		elseif CFG.roll.on and state.mode == "ground" and grounded and landed
 			and fallSpeed >= CFG.roll.minFall and state.cooldown.roll <= 0 then
 			state.mode = "roll"
 			state.t = CFG.roll.time
 			state.cooldown.roll = CFG.roll.cooldown
 			state.height = 0
+			state.boosting = false
 		elseif CFG.wallRun.on and state.mode == "air" and not grounded and Parkour.canWallRun(input.wall)
 			and state.speed >= CFG.wallRun.minSpeed and state.cooldown.wallrun <= 0 then
 			state.mode = "wallrun"
 			state.t = CFG.wallRun.time
 			state.height = 0
+			state.boosting = false
 		end
 	end
 

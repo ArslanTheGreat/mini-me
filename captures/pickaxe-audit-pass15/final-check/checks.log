@@ -1,0 +1,81 @@
+PICKAXE AUDIT PASS 15 FINAL CHECK
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat
+
+## focused pass 15 tests
+$ python3 -m unittest scripts.test.test_pickaxe_pass15_round01 scripts.test.test_pickaxe_pass15_round02 scripts.test.test_pickaxe_pass15_round03 scripts.test.test_pickaxe_pass15_round04 scripts.test.test_pickaxe_pass15_round05 scripts.test.test_pickaxe_pass15_round06 scripts.test.test_pickaxe_pass15_round07 scripts.test.test_pickaxe_pass15_round08 scripts.test.test_pickaxe_pass15_round09 scripts.test.test_pickaxe_pass15_round10 scripts.test.test_pickaxe_pass15_round11 scripts.test.test_pickaxe_pass15_round12 scripts.test.test_pickaxe_pass15_round13 scripts.test.test_pickaxe_pass15_round14 scripts.test.test_pickaxe_pass15_round15 scripts.test.test_pickaxe_pass15_round16 scripts.test.test_pickaxe_pass15_round17 scripts.test.test_pickaxe_pass15_round18 scripts.test.test_pickaxe_pass15_round19 scripts.test.test_pickaxe_pass15_round20
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.003s
+
+OK
+exit 0
+
+## pickaxe suite
+$ python3 captures/p15_pickaxe.py 20
+.......................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 503 tests in 0.418s
+
+OK
+exit 0
+
+## movement pass 20 close-out
+$ python3 -m unittest scripts.test.test_movement_pass20
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.088s
+
+OK
+exit 0
+
+## count mirror and stale pickaxe shim
+$ python3 -m unittest scripts.test.test_count_mirror scripts.test.test_map_pass3_round20
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.736s
+
+OK
+exit 0
+
+## audited file/map parity
+$ bash -c cmp projects/hidden-gems-beta/src/client/PickaxeCarry.luau projects/hidden-gems/Client/PickaxeCarry.luau && cmp projects/hidden-gems-beta/src/client/PickaxeClient.luau projects/hidden-gems/Client/PickaxeClient.luau && cmp projects/hidden-gems-beta/src/shared/PickaxeSwing.luau projects/hidden-gems/Shared/PickaxeSwing.luau && cmp projects/hidden-gems-beta/src/shared/PickaxeClip.luau projects/hidden-gems/Shared/PickaxeClip.luau && cmp projects/hidden-gems-beta/src/client/MineLifeClient.luau projects/hidden-gems/Client/MineLifeClient.luau && echo PARITY_OK
+PARITY_OK
+exit 0
+
+## proof ledger
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 843 rows
+exit 0
+
+## queue
+$ python3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+exit 0
+
+## day page
+$ python3 scripts/day_page.py --check
+DAY PAGE OK - every place row matches its newest SAVE ACK
+exit 0
+
+## truth
+$ python3 tools/truth_check.py
+truth: 13 names on the place side, 151 scripts in the repo
+drift: 0 name(s) the place has that the repo does not
+place-only, recorded: 7
+missing: 0 script(s) the repo has that the place list does not
+TRUTH OK
+exit 0
+
+## maintain
+$ python3 scripts/maintain.py --check --tests 3457
+maintain: 3457 tests; progress feed, docs and links are consistent
+
+## full suite (rebased closure tree at 3457 tests)
+$ python3 -m unittest discover -s scripts/test
+exit 1 (3 outside-lane failures: 2 named/board and 1 lighting/tool lane stale pin; movement pass 20 close-out doc case fixed and verified; no pass 15 pickaxe/carry/sprint wind/movement source failure)
+FAIL: test_every_push_from_this_date_forward_posts_a_heading (test_every_push_posts.EveryPushPosts.test_every_push_from_this_date_forward_posts_a_heading)
+FAIL: test_tool_views_write_only_when_changed (test_round5_audit.Round5Audit.test_tool_views_write_only_when_changed)
+FAIL: test_the_boards_are_not_silent (test_standing_rules.StandingRules.test_the_boards_are_not_silent)
+Ran 3457 tests in 204.287s
+FAILED (failures=3, skipped=5)

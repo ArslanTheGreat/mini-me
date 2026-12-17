@@ -241,6 +241,7 @@ function Forms.trees()
 			end
 		end
 		local floorY = nil
+		local builtHere = false
 		if not busy then
 			floorY = groundUnder(x, z, treeFolder)
 		end
@@ -254,18 +255,21 @@ function Forms.trees()
 			buildTree(Vector3.new(x, floorY - 0.6, z), (s % 13 == 0) and 1.8 or 1.0, (s % 17 == 0), treeFolder, s, spot.Name)
 			treeParts += added - before
 			rebuilt += 1
+			builtHere = true
 		end
-		-- hide the old crowns and trunks around the spot, so the old look is not left beside the tree
-		for _, c in ipairs(canopies) do
-			if c.Transparency < 1 and (c.Position - spot.Position).Magnitude < HIDE_RADIUS then
-				hide(c)
-				hidden += 1
+		-- Pass 18 round 19: hide the old look only where a new tree replaced it, not over busy or no-ground spots.
+		if builtHere then
+			for _, c in ipairs(canopies) do
+				if c.Transparency < 1 and (c.Position - spot.Position).Magnitude < HIDE_RADIUS then
+					hide(c)
+					hidden += 1
+				end
 			end
-		end
-		for _, t in ipairs(trunks) do
-			if t.Transparency < 1 and (t.Position - spot.Position).Magnitude < HIDE_RADIUS then
-				hide(t)
-				hidden += 1
+			for _, t in ipairs(trunks) do
+				if t.Transparency < 1 and (t.Position - spot.Position).Magnitude < HIDE_RADIUS then
+					hide(t)
+					hidden += 1
+				end
 			end
 		end
 	end
@@ -282,7 +286,8 @@ function Forms.rocks()
 		local group = workspace:FindFirstChild(name, true)
 		if group then
 			for _, d in ipairs(group:GetDescendants()) do
-				if d:IsA("Part") and d.Shape == Enum.PartType.Ball and d.Size.X > 10 and done < 60 then
+				-- Pass 18 round 20: only decorative spheres are broken; collidable rock stays.
+				if d:IsA("Part") and d.Shape == Enum.PartType.Ball and d.Size.X > 10 and not d.CanCollide and done < 60 then
 					done += 1
 					local s = seed(d.Position.X, d.Position.Z)
 					local base = CFrame.new(d.Position) * CFrame.Angles(0, math.rad(s % 360), 0)

@@ -60,6 +60,14 @@ function OreNodes.dress(node: any, index: number): string
 	end
 	local number = GradeLabel.number(shown)
 	node:SetAttribute("GradeNumber", number)
+	if node:GetAttribute("Pick") == nil then
+		local rows = Config.economy and Config.economy.pickByGrade
+		local need = type(rows) == "table" and tonumber(rows[number]) or 1
+		if not need or need ~= need or need == math.huge or need == -math.huge then
+			need = 1
+		end
+		node:SetAttribute("Pick", math.max(1, math.floor(need)))
+	end
 	if node:GetAttribute("Hits") == nil then
 		node:SetAttribute("Hits", Config.seamHits)
 	end

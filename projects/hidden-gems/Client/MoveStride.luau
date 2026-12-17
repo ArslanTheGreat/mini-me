@@ -125,6 +125,9 @@ local function capture(character)
 	if not (root and torso) then
 		return nil
 	end
+	if not finiteVector(root.Position) then
+		return nil
+	end
 	local joints = {}
 	for _, item in ipairs(character:GetDescendants()) do
 		if item:IsA("Motor6D") then
@@ -311,6 +314,10 @@ local function frame(dt)
 		return
 	end
 	local last = state.lastPos or here
+	if not finiteVector(last) then
+		last = here
+		state.lastPos = here
+	end
 	state.lastPos = here
 	local delta = here - last
 	local flat = Vector3.new(delta.X, 0, delta.Z)

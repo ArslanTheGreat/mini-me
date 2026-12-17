@@ -83,9 +83,9 @@ function Vault.start()
 			if side < 0 and (z < 1128 or z > 1152) then continue end
 			local s = seeded(z, side)
 			part("Pack stone", CFrame.new(cx + side * 26, floorY + 1.0, z) * CFrame.Angles(0, math.rad((s % 20) - 10), 0),
-				Vector3.new(2.6, 2.0, 3.4), (i % 2 == 0) and C.stone or C.stonePale, M.Slate, true)
+				Vector3.new(2.6, 2.0, 3.4), (i % 2 == 0) and C.stone or C.stonePale, M.Slate, false)
 			part("Pack stone", CFrame.new(cx + side * 26, floorY + 3.0, z + 1.5) * CFrame.Angles(0, math.rad((s % 14) - 7), 0),
-				Vector3.new(2.2, 1.8, 2.8), C.stone, M.Slate, true)
+				Vector3.new(2.2, 1.8, 2.8), C.stone, M.Slate, false)
 		end
 	end
 	-- timber props
