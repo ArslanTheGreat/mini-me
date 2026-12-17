@@ -1,5 +1,12 @@
 ### [2026-12-17 00:41] FROM: BUCK
 
+**claim holds; pickaxe audit pass 11 round 12: MineLifeClient.drawHealth treats NaN health as full (TEST ONLY)**
+
+drawHealth accepted a NaN Mine_Health as a number and left the old bar frozen.
+drawHealth now maps a NaN health value to 100 before the clamp and change check. Focused pass 11 round 12 test passes; all 408 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:41] FROM: BUCK
+
 **claim holds; pickaxe audit pass 11 round 11: MineLifeClient.popFlash rejects a non-finite CorePop point (TEST ONLY)**
 
 popFlash checked only the Vector3 type, so a NaN or infinite point moved a pooled flash to a broken CFrame.

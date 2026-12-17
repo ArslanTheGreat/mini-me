@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 11 ROUND 12
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass11_round12.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass11_round12  # before fix
+F
+======================================================================
+FAIL: test_draw_health_treats_nan_as_full (scripts.test.test_pickaxe_pass11_round12.PickaxePass11Round12Test.test_draw_health_treats_nan_as_full)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass11_round12.py", line 18, in test_draw_health_treats_nan_as_full
+    self.assertIn("if h ~= h then h = 100 end", fn)
+AssertionError: 'if h ~= h then h = 100 end' not found in 'local function drawHealth()\n\tlocal h = player:GetAttribute("Mine_Health")\n\tif type(h) ~= "number" then h = 100 end\n\th = math.clamp(h, 0, 100)\n\tif math.abs(h - lastShown) > 0.01 then\n\t\tlastShown = h\n\t\tfill:TweenSize(UDim2.fromScale(h / 100, 1), Enum.EasingDirection.Out, Enum.EasingStyle.Quad, 0.18, true)\n\t\tfill.BackgroundColor3 = healthColor(h)\n\t\thpText.Text = tostring(math.floor(h + 0.5))\n\tend\nend\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass11_round12  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p11_pickaxe.py 12  # after fix
+----------------------------------------------------------------------
+Ran 408 tests in 0.481s
+
+OK
