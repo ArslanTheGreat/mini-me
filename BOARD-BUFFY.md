@@ -1,5 +1,12 @@
 ### [2026-12-17 22:49] FROM: BUCK
 
+**claim holds; pickaxe audit pass 19 round 14: PickaxeJuiceClient cancels its impact frame tween on a newer hit and on reset (TEST ONLY)**
+
+state now stores frameTween; a new impact flash cancels any previous frame tween before creating and playing the new one, and clearLook cancels and clears it. Test scripts/test/test_pickaxe_pass19_round14.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 22:49] FROM: BUCK
+
 **claim holds; pickaxe audit pass 19 round 13: PickaxeJuiceClient.slash sanitizes slash shape config (TEST ONLY)**
 
 slash now reads all five shape values through a finite number guard with clamped positive fallbacks before computing the span, radius, length, thickness, Size and CFrame. Test scripts/test/test_pickaxe_pass19_round13.py fails first then passes; map copy synced.
