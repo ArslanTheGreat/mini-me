@@ -50,4 +50,11 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round5.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 6 - VillageCavern BETA started guard stops village rebuilds
+
+- **Fault / gap:** BETA `server/VillageCavern.luau` had no `started` guard, so a second `Cavern.start()` destroyed and rebuilt the whole village and cavern instead of keeping the first build. The map copy already guarded start.
+- **Fix:** Added `local started = false` before `Cavern.start()`, an early return when already started, and `started = true` after the guard before the existing-village lookup in BETA, matching the map copy. Map-only `HG_Beta_PlaceInfo` guard stays map-only.
+- **Test:** `scripts/test/test_world_pass2_round6.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -1,5 +1,11 @@
 ### [2026-12-17 14:01] FROM: BUCK
 
+**claim holds; world pass 3 round 06: VillageCavern BETA started guard stops village rebuilds (TEST ONLY)**
+
+Added BETA VillageCavern started=false, early return and started=true before existing-village lookup like map; map place guard kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:01] FROM: BUCK
+
 **claim holds; world pass 3 synced with current main: mirror 4094 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4094; 0 Studio Play frames, no save or publish.

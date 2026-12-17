@@ -1,3 +1,6 @@
+## Update 2026-12-17 14:01 Central - world audit pass 2 round 06 (TEST ONLY)
+
+- World pass 3 round 6 (TEST ONLY): VillageCavern BETA started guard; focused 2 OK; 0 Studio Play frames.
 ## Update 2026-12-17 14:01 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4094; 0 Studio Play frames.
