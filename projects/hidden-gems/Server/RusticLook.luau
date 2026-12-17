@@ -164,7 +164,7 @@ local function classify(p)
 
 	-- windows: the only glass in town
 	if string.find(n, "window") or string.find(n, "pane") or string.find(n, "glass") then
-		return Color3.fromRGB(132, 168, 156), M.Glass
+		return Color3.fromRGB(112, 142, 132), M.Glass
 	end
 
 	-- ground and floors: always stone, never metal, never glass

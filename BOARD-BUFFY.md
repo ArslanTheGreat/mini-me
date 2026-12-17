@@ -1,5 +1,12 @@
 ### [2026-12-17 03:38] FROM: BUCK
 
+**claim holds; light pass 2 round 8: window glass in WorldPaint and RusticLook drops from luma 0.63 to 0.53, under the world-part cap (TEST ONLY)**
+
+WorldPaint.classifyBuilt + PALETTE_LIST and RusticLook glass rule: Color3.fromRGB(132,168,156) -> Color3.fromRGB(112,142,132) (luma 0.63 -> 0.53), material stays Glass; water 86,110,104 and flame 195,146,82 kept; BETA and map copies byte-identical.
+Focused test test_light_pass2_round8 4 OK (failed 1 first); test_light_mood 28 OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:38] FROM: BUCK
+
 **claim holds; light pass 2 round 7: VillageCavern lantern bulb, crest, brazier bowl, mouth lamp and shaft lantern are Glass in source; Neon stays only on the Core and Crack glow (TEST ONLY)**
 
 VillageCavern: enum Neon -> Glass on the Lantern bulb, Crest, Brazier bowl, Mouth lamp and Shaft lantern; Neon in the source now sits only on the seam Core (gem) and the Crack glow strips (effect), in BETA and the patched map copy.

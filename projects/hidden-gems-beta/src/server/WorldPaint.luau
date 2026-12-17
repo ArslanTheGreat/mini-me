@@ -81,7 +81,7 @@ local function classifyBuilt(p)
 		return P.stoneLow, M.Slate
 	end
 	if string.find(n, "window") or string.find(n, "pane") or string.find(n, "glass") then
-		return Color3.fromRGB(132, 168, 156), M.Glass
+		return Color3.fromRGB(112, 142, 132), M.Glass
 	end
 	if flat or string.find(n, "floor") or string.find(n, "street") or string.find(n, "ground")
 		or string.find(n, "plaza") or string.find(n, "path") or string.find(n, "ledge")
@@ -229,7 +229,7 @@ end
 local PALETTE_LIST = {
 	P.timberDark, P.timberMid, P.plaster, P.stoneGrey, P.stoneLow, P.stoneWarm, P.rust, P.brass,
 	P.copper, P.moss, P.mossDeep, P.mossPale, P.flame, P.glass, P.shadow, P.shadowSoft,
-	P.water, Color3.fromRGB(132, 168, 156),
+	P.water, Color3.fromRGB(112, 142, 132),
 }
 local function inCharacter(d)
 	local model = d:FindFirstAncestorOfClass("Model")

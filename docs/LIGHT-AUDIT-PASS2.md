@@ -74,3 +74,13 @@ repeats the closed light mood pass (`c8c914e6`). No save and no publish.
 - **Focused test:** `python -m unittest scripts.test.test_light_pass2_round7 -v` — passing: Ran 4 tests in 0.004s — OK; failing-first: Ran 4 tests in 0.006s — FAILED (failures=3).
 - **Map copies:** BETA `server/VillageCavern.luau` and patched `projects/hidden-gems/Server/VillageCavern.luau` both hold the Glass parts and the two kept Neon effects.
 - **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
+
+
+## Round 8 — Window glass palette 132,168,156 -> 112,142,132 (luma 0.63 -> 0.53)
+
+- **Topic:** 4 (leftover hot surfaces)
+- **Fault (failing test first):** WorldPaint.classifyBuilt and RusticLook's glass rule returned 132,168,156 for every window, pane and glass part and WorldPaint listed it in PALETTE_LIST; that is 0.63 luma, above the 0.60 world-part cap.
+- **Fix:** WorldPaint (classifyBuilt and PALETTE_LIST) and RusticLook glass rule: 132,168,156 -> 112,142,132 (luma 0.53), M.Glass kept; BETA and map copies byte-identical.
+- **Focused test:** `python -m unittest scripts.test.test_light_pass2_round8 -v` — passing: Ran 4 tests in 0.002s — OK; failing-first: Ran 4 tests in 0.003s — FAILED (failures=1).
+- **Map copies:** BETA and map copies of `server/WorldPaint.luau` and `server/RusticLook.luau` byte-identical.
+- **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
