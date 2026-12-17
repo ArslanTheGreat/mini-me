@@ -13,7 +13,7 @@ SAVE = ROOT / "projects" / "hidden-gems-beta" / "src" / "server" / "Save.luau"
 
 
 def luau_binary() -> str | None:
-    for candidate in (ROOT / ".tools" / "luau", ROOT / ".tools" / "dl" / "luau" / "luau"):
+    for candidate in (ROOT / ".tools" / "luau", ROOT / ".tools" / "luau.exe", ROOT / ".tools" / "dl" / "luau" / "luau", ROOT / ".tools" / "dl" / "luau" / "luau.exe"):
         if candidate.is_file():
             return str(candidate)
     return shutil.which("luau") or shutil.which("luau.exe")

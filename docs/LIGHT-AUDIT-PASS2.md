@@ -14,3 +14,13 @@ repeats the closed light mood pass (`c8c914e6`). No save and no publish.
 - **Focused test:** `python -m unittest scripts.test.test_light_pass2_round1 -v` — passing: Ran 4 tests in 0.016s — OK; failing-first: Ran 4 tests in 0.005s — FAILED (failures=2).
 - **Map copies:** BETA `server/DayCycle.luau` and `projects/hidden-gems/Server/DayCycle.luau` byte-identical.
 - **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
+
+
+## Round 2 — Environment fill lowered (diffuse 0.20, specular 0.14)
+
+- **Topic:** 1 (surface dusk)
+- **Fault (failing test first):** EnvironmentDiffuseScale 0.28 and EnvironmentSpecularScale 0.22 let the skybox lift stone and metal like daylight.
+- **Fix:** DayCycle apply(): EnvironmentDiffuseScale = 0.20, EnvironmentSpecularScale = 0.14, with the drift checks moved to 0.20 and 0.14; BETA and map copy identical; pass 11 round 1 pins updated.
+- **Focused test:** `python -m unittest scripts.test.test_light_pass2_round2 -v` — passing: Ran 3 tests in 0.017s — OK; failing-first: Ran 3 tests in 0.001s — FAILED (failures=1).
+- **Map copies:** BETA `server/DayCycle.luau` and map copy byte-identical; `scripts/test/test_map_pass11_round1.py` env pins updated; `test_map_pass4_round9.luau_binary` finds `.tools/luau.exe`.
+- **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).

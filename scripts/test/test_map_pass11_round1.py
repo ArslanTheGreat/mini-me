@@ -65,10 +65,10 @@ SPEC_ENV = r"""
 want(DayCycle.apply(12, true) == true, "first apply writes")
 Lighting.EnvironmentDiffuseScale = 0.9
 want(DayCycle.apply(12, false) == true, "EnvironmentDiffuseScale drift forces an apply")
-want(math.abs(Lighting.EnvironmentDiffuseScale - 0.28) < 0.001, "EnvironmentDiffuseScale restored to 0.28")
+want(math.abs(Lighting.EnvironmentDiffuseScale - 0.20) < 0.001, "EnvironmentDiffuseScale restored to 0.20")
 Lighting.EnvironmentSpecularScale = 0.9
 want(DayCycle.apply(12, false) == true, "EnvironmentSpecularScale drift forces an apply")
-want(math.abs(Lighting.EnvironmentSpecularScale - 0.22) < 0.001, "EnvironmentSpecularScale restored to 0.22")
+want(math.abs(Lighting.EnvironmentSpecularScale - 0.14) < 0.001, "EnvironmentSpecularScale restored to 0.14")
 Lighting.GlobalShadows = false
 want(DayCycle.apply(12, false) == true, "GlobalShadows drift forces an apply")
 want(Lighting.GlobalShadows == true, "GlobalShadows restored to true")
@@ -77,7 +77,7 @@ want(DayCycle.apply(12, false) == true, "ShadowSoftness drift forces an apply")
 want(math.abs(Lighting.ShadowSoftness - 0.3) < 0.001, "ShadowSoftness restored to 0.3")
 Lighting.GeographicLatitude = 70
 want(DayCycle.apply(12, false) == true, "GeographicLatitude drift forces an apply")
-want(math.abs(Lighting.GeographicLatitude - 24) < 0.001, "GeographicLatitude restored to 24")
+want(math.abs(Lighting.GeographicLatitude - 52) < 0.001, "GeographicLatitude restored to 52")
 print("PASS10 R1 ENV OK")
 """
 
@@ -91,11 +91,11 @@ class MapPass11Round1(unittest.TestCase):
     def test_drift_checks_fog_end_environment_and_ground_fields(self) -> None:
         for phrase in (
             "math.abs(Lighting.FogEnd - 1200) > 0.5",
-            "math.abs(Lighting.EnvironmentDiffuseScale - 0.28) > 0.01",
-            "math.abs(Lighting.EnvironmentSpecularScale - 0.22) > 0.01",
+            "math.abs(Lighting.EnvironmentDiffuseScale - 0.20) > 0.01",
+            "math.abs(Lighting.EnvironmentSpecularScale - 0.14) > 0.01",
             "Lighting.GlobalShadows ~= true",
             "math.abs(Lighting.ShadowSoftness - 0.3) > 0.01",
-            "math.abs(Lighting.GeographicLatitude - 24) > 0.1",
+            "math.abs(Lighting.GeographicLatitude - 52) > 0.1",
         ):
             self.assertIn(phrase, self.apply, phrase)
         self.assertLess(self.apply.index("math.abs(Lighting.FogEnd - 1200) > 0.5"),
