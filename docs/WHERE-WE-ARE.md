@@ -1,3 +1,7 @@
+## Update 2026-12-17 13:22 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 3964; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:22 Central - world audit pass 2 round 02 (TEST ONLY)
 
 - World pass 2 round 2 (TEST ONLY): Deep Well readouts finite/collection guards and DW_Shards NaN guard; focused 2 OK; 0 Studio Play frames.
