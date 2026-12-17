@@ -148,7 +148,12 @@ local function ensurePool()
 	local ball = Instance.new("Part")
 	ball.Name = "HG_HitFlash"
 	ball.Shape = Enum.PartType.Ball
-	ball.Size = Vector3.new(CONFIG.flashSize, CONFIG.flashSize, CONFIG.flashSize)
+	-- Pass 21 round 9: a corrupted flashSize must fall back before the pooled flash Size.
+	local poolFlashSize = tonumber(CONFIG.flashSize) or 1.6
+	if poolFlashSize ~= poolFlashSize or poolFlashSize <= 0 or math.abs(poolFlashSize) == math.huge then
+		poolFlashSize = 1.6
+	end
+	ball.Size = Vector3.new(poolFlashSize, poolFlashSize, poolFlashSize)
 	ball.CFrame = PARK
 	ball.Material = Enum.Material.Neon
 	ball.Transparency = 1
