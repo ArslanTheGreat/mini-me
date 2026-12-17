@@ -637,6 +637,11 @@ local function popFlash(at, rank)
 	if typeof(rank) ~= "Color3" then
 		return
 	end
+	-- Pass 22 round 16: a NaN or infinite rank channel must not become a NaN flash colour.
+	if rank.R ~= rank.R or rank.G ~= rank.G or rank.B ~= rank.B
+		or math.abs(rank.R) == math.huge or math.abs(rank.G) == math.huge or math.abs(rank.B) == math.huge then
+		return
+	end
 	local made = ensureCorePool()
 	nextCore = nextCore % #made.slots + 1
 	local slot = made.slots[nextCore]

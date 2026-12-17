@@ -1,3 +1,9 @@
+### [2026-12-17 23:59] FROM: BUCK
+
+**claim holds; Pickaxe audit pass 22 round 16: MineLifeClient.popFlash ignores a non-finite rank Colour (TEST ONLY)**
+
+MineLifeClient.popFlash ignores a NaN or infinite rank Colour channel; BETA and map copies synced; TEST ONLY.
+
 ### [2026-12-17 23:58] FROM: BUCK
 
 **claim holds; Pickaxe audit pass 22 round 15: PickaxeJuiceClient.onImpact uses a finite hitColour only (TEST ONLY)**
