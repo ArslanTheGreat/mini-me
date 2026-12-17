@@ -1,3 +1,12 @@
+## Update 2026-12-17 13:44 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4051 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:44 Central (Thursday) (BUCK) - world audit pass 2 round 19 (TEST ONLY)
+
+- **Round 19:** PlayerMoves `paramsFor` in BETA and map now sets `IgnoreWater = true` beside `RespectCanCollide = true` so vault/climb probes ignore water; copies identical, movement baseline OK; test_world_pass2_round19 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:43 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4047 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
