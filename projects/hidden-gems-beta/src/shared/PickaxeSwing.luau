@@ -416,6 +416,8 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	measure(character, state, "Rest")
 	if not writerBound and type(RunService.BindToRenderStep) == "function" then
 		writerBound = true
+		-- Pass 14 round 14: a failed render bind must reset the guard so a later swing can retry.
+		local ok = pcall(function()
 		RunService:BindToRenderStep(PickaxeSwing.RENDER_NAME, PickaxeSwing.RENDER_PRIORITY, function()
 			for who, current in pairs(active) do
 				local live = current.r6 and current.shoulder
@@ -434,6 +436,10 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 				end
 			end
 		end)
+		end)
+		if not ok then
+			writerBound = false
+		end
 	end
 	print(string.format("[Swing] %s stage %d %s: %s", state.kind, stage, strike.name, state.source))
 	return PickaxeClip.LENGTH

@@ -1,5 +1,12 @@
 ### [2026-12-17 02:34] FROM: BUCK
 
+**claim holds; pickaxe audit pass 14 round 14: PickaxeSwing.playR6 retries a failed render bind (TEST ONLY)**
+
+playR6 called BindToRenderStep directly and set writerBound first, so a bind error escaped the click and left the writer marked bound forever.
+playR6 now wraps BindToRenderStep in pcall and resets writerBound to false when the bind fails. Focused pass 14 round 14 test passes; all 477 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:34] FROM: BUCK
+
 **claim holds; pickaxe audit pass 14 round 13: PickaxeSwing.attach rejects a non-finite shoulder C0 anchor (TEST ONLY)**
 
 attach stored joint.C0 as the swing anchor without checking its components, so a NaN or infinite shoulder C0 poisoned every later swing write.
