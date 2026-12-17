@@ -20,6 +20,8 @@ PickaxeCarry.COMBO_ACTIVE = "active"
 PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
 PickaxeCarry.CARRY_OFFSET = Vector3.new(0.35, 0.75, 0.65)
 PickaxeCarry.CARRY_HEAD_DIR = Vector3.new(0.25, 0.86, 0.44).Unit
+PickaxeCarry.IDLE_BREATH = 0.012
+PickaxeCarry.IDLE_RATE = 1.8
 
 local function isFiniteNumber(n): boolean
 	return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
@@ -129,7 +131,26 @@ local function restore(st)
 	end
 end
 
-local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame): CFrame
+function PickaxeCarry.idleLift(clock: number): number
+	local t = if isFiniteNumber(clock) then clock else 0
+	local amp = tonumber(PickaxeCarry.IDLE_BREATH) or 0.012
+	if not isFiniteNumber(amp) then
+		amp = 0.012
+	end
+	local rate = tonumber(PickaxeCarry.IDLE_RATE) or 1.8
+	if not isFiniteNumber(rate) then
+		rate = 1.8
+	end
+	return math.sin(t * rate) * math.clamp(amp, 0, 0.05)
+end
+
+local function feelPose(st, clock, weight)
+	local t = if isFiniteNumber(clock) then clock else 0
+	local lift = PickaxeCarry.idleLift(t)
+	return { lift = lift, back = 0, headLift = 0, headBack = 0 }
+end
+
+local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame, feel): CFrame
 	local okHead, rawHead = finiteVector3(PickaxeCarry.CARRY_HEAD_DIR)
 	local headAxis = if okHead and rawHead then rawHead else Vector3.new(0.25, 0.86, 0.44).Unit
 	if headAxis.Magnitude < 0.05 then
@@ -149,6 +170,15 @@ local function carryBasis(armCFrame: CFrame, torsoCFrame: CFrame): CFrame
 	local offsetAxisValid = safeOffset.X >= -0.1 and safeOffset.X <= 1.2 and safeOffset.Y >= 0 and safeOffset.Y <= 1.6 and safeOffset.Z >= 0.1 and safeOffset.Z <= 1.4
 	if not offsetAxisValid then
 		safeOffset = Vector3.new(0.35, 0.75, 0.65)
+	end
+	local lift = if feel and isFiniteNumber(feel.lift) then math.clamp(feel.lift, -0.25, 0.25) else 0
+	local back = if feel and isFiniteNumber(feel.back) then math.clamp(feel.back, -0.2, 0.2) else 0
+	local headLift = if feel and isFiniteNumber(feel.headLift) then math.clamp(feel.headLift, -0.12, 0.12) else 0
+	local headBack = if feel and isFiniteNumber(feel.headBack) then math.clamp(feel.headBack, -0.12, 0.12) else 0
+	safeOffset = Vector3.new(safeOffset.X, safeOffset.Y + lift, safeOffset.Z + back)
+	headAxis = (headAxis + Vector3.new(0, headLift, headBack)).Unit
+	if headAxis.Y < 0.55 or headAxis.Z < 0.15 or math.abs(headAxis.X) > 0.55 then
+		headAxis = Vector3.new(0.25, 0.86, 0.44).Unit
 	end
 	local armPos = if finiteCFrame(armCFrame) then armCFrame.Position else Vector3.zero
 	local torsoPos = if finiteCFrame(torsoCFrame) then torsoCFrame.Position else armPos
@@ -245,7 +275,8 @@ function PickaxeCarry.step(dt)
 		restore(st)
 		return
 	end
-	local carryC0 = carryBasis(st.arm.CFrame, st.torso.CFrame)
+	local feel = feelPose(st, os.clock(), weight)
+	local carryC0 = carryBasis(st.arm.CFrame, st.torso.CFrame, feel)
 	if not finiteCFrame(carryC0) then
 		restore(st)
 		return

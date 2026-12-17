@@ -1,3 +1,10 @@
+### [2026-12-17 13:03] FROM: BUCK
+
+**claim holds; pickaxe feel pass 2 round 01: idle carry breathing (TEST ONLY)**
+
+Fault: the shoulder carry was a frozen pose while standing still. Fix: adds IDLE_BREATH 0.012 and IDLE_RATE 1.8, a finite PickaxeCarry.idleLift sine, feelPose returning the idle lift, carryBasis applies clamped lift/back/head offsets to the shoulder sling, and step feeds the pose into HGGrip.C0.
+Focus test test_pickaxe_feel_pass2_round01 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
 ### [2026-12-17 12:44] FROM: BUCK
 
 **claim holds; card pass 1 round 20: parent guard and final caller parity green (TEST ONLY)**

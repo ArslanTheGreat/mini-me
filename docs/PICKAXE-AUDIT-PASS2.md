@@ -1,0 +1,12 @@
+# Pickaxe feel audit pass 2 (v794 baseline)
+
+Owner: pickaxe lane (Buffy). Baseline: v794 restore on current main (started at `61fd63c4`, merged with other lanes before push).
+Pass 1 research: [PICKAXE-FEEL-RESEARCH.md](PICKAXE-FEEL-RESEARCH.md); pass 1 proof: [PICKAXE-AUDIT-PASS1.md](PICKAXE-AUDIT-PASS1.md).
+Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud VM, so there are 0 Studio Play frames and no side-by-side Play comparison. The locked pickaxe contract is kept: R6 only, joint C0 only, never the shoulder joint transform, no R15, one hit per click, three-swing pattern (straight down, left diagonal, right diagonal), bare hand does nothing, 30 fps, 20 frames, contact frame 7 (7/30 s), `PickaxeJuice.CONFIG.trail = false`, `aura = false`, `flash = false`, no trail/aura/pointlight/attachment on the tool.
+
+## Round 01 — idle carry breathing
+- Fault: the shoulder carry was a frozen pose while standing still.
+- Fix: adds IDLE_BREATH 0.012 and IDLE_RATE 1.8, a finite PickaxeCarry.idleLift sine, feelPose returning the idle lift, carryBasis applies clamped lift/back/head offsets to the shoulder sling, and step feeds the pose into HGGrip.C0.
+- Focused test: `scripts/test/test_pickaxe_feel_pass2_round01.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
