@@ -1,3 +1,9 @@
+### [2026-12-17 15:27] FROM: BUCK
+
+**claim holds; world pass 5 round 17: FallSave teleport jump guard (TEST ONLY)**
+
+Ported map prevPos tracking: measure one-frame jump, treat jump > 45 as teleport to forget old ground, and clear prevPos on forget, respawn, and leave.
+
 ### [2026-12-17 15:25] FROM: BUCK
 
 **claim holds; world pass 5 round 16: FallSave watch connection cleanup (TEST ONLY)**

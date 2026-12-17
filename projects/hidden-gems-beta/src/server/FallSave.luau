@@ -16,6 +16,7 @@ local last = {}            -- [player] = { cf = CFrame, spot = string }
 local saves = {}           -- [player] = number of saves
 local cool = {}            -- [player] = os.clock of the last save
 local stuck = {}           -- [player] = { n = saves in a row, at = os.clock }
+local prevPos = {}          -- [player] = last frame position, to spot a teleport
 
 local SPOTS = {
 	{ "village spawn", Vector3.new(3995, 4, 814) },
@@ -83,6 +84,7 @@ function FallSave.forget(player)
 	cool[player] = nil
 	saves[player] = 0
 	stuck[player] = nil
+	prevPos[player] = nil
 end
 
 local rigPoint = Vector3.new(6000, 400, 6000)
@@ -149,13 +151,19 @@ local function step()
 		local root = ch and ch:FindFirstChild("HumanoidRootPart")
 		if root and hum and hum.Health > 0 then
 			local rec = last[player]
+			local pos = root.Position
+			local oldPos = prevPos[player]
+			local jump = if oldPos then (pos - oldPos).Magnitude else 0
+			prevPos[player] = pos
 			-- Pass 99: a single step of more than 60 studs sideways or up is a teleport, not a fall. Forget the
 			-- remembered ground and start again from where he now stands, so a test can place a character without
 			-- the net pulling him back to the last place he stood.
 			if rec then
 				local moved = (root.Position - rec.cf.Position).Magnitude
-				if moved > 60 and root.Position.Y > rec.cf.Position.Y - DROP then
-					print(string.format("[FallSave] forgot ground after a move of %.1f studs", moved))
+				local byJump = jump > 45
+				if byJump or (moved > 60 and root.Position.Y > rec.cf.Position.Y - DROP) then
+					local how = if byJump then "teleport" else "move"
+					print(string.format("[FallSave] forgot ground after a %s of %.1f studs", how, moved))
 					last[player] = nil
 					rec = nil
 					cool[player] = now
@@ -213,6 +221,7 @@ function FallSave.start()
 			last[player] = nil
 			cool[player] = nil
 			stuck[player] = nil
+			prevPos[player] = nil
 		end)
 	end
 	for _, player in ipairs(Players:GetPlayers()) do
@@ -229,6 +238,7 @@ function FallSave.start()
 		cool[player] = nil
 		saves[player] = nil
 		stuck[player] = nil
+		prevPos[player] = nil
 	end)
 	local control = game:GetService("ServerStorage"):FindFirstChild("FallControl")
 	if not control then

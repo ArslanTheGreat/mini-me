@@ -121,4 +121,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round16.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 17 - FallSave teleport jump guard
+
+- **Fault / gap:** BETA FallSave only forgot ground after a 60-stud move when Y stayed above the drop line, so a fast one-frame teleport could be pulled back; the map copy tracked per-frame jump over 45 studs.
+- **Fix:** Ported map prevPos tracking: measure one-frame jump, treat jump > 45 as teleport to forget old ground, and clear prevPos on forget, respawn, and leave.
+- **Test:** `scripts/test/test_world_pass5_round17.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
