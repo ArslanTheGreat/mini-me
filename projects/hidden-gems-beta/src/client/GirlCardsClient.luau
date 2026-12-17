@@ -828,7 +828,11 @@ end
 
 -- Pass 90: the CARDS button is gone. C still opens the page, and the bag has a CARDS slot that calls this.
 local function togglePage(on)
-	page.Visible = (on ~= nil) and on or not page.Visible
+	if type(on) == "boolean" then
+		page.Visible = on
+	else
+		page.Visible = not page.Visible
+	end
 	if page.Visible then
 		layoutFilters()
 		drawPageNow()
