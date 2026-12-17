@@ -185,6 +185,10 @@ local function bindTool(tool)
 		unConns[tool] = nil
 	end
 	eqConns[tool] = tool.Equipped:Connect(function()
+		-- Pass 16 round 20: a repurposed Tool is not the pickaxe and cannot use the pickaxe equip hook.
+		if tool:GetAttribute("ToolId") ~= "pickaxe" then
+			return
+		end
 		local char = player.Character
 		if not char then
 			return
@@ -208,6 +212,10 @@ local function bindTool(tool)
 	end)
 
 	unConns[tool] = tool.Unequipped:Connect(function()
+		-- Pass 16 round 20: a repurposed Tool is not the pickaxe and cannot use the pickaxe unequip hook.
+		if tool:GetAttribute("ToolId") ~= "pickaxe" then
+			return
+		end
 		local char = equippedChar[tool] or player.Character
 		equippedChar[tool] = nil
 		PickaxeSwing.detach(tool, char)

@@ -1,0 +1,38 @@
+{
+  "pass": 16,
+  "round": 20,
+  "title": "PickaxeClient Equipped and Unequipped hooks ignore a Tool whose ToolId is no longer pickaxe",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "bindTool kept its Equipped and Unequipped listeners after a Tool's ToolId changed away from pickaxe, so equipping that repurposed tool fitted it and released the character's pickaxe swing.",
+  "fix": "Both listeners now return at once unless the Tool's live ToolId is still pickaxe.",
+  "test_file": "scripts/test/test_pickaxe_pass16_round20.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass16_round20",
+  "pickaxe_tests": 523,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 523 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass16/round-20/checks.log",
+    "captures/pickaxe-audit-pass16/round-20/evidence.json",
+    "captures/pickaxe-audit-pass16/round-20/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/PickaxeClient.luau",
+    "projects/hidden-gems/Client/PickaxeClient.luau",
+    "scripts/test/test_pickaxe_pass16_round20.py"
+  ]
+}

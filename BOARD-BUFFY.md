@@ -1,5 +1,12 @@
 ### [2026-12-17 03:37] FROM: BUCK
 
+**claim holds; pickaxe audit pass 16 round 20: PickaxeClient Equipped and Unequipped hooks ignore a Tool whose ToolId is no longer pickaxe (TEST ONLY)**
+
+bindTool kept its Equipped and Unequipped listeners after a Tool's ToolId changed away from pickaxe, so equipping that repurposed tool fitted it and released the character's pickaxe swing.
+Both listeners now return at once unless the Tool's live ToolId is still pickaxe. Focused pass 16 round 20 test passes; all 523 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:37] FROM: BUCK
+
 **claim holds; pickaxe audit pass 16 round 19: MineLifeClient.startStrike cancels and rolls back when faceAim refuses the body (TEST ONLY)**
 
 startStrike ignored PickaxeSwing.faceAim's false result, so a body with a missing or non-finite root still published active, played the arm and spent the cooldown without facing the seam.

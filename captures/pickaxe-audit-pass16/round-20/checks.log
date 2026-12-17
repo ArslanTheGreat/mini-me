@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 16 ROUND 20
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass16_round20.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round20  # before fix
+F
+======================================================================
+FAIL: test_equip_hooks_ignore_non_pickaxe_tool_id (scripts.test.test_pickaxe_pass16_round20.PickaxePass16Round20Test.test_equip_hooks_ignore_non_pickaxe_tool_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass16_round20.py", line 20, in test_equip_hooks_ignore_non_pickaxe_tool_id
+    self.assertIn(guard, equip)
+AssertionError: 'if tool:GetAttribute("ToolId") ~= "pickaxe" then' not found in 'eqConns[tool] = tool.Equipped:Connect(function()\n\t\tlocal char = player.Character\n\t\tif not char then\n\t\t\treturn\n\t\tend\n\t\tif tool.Parent ~= char or player.Character ~= char then\n\t\t\treturn\n\t\tend\n\t\t\n\t\tlocal handleEq = tool:FindFirstChild("Handle")\n\t\tif not handleEq or not handleEq:IsA("BasePart") or (handleEq.Transparency or 0) >= 1 or (handleEq.LocalTransparencyModifier or 0) >= 1 then\n\t\t\treturn\n\t\tend\n\t\tfit(tool)\n\t\tequippedChar[tool] = char\n\t\tPickaxeSwing.attach(tool, char)\n\t\tPickaxeSwing.idle(char)\n\t\tPickaxeCarry.attach(tool, char)\n\t\tlocal handle = tool:FindFirstChild("Handle")\n\t\tprint(string.format("[Pick] %s equipped: %s studs, joint on Handle, track %.2f s",\n\t\t\ttool.Name, if handle then studs(handle.Size) else "no handle", PickaxeSwing.length("swing")))\n\tend)\n\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round20  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+$ python3 captures/p16_pickaxe.py 20  # after fix
+----------------------------------------------------------------------
+Ran 523 tests in 0.794s
+
+OK
