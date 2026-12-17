@@ -1,3 +1,10 @@
+### [2026-12-17 12:43] FROM: BUCK
+
+**claim holds; card pass 1 round 18: guarded opts and safe string fields for cards (TEST ONLY)**
+
+Non-table opts becomes {}, non-table girl returns nil in draw and page; rarity/name/zone fall back to safe strings; bond clamp/round kept.
+test_card_pass1_round18 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:41] FROM: BUCK
 
 **claim holds; card pass 1 round 17: guarded, sanitised getNameSize inside pcall (TEST ONLY)**

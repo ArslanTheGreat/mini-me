@@ -437,7 +437,13 @@ local fits = setmetatable({}, { __mode = "k" })
 
 function CardArt.draw(parent, g, opts)
 	opts = opts or {}
+	if type(opts) ~= "table" then
+		opts = {}
+	end
 	if not g then
+		return nil
+	end
+	if type(g) ~= "table" then
 		return nil
 	end
 	for _, c in ipairs(parent:GetChildren()) do
@@ -445,9 +451,12 @@ function CardArt.draw(parent, g, opts)
 			c:Destroy()
 		end
 	end
-	local rank = RANK[g.rarity] or RANK.Rough
+	local rarityKey = type(g.rarity) == "string" and g.rarity or "Rough"
+	local rank = RANK[rarityKey] or RANK.Rough
 	local met = opts.met ~= false
-	local word = string.upper(tostring(g.rarity or "Rough"))
+	local word = string.upper(rarityKey)
+	local displayName = type(g.name) == "string" and g.name or tostring(g.name or "")
+	local zoneName = type(g.zoneName) == "string" and g.zoneName or ""
 	local attackName, attackText = abilityParts(g)
 	local rawCount = tonumber(opts.count) or tonumber(g.level) or 0
 	if rawCount ~= rawCount or rawCount == math.huge or rawCount == -math.huge then
@@ -587,7 +596,7 @@ function CardArt.draw(parent, g, opts)
 
 	-- 5. her name: BuilderSansBold at the measured size, wrapped to two lines, never cut
 	local nameLabel = line(root, "Name", CardArt.NAME.x, CardArt.NAME.y, CardArt.NAME.w, CardArt.NAME.h,
-		getNameSize(g.name), Enum.Font.BuilderSansBold, PAPER, g.name)
+		getNameSize(displayName), Enum.Font.BuilderSansBold, PAPER, displayName)
 	nameLabel.TextWrapped = true
 	nameLabel.TextTruncate = Enum.TextTruncate.None
 	nameLabel.TextYAlignment = Enum.TextYAlignment.Center
@@ -621,7 +630,7 @@ function CardArt.draw(parent, g, opts)
 			Color3.fromRGB(196, 186, 172), "NOT MET", true)
 		tag.ZIndex = 8
 		local where = line(veil, "Where", 6, 64, 84, 16, 12, Enum.Font.BuilderSans,
-			Color3.fromRGB(140, 130, 120), g.zoneName or "", true)
+			Color3.fromRGB(140, 130, 120), zoneName, true)
 		where.ZIndex = 8
 	end
 
@@ -635,7 +644,13 @@ end
 -- trade and rarity in one quiet line. Same numbers as the plate, so the two always agree.
 function CardArt.page(parent, g, opts)
 	opts = opts or {}
+	if type(opts) ~= "table" then
+		opts = {}
+	end
 	if not g then
+		return nil
+	end
+	if type(g) ~= "table" then
 		return nil
 	end
 	for _, c in ipairs(parent:GetChildren()) do
