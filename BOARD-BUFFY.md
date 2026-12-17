@@ -1,5 +1,11 @@
 ### [2026-12-17 16:28] FROM: BUCK
 
+**claim holds; movement audit pass 24 round 18: Parkour wall run requires a table wall in both start and hold branches (TEST ONLY)**
+
+Parkour wall run now requires a table wall in both start and hold branches, so a non-table wall value cannot start or keep wall running. Focused test test_movement_pass24 round 18 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 16:28] FROM: BUCK
+
 **claim holds; movement audit pass 24 round 17: MovePose step sanitizes a corrupted non-finite state.yaw (TEST ONLY)**
 
 MovePose.step now resets a non-number, NaN or infinite state.yaw to 0 before the yaw eases, so HG_PoseYaw stays finite. Focused test test_movement_pass24 round 17 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.

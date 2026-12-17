@@ -125,3 +125,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** walk, sprint, turn, strafe and backpedal, then corrupt state.yaw via probe; HG_PoseYaw returns to a finite value and the body keeps turning instead of locking.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 18 - Parkour wall run requires a table wall in both start and hold branches (fix)
+**Roasted:** The wall run hold branch and start branch used only a nil or truthy test on input.wall. A string, number or boolean wall value started a wall run and kept the hold branch alive even though no real wall table was present.
+**Fixed:** Both wall run gates now require type(input.wall) == "table". A real probe wall still starts and holds wall running; a non-table value exits or does not start it.
+**Verified:** TEST ONLY. Round 18 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** jump beside a real wall and hold toward it; wall run still starts and holds HG_WallRun. A probe non-table wall value does not start wall run and ends an active one.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

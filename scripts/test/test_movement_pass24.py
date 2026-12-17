@@ -373,3 +373,21 @@ class MovementPass24Test(unittest.TestCase):
         self.assertEqual(45.0, sanitize(45.0))
         self.same_map_copy("shared/MovePose.luau")
         self.baseline_ok()
+
+    def test_round18_parkour_wallrun_requires_table_wall(self) -> None:
+        p = code(SRC / "shared" / "Parkour.luau")
+        hold = self.section(p, 'elseif state.mode == "wallrun" then', "if state.ended == nil and state.mode == \"ground\"")
+        self.assertIn('if not W.on or state.t <= 0 or grounded or type(wall) ~= "table" then', hold)
+        start = self.section(p, "elseif CFG.wallRun.on and state.mode == \"air\"", "local planSpeed")
+        self.assertIn('and type(input.wall) == "table"', start)
+        def wall_start(mode, grounded, wall, speed):
+            return mode == "air" and not grounded and isinstance(wall, dict) and speed >= 22
+        def wall_hold(wall):
+            return isinstance(wall, dict)
+        self.assertFalse(wall_start("air", False, "wall", 26))
+        self.assertFalse(wall_start("air", False, 7, 26))
+        self.assertTrue(wall_start("air", False, {"normal": {}}, 26))
+        self.assertFalse(wall_hold("wall"))
+        self.assertTrue(wall_hold({"normal": {}}))
+        self.same_map_copy("shared/Parkour.luau")
+        self.baseline_ok()

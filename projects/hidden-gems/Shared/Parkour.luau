@@ -358,7 +358,7 @@ function Parkour.step(state, input, dt)
 	elseif state.mode == "wallrun" then
 		local W = CFG.wallRun
 		local wall = input.wall
-		if not W.on or state.t <= 0 or grounded or wall == nil then
+		if not W.on or state.t <= 0 or grounded or type(wall) ~= "table" then
 			state.mode = if grounded then "ground" else "air"
 			state.cooldown.wallrun = W.cooldown
 			state.ended = "wallrun"
@@ -486,7 +486,7 @@ function Parkour.step(state, input, dt)
 			state.mode = "roll"
 			state.t = CFG.roll.time
 			state.cooldown.roll = CFG.roll.cooldown
-		elseif CFG.wallRun.on and state.mode == "air" and not grounded and input.wall
+		elseif CFG.wallRun.on and state.mode == "air" and not grounded and type(input.wall) == "table"
 			and state.speed >= CFG.wallRun.minSpeed and state.cooldown.wallrun <= 0 then
 			state.mode = "wallrun"
 			state.t = CFG.wallRun.time
