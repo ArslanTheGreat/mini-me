@@ -123,6 +123,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 5 round 12** - Recover the take prompt when addCores errors. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass5_round12.py`. Proof: `captures/pickaxe-audit-pass5/round-12/`.
+
 - **Pass 5 round 11** - Use PickaxeHit.inRange for ore nodes in PhysicalMining. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass5_round11.py`. Proof: `captures/pickaxe-audit-pass5/round-11/`.
 
 - **Pass 5 round 10** - Sanitize a NaN or negative MineStr in PhysicalMining.strike. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass5_round10.py`. Proof: `captures/pickaxe-audit-pass5/round-10/`.

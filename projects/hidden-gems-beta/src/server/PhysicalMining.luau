@@ -694,7 +694,14 @@ local function spawnCore(at: CFrame, player: Player, tier: string, forcedGrade: 
 			core:Destroy()
 			return
 		end
-					local held = Mining.addCores(who, row)
+					-- Pass 5 round 12: a failing addCores must not leave the take prompt stuck as taken.
+					local okAdd, held = pcall(function()
+						local held = Mining.addCores(who, row)
+						return held
+					end)
+			if not okAdd then
+				held = nil
+			end
 			if not held then
 				taken = false
 				who:SetAttribute("BETA_Toast", string.format("Bag is full (%d cores). Cut a core at the bench.", Mining.CAPACITY or 0))
