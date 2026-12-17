@@ -1,0 +1,12 @@
+# Card look pass 11 - wider card depth, binder mounts, detail view finish and odd-data safety (TEST ONLY)
+
+Pass 11 follows pass 10 and card look pass 2 on the floating-cards lane. Every round starts from current main, writes a failing focused test first, applies a real fix, passes the focused test, records proof here and one ledger row, adds a `FROM: BUCK` heading in Central time, commits, merges `origin/main` and pushes.
+
+Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15, `SAVE-LOCK.md` untouched, Boofy's 13 read-only files untouched, no other lane file touched, no save and no publish. Static polish rules kept: no tween, no animated finish, no gold or purple frame, one 8 px frame shape, one `TextScaled = true` in CardArt, BuilderSans fonts only, neutral stone colours. All rounds TEST ONLY, 0 Studio Play frames. The Studio Play checklist is owed on TahaLaptop. `test_map_pass3_round5` is outside this lane and left untouched.
+
+## Round 1 - back inset top line
+
+- **Fault / gap:** the floating card back inset had an edge but no top inner line, so the card back read flat against the shadow
+- **Fix:** add a quiet neutral stone Back inset top line inside the card back inset
+- **Test:** `scripts/test/test_card_pass11_round01.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCompanions adds a Back inset top line inside the back inset before the holder. TEST ONLY, 0 Studio Play frames.

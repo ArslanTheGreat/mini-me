@@ -199,6 +199,16 @@ local function makeCard(slot, girl)
 	backInsetEdge.Transparency = 0.5
 	backInsetEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	backInsetEdge.Parent = backInset
+	local backInsetTop = Instance.new("Frame")
+	backInsetTop.Name = "Back inset top"
+	backInsetTop.AnchorPoint = Vector2.new(0.5, 0.5)
+	backInsetTop.Position = UDim2.fromScale(0.5, 0.05)
+	backInsetTop.Size = UDim2.fromScale(0.82, 0.018)
+	backInsetTop.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backInsetTop.BackgroundTransparency = 0.78
+	backInsetTop.BorderSizePixel = 0
+	backInsetTop.ZIndex = 0
+	backInsetTop.Parent = backInset
 	local holder = Instance.new("Frame")
 	holder.Name = "Card holder"
 	holder.Size = UDim2.fromScale(1, 1)
