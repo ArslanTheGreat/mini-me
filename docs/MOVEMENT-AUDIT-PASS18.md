@@ -63,3 +63,9 @@ MoveClip map copy); other movement map copies are synced with their BETA fixes.
 **Fixed:** GaleWind.play checks payload is a table, rejects nil/detached Character, guards a root no longer found under the character, and validates finite numeric Health before the <= 0 compare; headless mock shape kept working; map copy synced.
 **Verified:** TEST ONLY. Round 07 test `test_round07_galewind_rejects_bad_payload_and_nonfinite_health` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
 **New problems:** No new problem; 6.0 s delay, Died/CharacterRemoving links and 0 new parts stay unchanged. No Studio Play frames yet; Play debt stays open.
+
+### Round 08 - StancePoseRunner keeps warning once and guards live root/neck joints (fix)
+**Roasted:** Clearing warnedCharacter on every character branch reset the once-per-character warning every frame, flooding the output for a broken R6 rig. applyPose also wrote C0 and Transform on a destroyed RootJoint or Neck, which errors or does nothing.
+**Fixed:** Removed the per-frame warnedCharacter reset so capture warns once; added joints.root.Parent guard and nested joints.neck.Parent guard around the root and neck writes while keeping the pinned `if joints.neck and base.neck then` line; map copy synced.
+**Verified:** TEST ONLY. Round 08 test `test_round08_stance_runner_warn_once_and_live_root_neck_writes` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
+**New problems:** No new problem; crouch/prone stand restore and C0 numbers are unchanged. No Studio Play frames yet; Play debt stays open.

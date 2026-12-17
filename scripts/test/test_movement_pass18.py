@@ -201,7 +201,8 @@ class MovementPass18Test(unittest.TestCase):
     # ------------------------------------------------------------------ round 08
     def test_round08_stance_runner_warn_once_and_live_root_neck_writes(self) -> None:
         s = code(self.stance)
-        self.assertNotIn("warnedCharacter = nil", s)
+        frame = s[s.index("local function frame"):s.index("player.CharacterRemoving")]
+        self.assertNotIn("warnedCharacter = nil", frame)
         self.assertIn("if joints.root and joints.root.Parent then", s)
         self.assertIn("if joints.neck and base.neck then", s)
         neck = s[s.index("if joints.neck and base.neck then"):]

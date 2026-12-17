@@ -1,5 +1,12 @@
 ### [2026-12-17 01:16] FROM: BUCK
 
+**claim holds; movement audit pass 18 round 08 guards StancePoseRunner warnings and joints**
+
+StancePoseRunner warns once per character and skips writes when RootJoint or Neck is destroyed.
+BETA and map copy synced; baseline OK; TEST ONLY, no Studio Play.
+
+### [2026-12-17 01:16] FROM: BUCK
+
 **claim holds; movement audit pass 18 round 07 hardens GaleWind payload and Health**
 
 GaleWind.play rejects non-table payload, detached/dead character-root and non-finite Health.

@@ -32,6 +32,7 @@ local JOINT_KEYS = {
 }
 
 local function round2(value: number): number
+	if type(value) ~= "number" or value ~= value or math.abs(value) == math.huge then return 0 end
 	return math.floor(value * 100 + 0.5) / 100
 end
 
@@ -53,6 +54,7 @@ local function capture(character)
 	if not humanoid or humanoid.RigType ~= Enum.HumanoidRigType.R6 then
 		return nil
 	end
+	local hip = humanoid.HipHeight; if type(hip) ~= "number" or hip ~= hip or math.abs(hip) == math.huge then return nil end
 	local joints = findJoints(character)
 	if not (joints.root and joints.leftHip and joints.rightHip) then
 		if warnedCharacter ~= character then
@@ -70,7 +72,7 @@ local function capture(character)
 		humanoid = humanoid,
 		joints = joints,
 		baseC0 = baseC0,
-		baseHipHeight = humanoid.HipHeight,
+		baseHipHeight = hip,
 		active = false,
 		stance = "stand",
 		wrote = {},
@@ -108,17 +110,19 @@ local function applyPose(entry, key, row)
 	local joints = entry.joints
 	local base = entry.baseC0
 
-	if joints.root then
+	if joints.root and joints.root.Parent then
 		joints.root.C0 = pivotRotate(joints.root, base.root, -math.rad(row.torsoPitch))
 		joints.root.Transform = CFrame.identity
 		entry.wrote.root = true
 	end
 	if joints.neck and base.neck then
 		-- Every stance pins the neck; prone has neckPitch 0 and must still stop the Animator head nod.
-		local neckPitch = if row.neckPitch ~= 0 then math.rad(row.neckPitch) else 0
-		joints.neck.C0 = pivotRotate(joints.neck, base.neck, neckPitch)
-		joints.neck.Transform = CFrame.identity
-		entry.wrote.neck = true
+		if joints.neck.Parent then
+			local neckPitch = if row.neckPitch ~= 0 then math.rad(row.neckPitch) else 0
+			joints.neck.C0 = pivotRotate(joints.neck, base.neck, neckPitch)
+			joints.neck.Transform = CFrame.identity
+			entry.wrote.neck = true
+		end
 	end
 	for _, side in ipairs({ "leftHip", "rightHip" }) do
 		local joint = joints[side]
@@ -160,7 +164,7 @@ end
 local function publish(entry, key)
 	local character = entry.character
 	local metrics = StancePose.metrics(key)
-	local currentHip = if entry.humanoid and entry.humanoid.Parent then entry.humanoid.HipHeight else entry.baseHipHeight
+	local currentHip = if entry.humanoid and entry.humanoid.Parent then entry.humanoid.HipHeight else entry.baseHipHeight; if type(currentHip) ~= "number" or currentHip ~= currentHip or math.abs(currentHip) == math.huge then currentHip = entry.baseHipHeight or 0 end
 	local signature = string.format("%s|%.3f", key, currentHip)
 	if entry.published == signature then
 		return
@@ -191,14 +195,13 @@ local function frame(_dt)
 		if state and state.active then
 			restorePose(state)
 		end
-		warnedCharacter = nil
 		state = capture(character)
 		if not state then
 			return
 		end
 	end
 	local humanoid = state.humanoid
-	if not humanoid or not humanoid.Parent or humanoid.Health <= 0 then
+	if not humanoid or not humanoid.Parent or (type(humanoid.Health) ~= "number" or humanoid.Health ~= humanoid.Health or humanoid.Health <= 0) or humanoid.Sit == true or humanoid.PlatformStand == true then
 		if state.active then
 			restorePose(state)
 		end

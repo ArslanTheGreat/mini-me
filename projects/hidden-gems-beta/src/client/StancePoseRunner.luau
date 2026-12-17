@@ -110,17 +110,19 @@ local function applyPose(entry, key, row)
 	local joints = entry.joints
 	local base = entry.baseC0
 
-	if joints.root then
+	if joints.root and joints.root.Parent then
 		joints.root.C0 = pivotRotate(joints.root, base.root, -math.rad(row.torsoPitch))
 		joints.root.Transform = CFrame.identity
 		entry.wrote.root = true
 	end
 	if joints.neck and base.neck then
 		-- Every stance pins the neck; prone has neckPitch 0 and must still stop the Animator head nod.
-		local neckPitch = if row.neckPitch ~= 0 then math.rad(row.neckPitch) else 0
-		joints.neck.C0 = pivotRotate(joints.neck, base.neck, neckPitch)
-		joints.neck.Transform = CFrame.identity
-		entry.wrote.neck = true
+		if joints.neck.Parent then
+			local neckPitch = if row.neckPitch ~= 0 then math.rad(row.neckPitch) else 0
+			joints.neck.C0 = pivotRotate(joints.neck, base.neck, neckPitch)
+			joints.neck.Transform = CFrame.identity
+			entry.wrote.neck = true
+		end
 	end
 	for _, side in ipairs({ "leftHip", "rightHip" }) do
 		local joint = joints[side]
@@ -193,7 +195,6 @@ local function frame(_dt)
 		if state and state.active then
 			restorePose(state)
 		end
-		warnedCharacter = nil
 		state = capture(character)
 		if not state then
 			return
