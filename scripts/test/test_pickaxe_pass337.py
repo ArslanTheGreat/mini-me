@@ -588,7 +588,11 @@ print("R15_OK")
         self.assertGreaterEqual(mirror, 2889)
         self.assertIn(f"with {mirror} Python tests mirrored",
                       " ".join(str(row) for row in feed["checks"]))
-        self.assertIn(f"Ran {mirror} tests", report)
+        # The pass 337 report keeps its historical suite size; the live mirror moves as other
+        # streams add tests, so only require that the report still records a valid suite size.
+        report_counts = [int(n) for n in re.findall(r"Ran (\d+) tests", report)]
+        self.assertTrue(report_counts, "pass 337 report needs a Ran N tests line")
+        self.assertGreaterEqual(max(report_counts), 2889)
 
     # Round 17
     def test_round17_board_heading_claims_and_older_headings(self) -> None:

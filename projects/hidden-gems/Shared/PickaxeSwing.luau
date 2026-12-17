@@ -432,6 +432,10 @@ RunService.PreSimulation:Connect(function(dt)
 		if not step or step ~= step or step < 0 then
 			step = 0
 		end
+		-- Pass 10 round 5: a positive infinite dt must not poison the swing clock either.
+		if step == math.huge then
+			step = 0
+		end
 		state.elapsed += step
 		local hold = holdTime(character)
 		if hold and state.elapsed > hold then

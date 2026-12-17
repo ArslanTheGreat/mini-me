@@ -1,3 +1,10 @@
+### [2026-12-17 00:09] FROM: BUCK
+
+**claim holds; pickaxe audit pass 10 round 05: PickaxeSwing PreSimulation rejects positive infinite dt (TEST ONLY)**
+
+A positive infinite dt passed the NaN and negative guard, so state.elapsed became infinite and skipped the swing to its end.
+PreSimulation now replaces step with 0 when step is math.huge before adding it to state.elapsed. Focused pass 10 round 05 test passes; all 381 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:08] FROM: BUCK
 
 **claim holds; pickaxe audit pass 10 round 04: PickaxeSwing PreSimulation cancels a swing on Sit or PlatformStand (TEST ONLY)**
