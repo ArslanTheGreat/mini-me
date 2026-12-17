@@ -1369,6 +1369,8 @@ local function ensureStarterRock(): boolean
 	setAttr("Spent", false)
 	setAttr("MineStr", 0)
 	setAttr("Stage", 0)
+	-- Pass 8 round 17: a reset starter rock clears the ore-node DamageStage contract too.
+	setAttr("DamageStage", 0)
 	setAttr("StageName", "INTACT")
 	if rock:GetAttribute("PaidDust") ~= nil then
 		rock:SetAttribute("PaidDust", nil)

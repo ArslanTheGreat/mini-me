@@ -441,6 +441,14 @@ function SeamRush.openNow(forcedTier: string?)
 	model:SetAttribute("Kind", if tierId == "vault" then "tier2" else if tierId == "dark" then "seam" else "tier1")
 	model:SetAttribute("MineStr", 0)
 	model:SetAttribute("Stage", 0)
+	-- Pass 8 round 17: a fresh rush seam starts INTACT and carries no old crack marks or hit number.
+	model:SetAttribute("StageName", "INTACT")
+	model:SetAttribute("DamageStage", 0)
+	model:SetAttribute("LastHitPoints", nil)
+	local oldCracks = model:FindFirstChild("Cracks")
+	if oldCracks then
+		oldCracks.Parent = nil
+	end
 	model:SetAttribute("Hits", hits)
 	model:SetAttribute("Pick", 1)
 	model:SetAttribute("PaidDust", false)

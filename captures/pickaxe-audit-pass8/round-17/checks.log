@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 8 ROUND 17
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass8_round17.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round17  # before fix
+F
+======================================================================
+FAIL: test_seam_resets_clear_damage_stage (scripts.test.test_pickaxe_pass8_round17.PickaxePass8Round17Test.test_seam_resets_clear_damage_stage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass8_round17.py", line 22, in test_seam_resets_clear_damage_stage
+    self.assertIn("model:SetAttribute('DamageStage', 0)", regrow)
+AssertionError: "model:SetAttribute('DamageStage', 0)" not found in "function MiningService.regrow()\n\tif not holder or not holder.Parent then\n\t\tholder = workspace:FindFirstChild('BETA_Nodes')\n\tend\n\tlocal now = os.clock()\n\tfor _, model in ipairs(seamModels()) do\n\t\tlocal s = nodeState(model)\n\t\tif s.respawnAt > 0 and now >= s.respawnAt then\n\t\t\ts.respawnAt = 0\n\t\t\ts.hits = {}\n\t\t\t\n\t\t\t\n\t\t\tmodel:SetAttribute('MineStr', 0)\n\t\t\tmodel:SetAttribute('Stage', 0)\n\t\t\tmodel:SetAttribute('StageName', 'INTACT')\n\t\t\tmodel:SetAttribute('PaidDust', nil)\n\t\t\tmodel:SetAttribute('LastHitPoints', nil)\n\t\t\tlocal cracks = model:FindFirstChild('Cracks')\n\t\t\tif cracks then\n\t\t\t\tcracks:Destroy()\n\t\t\tend\n\t\t\tsetSpent(model, false)\n\t\tend\n\tend\nend\n\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round17  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+EXIT=0

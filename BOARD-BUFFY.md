@@ -1205,6 +1205,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 8 round 17: Seam resets clear DamageStage and rush seams start clean — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass8/round-17/`; test `scripts/test/test_pickaxe_pass8_round17.py`.
 - Pass 8 round 16: MiningService prompt hits sanitize hits and publish DamageStage and LastHitPoints — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass8/round-16/`; test `scripts/test/test_pickaxe_pass8_round16.py`.
 - Pass 8 round 15: PhysicalMining publishes DamageStage and cracks normalizes its stage — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass8/round-15/`; test `scripts/test/test_pickaxe_pass8_round15.py`.
 - Pass 8 round 14: PhysicalMining broadcasts a seam hit to other players — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass8/round-14/`; test `scripts/test/test_pickaxe_pass8_round14.py`.

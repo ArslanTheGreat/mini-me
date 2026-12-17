@@ -343,6 +343,8 @@ function MiningService.regrow()
 			-- so the next break takes the full hits again and pays its Shards and guide count again.
 			model:SetAttribute('MineStr', 0)
 			model:SetAttribute('Stage', 0)
+			-- Pass 8 round 17: regrow clears the ore-node DamageStage contract too.
+			model:SetAttribute('DamageStage', 0)
 			model:SetAttribute('StageName', 'INTACT')
 			model:SetAttribute('PaidDust', nil)
 			model:SetAttribute('LastHitPoints', nil)

@@ -1,0 +1,38 @@
+{
+  "pass": 8,
+  "round": 17,
+  "title": "Seam resets clear DamageStage and rush seams start clean",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "MiningService.regrow and the starter rock reset left DamageStage stale, and SeamRush.openNow created a vein with no StageName, DamageStage, LastHitPoints or Cracks reset.",
+  "test_file": "scripts/test/test_pickaxe_pass8_round17.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass8_round17",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass8/round-17/checks.log",
+    "captures/pickaxe-audit-pass8/round-17/evidence.json",
+    "captures/pickaxe-audit-pass8/round-17/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/server/MiningService.luau",
+    "projects/hidden-gems-beta/src/server/PhysicalMining.luau",
+    "projects/hidden-gems-beta/src/server/SeamRush.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass8_round17.py"
+  ],
+  "test_count_mirror": 2728
+}
