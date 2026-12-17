@@ -1,3 +1,10 @@
+### [2026-12-17 00:16] FROM: BUCK
+
+**claim holds; pickaxe audit pass 10 round 20: ToolOwn.equip and handBack treat NaN health as dead (TEST ONLY)**
+
+ToolOwn equip and handBack only rejected Health <= 0, so a NaN-health body could still be handed or keep a tool.
+equip now refuses NaN health before finding a tool and again after the equip wait, and handBack refuses NaN health before syncing the tool. Focused pass 10 round 20 test passes; all 396 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:15] FROM: BUCK
 
 **claim holds; pickaxe audit pass 10 round 19: ToolUse.onUse rejects NaN health and infinite Cooldown (TEST ONLY)**

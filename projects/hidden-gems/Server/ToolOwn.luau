@@ -385,6 +385,10 @@ function ToolOwn.equip(player, id): string
 		if type(humanoid.Health) == "number" and humanoid.Health <= 0 then
 			return "dead humanoid"
 		end
+		-- Pass 10 round 20: NaN health is dead too; do not hand out a tool.
+		if type(humanoid.Health) == "number" and not (humanoid.Health > 0) then
+			return "dead humanoid"
+		end
 		local tool = findOne(player, id)
 		if tool and id == "pickaxe" and not pickaxeCurrent(player, id, tool) then
 			-- BETA_Pick changed or the borrowed template changed: rebuild before putting it in hand
@@ -409,6 +413,10 @@ function ToolOwn.equip(player, id): string
 		end
 		local liveHum = char:FindFirstChildOfClass("Humanoid")
 		if not liveHum or (type(liveHum.Health) == "number" and liveHum.Health <= 0) then
+			return "dead humanoid"
+		end
+		-- Pass 10 round 20: NaN health after the wait is dead too.
+		if type(liveHum.Health) == "number" and not (liveHum.Health > 0) then
 			return "dead humanoid"
 		end
 		local hand = ToolOwn.equipped(player, id)
@@ -472,6 +480,10 @@ function ToolOwn.start()
 			if hum and bag then
 				-- Pass 5 round 2: do not hand a tool to a body that is already dead.
 				if type(hum.Health) == "number" and hum.Health <= 0 then
+					return
+				end
+				-- Pass 10 round 20: NaN health is dead too; do not hand a tool back.
+				if type(hum.Health) == "number" and not (hum.Health > 0) then
 					return
 				end
 				ToolOwn.sync(player)
