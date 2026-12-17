@@ -123,4 +123,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass7_round17.py` failed first, then passed; test_card_pass5_round14, test_card_pass6_round12 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 18 - state fetch table type guards
+
+- **Fault / gap:** server `State` responses were stored with `or state`, so a truthy non-table reply replaced state and broke loops in both clients.
+- **Fix:** both card clients now keep the current state unless `StateFn:InvokeServer()` returns a table: client refresh, client boot and companion refresh.
+- **Test:** `scripts/test/test_card_pass7_round18.py` failed first, then passed; test_card_pass1_round15, test_card_pass5_round20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -1,5 +1,12 @@
 ### [2026-12-17 14:51] FROM: BUCK
 
+**claim holds; card pass 7 round 18: state fetch table type guards (TEST ONLY)**
+
+Fault/gap: server State responses were stored with or state, so a truthy non-table reply replaced state and broke loops in both clients. Fix: keep state unless StateFn returns a table in client refresh, client boot and companion refresh; PartyFn pinned lines and calls kept. No Boofy read-only file touched.
+test_card_pass7_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:51] FROM: BUCK
+
 **claim holds; card pass 7 round 17: reveal chip id type guard (TEST ONLY)**
 
 Fault/gap: announceCard accepted any girlId, so a table id could print a table address in the chip and pendingGirl. Fix: return early when girlId is not a string or number before girl lookup; chip clean, width clamp and visible flag kept. No Boofy read-only file touched.

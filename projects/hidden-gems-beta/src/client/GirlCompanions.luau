@@ -227,7 +227,10 @@ end
 
 -- ---------------------------------------------------------------- refresh
 local function refresh()
-	state = StateFn:InvokeServer() or state
+	local fresh = StateFn:InvokeServer()
+	if type(fresh) == "table" then
+		state = fresh
+	end
 	local key = partyKey()
 	if key ~= lastParty or #cards == 0 then
 		rebuildCards()

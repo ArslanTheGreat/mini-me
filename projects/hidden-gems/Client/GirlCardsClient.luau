@@ -722,7 +722,10 @@ end)
 
 -- ---------------------------------------------------------------- wiring
 function refreshAllNow()
-	state = StateFn:InvokeServer() or state
+	local fresh = StateFn:InvokeServer()
+	if type(fresh) == "table" then
+		state = fresh
+	end
 	refreshCompanion()
 	drawEdge()
 	drawPageNow()
@@ -781,7 +784,10 @@ player.CharacterAdded:Connect(function()
 end)
 
 task.spawn(function()
-	state = StateFn:InvokeServer() or state
+	local fresh = StateFn:InvokeServer()
+	if type(fresh) == "table" then
+		state = fresh
+	end
 	refreshCompanion()
 	drawEdge()
 	drawPageNow()
