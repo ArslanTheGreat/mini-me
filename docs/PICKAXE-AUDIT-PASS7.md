@@ -108,3 +108,10 @@
 - Fix: Add PickaxeJuice.hitStreakHeat(streak) clamped to 0..0.24 and 1.0..1.25, scale spark hotMix by it after the streak addition, and keep the pass 6 round 15 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass7_round15.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 16: Streak slash stagger
+
+- Fault: Hit streak kept the same slash segment stagger, so the streak arc opened as slowly as the first hit.
+- Fix: Add PickaxeJuice.hitStreakSlashStagger(streak) clamped to 0..0.24 and 0.8..1.0, tighten the slash delay by it before startFade, and keep the pass 6 round 13 pins.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round16.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.

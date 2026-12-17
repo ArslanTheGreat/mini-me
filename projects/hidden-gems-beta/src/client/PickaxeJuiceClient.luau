@@ -506,6 +506,7 @@ local function slash(at: Vector3, colour: Color3)
 		local stagger = math.clamp(finiteNumber(CONFIG.slashStagger, 0.012), 0, 0.05)
 		local order = if sweep < 0 then count - i else i - 1
 		local delay = order * stagger
+		delay = delay * Juice.hitStreakSlashStagger(state.hitHeat)
 		local function startFade()
 			if slot.token ~= token then
 				return
