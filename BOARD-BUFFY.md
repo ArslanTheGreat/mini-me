@@ -1133,6 +1133,7 @@ Docs only; no src, tests, other docs or board files edited; LocalUnused and Loca
 - Rules kept: no save, no publish, none of Boofy's 13 read-only files touched, and no friend work reverted.
 
 **Pickaxe audit log (newest first):**
+- Pass 6 round 20: PhysicalMining.strike sanitizes a NaN or negative Pick requirement — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass6/round-20/`; test `scripts/test/test_pickaxe_pass6_round20.py`.
 - Pass 6 round 19: MiningService uses the same 4-hit default as PhysicalMining — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass6/round-19/`; test `scripts/test/test_pickaxe_pass6_round19.py`.
 - Pass 6 round 18: ToolOwn.equip refuses overlapping Equip calls for one player — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass6/round-18/`; test `scripts/test/test_pickaxe_pass6_round18.py`.
 - Pass 6 round 17: PickaxeJuiceClient.ensurePool rebuilds when a pooled part is missing — TEST ONLY (Studio not reachable from this cloud chat; no fake Play claim); proof `captures/pickaxe-audit-pass6/round-17/`; test `scripts/test/test_pickaxe_pass6_round17.py`.

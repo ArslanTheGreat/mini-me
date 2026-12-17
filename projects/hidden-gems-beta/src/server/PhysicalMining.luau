@@ -1095,6 +1095,10 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	end
 	-- The only seam refusal is the tier requirement: a seam that needs a pick level the player has not got.
 	local need = tonumber(seam:GetAttribute("Pick")) or 1
+	-- Pass 6 round 20: a NaN or negative Pick requirement must fall back to 1.
+	if type(need) ~= "number" or not (need >= 1) then
+		need = 1
+	end
 	need = math.max(1, math.floor(need))
 	local tierPick = math.max(1, math.floor(pick))
 	if not PickaxeHit.powerMeets(tierPick, need) then

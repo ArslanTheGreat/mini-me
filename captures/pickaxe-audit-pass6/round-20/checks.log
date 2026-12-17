@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 6 ROUND 20
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass6_round20.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round20  # before fix
+F
+======================================================================
+FAIL: test_strike_sanitizes_pick_requirement (scripts.test.test_pickaxe_pass6_round20.PickaxePass6Round20Test.test_strike_sanitizes_pick_requirement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass6_round20.py", line 18, in test_strike_sanitizes_pick_requirement
+    self.assertIn('if type(need) ~= "number" or not (need >= 1) then', fn)
+AssertionError: 'if type(need) ~= "number" or not (need >= 1) then' not found in 'local need = tonumber(seam:GetAttribute("Pick")) or 1\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round20  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
