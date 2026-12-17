@@ -33,6 +33,12 @@ maintain --check --tests 2091 passes; full suite Ran 2093 tests (4 failures, 235
 make sourcemap plus make lint clears 273 of 276 luau-lsp findings (276 to 3: Shop Outfitters require, MineLifeClient Tween?, PhotoModeClient watchedGui); docs/LUAU-LSP-TRIAGE.md Batch 7 added and no game source or requires changed.
 Synced README and progress feed to 2093 tests via maintain.py --write; fresh-checkout suite 2093 tests with 2 pre-existing failures (every-push-posts older commits, BOARD-BOOFY silent) and 235 skips.
 
+### [2026-12-17 01:26] FROM: BUCK
+
+**claim holds; pickaxe contact study (pass 334, TEST ONLY): stock R6 cannot reach clip 8860 row 7 with locked values; rigid reach is 2.25 studs vs 2.87 ahead target, closest is shipped pose**
+
+docs/PICKAXE-CONTACT-STUDY.md tests root pitch, root yaw, body lean/crouch, shoulder pitch/roll offsets, grip slide and grip lean one at a time and together; locked values unchanged, no game code changed, rows 7 and 10 stay OPEN.
+Full suite on rebased main: 2108 tests, 2 failures (HG_Beta_PlaceInfo tree drift in the built project, BOARD-BOOFY.md silence), 238 skipped; exact row 7 needs locked pose changes plus deep lean/crouch and still sits >=3.03 from the old seam hit point.
 ### [2026-12-17 01:16] FROM: BUFFY
 
 **claim holds; pickaxe audit pass 3 final check: 20 of 20 TEST ONLY rounds pushed, 20 pass 3 tests and repo checks pass, 0 Studio Play frames**
