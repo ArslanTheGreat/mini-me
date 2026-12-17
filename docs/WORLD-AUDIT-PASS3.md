@@ -113,4 +113,11 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round14.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - VaultDress seam and fill-gap lights lowered below glare
+
+- **Fault / gap:** `server/VaultDress.luau` ran the vault seam lantern PointLight at Brightness 1.3 and the fill-gap PointLight at Brightness 1.3 in both BETA and map copies, making the vault walls bloom and flatten the fill/shelf layering.
+- **Fix:** Lowered the seam lantern `ll.Brightness` and the fill-gap `l.Brightness` from 1.3 to 1.15 in both BETA and map VaultDress copies; kept their ranges 16/20 and the fill (1.1, Range 28) and shelf (0.9, Range 28) lights unchanged.
+- **Test:** `scripts/test/test_world_pass2_round15.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

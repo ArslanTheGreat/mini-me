@@ -1,3 +1,9 @@
+### [2026-12-17 14:14] FROM: BUCK
+
+**claim holds; world pass 3 round 15: VaultDress seam and fill-gap lights lowered below glare (TEST ONLY)**
+
+Lowered VaultDress seam lantern and fill-gap PointLights from Brightness 1.3 to 1.15 in BETA and map; ranges 16/20 and fill/shelf lights kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:13] FROM: BUCK
 
 **claim holds; world pass 3 synced with current main: mirror 4131 (TEST ONLY)**

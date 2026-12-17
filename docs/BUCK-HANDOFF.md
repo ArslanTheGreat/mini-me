@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:14 Central (Thursday) (BUCK) - world audit pass 2 round 15 (TEST ONLY)
+
+- **Round 15:** VaultDress seam `ll` and fill-gap `l` lights in BETA and map now use Brightness 1.15 (was 1.3), ranges 16/20 and fill 1.1/shelf 0.9 kept; test_world_pass3_round15 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:13 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4131 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
