@@ -40,3 +40,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 05 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** sprint to empty; walk 18 forced, 0.6 s pause then refill; HG_Stamina and HG_StaminaSeconds stay finite; no NaN or lock.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 06 - PlayerMoves JumpRequest refuses infinite Health (fix)
+**Roasted:** The JumpRequest health guard rejected non-number, NaN and non-positive Health but not +infinite Health. An infinite-health body still passed the jump gate and could jump while effectively dead or corrupted.
+**Fixed:** Added an explicit infinite-Health guard right after the existing JumpRequest guard; it cancels parkourJump and returns before bindJump or the fallback jump velocity. Existing guard and keys unchanged; map copy synced.
+**Verified:** TEST ONLY. Round 06 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** jump with infinite Health via debug/probe; no jump occurs, HG_Jumps stays 0 and parkourJump is cleared.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.

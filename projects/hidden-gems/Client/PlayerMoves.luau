@@ -281,6 +281,7 @@ UserInputService.JumpRequest:Connect(function()
 		return
 	end
 	if type(hum.Health) ~= "number" or hum.Health ~= hum.Health or hum.Health <= 0 or hum.Sit == true or hum.PlatformStand == true then parkourJump = false; return end
+	if type(hum.Health) == "number" and math.abs(hum.Health) == math.huge then parkourJump = false; return end
 	if jumpCharacter ~= character then
 		bindJump(character)
 	end

@@ -188,6 +188,16 @@ class MovementPass20Test(unittest.TestCase):
         self.assertEqual((1.0, 0.2, True, True), sanitize(2.0, 0.2, True, True))
         self.same_map_copy(STAMINA, MAP_STAMINA)
 
+    def test_round06_moves_jumprequest_infinite_health(self) -> None:
+        m = self.moves
+        req = m[m.index("UserInputService.JumpRequest:Connect(function()"):m.index("player.CharacterAdded:Connect(function(character)")]
+        old = 'if type(hum.Health) ~= "number" or hum.Health ~= hum.Health or hum.Health <= 0 or hum.Sit == true or hum.PlatformStand == true then parkourJump = false; return end'
+        new = 'if type(hum.Health) == "number" and math.abs(hum.Health) == math.huge then parkourJump = false; return end'
+        self.assertIn(old, req)
+        self.assertIn(new, req)
+        self.assertLess(req.index(old), req.index(new))
+        self.same_map_copy(MOVES, MAP_MOVES)
+
 
 if __name__ == "__main__":
     unittest.main()

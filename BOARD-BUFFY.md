@@ -1,5 +1,12 @@
 ### [2026-12-17 02:44] FROM: BUCK
 
+**claim holds; movement audit pass 20 round 06: JumpRequest rejects infinite Health (TEST ONLY)**
+
+Fault: The JumpRequest health guard rejected non-number, NaN and non-positive Health but not +infinite Health. An infinite-health body still passed the jump gate and could jump while effectively dead or corrupted. Fix: Added an explicit infinite-Health guard right after the existing JumpRequest guard; it cancels parkourJump and returns before bindJump or the fallback jump velocity. Existing guard and keys unchanged; map copy synced.
+Focused pass 20 round test failed first then passed; map copy synced; TEST ONLY, no Studio Play, no save or publish; SAVE-LOCK.md untouched.
+
+### [2026-12-17 02:44] FROM: BUCK
+
 **claim holds; movement audit pass 20 round 05: SprintStamina sanitizes corrupted state (TEST ONLY)**
 
 Fault: SprintStamina.step, spend and seconds accepted corrupted fields. A NaN state.value stayed NaN through refill, a negative or NaN pause poisoned the refill gate, and non-boolean exhausted or sprinting values were treated as truthy locks. Fix: Added a sanitize helper that clamps value 0..1, resets non-finite or negative pause to 0, and normalizes exhausted and sprinting booleans; step, spend and seconds call it first. Map copy synced.
