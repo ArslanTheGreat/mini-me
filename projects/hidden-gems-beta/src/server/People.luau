@@ -337,10 +337,14 @@ function People.build(cfg): Model?
 
 	local lines = {}
 	if type(cfg.lines) == "table" then
+		local seenLine = {}
 		for _, line in ipairs(cfg.lines) do
 			local one = trimmed(line) or ""
 			if one ~= "" then
-				table.insert(lines, one)
+				if not seenLine[one] then
+					seenLine[one] = true
+					table.insert(lines, one)
+				end
 			end
 		end
 	end

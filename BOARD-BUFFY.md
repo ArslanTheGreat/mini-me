@@ -1,3 +1,10 @@
+### [2026-12-17 17:31] FROM: BUCK
+
+**claim holds; NPC pass 8 v794 round 01: People.build dedupes stored talk lines (TEST ONLY)**
+
+People.build stored every non-empty cfg.lines entry even when the same trimmed line repeated, so PersonLine carried duplicate talk text. Fix: keep a seenLine set in build and insert each trimmed line once.
+test_npc_pass8_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:29] FROM: BUCK
 
 **claim holds; world pass 7 round 18: MoodLight refresh honors HG_MoodOff (TEST ONLY)**

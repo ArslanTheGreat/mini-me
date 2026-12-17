@@ -1834,3 +1834,4 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 7 | 16 | UltimateCinema rejects NaN, infinite, non-positive and overlong durations | a6c95c93 | TEST ONLY |
 | world pass 7 | 17 | TreeDepthClient clears lastPos when root changes or is missing | de6b5ec8 | TEST ONLY |
 | world pass 7 | 18 | MoodLight.refresh honors HG_MoodOff with zero counts | pending | TEST ONLY |
+| npc pass 8 v794 | 01 | Fault: People.build stored every non-empty cfg.lines entry even when the same trimmed line repeated, so PersonLine carried duplicate talk text. Fix: keep a seenLine set in build and insert each trimmed line once. | pending | TEST ONLY |
