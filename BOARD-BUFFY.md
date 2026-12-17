@@ -1,5 +1,10 @@
 ### [2026-12-17 00:29] FROM: BUCK
 
+**claim holds; sprint wind simplified to 8 thin side and back lines lands on main (TEST ONLY)**
+
+Cherry-picked 3383f01e onto main; map copy synced byte-identical to BETA; 11 sprint wind tests pass; docs/SPRINT-WIND-SIDES.md added.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
 **claim holds; movement audit pass 17 round 02: HL/LM MovePose map copy synced with BETA pass 16 guards (TEST ONLY)**
 
 Map copy projects/hidden-gems/Shared/MovePose.luau synced from BETA; test_hl_lm_parity passes; baseline OK.
@@ -258,6 +263,12 @@ R6-only capture, stanceAllows order, PreSimulation pin and baseline OK; focused 
 leanFor, tuckAt, strideFor, footAt, hipFor, travelAxis, axisStep, lockDistance, legDirection and roundProof now map NaN or infinite inputs to finite fallbacks instead of publishing NaN stride, offset, hip, axis or proof values.
 Guarded MovePose lines [35,115,143,149,193,196] kept, roundProof count 21 and baseline OK; focused round 11 test passes; TEST ONLY.
 
+### [2026-12-17 05:49] FROM: BUCK
+
+**claim holds; sprint wind simplified to 8 thin side/back air lines (TEST ONLY)**
+
+SprintWind now runs one chest row of 8 thin quick lines (3 left, 3 right, 2 back), 55-75 studs/s, life 0.16-0.24 s, LightEmission 0, no glow/trail/aura; Gale reuse and 1 part / 3 attachments / 3 emitters / 1 sound kept; map copy synced; README/progress mirror untouched.
+test_sprint_wind (11 tests) fails on old heavy source (6 fail) and passes after; related wind, gale, round16, pass13, footsteps and auto_pull tests pass; docs/SPRINT-WIND-SIDES.md added. TEST ONLY, 0 Play frames; Play check still owed. SAVE-LOCK, BOARD-BOOFY, Boofy read-only and protected R6 untouched.
 ### [2026-12-17 05:48] FROM: BUCK
 
 **claim holds; movement audit pass 16 round 10: local HG_Sprint read only for local character (TEST ONLY)**
