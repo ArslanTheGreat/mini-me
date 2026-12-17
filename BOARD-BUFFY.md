@@ -1,5 +1,12 @@
 ### [2026-12-17 00:10] FROM: BUCK
 
+**claim holds; pickaxe audit pass 10 round 09: PhysicalMining.strike rejects infinite aim before Unit (TEST ONLY)**
+
+An infinite aim vector passed the finite NaN guard because its Magnitude is infinite, so aim.Unit produced NaN components.
+strike now replaces any aim with a positive or negative infinite component with forward before aim.Unit. Focused pass 10 round 09 test passes; all 385 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:10] FROM: BUCK
+
 **claim holds; pickaxe audit pass 10 round 08: MineLifeClient.startStrike rejects infinite camera aim (TEST ONLY)**
 
 An infinite camera look vector passed the finite NaN guard because its Magnitude is infinite, so faceAim received an infinite aim.

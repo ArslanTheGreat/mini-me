@@ -1114,6 +1114,10 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 			aim = Vector3.new(0, 0, -1)
 		end
 	end
+	-- Pass 10 round 9: an infinite aim from a remote or root look vector must fall back before Unit.
+	if aim.X == math.huge or aim.X == -math.huge or aim.Y == math.huge or aim.Y == -math.huge or aim.Z == math.huge or aim.Z == -math.huge then
+		aim = Vector3.new(0, 0, -1)
+	end
 	aim = aim.Unit
 	local oreNode, oreFace = oreNodeNear(player, aim)
 	if oreNode then
