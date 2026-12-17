@@ -1,5 +1,12 @@
 ### [2026-12-17 14:54] FROM: BUCK
 
+**claim holds; NPC pass 4 v794 round 19: reused quest prompts get the layout distance (TEST ONLY)**
+
+attach() reused an existing QuestPrompt without setting MaxActivationDistance, while a fresh prompt got 20 beta or 9 map. Fix: the reuse branch sets the same distance.
+test_npc_pass4_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:54] FROM: BUCK
+
 **claim holds; NPC pass 4 v794 round 18: TalkBox rejects a non-string speaker name (TEST ONLY)**
 
 TalkBox passed any speaker name into short(), so a table name showed a table address. Fix: only short() a string name, otherwise use the Villager fallback.
