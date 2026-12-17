@@ -1,3 +1,10 @@
+### [2026-12-17 15:40] FROM: BUCK
+
+**claim holds; card pass 9 round 16: tap page band top cap (TEST ONLY)**
+
+Clean 3-line Page band cap present between Page band and Page band foot.
+test_card_pass9_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:39] FROM: BUCK
 
 **claim holds; card pass 9 round 15: tap page title base hairline (TEST ONLY)**
