@@ -1,5 +1,12 @@
 ### [2026-12-17 15:29] FROM: BUCK
 
+**claim holds; card pass 9 round 05: tap page bond fill top highlight (TEST ONLY)**
+
+Clean 4-line Bond fill top block present between the fill corner and bond line.
+test_card_pass9_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:29] FROM: BUCK
+
 **claim holds; NPC pass 5 v794 round 04: Deep Well girl area tag (TEST ONLY)**
 
 DeepWell.buildGirl never passed an area to People.build, so both Deep Well girls were tagged town. Fix: buildGirl passes area = deepwell.
