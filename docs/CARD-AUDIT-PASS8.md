@@ -52,3 +52,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** set gridW to 320 when it is NaN or math.huge after the 1 px floor and before CardArt.columns; cell size and column thresholds kept.
 - **Test:** `scripts/test/test_card_pass8_round07.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 3-line gridW guard present before CardArt.columns. TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - party edge hides on very short screens
+
+- **Fault / gap:** when the viewport was shorter than the 116 px edge top plus a 140 px card, one edge slot still drew off the bottom of the screen.
+- **Fix:** clear the edge list and hide the edge when viewH is under edgeTop + CardArt.H after the maxFit trim and before the draw loop; fit guards, three-slot cap and slot math kept.
+- **Test:** `scripts/test/test_card_pass8_round08.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 4-line short-screen edge hide block present. TEST ONLY, 0 Studio Play frames.

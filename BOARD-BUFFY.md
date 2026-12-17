@@ -1,5 +1,12 @@
 ### [2026-12-17 15:09] FROM: BUCK
 
+**claim holds; card pass 8 round 08: party edge hides on very short screens (TEST ONLY)**
+
+Clean 4-line short-screen edge hide block present.
+test_card_pass8_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 15:09] FROM: BUCK
+
 **claim holds; card pass 8 round 07: grid width bad value fallback (TEST ONLY)**
 
 Clean 3-line gridW guard present before CardArt.columns.

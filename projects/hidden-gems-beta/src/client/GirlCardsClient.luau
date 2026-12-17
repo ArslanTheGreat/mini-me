@@ -141,6 +141,10 @@ local function drawEdge()
 	while #others > maxFit do
 		table.remove(others)
 	end
+	if viewH < edgeTop + CardArt.H then
+		table.clear(others)
+	end
+	edge.Visible = #others > 0
 	for i, girl in ipairs(others) do
 		local slot = Instance.new("Frame")
 		slot.Name = "Slot " .. girl.id
