@@ -164,6 +164,31 @@ class MovementPass17Test(unittest.TestCase):
         # Old pause kept outSprint 1 and outFov 78 while resetting the camera to 70.
         self.assertEqual(78, 70 + (78 - 70) * 1)
 
+    # ------------------------------------------------------------------ round 06
+    def test_round06_runner_easefov_rejects_nonfinite_inputs_and_clamps_sprint(self) -> None:
+        fov = self.section(self.runner_code, "function MovePoseRunner.easeFov", "local function publish")
+        self.assertIn("local sprint = tonumber(state.outSprint) or 0; if sprint ~= sprint or math.abs(sprint) == math.huge then sprint = 0 end; sprint = math.clamp(sprint, 0, 1)", fov)
+        self.assertIn("local safeDt = tonumber(dt) or 1 / 60; if safeDt ~= safeDt or math.abs(safeDt) == math.huge or safeDt < 0 then safeDt = 0 end", fov)
+        self.assertIn("if type(fov0) ~= \"number\" or fov0 ~= fov0 or math.abs(fov0) == math.huge then fov0 = MovePose.FOV.base end", fov)
+        self.assertIn("local burst = tonumber(player:GetAttribute(\"HG_SprintBurst\")) or 0; if burst ~= burst or math.abs(burst) == math.huge then burst = 0 end; burst = math.clamp(burst, 0, 1)", fov)
+        self.assertIn("if shown ~= shown or math.abs(shown) == math.huge or shown < 1 then shown = MovePose.FOV.base end", fov)
+        base, top = 70.0, 78.0
+
+        def target(sprint):
+            if not isinstance(sprint, (int, float)) or sprint != sprint or abs(sprint) == math.inf:
+                sprint = 0
+            sprint = max(0.0, min(1.0, sprint))
+            return base + (top - base) * sprint
+
+        self.assertEqual(70.0, target(float("nan")))
+        self.assertEqual(70.0, target(math.inf))
+        self.assertEqual(78.0, target(2.0))
+        self.assertEqual(78.0, target(1.0))
+        self.assertAlmostEqual(74.0, target(0.5), places=9)
+        self.assertEqual(735, len(self.runner_lines))
+        self.assertEqual("\tMovePoseRunner.turn(runner, moveX, moveZ, dt)", self.runner_lines[534])
+        self.assertEqual("\tMovePoseRunner.walkReverse(runner)", self.runner_lines[535])
+
 
 if __name__ == "__main__":
     unittest.main()

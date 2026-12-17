@@ -1,3 +1,10 @@
+### [2026-12-17 00:32] FROM: BUCK
+
+**claim holds; movement audit pass 17 round 06: MovePoseRunner.easeFov rejects non-finite inputs and clamps sprint (TEST ONLY)**
+
+MovePoseRunner.easeFov clamps sprint and burst, sanitizes dt, resets non-finite fov/fovKick and holds base 70; 735 lines and pins kept; baseline OK.
+TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:31] FROM: BUCK
 
 **claim holds; movement audit pass 17 round 05: pause block resets published sprint, speed and FOV state (TEST ONLY)**

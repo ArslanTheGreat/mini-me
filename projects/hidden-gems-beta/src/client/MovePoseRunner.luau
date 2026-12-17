@@ -317,10 +317,10 @@ function MovePoseRunner.easeFov(character, state, dt)
 		MovePoseRunner.fov = MovePose.FOV.base; MovePoseRunner.fovKick = 0; state.outFov = MovePoseRunner.fov; return state.outFov
 	end
 	-- PASS 12: only the local player's camera and FOV globals are touched; remote publishes base
-	local target = MovePose.FOV.base + (MovePose.FOV.sprint - MovePose.FOV.base) * (state.outSprint or 0)
-	MovePoseRunner.fov = MovePose.ease(MovePoseRunner.fov, target, dt or 1 / 60, MovePose.FOV.seconds)
-	MovePoseRunner.fovKick = MovePose.ease(MovePoseRunner.fovKick or 0, (MovePose.FOV.kick or 4) * (tonumber(player:GetAttribute("HG_SprintBurst")) or 0), dt or 1 / 60, MovePose.FOV.kickSeconds or 0.25)
-	local shown = MovePoseRunner.fov + MovePoseRunner.fovKick; state.outFov = shown
+	local sprint = tonumber(state.outSprint) or 0; if sprint ~= sprint or math.abs(sprint) == math.huge then sprint = 0 end; sprint = math.clamp(sprint, 0, 1); local target = MovePose.FOV.base + (MovePose.FOV.sprint - MovePose.FOV.base) * sprint
+	local safeDt = tonumber(dt) or 1 / 60; if safeDt ~= safeDt or math.abs(safeDt) == math.huge or safeDt < 0 then safeDt = 0 end; local fov0 = MovePoseRunner.fov; if type(fov0) ~= "number" or fov0 ~= fov0 or math.abs(fov0) == math.huge then fov0 = MovePose.FOV.base end; MovePoseRunner.fov = MovePose.ease(fov0, target, safeDt, MovePose.FOV.seconds)
+	local burst = tonumber(player:GetAttribute("HG_SprintBurst")) or 0; if burst ~= burst or math.abs(burst) == math.huge then burst = 0 end; burst = math.clamp(burst, 0, 1); local kick0 = MovePoseRunner.fovKick; if type(kick0) ~= "number" or kick0 ~= kick0 or math.abs(kick0) == math.huge then kick0 = 0 end; MovePoseRunner.fovKick = MovePose.ease(kick0, (MovePose.FOV.kick or 4) * burst, safeDt, MovePose.FOV.kickSeconds or 0.25)
+	local shown = MovePoseRunner.fov + MovePoseRunner.fovKick; if shown ~= shown or math.abs(shown) == math.huge or shown < 1 then shown = MovePose.FOV.base end; state.outFov = shown
 	if math.abs(camera.FieldOfView - shown) > 0.05 then camera.FieldOfView = shown end
 	return shown
 end

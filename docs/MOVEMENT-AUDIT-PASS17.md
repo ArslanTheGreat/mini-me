@@ -103,3 +103,9 @@ No gait swing/planted value, no stride row, no sprint lean (`3` walk / `8` sprin
 **Verified:** TEST ONLY. Pass 17 round 05 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK; runner 735 lines and pins kept.
 **New problems:** None new; easeFov guards are round 06.
 
+### Round 06 - MovePoseRunner.easeFov rejects non-finite inputs and clamps sprint (fix)
+**Roasted:** `MovePoseRunner.easeFov` multiplied the raw `state.outSprint` into the FOV target, so a NaN or infinite sprint made `target`, `MovePoseRunner.fov` and `state.outFov` non-finite; a corrupted `MovePoseRunner.fov` or `fovKick` stayed corrupted forever, a non-finite `dt` or negative dt reached both eases, and a burst attribute above 1 or NaN produced an out-of-range or NaN kick. The pass 17 round 06 test failed first on the old lines.
+**Fixed:** Edited the FOV lines inside `easeFov` of `projects/hidden-gems-beta/src/client/MovePoseRunner.luau` in place without adding lines: sprint is numeric and clamped to [0,1], `dt` is sanitized to a finite non-negative value (0 holds), a non-finite stored FOV resets to base 70, the burst attribute is numeric and clamped to [0,1], a non-finite stored kick resets to 0, and a non-finite or below-1 shown FOV falls back to base 70 before publishing. Runner stays 735 lines with pins 193/194 and 535/536.
+**Verified:** TEST ONLY. Pass 17 round 06 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK; runner 735 lines and pins kept.
+**New problems:** None new; WalkSpeed fallback is round 07.
+
