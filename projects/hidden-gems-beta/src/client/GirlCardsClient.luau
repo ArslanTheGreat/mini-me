@@ -280,6 +280,7 @@ scroll.ScrollBarThickness = 4
 scroll.ScrollBarImageColor3 = Color3.fromRGB(120, 104, 88)
 local scrollPad = Instance.new("UIPadding")
 scrollPad.PaddingRight = UDim.new(0, 6)
+scrollPad.PaddingBottom = UDim.new(0, 12)
 scrollPad.Parent = scroll
 scroll.ScrollBarImageColor3 = Color3.fromRGB(120, 104, 88)
 scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
