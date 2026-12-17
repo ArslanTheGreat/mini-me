@@ -183,11 +183,11 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	if humanoid.AutoRotate then
 		humanoid.AutoRotate = false
 	end
-	local moving = (moveX * moveX + moveZ * moveZ) > 0.0001
+	local moving = (moveX * moveX + moveZ * moveZ) > 0.0001; if moveX ~= moveX or moveZ ~= moveZ or math.abs(moveX) == math.huge or math.abs(moveZ) == math.huge then moveX, moveZ, moving = 0, 0, false end
 	local travel = math.deg(math.atan2(-moveX, -moveZ))
 	local camera = workspace.CurrentCamera
 	local cameraYaw = 0 -- pass 5: no camera reads world forward, not travel
-	if camera then local look = camera.CFrame.LookVector
+	if camera then local look = camera.CFrame.LookVector; if look.X ~= look.X or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Z) == math.huge then look = Vector3.new(0, 0, -1) end
 		if math.abs(look.X) + math.abs(look.Z) > 0.001 then
 			-- pass 4: a vertical camera has no flat look; the else reads screen-up, line anchors kept
 			cameraYaw = math.deg(math.atan2(-look.X, -look.Z))

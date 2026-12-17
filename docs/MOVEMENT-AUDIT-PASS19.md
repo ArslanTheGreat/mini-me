@@ -119,3 +119,9 @@ Locomotion labels (round 12).
 **Verified:** TEST ONLY. Round 14 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 15 - MovePoseRunner.turn sanitizes non-finite move and camera look (fix)
+**Roasted:** MovePoseRunner.turn fed raw moveX/moveZ and camera LookVector into atan2 and shortest. A NaN or infinite move component or camera look could poison travel, angle, heading and the turn target.
+**Fixed:** turn now zeroes non-finite move components and moving before travel, and replaces a non-finite camera look with world forward before atan2. Guarded lines 193/194 and 535/536 and the 735-line count stay intact.
+**Verified:** TEST ONLY. Round 15 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+

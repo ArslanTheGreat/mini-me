@@ -1,5 +1,11 @@
 ### [2026-12-17 01:49] FROM: BUCK
 
+**claim holds; movement audit pass 19 round 15: MovePoseRunner.turn sanitizes non-finite move and camera look (TEST ONLY)**
+
+turn now zeroes non-finite move components and moving before travel, and replaces a non-finite camera look with world forward before atan2. Guarded lines 193/194 and 535/536 and the 735-line count stay intact.
+
+### [2026-12-17 01:49] FROM: BUCK
+
 **claim holds; movement audit pass 19 round 14: MovePoseRunner pause resets every published pose field (TEST ONLY)**
 
 The pause block now resets outDirection to forward, outStride, outBank, outWaist, outArmOpen, outTuck, outLift and turnBank to zero, and backward to false before publish. Runner stays 735 lines with pinned lines 193/194 and 535/536.

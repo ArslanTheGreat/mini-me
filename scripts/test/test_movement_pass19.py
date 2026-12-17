@@ -184,3 +184,14 @@ class MovementPass19Test(unittest.TestCase):
             self.assertIn(needle, line)
         self.assertEqual(735, len(self.runner_lines))
         self.baseline_ok()
+
+    def test_round15_turn_sanitizes_nonfinite_move_and_camera_look(self) -> None:
+        r = self.runner
+        self.assertIn("if moveX ~= moveX or moveZ ~= moveZ or math.abs(moveX) == math.huge or math.abs(moveZ) == math.huge then moveX, moveZ, moving = 0, 0, false end", r)
+        self.assertIn("if look.X ~= look.X or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Z) == math.huge then look = Vector3.new(0, 0, -1) end", r)
+        self.assertEqual(735, len(self.runner_lines))
+        self.assertEqual("cameraYaw = math.deg(math.atan2(-look.X, -look.Z))", self.runner_lines[192].strip())
+        self.assertEqual("else cameraYaw = MovePoseRunner.flatYaw(camera, cameraYaw) end", self.runner_lines[193].strip())
+        self.assertEqual("MovePoseRunner.turn(runner, moveX, moveZ, dt)", self.runner_lines[534].strip())
+        self.assertEqual("MovePoseRunner.walkReverse(runner)", self.runner_lines[535].strip())
+        self.baseline_ok()
