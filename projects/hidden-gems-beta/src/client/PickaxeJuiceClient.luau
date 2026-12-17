@@ -70,6 +70,13 @@ local function poolIntact(): boolean
 			return false
 		end
 	end
+	for _, slot in ipairs(hitPool.slash) do
+		for _, part in ipairs(slot.parts) do
+			if not part.Parent then
+				return false
+			end
+		end
+	end
 	return true
 end
 
@@ -78,7 +85,7 @@ local function ensurePool()
 	if hitPool and hitPool.folder == folder and poolIntact() then
 		return hitPool
 	end
-	local made = { folder = folder, flash = nil, chips = {}, nextChip = 0, numbers = {}, nextNumber = 0 }
+	local made = { folder = folder, flash = nil, chips = {}, nextChip = 0, numbers = {}, nextNumber = 0, slash = {} }
 
 	local ball = Instance.new("Part")
 	ball.Name = "HG_HitFlash"
@@ -146,6 +153,26 @@ local function ensurePool()
 
 		table.insert(made.numbers, { part = host, billboard = billboard, label = label, token = 0, tween = nil, labelTween = nil })
 	end
+	for _ = 1, CONFIG.slashSlots do
+		local slot = { parts = {}, tweens = {}, token = 0 }
+		for _ = 1, CONFIG.slashSegments do
+			local arc = Instance.new("Part")
+			arc.Name = "HG_HitArc"
+			arc.Size = Vector3.new(CONFIG.slashLength, CONFIG.slashThickness, CONFIG.slashDepth)
+			arc.CFrame = PARK
+			arc.Color = Color3.new(1, 1, 1)
+			arc.Material = Enum.Material.Neon
+			arc.Transparency = 1
+			arc.Anchored = true
+			arc.CanCollide = false
+			arc.CanQuery = false
+			arc.CanTouch = false
+			arc.CastShadow = false
+			arc.Parent = folder
+			table.insert(slot.parts, arc)
+		end
+		table.insert(made.slash, slot)
+	end
 	hitPool = made
 	return made
 end
@@ -160,6 +187,7 @@ local state = {
 	-- hit event unplugged.
 	characterConnections = {},
 	remoteConnections = {},
+	nextSlash = 0,
 	shakeToken = 0,
 }
 
@@ -273,6 +301,52 @@ local function profileNow()
 end
 
 -- ---------------------------------------------------------------- the hit
+
+local function slash(at: Vector3, colour: Color3)
+	if not Juice.on("slash") then
+		return
+	end
+	local made = ensurePool()
+	if not made.slash or #made.slash == 0 then
+		return
+	end
+	state.nextSlash = state.nextSlash % #made.slash + 1
+	local slot = made.slash[state.nextSlash]
+	slot.token += 1
+	local token = slot.token
+	for _, tween in ipairs(slot.tweens) do
+		pcall(function()
+			tween:Cancel()
+		end)
+	end
+	table.clear(slot.tweens)
+	local span = math.rad(CONFIG.slashSpanDeg)
+	local count = #slot.parts
+	local basis = CFrame.lookAt(at, at + Vector3.new(0, 0, -1))
+	for i, arc in ipairs(slot.parts) do
+		local t = if count > 1 then (i - 1) / (count - 1) else 0.5
+		local theta = -span / 2 + span * t
+		local radial = Vector3.new(math.sin(theta), math.cos(theta), 0)
+		arc.CFrame = basis * CFrame.new(radial.X * CONFIG.slashRadius, radial.Y * CONFIG.slashRadius, -0.1) * CFrame.Angles(0, 0, -theta)
+		arc.Color = colour
+		arc.Transparency = 0.08
+		local tween = TweenService:Create(arc, TweenInfo.new(CONFIG.slashSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			Transparency = 1,
+		})
+		table.insert(slot.tweens, tween)
+		tween:Play()
+	end
+	task.delay(CONFIG.slashSeconds + 0.05, function()
+		if slot.token == token then
+			for _, arc in ipairs(slot.parts) do
+				if arc.Parent then
+					arc.Transparency = 1
+					arc.CFrame = PARK
+				end
+			end
+		end
+	end)
+end
 
 local function shake(heavy: boolean)
 	if not Juice.on("shake") then
@@ -765,6 +839,7 @@ local function onImpact(at, _tier, hitColour, breaking)
 	end
 	local colour = if typeof(hitColour) == "Color3" then hitColour else profileNow().glow
 	flash(at, colour)
+	slash(at, colour)
 	local chipsOk, chipsErr = pcall(chips, at, colour)
 	if not chipsOk then
 		print("[Juice] chips failed: " .. tostring(chipsErr))

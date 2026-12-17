@@ -1,5 +1,12 @@
 ### [2026-12-17 12:37] FROM: BUCK
 
+**claim holds; pickaxe feel pass 1 round 10: pooled visible slash arc (TEST ONLY)**
+
+Fault: a hit showed no slash arc and nothing visible lingered after contact. Fix: adds two pooled 7-part Neon arcs (HG_HitArc) in the HG_Juice folder, a slash(at, colour) that sweeps a 120 degree arc at radius 2 and fades each segment over slashSeconds 1.0 s with token-safe parking, called from onImpact after the hit flash; no Trail, Attachment or PointLight and no client gameplay write.
+Focus test test_pickaxe_anim_pass1_round10 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS1.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 12:37] FROM: BUCK
+
 **claim holds; pickaxe feel pass 1 round 09: shared hit feel config (TEST ONLY)**
 
 Fault: there were no config switches or numbers for sparks, impact frames or a lingering slash. Fix: PickaxeJuice.CONFIG adds sparks/impactFrames/slash switches, 12 sparks over 0.38 s with reach 2.4, 0.06 s impact frame capped at 3/s with brightness/contrast/saturation, and a 1.0 s slash with 7 segments, 2 slots, 120 degree span; existing switches and contact-7 clip untouched.

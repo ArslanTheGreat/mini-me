@@ -58,3 +58,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_anim_pass1_round09.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 10 — pooled visible slash arc
+- Fault: a hit showed no slash arc and nothing visible lingered after contact.
+- Fix: adds two pooled 7-part Neon arcs (HG_HitArc) in the HG_Juice folder, a slash(at, colour) that sweeps a 120 degree arc at radius 2 and fades each segment over slashSeconds 1.0 s with token-safe parking, called from onImpact after the hit flash; no Trail, Attachment or PointLight and no client gameplay write.
+- Focused test: `scripts/test/test_pickaxe_anim_pass1_round10.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
