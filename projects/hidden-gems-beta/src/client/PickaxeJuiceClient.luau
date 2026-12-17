@@ -524,6 +524,10 @@ local function slash(at: Vector3, colour: Color3)
 	if typeof(look) ~= "Vector3" or look.X ~= look.X or look.Y ~= look.Y or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Y) == math.huge or math.abs(look.Z) == math.huge or look.Magnitude < 0.05 then
 		local root = character and character:FindFirstChild("HumanoidRootPart")
 		look = if root then root.CFrame.LookVector else Vector3.new(0, 0, -1)
+		-- Pass 22 round 14: a NaN, infinite or zero fallback root look must not poison the slash CFrame.
+		if typeof(look) ~= "Vector3" or look.X ~= look.X or look.Y ~= look.Y or look.Z ~= look.Z or math.abs(look.X) == math.huge or math.abs(look.Y) == math.huge or math.abs(look.Z) == math.huge or look.Magnitude < 0.05 then
+			look = Vector3.new(0, 0, -1)
+		end
 	end
 	local center = at - look * 0.45 + Vector3.new(0, 0.2, 0)
 	span = span * feel.spanScale
