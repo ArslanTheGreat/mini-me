@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 12 ROUND 16
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass12_round16.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass12_round16  # before fix
+F
+======================================================================
+FAIL: test_step_cleans_broken_character_or_tool_state (scripts.test.test_pickaxe_pass12_round16.PickaxePass12Round16Test.test_step_cleans_broken_character_or_tool_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass12_round16.py", line 18, in test_step_cleans_broken_character_or_tool_state
+    self.assertIn("restore(st)", block)
+AssertionError: 'restore(st)' not found in 'if not character or not tool then\n\t\tstate = nil\n\t\treturn\n\tend\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass12_round16  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p12_pickaxe.py 16  # after fix
+----------------------------------------------------------------------
+Ran 439 tests in 0.332s
+
+OK

@@ -1,5 +1,12 @@
 ### [2026-12-17 01:27] FROM: BUCK
 
+**claim holds; pickaxe audit pass 12 round 16: PickaxeCarry.step restores and clears on a broken character or tool state (TEST ONLY)**
+
+When state held no character or tool, step dropped state without restoring the joint or clearing HG_PickCarry flags, leaving a stuck slung pose and stale attributes.
+step now restores the saved joint and clears attributes before it drops a character-less tool-less state. Focused pass 12 round 16 test passes; all 439 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 01:27] FROM: BUCK
+
 **claim holds; pickaxe audit pass 12 round 15: PickaxeCarry guards non-finite carry constants (TEST ONLY)**
 
 A zero or non-finite CARRY_HEAD_DIR or a non-finite CARRY_OFFSET made carryBasis and carryHandleCFrame build an invalid CFrame.

@@ -227,6 +227,9 @@ function PickaxeCarry.step(dt)
 	end
 	local character, tool = st.character, st.tool
 	if not character or not tool then
+		-- Pass 12 round 16: a broken state still restores its joint and clears stale carry flags.
+		restore(st)
+		clearAttributes(character, tool)
 		state = nil
 		return
 	end
