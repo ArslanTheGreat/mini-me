@@ -1,5 +1,12 @@
 ### [2026-12-17 17:11] FROM: BUCK
 
+**claim holds; NPC pass 7 v794 round 07: walker nudge count resets after moving (TEST ONLY)**
+
+A walker that stalled once kept its old nudge count after it started moving again, so the next few stalls could teleport it early. Fix: reset entry.nudges to 0 whenever the walker is moving.
+test_npc_pass7_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:11] FROM: BUCK
+
 **claim holds; NPC pass 7 v794 round 06: walkers keep apart instead of bunching (TEST ONLY)**
 
 Two walkers on overlapping loops both kept walking through the same space and bunched up. Fix: a walker pauses when another walker is within 3 studs on the same level, with a model name tie-break so only one of the pair stops.

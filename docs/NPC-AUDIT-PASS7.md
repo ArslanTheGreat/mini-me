@@ -43,4 +43,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass7_round06.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 7 - walker nudge count resets after moving
+
+- **Fault / gap:** A walker that stalled once kept its old nudge count after it started moving again, so the next few stalls could teleport it early. Fix: reset entry.nudges to 0 whenever the walker is moving.
+- **Test:** `scripts/test/test_npc_pass7_round07.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

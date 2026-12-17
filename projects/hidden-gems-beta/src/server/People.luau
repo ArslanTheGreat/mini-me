@@ -745,6 +745,7 @@ RunService.Heartbeat:Connect(function(dt)
 						end
 					else
 						entry.stuckFor = 0
+						entry.nudges = 0
 					end
 					animateWalk(entry, dt, moving)
 				end
