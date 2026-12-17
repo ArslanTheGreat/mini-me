@@ -101,3 +101,10 @@
 - Fix: Add PickaxeJuice.hitStreakTint(streak) clamped to 0..0.24 and 0.5..0.7, tint the impact bar by it in PickaxeJuiceClient, and update the pass 3 round 17 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass6_round14.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 15: Streak spark size
+
+- Fault: Hit streak sparks kept the same size, so the burst did not build through a streak.
+- Fix: Add PickaxeJuice.hitStreakSize(streak) clamped to 0..0.24 and 1.0..1.18 and scale spark size by it in PickaxeJuiceClient, keeping the pass 2 round 11 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass6_round15.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
