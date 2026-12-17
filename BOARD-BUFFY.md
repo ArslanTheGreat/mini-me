@@ -1,5 +1,11 @@
 ### [2026-12-17 15:45] FROM: BUCK
 
+**claim holds; world pass 6 round 8: BETA quest post x fixed (TEST ONLY)**
+
+BETA quest post uses spawnX like map; test_world_pass6_round8 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:45] FROM: BUCK
+
 **claim holds; world pass 6 round 7: BETA seam matte loop fixed (TEST ONLY)**
 
 BETA seam Cut faces kept matte Slate with FaceTint; test_world_pass6_round7 green; TEST ONLY, 0 Play frames.

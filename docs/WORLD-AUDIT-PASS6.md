@@ -58,4 +58,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round7.py` failed first (Focused test failed on missing matte loop), then passed (Focused test passed).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 8 - BETA quest post placed at mine sx instead of spawnX
+
+- **Fault / gap:** Use spawnX for the quest post like the map
+- **Fix:** BETA VillageCavern now matches the map: Use spawnX for the quest post like the map.
+- **Test:** `scripts/test/test_world_pass6_round8.py` failed first (Focused test failed on quest post sx), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
