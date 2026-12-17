@@ -1,10 +1,21 @@
 # R6-ACCEPTANCE - owner's real-play checklist for the R6 rebuild
 
 The exact checklist the owner uses in a real Play session for this rebuild (2026-12-16). One line
-per check; the last column records the owner Play proofs of 2026-12-16. All ten rows now PASS in
-the final Play session. The PC chat re-pulled the frames at the exact contact times: the swing rows
-pass before a respawn, after a respawn and after a re-equip, with the arm raised at each contact.
-The R6 milestone is accepted from the PC chat's report. The proof file `captures/r6-accept/final/proof.md` is not in this repo and must be committed by the PC chat; it is still absent from this repo and origin at the 2026-12-16 11:48 board check, so that gap stays open.
+per check; the last column records the owner Play proofs of 2026-12-16 and repo proof notes.
+
+**Repo-desk status (2026-12-17, after audit `dc4f2f65`):** the table below has **6 PASS** (rows 1, 3,
+5, 6, 8, 9) and **4 OPEN** (rows 2, 4, 7, 10). The R6 milestone is NOT closed in the repo record.
+The 2026-12-16 PC-chat report claimed all ten rows PASS in its final Play session; that report is
+kept below as history, but no R6 acceptance Play frames are in this repo and rows 2, 4, 7 and 10
+stay OPEN. The path `captures/r6-accept/final/proof.md` is now in the repo (commit `dacd23ba`), but
+it is a reconstructed **map-audit round 6** proof at BETA v757 with no owner Play frames, **not**
+the R6 acceptance proof; the PC-chat R6 acceptance proof is still missing. Rows 2 and 4 now
+describe the shipped blocky look `d27cc07a` (owner decision: black jacket and black pants, classic
+R6, no LEGO hands; the fallback to the player's own clothes is removed). Rows 5 and 6 PASS predate
+the gait fixes `4bbdcfc7`, `7ad278c3` and `393c3c51` and need a fresh Play re-measure; the real Play
+proof on the earlier code failed (planted share 0.205 walk / 0.194 sprint, stride 3.36 / 3.31).
+Rows 7 and 10 stay OPEN; passes 331 and 332 are `TEST ONLY` and `captures/pickaxe-clip-8860/proof.md`
+is a pre-fix pose FAIL.
 
 **Design change after the final session (2026-12-16):** the pickaxe no longer plays a 3-hit combo on one
 click. One click plays one hit, and clicks repeat straight down, left diagonal, right diagonal, then
@@ -31,15 +42,15 @@ is passed under the blocky look.
 | # | check in real Play | pass looks like | result (owner Play, 2026-12-16, `captures/r6-accept/`) |
 | --- | --- | --- | --- |
 | 1 | Stock R6 body with stock blocky sizes | The player is the stock R6 character: `HumanoidRootPart`, `Torso`, `Head`, `Left Arm`, `Right Arm`, `Left Leg`, `Right Leg` at stock blocky sizes, `Humanoid.RigType = R6`, no R15 parts and no extra welded parts. | **PASS** - stock R6 body: `RigType R6`, 7 stock parts, no extra blocks. |
-| 2 | Owner's own look (shirt, pants, skin, real accessories) | Shirt, pants, skin tone and real Roblox accessories match the owner's Roblox avatar on spawn and after respawn; nothing falls back to a default placeholder look. | **OPEN** - the earlier final session proved the owner's own look (shirt, pants and both accessories, same after respawn); the blocky look `2420d4c` now puts the flat catalog pair Shirt `122826810369690` and Pants `8844410314` on the stock R6 body on every spawn and is still NOT Play-verified; the PC Play frames in `captures/blocky-look/` are absent. |
+| 2 | Shipped blocky look: classic 7-part R6 body in black jacket and black pants (owner decision, no LEGO hands) | 7-part stock R6 body wearing the flat classic catalog pair Shirt `122826810369690` (Basic Black Jacket with White T-Shirt) and Pants `8844410314` (Black Pants White Shoes) on spawn and after respawn; classic R6 blocky limbs, no LEGO hands, no player's own accessories and no fallback to the player's own clothes (a slot that fails the `GetProductInfo` product-type check stays blank). | **OPEN** - `d27cc07a` (2026-12-16, "R6 reblock: stock R6 body with flat BlockyLook clothes only") ships this look and removes the owner's-own-look apply and the fallback to the player's own clothes; it is still NOT Play-verified; `captures/blocky-look/` and `captures/r6-reapply/` are absent. The earlier session proved the old owner's-own-look build, which this look replaces. |
 | 3 | No fake hair or collar blocks | No `HG_Collar`, no `HG_Hair` model and no other fake welded hair, collar or dressing blocks appear on the rig in Edit or Play. | **PASS** - clean still and spawn/respawn frames show the stock R6 body with no fake hair, collar or welded dressing blocks. |
-| 4 | No fixed jacket or white glove or shoe colours | Torso, arms, hands, legs and feet show the owner's own avatar colours; no painted fixed jacket torso, blue trousers, white gloves or white shoes. | **OPEN** - the earlier final session showed the owner's own look with no fixed paint or white gloves or shoes; the blocky look `2420d4c` now wears the flat public catalog pair (Shirt `122826810369690`, Pants `8844410314`; product-type checked, fallback to the player's own clothes) and is still NOT Play-verified; the PC Play frames in `captures/blocky-look/` are absent. |
-| 5 | Legs never pass the torso in walk or sprint | During a walk and a full sprint, every leg part stays below the torso; no leg lifts through or clips into the torso on any frame. | **PASS** - legs never pass the torso in walk or sprint. Movement re-measured in the second Play proof: sprint lean 31.6 mean / 32 peak, hips +-6, torso +-10, stride separation walk 3.48 and sprint 3.83. |
-| 6 | Stock R6 walk and run visible | The stock R6 idle, walk and run animations show in Play; the legs and arms move in the stock R6 walk and run and do not look frozen or hand-posed. | **PASS** - walk and sprint show with real stride frames. Second Play proof movement re-measure: real walk speed 17.0, sprint 26.1. |
-| 7 | Pickaxe swings one hit per click in a three-swing pattern | One click (or tap) plays one full swing on `Right Arm`: raise, contact on frame 7, back to rest. Clicks repeat straight down, left diagonal, right diagonal, then straight down again; one click never chains into a second hit. | **OPEN** - the older PASS proved the 3-hit combo (second Play proof, after the `970bd20` `Right Shoulder.C0` fix; `captures/r6-accept/frames-fix/`, `swing-fix.mp4`); the new one-hit three-swing pattern needs the next PC Play proof. |
+| 4 | No painted fixed part colours, white glove blocks or welded dressing on the shipped look | Stock R6 body wears only the product-type-checked classic Shirt `122826810369690` and Pants `8844410314`; no painted fixed part colours (`COLOURS`), no white glove blocks and no welded dressing blocks; the white cuffs and white shoes are the catalog clothing by design, not painted part colours; no fallback to the player's own clothes. | **OPEN** - `d27cc07a` ships the flat catalog jacket and pants on a clean stock R6 body with no fixed part paint or welds and with the player's-own-clothes fallback removed; it is still NOT Play-verified; `captures/blocky-look/` is absent. The earlier session showed the old owner's-own-look build, not the shipped look. |
+| 5 | Legs never pass the torso in walk or sprint | During a walk and a full sprint, every leg part stays below the torso; no leg lifts through or clips into the torso on any frame. | **PASS** - legs never pass the torso in walk or sprint. Movement re-measured in the second Play proof: sprint lean 31.6 mean / 32 peak, hips +-6, torso +-10, stride separation walk 3.48 and sprint 3.83. **Stale after gait fixes (2026-12-17 note):** this PASS predates `MoveStride` and the gait commits `4bbdcfc7`, `7ad278c3` and `393c3c51`; it is historical only and is not a PASS for the new gait code. The real Play proof `captures/movement-r6/proof.md` on the earlier code (`6011ff69`) measured planted share 0.205 walk / 0.194 sprint (target 0.70) and stride separation 3.36 / 3.31 (clip 4.08 / 5.02), FAIL; a fresh Play re-measure is required. |
+| 6 | Stock R6 walk and run visible | The stock R6 idle, walk and run animations show in Play; the legs and arms move in the stock R6 walk and run and do not look frozen or hand-posed. | **PASS** - walk and sprint show with real stride frames. Second Play proof movement re-measure: real walk speed 17.0, sprint 26.1. **Stale after gait fixes (2026-12-17 note):** this PASS predates the gait commits `4bbdcfc7`, `7ad278c3` and `393c3c51`; it is historical only and is not a PASS for the new gait code. The real Play proof `captures/movement-r6/proof.md` on the earlier code (`6011ff69`) measured planted share 0.205 walk / 0.194 sprint (target 0.70), stride 3.36 / 3.31 and walk 17.1 / sprint 25.33, FAIL; a fresh Play re-measure is required. |
+| 7 | Pickaxe swings one hit per click in a three-swing pattern | One click (or tap) plays one full swing on `Right Arm`: raise, contact on frame 7, back to rest. Clicks repeat straight down, left diagonal, right diagonal, then straight down again; one click never chains into a second hit. | **OPEN** - the older PASS proved the 3-hit combo (second Play proof, after the `970bd20` `Right Shoulder.C0` fix; `captures/r6-accept/frames-fix/`, `swing-fix.mp4`); the new one-hit three-swing pattern needs the next PC Play proof. **2026-12-17 note:** passes 331 and 332 (`cdf8bb39`, `fbddf08a`) are `TEST ONLY`; real Play `captures/pickaxe-clip-8860/proof.md` on `6011ff69` is a pre-fix pose FAIL (grip and timing pass, shoulder pitch 0/+15/-75/-95/0 vs clip +60/-30/-30, roll 1.45 vs -40, pick head +4.98/+1.78 vs +0.64/+2.87); rows 7 and 10 stay OPEN. |
 | 8 | No yellow trail or aura | No yellow swing trail, no `SwingTrail` part, no `HG_Slash` ribbon and no bright pickaxe aura or glow appear during or after a swing, after a respawn or after an unequip/re-equip. | **PASS** - no trail and no aura. Also no trail in the row 7 second Play proof. |
 | 9 | Pickaxe stays in the right hand | The pickaxe stays gripped in the R6 right arm (`Right Arm`) through idle, walk, sprint and swing; it never drops, floats or jumps to the left hand or back. | **PASS** - pickaxe stays in the right hand through idle, walk, sprint and swing before and after a respawn and after a re-equip; no drop, float or left-hand jump. |
-| 10 | Swing works after a respawn | After one death and respawn, and after an unequip/re-equip, the next single click plays the straight-down swing (one hit) with the pickaxe in the right hand; the pattern resets to straight down on respawn and re-equip; no missing arm motion, no yellow trail and no aura. | **OPEN** - the older PASS proved the 3-hit combo after respawn and re-equip; the new one-hit pattern reset needs the next PC Play proof. |
+| 10 | Swing works after a respawn | After one death and respawn, and after an unequip/re-equip, the next single click plays the straight-down swing (one hit) with the pickaxe in the right hand; the pattern resets to straight down on respawn and re-equip; no missing arm motion, no yellow trail and no aura. | **OPEN** - the older PASS proved the 3-hit combo after respawn and re-equip; the new one-hit pattern reset needs the next PC Play proof. **2026-12-17 note:** passes 331 and 332 (`cdf8bb39`, `fbddf08a`) are `TEST ONLY`; `captures/r6-accept/final/proof.md` is a reconstructed map-audit round 6 proof, not a swing proof; row 10 stays OPEN until a real Play pass with death, respawn and re-equip. |
 
 ## How to record the result
 
@@ -55,7 +66,7 @@ through. Run it on the PC build with the newest saved place and the stock R6 bod
 
 - `captures/r6-accept/final-before-respawn.mp4` - from spawn to just before the death.
 - `captures/r6-accept/final-after-respawn.mp4` - from the respawn through unequip/re-equip and the final swing.
-- `captures/r6-accept/final-row03-row04-clean-still.png` - clean full-body still at spawn, before any swing or movement, neutral light, no HUD; shows the owner's own look with no fake hair, no collar and no fixed jacket, glove or shoe colour.
+- `captures/r6-accept/final-row03-row04-clean-still.png` - clean full-body still at spawn, before any swing or movement, neutral light, no HUD; shows the shipped blocky look (black jacket and black pants, classic R6, no LEGO hands) with no fake hair, no collar, no painted part colours and no white glove blocks or welded dressing.
 
 Before starting, check the Studio window is on the newest saved place (not an old window or a version
 before `5f83ead`) and check the saved place's `BlockyBody` script source has no `HG_Collar`, `HG_Hair`
@@ -88,9 +99,9 @@ click, and let each swing finish before the next click. Pull only these six fram
 | row | exact frames to pull | what the frame must show |
 | --- | --- | --- |
 | 1 | `before-f01-spawn-idle-hold`, `after-f01-respawn-clean` | Stock R6 body, 7 stock parts, no extra blocks, `RigType R6`. |
-| 2 | `before-f01-spawn-idle-hold`, `after-f01-respawn-clean` | Owner's own shirt, pants, skin and accessories before and after respawn. |
+| 2 | `before-f01-spawn-idle-hold`, `after-f01-respawn-clean` | Shipped blocky look: classic 7-part R6 body in black jacket (Shirt `122826810369690`) and black pants (Pants `8844410314`), no LEGO hands, no player's own accessories, before and after respawn. |
 | 3 | `final-row03-row04-clean-still.png`, `after-f01-respawn-clean` | Clean still: no fake hair, no collar, no `HG_Hair`/`HG_Collar` or welded dressing blocks. |
-| 4 | `final-row03-row04-clean-still.png`, `after-f01-respawn-clean` | Clean still: no fixed jacket torso, no white gloves, no white shoes; owner's colours on torso, arms, hands, legs and feet. |
+| 4 | `final-row03-row04-clean-still.png`, `after-f01-respawn-clean` | Clean still: only the catalog Shirt `122826810369690` and Pants `8844410314`; no painted fixed part colours, no white glove blocks, no welded dressing, no fallback to the player's own clothes. |
 | 5 | `before-f02-walk-stride`, `before-f03-sprint-stride`, `after-f02-walk-hold` | Every leg part stays below the torso in walk and sprint. |
 | 6 | `before-f02-walk-stride`, `before-f03-sprint-stride`, `after-f02-walk-hold` | Stock R6 walk and run show real stride poses, not frozen or hand-posed. |
 | 7 | `before-f04-swing-click1-down`, `before-f05-swing-click2-left`, `before-f06-swing-click3-right`, `after-f04-swing-click1-down`, `after-f05-swing-click2-left`, `after-f06-swing-click3-right` | One click plays one full swing (raise, contact on frame 7, back to rest) and never chains a second hit; three clicks give straight down, left diagonal, right diagonal; pickaxe in hand. |
@@ -100,7 +111,7 @@ click, and let each swing finish before the next click. Pull only these six fram
 
 Record PASS or FAIL for each row with one line of what you saw in `captures/r6-accept/final-proof.json`,
 with both clip names, all frame names, the clean still name, the contact log and the respawn
-time. All ten rows are PASS in the final session; the R6 milestone is accepted.
+time. The 2026-12-16 PC-chat report said all ten rows were PASS in the final session and the R6 milestone was accepted. **2026-12-17 repo-desk correction:** the table has 6 PASS (rows 1, 3, 5, 6, 8, 9) and 4 OPEN (rows 2, 4, 7, 10); the R6 milestone is not closed in the repo record, and rows 7 and 10 need a new Play proof under the one-hit rule.
 When the milestone closes, start the mandatory 20-round whole-map audit in `docs/MAP-AUDIT-R6-CLOSE.md` immediately; do not wait to be asked.
 
 ## Owner Play proof result (2026-12-16, `captures/r6-accept/`)
@@ -133,10 +144,13 @@ Recorded exactly from the owner's second real Play proof report:
   3, 4, 9 and 10 waited on the final session. The final session below closes all ten rows PASS.
 
 The exact report is saved at `captures/r6-accept/proof-fix.md` and `captures/r6-accept/proof-fix.json`.
-## Final Play session result (2026-12-16, reported by the PC chat; proof file not in repo)
+## Final Play session result (2026-12-16, reported by the PC chat; no R6 acceptance proof file in repo)
 
-The PC chat re-pulled the frames at the exact contact times. **All ten rows PASS** and the R6
-milestone is accepted from the PC-chat report.
+The PC chat re-pulled the frames at the exact contact times and reported **all ten rows PASS**
+with the R6 milestone accepted from its report. **2026-12-17 repo-desk note:** this section is
+kept as the historical PC-chat report. It does not match the table status (6 PASS, 4 OPEN), and
+`captures/r6-accept/final/proof.md` in the repo (commit `dacd23ba`) is a reconstructed map-audit
+round 6 proof at BETA v757, not this R6 acceptance proof. No R6 acceptance frames are in the repo.
 
 - **Rows 1 to 4:** stock R6 body at stock blocky sizes, owner's own look, no fake hair or collar
   blocks and no fixed jacket or white glove or shoe colours, before and after respawn.
@@ -148,7 +162,9 @@ milestone is accepted from the PC-chat report.
   hand.
 - **Proof gap:** `captures/r6-accept/final/proof.md` is reported by the PC chat, is not in this
   repo, and must be committed by the PC chat. The milestone is accepted from the PC-chat report;
-  this desk has not verified the proof file locally.
+  this desk has not verified the proof file locally. **2026-12-17 note:** the path now exists
+  (`dacd23ba`) as a map-audit round 6 proof at BETA v757, not the R6 acceptance proof; the R6
+  acceptance proof file and frames are still missing.
 
 **Post-acceptance owner Play finding (pickaxe grip, 2026-12-16).** The owner played and sent a
 picture: the pickaxe was held flat across his chest. Build chat reworked the grip in `5945e65` from
@@ -188,7 +204,7 @@ It is not in the current repo `BlockyBody.luau`, `StarterCharacter.rbxmx` or pla
 saved place's `BlockyBody` script source for `HG_Collar`, `HG_Hair` or `COLOURS`, and check any open
 Studio window is on the newest saved version before the next Play proof.
 
-Repo status (2026-12-16, final Play session): **all ten rows PASS** and the R6 milestone is accepted. The PC chat re-pulled the frames at the exact contact times: the swing rows pass before a respawn, after a respawn and after a re-equip, with the arm raised at each contact and the pickaxe in the right hand. The milestone is accepted from the PC chat's report; the proof file `captures/r6-accept/final/proof.md` is not in this repo and must be committed by the PC chat. Row 7 passed on the second proof after the `970bd20` C0 fix, and movement rows 5 and 6 passed the re-measure (sprint lean 31.6 mean / 32 peak, hips +-6, torso +-10, stride separation walk 3.48 and sprint 3.83, real walk speed 17.0 and sprint 26.1). Capture files: frames in `captures/r6-accept/frames-fix/` and clip `swing-fix.mp4` (reported; not present in this workspace); second proof saved at `captures/r6-accept/proof-fix.md` and `proof-fix.json`. R6 audit rounds 4 to 20 landed at 04:08 to 06:24 UTC (`0c107c6`, `4dc0e64`, `9516ca8`, `b532360`, `f52a938`, `ae6dc65`, `58a4cea`, `c0b5389`, `549f006`, `7c29585`, `0e00785`, `accd749`, `792184c`, `c71c615`, `0dc7489`, `3398d9b`, `849d4d4`) and all 20 rounds are verified below; round 16 fixed the two stale test files `test_r6_audit_round3` and `test_first_two_minutes_audit` (3 stale assertions) and they pass; full suite ran 1619 tests in 82.892s with only the 8 known baseline failures and 4 skips; build chat's map pass 2 rounds 1 to 11 landed in `docs/MAP-AUDIT-R6.md`. The final proof file `captures/r6-accept/final/proof.md` is reported by the PC chat and is not in this repo or origin; the PC chat must commit it, and this desk records the PC-chat report without claiming local verification of the frames.
+Repo status (2026-12-16, final Play session; **superseded by the 2026-12-17 repo-desk status at the top: table has 6 PASS and 4 OPEN, milestone not closed**): the 2026-12-16 PC-chat report said **all ten rows PASS** and the R6 milestone is accepted. The PC chat re-pulled the frames at the exact contact times: the swing rows pass before a respawn, after a respawn and after a re-equip, with the arm raised at each contact and the pickaxe in the right hand. The milestone is accepted from the PC chat's report; the proof file `captures/r6-accept/final/proof.md` is not in this repo and must be committed by the PC chat. Row 7 passed on the second proof after the `970bd20` C0 fix, and movement rows 5 and 6 passed the re-measure (sprint lean 31.6 mean / 32 peak, hips +-6, torso +-10, stride separation walk 3.48 and sprint 3.83, real walk speed 17.0 and sprint 26.1). Capture files: frames in `captures/r6-accept/frames-fix/` and clip `swing-fix.mp4` (reported; not present in this workspace); second proof saved at `captures/r6-accept/proof-fix.md` and `proof-fix.json`. R6 audit rounds 4 to 20 landed at 04:08 to 06:24 UTC (`0c107c6`, `4dc0e64`, `9516ca8`, `b532360`, `f52a938`, `ae6dc65`, `58a4cea`, `c0b5389`, `549f006`, `7c29585`, `0e00785`, `accd749`, `792184c`, `c71c615`, `0dc7489`, `3398d9b`, `849d4d4`) and all 20 rounds are verified below; round 16 fixed the two stale test files `test_r6_audit_round3` and `test_first_two_minutes_audit` (3 stale assertions) and they pass; full suite ran 1619 tests in 82.892s with only the 8 known baseline failures and 4 skips; build chat's map pass 2 rounds 1 to 11 landed in `docs/MAP-AUDIT-R6.md`. The final proof file `captures/r6-accept/final/proof.md` is reported by the PC chat and is not in this repo or origin; the PC chat must commit it, and this desk records the PC-chat report without claiming local verification of the frames. **2026-12-17 note:** `captures/r6-accept/final/proof.md` now exists in the repo (commit `dacd23ba`) as a reconstructed map-audit round 6 proof at BETA v757 with no owner Play frames, **not** the R6 acceptance proof; the PC-chat R6 acceptance proof is still missing.
 
 Repo status (2026-12-16 03:34 UTC): the four 03:07 blockers were fixed in the repo at 03:16 UTC
 (`5f83ead`), and the two follow-up Play-read faults were fixed in the repo at 03:29 UTC (`516f77c`):

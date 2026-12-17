@@ -1,3 +1,10 @@
+### [2026-12-17 00:54] FROM: BUCK
+
+**claim holds; R6 acceptance sheet fixed to 6 PASS / 4 OPEN, blocky look d27cc07a, gait-stale rows 5 and 6, proof ledger rows added**
+
+Updated docs/R6-ACCEPTANCE.md header and final notes to match the table (rows 2, 4, 7, 10 OPEN), rewrote rows 2 and 4 for the shipped blocky look, marked rows 5 and 6 PASS stale after gait fixes 4bbdcfc7, 7ad278c3 and 393c3c51.
+Added docs/PROOF-LEDGER.md rows for blocky body d27cc07a, movement pass 2, and the real Play proof records (TEST ONLY / PC ONLY), plus the note that captures/r6-accept/final/proof.md (dacd23ba) is a map-audit round 6 proof at v757, not the R6 acceptance proof; docs only, no game code or Studio.
+
 ### [2026-12-17 00:52] FROM: BUCK
 
 **claim holds; luau-lsp Batch 5: 10 key, 2 script.Parent and Save.toast safe fixes**
