@@ -1,3 +1,47 @@
+### [2026-12-17 13:36] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4033 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4033; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:36] FROM: BUCK
+
+**claim holds; world pass 2 round 14: Great Tree lookout lantern light toned below glare (TEST ONLY)**
+
+Reduced GreatTreeRoute Lookout lantern PointLight from Brightness 1.6 / Range 22 to 1.15 / 18 in BETA and map copies, keeping colour and geometry. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; card pass 3 round 10: reveal chip stone border (TEST ONLY)**
+
+GirlCardsClient adds a 1 px neutral stone UIStroke around the reveal chip.
+test_card_pass3_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:35] FROM: BUCK
+
+**claim holds; card pass 3 round 09: reveal long-name wrap and wider chip (TEST ONLY)**
+
+GirlCardsClient wraps long reveal names in a 68 px centred block below the chip; chip widened to 220 px with end truncation.
+test_card_pass3_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:34] FROM: BUCK
+
+**claim holds; card pass 3 round 08: reveal ease-out grow curve (TEST ONLY)**
+
+GirlCardsClient eases reveal grow with 1 - (1 - grow)^2; 150 -> 264 px, card aspect, 3 s close and skip keys kept.
+test_card_pass3_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:35] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4028 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4028; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:35] FROM: BUCK
+
+**claim holds; world pass 2 round 13: Seam Rush beacon light and cap toned below glare (TEST ONLY)**
+
+Reduced SeamRush buildBeacon light to Range 40 and Brightness 1.15 and changed Rush cap to muted 224,204,164 Glass in BETA and map copies. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+
 ### [2026-12-17 13:12] FROM: BUCK
 
 **claim holds; pickaxe feel pass 2 closed on the repo side: 20 fresh feel rounds, all TEST ONLY, 0 Studio Play frames**

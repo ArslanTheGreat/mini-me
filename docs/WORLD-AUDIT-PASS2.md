@@ -98,4 +98,18 @@ TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round12.py` failed first (2 tests, 1 failure), then passed (2 tests OK; existing verdant roots tests pass).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - Seam Rush beacon light and cap toned below glare
+
+- **Fault / gap:** `server/SeamRush.luau` `buildBeacon` used `light.Range = 60`, `light.Brightness = 1.6` and a near-white `Color3.fromRGB(255, 236, 190)` Neon cap, so the sky beam ended in a bright white glare slab that clashed with the dark palette.
+- **Fix:** Reduced the beacon light to `Range = 40` and `Brightness = 1.15`, and changed the Rush cap to muted `Color3.fromRGB(224, 204, 164)` Glass. The amber beam and sign stay unchanged. Applied identically to BETA and the map copy; no other light or rush logic changed.
+- **Test:** `scripts/test/test_world_pass2_round13.py` failed first (2 tests, 1 failure), then passed (2 tests OK; light mood focused suite 30 OK (skipped=28)).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - Great Tree lookout lantern light toned below glare
+
+- **Fault / gap:** `server/GreatTreeRoute.luau` gave the Lookout lantern a PointLight at `Brightness = 1.6` and `Range = 22`, so the small top-of-tree lantern washed out its brass housing and nearby steps with white glare.
+- **Fix:** Reduced the Lookout lantern PointLight to `Brightness = 1.15` and `Range = 18`, keeping the warm colour, position, brass part and climb mark unchanged. Applied identically to BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass2_round14.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

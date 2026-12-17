@@ -475,11 +475,14 @@ cinemaCard.Parent = cinema
 
 local cinemaName = Instance.new("TextLabel")
 cinemaName.BackgroundTransparency = 1
-cinemaName.Position = UDim2.new(0, 0, 1, -74)
-cinemaName.Size = UDim2.new(1, 0, 0, 30)
+cinemaName.Position = UDim2.new(0, 16, 1, -112)
+cinemaName.Size = UDim2.new(1, -32, 0, 68)
 cinemaName.Font = Enum.Font.BuilderSansBold
 cinemaName.TextSize = 26
 cinemaName.TextColor3 = Color3.fromRGB(246, 240, 230)
+cinemaName.TextWrapped = true
+cinemaName.TextXAlignment = Enum.TextXAlignment.Center
+cinemaName.TextYAlignment = Enum.TextYAlignment.Bottom
 cinemaName.ZIndex = 41
 cinemaName.Parent = cinema
 
@@ -500,19 +503,25 @@ local revealChip = Instance.new("TextButton")
 revealChip.Name = "CardChip"
 revealChip.AnchorPoint = Vector2.new(1, 1)
 revealChip.Position = UDim2.new(1, -14, 1, -132)
-revealChip.Size = UDim2.fromOffset(196, 42)
+revealChip.Size = UDim2.fromOffset(220, 42)
 revealChip.BackgroundColor3 = Color3.fromRGB(26, 22, 26)
 revealChip.BackgroundTransparency = 0.1
 revealChip.Font = Enum.Font.BuilderSansBold
 revealChip.TextSize = 14
 revealChip.TextColor3 = Color3.fromRGB(246, 240, 216)
 revealChip.Text = "New card"
+revealChip.TextTruncate = Enum.TextTruncate.AtEnd
 revealChip.Visible = false
 revealChip.ZIndex = 39
 revealChip.Parent = gui
 local chipCorner = Instance.new("UICorner")
 chipCorner.CornerRadius = UDim.new(0, 10)
 chipCorner.Parent = revealChip
+local chipStroke = Instance.new("UIStroke")
+chipStroke.Color = Color3.fromRGB(110, 103, 92)
+chipStroke.Thickness = 1
+chipStroke.Transparency = 0.25
+chipStroke.Parent = revealChip
 
 local pendingGirl = nil
 local playReveal -- defined below, after the reveal UI
@@ -568,6 +577,7 @@ playReveal = function(girlId)
 		end
 		local t = os.clock() - t0
 		local grow = math.min(1, t / 0.45)
+		grow = 1 - (1 - grow) * (1 - grow)
 		local growWidth = CINEMA_START_W + (CINEMA_FULL_W - CINEMA_START_W) * grow
 		cinemaCard.Size = UDim2.new(0, growWidth, 0, growWidth * CardArt.H / CardArt.W)
 		cinema.BackgroundTransparency = 0.85 - 0.7 * grow

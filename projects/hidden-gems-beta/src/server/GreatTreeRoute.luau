@@ -170,8 +170,8 @@ function Route.start()
 	local lantern = part("Lookout lantern", CFrame.new(4157.2, 43.2, 759.4), Vector3.new(0.7, 1.0, 0.7), P.brass, M.Metal, false)
 	local light = Instance.new("PointLight")
 	light.Color = Color3.fromRGB(240, 196, 120)
-	light.Brightness = 1.6
-	light.Range = 22
+	light.Brightness = 1.15
+	light.Range = 18
 	light.Parent = lantern
 	local mark = part("Climb mark", CFrame.new(4162.4, 41.0, 759.6) * CFrame.Angles(0, math.rad(-20), 0),
 		Vector3.new(1.6, 1.6, 0.3), P.stone, M.Slate, false)
