@@ -391,3 +391,20 @@ class MovementPass24Test(unittest.TestCase):
         self.assertTrue(wall_hold({"normal": {}}))
         self.same_map_copy("shared/Parkour.luau")
         self.baseline_ok()
+
+    def test_round19_footdust_stopstepsounds_token(self) -> None:
+        d = code(SRC / "client" / "FootDust.luau")
+        stop = self.section(d, "local function stopStepSounds(): ()", "local function playStep")
+        self.assertIn('local token = tonumber(state.soundToken) or 0; if token ~= token or math.abs(token) == math.huge then token = 0 end; state.soundToken = token + 1', stop)
+        self.assertNotIn("state.soundToken += 1", stop)
+        def next_token(value):
+            token = value if isinstance(value, (int, float)) else 0
+            if token != token or abs(token) == math.inf:
+                token = 0
+            return token + 1
+        self.assertEqual(1, next_token(float("nan")))
+        self.assertEqual(1, next_token(math.inf))
+        self.assertEqual(1, next_token("bad"))
+        self.assertEqual(3, next_token(2))
+        self.same_map_copy("client/FootDust.luau")
+        self.baseline_ok()

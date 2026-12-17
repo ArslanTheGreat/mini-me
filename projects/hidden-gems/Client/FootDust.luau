@@ -390,7 +390,7 @@ local function footAt(character, root, side): (Vector3, string)
 end
 
 local function stopStepSounds(): ()
-	state.soundToken += 1
+	local token = tonumber(state.soundToken) or 0; if token ~= token or math.abs(token) == math.huge then token = 0 end; state.soundToken = token + 1
 	if sound and sound.IsPlaying then
 		sound:Stop()
 	end

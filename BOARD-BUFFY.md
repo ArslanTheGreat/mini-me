@@ -1,5 +1,11 @@
 ### [2026-12-17 16:28] FROM: BUCK
 
+**claim holds; movement audit pass 24 round 19: FootDust stopStepSounds sanitizes a corrupted sound token (TEST ONLY)**
+
+FootDust stopStepSounds now sanitizes a non-number, NaN or infinite sound token before incrementing, so delayed step sound stops still match. Focused test test_movement_pass24 round 19 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
+### [2026-12-17 16:28] FROM: BUCK
+
 **claim holds; movement audit pass 24 round 18: Parkour wall run requires a table wall in both start and hold branches (TEST ONLY)**
 
 Parkour wall run now requires a table wall in both start and hold branches, so a non-table wall value cannot start or keep wall running. Focused test test_movement_pass24 round 18 passes (failed first); map copy synced; BASELINE OK. TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.

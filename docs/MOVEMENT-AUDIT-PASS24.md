@@ -132,3 +132,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** jump beside a real wall and hold toward it; wall run still starts and holds HG_WallRun. A probe non-table wall value does not start wall run and ends an active one.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 19 - FootDust stopStepSounds sanitizes a corrupted sound token (fix)
+**Roasted:** stopStepSounds incremented state.soundToken raw. A NaN token became NaN, so the delayed stop callback compared state.soundToken == token falsely and left the step sound playing; a string token raised on arithmetic.
+**Fixed:** stopStepSounds now converts state.soundToken with tonumber, resets non-number, NaN or infinite values to 0, then increments it. Normal token increments stop the prior slice the same way.
+**Verified:** TEST ONLY. Round 19 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk and sprint over steps; each step cuts the previous sound and stops at the window end. A probe NaN or string sound token does not leave a sound playing or raise.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
