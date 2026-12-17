@@ -3,7 +3,22 @@
 **claim holds; pickaxe feel pass 3 round 15: shared hit palette tints slash and sparks (TEST ONLY)**
 
 adds PickaxeJuice.hitHot(stage) with finite RGB channel clamps from STAGE_SWING hot rows; slash and sparks use Juice.hitHot(stage) as their hot colour. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+**claim holds; world pass 3 synced with current main: mirror 4080 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4080; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 13:57] FROM: BUCK
+
+**claim holds; world pass 3 synced with current main: mirror 4079 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4079; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:57] FROM: BUCK
+
+**claim holds; world pass 3 round 01: Hole grid BETA started guard stops duplicate rebuilds (TEST ONLY)**
+
+Added HoleGrid BETA started=false, early return before old grid lookup, and started=true after build, matching map; map-only place guard kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 
 **claim holds; card pass 4 round 08: grid width positive floor (TEST ONLY)**
 

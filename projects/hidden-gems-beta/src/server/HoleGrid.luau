@@ -48,7 +48,12 @@ local function slabAt(at: Vector3, parent, folderName: string)
 	return true
 end
 
+local started = false
+
 function HoleGrid.start(walkOnly: boolean?)
+	if started then
+		return
+	end
 	local old = workspace:FindFirstChild("HG_HoleGrid")
 	if old then
 		old:Destroy()
@@ -85,6 +90,7 @@ function HoleGrid.start(walkOnly: boolean?)
 		print(string.format("[Grid] and %d more holes", #holes - keep))
 	end
 	print(string.format("[Grid] %d holes found, %d filled with slate", #holes, filled))
+	started = true
 	return #holes, filled
 end
 
