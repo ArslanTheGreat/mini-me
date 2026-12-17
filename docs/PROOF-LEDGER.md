@@ -1560,4 +1560,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 6 | 5 | Fault: BETA VillageCavern did not start Landing rules. Fix: start Landing for current and joining players like map. | 7638d40f | TEST ONLY |
 | world pass 6 | 6 | Fault: BETA lacked MoodLight.start. Fix: start MoodLight after RusticLook like map. | be60827e | TEST ONLY |
 | world pass 6 | 7 | Fault: BETA lacked seam Cut face matte loop. Fix: set Slate and FaceTint like map. | 49985d23 | TEST ONLY |
-| world pass 6 | 8 | Fault: BETA quest post used sx. Fix: use spawnX like map. | pending | TEST ONLY |
+| world pass 6 | 8 | Fault: BETA quest post used sx. Fix: use spawnX like map. | 30337915 | TEST ONLY |
+| world pass 6 | 9 | Fault: BETA Guidance pick line lacked price. Fix: match map price wording. | pending | TEST ONLY |

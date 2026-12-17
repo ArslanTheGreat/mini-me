@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:46 Central - world audit pass 6 round 9 (TEST ONLY)
+
+- BETA Guidance pick wording matches map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:45 Central - world audit pass 6 round 8 (TEST ONLY)
 
 - Changed quest post x to spawnX; focused test green.

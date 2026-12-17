@@ -65,4 +65,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round8.py` failed first (Focused test failed on quest post sx), then passed (Focused test passed).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - Guidance pick step omits price
+
+- **Fault / gap:** BETA Guidance pick step line lacked the 250 Shards + 20 Glimmer price shown by the map.
+- **Fix:** Use the map price wording on the pick step line.
+- **Test:** `scripts/test/test_world_pass6_round9.py` failed first (Focused test failed on missing price), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

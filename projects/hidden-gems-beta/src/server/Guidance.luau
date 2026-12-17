@@ -50,7 +50,7 @@ local STEPS = {
 	{
 		key = "buy_pick",
 		title = "BUY THE STONE PICKAXE",
-		line = "Buy the Stone Pickaxe in SHOP.",
+		line = "Buy the Stone Pickaxe in SHOP for 250 Shards + 20 Glimmer.",
 		goal = 1,
 		reward = 25,
 		beam = "",

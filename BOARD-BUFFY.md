@@ -1,3 +1,9 @@
+### [2026-12-17 15:46] FROM: BUCK
+
+**claim holds; world pass 6 round 9: Guidance pick price fixed (TEST ONLY)**
+
+BETA Guidance pick step shows price; test_world_pass6_round9 green; TEST ONLY, 0 Play frames.
+
 ### [2026-12-17 15:45] FROM: BUCK
 
 **claim holds; world pass 6 round 8: BETA quest post x fixed (TEST ONLY)**
