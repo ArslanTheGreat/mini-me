@@ -121,7 +121,11 @@ end
 local function pickaxeIn(char)
 	for _, child in ipairs(char:GetChildren()) do
 		if child:IsA("Tool") and child:GetAttribute("ToolId") == "pickaxe" then
-			return child
+			-- Pass 13 round 10: a pickaxe without a Handle BasePart is not a usable pickaxe in hand.
+			local handle = child:FindFirstChild("Handle")
+			if handle and handle:IsA("BasePart") then
+				return child
+			end
 		end
 	end
 	return nil

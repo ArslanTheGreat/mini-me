@@ -1,5 +1,12 @@
 ### [2026-12-17 02:00] FROM: BUCK
 
+**claim holds; pickaxe audit pass 13 round 10: PickaxeClient.pickaxeIn requires a BasePart Handle (TEST ONLY)**
+
+pickaxeIn accepted any Tool with ToolId pickaxe, even a handle-less tool, so PickaxeClient treated an unusable pickaxe as in hand and kept the no-pickaxe notice hidden.
+pickaxeIn now requires a BasePart Handle child before it returns the pickaxe Tool. Focused pass 13 round 10 test passes; all 453 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:00] FROM: BUCK
+
 **claim holds; pickaxe audit pass 13 round 09: PickaxeCarry drops the carry state for a hidden handle (TEST ONLY)**
 
 targetFor ignored Handle transparency, so a hidden pickaxe still reported a shoulder carry pose as if it were visible.
