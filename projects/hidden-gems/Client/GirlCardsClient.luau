@@ -363,6 +363,10 @@ local function layoutFilters()
 		scrollY = maxScrollY
 		scrollH = math.max(80, screenH - scrollY - 60)
 	end
+	local minScrollH = math.max(24, screenH - scrollY - 16)
+	if scrollH > minScrollH then
+		scrollH = minScrollH
+	end
 	scroll.Position = UDim2.fromOffset(HudLayout.MARGIN, scrollY)
 	scroll.Size = UDim2.new(1, -HudLayout.MARGIN * 2, 0, scrollH)
 end
