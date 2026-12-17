@@ -1,3 +1,8 @@
+## Update 2026-12-17 13:48 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 04: sharp pivot dips the carry (TEST ONLY)
+
+- **Round 04:** a sharp stationary turn kept the pickaxe high and loose instead of planting it near the shoulder for the pivot. adds PIVOT_AT 45, PIVOT_DIP 0.025 and PIVOT_BLEND 0.10; motionNow reads rapid yaw while nearly still into smoothed pivot; feelPose adds a dip scaled by carry weight; carryBasis subtracts the clamped dip from shoulder lift; HG_PickCarryPivot is published and cleared. Focused test `scripts/test/test_pickaxe_feel_pass3_round04.py` failed first then passed.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:48 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 03: turn lag banks the carry (TEST ONLY)
 
 - **Round 03:** turning left the shoulder carry fixed in torso space, so the pickaxe snapped with the body instead of banking and letting the head lag behind. adds TURN_SPEED 120, TURN_SWAY 0.06, TURN_HEAD 0.05 and TURN_BLEND 0.16; motionNow reads torso yaw change from the last torso look into smoothed turn; feelPose adds bank offset and opposite head lag scaled by carry weight; HG_PickCarryTurn is published and cleared. Focused test `scripts/test/test_pickaxe_feel_pass3_round03.py` failed first then passed.

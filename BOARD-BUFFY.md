@@ -1,5 +1,11 @@
 ### [2026-12-17 13:48] FROM: BUCK
 
+**claim holds; pickaxe feel pass 3 round 04: sharp pivot dips the carry (TEST ONLY)**
+
+adds PIVOT_AT 45, PIVOT_DIP 0.025 and PIVOT_BLEND 0.10; motionNow reads rapid yaw while nearly still into smoothed pivot; feelPose adds a dip scaled by carry weight; carryBasis subtracts the clamped dip from shoulder lift; HG_PickCarryPivot is published and cleared. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:48] FROM: BUCK
+
 **claim holds; pickaxe feel pass 3 round 03: turn lag banks the carry (TEST ONLY)**
 
 adds TURN_SPEED 120, TURN_SWAY 0.06, TURN_HEAD 0.05 and TURN_BLEND 0.16; motionNow reads torso yaw change from the last torso look into smoothed turn; feelPose adds bank offset and opposite head lag scaled by carry weight; HG_PickCarryTurn is published and cleared. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
