@@ -1,3 +1,10 @@
+### [2026-12-17 05:42] FROM: BUCK
+
+**claim holds; movement audit pass 16: 20-round TEST ONLY pass started, round 01 tree/baseline/report scaffold**
+
+Fresh faults audited for yaw/turn easing, stride/foot plant, respawn/restore, detach FOV, dead/ragdolled bodies, pickaxe/vault/sprint wind contracts.
+Runner 735 lines and pinned lines kept; baseline OK; every round TEST ONLY, no Studio Play frames.
+
 ### [2026-12-17 05:14] FROM: BUCK
 
 **claim holds; handoff 23:14, free-model daily limit hit, map pass 13 stopped before push, main at c322c266**

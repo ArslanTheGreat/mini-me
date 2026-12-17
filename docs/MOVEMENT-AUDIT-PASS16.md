@@ -1,0 +1,80 @@
+# Movement audit pass 16 - 20 rounds on yaw/turn easing, stride and foot plant, near misses, respawn and restore, detach and FOV, dead or ragdolled bodies, and pickaxe/sprint wind contracts (repo side)
+
+Owner: movement stream (Buffy). Repo: `ArslanTheGreat/mini-me`, BETA project
+`projects/hidden-gems-beta`. No place save, no publish, no Studio edit. Every round is
+**TEST ONLY**: Studio is not reachable from this cloud chat, no new Studio Play frame was
+captured here and no new Play claim is made. The locked movement baseline in
+`docs/BASELINE-MOVEMENT.md` (walk 18, sprint 26, turn, walkReverse, rigidity, walk clip id)
+is unchanged and `python3 scripts/baseline.py verify` passes. Sprint lean, `BACKWARD_DOT`
+and the gait fix `8231eeb9` values stay untouched. Pass 16 is the next free movement audit
+number; passes 1 to 14 are on main, pass 15 has no landed doc or test on main.
+
+## What pass 16 audited
+
+Pass 14 landed as `c322c266` (20 TEST ONLY rounds). Pass 16 audits fresh faults in the
+movement lane after pass 14 and does not repeat rounds 1 to 14:
+(1) NaN dt in `MovePose.alpha`, `MovePose.step`, `MovePoseRunner.turn` and
+`MovePoseRunner.tick` poisons yaw, turn, lean, speed and the beat;
+(2) NaN root position or velocity in `MovePoseRunner.tick` and `MoveStride.frame` poisons
+the teleport check, the eased speed, the hip C0 or the clipped speed proof;
+(3) `MovePoseRunner.tick` tests `humanoid.Health <= 0`, which a NaN Health passes, so a dead
+body kept the turn torque, FOV and pose;
+(4) `MovePoseRunner.tick` keeps the rigid `HG_Turn` `AlignOrientation` on a seated or
+PlatformStand (ragdolled) body and keeps the sprint FOV, instead of pausing and restoring
+the camera base 70;
+(5) `MovePoseRunner.attach` accepts a dead or NaN-health Humanoid and binds the turn objects;
+(6) `MovePoseRunner.tick` reads the local player's `HG_Sprint` for every character runner, so
+a remote body starts the local player's sprint beat;
+(7) the gait, axis, phase, air-tuck and proof helpers in `MovePose` turn NaN arguments into
+NaN stride, NaN foot offsets, NaN hip pitch, NaN C0 direction and NaN attributes;
+(8) `MoveStride.frame` misses NaN health, seated or PlatformStand (ragdolled) bodies and
+NaN root position, dt or look vectors; `stanceAllows` does not stand aside for a vault
+(`HG_Vault`) driven by a CFrame write, so the gait plants the legs during the 0.45 s vault;
+(9) `PlayerMoves.stepSprint` runs on a dead or NaN-health Humanoid and keeps writing
+WalkSpeed and draining stamina;
+(10) `PlayerMoves.CharacterRemoving` clears parkour but not `requested`, `active`,
+`burstLeft`, `HG_Sprint` or `HG_SprintBurst`: a respawn kept 26 for up to 0.6 s with Shift
+held and the player `HG_Sprint` stayed true after a death while sprinting, breaking the
+`MoveFeel`, `MovePoseRunner` and `SprintWind` contract;
+(11) `SprintWind.evaluate` clears the host on a stale owner without `publish()`, so
+`HG_SprintWindParts`/`Active` stayed stale, and a dead or ragdolled body kept the wind and
+Gale emitters running until the character was removed;
+(12) `MoveFeel`, `StancePoseRunner` and `FootDust` miss NaN health and seated/PlatformStand
+bodies (`FootDust` also accepts NaN dt and leaves the gait phase stale on death).
+
+No gait swing/planted value, no stride row, no sprint lean (`3` walk / `8` sprint), no
+`BACKWARD_DOT` (`-0.2`), no `BURST_SPEED` and no `8231eeb9` gait fix value changed. No
+`Right Shoulder.Transform` write exists in any movement file. No Studio Play ran here.
+
+## Closed numbers used in pass 16
+
+| item | value | source |
+| --- | --- | --- |
+| walk speed | **18** locked | `docs/BASELINE-MOVEMENT.md`, `MovePose.WALK_SPEED` |
+| sprint speed | **26** locked, must hold **8 s** | `docs/BASELINE-MOVEMENT.md` |
+| clip stride per cycle | walk **4.08**, sprint **5.02** | `MovePose.STRIDE` |
+| gait rows | reach **2.0**, stance **0.5**, lift **55** | `MovePose.GAIT` |
+| direction kept rows | forward 1.00, forward diagonals 0.95, strafes 0.85, back diagonals 0.80, back 0.75 | `MovePose.ANGLES` |
+| sprint lean | **3** walk / **8** sprint (owner call open) | `MovePose.LEAN` |
+| backward gate | `BACKWARD_DOT = -0.2` (owner call open) | `PlayerMoves.luau` |
+| gait fix | `8231eeb9` values untouched; `BURST_SPEED = SPRINT_SPEED` | `PlayerMoves.luau` |
+| FOV | **70 -> 78** over **0.4 s**, kick **4** / **0.25 s**; local only; restore base **70** on pause and detach | `MovePose.FOV`, `MovePoseRunner.easeFov` |
+| heading ease / yaw ease | heading **0.12 s**, row yaw **0.18 s**, body turn **360** deg/s | `MovePoseRunner.turn`, `MovePose.EASE.turn` |
+| R6 rig | `R6` only, `Left Hip`/`Right Hip` + `Right Shoulder` `C0` only, never `Right Shoulder.Transform` | `MoveStride.luau`, `PickaxeSwing.luau` |
+| runner layout | **735** lines, pinned lines **193/194** and **535/536**, guarded `MovePose` lines `[35,115,143,149,193,196]` | pass 1 to 14 tests |
+
+## Round log
+
+### Round 01 - Tree, rebase, locked baseline, priors and counts
+**Roasted:** started from `origin/main` `752509b7` (map pass 14) with movement pass 14
+`c322c266`; the local clone was the placeholder repo, so `ArslanTheGreat/mini-me` was cloned
+onto `main` first. Priors `docs/MOVEMENT-AUDIT-PASS1.md` to `PASS14.md` exist and pass 14
+keeps 20 round headings. `python3 scripts/baseline.py verify` prints `BASELINE OK`. Runner
+is 735 lines; pinned runner lines 193/194 and 535/536 and guarded `MovePose` lines
+`[35,115,143,149,193,196]` are in place. Pass 16 is TEST ONLY; no Studio Play frame was
+captured here. The first draft of the pass 16 guard test failed before this report
+existed.
+**Fixed:** none (setup and report scaffold).
+**Verified:** TEST ONLY. Baseline OK; prior reports intact; `test_movement_pass16.py`
+round 01 fails first without the report and passes with it.
+**New problems:** none from the tree; fresh faults are audited in rounds 02 to 18.
