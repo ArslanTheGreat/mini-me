@@ -129,3 +129,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** after cleaning control characters from zoneName, replace a name with no visible text by ?; the short string guard, Where line layout and veil opacity stay the same.
 - **Test:** `scripts/test/test_card_pass9_round18.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 3-line zoneName placeholder guard present after control clean and before the Where line. TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - reveal chip whitespace id fallback
+
+- **Fault / gap:** a girlId that was a whitespace-only string or a girl with no name left the reveal chip reading New card with blank text, because the pass 8 chip guard ran only when the girl row existed.
+- **Fix:** after the pinned pass 8 chip guard, when chipName still has no visible text build a safe id value, use ? when it is also blank, and rewrite the chip label; chip width clamp and visible flag kept.
+- **Test:** `scripts/test/test_card_pass9_round19.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 8-line chipId fallback present after pass 8 chip guard and before chipViewW. TEST ONLY, 0 Studio Play frames.
