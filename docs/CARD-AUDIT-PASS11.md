@@ -24,3 +24,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a 1 px dark Mount base line at the bottom inside each Card mount sleeve
 - **Test:** `scripts/test/test_card_pass11_round03.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
 - **Proof:** GirlCardsClient adds a Mount base line inside the Card mount before the lead rim check. TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - mount top highlight
+
+- **Fault / gap:** the binder card mount had no top edge highlight, so the sleeve lip did not read under the card
+- **Fix:** add a 1 px neutral stone Mount top line inside each Card mount sleeve
+- **Test:** `scripts/test/test_card_pass11_round04.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient adds a Mount top highlight inside the Card mount before the lead rim check. TEST ONLY, 0 Studio Play frames.
