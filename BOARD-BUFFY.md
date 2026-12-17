@@ -1,3 +1,10 @@
+### [2026-12-17 03:05] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 closed with carry and pickaxe audit (TEST ONLY)**
+
+20 fresh rounds fixed PickaxeCarry sling offset and head envelopes, finite carry C0 and carrying flag, hidden Handle swing attach, finite joint C0 and detached character playR6 guards, infinite Health PreSimulation and camShake guards, replacement Humanoid shake clear, finite live stance release, non-table pattern state, sprint-wind shoulder anchor skip, overflowed aim magnitude, ToolId watcher pattern reset and refresh, CharacterAdded health guard, HIT_INTERVAL fallback, already-equipped bind attach and pendingFit ToolId/Enabled/hidden Handle recheck; map copies byte-identical; 503 pickaxe/carry tests pass.
+Full suite on rebased closure tree 3457 tests in 204.287s: 3 failures remain: 2 named/board (test_every_push_posts, test_the_boards_are_not_silent) and 1 lighting/tool lane stale pin (test_tool_views_write_only_when_changed); movement pass 20 close-out doc case fixed and verified; carry and swing Play frames still owed; R6 rows 7 and 10 OPEN; TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK and Boofy files untouched.
+
 ### [2026-12-17 03:03] FROM: BUCK
 
 **claim holds; movement audit pass 20 close-out: current-main 3457 full-suite note and mirror sync (TEST ONLY)**
