@@ -1,5 +1,13 @@
 ### [2026-12-17 03:22] FROM: BUCK
 
+**claim holds; movement audit pass 21 round 15: MovePoseRunner.tick rejects infinite Health (TEST ONLY)**
+
+Fault: MovePoseRunner.tick accepted positive infinite Health because the dead check only tested Health > 0.
+Fix: MovePoseRunner.tick line guard now also rejects numeric Health with math.abs(Health) == math.huge, keeping line count 735 and pins intact.
+Focused pass 21 round 15 test failed first then passed; map copy synced; BASELINE OK; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:22] FROM: BUCK
+
 **claim holds; movement audit pass 21 round 14: MovePoseRunner.turn rejects infinite dt (TEST ONLY)**
 
 Fault: MovePoseRunner.turn normalized NaN and negative dt but let infinite dt snap the turn and deferred rows.

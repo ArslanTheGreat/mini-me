@@ -359,3 +359,26 @@ class MovementPass21Test(unittest.TestCase):
         self.assertAlmostEqual(1 / 60, safe_dt(1 / 60))
         self.same_map_copy("client/MovePoseRunner.luau")
         self.baseline_ok()
+
+    def test_round15_moveposerunner_tick_infinite_health(self) -> None:
+        raw = (SRC / "client" / "MovePoseRunner.luau").read_text(encoding="utf-8")
+        lines = raw.splitlines()
+        self.assertEqual(735, len(lines))
+        self.assertEqual("MovePoseRunner.turn(runner, moveX, moveZ, dt)", lines[534].strip())
+        self.assertEqual("MovePoseRunner.walkReverse(runner)", lines[535].strip())
+        r = code(SRC / "client" / "MovePoseRunner.luau")
+        tick = self.section(r, "function MovePoseRunner.tick(runner, dt: number)", "function MovePoseRunner.clearTracks")
+        base = 'if not humanoid or not humanoid.Parent or not root or not root.Parent or not (type(humanoid.Health) == "number" and humanoid.Health > 0)'
+        self.assertIn(base, tick)
+        full = base + ' or (type(humanoid.Health) == "number" and math.abs(humanoid.Health) == math.huge) then'
+        self.assertIn(full, tick)
+        def alive(health):
+            if not isinstance(health, (int, float)) or health != health or health <= 0 or abs(health) == math.inf:
+                return False
+            return True
+        self.assertFalse(alive(math.inf))
+        self.assertFalse(alive(float("nan")))
+        self.assertFalse(alive(0))
+        self.assertTrue(alive(50))
+        self.same_map_copy("client/MovePoseRunner.luau")
+        self.baseline_ok()

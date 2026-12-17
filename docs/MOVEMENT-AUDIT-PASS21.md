@@ -103,3 +103,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 14 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** walk, strafe, backpedal and turn with a probe dt of inf; heading and lean hold their previous values without a one-frame snap and no NaN attribute appears.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 15 - MovePoseRunner tick infinite Health guard (fix)
+**Roasted:** MovePoseRunner.tick rejected non-positive and NaN Health but accepted positive infinite Health, so a body with infinite Health kept driving stride and pose writes instead of stopping and clearing the tracks.
+**Fixed:** The tick guard now also rejects a numeric Health with infinite magnitude in the same line condition; MovePoseRunner stays 735 lines and the pinned lines 193/194 and 535/536 are unchanged.
+**Verified:** TEST ONLY. Round 15 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** walk, jump or idle then force Health to inf via probe; pose and stride writes stop, tracks clear and no NaN or infinite pose attribute appears.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
