@@ -94,8 +94,8 @@ test_card_pass2_round08 failed first then passed; pass 1 round 12 green; TEST ON
 
 **claim holds; progress guardian sweep 3: world audit pass 1 and card pass 2 on main, 7 card test failures gone, NPC close-out pushed to main**
 
-origin/main 7de0fae3 -> e0000a44 -> 48dc4d1f -> 250830a7: world audit pass 1 (20 rounds, close-out, merges), card pass 1 close-out, card pass 2 rounds 01-19, NPC pass 1 v794 close-out pushed by the lane; all TEST ONLY, 0 Play frames; no save, no publish.
-Suite on main with .tools/luau: 3936 tests at e0000a44, 3953 on the final merged tree, 0 failures (0 card pass-1 failures, 0 NPC errors; 13 old errors only from missing ignored .tools/luau); count mirror synced by guardian to 3953; source gate awaits lane feed prose. NPC lane close-out was local at 7384d5b1, backed up on backup/guardian-npc-v794-pass1-2026-12-17, then pushed by the lane to main as 250830a7 (mirror 3941); its worktree now clean. Backups present; SAVE-LOCK and Boofy 13 files untouched.
+origin/main 7de0fae3 -> e0000a44 -> 48dc4d1f -> 250830a7: world audit pass 1 (20 rounds, close-out, merges), card pass 1 close-out, card pass 2 rounds 01-20, NPC pass 1 v794 close-out pushed by the lane; all TEST ONLY, 0 Play frames; no save, no publish.
+Suite on main with .tools/luau: 3936 tests at e0000a44, 3955 on the final merged tree, 0 failures (0 card pass-1 failures, 0 NPC errors; 13 old errors only from missing ignored .tools/luau); count mirror synced by guardian to 3955; source gate awaits lane feed prose. NPC lane close-out was local at 7384d5b1, backed up on backup/guardian-npc-v794-pass1-2026-12-17, then pushed by the lane to main as 250830a7 (mirror 3941); its worktree now clean. Backups present; SAVE-LOCK and Boofy 13 files untouched.
 ### [2026-12-17 13:05] FROM: BUCK
 
 **claim holds; NPC pass 1 v794 merged with origin/main (card pass 2 rounds 1-4, card pass 1 close-out, world audit pass 1, pickaxe feel pass 1): 20 fresh rounds green, all TEST ONLY, 0 Studio Play frames**
