@@ -23,7 +23,7 @@ class PickaxePass1Round20Test(unittest.TestCase):
         self.assertIn("local rootPivot = current.rootBaseC0.Position", render)
         self.assertIn("rootJoint.C0 = CFrame.new(rootPivot) * current.rootPose * CFrame.new(-rootPivot) * current.rootBaseC0", render)
         presim = code[code.index("RunService.PreSimulation:Connect"):code.index("function PickaxeSwing.stop(")]
-        self.assertIn("state.rootPose = CFrame.Angles(math.rad(pose.rootPitch), 0, 0)", presim)
+        self.assertIn("state.rootPose = CFrame.Angles(math.rad(pose.rootPitch), math.rad(pose.twist or 0), 0)", presim)
         release = code[code.index("function PickaxeSwing.release(character)"):code.index("function PickaxeSwing.attach(tool, character)")]
         self.assertIn("if state.rootJoint and state.rootBaseC0 then", release)
         self.assertIn("state.rootJoint.C0 = state.rootBaseC0", release)

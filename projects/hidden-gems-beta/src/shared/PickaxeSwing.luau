@@ -139,6 +139,9 @@ function PickaxeSwing.release(character)
 		character:SetAttribute("HG_SwingPitch", nil)
 		character:SetAttribute("HG_SwingRoll", nil)
 		character:SetAttribute("HG_SwingRootPitch", nil)
+		character:SetAttribute("HG_SwingRootTwist", nil)
+		character:SetAttribute("HG_SwingElbow", nil)
+		character:SetAttribute("HG_SwingWrist", nil)
 		if state then
 			local hum = character:FindFirstChildOfClass("Humanoid")
 			if hum then
@@ -229,7 +232,9 @@ end
 -- PASS 290: THE CLIP ROUTE IS DROPPED. The uploaded asset 74454413073147 loads with 0 keyframes, so a track has
 -- a length and no poses. The arm is driven from `PickaxeClip`'s keys on the joints R6 has: `Right Shoulder` takes
 -- the clip's shoulder pitch and roll, and `RootJoint` takes the waist as a pitch capped at 8 degrees. PASS 330:
--- the shoulder pitch is the clip's own +60 / -30 / -30 (no elbow fold added), matching clip 8860.
+-- the shoulder pitch is the clip's own +60 / -30 / -30 (no elbow fold added), matching clip 8860. PASS 332:
+-- `RootJoint` also takes the clip's torso twist as yaw, and the clip's elbow and wrist are published from the
+-- R6 sample for the Play read-back (stock R6 has no elbow or wrist joint).
 -- PASS 330: WHY THE ARM WAS INVISIBLE IN PLAY. The swing wrote `Right Shoulder.Transform`, and the R6
 -- Animator overwrote it before the screen drew. The writer now drives `Right Shoulder.C0` in the render step
 -- after the Animator and after `MoveFeel` (Character + 1): the rest C0 captured at swing start is the base,
@@ -373,11 +378,14 @@ RunService.PreSimulation:Connect(function(dt)
 		end
 		local pose = PickaxeClip.sampleStrikeR6(state.swingStage or 1, state.elapsed)
 		state.visiblePose = CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))
-		state.rootPose = CFrame.Angles(math.rad(pose.rootPitch), 0, 0)
+		state.rootPose = CFrame.Angles(math.rad(pose.rootPitch), math.rad(pose.twist or 0), 0)
 		character:SetAttribute("HG_SwingFrameNow", pose.frame)
 		character:SetAttribute("HG_SwingPitch", pose.pitch)
 		character:SetAttribute("HG_SwingRoll", pose.roll)
 		character:SetAttribute("HG_SwingRootPitch", pose.rootPitch)
+		character:SetAttribute("HG_SwingRootTwist", pose.twist or 0)
+		character:SetAttribute("HG_SwingElbow", pose.elbow or 0)
+		character:SetAttribute("HG_SwingWrist", pose.wrist or 0)
 		if state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) and not state.fired then
 			fireImpact(character, state)
 			state.measureContact = true

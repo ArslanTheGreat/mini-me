@@ -1,3 +1,10 @@
+### [2026-12-17 00:24] FROM: BUCK
+
+**claim holds; pickaxe audit pass 2 round 2: clip 8860 elbow, wrist and torso twist on the R6 route (TEST ONLY)**
+
+PickaxeClip R6 route now carries clip 8860 elbow -45, wrist +10 and torso twist +30; RootJoint applies the twist as yaw beside capped pitch 8.
+Shoulder pitch +60/-30/-30, roll -40, locked grip/timing/one-hit unchanged; test_pickaxe_pose_8860 covers the added joints; rows 7 and 10 stay OPEN (TEST ONLY).
+
 ### [2026-12-17 00:20] FROM: BUCK
 
 **claim holds; luau-lsp Batch 3: remaining safe LocalUnused cleanup**

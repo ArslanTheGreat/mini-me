@@ -5,10 +5,12 @@ when a `luau` binary is present it also executes the real module and reads the s
 The Studio Play proof on commit 321abb99 measured shoulder C0 pitch 0 / +15 / -75 / -95 / 0
 because the R6 sampler added the elbow fold to the shoulder pitch and stage 1 contact had
 roll 0. Clip 8860 and `plans/CLIP-SPEC-v2.md` section 4 want +60 windup / -30 contact / -30
-follow-through, roll -40 at contact. The clip-table row 7 target (pick head +0.64 studs above
-the sole and +2.87 studs ahead of the hip line) is recorded in `captures/pickaxe-clip-8860/
-proof.json` and the spec; the stock R6 reach is not computed here and still needs the real
-Studio Play re-read.
+follow-through, roll -40 at contact. Pass 332 also carries the clip's elbow -45, wrist +10
+and torso twist +30 at row 7 in the R6 route sample, and the swing puts the twist on
+`RootJoint` as yaw; stock R6 has no elbow or wrist joint, so those two are read-back values.
+The clip-table row 7 target (pick head +0.64 studs above the sole and +2.87 studs ahead of
+the hip line) is recorded in `captures/pickaxe-clip-8860/proof.json` and the spec; the stock
+R6 reach is not computed here and still needs the real Studio Play re-read.
 """
 
 from __future__ import annotations
@@ -60,24 +62,36 @@ def stage1_keys(seed: str) -> dict[int, dict[str, float]]:
     return rows
 
 
-def sample_r6(keys: dict[int, dict[str, float]], frame: float, root_cap: float = 8.0) -> dict[str, float]:
+def wrist_keys(seed: str) -> dict[int, float]:
+    block = seed[seed.index("PickaxeClip.WRIST_DEG = {"):]
+    block = block[:block.index("\n}")]
+    return {int(frame): float(value) for frame, value in
+            re.findall(r"\[(\d+)\] = (-?\d+)", block)}
+
+
+def sample_r6(keys: dict[int, dict[str, float]], frame: float, root_cap: float = 8.0,
+              wrists: dict[int, float] | None = None) -> dict[str, float]:
     rows = sorted(keys.items())
-    def row(k: dict[str, float]) -> dict[str, float]:
+    wrists = wrists or {}
+    def row(f: float, k: dict[str, float]) -> dict[str, float]:
         return {
             "pitch": k["RightShoulder"],
             "roll": k["RightShoulderRoll"],
             "rootPitch": max(-root_cap, min(root_cap, k["Waist"])),
+            "twist": k["Waist"],
+            "elbow": k["RightElbow"],
+            "wrist": wrists.get(int(f), 0.0),
         }
     if frame <= rows[0][0]:
-        return row(rows[0][1])
+        return row(rows[0][0], rows[0][1])
     if frame >= rows[-1][0]:
-        return row(rows[-1][1])
+        return row(rows[-1][0], rows[-1][1])
     for (fa, a), (fb, b) in zip(rows, rows[1:]):
         if fa <= frame <= fb:
             span = fb - fa
             k = (frame - fa) / span if span > 0 else 1.0
             k = k * k * (3.0 - 2.0 * k)
-            ra, rb = row(a), row(b)
+            ra, rb = row(fa, a), row(fb, b)
             return {name: ra[name] + (rb[name] - ra[name]) * k for name in ra}
     raise AssertionError("frame outside keys")
 
@@ -105,16 +119,19 @@ class PickaxePose8860Test(unittest.TestCase):
         self.raw = CLIP.read_text(encoding="utf-8")
         self.code = code_only(self.raw)
         self.keys = stage1_keys(self.raw)
+        self.wrists = wrist_keys(self.raw)
         self.spec = SPEC.read_text(encoding="utf-8")
 
     def test_stage1_keys_are_the_clip_8860_rows_4_7_12(self) -> None:
         self.assertEqual({0, 4, 7, 12, 20}, set(self.keys))
+        self.assertEqual({0, 4, 7, 12, 20}, set(self.wrists))
         for frame in (0, 20):
             key = self.keys[frame]
             self.assertEqual((0.0, 0.0, 0.0, 0.0),
                              (key["RightShoulder"], key["RightShoulderRoll"],
                               key["RightElbow"], key["Waist"]),
                              "frame %d must stay the neutral rest key" % frame)
+            self.assertAlmostEqual(0.0, self.wrists[frame], places=6)
         for frame in (4, 7, 12):
             spec = spec_swing_row(self.spec, frame)
             key = self.keys[frame]
@@ -122,7 +139,48 @@ class PickaxePose8860Test(unittest.TestCase):
                                    msg="frame %d shoulder pitch must match clip 8860 row %d" % (frame, frame))
             self.assertAlmostEqual(spec["shoulder roll"], key["RightShoulderRoll"], places=6)
             self.assertAlmostEqual(spec["elbow"], key["RightElbow"], places=6)
+            self.assertAlmostEqual(spec["wrist"], self.wrists[frame], places=6,
+                                   msg="frame %d wrist must match clip 8860 row %d" % (frame, frame))
             self.assertAlmostEqual(spec["torso twist"], key["Waist"], places=6)
+
+    def test_r6_route_carries_elbow_wrist_and_torso_twist(self) -> None:
+        # Clip 8860 row 4 / 7 / 12 elbow -45 / -45 / -65, wrist -15 / +10 / +16, twist 0 / +30 / +30.
+        windup = sample_r6(self.keys, 4, wrists=self.wrists)
+        contact = sample_r6(self.keys, 7, wrists=self.wrists)
+        follow = sample_r6(self.keys, 12, wrists=self.wrists)
+        self.assertEqual((-45.0, -45.0, -65.0),
+                         (windup["elbow"], contact["elbow"], follow["elbow"]))
+        self.assertEqual((-15.0, 10.0, 16.0),
+                         (windup["wrist"], contact["wrist"], follow["wrist"]))
+        self.assertEqual((0.0, 30.0, 30.0),
+                         (windup["twist"], contact["twist"], follow["twist"]))
+        # Smoothstep keeps them on the same clock as the shoulder: halfway between rows 4 and 7.
+        mid = sample_r6(self.keys, 5.5, wrists=self.wrists)
+        self.assertAlmostEqual(-45.0, mid["elbow"], places=6)
+        self.assertAlmostEqual(-2.5, mid["wrist"], places=6)
+        self.assertAlmostEqual(15.0, mid["twist"], places=6)
+        # Shoulder pitch / roll and the capped root pitch are unchanged.
+        self.assertEqual((60.0, -30.0, -30.0, 8.0),
+                         (windup["pitch"], contact["pitch"], follow["pitch"], contact["rootPitch"]))
+
+        # The real Lua sampler and the R6 swing writer must carry the same three fields.
+        for line in (
+            "PickaxeClip.WRIST_DEG = {",
+            "local function wristOf(key)",
+            "return PickaxeClip.WRIST_DEG[key.frame] or 0",
+            "wrist = wristOf(k)",
+            "twist = k.Waist or 0",
+            "elbow = k.RightElbow or 0",
+            "twist = ra.twist + (rb.twist - ra.twist) * k",
+            "elbow = ra.elbow + (rb.elbow - ra.elbow) * k",
+            "wrist = ra.wrist + (rb.wrist - ra.wrist) * k",
+        ):
+            self.assertIn(line, self.code)
+        swing = code_only(SWING.read_text(encoding="utf-8"))
+        self.assertIn("state.rootPose = CFrame.Angles(math.rad(pose.rootPitch), math.rad(pose.twist or 0), 0)", swing)
+        self.assertIn('character:SetAttribute("HG_SwingRootTwist", pose.twist or 0)', swing)
+        self.assertIn('character:SetAttribute("HG_SwingElbow", pose.elbow or 0)', swing)
+        self.assertIn('character:SetAttribute("HG_SwingWrist", pose.wrist or 0)', swing)
 
     def test_r6_shoulder_pitch_is_the_clip_pitch_not_shoulder_plus_elbow(self) -> None:
         formula = re.search(r"pitch\s*=\s*math\.clamp\(([^\n]+?),\s*-PickaxeClip\.PITCH_CAP_DEG", self.code)
@@ -182,6 +240,19 @@ for _, row in ipairs(want) do
 end
 local base = PickaxeClip.sampleR6(7 / PickaxeClip.FPS)
 assert(near(base.pitch, -30) and near(base.roll, -40), "base clip frame 7")
+local added = {
+	{ 4, -45, -15, 0 },
+	{ 7, -45, 10, 30 },
+	{ 12, -65, 16, 30 },
+}
+for _, row in ipairs(added) do
+	local frame, elbow, wrist, twist = row[1], row[2], row[3], row[4]
+	local s = PickaxeClip.sampleStrikeR6(1, frame / PickaxeClip.FPS)
+	assert(near(s.elbow, elbow), "stage 1 elbow frame " .. frame .. " got " .. tostring(s.elbow))
+	assert(near(s.wrist, wrist), "stage 1 wrist frame " .. frame .. " got " .. tostring(s.wrist))
+	assert(near(s.twist, twist), "stage 1 twist frame " .. frame .. " got " .. tostring(s.twist))
+	assert(near(s.rootPitch, math.clamp(twist, -8, 8)), "stage 1 rootPitch frame " .. frame)
+end
 for frame = 0, 20 do
 	local s = PickaxeClip.sampleStrikeR6(1, frame / PickaxeClip.FPS)
 	assert(s.pitch <= 60 + 1e-6 and s.pitch >= -30 - 1e-6, "overhead band frame " .. frame)

@@ -239,3 +239,33 @@ execution branch of the new test skips here (the existing Luau specs skip for th
    re-capture lands.
 2. **Open, environment:** no `luau` binary in this workspace, so the real-module execution
    check in `test_pickaxe_pose_8860.py` skips here; the source checks still run.
+
+## Pass 332: pickaxe audit pass 2, round 2 - clip 8860 elbow, wrist and torso twist (TEST ONLY)
+
+Repo-side pass on the pass 331 gap. No Studio Play ran in this chat, so rows 7 and 10 of
+`docs/R6-ACCEPTANCE.md` stay OPEN with `TEST ONLY`.
+
+**Clip data checked.** `docs/CLIP-POSES.md` says the clip tool claims no joint angles; the
+recorded clip data is `plans/CLIP-SPEC-v2.md` section 4, whose rows 4 / 7 / 12 carry shoulder
++60 / -30 / -30, roll 0 / -40 / 0, elbow -45 / -45 / -65, wrist -15 / +10 / +16 and torso
+twist 0 / +30 / +30 (0 at rows 0 and 20). Row 7 therefore supports elbow **-45**, wrist
+**+10** and torso twist **+30**; those are the values named in pass 331. `PickaxeClip.KEYS`
+already carried elbow and twist; the wrist column was missing from the code and is now
+`PickaxeClip.WRIST_DEG` with the same five frames.
+
+**Fixed (repo code and tests).** `PickaxeClip.sampleR6Keys` now samples `twist` (the clip's
+`Waist`, uncapped) and `wrist` beside the existing `elbow`, interpolating all three with the
+same smoothstep; the shoulder pitch +60 / -30 / -30, roll 0 / -40 / 0 and the capped root
+pitch 8 are unchanged. `PickaxeSwing` puts the torso twist on `RootJoint` as yaw beside the
+capped pitch (`state.rootPose = CFrame.Angles(math.rad(pose.rootPitch), math.rad(pose.twist or 0), 0)`)
+and publishes `HG_SwingRootTwist`, `HG_SwingElbow` and `HG_SwingWrist` for the next Play
+read-back, clearing all three on release. The locked grip (0 out / 45 forward), timing (20
+frames at 30 fps, contact frame 7) and one hit per click are unchanged.
+
+**Still open.** Stock R6 has no elbow or wrist joint: the elbow -45 and wrist +10 are in the
+R6 sample and the proof attributes, but they cannot bend a separate joint without changing
+the shoulder pitch or the locked grip, so they do not move the R6 `Right Arm`. The contact
+pick head position (+0.64 above sole, +2.87 ahead of hip) and the seam distance still need
+the real Studio Play re-read. Rows 7 and 10 stay OPEN. No `luau` binary is installed here, so
+the Luau execution branch of `test_pickaxe_pose_8860.py` skips; the Python mirror and source
+checks run.

@@ -32,6 +32,13 @@
 --   contact. The R6 shoulder now takes `RightShoulder` as its pitch directly: the old sampler added the
 --   elbow fold, so the same clip keys read +15 / -75 / -95 on the shoulder C0. The elbow stays in the
 --   keys because the Blender table and the clip spec carry it; R6 has no elbow joint.
+--
+-- CLIP 8860 ELBOW, WRIST AND TORSO TWIST (pass 332)
+--   `plans/CLIP-SPEC-v2.md` section 4 rows 4 / 7 / 12 carry elbow -45 / -45 / -65, wrist -15 / +10 / +16
+--   and torso twist 0 / +30 / +30 (0 at rows 0 and 20). The R6 route keeps the shoulder pitch +60 / -30 / -30
+--   and roll 0 / -40 / 0 untouched, carries the clip's elbow, wrist and twist in the same sample, and puts
+--   the torso twist on `RootJoint` as yaw beside the capped pitch. Stock R6 has no elbow or wrist joint, so
+--   those two ride in the sample and the proof attributes only; they do not bend a joint.
 
 local PickaxeClip = {}
 
@@ -76,6 +83,17 @@ PickaxeClip.KEYS = {
 	{ frame = 7, RightShoulder = -30, RightShoulderRoll = -40, RightElbow = -45, Waist = 30 },
 	{ frame = 12, RightShoulder = -30, RightShoulderRoll = 0, RightElbow = -65, Waist = 30 },
 	{ frame = 20, RightShoulder = 0, RightShoulderRoll = 0, RightElbow = 0, Waist = 0 },
+}
+
+-- PASS 332: the clip 8860 wrist column (`plans/CLIP-SPEC-v2.md` section 4: row 4 -15, row 7 +10, row 12 +16,
+-- rows 0 and 20 0). The live KEYS rows stay four-field so the clip-spec pins stay exact; the R6 route reads
+-- the wrist here and smoothsteps it with the other fields.
+PickaxeClip.WRIST_DEG = {
+	[0] = 0,
+	[4] = -15,
+	[7] = 10,
+	[12] = 16,
+	[20] = 0,
 }
 
 -- ONE HIT PER CLICK: THE THREE-SWING PATTERN.
@@ -168,10 +186,11 @@ PickaxeClip.STRIKES = {
 	},
 }
 
--- PASS 290: THE R6 ROUTE. R6 has no elbow and no waist joint. Its joints are `RootJoint`, `Neck`,
+-- PASS 290: THE R6 ROUTE. R6 has no elbow, wrist or waist joint. Its joints are `RootJoint`, `Neck`,
 -- `Left Shoulder`, `Right Shoulder`, `Left Hip`, `Right Hip`. The shoulder C0 takes the clip's shoulder
--- pitch (+60 chamber, -30 contact, -30 follow) and roll, and the waist goes on `RootJoint` as a small
--- pitch, capped at 8 degrees so the body does not duck.
+-- pitch (+60 chamber, -30 contact, -30 follow) and roll, `RootJoint` takes the waist as a small pitch
+-- capped at 8 degrees so the body does not duck, and PASS 332 adds the clip's torso twist on `RootJoint`
+-- as yaw plus the clip's elbow and wrist in the R6 sample.
 PickaxeClip.ROOT_CAP_DEG = 8
 -- PASS 292: the shoulder is capped at 95 degrees. The old frame-12 key asked for -120, which the rig cannot
 -- trace: the blade came back up and the return swung past the contact. PASS 330: the R6 shoulder pitch is the
@@ -180,10 +199,16 @@ PickaxeClip.PITCH_CAP_DEG = 95
 PickaxeClip.R6_SHOULDER = "Right Shoulder"
 PickaxeClip.R6_ROOT = "RootJoint"
 
--- The R6 pose at a moment of the clip: one pitch and one roll for the shoulder, one pitch for the root.
+-- The R6 pose at a moment of the clip: one pitch and one roll for the shoulder, one pitch and one twist
+-- for the root, and the clip's elbow, wrist and torso twist carried in the same sample.
 -- `pitch` is the clip's shoulder pitch itself, clamped to the cap; the elbow fold is not added on R6, because
 -- the Studio Play proof read that sum as +15 / -75 / -95 on the shoulder C0 where clip 8860 wants +60 / -30 / -30.
--- `shoulder` and `elbow` stay in the row so the table and log still show the clip values.
+-- PASS 332: `twist` is the clip's torso twist (`Waist`), applied on `RootJoint` as yaw beside the capped
+-- pitch; `wrist` comes from `WRIST_DEG`. `elbow`, `wrist` and `twist` follow the clip in the sample.
+local function wristOf(key)
+	return PickaxeClip.WRIST_DEG[key.frame] or 0
+end
+
 local function sampleR6Keys(keys, time: number)
 	local t = math.clamp(time, 0, PickaxeClip.LENGTH)
 	local frame = t * PickaxeClip.FPS
@@ -192,8 +217,10 @@ local function sampleR6Keys(keys, time: number)
 			pitch = math.clamp(k.RightShoulder or 0, -PickaxeClip.PITCH_CAP_DEG, PickaxeClip.PITCH_CAP_DEG),
 			roll = k.RightShoulderRoll or 0,
 			rootPitch = math.clamp(k.Waist or 0, -PickaxeClip.ROOT_CAP_DEG, PickaxeClip.ROOT_CAP_DEG),
+			twist = k.Waist or 0,
 			shoulder = k.RightShoulder or 0,
 			elbow = k.RightElbow or 0,
+			wrist = wristOf(k),
 			waist = k.Waist or 0,
 		}
 	end
@@ -217,8 +244,10 @@ local function sampleR6Keys(keys, time: number)
 					pitch = ra.pitch + (rb.pitch - ra.pitch) * k,
 					roll = ra.roll + (rb.roll - ra.roll) * k,
 					rootPitch = ra.rootPitch + (rb.rootPitch - ra.rootPitch) * k,
+					twist = ra.twist + (rb.twist - ra.twist) * k,
 					shoulder = ra.shoulder + (rb.shoulder - ra.shoulder) * k,
 					elbow = ra.elbow + (rb.elbow - ra.elbow) * k,
+					wrist = ra.wrist + (rb.wrist - ra.wrist) * k,
 					waist = ra.waist + (rb.waist - ra.waist) * k,
 				}
 				break
