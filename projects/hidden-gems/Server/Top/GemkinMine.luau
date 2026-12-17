@@ -64,7 +64,9 @@ function GemkinMine.stats(p, id)
 	end
 	local level, step = GemkinMine.levelOf(p, id)
 	local mult = GemkinMine.levelMultiplier(level)
-	local s = mining.stats
+	-- Pass 17 walk-around: BETA's Roster keeps Power/Speed/Luck/Endurance flat on the mining row, the
+	-- map's Roster nests them under `stats`. Read both shapes so an ore node swing never errors in BETA.
+	local s = mining.stats or mining
 	return {
 		id = id,
 		name = row.name,
@@ -216,7 +218,7 @@ function GemkinMine.swingCycle(p, id)
 	-- in Power, so a level 100 Mica cuts 2.50x and not 3.66x.
 	local refs = G.tierReference or {}
 	local ref = refs[mining.tier] or refs[1] or 20
-	local cycle = (G.cycleSeconds or 0.58) / (1 + (G.speedWeight or 0.5) * mining.stats.Speed / ref)
+	local cycle = (G.cycleSeconds or 0.58) / (1 + (G.speedWeight or 0.5) * (mining.stats or mining).Speed / ref)
 	-- PASS 186: never slower than the fixed 0.40 s beat the game had before, so no girl is worse off: the
 	-- cycle is capped at the old beat, never stretched past it.
 	return math.min(Config.hitInterval or 0.4, cycle)

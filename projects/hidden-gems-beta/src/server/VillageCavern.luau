@@ -834,7 +834,11 @@ local function surfaceSeams(holder: Instance, nodes: Instance, MiningService: an
 end
 
 -- Our own timber bridge from the street over the rim to the mouth. Nothing of the Wellmouth is moved.
-local function walkway(parent: Instance, x: number, zA: number, zB: number, y: number, width: number)
+-- Pass 17 walk-around: the trail from town meets the west side of this walkway at z 863..871, but the
+-- west rail ran the full length, so a player walking the trail straight to the mine mouth hit the rail
+-- and stalled in the pocket between the rail and the portal post at (4354, 3.2, 869.7). The west rail
+-- now leaves an opening where the trail arrives; the east rail stays full.
+local function walkway(parent: Instance, x: number, zA: number, zB: number, y: number, width: number, westGap: { number }?)
 	local run = zB - zA
 	local zc = (zA + zB) / 2
 	part(parent, "Walkway deck", Vector3.new(width, 0.6, run), CFrame.new(x, y - 0.3, zc), PLANK, Enum.Material.WoodPlanks)
@@ -843,10 +847,26 @@ local function walkway(parent: Instance, x: number, zA: number, zB: number, y: n
 		part(parent, "Walkway plank", Vector3.new(width, 0.18, 2.7), CFrame.new(x, y + 0.05, z), PLANK, Enum.Material.WoodPlanks)
 	end
 	for _, side in ipairs({ -1, 1 }) do
-		part(parent, "Walkway rail", Vector3.new(0.4, 0.4, run), CFrame.new(x + side * (width / 2 - 0.3), y + 3.6, zc), WOOD, Enum.Material.Wood)
+		local railX = x + side * (width / 2 - 0.3)
+		if side == -1 and westGap then
+			local gapA, gapB = westGap[1], westGap[2]
+			local firstLen = gapA - zA
+			if firstLen > 0.5 then
+				part(parent, "Walkway rail", Vector3.new(0.4, 0.4, firstLen), CFrame.new(railX, y + 3.6, zA + firstLen / 2), WOOD, Enum.Material.Wood)
+			end
+			local secondLen = zB - gapB
+			if secondLen > 0.5 then
+				part(parent, "Walkway rail", Vector3.new(0.4, 0.4, secondLen), CFrame.new(railX, y + 3.6, gapB + secondLen / 2), WOOD, Enum.Material.Wood)
+			end
+		else
+			part(parent, "Walkway rail", Vector3.new(0.4, 0.4, run), CFrame.new(railX, y + 3.6, zc), WOOD, Enum.Material.Wood)
+		end
 		for i = 0, math.floor(run / 4) do
 			local z = zA + i * 4
-			part(parent, "Walkway post", Vector3.new(0.5, 3.8, 0.5), CFrame.new(x + side * (width / 2 - 0.3), y + 1.9, z), WOOD, Enum.Material.Wood)
+			local inGap = side == -1 and westGap and z > westGap[1] - 0.5 and z < westGap[2] + 0.5
+			if not inGap then
+				part(parent, "Walkway post", Vector3.new(0.5, 3.8, 0.5), CFrame.new(railX, y + 1.9, z), WOOD, Enum.Material.Wood)
+			end
 		end
 		-- beams under the deck, because the deck hangs past the rim
 		part(parent, "Walkway beam", Vector3.new(0.6, 0.8, run), CFrame.new(x + side * (width / 2 - 1.2), y - 1, zc), WOOD, Enum.Material.Wood)
@@ -1017,7 +1037,7 @@ function Cavern.start()
 	ml.Color = Color3.fromRGB(185, 146, 96)
 	ml.Shadows = false
 	ml.Parent = mouthLamp
-	walkway(holder, Cavern.ENTRY.X, Cavern.ENTRY.Z - 12, Cavern.ENTRY.Z - 1, mouthY, 10)
+	walkway(holder, Cavern.ENTRY.X, Cavern.ENTRY.Z - 12, Cavern.ENTRY.Z - 1, mouthY, 10, { Cavern.ENTRY.Z - 9, Cavern.ENTRY.Z - 1 })
 
 	local shaft = Instance.new("Model")
 	shaft.Name = "CavernShaft"

@@ -1,3 +1,25 @@
+## Update 2026-12-17 03:24 Central (Thursday) - BUCK, map walk-around pass 17 (Studio Play, 20 rounds)
+
+**Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish. Boofy's 13 read-only files and the 5 protected R6 files untouched. Lighting chat's `3dde33f5` (merged `c8c914e6`) pulled first; its files not edited. Play stopped at the end.
+
+**Result:** all 20 rounds run in real Studio Play on the fixed dim/hazy lighting. Frames in `captures/map-walkaround-pass17/round-01..20/` (force-added). Full report: `docs/MAP-AUDIT-WALKAROUND.md` top.
+
+**Fixed in Play (pushed to Studio, re-checked):**
+- `VillageCavern.luau` (BETA): west walkway rail now leaves an opening at z 863..871 where the trail arrives (was a full rail; walking the trail straight to the mine mouth stalled at (4354.2, 3.2, 869.7) between the rail and the portal post). After: trail (4250,830) -> mouth (4360,868) in 1.4 s; stairs to dark tier (4359.9, -73.0, 1012.4) in 22 s, HP 100.
+- Vault landing (BETA + map copies `FallSave`, `FloorPatch`, `DebugProbe`): old (4376,-113,1135) blocked by east pack stones; (4360,-113,1112) was blocked by `HG_Narrow/Narrow prop` at (4360, 1119); landing is now (4354,-113,1112) and walks straight to the arena (4354, 1139.3) in 1.5 s, HP 100.
+- `projects/hidden-gems/Server/Top/GemkinMine.luau` + place `ServerScriptService.GemkinMine`: `mining.stats.Speed` / `mining.stats` errored in BETA (Roster keeps the stats flat on the mining row), so every ore node swing was refused. Both reads now `mining.stats or mining`. After: 3 real clicks broke `HG_Ore_Shard_01` (4 shards, 1 glimmer, Spent=true). Place copy is newer than the repo copy; patched in place and mirrored the 2-line change in the repo copy.
+
+**Lighting now:** spawn 132-150 luma / 0.2-1.3% white, town 115-139 / 0.2%, arena 91-95 / 0.1%, timber 131 / 0.3%, dark 103 / 0.1%, pocket 157 / 0.1%, vault 56-93 / 0.2-2.2%, ore 72-82 / 0.1%, outcrops 98-147 / 0.2-0.7%. Pass 16 was 170-216 with up to 63% white. FPS 60 at spawn and ore; boot 281-282 lines, 0 errors.
+
+**Mica Vale card:** by design (`GirlCompanions.luau` companion card, `B` toggles); overlaps the "Tier 1 core" card. Told cloud map chat for pass 18.
+
+**HUD:** BAG, SHOP, GEMS, RIDE, SET, GUIDE, FIELD GUIDE open and close; PARTY is SOON on purpose. Quest board E -> toast `Quest already active: BREAK THE GLOWING ROCK`; tracker Title/Line/Progress 0 of 1; no overlap with FIELD GUIDE (button @12,320,150,32). 320 px: device emulation not reachable (no MCP device tool; Player Emulator picker is Studio UI only); `measure_hud.luau` at 320x568: button 44 px, touch min 44, 0 overlaps, middle 0.738, 3 cards. Logged on `BOARD-BOOFY.md`.
+
+**Tests:** `test_map_floor_faults.py` 20 OK; `test_hl_lm_parity.py` 7 OK.
+
+**Still needs a look:** cloud map chat pass 18 (prompt clutter at spawn, loose core despawn, stale toast after shop buy, ore refusal wording, Refinery HeavyDoor has no prompt, no door prompts in town, Mica card overlap); Boofy (320 px real-device check, PARTY SOON, duplicate shard readouts, FieldBag price wrap); Master (walkway opening vs sign, HeavyDoor, ore refusal tier hint).
+
+
 ## Update 2026-12-17 02:53 Central (Thursday) - BUCK, light mood pass on BETA (Studio Play proof)
 
 **Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish. Boofy's 13 read-only files and the 5 protected R6 files untouched; movement, pickaxe swing and carry unchanged. Other chat's uncommitted work (VaultFix, VaultSurfaces, Clutter, People, Guidance, RushHud, etc.) kept, both sides kept.

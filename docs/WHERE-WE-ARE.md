@@ -1,3 +1,14 @@
+## Update 2026-12-17 03:24 Chicago (Thursday) (BUCK) - Map walk-around pass 17 (Studio Play, 20 rounds)
+
+- **Done:** all 20 rounds in real Studio Play on the fixed dim/hazy lighting; frames `captures/map-walkaround-pass17/round-01..20/`; report `docs/MAP-AUDIT-WALKAROUND.md` top. Play stopped at the end.
+- **Fixed in Play:** (1) `VillageCavern.luau` west walkway rail opening at z 863..871 (trail -> mine mouth stalled at (4354.2, 3.2, 869.7)); trail -> mouth 1.4 s, stairs -> dark tier 22 s, HP 100. (2) Vault landing (BETA + map copies `FallSave`, `FloorPatch`, `DebugProbe`) now (4354,-113,1112) (old spot blocked by pack stones; (4360,1112) blocked by `HG_Narrow/Narrow prop` at (4360,1119)); walks straight to arena in 1.5 s. (3) `GemkinMine.luau` + place `ServerScriptService.GemkinMine`: `mining.stats or mining` (BETA Roster flat stats) so ore node swings no longer error; `HG_Ore_Shard_01` broke in 3 real clicks.
+- **Lighting now:** spawn 132-150 luma / 0.2-1.3% white, town 115-139 / 0.2%, arena 91-95 / 0.1%, timber 131, dark 103, pocket 157, vault 56-93, ore 72-82, outcrops 98-147; FPS 60; boot 0 errors. Pass 16 was 170-216 / up to 63% white.
+- **Mica Vale card:** by design (`GirlCompanions.luau`, `B` toggles); overlaps the "Tier 1 core" card; told cloud map chat pass 18.
+- **HUD:** BAG, SHOP, GEMS, RIDE, SET, GUIDE, FIELD GUIDE open/close; PARTY SOON on purpose; quest board notice + tracker work, no overlap with FIELD GUIDE. 320 px: device emulation not reachable; `measure_hud.luau` at 320x568 gives 44 px buttons, 0 overlaps, middle 0.738; logged on `BOARD-BOOFY.md`.
+- **Tests:** `test_map_floor_faults.py` 20 OK; `test_hl_lm_parity.py` 7 OK.
+- **Still needs a look:** cloud map chat pass 18 (prompt clutter, loose core despawn, stale toast after buy, ore refusal wording, HeavyDoor no prompt, Mica card overlap); Boofy (320 px real-device check, PARTY SOON, duplicate shard readouts, FieldBag price wrap); Master (walkway opening vs sign, HeavyDoor, ore refusal tier hint).
+
+
 ## Update 2026-12-17 02:53 Chicago (BUCK) - Light mood pass on BETA (Studio Play before/after)
 
 - **Done:** bright whites and harsh lights toned down across the map areas. `DayCycle` noon B 2.60 -> 1.12, Exp 0.22 -> 0.00, Out 206,192,172 -> 118,108,98, top 255,244,224 -> 214,184,152, fog 190,178,164 -> 104,96,88, density 0.20 -> 0.28, haze 1.0 -> 2.1; `RusticLook.AIR` 150,142,130; `GemGradePost` bloom 0.16/1.75, CC tint 236,224,206; muted palettes in 18 map modules (plaster 150,140,122, stoneGrey 108,102,94, glass 185,146,92, water 130,155,170); all lights <= 1.6 / Range 40; Neon -> Glass except gems/shards/flames/effects; `WorldPaint` skips `Tier_vault` and `Cut face`; new `MoodLight.luau` boot pass (BETA + map copy).

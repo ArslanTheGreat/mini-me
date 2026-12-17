@@ -1,3 +1,122 @@
+# MAP AUDIT - WALK-AROUND PASS 17 (TahaLaptop, Studio Play)
+
+Date: 2026-12-17, Central (Chicago). Place: BETA Studio place `102583151469622` (Play mode, local bridge).
+Lock: `SAVE-LOCK.md` was read only; not edited. No save, no publish. Boofy's 13 read-only files and the 5 protected R6 body/movement files untouched. Lighting chat's commit `3dde33f5` (merged `c8c914e6`) was pulled first; its files were not edited.
+
+## Result in one line
+
+All 20 rounds were run in real Studio Play on the fixed dim/hazy lighting, with real frames under `captures/map-walkaround-pass17/round-01..20/`. Three real map faults were found, fixed, pushed to Studio and re-checked in Play: the mine-mouth walkway rail blocking the trail, the vault landing spot (twice: pack stones, then a narrow prop), and the ore node swing error in `GemkinMine` that refused every ore node hit. The Mica Vale card is by design. 320 px device emulation was not reachable; the layout module was measured instead and logged on `BOARD-BOOFY.md`.
+
+## Fixes (all proved in Play)
+
+1. **Mine-mouth walkway rail** (`projects/hidden-gems-beta/src/server/VillageCavern.luau`): the west rail ran the full walkway (z 860..871), so walking the trail from town straight to the mine mouth stalled at (4354.2, 3.18, 867.1) / (4354.1, 3.2, 869.7) in the pocket between the rail (x 4355.3) and the portal post (x 4353.4, z 872). `walkway()` now takes a west gap and leaves the west rail open at z 863..871 where the trail deck arrives (east rail full, posts outside the gap). After push: trail (4250, 830) -> (4300, 850) -> (4340, 865) -> mouth (4360, 868) in 1.4 s, moved 20, HP 100 Slate; then down the stairs to the dark tier (4359.9, -73.0, 1012.4) in 22 s, moved 145, HP 100.
+2. **Vault landing** (`FallSave.luau`, `FloorPatch.luau`, `DebugProbe.luau`, BETA + `projects/hidden-gems/Server/` copies): old spot (4376,-113,1135) sits behind the east pack stones. First moved to (4360,-113,1112) (`ec22f10f`); Play showed the straight walk north stalls at (4360.4, -115.0, 1118.1) against `HG_Narrow/Narrow prop @ 4360.0,-114.0,1119.0` (0.8x8x0.8). Landing is now (4354,-113,1112), 6 studs west of the prop: walks straight to the arena (4354, -114.4, 1139.3) in 1.5 s, then (4354, 1149.1), HP 100. The fall rescue itself was not re-triggered in Play (the vault floor is solid; a one-frame drop > 45 studs is treated as a teleport and forgets ground by design); the SPOTS/FloorPatch/DebugProbe coordinates are the spot that was walked.
+3. **Ore node swing error** (`projects/hidden-gems/Server/Top/GemkinMine.luau` + place `ServerScriptService.GemkinMine`): every ore node swing was refused with "the ore node HG_Ore_Shard_01 took no hit (pick too low, too far, or spent)" even with the Stone Pickaxe (pick=2). Direct call showed `OreRevamp.hit` erroring at `GemkinMine:219: attempt to index nil with 'Speed'`: BETA's Roster keeps Power/Speed/Luck/Endurance flat on the mining row, the map Roster nests them under `stats`. Both reads now use `mining.stats or mining`. The place copy (13162 chars) is newer than the repo copy (10879 chars); I patched the place copy in place and applied the same 2-line change to the repo copy. After: 3 real clicks broke `HG_Ore_Shard_01` (`[Ore] HG_Ore_Shard_01 broke: 3 slabs... seam 1 of 1 paid 4 shards in 4 rolls, 3 swings`), Spent=true, Shards +4, Glimmer +1.
+
+## Rounds
+
+Frames are in `captures/map-walkaround-pass17/round-NN/` (gitignored; force-added to git). Luma = (mean, % pixels >= 245) from the capture helper.
+
+### Round 1 - Spawn and first look on fixed lighting (DONE)
+- Frames: `round-01/f01-spawn-first-look.jpg` (luma 140.0, 0.3%), `f02-spawn-alert.jpg` (139.9, 0.2%), `f03-spawn-after-3s.jpg` (150.0, 1.3%).
+- Saw: spawn readable (blue sky, warm ground, signs, HUD, tracker `BREAK THE GLOWING ROCK 0 of 1 +250 Shards`, pickaxe on back). Spawn (4006.95, 5.00, 819.00) Slate, HP 100, Shards 0, pick 1. Pass 16 was 193-205 luma / 37-42% white.
+- Criticism: prompt clutter at spawn stays (with cloud map chat pass 18).
+
+### Round 2 - Pickaxe carry, swing, starter rock (DONE)
+- Frames: `round-02/f01-at-rock-carry.jpg` (135.8), `f02-swing.jpg` (135.3), `f03-rock-broken-core.jpg` (136.1).
+- Saw: walked 4.2 studs to the rock, 3 real clicks broke it, Shards 255, core popped, Q=TAKE THE CORE state=offer, toast `Loose core: E cuts it, Q takes it`.
+
+### Round 3 - Quest board accept notice, tracker, core take (DONE)
+- Frames: `round-03/f01-at-board-offer.jpg` (133.7), `f02-accepted-notice-trail.jpg` (137.9), `f03-accepted-tracker.jpg` (138.1), `f04-core-taken-step-done.jpg` (127.9).
+- Saw: walked 5.3 studs to the board, E -> Q state=step acc=true toast `Quest accepted: TAKE THE CORE`, line `Tap TAKE on the floating core.`; walked to the core, Q -> toast `Took Tier 1 core (I), 1 cores in the bag`, next Q=CUT THE CORE state=offer line `Hold CUT at the town bench.`
+
+### Round 4 - Town buildings and shop fronts (DONE)
+- Frames: `round-04/f01-cutting-house-front.jpg` (138.8), `f02-gem-cutter-front.jpg` (127.2), `f03-refinery-front.jpg` (114.7), `f04-town-buildings-lookback.jpg` (114.7).
+- Saw: real walks spawn -> (4050,795) -> (4090,790) -> Cutting House front (4147.1, 3.11, 772.3) -> Gem Cutter (4169.2, 3.18, 772) -> Refinery (4215.2, 3.07, 772), HP 100 Slate. Cutting bench prompt `Cutting bench / Cut core` hold 2.0 max 12 at (4148, 14, 764). Signs `CUTTING HOUSE` @4148,18,763, `REFINERY` @4208,33,750, `GEM CUTTER` @4170,20,736. Lookback frame shows a clean readable town.
+- Criticism: `HG_Refinery/HeavyDoor` @ (4209, 8, 758) is a plain part with no prompt (decorative); no door prompts in town.
+
+### Round 5 - Bag, shop, buy Stone Pickaxe (DONE)
+- Frames: `round-05/f01-bag-opened.jpg` (120.9), `f02-shop-opened.jpg` (117.7), `f03-stone-pickaxe-bought.jpg` (115.4).
+- Saw: BAG opens (FieldBag Close@1230,987,121,44); SHOP opens OUTFITTERS TOOLS (header `255 Shards - 20 Glimmer`, Stone Pickaxe `250 Shards + 20 Glimmer` wraps 2 lines); tapped BUY -> Shards 255 -> 5, pick 1 -> 2, log `[Pick] tier 2 in hand: Stone Pickaxe`; toast stayed stale `Took Tier 1 core (I)...`; closed.
+- Criticism: stale toast after buy (cloud map chat); price wrap (Boofy).
+
+### Round 6 - GEMS, PARTY, RIDE, SET, GUIDE (DONE)
+- Frames: `round-06/f01-gems.jpg` (120.3), `f02-party.jpg` (118.8), `f03-ride.jpg` (119.0), `f03b-ride-panel.jpg`, `f04-settings.jpg` (117.8), `f05-guide.jpg` (120.6).
+- Saw: GEMS panel (Shards 5, No fragments yet, Mica Vale 1 copies level 0, `1 gems in the bag to cut`); PARTY disabled on purpose (`SOON`, log `[Buttons] PARTY is disabled on purpose: PARTY - SOON`); RIDE opens OUTFITTERS LOOKS (Roller skates 90, Bike 150, Reli-bike 300); SET opens its panel (SnipeHud Close@1278,462); GUIDE opens GUIDEBOOK (FLOOR 0/1/2 LOCKED, Gem grade I list); all closed.
+
+### Round 7 - Travel rifts and Deep Well (DONE)
+- Frames: `round-07/f01-travel-rifts.jpg` (137.6), `f02-deep-well-portal.jpg` (140.0).
+- Saw: rift prompts `HOLLOW LANTERNS / Travel`, `LOST MERIDIAN / Travel`; Deep Well prompt `DEEP WELL / Summon` @ (4240, 0, 800); not triggered.
+
+### Round 8 - Arena (DONE)
+- Frame: `round-08/f01-arena-view.jpg` (95.0, 0.0%; was 42.1 dark in pass 16).
+- Saw: arena at (4636, 15.08, 760) Slate HP 100; ground probes (4636,770), (4636,780), (4620,760) Promenade 12.03.
+
+### Round 9 - Trail to mine mouth (DONE, after fix)
+- Frames: `round-09/f01-trail-to-mine.jpg` (133.3, 0.1%), `f02-mine-mouth-arrival.jpg` (164.0, 0.1%).
+- Saw (before fix): walk (4250,830) -> (4300,850) -> (4340,865) -> (4360,868) stalled at (4354.2, 3.18, 867.1) after 16.1 s. Cause: west walkway rail (x 4355.3, z 860..871) + portal post (4353.4, 872). Fixed in `VillageCavern.luau`.
+- After fix: (4250,830) -> (4299.3, 3.22, 849.7) 3.0 s -> (4339.6, 3.22, 862.9) 2.6 s -> (4359.4, 3.34, 867.6) 1.4 s, HP 100 Slate.
+
+### Round 10 - Stair descent to the dark tier (DONE)
+- Frame: `round-10/f01-stair-descent-timber.jpg` (141.2, 1.5%).
+- Saw: from the mouth (4360, 868) walked to (4359.9, -73.0, 1012.4) in 22 s, moved 145, HP 100 Slate. Log: `[Cave] LightZone_Mine ... [FootDust] landed: drop 7.52 studs`.
+
+### Round 11 - Timber tier seams (DONE)
+- Frame: `round-11/f01-timber-tier-seams.jpg` (130.6, 0.3%).
+- Saw: (4358,-31,930) -> (4348.0,-31,930) 0.7 s -> (4357.2,-31,944.5) 1.4 s -> (4372.0,-31,945) 0.9 s, HP 100 Slate.
+
+### Round 12 - Dark tier and pocket (DONE)
+- Frames: `round-12/f01-dark-tier-seams.jpg` (103.2, 0.1%), `f02-dark-pocket.jpg` (157.0, 0.1%).
+- Saw: (4358,-73,1030) -> (4347.9,-73,1030) 0.7 s -> (4372.2,-73,1039.7) 1.4 s, HP 100; pocket (4336,-73,1028) pushed to (4326.0,-73,1028), HP 100.
+
+### Round 13 - Vault tier and arena (DONE)
+- Frame: `round-13/f01-vault-tier-arena.jpg` (87.1, 1.9%).
+- Saw: (4358,-115,1110) -> (4358.0,-114.4,1139.2) 1.6 s -> (4358.0,-114.4,1149.2) 0.7 s, HP 100 Slate.
+
+### Round 14 - Vault landing walk (DONE, after fix)
+- Frames: `round-14/f01-new-landing.jpg` (55.9, 0.2%), `f02-landing-to-arena-walk.jpg` (92.5, 2.2%), `f03-after-rescue-walk-to-arena.jpg` (92.8, 1.9%).
+- Saw: landing (4354,-115,1112) -> (4354.0,-114.4,1139.3) 1.5 s -> (4354.0,-114.4,1149.1) 0.7 s, HP 100 Slate. Earlier (4360,-113,1112) stalled at (4360.4,-115.0,1118.1) against `HG_Narrow/Narrow prop` @ (4360,-114,1119). Old spot (4376,-113,1135) blocked by east pack stones.
+
+### Round 15 - Surface outcrops 1, 2, 3 (DONE)
+- Frames: `round-15/f01-outcrop1-stand.jpg` (144.8, 0.4%), `f02-outcrop1-after-swings.jpg` (146.8, 0.2%), `f03-outcrop2-stand.jpg` (131.8, 0.4%), `f04-outcrop3-stand.jpg` (100.6, 0.7%), `f05-outcrop3-after-swing.jpg` (97.6, 0.7%).
+- Saw: outcrop 1 (4012.8, 5.5, 819.2): stood (4012.8, 3.6, 820.1), 3 real clicks broke it in 3 hits (`seam broke in 3 hits, stage=BROKEN, tier=village`), paid step 1 first_seam 250 Shards + 20 glimmer (Shards 5 -> 255). Outcrop 2 (3987.9, 5.5, 822.3): stood (3987.9, 3.6, 823.2), 1 click -> hit point 3987.90,3.60,823.20 -> 3987.90,3.71,823.59, `swing 1/3 stage=CRACKED tier=village`. Outcrop 3 (3998.3, 6.9, 797.6): stood (3998.3, 4.99, 797.87) WoodPlanks, 1 click -> hit point 3998.30,5.00,797.89 -> 3998.30,5.10,798.28, `swing 1/3 stage=CRACKED tier=village`.
+
+### Round 16 - Ore node survey and hit test (DONE, after fix)
+- Frames: `round-16/f01-ore-node-stand.jpg` (72.1, 0.0%), `f02-ore-node-after-swings.jpg` (82.1, 0.1%).
+- Saw (before fix): `HG_Ore_Shard_01` @ (4876.5, 15.9, 884.0), ground Concrete, stood (4873.8, 17.96, 885.9). With Stone Pickaxe (pick=2) 3 real clicks all refused `the ore node HG_Ore_Shard_01 took no hit (pick too low, too far, or spent)`. Direct `OreRevamp.hit` call: `GemkinMine:219: attempt to index nil with 'Speed'`. Fixed (`mining.stats or mining`).
+- After fix: 3 real clicks broke it: `[Ore] HG_Ore_Shard_01 broke: 3 slabs, tumble 1.00 s, fade after 3.0 s, stump 2.0 s, respawn 30 s`, `seam 1 of 1 paid 4 shards in 4 rolls, 3 swings`, Spent=true, Shards +4, Glimmer +1.
+
+### Round 17 - 320 px HUD (PARTIAL: layout module only)
+- Device emulation not reachable: the MCP tool list has no device/emulation tool; the Player Emulator toggle opened via `open_plugin` (PlayerEmulation) but its device picker is Studio UI only, and `DeviceSimulatorToolbar` is not visible to `capture_plugin_gui`.
+- Layout module check (`scripts/measure_hud.luau`, same `HudLayout` the game uses) at 320x568: button 44 px, touch min 44 px, 0 overlapping pairs, middle empty 0.738, 3 cards. Logged on `BOARD-BOOFY.md`.
+
+### Round 18 - Lighting re-check and FPS (DONE)
+- Frames: `round-18/f01-spawn-lighting.jpg` (132.3, 0.2%), `f02-town-lighting.jpg` (136.2, 0.2%), `f03-vault-lighting.jpg` (56.3, 0.2%), `f04-arena-lighting.jpg` (91.3, 0.1%).
+- Saw: FPS 60.0 at the ore node, 59.5 at spawn; boot 281-282 lines, 0 errors; `[MoodLight] toned 731 parts, 195 neon, 0 shiny, 313 lights; caps luma 0.60, brightness 1.6, range 40`. Luma across the pass: spawn 132-150 / 0.2-1.3% white, town 115-139 / 0.2%, arena 91-95 / 0.1%, timber 131 / 0.3%, dark 103 / 0.1%, pocket 157 / 0.1%, vault 56-93 / 0.2-2.2%, ore 72-82 / 0.1%, outcrops 98-147 / 0.2-0.7%. Pass 16 was 170-216 with up to 63% white.
+
+### Round 19 - Re-check fixed faults, bag, shop, doors (DONE)
+- Frames: `round-19/f01-at-quest-board.jpg` (133.4, 1.6%), `f02-board-notice.jpg` (133.9, 1.6%), `f03-bag-open.jpg` (144.4, 1.7%), `f04-shop-open.jpg` (143.0, 2.0%).
+- Saw: E at the board from (4000, 5.0, 816) -> toast `Quest already active: BREAK THE GLOWING ROCK`, Q_Accepted=true Q_Step=1 Q_State=step; tracker Title @28,222, Line @28,250, Progress `0 of 1` @28,276, `+250 Shards` @416,241; FIELD GUIDE button @12,320,150,32, Head FIELD GUIDE @28,368 -> no overlap. BAG opens (Close@1230,987) and closes; SHOP opens (Close@1230,889) and closes; EdgeMenu nil after. Doors: no door prompts in town; `HG_Refinery/HeavyDoor` @ (4209, 8, 758) is a plain part with no prompt.
+
+### Round 20 - Final QC (DONE)
+- Frames: `round-20/f01-final-spawn.jpg` (133.8, 0.2%), `f02-final-walk-town.jpg` (146.4, 2.3%).
+- Saw: spawn (4000, 5, 812) HP 100; walk to (4005.3, 5.04, 815.7) 0.7 s; straight-line walk to (4010, 800) stopped at (4009.6, 3.60, 813.9) after 10.1 s (moved 5) against the live glowing rock prop at spawn (no collider there in Edit), HP 100. State: Shards 4, Glimmer 1, Pick 1, Cores 0, Q `BREAK THE GLOWING ROCK` step 1 `0 of 1`. Console 301 lines, 0 errors. Play stopped.
+
+## Not done / open
+
+- 320 px real-device Play check (device emulation not reachable through the MCP tools).
+- Fall rescue itself not re-triggered in Play (vault floor is solid; a one-frame drop > 45 studs is a teleport by design).
+- Mica Vale card: by design (`GirlCompanions.luau` companion card, `B` toggles); it overlaps the "Tier 1 core" card. Told cloud map chat pass 18.
+- With cloud map chat pass 18: prompt clutter at spawn, loose core despawn 60 s, stale toast after a shop buy, ore refusal wording, Refinery HeavyDoor has no prompt, no door prompts in town.
+- With Boofy: 320 px real-device check, PARTY SOON label, duplicate shard readouts, FieldBag price wrap.
+- Master: walkway opening vs a sign pointing to the south entrance; whether HeavyDoor should open; whether the ore refusal text should name the needed pick tier.
+
+## Tests
+
+`scripts/test/test_map_floor_faults.py` 20 OK; `scripts/test/test_hl_lm_parity.py` 7 OK.
+
+
+
 # MAP AUDIT - WALK-AROUND PASS 16 (TahaLaptop, Studio Play)
 
 Date: 2026-12-17, Central (Chicago). Place: BETA Studio place `102583151469622` (Play mode, local bridge).
