@@ -112,4 +112,46 @@ TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round14.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 15 - Spawn guard ray and floor plate respect solidity and water
+
+- **Fault / gap:** `server/ServerGuard.luau` spawn levelling used a RaycastParams without `RespectCanCollide` in BETA and without `IgnoreWater` in either copy, so the ray could choose non-colliding decor or a water surface as the spawn floor height. BETA's `HG_SpawnFloor` plate also lacked `CanQuery` and `CanTouch = false`, so other rays ignored the real floor and touches could reach it.
+- **Fix:** Set `params.RespectCanCollide = true` and `params.IgnoreWater = true` on the shared spawn ray params used by both `hit` and `down` rays, and set `plate.CanQuery = true` and `plate.CanTouch = false` on the BETA floor plate (the map copy already had both). Existing BETA CastShadow and map-only patches preserved.
+- **Test:** `scripts/test/test_world_pass2_round15.py` failed first (2 tests, 1 failure), then passed (2 tests OK; first-two-minutes spawn guard pin passes).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - Seam floor trim no longer collides and floor is queryable
+
+- **Fault / gap:** `server/SeamFloor.luau` in BETA made every part colliding and non-queryable, including the landing, three steps and two lips layered over the floor, so players tripped on thin decorative ledges and floor rays ignored the real slab.
+- **Fix:** Ported the shared map collider contract to BETA: `part` accepts a `collide` flag, sets `CanCollide = collide ~= false` and `CanQuery = collide ~= false`; the single Seam floor slab is colliding/queryable and the landing, three steps and two lips are non-colliding trim. The map copy already had this contract; no map geometry changed.
+- **Test:** `scripts/test/test_world_pass2_round16.py` failed first (2 tests, 2 failures), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - Seam floor uses started guard, FloorY and flush top in BETA
+
+- **Fault / gap:** BETA `server/SeamFloor.luau` lacked the map copy's floor fixes: repeated `start()` rebuilt and destroyed HG_SeamFloor, it ignored the tier FloorY attribute, its ray ignored collision and stacked a second slab even when the real floor was already there, and its slab top sat above the floor.
+- **Fix:** Ported the shared map SeamFloor logic to BETA: `floorParams` with RespectCanCollide and Exclude, `finiteNumber` FloorY attribute support, `floorTop` chosen from FloorY/existing/seam Y, early skip when the real floor is within 1 stud, top-flush geometry using floorTop, ray checks using params, and a `started` guard set only after the build/skip. The map-only `HG_Beta_PlaceInfo` guard stays map-only.
+- **Test:** `scripts/test/test_world_pass2_round17.py` failed first (2 tests, 2 failures), then passed (2 tests OK; round 16 seam floor test and map parity 11 OK (skipped=7)).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - Hole grid respects collision and water and its slabs are queryable
+
+- **Fault / gap:** BETA `server/HoleGrid.luau` cast its floor scans with no RaycastParams and created slabs with `CanQuery = false`; both copies ignored water. Non-colliding set dressing blocked the scan or water stopped it, and later floor rays skipped the new slabs.
+- **Fix:** Added `floorParams()` with `RespectCanCollide = true` and `IgnoreWater = true`, shared as `GRID_RAY`, in both HoleGrid copies; both the start loop and `slabAt` ray now pass `GRID_RAY`, and BETA slabs now set `CanQuery = true` like the map copy. Map copy gained `IgnoreWater = true`; map-only started/place guards unchanged.
+- **Test:** `scripts/test/test_world_pass2_round18.py` failed first (2 tests, 1 failure and 1 error), then passed (2 tests OK; round 17 + map parity 11 OK (skipped=7)).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - PlayerMoves vault and climb probes ignore water
+
+- **Fault / gap:** Shared `client/PlayerMoves.luau` `paramsFor` set `RespectCanCollide` but not `IgnoreWater`, so vault and climb probes could hit a water surface instead of the solid ledge or wall behind it and miss or shorten the probe.
+- **Fix:** Added `params.IgnoreWater = true` to `paramsFor` in both BETA and map PlayerMoves copies, keeping the cached per-character params and `RespectCanCollide = true` unchanged. Copies remain byte-identical.
+- **Test:** `scripts/test/test_world_pass2_round19.py` failed first (2 tests, 1 failure and 1 pass), then passed (2 tests OK; movement baseline, pass 23 and round 18 33 OK (skipped=20)).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 20 - FallSave ground memory ray respects collision in BETA
+
+- **Fault / gap:** BETA `server/FallSave.luau` ray params set `IgnoreWater` but not `RespectCanCollide`, unlike the map copy, so the short ground-memory ray could remember non-colliding decor as ground while the overlap check respected collision.
+- **Fix:** Added `params.RespectCanCollide = true` to BETA FallSave ray params beside `IgnoreWater = true`; map copy already had it. Overlap column `RespectCanCollide` and all existing FallSave logic unchanged.
+- **Test:** `scripts/test/test_world_pass2_round20.py` failed first (2 tests, 2 failures), then passed (2 tests OK; round 19 4 OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

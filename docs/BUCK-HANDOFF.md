@@ -1,6 +1,54 @@
 ## Update 2026-12-17 13:46 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 01: strafe lean on the shoulder carry (TEST ONLY)
 
 - **Round 01:** strafing did not move the shoulder carry, so the pickaxe stayed rigid and upright while the player stepped sideways. adds STRAFE_SPEED 3, STRAFE_LEAN 0.09, STRAFE_BEND 0.05 and STRAFE_BLEND 0.12; motionNow reads torso-lateral speed into smoothed strafe; feelPose adds side offset and opposite head bend scaled by carry weight; carryBasis applies clamped side and bend; HG_PickCarryStrafe is published and cleared. Focused test `scripts/test/test_pickaxe_feel_pass3_round01.py` failed first then passed.
+## Update 2026-12-17 13:45 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4054 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:45 Central (Thursday) (BUCK) - world audit pass 2 round 20 (TEST ONLY)
+
+- **Round 20:** FallSave BETA `params` now sets `RespectCanCollide = true` beside `IgnoreWater = true` (`server/FallSave.luau`), matching map; overlap column unchanged; test_world_pass2_round20 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:44 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4051 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:44 Central (Thursday) (BUCK) - world audit pass 2 round 19 (TEST ONLY)
+
+- **Round 19:** PlayerMoves `paramsFor` in BETA and map now sets `IgnoreWater = true` beside `RespectCanCollide = true` so vault/climb probes ignore water; copies identical, movement baseline OK; test_world_pass2_round19 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:43 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4047 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:43 Central (Thursday) (BUCK) - world audit pass 2 round 18 (TEST ONLY)
+
+- **Round 18:** HoleGrid BETA and map now both use floorParams RespectCanCollide + IgnoreWater via GRID_RAY in both scans and BETA slabs set CanQuery=true (`server/HoleGrid.luau`); test_world_pass2_round18 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:41 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4043 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:41 Central (Thursday) (BUCK) - world audit pass 2 round 17 (TEST ONLY)
+
+- **Round 17:** SeamFloor BETA now shares the map copy's FloorY/finiteNumber, floorParams RespectCanCollide, existing-floor skip, top-flush geometry and started guard while map keeps `HG_Beta_PlaceInfo` (`server/SeamFloor.luau`); test_world_pass2_round17 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:40 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4040 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:40 Central (Thursday) (BUCK) - world audit pass 2 round 16 (TEST ONLY)
+
+- **Round 16:** SeamFloor BETA now uses the shared map collider contract (single colliding/queryable Seam floor, non-colliding landing/steps/lips) while map copy keeps its extra guards; test_world_pass2_round16 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:38 Central (Thursday) (BUCK) - world audit pass 2 round 15 (TEST ONLY)
+
+- **Round 15:** ServerGuard spawn levelling ray now sets RespectCanCollide and IgnoreWater and BETA HG_SpawnFloor adds CanQuery/CanTouch=false in BETA and map copies (`server/ServerGuard.luau`); test_world_pass2_round15 failed first then 2 OK; spawn guard pin green.
 - **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
 
 ## Update 2026-12-17 13:36 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)

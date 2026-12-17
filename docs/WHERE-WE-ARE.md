@@ -2,6 +2,44 @@
 
 - Pickaxe feel pass 3 round 01 (TEST ONLY): strafe lean on the shoulder carry; focused test OK; 0 Studio Play frames.
 
+## Update 2026-12-17 13:45 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4054; 0 Studio Play frames.
+
+## Update 2026-12-17 13:45 Central - world audit pass 2 round 20 (TEST ONLY)
+
+- World pass 2 round 20 (TEST ONLY): FallSave BETA ray params RespectCanCollide; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 13:44 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4051; 0 Studio Play frames.
+
+## Update 2026-12-17 13:44 Central - world audit pass 2 round 19 (TEST ONLY)
+
+- World pass 2 round 19 (TEST ONLY): PlayerMoves paramsFor IgnoreWater in both copies; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 13:43 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4047; 0 Studio Play frames.
+
+## Update 2026-12-17 13:43 Central - world audit pass 2 round 18 (TEST ONLY)
+
+- World pass 2 round 18 (TEST ONLY): HoleGrid collision/water scan params and queryable BETA slabs; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 13:41 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4043; 0 Studio Play frames.
+
+## Update 2026-12-17 13:41 Central - world audit pass 2 round 17 (TEST ONLY)
+
+- World pass 2 round 17 (TEST ONLY): SeamFloor BETA FloorY/floorParams/top-flush/started guards; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 13:40 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4040; 0 Studio Play frames.
+
+## Update 2026-12-17 13:40 Central - world audit pass 2 round 16 (TEST ONLY)
+
+- World pass 2 round 16 (TEST ONLY): SeamFloor BETA collider/query contract aligned with map copy; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 13:38 Central - world audit pass 2 round 15 (TEST ONLY)
+
+- World pass 2 round 15 (TEST ONLY): ServerGuard spawn ray RespectCanCollide/IgnoreWater and queryable floor plate; focused 2 OK; 0 Studio Play frames.
 ## Update 2026-12-17 13:36 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4033; 0 Studio Play frames.

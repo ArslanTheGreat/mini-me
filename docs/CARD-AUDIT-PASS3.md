@@ -83,4 +83,67 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass3_round10.py` failed first, then passed; pass 1 round 16 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - tap page rounded bond bar caps
+
+- **Fault / gap:** the bonded bar on the tap page had square ends, so a partly filled bar looked like a cut-off block inside its track.
+- **Fix:** added full `UICorner` radius `UDim.new(1, 0)` to `Bond track` and `Bond fill`. Track/fill positions at 0.86, rank colour, 0.82 width, `Bond line` and the 0.94 heritage position stay.
+- **Test:** `scripts/test/test_card_pass3_round11.py` failed first, then passed; pass 2 rounds 8 and 9 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - tap page title bevel gradient
+
+- **Fault / gap:** the tap page title bar was a flat dark strip while the card face title carried a subtle bevel.
+- **Fix:** added a static `UIGradient` named `Page title bevel` on `Page title bar`, neutral `Color3.fromRGB(58, 50, 44)` to `Color3.fromRGB(38, 33, 29)`, rotation 90, no tween. Title highlight, name, no TextScaled rule and the single card-face `Title bevel` stay.
+- **Test:** `scripts/test/test_card_pass3_round12.py` failed first, then passed; pass 1 round 12 and pass 2 round 9 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - tap page heritage divider rule
+
+- **Fault / gap:** the heritage row sat tight under the bond readout with no separation, so the bottom of the tap page looked cramped.
+- **Fix:** inside the existing heritage guard, added a `Heritage rule` frame at scale (0.09, 0.934) size (0.82, 0.004) in `FRAME_RIM`, ZIndex 3, above the 0.94 heritage line. Bond line, heritage text and font stay.
+- **Test:** `scripts/test/test_card_pass3_round13.py` failed first, then passed; pass 1 round 12 and pass 2 round 8 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - rarity shine notch
+
+- **Fault / gap:** the rarity sheen was a short bottom-right line with no end cue, so the shine polish stopped abruptly next to the badge.
+- **Fix:** added `CardArt.SHINE_NOTCH = { x = 69, y = 100, w = 1, h = 4 }` and a `Rarity notch` frame in `rank.colour` at 0.55 transparency, ZIndex 4, meeting the sheen at y 104 before the badge. Single `Rarity shine`, no gold/purple, no tween, one frame shape and the face layout stay.
+- **Test:** `scripts/test/test_card_pass3_round14.py` failed first, then passed; pass 2 round 9 and card plate tests green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - rarity word and rank badge divider tick
+
+- **Fault / gap:** the rarity word ran right up to the rank badge, so the two read as one crowded cluster on the strip.
+- **Fix:** added a 1 px `Rank tick` at (69, 94) height 8 in `FRAME_RIM` at 0.4 transparency, ZIndex 4, between `Rarity` word and `Rank` badge. Text sizes, badge box and strip stay.
+- **Test:** `scripts/test/test_card_pass3_round15.py` failed first, then passed; pass 2 round 9 and card plate tests green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - token plate inner rank-colour ring
+
+- **Fault / gap:** the token plate had only its stone outer edge, so the rank colour did not tie the token to the card face.
+- **Fix:** added a transparent `Plate ring` frame inside `Token plate` at (2, 2) 10 x 10, ZIndex 4, with a 1 px `rank.colour` `UIStroke` at 0.65 transparency in Border mode. Outer plate edge, token shape, colours and size stay.
+- **Test:** `scripts/test/test_card_pass3_round16.py` failed first, then passed; pass 2 round 9 and card plate tests green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - three-digit level stat fallback
+
+- **Fault / gap:** a level past 99 kept the compact `LV 100 - 100%` line, which is 12 characters and can clip in the 76 px stat box on a narrow card.
+- **Fix:** `statText` now returns `L%d %d%%` for levels over 99 (for example `L100 100%`). The measured full line, the compact `LV %d - %d%%` fallback for levels up to 99 and the single format call stay.
+- **Test:** `scripts/test/test_card_pass3_round17.py` failed first, then passed; pass 2 round 7 and pass 1 round 9 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - sanitize control characters in card names
+
+- **Fault / gap:** the face measured a cleaned name inside `getNameSize`, but the visible name label still used the raw `g.name`, so tabs, newlines or other control characters could break the name row.
+- **Fix:** after the existing display name declaration, `displayName` is cleaned with `string.gsub(displayName, "%c+", " ")` before both measuring and drawing. The pinned declaration line, two-line fit, font sizes and stroke stay.
+- **Test:** `scripts/test/test_card_pass3_round18.py` failed first, then passed; pass 1 round 9 and pass 2 round 7 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - party edge title end truncation
+
+- **Fault / gap:** the party edge title is a single 16 px row; with a long saved display name or large text setting it could draw past the edge width and over its border.
+- **Fix:** set `edgeTitle.TextTruncate = Enum.TextTruncate.AtEnd` before parenting. Title size, 12 px BuilderSansBold, colour, y 16 rule, slot layout, swap tap and hide-when-empty stay.
+- **Test:** `scripts/test/test_card_pass3_round19.py` failed first, then passed; pass 1 rounds 14 and 15 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

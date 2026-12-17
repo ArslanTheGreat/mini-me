@@ -3,6 +3,126 @@
 **claim holds; pickaxe feel pass 3 round 01: strafe lean on the shoulder carry (TEST ONLY)**
 
 adds STRAFE_SPEED 3, STRAFE_LEAN 0.09, STRAFE_BEND 0.05 and STRAFE_BLEND 0.12; motionNow reads torso-lateral speed into smoothed strafe; feelPose adds side offset and opposite head bend scaled by carry weight; carryBasis applies clamped side and bend; HG_PickCarryStrafe is published and cleared. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+### [2026-12-17 13:45] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4054 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4054; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:45] FROM: BUCK
+
+**claim holds; world pass 2 round 20: FallSave ground memory ray respects collision in BETA (TEST ONLY)**
+
+Added params.RespectCanCollide = true to BETA FallSave ray params beside IgnoreWater, matching map; overlap column RespectCanCollide kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:44] FROM: BUCK
+
+**claim holds; card pass 3 round 19: party edge title end truncation (TEST ONLY)**
+
+GirlCardsClient sets edgeTitle.TextTruncate = Enum.TextTruncate.AtEnd for long titles; layout and hide-when-empty kept.
+test_card_pass3_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:44] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4051 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4051; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:44] FROM: BUCK
+
+**claim holds; world pass 2 round 19: PlayerMoves vault and climb probes ignore water (TEST ONLY)**
+
+Added params.IgnoreWater = true to PlayerMoves paramsFor in both BETA and map copies, keeping cached per-character params and RespectCanCollide=true; movement baseline and pass 23 guards stayed green. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; card pass 3 round 18: sanitize control characters in name (TEST ONLY)**
+
+CardArt cleans control characters from displayName after the pinned declaration so measuring and drawing agree.
+test_card_pass3_round18 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:43] FROM: BUCK
+
+**claim holds; card pass 3 round 17: three-digit level stat fallback (TEST ONLY)**
+
+CardArt statText returns short L%d %d%% for levels over 99 and keeps the measured full line and compact fallback.
+test_card_pass3_round17 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:43] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4047 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4047; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:43] FROM: BUCK
+
+**claim holds; world pass 2 round 18: Hole grid respects collision and water and its slabs are queryable (TEST ONLY)**
+
+Added floorParams (RespectCanCollide=true, IgnoreWater=true) and GRID_RAY to both HoleGrid copies for start and slabAt scans; BETA slabs now CanQuery=true like map. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; card pass 3 round 16: token plate inner rank ring (TEST ONLY)**
+
+CardArt adds a transparent Plate ring with a 1 px rank-colour UIStroke inside Token plate; static polish only.
+test_card_pass3_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:42] FROM: BUCK
+
+**claim holds; card pass 3 round 15: rarity/rank divider tick (TEST ONLY)**
+
+CardArt adds a 1 x 8 FRAME_RIM Rank tick between the rarity word and rank badge; static polish only.
+test_card_pass3_round15 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:41] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4043 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4043; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:41] FROM: BUCK
+
+**claim holds; world pass 2 round 17: Seam floor uses started guard, FloorY and flush top in BETA (TEST ONLY)**
+
+Ported the shared map SeamFloor logic to BETA: floorParams RespectCanCollide, finiteNumber FloorY, floorTop from attr/existing/seam Y, skip when real floor is within 1 stud, top-flush slab/trim, params rays and started guard; HG_Beta_PlaceInfo guard stays map-only. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; card pass 3 round 14: rarity shine notch polish (TEST ONLY)**
+
+CardArt adds a 1 x 4 rank-colour Rarity notch at 0.55 transparency meeting the sheen; static, one Rarity shine kept.
+test_card_pass3_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:40] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4040 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4040; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:40] FROM: BUCK
+
+**claim holds; world pass 2 round 16: Seam floor trim no longer collides and floor is queryable (TEST ONLY)**
+
+Ported the map SeamFloor collider contract to BETA: part takes collide, CanCollide/CanQuery follow collide ~= false; Seam floor slab is solid/queryable while landing, 3 steps and 2 lips are non-colliding trim. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; card pass 3 round 13: tap page heritage divider rule (TEST ONLY)**
+
+CardArt adds a thin FRAME_RIM Heritage rule above heritage on the tap page inside the heritage guard.
+test_card_pass3_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:39] FROM: BUCK
+
+**claim holds; card pass 3 round 12: tap page title bevel gradient (TEST ONLY)**
+
+CardArt adds a static neutral Page title bevel UIGradient to Page title bar; no tween, title highlight and name kept.
+test_card_pass3_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:38] FROM: BUCK
+
+**claim holds; card pass 3 round 11: tap page rounded bond bar caps (TEST ONLY)**
+
+CardArt adds full UICorner radius to Bond track and Bond fill; positions, rank colour, Bond line and heritage kept.
+test_card_pass3_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:38] FROM: BUCK
+
+**claim holds; world pass 2 round 15: Spawn guard ray and floor plate respect solidity and water (TEST ONLY)**
+
+ServerGuard spawn ray now sets RespectCanCollide and IgnoreWater in both copies; HG_SpawnFloor adds CanQuery and CanTouch=false in BETA (map already had both), keeping existing BETA CastShadow and map patches. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:36] FROM: BUCK
 
