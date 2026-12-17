@@ -6,6 +6,16 @@
 - **Worktrees:** six worktrees; all clean apart from guardian temp folders `?? .tmp_move/`, `?? .tmp_npc/` in `mini-me`.
 - **Backups confirmed present:** `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` still holds both v794 RBXL files, `v794_all_scripts.json`, `cloud-snapshot-2026-12-17\` (cloud v818 manifest, verify JSON, Play attributes, Edit PNG), `guardian-*-wip.patch`, `stashes\stash-0..3.patch`. `SAVE-LOCK.md` and Boofy's 13 read-only files untouched; Boofy updated at top of `BOARD-BOOFY.md`.
 
+## Update 2026-12-17 13:27 Central - world audit pass 2 round 05 (TEST ONLY)
+
+- World pass 2 round 5 (TEST ONLY): Quality settings panelWidth finite viewport width guard; focused 2 OK; 0 Studio Play frames.
+## Update 2026-12-17 13:26 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 3973; 0 Studio Play frames.
+
+## Update 2026-12-17 13:26 Central - world audit pass 2 round 04 (TEST ONLY)
+
+- World pass 2 round 4 (TEST ONLY): GemkinPanel draw guards malformed rows, finite percents/cost and stale Empty labels; focused 2 OK; 0 Studio Play frames.
 ## Update 2026-12-17 13:24 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 3966; 0 Studio Play frames.

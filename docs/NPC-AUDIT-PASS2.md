@@ -55,4 +55,34 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass2_round08.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - walker path sampling
+
+- **Fault / gap:** TownFolk checked only walker loop corners, so a blocked or too-close segment still started walking through props or people. Fix: pathClear samples every 4 studs along each loop segment and checks floorAt, clearAt and farFromOccupied before starting a walker.
+- **Test:** `scripts/test/test_npc_pass2_round09.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 10 - anchored standers non-colliding
+
+- **Fault / gap:** Anchored standers kept CanCollide true on every body part and could block narrow paths. Fix: People.stand sets CanCollide = false on every BasePart after anchoring the root, so standers never block players.
+- **Test:** `scripts/test/test_npc_pass2_round10.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - client creature idle skips people and girls
+
+- **Fault / gap:** WorldMotionClient collect() added every anchored Humanoid model not named Person_ to creature idle, so hidden Girl_ models bobbed and turned on the client against the server stander. Fix: collect() skips PersonId and GirlId attributes and Girl_ names before adding a creature.
+- **Test:** `scripts/test/test_npc_pass2_round11.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - talk only prompts real people
+
+- **Fault / gap:** NpcTalk.isPerson accepted any Humanoid model that was not a player or hidden girl, so a humanoid creature could get a Villager Talk prompt. Fix: inTownFolk helper and PersonName attribute check skip models that are not real people.
+- **Test:** `scripts/test/test_npc_pass2_round12.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - fresh lines at trigger time
+
+- **Fault / gap:** NpcTalk read PersonLine once at start, so later line changes sent stale text. Fix: move linesFor into the Triggered handler so each talk sends the current PersonLine or role lines.
+- **Test:** `scripts/test/test_npc_pass2_round13.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

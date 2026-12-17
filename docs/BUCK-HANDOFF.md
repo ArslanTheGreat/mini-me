@@ -5,6 +5,20 @@
 - **NPC redo lane:** local `npc-v794-pass1` at `7384d5b1` (close-out `56edbce4` + syncs/merges) was not on `origin/main` at sweep start; guardian pushed it to backup branch `backup/guardian-npc-v794-pass1-2026-12-17`. The lane then pushed its sync to `origin/main` itself as `250830a7` (mirror 3941 tests); its worktree is clean and only behind main. No reset, no force-push, lane worktrees untouched.
 - **Backups:** `C:\Users\tahas\OneDrive\Documents\hiddengems\backups\v794-baseline\` confirmed present (both v794 RBXL files, 241-script manifest, cloud v818 snapshot, WIP patches, stash patches). `SAVE-LOCK.md` and Boofy's 13 read-only files untouched.
 
+## Update 2026-12-17 13:27 Central (Thursday) (BUCK) - world audit pass 2 round 05 (TEST ONLY)
+
+- **Round 5:** QualityClient panelWidth now uses finiteNumber with a 1280 fallback for non-finite camera viewport width in BETA and map copies (`client/QualityClient.luau`); test_world_pass2_round5 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 13:26 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 3973 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:26 Central (Thursday) (BUCK) - world audit pass 2 round 04 (TEST ONLY)
+
+- **Round 4:** GemkinPanel draw now guards malformed answers/rows, finite row fields and percents, clears stale labels and uses gemkinRows for the open summary in BETA and map copies (`client/GemkinPanel.luau`); test_world_pass2_round4 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 13:24 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 3966 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.

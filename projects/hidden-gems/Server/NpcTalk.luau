@@ -108,11 +108,25 @@ function NpcTalk.linesFor(name: string, model: any?): { string }
 end
 
 -- The people: a model with a Humanoid that is not a player's character. Card-only girls are skipped.
+local function inTownFolk(model): boolean
+	local parent = model.Parent
+	while parent do
+		if parent.Name == "TownFolk" then
+			return true
+		end
+		parent = parent.Parent
+	end
+	return false
+end
+
 local function isPerson(model): boolean
 	if not model:IsA("Model") or not model:FindFirstChildOfClass("Humanoid") then
 		return false
 	end
 	if string.sub(model.Name, 1, 5) == "Girl_" then
+		return false
+	end
+	if model:GetAttribute("PersonName") == nil and not inTownFolk(model) then
 		return false
 	end
 	local parent = model.Parent
@@ -216,7 +230,6 @@ function NpcTalk.start()
 				said.Parent = model
 			end
 
-			local lines = NpcTalk.linesFor(model.Name, model)
 			local displayName = nameFor(model)
 			prompt.Triggered:Connect(function(player)
 				if not remote:IsA("RemoteEvent") then
@@ -233,6 +246,7 @@ function NpcTalk.start()
 					return
 				end
 				last[player] = { who = model.Name, at = now }
+				local lines = NpcTalk.linesFor(model.Name, model)
 				said.Value = table.concat(lines, " / ")
 				model:SetAttribute("HG_TalkCount", (model:GetAttribute("HG_TalkCount") or 0) + 1)
 				remote:FireClient(player, displayName, lines)
