@@ -1,4 +1,9 @@
-"""Pass 17 round 14: TownDresser accent sash can touch-trigger."""
+"""Pass 17 round 14 (superseded by NPC pass 1): TownDresser adds no welded accent sash.
+
+Pass 17 round 14 made the old welded sash non-touching. NPC pass 1 removes the welded sash,
+held props, paint and facing loop completely: the classic R6 look is owned by People.luau.
+This test keeps the path pair equal and asserts the welded part is gone from both.
+"""
 
 from __future__ import annotations
 
@@ -18,15 +23,13 @@ class MapPass17Round14(unittest.TestCase):
     def setUp(self) -> None:
         self.beta = text(BETA)
         self.map = text(MAP)
-        self.dress = self.beta[self.beta.index("local function dressOne"):self.beta.index("-- Every one turns")]
 
-    def test_sash_non_touching(self) -> None:
-        self.assertIn("sash.CanTouch = false", self.dress)
-        self.assertLess(self.dress.index("sash.CanTouch = false"), self.dress.index("sash.Parent = model"))
-
-    def test_sash_other_flags_kept(self) -> None:
-        for flag in ("sash.CanCollide = false", "sash.CanQuery = false", "sash.Massless = true"):
-            self.assertIn(flag, self.dress)
+    def test_no_welded_sash_or_prop_remains(self) -> None:
+        for source in (self.beta, self.map):
+            for gone in ("Accent sash", "sash.Parent = model", "WeldConstraint", "Instance.new(\"Weld\")",
+                         "buildProp", "Transform ="):
+                self.assertNotIn(gone, source, gone)
+            self.assertIn("no welded parts added", source)
 
     def test_map_copy_matches_beta(self) -> None:
         self.assertEqual(self.map, self.beta)
