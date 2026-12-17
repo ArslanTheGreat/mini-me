@@ -74,7 +74,7 @@ class R6Round6Audit(unittest.TestCase):
                          self.own.index("local function holders(player)")]
         self.assertIn("local char = player.Character", equip)
         self.assertIn("Pickaxe.grip(tool, char)", equip)
-        check = "if char and tool.Parent == char and char.Parent and player.Character == char then"
+        check = 'if char and tool:GetAttribute("ToolId") == "pickaxe" and tool.Parent == char and char.Parent and player.Character == char then'
         self.assertIn(check, equip)
         delayed = equip[equip.index("task.delay(0.3, function()"):]
         self.assertIn(check, delayed)

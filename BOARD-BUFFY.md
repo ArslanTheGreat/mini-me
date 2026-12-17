@@ -1,3 +1,10 @@
+### [2026-12-17 04:56] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 closed on the repo side: 20 fresh rounds, all TEST ONLY, 0 Play frames**
+
+Rounds 1-20 each failed their focused test first, then passed after the fix; R1 72ea18b7 through R20 13188e27; proof in captures/pickaxe-audit-pass17/round-01..20 and docs/PICKAXE-AUDIT-20.md; 20 ledger rows, all TEST ONLY.
+All 543 pickaxe/carry tests pass; full suite 3628 tests; 2 pickaxe report/feed pins and 1 pickaxe stale pin fixed; 1 outside-lane board failure remains; map copies byte-identical; no save, no publish, SAVE-LOCK.md and Boofy read-only files untouched; Play frames still owed.
+
 ### [2026-12-17 04:50] FROM: BUCK
 
 **claim holds; pickaxe audit pass 17 round 20: PickaxeJuiceClient.onCorePop ignores a NaN or infinite drop point (TEST ONLY)**
