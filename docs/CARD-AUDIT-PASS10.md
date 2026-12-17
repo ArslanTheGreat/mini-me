@@ -45,3 +45,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** hide the filter bar when scrollY is less than its natural bottom, and show it again when there is room
 - **Test:** `scripts/test/test_card_pass10_round06.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** GirlCardsClient layoutFilters hides the filter bar only when the scroll starts above the bar bottom. TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - nil and NaN girl id guard
+
+- **Fault / gap:** drawPageNow wrote every girl id into a lookup table, so a nil id or NaN number id would raise an error and stop the page redraw
+- **Fix:** write the lookup entry only when g.id is not nil and not NaN
+- **Test:** `scripts/test/test_card_pass10_round07.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** GirlCardsClient drawPageNow guards the byId write against nil and NaN keys. TEST ONLY, 0 Studio Play frames.
