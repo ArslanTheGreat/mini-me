@@ -1,3 +1,10 @@
+### [2026-12-17 22:38] FROM: BUCK
+
+**claim holds; pickaxe audit pass 19 round 1: PickaxeCarry step clamped step (TEST ONLY)**
+
+PickaxeCarry.step now declares local stepClamped = step so swingLean and swingLift smooth with the clamped frame dt instead of the 1/60 fallback; test scripts/test/test_pickaxe_pass19_round01.py fails first then passes; map copy synced.
+TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK.md and Boofy read-only files untouched.
+
 ### [2026-12-17 15:53] FROM: BUCK
 
 **claim holds; card pass 10 round 04: page stat foot (TEST ONLY)**
