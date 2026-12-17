@@ -78,7 +78,7 @@ class StrikeWindowTest(unittest.TestCase):
         self.assertIn("PickaxeClip.LENGTH_FRAMES = 20", self.clip)
         self.assertIn("PickaxeClip.CONTACT_FRAME = 7", self.clip)
         self.assertIn("PickaxeClip.FOLLOW_FRAME = 12", self.clip)
-        self.assertIn("local endFrame = PickaxeClip.FOLLOW_FRAME", self.juice)
+        self.assertIn("local endFrame = tonumber(PickaxeClip.FOLLOW_FRAME)", self.juice)
         self.assertIn("local fps = tonumber(PickaxeClip.FPS) or 30", self.juice)
         # no hard-coded frame window and no hard-coded second in the window
         self.assertNotIn("trailToFrame", self.juice)

@@ -464,9 +464,13 @@ end
 -- The trail window in seconds, read from the clip. It starts on frame 0 and ends on the clip's last
 -- follow-through frame, so a retimed clip moves the window with it and nothing here goes stale.
 function PickaxeJuice.windowFrames(): (number, number)
-	local endFrame = PickaxeClip.FOLLOW_FRAME
-	if type(endFrame) ~= "number" then
-		endFrame = (PickaxeClip.CONTACT_FRAME or 0) + (PickaxeClip.FOLLOW_FRAMES or 0)
+	-- Pass 20 round 9: a NaN, infinite or non-number FOLLOW_FRAME must fall back before the trail window.
+	local endFrame = tonumber(PickaxeClip.FOLLOW_FRAME)
+	if not endFrame or endFrame ~= endFrame or endFrame < 0 or math.abs(endFrame) == math.huge then
+		endFrame = (tonumber(PickaxeClip.CONTACT_FRAME) or 0) + (tonumber(PickaxeClip.FOLLOW_FRAMES) or 0)
+	end
+	if endFrame ~= endFrame or endFrame < 0 or math.abs(endFrame) == math.huge then
+		endFrame = 12
 	end
 	return 0, endFrame
 end

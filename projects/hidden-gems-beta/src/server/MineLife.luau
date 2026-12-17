@@ -362,7 +362,10 @@ local function healthOf(player: Player): number
 	local h = player:GetAttribute("Mine_Health")
 	-- Pass 6 round 13: a NaN health attribute must not poison the bar or the hurt math.
 	if type(h) == "number" and h == h then
-		return h
+		-- Pass 20 round 6: an infinite Mine_Health must fall back to full, not poison the hurt math.
+		if math.abs(h) ~= math.huge then
+			return h
+		end
 	end
 	return MAX_HEALTH
 end
@@ -376,6 +379,8 @@ local function hurt(player: Player, amount: number, from: Vector3)
 	if hum and type(hum.Health) == "number" and hum.Health <= 0 then return end
 	-- Pass 6 round 14: a NaN or negative creature hit must not poison the health bar.
 	if type(amount) ~= "number" or not (amount > 0) then return end
+	-- Pass 20 round 5: a positive infinite amount must not drop the bar to the floor in one hit.
+	if amount == math.huge then return end
 	-- a creature chips the bar and knocks you back, it never kills: the floor is 10
 	local hp = math.max(10, healthOf(player) - amount)
 	player:SetAttribute("Mine_Health", hp)
@@ -683,6 +688,11 @@ local function startRemotes()
 	-- holding a dead folder, so the arm swung and the Swing remote was nil. Reuse the folder, make only
 	-- missing remotes, and wire the Swing listener once for each Swing event.
 	local remotes = ReplicatedStorage:FindFirstChild("MineLifeRemotes")
+	-- Pass 20 round 8: a same-named child that is not a Folder must not be used as the remotes folder.
+	if remotes and not remotes:IsA("Folder") then
+		remotes:Destroy()
+		remotes = nil
+	end
 	if not remotes then
 		remotes = Instance.new("Folder")
 		remotes.Name = "MineLifeRemotes"

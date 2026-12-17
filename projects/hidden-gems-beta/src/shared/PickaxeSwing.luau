@@ -271,6 +271,12 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 		return 0
 	end
 	local hum = character:FindFirstChildOfClass("Humanoid")
+	-- Pass 20 round 14: a non-number Health must not error at the dead compare; a bad body cannot swing.
+	local humHealth = hum and tonumber(hum.Health)
+	if hum and (not humHealth or humHealth ~= humHealth or not (humHealth > 0) or math.abs(humHealth) == math.huge) then
+		print("[Swing] no living Humanoid: no swing")
+		return 0
+	end
 	if not hum or hum.Health <= 0 then
 		print("[Swing] no living Humanoid: no swing")
 		return 0
@@ -407,6 +413,12 @@ RunService.PreSimulation:Connect(function(dt)
 		-- Pass 5 round 19: a body whose Humanoid was removed also releases at once.
 		local hum = character:FindFirstChildOfClass("Humanoid")
 		if not hum then
+			PickaxeSwing.release(character)
+			active[character] = nil
+			continue
+		end
+		-- Pass 20 round 15: a non-number, NaN or infinite Health mid-swing releases the pose at once.
+		if hum and (type(hum.Health) ~= "number" or hum.Health ~= hum.Health or math.abs(hum.Health) == math.huge) then
 			PickaxeSwing.release(character)
 			active[character] = nil
 			continue

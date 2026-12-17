@@ -125,7 +125,20 @@ local function poolIntact(): boolean
 	return true
 end
 
+-- Pass 20 round 10: a non-number, NaN or non-positive pool size must fall back to a safe whole count.
+local function poolCount(value, fallback, cap): number
+	local n = tonumber(value) or fallback
+	if not n or n ~= n or n <= 0 or math.abs(n) == math.huge then
+		n = fallback
+	end
+	return math.clamp(math.floor(n), 1, cap)
+end
+
 local function ensurePool()
+	local chipCount = poolCount(CONFIG.chipCount, 12, 32)
+	local slashSlots = poolCount(CONFIG.slashSlots, 2, 4)
+	local slashSegments = poolCount(CONFIG.slashSegments, 7, 16)
+	local sparkCount = poolCount(CONFIG.sparkCount, 12, 24)
 	local folder = fxFolder()
 	if hitPool and hitPool.folder == folder and poolIntact() then
 		return hitPool
@@ -147,7 +160,7 @@ local function ensurePool()
 	ball.Parent = folder
 	made.flash = { part = ball, token = 0, tween = nil }
 
-	for _ = 1, CONFIG.chipCount do
+	for _ = 1, chipCount do
 		local chip = Instance.new("Part")
 		chip.Name = "HG_Chip"
 		chip.Size = Vector3.new(0.16, 0.16, 0.16) * 0.7
@@ -198,9 +211,9 @@ local function ensurePool()
 
 		table.insert(made.numbers, { part = host, billboard = billboard, label = label, token = 0, tween = nil, labelTween = nil })
 	end
-	for _ = 1, CONFIG.slashSlots do
+	for _ = 1, slashSlots do
 		local slot = { parts = {}, tweens = {}, token = 0 }
-		for _ = 1, CONFIG.slashSegments do
+		for _ = 1, slashSegments do
 			local arc = Instance.new("Part")
 			arc.Name = "HG_HitArc"
 			arc.Size = Vector3.new(CONFIG.slashLength, CONFIG.slashThickness, CONFIG.slashDepth)
@@ -218,7 +231,7 @@ local function ensurePool()
 		end
 		table.insert(made.slash, slot)
 	end
-	for _ = 1, CONFIG.sparkCount do
+	for _ = 1, sparkCount do
 		local spark = Instance.new("Part")
 		spark.Name = "HG_HitSpark"
 		spark.Size = Vector3.new(0.07, 0.07, 0.42)
@@ -464,6 +477,12 @@ local function slash(at: Vector3, colour: Color3)
 	hotMix = math.clamp(hotMix + streak, 0, 0.95)
 	hotMix = math.clamp(hotMix * Juice.hitStreakHot(state.hitHeat), 0, 0.95)
 	hotMix = math.clamp(hotMix * Juice.hitStreakSlash(state.hitHeat), 0, 0.95)
+	-- Pass 20 round 12: a corrupted nextSlash index must not index a nil slash slot.
+	local rawNext = tonumber(state.nextSlash)
+	if not rawNext or rawNext ~= rawNext or math.abs(rawNext) == math.huge then
+		rawNext = 0
+	end
+	state.nextSlash = math.floor(rawNext)
 	state.nextSlash = state.nextSlash % #made.slash + 1
 	local slot = made.slash[state.nextSlash]
 	slot.token += 1
@@ -853,7 +872,13 @@ local function chips(at: Vector3, colour: Color3)
 		return
 	end
 	local made = ensurePool()
-	for i = 1, CONFIG.chipCount do
+	local chipCount = poolCount(CONFIG.chipCount, 12, 32)
+	-- Pass 20 round 11: a corrupted chip timer must fall back before TweenInfo and the late hide delay.
+	local chipSeconds = tonumber(CONFIG.chipSeconds) or 0.5
+	if chipSeconds ~= chipSeconds or chipSeconds <= 0 or math.abs(chipSeconds) == math.huge then
+		chipSeconds = 0.5
+	end
+	for i = 1, chipCount do
 		made.nextChip = made.nextChip % #made.chips + 1
 		local slot = made.chips[made.nextChip]
 		local chip = slot.part
@@ -868,12 +893,12 @@ local function chips(at: Vector3, colour: Color3)
 		chip.Color = colour
 		chip.Transparency = 0
 		local away = Vector3.new(math.random(-10, 10) / 10, math.random(2, 10) / 10, math.random(-10, 10) / 10)
-		slot.tween = TweenService:Create(chip, TweenInfo.new(CONFIG.chipSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		slot.tween = TweenService:Create(chip, TweenInfo.new(chipSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
 			CFrame = chip.CFrame * CFrame.new(away * 1.6),
 			Transparency = 1,
 		})
 		slot.tween:Play()
-		task.delay(CONFIG.chipSeconds + 0.05, function()
+		task.delay(chipSeconds + 0.05, function()
 			-- Pass 10 round 11: a destroyed pooled chip must not be written by a late timer.
 			if slot.token == token and chip and chip.Parent then
 				chip.Transparency = 1

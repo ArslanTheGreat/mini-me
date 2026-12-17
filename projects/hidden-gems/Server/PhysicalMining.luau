@@ -60,6 +60,11 @@ end
 
 local function miningRemotes(): Folder?
 	local folder = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
+	-- Pass 20 round 7: a same-named child that is not a Folder must not be used as the remotes folder.
+	if folder and not folder:IsA("Folder") then
+		folder:Destroy()
+		folder = nil
+	end
 	if folder then
 		ensureRemotes(folder)
 		remotesFolder = folder

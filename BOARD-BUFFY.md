@@ -4,6 +4,90 @@
 
 Replaced plinth and seam rays with solidGroundAt using GetPartBoundsInBox, RespectCanCollide and folder exclusion in both copies. Focused test plus R2 regression pass; TEST ONLY, 0 Play frames; no save or publish.
 
+### [2026-12-17 23:26] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 16: MiningService onPrompt sanitizes hitInterval (TEST ONLY)**
+
+MiningService.onPrompt now reads Config.hitInterval as a finite positive number with a 0.4 s fallback before the cooldown compare.
+Round 16 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 15: PickaxeSwing PreSimulation guards a non-number Health (TEST ONLY)**
+
+PickaxeSwing PreSimulation now releases a mid-swing pose when Health is a non-number, NaN or infinite before the old dead and NaN checks.
+Round 15 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 14: PickaxeSwing playR6 guards a non-number Health (TEST ONLY)**
+
+PickaxeSwing.playR6 now reads hum.Health as a finite positive number before the existing dead compare, refusing a bad body.
+Round 14 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 13: PickaxeClient CharacterAdded checks the body parent (TEST ONLY)**
+
+PickaxeClient CharacterAdded now returns when char.Parent is nil after the 0.6 s settle wait, before reading the Humanoid.
+Round 13 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 12: PickaxeJuiceClient slash sanitizes nextSlash (TEST ONLY)**
+
+PickaxeJuiceClient.slash now reads state.nextSlash as a finite number and floors it before the existing modulo slot wrap.
+Round 12 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 11: PickaxeJuiceClient chips sanitizes chipSeconds (TEST ONLY)**
+
+PickaxeJuiceClient.chips now reads CONFIG.chipSeconds as a finite positive number with a 0.5 s fallback before TweenInfo and the hide delay.
+Round 11 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 10: PickaxeJuiceClient sanitizes the pool sizes (TEST ONLY)**
+
+PickaxeJuiceClient gained poolCount and ensurePool/chips now clamp chip, slash, segment and spark counts to finite whole values.
+Round 10 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 9: PickaxeJuice windowFrames rejects a non-finite FOLLOW_FRAME (TEST ONLY)**
+
+PickaxeJuice.windowFrames now reads FOLLOW_FRAME as a finite non-negative frame and falls back to the contact plus follow count, then 12.
+Round 09 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 8: MineLife replaces a non-Folder remotes child (TEST ONLY)**
+
+MineLife.startRemotes now destroys a same-named non-Folder MineLifeRemotes child before building the remotes folder.
+Round 08 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 7: PhysicalMining replaces a non-Folder remotes child (TEST ONLY)**
+
+PhysicalMining.miningRemotes now destroys a same-named non-Folder MineLifeRemotes child before using the folder.
+Round 07 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 6: MineLife healthOf falls back on an infinite attribute (TEST ONLY)**
+
+MineLife.healthOf now returns MAX_HEALTH when Mine_Health is infinite, keeping the existing NaN guard.
+Round 06 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 5: MineLife hurt rejects an infinite amount (TEST ONLY)**
+
+MineLife.hurt now returns on an infinite hit amount after the existing positive number guard.
+Round 05 test fails first then passes; all TEST ONLY, 0 Play frames.
+
 ### [2026-12-17 23:25] FROM: BUCK
 
 **claim holds; pickaxe audit pass 20 round 4: MineLife hitCreature rejects an infinite amount (TEST ONLY)**

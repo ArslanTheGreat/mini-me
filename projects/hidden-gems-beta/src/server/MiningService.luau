@@ -228,7 +228,12 @@ local function onPrompt(player, model, quiet)
 	local now = os.clock()
 	if not quiet then
 		local last = s.lastHit[player.UserId] or -math.huge
-		if now - last < (Config.hitInterval or 0.4) then
+		-- Pass 20 round 16: a non-number, NaN or non-positive hitInterval must fall back to 0.4 s.
+		local hitInterval = tonumber(Config.hitInterval) or 0.4
+		if hitInterval ~= hitInterval or hitInterval <= 0 or math.abs(hitInterval) == math.huge then
+			hitInterval = 0.4
+		end
+		if now - last < hitInterval then
 			return
 		end
 	end
