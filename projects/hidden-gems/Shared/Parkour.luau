@@ -369,11 +369,12 @@ function Parkour.step(state, input, dt)
 		end
 	elseif state.mode == "roll" then
 		local R = CFG.roll
-		state.speed = math.max(state.speed, R.speed)
 		if not R.on or state.t <= 0 then
 			state.mode = if grounded then "ground" else "air"
 			state.height = 0
 			state.ended = "roll"
+		else
+			state.speed = math.max(state.speed, R.speed)
 		end
 	elseif state.mode == "vault" then
 		local V = CFG.vault

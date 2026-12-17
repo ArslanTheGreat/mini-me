@@ -12,3 +12,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Verified:** TEST ONLY. Round 01 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
 **Play check:** slide on a flat floor, then switch CFG.slide.on off mid-slide; HG_ParkourMode leaves slide at once and HG_MoveWalkSpeed does not step down from a decay frame.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
+### Round 02 - Parkour roll switch off and expiry keep speed (fix)
+**Roasted:** The roll branch raised state.speed to CFG.roll.speed before checking CFG.roll.on or the timer. Turning roll off mid-roll or ending the timer on that frame still forced the plan to the roll speed floor.
+**Fixed:** The roll exit check now runs first; only an active roll (R.on and state.t > 0) applies the R.speed floor, while exit clears height and marks ended.
+**Verified:** TEST ONLY. Round 02 test failed first on old source, then passed after the fix; map copy synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** roll with Alt, then switch CFG.roll.on off or let the roll timer end; the plan speed is not raised and HG_ParkourMode returns to ground or air.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
