@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 6 ROUND 10
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass6_round10.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round10  # before fix
+F
+======================================================================
+FAIL: test_player_removing_cleans_assist (scripts.test.test_pickaxe_pass6_round10.PickaxePass6Round10Test.test_player_removing_cleans_assist)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass6_round10.py", line 18, in test_player_removing_cleans_assist
+    self.assertIn("local assist = assists[player]", block)
+AssertionError: 'local assist = assists[player]' not found in 'Players.PlayerRemoving:Connect(function(player)\n\t\tlastHit[player] = nil\n\t\tswingAt[player] = nil\n\tend)\n\tprint("[MineLife] started | " .. MineLife.report())\nend\n\nreturn MineLife'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round10  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0

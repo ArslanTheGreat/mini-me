@@ -930,6 +930,14 @@ function MineLife.start(Cavern, nodes)
 	Players.PlayerRemoving:Connect(function(player)
 		lastHit[player] = nil
 		swingAt[player] = nil
+		-- Pass 6 round 10: a leaving player's assist model must not stay in the world.
+		local assist = assists[player]
+		if assist then
+			assists[player] = nil
+			if assist.Parent then
+				assist:Destroy()
+			end
+		end
 	end)
 	print("[MineLife] started | " .. MineLife.report())
 end
