@@ -160,6 +160,10 @@ local function resolve(st)
 	if not arm:IsA("BasePart") or not torso:IsA("BasePart") then
 		return nil
 	end
+	-- Pass 12 round 7: the grip joint must still start on Right Arm, not another part.
+	if joint.Part0 ~= arm then
+		return nil
+	end
 	st.arm = arm
 	st.torso = torso
 	st.handle = handle
