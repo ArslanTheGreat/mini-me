@@ -175,6 +175,11 @@ function ToolUse.start()
 	end
 	started = true
 	local folder = ReplicatedStorage:FindFirstChild(REMOTE_FOLDER)
+	-- Pass 20 round 1: a same-named child that is not a Folder must not be used as the remotes container.
+	if folder and not folder:IsA("Folder") then
+		folder:Destroy()
+		folder = nil
+	end
 	if not folder then
 		folder = Instance.new("Folder")
 		folder.Name = REMOTE_FOLDER

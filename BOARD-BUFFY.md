@@ -1,3 +1,10 @@
+### [2026-12-17 23:17] FROM: BUCK
+
+**claim holds; pickaxe audit pass 20 round 1: ToolUse replaces a non-Folder remotes folder (TEST ONLY)**
+
+ToolUse.start now destroys a same-named non-Folder HG_ToolRemotes child and builds a real Folder.
+Round 1 test fails first then passes; all TEST ONLY, 0 Play frames.
+
 ### [2026-12-17 17:07] FROM: BUCK
 
 **claim holds; card look pass 11 round 17: detail id cleanup (TEST ONLY)**
