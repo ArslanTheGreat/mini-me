@@ -1,5 +1,11 @@
 ### [2026-12-17 17:21] FROM: BUCK
 
+**claim holds; world pass 7 round 7: QualityClient LOW no longer enables disabled lights (TEST ONLY)**
+
+lowLight saves the original enabled state and gates the parity rule on was == true in both copies. Focused test plus active QualityClient pins pass; TEST ONLY, 0 Play frames; no save or publish.
+
+### [2026-12-17 17:21] FROM: BUCK
+
 **claim holds; world pass 7 round 6: RushHud sanitizes Rush_Left (TEST ONLY)**
 
 Added secondsLeft rejecting non-finite values and clamping floor 0..86400 before %d formatting in both RushHud copies. Focused test fails first then passes; TEST ONLY, 0 Play frames; no save or publish.

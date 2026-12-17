@@ -49,4 +49,11 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round6.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 7 - QualityClient LOW keeps disabled lights off
+
+- **Fault / gap:** QualityClient.lowLight saved a light's enabled state but then set Enabled purely from its index parity, so entering LOW could turn on lights that were already disabled.
+- **Fix:** lowLight now saves the original Enabled state once and only enables a light in LOW when it was originally on and its index is even, in BETA and map copies.
+- **Test:** `scripts/test/test_world_pass6_round7.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

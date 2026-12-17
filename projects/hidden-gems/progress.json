@@ -8,7 +8,7 @@
   "features": [
     {
       "title": "World audit pass 7: 20 fresh walk-around rounds for HUD, lights, clipping and travel prompts (TEST ONLY)",
-      "detail": "Master's 2026-12-17 world pass 7 order after pass 6 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: BETA VillageCavern now starts MoodLight after RusticLook, capping map lights and toning bright whites. R2: FindGround rock lips and seam ledge now have CanTouch=false in both copies. R3: FloorPatch ground checks now fall back to a collision overlap for CanQuery=false floors in both copies. R4: FallSave now ignores non-finite root positions before they poison the ground net in both copies. R5: HoleGrid walkOnly no longer locks started=true and blocks a later real fill. R6: RushHud countdown now rejects NaN/infinite Rush_Left and clamps whole seconds."
+      "detail": "Master's 2026-12-17 world pass 7 order after pass 6 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: BETA VillageCavern now starts MoodLight after RusticLook, capping map lights and toning bright whites. R2: FindGround rock lips and seam ledge now have CanTouch=false in both copies. R3: FloorPatch ground checks now fall back to a collision overlap for CanQuery=false floors in both copies. R4: FallSave now ignores non-finite root positions before they poison the ground net in both copies. R5: HoleGrid walkOnly no longer locks started=true and blocks a later real fill. R6: RushHud countdown now rejects NaN/infinite Rush_Left and clamps whole seconds. R7: QualityClient LOW now leaves originally disabled lights off instead of enabling alternate ones."
     },
     {
       "title": "Card look pass 11: 20 fresh rounds for wider card depth, binder mounts, detail finish and safe ids (TEST ONLY)",
@@ -1364,7 +1364,8 @@
     "Focused test_world_pass7_round3 and active FloorPatch pins passed; R16-R20 fail-first checked.",
     "Focused test_world_pass7_round4 and 10 active FallSave pins passed.",
     "Focused test_world_pass7_round5 and active HoleGrid pins passed.",
-    "Focused test_world_pass7_round6 passed."
+    "Focused test_world_pass7_round6 passed.",
+    "Focused test_world_pass7_round7 and active QualityClient audit pins passed."
   ],
   "not_proven": [
     "Card look pass 2 Studio Play picture is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every change is TEST ONLY, no save and no publish, and by Master's rule a pass with no picture is not closed on the Play side.",
@@ -3338,10 +3339,11 @@
     "Studio Play on TahaLaptop still owed for the vault walk route and stray spawn pad; no Play frames in this pass.",
     "Studio Play on TahaLaptop still owed for a physics NaN fall recovery; no Play frames in this pass.",
     "Studio Play on TahaLaptop still owed for the surface route grid fill; no Play frames in this pass.",
-    "Studio Play on TahaLaptop still owed for an active rush countdown; no Play frames in this pass."
+    "Studio Play on TahaLaptop still owed for an active rush countdown; no Play frames in this pass.",
+    "Studio Play on TahaLaptop still owed for switching HIGH/LOW on a phone in a lit town; no Play frames in this pass."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "f5be1a3d10ed72c0a057c9daa00ca595752fa92e799400e46d7cc35abe6944c3",
+  "content_hash": "505eb3177ef55849fe460e5dc299c25966ab8835e3e04085087d22732064c169",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
@@ -3584,6 +3586,7 @@
     "FloorPatch ground detection now sees collidable CanQuery=false floors through an overlap fallback (TEST ONLY).",
     "FallSave now clears state and skips non-finite root positions instead of letting NaN poison the ground net (TEST ONLY).",
     "HoleGrid walkOnly now returns before setting started so diagnostic scans cannot block the real floor fill (TEST ONLY).",
-    "RushHud countdown now sanitizes Rush_Left through secondsLeft so bad attributes cannot crash the HUD (TEST ONLY)."
+    "RushHud countdown now sanitizes Rush_Left through secondsLeft so bad attributes cannot crash the HUD (TEST ONLY).",
+    "QualityClient lowLight now preserves disabled lights and only halves the originally enabled lights (TEST ONLY)."
   ]
 }

@@ -32,10 +32,12 @@ local function lowPart(d)
 end
 
 local function lowLight(l, index)
-	if savedLights[l] == nil then
-		savedLights[l] = l.Enabled
+	local was = savedLights[l]
+	if was == nil then
+		was = l.Enabled
+		savedLights[l] = was
 	end
-	l.Enabled = (index % 2 == 0)
+	l.Enabled = was == true and (index % 2 == 0)
 end
 
 local function disconnectLow()
