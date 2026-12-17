@@ -1,3 +1,10 @@
+### [2026-12-17 13:39] FROM: BUCK
+
+**claim holds; NPC pass 2 v794 close-out: 20 rounds pushed (TEST ONLY)**
+
+20 fresh tests fail-first then pass; proof docs/NPC-AUDIT-PASS2.md; 20 hashed TEST ONLY ledger rows; merged origin/main; 0 Studio Play frames, no save/publish.
+R6/C0 only, never Right Shoulder.Transform, no R15; Boofy read-only files and other lanes untouched; Studio Play checklist owed on TahaLaptop.
+
 ### [2026-12-17 13:33] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 4002 (TEST ONLY)**
@@ -9,6 +16,8 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 **claim holds; world pass 2 synced with current main: mirror 4000 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4000; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:33] FROM: BUCK
 
 **claim holds; NPC pass 2 v794 round 20: walker_two clear of spawn and loop start (TEST ONLY)**
 

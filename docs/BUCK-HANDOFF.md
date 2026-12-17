@@ -1,3 +1,9 @@
+## Update 2026-12-17 13:36 Central (Thursday) (BUCK) - NPC pass 2 v794 close-out (TEST ONLY)
+
+- **NPC pass 2:** 20 fresh rounds on the v794 baseline, each test failed first then passed (`test_npc_pass2_round01..20`, Ran 20 tests OK); proof in `docs/NPC-AUDIT-PASS2.md`; 20 hashed TEST ONLY ledger rows; BETA and map copies synced for shared NPC files.
+- **Fixes:** varied R6 heights/widths and named faces/brows; Y-yaw head look and X-pitch walk with C0 only; walkers pause near players, step safely when stuck, sample paths every 4 studs, use larger R6 clearance and occupied spots; standers non-colliding; client creature idle skips people and hidden girls; talk only real people, fresh lines, one prompt per model, per-model memory, VILLAGER empty-name fallback, word-safe line trim, G quest prompt, hidden girls away from portal, walker_two clear of spawn.
+- **Lock / Play:** `SAVE-LOCK.md` read only; Boofy's 13 read-only files and other lanes untouched; R6 only, joint C0 only, never `Right Shoulder.Transform`, no R15; no save, no publish; 0 Studio Play frames; Studio Play checklist owed on TahaLaptop in `docs/NPC-AUDIT-PASS2.md`.
+
 ## Update 2026-12-17 13:33 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4002 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.

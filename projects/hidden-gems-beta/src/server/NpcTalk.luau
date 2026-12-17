@@ -199,13 +199,17 @@ function NpcTalk.start()
 	for _, model in ipairs(workspace:GetDescendants()) do
 		if isPerson(model) then
 			model:SetAttribute("HG_TalkDressed", true)
-			local prompt = nil
+			local prompt = model:FindFirstChild("HG_TalkPrompt")
+			if prompt and not prompt:IsA("ProximityPrompt") then
+				prompt:Destroy()
+				prompt = nil
+			end
 			local children = {}
 			for _, child in ipairs(model:GetChildren()) do
 				table.insert(children, child)
 			end
 			for _, child in ipairs(children) do
-				if child.Name == "HG_TalkPrompt" then
+				if child ~= prompt and child.Name == "HG_TalkPrompt" then
 					if prompt == nil and child:IsA("ProximityPrompt") then
 						prompt = child
 					else

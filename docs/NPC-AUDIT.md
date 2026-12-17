@@ -1,4 +1,4 @@
-> **v794 fresh start (2026-12-17):** this file records the superseded pre-restore pass 1 (`b12bcfc7`). The current pass 1 audit on the restored v794 baseline is `docs/NPC-AUDIT-PASS1.md` (fix commit `28ffe30f`). Everything below is historical only and is not the current v794 state.
+> **v794 fresh start (2026-12-17):** this file records the superseded pre-restore pass 1 (`b12bcfc7`). The current pass 1 audit on the restored v794 baseline is `docs/NPC-AUDIT-PASS1.md` (fix commit `28ffe30f`). Everything below is historical only and is not the current v794 state. Pass 2 on the same v794 baseline is complete on the repo side (TEST ONLY, 0 Studio Play frames): `docs/NPC-AUDIT-PASS2.md`.
 
 # NPC audit and pass 1 fixes (2026-12-17, BUCK)
 
