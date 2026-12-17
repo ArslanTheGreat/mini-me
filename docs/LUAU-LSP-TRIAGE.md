@@ -664,3 +664,54 @@ failures: `test_every_push_posts` (older heading-less commits), `test_standing_r
 (`BOARD-BOOFY.md` silent), and `test_project_tree` (`server/ServerGuard.luau` looks up
 `ReplicatedStorage.HG_Beta_PlaceInfo`, which `default.project.json` does not build).
 The last one is pre-existing and outside these 4 harnesses.
+
+## Batch 9 - final cleanup (2026-12-17)
+
+Scope: `projects/hidden-gems-beta/src` only. Repo work only, no Studio. Re-ran the tooling the
+repo now documents (`make sourcemap` and `make lint` from the repo root, after
+`bash scripts/setup_tools.sh rojo luau-lsp`): rojo 7.7.1, luau-lsp 1.70.1, globalTypes.d.luau
+20,016 lines. `make lint` still exits 2 (the analyzer exits 1) while findings remain.
+
+### Findings before this batch
+
+The source tree moved since Batch 7 (`origin/main` at `79c5197e`), so two new table-shape
+findings were present on this run: `NpcTalk.dressed` (map pass 9) and `MovePoseRunner.flatYaw`
+(movement pass 4). Raw output: **8 lines**. Unique file:line findings: **6** in 5 files
+(`MovePoseRunner.luau:194` and `:645` are each printed twice by `make lint`).
+
+| File:line | Finding | Cause |
+| --- | --- | --- |
+| `server/NpcTalk.luau:73:10` | `TypeError: Key 'dressed' not found in table 'NpcTalk'` | Table-shape declaration-order false positive: `NpcTalk.dressed` was first assigned later in `start`, yet read in the second-start guard. |
+| `server/Shop.luau:120:20` | `TypeError: Unknown require: game/ServerScriptService/Outfitters` | Place-only script, absent from the repo (Batch 7/8). |
+| `client/PhotoModeClient.luau:16:7` | `LocalUnused: watchedGui` | Movement file; line pinned by `scripts/test/test_movement_pass1_round08.py` (Batch 3/7). |
+| `client/MovePoseRunner.luau:194:20` | `TypeError: Key 'flatYaw' not found in table 'MovePoseRunner'` | Table-shape declaration-order false positive: `MovePoseRunner.flatYaw` is declared at line 714 after its call sites; movement file. |
+| `client/MovePoseRunner.luau:645:26` | `TypeError: Key 'flatYaw' not found in table 'MovePoseRunner'` | Same helper, same cause; movement file. |
+| `client/MineLifeClient.luau:159:2` | `TypeError: Value of type 'Tween?' could be nil` | Optional-narrowing false positive; pickaxe stream file (Batch 4/5/7). |
+
+### Fix in this batch (1 finding cleared)
+
+| File:line | Change | Findings cleared |
+| --- | --- | ---: |
+| `server/NpcTalk.luau` | Added `NpcTalk.dressed = 0` at the top of the module, beside the other `NpcTalk` fields, with a comment that `start` sets it and the second-start guard reads it. The read still has `or 0`; no runtime behaviour changes. | 1 |
+
+Added `scripts/test/test_luau_lsp_batch9.py` (source check that `NpcTalk.dressed = 0` is declared
+once, after `local NpcTalk = {}` and before `function NpcTalk.start()`).
+
+### Findings after this batch
+
+Fresh `make lint`: **7 raw lines**, **5 unique findings** in 4 files: 4 `TypeError` and 1
+`LocalUnused`. No `SameLineStatement`, `CommentDirective`, `LocalShadow`, `ImportUnused`,
+`DuplicateFunction` or `FunctionUnused` findings remain.
+
+### Final disposition of the 5 open findings
+
+| File:line | Disposition | Reason |
+| --- | --- | --- |
+| `server/Shop.luau:120` `Outfitters` require | **External / place-only, open** | `ServerScriptService/Outfitters` is Boofy's place-only script and is not in the repo; a stub is forbidden by `docs/SAVE-SAFETY.md` and guarded by `scripts/test/test_save_safety.py`; `Shop.luau` is Boofy's read-only synced copy. |
+| `client/PhotoModeClient.luau:16` `watchedGui` | **Movement file, open** | Movement stream is locked and out of scope for this batch; the line is pinned by `scripts/test/test_movement_pass1_round08.py`. |
+| `client/MovePoseRunner.luau:194`, `:645` `flatYaw` | **Movement file, open** | Movement stream is locked and out of scope; same declaration-order false positive as `Save.toast` and `NpcTalk.dressed`, cleared when the movement stream is open. |
+| `client/MineLifeClient.luau:159` `Tween?` | **Pickaxe file, open** | Pickaxe stream is out of scope; the tween is assigned immediately before `:Play()`. |
+
+No finding was silenced with a lint directive or a weakened test. No movement file, pickaxe
+file, `RusticShapes.luau`, `SAVE-LOCK.md`, `BOARD-BOOFY.md`, parked chibis/mine file or Studio
+work was touched.

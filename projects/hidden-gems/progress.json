@@ -7,6 +7,10 @@
   "experience_url": "https://www.roblox.com/games/10782124458",
   "features": [
     {
+      "title": "Luau LSP Batch 9 final cleanup: NpcTalk dressed field declared (TEST ONLY)",
+      "detail": "Re-ran make sourcemap and make lint (luau-lsp 1.70.1) on origin/main 79c5197e: 6 unique findings in 5 files before, 5 unique findings in 4 files after. projects/hidden-gems-beta/src/server/NpcTalk.luau now declares NpcTalk.dressed = 0 beside the other fields before NpcTalk.start reads it in the second-start guard, clearing the table-shape TypeError with no runtime change; scripts/test/test_luau_lsp_batch9.py added. The remaining findings are recorded open with reasons in docs/LUAU-LSP-TRIAGE.md: Shop Outfitters require (Boofy place-only, not in repo), PhotoModeClient watchedGui and MovePoseRunner flatYaw x2 (movement stream), MineLifeClient Tween? (pickaxe stream). No movement, pickaxe, RusticShapes, SAVE-LOCK, BOARD-BOOFY, parked or Studio work touched."
+    },
+    {
       "title": "Live BETA mining wiring: Roster carries the 50-girl mining table so GemkinMine sees 50 girls and 100 abilities (TEST ONLY)",
       "detail": "Repo projects/hidden-gems-beta/src/shared/Roster.luau now holds the live GemkinMining 50-girl table (43 Roster ids plus 7 notyet girls roselle, isolde, nellmoon, sakura, oren, vireo, halo) and attaches girl.mining to every row: tier, rarity, mineral, role, Power, Speed, Luck, Endurance, total, personality and 2 abilities each (100 total). Roster.all is 50, Roster.placed() stays 43, Roster.unplaced() is 7, and Roster.zones.notyet is built=false. pippa, anwe, lyn and letty keep both first-ability names (repo Roster sentence and live mining-table name); the canonical-name call stays open. scripts/test/test_live_mining_wiring.py has 5 tests (fails on the old Roster with 0 girls with .mining). TEST ONLY: live GemkinMine/GemkinMining scripts were not copied into the repo, the live place was not edited, and a live Studio read-back plus one Play check are still needed."
     },
@@ -821,7 +825,7 @@
     "Rojo built the place to build/Hidden Gems.rbxlx with the archipelago builder, Future lighting and the seven-vehicle bay.",
     "The v57 static contract and headless spec cover seven disconnected 860-stud islands, the 3,980-stud ocean, an 860-stud Skyreach at Y 330, six vehicles including the level-1 ferry, open-water water/sub spawns, every passenger prompt, walkable beaches, headlands, skerries, the lowered lake, the reef boardwalk/dome and the single warm presentation owner. The headless spec also proves the meadow gate, camp and cairn mapped points land on the built coordinates now that content and landmarks share one scale, and that every island exposes a layout-owned landmark clearance for scatter.",
     "ArchipelagoLayout.validate() rejects overlapping islands, a channel under 120 studs, a dock that overreaches its island, an ocean surface at or above the land and a sky island below Y 250; the headless spec runs the same plan.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 2331 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 2334 Python tests mirrored.",
     "The source/content digest gate and local docs/link gate pass through maintain.py with 2232 Python tests mirrored.",
     "Mythical sighting probe: the new module attached to the existing LivingWorld Aurora at Frost Ridge; the still shows the beam and the stag; the module does not build a second body. The build, strict analyze and 526 tests pass.",
     "Brain: python3 scripts/research_brain.py writes state, report and history; --check passes. MuseSpotlight spec pins the daily rule. The spotlight Muse earns 2 bond points per vein; the HUD shows +2 BOND.",
@@ -1084,7 +1088,7 @@
     "Map pass 9 rounds 1 to 20: rounds 1 to 3 and 5 to 20 fixed with tests only, round 4 skipped in Boofy read-only WalletHud and GuidanceHud; pass 9 final QC green with 56 pass 9 tests; no Studio Play proof and no round marked done."
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
-  "content_hash": "1fb51b81ccdc3178886140b7b063ecf654ab6e90032c09fdd16fcdabfec76eef",
+  "content_hash": "527014c10a9f554447cf56613c288b0fa298db2c919472de8fd784e3eb92d873",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ]

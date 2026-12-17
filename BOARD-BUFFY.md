@@ -30,6 +30,12 @@ Pass 9 plan is on main with 20 rounds (round 4 skipped read-only, the rest fixed
 
 MovePose.step input.heading selects the camera-relative ANGLES row; MovePoseRunner.tick passes heading = runner.heading and turn mirrors state.direction; baseline OK, 735 lines and pinned lines kept; pass 7 HG_PoseYaw and all open records re-checked; added docs/MOVEMENT-AUDIT-PASS8.md (20 TEST ONLY rounds) and 20 pass 8 tests.
 Full suite 2313 tests with 2 pre-existing failures (every-push-posts, standing-rules) and 258 skipped; sprint lean untouched; exact-pole roll, [est] 0.80, stride pop, lateral slide and one-frame row target lag stay recorded; no Studio Play; rebased onto origin main keeping both sides of shared docs.
+### [2026-12-17 02:56] FROM: BUCK
+
+**claim holds; luau-lsp Batch 9 final cleanup: NpcTalk dressed declared, remaining 5 findings recorded open**
+
+make sourcemap + make lint (luau-lsp 1.70.1) on 79c5197e: 6 unique findings before, 1 fixed in server/NpcTalk.luau (NpcTalk.dressed = 0 before start; test_luau_lsp_batch9.py added), 5 unique findings after (4 TypeError, 1 LocalUnused).
+Open with reasons in docs/LUAU-LSP-TRIAGE.md: Shop Outfitters require (Boofy place-only), PhotoModeClient watchedGui and MovePoseRunner flatYaw x2 (movement stream), MineLifeClient Tween? (pickaxe stream); suite 2334 tests, 2 known failures, maintain/queue/proof/truth/day checks pass; no Studio.
 
 ### [2026-12-17 02:47] FROM: BUCK
 

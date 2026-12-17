@@ -20,6 +20,8 @@ NpcTalk.REACH = 10
 NpcTalk.MAX_LINES = 3
 NpcTalk.MAX_LINE = 46
 NpcTalk.SECOND_PRESS = 12
+-- Set by start, read by a second start's guard; declared here so the table shape is complete.
+NpcTalk.dressed = 0
 
 -- One to three short lines a role. The first role word in the model name picks the lines.
 NpcTalk.LINES = {
