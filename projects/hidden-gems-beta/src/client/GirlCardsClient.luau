@@ -78,6 +78,7 @@ edge.Position = UDim2.new(1, -HudLayout.MARGIN, 0, 96)
 -- pass 231: the edge stack follows the wider 96 x 140 card face
 edge.Size = UDim2.new(0, CardArt.W + 4, 0, CardArt.H + 4)
 edge.BackgroundTransparency = 1
+edge.Visible = false
 edge.Parent = gui
 
 local edgeTitle = Instance.new("TextLabel")
@@ -90,6 +91,15 @@ edgeTitle.TextColor3 = Color3.fromRGB(214, 201, 176)
 -- Pass 123: a display name, never a raw key hint. HudLayout.displayName turns "Party [Q]" into "Party".
 edgeTitle.Text = HudLayout.displayName("PARTY")
 edgeTitle.Parent = edge
+local edgeRule = Instance.new("Frame")
+edgeRule.Name = "Title rule"
+edgeRule.Position = UDim2.new(0, 0, 0, 16)
+edgeRule.Size = UDim2.new(1, 0, 0, 1)
+edgeRule.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+edgeRule.BackgroundTransparency = 0.35
+edgeRule.BorderSizePixel = 0
+edgeRule.ZIndex = 1
+edgeRule.Parent = edge
 
 local edgeCards = {}
 
@@ -105,6 +115,7 @@ local function drawEdge()
 			table.insert(others, g)
 		end
 	end
+	edge.Visible = #others > 0
 	for i, girl in ipairs(others) do
 		local slot = Instance.new("Frame")
 		slot.Name = "Slot " .. girl.id

@@ -1,3 +1,7 @@
+## Update 2026-12-17 13:34 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4006; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:34 Central - world audit pass 2 round 12 (TEST ONLY)
 
 - World pass 2 round 12 (TEST ONLY): VerdantRoots pulse glare capped at 1.35; focused 2 OK; 0 Studio Play frames.

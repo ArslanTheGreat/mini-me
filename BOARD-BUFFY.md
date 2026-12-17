@@ -1,10 +1,28 @@
 ### [2026-12-17 13:34] FROM: BUCK
 
+**claim holds; world pass 2 synced with current main: mirror 4006 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4006; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:34] FROM: BUCK
+
 **claim holds; world pass 2 round 12: Verdant Roots pulse light capped below glare (TEST ONLY)**
 
 Reduced the VerdantRoots pulse PointLight peak from Brightness 2.2 to 1.35 in BETA and map copies; base 1.0 and timing kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:33] FROM: BUCK
+
+**claim holds; card pass 3 round 07: party edge hides when empty (TEST ONLY)**
+
+GirlCardsClient hides the PARTY edge when no second card exists and shows it when others are present.
+test_card_pass3_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:32] FROM: BUCK
+
+**claim holds; card pass 3 round 06: party edge title rule (TEST ONLY)**
+
+GirlCardsClient adds a 1 px neutral Title rule at y 16 under PARTY; slots, swap tap and edge draw kept.
+test_card_pass3_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 **claim holds; world pass 2 synced with current main: mirror 4002 (TEST ONLY)**
 
