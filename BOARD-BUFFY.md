@@ -4,7 +4,41 @@
 
 Round commits R1 41e73aae..R20 d868a540; merge 49d3b679 brought current main 48dc4d1f (card pass 2, world audit pass 1); shoulder carry idle/walk/sprint/jump, fast off-shoulder before contact 7, soft return with 0.04 s beat, three-swing rhythm, stage slash/impact/sparks; map copies byte-identical; locked contract kept.
 603 pickaxe tests OK; merged full suite 3959 tests with 2 stale count-mirror failures fixed by mirroring 3959 and 13 outside-lane NPC errors (no luau binary); card pass 1 tests now green on merged main 48dc4d1f, they failed on pre-merge 61fd63c4; proof docs/PICKAXE-AUDIT-PASS2.md, 20 ledger rows TEST ONLY; no save, no publish, SAVE-LOCK untouched; Play checklist owed on TahaLaptop.
+### [2026-12-17 13:34] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4006 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4006; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:34] FROM: BUCK
+
+**claim holds; world pass 2 round 12: Verdant Roots pulse light capped below glare (TEST ONLY)**
+
+Reduced the VerdantRoots pulse PointLight peak from Brightness 2.2 to 1.35 in BETA and map copies; base 1.0 and timing kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:33] FROM: BUCK
+
+**claim holds; card pass 3 round 07: party edge hides when empty (TEST ONLY)**
+
+GirlCardsClient hides the PARTY edge when no second card exists and shows it when others are present.
+test_card_pass3_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:32] FROM: BUCK
+
+**claim holds; card pass 3 round 06: party edge title rule (TEST ONLY)**
+
+GirlCardsClient adds a 1 px neutral Title rule at y 16 under PARTY; slots, swap tap and edge draw kept.
+test_card_pass3_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+**claim holds; world pass 2 synced with current main: mirror 4002 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4002; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:33] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 4000 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4000; 0 Studio Play frames, no save or publish.
 
 **claim holds; NPC pass 2 v794 round 20: walker_two clear of spawn and loop start (TEST ONLY)**
 
@@ -40,6 +74,16 @@ TalkBox showed ITEM when an empty or whitespace name arrived because HudLayout.d
 test_npc_pass2_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:32] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3997 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3997; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 13:32] FROM: BUCK
+
+**claim holds; world pass 2 round 11: Village reveal show rejects non-string text (TEST ONLY)**
+
+Added a type(text) ~= string early return at the top of VillageReveal.show before string.match; BETA and map copy updated. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 **claim holds; card pass 3 round 05: collection scroll bottom padding (TEST ONLY)**
 

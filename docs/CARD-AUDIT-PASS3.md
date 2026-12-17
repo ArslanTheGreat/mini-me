@@ -48,4 +48,18 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass3_round05.py` failed first, then passed; pass 1 rounds 14 and 15 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 6 - party edge title rule
+
+- **Fault / gap:** the PARTY title floated over the edge cards with no divider, unlike the framed card face under it.
+- **Fix:** added a 1 px `Title rule` at y 16 across the edge width in neutral stone `Color3.fromRGB(110, 103, 92)` at 0.35 transparency, ZIndex 1. Slots, sizes, swap tap and edge draw are unchanged.
+- **Test:** `scripts/test/test_card_pass3_round06.py` failed first, then passed; pass 1 rounds 14 and 15 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - party edge hides when there is no second card
+
+- **Fault / gap:** the PARTY edge and its title stayed on screen with only the lead girl in the party, leaving an empty label over the world.
+- **Fix:** set initial `edge.Visible = false` and in `drawEdge` set `edge.Visible = #others > 0` before placing slots. Two or three party cards still show, swap tap and edge layout are unchanged.
+- **Test:** `scripts/test/test_card_pass3_round07.py` failed first, then passed; pass 1 rounds 14 and 15 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

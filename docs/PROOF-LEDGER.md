@@ -1243,15 +1243,27 @@ One row per world audit pass 1 round (1 to 20). One row per map pass 3 round (1 
 | world pass 2 | 9 | Fault: PhotoHelper.floorUnder ray could land on water because it lacked IgnoreWater. Fix: added params.IgnoreWater = true alongside RespectCanCollide and kept the fallback in BETA and map copies. | 8d275efe | TEST ONLY |
 
 | world pass 2 | 8 | Fault: PhotoHelper.shoot cast a zero/negative sight ray when the target was within 0.5 studs. Fix: guarded the ray with dist > 0.5 and reported too close to sight otherwise in BETA and map copies; floorUnder line untouched. | pending | TEST ONLY |
-| card pass 3 | 1 | Fault/gap: billboard redraw signature covered met/bond only. Fix: include name, rarity, zoneName and artId in refreshCardArt signature; one draw path kept. No Boofy read-only file touched. | pending | TEST ONLY |
-| card pass 3 | 2 | Fault/gap: unmet billboard kept last breathing scale. Fix: else branch resets gui.Size to CARD_W_SCALE, CARD_H_SCALE; met breathe and loop guard kept. No Boofy read-only file touched. | pending | TEST ONLY |
+| world pass 2 | 10 | Fault: VillageReveal coreCount printed NaN/infinite or negative fractional BETA_Cores. Fix: coreCount rejects non-number/non-finite values with 0 and floors/clamps the rest with math.max(0, ...) in BETA and map copies. | e88cef5f | TEST ONLY |
+
 | npc pass 2 v794 | 16 | Fault: TalkBox showed ITEM when an empty or whitespace name arrived because HudLayout.displayName fallback is Item. Fix: trim the speaker through short(name), use Villager when empty, then upper-case for the title. | pending | TEST ONLY |
 | world pass 2 | 10 | Fault: VillageReveal coreCount printed NaN/infinite or negative fractional BETA_Cores. Fix: coreCount rejects non-number/non-finite values with 0 and floors/clamps the rest with math.max(0, ...) in BETA and map copies. | pending | TEST ONLY |
 
 | card pass 3 | 3 | Fault/gap: floating card had no backing against bright or dark world. Fix: Card back plate centred at 1.04 x 1.03, #12100E at 0.35 transparency, soft 0.08 corner, ZIndex 0; one draw path kept. No Boofy read-only file touched. | pending | TEST ONLY |
-| card pass 3 | 4 | Fault/gap: rarity tier headers ran into card grids. Fix: Header rule 1 px at y 20, full width, #463E3A at 0.25 transparency, ZIndex 31; grid sizes and breakpoints kept. No Boofy read-only file touched. | pending | TEST ONLY |
-| card pass 3 | 5 | Fault/gap: last card row sat tight against scroll bottom. Fix: scrollPad.PaddingBottom 12 px beside 6 px right pad; grid and layout filters kept. No Boofy read-only file touched. | pending | TEST ONLY |
+| world pass 2 | 11 | Fault: VillageReveal.show called string.match on a non-string argument. Fix: added a type(text) ~= string early return before matching in BETA and map copies. | ecf3d5bd | TEST ONLY |
+
+| world pass 2 | 11 | Fault: VillageReveal.show called string.match on a non-string argument. Fix: added a type(text) ~= string early return before matching in BETA and map copies. | pending | TEST ONLY |
+
+
 | npc pass 2 v794 | 17 | Fault: TalkBox.short cut long lines at letter 45 and could split a word in half. Fix: cut at the last space within the limit and append a full stop, falling back to a hard cut only when there is no space. | pending | TEST ONLY |
 | npc pass 2 v794 | 18 | Fault: Guidance QuestPrompt and NpcTalk Talk prompt both used E on Marlow, Sedge and Bram, so the two prompts competed. Fix: Guidance attach sets KeyboardKeyCode = Enum.KeyCode.G in BETA and map copies; E stays Talk. | pending | TEST ONLY |
 | npc pass 2 v794 | 19 | Fault: Hidden Deep Well girls stood at portal +-9, 7 (18 apart, about 11.4 from the portal centre) near the ring stones. Fix: move their spots to portal +-13, 11, 26 studs apart and about 17 from the centre, in BETA and map copies. | pending | TEST ONLY |
 | npc pass 2 v794 | 20 | Fault: Walker_two began at 4000,800 while its loop started at 4000,806, and the loop passed 6 studs from the player spawn at 4000,812. Fix: start and loop now use 4012..4060 x 778..800, at least 16 studs from spawn and still over 10 from every stander. | pending | TEST ONLY |
+| world pass 2 | 12 | Fault: VerdantRoots pulse light tweened to Brightness 2.2 and glared on each damage tick. Fix: capped the pulse target to Brightness 1.35 (base 1.0 kept) in BETA and map copies. | pending | TEST ONLY |
+
+| card pass 3 | 1 | Fault/gap: billboard redraw signature covered met/bond only. Fix: include name, rarity, zoneName and artId in refreshCardArt signature; one draw path kept. No Boofy read-only file touched. | pending | TEST ONLY |
+| card pass 3 | 2 | Fault/gap: unmet billboard kept last breathing scale. Fix: else branch resets gui.Size to CARD_W_SCALE, CARD_H_SCALE; met breathe and loop guard kept. No Boofy read-only file touched. | pending | TEST ONLY |
+| card pass 3 | 3 | Fault/gap: floating card had no backing against bright or dark world. Fix: Card back plate centred at 1.04 x 1.03, #12100E at 0.35 transparency, soft 0.08 corner, ZIndex 0; one draw path kept. No Boofy read-only file touched. | pending | TEST ONLY |
+| card pass 3 | 4 | Fault/gap: rarity tier headers ran into card grids. Fix: Header rule 1 px at y 20, full width, #463E3A at 0.25 transparency, ZIndex 31; grid sizes and breakpoints kept. No Boofy read-only file touched. | pending | TEST ONLY |
+| card pass 3 | 5 | Fault/gap: last card row sat tight against scroll bottom. Fix: scrollPad.PaddingBottom 12 px beside 6 px right pad; grid and layout filters kept. No Boofy read-only file touched. | pending | TEST ONLY |
+| card pass 3 | 6 | Fault/gap: PARTY edge title had no divider. Fix: 1 px Title rule at y 16 in #6E675C at 0.35 transparency, ZIndex 1; slots, swap tap and edge draw kept. No Boofy read-only file touched. | pending | TEST ONLY |
+| card pass 3 | 7 | Fault/gap: PARTY edge stayed visible with no other cards. Fix: initial edge.Visible false and drawEdge sets edge.Visible = #others > 0; swap tap and layout kept. No Boofy read-only file touched. | pending | TEST ONLY |
