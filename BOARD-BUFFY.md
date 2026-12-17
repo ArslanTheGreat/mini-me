@@ -3,6 +3,11 @@
 **claim holds; pickaxe feel pass 3 round 15: shared hit palette tints slash and sparks (TEST ONLY)**
 
 adds PickaxeJuice.hitHot(stage) with finite RGB channel clamps from STAGE_SWING hot rows; slash and sparks use Juice.hitHot(stage) as their hot colour. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+**claim holds; card pass 4 round 09: party edge title dark stroke (TEST ONLY)**
+
+GirlCardsClient adds a dark stroke to the PARTY edge title for readability over bright world areas.
+test_card_pass4_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 **claim holds; world pass 3 synced with current main: mirror 4080 (TEST ONLY)**
 
 Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4080; 0 Studio Play frames, no save or publish.
