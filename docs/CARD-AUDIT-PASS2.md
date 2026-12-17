@@ -70,4 +70,11 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round08.py` failed first, then passed; pass 1 rounds 9 and 12 and card plate / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - title bar static stone gradient
+
+- **Fault / gap:** even with the top highlight, the title bar fell off as a flat dark block against the 2 px rim.
+- **Fix:** added a static `UIGradient` named `Title bevel` on the title bar, colour `ColorSequence` from neutral stone `#3A322C` to `#26211D`, rotation 90, parent `titleBar`. It is a quiet stone bevel, not an animated finish; no tween.
+- **Test:** `scripts/test/test_card_pass2_round09.py` failed first, then passed; all 20 pass 1 round tests and card plate / pictures / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

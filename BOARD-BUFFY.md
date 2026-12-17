@@ -1,5 +1,12 @@
 ### [2026-12-17 13:06] FROM: BUCK
 
+**claim holds; card pass 2 round 09: title bar static stone gradient (TEST ONLY)**
+
+Title bevel UIGradient, neutral #3A322C to #26211D, rotation 90, parent titleBar, no tween.
+test_card_pass2_round09 failed first then passed; all pass 1 round tests green; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:06] FROM: BUCK
+
 **claim holds; card pass 2 round 08: tap page bond bar and level line (TEST ONLY)**
 
 Bond track/fill in rank colour at 0.09, 0.86 and Bond line LV n - BOND p%; heritage moved to 0.94.

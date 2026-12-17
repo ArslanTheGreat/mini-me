@@ -576,6 +576,11 @@ function CardArt.draw(parent, g, opts)
 	local titleBar = frame(root, "Title bar", UDim2.fromOffset(CardArt.TITLE_BAR.x, CardArt.TITLE_BAR.y),
 		UDim2.fromOffset(CardArt.TITLE_BAR.w, CardArt.TITLE_BAR.h), TITLE_BAR_INK)
 	titleBar.ZIndex = 1
+	local titleGrad = Instance.new("UIGradient")
+	titleGrad.Name = "Title bevel"
+	titleGrad.Color = ColorSequence.new(Color3.fromRGB(58, 50, 44), Color3.fromRGB(38, 33, 29))
+	titleGrad.Rotation = 90
+	titleGrad.Parent = titleBar
 	local titleTop = frame(root, "Title highlight", UDim2.fromOffset(CardArt.TITLE_HIGHLIGHT.x, CardArt.TITLE_HIGHLIGHT.y),
 		UDim2.fromOffset(CardArt.TITLE_HIGHLIGHT.w, CardArt.TITLE_HIGHLIGHT.h), TITLE_HIGHLIGHT_INK)
 	titleTop.ZIndex = 2
