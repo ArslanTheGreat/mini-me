@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 4 ROUND 09
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass4_round09.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass4_round09  # before fix
+F
+======================================================================
+FAIL: test_juice_child_added_only_pickaxe (scripts.test.test_pickaxe_pass4_round09.PickaxePass4Round09Test.test_juice_child_added_only_pickaxe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass4_round09.py", line 18, in test_juice_child_added_only_pickaxe
+    self.assertIn('if child:GetAttribute("ToolId") ~= "pickaxe" then', added)
+AssertionError: 'if child:GetAttribute("ToolId") ~= "pickaxe" then' not found in 'keep(character.ChildAdded:Connect(function(child)\n\t\tif child:IsA("Tool") then\n\t\t\ttask.defer(function()\n\t\t\t\tif state.tool ~= child then\n\t\t\t\t\treleaseTool()\n\t\t\t\t\tbindTool(child)\n\t\t\t\tend\n\t\t\tend)\n\t\tend\n\tend))\n\t'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass4_round09 scripts.test.test_pickaxe_pass3_round03 scripts.test.test_pickaxe_juice  # after fix
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 0.002s
+
+OK
+EXIT=0

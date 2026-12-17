@@ -749,6 +749,10 @@ local function watchCharacter(character)
 	keep(character.ChildAdded:Connect(function(child)
 		if child:IsA("Tool") then
 			task.defer(function()
+				-- Pass 4 round 9: only a pickaxe Tool can replace the pickaxe juice binding.
+				if child:GetAttribute("ToolId") ~= "pickaxe" then
+					return
+				end
 				if state.tool ~= child then
 					releaseTool()
 					bindTool(child)
