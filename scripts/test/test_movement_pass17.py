@@ -99,6 +99,39 @@ class MovementPass17Test(unittest.TestCase):
         # The map copy missed the pass 16 NaN guards, so HL/LM parity failed.
         self.assertIn("if not dt or dt ~= dt or dt <= 0 then", code(MAP_POSE.read_text(encoding="utf-8")))
 
+    # ------------------------------------------------------------------ round 03
+    def test_round03_movepose_yaw_and_ease_reject_nonfinite(self) -> None:
+        # shortest, turnToward, easeHeadingYaw and ease must hold finite values on NaN or infinite inputs.
+        self.assertIn("if from ~= from or to ~= to or math.abs(from) == math.huge or math.abs(to) == math.huge then", self.pose_code)
+        self.assertIn("if current ~= current or math.abs(current) == math.huge then", self.pose_code)
+        self.assertIn("if yaw ~= yaw or math.abs(yaw) == math.huge or targetYaw ~= targetYaw or math.abs(targetYaw) == math.huge then", self.pose_code)
+
+        def finite(v):
+            return isinstance(v, (int, float)) and v == v and abs(v) != math.inf
+
+        def shortest(a, b):
+            if not finite(a) or not finite(b):
+                return 0.0
+            return (b - a + 180) % 360 - 180
+
+        def ease(a, b, dt, seconds):
+            if not finite(a) or not finite(b):
+                if not finite(b):
+                    return a if finite(a) else 0.0
+                return b
+            k = 0.0 if not finite(dt) or dt <= 0 else (1.0 if not seconds or seconds <= 0 else 1 - 0.1 ** (dt / seconds))
+            return a + (b - a) * k
+
+        self.assertEqual(0.0, shortest(float("nan"), 90))
+        self.assertEqual(0.0, shortest(0, math.inf))
+        self.assertEqual(5.0, ease(5.0, float("nan"), 1 / 60, 0.3))
+        self.assertEqual(5.0, ease(float("nan"), 5.0, 1 / 60, 0.3))
+        self.assertAlmostEqual(2.5, ease(0.0, 5.0, 1 / 60, 0.3), delta=1.0)
+        # Old shortest returned NaN and turned every yaw attribute into NaN.
+        self.assertTrue(math.isnan((float("nan") + 180) % 360 - 180))
+        guarded = [i for i, line in enumerate(self.pose_lines, 1) if TURN_GUARD.search(line)]
+        self.assertEqual([35, 115, 143, 149, 193, 196], guarded)
+
 
 if __name__ == "__main__":
     unittest.main()

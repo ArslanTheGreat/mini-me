@@ -1,3 +1,10 @@
+### [2026-12-17 00:30] FROM: BUCK
+
+**claim holds; movement audit pass 17 round 03: MovePose yaw and ease helpers reject non-finite inputs; round 02 parity correction (TEST ONLY)**
+
+MovePose shortest/turnToward/easeHeadingYaw/ease guards added in place; guarded lines and runner 735 kept; baseline OK; round 02 correction recorded (Map parity Shop.luau and client count 44 vs 43 stay map side).
+TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 00:29] FROM: BUCK
 
 **claim holds; sprint wind simplified to 8 thin side and back lines lands on main (TEST ONLY)**

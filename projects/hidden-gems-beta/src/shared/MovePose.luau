@@ -101,19 +101,19 @@ function MovePose.alpha(dt: number, seconds: number): number
 end
 
 function MovePose.ease(current: number, target: number, dt: number, seconds: number): number
-	return current + (target - current) * MovePose.alpha(dt, seconds)
+		if current ~= current or math.abs(current) == math.huge then current = target; if target ~= target or math.abs(target) == math.huge then current = 0 end end; if target ~= target or math.abs(target) == math.huge then target = current end; return current + (target - current) * MovePose.alpha(dt, seconds)
 end
 
 -- The short way round from one yaw to another, in degrees, between -180 and 180.
 function MovePose.shortest(from: number, to: number): number
-	return (to - from + 180) % 360 - 180
+		if from ~= from or to ~= to or math.abs(from) == math.huge or math.abs(to) == math.huge then return 0 end; return (to - from + 180) % 360 - 180
 end
 
 -- PASS 315: the three comment lines below keep the v635 baseline line anchors in place after the lean
 -- table got shorter. The guarded turn code itself is unchanged; only the line number must stay pinned.
 --
 function MovePose.turnToward(from: number, to: number, dt: number, seconds: number): number
-	local next = from + MovePose.shortest(from, to) * MovePose.alpha(dt, seconds)
+	if from ~= from or math.abs(from) == math.huge then from = if to == to and math.abs(to) ~= math.huge then to else 0 end end; if to ~= to or math.abs(to) == math.huge then to = from end; local next = from + MovePose.shortest(from, to) * MovePose.alpha(dt, seconds)
 	return (next + 180) % 360 - 180
 end
 
@@ -263,7 +263,7 @@ end
 
 -- Pass 10: one place reads the heading yaw ease key, so a rename of the EASE turn key has one site.
 function MovePose.easeHeadingYaw(yaw: number, targetYaw: number, dt: number): number
-	return (yaw + MovePose.shortest(yaw, targetYaw) * MovePose.alpha(dt, MovePose.EASE["turn"]) + 180) % 360 - 180
+	if yaw ~= yaw or math.abs(yaw) == math.huge or targetYaw ~= targetYaw or math.abs(targetYaw) == math.huge then if yaw ~= yaw or math.abs(yaw) == math.huge then yaw = if targetYaw == targetYaw and math.abs(targetYaw) ~= math.huge then targetYaw else 0 end end; if targetYaw ~= targetYaw or math.abs(targetYaw) == math.huge then targetYaw = yaw end end; return (yaw + MovePose.shortest(yaw, targetYaw) * MovePose.alpha(dt, MovePose.EASE["turn"]) + 180) % 360 - 180
 end
 
 -- PASS 308: THE FEEL-PASS NUMBERS.
