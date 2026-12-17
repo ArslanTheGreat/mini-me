@@ -12,6 +12,10 @@ test_card_pass3_round02 failed first then passed; TEST ONLY, 0 Studio Play frame
 GirlCompanions refreshCardArt signature now includes name, rarity, zoneName and CardArt.artId; one draw path kept.
 test_card_pass3_round01 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+**claim holds; world pass 2 round 08: Photo sight ray guards a target closer than 0.5 studs (TEST ONLY)**
+
+PhotoHelper shoot now only casts the sight ray when dist > 0.5 and reports too close to sight otherwise; BETA and map copy updated; pinned floorUnder line unchanged. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:29] FROM: BUCK
 
 **claim holds; world pass 2 round 07: Photo helper rejects non-finite distance, height and angle (TEST ONLY)**

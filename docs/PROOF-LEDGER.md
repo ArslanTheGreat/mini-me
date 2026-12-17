@@ -1216,5 +1216,8 @@ One row per world audit pass 1 round (1 to 20). One row per map pass 3 round (1 
 | npc pass 2 v794 | 15 | Fault: NpcTalk remembered the last talk by model name, so a different model with the same name within 12 seconds closed instead of opening. Fix: store the model instance in last[player].who and compare previous.who == model. | pending | TEST ONLY |
 
 | world pass 2 | 7 | Fault: PhotoHelper.shoot accepted NaN/infinite distance, height and angle through tonumber into the camera. Fix: added finiteNumber and parsed distance/height/angle with 20/1.6/0 fallbacks in BETA and map copies. | pending | TEST ONLY |
+
+| world pass 2 | 7 | Fault: PhotoHelper.shoot accepted NaN/infinite distance, height and angle through tonumber into the camera. Fix: added finiteNumber and parsed distance/height/angle with 20/1.6/0 fallbacks in BETA and map copies. | 1ebef4a0 | TEST ONLY |
+| world pass 2 | 8 | Fault: PhotoHelper.shoot cast a zero/negative sight ray when the target was within 0.5 studs. Fix: guarded the ray with dist > 0.5 and reported too close to sight otherwise in BETA and map copies; floorUnder line untouched. | pending | TEST ONLY |
 | card pass 3 | 1 | Fault/gap: billboard redraw signature covered met/bond only. Fix: include name, rarity, zoneName and artId in refreshCardArt signature; one draw path kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | card pass 3 | 2 | Fault/gap: unmet billboard kept last breathing scale. Fix: else branch resets gui.Size to CARD_W_SCALE, CARD_H_SCALE; met breathe and loop guard kept. No Boofy read-only file touched. | pending | TEST ONLY |
