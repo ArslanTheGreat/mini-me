@@ -287,7 +287,8 @@ local started = false
 
 function MiningService.start()
 	if started then return end
-	started = true
+	-- Pass 12 round 15: set the guard only after the build and wiring succeed, so a failed first
+	-- start can retry instead of locking the module with no seams wired.
 	-- Nodes adopts the folder the mine already fills; it returns the children first, the count second.
 	local _, count = Nodes.build()
 	holder = workspace:FindFirstChild('BETA_Nodes')
@@ -320,9 +321,11 @@ function MiningService.start()
 	task.spawn(function()
 		while true do
 			task.wait(1)
-			MiningService.regrow()
+			-- Pass 12 round 16: one bad seam must not stop the other seams from regrowing.
+			pcall(MiningService.regrow)
 		end
 	end)
+	started = true
 	print('[BETA] mining ready and regrowing, nodes = ' .. tostring(count) .. ', prompts = ' .. tostring(wired))
 end
 
@@ -356,6 +359,25 @@ function MiningService.regrow()
 		end
 	end
 end
+
+-- Pass 12 round 2: put a seam back in play when a deferred rush payout fails, so the player
+-- gets the prompt back instead of facing a spent seam with a disabled prompt and no retry.
+function MiningService.rearm(model)
+	local s = nodeState(model)
+	s.respawnAt = 0
+	s.hits = {}
+	model:SetAttribute('MineStr', 0)
+	model:SetAttribute('Stage', 0)
+	model:SetAttribute('StageName', 'INTACT')
+	model:SetAttribute('PaidDust', nil)
+	model:SetAttribute('LastHitPoints', nil)
+	local cracks = model:FindFirstChild('Cracks')
+	if cracks then
+		cracks:Destroy()
+	end
+	setSpent(model, false)
+end
+
 -- Called by the physical strike before the first chip hides a shard, so the fresh look is captured.
 function MiningService.remember(model)
 	local s = nodeState(model)

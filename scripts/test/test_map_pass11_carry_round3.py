@@ -14,15 +14,17 @@ class MapPass11CarryRound3(unittest.TestCase):
         self.raw = DEEP.read_text(encoding="utf-8")
         self.helper = self.raw[self.raw.index("local function retryRefresh()"):self.raw.index("pull1.Activated:Connect")]
 
-    def test_refresh_retries_up_to_ten_times(self) -> None:
-        self.assertIn("if attempt < 10 then", self.helper)
+    def test_refresh_retries_beyond_ten_times(self) -> None:
         self.assertNotIn("if attempt < 3 then", self.helper)
-        self.assertIn("local attempt = 0", self.helper)
+        self.assertNotIn("if attempt < 10 then", self.helper)
+        self.assertNotIn("local attempt = 0", self.helper)
+        self.assertIn("if token ~= refreshToken then return end", self.helper)
+        self.assertGreaterEqual(self.helper.count("step()"), 2)
 
     def test_sixth_attempt_succeeds_after_five_failures(self) -> None:
         attempts = 0
         ok = False
-        while attempts < 10:
+        while attempts < 12:
             attempts += 1
             ok = attempts >= 6
             if ok:

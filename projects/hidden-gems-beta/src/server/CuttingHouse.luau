@@ -142,13 +142,16 @@ function CuttingHouse.cut(player)
 		print("[Cutting] cut failed, core restored")
 		return false, "wallet refused"
 	end
-		local paidGlimmer = 0
+	local paidGlimmer = 0
 	if glimmer > 0 then
-		local okGlimmer, afterGlimmer = Wallet_.add(player, "glimmer", glimmer, "cut seam " .. tostring(core.label))
-		if okGlimmer then
+		-- Pass 12 round 8: a refused or throwing Glimmer add must not abort a cut whose Shards
+		-- were already paid and core already taken; pay Shards, omit Glimmer, and save.
+		local callOk, okGlimmer = pcall(function()
+			return Wallet_.add(player, "glimmer", glimmer, "cut seam " .. tostring(core.label))
+		end)
+		if callOk and okGlimmer then
 			paidGlimmer = glimmer
 		end
-		_ = afterGlimmer
 	end
 	local paidGrade = CuttingHouse.gradeNameFor(core, cutBonus)
 	if cutBonus > 0 then

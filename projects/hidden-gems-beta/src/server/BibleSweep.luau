@@ -26,6 +26,9 @@ BibleSweep.RANK = {
 }
 
 BibleSweep.TIER_RANK = { timber = "C", dark = "B", vault = "S" }
+-- Pass 12 round 5: a seam with no SeamTier attribute paints its rim by its Kind, not a
+-- duplicated vault branch. Keeps the node kind names from VillageCavern and SeamRush.
+BibleSweep.KIND_TIER = { tier1 = "timber", seam = "dark", tier2 = "vault" }
 
 local ALLOWED = {
 	{ name = "cream", color = CREAM },
@@ -286,7 +289,8 @@ function BibleSweep.valueSteps(fix: boolean): (number, number)
 		for i = 1, #list do
 			for j = i + 1, #list do
 				local a, b = list[i], list[j]
-				if a.Color == b.Color and not seen[a] and touching(a, b) then
+				-- Pass 12 round 18: a part already stepped must not be stepped back by a later neighbour.
+				if a.Color == b.Color and not seen[a] and not seen[b] and touching(a, b) then
 					pairsFound += 1
 					seen[b] = true
 					if fix and b.Transparency < 0.95 then
@@ -348,8 +352,9 @@ function BibleSweep.rims()
 				end
 			elseif type(kind) == "string" then
 				checked += 1
-				local tierName = if d:FindFirstAncestor("VillageCavern") then "vault" else "vault"
-				local rank = BibleSweep.TIER_RANK[tierName] or "S"
+				-- Pass 12 round 5: map the seam Kind to its own tier instead of selecting vault twice.
+				local tierName = BibleSweep.KIND_TIER[kind] or "timber"
+				local rank = BibleSweep.TIER_RANK[tierName] or "C"
 				if addRim(d, BibleSweep.RANK[rank]) then
 					added += 1
 				end

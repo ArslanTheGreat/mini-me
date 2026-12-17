@@ -30,7 +30,7 @@ class MapPass2Round17(unittest.TestCase):
             "task.spawn(function()",
             "while true do",
             "task.wait(1)",
-            "MiningService.regrow()",
+            "pcall(MiningService.regrow)",
         ):
             self.assertIn(phrase, self.start, phrase)
         self.assertIn("if not holder or not holder.Parent then", self.regrow)

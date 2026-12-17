@@ -155,11 +155,8 @@ function Cards.addBond(player: Player, girlId: string, amount, source: string)
 			revealEvent:FireClient(player, Cards.state(player), girlId)
 		end
 	end
-	local _, Save = saved(player)
-	if Save then
-		Save.push(player)
-		Save.save(player)
-	end
+	-- Pass 12 round 6: one persist helper owns the push and save after a bond change too.
+	persist(player)
 	return after
 end
 
@@ -203,13 +200,18 @@ function Cards.setMode(player: Player, girlId: string, mode: string)
 	if mode ~= "card" then
 		return false, "Only a card."
 	end
+	-- Pass 12 round 17: refuse an unknown girl id before the met check and the print index nil.
+	local g = Roster.byId[girlId]
+	if not g then
+		return false, "No such girl."
+	end
 	if not s.met[girlId] then
 		return false, "You have not met her yet."
 	end
 	s.mode[girlId] = mode
 	push(player)
 	persist(player)
-	print(string.format("[Cards] %s shows as a %s", Roster.byId[girlId].name, mode))
+	print(string.format("[Cards] %s shows as a %s", g.name, mode))
 	return true
 end
 

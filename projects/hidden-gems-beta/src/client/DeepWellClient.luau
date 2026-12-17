@@ -476,25 +476,22 @@ end
 
 local refreshToken = 0
 local function retryRefresh()
-	-- Pass 9 round 2: a failed refusal refresh retries, 1 s apart. Pass 11 round 3: up to ten
-	-- tries so a short DataStore outage does not leave the panel stuck on the old balance.
+	-- Pass 9 round 2: a failed refusal refresh retries, 1 s apart. Pass 11 round 3: ten tries.
+	-- Pass 12 round 3: keep retrying until a reply lands or a newer refresh supersedes this token.
+	-- Pass 12 round 4: a nil or non-table reply is not a state, so it retries too.
 	refreshToken += 1
 	local token = refreshToken
-	local attempt = 0
 	local function step()
-		attempt += 1
 		task.delay(1, function()
 			if token ~= refreshToken then return end
 			local ok, fresh = pcall(function()
 				return getState:InvokeServer()
 			end)
-			if ok then
+			if ok and type(fresh) == "table" then
 				applyState(fresh)
 				return
 			end
-			if attempt < 10 then
-				step()
-			end
+			step()
 		end)
 	end
 	step()

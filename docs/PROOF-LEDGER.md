@@ -425,3 +425,23 @@ One row per map pass 3 round (1 to 20), one row per map pass 4 round (1 to 20), 
 | pickaxe pass 7 | 18 | MineLifeClient.clearCoreFlashes wrote Transparency and CFrame on every pooled slot part without checking its parent; fix guards slot.part and slot.part.Parent. | 3a395b3 | TEST ONLY |
 | pickaxe pass 7 | 19 | MineLifeClient.publishPattern cleared the Map pass 11 idle attributes but left HG_SwingStage, HG_ComboFollowTime and per-stage swing data stale; fix clears six stale PickaxeSwing attributes on idle. | 98bc8f1 | TEST ONLY |
 | pickaxe pass 7 | 20 | MineLife.resetVitals cleared lastHit and swingAt on respawn but left HG_LastRefusal from the old life on the player; fix clears HG_LastRefusal on respawn. | 5a62001 | TEST ONLY |
+| map pass 12 repo | 1 | SKIPPED - WalletHud and GuidanceHud 320 px overlap; both files are Boofy read-only, no edit or test. | none | TEST ONLY |
+| map pass 12 repo | 2 | Fault: a failed SeamRush.paid left the seam Spent with its rush prompt disabled and no retry path. Fix: add MiningService.rearm to reset state and setSpent false; SeamRush.paid calls it on failed payout. | pending | TEST ONLY |
+| map pass 12 repo | 3 | Fault: DeepWellClient.retryRefresh stopped after ten seconds. Fix: remove the attempt cap and retry until a table reply or newer refresh token. | pending | TEST ONLY |
+| map pass 12 repo | 4 | Fault: DeepWellClient.retryRefresh stopped on a nil or non-table reply. Fix: apply only type(fresh) == "table" replies and retry otherwise. | pending | TEST ONLY |
+| map pass 12 repo | 5 | Fault: BibleSweep.rims had a dead then vault else vault branch for every Kind seam. Fix: KIND_TIER maps tier1/seam/tier2 to timber/dark/vault with C fallback. | pending | TEST ONLY |
+| map pass 12 repo | 6 | Fault: GirlCards.addBond duplicated the push/save block. Fix: call the shared persist helper after push and reveal. | pending | TEST ONLY |
+| map pass 12 repo | 7 | Fault: rush seams lost the Found a ... toast after pass 11 round 15. Fix: SeamRush.paid toasts Found a heavy core after RushPaid. | pending | TEST ONLY |
+| map pass 12 repo | 8 | Fault: CuttingHouse.cut Glimmer add was unprotected after Shards paid and core taken. Fix: wrap in pcall and gate paidGlimmer on callOk and okGlimmer. | pending | TEST ONLY |
+| map pass 12 repo | 9 | Fault: ToolOwn.sync duplicate retirement needed proof. Fix verified: one current copy kept, duplicates retired with pickaxe ungrip before rename and no Destroy. | pending | TEST ONLY |
+| map pass 12 repo | 10 | Fault: RusticLook.start locked out rebuild after folder destroy and HG_LookOff and could stack a flicker loop. Fix: live-root guard, LookOff before started, lights/stats reset, one flickerStarted guard. | pending | TEST ONLY |
+| map pass 12 repo | 11 | Fault: RusticFinish.start did not rebuild after folder destroy. Fix: check folder.Parent in the started guard. | pending | TEST ONLY |
+| map pass 12 repo | 12 | Fault: CastRigs.start locked out a late TownFolk and did not rebuild after folder destroy. Fix: check folk before started and folder creation; live-folder guard. | pending | TEST ONLY |
+| map pass 12 repo | 13 | Fault: RusticForms.start did not rebuild when root or stand folders were gone. Fix: require root and Trees/Rocks/Details; clear the three folders and rebuild once. | pending | TEST ONLY |
+| map pass 12 repo | 14 | Fault: TownFolk.start runtime rebuild after folder destroy needed proof. Fix verified: live-folder guard allows a real rebuild when builtFolder.Parent is gone. | pending | TEST ONLY |
+| map pass 12 repo | 15 | Fault: MiningService.start set started before Nodes.build and wiring. Fix: set started after build, prompt wiring and regrow task start. | pending | TEST ONLY |
+| map pass 12 repo | 16 | Fault: one error in MiningService.regrow killed the regrow loop. Fix: call pcall(MiningService.regrow) in the loop. | pending | TEST ONLY |
+| map pass 12 repo | 17 | Fault: GirlCards.setMode indexed a nil Roster row for an unknown girl id. Fix: validate Roster.byId before the met check and use g.name. | pending | TEST ONLY |
+| map pass 12 repo | 18 | Fault: BibleSweep.valueSteps could step an already stepped b again. Fix: require not seen[a] and not seen[b] in the pair condition. | pending | TEST ONLY |
+| map pass 12 repo | 19 | Fault: SeamRush.giveHeavyCore lost the heavy core when payout landed with no live character. Fix: bank directly through CoreReward and log it. | pending | TEST ONLY |
+| map pass 12 repo | 20 | Fault: FallSave stuck rescue logged the new spot name after rec was replaced. Fix: capture previousSpot and log it; CRLF preserved. | pending | TEST ONLY |

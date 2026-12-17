@@ -56,6 +56,7 @@ local NATURE = {
 
 local root = nil
 local lights = {}
+local flickerStarted = false
 local stats = { repainted = 0, matched = 0, skipped = 0, pale = 0, lanterns = 0, braziers = 0, props = 0, clutter = 0 }
 
 -- ------------------------------------------------------------------ helpers
@@ -385,6 +386,11 @@ local function flicker(p, light, base, speed, phase)
 end
 
 function Look.flickerStart()
+	-- Pass 12 round 10: one flicker loop per module, even across a folder rebuild.
+	if flickerStarted then
+		return
+	end
+	flickerStarted = true
 	local t0 = os.clock()
 	local frame = 0
 	RunService.Heartbeat:Connect(function()
@@ -918,21 +924,27 @@ end
 local started = false
 
 function Look.start()
+	-- Pass 11 round 18: a second start keeps the live look instead of adding lights and loops.
+	-- Pass 12 round 10: rebuild only when the folder is gone, and never lock out HG_LookOff.
 	if started then
-		return
+		if root and root.Parent then
+			return
+		end
 	end
-	started = true
 	pcall(Look.LocalAtmosphere)
 	if workspace:GetAttribute("HG_LookOff") then
 		print("[Look] HG_LookOff is set: before-frame mode, nothing painted or built; the air is still made")
 		return
 	end
+	started = true
 	root = workspace:FindFirstChild("HG_RusticLook")
 	if not root then
 		root = Instance.new("Folder")
 		root.Name = "HG_RusticLook"
 		root.Parent = workspace
 	end
+	lights = {}
+	stats = { repainted = 0, matched = 0, skipped = 0, pale = 0, lanterns = 0, braziers = 0, props = 0, clutter = 0 }
 	collectKeepOut()
 	print("[Look] stage 1: repaint")
 	Look.repaint()

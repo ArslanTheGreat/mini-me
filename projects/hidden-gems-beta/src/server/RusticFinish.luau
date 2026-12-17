@@ -234,8 +234,11 @@ end
 local started = false
 
 function Finish.start()
+	-- Pass 12 round 11: rebuild when the live folder is gone; keep a second start idempotent.
 	if started then
-		return
+		if folder and folder.Parent then
+			return
+		end
 	end
 	started = true
 	added = 0

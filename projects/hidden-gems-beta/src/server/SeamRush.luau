@@ -293,6 +293,11 @@ local function giveHeavyCore(player: Player, tierId: string)
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	local humanoid = ch and ch:FindFirstChildOfClass("Humanoid")
 	if not root or not humanoid then
+		-- Pass 12 round 19: a payout with no live character cannot carry the core; bank it directly
+		-- instead of losing the heavy core after the triple Shards already landed.
+		if CoreReward(player, tierId) then
+			print(string.format("[Rush] %s banked the heavy core directly (%s)", player.Name, tierId))
+		end
 		return
 	end
 	if carrier[player] then
@@ -387,9 +392,19 @@ function SeamRush.paid(player: Player, seam: Model)
 	end)
 	if not (ok and type(total) == "number" and total > beforeDust) then
 		print(string.format("[Rush] triple Shards payout failed for %s on %s; seam left open", player.Name, tierId))
+		-- Pass 12 round 2: rearm the seam so its spent state and disabled prompt are cleared for a retry.
+		pcall(function()
+			local MiningService = require(script.Parent:WaitForChild("MiningService"))
+			MiningService.rearm(seam)
+		end)
 		return false
 	end
 	seam:SetAttribute("RushPaid", true)
+	-- Pass 12 round 7: restore the "Found a ..." toast the normal seam payout used to show.
+	pcall(function()
+		local Save = require(script.Parent:WaitForChild("Save"))
+		Save.toast(player, "Found a heavy core")
+	end)
 	print(string.format("[Rush] triple Shards paid: %d for %s (3 x %d), Shards now %s", pay, player.Name, math.floor(pay / 3),
 		tostring(total)))
 	-- a rush is a seam, so it also pays Glimmer at the Config seam price

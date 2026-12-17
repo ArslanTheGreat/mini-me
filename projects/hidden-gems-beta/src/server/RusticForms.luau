@@ -388,14 +388,24 @@ end
 local started = false
 
 function Forms.start()
+	-- Pass 12 round 13: rebuild when the root or any of the three stand folders is gone.
 	if started then
-		return
+		if root and root.Parent and root:FindFirstChild("Trees")
+			and root:FindFirstChild("Rocks") and root:FindFirstChild("Details") then
+			return
+		end
 	end
 	started = true
 	added = 0
 	root = workspace:FindFirstChild("HG_RusticLook")
 	if not root then
 		root = workspace
+	end
+	for _, name in ipairs({ "Trees", "Rocks", "Details" }) do
+		local old = root:FindFirstChild(name)
+		if old then
+			old:Destroy()
+		end
 	end
 	print("[Forms] pass 60: shapes")
 	Forms.trees()

@@ -55,9 +55,10 @@ class MapPass9Round17(unittest.TestCase):
 
     def test_glimmer_add_result_controls_the_line(self) -> None:
         self.assertIn("local paidGlimmer = 0", self.cut)
-        self.assertIn('local okGlimmer, afterGlimmer = Wallet_.add(player, "glimmer", glimmer, "cut seam " .. tostring(core.label))', self.cut)
-        self.assertIn("if okGlimmer then\n\t\t\tpaidGlimmer = glimmer\n\t\tend", self.cut)
-        self.assertIn("_ = afterGlimmer", self.cut)
+        self.assertIn("local callOk, okGlimmer = pcall(function()", self.cut)
+        self.assertIn('return Wallet_.add(player, "glimmer", glimmer, "cut seam " .. tostring(core.label))', self.cut)
+        self.assertIn("if callOk and okGlimmer then", self.cut)
+        self.assertIn("paidGlimmer = glimmer", self.cut)
         self.assertIn('if paidGlimmer > 0 then string.format(" +%d Glimmer", paidGlimmer) else "" )', self.cut)
         self.assertLess(self.cut.index("local paidGlimmer = 0"), self.cut.index("local line = string.format("))
         self.assertIn("tostring(core.gradeName), shards, paidGlimmer, #Mining.cores(player)", self.cut)

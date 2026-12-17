@@ -87,7 +87,15 @@ local started = false
 function CastRigs.start()
 	-- Pass 11 round 19: count this build, not the sum of every earlier start.
 	-- Pass 11 carry round 19: a second start returns before rebuilding the tools and joints.
+	-- Pass 12 round 12: rebuild when the live folder is gone, and do not lock out a late TownFolk.
 	if started then
+		if folder and folder.Parent then
+			return
+		end
+	end
+	local folk = workspace:FindFirstChild("TownFolk")
+	if not folk then
+		print("[Cast] no TownFolk folder")
 		return
 	end
 	started = true
@@ -100,11 +108,6 @@ function CastRigs.start()
 	folder.Name = "HG_CastRigs"
 	folder.Parent = workspace
 
-	local folk = workspace:FindFirstChild("TownFolk")
-	if not folk then
-		print("[Cast] no TownFolk folder")
-		return
-	end
 	local lines = {}
 	for _, role in ipairs(ROLES) do
 		local model = nil

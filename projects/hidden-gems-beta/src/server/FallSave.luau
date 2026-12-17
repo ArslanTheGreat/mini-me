@@ -114,10 +114,12 @@ local function rescue(player, root, rec, character)
 	-- Pass 99: the rig is a test place. It never sends a character to the village.
 	local rigDistance = (rigPoint - root.Position).Magnitude
 	if st.n >= 2 and rigDistance > 80 and root.Position.Y < 300 then
+		-- Pass 12 round 20: keep the old spot name for the log before rec points at the new ground.
+		local previousSpot = rec.spot
 		local safe = nearestSafeGround(root.Position, character)
 		if safe then
 			rec = { cf = safe, spot = "named ground (checked)" }
-			print(string.format("[FallSave] stuck at %s, moving %s to safe ground %.0f,%.0f,%.0f", tostring(rec.spot), player.Name, safe.Position.X, safe.Position.Y, safe.Position.Z))
+			print(string.format("[FallSave] stuck at %s, moving %s to safe ground %.0f,%.0f,%.0f", tostring(previousSpot), player.Name, safe.Position.X, safe.Position.Y, safe.Position.Z))
 		end
 		-- Pass 11 round 9: clear the stuck count even when no safe named ground exists.
 		st.n = 0
