@@ -19,4 +19,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass6_round02.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - area face accent colour
+
+- **Fault / gap:** People.build fell back to the shirt colour for mouth and brow when cfg.accent and cfg.hair were absent, so area faces had no palette of their own. Fix: AREA_ACCENT supplies the default face colour; explicit accent or hair still wins.
+- **Test:** `scripts/test/test_npc_pass6_round03.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

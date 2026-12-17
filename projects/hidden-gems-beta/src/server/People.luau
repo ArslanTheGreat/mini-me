@@ -73,6 +73,14 @@ local AREA_SKIN = {
 	street = Color3.fromRGB(228, 188, 154),
 }
 
+local AREA_ACCENT = {
+	shop = Color3.fromRGB(146, 96, 76),
+	plaza = Color3.fromRGB(132, 88, 70),
+	well = Color3.fromRGB(126, 88, 74),
+	forge = Color3.fromRGB(140, 80, 66),
+	street = Color3.fromRGB(150, 100, 80),
+}
+
 local AREA_SHIRT = {
 	shop = Color3.fromRGB(148, 96, 72),
 	plaza = Color3.fromRGB(96, 148, 116),
@@ -200,6 +208,9 @@ function People.build(cfg): Model?
 	end
 	local asked = if type(cfg.face) == "string" then string.lower(trimmed(cfg.face) or "") else ""
 	local faceStyle = if FACE_STYLES[asked] then asked else areaFace
+	if cfg.accent == nil and cfg.hair == nil then
+		cfg.accent = AREA_ACCENT[areaName] or shirt
+	end
 
 	local desc = Instance.new("HumanoidDescription")
 	desc.HeadColor = skin
