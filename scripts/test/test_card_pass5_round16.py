@@ -17,7 +17,7 @@ def src() -> str:
 class CardPass5Round16(unittest.TestCase):
     def test_layout_filters_short_height_floor(self) -> None:
         body = src()
-        block = body[body.index("local function layoutFilters()"):body.index("layoutFilters()\n\ntask.spawn")]
+        block = body[body.index("local function layoutFilters()"):body.index("local boundCamera = nil")]
         self.assertIn("\tlocal screenW = math.max(page.AbsoluteSize.X, (camera and camera.ViewportSize.X) or 320)\n\tif screenW ~= screenW then\n\t\tscreenW = 320\n\tend", block)
         self.assertIn("\tlocal screenH = math.max(page.AbsoluteSize.Y, (camera and camera.ViewportSize.Y) or 480)", block)
         self.assertIn("\tif screenH ~= screenH or screenH < 1 then\n\t\tscreenH = 480\n\tend", block)

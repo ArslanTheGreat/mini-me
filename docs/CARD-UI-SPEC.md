@@ -286,3 +286,22 @@ Pass 4 adds only static marks on the same stone card and keeps every pass 1 to 3
 | proof | pass 4 proof is `docs/CARD-AUDIT-PASS4.md`; TEST ONLY, 0 Studio Play frames, Studio Play checklist owed on TahaLaptop |
 
 The proof for pass 4 is `docs/CARD-AUDIT-PASS4.md`; it is TEST ONLY, 0 Studio Play frames.
+
+## 17. Pass 5 - billboard size, phone widths, rank clarity and edge cases (TEST ONLY)
+
+Pass 5 keeps every pass 1 to 4 number and adds static clarity, responsive guards and safe text fallbacks.
+
+| area | pass 5 decision |
+|---|---|
+| billboard back | `Back drop` frame behind `Card back`, 1.08 x 1.08 centred, `#0C0A0E` at 0.55 transparency, radius 0.09, ZIndex 0; existing back size, edge, inset and holder stay |
+| rarity / rank | unknown rarity word shows `ROUGH` while the rank falls back to Rough; `rankBadge.TextSize = 10` for two-letter ranks; `TITLE_BAR_INK` stroke on `rankBadge` at 0.65 transparency |
+| face text | non-string name shows empty; NOT MET zone name cleans `%c+` to spaces |
+| tap page text | non-string heading shows empty; sentence is a string-only control-cleaned value; non-string heritage returns the page early and string heritage cleans control runs; facts uses cleaned string family and role with canonical rarity label (`Rough` fallback) |
+| bond | `CardArt.bondFraction(value)` converts 0..100 with `tonumber`, NaN and infinity guards and clamps 0..1; used by GirlCardsClient edge and grid and GirlCompanions billboard |
+| reveal | name is string-only control-cleaned before upper-case; chip name is string-only control-cleaned with girlId fallback; reveal name has End truncation; reveal card width clamps to camera viewport width minus 40 and `(height - 150) * W / H` with 320 x 480 fallbacks |
+| grid / party edge | party edge trims slots to `max(1, floor((viewH - 30) / (H + 10)))` with 480 fallback; collection scroll keeps `max(80, screenH - scrollY - 60)` height and guards NaN screen width; filters rebind to new cameras and disconnect the old viewport signal |
+| card fit | `fit()` returns scale 1 when a slot axis is NaN, before the pinned small-slot guard |
+| guard | pass 5 round 20 checks BETA/map parity for all three card files, no lowercase banned words, no tweens, no `UITextSizeConstraint`, BuilderSans only, one `TextScaled = true` in `CardArt`, pass 5 markers and 20 round tests |
+| proof | pass 5 proof is `docs/CARD-AUDIT-PASS5.md`; TEST ONLY, 0 Studio Play frames, Studio Play checklist owed on TahaLaptop |
+
+The proof for pass 5 is `docs/CARD-AUDIT-PASS5.md`; it is TEST ONLY, 0 Studio Play frames.
