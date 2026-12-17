@@ -37,4 +37,32 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round4.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - Landing rules missing in BETA VillageCavern
+
+- **Fault / gap:** BETA VillageCavern starts Landing for current and joining players like the map
+- **Fix:** BETA VillageCavern now matches the map: BETA VillageCavern starts Landing for current and joining players like the map.
+- **Test:** `scripts/test/test_world_pass6_round5.py` failed first (Local missing landingHooked/Landing.start block), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - BETA VillageCavern never starts MoodLight
+
+- **Fault / gap:** Start MoodLight after RusticLook like the map
+- **Fix:** BETA VillageCavern now matches the map: Start MoodLight after RusticLook like the map.
+- **Test:** `scripts/test/test_world_pass6_round6.py` failed first (Focused test failed on missing MoodLight.start), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - BETA seam Cut faces stay bright instead of matte Slate
+
+- **Fault / gap:** Keep seam Cut faces matte Slate with FaceTint like the map
+- **Fix:** BETA VillageCavern now matches the map: Keep seam Cut faces matte Slate with FaceTint like the map.
+- **Test:** `scripts/test/test_world_pass6_round7.py` failed first (Focused test failed on missing matte loop), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - BETA quest post placed at mine sx instead of spawnX
+
+- **Fault / gap:** Use spawnX for the quest post like the map
+- **Fix:** BETA VillageCavern now matches the map: Use spawnX for the quest post like the map.
+- **Test:** `scripts/test/test_world_pass6_round8.py` failed first (Focused test failed on quest post sx), then passed (Focused test passed).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

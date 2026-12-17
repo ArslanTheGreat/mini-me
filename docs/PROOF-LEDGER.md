@@ -1513,10 +1513,6 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | npc pass 5 v794 | 18 | Fault: People.build stored whitespace-only and padded lines in PersonLine, so talk lists started with blank pieces. Fix: trimmed skips blank lines and trims each kept line. | fc8554c4 | TEST ONLY |
 | npc pass 5 v794 | 19 | Fault: People.build copied cfg.name into humanoid.DisplayName without trimming, so padded or blank names showed raw spaces. Fix: shownName trims cfg.name and falls back to id. | b3c26b41 | TEST ONLY |
 | npc pass 5 v794 | 20 | Fault: People.build kept padding spaces in PersonName and PersonRole attributes. Fix: trimmed nameText and roleText values feed the attributes with the old fallbacks. | c987b71a | TEST ONLY |
-| world pass 6 | 1 | Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical. | 673f6a3b | TEST ONLY |
-| world pass 6 | 2 | Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA. | 1867e54f | TEST ONLY |
-| world pass 6 | 3 | Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA. | fb643b09 | TEST ONLY |
-| world pass 6 | 4 | Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA. | pending | TEST ONLY |
 | card pass 3 | 1 | Fault/gap: billboard redraw signature covered met/bond only. Fix: include name, rarity, zoneName and artId in refreshCardArt signature; one draw path kept. No Boofy read-only file touched. | 02a2a29e | TEST ONLY |
 | card pass 3 | 2 | Fault/gap: unmet billboard kept last breathing scale. Fix: else branch resets gui.Size to CARD_W_SCALE, CARD_H_SCALE; met breathe and loop guard kept. No Boofy read-only file touched. | e7ffc7ba | TEST ONLY |
 | card pass 3 | 3 | Fault/gap: floating card had no backing against bright or dark world. Fix: Card back plate centred at 1.04 x 1.03, #12100E at 0.35 transparency, soft 0.08 corner, ZIndex 0; one draw path kept. No Boofy read-only file touched. | 6bc92853 | TEST ONLY |
@@ -1557,3 +1553,11 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | card pass 4 | 18 | Fault/gap: art table indexed with nil/NaN or odd id types. Fix: artId rejects nil, number NaN/infinity and non-string/non-number ids before lookup; pinned return and cleanArtId kept. No Boofy read-only file touched. | 8dc4cfcb | TEST ONLY |
 | card pass 4 | 19 | Fault/gap: whitespace-only name measured through all sizes. Fix: getNameSize returns NAME_MIN when string.find(safe, "%S") is nil, after pinned empty guard; size list, pcall and word check kept. No Boofy read-only file touched. | 4590d80f | TEST ONLY |
 | card pass 4 | 20 | Fault/gap: abilityParts tostring could show table/control chars; no pass 4 guard. Fix: string-only ability, %c+ to spaces before colon split; test guards parity, banned words, no tweens, no UITextSizeConstraint, BuilderSans, one TextScaled, static names, 20 tests. No Boofy read-only file touched. | 39446cea | TEST ONLY |
+| world pass 6 | 1 | Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical. | 673f6a3b | TEST ONLY |
+| world pass 6 | 2 | Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA. | 1867e54f | TEST ONLY |
+| world pass 6 | 3 | Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA. | fb643b09 | TEST ONLY |
+| world pass 6 | 4 | Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA. | 6521d452 | TEST ONLY |
+| world pass 6 | 5 | Fault: BETA VillageCavern did not start Landing rules. Fix: start Landing for current and joining players like map. | 7638d40f | TEST ONLY |
+| world pass 6 | 6 | Fault: BETA lacked MoodLight.start. Fix: start MoodLight after RusticLook like map. | be60827e | TEST ONLY |
+| world pass 6 | 7 | Fault: BETA lacked seam Cut face matte loop. Fix: set Slate and FaceTint like map. | 49985d23 | TEST ONLY |
+| world pass 6 | 8 | Fault: BETA quest post used sx. Fix: use spawnX like map. | pending | TEST ONLY |

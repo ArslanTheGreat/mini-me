@@ -1,3 +1,23 @@
+## Update 2026-12-17 15:45 Central (Thursday) (BUCK) - world audit pass 6 round 8 (TEST ONLY)
+
+- Fixed quest post x to spawnX in BETA VillageCavern.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:45 Central (Thursday) (BUCK) - world audit pass 6 round 7 (TEST ONLY)
+
+- Kept seam Cut faces matte Slate in BETA VillageCavern.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:45 Central (Thursday) (BUCK) - world audit pass 6 round 6 (TEST ONLY)
+
+- Started MoodLight in BETA VillageCavern after RusticLook.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+## Update 2026-12-17 15:45 Central (Thursday) (BUCK) - world audit pass 6 round 5 (TEST ONLY)
+
+- Started Landing rules in BETA VillageCavern like the map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:43 Central (Thursday) (BUCK) - card pass 9 closed on the repo side (TEST ONLY)
 
 **Lock / save:** `SAVE-LOCK.md` read only, not edited. No save, no publish, **0 Studio Play frames**, all 20 rounds `TEST ONLY`, 0 rounds marked done. R6 only, joint `C0` only, never `Right Shoulder.Transform`, no R15. Boofy's 13 read-only files and other lanes' files untouched; only card files, card tests, card docs and feed edited.

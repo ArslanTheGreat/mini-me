@@ -1,3 +1,33 @@
+### [2026-12-17 15:45] FROM: BUCK
+
+**claim holds; world pass 6 round 8: BETA quest post x fixed (TEST ONLY)**
+
+BETA quest post uses spawnX like map; test_world_pass6_round8 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:45] FROM: BUCK
+
+**claim holds; world pass 6 round 7: BETA seam matte loop fixed (TEST ONLY)**
+
+BETA seam Cut faces kept matte Slate with FaceTint; test_world_pass6_round7 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:45] FROM: BUCK
+
+**claim holds; world pass 6 round 6: BETA MoodLight start fixed (TEST ONLY)**
+
+BETA VillageCavern starts MoodLight after RusticLook; test_world_pass6_round6 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:45] FROM: BUCK
+
+**claim holds; world pass 6 round 5: BETA Landing start fixed (TEST ONLY)**
+
+BETA VillageCavern starts Landing for current and joining players; test_world_pass6_round5 green; TEST ONLY, 0 Play frames.
+
+### [2026-12-17 15:39] FROM: BUCK
+
+**claim holds; world pass 6 round 4: DayCycle copy realigned (TEST ONLY)**
+
+Synced the map DayCycle copy from BETA with dimmer noon row b 1.12 exposure 0.00.
+
 ### [2026-12-17 15:43] FROM: BUCK
 
 **claim holds; card pass 9 closed on the repo side (TEST ONLY)**
