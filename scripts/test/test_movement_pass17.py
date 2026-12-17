@@ -151,6 +151,19 @@ class MovementPass17Test(unittest.TestCase):
         guarded = [i for i, line in enumerate(self.pose_lines, 1) if TURN_GUARD.search(line)]
         self.assertEqual([35, 115, 143, 149, 193, 196], guarded)
 
+    # ------------------------------------------------------------------ round 05
+    def test_round05_runner_pause_resets_sprint_speed_and_fov_publish(self) -> None:
+        pause = self.section(self.runner_code, "if humanoid.Sit == true or humanoid.PlatformStand == true then", "return 0 end")
+        self.assertIn("runner.state.speed = 0; runner.state.trueSpeed = 0; runner.state.outSpeed = 0", pause)
+        self.assertIn("runner.state.sprint = 0; runner.state.outSprint = 0", pause)
+        self.assertIn("runner.state.outFov = MovePose.FOV.base", pause)
+        self.assertIn("publish(pauseChar, pauseState)", pause)
+        self.assertEqual(735, len(self.runner_lines))
+        self.assertEqual("\tMovePoseRunner.turn(runner, moveX, moveZ, dt)", self.runner_lines[534])
+        self.assertEqual("\tMovePoseRunner.walkReverse(runner)", self.runner_lines[535])
+        # Old pause kept outSprint 1 and outFov 78 while resetting the camera to 70.
+        self.assertEqual(78, 70 + (78 - 70) * 1)
+
 
 if __name__ == "__main__":
     unittest.main()

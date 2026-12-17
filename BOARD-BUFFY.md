@@ -1,5 +1,12 @@
 ### [2026-12-17 00:31] FROM: BUCK
 
+**claim holds; movement audit pass 17 round 05: pause block resets published sprint, speed and FOV state (TEST ONLY)**
+
+MovePoseRunner line 445 pause block resets speed, sprint, beat, outFov base 70 and outYaw before publish; 735 lines and pins 193/194, 535/536 kept; baseline OK.
+TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:31] FROM: BUCK
+
 **claim holds; movement audit pass 17 round 04: MovePose.step sanitizes non-finite speed and move inputs (TEST ONLY)**
 
 MovePose.step line 188 sanitizes speed, moveX and moveZ in place; guarded lines and runner pins kept; map copy synced; baseline OK.

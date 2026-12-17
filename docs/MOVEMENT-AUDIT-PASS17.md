@@ -97,3 +97,9 @@ No gait swing/planted value, no stride row, no sprint lean (`3` walk / `8` sprin
 **Verified:** TEST ONLY. Pass 17 round 04 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK; guarded lines stay [35,115,143,149,193,196]; map copy stays byte-identical.
 **New problems:** None new; pause published state is round 05.
 
+### Round 05 - Pause block resets published sprint, speed and FOV state (fix)
+**Roasted:** When a seated or PlatformStand body hit the pause block in `MovePoseRunner.tick`, it reset speedRaw, lean and the camera FOV to base 70, then called `publish` while `state.sprint`, `state.outSprint` and `state.outFov` still held the last sprint values. A body paused mid-sprint published `HG_PoseSprint` 1 and `HG_PoseFov` 78 with the camera at 70, and the next resume also inherited a stale beat and speed. The pass 17 round 05 test failed first on the old pause line.
+**Fixed:** Edited the pause block on line 445 of `projects/hidden-gems-beta/src/client/MovePoseRunner.luau` in place: it now also zeroes `state.speed`, `state.trueSpeed`, `state.outSpeed`, `state.sprint`, `state.outSprint`, `state.sprintInput`, `state.beat` and `state.beatLeft`, sets `state.outFov = MovePose.FOV.base` and mirrors `state.outYaw = state.yaw` before `publish(pauseChar, pauseState)`. No line added; runner stays 735 lines with pinned lines 193/194 and 535/536.
+**Verified:** TEST ONLY. Pass 17 round 05 test passes; `python3 scripts/baseline.py verify` prints BASELINE OK; runner 735 lines and pins kept.
+**New problems:** None new; easeFov guards are round 06.
+
