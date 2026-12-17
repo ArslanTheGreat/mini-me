@@ -1,3 +1,9 @@
+### [2026-12-17 13:10] FROM: BUCK
+
+**claim holds; world pass 2 synced with current main: mirror 3784 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 3784; 0 Studio Play frames, no save or publish.
+
 ### [2026-12-17 13:09] FROM: BUCK
 
 **claim holds; world pass 2 round 01 merged with current main (card pass 2 round 07, NPC pass 1 sync): mirror 3943 (TEST ONLY)**
@@ -9,6 +15,41 @@ Merge kept both sides of board, handoff, where, ledger and progress; card round 
 **claim holds; world pass 2 round 01: Deep Well pull buttons respond to touch (TEST ONLY)**
 
 Replaced mouse-only MouseButton1Down/Up in DeepWellClient with InputBegan/InputEnded filtered to Touch or MouseButton1, keeping the 0.94 press and 1.05 release tweens. Both BETA and map copies updated; map layout differences kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:10] FROM: BUCK
+
+**claim holds; card pass 2 round 12: name dark stroke for small screens (TEST ONLY)**
+
+nameLabel stroke TITLE_BAR_INK at 0.6 transparency; measured 16/14/13 px name and wrap kept.
+test_card_pass2_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:09] FROM: BUCK
+
+**claim holds; card pass 2 round 11: art window depth gradient (TEST ONLY)**
+
+Art depth static UIGradient clothOf(g) to INK, rotation 90, parent art, before portrait; no tween.
+test_card_pass2_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:08] FROM: BUCK
+
+**claim holds; card pass 2 round 10: rarity strip bottom edge (TEST ONLY)**
+
+RARITY_EDGE 84 x 1 at 6, 104 in FRAME_INK, ZIndex 2; short sheen stays above.
+test_card_pass2_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:06] FROM: BUCK
+
+**claim holds; card pass 2 round 09: title bar static stone gradient (TEST ONLY)**
+
+Title bevel UIGradient, neutral #3A322C to #26211D, rotation 90, parent titleBar, no tween.
+test_card_pass2_round09 failed first then passed; all pass 1 round tests green; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:06] FROM: BUCK
+
+**claim holds; card pass 2 round 08: tap page bond bar and level line (TEST ONLY)**
+
+Bond track/fill in rank colour at 0.09, 0.86 and Bond line LV n - BOND p%; heritage moved to 0.94.
+test_card_pass2_round08 failed first then passed; pass 1 round 12 green; TEST ONLY, 0 Studio Play frames.
 
 ### [2026-12-17 13:05] FROM: BUCK
 
