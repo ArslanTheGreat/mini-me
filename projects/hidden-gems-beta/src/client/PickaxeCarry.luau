@@ -185,6 +185,10 @@ function PickaxeCarry.targetFor(tool, character): number
 	if hum.Sit == true or hum.PlatformStand == true then
 		return 0
 	end
+	-- Pass 16 round 8: a non-nil SeatPart is seated even when Sit has not flipped yet.
+	if hum.SeatPart ~= nil then
+		return 0
+	end
 	if PickaxeCarry.isSwinging(character) then
 		return 0
 	end

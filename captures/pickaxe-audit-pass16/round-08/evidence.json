@@ -1,0 +1,42 @@
+{
+  "pass": 16,
+  "round": 8,
+  "title": "PickaxeCarry, PickaxeSwing and MineLifeClient treat Humanoid.SeatPart as seated even when Sit lags",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "Seated checks looked only at Sit and PlatformStand, so a body welded to a SeatPart while Sit was still false kept carrying, started a swing or sent the contact blow.",
+  "fix": "Carry targetFor, Swing playR6/faceAim/PreSimulation and MineLifeClient startStrike/swing/contact now also refuse or release when Humanoid.SeatPart is not nil.",
+  "test_file": "scripts/test/test_pickaxe_pass16_round08.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass16_round08",
+  "pickaxe_tests": 511,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 511 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass16/round-08/checks.log",
+    "captures/pickaxe-audit-pass16/round-08/evidence.json",
+    "captures/pickaxe-audit-pass16/round-08/report.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/client/MineLifeClient.luau",
+    "projects/hidden-gems-beta/src/client/PickaxeCarry.luau",
+    "projects/hidden-gems-beta/src/shared/PickaxeSwing.luau",
+    "projects/hidden-gems/Client/MineLifeClient.luau",
+    "projects/hidden-gems/Client/PickaxeCarry.luau",
+    "projects/hidden-gems/Shared/PickaxeSwing.luau",
+    "scripts/test/test_pickaxe_pass16_round08.py"
+  ]
+}

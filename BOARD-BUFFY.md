@@ -1,5 +1,9 @@
 ### [2026-12-17 03:34] FROM: BUCK
 
+**claim holds; pickaxe audit pass 16 round 08: PickaxeCarry, PickaxeSwing and MineLifeClient treat Humanoid.SeatPart as seated even when Sit lags (TEST ONLY)**
+
+Seated checks looked only at Sit and PlatformStand, so a body welded to a SeatPart while Sit was still false kept carrying, started a swing or sent the contact blow.
+Carry targetFor, Swing playR6/faceAim/PreSimulation and MineLifeClient startStrike/swing/contact now also refuse or release when Humanoid.SeatPart is not nil. Focused pass 16 round 08 test passes; all 511 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
 **claim holds; light pass 2 round 4: night, dawn and dusk keys hazier (density 0.34-0.36, haze 3.3-3.8) and still readable (TEST ONLY)**
 
 DayCycle KEYS: night 0.0/21.5/24.0 den 0.36 haze 3.8, pre-dawn 4.5 den 0.35 haze 3.5, dawn 6.0 den 0.36 haze 3.3, dusk 18.1 den 0.36 haze 3.4, evening 20.0 den 0.34 haze 3.4; brightness, ambient and outdoor ambient floors unchanged (night B 0.92-0.94, out min 74+, amb min 48+); BETA and map copies identical.

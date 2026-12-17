@@ -399,6 +399,13 @@ local function startStrike(stage: number)
 		publishPattern(0, "idle", false)
 		return
 	end
+	-- Pass 16 round 8: a non-nil SeatPart refuses the strike even when Sit has not flipped yet.
+	if hum.SeatPart ~= nil then
+		PickaxeClip.patternReset(pattern)
+		stopPatternLoop()
+		publishPattern(0, "idle", false)
+		return
+	end
 	startPatternLoop()
 	local row = PickaxeClip.strike(stage)
 	local tier = pickTier()
@@ -449,6 +456,10 @@ local function startStrike(stage: number)
 		end
 		-- Pass 10 round 10: a body that sits or ragdolls mid-swing does not send the contact blow.
 		if liveHum.Sit == true or liveHum.PlatformStand == true then
+			return
+		end
+		-- Pass 16 round 8: a non-nil SeatPart cancels the contact blow even when Sit has not flipped yet.
+		if liveHum.SeatPart ~= nil then
 			return
 		end
 		-- Pass 9 round 2: if a HUD panel opened after the tap, the contact blow is cancelled too.
@@ -516,6 +527,10 @@ local function swing()
 		return
 	end
 	if hum.Sit == true or hum.PlatformStand == true then
+		return
+	end
+	-- Pass 16 round 8: a non-nil SeatPart refuses the click even when Sit has not flipped yet.
+	if hum.SeatPart ~= nil then
 		return
 	end
 	-- Master's rule: a bare hand does nothing without a pickaxe in hand.

@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 16 ROUND 08
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass16_round08.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round08  # before fix
+F
+======================================================================
+FAIL: test_seat_part_counts_as_seated (scripts.test.test_pickaxe_pass16_round08.PickaxePass16Round08Test.test_seat_part_counts_as_seated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass16_round08.py", line 26, in test_seat_part_counts_as_seated
+    self.assertIn("if hum.SeatPart ~= nil then", target)
+AssertionError: 'if hum.SeatPart ~= nil then' not found in 'function PickaxeCarry.targetFor(tool, character): number\n\tif not tool or not character or not character.Parent then\n\t\treturn 0\n\tend\n\tif not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then\n\t\treturn 0\n\tend\n\tif tool.Parent ~= character then\n\t\treturn 0\n\tend\n\t\n\tif tool.Enabled == false then\n\t\treturn 0\n\tend\n\t\n\tlocal handle = tool:FindFirstChild("Handle")\n\tif not handle or not handle:IsA("BasePart") then\n\t\treturn 0\n\tend\n\t\n\tif handle.Parent ~= tool then\n\t\treturn 0\n\tend\n\t\n\tif handle.Transparency >= 1 or handle.LocalTransparencyModifier >= 1 then\n\t\treturn 0\n\tend\n\tlocal hum = character:FindFirstChildOfClass("Humanoid")\n\tif not hum then\n\t\treturn 0\n\tend\n\tlocal health = hum.Health\n\t\n\tif type(health) ~= "number" or not (health > 0) or health == math.huge then\n\t\treturn 0\n\tend\n\tif hum.Sit == true or hum.PlatformStand == true then\n\t\treturn 0\n\tend\n\tif PickaxeCarry.isSwinging(character) then\n\t\treturn 0\n\tend\n\treturn 1\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round08  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+
+$ python3 captures/p16_pickaxe.py 8  # after fix
+----------------------------------------------------------------------
+Ran 511 tests in 0.774s
+
+OK
