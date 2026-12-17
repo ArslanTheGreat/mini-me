@@ -947,6 +947,7 @@ function PickaxeCarry.attach(tool, character)
 		end
 		PickaxeCarry.detach(state.tool, state.character)
 	end
+	clearAttributes(character, tool)
 	local st = {
 		character = character,
 		tool = tool,
