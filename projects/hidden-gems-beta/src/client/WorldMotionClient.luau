@@ -134,7 +134,9 @@ local function collect()
 	for _, d in ipairs(workspace:GetDescendants()) do
 		if d:IsA("BasePart") then
 			addPart(d)
-		elseif d:IsA("Model") and d:FindFirstChildOfClass("Humanoid") and not string.find(d.Name, "Person_") then
+		elseif d:IsA("Model") and d:FindFirstChildOfClass("Humanoid")
+			and d:GetAttribute("PersonId") == nil and d:GetAttribute("GirlId") == nil
+			and string.sub(d.Name, 1, 5) ~= "Girl_" and not string.find(d.Name, "Person_") then
 			local root = d:FindFirstChild("HumanoidRootPart") or d:FindFirstChild("Head") or d.PrimaryPart
 			if root and root:IsA("BasePart") and root.Anchored then
 				table.insert(creatures, { part = root, base = root.CFrame, phase = math.random() * 6 })
