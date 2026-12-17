@@ -61,4 +61,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass6_round09.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - walker stuck timer uses dt
+
+- **Fault / gap:** A stalled walker added a fixed 0.1 to stuckFor each heartbeat, so a long frame wait never reached the nudge window. Fix: stuckFor adds the real heartbeat dt.
+- **Test:** `scripts/test/test_npc_pass6_round10.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

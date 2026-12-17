@@ -1,5 +1,12 @@
 ### [2026-12-17 16:44] FROM: BUCK
 
+**claim holds; NPC pass 6 v794 round 10: walker stuck timer uses dt (TEST ONLY)**
+
+A stalled walker added a fixed 0.1 to stuckFor each heartbeat, so a long frame wait never reached the nudge window. Fix: stuckFor adds the real heartbeat dt.
+test_npc_pass6_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:44] FROM: BUCK
+
 **claim holds; NPC pass 6 v794 round 09: door cache matches any door case (TEST ONLY)**
 
 cacheDoors matched only "Door" or lowercase "doorway", so "DOOR", "door" and "Doorway" parts were missed and folk could block those doorways. Fix: cacheDoors lowercases each part name and matches "door" as plain text.

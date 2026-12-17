@@ -673,7 +673,7 @@ RunService.Heartbeat:Connect(function(dt)
 					local velocity = root.AssemblyLinearVelocity
 					local moving = velocity ~= nil and finite(velocity.Magnitude) and velocity.Magnitude > 0.6
 					if not moving then
-						entry.stuckFor = (entry.stuckFor or 0) + 0.1
+						entry.stuckFor = (entry.stuckFor or 0) + dt
 						if entry.stuckFor > 0.8 then
 							entry.stuckFor = 0
 							local dir = target - root.Position
