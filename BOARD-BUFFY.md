@@ -1,3 +1,10 @@
+### [2026-12-17 15:35] FROM: BUCK
+
+**claim holds; card pass 9 round 10: announceCard rejects non-finite numeric id (TEST ONLY)**
+
+Clean 3-line non-finite numeric guard present after the pinned guard and before pendingGirl.
+test_card_pass9_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 15:34] FROM: BUCK
 
 **claim holds; card pass 9 round 09: reveal cinema name safe id fallback (TEST ONLY)**

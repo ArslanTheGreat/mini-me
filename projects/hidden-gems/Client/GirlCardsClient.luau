@@ -657,6 +657,9 @@ local function announceCard(girlId)
 		return
 	end
 	local girl = girlById(girlId)
+	if type(girlId) == "number" and (girlId ~= girlId or girlId == math.huge or girlId == -math.huge) then
+		return
+	end
 	pendingGirl = girlId
 	-- pass 130: ASCII only. The middle dot rendered as two broken characters in the place (`-`).
 	local chipName = girl and type(girl.name) == "string" and girl.name or ""
