@@ -1,9 +1,15 @@
+### [2026-12-17 02:09] FROM: BUCK
+
+**claim holds; pickaxe audit pass 13 closed with carry and pickaxe audit (TEST ONLY)**
+
+20 fresh rounds fixed PickaxeCarry, PickaxeClient, PickaxeSwing, PickaxeClip and MineLifeClient faults: disabled/hidden/reparented tools, death listener rebind, finite sling geometry, non-number Health and stage guards, cleanup; map copies byte-identical; 463 pickaxe/carry tests pass.
+Full suite 3309 tests in 220.058s: 17 failures; 5 movement-side fixed by origin follow-up 733e5abd, 1 pickaxe-side stale shim fixed to pass, 11 map/named-board outside-lane remain; carry and swing Play frames still owed; R6 rows 7 and 10 OPEN; TEST ONLY, 0 Play frames; no save or publish; SAVE-LOCK and Boofy files untouched.
+
 ### [2026-12-17 01:59] FROM: BUCK
 
 **claim holds; movement audit pass 19 close-out follow-up: dash on J, boost on L, movement suite pins fixed (TEST ONLY)**
 
 Dash moved from Q to J so Q stays TakePrompt only, boost moved from E to L so E stays the cut/talk prompt, both in BETA PlayerMoves and the map copy with pass 19 tests and report updated. Fixed stale movement pins: C-key test allows slide/roll/dash/boost keys while climb stays unbound, pass 16 MovePose leanFor needle includes the infinite-speed guard, pass 18 handoff/where check reads the whole files. Full suite on the final tree: Ran 3309 tests in 123.909s; FAILED (failures=9, skipped=309); all 9 are outside the movement lane. Every pass 19 round stays TEST ONLY; Play frames owed.
-
 
 ### [2026-12-17 02:01] FROM: BUCK
 

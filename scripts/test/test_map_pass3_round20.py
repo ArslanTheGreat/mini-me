@@ -178,6 +178,12 @@ backpack = {
       {
         IsA = function(_, class) return class == "Tool" end,
         GetAttribute = function(_, key) return key == "ToolId" and "pickaxe" or nil end,
+        FindFirstChild = function(_, name)
+          if name == "Handle" then
+            return { IsA = function(_, class) return class == "BasePart" end }
+          end
+          return nil
+        end,
       },
     }
   end,

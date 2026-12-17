@@ -1,0 +1,76 @@
+{
+  "pass": 13,
+  "status": "TEST ONLY",
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "time_central": "2026-12-17 02:09",
+  "round_base": "b8cedba6",
+  "round_20": "e8246552",
+  "round_hashes": {
+    "1": "d6eb5215",
+    "2": "d868fcae",
+    "3": "008e85e4",
+    "4": "fb2e6e26",
+    "5": "4530fdc4",
+    "6": "5bbd18a3",
+    "7": "4f34ab89",
+    "8": "a0fe491c",
+    "9": "51a91035",
+    "10": "9327fb82",
+    "11": "c8dc1fbb",
+    "12": "af925153",
+    "13": "543046b5",
+    "14": "b7f0ded5",
+    "15": "47c07f45",
+    "16": "20de77a2",
+    "17": "0225861c",
+    "18": "65aed1ef",
+    "19": "2f809231",
+    "20": "e8246552"
+  },
+  "faults_fixed": 20,
+  "pickaxe_tests": 463,
+  "pass13_tests": 20,
+  "parity_files": [
+    "PickaxeCarry.luau",
+    "PickaxeClient.luau",
+    "PickaxeSwing.luau",
+    "PickaxeClip.luau",
+    "MineLifeClient.luau"
+  ],
+  "full_suite": {
+    "ran": 3309,
+    "seconds": 220.058,
+    "failures": 17,
+    "skipped": 5,
+    "pickaxe_side_stale_shim_fixed": 1,
+    "outside_lane_failures": 11,
+    "pass13_pickaxe_or_carry_failures": [],
+    "movement_side_fixed_by_followup": 5,
+    "remaining_failures_note": "full suite 3309 tests / 220.058s / 17 failures on pre-followup tree; after rebase onto movement follow-up 733e5abd and pickaxe shim fix, 11 map/named-board failures remain"
+  },
+  "ledger": {
+    "play_frame_rows": 0,
+    "pc_only_rows": 4,
+    "test_only_rows": 763
+  },
+  "stale_pin_fixed": "scripts/test/test_map_pass3_round20.py SPEC_BAG headless Tool mock FindFirstChild Handle",
+  "owed_play": [
+    "clip 8860 swing-match frames",
+    "Master's MP4 comparison",
+    "carry idle/walk/sprint/jump/crouch/slide/vault",
+    "~0.2 s blend into all three swings and back",
+    "disabled/locked or hidden tool drop",
+    "reparented Handle / ToolId change",
+    "unequip/backpack/death/respawn with no floating pickaxe",
+    "R6 rows 7 and 10 OPEN"
+  ],
+  "unchanged": [
+    "SAVE-LOCK.md",
+    "Boofy 13 read-only files",
+    "gait R3 7aef911e",
+    "EXCUSED",
+    "test_every_push_posts named-red"
+  ]
+}
