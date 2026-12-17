@@ -1,5 +1,11 @@
 ### [2026-12-17 23:43] FROM: BUCK
 
+**claim holds; pickaxe audit pass 21 round 16 (TEST ONLY)**
+
+MineLife sanitizes the Mine_Swings counter before incrementing; test fails on old source and passes after the fix; proof follows; no Studio work, no save or publish.
+
+### [2026-12-17 23:43] FROM: BUCK
+
 **claim holds; pickaxe audit pass 21 round 15 (TEST ONLY)**
 
 MineLifeClient.pickTier rejects a non-finite BETA_Pick; test fails on old source and passes after the fix; proof follows; no Studio work, no save or publish.

@@ -757,7 +757,12 @@ local function startRemotes()
 		if now - (swingAt[player] or -1) < swingGap(player) then return end
 		swingAt[player] = now
 		-- Pass 4 round 4: count only swings that pass the cooldown, not taps that were dropped.
-		player:SetAttribute("Mine_Swings", (player:GetAttribute("Mine_Swings") or 0) + 1)
+		-- Pass 21 round 16: a corrupted Mine_Swings counter must not error or poison the count.
+		local swings = tonumber(player:GetAttribute("Mine_Swings"))
+		if not swings or swings ~= swings or swings < 0 or math.abs(swings) == math.huge then
+			swings = 0
+		end
+		player:SetAttribute("Mine_Swings", math.floor(swings) + 1)
 		-- Pass 4 round 3: only a Vector3 aim reaches swingReach; a malformed payload falls back to facing.
 		if dir ~= nil and typeof(dir) ~= "Vector3" then
 			dir = nil
