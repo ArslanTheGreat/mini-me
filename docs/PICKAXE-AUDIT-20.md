@@ -192,6 +192,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 8 round 10** - PickaxeSwing.faceAim refuses a removed, dead or ragdolled body. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round10.py`. Proof: `captures/pickaxe-audit-pass8/round-10/`.
+
 - **Pass 8 round 09** - PickaxeSwing.flatAimYaw rejects NaN components. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round09.py`. Proof: `captures/pickaxe-audit-pass8/round-09/`.
 
 - **Pass 8 round 08** - MineLifeClient.startStrike falls back from a NaN or zero camera aim. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass8_round08.py`. Proof: `captures/pickaxe-audit-pass8/round-08/`.

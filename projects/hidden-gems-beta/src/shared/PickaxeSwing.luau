@@ -513,7 +513,15 @@ function PickaxeSwing.flatAimYaw(aim): number?
 end
 
 function PickaxeSwing.faceAim(character, aim): boolean
-	if not character or not aim then
+	-- Pass 8 round 10: a removed, dead or ragdolled body must not be turned on a click.
+	if not character or not character.Parent or not aim then
+		return false
+	end
+	local hum = character:FindFirstChildOfClass("Humanoid")
+	if hum and type(hum.Health) == "number" and not (hum.Health > 0) then
+		return false
+	end
+	if hum and (hum.Sit == true or hum.PlatformStand == true) then
 		return false
 	end
 	local root = character:FindFirstChild("HumanoidRootPart")

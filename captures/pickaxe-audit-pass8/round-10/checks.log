@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 8 ROUND 10
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass8_round10.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round10  # before fix
+F
+======================================================================
+FAIL: test_face_aim_refuses_bad_body (scripts.test.test_pickaxe_pass8_round10.PickaxePass8Round10Test.test_face_aim_refuses_bad_body)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass8_round10.py", line 18, in test_face_aim_refuses_bad_body
+    self.assertIn("if not character or not character.Parent or not aim then", fn)
+AssertionError: 'if not character or not character.Parent or not aim then' not found in 'function PickaxeSwing.faceAim(character, aim): boolean\n\tif not character or not aim then\n\t\treturn false\n\tend\n\tlocal root = character:FindFirstChild("HumanoidRootPart")\n\tif not root or not root:IsA("BasePart") then\n\t\treturn false\n\tend\n\tlocal deg = PickaxeSwing.flatAimYaw(aim)\n\tif deg == nil then\n\t\treturn false\n\tend\n\tlocal rad = math.rad(deg)\n\tlocal align = root:FindFirstChild("HG_Turn")\n\tif align and align:IsA("AlignOrientation") then\n\t\talign.CFrame = CFrame.Angles(0, rad, 0)\n\tend\n\troot.CFrame = CFrame.new(root.Position) * CFrame.Angles(0, rad, 0)\n\tcharacter:SetAttribute("HG_SwingFaceYaw", deg)\n\treturn true\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round10  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
