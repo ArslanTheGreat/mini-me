@@ -1,3 +1,0 @@
-take
-2026-12-17 14:55 UTC
-Lock taken for map audit round 10 on Lost Meridian place 86033568702773 only: reload saved v112 and confirm the round 9 content; fix the pickaxe use check, the DW_Shards spend sync, the 320 px HUD overlay on the YOUR CARDS page and FieldBag slot/filter layout, and add a walkable step to the Sunken Shrine Dais; check Outfitters counter and quest giver contact (small fix if it fits, else report open); test in real Play; take one fresh Vault/DeepHall screenshot; save once with save_place, release the lock, post round 10 at the top of BOARD-BOOFY.md and remove the temp helpers in the same push. Do not edit or save BETA or Hollow Lanterns. Not publishing.
