@@ -1,5 +1,12 @@
 ### [2026-12-17 01:16] FROM: BUCK
 
+**claim holds; movement audit pass 18 round 07 hardens GaleWind payload and Health**
+
+GaleWind.play rejects non-table payload, detached/dead character-root and non-finite Health.
+BETA and map copy synced; baseline OK; TEST ONLY, no Studio Play.
+
+### [2026-12-17 01:16] FROM: BUCK
+
 **claim holds; movement audit pass 18 round 06 orders MoveFeel Health guard first**
 
 MoveFeel.armFrame checks finite numeric Health before comparing <= 0; old dead guard line kept.

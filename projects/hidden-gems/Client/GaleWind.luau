@@ -41,15 +41,18 @@ end
 
 -- payload.seconds is 6.0 from the contract. SprintWind reads HG_GaleVisualUntil and reuses its own emitters.
 function Gale.play(payload: any): boolean
-	payload = payload or {}
+	if type(payload) ~= "table" then payload = {} end
 	local seconds = tonumber(payload.seconds) or Gale.SECONDS
 	if seconds ~= seconds or seconds == math.huge or seconds == -math.huge or seconds <= 0 then
 		return false
 	end
 	local character = player.Character
+	if not character then return false end
+	if character.Parent == nil and player.Character ~= character then return false end
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	if not root or not humanoid or humanoid.Health <= 0 then
+	local health = humanoid and humanoid.Health
+	if not root or not humanoid or (root.Parent == nil and character:FindFirstChild("HumanoidRootPart") ~= root) or type(health) ~= "number" or health ~= health or math.abs(health) == math.huge or health <= 0 then
 		return false
 	end
 	stop()

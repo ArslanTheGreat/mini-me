@@ -57,3 +57,9 @@ MoveClip map copy); other movement map copies are synced with their BETA fixes.
 **Fixed:** Read local health and return through forgetCharacter when Type/NaN/infinite fails before the existing `if humanoid.Health <= 0 then` block; existing pass 16 guard line kept; map copy synced.
 **Verified:** TEST ONLY. Round 06 test `test_round06_movefeel_armframe_health_type_before_compare` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
 **New problems:** No new problem; live arm swing and dead cleanup paths stay intact. No Studio Play frames yet; Play debt stays open.
+
+### Round 07 - GaleWind rejects bad payload and non-finite Health or dead root (fix)
+**Roasted:** GaleWind.play used `payload = payload or {}` which let a string payload error on payload.seconds, and compared Health <= 0 before checking its type. A destroyed character/root could still start the 6 s window and set attributes.
+**Fixed:** GaleWind.play checks payload is a table, rejects nil/detached Character, guards a root no longer found under the character, and validates finite numeric Health before the <= 0 compare; headless mock shape kept working; map copy synced.
+**Verified:** TEST ONLY. Round 07 test `test_round07_galewind_rejects_bad_payload_and_nonfinite_health` failed first before the fix and passed after it. `python3 scripts/baseline.py verify` prints BASELINE OK. Map copy synced; R6 only, joint C0 only, no Right Shoulder.Transform, no R15. Heading posted on BOARD-BUFFY.md from BUCK in Central time.
+**New problems:** No new problem; 6.0 s delay, Died/CharacterRemoving links and 0 new parts stay unchanged. No Studio Play frames yet; Play debt stays open.
