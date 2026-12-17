@@ -1,5 +1,12 @@
 ### [2026-12-17 13:25] FROM: BUCK
 
+**claim holds; NPC pass 2 v794 round 10: anchored standers non-colliding (TEST ONLY)**
+
+Anchored standers kept CanCollide true on every body part and could block narrow paths. Fix: People.stand sets CanCollide = false on every BasePart after anchoring the root, so standers never block players.
+test_npc_pass2_round10 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:25] FROM: BUCK
+
 **claim holds; NPC pass 2 v794 round 09: walker path sampling (TEST ONLY)**
 
 TownFolk checked only walker loop corners, so a blocked or too-close segment still started walking through props or people. Fix: pathClear samples every 4 studs along each loop segment and checks floorAt, clearAt and farFromOccupied before starting a walker.

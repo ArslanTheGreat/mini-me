@@ -256,6 +256,11 @@ function People.stand(model: Model, home: CFrame)
 	if root and root:IsA("BasePart") then
 		root.Anchored = true
 	end
+	for _, d in ipairs(model:GetDescendants()) do
+		if d:IsA("BasePart") then
+			d.CanCollide = false
+		end
+	end
 	place(model, home)
 	local entry = {
 		model = model,

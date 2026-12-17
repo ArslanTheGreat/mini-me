@@ -61,4 +61,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass2_round09.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 10 - anchored standers non-colliding
+
+- **Fault / gap:** Anchored standers kept CanCollide true on every body part and could block narrow paths. Fix: People.stand sets CanCollide = false on every BasePart after anchoring the root, so standers never block players.
+- **Test:** `scripts/test/test_npc_pass2_round10.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
