@@ -146,4 +146,10 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass3_round19.py` failed first, then passed; pass 1 rounds 14 and 15 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
-<!-- NEXT-ROUND -->
+## Round 20 - collection grid first-draw viewport fallback and pass 3 guard
+
+- **Fault / gap:** on the first collection draw at 568 px, `scroll.AbsoluteSize.X` and `page.AbsoluteSize.X` can both still be 0, so `gridW` fell to 0 and `CardArt.columns` gave the 2-column minimum instead of 5 columns until a later redraw.
+- **Fix:** `gridW` now takes a third fallback, `viewportW - HudLayout.MARGIN * 2 - 6`, from `workspace.CurrentCamera.ViewportSize.X` (same effective width as the scroll with its 6 px pad: 290 at 320, 330 at 360, 450 at 480, 538 at 568). Existing scroll/page sizes, `CardArt.columns` guard and 2-column minimum stay.
+- **Guard test:** pass 3 static guard checks BETA and map copies byte-identical for all three card files, no `rainbow`/`halo`/`glow` lowercase substrings, no `TweenService`/`TweenInfo`, no `UITextSizeConstraint` instance, BuilderSans fonts only, exactly one `TextScaled = true` in `CardArt`, and all 20 pass 3 round tests present.
+- **Test:** `scripts/test/test_card_pass3_round20.py` failed first, then passed; pass 1 rounds 14 and 15 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
