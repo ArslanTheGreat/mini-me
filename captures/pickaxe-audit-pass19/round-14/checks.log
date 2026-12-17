@@ -1,0 +1,34 @@
+PICKAXE AUDIT PASS 19 ROUND 14
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass19_round14.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round14  # before fix
+F
+======================================================================
+FAIL: test_impact_frame_tween_is_stored_and_cancelled (scripts.test.test_pickaxe_pass19_round14.PickaxePass19Round14Test.test_impact_frame_tween_is_stored_and_cancelled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/0ffd631a775742d023006a26/scripts/test/test_pickaxe_pass19_round14.py", line 19, in test_impact_frame_tween_is_stored_and_cancelled
+    self.assertIn("frameTween = nil,", state)
+AssertionError: 'frameTween = nil,' not found in 'local state = {\n\tcharacter = nil,\n\ttool = nil,\n\t\n\t\n\t\n\tcharacterConnections = {},\n\tremoteConnections = {},\n\tnextSlash = 0,\n\timpactToken = 0,\n\tshakeToken = 0,\n\tlastHitClock = nil,\n\thitStreak = 0,\n\thitHeat = 0,\n\tbarTween = nil,\n}\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round14  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 19 rounds 1 to 20 fixes
+..................................................................sssssss..s...................................................................................................................................................s......................................................................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.................................................................sssssssss..s......ssssssssssssssssssssssssssssssssssssssss..........................................................................................s.........................sss...............................................
+----------------------------------------------------------------------
+Ran 743 tests in 0.331s
+
+OK (skipped=223)
+
+COMMIT: ffc69461 (round 14 fix, test, ledger and heading commit on main)

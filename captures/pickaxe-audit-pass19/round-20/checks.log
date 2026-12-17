@@ -1,0 +1,34 @@
+PICKAXE AUDIT PASS 19 ROUND 20
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass19_round20.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round20  # before fix
+F
+======================================================================
+FAIL: test_on_prompt_sanitizes_regrow (scripts.test.test_pickaxe_pass19_round20.PickaxePass19Round20Test.test_on_prompt_sanitizes_regrow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/0ffd631a775742d023006a26/scripts/test/test_pickaxe_pass19_round20.py", line 24, in test_on_prompt_sanitizes_regrow
+    self.assertIn(line, fn)
+AssertionError: "local regrow = tonumber(model:GetAttribute('Regrow')) or 45" not found in "local function onPrompt(player, model, quiet)\n\tlocal s = nodeState(model)\n\trememberLook(model, s)\n\tif s.respawnAt > os.clock() then\n\t\tSave.toast(player, 'This seam is spent. It regrows soon.')\n\t\treturn\n\tend\n\tlocal profile = Save.profile(player)\n\t\n\t\n\t\n\tlocal need = tonumber(model:GetAttribute('Pick')) or 1\n\tif not (need >= 1) then\n\t\tneed = 1\n\tend\n\tneed = math.max(1, math.floor(need))\n\t\n\tlocal pick = tonumber(profile.pick) or 1\n\tif not (pick >= 1) then\n\t\tpick = 1\n\tend\n\tpick = math.floor(pick)\n\t\n\tprofile = { pick = pick }\n\tif (profile.pick or 1) < need then\n\t\t\n\t\tlocal picked = Config.picks[need]\n\t\tlocal article = if picked and (string.sub(picked, 1, 1) == 'I' or string.sub(picked, 1, 1) == 'O') then 'an' else 'a'\n\t\tSave.toast(player, 'This seam needs ' .. article .. ' ' .. (picked or 'better pick') .. '.')\n\t\treturn\n\tend\n\t\n\t\n\tlocal now = os.clock()\n\tif not quiet then\n\t\tlocal last = s.lastHit[player.UserId] or -math.huge\n\t\tif now - last < (Config.hitInterval or 0.4) then\n\t\t\treturn\n\t\tend\n\tend\n\ts.lastHit[player.UserId] = now\n\t\n\tlocal needed = model:GetAttribute('Hits') or 4\n\tif type(needed) ~= 'number' or not (needed >= 1) then\n\t\tneeded = 4\n\tend\n\t\n\tneeded = math.max(1, math.floor(needed))\n\tlocal shared = tonumber(model:GetAttribute('MineStr'))\n\tif not shared or not (shared >= 0) then\n\t\tshared = 0\n\tend\n\tshared = math.floor(shared)\n\tmodel:SetAttribute('MineStr', shared)\n\tlocal hits\n\tif quiet then\n\t\t\n\t\t\n\t\thits = tonumber(model:GetAttribute('MineStr')) or 0\n\telse\n\t\t\n\t\t\n\t\thits = math.min((tonumber(model:GetAttribute('MineStr')) or 0) + 1, needed)\n\t\tmodel:SetAttribute('MineStr', hits)\n\t\t\n\t\tmodel:SetAttribute('LastHitPoints', 1)\n\t\tlocal stage = math.clamp(hits, 0, 3)\n\t\tmodel:SetAttribute('Stage', stage)\n\t\tmodel:SetAttribute('DamageStage', stage)\n\t\tmodel:SetAttribute('StageName', STAGES[stage + 1])\n\tend\n\tlocal prompt = model:FindFirstChildWhichIsA('ProximityPrompt', true)\n\tif hits < needed then\n\t\tif not quiet and prompt then\n\t\t\tprompt.ActionText = 'Mine (' .. (needed - hits) .. ')'\n\t\tend\n\t\treturn\n\tend\n\ts.hits = {}\n\tif prompt then prompt.ActionText = 'Mine' end\n\treward(player, model, quiet)\n\tif not quiet then\n\t\t\n\t\tmodel:SetAttribute('PaidDust', true)\n\tend\n\ts.respawnAt = os.clock() + (model:GetAttribute('Regrow') or 45)\n\tsetSpent(model, true)\nend\n\n"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round20  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 19 rounds 1 to 20 fixes
+..................................................................sssssss..s...................................................................................................................................................s......................................................................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.................................................................sssssssss..s......ssssssssssssssssssssssssssssssssssssssss..........................................................................................s.........................sss...............................................
+----------------------------------------------------------------------
+Ran 743 tests in 0.331s
+
+OK (skipped=223)
+
+COMMIT: 6c2d3235 (round 20 fix, test, ledger and heading commit on main)

@@ -1,0 +1,34 @@
+PICKAXE AUDIT PASS 19 ROUND 10
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass19_round10.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round10  # before fix
+F
+======================================================================
+FAIL: test_impact_frame_rate_limit_is_sanitized (scripts.test.test_pickaxe_pass19_round10.PickaxePass19Round10Test.test_impact_frame_rate_limit_is_sanitized)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/0ffd631a775742d023006a26/scripts/test/test_pickaxe_pass19_round10.py", line 21, in test_impact_frame_rate_limit_is_sanitized
+    self.assertIn(read, fn)
+AssertionError: 'local maxPerSecond = tonumber(CONFIG.impactFrameMaxPerSecond) or 3' not found in 'local function impactFrameFlash()\n\tif not Juice.on("impactFrames") then\n\t\treturn\n\tend\n\tlocal clockNow = os.clock()\n\tlocal kept = {}\n\tfor _, stamp in ipairs(impactTimes) do\n\t\tif clockNow - stamp < 1 then\n\t\t\ttable.insert(kept, stamp)\n\t\tend\n\tend\n\timpactTimes = kept\n\tif #impactTimes >= CONFIG.impactFrameMaxPerSecond then\n\t\treturn\n\tend\n\ttable.insert(impactTimes, clockNow)\n\tlocal seconds = Juice.linger("impactFrameSeconds", 0.06)\n\tlocal rawStage = state.character and (state.character:GetAttribute("HG_ImpactStage") or state.character:GetAttribute("HG_ComboStage")) or 1\n\tlocal stage = tonumber(rawStage) or 1\n\tif stage ~= stage or stage == math.huge or stage == -math.huge then\n\t\tstage = 1\n\tend\n\tstage = math.clamp(math.floor(stage), 1, 3)\n\tlocal feel = Juice.stageFeel(stage)\n\tlocal swing = Juice.swingFeel(stage)\n\tlocal frameHold = math.clamp(finiteNumber(swing and swing.frameHold, 1), 0.75, 1.35)\n\tseconds = seconds * frameHold\n\tseconds = seconds * Juice.hitStreakHold(state.hitHeat)\n\tlocal hot = Juice.hitHot(stage)\n\tlocal scale = math.clamp(finiteNumber(feel and feel.impactScale, 1), 0.75, 1.6)\n\tlocal streak = math.clamp(finiteNumber(state.hitHeat, 0), 0, 0.24)\n\tscale = math.clamp(scale * (1 + streak * 0.6), 0.75, 1.6)\n\tscale = math.clamp(scale * Juice.hitStreakScale(state.hitHeat), 0.75, 1.6)\n\tstate.impactToken += 1\n\tlocal token = state.impactToken\n\timpactFrame.Visible = true\n\timpactFrame.BackgroundTransparency = 0.12 - Juice.hitStreakGlow(state.hitHeat) * 0.08\n\tlocal flash = Juice.hitStreakFlash(state.hitHeat)\n\timpactFrame.BackgroundTransparency = math.clamp(impactFrame.BackgroundTransparency * flash, 0.02, 0.9)\n\timpactTint.Brightness = CONFIG.impactFrameBrightness\n\timpactTint.Contrast = CONFIG.impactFrameContrast\n\timpactTint.Saturation = CONFIG.impactFrameSaturation\n\timpactTint.Enabled = true\n\timpactTint.Brightness = math.clamp(impactTint.Brightness * scale, 0, 0.6)\n\timpactTint.Contrast = math.clamp(impactTint.Contrast * scale, 0, 0.8)\n\timpactTint.Saturation = math.clamp(impactTint.Saturation * scale, -0.6, 0.1)\n\tlocal warm = math.clamp((scale - 1) * 1.6 + finiteNumber(swing and swing.barWarm, 0) + Juice.hitStreakWarm(state.hitHeat), 0, 0.55)\n\timpactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228):Lerp(hot, warm)\n\tif Juice.on("impactBar") then\n\t\tif state.barTween then\n\t\t\tstate.barTween:Cancel()\n\t\t\tstate.barTween = nil\n\t\tend\n\t\tlocal barWidth = Juice.hitStreakBar(streak, math.clamp(finiteNumber(feel and feel.barWidth, finiteNumber(CONFIG.impactBarWidth, 0.72)), 0.2, 0.95))\n\t\tlocal barHeight = math.clamp(finiteNumber(CONFIG.impactBarHeight, 0.012), 0.004, 0.05)\n\t\tbarHeight = barHeight * Juice.hitStreakBarHeight(state.hitHeat)\n\t\tlocal barSeconds = Juice.linger("impactBarSeconds", 0.14) * frameHold\n\t\tbarSeconds = barSeconds * Juice.hitStreakBarHold(state.hitHeat)\n\t\timpactBar.Position = UDim2.fromScale(0.5, 0.5)\n\t\timpactBar.Size = UDim2.new(barWidth * scale, 0, barHeight, 0)\n\t\tlocal barColour = if typeof(CONFIG.impactBarColour) == "Color3" then CONFIG.impactBarColour else Color3.fromRGB(255, 238, 196)\n\t\timpactBar.BackgroundColor3 = barColour:Lerp(hot, Juice.hitStreakTint(state.hitHeat))\n\t\timpactBar.BackgroundTransparency = 0.2\n\t\timpactBar.Visible = true\n\t\tstate.barTween = TweenService:Create(impactBar, TweenInfo.new(barSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {\n\t\t\tSize = UDim2.new(barWidth * 1.15 * scale, 0, barHeight * 0.35, 0),\n\t\t\tBackgroundTransparency = 1,\n\t\t})\n\t\tstate.barTween:Play()\n\tend\n\tTweenService:Create(impactFrame, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { BackgroundTransparency = 1 }):Play()\n\ttask.delay(seconds, function()\n\t\tif state.impactToken ~= token then\n\t\t\treturn\n\t\tend\n\t\tif state.barTween then\n\t\t\tstate.barTween:Cancel()\n\t\t\tstate.barTween = nil\n\t\tend\n\t\timpactFrame.Visible = false\n\t\timpactFrame.BackgroundTransparency = 1\n\t\timpactFrame.BackgroundColor3 = Color3.fromRGB(255, 246, 228)\n\t\timpactBar.Visible = false\n\t\timpactBar.BackgroundTransparency = 1\n\t\timpactBar.BackgroundColor3 = Color3.fromRGB(255, 238, 196)\n\t\timpactTint.Brightness = impactBase.Brightness\n\t\timpactTint.Contrast = impactBase.Contrast\n\t\timpactTint.Saturation = impactBase.Saturation\n\t\timpactTint.Enabled = false\n\tend)\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round10  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 19 rounds 1 to 20 fixes
+..................................................................sssssss..s...................................................................................................................................................s......................................................................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.................................................................sssssssss..s......ssssssssssssssssssssssssssssssssssssssss..........................................................................................s.........................sss...............................................
+----------------------------------------------------------------------
+Ran 743 tests in 0.331s
+
+OK (skipped=223)
+
+COMMIT: c257f27c (round 10 fix, test, ledger and heading commit on main)

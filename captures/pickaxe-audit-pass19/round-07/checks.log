@@ -1,0 +1,34 @@
+PICKAXE AUDIT PASS 19 ROUND 07
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass19_round07.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round07  # before fix
+F
+======================================================================
+FAIL: test_pitch_sanitizes_spread_bounds (scripts.test.test_pickaxe_pass19_round07.PickaxePass19Round07Test.test_pitch_sanitizes_spread_bounds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/0ffd631a775742d023006a26/scripts/test/test_pickaxe_pass19_round07.py", line 24, in test_pitch_sanitizes_spread_bounds
+    self.assertIn(piece, fn)
+AssertionError: 'local low = tonumber(c.soundPitchLow)' not found in 'function PickaxeJuice.pitch(): number\n\tlocal c = PickaxeJuice.CONFIG\n\treturn c.soundPitchLow + math.random() * (c.soundPitchHigh - c.soundPitchLow)\nend\n\n\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round07  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 19 rounds 1 to 20 fixes
+..................................................................sssssss..s...................................................................................................................................................s......................................................................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss.................................................................sssssssss..s......ssssssssssssssssssssssssssssssssssssssss..........................................................................................s.........................sss...............................................
+----------------------------------------------------------------------
+Ran 743 tests in 0.331s
+
+OK (skipped=223)
+
+COMMIT: d355fd63 (round 7 fix, test, ledger and heading commit on main)
