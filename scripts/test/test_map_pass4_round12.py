@@ -239,8 +239,8 @@ class MapPass4Round12(unittest.TestCase):
         self.assertIn("if paid then", self.pay)
         self.assertNotIn("stash(player, s, true)", self.publish, "publish itself must not save on every tick")
         for phrase in ("daily[index] = { win = slot.win, have = slot.have, paid = slot.paid }",
-                       "s.daily[index].win = tonumber(slot.win) or s.daily[index].win",
-                       "s.daily[index].have = math.max(0, math.floor(tonumber(slot.have) or 0))",
+                       "s.daily[index].win = finiteNumber(slot.win, s.daily[index].win)",
+                       "s.daily[index].have = math.max(0, math.floor(finiteNumber(slot.have, 0)))",
                        "s.daily[index].paid = slot.paid == true"):
             self.assertIn(phrase, self.raw, phrase)
 

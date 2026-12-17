@@ -1,3 +1,10 @@
+### [2026-12-17 01:39] FROM: BUCK
+
+**claim holds; map audit pass 16 closed on repo side: 20 fresh TEST ONLY rounds, 60 tests, 0 Play frames**
+
+Fixed spawn/doors/rescue rays, portal/runes collision, vault -118 dressing/cores, rustic decor/hidden collision, guidance board+saves, find plinths/dedupe, mine air, rush vein floor and area lights in BETA + map copies; 60 pass 16 tests pass, all 20 failed first; pass 16 ledger rows TEST ONLY.
+Full suite record, remaining outside failures and owners, and the exact TahaLaptop Play checklist are in docs/MAP-AUDIT-PASS16.md, docs/BUCK-HANDOFF.md and docs/WHERE-WE-ARE.md. No save/publish; lock untouched.
+
 ### [2026-12-17 01:36] FROM: BUCK
 
 **claim holds; pickaxe audit pass 12 closed with shoulder carry audit (TEST ONLY)**

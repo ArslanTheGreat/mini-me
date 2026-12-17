@@ -208,12 +208,19 @@ end
 
 -- every rig light must sit near a floor a player can stand on
 function Light.check()
+	if not folder or not folder.Parent then
+		return 0, 0
+	end
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { folder }
+	params.RespectCanCollide = true
 	local wrong, checked = 0, 0
 	for _, d in ipairs(folder:GetChildren()) do
 		local l = d:FindFirstChildWhichIsA("PointLight") or d:FindFirstChildWhichIsA("SpotLight")
 		if l then
 			checked += 1
-			local hit = workspace:Raycast(d.Position, Vector3.new(0, -120, 0))
+			local hit = workspace:Raycast(d.Position, Vector3.new(0, -120, 0), params)
 			local dist = hit and (d.Position.Y - hit.Position.Y) or 999
 			if dist > 20 and not string.find(string.lower(d.Name), "sky") then
 				wrong += 1

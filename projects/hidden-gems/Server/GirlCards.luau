@@ -257,7 +257,8 @@ local function makeFind(g, pos)
 	plinth.Name = "Find " .. g.id
 	plinth.Anchored = true
 	plinth.CanCollide = false
-	plinth.CanQuery = false
+	plinth.CanQuery = true
+	plinth.CanTouch = false
 	plinth.Size = Vector3.new(2.6, 0.4, 2.6)
 	plinth.Color = Color3.fromRGB(132, 126, 116)
 	plinth.Material = Enum.Material.Slate
@@ -270,7 +271,7 @@ local function makeFind(g, pos)
 	ground.Name = "Find ground " .. g.id
 	ground.Anchored = true
 	ground.CanCollide = true
-	ground.CanQuery = false
+	ground.CanQuery = true
 	ground.CanTouch = false
 	ground.Size = Vector3.new(8, 1.4, 8)
 	ground.CFrame = CFrame.new(pos + Vector3.new(0, -0.6, 0))
@@ -316,7 +317,19 @@ local function makeFind(g, pos)
 	table.insert(findSpots, { girl = g, pos = pos, gem = gem })
 end
 
+local function clearFinds()
+	for _, g in ipairs(Roster.placed()) do
+		for _, name in ipairs({ "Find " .. g.id, "Find ground " .. g.id, "Crest " .. g.id }) do
+			local old = workspace:FindFirstChild(name)
+			if old then
+				old:Destroy()
+			end
+		end
+	end
+end
+
 local function buildFinds()
+	clearFinds()
 	findSpots = {}
 	local placed = Roster.placed()
 	for _, g in ipairs(placed) do

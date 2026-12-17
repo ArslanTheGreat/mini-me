@@ -38,6 +38,7 @@ local SPOTS = {
 local params = RaycastParams.new()
 params.FilterType = Enum.RaycastFilterType.Exclude
 params.IgnoreWater = true
+params.RespectCanCollide = true
 
 -- RULE FOR EVERY LATER SCAN: rays lie about floors. Some floors have CanQuery = false, so a ray passes
 -- straight through them while a character stands on them. Ground is checked with an overlap column and

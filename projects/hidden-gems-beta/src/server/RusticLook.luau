@@ -90,6 +90,7 @@ end
 local rayParams = RaycastParams.new()
 rayParams.FilterType = Enum.RaycastFilterType.Exclude
 rayParams.IgnoreWater = true
+rayParams.RespectCanCollide = true
 
 local function groundAt(x, z, top)
 	local ignore = { root }

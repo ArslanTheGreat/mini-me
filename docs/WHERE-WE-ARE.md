@@ -1,5 +1,50 @@
 # WHERE WE ARE - 2026-12-17
 
+## Update 2026-12-17 01:39 Central (BUCK) - map audit pass 16 closed on repo side (TEST ONLY)
+
+Verified on `main`; all times Central (Chicago). `SAVE-LOCK.md` was not touched; no save or publish by this run. The 00:38 handoff records BETA saved **v794**, published **v681** after PARTNER closed round 14 at 00:36 Central; check the lock fresh before any Studio pass.
+
+### Pass 16 closed on repo side (TEST ONLY, 0 Play frames)
+
+- 20 fresh rounds, 60 new tests (`test_map_pass16_round1` to `round20`), all pass; every round failed first on old source; **0 Studio Play frames**, **0 rounds done**. No round repeats `96286ff7` floor/seam faults or passes 6 to 15.
+- What changed (15 BETA server files + mirrored HL/LM `Server` copies): spawn/door/fall-rescue ground rays respect `CanCollide` and spawn plate queryable/non-touching (rounds 1-3); Deep Well portal face/runes non-colliding/non-queryable/non-touching and `addDust` finite guard (4-5); `OreNodes` keeps authored `Hits` and grades sorted names (6); `SeamWalk` finite home/range/positions (7); `VaultDress`/`VaultFix` use vault floor `-118`, vault lights only real Cores with Glow reuse (8-10); `RusticLook` ground rays respect `CanCollide`, `RusticForms` hidden old canopies/trunks/rocks clear flags (11-12); `Guidance` waits for real board plus three NPCs and rejects non-finite saves/ticks (13-15); `GirlCards` find plinths/ground queryable/non-touching and clears old generated parts (16-17); `MineAir` rejects non-finite points and parentless hum (18); `SeamRush` vein seated at `tier.floor` (19); `AreaLight.check` folder guard, rig exclusion, `RespectCanCollide` (20).
+- Proof: `docs/MAP-AUDIT-PASS16.md`; `docs/PROOF-LEDGER.md` 20 new `pending` / `TEST ONLY` rows (ledger 0 PLAY FRAME, 4 PC ONLY, 723 TEST ONLY); `progress.json` feature, not-proven and feed; README/progress mirror **3267 tests**; `proof_ledger.py --check` and `maintain.py --check --tests 3267` pass; `test_all_luau_parse` 147 BETA source files, 0 syntax errors.
+- Pass-16-caused old map pins fixed: `test_map_pass11_round3` shim adds `RaycastParams`/`Enum.RaycastFilterType.Exclude`; `test_map_pass4_round12` pins `finiteNumber` daily restore. Both pass.
+
+### Full suite and remaining failures (rebased tree)
+
+`Ran 3267 tests in 156 s`, `FAILED (failures=25, errors=1, skipped=8)`, **0 pass 16 failures**. The 2 count-mirror and 3 pickaxe mirror-pin failures from that run were fixed by mirroring 3267 (`test_count_mirror` + pass 335/336/337 = 62 focused tests pass), leaving **20 failures + 1 error**, all outside pass 16 and left alone:
+- **Map/parity side (9):** `test_hl_lm_parity` 2 (BETA client count 45 vs 43; map `Shared/HudLayout.luau` differs BETA); `test_map_pass15_round10` 3 and `test_round6_audit` 1 (`RushHud` guarded lines replaced by Round 14 source sync `b47da5f1`); `test_first_two_minutes_audit` and `test_map_pass3_round16` headless Shop shims missing `GemGrowth`; `test_project_tree` starter `GuidePanel` looks up `GemkinGuidebook` missing from built tree.
+- **Movement side (1):** `test_movement_pass18` round 20 pins the live README count in its report (report 3189, live 3267).
+- **Old proof/save rows (9):** `test_proof_contract` 8 named old commits not in this repo; `test_save_gap` BETA v300 hash `30fd8b5` not in this repo.
+- **Board/timezone side (1):** `test_standing_rules` (`BOARD-BOOFY.md` 00:20 heading old against queued work).
+- **Environment error (1):** `test_card_render` (no DejaVu fonts on this VM).
+
+### TahaLaptop Play walk-around checklist (exact, BETA and shared HL/LM)
+
+1. Spawn: `HG_SpawnFloor` solid/flush/non-touch; invisible decor is not floor.
+2. Travel doors: feet/arrival land on solid street/deck, not decor.
+3. Fall rescue: returns to remembered solid ground.
+4. Deep Well portal: face and runes passable; ring/step solid; portal activates.
+5. Deep Well dust: normal pull pays finite dust.
+6. Ore nodes: all six keep authored Hits and I-V name-order grades.
+7. Seam creatures: stay in home range with 4-stud clearance, no teleport/NaN step.
+8. Vault dressing: props, sacks, cart, rail, lantern sit on `-118` with no one-stud hover.
+9. Vault seam lights: only real Cores glow, Glow reused, no random repaint/extra lights.
+10. Narrow vault room: walls/beams/props/shaft flush at `-118`.
+11. Rustic look: surface props sit on real ground, not on decor.
+12. Rustic forms: old hidden tree/rock footprints walkable, no invisible blocks or query/touch.
+13. Quest board/givers: real board pad and Marlow/Sedge/Bram prompts attach; retry works; no spawn fallback pad.
+14. Guidance saves: existing step/counters/daily win-have/dust memory restore without reset.
+15. Guidance ticks: dust and pull counters advance, quest progresses.
+16. Find plinths: solid, queryable, non-touching; camera/interaction ray works.
+17. Find rebuild: no duplicate plinths/ground/crests after rebuild/rejoin.
+18. Mine air: dust/spark/settle at hit point; hum plays, stops on break, restarts.
+19. Seam Rush vein: rock/chunks/sign/glow seated on tier floor, beam works.
+20. Area lights: street/plaza/mine mouth/bottom tier/climb unaffected by own rig/decor, no load error.
+21. Earlier `96286ff7` checks still owed: timber `-34`, dark `-76`, vault `-118` seam-foot walk/strafe/jump, decay shard/core walkthrough, rails/sleepers/cart/arena, starter-rock `CorePop` spark outside rock, vault/surface patch routes (detail in `docs/MAP-FLOOR-FAULTS.md`).
+22. Bring real Studio Play frames/clips, exact place/version and `[Ground]`/`[Seam]` lines. Pass 16 and passes 7-15 stay `TEST ONLY` until these frames exist.
+
 ## Update 2026-12-17 01:36 Chicago (BUCK) - pickaxe audit pass 12 closed with shoulder carry audit (TEST ONLY)
 
 Verified on `main` after the pickaxe pass 12 work; older entries below stay as written.

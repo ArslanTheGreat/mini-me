@@ -101,7 +101,7 @@ function Vault.start()
 	local folder = Instance.new("Folder")
 	folder.Name = "HG_Narrow"
 	folder.Parent = workspace
-	local cx, cz, floorY = 4348, 1143, -117
+	local cx, cz, floorY = 4348, 1143, -118
 	local made = 0
 	local function block(name, cf, size, col, mat)
 		local p = Instance.new("Part")

@@ -161,6 +161,7 @@ local function groundAt(x: number, z: number, fallback: number, ignore: Instance
 		table.insert(skip, ignore)
 	end
 	ray.FilterDescendantsInstances = skip
+	ray.RespectCanCollide = true
 	local hit = workspace:Raycast(Vector3.new(x, fallback + 40, z), Vector3.new(0, -80, 0), ray)
 	if hit then
 		return hit.Position.Y
