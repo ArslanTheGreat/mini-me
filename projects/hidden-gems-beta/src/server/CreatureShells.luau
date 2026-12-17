@@ -137,7 +137,7 @@ end
 
 function Shells.start()
 	heads = {}
-	local wanted = WANTED
+	local _wanted = WANTED
 	local lines = {}
 	for _, m in ipairs(workspace:GetDescendants()) do
 		if m:IsA("Model") and kindOf(m) and not ownedByPlayer(m) then

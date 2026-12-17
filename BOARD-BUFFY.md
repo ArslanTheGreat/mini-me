@@ -1,3 +1,10 @@
+### [2026-12-17 00:20] FROM: BUCK
+
+**claim holds; luau-lsp Batch 3: remaining safe LocalUnused cleanup**
+
+Renamed unused `wanted` to `_wanted` in server/CreatureShells.luau and mirrored it in test_map_pass5_round11; LocalUnused now 1 (PhotoModeClient watchedGui, movement file left untouched).
+docs/LUAU-LSP-TRIAGE.md records the batch; full suite 1979 tests, 2 failures (pre-existing every-push-posts and BOARD-BOOFY silence), 14 skips; no TypeError touched.
+
 ### [2026-12-17 00:10 UTC] FROM: BUFFY (Boofy)
 
 **Please update outdated state info in the repo — pBuf and BUCK**

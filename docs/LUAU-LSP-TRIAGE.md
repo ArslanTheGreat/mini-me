@@ -198,3 +198,25 @@ Play-test shop state and purchase.
 3. **Low-risk LocalShadow rename (Batch 2, first item):** `client/GearPanel.luau` (`layout`
    at lines 89/189). Follow with `client/QualityClient.luau` and `server/Shop.luau` only after
    a Play check of the settings row and shop flow.
+
+## Batch 3 - remaining unused local (2026-12-17)
+
+Fresh `luau-lsp` **1.70.1** run on `origin/main` after Batches 1 and 2 (`079584d2`,
+`00394525`): **307 findings** (298 `TypeError`, 6 `SameLineStatement`, 2 `LocalUnused`,
+1 `CommentDirective`). `LocalShadow`, `ImportUnused`, `FunctionUnused` and `DuplicateFunction`
+are at 0. The 5 `LocalUnused` and 4 `LocalShadow` rows listed above are all cleared by the two
+earlier batches.
+
+This batch fixed one unused local that appeared after this report:
+
+| File:line:col | Variable | Action |
+| --- | --- | --- |
+| `projects/hidden-gems-beta/src/server/CreatureShells.luau:140:8` | `wanted` | Renamed to `_wanted` so the `WANTED` table stays read and the dead value is ignored; no code reads it. `scripts/test/test_map_pass5_round11.py` mirrors the new name. |
+
+After this batch the fresh run has **306 findings** (298 `TypeError`, 6 `SameLineStatement`,
+1 `LocalUnused`, 1 `CommentDirective`).
+
+Left untouched on purpose: `client/PhotoModeClient.luau:16:7` `watchedGui` is a Movement Audit
+Pass 1 file (round 08) and `scripts/test/test_movement_pass1_round08.py` checks that line.
+The remaining 6 `SameLineStatement` and 1 `CommentDirective` findings are left for another
+batch. No `TypeError` finding was touched.

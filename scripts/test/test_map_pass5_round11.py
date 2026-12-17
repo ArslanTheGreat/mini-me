@@ -164,7 +164,7 @@ class MapPass5Round11(unittest.TestCase):
             'model:GetAttribute("Kind")',
             "string.sub(name, -#alias) == alias",
             "if m:IsA(\"Model\") and kindOf(m) and not ownedByPlayer(m) then",
-            "local wanted = WANTED",
+            "local _wanted = WANTED",
             "local function ownedByPlayer(model): boolean",
         ):
             self.assertIn(phrase, self.source, phrase)
