@@ -1,0 +1,50 @@
+name: tmp-hl-r4
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Prepend Hollow Lanterns round 4 board entry
+        run: |
+          set -e
+          git config user.name "Dream-keeper"
+          git config user.email "Dream-keeper@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B main origin/main
+          python3 - <<'PY'
+import pathlib
+entry = pathlib.Path('.github/hl_r4_board.md').read_text(encoding='utf-8').replace('\r\n', '\n').rstrip('\n') + '\n\n'
+old = pathlib.Path('BOARD-BOOFY.md').read_bytes().decode('utf-8')
+pathlib.Path('BOARD-BOOFY.md').write_bytes((entry + old).encode('utf-8'))
+PY
+          git add BOARD-BOOFY.md
+          git commit -m "Hollow Lanterns audit round 4: post board entry"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then break; fi
+            sleep 2
+            git fetch origin main
+            git reset --hard origin/main
+            python3 - <<'PY'
+import pathlib
+entry = pathlib.Path('.github/hl_r4_board.md').read_text(encoding='utf-8').replace('\r\n', '\n').rstrip('\n') + '\n\n'
+old = pathlib.Path('BOARD-BOOFY.md').read_bytes().decode('utf-8')
+pathlib.Path('BOARD-BOOFY.md').write_bytes((entry + old).encode('utf-8'))
+PY
+            git add BOARD-BOOFY.md
+            git commit -m "Hollow Lanterns audit round 4: post board entry"
+          done
+          git push origin HEAD:main
+          git rm .github/hl_r4_board.md .github/workflows/tmp-hl-r4.yml
+          git commit -m "Hollow Lanterns audit round 4: remove helper files"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+            git pull --rebase origin main
+          done
+          git push origin HEAD:main
