@@ -69,6 +69,27 @@ PickaxeJuice.CONFIG = {
 	flashSize = 1.6,
 	chipCount = 12,
 	chipSeconds = 0.5,
+
+	-- Pickaxe feel pass 1: hit feel. Slash lingers about one second; sparks and impact frames are brief.
+	sparks = true,
+	impactFrames = true,
+	slash = true,
+	sparkCount = 12,
+	sparkSeconds = 0.38,
+	sparkReach = 2.4,
+	impactFrameSeconds = 0.06,
+	impactFrameMaxPerSecond = 3,
+	impactFrameBrightness = 0.08,
+	impactFrameContrast = 0.25,
+	impactFrameSaturation = -0.25,
+	slashSeconds = 1.0,
+	slashSegments = 7,
+	slashRadius = 2.0,
+	slashSpanDeg = 120,
+	slashLength = 0.74,
+	slashThickness = 0.16,
+	slashDepth = 0.12,
+	slashSlots = 2,
 }
 
 -- One row per tier we have. `glow` is the trail and aura colour, `trailWidth` scales the ribbon across the
@@ -97,6 +118,24 @@ function PickaxeJuice.on(name: string): boolean
 		return false
 	end
 	return PickaxeJuice.CONFIG[name] == true
+end
+
+-- Pickaxe feel pass 1: a finite positive timer from CONFIG, or the fallback when the value is bad.
+function PickaxeJuice.linger(name: string, fallback: number): number
+	local value = tonumber(PickaxeJuice.CONFIG[name])
+	if not value or value ~= value or value <= 0 or math.abs(value) == math.huge then
+		return fallback
+	end
+	return value
+end
+
+function PickaxeJuice.fxSummary(): string
+	return string.format("sparks %s (%d), impact frame %s (%.3f s), slash %.2f s",
+		if PickaxeJuice.on("sparks") then "on" else "off",
+		math.floor(tonumber(PickaxeJuice.CONFIG.sparkCount) or 0),
+		if PickaxeJuice.on("impactFrames") then "on" else "off",
+		PickaxeJuice.linger("impactFrameSeconds", 0.06),
+		PickaxeJuice.linger("slashSeconds", 1.0))
 end
 
 function PickaxeJuice.profile(pick): any
