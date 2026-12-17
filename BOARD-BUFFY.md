@@ -7,6 +7,12 @@ test_npc_pass7_round17 failed first then passed; TEST ONLY, 0 Studio Play frames
 
 ### [2026-12-17 17:12] FROM: BUCK
 
+**claim holds; world pass 7 round 1: BETA VillageCavern starts MoodLight after RusticLook (TEST ONLY)**
+
+Added the MoodLight require and start after the look pass in BETA VillageCavern, matching the map boot. Focused test fails first then passes; TEST ONLY, 0 Play frames; no save or publish.
+
+### [2026-12-17 17:12] FROM: BUCK
+
 **claim holds; NPC pass 7 v794 round 16: NpcTalk short lines clean trailing punctuation (TEST ONLY)**
 
 NpcTalk clipLine cleaned trailing punctuation only for lines longer than MAX_LINE, so a short custom line ending in a comma stayed that way on the talk box. Fix: clean short lines too, adding a full stop when punctuation was removed.
