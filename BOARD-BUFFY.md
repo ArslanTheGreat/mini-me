@@ -11,6 +11,13 @@ New docs/FORGE-PICKAXE-RESEARCH.md: The Forge mining stats, rock HP and power ga
 Rewrote docs/BUCK-HANDOFF.md: LSP clearout 276 to 3, map passes 7 and 8, movement passes 3 and 4, R6 6 PASS / 4 OPEN, pickaxe passes 331 to 334, live girls docs, Studio v778, running jobs, owner calls and owed Play proof.
 Docs only plus this heading; origin/main rebased first.
 
+### [2026-12-17 01:39] FROM: BUCK
+
+**claim holds; project tree test: HG_Beta_PlaceInfo is live-only hand-placed, ServerGuard guard explicit**
+
+HG_Beta_PlaceInfo is live-only in ReplicatedStorage of Hollow Lanterns and Lost Meridian (docs/W02-W03-INVENTORY.md), not built by default.project.json; ServerGuard.luau now checks MapKey is a StringValue and tolerates absence, and test_project_tree.py lists the name in HAND_PLACED with the reason.
+TEST ONLY, no Studio; test_project_tree 6 pass; full suite on rebased main Ran 2168 tests (2 pre-existing failures: every-push-posts older commits and BOARD-BOOFY silent, 247 skips).
+
 ### [2026-12-17 01:37] FROM: BUCK
 
 **claim holds; Outfitters require recorded as open item, no code change**

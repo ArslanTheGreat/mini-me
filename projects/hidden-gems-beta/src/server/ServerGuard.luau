@@ -46,9 +46,12 @@ local function villageSpawn(): BasePart?
 		end
 	end
 	-- Hollow Lanterns has no town props: its own SpawnLocation at the arrival is the one good spawn.
+	-- HG_Beta_PlaceInfo is live-only: placed by hand in ReplicatedStorage of Hollow Lanterns and Lost
+	-- Meridian (docs/W02-W03-INVENTORY.md), not built by default.project.json. It is nil in BETA, so
+	-- the lookup stays optional and MapKey is checked as a StringValue before its value is read.
 	local info = game:GetService("ReplicatedStorage"):FindFirstChild("HG_Beta_PlaceInfo")
 	local mapKey = info and info:FindFirstChild("MapKey")
-	if mapKey and mapKey.Value == "HollowLanterns" then
+	if mapKey and mapKey:IsA("StringValue") and mapKey.Value == "HollowLanterns" then
 		local own = workspace:FindFirstChild("SpawnLocation")
 		if own and own:IsA("SpawnLocation") then
 			return own

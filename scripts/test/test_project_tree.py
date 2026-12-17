@@ -21,9 +21,12 @@ PROJECT_JSON = PROJECT / "default.project.json"
 
 # Names a file may look up without the project tree holding them:
 # folders and remotes the server makes at boot (`.Name = "X"` or an ALL-CAPS constant in the code),
-# ToolMeshes, which Pickaxe.luau:13 says is placed once by hand in ReplicatedStorage, and the
-# proof-only NumberValues HG_TuckHold, HG_PhaseHold and HG_Drive placed by hand for a still.
-HAND_PLACED = {"ToolMeshes", "HG_TuckHold", "HG_PhaseHold", "HG_Drive"}
+# ToolMeshes, which Pickaxe.luau:13 says is placed once by hand in ReplicatedStorage, the
+# proof-only NumberValues HG_TuckHold, HG_PhaseHold and HG_Drive placed by hand for a still, and
+# HG_Beta_PlaceInfo, placed by hand in ReplicatedStorage of the live-only Hollow Lanterns and
+# Lost Meridian places (docs/W02-W03-INVENTORY.md); default.project.json does not build it, and
+# ServerGuard.luau reads it with FindFirstChild and tolerates its absence in the BETA tree.
+HAND_PLACED = {"ToolMeshes", "HG_TuckHold", "HG_PhaseHold", "HG_Drive", "HG_Beta_PlaceInfo"}
 
 # A service root, or a local name that stands for a folder in the tree.
 BASES = {
