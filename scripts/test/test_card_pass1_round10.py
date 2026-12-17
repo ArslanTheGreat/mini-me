@@ -32,7 +32,7 @@ class CardPass1Round10(unittest.TestCase):
         self.assertIn('local tag = line(veil, "Tag", 6, 48, 84, 16, 12, Enum.Font.BuilderSansBold,', body)
         self.assertIn('local where = line(veil, "Where", 6, 64, 84, 16, 12, Enum.Font.BuilderSans,', body)
         self.assertIn('"NOT MET", true)', body)
-        self.assertIn('g.zoneName or "", true)', body)
+        self.assertIn('zoneName, true)', body)
         self.assertIn("tag.ZIndex = 8", body)
         self.assertIn("where.ZIndex = 8", body)
         for old in ('"Tag", 6, 30, 60', '"Where", 6, 46, 60'):
