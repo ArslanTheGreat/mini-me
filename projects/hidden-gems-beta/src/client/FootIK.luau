@@ -75,11 +75,14 @@ end
 --   sole    - half the foot's thickness, so the sole, not the centre, meets the tread
 -- Returns `delta, nil` when the foot should move, or `nil, reason` when it should stay.
 function FootIK.plan(restY: number, groundY, sole: number?)
-	local s = sole or FootIK.SOLE
-	if groundY == nil then
+	local s = tonumber(sole) or FootIK.SOLE; if s ~= s or math.abs(s) == math.huge or s < 0 then s = FootIK.SOLE end
+	local gy = tonumber(groundY); if gy == nil or gy ~= gy or math.abs(gy) == math.huge then
 		return nil, "no ground"
 	end
-	local delta = (groundY + s) - restY
+	local ry = tonumber(restY); if ry == nil or ry ~= ry or math.abs(ry) == math.huge then
+		return nil, "bad foot"
+	end
+	local delta = (gy + s) - ry
 	if math.abs(delta) <= FootIK.TOLERANCE then
 		return nil, "flat"
 	end
@@ -110,6 +113,7 @@ end
 
 -- One frame for one leg: the plan, the target, and the weight. Returns true when it wrote something.
 function FootIK.step(state, leg, dt: number): boolean
+	if type(dt) ~= "number" or dt ~= dt or dt < 0 or math.abs(dt) == math.huge then dt = 0 end
 	local root = state.root
 	local foot = state[leg.name .. "Foot"]
 	local torso = state.torso
@@ -125,6 +129,7 @@ function FootIK.step(state, leg, dt: number): boolean
 
 	local from = root.Position
 	local to = foot.Position
+	if from.X ~= from.X or from.Y ~= from.Y or from.Z ~= from.Z or math.abs(from.X) == math.huge or math.abs(from.Y) == math.huge or math.abs(from.Z) == math.huge or to.X ~= to.X or to.Y ~= to.Y or to.Z ~= to.Z or math.abs(to.X) == math.huge or math.abs(to.Y) == math.huge or math.abs(to.Z) == math.huge then return false end
 	-- A lowered stance can put the root below the next stair tread; start at least one step-up above the
 	-- foot so the tread over the foot is still sampled instead of the lower floor under it.
 	if to.Y + FootIK.STEP_UP > from.Y then
@@ -198,6 +203,10 @@ function FootIK.start(character)
 	if humanoid.RigType ~= Enum.HumanoidRigType.R6 then
 		return nil, "not R6"
 	end
+	local health = humanoid.Health
+	if type(health) ~= "number" or health ~= health or math.abs(health) == math.huge then
+		return nil, "dead"
+	end
 	if humanoid.Health <= 0 then
 		return nil, "dead"
 	end
@@ -251,7 +260,7 @@ function FootIK.start(character)
 	end
 
 	state.connection = game:GetService("RunService").Heartbeat:Connect(function(dt)
-		if not state.root.Parent or not state.humanoid.Parent or state.humanoid.Health <= 0 then
+		if not state.root.Parent or not state.humanoid.Parent or type(state.humanoid.Health) ~= "number" or state.humanoid.Health ~= state.humanoid.Health or math.abs(state.humanoid.Health) == math.huge or state.humanoid.Health <= 0 then
 			FootIK.stop(character)
 			return
 		end

@@ -1,5 +1,12 @@
 ### [2026-12-17 01:17] FROM: BUCK
 
+**claim holds; movement audit pass 18 round 16 hardens FootIK plan, step and Health**
+
+FootIK.plan/step reject non-finite sole, ground, foot, root and dt; start/heartbeat require finite numeric Health.
+BETA and map copy synced; baseline OK; TEST ONLY, no Studio Play.
+
+### [2026-12-17 01:17] FROM: BUCK
+
 **claim holds; movement audit pass 18 round 15 disconnects SprintWind Died handler**
 
 SprintWind stores hostDiedConn and disconnects it in clearHost and on rebuild; no leaked Died closure.
