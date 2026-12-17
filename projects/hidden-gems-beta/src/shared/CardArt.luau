@@ -1069,6 +1069,10 @@ function CardArt.page(parent, g, opts)
 		end
 	end
 
+	if string.match(heading.Text, "%S") == nil then
+		heading.Text = "?"
+	end
+
 	local abilityName = abilityParts(g)
 	local pill = frame(page, "Ability pill", UDim2.fromScale(0.07, 0.21), UDim2.fromScale(0.62, 0.09),
 		tint(Color3.fromRGB(40, 34, 36), clothOf(g), 0.30))
