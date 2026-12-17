@@ -73,3 +73,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** after the pinned type guard and girl lookup, return before pendingGirl for a numeric NaN, math.huge or -math.huge girlId; string ids and finite numbers follow the same chip and reveal path.
 - **Test:** `scripts/test/test_card_pass9_round10.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 3-line non-finite numeric guard present after the pinned guard and before pendingGirl. TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - blank string slot id safe names
+
+- **Fault / gap:** pass 8 made table, NaN and infinite ids use ? in slot names but a blank string id still produced Slot  and Card slot  with no visible name.
+- **Fix:** after the pinned edge and grid slot.Name lines, if slotId is empty set the name to Slot ? or Card slot ?; all existing id guards, names and layout lines kept.
+- **Test:** `scripts/test/test_card_pass9_round11.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 4-line blank slotId name fallback present after pinned edge and grid slot names. TEST ONLY, 0 Studio Play frames.
