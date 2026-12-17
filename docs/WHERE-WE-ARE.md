@@ -1,3 +1,7 @@
+## Update 2026-12-17 14:01 Central - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; mirror 4094; 0 Studio Play frames.
+
 ## Update 2026-12-17 14:01 Central - world audit pass 2 round 05 (TEST ONLY)
 
 - World pass 3 round 5 (TEST ONLY): ServerGuard BETA leave cleanup; focused 2 OK; 0 Studio Play frames.
@@ -22,6 +26,10 @@
 ## Update 2026-12-17 13:58 Central - world audit pass 2 round 02 (TEST ONLY)
 
 - World pass 3 round 2 (TEST ONLY): FallSave BETA floor-band ground check; focused 2 OK; 0 Studio Play frames.
+
+## Update 2026-12-17 14:00 Central (Thursday) - pickaxe feel pass 3 round 17 (TEST ONLY)
+
+- Pickaxe feel pass 3 round 17 (TEST ONLY): impact frame and bar share the hit palette; focused test OK; 0 Studio Play frames.
 
 ## Update 2026-12-17 13:59 Central (Thursday) - pickaxe feel pass 3 round 16 (TEST ONLY)
 

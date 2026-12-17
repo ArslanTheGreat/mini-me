@@ -1,5 +1,11 @@
 ### [2026-12-17 14:01] FROM: BUCK
 
+**claim holds; world pass 3 synced with current main: mirror 4094 (TEST ONLY)**
+
+Merge kept both sides of board, handoff, where, ledger and progress; mirror synced to 4094; 0 Studio Play frames, no save or publish.
+
+### [2026-12-17 14:01] FROM: BUCK
+
 **claim holds; world pass 3 round 05: ServerGuard BETA clears death and fix records on leave (TEST ONLY)**
 
 Added BETA ServerGuard PlayerRemoving cleanup setting deaths[player] and fixes[player] to nil like map; start guard and spawn fix kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
@@ -41,6 +47,10 @@ Merge kept both sides of board, handoff, where, ledger and progress; mirror sync
 Narrowed BETA FallSave hasGround from a 20-tall box at Y-9 to the map copy's 4-tall box at Y-3, keeping RespectCanCollide and character exclusion. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 
 
+
+**claim holds; pickaxe feel pass 3 round 17: impact frame and bar share the hit palette (TEST ONLY)**
+
+impactFrameFlash uses Juice.hitHot(stage) for the frame wash tinted by swingFeel barWarm and for the accent bar colour, and resets the bar colour on clear and on frame end. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
 **claim holds; card pass 4 round 13: tap page title divider (TEST ONLY)**
 
 CardArt adds a thin FRAME_RIM Page divider under the tap page title bar; static.
