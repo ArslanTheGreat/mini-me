@@ -69,4 +69,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass3_round08.py` failed first, then passed; pass 1 round 16 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - reveal long-name layout and wider chip
+
+- **Fault / gap:** a long girl name on the reveal card stayed on one 26 px line and clipped off the card edge; the chip also cut off long names badly at 196 px.
+- **Fix:** the name label now spans y -112 to -44 (68 px tall, 32 px side inset), wraps at `TextSize = 26` and bottom-aligns centred, keeping a 20 px gap below the chip at -132. The chip widened to 220 px and uses `Enum.TextTruncate.AtEnd`. Reveal timing, keys and card aspect stay.
+- **Test:** `scripts/test/test_card_pass3_round09.py` failed first, then passed; pass 1 round 16 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

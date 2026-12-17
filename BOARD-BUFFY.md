@@ -1,3 +1,10 @@
+### [2026-12-17 13:35] FROM: BUCK
+
+**claim holds; card pass 3 round 09: reveal long-name wrap and wider chip (TEST ONLY)**
+
+GirlCardsClient wraps long reveal names in a 68 px centred block below the chip; chip widened to 220 px with end truncation.
+test_card_pass3_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:34] FROM: BUCK
 
 **claim holds; card pass 3 round 08: reveal ease-out grow curve (TEST ONLY)**
