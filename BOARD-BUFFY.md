@@ -1,3 +1,24 @@
+### [2026-12-17 14:53] FROM: BUCK
+
+**claim holds; NPC pass 4 v794 round 14: idle head look ignores players on another level (TEST ONLY)**
+
+animateIdle tracked any player within flat distance, so a stander looked up at someone on another level. Fix: idle head tracking only follows a player within 4 studs in height, otherwise it uses the ambient scan.
+test_npc_pass4_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:53] FROM: BUCK
+
+**claim holds; NPC pass 4 v794 round 13: standers turn only to same-level players (TEST ONLY)**
+
+turnBody only checked flat distance, so a stander could swing around to face a player on a roof or ledge above. Fix: turnBody only turns to a player within 3.5 studs in height, otherwise it looks home.
+test_npc_pass4_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:52] FROM: BUCK
+
+**claim holds; NPC pass 4 v794 round 12: PersonOutfit attribute records clothing ids (TEST ONLY)**
+
+built people had no attribute with their classic clothing ids for area outfit checks. Fix: People.build sets PersonOutfit to shirtId:pantsId, or 0:0 when unset.
+test_npc_pass4_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:52] FROM: BUCK
 
 **claim holds; card pass 7 closed on the repo side (TEST ONLY)**

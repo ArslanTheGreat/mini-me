@@ -73,4 +73,22 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass4_round11.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - PersonOutfit attribute records clothing ids
+
+- **Fault / gap:** built people had no attribute with their classic clothing ids for area outfit checks. Fix: People.build sets PersonOutfit to shirtId:pantsId, or 0:0 when unset.
+- **Test:** `scripts/test/test_npc_pass4_round12.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - standers turn only to same-level players
+
+- **Fault / gap:** turnBody only checked flat distance, so a stander could swing around to face a player on a roof or ledge above. Fix: turnBody only turns to a player within 3.5 studs in height, otherwise it looks home.
+- **Test:** `scripts/test/test_npc_pass4_round13.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - idle head look ignores players on another level
+
+- **Fault / gap:** animateIdle tracked any player within flat distance, so a stander looked up at someone on another level. Fix: idle head tracking only follows a player within 4 studs in height, otherwise it uses the ambient scan.
+- **Test:** `scripts/test/test_npc_pass4_round14.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
