@@ -1381,4 +1381,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | npc pass 4 v794 | 15 | Fault: walkers stored no eye frames and animateWalk never blinked. Fix: walkLoop stores eyes and a clock, and animateWalk calls blinkEyes. | pending | TEST ONLY |
 | npc pass 4 v794 | 16 | Fault: closing a talk left the old HG_LastLine value on the model. Fix: the second-press close branch clears HG_LastLine before sending the empty close. | pending | TEST ONLY |
 | npc pass 4 v794 | 17 | Fault: TalkBox showed the same line twice when a talk list repeated it. Fix: TalkBox tracks seenLine and keeps only the first copy of each line. | pending | TEST ONLY |
-| world pass 4 | 13 | Fault: BETA legacyKind missed string-keyed cores where #cores is 0. Fix: added pairs fallback returning took, matching map. | pending | TEST ONLY |
+| world pass 4 | 13 | Fault: BETA legacyKind missed string-keyed cores where #cores is 0. Fix: added pairs fallback returning took, matching map. | 4fbe8d4e | TEST ONLY |
+| world pass 4 | 14 | Fault: BETA publishDaily did not save daily window resets. Fix: track reset flag and stash once after loop, matching map. | pending | TEST ONLY |

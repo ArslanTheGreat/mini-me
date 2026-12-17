@@ -494,6 +494,7 @@ end
 local function publishDaily(player: Player)
 	local s = record(player)
 	local t = now()
+	local reset = false
 	for index, task in ipairs(DAILY) do
 		local slot = s.daily[index]
 		local win = math.floor(t / task.period)
@@ -501,11 +502,16 @@ local function publishDaily(player: Player)
 			slot.win = win
 			slot.have = 0
 			slot.paid = false
+			reset = true
 		end
 		local left = task.period - (t % task.period)
 		setIf(player, "Q_D" .. index .. "_Text", task.title)
 		setIf(player, "Q_D" .. index .. "_Prog", math.min(slot.have, task.goal) .. "/" .. task.goal)
 		setIf(player, "Q_D" .. index .. "_Time", wordsLeft(left))
+	end
+	-- Pass 4 round 12: a new daily window is a real state change, so save it once.
+	if reset then
+		stash(player, s, true)
 	end
 end
 

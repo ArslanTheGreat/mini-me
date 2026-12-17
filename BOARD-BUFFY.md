@@ -1,3 +1,9 @@
+### [2026-12-17 14:54] FROM: BUCK
+
+**claim holds; world pass 4 round 14: BETA Guidance saves reset daily windows once (TEST ONLY)**
+
+BETA Guidance.luau publishDaily sets reset on window changes and calls stash(player, s, true) once after loop, matching map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:53] FROM: BUCK
 
 **claim holds; NPC pass 4 v794 round 17: TalkBox removes repeated lines in one talk (TEST ONLY)**
