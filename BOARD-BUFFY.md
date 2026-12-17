@@ -1,3 +1,10 @@
+### [2026-12-17 16:44] FROM: BUCK
+
+**claim holds; NPC pass 6 v794 round 09: door cache matches any door case (TEST ONLY)**
+
+cacheDoors matched only "Door" or lowercase "doorway", so "DOOR", "door" and "Doorway" parts were missed and folk could block those doorways. Fix: cacheDoors lowercases each part name and matches "door" as plain text.
+test_npc_pass6_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 16:43] FROM: BUCK
 
 **claim holds; card pass 10 round 11: toggle page boolean guard (TEST ONLY)**

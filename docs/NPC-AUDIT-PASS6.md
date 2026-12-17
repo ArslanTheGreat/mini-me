@@ -55,4 +55,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass6_round08.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - door cache matches any door case
+
+- **Fault / gap:** cacheDoors matched only "Door" or lowercase "doorway", so "DOOR", "door" and "Doorway" parts were missed and folk could block those doorways. Fix: cacheDoors lowercases each part name and matches "door" as plain text.
+- **Test:** `scripts/test/test_npc_pass6_round09.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
