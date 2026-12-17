@@ -24,3 +24,17 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a static neutral FRAME_INK line Badge foot 12 x 1 inside rankBadge at 1, 12 with 0.55 transparency and ZIndex 6 after Badge top; rank letter, badge edge and SS TextSize kept.
 - **Test:** `scripts/test/test_card_pass9_round03.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 3-line Badge foot present between Badge top and the SS size check. TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - tap page rank badge lower foot
+
+- **Fault / gap:** the tap page rank badge had a top highlight only, so on a large page card the bottom of the plate blended into the dark description box edge.
+- **Fix:** add a static neutral TITLE_BAR_INK line Page rank foot inside pageRank at 0.08, 0.8 scale width 0.84 height 0.12 with 0.55 transparency and ZIndex 6 after Page rank top and before the description box; page rank edge and letter kept.
+- **Test:** `scripts/test/test_card_pass9_round04.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 3-line Page rank foot present between Page rank top and the description box. TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - tap page bond fill top highlight
+
+- **Fault / gap:** the tap page bond bar was a flat rank-colour pill, so at a low bond value and on a large page card it read as a plain strip with no depth.
+- **Fix:** set bondFill.ClipsDescendants true and add a static neutral TITLE_HIGHLIGHT_INK Bond fill top 1 px line inside bondFill at 0, 0 spanning the fill width with 0.55 transparency and ZIndex 4 after the fill corner and before the bond line; bond track, fill fraction and colours kept.
+- **Test:** `scripts/test/test_card_pass9_round05.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 4-line Bond fill top block present between the fill corner and bond line. TEST ONLY, 0 Studio Play frames.

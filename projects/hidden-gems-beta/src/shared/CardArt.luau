@@ -1072,6 +1072,9 @@ function CardArt.page(parent, g, opts)
 	local pageRankTop = frame(pageRank, "Page rank top", UDim2.fromScale(0.08, 0.08), UDim2.fromScale(0.84, 0.12), TITLE_HIGHLIGHT_INK)
 	pageRankTop.BackgroundTransparency = 0.35
 	pageRankTop.ZIndex = 6
+	local pageRankFoot = frame(pageRank, "Page rank foot", UDim2.fromScale(0.08, 0.8), UDim2.fromScale(0.84, 0.12), TITLE_BAR_INK)
+	pageRankFoot.BackgroundTransparency = 0.55
+	pageRankFoot.ZIndex = 6
 
 	local sentenceBox = frame(page, "Description box", UDim2.fromScale(0.06, 0.34), UDim2.fromScale(0.88, 0.38), TEXT_BOX_INK)
 	sentenceBox.ZIndex = 1
@@ -1124,6 +1127,10 @@ function CardArt.page(parent, g, opts)
 	local bondFillCorner = Instance.new("UICorner")
 	bondFillCorner.CornerRadius = UDim.new(1, 0)
 	bondFillCorner.Parent = bondFill
+	bondFill.ClipsDescendants = true
+	local bondFillTop = frame(bondFill, "Bond fill top", UDim2.fromOffset(0, 0), UDim2.new(1, 0, 0, 1), TITLE_HIGHLIGHT_INK)
+	bondFillTop.BackgroundTransparency = 0.55
+	bondFillTop.ZIndex = 4
 	local bondLine = text(page, "Bond line", { x = 0.09, y = 0.888, w = 0.82, h = 0.045 }, Enum.Font.BuilderSansBold, PAPER,
 		string.format("LV %d - BOND %d%%", level, bondPercent))
 	bondLine.TextXAlignment = Enum.TextXAlignment.Left

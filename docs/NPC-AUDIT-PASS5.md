@@ -1,0 +1,58 @@
+# NPC audit - pass 5 on the v794 baseline (2026-12-17, BUCK)
+
+**Status: IN PROGRESS - TEST ONLY, 0 Studio Play frames.** No save, no publish.
+`SAVE-LOCK.md` read only, never edited. Pass 5 keeps R6 only, joint C0 only, never
+`Right Shoulder.Transform`, no R15, no Boofy read-only file edit and no other lane edit.
+Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
+
+## Rounds
+
+## Round 1 - area tag whitespace trimmed
+
+- **Fault / gap:** People.build stored raw area whitespace, so "  forge  " became PersonArea "  forge  " and blank area stayed blank instead of town. Fix: trimmed helper and areaName fallback to town.
+- **Test:** `scripts/test/test_npc_pass5_round01.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 2 - area default face style
+
+- **Fault / gap:** People.build defaulted every missing face to round, so forge folk did not get narrow faces and street folk did not get bright faces. Fix: AREA_FACE picks the area default and faceOn receives the resolved style.
+- **Test:** `scripts/test/test_npc_pass5_round02.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 3 - unknown face style falls back to area
+
+- **Fault / gap:** People.build stored any non-empty face text, so an unknown or upper-case style became PersonFace and faceOn silently used round. Fix: FACE_STYLES validates lower-case styles and falls back to the area default.
+- **Test:** `scripts/test/test_npc_pass5_round03.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 4 - Deep Well girl area tag
+
+- **Fault / gap:** DeepWell.buildGirl never passed an area to People.build, so both Deep Well girls were tagged town. Fix: buildGirl passes area = deepwell.
+- **Test:** `scripts/test/test_npc_pass5_round04.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 5 - area fallback outfit colours
+
+- **Fault / gap:** People.build used the same blue shirt and grey trousers when cfg.shirt or cfg.trousers was missing, so area outfits did not vary. Fix: AREA_SHIRT and AREA_TROUSERS palettes fill missing colours while explicit colours still win.
+- **Test:** `scripts/test/test_npc_pass5_round05.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 6 - double blink every other cycle
+
+- **Fault / gap:** blinkEyes used a 4.2 second cycle with one blink, so NPCs blinked at one steady beat. Fix: an 8.8 second cycle keeps the 4.06 blink and adds a shorter second blink at 8.7.
+- **Test:** `scripts/test/test_npc_pass5_round06.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 7 - idle sway goes still near a player
+
+- **Fault / gap:** idle NPCs kept swaying their hips even when a same-level player stood close, so they looked distracted. Fix: animateIdle sets attentive and zeroes the sway within 12 studs on the same level.
+- **Test:** `scripts/test/test_npc_pass5_round07.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - walk head bob scales with speed
+
+- **Fault / gap:** walkers had the same fixed head bob at every speed. Fix: the neck bob multiplies by a speed factor clamped from 0.8 to 1.2.
+- **Test:** `scripts/test/test_npc_pass5_round08.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+<!-- NEXT-ROUND -->
