@@ -250,7 +250,7 @@ function MovePoseRunner.turn(runner, moveX, moveZ, dt)
 	runner.headingSigned = (headingSigned + 180) % 360 - 180
 	runner.dir = { hip = blend.hip + (wanted.hip - blend.hip) * alpha, shoulder = blend.shoulder + (wanted.shoulder - blend.shoulder) * alpha, swing = blend.swing + (wanted.swing - blend.swing) * alpha, lean = runner.leanDeg or 0 }
 	runner.heading = MoveClip.directionFor(runner.headingSigned)
-	runner.headingAngle = math.abs(runner.headingSigned); if runner.state then runner.state.outDirection = runner.heading; runner.state.outYaw = runner.headingSigned; local strideRow = MovePose.ANGLES[runner.heading] or MovePose.ANGLES.forward; runner.state.stride = MovePose.easePose(runner.prevStride or runner.state.stride, strideRow.stride, dt); runner.state.outStride = runner.state.stride; runner.state.direction = runner.heading end
+	runner.headingAngle = math.abs(runner.headingSigned); if runner.state then runner.state.outDirection = runner.heading; runner.state.outYaw = runner.headingSigned; local strideRow = MovePose.ANGLES[runner.heading] or MovePose.ANGLES.forward; runner.state.stride = MovePose.easePose(runner.prevStride or runner.state.stride, strideRow.stride, dt); runner.state.outStride = runner.state.stride; runner.state.direction = runner.heading; runner.state.lean = MovePose.easePose(runner.prevLean or runner.state.lean, strideRow.lean, dt); runner.state.bank = MovePose.easePose(runner.prevBank or runner.state.bank, strideRow.bank, dt); runner.state.waist = MovePose.easePose(runner.prevWaist or runner.state.waist, strideRow.waist, dt); runner.state.armOpen = MovePose.easePose(runner.prevArmOpen or runner.state.armOpen, strideRow.armOpen, dt) end
 	-- PASS 334: publish the eased heading so a sharp reversal cannot snap; keep baseline line count.
 	--
 	return angle
@@ -518,7 +518,7 @@ function MovePoseRunner.tick(runner, dt: number)
 	-- PASS 183: THE MIXER IS WRITTEN EVERY FRAME, NOT ONLY WHEN THE STATE CHANGES. A state that flickers at the
 	-- walk/run boundary used to leave the old track playing; the owner now writes both weights every frame, so
 	-- exactly one clip can be above zero no matter how the speed moves.
-	runner.clip = clipState
+	runner.clip = clipState; runner.prevLean = runner.state.lean; runner.prevBank = runner.state.bank; runner.prevWaist = runner.state.waist; runner.prevArmOpen = runner.state.armOpen
 	runner.prevStride = runner.state.stride; MovePose.step(runner.state, { moveX = moveX, moveZ = moveZ, heading = runner.heading, speed = speed, sprint = sprinting, sprintInput = sprinting or (Players.LocalPlayer ~= nil and Players.LocalPlayer:GetAttribute("HG_Sprint") == true) }, dt)
 	-- PASS 308: the PASS 188 zeroing of outLean and outBank while a clip plays is removed for FEEL-PASS; the
 	-- lean and bank are published as attributes; no joint is written. These seven lines keep the baseline

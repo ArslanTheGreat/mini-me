@@ -446,9 +446,10 @@ class MovementPass8Test(unittest.TestCase):
 
     # ------------------------------------------------------------------ round 03 (fix: dormant direction rows)
     def test_dormant_world_axis_direction_rows_fixed_in_step(self) -> None:
-        override = ("if type(input.heading) == \"string\" and MovePose.ANGLES[input.heading] then "
-                    "state.direction = input.heading; state.yaw = MovePose.ANGLES[input.heading].yaw end")
+        override = "if type(input.heading) == \"string\" and MovePose.ANGLES[input.heading] then"
         self.assertIn(override, self.n.pose_code)
+        self.assertIn("state.direction = input.heading", self.n.pose_code)
+        self.assertIn("local targetYaw = MovePose.ANGLES[input.heading].yaw", self.n.pose_code)
         self.assertNotRegex(override, TURN_GUARD,
                             "the pass 8 fix must not add a guarded turn token to MovePose.luau")
         step = self.n.pose_code[self.n.pose_code.index("function MovePose.step"):self.n.pose_code.index("MovePose.STEP_LIFT")]
@@ -462,7 +463,7 @@ class MovementPass8Test(unittest.TestCase):
         self.assertIn("heading = runner.heading", self.tick_section())
         self.assertIn("MovePose.step(runner.state, { moveX = moveX, moveZ = moveZ, heading = runner.heading,",
                       self.tick_section())
-        self.assertIn("runner.state.outStride = runner.state.stride; runner.state.direction = runner.heading end",
+        self.assertIn("runner.state.outStride = runner.state.stride; runner.state.direction = runner.heading;",
                       self.turn_section())
         # Controls: world axes disagreed with the heading row at camera yaw 90.
         camera_yaw = 90.0
@@ -603,7 +604,8 @@ class MovementPass8Test(unittest.TestCase):
         report = REPORT.read_text(encoding="utf-8")
         for needle in ("one-frame", "lag", "state.yaw", "input.heading"):
             self.assertIn(needle, report)
-        self.assertIn("state.yaw = MovePose.ANGLES[input.heading].yaw", self.n.pose_code)
+        self.assertIn("local targetYaw = MovePose.ANGLES[input.heading].yaw", self.n.pose_code)
+        self.assertIn("MovePose.shortest(state.yaw, targetYaw)", self.n.pose_code)
 
     # ------------------------------------------------------------------ round 08 (stride path unchanged)
     def test_stride_ease_path_unchanged_after_direction_fix(self) -> None:

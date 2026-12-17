@@ -70,8 +70,14 @@ that camera-relative row instead of the world-axis `MovePose.directionOf` result
 `MovePoseRunner.turn` mirrors `state.direction` on the same frame; with no heading (the first
 frame before `turn` runs, or a direct caller) the world-axis path is the fallback. The heading
 passed into `step` is the previous frame's row, so a future nonzero direction body-angle row
-has a one-frame target lag (dormant while the direction rows are zero and stride is re-eased
-in `turn`).
+would have a one-frame target lag (dormant while the direction rows are zero and stride is
+re-eased in `turn`). Pass 9 closes that one-frame lag on the runner: `tick` captures the
+previous `lean`, `bank`, `waist` and `armOpen` (`runner.prevLean`, `prevBank`, `prevWaist`,
+`prevArmOpen`) before `step`, and `turn` re-eases them toward the current heading row on the
+same frame after it writes `state.direction`; `state.yaw` now eases the short way toward the
+row yaw with the 0.18 s turn ease (`MovePose.EASE["turn"]`, reached with a string key so no
+guarded token is added) instead of snapping. The world-axis fallback stays the documented path
+for direct callers without `input.heading`.
 
 ## Lean per speed
 

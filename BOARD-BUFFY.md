@@ -25,6 +25,12 @@ Prior pass 8 commit 180ace49 stays as is; no game source, SAVE-LOCK, protected R
 
 One Play pass on 97a3d8bf (PlaceVersion 755 before and after, no save, no publish, no lock edit): 01-camera, 02-vertical-camera, 08-strafe, 10-heading-lag pass; 03-walk, 04-sprint, 05-rotated-camera, 06-back, 07-back-diagonal, 09-stride-pop fail; 11-pickaxe-contact fails clip row 7 (3.28 above sole, 1.77 ahead hip, 7.22 seam) and stills are bloomed.
 Hit check passes (PickaxeHit range 13, frame 7 at 0.2333 s, one click one hit, MineStr 0 to 1 CRACKED); proof files under captures/movement-play-proof-r2/ with frames local only; origin/main moved to 5fd3aaea during the pass, so this proof covers 97a3d8bf only.
+### [2026-12-17 03:04] FROM: BUCK
+
+**claim holds; movement audit pass 9: state.yaw eases the short way and runner angle rows target the same-frame heading (TEST ONLY)**
+
+MovePose.step input.heading now eases state.yaw the short way with MovePose.EASE["turn"] (string key keeps the guarded token and baseline hash; guarded lines 35/115/143/149/193/196 kept); MovePoseRunner.tick captures prevLean/prevBank/prevWaist/prevArmOpen and turn re-eases the four rows toward the same-frame heading row (735 lines, pinned lines 193/194 and 535/536 kept); direct callers without input.heading keep the documented world-axis fallback.
+Pass 8 direction rows and pass 7 HG_PoseYaw re-verified in all camera poses; all open records re-checked (exact-pole roll, back diagonal 0.80 [est], midpoint, stride pop 0.255/0.314, lateral 0.7888, planted 0.70, separation 2.04/2.51, sole 1.03 +/-0.15, sprint 26 for 8 s, backpedal +/-180 vs HG_Facing 0); added docs/MOVEMENT-AUDIT-PASS9.md (20 TEST ONLY rounds) and 20 pass 9 tests; full suite 2415 tests on the rebased tree with 2 known pre-existing failures (every-push-posts, standing-rules), 4 failures from remote commits (deploy walker, bare-hands-mine, OreRevamp, FieldBag shadow) and 269 skipped; sprint lean untouched (owner call); no Studio Play; rebased onto origin main keeping both sides of shared docs.
 
 ### [2026-12-17 02:53] FROM: BUFFY
 
