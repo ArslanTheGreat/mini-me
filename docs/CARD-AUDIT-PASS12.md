@@ -52,3 +52,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a 1 px neutral stone Bond track top line inside the bond track
 - **Test:** `scripts/test/test_card_pass12_round07.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Proof:** CardArt adds a Bond track top highlight inside the tap page bond track. TEST ONLY, 0 Studio Play frames.
+
+## Round 8 - bond track base line
+
+- **Fault / gap:** the tap page bond track had no lower inner line, so the rail sat flat under the fill
+- **Fix:** add a 1 px dark Bond track base line inside the bottom of the bond track
+- **Test:** `scripts/test/test_card_pass12_round08.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Proof:** CardArt adds a Bond track base line inside the bottom of the tap page bond track. TEST ONLY, 0 Studio Play frames.
