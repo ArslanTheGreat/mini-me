@@ -17,3 +17,45 @@
 - Fix: Add LAND_STRAFE_CUT 0.25 and multiply landMove by clamp(1 - strafe * landStrafeCut, 0.5, 1) after the forward move cut, keeping the pass 6 round 5 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass7_round02.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 03: Strafe start push
+
+- Fault: Starting a strafe jumped straight to the side lean with no push accent.
+- Fix: Add STRAFE_PUSH 0.012 and STRAFE_PUSH_BLEND 0.10, set st.strafePush when the strafe sign turns on, add the push sway in the last strafe direction, expose strafePush in the pose and HG_PickCarryStrafePush, and reset the fields in attach.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round03.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 04: Turn start bank accent
+
+- Fault: Starting a turn jumped straight to the turn bank with no start accent.
+- Fix: Add TURN_START 0.014 and TURN_START_BLEND 0.09, set st.turnStart when the turn target turns on, add the start bank in the turn direction, expose turnStart in the pose and HG_PickCarryTurnStart, and reset the fields in attach.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round04.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 05: Walk forward lean
+
+- Fault: Walking added no small forward lean or head drop, so the shoulder carry stood upright through the walk.
+- Fix: Add WALK_LEAN 0.010 and WALK_HEAD 0.008 and add the pace-scaled back lean and head drop after the carry weight fold, before the walk push dip.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round05.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 06: Walk stop settle
+
+- Fault: Stopping a walk ended the walk bob with no settle dip.
+- Fix: Add WALK_STOP 0.014 and WALK_STOP_BLEND 0.12, detect the walk target dropping below 0.05 from above 0.2 into st.walkStop, dip the carry by it, expose walkStop in the pose and HG_PickCarryWalkStop, and reset the fields in attach.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round06.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 07: Landing rebound move cut
+
+- Fault: A moving landing kept the full standing rebound bounce, so running landings popped back up too far.
+- Fix: Add LAND_REBOUND_MOVE_CUT 0.4 and damp rebound by clamp(1 - (pace + run) * reboundMoveCut, 0.5, 1) before lift adds it.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round07.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 08: Turn exit run boost
+
+- Fault: Sprinting out of a turn used the same exit counter-sway as walking, so fast turn exits read weak.
+- Fix: Add TURN_EXIT_RUN 0.5 and add a run-scaled term to the turn exit counter-sway after the base exit term.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round08.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
