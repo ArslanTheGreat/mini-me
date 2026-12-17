@@ -101,7 +101,8 @@ local function wantedIds(player): ({ [string]: boolean }, { string })
 	local want = {}
 	local order = {}
 	local pick = tonumber(player:GetAttribute("BETA_Pick"))
-	if pick and pick >= 1 then
+	-- Pass 17 round 6: an infinite BETA_Pick is not a pick level and grants no pickaxe.
+	if pick and pick >= 1 and pick ~= math.huge and pick ~= -math.huge then
 		want.pickaxe = true
 		table.insert(order, "pickaxe")
 	end

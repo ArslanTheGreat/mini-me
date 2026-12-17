@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 17 ROUND 06
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass17_round06.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round06  # before fix
+F
+======================================================================
+FAIL: test_wanted_ids_rejects_infinite_pick (scripts.test.test_pickaxe_pass17_round06.PickaxePass17Round06Test.test_wanted_ids_rejects_infinite_pick)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/079a0275b0144ba96f9a45ce/scripts/test/test_pickaxe_pass17_round06.py", line 18, in test_wanted_ids_rejects_infinite_pick
+    self.assertIn(guard, fn)
+AssertionError: 'if pick and pick >= 1 and pick ~= math.huge and pick ~= -math.huge then' not found in 'local function wantedIds(player): ({ [string]: boolean }, { string })\n\tlocal want = {}\n\tlocal order = {}\n\tlocal pick = tonumber(player:GetAttribute("BETA_Pick"))\n\tif pick and pick >= 1 then\n\t\twant.pickaxe = true\n\t\ttable.insert(order, "pickaxe")\n\tend\n\tlocal list = player:GetAttribute("HG_Tools")\n\tif type(list) ~= "string" then\n\t\tlist = DEFAULT_TOOLS\n\tend\n\tfor id in string.gmatch(list, "[^,%s]+") do\n\t\tif id ~= "pickaxe" then\n\t\t\tlocal known = false\n\t\t\tfor _, knownId in ipairs(Tools.IDS) do\n\t\t\t\tif knownId == id then\n\t\t\t\t\tknown = true\n\t\t\t\tend\n\t\t\tend\n\t\t\tif known and not want[id] then\n\t\t\t\twant[id] = true\n\t\t\t\ttable.insert(order, id)\n\t\t\tend\n\t\tend\n\tend\n\treturn want, order\nend\n\n\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round06  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest scripts.test.test_pickaxe*  # after fix
+.......................................................s.......s.................................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 529 tests in 0.288s
+
+OK (skipped=33)

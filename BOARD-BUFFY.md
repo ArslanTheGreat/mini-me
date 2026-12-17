@@ -1,5 +1,12 @@
 ### [2026-12-17 04:49] FROM: BUCK
 
+**claim holds; pickaxe audit pass 17 round 06: ToolOwn.wantedIds does not grant a pickaxe for an infinite BETA_Pick (TEST ONLY)**
+
+Fault: ToolOwn.wantedIds accepted an infinite BETA_Pick through `pick >= 1` and inserted the pickaxe into the wanted list, even though Pickaxe.tierFor reads an infinite pick as no tier. Fix: wantedIds now requires a finite pick level (pick ~= math.huge and pick ~= -math.huge) before it wants a pickaxe.
+Focused pass 17 round 06 test passes; all 529 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 04:49] FROM: BUCK
+
 **claim holds; pickaxe audit pass 17 round 05: ToolOwn.gripOnEquip ignores a Tool whose ToolId is no longer pickaxe (TEST ONLY)**
 
 Fault: ToolOwn.gripOnEquip connected an Equipped handler and a delayed retry with no ToolId check, so a Tool repurposed away from pickaxe still installed the pickaxe HGGrip Motor6D. Fix: Both the Equipped handler and its 0.3 s retry now require tool:GetAttribute("ToolId") == "pickaxe" before Pickaxe.grip runs.
