@@ -535,7 +535,7 @@ HG.CLOCK = 20
 local far = Mining.strike(p2, aim)
 want(far == false, "13.01 studs is refused")
 want(outSeam:GetAttribute("MineStr") == nil, "out of range seam is untouched")
-want(p2:GetAttribute("HG_LastRefusal") == "nearest seam Seam_at1301 is 13.0 studs away, reach is 13 (aim 0.00,0.00,-1.00)",
+want(p2:GetAttribute("HG_LastRefusal") == "nearest seam Seam_at1301 is 13.01 studs away, reach is 13 (aim 0.00,0.00,-1.00)",
     "reach refusal text: " .. tostring(p2:GetAttribute("HG_LastRefusal")))
 print("R08_OK hit=" .. tostring(hit) .. " far=" .. tostring(far))
 ''')
@@ -551,7 +551,7 @@ setTier(pStone, "stone")
 HG.CLOCK = 100
 local r1 = Mining.strike(pStone, aim)
 want(r1 == false, "tier 2 stone pick refused on a Pick 3 seam")
-want(pStone:GetAttribute("HG_LastRefusal") == "This seam needs a better pick.",
+want(pStone:GetAttribute("HG_LastRefusal") == "This seam needs a Copper Pickaxe.",
     "Pick 3 refusal: " .. tostring(pStone:GetAttribute("HG_LastRefusal")))
 want(s3:GetAttribute("MineStr") == nil, "refused seam untouched")
 s3:SetAttribute("Pick", 1)
@@ -639,7 +639,7 @@ print("R10_OK ticks=7/14/21/28/34 ends=20/40/60/80/96")
 
     # Round 11
     def test_round11_refusal_texts_are_unchanged(self) -> None:
-        self.assertIn('string.format("nearest seam %s is %.1f studs away, reach is %d", tostring(nearestName), nearestD, REACH)', self.mining)
+        self.assertIn('string.format("nearest seam %s is %.2f studs away, reach is %d", tostring(nearestName), nearestD, REACH)', self.mining)
         self.assertIn('string.format("nearest seam %s is behind the swing, %.1f studs away", tostring(nearestName), nearestD)', self.mining)
         self.assertIn('string.format("This seam needs a %s.", Config.picks[need] or "better pick")', self.mining)
         out = _run_mining(r'''
@@ -664,7 +664,7 @@ local pFar = makePlayer("Far", 1, true)
 setTier(pFar, "wood")
 HG.CLOCK = 210
 want(Mining.strike(pFar, aim) == false, "out of range refused")
-want(pFar:GetAttribute("HG_LastRefusal") == "nearest seam Seam_far is 13.0 studs away, reach is 13 (aim 0.00,0.00,-1.00)",
+want(pFar:GetAttribute("HG_LastRefusal") == "nearest seam Seam_far is 13.01 studs away, reach is 13 (aim 0.00,0.00,-1.00)",
     "range text: " .. tostring(pFar:GetAttribute("HG_LastRefusal")))
 local sNeed = makeSeam("Seam_need", 4, 2)
 HG.FOLDERS = { makeFolder(sNeed) }

@@ -976,7 +976,8 @@ local function nearestSeam(player: Player, dir: Vector3): (Model?, number, strin
 		return nil, 0, "no seam is tagged for a strike: a seam needs Cavern true or a string Grade, and must not be Spent", nil
 	end
 	if nearestD > REACH then
-		return nil, 0, string.format("nearest seam %s is %.1f studs away, reach is %d", tostring(nearestName), nearestD, REACH), nil
+		-- Pass 336: two decimals so a 13.01 reach refusal reads 13.01, not 13.0 next to reach is 13.
+		return nil, 0, string.format("nearest seam %s is %.2f studs away, reach is %d", tostring(nearestName), nearestD, REACH), nil
 	end
 	return nil, 0, string.format("nearest seam %s is behind the swing, %.1f studs away", tostring(nearestName), nearestD), nil
 end
@@ -1061,8 +1062,11 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	end
 	local tool, pick = toolOf(player)
 	local now = os.clock()
-	local since = now - (lastSwing[player] or 0)
-	if since < tool.gap then
+	-- Pass 336: no last swing means no cooldown. A fresh server starts os.clock() near 0, so
+	-- `lastSwing[player] or 0` refused the very first swing for the first tool.gap seconds.
+	local last = lastSwing[player]
+	if last and now - last < tool.gap then
+		local since = now - last
 		return refuse(player, string.format("the pick is still on cooldown, %.2f s of %.2f s left", tool.gap - since, tool.gap))
 	end
 	local aim = dir
@@ -1121,6 +1125,11 @@ function PhysicalMining.strike(player: Player, dir: Vector3?)
 	local tierPick = math.max(1, math.floor(pick))
 	if not PickaxeHit.powerMeets(tierPick, need) then
 		local line = string.format("This seam needs a %s.", Config.picks[need] or "better pick")
+		-- Pass 336: tiers 4 and 7 start with a vowel sound (Iron, Obsidian), so the article is "an".
+		local picked = Config.picks[need]
+		if picked and (string.sub(picked, 1, 1) == "I" or string.sub(picked, 1, 1) == "O") then
+			line = string.format("This seam needs an %s.", picked)
+		end
 		local Save = sibling("Save")
 		if Save and Save.toast then
 			pcall(Save.toast, player, line)

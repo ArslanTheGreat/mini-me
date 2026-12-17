@@ -20,7 +20,9 @@ class PickaxePass7Round07Test(unittest.TestCase):
         self.assertIn("if lastChar[player] ~= bodyChar then", strike)
         self.assertIn("lastChar[player] = bodyChar", strike)
         self.assertIn("lastSwing[player] = nil", strike)
-        self.assertLess(strike.index("if lastChar[player] ~= bodyChar then"), strike.index("local since = now - (lastSwing[player] or 0)"))
+        self.assertLess(strike.index("if lastChar[player] ~= bodyChar then"), strike.index("local last = lastSwing[player]"))
+        self.assertIn("if last and now - last < tool.gap then", strike)
+        self.assertIn("local since = now - last", strike)
         leave = code[code.index("Players.PlayerRemoving:Connect(function(leaving)"):]
         leave = leave[:leave.index("end)") + 4]
         self.assertIn("lastChar[leaving] = nil", leave)

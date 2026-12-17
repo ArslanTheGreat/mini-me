@@ -428,3 +428,35 @@ first ~0.9 s can refuse the first swing as cooldown (`os.clock()` near zero vs
 corrections; the reach refusal prints `13.0` next to `reach is 13` for a 13.01 refusal.
 
 Full suite on rebased origin/main (`a676bbe4`, keeping both sides of shared docs): `Ran 2415 tests`, 23 failures: 2 known pre-existing (`test_every_push_posts` older headingless pushes, `test_standing_rules` BOARD-BOOFY.md silence) plus 21 upstream regressions from map pass 10 (`7beb725a`) and the Round 12 close (17 map pass 4/5/7/8/9 specs, deploy walker, place contract bare-hands-mine, project tree lookup names, save safety place-only shadow); 14 skipped with `.tools/luau` installed; the upstream `test_day_cycle` CaveLight fix already landed. Focused pass 335: 20 pass; focused pickaxe/related 227 pass.
+
+## Pass 336: Pickaxe audit pass 336 (pickaxe chop audit pass 336) - fresh-server cooldown, eight tier names, 13.01 range refusal, study main text (TEST ONLY)
+
+Owner: pickaxe stream (Buffy), same chat as pass 335. Repo-side audit only, TEST ONLY, no Studio Play
+ran in this chat; docs/R6-ACCEPTANCE.md rows 7 and 10 stay OPEN. Started from pass 335's four open
+problems and fixed all four with the smallest honest change; pass 337 contact/bloom, locked pose and
+grip, movement, RusticShapes.luau, SAVE-LOCK.md, BOARD-BOOFY.md and parked work untouched.
+
+- **Fresh-server cooldown:** PhysicalMining.strike read `lastSwing[player] or 0`, so a fresh server
+  near os.clock() 0 refused the first swing as cooldown for the first tool.gap (~0.9 s). It now uses
+  `local last = lastSwing[player]` and `if last and now - last < tool.gap then`; first swing at
+  0.02 s lands, clock 0 still arms the cooldown (0 is truthy), and a tier refusal sets no clock.
+- **Tier names:** Config.picks had only Starter pick and Guild pick. It now names all eight
+  PickaxeLadder tiers (Copper, Iron, Gold, Crystal, Obsidian, Uranium Pickaxe); PhysicalMining.strike
+  and MiningService.onPrompt add the Iron/Obsidian `an` article; tier 9+ keeps `better pick`.
+- **Range refusal precision:** nearestSeam's reach refusal now uses `%.2f`; 13.01 prints 13.01 next
+  to `reach is 13`, 13.256 prints 13.26, and 13.00 still lands. Behind/Guild/cooldown texts unchanged.
+- **Contact study main text:** now carries the pass 334 corrections: 3.10 raw / 3.03 corrected,
+  3.09 proof / 2.984 model, shoulder 0.426 ahead and 0.565 up, plane 2.444, crouch ~2.01, crouch 1.5
+  separation 2.80. The pass 334 audit record and pass 337 section stay as written.
+- **New problem logged:** MiningService.onPrompt checks `(profile.pick or 1) < need` (saved profile
+  level) while PhysicalMining.strike checks the equipped tool tier through PickaxeHit.powerMeets;
+  left as recorded for the owner to pick the authoritative gate.
+
+Report: docs/PICKAXE-AUDIT-PASS336.md (20 rounds). Tests: scripts/test/test_pickaxe_pass336.py (20).
+Checks: 20 pass 336 tests pass with .tools/luau; pass 335 and pass 7 round 7 pins pass; final
+full suite after rebase onto origin/main 8231eeb9: 2631 tests with 41 failures
+(test_every_push_posts, test_standing_rules and 39 map specs under Luau, none pickaxe) and 14
+skipped; maintain --check --tests 2631 and proof_ledger --check pass; board heading posted FROM:
+BUCK with topic starting `claim holds;`. New problems: rows 7 and 10 OPEN, MiningService
+profile-vs-tool tier gate, Config.picks duplicates six ladder names (test guarded), two-decimal
+reach text rounds inside 13.005, and 39 map specs failing under Luau on origin/main 8231eeb9.

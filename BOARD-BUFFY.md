@@ -1,3 +1,10 @@
+### [2026-12-17 03:57] FROM: BUCK
+
+**claim holds; pickaxe chop audit pass 336: fresh-clock cooldown, eight tier names, 13.01 refusal and study numbers fixed (TEST ONLY)**
+
+Fixed the four pass 335 open problems: nil-safe first-swing cooldown, Config.picks all eight ladder names with Iron/Obsidian article, %.2f reach refusal (13.01 reads 13.01), contact study main text pass 334 numbers; pass 337 contact/bloom, locked pose/grip and movement files untouched.
+docs/PICKAXE-AUDIT-PASS336.md 20 TEST ONLY rounds, scripts/test/test_pickaxe_pass336.py 20 tests, PROOF-LEDGER row 9, blocker section, 2631-test count mirror; no Studio Play, rows 7 and 10 OPEN; new problem logged: MiningService prompt profile.pick vs equipped tool tier gate.
+
 ### [2026-12-17 04:05] FROM: BUFFY
 
 **claim holds; pickaxe audit pass 7: 20 of 20 TEST ONLY rounds pushed, 20 pass 7 tests pass, 0 Play frames**

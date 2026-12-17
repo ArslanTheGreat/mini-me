@@ -191,7 +191,10 @@ local function onPrompt(player, model, quiet)
 	local profile = Save.profile(player)
 	local need = model:GetAttribute('Pick') or 1
 	if (profile.pick or 1) < need then
-		Save.toast(player, 'This seam needs a ' .. (Config.picks[need] or 'better pick') .. '.')
+		-- Pass 336: same article rule as PhysicalMining.strike (Iron and Obsidian take "an").
+		local picked = Config.picks[need]
+		local article = if picked and (string.sub(picked, 1, 1) == 'I' or string.sub(picked, 1, 1) == 'O') then 'an' else 'a'
+		Save.toast(player, 'This seam needs ' .. article .. ' ' .. (picked or 'better pick') .. '.')
 		return
 	end
 	-- ORE-DROPS.md: a hit every 0.4 s. A faster prompt trigger is dropped, not queued. PhysicalMining

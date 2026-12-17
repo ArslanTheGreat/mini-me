@@ -14,8 +14,8 @@ frame**. That is farther than the rigid reach sphere, whatever the root pitch, r
 or crouch does. The closest locked-value pose is the shipped pass 332 pose itself (predicted
 `5.14` above sole, `-0.04` ahead of hip in torso frame, `6.39` from the seam). Reaching row 7
 needs locked-value changes (grip lean, shoulder pitch, shoulder roll) plus a deep body lean or
-crouch, and even then the head cannot reach the recorded seam hit point (minimum about 3.03 studs
-away under the old standoff).
+crouch, and even then the head cannot reach the recorded seam hit point (minimum about 3.10 studs raw
+(3.03 after the `-0.07` correction) away under the old standoff).
 
 ## The model (same as pass 333)
 
@@ -73,10 +73,12 @@ target `+2.87` is tested against both. Even on the easier `aheadF` reading the l
 ### The seam itself
 
 Under the old Play standoff, the seam hit point sits `5.62` studs horizontally from the root and
-`3.04` studs above the planted sole (`0.04` above the root, root/torso origin `2.944` above sole).
+`3.09` studs above the planted sole in the proof read (`2.984` in the calibrated model above,
+`0.04` above the root, root/torso origin `2.9444` above sole).
 The row 7 target is `0.64` above the sole and `2.87` ahead of the hip. A point at the row 7
-target is therefore at least **`3.03` studs** from the recorded seam hit point (best lateral
-placement, torso right `0.80`; `3.14` at lateral `0`, `3.54` at lateral `2.64`), even with a
+target is therefore at least **`3.10` studs raw** (`3.03` after the `-0.07` correction) from the
+recorded seam hit point (best lateral placement, torso right `0.80`: raw `3.10`, `3.21`, `3.61`;
+corrected `3.03`, `3.14`, `3.54` at lateral `0.80`, `0`, `2.64`), even with a
 perfect pose. So "at the seam" cannot mean touching the recorded hit point on the wall under this
 standoff: the seam hit point is about `2.40` studs higher than the row 7 head target and `2.75`
 studs farther forward horizontally. Touching the seam hit point needs a closer standoff or a
@@ -117,13 +119,13 @@ target is outside the reach sphere for **any** root pitch, root yaw, lean or cro
 the fist to the butt end of the handle (`+0.385`) only raises the radius to `2.592` studs, still
 short of `2.87`.
 
-On the easier `aheadF` reading, locked yaw `+30` puts the shoulder `0.50` studs ahead of the hip
-line, so the target plane is `2.37` studs from the shoulder horizontally. With the locked grip
-(`2.247`) the target is still outside the sphere; with the maximum butt slide (`2.592`) it is
-inside only at the one height where the target and shoulder share `y`, which needs a crouch of
-about `2.8` studs or more (below the existing `1.5` maximum) and a torso that ignores the torso
-frame. With the existing `1.5` maximum crouch the separation is at least `2.70` studs, still
-greater than `2.592`.
+On the easier `aheadF` reading, locked yaw `+30` puts the shoulder `0.426` studs ahead of the hip
+line and `0.565` studs up, so the target plane is `2.444` studs from the shoulder horizontally.
+With the locked grip (`2.247`) the target is still outside the sphere; with the maximum butt
+slide (`2.592`) it is inside only at the one height where the target and shoulder share `y`,
+which needs a crouch of about `2.01` studs (below the existing `1.5` maximum) and a torso that
+ignores the torso frame. With the existing `1.5` maximum crouch the separation is at least `2.80`
+studs, still greater than `2.592`.
 
 That is the geometric reason pass 332 predicted the contact head goes up and right: on stock R6
 the clip's elbow `-45` and wrist `+10` cannot fold the pick down; the rigid `0/45` grip at
@@ -317,7 +319,7 @@ pose:
 | root pitch | `-45` | changes cap `8 -> 45` forward lean |
 | crouch | `1.0` studs | new root-height drop |
 | grip slide | `0` | kept |
-| result | h `0.64`, aheadT `+2.86`, aheadF `+3.56`, rightT `+1.92`, seam `3.07`, head above fist `+0.10` | matches row 7 height and torso ahead; seam still at the `3.03` minimum; head barely above hand |
+| result | h `0.64`, aheadT `+2.86`, aheadF `+3.56`, rightT `+1.92`, seam `3.07`, head above fist `+0.10` | matches row 7 height and torso ahead; seam still at the `3.10` raw (`3.03` corrected) minimum; head barely above hand |
 
 That pose is not a small tweak: it breaks three locked values, bends the body `45°` forward,
 drops the root a stud, and leaves the pick head almost level with the fist. It also still ends
@@ -355,7 +357,7 @@ drops the root a stud, and leaves the pick head almost level with the fist. It a
   head near row 7 only with a large grip lean (`45 -> -15` or further), a deep crouch and a body
   lean well past the `8°` cap; the trade-off above applies.
 - **If "at the seam" means touching the seam hit point**, the old Play standoff (`5.62`
-  horizontal, seam hit `3.04` above sole) is itself incompatible with a head `0.64` above sole
+  horizontal, seam hit `3.09` raw (`2.984` model) above sole) is itself incompatible with a head `0.64` above sole
   and `2.87` ahead of the hip. That needs a stance/standoff or seam-height decision, which is
   outside pose levers.
 - **The laptop Play read is still needed** to replace these predictions with measured numbers.
