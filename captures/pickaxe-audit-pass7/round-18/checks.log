@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 7 ROUND 18
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass7_round18.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round18  # before fix
+F
+======================================================================
+FAIL: test_clear_core_flashes_guards_part (scripts.test.test_pickaxe_pass7_round18.PickaxePass7Round18Test.test_clear_core_flashes_guards_part)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass7_round18.py", line 18, in test_clear_core_flashes_guards_part
+    self.assertIn("if slot.part and slot.part.Parent then", clear)
+AssertionError: 'if slot.part and slot.part.Parent then' not found in 'local function clearCoreFlashes()\n\tlocal made = corePool\n\tif not made then\n\t\treturn\n\tend\n\tfor _, slot in ipairs(made.slots) do\n\t\tif slot.tween then\n\t\t\tslot.tween:Cancel()\n\t\t\tslot.tween = nil\n\t\tend\n\t\tslot.token += 1\n\t\tslot.part.Transparency = 1\n\t\tslot.part.CFrame = CORE_PARK\n\tend\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass7_round18  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0

@@ -551,8 +551,11 @@ local function clearCoreFlashes()
 			slot.tween = nil
 		end
 		slot.token += 1
-		slot.part.Transparency = 1
-		slot.part.CFrame = CORE_PARK
+		-- Pass 7 round 18: a destroyed pooled part must not be written on death or respawn.
+		if slot.part and slot.part.Parent then
+			slot.part.Transparency = 1
+			slot.part.CFrame = CORE_PARK
+		end
 	end
 end
 

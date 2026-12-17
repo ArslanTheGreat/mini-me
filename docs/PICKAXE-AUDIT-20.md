@@ -169,6 +169,8 @@ so no round may claim Play proof and no fake frame is committed. Each round is `
 
 Newest first. Every row is `TEST ONLY`; no real Play frame exists from this cloud chat.
 
+- **Pass 7 round 18** - MineLifeClient.clearCoreFlashes guards a destroyed pooled part. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass7_round18.py`. Proof: `captures/pickaxe-audit-pass7/round-18/`.
+
 - **Pass 7 round 17** - MineLifeClient.ensureCorePool rebuilds when a pooled slot part is missing. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass7_round17.py`. Proof: `captures/pickaxe-audit-pass7/round-17/`.
 
 - **Pass 7 round 16** - PickaxeJuiceClient remote binding requires RemoteEvent remote children. Status: `TEST ONLY`; Studio not reachable from this cloud chat; no fake Play claim. Test: `scripts/test/test_pickaxe_pass7_round16.py`. Proof: `captures/pickaxe-audit-pass7/round-16/`.
