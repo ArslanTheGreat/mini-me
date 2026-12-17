@@ -1,5 +1,12 @@
 ### [2026-12-17 03:34] FROM: BUCK
 
+**claim holds; pickaxe audit pass 16 round 11: PickaxeClip.patternStep normalizes a corrupted nextStage before the pause reset (TEST ONLY)**
+
+patternStep sanitized activeStage and counters but never normalized nextStage, so a corrupted nextStage leaked into pattern.nextStage and could stall the mine loop stop condition.
+patternStep now normalizes nextStage to a whole 1..pattern-count stage on every step before the idle reset and stop checks. Focused pass 16 round 11 test passes; all 514 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:34] FROM: BUCK
+
 **claim holds; pickaxe audit pass 16 round 10: PickaxeCarry protects third-person camera bounds while the shoulder carry renders (TEST ONLY)**
 
 Another script or player setting could put the camera in Classic-free first person or inside the 8-12 stud third-person range while the shoulder sling was active, clipping the pickaxe into the lens.
