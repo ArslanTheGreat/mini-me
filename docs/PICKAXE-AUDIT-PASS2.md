@@ -10,3 +10,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_feel_pass2_round01.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 02 — walk carry bob and sway
+- Fault: walking left the shoulder sling rigid instead of bobbing with the body.
+- Fix: adds WALK_SPEED 2, WALK_BOB 0.035, WALK_SWAY 0.028, WALK_RATE 9.5 and MOTION_BLEND 0.14; motionNow measures planar torso travel from the last torso position, smooths pace/run/air; feelPose adds walk bob, back sway and head sway; step writes HG_PickCarryMotion and HG_PickCarryPace and clears them on cleanup.
+- Focused test: `scripts/test/test_pickaxe_feel_pass2_round02.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+
