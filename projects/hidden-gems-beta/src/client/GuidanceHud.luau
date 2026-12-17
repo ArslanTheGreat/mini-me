@@ -179,8 +179,10 @@ local function layout()
 	local width = math.min(566, math.max(280, viewport.X - 24))
 	local narrow = width < 460
 	local guideHeight = math.min(250, math.max(150, viewport.Y - 360 - 12))
+	local guideY = math.min(360, math.max(12, viewport.Y - guideHeight - 12))
 	panel.Size = UDim2.fromOffset(width, narrow and 114 or 96)
 	field.Size = UDim2.fromOffset(width, 118)
+	guidePanel.Position = UDim2.fromOffset(12, guideY)
 	guidePanel.Size = UDim2.fromOffset(width, guideHeight)
 	guideLines.Size = UDim2.new(1, -32, 0, math.min(160, math.max(80, guideHeight - 50)))
 	if narrow then
@@ -305,10 +307,12 @@ local function fillGuide()
 	end
 end
 
+local guideOpen = false
 local function setGuide(open: boolean)
 	if open then
 		fillGuide()
 	end
+	guideOpen = open
 	guidePanel.Visible = open
 	gui:SetAttribute("FieldGuide", open)
 	print(string.format("[Guide] field guide %s", if open then "opened" else "closed"))
@@ -438,8 +442,13 @@ RunService.RenderStepped:Connect(function(dt)
 		stepDot.BackgroundColor3 = if state == "done" then GREEN else if accepted then GOLD else DIM
 		rewardChip.BackgroundColor3 = if accepted then Color3.fromRGB(58, 44, 22) else Color3.fromRGB(40, 40, 46)
 	end
+	local edge = playerGui:GetAttribute("EdgeMenu")
+	local hideGuide = type(edge) == "string" and edge ~= ""
+	panel.Visible = not hideGuide
+	guideButton.Visible = not hideGuide
+	guidePanel.Visible = guideOpen and not hideGuide
 	local daily = player:GetAttribute("Q_Daily") == true
-	field.Visible = daily
+	field.Visible = daily and not hideGuide
 	if daily then
 		for index = 1, 3 do
 			local row = rows[index]

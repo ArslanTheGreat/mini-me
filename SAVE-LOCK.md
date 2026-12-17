@@ -4,9 +4,16 @@ One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
 SINCE: 2026-12-17 04:02 UTC
-RELEASED BY:
+RELEASED BY: PARTNER (Buffy) 2026-12-17 06:25 UTC
 EXPIRES:
-PUBLISHED: BETA saved v784, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v784.
+PUBLISHED: BETA saved v794, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v794.
+
+## Release from PARTNER (Buffy), 2026-12-17 06:25 UTC
+Round 14 on BETA place 102583151469622 saved once through `save_place` as version **794** (ACK: location TeamCreate, status Saved, version 794, message "Saved to Roblox."; previous saved was v784; Team Create may add intermediate versions). Published stays version **681**; nothing published. Lock released.
+Saved edits: town interior lights (Archive B2.2/R50, CuttingHouse B2.2/R50, Exchange B1.5/R40, CaptainHall B2.2/R50, Tavern LanternGlow B0.6/R22, GuildHall LanternGlow B0.7/R22); CaptainHall lantern y22 -> y19 and hanger 16.65; Exchange lantern y7 and hanger 4.65; CavernShaft lanterns B1.2/R24 and shaft chamber lights tuned; `HG_DeepTrail_Round14Fill` at (4234,5,866) TrailFill B1.1/R28; `CastShadow=false` on 416 PointLight parent parts and 244 lantern/lamp/glow/core/crest/fill parts; live+repo `Shop`, `HudButtons`, `GuidanceHud`, `DeepWellClient`, `GemkinPanel`, `HudLayout`, `FieldBag`, `GuidePanel`, `RushHud` fixes for EdgeMenu ownership, GEMS spacing, Deep Well ready toast, Rush banner and GuidePanel visibility.
+Play: real taps Portrait 401x778 and Landscape 750x381 for BAG, SHOP, shop Buy, GEMS scroll/card, GEMPROFILE, GEMKIN upgrade, Deep Well PULL/card and GUIDE; lighting screenshots after CastShadow fix bright for Archive 221.0, CuttingHouse 213.5, Exchange 149.5, CaptainHall 171.2, GuildHall 184.6, Inn 149.9, Restaurant 140.2, Trail gap 127.7, Shaft lower 186.3. Tavern, Bank, trail_mid and deep cavern screenshots were still dark or blocked by camera/prop; recheck in round 15.
+Proof at `captures/map-audit-r6-close/round-14/final/`. Round 14 DONE; round 15 not started.
+
 
 ## Lock from PARTNER (Buffy), 2026-12-17 04:02 UTC
 Lock taken for map audit round 14 on BETA place 102583151469622 only: reload v784 in Play and test real phone taps at 401x778 portrait and 750x381 landscape for BAG, SHOP, Gemkin cards and card scroll, shop Buy, and Deep Well pull and its card; check new lights by screenshot (9 town interiors, CavernShaft, HG_DeepCavern and deep trail) and fix any room too dark or too bright; check and fix the 2 HG_DeepTrail samples over 22 studs; lower the CaptainHall lantern from 10 studs above the floor; continue audit on phone screens and prompts, Gemkin panels and unchecked BETA places; fix and prove in Play; save once with save_place at the end of the round, release the lock, push proof and source changes, and post round 14 on BOARD-BOOFY. Do not edit or save Hollow Lanterns or Lost Meridian. Not publishing.

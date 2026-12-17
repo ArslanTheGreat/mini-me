@@ -35,7 +35,17 @@ local function closeAll()
 	for name, panel in pairs(panels) do
 		panel.Visible = false
 	end
+	local owned = openName
 	openName = nil
+	if owned and gui:GetAttribute("EdgeMenu") == owned then
+		gui:SetAttribute("EdgeMenu", nil)
+	end
+end
+
+local function fitPanel(panel, size)
+	local camera = workspace.CurrentCamera
+	local vh = camera and camera.ViewportSize.Y or 720
+	panel.Size = UDim2.fromOffset(size.X, math.min(size.Y, math.max(220, vh - 16)))
 end
 
 local function panelFor(name, size)
@@ -47,6 +57,9 @@ local function panelFor(name, size)
 	panel.AnchorPoint = Vector2.new(0.5, 0.5)
 	panel.Position = UDim2.fromScale(0.5, 0.5)
 	panel.Size = UDim2.fromOffset(size.X, size.Y)
+	panel:SetAttribute("BaseW", size.X)
+	panel:SetAttribute("BaseH", size.Y)
+	fitPanel(panel, size)
 	panel.BackgroundColor3 = Color3.fromRGB(18, 20, 26)
 	panel.BackgroundTransparency = 0.03
 	panel.Visible = false
@@ -80,7 +93,12 @@ local function panelFor(name, size)
 	local close = CloseButton.make(panel)
 	close.Activated:Connect(function()
 		panel.Visible = false
-		openName = nil
+		if openName == name then
+			openName = nil
+		end
+		if gui:GetAttribute("EdgeMenu") == name then
+			gui:SetAttribute("EdgeMenu", nil)
+		end
 	end)
 
 	panels[name] = panel
@@ -92,11 +110,16 @@ local function show(name, size)
 	if openName == name and panel.Visible then
 		panel.Visible = false
 		openName = nil
+		if gui:GetAttribute("EdgeMenu") == name then
+			gui:SetAttribute("EdgeMenu", nil)
+		end
 		return panel
 	end
 	closeAll()
+	fitPanel(panel, size)
 	panel.Visible = true
 	openName = name
+	gui:SetAttribute("EdgeMenu", name)
 	return panel
 end
 
@@ -104,8 +127,10 @@ end
 local function refresh(name, size)
 	local panel = panelFor(name, size)
 	closeAll()
+	fitPanel(panel, size)
 	panel.Visible = true
 	openName = name
+	gui:SetAttribute("EdgeMenu", name)
 	return panel
 end
 
@@ -470,8 +495,8 @@ local function drawGems()
 		return a.name < b.name
 	end)
 	if #kinds == 0 then
-		row(scroll, y, 24, "No fragments yet", "one drops when a seam is cut", nil, Color3.fromRGB(150, 160, 176))
-		y += 28
+		row(scroll, y, 46, "No fragments yet", "one drops when a seam is cut", nil, Color3.fromRGB(150, 160, 176))
+		y += 52
 	else
 		for index, kind in ipairs(kinds) do
 			if index > 6 then
@@ -487,23 +512,18 @@ local function drawGems()
 	y += 18
 	local owned = gemkinList()
 	if owned == nil then
-		row(scroll, y, 24, "Gemkin did not answer", "the shop service is not up yet", nil, Color3.fromRGB(200, 120, 120))
-		y += 28
+		row(scroll, y, 46, "Gemkin did not answer", "the shop service is not up yet", nil, Color3.fromRGB(200, 120, 120))
+		y += 52
 	elseif #owned == 0 then
-		row(scroll, y, 24, "No full gems yet", "cut a core to make one", nil, Color3.fromRGB(150, 160, 176))
-		y += 28
+		row(scroll, y, 46, "No full gems yet", "cut a core to make one", nil, Color3.fromRGB(150, 160, 176))
+		y += 52
 	else
-		local shown = math.min(#owned, 4)
-		for index = 1, shown do
+		for index = 1, #owned do
 			local entry = owned[index]
 			gemkinRow(scroll, y, entry, function()
 				drawGemProfile(entry.id, entry)
 			end)
 			y += 56
-		end
-		if #owned > shown then
-			row(scroll, y, 20, string.format("and %d more Gemkin", #owned - shown), "", nil, Color3.fromRGB(150, 160, 176))
-			y += 24
 		end
 	end
 	if #gems > 0 then
@@ -577,10 +597,10 @@ drawGemProfile = function(id, entry)
 	scroll.CanvasSize = UDim2.new()
 	scroll.Parent = body
 	local lines = {
-		{ string.format("Grade %s  -  tier %s  -  family %s", tostring(art and art.grade or "?"), tostring(gemkinTier(id) or "?"), tostring(art and art.family or "?")), Color3.fromRGB(214, 201, 176) },
+		{ string.format("Grade %s  -  tier %s  -  family %s", tostring(entry.grade or (art and art.grade) or "?"), tostring(gemkinTier(id) or "?"), tostring(entry.family or (art and art.family) or "?")), Color3.fromRGB(214, 201, 176) },
 		{ string.format("Copies in the bag: %d", entry.copies or 0), Color3.fromRGB(246, 240, 230) },
 		{ string.format("Level %d of %d", entry.level or 0, entry.maxLevel or 0), Color3.fromRGB(246, 240, 230) },		-- PASS 183: her real mining rate on this ore map, worked out by the server from her own stats
-		{ tostring(entry.cuts or "Mining rate: ask the GEMKIN screen again"), Color3.fromRGB(140, 235, 200) },
+		{ tostring(entry.cuts or "Mining rate: open the GEMKIN screen for her step"), Color3.fromRGB(140, 235, 200) },
 		{ string.format("Each level gives +%d%% mining share and a %d%% shorter seam wait", percent(entry.shareStep), percent(entry.refillStep)), Color3.fromRGB(140, 235, 200) },
 		{ string.format("Mining share now: +%d%%", percent(entry.share)), Color3.fromRGB(140, 235, 200) },
 		{ string.format("Seam wait now: %d%% shorter", percent(entry.refill)), Color3.fromRGB(140, 235, 200) },
@@ -612,7 +632,8 @@ drawGemProfile = function(id, entry)
 	local function bottomButton(text, column, colour, ink, onTap)
 		local b = Instance.new("TextButton")
 		b.Name = text
-		b.Position = UDim2.new(column * 0.5, if column == 1 then 4 else 0, 0, 300)
+		b.AnchorPoint = Vector2.new(0, 1)
+		b.Position = UDim2.new(column * 0.5, if column == 1 then 4 else 0, 1, 0)
 		b.Size = UDim2.new(0.5, -4, 0, 44)
 		b.BackgroundColor3 = colour
 		b.AutoButtonColor = false
@@ -821,6 +842,18 @@ end)
 disable("PARTY", "PARTY - SOON")
 -- pass 169: MAP became RIDE. RideClient owns that button, so nothing is bound to it here.
 
+local camera = workspace.CurrentCamera
+if camera then
+	camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+		for _, panel in pairs(panels) do
+			local bw = panel:GetAttribute("BaseW")
+			local bh = panel:GetAttribute("BaseH")
+			if type(bw) == "number" and type(bh) == "number" then
+				fitPanel(panel, Vector2.new(bw, bh))
+			end
+		end
+	end)
+end
 print("[Buttons] ready: GEMS, SHOP, TOOLS live; PARTY disabled on purpose; RIDE is RideClient's")
 return "HudButtons ready"
 

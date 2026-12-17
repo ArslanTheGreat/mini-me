@@ -116,7 +116,7 @@ layout.Parent=list
 
 local function close()
 	gui.Enabled=false
-	pg:SetAttribute("EdgeMenu",nil)
+	if pg:GetAttribute("EdgeMenu")==mode then pg:SetAttribute("EdgeMenu",nil) end
 	revision+=1
 	_G.HG_bagOpen=false
 end
@@ -341,6 +341,7 @@ function View.open(nextMode)
 	revision+=1
 	mode=nextMode
 	lastData=nil
+	if _G.HG_closePanels then _G.HG_closePanels() end -- one panel at a time: close other panels before claiming the edge
 	pg:SetAttribute("EdgeMenu",mode)
 	fit(H.plan(H.viewport(gui.AbsoluteSize.X,gui.AbsoluteSize.Y)))
 	list.CanvasSize=UDim2.new()
@@ -354,7 +355,6 @@ function View.open(nextMode)
 	list.CanvasPosition=Vector2.zero
 	gui.Enabled=true
 	_G.HG_bagOpen=true
-	if _G.HG_closePanels then _G.HG_closePanels() end -- one panel at a time: the gems panel goes away
 	View.request()
 end
 function View.bind(hud)

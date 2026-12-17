@@ -37,6 +37,10 @@ local function viewportW(): number
 	-- Pass 5 round 19: a missing camera must fall back to a 320 px phone, never a 1280 desktop.
 	return camera and camera.ViewportSize.X or 320
 end
+local function viewportH(): number
+	local camera = workspace.CurrentCamera
+	return camera and camera.ViewportSize.Y or 720
+end
 local function fit(cap: number): number
 	return math.min(cap, math.max(280, viewportW() - 24))
 end
@@ -223,12 +227,54 @@ local function layoutBanner()
 	local w = fit(600)
 	local inner = w - 40
 	local stacked = w < 580
+	local short = viewportH() < 520
+	if short then
+		local h = math.min(340, math.max(280, viewportH() - 8))
+		screen.Size = UDim2.fromOffset(w, h)
+		art.Size = UDim2.fromOffset(w - 28, 84)
+		artTitle.Position = UDim2.fromOffset(18, 8)
+		artTitle.Size = UDim2.new(1, -44, 0, 30)
+		artTitle.TextSize = 24
+		artSub.Position = UDim2.fromOffset(20, 40)
+		artSub.Size = UDim2.new(1, -44, 0, 18)
+		artSub.TextSize = 12
+		ring.Size = UDim2.fromOffset(64, 64)
+		balanceLabel.Position = UDim2.fromOffset(20, 100)
+		balanceLabel.Size = UDim2.new(1, -40, 0, 22)
+		costLabel.Position = UDim2.fromOffset(20, 124)
+		costLabel.Size = UDim2.new(1, -40, 0, 20)
+		oddsLabel.Position = UDim2.fromOffset(20, 146)
+		oddsLabel.Size = UDim2.new(1, -40, 0, 18)
+		pityLabel.Position = UDim2.fromOffset(20, 166)
+		pityLabel.Size = UDim2.new(1, -40, 0, 18)
+		local bw = (w - 52) / 2
+		pull1.Position = UDim2.fromOffset(20, 192)
+		pull1.Size = UDim2.fromOffset(bw, 52)
+		pull10.Position = UDim2.fromOffset(32 + bw, 192)
+		pull10.Size = UDim2.fromOffset(bw, 52)
+		collectionTab.Position = UDim2.fromOffset(20, 254)
+		collectionTab.Size = UDim2.fromOffset(200, 36)
+		collectionList.Position = UDim2.fromOffset(20, 294)
+		collectionList.Size = UDim2.new(1, -40, 0, 36)
+		return
+	end
 	screen.Size = UDim2.fromOffset(w, if stacked then 506 else 452)
 	art.Size = UDim2.fromOffset(w - 28, 132)
-	artTitle.Size = UDim2.new(1, -44, 0, 40)
+	artTitle.Position = UDim2.fromOffset(22, 18)
+	artTitle.Size = UDim2.new(0.7, 0, 0, 40)
 	artTitle.TextSize = if stacked then 28 else 34
-	artSub.Size = UDim2.new(1, -44, 0, 20)
+	artSub.Position = UDim2.fromOffset(24, 62)
+	artSub.Size = UDim2.new(0.7, 0, 0, 20)
 	artSub.TextSize = if stacked then 14 else 18
+	ring.Size = UDim2.fromOffset(104, 104)
+	balanceLabel.Position = UDim2.fromOffset(20, 158)
+	balanceLabel.Size = UDim2.new(1, -40, 0, 26)
+	costLabel.Position = UDim2.fromOffset(20, 186)
+	costLabel.Size = UDim2.new(1, -40, 0, 22)
+	oddsLabel.Position = UDim2.fromOffset(20, 210)
+	oddsLabel.Size = UDim2.new(1, -40, 0, 20)
+	pityLabel.Position = UDim2.fromOffset(20, 232)
+	pityLabel.Size = UDim2.new(1, -40, 0, 20)
 	if stacked then
 		pull1.Position = UDim2.fromOffset(20, 268)
 		pull1.Size = UDim2.fromOffset(inner, 56)
@@ -346,16 +392,61 @@ skipLabel.TextXAlignment = Enum.TextXAlignment.Center
 
 local function layoutCard()
 	local w = fit(380)
+	local short = viewportH() < 520
+	if short then
+		local h = math.min(365, math.max(300, viewportH() - 16))
+		card.Size = UDim2.fromOffset(w, h)
+		band.Size = UDim2.fromOffset(w, 64)
+		rankLabel.Position = UDim2.fromOffset(16, 8)
+		rankLabel.Size = UDim2.fromOffset(100, 40)
+		rankLabel.TextSize = 34
+		dupLabel.Position = UDim2.fromOffset(16, 40)
+		dupLabel.Size = UDim2.new(1, -32, 0, 18)
+		dupLabel.TextSize = 14
+		nameLabel.Position = UDim2.fromOffset(18, 70)
+		nameLabel.Size = UDim2.new(1, -36, 0, 32)
+		nameLabel.TextSize = 28
+		roleLabel.Position = UDim2.fromOffset(20, 104)
+		roleLabel.Size = UDim2.new(1, -40, 0, 20)
+		roleLabel.TextSize = 14
+		lineLabel.Position = UDim2.fromOffset(20, 126)
+		lineLabel.Size = UDim2.new(1, -120, 0, 70)
+		lineLabel.TextSize = 13
+		local fig = math.min(80, w - 80)
+		figure.Size = UDim2.fromOffset(fig, fig)
+		figure.Position = UDim2.fromScale(0.82, 0.55)
+		gearBtn.Position = UDim2.fromOffset(16, h - 64)
+		gearBtn.Size = UDim2.fromOffset(w - 32, 40)
+		skipLabel.Position = UDim2.new(0, 0, 1, -20)
+		skipLabel.Size = UDim2.new(1, 0, 0, 16)
+		skipLabel.TextSize = 14
+		return
+	end
 	card.Size = UDim2.fromOffset(w, 500)
 	band.Size = UDim2.fromOffset(w, 86)
+	rankLabel.Position = UDim2.fromOffset(20, 16)
+	rankLabel.Size = UDim2.fromOffset(120, 54)
+	rankLabel.TextSize = 44
+	dupLabel.Position = UDim2.fromOffset(20, 56)
+	dupLabel.Size = UDim2.new(1, -40, 0, 20)
+	dupLabel.TextSize = 18
 	nameLabel.Position = UDim2.fromOffset(20, 98)
+	nameLabel.Size = UDim2.new(1, -40, 0, 44)
+	nameLabel.TextSize = 36
 	roleLabel.Position = UDim2.fromOffset(22, 144)
+	roleLabel.Size = UDim2.new(1, -44, 0, 24)
+	roleLabel.TextSize = 18
 	lineLabel.Position = UDim2.fromOffset(22, 176)
+	lineLabel.Size = UDim2.new(1, -44, 0, 80)
+	lineLabel.TextSize = 16
 	local fig = math.min(150, w - 80)
 	figure.Size = UDim2.fromOffset(fig, fig)
 	figure.Position = UDim2.fromScale(0.5, 0.52)
 	gearBtn.Position = UDim2.fromOffset(16, 420)
 	gearBtn.Size = UDim2.fromOffset(w - 32, 44)
+	skipLabel.Position = UDim2.new(0, 0, 1, -24)
+	skipLabel.Size = UDim2.new(1, 0, 0, 18)
+	skipLabel.TextSize = 18
 end
 
 local flash = Instance.new("Frame")
@@ -435,6 +526,10 @@ openRemote.OnClientEvent:Connect(function(s)
 	-- Pass 4 round 16: opening the Deep Well closes the gear panel before it shows.
 	if deepWellOpen then
 		deepWellOpen:Fire()
+	end
+	local readyNow = gui:FindFirstChild("Ready")
+	if readyNow and readyNow:IsA("GuiObject") then
+		readyNow.Visible = false
 	end
 	applyState(s)
 	screen.Visible = true
@@ -544,6 +639,10 @@ pull1.Activated:Connect(function()
 		lineLabel.Text = result.girl.line
 		skipLabel.Text = string.format("rank %s   |   pity %d/40   |   %d/200   |   click to skip", result.rank, result.pityAfter.A, result.pityAfter.S)
 
+			local readyNow = gui:FindFirstChild("Ready")
+			if readyNow and readyNow:IsA("GuiObject") then
+				readyNow.Visible = false
+			end
 					summary.Visible = false
 			hideReveal()
 			reveal.Visible = true
@@ -712,6 +811,10 @@ if readyFolder then
 	stroke(toast, 3, Color3.fromRGB(176, 132, 242))
 	if readyEvent then
 		readyEvent.OnClientEvent:Connect(function(dust)
+			-- Round 14: the ready toast never covers an open Deep Well screen or its reveal card.
+			if screen.Visible or reveal.Visible then
+				return
+			end
 			-- Pass 4 round 17: each ready event gets its own token, so an older fade cannot hide a newer toast.
 			readyToken += 1
 			local token = readyToken
@@ -742,7 +845,17 @@ end
 local function layoutAll()
 	layoutBanner()
 	layoutCard()
-	summaryCard.Size = UDim2.fromOffset(fit(470), 480)
+	local sh = math.min(480, math.max(300, viewportH() - 16))
+	summaryCard.Size = UDim2.fromOffset(fit(470), sh)
+	summaryTitle.Position = UDim2.fromOffset(20, 10)
+	summaryTitle.Size = UDim2.new(1, -40, 0, 32)
+	summaryTitle.TextSize = 26
+	summaryBody.Position = UDim2.fromOffset(20, 48)
+	summaryBody.Size = UDim2.new(1, -40, 0, sh - 100)
+	summaryBody.TextSize = 15
+	summaryFoot.Position = UDim2.new(0, 0, 1, -22)
+	summaryFoot.Size = UDim2.new(1, 0, 0, 16)
+	summaryFoot.TextSize = 15
 	if readyToast then
 		readyToast.Size = UDim2.fromOffset(fit(560), 56)
 	end

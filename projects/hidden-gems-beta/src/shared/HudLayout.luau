@@ -221,10 +221,12 @@ HudLayout.TagGap = 6
 HudLayout.Units = {"","K","M","B","T","Q"}
 function HudLayout.bottomBar(vp, count: number?)
 	local n = count or #HudLayout.BUTTONS
-	local gap, h = HudLayout.GAP_MIN, HudLayout.MIN_TOUCH
-	local w = math.clamp(math.floor((vp.w - 2*HudLayout.Edge - (n-1)*gap)/n),h,HudLayout.MAX_BUTTON)
+	-- Round 14: 44 px buttons with a 5 px gap, left aligned, so the row ends before the phone
+	-- JumpButton at the right edge and stays clear of the thumbstick above it.
+	local gap, h = 5, HudLayout.MIN_TOUCH
+	local w = h
 	local width = n*w+(n-1)*gap
-	local x,y = math.floor((vp.w-width)/2), vp.h-HudLayout.Edge-h
+	local x,y = HudLayout.Edge, vp.h-HudLayout.Edge-h
 	local buttons = {}
 	for i=1,n do buttons[i]=rect(x+(i-1)*(w+gap),y,w,h) end
 	return {row=rect(x,y,width,h),buttons=buttons,side=h,shortSide=h,gap=gap}
