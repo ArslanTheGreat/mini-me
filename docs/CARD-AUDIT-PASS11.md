@@ -59,3 +59,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** add a Detail mount sleeve behind the detail card and match its position and size in layoutDetail
 - **Test:** `scripts/test/test_card_pass11_round08.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
 - **Proof:** GirlCardsClient adds a Detail mount sleeve behind the detail card and lays it out with the card. TEST ONLY, 0 Studio Play frames.
+
+## Round 9 - escape closes detail first
+
+- **Fault / gap:** Escape closed the detail panel and the binder page together, so one Escape lost the whole collection view
+- **Fix:** Escape closes an open detail panel first and keeps the binder page open; a second Escape closes the page
+- **Test:** `scripts/test/test_card_pass11_round09.py` failed first, then passed; focused card suite OK (skipped=39); BETA and map copies identical.
+- **Proof:** GirlCardsClient Escape handling closes detail before page so one Escape backs out of the card detail. TEST ONLY, 0 Studio Play frames.

@@ -1172,7 +1172,9 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	if processed or UserInputService:GetFocusedTextBox() ~= nil then
 		return
 	end
-	if input.KeyCode == Enum.KeyCode.Escape and page.Visible then
+	if input.KeyCode == Enum.KeyCode.Escape and detail and detail.Visible then
+		detail.Visible = false
+	elseif input.KeyCode == Enum.KeyCode.Escape and page.Visible then
 		page.Visible = false
 		if detail then
 			detail.Visible = false
