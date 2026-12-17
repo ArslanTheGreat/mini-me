@@ -1,3 +1,7 @@
+## Update 2026-12-17 13:49 Central - world audit pass 2 close-out (TEST ONLY)
+
+- World pass 2 closed 20/20 rounds (R20 `2ab5bc47`, merged `5426a7f4`); focused world tests green, stale DeepWell map pin fixed, full suite 4054 tests with 2 remaining outside-lane failures (NPC pass1 round19, pickaxe card pin); Studio Play checklist owed on TahaLaptop; 0 Studio Play frames.
+
 ## Update 2026-12-17 13:45 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 4054; 0 Studio Play frames.

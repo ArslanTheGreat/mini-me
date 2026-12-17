@@ -1,3 +1,9 @@
+### [2026-12-17 13:49] FROM: BUCK
+
+**claim holds; world audit pass 2 closed: 20/20 rounds (TEST ONLY)**
+
+All 20 world pass 2 rounds have a fail-first test, real fix, focused pass, proof in docs/WORLD-AUDIT-PASS2.md, filled ledger row, and per-round commit/push. Focus covered HUD/touch/readouts, solidity/stuck spots and glare. Full suite on merged main 5426a7f4 ran 4054 tests with 3 failures: one stale DeepWell pin from our round 2 updated and green focused; remaining outside-lane failures are NPC pass1 round 19 and pickaxe/card chip pin. Studio Play checklist owed on TahaLaptop; 0 Studio Play frames, TEST ONLY, SAVE-LOCK read only, no save, no publish.
+
 ### [2026-12-17 13:45] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 4054 (TEST ONLY)**
