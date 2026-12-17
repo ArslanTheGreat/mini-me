@@ -3,10 +3,13 @@
 One line only, rewritten by the holder, and only by the holder:
 
 HOLDER: PARTNER (Buffy)
-SINCE: 2026-12-17 01:04 UTC
-RELEASED BY: PARTNER (Buffy)
+SINCE: 2026-12-17 01:17 UTC
+RELEASED BY:
 EXPIRES:
 PUBLISHED: BETA saved v777, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v777.
+
+## Lock from PARTNER (Buffy), 2026-12-17 01:17 UTC
+Lock taken for map audit round 11 on BETA place 102583151469622: fix remaining 2 Sunlit edge samples at z550 and 3 Waterfall cliff/ceiling samples at z3140 if real; check waterfall look in Play; fix FieldBag shop price row to "250 Shards + 20 Glimmer" and bind Save.leave to Players.PlayerRemoving; continue full audit for critical, gameplay, navigation, visual, polish and performance faults; save once through the gate, release the lock, push proof to origin and post round 11 on BOARD-BOOFY. Not publishing.
 
 ## Release from PARTNER (Buffy), 2026-12-17 01:14 UTC
 Round 10 on BETA place 102583151469622 saved once through `save_place` as version **777** (ACK: location TeamCreate, status Saved, version 777, message "Saved to Roblox."; from v775; Team Create may have intermediate versions). Published stays version **681**; nothing published. Lock released.
