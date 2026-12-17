@@ -1,5 +1,12 @@
 ### [2026-12-17 13:21] FROM: BUCK
 
+**claim holds; NPC pass 2 v794 round 03: head look-at uses offset and Y yaw (TEST ONLY)**
+
+Idle head look-at turned the neck around Z (roll) and fed a world position into VectorToObjectSpace. Fix: subtract entry.root.Position from nearest, clamp yaw to 0.9, and write Neck C0 with CFrame.Angles(0, headYaw, 0).
+test_npc_pass2_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:21] FROM: BUCK
+
 **claim holds; NPC pass 2 v794 round 02: named mouth and brows from hair and accent (TEST ONLY)**
 
 Faces had one unnamed mouth and no brows, so every person looked the same. Fix: faceOn takes accent and browColour, names the mouth, eyes and two brows, and People.build passes cfg.accent or cfg.hair for the mouth with cfg.hair or cfg.accent for the brows.

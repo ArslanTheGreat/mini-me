@@ -346,13 +346,14 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 	end
 	local wantedYaw = 0
 	if nearest and best < 12 and entry.root then
-		local localPoint = entry.root.CFrame:VectorToObjectSpace(nearest)
-		wantedYaw = math.clamp(math.atan2(-localPoint.X, -localPoint.Z), -1.05, 1.05)
+		local offset = nearest - entry.root.Position
+		local localPoint = entry.root.CFrame:VectorToObjectSpace(offset)
+		wantedYaw = math.clamp(math.atan2(-localPoint.X, -localPoint.Z), -0.9, 0.9)
 	end
 	local blend = math.clamp(dt * 5, 0, 1)
 	entry.headYaw = (entry.headYaw or 0) + (wantedYaw - (entry.headYaw or 0)) * blend
 	if rig.neck then
-		rig.neck.joint.C0 = rig.neck.base * CFrame.Angles(0, 0, entry.headYaw or 0)
+		rig.neck.joint.C0 = rig.neck.base * CFrame.Angles(0, entry.headYaw or 0, 0)
 	end
 end
 

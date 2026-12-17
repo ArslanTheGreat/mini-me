@@ -19,4 +19,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass2_round02.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - head look-at uses offset and Y yaw
+
+- **Fault / gap:** Idle head look-at turned the neck around Z (roll) and fed a world position into VectorToObjectSpace. Fix: subtract entry.root.Position from nearest, clamp yaw to 0.9, and write Neck C0 with CFrame.Angles(0, headYaw, 0).
+- **Test:** `scripts/test/test_npc_pass2_round03.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
