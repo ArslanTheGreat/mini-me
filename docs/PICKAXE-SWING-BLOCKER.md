@@ -200,3 +200,42 @@ plus the updated pickaxe tests). No Studio Play pass was run in this chat, so ro
 +2.87 ahead of hip is the clip-table row-7 target on the reference rig; on the stock R6 rig the
 fixed grip puts the pick head on a shorter reach sphere around the shoulder pivot, so the exact
 contact position still needs the real Play measurement before it can be called matched.
+
+## Pass 331: pickaxe audit pass 2, round 1 of 20 - clip 8860 pose re-check (TEST ONLY)
+
+Repo-side audit of the pass 330 clip 8860 fix (`db177a50`). No Studio Play was run in this chat,
+so every row that needs the rig stays OPEN with `TEST ONLY`.
+
+**Roasted.** `PickaxeClip.sampleR6Keys` now takes `RightShoulder` directly, so the R6 shoulder C0
+pitch is the clip's **+60** at frame 4, **-30** at frame 7 and **-30** at frame 12, and stage 1
+frame 7 carries the clip row-7 roll **-40**; the earlier Play proof read 0 / +15 / -75 / -95 / 0
+and roll 1.45 because the sampler added `RightElbow` and stage 1 had roll 0. The locked values did
+not move: `db177a50` changed only comments in `PickaxeSwing.luau` and no code in `Pickaxe.luau`;
+timing stays 20 frames at 30 fps with contact frame 7 (7/30 s), follow frame 12, hold frames
+{0, 0, 0}, one hit per click, reset 1.0 s, and the grip stays the accepted bf3381e R6 basis
+(0 degrees out, 45 degrees forward, `HGGrip` on `Right Arm`).
+
+**Fixed (test only).** `scripts/test/test_pickaxe_pose_8860.py` sampled a Python copy of the
+smoothstep and regexed only the pitch line, so a change to the Lua roll, root pitch or
+interpolation could still pass. The test now also checks the real Lua sampler body (roll line,
+root pitch line, smoothstep, `sampleStrikeR6` route), executes the real module when a `luau`
+binary is present, and adds `test_locked_grip_timing_and_hit_are_unchanged`. The docstring and
+comment that read as if the repo proved the contact pick head at +0.64 / +2.87 now say plainly
+that those are the recorded clip-table targets in `plans/CLIP-SPEC-v2.md` and
+`captures/pickaxe-clip-8860/proof.json`, not a measured R6 pose.
+
+**Checked in the repo.** The R6 shoulder pitch/roll curve matches clip 8860 rows 4, 7 and 12;
+the grip constants and the one-hit timing/hit path are unchanged from the locked values; all
+focused pickaxe tests pass. No `luau` binary is installed in this workspace, so the Luau
+execution branch of the new test skips here (the existing Luau specs skip for the same reason).
+
+**New problems.**
+1. **Open, needs Studio:** the contact pick head height above sole (+0.64 target, Play read
+   +4.98), ahead of hip (+2.87 target, Play read +1.78), seam distance (5.40 studs) and the
+   in-hand shaft grip and head-up angle at contact cannot be measured from the repo. The R6
+   route also drops the clip's elbow -45, wrist +10 and torso twist +30 (the waist becomes a
+   RootJoint pitch capped at 8), so the pitch/roll fix alone does not guarantee the clip row-7
+   pick head position. Rows 7 and 10 of `docs/R6-ACCEPTANCE.md` stay OPEN until the PC Play
+   re-capture lands.
+2. **Open, environment:** no `luau` binary in this workspace, so the real-module execution
+   check in `test_pickaxe_pose_8860.py` skips here; the source checks still run.

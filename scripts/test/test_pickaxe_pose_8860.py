@@ -1,11 +1,14 @@
 """Clip 8860 pickaxe pose: shoulder pitch +60 / -30 / -30, contact roll -40, and no overhead swing.
 
-Reads the live `Shared/PickaxeClip` keys and samples the same smoothstep the R6 route runs.
+Reads the live `Shared/PickaxeClip` keys and checks the source of the R6 sampler the swing runs;
+when a `luau` binary is present it also executes the real module and reads the sampled pose.
 The Studio Play proof on commit 321abb99 measured shoulder C0 pitch 0 / +15 / -75 / -95 / 0
 because the R6 sampler added the elbow fold to the shoulder pitch and stage 1 contact had
 roll 0. Clip 8860 and `plans/CLIP-SPEC-v2.md` section 4 want +60 windup / -30 contact / -30
-follow-through, roll -40 at contact, with the contact pose (row 7) carrying pick head +0.64
-studs above the sole and +2.87 studs ahead of the hip line.
+follow-through, roll -40 at contact. The clip-table row 7 target (pick head +0.64 studs above
+the sole and +2.87 studs ahead of the hip line) is recorded in `captures/pickaxe-clip-8860/
+proof.json` and the spec; the stock R6 reach is not computed here and still needs the real
+Studio Play re-read.
 """
 
 from __future__ import annotations
@@ -13,17 +16,30 @@ from __future__ import annotations
 import json
 import math
 import re
+import shutil
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CLIP = ROOT / "projects" / "hidden-gems-beta" / "src" / "shared" / "PickaxeClip.luau"
+SRC = ROOT / "projects" / "hidden-gems-beta" / "src" / "shared"
+CLIP = SRC / "PickaxeClip.luau"
+SWING = SRC / "PickaxeSwing.luau"
+PICKAXE = SRC / "Pickaxe.luau"
 SPEC = ROOT / "plans" / "CLIP-SPEC-v2.md"
 PROOF = ROOT / "captures" / "pickaxe-clip-8860" / "proof.json"
 
 
 def code_only(text: str) -> str:
     return "\n".join(line.split("--", 1)[0] for line in text.splitlines())
+
+
+def luau_binary() -> str | None:
+    for candidate in (ROOT / ".tools" / "luau", ROOT / ".tools" / "dl" / "luau" / "luau"):
+        if candidate.is_file():
+            return str(candidate)
+    return shutil.which("luau") or shutil.which("luau.exe")
 
 
 def stage1_keys(seed: str) -> dict[int, dict[str, float]]:
@@ -93,6 +109,12 @@ class PickaxePose8860Test(unittest.TestCase):
 
     def test_stage1_keys_are_the_clip_8860_rows_4_7_12(self) -> None:
         self.assertEqual({0, 4, 7, 12, 20}, set(self.keys))
+        for frame in (0, 20):
+            key = self.keys[frame]
+            self.assertEqual((0.0, 0.0, 0.0, 0.0),
+                             (key["RightShoulder"], key["RightShoulderRoll"],
+                              key["RightElbow"], key["Waist"]),
+                             "frame %d must stay the neutral rest key" % frame)
         for frame in (4, 7, 12):
             spec = spec_swing_row(self.spec, frame)
             key = self.keys[frame]
@@ -121,6 +143,90 @@ class PickaxePose8860Test(unittest.TestCase):
         self.assertAlmostEqual(8.0, contact["rootPitch"], places=6)
         self.assertAlmostEqual(8.0, follow["rootPitch"], places=6)
 
+        # The Python mirror above is not the code under test: the real Lua sampler body must
+        # carry the same fields, the same smoothstep and the same stage route.
+        self.assertIn("roll = k.RightShoulderRoll or 0", self.code)
+        self.assertIn("rootPitch = math.clamp(k.Waist or 0, -PickaxeClip.ROOT_CAP_DEG, PickaxeClip.ROOT_CAP_DEG)",
+                      self.code)
+        self.assertIn("k = k * k * (3 - 2 * k)", self.code)
+        self.assertIn("local row = PickaxeClip.strike(stage)", self.code)
+        self.assertIn("return sampleR6Keys(row.keys, time)", self.code)
+
+        binary = luau_binary()
+        if binary:
+            body = re.sub(r"\nreturn PickaxeClip\s*$", "", self.raw.rstrip())
+            header = (
+                "local Enum = { AnimationPriority = { Action2 = 0 } }\n"
+                "if not math.clamp then\n"
+                "\tmath.clamp = function(x, lo, hi) return math.max(lo, math.min(hi, x)) end\n"
+                "end\n"
+            )
+            spec = header + body + "\n" + r'''
+local function near(a, b)
+	return math.abs(a - b) < 1e-6
+end
+local want = {
+	{ 0, 0, 0, 0 },
+	{ 4, 60, 0, 0 },
+	{ 7, -30, -40, 8 },
+	{ 12, -30, 0, 8 },
+	{ 20, 0, 0, 0 },
+}
+for _, row in ipairs(want) do
+	local frame, pitch, roll, root = row[1], row[2], row[3], row[4]
+	local s = PickaxeClip.sampleStrikeR6(1, frame / PickaxeClip.FPS)
+	assert(near(s.frame, frame), "stage 1 frame " .. frame)
+	assert(near(s.pitch, pitch), "stage 1 pitch frame " .. frame .. " got " .. tostring(s.pitch))
+	assert(near(s.roll, roll), "stage 1 roll frame " .. frame .. " got " .. tostring(s.roll))
+	assert(near(s.rootPitch, root), "stage 1 rootPitch frame " .. frame .. " got " .. tostring(s.rootPitch))
+end
+local base = PickaxeClip.sampleR6(7 / PickaxeClip.FPS)
+assert(near(base.pitch, -30) and near(base.roll, -40), "base clip frame 7")
+for frame = 0, 20 do
+	local s = PickaxeClip.sampleStrikeR6(1, frame / PickaxeClip.FPS)
+	assert(s.pitch <= 60 + 1e-6 and s.pitch >= -30 - 1e-6, "overhead band frame " .. frame)
+end
+print("POSE8860 OK")
+'''
+            with tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / "pose.spec.luau"
+                path.write_text(spec, encoding="utf-8")
+                run = subprocess.run([binary, str(path)], cwd=folder,
+                                     capture_output=True, text=True, timeout=30)
+            out = (run.stdout + run.stderr).strip()
+            self.assertEqual(0, run.returncode, out)
+            self.assertIn("POSE8860 OK", out)
+
+    def test_locked_grip_timing_and_hit_are_unchanged(self) -> None:
+        # Timing and hit are the locked 20-frame clip: contact frame 7, follow 12, one hit per click.
+        for line in (
+            "PickaxeClip.FPS = 30",
+            "PickaxeClip.LENGTH_FRAMES = 20",
+            "PickaxeClip.CONTACT_FRAME = 7",
+            "PickaxeClip.CONTACT_TIME = 7 / 30",
+            "PickaxeClip.FOLLOW_FRAME = 12",
+            "PickaxeClip.FOLLOW_TIME = 12 / 30",
+            "PickaxeClip.PATTERN_HOLD_FRAMES = { 0, 0, 0 }",
+            "PickaxeClip.PATTERN_CONTACT_FRAMES = { 7, 7, 7 }",
+            "PickaxeClip.PATTERN_NEXT = { 2, 3, 1 }",
+            "PickaxeClip.PATTERN_RESET_SECONDS = 1.0",
+        ):
+            self.assertIn(line, self.code)
+        # Grip stays the accepted bf3381e R6 basis: 0 out, 45 forward, right arm HGGrip.
+        pickaxe = code_only(PICKAXE.read_text(encoding="utf-8"))
+        self.assertIn("Pickaxe.GRIP_LEAN_OUT_DEG = 0", pickaxe)
+        self.assertIn("Pickaxe.GRIP_LEAN_FORWARD_DEG = 45", pickaxe)
+        self.assertIn("local c0 = CFrame.new(Pickaxe.gripOffset(hand)) * r6GripBasis()", pickaxe)
+        # The hit still fires once on contact from the PreSimulation clock, and the pose reaches
+        # the shoulder C0 with the sampled pitch and roll.
+        swing = code_only(SWING.read_text(encoding="utf-8"))
+        self.assertIn("if state.fired then", swing)
+        self.assertIn("if state.elapsed >= (state.contactTime or PickaxeClip.CONTACT_TIME) and not state.fired then", swing)
+        self.assertIn("if state.elapsed >= PickaxeClip.LENGTH then", swing)
+        self.assertIn("local pose = PickaxeClip.sampleStrikeR6(state.swingStage or 1, state.elapsed)", swing)
+        self.assertIn("state.visiblePose = CFrame.Angles(math.rad(pose.pitch), 0, math.rad(pose.roll))", swing)
+        self.assertIn("live.C0 = CFrame.new(pivot) * current.visiblePose * CFrame.new(-pivot) * current.shoulderBaseC0", swing)
+
     def test_no_overhead_guard_keeps_the_chop_short_low_and_forward(self) -> None:
         # A big overhead swing would raise the shoulder past the clip's +60 chamber or drop the
         # contact/follow below the clip's -30. Every key and sampled frame stays inside that band.
@@ -132,8 +238,9 @@ class PickaxePose8860Test(unittest.TestCase):
             self.assertLessEqual(sample["pitch"], 60.0 + 1e-9, "frame %d is an overhead swing" % frame)
             self.assertGreaterEqual(sample["pitch"], -30.0 - 1e-9, "frame %d goes past the -30 chop" % frame)
 
-        # The contact row is the clip's row 7, whose pick head is +0.64 above the sole and
-        # +2.87 ahead of the hip line (the proof target and the spec table agree).
+        # The contact row is the clip's row 7. Its pick head target (+0.64 above the sole,
+        # +2.87 ahead of the hip line) is checked only as the recorded target in the spec and
+        # proof; the stock R6 pose reach needs the real Studio Play re-read.
         row7 = spec_swing_row(self.spec, 7)
         self.assertIn("+0.64", self.spec)
         self.assertIn("+2.87", self.spec)

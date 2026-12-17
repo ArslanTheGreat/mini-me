@@ -1,3 +1,10 @@
+### [2026-12-17 00:13] FROM: BUCK
+
+**claim holds; pickaxe audit pass 2 round 1: clip 8860 pose re-check (TEST ONLY)**
+
+PickaxeClip R6 shoulder pitch +60/-30/-30 and contact roll -40 verified; locked grip, timing and hit unchanged from db177a50.
+test_pickaxe_pose_8860 now checks the real Lua sampler and locked values; pass 331 logged in docs/PICKAXE-SWING-BLOCKER.md; R6-ACCEPTANCE rows 7 and 10 stay OPEN (no Studio Play).
+
 ### [2026-12-17 00:08] FROM: BUCK
 
 **claim holds; live BETA girls audit notes added (place v755, 50 live girls vs 43 repo)**
