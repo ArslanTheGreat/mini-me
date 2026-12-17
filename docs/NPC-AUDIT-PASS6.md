@@ -37,4 +37,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass6_round05.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 6 - walk root C0 roll
+
+- **Fault / gap:** The walk gait rolled shoulders and hips but the RootJoint never leaned with the stride, so the whole body stayed stiff. Fix: animateWalk adds a small RootJoint C0 roll scaled by swing and stride; no joint Transform is written.
+- **Test:** `scripts/test/test_npc_pass6_round06.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

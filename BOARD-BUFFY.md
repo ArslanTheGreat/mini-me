@@ -1,5 +1,12 @@
 ### [2026-12-17 16:43] FROM: BUCK
 
+**claim holds; NPC pass 6 v794 round 06: walk root C0 roll (TEST ONLY)**
+
+The walk gait rolled shoulders and hips but the RootJoint never leaned with the stride, so the whole body stayed stiff. Fix: animateWalk adds a small RootJoint C0 roll scaled by swing and stride; no joint Transform is written.
+test_npc_pass6_round06 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:43] FROM: BUCK
+
 **claim holds; NPC pass 6 v794 round 05: paused walker stops bob and roll (TEST ONLY)**
 
 A paused or slow walker still used the idle walk phase, so legs, shoulders and head kept swinging and bobbing while almost stationary. Fix: animateWalk derives stride from moving and applies it to leg amp, shoulder roll and neck bob.
