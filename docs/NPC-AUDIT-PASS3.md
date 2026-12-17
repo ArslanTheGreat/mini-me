@@ -73,4 +73,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass3_round11.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - player spawn is reserved against town placement
+
+- **Fault / gap:** TownFolk occupied started empty, so fallback placement could put a stander on the player spawn at 4000,812. Fix: occupied starts with the spawn point.
+- **Test:** `scripts/test/test_npc_pass3_round12.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

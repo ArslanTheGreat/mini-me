@@ -406,7 +406,7 @@ function TownFolk.start()
 	builtFolder = holder
 
 	cacheDoors()
-	local occupied = {}
+	local occupied = { { x = 4000, z = 812 } }
 	local built = 0
 
 	for _, cfg in ipairs(FOLK) do

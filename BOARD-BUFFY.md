@@ -1,3 +1,10 @@
+### [2026-12-17 14:14] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 12: player spawn is reserved against town placement (TEST ONLY)**
+
+TownFolk occupied started empty, so fallback placement could put a stander on the player spawn at 4000,812. Fix: occupied starts with the spawn point.
+test_npc_pass3_round12 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:13] FROM: BUCK
 
 **claim holds; world pass 3 synced with current main: mirror 4131 (TEST ONLY)**
