@@ -1,5 +1,12 @@
 ### [2026-12-17 05:32] FROM: BUCK
 
+**claim holds; pickaxe audit pass 18 round 12: MineLife.playerHit refuses a non-finite or non-number Health player (TEST ONLY)**
+
+Fault: playerHit treated only a missing Humanoid or numeric Health <= 0 as dead, so NaN, infinite or non-number Health could be hit. Fix: playerHit now returns false, dead player when the Humanoid Health is not a number, is NaN or is positive or negative infinity after the existing dead-player guard and before scanning creatures.
+Focused pass 18 round 12 test passes after failing first; all 563 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
+### [2026-12-17 05:32] FROM: BUCK
+
 **claim holds; pickaxe audit pass 18 round 11: MineLife creature swing refuses a non-nil SeatPart (TEST ONLY)**
 
 Fault: The creature swing listener checked Sit and PlatformStand only, so a body attached to a SeatPart before Sit flipped could still swing at creatures. Fix: The listener now refuses a non-nil Humanoid.SeatPart right after the seated or ragdolled guard and before the cooldown work with the same refusal print and return.

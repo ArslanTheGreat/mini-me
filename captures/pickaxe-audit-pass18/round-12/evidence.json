@@ -1,0 +1,39 @@
+{
+  "pass": 18,
+  "round": 12,
+  "title": "MineLife.playerHit refuses a non-finite or non-number Health player",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "playerHit treated only a missing Humanoid or numeric Health <= 0 as dead, so NaN, infinite or non-number Health could be hit.",
+  "fix": "playerHit now returns false, dead player when the Humanoid Health is not a number, is NaN or is positive or negative infinity after the existing dead-player guard and before scanning creatures.",
+  "test_file": "scripts/test/test_pickaxe_pass18_round12.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass18_round12",
+  "pickaxe_tests": 563,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 563 pickaxe/carry tests pass after the pass 18 fixes (543 before pass 18 plus 20 new round tests)",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass18/round-12/checks.log",
+    "captures/pickaxe-audit-pass18/round-12/evidence.json",
+    "captures/pickaxe-audit-pass18/round-12/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/server/MineLife.luau",
+    "projects/hidden-gems/Server/MineLife.luau",
+    "scripts/test/test_pickaxe_pass18_round12.py"
+  ]
+}

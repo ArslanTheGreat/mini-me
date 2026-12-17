@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 18 ROUND 12
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass18_round12.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass18_round12  # before fix
+F
+======================================================================
+FAIL: test_player_hit_rejects_invalid_health (scripts.test.test_pickaxe_pass18_round12.PickaxePass18Round12Test.test_player_hit_rejects_invalid_health)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/d5cc3782ab89e5006e8d663a/scripts/test/test_pickaxe_pass18_round12.py", line 20, in test_player_hit_rejects_invalid_health
+    self.assertIn(guard, fn)
+AssertionError: 'if ch and hum and (type(hum.Health) ~= "number" or hum.Health ~= hum.Health or math.abs(hum.Health) == math.huge) then' not found in 'function MineLife.playerHit(player: Player, model: Model, amount: number?)\n\t\n\tlocal ch = player and player.Character\n\tlocal hum = ch and ch:FindFirstChildOfClass("Humanoid")\n\tif ch and (not hum or (type(hum.Health) == "number" and hum.Health <= 0)) then\n\t\treturn false, "dead player"\n\tend\n\tfor i, c in ipairs(alive) do\n\t\tif c.model == model then\n\t\t\thitCreature(i, amount or 8, player, player.Name)\n\t\t\treturn true, string.format("%s hit %s", player.Name, c.kind)\n\t\tend\n\tend\n\treturn false, "not a live creature"\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass18_round12  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 18 fixes
+.......................................................s.......s...................................................................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 563 tests in 0.294s
+
+OK (skipped=33)
