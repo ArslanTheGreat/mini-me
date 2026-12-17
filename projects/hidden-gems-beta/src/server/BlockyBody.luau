@@ -45,7 +45,9 @@ local verifiedAssets = {}
 -- asset, a deleted asset or a network failure returns false, so that slot stays blank and the rig
 -- stays stock R6. Successful checks are cached; a failed check is retried on the next spawn.
 local function classicAssetOk(assetId, assetType)
-	if type(assetId) ~= "number" or assetId <= 0 then
+	if type(assetId) ~= "number" or assetId <= 0
+		or assetId ~= assetId or assetId == math.huge or assetId == -math.huge
+		or assetId ~= math.floor(assetId) then
 		return false
 	end
 	if verifiedAssets[assetId] == true then

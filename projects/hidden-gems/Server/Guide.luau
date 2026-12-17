@@ -87,9 +87,17 @@ function Guide.state(player)
 	}
 end
 
+local function pageFloor(value)
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge or n ~= math.floor(n) then
+		return nil
+	end
+	return n
+end
+
 -- one buy. The price comes from GemkinGuidebook on this side, never from the client.
 function Guide.buy(player, floor)
-	floor = tonumber(floor)
+	floor = pageFloor(floor)
 	local page = floor and Guidebook.floors[floor]
 	if not page then
 		return Guide.state(player), "There is no such page"

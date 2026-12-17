@@ -24,8 +24,12 @@ end
 
 function MiningService.cores(player)
 	local list = _G.HG_CORES[player.UserId]
+	if type(list) ~= "table" then
+		list = nil
+	end
 	if not list then
-		list = profile(player).cores or {}
+		local stored = profile(player).cores
+		list = if type(stored) == "table" then stored else {}
 		profile(player).cores = list
 		_G.HG_CORES[player.UserId] = list
 	end

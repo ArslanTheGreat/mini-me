@@ -663,6 +663,9 @@ local function swingGap(player: Player): number
 		if type(pick) ~= "number" then
 			pick = tonumber(player:GetAttribute("BETA_Pick")) or 1
 		end
+		if pick ~= pick or pick == math.huge or pick == -math.huge then
+			pick = 1
+		end
 		local pickIndex = math.clamp(math.floor(pick), 1, #gaps)
 		local fallback = tonumber(gaps[pickIndex])
 		if fallback and fallback > 0 then

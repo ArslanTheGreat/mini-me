@@ -115,17 +115,27 @@ local function triggerOf(node)
 	return nil
 end
 
+local function stageOf(trigger)
+	local raw = tonumber(trigger:GetAttribute("DamageStage"))
+	if raw == nil or raw ~= raw or raw == math.huge or raw == -math.huge then
+		return 0
+	end
+	return math.floor(raw)
+end
+
 local function watch(node)
 	local trigger = triggerOf(node)
 	if not trigger then return end
-	trigger:GetAttributeChangedSignal("DamageStage"):Connect(function()
-		local stage = tonumber(trigger:GetAttribute("DamageStage")) or 0
+	local function refresh()
+		local stage = stageOf(trigger)
 		if stage <= 0 then
 			hideAll(node)
 		else
 			apply(node, math.clamp(stage, 1, 3))
 		end
-	end)
+	end
+	trigger:GetAttributeChangedSignal("DamageStage"):Connect(refresh)
+	refresh()
 end
 
 local watched = 0
