@@ -387,6 +387,11 @@ function Paint.start()
 		print("[Paint] HG_PaintOff is set: nothing painted")
 		return
 	end
+	-- Hollow Lanterns keeps its own cave stone, glass and lantern palette in the saved place.
+	if workspace:FindFirstChild("HollowRings") then
+		print("[Paint] Hollow Lanterns map found: its cave palette is left alone")
+		return
+	end
 	stats.painted, stats.matched, stats.neon, stats.added = 0, 0, 0, 0
 	print("[Paint] pass 58: four batches")
 	runBatch(1, BATCH1)

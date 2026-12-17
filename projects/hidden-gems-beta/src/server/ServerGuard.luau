@@ -45,6 +45,15 @@ local function villageSpawn(): BasePart?
 			return spawn
 		end
 	end
+	-- Hollow Lanterns has no town props: its own SpawnLocation at the arrival is the one good spawn.
+	local info = game:GetService("ReplicatedStorage"):FindFirstChild("HG_Beta_PlaceInfo")
+	local mapKey = info and info:FindFirstChild("MapKey")
+	if mapKey and mapKey.Value == "HollowLanterns" then
+		local own = workspace:FindFirstChild("SpawnLocation")
+		if own and own:IsA("SpawnLocation") then
+			return own
+		end
+	end
 	return nil
 end
 
@@ -55,7 +64,8 @@ function Guard.fixSpawns()
 	for _, d in ipairs(workspace:GetDescendants()) do
 		if d:IsA("SpawnLocation") and d.Enabled then
 			local under = d.Position.Y < DEAD_LINE
-			local farAway = (d.Position - VILLAGE_SPAWN).Magnitude > 400
+			local ref = if good then good.Position else VILLAGE_SPAWN
+			local farAway = (d.Position - ref).Magnitude > 400
 			if under or farAway or (good and d ~= good) then
 				d.Enabled = false
 				d.Neutral = false
@@ -405,7 +415,12 @@ local function watch(player)
 				if not root or not char.Parent or (h and h.Health <= 0) then
 					return
 				end
-				if root.Position.Y < DEAD_LINE then
+				-- Hollow Lanterns caves reach y -240; only a fall below -320 is out of the world there.
+				local limit = DEAD_LINE
+				if workspace:FindFirstChild("HollowRings") then
+					limit = -320
+				end
+				if root.Position.Y < limit then
 					moveToVillage(char)
 					return
 				end

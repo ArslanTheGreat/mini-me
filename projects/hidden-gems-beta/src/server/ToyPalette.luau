@@ -78,6 +78,12 @@ local function classify(d: BasePart): string
 end
 
 local function apply()
+	-- Hollow Lanterns keeps its own cave stone, glass and lantern palette in the saved place.
+	if workspace:FindFirstChild("HollowRings") then
+		print("[ToyPalette] Hollow Lanterns map found: toy palette skipped")
+		return 0
+	end
+
 	local skip = {
 		workspace:FindFirstChild("VillageCavern"),
 		workspace:FindFirstChild("DeepWellPortal"),

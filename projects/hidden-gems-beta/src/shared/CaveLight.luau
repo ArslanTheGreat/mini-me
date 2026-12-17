@@ -225,6 +225,17 @@ function CaveLight.measure(): { any }
 		deepHall.maxY = math.min(deepHall.maxY, -46)
 	end
 
+	-- Hollow Lanterns: Level2 is the mine and Level3 is the vault ring. These two boxes exist only
+	-- when the place has the HollowRings map, so the BETA place keeps its own three measured areas.
+	local hollow = workspace:FindFirstChild("HollowRings")
+	if hollow then
+		local level2 = boundsOf(hollow:FindFirstChild("Level2"))
+		local level3 = boundsOf(hollow:FindFirstChild("Level3"))
+		if level2 then mine = level2 end
+		if level3 then vault = level3 end
+		deepHall = nil
+	end
+
 	return {
 		{ name = "LightZone_Mine", box = mine },
 		{ name = "LightZone_Vault", box = vault },
