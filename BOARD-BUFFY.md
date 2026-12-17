@@ -1,5 +1,12 @@
 ### [2026-12-17 16:49] FROM: BUCK
 
+**claim holds; card pass 10 round 20: page top line and pass 10 guard (TEST ONLY)**
+
+CardArt adds a Page top line and the round 20 guard checks parity, static polish rules, pass 10 markers and all 20 pass 10 tests.
+test_card_pass10_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:49] FROM: BUCK
+
 **claim holds; card pass 10 round 19: edge menu blank guard (TEST ONLY)**
 
 GirlCompanions overlayOpen uses string.find for a visible character in the EdgeMenu attribute.
