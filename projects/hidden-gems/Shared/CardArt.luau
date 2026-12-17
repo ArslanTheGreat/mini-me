@@ -148,6 +148,8 @@ CardArt.RANK_BADGE = { x = 72, y = 91, w = 14, h = 14 }
 CardArt.SHINE = { x = 6, y = 91, w = 84, h = 1 }
 -- pass 232: short static sheen line on the bottom right of the rarity strip
 CardArt.SHINE_TIP = { x = 70, y = 104, w = 20, h = 1 }
+-- pass 3: 1 x 4 static rank-colour notch meets the sheen at the right end of the rarity strip
+CardArt.SHINE_NOTCH = { x = 69, y = 100, w = 1, h = 4 }
 -- pass 232: 1 px bottom edge closes the rarity strip
 CardArt.RARITY_EDGE = { x = 6, y = 104, w = 84, h = 1 }
 -- the rarity band down the left, 3 x 128 at 6, 6, and the 10 x 10 shape token in the art top right
@@ -685,6 +687,10 @@ function CardArt.draw(parent, g, opts)
 		UDim2.fromOffset(CardArt.SHINE_TIP.w, CardArt.SHINE_TIP.h), rank.colour)
 	sheen.BackgroundTransparency = 0.55
 	sheen.ZIndex = 4
+	local notch = frame(root, "Rarity notch", UDim2.fromOffset(CardArt.SHINE_NOTCH.x, CardArt.SHINE_NOTCH.y),
+		UDim2.fromOffset(CardArt.SHINE_NOTCH.w, CardArt.SHINE_NOTCH.h), rank.colour)
+	notch.BackgroundTransparency = 0.55
+	notch.ZIndex = 4
 
 	-- 3. the rarity edge band: 3 x 128 at 6, 6, full inner height inside the padding
 	local band = frame(root, "Band", UDim2.fromOffset(CardArt.BAND.x, CardArt.BAND.y),
@@ -704,6 +710,15 @@ function CardArt.draw(parent, g, opts)
 	plateEdge.Thickness = 1
 	plateEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	plateEdge.Parent = tokenPlate
+	local plateRing = frame(tokenPlate, "Plate ring", UDim2.fromOffset(2, 2), UDim2.fromOffset(10, 10), INK)
+	plateRing.BackgroundTransparency = 1
+	plateRing.ZIndex = 4
+	local plateRingLine = Instance.new("UIStroke")
+	plateRingLine.Color = rank.colour
+	plateRingLine.Thickness = 1
+	plateRingLine.Transparency = 0.65
+	plateRingLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	plateRingLine.Parent = plateRing
 	token(root, rank.token, rank.colour)
 
 	-- 5. her name: BuilderSansBold at the measured size, wrapped to two lines, never cut
@@ -722,6 +737,9 @@ function CardArt.draw(parent, g, opts)
 	local wordLabel = line(root, "Rarity", CardArt.RARITY.x, CardArt.RARITY.y, CardArt.RARITY.w, CardArt.RARITY.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSans, rank.colour, word)
 	wordLabel.ZIndex = 5
+	local rankTick = frame(root, "Rank tick", UDim2.fromOffset(69, 94), UDim2.fromOffset(1, 8), FRAME_RIM)
+	rankTick.BackgroundTransparency = 0.4
+	rankTick.ZIndex = 4
 	local rankBadge = line(root, "Rank", CardArt.RANK_BADGE.x, CardArt.RANK_BADGE.y, CardArt.RANK_BADGE.w, CardArt.RANK_BADGE.h,
 		CardArt.LINE_SIZE, Enum.Font.BuilderSansBold, rank.colour, rank.rank, true)
 	rankBadge.ZIndex = 5
@@ -819,6 +837,11 @@ function CardArt.page(parent, g, opts)
 	band.ZIndex = 3
 	local titleBar = frame(page, "Page title bar", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.88, 0.13), TITLE_BAR_INK)
 	titleBar.ZIndex = 1
+	local pageTitleGrad = Instance.new("UIGradient")
+	pageTitleGrad.Name = "Page title bevel"
+	pageTitleGrad.Color = ColorSequence.new(Color3.fromRGB(58, 50, 44), Color3.fromRGB(38, 33, 29))
+	pageTitleGrad.Rotation = 90
+	pageTitleGrad.Parent = titleBar
 	local pageTitleTop = frame(page, "Page title highlight", UDim2.fromScale(0.06, 0.04), UDim2.fromScale(0.88, 0.005), TITLE_HIGHLIGHT_INK)
 	pageTitleTop.ZIndex = 2
 	local heading = text(page, "Name", { x = 0.09, y = 0.045, w = 0.82, h = 0.12 }, DISPLAY, PAGE_INK, g.name)
@@ -869,14 +892,22 @@ function CardArt.page(parent, g, opts)
 	facts.ZIndex = 5
 	local bondTrack = frame(page, "Bond track", UDim2.fromScale(0.09, 0.86), UDim2.fromScale(0.82, 0.022), RARITY_BAR_INK)
 	bondTrack.ZIndex = 2
+	local bondTrackCorner = Instance.new("UICorner")
+	bondTrackCorner.CornerRadius = UDim.new(1, 0)
+	bondTrackCorner.Parent = bondTrack
 	local bondFill = frame(bondTrack, "Bond fill", UDim2.fromScale(0, 0), UDim2.fromScale(math.clamp(rawBond, 0, 1), 1), rank.colour)
 	bondFill.ZIndex = 3
+	local bondFillCorner = Instance.new("UICorner")
+	bondFillCorner.CornerRadius = UDim.new(1, 0)
+	bondFillCorner.Parent = bondFill
 	local bondLine = text(page, "Bond line", { x = 0.09, y = 0.888, w = 0.82, h = 0.045 }, Enum.Font.BuilderSansBold, PAPER,
 		string.format("LV %d - BOND %d%%", level, bondPercent))
 	bondLine.TextXAlignment = Enum.TextXAlignment.Left
 	bondLine.ZIndex = 5
 	-- Pass 108: heritage is a plain label on the tap page only. It never shows on the card face.
 	if g.heritage and g.heritage ~= "" then
+		local heritageRule = frame(page, "Heritage rule", UDim2.fromScale(0.09, 0.934), UDim2.fromScale(0.82, 0.004), FRAME_RIM)
+		heritageRule.ZIndex = 3
 		local heritageLine = text(page, "Heritage", { x = 0.09, y = 0.94, w = 0.82, h = 0.05 }, Enum.Font.BuilderSans,
 			trimOf(g), g.heritage)
 		heritageLine.TextXAlignment = Enum.TextXAlignment.Left

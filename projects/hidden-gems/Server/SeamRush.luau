@@ -183,11 +183,11 @@ local function buildBeacon(model: Model, tierId: string): Model
 		Color3.fromRGB(255, 196, 96), Enum.Material.Neon, { Transparency = 0.15 })
 	local light = Instance.new("PointLight")
 	light.Color = Color3.fromRGB(255, 196, 96)
-	light.Range = 60
-	light.Brightness = 1.6
+	light.Range = 40
+	light.Brightness = 1.15
 	light.Parent = pillar
 	part(holder, "Rush cap", Vector3.new(11, 11, 11), CFrame.new(base + Vector3.new(0, 340, 0)),
-		Color3.fromRGB(255, 236, 190), Enum.Material.Neon)
+		Color3.fromRGB(224, 204, 164), Enum.Material.Glass)
 	local board = part(holder, "Rush sign", Vector3.new(18, 6, 0.4), CFrame.new(base + Vector3.new(0, 312, 0)),
 		Color3.fromRGB(26, 22, 18), Enum.Material.SmoothPlastic)
 	for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do

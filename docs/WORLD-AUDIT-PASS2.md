@@ -91,4 +91,53 @@ TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round11.py` failed first (2 tests, 1 failure), then passed (2 tests OK; round 2 and round 3 audit pins still pass).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - Verdant Roots pulse light capped below glare
+
+- **Fault / gap:** `client/VerdantRoots.luau` `pulse` tweened each Glow PointLight from 1.0 up to Brightness 2.2, producing a bright white-green flash on every damage tick that clashed with the dark cave aesthetic.
+- **Fix:** Lowered the pulse peak tween target to `Brightness = 1.35`, keeping the base 1.0 and the 0.12 s / 0.18 s timings. Applied identically to BETA and the map copy; no other light or root timing changed.
+- **Test:** `scripts/test/test_world_pass2_round12.py` failed first (2 tests, 1 failure), then passed (2 tests OK; existing verdant roots tests pass).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - Seam Rush beacon light and cap toned below glare
+
+- **Fault / gap:** `server/SeamRush.luau` `buildBeacon` used `light.Range = 60`, `light.Brightness = 1.6` and a near-white `Color3.fromRGB(255, 236, 190)` Neon cap, so the sky beam ended in a bright white glare slab that clashed with the dark palette.
+- **Fix:** Reduced the beacon light to `Range = 40` and `Brightness = 1.15`, and changed the Rush cap to muted `Color3.fromRGB(224, 204, 164)` Glass. The amber beam and sign stay unchanged. Applied identically to BETA and the map copy; no other light or rush logic changed.
+- **Test:** `scripts/test/test_world_pass2_round13.py` failed first (2 tests, 1 failure), then passed (2 tests OK; light mood focused suite 30 OK (skipped=28)).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - Great Tree lookout lantern light toned below glare
+
+- **Fault / gap:** `server/GreatTreeRoute.luau` gave the Lookout lantern a PointLight at `Brightness = 1.6` and `Range = 22`, so the small top-of-tree lantern washed out its brass housing and nearby steps with white glare.
+- **Fix:** Reduced the Lookout lantern PointLight to `Brightness = 1.15` and `Range = 18`, keeping the warm colour, position, brass part and climb mark unchanged. Applied identically to BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass2_round14.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - Spawn guard ray and floor plate respect solidity and water
+
+- **Fault / gap:** `server/ServerGuard.luau` spawn levelling used a RaycastParams without `RespectCanCollide` in BETA and without `IgnoreWater` in either copy, so the ray could choose non-colliding decor or a water surface as the spawn floor height. BETA's `HG_SpawnFloor` plate also lacked `CanQuery` and `CanTouch = false`, so other rays ignored the real floor and touches could reach it.
+- **Fix:** Set `params.RespectCanCollide = true` and `params.IgnoreWater = true` on the shared spawn ray params used by both `hit` and `down` rays, and set `plate.CanQuery = true` and `plate.CanTouch = false` on the BETA floor plate (the map copy already had both). Existing BETA CastShadow and map-only patches preserved.
+- **Test:** `scripts/test/test_world_pass2_round15.py` failed first (2 tests, 1 failure), then passed (2 tests OK; first-two-minutes spawn guard pin passes).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - Seam floor trim no longer collides and floor is queryable
+
+- **Fault / gap:** `server/SeamFloor.luau` in BETA made every part colliding and non-queryable, including the landing, three steps and two lips layered over the floor, so players tripped on thin decorative ledges and floor rays ignored the real slab.
+- **Fix:** Ported the shared map collider contract to BETA: `part` accepts a `collide` flag, sets `CanCollide = collide ~= false` and `CanQuery = collide ~= false`; the single Seam floor slab is colliding/queryable and the landing, three steps and two lips are non-colliding trim. The map copy already had this contract; no map geometry changed.
+- **Test:** `scripts/test/test_world_pass2_round16.py` failed first (2 tests, 2 failures), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - Seam floor uses started guard, FloorY and flush top in BETA
+
+- **Fault / gap:** BETA `server/SeamFloor.luau` lacked the map copy's floor fixes: repeated `start()` rebuilt and destroyed HG_SeamFloor, it ignored the tier FloorY attribute, its ray ignored collision and stacked a second slab even when the real floor was already there, and its slab top sat above the floor.
+- **Fix:** Ported the shared map SeamFloor logic to BETA: `floorParams` with RespectCanCollide and Exclude, `finiteNumber` FloorY attribute support, `floorTop` chosen from FloorY/existing/seam Y, early skip when the real floor is within 1 stud, top-flush geometry using floorTop, ray checks using params, and a `started` guard set only after the build/skip. The map-only `HG_Beta_PlaceInfo` guard stays map-only.
+- **Test:** `scripts/test/test_world_pass2_round17.py` failed first (2 tests, 2 failures), then passed (2 tests OK; round 16 seam floor test and map parity 11 OK (skipped=7)).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+## Round 18 - Hole grid respects collision and water and its slabs are queryable
+
+- **Fault / gap:** BETA `server/HoleGrid.luau` cast its floor scans with no RaycastParams and created slabs with `CanQuery = false`; both copies ignored water. Non-colliding set dressing blocked the scan or water stopped it, and later floor rays skipped the new slabs.
+- **Fix:** Added `floorParams()` with `RespectCanCollide = true` and `IgnoreWater = true`, shared as `GRID_RAY`, in both HoleGrid copies; both the start loop and `slabAt` ray now pass `GRID_RAY`, and BETA slabs now set `CanQuery = true` like the map copy. Map copy gained `IgnoreWater = true`; map-only started/place guards unchanged.
+- **Test:** `scripts/test/test_world_pass2_round18.py` failed first (2 tests, 1 failure and 1 error), then passed (2 tests OK; round 17 + map parity 11 OK (skipped=7)).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

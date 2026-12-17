@@ -16,6 +16,7 @@ local REGIONS = {
 local function floorParams(): RaycastParams
 	local params = RaycastParams.new()
 	params.RespectCanCollide = true
+	params.IgnoreWater = true
 	return params
 end
 
