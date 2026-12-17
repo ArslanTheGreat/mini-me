@@ -28,4 +28,11 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round3.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 4 - FallSave non-finite root guard
+
+- **Fault / gap:** FallSave.step read root.Position without checking finiteness. A NaN or infinite physics position made every comparison false and poisoned prevPos, so the ground net could not rescue the player.
+- **Fix:** Added finitePosition and skip the frame (clearing last and prevPos for that player) before the pinned position block in BETA and map FallSave.
+- **Test:** `scripts/test/test_world_pass6_round4.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

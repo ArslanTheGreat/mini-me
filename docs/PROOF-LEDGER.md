@@ -1715,4 +1715,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | npc pass 7 v794 | 20 | Fault: When the server ended a conversation by sending no lines, TalkBox.say called TalkBox.hide, which sent a closed remote back even though the server already knew. Fix: a quietClose flag suppresses that redundant closed while manual closes and other exits still notify the server. | 8423ac43 | TEST ONLY |
 | world pass 7 | 1 | BETA VillageCavern starts MoodLight after RusticLook; map boot kept | 39824807 | TEST ONLY |
 | world pass 7 | 2 | FindGround lips and seam ledge set CanTouch=false | cc79a469 | TEST ONLY |
-| world pass 7 | 3 | FloorPatch.hasGround adds collision overlap fallback excluding folder | pending | TEST ONLY |
+| world pass 7 | 3 | FloorPatch.hasGround adds collision overlap fallback excluding folder | ff4ad446 | TEST ONLY |
+| world pass 7 | 4 | FallSave skips non-finite root positions and clears last/prevPos | pending | TEST ONLY |

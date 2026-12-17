@@ -132,6 +132,13 @@ local function rescue(player, root, rec, character)
 		saves[player], player.Name, rec.spot, drop, rec.cf.Position.X, rec.cf.Position.Y, rec.cf.Position.Z))
 end
 
+local function finitePosition(v: Vector3): boolean
+	return v.X == v.X and v.Y == v.Y and v.Z == v.Z
+		and v.X ~= math.huge and v.X ~= -math.huge
+		and v.Y ~= math.huge and v.Y ~= -math.huge
+		and v.Z ~= math.huge and v.Z ~= -math.huge
+end
+
 local function step()
 	local now = os.clock()
 	-- PASS 270: THE HARNESS OWNS THE BODY. While `ReplicatedStorage.HG_Drive` is true a still is being taken and
@@ -148,6 +155,11 @@ local function step()
 		local root = ch and ch:FindFirstChild("HumanoidRootPart")
 		if root and hum and hum.Health > 0 then
 			local rec = last[player]
+			if not finitePosition(root.Position) then
+				last[player] = nil
+				prevPos[player] = nil
+				continue
+			end
 			local pos = root.Position
 			local oldPos = prevPos[player]
 			local jump = if oldPos then (pos - oldPos).Magnitude else 0

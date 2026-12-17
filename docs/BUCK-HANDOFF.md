@@ -1,3 +1,8 @@
+## Update 2026-12-17 17:20 Central (Thursday) (BUCK) - world audit pass 7 round 4 (TEST ONLY)
+
+- FallSave now guards non-finite root positions before the pinned pos/jump block and clears last/prevPos so NaN cannot disable the ground net.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 17:19 Central (Thursday) (BUCK) - world audit pass 7 round 3 (TEST ONLY)
 
 - FloorPatch.hasGround now sees collidable floors with CanQuery=false using a folder-excluded overlap fallback while keeping the pinned ray.
