@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:39 Central - world audit pass 6 round 3 (TEST ONLY)
+
+- Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:39 Central - world audit pass 6 round 2 (TEST ONLY)
 
 - Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA.

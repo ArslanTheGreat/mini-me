@@ -23,4 +23,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`7128eefd`, 
 - **Test:** `scripts/test/test_world_pass6_round2.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - RusticLook copy realigned
+
+- **Fault / gap:** RusticLook map copy used the brighter air palette instead of BETA dim haze and failed copy match tests.
+- **Fix:** Synced the map RusticLook copy from BETA with dim warm air colour 150,142,130 density 0.26 haze 2.6.
+- **Test:** `scripts/test/test_world_pass6_round3.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
