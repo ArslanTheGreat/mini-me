@@ -1118,7 +1118,7 @@
     }
   ],
   "checks": [
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4633 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 4639 Python tests mirrored.",
     "Pickaxe audit pass 19 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 743 tests OK (skipped=223); full suite Ran 4577 tests, OK (skipped=1871); proof_ledger check, queue_check and maintain check pass with mirror 4577; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 10 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass10_roundN tests failed first then passed; focused card suite OK (skipped=31); full discovery count 4576; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish; test_map_pass3_round5 fixed outside lane and passes.",
     "Card look pass 2 repo checks (TEST ONLY, 0 Studio Play frames): test_card_look_pass2.py 12 OK; test_card*.py 315 OK (skipped=34); test_ui_contract.py 2 OK; BETA/map CardArt, GirlCardsClient and GirlCompanions byte-identical; proof_ledger.py --check and queue_check clean; maintain mirror synced to the full-suite count.",
@@ -1356,7 +1356,6 @@
     "Focused test_world_pass7_round1 passed; R1-R10 tests fail-first checked.",
     "NPC pass 7 v794 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_npc_pass7_roundN tests failed first then passed; pass 1-7 NPC regression 140 OK; proof_ledger.py --check clean; People/TownFolk/NpcTalk/TalkBox BETA-map copies byte-identical; maintain mirror clean; full-suite verdict in docs/NPC-AUDIT-PASS7.md; 0 NPC failures, out-of-lane movement pass 24 and world pass 7 failures left untouched; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "Focused test_world_pass7_round2 passed; R11-R15 fail-first checked.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4638 Python tests mirrored.",
     "Focused test_world_pass7_round3 and active FloorPatch pins passed; R16-R20 fail-first checked."
   ],
   "not_proven": [
@@ -3330,8 +3329,8 @@
     "Studio Play on TahaLaptop still owed for walking over the find steps and seam ledge; no Play frames in this pass.",
     "Studio Play on TahaLaptop still owed for the vault walk route and stray spawn pad; no Play frames in this pass."
   ],
-  "source_hash": "11cdc36029c34eadc35bd8ba179a5300d71fa0e450f915131c79f75480d9baf9",
-  "content_hash": "",
+  "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
+  "content_hash": "3d77c118ec6db8374824a580864f7bb73683ac297f7ea8c319c9858ddfcaf739",
   "notes": [
     "Discord progress post failed with HTTP 401 Unauthorized on pass 163 (invalid bot token). Not retried; the feed entry exists in progress.json and waits for a valid token."
   ],
