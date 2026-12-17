@@ -97,4 +97,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass7_round15.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 16 - NpcTalk short lines clean trailing punctuation
+
+- **Fault / gap:** NpcTalk clipLine cleaned trailing punctuation only for lines longer than MAX_LINE, so a short custom line ending in a comma stayed that way on the talk box. Fix: clean short lines too, adding a full stop when punctuation was removed.
+- **Test:** `scripts/test/test_npc_pass7_round16.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -1,5 +1,12 @@
 ### [2026-12-17 17:12] FROM: BUCK
 
+**claim holds; NPC pass 7 v794 round 16: NpcTalk short lines clean trailing punctuation (TEST ONLY)**
+
+NpcTalk clipLine cleaned trailing punctuation only for lines longer than MAX_LINE, so a short custom line ending in a comma stayed that way on the talk box. Fix: clean short lines too, adding a full stop when punctuation was removed.
+test_npc_pass7_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:12] FROM: BUCK
+
 **claim holds; NPC pass 7 v794 round 15: TalkBox short lines clean trailing punctuation (TEST ONLY)**
 
 TalkBox short() only cleaned trailing comma, semicolon and colon when a long line was clipped, so a short line ending in a comma was shown with the comma. Fix: clean trailing punctuation on every line and add a full stop when punctuation was removed.
