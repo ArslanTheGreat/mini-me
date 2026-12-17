@@ -58,3 +58,9 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_feel_pass2_round09.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+## Round 10 — slash per-stage shape and tilt
+- Fault: all three swings drew the same slash span, radius, length and thickness, so the three-swing rhythm did not read in the arc.
+- Fix: slash reads Juice.stageFeel(stage), scales the span, radius, length and thickness per stage, adds the stage extraTilt to the pinned -25/+25 tilt, and sizes each arc part from the stage values.
+- Focused test: `scripts/test/test_pickaxe_feel_pass2_round10.py` failed first on old source, then passed after the fix.
+- Proof: TEST ONLY (0 Studio Play frames).
+

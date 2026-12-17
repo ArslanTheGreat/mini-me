@@ -426,13 +426,20 @@ local function slash(at: Vector3, colour: Color3)
 		end
 		stage = math.clamp(math.floor(stage), 1, 3)
 	end
+	local feel = Juice.stageFeel(stage)
+	span = span * feel.spanScale
 	local tiltDeg = if stage == 2 then -25 elseif stage == 3 then 25 else 0
+	tiltDeg = tiltDeg + feel.extraTilt
+	local radius = CONFIG.slashRadius * feel.radiusScale
+	local length = CONFIG.slashLength * feel.lengthScale
+	local thickness = CONFIG.slashThickness * feel.thicknessScale
 	local basis = CFrame.lookAt(center, center + look) * CFrame.Angles(0, 0, math.rad(tiltDeg))
 	for i, arc in ipairs(slot.parts) do
 		local t = if count > 1 then (i - 1) / (count - 1) else 0.5
 		local theta = -span / 2 + span * t
 		local radial = Vector3.new(math.sin(theta), math.cos(theta), 0)
-		arc.CFrame = basis * CFrame.new(radial.X * CONFIG.slashRadius, radial.Y * CONFIG.slashRadius, -0.08) * CFrame.Angles(0, 0, -theta)
+		arc.Size = Vector3.new(length, thickness, CONFIG.slashDepth)
+		arc.CFrame = basis * CFrame.new(radial.X * radius, radial.Y * radius, -0.08) * CFrame.Angles(0, 0, -theta)
 		arc.Color = safeColour
 		arc.Transparency = 0.08
 		local tween = TweenService:Create(arc, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {

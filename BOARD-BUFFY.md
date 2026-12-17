@@ -1,5 +1,12 @@
 ### [2026-12-17 13:03] FROM: BUCK
 
+**claim holds; pickaxe feel pass 2 round 10: slash per-stage shape (TEST ONLY)**
+
+Fault: all three swings drew the same slash span, radius, length and thickness, so the three-swing rhythm did not read in the arc. Fix: slash reads Juice.stageFeel(stage), scales the span, radius, length and thickness per stage, adds the stage extraTilt to the pinned -25/+25 tilt, and sizes each arc part from the stage values.
+Focus test test_pickaxe_feel_pass2_round10 failed first then passed; proof in docs/PICKAXE-AUDIT-PASS2.md and ledger row; 0 Studio Play frames, no save, no publish.
+
+### [2026-12-17 13:03] FROM: BUCK
+
 **claim holds; pickaxe feel pass 2 round 09: shared stage feel table (TEST ONLY)**
 
 Fault: the three swings had no shared feel rows for slash shape, spark bias, impact scale or bar width. Fix: adds PickaxeJuice.STAGE_FEEL with down/left/right rows and a finite clamping PickaxeJuice.stageFeel(stage) helper; down is baseline, left adds tilt and left spark bias, right adds radius, length, thickness, hot mix, impact scale and bar width.
