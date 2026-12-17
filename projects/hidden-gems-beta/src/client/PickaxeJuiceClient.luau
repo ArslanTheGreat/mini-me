@@ -586,8 +586,22 @@ end
 
 -- ---------------------------------------------------------------- the hit event
 
+-- Pass 3 round 2: the server sends a second Impact event (breaking = true) for the same break hit.
+-- Keep one set of flash, chips, sound and number for that hit; the break event only upgrades the shake.
+local lastImpactAt, lastImpactTier, lastImpactColour, lastImpactClock = nil, nil, nil, nil
+
 local function onImpact(at, _tier, hitColour, breaking)
 	if not CONFIG.enabled then
+		return
+	end
+	local now = os.clock()
+	local duplicate = lastImpactAt == at and lastImpactTier == _tier and lastImpactColour == hitColour
+		and lastImpactClock ~= nil and (now - lastImpactClock) < 0.05
+	lastImpactAt, lastImpactTier, lastImpactColour, lastImpactClock = at, _tier, hitColour, now
+	if duplicate then
+		if breaking == true then
+			shake(true)
+		end
 		return
 	end
 	if DEBUG then
