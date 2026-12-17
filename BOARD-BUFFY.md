@@ -1,3 +1,10 @@
+### [2026-12-17 17:11] FROM: BUCK
+
+**claim holds; NPC pass 7 v794 round 05: paused walker turns to nearby player (TEST ONLY)**
+
+A walker paused for a nearby player stopped walking but kept facing along the path, so the player stood beside its back. Fix: call turnBody in the paused branch so the walker turns toward the nearby player.
+test_npc_pass7_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 17:09] FROM: BUCK
 
 **claim holds; NPC pass 7 v794 round 04: attentive stander breathing calms (TEST ONLY)**

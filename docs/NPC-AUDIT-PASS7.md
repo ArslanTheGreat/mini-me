@@ -31,4 +31,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass7_round04.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - paused walker turns to nearby player
+
+- **Fault / gap:** A walker paused for a nearby player stopped walking but kept facing along the path, so the player stood beside its back. Fix: call turnBody in the paused branch so the walker turns toward the nearby player.
+- **Test:** `scripts/test/test_npc_pass7_round05.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

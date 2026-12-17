@@ -678,6 +678,7 @@ RunService.Heartbeat:Connect(function(dt)
 				entry.pause = entry.pause - dt
 				entry.humanoid:MoveTo(root.Position)
 				animateWalk(entry, dt, false)
+				turnBody(entry, dt, nearest, best)
 			else
 			if entry.paused then
 				entry.paused = false
