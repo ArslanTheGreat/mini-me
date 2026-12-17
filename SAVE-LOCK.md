@@ -2,8 +2,8 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: none
-SINCE: 2026-12-17 00:37 UTC
+HOLDER: PARTNER (Buffy)
+SINCE: 2026-12-17 00:39 UTC
 RELEASED BY: PARTNER (Buffy)
 EXPIRES:
 PUBLISHED: BETA saved v718, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v718.
@@ -169,3 +169,6 @@ Saved edits in v770:
 - Real Play walks: spawn (4001.19,5.06,811.72) -> mine mouth (4359.97,3.10,880.16), Landing Slate top 0.10, Pathfinding Success 80 waypoints, moved 460, Running. From mouth landing (reset after Pathfinder misrouted up town roofs) walked x4360 z884->1120: Timber Floor Slate top -34.00 at z945.1 (4360,-31.0,945.1), dark floor top -76.00 at z1029.3, vault floor Slate top -118.00 final (4359.47,-115.00,1117.63), Running, moved 320, 1 jump; target z1120 timed out but deep vault floor reached. Deep SunlitQuarter floor (4202,505) solid LedgeFloor Slate top -120.00; not walked in this pass.
 Open: 16 deep Lamplit glass + 3 Lamp foot + Lampwright sign still dark beyond 30 studs in the pre-fix probe; Lamplit glass windows unlit; hidden west wall pack stones/props; earlier round 6 items (Clutter climb, Gloaming camp floats, RusticFinish stalls, Sleeper, DeepField ShaftLight, 9 unanchored lights) remain.
 Round 7 DONE; round 8 not started. Proof at captures/map-audit-r6-close/round-07/. Round 6 acceptance close proof reconstructed from origin evidence at captures/r6-accept/final/ (no PC-chat frames). RusticShapes repo sha256 b54cd957120f854018f7196fc2627f0c3e7886eeac53bd63850bc6b8bdbc4741 bytes 16151 match True.
+
+## Lock from PARTNER (Buffy), 2026-12-17 00:39 UTC
+Lock taken for map audit round 8 on BETA place 102583151469622: fix the open round 7 and round 6 items where safe - 16 deep Lamplit glass windows unlit, 3 Lamp foot and Lampwright sign dark beyond 30 studs, hidden west-wall VaultDress stones with no floor, HG_Clutter climb clusters floating 23.5-39.0 studs, Gloaming camp CampTable/DeepBrazier/Pot gaps and DeepFlame overbright, HG_VaultDress Ore sack gaps, HG_Town_Dressing market cluster floating above Tread, RusticFinish stall goods overhang, HG_Gloaming_Reach.Sleeper leftover at (0,-1000000,0), Sunlit area light count, HG_DeepCavern.ShaftLight overbright, 9 unanchored reward/cart lights; continue audit for critical, gameplay, visual and performance faults; save once through the gate, release the lock, push proof and post round 8 on BOARD-BOOFY. Not publishing.
