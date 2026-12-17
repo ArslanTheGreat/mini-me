@@ -40,7 +40,7 @@ class MapPass3Round11(unittest.TestCase):
         impact = self.client[self.client.index("local function onImpact"):self.client.index("local function bindTool")]
         for phrase in (
             'local hits = seam and seam:GetAttribute("MineStr")',
-            'local points = Juice.hitPoints(player:GetAttribute("BETA_Pick"), hits)',
+            'local points = Juice.hitPoints(pickNow(), hits)',
             'local dealt = seam and seam:GetAttribute("LastHitPoints")',
             'if type(dealt) == "number" and dealt > 0 then',
             "points = math.clamp(math.floor(dealt), 1, 2)",

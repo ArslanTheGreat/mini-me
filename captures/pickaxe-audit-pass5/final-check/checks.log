@@ -1,0 +1,39 @@
+PICKAXE PASS 5 FINAL CHECK
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+
+$ python3 -m unittest discover -s scripts/test -p test_pickaxe_pass5_round*.py
+....................
+----------------------------------------------------------------------
+Ran 20 tests in 0.005s
+
+OK
+EXIT=0
+
+$ python3 scripts/proof_ledger.py --check
+PLAY FRAME: 0 rows; PC ONLY: 4 rows; TEST ONLY: 313 rows
+EXIT=0
+
+$ python3 scripts/queue_check.py
+queues: 4, all with DONE, NOW and NEXT, none idle
+QUEUE OK
+EXIT=0
+
+$ python3 scripts/day_page.py --check
+DAY PAGE OK - every place row matches its newest SAVE ACK
+EXIT=0
+
+$ python3 tools/truth_check.py
+truth: 13 names on the place side, 146 scripts in the repo
+drift: 0 name(s) the place has that the repo does not
+place-only, recorded: 7
+missing: 0 script(s) the repo has that the place list does not
+TRUTH OK
+EXIT=0
+
+$ git diff --check
+EXIT=0
+$ python3 -m unittest discover -s scripts/test
+Ran 2435 tests in 144.463s
+FAILED (failures=23, skipped=5)
+EXIT=1
+NOTE: none of the 23 failures is a pass 5 test; they are outside pass 5 (map pass 4-9, deploy, place contract, project tree, save safety, named-red test_every_push_posts and test_standing_rules board-silent).
