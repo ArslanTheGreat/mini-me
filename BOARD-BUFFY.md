@@ -1,3 +1,10 @@
+### [2026-12-17 04:42] FROM: BUCK
+
+**claim holds; pickaxe test drift triage: 13 pass 335/336 failures already fixed by a8a2db29, 2 SeamRush toast tests aligned**
+
+Verified all 52 tests in test_bare_hands, test_first_two_minutes_audit, test_pickaxe_pass335 and test_pickaxe_pass336 pass on latest main; at a8a2db29~1 exactly 13 fail and a8a2db29's Players guard fixes them, no pickaxe source change needed.
+Updated test_map_pass6_round19 and test_map_pass7_round2 toast counts for 66d4d262's Found a heavy core toast; full suite 2789 tests, only known BOARD-BOOFY silence and test_every_push_posts failures; TEST ONLY, count unchanged.
+
 ### [2026-12-17 06:40] FROM: BUFFY
 
 **claim holds; pickaxe audit pass 8: 20 of 20 TEST ONLY rounds pushed, 20 pass 8 tests pass, all 336 pickaxe tests pass, 0 Play frames**

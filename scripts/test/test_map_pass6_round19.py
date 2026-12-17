@@ -49,7 +49,9 @@ SeamRush.paid(p, newSeam("vault"))
 hum.Died:Fire()
 want(MINING_ADDS == 1, "CoreReward calls MiningService.addCores once, got " .. tostring(MINING_ADDS))
 want(#PROFILES[801].cores == 1, "one core banked through MiningService, got " .. tostring(#PROFILES[801].cores))
-want(TOASTS == 1, "bank toast shown once, got " .. tostring(TOASTS))
+-- 66d4d262 (map pass 12 repo-side round 7) added a "Found a heavy core" toast when the rush
+-- pays; TOASTS counts that toast plus the bank toast.
+want(TOASTS == 2, "found and bank toast shown once each, got " .. tostring(TOASTS))
 local p2 = newPlayer("FullBag", 802)
 PROFILES[802] = { cores = {} }
 local ch2, root2, hum2 = newCharacter("Old2")
@@ -59,7 +61,7 @@ SeamRush.paid(p2, newSeam("dark"))
 hum2.Died:Fire()
 want(MINING_ADDS == 2, "full bag still asks MiningService.addCores, got " .. tostring(MINING_ADDS))
 want(#PROFILES[802].cores == 0, "full bag refuses the heavy core, got " .. tostring(#PROFILES[802].cores))
-want(TOASTS == 2, "bag full toast shown, got " .. tostring(TOASTS))
+want(TOASTS == 4, "found toast plus bag-full toast for each rush, got " .. tostring(TOASTS))
 print("PASS6 R19 SERVICE OK")
 """
 

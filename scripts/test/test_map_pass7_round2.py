@@ -27,7 +27,9 @@ want(#PROFILES[301].cores == 24, "full bag keeps 24 cores, got " .. tostring(#PR
 want(p:GetAttribute("Rush_Carry") == true, "full bag keeps the carry state for retry")
 want(hum.WalkSpeed == 14.4, "full bag keeps the carry speed for retry, got " .. tostring(hum.WalkSpeed))
 want(#DROPS == 0, "no bank charm dropped while the core is unbanked")
-want(TOASTS == 1, "one bag-full toast, got " .. tostring(TOASTS))
+-- 66d4d262 (map pass 12 repo-side round 7) added a "Found a heavy core" toast when the rush
+-- pays; TOASTS counts that toast plus the bag-full toast.
+want(TOASTS == 2, "found toast plus one bag-full toast, got " .. tostring(TOASTS))
 -- Free one slot and bank the kept core on the next death.
 table.remove(PROFILES[301].cores)
 hum.Died:Fire()
@@ -35,7 +37,7 @@ want(#PROFILES[301].cores == 24, "freed slot banks the kept core to 24, got " ..
 want(p:GetAttribute("Rush_Carry") == false, "carry state clears after the retry bank")
 want(hum.WalkSpeed == 18, "speed restores after the retry bank, got " .. tostring(hum.WalkSpeed))
 want(#DROPS == 1 and DROPS[1] == "vault", "one bank charm after the retry")
-want(TOASTS == 2, "bank toast follows the bag-full toast, got " .. tostring(TOASTS))
+want(TOASTS == 3, "bank toast follows the found and bag-full toasts, got " .. tostring(TOASTS))
 print("PASS7 R2 FULL OK")
 """
 
