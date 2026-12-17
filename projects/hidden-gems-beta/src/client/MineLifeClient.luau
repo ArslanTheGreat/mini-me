@@ -548,6 +548,10 @@ local function popFlash(at, rank)
 	if typeof(at) ~= "Vector3" then
 		return
 	end
+	-- Pass 6 round 6: a malformed CorePop rank is ignored before the flash reads its colour.
+	if typeof(rank) ~= "Color3" then
+		return
+	end
 	local made = ensureCorePool()
 	nextCore = nextCore % #made.slots + 1
 	local slot = made.slots[nextCore]

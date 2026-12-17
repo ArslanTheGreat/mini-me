@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 6 ROUND 06
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass6_round06.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round06  # before fix
+F
+======================================================================
+FAIL: test_pop_flash_guards_rank (scripts.test.test_pickaxe_pass6_round06.PickaxePass6Round06Test.test_pop_flash_guards_rank)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass6_round06.py", line 18, in test_pop_flash_guards_rank
+    self.assertIn('if typeof(rank) ~= "Color3" then', pop)
+AssertionError: 'if typeof(rank) ~= "Color3" then' not found in 'local function popFlash(at, rank)\n\t\n\tif typeof(at) ~= "Vector3" then\n\t\treturn\n\tend\n\tlocal made = ensureCorePool()\n\tnextCore = nextCore % #made.slots + 1\n\tlocal slot = made.slots[nextCore]\n\tlocal flash = slot.part\n\tslot.token += 1\n\tlocal token = slot.token\n\tif slot.tween then\n\t\tslot.tween:Cancel()\n\t\tslot.tween = nil\n\tend\n\tflash.Size = Vector3.new(2, 2, 2)\n\tflash.CFrame = CFrame.new(at)\n\tflash.Color = rank\n\tflash.Transparency = 0.2\n\tslot.tween = TweenService:Create(flash, TweenInfo.new(0.5), { Transparency = 1, Size = Vector3.new(7, 7, 7) })\n\tslot.tween:Play()\n\ttask.delay(0.6, function()\n\t\tif slot.token == token then\n\t\t\tflash.Transparency = 1\n\t\t\tflash.CFrame = CORE_PARK\n\t\tend\n\tend)\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass6_round06  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0
