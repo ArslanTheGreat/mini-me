@@ -245,6 +245,11 @@ function PickaxeCarry.attach(tool, character)
 	if tool.Parent ~= character then
 		return nil
 	end
+	-- Pass 12 round 4: attach needs a real BasePart Handle before it binds the carry step.
+	local handle = tool:FindFirstChild("Handle")
+	if not handle or not handle:IsA("BasePart") then
+		return nil
+	end
 	local attr = tool:GetAttribute("GripC0")
 	local rest = if typeof(attr) == "CFrame" then attr else nil
 	if state and state.tool == tool and state.character == character then

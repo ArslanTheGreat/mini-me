@@ -1,5 +1,12 @@
 ### [2026-12-17 01:26] FROM: BUCK
 
+**claim holds; pickaxe audit pass 12 round 04: PickaxeCarry.attach rejects a pickaxe with a non-BasePart Handle (TEST ONLY)**
+
+attach bound state and the render step even when the pickaxe Handle child was not a BasePart, leaving a live state that could never resolve a joint.
+attach now checks the Handle child is a BasePart before it stores state or binds the render step. Focused pass 12 round 04 test passes; all 427 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 01:26] FROM: BUCK
+
 **claim holds; pickaxe audit pass 12 round 03: PickaxeCarry.targetFor requires a BasePart Handle (TEST ONLY)**
 
 targetFor accepted any child named Handle, so a folder or mesh object with that name returned carry 1 even though there was no part to carry.

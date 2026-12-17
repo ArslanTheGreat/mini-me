@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 12 ROUND 04
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass12_round04.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass12_round04  # before fix
+F
+======================================================================
+FAIL: test_attach_rejects_non_basepart_handle (scripts.test.test_pickaxe_pass12_round04.PickaxePass12Round04Test.test_attach_rejects_non_basepart_handle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass12_round04.py", line 17, in test_attach_rejects_non_basepart_handle
+    self.assertIn('local handle = tool:FindFirstChild("Handle")', fn)
+AssertionError: 'local handle = tool:FindFirstChild("Handle")' not found in 'function PickaxeCarry.attach(tool, character)\n\tif not tool or not character then\n\t\treturn nil\n\tend\n\tif not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then\n\t\treturn nil\n\tend\n\tif tool.Parent ~= character then\n\t\treturn nil\n\tend\n\tlocal attr = tool:GetAttribute("GripC0")\n\tlocal rest = if typeof(attr) == "CFrame" then attr else nil\n\tif state and state.tool == tool and state.character == character then\n\t\tif rest then\n\t\t\tstate.restC0 = rest\n\t\tend\n\t\treturn state\n\tend\n\tif state then\n\t\trestore(state)\n\t\tclearAttributes(state.character, state.tool)\n\tend\n\tstate = {\n\t\ttool = tool,\n\t\tcharacter = character,\n\t\tweight = 0,\n\t\ttarget = 1,\n\t\tcarrying = false,\n\t\trestC0 = rest,\n\t\tarm = nil,\n\t\ttorso = nil,\n\t\thandle = nil,\n\t\tjoint = nil,\n\t}\n\tensureBound()\n\treturn state\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass12_round04  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p12_pickaxe.py 4  # after fix
+----------------------------------------------------------------------
+Ran 427 tests in 0.329s
+
+OK
