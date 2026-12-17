@@ -1,5 +1,12 @@
 ### [2026-12-17 23:26] FROM: BUCK
 
+**claim holds; pickaxe audit pass 20 round 9: PickaxeJuice windowFrames rejects a non-finite FOLLOW_FRAME (TEST ONLY)**
+
+PickaxeJuice.windowFrames now reads FOLLOW_FRAME as a finite non-negative frame and falls back to the contact plus follow count, then 12.
+Round 09 test fails first then passes; all TEST ONLY, 0 Play frames.
+
+### [2026-12-17 23:26] FROM: BUCK
+
 **claim holds; pickaxe audit pass 20 round 8: MineLife replaces a non-Folder remotes child (TEST ONLY)**
 
 MineLife.startRemotes now destroys a same-named non-Folder MineLifeRemotes child before building the remotes folder.
