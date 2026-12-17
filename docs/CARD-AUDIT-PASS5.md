@@ -117,4 +117,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass5_round15.py` failed first, then passed; pass 1 round 15 and pass 3 round 7 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 16 - collection scroll height floor
+
+- **Fault / gap:** the collection scroll size used a fixed bottom inset from full height, so on a short phone the scroll could shrink to almost nothing; a NaN screen width could also pass into filter math.
+- **Fix:** guard NaN `screenW` back to 320; read `screenH` from page size or camera viewport (fallback 480, NaN guard), compute `scrollH = math.max(80, screenH - scrollY - 60)`, and set `scroll.Size` from `scrollH`. Filter grid, widths, rows and `scrollY` stay.
+- **Test:** `scripts/test/test_card_pass5_round16.py` failed first, then passed; pass 3 round 20 and pass 4 round 8 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

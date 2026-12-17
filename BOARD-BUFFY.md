@@ -1,5 +1,12 @@
 ### [2026-12-17 14:28] FROM: BUCK
 
+**claim holds; card pass 5 round 16: collection scroll height floor (TEST ONLY)**
+
+GirlCardsClient keeps a minimum collection scroll height on short phones and guards NaN screen width.
+test_card_pass5_round16 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:28] FROM: BUCK
+
 **claim holds; card pass 5 round 15: party edge height fit (TEST ONLY)**
 
 GirlCardsClient trims party edge slots to the viewport height so the lowest slot stays on a short phone.
