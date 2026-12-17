@@ -1,5 +1,11 @@
 ### [2026-12-17 15:22] FROM: BUCK
 
+**claim holds; world pass 5 round 8: seam face/shard/crack non-query (TEST ONLY)**
+
+Set CanQuery = false and CanTouch = false on BETA seam Cut face, shard parts and crack strips to match the map.
+
+### [2026-12-17 15:22] FROM: BUCK
+
 **claim holds; world pass 5 round 7: brazier bowl and fire muted (TEST ONLY)**
 
 Matched BETA arena brazier to the map: Glass bowl colour 190,100,55 and fire colour 190,105,60, fire Brightness stays 0.9.

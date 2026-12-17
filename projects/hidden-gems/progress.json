@@ -8,7 +8,7 @@
   "features": [
     {
       "title": "World audit pass 5: 20 fresh walk-around rounds for HUD, lights, clipping and travel prompts (TEST ONLY)",
-      "detail": "Master's 2026-12-17 world pass 5 order after pass 4 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: Fault: RusticLook big lantern post used Brightness 1.25. Fix: both copies set light.Brightness = big and 1.15 or 1.15. R2: Fault: ToolInput lantern light ran Brightness 1.4. Fix: both copies use 1.15 for the light and refresh guard. R3: Fault: BETA mouth lamp was Neon and warm bright. Fix: BETA matches map Glass 185,146,96 part and light. R4: Fault: BETA shaft lanterns were Neon with 1.15 glow. Fix: BETA matches map Glass colour and 0.9 glow. R5: Fault: BETA beacon cap was Neon 0.45. Fix: BETA matches map Glass cap Transparency 0.70. R6: Fault: BETA quest board colours were too bright. Fix: BETA matches map muted marker and post colours. R7: Fault: BETA brazier bowl was Neon bright. Fix: BETA matches map muted Glass bowl and fire colour."
+      "detail": "Master's 2026-12-17 world pass 5 order after pass 4 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: Fault: RusticLook big lantern post used Brightness 1.25. Fix: both copies set light.Brightness = big and 1.15 or 1.15. R2: Fault: ToolInput lantern light ran Brightness 1.4. Fix: both copies use 1.15 for the light and refresh guard. R3: Fault: BETA mouth lamp was Neon and warm bright. Fix: BETA matches map Glass 185,146,96 part and light. R4: Fault: BETA shaft lanterns were Neon with 1.15 glow. Fix: BETA matches map Glass colour and 0.9 glow. R5: Fault: BETA beacon cap was Neon 0.45. Fix: BETA matches map Glass cap Transparency 0.70. R6: Fault: BETA quest board colours were too bright. Fix: BETA matches map muted marker and post colours. R7: Fault: BETA brazier bowl was Neon bright. Fix: BETA matches map muted Glass bowl and fire colour. R8: Fault: BETA seam face/shards/cracks answered queries and touches. Fix: all three get CanQuery and CanTouch false like map."
     },
     {
       "title": "Card pass 8: 20 fresh rounds for billboard distance depth, plate highlights, very short phones and safe names (TEST ONLY)",
@@ -1261,7 +1261,8 @@
     "pass5 round 4 focused test test_world_pass5_round4.py OK; BETA and map shaft lanterns Glass with glow 0.9",
     "pass5 round 5 test OK; BETA and map beacon cap Glass 0.70",
     "pass5 round 6 test OK; BETA and map quest marker 160,152,136 and post 180,140,84",
-    "pass5 round 7 test OK; BETA and map brazier bowl Glass 190,100,55 fire 190,105,60"
+    "pass5 round 7 test OK; BETA and map brazier bowl Glass 190,100,55 fire 190,105,60",
+    "pass5 round 8 test OK; BETA and map seam face/shard/crack CanQuery and CanTouch false"
   ],
   "not_proven": [
     "Pickaxe feel pass 6 Studio Play checklist is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every pass 6 round is TEST ONLY, no save and no publish.",
@@ -3186,7 +3187,8 @@
     "Studio Play shaft-lantern glare check owed on TahaLaptop; 0 Play frames",
     "Studio Play beacon glare check owed on TahaLaptop; 0 Play frames",
     "Studio Play quest board check owed on TahaLaptop; 0 Play frames",
-    "Studio Play brazier check owed on TahaLaptop; 0 Play frames"
+    "Studio Play brazier check owed on TahaLaptop; 0 Play frames",
+    "Studio Play seam interaction check owed on TahaLaptop; 0 Play frames"
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
   "content_hash": "156bbf5bdb90ede0e9984f2f8e607d37f3d308d358e5b394f8d2e4a2739745f1",
@@ -3342,6 +3344,7 @@
     "VillageCavern shaft lanterns muted and lowered to 0.9",
     "Beacon caps muted Glass 0.70 in BETA",
     "Quest marker and post toned down in BETA",
-    "Arena brazier glare removed in BETA"
+    "Arena brazier glare removed in BETA",
+    "Seam face, shards and cracks no longer catch queries or touches in BETA"
   ]
 }

@@ -451,6 +451,8 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame, poc
 	local pale = tier.seamColor:Lerp(Color3.fromRGB(255, 255, 255), 0.45)
 	local face = part(model, "Cut face", Vector3.new(4.6, 4.2, 0.7), cf * CFrame.new(0, 1.5, 1.05), pale, Enum.Material.Slate)
 	face.CanCollide = false
+	face.CanQuery = false
+	face.CanTouch = false
 
 	for k = 1, 6 do
 		local shard = Instance.new(if k % 2 == 0 then "WedgePart" else "Part")
@@ -461,6 +463,8 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame, poc
 			shardPart.Color = if k % 2 == 0 then tier.seamColor else tier.rock
 			shardPart.Transparency = if k % 2 == 0 then 0.2 else 0.05
 			shardPart.CanCollide = false
+		shardPart.CanQuery = false
+		shardPart.CanTouch = false
 			shardPart.CastShadow = false
 			shardPart.CFrame = cf
 				* CFrame.new(rng:NextNumber(-1.6, 1.6), rng:NextNumber(0.4, 2.6), rng:NextNumber(-1.6, 1.6))
@@ -481,6 +485,8 @@ local function seam(parent: Instance, tier: Tier, index: number, cf: CFrame, poc
 			{ Transparency = 0.05 }
 		)
 		crack.CanCollide = false
+	crack.CanQuery = false
+	crack.CanTouch = false
 		crack.CastShadow = false
 	end
 

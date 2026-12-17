@@ -58,4 +58,11 @@ Pass 5 of the world / walk-around lane, starting from current main (`8237368b`, 
 - **Test:** `scripts/test/test_world_pass5_round7.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 8 - BETA seam cut face/shard/crack non-query
+
+- **Fault / gap:** BETA seam Cut face, shards and crack strips could still answer queries and touches; the map copy set CanQuery and CanTouch false on all three.
+- **Fix:** Set CanQuery = false and CanTouch = false on BETA seam Cut face, shard parts and crack strips to match the map.
+- **Test:** `scripts/test/test_world_pass5_round8.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

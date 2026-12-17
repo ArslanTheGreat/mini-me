@@ -1,3 +1,8 @@
+## Update 2026-12-17 15:22 Central - world audit pass 5 round 8 (TEST ONLY)
+
+- Fault: BETA seam face/shards/cracks answered queries and touches. Fix: all three get CanQuery and CanTouch false like map.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 15:22 Central - world audit pass 5 round 7 (TEST ONLY)
 
 - Fault: BETA brazier bowl was Neon bright. Fix: BETA matches map muted Glass bowl and fire colour.

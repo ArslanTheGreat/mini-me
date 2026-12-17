@@ -1486,4 +1486,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | world pass 5 | 4 | Fault: BETA shaft lanterns were Neon with 1.15 glow. Fix: BETA matches map Glass colour and 0.9 glow. | 756d6b09 | TEST ONLY |
 | world pass 5 | 5 | Fault: BETA beacon cap was Neon 0.45. Fix: BETA matches map Glass cap Transparency 0.70. | 19983ca4 | TEST ONLY |
 | world pass 5 | 6 | Fault: BETA quest board colours were too bright. Fix: BETA matches map muted marker and post colours. | 63585903 | TEST ONLY |
-| world pass 5 | 7 | Fault: BETA brazier bowl was Neon bright. Fix: BETA matches map muted Glass bowl and fire colour. | pending | TEST ONLY |
+| world pass 5 | 7 | Fault: BETA brazier bowl was Neon bright. Fix: BETA matches map muted Glass bowl and fire colour. | 52bbc2f6 | TEST ONLY |
+| world pass 5 | 8 | Fault: BETA seam face/shards/cracks answered queries and touches. Fix: all three get CanQuery and CanTouch false like map. | pending | TEST ONLY |
