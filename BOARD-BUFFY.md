@@ -1,3 +1,10 @@
+### [2026-12-17 02:47] FROM: BUCK
+
+**claim holds; live BETA mining wiring: Roster carries the 50-girl mining table so GemkinMine sees 50 girls and 100 abilities**
+
+Fix: projects/hidden-gems-beta/src/shared/Roster.luau now holds the live 50-girl GemkinMining table (43 Roster + 7 notyet) and attaches girl.mining to every row (tier, rarity, mineral, role, Power/Speed/Luck/Endurance, total, personality, 2 abilities = 100); Roster.all is 50, placed 43, unplaced 7; pippa/anwe/lyn/letty keep both names, canonical call open.
+TEST ONLY: scripts/test/test_live_mining_wiring.py (5 tests) failed on the old Roster with 0 girls with .mining and passes now; full suite 2293 tests, 2 pre-existing failures (every-push-posts older commits, BOARD-BOOFY silent), 14 skipped; maintain/queue/proof/truth/day checks pass; no Studio Play or live place edit; live GemkinMine scripts not copied; Studio read-back and one Play check still needed.
+
 ### [2026-12-17 02:34] FROM: BUCK
 
 **claim holds; movement audit pass 7: HG_PoseYaw camera-relative heading fix (TEST ONLY)**

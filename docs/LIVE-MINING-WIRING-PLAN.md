@@ -4,6 +4,20 @@ Added 2026-12-17 by Buffy (repo-side plan for the next model). This is a plannin
 No Studio work, no live place edit, no save and no publish were done. The owner has NOT yet
 said go on the fix.
 
+## Repo-side fix landed (2026-12-17, TEST ONLY)
+
+The owner said go. The repo side took **Option A**: `projects/hidden-gems-beta/src/shared/Roster.luau`
+now carries the live 50-girl mining table (43 Roster ids plus the 7 `notyet` girls `roselle`,
+`isolde`, `nellmoon`, `sakura`, `oren`, `vireo`, `halo`) and attaches `girl.mining` to every row
+(`tier`, `rarity`, `mineral`, `role`, `Power`, `Speed`, `Luck`, `Endurance`, `total`,
+`personality`, 2 `abilities` with name/type/quality/bonusPercent/effect/offline). `Roster.all`
+now holds 50 girls with `.mining` and 100 abilities; `Roster.placed()` still holds the 43 world
+girls and `Roster.unplaced()` holds the 7 notyet girls. `pippa`, `anwe`, `lyn` and `letty` keep
+both first-ability names (repo Roster sentence plus live mining-table name); the canonical call
+stays open. `scripts/test/test_live_mining_wiring.py` fails on the old Roster (0 girls with
+mining) and passes on the fix. The live-only scripts were not copied into the repo and the live
+place was not edited: live Studio read-back and one Play check are still needed.
+
 ## Sources
 
 - `docs/GIRLS-LIVE-AUDIT.md`: audit summary for BETA place `102583151469622`, place version 755.

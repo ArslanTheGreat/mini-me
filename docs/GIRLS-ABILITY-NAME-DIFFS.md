@@ -60,3 +60,11 @@ The table `docs/GIRLS-MINING-TABLE.md` lists the same four differences (rows 14,
    ability names and text.
 
 No option is picked here. The owner decides which name is canonical.
+
+## Update - 2026-12-17 (repo-side fix keeps both names)
+
+Repo `Roster.luau` now carries the live 50-girl mining table as each row's `.mining` field. For
+`pippa`, `anwe`, `lyn` and `letty` both first-ability names stay readable: the Roster `ability`
+sentence keeps the repo name (Brave Stand, Bark Skin, Low Guard, Hearth Guard) and
+`girl.mining.abilities[1].name` keeps the live mining-table name (Spark Chorus, Bark Wrap,
+Low Cradle, Hearth Bloom). The canonical-name question is still the owner's call.

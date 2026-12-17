@@ -79,7 +79,7 @@ Live-only active scripts that are not in the repo:
 | item | status | what is needed |
 | --- | --- | --- |
 | Boofy authorship of the live abilities and live-only rows | unknown from the live place (one mention only, a `PlayerMoves` line 709 comment) | Ask Boofy / the owner, or find the original authoring source |
-| Live wiring bug: live `Roster` has no `.mining` field, so `GemkinMine` sees zero girls | confirmed bug, no fix yet | Decide the field/table shape and which files own the fix; then a repo fix and Studio proof |
+| Live wiring bug: live `Roster` has no `.mining` field, so `GemkinMine` sees zero girls | confirmed bug; repo fix landed 2026-12-17 (TEST ONLY) | Studio read-back and one Play check on the live place |
 | Laptop raw file `girls-live-read.md` | not in repo | Copy it into the repo from the owner's laptop |
 | Live first ability names for pippa, anwe, lyn, letty | unknown (only "different" is recorded) | Read them from the laptop raw file or a live scan |
 | The 62 live-only active scripts and 33 retired `HG_Retired` scripts (only 10 active names listed above) | names of the other live-only scripts unknown | Read the full list from the laptop raw file |
@@ -105,4 +105,16 @@ Resolved unknowns:
 - Current gemkin and mechanics summary (repo source + live facts): `docs/GEMKINS.md`; written origins table: `docs/GEMKIN-ORIGINS.md`.
 
 Still unknown: live state after v689/v755; whether the live-only rows and 4 ability names move into repo `Roster.luau`; who owns the live `.mining` fix; full list of the 62 live-only active scripts (only 10 are named); live state of the Hollow Lanterns map girls beyond the 3 ids; authorship of the live abilities.
+
+## Update - 2026-12-17 (repo-side fix landed, TEST ONLY)
+
+The owner said go on the live mining wiring fix. Repo `projects/hidden-gems-beta/src/shared/Roster.luau`
+now holds the 50 live mining rows (43 Roster ids plus the 7 `notyet` girls) and attaches
+`girl.mining` to every row: `tier`, `rarity`, `mineral`, `role`, `Power`, `Speed`, `Luck`,
+`Endurance`, `total`, `personality`, and 2 `abilities` each (100 total). `Roster.all` is 50 rows;
+`Roster.placed()` stays the 43 world girls and `Roster.unplaced()` holds the 7 notyet girls.
+`pippa`, `anwe`, `lyn` and `letty` keep both first-ability names (the repo Roster sentence and
+the live mining-table name), so the canonical name call stays open. `scripts/test/test_live_mining_wiring.py`
+fails on the old Roster (0 girls with `.mining`) and passes on the fix. No live place edit, save,
+publish or Studio Play happened here; live Studio read-back and one Play check are still needed.
 

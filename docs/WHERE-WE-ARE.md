@@ -50,7 +50,7 @@ Known pre-existing reds: the heading test on 15 headingless pushes, and `BOARD-B
 
 - **LSP:** findings went from **276 to 3** with the sourcemap (Batch 7 `62a14d01`). The 3 left: `Shop` Outfitters require (live-only, absent from repo, open item `b54a0ad5`), `MineLifeClient` Tween?, and `PhotoModeClient` watchedGui.
 - **R6 acceptance:** **6 PASS** (rows 1, 3, 5, 6, 8, 9) and **4 OPEN** (rows 2, 4, 7, 10); milestone NOT closed. Sheet and proof ledger aligned (`dc4f2f65`, `1ae92f14`).
-- **Live girls:** audit `a2f80096`, raw read `9617c8d2`, 50-girl table `e17cb7fd` (`docs/GIRLS-MINING-TABLE.md`): 50 live girls (43 repo + 7 live-only) and 4 first-ability name diffs. Live `Roster` has no `.mining`, so live `GemkinMine` sees zero girls; wiring plan ready at `ba94a5e7` (`docs/LIVE-MINING-WIRING-PLAN.md`).
+- **Live girls:** audit `a2f80096`, raw read `9617c8d2`, 50-girl table `e17cb7fd` (`docs/GIRLS-MINING-TABLE.md`): 50 live girls (43 repo + 7 live-only) and 4 first-ability name diffs. Repo `Roster.luau` fix landed 2026-12-17 (50 girls with `.mining`, 100 abilities, TEST ONLY; live Studio Play still needed); plan `ba94a5e7` (`docs/LIVE-MINING-WIRING-PLAN.md`).
 
 ## Open owner calls
 
