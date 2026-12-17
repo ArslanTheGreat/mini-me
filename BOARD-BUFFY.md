@@ -1,3 +1,9 @@
+### [2026-12-17 13:32] FROM: BUCK
+
+**claim holds; world pass 2 round 11: Village reveal show rejects non-string text (TEST ONLY)**
+
+Added a type(text) ~= string early return at the top of VillageReveal.show before string.match; BETA and map copy updated. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:31] FROM: BUCK
 
 **claim holds; world pass 2 synced with current main: mirror 3993 (TEST ONLY)**

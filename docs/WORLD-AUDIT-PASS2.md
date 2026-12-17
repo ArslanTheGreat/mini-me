@@ -84,4 +84,11 @@ TEST ONLY; the Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round10.py` failed first (2 tests, 1 failure), then passed (2 tests OK; round 2 and round 3 audit pins still pass).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - Village reveal show rejects non-string text
+
+- **Fault / gap:** `client/VillageReveal.luau` `show(text)` called `string.match(text, ...)` without checking the argument. A caller passing nil, a number or a table crashed the reveal handler instead of ignoring the bad text.
+- **Fix:** Added `if type(text) ~= "string" then return end` at the top of `show` before `string.match`. Applied identically to BETA and the map copy.
+- **Test:** `scripts/test/test_world_pass2_round11.py` failed first (2 tests, 1 failure), then passed (2 tests OK; round 2 and round 3 audit pins still pass).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

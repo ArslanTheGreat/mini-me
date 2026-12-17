@@ -1,3 +1,6 @@
+## Update 2026-12-17 13:32 Central - world audit pass 2 round 11 (TEST ONLY)
+
+- World pass 2 round 11 (TEST ONLY): VillageReveal show non-string text guard; focused 2 OK; 0 Studio Play frames.
 ## Update 2026-12-17 13:31 Central - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; mirror 3993; 0 Studio Play frames.
