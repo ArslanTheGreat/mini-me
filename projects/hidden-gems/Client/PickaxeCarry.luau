@@ -36,6 +36,7 @@ PickaxeCarry.LEAN_DEPTH_STAGE = { 1.0, 1.1, 0.9 }
 PickaxeCarry.STAGE_LIFT = { 0, -0.006, 0.010 }
 PickaxeCarry.SWING_LIFT_BLEND = 0.08
 PickaxeCarry.SWING_LIFT_STAGE = { 1.0, 0.9, 1.15 }
+PickaxeCarry.LIFT_DEPTH_STAGE = { 1.0, 0.92, 1.12 }
 PickaxeCarry.COMBO_PHASE_ATTR = "HG_ComboPhase"
 PickaxeCarry.COMBO_ACTIVE = "active"
 PickaxeCarry.SWING_FRAME_ATTR = "HG_SwingFrameNow"
@@ -435,6 +436,19 @@ function PickaxeCarry.swingLiftBlendFor(stage): number
 		value = 1.0
 	end
 	return math.clamp(value, 0.75, 1.3)
+end
+
+function PickaxeCarry.liftDepthFor(stage): number
+	local n = tonumber(stage) or 1
+	if not isFiniteNumber(n) then
+		n = 1
+	end
+	n = math.clamp(math.floor(n), 1, 3)
+	local value = PickaxeCarry.LIFT_DEPTH_STAGE[n]
+	if not isFiniteNumber(value) or value <= 0 then
+		value = 1.0
+	end
+	return math.clamp(value, 0.75, 1.25)
 end
 
 function PickaxeCarry.easeWeight(weight): number
@@ -1289,6 +1303,8 @@ function PickaxeCarry.step(dt)
 	leanBlend = leanBlend * stageLean
 	st.swingLean = smoothValue(st.swingLean, leanTarget, stepClamped, leanBlend)
 	local liftTarget = if target == 0 then PickaxeCarry.swingLiftFor(rawStage) else 0
+	local liftDepth = PickaxeCarry.liftDepthFor(rawStage)
+	liftTarget = liftTarget * liftDepth
 	local stageLift = PickaxeCarry.swingLiftBlendFor(rawStage)
 	local liftBlend = tonumber(PickaxeCarry.SWING_LIFT_BLEND) or 0.08
 	if not isFiniteNumber(liftBlend) or liftBlend <= 0 then

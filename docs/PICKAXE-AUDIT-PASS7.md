@@ -73,3 +73,10 @@
 - Fix: Add LEAN_DEPTH_STAGE { 1.0, 1.1, 0.9 } and leanDepthFor(stage) clamped to 0.75..1.25, scale leanTarget by leanDepth in step, and keep the pass 5 round 11 pins.
 - Test: `scripts/test/test_pickaxe_feel_pass7_round10.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 11: Stage lift depth
+
+- Fault: All three swings used the same stage lift depth, so the right diagonal lift matched the left.
+- Fix: Add LIFT_DEPTH_STAGE { 1.0, 0.92, 1.12 } and liftDepthFor(stage) clamped to 0.75..1.25, scale liftTarget by liftDepth in step, and keep the pass 5 round 12 pins.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round11.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
