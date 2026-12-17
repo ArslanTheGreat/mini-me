@@ -64,3 +64,13 @@ repeats the closed light mood pass (`c8c914e6`). No save and no publish.
 - **Focused test:** `python -m unittest scripts.test.test_light_pass2_round6 -v` — passing: Ran 4 tests in 0.002s — OK; failing-first: Ran 4 tests in 0.006s — FAILED (failures=3).
 - **Map copies:** BETA `server/VillageCavern.luau` and patched `projects/hidden-gems/Server/VillageCavern.luau` both hold the new values (map branch and walkway patch kept; not byte-identical).
 - **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
+
+
+## Round 7 — Lamp parts are Glass, not Neon, in VillageCavern source
+
+- **Topic:** 4 (leftover hot surfaces)
+- **Fault (failing test first):** The lantern bulb, mouth crest, arena brazier bowl, mouth lamp and shaft lantern were Enum.Material.Neon in the source; only the runtime MoodLight pass turned them to Glass.
+- **Fix:** VillageCavern: Enum.Material.Neon -> Enum.Material.Glass on the Lantern bulb, Crest, Brazier bowl, Mouth lamp and Shaft lantern; Neon stays only on Core and Crack glow; colours unchanged; BETA and patched map copy.
+- **Focused test:** `python -m unittest scripts.test.test_light_pass2_round7 -v` — passing: Ran 4 tests in 0.004s — OK; failing-first: Ran 4 tests in 0.006s — FAILED (failures=3).
+- **Map copies:** BETA `server/VillageCavern.luau` and patched `projects/hidden-gems/Server/VillageCavern.luau` both hold the Glass parts and the two kept Neon effects.
+- **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).

@@ -1,3 +1,10 @@
+### [2026-12-17 03:38] FROM: BUCK
+
+**claim holds; light pass 2 round 7: VillageCavern lantern bulb, crest, brazier bowl, mouth lamp and shaft lantern are Glass in source; Neon stays only on the Core and Crack glow (TEST ONLY)**
+
+VillageCavern: enum Neon -> Glass on the Lantern bulb, Crest, Brazier bowl, Mouth lamp and Shaft lantern; Neon in the source now sits only on the seam Core (gem) and the Crack glow strips (effect), in BETA and the patched map copy.
+Focused test test_light_pass2_round7 4 OK (failed 3 first); test_light_mood 28 OK; test_mine_light 12 OK. TEST ONLY, no save or publish.
+
 ### [2026-12-17 03:37] FROM: BUCK
 
 **claim holds; light pass 2 round 6: VillageCavern lantern light drops from 1.3/26 to 1.0/22 so the stair and mouth lanterns stop washing the seam entry wall (TEST ONLY)**
