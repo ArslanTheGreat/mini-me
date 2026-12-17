@@ -671,6 +671,8 @@ local function impactFrameFlash()
 	local token = state.impactToken
 	impactFrame.Visible = true
 	impactFrame.BackgroundTransparency = 0.12 - Juice.hitStreakGlow(state.hitHeat) * 0.08
+	local flash = Juice.hitStreakFlash(state.hitHeat)
+	impactFrame.BackgroundTransparency = math.clamp(impactFrame.BackgroundTransparency * flash, 0.02, 0.9)
 	impactTint.Brightness = CONFIG.impactFrameBrightness
 	impactTint.Contrast = CONFIG.impactFrameContrast
 	impactTint.Saturation = CONFIG.impactFrameSaturation

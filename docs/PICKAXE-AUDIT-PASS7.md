@@ -94,3 +94,10 @@
 - Fix: Add PickaxeJuice.hitStreakSlash(streak) clamped to 0..0.24 and 1.0..1.15, scale hotMix by it in the slash after hitStreakHot, and keep the pass 6 round 13 pin.
 - Test: `scripts/test/test_pickaxe_feel_pass7_round13.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 14: Streak impact flash
+
+- Fault: Hit streak kept the same impact frame opacity, so follow-up flashes stayed as soft as the first hit.
+- Fix: Add PickaxeJuice.hitStreakFlash(streak) clamped to 0..0.24 and 0.88..1.0, scale impact frame transparency by it after the streak glow line, and keep the pass 6 round 16 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round14.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
