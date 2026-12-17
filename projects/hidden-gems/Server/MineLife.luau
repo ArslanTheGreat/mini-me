@@ -374,6 +374,13 @@ local function hurt(player: Player, amount: number, from: Vector3)
 	local ch = player.Character
 	local root = ch and ch:FindFirstChild("HumanoidRootPart")
 	if not root then return end
+	-- Pass 22 round 5: a non-finite root position or hit origin must not become a NaN knockback.
+	local origin = root.Position
+	if origin.X ~= origin.X or origin.Y ~= origin.Y or origin.Z ~= origin.Z
+		or math.abs(origin.X) == math.huge or math.abs(origin.Y) == math.huge or math.abs(origin.Z) == math.huge then return end
+	if typeof(from) ~= "Vector3" then return end
+	if from.X ~= from.X or from.Y ~= from.Y or from.Z ~= from.Z
+		or math.abs(from.X) == math.huge or math.abs(from.Y) == math.huge or math.abs(from.Z) == math.huge then return end
 	-- Pass 5 round 4: a dead body takes no creature damage or knockback.
 	local hum = ch and ch:FindFirstChildOfClass("Humanoid")
 	-- Pass 20 round 17: a non-number, NaN or infinite Health body must not take creature damage.
@@ -388,7 +395,7 @@ local function hurt(player: Player, amount: number, from: Vector3)
 	player:SetAttribute("Mine_Health", hp)
 	player:SetAttribute("Mine_LastHit", os.clock())
 	lastHit[player] = os.clock()
-	local push = (root.Position - from)
+	local push = (origin - from)
 	if push.Magnitude < 0.1 then
 		push = Vector3.new(0, 0, 1)
 	end

@@ -1,5 +1,11 @@
 ### [2026-12-17 23:57] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 22 round 5: MineLife.hurt refuses a non-finite root position or hit origin (TEST ONLY)**
+
+MineLife.hurt refuses a NaN or infinite root position or hit origin before knockback; BETA and map copies synced; TEST ONLY.
+
+### [2026-12-17 23:57] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 22 round 4: PickaxeSwing.playR6 falls back from a non-string kind (TEST ONLY)**
 
 PickaxeSwing.playR6 falls back to swing for a non-string or empty kind; BETA and map copies synced; TEST ONLY.
