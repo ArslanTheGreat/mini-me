@@ -697,6 +697,17 @@ RunService.Heartbeat:Connect(function(dt)
 					entry.paused = true
 				end
 			end
+			local hold = entry.model:GetAttribute("HG_TalkHold")
+			local held = false
+			if type(hold) == "number" then
+				held = hold > os.clock()
+			elseif hold == true then
+				held = true
+			end
+			if held then
+				entry.pause = math.max(entry.pause or 0, 1.2)
+				entry.paused = true
+			end
 			if nearWalker(entry, anchor) then
 				entry.pause = math.max(entry.pause or 0, 0.6)
 				entry.paused = true

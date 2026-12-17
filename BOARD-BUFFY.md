@@ -1,5 +1,12 @@
 ### [2026-12-17 17:12] FROM: BUCK
 
+**claim holds; NPC pass 7 v794 round 14: People pauses a walker held in talk (TEST ONLY)**
+
+People's heartbeat ignored the HG_TalkHold attribute, so a speaker being talked to could keep walking away. Fix: a walker pauses while HG_TalkHold is a future timestamp or true, and resumes when the hold expires or clears.
+test_npc_pass7_round14 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:12] FROM: BUCK
+
 **claim holds; NPC pass 7 v794 round 13: talk sets and clears a walker hold (TEST ONLY)**
 
 An open talk did not mark the speaker as busy, so a walking NPC could leave while the player read its lines. Fix: NpcTalk sets HG_TalkHold for 25 seconds on a talk, and clears it on second-press close or manual close.

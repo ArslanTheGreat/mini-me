@@ -85,4 +85,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass7_round13.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 14 - People pauses a walker held in talk
+
+- **Fault / gap:** People's heartbeat ignored the HG_TalkHold attribute, so a speaker being talked to could keep walking away. Fix: a walker pauses while HG_TalkHold is a future timestamp or true, and resumes when the hold expires or clears.
+- **Test:** `scripts/test/test_npc_pass7_round14.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
