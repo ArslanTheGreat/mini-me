@@ -311,6 +311,10 @@ function PickaxeSwing.playR6(character, kind, onImpact)
 	if type(requestedStage) == "number" and requestedStage >= 1 then
 		stage = math.clamp(math.floor(requestedStage), 1, PickaxeClip.PATTERN_COUNT)
 	end
+	-- Pass 21 round 6: an infinite combo stage must read as stage 1, not the last pattern swing.
+	if type(requestedStage) == "number" and math.abs(requestedStage) == math.huge then
+		stage = 1
+	end
 	local strike = PickaxeClip.strike(stage)
 	local startedWall = workspace:GetServerTimeNow()
 	local state = {

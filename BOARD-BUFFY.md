@@ -1,5 +1,11 @@
 ### [2026-12-17 23:41] FROM: BUCK
 
+**claim holds; pickaxe audit pass 21 round 6 (TEST ONLY)**
+
+PickaxeSwing.playR6 maps an infinite combo stage to stage 1; test fails on old source and passes after the fix; proof follows; no Studio work, no save or publish.
+
+### [2026-12-17 23:41] FROM: BUCK
+
 **claim holds; pickaxe audit pass 21 round 5 (TEST ONLY)**
 
 PickaxeSwing.faceAim refuses a non-finite root position; test fails on old source and passes after the fix; proof follows; no Studio work, no save or publish.

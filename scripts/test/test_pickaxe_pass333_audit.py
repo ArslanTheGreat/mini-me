@@ -89,8 +89,8 @@ class PickaxePass333Audit(unittest.TestCase):
 
     def test_root_yaw_twist_is_uncapped_while_root_pitch_stays_capped_at_8(self) -> None:
         self.assertIn("PickaxeClip.ROOT_CAP_DEG = 8", self.clip)
-        self.assertIn("rootPitch = math.clamp(k.Waist or 0, -PickaxeClip.ROOT_CAP_DEG, PickaxeClip.ROOT_CAP_DEG)", self.clip)
-        self.assertIn("twist = k.Waist or 0", self.clip)
+        self.assertIn("rootPitch = math.clamp(angle(k.Waist), -PickaxeClip.ROOT_CAP_DEG, PickaxeClip.ROOT_CAP_DEG)", self.clip)
+        self.assertIn("twist = angle(k.Waist)", self.clip)
         self.assertIn("twist = ra.twist + (rb.twist - ra.twist) * k", self.clip)
         self.assertIn("local function wristOf(key)", self.clip)
         self.assertIn("return PickaxeClip.WRIST_DEG[key.frame] or 0", self.clip)

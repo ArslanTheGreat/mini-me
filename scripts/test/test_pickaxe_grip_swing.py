@@ -170,7 +170,7 @@ class PickaxeGripSwingTest(unittest.TestCase):
         shoulder, roll, elbow, waist = [float(v) for v in row.groups()]
         self.assertEqual((-30.0, -40.0, -45.0, 30.0), (shoulder, roll, elbow, waist),
                          "stage 1 frame 7 must carry clip 8860 row 7")
-        self.assertIn("pitch = math.clamp(k.RightShoulder or 0, -PickaxeClip.PITCH_CAP_DEG, PickaxeClip.PITCH_CAP_DEG)",
+        self.assertIn("pitch = math.clamp(angle(k.RightShoulder), -PickaxeClip.PITCH_CAP_DEG, PickaxeClip.PITCH_CAP_DEG)",
                       self.clip, "R6 shoulder pitch must be the clip shoulder pitch, not shoulder plus elbow")
 
         out_deg = number(r"Pickaxe\.GRIP_LEAN_OUT_DEG = (-?\d+)", self.pickaxe, "GRIP_LEAN_OUT_DEG")
