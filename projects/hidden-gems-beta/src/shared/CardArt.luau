@@ -726,6 +726,9 @@ function CardArt.draw(parent, g, opts)
 	local titleRule = frame(root, "Title rule", UDim2.fromOffset(CardArt.TITLE_RULE.x, CardArt.TITLE_RULE.y),
 		UDim2.fromOffset(CardArt.TITLE_RULE.w, CardArt.TITLE_RULE.h), FRAME_RIM)
 	titleRule.ZIndex = 2
+	local titleBase = frame(root, "Title base", UDim2.fromOffset(6, 38), UDim2.fromOffset(84, 1), FRAME_INK)
+	titleBase.BackgroundTransparency = 0.55
+	titleBase.ZIndex = 2
 
 	-- 2. the art window: 60 x 56 at 6, 6. Her drawn head is always built, and a picture is laid over it, so a
 	-- picture that fails to load leaves her face instead of an empty window.
@@ -1120,6 +1123,15 @@ function CardArt.page(parent, g, opts)
 	local roleText = type(g.role) == "string" and string.gsub(g.role, "%c+", " ") or ""
 	local rarityLabel = RANK[rarityKey] and rarityKey or "Rough"
 	facts.Text = string.format("%s gem   -   %s trade   -   %s", familyText, roleText, rarityLabel)
+	if not string.find(familyText, "%S") then
+		familyText = "?"
+	end
+	if not string.find(roleText, "%S") then
+		roleText = "?"
+	end
+	if familyText == "?" or roleText == "?" then
+		facts.Text = string.format("%s gem   -   %s trade   -   %s", familyText, roleText, rarityLabel)
+	end
 	local bondTrack = frame(page, "Bond track", UDim2.fromScale(0.09, 0.86), UDim2.fromScale(0.82, 0.022), RARITY_BAR_INK)
 	bondTrack.ZIndex = 2
 	local bondTrackCorner = Instance.new("UICorner")

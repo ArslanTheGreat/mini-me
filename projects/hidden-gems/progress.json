@@ -1005,6 +1005,10 @@
     {
       "title": "NPC audit pass 5: 20 fresh v794 rounds for area outfits/faces, C0 idle and walk life, trail/doorway spacing, and talk prompt behaviour (TEST ONLY)",
       "detail": "TEST ONLY, 0 Studio Play frames, no save or publish. 20 fresh rounds on the current v794 baseline; tests in scripts/test/test_npc_pass5_round01..20.py failed first on old source then passed after real fixes in BETA and byte-identical map copies where shared. Fixes: People.build trims area and falls back to town; AREA_FACE default face style passed to faceOn, FACE_STYLES sanitizes unknown or upper-case faces with area fallback; DeepWell girls tagged deepwell; AREA_SHIRT/AREA_TROUSERS fallback colours keep explicit colours winning; blinkEyes double-blink 8.8 s cycle; idle sway goes still near a same-level player within 12 studs; walk neck bob scales with speed 0.8-1.2; idle head scan scale per area; walk shoulder C0 Z roll with the stride; clearOfDoors radius grows with door width while keeping at least 4.5 studs; findSpot adds 7.5-stud axis and diagonal ring spots; People.walkLoop MIN_SEGMENT 0.5 refuses tiny segments; TalkBox.hide clears TalkLines/TalkWho/TalkText and only fires closed when the box was open; NpcTalk custom PersonLine dedupe; TalkBox short clips drop trailing comma/semicolon/colon and avoid doubled marks; People.build trims and skips blank lines and trims display name, PersonName and PersonRole with old fallbacks. Proof docs/NPC-AUDIT-PASS5.md; 20 hashed TEST ONLY ledger rows. R6/C0 only, never Right Shoulder.Transform, no R15; SAVE-LOCK.md read only; Boofy read-only and other lane files untouched. Final closeout mirror synced to __COUNT__."
+    },
+    {
+      "title": "World audit pass 6: 20 fresh walk-around rounds for HUD, lights, clipping and travel prompts (TEST ONLY)",
+      "detail": "Master's 2026-12-17 world pass 6 order after pass 4 close-out: 20 fresh walk-around rounds on the real map for HUD/readouts/buttons, clipping/stuck spots, glare, and travel doors/prompts; all TEST ONLY, 0 Studio Play frames. R1: Fault: VillageReveal copies diverged. Fix: local function show in BETA with guard, map synced byte-identical. R2: Fault: map VaultFix lacked HG_VaultPocketPlug and differed from BETA. Fix: map copy synced from BETA. R3: Fault: map RusticLook air differed from BETA dim palette. Fix: map copy synced from BETA. R4: Fault: map DayCycle tables differed from BETA dim daylight. Fix: map copy synced from BETA."
     }
   ],
   "nature": [
@@ -1080,7 +1084,7 @@
   "checks": [
     "Pickaxe feel pass 7 repo checks (TEST ONLY, 0 Studio Play frames): in progress round 08/20; focused test scripts/test/test_pickaxe_feel_pass7_round08.py passed after failing first; maintain mirror updated; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 8 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass8_roundN tests failed first then passed; focused card suite 256 OK (skipped=31); full discovery count 4362 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
-    "The source/content digest gate and local docs/link gate pass through maintain.py with 4433 Python tests mirrored.",
+    "The source/content digest gate and local docs/link gate pass through maintain.py with 4440 Python tests mirrored.",
     "Pickaxe feel pass 6 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 683 tests OK (skipped=223); full suite Ran 4335 tests, FAILED (failures=1, errors=3, skipped=1838) with all 4 outside-lane world/map failures (test_map_pass3_round5 x3, test_map_pass5_round19 x1) untouched; maintain check, proof_ledger check, queue_check and baseline verify pass; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
     "Card pass 7 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass7_roundN tests failed first then passed; focused card suite 242 OK (skipped=31); full discovery count 4291 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "Card pass 7 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_card_pass7_roundN tests failed first then passed; focused card suite 242 OK (skipped=31); full discovery count 4291 after merging current main; BETA/map copies byte-identical; proof_ledger.py --check clean; maintain mirror clean; static polish rules kept; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
@@ -1286,7 +1290,11 @@
     "pass5 round 20 test OK; both TravelDoorsClient copies clear prompt button on disable/destroy",
     "NPC pass 5 v794 repo checks (TEST ONLY, 0 Studio Play frames): all 20 focused test_npc_pass5_roundN tests failed first then passed; pass 1-5 NPC regression 100 OK; proof_ledger.py --check clean; BETA/map copies byte-identical; maintain mirror clean; full-suite verdict in docs/NPC-AUDIT-PASS5.md; 0 NPC failures intended, out-of-lane failures left untouched; SAVE-LOCK.md and Boofy read-only files untouched; no other lane file touched; no save, no publish.",
     "Pickaxe feel pass 7 repo checks (TEST ONLY, 0 Studio Play frames): complete 20/20; test_pickaxe*.py 703 tests OK (skipped=223); full suite Ran 4398 tests, FAILED (failures=8, errors=4, skipped=1838) with all 12 failures in the outside world/map lanes untouched; maintain check, proof_ledger check, queue_check and baseline verify pass; SAVE-LOCK.md and Boofy read-only files untouched; no save, no publish.",
-    "pass5 close-out: 20 of 20 rounds fixed; full suite 4403 tests, failures=8, errors=4, skipped=1845; 3 out-of-lane card errors plus pre-existing map-audit copy mismatches and read-only GuidanceHud pin; Studio Play checklist owed on TahaLaptop; 0 Play frames"
+    "pass5 close-out: 20 of 20 rounds fixed; full suite 4403 tests, failures=8, errors=4, skipped=1845; 3 out-of-lane card errors plus pre-existing map-audit copy mismatches and read-only GuidanceHud pin; Studio Play checklist owed on TahaLaptop; 0 Play frames",
+    "pass6 round 1 test OK; BETA and map VillageReveal identical with local function show and pending card guard",
+    "pass6 round 2 test OK; BETA and map VaultFix identical with HG_VaultPocketPlug",
+    "pass6 round 3 test OK; BETA and map RusticLook identical dim air palette",
+    "pass6 round 4 test OK; BETA and map DayCycle identical dim noon table"
   ],
   "not_proven": [
     "Pickaxe feel pass 6 Studio Play checklist is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every pass 6 round is TEST ONLY, no save and no publish.",
@@ -3227,7 +3235,11 @@
     "Studio Play travel prompt check owed on TahaLaptop; 0 Play frames",
     "NPC pass 5 area outfits/faces, double blink/sway/scan life, speed-scaled walk bob and shoulder roll, wider doorway clearance, 7.5-stud fallback spacing, tiny loop refusal and talk hide/dedupe/punctuation are source/headless-tested only; check on TahaLaptop in real Studio Play with frames and zero Output errors.",
     "Pickaxe feel pass 7 Studio Play checklist is owed on TahaLaptop: 0 Studio Play frames were run from the cloud VM; every pass 7 round is TEST ONLY, no save and no publish.",
-    "Studio Play checklist for pass 5 is owed on TahaLaptop; 0 Play frames."
+    "Studio Play checklist for pass 5 is owed on TahaLaptop; 0 Play frames.",
+    "Studio Play reveal card check owed on TahaLaptop; 0 Play frames",
+    "Studio Play vault pocket check owed on TahaLaptop; 0 Play frames",
+    "Studio Play surface haze check owed on TahaLaptop; 0 Play frames",
+    "Studio Play day/night check owed on TahaLaptop; 0 Play frames"
   ],
   "source_hash": "13d05e6e6765bd25f83e7165d9ca6e973f876555471c76609dd4af77b6a43586",
   "content_hash": "6eac67f16970cc9dd129444724622baae12bf00be66160dfca8fca130653e4ae",
@@ -3418,6 +3430,10 @@
     "Pickaxe feel pass 7 round 11: Stage lift depth (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
     "Pickaxe feel pass 7 round 10: Stage lean depth (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
     "Pickaxe feel pass 7 round 09: Stage drop depth (TEST ONLY); focused test failed first then passed; 0 Studio Play frames.",
-    "World pass 5 close-out: 20 of 20 walk-around rounds fixed, focused tests green, mirror 4403 (TEST ONLY)"
+    "World pass 5 close-out: 20 of 20 walk-around rounds fixed, focused tests green, mirror 4403 (TEST ONLY)",
+    "VillageReveal copies realigned and show guard form passes",
+    "VaultFix pocket plug now present in both copies",
+    "RusticLook air haze now matches BETA in map copy",
+    "DayCycle map now matches BETA dim daylight"
   ]
 }
