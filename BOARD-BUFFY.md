@@ -1,5 +1,11 @@
 ### [2026-12-17 23:58] FROM: BUCK
 
+**claim holds; Pickaxe audit pass 22 round 13: PickaxeJuiceClient.onCorePop refuses a non-finite pop position (TEST ONLY)**
+
+PickaxeJuiceClient.onCorePop returns on a NaN or infinite pop position; BETA and map copies synced; TEST ONLY.
+
+### [2026-12-17 23:58] FROM: BUCK
+
 **claim holds; Pickaxe audit pass 22 round 12: PickaxeJuiceClient.onImpact refuses a non-number or infinite Health body (TEST ONLY)**
 
 PickaxeJuiceClient.onImpact refuses a non-number, NaN or infinite Health body; BETA and map copies synced; TEST ONLY.

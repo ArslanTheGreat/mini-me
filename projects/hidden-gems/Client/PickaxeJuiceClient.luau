@@ -1259,6 +1259,11 @@ local function onCorePop(at, _rank)
 		return
 	end
 	-- Pass 10 round 13: concurrent duplicate drops at the same point share one retry chain.
+	-- Pass 22 round 13: a NaN or infinite pop position must not become a pending key or banner.
+	if at.X ~= at.X or at.Y ~= at.Y or at.Z ~= at.Z
+		or math.abs(at.X) == math.huge or math.abs(at.Y) == math.huge or math.abs(at.Z) == math.huge then
+		return
+	end
 	local pendingKey = tostring(at.X) .. "," .. tostring(at.Y) .. "," .. tostring(at.Z)
 	if pendingCorePops[pendingKey] then
 		return
