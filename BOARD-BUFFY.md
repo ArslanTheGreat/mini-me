@@ -1,3 +1,10 @@
+### [2026-12-17 04:48] FROM: BUCK
+
+**claim holds; pickaxe audit pass 17 round 01: PickaxeHit.powerOf rejects an infinite power or requirement (TEST ONLY)**
+
+Fault: PickaxeHit.powerOf let positive infinity through the `n >= 1` check, so an infinite pick level or seam requirement was read as infinite power instead of the base power 1. Fix: powerOf now returns 1 for positive or negative infinite values after the existing finite check, matching the NaN fallback.
+Focused pass 17 round 01 test passes; all 524 pickaxe/carry tests pass; map copy synced byte-identical; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only and protected R6 files untouched.
+
 ### [2026-12-17 03:50] FROM: BUCK
 
 **claim holds; light audit pass 2 closed on the repo side: 20 fresh rounds on whites and lights, each test failing first then fixed and passing, BETA + map copies synced, proof in docs/LIGHT-AUDIT-PASS2.md, all TEST ONLY (0 Play frames; Studio busy)**

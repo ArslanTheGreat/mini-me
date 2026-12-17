@@ -1,0 +1,39 @@
+{
+  "pass": 17,
+  "round": 1,
+  "title": "PickaxeHit.powerOf rejects an infinite power or requirement",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "PickaxeHit.powerOf let positive infinity through the `n >= 1` check, so an infinite pick level or seam requirement was read as infinite power instead of the base power 1.",
+  "fix": "powerOf now returns 1 for positive or negative infinite values after the existing finite check, matching the NaN fallback.",
+  "test_file": "scripts/test/test_pickaxe_pass17_round01.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass17_round01",
+  "pickaxe_tests": 524,
+  "pickaxe_suite_exit": 0,
+  "pickaxe_note": "all 524 pickaxe/carry tests pass after this round",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "captures/pickaxe-audit-pass17/round-01/checks.log",
+    "captures/pickaxe-audit-pass17/round-01/evidence.json",
+    "captures/pickaxe-audit-pass17/round-01/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "docs/PROOF-LEDGER.md",
+    "projects/hidden-gems-beta/src/shared/PickaxeHit.luau",
+    "projects/hidden-gems/Shared/PickaxeHit.luau",
+    "scripts/test/test_pickaxe_pass17_round01.py"
+  ]
+}

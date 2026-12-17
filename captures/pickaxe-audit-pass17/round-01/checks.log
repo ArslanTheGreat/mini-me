@@ -1,0 +1,32 @@
+PICKAXE AUDIT PASS 17 ROUND 01
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass17_round01.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round01  # before fix
+F
+======================================================================
+FAIL: test_power_of_rejects_infinite (scripts.test.test_pickaxe_pass17_round01.PickaxePass17Round01Test.test_power_of_rejects_infinite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/079a0275b0144ba96f9a45ce/scripts/test/test_pickaxe_pass17_round01.py", line 18, in test_power_of_rejects_infinite
+    self.assertIn(guard, fn)
+AssertionError: 'if n == math.huge or n == -math.huge then' not found in 'function PickaxeHit.powerOf(value: any): number\n\tlocal n = tonumber(value)\n\tif not n or not (n >= 1) then\n\t\treturn 1\n\tend\n\treturn math.floor(n)\nend\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass17_round01  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest scripts.test.test_pickaxe*  # after fix
+.......................................................s.......s............................................................................................................................................................................................................................................sssssssss..s.......sssssss.ss....s.....sssssss.sss..s...........................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 524 tests in 0.249s
+
+OK (skipped=33)
