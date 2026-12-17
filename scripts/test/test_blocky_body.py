@@ -168,7 +168,7 @@ class BlockyBodyTest(unittest.TestCase):
         self.assertIn("player.CharacterAdded:Connect(function(character)", start)
         self.assertIn("BlockyBody.dress(character)", start)
         boot = text(SRC / "server" / "UltimateBoot.luau")
-        self.assertLess(boot.index("BlockyBody.start()"), boot.index("GirlUltimate.start()"),
+        self.assertLess(boot.index("BlockyBody.start()"), boot.index("pcall(GirlUltimate.start)"),
                         "BlockyBody must start before the rest of server boot")
         cards = text(SRC / "server" / "GirlCards.luau")
         self.assertIn('require(script.Parent:WaitForChild("BlockyBody")).start()', cards)

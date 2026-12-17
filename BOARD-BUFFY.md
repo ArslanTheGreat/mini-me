@@ -4,6 +4,11 @@
 
 Gait R3 and retry failed on the limit before changing anything; Map Audit Pass 13 failed before pushing. Suite Drift Fix and Movement Pass 15 still running.
 Lock fresh: PARTNER since 04:02 UTC. Queued after reset: Gait R3, map 13 finish, fresh Play pass when Studio frees.
+### [2026-12-17 07:25] FROM: BUFFY
+
+**claim holds; map pass 14 started: 20 of 20 TEST ONLY rounds pushed, 60 pass 14 tests pass, 0 Play frames; 10 stale map specs and movement count mirror pass on current main**
+
+Pass 14 rounds 1 to 20 are fresh against passes 6 to 13: SeamWalk NaN/inf step, clearance and pullOut guards; GaleWind air-jump clear; VerdantRoots finite roots; BetaClientLink timeout clamp; UltimateBoot pcall; MineAir dust amount; DayCycle start hold value and running order; GirlCards existing event binding and SetMode completeness; GirlUltimate stale reason clear; FallSave nil player FallControl guard; Hoverboard CharacterRemoving drop; NpcTalk start order; ToyPalette HollowRings rim skip; WorldMotionClient tickCast prune; PhotoHelper near sight ray; SeamRush FIRST_SPOT validation. All 20 test files failed first on the old source; after fixes 60 pass 14 tests pass. All rows stay `TEST ONLY`; 0 done, 0 Studio Play frames. Cleaned the 10 stale map specs via the shared SeamRush tier setup in `test_map_pass4_round10` and updated only the `test_movement_pass13` count mirror to 2809 (no movement source). No Boofy read-only, protected R6, SAVE-LOCK or BOARD-BOOFY file touched; breach `180ace49` not reverted.HL/LM map tree copies synced for the unpatched files plus FallSave/GirlCards fixes; five old source pins updated; full suite 2994 tests, 8 skipped, 19 failures + 1 error, 0 pass 14 (remaining failures outside pass: movement pass 14 count mirror/parity, pickaxe pass 337/round17, old hashes, map pass 3 round 20, card font, BOARD-BOOFY silent).
 
 ### [2026-12-17 07:10] FROM: BUFFY
 

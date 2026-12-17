@@ -250,6 +250,12 @@ function FallSave.start()
 	end
 	control.OnInvoke = function(action, player)
 		local who = player or Players:GetPlayers()[1]
+		if not who then
+			if action == "Count" then
+				return 0
+			end
+			return nil
+		end
 		if action == "Count" then
 			return FallSave.count(who)
 		elseif action == "Forget" then

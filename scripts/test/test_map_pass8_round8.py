@@ -22,7 +22,8 @@ class MapPass8Round8(unittest.TestCase):
         self.assertLess(guard, self.start.index("workspace:GetDescendants()"))
 
     def test_second_start_returns_the_cached_prompt_count(self) -> None:
-        self.assertIn("if started then\n\t\treturn NpcTalk.dressed or 0\n\tend\n\tstarted = true", self.start)
+        self.assertIn("if started then\n\t\treturn NpcTalk.dressed or 0\n\tend", self.start)
+        self.assertGreater(self.start.index("started = true"), self.start.index("local remote = ReplicatedStorage:FindFirstChild(NpcTalk.REMOTE)"))
         self.assertIn("NpcTalk.dressed = dressed", self.start)
 
     def test_prompt_triggered_is_wired_only_inside_the_guarded_start(self) -> None:

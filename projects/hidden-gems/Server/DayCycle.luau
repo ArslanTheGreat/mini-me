@@ -223,10 +223,12 @@ function DayCycle.start()
 	if running then
 		return
 	end
-	running = true
 	workspace:SetAttribute("HG_DayCycle", true)
 	-- begin at eight in the morning, not at dusk: the first thing a player sees is a lit village
 	local startHour = tonumber(workspace:GetAttribute(DayCycle.HOLD_ATTRIBUTE)) or 8.0
+	if startHour ~= startHour or startHour == math.huge or startHour == -math.huge then
+		startHour = 8.0
+	end
 	hourNow = startHour % 24
 	DayCycle.apply(hourNow, true)
 	local written = 1
@@ -253,6 +255,7 @@ function DayCycle.start()
 			written += 1
 		end
 	end)
+	running = true
 	print(string.format("[Day] cycle started: %d minutes a day, %.0f seconds an hour, %.1f hour steps at %d Hz, %d write(s)",
 		DayCycle.CYCLE_MINUTES, CYCLE_SECONDS / 24, HOURS_PER_STEP, math.floor(1 / DayCycle.STEP_SECONDS), written))
 	-- Pass 135: the dark zones are watched by ZoneLight, started here so the light has one entry point.

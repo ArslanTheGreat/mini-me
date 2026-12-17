@@ -45,7 +45,11 @@ local function freeSpot(tierId: string): Vector3?
 	if SeamRush.FIRST_SPOT then
 		local spot = SeamRush.FIRST_SPOT
 		SeamRush.FIRST_SPOT = nil
-		return spot
+		if typeof(spot) == "Vector3" and spot.X == spot.X and spot.Y == spot.Y and spot.Z == spot.Z
+			and math.abs(spot.X) ~= math.huge and math.abs(spot.Y) ~= math.huge and math.abs(spot.Z) ~= math.huge then
+			return spot
+		end
+		return nil
 	end
 	local tier = tierById(tierId)
 	if not tier then

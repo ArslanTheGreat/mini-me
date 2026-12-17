@@ -27,7 +27,11 @@ if not ok or type(GirlUltimate) ~= "table" or type(GirlUltimate.start) ~= "funct
 	warn("[Ultimate] boot could not load GirlUltimate: " .. tostring(GirlUltimate))
 	return
 end
-local started = GirlUltimate.start()
+local okStart, started = pcall(GirlUltimate.start)
+if not okStart then
+	warn("[Ultimate] boot could not start GirlUltimate: " .. tostring(started))
+	return
+end
 if started then
 	print("[Ultimate] boot started the contract")
 end

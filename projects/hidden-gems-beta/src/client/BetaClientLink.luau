@@ -31,6 +31,9 @@ local TRIES = 10
 local WAIT_SECONDS = 15
 
 local function waitForFolder(timeout: number)
+	if timeout ~= timeout or timeout == math.huge or timeout == -math.huge or timeout <= 0 then
+		timeout = 0
+	end
 	local deadline = os.clock() + timeout
 	repeat
 		local folder = ReplicatedStorage:FindFirstChild("BetaClient")

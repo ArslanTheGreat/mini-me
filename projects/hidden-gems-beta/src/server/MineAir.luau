@@ -151,7 +151,11 @@ function MineAir.dust(at: Vector3, tint: Color3?, amount: number?): ()
 	if tint then
 		slot.emitter.Color = ColorSequence.new(tint)
 	end
-	slot.emitter:Emit(math.max(1, math.floor((amount or 10) + 0.5)))
+	local n = tonumber(amount)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge then
+		n = 10
+	end
+	slot.emitter:Emit(math.max(1, math.floor(n + 0.5)))
 	emits += 1
 	if folder then
 		folder:SetAttribute("Emits", emits)

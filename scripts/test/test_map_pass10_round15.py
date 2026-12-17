@@ -14,7 +14,7 @@ class MapPass10Round15(unittest.TestCase):
         self.raw = WMC.read_text(encoding="utf-8")
         self.collect = self.raw[self.raw.index("local function collect()"):self.raw.index("workspace.DescendantAdded:Connect")]
         self.tick = self.raw[self.raw.index("local function tickCast(t)"):self.raw.index("task.spawn(function()")]
-        self.creatures = self.tick[self.tick.index("for _, c in ipairs(creatures) do"):]
+        self.creatures = self.tick[self.tick.index("for i = #creatures, 1, -1 do"):]
 
     def test_creatures_store_the_model_and_offset_not_a_frozen_base(self) -> None:
         self.assertNotIn("base = root.CFrame", self.collect)

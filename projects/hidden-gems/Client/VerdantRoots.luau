@@ -55,7 +55,8 @@ function Roots.play(payload: any): boolean
 	local targets = {}
 	for index = 1, math.min(#raw, Roots.TARGETS) do
 		local pos = raw[index]
-		if typeof(pos) == "Vector3" then
+		if typeof(pos) == "Vector3" and pos.X == pos.X and pos.Y == pos.Y and pos.Z == pos.Z
+			and math.abs(pos.X) ~= math.huge and math.abs(pos.Y) ~= math.huge and math.abs(pos.Z) ~= math.huge then
 			table.insert(targets, pos)
 		end
 	end

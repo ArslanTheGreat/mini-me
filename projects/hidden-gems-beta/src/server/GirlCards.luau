@@ -407,7 +407,9 @@ end
 function Cards.start()
 	-- Pass 127: a second start must not pull the remotes out from under a client that is already waiting.
 	local folder = ReplicatedStorage:FindFirstChild("GirlCardRemotes")
-	if folder and folder:FindFirstChild("State") and folder:FindFirstChild("SetParty") and folder:FindFirstChild("Reveal") and folder:FindFirstChild("Changed") then
+	if folder and folder:FindFirstChild("State") and folder:FindFirstChild("SetParty") and folder:FindFirstChild("SetMode") and folder:FindFirstChild("Reveal") and folder:FindFirstChild("Changed") then
+		revealEvent = folder:FindFirstChild("Reveal")
+		changedEvent = folder:FindFirstChild("Changed")
 		print("[Cards] remotes already in place, start skipped")
 		return "Cards already started"
 	end

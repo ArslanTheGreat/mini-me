@@ -131,8 +131,8 @@ local function shoot(name, distance, height, angle)
 	local headRoom = head and head.Instance.Name or "clear"
 	local toTarget = tp - camPos
 	local dist = toTarget.Magnitude
-	local ray = workspace:Raycast(camPos, toTarget.Unit * (dist - 0.5), params)
-	local sight = ray and ("blocked by " .. ray.Instance.Name) or "clear sight"
+	local ray = if dist > 0.5 then workspace:Raycast(camPos, toTarget.Unit * (dist - 0.5), params) else nil
+	local sight = if dist <= 0.5 then "too close to sight" else (ray and ("blocked by " .. ray.Instance.Name) or "clear sight")
 	_G.HG_CAM = { pos = camPos, look = tp }
 	holdCamera()
 	print(string.format("[Shot] %s | camera (%.1f, %.1f, %.1f), %.1f above floor y %.1f | %.1f studs to target | %s | head room %s",

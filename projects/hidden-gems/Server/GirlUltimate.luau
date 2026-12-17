@@ -328,6 +328,7 @@ function GirlUltimate.fire(player: Player): (boolean, string)
 		return false, "no character"
 	end
 	local outcome, roots = GirlUltimate.apply(player, family, root.Position)
+	player:SetAttribute("HG_UltReason", nil)
 	s.charge = 0
 	s.readyAt = os.clock() + Ultimate.COOLDOWN
 	s.fired += 1

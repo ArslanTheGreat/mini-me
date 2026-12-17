@@ -274,16 +274,25 @@ local function collectCast()
 end
 
 local function tickCast(t)
-	for _, c in ipairs(cast) do
-		local s = math.sin(t * c.cfg.speed + c.phase)
-		if c.joint and c.joint.Parent then
-			c.joint.Transform = c.base * CFrame.Angles(s * c.cfg.amp, 0, 0)
-		elseif c.part and c.part.Parent then
-			c.part.CFrame = c.base * CFrame.Angles(s * c.cfg.amp, 0, 0)
+	for i = #cast, 1, -1 do
+		local c = cast[i]
+		local alive = (c.joint and c.joint.Parent) or (c.part and c.part.Parent)
+		if not alive then
+			table.remove(cast, i)
+		else
+			local s = math.sin(t * c.cfg.speed + c.phase)
+			if c.joint and c.joint.Parent then
+				c.joint.Transform = c.base * CFrame.Angles(s * c.cfg.amp, 0, 0)
+			elseif c.part and c.part.Parent then
+				c.part.CFrame = c.base * CFrame.Angles(s * c.cfg.amp, 0, 0)
+			end
 		end
 	end
-	for _, c in ipairs(creatures) do
-		if c.part.Parent then
+	for i = #creatures, 1, -1 do
+		local c = creatures[i]
+		if not (c.part and c.part.Parent) or not (c.model and c.model.Parent) then
+			table.remove(creatures, i)
+		else
 			local pivot = c.model:GetPivot()
 			c.part.CFrame = pivot * c.offset * CFrame.new(0, math.sin(t * 1.4 + c.phase) * 0.12, 0)
 				* CFrame.Angles(0, math.sin(t * 0.6 + c.phase) * 0.12, 0)

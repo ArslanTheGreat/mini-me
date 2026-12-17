@@ -154,7 +154,7 @@ class SeamWalkTest(unittest.TestCase):
         slides = source.index("local tx, tz = -wz / length * length, wx / length * length")
         away = source.index("local ax, az = hx - px, hz - pz")
         escape = source.index("for index = 1, SeamWalk.NEIGHBOURS do")
-        hold = source.index('return px, pz, "hold"')
+        hold = source.rindex('return px, pz, "hold"')
         self.assertLess(wanted, slides, "the wanted step comes first")
         self.assertLess(slides, away, "the two slides come before the step away")
         self.assertLess(away, escape, "the escape comes after the step away")

@@ -181,7 +181,7 @@ class OneSharedDriver(unittest.TestCase):
         boot = (SRC / "server" / "UltimateBoot.luau")
         self.assertTrue(boot.is_file())
         self.assertIn('WaitForChild("GirlUltimate", 60)', boot.read_text(encoding="utf-8"))
-        self.assertIn("GirlUltimate.start()", boot.read_text(encoding="utf-8"))
+        self.assertIn("pcall(GirlUltimate.start)", boot.read_text(encoding="utf-8"))
         # the repo's own launcher calls it too, for the next studio push
         self.assertIn("GirlUltimate.start()", CAVERN.read_text(encoding="utf-8"))
 

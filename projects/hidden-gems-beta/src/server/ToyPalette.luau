@@ -195,6 +195,10 @@ end
 
 -- Interactables get a bright rim and a warm accent so a player knows where to walk.
 function ToyPalette.rimInteractables()
+	if workspace:FindFirstChild("HollowRings") then
+		print("[ToyPalette] Hollow Lanterns map found: toy rims skipped")
+		return 0
+	end
 	local rims = { "PlazaWellHead", "Shopfront", "Shop_Sign", "WellHead" }
 	local made = 0
 	for _, d in ipairs(workspace:GetDescendants()) do

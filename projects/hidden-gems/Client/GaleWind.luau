@@ -36,6 +36,7 @@ local function stop()
 	player:SetAttribute("HG_GaleWindSeconds", 0)
 	player:SetAttribute("HG_GaleWindParts", 0)
 	player:SetAttribute("HG_GaleWindActive", false)
+	player:SetAttribute("HG_GaleAirJump", 0)
 end
 
 -- payload.seconds is 6.0 from the contract. SprintWind reads HG_GaleVisualUntil and reuses its own emitters.

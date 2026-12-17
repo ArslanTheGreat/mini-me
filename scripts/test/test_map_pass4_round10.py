@@ -226,7 +226,7 @@ SETUP = r"""
 local SeamRush = (function()
 __RUSH_SOURCE__
 end)()
-SeamRush.start()
+SeamRush.start({ TIERS = { { id = "timber" }, { id = "dark" }, { id = "vault" } } })
 local carryLoop = SPAWNED[3].fn
 local function runCarryOnce()
   local co = coroutine.create(carryLoop)

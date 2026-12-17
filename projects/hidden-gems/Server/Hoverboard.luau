@@ -95,6 +95,10 @@ local function dropBoard(player)
 		r.diedConn:Disconnect()
 		r.diedConn = nil
 	end
+	if r.removeConn then
+		r.removeConn:Disconnect()
+		r.removeConn = nil
+	end
 	if r.weld then
 		r.weld:Destroy()
 	end
@@ -143,6 +147,13 @@ function Board.equip(player)
 		end
 	end)
 	riding[player].diedConn = diedConn
+	local removeConn
+	removeConn = player.CharacterRemoving:Connect(function()
+		if riding[player] and riding[player].character == c then
+			dropBoard(player)
+		end
+	end)
+	riding[player].removeConn = removeConn
 	hum.WalkSpeed = BOARD_SPEED
 	hum.UseJumpPower = true
 	hum.JumpPower = 46

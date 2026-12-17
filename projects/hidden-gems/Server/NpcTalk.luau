@@ -80,7 +80,6 @@ function NpcTalk.start()
 	if started then
 		return NpcTalk.dressed or 0
 	end
-	started = true
 	local remote = ReplicatedStorage:FindFirstChild(NpcTalk.REMOTE)
 	if not remote then
 		remote = Instance.new("RemoteEvent")
@@ -165,6 +164,7 @@ function NpcTalk.start()
 	workspace:SetAttribute("HG_TalkPrompts", prompts)
 	workspace:SetAttribute("HG_TalkClosed", closed)
 	NpcTalk.dressed = dressed
+	started = true
 	print(string.format("[NpcTalk] %d people have a Talk prompt, %d prompts made, %d lines at most",
 		dressed, prompts, NpcTalk.MAX_LINES))
 	return dressed
