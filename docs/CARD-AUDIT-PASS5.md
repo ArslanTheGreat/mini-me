@@ -124,4 +124,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass5_round16.py` failed first, then passed; pass 3 round 20 and pass 4 round 8 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 17 - card fit NaN size guard
+
+- **Fault / gap:** on an early frame or a late billboard size, `parent.AbsoluteSize` can be NaN in one axis; `slot.X < 1` is false for NaN, so the UIScale could be set to NaN and the card face could vanish.
+- **Fix:** before the pinned small-slot guard in `fit()`, return scale 1 when either slot axis is NaN. The pinned small-slot guard, scale floor and size listener stay.
+- **Test:** `scripts/test/test_card_pass5_round17.py` failed first, then passed; pass 3 round 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

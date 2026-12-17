@@ -609,6 +609,10 @@ function CardArt.draw(parent, g, opts)
 	scale.Parent = root
 	local function fit()
 		local slot = parent.AbsoluteSize
+		if slot.X ~= slot.X or slot.Y ~= slot.Y then
+			scale.Scale = 1
+			return
+		end
 		if slot.X < 1 or slot.Y < 1 then
 			scale.Scale = 1
 			return
