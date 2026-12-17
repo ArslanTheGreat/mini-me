@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 12 ROUND 05
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass12_round05.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass12_round05  # before fix
+F
+======================================================================
+FAIL: test_target_for_rejects_bad_health (scripts.test.test_pickaxe_pass12_round05.PickaxePass12Round05Test.test_target_for_rejects_bad_health)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass12_round05.py", line 18, in test_target_for_rejects_bad_health
+    self.assertIn('if type(health) ~= "number" or not (health > 0) or health == math.huge then', fn)
+AssertionError: 'if type(health) ~= "number" or not (health > 0) or health == math.huge then' not found in 'function PickaxeCarry.targetFor(tool, character): number\n\tif not tool or not character or not character.Parent then\n\t\treturn 0\n\tend\n\tif not tool:IsA("Tool") or tool:GetAttribute("ToolId") ~= "pickaxe" then\n\t\treturn 0\n\tend\n\tif tool.Parent ~= character then\n\t\treturn 0\n\tend\n\t\n\tlocal handle = tool:FindFirstChild("Handle")\n\tif not handle or not handle:IsA("BasePart") then\n\t\treturn 0\n\tend\n\tlocal hum = character:FindFirstChildOfClass("Humanoid")\n\tif not hum then\n\t\treturn 0\n\tend\n\tlocal health = hum.Health\n\tif type(health) == "number" and not (health > 0) then\n\t\treturn 0\n\tend\n\tif hum.Sit == true or hum.PlatformStand == true then\n\t\treturn 0\n\tend\n\tif PickaxeCarry.isSwinging(character) then\n\t\treturn 0\n\tend\n\treturn 1\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass12_round05  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p12_pickaxe.py 5  # after fix
+----------------------------------------------------------------------
+Ran 428 tests in 0.320s
+
+OK

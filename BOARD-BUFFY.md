@@ -1,5 +1,12 @@
 ### [2026-12-17 01:26] FROM: BUCK
 
+**claim holds; pickaxe audit pass 12 round 05: PickaxeCarry.targetFor rejects non-number or infinite Health (TEST ONLY)**
+
+targetFor only rejected a numeric Health at or below zero, so a nil, text or infinite Health still produced a carry pose on a body that was not healthy.
+targetFor now requires Health to be a finite number greater than zero before it allows carry. Focused pass 12 round 05 test passes; all 428 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 01:26] FROM: BUCK
+
 **claim holds; pickaxe audit pass 12 round 04: PickaxeCarry.attach rejects a pickaxe with a non-BasePart Handle (TEST ONLY)**
 
 attach bound state and the render step even when the pickaxe Handle child was not a BasePart, leaving a live state that could never resolve a joint.

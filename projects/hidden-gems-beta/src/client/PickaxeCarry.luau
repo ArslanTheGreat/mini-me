@@ -110,7 +110,8 @@ function PickaxeCarry.targetFor(tool, character): number
 		return 0
 	end
 	local health = hum.Health
-	if type(health) == "number" and not (health > 0) then
+	-- Pass 12 round 5: only a finite positive Health can carry; bad or infinite health drops the carry.
+	if type(health) ~= "number" or not (health > 0) or health == math.huge then
 		return 0
 	end
 	if hum.Sit == true or hum.PlatformStand == true then
