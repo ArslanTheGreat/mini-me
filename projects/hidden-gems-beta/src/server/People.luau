@@ -42,7 +42,14 @@ local function safeScale(value: any): number
 	return 1
 end
 
-local function faceOn(head: BasePart, accent: Color3, browColour: Color3)
+local function faceOn(head: BasePart, accent: Color3, browColour: Color3, style: string?)
+	style = style or "round"
+	local eyeWidth, eyeHeight, mouthWidth = 0.1, 0.14, 0.2
+	if style == "narrow" then
+		eyeWidth, eyeHeight, mouthWidth = 0.09, 0.1, 0.16
+	elseif style == "bright" then
+		eyeWidth, eyeHeight, mouthWidth = 0.11, 0.16, 0.24
+	end
 	local gui = Instance.new("SurfaceGui")
 	gui.Name = "Face"
 	gui.Face = Enum.NormalId.Front
@@ -54,7 +61,7 @@ local function faceOn(head: BasePart, accent: Color3, browColour: Color3)
 		e.BackgroundColor3 = Color3.fromRGB(48, 36, 34)
 		e.BorderSizePixel = 0
 		e.Position = UDim2.fromScale(x, 0.38)
-		e.Size = UDim2.fromScale(0.1, 0.14)
+		e.Size = UDim2.fromScale(eyeWidth, eyeHeight)
 		e.Parent = gui
 		local c = Instance.new("UICorner")
 		c.CornerRadius = UDim.new(1, 0)
@@ -72,7 +79,7 @@ local function faceOn(head: BasePart, accent: Color3, browColour: Color3)
 	mouth.BackgroundColor3 = accent
 	mouth.BorderSizePixel = 0
 	mouth.Position = UDim2.fromScale(0.4, 0.66)
-	mouth.Size = UDim2.fromScale(0.2, 0.05)
+	mouth.Size = UDim2.fromScale(mouthWidth, 0.05)
 	mouth.Parent = gui
 	local c = Instance.new("UICorner")
 	c.CornerRadius = UDim.new(1, 0)
@@ -149,7 +156,7 @@ function People.build(cfg): Model?
 		end
 	end
 	if head and head:IsA("BasePart") then
-		faceOn(head, cfg.accent or cfg.hair or shirt, cfg.hair or cfg.accent or shirt)
+		faceOn(head, cfg.accent or cfg.hair or shirt, cfg.hair or cfg.accent or shirt, cfg.face)
 	end
 
 	for _, d in ipairs(model:GetDescendants()) do

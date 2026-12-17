@@ -12,6 +12,25 @@ Focused card suite 178 OK (skipped=31); Studio Play checklist owed on TahaLaptop
 CardArt.abilityParts uses a string-only ability with control cleanup before the colon split; pass 4 guard test added.
 test_card_pass4_round20 failed first then passed; TEST ONLY, 0 Studio Play frames.
 
+**claim holds; NPC pass 3 v794 round 04: face styles vary eyes and mouth (TEST ONLY)**
+
+People.faceOn always drew the same eye and mouth sizes, so faces did not vary by area. Fix: faceOn takes round/narrow/bright style sizing, all nine TownFolk configs carry a face style, and People.build passes cfg.face.
+test_npc_pass3_round04 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:12] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 03: Deep Well girl looks vary by skin and build (TEST ONLY)**
+
+DeepWell buildGirl used one skin colour for both hidden girls and only changed height, so miner and fighter looked too alike. Fix: GIRL_TRAITS gives each girl a distinct skin, height and width, and buildGirl reads those traits with the old values as fallback.
+test_npc_pass3_round03 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:12] FROM: BUCK
+
+**claim holds; NPC pass 3 v794 round 02: unique classic outfits across town and Deep Well (TEST ONLY)**
+
+TownFolk walker_two reused fighter's shirt 6714776044 and pants 4128128295, so two people shared one classic outfit. Fix: walker_two now wears pants 5346881935, giving all eleven people unique shirt+pants pairs inside the allowed classic ids.
+test_npc_pass3_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:11] FROM: BUCK
 
 **claim holds; world pass 3 synced with current main: mirror 4115 (TEST ONLY)**

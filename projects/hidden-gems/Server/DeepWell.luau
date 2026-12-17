@@ -472,13 +472,20 @@ local GIRL_LOOK = {
 	fighter = { shirtId = 6714776044, pantsId = 4128128295 },
 }
 
+-- Classic look traits per girl, so the two hidden Deep Well girls read differently.
+local GIRL_TRAITS = {
+	miner = { skin = Color3.fromRGB(214, 166, 130), height = 0.98, width = 0.96 },
+	fighter = { skin = Color3.fromRGB(238, 204, 176), height = 1.08, width = 0.92 },
+}
+
 local function buildGirl(girl): Model?
 	local look = GIRL_LOOK[girl.id] or {}
+	local trait = GIRL_TRAITS[girl.id] or {}
 	local model = People.build({
 		id = girl.id,
 		name = girl.name,
 		role = "girl",
-		skin = Color3.fromRGB(232, 196, 168),
+		skin = trait.skin or Color3.fromRGB(232, 196, 168),
 		shirt = girl.accent,
 		trousers = Color3.fromRGB(48, 52, 66),
 		shirtId = look.shirtId,
@@ -487,8 +494,8 @@ local function buildGirl(girl): Model?
 		hairStyle = if girl.id == "miner" then "short" else "long",
 		hat = if girl.id == "miner" then "cap" else "none",
 		hatColour = Color3.fromRGB(240, 196, 70),
-		height = if girl.id == "miner" then 0.98 else 1.06,
-		width = 0.94,
+		height = trait.height or (if girl.id == "miner" then 0.98 else 1.06),
+		width = trait.width or 0.94,
 		accent = girl.accent,
 		lines = { girl.line },
 	})
