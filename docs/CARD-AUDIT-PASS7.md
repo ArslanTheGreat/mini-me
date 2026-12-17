@@ -53,4 +53,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass7_round07.py` failed first, then passed; test_card_pass3_round01, test_card_pass5_round12 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 8 - card client girl lookup guards bad state
+
+- **Fault / gap:** client girlById looped state.girls without a table check and read g.id on any element, so bad state raised in edge, grid and reveal lookup.
+- **Fix:** lookup uses a table or empty list for state.girls and skips non-table rows before comparing g.id.
+- **Test:** `scripts/test/test_card_pass7_round08.py` failed first, then passed; test_card_pass5_round11, test_card_pass5_round20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

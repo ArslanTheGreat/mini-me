@@ -1,5 +1,12 @@
 ### [2026-12-17 14:49] FROM: BUCK
 
+**claim holds; card pass 7 round 08: card client girl lookup guards bad state (TEST ONLY)**
+
+Fault/gap: client girlById looped state.girls without table check and read g.id on any element. Fix: lookup uses table or empty list and skips non-table rows, returns nil safely. No Boofy read-only file touched.
+test_card_pass7_round08 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:49] FROM: BUCK
+
 **claim holds; card pass 7 round 07: companion girl lookup guards bad state (TEST ONLY)**
 
 Fault/gap: companion girlById looped state.girls without a table check and read g.id on any element, so bad state raised. Fix: lookup uses a table or empty list and skips non-table rows, returning nil safely. No Boofy read-only file touched.
