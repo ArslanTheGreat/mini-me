@@ -115,3 +115,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** return false for any non-table g before the pinned nil and artId check; pending walk and comment kept.
 - **Test:** `scripts/test/test_card_pass8_round16.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** Clean 4-line awaitsPicture type guard present before the pending walk. TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - cleanArtId non-number guard
+
+- **Fault / gap:** cleanArtId called tonumber(value) directly, so a table or boolean upload value could raise instead of falling back to 0.
+- **Fix:** return 0 for any value that is not a string or number before the pinned tonumber line in cleanArtId; finite whole positive id checks and artId kept. Pass 7 round 1 guard count is scoped to the bondFraction block now that the same type guard appears in cleanArtId.
+- **Test:** `scripts/test/test_card_pass8_round17.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** Clean 4-line cleanArtId type guard present before tonumber. TEST ONLY, 0 Studio Play frames.

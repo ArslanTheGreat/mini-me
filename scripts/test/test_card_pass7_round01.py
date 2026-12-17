@@ -23,7 +23,7 @@ class CardPass7Round01(unittest.TestCase):
         self.assertIn("\tlocal raw = tonumber(value) or 0", block)
         self.assertLess(block.index(clean), block.index("\tlocal raw = tonumber(value) or 0"))
         self.assertIn("\treturn math.max(0, math.min(1, raw / 100))", block)
-        self.assertEqual(body.count(clean), 1)
+        self.assertEqual(block.count(clean), 1)
         self.assertEqual(ART.read_text(encoding="utf-8"), MAP.read_text(encoding="utf-8"))
 
 
