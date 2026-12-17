@@ -88,4 +88,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass7_round12.py` failed first, then passed; test_card_pass5_round16, test_card_pass6_round08 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 13 - tiny phone scroll bottom clamp
+
+- **Fault / gap:** when filters wrapped to many rows on a very narrow short phone, `scrollY` went past the screen bottom and the 80 px scroll floor sat below the viewport.
+- **Fix:** added a `maxScrollY = math.max(52, screenH - 80 - 60)` clamp; if `scrollY` is larger, clamp it and recompute `scrollH` before setting scroll position and size.
+- **Test:** `scripts/test/test_card_pass7_round13.py` failed first, then passed; test_card_pass5_round16, test_card_pass6_round08 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

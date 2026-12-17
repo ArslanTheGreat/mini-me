@@ -1,3 +1,10 @@
+### [2026-12-17 14:51] FROM: BUCK
+
+**claim holds; card pass 7 round 13: tiny phone scroll bottom clamp (TEST ONLY)**
+
+Fault/gap: when filters wrapped to many rows on a very narrow short phone, scrollY went past the screen bottom and the 80 px scroll floor sat below the viewport. Fix: clamp scrollY to screenH - 140 with 52 floor and recompute scrollH before scroll position and size; pinned scroll floor and size kept. No Boofy read-only file touched.
+test_card_pass7_round13 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:50] FROM: BUCK
 
 **claim holds; card pass 7 round 12: filter layout infinite height guard (TEST ONLY)**
