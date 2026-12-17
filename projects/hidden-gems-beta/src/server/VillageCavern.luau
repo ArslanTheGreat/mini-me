@@ -752,11 +752,11 @@ local function buildTier(parent: Instance, tier: Tier, ledgeY: number)
 		local stageZ = zc + 6
 		-- the stage is stone now: a slate slab, a lighter inset, and only a thin violet rim so it
 		-- still reads as a marked arena without turning the floor into a purple rug
-		part(model, "Arena floor", Vector3.new(24, 0.6, 24), CFrame.new(x, y + 0.3, stageZ), Color3.fromRGB(146, 150, 156), Enum.Material.Slate)
-		part(model, "Arena inset", Vector3.new(20, 0.62, 20), CFrame.new(x, y + 0.32, stageZ), Color3.fromRGB(178, 182, 188), Enum.Material.Cobblestone)
+		part(model, "Arena floor", Vector3.new(24, 0.6, 24), CFrame.new(x, y + 0.3, stageZ), Color3.fromRGB(112, 116, 122), Enum.Material.Slate)
+		part(model, "Arena inset", Vector3.new(20, 0.62, 20), CFrame.new(x, y + 0.32, stageZ), Color3.fromRGB(132, 136, 142), Enum.Material.Cobblestone, { CanCollide = false, CanQuery = false, CanTouch = false })
 		for _, edge in ipairs({ -1, 1 }) do
-			part(model, "Arena rim", Vector3.new(24, 0.66, 0.5), CFrame.new(x, y + 0.34, stageZ + edge * 12), Color3.fromRGB(150, 120, 220), Enum.Material.Neon, { Transparency = 0.35 })
-			part(model, "Arena rim", Vector3.new(0.5, 0.66, 24), CFrame.new(x + edge * 12, y + 0.34, stageZ), Color3.fromRGB(150, 120, 220), Enum.Material.Neon, { Transparency = 0.35 })
+			part(model, "Arena rim", Vector3.new(24, 0.66, 0.5), CFrame.new(x, y + 0.34, stageZ + edge * 12), Color3.fromRGB(110, 92, 160), Enum.Material.Glass, { Transparency = 0.55, CanCollide = false, CanQuery = false, CanTouch = false })
+			part(model, "Arena rim", Vector3.new(0.5, 0.66, 24), CFrame.new(x + edge * 12, y + 0.34, stageZ), Color3.fromRGB(110, 92, 160), Enum.Material.Glass, { Transparency = 0.55, CanCollide = false, CanQuery = false, CanTouch = false })
 		end
 		local stageLight = Instance.new("PointLight")
 		stageLight.Range = 28
