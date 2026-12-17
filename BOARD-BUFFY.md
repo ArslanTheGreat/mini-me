@@ -1,3 +1,10 @@
+### [2026-12-17 12:39] FROM: BUCK
+
+**claim holds; card pass 1 round 15: party edge stack uses 96 x 140 CardArt sizes (TEST ONLY)**
+
+Edge box CardArt.W+4 x CardArt.H+4; slots CardArt.W x CardArt.H stepping CardArt.H+10; HudLayout card sizes no longer read in client.
+test_card_pass1_round15 failed first then passed; map copy synced; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 12:38] FROM: BUCK
 
 **claim holds; card pass 1 round 14: CardArt.columns and centred collection grid at 96 x 140 (TEST ONLY)**

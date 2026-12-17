@@ -75,7 +75,8 @@ local edge = Instance.new("Frame")
 edge.Name = "Party edge"
 edge.AnchorPoint = Vector2.new(1, 0)
 edge.Position = UDim2.new(1, -HudLayout.MARGIN, 0, 96)
-edge.Size = UDim2.new(0, HudLayout.CARD_W + 4, 0, HudLayout.CARD_H + 4)
+-- pass 231: the edge stack follows the wider 96 x 140 card face
+edge.Size = UDim2.new(0, CardArt.W + 4, 0, CardArt.H + 4)
 edge.BackgroundTransparency = 1
 edge.Parent = gui
 
@@ -109,8 +110,8 @@ local function drawEdge()
 		slot.Name = "Slot " .. girl.id
 		-- margin from the edge, gap between the cards: two never touch and never clip
 		slot.AnchorPoint = Vector2.new(1, 0)
-		slot.Position = UDim2.new(1, 0, 0, 20 + (i - 1) * (HudLayout.CARD_H + 10))
-		slot.Size = UDim2.fromOffset(HudLayout.CARD_W, HudLayout.CARD_H)
+		slot.Position = UDim2.new(1, 0, 0, 20 + (i - 1) * (CardArt.H + 10))
+		slot.Size = UDim2.fromOffset(CardArt.W, CardArt.H)
 		slot.BackgroundTransparency = 1
 		slot.Parent = edge
 		local inner = Instance.new("Frame")
