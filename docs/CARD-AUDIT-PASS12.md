@@ -129,3 +129,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** clean control characters from the id before the announceCard ready print
 - **Test:** `scripts/test/test_card_pass12_round18.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
 - **Proof:** GirlCardsClient cleans control characters from the girl id in the announceCard ready print. TEST ONLY, 0 Studio Play frames.
+
+## Round 19 - back drop top line
+
+- **Fault / gap:** the billboard back drop had a lower base line but no quiet top line, so the top edge stayed soft
+- **Fix:** add a quiet neutral stone Back drop top line inside the back drop near its top edge
+- **Test:** `scripts/test/test_card_pass12_round19.py` failed first, then passed; focused card suite OK (skipped=34); count mirror 2 OK; BETA and map copies identical.
+- **Proof:** GirlCompanions adds a Back drop top line inside the billboard back drop. TEST ONLY, 0 Studio Play frames.

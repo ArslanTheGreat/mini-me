@@ -141,6 +141,16 @@ local function makeCard(slot, girl)
 	backDropEdge.Transparency = 0.7
 	backDropEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	backDropEdge.Parent = backDrop
+	local backDropTop = Instance.new("Frame")
+	backDropTop.Name = "Back drop top"
+	backDropTop.AnchorPoint = Vector2.new(0.5, 0.5)
+	backDropTop.Position = UDim2.fromScale(0.5, 0.055)
+	backDropTop.Size = UDim2.fromScale(0.82, 0.012)
+	backDropTop.BackgroundColor3 = Color3.fromRGB(110, 103, 92)
+	backDropTop.BackgroundTransparency = 0.88
+	backDropTop.BorderSizePixel = 0
+	backDropTop.ZIndex = 0
+	backDropTop.Parent = backDrop
 	local backDropBase = Instance.new("Frame")
 	backDropBase.Name = "Back drop base"
 	backDropBase.AnchorPoint = Vector2.new(0.5, 0.5)
