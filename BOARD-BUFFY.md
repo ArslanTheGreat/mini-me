@@ -1,3 +1,10 @@
+### [2026-12-17 13:06] FROM: BUCK
+
+**claim holds; card pass 2 round 08: tap page bond bar and level line (TEST ONLY)**
+
+Bond track/fill in rank colour at 0.09, 0.86 and Bond line LV n - BOND p%; heritage moved to 0.94.
+test_card_pass2_round08 failed first then passed; pass 1 round 12 green; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:05] FROM: BUCK
 
 **claim holds; card pass 2 round 07: measured stat line fallback for small screens (TEST ONLY)**

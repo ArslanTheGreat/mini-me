@@ -63,4 +63,11 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round07.py` failed first, then passed; pass 1 round 9 and card plate / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 8 - tap page bond bar and level line
+
+- **Fault / gap:** the tap page showed gem, trade and rarity only; level and bond were readable only in the small card-face stat strip. On small screens the page had no clear bond readout.
+- **Fix:** `CardArt.page` now applies the same finite and range guards as `draw`, then draws a `Bond track` 0.82 x 0.022 at 0.09, 0.86 in `RARITY_BAR_INK`, a `Bond fill` sized by `math.clamp(rawBond, 0, 1)` in rank colour, and a `Bond line` `LV %d - BOND %d%%` at 0.09, 0.888 in `BuilderSansBold` `PAPER`. Heritage moves from y 0.88 h 0.07 to y 0.94 h 0.05 so nothing overlaps. One `TextScaled = true` remains.
+- **Test:** `scripts/test/test_card_pass2_round08.py` failed first, then passed; pass 1 rounds 9 and 12 and card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

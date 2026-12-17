@@ -732,6 +732,18 @@ function CardArt.page(parent, g, opts)
 		end
 	end
 	local rank = RANK[g.rarity] or RANK.Rough
+	-- pass 232: same level and bond guards as the card face, shown on the page as a bond bar
+	local rawCount = tonumber(opts.count) or tonumber(g.level) or 0
+	if rawCount ~= rawCount or rawCount == math.huge or rawCount == -math.huge then
+		rawCount = 0
+	end
+	local level = math.max(1, math.floor(rawCount))
+	local rawBond = tonumber(opts.bond) or 0
+	if rawBond ~= rawBond or rawBond == math.huge or rawBond == -math.huge then
+		rawBond = 0
+	end
+	rawBond = math.max(0, math.min(1, rawBond))
+	local bondPercent = math.floor(rawBond * 100 + 0.5)
 	-- the framed description page: same stone frame, rank band and title bar as the card face
 	local page = frame(parent, "Page", UDim2.fromScale(0, 0), UDim2.fromScale(1, 1), FRAME)
 	page.BackgroundTransparency = 0
@@ -792,9 +804,17 @@ function CardArt.page(parent, g, opts)
 		string.format("%s gem   -   %s trade   -   %s", g.family or "", g.role or "", g.rarity or ""))
 	facts.TextXAlignment = Enum.TextXAlignment.Left
 	facts.ZIndex = 5
+	local bondTrack = frame(page, "Bond track", UDim2.fromScale(0.09, 0.86), UDim2.fromScale(0.82, 0.022), RARITY_BAR_INK)
+	bondTrack.ZIndex = 2
+	local bondFill = frame(bondTrack, "Bond fill", UDim2.fromScale(0, 0), UDim2.fromScale(math.clamp(rawBond, 0, 1), 1), rank.colour)
+	bondFill.ZIndex = 3
+	local bondLine = text(page, "Bond line", { x = 0.09, y = 0.888, w = 0.82, h = 0.045 }, Enum.Font.BuilderSansBold, PAPER,
+		string.format("LV %d - BOND %d%%", level, bondPercent))
+	bondLine.TextXAlignment = Enum.TextXAlignment.Left
+	bondLine.ZIndex = 5
 	-- Pass 108: heritage is a plain label on the tap page only. It never shows on the card face.
 	if g.heritage and g.heritage ~= "" then
-		local heritageLine = text(page, "Heritage", { x = 0.09, y = 0.88, w = 0.82, h = 0.07 }, Enum.Font.BuilderSans,
+		local heritageLine = text(page, "Heritage", { x = 0.09, y = 0.94, w = 0.82, h = 0.05 }, Enum.Font.BuilderSans,
 			trimOf(g), g.heritage)
 		heritageLine.TextXAlignment = Enum.TextXAlignment.Left
 		heritageLine.TextTransparency = 0.25
