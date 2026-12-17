@@ -108,3 +108,10 @@
 - Fix: Add PickaxeJuice.hitStreakHot(streak) clamped to 0..0.24 and 1.0..1.25, multiply slash hotMix by it after the flat streak add in PickaxeJuiceClient.
 - Test: `scripts/test/test_pickaxe_feel_pass5_round15.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 16: Streak spark lift
+
+- Fault: Hit streak left the spark spray angle unchanged, so follow-up hits did not rise more.
+- Fix: Add PickaxeJuice.hitStreakSparkUp(streak) clamped to 0..0.24 and 1.0..1.3, lift the spark up bias by it in PickaxeJuiceClient.
+- Test: `scripts/test/test_pickaxe_feel_pass5_round16.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
