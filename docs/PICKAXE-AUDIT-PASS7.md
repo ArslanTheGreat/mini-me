@@ -115,3 +115,10 @@
 - Fix: Add PickaxeJuice.hitStreakSlashStagger(streak) clamped to 0..0.24 and 0.8..1.0, tighten the slash delay by it before startFade, and keep the pass 6 round 13 pins.
 - Test: `scripts/test/test_pickaxe_feel_pass7_round16.py` failed first then passed.
 - Proof: TEST ONLY, 0 Studio Play frames.
+
+## Round 17: Streak impact bar hold
+
+- Fault: Hit streak kept the same impact bar hold, so the streak bar faded as fast as the first hit.
+- Fix: Add PickaxeJuice.hitStreakBarHold(streak) clamped to 0..0.24 and 1.0..1.25, extend barSeconds by it before the bar layout, and keep the pass 7 round 14 pin.
+- Test: `scripts/test/test_pickaxe_feel_pass7_round17.py` failed first then passed.
+- Proof: TEST ONLY, 0 Studio Play frames.
