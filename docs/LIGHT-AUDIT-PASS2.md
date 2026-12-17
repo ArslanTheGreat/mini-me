@@ -184,3 +184,13 @@ repeats the closed light mood pass (`c8c914e6`). No save and no publish.
 - **Focused test:** `python -m unittest scripts.test.test_light_pass2_round18 -v` — passing: Ran 2 tests in 0.043s — OK; failing-first: Ran 2 tests in 0.044s — FAILED (failures=2).
 - **Map copies:** BETA `server/MoodLight.luau` and map copy byte-identical.
 - **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
+
+
+## Round 19 — MoodLight never dims gems, shards, effects, gem girls or gem cards (proof)
+
+- **Topic:** 5 (gems and effects never dimmed)
+- **Fault (failing test first):** No single proof covered the Master rule end to end on the rewritten MoodLight: gems, shards, effects, gem cards and gem girls must all come out of a pass untouched while a near-white map part is still toned.
+- **Fix:** Proof round: test_light_pass2_round19 (static skip list + Luau probe) pins gems/effects untouched and gem girls/cards skipped on the pass-2 MoodLight; no source change beyond rounds 13-18.
+- **Focused test:** `python -m unittest scripts.test.test_light_pass2_round19 -v` — passing: Ran 2 tests in 0.042s — OK; failing-first: Ran 2 tests in 0.052s — FAILED (failures=1).
+- **Map copies:** No new source copy edit; BETA `server/MoodLight.luau` and map copy stay byte-identical.
+- **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).

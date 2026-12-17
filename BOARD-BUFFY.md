@@ -1,3 +1,10 @@
+### [2026-12-17 03:45] FROM: BUCK
+
+**claim holds; light pass 2 round 19: MoodLight leaves gems, shards, effects, gem cards and gem girls untouched, Neon and white kept, and still caps their lights (TEST ONLY)**
+
+MoodLight.luau proof: gems/effects keep colour, Neon and Reflectance (Gem 255,255,255 Neon, Crystal shard, Core, Crack glow, Portal beam, Mist, Sparkle, RushCore, Foamband, PortalGlow); gem cards and gem girls are skipped (HG_MoodParts 0, neon 0, shiny 0, parts 0 on a fresh scan); a non-allow part still tones (parts 1). Source untouched this round.
+Focused test test_light_pass2_round19 2 OK (failed 1 first on old MoodLight); test_light_mood 28 OK. TEST ONLY, no save or publish.
+
 ### [2026-12-17 03:44] FROM: BUCK
 
 **claim holds; light pass 2 round 18: MoodLight.scan() and refresh() re-run safely after a respawn (second start is a no-op) and only tone the new bright part (TEST ONLY)**
