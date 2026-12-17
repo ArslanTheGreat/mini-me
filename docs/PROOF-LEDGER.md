@@ -1394,4 +1394,5 @@ One row per world audit pass 1 round (1 to 20), one row per world audit pass 2 r
 | card pass 4 | 19 | Fault/gap: whitespace-only name measured through all sizes. Fix: getNameSize returns NAME_MIN when string.find(safe, "%S") is nil, after pinned empty guard; size list, pcall and word check kept. No Boofy read-only file touched. | pending | TEST ONLY |
 | world pass 3 | 9 | Fault: BETA UndergroundLight accepted NaN/inf Vector3 cave zone attributes. Fix: added finiteBoxPoint guard for Min/Max attributes like map. | 6bd6bae5 | TEST ONLY |
 | world pass 3 | 10 | Fault: BETA UndergroundLight did not save/restore Atmosphere density/haze/color, so cave haze could linger outside. Fix: added surface atmos fields and saved fallback restore like map. | d79a57ab | TEST ONLY |
-| world pass 3 | 11 | Fault: WorldMotion forge glow ran Brightness 1.3. Fix: lowered ForgeGlow to 1.15 in BETA and map, keeping Range 30 and warm colour. | pending | TEST ONLY |
+| world pass 3 | 11 | Fault: WorldMotion forge glow ran Brightness 1.3. Fix: lowered ForgeGlow to 1.15 in BETA and map, keeping Range 30 and warm colour. | 14342bbf | TEST ONLY |
+| world pass 3 | 12 | Fault: TravelDoors door lamp ran Brightness 1.4. Fix: lowered lintel gem lamp to 1.15 in BETA and map, keeping Range 20, colour and prompt. | pending | TEST ONLY |

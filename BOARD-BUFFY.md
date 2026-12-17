@@ -1,3 +1,9 @@
+### [2026-12-17 14:12] FROM: BUCK
+
+**claim holds; world pass 3 round 12: Travel door lamp brightness lowered below glare (TEST ONLY)**
+
+Lowered TravelDoors lintel gem PointLight Brightness from 1.4 to 1.15 in BETA and map; Range 20, gem colour, non-colliding gem and TravelPrompt kept. Focused test failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:11] FROM: BUCK
 
 **claim holds; world pass 3 synced with current main: mirror 4115 (TEST ONLY)**

@@ -437,7 +437,7 @@ local function buildDoor(holder: Instance, door, index: number, yaw: number)
 		lamp = Instance.new("PointLight")
 		lamp.Parent = gem
 	end
-	lamp.Brightness = 1.4
+	lamp.Brightness = 1.15
 	lamp.Range = 20
 	lamp.Color = Cfg.code.gem
 	lamp.Shadows = false

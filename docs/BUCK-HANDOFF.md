@@ -1,3 +1,8 @@
+## Update 2026-12-17 14:12 Central (Thursday) (BUCK) - world audit pass 2 round 12 (TEST ONLY)
+
+- **Round 12:** TravelDoors lintel lamp in BETA and map now uses Brightness 1.15 (was 1.4) with Range 20 and prompt unchanged; copies identical; test_world_pass3_round12 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
 ## Update 2026-12-17 14:11 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
 
 - Merged current main keeping both sides; merged test count 4115 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.

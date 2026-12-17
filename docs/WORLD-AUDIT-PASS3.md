@@ -92,4 +92,11 @@ TahaLaptop.
 - **Test:** `scripts/test/test_world_pass2_round11.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 12 - Travel door lamp brightness lowered below glare
+
+- **Fault / gap:** `server/TravelDoors.luau` set every door lintel gem PointLight to Brightness 1.4 at Range 20 in both BETA and map copies, making the door gem bloom hot at night instead of reading as a quiet rift-coloured marker.
+- **Fix:** Lowered the travel door lamp Brightness to 1.15 in both BETA and map copies; kept Range 20, `Cfg.code.gem` colour, shadows off, non-colliding/non-touch gem and the TravelPrompt contract unchanged.
+- **Test:** `scripts/test/test_world_pass2_round12.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
