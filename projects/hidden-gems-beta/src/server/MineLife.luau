@@ -667,6 +667,10 @@ local function startRemotes()
 		local now = os.clock()
 		if now - (swingAt[player] or -1) < swingGap(player) then return end
 		swingAt[player] = now
+		-- Pass 4 round 3: only a Vector3 aim reaches swingReach; a malformed payload falls back to facing.
+		if dir ~= nil and typeof(dir) ~= "Vector3" then
+			dir = nil
+		end
 		local hits = swingReach(player, dir)
 		local ch = player.Character
 		local handPart = ch and (ch:FindFirstChild("Right Arm") or ch:FindFirstChild("HumanoidRootPart"))
