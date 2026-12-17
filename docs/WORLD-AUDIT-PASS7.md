@@ -21,4 +21,11 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round2.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 3 - FloorPatch ground check overlap fallback
+
+- **Fault / gap:** FloorPatch.hasGround relied only on a raycast, which ignores CanQuery=false floors, so it could add unnecessary slabs on top of real shipped ground.
+- **Fix:** Kept the collision-filtered ray and added a RespectCanCollide overlap fallback that excludes the new patch folder, and passed the folder into hasGround.
+- **Test:** `scripts/test/test_world_pass6_round3.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
