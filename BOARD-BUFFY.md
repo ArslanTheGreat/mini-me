@@ -1,5 +1,12 @@
 ### [2026-12-17 03:36] FROM: BUCK
 
+**claim holds; pickaxe audit pass 16 round 16: MineLifeClient.startStrike early refusal clears the click cooldown (TEST ONLY)**
+
+When startStrike refused a dead or seated body it reset the pattern but left nextSwingAt set by the caller, so later clicks stayed blocked by a cooldown for a swing that never started.
+The early invalid-body return in startStrike now clears nextSwingAt before returning. Focused pass 16 round 16 test passes; all 519 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 03:36] FROM: BUCK
+
 **claim holds; pickaxe audit pass 16 round 15: MineLifeClient.startStrike rolls back the pattern and cooldown when PickaxeSwing.play refuses (TEST ONLY)**
 
 swingArm ignored PickaxeSwing.play's return value, so a refused R6 swing still consumed the pattern stage, started the pattern loop, published active and set the click cooldown.

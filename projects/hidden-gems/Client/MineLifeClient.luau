@@ -397,6 +397,8 @@ local function startStrike(stage: number)
 		PickaxeClip.patternReset(pattern)
 		stopPatternLoop()
 		publishPattern(0, "idle", false)
+		-- Pass 16 round 16: an early refusal must not leave a click cooldown behind.
+		nextSwingAt = 0
 		return
 	end
 	-- Pass 16 round 8: a non-nil SeatPart refuses the strike even when Sit has not flipped yet.

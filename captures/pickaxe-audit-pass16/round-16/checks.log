@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 16 ROUND 16
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass16_round16.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round16  # before fix
+F
+======================================================================
+FAIL: test_start_strike_early_refusal_clears_cooldown (scripts.test.test_pickaxe_pass16_round16.PickaxePass16Round16Test.test_start_strike_early_refusal_clears_cooldown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass16_round16.py", line 19, in test_start_strike_early_refusal_clears_cooldown
+    self.assertIn("nextSwingAt = 0", block)
+AssertionError: 'nextSwingAt = 0' not found in 'if not hum or (type(hum.Health) == "number" and not (hum.Health > 0)) or hum.Sit == true or hum.PlatformStand == true then\n\t\tPickaxeClip.patternReset(pattern)\n\t\tstopPatternLoop()\n\t\tpublishPattern(0, "idle", false)\n\t\treturn\n\tend\n\t\n\tif hum.SeatPart ~= nil then\n\t\tPickaxeClip.patternReset(pattern)\n\t\tstopPatternLoop()\n\t\tpublishPattern(0, "idle", false)\n\t\treturn\n\tend\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass16_round16  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 captures/p16_pickaxe.py 16  # after fix
+----------------------------------------------------------------------
+Ran 519 tests in 0.538s
+
+OK
