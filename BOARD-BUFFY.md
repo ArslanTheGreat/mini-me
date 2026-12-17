@@ -1,5 +1,13 @@
 ### [2026-12-17 05:03] FROM: BUCK
 
+**claim holds; movement audit pass 22 round 18: GaleWind.play refuses an orphan character after the dead parent check (TEST ONLY)**
+
+Fault: GaleWind.play checked if character.Parent == nil and player.Character ~= character then return false end; because character was just read from player.Character the second test was always false, so the guard never refused and the wind started on an unparented body.
+Fix: The parent guard is now if character.Parent == nil then return false end, so an orphan character is refused before any root, Humanoid or attribute write.
+Checks: focused `test_movement_pass22` round 18 passes after failing first on old source; map copy synced; `BASELINE OK`; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 05:03] FROM: BUCK
+
 **claim holds; movement audit pass 22 round 17: FootIK step sanitizes a non-finite stored fade weight before writing control Weight (TEST ONLY)**
 
 Fault: FootIK.step read the stored fade weight from state and eased it without a finite guard; a NaN stored weight made weight ~= stored weight always true and wrote NaN into control.Weight every frame, and an infinite weight stayed infinite.

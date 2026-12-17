@@ -131,3 +131,10 @@ Every round is TEST ONLY: each test failed first on old source, then passed afte
 **Play check:** stand on a stair edge with a probe setting the leg Weight to NaN or math.huge and read the IKControl.Weight: it starts at 0, fades to 1 on the plant and 0 on release as a finite number; no NaN reaches IKControl.Weight.
 **New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
 
+### Round 18 - GaleWind.play refuses an orphan character after the dead parent check (fix)
+**Roasted:** GaleWind.play checked if character.Parent == nil and player.Character ~= character then return false end; because character was just read from player.Character the second test was always false, so the guard never refused and the wind started on an unparented body.
+**Fixed:** The parent guard is now if character.Parent == nil then return false end, so an orphan character is refused before any root, Humanoid or attribute write.
+**Verified:** TEST ONLY. Round 18 test failed first on old source, then passed after the fix; map copies synced; `python3 scripts/baseline.py verify` prints BASELINE OK. Heading posted on `BOARD-BUFFY.md` from BUCK in Central time.
+**Play check:** cast Long Wind while a probe sets player.Character.Parent to nil: GaleWind.play returns false, HG_GaleWindActive stays false and no emitters start; a normal parented character still gets the 6 s wind as before.
+**New problems:** No round marked done; real Studio Play frames on Master's MP4 clips are owed for all rounds; no Studio Play done.
+
