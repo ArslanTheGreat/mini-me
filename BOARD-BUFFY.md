@@ -1,5 +1,12 @@
 ### [2026-12-17 13:21] FROM: BUCK
 
+**claim holds; NPC pass 2 v794 round 05: walkers pause for nearby players (TEST ONLY)**
+
+Walkers ignored players and could walk through them. Fix: when the nearest player is inside 4 studs, set entry.pause = 1.2, stop with MoveTo(root.Position), and play idle gait until the timer runs out.
+test_npc_pass2_round05 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 13:21] FROM: BUCK
+
 **claim holds; NPC pass 2 v794 round 04: walk gait swings around X (TEST ONLY)**
 
 Walk hips and shoulders used Z roll, so legs swung sideways instead of forward. Fix: animateWalk writes CFrame.Angles(swing * amp, 0, 0) on hips and opposite values on shoulders, C0 only.

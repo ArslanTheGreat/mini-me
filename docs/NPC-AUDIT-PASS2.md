@@ -31,4 +31,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass2_round04.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 5 - walkers pause for nearby players
+
+- **Fault / gap:** Walkers ignored players and could walk through them. Fix: when the nearest player is inside 4 studs, set entry.pause = 1.2, stop with MoveTo(root.Position), and play idle gait until the timer runs out.
+- **Test:** `scripts/test/test_npc_pass2_round05.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
