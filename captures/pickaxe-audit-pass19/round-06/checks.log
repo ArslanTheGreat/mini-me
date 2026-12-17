@@ -1,0 +1,34 @@
+PICKAXE AUDIT PASS 19 ROUND 06
+STATUS: TEST ONLY - Studio Play is not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass19_round06.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round06  # before fix
+F
+======================================================================
+FAIL: test_measure_requires_a_basepart_hand (scripts.test.test_pickaxe_pass19_round06.PickaxePass19Round06Test.test_measure_requires_a_basepart_hand)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/0ffd631a775742d023006a26/scripts/test/test_pickaxe_pass19_round06.py", line 19, in test_measure_requires_a_basepart_hand
+    self.assertIn(guard, measure)
+AssertionError: 'if not handle or not hand or not handle:IsA("BasePart") or not hand:IsA("BasePart") then' not found in 'local function measure(character, state, label: string)\n\tlocal _, handle = toolOf(character)\n\tlocal hand = handOf(character)\n\tif not handle or not hand or not handle:IsA("BasePart") then\n\t\treturn\n\tend\n\t\n\tlocal headEnd = (handle :: BasePart).CFrame * Vector3.new(-(handle :: BasePart).Size.X * 0.5, 0, 0)\n\tcharacter:SetAttribute("HG_Handle" .. label, (handle :: BasePart).CFrame.Position)\n\tcharacter:SetAttribute("HG_Head" .. label, headEnd)\n\tcharacter:SetAttribute("HG_Hand" .. label, (hand :: BasePart).CFrame.Position)\n\tcharacter:SetAttribute("HG_HandToHead" .. label, ((hand :: BasePart).CFrame.Position - headEnd).Magnitude)\n\tif state then\n\t\tstate[label] = true\n\tend\nend\n\n\n\n\n\n\n\n\n\n\n\n\nlocal writerBound = false\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass19_round06  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after pass 19 fixes
+..................................................................sssssss..s...................................................................................................................................................s......................................................................ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss...................................................sssssssss..s......ssssssssssssssssssssssssssssssssssssssss..........................................................................................s.........................sss...............................................
+----------------------------------------------------------------------
+Ran 729 tests in 0.321s
+
+OK (skipped=223)
+
+COMMIT: 67bad564 (round 6 fix, test, ledger and heading commit on main)

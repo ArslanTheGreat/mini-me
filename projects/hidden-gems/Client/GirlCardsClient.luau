@@ -629,6 +629,8 @@ cinemaLine.TextColor3 = Color3.fromRGB(186, 146, 84)
 cinemaLine.Text = "her card is yours  -  tap to skip"
 cinemaLine.TextXAlignment = Enum.TextXAlignment.Center
 cinemaLine.TextTruncate = Enum.TextTruncate.AtEnd
+cinemaLine.TextStrokeColor3 = Color3.fromRGB(8, 6, 10)
+cinemaLine.TextStrokeTransparency = 0.4
 cinemaLine.ZIndex = 41
 cinemaLine.Parent = cinema
 
@@ -687,6 +689,9 @@ local function announceCard(girlId)
 			chipId = "?"
 		end
 		revealChip.Text = "New card: " .. chipId .. "  -  tap"
+	end
+	if string.find(revealChip.Text, "%c") then
+		revealChip.Text = string.gsub(revealChip.Text, "%c+", " ")
 	end
 	local chipViewW = (workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize.X) or 320
 	if chipViewW ~= chipViewW or chipViewW < 1 then
@@ -828,7 +833,11 @@ end
 
 -- Pass 90: the CARDS button is gone. C still opens the page, and the bag has a CARDS slot that calls this.
 local function togglePage(on)
-	page.Visible = (on ~= nil) and on or not page.Visible
+	if type(on) == "boolean" then
+		page.Visible = on
+	else
+		page.Visible = not page.Visible
+	end
 	if page.Visible then
 		layoutFilters()
 		drawPageNow()

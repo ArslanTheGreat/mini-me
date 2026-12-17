@@ -235,7 +235,8 @@ end
 local function measure(character, state, label: string)
 	local _, handle = toolOf(character)
 	local hand = handOf(character)
-	if not handle or not hand or not handle:IsA("BasePart") then
+	-- Pass 19 round 6: a non-BasePart hand named Right Arm must not be cast to a BasePart.
+	if not handle or not hand or not handle:IsA("BasePart") or not hand:IsA("BasePart") then
 		return
 	end
 	-- Pass 156 measured the mesh: head at -X, butt at +X. The proof reads the head end at -X.

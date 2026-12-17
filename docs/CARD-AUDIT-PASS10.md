@@ -73,3 +73,52 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** after the pass 9 reveal fallback, replace an empty cinema name by a question mark
 - **Test:** `scripts/test/test_card_pass10_round10.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** GirlCardsClient playReveal sets ? when the final cinema heading text is empty. TEST ONLY, 0 Studio Play frames.
+
+## Round 11 - toggle page boolean guard
+
+- **Fault / gap:** the public HG_openCards entry assigned its argument straight to page.Visible, so a non-boolean argument could raise a property type error
+- **Fix:** assign only boolean arguments to page.Visible and toggle for any other value
+- **Test:** `scripts/test/test_card_pass10_round11.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** GirlCardsClient togglePage accepts only a boolean argument and toggles otherwise. TEST ONLY, 0 Studio Play frames.
+
+## Round 12 - back shadow base line
+
+- **Fault / gap:** the billboard outer shadow had an edge stroke but no lower base line, so its bottom depth read flat against stone
+- **Fix:** add a quiet neutral stone Back shadow base line inside the outer shadow at 0.5, 0.92
+- **Test:** `scripts/test/test_card_pass10_round12.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** GirlCompanions adds a neutral Back shadow base line inside the outer shadow before the back drop. TEST ONLY, 0 Studio Play frames.
+
+## Round 13 - cinema hint stroke
+
+- **Fault / gap:** the reveal hint line had no dark text stroke, so gold letters washed out over a bright scene
+- **Fix:** add a quiet dark text stroke to cinemaLine at 0.4 transparency
+- **Test:** `scripts/test/test_card_pass10_round13.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** GirlCardsClient cinemaLine gets a dark BuilderSans hint stroke for bright scenes. TEST ONLY, 0 Studio Play frames.
+
+## Round 14 - token plate top highlight
+
+- **Fault / gap:** the token medallion had a ring and edge but no top highlight on its dark plate
+- **Fix:** add an 8 x 1 neutral highlight Plate top inside the token plate above the token
+- **Test:** `scripts/test/test_card_pass10_round14.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** CardArt adds a Plate top highlight inside the token plate before the token is drawn. TEST ONLY, 0 Studio Play frames.
+
+## Round 15 - page base line
+
+- **Fault / gap:** the tap page had an inner frame stroke but no base line across the bottom of the stone page
+- **Fix:** add a 1 px dark Page base line across the lower page above the bottom edge
+- **Test:** `scripts/test/test_card_pass10_round15.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** CardArt adds a Page base line inside the tap page before the band. TEST ONLY, 0 Studio Play frames.
+
+## Round 16 - rarity start cap
+
+- **Fault / gap:** the rarity plate had a right end cap but its left end stayed open next to the text box
+- **Fix:** add a 1 px neutral stone Rarity start line at 6, 92 inside the left end of the rarity strip
+- **Test:** `scripts/test/test_card_pass10_round16.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** CardArt adds a Rarity start line at the left end of the rarity strip. TEST ONLY, 0 Studio Play frames.
+
+## Round 17 - chip control cleanup
+
+- **Fault / gap:** the reveal chip could keep control characters from a bad string id in its final text
+- **Fix:** after the safe id fallback, replace any control characters left in the reveal chip text by spaces
+- **Test:** `scripts/test/test_card_pass10_round17.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** GirlCardsClient announceCard cleans control characters from the final chip text. TEST ONLY, 0 Studio Play frames.

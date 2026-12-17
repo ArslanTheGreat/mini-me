@@ -317,8 +317,11 @@ local doors: { BasePart } = {}
 local function cacheDoors()
 	doors = {}
 	for _, d in ipairs(workspace:GetDescendants()) do
-		if d:IsA("BasePart") and (d.Name:find("Door") or d.Name:find("doorway")) then
-			table.insert(doors, d)
+		if d:IsA("BasePart") then
+			local label = string.lower(d.Name)
+			if string.find(label, "door", 1, true) then
+				table.insert(doors, d)
+			end
 		end
 	end
 	print(string.format("[Folk] %d doorways on record", #doors))
@@ -366,7 +369,7 @@ local function findSpot(x: number, z: number, occupied: { any }?): (number?, num
 		or math.abs(x) == math.huge or math.abs(z) == math.huge then
 		return nil, nil
 	end
-	local ring = { { 0, 0 }, { 2.5, 0 }, { -2.5, 0 }, { 0, 2.5 }, { 0, -2.5 }, { 2.5, 2.5 }, { -2.5, 2.5 }, { 2.5, -2.5 }, { -2.5, -2.5 }, { 5, 0 }, { -5, 0 }, { 0, 5 }, { 0, -5 }, { 7.5, 0 }, { -7.5, 0 }, { 0, 7.5 }, { 0, -7.5 }, { 7.5, 7.5 }, { -7.5, 7.5 }, { 7.5, -7.5 }, { -7.5, -7.5 }, { 10, 0 }, { -10, 0 }, { 0, 10 }, { 0, -10 }, { 10, 10 }, { -10, 10 }, { 10, -10 }, { -10, -10 } }
+	local ring = { { 0, 0 }, { 2.5, 0 }, { -2.5, 0 }, { 0, 2.5 }, { 0, -2.5 }, { 2.5, 2.5 }, { -2.5, 2.5 }, { 2.5, -2.5 }, { -2.5, -2.5 }, { 5, 0 }, { -5, 0 }, { 0, 5 }, { 0, -5 }, { 7.5, 0 }, { -7.5, 0 }, { 0, 7.5 }, { 0, -7.5 }, { 7.5, 7.5 }, { -7.5, 7.5 }, { 7.5, -7.5 }, { -7.5, -7.5 }, { 10, 0 }, { -10, 0 }, { 0, 10 }, { 0, -10 }, { 10, 10 }, { -10, 10 }, { 10, -10 }, { -10, -10 }, { 12.5, 0 }, { -12.5, 0 }, { 0, 12.5 }, { 0, -12.5 }, { 12.5, 12.5 }, { -12.5, 12.5 }, { 12.5, -12.5 }, { -12.5, -12.5 } }
 	for _, off in ipairs(ring) do
 		local cx, cz = x + off[1], z + off[2]
 		local fy = floorAt(cx, cz, 20)

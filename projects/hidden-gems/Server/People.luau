@@ -65,6 +65,22 @@ local AREA_FACE = {
 
 local FACE_STYLES = { round = true, narrow = true, bright = true }
 
+local AREA_SKIN = {
+	shop = Color3.fromRGB(226, 184, 148),
+	plaza = Color3.fromRGB(214, 170, 132),
+	well = Color3.fromRGB(200, 152, 116),
+	forge = Color3.fromRGB(214, 170, 134),
+	street = Color3.fromRGB(228, 188, 154),
+}
+
+local AREA_ACCENT = {
+	shop = Color3.fromRGB(146, 96, 76),
+	plaza = Color3.fromRGB(132, 88, 70),
+	well = Color3.fromRGB(126, 88, 74),
+	forge = Color3.fromRGB(140, 80, 66),
+	street = Color3.fromRGB(150, 100, 80),
+}
+
 local AREA_SHIRT = {
 	shop = Color3.fromRGB(148, 96, 72),
 	plaza = Color3.fromRGB(96, 148, 116),
@@ -80,6 +96,13 @@ local AREA_TROUSERS = {
 	forge = Color3.fromRGB(54, 50, 48),
 	street = Color3.fromRGB(72, 64, 52),
 }
+
+local function validColour(value: any): boolean
+	local ok, channel = pcall(function()
+		return value.R
+	end)
+	return ok and finite(channel)
+end
 
 local MAX_CLOTHING_ID = 1e15
 
@@ -172,23 +195,50 @@ end
 
 -- cfg: id, name, role, skin, shirt, trousers, accent, shirtId, pantsId, lines { }
 function People.build(cfg): Model?
-	if type(cfg) ~= "table" or type(cfg.id) ~= "string" or cfg.id == "" then
+	if type(cfg) ~= "table" or type(cfg.id) ~= "string" then
 		warn("[People] refused a missing or malformed person cfg")
 		return nil
 	end
+	local idText = trimmed(cfg.id) or ""
+	if idText == "" then
+		warn("[People] refused a missing or malformed person cfg")
+		return nil
+	end
+	cfg.id = idText
 	local areaName = if type(cfg.area) == "string" then trimmed(cfg.area) else nil
+	if areaName then
+		areaName = string.lower(areaName)
+	end
 	if not areaName or areaName == "" then
 		areaName = "town"
 	end
-	local skin = cfg.skin or Color3.fromRGB(232, 196, 168)
+	local skin = cfg.skin or AREA_SKIN[areaName] or Color3.fromRGB(232, 196, 168)
 	local shirt = cfg.shirt or AREA_SHIRT[areaName] or Color3.fromRGB(72, 104, 148)
 	local trousers = cfg.trousers or AREA_TROUSERS[areaName] or Color3.fromRGB(58, 62, 74)
+	if not validColour(skin) then
+		skin = AREA_SKIN[areaName] or Color3.fromRGB(232, 196, 168)
+	end
+	if not validColour(shirt) then
+		shirt = AREA_SHIRT[areaName] or Color3.fromRGB(72, 104, 148)
+	end
+	if not validColour(trousers) then
+		trousers = AREA_TROUSERS[areaName] or Color3.fromRGB(58, 62, 74)
+	end
 	local areaFace = AREA_FACE[areaName] or "round"
 	if not FACE_STYLES[areaFace] then
 		areaFace = "round"
 	end
 	local asked = if type(cfg.face) == "string" then string.lower(trimmed(cfg.face) or "") else ""
 	local faceStyle = if FACE_STYLES[asked] then asked else areaFace
+	if not validColour(cfg.accent) then
+		cfg.accent = nil
+	end
+	if not validColour(cfg.hair) then
+		cfg.hair = nil
+	end
+	if cfg.accent == nil and cfg.hair == nil then
+		cfg.accent = AREA_ACCENT[areaName] or shirt
+	end
 
 	local desc = Instance.new("HumanoidDescription")
 	desc.HeadColor = skin
@@ -379,6 +429,25 @@ function People.stand(model: Model, home: CFrame)
 	elseif area == "shop" or area == "well" or area == "deepwell" then
 		scanScale = 0.8
 	end
+	local breathScale = 1
+	local role = model:GetAttribute("PersonRole")
+	if role == "sit" then
+		breathScale = 0.65
+	elseif role == "walk" then
+		breathScale = 1.15
+	elseif role == "forge" or role == "sweep" then
+		breathScale = 1.1
+	end
+	local swayScale = 1
+	if area == "street" then
+		swayScale = 1.2
+	elseif area == "plaza" then
+		swayScale = 1.25
+	elseif area == "forge" then
+		swayScale = 0.6
+	elseif area == "shop" or area == "well" or area == "deepwell" then
+		swayScale = 0.8
+	end
 	local entry = {
 		model = model,
 		home = home,
@@ -386,6 +455,8 @@ function People.stand(model: Model, home: CFrame)
 		rig = rigOf(model),
 		eyes = eyesOf(model),
 		scanScale = scanScale,
+		breathScale = breathScale,
+		swayScale = swayScale,
 		phase = math.random() * math.pi * 2,
 		clock = 0,
 		headYaw = 0,
@@ -472,14 +543,14 @@ local function animateIdle(entry, dt: number, nearest: Vector3?, best: number)
 	end
 	entry.clock = (entry.clock or 0) + dt
 	blinkEyes(entry)
-	local breath = math.sin((entry.clock or 0) * 1.6 + (entry.phase or 0))
+	local breath = math.sin((entry.clock or 0) * 1.6 + (entry.phase or 0)) * (entry.breathScale or 1)
 	if rig.leftShoulder then
 		rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(0, 0, math.rad(2.0) * breath)
 	end
 	if rig.rightShoulder then
 		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(0, 0, math.rad(-2.0) * breath)
 	end
-	local sway = math.sin((entry.clock or 0) * 0.9 + (entry.phase or 0))
+	local sway = math.sin((entry.clock or 0) * 0.9 + (entry.phase or 0)) * (entry.swayScale or 1)
 	local attentive = nearest and best < 12 and entry.root and math.abs(nearest.Y - entry.root.Position.Y) <= 4
 	if attentive then
 		sway = 0
@@ -521,8 +592,9 @@ local function animateWalk(entry, dt: number, moving: boolean)
 	else
 		entry.walkPhase = (entry.walkPhase or 0) + dt * 0.7
 	end
+	local stride = if moving then 1 else 0
 	local swing = math.sin(entry.walkPhase or 0)
-	local amp = if moving then math.clamp(0.42 + speed * 0.045, 0.42, 0.75) else 0.05
+	local amp = if moving then math.clamp(0.42 + speed * 0.045, 0.42, 0.75) else 0
 	if rig.leftHip then
 		rig.leftHip.joint.C0 = rig.leftHip.base * CFrame.Angles(swing * amp, 0, 0)
 	end
@@ -530,13 +602,16 @@ local function animateWalk(entry, dt: number, moving: boolean)
 		rig.rightHip.joint.C0 = rig.rightHip.base * CFrame.Angles(-swing * amp, 0, 0)
 	end
 	if rig.leftShoulder then
-		rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(-swing * amp * 0.7, 0, math.rad(1.2) * swing)
+		rig.leftShoulder.joint.C0 = rig.leftShoulder.base * CFrame.Angles(-swing * amp * 0.7, 0, math.rad(1.2) * swing * stride * math.clamp(0.7 + speed * 0.07, 0.7, 1.2))
 	end
 	if rig.rightShoulder then
-		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(swing * amp * 0.7, 0, -math.rad(1.2) * swing)
+		rig.rightShoulder.joint.C0 = rig.rightShoulder.base * CFrame.Angles(swing * amp * 0.7, 0, -math.rad(1.2) * swing * stride * math.clamp(0.7 + speed * 0.07, 0.7, 1.2))
+	end
+	if rig.root then
+		rig.root.joint.C0 = rig.root.base * CFrame.Angles(0, 0, math.rad(0.5) * swing * stride)
 	end
 	if rig.neck then
-		rig.neck.joint.C0 = rig.neck.base * CFrame.Angles(math.rad(2.2) * math.abs(swing) * math.clamp(0.8 + speed * 0.05, 0.8, 1.2), 0, 0)
+		rig.neck.joint.C0 = rig.neck.base * CFrame.Angles(math.rad(2.2) * math.abs(swing) * stride * math.clamp(0.8 + speed * 0.05, 0.8, 1.2), 0, 0)
 	end
 end
 
@@ -626,7 +701,7 @@ RunService.Heartbeat:Connect(function(dt)
 					local velocity = root.AssemblyLinearVelocity
 					local moving = velocity ~= nil and finite(velocity.Magnitude) and velocity.Magnitude > 0.6
 					if not moving then
-						entry.stuckFor = (entry.stuckFor or 0) + 0.1
+						entry.stuckFor = (entry.stuckFor or 0) + dt
 						if entry.stuckFor > 0.8 then
 							entry.stuckFor = 0
 							local dir = target - root.Position

@@ -580,8 +580,11 @@ local function setPrompts()
 		end
 	end
 	local action = if open and not offered then "Quest active" else "Accept quest"
-	for _, prompt in ipairs(prompts) do
-		if prompt.Parent then
+	for index = #prompts, 1, -1 do
+		local prompt = prompts[index]
+		if not prompt.Parent then
+			table.remove(prompts, index)
+		else
 			prompt.Enabled = open
 			prompt.ActionText = action
 		end
@@ -959,7 +962,9 @@ local function attach(inst: Instance?, label: string)
 				Guidance.accept(player)
 			end)
 		end
-		table.insert(prompts, prompt)
+		if table.find(prompts, prompt) == nil then
+			table.insert(prompts, prompt)
+		end
 		return prompt
 	end
 	prompt = Instance.new("ProximityPrompt")
@@ -976,7 +981,9 @@ local function attach(inst: Instance?, label: string)
 	prompt.Triggered:Connect(function(player)
 		Guidance.accept(player)
 	end)
-	table.insert(prompts, prompt)
+	if table.find(prompts, prompt) == nil then
+		table.insert(prompts, prompt)
+	end
 	return prompt
 end
 

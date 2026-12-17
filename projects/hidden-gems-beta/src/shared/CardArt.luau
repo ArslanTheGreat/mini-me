@@ -801,6 +801,9 @@ function CardArt.draw(parent, g, opts)
 	local rarityEdge = frame(root, "Rarity edge", UDim2.fromOffset(CardArt.RARITY_EDGE.x, CardArt.RARITY_EDGE.y),
 		UDim2.fromOffset(CardArt.RARITY_EDGE.w, CardArt.RARITY_EDGE.h), FRAME_INK)
 	rarityEdge.ZIndex = 2
+	local rarityStart = frame(root, "Rarity start", UDim2.fromOffset(6, 92), UDim2.fromOffset(1, 12), FRAME_RIM)
+	rarityStart.BackgroundTransparency = 0.55
+	rarityStart.ZIndex = 4
 	local rarityLip = frame(root, "Rarity lip", UDim2.fromOffset(6, 103), UDim2.fromOffset(84, 1), FRAME_RIM)
 	rarityLip.BackgroundTransparency = 0.6
 	rarityLip.ZIndex = 4
@@ -885,6 +888,9 @@ function CardArt.draw(parent, g, opts)
 	plateRingLine.Transparency = 0.65
 	plateRingLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	plateRingLine.Parent = plateRing
+	local plateTop = frame(tokenPlate, "Plate top", UDim2.fromOffset(3, 2), UDim2.fromOffset(8, 1), TITLE_HIGHLIGHT_INK)
+	plateTop.BackgroundTransparency = 0.55
+	plateTop.ZIndex = 5
 	token(root, rank.token, rank.colour)
 
 	-- 5. her name: BuilderSansBold at the measured size, wrapped to two lines, never cut
@@ -1032,6 +1038,9 @@ function CardArt.page(parent, g, opts)
 	innerLine.Thickness = 1
 	innerLine.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	innerLine.Parent = inner
+	local pageBase = frame(page, "Page base", UDim2.fromScale(0.06, 0.985), UDim2.fromScale(0.88, 0.004), FRAME_INK)
+	pageBase.BackgroundTransparency = 0.55
+	pageBase.ZIndex = 2
 
 	local band = frame(page, "Page band", UDim2.fromScale(0.02, 0.04), UDim2.fromScale(0.025, 0.92), rank.colour)
 	band.ZIndex = 3

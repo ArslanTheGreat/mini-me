@@ -54,7 +54,12 @@ local function clipLine(value: any): string
 		if space and space ~= "" then
 			cut = space
 		end
-		line = cut .. "."
+		cut = string.gsub(cut, "[,;:]+$", "")
+		if string.match(cut, "[%.%!%?]$") then
+			line = cut
+		else
+			line = cut .. "."
+		end
 	end
 	return line
 end
@@ -146,6 +151,12 @@ local function isPerson(model): boolean
 	return Players:GetPlayerFromCharacter(model) == nil
 end
 
+local function titleName(value: string): string
+	return string.gsub(value, "(%a)([%a']*)", function(head, tail)
+		return string.upper(head) .. string.lower(tail)
+	end)
+end
+
 -- The real name to reveal in the talk box after the player presses Talk.
 local function nameFor(model): string
 	local attr = model:GetAttribute("PersonName")
@@ -170,7 +181,7 @@ local function nameFor(model): string
 	if label == "" then
 		return NpcTalk.PROMPT
 	end
-	return label
+	return titleName(label)
 end
 
 local started = false
