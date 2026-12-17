@@ -26,6 +26,7 @@ local ZoneLight = {}
 ZoneLight.DARK_ATTRIBUTE = "HG_DarkZone"
 ZoneLight.AREA_ATTRIBUTE = "HG_CaveArea"
 ZoneLight.STEP_SECONDS = 0.25
+ZoneLight.refresh = nil
 
 local areas = {}
 local applied = nil
@@ -63,13 +64,7 @@ function ZoneLight.start(DayCycle)
 		#names, table.concat(names, ", ")))
 	print("[ZoneLight] " .. CaveLight.table():gsub("\n", "\n[ZoneLight] "))
 
-	local accrued = 0
-	RunService.Heartbeat:Connect(function(dt)
-		accrued += dt
-		if accrued < ZoneLight.STEP_SECONDS then
-			return
-		end
-		accrued = 0
+	local function syncZones()
 		local here = nil
 		for _, player in ipairs(Players:GetPlayers()) do
 			local ch = player.Character
@@ -92,12 +87,38 @@ function ZoneLight.start(DayCycle)
 			applied = nil
 			workspace:SetAttribute(ZoneLight.DARK_ATTRIBUTE, nil)
 			print("[ZoneLight] the last player left the workings; the surface clock takes the light back")
-							if DayCycle then
-					pcall(function()
-						DayCycle.apply(DayCycle.hour(), true)
-					end)
-				end
+			if DayCycle then
+				pcall(function()
+					DayCycle.apply(DayCycle.hour(), true)
+				end)
+			end
 		end
+	end
+
+	-- A client asks for this the moment its own fade starts, so the surface clock is held before
+	-- DayCycle's next tick even after a straight teleport from the surface into a cave.
+	ZoneLight.refresh = syncZones
+	local sync = ReplicatedStorage:FindFirstChild("HG_CaveSync")
+	if not sync then
+		sync = Instance.new("RemoteEvent")
+		sync.Name = "HG_CaveSync"
+		sync.Parent = ReplicatedStorage
+	end
+	if sync:IsA("RemoteEvent") then
+		sync.OnServerEvent:Connect(function()
+			syncZones()
+		end)
+	end
+	syncZones()
+
+	local accrued = 0
+	RunService.Heartbeat:Connect(function(dt)
+		accrued += dt
+		if accrued < ZoneLight.STEP_SECONDS then
+			return
+		end
+		accrued = 0
+		syncZones()
 	end)
 end
 

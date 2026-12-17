@@ -25,6 +25,24 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local CaveLight = require(Shared:WaitForChild("CaveLight"))
 
+local caveSync = ReplicatedStorage:FindFirstChild("HG_CaveSync")
+if not caveSync then
+	local ok, found = pcall(function()
+		return ReplicatedStorage:WaitForChild("HG_CaveSync", 5)
+	end)
+	if ok then
+		caveSync = found
+	end
+end
+
+local function askServer()
+	if caveSync and caveSync:IsA("RemoteEvent") then
+		pcall(function()
+			caveSync:FireServer()
+		end)
+	end
+end
+
 local player = Players.LocalPlayer
 
 local areas = nil
@@ -109,6 +127,7 @@ if not grade then
 end
 
 local area = nil
+local activePreset = nil
 local fading = false
 local fade = { light = nil, atmos = nil, grade = nil, token = 0 }
 
@@ -178,6 +197,7 @@ local function enter(name)
 	if not preset then
 		return
 	end
+	activePreset = preset
 	fadeTo({
 		brightness = preset.brightness,
 		ambient = CaveLight.colour(preset.ambient),
@@ -192,6 +212,7 @@ local function enter(name)
 end
 
 local function leave(name)
+	activePreset = nil
 	fadeTo(surface, nil)
 	-- the clock comes back from the server's own hour, so the sun returns where the town has it
 	local hour = workspace:GetAttribute("HG_Hour")
@@ -206,6 +227,12 @@ local accrued = 0
 local sample = 0
 
 RunService.Heartbeat:Connect(function(dt)
+	-- The server holds its surface clock when a cave starts. If a surface write slipped in before the
+	-- hold (for example on a straight teleport), put the preset clock back at once so the sun and sky
+	-- match the cave light already fading in.
+	if area and activePreset and math.abs(Lighting.ClockTime - activePreset.clock) > 0.01 then
+		Lighting.ClockTime = activePreset.clock
+	end
 	accrued += dt
 	if accrued < 0.2 then
 		return
@@ -230,6 +257,7 @@ RunService.Heartbeat:Connect(function(dt)
 	local was = area
 	area = here
 	workspace:SetAttribute("HG_Zone", if here then "cavern" else "surface")
+	askServer()
 	if here then
 		surface = if was == nil then readSurface() else surface
 		enter(here)

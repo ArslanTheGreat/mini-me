@@ -50,15 +50,15 @@ CaveLight.PRESETS = {
 	},
 	LightZone_DeepHall = {
 		clock = 14.5,
-		brightness = 0.50,
-		ambient = { 40, 34, 30 },
-		outdoor = { 34, 30, 28 },
+		brightness = 0.80,
+		ambient = { 62, 54, 46 },
+		outdoor = { 46, 40, 34 },
 		fog = { 48, 44, 40 },
 		fogStart = 0,
-		fogEnd = 200,
-		exposure = 0.06,
-		atmosDensity = 0.18,
-		atmosHaze = 0.50,
+		fogEnd = 220,
+		exposure = 0.12,
+		atmosDensity = 0.15,
+		atmosHaze = 0.45,
 		atmosColour = { 132, 116, 96 },
 	},
 }
@@ -233,7 +233,13 @@ function CaveLight.measure(): { any }
 		local level3 = boundsOf(hollow:FindFirstChild("Level3"))
 		if level2 then mine = level2 end
 		if level3 then vault = level3 end
-		deepHall = nil
+		-- Deep cavern: all deep parts below the surface line, plus the hall and basin set pieces.
+		-- Parts above y -8 are the surface pads and signs, so the spawn and surface lanes stay day.
+		deepHall = union({
+			boundsBelow(workspace:FindFirstChild("HG_Hollow_Deep"), -8, 2),
+			boundsOf(workspace:FindFirstChild("HG_DeepHall_C")),
+			boundsOf(workspace:FindFirstChild("HG_BasinCrossing")),
+		})
 	end
 
 	return {
