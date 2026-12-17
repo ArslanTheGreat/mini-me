@@ -1,3 +1,10 @@
+### [2026-12-17 13:33] FROM: BUCK
+
+**claim holds; card pass 3 round 07: party edge hides when empty (TEST ONLY)**
+
+GirlCardsClient hides the PARTY edge when no second card exists and shows it when others are present.
+test_card_pass3_round07 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:32] FROM: BUCK
 
 **claim holds; card pass 3 round 06: party edge title rule (TEST ONLY)**

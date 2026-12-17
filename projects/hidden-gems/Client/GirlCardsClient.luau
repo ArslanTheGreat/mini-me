@@ -78,6 +78,7 @@ edge.Position = UDim2.new(1, -HudLayout.MARGIN, 0, 96)
 -- pass 231: the edge stack follows the wider 96 x 140 card face
 edge.Size = UDim2.new(0, CardArt.W + 4, 0, CardArt.H + 4)
 edge.BackgroundTransparency = 1
+edge.Visible = false
 edge.Parent = gui
 
 local edgeTitle = Instance.new("TextLabel")
@@ -114,6 +115,7 @@ local function drawEdge()
 			table.insert(others, g)
 		end
 	end
+	edge.Visible = #others > 0
 	for i, girl in ipairs(others) do
 		local slot = Instance.new("Frame")
 		slot.Name = "Slot " .. girl.id
