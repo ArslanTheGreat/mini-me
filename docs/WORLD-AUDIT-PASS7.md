@@ -77,4 +77,11 @@ Pass 7 of the world / walk-around lane, starting from current main after pass 6 
 - **Test:** `scripts/test/test_world_pass6_round10.py` failed first (1 failure), then passed (OK).
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - TalkBox hides for guide, gemkin and settings panels
+
+- **Fault / gap:** TalkBox.panelOpen only checked old bag/gems/shop ScreenGuis, so opening the guidebook, Gemkin panel or settings panel over an active talk box left the talk open and walking frozen.
+- **Fix:** panelOpen now treats a non-empty EdgeMenu as an open panel and checks visible SnipeHud frames HG_Guidebook, HG_Gemkin and HG_Settings before the old ScreenGui list, in both copies.
+- **Test:** `scripts/test/test_world_pass6_round11.py` failed first (1 failure), then passed (OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
