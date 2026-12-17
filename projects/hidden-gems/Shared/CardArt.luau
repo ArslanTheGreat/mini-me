@@ -851,6 +851,12 @@ function CardArt.page(parent, g, opts)
 
 	local statStrip = frame(page, "Page stat strip", UDim2.fromScale(0.06, 0.76), UDim2.fromScale(0.88, 0.09), RARITY_BAR_INK)
 	statStrip.ZIndex = 1
+	local statEdge = Instance.new("UIStroke")
+	statEdge.Name = "Page stat strip edge"
+	statEdge.Color = FRAME_RIM
+	statEdge.Thickness = 1
+	statEdge.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	statEdge.Parent = statStrip
 	local facts = text(page, "Facts", { x = 0.09, y = 0.765, w = 0.82, h = 0.08 }, Enum.Font.BuilderSans, rank.colour,
 		string.format("%s gem   -   %s trade   -   %s", g.family or "", g.role or "", g.rarity or ""))
 	facts.TextXAlignment = Enum.TextXAlignment.Left

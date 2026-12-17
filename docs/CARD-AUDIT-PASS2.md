@@ -140,4 +140,11 @@ Studio Play checklist stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass2_round18.py` failed first, then passed; pass 1 round 12 and card plate / look / UI contract guards green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 19 - tap page stat strip border
+
+- **Fault / gap:** the tap page stat strip was a flat dark bar with no border, unlike the framed description box above it.
+- **Fix:** added a 1 px `FRAME_RIM` `UIStroke` named `Page stat strip edge` on `statStrip`, Border mode. Facts and bond visuals stay on top; one `TextScaled = true` remains.
+- **Test:** `scripts/test/test_card_pass2_round19.py` failed first, then passed; pass 1 round 12 and card plate / look / UI contract guards green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

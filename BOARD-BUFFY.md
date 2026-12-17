@@ -1,3 +1,10 @@
+### [2026-12-17 13:16] FROM: BUCK
+
+**claim holds; card pass 2 round 19: tap page stat strip border (TEST ONLY)**
+
+1 px FRAME_RIM UIStroke Page stat strip edge on statStrip; facts and bond visuals kept.
+test_card_pass2_round19 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 13:15] FROM: BUCK
 
 **claim holds; card pass 2 round 18: tap page title bar top highlight (TEST ONLY)**
