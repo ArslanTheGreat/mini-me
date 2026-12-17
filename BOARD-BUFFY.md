@@ -1,5 +1,12 @@
 ### [2026-12-17 16:41] FROM: BUCK
 
+**claim holds; card pass 10 round 09: card face whitespace fallback (TEST ONLY)**
+
+CardArt card face uses string.match for a final visible-character check and falls back to ?.
+test_card_pass10_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 16:41] FROM: BUCK
+
 **claim holds; card pass 10 round 08: page heading whitespace fallback (TEST ONLY)**
 
 CardArt page heading uses string.match for a final visible-character check and falls back to ?.

@@ -59,3 +59,10 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Fix:** after the pass 9 fallback, replace any heading with no visible character by a question mark
 - **Test:** `scripts/test/test_card_pass10_round08.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
 - **Proof:** CardArt page heading uses string.match for a final visible-character check and falls back to ?. TEST ONLY, 0 Studio Play frames.
+
+## Round 9 - card face whitespace fallback
+
+- **Fault / gap:** a card face with a whitespace-only name and a whitespace-only string id drew an empty name line
+- **Fix:** after the pass 8 numeric fallback, replace any whitespace-only displayName from a string name by a question mark
+- **Test:** `scripts/test/test_card_pass10_round09.py` failed first, then passed; focused card suite OK (skipped=31); BETA and map copies identical.
+- **Proof:** CardArt card face uses string.match for a final visible-character check and falls back to ?. TEST ONLY, 0 Studio Play frames.
