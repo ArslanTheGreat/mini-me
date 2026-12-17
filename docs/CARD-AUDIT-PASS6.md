@@ -11,4 +11,11 @@ Rules kept: v794 baseline, R6 only, joint `C0` only, never `Right Shoulder.Trans
 - **Test:** `scripts/test/test_card_pass6_round01.py` failed first, then passed; test_card_pass5_round01, test_card_pass4_round07 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 2 - card frame side depth line
+
+- **Fault / gap:** the inner frame read heavy on the left band and flat on the right side, with no matching inner edge line.
+- **Fix:** added a static right inner frame line `Frame side` at x 93, y 6, 1 x 128, `FRAME_RIM` at 0.65 transparency, z2, after `Frame foot`.
+- **Test:** `scripts/test/test_card_pass6_round02.py` failed first, then passed; test_card_pass2_round03, test_card_pass1_round04 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

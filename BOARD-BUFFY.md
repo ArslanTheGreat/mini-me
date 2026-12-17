@@ -1,5 +1,12 @@
 ### [2026-12-17 14:37] FROM: BUCK
 
+**claim holds; card pass 6 round 02: card frame side depth line (TEST ONLY)**
+
+Fault/gap: the card frame had a left rarity band and foot line but no right inner edge, so the frame felt flat on the right. Fix: static Frame side 1 x 128 FRAME_RIM line at x 93 transparency 0.65 z2 after Frame foot; one frame shape and no new colour. No Boofy read-only file touched.
+test_card_pass6_round02 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 14:37] FROM: BUCK
+
 **claim holds; card pass 6 round 01: billboard back drop edge (TEST ONLY)**
 
 Fault/gap: Back drop had no rim so its edge melted into bright sky and stone. Fix: neutral 1 px Back drop edge UIStroke at 0.7 transparency on backDrop before Card back; drop size, colour and transparency kept. No Boofy read-only file touched.
