@@ -124,3 +124,20 @@ Every round is **TEST ONLY**: the Studio bridge is unreachable from this cloud V
 - Focused test: `scripts/test/test_pickaxe_anim_pass1_round20.py` failed first on old source, then passed after the fix.
 - Proof: TEST ONLY (0 Studio Play frames).
 
+
+## Pass 1 close-out
+
+- **Done:** research in `docs/PICKAXE-FEEL-RESEARCH.md`; 20 fresh rounds on the complete v794 baseline (`99b0e966`), each failed first on old source, then got a real fix and a passing focused test; proof in this doc and 20 `TEST ONLY` ledger rows; Central-time `FROM: BUCK` `claim holds;` board headings. New `Client/PickaxeCarry.luau` rests the pickaxe on the right shoulder unless swinging (R6 `HGGrip.C0` only, 0.2 s smoothstep carry blend, all three swings, cleanup on unequip/death/respawn, input and finite guards, pose labels, client wiring). `PickaxeJuice.CONFIG` and `PickaxeJuiceClient` add 12 pooled hit sparks, a 0.06 s rate-limited impact frame with lighting restore, and a camera-facing 1.0 s slash arc with stage tilt. `PickaxeJuice.linger` and `fxSummary` share timers and the ready print. Locked contract kept: R6 only, joint C0 only, never the shoulder joint transform, no R15, one hit per click, three-swing pattern, bare hand does nothing, 30 fps, 20 frames, contact frame 7, `trail = false`, `aura = false`, `flash = false`, no trail/aura/pointlight/attachment on the tool. BETA and map copies byte-identical for all four changed sources; Boofy's 13 read-only files, other lanes and `SAVE-LOCK.md` untouched.
+- **Round commits:** R1 `228d445e`, R2 `73c0bf15`, R3 `f7592173`, R4 `eb2b770a`, R5 `03035203`, R6 `3402c313`, R7 `f549c964`, R8 `9795904c`, R9 `a8b5c622`, R10 `1dc096ba`, R11 `d823cac3`, R12 `2498c1c1`, R13 `ce302498`, R14 `ebbe3bda`, R15 `782dc8aa`, R16 `b82bf65b`, R17 `1f0eb74b`, R18 `605e47db`, R19 `0a5d2555`, R20 `e5e5a841`; follow-up `e227f221` kept old guard pins (`if not state.tool then` and the single `local now = os.clock()` in `onImpact`) compatible with active earlier pickaxe tests; close-out commit on top.
+- **Checks:** all 20 focused pass 1 tests failed first and passed after their fix; `test_pickaxe*.py` 583 tests OK (skipped=223); full suite 3817 tests (count mirror synced to 3817); `proof_ledger.py --check` clean; `queue_check.py` OK; `maintain.py --write --ack-source --tests 3817` and `--check --tests 3817` clean; map copies byte-identical. **0 Studio Play frames.**
+
+### Studio Play checklist owed on TahaLaptop (no frames captured; all TEST ONLY)
+
+- [ ] Equip the pickaxe and stand idle: it rests over the right shoulder (handle behind the torso, head up/back/right), no Output errors, print `[Pick] carry ready: pickaxe slung over the right shoulder unless swinging`.
+- [ ] Walk, run and jump while carrying: the pickaxe stays slung on the shoulder (the carry target does not gate on movement).
+- [ ] Click once: the pickaxe comes off the shoulder into the right fist before contact frame 7 (7/30 s), straight down; second click left diagonal; third click right diagonal; one seam hit per click; bare hand does nothing.
+- [ ] After the swing ends (`HG_SwingDone` true): the pickaxe returns to the shoulder within the 0.2 s blend, no snap.
+- [ ] On each valid hit: 12 hot sparks fly outward for about 0.38 s; a brief warm impact frame (0.06 s, at most 3 per second) flashes and lighting values restore; a camera-facing slash arc lingers and fades over about 1.0 s, tilted -25 degrees on left diagonal and +25 degrees on right diagonal.
+- [ ] Put the pickaxe away, die and respawn: the grip pose restores, carry attributes clear, and any slash, sparks or impact frame disappear; no stale carry pose on the new rig.
+- [ ] Interrupt rapid hits (faster than 3 per second) to confirm the impact frame cap and that lighting returns to its base values.
+- [ ] Mobile/performance check: no per-hit `Instance.new`, no `Trail`, `PointLight` or `Attachment` on the pickaxe, print `[Juice] feel ready: ...`, steady frame rate.
