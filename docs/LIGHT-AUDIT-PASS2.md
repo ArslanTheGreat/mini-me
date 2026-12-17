@@ -134,3 +134,13 @@ repeats the closed light mood pass (`c8c914e6`). No save and no publish.
 - **Focused test:** `python -m unittest scripts.test.test_light_pass2_round13 -v` — passing: Ran 3 tests in 0.045s — OK; failing-first: Ran 3 tests in 0.094s — FAILED (failures=2).
 - **Map copies:** BETA `server/MoodLight.luau` and `projects/hidden-gems/Server/MoodLight.luau` byte-identical; `scripts/test/light2_helpers.py` Luau spec wrapper returns the module.
 - **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).
+
+
+## Round 14 — MoodLight tones prop boards and held lanterns on characters (BubbleBoard, Lantern)
+
+- **Topic:** 5 (characters and props edge case)
+- **Fault (failing test first):** skipped() skipped every part under a Model with a Humanoid, so the People NPC BubbleBoard (252,248,238, luma 0.97) and their held Lantern (255,200,120, Neon) never got toned at runtime.
+- **Fix:** MoodLight.luau: MoodLight.ALWAYS = { BubbleBoard, Lantern } and scan() exempts those names from the character skip (skin/clothes still skipped); BETA and map copy byte-identical.
+- **Focused test:** `python -m unittest scripts.test.test_light_pass2_round14 -v` — passing: Ran 2 tests in 0.042s — OK; failing-first: Ran 2 tests in 0.041s — FAILED (failures=1, errors=1).
+- **Map copies:** BETA `server/MoodLight.luau` and map copy byte-identical.
+- **Proof level:** TEST ONLY (no Studio Play frame for this round in pass 2; see the Play checklist).

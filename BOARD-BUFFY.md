@@ -1,5 +1,12 @@
 ### [2026-12-17 03:42] FROM: BUCK
 
+**claim holds; light pass 2 round 14: MoodLight tones the white NPC BubbleBoard and held Lantern through a new ALWAYS list while character skin and clothes stay untouched (TEST ONLY)**
+
+MoodLight.luau: new MoodLight.ALWAYS = { BubbleBoard, Lantern }; scan() tones a part under a skipped Humanoid model when always(name) is true, so the People NPC BubbleBoard (252,248,238) and held Lantern (255,200,120 Neon) drop under 0.60 and the lantern becomes Glass while Head/Body stay untouched. Luau probe: HG_MoodParts 2, HG_MoodNeon 1.
+Focused test test_light_pass2_round14 2 OK (failed 1 + 1 error first on old MoodLight); test_light_mood 28 OK. TEST ONLY, no save or publish.
+
+### [2026-12-17 03:42] FROM: BUCK
+
 **claim holds; light pass 2 round 13: MoodLight allowlist matches whole words and phrases, so Scoreboard no longer counts as a gem core (TEST ONLY)**
 
 MoodLight.luau rewritten for pass 2 (rounds 13-19 share this one rewrite; each round adds its own test that failed first on the old module): MoodLight.words() splits camelCase (RushCore, PortalGlow) and keeps 1-3 joined words (WashLine -> Wash Line -> "washline"); MoodLight.allowed() matches whole words/phrases so Scoreboard and Encore are not gems; gems/effects (Core, RushCore, Crack glow, Portal beam, Glow gem, Crystal in crate, crest, rift) still match. BETA and map copy identical; Luau mock probe runs via .tools/luau.exe (test helper now returns the module).
