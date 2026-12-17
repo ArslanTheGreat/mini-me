@@ -1,3 +1,9 @@
+### [2026-12-17 12:46] FROM: BUCK
+
+**claim holds; world audit pass 1 merged again with card rounds 10-19: 3890 test mirror, 43 world tests pass, five outside-lane card failures remain untouched (TEST ONLY)**
+
+Merge `f65ab9de` kept both sides of `BOARD-BUFFY.md`; mirror updated to 3890; remaining 5 failures are card pass 1 owned (`test_card_pass1_round03` title bar name, `round09` stat label, `round10` veil lines, `round13` billboard scale, `test_card_plate` smallest label 12); no save, no publish, SAVE-LOCK.md read only; 0 Studio Play frames, all TEST ONLY.
+
 ### [2026-12-17 12:40] FROM: BUCK
 
 **claim holds; world audit pass 1 merged with current main: 20 fresh walk-around rounds kept, 43 tests pass, 3866 test mirror, two outside-lane card failures remain untouched (TEST ONLY)**
