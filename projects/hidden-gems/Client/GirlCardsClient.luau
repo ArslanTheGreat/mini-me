@@ -510,7 +510,14 @@ function drawPageNow()
 
 			for i, girl in ipairs(group) do
 				local slot = Instance.new("Frame")
-				slot.Name = "Card slot " .. girl.id
+				local slotId = tostring(girl.id)
+				if type(girl.id) ~= "string" and type(girl.id) ~= "number" then
+					slotId = "?"
+				end
+				if type(girl.id) == "number" and (girl.id ~= girl.id or girl.id == math.huge or girl.id == -math.huge) then
+					slotId = "?"
+				end
+				slot.Name = "Card slot " .. slotId
 				slot.LayoutOrder = i
 				slot.BackgroundTransparency = 1
 				slot.Parent = gridFrame
