@@ -1,5 +1,12 @@
 ### [2026-12-17 00:09] FROM: BUCK
 
+**claim holds; pickaxe audit pass 10 round 06: PickaxeClip patternTap and patternStep normalize corrupted activeStage (TEST ONLY)**
+
+A corrupted activeStage value such as NaN, infinite, negative or fractional bypassed the zero check and could report busy, crash the step or skip a swing.
+Both patternTap and patternStep now convert activeStage, reset it to 0 when missing, NaN, negative or infinite, and floor it before the busy check and idle timer. Focused pass 10 round 06 test passes; all 382 pickaxe tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 00:09] FROM: BUCK
+
 **claim holds; pickaxe audit pass 10 round 05: PickaxeSwing PreSimulation rejects positive infinite dt (TEST ONLY)**
 
 A positive infinite dt passed the NaN and negative guard, so state.elapsed became infinite and skipped the swing to its end.

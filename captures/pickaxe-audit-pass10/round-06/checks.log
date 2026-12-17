@@ -1,0 +1,31 @@
+PICKAXE AUDIT PASS 10 ROUND 06
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass10_round06.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass10_round06  # before fix
+F
+======================================================================
+FAIL: test_pattern_active_stage_normalized (scripts.test.test_pickaxe_pass10_round06.PickaxePass10Round06Test.test_pattern_active_stage_normalized)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass10_round06.py", line 20, in test_pattern_active_stage_normalized
+    self.assertIn("local activeStage = tonumber(state.activeStage)", fn)
+AssertionError: 'local activeStage = tonumber(state.activeStage)' not found in 'function PickaxeClip.patternTap(state)\n\tif not state then\n\t\treturn "ignore", 0\n\tend\n\tif state.activeStage ~= 0 then\n\t\t\n\t\tstate.lastAction = "busy"\n\t\treturn "ignore", state.activeStage\n\tend\n\t\n\tlocal raw = tonumber(state.nextStage)\n\tif not raw or not (raw >= 1) then\n\t\traw = 1\n\tend\n\tlocal stage = math.clamp(math.floor(raw), 1, #PickaxeClip.STRIKES)\n\tstate.activeStage = stage\n\tstate.elapsed = 0\n\tstate.idle = 0\n\tstate.nextStage = PickaxeClip.nextStage(stage)\n\tstate.lastAction = "start"\n\treturn "start", stage\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass10_round06  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+
+$ python3 -m unittest discover -s scripts/test -p 'test_pickaxe*.py'  # after fix
+----------------------------------------------------------------------
+Ran 382 tests in 0.358s
+
+OK

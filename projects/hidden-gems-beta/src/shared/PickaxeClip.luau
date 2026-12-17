@@ -351,6 +351,12 @@ function PickaxeClip.patternTap(state)
 	if not state then
 		return "ignore", 0
 	end
+	-- Pass 10 round 6: a corrupted activeStage must not report busy or crash the pattern.
+	local activeStage = tonumber(state.activeStage)
+	if not activeStage or not (activeStage >= 0) or activeStage == math.huge then
+		activeStage = 0
+	end
+	state.activeStage = math.floor(activeStage)
 	if state.activeStage ~= 0 then
 		-- One click owns one full swing; another tap during it cannot chain, queue or restart a hit.
 		state.lastAction = "busy"
@@ -379,6 +385,12 @@ function PickaxeClip.patternStep(state, dt: number)
 	if not step or step ~= step or step < 0 then
 		step = 0
 	end
+	-- Pass 10 round 6: a corrupted activeStage must not skip the end frame or crash the step.
+	local activeStage = tonumber(state.activeStage)
+	if not activeStage or not (activeStage >= 0) or activeStage == math.huge then
+		activeStage = 0
+	end
+	state.activeStage = math.floor(activeStage)
 	state.idle += step
 	if state.activeStage ~= 0 then
 		local fromStage = state.activeStage
