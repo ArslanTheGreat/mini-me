@@ -1,3 +1,9 @@
+### [2026-12-17 14:40] FROM: BUCK
+
+**claim holds; world pass 4 round 2: BETA DeepWellClient bounded findWait and early return (TEST ONLY)**
+
+BETA DeepWellClient.luau now uses a bounded findWait returning nil, exits after 30 remotes tries with a print, and waits 5 tries for GetState/Pull/Open like the map. Focused 2 tests failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:35] FROM: BUCK
 
 **claim holds; world pass 4 round 1: Map Top travel door lamp lowered below glare (TEST ONLY)**
