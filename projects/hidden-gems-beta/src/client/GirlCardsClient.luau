@@ -132,7 +132,7 @@ local function drawEdge()
 		inner.Size = UDim2.fromScale(1, 1)
 		inner.BackgroundTransparency = 1
 		inner.Parent = slot
-		CardArt.draw(inner, CardArt.byId[girl.id] or girl, { met = girl.met, bond = (girl.bond or 0) / 100 })
+		CardArt.draw(inner, CardArt.byId[girl.id] or girl, { met = girl.met, bond = CardArt.bondFraction(girl.bond) })
 		local button = Instance.new("TextButton")
 		button.Size = UDim2.fromScale(1, 1)
 		button.BackgroundTransparency = 1
@@ -433,7 +433,7 @@ function drawPageNow()
 				inner.Size = UDim2.fromScale(1, 1)
 				inner.BackgroundTransparency = 1
 				inner.Parent = slot
-				CardArt.draw(inner, CardArt.byId[girl.id] or girl, { met = girl.met, bond = (girl.bond or 0) / 100 })
+				CardArt.draw(inner, CardArt.byId[girl.id] or girl, { met = girl.met, bond = CardArt.bondFraction(girl.bond) })
 				if girl.met then
 					local button = Instance.new("TextButton")
 					button.Size = UDim2.fromScale(1, 1)

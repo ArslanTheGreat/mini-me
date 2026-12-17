@@ -82,4 +82,11 @@ TEST ONLY; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_card_pass5_round10.py` failed first, then passed; pass 1 round 12 and pass 4 round 14 green; BETA and map copies identical.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 11 - bond fraction helper and card clients
+
+- **Fault / gap:** the party edge and collection grid divided `girl.bond or 0` by 100 directly, so a non-number bond (for example a string or table from bad state) could raise before `CardArt.draw` saw it.
+- **Fix:** added `CardArt.bondFraction(value)` with `tonumber`, a NaN and infinity guard, and clamp to 0..1 after divide by 100. GirlCardsClient now passes `CardArt.bondFraction(girl.bond)` in `drawEdge` and `drawPageNow`. Layout and card draw stay.
+- **Test:** `scripts/test/test_card_pass5_round11.py` failed first, then passed; pass 2 round 20, pass 3 round 20 and pass 4 round 20 green; BETA and map copies identical.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->

@@ -452,6 +452,15 @@ end
 
 CardArt.statText = statText
 
+-- pass 5: state bond is 0..100; bad, NaN or infinite values fall to 0 and clamp 0..1
+function CardArt.bondFraction(value)
+	local raw = tonumber(value) or 0
+	if raw ~= raw or raw == math.huge or raw == -math.huge then
+		raw = 0
+	end
+	return math.max(0, math.min(1, raw / 100))
+end
+
 -- A fixed-size line: the spec gives the size in pixels, so nothing scales the text and the player's own
 -- Text Size setting reaches it.
 local function line(parent, name, x, y, w, h, size, font, colour, value, centre)

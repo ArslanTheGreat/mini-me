@@ -1,3 +1,10 @@
+### [2026-12-17 14:25] FROM: BUCK
+
+**claim holds; card pass 5 round 11: bond fraction helper (TEST ONLY)**
+
+CardArt.bondFraction guards bad bond values and GirlCardsClient uses it for the party edge and grid.
+test_card_pass5_round11 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
 ### [2026-12-17 14:23] FROM: BUCK
 
 **claim holds; card pass 5 round 10: tap page facts clean and canonical (TEST ONLY)**
