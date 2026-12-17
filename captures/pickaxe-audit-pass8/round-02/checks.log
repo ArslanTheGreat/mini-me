@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 8 ROUND 02
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass8_round02.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round02  # before fix
+F
+======================================================================
+FAIL: test_pattern_step_sanitizes_nan_dt (scripts.test.test_pickaxe_pass8_round02.PickaxePass8Round02Test.test_pattern_step_sanitizes_nan_dt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass8_round02.py", line 18, in test_pattern_step_sanitizes_nan_dt
+    self.assertIn("local step = tonumber(dt)", fn)
+AssertionError: 'local step = tonumber(dt)' not found in 'function PickaxeClip.patternStep(state, dt: number)\n\tif not state then\n\t\treturn "idle", 0, 0\n\tend\n\tlocal step = math.max(dt or 0, 0)\n\tstate.idle += step\n\tif state.activeStage ~= 0 then\n\t\tlocal fromStage = state.activeStage\n\t\tlocal row = PickaxeClip.strike(fromStage)\n\t\tlocal totalTime = row.totalFrames / PickaxeClip.FPS\n\t\tstate.elapsed += step\n\t\tif state.elapsed >= totalTime - PATTERN_EPS then\n\t\t\tstate.activeStage = 0\n\t\t\tstate.elapsed = 0\n\t\t\tstate.loops = (state.loops or 0) + 1\n\t\t\tstate.lastAction = "end"\n\t\t\treturn "end", 0, fromStage\n\t\tend\n\t\treturn "run", fromStage, fromStage\n\tend\n\tif state.nextStage ~= 1 and state.idle >= PickaxeClip.PATTERN_RESET_SECONDS - PATTERN_EPS then\n\t\tstate.nextStage = 1\n\t\tstate.resets = (state.resets or 0) + 1\n\t\tstate.lastAction = "reset"\n\t\treturn "reset", 1, 0\n\tend\n\tstate.lastAction = "idle"\n\treturn "idle", 0, 0\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass8_round02  # after fix
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+EXIT=0

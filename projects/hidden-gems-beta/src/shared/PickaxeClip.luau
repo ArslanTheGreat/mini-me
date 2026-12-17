@@ -361,7 +361,11 @@ function PickaxeClip.patternStep(state, dt: number)
 	if not state then
 		return "idle", 0, 0
 	end
-	local step = math.max(dt or 0, 0)
+	-- Pass 8 round 2: NaN or nil dt must not poison elapsed/idle and stall the pattern.
+	local step = tonumber(dt)
+	if not step or step ~= step or step < 0 then
+		step = 0
+	end
 	state.idle += step
 	if state.activeStage ~= 0 then
 		local fromStage = state.activeStage
