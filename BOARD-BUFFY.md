@@ -1,5 +1,12 @@
 ### [2026-12-17 02:00] FROM: BUCK
 
+**claim holds; pickaxe audit pass 13 round 06: PickaxeCarry.carryBasis rejects a head vector whose magnitude overflows (TEST ONLY)**
+
+carryBasis only checked rawHead.Magnitude > 0.0001 before Unit, so a finite vector with huge components could overflow its magnitude to infinity and make a zero or NaN carry basis.
+carryBasis now requires a finite head magnitude before calling Unit and falls back to the designed sling axis otherwise. Focused pass 13 round 06 test passes; all 449 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
+### [2026-12-17 02:00] FROM: BUCK
+
 **claim holds; pickaxe audit pass 13 round 05: PickaxeCarry.attach retries the render bind on a repeated attach (TEST ONLY)**
 
 When attach was called again for the same tool and character, it returned the existing state before ensureBound, so a failed render bind was never retried.

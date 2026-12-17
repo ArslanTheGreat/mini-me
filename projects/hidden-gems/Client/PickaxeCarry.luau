@@ -74,7 +74,10 @@ end
 local function carryBasis(): CFrame
 	local okHead, rawHead = finiteVector3(PickaxeCarry.CARRY_HEAD_DIR)
 	-- Pass 12 round 15: a zero or non-finite head direction falls back to the designed sling axis.
-	local headAxis = if okHead and rawHead and rawHead.Magnitude > 0.0001 then rawHead.Unit else Vector3.new(0.25, 0.86, 0.44).Unit
+	-- Pass 13 round 6: a huge finite vector can overflow its magnitude; require a finite magnitude before Unit.
+	local headMag = if rawHead then rawHead.Magnitude else 0
+	local headValid = okHead and rawHead and isFiniteNumber(headMag) and headMag > 0.0001
+	local headAxis = if headValid then rawHead.Unit else Vector3.new(0.25, 0.86, 0.44).Unit
 	local buttAxis = -headAxis
 	local tipsAxis = Vector3.new(0, 0, 1) - headAxis * headAxis.Z
 	if tipsAxis.Magnitude < 0.01 then
