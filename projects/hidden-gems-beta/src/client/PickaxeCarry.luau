@@ -97,6 +97,11 @@ function PickaxeCarry.carryHandleCFrame(): CFrame
 	local offsetMag = if offset then offset.Magnitude else 0
 	local offsetValid = ok and offset and isFiniteNumber(offsetMag) and offsetMag <= 3
 	local safeOffset = if offsetValid then offset else Vector3.new(0.35, 0.75, 0.65)
+	-- Pass 15 round 1: a far-side, behind or buried offset would clip the camera and shoulder; keep an envelope.
+	local offsetAxisValid = safeOffset.X >= -0.1 and safeOffset.X <= 1.2 and safeOffset.Y >= 0 and safeOffset.Y <= 1.6 and safeOffset.Z >= 0.1 and safeOffset.Z <= 1.4
+	if not offsetAxisValid then
+		safeOffset = Vector3.new(0.35, 0.75, 0.65)
+	end
 	return CFrame.new(safeOffset) * carryBasis()
 end
 

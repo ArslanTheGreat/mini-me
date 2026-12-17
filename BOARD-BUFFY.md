@@ -1,3 +1,10 @@
+### [2026-12-17 02:55] FROM: BUCK
+
+**claim holds; pickaxe audit pass 15 round 01: PickaxeCarry.carryHandleCFrame keeps the sling offset inside a shoulder envelope (TEST ONLY)**
+
+carryHandleCFrame accepted any offset whose magnitude was 3 or less, so a far-side, behind or buried offset could clip the camera and the shoulder.
+carryHandleCFrame now checks per-axis bounds after safeOffset and falls back to the designed (0.35, 0.75, 0.65) shoulder offset when an axis leaves the envelope. Focused pass 15 round 01 test passes; all 484 pickaxe/carry tests pass; map copy synced for parity; TEST ONLY, 0 Play frames; no save or publish; Boofy read-only files untouched.
+
 ### [2026-12-17 02:46] FROM: BUCK
 
 **claim holds; movement audit pass 20 round 20: Locomotion pick sanitizes move and velocity magnitudes (TEST ONLY)**
