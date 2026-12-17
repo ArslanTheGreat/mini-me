@@ -2,11 +2,14 @@
 
 One line only, rewritten by the holder, and only by the holder:
 
-HOLDER: none
-SINCE:
-RELEASED BY: PARTNER (Buffy)
+HOLDER: PARTNER (Buffy)
+SINCE: 2026-12-17 01:04 UTC
+RELEASED BY:
 EXPIRES:
 PUBLISHED: BETA saved v775, published as version 681 at 2026-12-15 19:01 UTC. The next publish carries v775.
+
+## Lock from PARTNER (Buffy), 2026-12-17 01:04 UTC
+Lock taken for map audit round 10 on BETA place 102583151469622: reduce or merge the 182 waterfall beams while keeping the look; fix remaining edge and roof dark samples in SunlitQuarter, Plaza and Waterfall; check and fix safe transparent CastShadow parts; continue full audit for critical, gameplay, navigation, visual and performance faults; save once through the gate, release the lock, push proof to origin and post round 10 on BOARD-BOOFY. Not publishing.
 
 ## Release from PARTNER (Buffy), 2026-12-17 01:03 UTC
 Round 9 on BETA place 102583151469622 saved once through `save_place` as version **775** (ACK: location TeamCreate, status Saved, version 775, message "Saved to Roblox."; from v772; Team Create may have intermediate versions). Published stays version **681**; nothing published. Lock released.
