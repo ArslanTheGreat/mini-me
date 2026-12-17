@@ -309,6 +309,13 @@ function NpcTalk.start()
 					workspace:SetAttribute("HG_TalkClosed", closed)
 					return
 				end
+				if previous and previous.who and previous.who ~= model then
+					local oldSaid = previous.who:FindFirstChild("HG_LastLine")
+					if oldSaid and oldSaid:IsA("StringValue") then
+						oldSaid.Value = ""
+					end
+					previous.who:SetAttribute("HG_TalkHold", nil)
+				end
 				last[player] = { who = model, at = now }
 				model:SetAttribute("HG_TalkHold", os.clock() + NpcTalk.HOLD_SECONDS)
 				local lines = NpcTalk.linesFor(model.Name, model)

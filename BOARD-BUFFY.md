@@ -1,5 +1,12 @@
 ### [2026-12-17 17:33] FROM: BUCK
 
+**claim holds; NPC pass 8 v794 round 09: switching speaker clears the old speaker hold and line (TEST ONLY)**
+
+Talking to a second NPC cleared the talk box but left the first NPC's HG_TalkHold and HG_LastLine set, so the first walker stayed paused for 25 seconds. Fix: when the pending speaker differs, clear the old speaker line and hold before opening the new one.
+test_npc_pass8_round09 failed first then passed; TEST ONLY, 0 Studio Play frames.
+
+### [2026-12-17 17:33] FROM: BUCK
+
 **claim holds; NPC pass 8 v794 round 08: player leaving talk clears line and hold (TEST ONLY)**
 
 The PlayerRemoving handler dropped the pending last table entry but left the speaker's HG_LastLine and HG_TalkHold behind, so a walker stayed paused after its player left. Fix: clear both on the previous speaker when a player leaves.

@@ -55,4 +55,10 @@ Proof rows below are added per round; Studio Play stays owed on TahaLaptop.
 - **Test:** `scripts/test/test_npc_pass8_round08.py` failed first on old source, then passed; focused checks green.
 - **Proof:** TEST ONLY, 0 Studio Play frames.
 
+## Round 9 - switching speaker clears the old speaker hold and line
+
+- **Fault / gap:** Talking to a second NPC cleared the talk box but left the first NPC's HG_TalkHold and HG_LastLine set, so the first walker stayed paused for 25 seconds. Fix: when the pending speaker differs, clear the old speaker line and hold before opening the new one.
+- **Test:** `scripts/test/test_npc_pass8_round09.py` failed first on old source, then passed; focused checks green.
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
 <!-- NEXT-ROUND -->
