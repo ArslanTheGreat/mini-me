@@ -813,6 +813,10 @@ local function popCore(seam: Model, player: Player, tier: string)
 	end
 	local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")
 	local pop = remotes and remotes:FindFirstChild("CorePop")
+	-- Pass 5 round 14: a non-RemoteEvent child named CorePop must not error the break.
+	if pop and not pop:IsA("RemoteEvent") then
+		pop = nil
+	end
 	if pop then
 		pop:FireAllClients(pivot.Position, RANK[TIER_RANK[tier] or "C"])
 	end

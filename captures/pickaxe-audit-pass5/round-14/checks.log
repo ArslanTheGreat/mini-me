@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 5 ROUND 14
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass5_round14.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round14  # before fix
+F
+======================================================================
+FAIL: test_popcore_guards_corepop_remote (scripts.test.test_pickaxe_pass5_round14.PickaxePass5Round14Test.test_popcore_guards_corepop_remote)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass5_round14.py", line 18, in test_popcore_guards_corepop_remote
+    self.assertIn('if pop and not pop:IsA("RemoteEvent") then', fn)
+AssertionError: 'if pop and not pop:IsA("RemoteEvent") then' not found in 'local function popCore(seam: Model, player: Player, tier: string)\n\t\n\t\n\tlocal kind = seam:GetAttribute("Kind")\n\tlocal def = kind and Config.nodes[kind] or nil\n\tlocal roll = nextCoreRoll()\n\tif not (def and def.guaranteedCore) and roll >= Config.coreChance then\n\t\treturn\n\tend\n\tlocal pivot = seam:GetPivot()\n\t\n\t\n\t\n\tlocal shown = seam:GetAttribute("Grade")\n\tlocal forced = nil\n\tif type(shown) == "number" then\n\t\tforced = math.clamp(math.floor(shown), 1, #Config.gradeNames)\n\telseif type(shown) == "string" and shown ~= "" then\n\t\tforced = GradeLabel.number(shown)\n\telse\n\t\t\n\t\tlocal number = seam:GetAttribute("GradeNumber")\n\t\tif type(number) == "number" then\n\t\t\tforced = math.clamp(math.floor(number), 1, #Config.gradeNames)\n\t\tend\n\tend\n\tlocal core, coreRow = spawnCore(pivot * CFrame.new(0, 0.5, 1.2), player, tier, forced)\n\t\n\tif kind == "tutorial" then\n\t\tlocal looseCut = core:FindFirstChild("CutPrompt")\n\t\tif looseCut then\n\t\t\tlooseCut:Destroy()\n\t\tend\n\tend\n\tlocal Save = sibling("Save")\n\tif Save and type(Save.toast) == "function" and coreRow then\n\t\tpcall(Save.toast, player, "Found a " .. tostring(coreRow.label))\n\tend\n\tlocal remotes = game:GetService("ReplicatedStorage"):FindFirstChild("MineLifeRemotes")\n\tlocal pop = remotes and remotes:FindFirstChild("CorePop")\n\tif pop then\n\t\tpop:FireAllClients(pivot.Position, RANK[TIER_RANK[tier] or "C"])\n\tend\n\tprint("[Mining] core pops out for " .. player.Name .. ", cut prompt E, take prompt Q, " .. core.Name)\nend\n\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round14 scripts.test.test_pickaxe_pass4_round01 scripts.test.test_pickaxe_pass3_round18  # after fix
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+EXIT=0
