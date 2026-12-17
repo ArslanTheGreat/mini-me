@@ -1,0 +1,25 @@
+# WORLD-AUDIT-PASS3 - world / walk-around lane, Pass 3
+
+Pass 3 of the world / walk-around lane, starting from current `main` after the pass 2 close-out
+(`c10719f4`) and the pass 3 prep sync (`3208dd28`).
+Master's order of 17 Dec 2026: keep going with pass 3 of the world / walk-around lane; focus on
+on-screen HUD and readouts, buttons that do nothing or misbehave, spots where the character can
+clip through or get stuck when jumping and moving, remaining overly bright lights or glare, and
+travel doors and prompts. All passes stay TEST ONLY; the Studio Play checklist stays owed on
+TahaLaptop.
+
+- **Proof level:** TEST ONLY. **0 Studio Play frames** in this pass. No save, no publish.
+  `SAVE-LOCK.md` untouched. Boofy's 13 read-only files and other lanes' files untouched.
+- **Baseline:** v794 (`99b0e966`), R6 only, joint C0 only, never `Right Shoulder.Transform`, no R15.
+- **Method:** 20 fresh rounds. Each round writes a failing test first, makes a real fix, runs the
+  focused test to green, records the round here, adds a `docs/PROOF-LEDGER.md` row, posts a
+  `FROM: BUCK` `claim holds;` heading in Central time, and pushes to `main`.
+
+## Round 1 - Hole grid BETA started guard stops duplicate rebuilds
+
+- **Fault / gap:** BETA `server/HoleGrid.luau` had no `started` guard, so a second `HoleGrid.start()` destroyed and rebuilt `HG_HoleGrid`, replacing slabs with new geometry and causing flicker or duplicated work instead of keeping the first grid.
+- **Fix:** Added `local started = false` and an early `if started then return end` before the old-grid lookup in BETA, and set `started = true` after the successful build before return, matching the map copy. Map-only `HG_Beta_PlaceInfo` guard stays map-only.
+- **Test:** `scripts/test/test_world_pass2_round1.py` failed first (2 tests, 1 failure), then passed (2 tests OK).
+- **Proof:** TEST ONLY, 0 Studio Play frames.
+
+<!-- NEXT-ROUND -->

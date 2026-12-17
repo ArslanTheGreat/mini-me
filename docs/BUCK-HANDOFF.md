@@ -1,3 +1,17 @@
+## Update 2026-12-17 13:58 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4080 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:57 Central (Thursday) (BUCK) - world audit pass 2 merge sync (TEST ONLY)
+
+- Merged current main keeping both sides; merged test count 4079 mirrored; `SAVE-LOCK.md` read only, no save, no publish, 0 Studio Play frames.
+
+## Update 2026-12-17 13:57 Central (Thursday) (BUCK) - world audit pass 2 round 01 (TEST ONLY)
+
+- **Round 1:** HoleGrid BETA now has the map copy's started guard (`server/HoleGrid.luau`) so a second start does not rebuild HG_HoleGrid; map place guard unchanged; test_world_pass3_round1 failed first then 2 OK.
+- **Lock / Play:** `SAVE-LOCK.md` read only. No save, no publish, 0 Studio Play frames, TEST ONLY. R6/C0 only.
+
+
 ## Update 2026-12-17 13:56 Central (Thursday) (BUCK) - pickaxe feel pass 3 round 14: spark core heat follows the stage row (TEST ONLY)
 
 - **Round 14:** sparks used one hot mix for all three swings, so the third hit did not throw a hotter burst than the opener. sparks reads swingFeel(stage).core and folds the difference from the base spark hot mix into the burst heat with finite clamps. Focused test `scripts/test/test_pickaxe_feel_pass3_round14.py` failed first then passed.
