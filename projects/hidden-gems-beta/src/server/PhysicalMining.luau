@@ -976,7 +976,8 @@ local function oreNodeNear(player: Player, dir: Vector3): (Model?, Vector3?)
 				local d = delta.Magnitude
 				if d <= REACH then
 					local facing = if d > 0.1 then delta.Unit:Dot(dir) else 1
-					if facing > 0.1 and facing > bestScore then
+					-- Pass 5 round 11: ore nodes use the same PickaxeHit arc rule as seams.
+					if PickaxeHit.inRange(d, facing, REACH) and facing > bestScore then
 						best, bestScore, bestFace = m, facing, t.Position
 					end
 				end

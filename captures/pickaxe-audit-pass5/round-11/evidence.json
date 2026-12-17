@@ -1,0 +1,36 @@
+{
+  "pass": 5,
+  "round": 11,
+  "title": "Use PickaxeHit.inRange for ore nodes in PhysicalMining",
+  "status": "TEST ONLY",
+  "test_only": true,
+  "studio_reachable": false,
+  "play_claim": false,
+  "play_frames_captured": 0,
+  "side_by_side_play_compared": false,
+  "reference_clip": [
+    "captures/p124/swing.mp4",
+    "captures/p124/swing-01.jpg",
+    "captures/p124/swing-02.jpg",
+    "captures/p124/swing-03.jpg",
+    "captures/p124/swing-04.jpg"
+  ],
+  "fault": "PhysicalMining.oreNodeNear hardcoded facing > 0.1 instead of the shared PickaxeHit arc rule; it now calls PickaxeHit.inRange(d, facing, REACH).",
+  "test_file": "scripts/test/test_pickaxe_pass5_round11.py",
+  "test_methods": 1,
+  "baseline_exit": 1,
+  "test_exit": 0,
+  "test_command": "python3 -m unittest scripts.test.test_pickaxe_pass5_round11 scripts.test.test_pickaxe_forge_hit scripts.test.test_pickaxe_pass4_round01",
+  "changed_files": [
+    "BOARD-BUFFY.md",
+    "README.md",
+    "captures/pickaxe-audit-pass5/round-11/checks.log",
+    "captures/pickaxe-audit-pass5/round-11/evidence.json",
+    "captures/pickaxe-audit-pass5/round-11/report.md",
+    "docs/PICKAXE-AUDIT-20.md",
+    "projects/hidden-gems-beta/src/server/PhysicalMining.luau",
+    "projects/hidden-gems/progress.json",
+    "scripts/test/test_pickaxe_pass5_round11.py"
+  ],
+  "test_count_mirror": 2426
+}

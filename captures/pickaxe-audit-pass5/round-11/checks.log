@@ -1,0 +1,27 @@
+PICKAXE AUDIT PASS 5 ROUND 11
+STATUS: TEST ONLY - Studio Play not reachable from this cloud chat; no fake Play claim
+TEST: scripts/test/test_pickaxe_pass5_round11.py
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round11  # before fix
+F
+======================================================================
+FAIL: test_ore_node_uses_pickaxe_hit_range (scripts.test.test_pickaxe_pass5_round11.PickaxePass5Round11Test.test_ore_node_uses_pickaxe_hit_range)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/1f72b22a7e518f5e252bc74b/repo/scripts/test/test_pickaxe_pass5_round11.py", line 18, in test_ore_node_uses_pickaxe_hit_range
+    self.assertIn("PickaxeHit.inRange(d, facing, REACH)", fn)
+AssertionError: 'PickaxeHit.inRange(d, facing, REACH)' not found in 'local function oreNodeNear(player: Player, dir: Vector3): (Model?, Vector3?)\n\tlocal folder = oreFolder()\n\tlocal ch = player.Character\n\tlocal root = ch and ch:FindFirstChild("HumanoidRootPart")\n\tif not folder or not root then\n\t\treturn nil, nil\n\tend\n\tlocal eye = (root :: BasePart).Position\n\tlocal best, bestScore, bestFace = nil, -1, nil\n\tfor _, m in ipairs(folder:GetChildren()) do\n\t\tif m:IsA("Model") and not m:GetAttribute("Spent") then\n\t\t\tlocal t = m:FindFirstChild("Trigger")\n\t\t\tif t and t:IsA("BasePart") then\n\t\t\t\tlocal delta = t.Position - eye\n\t\t\t\tlocal d = delta.Magnitude\n\t\t\t\tif d <= REACH then\n\t\t\t\t\tlocal facing = if d > 0.1 then delta.Unit:Dot(dir) else 1\n\t\t\t\t\tif facing > 0.1 and facing > bestScore then\n\t\t\t\t\t\tbest, bestScore, bestFace = m, facing, t.Position\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\tend\n\treturn best, bestFace\nend\n\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+EXIT=1
+
+$ python3 -m unittest scripts.test.test_pickaxe_pass5_round11 scripts.test.test_pickaxe_forge_hit scripts.test.test_pickaxe_pass4_round01  # after fix
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.013s
+
+OK
+EXIT=0
