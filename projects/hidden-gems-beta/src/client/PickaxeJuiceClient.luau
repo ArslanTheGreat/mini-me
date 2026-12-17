@@ -570,7 +570,7 @@ local function sparks(at: Vector3, colour: Color3)
 	local spinDeg = math.clamp(finiteNumber(CONFIG.sparkSpinDeg, 95), 0, 180)
 	local waveAmp = math.clamp(finiteNumber(CONFIG.sparkWave, 0.10), 0, 0.35)
 	local sizeJitter = math.clamp(finiteNumber(CONFIG.sparkSizeJitter, 0.35), 0, 0.8)
-	local stagger = math.clamp(finiteNumber(CONFIG.sparkStagger, 0.012), 0, 0.04)
+	local stagger = math.clamp(finiteNumber(CONFIG.sparkStagger, 0.012), 0, 0.04) * Juice.hitStreakStagger(streak)
 	local hotColour = Juice.hitHot(stage)
 	for i = 1, count do
 		local slot = made.sparks[i]

@@ -12,7 +12,7 @@ class Round16SparkStagger(unittest.TestCase):
         self.assertIn("sparkStagger = 0.012,", j)
         c = code(CLIENT)
         sp = c[c.index("local function sparks"):c.index("local function impactFrameFlash")]
-        self.assertIn("local stagger = math.clamp(finiteNumber(CONFIG.sparkStagger, 0.012), 0, 0.04)", sp)
+        self.assertIn("local stagger = math.clamp(finiteNumber(CONFIG.sparkStagger, 0.012), 0, 0.04) * Juice.hitStreakStagger(streak)", sp)
         self.assertIn("local delay = (i - 1) * stagger", sp)
         self.assertIn("local function launch()", sp)
         self.assertIn("if slot.token ~= token or not spark or not spark.Parent then", sp)
